@@ -8,6 +8,8 @@ import '../../../../core/format/cents.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/ids/request_id.dart';
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/state/settled_value.dart';
+import '../../../../core/text/collation.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/time/calendar_days.dart';
 import '../../../../core/time/clock.dart';
@@ -22,9 +24,12 @@ import '../../../../l10n/app_localizations.dart';
 import '../../../events/providers/event_providers.dart';
 import '../../../workspace/domain/member.dart';
 import '../../../workspace/providers/workspace_providers.dart';
-import '../../domain/payment_method.dart';
+import '../../domain/billing_customer.dart';
+import '../../providers/billing_customer_names.dart' show billingCustomersReadableProvider;
+import '../../providers/billing_customer_providers.dart';
 import '../../providers/money_providers.dart';
 import '../customer_name_text.dart';
+import '../was_member_text.dart';
 
 /// What the sheet holds when Register is pressed; two alike are one payment.
 typedef PaymentEntry = ({int amountMinor, PaymentMethod method, DateTime paidOn, String note});
@@ -162,9 +167,8 @@ class _RegisterPaymentSheetState extends ConsumerState<_RegisterPaymentSheet> {
     });
     final entry = (amountMinor: cents, method: _method, paidOn: paidOn, note: _note.text.trim());
     final record = widget.target?.record;
-    // somebody without an account is not said to confirm it
-    final noAccount = widget.target == null &&
-        ref.read(membersWithoutAccountProvider).contains(memberId);
+    // who confirms it is said before the answer comes: the lists may be read again by then
+    final done = _doneText(l10n, memberId);
     String? refused;
     // The month a payment belongs to is the decision, and it lives in
     // application/record_payment.dart — not in this widget (#1449).
@@ -201,24 +205,58 @@ class _RegisterPaymentSheetState extends ConsumerState<_RegisterPaymentSheet> {
     if (!ok || refused != null) return;
     ref.invalidate(eventsProvider);
     Navigator.of(context).pop(true);
-    AppSnack.success(
-      context,
-      noAccount ? l10n.registerPaymentDoneNoAccount : l10n.registerPaymentDone,
-    );
+    AppSnack.success(context, done);
   }
 
-  /// The choice of whose payment it is, among the active members.
-  Widget _memberField(AppLocalizations l10n, List<Member> all) {
+  /// What is said once the payment of [memberId] is registered: the member confirms it, the business does for somebody who
+  /// left, and nobody is named for somebody without an account.
+  String _doneText(AppLocalizations l10n, String memberId) {
+    if (widget.target != null) return l10n.registerPaymentDone;
+    if (ref.read(membersWithoutAccountProvider).contains(memberId)) return l10n.registerPaymentDoneNoAccount;
+    final members = ref.read(workspaceMembersProvider).settled ?? const <Member>[]; // empty-ok: whoever was chosen came from the list
+    final left = members.any((m) => m.id == memberId && m.status == MemberStatus.exited);
+    return left ? l10n.registerPaymentDoneLeft : l10n.registerPaymentDone;
+  }
+
+  /// The customers of the business while somebody among its [members] has left and the reader may read them; null where
+  /// there is nothing to ask: only who left is looked up there.
+  AsyncValue<List<BillingParty>>? _customersRead(List<Member> members) {
+    final workspaceId = ref.watch(currentWorkspaceProvider).value?.id;
+    if (workspaceId == null || !members.any((m) => m.status == MemberStatus.exited)) return null;
+    if (!ref.watch(billingCustomersReadableProvider)) return null;
+    return ref.watch(billingCustomersProvider(workspaceId));
+  }
+
+  /// The choice of whose payment it is: the active members, then who left and is still one of the [customers].
+  Widget _memberField(AppLocalizations l10n, List<Member> all, List<BillingParty> customers) {
     final members = all.where((m) => m.status == MemberStatus.active && !m.isKiosk);
     final names = ref.watch(memberNamesProvider).value ?? const {}; // empty-ok: names are labels; an unread one is left blank, never a figure
     return AppDropdownField<String>(
       key: const ValueKey('register-payment-member'),
       value: _memberId,
       label: l10n.registerPaymentMember,
-      items: [for (final m in members) (m.id, customerNameText(context.l10n, names[m.id]))],
+      items: [
+        for (final m in members) (m.id, customerNameText(l10n, names[m.id])),
+        for (final c in _formerMembers(all, customers))
+          (c.subjectId, nameWithWasMember(context, customerNameText(l10n, names[c.subjectId] ?? c.displayName), c.wasMember)),
+      ],
       itemKey: (id) => ValueKey('register-payment-member-$id'),
       onChanged: (v) => setState(() => _memberId = v),
     );
+  }
+
+  /// Who of [members] left and is offered, by name: whoever is still one of the [customers], neither archived nor met once,
+  /// and whose record was not joined into another.
+  static List<BillingParty> _formerMembers(List<Member> members, List<BillingParty> customers) {
+    final joined = members.joinedRecords;
+    final left = {
+      for (final m in members)
+        if (m.status == MemberStatus.exited && !joined.isJoined(m.id)) m.id,
+    };
+    return [
+      for (final c in customers)
+        if (c.formerMember && !c.archived && !c.oneTime && left.contains(c.subjectId)) c,
+    ]..sort((a, b) => compareNames(a.displayName, b.displayName));
   }
 
   @override
@@ -228,8 +266,12 @@ class _RegisterPaymentSheetState extends ConsumerState<_RegisterPaymentSheet> {
     // the members are read only to choose one: a customer the caller names is no choice
     final membersRead = target == null ? ref.watch(workspaceMembersProvider) : null;
     // #3680 — the choices are offered only from a list that was read.
-    final standIn = ReadsAnswer.of([?membersRead]).standIn(
-      onRetry: () => ref.invalidate(workspaceMembersProvider),
+    final members = membersRead?.settled ?? const <Member>[]; // empty-ok: read, or the stand-in is shown below
+    final customersRead = _customersRead(members);
+    final standIn = ReadsAnswer.of([?membersRead, ?customersRead]).standIn(
+      onRetry: () => ref
+        ..invalidate(workspaceMembersProvider)
+        ..invalidate(billingCustomersProvider),
     );
     if (standIn != null) return SafeArea(child: standIn);
     final currency = ref.watch(currentWorkspaceProvider).value?.currencyCode ?? '';
@@ -273,7 +315,7 @@ class _RegisterPaymentSheetState extends ConsumerState<_RegisterPaymentSheet> {
                       style: Theme.of(context).textTheme.titleSmall,
                     )
                   else
-                    _memberField(l10n, membersRead?.value ?? const []), // empty-ok: read, or the stand-in is shown above
+                    _memberField(l10n, members, customersRead?.settled ?? const []), // empty-ok: not asked for, or the stand-in is shown above
                   const SizedBox(height: AppSpacing.sm),
                   AppAmountField(
                     key: const ValueKey('register-payment-amount'),

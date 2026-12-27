@@ -22,5 +22,6 @@
   "decideTogetherNow": "A partir de ahora, {who} o usted deciden las facturas del otro.",
   "declineReasonHelp": "Quien lo pidió lo lee junto a su solicitud.",
   "declineReasonUnknown": "Este servidor aún no puede guardar un motivo. Rechaza sin motivo.",
-  "ruleShortForDecider": "{required, plural, one{1 aprobación} other{{required} aprobaciones}}, pero cuando una de esas personas pide algo, {people, plural, =0{nadie más puede aprobar} one{solo 1 persona puede aprobar} other{solo {people} personas pueden aprobar}}"
+  "ruleShortForDecider": "{required, plural, one{1 aprobación} other{{required} aprobaciones}}, pero cuando una de esas personas pide algo, {people, plural, =0{nadie más puede aprobar} one{solo 1 persona puede aprobar} other{solo {people} personas pueden aprobar}}",
+  "requestSubjectLeft": "No se preguntó a la persona a la que se refiere: ya se había ido."
 }

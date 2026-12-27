@@ -50833,11 +50833,15 @@ class AppLocalizationsEn extends AppLocalizations {
       'Payment registered — the member confirms it from their side.';
 
   @override
+  String get registerPaymentDoneLeft =>
+      'Payment registered. The person has left, so your business confirms it.';
+
+  @override
   String get registerPaymentDoneNoAccount => 'Payment registered.';
 
   @override
   String get registerPaymentHint =>
-      'A payment that reached the workspace — the member confirms it; for a person without an account it is booked at once, unless a rule of yours asks somebody else. Then it can be matched to an invoice.';
+      'A payment that reached the workspace — the member confirms it; for somebody who has left, your business confirms it; for a person without an account it is booked at once, unless a rule of yours asks somebody else. Then it can be matched to an invoice.';
 
   @override
   String get registerPaymentMember => 'Member';
@@ -52696,6 +52700,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String requestSince(String when) {
     return 'Waiting since $when';
   }
+
+  @override
+  String get requestSubjectLeft =>
+      'The person it is about was not asked: they had left.';
 
   @override
   String get requestWithdraw => 'Withdraw';

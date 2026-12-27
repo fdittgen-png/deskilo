@@ -25721,11 +25721,15 @@
   "registerPaymentAmount": "Importe",
   "registerPaymentDate": "Pagado el",
   "registerPaymentDone": "Pago registrado: el socio lo confirma por su parte.",
+  "registerPaymentDoneLeft": "Pago registrado. La persona se ha ido, así que lo confirma su empresa.",
+  "@registerPaymentDoneLeft": {
+    "description": "After a payment was registered for somebody who left and has an account: a validator of the business confirms it"
+  },
   "registerPaymentDoneNoAccount": "Pago registrado.",
   "@registerPaymentDoneNoAccount": {
     "description": "after registering a payment for a person without an account"
   },
-  "registerPaymentHint": "Un pago que llegó al espacio: lo confirma el socio; para una persona sin cuenta se contabiliza enseguida, salvo que una de sus reglas pida la aprobación de otra persona. Luego puede conciliarse con una factura.",
+  "registerPaymentHint": "Un pago que llegó al espacio: lo confirma el socio; para una persona que se ha ido, lo confirma su empresa; para una persona sin cuenta se contabiliza enseguida, salvo que una de sus reglas pida la aprobación de otra persona. Luego puede conciliarse con una factura.",
   "registerPaymentMember": "Socio",
   "registerPaymentMethod": "Medio",
   "registerPaymentSubmit": "Registrar",
@@ -27345,6 +27349,7 @@
   "requestPersonAway": "La persona a la que se refiere no está activa por el momento. La solicitud espera hasta que lo esté o hasta que la retire quien la hizo.",
   "requestRuleStuck": "Con su regla, nadie puede completarla por el momento.",
   "requestSince": "En espera desde: {when}",
+  "requestSubjectLeft": "No se preguntó a la persona a la que se refiere: ya se había ido.",
   "requestWithdraw": "Retirar",
   "requestWithdrawBody": "No cambia nada y ya no se pregunta a nadie. Podrá volver a solicitarlo más adelante.",
   "requestWithdrawFailed": "No se ha podido retirar la solicitud. Inténtelo de nuevo.",

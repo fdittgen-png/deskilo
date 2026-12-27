@@ -67319,11 +67319,15 @@
   "@registerPaymentDone": {
     "description": "Shown as a text in register payment sheet (money)."
   },
+  "registerPaymentDoneLeft": "Payment registered. The person has left, so your business confirms it.",
+  "@registerPaymentDoneLeft": {
+    "description": "After a payment was registered for somebody who left and has an account: a validator of the business confirms it"
+  },
   "registerPaymentDoneNoAccount": "Payment registered.",
   "@registerPaymentDoneNoAccount": {
     "description": "after registering a payment for a person without an account"
   },
-  "registerPaymentHint": "A payment that reached the workspace — the member confirms it; for a person without an account it is booked at once, unless a rule of yours asks somebody else. Then it can be matched to an invoice.",
+  "registerPaymentHint": "A payment that reached the workspace — the member confirms it; for somebody who has left, your business confirms it; for a person without an account it is booked at once, unless a rule of yours asks somebody else. Then it can be matched to an invoice.",
   "@registerPaymentHint": {
     "description": "Shown as a text in register payment sheet (money)."
   },
@@ -69682,6 +69686,10 @@
         "type": "String"
       }
     }
+  },
+  "requestSubjectLeft": "The person it is about was not asked: they had left.",
+  "@requestSubjectLeft": {
+    "description": "Under the decisions of a request: the person it is about had left the workspace and was not asked"
   },
   "requestWithdraw": "Withdraw",
   "@requestWithdraw": {

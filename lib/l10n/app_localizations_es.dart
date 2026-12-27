@@ -51149,11 +51149,15 @@ class AppLocalizationsEs extends AppLocalizations {
       'Pago registrado: el socio lo confirma por su parte.';
 
   @override
+  String get registerPaymentDoneLeft =>
+      'Pago registrado. La persona se ha ido, así que lo confirma su empresa.';
+
+  @override
   String get registerPaymentDoneNoAccount => 'Pago registrado.';
 
   @override
   String get registerPaymentHint =>
-      'Un pago que llegó al espacio: lo confirma el socio; para una persona sin cuenta se contabiliza enseguida, salvo que una de sus reglas pida la aprobación de otra persona. Luego puede conciliarse con una factura.';
+      'Un pago que llegó al espacio: lo confirma el socio; para una persona que se ha ido, lo confirma su empresa; para una persona sin cuenta se contabiliza enseguida, salvo que una de sus reglas pida la aprobación de otra persona. Luego puede conciliarse con una factura.';
 
   @override
   String get registerPaymentMember => 'Socio';
@@ -53026,6 +53030,10 @@ class AppLocalizationsEs extends AppLocalizations {
   String requestSince(String when) {
     return 'En espera desde: $when';
   }
+
+  @override
+  String get requestSubjectLeft =>
+      'No se preguntó a la persona a la que se refiere: ya se había ido.';
 
   @override
   String get requestWithdraw => 'Retirar';

@@ -30,6 +30,7 @@ class ValidationTrail extends StatelessWidget {
     this.requiredCount = 1,
     this.pending = false,
     this.sequential = false,
+    this.subjectLeft = false,
     this.title,
   });
 
@@ -46,6 +47,9 @@ class ValidationTrail extends StatelessWidget {
   /// #840 — a chained rule asks one step at a time, so the entries read
   /// as steps rather than as a numbered list of peers.
   final bool sequential;
+
+  /// The person it was about was not asked, because they had left.
+  final bool subjectLeft;
 
   /// Set on a document, where the trail needs saying what it is. The
   /// feed omits it: the row above already says which event this is.
@@ -65,7 +69,7 @@ class ValidationTrail extends StatelessWidget {
       ..sort((a, b) => a.decidedAt.compareTo(b.decidedAt));
     final awaiting = pending && _outstanding > 0;
 
-    if (ordered.isEmpty && !awaiting) return const SizedBox.shrink();
+    if (ordered.isEmpty && !awaiting && !subjectLeft) return const SizedBox.shrink();
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -87,7 +91,13 @@ class ValidationTrail extends StatelessWidget {
             names: names,
             sequential: sequential,
           ),
-        if (ordered.isEmpty)
+        if (subjectLeft)
+          Text(
+            l10n.requestSubjectLeft,
+            key: const Key('validation-trail-subject-left'),
+            style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant),
+          ),
+        if (ordered.isEmpty && !subjectLeft)
           Text(
             l10n.validationTrailNone,
             key: const Key('validation-trail-none'),
