@@ -32,8 +32,13 @@ begin
     perform public.refuse('DKU24', '{"used": ["separated"]}'::jsonb, 'these records are separated already');
   end if;
   for v_row in select value from jsonb_array_elements(j.moved) loop
-    execute format('select md5(public.record_join_row(to_jsonb(t))::text) from public.%I t where t.id = $1 for update', v_row ->> 'table')
-      into v_now using (v_row ->> 'id')::uuid;
+    -- as with the joining: whoever holds the row may be waiting for the record
+    begin
+      execute format('select md5(public.record_join_row(to_jsonb(t))::text) from public.%I t where t.id = $1 for update nowait', v_row ->> 'table')
+        into v_now using (v_row ->> 'id')::uuid;
+    exception when lock_not_available then
+      perform public.refuse('DKU23', null, 'one of the records is being changed by somebody else');
+    end;
     -- a pass without a number of sessions does not change when it is used
     if v_now is distinct from v_row ->> 'after'
        or (v_row ->> 'table' = 'session_entitlements'
@@ -49,6 +54,7 @@ begin
     perform public.refuse('DKU24', jsonb_build_object('used', (select jsonb_agg(distinct x) from unnest(v_used) x)),
                           'something that moved was used since');
   end if;
+  perform set_config('deskilo.records_joining', 'on', true);
   for v_row in select value from jsonb_array_elements(j.moved) loop
     select * into v_rule from public.member_column_decisions d where d.table_name = v_row ->> 'table' and d.moves_when is not null;
     execute format('update public.%I t set %I = $2 %s where t.id = $1', v_rule.table_name, v_rule.column_name,
@@ -57,7 +63,6 @@ begin
                      else ', id = case when $3 is null then t.id else t.id end' end)
       using (v_row ->> 'id')::uuid, j.goes_id, coalesce((v_row ->> 'preferred')::boolean, false);
   end loop;
-  perform set_config('deskilo.records_joining', 'on', true);
   update public.members set joined_into = null where id = j.goes_id;
   perform set_config('deskilo.records_joining', '', true);
   update public.record_joinings set separated_at = now(), separated_by = public.session_caller_member(p_workspace) where id = j.id;

@@ -21,6 +21,7 @@ begin
   if v_done is not null then return v_done || jsonb_build_object('replayed', true); end if;
   -- the smaller id first, whichever stays: two joinings of the same pair wait for each other instead of blocking
   perform 1 from public.members m where m.workspace_id = p_workspace and m.id in (p_stays, p_goes) order by m.id for update;
+  perform public.record_rows_hold(p_stays, p_goes);
   v_plan := public.records_join_plan(p_workspace, p_stays, p_goes);
   if v_plan -> 'refused' <> '[]'::jsonb then
     perform public.refuse('DKU22', jsonb_build_object('reasons', v_plan -> 'refused'), 'these two records cannot be joined');

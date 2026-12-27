@@ -28,6 +28,7 @@ create table public.member_column_decisions (
   stops_when text,
   stops_for text,
   stops_side text check (stops_side in ('goes', 'either')),
+  new_row_when text default 'false',
   primary key (table_name, column_name),
   check ((decision = 'moves') = (moves_when is not null and kind is not null)),
   check ((stops_when is null) = (stops_for is null) and (stops_when is null) = (stops_side is null)),
@@ -39,11 +40,14 @@ comment on table public.member_column_decisions is
   'Every column that refers to a member, and what joining two records does with it: it stays, moves or stops the joining. '
   'Those with a foreign key to members were read from the catalog. Those without one were found by their name, a uuid that ends '
   'in member or member_id, and by reading the functions that compare a column or a json key with members.id. The database test '
-  'looks for all three: the key, that ending, and any name a decided column without a key has already.';
+  'looks for all three: the key, that ending, and any name a decided column without a key has already. '
+  'new_row_when says when a new row may still name a joined record: null always, since it is written for a document, an agreement or '
+  'an act that is there already, false never, else a condition on the row t. Every column with a value has the trigger member_not_joined.';
 
--- BEGIN MEMBER COLUMN ROWS (a new column that refers to a member is appended by its migration)
-insert into public.member_column_decisions (table_name, column_name, decision, reason)
-select split_part(c, '.', 1), split_part(c, '.', 2), 'stays', 'says who did it, not whose it is' from regexp_split_to_table('accounting_connections.connected_by_member_id accounting_deliveries.recorded_by_member_id asset_valuation_batches.created_by_member_id
+-- A name that ends in ! takes no new row for a joined record; one without it takes every row.
+-- BEGIN MEMBER COLUMN ROWS (a new column that refers to a member is appended by its migration, which then calls member_column_guards_set)
+insert into public.member_column_decisions (table_name, column_name, decision, new_row_when, reason)
+select split_part(c, '.', 1), rtrim(split_part(c, '.', 2), '!'), 'stays', case when c like '%!' then 'false' end, 'says who did it, not whose it is' from regexp_split_to_table('accounting_connections.connected_by_member_id accounting_deliveries.recorded_by_member_id asset_valuation_batches.created_by_member_id
 asset_valuation_batches.reviewed_by_member_id bank_accounts.created_by_member_id bank_line_closures.actor_member_id
 bank_line_customer_payments.actor_member_id bank_line_entries.actor_member_id bank_line_links.actor_member_id bank_line_pairs.actor_member_id
 bank_line_payment_reversals.actor_member_id bank_line_payments.actor_member_id bank_line_receipts.actor_member_id bank_line_reopenings.actor_member_id
@@ -92,31 +96,27 @@ session_withdrawal_steps.by_member_id stock_counts.author_member_id stock_counts
 stock_repacks.made_by stock_returns.actor_member_id stock_tags.bound_by_member_id stock_tags.retired_by_member_id stock_transfers.loaded_by
 supplier_bank_revisions.changed_by supplier_review_candidates.resolved_by suppliers.created_by till_terminal_codes.created_by
 till_terminals.approved_by till_terminals.revoked_by workspace_assets.created_by_member_id workspace_assets.decided_by_member_id', '\s+') c;
-insert into public.member_column_decisions (table_name, column_name, decision, reason)
-select split_part(c, '.', 1), split_part(c, '.', 2), 'stays', 'issued, booked or paid with this record: it is shown with the record that stays and never rewritten' from regexp_split_to_table('bank_line_customer_payments.member_id bank_line_payment_reversals.member_id bank_line_receipts.member_id counter_receipts.financial_subject_id
-credit_note_refunds.member_id expense_occurrences.member_id expense_schedules.member_id freelance_projects.customer freelance_projects.lead
-invoices.issuer_member_id invoices.member_id ledger_credit_moves.from_member_id ledger_credit_moves.to_member_id ledger_entries.member_id
-outgoing_payments.payee_member_id premises_leases.responsible_member_id project_entries.worker purchase_documents.payer_member_id
-purchase_obligations.creditor_member_id session_fee_lines.member_id session_room_hire_charges.customer_member_id session_room_hires.holder_member_id
-tax_exemption_certificates.member_id usage_records.member_id', '\s+') c;
-insert into public.member_column_decisions (table_name, column_name, decision, reason)
-select split_part(c, '.', 1), split_part(c, '.', 2), 'stays', 'belongs to the record itself: details, limits, choices or an access, and an access never passes to the other' from regexp_split_to_table('billing_access_grants.financial_subject_id billing_parties.member_id billing_party_links.member_id billing_refusals.member_id
-class_teacher_opt_ins.member_id invitations.member_id managed_identities.member_id member_absences.member_id member_badges.member_id
-member_credits.member_id member_period_terms.member_id member_preference_overrides.member_id member_public_contact.member_id
-member_term_changes.member_id price_negotiations.member_id push_endpoints.member_id quota_extensions.member_id resource_favorites.member_id
-resource_ratings.member_id room_rental_audience.member_id room_rental_fees.member_id sales_policy_overrides.member_id session_notice_choices.member_id
-session_notice_deliveries.member_id session_notices.member_id till_terminal_leases.member_id', '\s+') c;
-insert into public.member_column_decisions (table_name, column_name, decision, reason)
-select split_part(c, '.', 1), split_part(c, '.', 2), 'stays', 'written about or by this person at that time: it stays with the record, and both are read, exported and erased' from regexp_split_to_table('client_record_assignments.assignee_member_id client_record_assignments.member_id client_record_consents.member_id client_record_disposals.member_id
-client_record_exports.member_id client_record_note_revisions.member_id client_record_reads.member_id conversation_participants.member_id
-data_access_log.subject_member_id member_notes.from_member_id member_notes.to_member_id rights_requests.member_id', '\s+') c;
-insert into public.member_column_decisions (table_name, column_name, decision, reason)
-select split_part(c, '.', 1), split_part(c, '.', 2), 'stays', 'written when it happened: what is past keeps the record it was written with' from regexp_split_to_table('event_decisions.member_id events.payload->member_id guest_passes.member_id reservation_origins.member_id reservation_requests.member_id
-take_on_rows.counter_id take_on_rows.former_id take_on_rows.record_id workspace_assets.custodian_member_id command_request.outcome->member_id', '\s+') c;
-insert into public.member_column_decisions (table_name, column_name, decision, reason)
-select split_part(c, '.', 1), split_part(c, '.', 2), 'stays', 'says which records were joined' from regexp_split_to_table('members.joined_into record_joinings.goes_id record_joinings.stays_id', '\s+') c;
-insert into public.member_column_decisions (table_name, column_name, decision, reason)
-select split_part(c, '.', 1), split_part(c, '.', 2), 'stays', 'somebody said the two are not the same; joining them later does not unsay it for others' from regexp_split_to_table('people_told_apart.one_id people_told_apart.other_id', '\s+') c;
+insert into public.member_column_decisions (table_name, column_name, decision, new_row_when, reason)
+select split_part(c, '.', 1), rtrim(split_part(c, '.', 2), '!'), 'stays', case when c like '%!' then 'false' end, 'issued, booked or paid with this record: it is shown with the record that stays and never rewritten' from regexp_split_to_table('bank_line_customer_payments.member_id! bank_line_payment_reversals.member_id bank_line_receipts.member_id credit_note_refunds.member_id expense_occurrences.member_id freelance_projects.customer! freelance_projects.lead!
+invoices.issuer_member_id ledger_credit_moves.from_member_id ledger_credit_moves.to_member_id! outgoing_payments.payee_member_id premises_leases.responsible_member_id! project_entries.worker! purchase_obligations.creditor_member_id session_fee_lines.member_id tax_exemption_certificates.member_id!', '\s+') c;
+insert into public.member_column_decisions (table_name, column_name, decision, new_row_when, reason)
+select split_part(c, '.', 1), rtrim(split_part(c, '.', 2), '!'), 'stays', case when c like '%!' then 'false' end, 'belongs to the record itself: details, limits, choices or an access, and an access never passes to the other' from regexp_split_to_table('billing_access_grants.financial_subject_id! billing_parties.member_id billing_party_links.member_id! billing_refusals.member_id
+class_teacher_opt_ins.member_id! invitations.member_id! managed_identities.member_id member_absences.member_id! member_badges.member_id!
+member_credits.member_id! member_period_terms.member_id member_preference_overrides.member_id! member_public_contact.member_id!
+member_term_changes.member_id! price_negotiations.member_id! push_endpoints.member_id! quota_extensions.member_id! resource_favorites.member_id!
+resource_ratings.member_id! room_rental_audience.member_id! room_rental_fees.member_id! sales_policy_overrides.member_id! session_notice_choices.member_id!
+session_notice_deliveries.member_id session_notices.member_id till_terminal_leases.member_id!', '\s+') c;
+insert into public.member_column_decisions (table_name, column_name, decision, new_row_when, reason)
+select split_part(c, '.', 1), rtrim(split_part(c, '.', 2), '!'), 'stays', case when c like '%!' then 'false' end, 'written about or by this person at that time: it stays with the record, and both are read, exported and erased' from regexp_split_to_table('client_record_assignments.assignee_member_id! client_record_assignments.member_id! client_record_disposals.member_id
+client_record_exports.member_id client_record_reads.member_id conversation_participants.member_id!
+data_access_log.subject_member_id member_notes.from_member_id! member_notes.to_member_id! rights_requests.member_id!', '\s+') c;
+insert into public.member_column_decisions (table_name, column_name, decision, new_row_when, reason)
+select split_part(c, '.', 1), rtrim(split_part(c, '.', 2), '!'), 'stays', case when c like '%!' then 'false' end, 'written when it happened: what is past keeps the record it was written with' from regexp_split_to_table('event_decisions.member_id events.payload->member_id guest_passes.member_id! reservation_origins.member_id reservation_requests.member_id!
+take_on_rows.counter_id take_on_rows.former_id take_on_rows.record_id workspace_assets.custodian_member_id! command_request.outcome->member_id', '\s+') c;
+insert into public.member_column_decisions (table_name, column_name, decision, new_row_when, reason)
+select split_part(c, '.', 1), rtrim(split_part(c, '.', 2), '!'), 'stays', case when c like '%!' then 'false' end, 'says which records were joined' from regexp_split_to_table('members.joined_into record_joinings.goes_id record_joinings.stays_id', '\s+') c;
+insert into public.member_column_decisions (table_name, column_name, decision, new_row_when, reason)
+select split_part(c, '.', 1), rtrim(split_part(c, '.', 2), '!'), 'stays', case when c like '%!' then 'false' end, 'somebody said the two are not the same; joining them later does not unsay it for others' from regexp_split_to_table('people_told_apart.one_id people_told_apart.other_id', '\s+') c;
 insert into public.member_column_decisions (table_name, column_name, decision, kind, moves_when, reason, stops_when, stops_for, stops_side) values
 ('session_bookings', 'member_id', 'moves', 'bookings',
  't.state in (''booked'', ''waiting'', ''offered'', ''held'') and exists (select 1 from public.sessions s where s.id = t.session_id and s.starts_at > now())',
@@ -179,13 +179,31 @@ insert into public.member_column_decisions (table_name, column_name, decision, s
 ('workspace_role_members', 'member_id', 'stops', 'goes', 'true', 'works_here', 'a role is never handed on by joining'),
 ('class_guest_keys', 'member_id', 'stops', 'goes', 'true', 'login_goes', 'a guest books with an account of their own, which stays with its record'),
 ('reservation_charges', 'member_id', 'stops', 'goes', 't.invoice_id is null and t.reversed_at is null and t.ledger_charge_id is not null', 'unbilled', 'a charge no invoice has taken would be left without a customer'),
-('service_fulfilments', 'subject_member_id', 'stops', 'goes', 't.state in (''ordered'', ''started'')', 'order_open', 'a service that is under way names the customer of its document'),
-('payment_intents', 'member_id', 'stops', 'goes', 't.status = ''created''', 'payment_open', 'a payment under way ends at the record that started it'),
-('events', 'subject_member_id', 'stops', 'goes', 't.status = ''pending''', 'decision_open', 'a decision somebody waits for names this record'),
 ('session_join_requests', 'member_id', 'stops', 'goes', 't.state = ''requested''', 'decision_open', 'a request somebody waits for names this record'),
-('session_room_hires', 'customer_member_id', 'stops', 'goes', 't.superseded_at is null and t.ends_at > now()', 'hire_open', 'a hired room that lies ahead is invoiced to this record'),
 ('client_records', 'member_id', 'stops', 'either', 'exists (select 1 from public.client_record_holds h where h.record_id = t.id and h.released_at is null)', 'legal_hold', 'a record that is held is not touched; the others stay with the person they were written about'),
 ('workspace_field_values', 'member_id', 'stops', 'either', 't.held_until > now()', 'legal_hold', 'an answer that is held is not touched; the others stay with their record');
+-- Those where a new row is right only for what the joined record has already: a correction, a payment, an entry of the books.
+insert into public.member_column_decisions (table_name, column_name, decision, new_row_when, reason) values
+('invoices', 'member_id', 'stays', 't.credit_of_invoice_id is not null or t.replaces_invoice_id is not null or t.kind = ''settlement'' or exists (select 1 from public.session_deposits d join public.invoices i on i.id = d.invoice_id where i.member_id = t.member_id and t.lines #>> ''{0,commercial,line_id}'' = md5(''session_deposit_indemnity:'' || d.id)::uuid::text)',
+ 'an issued document is never rewritten; its credit note, its replacement, the settlement of several and what is kept of a deposit name the same customer'),
+('ledger_entries', 'member_id', 'stays', 't.kind = ''credit'' or t.category not in (''subscription'', ''overage'', ''service'', ''package'')',
+ 'an entry of the books is never rewritten; payments, refunds and corrections follow the entry they belong to, something newly sold does not'),
+('counter_receipts', 'financial_subject_id', 'stays', 't.kind <> ''sale''',
+ 'a receipt is never rewritten; its correction and a payment of an invoice name the same customer'),
+('purchase_documents', 'payer_member_id', 'stays', 't.original_document_id is not null', 'what somebody paid for the business is owed to the record that paid; a correction follows its document'),
+('expense_schedules', 'member_id', 'stays', 't.contract_id is not null', 'what is paid regularly names the record it was agreed with; a new version of a contract follows the contract'),
+('session_room_hires', 'holder_member_id', 'stays', 'exists (select 1 from public.session_room_hires h where h.reservation_id = t.reservation_id and h.holder_member_id = t.holder_member_id)', 'the terms a room was hired on name who hired it; a correction follows the reservation'),
+('usage_records', 'member_id', 'stays', 't.reservation_id is not null', 'a visit is counted for the record that booked it'),
+('client_record_consents', 'member_id', 'stays', 't.decision = ''withdrawn''', 'a consent stays with the record it was given for, where it can still be withdrawn; both are read, exported and erased'),
+('client_record_note_revisions', 'member_id', 'stays', 't.corrects_revision is not null', 'a note stays with the person it was written about, where it can still be corrected; both are read, exported and erased');
+insert into public.member_column_decisions (table_name, column_name, decision, stops_side, stops_when, stops_for, new_row_when, reason) values
+('payment_intents', 'member_id', 'stops', 'goes', 't.status = ''created''', 'payment_open', 'cardinality(t.claimed_invoice_ids) > 0', 'a payment under way ends at the record that started it; one for an invoice that is there is still taken'),
+('events', 'subject_member_id', 'stops', 'goes', 't.status = ''pending''', 'decision_open',
+ 't.status <> ''pending'' or t.type = ''payment'' or t.reservation_id is not null or t.payload ?| array[''invoice_id'', ''record_id'', ''reservation_id'']',
+ 'a decision somebody waits for names this record; one about a document, a payment or a visit of before can still be asked'),
+('service_fulfilments', 'subject_member_id', 'stops', 'goes', 't.state in (''ordered'', ''started'')', 'order_open', 't.source_kind = ''invoice''', 'a service that is under way names the customer of its document'),
+('session_room_hires', 'customer_member_id', 'stops', 'goes', 't.superseded_at is null and t.ends_at > now()', 'hire_open', 'exists (select 1 from public.session_room_hires h where h.reservation_id = t.reservation_id and h.customer_member_id = t.customer_member_id)', 'a hired room that lies ahead is invoiced to this record'),
+('session_room_hire_charges', 'customer_member_id', 'stops', 'goes', 't.invoice_id is null', 'unbilled', null, 'a charge no invoice has taken would be left without a customer; one for a hire of before is still written');
 -- END MEMBER COLUMN ROWS
 
 -- ── 2. the joined record ─────────────────────────────────────────────────────────────────────────────────────────────
@@ -250,6 +268,54 @@ $fn$;
 revoke execute on function public.members_joined_frozen() from public, anon, authenticated;
 create trigger members_joined_frozen before update on public.members
   for each row execute function public.members_joined_frozen();
+
+-- Refuses a new row, or one handed over, that names a joined record in the column the trigger was made for, unless the list lets
+-- it through. The lock is the one the foreign key takes: it waits for a joining under way and reads the record as it is
+-- afterwards, where the foreign key alone would only see that the record is still there.
+create or replace function public.member_not_joined()
+returns trigger language plpgsql security definer set search_path = public as $fn$
+declare
+  v_member uuid := (to_jsonb(new) ->> tg_argv[0])::uuid;
+  v_into uuid;
+  v_when text;
+  v_fine boolean;
+begin
+  if v_member is null then return new; end if;
+  if tg_op = 'UPDATE' then
+    if v_member is not distinct from (to_jsonb(old) ->> tg_argv[0])::uuid then return new; end if;
+  end if;
+  -- joining and separating hand rows over themselves
+  if coalesce(current_setting('deskilo.records_joining', true), '') = 'on' then return new; end if;
+  select m.joined_into into v_into from public.members m where m.id = v_member for key share;
+  if v_into is null then return new; end if;
+  select d.new_row_when into v_when from public.member_column_decisions d where d.table_name = tg_table_name and d.column_name = tg_argv[0];
+  execute format('select (%s) from (select ($1).*) t', coalesce(v_when, 'true')) into v_fine using new;
+  if v_fine is not true then
+    raise exception 'this record was joined with another' using errcode = 'DKU22', detail = '{"reasons": ["joined"]}';
+  end if;
+  return new;
+end;
+$fn$;
+revoke execute on function public.member_not_joined() from public, anon, authenticated;
+
+-- Gives every column of the list that asks for it the trigger member_not_joined, and takes it from the others. A migration that
+-- adds a column to the list calls it once.
+create or replace function public.member_column_guards_set()
+returns void language plpgsql security definer set search_path = public as $fn$
+declare
+  d public.member_column_decisions;
+begin
+  for d in select * from public.member_column_decisions x where x.column_name not like '%>%' order by x.table_name, x.column_name loop
+    execute format('drop trigger if exists %I on public.%I', 'member_not_joined_' || d.column_name, d.table_name);
+    if d.new_row_when is not null then
+      execute format('create trigger %I before insert or update of %I on public.%I for each row execute function public.member_not_joined(%L)',
+                     'member_not_joined_' || d.column_name, d.column_name, d.table_name, d.column_name);
+    end if;
+  end loop;
+end;
+$fn$;
+revoke execute on function public.member_column_guards_set() from public, anon, authenticated;
+select public.member_column_guards_set();
 
 -- Replaces [p_old], which stands in the function exactly once, by [p_new].
 create or replace function pg_temp.patch(p_function regprocedure, p_old text, p_new text)
@@ -542,6 +608,23 @@ grant execute on function public.records_join_preview_v1(uuid, uuid, uuid) to au
 
 -- ── 4. the joining ───────────────────────────────────────────────────────────────────────────────────────────────────
 
+-- Takes the rows that would move with [p_goes] without waiting for them. Whoever holds one of them may itself be waiting for the
+-- record, to write an invoice for a draft for instance: then the joining gives way and is asked again.
+create or replace function public.record_rows_hold(p_stays uuid, p_goes uuid)
+returns void language plpgsql security definer set search_path = public as $fn$
+declare
+  d public.member_column_decisions;
+begin
+  for d in select * from public.member_column_decisions x where x.moves_when is not null order by x.table_name collate "C" loop
+    execute format('select 1 from public.%I t where t.%I = $1 and $2 is not null and (%s) order by t.id for update nowait', d.table_name, d.column_name, d.moves_when)
+      using p_goes, p_stays;
+  end loop;
+exception when lock_not_available then
+  perform public.refuse('DKU23', null, 'one of the records is being changed by somebody else');
+end;
+$fn$;
+revoke execute on function public.record_rows_hold(uuid, uuid) from public, anon, authenticated;
+
 -- Joins [p_goes] into [p_stays]: what lies ahead moves, all else keeps the record it was written with.
 create or replace function public.records_join_v1(p_workspace uuid, p_stays uuid, p_goes uuid, p_revision text, p_request_id uuid)
 returns jsonb language plpgsql security definer set search_path = public as $fn$
@@ -560,6 +643,7 @@ begin
   if v_done is not null then return v_done || jsonb_build_object('replayed', true); end if;
   -- the smaller id first, whichever stays: two joinings of the same pair wait for each other instead of blocking
   perform 1 from public.members m where m.workspace_id = p_workspace and m.id in (p_stays, p_goes) order by m.id for update;
+  perform public.record_rows_hold(p_stays, p_goes);
   v_plan := public.records_join_plan(p_workspace, p_stays, p_goes);
   if v_plan -> 'refused' <> '[]'::jsonb then
     perform public.refuse('DKU22', jsonb_build_object('reasons', v_plan -> 'refused'), 'these two records cannot be joined');
@@ -687,6 +771,8 @@ select pg_temp.patch_all('public.my_finance_overview_v2()', 'pi.member_id = i.me
 select pg_temp.patch('public.my_finance_overview_v2()', 'e.subject_member_id = i.member_id', 'e.subject_member_id = any (public.member_records(mem.id))');
 select pg_temp.patch('public.invoice_payment_received(uuid)', 'pi.member_id = i.member_id', 'pi.member_id = any (public.member_records(public.member_record_kept(i.member_id)))');
 
+-- what is left to pay of a class that was attended is invoiced to the record that stays
+select pg_temp.patch('public.session_deposit_remainder(uuid)', 'select v_s.workspace_id, b.member_id,', 'select v_s.workspace_id, public.member_record_kept(b.member_id),');
 -- A payment or credit of one record settles an invoice of the other.
 select pg_temp.patch('public.payment_invoice_capacity_v1(uuid,uuid)', 'i.member_id = v_payment.member_id', 'i.member_id = any (public.member_records(public.member_record_kept(v_payment.member_id)))');
 select pg_temp.patch('public.match_invoice_part(members,uuid,uuid,text,text,integer,uuid)', 'and member_id = v_invoice.member_id', 'and public.member_same_person(member_id, v_invoice.member_id)');
@@ -852,8 +938,13 @@ begin
     perform public.refuse('DKU24', '{"used": ["separated"]}'::jsonb, 'these records are separated already');
   end if;
   for v_row in select value from jsonb_array_elements(j.moved) loop
-    execute format('select md5(public.record_join_row(to_jsonb(t))::text) from public.%I t where t.id = $1 for update', v_row ->> 'table')
-      into v_now using (v_row ->> 'id')::uuid;
+    -- as with the joining: whoever holds the row may be waiting for the record
+    begin
+      execute format('select md5(public.record_join_row(to_jsonb(t))::text) from public.%I t where t.id = $1 for update nowait', v_row ->> 'table')
+        into v_now using (v_row ->> 'id')::uuid;
+    exception when lock_not_available then
+      perform public.refuse('DKU23', null, 'one of the records is being changed by somebody else');
+    end;
     -- a pass without a number of sessions does not change when it is used
     if v_now is distinct from v_row ->> 'after'
        or (v_row ->> 'table' = 'session_entitlements'
@@ -869,6 +960,7 @@ begin
     perform public.refuse('DKU24', jsonb_build_object('used', (select jsonb_agg(distinct x) from unnest(v_used) x)),
                           'something that moved was used since');
   end if;
+  perform set_config('deskilo.records_joining', 'on', true);
   for v_row in select value from jsonb_array_elements(j.moved) loop
     select * into v_rule from public.member_column_decisions d where d.table_name = v_row ->> 'table' and d.moves_when is not null;
     execute format('update public.%I t set %I = $2 %s where t.id = $1', v_rule.table_name, v_rule.column_name,
@@ -877,7 +969,6 @@ begin
                      else ', id = case when $3 is null then t.id else t.id end' end)
       using (v_row ->> 'id')::uuid, j.goes_id, coalesce((v_row ->> 'preferred')::boolean, false);
   end loop;
-  perform set_config('deskilo.records_joining', 'on', true);
   update public.members set joined_into = null where id = j.goes_id;
   perform set_config('deskilo.records_joining', '', true);
   update public.record_joinings set separated_at = now(), separated_by = public.session_caller_member(p_workspace) where id = j.id;
