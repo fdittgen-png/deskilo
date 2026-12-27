@@ -38011,8 +38011,8 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String mySpacesCountOf(int shown, int count) {
-    return '$shown sur $count';
+  String mySpacesCountOf(int shown, int total) {
+    return '$shown sur $total';
   }
 
   @override

@@ -57903,11 +57903,11 @@ abstract class AppLocalizations {
   /// **'{count, plural, =0{No place} one{1 place} other{{count} places}}'**
   String mySpacesCount(int count);
 
-  /// My places while a search or a view narrows them: how many are shown of all there are. Two figures read as a value, with no noun to agree with. [not a count: shown, count]
+  /// My places while a search or a view narrows them: how many are shown of all there are. Two figures read as a value, with no noun to agree with. [not a count: shown, total]
   ///
   /// In en, this message translates to:
-  /// **'{shown} of {count}'**
-  String mySpacesCountOf(int shown, int count);
+  /// **'{shown} of {total}'**
+  String mySpacesCountOf(int shown, int total);
 
   /// #2554 My spaces: link to Discover
   ///

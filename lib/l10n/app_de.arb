@@ -20133,7 +20133,7 @@
   },
   "mySpacesAll": "Alle meine Orte",
   "mySpacesCount": "{count, plural, =0{Kein Ort} one{1 Ort} other{{count} Orte}}",
-  "mySpacesCountOf": "{shown} von {count}",
+  "mySpacesCountOf": "{shown} von {total}",
   "mySpacesDiscover": "Orte entdecken",
   "mySpacesFilterActive": "Aktiv",
   "mySpacesFilterAll": "Alle",

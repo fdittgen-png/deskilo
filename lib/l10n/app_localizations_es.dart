@@ -37844,8 +37844,8 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String mySpacesCountOf(int shown, int count) {
-    return '$shown de $count';
+  String mySpacesCountOf(int shown, int total) {
+    return '$shown de $total';
   }
 
   @override

@@ -50178,14 +50178,14 @@
       }
     }
   },
-  "mySpacesCountOf": "{shown} of {count}",
+  "mySpacesCountOf": "{shown} of {total}",
   "@mySpacesCountOf": {
-    "description": "My places while a search or a view narrows them: how many are shown of all there are. Two figures read as a value, with no noun to agree with. [not a count: shown, count]",
+    "description": "My places while a search or a view narrows them: how many are shown of all there are. Two figures read as a value, with no noun to agree with. [not a count: shown, total]",
     "placeholders": {
       "shown": {
         "type": "int"
       },
-      "count": {
+      "total": {
         "type": "int"
       }
     }

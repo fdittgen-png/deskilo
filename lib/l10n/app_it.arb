@@ -20133,7 +20133,7 @@
   },
   "mySpacesAll": "Tutti i miei posti",
   "mySpacesCount": "{count, plural, =0{Nessun posto} one{1 posto} other{{count} posti}}",
-  "mySpacesCountOf": "{shown} di {count}",
+  "mySpacesCountOf": "{shown} di {total}",
   "mySpacesDiscover": "Scopri i posti",
   "mySpacesFilterActive": "Attivi",
   "mySpacesFilterAll": "Tutti",
