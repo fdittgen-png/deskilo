@@ -223,4 +223,4 @@ revoke execute on function public.me_calendar_page(uuid, timestamptz, timestampt
 revoke execute on function public.me_calendar_feed_read_v1(text) from public, anon, authenticated;
 grant execute on function public.me_calendar_feed_read_v1(text) to service_role;
 
-select public.set_deskilo_schema_version(1436);
+select public.set_deskilo_schema_version(1434);
