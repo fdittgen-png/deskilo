@@ -12,6 +12,7 @@ begin
   if p_outcome not in ('accepted', 'refused', 'unconfirmed') then
     raise exception 'unknown outcome %', p_outcome using errcode = '22023';
   end if;
+  perform public.interworkspace_hold(s.workspace_id, null, s.order_id) from public.purchase_order_sends s where s.id = p_attempt_id;
   select * into v_send from public.purchase_order_sends where id = p_attempt_id for update;
   if v_send.id is null then raise exception 'unknown send attempt' using errcode = '22023'; end if;
   -- An outcome is recorded once; a repeat of the same answer is a replay.
