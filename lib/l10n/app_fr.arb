@@ -597,7 +597,7 @@
   "alreadyHereCouldBe": "Peut-être la même personne ou entreprise",
   "alreadyHereCustomer": "client",
   "alreadyHereCustomerSince": "client depuis {month}",
-  "alreadyHereInvoices": "{count, plural, one{1 facture} other{{count} factures}}",
+  "alreadyHereInvoices": "{count, plural, one{{count} facture} other{{count} factures}}",
   "alreadyHereIs": "{name} est déjà ici : {what}",
   "alreadyHereMember": "membre",
   "alreadyHereMemberSince": "membre depuis {month}",

@@ -45,7 +45,7 @@ class BillingCustomerFlow {
     final here = CustomerHereAlready(
       _ref,
       workspaceId: workspaceId,
-      known: {for (final c in _ref.read(billingCustomersProvider(workspaceId)).settled ?? const <BillingParty>[]) c.subjectId},
+      known: {...?_ref.read(billingCustomersProvider(workspaceId)).settled?.map((c) => c.subjectId)},
     );
     await showBillingCustomerSheet(
       context,

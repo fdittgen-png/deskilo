@@ -7,7 +7,7 @@ import '../../../features/money/domain/billing_customer.dart';
 import '../../../features/money/providers/billing_customer_providers.dart';
 import '../../../features/money/providers/supplier_providers.dart';
 import '../../../features/sessions/providers/session_resource_providers.dart';
-import '../../../features/workspace/domain/same_person.dart';
+import '../../people/same_person.dart';
 
 /// Compares the facts of a form with the records of the Demo, and keeps the pairs told apart only by not failing: a new
 /// visit starts afresh.

@@ -3,7 +3,7 @@
 // The question "who is here already" for the tests of the forms: answers with what the test says and keeps what was sent.
 import 'dart:async';
 
-import 'package:deskilo/features/workspace/domain/same_person.dart';
+import 'package:deskilo/core/people/same_person.dart';
 
 /// Answers with [hits], fails while the test says so, and keeps every question and every pair.
 class RecordedSamePerson implements SamePersonPort {

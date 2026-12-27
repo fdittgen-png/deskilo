@@ -1405,7 +1405,7 @@ class AppLocalizationsFr extends AppLocalizations {
       count,
       locale: localeName,
       other: '$count factures',
-      one: '1 facture',
+      one: '$count facture',
     );
     return '$_temp0';
   }

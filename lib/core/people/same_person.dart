@@ -2,8 +2,6 @@
 //
 // Who is here already: the question a form asks before it makes a second record of the same person or company, and the
 // answer. A hit is a question to the reader, never a decision, and holds only what they read anyway.
-import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show JsonReader;
-
 /// What a form holds of the person or company it is about to make.
 class PersonFacts {
   const PersonFacts({
@@ -102,37 +100,6 @@ class PersonHit {
     this.roles = const {},
     this.of,
   });
-
-  /// One hit of the answer; null for a kind this app does not know yet.
-  static PersonHit? fromJson(Object? json) {
-    final r = JsonReader.of(json, context: 'same_person_v1');
-    final kind = PersonHitKind.values.where((k) => k.wire == r.string('kind')).firstOrNull;
-    if (kind == null) return null;
-    final map = json! as Map<Object?, Object?>;
-    final of = map['of'];
-    return PersonHit(
-      kind: kind,
-      id: r.string('id'),
-      name: r.stringOr('name'),
-      relation: switch (map['relation']) {
-        'works_for' => PersonHitRelation.worksFor,
-        'contact_of' => PersonHitRelation.contactOf,
-        _ => PersonHitRelation.same,
-      },
-      strength: switch (map['strength']) {
-        'probably' => PersonHitStrength.probably,
-        'could_be' => PersonHitStrength.couldBe,
-        _ => PersonHitStrength.nameOnly,
-      },
-      reason: r.stringOr('reason'),
-      since: r.dateTimeOrNull('since'),
-      until: r.dateTimeOrNull('until'),
-      archived: map['archived'] == true,
-      invoices: map['invoices'] as int?,
-      roles: {for (final role in (map['roles'] as List<Object?>?) ?? const []) '$role'},
-      of: of is Map ? of['name'] as String? : null,
-    );
-  }
 
   final PersonHitKind kind;
   final String id;

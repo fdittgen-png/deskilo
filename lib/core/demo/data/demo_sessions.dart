@@ -27,9 +27,9 @@ import 'package:meta/meta.dart' show visibleForTesting;
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 import 'package:timezone/timezone.dart' as tz;
 
-import '../../../features/workspace/providers/same_person_providers.dart';
 import '../../calendar/calendar_item.dart';
 import '../../codes/dk_code.dart';
+import '../../people/same_person_port_provider.dart';
 import '../../settings/setting_defaults.g.dart';
 import '../../time/workspace_calendar.dart' show workspaceLocationOf;
 import '../demo_clock.dart' show demoDateOf;

@@ -4,7 +4,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../workspace/domain/same_person.dart';
+import '../../../../core/people/same_person.dart';
 import '../../domain/former_member_facts.dart';
 import '../../providers/billing_customer_providers.dart';
 import '../../providers/former_member_providers.dart';
@@ -45,7 +45,6 @@ class CustomerHereAlready {
       await showKeepFormerMember(context, workspaceId: workspaceId, memberId: hit.id, name: hit.name, facts: facts);
       if (!context.mounted) return null;
     }
-    _ref.invalidate(billingCustomersProvider(workspaceId));
     final all = await _ref.read(billingCustomersProvider(workspaceId).future);
     return all.any((c) => c.subjectId == hit.id && !c.archived) ? hit.id : null;
   }

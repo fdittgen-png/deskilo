@@ -18,6 +18,6 @@
   "alreadyHereTeaches": "enseigne ici",
   "alreadyHereSupplier": "fournisseur",
   "alreadyHereContactAt": "contact chez {company}",
-  "alreadyHereInvoices": "{count, plural, one{1 facture} other{{count} factures}}",
+  "alreadyHereInvoices": "{count, plural, one{{count} facture} other{{count} factures}}",
   "alreadyHereArchived": "archivé"
 }

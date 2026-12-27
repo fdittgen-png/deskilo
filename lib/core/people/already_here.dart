@@ -7,16 +7,17 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../../core/i18n/app_format.dart';
-import '../../../../core/i18n/format_controller.dart';
-import '../../../../core/ids/request_id.dart';
-import '../../../../core/l10n/context_l10n.dart';
-import '../../../../core/privacy/recording_providers.dart';
-import '../../../../core/theme/app_spacing.dart';
-import '../../../../core/ui/form_kit.dart';
-import '../../../../l10n/app_localizations.dart';
-import '../../domain/same_person.dart';
-import '../../providers/same_person_providers.dart';
+import '../../l10n/app_localizations.dart';
+import '../i18n/app_format.dart';
+import '../i18n/format_controller.dart';
+import '../ids/request_id.dart';
+import '../l10n/context_l10n.dart';
+import '../privacy/recording_providers.dart';
+import '../theme/app_spacing.dart';
+import '../trace/trace_logger.dart';
+import '../ui/form_kit.dart';
+import 'same_person.dart';
+import 'same_person_port_provider.dart';
 
 /// The question of one open form: what it holds is compared each time a field is left, and what the person answered is
 /// kept until the form saved its record.
@@ -42,7 +43,7 @@ class AlreadyHere extends ChangeNotifier {
        );
 
   /// The way to the server, looked up when it is needed: a form without one works as before.
-  final SamePersonPort Function() port;
+  final SamePersonPort? Function() port;
   final String workspaceId;
 
   /// Whether the app is being filmed: a hit would show a true name, so nothing is asked.
@@ -81,11 +82,14 @@ class AlreadyHere extends ChangeNotifier {
     final question = ++_question;
     _asked = now.key;
     SamePersonAnswer? answer = (hits: const [], more: false);
-    if (now.countsForSomething && !(filmed?.call() ?? false)) {
+    final port = this.port();
+    if (port != null && now.countsForSomething && !(filmed?.call() ?? false)) {
       try {
-        answer = await port().ask(workspaceId, now);
-      } on Object {
-        // the form goes on without the answer: it was an offer, nothing depends on it
+        answer = await port.ask(workspaceId, now);
+      } on Object catch (e) {
+        // the form goes on without the answer: it was an offer, nothing depends on it. Only the kind of the failure is
+        // kept, for what was typed stands in no log.
+        TraceLogger.instance.warn('people', 'who is here already was not answered', error: e.runtimeType);
         answer = null;
       }
     }
@@ -111,13 +115,16 @@ class AlreadyHere extends ChangeNotifier {
     final others = [for (final hit in _others.values) if (hit.id != id) hit];
     if (others.isEmpty) return;
     _others.clear();
+    final port = this.port();
+    if (port == null) return;
     final requestId = newRequestId();
     for (var sent = 0; sent < _sendsAtMost; sent++) {
       try {
-        await port().tellApart(workspaceId, kind: kind, id: id, others: others, requestId: requestId);
+        await port.tellApart(workspaceId, kind: kind, id: id, others: others, requestId: requestId);
         return;
-      } on Object {
+      } on Object catch (e) {
         // sent again under the same id, so an answer that was lost is not a second pair
+        TraceLogger.instance.warn('people', 'a pair told apart was not written', error: e.runtimeType);
         continue;
       }
     }
@@ -189,7 +196,7 @@ class _HitLine extends StatelessWidget {
               style: theme.textTheme.titleSmall,
             ),
           Text(
-            alreadyHereText(l10n, appFormatOf(context), hit),
+            _text(l10n, appFormatOf(context), hit),
             style: quiet ? theme.textTheme.bodySmall : theme.textTheme.bodyMedium,
           ),
           if (same) ...[
@@ -217,7 +224,7 @@ class _HitLine extends StatelessWidget {
 }
 
 /// Who [hit] is, in one sentence: "Sophie Martin is here already: customer since March 2026, 3 invoices".
-String alreadyHereText(AppLocalizations l10n, AppFormat format, PersonHit hit) {
+String _text(AppLocalizations l10n, AppFormat format, PersonHit hit) {
   String month(DateTime day) => format.dates(DateShape.monthYear).format(day);
   final since = hit.since;
   final what = [

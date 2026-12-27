@@ -4,12 +4,12 @@
 import 'dart:async';
 
 import 'package:deskilo/core/demo/data/fake_billing_customers.dart';
+import 'package:deskilo/core/people/same_person.dart';
+import 'package:deskilo/core/people/same_person_port_provider.dart';
 import 'package:deskilo/features/money/domain/billing_customer.dart';
 import 'package:deskilo/features/money/presentation/widgets/new_billing_customer.dart';
 import 'package:deskilo/features/money/providers/billing_customer_providers.dart';
-import 'package:deskilo/features/workspace/domain/same_person.dart';
 import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
-import 'package:deskilo/features/workspace/providers/same_person_providers.dart';
 import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';

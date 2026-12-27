@@ -7,12 +7,12 @@
 import 'package:flutter/material.dart';
 
 import '../../../../core/parties/party_values.dart';
+import '../../../../core/people/already_here.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/kit/field_pair.dart';
 import '../../../../core/ui/party_fields.dart';
 import '../../../../core/ui/postal_address_fields.dart';
 import '../../../../l10n/app_localizations.dart';
-import '../../../workspace/presentation/widgets/already_here.dart';
 import '../../domain/billing_customer.dart';
 import 'party_lookup.dart';
 
