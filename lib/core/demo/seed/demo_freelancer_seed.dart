@@ -67,7 +67,7 @@ const _country = 'FR';
 const demoKesslerProjectId = 'kessler-project-website';
 
 /// The customer the project is for.
-const demoKesslerAiresId = 'kessler-customer-aires';
+const _airesId = 'kessler-customer-aires';
 
 /// The number of the invoice of the project's order, and how many days ago it was issued.
 const _websiteInvoice = 'KC-2026-0004', _websiteInvoiceDaysAgo = 5;
@@ -82,7 +82,7 @@ const _atelierCustomerId = 'kessler-customer-atelier';
 /// The customers, none of them with an account here.
 const _customers = <BillingParty>[
   BillingParty(
-    subjectId: demoKesslerAiresId,
+    subjectId: _airesId,
     revision: 1,
     capacity: 'business',
     draft: BillingPartyDraft(
@@ -289,7 +289,7 @@ FakeCustomerQuoteRepository seedFreelancerQuotes(
     ..invoicing = invoicing
     ..seedSent(
       demoFreelancerSpaceId,
-      subjectId: demoKesslerAiresId,
+      subjectId: _airesId,
       lines: const [_lesson],
       extras: (notes: '', amendments: const [[_lesson, _training]]),
       issuedOn: issued,
@@ -318,7 +318,7 @@ void seedFreelancerOrder(FakeCustomerOrderRepository orders, DateTime now) {
   orders
     ..seedConfirmed(
       demoFreelancerSpaceId,
-      subjectId: demoKesslerAiresId,
+      subjectId: _airesId,
       lines: const [
         StandaloneLine(
           description: 'Website, fixed price',
@@ -449,7 +449,7 @@ void seedFreelancerInvoices(DemoMoney money, DateTime today) {
   issue(
     'invoice-$_websiteInvoice',
     _websiteInvoice,
-    demoKesslerAiresId,
+    _airesId,
     'Website, fixed price',
     150000,
     daysAgo: _websiteInvoiceDaysAgo,
@@ -671,8 +671,8 @@ FakeBillingPartyLinkRepository _seedLinks(DemoFixture fixture) {
   final asked = fixture.seededAt.subtract(const Duration(days: demoLindnerAskedDaysAgo));
   for (final (id, customer, target) in const [
     (demoLindnerLinkId, demoKesslerLindnerId, demoPracticeSpaceId),
-    (_airesShopLinkId, demoKesslerAiresId, demoShopSpaceId),
-    (_airesHouseLinkId, demoKesslerAiresId, demoSecondSpaceId),
+    (_airesShopLinkId, _airesId, demoShopSpaceId),
+    (_airesHouseLinkId, _airesId, demoSecondSpaceId),
   ]) {
     repository.seedConfirmed(
       linkId: id,

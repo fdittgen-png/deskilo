@@ -192,7 +192,7 @@ void main() {
     final website = money.invoices.singleWhere((i) => i.number == 'KC-2026-0004');
     final demo = demoLinkedInvoices(fixture, workspaceId: () => demoFreelancerSpaceId, now: () => fixture.seededAt);
     final links = confirmedLinks(await demoBillingPartyLinks(fixture).linksOf(demoFreelancerSpaceId))[website.memberId]!;
-    expect(links.map((l) => l.business), ['Kontorhaus Plagwitz', 'Épicerie du Marché']);
+    expect(links.map((l) => l.business), ['Épicerie du Marché', 'Kontorhaus Plagwitz']);
     expect((await demo.deliveriesOf(demoFreelancerSpaceId))!.keys, isNot(contains(website.id)));
 
     expect((await demo.deliver(website.id, 'r-1')).state, LinkedDeliveryState.choose);

@@ -4,6 +4,7 @@
 // which customers it can go to.
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 
+import '../../../core/text/collation.dart';
 import 'billing_party_link.dart';
 
 /// What became of one delivery.
@@ -129,7 +130,7 @@ Map<String, List<BillingPartyLink>> confirmedLinks(Iterable<BillingPartyLink> li
     if (l.state == BillingPartyLinkState.confirmed) (of[l.subjectId] ??= []).add(l);
   }
   for (final several in of.values) {
-    several.sort((a, b) => a.business.toLowerCase().compareTo(b.business.toLowerCase()));
+    several.sort((a, b) => compareNames(a.business, b.business));
   }
   return of;
 }

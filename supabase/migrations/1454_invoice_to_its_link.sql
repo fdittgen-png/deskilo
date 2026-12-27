@@ -18,7 +18,7 @@
 -- link it went by. No other row is touched: an invoice that was delivered to two businesses keeps both deliveries, and the
 -- first of them decides. Where that link is not kept any more the column stays empty, and what belongs to the invoice goes nowhere.
 
--- audience: no app role reads the table; invoice_link_deliveries_v1 answers whoever issues invoices
+-- audience: all row readers, which are no app role here; invoice_link_deliveries_v1 answers whoever issues invoices
 alter table public.invoice_link_deliveries add column target_workspace_id uuid;
 comment on column public.invoice_link_deliveries.target_workspace_id is
   'The business it was delivered to. No foreign key: a delivery stays said when that business goes.';
@@ -34,6 +34,7 @@ returns boolean language sql stable security definer set search_path = '' as $fn
 $fn$;
 revoke execute on function public.businesses_share_environment(uuid, uuid) from public, anon, authenticated;
 
+-- restates 1411: whether both are live or both for testing is asked of the helper
 create or replace function public.interworkspace_pair(p_seller uuid, p_buyer uuid, p_quote boolean, p_member uuid default null, p_supplier uuid default null)
 returns table (billing_link_id uuid, member_id uuid, party_link_id uuid, supplier_id uuid)
 language plpgsql security definer set search_path = '' as $fn$
@@ -68,6 +69,7 @@ revoke execute on function public.interworkspace_pair(uuid, uuid, boolean, uuid,
 -- Delivers one issued invoice to the linked business its customer is, once: to p_business_id, or to the only one linked. What
 -- was delivered first, the invoice or a credit note of it, decides where the others go.
 drop function if exists public.deliver_linked_invoice_v1(uuid, uuid);
+-- restates 1385: the choice among several businesses, and the business of the first delivery
 create or replace function public.deliver_linked_invoice_v1(p_invoice_id uuid, p_request_id uuid, p_business_id uuid default null)
 returns jsonb language plpgsql security definer set search_path = '' as $fn$
 declare
@@ -146,6 +148,7 @@ grant execute on function public.deliver_linked_invoice_v1(uuid, uuid, uuid) to 
 -- Where each invoice of the business was delivered first and when, for whoever issues invoices; one that is not in the answer
 -- was not delivered. A business that is gone is named as the invoice names its customer.
 drop function if exists public.invoice_link_deliveries_v1(uuid);
+-- restates 1385: the business beside the day
 create or replace function public.invoice_link_deliveries_v1(p_workspace_id uuid)
 returns table (invoice_id uuid, delivered_at timestamptz, business_id uuid, business text)
 language plpgsql stable security definer set search_path = '' as $fn$

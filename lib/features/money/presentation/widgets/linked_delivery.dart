@@ -177,11 +177,11 @@ class _LinkedBusinessQuestion extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Column(
-    key: ValueKey('linked-delivery-question-$memberId'),
     crossAxisAlignment: CrossAxisAlignment.stretch,
     children: [
       Text(context.l10n.linkedDeliveryWhich),
       AppRadioRows<String?>(
+        key: ValueKey('linked-delivery-question-$memberId'),
         rows: [
           for (final b in businesses)
             AppRadioRow(value: b.id, key: ValueKey('linked-delivery-$memberId-${b.id}'), title: Text(b.name)),
@@ -225,7 +225,7 @@ class LinkedDeliveryRun {
        _sending = LinkedSending(context) {
     if (customer != null) _choice.sent(customer, document: _document);
     final links = ref.read(linkedCustomersProvider(_workspaceId));
-    final deliveries = ref.read(linkedInvoiceDeliveriesProvider(_workspaceId)).settled ?? const {};
+    final deliveries = ref.read(linkedInvoiceDeliveriesProvider(_workspaceId)).settled ?? const {}; // empty-ok: unread, the server keeps a credit note to the business of its invoice
     // links that could not be read are no links here: the form showed no line, and the invoice is issued as ever
     final read = links.settled ?? (links.isLoading ? null : const <String, List<BillingPartyLink>>{});
     if (read == null) return;
