@@ -24665,6 +24665,138 @@
   "@employmentToday": {
     "description": "heading of the terms in force today"
   },
+  "endMembership": "End membership",
+  "@endMembership": {
+    "description": "the row on a member's page and the button of its task: ends the membership of that person"
+  },
+  "endMembershipCustomerAlready": "{name} is a customer as well, and stays one.",
+  "@endMembershipCustomerAlready": {
+    "description": "instead of the question, for somebody who has a billing record already",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "endMembershipCustomerAsk": "Still a customer?",
+  "@endMembershipCustomerAsk": {
+    "description": "the question in the task that ends a membership"
+  },
+  "endMembershipCustomerNo": "No",
+  "@endMembershipCustomerNo": {
+    "description": "an answer: the person who leaves is no customer"
+  },
+  "endMembershipCustomerNoNote": "You can still decide this later, on this page.",
+  "@endMembershipCustomerNoNote": {
+    "description": "under the answer no"
+  },
+  "endMembershipCustomerUnread": "Whether {name} can stay a customer could not be read. You can end the membership all the same and decide this later.",
+  "@endMembershipCustomerUnread": {
+    "description": "instead of the question, when the facts could not be read",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "endMembershipCustomerYes": "Yes, keep as a customer",
+  "@endMembershipCustomerYes": {
+    "description": "an answer: the person who leaves stays a customer"
+  },
+  "endMembershipCustomerYesNote": "Can still be invoiced, on the same record. This gives no access and no bookings.",
+  "@endMembershipCustomerYesNote": {
+    "description": "under the answer yes, and in the task that keeps somebody who left as a customer"
+  },
+  "endMembershipDone": "{name} is no longer a member.",
+  "@endMembershipDone": {
+    "description": "said after a membership was ended",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "endMembershipDoneCustomer": "{name} is no longer a member, and stays a customer.",
+  "@endMembershipDoneCustomer": {
+    "description": "said after a membership was ended and the person kept as a customer",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "endMembershipEnds": "The membership ends today. From then on {name} can no longer open this space, use a badge here or make a booking. A change of plan or a pause that was planned is dropped.",
+  "@endMembershipEnds": {
+    "description": "what ends with the membership",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "endMembershipNotYetCustomer": "{name} has left, and is not a customer yet.",
+  "@endMembershipNotYetCustomer": {
+    "description": "the membership ended, the choice to stay a customer did not go through; the cause follows",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "endMembershipRefused": "The membership was not ended.",
+  "@endMembershipRefused": {
+    "description": "the server refused the end of a membership; a sentence with the cause follows"
+  },
+  "endMembershipRow": "They leave the space. What is already invoiced stays.",
+  "@endMembershipRow": {
+    "description": "under the row that ends a membership"
+  },
+  "endMembershipStays": "Issued invoices and open amounts stay as they are. Bookings already made stay too, until somebody cancels them.",
+  "@endMembershipStays": {
+    "description": "what stays after the membership ended"
+  },
+  "endMembershipTitle": "End the membership of {name}?",
+  "@endMembershipTitle": {
+    "description": "the title of the task that ends a membership",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "endMembershipUnknown": "No answer came, so it is not known whether the membership ended. Check the connection and try again.",
+  "@endMembershipUnknown": {
+    "description": "the end of a membership got no answer"
+  },
+  "endMembershipWaits": "A validator decides this first. Until then {name} stays a member.",
+  "@endMembershipWaits": {
+    "description": "the end of a membership waits for a decision",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "endMembershipWaitsChoice": "The choice to stay a customer waits with it. If the request is refused, it is dropped.",
+  "@endMembershipWaitsChoice": {
+    "description": "under the line that a validator decides, when the person stays a customer"
+  },
+  "endMembershipWaitsNoChoice": "The choice to stay a customer was not saved yet.",
+  "@endMembershipWaitsNoChoice": {
+    "description": "a validator decides the leaving, and the choice to stay a customer did not go through; the cause follows"
+  },
+  "endMembershipWhyBoth": "Yes is proposed because an invoice is still open and an order is still running.",
+  "@endMembershipWhyBoth": {
+    "description": "why yes is preset"
+  },
+  "endMembershipWhyInvoice": "Yes is proposed because an invoice is still open.",
+  "@endMembershipWhyInvoice": {
+    "description": "why yes is preset"
+  },
+  "endMembershipWhyOrder": "Yes is proposed because an order is still running.",
+  "@endMembershipWhyOrder": {
+    "description": "why yes is preset"
+  },
   "engagementBilledOn": "Billed on",
   "@engagementBilledOn": {
     "description": "service engagements (#4178)"
@@ -31585,6 +31717,44 @@
         "type": "int"
       }
     }
+  },
+  "formerMemberBringBack": "Bring back as a customer",
+  "@formerMemberBringBack": {
+    "description": "on the page of somebody who left and whose billing record is archived: the row and the button"
+  },
+  "formerMemberIsCustomer": "Still a customer",
+  "@formerMemberIsCustomer": {
+    "description": "on the page of somebody who left and is a customer"
+  },
+  "formerMemberKeep": "Keep as a customer",
+  "@formerMemberKeep": {
+    "description": "on the page of somebody who left: the row and the button that make them a customer"
+  },
+  "formerMemberKeepTitle": "Keep {name} as a customer?",
+  "@formerMemberKeepTitle": {
+    "description": "the title of the task that makes somebody who left a customer",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "formerMemberKept": "{name} is a customer now.",
+  "@formerMemberKept": {
+    "description": "said after somebody who left was made a customer",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "formerMemberStaysEnded": "The membership stays ended.",
+  "@formerMemberStaysEnded": {
+    "description": "in the task that makes somebody who left a customer"
+  },
+  "formerMemberUnread": "Whether this person is a customer could not be read.",
+  "@formerMemberUnread": {
+    "description": "on the page of somebody who left, when the server did not answer"
   },
   "frEReportingBlocked": "The France e-reporting was not written: these documents cannot be sorted from what they froze at issue: {documents}. Record the customer's capacity, then correct them with a credit note and a new invoice; the originals are never edited.",
   "@frEReportingBlocked": {

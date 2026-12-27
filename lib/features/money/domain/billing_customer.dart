@@ -12,6 +12,7 @@ import '../../../core/failure/app_failure.dart';
 import '../../../core/parties/customer_capacity.dart';
 import 'customer_address.dart';
 import 'customer_group.dart';
+import 'former_member_facts.dart';
 import 'payment_method.dart';
 import 'sales_policy.dart';
 
@@ -19,6 +20,7 @@ import 'sales_policy.dart';
 // repository, so its readers need no second import for them
 export 'customer_address.dart' show CustomerAddress, CustomerAddressDraft, CustomerAddressRepository, validateCustomerAddress;
 export 'customer_group.dart' show CustomerGroup, CustomerGroupRepository, OfferedCustomerGroups, validateCustomerGroup;
+export 'former_member_facts.dart' show FormerMemberFacts, FormerMemberRecord;
 export 'payment_method.dart' show PaymentMethod;
 
 /// What a customer is billed under, and how to reach them.
@@ -339,6 +341,19 @@ abstract class BillingCustomerRepository {
     required int expectedRevision,
     required String requestId,
     bool? keepAccess,
+  });
+
+  /// What decides whether the member [memberId], who leaves or left, is proposed as a customer.
+  Future<FormerMemberFacts> formerMemberFacts(String workspaceId, String memberId);
+
+  /// Keeps [memberId], who left, as a customer on the same record, when the billing record is still at [expectedRevision]
+  /// (0: there was none). True when a validator still decides the leaving: the choice then waits with it. The same
+  /// [requestId] again answers the first time.
+  Future<bool> staysCustomer(
+    String workspaceId,
+    String memberId, {
+    required int expectedRevision,
+    required String requestId,
   });
 
   /// Edits the fields of [draft] on [subjectId], when the stored revision is
