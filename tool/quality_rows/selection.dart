@@ -22,8 +22,7 @@
 //              (test/ux/role_walk_*)
 //   reservations  test/features/reservations/ (#4746: "money a-m and reservations" hit its
 //              30-minute limit three times on 9 Dec 2026), test/a11y/ and
-//              test/app/shell/ (moved from core by measured weight), the demo
-//              files from "demo_s" up to "demo_studio" (by measured memory), and the desk
+//              test/app/shell/ (moved from core by measured weight), and the desk
 //              guards of the other feature pages and the settings pages
 //              (test/ux/desk_guard_rest_pages*, desk_guard_settings_pages*)
 //   money2     test/features/money/ files named n..z, me/ and auth/, and the
@@ -41,7 +40,7 @@
 // 9-13 for the others). Its files are split by name, which a new file
 // falls on by rule: names before "demo_h" stay in core, "demo_h" up to
 // "demo_m" run in gate, "demo_m" up to "demo_s" in workspace, and "demo_s"
-// up to "demo_studio" in reservations, "demo_studio" on in core. They left workspace on 26 Dec 2026: the runner of workspace
+// up to "demo_studio" in gate again, "demo_studio" on in core. They left workspace on 26 Dec 2026: the runner of workspace
 // was down to 900 MB of free memory, that of core kept about 4 GB. In that
 // run (51882544595) workspace carried 1,629 test-seconds, 833 of them demo
 // files, and core 1,389; the 449 seconds from "demo_s" on give workspace
@@ -50,6 +49,8 @@
 // took 11 (run 52015020980): the same files moved on to reservations that day,
 // which then kept 699 MB, and core more than 4 GB (run 52021668578). So the two
 // share them since 27 Dec: 40 files in reservations, 57 in core.
+// Reservations still fell to 810 and 685 MB in batches 307 and 308, while gate
+// kept more than 4 GB and took 8 minutes of a train: its 40 files moved there.
 //
 // #3166 — six shards, split by measured file times (run 41369658767: about
 // 10,300 file-seconds; the shard wall clock is about that divided by 2.8):

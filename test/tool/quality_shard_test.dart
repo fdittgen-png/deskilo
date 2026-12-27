@@ -157,8 +157,8 @@ void main() {
       expect(shardOf('test/core/demo/demo_l_test.dart'), gateShard);
       expect(shardOf('test/core/demo/demo_m_test.dart'), workspaceShard);
       expect(shardOf('test/core/demo/demo_r_test.dart'), workspaceShard);
-      expect(shardOf('test/core/demo/demo_s_test.dart'), reservationsShard);
-      expect(shardOf('test/core/demo/demo_stopped_test.dart'), reservationsShard);
+      expect(shardOf('test/core/demo/demo_s_test.dart'), gateShard);
+      expect(shardOf('test/core/demo/demo_stopped_test.dart'), gateShard);
       expect(shardOf('test/core/demo/demo_studio_a_test.dart'), coreShard);
       expect(shardOf('test/core/demo/demo_z_test.dart'), coreShard);
       expect(shardOf('test/core/demo/task_walks_test.dart'), coreShard);
