@@ -499,7 +499,7 @@ Un account può appartenere a molti spazi. Ogni spazio le dà un profilo: il suo
 
 **Da sapere**
 
-- Uno spazio con un gemello di prova mostra una sola riga che si apre in due scelte, **Prova — per esercitarsi** e **Reale — le fatture sono dovute**. Tocchi quella che vuole; il segno di spunta la segue.
+- Uno spazio con un gemello di prova mostra una sola riga che si apre in due scelte, **Attività di prova** e **Attività reale**. Tocchi quella che vuole; il segno di spunta la segue.
 - Tutto ciò che vede nell'app appartiene allo spazio attivo.
 - Il suo account, la sua foto e la sua lingua non fanno parte di un profilo: sono in Io e sono uguali ovunque.
 
