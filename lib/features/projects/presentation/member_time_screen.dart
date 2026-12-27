@@ -8,7 +8,9 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/i18n/format_controller.dart';
 import '../../../core/l10n/context_l10n.dart';
+import '../../../core/navigation/address_query.dart';
 import '../../../core/state/settled_value.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/time/business_calendar.dart';
@@ -18,13 +20,16 @@ import '../../../core/ui/empty_state.dart';
 import '../../../core/ui/kit/page_bar.dart';
 import '../../workspace/providers/workspace_providers.dart';
 import '../domain/member_time.dart';
+import '../domain/project_work_filter.dart';
 import '../providers/member_time_providers.dart';
 import '../providers/time_draft_providers.dart';
 import 'member_time_cards.dart';
 import 'member_time_form.dart';
 import 'member_timer.dart';
 import 'member_timer_changes.dart';
+import 'project_period_field.dart';
 import 'project_places_part.dart';
+import 'project_time_words.dart';
 import 'project_words.dart';
 
 /// A member's own time in the current workspace.
@@ -101,6 +106,8 @@ class MemberTimeScreen extends ConsumerWidget {
   /// What the server has of the person in [book]: their time and their events.
   List<Widget> _read(BuildContext context, WidgetRef ref, String w, MemberTimeBook book) {
     final l10n = context.l10n;
+    final period = ProjectWorkPeriod.read((key) => addressQuery(context, key));
+    final times = [for (final time in book.newestFirst) if (period.holds(time.day)) time];
 
     /// Starts the timer for what was done or is to do; null where the project takes no time.
     VoidCallback? again(String project, String label) => book.project(project)?.open ?? false
@@ -129,6 +136,21 @@ class MemberTimeScreen extends ConsumerWidget {
                   onPressed: () => _open(context, ref, w, book),
                 ),
         ),
+        if (book.times.isNotEmpty) ...[
+          ProjectPeriodField(period: period, onChanged: (period) => setAddressQuery(context, period.query)),
+          if (times.isEmpty)
+            Padding(
+              padding: const EdgeInsets.symmetric(vertical: AppSpacing.sm),
+              child: Text(l10n.projectWorkNoneFound, key: const ValueKey('member-time-none-found')),
+            )
+          else
+            // time that waits or came back counts for nothing yet: it is in no total
+            Text(
+              '${l10n.dataReportColumnHours}: ${projectTimeText(l10n, appFormatOf(context), memberMinutesPosted(times))}'
+              ' · ${l10n.projectWorkByDay}',
+              key: const ValueKey('member-time-total'),
+            ),
+        ],
         if (book.times.isEmpty)
           EmptyState(
             key: const ValueKey('member-time-none'),
@@ -136,7 +158,7 @@ class MemberTimeScreen extends ConsumerWidget {
             title: l10n.projectsTimelineEmpty,
             subtitle: l10n.memberTimeNoneHow,
           ),
-        for (final time in book.newestFirst)
+        for (final time in times)
           MemberTimeCard(
             workspaceId: w,
             time: time,

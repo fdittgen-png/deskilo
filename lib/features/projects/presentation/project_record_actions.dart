@@ -158,13 +158,14 @@ mixin ProjectRecordActions<T extends ConsumerStatefulWidget> on ConsumerState<T>
 
   /// Opens the choice of the work of [project] of [book] that goes on an invoice, and then what the person went on to:
   /// the new draft in the invoice editor, a draft that stood before, or an order that is invoiced already. With [milestone] the work of that one
-  /// is ticked and nothing else.
+  /// is ticked and nothing else, with [only] the entries of these ids.
   Future<void> chooseWork(
     String w,
     ProjectBook book,
     Project project,
     ProjectContacts contacts, {
     String? milestone,
+    Set<String>? only,
   }) async {
     if (busy || shownSpace != w) return;
     final next = await openProjectInvoice(
@@ -173,7 +174,9 @@ mixin ProjectRecordActions<T extends ConsumerStatefulWidget> on ConsumerState<T>
       book: book,
       project: project,
       contacts: contacts,
-      request: _invoiceAsked..milestone = milestone,
+      request: _invoiceAsked
+        ..milestone = milestone
+        ..only = only,
     );
     if (!mounted || shownSpace != w) return;
     switch (next) {

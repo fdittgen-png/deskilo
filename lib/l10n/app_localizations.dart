@@ -68070,6 +68070,138 @@ abstract class AppLocalizations {
   /// **'This time counts in no total until it is accepted.'**
   String get projectWaitingHelp;
 
+  /// The period of a list of work that is not narrowed; a press chooses the days.
+  ///
+  /// In en, this message translates to:
+  /// **'All dates'**
+  String get projectWorkAllDates;
+
+  /// Names, in an exported file, what the days of the list are.
+  ///
+  /// In en, this message translates to:
+  /// **'Basis'**
+  String get projectWorkBasis;
+
+  /// A total over the work shown.
+  ///
+  /// In en, this message translates to:
+  /// **'Billable hours'**
+  String get projectWorkBillableHours;
+
+  /// What the totals of a list of work count by.
+  ///
+  /// In en, this message translates to:
+  /// **'By work day'**
+  String get projectWorkByDay;
+
+  /// A total and a column over the work shown.
+  ///
+  /// In en, this message translates to:
+  /// **'Cost before VAT'**
+  String get projectWorkCost;
+
+  /// A column of the exported work, for costs recorded with VAT.
+  ///
+  /// In en, this message translates to:
+  /// **'Cost with VAT'**
+  String get projectWorkCostWithVat;
+
+  /// Saves the work shown as a file.
+  ///
+  /// In en, this message translates to:
+  /// **'Export (CSV)'**
+  String get projectWorkExport;
+
+  /// The button that opens the filters of a project’s work on a phone; count is how many are set.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{Filter} one{Filter ({count})} other{Filter ({count})}}'**
+  String projectWorkFilters(int count);
+
+  /// The period of a list of work that has no last day.
+  ///
+  /// In en, this message translates to:
+  /// **'From {day}'**
+  String projectWorkFrom(String day);
+
+  /// Stands in a filter for a milestone or a person that is gone.
+  ///
+  /// In en, this message translates to:
+  /// **'No longer there'**
+  String get projectWorkGone;
+
+  /// Opens the choice of work for an invoice with the ticked rows; count is how many are ticked.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{Invoice selected} one{Invoice selected ({count})} other{Invoice selected ({count})}}'**
+  String projectWorkInvoiceSelected(int count);
+
+  /// Under the totals of the work shown: what has a day after today.
+  ///
+  /// In en, this message translates to:
+  /// **'Planned for later and not counted: {time}, {amount}'**
+  String projectWorkLater(String time, String amount);
+
+  /// Said above the work of a project when the filter names a milestone that is gone.
+  ///
+  /// In en, this message translates to:
+  /// **'This milestone is no longer there.'**
+  String get projectWorkMilestoneGone;
+
+  /// A column of the exported work.
+  ///
+  /// In en, this message translates to:
+  /// **'Minutes'**
+  String get projectWorkMinutes;
+
+  /// A total over the work shown, before VAT.
+  ///
+  /// In en, this message translates to:
+  /// **'Net sales'**
+  String get projectWorkNet;
+
+  /// Said under the totals of a project’s work to a person who may not see purchases.
+  ///
+  /// In en, this message translates to:
+  /// **'Work done by suppliers is not in this list. You need the right to purchases to see it.'**
+  String get projectWorkNoSuppliers;
+
+  /// Shown when work was recorded and the filters keep none of it.
+  ///
+  /// In en, this message translates to:
+  /// **'No work matches these filters.'**
+  String get projectWorkNoneFound;
+
+  /// Why a row of a project’s work cannot be ticked.
+  ///
+  /// In en, this message translates to:
+  /// **'Only time and sales go on an invoice.'**
+  String get projectWorkNotOnInvoice;
+
+  /// Said above the work of a project when the filter names a person who left.
+  ///
+  /// In en, this message translates to:
+  /// **'This person is no longer on the project.'**
+  String get projectWorkPersonGone;
+
+  /// A column of the exported work: for one hour or one piece.
+  ///
+  /// In en, this message translates to:
+  /// **'Price before VAT'**
+  String get projectWorkPrice;
+
+  /// Narrows a list of work to the days of the present week.
+  ///
+  /// In en, this message translates to:
+  /// **'This week'**
+  String get projectWorkThisWeek;
+
+  /// The period of a list of work that has no first day.
+  ///
+  /// In en, this message translates to:
+  /// **'Until {day}'**
+  String projectWorkUntil(String day);
+
   /// Chip that adds an entry of a kind (time, sale, purchase, partner) to the open project.
   ///
   /// In en, this message translates to:

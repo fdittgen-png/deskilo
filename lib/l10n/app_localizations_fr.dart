@@ -44735,6 +44735,100 @@ class AppLocalizationsFr extends AppLocalizations {
       'Ce temps ne compte dans aucun total tant qu’il n’est pas accepté.';
 
   @override
+  String get projectWorkAllDates => 'Toutes les dates';
+
+  @override
+  String get projectWorkBasis => 'Base';
+
+  @override
+  String get projectWorkBillableHours => 'Heures facturables';
+
+  @override
+  String get projectWorkByDay => 'Par jour de travail';
+
+  @override
+  String get projectWorkCost => 'Coût HT';
+
+  @override
+  String get projectWorkCostWithVat => 'Coût TTC';
+
+  @override
+  String get projectWorkExport => 'Exporter (CSV)';
+
+  @override
+  String projectWorkFilters(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Filtrer ($count)',
+      one: 'Filtrer ($count)',
+      zero: 'Filtrer',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String projectWorkFrom(String day) {
+    return 'À partir du $day';
+  }
+
+  @override
+  String get projectWorkGone => 'N’existe plus';
+
+  @override
+  String projectWorkInvoiceSelected(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Facturer la sélection ($count)',
+      one: 'Facturer la sélection ($count)',
+      zero: 'Facturer la sélection',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String projectWorkLater(String time, String amount) {
+    return 'Prévu pour plus tard et non compté : $time, $amount';
+  }
+
+  @override
+  String get projectWorkMilestoneGone => 'Ce jalon n’existe plus.';
+
+  @override
+  String get projectWorkMinutes => 'Minutes';
+
+  @override
+  String get projectWorkNet => 'Ventes HT';
+
+  @override
+  String get projectWorkNoSuppliers =>
+      'Le travail des fournisseurs n’est pas dans cette liste. Il faut le droit aux achats pour le voir.';
+
+  @override
+  String get projectWorkNoneFound =>
+      'Aucun travail ne correspond à ces filtres.';
+
+  @override
+  String get projectWorkNotOnInvoice =>
+      'Seuls le temps et les ventes vont sur une facture.';
+
+  @override
+  String get projectWorkPersonGone =>
+      'Cette personne n’est plus sur le projet.';
+
+  @override
+  String get projectWorkPrice => 'Prix HT';
+
+  @override
+  String get projectWorkThisWeek => 'Cette semaine';
+
+  @override
+  String projectWorkUntil(String day) {
+    return 'Jusqu’au $day';
+  }
+
+  @override
   String projectsAddKind(String kind) {
     return '+ $kind';
   }
