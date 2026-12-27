@@ -160,6 +160,8 @@ class RouteEnv implements AccessContext {
     final rights = ref.read(openRightsProvider);
     final refused = refusal();
     if (refused == null ? rights.business : rights.whole) return refused == null ? null : away(refused);
+    // The page the app opens on says itself that the business or the membership could not be read, and offers the help.
+    if (path == kDefaultHome && !rights.business && rights.error != null) return null;
     ref.read(pageWaitsProvider).hold(path, () => refusedOrWaits(path, refusal, away));
     return null;
   }
