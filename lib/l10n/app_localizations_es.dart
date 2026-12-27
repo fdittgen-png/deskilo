@@ -53999,7 +53999,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get searchWordsFunctionProjectTime =>
-      'hoja de horas, horas, tiempo de trabajo, anotar horas';
+      'hoja de horas, horas, tiempo de trabajo, anotar horas, informe de horas';
 
   @override
   String get searchWordsFunctionPromotions => 'rebajas, oferta, descuento';

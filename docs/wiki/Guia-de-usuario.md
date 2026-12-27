@@ -9405,6 +9405,34 @@ Usted acordó con un cliente qué entrega un proyecto y para cuándo, quizá cad
 
 **Véase también:** [Llevar un proyecto de cliente](#llevar-un-proyecto-de-cliente) · [Planificar un proyecto](#planificar-un-proyecto)
 
+<!-- anchor: user.invoicing.project-report -->
+### El trabajo de un proyecto como informe
+
+**Público:** Propietario · Administrador/a de facturación
+
+Usted quiere saber qué se hizo en un proyecto en una semana o un mes, quién lo hizo y para qué parte, entregarlo al cliente o facturarlo. La lista del trabajo lo responde: acótela, lea lo que suma y después imprímala, expórtela o factúrela.
+
+**Pasos**
+
+1. Abra un proyecto y toque **Trabajo**.
+2. Acote la lista: toque **Esta semana**, o **Todas las fechas** para elegir los días. **Persona**, **Hito**, **Tipo** y **Estado** la acotan más. En un teléfono están detrás de **Filtrar**, que indica cuántos hay puestos.
+3. Lea los totales encima de las filas: **Horas**, **Horas facturables** y **Ventas netas**.
+4. Toque **Imprimir (PDF)** para una hoja con estas filas y sus totales, o **Exportar (CSV)** para un archivo que abre una hoja de cálculo.
+5. Para facturar, marque el trabajo y toque **Facturar la selección**. La elección de lo que va en la factura se abre con estas filas marcadas.
+6. **Borrar filtros** devuelve toda la lista.
+
+**Conviene saber**
+
+- **Los totales son de las filas mostradas**, no de todo el proyecto. Sin filtro son las cifras del resumen.
+- **Por día de trabajo.** El trabajo cuenta en el día en que se hizo, no en el día en que se registró o se facturó. Lo previsto para un día posterior no se cuenta; una línea debajo dice cuánto es.
+- **Solo se puede marcar el trabajo terminado**, es decir, el que está en el estado **Por facturar**. Una fila que no se puede marcar dice por qué.
+- **Hito** está mientras el negocio use hitos. Un filtro de un hito o de una persona que ya no existe lo dice y deja la lista vacía.
+- **Quién ve qué.** **Imprimir (PDF)** y **Exportar (CSV)** necesitan el permiso **Exportar contabilidad y datos**. **Coste sin IVA** y el trabajo de los proveedores están con el permiso **Registrar facturas de proveedor**, en la página y en papel.
+- La dirección de la página guarda los filtros: un enlace que comparta abre la misma lista para quien pueda verla.
+- **Para su propio tiempo**, la página **Tiempo** tiene la misma elección de días. Dice cuántas horas de los días mostrados cuentan; el tiempo que aún espera respuesta no cuenta.
+
+**Véase también:** [Llevar un proyecto de cliente](#llevar-un-proyecto-de-cliente) · [Hitos y precios fijos](#hitos-y-precios-fijos) · [Registrar su tiempo](#registrar-su-tiempo-en-un-proyecto)
+
 <!-- anchor: user.invoicing.open -->
 ### Seguir una factura
 

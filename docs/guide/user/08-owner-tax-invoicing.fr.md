@@ -1284,6 +1284,34 @@ Vous avez convenu avec un client de ce qu'un projet livre et pour quand, peut-ê
 
 **Voir aussi:** [Mener un projet client](help:user.invoicing.projects) · [Planifier un projet](help:user.invoicing.project-schedule)
 
+<!-- anchor: user.invoicing.project-report -->
+### Le travail d'un projet sous forme de rapport
+
+**Public:** Propriétaire · Administrateur·rice facturation
+
+Vous voulez savoir ce qui a été fait sur un projet en une semaine ou un mois, par qui et pour quelle partie, le remettre au client ou le facturer. La liste du travail y répond : restreignez-la, lisez ce qu'elle représente, puis imprimez-la, exportez-la ou facturez-la.
+
+**Étapes**
+
+1. Ouvrez un projet et touchez **Travail**.
+2. Restreignez la liste : touchez **Cette semaine**, ou **Toutes les dates** pour choisir les jours. **Personne**, **Jalon**, **Type** et **État** la restreignent davantage. Sur un téléphone, ils se trouvent derrière **Filtrer**, qui indique combien sont actifs.
+3. Lisez les totaux au-dessus des lignes : **Heures**, **Heures facturables** et **Ventes HT**.
+4. Touchez **Imprimer (PDF)** pour une feuille avec ces lignes et leurs totaux, ou **Exporter (CSV)** pour un fichier qu'un tableur ouvre.
+5. Pour facturer, cochez le travail et touchez **Facturer la sélection**. Le choix de ce qui va sur la facture s'ouvre avec ces lignes cochées.
+6. **Effacer les filtres** ramène toute la liste.
+
+**Bon à savoir**
+
+- **Les totaux sont ceux des lignes affichées**, pas de tout le projet. Sans filtre, ce sont les chiffres de l'aperçu.
+- **Par jour de travail.** Le travail compte au jour où il a été fait, pas au jour où il a été saisi ou facturé. Ce qui est prévu pour un jour ultérieur n'est pas compté ; une ligne en dessous dit combien c'est.
+- **Seul le travail terminé peut être coché**, c'est-à-dire celui dans l'état **À facturer**. Une ligne qui ne peut pas être cochée dit pourquoi.
+- **Jalon** est là tant que l'entreprise utilise les jalons. Un filtre sur un jalon ou une personne qui n'existe plus le dit et laisse la liste vide.
+- **Qui voit quoi.** **Imprimer (PDF)** et **Exporter (CSV)** demandent le droit **Exporter la comptabilité et les données**. **Coût HT** et le travail des fournisseurs sont là avec le droit **Saisir les factures fournisseur**, sur la page comme sur papier.
+- L'adresse de la page garde les filtres : un lien que vous partagez ouvre la même liste pour qui a le droit de la voir.
+- **Pour votre propre temps**, la page **Temps** a le même choix de jours. Elle dit combien d'heures des jours affichés comptent ; le temps qui attend encore une réponse ne compte pas.
+
+**Voir aussi:** [Mener un projet client](help:user.invoicing.projects) · [Jalons et prix fixes](help:user.invoicing.project-milestones) · [Saisir votre temps](help:user.invoicing.project-time)
+
 <!-- anchor: user.invoicing.open -->
 ### Suivre une facture
 

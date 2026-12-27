@@ -9405,6 +9405,34 @@ You agreed with a customer what a project delivers and by when, perhaps each par
 
 **See also:** [Run a customer project](#run-a-customer-project) · [Plan a project](#plan-a-project)
 
+<!-- anchor: user.invoicing.project-report -->
+### The work of a project as a report
+
+**Audience:** Owner · Billing administrator
+
+You want to know what was done on a project in a week or a month, by whom and for which part, hand that to the customer, or bill it. The list of the work answers it: narrow it, read what it comes to, then print it, export it or invoice it.
+
+**Steps**
+
+1. Open a project and tap **Work**.
+2. Narrow the list: tap **This week**, or **All dates** to choose the days. **Person**, **Milestone**, **Kind** and **State** narrow it further. On a phone these are behind **Filter**, which shows how many are set.
+3. Read the totals above the rows: **Hours**, **Billable hours** and **Net sales**.
+4. Tap **Print (PDF)** for a sheet with these rows and their totals, or **Export (CSV)** for a file a spreadsheet opens.
+5. To bill, tick the work and tap **Invoice selected**. The choice of what goes on the invoice opens with these rows ticked.
+6. **Clear filters** brings the whole list back.
+
+**Good to know**
+
+- **The totals are of the rows shown**, not of the whole project. Without a filter they are the figures of the overview.
+- **By work day.** Work counts on the day it was done, not on the day it was recorded or invoiced. What is planned for a later day is not counted; a line below says how much it is.
+- **Only finished work can be ticked**, that is work in the state **To invoice**. A row that cannot be ticked says why.
+- **Milestone** is there while the business uses milestones. A filter for a milestone or a person that is gone says so and leaves the list empty.
+- **Who sees what.** **Print (PDF)** and **Export (CSV)** need the right **Export accounting and data**. **Cost before VAT** and the work of suppliers are there with the right **Capture supplier bills**, on the page and on paper.
+- The address of the page keeps the filters: a link you share opens the same list for whoever may see it.
+- **For your own time**, the page **Time** has the same choice of days. It says how many hours of the days shown count; time that still waits for an answer does not.
+
+**See also:** [Run a customer project](#run-a-customer-project) · [Milestones and fixed prices](#milestones-and-fixed-prices) · [Record your time](#record-your-time-on-a-project)
+
 <!-- anchor: user.invoicing.open -->
 ### Follow one invoice
 

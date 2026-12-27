@@ -82224,7 +82224,7 @@ abstract class AppLocalizations {
   /// everyday words that lead the search to the function projectTime
   ///
   /// In en, this message translates to:
-  /// **'timesheet, hours, work time, record hours'**
+  /// **'timesheet, hours, work time, record hours, hours report'**
   String get searchWordsFunctionProjectTime;
 
   /// never shown: everyday words, separated by commas, that lead the search to the function "Promotional prices"; words a person would type, not a translation

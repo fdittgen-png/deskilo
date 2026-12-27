@@ -54183,7 +54183,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get searchWordsFunctionProjectTime =>
-      'Stundenzettel, Stunden, Arbeitszeit, Zeiterfassung';
+      'Stundenzettel, Stunden, Arbeitszeit, Zeiterfassung, Stundenbericht';
 
   @override
   String get searchWordsFunctionPromotions =>

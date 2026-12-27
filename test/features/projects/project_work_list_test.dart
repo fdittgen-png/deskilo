@@ -2,6 +2,7 @@
 //
 // The work list of a project on its page: the filters in the address, the totals, what is said when nothing is left, the
 // file and the way to an invoice with the ticked rows.
+import 'package:deskilo/core/help/help_dot.dart';
 import 'package:deskilo/core/time/clock.dart';
 import 'package:deskilo/core/ui/form_choice_controls.dart';
 import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
@@ -80,6 +81,15 @@ void main() {
     await settle(tester);
     expect(_address(tester).toString(), _work);
     expect(_rows(tester), hasLength(4));
+  });
+
+  testWidgets('a help symbol opens the part of the guide about the list', (tester) async {
+    for (final width in [390.0, 1440.0]) {
+      await _open(tester, width: width);
+      final dot = find.descendant(of: _key('project-work-filters'), matching: find.byType(HelpDot));
+      expect(tester.widget<HelpDot>(dot).anchor, 'user.invoicing.project-report');
+      await tester.pumpWidget(const SizedBox.shrink());
+    }
   });
 
   testWidgets('a link opens the list as it was narrowed', (tester) async {

@@ -120,6 +120,31 @@ void main() {
         _missing(milestones, _section(language, anchor: '<!-- anchor: user.invoicing.project-milestones -->')),
         isEmpty,
       );
+      final report = [
+        l10n.projectsTabWork,
+        l10n.projectWorkThisWeek,
+        l10n.projectWorkAllDates,
+        l10n.refFacetPerson,
+        l10n.projectMilestoneColumn,
+        l10n.myReservationsColumnKind,
+        l10n.projectMilestoneColumnState,
+        l10n.projectWorkFilters(0),
+        l10n.dataReportColumnHours,
+        l10n.projectWorkBillableHours,
+        l10n.projectWorkNet,
+        l10n.projectWorkCost,
+        l10n.projectWorkPrint,
+        l10n.projectWorkExport,
+        l10n.projectWorkInvoiceSelected(0),
+        l10n.refFilterClear,
+        l10n.invoiceTabToInvoice,
+        l10n.permExportData,
+        l10n.permManagePurchases,
+        l10n.projectsKindTime,
+      ];
+      final said = _section(language, anchor: '<!-- anchor: user.invoicing.project-report -->');
+      expect(_missing(report, said), isEmpty);
+      expect(said, contains('**${l10n.projectWorkByDay}'));
       final project = [l10n.featureProjectTimeTitle, l10n.projectTeamRateSet, l10n.eventOutcomePending];
       expect(_missing(project, _section(language)), isEmpty);
       final request = _section(language, anchor: '<!-- anchor: user.collaborate.accept -->', file: 'user/03-collaborate');

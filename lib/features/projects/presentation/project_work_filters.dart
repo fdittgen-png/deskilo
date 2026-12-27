@@ -6,6 +6,8 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 
+import '../../../core/help/help_anchors_money.dart';
+import '../../../core/help/help_dot.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/ui/board/board_filters.dart';
@@ -146,6 +148,7 @@ class ProjectWorkFilters extends StatelessWidget {
               ),
           ],
           ?clear,
+          HelpDot(l10n.projectsTabWork, anchor: MoneyHelpAnchor.invoicingProjectReport),
         ],
       ),
     );

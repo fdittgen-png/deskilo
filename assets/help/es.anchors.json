@@ -427,6 +427,7 @@
   "user.invoicing.project-time": "Registrar su tiempo en un proyecto",
   "user.invoicing.project-schedule": "Planificar un proyecto",
   "user.invoicing.project-milestones": "Hitos y precios fijos",
+  "user.invoicing.project-report": "El trabajo de un proyecto como informe",
   "user.invoicing.open": "Seguir una factura",
   "user.invoicing.reminders": "Compartir los recordatorios",
   "user.invoicing.payments": "Conciliar un pago recibido",

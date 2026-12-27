@@ -70976,7 +70976,7 @@
   "@searchWordsFunctionProjectSchedule": {
     "description": "never shown: everyday words, separated by commas, that lead the search to the function \"Project schedule\"; words a person would type, not a translation"
   },
-  "searchWordsFunctionProjectTime": "timesheet, hours, work time, record hours",
+  "searchWordsFunctionProjectTime": "timesheet, hours, work time, record hours, hours report",
   "@searchWordsFunctionProjectTime": {
     "description": "everyday words that lead the search to the function projectTime"
   },

@@ -54243,7 +54243,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get searchWordsFunctionProjectTime =>
-      'feuille de temps, heures, temps de travail, saisie des heures';
+      'feuille de temps, heures, temps de travail, saisie des heures, rapport d’heures';
 
   @override
   String get searchWordsFunctionPromotions =>

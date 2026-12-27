@@ -54103,7 +54103,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get searchWordsFunctionProjectTime =>
-      'foglio ore, ore, tempo di lavoro, registrare ore';
+      'foglio ore, ore, tempo di lavoro, registrare ore, rapporto ore';
 
   @override
   String get searchWordsFunctionPromotions => 'saldi, offerta speciale, sconto';
