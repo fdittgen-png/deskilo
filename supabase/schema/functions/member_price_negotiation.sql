@@ -13,9 +13,9 @@ declare
   v_next public.price_negotiations;
 begin
   select * into v_member from public.members where id = p_member_id;
-  if v_member.id is null then raise exception 'unknown member'; end if;
+  if v_member.id is null then raise exception 'unknown member' using errcode = 'DKN01'; end if;
   if not public.may_view_member_negotiations(p_member_id) then
-    raise exception 'not allowed to see this member''s deal';
+    raise exception 'not allowed to see this member''s deal' using errcode = 'DKN01';
   end if;
   select * into v_me from public.members
     where workspace_id = v_member.workspace_id and user_id = auth.uid() and status = 'active';

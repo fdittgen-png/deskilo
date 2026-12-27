@@ -108,6 +108,14 @@ InMemorySessionResources _demoSessionResources(Ref ref, DemoMoney money) {
   return kept;
 }
 
+/// The engagements of a business as they stand now, with those added on a teacher's sheet; those of the seed where the
+/// sessions are read from elsewhere.
+List<PractitionerEngagement> Function(String workspaceId) demoEngagementsNow(Ref ref) =>
+    switch (ref.watch(practitionerEngagementReaderProvider)) {
+      final InMemoryPractitionerEngagements now => now.held,
+      _ => (workspaceId) => demoPractitionerEngagements[workspaceId] ?? const [],
+    };
+
 /// The overrides of the sessions in the business whose money is [money] and whose time zone is named by [zone]; a kept
 /// appointment deposit is treated as [keptTreatment] reads the business's setting ('' : not chosen), and its rooms are
 /// hired out at its [roomRates], read only when a price is asked: the first read of the rentals books them.

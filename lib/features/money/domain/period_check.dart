@@ -195,6 +195,7 @@ class PeriodCheckSection {
     required this.state,
     this.differences = const [],
     this.known = const [],
+    this.toClear = const [],
     this.currencies = const [],
     this.reconstructedBefore = false,
     this.shownUnderProvider = 0,
@@ -234,11 +235,18 @@ class PeriodCheckSection {
       for (final c in r.list('closed_receipts'))
         PeriodCheckFinding.closedReceipt(c),
     ];
+    // The fees stand beside the state in the same way. An amount that is not in the books is a difference; what somebody
+    // has to choose or to ask is none, and is listed apart.
+    final fees = [for (final f in r.list('fees')) PeriodCheckFinding.read(f)];
+    bool open(PeriodCheckFinding f) =>
+        f.reason == PeriodCheckReason.feeKindMissing || f.reason == PeriodCheckReason.feeVatToCheck;
+    final beside = [...closed, ...fees.where((f) => !open(f))];
     return PeriodCheckSection(
       part: part,
-      state: _stateOf(wire, differences, known, currencies, closed),
-      differences: [...differences, ...closed],
+      state: _stateOf(wire, differences, known, currencies, beside),
+      differences: [...differences, ...beside],
       known: known,
+      toClear: [...fees.where(open)],
       currencies: currencies,
       reconstructedBefore: r.boolOr('reconstructed_before', fallback: false),
       notLogged:
@@ -259,19 +267,19 @@ class PeriodCheckSection {
     List<PeriodCheckFinding> differences,
     List<PeriodCheckFinding> known,
     List<PeriodCheckCurrency> currencies,
-    List<PeriodCheckFinding> closed,
+    List<PeriodCheckFinding> beside,
   ) {
     final unknown = [
       ...differences,
       ...known,
-      ...closed,
+      ...beside,
     ].any((f) => !f.understood);
     final contradicts = (wire == PeriodCheckState.clean) != differences.isEmpty;
     final silent =
         wire == PeriodCheckState.clean &&
         currencies.any((c) => !c.owed.addsUp || !(c.unspent?.addsUp ?? true));
     if (unknown || contradicts || silent) return PeriodCheckState.unknown;
-    return wire == PeriodCheckState.clean && closed.isNotEmpty
+    return wire == PeriodCheckState.clean && beside.isNotEmpty
         ? PeriodCheckState.differences
         : wire;
   }
@@ -282,6 +290,9 @@ class PeriodCheckSection {
 
   /// What looks unusual and is right: shown apart, never counted.
   final List<PeriodCheckFinding> known;
+
+  /// What a person has to choose or to ask: shown apart, never counted, and never called right.
+  final List<PeriodCheckFinding> toClear;
   final List<PeriodCheckCurrency> currencies;
 
   /// Whether a figure before the first recorded change was worked out from the documents.
@@ -310,6 +321,7 @@ class PeriodCheckSection {
       state: state,
       differences: kept,
       known: known,
+      toClear: toClear,
       currencies: currencies,
       reconstructedBefore: reconstructedBefore,
       shownUnderProvider: differences.length - kept.length,

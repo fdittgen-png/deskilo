@@ -3880,7 +3880,9 @@ Ein Lieferant, der auch eines Ihrer Mitglieder oder einer Ihrer Rechnungskunden 
 
 Ein Lieferant oder eine Lehrkraft mit eigenem Unternehmen bei DesKilo kann auch mit diesem Unternehmen verknüpft werden, mit dessen Zustimmung. Der Datensatz oder das Blatt der Lehrkraft zeigt es dann unter **Verknüpftes Unternehmen**: siehe [Mit einem verknüpften Unternehmen arbeiten](#mit-einem-verknüpften-unternehmen-arbeiten).
 
-Ist die Verknüpfung einer Lehrkraft mit ihrem Unternehmen bestätigt, können Sie diesem Unternehmen auch erlauben, die von der Lehrkraft bei Ihnen gehaltenen Kurse zu lesen, um Ihnen Rechnungen zu stellen: Schalten Sie an der Verknüpfung der Lehrkraft **Gehaltene Kurse und ihre Stunden mit …** ein. Gelesen wird Monat für Monat jeder gehaltene Kurs (beendet und nicht abgesagt) mit Tag, Zeiten und Leistung sowie die Stunden insgesamt; sonst nichts von Ihrem Unternehmen: kein Raum, keine Teilnehmenden, kein Preis. Schalten Sie es aus, um die Freigabe zurückzunehmen. Im Unternehmen der Lehrkraft erscheinen die Kurse in Ihrem Datensatz als Rechnungskunde unter **Für diesen Kunden gehaltene Kurse**, sobald dieser Kunde mit Ihrem Unternehmen verknüpft ist.
+Ist die Verknüpfung einer Lehrkraft mit ihrem Unternehmen bestätigt, können Sie diesem Unternehmen auch erlauben, die von der Lehrkraft bei Ihnen gehaltenen Kurse zu lesen, um Ihnen Rechnungen zu stellen: Schalten Sie an der Verknüpfung der Lehrkraft **Gehaltene Kurse und ihre Stunden mit …** ein. Gelesen wird Monat für Monat jeder abgeschlossene, für das Unternehmen gehaltene Kurs mit Tag, Zeiten und Leistung sowie die Stunden insgesamt; sonst nichts von Ihrem Unternehmen: kein Raum, keine Teilnehmenden, kein Preis. Schalten Sie es aus, um die Freigabe zurückzunehmen. Im Unternehmen der Lehrkraft erscheinen die Kurse in Ihrem Datensatz als Rechnungskunde unter **Für diesen Kunden gehaltene Kurse**, sobald dieser Kunde mit Ihrem Unternehmen verknüpft ist.
+
+Für ein Unternehmen gehalten sind die Kurse, die die Lehrkraft in einem Tätigkeitsverhältnis mit diesem Unternehmen als Lieferant gegeben hat, innerhalb der Tage dieses Tätigkeitsverhältnisses. Dafür braucht es zweierlei: im Datensatz der Lehrkraft unter **Tätigkeitsverhältnisse** ein Tätigkeitsverhältnis mit diesem Lieferanten, und im Datensatz des Lieferanten dessen eigene Verknüpfung mit dem Unternehmen. Fehlt eines davon, sagt die Verknüpfung der Lehrkraft, was fehlt, mit dem Weg dorthin, und das Unternehmen liest, dass es noch kein Tätigkeitsverhältnis gibt. Der Schalter beginnt mit dem heutigen Tag und zeigt **Geteilt ab …**; unter **Erster geteilter Tag** geben Sie einen früheren Tag ein und wählen **Speichern**. Eine Freigabe aus der Zeit, als noch kein Tag gewählt werden konnte, zählt ab dem Tag, an dem die Verknüpfung bestätigt wurde. Eine beendete und neu angelegte Verknüpfung teilt nichts, bis Sie es wieder einschalten.
 
 <!-- anchor: user.money.customers.billing -->
 ### Rechnungskunden
@@ -3939,7 +3941,7 @@ Wenn ein Kunde, ein Lieferant oder eine Lehrkraft von Ihnen ein Unternehmen ist,
 - **Schreiben.** **Schreiben** im Datensatz schickt eine Nachricht an die Person, die der Verknüpfung zugestimmt hat. Auch das Menü einer Rechnung, eines Auftrags oder einer Lieferantenrechnung hat es; die Nachricht beginnt dann mit der Nummer des Dokuments.
 - **Geschäfte mit diesem Kunden.** Der Datensatz eines Kunden zeigt **Schuldet** (noch offen, vor nicht zugeordneten Zahlungen), **Offene Aufträge** (Entwürfe und bestätigte) und **Neu**; damit beginnen Sie ein Angebot, einen Auftrag oder eine Rechnung für diesen Kunden.
 - **Bestellungen eines verknüpften Unternehmens.** An der Verknüpfung eines Kunden oder Lieferanten übernimmt ein Schalter von selbst, was dieses Unternehmen zu Bestellungen sendet. Er ist anfangs ausgeschaltet: siehe [Von selbst übernehmen, was ein verbundener Betrieb sendet](#von-selbst-übernehmen-was-ein-verbundener-betrieb-sendet).
-- **Was Sie mieten.** Führt ein Unternehmen Sie als verknüpften Kunden, zeigt **Verknüpfte Unternehmen** unter **Was Sie bei verknüpften Unternehmen mieten** jeden Platz, die Zeit und was berechnet wurde. Dafür brauchen Sie das Recht, Einkäufe zu verwalten.
+- **Was Sie mieten.** Führt ein Unternehmen Sie als verknüpften Kunden, zeigt **Verknüpfte Unternehmen** unter **Was Sie bei verknüpften Unternehmen mieten** jeden Platz, der als Vermietung gebucht ist oder für den Miete berechnet wurde, mit der Zeit und dem Betrag, ab dem Tag, an dem die Verknüpfung bestätigt wurde. Dafür brauchen Sie das Recht, Einkäufe zu verwalten.
 - Zum Anfragen brauchen Sie für einen Kunden das Recht, Rechnungskunden zu verwalten, für einen Lieferanten das für Einkäufe und für eine Lehrkraft das für Leistungen.
 - Ein vertippter, benutzter, abgelaufener oder widerrufener Code wird mit denselben Worten abgelehnt. Eine erneute Anfrage nach einer verlorenen Antwort fragt nur einmal; nach einer Ablehnung nehmen Sie einen neuen Code.
 - Jede Seite beendet die Verknüpfung mit **Verknüpfung beenden**. Deren Angaben, das Schreiben aus dem Datensatz und die Liste des Gemieteten enden dann. Ihre Datensätze und Dokumente bleiben.
@@ -10066,6 +10068,7 @@ Was Sie an der Kasse verkaufen, wird hier noch nicht mitgeprüft. Neben dem Erge
 - Fünf Teile werden geprüft: **Kundensalden**, **Buchungen**, **Zahlungen über Anbieter**, **Laufende Prüfungen** und **An die Buchhaltung gesendet**. Der Zeitraum geht nur auf, wenn alle fünf aufgehen.
 - **Nicht geprüft** heißt, dass ein Teil nicht gelesen werden konnte. Es heißt nie, dass der Teil stimmt. Führen Sie die Prüfung erneut aus oder wählen Sie einen kürzeren Zeitraum.
 - **Bekannt und richtig** zeigt, was ungewöhnlich aussieht und stimmt, etwa eine Steuer, die zu einem anderen Monat gehört.
+- **Zu klären** zeigt, was jemand wählen oder erfragen muss, etwa einen Zahlungsanbieter, für dessen Gebühren noch nichts gewählt ist. Es zählt nicht als Abweichung.
 - **Nicht festgehalten** neben **An die Buchhaltung gesendet** heißt, dass Buchungszeiträume und Buchhaltungssysteme ausgeschaltet sind. Das ist eine Einstellung, kein Fehler.
 - Die Prüfung nennt auch eine Rechnung, wenn in einem abgeschlossenen Zeitraum ein anderer Zahlungseingang steht, als die Zahlungen dieser Tage ergeben. Sie entscheiden: Öffnen Sie den Zeitraum mit einem Grund wieder und exportieren Sie ihn erneut, oder lassen Sie die Abweichung von Ihrer Buchhaltung in einem offenen Zeitraum buchen. Zu viel im abgeschlossenen Zeitraum: Kunden im Soll, Bank im Haben. Zu wenig: umgekehrt.
 - Eine Zahlung, die Sie erst nach dem Abschluss ihres Monats genehmigen, wird am Tag der Genehmigung gebucht. Ihr Text in den Büchern nennt den Tag, an dem das Geld eingegangen ist.
@@ -10127,7 +10130,7 @@ Sie führen die Bücher in DesKilo, oder Ihr Steuerberater führt sie, und Sie m
 
 **Schritte**
 
-1. Öffnen Sie [Buchhaltung](https://fdittgen-png.github.io/deskilo/#/money/accounting/chart) unter **Kasse und Buchhaltung** oder über die Karte auf der Seite **Stammdaten**. Die Seite zeigt drei Schritte mit ihrem Stand und öffnet beim ersten offenen. Bei mehreren Standorten wählen Sie den Standort in der Leiste.
+1. Öffnen Sie [Buchhaltung](https://fdittgen-png.github.io/deskilo/#/money/accounting/chart) unter **Kasse und Buchhaltung** oder über die Karte auf der Seite **Stammdaten**. Die Seite zeigt vier Schritte mit ihrem Stand und öffnet beim ersten offenen. Bei mehreren Standorten wählen Sie den Standort in der Leiste.
 2. Beantworten Sie **Wer führt Ihre Bücher?**: **Ich selbst, hier** oder **Mein Steuerberater**. Aussteller, Währung und Jahresbeginn sind ausgefüllt; **Ändern** zeigt sie. **Ich selbst, hier** legt auch die vorgeschlagenen Konten an.
 3. Unter **Konten** legen Sie ein Konto an oder tippen eines an, um es zu bearbeiten. Unter **Buchungsarten** tippen Sie neben einer Art auf **Ändern**, wählen das Konto und den Tag, ab dem es gilt, und speichern.
 4. Unter **Journale und Export** tippen Sie auf eine Datei. Kann eine Datei nicht erstellt werden, steht der Grund daneben, mit einer Schaltfläche zum passenden Schritt.
@@ -10139,6 +10142,31 @@ Sie führen die Bücher in DesKilo, oder Ihr Steuerberater führt sie, und Sie m
 - Es wird kein Journal geschrieben, solange die Bücher keinen Beleg des Jahres enthalten: Die Seite sagt, wie viele fehlen.
 - Sobald eine Buchungsart ein Konto benutzt, bleiben Nummer, Typ und Buchungen unverändert. Ein Konto ohne Buchungsart lässt sich entfernen.
 - Eine Änderung gilt ab ihrem Tag und schreibt nichts Früheres um.
+
+<!-- anchor: user.money.accounting.provider-fees -->
+### Gebühren der Zahlungsanbieter
+
+**Zielgruppe:** Inhaber · Abrechnungsadministrator:in
+
+Ein Zahlungsanbieter behält von jeder Zahlung eine Gebühr ein. Sie geben einmal je Anbieter an, wie diese Gebühr besteuert wird, und die Bücher folgen.
+
+**Schritte**
+
+1. Öffnen Sie [Buchhaltung](https://fdittgen-png.github.io/deskilo/#/money/accounting/chart) und wählen Sie **Gebühren der Zahlungsanbieter**. Ein Anbieter ohne Wahl zeigt **Offen**.
+2. Tippen Sie auf den Anbieter und wählen Sie eine der drei Arten. Welche gilt, steht im Vertrag oder auf der Rechnung des Anbieters.
+3. Prüfen Sie den Tag unter **Gilt ab** und speichern Sie. Die App schlägt den ersten Tag mit offenen Büchern vor.
+
+**Gut zu wissen**
+
+- **Leistung aus dem Ausland, Umsatzsteuer schulden wir**: Die Umsatzsteuer kommt zur Gebühr hinzu, wird geschuldet und abgezogen.
+- **Mit Umsatzsteuer auf der Rechnung des Anbieters**: Die Umsatzsteuer ist in der Gebühr enthalten. Aufwand ist die Gebühr ohne die Umsatzsteuer.
+- **Ohne Umsatzsteuer**: Die ganze Gebühr ist Aufwand.
+- Ein Geschäft, das keine Umsatzsteuer berechnet, bucht jede Gebühr ohne Umsatzsteuer als Aufwand, gleich was gewählt ist. Beginnt oder endet die Umsatzsteuerpflicht, folgt jede Gebühr dem Stand ihres eigenen Tages.
+- Bis Sie wählen, gilt die Gebühr als Leistung aus dem Ausland, und die Prüfung eines Zeitraums nennt den Anbieter.
+- Eine spätere Wahl lässt die früheren Tage, wie sie sind. Ein Tag in oder vor einem abgeschlossenen Zeitraum wird abgelehnt. Monate, die abgeschlossen oder exportiert waren, bevor es diese Wahl gab, behalten ihre Zahlen.
+- Gebühren in einer anderen Währung als der Ihrer Bücher werden nicht gebucht. Die Prüfung eines Zeitraums nennt den Anbieter und den Betrag.
+
+**Siehe auch:** [Geht der Zeitraum auf?](#geht-der-zeitraum-auf) · [Die Buchhaltung](#die-buchhaltung)
 
 <!-- anchor: user.invoicing.records-location -->
 ### Wo die Aufzeichnungen aufbewahrt werden

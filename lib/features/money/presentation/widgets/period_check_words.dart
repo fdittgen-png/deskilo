@@ -9,10 +9,12 @@ import '../../../../core/i18n/fact_line.dart';
 import '../../../../core/navigation/routes.dart';
 import '../../../../core/ui/kit/status_chip.dart';
 import '../../../../l10n/app_localizations.dart';
+import '../../domain/payment_provider.dart';
 import '../../domain/period_check.dart';
 import '../accounting_export_refusals.dart';
 import '../books/book_chart_words.dart';
 import '../invoicing/invoicing_customer_actions.dart' show customersPath;
+import '../payment_provider_labels.dart';
 
 /// The name of [part].
 String periodCheckPartLabel(AppLocalizations l, PeriodCheckPart part) =>
@@ -85,12 +87,7 @@ PeriodCheckLine periodCheckLine(
         number,
         amount,
       ),
-      PeriodCheckReason.otherSite when f.documents != null =>
-        l.periodCheckOtherSites(
-          f.documents!,
-          money.formatMinor(f.closingCents ?? 0),
-        ),
-      PeriodCheckReason.otherSite => l.periodCheckOtherSite(number),
+      PeriodCheckReason.otherSite => _otherSiteWords(l, format, f, number),
       PeriodCheckReason.noPosting => l.periodCheckNoPosting(number, amount),
       PeriodCheckReason.blocked =>
         _blockWords(l, f.block, f.subject ?? number) ?? l.periodCheckUnknown,
@@ -122,12 +119,50 @@ PeriodCheckLine periodCheckLine(
         f,
         number,
       ),
+      PeriodCheckReason.feeOtherCurrency ||
+      PeriodCheckReason.feeKindMissing ||
+      PeriodCheckReason.feeVatToCheck => _feeLine(l, f, amount),
       PeriodCheckReason.unknown => l.periodCheckUnknown,
     },
     why: _whyOf(l, format, f, number),
     path: _pathOf(f),
   );
 }
+
+/// The entry of another site, by its [number], or how many of them there are and what they come to.
+String _otherSiteWords(
+  AppLocalizations l,
+  AppFormat format,
+  PeriodCheckFinding f,
+  String number,
+) => switch (f.documents) {
+  null => l.periodCheckOtherSite(number),
+  final documents => l.periodCheckOtherSites(
+    documents,
+    format.moneyIn(f.currency).formatMinor(f.closingCents ?? 0),
+  ),
+};
+
+/// What the check says about the fees of [amount] that [f] stands for.
+String _feeLine(AppLocalizations l, PeriodCheckFinding f, String amount) =>
+    switch (f.reason) {
+      PeriodCheckReason.feeOtherCurrency => l.periodCheckFeeOtherCurrency(
+        _providerName(l, f),
+        amount,
+      ),
+      PeriodCheckReason.feeKindMissing => l.periodCheckFeeKindMissing(
+        _providerName(l, f),
+        amount,
+      ),
+      _ => l.periodCheckFeeVatToCheck(amount),
+    };
+
+/// The provider [f] is about, by its name; one this build does not know as the server names it.
+String _providerName(AppLocalizations l, PeriodCheckFinding f) =>
+    switch (PaymentProvider.fromWire(f.provider)) {
+      null => f.provider ?? l.periodCheckPartProvider,
+      final provider => paymentProviderLabel(l, provider),
+    };
 
 /// The VAT correction [f] of [amount]: with its number, or as a purchase where it has none.
 String _lateVatWords(AppLocalizations l, PeriodCheckFinding f, String amount) =>
@@ -220,11 +255,15 @@ String _kind(AppLocalizations l, String wire) =>
       null => wire,
     };
 
-/// Where a line leads: its document, else its customer, else the chart of accounts for an account nobody set.
+/// Where a line leads: its document, else its customer, else the step of the books for an account nobody set or for the
+/// choice about a provider's fees.
 String? _pathOf(PeriodCheckFinding f) {
   if (f.documentId case final id?) return Routes.invoice(id);
   if (f.customerId case final id?) {
     return '$customersPath/${Uri.encodeComponent(id)}';
+  }
+  if (f.reason == PeriodCheckReason.feeKindMissing) {
+    return booksStepPath(BookStep.fees);
   }
   return switch (f.block) {
     PeriodCheckBlock.unmappedRole ||

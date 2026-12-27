@@ -15031,6 +15031,12 @@ abstract class AppLocalizations {
   /// **'Journals and export'**
   String get booksStepExport;
 
+  /// Page of the books: the step about the fees payment providers keep
+  ///
+  /// In en, this message translates to:
+  /// **'Fees of payment providers'**
+  String get booksStepFees;
+
   /// Page of the books
   ///
   /// In en, this message translates to:
@@ -39625,6 +39631,12 @@ abstract class AppLocalizations {
   /// **'The goods go to another country than the customer’s. The VAT stays the customer’s: check that it is right.'**
   String get handoverTaxPlaceWarning;
 
+  /// Beside a customer that shares hours: none can be shown for this teacher, because the customer has no engagement through the reading business.
+  ///
+  /// In en, this message translates to:
+  /// **'No hours of {teacher}: this customer has no engagement that runs through your business. Ask the customer to add it.'**
+  String heldClassesNoEngagement(String teacher);
+
   /// Shown when no class was held in the month chosen.
   ///
   /// In en, this message translates to:
@@ -63133,6 +63145,48 @@ abstract class AppLocalizations {
   /// **'End the link of {name} to its business?'**
   String partyLinkEndAsk(String name);
 
+  /// The field for the first day whose hours are shared.
+  ///
+  /// In en, this message translates to:
+  /// **'First shared day'**
+  String get partyLinkHoursDay;
+
+  /// Under the switch that shares a teacher's hours: the first day entered is later than today at the business.
+  ///
+  /// In en, this message translates to:
+  /// **'That day has not come yet. Nothing was saved.'**
+  String get partyLinkHoursDayAhead;
+
+  /// On a teacher's link whose hours are shared: no engagement of the teacher names a supplier, so the business reads none.
+  ///
+  /// In en, this message translates to:
+  /// **'{business} reads no hours yet: no engagement of this teacher runs through it. Add an engagement with this business as the supplier.'**
+  String partyLinkHoursNoEngagement(String business);
+
+  /// On a teacher's link whose hours are shared: the supplier in the engagement is not linked with the business, so it reads none.
+  ///
+  /// In en, this message translates to:
+  /// **'{business} reads no hours yet: the supplier in this teacher’s engagement is not linked with it. Link that supplier with the business.'**
+  String partyLinkHoursNoSupplierLink(String business);
+
+  /// Under the switch that shares a teacher's hours, and beside a teacher's classes: the first day whose hours are shared.
+  ///
+  /// In en, this message translates to:
+  /// **'Shared from {date} on'**
+  String partyLinkHoursSince(String date);
+
+  /// The button that leads from the link to the engagements of the teacher.
+  ///
+  /// In en, this message translates to:
+  /// **'Go to the engagements'**
+  String get partyLinkHoursToEngagements;
+
+  /// The button that leads from the link to the suppliers.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the suppliers'**
+  String get partyLinkHoursToSuppliers;
+
   /// Explains, on a supplier's record, how to link the supplier to its own DesKilo business with a link code.
   ///
   /// In en, this message translates to:
@@ -64607,6 +64661,24 @@ abstract class AppLocalizations {
   /// **'The check could not be read. Run it again, or choose a shorter period.'**
   String get periodCheckFailed;
 
+  /// a line of the check: a provider without a choice; the amount arrives formatted with its currency
+  ///
+  /// In en, this message translates to:
+  /// **'{provider}: how its fees are taxed is not chosen yet. Until then {amount} counts as a service from abroad.'**
+  String periodCheckFeeKindMissing(String provider, String amount);
+
+  /// a line of the check: fees in another currency are not posted; the amount arrives formatted with its currency
+  ///
+  /// In en, this message translates to:
+  /// **'{provider} kept {amount} in fees. They are not in the books, because the books are kept in another currency.'**
+  String periodCheckFeeOtherCurrency(String provider, String amount);
+
+  /// a line of the check: the app does not say whether VAT is owed; the amount arrives formatted with its currency
+  ///
+  /// In en, this message translates to:
+  /// **'Fees for services from abroad on days without VAT: {amount}. To be checked with your accountant.'**
+  String periodCheckFeeVatToCheck(String amount);
+
   /// one line under the heading: what the check compares, and that it changes nothing
   ///
   /// In en, this message translates to:
@@ -64882,6 +64954,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Does the period add up?'**
   String get periodCheckTitle;
+
+  /// heading of the lines a person has to clear up and that are no difference
+  ///
+  /// In en, this message translates to:
+  /// **'To be clarified'**
+  String get periodCheckToClear;
 
   /// after running the check again: the books say the same as before
   ///
@@ -70724,6 +70802,120 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Workspace setting'**
   String get provenanceWorkspaceSetting;
+
+  /// one choice and the day it holds from
+  ///
+  /// In en, this message translates to:
+  /// **'{kind}, from {day}'**
+  String providerFeeChoice(String kind, String day);
+
+  /// refusal of a day inside or before a closed period
+  ///
+  /// In en, this message translates to:
+  /// **'The books of this day are closed. Choose a later day.'**
+  String get providerFeeDayClosed;
+
+  /// refusal of a day inside or before a closed period, with the last closed day
+  ///
+  /// In en, this message translates to:
+  /// **'The books are closed up to {day}. Choose a later day.'**
+  String providerFeeDayClosedTo(String day);
+
+  /// under the day the choice holds from
+  ///
+  /// In en, this message translates to:
+  /// **'The first day whose books are open is {day}. Earlier days stay as they are.'**
+  String providerFeeFirstOpenDay(String day);
+
+  /// shown when nothing was chosen
+  ///
+  /// In en, this message translates to:
+  /// **'Choose how the fee is taxed.'**
+  String get providerFeeKindMissing;
+
+  /// under a provider without a choice
+  ///
+  /// In en, this message translates to:
+  /// **'Not chosen yet. Until then the fee counts as a service from abroad.'**
+  String get providerFeeNotChosen;
+
+  /// question above the three kinds
+  ///
+  /// In en, this message translates to:
+  /// **'How is the fee taxed?'**
+  String get providerFeeQuestion;
+
+  /// how a provider's fee is taxed: reverse charge
+  ///
+  /// In en, this message translates to:
+  /// **'Service from abroad, VAT owed by us'**
+  String get providerFeeReverseCharge;
+
+  /// what this choice does in the books
+  ///
+  /// In en, this message translates to:
+  /// **'The VAT is added to the fee, owed and deducted.'**
+  String get providerFeeReverseChargeEffect;
+
+  /// said after a choice was saved
+  ///
+  /// In en, this message translates to:
+  /// **'{provider}: {kind}, from {day}'**
+  String providerFeeSaved(String provider, String kind, String day);
+
+  /// title of the task that chooses how a provider's fee is taxed
+  ///
+  /// In en, this message translates to:
+  /// **'Fee of {provider}'**
+  String providerFeeTaskTitle(String provider);
+
+  /// a choice made in a newer version of the app
+  ///
+  /// In en, this message translates to:
+  /// **'A choice this version of the app does not know'**
+  String get providerFeeUnknownKind;
+
+  /// how a provider's fee is taxed: no VAT
+  ///
+  /// In en, this message translates to:
+  /// **'Free of VAT'**
+  String get providerFeeVatFree;
+
+  /// what this choice does in the books
+  ///
+  /// In en, this message translates to:
+  /// **'The whole fee is an expense, without VAT.'**
+  String get providerFeeVatFreeEffect;
+
+  /// how a provider's fee is taxed: the provider charges VAT
+  ///
+  /// In en, this message translates to:
+  /// **'With VAT on the provider\'s invoice'**
+  String get providerFeeVatOnInvoice;
+
+  /// what this choice does in the books
+  ///
+  /// In en, this message translates to:
+  /// **'The VAT is contained in the fee and deducted.'**
+  String get providerFeeVatOnInvoiceEffect;
+
+  /// one line above the providers: what is asked, and where the answer stands
+  ///
+  /// In en, this message translates to:
+  /// **'A payment provider keeps a fee from each payment. Say for each one how the fee is taxed. The contract or the provider\'s invoice tells you.'**
+  String get providerFeesIntro;
+
+  /// note above the providers of a business that charges no VAT
+  ///
+  /// In en, this message translates to:
+  /// **'This business charges no VAT, so each fee is posted as an expense without VAT, whatever you choose. The fees of services from abroad are named in the check of a period, for your accountant.'**
+  String get providerFeesNoVat;
+
+  /// shown when the business has no payment provider
+  ///
+  /// In en, this message translates to:
+  /// **'No payment provider yet. Once you take payments with one, it is listed here.'**
+  String get providerFeesNone;
 
   /// #1274 the action that opens the holiday preview
   ///

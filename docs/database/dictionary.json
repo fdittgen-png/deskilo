@@ -4,13 +4,13 @@
             "enums": 0,
             "views": 0,
             "tables": 490,
-            "columns": 7952,
+            "columns": 7955,
             "domains": 0,
             "partitions": 0,
             "foreignKeys": 1366
         },
         "source": "PostgreSQL catalogues (pg_class, pg_attribute, pg_constraint, pg_index, pg_inherits, pg_type) of the migration replay",
-        "checksum": "7e052b4b4179bdaa1df00e7bd4268fbd98f2821dad38e697b03e7eaca6d61d3e",
+        "checksum": "3738b47ab9d0b81aa6e2c0e9f3a4f399acc12eb05fe4beff475ee2b6899b029d",
         "excluded": [
             "pg_catalog",
             "information_schema",
@@ -19,7 +19,7 @@
             "managed platform schemas (auth, storage, realtime, ...): version-qualified, not application migrations",
             "row values, function bodies, view definitions"
         ],
-        "schemaMarker": 1449,
+        "schemaMarker": 1455,
         "postgresMajor": 17,
         "applicationSchema": "public"
     },
@@ -17724,6 +17724,13 @@
                 }
             ],
             "indexes": [
+                {
+                    "name": "client_record_disposals_erased",
+                    "valid": true,
+                    "unique": false,
+                    "primary": false,
+                    "definition": "CREATE INDEX client_record_disposals_erased ON public.client_record_disposals USING btree (workspace_id, disposed_at) WHERE ((record_id IS NULL) AND (cause = 'membership_erasure'::text))"
+                },
                 {
                     "name": "client_record_disposals_member",
                     "valid": true,
@@ -49427,6 +49434,13 @@
                     "type": "uuid",
                     "notNull": false,
                     "position": 12
+                },
+                {
+                    "name": "target_workspace_id",
+                    "type": "uuid",
+                    "comment": "The business it was delivered to. No foreign key: a delivery stays said when that business goes.",
+                    "notNull": false,
+                    "position": 13
                 }
             ],
             "comment": "Which invoices reached a linked customer, and when: written by deliver_linked_invoice_v1, says nothing of what the customer did.",
@@ -65265,6 +65279,13 @@
                     "unique": false,
                     "primary": false,
                     "definition": "CREATE INDEX member_term_changes_due_idx ON public.member_term_changes USING btree (state, due_on) WHERE (state = 'scheduled'::text)"
+                },
+                {
+                    "name": "member_term_changes_left",
+                    "valid": true,
+                    "unique": false,
+                    "primary": false,
+                    "definition": "CREATE INDEX member_term_changes_left ON public.member_term_changes USING btree (workspace_id, due_on) WHERE ((kind = 'status'::text) AND (state = 'applied'::text) AND (to_status = 'exited'::text))"
                 },
                 {
                     "name": "member_term_changes_member_idx",
@@ -111366,7 +111387,7 @@
                     "inherited": false,
                     "validated": true,
                     "deferrable": false,
-                    "definition": "CHECK ((((place_kind IS NULL) = (place_id IS NULL)) AND ((place_kind IS NULL) OR (place_kind = ANY (ARRAY['desk'::text, 'office'::text, 'level'::text])))))"
+                    "definition": "CHECK ((((place_kind IS NULL) = (place_id IS NULL)) AND ((place_kind IS NULL) OR (place_kind = ANY (ARRAY['seat'::text, 'desk'::text, 'office'::text, 'level'::text])))))"
                 },
                 {
                     "name": "session_rooms_reserve_ahead_days_check",
@@ -121320,6 +121341,19 @@
                     "type": "text",
                     "notNull": true,
                     "position": 18
+                },
+                {
+                    "name": "stands_kind",
+                    "type": "text",
+                    "comment": "where the storage place stands, with stands_id: a place of the plan, or a site; it moves no goods and gives no right",
+                    "notNull": false,
+                    "position": 19
+                },
+                {
+                    "name": "stands_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 20
                 }
             ],
             "indexes": [
@@ -121371,6 +121405,13 @@
                     "unique": true,
                     "primary": false,
                     "definition": "CREATE UNIQUE INDEX stock_locations_sibling_code ON public.stock_locations USING btree (workspace_id, COALESCE(parent_id, '00000000-0000-0000-0000-000000000000'::uuid), code)"
+                },
+                {
+                    "name": "stock_locations_stands",
+                    "valid": true,
+                    "unique": false,
+                    "primary": false,
+                    "definition": "CREATE INDEX stock_locations_stands ON public.stock_locations USING btree (stands_id) WHERE (stands_id IS NOT NULL)"
                 },
                 {
                     "name": "stock_locations_workspace_id_id_key",
@@ -121458,6 +121499,18 @@
                     "validated": true,
                     "deferrable": false,
                     "definition": "PRIMARY KEY (id)"
+                },
+                {
+                    "name": "stock_locations_stands_shape",
+                    "type": "check",
+                    "columns": [
+                        "stands_kind",
+                        "stands_id"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((((stands_kind IS NULL) = (stands_id IS NULL)) AND ((stands_kind IS NULL) OR (stands_kind = ANY (ARRAY['site'::text, 'level'::text, 'office'::text, 'desk'::text, 'seat'::text])))))"
                 },
                 {
                     "name": "stock_locations_workspace_id_fkey",

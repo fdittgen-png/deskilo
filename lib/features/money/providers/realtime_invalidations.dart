@@ -19,6 +19,7 @@ import 'month_bills_provider.dart';
 import 'payment_reversals_provider.dart';
 import 'pickable_units_provider.dart';
 import 'premises_lease_providers.dart';
+import 'provider_fee_providers.dart';
 import 'purchase_approval_provider.dart';
 import 'purchase_order_providers.dart';
 import 'purchase_providers.dart';
@@ -91,6 +92,7 @@ final moneyInvalidations = [
   ),
   // The tables below are not on the change feed: they serve this app's own writes (savedTo).
   InvalidationContribution(const ['vat_rates'], [vatRatesProvider]),
+  InvalidationContribution(const ['provider_fee_kinds'], [providerFeesProvider]),
   // What the open business sets at its own links to customers and to suppliers.
   InvalidationContribution(const ['billing_party_links'], [billingPartyLinksProvider]),
   InvalidationContribution(const ['party_links'], [partyLinksProvider]),

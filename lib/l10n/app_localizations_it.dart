@@ -10226,6 +10226,9 @@ class AppLocalizationsIt extends AppLocalizations {
   String get booksStepExport => 'Registri ed esportazione';
 
   @override
+  String get booksStepFees => 'Commissioni dei fornitori di pagamento';
+
+  @override
   String get booksStepKeeper => 'Chi tiene i conti';
 
   @override
@@ -26033,6 +26036,11 @@ class AppLocalizationsIt extends AppLocalizations {
       'La merce va in un paese diverso da quello del cliente. L’IVA resta quella del cliente: verificare che sia corretta.';
 
   @override
+  String heldClassesNoEngagement(String teacher) {
+    return 'Nessuna ora di $teacher: presso questo cliente nessun rapporto di lavoro passa per la Sua azienda. Chieda al cliente di aggiungerlo.';
+  }
+
+  @override
   String get heldClassesNone => 'Nessuna lezione tenuta in questo mese.';
 
   @override
@@ -41463,6 +41471,34 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String get partyLinkHoursDay => 'Primo giorno condiviso';
+
+  @override
+  String get partyLinkHoursDayAhead =>
+      'Quel giorno non è ancora arrivato. Non è stato salvato nulla.';
+
+  @override
+  String partyLinkHoursNoEngagement(String business) {
+    return '$business non legge ancora nessuna ora: nessun rapporto di lavoro di questo insegnante passa per questa azienda. Aggiunga un rapporto con questa azienda come fornitore.';
+  }
+
+  @override
+  String partyLinkHoursNoSupplierLink(String business) {
+    return '$business non legge ancora nessuna ora: il fornitore nel rapporto di lavoro di questo insegnante non è collegato a questa azienda. Colleghi quel fornitore all’azienda.';
+  }
+
+  @override
+  String partyLinkHoursSince(String date) {
+    return 'Condivise dal $date';
+  }
+
+  @override
+  String get partyLinkHoursToEngagements => 'Vai ai rapporti di lavoro';
+
+  @override
+  String get partyLinkHoursToSuppliers => 'Aprire i fornitori';
+
+  @override
   String get partyLinkIntroSupplier =>
       'Un fornitore con una propria azienda su DesKilo: inserisca il codice di collegamento che quell’azienda Le ha dato; il suo amministratore conferma. Poi ciascuna parte vede i dati che l’altra stampa sulle proprie fatture, nient’altro.';
 
@@ -42443,6 +42479,21 @@ class AppLocalizationsIt extends AppLocalizations {
       'Il controllo non è stato letto. Ripetilo o scegli un periodo più breve.';
 
   @override
+  String periodCheckFeeKindMissing(String provider, String amount) {
+    return '$provider: non è ancora scelto come sono tassate le commissioni. Fino ad allora $amount valgono come servizio dall\'estero.';
+  }
+
+  @override
+  String periodCheckFeeOtherCurrency(String provider, String amount) {
+    return '$provider ha trattenuto $amount di commissioni. Non sono nei libri, perché i libri sono tenuti in un\'altra valuta.';
+  }
+
+  @override
+  String periodCheckFeeVatToCheck(String amount) {
+    return 'Commissioni per servizi dall\'estero nei giorni senza IVA: $amount. Da verificare con il suo commercialista.';
+  }
+
+  @override
   String get periodCheckIntro =>
       'Confronta quanto i clienti dovevano all’inizio, che cosa è cambiato e quanto devono alla fine. Mostra soltanto, non modifica nulla.';
 
@@ -42631,6 +42682,9 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get periodCheckTitle => 'Il periodo quadra?';
+
+  @override
+  String get periodCheckToClear => 'Da chiarire';
 
   @override
   String periodCheckUnchanged(String when) {
@@ -46520,6 +46574,83 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get provenanceWorkspaceSetting => 'Impostazione dello spazio';
+
+  @override
+  String providerFeeChoice(String kind, String day) {
+    return '$kind, dal $day';
+  }
+
+  @override
+  String get providerFeeDayClosed =>
+      'I libri di questo giorno sono chiusi. Scelga un giorno successivo.';
+
+  @override
+  String providerFeeDayClosedTo(String day) {
+    return 'I libri sono chiusi fino al $day. Scelga un giorno successivo.';
+  }
+
+  @override
+  String providerFeeFirstOpenDay(String day) {
+    return 'Il primo giorno con i libri aperti è il $day. I giorni precedenti restano come sono.';
+  }
+
+  @override
+  String get providerFeeKindMissing => 'Scelga come è tassata la commissione.';
+
+  @override
+  String get providerFeeNotChosen =>
+      'Non ancora scelto. Fino ad allora la commissione vale come servizio dall\'estero.';
+
+  @override
+  String get providerFeeQuestion => 'Come è tassata la commissione?';
+
+  @override
+  String get providerFeeReverseCharge =>
+      'Servizio dall\'estero, IVA dovuta da noi';
+
+  @override
+  String get providerFeeReverseChargeEffect =>
+      'L\'IVA si aggiunge alla commissione, è dovuta e detratta.';
+
+  @override
+  String providerFeeSaved(String provider, String kind, String day) {
+    return '$provider: $kind, dal $day';
+  }
+
+  @override
+  String providerFeeTaskTitle(String provider) {
+    return 'Commissione di $provider';
+  }
+
+  @override
+  String get providerFeeUnknownKind =>
+      'Una scelta che questa versione dell\'app non conosce';
+
+  @override
+  String get providerFeeVatFree => 'Senza IVA';
+
+  @override
+  String get providerFeeVatFreeEffect =>
+      'L\'intera commissione è un costo, senza IVA.';
+
+  @override
+  String get providerFeeVatOnInvoice => 'Con IVA sulla fattura del fornitore';
+
+  @override
+  String get providerFeeVatOnInvoiceEffect =>
+      'L\'IVA è compresa nella commissione ed è detratta.';
+
+  @override
+  String get providerFeesIntro =>
+      'Un fornitore di pagamento trattiene una commissione su ogni pagamento. Indichi per ciascuno come è tassata la commissione. Lo dice il contratto o la fattura del fornitore.';
+
+  @override
+  String get providerFeesNoVat =>
+      'Questa attività non addebita IVA, quindi ogni commissione è registrata come costo senza IVA, qualunque sia la scelta. Il controllo di un periodo indica le commissioni per servizi dall\'estero, per il suo commercialista.';
+
+  @override
+  String get providerFeesNone =>
+      'Ancora nessun fornitore di pagamento. Quando incasserà con uno, comparirà qui.';
 
   @override
   String get publicHolidaysAction => 'Aggiungi i giorni festivi';

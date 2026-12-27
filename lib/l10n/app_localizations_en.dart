@@ -10147,6 +10147,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get booksStepExport => 'Journals and export';
 
   @override
+  String get booksStepFees => 'Fees of payment providers';
+
+  @override
   String get booksStepKeeper => 'Who keeps the books';
 
   @override
@@ -25827,6 +25830,11 @@ class AppLocalizationsEn extends AppLocalizations {
       'The goods go to another country than the customer’s. The VAT stays the customer’s: check that it is right.';
 
   @override
+  String heldClassesNoEngagement(String teacher) {
+    return 'No hours of $teacher: this customer has no engagement that runs through your business. Ask the customer to add it.';
+  }
+
+  @override
   String get heldClassesNone => 'No class held in this month.';
 
   @override
@@ -41116,6 +41124,34 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get partyLinkHoursDay => 'First shared day';
+
+  @override
+  String get partyLinkHoursDayAhead =>
+      'That day has not come yet. Nothing was saved.';
+
+  @override
+  String partyLinkHoursNoEngagement(String business) {
+    return '$business reads no hours yet: no engagement of this teacher runs through it. Add an engagement with this business as the supplier.';
+  }
+
+  @override
+  String partyLinkHoursNoSupplierLink(String business) {
+    return '$business reads no hours yet: the supplier in this teacher’s engagement is not linked with it. Link that supplier with the business.';
+  }
+
+  @override
+  String partyLinkHoursSince(String date) {
+    return 'Shared from $date on';
+  }
+
+  @override
+  String get partyLinkHoursToEngagements => 'Go to the engagements';
+
+  @override
+  String get partyLinkHoursToSuppliers => 'Open the suppliers';
+
+  @override
   String get partyLinkIntroSupplier =>
       'A supplier that runs its own business on DesKilo: type the link code that business gave you, and its administrator confirms. Each side then sees the details the other prints on its invoices, nothing else.';
 
@@ -42088,6 +42124,21 @@ class AppLocalizationsEn extends AppLocalizations {
       'The check could not be read. Run it again, or choose a shorter period.';
 
   @override
+  String periodCheckFeeKindMissing(String provider, String amount) {
+    return '$provider: how its fees are taxed is not chosen yet. Until then $amount counts as a service from abroad.';
+  }
+
+  @override
+  String periodCheckFeeOtherCurrency(String provider, String amount) {
+    return '$provider kept $amount in fees. They are not in the books, because the books are kept in another currency.';
+  }
+
+  @override
+  String periodCheckFeeVatToCheck(String amount) {
+    return 'Fees for services from abroad on days without VAT: $amount. To be checked with your accountant.';
+  }
+
+  @override
   String get periodCheckIntro =>
       'Compares what customers owed at the start, what moved it and what they owe at the end. It only shows; it changes nothing.';
 
@@ -42276,6 +42327,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get periodCheckTitle => 'Does the period add up?';
+
+  @override
+  String get periodCheckToClear => 'To be clarified';
 
   @override
   String periodCheckUnchanged(String when) {
@@ -46137,6 +46191,82 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get provenanceWorkspaceSetting => 'Workspace setting';
+
+  @override
+  String providerFeeChoice(String kind, String day) {
+    return '$kind, from $day';
+  }
+
+  @override
+  String get providerFeeDayClosed =>
+      'The books of this day are closed. Choose a later day.';
+
+  @override
+  String providerFeeDayClosedTo(String day) {
+    return 'The books are closed up to $day. Choose a later day.';
+  }
+
+  @override
+  String providerFeeFirstOpenDay(String day) {
+    return 'The first day whose books are open is $day. Earlier days stay as they are.';
+  }
+
+  @override
+  String get providerFeeKindMissing => 'Choose how the fee is taxed.';
+
+  @override
+  String get providerFeeNotChosen =>
+      'Not chosen yet. Until then the fee counts as a service from abroad.';
+
+  @override
+  String get providerFeeQuestion => 'How is the fee taxed?';
+
+  @override
+  String get providerFeeReverseCharge => 'Service from abroad, VAT owed by us';
+
+  @override
+  String get providerFeeReverseChargeEffect =>
+      'The VAT is added to the fee, owed and deducted.';
+
+  @override
+  String providerFeeSaved(String provider, String kind, String day) {
+    return '$provider: $kind, from $day';
+  }
+
+  @override
+  String providerFeeTaskTitle(String provider) {
+    return 'Fee of $provider';
+  }
+
+  @override
+  String get providerFeeUnknownKind =>
+      'A choice this version of the app does not know';
+
+  @override
+  String get providerFeeVatFree => 'Free of VAT';
+
+  @override
+  String get providerFeeVatFreeEffect =>
+      'The whole fee is an expense, without VAT.';
+
+  @override
+  String get providerFeeVatOnInvoice => 'With VAT on the provider\'s invoice';
+
+  @override
+  String get providerFeeVatOnInvoiceEffect =>
+      'The VAT is contained in the fee and deducted.';
+
+  @override
+  String get providerFeesIntro =>
+      'A payment provider keeps a fee from each payment. Say for each one how the fee is taxed. The contract or the provider\'s invoice tells you.';
+
+  @override
+  String get providerFeesNoVat =>
+      'This business charges no VAT, so each fee is posted as an expense without VAT, whatever you choose. The fees of services from abroad are named in the check of a period, for your accountant.';
+
+  @override
+  String get providerFeesNone =>
+      'No payment provider yet. Once you take payments with one, it is listed here.';
 
   @override
   String get publicHolidaysAction => 'Add public holidays';

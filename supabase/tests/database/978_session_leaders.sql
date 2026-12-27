@@ -337,7 +337,11 @@ select is(pg_temp.run_as(1, format('select public.session_engagement_set_v1(%L, 
 
 -- ── the hours shared with a teacher's own business ──────────────────────────────────────────────────────────────────
 insert into public.party_links (id, workspace_id, subject_kind, practitioner_id, target_workspace_id, state, request_id, requested_at, decided_at, hours_shared_at)
-select pg_temp.u(210 + p), pg_temp.u(101), 'teacher', pg_temp.u(p), pg_temp.u(102), 'confirmed', gen_random_uuid(), now(), now(), now() from (values (402), (403)) v(p);
+select pg_temp.u(210 + p), pg_temp.u(101), 'teacher', pg_temp.u(p), pg_temp.u(102), 'confirmed', gen_random_uuid(), now() - interval '70 days', now() - interval '70 days', now() from (values (402), (403)) v(p);
+-- the business is the supplier the co-teacher comes through
+insert into public.party_links (workspace_id, subject_kind, supplier_id, target_workspace_id, state, request_id, requested_at, decided_at)
+select l.workspace_id, 'supplier', l.supplier_id, pg_temp.u(102), 'confirmed', gen_random_uuid(), now(), now()
+  from public.session_practitioner_engagement_suppliers l join public.session_practitioner_engagements e on e.id = l.engagement_id where e.practitioner_id = pg_temp.u(402);
 select is((select string_agg((x ->> 'teacher') || ' ' || jsonb_array_length(x -> 'classes'), ', ' order by x ->> 'teacher')
              from jsonb_array_elements(pg_temp.run_as(4, format('select public.party_link_hours_v1(%L, %L, %L, %L)::text', pg_temp.u(102), pg_temp.u(101),
                pg_temp.last_month(), pg_temp.last_month() + 27))::jsonb) x), 'Ben 1, Olga 0', 'a co-teacher''s hours count the class they taught, an organiser''s do not');
