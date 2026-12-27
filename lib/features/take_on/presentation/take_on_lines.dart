@@ -19,7 +19,6 @@ import '../domain/take_on_batch.dart';
 import '../domain/take_on_failure.dart';
 import '../domain/take_on_kind.dart';
 import '../domain/take_on_repository.dart';
-import '../domain/take_on_workbook.dart';
 import '../providers/take_on_lines_provider.dart';
 import '../providers/take_on_record_providers.dart';
 import 'take_on_problem_text.dart';
@@ -52,7 +51,7 @@ class TakeOnLinesList extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final file = takeOnLinesProvider((workspaceId: workspaceId, batchId: batch.id));
     final read = ref.watch(file);
-    final line = _wordsOf(context, ref, read.rows);
+    final line = _wordsOf(context, ref);
     void more() => ref.read(file.notifier).more();
     return SliverMainAxisGroup(
       slivers: [
@@ -81,13 +80,10 @@ class TakeOnLinesList extends ConsumerWidget {
     );
   }
 
-  /// What the [rows] are said with. The records are only read when a line names another one.
-  _LineWords _wordsOf(BuildContext context, WidgetRef ref, List<TakeOnRow> rows) {
+  /// What the lines are said with.
+  _LineWords _wordsOf(BuildContext context, WidgetRef ref) {
     final kind = batch.kind;
     final pageOf = kind == null ? null : ref.watch(takeOnRecordPageProvider(kind));
-    final names = kind != null && pageOf != null && rows.any((row) => row.remarks.isNotEmpty)
-        ? ref.watch(takeOnRecordsProvider((workspaceId: workspaceId, kind: kind, numbered: false))).value
-        : null;
     // the lines hold the true names of people: while the app is being filmed they stand by their numbers
     final people = kind == TakeOnKind.customers || kind == TakeOnKind.suppliers;
     return _LineWords(
@@ -95,20 +91,27 @@ class TakeOnLinesList extends ConsumerWidget {
       kind: kind,
       named: !people || !ref.watch(recordingPrivacyProvider),
       pageOf: pageOf,
-      records: names ?? const {},
+      // a kind this build does not know has no way to anything
+      personPageOf: kind == null ? (_) => null : ref.watch(takeOnRemarkPageProvider),
     );
   }
 }
 
-/// What a line is said with: the words, the names of the other records and the way to a record.
+/// What a line is said with: the words and the ways to its own record and to whom it resembles.
 class _LineWords {
-  const _LineWords(this.l10n, {required this.kind, required this.named, required this.pageOf, required this.records});
+  const _LineWords(
+    this.l10n, {
+    required this.kind,
+    required this.named,
+    required this.pageOf,
+    required this.personPageOf,
+  });
 
   final AppLocalizations l10n;
   final TakeOnKind? kind;
   final bool named;
   final TakeOnRecordPage? pageOf;
-  final Map<String, TakeOnRecord> records;
+  final TakeOnRemarkPage personPageOf;
 
   /// What a person knows [row] by: its number in the old system and its name, or the item and the place of stock. Null
   /// for a line without either.
@@ -138,12 +141,6 @@ class _LineWords {
     TakeOnRow(:final refusal?) => takeOnReasonText(l10n, refusal),
     TakeOnRow(verdict: TakeOnVerdict.refused) => l10n.takeOnReasonOtherLine,
     _ => null,
-  };
-
-  /// What [remark] says, with the name of the other record once it is known.
-  String remarkOf(TakeOnRemark remark) => switch (records[remark.recordId]?.name ?? '') {
-    '' => l10n.takeOnAlikeUnnamed(remark.alike.name),
-    final name => l10n.takeOnAlike(remark.alike.name, name),
   };
 }
 
@@ -253,7 +250,14 @@ class _Line extends StatelessWidget {
           onTap: open,
         ),
         for (final (i, remark) in row.remarks.indexed)
-          _Remark(place: '${row.line}-$i', text: words.remarkOf(remark), onOpen: _wayTo(context, remark.recordId)),
+          _Remark(
+            place: '${row.line}-$i',
+            said: takeOnRemarkText(words.l10n, remark, named: words.named),
+            onOpen: switch (words.personPageOf(remark)) {
+              final page? => () => openRecordOver(context, page),
+              null => null,
+            },
+          ),
       ],
     );
   }
@@ -265,30 +269,42 @@ class _Line extends StatelessWidget {
   }
 }
 
-/// A note at a line; it opens the record it names where the person may.
+/// A note at a line in the words of the forms: how sure it is, and below it who it is. A name alone is a quiet line. It opens
+/// the record it names where the person may.
 class _Remark extends StatelessWidget {
-  const _Remark({required this.place, required this.text, required this.onOpen});
+  const _Remark({required this.place, required this.said, required this.onOpen});
 
   /// The line and which of its notes it is.
   final String place;
-  final String text;
+  final ({String? sure, String text}) said;
   final VoidCallback? onOpen;
 
   @override
-  Widget build(BuildContext context) => Align(
-    alignment: AlignmentDirectional.centerStart,
-    child: onOpen == null
-        ? Padding(
-            padding: const EdgeInsets.only(bottom: AppSpacing.sm),
-            child: Text(text),
-          )
-        : TextButton(
-            key: ValueKey('take-on-remark-$place'),
-            style: TextButton.styleFrom(padding: EdgeInsets.zero, alignment: AlignmentDirectional.centerStart),
-            onPressed: onOpen,
-            child: Text(text),
-          ),
-  );
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context).textTheme;
+    final (:sure, :text) = said;
+    final words = Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        if (sure != null) Text(sure, style: theme.titleSmall),
+        Text(text, style: sure == null ? theme.bodySmall : theme.bodyMedium),
+      ],
+    );
+    return Align(
+      alignment: AlignmentDirectional.centerStart,
+      child: onOpen == null
+          ? Padding(
+              padding: const EdgeInsets.only(bottom: AppSpacing.sm),
+              child: words,
+            )
+          : TextButton(
+              key: ValueKey('take-on-remark-$place'),
+              style: TextButton.styleFrom(padding: EdgeInsets.zero, alignment: AlignmentDirectional.centerStart),
+              onPressed: onOpen,
+              child: words,
+            ),
+    );
+  }
 }
 
 /// What stands below the last line: the part on its way, the one that could not be read, or the button for more.

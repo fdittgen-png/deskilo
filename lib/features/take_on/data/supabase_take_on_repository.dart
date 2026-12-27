@@ -6,6 +6,7 @@ import '../../../core/data/app_failure_from.dart';
 import '../../../core/data/enum_wire.dart';
 import '../../../core/data/paged_fetch.dart';
 import '../../../core/failure/app_failure.dart' show isReportableFailure;
+import '../../../core/people/data/person_hit_wire.dart';
 import '../../../core/trace/trace_logger.dart';
 import '../domain/take_on_batch.dart';
 import '../domain/take_on_file.dart';
@@ -23,7 +24,9 @@ class SupabaseTakeOnRepository implements TakeOnRepository {
 
   static const _area = 'take_on';
   static const _batchColumns = 'id, kind, file_name, state, counts, brought_at, emptied_at';
-  static const _rowColumns = 'line, key, data, verdict, refusal, remarks, record_id, applied_at';
+
+  /// The most lines the server answers at once.
+  static const _atMost = 1000;
 
   @override
   Future<TakeOnStanding> stage(String workspaceId, TakeOnFile file, {required String requestId}) =>
@@ -101,12 +104,7 @@ class SupabaseTakeOnRepository implements TakeOnRepository {
   @override
   Future<int?> remarked(String workspaceId, String batchId) async {
     try {
-      return await _client
-          .from('take_on_rows')
-          .count()
-          .eq('workspace_id', workspaceId)
-          .eq('batch_id', batchId)
-          .neq('remarks', '[]');
+      return await _client.rpc<int>('take_on_remarked_v1', params: {'p_workspace': workspaceId, 'p_batch': batchId});
     } on Object catch (error, stack) {
       TraceLogger.instance.warn(_area, 'the lines with a remark were not counted', error: error, stackTrace: stack);
       return null;
@@ -120,40 +118,28 @@ class SupabaseTakeOnRepository implements TakeOnRepository {
     TakeOnFilter filter = TakeOnFilter.all,
     int after = 0,
     int limit = TakeOnRepository.pageSize,
-  }) => _guard('take_on_rows', () async {
-    // one line more than asked for tells whether another page follows
-    final rows = await _filtered(
-      _client.from('take_on_rows').select(_rowColumns).eq('workspace_id', workspaceId).eq('batch_id', batchId),
-      filter,
-    ).gt('line', after).order('line', ascending: true).limit(limit + 1);
-    return TakeOnPage([for (final row in rows.take(limit)) _row(row)], more: rows.length > limit);
-  });
+  }) => _answered('take_on_lines_v1', {
+    'p_workspace': workspaceId,
+    'p_batch': batchId,
+    'p_filter': filter.name,
+    'p_after': after,
+    'p_limit': limit,
+  }, (answer) => TakeOnPage([for (final row in answer.requiredList('lines')) _row(row)], more: answer.isTrue('more')));
 
   @override
-  Future<List<TakeOnRow>> allLines(String workspaceId, String batchId, {TakeOnFilter filter = TakeOnFilter.all}) =>
-      _guard('take_on_rows', () async {
-        final rows = await fetchAllPages(
-          table: 'take_on_rows',
-          build: () => _filtered(
-            _client.from('take_on_rows').select(_rowColumns).eq('workspace_id', workspaceId).eq('batch_id', batchId),
-            filter,
-          ).order('line', ascending: true),
-        );
-        return [for (final row in rows) _row(row)];
-      });
-
-  /// The ones of [rows] that pass [filter]. Each read bounds itself.
-  static PostgrestFilterBuilder<PostgrestList> _filtered(
-    PostgrestFilterBuilder<PostgrestList> rows,
-    TakeOnFilter filter,
-  ) {
-    return switch (filter) {
-      TakeOnFilter.all => rows,
-      TakeOnFilter.remarked => rows.neq('remarks', '[]'),
-      TakeOnFilter.accepted => rows.eq('verdict', TakeOnVerdict.accepted.name),
-      TakeOnFilter.refused => rows.eq('verdict', TakeOnVerdict.refused.name),
-      TakeOnFilter.known => rows.eq('verdict', TakeOnVerdict.known.name),
-    };
+  Future<List<TakeOnRow>> allLines(
+    String workspaceId,
+    String batchId, {
+    TakeOnFilter filter = TakeOnFilter.all,
+  }) async {
+    final rows = <TakeOnRow>[];
+    TakeOnPage page;
+    do {
+      final after = rows.lastOrNull?.line ?? 0;
+      page = await lines(workspaceId, batchId, filter: filter, after: after, limit: _atMost);
+      rows.addAll(page.rows);
+    } while (page.more && page.rows.isNotEmpty);
+    return rows;
   }
 
   /// Calls [fn] with [params] and reads where the server stands with the file.
@@ -234,8 +220,9 @@ class SupabaseTakeOnRepository implements TakeOnRepository {
     );
   }
 
-  static TakeOnRow _row(Map<String, Object?> raw) {
-    final row = JsonReader.of(raw, context: 'take_on_rows');
+  /// One line of the answer.
+  static TakeOnRow _row(Object? raw) {
+    final row = JsonReader.of(raw, context: 'take_on_lines_v1.lines');
     final data = row.objectOrNull('data');
     final verdict = row.stringOrNull('verdict');
     final refusal = row.objectOrNull('refusal');
@@ -253,17 +240,20 @@ class SupabaseTakeOnRepository implements TakeOnRepository {
               otherLine: refusal.intOrNull('line'),
               message: refusal.stringOrNull('message'),
             ),
-      remarks: [for (final remark in row.listOrAbsent('remarks')) _remark(remark)],
+      remarks: [for (final remark in row.listOrAbsent('remarks')) ?_remark(remark)],
       recordId: row.stringOrNull('record_id'),
       appliedAt: row.dateTimeOrNull('applied_at'),
     );
   }
 
-  static TakeOnRemark _remark(Object? raw) {
-    final remark = JsonReader.of(raw, context: 'take_on_rows.remarks');
-    return (
-      alike: enumOr(TakeOnAlike.values, remark.string('alike'), TakeOnAlike.unknown, area: _area),
-      recordId: remark.string('record_id'),
+  /// The record [raw] names, with the fact that agrees as its reason; null for a kind this build does not know.
+  static TakeOnRemark? _remark(Object? raw) {
+    final remark = JsonReader.of(raw, context: 'take_on_lines_v1.remarks');
+    final hit = personHitOf(
+      {...remark.json, 'id': remark.string('record_id'), 'reason': remark.string('alike')},
+      context: 'take_on_lines_v1.remarks',
     );
+    if (hit == null) TraceLogger.instance.warn(_area, 'a remark names a record of an unknown kind');
+    return hit;
   }
 }

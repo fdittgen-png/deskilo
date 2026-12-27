@@ -1265,7 +1265,7 @@ Vous ne cherchez que des réservations, ou une seule salle. **Filtres** montre c
 
 1. Ouvrez **Mon calendrier**, **Emplacements** ou **Cours** et touchez **Filtres**.
 2. Dans **Mon calendrier**, choisissez un ou plusieurs types, comme **Réservations**, **Cours** ou **Échéances** ; **Tous** montre tous les types. Dans **Emplacements**, choisissez le niveau, le type de place, le membre ou l'état ; dans **Cours**, le cours, l'intervenant ou la salle.
-3. Ce que vous avez choisi figure au-dessus des jours. Touchez sa croix pour l'enlever.
+3. Ce que vous avez choisi figure au-dessus des jours. Touchez sa croix pour l'enlever. Si vous venez d'un lieu précis, par exemple depuis le bail, **Lieu** y figure avec son nom.
 
 **Bon à savoir**
 
@@ -3287,7 +3287,7 @@ L'espace loue ses locaux, et vous voulez enregistrer une seule fois le loyer et 
 3. Dans **Ce qu’il couvre**, cochez les étages ou les salles que vous louez : voir [Les lieux couverts par un bail](help:user.money.purchases.lease.places).
 4. Dans **Début et loyer**, indiquez le **Début**, le **Premier montant** et la fréquence (**Payé**). **Les premières périodes** montrent ce qui sera dû et pour quels jours. Touchez **Activer le bail**, et le bail est en cours. Ou touchez **Enregistrer le brouillon** et terminez un autre jour avec **Continuer le brouillon**.
 5. Pour les charges, ou quand le loyer change, touchez **Nouveau montant** sous **Loyer et charges**. Choisissez la **Charge** (**Loyer**, **Provision sur charges** ou **Autre charge**), le **Montant**, la fréquence (**Payé**) et la date de départ (**À partir du**). Il remplace le montant en vigueur de la même charge ; l'ancien reste dans l'historique.
-6. Pour mettre fin au bail, touchez **Donner congé**. Saisissez **Congé donné le**, **Le bail se termine le** et **Pourquoi se termine-t-il ?**.
+6. Pour mettre fin au bail, touchez **Donner congé**. Saisissez **Congé donné le**, **Le bail se termine le** et **Pourquoi se termine-t-il ?**. Ce qui est encore prévu dans les lieux est alors affiché : voir [Comment les lieux d'un bail sont utilisés](help:user.money.purchases.lease.use).
 7. Quand le bailleur facture les charges de l'année, touchez **Régulariser les charges**. Saisissez la période, le **Montant facturé** et le jour de paiement (**Échéance le**).
 
 **Bon à savoir**
@@ -3319,7 +3319,32 @@ Vous voulez savoir quelle salle relève de quel bail, et ne jamais louer deux fo
 - Indiquer des lieux ne répartit pas le loyer entre eux. Le loyer reste un seul coût du bail.
 - Un lieu ajouté à un bail en cours en fait partie à partir d'aujourd'hui. S'il prend la suite d'un lieu qui s'en va, il commence le lendemain.
 
-**Voir aussi:** [Le bail des locaux](help:user.money.purchases.lease) · [Salles louées](help:user.money.purchases.rented-rooms)
+**Voir aussi:** [Le bail des locaux](help:user.money.purchases.lease) · [Comment les lieux d'un bail sont utilisés](help:user.money.purchases.lease.use) · [Salles louées](help:user.money.purchases.rented-rooms)
+
+### Comment les lieux d'un bail sont utilisés
+
+**Public:** Propriétaire · Administrateur·rice avec l'autorisation
+
+Vous voulez savoir à quoi sert une salle louée, et ce qui y est encore prévu quand le bail se termine.
+
+**Étapes**
+
+1. Ouvrez [Achats](app:/money/purchases) et touchez **Bail des locaux**. Sur un bail en cours qui indique ses lieux, touchez **Comment il est utilisé**. La semaine d'aujourd'hui s'ouvre.
+2. Passez à une autre semaine avec les flèches **Semaine précédente** et **Semaine suivante**, ou touchez **Choisir un jour**.
+3. Lisez ce qui figure sous chaque lieu : s'il peut être réservé, ses salles de cours, puis les cours et les réservations de la semaine avec le jour et l'heure. **Inutilisé cette semaine** indique que rien n'y est prévu.
+4. Touchez **Voir dans le calendrier** pour ouvrir un lieu dans le calendrier, à la même semaine. Vous voyez ce lieu, ce qui en fait partie et les réservations qui le prennent avec elles. Au-dessus des jours figure **Lieu** avec son nom ; touchez sa croix pour revoir tous les lieux.
+5. Quand vous avez donné congé, ou retiré un lieu d'un bail en cours, **Ce qui se termine avec lui** s'ouvre. Vous y trouvez les cours, les cours hebdomadaires et les réservations encore prévus dans les lieux après leur dernier jour.
+
+**Bon à savoir**
+
+- Rien n'est annulé et personne n'est prévenu. Vous décidez de la suite pour les cours et les réservations.
+- Ce qu'un autre bail en cours, ou un autre lieu de ce bail, couvre encore ne figure pas dans la liste. Un brouillon ne couvre rien.
+- Vous pouvez relire la liste sous **Comment il est utilisé**, en dessous des lieux.
+- Si le congé attend une décision, vous voyez la liste pour la fin demandée. Le bail continue tant que le congé n'est pas accepté.
+- Vous ne voyez pas ici qui a réservé, seulement le lieu et l'heure.
+- La page d'un lieu indique le bail qui le couvre, et son dernier jour s'il y en a un. Seules les personnes qui peuvent lire le bail le voient.
+
+**Voir aussi:** [Le bail des locaux](help:user.money.purchases.lease) · [Les lieux couverts par un bail](help:user.money.purchases.lease.places) · [Filtrer le Calendrier](help:user.reserve.calendar-filters)
 
 ### Les échéances de loyer et les factures qui les règlent
 
@@ -4295,6 +4320,8 @@ Vous venez d’un autre logiciel et voulez retrouver ici vos clients, vos fourni
 **Le modèle.** Sa première ligne nomme les colonnes ; laissez-la telle quelle. Les deux lignes suivantes commencent par # et ne sont pas lues : les titres dans votre langue, et un exemple. Écrivez vos propres lignes en dessous.
 
 **Les lignes refusées.** Chacune dit pourquoi, par exemple parce qu’un nom manque ou qu’un numéro figure deux fois. Les autres lignes peuvent être importées sans elle. **Enregistrer les lignes refusées** vous donne un tableau de ces seules lignes, chacune avec sa ligne dans votre fichier et la raison. Corrigez-les dans ce tableau et importez-le comme tout autre.
+
+**Qui est déjà ici.** Une ligne sur quelqu’un que votre activité connaît le dit dans les mots des formulaires, avec qui c’est et à quel titre : **Probablement la même personne ou entreprise**, **Peut-être la même personne ou entreprise**, ou le nom seul sur une petite ligne. Touchez-la pour ouvrir la fiche existante, et choisissez **Avec une remarque** pour ne voir que ces lignes. La note ne fusionne rien et ne refuse rien : la ligne est importée si vous ne la retirez pas du fichier. Voir [Qui est déjà ici](help:user.members.already-here).
 
 **Les articles sans prix.** Une ligne dont le prix est vide est importée comme article non vendu. Le résultat dit combien il y en a et nomme les premiers. Écrivez 0 pour ce qui est gratuit. Pour vendre un tel article plus tard, ouvrez-le, choisissez **Modifier l’article** et activez **Je vends cet article** : le formulaire demande le prix.
 
@@ -7111,6 +7138,7 @@ Vous gérez plus d'une adresse et voulez que chaque étage et chaque membre appa
 
 - **Sites** n’a pas besoin de places : un studio ou un commerce qui a une deuxième adresse l’active aussi. Seule une activité avec des places a des niveaux à choisir.
 - Le site par défaut porte l'adresse de l'espace. Le site d'attache d'un membre est l'adresse figurant sur ses documents.
+- Un étage reste sur son site si deux baux en cours devaient alors couvrir le même lieu. Donnez d'abord au lieu un dernier jour dans l'un des baux : voir [Les lieux couverts par un bail](help:user.money.purchases.lease.places).
 - **Supprimer ce site** renvoie ses étages et ses membres au site par défaut.
 - Un site qui est sa propre entité juridique peut porter son propre numéro d'immatriculation et de TVA.
 
@@ -7214,6 +7242,7 @@ Vous ajoutez une personne ou une entreprise que votre activité connaît peut-ê
 - Quand seul le nom correspond, la ligne est petite et ne demande rien, car beaucoup de gens portent le même nom. Prenez la fiche si c'est la bonne, ou continuez simplement.
 - La ligne ne vous arrête jamais : vous pouvez enregistrer sans répondre.
 - Une entreprise pour laquelle la personne travaille peut-être, ou une personne qui est peut-être un contact de l'entreprise, est seulement nommée.
+- Les lignes [d’un fichier que vous importez](help:user.money.from-file) sont comparées de la même façon, et chacune dit qui est déjà ici.
 
 **Voir aussi:** [Clients facturés](help:user.money.customers.billing) · [Ajouter un profil géré](help:user.members.managed) · [Intervenants](help:user.sessions.practitioners)
 
@@ -7305,6 +7334,7 @@ La même personne ou société figure deux fois dans vos listes, par exemple com
 - **Clients facturés** doit être activé, et il vous faut les droits **Gérer les membres** et **Gérer les clients facturés**. Qui gère seulement les membres voit les réunions, sans pouvoir les modifier.
 - Aucune connexion, aucun rôle et aucun accès ne passe à l'autre fiche. Si quelqu'un avait [accès aux factures](help:user.money.customers.access) de la fiche intégrée, cet accès prend fin, et la séparation ne le rétablit pas.
 - La fiche intégrée n'est plus proposée dans les listes et les recherches. Un ancien lien vers elle dit qu'elle a été réunie, et **Aller à cette fiche** ouvre celle qui reste.
+- Un e-mail au sujet d'une ancienne facture, comme un rappel, part à l'adresse e-mail de la fiche qui reste, si elle en a une.
 
 **Voir aussi:** [Rôles ici](help:user.members.roles-here) · [Clients facturés](help:user.money.customers.billing) · [Mettre fin à une adhésion](help:user.members.leaving)
 

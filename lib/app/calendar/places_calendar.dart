@@ -12,6 +12,8 @@ import 'package:schedule_board/schedule_board.dart';
 
 import '../../core/l10n/context_l10n.dart';
 import '../../core/l10n/customer_name_text.dart';
+import '../../core/places/plan_places.dart';
+import '../../core/places/plan_places_provider.dart';
 import '../../core/state/keeps_shown_people.dart';
 import '../../core/state/kept_unless_refused.dart';
 import '../../core/state/settled_value.dart';
@@ -85,6 +87,9 @@ class _PlacesCalendarState extends ConsumerState<PlacesCalendar> {
   List<BoardItem<Reservation>> _held = const [];
   bool _exporting = false;
 
+  /// The place the filter names, on the plan; null without one, and while the plan is not read or no longer has it.
+  PlaceScope? _scope;
+
   /// What had the keyboard when a booking opened; it is given back when the booking closes.
   FocusNode? _before;
 
@@ -111,24 +116,27 @@ class _PlacesCalendarState extends ConsumerState<PlacesCalendar> {
         const <String, String>{}; // empty-ok: a name not read is not invented
     final span = (from: _board.weeks.first.date, to: (_board.weeks.last + 1).date);
     final read = keptUnlessRefused(ref.watch(deskCalendarDataProvider(span)));
+    final asked = _askPlace(), waits = asked.waits != null;
     if (read.value case final data?) _take(data, names);
-    final data = _data;
+    final data = waits ? null : _data;
     List<BoardFilterChoice<DeskFilter>> choices(DeskFilter filter) =>
-        placeChoices(l10n, filter, levels: data?.levels ?? const [], members: names);
+        placeChoices(l10n, filter, levels: data?.levels ?? const [], members: names, placeName: asked.name);
     final mayBook =
         ref.watch(myPermissionsProvider).contains(WorkspacePermission.makeReservations) && _seats.isNotEmpty;
     final entries = switch (read.value) {
-      null => null,
-      final known => _entries(known, names),
+      final known? when !waits => _entries(known, names),
+      _ => null,
     };
     final shown = _bookingsOf(entries ?? const []);
     final book = mayBook ? () => unawaited(_book(_seats.first, _bookableDay())) : null;
     final board = AppBoard<Reservation>(
       key: const ValueKey('places-calendar'),
       controller: _board,
-      read: read,
+      read: asked.waits ?? read,
       items: entries,
-      onRetry: () => ref.invalidate(deskCalendarDataProvider),
+      onRetry: () => ref
+        ..invalidate(deskCalendarDataProvider)
+        ..invalidate(planPlacesProvider),
       zone: _zone,
       compact: widget.board.compact,
       options: widget.board.options.copyWith(creates: mayBook),
@@ -137,10 +145,7 @@ class _PlacesCalendarState extends ConsumerState<PlacesCalendar> {
       editing: _editing,
       onOpen: (entry) => _open(entry.id),
       onNew: book,
-      sign: (entry) => switch (entry.data.status) {
-        ReservationStatus.checkedIn || ReservationStatus.completed => Icons.check,
-        _ => null,
-      },
+      sign: (entry) => _signOf(entry.data.status),
       forms: const [BoardForm.resources, BoardForm.times, BoardForm.list],
       list: wide && data != null
           ? DeskBookingsTable(
@@ -165,6 +170,15 @@ class _PlacesCalendarState extends ConsumerState<PlacesCalendar> {
       child: Column(
         children: [
           const UnreadableRowsNotice(areas: [reservationsArea]),
+          if (asked.gone)
+            InlineBanner(
+              key: const ValueKey('calendar-place-gone'),
+              icon: Icons.info_outline,
+              severity: InlineBannerSeverity.info,
+              text: l10n.calendarPlaceGone,
+              actionLabel: MaterialLocalizations.of(context).okButtonLabel,
+              onAction: () => widget.onFilter(widget.filter.withPlace(null)),
+            ),
           Expanded(
             child: DeskBookingStage(
               listMin: _board.period == BoardPeriod.week && _board.form != BoardForm.list
@@ -187,6 +201,27 @@ class _PlacesCalendarState extends ConsumerState<PlacesCalendar> {
         ],
       ),
     );
+  }
+
+  /// The sign of a booking: somebody has come.
+  static IconData? _signOf(ReservationStatus status) => switch (status) {
+    ReservationStatus.checkedIn || ReservationStatus.completed => Icons.check,
+    _ => null,
+  };
+
+  /// Narrows the board to the place the filter asks for: the read of the plan while it [waits] for it, since all places would
+  /// pass for the one until then; its [name] with the way to it; or that it is [gone] from the plan.
+  ({AsyncValue<PlanPlaces>? waits, bool gone, String? name}) _askPlace() {
+    _scope = null;
+    final wanted = widget.filter.place;
+    if (wanted == null) return (waits: null, gone: false, name: null);
+    final read = keptUnlessRefused(ref.watch(planPlacesProvider));
+    final plan = read.value;
+    if (plan == null) return (waits: read, gone: false, name: null);
+    final at = plan[wanted];
+    if (at == null) return (waits: null, gone: true, name: null);
+    _scope = PlaceScope(plan, at);
+    return (waits: null, gone: false, name: plan.fullPath(at));
   }
 
   /// What can be done here; [onNew] is null for whoever may not book, the others while there is nothing to hand out.
@@ -246,6 +281,7 @@ class _PlacesCalendarState extends ConsumerState<PlacesCalendar> {
       bookings: _kept(data),
       names: data.names,
       levelOf: data.levelOf,
+      scope: _scope,
     );
   }
 
@@ -255,6 +291,7 @@ class _PlacesCalendarState extends ConsumerState<PlacesCalendar> {
     from: _zone.instantOf(_board.weeks.first, 0),
     to: _zone.instantOf(_board.weeks.last + 1, 0),
     facts: data.facts,
+    scope: _scope,
   );
 
   List<BoardItem<Reservation>> _entries(DeskCalendarData data, Map<String, String> names) => [

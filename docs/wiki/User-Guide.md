@@ -1320,7 +1320,7 @@ You only look for bookings, or for one room. **Filters** shows what you need and
 
 1. Open **My calendar**, **Places** or **Classes** and tap **Filters**.
 2. In **My calendar**, choose one or more kinds, such as **Bookings**, **Classes** or **Payments due**; **All** shows every kind. In **Places**, choose the level, the kind of place, the member or the state; in **Classes**, the class, the practitioner or the room.
-3. What you chose stands above the days. Tap its cross to take it off again.
+3. What you chose stands above the days. Tap its cross to take it off again. If you come from one place, for example from the lease, **Place** stands there with its name.
 
 **Good to know**
 
@@ -3436,7 +3436,7 @@ The space rents its premises, and you want the rent and charges it owes recorded
 3. In **What it covers**, tick the floors or rooms you rent: see [The places a lease covers](#the-places-a-lease-covers).
 4. In **Start and rent**, give **Starts on**, the **First amount** and how often it is **Paid**. **The first periods** show what is due and for which days. Tap **Activate lease**, and the lease runs. Or tap **Save draft** and finish it another day with **Continue the draft**.
 5. For the service charges, or when the rent changes, tap **New amount** under **Rent and charges**. Choose the **Charge** (**Rent**, **Service charge advance** or **Other charge**), the **Amount**, how often it is **Paid** and **From** which day. It replaces the amount in force for the same charge; the earlier one stays in the history.
-6. To end the lease, tap **Give notice**. Enter **Notice given on**, **The lease ends on** and **Why does it end?**.
+6. To end the lease, tap **Give notice**. Enter **Notice given on**, **The lease ends on** and **Why does it end?**. What still stands on the places then is listed: see [How the places of a lease are used](#how-the-places-of-a-lease-are-used).
 7. Once the lessor bills the year's service charges, tap **Settle charges**. Enter the period, the **Amount billed** and the day it is **Due on**.
 
 **Good to know**
@@ -3469,7 +3469,33 @@ You want to know which rooms belong to which lease, and never to rent the same r
 - Naming places does not divide the rent among them. The rent stays one cost of the lease.
 - A place you add to a running lease belongs to it from today. If it takes the turn of one that leaves, it begins the day after.
 
-**See also:** [The premises lease](#the-premises-lease) · [Rented rooms](#rented-rooms)
+**See also:** [The premises lease](#the-premises-lease) · [How the places of a lease are used](#how-the-places-of-a-lease-are-used) · [Rented rooms](#rented-rooms)
+
+<!-- anchor: user.money.purchases.lease.use -->
+### How the places of a lease are used
+
+**Audience:** Owner · Administrator with the permission
+
+You want to know what a rented room is used for, and what still stands there when the lease ends.
+
+**Steps**
+
+1. Open [Purchases](https://fdittgen-png.github.io/deskilo/#/money/purchases) and tap **Premises lease**. On a lease that runs and names its places, tap **How it is used**. It opens on the week of today.
+2. Go to another week with the arrows **Previous week** and **Next week**, or tap **Choose a day**.
+3. Read what stands under each place: whether it can be booked, its class rooms, and the classes and bookings of the week with their day and time. **Unused this week** says that nothing stands there.
+4. Tap **Show in the calendar** to open one place in the Calendar, in the same week. You see this place, what is part of it and the bookings that take it with them. Above the days stands **Place** with its name; tap its cross to see all places again.
+5. After you give notice, or take a place off a lease that runs, **What ends with it** opens. It lists the classes, the weekly classes and the bookings that still stand on the places after their last day.
+
+**Good to know**
+
+- Nothing is cancelled and nobody is told. You decide what happens with the classes and the bookings.
+- What another running lease, or another place of this lease, still covers is not listed. A draft covers nothing.
+- You can read the list again under **How it is used**, below the places.
+- If the notice waits for a decision, you see the list for the end you asked for. The lease runs on until the notice is accepted.
+- You do not see here who booked, only the place and the time.
+- The page of a place names the lease that covers it, and its last day if there is one. Only people who may read the lease see this.
+
+**See also:** [The premises lease](#the-premises-lease) · [The places a lease covers](#the-places-a-lease-covers) · [Filter the Calendar](#filter-the-calendar)
 
 <!-- anchor: user.money.purchases.commitments -->
 ### Rent commitments and the bills that meet them
@@ -4485,6 +4511,8 @@ You come from another program and want your customers, suppliers and goods here 
 **The template.** Its first row names the columns; leave it as it is. The two rows below it begin with # and are not read: the titles in your language, and an example. Write your own lines below them.
 
 **Refused lines.** Each one says why, for example that a name is missing or that a number is there twice. The other lines can be added without it. **Save the refused lines** gives you a table with only these lines, each with its row in your file and the reason. Correct them there and bring that table like any other.
+
+**Who is here already.** A line about somebody your business knows says so in the words of the forms, with who it is and as what: **Probably the same**, **Could be the same**, or the name alone as a small line. Tap it to open the record that is here, and choose **With a note** to see only these lines. The note joins nothing and refuses nothing: the line is added unless you leave it out of the file. See [Who is here already](#who-is-here-already).
 
 **Items without a price.** A line whose price is empty comes in as not for sale. The result says how many there are and names the first ones. Write 0 for what is free of charge. To sell such an item later, open it, choose **Edit item** and switch on **I sell this**: the form asks for the price.
 
@@ -7452,6 +7480,7 @@ You run more than one address, and want each level and member to belong to the r
 
 - **Sites** needs no places: a studio or a shop with a second address switches it on as well. Only a business with places has levels to choose.
 - The default site carries the workspace's address. A member's home site is the address on their documents.
+- A level stays at its site when two running leases would then cover the same place. First give the place a last day in one of the leases: see [The places a lease covers](#the-places-a-lease-covers).
 - **Delete this site** sends its levels and members back to the default site.
 - A site that is its own legal entity can carry its own registration and VAT number.
 
@@ -7560,6 +7589,7 @@ You add a person or a company your business may know already. The form says so b
 - When only the name agrees, the line is small and asks nothing, because many people share a name. Take the record if it is the right one, or simply go on.
 - The line never stops you: you can save without an answer.
 - A company the person may work for, or a person who may be a contact of the company, is only named.
+- The lines of [a file you bring](#bring-data-from-a-file) are compared in the same way, and each one says who is here already.
 
 **See also:** [Billing customers](#billing-customers) · [Add a managed profile](#add-a-managed-profile) · [Practitioners](#practitioners)
 
@@ -7654,6 +7684,7 @@ The same person or company stands in your lists twice, for instance as a member 
 - You need **Billing customers** switched on and the rights **Manage members** and **Manage billing customers**. Whoever only manages members sees the joinings, but cannot change them.
 - No sign-in, role or access passes to the other record. If somebody had [access to the invoices](#account-access-for-a-billing-customer) of the record that goes, that access ends, and separating does not bring it back.
 - The joined record is no longer offered in lists and searches. An old link to it says that it was joined, and **Go to that record** opens the one that stays.
+- An e-mail about an old invoice, such as a reminder, goes to the e-mail address of the record that stays, if it has one.
 
 **See also:** [Roles here](#roles-here) · [Billing customers](#billing-customers) · [End a membership](#end-a-membership)
 

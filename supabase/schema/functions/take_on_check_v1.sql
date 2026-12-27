@@ -17,7 +17,7 @@ begin
   end if;
   perform public.take_on_values_guard(b.id);
   select array_agg(x.id) into v_rows
-    from (select id from public.take_on_rows where batch_id = b.id and verdict is null order by line limit 200) x;
+    from (select id from public.take_on_rows where batch_id = b.id and verdict is null order by line limit 100) x;
   perform public.take_on_known(b, v_rows);
   perform public.take_on_remark(p_workspace, b.kind, v_rows);
   for r in select * from public.take_on_rows where id = any (v_rows) and verdict is null order by line loop

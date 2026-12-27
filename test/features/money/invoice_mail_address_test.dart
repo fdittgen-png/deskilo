@@ -13,6 +13,7 @@ import 'package:deskilo/features/money/presentation/mail_refusal_text.dart';
 import 'package:deskilo/features/money/providers/billing_customer_providers.dart';
 import 'package:deskilo/features/money/providers/invoice_mail_providers.dart';
 import 'package:deskilo/features/workspace/domain/member.dart';
+import 'package:deskilo/features/workspace/domain/own_records.dart';
 import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
 import 'package:deskilo/features/workspace/domain/workspace_permission.dart';
 import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
@@ -81,9 +82,9 @@ extension on InvoiceMailView {
   );
 }
 
-/// The member [_id], with an account or run by the business.
-Member _member({required bool managed}) => Member(
-  id: _id,
+/// The member [id], with an account or run by the business.
+Member _member({required bool managed, String id = _id}) => Member(
+  id: id,
   workspaceId: demoFirstSpaceId,
   userId: managed ? '' : 'user-9',
   isAdmin: false,
@@ -96,7 +97,8 @@ Member _member({required bool managed}) => Member(
 Finder _key(String key) => find.byKey(ValueKey(key));
 
 /// The e-mail part of the invoice page of a customer billed at [email] (null: no billing record), who is also [member],
-/// for a person with every right but [without]. Returns whose member page was asked for.
+/// for a person with every right but [without]. With [stays] the record [_id] was joined into that one, a customer's with
+/// [staysEmail], else a member's that the business manages. Returns whose member page was asked for.
 Future<List<String>> _open(
   WidgetTester tester, {
   String? email,
@@ -104,6 +106,8 @@ Future<List<String>> _open(
   WorkspacePermission? without,
   bool filming = false,
   List<InvoiceMailSend> sends = const [],
+  String? stays,
+  String? staysEmail,
 }) async {
   final opened = <String>[];
   final customers = FakeBillingCustomerRepository();
@@ -117,6 +121,18 @@ Future<List<String>> _open(
       ),
     );
   }
+  if (stays != null && staysEmail != null) {
+    customers.seed(
+      demoFirstSpaceId,
+      BillingParty(
+        subjectId: stays,
+        revision: 1,
+        draft: BillingPartyDraft(firstName: 'Johanna', lastName: 'Weiss', city: 'Dresden', email: staysEmail),
+      ),
+    );
+  }
+  final invoiced = stays == null ? member : member?.copyWith(joinedInto: stays);
+  final kept = stays == null ? null : _member(managed: true, id: stays);
   await pumpApp(
     tester,
     ProviderScope(
@@ -135,7 +151,7 @@ Future<List<String>> _open(
         for (final f in WorkspaceFeature.values)
           if (filming || f != WorkspaceFeature.recordingPrivacy) f,
       }),
-      workspaceMembersProvider.overrideWith((ref) async => [?member]),
+      workspaceMembersProvider.overrideWith((ref) async => ownRecordsOf([?invoiced, ?kept])),
       billingCustomerRepositoryProvider.overrideWithValue(customers),
       invoiceMailProvider.overrideWithValue(_Mail(customers, sends)),
     ],
@@ -192,6 +208,22 @@ void main() {
     await tester.tap(_key('invoice-email-address'));
     await tester.pumpAndSettle();
     expect(opened, [_id]);
+  });
+
+  testWidgets('the invoice of a joined record leads to the record that stays, where the server sends', (tester) async {
+    await _open(tester, email: '', member: _member(managed: true), stays: 'c-2', staysEmail: '');
+    await tester.tap(_key('invoice-email-address'));
+    await tester.pumpAndSettle();
+    expect(find.text(_en.billingCustomerEditTitle), findsOneWidget);
+    expect(find.byWidgetPredicate((w) => w is EditableText && w.controller.text == 'Dresden'), findsOneWidget);
+    expect(find.byWidgetPredicate((w) => w is EditableText && w.controller.text == 'Leipzig'), findsNothing);
+  });
+
+  testWidgets('and to the page of the member the record was joined into', (tester) async {
+    final opened = await _open(tester, email: '', member: _member(managed: true), stays: 'c-2');
+    await tester.tap(_key('invoice-email-address'));
+    await tester.pumpAndSettle();
+    expect(opened, ['c-2']);
   });
 
   testWidgets('without the right to keep the members there is no way to it', (tester) async {

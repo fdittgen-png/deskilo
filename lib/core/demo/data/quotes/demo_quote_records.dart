@@ -9,7 +9,9 @@ class DemoQuote {
   DemoQuote(this.id, this.subjectId);
 
   final String id;
-  final String subjectId;
+
+  /// The customer it is for; a draft changes hands when two records are joined.
+  String subjectId;
   String? reference;
   QuoteStatus status = QuoteStatus.draft;
   final List<DemoQuoteRevision> revisions = [];

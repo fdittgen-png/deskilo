@@ -103,6 +103,7 @@ Vous ajoutez une personne ou une entreprise que votre activité connaît peut-ê
 - Quand seul le nom correspond, la ligne est petite et ne demande rien, car beaucoup de gens portent le même nom. Prenez la fiche si c'est la bonne, ou continuez simplement.
 - La ligne ne vous arrête jamais : vous pouvez enregistrer sans répondre.
 - Une entreprise pour laquelle la personne travaille peut-être, ou une personne qui est peut-être un contact de l'entreprise, est seulement nommée.
+- Les lignes [d’un fichier que vous importez](help:user.money.from-file) sont comparées de la même façon, et chacune dit qui est déjà ici.
 
 **Voir aussi:** [Clients facturés](help:user.money.customers.billing) · [Ajouter un profil géré](help:user.members.managed) · [Intervenants](help:user.sessions.practitioners)
 
@@ -197,6 +198,7 @@ La même personne ou société figure deux fois dans vos listes, par exemple com
 - **Clients facturés** doit être activé, et il vous faut les droits **Gérer les membres** et **Gérer les clients facturés**. Qui gère seulement les membres voit les réunions, sans pouvoir les modifier.
 - Aucune connexion, aucun rôle et aucun accès ne passe à l'autre fiche. Si quelqu'un avait [accès aux factures](help:user.money.customers.access) de la fiche intégrée, cet accès prend fin, et la séparation ne le rétablit pas.
 - La fiche intégrée n'est plus proposée dans les listes et les recherches. Un ancien lien vers elle dit qu'elle a été réunie, et **Aller à cette fiche** ouvre celle qui reste.
+- Un e-mail au sujet d'une ancienne facture, comme un rappel, part à l'adresse e-mail de la fiche qui reste, si elle en a une.
 
 **Voir aussi:** [Rôles ici](help:user.members.roles-here) · [Clients facturés](help:user.money.customers.billing) · [Mettre fin à une adhésion](help:user.members.leaving)
 

@@ -5480,6 +5480,7 @@
       }
     }
   },
+  "calendarFilterPlace": "Lugar",
   "calendarFilters": "Filtros",
   "calendarGroupActivity": "Avisos y mensajes",
   "calendarGroupBookings": "Reservas y presencia",
@@ -5557,6 +5558,7 @@
   "@calendarNothingHere": {
     "description": "#718/#719 - calendar hub"
   },
+  "calendarPlaceGone": "El lugar de este enlace ya no está en el plano. Se muestran todos los lugares.",
   "calendarPrevious": "Anterior",
   "@calendarPrevious": {
     "description": "#718/#719 - calendar hub"
@@ -17082,6 +17084,13 @@
   "@leaseAddTerm": {
     "description": "#2569 premises lease"
   },
+  "leaseAfterHeld": "La rescisión espera una decisión. La lista vale para el fin solicitado.",
+  "leaseAfterIntro": "Esto sigue previsto en los lugares después de su último día. No se ha cancelado nada ni se ha avisado a nadie. Usted decide qué hacer.",
+  "leaseAfterNothing": "Guardado. No afecta a ninguna clase ni reserva.",
+  "leaseAfterNothingHeld": "La rescisión espera una decisión. No afectaría a ninguna clase ni reserva.",
+  "leaseAfterTitle": "Lo que termina con él",
+  "leaseAfterWeekly": "{count, plural, one{{count} clase semanal} other{{count} clases semanales}}",
+  "leaseAfterWeeklyWhen": "cada {weekday}, {time}, desde el {from}",
   "leaseAmountNotAdded": "El primer importe no se ha añadido. Inténtelo de nuevo en un momento.",
   "leaseCommitmentExpected": "Esperado",
   "@leaseCommitmentExpected": {
@@ -17427,6 +17436,8 @@
       }
     }
   },
+  "leaseOfPlace": "Cubierto por el contrato «{lease}»",
+  "leaseOfPlaceUntil": "Cubierto por el contrato «{lease}» hasta el {day}",
   "leaseOldLevels": "Anotado antes: {text}",
   "leasePeriodLine": "Del {from} al {to}: {amount}",
   "leasePlaceBeforeFrom": "El último día de {name} es anterior al primero, el {date}.",
@@ -17673,6 +17684,21 @@
   "@leaseTitle": {
     "description": "#2569 premises lease"
   },
+  "leaseUseBookable": "Se puede reservar",
+  "leaseUseBookings": "{count, plural, one{{count} reserva} other{{count} reservas}}",
+  "leaseUseCalendar": "Ver en el calendario",
+  "leaseUseClassUnnamed": "Clase",
+  "leaseUseClasses": "{count, plural, one{{count} clase} other{{count} clases}}",
+  "leaseUseDay": "Elegir un día",
+  "leaseUseMore": "{count, plural, one{Hay {count} más que no se muestra.} other{Hay {count} más que no se muestran.}}",
+  "leaseUseNext": "Semana siguiente",
+  "leaseUseNoPlaces": "El contrato no cubre ningún lugar esta semana.",
+  "leaseUseNotBookable": "No se puede reservar",
+  "leaseUsePrevious": "Semana anterior",
+  "leaseUseRooms": "{count, plural, one{{count} sala de clases: {names}} other{{count} salas de clases: {names}}}",
+  "leaseUseTitle": "Cómo se usa",
+  "leaseUseUnused": "Sin uso esta semana",
+  "leaseUseWeek": "Del {from} al {to}",
   "leaseVarianceAccept": "Aceptar la diferencia",
   "leaseVarianceDone": "La diferencia está aceptada",
   "leaseVarianceLineText": "{reference}: diferencia aceptada {amount}",
@@ -28551,7 +28577,7 @@
   "searchWordsFunctionOnlinePayments": "tarjeta, stripe, mollie",
   "searchWordsFunctionParking": "coche, garaje, estacionar",
   "searchWordsFunctionPaymentReminders": "vencido, impagado, moroso",
-  "searchWordsFunctionPremisesLease": "salas que alquilamos, casero, arrendador, inquilino",
+  "searchWordsFunctionPremisesLease": "salas que alquilamos, casero, arrendador, inquilino, qué salas usamos, qué pasa cuando termina el contrato",
   "searchWordsFunctionProjectMilestones": "hitos, avance, precio cerrado, aceptación, entregables",
   "searchWordsFunctionProjectSchedule": "gantt, cronograma, plazo, calendario",
   "searchWordsFunctionProjectTime": "hoja de horas, horas, tiempo de trabajo, anotar horas, informe de horas",
@@ -32319,6 +32345,8 @@
   "@siteLegalId": {
     "description": "#945 sites: siteLegalId"
   },
+  "siteMoveCovered": "Dos contratos en curso cubrirían entonces el mismo lugar. Pregunte a alguien que pueda leer los contratos.",
+  "siteMoveRefused": "No se ha cambiado nada. {reason}",
   "siteName": "Nombre de la sede",
   "@siteName": {
     "description": "#945 sites: siteName"
@@ -35675,8 +35703,7 @@
   "takeOnAdded": "{kind, select, customers{{count, plural, one{Se importó {shown} cliente.} other{Se importaron {shown} clientes.}}} suppliers{{count, plural, one{Se importó {shown} proveedor.} other{Se importaron {shown} proveedores.}}} items{{count, plural, one{Se importó {shown} artículo.} other{Se importaron {shown} artículos.}}} stock{{count, plural, one{{shown} artículo ya está en existencias.} other{{shown} artículos ya están en existencias.}}} other{{count, plural, one{Se importó {shown} línea.} other{Se importaron {shown} líneas.}}}}",
   "takeOnAddingOf": "Importando {done} de {shown} {kind, select, customers{{count, plural, one{cliente} other{clientes}}} suppliers{{count, plural, one{proveedor} other{proveedores}}} items{{count, plural, one{artículo} other{artículos}}} stock{{count, plural, one{artículo} other{artículos}}} other{{count, plural, one{línea} other{líneas}}}}",
   "takeOnAddingStopped": "La importación se detuvo en {done} de {shown} {kind, select, customers{{count, plural, one{cliente} other{clientes}}} suppliers{{count, plural, one{proveedor} other{proveedores}}} items{{count, plural, one{artículo} other{artículos}}} stock{{count, plural, one{artículo} other{artículos}}} other{{count, plural, one{línea} other{líneas}}}}",
-  "takeOnAlike": "{alike, select, name{Mismo nombre que {who}} email{Mismo correo electrónico que {who}} other{Se parece a {who}}}",
-  "takeOnAlikeUnnamed": "{alike, select, name{Mismo nombre que un registro ya existente} email{Mismo correo electrónico que un registro ya existente} other{Se parece a un registro ya existente}}",
+  "takeOnAlikeUnnamed": "{alike, select, vat_id{Mismo NIF-IVA que un registro ya existente} legal_id{Mismo número de registro que un registro ya existente} phone{Mismo teléfono que un registro ya existente} name{Mismo nombre que un registro ya existente} email{Mismo correo electrónico que un registro ya existente} other{Se parece a un registro ya existente}}",
   "takeOnAlreadyThere": "{kind, select, customers{{count, plural, one{{shown} cliente ya existe} other{{shown} clientes ya existen}}} suppliers{{count, plural, one{{shown} proveedor ya existe} other{{shown} proveedores ya existen}}} items{{count, plural, one{{shown} artículo ya existe} other{{shown} artículos ya existen}}} stock{{count, plural, one{{shown} artículo ya estaba en existencias} other{{shown} artículos ya estaban en existencias}}} other{{count, plural, one{{shown} línea ya existe} other{{shown} líneas ya existen}}}}",
   "takeOnAndMore": "y {shown} más",
   "takeOnCanAdd": "{kind, select, customers{{count, plural, one{Se puede importar {shown} cliente} other{Se pueden importar {shown} clientes}}} suppliers{{count, plural, one{Se puede importar {shown} proveedor} other{Se pueden importar {shown} proveedores}}} items{{count, plural, one{Se puede importar {shown} artículo} other{Se pueden importar {shown} artículos}}} stock{{count, plural, one{{shown} artículo puede pasar a existencias} other{{shown} artículos pueden pasar a existencias}}} other{{count, plural, one{Se puede importar {shown} línea} other{Se pueden importar {shown} líneas}}}}",

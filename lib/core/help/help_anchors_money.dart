@@ -148,6 +148,9 @@ abstract final class MoneyHelpAnchor {
 
   /// Which places a lease covers: what a floor takes in, why one is refused, how one leaves.
   static const moneyPurchasesLeasePlaces = 'user.money.purchases.lease.places';
+
+  /// How the places of a lease are used in a week, and what still stands on them after their last day.
+  static const moneyPurchasesLeaseUse = 'user.money.purchases.lease.use';
   static const moneyCash = 'user.money.cash';
 
   /// Whether a period adds up, asked on the accounting page and before the hand-over to the accountant.

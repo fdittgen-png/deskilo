@@ -7,14 +7,20 @@ CREATE OR REPLACE FUNCTION public.invoice_customer_address(p_invoice_id uuid)
  SET search_path TO 'public'
 AS $function$
   with typed as (
-    select coalesce(nullif(btrim(b.email), ''),
-                    case when m.user_id is not null then nullif(btrim(p.email), '')
-                         else nullif(btrim(mi.identity ->> 'email'), '') end) as email
+    select a.email
       from public.invoices i
-      join public.members m on m.id = i.member_id
-      left join public.billing_parties b on b.member_id = m.id and b.workspace_id = i.workspace_id
-      left join public.profiles p on p.id = m.user_id
-      left join public.managed_identities mi on mi.member_id = m.id and mi.workspace_id = i.workspace_id
+      left join lateral (
+        select e.email
+          from (values (1, public.member_record_kept(i.member_id)), (2, i.member_id)) r(n, id)
+          join public.members m on m.id = r.id
+          left join public.billing_parties b on b.member_id = m.id and b.workspace_id = i.workspace_id
+          left join public.profiles p on p.id = m.user_id
+          left join public.managed_identities mi on mi.member_id = m.id and mi.workspace_id = i.workspace_id
+          cross join lateral (select coalesce(nullif(btrim(b.email), ''),
+                    case when m.user_id is not null then nullif(btrim(p.email), '')
+                         else nullif(btrim(mi.identity ->> 'email'), '') end) as email) e
+         where e.email is not null
+         order by r.n limit 1) a on true
      where i.id = p_invoice_id
   ), judged as (
     select t.email, t.email ~ '^[^\s@<>",;()\[\]\\]+@[^\s@<>",;()\[\]\\]+\.[^\s@<>",;()\[\]\\]+$'

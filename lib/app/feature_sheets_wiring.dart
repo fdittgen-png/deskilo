@@ -87,6 +87,7 @@ import 'credit_note_switch_on.dart';
 import 'device_erasure_wiring.dart';
 import 'goods_leave_from.dart';
 import 'item_customer_codes.dart';
+import 'lease_places_wiring.dart';
 import 'member_time_deciders.dart';
 import 'needed_functions.dart';
 import 'project_places/project_places_wiring.dart';
@@ -353,6 +354,8 @@ final List<Override> featureSheetsFromApp = [
   settingServicesProvider.overrideWith((ref, workspaceId) async => [
     for (final s in await ref.watch(invoiceServiceCatalogueProvider).services(workspaceId)) (id: s.id, name: s.name),
   ]),
+  // what a lease and a place say of each other
+  ...leasePlacesFromApp,
   // #4498 — the names of the sites, for a lease form (the money feature reads no more of the workspace than it has to).
   leaseSiteNamesProvider.overrideWith((ref) => {for (final s in ref.watch(sitesProvider).value ?? const <Site>[]) s.id: s.name}), // empty-ok: no sites read yet means no names to show
   // #4294 — the names the low-stock notice of the inbox reads (events never import the stock).

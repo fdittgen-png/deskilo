@@ -144,6 +144,7 @@
   "user.money.purchases.recurring-change": "Change the price of a recurring cost, or end it",
   "user.money.purchases.lease": "The premises lease",
   "user.money.purchases.lease.places": "The places a lease covers",
+  "user.money.purchases.lease.use": "How the places of a lease are used",
   "user.money.purchases.commitments": "Rent commitments and the bills that meet them",
   "user.money.purchases.rented-rooms": "Rented rooms",
   "user.money.purchases.equipment": "The equipment register",

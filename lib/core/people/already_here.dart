@@ -7,7 +7,6 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../l10n/app_localizations.dart';
 import '../help/help_anchors.dart';
 import '../help/help_dot.dart';
 import '../i18n/app_format.dart';
@@ -19,6 +18,7 @@ import '../theme/app_spacing.dart';
 import '../trace/trace_logger.dart';
 import '../ui/adaptive/task_surface.dart';
 import '../ui/form_kit.dart';
+import 'person_hit_text.dart';
 import 'same_person.dart';
 import 'same_person_port_provider.dart';
 
@@ -228,13 +228,9 @@ class _HitLine extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    if (same && !quiet)
-                      Text(
-                        hit.strength == PersonHitStrength.probably ? l10n.alreadyHereProbably : l10n.alreadyHereCouldBe,
-                        style: theme.textTheme.titleSmall,
-                      ),
+                    if (personHitSureness(l10n, hit) case final sure?) Text(sure, style: theme.textTheme.titleSmall),
                     Text(
-                      _text(l10n, appFormatOf(context), hit),
+                      personHitText(l10n, hit, month: appFormatOf(context).dates(DateShape.monthYear).format),
                       style: quiet ? theme.textTheme.bodySmall : theme.textTheme.bodyMedium,
                     ),
                   ],
@@ -267,34 +263,4 @@ class _HitLine extends StatelessWidget {
       ),
     );
   }
-}
-
-/// Who [hit] is, in one sentence: "Sophie Martin is here already: customer since March 2026, 3 invoices".
-String _text(AppLocalizations l10n, AppFormat format, PersonHit hit) {
-  String month(DateTime day) => format.dates(DateShape.monthYear).format(day);
-  final since = hit.since;
-  final what = [
-    switch (hit.kind) {
-      PersonHitKind.customer => since == null ? l10n.alreadyHereCustomer : l10n.alreadyHereCustomerSince(month(since)),
-      PersonHitKind.member => since == null ? l10n.organisationRoleMember : l10n.alreadyHereMemberSince(month(since)),
-      PersonHitKind.client => l10n.alreadyHereClient,
-      PersonHitKind.formerMember => switch (hit.until) {
-        final until? => l10n.alreadyHereWasMemberUntil(month(until)),
-        null => l10n.alreadyHereWasMember,
-      },
-      PersonHitKind.teacher => l10n.alreadyHereTeaches,
-      PersonHitKind.supplier => l10n.alreadyHereSupplier,
-      PersonHitKind.customerContact || PersonHitKind.supplierContact => l10n.alreadyHereContactAt(hit.of ?? ''),
-    },
-    if (hit.roles.contains('customer')) l10n.alreadyHereCustomer,
-    if (hit.roles.contains('teacher')) l10n.alreadyHereTeaches,
-    if (hit.roles.contains('supplier')) l10n.alreadyHereSupplier,
-    if (hit.invoices case final count? when count > 0) l10n.invoiceCountShown(count),
-    if (hit.archived) l10n.suppliersArchivedTag,
-  ].join(', ');
-  return switch (hit.relation) {
-    PersonHitRelation.same => l10n.alreadyHereIs(hit.name, what),
-    PersonHitRelation.worksFor => l10n.alreadyHereWorksFor(hit.name, what),
-    PersonHitRelation.contactOf => l10n.alreadyHereContactOf(hit.name, what),
-  };
 }

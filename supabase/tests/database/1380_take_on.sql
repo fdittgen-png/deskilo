@@ -4,7 +4,7 @@
 -- verdicts; a key brought before is known; what resembles an existing record is a remark. Whoever may not write what a
 -- file brings neither brings it nor reads it, an assistant never. Rolled back.
 begin;
-select plan(74);
+select plan(75);
 
 create function pg_temp.u(n int) returns uuid language sql immutable as $f$
   select format('00000000-0000-4000-8000-1381%s', lpad(n::text, 8, '0'))::uuid $f$;
@@ -42,12 +42,12 @@ create function pg_temp.brief(p_answer text) returns text language sql as $f$
 create function pg_temp.verdict(p_batch uuid, p_line int) returns text language sql stable as $f$
   select concat_ws(' ', coalesce(verdict, 'open'), refusal ->> 'code', refusal ->> 'field', refusal ->> 'reason', refusal ->> 'line')
     from public.take_on_rows where batch_id = p_batch and line = p_line $f$;
--- How many rows every table holds, and what every number series says: all but the two tables of the files themselves.
+-- How many rows every table holds, and what every number series says: all but the three tables of the files themselves.
 create function pg_temp.all_tables() returns jsonb language plpgsql as $f$
 declare v jsonb := '{}'; t text; n bigint;
 begin
   for t in select c.relname from pg_class c where c.relnamespace = 'public'::regnamespace and c.relkind = 'r'
-             and c.relname not in ('take_on_batches', 'take_on_rows') order by c.relname collate "C" loop
+             and c.relname not in ('take_on_batches', 'take_on_rows', 'take_on_row_remarks') order by c.relname collate "C" loop
     execute format('select count(*) from public.%I', t) into n;
     v := v || jsonb_build_object(t, n);
   end loop;
@@ -147,9 +147,9 @@ select is((select refusal ->> 'message' from public.take_on_rows where batch_id 
   'a billing customer needs a name or a company', 'and with its words');
 select is(pg_temp.verdict(pg_temp.batch('customers', 'a'), 7), 'refused DKG11 capacity unknown', 'a capacity the writer does not know is refused');
 select is((select remarks from public.take_on_rows where batch_id = pg_temp.batch('customers', 'a') and line = 1),
-  (select jsonb_build_array(jsonb_build_object('alike', 'name', 'record_id', id)) from had where what = 'customer'), 'a name like an existing one is a remark with its record');
+  (select jsonb_build_array(jsonb_build_object('alike', 'name', 'record_id', id, 'kind', 'customer', 'strength', 'name_only', 'relation', 'same')) from had where what = 'customer'), 'a name like an existing one is a remark with its record');
 select is((select remarks from public.take_on_rows where batch_id = pg_temp.batch('customers', 'a') and line = 2),
-  (select jsonb_build_array(jsonb_build_object('alike', 'email', 'record_id', id)) from had where what = 'customer'), 'so is an e-mail address');
+  (select jsonb_build_array(jsonb_build_object('alike', 'email', 'record_id', id, 'kind', 'customer', 'strength', 'probably', 'relation', 'works_for')) from had where what = 'customer'), 'so is an e-mail address');
 select is(pg_temp.verdict(pg_temp.batch('customers', 'a'), 2), 'accepted', 'a remark refuses nothing');
 select is((select count(*) from public.take_on_rows where batch_id = pg_temp.batch('customers', 'a') and record_id is not null), 0::bigint, 'the check makes no record');
 select is(pg_temp.brief(pg_temp.stage(3, 5, 'suppliers', 'a', (select rows from files where name = 'suppliers'))), '5 0 1 0 4', 'whoever buys brings the suppliers');
@@ -164,7 +164,7 @@ select is(pg_temp.verdict(pg_temp.batch('suppliers', 'a'), 4), 'refused DKG11 nu
 select is((select refusal ->> 'message' from public.take_on_rows where batch_id = pg_temp.batch('suppliers', 'a') and line = 5),
   'this supplier number is already used', 'a number of an existing supplier is refused by the writer');
 select is((select string_agg((x ->> 'alike') || ' ' || ((x ->> 'record_id')::uuid = (select id from had where what = 'supplier'))::text, ',' order by r.line)
-  from public.take_on_rows r, jsonb_array_elements(r.remarks) x where r.batch_id = pg_temp.batch('suppliers', 'a')), 'email true,name true', 'suppliers have their remarks too');
+  from public.take_on_rows r, jsonb_array_elements(r.remarks) x where r.batch_id = pg_temp.batch('suppliers', 'a')), 'email true,vat_id true', 'suppliers have their remarks too');
 select is((select held from traces where name = 'staged'), pg_temp.all_tables(), 'the check of the suppliers leaves no trace in any table and any number series');
 select is((select held - 'command_request' from traces where name = 'before'), pg_temp.all_tables() - 'command_request', 'nor does the check of the customers');
 select is((select (held ->> 'command_request')::int + 1 from traces where name = 'before'), (pg_temp.all_tables() ->> 'command_request')::int, 'only the staging of a file is a request that stays');
@@ -176,12 +176,13 @@ end $d$;
 select is((select concat_ws(' ', verdict, refusal ->> 'code', refusal::text like '%Secret%') from public.take_on_rows where batch_id = pg_temp.batch('suppliers', 'c')),
   'refused 23514 f', 'a value the table itself does not take is refused, and the refusal repeats nothing of the record');
 
--- ── 200 lines a call ──
+-- ── 100 lines a call ──
 select is(pg_temp.brief(pg_temp.stage(1, 6, 'customers', 'd', (select jsonb_agg(jsonb_build_object('key', 'N' || n, 'company', 'Company ' || n) order by n) from generate_series(1, 201) n))),
   '201 0 0 0 201', 'a longer file is staged');
-select is(pg_temp.brief(pg_temp.checks(1, pg_temp.batch('customers', 'd'))), '201 200 0 0 1', 'one call checks 200 lines');
-select is(pg_temp.brief(pg_temp.checks(1, pg_temp.batch('customers', 'd'))), '201 201 0 0 0', 'the next call the rest');
-select is(pg_temp.brief(pg_temp.checks(1, pg_temp.batch('customers', 'd'))), '201 201 0 0 0', 'and one more changes nothing');
+select is(pg_temp.brief(pg_temp.checks(1, pg_temp.batch('customers', 'd'))), '201 100 0 0 101', 'one call checks 100 lines and says how many are left');
+select is(pg_temp.brief(pg_temp.checks(1, pg_temp.batch('customers', 'd'))), '201 200 0 0 1', 'the next call the 100 after them');
+select is(pg_temp.brief(pg_temp.checks(1, pg_temp.batch('customers', 'd'))), '201 201 0 0 0', 'and one more the rest');
+select is(pg_temp.brief(pg_temp.checks(1, pg_temp.batch('customers', 'd'))), '201 201 0 0 0', 'a call with nothing left changes nothing');
 
 -- ── a key brought before (the record is noted by hand; 1381_take_on_write.sql writes one) ──
 update public.take_on_rows set record_id = (select id from had where what = 'customer'), applied_at = now()
@@ -233,7 +234,7 @@ select is(pg_temp.run_as(1, format('insert into public.take_on_batches (workspac
   || ', ' || pg_temp.run_as(1, 'update public.take_on_rows set verdict = null returning id::text') || ', ' || pg_temp.run_as(1, 'delete from public.take_on_batches returning id::text'),
   'ERR 42501, ERR 42501, ERR 42501', 'no client writes a file or a line');
 select is((select string_agg(p.proname, ' ' order by p.proname collate "C") from pg_proc p where p.pronamespace = 'public'::regnamespace and p.proname like 'take\_on\_%'
-    and has_function_privilege('authenticated', p.oid, 'execute')), 'take_on_apply_v1 take_on_check_v1 take_on_columns_v1 take_on_may take_on_stage_v1 take_on_undo_v1', 'the rest is internal');
+    and has_function_privilege('authenticated', p.oid, 'execute')), 'take_on_apply_v1 take_on_check_v1 take_on_columns_v1 take_on_lines_v1 take_on_may take_on_remarked_v1 take_on_stage_v1 take_on_undo_v1', 'the rest is internal');
 select is((select count(*) from pg_proc p where p.pronamespace = 'public'::regnamespace and p.proname like 'take\_on\_%' and has_function_privilege('anon', p.oid, 'execute')), 0::bigint, 'nobody calls any of it without signing in');
 
 -- ── the two settings, and the end ──

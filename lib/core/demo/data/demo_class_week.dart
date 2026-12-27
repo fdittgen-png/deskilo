@@ -105,6 +105,13 @@ class DemoClassWeek {
   /// The rooms as they were changed since; null reads the ones the Demo starts with.
   Future<List<SessionRoom>> Function()? roomsNow;
 
+  /// The rooms as their own page left them, which stays when nobody looks at the classes any more.
+  Future<List<SessionRoom>> Function()? roomsKept;
+
+  /// The class rooms as they are now, the retired ones among them.
+  Future<List<SessionRoom>> rooms() async =>
+      await (roomsNow ?? roomsKept)?.call() ?? demoSessionRooms[workspaceId] ?? const [];
+
   tz.Location get zone => workspaceLocationOf(
     zoneName?.call() ?? (workspaceId == demoStudioSpaceId ? demoStudioZone : demoReferenceZone),
   );
@@ -149,6 +156,37 @@ class DemoClassWeek {
     serviceName: _serviceName,
     dateChanges: (id) => _changesOf(id, calledOff: false),
   );
+
+  /// The classes as they are given, read without their bookings: for whoever asks only what takes a room.
+  late final SessionPlanReader given = TimetableSessionPlan(
+    timetable: timetable,
+    location: () => zone,
+    serviceName: _serviceName,
+    dateChanges: _changesOf,
+  );
+
+  /// The entries of the timetable that go on, each with the name of its service.
+  Future<List<({TimetableEntry entry, String title})>> weekly() async => [
+    for (final entry in await timetable.entries(workspaceId))
+      if (!entry.retired) (entry: entry, title: await _serviceName(workspaceId, entry.serviceId)),
+  ];
+
+  /// The dates from [from] to [until] on which the class of [entry] is given in its own room.
+  Iterable<DateTime> datesInRoom(TimetableEntry entry, {required DateTime from, required DateTime until}) {
+    final changes = timetable.dateChangesOf(entry.id);
+    return occurrencesOf(
+      entry.draft,
+      location: zone,
+      from: from,
+      until: until,
+      closed: _closed,
+      courseSize: entry.course?.occurrences,
+    ).map((o) => o.recurrenceDate).where((day) => switch (changes[day]) {
+      DateCancelled() => false,
+      DateMoved(:final roomId) || DateRestaffed(:final roomId) => roomId == null || roomId == entry.roomId,
+      _ => true,
+    });
+  }
 
   /// The days the business is closed, as the timetable names a date.
   Set<DateTime> get _closed => {

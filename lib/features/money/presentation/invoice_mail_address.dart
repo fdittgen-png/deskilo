@@ -7,12 +7,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/l10n/context_l10n.dart';
+import '../../../core/state/settled_value.dart';
 import '../providers/money_workspace_seam.dart';
 import 'screens/money_view_data.dart';
 import 'standalone/document_buyer.dart' show documentParties;
 import 'widgets/billing_customer_opener.dart';
 
-/// The way to the missing address of the customer of [invoice], for whoever may change it. For a customer with an account
+/// The way to the missing address of the customer of [invoice], for whoever may change it: to the record that stays, where
+/// the one of the invoice was joined into another. For a customer with an account
 /// and no billing record it says that they keep the address themselves; nothing while who they are is not known.
 class InvoiceMailAddress extends ConsumerWidget {
   /// Shown only where the server says that there is no address.
@@ -28,9 +30,13 @@ class InvoiceMailAddress extends ConsumerWidget {
     final read = documentParties(ref, invoice.workspaceId);
     // unread customers say nothing about where this one's address stands
     if (!read.hasValue) return const SizedBox.shrink();
-    final party = read.requireValue.where((p) => p.subjectId == invoice.memberId).firstOrNull;
+    // the server writes to the record that stays, so an address is entered there
+    final joined = ref.watch(joinedRecordsProvider).settled;
+    if (joined == null) return const SizedBox.shrink();
+    final subjectId = joined.keptOf(invoice.memberId);
+    final party = read.requireValue.where((p) => p.subjectId == subjectId).firstOrNull;
     final member = switch (ref.watch(workspaceMembersProvider)) {
-      AsyncData(:final value) => value.withJoined.where((m) => m.id == invoice.memberId).firstOrNull,
+      AsyncData(:final value) => value.where((m) => m.id == subjectId).firstOrNull,
       _ => null,
     };
     if (party == null && member == null) return const SizedBox.shrink();
@@ -48,7 +54,7 @@ class InvoiceMailAddress extends ConsumerWidget {
         await BillingCustomerFlow(
           ref,
           workspaceId: invoice.workspaceId,
-        ).openRecord(context, subjectId: invoice.memberId, party: party);
+        ).openRecord(context, subjectId: subjectId, party: party);
         if (context.mounted) onReturn();
       },
       child: Text(context.l10n.mailAddressEnterAction),

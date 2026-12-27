@@ -144,6 +144,7 @@
   "user.money.purchases.recurring-change": "Den Preis wiederkehrender Kosten ändern oder sie beenden",
   "user.money.purchases.lease": "Der Mietvertrag der Räume",
   "user.money.purchases.lease.places": "Die Orte, die zu einem Mietvertrag gehören",
+  "user.money.purchases.lease.use": "Wie die Orte eines Mietvertrags genutzt werden",
   "user.money.purchases.commitments": "Mietfälligkeiten und die Rechnungen, die sie decken",
   "user.money.purchases.rented-rooms": "Gemietete Räume",
   "user.money.purchases.equipment": "Das Anlagenverzeichnis",
