@@ -3,6 +3,7 @@
 // The page of a purchase order whose linked supplier shipped 3 of 5: its days, its deliveries, and the form of a receipt
 // that starts with the 3; and the same page where the supplier said nothing.
 import 'package:deskilo/core/demo/data/purchase_order_repository.dart';
+import 'package:deskilo/core/help/help_dot.dart';
 import 'package:deskilo/features/money/domain/counterpart.dart';
 import 'package:deskilo/features/money/domain/purchase_order.dart';
 import 'package:deskilo/features/money/presentation/widgets/purchase_order_record.dart';
@@ -159,6 +160,13 @@ void main() {
       expect(orders.orders.single.lines.every((l) => l.receivedQuantity.isZero), isTrue);
     });
   }
+
+  testWidgets('the help of what is on its way opens the section on a supplier that ships', (tester) async {
+    await _open(tester, _Server(shipment: _shipment));
+    final card = find.byKey(const ValueKey('purchase-order-on-its-way'));
+    final help = tester.widget<HelpDot>(find.descendant(of: card, matching: find.byType(HelpDot)));
+    expect(help.anchor, 'user.money.orders.shipment');
+  });
 
   testWidgets('the tracking code is copied', (tester) async {
     final copied = <Object?>[];

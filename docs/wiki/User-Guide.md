@@ -4292,6 +4292,29 @@ A linked business and you each have your own document of the same order. When on
 
 **See also:** [When the two documents differ](#when-the-two-documents-differ) · [Take over by itself what a linked business sends](#take-over-by-itself-what-a-linked-business-sends) · [Sent by linked businesses](#sent-by-linked-businesses)
 
+<!-- anchor: user.money.orders.shipment -->
+### When a linked supplier ships
+
+**Audience:** Administrator · Owner
+
+A linked supplier says on which day it ships your order, and what it has sent already. You read both on your purchase order. An order counts as received only by what you record yourself.
+
+**Steps**
+
+1. Open the order in [Purchase orders](https://fdittgen-png.github.io/deskilo/#/money/purchase-orders). Above the lines stands the day you want the goods by and the day the supplier says it ships. A line that ships on another day has a sentence of its own.
+2. Under **On its way** you read each delivery: the day it was sent, how much of which line, the carrier and the tracking code. The symbol beside the code copies it.
+3. Once the goods are here, choose **Record a delivery**. The form starts with the quantities that are on their way. Check them against what arrived and correct them where they differ.
+
+**Good to know**
+
+- **Nothing happens by itself.** What the supplier says changes neither your order nor your stock.
+- **When all of it has arrived.** The deliveries stay on the order, now under **What was sent**.
+- **Goods that went back.** The delivery they came with says how much of it was sent back.
+- **When you are the supplier.** Open the order in [Sales orders](https://fdittgen-png.github.io/deskilo/#/money/orders), choose **Set ship days**, and enter each delivery with **Deliver**. **Carrier and tracking code** on the delivery takes the code once you have it. The linked customer reads all three, and the forms say so with its name.
+- **In the demo,** looking through **The owner**, the purchase order whose number ends in 0009 has three of five foam rollers on their way.
+
+**See also:** [Record a delivery](#record-a-delivery) · [Deliver goods apart from the invoice](#deliver-goods-apart-from-the-invoice) · [When a shared order changes](#when-a-shared-order-changes)
+
 <!-- anchor: user.money.orders.wish -->
 ### Ask a supplier to change an order
 

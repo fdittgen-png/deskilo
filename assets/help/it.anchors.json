@@ -175,6 +175,7 @@
   "user.money.orders.linked": "Ordini con aziende collegate",
   "user.money.orders.received": "Inviato da aziende collegate",
   "user.money.orders.changes": "Quando cambia un ordine condiviso",
+  "user.money.orders.shipment": "Quando un fornitore collegato spedisce",
   "user.money.orders.wish": "Chiedere a un fornitore di modificare un ordine",
   "user.money.orders.differ": "Quando i due documenti sono diversi",
   "user.money.orders.automatic": "Riprendere automaticamente ciò che invia un’azienda collegata",

@@ -1614,6 +1614,29 @@ Ein verbundener Betrieb und Sie haben jeweils ein eigenes Dokument derselben Bes
 
 **Siehe auch:** [Wenn die beiden Dokumente voneinander abweichen](help:user.money.orders.differ) · [Von selbst übernehmen, was ein verbundener Betrieb sendet](help:user.money.orders.automatic) · [Von verbundenen Betrieben gesendet](help:user.money.orders.received)
 
+<!-- anchor: user.money.orders.shipment -->
+### Wenn ein verbundener Lieferant versendet
+
+**Zielgruppe:** Administrator:in · Inhaber
+
+Ein verbundener Lieferant sagt, an welchem Tag er Ihre Bestellung versendet und was er schon versendet hat. Beides lesen Sie auf Ihrer Bestellung. Als erhalten gilt nur, was Sie selbst erfassen.
+
+**Schritte**
+
+1. Öffnen Sie die Bestellung unter [Bestellungen](app:/money/purchase-orders). Über den Positionen stehen der Tag, bis zu dem Sie die Ware wünschen, und der Tag, an dem der Lieferant nach eigener Angabe versendet. Eine Position, die an einem anderen Tag versendet wird, hat einen eigenen Satz.
+2. Unter **Unterwegs** lesen Sie jede Lieferung: den Tag des Versands, wie viel von welcher Position, den Transporteur und die Sendungsnummer. Das Symbol neben der Nummer kopiert sie.
+3. Ist die Ware da, wählen Sie **Wareneingang erfassen**. Das Formular beginnt mit den Mengen, die unterwegs sind. Prüfen Sie sie anhand der angekommenen Ware und berichtigen Sie, was abweicht.
+
+**Gut zu wissen**
+
+- **Nichts geschieht von selbst.** Was der Lieferant sagt, ändert weder Ihre Bestellung noch Ihren Bestand.
+- **Wenn alles angekommen ist.** Die Lieferungen bleiben auf der Bestellung, nun unter **Was versendet wurde**.
+- **Zurückgesendete Ware.** Die Lieferung, mit der sie kam, sagt, wie viel davon zurückgesendet wurde.
+- **Wenn Sie der Lieferant sind.** Öffnen Sie den Auftrag unter [Kundenaufträge](app:/money/orders), wählen Sie **Versandtermine festlegen** und tragen Sie jede Lieferung mit **Liefern** ein. **Transporteur und Sendungsnummer** an der Lieferung nimmt die Nummer auf, sobald Sie sie haben. Der verbundene Kunde liest alles drei, und die Formulare sagen es mit seinem Namen.
+- **In der Demo** sind, mit dem Blick von **Inhaber**, auf der Bestellung, deren Nummer auf 0009 endet, drei von fünf Schaumstoffrollen („Foam roller“) unterwegs.
+
+**Siehe auch:** [Eine Lieferung erfassen](help:user.money.purchases.delivery) · [Waren getrennt von der Rechnung liefern](help:user.money.goods-delivery) · [Wenn sich eine gemeinsame Bestellung ändert](help:user.money.orders.changes)
+
 <!-- anchor: user.money.orders.wish -->
 ### Einen Lieferanten um eine Änderung bitten
 

@@ -1614,6 +1614,29 @@ Una empresa vinculada y usted tienen cada una su propio documento del mismo pedi
 
 **Véase también:** [Cuando los dos documentos difieren](help:user.money.orders.differ) · [Incorporar automáticamente lo que envía una empresa vinculada](help:user.money.orders.automatic) · [Enviado por empresas vinculadas](help:user.money.orders.received)
 
+<!-- anchor: user.money.orders.shipment -->
+### Cuando un proveedor vinculado envía
+
+**Público:** Administrador/a · Propietario
+
+Un proveedor vinculado indica qué día envía su pedido y qué ha enviado ya. Usted lee ambas cosas en su pedido de compra. Solo cuenta como recibido lo que usted mismo registra.
+
+**Pasos**
+
+1. Abra el pedido en [Pedidos de compra](app:/money/purchase-orders). Encima de las líneas figuran el día para el que quiere la mercancía y el día en que el proveedor indica que envía. Una línea que se envía otro día tiene su propia frase.
+2. En **En camino** lee cada entrega: el día del envío, cuánto de qué línea, el transportista y el número de seguimiento. El símbolo junto al número lo copia.
+3. Cuando la mercancía esté aquí, elija **Registrar una entrega**. El formulario empieza con las cantidades que están en camino. Compruébelas con lo que ha llegado y corrija lo que no coincida.
+
+**Conviene saber**
+
+- **Nada ocurre por sí solo.** Lo que indica el proveedor no cambia ni su pedido ni sus existencias.
+- **Cuando todo ha llegado.** Las entregas siguen en el pedido, ahora en **Lo que se envió**.
+- **Mercancía devuelta.** La entrega con la que llegó dice cuánto se devolvió.
+- **Cuando el proveedor es usted.** Abra el pedido en [Pedidos de clientes](app:/money/orders), elija **Fijar las fechas de envío** e introduzca cada entrega con **Entregar**. **Transportista y número de seguimiento**, en la entrega, recoge el número cuando lo tenga. El cliente vinculado lee las tres cosas, y los formularios lo dicen con su nombre.
+- **En la demo,** con la mirada de **Propietario**, el pedido de compra cuyo número termina en 0009 tiene en camino tres de cinco rodillos de espuma («Foam roller»).
+
+**Véase también:** [Registrar una entrega](help:user.money.purchases.delivery) · [Entregar mercancías aparte de la factura](help:user.money.goods-delivery) · [Cuando cambia un pedido compartido](help:user.money.orders.changes)
+
 <!-- anchor: user.money.orders.wish -->
 ### Pedir a un proveedor que cambie un pedido
 

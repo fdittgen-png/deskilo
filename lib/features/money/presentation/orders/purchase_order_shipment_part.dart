@@ -5,6 +5,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../../core/help/help_anchors_money.dart';
+import '../../../../core/help/help_dot.dart';
 import '../../../../core/i18n/app_format.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
@@ -84,7 +86,12 @@ class PurchaseOrderOnItsWay extends ConsumerWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           spacing: AppSpacing.sm,
           children: [
-            KitLabel(shipment.onTheWay ? l10n.purchaseOrderOnItsWay : l10n.purchaseOrderSent),
+            Row(
+              children: [
+                Expanded(child: KitLabel(shipment.onTheWay ? l10n.purchaseOrderOnItsWay : l10n.purchaseOrderSent)),
+                HelpDot(l10n.purchaseOrderOnItsWay, anchor: MoneyHelpAnchor.moneyOrdersShipment),
+              ],
+            ),
             Text(l10n.purchaseOrderOnItsWayHint(order.supplierName)),
             for (final d in shipment.deliveries) _SentDeliveryView(delivery: d, order: order, filmed: filmed),
           ],
