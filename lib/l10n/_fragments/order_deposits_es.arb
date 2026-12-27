@@ -21,5 +21,6 @@
   "orderDepositPaymentWaits": "Un pago de la factura de anticipo {number} de este pedido está a la espera de su confirmación. Hasta entonces no se registra nada más.",
   "orderPaymentUnreached": "La respuesta no llegó, así que no se sabe si el pago se registró. Pulse de nuevo el botón sin cambiar nada: el mismo pago nunca se registra dos veces. O vuelva al pedido para ver en qué punto está.",
   "orderPaymentAlreadySent": "La respuesta al primer pago enviado se perdió, y puede que ya esté registrado. Ahora no se ha registrado nada más. Vuelva al pedido y mire sus pagos antes de registrar otro.",
-  "orderPaymentBack": "Volver al pedido"
+  "orderPaymentBack": "Volver al pedido",
+  "orderPaymentNotRecorded": "El pago no se ha registrado."
 }

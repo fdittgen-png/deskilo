@@ -13,6 +13,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../../../core/codes/dk_code.dart';
 import '../../../../core/failure/app_failure.dart';
+import '../../../../core/failure/problem_report.dart' show causeUnknown;
 import '../../../../core/i18n/app_format.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
@@ -127,9 +128,10 @@ class OrderAdvanceCard extends ConsumerWidget {
           CommandRefused(refusal: Refusal(code: DkCode.dkc15)) => l10n.orderPaymentAlreadySent,
           CommandRefused(:final refusal) => switch (ClaimRefusal.of(refusal.code)) {
             final reason? => claimRefusalText(l10n, reason),
-            null => l10n.orderPaymentUnreached,
+            null => causeUnknown(l10n, l10n.orderPaymentNotRecorded),
           },
-          _ => l10n.orderPaymentUnreached,
+          CommandUnreached(nothingDone: false) => l10n.orderPaymentUnreached,
+          _ => causeUnknown(l10n, l10n.orderPaymentNotRecorded),
         },
         leave: (label: l10n.orderPaymentBack, offered: _mayBeRecorded),
       ),
@@ -140,9 +142,9 @@ class OrderAdvanceCard extends ConsumerWidget {
   /// Whether a payment of this form may be recorded although [outcome] does not say so: its answer was lost, now or before
   /// something was changed in the form.
   static bool _mayBeRecorded(CommandOutcome<Object?> outcome) => switch (outcome) {
-    CommandDone() => false,
     CommandRefused(:final refusal) => refusal.code == DkCode.dkc15,
-    _ => true,
+    CommandUnreached(:final nothingDone) => !nothingDone,
+    CommandDone() || CommandHeld() => false,
   };
 
   Future<void> _assign(BuildContext context, WidgetRef ref, OrderAdvance advance) async {

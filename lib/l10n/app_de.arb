@@ -21120,6 +21120,7 @@
   "orderPaymentMethodFromCustomer": "Die übliche Zahlungsart des Kunden. Ein neuer Auftrag übernimmt sie, außer Sie wählen eine andere.",
   "orderPaymentMethodLine": "Zahlungsart: {method}",
   "orderPaymentMethodNone": "Keine",
+  "orderPaymentNotRecorded": "Die Zahlung wurde nicht erfasst.",
   "orderPaymentUnpaid": "Unbezahlt · {amount} offen",
   "orderPaymentUnreached": "Die Antwort kam nicht zurück, daher ist unklar, ob die Zahlung erfasst wurde. Drücken Sie noch einmal auf die Schaltfläche, ohne etwas zu ändern: Dieselbe Zahlung wird nie zweimal erfasst. Oder gehen Sie zum Auftrag zurück, um seinen Stand zu sehen.",
   "orderPaymentVoid": "Rechnung storniert",

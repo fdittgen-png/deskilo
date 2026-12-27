@@ -19754,6 +19754,7 @@ const Set<String> uiLabelKeys = {
   'orderPaymentMethodField',
   'orderPaymentMethodFromCustomer',
   'orderPaymentMethodNone',
+  'orderPaymentNotRecorded',
   'orderPaymentUnreached',
   'orderPaymentVoid',
   'orderProjectClosed',

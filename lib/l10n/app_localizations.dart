@@ -61730,6 +61730,12 @@ abstract class AppLocalizations {
   /// **'None'**
   String get orderPaymentMethodNone;
 
+  /// What did not happen, before the sentence that the cause is not known
+  ///
+  /// In en, this message translates to:
+  /// **'The payment was not recorded.'**
+  String get orderPaymentNotRecorded;
+
   /// the chip of an invoiced order whose invoice nothing was paid on yet, with the amount still open, such as Unpaid · €345.60 open; the amount arrives formatted, in the order's currency
   ///
   /// In en, this message translates to:

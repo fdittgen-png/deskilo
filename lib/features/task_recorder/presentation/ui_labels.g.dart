@@ -5765,6 +5765,7 @@ Map<String, _Getter> _part8() => {
   'orderFeatureOff': (l) => l.orderFeatureOff,
   'orderInvoiceIntro': (l) => l.orderInvoiceIntro,
   'orderPaymentMethodFact': (l) => l.orderPaymentMethodFact,
+  'orderPaymentNotRecorded': (l) => l.orderPaymentNotRecorded,
   'orderRestRefusedNothingDelivered': (l) => l.orderRestRefusedNothingDelivered,
   'orderShipDaysNone': (l) => l.orderShipDaysNone,
   'ordersLate': (l) => l.ordersLate,

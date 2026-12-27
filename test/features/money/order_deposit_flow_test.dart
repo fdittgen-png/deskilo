@@ -3,6 +3,8 @@
 // The deposits of an order through its real page and the real form of its payment, over the app's own repository and a
 // server that answers its calls: what the form shows is what it sends, a lost answer never makes a second payment, and
 // the page offers each step only where it leads somewhere.
+import 'package:deskilo/core/codes/dk_code.dart';
+import 'package:deskilo/core/codes/pg_code.dart';
 import 'package:deskilo/core/navigation/routes.dart';
 import 'package:deskilo/features/money/application/receivables.dart';
 import 'package:deskilo/features/money/data/supabase_customer_order_repository.dart';
@@ -178,7 +180,7 @@ void main() {
       server.answers
         ..['order_payment_deposit_v1'] = ((_) => (200, {'state': 'made', 'vat_minor': 1500}))
         ..['record_order_payment_v1'] = (body) =>
-            body['p_deposit_vat_minor'] == 1500 ? (200, 'event-1') : refusal('DKQ02', details: {'vat_minor': 1500});
+            body['p_deposit_vat_minor'] == 1500 ? (200, 'event-1') : refusal(DkCode.dkq02, details: {'vat_minor': 1500});
       await _tap(tester, 'register-payment-submit');
       expect(_amount(tester), '300');
       expect(_key('order-payment-deposit-changed'), findsOneWidget);
@@ -210,7 +212,7 @@ void main() {
       // the first payment did arrive
       server
         ..payment = depositPayment(pending: 30000)
-        ..answers['record_order_payment_v1'] = (_) => refusal('DKC15');
+        ..answers['record_order_payment_v1'] = (_) => refusal(DkCode.dkc15);
       await _type(tester, '400');
       await _tap(tester, 'register-payment-submit');
       expect(find.text(_en.orderPaymentAlreadySent), findsOneWidget);
@@ -224,11 +226,16 @@ void main() {
     });
 
     testWidgets('a refusal for good offers no way out: nothing was recorded', (tester) async {
-      server.answers['record_order_payment_v1'] = (_) => refusal('DKC18', details: '1000');
+      server.answers['record_order_payment_v1'] = (_) => refusal(DkCode.dkc18, details: '1000');
       await _open(tester, server);
       await _openForm(tester);
       await _tap(tester, 'register-payment-submit');
       expect(_key('register-payment-refused'), findsOneWidget);
+      expect(_key('register-payment-leave'), findsNothing);
+      // a refusal this app does not know: said as such, and never as an answer that was lost
+      server.answers['record_order_payment_v1'] = (_) => refusal(PgCode.raiseException);
+      await _tap(tester, 'register-payment-submit');
+      expect(find.textContaining(_en.orderPaymentNotRecorded), findsOneWidget);
       expect(_key('register-payment-leave'), findsNothing);
     });
   });
@@ -316,7 +323,7 @@ void main() {
       server.answers['make_order_deposit_v1'] = (_) => (200, {'state': 'missing', 'missing': ['buyer_address']});
       await _tap(tester, 'order-deposit-make-p-3');
       expect(said(), contains('The deposit invoice cannot be made yet'));
-      server.answers['make_order_deposit_v1'] = (_) => refusal('DKQ03');
+      server.answers['make_order_deposit_v1'] = (_) => refusal(DkCode.dkq03);
       await _tap(tester, 'order-deposit-make-p-3');
       expect(said(), isNot(contains('The deposit invoice cannot be made yet')));
       server.answers['make_order_deposit_v1'] = (_) => lostAnswer();

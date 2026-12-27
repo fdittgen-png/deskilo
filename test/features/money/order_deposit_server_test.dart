@@ -2,6 +2,7 @@
 //
 // What the app sends the server about the deposits of an order, and the words of each refusal: the names of the commands,
 // their parameters, the VAT that is sent only when a deposit invoice was shown.
+import 'package:deskilo/core/codes/dk_code.dart';
 import 'package:deskilo/core/i18n/app_format.dart';
 import 'package:deskilo/features/money/data/supabase_customer_order_repository.dart';
 import 'package:deskilo/features/money/data/supabase_quote_deposits.dart';
@@ -95,16 +96,16 @@ void main() {
 
   test('each refusal of a deposit has its own words', () async {
     Future<Object?> record() => orders.recordPayment('w', 'o-1', input: _input(vat: 5000), requestId: 'r-1');
-    server.answers['record_order_payment_v1'] = (_) => refusal('DKQ23', details: {'number': 'A-7', 'due_minor': 20000});
+    server.answers['record_order_payment_v1'] = (_) => refusal(DkCode.dkq23, details: {'number': 'A-7', 'due_minor': 20000});
     expect(await _refused(record), allOf(contains('A-7'), contains('200.00')));
-    server.answers['record_order_payment_v1'] = (_) => refusal('DKQ02', details: {'vat_minor': 4000});
+    server.answers['record_order_payment_v1'] = (_) => refusal(DkCode.dkq02, details: {'vat_minor': 4000});
     expect(await _refused(record), _en.orderDepositVatChanged);
-    server.answers['record_order_payment_v1'] = (_) => refusal('DKQ02');
+    server.answers['record_order_payment_v1'] = (_) => refusal(DkCode.dkq02);
     expect(await _refused(record), isNot(_en.orderDepositVatChanged), reason: 'the order changed, not the VAT');
   });
 
   test('a change below the deposits and a rest that is kept are two different refusals', () async {
-    final said = refusal('DKQ16', details: 'advance,1250');
+    final said = refusal(DkCode.dkq16, details: 'advance,1250');
     server.answers
       ..['confirm_customer_order_v1'] = ((_) => said)
       ..['customer_order_rest_preview_v1'] = ((_) => said);

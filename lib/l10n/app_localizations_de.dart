@@ -40473,6 +40473,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get orderPaymentMethodNone => 'Keine';
 
   @override
+  String get orderPaymentNotRecorded => 'Die Zahlung wurde nicht erfasst.';
+
+  @override
   String orderPaymentUnpaid(String amount) {
     return 'Unbezahlt · $amount offen';
   }

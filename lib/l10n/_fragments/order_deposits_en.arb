@@ -157,5 +157,9 @@
   "orderPaymentBack": "Back to the order",
   "@orderPaymentBack": {
     "description": "Button in the form of an order payment: closes it and shows the order again"
+  },
+  "orderPaymentNotRecorded": "The payment was not recorded.",
+  "@orderPaymentNotRecorded": {
+    "description": "What did not happen, before the sentence that the cause is not known"
   }
 }

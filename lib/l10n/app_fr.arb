@@ -21120,6 +21120,7 @@
   "orderPaymentMethodFromCustomer": "Le moyen habituel du client. Une nouvelle commande le prend, sauf si vous en choisissez un autre.",
   "orderPaymentMethodLine": "Moyen de paiement : {method}",
   "orderPaymentMethodNone": "Aucun",
+  "orderPaymentNotRecorded": "Le paiement n'a pas été enregistré.",
   "orderPaymentUnpaid": "Non payée · {amount} restant",
   "orderPaymentUnreached": "La réponse n'est pas revenue : on ne sait pas si le paiement a été enregistré. Appuyez de nouveau sur le bouton sans rien changer : le même paiement n'est jamais enregistré deux fois. Ou revenez à la commande pour voir où elle en est.",
   "orderPaymentVoid": "Facture annulée",

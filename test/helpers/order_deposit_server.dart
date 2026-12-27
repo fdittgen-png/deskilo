@@ -5,6 +5,7 @@
 import 'dart:async';
 import 'dart:convert';
 
+import 'package:deskilo/core/codes/pg_code.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
@@ -50,7 +51,7 @@ class OrderDepositServer {
     calls.add((name: name, body: body));
     final ServerAnswer answer = name == 'customer_order_v1'
         ? (200, _order())
-        : await (answers[name]?.call(body) ?? refusal('PGRST202', status: 404));
+        : await (answers[name]?.call(body) ?? refusal(PgCode.pgrstFunctionNotFound, status: 404));
     return http.Response(jsonEncode(answer.$2), answer.$1, request: request, headers: {'content-type': 'application/json'});
   }
 

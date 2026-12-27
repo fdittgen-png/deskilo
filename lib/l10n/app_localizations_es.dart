@@ -40329,6 +40329,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get orderPaymentMethodNone => 'Ninguna';
 
   @override
+  String get orderPaymentNotRecorded => 'El pago no se ha registrado.';
+
+  @override
   String orderPaymentUnpaid(String amount) {
     return 'Sin pagar · $amount pendiente';
   }

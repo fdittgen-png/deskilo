@@ -21,5 +21,6 @@
   "orderDepositPaymentWaits": "Un pagamento della fattura di acconto {number} di questo ordine è in attesa di conferma. Fino ad allora non si registra altro.",
   "orderPaymentUnreached": "La risposta non è tornata, quindi non si sa se il pagamento è stato registrato. Prema di nuovo il pulsante senza cambiare nulla: lo stesso pagamento non viene mai registrato due volte. Oppure torni all'ordine per vedere a che punto è.",
   "orderPaymentAlreadySent": "La risposta al primo pagamento inviato è andata persa, e potrebbe essere già registrato. Ora non è stato registrato altro. Torni all'ordine e guardi i suoi pagamenti prima di registrarne un altro.",
-  "orderPaymentBack": "Torna all'ordine"
+  "orderPaymentBack": "Torna all'ordine",
+  "orderPaymentNotRecorded": "Il pagamento non è stato registrato."
 }
