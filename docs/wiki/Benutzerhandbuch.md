@@ -4457,6 +4457,8 @@ Sie kommen von einem anderen Programm und möchten Kunden, Lieferanten und Waren
 
 **Abgelehnte Zeilen.** Jede sagt, warum, zum Beispiel weil ein Name fehlt oder eine Nummer zweimal vorkommt. Die anderen Zeilen lassen sich ohne sie übernehmen. **Abgelehnte Zeilen speichern** gibt Ihnen eine Tabelle nur mit diesen Zeilen, jede mit ihrer Zeile in Ihrer Datei und dem Grund. Korrigieren Sie sie dort und übernehmen Sie diese Tabelle wie jede andere.
 
+**Wer schon hier ist.** Eine Zeile über jemanden, den Ihr Betrieb kennt, sagt es in den Worten der Formulare, und wer es ist und als was: **Wahrscheinlich dieselbe Person oder Firma**, **Könnte dieselbe Person oder Firma sein**, oder nur der Name als kleine Zeile. Tippen Sie darauf, um den vorhandenen Eintrag zu öffnen, und wählen Sie **Mit Hinweis**, um nur diese Zeilen zu sehen. Der Hinweis führt nichts zusammen und lehnt nichts ab: Die Zeile wird übernommen, wenn Sie sie nicht aus der Datei nehmen. Siehe [Wer schon hier ist](#wer-schon-hier-ist).
+
 **Artikel ohne Preis.** Eine Zeile mit leerem Preis wird als nicht verkäuflich übernommen. Das Ergebnis sagt, wie viele es sind, und nennt die ersten. Schreiben Sie 0 für das, was kostenlos ist. Möchten Sie einen solchen Artikel später verkaufen, öffnen Sie ihn, wählen **Artikel bearbeiten** und schalten **Ich verkaufe das** ein: Das Formular fragt nach dem Preis.
 
 **Alte und neue Nummern.** Sind Kunden, Lieferanten oder Artikel übernommen, gibt Ihnen **Alte und neue Nummern speichern** eine Tabelle mit der Nummer im alten System neben der Nummer von jetzt. Bei einem Artikel ist das der Barcode.
@@ -7531,6 +7533,7 @@ Sie legen eine Person oder Firma an, die Ihr Betrieb vielleicht schon kennt. Das
 - Stimmt nur der Name überein, ist die Zeile klein und fragt nichts, denn viele Menschen heißen gleich. Nehmen Sie den Eintrag, wenn es der richtige ist, oder machen Sie einfach weiter.
 - Die Zeile hält Sie nie auf: Sie können auch ohne Antwort speichern.
 - Eine Firma, für die die Person vielleicht arbeitet, oder eine Person, die vielleicht Kontakt der Firma ist, wird nur genannt.
+- Die Zeilen [einer Datei, die Sie übernehmen](#daten-aus-einer-datei-übernehmen), werden ebenso verglichen, und jede sagt, wer schon hier ist.
 
 **Siehe auch:** [Rechnungskunden](#rechnungskunden) · [Ein verwaltetes Profil anlegen](#ein-verwaltetes-profil-anlegen) · [Fachkräfte](#fachkräfte)
 

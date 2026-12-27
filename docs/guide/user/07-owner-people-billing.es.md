@@ -103,6 +103,7 @@ Usted añade una persona o una empresa que su negocio quizá ya conoce. El formu
 - Cuando solo coincide el nombre, la línea es pequeña y no pregunta nada, porque muchas personas se llaman igual. Use el registro si es el correcto, o simplemente continúe.
 - La línea nunca le detiene: puede guardar sin responder.
 - Una empresa para la que quizá trabaja la persona, o una persona que quizá es contacto de la empresa, solo se nombra.
+- Las líneas de [un archivo que usted importa](help:user.money.from-file) se comparan del mismo modo, y cada una dice quién ya está aquí.
 
 **Véase también:** [Clientes facturados](help:user.money.customers.billing) · [Añada un perfil gestionado](help:user.members.managed) · [Profesionales](help:user.sessions.practitioners)
 

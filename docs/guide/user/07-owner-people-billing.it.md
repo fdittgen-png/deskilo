@@ -103,6 +103,7 @@ Lei aggiunge una persona o un'azienda che la Sua attività forse conosce già. I
 - Quando coincide solo il nome, la riga è piccola e non chiede nulla, perché molte persone hanno lo stesso nome. Usi la scheda se è quella giusta, oppure prosegua semplicemente.
 - La riga non La ferma mai: può salvare senza rispondere.
 - Un'azienda per cui la persona forse lavora, o una persona che forse è un contatto dell'azienda, viene solo nominata.
+- Le righe di [un file che importa](help:user.money.from-file) sono confrontate allo stesso modo, e ognuna dice chi è già qui.
 
 **Vedi anche:** [Clienti fatturati](help:user.money.customers.billing) · [Aggiungere un profilo gestito](help:user.members.managed) · [Professionisti](help:user.sessions.practitioners)
 

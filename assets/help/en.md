@@ -4268,6 +4268,8 @@ You come from another program and want your customers, suppliers and goods here 
 
 **Refused lines.** Each one says why, for example that a name is missing or that a number is there twice. The other lines can be added without it. **Save the refused lines** gives you a table with only these lines, each with its row in your file and the reason. Correct them there and bring that table like any other.
 
+**Who is here already.** A line about somebody your business knows says so in the words of the forms, with who it is and as what: **Probably the same**, **Could be the same**, or the name alone as a small line. Tap it to open the record that is here, and choose **With a note** to see only these lines. The note joins nothing and refuses nothing: the line is added unless you leave it out of the file. See [Who is here already](help:user.members.already-here).
+
 **Items without a price.** A line whose price is empty comes in as not for sale. The result says how many there are and names the first ones. Write 0 for what is free of charge. To sell such an item later, open it, choose **Edit item** and switch on **I sell this**: the form asks for the price.
 
 **Old and new numbers.** When customers, suppliers or items have been added, **Save old and new numbers** gives you a table with the number in the old system beside the number now. For an item it is the barcode.
@@ -7186,6 +7188,7 @@ You add a person or a company your business may know already. The form says so b
 - When only the name agrees, the line is small and asks nothing, because many people share a name. Take the record if it is the right one, or simply go on.
 - The line never stops you: you can save without an answer.
 - A company the person may work for, or a person who may be a contact of the company, is only named.
+- The lines of [a file you bring](help:user.money.from-file) are compared in the same way, and each one says who is here already.
 
 **See also:** [Billing customers](help:user.money.customers.billing) · [Add a managed profile](help:user.members.managed) · [Practitioners](help:user.sessions.practitioners)
 

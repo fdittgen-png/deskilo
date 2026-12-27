@@ -67,21 +67,8 @@ class DemoSamePerson implements SamePersonPort {
     final customers = await _ref.read(billingCustomerRepositoryProvider).fetch(workspaceId);
     final teachers = await teachersOf(workspaceId);
     final suppliers = await _ref.read(supplierRepositoryProvider).fetchSuppliers(workspaceId);
-    final members = await membersOf(workspaceId);
-    final parties = {for (final c in customers) c.subjectId};
     final hits = [
-      for (final m in members)
-        // whoever has an address for invoices is compared with it below
-        if (!parties.contains(m.id))
-          if (_reason(facts, m.facts) case final reason?)
-            _hit(
-              m.left ? PersonHitKind.formerMember : PersonHitKind.member,
-              m.id,
-              m.facts.name,
-              reason,
-              archived: false,
-              relation: asCompany ? PersonHitRelation.contactOf : PersonHitRelation.same,
-            ),
+      ...await _membersLike(workspaceId, facts, asCompany: asCompany, but: {for (final c in customers) c.subjectId}),
       for (final c in customers)
         if (_reason(
           facts,
@@ -112,6 +99,26 @@ class DemoSamePerson implements SamePersonPort {
     ]..sort((a, b) => a.strength.index.compareTo(b.strength.index));
     return (hits: hits.take(_atMost).toList(), more: hits.length > _atMost);
   }
+
+  /// The members with [facts]. Whoever is in [but] has an address for invoices and is compared with that one.
+  Future<List<PersonHit>> _membersLike(
+    String workspaceId,
+    PersonFacts facts, {
+    required bool asCompany,
+    required Set<String> but,
+  }) async => [
+    for (final m in await membersOf(workspaceId))
+      if (!but.contains(m.id))
+        if (_reason(facts, m.facts) case final reason?)
+          _hit(
+            m.left ? PersonHitKind.formerMember : PersonHitKind.member,
+            m.id,
+            m.facts.name,
+            reason,
+            archived: false,
+            relation: asCompany ? PersonHitRelation.contactOf : PersonHitRelation.same,
+          ),
+  ];
 
   /// As many as the server names.
   static const _atMost = 10;

@@ -103,6 +103,7 @@ You add a person or a company your business may know already. The form says so b
 - When only the name agrees, the line is small and asks nothing, because many people share a name. Take the record if it is the right one, or simply go on.
 - The line never stops you: you can save without an answer.
 - A company the person may work for, or a person who may be a contact of the company, is only named.
+- The lines of [a file you bring](help:user.money.from-file) are compared in the same way, and each one says who is here already.
 
 **See also:** [Billing customers](help:user.money.customers.billing) · [Add a managed profile](help:user.members.managed) · [Practitioners](help:user.sessions.practitioners)
 

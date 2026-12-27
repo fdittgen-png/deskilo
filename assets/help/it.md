@@ -4268,6 +4268,8 @@ Viene da un altro programma e vuole avere qui i Suoi clienti, i Suoi fornitori e
 
 **Le righe rifiutate.** Ognuna dice perché, per esempio perché manca un nome o perché un numero compare due volte. Le altre righe si possono importare senza di essa. **Salva le righe rifiutate** Le dà una tabella con queste sole righe, ognuna con la sua riga nel file e il motivo. Le corregga in quella tabella e la importi come ogni altra.
 
+**Chi è già qui.** Una riga su qualcuno che la Sua attività conosce lo dice con le parole dei moduli, con chi è e a che titolo: **Probabilmente la stessa persona o azienda**, **Potrebbe essere la stessa persona o azienda**, oppure solo il nome in una riga piccola. La tocchi per aprire la scheda che c’è già e scelga **Con una nota** per vedere solo queste righe. La nota non unisce e non rifiuta nulla: la riga viene importata se Lei non la toglie dal file. Vedi [Chi è già qui](help:user.members.already-here).
+
 **Articoli senza prezzo.** Una riga con il prezzo vuoto viene importata come articolo non in vendita. Il risultato dice quanti sono e nomina i primi. Scriva 0 per ciò che è gratuito. Per vendere più tardi un articolo del genere, lo apra, scelga **Modifica l’articolo** e attivi **Vendo questo articolo**: il modulo chiede il prezzo.
 
 **Numeri vecchi e nuovi.** Quando clienti, fornitori o articoli sono stati importati, **Salva i numeri vecchi e nuovi** Le dà una tabella con il numero nel vecchio sistema accanto al numero attuale. Per un articolo è il codice a barre.
@@ -7186,6 +7188,7 @@ Lei aggiunge una persona o un'azienda che la Sua attività forse conosce già. I
 - Quando coincide solo il nome, la riga è piccola e non chiede nulla, perché molte persone hanno lo stesso nome. Usi la scheda se è quella giusta, oppure prosegua semplicemente.
 - La riga non La ferma mai: può salvare senza rispondere.
 - Un'azienda per cui la persona forse lavora, o una persona che forse è un contatto dell'azienda, viene solo nominata.
+- Le righe di [un file che importa](help:user.money.from-file) sono confrontate allo stesso modo, e ognuna dice chi è già qui.
 
 **Vedi anche:** [Clienti fatturati](help:user.money.customers.billing) · [Aggiungere un profilo gestito](help:user.members.managed) · [Professionisti](help:user.sessions.practitioners)
 

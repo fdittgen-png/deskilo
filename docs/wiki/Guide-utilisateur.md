@@ -4457,6 +4457,8 @@ Vous venez d’un autre logiciel et voulez retrouver ici vos clients, vos fourni
 
 **Les lignes refusées.** Chacune dit pourquoi, par exemple parce qu’un nom manque ou qu’un numéro figure deux fois. Les autres lignes peuvent être importées sans elle. **Enregistrer les lignes refusées** vous donne un tableau de ces seules lignes, chacune avec sa ligne dans votre fichier et la raison. Corrigez-les dans ce tableau et importez-le comme tout autre.
 
+**Qui est déjà ici.** Une ligne sur quelqu’un que votre activité connaît le dit dans les mots des formulaires, avec qui c’est et à quel titre : **Probablement la même personne ou entreprise**, **Peut-être la même personne ou entreprise**, ou le nom seul sur une petite ligne. Touchez-la pour ouvrir la fiche existante, et choisissez **Avec une remarque** pour ne voir que ces lignes. La note ne fusionne rien et ne refuse rien : la ligne est importée si vous ne la retirez pas du fichier. Voir [Qui est déjà ici](#qui-est-déjà-ici).
+
 **Les articles sans prix.** Une ligne dont le prix est vide est importée comme article non vendu. Le résultat dit combien il y en a et nomme les premiers. Écrivez 0 pour ce qui est gratuit. Pour vendre un tel article plus tard, ouvrez-le, choisissez **Modifier l’article** et activez **Je vends cet article** : le formulaire demande le prix.
 
 **Anciens et nouveaux numéros.** Quand des clients, des fournisseurs ou des articles sont importés, **Enregistrer les anciens et nouveaux numéros** vous donne un tableau avec le numéro dans l’ancien système à côté du numéro actuel. Pour un article, c’est le code-barres.
@@ -7531,6 +7533,7 @@ Vous ajoutez une personne ou une entreprise que votre activité connaît peut-ê
 - Quand seul le nom correspond, la ligne est petite et ne demande rien, car beaucoup de gens portent le même nom. Prenez la fiche si c'est la bonne, ou continuez simplement.
 - La ligne ne vous arrête jamais : vous pouvez enregistrer sans répondre.
 - Une entreprise pour laquelle la personne travaille peut-être, ou une personne qui est peut-être un contact de l'entreprise, est seulement nommée.
+- Les lignes [d’un fichier que vous importez](#importer-des-données-dun-fichier) sont comparées de la même façon, et chacune dit qui est déjà ici.
 
 **Voir aussi:** [Clients facturés](#clients-facturés) · [Ajouter un profil géré](#ajouter-un-profil-géré) · [Intervenants](#intervenants)
 

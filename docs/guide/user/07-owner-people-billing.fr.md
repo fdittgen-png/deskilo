@@ -103,6 +103,7 @@ Vous ajoutez une personne ou une entreprise que votre activité connaît peut-ê
 - Quand seul le nom correspond, la ligne est petite et ne demande rien, car beaucoup de gens portent le même nom. Prenez la fiche si c'est la bonne, ou continuez simplement.
 - La ligne ne vous arrête jamais : vous pouvez enregistrer sans répondre.
 - Une entreprise pour laquelle la personne travaille peut-être, ou une personne qui est peut-être un contact de l'entreprise, est seulement nommée.
+- Les lignes [d’un fichier que vous importez](help:user.money.from-file) sont comparées de la même façon, et chacune dit qui est déjà ici.
 
 **Voir aussi:** [Clients facturés](help:user.money.customers.billing) · [Ajouter un profil géré](help:user.members.managed) · [Intervenants](help:user.sessions.practitioners)
 

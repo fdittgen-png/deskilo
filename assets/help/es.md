@@ -4268,6 +4268,8 @@ Viene de otro programa y quiere tener aquí sus clientes, sus proveedores y sus 
 
 **Las líneas rechazadas.** Cada una dice por qué, por ejemplo porque falta un nombre o porque un número aparece dos veces. Las demás líneas se pueden importar sin ella. **Guardar las líneas rechazadas** le da una tabla solo con esas líneas, cada una con su fila en el archivo y el motivo. Corríjalas en esa tabla e impórtela como cualquier otra.
 
+**Quién ya está aquí.** Una línea sobre alguien que su negocio conoce lo dice con las palabras de los formularios, con quién es y como qué: **Probablemente la misma persona o empresa**, **Podría ser la misma persona o empresa**, o solo el nombre en una línea pequeña. Tóquela para abrir el registro que ya existe y elija **Con una nota** para ver solo estas líneas. La nota no une ni rechaza nada: la línea se importa si usted no la quita del archivo. Consulte [Quién ya está aquí](help:user.members.already-here).
+
 **Artículos sin precio.** Una línea con el precio vacío se importa como artículo no destinado a la venta. El resultado dice cuántos hay y nombra los primeros. Escriba 0 para lo que es gratuito. Para vender más tarde un artículo así, ábralo, elija **Editar el artículo** y active **Vendo este artículo**: el formulario pide el precio.
 
 **Números antiguos y nuevos.** Cuando se han importado clientes, proveedores o artículos, **Guardar los números antiguos y nuevos** le da una tabla con el número en el sistema anterior junto al número actual. En un artículo es el código de barras.
@@ -7186,6 +7188,7 @@ Usted añade una persona o una empresa que su negocio quizá ya conoce. El formu
 - Cuando solo coincide el nombre, la línea es pequeña y no pregunta nada, porque muchas personas se llaman igual. Use el registro si es el correcto, o simplemente continúe.
 - La línea nunca le detiene: puede guardar sin responder.
 - Una empresa para la que quizá trabaja la persona, o una persona que quizá es contacto de la empresa, solo se nombra.
+- Las líneas de [un archivo que usted importa](help:user.money.from-file) se comparan del mismo modo, y cada una dice quién ya está aquí.
 
 **Véase también:** [Clientes facturados](help:user.money.customers.billing) · [Añada un perfil gestionado](help:user.members.managed) · [Profesionales](help:user.sessions.practitioners)
 

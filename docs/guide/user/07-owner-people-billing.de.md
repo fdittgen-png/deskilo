@@ -103,6 +103,7 @@ Sie legen eine Person oder Firma an, die Ihr Betrieb vielleicht schon kennt. Das
 - Stimmt nur der Name überein, ist die Zeile klein und fragt nichts, denn viele Menschen heißen gleich. Nehmen Sie den Eintrag, wenn es der richtige ist, oder machen Sie einfach weiter.
 - Die Zeile hält Sie nie auf: Sie können auch ohne Antwort speichern.
 - Eine Firma, für die die Person vielleicht arbeitet, oder eine Person, die vielleicht Kontakt der Firma ist, wird nur genannt.
+- Die Zeilen [einer Datei, die Sie übernehmen](help:user.money.from-file), werden ebenso verglichen, und jede sagt, wer schon hier ist.
 
 **Siehe auch:** [Rechnungskunden](help:user.money.customers.billing) · [Ein verwaltetes Profil anlegen](help:user.members.managed) · [Fachkräfte](help:user.sessions.practitioners)
 
