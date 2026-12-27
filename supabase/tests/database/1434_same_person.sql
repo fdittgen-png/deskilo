@@ -2,15 +2,15 @@
 -- Who is here already with the facts of a form (1434): each reason with its strength, each kind of record with a reader who
 -- may and one who may not read it, and two records told apart.
 begin;
-select plan(66);
+select plan(76);
 
 create function pg_temp.u(n int) returns uuid language sql as $$
   select ('00000000-0000-4000-8000-00001434' || lpad(n::text, 4, '0'))::uuid;
 $$;
--- 1 the owner, 2 who manages the customers only, 3 who manages the members only, 4 a member, 5 the owner of another business
+-- 6 who sees the directory and checks people in; 1 the owner, 2 who manages the customers only, 3 who manages the members only, 4 a member, 5 the owner of another business
 insert into auth.users (id, instance_id, aud, role, email, encrypted_password, email_confirmed_at, created_at, updated_at)
 select pg_temp.u(n), '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated',
-       'same-' || n || '@example.test', '', now(), now(), now() from generate_series(1, 5) n;
+       'same-' || n || '@example.test', '', now(), now(), now() from generate_series(1, 6) n;
 insert into public.workspaces (id, name, country_code, currency_code, timezone, created_by, role_permissions, feature_flags)
 select pg_temp.u(w), 'Same ' || w, 'FR', 'EUR', 'Europe/Paris', pg_temp.u(o), '{"member": ["makeReservations"]}',
        '{"billingCustomers": true, "managedProfiles": true, "sessions": true, "supplyExpenses": true, "salesOrders": true, "customRoles": true, "invoicing": true, "standaloneInvoicing": true, "moneyTab": true}'
@@ -18,12 +18,14 @@ select pg_temp.u(w), 'Same ' || w, 'FR', 'EUR', 'Europe/Paris', pg_temp.u(o), '{
 insert into public.members (id, workspace_id, user_id, is_owner, is_admin, status) values
   (pg_temp.u(201), pg_temp.u(101), pg_temp.u(1), true, true, 'active'), (pg_temp.u(202), pg_temp.u(101), pg_temp.u(2), false, false, 'active'),
   (pg_temp.u(203), pg_temp.u(101), pg_temp.u(3), false, false, 'active'), (pg_temp.u(204), pg_temp.u(101), pg_temp.u(4), false, false, 'active'),
-  (pg_temp.u(205), pg_temp.u(102), pg_temp.u(5), true, true, 'active');
+  (pg_temp.u(206), pg_temp.u(101), pg_temp.u(6), false, false, 'active'), (pg_temp.u(205), pg_temp.u(102), pg_temp.u(5), true, true, 'active');
 do $$ declare r uuid; begin
   insert into public.workspace_roles (workspace_id, key, permissions) values (pg_temp.u(101), 'customers', array['manageBillingCustomers']) returning id into r;
   insert into public.workspace_role_members (workspace_id, role_id, member_id) values (pg_temp.u(101), r, pg_temp.u(202));
   insert into public.workspace_roles (workspace_id, key, permissions) values (pg_temp.u(101), 'people', array['manageMembers']) returning id into r;
   insert into public.workspace_role_members (workspace_id, role_id, member_id) values (pg_temp.u(101), r, pg_temp.u(203));
+  insert into public.workspace_roles (workspace_id, key, permissions) values (pg_temp.u(101), 'desk', array['viewDirectory', 'checkInSessions']) returning id into r;
+  insert into public.workspace_role_members (workspace_id, role_id, member_id) values (pg_temp.u(101), r, pg_temp.u(206));
 end $$;
 -- the customers: a person, one with a number nobody can read, a company, two who share an address, an archived one, one met once
 insert into public.members (id, workspace_id, status, one_time)
@@ -165,6 +167,19 @@ set local role authenticated;
 select lives_ok($$ update public.profiles set phone = '06 11 22 33 44', country_code = 'FR' where id = auth.uid() $$, 'whoever saves their own profile still does');
 reset role;
 select is(pg_temp.raw(1, '{"phone": "+33611223344"}') #>> '{hits,0,id}', pg_temp.u(204)::text, 'and is found by what they saved');
+-- 6 sees the directory and checks people in, no more; member 4 is shown under another name than the one of their papers
+update public.profiles set display_name = 'Nicky Shown', first_name = 'Legal', last_name = 'Paper', company = 'Nicky Holding' where id = pg_temp.u(4);
+select is(pg_temp.raw(6, '{"first_name":"Legal","last_name":"Paper"}'), pg_temp.raw(6, '{"first_name":"No","last_name":"Body"}'), 'by the directory alone, another name than the one shown is answered like the name of nobody');
+select is(pg_temp.raw(6, '{"company":"Nicky Holding"}'), pg_temp.raw(6, '{"company":"No Body"}'), 'and so is the company of a member');
+select is(pg_temp.ask(6, '{"first_name":"Nicky","last_name":"Shown"}'), 'member Nicky Shown name_only name same', 'the name shown is a quiet hit');
+select is(pg_temp.ask(1, '{"first_name":"Legal","last_name":"Paper"}'), 'member Nicky Shown name_only name same', 'with the full right: the other name');
+select is(pg_temp.ask(1, '{"company":"Nicky Holding"}'), 'member Nicky Shown name_only name contact_of', 'the company');
+select is(pg_temp.ask(1, '{"first_name":"Nicky","last_name":"Shown"}'), 'member Nicky Shown name_only name same', 'and the name shown');
+select is(pg_temp.raw(6, '{"first_name":"Nicky","last_name":"Shown","company":"Nicky Holding","email":"same-4@example.test","party":"person"}') #> '{hits,0,reasons}', '["name"]'::jsonb, 'a hit names only the reasons the caller reads');
+select is(pg_temp.raw(6, '{"first_name":"Many","last_name":"Same"}'), pg_temp.raw(6, '{"first_name":"No","last_name":"Body"}'), 'records the caller does not read are not counted either');
+insert into public.people_told_apart (workspace_id, one_kind, one_id, other_kind, other_id) values (pg_temp.u(101), 'member', pg_temp.u(204), 'supplier', pg_temp.u(401));
+select is(pg_temp.raw(6, '{"first_name":"Nicky","last_name":"Shown"}', 'supplier', pg_temp.u(401)), pg_temp.raw(6, '{"first_name":"Nicky","last_name":"Shown"}'), 'an open record the caller does not read changes nothing');
+select is(pg_temp.ask(1, '{"first_name":"Nicky","last_name":"Shown"}', 'supplier', pg_temp.u(401)), '', 'one they read leaves out who it was told apart from');
 update public.workspaces set feature_flags = feature_flags || '{"billingCustomers": false}' where id = pg_temp.u(101);
 select is(pg_temp.ask(2, '{"email":"sophie.martin@example.test"}'), 'DKG01', 'a right whose function is switched off');
 

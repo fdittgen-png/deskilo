@@ -6943,7 +6943,7 @@ routine public.period_check_receivables(p_workspace_id uuid, p_issuer_site_id uu
 routine public.period_check_takes_unassigned(p_workspace_id uuid, p_issuer_site_id uuid) -> boolean | function | definer | stable | exec:service_role | body:143596773457
 routine public.period_check_v1(p_workspace_id uuid, p_issuer_site_id uuid, p_from date, p_to date) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:413404c3dd8e
 routine public.person_compared_keys(p_first_name text, p_last_name text, p_company text, p_vat_id text, p_legal_id text, p_email text, p_phone text, p_postal_code text, p_country text) -> text[] | function | definer | immutable | exec:authenticated,service_role | body:a25da2aaf681
-routine public.person_record_readable(p_workspace uuid, p_kind text, p_id uuid) -> boolean | function | definer | stable | exec:service_role | body:ab72456ecc8f
+routine public.person_record_readable(p_workspace uuid, p_kind text, p_id uuid) -> boolean | function | definer | stable | exec:service_role | body:dbbed30f1eed
 routine public.personal_account_recognised() -> boolean | function | definer | stable | exec:authenticated,service_role | body:6e6491901997
 routine public.personal_data_admin_role_names() -> jsonb | function | invoker | immutable | exec:service_role | body:5eba61ffd006
 routine public.personal_directory_relationships(p_user uuid) -> TABLE(network_id text, permitted_name text, fresh boolean, environment text, live_side_listed boolean) | function | definer | stable | exec: | body:b71ab76e3601
@@ -7400,7 +7400,7 @@ routine public.sales_tax_zip(p_postal text) -> text | function | invoker | immut
 routine public.sales_tax_zip_rate(p_postal text, p_on date) -> jsonb | function | definer | stable | exec:service_role | body:7ad97ea5cbcf
 routine public.same_person_guard(p_workspace uuid) -> void | function | definer | stable | exec:service_role | body:d785a37e658c
 routine public.same_person_hit_limit() -> integer | function | invoker | immutable | exec:service_role | body:33458f912991
-routine public.same_person_v1(p_workspace uuid, p_facts jsonb, p_kind text, p_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:98b0592dec36
+routine public.same_person_v1(p_workspace uuid, p_facts jsonb, p_kind text, p_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:b21da55844d2
 routine public.same_sha256_hex(p_a text, p_b text) -> boolean | function | invoker | immutable | exec:service_role | body:b82142aa2067
 routine public.sample_data_guard(p_workspace_id uuid) -> void | function | definer | stable | exec:service_role | body:8691af71dc5e
 routine public.sample_data_json(p sample_data_batches) -> jsonb | function | invoker | stable | exec:service_role | body:3210b16d1ab1

@@ -128,6 +128,22 @@ create index if not exists session_practitioners_compared_idx on public.session_
 create index if not exists customer_contacts_compared_idx on public.customer_contacts using gin ((public.person_compared_keys(name, '', '', '', '', email, phone, '', '')));
 create index if not exists supplier_contacts_compared_idx on public.supplier_contacts using gin ((public.person_compared_keys(name, '', '', '', '', email, phone, '', '')));
 
+-- The name the lists show: the account's own, or the one a record without an account was given. Whoever reads the name alone is
+-- answered by it, and it can differ from the first and last name.
+create index if not exists profiles_shown_name_idx on public.profiles using gin ((public.person_compared_keys(display_name, '', '', '', '', '', '', '', '')));
+create index if not exists members_shown_name_idx on public.members using gin ((public.person_compared_keys(managed_name, '', '', '', '', '', '', '', '')));
+
+-- A new index on an expression has no statistics until its table is analyzed, and is passed over without them: a question to
+-- 10,000 customers took seventy times as long.
+analyze public.billing_parties;
+analyze public.members;
+analyze public.managed_identities;
+analyze public.profiles;
+analyze public.suppliers;
+analyze public.session_practitioners;
+analyze public.customer_contacts;
+analyze public.supplier_contacts;
+
 -- How many records one question answers with: the likeliest first, and no more than a form shows below a field.
 create or replace function public.same_person_hit_limit()
 returns integer language sql immutable set search_path = public as $fn$ select 10 $fn$;
@@ -260,6 +276,7 @@ returns boolean language sql stable security definer set search_path = public as
               or (public.billing_customers_readable(p_workspace)
                   and exists (select 1 from public.billing_parties b where b.member_id = m.id))
               or (m.status <> 'customer' and public.can_manage_managed_profile(m.id))
+              or 'operational' = any (public.member_profile_purposes(p_workspace, m.user_id))
               or (m.status not in ('customer', 'pending') and public.has_permission(p_workspace, 'viewPersonalData'))))
     when 'teacher' then exists (
       select 1 from public.session_practitioners t where t.id = p_id and t.workspace_id = p_workspace
@@ -297,10 +314,13 @@ declare
   v_zone text;
   v_given text[];
   v_wide text[];
+  v_names text[];
+  v_open uuid;
   v_phone text;
   v_customers boolean;
   v_contacts boolean;
   v_personal boolean;
+  v_members boolean;
   v_services boolean;
   v_suppliers boolean;
   v_supplier_contacts boolean;
@@ -325,28 +345,32 @@ begin
               where starts_with(v_phone, '+' || c.code))
     || array(select 'v|' || substr(k, 5) from unnest(v_given) k where k like 'v|%');
 
+  -- the record a form has open, when the caller reads it: any other one changes nothing
+  if public.person_record_readable(p_workspace, case when p_kind in ('customer', 'client', 'former_member') then 'member' else p_kind end, p_id)
+  then v_open := p_id; end if;
+  v_names := array(select k from unnest(v_given) k where k like 'n|%');
+
   v_customers := public.billing_customers_readable(p_workspace);
   v_contacts := v_customers and public.feature_effective(p_workspace, 'salesOrders');
   v_personal := public.has_permission(p_workspace, 'viewPersonalData');
+  v_members := public.has_permission(p_workspace, 'manageMembers');
   v_services := public.has_permission(p_workspace, 'manageServices');
   v_suppliers := p_workspace in (select public.workspaces_permitting(array['viewFinances', 'manageBilling', 'managePurchases']));
   v_supplier_contacts := p_workspace in (select public.workspaces_permitting(array['viewFinances', 'manageBilling']));
 
   with found as materialized (
-    -- each source with what the caller reads of it: everything, or the name alone
+    -- what each source knows of a person; [reads] is null where the caller does not read it, and then it counts for nothing
     select b.member_id, public.person_compared_keys(b.first_name, b.last_name, b.company, b.vat_id, b.legal_id, b.email, b.phone, b.postal_code, coalesce(nullif(btrim(b.country_code), ''), v_country)) as keys, 'all' as reads
       from public.billing_parties b
      where v_customers and b.workspace_id = p_workspace and public.person_compared_keys(b.first_name, b.last_name, b.company, b.vat_id, b.legal_id, b.email, b.phone, b.postal_code, b.country_code) && v_wide
     union all
     select i.member_id, public.person_compared_keys(i.identity ->> 'first_name', i.identity ->> 'last_name', i.identity ->> 'company', i.identity ->> 'vat_id', i.identity ->> 'legal_id', i.identity ->> 'email', i.identity ->> 'phone', i.identity ->> 'postal_code', coalesce(nullif(btrim(i.identity ->> 'country_code'), ''), v_country)),
-           case when (m.status <> 'customer' or v_customers) and public.can_manage_managed_profile(m.id) then 'all'
-                when public.member_name_readable(m) then 'name' end
+           case when (m.status <> 'customer' or v_customers) and public.can_manage_managed_profile(m.id) then 'all' end
       from public.managed_identities i join public.members m on m.id = i.member_id
      where i.workspace_id = p_workspace and public.person_compared_keys(i.identity ->> 'first_name', i.identity ->> 'last_name', i.identity ->> 'company', i.identity ->> 'vat_id', i.identity ->> 'legal_id', i.identity ->> 'email', i.identity ->> 'phone', i.identity ->> 'postal_code', i.identity ->> 'country_code') && v_wide
     union all
     select m.id, public.person_compared_keys(case when btrim(coalesce(p.first_name, '') || coalesce(p.last_name, '')) = '' then p.display_name else p.first_name end, p.last_name, p.company, p.vat_id, p.legal_id, p.email, p.phone, p.postal_code, coalesce(nullif(btrim(p.country_code), ''), v_country)),
-           case when 'operational' = any (public.member_profile_purposes(p_workspace, p.id)) then 'all'
-                when public.member_name_readable(m) then 'name' end
+           case when 'operational' = any (public.member_profile_purposes(p_workspace, p.id)) then 'all' end
       from public.profiles p join public.members m on m.user_id = p.id and m.workspace_id = p_workspace
      where public.person_compared_keys(case when btrim(coalesce(p.first_name, '') || coalesce(p.last_name, '')) = '' then p.display_name else p.first_name end, p.last_name, p.company, p.vat_id, p.legal_id, p.email, p.phone, p.postal_code, p.country_code) && v_wide
     union all
@@ -355,17 +379,32 @@ begin
       from auth.users u join public.members m on m.user_id = u.id and m.workspace_id = p_workspace
      where v_personal and m.status <> 'pending' and u.is_sso_user = false
        and u.email = lower(btrim(coalesce(v_facts ->> 'email', '')))
+    union all
+    -- The name the lists show, for whoever reads that name: found by each of the places it can come from, then compared as it is
+    -- shown. A company or another name of the same person is no part of it.
+    select m.id, public.person_compared_keys(public.session_person_name(m), '', '', '', '', '', '', '', ''),
+           case when public.member_name_readable(m)
+                  or 'operational' = any (public.member_profile_purposes(p_workspace, m.user_id)) then 'all' end
+      from (select a.id from public.profiles p join public.members a on a.user_id = p.id and a.workspace_id = p_workspace
+             where public.person_compared_keys(p.display_name, '', '', '', '', '', '', '', '') && v_names
+            union
+            select a.id from public.members a
+             where a.workspace_id = p_workspace and public.person_compared_keys(a.managed_name, '', '', '', '', '', '', '', '') && v_names
+            union
+            select b.member_id from public.billing_parties b
+             where b.workspace_id = p_workspace and public.person_compared_keys(b.first_name, b.last_name, b.company, b.vat_id, b.legal_id, b.email, b.phone, b.postal_code, b.country_code) && v_names) s
+      join public.members m on m.id = s.id
   ), people as (
     select m.id, m as member, b as party, x.company,
            array(select distinct k from found f, unnest(f.keys) k
-                  where f.member_id = m.id and k = any (v_given) and (f.reads = 'all' or (f.reads = 'name' and k ~ '^[nc][|]'))) as keys
+                  where f.member_id = m.id and k = any (v_given) and f.reads = 'all') as keys
       from (select distinct f.member_id from found f where f.reads is not null) d
       join public.members m on m.id = d.member_id
       left join public.billing_parties b on b.member_id = m.id and v_customers
       left join public.managed_identities i on i.member_id = m.id
       -- a member is a person whose invoices may name a company; a customer with a company name is that company
       cross join lateral (select case when m.status = 'customer' then coalesce(btrim(b.company), '') <> ''
-        else btrim(coalesce(i.identity ->> 'company', '')) <> ''
+        else public.can_manage_managed_profile(m.id) and btrim(coalesce(i.identity ->> 'company', '')) <> ''
              and btrim(coalesce(i.identity ->> 'first_name', '') || coalesce(i.identity ->> 'last_name', '')) = '' end as company) x
      where public.member_is_somebody(m)
   ), hits as (
@@ -379,7 +418,8 @@ begin
            jsonb_build_object(
              'since', (case when (p.member).status = 'customer' and v_customers then (p.party).created_datetime
                             when (p.member).status <> 'customer' then (p.member).joined_at::timestamptz end at time zone v_zone)::date,
-             'until', case when (p.member).status = 'exited' then public.member_left_on(p.id) end,
+             'until', case when (p.member).status = 'exited' and (v_members or (p.party).member_id is not null)
+                           then public.member_left_on(p.id) end,
              'archived', coalesce((p.member).status = 'customer' and (p.party).archived_at is not null, false),
              'one_time', v_customers and (p.member).one_time,
              'invoices', case when public.may_view_member_finances(p.id)
@@ -433,9 +473,9 @@ begin
            and not (v_company and h.company and h.base <> 'supplier' and k ~ '^z?n[|]')
            and not (not v_company and not h.company and k ~ '^z?c[|]' and h.base <> 'supplier')) r
      where r.places is not null
-       and h.id is distinct from p_id
+       and h.id is distinct from v_open
        and not exists (select 1 from public.people_told_apart a
-                        where a.workspace_id = p_workspace and a.one_id = least(h.id, p_id) and a.other_id = greatest(h.id, p_id))
+                        where a.workspace_id = p_workspace and v_open is not null and a.one_id = least(h.id, v_open) and a.other_id = greatest(h.id, v_open))
   ), ranked as (
     select j.*, (select min(x) from unnest(j.places) x) as best,
            row_number() over (order by (select min(x) from unnest(j.places) x), lower(j.name), j.id) as place

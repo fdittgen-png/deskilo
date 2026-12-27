@@ -14,6 +14,7 @@ AS $function$
               or (public.billing_customers_readable(p_workspace)
                   and exists (select 1 from public.billing_parties b where b.member_id = m.id))
               or (m.status <> 'customer' and public.can_manage_managed_profile(m.id))
+              or 'operational' = any (public.member_profile_purposes(p_workspace, m.user_id))
               or (m.status not in ('customer', 'pending') and public.has_permission(p_workspace, 'viewPersonalData'))))
     when 'teacher' then exists (
       select 1 from public.session_practitioners t where t.id = p_id and t.workspace_id = p_workspace
