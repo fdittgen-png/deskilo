@@ -81,11 +81,17 @@ class SupabaseStockConfigCommands implements StockConfigCommands {
         .eq('workspace_id', workspaceId)
         .order('code', ascending: true)
         .order('id', ascending: true));
+    if (rows.isEmpty) return const [];
+    final stands = {
+      for (final s in await StockRpc(_client).list('stock_places_standing_v1', {'p_workspace_id': workspaceId}))
+        JsonReader.of(s, context: 'stock_places_standing').string('place_id'): s,
+    };
     return [
       for (final row in rows)
         StockPlaceConfig.fromJson({
           ...row,
           'virtual': virtual.contains(row['kind']),
+          'standing': stands[row['id']],
         }),
     ];
   }

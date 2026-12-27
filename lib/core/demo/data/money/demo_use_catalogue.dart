@@ -94,11 +94,17 @@ class DemoUseCatalogue implements UseCatalogueRepository {
 
   /// #4718 P4 -- the months' extensions (`quota_extensions`): one per unit a finalized sale wrote, naming its receipt
   /// line, and (#4843) one per accepted request for extra half-days, naming no line.
-  final extensions = <({String memberId, String period, int halfDays, String? lineId})>[];
+  final extensions = <({String memberId, String period, int halfDays, String? lineId, bool paid})>[];
 
   /// #4843 -- the half-days granted to [memberId] for [period], as member_statement sums quota_extensions.
   int grantedHalfDays(String memberId, String period) => extensions
       .where((e) => e.memberId == memberId && e.period == period)
+      .fold(0, (n, e) => n + e.halfDays);
+
+  /// The half-days [memberId] has paid for in [period]: packages bought in the app or at the till. An extension that was
+  /// only approved is not among them, and its use is charged, as member_units_charged has it.
+  int paidHalfDays(String memberId, String period) => extensions
+      .where((e) => e.paid && e.memberId == memberId && e.period == period)
       .fold(0, (n, e) => n + e.halfDays);
 
   /// #4718 P4 -- a finalized sale of [workspaceId] to [holder], its [lines] as the till's book names them: each line
@@ -132,7 +138,7 @@ class DemoUseCatalogue implements UseCatalogueRepository {
           tillCarnets.add((memberId: holder!, productId: c.id, halfDays: c.halfDays, lineId: lineId));
           credits!.balances[holder] = (credits!.balances[holder] ?? 0) + c.halfDays;
         } else if (packages[entry] case final p?) {
-          extensions.add((memberId: holder!, period: period, halfDays: p.days * 2, lineId: lineId));
+          extensions.add((memberId: holder!, period: period, halfDays: p.days * 2, lineId: lineId, paid: true));
         }
       }
     }

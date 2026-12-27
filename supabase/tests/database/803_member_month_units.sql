@@ -161,9 +161,9 @@ values (pg_temp.u(101), pg_temp.u(211), '2027-03', 1);
 select is(pg_temp.units(211), '31 days, used 5, included 4, extended 1', 'the extension is the month''s extended unit');
 select is(pg_temp.guard(211), 'allowed', 'the guard allows the extended unit');
 select is(pg_temp.shortfall(211), 0, 'the extension lowers the shortfall');
-select is(pg_temp.statement(1, 211), 'open 31, used 5, included 4, extra 1, granted 1, remaining 0',
-  'the statement shows it granted and still counts the unit as extra (kept as it was: the owner''s question)');
-select is(pg_temp.one_pass(101, 211), 1, 'the one pass keeps the statement''s answer');
+select is(pg_temp.statement(1, 211), 'open 31, used 5, included 4, extra 0, granted 1, remaining 0',
+  'the statement shows it granted and does not count the unit as extra: an extension without a request was paid for');
+select is(pg_temp.one_pass(101, 211), 0, 'the one pass keeps the statement''s answer');
 
 -- ── the month end ────────────────────────────────────────────────────────────
 select pg_temp.book(101, 211, 304, date '2027-03-31', interval '14 hours', interval '17 hours');

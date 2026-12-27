@@ -15445,6 +15445,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get demoNameSize => 'Talla';
 
   @override
+  String get demoNameStudioCupboard => 'Armario del estudio';
+
+  @override
   String get demoNameSyrup => 'Jarabe';
 
   @override
@@ -29228,7 +29231,12 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get invoiceMonthLeftMember =>
-      'Esta persona ya no es miembro. Aquí solo se factura el mes de los miembros. Si sigue siendo cliente suyo, hágale una factura de bienes o servicios.';
+      'Esta persona ya no es miembro. Aquí un mes solo se factura hasta el último en que lo fue: para lo posterior, hágale una factura de bienes o servicios.';
+
+  @override
+  String invoiceMonthLeftMemberUntil(String month) {
+    return 'Esta persona era miembro hasta $month. Los meses posteriores no se facturan aquí: para lo posterior, hágale una factura de bienes o servicios.';
+  }
 
   @override
   String get invoiceMonthNeedsFix => 'Hay que completarlo';
@@ -39011,6 +39019,11 @@ class AppLocalizationsEs extends AppLocalizations {
   String get negotiationNewPrice => 'Precio nuevo';
 
   @override
+  String negotiationNextFrom(String month) {
+    return 'Hay nuevas condiciones confirmadas que empiezan en $month.';
+  }
+
+  @override
   String get negotiationNotProposed =>
       'La propuesta no se ha enviado. Sigue valiendo lo acordado.';
 
@@ -46735,6 +46748,10 @@ class AppLocalizationsEs extends AppLocalizations {
   ) {
     return '$description: $received de $ordered recibidos';
   }
+
+  @override
+  String get purchaseOrderLineSayWhich =>
+      'Indique en el texto qué talla desea: el proveedor tiene un código para cada una';
 
   @override
   String get purchaseOrderMailInvalid =>
@@ -55297,7 +55314,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get searchWordsFunctionStockManagement =>
-      'inventario, almacén, productos';
+      'inventario, almacén, productos, armario, trastero';
 
   @override
   String get searchWordsFunctionStockRecipes =>
@@ -58263,7 +58280,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get sessionRoomPlaceNotice =>
-      'Una sala de clases es una oficina, una mesa o una planta entera, nunca un solo puesto. Se guarda aunque ese espacio esté reservado durante sus clases: esas reservas se listan bajo la sala. A partir de entonces, sus clases y las reservas de ese espacio, o de un espacio por encima o dentro, nunca se solapan.';
+      'Una sala de clases es una oficina, una mesa, una planta entera o una sala de reuniones, nunca un solo puesto. Se guarda aunque ese espacio esté reservado durante sus clases: esas reservas se listan bajo la sala. A partir de entonces, sus clases y las reservas de ese espacio, o de un espacio por encima o dentro, nunca se solapan.';
 
   @override
   String get sessionRoomPlanClass => 'Planificar una clase aquí';
@@ -66674,6 +66691,26 @@ class AppLocalizationsEs extends AppLocalizations {
   String get stockPlaceRoleReserve => 'Reserva (excedente)';
 
   @override
+  String get stockPlaceStands => 'Dónde está';
+
+  @override
+  String get stockPlaceStandsHidden =>
+      'En un lugar al que usted no tiene acceso';
+
+  @override
+  String get stockPlaceStandsNone => 'Sin indicar';
+
+  @override
+  String stockPlaceStandsSuggest(String place) {
+    return 'Está aquí: $place';
+  }
+
+  @override
+  String stockPlaceStandsTaken(String place) {
+    return 'Como la ubicación que lo contiene: $place';
+  }
+
+  @override
   String get stockPlaceVirtual => 'Llevada por el sistema';
 
   @override
@@ -67215,6 +67252,17 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get stockReasonSiteUnknown => 'Elija una sede de esta empresa.';
+
+  @override
+  String get stockReasonStandsAgain => 'Vuelva a elegir dónde está.';
+
+  @override
+  String get stockReasonStandsSiteInside =>
+      'Solo una ubicación que no está dentro de otra puede estar en una sede entera. Elija una planta, una sala o una mesa.';
+
+  @override
+  String get stockReasonStandsUnknown =>
+      'El lugar donde está no figura en el plano. Elija otro.';
 
   @override
   String get stockReasonStockOnHand => 'Hay existencias: sáquelas primero.';

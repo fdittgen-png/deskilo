@@ -2797,6 +2797,7 @@ Sie möchten wissen, ob Sie den Tarif des Workspace zahlen oder einen eigens fü
 - „Sie sind im Tarif des Workspace“ bedeutet, dass keine Vereinbarung gilt; Ihre Spalte zeigt einen Strich.
 - Gilt eine Vereinbarung, nennt die Karte den Monat, seit dem sie gilt, und der Tarifwert ist durchgestrichen.
 - Eine für Sie vorgeschlagene Vereinbarung wartet als „wartet auf Bestätigung“ und gilt erst nach der Bestätigung.
+- Eine neue Vereinbarung, die bestätigt ist und später beginnt, wird unter der Tabelle mit ihrem Monat angekündigt. Bis dahin gilt die Vereinbarung dieses Monats.
 - Eine Vereinbarung können Sie hier nicht ändern; eine Administrator:in schlägt sie vor. Siehe [Preisverhandlung](help:user.members.negotiation).
 
 **Siehe auch:** [Ihre Abrechnung lesen](help:user.money.statement)
@@ -4117,6 +4118,7 @@ Die beiden Betriebe sind gegenseitig verknüpft: Einer ist der Kunde, der andere
 
 - **Wenn es angenommen ist.** Der andere Betrieb hat dann seinen eigenen Beleg. Aus einem angenommenen Angebot machen Sie Ihren Auftrag wie immer mit **Auftrag anlegen**. Von da an sagt die Karte, ob die beiden Dokumente übereinstimmen: siehe [Wenn sich eine gemeinsame Bestellung ändert](help:user.money.orders.changes).
 - **Wenn es zurückkommt.** Ein Angebot ändern Sie und senden zuerst seine neue Fassung. Ein Auftrag oder eine Bestellung kann mit **Erneut senden** auch unverändert noch einmal gehen.
+- **Ein Artikel, mehrere Größen.** Hat der Lieferant für jede Größe einen Code und keinen für den Artikel, nennt Ihre Bestellung keinen Code. Die Position bittet Sie dann, im Text die gewünschte Größe anzugeben; sind Sie der Lieferant, wartet eine Position, deren Artikel mehrere Größen hat, in Ihrem Entwurf, bis Sie eine gewählt haben.
 - **Nettobeträge.** Alle Beträge sind netto; Ihre eigene Umsatzsteuer steht in Ihrem eigenen Dokument. Eine Position, deren Summe sich nicht aus einem Preis in ganzen Cent ergibt, lässt sich nicht senden: Die App nennt die Position, und nichts wird gesendet.
 - **Endet die Verknüpfung,** bleiben die Dokumente beider Betriebe, wie sie sind. Was noch wartete, kann nicht mehr angenommen werden.
 
@@ -4185,6 +4187,7 @@ Ein verbundener Lieferant sagt, an welchem Tag er Ihre Bestellung versendet und 
 - **Nichts geschieht von selbst.** Was der Lieferant sagt, ändert weder Ihre Bestellung noch Ihren Bestand.
 - **Wenn alles angekommen ist.** Die Lieferungen bleiben auf der Bestellung, nun unter **Was versendet wurde**.
 - **Zurückgesendete Ware.** Die Lieferung, mit der sie kam, sagt, wie viel davon zurückgesendet wurde.
+- **Abgelehnte Waren.** Was Sie abgelehnt haben und der Lieferant zurückgenommen hat, zählt einmal: Sendet er weitere Waren, lesen Sie alle davon als unterwegs.
 - **Wenn Sie der Lieferant sind.** Öffnen Sie den Auftrag unter [Kundenaufträge](app:/money/orders), wählen Sie **Versandtermine festlegen** und tragen Sie jede Lieferung mit **Liefern** ein. **Transporteur und Sendungsnummer** an der Lieferung nimmt die Nummer auf, sobald Sie sie haben. Der verbundene Kunde liest alles drei, und die Formulare sagen es mit seinem Namen.
 - **In der Demo** sind, mit dem Blick von **Inhaber**, auf der Bestellung, deren Nummer auf 0009 endet, drei von fünf Schaumstoffrollen („Foam roller“) unterwegs.
 
@@ -4378,6 +4381,8 @@ Sie möchten festlegen, wo etwas lagert, damit Wareneingang, Zählung und Kommis
 Öffnen Sie **Lager → Einrichtung → Lagerorte**. Ein Lagerort hat eine Ebene: **Standort** (eine Filiale oder ein Zentrallager), **Zone** (Verkaufsfläche, Lagerraum, Hof), **Gang**, **Regalfeld** und **Fach** oder **Behälter**. Ein Lagerort liegt nur direkt unter der darüberliegenden Ebene: eine Zone unter einem Standort, ein Gang unter einer Zone, ein Regalfeld unter einem Gang, ein Fach unter einem Regalfeld. Eine Theke, eine Küche, ein Fahrzeug, eine Maschine oder ein Fach-Slot lässt sich überall einordnen. Ein Lager, das vor den Ebenen angelegt wurde, gilt als Standort.
 
 Jeder Lagerort hat eine **Adresse** aus den Codes seiner übergeordneten Lagerorte: `MAIN-SALES-A03-B02-S4` ist das Hauptgeschäft, die Verkaufsfläche, Gang 3, Regalfeld 2, Fach 4. Der Code eines Lagerorts muss sich nur von den Nachbarn unter demselben übergeordneten Lagerort unterscheiden, daher kann jedes Regalfeld sein Fach `S4` haben. Benennen Sie einen Lagerort um, folgen die Adressen darunter. Geben Sie einen Teil einer Adresse, einen Namen oder einen Barcode in die Suche ein, um einen Lagerort zu finden. Ein Lagerort wird überall, wo er erscheint, mit seiner Adresse gelesen: im Lager, in den Bewegungen, auf dem Weg einer Umlagerung und bei den Lagerorten, die eine Bewegung anbietet. **Etiketten drucken** erstellt ein PDF der angezeigten Lagerorte, je ein Etikett: die Adresse groß, darunter den Namen und einen Barcode (den des Lagerorts, sonst seine Adresse), den ein Scan wiederfindet.
+
+**Wo er steht** sagt, in welchem Teil des Gebäudes ein Lagerort ist: eine Etage, ein Raum oder ein Tisch Ihres Plans, zum Beispiel der Schrank im Studio. Ein Lagerort, der in keinem anderen liegt, kann auch an einem ganzen Standort stehen. Ein Lagerort in einem anderen steht dort, wo dieser steht, bis Sie für ihn etwas wählen. Heißt ein Ort des Plans genauso, bietet das Formular ihn an, und ein Tippen übernimmt ihn. Die Liste zeigt, wo jeder Lagerort steht. Dadurch wird keine Ware bewegt und niemand erhält ein Recht. Ein Unternehmen ohne Plan wird nicht gefragt.
 
 **Gut zu wissen**
 - Ein Standort legt fest, ob er **Lieferungen von Lieferanten annimmt**; ausgeschaltet kommt Ware nur per Umlagerung von einem anderen Standort an.
@@ -5743,6 +5748,7 @@ Sie führen die Räume, in denen Ihre Sitzungen stattfinden: ihre Art und wie vi
 - Die Karte erscheint, wenn die Funktion **Kurse und Termine** eingeschaltet ist und Sie die Leistungen verwalten dürfen.
 - Zwei genutzte Räume tragen nie denselben Namen. Ein Raum wird nie gelöscht: Nehmen Sie ihn außer Betrieb und holen Sie ihn aus der Liste zurück.
 - Die **Raumart** wird mit der Raumart verglichen, die eine Leistung verlangt; leer gilt für jede Art. Wählen Sie eine aus der Liste oder legen Sie mit **Neue Raumart** eine weitere an; zwei Schreibweisen desselben Wortes sind eine Raumart.
+- **Dieser Raum ist ein Platz** sagt, welche Etage, welcher Raum, welcher Tisch oder welcher **Besprechungsraum** Ihres Plans er ist; ein Kurs darin und eine Buchung dieses Ortes überschneiden sich dann nie.
 
 **Siehe auch:** [Fachkräfte](help:user.sessions.practitioners)
 
@@ -7402,6 +7408,7 @@ Jemand verlässt Ihren Space. Sie beenden die Mitgliedschaft und entscheiden, ob
 
 **Gut zu wissen**
 
+- **Der letzte Monat wird noch berechnet.** Wer geht, erhält eine Rechnung für den Monat des letzten Tages: den Tarif, der am ersten Tag dieses Monats galt, für den ganzen Monat, und die Nutzung wie gebucht. Wer am Ersten eines Monats geht, schuldet diesen Monat; wer am Ersten pausiert war, schuldet nur die Nutzung. Spätere Monate werden nicht berechnet. Ist der Monat vorbei, steht die Person unter [Den Monat abrechnen](help:user.invoicing.month), bis er berechnet ist; fehlen Angaben, sagt es die Liste.
 - Vorher nennt die Aufgabe die anderen Rollen, die die Person behält; siehe [Rollen hier](help:user.members.roles-here).
 - Die Frage erscheint, wenn **Rechnungskunden** eingeschaltet ist und Sie sowohl die Mitglieder als auch die Rechnungskunden verwalten dürfen. Wer schon Kunde ist, bleibt es, und die Aufgabe sagt es. Ein Kunde hat keinen Zugang zum Space und kann nichts buchen.
 - Verlangt Ihr Space dafür eine Bestätigung, bleibt die Person bis zur Entscheidung Mitglied. Ihre Wahl wartet mit der Anfrage; wird die Anfrage abgelehnt, entfällt sie.
@@ -7539,6 +7546,7 @@ Sie haben mit einem Mitglied einen Preis vereinbart, der von Ihrem Tarif abweich
 
 - Eine Zeile, die dem Tarif gleicht, schlägt nichts vor. Was heute vereinbart ist, erscheint wieder als Zeilen, mit dem Tarif daneben. Der neue Monatsbeitrag steht über der Schaltfläche.
 - Die Vereinbarung wartet auf die Validierung, bevor sie gilt, wie unter [Validierungsregeln](help:user.validation.overview) beschrieben.
+- Für einen ganzen Monat gilt eine Vereinbarung: die zuletzt bestätigte unter denen, die am Ersten des Monats schon begonnen hatten. Eine spätere Vereinbarung gilt ab ihrem eigenen ersten Monat, mit ihrem Belegungsanteil; die Monate davor behalten ihre. Abrechnung und Rechnung eines Monats berechnen dasselbe.
 - Solange ein vorgeschlagener Preis wartet, nennen die Preise des Mitglieds, was vorgeschlagen wurde, seit wann und **Wartet auf:** mit den Namen. **Zurückziehen** nimmt Ihren eigenen Vorschlag zurück. Sind Sie Inhaber und kann sonst niemand entscheiden, erledigt ihn **Selbst entscheiden**, und das wird festgehalten.
 - Sobald sie aktiv ist, sieht das Mitglied sie auf seiner Finanzseite, mit **Wer das sehen kann**. Personen, die Verhandlungen nur ansehen dürfen, sehen sie als **Nur lesen**.
 
@@ -8959,6 +8967,7 @@ Im gerade beendeten Monat sind noch Kunden abzurechnen, und Sie stellen ihre Rec
 - Ein Monat, dessen Gutschriften die Kosten übersteigen, ergibt eine Gutschrift: Der Betrieb schuldet sie, und sie wartet in **Erstattungen auszahlen**.
 - Fehlt eine Angabe Ihres Betriebs, wird das einmal oben gesagt, mit einem einzigen **Ergänzen**; nichts wird ausgestellt, solange sie fehlt.
 - Was nicht erledigt wurde, bleibt in **Zu tun**, und **Für diese wiederholen** versucht es erneut, ohne etwas doppelt auszustellen.
+- Auch wer gegangen ist, steht in der Liste, mit „War Mitglied bis“ und dem Monat, bis der letzte Monat berechnet ist. Was dafür berechnet wird: [Eine Mitgliedschaft beenden](help:user.members.leaving).
 - **Proforma ansehen** zeigt die Rechnung eines Kunden, bevor es sie gibt.
 
 **Siehe auch:** [Der Bildschirm Rechnungsstellung](help:user.invoicing.hub) · [Eine Gutschrift auszahlen](help:user.invoicing.refunds)
@@ -8982,6 +8991,7 @@ Sie stellen einem Mitglied einen Monat in Rechnung.
 
 - Rechnungen werden aus erfassten Daten abgeleitet und lassen sich nicht von Hand zusammenstellen. Die letzte Zeile ist der **Saldo**.
 - Ein Monat kann pro Mitglied nur einmal abgerechnet werden, und bei einem laufenden Monat werden Sie gewarnt, dass sich Positionen ändern können.
+- Wer gegangen ist, lässt sich für die Monate wählen, in denen die Person Mitglied war. Spätere Monate werden hier nicht berechnet: Schreiben Sie ihr eine [Rechnung für Waren oder Leistungen](help:user.money.invoices.standalone).
 - Fehlt eine erforderliche Angabe, listet **Vor der Ausstellung bitte ergänzen** sie auf (Adresse, Umsatzsteuer-ID, Befreiungsgrundlage, Steuersatz; auch das Land des Space, das ein Mitgliedstaat der Europäischen Union, das Vereinigte Königreich, die Schweiz oder Kanada sein muss).
 - In dieser Version ist das Ausstellen in der App für Spaces in den Mitgliedstaaten der Europäischen Union, im Vereinigten Königreich, in der Schweiz und in Kanada möglich, auch für Kunden im Ausland: Ein Arbeitsplatz, ein Büro oder ein Raum trägt Ihre Umsatzsteuer, wo immer der Kunde lebt. Ausfuhrrechnungen, Rechnungen an befreite Käufer und eine Steuerschuldnerschaft des Empfängers ohne gültige VIES-Prüfung werden außerhalb der App mit Ihrer Buchhaltung ausgestellt, und eine allgemeine Dienstleistung an einen Kunden im Ausland braucht zuerst dessen Kundeneigenschaft (Unternehmer oder Verbraucher).
 - Eine ausgestellte Rechnung ist signiert und unveränderlich.

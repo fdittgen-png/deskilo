@@ -14,8 +14,8 @@ AS $function$
           from (values (1, public.member_record_kept(i.member_id)), (2, i.member_id)) r(n, id)
           join public.members m on m.id = r.id
           left join public.billing_parties b on b.member_id = m.id and b.workspace_id = i.workspace_id
-          left join public.profiles p on p.id = m.user_id
-          left join public.managed_identities mi on mi.member_id = m.id and mi.workspace_id = i.workspace_id
+          left join public.profiles p on p.id = m.user_id and not public.member_profile_closed(m.id)
+          left join public.managed_identities mi on mi.member_id = m.id and mi.workspace_id = i.workspace_id and not public.member_profile_closed(m.id)
           cross join lateral (select coalesce(nullif(btrim(b.email), ''),
                     case when m.user_id is not null then nullif(btrim(p.email), '')
                          else nullif(btrim(mi.identity ->> 'email'), '') end) as email) e

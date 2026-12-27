@@ -47,7 +47,7 @@
   "searchWordsFunctionCustomerQuotes": "stima, proposta, acconto, caparra, anticipo",
   "searchWordsFunctionSalesOrders": "ordinazione, prenotare merce",
   "searchWordsFunctionSupplyExpenses": "scontrino, ricevuta, rimborso",
-  "searchWordsFunctionStockManagement": "inventario, giacenza, prodotti",
+  "searchWordsFunctionStockManagement": "inventario, giacenza, prodotti, armadio, ripostiglio",
   "searchWordsFunctionStockReorder": "scorta minima, esaurito, rifornire",
   "searchWordsFunctionCounterReceipts": "negozio, vendere, registratore di cassa",
   "searchWordsFunctionCounterTillSessions": "chiudere la cassa, contare la cassa, fine giornata",

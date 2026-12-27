@@ -7735,6 +7735,10 @@
   "@demoNameSize": {
     "description": "#4819 a variant dimension of the Demo's items (clothing size) in the Demo's data, in the language the Demo was entered in"
   },
+  "demoNameStudioCupboard": "Placard du studio",
+  "@demoNameStudioCupboard": {
+    "description": "The Demo: the name of a storage place, the cupboard in the yoga studio"
+  },
   "demoNameSyrup": "Sirop",
   "@demoNameSyrup": {
     "description": "#4819 an item the Demo sells or buys, in the language the Demo was entered in"
@@ -15214,9 +15218,18 @@
   "invoiceMonthIssued": "Émise",
   "invoiceMonthIssuing": "Émission…",
   "invoiceMonthLeaveBlocked": "L'émission est en cours. Attendez qu'elle se termine.",
-  "invoiceMonthLeftMember": "Cette personne n’est plus membre. Ici, un mois n’est facturé qu’aux membres. Si elle est toujours votre client, faites-lui une facture de biens ou de services.",
+  "invoiceMonthLeftMember": "Cette personne n’est plus membre. Ici, un mois n’est facturé que jusqu’au dernier où elle était membre : pour la suite, faites-lui une facture de biens ou de services.",
   "@invoiceMonthLeftMember": {
-    "description": "The bill of a member's month was opened for, or refused for, a person who left; names the other kind of invoice"
+    "description": "The bill of a month that began after a person left as a member, when their last day is not known; names the other kind of invoice"
+  },
+  "invoiceMonthLeftMemberUntil": "Cette personne était membre jusqu’en {month}. Les mois suivants ne sont pas facturés ici : pour la suite, faites-lui une facture de biens ou de services.",
+  "@invoiceMonthLeftMemberUntil": {
+    "description": "The bill of a month that began after a person left as a member; names the other kind of invoice. month: the month and year they left, as March 2026.",
+    "placeholders": {
+      "month": {
+        "type": "String"
+      }
+    }
   },
   "invoiceMonthNeedsFix": "À compléter",
   "invoiceMonthNeedsFixCount": "{count, plural, one{{count} à compléter} other{{count} à compléter}}",
@@ -20490,6 +20503,7 @@
   "@negotiationNewPrice": {
     "description": "price table of a proposal: the field with the proposed price; the word on VAT follows it"
   },
+  "negotiationNextFrom": "De nouvelles conditions sont confirmées et commencent en {month}.",
   "negotiationNotProposed": "La proposition n'a pas été envoyée. Ce qui était convenu reste valable.",
   "negotiationNothingDiffers": "Rien ne diffère encore du tarif.",
   "@negotiationNothingDiffers": {
@@ -23727,6 +23741,7 @@
   },
   "purchaseOrderLine": "Ligne {n}",
   "purchaseOrderLineReceived": "{description} : {received} reçus sur {ordered}",
+  "purchaseOrderLineSayWhich": "Précisez dans le texte la taille souhaitée : le fournisseur a un code pour chacune",
   "purchaseOrderMailInvalid": "Une adresse d’expédition, un nom sans < > ni guillemets, et au premier enregistrement la clé d’API",
   "purchaseOrderMailKey": "Clé d’API Resend",
   "purchaseOrderMailKeyKept": "Une clé est enregistrée. Laissez vide pour la garder ; elle n’est plus jamais affichée.",
@@ -28658,7 +28673,7 @@
   "searchWordsFunctionSessions": "leçon, planning, yoga, atelier, professeur, enseignant",
   "searchWordsFunctionSpaceRental": "louer une salle, louer, bail",
   "searchWordsFunctionStandaloneInvoicing": "marge par projet, heures par projet, rentabilité des projets",
-  "searchWordsFunctionStockManagement": "inventaire, entrepôt, produits",
+  "searchWordsFunctionStockManagement": "inventaire, entrepôt, produits, placard, réserve",
   "searchWordsFunctionStockRecipes": "recette, ingrédients, nomenclature, fiche technique, lot, kit, plat, menu, composants, portions",
   "searchWordsFunctionStockReorder": "rupture, réassort",
   "searchWordsFunctionSubscriptionInvoices": "récurrent, tous les mois, mensuel",
@@ -29960,7 +29975,7 @@
   "@sessionRoomPlaceNone": {
     "description": "#4690 the room sheet: the choice for a room that is no place of the floor plan"
   },
-  "sessionRoomPlaceNotice": "Une salle de cours est un bureau, une table ou un étage entier, jamais un seul poste. Elle est enregistrée même si cet espace est réservé pendant ses cours : ces réservations sont listées sous la salle. Ensuite, ses cours et les réservations de cet espace, ou d'un espace au-dessus ou à l'intérieur, ne se chevauchent jamais.",
+  "sessionRoomPlaceNotice": "Une salle de cours est un bureau, une table, un étage entier ou une salle de réunion, jamais un seul poste. Elle est enregistrée même si cet espace est réservé pendant ses cours : ces réservations sont listées sous la salle. Ensuite, ses cours et les réservations de cet espace, ou d'un espace au-dessus ou à l'intérieur, ne se chevauchent jamais.",
   "@sessionRoomPlaceNotice": {
     "description": "#4690 the room sheet, under a chosen place: the shared-room guard in words"
   },
@@ -34032,6 +34047,36 @@
   "stockPlaceRoleNone": "Non précisé",
   "stockPlaceRolePicking": "Prélèvement (en rayon)",
   "stockPlaceRoleReserve": "Réserve (surstock)",
+  "stockPlaceStands": "Où il se trouve",
+  "@stockPlaceStands": {
+    "description": "The storage place editor and the list of storage places: the room, floor or site a storage place stands in"
+  },
+  "stockPlaceStandsHidden": "Dans un lieu qui ne vous est pas ouvert",
+  "@stockPlaceStandsHidden": {
+    "description": "The storage place editor and the list of storage places: the storage place stands in a room or on a floor this member may not see"
+  },
+  "stockPlaceStandsNone": "Non précisé",
+  "@stockPlaceStandsNone": {
+    "description": "The storage place editor: no room, floor or site is chosen"
+  },
+  "stockPlaceStandsSuggest": "Il se trouve ici : {place}",
+  "@stockPlaceStandsSuggest": {
+    "description": "The storage place editor: a button that links the storage place to the place of the floor plan with the same name. place is a path such as Ground floor › Studio",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "stockPlaceStandsTaken": "Comme l’emplacement qui le contient : {place}",
+  "@stockPlaceStandsTaken": {
+    "description": "The storage place editor, under the field: the storage place says nothing itself and is where the storage place around it stands. place is a path such as Main site › Ground floor › Studio",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
   "stockPlaceVirtual": "Tenu par le système",
   "@stockPlaceVirtual": {
     "description": "#4169 the stock editors: a label or message"
@@ -34461,6 +34506,18 @@
     "description": "#4170 transfers and take-out: a label or message"
   },
   "stockReasonSiteUnknown": "Choisissez un site de cette entreprise.",
+  "stockReasonStandsAgain": "Choisissez à nouveau où il se trouve.",
+  "@stockReasonStandsAgain": {
+    "description": "Why a storage place was not saved: where it stands was sent incompletely"
+  },
+  "stockReasonStandsSiteInside": "Seul un emplacement qui n’est dans aucun autre se rattache à un site entier. Choisissez un étage, une salle ou une table.",
+  "@stockReasonStandsSiteInside": {
+    "description": "Why a storage place was not saved: only one that is inside no other may stand at a whole site"
+  },
+  "stockReasonStandsUnknown": "Le lieu où il se trouve n’est pas sur le plan. Choisissez-en un autre.",
+  "@stockReasonStandsUnknown": {
+    "description": "Why a storage place was not saved: the room or floor it stands in is not on the plan"
+  },
   "stockReasonStockOnHand": "Il y a du stock : sortez-le d’abord.",
   "@stockReasonStockOnHand": {
     "description": "#4169 the stock editors: a text under a field the server refused"

@@ -4,6 +4,9 @@
 /// file declares its own copy of a place id.
 abstract final class DemoStockPlace {
   static const main = 'demo-place-main';
+
+  /// The cupboard that stands in the yoga studio.
+  static const cupboard = 'demo-place-cupboard';
   static const shelf = 'demo-place-shelf';
   static const eyeShelf = 'demo-place-eye-shelf';
   static const sales = 'demo-place-sales';

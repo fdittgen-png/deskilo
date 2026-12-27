@@ -2210,6 +2210,7 @@ Una reserva de asiento ofrece también <strong>Cambiar de lugar</strong>: toque 
 <li>«Está con la tarifa del espacio» significa que no se aplica ningún acuerdo; su columna muestra un guion.</li>
 <li>Cuando se aplica un acuerdo, la tarjeta indica desde qué mes, y la cifra de la tarifa aparece tachada.</li>
 <li>Un acuerdo propuesto para usted espera como «pendiente de validación» y solo se aplica una vez validado.</li>
+<li>Un acuerdo nuevo que está confirmado y empieza más tarde se anuncia debajo de la tabla, con su mes. Hasta entonces vale el acuerdo de este mes.</li>
 <li>No puede cambiar un acuerdo aquí; lo propone un administrador. Véase <a href="#negociaci%C3%B3n-de-precios">Negociación de precios</a>.</li>
 </ul>
 <p class="see-also"><strong>Véase también:</strong> <a href="#user.money.statement">Consulte su extracto</a></p>
@@ -3186,6 +3187,7 @@ Una reserva de asiento ofrece también <strong>Cambiar de lugar</strong>: toque 
 <ul>
 <li><strong>Cuando se acepta.</strong> La otra empresa tiene entonces su propio pedido. De un presupuesto aceptado usted hace su pedido de venta con <strong>Crear el pedido</strong>, como siempre. Desde entonces la tarjeta dice si los dos documentos coinciden: vea <a href="#user.money.orders.changes">Cuando cambia un pedido compartido</a>.</li>
 <li><strong>Cuando se devuelve.</strong> Cambie primero el presupuesto y envíe su nueva versión. Un pedido también puede volver a salir tal como está, con <strong>Enviar de nuevo</strong>.</li>
+<li><strong>Un artículo, varias tallas.</strong> Cuando el proveedor tiene un código para cada talla y ninguno para el artículo, su pedido no indica ningún código. La línea le pide entonces que diga la talla en el texto; si usted es el proveedor, una línea cuyo artículo tiene varias tallas espera en su borrador hasta que haya elegido una.</li>
 <li><strong>Importes netos.</strong> Todos los importes son netos; su propio IVA figura en su propio documento. Una línea cuyo total no sale de un precio en céntimos enteros no se puede enviar: la aplicación nombra la línea y no se envía nada.</li>
 <li><strong>Cuando termina el vínculo,</strong> los documentos de las dos empresas quedan como están. Lo que aún esperaba ya no se puede aceptar.</li>
 </ul>
@@ -3235,6 +3237,7 @@ Una reserva de asiento ofrece también <strong>Cambiar de lugar</strong>: toque 
 <li><strong>Nada ocurre por sí solo.</strong> Lo que indica el proveedor no cambia ni su pedido ni sus existencias.</li>
 <li><strong>Cuando todo ha llegado.</strong> Las entregas siguen en el pedido, ahora en <strong>Lo que se envió</strong>.</li>
 <li><strong>Mercancía devuelta.</strong> La entrega con la que llegó dice cuánto se devolvió.</li>
+<li><strong>Mercancías rechazadas.</strong> Lo que usted rechazó y el proveedor recogió cuenta una sola vez: cuando envía más, usted lo lee todo como en camino.</li>
 <li><strong>Cuando el proveedor es usted.</strong> Abra el pedido en <a class="app-link" target="_blank" rel="noopener" href="https://fdittgen-png.github.io/deskilo/#/money/orders">Pedidos de clientes</a>, elija <strong>Fijar las fechas de envío</strong> e introduzca cada entrega con <strong>Entregar</strong>. <strong>Transportista y número de seguimiento</strong>, en la entrega, recoge el número cuando lo tenga. El cliente vinculado lee las tres cosas, y los formularios lo dicen con su nombre.</li>
 <li><strong>En la demo,</strong> con la mirada de <strong>Propietario</strong>, el pedido de compra cuyo número termina en 0009 tiene en camino tres de cinco rodillos de espuma («Foam roller»).</li>
 </ul>
@@ -3354,6 +3357,7 @@ Una reserva de asiento ofrece también <strong>Cambiar de lugar</strong>: toque 
 </div><div class="media"><figure class="shot"><div class="screen" tabindex="0"><img loading="lazy" src="../assets/assets/help/images/user-stock-opening.es.b4cc9279a.jpg" alt="Existencias"></div><button class="zoom" type="button" aria-label="Ampliar la captura: Existencias">⤢</button></figure></div></article><article class="section no-media" id="user.money.stock.places" data-roles="admin owner"><header><h3>Ubicaciones y direcciones <a class="permalink" href="#user.money.stock.places" aria-label="link">#</a></h3><div class="roles"><span class="role role-admin">Administrador/a</span><span class="role role-owner">Propietario</span></div></header><div class="body"><p>Quiere decir dónde se guarda cada cosa, para que la recepción, el recuento y la preparación sepan adónde ir.</p>
 <p>Abra <strong>Existencias → Configuración → Ubicaciones</strong>. Una ubicación tiene un nivel: <strong>Sede</strong> (una sucursal o un depósito central), <strong>Zona</strong> (sala de ventas, trastienda, patio), <strong>Pasillo</strong>, <strong>Módulo</strong> y <strong>Estante</strong> o <strong>Cajón</strong>. Una ubicación va solo bajo el nivel inmediatamente superior: una zona bajo una sede, un pasillo bajo una zona, un módulo bajo un pasillo, un estante bajo un módulo. Un mostrador, una cocina, un vehículo, una máquina o una casilla se coloca donde sea. Un almacén creado antes de los niveles cuenta como sede.</p>
 <p>Cada ubicación tiene una <strong>dirección</strong>, escrita con los códigos de sus superiores: <code>MAIN-SALES-A03-B02-S4</code> es la tienda principal, la sala de ventas, el pasillo 3, el módulo 2, el estante 4. El código de una ubicación solo debe diferir de sus vecinos bajo la misma superior, así que cada módulo puede tener su estante <code>S4</code>. Si cambia el nombre de una ubicación, las direcciones de debajo lo siguen. Escriba parte de una dirección, un nombre o un código de barras en la búsqueda para encontrar una ubicación. Una ubicación se lee por su dirección dondequiera que aparezca: en las existencias, los movimientos, el recorrido de un traslado y las ubicaciones que ofrece un movimiento. <strong>Imprimir etiquetas</strong> crea un PDF de las ubicaciones mostradas, una etiqueta cada una: la dirección en grande, el nombre debajo y un código de barras (el de la ubicación, si no su dirección) que un escaneo vuelve a encontrar.</p>
+<p><strong>Dónde está</strong> indica en qué parte del edificio está una ubicación: una planta, una sala o una mesa de su plano, por ejemplo el armario del estudio. Una ubicación que no está dentro de otra también puede estar en una sede entera. Una ubicación dentro de otra está donde esté esa, hasta que elija un lugar para ella. Si un lugar del plano tiene el mismo nombre, el formulario lo propone y basta un toque. La lista muestra dónde está cada ubicación. Esto no mueve mercancía ni da ningún derecho a nadie. A una empresa sin plano no se le pregunta.</p>
 <h4 class="lbl lbl-know">Conviene saber</h4>
 <ul>
 <li>Una sede indica si <strong>recibe de proveedores</strong>; desactivado, la mercancía llega solo por traslado desde otra sede.</li>
@@ -4298,6 +4302,7 @@ Una reserva de asiento ofrece también <strong>Cambiar de lugar</strong>: toque 
 <li>La tarjeta aparece cuando la función <strong>Clases y citas</strong> está activa y puede gestionar los servicios.</li>
 <li>Dos salas en uso nunca comparten nombre. Una sala nunca se borra: retírela y recupérela desde la lista de retiradas.</li>
 <li>El <strong>Tipo de sala</strong> se compara con el tipo de sala que pide un servicio; déjelo vacío para cualquiera. Elija uno de la lista o cree otro con <strong>Nuevo tipo</strong>; dos formas de escribir la misma palabra son un solo tipo.</li>
+<li><strong>Esta sala es un espacio</strong> indica qué planta, sala, mesa o <strong>Sala de reuniones</strong> de su plano es; una clase en ella y una reserva de ese lugar no se solapan nunca.</li>
 </ul>
 <p class="see-also"><strong>Véase también:</strong> <a href="#user.sessions.practitioners">Profesionales</a></p>
 </div></article><article class="section no-media" id="user.sessions.practitioners" data-roles="admin owner"><header><h3>Profesionales <a class="permalink" href="#user.sessions.practitioners" aria-label="link">#</a></h3><div class="roles"><span class="role role-admin">Administrador/a</span><span class="role role-owner">Propietario</span></div></header><div class="body"><p>Lleva quién da sus sesiones, los servicios de cada uno y cuándo trabaja.</p>
@@ -5523,6 +5528,7 @@ Una reserva de asiento ofrece también <strong>Cambiar de lugar</strong>: toque 
 </ol>
 <h4 class="lbl lbl-know">Conviene saber</h4>
 <ul>
+<li><strong>El último mes todavía se factura.</strong> A quien se va se le factura el mes de su último día: la tarifa que tenía el primer día de ese mes, por el mes entero, y el uso tal como se reservó. Quien se va el día uno de un mes debe ese mes; quien estaba en pausa el día uno debe solo el uso. Los meses posteriores no se facturan. Terminado el mes, la persona aparece en <a href="#user.invoicing.month">Facturar el mes</a> hasta que se factura; si faltan datos, la lista lo dice.</li>
 <li>Antes, la tarea nombra los demás roles que conserva la persona; consulte <a href="#roles-aqu%C3%AD">Roles aquí</a>.</li>
 <li>La pregunta aparece cuando <strong>Clientes facturados</strong> está activado y usted puede gestionar tanto los miembros como los clientes facturados. Quien ya es cliente lo sigue siendo, y la tarea lo dice. Un cliente no tiene acceso al espacio y no puede reservar nada.</li>
 <li>Si su espacio pide que un validador lo confirme, la persona sigue siendo miembro hasta que se decida. Su elección espera con la solicitud; si la solicitud se rechaza, se descarta.</li>
@@ -5618,6 +5624,7 @@ Una reserva de asiento ofrece también <strong>Cambiar de lugar</strong>: toque 
 <ul>
 <li>Una fila igual a la tarifa no propone nada. Lo acordado hoy vuelve en forma de filas, con la tarifa al lado. La nueva cuota mensual figura encima del botón.</li>
 <li>El acuerdo espera su validación antes de aplicarse, como se explica en las <a href="#reglas-de-validaci%C3%B3n-dominio-por-dominio">Reglas de validación</a>.</li>
+<li>Para un mes entero vale un solo acuerdo: el último confirmado entre los que ya habían empezado el primer día del mes. Un acuerdo posterior vale desde su propio primer mes, con su ocupación; los meses anteriores conservan el suyo. El extracto y la factura de un mes cobran lo mismo.</li>
 <li>Mientras un precio propuesto espera, los precios del miembro dicen qué se propuso, desde cuándo y <strong>A la espera de:</strong> con los nombres. <strong>Retirar</strong> recupera su propia propuesta. Si usted es el propietario y nadie más puede decidir, <strong>Decidirlo usted mismo</strong> la resuelve, y queda registrado.</li>
 <li>Una vez activo, el miembro lo ve en su página de finanzas, con <strong>Quién puede ver esto</strong>. Quienes solo pueden consultar las negociaciones lo ven como <strong>Solo lectura</strong>.</li>
 </ul>
@@ -6632,6 +6639,7 @@ Una reserva de asiento ofrece también <strong>Cambiar de lugar</strong>: toque 
 <li>Un mes cuyos abonos superan sus cargos emite una nota de crédito: la empresa la debe, y espera en <strong>Pagar reembolsos</strong>.</li>
 <li>Un dato que falta a su empresa se dice una sola vez, arriba, con un solo <strong>Completar</strong>; no se emite nada mientras falte.</li>
 <li>Lo que no se hizo queda en <strong>Pendiente</strong>, y <strong>Reintentar para estas</strong> lo intenta de nuevo sin emitir nada dos veces.</li>
+<li>Quien se fue también aparece en la lista, con «Era miembro hasta» y el mes, hasta que se factura su último mes. Qué se factura por él: <a href="#termine-una-membres%C3%ADa">Termine una membresía</a>.</li>
 <li><strong>Ver la proforma</strong> muestra la factura de un cliente antes de que exista.</li>
 </ul>
 <p class="see-also"><strong>Véase también:</strong> <a href="#la-pantalla-de-facturaci%C3%B3n">La pantalla de Facturación</a> · <a href="#pagar-una-nota-de-cr%C3%A9dito">Pagar una nota de crédito</a></p>
@@ -6648,6 +6656,7 @@ Una reserva de asiento ofrece también <strong>Cambiar de lugar</strong>: toque 
 <ul>
 <li>Las facturas se derivan de datos registrados y no se pueden componer a mano. La línea final es el <strong>Saldo</strong>.</li>
 <li>Un mes solo se puede facturar una vez por miembro, y un mes aún en curso le avisa de que las partidas pueden cambiar.</li>
+<li>Puede elegir a quien se fue para los meses en que era miembro. Los meses posteriores no se facturan aquí: hágale una <a href="#user.money.invoices.standalone">factura de bienes o servicios</a>.</li>
 <li>Si falta un dato obligatorio, <strong>Complete estos datos antes de emitir</strong> lo enumera (dirección, número de IVA, fundamento de la exención, tipo de IVA; también el país del espacio, que debe ser un Estado miembro de la Unión Europea, el Reino Unido, Suiza o Canadá).</li>
 <li>En esta versión, la emisión en la aplicación está disponible para espacios en los Estados miembros de la Unión Europea, el Reino Unido, Suiza y Canadá, también para clientes en el extranjero: un puesto, una oficina o una sala lleva su IVA viva donde viva el cliente. Las facturas de exportación o a un comprador exento, y una inversión del sujeto pasivo sin comprobación VIES válida, se emiten fuera de la aplicación con su gestor, y un servicio general a un cliente en el extranjero requiere antes su condición (empresa o consumidor).</li>
 <li>Una factura emitida está firmada y es inmutable.</li>

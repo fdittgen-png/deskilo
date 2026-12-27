@@ -19,8 +19,8 @@ begin
     select m.id from public.members m
      cross join lateral (select public.member_pct_in(m.id, v_first, coalesce(m.subscription_pct, 100)) as pct offset 0) share
       join public.fee_bands b on b.workspace_id = m.workspace_id and b.from_pct < share.pct and share.pct <= b.to_pct
-      left join public.price_negotiations n on v_deals and n.member_id = m.id and n.status = 'active' and n.valid_from <= v_first
-     where m.workspace_id = p_workspace_id and not m.is_owner and not m.is_kiosk
+      left join lateral public.member_deal_in(m.id, v_first) n on v_deals
+     where m.workspace_id = p_workspace_id and m.status in ('active', 'paused') and not m.is_owner and not m.is_kiosk
        and coalesce(n.fee_cents, b.fee_cents) > 0 and coalesce(n.discount_percent, 0) < 100
        and public.member_billable_in(m.id, to_char(v_first, 'YYYY-MM'), 'subscription')
        and not public.is_sample_record('members', m.id)

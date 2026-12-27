@@ -18,7 +18,6 @@ import '../../../../core/time/clock.dart';
 import '../../../../core/trace/trace_logger.dart';
 import '../../../../core/ui/adaptive/task_surface.dart';
 import '../../../../core/ui/dropdown_field.dart';
-import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/form_sheet.dart';
 import '../../../../core/ui/inline_banner.dart';
 import '../../../../l10n/app_localizations.dart';
@@ -32,18 +31,22 @@ import '../../providers/money_providers.dart';
 import '../e_invoice_identity.dart';
 import '../invoice_original_document.dart';
 import '../issue_judgement.dart';
+import '../was_member_text.dart';
 import 'einvoice_gaps_warning.dart';
 import 'invoice_correction_reason_field.dart';
 import 'invoice_issue_runner.dart';
 import 'invoice_missing_banner.dart';
 import 'invoice_month_left_member.dart';
+import 'invoice_month_people.dart';
 import 'invoice_period_row.dart';
 import 'invoice_preview_body.dart';
+import 'invoice_public_buyer_fields.dart';
 import 'linked_delivery.dart';
 
 /// Issues an invoice — plain, or a REPLACEMENT (0061) of [replaces]. Since
 /// 0062 nothing is typed: the issuer picks the member and the MONTH, the
-/// sheet previews what the server derives, and issuing snapshots it.
+/// sheet previews what the server derives, and issuing snapshots it. Whoever left is offered for the months they were
+/// there in.
 ///
 /// The month defaults to the PREVIOUS one — the completed month whose
 /// positions no longer move — matching the hub's to-invoice list. Issuing
@@ -65,6 +68,7 @@ Future<void> showInvoiceIssueSheet(
       .where((m) => m.status == MemberStatus.active && !m.isKiosk)
       .toList();
   final names = await ref.read(memberNamesProvider.future);
+  final gone = await leftPersonOf(ref, workspace.id, everybody, wanted, names);
   if (!context.mounted) return;
 
   final repo = ref.read(invoiceQueriesProvider);
@@ -73,10 +77,17 @@ Future<void> showInvoiceIssueSheet(
   // #4949 -- the business's today (its calendar), for the preselected month and the picker's bounds
   final now = ref.read(businessDateOfProvider)(ref.read(clockProvider).now());
   final straight = LinkedDeliveryChoice.of(ref, workspace.id);
+  // Made once: the form is built again on a resize, and keeps who left as it was read.
+  final people = InvoiceMonthPeople(
+    members: [for (final member in members) (id: member.id, name: names[member.id] ?? '')],
+    read: (period) async =>
+        (await repo.previewMonth(workspaceId: workspace.id, period: period, memberIds: const [])).left,
+    openedFor: gone,
+  );
   // #4058 — a task: a sheet on a phone, a side task at the desk; what was
   // chosen survives a resize, and leaving with changes asks.
   final result = await showTask<
-      ({String memberId, String period, bool detailed,
+      ({String memberId, String period, InvoiceKind kind, bool detailed,
         String buyerReference, String purchaseOrder, String correctionReason})>(
     context,
     size: TaskSize.standard,
@@ -88,27 +99,23 @@ Future<void> showInvoiceIssueSheet(
       association: ref.read(sellerIsAssociationProvider),
       now: now,
       l10n: l10n,
-      members: [
-        for (final member in members)
-          (id: member.id, name: names[member.id] ?? ''),
-      ],
+      people: people,
       currency: appFormatOf(context).moneyIn(workspace.currencyCode),
       preview: (memberId, period) => repo.previewInvoice(
         workspaceId: workspace.id,
         memberId: memberId,
         period: period,
       ),
-      readiness: (memberId, period, correctionReason) => judgeIssue(ref, workspace.id, (
+      readiness: (memberId, period, kind, correctionReason) => judgeIssue(ref, workspace.id, (
         memberId: memberId,
         period: period,
         replacesId: replaces?.id,
-        kind: replaces?.kind.correctionKind ?? InvoiceKind.full, // #3994
+        kind: replaces?.kind.correctionKind ?? kind, // #3994
         correctionReason: correctionReason,
       ), iban: workspaceIban(workspace)),
-      // Only preselect a member the dropdown offers: the wrong invoice's member may have left.
+      // Whoever left is offered with the month; anybody else only when they are a member of today.
       initialMemberId:
-          members.any((m) => m.id == wanted) ? wanted : null,
-      leftMember: hasLeft(everybody, wanted),
+          gone != null || members.any((m) => m.id == wanted) ? wanted : null,
       initialPeriod: period ?? replaces?.period ?? previousPeriodOf(now),
       initialDetailed: replaces?.detailed ?? false,
       replacesNumber: replaces?.number,
@@ -130,7 +137,7 @@ Future<void> showInvoiceIssueSheet(
       memberId: result.memberId,
       period: result.period,
       replacesId: replaces?.id,
-      kind: replaces?.kind.correctionKind ?? InvoiceKind.full, // #3994
+      kind: replaces?.kind.correctionKind ?? result.kind, // #3994
       detailed: result.detailed,
       buyerReference: result.buyerReference,
       purchaseOrder: result.purchaseOrder,
@@ -158,14 +165,13 @@ class _InvoiceForm extends StatefulWidget {
     required this.countryCode,
     required this.association,
     required this.l10n,
-    required this.members,
+    required this.people,
     required this.currency,
     required this.preview,
     required this.readiness,
     required this.initialPeriod,
     required this.now,
     this.initialMemberId,
-    this.leftMember = false,
     this.initialDetailed = false,
     this.replacesNumber,
   });
@@ -183,18 +189,17 @@ class _InvoiceForm extends StatefulWidget {
   final bool association;
 
   final AppLocalizations l10n;
-  final List<({String id, String name})> members;
+
+  /// Whose month can be invoiced.
+  final InvoiceMonthPeople people;
   final MoneyFormat currency;
   final Future<({List<InvoiceLine> lines, int totalCents})> Function(
       String memberId, String period) preview;
 
   /// #1916/#4105 — what the server refuses, and the channel's gaps.
   final Future<IssueJudgement> Function(
-      String memberId, String period, String correctionReason) readiness;
+      String memberId, String period, InvoiceKind kind, String correctionReason) readiness;
   final String? initialMemberId;
-
-  /// Whether the form was opened for somebody who left, whom it cannot invoice.
-  final bool leftMember;
   final String initialPeriod;
 
   /// The running instant from `clockProvider` (never a wall-clock read).
@@ -208,7 +213,8 @@ class _InvoiceForm extends StatefulWidget {
 }
 
 class _InvoiceFormState extends State<_InvoiceForm> {
-  late String? _memberId = widget.initialMemberId;
+  /// Who was chosen. They stay chosen while another month is looked at that they are not offered for: see [_memberId].
+  late String? _chosen = widget.initialMemberId;
   late String _period = widget.initialPeriod;
   late bool _detailed = widget.initialDetailed;
   // #922 — for a public-sector buyer; empty for everyone else. The two
@@ -239,22 +245,34 @@ class _InvoiceFormState extends State<_InvoiceForm> {
     return DateTime(int.parse(parts[0]), int.parse(parts[1]));
   }
 
+  /// Who is invoiced: whoever was chosen, where the month shown can be invoiced for them.
+  String? get _memberId => widget.people.offered(_period).any((p) => p.id == _chosen) ? _chosen : null;
+
+  /// Reads who left for the month shown. A member's preview does not wait for it; the one of somebody who left does.
   Future<void> _load() async {
+    final (chosen, period) = (_chosen, _period);
+    final people = widget.people;
+    final left = people.load(period);
+    if (chosen == null || people.isMember(chosen)) {
+      unawaited(left);
+    } else {
+      await left;
+      if (!mounted || _chosen != chosen || _period != period) return;
+    }
     final memberId = _memberId;
     if (memberId == null) return;
-    final period = _period;
     setState(() => _loading = true);
     try {
       final result = await widget.preview(memberId, period);
       var judged = noJudgement;
       try {
-        judged = await widget.readiness(memberId, period, _correctionReason);
+        judged = await widget.readiness(memberId, period, people.kindOf(memberId, period), _correctionReason);
       } on Object catch (e, st) {
         // Advisory: the server still refuses an incomplete issue.
         TraceLogger.instance.error('money', 'invoice readiness failed',
             error: e, stackTrace: st);
       }
-      if (!mounted || _memberId != memberId || _period != period) return;
+      if (!mounted || _chosen != memberId || _period != period) return;
       setState(() {
         _preview = result;
         _previewFailed = false;
@@ -298,24 +316,6 @@ class _InvoiceFormState extends State<_InvoiceForm> {
     unawaited(_load());
   }
 
-  List<Widget> _publicBuyerFields() {
-    final l10n = widget.l10n;
-    return [
-        AppTextField(
-          key: const ValueKey('invoice-form-purchase-order'),
-          controller: _purchaseOrder,
-          label: l10n.invoicePurchaseOrder,
-          helper: l10n.invoicePurchaseOrderHint,
-        ),
-        AppTextField(
-          key: const ValueKey('invoice-form-buyer-reference'),
-          controller: _buyerReference,
-          label: l10n.invoiceBuyerReference,
-          helper: l10n.invoiceBuyerReferenceHint,
-        ),
-    ];
-  }
-
   InvoiceIssueReadiness _readiness(List<InvoiceLine> lines) =>
       InvoiceIssueReadiness(
         memberId: _memberId,
@@ -342,6 +342,7 @@ class _InvoiceFormState extends State<_InvoiceForm> {
                   Navigator.of(context).pop((
                     memberId: _memberId!,
                     period: _period,
+                    kind: widget.people.kindOf(_memberId, _period),
                     detailed: _detailed,
                     buyerReference:
                         _publicBuyer ? _buyerReference.text.trim() : '',
@@ -364,7 +365,11 @@ class _InvoiceFormState extends State<_InvoiceForm> {
   void _changed() => TaskSession.maybeOf(context)?.markChanged();
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) =>
+      ListenableBuilder(listenable: widget.people, builder: (context, _) => _form(context));
+
+  /// The form for whoever is chosen and the month shown.
+  Widget _form(BuildContext context) {
     final l10n = widget.l10n;
     final replacesNumber = widget.replacesNumber;
     final replacesBanner = replacesNumber == null
@@ -375,6 +380,11 @@ class _InvoiceFormState extends State<_InvoiceForm> {
     final atCurrent = _month.year == now.year && _month.month == now.month;
     final preview = _preview;
     final lines = preview?.lines ?? const <InvoiceLine>[];
+    final memberId = _memberId;
+    final gone = widget.people.goneBefore(_chosen, _period);
+    final waits = widget.people.waits(_chosen, _period);
+    // Who left is not known, and nobody is chosen: said, so that nobody is taken for missing.
+    final leftUnread = memberId == null && widget.people.unread(_period);
 
     return SheetShell(
       title: l10n.invoiceCreate,
@@ -388,17 +398,20 @@ class _InvoiceFormState extends State<_InvoiceForm> {
             severity: InlineBannerSeverity.info,
           ),
         ],
-        if (widget.leftMember && _memberId == null) InvoiceLeftMemberLine(l10n: l10n),
+        if (gone != null) InvoiceLeftMemberLine(l10n: l10n, until: gone.until),
         const SizedBox(height: AppSpacing.sm),
         AppDropdownField<String>(
           key: const ValueKey('invoice-member-dropdown'),
           label: l10n.invoiceMemberLabel,
-          value: _memberId,
-          items: [for (final member in widget.members) (member.id, customerNameText(l10n, member.name))],
+          value: memberId,
+          items: [
+            for (final p in widget.people.offered(_period))
+              (p.id, nameWithWasMember(context, customerNameText(l10n, p.name), p.wasMember)),
+          ],
           onChanged: (value) {
             _changed();
             setState(() {
-              _memberId = value;
+              _chosen = value;
               _preview = null;
               _judged = noJudgement;
             });
@@ -422,9 +435,9 @@ class _InvoiceFormState extends State<_InvoiceForm> {
           ),
         const SizedBox(height: AppSpacing.sm),
         InvoicePreviewBody(
-          memberPicked: _memberId != null,
-          loading: _loading,
-          failed: _previewFailed,
+          memberPicked: memberId != null || waits || leftUnread,
+          loading: memberId == null ? waits : _loading,
+          failed: memberId == null ? leftUnread : _previewFailed,
           preview: preview,
           l10n: l10n,
           currency: widget.currency,
@@ -444,20 +457,13 @@ class _InvoiceFormState extends State<_InvoiceForm> {
             style: Theme.of(context).textTheme.bodyMedium,
           ),
         ),
-        // #922 — Chorus Pro refuses a public-sector deposit without an
-        // engagement number or a service code. A member is not a mairie,
-        // so the two fields appear only when the buyer is a public body.
-        SwitchListTile(
-          key: const ValueKey('invoice-form-public-buyer'),
-          contentPadding: EdgeInsets.zero,
-          value: _publicBuyer,
+        InvoicePublicBuyerFields(
+          key: const ValueKey('invoice-form-public-buyer-fields'),
+          on: _publicBuyer,
           onChanged: (value) => setState(() => _publicBuyer = value),
-          title: Text(
-            l10n.invoicePublicBuyer,
-            style: Theme.of(context).textTheme.bodyMedium,
-          ),
+          purchaseOrder: _purchaseOrder,
+          buyerReference: _buyerReference,
         ),
-        if (_publicBuyer) ..._publicBuyerFields(),
         if (_readiness(lines).asksCorrectionReason)
           InvoiceCorrectionReasonField(
             key: const ValueKey('invoice-correction-reason-field'),
@@ -469,7 +475,7 @@ class _InvoiceFormState extends State<_InvoiceForm> {
           _missingBanner(_readiness(lines).block)
         else if (_judged.gaps.isNotEmpty)
           EInvoiceGapsWarning(l10n: widget.l10n, gaps: _judged.gaps),
-        widget.straight(_memberId),
+        widget.straight(memberId),
         const SizedBox(height: AppSpacing.xs),
         _submitButton(context, lines),
         // #4058 — what issuing means, said before it is done.

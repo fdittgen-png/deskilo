@@ -2797,6 +2797,7 @@ You want to know whether you pay the workspace tariff or a price agreed just for
 - "You are on the workspace tariff" means no deal applies; your column shows a dash.
 - When a deal applies, the card says since which month, and the tariff figure is crossed out.
 - A deal proposed for you waits as "awaiting validation" and applies only once validated.
+- A new deal that is confirmed and begins later is announced under the table, with its month. Until then the deal of this month holds.
 - You cannot change a deal here; an administrator proposes it. See [Price negotiation](help:user.members.negotiation).
 
 **See also:** [Read your statement](help:user.money.statement)
@@ -4117,6 +4118,7 @@ The two businesses are linked both ways: one is the customer, the other the supp
 
 - **When it is accepted.** The other business then has its own order. From an accepted quote you make your sales order with **Create the order**, as ever. From then on the card says whether the two documents agree: see [When a shared order changes](help:user.money.orders.changes).
 - **When it is sent back.** Change a quote and send its new revision first. An order can also go again as it is, with **Send again**.
+- **One item, several sizes.** When the supplier has a code for each size and none for the item, your order names no code. The line then asks you to say in the text which size you want; if you are the supplier, a line whose item has several sizes waits in your draft until you have chosen one.
 - **Net amounts.** All amounts are net; your own VAT is in your own document. A line whose total does not come from a price in whole cents cannot be sent: the app names the line, and nothing is sent.
 - **When the link ends,** the documents of both businesses stay as they are. What was still waiting can no longer be accepted.
 
@@ -4185,6 +4187,7 @@ A linked supplier says on which day it ships your order, and what it has sent al
 - **Nothing happens by itself.** What the supplier says changes neither your order nor your stock.
 - **When all of it has arrived.** The deliveries stay on the order, now under **What was sent**.
 - **Goods that went back.** The delivery they came with says how much of it was sent back.
+- **Goods you refused.** What you refused and the supplier took back counts once: when it sends more, you read all of it as on its way.
 - **When you are the supplier.** Open the order in [Sales orders](app:/money/orders), choose **Set ship days**, and enter each delivery with **Deliver**. **Carrier and tracking code** on the delivery takes the code once you have it. The linked customer reads all three, and the forms say so with its name.
 - **In the demo,** looking through **The owner**, the purchase order whose number ends in 0009 has three of five foam rollers on their way.
 
@@ -4378,6 +4381,8 @@ You want to say where things are kept, so that receiving, counting and picking k
 Open **Stock → Setup → Places**. A place has a level: **Site** (a branch or a central depot), **Zone** (a sales floor, a back room, a yard), **Aisle**, **Bay** and **Shelf** or **Bin**. A place sits only under the level directly above it: a zone under a site, an aisle under a zone, a bay under an aisle, a shelf under a bay. A counter, a kitchen, a vehicle, a machine or a slot is placed anywhere. A warehouse made before the levels counts as a site.
 
 Each place has an **address**, written from its parents' codes: `MAIN-SALES-A03-B02-S4` is the main store, the sales floor, aisle 3, bay 2, shelf 4. The code of a place only has to differ from its neighbours under the same parent, so every bay can have its shelf `S4`. Rename a place and the addresses below it follow. Type any part of an address, a name or a barcode in the search to find a place. A place is read by its address wherever it appears: in the stock, the movements, a transfer's route and the places a move offers. **Print labels** makes a PDF of the places shown, one label each: the address in large type, the name beneath and a barcode (the place's own barcode, else its address) that a scan finds again.
+
+**Where it stands** says in which part of the building a storage place is: a floor, a room or a table of your plan, for example the cupboard in the studio. A place inside no other may also stand at a whole site. A place inside another stands where that one stands until you choose one for it. If a place of the plan has the same name, the form offers it and one tap takes it. The list shows where each place stands. This moves no goods and gives nobody a right. A business without a plan is not asked.
 
 **Good to know**
 - A site says whether it **receives from suppliers**; switch it off and goods arrive there only by transfer from another site.
@@ -5743,6 +5748,7 @@ You keep the rooms your sessions are given in: their kind and how many people ea
 - The card shows when the **Classes and appointments** feature is on and you may manage the services.
 - Two rooms in use never share a name. A room is never deleted: retire it, and bring it back from the retired list.
 - **Kind of room** is matched with the kind of room a service asks for; leave it empty for any kind. Choose one from the list, or make another one with **New kind**; two spellings of the same word are one kind.
+- **This room is a place** says which floor, room, table or **Meeting room** of your plan it is; a class in it and a booking of that place then never overlap.
 
 **See also:** [Practitioners](help:user.sessions.practitioners)
 
@@ -7402,6 +7408,7 @@ Somebody leaves your space. You end their membership and decide whether you go o
 
 **Good to know**
 
+- **The last month is still invoiced.** Whoever leaves is invoiced for the month of their last day: the plan they had on the first day of that month, for the whole month, and the use as booked. Somebody who leaves on the first of a month owes that month; somebody who was paused on the first owes the use alone. Later months are not invoiced. Once the month is over, the person stands in [Invoice the month](help:user.invoicing.month) until it is invoiced; if details are missing, the list says so.
 - Before that, the task names the other roles the person keeps; see [Roles here](help:user.members.roles-here).
 - The question is asked when **Billing customers** is switched on and you may manage both the members and the billing customers. Whoever is a customer already stays one, and the task says so. A customer has no access to the space and can book nothing.
 - Where your space wants a validator to confirm it, the person stays a member until that is decided. The choice waits with the request; if the request is refused, it is dropped.
@@ -7539,6 +7546,7 @@ You agreed a price with a member that differs from your tariff, and you want it 
 
 - A row equal to the tariff proposes nothing. What a deal holds today comes back as rows, with the tariff beside it. The new monthly fee stands above the button.
 - The deal waits for validation before it applies, as described in [Validation rules](help:user.validation.overview).
+- One deal holds for a whole month: the one confirmed last among those that had begun by the first of that month. A later deal takes over from its own first month, with its occupation; the months before keep theirs. The statement and the invoice of a month charge the same.
 - While a proposed price waits, the member's prices say what was proposed, since when and **Waiting for:** with the names. **Withdraw** takes your own proposal back. If you are the owner and nobody else can decide, **Decide it yourself** settles it, and it is recorded.
 - Once active, the member sees it on their money page, with **Who can see this**. People who may only view negotiations see it as **Read only**.
 
@@ -8959,6 +8967,7 @@ The month just ended has customers still to invoice, and you issue them in one g
 - A month whose credits exceed its charges issues a credit note: the business owes it, and it waits in **Pay out refunds**.
 - A detail your business is missing is said once, on top, with one **Fix**; nothing is issued until it is complete.
 - What was not done stays in **To do**, and **Retry for these** tries again without issuing anything twice.
+- Somebody who left stands in the list too, with “Was a member until” and the month, until their last month is invoiced. What is invoiced for it: [End a membership](help:user.members.leaving).
 - **Preview the proforma** shows a customer's invoice before it exists.
 
 **See also:** [The Invoicing screen](help:user.invoicing.hub) · [Pay out a credit note](help:user.invoicing.refunds)
@@ -8982,6 +8991,7 @@ You invoice a member for a month.
 
 - Invoices are derived from tracked data and cannot be composed by hand. The bottom line is the **Balance due**.
 - A month can only be invoiced once per member, and a month still running warns you that positions may change.
+- Somebody who left can be chosen for the months they were a member in. Later months are not invoiced here: write them an [invoice for goods or services](help:user.money.invoices.standalone).
 - If a required detail is missing, **Complete these details before issuing** lists it (address, VAT number, exemption basis, VAT rate; also the workspace country, which must be a member state of the European Union, the United Kingdom, Switzerland or Canada).
 - In this version, issuing in the app is available for workspaces in the member states of the European Union, the United Kingdom, Switzerland and Canada, including for customers abroad: a desk, an office or a room carries your VAT wherever the customer lives. Export and exempt-buyer invoices, and a reverse charge without a valid VIES check, are issued outside the app with your accountant, and a general service to a customer abroad needs the customer's capacity (business or consumer) first.
 - An issued invoice is signed and immutable.

@@ -152,7 +152,7 @@ class _PlaceTreeState extends State<PlaceTree> {
                       line: line,
                       several: widget.several,
                       details: [
-                        placeKindWord(l10n, line.place.kind),
+                        placeWord(l10n, line.place),
                         // a hit stands alone: what it is part of is said beside it
                         if (searching)
                           if (choice.plan.above(line.place).firstOrNull case final up?) choice.plan.fullPath(up),

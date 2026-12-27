@@ -23200,6 +23200,12 @@ abstract class AppLocalizations {
   /// **'Size'**
   String get demoNameSize;
 
+  /// The Demo: the name of a storage place, the cupboard in the yoga studio
+  ///
+  /// In en, this message translates to:
+  /// **'Studio cupboard'**
+  String get demoNameStudioCupboard;
+
   /// #4819 an item the Demo sells or buys, in the language the Demo was entered in
   ///
   /// In en, this message translates to:
@@ -44490,11 +44496,17 @@ abstract class AppLocalizations {
   /// **'Issuing is running. Wait for it to finish.'**
   String get invoiceMonthLeaveBlocked;
 
-  /// The bill of a member's month was opened for, or refused for, a person who left; names the other kind of invoice
+  /// The bill of a month that began after a person left as a member, when their last day is not known; names the other kind of invoice
   ///
   /// In en, this message translates to:
-  /// **'This person is no longer a member. A month is invoiced here for members only. If they are still your customer, write them an invoice for goods or services.'**
+  /// **'This person is no longer a member. A month is invoiced here only up to the last one they were a member in: for anything after that, write them an invoice for goods or services.'**
   String get invoiceMonthLeftMember;
+
+  /// The bill of a month that began after a person left as a member; names the other kind of invoice. month: the month and year they left, as March 2026.
+  ///
+  /// In en, this message translates to:
+  /// **'This person was a member until {month}. Later months are not invoiced here: for anything after that, write them an invoice for goods or services.'**
+  String invoiceMonthLeftMemberUntil(String month);
 
   /// #3587 R1-e: status of a customer whose details block the invoice
   ///
@@ -59618,6 +59630,12 @@ abstract class AppLocalizations {
   /// **'New price'**
   String get negotiationNewPrice;
 
+  /// Shown as a text in negotiation card (money), below the deal that holds this month. Placeholders: {month} (String).
+  ///
+  /// In en, this message translates to:
+  /// **'A new deal is confirmed and begins in {month}.'**
+  String negotiationNextFrom(String month);
+
   /// Shown as a message when a proposed price could not be sent (money).
   ///
   /// In en, this message translates to:
@@ -71243,6 +71261,12 @@ abstract class AppLocalizations {
     String received,
     String ordered,
   );
+
+  /// at a line of a purchase order for a linked supplier that has a code for each size of the item: the order names none, so the text of the line has to
+  ///
+  /// In en, this message translates to:
+  /// **'Say in the text which size you want: the supplier has a code for each'**
+  String get purchaseOrderLineSayWhich;
 
   /// #3307 purchase order e-mail
   ///
@@ -83927,7 +83951,7 @@ abstract class AppLocalizations {
   /// never shown: everyday words, separated by commas, that lead the search to the function "Stock: items, places, deliveries, moves"; words a person would type, not a translation
   ///
   /// In en, this message translates to:
-  /// **'inventory, warehouse, products'**
+  /// **'inventory, warehouse, products, cupboard, storage room'**
   String get searchWordsFunctionStockManagement;
 
   /// never shown: everyday words, separated by commas, that lead the search to the function "What an item is made of"; words a person would type, not a translation
@@ -88301,7 +88325,7 @@ abstract class AppLocalizations {
   /// #4690 the room sheet, under a chosen place: what a class room may be (office, table, level; never a seat, owner 7 Dec), that it saves even when booked (#4719), and the shared-room guard in words
   ///
   /// In en, this message translates to:
-  /// **'A class room is a whole office, table or level, never a single seat. It is saved even when that place is booked during its classes: those bookings are listed under the room. From then on, its classes and the bookings of that place, or of a place above or in it, never overlap.'**
+  /// **'A class room is a whole office, table, level or meeting room, never a single seat. It is saved even when that place is booked during its classes: those bookings are listed under the room. From then on, its classes and the bookings of that place, or of a place above or in it, never overlap.'**
   String get sessionRoomPlaceNotice;
 
   /// the button on a reservation for the sessions of the business: opens the class form inside it
@@ -101412,6 +101436,36 @@ abstract class AppLocalizations {
   /// **'Reserve (overstock)'**
   String get stockPlaceRoleReserve;
 
+  /// The storage place editor and the list of storage places: the room, floor or site a storage place stands in
+  ///
+  /// In en, this message translates to:
+  /// **'Where it stands'**
+  String get stockPlaceStands;
+
+  /// The storage place editor and the list of storage places: the storage place stands in a room or on a floor this member may not see
+  ///
+  /// In en, this message translates to:
+  /// **'At a place that is not open to you'**
+  String get stockPlaceStandsHidden;
+
+  /// The storage place editor: no room, floor or site is chosen
+  ///
+  /// In en, this message translates to:
+  /// **'Not said'**
+  String get stockPlaceStandsNone;
+
+  /// The storage place editor: a button that links the storage place to the place of the floor plan with the same name. place is a path such as Ground floor › Studio
+  ///
+  /// In en, this message translates to:
+  /// **'It stands here: {place}'**
+  String stockPlaceStandsSuggest(String place);
+
+  /// The storage place editor, under the field: the storage place says nothing itself and is where the storage place around it stands. place is a path such as Main site › Ground floor › Studio
+  ///
+  /// In en, this message translates to:
+  /// **'Like the place it is inside: {place}'**
+  String stockPlaceStandsTaken(String place);
+
   /// #4169 the stock editors: a label or message
   ///
   /// In en, this message translates to:
@@ -102191,6 +102245,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Choose a site of this business.'**
   String get stockReasonSiteUnknown;
+
+  /// Why a storage place was not saved: where it stands was sent incompletely
+  ///
+  /// In en, this message translates to:
+  /// **'Choose again where it stands.'**
+  String get stockReasonStandsAgain;
+
+  /// Why a storage place was not saved: only one that is inside no other may stand at a whole site
+  ///
+  /// In en, this message translates to:
+  /// **'Only a storage place that is inside no other stands at a whole site. Choose a floor, a room or a table.'**
+  String get stockReasonStandsSiteInside;
+
+  /// Why a storage place was not saved: the room or floor it stands in is not on the plan
+  ///
+  /// In en, this message translates to:
+  /// **'The place it stands at is not on the plan. Choose another.'**
+  String get stockReasonStandsUnknown;
 
   /// #4169 the stock editors: a text under a field the server refused
   ///

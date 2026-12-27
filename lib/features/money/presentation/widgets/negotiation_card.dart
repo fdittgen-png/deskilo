@@ -14,6 +14,7 @@ import '../../../events/presentation/widgets/waiting_request.dart';
 import '../../../workspace/domain/workspace_feature.dart';
 import '../../../workspace/domain/workspace_permission.dart';
 import '../../../workspace/providers/workspace_providers.dart';
+import '../../domain/price_negotiation.dart';
 import '../../providers/money_providers.dart';
 import 'price_negotiation_sheet.dart';
 
@@ -116,7 +117,7 @@ class NegotiationCard extends ConsumerWidget {
                   ?.copyWith(color: theme.colorScheme.onSurfaceVariant),
             ),
             WaitingPriceDeal(memberId: memberId, currency: currency, proposed: pending != null),
-            const SizedBox(height: AppSpacing.sm),
+            _NextDeal(value.next), const SizedBox(height: AppSpacing.sm),
             LayoutBuilder(builder: (context, constraints) => compact(constraints)
                 ? const SizedBox.shrink() : Row(children: [
               const Expanded(flex: 3, child: SizedBox()),
@@ -251,6 +252,26 @@ class MemberNegotiationTile extends ConsumerWidget {
           readOnly: !canManage,
         );
       },
+    );
+  }
+}
+
+/// The line that says when the confirmed deal [deal] begins, below the one that holds this month; nothing without one.
+class _NextDeal extends StatelessWidget {
+  const _NextDeal(this.deal);
+
+  final NegotiationDeal? deal;
+
+  @override
+  Widget build(BuildContext context) {
+    final next = deal;
+    if (next == null) return const SizedBox.shrink();
+    final theme = Theme.of(context);
+    final month = appFormatOf(context).dates(DateShape.monthYear).format(next.validFrom);
+    return Text(
+      context.l10n.negotiationNextFrom(month),
+      key: const ValueKey('negotiation-next'),
+      style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant),
     );
   }
 }

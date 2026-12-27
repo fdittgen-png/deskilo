@@ -15360,6 +15360,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get demoNameSize => 'Size';
 
   @override
+  String get demoNameStudioCupboard => 'Studio cupboard';
+
+  @override
   String get demoNameSyrup => 'Syrup';
 
   @override
@@ -29034,7 +29037,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get invoiceMonthLeftMember =>
-      'This person is no longer a member. A month is invoiced here for members only. If they are still your customer, write them an invoice for goods or services.';
+      'This person is no longer a member. A month is invoiced here only up to the last one they were a member in: for anything after that, write them an invoice for goods or services.';
+
+  @override
+  String invoiceMonthLeftMemberUntil(String month) {
+    return 'This person was a member until $month. Later months are not invoiced here: for anything after that, write them an invoice for goods or services.';
+  }
 
   @override
   String get invoiceMonthNeedsFix => 'Needs a fix';
@@ -38761,6 +38769,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get negotiationNewPrice => 'New price';
 
   @override
+  String negotiationNextFrom(String month) {
+    return 'A new deal is confirmed and begins in $month.';
+  }
+
+  @override
   String get negotiationNotProposed =>
       'The proposal was not sent. What was agreed before still applies.';
 
@@ -46440,6 +46453,10 @@ class AppLocalizationsEn extends AppLocalizations {
   ) {
     return '$description: $received of $ordered received';
   }
+
+  @override
+  String get purchaseOrderLineSayWhich =>
+      'Say in the text which size you want: the supplier has a code for each';
 
   @override
   String get purchaseOrderMailInvalid =>
@@ -54942,7 +54959,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get searchWordsFunctionStockManagement =>
-      'inventory, warehouse, products';
+      'inventory, warehouse, products, cupboard, storage room';
 
   @override
   String get searchWordsFunctionStockRecipes =>
@@ -57875,7 +57892,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sessionRoomPlaceNotice =>
-      'A class room is a whole office, table or level, never a single seat. It is saved even when that place is booked during its classes: those bookings are listed under the room. From then on, its classes and the bookings of that place, or of a place above or in it, never overlap.';
+      'A class room is a whole office, table, level or meeting room, never a single seat. It is saved even when that place is booked during its classes: those bookings are listed under the room. From then on, its classes and the bookings of that place, or of a place above or in it, never overlap.';
 
   @override
   String get sessionRoomPlanClass => 'Plan a class here';
@@ -66193,6 +66210,25 @@ class AppLocalizationsEn extends AppLocalizations {
   String get stockPlaceRoleReserve => 'Reserve (overstock)';
 
   @override
+  String get stockPlaceStands => 'Where it stands';
+
+  @override
+  String get stockPlaceStandsHidden => 'At a place that is not open to you';
+
+  @override
+  String get stockPlaceStandsNone => 'Not said';
+
+  @override
+  String stockPlaceStandsSuggest(String place) {
+    return 'It stands here: $place';
+  }
+
+  @override
+  String stockPlaceStandsTaken(String place) {
+    return 'Like the place it is inside: $place';
+  }
+
+  @override
   String get stockPlaceVirtual => 'Kept by the system';
 
   @override
@@ -66726,6 +66762,17 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get stockReasonSiteUnknown => 'Choose a site of this business.';
+
+  @override
+  String get stockReasonStandsAgain => 'Choose again where it stands.';
+
+  @override
+  String get stockReasonStandsSiteInside =>
+      'Only a storage place that is inside no other stands at a whole site. Choose a floor, a room or a table.';
+
+  @override
+  String get stockReasonStandsUnknown =>
+      'The place it stands at is not on the plan. Choose another.';
 
   @override
   String get stockReasonStockOnHand =>

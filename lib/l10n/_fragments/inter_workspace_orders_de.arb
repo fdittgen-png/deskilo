@@ -131,5 +131,6 @@
   "linkAutoAcceptHint": "Anfangs ausgeschaltet. Ist es eingeschaltet, wird eine Bestellung von {business} oder eine Änderung daran angenommen, ohne dass jemand eine Taste drückt. Ein Angebot wartet immer auf einen Menschen. Nichts wird von selbst bestätigt. Was nicht übernommen werden kann, wartet auf Sie.",
   "linkAutoAcceptResting": "Verknüpfte Bestellungen sind hier ausgeschaltet, daher wird jetzt nichts übernommen. Ausschalten können Sie dies trotzdem.",
   "linkAutoAcceptSince": "Eingeschaltet seit {date}.",
-  "linkAutoAcceptSinceBy": "Eingeschaltet seit {date} von {person}."
+  "linkAutoAcceptSinceBy": "Eingeschaltet seit {date} von {person}.",
+  "purchaseOrderLineSayWhich": "Geben Sie im Text an, welche Größe Sie möchten: Der Lieferant hat für jede einen eigenen Code"
 }

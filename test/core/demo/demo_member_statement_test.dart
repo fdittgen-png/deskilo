@@ -192,25 +192,35 @@ void main() {
                   .where((b) => b.fromPct < pct && pct <= b.toPct)
                   .firstOrNull;
               final ledger = _ledgerOf(s.money, member.id, period);
-              if (ledger != 0 || (band?.feeCents ?? 0) != 0) withLedger++;
+              // no fee for a month that began after they left
+              final left = s.workspaces.membersLeftOn[member.id];
+              final gone = left != null && period.compareTo(yearMonth(left.year, left.month)) > 0;
+              // The deal of the month goes before the band, and its discount before the price of a seat's accessories.
+              final deal = demoDealIn(s.money, member.id, DateTime.parse('$period-01'));
+              final fee = gone || pct == 0 ? 0 : deal?.feeCents ?? band?.feeCents ?? 0;
+              if (ledger != 0 || fee != 0) withLedger++;
               // The count itself is pinned by hand below (#3314); here the
               // arithmetic around it.
               final used = st.usedHalfDays;
               final openDays = _openDaysOf(s, period);
               final included = (openDays * 2 * pct / 100).ceil();
               final extra = used > included ? used - included : 0;
-              final overage = extra * (band?.overageFeeCents ?? 0);
+              final overage = extra * (deal?.overageFeeCents ?? band?.overageFeeCents ?? 0);
+              final accessories = (s.money.accountQueries.statementSource!.accessoryCents(member.id, period) *
+                      (100 - (deal?.discountPercent ?? 0)) / 100)
+                  .round();
               final reason = '${s.name} ${member.id} $period';
               expect(st.period, period, reason: reason);
               expect(st.subscriptionPct, pct, reason: reason);
-              expect(st.feeCents, band?.feeCents ?? 0, reason: reason);
+              expect(st.feeCents, fee, reason: reason);
+              expect(st.accessorySupplementCents, accessories, reason: reason);
               expect(st.openDays, openDays, reason: reason);
               expect(st.includedHalfDays, included, reason: reason);
               expect(st.extraHalfDays, extra, reason: reason);
               expect(st.overageCents, overage, reason: reason);
               expect(st.creditsCents, ledger, reason: reason);
               expect(st.balanceCents,
-                  ledger - (band?.feeCents ?? 0) - overage,
+                  ledger - fee - overage - accessories,
                   reason: reason);
             }
           }

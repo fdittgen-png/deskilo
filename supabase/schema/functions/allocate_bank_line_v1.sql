@@ -124,7 +124,7 @@ begin
       raise exception 'this payment is recorded for another customer: take it back first' using errcode = 'DKB04',
         detail = jsonb_build_object('reason', 'recorded_for', 'member_id', v_member, 'customer',
           (select coalesce(nullif(m.managed_name, ''),
-                           (select public.profile_full_name(pr) from public.profiles pr where pr.id = m.user_id), '')
+                           (select public.profile_full_name(pr) from public.profiles pr where pr.id = m.user_id and not public.member_profile_closed(m.id)), '')
              from public.members m where m.id = v_member))::text;
     end if;
     -- The amount due has one rule, the one the screen read: a figure that moved meanwhile asks for a new review.

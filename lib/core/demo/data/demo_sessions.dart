@@ -30,6 +30,7 @@ import 'package:timezone/timezone.dart' as tz;
 import '../../calendar/calendar_item.dart';
 import '../../codes/dk_code.dart';
 import '../../people/same_person_port_provider.dart';
+import '../../places/plan_places_provider.dart';
 import '../../settings/setting_defaults.g.dart';
 import '../../time/workspace_calendar.dart' show workspaceLocationOf;
 import '../demo_clock.dart' show demoDateOf;
@@ -84,6 +85,7 @@ InMemorySessionResources _demoSessionResources(Ref ref, DemoMoney money) {
   final kept = InMemorySessionResources(
     rooms: demoSessionRooms,
     practitioners: demoSessionPractitioners,
+    plan: () => ref.read(planPlacesProvider.future),
     engagements: switch (ref.watch(practitionerEngagementReaderProvider)) {
       final InMemoryPractitionerEngagements e => e,
       _ => null,

@@ -22,6 +22,7 @@ import '../../domain/invoice_missing.dart';
 import '../../providers/money_providers.dart';
 import '../screens/money_view_data.dart';
 import '../widgets/invoice_issue_runner.dart';
+import 'customer_details_way.dart';
 import 'invoice_month_parts.dart';
 
 class MonthResultView extends ConsumerWidget {
@@ -30,6 +31,7 @@ class MonthResultView extends ConsumerWidget {
     required this.report,
     required this.entries,
     required this.currency,
+    required this.workspaceId,
     required this.busy,
     required this.onRetry,
     required this.onFixCustomer,
@@ -39,6 +41,7 @@ class MonthResultView extends ConsumerWidget {
   final MonthIssueReport report;
   final List<ToInvoiceEntry> entries;
   final String currency;
+  final String workspaceId;
   final bool busy;
   final VoidCallback onRetry;
   final Future<void> Function(String memberId) onFixCustomer;
@@ -101,11 +104,13 @@ class MonthResultView extends ConsumerWidget {
 
   /// What was not done, each with the words of why and, when a detail is
   /// missing, a Fix beside it. A person who may not change the business
-  /// ([mayFixBusiness]) reads who can enter its details instead.
+  /// ([mayFixBusiness]) reads who can enter its details instead, and a customer whose details nobody here can enter
+  /// ([mayFixCustomer]) has the words alone.
   ({List<ResultLine> lines, List<Widget?> fixes}) _notDone(
     AppLocalizations l10n,
     String Function(String) nameOf, {
     required bool mayFixBusiness,
+    required bool Function(String memberId) mayFixCustomer,
   }) {
     final lines = <ResultLine>[];
     final fixes = <Widget?>[];
@@ -115,14 +120,15 @@ class MonthResultView extends ConsumerWidget {
           : report.stopped.contains(id)
           ? (text: l10n.failureServerTooSlow, missing: const <String>[])
           : _reasonOf(l10n, id);
-      final askOwner = !mayFixBusiness && reason.missing.isNotEmpty && reason.missing.every(isBusinessEssential);
+      final business = reason.missing.isNotEmpty && reason.missing.every(isBusinessEssential);
+      final askOwner = !mayFixBusiness && business;
       lines.add((
         title: nameOf(id),
         detail: askOwner ? '${reason.text}\n${l10n.sellerFactsOwner}' : reason.text,
         outcome: '',
       ));
       fixes.add(
-        reason.missing.isEmpty || askOwner ? null : _fixFor(l10n, id, reason.missing),
+        reason.missing.isEmpty || askOwner || (!business && !mayFixCustomer(id)) ? null : _fixFor(l10n, id, reason.missing),
       );
     }
     return (lines: lines, fixes: fixes);
@@ -174,7 +180,12 @@ class MonthResultView extends ConsumerWidget {
       CommandDone(:final value) when (numbers[value] ?? '').isNotEmpty => '${numbers[value]} · ${amount(id)}',
       _ => amount(id),
     };
-    final notDone = _notDone(l10n, nameOf, mayFixBusiness: MoneyViewData.mayChangeLegalIdentity(ref));
+    final notDone = _notDone(
+      l10n,
+      nameOf,
+      mayFixBusiness: MoneyViewData.mayChangeLegalIdentity(ref),
+      mayFixCustomer: (id) => customerDetailsWay(ref.watch, workspaceId, id) != CustomerDetailsWay.none,
+    );
     return ResultPage(
       key: const ValueKey('invoice-month-result'),
       tone: _tone,

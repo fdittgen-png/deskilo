@@ -2210,6 +2210,7 @@ A seat booking also offers <strong>Change place</strong>: tap a free seat on the
 <li>&quot;You are on the workspace tariff&quot; means no deal applies; your column shows a dash.</li>
 <li>When a deal applies, the card says since which month, and the tariff figure is crossed out.</li>
 <li>A deal proposed for you waits as &quot;awaiting validation&quot; and applies only once validated.</li>
+<li>A new deal that is confirmed and begins later is announced under the table, with its month. Until then the deal of this month holds.</li>
 <li>You cannot change a deal here; an administrator proposes it. See <a href="#user.members.negotiation">Price negotiation</a>.</li>
 </ul>
 <p class="see-also"><strong>See also:</strong> <a href="#user.money.statement">Read your statement</a></p>
@@ -3186,6 +3187,7 @@ A seat booking also offers <strong>Change place</strong>: tap a free seat on the
 <ul>
 <li><strong>When it is accepted.</strong> The other business then has its own order. From an accepted quote you make your sales order with <strong>Create the order</strong>, as ever. From then on the card says whether the two documents agree: see <a href="#user.money.orders.changes">When a shared order changes</a>.</li>
 <li><strong>When it is sent back.</strong> Change a quote and send its new revision first. An order can also go again as it is, with <strong>Send again</strong>.</li>
+<li><strong>One item, several sizes.</strong> When the supplier has a code for each size and none for the item, your order names no code. The line then asks you to say in the text which size you want; if you are the supplier, a line whose item has several sizes waits in your draft until you have chosen one.</li>
 <li><strong>Net amounts.</strong> All amounts are net; your own VAT is in your own document. A line whose total does not come from a price in whole cents cannot be sent: the app names the line, and nothing is sent.</li>
 <li><strong>When the link ends,</strong> the documents of both businesses stay as they are. What was still waiting can no longer be accepted.</li>
 </ul>
@@ -3235,6 +3237,7 @@ A seat booking also offers <strong>Change place</strong>: tap a free seat on the
 <li><strong>Nothing happens by itself.</strong> What the supplier says changes neither your order nor your stock.</li>
 <li><strong>When all of it has arrived.</strong> The deliveries stay on the order, now under <strong>What was sent</strong>.</li>
 <li><strong>Goods that went back.</strong> The delivery they came with says how much of it was sent back.</li>
+<li><strong>Goods you refused.</strong> What you refused and the supplier took back counts once: when it sends more, you read all of it as on its way.</li>
 <li><strong>When you are the supplier.</strong> Open the order in <a class="app-link" target="_blank" rel="noopener" href="https://fdittgen-png.github.io/deskilo/#/money/orders">Sales orders</a>, choose <strong>Set ship days</strong>, and enter each delivery with <strong>Deliver</strong>. <strong>Carrier and tracking code</strong> on the delivery takes the code once you have it. The linked customer reads all three, and the forms say so with its name.</li>
 <li><strong>In the demo,</strong> looking through <strong>The owner</strong>, the purchase order whose number ends in 0009 has three of five foam rollers on their way.</li>
 </ul>
@@ -3354,6 +3357,7 @@ A seat booking also offers <strong>Change place</strong>: tap a free seat on the
 </div><div class="media"><figure class="shot"><div class="screen" tabindex="0"><img loading="lazy" src="../assets/assets/help/images/user-stock-opening.en.b4cc9279a.jpg" alt="Stock"></div><button class="zoom" type="button" aria-label="Enlarge the screenshot: Stock">⤢</button></figure></div></article><article class="section no-media" id="user.money.stock.places" data-roles="admin owner"><header><h3>Places and addresses <a class="permalink" href="#user.money.stock.places" aria-label="link">#</a></h3><div class="roles"><span class="role role-admin">Administrator</span><span class="role role-owner">Owner</span></div></header><div class="body"><p>You want to say where things are kept, so that receiving, counting and picking know where to go.</p>
 <p>Open <strong>Stock → Setup → Places</strong>. A place has a level: <strong>Site</strong> (a branch or a central depot), <strong>Zone</strong> (a sales floor, a back room, a yard), <strong>Aisle</strong>, <strong>Bay</strong> and <strong>Shelf</strong> or <strong>Bin</strong>. A place sits only under the level directly above it: a zone under a site, an aisle under a zone, a bay under an aisle, a shelf under a bay. A counter, a kitchen, a vehicle, a machine or a slot is placed anywhere. A warehouse made before the levels counts as a site.</p>
 <p>Each place has an <strong>address</strong>, written from its parents' codes: <code>MAIN-SALES-A03-B02-S4</code> is the main store, the sales floor, aisle 3, bay 2, shelf 4. The code of a place only has to differ from its neighbours under the same parent, so every bay can have its shelf <code>S4</code>. Rename a place and the addresses below it follow. Type any part of an address, a name or a barcode in the search to find a place. A place is read by its address wherever it appears: in the stock, the movements, a transfer's route and the places a move offers. <strong>Print labels</strong> makes a PDF of the places shown, one label each: the address in large type, the name beneath and a barcode (the place's own barcode, else its address) that a scan finds again.</p>
+<p><strong>Where it stands</strong> says in which part of the building a storage place is: a floor, a room or a table of your plan, for example the cupboard in the studio. A place inside no other may also stand at a whole site. A place inside another stands where that one stands until you choose one for it. If a place of the plan has the same name, the form offers it and one tap takes it. The list shows where each place stands. This moves no goods and gives nobody a right. A business without a plan is not asked.</p>
 <h4 class="lbl lbl-know">Good to know</h4>
 <ul>
 <li>A site says whether it <strong>receives from suppliers</strong>; switch it off and goods arrive there only by transfer from another site.</li>
@@ -4298,6 +4302,7 @@ A seat booking also offers <strong>Change place</strong>: tap a free seat on the
 <li>The card shows when the <strong>Classes and appointments</strong> feature is on and you may manage the services.</li>
 <li>Two rooms in use never share a name. A room is never deleted: retire it, and bring it back from the retired list.</li>
 <li><strong>Kind of room</strong> is matched with the kind of room a service asks for; leave it empty for any kind. Choose one from the list, or make another one with <strong>New kind</strong>; two spellings of the same word are one kind.</li>
+<li><strong>This room is a place</strong> says which floor, room, table or <strong>Meeting room</strong> of your plan it is; a class in it and a booking of that place then never overlap.</li>
 </ul>
 <p class="see-also"><strong>See also:</strong> <a href="#user.sessions.practitioners">Practitioners</a></p>
 </div></article><article class="section no-media" id="user.sessions.practitioners" data-roles="admin owner"><header><h3>Practitioners <a class="permalink" href="#user.sessions.practitioners" aria-label="link">#</a></h3><div class="roles"><span class="role role-admin">Administrator</span><span class="role role-owner">Owner</span></div></header><div class="body"><p>You keep who gives your sessions, the services each one gives, and when they work.</p>
@@ -5523,6 +5528,7 @@ A seat booking also offers <strong>Change place</strong>: tap a free seat on the
 </ol>
 <h4 class="lbl lbl-know">Good to know</h4>
 <ul>
+<li><strong>The last month is still invoiced.</strong> Whoever leaves is invoiced for the month of their last day: the plan they had on the first day of that month, for the whole month, and the use as booked. Somebody who leaves on the first of a month owes that month; somebody who was paused on the first owes the use alone. Later months are not invoiced. Once the month is over, the person stands in <a href="#user.invoicing.month">Invoice the month</a> until it is invoiced; if details are missing, the list says so.</li>
 <li>Before that, the task names the other roles the person keeps; see <a href="#user.members.roles-here">Roles here</a>.</li>
 <li>The question is asked when <strong>Billing customers</strong> is switched on and you may manage both the members and the billing customers. Whoever is a customer already stays one, and the task says so. A customer has no access to the space and can book nothing.</li>
 <li>Where your space wants a validator to confirm it, the person stays a member until that is decided. The choice waits with the request; if the request is refused, it is dropped.</li>
@@ -5618,6 +5624,7 @@ A seat booking also offers <strong>Change place</strong>: tap a free seat on the
 <ul>
 <li>A row equal to the tariff proposes nothing. What a deal holds today comes back as rows, with the tariff beside it. The new monthly fee stands above the button.</li>
 <li>The deal waits for validation before it applies, as described in <a href="#user.validation.overview">Validation rules</a>.</li>
+<li>One deal holds for a whole month: the one confirmed last among those that had begun by the first of that month. A later deal takes over from its own first month, with its occupation; the months before keep theirs. The statement and the invoice of a month charge the same.</li>
 <li>While a proposed price waits, the member's prices say what was proposed, since when and <strong>Waiting for:</strong> with the names. <strong>Withdraw</strong> takes your own proposal back. If you are the owner and nobody else can decide, <strong>Decide it yourself</strong> settles it, and it is recorded.</li>
 <li>Once active, the member sees it on their money page, with <strong>Who can see this</strong>. People who may only view negotiations see it as <strong>Read only</strong>.</li>
 </ul>
@@ -6632,6 +6639,7 @@ A seat booking also offers <strong>Change place</strong>: tap a free seat on the
 <li>A month whose credits exceed its charges issues a credit note: the business owes it, and it waits in <strong>Pay out refunds</strong>.</li>
 <li>A detail your business is missing is said once, on top, with one <strong>Fix</strong>; nothing is issued until it is complete.</li>
 <li>What was not done stays in <strong>To do</strong>, and <strong>Retry for these</strong> tries again without issuing anything twice.</li>
+<li>Somebody who left stands in the list too, with “Was a member until” and the month, until their last month is invoiced. What is invoiced for it: <a href="#user.members.leaving">End a membership</a>.</li>
 <li><strong>Preview the proforma</strong> shows a customer's invoice before it exists.</li>
 </ul>
 <p class="see-also"><strong>See also:</strong> <a href="#user.invoicing.hub">The Invoicing screen</a> · <a href="#user.invoicing.refunds">Pay out a credit note</a></p>
@@ -6648,6 +6656,7 @@ A seat booking also offers <strong>Change place</strong>: tap a free seat on the
 <ul>
 <li>Invoices are derived from tracked data and cannot be composed by hand. The bottom line is the <strong>Balance due</strong>.</li>
 <li>A month can only be invoiced once per member, and a month still running warns you that positions may change.</li>
+<li>Somebody who left can be chosen for the months they were a member in. Later months are not invoiced here: write them an <a href="#user.money.invoices.standalone">invoice for goods or services</a>.</li>
 <li>If a required detail is missing, <strong>Complete these details before issuing</strong> lists it (address, VAT number, exemption basis, VAT rate; also the workspace country, which must be a member state of the European Union, the United Kingdom, Switzerland or Canada).</li>
 <li>In this version, issuing in the app is available for workspaces in the member states of the European Union, the United Kingdom, Switzerland and Canada, including for customers abroad: a desk, an office or a room carries your VAT wherever the customer lives. Export and exempt-buyer invoices, and a reverse charge without a valid VIES check, are issued outside the app with your accountant, and a general service to a customer abroad needs the customer's capacity (business or consumer) first.</li>
 <li>An issued invoice is signed and immutable.</li>

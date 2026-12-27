@@ -123,7 +123,7 @@ void main() {
       );
       final review = await container.read(wizardPreviewsProvider(period).future);
       expect(
-        {for (final e in review.entries) if (e.value.lines.isNotEmpty) e.key: e.value.totalCents},
+        {for (final e in review.bills.entries) if (e.value.lines.isNotEmpty) e.key: e.value.totalCents},
         {customer.id: amount},
       );
 

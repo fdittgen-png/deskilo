@@ -131,5 +131,6 @@
   "linkAutoAcceptHint": "Désactivé au départ. Une fois activé, une commande de {business} ou une modification est acceptée sans que personne n’appuie sur un bouton. Un devis attend toujours une personne. Rien n’est confirmé automatiquement. Ce qui ne peut pas être repris vous attend.",
   "linkAutoAcceptResting": "Les commandes liées sont désactivées ici, donc rien n’est repris pour le moment. Vous pouvez tout de même désactiver ce réglage.",
   "linkAutoAcceptSince": "Activé depuis le {date}.",
-  "linkAutoAcceptSinceBy": "Activé depuis le {date} par {person}."
+  "linkAutoAcceptSinceBy": "Activé depuis le {date} par {person}.",
+  "purchaseOrderLineSayWhich": "Précisez dans le texte la taille souhaitée : le fournisseur a un code pour chacune"
 }

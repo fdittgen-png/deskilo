@@ -268,6 +268,7 @@ Somebody leaves your space. You end their membership and decide whether you go o
 
 **Good to know**
 
+- **The last month is still invoiced.** Whoever leaves is invoiced for the month of their last day: the plan they had on the first day of that month, for the whole month, and the use as booked. Somebody who leaves on the first of a month owes that month; somebody who was paused on the first owes the use alone. Later months are not invoiced. Once the month is over, the person stands in [Invoice the month](help:user.invoicing.month) until it is invoiced; if details are missing, the list says so.
 - Before that, the task names the other roles the person keeps; see [Roles here](help:user.members.roles-here).
 - The question is asked when **Billing customers** is switched on and you may manage both the members and the billing customers. Whoever is a customer already stays one, and the task says so. A customer has no access to the space and can book nothing.
 - Where your space wants a validator to confirm it, the person stays a member until that is decided. The choice waits with the request; if the request is refused, it is dropped.
@@ -411,6 +412,7 @@ You agreed a price with a member that differs from your tariff, and you want it 
 
 - A row equal to the tariff proposes nothing. What a deal holds today comes back as rows, with the tariff beside it. The new monthly fee stands above the button.
 - The deal waits for validation before it applies, as described in [Validation rules](help:user.validation.overview).
+- One deal holds for a whole month: the one confirmed last among those that had begun by the first of that month. A later deal takes over from its own first month, with its occupation; the months before keep theirs. The statement and the invoice of a month charge the same.
 - While a proposed price waits, the member's prices say what was proposed, since when and **Waiting for:** with the names. **Withdraw** takes your own proposal back. If you are the owner and nobody else can decide, **Decide it yourself** settles it, and it is recorded.
 - Once active, the member sees it on their money page, with **Who can see this**. People who may only view negotiations see it as **Read only**.
 

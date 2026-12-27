@@ -110,6 +110,22 @@ class DemoSharedShipments implements SharedOrderShipments {
     );
   }
 
+  /// How much of [line] was refused and is back at the seller: off once, though both counts name it. Goods taken back can be
+  /// the refused ones only in a parcel the [booked] goods reach, and a parcel taken back whole only when as much was refused:
+  /// else it was called back before it arrived.
+  ExactQuantity _refusedBack(SharedOrderRow row, PurchaseOrderLine line, ExactQuantity booked) {
+    var earlier = ExactQuantity.zero, back = ExactQuantity.zero;
+    for (final t in row.told) {
+      final parcel = t.said.lines.where((l) => l.lineNo == line.lineNo);
+      for (final l in parcel) {
+        final canBeRefused = l.takenBack < l.quantity || l.quantity <= line.rejectedQuantity;
+        if (earlier < booked && canBeRefused) back += l.takenBack;
+      }
+      earlier = parcel.fold(earlier, (sum, l) => sum + l.quantity);
+    }
+    return back < line.rejectedQuantity ? back : line.rejectedQuantity;
+  }
+
   /// What was shipped of [line] and did not go back, what of that has not arrived, accepted or rejected, and how much of it
   /// a receipt proposes: no more than the line has left, and nothing once [order] takes no goods.
   ShippedLine _lineOf(SharedOrderRow row, PurchaseOrder order, PurchaseOrderLine line) {
@@ -120,7 +136,8 @@ class DemoSharedShipments implements SharedOrderShipments {
           if (l.lineNo == line.lineNo) l.quantity - l.takenBack,
     ].fold(zero, (sum, q) => sum + q);
     final arrived = line.receivedQuantity + line.rejectedQuantity;
-    final onTheWay = shipped > arrived ? shipped - arrived : zero;
+    final once = shipped + _refusedBack(row, line, arrived);
+    final onTheWay = once > arrived ? once - arrived : zero;
     final takes = order.state == PurchaseOrderState.sent || order.state == PurchaseOrderState.partlyReceived;
     final left = takes && line.ordered > arrived ? line.ordered - arrived : zero;
     return (

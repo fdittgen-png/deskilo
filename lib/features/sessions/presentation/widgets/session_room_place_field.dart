@@ -28,6 +28,7 @@ class SessionRoomPlaceField extends StatelessWidget {
           look: const PlaceLineLook(keyPrefix: 'session-room-place'),
           label: l10n.sessionRoomPlace,
           kinds: roomPlaceKinds,
+          offers: mayHoldClasses,
           chosen: chosen,
           noneLabel: l10n.sessionRoomPlaceNone,
           retryKey: const ValueKey('session-room-places-retry'),
