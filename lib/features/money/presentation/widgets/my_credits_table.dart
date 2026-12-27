@@ -41,8 +41,8 @@ class MyCreditsTable extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l = context.l10n;
-    // the ledger was read for the joined records too, so their answer is here
-    final records = (ref.watch(joinedRecordsProvider).value ?? JoinedRecords.none).recordsOf(memberId);
+    final joined = ref.watch(joinedRecordsProvider).value ?? JoinedRecords.none; // empty-ok: the ledger is read after them
+    final records = joined.recordsOf(memberId);
     final format = appFormatOf(context);
     final dates = format.dates(DateShape.date);
     final money = format.moneyIn(currencyCode);

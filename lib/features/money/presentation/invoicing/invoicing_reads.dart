@@ -147,7 +147,7 @@ final invoicingListReadProvider = Provider.autoDispose<bool>(
 void retryInvoicingSource(WidgetRef ref, InvoicingSource source) =>
     switch (source) {
       InvoicingSource.invoices =>
-        // the same source stands for the members when it is they who did not answer
+        // #4414 kept: the same source stands for the members when it is they who did not answer
         ref.invalidate(ref.read(joinedRecordsProvider).hasError ? workspaceMembersProvider : invoicesProvider),
       InvoicingSource.matches => ref.invalidate(invoiceMatchesProvider),
       InvoicingSource.reminders => ref.invalidate(invoiceRemindersProvider),

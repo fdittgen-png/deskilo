@@ -153,12 +153,11 @@ class _InvoicePageBarState extends ConsumerState<InvoicePageBar> {
         );
         final payment = confirmedPaymentFor(
           ledger,
-          customerId: invoice.memberId,
+          records: joined.recordsOf(joined.keptOf(invoice.memberId)),
           amountCents: amount,
           invoiceCurrency: invoice.currency,
           accountCurrency: business.currency,
           use: use,
-          joined: joined,
         );
         if (payment == null) return;
         await ref

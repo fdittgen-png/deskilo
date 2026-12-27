@@ -11,24 +11,21 @@
 // currency: an invoice in another currency is never settled this way.
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 
-import '../../../core/parties/joined_records.dart';
 import 'payment_candidates.dart';
 
-/// The id of [customerId]'s payment in [ledger] to match after a
+/// The id of the payment in [ledger] on one of the customer's [records]
+/// (theirs and those joined with it) to match after a
 /// confirmation of [amountCents] on an invoice in [invoiceCurrency], or null
 /// when none is free or the account's [accountCurrency] is another.
 String? confirmedPaymentFor(
   Iterable<LedgerEntry> ledger, {
-  required String customerId,
+  required Set<String> records,
   required int amountCents,
   required String invoiceCurrency,
   required String accountCurrency,
   required PaymentUse use,
-  JoinedRecords joined = JoinedRecords.none,
 }) {
   if (invoiceCurrency != accountCurrency) return null;
-  // the server takes a payment of one record for an invoice of the other
-  final records = joined.recordsOf(joined.keptOf(customerId));
   LedgerEntry? newest;
   for (final entry in ledger) {
     if (records.contains(entry.memberId) &&

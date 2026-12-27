@@ -156,13 +156,7 @@ class _InvoiceArchiveTabState extends ConsumerState<InvoiceArchiveTab> {
     // distinct issued months.
     // Two joined records are one customer to filter by, under the name of the one that stays.
     final joined = ref.watch(joinedRecordsProvider).value ?? JoinedRecords.none; // empty-ok: each record is one to filter by until it answers
-    final memberOptions = <String, String>{};
-    for (final invoice in invoices) {
-      final kept = joined.keptOf(invoice.memberId);
-      if (kept == invoice.memberId || !invoices.any((i) => i.memberId == kept)) {
-        memberOptions.putIfAbsent(kept, () => invoice.memberName);
-      }
-    }
+    final memberOptions = _customersOf(invoices, joined);
     final periodOptions = {
       for (final invoice in invoices) ?invoice.period,
     }.toList()
@@ -457,3 +451,11 @@ class _ArchiveLayout extends StatelessWidget {
     ]),
   );
 }
+
+/// The customers [invoices] can be filtered by, each once, under the name on a document of the record that stays of
+/// [joined] ones; where it has none, under the name of the joined one.
+Map<String, String> _customersOf(List<Invoice> invoices, JoinedRecords joined) => {
+  for (final i in invoices.reversed) joined.keptOf(i.memberId): i.memberName,
+  for (final i in invoices.reversed)
+    if (!joined.isJoined(i.memberId)) i.memberId: i.memberName,
+};

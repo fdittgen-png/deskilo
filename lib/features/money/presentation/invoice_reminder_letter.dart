@@ -46,7 +46,7 @@ Future<String> customerDocumentLanguage(WidgetRef ref, Invoice invoice) async {
   // not answer fails the document instead of choosing a language blindly.
   // #3742 — awaited: a read still running is not a failure.
   final members = await ref.read(workspaceMembersProvider.future);
-  final member = members.where((m) => m.id == invoice.memberId).firstOrNull;
+  final member = members.withJoined.where((m) => m.id == invoice.memberId).firstOrNull;
   final userId = member?.userId;
   final profile = userId == null
       ? null
