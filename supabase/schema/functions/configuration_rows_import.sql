@@ -26,7 +26,7 @@ begin
       v_d := public.configuration_row_decide(p_workspace_id, v_table, v_row, p_mode);
       v_name := v_row->>(v_spec->>'name'); v_id := (v_d->>'id')::uuid;
       if v_d->>'op' in ('add', 'change') then
-        v_id := public.configuration_row_write(p_workspace_id, v_table, v_id, v_d->'set', v_row, v_d->'missing');
+        v_id := public.configuration_row_write(p_workspace_id, v_table, v_id, v_d->'set', v_row);
       elsif v_d->>'op' = 'clash' then
         v_out := v_out || jsonb_build_object('entity', v_spec->>'entity', 'code', 'clash', 'name', v_name, 'reason', 'this business has its own row of this name, and it stays as it is');
       end if;
@@ -42,8 +42,8 @@ begin
         v_out := v_out || jsonb_build_object('entity', v_spec->>'entity', 'code', 'changed_here', 'name', v_name, 'field', v_m, 'reason', 'it was changed here and in the configuration; what stands here stays');
       end loop;
       for v_m in select jsonb_array_elements_text(v_d->'missing') loop
-        -- an amount left out is named every time; a missing reference once, when the row arrives
-        continue when v_d->>'op' <> 'add' and (v_m <> 'price' or v_d->>'op' = 'clash');
+        -- what keeps an offer switched off is named every time; any other missing reference once, when the row arrives
+        continue when v_d->>'op' = 'clash' or v_d->>'op' <> 'add' and v_m not in ('price', 'activities', 'covers', 'service');
         v_out := v_out || jsonb_build_object('entity', v_spec->>'entity', 'code', case v_m when 'price' then 'currency' when 'vat_rate' then 'vat_rate' else 'unlinked' end,
           'name', v_name, 'field', v_m, 'reason', case v_m when 'price' then format('the configuration is priced in %s and this business in %s; give it a price here', v_row->>'currency',
               (select currency_code from public.workspaces where id = p_workspace_id))

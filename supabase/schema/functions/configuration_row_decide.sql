@@ -9,10 +9,15 @@ AS $function$
 declare
   v_spec jsonb; v_here jsonb; v_in jsonb; v_id uuid; v_named uuid; v_origin public.configuration_row_origins;
   v_local jsonb; v_set jsonb := '{}'::jsonb; v_kept text[] := '{}'; v_f text; v_equal boolean; v_brought boolean := true;
-  v_sql text;
+  v_sql text; v_missing jsonb; v_unpriced boolean; v_unbound boolean;
 begin
   select e.value into v_spec from jsonb_array_elements(public.configuration_row_spec()) e where e.value->>'table' = p_table;
   v_here := public.configuration_row_here(p_workspace_id, p_table, p_row);
+  v_missing := v_here->'missing';
+  -- an offer without its price would be given away, and a pass that lost a restriction would cover more than it was
+  -- sold for: neither is ever switched on by a configuration
+  v_unpriced := v_spec ? 'price' and v_missing ? 'price';
+  v_unbound := p_table = 'session_entitlement_products' and v_missing ?| array['activities', 'covers', 'service'];
   v_in := (v_here->'row') - 'code' - 'built_in';
   if p_table = 'workspace_units' then v_in := v_here->'row'; end if;
   v_id := public.configuration_row_find(p_workspace_id, p_table, p_row->>'row_key');
@@ -38,7 +43,9 @@ begin
     v_brought := p_mode = 'mirror';
   end if;
   if v_id is null then
-    return jsonb_build_object('op', 'add', 'id', null, 'brought', true, 'set', v_in, 'applied', v_in, 'missing', v_here->'missing', 'kept', '[]'::jsonb);
+    if v_unpriced then v_set := jsonb_build_object('active', false, v_spec->>'price', 0); end if;
+    if v_unbound then v_set := v_set || '{"active": false}'::jsonb; end if;
+    return jsonb_build_object('op', 'add', 'id', null, 'brought', true, 'set', v_in || v_set, 'applied', v_in, 'missing', v_here->'missing', 'kept', '[]'::jsonb);
   end if;
   if v_origin.row_id = v_id and p_mode = 'merge' then v_brought := v_origin.brought; end if;
   v_local := public.configuration_row_local(p_workspace_id, p_table, v_id);
@@ -51,6 +58,8 @@ begin
   end if;
   for v_f in select k from jsonb_object_keys(v_in) k order by k loop
     continue when v_local->v_f is not distinct from v_in->v_f;
+    continue when v_unbound and v_missing ? v_f;
+    continue when v_f = 'active' and v_in->>v_f = 'true' and (v_unbound or v_unpriced and coalesce((v_local->>(v_spec->>'price'))::bigint, 0) = 0);
     if p_mode = 'mirror' or v_origin.row_id is null or not v_origin.applied ? v_f or v_origin.applied->v_f = v_local->v_f then
       if v_f = v_spec->>'name' and p_mode = 'merge' then
         execute format('select t.id from public.%I t where t.workspace_id = $1 and t.id <> $3 and lower(btrim(t.%I)) = lower(btrim($2)) %s limit 1', p_table, v_f,

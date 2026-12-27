@@ -213,10 +213,15 @@ returns jsonb language plpgsql stable security definer set search_path to 'publi
 declare
   v_spec jsonb; v_here jsonb; v_in jsonb; v_id uuid; v_named uuid; v_origin public.configuration_row_origins;
   v_local jsonb; v_set jsonb := '{}'::jsonb; v_kept text[] := '{}'; v_f text; v_equal boolean; v_brought boolean := true;
-  v_sql text;
+  v_sql text; v_missing jsonb; v_unpriced boolean; v_unbound boolean;
 begin
   select e.value into v_spec from jsonb_array_elements(public.configuration_row_spec()) e where e.value->>'table' = p_table;
   v_here := public.configuration_row_here(p_workspace_id, p_table, p_row);
+  v_missing := v_here->'missing';
+  -- an offer without its price would be given away, and a pass that lost a restriction would cover more than it was
+  -- sold for: neither is ever switched on by a configuration
+  v_unpriced := v_spec ? 'price' and v_missing ? 'price';
+  v_unbound := p_table = 'session_entitlement_products' and v_missing ?| array['activities', 'covers', 'service'];
   v_in := (v_here->'row') - 'code' - 'built_in';
   if p_table = 'workspace_units' then v_in := v_here->'row'; end if;
   v_id := public.configuration_row_find(p_workspace_id, p_table, p_row->>'row_key');
@@ -242,7 +247,9 @@ begin
     v_brought := p_mode = 'mirror';
   end if;
   if v_id is null then
-    return jsonb_build_object('op', 'add', 'id', null, 'brought', true, 'set', v_in, 'applied', v_in, 'missing', v_here->'missing', 'kept', '[]'::jsonb);
+    if v_unpriced then v_set := jsonb_build_object('active', false, v_spec->>'price', 0); end if;
+    if v_unbound then v_set := v_set || '{"active": false}'::jsonb; end if;
+    return jsonb_build_object('op', 'add', 'id', null, 'brought', true, 'set', v_in || v_set, 'applied', v_in, 'missing', v_here->'missing', 'kept', '[]'::jsonb);
   end if;
   if v_origin.row_id = v_id and p_mode = 'merge' then v_brought := v_origin.brought; end if;
   v_local := public.configuration_row_local(p_workspace_id, p_table, v_id);
@@ -255,6 +262,8 @@ begin
   end if;
   for v_f in select k from jsonb_object_keys(v_in) k order by k loop
     continue when v_local->v_f is not distinct from v_in->v_f;
+    continue when v_unbound and v_missing ? v_f;
+    continue when v_f = 'active' and v_in->>v_f = 'true' and (v_unbound or v_unpriced and coalesce((v_local->>(v_spec->>'price'))::bigint, 0) = 0);
     if p_mode = 'mirror' or v_origin.row_id is null or not v_origin.applied ? v_f or v_origin.applied->v_f = v_local->v_f then
       if v_f = v_spec->>'name' and p_mode = 'merge' then
         execute format('select t.id from public.%I t where t.workspace_id = $1 and t.id <> $3 and lower(btrim(t.%I)) = lower(btrim($2)) %s limit 1', p_table, v_f,
@@ -272,7 +281,7 @@ end;
 $function$;
 
 -- Writes the decided values of one row and returns its id. Only columns of the list are ever written.
-create or replace function public.configuration_row_write(p_workspace_id uuid, p_table text, p_id uuid, p_set jsonb, p_row jsonb, p_missing jsonb)
+create or replace function public.configuration_row_write(p_workspace_id uuid, p_table text, p_id uuid, p_set jsonb, p_row jsonb)
 returns uuid language plpgsql security definer set search_path to 'public' as $function$
 declare
   v_id uuid := p_id; v_cols text[]; v_set jsonb := p_set; v_code text;
@@ -294,14 +303,8 @@ begin
     end if;
   end if;
   if p_id is null then
-    -- without its price nothing is sold: it waits, switched off, until somebody gives it one
-    if p_table in ('services', 'session_entitlement_products') and p_missing ? 'price' then
-      v_set := v_set || jsonb_build_object('active', false, case p_table when 'services' then 'price_cents' else 'price_minor' end, 0);
-    end if;
     if p_table = 'session_entitlement_products' then
       v_set := v_set || jsonb_build_object('currency', (select currency_code from public.workspaces where id = p_workspace_id));
-      -- a pass that lost a restriction would cover more than it was sold for
-      if p_missing ?| array['activities', 'covers', 'service'] then v_set := v_set || '{"active": false}'::jsonb; end if;
     elsif p_table = 'service_categories' then
       v_code := p_row->>'code';
       if coalesce(v_code, '') !~ '^[a-z][a-z0-9_]{0,39}$' or exists (select 1 from public.service_categories c where c.workspace_id = p_workspace_id and c.code = v_code) then
@@ -386,9 +389,18 @@ begin
       v_out := v_out || jsonb_build_object('entity', 'business_settings', 'code', v_code, 'name', v_row->>'key', 'reason', 'the setting stays as it is here');
     end if;
   end loop;
+  -- a deployment also closes what the other side does not set; closing a setting asks for the same right as writing it
   if p_mode = 'mirror' and jsonb_typeof(p_rows) = 'array' then
-    update public.setting_values s set valid_to = now() where s.scope = 'workspace' and s.workspace_id = p_workspace_id and s.valid_to is null
-      and public.configuration_setting_travels(s.key) and not exists (select 1 from jsonb_array_elements(p_rows) e where e.value->>'key' = s.key);
+    for d in select f.* from public.setting_values s join public.setting_definitions f on f.key = s.key
+              where s.scope = 'workspace' and s.workspace_id = p_workspace_id and s.valid_to is null and public.configuration_setting_travels(s.key)
+                and not exists (select 1 from jsonb_array_elements(p_rows) e where e.value->>'key' = s.key) order by f.key loop
+      if public.has_permission(p_workspace_id, d.edit_permission) then
+        update public.setting_values s set valid_to = now()
+         where s.scope = 'workspace' and s.workspace_id = p_workspace_id and s.key = d.key and s.valid_to is null;
+      else
+        v_out := v_out || jsonb_build_object('entity', 'business_settings', 'code', 'permission', 'name', d.key, 'reason', 'the setting stays as it is here');
+      end if;
+    end loop;
   end if;
   return v_out;
 end;
@@ -418,7 +430,7 @@ begin
       v_d := public.configuration_row_decide(p_workspace_id, v_table, v_row, p_mode);
       v_name := v_row->>(v_spec->>'name'); v_id := (v_d->>'id')::uuid;
       if v_d->>'op' in ('add', 'change') then
-        v_id := public.configuration_row_write(p_workspace_id, v_table, v_id, v_d->'set', v_row, v_d->'missing');
+        v_id := public.configuration_row_write(p_workspace_id, v_table, v_id, v_d->'set', v_row);
       elsif v_d->>'op' = 'clash' then
         v_out := v_out || jsonb_build_object('entity', v_spec->>'entity', 'code', 'clash', 'name', v_name, 'reason', 'this business has its own row of this name, and it stays as it is');
       end if;
@@ -434,8 +446,8 @@ begin
         v_out := v_out || jsonb_build_object('entity', v_spec->>'entity', 'code', 'changed_here', 'name', v_name, 'field', v_m, 'reason', 'it was changed here and in the configuration; what stands here stays');
       end loop;
       for v_m in select jsonb_array_elements_text(v_d->'missing') loop
-        -- an amount left out is named every time; a missing reference once, when the row arrives
-        continue when v_d->>'op' <> 'add' and (v_m <> 'price' or v_d->>'op' = 'clash');
+        -- what keeps an offer switched off is named every time; any other missing reference once, when the row arrives
+        continue when v_d->>'op' = 'clash' or v_d->>'op' <> 'add' and v_m not in ('price', 'activities', 'covers', 'service');
         v_out := v_out || jsonb_build_object('entity', v_spec->>'entity', 'code', case v_m when 'price' then 'currency' when 'vat_rate' then 'vat_rate' else 'unlinked' end,
           'name', v_name, 'field', v_m, 'reason', case v_m when 'price' then format('the configuration is priced in %s and this business in %s; give it a price here', v_row->>'currency',
               (select currency_code from public.workspaces where id = p_workspace_id))
@@ -523,7 +535,7 @@ declare v_f text;
 begin
   foreach v_f in array array['configuration_row_spec()', 'configuration_row_key(text,uuid,uuid)', 'configuration_rows_keyed(jsonb)', 'configuration_row_out(uuid,text,jsonb)',
     'configuration_row_local(uuid,text,uuid)', 'configuration_rows_export(uuid,text)', 'configuration_row_find(uuid,text,text)', 'configuration_row_here(uuid,text,jsonb)',
-    'configuration_row_decide(uuid,text,jsonb,text)', 'configuration_row_write(uuid,text,uuid,jsonb,jsonb,jsonb)', 'configuration_setting_travels(text)',
+    'configuration_row_decide(uuid,text,jsonb,text)', 'configuration_row_write(uuid,text,uuid,jsonb,jsonb)', 'configuration_setting_travels(text)',
     'configuration_settings_export(uuid)', 'configuration_settings_import(uuid,jsonb,jsonb,text)', 'configuration_rows_import(uuid,jsonb,jsonb,text)',
     'configuration_rows_items(uuid,text,jsonb,text)', 'configuration_rows_fence(jsonb,text)', 'configuration_text_check(uuid,jsonb)'] loop
     execute 'revoke execute on function public.' || v_f || ' from public, anon, authenticated';

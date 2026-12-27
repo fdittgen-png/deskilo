@@ -35,9 +35,18 @@ begin
       v_out := v_out || jsonb_build_object('entity', 'business_settings', 'code', v_code, 'name', v_row->>'key', 'reason', 'the setting stays as it is here');
     end if;
   end loop;
+  -- a deployment also closes what the other side does not set; closing a setting asks for the same right as writing it
   if p_mode = 'mirror' and jsonb_typeof(p_rows) = 'array' then
-    update public.setting_values s set valid_to = now() where s.scope = 'workspace' and s.workspace_id = p_workspace_id and s.valid_to is null
-      and public.configuration_setting_travels(s.key) and not exists (select 1 from jsonb_array_elements(p_rows) e where e.value->>'key' = s.key);
+    for d in select f.* from public.setting_values s join public.setting_definitions f on f.key = s.key
+              where s.scope = 'workspace' and s.workspace_id = p_workspace_id and s.valid_to is null and public.configuration_setting_travels(s.key)
+                and not exists (select 1 from jsonb_array_elements(p_rows) e where e.value->>'key' = s.key) order by f.key loop
+      if public.has_permission(p_workspace_id, d.edit_permission) then
+        update public.setting_values s set valid_to = now()
+         where s.scope = 'workspace' and s.workspace_id = p_workspace_id and s.key = d.key and s.valid_to is null;
+      else
+        v_out := v_out || jsonb_build_object('entity', 'business_settings', 'code', 'permission', 'name', d.key, 'reason', 'the setting stays as it is here');
+      end if;
+    end loop;
   end if;
   return v_out;
 end;

@@ -1,6 +1,6 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
 -- Written by scripts/function_snapshot.py from pg_get_functiondef: never edited by hand (#4397).
-CREATE OR REPLACE FUNCTION public.configuration_row_write(p_workspace_id uuid, p_table text, p_id uuid, p_set jsonb, p_row jsonb, p_missing jsonb)
+CREATE OR REPLACE FUNCTION public.configuration_row_write(p_workspace_id uuid, p_table text, p_id uuid, p_set jsonb, p_row jsonb)
  RETURNS uuid
  LANGUAGE plpgsql
  SECURITY DEFINER
@@ -26,14 +26,8 @@ begin
     end if;
   end if;
   if p_id is null then
-    -- without its price nothing is sold: it waits, switched off, until somebody gives it one
-    if p_table in ('services', 'session_entitlement_products') and p_missing ? 'price' then
-      v_set := v_set || jsonb_build_object('active', false, case p_table when 'services' then 'price_cents' else 'price_minor' end, 0);
-    end if;
     if p_table = 'session_entitlement_products' then
       v_set := v_set || jsonb_build_object('currency', (select currency_code from public.workspaces where id = p_workspace_id));
-      -- a pass that lost a restriction would cover more than it was sold for
-      if p_missing ?| array['activities', 'covers', 'service'] then v_set := v_set || '{"active": false}'::jsonb; end if;
     elsif p_table = 'service_categories' then
       v_code := p_row->>'code';
       if coalesce(v_code, '') !~ '^[a-z][a-z0-9_]{0,39}$' or exists (select 1 from public.service_categories c where c.workspace_id = p_workspace_id and c.code = v_code) then
