@@ -2,17 +2,17 @@
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
-import '../domain/lease_use.dart';
+import '../../../core/validation/pending_validation.dart';
 import '../domain/premises_lease.dart';
 
 /// The premises lease and its RPCs (0474). Reading is one RPC that checks the
 /// right; every write derives actor, status and schedules on the server.
-/// The lease an RPC answered, or [LeaseChangeHeld] when the
+/// The lease an RPC answered, or [PendingValidationException] when the
 /// space's policy held the change for a second person (0506): nothing is
 /// applied until they confirm.
 PremisesLease _leaseOrPending(Object? answer) {
   if (answer is Map && answer['pending'] == true) {
-    throw LeaseChangeHeld('${answer['event_id']}', after: LeaseAfter.inAnswer(answer));
+    throw PendingValidationException('${answer['event_id']}', said: LeaseAfter.inAnswer(answer));
   }
   return PremisesLease.fromJson(answer);
 }

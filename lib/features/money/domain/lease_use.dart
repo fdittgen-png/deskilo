@@ -6,7 +6,6 @@ import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:meta/meta.dart';
 
 import '../../../core/places/plan_places.dart';
-import '../../../core/validation/pending_validation.dart';
 
 /// One class or one booking on a place, with its instants.
 @immutable
@@ -92,8 +91,10 @@ class LeaseAfter {
   }
 
   /// The list [answer] carries under "after"; null when it carries none, as an older server's does not.
-  static LeaseAfter? inAnswer(Object? answer) =>
-      answer is Map && answer['after'] is Map ? LeaseAfter.fromJson(answer['after']) : null;
+  static LeaseAfter? inAnswer(Object? answer) {
+    final list = answer is Map ? JsonReader.of(answer, context: 'lease answer').raw('after') : null;
+    return list is Map ? LeaseAfter.fromJson(list) : null;
+  }
 
   final List<LeaseStanding> classes;
   final List<LeaseStanding> bookings;
@@ -108,13 +109,6 @@ class LeaseAfter {
 
   /// Whether nothing is affected.
   bool get isEmpty => classesTotal + bookingsTotal + weeklyTotal == 0;
-}
-
-/// A change of a lease that waits for a decision, with what would end with it where the server says so.
-class LeaseChangeHeld extends PendingValidationException {
-  const LeaseChangeHeld(super.eventId, {this.after});
-
-  final LeaseAfter? after;
 }
 
 /// What a change of a lease came to: whether it waits for a decision, and what ends with it; null where nothing was said of it.

@@ -99,7 +99,7 @@ class DemoSpaceStores {
   /// The leases know the plan of their space, so a place, what it is part of and what is part of it are held together.
   void _placeLeases() => figures.contracts.lease
     ..plan = (() => demoPlanPlaces(fixture.space(key), key))
-    ..bookings = (() => fixture.space(key).reservations.reservations);
+    ..bookings = ((places, from, to) => demoBookingsOn(fixture.space(key), key, places, from, to));
 
   /// The bank names a customer who is no member, as the server does; the page knows the members' names itself.
   void _nameBankCustomers() => bank.memberName = (id) =>

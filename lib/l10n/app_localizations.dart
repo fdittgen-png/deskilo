@@ -48865,7 +48865,7 @@ abstract class AppLocalizations {
   /// How many weekly classes go on after the end
   ///
   /// In en, this message translates to:
-  /// **'{count, plural, =1{1 weekly class} other{{count} weekly classes}}'**
+  /// **'{count, plural, one{{count} weekly class} other{{count} weekly classes}}'**
   String leaseAfterWeekly(int count);
 
   /// When a weekly class is given; all parts arrive formatted
@@ -49733,7 +49733,7 @@ abstract class AppLocalizations {
   /// How many bookings stand on the place
   ///
   /// In en, this message translates to:
-  /// **'{count, plural, =1{1 booking} other{{count} bookings}}'**
+  /// **'{count, plural, one{{count} booking} other{{count} bookings}}'**
   String leaseUseBookings(int count);
 
   /// Opens the calendar on this place and week
@@ -49751,7 +49751,7 @@ abstract class AppLocalizations {
   /// How many classes stand on the place
   ///
   /// In en, this message translates to:
-  /// **'{count, plural, =1{1 class} other{{count} classes}}'**
+  /// **'{count, plural, one{{count} class} other{{count} classes}}'**
   String leaseUseClasses(int count);
 
   /// Opens the week of a chosen day
@@ -49760,11 +49760,11 @@ abstract class AppLocalizations {
   /// **'Choose a day'**
   String get leaseUseDay;
 
-  /// The list holds fewer than there are
+  /// How many the list does not hold
   ///
   /// In en, this message translates to:
-  /// **'The first {shown} of {total} are listed.'**
-  String leaseUseFirstShown(int shown, int total);
+  /// **'{count, plural, one{{count} more is not listed.} other{{count} more are not listed.}}'**
+  String leaseUseMore(int count);
 
   /// One week ahead
   ///
@@ -49793,7 +49793,7 @@ abstract class AppLocalizations {
   /// The class rooms on a place, by name
   ///
   /// In en, this message translates to:
-  /// **'{count, plural, =1{Class room: {names}} other{Class rooms: {names}}}'**
+  /// **'{count, plural, one{Class room: {names}} other{Class rooms: {names}}}'**
   String leaseUseRooms(int count, String names);
 
   /// The button and the page that show how the places of a lease are used in a week

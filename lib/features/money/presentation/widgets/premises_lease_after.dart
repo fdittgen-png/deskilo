@@ -63,7 +63,7 @@ class LeaseAfterList extends StatelessWidget {
             lines: [
               for (final w in after.weekly)
                 (
-                  what: leaseClassWords(context, w.title, w.room),
+                  what: _leaseClassWords(context, w.title, w.room),
                   where: w.place,
                   when: l10n.leaseAfterWeeklyWhen(
                     format.dates(DateShape.weekdayLong).format(w.from),
@@ -83,7 +83,7 @@ class LeaseAfterList extends StatelessWidget {
 }
 
 /// A class in words: its name and its room.
-String leaseClassWords(BuildContext context, String title, String room) =>
+String _leaseClassWords(BuildContext context, String title, String room) =>
     [if (title.isEmpty) context.l10n.leaseUseClassUnnamed else title, if (room.isNotEmpty) room].join(' · ');
 
 /// One line of a group: a class with its room, or nothing for a booking; the place; the day and the hours.
@@ -113,7 +113,7 @@ class LeaseUseGroup extends StatelessWidget {
       total: total,
       lines: [
         for (final s in standing)
-          (what: named ? leaseClassWords(context, s.title, s.room) : '', where: s.place, when: when(s)),
+          (what: named ? _leaseClassWords(context, s.title, s.room) : '', where: s.place, when: when(s)),
       ],
     );
   }
@@ -139,7 +139,7 @@ class LeaseUseGroup extends StatelessWidget {
           if (total > lines.length)
             Padding(
               padding: const EdgeInsets.only(top: AppSpacing.xs),
-              child: Text(context.l10n.leaseUseFirstShown(lines.length, total), style: text.bodySmall),
+              child: Text(context.l10n.leaseUseMore(total - lines.length), style: text.bodySmall),
             ),
         ],
       ),

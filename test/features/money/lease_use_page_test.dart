@@ -2,12 +2,17 @@
 //
 // How a lease is used and what ends with it, on the page of the lease: the week and the steps to another one, the way to the
 // calendar, a read that failed, and the list after a notice or after a place was given back.
+import 'dart:async';
+
 import 'package:deskilo/core/demo/data/premises_lease_repository.dart';
 import 'package:deskilo/core/demo/seed/demo_lease_seed.dart';
+import 'package:deskilo/core/validation/pending_validation.dart';
 import 'package:deskilo/features/money/domain/lease_use.dart';
 import 'package:deskilo/features/money/domain/premises_lease.dart';
 import 'package:deskilo/features/money/presentation/widgets/lease_date_button.dart';
+import 'package:deskilo/features/money/presentation/widgets/premises_lease_after.dart';
 import 'package:deskilo/features/money/presentation/widgets/premises_lease_sheet.dart';
+import 'package:deskilo/features/money/presentation/widgets/premises_lease_use.dart';
 import 'package:deskilo/features/money/providers/premises_lease_providers.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -59,7 +64,7 @@ class _Leases extends FakePremisesLeaseRepository {
 
   @override
   Future<PremisesLease> giveNotice(String workspaceId, LeaseNoticeCommand command) async {
-    if (held) throw LeaseChangeHeld('event-1', after: after);
+    if (held) throw PendingValidationException('event-1', said: after);
     return _with(await super.giveNotice(workspaceId, command));
   }
 
@@ -140,7 +145,7 @@ void main() {
     expect(find.textContaining('Yoga · Yoga hall'), findsOneWidget);
     expect(find.text('Class room: Yoga hall'), findsOneWidget);
     expect(find.textContaining('Table 4'), findsOneWidget);
-    expect(find.text('The first 1 of 60 are listed.'), findsOneWidget);
+    expect(find.text('59 more are not listed.'), findsOneWidget);
     expect(find.text('Unused this week'), findsOneWidget);
     expect(find.textContaining(RegExp('^until ')), findsOneWidget, reason: 'one place is covered for a part of the week');
     expect(find.text('Show in the calendar'), findsNothing, reason: 'nobody opens a calendar without its places');
@@ -168,8 +173,11 @@ void main() {
   });
 
   testWidgets('at 320 px with text twice as large nothing is cut off, and the steps stay large enough to touch', (tester) async {
-    await _open(tester, _Leases(after: _ending), size: const Size(320, 640), textScale: 2);
-    await _tap(tester, _key('lease-use-demo-lease-premises'));
+    final leases = _Leases(after: _ending);
+    await _open(tester, leases, size: const Size(320, 640), textScale: 2);
+    unawaited(showLeaseUseSheet(tester.element(find.byType(PremisesLeaseView)), 'ws-1', leases.leases.single));
+    await tester.pumpAndSettle();
+    expect(find.byType(LeaseAfterList, skipOffstage: false), findsOneWidget);
     expect(tester.takeException(), isNull);
     for (final step in ['lease-use-previous', 'lease-use-next']) {
       expect(tester.getSize(_key(step)).shortestSide, greaterThanOrEqualTo(48));

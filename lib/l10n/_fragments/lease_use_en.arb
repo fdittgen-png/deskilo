@@ -39,7 +39,7 @@
   "@leaseUseNotBookable": {
     "description": "Nothing in the place can be booked"
   },
-  "leaseUseRooms": "{count, plural, =1{Class room: {names}} other{Class rooms: {names}}}",
+  "leaseUseRooms": "{count, plural, one{Class room: {names}} other{Class rooms: {names}}}",
   "@leaseUseRooms": {
     "description": "The class rooms on a place, by name",
     "placeholders": {
@@ -55,7 +55,7 @@
   "@leaseUseUnused": {
     "description": "No class and no booking stands on the place in the week shown"
   },
-  "leaseUseClasses": "{count, plural, =1{1 class} other{{count} classes}}",
+  "leaseUseClasses": "{count, plural, one{{count} class} other{{count} classes}}",
   "@leaseUseClasses": {
     "description": "How many classes stand on the place",
     "placeholders": {
@@ -64,7 +64,7 @@
       }
     }
   },
-  "leaseUseBookings": "{count, plural, =1{1 booking} other{{count} bookings}}",
+  "leaseUseBookings": "{count, plural, one{{count} booking} other{{count} bookings}}",
   "@leaseUseBookings": {
     "description": "How many bookings stand on the place",
     "placeholders": {
@@ -73,14 +73,11 @@
       }
     }
   },
-  "leaseUseFirstShown": "The first {shown} of {total} are listed.",
-  "@leaseUseFirstShown": {
-    "description": "The list holds fewer than there are",
+  "leaseUseMore": "{count, plural, one{{count} more is not listed.} other{{count} more are not listed.}}",
+  "@leaseUseMore": {
+    "description": "How many the list does not hold",
     "placeholders": {
-      "shown": {
-        "type": "int"
-      },
-      "total": {
+      "count": {
         "type": "int"
       }
     }
@@ -113,7 +110,7 @@
   "@leaseAfterNothingHeld": {
     "description": "Said after a notice that is held for a decision"
   },
-  "leaseAfterWeekly": "{count, plural, =1{1 weekly class} other{{count} weekly classes}}",
+  "leaseAfterWeekly": "{count, plural, one{{count} weekly class} other{{count} weekly classes}}",
   "@leaseAfterWeekly": {
     "description": "How many weekly classes go on after the end",
     "placeholders": {

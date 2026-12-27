@@ -22,6 +22,7 @@ import '../features/workspace/domain/workspace_permission.dart';
 import '../features/workspace/providers/workspace_providers.dart';
 
 /// The running lease that covers one of [places] on [today], and its last day there; null when none does.
+@visibleForTesting
 ({PremisesLease lease, DateTime? last})? leaseCovering(List<PremisesLease> leases, Set<PlaceRef> places, DateTime today) {
   for (final lease in leases) {
     if (lease.status != LeaseStatus.active && lease.status != LeaseStatus.noticeGiven) continue;

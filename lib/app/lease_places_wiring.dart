@@ -51,6 +51,7 @@ void _openCalendar(BuildContext context, PlaceRef place, DateTime day) {
 }
 
 /// Why a floor stays where it is: with the names of the leases for whoever may read them, without them for anybody else.
+@visibleForTesting
 String? floorMoveRefusalText(BuildContext context, Object error) {
   final l10n = context.l10n;
   if (leasePlaceRefused(error) case final refused?) return l10n.siteMoveRefused(leasePlaceRefusalText(context, refused));

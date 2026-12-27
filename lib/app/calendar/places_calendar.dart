@@ -12,6 +12,7 @@ import 'package:schedule_board/schedule_board.dart';
 
 import '../../core/l10n/context_l10n.dart';
 import '../../core/l10n/customer_name_text.dart';
+import '../../core/places/plan_places.dart';
 import '../../core/places/plan_places_provider.dart';
 import '../../core/state/keeps_shown_people.dart';
 import '../../core/state/kept_unless_refused.dart';
@@ -115,29 +116,23 @@ class _PlacesCalendarState extends ConsumerState<PlacesCalendar> {
         const <String, String>{}; // empty-ok: a name not read is not invented
     final span = (from: _board.weeks.first.date, to: (_board.weeks.last + 1).date);
     final read = keptUnlessRefused(ref.watch(deskCalendarDataProvider(span)));
-    // a place asked for is known by the plan: until that is read nothing is shown, or all places would pass for the one
-    final wanted = widget.filter.place;
-    final plan = wanted == null ? null : keptUnlessRefused(ref.watch(planPlacesProvider));
-    final at = plan?.value?[wanted];
-    _scope = at == null ? null : PlaceScope(plan!.value!, at);
-    final waits = wanted != null && plan?.value == null;
+    final asked = _askPlace(), waits = asked.waits != null;
     if (read.value case final data?) _take(data, names);
     final data = waits ? null : _data;
     List<BoardFilterChoice<DeskFilter>> choices(DeskFilter filter) =>
-        placeChoices(l10n, filter, levels: data?.levels ?? const [], members: names, placeName: at == null ? null : plan!.value!.fullPath(at));
+        placeChoices(l10n, filter, levels: data?.levels ?? const [], members: names, placeName: asked.name);
     final mayBook =
         ref.watch(myPermissionsProvider).contains(WorkspacePermission.makeReservations) && _seats.isNotEmpty;
     final entries = switch (read.value) {
-      _ when waits => null,
-      null => null,
-      final known => _entries(known, names),
+      final known? when !waits => _entries(known, names),
+      _ => null,
     };
     final shown = _bookingsOf(entries ?? const []);
     final book = mayBook ? () => unawaited(_book(_seats.first, _bookableDay())) : null;
     final board = AppBoard<Reservation>(
       key: const ValueKey('places-calendar'),
       controller: _board,
-      read: waits ? plan! : read,
+      read: asked.waits ?? read,
       items: entries,
       onRetry: () => ref
         ..invalidate(deskCalendarDataProvider)
@@ -150,10 +145,7 @@ class _PlacesCalendarState extends ConsumerState<PlacesCalendar> {
       editing: _editing,
       onOpen: (entry) => _open(entry.id),
       onNew: book,
-      sign: (entry) => switch (entry.data.status) {
-        ReservationStatus.checkedIn || ReservationStatus.completed => Icons.check,
-        _ => null,
-      },
+      sign: (entry) => _signOf(entry.data.status),
       forms: const [BoardForm.resources, BoardForm.times, BoardForm.list],
       list: wide && data != null
           ? DeskBookingsTable(
@@ -178,7 +170,7 @@ class _PlacesCalendarState extends ConsumerState<PlacesCalendar> {
       child: Column(
         children: [
           const UnreadableRowsNotice(areas: [reservationsArea]),
-          if (wanted != null && !waits && at == null)
+          if (asked.gone)
             InlineBanner(
               key: const ValueKey('calendar-place-gone'),
               icon: Icons.info_outline,
@@ -209,6 +201,27 @@ class _PlacesCalendarState extends ConsumerState<PlacesCalendar> {
         ],
       ),
     );
+  }
+
+  /// The sign of a booking: somebody has come.
+  static IconData? _signOf(ReservationStatus status) => switch (status) {
+    ReservationStatus.checkedIn || ReservationStatus.completed => Icons.check,
+    _ => null,
+  };
+
+  /// Narrows the board to the place the filter asks for: the read of the plan while it [waits] for it, since all places would
+  /// pass for the one until then; its [name] with the way to it; or that it is [gone] from the plan.
+  ({AsyncValue<PlanPlaces>? waits, bool gone, String? name}) _askPlace() {
+    _scope = null;
+    final wanted = widget.filter.place;
+    if (wanted == null) return (waits: null, gone: false, name: null);
+    final read = keptUnlessRefused(ref.watch(planPlacesProvider));
+    final plan = read.value;
+    if (plan == null) return (waits: read, gone: false, name: null);
+    final at = plan[wanted];
+    if (at == null) return (waits: null, gone: true, name: null);
+    _scope = PlaceScope(plan, at);
+    return (waits: null, gone: false, name: plan.fullPath(at));
   }
 
   /// What can be done here; [onNew] is null for whoever may not book, the others while there is nothing to hand out.

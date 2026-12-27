@@ -32308,7 +32308,7 @@ class AppLocalizationsDe extends AppLocalizations {
       count,
       locale: localeName,
       other: '$count wöchentliche Kurse',
-      one: '1 wöchentlicher Kurs',
+      one: '$count wöchentlicher Kurs',
     );
     return '$_temp0';
   }
@@ -32866,7 +32866,7 @@ class AppLocalizationsDe extends AppLocalizations {
       count,
       locale: localeName,
       other: '$count Buchungen',
-      one: '1 Buchung',
+      one: '$count Buchung',
     );
     return '$_temp0';
   }
@@ -32883,7 +32883,7 @@ class AppLocalizationsDe extends AppLocalizations {
       count,
       locale: localeName,
       other: '$count Kurse',
-      one: '1 Kurs',
+      one: '$count Kurs',
     );
     return '$_temp0';
   }
@@ -32892,8 +32892,14 @@ class AppLocalizationsDe extends AppLocalizations {
   String get leaseUseDay => 'Tag wählen';
 
   @override
-  String leaseUseFirstShown(int shown, int total) {
-    return 'Die ersten $shown von $total sind aufgeführt.';
+  String leaseUseMore(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count weitere sind nicht aufgeführt.',
+      one: '$count weitere ist nicht aufgeführt.',
+    );
+    return '$_temp0';
   }
 
   @override

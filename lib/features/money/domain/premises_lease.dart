@@ -5,6 +5,8 @@ import 'lease_places.dart';
 import 'lease_use.dart';
 
 export 'lease_places.dart' show LeasePlace;
+// the answers of the repository below, for whoever implements it
+export 'lease_use.dart' show LeaseAfter, LeasePlaceUse, LeaseStanding, LeaseUse;
 
 /// #2569 — the premises lease the space holds as tenant (`premises_leases`,
 /// 0474). The server owns every rule; these are the shapes it answers with

@@ -1,7 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // The use of a lease read from the server's answers, as the database tests of the function show them.
-import 'package:deskilo/features/money/domain/lease_use.dart';
 import 'package:deskilo/features/money/domain/premises_lease.dart';
 import 'package:flutter_test/flutter_test.dart';
 

@@ -4,6 +4,7 @@
 // table as failed with Try again, never as "no site"; a levels read that
 // failed says so below the table, never as "no level to place"; Try again
 // reads each again.
+import 'package:deskilo/core/codes/dk_code.dart';
 import 'package:deskilo/core/demo/data/floor_plan_repository.dart';
 import 'package:deskilo/core/ui/dropdown_field.dart';
 import 'package:deskilo/features/plan/domain/floor_plan_repository.dart';
@@ -77,7 +78,7 @@ Future<void> _pump(
 }
 
 /// The refusal of the server for whoever may not read the leases.
-const _covered = PostgrestException(message: 'no', code: 'DKG11', details: '{"field": "site_id", "reason": "covered"}');
+const _covered = PostgrestException(message: 'no', code: DkCode.dkg11, details: '{"field": "site_id", "reason": "covered"}');
 
 /// A plan whose floors stay where they are.
 class _HeldFloors extends FakeFloorPlanRepository {

@@ -115,7 +115,7 @@ class SitesScreen extends ConsumerWidget {
     final repo = ref.read(workspaceRepositoryProvider);
     final ok = await _movingFloors(
       context,
-      ref,
+      ref.read(floorMoveRefusalProvider),
       message: 'site save failed',
       action: () async {
         if (result.delete) {
@@ -136,14 +136,13 @@ class SitesScreen extends ConsumerWidget {
 }
 
 /// Runs an [action] that may bring a floor to another site and answers whether it was done. When a lease keeps the floor where
-/// it is, the page says so in words instead of the general failure.
+/// it is, the page says so with [wordsOf] instead of the general failure.
 Future<bool> _movingFloors(
   BuildContext context,
-  WidgetRef ref, {
+  String? Function(BuildContext context, Object error) wordsOf, {
   required String message,
   required Future<void> Function() action,
 }) async {
-  final wordsOf = ref.read(floorMoveRefusalProvider);
   String? refused;
   final ok = await runGuarded(
     context,
@@ -207,7 +206,7 @@ class _Levels extends ConsumerWidget {
               onChanged: (v) async {
                 final ok = await _movingFloors(
                   context,
-                  ref,
+                  ref.read(floorMoveRefusalProvider),
                   message: 'level site change failed',
                   action: () => ref
                       .read(floorPlanRepositoryProvider)

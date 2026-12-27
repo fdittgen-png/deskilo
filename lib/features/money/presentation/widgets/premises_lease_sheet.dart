@@ -96,9 +96,7 @@ class PremisesLeaseView extends ConsumerWidget {
   Future<void> _change(BuildContext context, WidgetRef ref, Future<LeaseEnding?> Function() dialog) async {
     final ending = await dialog();
     if (ending == null) return;
-    ref
-      ..invalidate(premisesLeasesProvider(workspaceId))
-      ..invalidate(leaseUseProvider);
+    ref.invalidate(premisesLeasesProvider(workspaceId));
     if (context.mounted) await sayLeaseEnding(context, ending);
   }
 

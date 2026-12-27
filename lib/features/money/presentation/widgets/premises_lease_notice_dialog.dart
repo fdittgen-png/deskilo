@@ -11,6 +11,7 @@ import '../../../../core/time/clock.dart';
 import '../../../../core/trace/guarded.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/open_modal.dart';
+import '../../../../core/validation/pending_validation.dart';
 import '../../domain/lease_use.dart';
 import '../../domain/premises_lease.dart';
 import '../../providers/premises_lease_providers.dart';
@@ -83,8 +84,8 @@ class _NoticeDialogState extends ConsumerState<_NoticeDialog> {
         try {
           final ended = await ref.read(leaseCommandProvider).giveNotice(widget.workspaceId, widget.lease, sent);
           ending = (after: ended?.after, held: false);
-        } on LeaseChangeHeld catch (e, st) {
-          ending = (after: e.after, held: true);
+        } on PendingValidationException catch (e, st) {
+          ending = (after: switch (e.said) { final LeaseAfter after => after, _ => null }, held: true);
           Error.throwWithStackTrace(e, st);
         }
       }),
