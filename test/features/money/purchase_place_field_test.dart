@@ -60,10 +60,10 @@ void main() {
     await _tap(tester, 'place-site-s-harbour');
     await _tap(tester, 'place');
     await _tap(tester, 'place-none');
-    expect([for (final p in given) p == null ? null : (p.kind, p.id, p.name)], [
+    expect([for (final p in given) (p?.kind, p?.id, p?.name)], [
       ('office', 'o-studio', 'Studio'),
       ('site', 's-harbour', 'Harbour'),
-      null,
+      (null, null, null),
     ]);
   });
 

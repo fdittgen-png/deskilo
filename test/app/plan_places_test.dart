@@ -84,8 +84,7 @@ void main() {
 
   test('the plan is read once for the places to choose and the places with a price', () async {
     final plans = _Plans();
-    final c = _app(plans, const [_harbour]);
-    c.listen(rentablePlacesProvider, (_, _) {});
+    final c = _app(plans, const [_harbour])..listen(rentablePlacesProvider, (_, _) {});
     await c.read(planPlacesProvider.future);
     await c.read(rentablePlacesProvider.future);
     expect(plans.asked, ['l1', 'l2']);
