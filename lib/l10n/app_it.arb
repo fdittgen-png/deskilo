@@ -15212,6 +15212,10 @@
   "invoiceMonthIssued": "Emessa",
   "invoiceMonthIssuing": "Emissione…",
   "invoiceMonthLeaveBlocked": "L'emissione è in corso. Attenda che finisca.",
+  "invoiceMonthLeftMember": "Questa persona non è più membro. Qui il mese si fattura solo ai membri. Se è ancora Suo cliente, le scriva una fattura per beni o servizi.",
+  "@invoiceMonthLeftMember": {
+    "description": "The bill of a member's month was opened for, or refused for, a person who left; names the other kind of invoice"
+  },
   "invoiceMonthNeedsFix": "Da completare",
   "invoiceMonthNeedsFixCount": "{count, plural, one{1 da completare} other{{count} da completare}}",
   "invoiceMonthNeedsFixLine": "Da completare: {missing}",
@@ -25754,11 +25758,15 @@
   "registerPaymentAmount": "Importo",
   "registerPaymentDate": "Pagato il",
   "registerPaymentDone": "Pagamento registrato: il membro lo conferma dalla sua parte.",
+  "registerPaymentDoneLeft": "Pagamento registrato. La persona è uscita, quindi lo conferma la sua azienda.",
+  "@registerPaymentDoneLeft": {
+    "description": "After a payment was registered for somebody who left and has an account: a validator of the business confirms it"
+  },
   "registerPaymentDoneNoAccount": "Pagamento registrato.",
   "@registerPaymentDoneNoAccount": {
     "description": "after registering a payment for a person without an account"
   },
-  "registerPaymentHint": "Un pagamento arrivato allo spazio: lo conferma il membro; per una persona senza account è registrato subito, a meno che una delle sue regole chieda l'approvazione di qualcun altro. Poi può essere abbinato a una fattura.",
+  "registerPaymentHint": "Un pagamento arrivato allo spazio: lo conferma il membro; per una persona uscita, lo conferma la sua azienda; per una persona senza account è registrato subito, a meno che una delle sue regole chieda l'approvazione di qualcun altro. Poi può essere abbinato a una fattura.",
   "registerPaymentMember": "Membro",
   "registerPaymentMethod": "Metodo",
   "registerPaymentSubmit": "Registra",
@@ -27378,6 +27386,7 @@
   "requestPersonAway": "La persona interessata al momento non è attiva. La richiesta attende che lo sia, o che la ritiri chi l'ha fatta.",
   "requestRuleStuck": "Con la sua regola, al momento nessuno può completarla.",
   "requestSince": "In attesa da: {when}",
+  "requestSubjectLeft": "La persona interessata non è stata interpellata: era già uscita.",
   "requestWithdraw": "Ritira",
   "requestWithdrawBody": "Non cambia nulla e nessuno viene più interpellato. Potrà chiederlo di nuovo più tardi.",
   "requestWithdrawFailed": "Non è stato possibile ritirare la richiesta. Riprovi.",

@@ -13,6 +13,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../workspace/providers/workspace_providers.dart';
+import '../../domain/event_payload_from_json.dart';
 import '../../domain/validation_policy.dart';
 import '../../domain/workspace_event.dart';
 import '../../providers/event_providers.dart';
@@ -60,6 +61,7 @@ class EventValidationTrail extends ConsumerWidget {
         requiredCount: policy.requiredCount,
         pending: pending,
         sequential: policy.sequential,
+        subjectLeft: event.subjectLeft,
         title: showTitle
             ? (l10n.validationTrailTitle)
             : null,

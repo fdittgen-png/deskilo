@@ -29264,6 +29264,10 @@ class AppLocalizationsIt extends AppLocalizations {
       'L\'emissione è in corso. Attenda che finisca.';
 
   @override
+  String get invoiceMonthLeftMember =>
+      'Questa persona non è più membro. Qui il mese si fattura solo ai membri. Se è ancora Suo cliente, le scriva una fattura per beni o servizi.';
+
+  @override
   String get invoiceMonthNeedsFix => 'Da completare';
 
   @override
@@ -51410,11 +51414,15 @@ class AppLocalizationsIt extends AppLocalizations {
       'Pagamento registrato: il membro lo conferma dalla sua parte.';
 
   @override
+  String get registerPaymentDoneLeft =>
+      'Pagamento registrato. La persona è uscita, quindi lo conferma la sua azienda.';
+
+  @override
   String get registerPaymentDoneNoAccount => 'Pagamento registrato.';
 
   @override
   String get registerPaymentHint =>
-      'Un pagamento arrivato allo spazio: lo conferma il membro; per una persona senza account è registrato subito, a meno che una delle sue regole chieda l\'approvazione di qualcun altro. Poi può essere abbinato a una fattura.';
+      'Un pagamento arrivato allo spazio: lo conferma il membro; per una persona uscita, lo conferma la sua azienda; per una persona senza account è registrato subito, a meno che una delle sue regole chieda l\'approvazione di qualcun altro. Poi può essere abbinato a una fattura.';
 
   @override
   String get registerPaymentMember => 'Membro';
@@ -53293,6 +53301,10 @@ class AppLocalizationsIt extends AppLocalizations {
   String requestSince(String when) {
     return 'In attesa da: $when';
   }
+
+  @override
+  String get requestSubjectLeft =>
+      'La persona interessata non è stata interpellata: era già uscita.';
 
   @override
   String get requestWithdraw => 'Ritira';
