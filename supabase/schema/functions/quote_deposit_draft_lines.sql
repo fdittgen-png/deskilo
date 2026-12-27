@@ -57,7 +57,8 @@ begin
              'basis', 'gross', 'base_quantity', '1', 'supply', s.p ->> 'supply', 'sells', s.p ->> 'sells', 'vat_rate_id', s.p ->> 'vat_rate_id',
              'unit', jsonb_build_object('code', 'piece', 'label', 'pc', 'un_ece_code', 'H87'),
              -- the share is kept here until the deposit is issued; the invoice's line says role and kind only
-             'deposit', jsonb_build_object('role', 'asked', 'for', s.p ->> 'for', 'percent', trim_scale(p_percent)))) order by s.o)
+             'deposit', jsonb_build_object('role', 'asked', 'for', s.p ->> 'for', 'percent', trim_scale(p_percent),
+               'charges', case when v_split @> '[{"for": "goods"}]'::jsonb then 'goods' end))) order by s.o)
       from jsonb_array_elements(v_split) with ordinality s (p, o)));
 end
 $function$

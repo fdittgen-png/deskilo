@@ -4055,7 +4055,7 @@ Un ordine non è una fattura: nulla è dovuto, registrato o pagato per esso, e n
 
 **Ciò che resta.** L'elenco dice **Consegnato in parte** o **Consegnato** accanto a ogni ordine, e il filtro **Consegnato in parte** mostra solo gli ordini partiti in parte. **Ancora da consegnare**, sopra l'elenco, lo trasforma in una voce per ogni riga di cui resta qualcosa, prima il giorno desiderato più vicino; toccate una voce per aprire il suo ordine. Nella Demo, Atelier Lumi, un cliente di un gruppo, ha ordinato sei tazze e ne ha ricevute quattro: ne restano due.
 
-**Quando il resto non arriva più.** Un ordine confermato e consegnato in parte si può chiudere: lo apra e scelga **Chiudi il resto** sotto **Altro**, con il motivo. L'ordine dice allora **Chiuso · 6 di 8 consegnati**, lascia **Ancora da consegnare**, e la sua fattura prende ciò che è stato consegnato. Un ordine che ha già una fattura conserva il suo resto. Se il cliente ha pagato in anticipo più di quanto costano i beni consegnati, l'app nomina la differenza: la rimborsi prima.
+**Quando il resto non arriva più.** Un ordine confermato e consegnato in parte si può chiudere: lo apra e scelga **Chiudi il resto** sotto **Altro**, con il motivo. L'ordine dice allora **Chiuso · 6 di 8 consegnati**, lascia **Ancora da consegnare**, e la sua fattura prende ciò che è stato consegnato. Prima che Lei confermi, l'app mostra il totale dell'ordine, attuale e dopo la chiusura. Le spese di consegna conservano l'importo concordato e si ripartiscono di nuovo sui beni consegnati. Un ordine che ha già una fattura conserva il suo resto. Se il cliente ha pagato in anticipo più di quanto costano i beni consegnati, l'app nomina la differenza: la rimborsi prima.
 
 **La conferma d'ordine.** Un ordine confermato ha il suo documento: sotto **Conferma d'ordine** scelga **Vedi** per mostrarlo, salvarlo o condividerlo, come per un preventivo. Riporta il numero dell'ordine, il giorno in cui è stato preso e il giorno desiderato, il riferimento del Suo cliente, il preventivo da cui proviene, le righe con il loro importo come sono state confermate, l'IVA per aliquota e le condizioni di pagamento che l'ordine indica. Non è una fattura e non riporta alcun numero di fattura. Quando lo standard di lettera è attivo, l'indirizzo del Suo cliente si trova nella finestra della busta. Quando un prezzo è inferiore a quello di listino, il prezzo di listino sta accanto, con la percentuale tolta se c'è. Se c'è uno sconto sull'ordine, è stampato sotto le date dell'ordine. La conferma riporta anche il codice che il Suo cliente dà a un articolo: veda [Codici dei clienti](help:user.money.customer-codes).
 
@@ -4075,6 +4075,7 @@ Lei vuole il trasporto, l’imballaggio o la movimentazione sui Suoi preventivi 
 **Da sapere**
 
 - **IVA come la merce** significa che la spesa ha l’aliquota della merce che accompagna. Se questa ha più aliquote, la spesa si ripartisce secondo il valore e occupa una riga per aliquota. Una spesa con **Un’aliquota propria** non si ripartisce mai.
+- Per l’IVA, una spesa di consegna fa parte della merce che accompagna: diventa esigibile lo stesso giorno, e i rapporti la contano con essa. Una spesa con un’aliquota propria ha la scelta **Tipo di spesa**. Scelga **Un servizio a sé** solo quando la merce viaggia a rischio del cliente e Lei riaddebita il trasporto esattamente al suo costo.
 - Una spesa è una riga come le altre: si stampa, si conferma e si fattura con il resto. Non si consegna mai, e né un listino né uno sconto la cambia.
 - Dove le spese sono bloccate, il documento dice da che cosa, e quella aggiunta a mano viene rifiutata al salvataggio. Per tutta l’attività decide l’impostazione **Addebitare la consegna**.
 - Quando cambia o disattiva una spesa che si aggiunge da sola, una bozza ne tiene conto al prossimo salvataggio. Quella aggiunta a mano conserva il suo importo. Un ordine confermato conserva le spese con cui è stato confermato finché non lo modifica.
@@ -8347,6 +8348,7 @@ L'IVA di ogni fattura diventa esigibile il giorno che fissa la legge del suo Pae
 Lei vende beni e servizi in Francia e vuole sapere in quale mese diventa esigibile l'IVA di ciascuno. Seguono due giorni diversi, anche quando una fattura contiene entrambi:
 
 - I beni: alla loro consegna, anche se la fattura non è pagata.
+- Le spese di consegna: con i beni che accompagnano, salvo che la spesa sia **Un servizio a sé**: veda [Spese di consegna](help:user.money.delivery-charges).
 - I servizi: al loro incasso. Il pagamento di una parte della fattura conta per i servizi secondo la loro quota.
 - Un acconto: al suo incasso, anche per i beni.
 

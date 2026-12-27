@@ -9,7 +9,7 @@ AS $function$
   with goods as (
     select coalesce((l ->> 'vat_percent')::numeric, 0) as pct, (l ->> 'amount_cents')::numeric::bigint as gross,
            public.invoice_line_net_cents(l) as net,
-           case when l #>> '{commercial,deposit,role}' is null
+           case when l #>> '{commercial,deposit,role}' is null and l #> '{commercial,charge}' is null
                 then nullif(l #>> '{commercial,tax_facts,tax_point}', '')::date end as own_day
       from jsonb_array_elements(case when jsonb_typeof(p_lines) = 'array' then p_lines else '[]'::jsonb end) l
      where public.invoice_line_due_at_delivery(l)

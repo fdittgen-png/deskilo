@@ -42,8 +42,8 @@ begin
                trim_scale(-r.gross::numeric / power(10::numeric, public.currency_minor_digits(v_d.currency)))::text),
              'amounts', (x.l #> '{commercial,amounts}') || jsonb_build_object(
                'net_minor', (-r.net)::text, 'tax_minor', (-r.tax)::text, 'gross_minor', (-r.gross)::text),
-             'deposit', jsonb_build_object('role', 'deducted', 'for', x.l #>> '{commercial,deposit,for}',
-                                           'invoice_id', v_inv.id))) order by x.o), '[]'::jsonb)
+             'deposit', jsonb_strip_nulls(jsonb_build_object('role', 'deducted', 'for', x.l #>> '{commercial,deposit,for}',
+                                           'charges', x.l #>> '{commercial,deposit,charges}', 'invoice_id', v_inv.id)))) order by x.o), '[]'::jsonb)
     into v_lines
     from jsonb_array_elements(v_inv.lines) with ordinality x (l, o)
     cross join lateral (

@@ -17,6 +17,7 @@ declare
   v_mode text := coalesce(p_code ->> 'vat_mode', 'follow');
   v_rate text := nullif(p_code ->> 'vat_rate_id', '');
   v_auto text := coalesce(p_code ->> 'auto', 'none');
+  v_with text := p_code ->> 'vat_with';
   v_amount text := p_code ->> 'amount_minor';
   v_free text := p_code ->> 'free_from_minor';
   v_digest text;
@@ -30,7 +31,7 @@ begin
   end if;
   for v_key in select jsonb_object_keys(p_code) loop
     if v_key not in ('id', 'revision', 'code', 'label', 'vat_mode', 'vat_rate_id', 'auto', 'amount_minor',
-                     'free_from_minor', 'active') then
+                     'free_from_minor', 'active', 'vat_with') then
       raise exception 'a charge code has no such field' using errcode = 'DKQ06', detail = v_key;
     end if;
   end loop;
@@ -49,6 +50,8 @@ begin
       raise exception 'the charge code changed since it was read' using errcode = 'DKQ02', detail = v_row.revision::text;
     end if;
   end if;
+  -- an app that does not know the choice leaves it as it stands; a code that follows the goods has none
+  v_with := coalesce(v_with, case when v_mode = 'own_rate' then v_row.vat_with end, 'goods');
   v_wrong := case
     when char_length(v_code) not between 1 and 20 then 'code'
     when v_row.id is not null and v_code <> v_row.code then 'code_fixed'
@@ -56,6 +59,7 @@ begin
     when v_mode not in ('follow', 'own_rate') then 'vat_mode'
     when (v_mode = 'own_rate') <> (v_rate is not null) then 'vat_rate_id'
     when v_rate !~ v_uuid then 'vat_rate_id'
+    when v_with not in ('goods', 'service') or (v_with = 'service' and v_mode <> 'own_rate') then 'vat_with'
     when v_auto not in ('none', 'per_order') then 'auto'
     when v_amount !~ v_whole or (v_amount is null and v_auto = 'per_order') then 'amount_minor'
     when v_free !~ v_whole then 'free_from_minor'
@@ -76,13 +80,13 @@ begin
   -- the unique index decides, so two codes made at the same moment cannot both have the word
   begin
     if v_row.id is null then
-      insert into public.charge_codes (workspace_id, code, label, vat_mode, vat_rate_id, auto, amount_minor, free_from_minor, active)
-      values (p_workspace_id, v_code, v_label, v_mode, v_rate::uuid, v_auto, v_amount::bigint, v_free::bigint,
+      insert into public.charge_codes (workspace_id, code, label, vat_mode, vat_rate_id, vat_with, auto, amount_minor, free_from_minor, active)
+      values (p_workspace_id, v_code, v_label, v_mode, v_rate::uuid, v_with, v_auto, v_amount::bigint, v_free::bigint,
               coalesce((p_code ->> 'active')::boolean, true))
       returning * into v_row;
     else
       update public.charge_codes
-         set label = v_label, vat_mode = v_mode, vat_rate_id = v_rate::uuid, auto = v_auto, amount_minor = v_amount::bigint,
+         set label = v_label, vat_mode = v_mode, vat_rate_id = v_rate::uuid, vat_with = v_with, auto = v_auto, amount_minor = v_amount::bigint,
              free_from_minor = v_free::bigint, active = coalesce((p_code ->> 'active')::boolean, true), revision = revision + 1
        where id = v_row.id
       returning * into v_row;

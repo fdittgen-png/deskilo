@@ -11458,6 +11458,23 @@ class AppLocalizationsEn extends AppLocalizations {
   String get chargeCodeVatOwn => 'A rate of its own';
 
   @override
+  String get chargeCodeWith => 'Kind of charge';
+
+  @override
+  String get chargeCodeWithGoods => 'Belongs to the goods';
+
+  @override
+  String get chargeCodeWithHint =>
+      'It is a service of its own when the goods travel at the customer’s risk and you pass the transport on at exactly its cost. Its VAT then waits for the payment where the VAT on services does.';
+
+  @override
+  String get chargeCodeWithInvalid =>
+      'Choose whether the charge belongs to the goods or is a service of its own.';
+
+  @override
+  String get chargeCodeWithService => 'A service of its own';
+
+  @override
   String get chargeCodesEmpty => 'No delivery charges yet.';
 
   @override
@@ -40011,6 +40028,20 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get orderRestStale =>
       'The order changed since you opened it. Open it again to see where it stands.';
+
+  @override
+  String orderRestTotalAfter(String amount) {
+    return 'Total after closing: $amount';
+  }
+
+  @override
+  String get orderRestTotalChanged =>
+      'The order changed in the meantime, so nothing was closed. Check the new total and confirm again.';
+
+  @override
+  String orderRestTotalNow(String amount) {
+    return 'Total of the order now: $amount';
+  }
 
   @override
   String get orderReturnExceeds =>

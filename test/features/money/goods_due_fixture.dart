@@ -13,14 +13,23 @@ const oneRule = {'seller_country': 'FR', 'vat_exigibility': 'payment'};
 /// What it freezes for a French seller who chose invoices.
 const byInvoices = {'seller_country': 'FR', 'vat_exigibility': 'invoice'};
 
-/// A line of [gross] cents: goods or a service, delivered on [day], and what it says about a [deposit].
-InvoiceLine dueLine(String supply, int gross, double percent, String? day, {Map<String, Object?>? deposit}) {
+/// A line of [gross] cents: goods or a service, delivered on [day], and what it says about a [deposit] or a [charge]. With
+/// [abroad] it is part of work on a building in that country, taxed there.
+InvoiceLine dueLine(
+  String supply,
+  int gross,
+  double percent,
+  String? day, {
+  Map<String, Object?>? deposit,
+  Map<String, Object?>? charge,
+  String? abroad,
+}) {
   final net = (gross / (1 + percent / 100)).round();
   return InvoiceLine(
     label: supply,
     amountCents: gross,
     vatPercent: percent,
-    vatCategory: percent == 0 ? 'O' : 'S',
+    vatCategory: abroad != null ? 'AE' : percent == 0 ? 'O' : 'S',
     commercial: commercialLineFromSnapshot({
       'version': 1,
       'line_id': '$supply-$gross-$percent',
@@ -38,6 +47,8 @@ InvoiceLine dueLine(String supply, int gross, double percent, String? day, {Map<
         'rule': 'half_up_per_line',
       },
       'deposit': ?deposit,
+      'charge': ?charge,
+      'place_country': ?abroad,
     }),
   );
 }

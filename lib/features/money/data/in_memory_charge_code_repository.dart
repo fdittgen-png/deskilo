@@ -44,6 +44,7 @@ class InMemoryChargeCodes implements ChargeCodeRepository {
       code: code.code,
       label: code.label,
       vatRateId: code.vatRateId,
+      goesWith: code.lineGoesWith ?? ChargeGoesWith.goods,
       auto: code.auto,
       amountMinor: code.amountMinor,
       freeFromMinor: code.freeFromMinor,

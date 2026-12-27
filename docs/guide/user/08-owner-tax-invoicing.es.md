@@ -412,6 +412,7 @@ El IVA de cada factura se devenga el día que fija la ley de su país: con el co
 Usted vende bienes y servicios en Francia y quiere saber en qué mes se devenga el IVA de cada uno. Siguen dos días distintos, también cuando una factura contiene ambos:
 
 - Bienes: con su entrega, aunque la factura no esté pagada.
+- Los gastos de entrega: con los bienes a los que acompañan, salvo que el gasto sea **Un servicio propio**: véase [Gastos de entrega](help:user.money.delivery-charges).
 - Servicios: con su cobro. El pago de una parte de la factura cuenta para los servicios según su proporción en ella.
 - Un anticipo: con su cobro, también para bienes.
 

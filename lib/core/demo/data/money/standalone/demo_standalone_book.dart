@@ -13,6 +13,7 @@ import '../../demo_rental_charges.dart';
 import '../../workspace_repository.dart';
 import '../demo_document_language.dart';
 import '../demo_frozen_terms.dart';
+import 'demo_charge_facts.dart';
 import 'demo_deposit_book.dart';
 import 'demo_invoice_goods.dart';
 import 'demo_line_tax.dart';
@@ -139,7 +140,7 @@ class DemoStandaloneBook {
         vat: judged.vat,
       );
       missing.addAll(built.missing);
-      if (built.line case final line?) lines.add(line);
+      if (built.line case final line?) lines.add(demoWithCharge(line, l, rental.lines));
     }
     final sold = missing.isEmpty && !goodsOnDelivery()
         ? demoSoldLines(d.lines, goods)
@@ -160,7 +161,10 @@ class DemoStandaloneBook {
     if (missing.isNotEmpty) return (preview: null, missing: missing);
     return (
       missing: const [],
-      preview: demoStandalonePreview([...deposits.marked(draftId, lines), ...off.lines], currency),
+      preview: demoStandalonePreview(
+        [...deposits.marked(draftId, demoChargesSettled(lines, off.lines)), ...off.lines],
+        currency,
+      ),
     );
   }
 }

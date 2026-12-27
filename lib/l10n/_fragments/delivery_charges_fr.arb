@@ -45,5 +45,10 @@
   "chargeCodeRateMissing": "Choisissez un taux de TVA utilisé.",
   "chargeCodeAmountInvalid": "Ce montant ne peut pas être utilisé. Indiquez-en un supérieur à zéro.",
   "chargeCodeStale": "Ces frais de livraison ont changé depuis que vous les avez ouverts. Fermez-les et rouvrez-les ; rien n’a été enregistré.",
-  "chargeCodeNotSaved": "Les frais de livraison n’ont pas été enregistrés. Réessayez."
+  "chargeCodeNotSaved": "Les frais de livraison n’ont pas été enregistrés. Réessayez.",
+  "chargeCodeWith": "Nature des frais",
+  "chargeCodeWithGoods": "Fait partie des marchandises",
+  "chargeCodeWithService": "Un service à part",
+  "chargeCodeWithHint": "C’est un service à part quand les marchandises voyagent aux risques du client et que vous refacturez le transport exactement à son coût. Sa TVA attend alors le paiement là où celle des services l’attend.",
+  "chargeCodeWithInvalid": "Choisissez si les frais font partie des marchandises ou sont un service à part."
 }

@@ -45,5 +45,10 @@
   "chargeCodeRateMissing": "Wählen Sie einen MwSt.-Satz, der in Verwendung ist.",
   "chargeCodeAmountInvalid": "Dieser Betrag ist nicht möglich. Geben Sie einen über null an.",
   "chargeCodeStale": "Diese Lieferkosten wurden seit dem Öffnen geändert. Schließen und öffnen Sie sie erneut; es wurde nichts gespeichert.",
-  "chargeCodeNotSaved": "Die Lieferkosten wurden nicht gespeichert. Versuchen Sie es noch einmal."
+  "chargeCodeNotSaved": "Die Lieferkosten wurden nicht gespeichert. Versuchen Sie es noch einmal.",
+  "chargeCodeWith": "Art der Kosten",
+  "chargeCodeWithGoods": "Gehört zur Ware",
+  "chargeCodeWithService": "Eine eigene Leistung",
+  "chargeCodeWithHint": "Eine eigene Leistung sind sie, wenn die Ware auf Gefahr des Kunden reist und Sie den Transport genau zu seinen Kosten weitergeben. Ihre MwSt. wartet dann auf die Zahlung, wo die MwSt. auf Leistungen das tut.",
+  "chargeCodeWithInvalid": "Wählen Sie, ob die Kosten zur Ware gehören oder eine eigene Leistung sind."
 }

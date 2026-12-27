@@ -9,5 +9,7 @@ AS $function$
   select coalesce(case p_line #>> '{commercial,deposit,role}'
                     when 'asked' then false
                     when 'deducted' then p_line #>> '{commercial,deposit,for}' = 'goods'
-                    else p_line #>> '{commercial,supply}' = 'goods' end, false)
+                    else p_line #>> '{commercial,supply}' = 'goods'
+                      -- a delivery charge that is part of the price of the goods beside it
+                      or coalesce(p_line #>> '{commercial,charge,with}' = 'goods', false) end, false)
 $function$

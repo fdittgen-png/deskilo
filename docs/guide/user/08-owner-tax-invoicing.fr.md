@@ -412,6 +412,7 @@ La TVA de chaque facture devient exigible le jour que fixe la loi de votre pays 
 Vous vendez des biens et des services en France et vous voulez savoir quel mois la TVA de chacun devient exigible. Ils suivent deux jours différents, même quand une facture contient les deux :
 
 - Les biens : à leur livraison, même si la facture n'est pas payée.
+- Les frais de livraison : avec les biens qu'ils accompagnent, sauf si les frais sont **Un service à part** : voir [Frais de livraison](help:user.money.delivery-charges).
 - Les services : à leur encaissement. Le paiement d'une partie de la facture compte pour les services selon leur part dans celle-ci.
 - Un acompte : à son encaissement, même pour des biens.
 

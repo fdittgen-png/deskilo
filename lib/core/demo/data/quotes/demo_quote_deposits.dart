@@ -10,6 +10,7 @@ import '../../demo_workspace_context.dart';
 import '../demo_line_prices.dart';
 import '../demo_workspace_domain.dart';
 import '../money/demo_standalone_invoice_commands.dart';
+import '../money/standalone/demo_charge_facts.dart';
 import 'demo_invoice_through_money.dart';
 import 'demo_quote_book.dart';
 import 'demo_quote_records.dart';
@@ -45,14 +46,16 @@ List<DemoDepositPart> demoDepositSplit(List<Map<String, Object?>> frozen, List<S
   >{};
   for (final l in frozen) {
     final facts = l['commercial']! as Map;
-    final kind = facts['supply'] == 'goods' ? 'goods' : 'service';
+    // a delivery charge that belongs to the goods counts as goods
+    final charged = demoChargeOfGoods(facts, typed);
+    final kind = facts['supply'] == 'goods' || charged ? 'goods' : 'service';
     final key = (l['vat_percent']! as num, '${l['vat_category'] ?? ''}', kind);
     final before = parts[key];
     parts[key] = (
       gross: (before?.gross ?? 0) + int.parse((facts['amounts']! as Map)['gross_minor']! as String),
       property: (before?.property ?? true) && facts['supply'] == 'property',
-      answered: (before?.answered ?? false) || facts['sells'] != null,
-      said: {...?before?.said, _saidOf(facts)},
+      answered: (before?.answered ?? false) || charged || facts['sells'] != null,
+      said: {...?before?.said, if (charged) 'goods' else _saidOf(facts)},
       rateId: before?.rateId ?? typed.where((t) => t.lineId == facts['line_id']).firstOrNull?.vatRateId,
     );
   }

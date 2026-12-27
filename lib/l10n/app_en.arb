@@ -15137,6 +15137,26 @@
   "@chargeCodeVatOwn": {
     "description": "Choice: the delivery charge has a VAT rate of its own instead of that of the goods"
   },
+  "chargeCodeWith": "Kind of charge",
+  "@chargeCodeWith": {
+    "description": "Label of the choice what a delivery charge with a rate of its own is"
+  },
+  "chargeCodeWithGoods": "Belongs to the goods",
+  "@chargeCodeWithGoods": {
+    "description": "Choice: the charge is part of the price of the goods"
+  },
+  "chargeCodeWithHint": "It is a service of its own when the goods travel at the customer’s risk and you pass the transport on at exactly its cost. Its VAT then waits for the payment where the VAT on services does.",
+  "@chargeCodeWithHint": {
+    "description": "Help under the choice: when a delivery charge is a service of its own, and what that means for its VAT"
+  },
+  "chargeCodeWithInvalid": "Choose whether the charge belongs to the goods or is a service of its own.",
+  "@chargeCodeWithInvalid": {
+    "description": "The server refused the choice what a delivery charge is"
+  },
+  "chargeCodeWithService": "A service of its own",
+  "@chargeCodeWithService": {
+    "description": "Choice: the charge is a service apart from the goods"
+  },
   "chargeCodesEmpty": "No delivery charges yet.",
   "@chargeCodesEmpty": {
     "description": "The list of the kinds of delivery charge is empty"
@@ -53497,6 +53517,28 @@
   "orderRestStale": "The order changed since you opened it. Open it again to see where it stands.",
   "@orderRestStale": {
     "description": "The rest was not closed: the order changed meanwhile"
+  },
+  "orderRestTotalAfter": "Total after closing: {amount}",
+  "@orderRestTotalAfter": {
+    "description": "Before the rest of a sales order is closed: the total it will have then; amount arrives formatted as money",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "orderRestTotalChanged": "The order changed in the meantime, so nothing was closed. Check the new total and confirm again.",
+  "@orderRestTotalChanged": {
+    "description": "The rest was not closed because the total is no longer the one that was shown"
+  },
+  "orderRestTotalNow": "Total of the order now: {amount}",
+  "@orderRestTotalNow": {
+    "description": "Before the rest of a sales order is closed: its total as it stands; amount arrives formatted as money",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
   },
   "orderReturnExceeds": "A return takes back only lines of the order returned, and no more than was delivered and not returned yet.",
   "@orderReturnExceeds": {

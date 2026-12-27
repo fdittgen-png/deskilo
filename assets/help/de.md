@@ -4055,7 +4055,7 @@ Ein Auftrag ist keine Rechnung: Durch ihn ist nichts geschuldet, gebucht oder be
 
 **Was noch offen ist.** Die Liste sagt bei jedem Auftrag **Teilweise geliefert** oder **Geliefert**, und der Filter **Teilweise geliefert** zeigt nur die Aufträge, die zum Teil hinausgingen. **Noch zu liefern** über der Liste macht daraus eine Reihe je Zeile, von der etwas offen ist, der früheste gewünschte Tag zuerst; tippen Sie auf eine Reihe, um den Auftrag zu öffnen. In der Demo hat Atelier Lumi, ein Kunde in einer Gruppe, sechs Tassen bestellt und vier erhalten: Zwei sind offen.
 
-**Wenn der Rest nicht mehr kommt.** Einen bestätigten Auftrag, der zum Teil geliefert ist, können Sie abschließen: Öffnen Sie ihn und wählen Sie unter **Mehr** die Aktion **Rest abschließen**, mit dem Grund. Der Auftrag heißt dann **Abgeschlossen · 6 von 8 geliefert**, steht nicht mehr unter **Noch zu liefern**, und seine Rechnung nimmt, was geliefert wurde. Ein Auftrag, der schon eine Rechnung hat, behält seinen Rest. Hat der Kunde mehr angezahlt, als die gelieferte Ware kostet, nennt die App den Unterschied: Zahlen Sie ihn zuerst zurück.
+**Wenn der Rest nicht mehr kommt.** Einen bestätigten Auftrag, der zum Teil geliefert ist, können Sie abschließen: Öffnen Sie ihn und wählen Sie unter **Mehr** die Aktion **Rest abschließen**, mit dem Grund. Der Auftrag heißt dann **Abgeschlossen · 6 von 8 geliefert**, steht nicht mehr unter **Noch zu liefern**, und seine Rechnung nimmt, was geliefert wurde. Bevor Sie bestätigen, zeigt die App die Summe des Auftrags jetzt und nach dem Abschließen. Lieferkosten behalten den vereinbarten Betrag und werden neu auf die gelieferte Ware aufgeteilt. Ein Auftrag, der schon eine Rechnung hat, behält seinen Rest. Hat der Kunde mehr angezahlt, als die gelieferte Ware kostet, nennt die App den Unterschied: Zahlen Sie ihn zuerst zurück.
 
 **Die Auftragsbestätigung.** Ein bestätigter Auftrag hat sein Dokument: Wählen Sie unter **Auftragsbestätigung** **Ansehen**, um es anzuzeigen, zu speichern oder zu teilen, wie bei einem Angebot. Sie trägt die Nummer des Auftrags, den Tag der Aufnahme und den Wunschtermin, die eigene Referenz Ihres Kunden, das Angebot, aus dem der Auftrag stammt, die Positionen mit ihren Beträgen, wie sie bestätigt wurden, die Umsatzsteuer je Satz und die Zahlungsbedingungen, die der Auftrag nennt. Sie ist keine Rechnung und trägt keine Rechnungsnummer. Ist der Briefstandard eingeschaltet, steht die Adresse Ihres Kunden im Fenster des Umschlags. Liegt ein Preis unter dem Listenpreis, steht der Listenpreis daneben, gegebenenfalls mit dem abgezogenen Prozentsatz. Gibt es einen Rabatt auf den Auftrag, steht er unter den Daten des Auftrags. Die Bestätigung nennt auch den Code, den Ihr Kunde für einen Artikel verwendet: siehe [Codes der Kunden](help:user.money.customer-codes).
 
@@ -4075,6 +4075,7 @@ Sie möchten Fracht, Verpackung oder Handling auf Ihren Angeboten und Aufträgen
 **Gut zu wissen**
 
 - **MwSt. wie bei der Ware** heißt: Die Kosten haben den Satz der Ware, zu der sie gehören. Hat diese mehrere Sätze, werden die Kosten nach dem Warenwert aufgeteilt und stehen je Satz auf einer Position. Kosten mit **Ein eigener Satz** werden nie aufgeteilt.
+- Für die Umsatzsteuer gehören Lieferkosten zu der Ware, mit der sie kommen: Die Steuer entsteht am selben Tag, und die Berichte zählen sie mit ihr. Kosten mit einem eigenen Satz haben die Auswahl **Art der Kosten**. Wählen Sie **Eine eigene Leistung** nur, wenn die Ware auf Gefahr Ihres Kunden reist und Sie den Transport genau zu seinen Kosten weitergeben.
 - Lieferkosten sind eine Position wie jede andere: Sie werden mit dem Rest gedruckt, bestätigt und in Rechnung gestellt. Geliefert werden sie nie, und weder eine Preisliste noch ein Rabatt ändert sie.
 - Wo Lieferkosten gestoppt sind, sagt der Beleg, wodurch, und von Hand hinzugefügte werden beim Speichern abgelehnt. Für das ganze Unternehmen entscheidet die Einstellung **Lieferung berechnen**.
 - Ändern Sie Lieferkosten, die von selbst kommen, oder schalten Sie sie aus, übernimmt ein Entwurf das beim nächsten Speichern. Von Hand hinzugefügte behalten ihren Betrag. Ein bestätigter Auftrag behält, womit er bestätigt wurde, bis Sie ihn ändern.
@@ -8347,6 +8348,7 @@ Die Umsatzsteuer jeder Rechnung entsteht an dem Tag, den das Gesetz Ihres Landes
 Sie verkaufen in Frankreich Waren und Dienstleistungen und möchten wissen, in welchem Monat die Umsatzsteuer jeweils entsteht. Es sind zwei verschiedene Tage, auch wenn eine Rechnung beides enthält:
 
 - Waren: mit der Lieferung, auch wenn die Rechnung noch nicht bezahlt ist.
+- Lieferkosten: mit der Ware, zu der sie gehören, außer sie sind **Eine eigene Leistung**: siehe [Lieferkosten](help:user.money.delivery-charges).
 - Dienstleistungen: mit der Zahlung. Ist ein Teil der Rechnung bezahlt, zählt er für die Dienstleistungen nach ihrem Anteil daran.
 - Eine Anzahlung: mit ihrer Zahlung, auch bei Waren.
 
