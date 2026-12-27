@@ -223,4 +223,4 @@ begin
 end;
 $do$;
 
-select public.set_deskilo_schema_version(1442);
+select public.set_deskilo_schema_version(1443);
