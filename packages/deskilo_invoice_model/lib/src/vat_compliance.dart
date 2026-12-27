@@ -196,7 +196,9 @@ String exemptionMentionFor({
 ///
 /// Where the document dates its goods apart, [apart] is its lines and the
 /// sentence is about its services: of goods and services it says so in the
-/// words of `exigibility_receipts_services`, of goods alone nothing. A deposit
+/// words of `exigibility_receipts_services`, of goods alone nothing. A country
+/// without such words has the sentence of its regime: a missing one would hide
+/// that the services wait. A deposit
 /// that is asked counts as a service here, because its tax waits for the money.
 String exigibilityMention({
   required VatRegime regime,
@@ -209,13 +211,9 @@ String exigibilityMention({
   if (regime != VatRegime.vatRegistered) return '';
   final goods = onPaymentBasis && apart.any((l) => l.dueAtDelivery);
   if (goods && !apart.any(_waitsForMoney)) return '';
-  return reference.mentionFor(
-        goods
-            ? 'exigibility_receipts_services'
-            : onPaymentBasis ? 'exigibility_receipts' : 'exigibility_invoices',
-        sellerCountry,
-        asOf: asOf,
-      ) ??
+  String? words(String key) => reference.mentionFor(key, sellerCountry, asOf: asOf);
+  return (goods ? words('exigibility_receipts_services') : null) ??
+      words(onPaymentBasis ? 'exigibility_receipts' : 'exigibility_invoices') ??
       '';
 }
 

@@ -110,12 +110,17 @@ class DocumentVatTotal {
     required this.netMinor,
     required this.vatMinor,
     this.nature = SupplyNature.service,
+    this.dueWhenPaid = false,
   });
 
   final double percent;
   final String category;
   final int netMinor;
   final int vatMinor;
+
+  /// Whether this tax falls due when the money arrives. One rate has two entries where goods fall due at their delivery
+  /// and services wait for the money.
+  final bool dueWhenPaid;
 
   /// What this part of the category sells; a reverse charge at home and one abroad are two entries.
   final SupplyNature nature;
@@ -153,6 +158,7 @@ class InvoiceDocumentContext {
     required this.payableMinor,
     this.replacesNumber = '',
     this.sellerVatRegistered = true,
+    this.sellerCashAccounting = false,
     this.category = '',
     this.exemptionText = '',
     this.dueDate,
@@ -195,6 +201,10 @@ class InvoiceDocumentContext {
 
   /// Whether the seller charges VAT under the ordinary regime.
   final bool sellerVatRegistered;
+
+  /// Whether the seller settled its VAT when it is paid, as the document froze it when it was issued: the fact its printed
+  /// sentence reads too.
+  final bool sellerCashAccounting;
 
   /// The document's tax category when it has one for the whole ('' else).
   final String category;

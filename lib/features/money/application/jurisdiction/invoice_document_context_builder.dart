@@ -15,6 +15,7 @@ import 'package:deskilo_tax_reference/deskilo_tax_reference.dart' show TaxRefere
 
 import '../../domain/stamp_duty.dart';
 import '../../domain/supply_nature.dart';
+import '../../domain/vat_totals_by_due.dart';
 
 DocumentParty _party(InvoiceParty p) => DocumentParty(
   name: p.name,
@@ -79,17 +80,19 @@ InvoiceDocumentContext invoiceDocumentContextOf(
       for (final line in totals.supplies) _line(input, line),
     ],
     vatBreakdown: [
-      for (final (:total, :nature) in vatTotalsByNature(totals.supplyBreakdown, invoice.lines))
+      for (final (:total, :nature, :whenPaid) in vatTotalsByDue(totals.supplyBreakdown, invoice, totals.regime))
         DocumentVatTotal(
           percent: total.percent,
           category: total.category,
           netMinor: total.netCents,
           vatMinor: total.vatCents,
           nature: nature,
+          dueWhenPaid: whenPaid,
         ),
     ],
     payableMinor: invoice.totalCents,
     sellerVatRegistered: totals.regime == VatRegime.vatRegistered,
+    sellerCashAccounting: issuedOnCashAccounting(invoice, totals.regime),
     category: totals.category,
     exemptionText: totals.exemptionText,
     dueDate: input.dueDate,
