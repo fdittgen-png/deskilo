@@ -97,17 +97,22 @@ String? _featureWordsFromE(AppLocalizations l10n, WorkspaceFeature f) => switch 
   _ => _featureWordsFromP(l10n, f),
 };
 
-/// The everyday words of the functions whose names begin with the letters from p on.
+/// The everyday words of the functions whose names begin with the letters p to r.
 String? _featureWordsFromP(AppLocalizations l10n, WorkspaceFeature f) => switch (f) {
   WorkspaceFeature.parking => l10n.searchWordsFunctionParking,
   WorkspaceFeature.paymentReminders => l10n.searchWordsFunctionPaymentReminders,
+  WorkspaceFeature.projectMilestones => l10n.searchWordsFunctionProjectMilestones,
   WorkspaceFeature.projectSchedule => l10n.searchWordsFunctionProjectSchedule,
-  WorkspaceFeature.stockRecipes => l10n.searchWordsFunctionStockRecipes,
   WorkspaceFeature.projectTime => l10n.searchWordsFunctionProjectTime,
   WorkspaceFeature.promotions => l10n.searchWordsFunctionPromotions,
   WorkspaceFeature.publicHolidays => l10n.searchWordsFunctionPublicHolidays,
   WorkspaceFeature.purchaseOrders => l10n.searchWordsFunctionPurchaseOrders,
   WorkspaceFeature.roleManagement => l10n.searchWordsFunctionRoleManagement,
+  _ => _featureWordsFromS(l10n, f),
+};
+
+/// The everyday words of the functions whose names begin with the letters from s on.
+String? _featureWordsFromS(AppLocalizations l10n, WorkspaceFeature f) => switch (f) {
   WorkspaceFeature.salesOrders => l10n.searchWordsFunctionSalesOrders,
   WorkspaceFeature.scheduledExpenses => l10n.searchWordsFunctionScheduledExpenses,
   WorkspaceFeature.sessionAppointments => l10n.searchWordsFunctionSessionAppointments,
@@ -116,6 +121,7 @@ String? _featureWordsFromP(AppLocalizations l10n, WorkspaceFeature f) => switch 
   WorkspaceFeature.sessions => l10n.searchWordsFunctionSessions,
   WorkspaceFeature.spaceRental => l10n.searchWordsFunctionSpaceRental,
   WorkspaceFeature.stockManagement => l10n.searchWordsFunctionStockManagement,
+  WorkspaceFeature.stockRecipes => l10n.searchWordsFunctionStockRecipes,
   WorkspaceFeature.stockReorder => l10n.searchWordsFunctionStockReorder,
   WorkspaceFeature.subscriptionInvoices => l10n.searchWordsFunctionSubscriptionInvoices,
   WorkspaceFeature.supplyExpenses => l10n.searchWordsFunctionSupplyExpenses,

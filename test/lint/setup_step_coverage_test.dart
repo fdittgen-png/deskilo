@@ -191,6 +191,8 @@ const _switches = <WorkspaceFeature>{
   WorkspaceFeature.instanceWizard,
   // Project schedule: nothing to set up.
   WorkspaceFeature.projectSchedule,
+  // Milestones: the switch, which comes with the projects; nothing to set up.
+  WorkspaceFeature.projectMilestones,
   // Members' time: the switch, which comes with the projects, and one setting; no step of its own.
   WorkspaceFeature.projectTime,
   // Bring data from a file: nothing to set up.

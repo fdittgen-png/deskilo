@@ -65,7 +65,7 @@ begin
     jsonb_agg(jsonb_strip_nulls(jsonb_build_object('line_id',e.line,'description',p.title||' · '||e.label,
      'quantity',(case when e.kind='Time' then round(e.minutes/60.0,6) else coalesce(e.quantity,1) end)::text,
      'unit_price',round(e.sell,greatest(digits,scale(trim_scale(e.sell))))::text,'basis','net','base_quantity','1',
-     'supply',case when e.item is null then coalesce(p.supply,'general') else 'goods' end,'sells',case when e.kind='Time' then 'service' end,'item_id',e.item,'variant_id',e.variant,'vat_rate_id',e.rate,
+     'supply',case when e.item is null then coalesce(p.supply,'general') else 'goods' end,'sells',case when e.kind='Time' or e.id=public.project_milestone_line_id(e.milestone) then 'service' end,'item_id',e.item,'variant_id',e.variant,'vat_rate_id',e.rate,
      'unit',case when e.kind='Time' then '{"code":"hour","label":"h","un_ece_code":"HUR"}'::jsonb
       when e.sold_in='piece' then '{"code":"piece","label":"pc","un_ece_code":"C62"}'::jsonb
       else jsonb_build_object('code',e.sold_in,'label',e.sold_in,'un_ece_code',

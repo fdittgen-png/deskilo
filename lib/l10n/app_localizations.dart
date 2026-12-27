@@ -34269,6 +34269,18 @@ abstract class AppLocalizations {
   /// **'Privacy records'**
   String get featurePrivacyRecordsTitle;
 
+  /// what the feature switch projectMilestones does
+  ///
+  /// In en, this message translates to:
+  /// **'Say what a project delivers and by when. Each milestone has its share of the whole, and one with a price becomes one line to invoice once it is achieved or accepted.'**
+  String get featureProjectMilestonesDesc;
+
+  /// the name of the feature switch projectMilestones
+  ///
+  /// In en, this message translates to:
+  /// **'Project milestones'**
+  String get featureProjectMilestonesTitle;
+
   /// calendar: description of the feature that plans a project's tasks and shows its critical path
   ///
   /// In en, this message translates to:
@@ -67326,6 +67338,396 @@ abstract class AppLocalizations {
   /// **'Profiles'**
   String get profilesTitle;
 
+  /// button and form title
+  ///
+  /// In en, this message translates to:
+  /// **'Record acceptance'**
+  String get projectMilestoneAccept;
+
+  /// state of a milestone
+  ///
+  /// In en, this message translates to:
+  /// **'Accepted'**
+  String get projectMilestoneAccepted;
+
+  /// field: the name of who accepted it, optional
+  ///
+  /// In en, this message translates to:
+  /// **'Accepted by'**
+  String get projectMilestoneAcceptedBy;
+
+  /// field: the day
+  ///
+  /// In en, this message translates to:
+  /// **'Accepted on'**
+  String get projectMilestoneAcceptedOn;
+
+  /// switch: the milestone needs the customer's acceptance
+  ///
+  /// In en, this message translates to:
+  /// **'The customer accepts it'**
+  String get projectMilestoneAccepts;
+
+  /// line under that switch
+  ///
+  /// In en, this message translates to:
+  /// **'Its price is ready to invoice once you record the acceptance'**
+  String get projectMilestoneAcceptsHelp;
+
+  /// button and form title
+  ///
+  /// In en, this message translates to:
+  /// **'Mark as achieved'**
+  String get projectMilestoneAchieve;
+
+  /// state of a milestone
+  ///
+  /// In en, this message translates to:
+  /// **'Achieved'**
+  String get projectMilestoneAchieved;
+
+  /// field: the day
+  ///
+  /// In en, this message translates to:
+  /// **'Achieved on'**
+  String get projectMilestoneAchievedOn;
+
+  /// button and form title for a new milestone
+  ///
+  /// In en, this message translates to:
+  /// **'Add milestone'**
+  String get projectMilestoneAdd;
+
+  /// button on the empty page
+  ///
+  /// In en, this message translates to:
+  /// **'Add the first milestone'**
+  String get projectMilestoneAddFirst;
+
+  /// the typed price is not one the server takes [not a count: digits]
+  ///
+  /// In en, this message translates to:
+  /// **'An amount above 0 with at most {digits} decimals'**
+  String projectMilestoneAmountProblem(int digits);
+
+  /// menu entry
+  ///
+  /// In en, this message translates to:
+  /// **'Archive'**
+  String get projectMilestoneArchive;
+
+  /// state of a milestone
+  ///
+  /// In en, this message translates to:
+  /// **'Archived'**
+  String get projectMilestoneArchived;
+
+  /// state of a milestone
+  ///
+  /// In en, this message translates to:
+  /// **'Awaiting acceptance'**
+  String get projectMilestoneAwaiting;
+
+  /// a save was refused because the milestone is at another state
+  ///
+  /// In en, this message translates to:
+  /// **'Somebody else changed this milestone meanwhile. What you typed is still here.'**
+  String get projectMilestoneChanged;
+
+  /// menu entry and form title: which milestone an entry is for
+  ///
+  /// In en, this message translates to:
+  /// **'Choose milestone'**
+  String get projectMilestoneChoose;
+
+  /// column heading: the title of the milestone
+  ///
+  /// In en, this message translates to:
+  /// **'Milestone'**
+  String get projectMilestoneColumn;
+
+  /// column heading: how far its invoice line is, and what to do next
+  ///
+  /// In en, this message translates to:
+  /// **'Invoice'**
+  String get projectMilestoneColumnInvoice;
+
+  /// column heading: the fixed price
+  ///
+  /// In en, this message translates to:
+  /// **'Price before VAT'**
+  String get projectMilestoneColumnPrice;
+
+  /// column heading: how far the milestone is
+  ///
+  /// In en, this message translates to:
+  /// **'State'**
+  String get projectMilestoneColumnState;
+
+  /// refusal of a day of acceptance
+  ///
+  /// In en, this message translates to:
+  /// **'That is before it was achieved.'**
+  String get projectMilestoneDayBefore;
+
+  /// refusal of a day
+  ///
+  /// In en, this message translates to:
+  /// **'The day lies outside the dates of the project.'**
+  String get projectMilestoneDayOutside;
+
+  /// refusal of a day
+  ///
+  /// In en, this message translates to:
+  /// **'The day is still to come.'**
+  String get projectMilestoneDayToCome;
+
+  /// overview: the percentage delivered
+  ///
+  /// In en, this message translates to:
+  /// **'{percent} delivered'**
+  String projectMilestoneDelivered(String percent);
+
+  /// menu entry and form title for a milestone that stands
+  ///
+  /// In en, this message translates to:
+  /// **'Change milestone'**
+  String get projectMilestoneEdit;
+
+  /// switch on time under a milestone with a price
+  ///
+  /// In en, this message translates to:
+  /// **'Invoice it beside the price'**
+  String get projectMilestoneExtra;
+
+  /// line under that switch
+  ///
+  /// In en, this message translates to:
+  /// **'Otherwise the price of the milestone includes it'**
+  String get projectMilestoneExtraHelp;
+
+  /// field and column: the day a milestone is due
+  ///
+  /// In en, this message translates to:
+  /// **'Due'**
+  String get projectMilestoneFieldDue;
+
+  /// field: the price of a milestone
+  ///
+  /// In en, this message translates to:
+  /// **'Fixed price before VAT'**
+  String get projectMilestoneFieldPrice;
+
+  /// field: the title of a milestone
+  ///
+  /// In en, this message translates to:
+  /// **'What is delivered'**
+  String get projectMilestoneFieldTitle;
+
+  /// refusal: somebody removed the milestone or the entry
+  ///
+  /// In en, this message translates to:
+  /// **'It is no longer there.'**
+  String get projectMilestoneGone;
+
+  /// after a price was set: how many time entries it includes now
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 open time entry is now part of the price and no longer billable.} other{{count} open time entries are now part of the price and no longer billable.}}'**
+  String projectMilestoneHeld(int count);
+
+  /// state of the invoice line of a milestone
+  ///
+  /// In en, this message translates to:
+  /// **'On a draft'**
+  String get projectMilestoneInReview;
+
+  /// state of the invoice line of a milestone
+  ///
+  /// In en, this message translates to:
+  /// **'Invoiced'**
+  String get projectMilestoneInvoiced;
+
+  /// refusal to remove or move the invoice line of a milestone
+  ///
+  /// In en, this message translates to:
+  /// **'This line belongs to its milestone. Open the milestone again to take it out.'**
+  String get projectMilestoneIsLine;
+
+  /// overview: the next milestone, with its day after it when it has one
+  ///
+  /// In en, this message translates to:
+  /// **'Next milestone: {title}'**
+  String projectMilestoneNext(String title);
+
+  /// heading of the work that belongs to no milestone, and the choice of none
+  ///
+  /// In en, this message translates to:
+  /// **'Without a milestone'**
+  String get projectMilestoneNone;
+
+  /// state of the invoice line of a milestone
+  ///
+  /// In en, this message translates to:
+  /// **'Not billable'**
+  String get projectMilestoneNotBillable;
+
+  /// refusal of an acceptance
+  ///
+  /// In en, this message translates to:
+  /// **'There is nothing to accept any more: it was opened again, or needs no acceptance.'**
+  String get projectMilestoneNotToAccept;
+
+  /// the milestone an entry is for
+  ///
+  /// In en, this message translates to:
+  /// **'Milestone: {title}'**
+  String projectMilestoneOf(String title);
+
+  /// why a milestone cannot be opened again, or work not moved
+  ///
+  /// In en, this message translates to:
+  /// **'It is on a draft or an invoice.'**
+  String get projectMilestoneOnDocument;
+
+  /// button: opens the draft or the invoice the milestone stands on
+  ///
+  /// In en, this message translates to:
+  /// **'Open'**
+  String get projectMilestoneOpenDocument;
+
+  /// state of a milestone
+  ///
+  /// In en, this message translates to:
+  /// **'Planned'**
+  String get projectMilestonePlanned;
+
+  /// helper under the price
+  ///
+  /// In en, this message translates to:
+  /// **'Leave it empty to invoice the work by the hour'**
+  String get projectMilestonePriceHelp;
+
+  /// why the price is closed
+  ///
+  /// In en, this message translates to:
+  /// **'It is invoiced: the price and the acceptance stand.'**
+  String get projectMilestonePriceInvoiced;
+
+  /// why the price is closed
+  ///
+  /// In en, this message translates to:
+  /// **'Its line is on a draft: the price and the acceptance stand until it is taken off.'**
+  String get projectMilestonePriceOnDraft;
+
+  /// button: replaces what was typed by what the server holds
+  ///
+  /// In en, this message translates to:
+  /// **'Show the new state'**
+  String get projectMilestoneReadAgain;
+
+  /// state of the invoice line of a milestone
+  ///
+  /// In en, this message translates to:
+  /// **'Ready to invoice'**
+  String get projectMilestoneReady;
+
+  /// field: the customer's reference for the acceptance, optional
+  ///
+  /// In en, this message translates to:
+  /// **'Reference'**
+  String get projectMilestoneReference;
+
+  /// menu entry: takes the milestone out for good
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get projectMilestoneRemove;
+
+  /// question before a milestone is removed
+  ///
+  /// In en, this message translates to:
+  /// **'Remove “{title}”?'**
+  String projectMilestoneRemoveTitle(String title);
+
+  /// menu entry: back to planned
+  ///
+  /// In en, this message translates to:
+  /// **'Open again'**
+  String get projectMilestoneReopen;
+
+  /// menu entry on an archived milestone
+  ///
+  /// In en, this message translates to:
+  /// **'Restore'**
+  String get projectMilestoneRestore;
+
+  /// button: opens the choice of the work for an invoice with the lines of this milestone ticked
+  ///
+  /// In en, this message translates to:
+  /// **'Review'**
+  String get projectMilestoneReview;
+
+  /// helper under the weight: the share it is today
+  ///
+  /// In en, this message translates to:
+  /// **'{percent} of the project'**
+  String projectMilestoneShare(String percent);
+
+  /// refusal: an archived milestone takes no work and no change
+  ///
+  /// In en, this message translates to:
+  /// **'This milestone is archived or gone. Restore it, or choose another one.'**
+  String get projectMilestoneTakesNoWork;
+
+  /// refusal to remove a milestone
+  ///
+  /// In en, this message translates to:
+  /// **'It was achieved before, or work names it. Archive it instead.'**
+  String get projectMilestoneUsed;
+
+  /// helper under the weight while none is typed
+  ///
+  /// In en, this message translates to:
+  /// **'How much of the project it is, against the other milestones'**
+  String get projectMilestoneWeightHelp;
+
+  /// the typed weight is not one the server takes
+  ///
+  /// In en, this message translates to:
+  /// **'Whole number from 1 to 1000'**
+  String get projectMilestoneWeightProblem;
+
+  /// filter that shows the archived milestones too [not a count: total]
+  ///
+  /// In en, this message translates to:
+  /// **'Archived ({total})'**
+  String projectMilestonesArchived(int total);
+
+  /// title of the empty milestones of a project
+  ///
+  /// In en, this message translates to:
+  /// **'No milestones yet'**
+  String get projectMilestonesEmpty;
+
+  /// what a milestone is for, on the empty page
+  ///
+  /// In en, this message translates to:
+  /// **'A milestone is something the project delivers by a day. Its weight says how much of the whole it is, so the project shows how far it is. One with a price becomes one line to invoice.'**
+  String get projectMilestonesEmptyHelp;
+
+  /// the part of a project's page with its milestones
+  ///
+  /// In en, this message translates to:
+  /// **'Milestones'**
+  String get projectMilestonesTab;
+
+  /// why a project cannot be closed
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 milestone with a price waits for the customer\'s acceptance.} other{{count} milestones with a price wait for the customer\'s acceptance.}}'**
+  String projectMilestonesWait(int count);
+
   /// Why a project is not closed: time of members waits for a decision
   ///
   /// In en, this message translates to:
@@ -81470,6 +81872,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'unpaid, overdue, chase'**
   String get searchWordsFunctionPaymentReminders;
+
+  /// other words people type to find the function projectMilestones, separated by commas
+  ///
+  /// In en, this message translates to:
+  /// **'milestones, percent complete, fixed price, acceptance, deliverables'**
+  String get searchWordsFunctionProjectMilestones;
 
   /// never shown: everyday words, separated by commas, that lead the search to the function "Project schedule"; words a person would type, not a translation
   ///

@@ -29811,6 +29811,14 @@
   "@featurePrivacyRecordsTitle": {
     "description": "#4534 privacy records: featurePrivacyRecordsTitle"
   },
+  "featureProjectMilestonesDesc": "Say what a project delivers and by when. Each milestone has its share of the whole, and one with a price becomes one line to invoice once it is achieved or accepted.",
+  "@featureProjectMilestonesDesc": {
+    "description": "what the feature switch projectMilestones does"
+  },
+  "featureProjectMilestonesTitle": "Project milestones",
+  "@featureProjectMilestonesTitle": {
+    "description": "the name of the feature switch projectMilestones"
+  },
   "featureProjectScheduleDesc": "Plan the tasks of a project and what waits for what. The chart shows the milestones, the end and the path that decides it.",
   "@featureProjectScheduleDesc": {
     "description": "calendar: description of the feature that plans a project's tasks and shows its critical path"
@@ -58323,6 +58331,311 @@
   "@profilesTitle": {
     "description": "Profile switcher screen (#89): one profile per workspace membership"
   },
+  "projectMilestoneAccept": "Record acceptance",
+  "@projectMilestoneAccept": {
+    "description": "button and form title"
+  },
+  "projectMilestoneAccepted": "Accepted",
+  "@projectMilestoneAccepted": {
+    "description": "state of a milestone"
+  },
+  "projectMilestoneAcceptedBy": "Accepted by",
+  "@projectMilestoneAcceptedBy": {
+    "description": "field: the name of who accepted it, optional"
+  },
+  "projectMilestoneAcceptedOn": "Accepted on",
+  "@projectMilestoneAcceptedOn": {
+    "description": "field: the day"
+  },
+  "projectMilestoneAccepts": "The customer accepts it",
+  "@projectMilestoneAccepts": {
+    "description": "switch: the milestone needs the customer's acceptance"
+  },
+  "projectMilestoneAcceptsHelp": "Its price is ready to invoice once you record the acceptance",
+  "@projectMilestoneAcceptsHelp": {
+    "description": "line under that switch"
+  },
+  "projectMilestoneAchieve": "Mark as achieved",
+  "@projectMilestoneAchieve": {
+    "description": "button and form title"
+  },
+  "projectMilestoneAchieved": "Achieved",
+  "@projectMilestoneAchieved": {
+    "description": "state of a milestone"
+  },
+  "projectMilestoneAchievedOn": "Achieved on",
+  "@projectMilestoneAchievedOn": {
+    "description": "field: the day"
+  },
+  "projectMilestoneAdd": "Add milestone",
+  "@projectMilestoneAdd": {
+    "description": "button and form title for a new milestone"
+  },
+  "projectMilestoneAddFirst": "Add the first milestone",
+  "@projectMilestoneAddFirst": {
+    "description": "button on the empty page"
+  },
+  "projectMilestoneAmountProblem": "An amount above 0 with at most {digits} decimals",
+  "@projectMilestoneAmountProblem": {
+    "description": "the typed price is not one the server takes [not a count: digits]",
+    "placeholders": {
+      "digits": {
+        "type": "int"
+      }
+    }
+  },
+  "projectMilestoneArchive": "Archive",
+  "@projectMilestoneArchive": {
+    "description": "menu entry"
+  },
+  "projectMilestoneArchived": "Archived",
+  "@projectMilestoneArchived": {
+    "description": "state of a milestone"
+  },
+  "projectMilestoneAwaiting": "Awaiting acceptance",
+  "@projectMilestoneAwaiting": {
+    "description": "state of a milestone"
+  },
+  "projectMilestoneChanged": "Somebody else changed this milestone meanwhile. What you typed is still here.",
+  "@projectMilestoneChanged": {
+    "description": "a save was refused because the milestone is at another state"
+  },
+  "projectMilestoneChoose": "Choose milestone",
+  "@projectMilestoneChoose": {
+    "description": "menu entry and form title: which milestone an entry is for"
+  },
+  "projectMilestoneColumn": "Milestone",
+  "@projectMilestoneColumn": {
+    "description": "column heading: the title of the milestone"
+  },
+  "projectMilestoneColumnInvoice": "Invoice",
+  "@projectMilestoneColumnInvoice": {
+    "description": "column heading: how far its invoice line is, and what to do next"
+  },
+  "projectMilestoneColumnPrice": "Price before VAT",
+  "@projectMilestoneColumnPrice": {
+    "description": "column heading: the fixed price"
+  },
+  "projectMilestoneColumnState": "State",
+  "@projectMilestoneColumnState": {
+    "description": "column heading: how far the milestone is"
+  },
+  "projectMilestoneDayBefore": "That is before it was achieved.",
+  "@projectMilestoneDayBefore": {
+    "description": "refusal of a day of acceptance"
+  },
+  "projectMilestoneDayOutside": "The day lies outside the dates of the project.",
+  "@projectMilestoneDayOutside": {
+    "description": "refusal of a day"
+  },
+  "projectMilestoneDayToCome": "The day is still to come.",
+  "@projectMilestoneDayToCome": {
+    "description": "refusal of a day"
+  },
+  "projectMilestoneDelivered": "{percent} delivered",
+  "@projectMilestoneDelivered": {
+    "description": "overview: the percentage delivered",
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "projectMilestoneEdit": "Change milestone",
+  "@projectMilestoneEdit": {
+    "description": "menu entry and form title for a milestone that stands"
+  },
+  "projectMilestoneExtra": "Invoice it beside the price",
+  "@projectMilestoneExtra": {
+    "description": "switch on time under a milestone with a price"
+  },
+  "projectMilestoneExtraHelp": "Otherwise the price of the milestone includes it",
+  "@projectMilestoneExtraHelp": {
+    "description": "line under that switch"
+  },
+  "projectMilestoneFieldDue": "Due",
+  "@projectMilestoneFieldDue": {
+    "description": "field and column: the day a milestone is due"
+  },
+  "projectMilestoneFieldPrice": "Fixed price before VAT",
+  "@projectMilestoneFieldPrice": {
+    "description": "field: the price of a milestone"
+  },
+  "projectMilestoneFieldTitle": "What is delivered",
+  "@projectMilestoneFieldTitle": {
+    "description": "field: the title of a milestone"
+  },
+  "projectMilestoneGone": "It is no longer there.",
+  "@projectMilestoneGone": {
+    "description": "refusal: somebody removed the milestone or the entry"
+  },
+  "projectMilestoneHeld": "{count, plural, one{1 open time entry is now part of the price and no longer billable.} other{{count} open time entries are now part of the price and no longer billable.}}",
+  "@projectMilestoneHeld": {
+    "description": "after a price was set: how many time entries it includes now",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "projectMilestoneInReview": "On a draft",
+  "@projectMilestoneInReview": {
+    "description": "state of the invoice line of a milestone"
+  },
+  "projectMilestoneInvoiced": "Invoiced",
+  "@projectMilestoneInvoiced": {
+    "description": "state of the invoice line of a milestone"
+  },
+  "projectMilestoneIsLine": "This line belongs to its milestone. Open the milestone again to take it out.",
+  "@projectMilestoneIsLine": {
+    "description": "refusal to remove or move the invoice line of a milestone"
+  },
+  "projectMilestoneNext": "Next milestone: {title}",
+  "@projectMilestoneNext": {
+    "description": "overview: the next milestone, with its day after it when it has one",
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "projectMilestoneNone": "Without a milestone",
+  "@projectMilestoneNone": {
+    "description": "heading of the work that belongs to no milestone, and the choice of none"
+  },
+  "projectMilestoneNotBillable": "Not billable",
+  "@projectMilestoneNotBillable": {
+    "description": "state of the invoice line of a milestone"
+  },
+  "projectMilestoneNotToAccept": "There is nothing to accept any more: it was opened again, or needs no acceptance.",
+  "@projectMilestoneNotToAccept": {
+    "description": "refusal of an acceptance"
+  },
+  "projectMilestoneOf": "Milestone: {title}",
+  "@projectMilestoneOf": {
+    "description": "the milestone an entry is for",
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "projectMilestoneOnDocument": "It is on a draft or an invoice.",
+  "@projectMilestoneOnDocument": {
+    "description": "why a milestone cannot be opened again, or work not moved"
+  },
+  "projectMilestoneOpenDocument": "Open",
+  "@projectMilestoneOpenDocument": {
+    "description": "button: opens the draft or the invoice the milestone stands on"
+  },
+  "projectMilestonePlanned": "Planned",
+  "@projectMilestonePlanned": {
+    "description": "state of a milestone"
+  },
+  "projectMilestonePriceHelp": "Leave it empty to invoice the work by the hour",
+  "@projectMilestonePriceHelp": {
+    "description": "helper under the price"
+  },
+  "projectMilestonePriceInvoiced": "It is invoiced: the price and the acceptance stand.",
+  "@projectMilestonePriceInvoiced": {
+    "description": "why the price is closed"
+  },
+  "projectMilestonePriceOnDraft": "Its line is on a draft: the price and the acceptance stand until it is taken off.",
+  "@projectMilestonePriceOnDraft": {
+    "description": "why the price is closed"
+  },
+  "projectMilestoneReadAgain": "Show the new state",
+  "@projectMilestoneReadAgain": {
+    "description": "button: replaces what was typed by what the server holds"
+  },
+  "projectMilestoneReady": "Ready to invoice",
+  "@projectMilestoneReady": {
+    "description": "state of the invoice line of a milestone"
+  },
+  "projectMilestoneReference": "Reference",
+  "@projectMilestoneReference": {
+    "description": "field: the customer's reference for the acceptance, optional"
+  },
+  "projectMilestoneRemove": "Remove",
+  "@projectMilestoneRemove": {
+    "description": "menu entry: takes the milestone out for good"
+  },
+  "projectMilestoneRemoveTitle": "Remove “{title}”?",
+  "@projectMilestoneRemoveTitle": {
+    "description": "question before a milestone is removed",
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "projectMilestoneReopen": "Open again",
+  "@projectMilestoneReopen": {
+    "description": "menu entry: back to planned"
+  },
+  "projectMilestoneRestore": "Restore",
+  "@projectMilestoneRestore": {
+    "description": "menu entry on an archived milestone"
+  },
+  "projectMilestoneReview": "Review",
+  "@projectMilestoneReview": {
+    "description": "button: opens the choice of the work for an invoice with the lines of this milestone ticked"
+  },
+  "projectMilestoneShare": "{percent} of the project",
+  "@projectMilestoneShare": {
+    "description": "helper under the weight: the share it is today",
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "projectMilestoneTakesNoWork": "This milestone is archived or gone. Restore it, or choose another one.",
+  "@projectMilestoneTakesNoWork": {
+    "description": "refusal: an archived milestone takes no work and no change"
+  },
+  "projectMilestoneUsed": "It was achieved before, or work names it. Archive it instead.",
+  "@projectMilestoneUsed": {
+    "description": "refusal to remove a milestone"
+  },
+  "projectMilestoneWeightHelp": "How much of the project it is, against the other milestones",
+  "@projectMilestoneWeightHelp": {
+    "description": "helper under the weight while none is typed"
+  },
+  "projectMilestoneWeightProblem": "Whole number from 1 to 1000",
+  "@projectMilestoneWeightProblem": {
+    "description": "the typed weight is not one the server takes"
+  },
+  "projectMilestonesArchived": "Archived ({total})",
+  "@projectMilestonesArchived": {
+    "description": "filter that shows the archived milestones too [not a count: total]",
+    "placeholders": {
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "projectMilestonesEmpty": "No milestones yet",
+  "@projectMilestonesEmpty": {
+    "description": "title of the empty milestones of a project"
+  },
+  "projectMilestonesEmptyHelp": "A milestone is something the project delivers by a day. Its weight says how much of the whole it is, so the project shows how far it is. One with a price becomes one line to invoice.",
+  "@projectMilestonesEmptyHelp": {
+    "description": "what a milestone is for, on the empty page"
+  },
+  "projectMilestonesTab": "Milestones",
+  "@projectMilestonesTab": {
+    "description": "the part of a project's page with its milestones"
+  },
+  "projectMilestonesWait": "{count, plural, one{1 milestone with a price waits for the customer's acceptance.} other{{count} milestones with a price wait for the customer's acceptance.}}",
+  "@projectMilestonesWait": {
+    "description": "why a project cannot be closed",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "projectOpenTime": "{count, plural, one{1 time of a member still waits for a decision.} other{{count} times of members still wait for a decision.}} Decide it first, then close the project.",
   "@projectOpenTime": {
     "description": "Why a project is not closed: time of members waits for a decision",
@@ -70342,6 +70655,10 @@
   "searchWordsFunctionPaymentReminders": "unpaid, overdue, chase",
   "@searchWordsFunctionPaymentReminders": {
     "description": "never shown: everyday words, separated by commas, that lead the search to the function \"Automatic payment reminders\"; words a person would type, not a translation"
+  },
+  "searchWordsFunctionProjectMilestones": "milestones, percent complete, fixed price, acceptance, deliverables",
+  "@searchWordsFunctionProjectMilestones": {
+    "description": "other words people type to find the function projectMilestones, separated by commas"
   },
   "searchWordsFunctionProjectSchedule": "gantt, timeline, deadline, to-do list",
   "@searchWordsFunctionProjectSchedule": {

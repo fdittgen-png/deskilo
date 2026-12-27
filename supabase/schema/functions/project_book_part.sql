@@ -16,6 +16,7 @@ declare
  after jsonb := nullif(data->'after','null');
  zone_name text := (select coalesce(nullif(x.timezone,''),'UTC') from public.workspaces x where x.id=w);
  whole_days boolean := coalesce((data->>'whole_days')::boolean,false);
+ marks boolean := public.feature_effective(w,'projectMilestones');
  first_date date; final_date date;
  last_day date; last_hour timestamptz; last_id uuid;
  page public.project_entries[];
@@ -81,9 +82,13 @@ begin
     'invoice',case when s.state is null or s.state not in ('ready','not_billable') then b.invoice end)
    ||case when s.state is null then '{}' else jsonb_build_object('state',s.state) end
    ||case when buys then jsonb_build_object('supplier',b.supplier,'cost',b.cost,'cost_net',b.cost_net,'bill',b.bill) else '{}' end
+   ||case when marks and b.milestone is not null then jsonb_build_object('milestone',b.milestone) else '{}' end
    ||case when b.reservation is null then '{}' else public.project_entry_booking(w,b.reservation,b.at_time,b.minutes) end order by b.ordinality),'[]')
   into answer from unnest(page) with ordinality b cross join lateral (select states->>b.id::text state) s;
  return jsonb_build_object('entries',answer,'next',next,'total',in_all)
+  ||case when marks and op='dated' and whole_days and after is null then jsonb_build_object('milestones',(select coalesce(jsonb_agg(jsonb_build_object('id',m.id,'project',m.project,
+     'title',m.title,'due',m.due,'state',public.project_milestone_state(m)) order by m.due,m.created_datetime,m.id),'[]') from public.project_milestones m
+    where m.workspace_id=w and m.due between first_date and final_date and m.archived_on is null)) else '{}' end
   -- what each supplier asked last for an hour, on whatever project: a new time of theirs begins with it
   ||case when buys and op='entries' and after is null then jsonb_build_object('last_costs',(select coalesce(jsonb_object_agg(l.supplier,l.cost_net),'{}')
     from (select distinct on (b.supplier) b.supplier,b.cost_net from public.project_entries b

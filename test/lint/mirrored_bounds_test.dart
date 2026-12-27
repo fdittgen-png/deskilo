@@ -163,7 +163,7 @@ const _mirrors = <Mirror>[
   Mirror('TextLimits.declineReason (decline_event_v1)', _text, 'declineReason', r'char_length\(v_words\) > (\d+)', migration: '1407'),
   // the widths of a project's task, as its form counts them and its table refuses them
   Mirror('TextLimits.projectTaskTitle (project_tasks.title)', _text, 'projectTaskTitle',
-      r'title text not null check\(length\(trim\(title\)\) between 1 and (\d+)\)'),
+      r'title text not null check\(length\(trim\(title\)\) between 1 and (\d+)\)', migration: '1360'),
   Mirror('TextLimits.projectTaskPhase (project_tasks.phase)', _text, 'projectTaskPhase',
       r"phase text not null default '' check\(length\(phase\)<=(\d+)\)"),
   Mirror('BiSavedView.maxName (0588)', 'lib/features/workspace/domain/bi_saved_view.dart', 'maxName',

@@ -87,5 +87,5 @@ begin
    'margin',case when c.with_vat=0 then s.done+o.invoiced-c.net end,
    'cost_state',case when c.net>p.cost_budget*minor then 'over' when p.cost_budget is not null then 'within' end) else '{}' end
   into answer from sales s,costs c,orders o;
- return jsonb_strip_nulls(answer); -- what nobody planned, and a margin that would be wrong, have no key
+ return jsonb_strip_nulls(answer||public.project_milestone_figures(w,p.id)); -- what nobody planned, and a margin that would be wrong, have no key
 end $function$

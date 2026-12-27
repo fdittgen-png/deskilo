@@ -8803,7 +8803,7 @@ Lei crea un progetto per un cliente, registra il lavoro svolto e vede quanto ren
 
 **Da sapere**
 
-- **La pagina di un progetto ha tre schede.** **Panoramica**: a che punto è il progetto. **Lavoro**: tutto ciò che è stato registrato, con i pulsanti per aggiungere. **Team**: il cliente, chi guida il progetto, i membri e i fornitori. Su uno schermo ampio la pagina si apre accanto all'elenco.
+- **La pagina di un progetto ha tre schede.** **Panoramica**: a che punto è il progetto. **Lavoro**: tutto ciò che è stato registrato, con i pulsanti per aggiungere. **Team**: il cliente, chi guida il progetto, i membri e i fornitori. Su uno schermo ampio la pagina si apre accanto all'elenco. Finché **Traguardi del progetto** è attivo, ce n'è una quarta: [Traguardi](help:user.invoicing.project-milestones).
 
 ![](assets/help/images/user-invoicing-project-overview.it.b6547715b.jpg)
 
@@ -8900,6 +8900,33 @@ Vuole sapere quando un progetto può finire e quale attività lo decide. La pian
 - La pianificazione c'è non appena **Pianificazione dei progetti** è attiva, in [Funzionalità](app:/features). **Salva come file di calendario** passa i suoi giorni a Outlook, Calendario Apple o Google Calendar.
 
 **Vedi anche:** [Seguire un progetto cliente](help:user.invoicing.projects) · [Giorno, settimana, mese ed elenco nel Calendario](help:user.reserve.calendar-views)
+
+### Traguardi e prezzi fissi
+
+**Destinatari:** Proprietario · Amministratore fatturazione
+
+Ha concordato con un cliente che cosa consegna un progetto ed entro quando, forse ogni parte a un prezzo fisso. I traguardi dicono quanto è consegnato e portano il prezzo su una fattura quando la parte è finita.
+
+**Passaggi**
+
+1. Attivi **Traguardi del progetto** in [Funzioni](app:/features). La pagina di un progetto ha allora la scheda **Traguardi**.
+2. Apra un progetto, tocchi **Traguardi**, poi **Aggiungi il primo traguardo**.
+3. Dica in **Cosa si consegna** di che cosa si tratta. Il giorno in **Scadenza** è compreso nelle date del progetto; può ometterlo.
+4. Gli dia un **Peso**, un numero intero. La riga sotto dice quale percentuale del progetto è oggi.
+5. Se ha concordato un prezzo, inserisca il **Prezzo fisso IVA esclusa**. Attivi **Il cliente lo accetta** se nulla si fattura prima del sì del cliente.
+6. Quando è finito, tocchi **Segna come raggiunto** e poi, se il cliente lo accetta, **Registra accettazione**. Tocchi quindi **Controlla** per portare il prezzo su una fattura.
+
+**Da sapere**
+
+- **Quanto è consegnato.** La panoramica mostra il peso dei traguardi raggiunti rispetto al peso di tutti e quale viene dopo. Un traguardo con il triplo del peso conta il triplo.
+- **Che cosa comprende il prezzo.** Il tempo registrato per un traguardo con un prezzo fa parte di quel prezzo e non si fattura. Attivi **Fatturalo oltre al prezzo** per un'ora che si aggiunge. Se fissa un prezzo più tardi, l'app dice quante ore aperte ne fanno ora parte.
+- **Per quale traguardo è un lavoro.** Lo chiede il modulo di un nuovo tempo, evento o vendita. Per un lavoro già registrato tocchi **Scegli traguardo** sulla sua scheda. La scelta di ciò che va in fattura elenca il lavoro per traguardo.
+- **Una volta su una bozza o una fattura**, il prezzo e l'accettazione restano come sono. Tolga la riga dalla bozza per cambiarli.
+- **Riapri** annulla il raggiungimento. **Archivia** mette da parte un traguardo, **Ripristina** lo riporta. **Rimuovi** c'è solo finché non è mai stato raggiunto e nessun lavoro lo nomina.
+- **Chiudere il progetto.** Finché un traguardo con un prezzo attende il cliente, il progetto resta aperto e lo dice.
+- Un traguardo con un giorno compare anche nel calendario, per chi fattura, e come segno nella **Pianificazione**. Le tappe che lì pianifica come attività sono cosa a parte: decidono quando finisce il progetto.
+
+**Vedi anche:** [Seguire un progetto cliente](help:user.invoicing.projects) · [Pianificare un progetto](help:user.invoicing.project-schedule)
 
 ### Seguire una fattura
 

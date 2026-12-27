@@ -305,6 +305,7 @@ const Map<WorkspaceFeature, FeatureAssessment> featureAssessments = {
   WorkspaceFeature.dataTakeOn: _ownerBeta,
   WorkspaceFeature.deliveryCharges: _ownerBeta,
   WorkspaceFeature.projectTime: _ownerBeta,
+  WorkspaceFeature.projectMilestones: _ownerBeta,
   WorkspaceFeature.stockRecipes: _ownerBeta,
   WorkspaceFeature.customerItemCodes: _ownerBeta,
   WorkspaceFeature.interWorkspaceOrders: _ownerBeta,

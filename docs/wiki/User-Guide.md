@@ -9252,7 +9252,7 @@ You make a project for a customer, record the work done on it, and see what it s
 
 **Good to know**
 
-- **The page of a project has three tabs.** **Overview**: where the project stands. **Work**: everything recorded, with the buttons to add. **Team**: the customer, who leads the project, the members and the suppliers. On a wide screen the page opens beside the list.
+- **The page of a project has three tabs.** **Overview**: where the project stands. **Work**: everything recorded, with the buttons to add. **Team**: the customer, who leads the project, the members and the suppliers. On a wide screen the page opens beside the list. While **Project milestones** is on, there is a fourth: [Milestones](#milestones-and-fixed-prices).
 
 <p><img src="images/user-invoicing-project-overview.en.b6547715b.jpg" width="280"></p>
 
@@ -9351,6 +9351,34 @@ You want to know when a project can end, and which task decides it. The schedule
 - The schedule is there once **Project schedule** is on, under [Features](https://fdittgen-png.github.io/deskilo/#/features). **Save as calendar file** hands its days to Outlook, Apple Calendar or Google Calendar.
 
 **See also:** [Run a customer project](#run-a-customer-project) · [Day, week, month and list in the Calendar](#day-week-month-and-list-in-the-calendar)
+
+<!-- anchor: user.invoicing.project-milestones -->
+### Milestones and fixed prices
+
+**Audience:** Owner · Billing administrator
+
+You agreed with a customer what a project delivers and by when, perhaps each part for a fixed price. Milestones say how much is delivered, and put the price on an invoice once the part is done.
+
+**Steps**
+
+1. Switch on **Project milestones** under [Features](https://fdittgen-png.github.io/deskilo/#/features). A project's page then has the tab **Milestones**.
+2. Open a project, tap **Milestones**, then **Add the first milestone**.
+3. Say under **What is delivered** what it is. The day under **Due** lies within the dates of the project; you may leave it out.
+4. Give it a **Weight**, a whole number. The line below says how many percent of the project that is today.
+5. If you agreed a price, enter the **Fixed price before VAT**. Switch on **The customer accepts it** when nothing is invoiced before the customer says yes.
+6. When it is done, tap **Mark as achieved**, and later **Record acceptance** if the customer accepts it. Then tap **Review** to put the price on an invoice.
+
+**Good to know**
+
+- **How much is delivered.** The overview shows the weight of the milestones achieved against the weight of all, and which one comes next. A milestone with three times the weight counts three times as much.
+- **What the price includes.** Time recorded for a milestone with a price belongs to that price and is not billed. Switch on **Invoice it beside the price** for an hour that comes on top. When you set a price later, the app says how many open hours now belong to it.
+- **Which work it is for.** The form of new time, events and sales asks for the milestone. For work that stands, tap **Choose milestone** on its card. The choice of what goes on an invoice lists the work by milestone.
+- **Once it is on a draft or an invoice**, the price and the acceptance stay as they are. Take it off the draft to change them.
+- **Open again** takes an achievement back. **Archive** puts a milestone aside, **Restore** brings it back. **Remove** is there only while it was never achieved and no work names it.
+- **Closing the project.** While a milestone with a price waits for the customer, the project stays open and says so.
+- A milestone with a day also stands in the calendar for whoever invoices, and as a mark on the **Schedule**. The milestones you plan as tasks there are separate: they decide when the project ends.
+
+**See also:** [Run a customer project](#run-a-customer-project) · [Plan a project](#plan-a-project)
 
 <!-- anchor: user.invoicing.open -->
 ### Follow one invoice

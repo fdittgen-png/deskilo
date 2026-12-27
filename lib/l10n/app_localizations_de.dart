@@ -22390,6 +22390,13 @@ class AppLocalizationsDe extends AppLocalizations {
   String get featurePrivacyRecordsTitle => 'Datenschutzverzeichnisse';
 
   @override
+  String get featureProjectMilestonesDesc =>
+      'Legen Sie fest, was ein Projekt liefert und bis wann. Jeder Meilenstein hat seinen Anteil am Ganzen, und einer mit Preis wird zu einer Rechnungszeile, sobald er erreicht oder abgenommen ist.';
+
+  @override
+  String get featureProjectMilestonesTitle => 'Projekt-Meilensteine';
+
+  @override
   String get featureProjectScheduleDesc =>
       'Planen Sie die Aufgaben eines Projekts und was worauf wartet. Das Diagramm zeigt die Meilensteine, das Ende und den Weg, der es bestimmt.';
 
@@ -44211,6 +44218,246 @@ class AppLocalizationsDe extends AppLocalizations {
   String get profilesTitle => 'Profile';
 
   @override
+  String get projectMilestoneAccept => 'Abnahme eintragen';
+
+  @override
+  String get projectMilestoneAccepted => 'Abgenommen';
+
+  @override
+  String get projectMilestoneAcceptedBy => 'Abgenommen von';
+
+  @override
+  String get projectMilestoneAcceptedOn => 'Abgenommen am';
+
+  @override
+  String get projectMilestoneAccepts => 'Der Kunde nimmt ihn ab';
+
+  @override
+  String get projectMilestoneAcceptsHelp =>
+      'Der Preis ist abrechenbar, sobald Sie die Abnahme eintragen';
+
+  @override
+  String get projectMilestoneAchieve => 'Als erreicht eintragen';
+
+  @override
+  String get projectMilestoneAchieved => 'Erreicht';
+
+  @override
+  String get projectMilestoneAchievedOn => 'Erreicht am';
+
+  @override
+  String get projectMilestoneAdd => 'Meilenstein anlegen';
+
+  @override
+  String get projectMilestoneAddFirst => 'Ersten Meilenstein anlegen';
+
+  @override
+  String projectMilestoneAmountProblem(int digits) {
+    return 'Ein Betrag über 0 mit höchstens $digits Nachkommastellen';
+  }
+
+  @override
+  String get projectMilestoneArchive => 'Archivieren';
+
+  @override
+  String get projectMilestoneArchived => 'Archiviert';
+
+  @override
+  String get projectMilestoneAwaiting => 'Wartet auf Abnahme';
+
+  @override
+  String get projectMilestoneChanged =>
+      'Jemand anderes hat diesen Meilenstein inzwischen geändert. Ihre Eingaben stehen noch hier.';
+
+  @override
+  String get projectMilestoneChoose => 'Meilenstein wählen';
+
+  @override
+  String get projectMilestoneColumn => 'Meilenstein';
+
+  @override
+  String get projectMilestoneColumnInvoice => 'Rechnung';
+
+  @override
+  String get projectMilestoneColumnPrice => 'Preis ohne USt';
+
+  @override
+  String get projectMilestoneColumnState => 'Stand';
+
+  @override
+  String get projectMilestoneDayBefore => 'Das ist, bevor er erreicht wurde.';
+
+  @override
+  String get projectMilestoneDayOutside =>
+      'Der Tag liegt außerhalb der Projektdaten.';
+
+  @override
+  String get projectMilestoneDayToCome => 'Der Tag liegt noch vor uns.';
+
+  @override
+  String projectMilestoneDelivered(String percent) {
+    return '$percent geliefert';
+  }
+
+  @override
+  String get projectMilestoneEdit => 'Meilenstein ändern';
+
+  @override
+  String get projectMilestoneExtra => 'Neben dem Preis abrechnen';
+
+  @override
+  String get projectMilestoneExtraHelp =>
+      'Sonst ist es im Preis des Meilensteins enthalten';
+
+  @override
+  String get projectMilestoneFieldDue => 'Fällig am';
+
+  @override
+  String get projectMilestoneFieldPrice => 'Festpreis ohne USt';
+
+  @override
+  String get projectMilestoneFieldTitle => 'Was geliefert wird';
+
+  @override
+  String get projectMilestoneGone => 'Er ist nicht mehr da.';
+
+  @override
+  String projectMilestoneHeld(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count offene Zeiteinträge gehören jetzt zum Preis und sind nicht mehr abrechenbar.',
+      one: '1 offener Zeiteintrag gehört jetzt zum Preis und ist nicht mehr abrechenbar.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get projectMilestoneInReview => 'Auf einem Entwurf';
+
+  @override
+  String get projectMilestoneInvoiced => 'Abgerechnet';
+
+  @override
+  String get projectMilestoneIsLine =>
+      'Diese Zeile gehört zu ihrem Meilenstein. Öffnen Sie ihn wieder, um sie zu entfernen.';
+
+  @override
+  String projectMilestoneNext(String title) {
+    return 'Nächster Meilenstein: $title';
+  }
+
+  @override
+  String get projectMilestoneNone => 'Ohne Meilenstein';
+
+  @override
+  String get projectMilestoneNotBillable => 'Nicht abrechenbar';
+
+  @override
+  String get projectMilestoneNotToAccept =>
+      'Es gibt nichts mehr abzunehmen: Er wurde wieder geöffnet oder braucht keine Abnahme.';
+
+  @override
+  String projectMilestoneOf(String title) {
+    return 'Meilenstein: $title';
+  }
+
+  @override
+  String get projectMilestoneOnDocument =>
+      'Er steht auf einem Entwurf oder einer Rechnung.';
+
+  @override
+  String get projectMilestoneOpenDocument => 'Öffnen';
+
+  @override
+  String get projectMilestonePlanned => 'Geplant';
+
+  @override
+  String get projectMilestonePriceHelp =>
+      'Leer lassen, um die Arbeit nach Stunden abzurechnen';
+
+  @override
+  String get projectMilestonePriceInvoiced =>
+      'Er ist abgerechnet: Preis und Abnahme bleiben.';
+
+  @override
+  String get projectMilestonePriceOnDraft =>
+      'Die Zeile steht auf einem Entwurf: Preis und Abnahme bleiben, bis sie dort entfernt ist.';
+
+  @override
+  String get projectMilestoneReadAgain => 'Neuen Stand zeigen';
+
+  @override
+  String get projectMilestoneReady => 'Abrechenbar';
+
+  @override
+  String get projectMilestoneReference => 'Referenz';
+
+  @override
+  String get projectMilestoneRemove => 'Entfernen';
+
+  @override
+  String projectMilestoneRemoveTitle(String title) {
+    return '„$title“ entfernen?';
+  }
+
+  @override
+  String get projectMilestoneReopen => 'Wieder öffnen';
+
+  @override
+  String get projectMilestoneRestore => 'Wiederherstellen';
+
+  @override
+  String get projectMilestoneReview => 'Prüfen';
+
+  @override
+  String projectMilestoneShare(String percent) {
+    return '$percent des Projekts';
+  }
+
+  @override
+  String get projectMilestoneTakesNoWork =>
+      'Dieser Meilenstein ist archiviert oder nicht mehr da. Stellen Sie ihn wieder her oder wählen Sie einen anderen.';
+
+  @override
+  String get projectMilestoneUsed =>
+      'Er wurde schon einmal erreicht, oder Arbeit gehört zu ihm. Archivieren Sie ihn stattdessen.';
+
+  @override
+  String get projectMilestoneWeightHelp =>
+      'Wie viel des Projekts er ist, gemessen an den anderen Meilensteinen';
+
+  @override
+  String get projectMilestoneWeightProblem => 'Ganze Zahl von 1 bis 1000';
+
+  @override
+  String projectMilestonesArchived(int total) {
+    return 'Archiviert ($total)';
+  }
+
+  @override
+  String get projectMilestonesEmpty => 'Noch keine Meilensteine';
+
+  @override
+  String get projectMilestonesEmptyHelp =>
+      'Ein Meilenstein ist etwas, das das Projekt bis zu einem Tag liefert. Sein Gewicht sagt, wie viel des Ganzen er ist; so zeigt das Projekt, wie weit es ist. Einer mit Preis wird eine Zeile zum Abrechnen.';
+
+  @override
+  String get projectMilestonesTab => 'Meilensteine';
+
+  @override
+  String projectMilestonesWait(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Meilensteine mit Preis warten auf die Abnahme des Kunden.',
+      one: '1 Meilenstein mit Preis wartet auf die Abnahme des Kunden.',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String projectOpenTime(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -53695,6 +53942,10 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get searchWordsFunctionPaymentReminders =>
       'überfällig, unbezahlt, mahnung';
+
+  @override
+  String get searchWordsFunctionProjectMilestones =>
+      'Meilensteine, Fortschritt, Festpreis, Abnahme, Lieferung';
 
   @override
   String get searchWordsFunctionProjectSchedule =>

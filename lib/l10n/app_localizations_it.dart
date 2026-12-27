@@ -22343,6 +22343,13 @@ class AppLocalizationsIt extends AppLocalizations {
   String get featurePrivacyRecordsTitle => 'Registri della privacy';
 
   @override
+  String get featureProjectMilestonesDesc =>
+      'Indichi che cosa consegna un progetto ed entro quando. Ogni traguardo ha la sua parte del totale, e uno con un prezzo diventa una riga da fatturare quando è raggiunto o accettato.';
+
+  @override
+  String get featureProjectMilestonesTitle => 'Traguardi del progetto';
+
+  @override
   String get featureProjectScheduleDesc =>
       'Pianifichi le attività di un progetto e che cosa dipende da che cosa. Il diagramma mostra le tappe, la fine e il percorso che la determina.';
 
@@ -44152,6 +44159,246 @@ class AppLocalizationsIt extends AppLocalizations {
   String get profilesTitle => 'Profili';
 
   @override
+  String get projectMilestoneAccept => 'Registra accettazione';
+
+  @override
+  String get projectMilestoneAccepted => 'Accettato';
+
+  @override
+  String get projectMilestoneAcceptedBy => 'Accettato da';
+
+  @override
+  String get projectMilestoneAcceptedOn => 'Accettato il';
+
+  @override
+  String get projectMilestoneAccepts => 'Il cliente lo accetta';
+
+  @override
+  String get projectMilestoneAcceptsHelp =>
+      'Il prezzo è pronto da fatturare quando registri l\'accettazione';
+
+  @override
+  String get projectMilestoneAchieve => 'Segna come raggiunto';
+
+  @override
+  String get projectMilestoneAchieved => 'Raggiunto';
+
+  @override
+  String get projectMilestoneAchievedOn => 'Raggiunto il';
+
+  @override
+  String get projectMilestoneAdd => 'Aggiungi traguardo';
+
+  @override
+  String get projectMilestoneAddFirst => 'Aggiungi il primo traguardo';
+
+  @override
+  String projectMilestoneAmountProblem(int digits) {
+    return 'Un importo maggiore di 0 con al massimo $digits decimali';
+  }
+
+  @override
+  String get projectMilestoneArchive => 'Archivia';
+
+  @override
+  String get projectMilestoneArchived => 'Archiviato';
+
+  @override
+  String get projectMilestoneAwaiting => 'In attesa di accettazione';
+
+  @override
+  String get projectMilestoneChanged =>
+      'Qualcun altro ha modificato questo traguardo nel frattempo. Quello che ha scritto è ancora qui.';
+
+  @override
+  String get projectMilestoneChoose => 'Scegli traguardo';
+
+  @override
+  String get projectMilestoneColumn => 'Traguardo';
+
+  @override
+  String get projectMilestoneColumnInvoice => 'Fattura';
+
+  @override
+  String get projectMilestoneColumnPrice => 'Prezzo IVA esclusa';
+
+  @override
+  String get projectMilestoneColumnState => 'Stato';
+
+  @override
+  String get projectMilestoneDayBefore => 'È prima che fosse raggiunto.';
+
+  @override
+  String get projectMilestoneDayOutside =>
+      'Il giorno è fuori dalle date del progetto.';
+
+  @override
+  String get projectMilestoneDayToCome => 'Il giorno deve ancora arrivare.';
+
+  @override
+  String projectMilestoneDelivered(String percent) {
+    return '$percent consegnato';
+  }
+
+  @override
+  String get projectMilestoneEdit => 'Modifica traguardo';
+
+  @override
+  String get projectMilestoneExtra => 'Fatturalo oltre al prezzo';
+
+  @override
+  String get projectMilestoneExtraHelp =>
+      'Altrimenti è compreso nel prezzo del traguardo';
+
+  @override
+  String get projectMilestoneFieldDue => 'Scadenza';
+
+  @override
+  String get projectMilestoneFieldPrice => 'Prezzo fisso IVA esclusa';
+
+  @override
+  String get projectMilestoneFieldTitle => 'Cosa si consegna';
+
+  @override
+  String get projectMilestoneGone => 'Non c\'è più.';
+
+  @override
+  String projectMilestoneHeld(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count tempi aperti fanno ora parte del prezzo e non sono più fatturabili.',
+      one: '1 tempo aperto fa ora parte del prezzo e non è più fatturabile.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get projectMilestoneInReview => 'Su una bozza';
+
+  @override
+  String get projectMilestoneInvoiced => 'Fatturato';
+
+  @override
+  String get projectMilestoneIsLine =>
+      'Questa riga appartiene al suo traguardo. Riapri il traguardo per toglierla.';
+
+  @override
+  String projectMilestoneNext(String title) {
+    return 'Prossimo traguardo: $title';
+  }
+
+  @override
+  String get projectMilestoneNone => 'Senza traguardo';
+
+  @override
+  String get projectMilestoneNotBillable => 'Non fatturabile';
+
+  @override
+  String get projectMilestoneNotToAccept =>
+      'Non c\'è più nulla da accettare: è stato riaperto o non richiede accettazione.';
+
+  @override
+  String projectMilestoneOf(String title) {
+    return 'Traguardo: $title';
+  }
+
+  @override
+  String get projectMilestoneOnDocument => 'È su una bozza o una fattura.';
+
+  @override
+  String get projectMilestoneOpenDocument => 'Apri';
+
+  @override
+  String get projectMilestonePlanned => 'Pianificato';
+
+  @override
+  String get projectMilestonePriceHelp =>
+      'Lascia vuoto per fatturare il lavoro a ore';
+
+  @override
+  String get projectMilestonePriceInvoiced =>
+      'È fatturato: prezzo e accettazione restano.';
+
+  @override
+  String get projectMilestonePriceOnDraft =>
+      'La sua riga è su una bozza: prezzo e accettazione restano finché non viene tolta.';
+
+  @override
+  String get projectMilestoneReadAgain => 'Mostra il nuovo stato';
+
+  @override
+  String get projectMilestoneReady => 'Pronto da fatturare';
+
+  @override
+  String get projectMilestoneReference => 'Riferimento';
+
+  @override
+  String get projectMilestoneRemove => 'Rimuovi';
+
+  @override
+  String projectMilestoneRemoveTitle(String title) {
+    return 'Rimuovere “$title”?';
+  }
+
+  @override
+  String get projectMilestoneReopen => 'Riapri';
+
+  @override
+  String get projectMilestoneRestore => 'Ripristina';
+
+  @override
+  String get projectMilestoneReview => 'Controlla';
+
+  @override
+  String projectMilestoneShare(String percent) {
+    return '$percent del progetto';
+  }
+
+  @override
+  String get projectMilestoneTakesNoWork =>
+      'Questo traguardo è archiviato o non c\'è più. Ripristinalo o scegline un altro.';
+
+  @override
+  String get projectMilestoneUsed =>
+      'È già stato raggiunto, o c\'è lavoro collegato. Archivialo invece.';
+
+  @override
+  String get projectMilestoneWeightHelp =>
+      'Quanta parte del progetto rappresenta, rispetto agli altri traguardi';
+
+  @override
+  String get projectMilestoneWeightProblem => 'Numero intero da 1 a 1000';
+
+  @override
+  String projectMilestonesArchived(int total) {
+    return 'Archiviati ($total)';
+  }
+
+  @override
+  String get projectMilestonesEmpty => 'Ancora nessun traguardo';
+
+  @override
+  String get projectMilestonesEmptyHelp =>
+      'Un traguardo è qualcosa che il progetto consegna entro un giorno. Il suo peso dice quanta parte del totale rappresenta, così il progetto mostra a che punto è. Uno con un prezzo diventa una riga da fatturare.';
+
+  @override
+  String get projectMilestonesTab => 'Traguardi';
+
+  @override
+  String projectMilestonesWait(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count traguardi con un prezzo attendono l\'accettazione del cliente.',
+      one: '1 traguardo con un prezzo attende l\'accettazione del cliente.',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String projectOpenTime(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -53615,6 +53862,10 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get searchWordsFunctionPaymentReminders =>
       'scaduto, non pagato, insoluto';
+
+  @override
+  String get searchWordsFunctionProjectMilestones =>
+      'traguardi, milestone, avanzamento, prezzo fisso, accettazione, consegne';
 
   @override
   String get searchWordsFunctionProjectSchedule =>
