@@ -2,6 +2,7 @@
 //
 // The page of the kinds of delivery charge: who may change them, what a save sends, and where a refusal stands.
 import 'package:deskilo/app/master_data/master_data_kinds.dart';
+import 'package:deskilo/core/codes/dk_code.dart';
 import 'package:deskilo/features/money/domain/charge_code.dart';
 import 'package:deskilo/features/money/presentation/screens/charge_codes_screen.dart';
 import 'package:deskilo/features/money/providers/charge_code_providers.dart';
@@ -122,7 +123,7 @@ void main() {
     await _tap(tester, 'charge-code-vat-own');
     await _tap(tester, 'charge-code-rate');
     await _tap(tester, 'charge-code-rate-r-55');
-    codes.failNext = const PostgrestException(message: 'refused', code: 'DKQ06', details: 'vat_with');
+    codes.failNext = const PostgrestException(message: 'refused', code: DkCode.dkq06, details: 'vat_with');
     await _tap(tester, 'charge-code-save');
     expect(find.descendant(of: find.byKey(const ValueKey('charge-code-with')), matching: find.text(_en.chargeCodeWithInvalid)), findsOneWidget);
     expect(codes.codes.singleWhere((c) => c.code == 'PACKING').vatRateId, isNull);

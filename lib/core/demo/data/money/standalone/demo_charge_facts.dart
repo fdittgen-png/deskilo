@@ -2,11 +2,14 @@
 //
 // What an invoice of the Demo says of its delivery charges, by the server's rules (`invoice_charge_fact`,
 // `invoice_charges_settled`): each names its code and whether it goes with the goods of the same invoice.
-import 'package:deskilo/features/money/domain/charge_code.dart' show ChargeGoesWith;
-import 'package:deskilo/features/money/domain/standalone_line.dart';
+import 'package:deskilo_invoice_model/deskilo_invoice_model.dart' show uncl5305ReverseCharge;
+import 'package:meta/meta.dart';
+
+import 'demo_standalone_domain.dart';
 
 /// The `charge` of the invoice line made from [line], one of the typed [lines]; null for a line that is no charge. It goes with
 /// the goods only where the document has some: beside services alone it is one more service.
+@visibleForTesting
 Map<String, Object?>? demoChargeFact(StandaloneLine line, Iterable<StandaloneLine> lines) {
   final charge = line.charge;
   if (charge == null || line.supply != 'general') return null;
@@ -35,8 +38,9 @@ bool demoChargeOfGoods(Map<Object?, Object?> line, List<StandaloneLine> typed) {
 /// taken off another kind than it was asked for.
 List<Map<String, Object?>> demoChargesSettled(List<Map<String, Object?>> lines, List<Map<String, Object?>> deposit) {
   Map<Object?, Object?> facts(Map<String, Object?> l) => l['commercial']! as Map;
+  // as `InvoiceLine.isWorkAbroad` reads a line
   bool abroad(Map<String, Object?> l) =>
-      const ['AE', 'G'].contains(l['vat_category']) && '${facts(l)['place_country'] ?? ''}'.isNotEmpty;
+      const {uncl5305ReverseCharge, 'G'}.contains(l['vat_category']) && '${facts(l)['place_country'] ?? ''}'.isNotEmpty;
   final goods = lines.any((l) => facts(l)['supply'] == 'goods' && !abroad(l));
   final counted = deposit.every((l) => (facts(l)['deposit'] as Map?)?['charges'] == ChargeGoesWith.goods.wire);
   if (goods && counted) return lines;

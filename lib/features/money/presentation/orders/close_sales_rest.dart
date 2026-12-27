@@ -5,11 +5,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/failure/app_failure.dart';
+import '../../../../core/failure/problem_report.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/realtime/saved_to.dart';
 import '../../../../core/state/settled_value.dart';
 import '../../../../core/text/text_limits.dart';
+import '../../../../core/trace/refusal_text.dart';
 import '../../../../core/ui/async_read_body.dart';
 import '../../domain/customer_order.dart';
 import '../../providers/customer_order_providers.dart';
@@ -63,7 +65,10 @@ Future<void> showCloseSalesRestSheet(
           refusal.kind == OrderRefusalKind.stale
               ? l10n.orderRestTotalChanged
               : orderRefusalText(l10n, refusal, format: format),
-        _ => l10n.orderUnreached,
+        CommandRefused(:final refusal) =>
+          knownRefusalText(l10n, refusal.cause ?? refusal) ?? causeUnknown(l10n, l10n.failureNothingSaved),
+        CommandHeld() => l10n.validationSentForApproval,
+        CommandUnreached() => l10n.orderUnreached,
       };
     },
   );
@@ -76,14 +81,14 @@ Future<void> showCloseSalesRestSheet(
   final read = ref.watch(orderRestPreviewProvider(key));
   if (read.isCurrent) {
     final rest = read.requireValue;
-    String money(int minor) => format.money(minor, currency: rest.currency);
+    String amount(int minor) => format.money(minor, currency: rest.currency);
     return (
       ready: true,
       shown: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(l10n.orderRestTotalNow(money(rest.totalBefore)), key: const ValueKey('close-rest-total-now')),
-          Text(l10n.orderRestTotalAfter(money(rest.totalAfter)), key: const ValueKey('close-rest-total-after')),
+          Text(l10n.orderRestTotalNow(amount(rest.totalBefore)), key: const ValueKey('close-rest-total-now')),
+          Text(l10n.orderRestTotalAfter(amount(rest.totalAfter)), key: const ValueKey('close-rest-total-after')),
         ],
       ),
     );

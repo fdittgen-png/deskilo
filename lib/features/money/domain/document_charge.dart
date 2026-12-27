@@ -7,6 +7,8 @@ import 'package:meta/meta.dart';
 
 import 'charge_code.dart' show ChargeGoesWith;
 
+export 'charge_code.dart' show ChargeGoesWith;
+
 /// The `charge` key of a line. The server splits one charge over the VAT rates of the goods; its lines share [group].
 @immutable
 class DocumentCharge {
