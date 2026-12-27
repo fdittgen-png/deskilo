@@ -52,8 +52,12 @@ class DemoDocumentCharges {
     List<StandaloneLine> sent, {
     required String currency,
   }) async {
-    final known = await codes(document.workspaceId);
-    final lines = [for (final l in _known(document, sent)) if (l.charge?.auto != true) _chosen(l, known)];
+    var lines = [for (final l in _known(document, sent)) if (l.charge?.auto != true) l];
+    // the codes are asked for only where a line is a charge: a document without one is saved without them
+    if (lines.any((l) => l.charge != null)) {
+      final known = await codes(document.workspaceId);
+      lines = [for (final l in lines) _chosen(l, known)];
+    }
     if (!on()) return _plain(lines);
     final header = document.header;
     final goods = _bearing(_plain(lines));
@@ -67,7 +71,7 @@ class DemoDocumentCharges {
     final net = demoFrozenTotal([for (final l in goods) demoFrozenLine(l, vatPercent: 0, currency: currency)]);
     final declined = DocumentCharge.declinedOf(header[DocumentCharge.declinedKey]) ?? const <String>[];
     final out = [...lines];
-    for (final code in known) {
+    for (final code in await codes(document.workspaceId)) {
       if (!code.active || !code.auto || declined.any((c) => _same(c, code.code))) continue;
       if (code.freeFromMinor case final free? when net >= free) continue;
       final had = document.stored.where((l) => l.charge?.auto == true && _same(l.charge!.code, code.code)).firstOrNull;
