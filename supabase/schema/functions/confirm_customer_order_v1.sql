@@ -15,6 +15,7 @@ declare
   v_currency text;
 begin
   v_actor := public.customer_order_actor(p_workspace_id);
+  perform public.interworkspace_hold(p_workspace_id, p_order_id, null);
   select * into v_o from public.customer_orders
    where id = p_order_id and workspace_id = p_workspace_id for update;
   if v_o.id is null then raise exception 'unknown order' using errcode = 'DKQ01'; end if;

@@ -3713,6 +3713,7 @@ Wenn ein Kunde, ein Lieferant oder eine Lehrkraft von Ihnen ein Unternehmen ist,
 - **Deren Angaben.** Steht im Datensatz etwas anderes, als das Unternehmen über sich angibt, erscheint **Die eigenen Angaben des Unternehmens weichen ab**, mit beiden Angaben nebeneinander. **Deren Angaben übernehmen** speichert sie in Ihrem Datensatz; von selbst ändert sich nichts. Eine ausgestellte Rechnung behält, was sie sagte. Bankdaten kommen nie über eine Verknüpfung: Nehmen Sie sie von der Rechnung. Ein neuer Datensatz, den Sie beim Bestätigen einer Verknüpfung anlegen, enthält die Angaben sofort, wenn der Administrator des anderen Unternehmens angefragt hat; sonst enthält er nur den Namen, bis dieser Administrator zustimmt.
 - **Schreiben.** **Schreiben** im Datensatz schickt eine Nachricht an die Person, die der Verknüpfung zugestimmt hat. Auch das Menü einer Rechnung, eines Auftrags oder einer Lieferantenrechnung hat es; die Nachricht beginnt dann mit der Nummer des Dokuments.
 - **Geschäfte mit diesem Kunden.** Der Datensatz eines Kunden zeigt **Schuldet** (noch offen, vor nicht zugeordneten Zahlungen), **Offene Aufträge** (Entwürfe und bestätigte) und **Neu**; damit beginnen Sie ein Angebot, einen Auftrag oder eine Rechnung für diesen Kunden.
+- **Bestellungen eines verknüpften Unternehmens.** An der Verknüpfung eines Kunden oder Lieferanten übernimmt ein Schalter von selbst, was dieses Unternehmen zu Bestellungen sendet. Er ist anfangs ausgeschaltet: siehe [Von selbst übernehmen, was ein verbundener Betrieb sendet](help:user.money.orders.automatic).
 - **Was Sie mieten.** Führt ein Unternehmen Sie als verknüpften Kunden, zeigt **Verknüpfte Unternehmen** unter **Was Sie bei verknüpften Unternehmen mieten** jeden Platz, die Zeit und was berechnet wurde. Dafür brauchen Sie das Recht, Einkäufe zu verwalten.
 - Zum Anfragen brauchen Sie für einen Kunden das Recht, Rechnungskunden zu verwalten, für einen Lieferanten das für Einkäufe und für eine Lehrkraft das für Leistungen.
 - Ein vertippter, benutzter, abgelaufener oder widerrufener Code wird mit denselben Worten abgelehnt. Eine erneute Anfrage nach einer verlorenen Antwort fragt nur einmal; nach einer Ablehnung nehmen Sie einen neuen Code.
@@ -4055,7 +4056,7 @@ Die beiden Betriebe sind gegenseitig verknüpft: Einer ist der Kunde, der andere
 
 **Gut zu wissen**
 
-- **Wenn es angenommen ist.** Der andere Betrieb hat dann seinen eigenen Beleg. Aus einem angenommenen Angebot machen Sie Ihren Auftrag wie immer mit **Auftrag anlegen**.
+- **Wenn es angenommen ist.** Der andere Betrieb hat dann seinen eigenen Beleg. Aus einem angenommenen Angebot machen Sie Ihren Auftrag wie immer mit **Auftrag anlegen**. Von da an sagt die Karte, ob die beiden Dokumente übereinstimmen: siehe [Wenn sich eine gemeinsame Bestellung ändert](help:user.money.orders.changes).
 - **Wenn es zurückkommt.** Ein Angebot ändern Sie und senden zuerst seine neue Fassung. Ein Auftrag oder eine Bestellung kann mit **Erneut senden** auch unverändert noch einmal gehen.
 - **Nettobeträge.** Alle Beträge sind netto; Ihre eigene Umsatzsteuer steht in Ihrem eigenen Dokument. Eine Position, deren Summe sich nicht aus einem Preis in ganzen Cent ergibt, lässt sich nicht senden: Die App nennt die Position, und nichts wird gesendet.
 - **Endet die Verknüpfung,** bleiben die Dokumente beider Betriebe, wie sie sind. Was noch wartete, kann nicht mehr angenommen werden.
@@ -4066,7 +4067,7 @@ Die beiden Betriebe sind gegenseitig verknüpft: Einer ist der Kunde, der andere
 
 **Zielgruppe:** Administrator:in · Inhaber
 
-Ein verbundener Lieferant hat Ihnen ein Angebot oder einen Auftrag gesendet, oder ein verbundener Kunde hat bei Ihnen bestellt. Sie lesen es, antworten, und Ihr eigener Beleg entsteht daraus.
+Ein verbundener Lieferant hat Ihnen ein Angebot oder einen Auftrag gesendet, oder ein verbundener Kunde hat bei Ihnen bestellt. Sie lesen es, antworten, und Ihr eigener Beleg entsteht daraus. Was einer von ihnen an einer Bestellung ändern möchte, die Sie beide haben, wartet an derselben Stelle: siehe [Wenn sich eine gemeinsame Bestellung ändert](help:user.money.orders.changes).
 
 <!-- image: user-money-orders-received -->
 
@@ -4085,6 +4086,91 @@ Ein verbundener Lieferant hat Ihnen ein Angebot oder einen Auftrag gesendet, ode
 - **In der Demo** wartet, mit dem Blick von **Inhaber**, ein zweimal gesendetes Angebot von Kessler Conseil bei den Bestellungen des Atelier du Marché.
 
 **Siehe auch:** [Bestellungen mit verbundenen Betrieben](help:user.money.orders.linked) · [Eine Lieferung erfassen](help:user.money.purchases.delivery) · [Eine Rechnung eines verknüpften Unternehmens](help:user.money.purchases.linked)
+
+### Wenn sich eine gemeinsame Bestellung ändert
+
+**Zielgruppe:** Administrator:in · Inhaber
+
+Ein verbundener Betrieb und Sie haben jeweils ein eigenes Dokument derselben Bestellung. Ändert oder storniert eine Seite ihres, wird die andere gefragt und antwortet.
+
+**Schritte**
+
+1. Öffnen Sie [Bestellungen](app:/money/purchase-orders) oder [Kundenaufträge](app:/money/orders). Was auf Ihre Antwort wartet, steht über der Liste unter **Von verbundenen Betrieben gesendet**. Gehören Sie zu mehreren Betrieben, zählt **Wartet auf Sie** in Ich es zu dem, was in diesem Betrieb zu entscheiden ist.
+2. Tippen Sie darauf. Ihr Dokument öffnet sich, und die Karte mit dem Namen des Betriebs sagt, was sich ändern soll und warum. Bei einer Bestellung steht die Karte über den Positionen.
+3. Wählen Sie **Annehmen**. Eine Bestellung wird sofort geändert. Bei einem Auftrag entsteht ein geänderter Entwurf; er gilt, sobald jemand **Auftrag bestätigen** wählt.
+4. Oder wählen Sie **Zurücksenden** und schreiben Sie unter **Ihr Grund**, warum. Der andere Betrieb liest es, und Ihr Dokument bleibt, wie es ist.
+
+**Gut zu wissen**
+
+- **Was die Karte sagt.** Beide Dokumente sagen dasselbe, eine Seite wartet auf die Antwort der anderen, oder die beiden weichen voneinander ab und warum.
+- **Wenn Sie Ihres ändern.** Bestätigen Sie den geänderten Auftrag wie immer: Der Käufer wird gefragt. Für eine gesendete Bestellung siehe [Einen Lieferanten um eine Änderung bitten](help:user.money.orders.wish).
+- **Stornieren und den Rest abschließen.** Wählen Sie wie immer **Bestellung stornieren**, **Auftrag stornieren** oder **Rest abschließen**. Der andere Betrieb wird gebeten, dem zu folgen, und liest Ihren Grund. Werden Sie um eine Stornierung gebeten, wählen Sie **Mein Dokument auch stornieren**. Das geht nur, solange nichts angekommen, geliefert oder berechnet ist; sonst bleibt das Dokument.
+- **In der Demo** bittet, mit dem Blick von **Inhaber**, Kessler Conseil um die Änderung einer Bestellung des Atelier du Marché, deren Nummer auf 0007 endet: 16 Meditationskissen („Meditation cushion“) statt 20, und eine Woche später.
+
+**Siehe auch:** [Wenn die beiden Dokumente voneinander abweichen](help:user.money.orders.differ) · [Von selbst übernehmen, was ein verbundener Betrieb sendet](help:user.money.orders.automatic) · [Von verbundenen Betrieben gesendet](help:user.money.orders.received)
+
+### Einen Lieferanten um eine Änderung bitten
+
+**Zielgruppe:** Administrator:in · Inhaber
+
+Sie haben einem verbundenen Lieferanten eine Bestellung gesendet und brauchen mehr, weniger oder einen anderen Tag. Ihre Bestellung bleibt, wie sie ist, bis der Lieferant die Änderung bestätigt.
+
+**Schritte**
+
+1. Öffnen Sie die Bestellung unter [Bestellungen](app:/money/purchase-orders) und wählen Sie **Änderung anfragen** auf der Karte mit dem Namen des Lieferanten.
+2. Ändern Sie eine **Menge** oder den Tag unter **Gewünscht bis**, nehmen Sie eine Position mit **Position entfernen** heraus oder fügen Sie eine mit **Position hinzufügen** hinzu. Einen Preis nennen Sie nicht: Die Preise kommen vom Lieferanten.
+3. Wählen Sie **An … senden**. Die Karte sagt dann, dass Ihre Änderung auf die Antwort wartet.
+
+**Gut zu wissen**
+
+- **Wenn sie angenommen ist.** Der Lieferant hat einen geänderten Entwurf seines Auftrags. Bestätigt er ihn so, wie Sie es wünschen, ist Ihre Bestellung geändert. Bestätigt er etwas anderes, wartet das auf Ihre Antwort.
+- **Wenn sie abgelehnt ist.** Die Karte zeigt den Grund des Lieferanten, und Ihre Bestellung bleibt, wie sie ist.
+- **Was nicht mehr geht.** Eine Menge unter dem, was angekommen ist oder auf einer Rechnung steht. Eine Position, von der etwas angekommen ist, bleibt in der Bestellung.
+- **Noch eine Änderung.** Solange eine wartet, beginnt das Formular mit ihr, und was Sie dann senden, tritt an ihre Stelle.
+
+**Siehe auch:** [Wenn sich eine gemeinsame Bestellung ändert](help:user.money.orders.changes) · [Eine Lieferung erfassen](help:user.money.purchases.delivery)
+
+### Wenn die beiden Dokumente voneinander abweichen
+
+**Zielgruppe:** Administrator:in · Inhaber
+
+Eine Änderung wurde abgelehnt, oder eines der beiden Dokumente konnte sie nicht aufnehmen. Die Karte zeigt dann beide und sagt, was im Weg steht, zum Beispiel angekommene Ware oder eine Rechnung.
+
+**Schritte**
+
+1. Öffnen Sie die Bestellung oder den Auftrag und vergleichen Sie **Mein Dokument** mit dem des anderen Betriebs.
+2. Stimmt deren Stand, wählen Sie **Deren Stand übernehmen**. Eine Bestellung wird sofort geändert; bei einem Auftrag entsteht ein geänderter Entwurf, den jemand bestätigt.
+3. Stimmt Ihrer, wählen Sie **Meinen Stand senden**. Der andere Betrieb wird gefragt und antwortet.
+4. Ist eines der beiden storniert, wählen Sie **Mein Dokument auch stornieren** oder, wenn Ihres das stornierte ist, **… um Stornierung bitten**.
+
+**Gut zu wissen**
+
+- **Wenn Sie nichts tun,** bleiben beide Dokumente, wie sie sind, und die Karte sagt weiterhin, dass sie voneinander abweichen.
+- **Eine Schaltfläche fehlt.** Sie ist nur da, solange der Schritt möglich ist. Klären Sie das Übrige mit dem anderen Betrieb.
+- **In der Demo** ist es, mit dem Blick von **Inhaber**, die Bestellung des Atelier du Marché, deren Nummer auf 0008 endet: 30 Übungsbänder („Exercise band“), bestellt zu 6,50 und von Kessler Conseil bestätigt zu 7,20. Jede Seite liest den Grund, den die andere genannt hat.
+
+**Siehe auch:** [Wenn sich eine gemeinsame Bestellung ändert](help:user.money.orders.changes) · [Bestellungen mit verbundenen Betrieben](help:user.money.orders.linked)
+
+### Von selbst übernehmen, was ein verbundener Betrieb sendet
+
+**Zielgruppe:** Administrator:in · Inhaber
+
+Sie nehmen ohnehin jede Bestellung und jede Änderung eines verbundenen Betriebs an. Ein Schalter an der Verknüpfung erledigt das, ohne dass jemand eine Taste drückt.
+
+**Schritte**
+
+1. Öffnen Sie den Kunden oder den Lieferanten und wählen Sie **Verwalten** unter **Verknüpftes Unternehmen**.
+2. Schalten Sie **Von selbst übernehmen, was … zu Bestellungen sendet** ein. Darunter steht, seit wann es eingeschaltet ist und von wem.
+3. Schalten Sie es an derselben Stelle aus, wann immer Sie möchten.
+
+**Gut zu wissen**
+
+- **Wer es schalten darf.** Es ist anfangs ausgeschaltet. Bei einem Kunden brauchen Sie das Recht **Rechnungen ausstellen & Zahlungen zuordnen**, bei einem Lieferanten das Recht **Lieferantenrechnungen erfassen**.
+- **Was übernommen wird.** Eine Bestellung oder ein Auftrag, der ankommt, wird Ihr Entwurf. Die Änderung eines Lieferanten kommt in Ihre Bestellung; aus der Änderung eines Kunden wird ein geänderter Entwurf Ihres Auftrags. Einer Stornierung wird gefolgt. Die Karte sagt dann **Von selbst übernommen.**
+- **Was auf Sie wartet.** Ein Angebot immer, und nichts wird von selbst bestätigt. Auch was nicht übernommen werden kann, wartet, zum Beispiel eine Änderung an Ware, die auf einer Rechnung steht, und alles, sobald die Person, die es eingeschaltet hat, nicht mehr da ist oder das Recht verloren hat.
+- **Wann es endet.** Es endet mit der Verknüpfung.
+
+**Siehe auch:** [Mit einem verknüpften Unternehmen arbeiten](help:user.money.customers.link) · [Wenn sich eine gemeinsame Bestellung ändert](help:user.money.orders.changes)
 
 ### Eine Zeile aus Ihren Leistungen wählen
 
@@ -8717,7 +8803,7 @@ Sie legen ein Projekt für einen Kunden an, erfassen die Arbeit daran und sehen,
 
 **Gut zu wissen**
 
-- **Die Seite eines Projekts hat drei Tabs.** **Übersicht**: wo das Projekt steht. **Arbeit**: alles Erfasste, mit den Schaltflächen zum Hinzufügen. **Team**: der Kunde, wer das Projekt leitet, die Mitglieder und die Lieferanten. Auf einem breiten Bildschirm öffnet sich die Seite neben der Liste.
+- **Die Seite eines Projekts hat drei Tabs.** **Übersicht**: wo das Projekt steht. **Arbeit**: alles Erfasste, mit den Schaltflächen zum Hinzufügen. **Team**: der Kunde, wer das Projekt leitet, die Mitglieder und die Lieferanten. Auf einem breiten Bildschirm öffnet sich die Seite neben der Liste. Solange **Projekt-Meilensteine** eingeschaltet ist, gibt es einen vierten: [Meilensteine](help:user.invoicing.project-milestones).
 
 ![](assets/help/images/user-invoicing-project-overview.de.b6547715b.jpg)
 
@@ -8814,6 +8900,33 @@ Sie möchten wissen, wann ein Projekt enden kann und welche Aufgabe das bestimmt
 - Den Zeitplan gibt es, sobald **Projektzeitplan** unter [Funktionen](app:/features) eingeschaltet ist. **Als Kalenderdatei speichern** gibt seine Tage an Outlook, Apple Kalender oder Google Kalender weiter.
 
 **Siehe auch:** [Ein Kundenprojekt führen](help:user.invoicing.projects) · [Tag, Woche, Monat und Liste im Kalender](help:user.reserve.calendar-views)
+
+### Meilensteine und Festpreise
+
+**Zielgruppe:** Inhaber · Abrechnungsadministrator:in
+
+Sie haben mit einem Kunden vereinbart, was ein Projekt bis wann liefert, vielleicht jeden Teil zu einem Festpreis. Meilensteine sagen, wie viel geliefert ist, und bringen den Preis auf eine Rechnung, sobald der Teil fertig ist.
+
+**Schritte**
+
+1. Schalten Sie **Projekt-Meilensteine** unter [Funktionen](app:/features) ein. Die Seite eines Projekts hat dann den Tab **Meilensteine**.
+2. Öffnen Sie ein Projekt, tippen Sie auf **Meilensteine** und dann auf **Ersten Meilenstein anlegen**.
+3. Sagen Sie unter **Was geliefert wird**, was es ist. Der Tag unter **Fällig am** liegt innerhalb der Projektdaten; Sie können ihn weglassen.
+4. Geben Sie ein **Gewicht** an, eine ganze Zahl. Die Zeile darunter sagt, wie viel Prozent des Projekts das heute sind.
+5. Haben Sie einen Preis vereinbart, tragen Sie den **Festpreis ohne USt** ein. Schalten Sie **Der Kunde nimmt ihn ab** ein, wenn vor dem Ja des Kunden nichts berechnet wird.
+6. Ist er fertig, tippen Sie auf **Als erreicht eintragen** und, wenn der Kunde ihn abnimmt, später auf **Abnahme eintragen**. Mit **Prüfen** kommt der Preis dann auf eine Rechnung.
+
+**Gut zu wissen**
+
+- **Wie viel geliefert ist.** Die Übersicht zeigt das Gewicht der erreichten Meilensteine gegen das Gewicht aller und welcher als nächster kommt. Ein Meilenstein mit dreifachem Gewicht zählt dreimal so viel.
+- **Was der Preis enthält.** Zeit, die für einen Meilenstein mit Preis erfasst ist, gehört zu diesem Preis und wird nicht berechnet. Schalten Sie **Neben dem Preis abrechnen** ein, wenn eine Stunde dazukommt. Setzen Sie einen Preis erst später, sagt die App, wie viele offene Stunden nun dazugehören.
+- **Für welchen Meilenstein eine Arbeit ist.** Das Formular für neue Zeit, Termine und Verkäufe fragt danach. Bei Arbeit, die schon steht, tippen Sie auf ihrer Karte auf **Meilenstein wählen**. Die Auswahl für eine Rechnung listet die Arbeit nach Meilenstein.
+- **Auf einem Entwurf oder einer Rechnung** bleiben Preis und Abnahme, wie sie sind. Nehmen Sie die Zeile vom Entwurf, um sie zu ändern.
+- **Wieder öffnen** nimmt das Erreichen zurück. **Archivieren** legt einen Meilenstein beiseite, **Wiederherstellen** holt ihn zurück. **Entfernen** gibt es nur, solange er nie erreicht war und keine Arbeit ihn nennt.
+- **Das Projekt abschließen.** Solange ein Meilenstein mit Preis auf den Kunden wartet, bleibt das Projekt offen und sagt es.
+- Ein Meilenstein mit Tag steht auch im Kalender, für alle, die Rechnungen stellen, und als Marke im **Zeitplan**. Die Meilensteine, die Sie dort als Aufgaben planen, sind davon getrennt: Sie entscheiden, wann das Projekt endet.
+
+**Siehe auch:** [Ein Kundenprojekt führen](help:user.invoicing.projects) · [Ein Projekt planen](help:user.invoicing.project-schedule)
 
 ### Eine Rechnung verfolgen
 
@@ -10942,7 +11055,7 @@ Nehmen Sie dann eine Lieferung an, bewegen Sie Ware auf ein Regal und entnehmen 
 - Ein Unternehmen, das das Lager eingeschaltet hat, aber noch keinen Ort und keinen Artikel besitzt, sieht auf der Lagerseite **Ersten Ort hinzufügen** und **Ersten Artikel hinzufügen**.
 - Das Ausschalten einer Funktion löscht nichts: Was erfasst wurde, bleibt und ist wieder lesbar.
 - Probieren Sie es zuerst in der Demo aus, wo der Laden schon ein Lager führt. Siehe [Ausschalten löscht nichts](help:setup.features.off).
-- **Bestellungen mit verbundenen Betrieben.** Ist ein Kunde oder Lieferant ein verbundener Betrieb, gehen Angebote und Bestellungen hin und her, ohne zweimal eingegeben zu werden. Beide Betriebe schalten **Bestellungen mit verbundenen Betrieben** ein. Der Verkäufer braucht außerdem **Kundenaufträge**, für Angebote auch **Kundenangebote**; der Käufer **Einkäufe** und **Bei Lieferanten bestellen**. Antworten darf, wer den Beleg schreiben darf. Siehe [Bestellungen mit verbundenen Betrieben](help:user.money.orders.linked).
+- **Bestellungen mit verbundenen Betrieben.** Ist ein Kunde oder Lieferant ein verbundener Betrieb, gehen Angebote und Bestellungen hin und her, ohne zweimal eingegeben zu werden. Beide Betriebe schalten **Bestellungen mit verbundenen Betrieben** ein. Der Verkäufer braucht außerdem **Kundenaufträge**, für Angebote auch **Kundenangebote**; der Käufer **Einkäufe** und **Bei Lieferanten bestellen**. Antworten darf, wer den Beleg schreiben darf. Siehe [Bestellungen mit verbundenen Betrieben](help:user.money.orders.linked). Was eine Seite später ändert oder storniert, geht an die andere, und diese antwortet: siehe [Wenn sich eine gemeinsame Bestellung ändert](help:user.money.orders.changes).
 
 **Siehe auch:** [Die Reihenfolge beim Einschalten](help:setup.features.order) · [Funktionen, die andere brauchen](help:setup.features.dependencies)
 

@@ -3,6 +3,7 @@
 // Where a project stands, as the server reckons it in one answer. Amounts are in the smallest unit of the business's
 // currency and before VAT unless they say otherwise. A figure that is null is not known or not the person's to see: it is
 // left out and never shown as zero.
+import 'project_milestone_day.dart';
 
 /// Whether what was done stays within a budget.
 enum ProjectBudgetState {
@@ -111,6 +112,8 @@ class ProjectOverview {
     this.costs,
     this.orders,
     this.inOtherCurrency = 0,
+    this.percent,
+    this.nextMilestone,
   });
 
   /// The minutes of the time up to today; what is planned for later is not among them.
@@ -143,4 +146,10 @@ class ProjectOverview {
 
   /// How many documents in another currency stand in none of these figures.
   final int inOtherCurrency;
+
+  /// The weight of the milestones achieved over the weight of all, in percent; null for a project without milestones.
+  final int? percent;
+
+  /// The next milestone to achieve; null when none is planned.
+  final ProjectNextMilestone? nextMilestone;
 }

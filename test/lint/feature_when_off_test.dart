@@ -22,7 +22,7 @@ const _helpers = <({String reason, Set<String> names})>[
     'counter_till_actor', 'counter_till_or_finance_actor', 'customer_contacts_write_guard', 'customer_order_actor',
     'customer_quote_actor', 'einvoice_delivery_open_to_file', 'einvoice_inbox_take', 'einvoice_require_own_account', 'employment_writer',
     'expense_vat_payload', 'hmrc_actor', 'item_composition_actor', 'item_group_actor', 'kpi_overview_scope', 'lease_actor',
-    'organisation_feature_check', 'place_feedback_member', 'purchase_order_actor', 'require_session_figures',
+    'organisation_feature_check', 'place_feedback_member', 'project_milestones_on', 'purchase_order_actor', 'require_session_figures',
     'require_session_sales', 'retention_hold_writer', 'room_actor', 'service_fulfilment_actor', 'session_fee_actor',
     'session_note_session', 'session_notice_chooser', 'session_timetable_guard', 'space_rental_customer_check',
     'space_rental_gate', 'stock_blind_actor', 'stock_config_actor', 'stock_cycle_actor', 'stock_hu_require', 'stock_ops_actor',
@@ -31,7 +31,7 @@ const _helpers = <({String reason, Set<String> names})>[
   }),
   (reason: 'does the whole work for a newer version or a sibling, and refuses in its place', names: {
     'admin_create_reservation_for', 'counter_receipt_draft_v1', 'counter_receipt_finalize_v1', 'create_series',
-    'issue_standalone_invoice_v1', 'preview_standalone_invoice_v1', 'save_stock_item_v1',
+    'issue_standalone_invoice_v1', 'preview_standalone_invoice_v1', 'save_customer_order_draft_core', 'save_stock_item_v1',
     'session_entitlement_product_for_sale', 'session_entitlement_sell_core', 'session_room_reserve_core',
     'set_workspace_field', 'space_rental_book_v2', 'standalone_invoice_goods_post', 'stock_count_record_core',
     'stock_cycle_count_line_v1', 'stock_take_out',

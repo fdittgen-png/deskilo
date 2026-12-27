@@ -5,6 +5,12 @@
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show JsonReader;
 import 'package:meta/meta.dart';
 
+import 'counterpart_sync.dart';
+import 'link_auto_accept.dart';
+
+export 'counterpart_sync.dart';
+export 'link_auto_accept.dart';
+
 /// The side of the open business in a shared order.
 enum CounterpartSide { seller, buyer }
 
@@ -66,7 +72,10 @@ class CounterpartLine {
     required this.quantity,
     required this.unitPriceCents,
     this.unit = '',
+    this.unitCode = '',
     this.articleCode = '',
+    this.priced = true,
+    this.match,
   });
 
   /// Reads one line of a payload.
@@ -76,9 +85,12 @@ class CounterpartLine {
       id: r.string('id'),
       description: r.stringOr('description'),
       quantity: num.parse('${r.raw('quantity')}'),
-      unitPriceCents: r.integer('unit_price_cents'),
+      unitPriceCents: r.intOrNull('unit_price_cents') ?? 0,
+      priced: r.intOrNull('unit_price_cents') != null,
       unit: r.objectOrNull('unit')?.stringOrNull('label') ?? '',
+      unitCode: r.objectOrNull('unit')?.stringOrNull('code') ?? '',
       articleCode: r.stringOrNull('article_code')?.trim() ?? '',
+      match: r.stringOrNull('match'),
     );
   }
 
@@ -90,8 +102,17 @@ class CounterpartLine {
   /// The unit as the sender names it; empty for none.
   final String unit;
 
+  /// The unit in the code of the business that wrote the line; empty for none.
+  final String unitCode;
+
   /// The supplier's article code; empty when the line names none.
   final String articleCode;
+
+  /// Whether the line names a price: one the buyer wishes for has none until the seller says it.
+  final bool priced;
+
+  /// The id of the line of the reader's own document this one belongs to; null for none.
+  final String? match;
 
   /// The line's net amount.
   int get netCents => (quantity * unitPriceCents).round();
@@ -115,10 +136,10 @@ class CounterpartTerms {
     return CounterpartTerms(
       reference: r.stringOr('reference'),
       currency: r.string('currency'),
-      netCents: r.integer('net_cents'),
+      netCents: r.intOrNull('net_cents') ?? 0,
       validUntil: r.dateTimeOrNull('valid_until'),
       wantedOn: r.dateTimeOrNull('wanted_on'),
-      lines: [for (final l in r.requiredList('lines')) CounterpartLine.fromJson(l)],
+      lines: [for (final l in r.listOrAbsent('lines')) CounterpartLine.fromJson(l)],
     );
   }
 
@@ -128,6 +149,9 @@ class CounterpartTerms {
   final DateTime? validUntil;
   final DateTime? wantedOn;
   final List<CounterpartLine> lines;
+
+  /// Whether every line has a price, so that [netCents] is the total of all of them.
+  bool get priced => lines.every((l) => l.priced);
 }
 
 /// What the server found different in a version against the one before it: the ids of the lines, in their order. The
@@ -203,12 +227,14 @@ class Counterpart {
     required this.proposedAt,
     this.partnerId,
     this.accepted = false,
+    this.automatic = false,
     this.canAnswer = false,
     this.canAddItems = false,
     this.reason = '',
     this.documents = const {},
     this.versions = const [],
     this.items = const {},
+    this.sync,
   });
 
   /// Reads one row of `counterparts_v1`.
@@ -228,6 +254,7 @@ class Counterpart {
       terms: CounterpartTerms.fromJson(r.raw('payload')),
       proposedAt: r.dateTime('proposed_at'),
       accepted: r.stringOrNull('answered_at') != null && r.stringOr('reason').isEmpty,
+      automatic: r.isTrue('automatic'),
       canAnswer: r.isTrue('can_answer'),
       canAddItems: r.isTrue('can_add_items'),
       reason: r.stringOr('reason'),
@@ -244,6 +271,7 @@ class Counterpart {
           if (JsonReader.of(l, context: 'counterparts_v1 lines') case final e)
             e.string('id'): (state: CounterpartLineItem.of(e.string('item')), itemId: e.stringOrNull('item_id')),
       },
+      sync: CounterpartSync.of(r),
     );
   }
 
@@ -270,6 +298,9 @@ class Counterpart {
   /// Whether it was accepted, also after its link ended: the document is offered to nobody else then.
   final bool accepted;
 
+  /// Whether the open business accepted it by itself; the business that sent it never reads this.
+  final bool automatic;
+
   /// Whether the open business can answer now.
   final bool canAnswer;
 
@@ -287,7 +318,14 @@ class Counterpart {
 
   /// The item of each line at the business that received the proposal, by the line's id.
   final Map<String, ({CounterpartLineItem state, String? itemId})> items;
+
+  /// How the two documents stand to each other; null before both have one, and on a server that does not compare them.
+  final CounterpartSync? sync;
 }
+
+/// One line of an order as the buyer wishes it: a line it has by its [id] with another quantity, or a new one, without
+/// an id, by its words. It names no price.
+typedef CounterpartWish = ({String? id, num quantity, String description, String unit, String articleCode});
 
 /// What an accepted proposal made at the business that accepted it.
 typedef MadeCounterpart = ({CounterpartKind kind, String documentId});
@@ -350,4 +388,36 @@ abstract interface class CounterpartRepository {
     required int version,
     required String requestId,
   });
+
+  /// Accepts the change [ask] that was read; asked again after a lost answer it has one effect.
+  Future<void> acceptChange(String workspaceId, CounterpartAsk ask, {required String requestId});
+
+  /// Refuses the change [ask] that was read, with a [reason].
+  Future<void> refuseChange(
+    String workspaceId,
+    CounterpartAsk ask, {
+    required String reason,
+    required String requestId,
+  });
+
+  /// Asks the seller to change revision [revision] of the buyer's sent order [id] to [lines], wanted on [wantedOn]; a line
+  /// that is left out goes.
+  Future<void> wish(
+    String workspaceId,
+    String id, {
+    required int revision,
+    required List<CounterpartWish> lines,
+    required DateTime? wantedOn,
+    required String requestId,
+  });
+
+  /// Takes what the other document of the order [id] states, as it was read under [digest], into the own one.
+  Future<void> takeTheirs(String workspaceId, String id, {required String digest, required String requestId});
+
+  /// Sends what the own document of the order [id] states to the other business, where it waits for an answer.
+  Future<void> sendMine(String workspaceId, String id, {required String requestId});
+
+  /// Switches [on] or off, at the open business's own link [linkId], that what the linked business sends is taken over by
+  /// itself; how it stands then, null for off.
+  Future<LinkAutoAccept?> setAutoAccept(String workspaceId, String linkId, {required bool on, required String requestId});
 }

@@ -124,6 +124,7 @@ void main() {
         WorkspaceFeature.serviceFulfilment,
         WorkspaceFeature.projectSchedule,
         WorkspaceFeature.projectTime,
+        WorkspaceFeature.projectMilestones,
       },
       'till': {
         WorkspaceFeature.counterReceipts,

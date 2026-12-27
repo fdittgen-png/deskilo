@@ -133,6 +133,7 @@ Mutual pairs are only the shortest cycles; a component is a set of features that
 The budget line of `test/lint/file_length_test.dart`. A file here is not necessarily wrong; it is where a decomposition would pay, and the budgets there say what each one costs today.
 
 - `lib/core/demo/data/demo_money.dart`
+- `lib/core/demo/data/demo_projects.dart`
 - `lib/core/demo/data/demo_session_courses.dart`
 - `lib/core/demo/data/demo_sessions.dart`
 - `lib/core/demo/data/event_repository.dart`

@@ -1414,6 +1414,8 @@ projectTime:
   menu goes: drawer-time
   search goes: page:drawer-time
   search goes: action:member-time
+projectMilestones:
+  (nothing seen)
 interWorkspaceOrders:
   (nothing seen)
 stockRecipes:

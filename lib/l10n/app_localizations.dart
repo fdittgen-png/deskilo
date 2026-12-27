@@ -19156,17 +19156,71 @@ abstract class AppLocalizations {
   /// **'Add to my items'**
   String get counterpartAddItem;
 
+  /// how the two documents of an order shared with a linked business stand, and the answers to a change of it
+  ///
+  /// In en, this message translates to:
+  /// **'You accepted this change. It stands in the draft of your sales order and counts once somebody confirms it.'**
+  String get counterpartAgreedDraft;
+
+  /// how the two documents of an order shared with a linked business stand, and the answers to a change of it
+  ///
+  /// In en, this message translates to:
+  /// **'{business} accepted your change and has still to confirm its order.'**
+  String counterpartAgreedThere(String business);
+
   /// a quote or an order that a linked business sent to this one, waiting for an answer
   ///
   /// In en, this message translates to:
   /// **'Ask for a change'**
   String get counterpartAskChange;
 
+  /// how the two documents of an order shared with a linked business stand, and the answers to a change of it
+  ///
+  /// In en, this message translates to:
+  /// **'{business} writes: {reason}'**
+  String counterpartAskReason(String business, String reason);
+
+  /// how the two documents of an order shared with a linked business stand, and the answers to a change of it
+  ///
+  /// In en, this message translates to:
+  /// **'Your reason: {reason}'**
+  String counterpartAskReasonOurs(String reason);
+
+  /// how the two documents of an order shared with a linked business stand, and the answers to a change of it
+  ///
+  /// In en, this message translates to:
+  /// **'Ask {business} to cancel too'**
+  String counterpartAskThemToCancel(String business);
+
+  /// how the two documents of an order shared with a linked business stand, and the answers to a change of it
+  ///
+  /// In en, this message translates to:
+  /// **'You cancelled yours and asked {business} to do the same.'**
+  String counterpartAskedCancel(String business);
+
+  /// how the two documents of an order shared with a linked business stand, and the answers to a change of it
+  ///
+  /// In en, this message translates to:
+  /// **'{business} cancelled its order and asks you to cancel yours.'**
+  String counterpartAsksCancel(String business);
+
   /// a quote or an order that a linked business sent to this one, waiting for an answer
   ///
   /// In en, this message translates to:
   /// **'{business} is changing this. It comes again as a new version.'**
   String counterpartBeingChanged(String business);
+
+  /// how the two documents of an order shared with a linked business stand, and the answers to a change of it
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel my order too'**
+  String get counterpartCancelMine;
+
+  /// how the two documents of an order shared with a linked business stand, and the answers to a change of it
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled'**
+  String get counterpartCancelledDocument;
 
   /// the card of an order shared with a linked business, on its quote, sales order or purchase order
   ///
@@ -19180,11 +19234,89 @@ abstract class AppLocalizations {
   /// **'Change the quote and send the new revision. Then send it to {business} again.'**
   String counterpartChangeQuote(String business);
 
+  /// how the two documents of an order shared with a linked business stand, and the answers to a change of it
+  ///
+  /// In en, this message translates to:
+  /// **'The two documents differ: a bill already charges the purchase order, so it did not take the change.'**
+  String get counterpartDiffersBilled;
+
+  /// how the two documents of an order shared with a linked business stand, and the answers to a change of it
+  ///
+  /// In en, this message translates to:
+  /// **'One of the two documents is cancelled, the other is not.'**
+  String get counterpartDiffersCancelled;
+
+  /// how the two documents of an order shared with a linked business stand, and the answers to a change of it
+  ///
+  /// In en, this message translates to:
+  /// **'The two documents differ: the purchase order is closed and takes no change any more.'**
+  String get counterpartDiffersClosed;
+
+  /// how the two documents of an order shared with a linked business stand, and the answers to a change of it
+  ///
+  /// In en, this message translates to:
+  /// **'The two documents are in different currencies. Settle this with {business}.'**
+  String counterpartDiffersCurrency(String business);
+
+  /// how the two documents of an order shared with a linked business stand, and the answers to a change of it
+  ///
+  /// In en, this message translates to:
+  /// **'The two documents differ: goods of the sales order have been delivered, so it stays.'**
+  String get counterpartDiffersDelivered;
+
+  /// how the two documents of an order shared with a linked business stand, and the answers to a change of it
+  ///
+  /// In en, this message translates to:
+  /// **'The two documents differ: the sales order is invoiced, so it stays.'**
+  String get counterpartDiffersInvoiced;
+
+  /// how the two documents of an order shared with a linked business stand, and the answers to a change of it
+  ///
+  /// In en, this message translates to:
+  /// **'The two documents differ: a line of the sales order has no price in whole cents.'**
+  String get counterpartDiffersPrice;
+
+  /// how the two documents of an order shared with a linked business stand, and the answers to a change of it
+  ///
+  /// In en, this message translates to:
+  /// **'The two documents differ: goods of the purchase order have arrived, so it did not take the change.'**
+  String get counterpartDiffersReceived;
+
+  /// how the two documents of an order shared with a linked business stand, and the answers to a change of it
+  ///
+  /// In en, this message translates to:
+  /// **'The two documents differ: an e-mail of the purchase order was on its way, so it did not take the change.'**
+  String get counterpartDiffersSending;
+
+  /// how the two documents of an order shared with a linked business stand, and the answers to a change of it
+  ///
+  /// In en, this message translates to:
+  /// **'The two documents differ.'**
+  String get counterpartDiffersTerms;
+
+  /// how the two documents of an order shared with a linked business stand, and the answers to a change of it
+  ///
+  /// In en, this message translates to:
+  /// **'An e-mail of this order is still on its way. Wait until it has arrived or failed, then press again.'**
+  String get counterpartEmailUnderWay;
+
   /// the card of an order shared with a linked business, on its quote, sales order or purchase order
   ///
   /// In en, this message translates to:
   /// **'The link with {business} has ended. This document stays as it is.'**
   String counterpartEnded(String business);
+
+  /// how the two documents of an order shared with a linked business stand, and the answers to a change of it
+  ///
+  /// In en, this message translates to:
+  /// **'It is about line {line}, on the bill {bill}.'**
+  String counterpartHeldBill(String line, String bill);
+
+  /// how the two documents of an order shared with a linked business stand, and the answers to a change of it
+  ///
+  /// In en, this message translates to:
+  /// **'It is about line {line}.'**
+  String counterpartHeldLine(String line);
 
   /// a line of a quote or an order that a linked supplier sent, and the item of this business it stands for; said while the name of the item is not read
   ///
@@ -19239,6 +19371,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Made from {reference} of {business}.'**
   String counterpartMadeFrom(String reference, String business);
+
+  /// how the two documents of an order shared with a linked business stand, and the answers to a change of it
+  ///
+  /// In en, this message translates to:
+  /// **'My document'**
+  String get counterpartMine;
 
   /// a quote or an order that a linked business sent to this one, waiting for an answer; an amount without VAT; amount arrives formatted
   ///
@@ -19306,6 +19444,12 @@ abstract class AppLocalizations {
   /// **'{line}: price {now}, was {before}'**
   String counterpartPriceChanged(String line, String now, String before);
 
+  /// how the two documents of an order shared with a linked business stand, and the answers to a change of it
+  ///
+  /// In en, this message translates to:
+  /// **'Price not stated yet'**
+  String get counterpartPriceOpen;
+
   /// the heading above what linked businesses have sent and nobody has answered, on top of the list of orders
   ///
   /// In en, this message translates to:
@@ -19336,11 +19480,41 @@ abstract class AppLocalizations {
   /// **'Write what should change.'**
   String get counterpartReasonMissing;
 
+  /// a change a business asks of an order it shares with a linked business, and who reads the reason of a cancellation
+  ///
+  /// In en, this message translates to:
+  /// **'{business} reads the reason you type here.'**
+  String counterpartReasonShown(String business);
+
+  /// how the two documents of an order shared with a linked business stand, and the answers to a change of it
+  ///
+  /// In en, this message translates to:
+  /// **'Your reason'**
+  String get counterpartReasonWhy;
+
+  /// how the two documents of an order shared with a linked business stand, and the answers to a change of it
+  ///
+  /// In en, this message translates to:
+  /// **'{business} reads your reason. Your order stays as it is.'**
+  String counterpartReasonWhyHint(String business);
+
+  /// how the two documents of an order shared with a linked business stand, and the answers to a change of it
+  ///
+  /// In en, this message translates to:
+  /// **'Write a reason.'**
+  String get counterpartReasonWhyMissing;
+
   /// the card of an order shared with a linked business, on its quote, sales order or purchase order
   ///
   /// In en, this message translates to:
   /// **'This was not done. Nothing changed.'**
   String get counterpartRefused;
+
+  /// how the two documents of an order shared with a linked business stand, and the answers to a change of it
+  ///
+  /// In en, this message translates to:
+  /// **'{business} refused your last change: {reason}'**
+  String counterpartRefusedOurs(String business, String reason);
 
   /// a quote or an order that a linked business sent to this one, waiting for an answer
   ///
@@ -19396,6 +19570,12 @@ abstract class AppLocalizations {
   /// **'Choose the business this goes to. It reads the terms and answers in its own DesKilo. Nothing is typed twice.'**
   String get counterpartSendHintSeveral;
 
+  /// how the two documents of an order shared with a linked business stand, and the answers to a change of it
+  ///
+  /// In en, this message translates to:
+  /// **'Send mine'**
+  String get counterpartSendMine;
+
   /// the card of an order shared with a linked business, on its quote, sales order or purchase order
   ///
   /// In en, this message translates to:
@@ -19413,6 +19593,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Sent back: {reason}'**
   String counterpartSentBackByUs(String reason);
+
+  /// how the two documents of an order shared with a linked business stand, and the answers to a change of it
+  ///
+  /// In en, this message translates to:
+  /// **'Both documents say the same.'**
+  String get counterpartSyncAgreed;
+
+  /// how the two documents of an order shared with a linked business stand, and the answers to a change of it
+  ///
+  /// In en, this message translates to:
+  /// **'{business} asks for a change and waits for your answer.'**
+  String counterpartSyncAsksUs(String business);
+
+  /// how the two documents of an order shared with a linked business stand, and the answers to a change of it
+  ///
+  /// In en, this message translates to:
+  /// **'Your change waits for the answer of {business}.'**
+  String counterpartSyncWaits(String business);
+
+  /// how the two documents of an order shared with a linked business stand, and the answers to a change of it
+  ///
+  /// In en, this message translates to:
+  /// **'Your purchase order is changed at once.'**
+  String get counterpartTakeBuys;
+
+  /// how the two documents of an order shared with a linked business stand, and the answers to a change of it
+  ///
+  /// In en, this message translates to:
+  /// **'This makes a changed draft of your sales order. It counts once somebody confirms the draft.'**
+  String get counterpartTakeSells;
+
+  /// how the two documents of an order shared with a linked business stand, and the answers to a change of it
+  ///
+  /// In en, this message translates to:
+  /// **'Take theirs'**
+  String get counterpartTakeTheirs;
+
+  /// how the two documents of an order shared with a linked business stand, and the answers to a change of it
+  ///
+  /// In en, this message translates to:
+  /// **'Taken over by itself.'**
+  String get counterpartTakenByItself;
 
   /// the card of an order shared with a linked business, on its quote, sales order or purchase order
   ///
@@ -19473,6 +19695,72 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Wanted on {now}, was {before}'**
   String counterpartWantedChanged(String now, String before);
+
+  /// a change a business asks of an order it shares with a linked business, and who reads the reason of a cancellation
+  ///
+  /// In en, this message translates to:
+  /// **'Ask for a change'**
+  String get counterpartWish;
+
+  /// why a quantity cannot be asked for; arrived is what came of the line, formatted with its unit
+  ///
+  /// In en, this message translates to:
+  /// **'Not less than what has arrived: {arrived}.'**
+  String counterpartWishArrivedMore(String arrived);
+
+  /// a change a business asks of an order it shares with a linked business, and who reads the reason of a cancellation
+  ///
+  /// In en, this message translates to:
+  /// **'Wanted by'**
+  String get counterpartWishDay;
+
+  /// a change a business asks of an order it shares with a linked business, and who reads the reason of a cancellation
+  ///
+  /// In en, this message translates to:
+  /// **'Your order stays as it is until {business} confirms the change. The prices come from {business}.'**
+  String counterpartWishHint(String business);
+
+  /// a change a business asks of an order it shares with a linked business, and who reads the reason of a cancellation
+  ///
+  /// In en, this message translates to:
+  /// **'Keep the line'**
+  String get counterpartWishKeep;
+
+  /// a change a business asks of an order it shares with a linked business, and who reads the reason of a cancellation
+  ///
+  /// In en, this message translates to:
+  /// **'At least one line stays. To give up the whole order, cancel it.'**
+  String get counterpartWishNoLines;
+
+  /// a change a business asks of an order it shares with a linked business, and who reads the reason of a cancellation
+  ///
+  /// In en, this message translates to:
+  /// **'Change a quantity, a line or the day first.'**
+  String get counterpartWishNothing;
+
+  /// what was ordered of a line, in the form that asks a linked supplier for a change; quantity arrives formatted with its unit
+  ///
+  /// In en, this message translates to:
+  /// **'Ordered: {quantity}'**
+  String counterpartWishOrdered(String quantity);
+
+  /// what was ordered of a line and what of it arrived, in the form that asks a linked supplier for a change; quantity and arrived arrive formatted with their unit
+  ///
+  /// In en, this message translates to:
+  /// **'Ordered: {quantity} · Arrived: {arrived}'**
+  String counterpartWishOrderedArrived(String quantity, String arrived);
+
+  /// a change a business asks of an order it shares with a linked business, and who reads the reason of a cancellation
+  ///
+  /// In en, this message translates to:
+  /// **'Your earlier change still waits for an answer. What you send now takes its place.'**
+  String get counterpartWishReplaces;
+
+  /// a change a business asks of an order it shares with a linked business, and who reads the reason of a cancellation
+  ///
+  /// In en, this message translates to:
+  /// **'You ask to take this line out.'**
+  String get counterpartWishTakenOut;
 
   /// what changed between two versions of a quote or an order that a linked business sent
   ///
@@ -33974,6 +34262,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Privacy records'**
   String get featurePrivacyRecordsTitle;
+
+  /// what the feature switch projectMilestones does
+  ///
+  /// In en, this message translates to:
+  /// **'Say what a project delivers and by when. Each milestone has its share of the whole, and one with a price becomes one line to invoice once it is achieved or accepted.'**
+  String get featureProjectMilestonesDesc;
+
+  /// the name of the feature switch projectMilestones
+  ///
+  /// In en, this message translates to:
+  /// **'Project milestones'**
+  String get featureProjectMilestonesTitle;
 
   /// calendar: description of the feature that plans a project's tasks and shows its critical path
   ///
@@ -50055,6 +50355,36 @@ abstract class AppLocalizations {
   /// **'Which unit?'**
   String get lineUnitAddConversionTitle;
 
+  /// the switch at a link: what the linked business sends about orders is taken over by itself
+  ///
+  /// In en, this message translates to:
+  /// **'Take over by itself what {business} sends about orders'**
+  String linkAutoAccept(String business);
+
+  /// the switch at a link: what the linked business sends about orders is taken over by itself
+  ///
+  /// In en, this message translates to:
+  /// **'Off at first. When it is on, an order from {business} or a change to one is accepted without anyone pressing a button. A quote always waits for a person. Nothing is confirmed by itself. What cannot be taken over waits for you.'**
+  String linkAutoAcceptHint(String business);
+
+  /// the switch at a link: what the linked business sends about orders is taken over by itself
+  ///
+  /// In en, this message translates to:
+  /// **'Linked orders are switched off here, so nothing is taken over now. You can still switch this off.'**
+  String get linkAutoAcceptResting;
+
+  /// the switch at a link: what the linked business sends about orders is taken over by itself
+  ///
+  /// In en, this message translates to:
+  /// **'On since {date}.'**
+  String linkAutoAcceptSince(String date);
+
+  /// the switch at a link: what the linked business sends about orders is taken over by itself
+  ///
+  /// In en, this message translates to:
+  /// **'On since {date}, switched on by {person}.'**
+  String linkAutoAcceptSinceBy(String date, String person);
+
   /// Shown as the text in linked accounts screen (auth).
   ///
   /// In en, this message translates to:
@@ -50583,11 +50913,23 @@ abstract class AppLocalizations {
   /// **'The lines of this document cannot be handed over as they are.'**
   String get linkedOrderRefusedDocument;
 
+  /// why a change of an order kept with a linked business was refused
+  ///
+  /// In en, this message translates to:
+  /// **'A change of this order is already open as a draft. Confirm or discard it first.'**
+  String get linkedOrderRefusedDraftOpen;
+
   /// why a proposal to a linked business, or the answer to one, was refused
   ///
   /// In en, this message translates to:
   /// **'Orders with linked businesses are not switched on at both businesses, with the orders they need.'**
   String get linkedOrderRefusedFeature;
+
+  /// why a change of an order kept with a linked business was refused
+  ///
+  /// In en, this message translates to:
+  /// **'Line {line} is charged on the bill {bill}. Add a new line for the difference, or cancel that bill first.'**
+  String linkedOrderRefusedLineBilled(String line, String bill);
 
   /// why a proposal to a linked business, or the answer to one, was refused
   ///
@@ -50595,11 +50937,29 @@ abstract class AppLocalizations {
   /// **'Line {line} has no price in whole cents that gives its total. Change its price or quantity, then propose it again.'**
   String linkedOrderRefusedLinePrice(String line);
 
+  /// why a change of an order kept with a linked business was refused
+  ///
+  /// In en, this message translates to:
+  /// **'Line {line} was already received. Its quantity cannot go below what arrived, and it cannot be removed.'**
+  String linkedOrderRefusedLineReceived(String line);
+
   /// why a proposal to a linked business, or the answer to one, was refused
   ///
   /// In en, this message translates to:
   /// **'The two businesses are no longer linked both ways. Link them again, then send the proposal once more.'**
   String get linkedOrderRefusedNoLink;
+
+  /// why a change of an order kept with a linked business was refused
+  ///
+  /// In en, this message translates to:
+  /// **'There is no sales order for this proposal yet. Make it first, then answer the change.'**
+  String get linkedOrderRefusedNoOrder;
+
+  /// why a change of an order kept with a linked business was refused
+  ///
+  /// In en, this message translates to:
+  /// **'This order takes no change any more: it is complete, closed, invoiced or cancelled.'**
+  String get linkedOrderRefusedNotOpen;
 
   /// why a line of a linked order is not added to the items
   ///
@@ -66966,6 +67326,396 @@ abstract class AppLocalizations {
   /// **'Profiles'**
   String get profilesTitle;
 
+  /// button and form title
+  ///
+  /// In en, this message translates to:
+  /// **'Record acceptance'**
+  String get projectMilestoneAccept;
+
+  /// state of a milestone
+  ///
+  /// In en, this message translates to:
+  /// **'Accepted'**
+  String get projectMilestoneAccepted;
+
+  /// field: the name of who accepted it, optional
+  ///
+  /// In en, this message translates to:
+  /// **'Accepted by'**
+  String get projectMilestoneAcceptedBy;
+
+  /// field: the day
+  ///
+  /// In en, this message translates to:
+  /// **'Accepted on'**
+  String get projectMilestoneAcceptedOn;
+
+  /// switch: the milestone needs the customer's acceptance
+  ///
+  /// In en, this message translates to:
+  /// **'The customer accepts it'**
+  String get projectMilestoneAccepts;
+
+  /// line under that switch
+  ///
+  /// In en, this message translates to:
+  /// **'Its price is ready to invoice once you record the acceptance'**
+  String get projectMilestoneAcceptsHelp;
+
+  /// button and form title
+  ///
+  /// In en, this message translates to:
+  /// **'Mark as achieved'**
+  String get projectMilestoneAchieve;
+
+  /// state of a milestone
+  ///
+  /// In en, this message translates to:
+  /// **'Achieved'**
+  String get projectMilestoneAchieved;
+
+  /// field: the day
+  ///
+  /// In en, this message translates to:
+  /// **'Achieved on'**
+  String get projectMilestoneAchievedOn;
+
+  /// button and form title for a new milestone
+  ///
+  /// In en, this message translates to:
+  /// **'Add milestone'**
+  String get projectMilestoneAdd;
+
+  /// button on the empty page
+  ///
+  /// In en, this message translates to:
+  /// **'Add the first milestone'**
+  String get projectMilestoneAddFirst;
+
+  /// the typed price is not one the server takes [not a count: digits]
+  ///
+  /// In en, this message translates to:
+  /// **'An amount above 0 with at most {digits} decimals'**
+  String projectMilestoneAmountProblem(int digits);
+
+  /// menu entry
+  ///
+  /// In en, this message translates to:
+  /// **'Archive'**
+  String get projectMilestoneArchive;
+
+  /// state of a milestone
+  ///
+  /// In en, this message translates to:
+  /// **'Archived'**
+  String get projectMilestoneArchived;
+
+  /// state of a milestone
+  ///
+  /// In en, this message translates to:
+  /// **'Awaiting acceptance'**
+  String get projectMilestoneAwaiting;
+
+  /// a save was refused because the milestone is at another state
+  ///
+  /// In en, this message translates to:
+  /// **'Somebody else changed this milestone meanwhile. What you typed is still here.'**
+  String get projectMilestoneChanged;
+
+  /// menu entry and form title: which milestone an entry is for
+  ///
+  /// In en, this message translates to:
+  /// **'Choose milestone'**
+  String get projectMilestoneChoose;
+
+  /// column heading: the title of the milestone
+  ///
+  /// In en, this message translates to:
+  /// **'Milestone'**
+  String get projectMilestoneColumn;
+
+  /// column heading: how far its invoice line is, and what to do next
+  ///
+  /// In en, this message translates to:
+  /// **'Invoice'**
+  String get projectMilestoneColumnInvoice;
+
+  /// column heading: the fixed price
+  ///
+  /// In en, this message translates to:
+  /// **'Price before VAT'**
+  String get projectMilestoneColumnPrice;
+
+  /// column heading: how far the milestone is
+  ///
+  /// In en, this message translates to:
+  /// **'State'**
+  String get projectMilestoneColumnState;
+
+  /// refusal of a day of acceptance
+  ///
+  /// In en, this message translates to:
+  /// **'That is before it was achieved.'**
+  String get projectMilestoneDayBefore;
+
+  /// refusal of a day
+  ///
+  /// In en, this message translates to:
+  /// **'The day lies outside the dates of the project.'**
+  String get projectMilestoneDayOutside;
+
+  /// refusal of a day
+  ///
+  /// In en, this message translates to:
+  /// **'The day is still to come.'**
+  String get projectMilestoneDayToCome;
+
+  /// overview: the percentage delivered
+  ///
+  /// In en, this message translates to:
+  /// **'{percent} delivered'**
+  String projectMilestoneDelivered(String percent);
+
+  /// menu entry and form title for a milestone that stands
+  ///
+  /// In en, this message translates to:
+  /// **'Change milestone'**
+  String get projectMilestoneEdit;
+
+  /// switch on time under a milestone with a price
+  ///
+  /// In en, this message translates to:
+  /// **'Invoice it beside the price'**
+  String get projectMilestoneExtra;
+
+  /// line under that switch
+  ///
+  /// In en, this message translates to:
+  /// **'Otherwise the price of the milestone includes it'**
+  String get projectMilestoneExtraHelp;
+
+  /// field and column: the day a milestone is due
+  ///
+  /// In en, this message translates to:
+  /// **'Due'**
+  String get projectMilestoneFieldDue;
+
+  /// field: the price of a milestone
+  ///
+  /// In en, this message translates to:
+  /// **'Fixed price before VAT'**
+  String get projectMilestoneFieldPrice;
+
+  /// field: the title of a milestone
+  ///
+  /// In en, this message translates to:
+  /// **'What is delivered'**
+  String get projectMilestoneFieldTitle;
+
+  /// refusal: somebody removed the milestone or the entry
+  ///
+  /// In en, this message translates to:
+  /// **'It is no longer there.'**
+  String get projectMilestoneGone;
+
+  /// after a price was set: how many time entries it includes now
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 open time entry is now part of the price and no longer billable.} other{{count} open time entries are now part of the price and no longer billable.}}'**
+  String projectMilestoneHeld(int count);
+
+  /// state of the invoice line of a milestone
+  ///
+  /// In en, this message translates to:
+  /// **'On a draft'**
+  String get projectMilestoneInReview;
+
+  /// state of the invoice line of a milestone
+  ///
+  /// In en, this message translates to:
+  /// **'Invoiced'**
+  String get projectMilestoneInvoiced;
+
+  /// refusal to remove or move the invoice line of a milestone
+  ///
+  /// In en, this message translates to:
+  /// **'This line belongs to its milestone. Open the milestone again to take it out.'**
+  String get projectMilestoneIsLine;
+
+  /// overview: the next milestone, with its day after it when it has one
+  ///
+  /// In en, this message translates to:
+  /// **'Next milestone: {title}'**
+  String projectMilestoneNext(String title);
+
+  /// heading of the work that belongs to no milestone, and the choice of none
+  ///
+  /// In en, this message translates to:
+  /// **'Without a milestone'**
+  String get projectMilestoneNone;
+
+  /// state of the invoice line of a milestone
+  ///
+  /// In en, this message translates to:
+  /// **'Not billable'**
+  String get projectMilestoneNotBillable;
+
+  /// refusal of an acceptance
+  ///
+  /// In en, this message translates to:
+  /// **'There is nothing to accept any more: it was opened again, or needs no acceptance.'**
+  String get projectMilestoneNotToAccept;
+
+  /// the milestone an entry is for
+  ///
+  /// In en, this message translates to:
+  /// **'Milestone: {title}'**
+  String projectMilestoneOf(String title);
+
+  /// why a milestone cannot be opened again, or work not moved
+  ///
+  /// In en, this message translates to:
+  /// **'It is on a draft or an invoice.'**
+  String get projectMilestoneOnDocument;
+
+  /// button: opens the draft or the invoice the milestone stands on
+  ///
+  /// In en, this message translates to:
+  /// **'Open'**
+  String get projectMilestoneOpenDocument;
+
+  /// state of a milestone
+  ///
+  /// In en, this message translates to:
+  /// **'Planned'**
+  String get projectMilestonePlanned;
+
+  /// helper under the price
+  ///
+  /// In en, this message translates to:
+  /// **'Leave it empty to invoice the work by the hour'**
+  String get projectMilestonePriceHelp;
+
+  /// why the price is closed
+  ///
+  /// In en, this message translates to:
+  /// **'It is invoiced: the price and the acceptance stand.'**
+  String get projectMilestonePriceInvoiced;
+
+  /// why the price is closed
+  ///
+  /// In en, this message translates to:
+  /// **'Its line is on a draft: the price and the acceptance stand until it is taken off.'**
+  String get projectMilestonePriceOnDraft;
+
+  /// button: replaces what was typed by what the server holds
+  ///
+  /// In en, this message translates to:
+  /// **'Show the new state'**
+  String get projectMilestoneReadAgain;
+
+  /// state of the invoice line of a milestone
+  ///
+  /// In en, this message translates to:
+  /// **'Ready to invoice'**
+  String get projectMilestoneReady;
+
+  /// field: the customer's reference for the acceptance, optional
+  ///
+  /// In en, this message translates to:
+  /// **'Reference'**
+  String get projectMilestoneReference;
+
+  /// menu entry: takes the milestone out for good
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get projectMilestoneRemove;
+
+  /// question before a milestone is removed
+  ///
+  /// In en, this message translates to:
+  /// **'Remove “{title}”?'**
+  String projectMilestoneRemoveTitle(String title);
+
+  /// menu entry: back to planned
+  ///
+  /// In en, this message translates to:
+  /// **'Open again'**
+  String get projectMilestoneReopen;
+
+  /// menu entry on an archived milestone
+  ///
+  /// In en, this message translates to:
+  /// **'Restore'**
+  String get projectMilestoneRestore;
+
+  /// button: opens the choice of the work for an invoice with the lines of this milestone ticked
+  ///
+  /// In en, this message translates to:
+  /// **'Review'**
+  String get projectMilestoneReview;
+
+  /// helper under the weight: the share it is today
+  ///
+  /// In en, this message translates to:
+  /// **'{percent} of the project'**
+  String projectMilestoneShare(String percent);
+
+  /// refusal: an archived milestone takes no work and no change
+  ///
+  /// In en, this message translates to:
+  /// **'This milestone is archived or gone. Restore it, or choose another one.'**
+  String get projectMilestoneTakesNoWork;
+
+  /// refusal to remove a milestone
+  ///
+  /// In en, this message translates to:
+  /// **'It was achieved before, or work names it. Archive it instead.'**
+  String get projectMilestoneUsed;
+
+  /// helper under the weight while none is typed
+  ///
+  /// In en, this message translates to:
+  /// **'How much of the project it is, against the other milestones'**
+  String get projectMilestoneWeightHelp;
+
+  /// the typed weight is not one the server takes
+  ///
+  /// In en, this message translates to:
+  /// **'Whole number from 1 to 1000'**
+  String get projectMilestoneWeightProblem;
+
+  /// filter that shows the archived milestones too [not a count: total]
+  ///
+  /// In en, this message translates to:
+  /// **'Archived ({total})'**
+  String projectMilestonesArchived(int total);
+
+  /// title of the empty milestones of a project
+  ///
+  /// In en, this message translates to:
+  /// **'No milestones yet'**
+  String get projectMilestonesEmpty;
+
+  /// what a milestone is for, on the empty page
+  ///
+  /// In en, this message translates to:
+  /// **'A milestone is something the project delivers by a day. Its weight says how much of the whole it is, so the project shows how far it is. One with a price becomes one line to invoice.'**
+  String get projectMilestonesEmptyHelp;
+
+  /// the part of a project's page with its milestones
+  ///
+  /// In en, this message translates to:
+  /// **'Milestones'**
+  String get projectMilestonesTab;
+
+  /// why a project cannot be closed
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 milestone with a price waits for the customer\'s acceptance.} other{{count} milestones with a price wait for the customer\'s acceptance.}}'**
+  String projectMilestonesWait(int count);
+
   /// Why a project is not closed: time of members waits for a decision
   ///
   /// In en, this message translates to:
@@ -81092,6 +81842,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'unpaid, overdue, chase'**
   String get searchWordsFunctionPaymentReminders;
+
+  /// other words people type to find the function projectMilestones, separated by commas
+  ///
+  /// In en, this message translates to:
+  /// **'milestones, percent complete, fixed price, acceptance, deliverables'**
+  String get searchWordsFunctionProjectMilestones;
 
   /// never shown: everyday words, separated by commas, that lead the search to the function "Project schedule"; words a person would type, not a translation
   ///

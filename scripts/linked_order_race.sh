@@ -6,7 +6,15 @@
 #       once: either the order of the older terms is there once, the quote is accepted and was not revised, or there is no order
 #       and the quote stands revised. Never an order from terms that are no longer the current ones;
 #   (I) one line added to the buyer's items ten times at once, each time by another request: one item, one article of the
-#       supplier, and every process is told that one.
+#       supplier, and every process is told that one;
+#   (C) the seller confirms a new price while the buyer accepts the one before it: the older price is written and the new one
+#       waits, or the acceptance is refused as stale and nothing is written;
+#   (B) the seller confirms a price while the buyer wishes a quantity: both wait, and one after the other makes the two equal;
+#   (H) a bill is handed in while the buyer accepts a price: the price is written and the bill charges it, or the bill is there
+#       first and the order keeps its price;
+#   (X) the buyer cancels while the seller confirms a price: the cancellation waits for the seller, the price for nobody.
+#   (A) both sides take over by themselves what the other sends: the buyer wishes a quantity while the seller confirms a price, and
+#       cancels while the seller delivers: each command goes through, and what could not be taken over waits.
 # Nothing waits for a length of time: which of the two comes first is left to the database, and either is right. A deadlock or
 # any other error fails the script. Fresh ids per run; the database is disposable: nothing is cleaned up.
 set -euo pipefail
@@ -125,4 +133,152 @@ expect "(I) items" "$(q "select count(*) from public.services where workspace_id
 expect "(I) articles of the supplier" "$(q "select count(*) from public.supplier_item_mappings where workspace_id = '$buyer'")" 1
 expect "(I) answers" "$(cat "$scratch"/item.* | sort -u)" "$(q "select item_id from public.supplier_item_mappings where workspace_id = '$buyer'")"
 
-echo "linked order race: $before accepted first, $after revised first, no order from terms that were no longer current, and one item per line"
+# joins a new order at 100: a quote the buyer accepted, made into the seller's confirmed order; prints the joined order's id
+joined() {
+  local quote order
+  quote=$(save '' 100)
+  send "$quote" >/dev/null
+  order=$(propose "$quote" 1)
+  as_person "$clerk" "select public.accept_counterpart_v1('$buyer', '$order', 1, gen_random_uuid())" >/dev/null
+  as_person "$owner" "select public.create_order_from_quote_v1('$seller', '$quote')" >/dev/null
+  confirm "$order" >/dev/null
+  echo "$order"
+}
+# the seller confirms the draft of its order
+confirm() { # ORDER
+  as_person "$owner" "select public.confirm_customer_order_v1('$seller', r.order_id, r.revision, r.draft_version) from public.customer_order_revisions r
+    join public.interworkspace_orders o on o.sales_order_id = r.order_id where o.id = '$1' and r.status = 'draft'"
+}
+# the seller opens a draft of its order at this price, not confirmed
+reprice() { # ORDER PRICE
+  as_person "$owner" "select public.amend_customer_order_v1('$seller', o.sales_order_id) from public.interworkspace_orders o where o.id = '$1'" >/dev/null
+  as_person "$owner" "select public.save_customer_order_draft_v1('$seller', r.order_id, r.draft_version, '$customer', r.ordered_on, r.requested_on, '', '',
+      (select jsonb_agg(l.e || '{\"unit_price\": \"$2\"}'::jsonb order by l.i) from jsonb_array_elements(r.lines) with ordinality l(e, i)))
+    from public.customer_order_revisions r join public.interworkspace_orders o on o.sales_order_id = r.order_id where o.id = '$1' and r.status = 'draft'" >/dev/null
+}
+# a person accepts the change of the other side with this id and number
+agree() { # PERSON WORKSPACE CHANGE NUMBER
+  as_person "$1" "select public.accept_counterpart_change_v1('$2', '$3', $4, gen_random_uuid()) ->> 'state'"
+}
+# the id and the number of the change of a side that waits
+waiting() { # ORDER SIDE
+  q "select c.id || ' ' || c.number from public.interworkspace_changes c where c.order_id = '$1' and c.side = '$2' and c.state = 'pending'"
+}
+# how a joined order stands: its two documents, their price and quantity, and what waits
+standing() { # ORDER
+  q "select concat_ws(' ', o.sync_state, p.state, (select string_agg(trim_scale(l.quantity) || 'x' || l.unit_price_cents, ',') from public.purchase_order_lines l where l.order_id = p.id),
+      (select string_agg(c.side || ':' || c.kind, ',' order by c.side) from public.interworkspace_changes c where c.order_id = o.id and c.state = 'pending'))
+    from public.interworkspace_orders o join public.purchase_orders p on p.id = o.purchase_order_id where o.id = '$1'"
+}
+# no process of this round met a deadlock
+no_deadlock() { # FILES
+  [[ $(cat "$@" | grep -c 'deadlock' || true) == 0 ]] || { cat "$@" >&2; exit 1; }
+}
+
+written=0; billed=0
+for ((i = 0; i < n / 2; i++)); do
+  # (C)
+  order=$(joined)
+  reprice "$order" 90
+  confirm "$order" >/dev/null
+  read -r change number <<<"$(waiting "$order" seller)"
+  reprice "$order" 80
+  confirm "$order" >"$scratch/confirm.$i" 2>&1 & pids+=($!)
+  for k in 1 2; do
+    { agree "$clerk" "$buyer" "$change" "$number" || true; } >"$scratch/agree.$i.$k" 2>&1 & pids+=($!)
+  done
+  all_ended
+  no_deadlock "$scratch/confirm.$i" "$scratch/agree.$i".*
+  if [[ $(sort -u "$scratch/agree.$i".*) == applied ]]; then
+    written=$((written + 1))
+    expect "(C) order $i, accepted first" "$(standing "$order")" 'pending_buyer sent 1x9000 seller:revise'
+  else
+    expect "(C) refusals of order $i" "$(cat "$scratch/agree.$i".* | grep -c 'ERROR: .*replaced since it was read' || true)" 2
+    expect "(C) order $i, confirmed first" "$(standing "$order")" 'pending_buyer sent 1x10000 seller:revise'
+  fi
+  read -r change number <<<"$(waiting "$order" seller)"
+  agree "$clerk" "$buyer" "$change" "$number" >/dev/null
+  expect "(C) order $i in the end" "$(standing "$order")" 'in_sync sent 1x8000'
+
+  # (B)
+  reprice "$order" 70
+  confirm "$order" >"$scratch/both.$i.seller" 2>&1 & pids+=($!)
+  as_person "$clerk" "select public.change_counterpart_v1('$buyer', o.id, p.revision, jsonb_build_array(jsonb_build_object('id', l.id, 'quantity', '2')), null, gen_random_uuid())
+    from public.interworkspace_orders o join public.purchase_orders p on p.id = o.purchase_order_id join public.purchase_order_lines l on l.order_id = p.id where o.id = '$order'" >"$scratch/both.$i.buyer" 2>&1 & pids+=($!)
+  all_ended
+  expect "(B) order $i, both wait" "$(standing "$order" | cut -d' ' -f2-)" 'sent 1x8000 buyer:revise,seller:revise'
+  read -r change number <<<"$(waiting "$order" seller)"
+  agree "$clerk" "$buyer" "$change" "$number" >/dev/null
+  read -r change number <<<"$(waiting "$order" buyer)"
+  agree "$owner" "$seller" "$change" "$number" >/dev/null
+  confirm "$order" >/dev/null
+  expect "(B) order $i in the end" "$(standing "$order")" 'in_sync sent 2x7000'
+
+  # (H)
+  reprice "$order" 60
+  confirm "$order" >/dev/null
+  read -r change number <<<"$(waiting "$order" seller)"
+  bill=$(uid)
+  q "insert into public.purchase_documents (id, workspace_id, kind, supplier_id, original_reference, currency, submitter_member_id, payer_kind, purchase_order_id)
+      select '$bill', '$buyer', 'bill', '$supplier', 'R-$i', 'EUR', m.id, 'unpaid', o.purchase_order_id
+        from public.interworkspace_orders o, public.members m where o.id = '$order' and m.workspace_id = '$buyer' and m.user_id = '$clerk'"
+  q "update public.purchase_documents set state = 'pending' where id = '$bill'" >"$scratch/bill.$i" 2>&1 & pids+=($!)
+  agree "$clerk" "$buyer" "$change" "$number" >"$scratch/price.$i" 2>&1 & pids+=($!)
+  all_ended
+  if [[ $(cat "$scratch/price.$i") == applied ]]; then
+    expect "(H) order $i, accepted first" "$(standing "$order")" 'in_sync sent 2x6000'
+  else
+    billed=$((billed + 1))
+    expect "(H) answer to order $i, billed first" "$(cat "$scratch/price.$i")" refused
+    expect "(H) order $i, billed first" "$(standing "$order")" 'diverged sent 2x7000'
+  fi
+
+  # (X)
+  order=$(joined)
+  reprice "$order" 90
+  confirm "$order" >"$scratch/cancel.$i.seller" 2>&1 & pids+=($!)
+  as_person "$clerk" "select public.cancel_purchase_order_v1('$buyer', p.id, p.revision, 'Not needed', gen_random_uuid())
+    from public.interworkspace_orders o join public.purchase_orders p on p.id = o.purchase_order_id where o.id = '$order'" >"$scratch/cancel.$i.buyer" 2>&1 & pids+=($!)
+  all_ended
+  expect "(X) order $i" "$(standing "$order")" 'pending_seller cancelled 1x10000 buyer:cancel'
+done
+
+
+# (A)
+as_person "$owner" "select public.set_counterpart_auto_v1('$seller', l.id, true, gen_random_uuid()) from public.billing_party_links l
+  where l.workspace_id = '$seller' and l.target_workspace_id = '$buyer' and l.state = 'confirmed'" >/dev/null
+as_person "$clerk" "select public.set_counterpart_auto_v1('$buyer', l.id, true, gen_random_uuid()) from public.party_links l
+  where l.workspace_id = '$buyer' and l.target_workspace_id = '$seller' and l.state = 'confirmed'" >/dev/null
+for ((i = 0; i < n / 2; i++)); do
+  order=$(joined)
+  reprice "$order" 90
+  confirm "$order" >"$scratch/self.$i.seller" 2>&1 & pids+=($!)
+  { as_person "$clerk" "select public.change_counterpart_v1('$buyer', o.id, p.revision, jsonb_build_array(jsonb_build_object('id', l.id, 'quantity', '2')), null, gen_random_uuid())
+    from public.interworkspace_orders o join public.purchase_orders p on p.id = o.purchase_order_id join public.purchase_order_lines l on l.order_id = p.id where o.id = '$order'" || true; } >"$scratch/self.$i.buyer" 2>&1 & pids+=($!)
+  all_ended
+  no_deadlock "$scratch/self.$i".*
+  # the price is taken over by itself; the wish waits, or it is refused because the order it was read from has changed
+  if grep -q 'ERROR: .*changed since it was read' "$scratch/self.$i.buyer"; then
+    expect "(A) order $i, priced first" "$(standing "$order")" 'in_sync sent 1x9000'
+  else
+    expect "(A) order $i, wished" "$(standing "$order")" 'pending_seller sent 1x9000 buyer:revise'
+  fi
+
+  order=$(joined)
+  as_person "$clerk" "select public.cancel_purchase_order_v1('$buyer', p.id, p.revision, 'Not needed', gen_random_uuid())
+    from public.interworkspace_orders o join public.purchase_orders p on p.id = o.purchase_order_id where o.id = '$order'" >"$scratch/drop.$i.buyer" 2>&1 & pids+=($!)
+  q "with s as (select c.id from public.customer_orders c join public.interworkspace_orders o on o.sales_order_id = c.id where o.id = '$order' and c.status = 'confirmed' for update of c)
+    insert into public.goods_deliveries (workspace_id, source_kind, source_id, request_id, delivered_by_member_id)
+      select '$seller', 'order', s.id, gen_random_uuid(), m.id from s, public.members m where m.workspace_id = '$seller' and m.user_id = '$owner'" >"$scratch/drop.$i.seller" 2>&1 & pids+=($!)
+  all_ended
+  no_deadlock "$scratch/drop.$i".*
+  # delivered first the cancellation waits for the seller; cancelled first both are, and nothing is delivered
+  if [[ $(standing "$order") == in_sync* ]]; then
+    expect "(A) order $i, cancelled first" "$(standing "$order")" 'in_sync cancelled 1x10000'
+  else
+    expect "(A) order $i, delivered first" "$(standing "$order")" 'pending_seller cancelled 1x10000 buyer:cancel'
+  fi
+done
+
+echo "linked order race: $before accepted first, $after revised first, no order from terms that were no longer current, and one item per line;" \
+  "of $((n / 2)) changes $written were accepted before the next was confirmed, and $billed bills came before the price"

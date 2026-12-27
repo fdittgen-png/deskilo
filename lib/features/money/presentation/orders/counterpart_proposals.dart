@@ -1,9 +1,12 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// What linked businesses have sent and nobody has answered, on top of the list of orders it will add to: quotes and
+// What linked businesses have sent or ask to change and nobody has answered, on top of the list of orders it will add to: quotes and
 // orders of suppliers over the purchase orders, orders of customers over the sales orders.
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../../core/help/help_anchors_money.dart';
 import '../../../../core/help/help_dot.dart';
@@ -11,6 +14,7 @@ import '../../../../core/i18n/app_format.dart';
 import '../../../../core/i18n/fact_line.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/navigation/routes.dart';
 import '../../../../core/state/settled_value.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/async_read_body.dart';
@@ -48,7 +52,7 @@ class CounterpartProposals extends StatelessWidget {
   );
 }
 
-/// The proposals themselves; nothing without the feature, without the right to answer, or while none waits.
+/// The proposals and the changes themselves; nothing without the feature, without the right to answer, or while none waits.
 class _Waiting extends ConsumerWidget {
   const _Waiting({required this.workspaceId, required this.side});
 
@@ -65,7 +69,7 @@ class _Waiting extends ConsumerWidget {
     final read = ref.watch(counterpartsProvider(workspaceId));
     final rows = [
       for (final r in read.settled ?? const <Counterpart>[]) // empty-ok: a failed read is said below
-        if (r.side == side && r.canAnswer) r,
+        if (r.side == side && (r.canAnswer || _changed(r) != null)) r,
     ];
     if (read case AsyncError(:final error) when rows.isEmpty) {
       return SingleChildScrollView(
@@ -94,17 +98,46 @@ class _Waiting extends ConsumerWidget {
             ),
           ),
           for (final r in rows)
-            ListTile(
-              key: ValueKey('counterpart-proposal-${r.id}'),
-              title: Text(factLine(l10n, [filmedName(ref, r.id, r.partner), r.terms.reference])),
-              subtitle: Text(_facts(context, r)),
-              trailing: const Icon(Icons.chevron_right),
-              onTap: () => showCounterpartProposal(context, workspaceId: workspaceId, proposal: r),
-            ),
+            if (_changed(r) case final document?)
+              ListTile(
+                key: ValueKey('counterpart-change-${r.id}'),
+                title: Text(factLine(l10n, [filmedName(ref, r.partnerId ?? r.id, r.partner), r.sync?.mine.terms?.reference ?? r.terms.reference])),
+                subtitle: Text(_asked(context, r, filmedName(ref, r.partnerId ?? r.id, r.partner))),
+                trailing: const Icon(Icons.chevron_right),
+                onTap: () => unawaited(context.push(document)),
+              )
+            else
+              ListTile(
+                key: ValueKey('counterpart-proposal-${r.id}'),
+                title: Text(factLine(l10n, [filmedName(ref, r.id, r.partner), r.terms.reference])),
+                subtitle: Text(_facts(context, r)),
+                trailing: const Icon(Icons.chevron_right),
+                onTap: () => showCounterpartProposal(context, workspaceId: workspaceId, proposal: r),
+              ),
         ],
       ),
     );
   }
+
+  /// The page of the own document on which a change of [r] waits for an answer; null while none does.
+  String? _changed(Counterpart r) => r.sync?.toAnswer == null
+      ? null
+      : switch (side) {
+          CounterpartSide.buyer => switch (r.documents[CounterpartKind.purchaseOrder]) {
+            final id? => Routes.purchaseOrder(id),
+            null => null,
+          },
+          CounterpartSide.seller => switch (r.documents[CounterpartKind.salesOrder]) {
+            final id? => Routes.moneyOrder(id),
+            null => null,
+          },
+        };
+
+  /// What the business called [name] asks of the order [r].
+  String _asked(BuildContext context, Counterpart r, String name) =>
+      r.sync?.toAnswer?.kind == CounterpartAskKind.cancel
+      ? context.l10n.counterpartAsksCancel(name)
+      : context.l10n.counterpartSyncAsksUs(name);
 
   /// The net total of [r] and the day it is wanted by.
   String _facts(BuildContext context, Counterpart r) {

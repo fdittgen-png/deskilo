@@ -12946,12 +12946,52 @@ class AppLocalizationsDe extends AppLocalizations {
   String get counterpartAddItem => 'Zu meinen Artikeln hinzufügen';
 
   @override
+  String get counterpartAgreedDraft =>
+      'Sie haben diese Änderung angenommen. Sie steht im Entwurf Ihres Auftrags und gilt, sobald jemand ihn bestätigt.';
+
+  @override
+  String counterpartAgreedThere(String business) {
+    return '$business hat Ihre Änderung angenommen und muss den Auftrag noch bestätigen.';
+  }
+
+  @override
   String get counterpartAskChange => 'Um Änderung bitten';
+
+  @override
+  String counterpartAskReason(String business, String reason) {
+    return '$business schreibt: $reason';
+  }
+
+  @override
+  String counterpartAskReasonOurs(String reason) {
+    return 'Ihr Grund: $reason';
+  }
+
+  @override
+  String counterpartAskThemToCancel(String business) {
+    return '$business um Stornierung bitten';
+  }
+
+  @override
+  String counterpartAskedCancel(String business) {
+    return 'Sie haben Ihr Dokument storniert und $business um dasselbe gebeten.';
+  }
+
+  @override
+  String counterpartAsksCancel(String business) {
+    return '$business hat das eigene Dokument storniert und bittet Sie, Ihres zu stornieren.';
+  }
 
   @override
   String counterpartBeingChanged(String business) {
     return '$business ändert das gerade. Es kommt als neue Fassung wieder.';
   }
+
+  @override
+  String get counterpartCancelMine => 'Mein Dokument auch stornieren';
+
+  @override
+  String get counterpartCancelledDocument => 'Storniert';
 
   @override
   String counterpartChangeOrder(String business) {
@@ -12964,8 +13004,63 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get counterpartDiffersBilled =>
+      'Die beiden Dokumente weichen voneinander ab: Die Bestellung ist schon auf einer Rechnung, deshalb hat sie die Änderung nicht übernommen.';
+
+  @override
+  String get counterpartDiffersCancelled =>
+      'Eines der beiden Dokumente ist storniert, das andere nicht.';
+
+  @override
+  String get counterpartDiffersClosed =>
+      'Die beiden Dokumente weichen voneinander ab: Die Bestellung ist abgeschlossen und nimmt keine Änderung mehr an.';
+
+  @override
+  String counterpartDiffersCurrency(String business) {
+    return 'Die beiden Dokumente lauten auf verschiedene Währungen. Klären Sie das mit $business.';
+  }
+
+  @override
+  String get counterpartDiffersDelivered =>
+      'Die beiden Dokumente weichen voneinander ab: Ware des Auftrags ist schon geliefert, deshalb bleibt er bestehen.';
+
+  @override
+  String get counterpartDiffersInvoiced =>
+      'Die beiden Dokumente weichen voneinander ab: Der Auftrag ist schon in Rechnung gestellt, deshalb bleibt er bestehen.';
+
+  @override
+  String get counterpartDiffersPrice =>
+      'Die beiden Dokumente weichen voneinander ab: Eine Position des Auftrags hat keinen Preis in ganzen Cent.';
+
+  @override
+  String get counterpartDiffersReceived =>
+      'Die beiden Dokumente weichen voneinander ab: Ware der Bestellung ist schon eingetroffen, deshalb hat sie die Änderung nicht übernommen.';
+
+  @override
+  String get counterpartDiffersSending =>
+      'Die beiden Dokumente weichen voneinander ab: Eine E-Mail der Bestellung war gerade unterwegs, deshalb hat sie die Änderung nicht übernommen.';
+
+  @override
+  String get counterpartDiffersTerms =>
+      'Die beiden Dokumente weichen voneinander ab.';
+
+  @override
+  String get counterpartEmailUnderWay =>
+      'Eine E-Mail dieser Bestellung ist noch unterwegs. Warten Sie, bis sie angekommen oder gescheitert ist, und drücken Sie dann noch einmal.';
+
+  @override
   String counterpartEnded(String business) {
     return 'Die Verknüpfung mit $business ist beendet. Dieses Dokument bleibt, wie es ist.';
+  }
+
+  @override
+  String counterpartHeldBill(String line, String bill) {
+    return 'Es geht um Position $line, auf der Rechnung $bill.';
+  }
+
+  @override
+  String counterpartHeldLine(String line) {
+    return 'Es geht um Position $line.';
   }
 
   @override
@@ -13008,6 +13103,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String counterpartMadeFrom(String reference, String business) {
     return 'Erstellt aus $reference von $business.';
   }
+
+  @override
+  String get counterpartMine => 'Mein Dokument';
 
   @override
   String counterpartNet(String amount) {
@@ -13056,6 +13154,9 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get counterpartPriceOpen => 'Preis noch offen';
+
+  @override
   String get counterpartProposalsTitle => 'Von verbundenen Betrieben gesendet';
 
   @override
@@ -13075,8 +13176,29 @@ class AppLocalizationsDe extends AppLocalizations {
   String get counterpartReasonMissing => 'Schreiben Sie, was sich ändern soll.';
 
   @override
+  String counterpartReasonShown(String business) {
+    return '$business liest den Grund, den Sie hier eingeben.';
+  }
+
+  @override
+  String get counterpartReasonWhy => 'Ihr Grund';
+
+  @override
+  String counterpartReasonWhyHint(String business) {
+    return '$business liest Ihren Grund. Ihr Dokument bleibt, wie es ist.';
+  }
+
+  @override
+  String get counterpartReasonWhyMissing => 'Schreiben Sie einen Grund.';
+
+  @override
   String get counterpartRefused =>
       'Das wurde nicht ausgeführt. Nichts hat sich geändert.';
+
+  @override
+  String counterpartRefusedOurs(String business, String reason) {
+    return '$business hat Ihre letzte Änderung abgelehnt: $reason';
+  }
 
   @override
   String counterpartReturned(String business) {
@@ -13114,6 +13236,9 @@ class AppLocalizationsDe extends AppLocalizations {
       'Wählen Sie den Betrieb, an den das geht. Er liest die Bedingungen und antwortet im eigenen DesKilo. Nichts wird doppelt erfasst.';
 
   @override
+  String get counterpartSendMine => 'Meinen Stand senden';
+
+  @override
   String get counterpartSendNew => 'Neue Fassung senden';
 
   @override
@@ -13125,6 +13250,32 @@ class AppLocalizationsDe extends AppLocalizations {
   String counterpartSentBackByUs(String reason) {
     return 'Zurückgesendet: $reason';
   }
+
+  @override
+  String get counterpartSyncAgreed => 'Beide Dokumente sagen dasselbe.';
+
+  @override
+  String counterpartSyncAsksUs(String business) {
+    return '$business bittet um eine Änderung und wartet auf Ihre Antwort.';
+  }
+
+  @override
+  String counterpartSyncWaits(String business) {
+    return 'Ihre Änderung wartet auf die Antwort von $business.';
+  }
+
+  @override
+  String get counterpartTakeBuys => 'Ihre Bestellung wird sofort geändert.';
+
+  @override
+  String get counterpartTakeSells =>
+      'Daraus entsteht ein geänderter Entwurf Ihres Auftrags. Er gilt erst, wenn jemand den Entwurf bestätigt.';
+
+  @override
+  String get counterpartTakeTheirs => 'Deren Stand übernehmen';
+
+  @override
+  String get counterpartTakenByItself => 'Von selbst übernommen.';
 
   @override
   String counterpartTitle(String business) {
@@ -13170,6 +13321,51 @@ class AppLocalizationsDe extends AppLocalizations {
   String counterpartWantedChanged(String now, String before) {
     return 'Gewünscht am $now, vorher $before';
   }
+
+  @override
+  String get counterpartWish => 'Änderung anfragen';
+
+  @override
+  String counterpartWishArrivedMore(String arrived) {
+    return 'Nicht weniger, als angekommen ist: $arrived.';
+  }
+
+  @override
+  String get counterpartWishDay => 'Gewünscht bis';
+
+  @override
+  String counterpartWishHint(String business) {
+    return 'Ihre Bestellung bleibt, wie sie ist, bis $business die Änderung bestätigt. Die Preise kommen von $business.';
+  }
+
+  @override
+  String get counterpartWishKeep => 'Position behalten';
+
+  @override
+  String get counterpartWishNoLines =>
+      'Mindestens eine Position bleibt. Wenn Sie die ganze Bestellung nicht mehr wollen, stornieren Sie sie.';
+
+  @override
+  String get counterpartWishNothing =>
+      'Ändern Sie zuerst eine Menge, eine Position oder den Tag.';
+
+  @override
+  String counterpartWishOrdered(String quantity) {
+    return 'Bestellt: $quantity';
+  }
+
+  @override
+  String counterpartWishOrderedArrived(String quantity, String arrived) {
+    return 'Bestellt: $quantity · Angekommen: $arrived';
+  }
+
+  @override
+  String get counterpartWishReplaces =>
+      'Ihre frühere Änderung wartet noch auf eine Antwort. Was Sie jetzt senden, tritt an ihre Stelle.';
+
+  @override
+  String get counterpartWishTakenOut =>
+      'Sie bitten, diese Position zu streichen.';
 
   @override
   String counterpartWordsChanged(String now, String before) {
@@ -22193,6 +22389,13 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get featurePrivacyRecordsTitle => 'Datenschutzverzeichnisse';
+
+  @override
+  String get featureProjectMilestonesDesc =>
+      'Legen Sie fest, was ein Projekt liefert und bis wann. Jeder Meilenstein hat seinen Anteil am Ganzen, und einer mit Preis wird zu einer Rechnungszeile, sobald er erreicht oder abgenommen ist.';
+
+  @override
+  String get featureProjectMilestonesTitle => 'Projekt-Meilensteine';
 
   @override
   String get featureProjectScheduleDesc =>
@@ -32972,6 +33175,30 @@ class AppLocalizationsDe extends AppLocalizations {
   String get lineUnitAddConversionTitle => 'Welche Einheit?';
 
   @override
+  String linkAutoAccept(String business) {
+    return 'Von selbst übernehmen, was $business zu Bestellungen sendet';
+  }
+
+  @override
+  String linkAutoAcceptHint(String business) {
+    return 'Anfangs ausgeschaltet. Ist es eingeschaltet, wird eine Bestellung von $business oder eine Änderung daran angenommen, ohne dass jemand eine Taste drückt. Ein Angebot wartet immer auf einen Menschen. Nichts wird von selbst bestätigt. Was nicht übernommen werden kann, wartet auf Sie.';
+  }
+
+  @override
+  String get linkAutoAcceptResting =>
+      'Verknüpfte Bestellungen sind hier ausgeschaltet, daher wird jetzt nichts übernommen. Ausschalten können Sie dies trotzdem.';
+
+  @override
+  String linkAutoAcceptSince(String date) {
+    return 'Eingeschaltet seit $date.';
+  }
+
+  @override
+  String linkAutoAcceptSinceBy(String date, String person) {
+    return 'Eingeschaltet seit $date von $person.';
+  }
+
+  @override
   String get linkedAccountsIntro =>
       'Melden Sie sich mit einer verknüpften Identität bei diesem Konto an. Die verfügbaren Anbieter hängen von Ihrem Server ab.';
 
@@ -33330,8 +33557,17 @@ class AppLocalizationsDe extends AppLocalizations {
       'Die Positionen dieses Dokuments lassen sich so nicht übergeben.';
 
   @override
+  String get linkedOrderRefusedDraftOpen =>
+      'Eine Änderung dieses Auftrags ist bereits als Entwurf offen. Bestätigen oder verwerfen Sie sie zuerst.';
+
+  @override
   String get linkedOrderRefusedFeature =>
       'Bestellungen mit verbundenen Betrieben sind nicht in beiden Betrieben samt den nötigen Bestellungen eingeschaltet.';
+
+  @override
+  String linkedOrderRefusedLineBilled(String line, String bill) {
+    return 'Position $line steht auf der Rechnung $bill. Fügen Sie für den Unterschied eine neue Position hinzu oder stornieren Sie zuerst diese Rechnung.';
+  }
 
   @override
   String linkedOrderRefusedLinePrice(String line) {
@@ -33339,8 +33575,21 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String linkedOrderRefusedLineReceived(String line) {
+    return 'Position $line ist bereits eingetroffen. Ihre Menge kann nicht unter das Erhaltene sinken, und sie lässt sich nicht entfernen.';
+  }
+
+  @override
   String get linkedOrderRefusedNoLink =>
       'Die beiden Betriebe sind nicht mehr gegenseitig verbunden. Verbinden Sie sie wieder und senden Sie den Vorschlag erneut.';
+
+  @override
+  String get linkedOrderRefusedNoOrder =>
+      'Zu diesem Vorschlag gibt es noch keinen Auftrag. Legen Sie ihn zuerst an und beantworten Sie dann die Änderung.';
+
+  @override
+  String get linkedOrderRefusedNotOpen =>
+      'Diese Bestellung nimmt keine Änderung mehr an: Sie ist vollständig, abgeschlossen, abgerechnet oder storniert.';
 
   @override
   String get linkedOrderRefusedService =>
@@ -43958,6 +44207,246 @@ class AppLocalizationsDe extends AppLocalizations {
   String get profilesTitle => 'Profile';
 
   @override
+  String get projectMilestoneAccept => 'Abnahme eintragen';
+
+  @override
+  String get projectMilestoneAccepted => 'Abgenommen';
+
+  @override
+  String get projectMilestoneAcceptedBy => 'Abgenommen von';
+
+  @override
+  String get projectMilestoneAcceptedOn => 'Abgenommen am';
+
+  @override
+  String get projectMilestoneAccepts => 'Der Kunde nimmt ihn ab';
+
+  @override
+  String get projectMilestoneAcceptsHelp =>
+      'Der Preis ist abrechenbar, sobald Sie die Abnahme eintragen';
+
+  @override
+  String get projectMilestoneAchieve => 'Als erreicht eintragen';
+
+  @override
+  String get projectMilestoneAchieved => 'Erreicht';
+
+  @override
+  String get projectMilestoneAchievedOn => 'Erreicht am';
+
+  @override
+  String get projectMilestoneAdd => 'Meilenstein anlegen';
+
+  @override
+  String get projectMilestoneAddFirst => 'Ersten Meilenstein anlegen';
+
+  @override
+  String projectMilestoneAmountProblem(int digits) {
+    return 'Ein Betrag über 0 mit höchstens $digits Nachkommastellen';
+  }
+
+  @override
+  String get projectMilestoneArchive => 'Archivieren';
+
+  @override
+  String get projectMilestoneArchived => 'Archiviert';
+
+  @override
+  String get projectMilestoneAwaiting => 'Wartet auf Abnahme';
+
+  @override
+  String get projectMilestoneChanged =>
+      'Jemand anderes hat diesen Meilenstein inzwischen geändert. Ihre Eingaben stehen noch hier.';
+
+  @override
+  String get projectMilestoneChoose => 'Meilenstein wählen';
+
+  @override
+  String get projectMilestoneColumn => 'Meilenstein';
+
+  @override
+  String get projectMilestoneColumnInvoice => 'Rechnung';
+
+  @override
+  String get projectMilestoneColumnPrice => 'Preis ohne USt';
+
+  @override
+  String get projectMilestoneColumnState => 'Stand';
+
+  @override
+  String get projectMilestoneDayBefore => 'Das ist, bevor er erreicht wurde.';
+
+  @override
+  String get projectMilestoneDayOutside =>
+      'Der Tag liegt außerhalb der Projektdaten.';
+
+  @override
+  String get projectMilestoneDayToCome => 'Der Tag liegt noch vor uns.';
+
+  @override
+  String projectMilestoneDelivered(String percent) {
+    return '$percent geliefert';
+  }
+
+  @override
+  String get projectMilestoneEdit => 'Meilenstein ändern';
+
+  @override
+  String get projectMilestoneExtra => 'Neben dem Preis abrechnen';
+
+  @override
+  String get projectMilestoneExtraHelp =>
+      'Sonst ist es im Preis des Meilensteins enthalten';
+
+  @override
+  String get projectMilestoneFieldDue => 'Fällig am';
+
+  @override
+  String get projectMilestoneFieldPrice => 'Festpreis ohne USt';
+
+  @override
+  String get projectMilestoneFieldTitle => 'Was geliefert wird';
+
+  @override
+  String get projectMilestoneGone => 'Er ist nicht mehr da.';
+
+  @override
+  String projectMilestoneHeld(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count offene Zeiteinträge gehören jetzt zum Preis und sind nicht mehr abrechenbar.',
+      one: '1 offener Zeiteintrag gehört jetzt zum Preis und ist nicht mehr abrechenbar.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get projectMilestoneInReview => 'Auf einem Entwurf';
+
+  @override
+  String get projectMilestoneInvoiced => 'Abgerechnet';
+
+  @override
+  String get projectMilestoneIsLine =>
+      'Diese Zeile gehört zu ihrem Meilenstein. Öffnen Sie ihn wieder, um sie zu entfernen.';
+
+  @override
+  String projectMilestoneNext(String title) {
+    return 'Nächster Meilenstein: $title';
+  }
+
+  @override
+  String get projectMilestoneNone => 'Ohne Meilenstein';
+
+  @override
+  String get projectMilestoneNotBillable => 'Nicht abrechenbar';
+
+  @override
+  String get projectMilestoneNotToAccept =>
+      'Es gibt nichts mehr abzunehmen: Er wurde wieder geöffnet oder braucht keine Abnahme.';
+
+  @override
+  String projectMilestoneOf(String title) {
+    return 'Meilenstein: $title';
+  }
+
+  @override
+  String get projectMilestoneOnDocument =>
+      'Er steht auf einem Entwurf oder einer Rechnung.';
+
+  @override
+  String get projectMilestoneOpenDocument => 'Öffnen';
+
+  @override
+  String get projectMilestonePlanned => 'Geplant';
+
+  @override
+  String get projectMilestonePriceHelp =>
+      'Leer lassen, um die Arbeit nach Stunden abzurechnen';
+
+  @override
+  String get projectMilestonePriceInvoiced =>
+      'Er ist abgerechnet: Preis und Abnahme bleiben.';
+
+  @override
+  String get projectMilestonePriceOnDraft =>
+      'Die Zeile steht auf einem Entwurf: Preis und Abnahme bleiben, bis sie dort entfernt ist.';
+
+  @override
+  String get projectMilestoneReadAgain => 'Neuen Stand zeigen';
+
+  @override
+  String get projectMilestoneReady => 'Abrechenbar';
+
+  @override
+  String get projectMilestoneReference => 'Referenz';
+
+  @override
+  String get projectMilestoneRemove => 'Entfernen';
+
+  @override
+  String projectMilestoneRemoveTitle(String title) {
+    return '„$title“ entfernen?';
+  }
+
+  @override
+  String get projectMilestoneReopen => 'Wieder öffnen';
+
+  @override
+  String get projectMilestoneRestore => 'Wiederherstellen';
+
+  @override
+  String get projectMilestoneReview => 'Prüfen';
+
+  @override
+  String projectMilestoneShare(String percent) {
+    return '$percent des Projekts';
+  }
+
+  @override
+  String get projectMilestoneTakesNoWork =>
+      'Dieser Meilenstein ist archiviert oder nicht mehr da. Stellen Sie ihn wieder her oder wählen Sie einen anderen.';
+
+  @override
+  String get projectMilestoneUsed =>
+      'Er wurde schon einmal erreicht, oder Arbeit gehört zu ihm. Archivieren Sie ihn stattdessen.';
+
+  @override
+  String get projectMilestoneWeightHelp =>
+      'Wie viel des Projekts er ist, gemessen an den anderen Meilensteinen';
+
+  @override
+  String get projectMilestoneWeightProblem => 'Ganze Zahl von 1 bis 1000';
+
+  @override
+  String projectMilestonesArchived(int total) {
+    return 'Archiviert ($total)';
+  }
+
+  @override
+  String get projectMilestonesEmpty => 'Noch keine Meilensteine';
+
+  @override
+  String get projectMilestonesEmptyHelp =>
+      'Ein Meilenstein ist etwas, das das Projekt bis zu einem Tag liefert. Sein Gewicht sagt, wie viel des Ganzen er ist; so zeigt das Projekt, wie weit es ist. Einer mit Preis wird eine Zeile zum Abrechnen.';
+
+  @override
+  String get projectMilestonesTab => 'Meilensteine';
+
+  @override
+  String projectMilestonesWait(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Meilensteine mit Preis warten auf die Abnahme des Kunden.',
+      one: '1 Meilenstein mit Preis wartet auf die Abnahme des Kunden.',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String projectOpenTime(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -53430,6 +53919,10 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get searchWordsFunctionPaymentReminders =>
       'überfällig, unbezahlt, mahnung';
+
+  @override
+  String get searchWordsFunctionProjectMilestones =>
+      'Meilensteine, Fortschritt, Festpreis, Abnahme, Lieferung';
 
   @override
   String get searchWordsFunctionProjectSchedule =>

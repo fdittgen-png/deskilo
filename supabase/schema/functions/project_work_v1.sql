@@ -11,6 +11,7 @@ declare
  seen int := (data->>'expected_revision')::int;
  buys boolean := public.has_permission(w,'managePurchases'); -- asked once, also for a book of thousands of entries
  e public.project_entries; me public.members;
+ mark public.project_milestones; -- the milestone the work is for
  sid uuid := (data->>'supplier')::uuid;
  wid uuid := (data->>'worker')::uuid;
  employed boolean := exists(select from public.members m where m.workspace_id=w and m.id=wid and m.status='active' and not m.is_kiosk);
@@ -27,13 +28,13 @@ begin
  -- a member's own time has rules of its own; whoever may invoice goes on below, also when they are on the team, unless they record time
  -- without a word of its price, as the page of a member does: that is their own time like everybody's
  if op in ('mine','submit','withdraw') or (op in ('add','remove') and not public.has_permission(w,'issueInvoices'))
-  or (op='add' and data->>'kind'='Time' and not data ?| array['sell','worker','supplier']
+  or (op='add' and data->>'kind'='Time' and not data ?| array['sell','worker','supplier','milestone']
    and public.has_permission(w,'recordProjectTime') and public.feature_effective(w,'projectTime')) then
   return public.project_member_time(w,op,data);
  end if;
  me:=public.issuing_member(w);
  if not public.feature_effective(w,'standaloneInvoicing') then perform public.refuse('DKN01', '{"reason": "feature"}'::jsonb, 'invoicing is off'); end if;
- if op not in ('list','projects','entries','dated','draft','overview') then perform public.command_actor(w,'issueInvoices','standaloneInvoicing'); end if;
+ if op not in ('list','projects','entries','dated','draft','overview','milestones') then perform public.command_actor(w,'issueInvoices','standaloneInvoicing'); end if;
  if op in ('create','update') and data ? 'cost_budget' and not buys then perform public.refuse('DKN01', '{"reason": "purchases"}'::jsonb, 'purchase access required'); end if;
  if op in ('create','add','convert','remove') and key_id is null then
   perform public.refuse('DKG11', '{"field": "id", "reason": "missing"}'::jsonb, 'an id is required');
@@ -43,7 +44,7 @@ begin
       else to_jsonb(a)-'cost_budget' end order by starts desc),'[]') from public.freelance_projects a where workspace_id=w),
    -- an entry whose line was taken out of its draft names no draft: an app that knows no state offers it again too
    'entries',(select coalesce(jsonb_agg((case when buys then to_jsonb(b)
-      else to_jsonb(b)-'bill'-'cost'-'cost_net'-'supplier' end)-'invoice_line'-'review'-'event'-'reservation'||case when b.reservation is null then '{}' else public.project_entry_booking(w,b.reservation,b.at_time,b.minutes) end||case when s.state is null then '{}'
+      else to_jsonb(b)-'bill'-'cost'-'cost_net'-'supplier' end)-'invoice_line'-'review'-'event'-'reservation'-'milestone'||case when b.reservation is null then '{}' else public.project_entry_booking(w,b.reservation,b.at_time,b.minutes) end||case when s.state is null then '{}'
        when s.state in ('ready','not_billable') then jsonb_build_object('state',s.state,'invoice',null) else jsonb_build_object('state',s.state) end order by day desc,at_time),'[]')
      from public.project_entries b left join public.project_entry_state(w) s on s.entry=b.id where workspace_id=w and (b.supplier is null or buys)
       -- an app that does not ask for them would add these hours up as posted ones
@@ -52,6 +53,10 @@ begin
   return public.project_book_part(w,op,data);
  elsif op='overview' then
   return public.project_overview(w,(data->>'project')::uuid);
+ elsif op='milestones' then
+  return public.project_milestone_list(w,(data->>'project')::uuid);
+ elsif op='set_milestone' then
+  return public.project_set_milestone(w,data,buys);
  elsif op='documents' then -- not for an assistant, who reads none of these documents elsewhere: command_actor refused them above
   return public.project_documents(w,(data->>'project')::uuid);
  elsif op='create' then
@@ -106,10 +111,14 @@ begin
   if op='close_project' then
    last_day:=coalesce((data->>'day')::date,public.workspace_today(w));
    if last_day>public.workspace_today(w) then perform public.refuse('DKG11', '{"field": "day", "reason": "in_future"}'::jsonb, 'the day is still to come'); end if;
-   perform public.refuse('DKG11', jsonb_build_object('field','project','reason','open_work','ready',o.ready,'in_review',o.in_review,'awaiting',o.awaiting), 'work is still to be invoiced')
+   perform public.refuse('DKG11', jsonb_build_object('field','project','reason','open_work','ready',o.ready,'in_review',o.in_review,'awaiting',o.awaiting)
+     -- a price nobody accepted yet has no line that would keep the project open; said only where there is one
+     ||case when o.milestones>0 then jsonb_build_object('milestones',o.milestones) else '{}' end, 'work is still to be invoiced')
     from (select count(*) filter (where s.state='ready') ready,count(*) filter (where s.state='in_review') in_review,
-      count(*) filter (where s.state='awaiting') awaiting from public.project_entry_state(w,p.id) s) o
-    where o.ready+o.in_review+o.awaiting>0;
+      count(*) filter (where s.state='awaiting') awaiting,(select count(*) from public.project_milestones m where m.workspace_id=w and m.project=p.id
+       and m.amount is not null and public.project_milestone_state(m)='awaiting' and public.feature_effective(w,'projectMilestones')) milestones
+      from public.project_entry_state(w,p.id) s) o
+    where o.ready+o.in_review+o.awaiting+o.milestones>0;
   end if;
   update public.freelance_projects set closed_on=last_day where id=p.id; -- not a new revision: it is no change of what the form shows
   return '{}';
@@ -129,18 +138,22 @@ begin
    -- the booking stands on the project already: no second event is made of it
    if exists(select from public.project_entries x where x.project=p.id and x.reservation=(booked->>'reservation')::uuid) then return public.command_request_end(w,asked,'{"replayed": true}'); end if;
   elsif e.reservation is not null then booked:=jsonb_build_object('reservation',e.reservation,'day',e.day,'at_time',e.at_time,'minutes',e.minutes,'member',e.worker); end if;
+  if data->>'milestone' is not null then mark:=public.project_milestone_named(w,p.id,(data->>'milestone')::uuid);
+  -- an event keeps its milestone when it becomes time, also where the app knows none
+  elsif op='convert' and not data ? 'milestone' then select * into mark from public.project_milestones m where m.workspace_id=w and m.id=e.milestone; end if;
   data:=data||(booked-'member'); -- what was sent beside a booking counts for nothing
   if sid is not null and not exists(select from public.suppliers where workspace_id=w and id=sid and status='active') then perform public.refuse('DKG11', '{"field": "supplier", "reason": "unknown"}'::jsonb, 'unknown supplier'); end if;
   perform public.project_fields_check(w,op,data);
   -- a worker who left may stay on the time their event becomes
   if wid is not null and wid is distinct from e.worker and not employed then perform public.refuse('DKG11', '{"field": "worker", "reason": "unknown"}'::jsonb, 'unknown worker'); end if;
   if data->>'kind' in ('Time','Event') and sid is null and not data ? 'worker' then wid:=coalesce(e.worker,(booked->>'member')::uuid,case when not me.is_kiosk then me.id end); end if;
-  insert into public.project_entries(id,workspace_id,project,kind,label,supplier,worker,day,at_time,minutes,sell,cost,cost_net,quantity,unit,item,variant,reservation)
+  insert into public.project_entries(id,workspace_id,project,kind,label,supplier,worker,day,at_time,minutes,sell,cost,cost_net,quantity,unit,item,variant,reservation,milestone,billable)
    values(key_id,w,p.id,data->>'kind',data->>'label',sid,wid,(data->>'day')::date,(data->>'at_time')::timestamptz,
     (data->>'minutes')::int,(data->>'sell')::numeric,(data->>'cost')::numeric,(data->>'cost_net')::numeric,(data->>'quantity')::numeric,
     -- the unit the price was said for stays, also when the item gets another one
     coalesce(nullif(btrim(data->>'unit'),''),(select i.inventory_unit from public.services i where i.workspace_id=w and i.id=(data->>'item')::uuid)),
-    (data->>'item')::uuid,(data->>'variant')::uuid,(booked->>'reservation')::uuid)
+    (data->>'item')::uuid,(data->>'variant')::uuid,(booked->>'reservation')::uuid,mark.id,
+    public.project_milestone_bills(mark,data->>'kind',(data->>'extra')::boolean))
    on conflict do nothing returning * into e;
   if e.id is null then perform public.refuse('DKG30', null, 'this id already holds another entry'); end if;
   select timezone into strict zone_name from public.workspaces where id=w;
@@ -194,6 +207,7 @@ begin
   if state in ('in_review','invoiced') then perform public.refuse('DKG11', jsonb_build_object('field','id','reason','not_ready','state',state), 'the work is on an invoice or its draft'); end if;
   update public.project_entries set billable=not e.billable where id=e.id; return '{}';
  end if;
+ if op='remove' then perform public.project_milestone_line_kept(e); end if;
  if op='remove' and e.bill is null and coalesce(state,'ready') in ('ready','not_billable','returned') then
   delete from public.project_entries where id=e.id; return '{}';
  end if;

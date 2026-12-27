@@ -3880,6 +3880,7 @@ Cuando un cliente, un proveedor o un profesor suyo es una empresa que también u
 - **Sus datos.** Si la ficha dice algo distinto de lo que la empresa declara sobre sí misma, muestra **Sus propios datos son diferentes**, con ambos datos uno al lado del otro. **Usar los de la empresa** los guarda en su ficha; nada cambia por sí solo. Una factura ya emitida conserva lo que decía. Los datos bancarios nunca llegan por un vínculo: tómelos de la factura. Una ficha nueva creada al confirmar un vínculo tiene sus datos enseguida si lo pidió el administrador de la otra empresa; si no, tiene solo el nombre hasta que ese administrador esté de acuerdo.
 - **Escribir.** **Escribir** en la ficha envía un mensaje a la persona que aceptó el vínculo. También está en el menú de una factura, un pedido o una factura de proveedor; el mensaje empieza entonces con el número del documento.
 - **Negocios con este cliente.** La ficha de un cliente muestra **Debe** (lo pendiente, antes de los pagos aún sin asignar), **Pedidos abiertos** (borradores y confirmados) y **Nuevo**, que empieza un presupuesto, un pedido o una factura para ese cliente.
+- **Pedidos de una empresa vinculada.** En el vínculo de un cliente o de un proveedor, un interruptor incorpora automáticamente lo que esa empresa envía sobre pedidos. Está desactivado al principio: vea [Incorporar automáticamente lo que envía una empresa vinculada](#incorporar-automáticamente-lo-que-envía-una-empresa-vinculada).
 - **Lo que alquila.** Si una empresa le tiene como cliente vinculado, **Empresas vinculadas** muestra en **Lo que alquila a empresas vinculadas** cada lugar, el horario y lo cobrado. Para leerlo necesita el permiso de gestionar compras.
 - Solicitar requiere el permiso de gestionar clientes facturados para un cliente, compras para un proveedor y servicios para un profesor.
 - Un código mal escrito, usado, caducado o revocado se rechaza con las mismas palabras. Repetir la solicitud tras una respuesta perdida pregunta una sola vez; después de un rechazo, use un código nuevo.
@@ -4234,7 +4235,7 @@ Las dos empresas están vinculadas en ambos sentidos: una es el cliente, la otra
 
 **Conviene saber**
 
-- **Cuando se acepta.** La otra empresa tiene entonces su propio pedido. De un presupuesto aceptado usted hace su pedido de venta con **Crear el pedido**, como siempre.
+- **Cuando se acepta.** La otra empresa tiene entonces su propio pedido. De un presupuesto aceptado usted hace su pedido de venta con **Crear el pedido**, como siempre. Desde entonces la tarjeta dice si los dos documentos coinciden: vea [Cuando cambia un pedido compartido](#cuando-cambia-un-pedido-compartido).
 - **Cuando se devuelve.** Cambie primero el presupuesto y envíe su nueva versión. Un pedido también puede volver a salir tal como está, con **Enviar de nuevo**.
 - **Importes netos.** Todos los importes son netos; su propio IVA figura en su propio documento. Una línea cuyo total no sale de un precio en céntimos enteros no se puede enviar: la aplicación nombra la línea y no se envía nada.
 - **Cuando termina el vínculo,** los documentos de las dos empresas quedan como están. Lo que aún esperaba ya no se puede aceptar.
@@ -4246,7 +4247,7 @@ Las dos empresas están vinculadas en ambos sentidos: una es el cliente, la otra
 
 **Público:** Administrador/a · Propietario
 
-Un proveedor vinculado le ha enviado un presupuesto o un pedido, o un cliente vinculado le ha hecho un pedido. Usted lo lee, contesta, y su propio pedido se crea a partir de él.
+Un proveedor vinculado le ha enviado un presupuesto o un pedido, o un cliente vinculado le ha hecho un pedido. Usted lo lee, contesta, y su propio pedido se crea a partir de él. Lo que una de ellas pide cambiar en un pedido que tienen las dos espera en el mismo sitio: vea [Cuando cambia un pedido compartido](#cuando-cambia-un-pedido-compartido).
 
 <!-- image: user-money-orders-received -->
 
@@ -4265,6 +4266,95 @@ Un proveedor vinculado le ha enviado un presupuesto o un pedido, o un cliente vi
 - **En la demo,** con la mirada de **Propietario**, un presupuesto de Kessler Conseil enviado dos veces espera en los pedidos de compra del Atelier du Marché.
 
 **Véase también:** [Pedidos con empresas vinculadas](#pedidos-con-empresas-vinculadas) · [Registrar una entrega](#registrar-una-entrega) · [Una factura de una empresa vinculada](#una-factura-de-una-empresa-vinculada)
+
+<!-- anchor: user.money.orders.changes -->
+### Cuando cambia un pedido compartido
+
+**Público:** Administrador/a · Propietario
+
+Una empresa vinculada y usted tienen cada una su propio documento del mismo pedido. Cuando una parte cambia o anula el suyo, se pregunta a la otra, y esta contesta.
+
+**Pasos**
+
+1. Abra [Pedidos de compra](https://fdittgen-png.github.io/deskilo/#/money/purchase-orders) o [Pedidos de clientes](https://fdittgen-png.github.io/deskilo/#/money/orders). Lo que espera su respuesta está encima de la lista, en **Enviado por empresas vinculadas**. Si pertenece a varias empresas, **Le espera** en Yo lo cuenta entre lo que hay por decidir en esta.
+2. Púlselo. Se abre su pedido, y la tarjeta con el nombre de la empresa dice qué debe cambiar y por qué. En un pedido de compra la tarjeta está encima de las líneas.
+3. Elija **Aceptar**. Un pedido de compra se cambia enseguida. Para un pedido de venta se crea un borrador cambiado; cuenta cuando alguien elige **Confirmar el pedido**.
+4. O elija **Devolver** y escriba por qué en **Su motivo**. La otra empresa lo lee, y su pedido queda como está.
+
+**Conviene saber**
+
+- **Lo que dice la tarjeta.** Los dos documentos dicen lo mismo, una parte espera la respuesta de la otra, o los dos difieren y por qué.
+- **Cuando cambia el suyo.** Confirme el pedido de venta cambiado como siempre: se pregunta al comprador. Para un pedido de compra enviado, vea [Pedir a un proveedor que cambie un pedido](#pedir-a-un-proveedor-que-cambie-un-pedido).
+- **Anular y cerrar el resto.** Elija como siempre **Anular el pedido** en un pedido de compra, **Cancelar el pedido** en uno de venta, o **Cerrar el resto**. Se pide a la otra empresa que haga lo mismo, y lee el motivo que usted escribió. Si le piden anular, elija **Anular también mi pedido**. Solo es posible mientras nada haya llegado, se haya entregado o figure en una factura; si no, el pedido se queda.
+- **En la demo,** con la mirada de **Propietario**, Kessler Conseil pide cambiar un pedido de compra del Atelier du Marché, el que termina en 0007: 16 cojines de meditación («Meditation cushion») en lugar de 20, y una semana más tarde.
+
+**Véase también:** [Cuando los dos documentos difieren](#cuando-los-dos-documentos-difieren) · [Incorporar automáticamente lo que envía una empresa vinculada](#incorporar-automáticamente-lo-que-envía-una-empresa-vinculada) · [Enviado por empresas vinculadas](#enviado-por-empresas-vinculadas)
+
+<!-- anchor: user.money.orders.wish -->
+### Pedir a un proveedor que cambie un pedido
+
+**Público:** Administrador/a · Propietario
+
+Ha enviado un pedido a un proveedor vinculado y necesita más, menos u otra fecha. Su pedido queda como está hasta que el proveedor confirme el cambio.
+
+**Pasos**
+
+1. Abra el pedido en [Pedidos de compra](https://fdittgen-png.github.io/deskilo/#/money/purchase-orders) y elija **Pedir un cambio** en la tarjeta con el nombre del proveedor.
+2. Cambie una **Cantidad** o la fecha en **Deseado para el**, saque una línea con **Quitar la línea** o añada una con **Añadir una línea**. No indica ningún precio: los precios vienen del proveedor.
+3. Elija **Enviar a …**. La tarjeta dice entonces que su cambio espera la respuesta.
+
+**Conviene saber**
+
+- **Cuando se acepta.** El proveedor tiene un borrador cambiado de su pedido de venta. Cuando lo confirma tal como usted lo pidió, su pedido queda cambiado. Si confirma otra cosa, eso espera su respuesta.
+- **Cuando se rechaza.** La tarjeta muestra el motivo del proveedor, y su pedido queda como está.
+- **Lo que ya no es posible.** Una cantidad menor que lo que ha llegado o figura en una factura. Una línea de la que ha llegado algo se queda en el pedido.
+- **Otro cambio.** Mientras uno espera, el formulario parte de él, y lo que envíe entonces ocupa su lugar.
+
+**Véase también:** [Cuando cambia un pedido compartido](#cuando-cambia-un-pedido-compartido) · [Registrar una entrega](#registrar-una-entrega)
+
+<!-- anchor: user.money.orders.differ -->
+### Cuando los dos documentos difieren
+
+**Público:** Administrador/a · Propietario
+
+Se rechazó un cambio, o uno de los dos pedidos no pudo recibirlo. La tarjeta muestra entonces los dos documentos y dice qué lo impide, por ejemplo mercancía que ha llegado o una factura.
+
+**Pasos**
+
+1. Abra el pedido y compare **Mi documento** con el de la otra empresa.
+2. Si el de ellos es correcto, elija **Tomar el suyo**. Un pedido de compra se cambia enseguida; para un pedido de venta se crea un borrador cambiado, que alguien confirma.
+3. Si el de usted es correcto, elija **Enviar el mío**. Se pregunta a la otra empresa, y esta contesta.
+4. Si uno de los dos está anulado, elija **Anular también mi pedido**, o **Pedir a … que también anule** cuando el anulado es el de usted.
+
+**Conviene saber**
+
+- **Si no hace nada,** los dos documentos quedan como están, y la tarjeta sigue diciendo que difieren.
+- **Falta un botón.** Solo está mientras el paso es posible. Acuerde lo demás con la otra empresa.
+- **En la demo,** con la mirada de **Propietario**, es el pedido de compra del Atelier du Marché que termina en 0008: 30 bandas de ejercicio («Exercise band»), pedidas a 6,50 y confirmadas por Kessler Conseil a 7,20. Cada parte lee el motivo que dio la otra.
+
+**Véase también:** [Cuando cambia un pedido compartido](#cuando-cambia-un-pedido-compartido) · [Pedidos con empresas vinculadas](#pedidos-con-empresas-vinculadas)
+
+<!-- anchor: user.money.orders.automatic -->
+### Incorporar automáticamente lo que envía una empresa vinculada
+
+**Público:** Administrador/a · Propietario
+
+De todos modos acepta cada pedido y cada cambio de una empresa vinculada. Un interruptor en el vínculo lo hace sin que nadie pulse un botón.
+
+**Pasos**
+
+1. Abra el cliente o el proveedor y elija **Gestionar** en **Empresa vinculada**.
+2. Active **Incorporar automáticamente lo que … envía sobre pedidos**. Debajo figura desde cuándo está activado y por quién.
+3. Desactívelo en el mismo sitio cuando quiera.
+
+**Conviene saber**
+
+- **Quién puede activarlo.** Está desactivado al principio. Para un cliente necesita el derecho **Emitir facturas y conciliar pagos**; para un proveedor, el derecho **Registrar facturas de proveedor**.
+- **Qué se incorpora.** Un pedido que llega pasa a ser su borrador. El cambio de un proveedor entra en su pedido de compra; el de un cliente crea un borrador cambiado de su pedido de venta. Una anulación se sigue. La tarjeta dice entonces **Incorporado automáticamente.**
+- **Lo que le espera a usted.** Un presupuesto, siempre; y nada se confirma automáticamente. Lo que no se puede incorporar también espera, por ejemplo un cambio de mercancía que figura en una factura, y espera todo en cuanto la persona que lo activó ya no está o ha perdido el derecho.
+- **Cuándo termina.** Termina con el vínculo.
+
+**Véase también:** [Trabajar con una empresa vinculada](#trabajar-con-una-empresa-vinculada) · [Cuando cambia un pedido compartido](#cuando-cambia-un-pedido-compartido)
 
 <!-- anchor: user.money.lines.service -->
 ### Elegir una línea entre sus servicios
@@ -9162,7 +9252,7 @@ Usted crea un proyecto para un cliente, registra el trabajo hecho y ve lo que ap
 
 **Conviene saber**
 
-- **La página de un proyecto tiene tres pestañas.** **Resumen**: cómo va el proyecto. **Trabajo**: todo lo registrado, con los botones para añadir. **Equipo**: el cliente, quién dirige el proyecto, los miembros y los proveedores. En una pantalla ancha, la página se abre junto a la lista.
+- **La página de un proyecto tiene tres pestañas.** **Resumen**: cómo va el proyecto. **Trabajo**: todo lo registrado, con los botones para añadir. **Equipo**: el cliente, quién dirige el proyecto, los miembros y los proveedores. En una pantalla ancha, la página se abre junto a la lista. Mientras **Hitos del proyecto** esté activado, hay una cuarta: [Hitos](#hitos-y-precios-fijos).
 
 <p><img src="images/user-invoicing-project-overview.es.b6547715b.jpg" width="280"></p>
 
@@ -9261,6 +9351,34 @@ Usted quiere saber cuándo puede terminar un proyecto y qué tarea lo decide. La
 - La planificación existe en cuanto **Planificación de proyectos** está activada, en [Funciones](https://fdittgen-png.github.io/deskilo/#/features). **Guardar como archivo de calendario** entrega sus días a Outlook, Calendario de Apple o Google Calendar.
 
 **Véase también:** [Llevar un proyecto de cliente](#llevar-un-proyecto-de-cliente) · [Día, semana, mes y lista en el Calendario](#día-semana-mes-y-lista-en-el-calendario)
+
+<!-- anchor: user.invoicing.project-milestones -->
+### Hitos y precios fijos
+
+**Público:** Propietario · Administrador/a de facturación
+
+Usted acordó con un cliente qué entrega un proyecto y para cuándo, quizá cada parte a un precio fijo. Los hitos dicen cuánto está entregado y llevan el precio a una factura cuando la parte está lista.
+
+**Pasos**
+
+1. Active **Hitos del proyecto** en [Funciones](https://fdittgen-png.github.io/deskilo/#/features). La página de un proyecto tiene entonces la pestaña **Hitos**.
+2. Abra un proyecto, toque **Hitos** y después **Añadir el primer hito**.
+3. Diga en **Qué se entrega** de qué se trata. El día en **Fecha prevista** está dentro de las fechas del proyecto; puede omitirlo.
+4. Dele un **Peso**, un número entero. La línea de debajo dice qué porcentaje del proyecto es hoy.
+5. Si acordó un precio, introduzca el **Precio fijo sin IVA**. Active **El cliente lo acepta** si no se factura nada antes del sí del cliente.
+6. Cuando esté listo, toque **Marcar como alcanzado** y después, si el cliente lo acepta, **Registrar la aceptación**. Toque entonces **Revisar** para llevar el precio a una factura.
+
+**Conviene saber**
+
+- **Cuánto está entregado.** El resumen muestra el peso de los hitos alcanzados frente al peso de todos, y cuál viene después. Un hito con el triple de peso cuenta el triple.
+- **Qué incluye el precio.** El tiempo registrado para un hito con precio forma parte de ese precio y no se factura. Active **Facturarlo además del precio** para una hora que se añade. Si fija un precio más tarde, la aplicación dice cuántas horas abiertas forman ahora parte de él.
+- **Para qué hito es un trabajo.** Lo pregunta el formulario de un tiempo, un evento o una venta. Para un trabajo ya registrado, toque **Elegir hito** en su tarjeta. La elección de lo que va en una factura presenta el trabajo por hito.
+- **Una vez en un borrador o una factura**, el precio y la aceptación quedan como están. Quite la línea del borrador para cambiarlos.
+- **Reabrir** deshace que esté alcanzado. **Archivar** aparta un hito, **Restaurar** lo devuelve. **Quitar** solo aparece mientras nunca se alcanzó y ningún trabajo lo nombra.
+- **Cerrar el proyecto.** Mientras un hito con precio espera al cliente, el proyecto sigue abierto y lo dice.
+- Un hito con día figura también en el calendario, para quien factura, y como marca en la **Planificación**. Los hitos que allí planifica como tareas son otra cosa: deciden cuándo termina el proyecto.
+
+**Véase también:** [Llevar un proyecto de cliente](#llevar-un-proyecto-de-cliente) · [Planificar un proyecto](#planificar-un-proyecto)
 
 <!-- anchor: user.invoicing.open -->
 ### Seguir una factura

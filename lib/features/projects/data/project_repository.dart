@@ -11,9 +11,11 @@ import '../domain/project_amount.dart';
 import '../domain/project_dates.dart';
 import '../domain/project_document.dart';
 import '../domain/project_draft.dart';
+import '../domain/project_milestone_day.dart';
 import '../domain/project_overview.dart';
 import 'project_booking_row.dart';
 import 'project_command.dart';
+import 'project_milestone_repository.dart' show projectMilestoneDayOf;
 
 const _context = 'project_work_v1';
 
@@ -60,6 +62,7 @@ class ProjectRepository {
     for (var read = 1; ; read++) {
       final told = <String, ({bool? review, ProjectEntry entry})>{};
       var costs = const <String, ExactDecimal>{};
+      var milestones = const <ProjectMilestoneDay>[];
       ProjectRow? after;
       int? total;
       do {
@@ -72,6 +75,8 @@ class ProjectRepository {
         if (r.objectOrNull('last_costs') case final asked?) {
           costs = {for (final supplier in asked.json.keys) supplier: ?_amount(asked, supplier)};
         }
+        // they come with the first part; a server of before, and one whose function is off, sends none
+        if (r.raw('milestones') != null) milestones = r.objects('milestones', projectMilestoneDayOf);
         after = r.objectOrNull('next')?.json;
         total = r.intOrNull('total');
       } while (after != null);
@@ -80,6 +85,7 @@ class ProjectRepository {
         entries: [for (final e in told.values) if (e.review == null) e.entry],
         waiting: [for (final e in told.values) if (e.review case final returned?) (entry: e.entry, returned: returned)],
         lastCosts: costs,
+        milestones: milestones,
       );
     }
   }
@@ -145,6 +151,7 @@ class ProjectRepository {
     'unit': ?d.unit,
     'item': ?d.item,
     'variant': ?d.variant,
+    if (d.milestone case final pick?) ...{'milestone': pick.id, if (pick.extra) 'extra': true},
   });
 
   /// Files the booking [reservation] of a place as an event of [project] called [label], under the new entry id [id]. Its
@@ -305,6 +312,11 @@ class ProjectRepository {
         null => null,
       },
       inOtherCurrency: r.intOrNull('in_other_currency') ?? 0,
+      percent: r.intOrNull('percent'),
+      nextMilestone: switch (r.objectOrNull('next_milestone')) {
+        final m? => (id: m.string('id'), title: m.string('title'), due: m.stringOrNull('due')),
+        null => null,
+      },
     );
   }
 
@@ -358,6 +370,7 @@ class ProjectRepository {
       item: r.stringOrNull('item'),
       variant: r.stringOrNull('variant'),
       booking: projectBookingOf(r),
+      milestone: r.stringOrNull('milestone'),
     );
   }
 }

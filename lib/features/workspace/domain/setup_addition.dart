@@ -166,6 +166,7 @@ final List<SetupAddition> setupAdditions = [
       WorkspaceFeature.serviceFulfilment,
       WorkspaceFeature.projectSchedule,
       WorkspaceFeature.projectTime,
+      WorkspaceFeature.projectMilestones,
     },
   ),
   const SetupAddition(

@@ -50,6 +50,7 @@ import 'package:deskilo/core/demo/data/demo_tse_connection.dart';
 import 'package:deskilo/core/demo/data/demo_tse_counter.dart';
 import 'package:deskilo/core/demo/data/demo_tse_signer.dart';
 import 'package:deskilo/core/demo/data/demo_workspace_units.dart';
+import 'package:deskilo/core/demo/data/fake_counterparts.dart' show CounterpartKind;
 import 'package:deskilo/core/demo/data/fake_organisation_repository.dart';
 import 'package:deskilo/core/demo/data/fixture_clock.dart';
 import 'package:deskilo/core/demo/data/kpi_repositories.dart';
@@ -184,6 +185,7 @@ import '../../helpers/demo_outbox_journeys.dart';
 import '../../helpers/demo_pass_einvoice_journeys.dart';
 import '../../helpers/demo_payment_journeys.dart';
 import '../../helpers/demo_plan_booking_journeys.dart';
+import '../../helpers/demo_project_milestones_journey.dart';
 import '../../helpers/demo_project_schedule_journey.dart';
 import '../../helpers/demo_receipt_printer_journey.dart';
 import '../../helpers/demo_settings_shell_journeys.dart';
@@ -2413,7 +2415,7 @@ final Map<WorkspaceFeature, _Scenario> _scenarios = {
     'Ada accepts the quote of Kessler Conseil, which came a second time for less, and has her purchase order',
     (w) async {
       final shared = demoCounterparts(w.f);
-      final waiting = (await shared.of(demoFirstSpaceId))!.single;
+      final waiting = (await shared.of(demoFirstSpaceId))!.firstWhere((c) => c.origin == CounterpartKind.quote);
       final made = await shared.accept(demoFirstSpaceId, waiting.id, version: waiting.version, requestId: 'scenario');
       final order = w.f.stores.at(DemoSpaceKey.home).orders.orders.byId(made.documentId);
       return waiting.versions.length == 2 &&
@@ -2621,6 +2623,14 @@ final Map<WorkspaceFeature, _Scenario> _scenarios = {
     'and that the lamps have three days to spare; two more days of carpet open it two working days later, and taken back '
     'it opens as before',
     (_) => projectScheduleJourney(),
+  ),
+  // What a project delivers, by weight, and the price of a part that is done.
+  WorkspaceFeature.projectMilestones: _action(
+    _owner,
+    'The open house is 20 % delivered; Ada achieves the first workshop, asked twice and done once: it is half delivered, '
+    'the price of the workshop is ready to invoice and the day itself comes next; a change made on what stood before is '
+    'refused',
+    (_) => projectMilestonesJourney(),
   ),
   // #4561 — goods leave on a delivery of their own: the mugs invoice keeps eight to deliver after its first delivery.
   WorkspaceFeature.goodsDelivery: _action(

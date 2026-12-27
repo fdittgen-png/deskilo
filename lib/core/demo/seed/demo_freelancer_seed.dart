@@ -48,6 +48,7 @@ import '../demo_spaces.dart';
 import 'demo_billing_customer_seed.dart' show demoKesslerCustomerId;
 import 'demo_freelancer_notices.dart';
 import 'demo_practice_seed.dart' show demoPracticeSpace;
+import 'demo_shared_order_seed.dart';
 import 'demo_shop_seed.dart' show demoMarketAtelierId, demoShopSpace;
 import 'purchasing/demo_purchasing_domain.dart'; // #4404 the purchases through the Demo's door
 
@@ -311,7 +312,7 @@ FakeCustomerQuoteRepository seedFreelancerQuotes(
 }
 
 /// Takes the order of the project's website into [orders], at a fixed price: confirmed on the day the project began, and
-/// invoiced by the invoice [seedFreelancerInvoices] issues.
+/// invoiced by the invoice [seedFreelancerInvoices] issues; and the two orders it shares with the Atelier.
 void seedFreelancerOrder(FakeCustomerOrderRepository orders, DateTime now) {
   final today = DateTime(now.year, now.month, now.day);
   orders
@@ -332,6 +333,7 @@ void seedFreelancerOrder(FakeCustomerOrderRepository orders, DateTime now) {
       kind: const DemoOrderKind(type: OrderType.project, projectId: demoKesslerProjectId),
     )
     ..seedInvoicedLast(demoFreelancerSpaceId, _websiteInvoice, paidMinor: 180000);
+  seedDemoSharedSalesOrders(orders, now, atelier: _atelierCustomerId);
 }
 
 /// Files the purchase order the printer's bill follows into [orders]: a hundred handouts for the project, all delivered.
@@ -617,6 +619,23 @@ bool demoRecordsPurchases(DemoFixture fixture, String id) =>
 Future<Member?> _mine(DemoFixture fixture, String workspaceId) async => (await fixture.workspaces.fetchMyMembers())
     .where((m) => m.workspaceId == workspaceId && m.status == MemberStatus.active)
     .firstOrNull;
+
+/// The persona as an active member of [workspaceId]; null when they are none there.
+Future<Member?> demoMemberOf(DemoFixture fixture, String workspaceId) => _mine(fixture, workspaceId);
+
+/// Whether [memberId], whoever has the Demo open, is an active member of [workspaceId] who holds [right] there.
+bool demoMemberHolds(DemoFixture fixture, String workspaceId, String memberId, WorkspacePermission right) {
+  // the business's own people, also while the open person is none of them
+  final own = fixture.listings.where((l) => l.id == workspaceId).firstOrNull;
+  final member = own == null
+      ? [
+          fixture.workspaces.myMember,
+          ...fixture.workspaces.otherMembers,
+        ].where((m) => m.id == memberId).firstOrNull
+      : own.memberOf(memberId);
+  return member?.status == MemberStatus.active &&
+      effectivePermissions(member, demoBusiness(fixture, workspaceId)).contains(right);
+}
 
 /// Whether the persona holds the right named [right] in [workspaceId] (#4690: shared by the businesses' links).
 Future<bool> demoHoldsRight(DemoFixture fixture, String workspaceId, String right) async => effectivePermissions(

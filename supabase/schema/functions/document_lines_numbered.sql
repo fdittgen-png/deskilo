@@ -37,8 +37,8 @@ begin
       v_no := btrim(coalesce(v_one ->> 'line_no', ''));
       if v_no = '' then
         -- the step is read only for a line that brings no number: a revision whose lines all carry one, or that has
-        -- none, reads no setting (setting_value refuses a signed-in caller of another business)
-        v_step := coalesce(v_step, (public.setting_value(p_workspace_id, 'quotes.line_number_step') #>> '{}')::integer, 10);
+        -- none, reads no setting
+        v_step := coalesce(v_step, (public.setting_value_core(p_workspace_id, 'quotes.line_number_step') #>> '{}')::integer, 10);
         v_max := v_max + v_step;
         if v_max > 9999 then
           raise exception 'no line number is left' using errcode = 'DKQ06', detail = 'line_' || v_idx || '_line_no_range';

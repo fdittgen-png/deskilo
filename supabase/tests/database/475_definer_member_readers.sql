@@ -76,8 +76,6 @@ insert into listed (sig, reason) values
    'archives an address of one customer of the business, under manageBillingCustomers (billing_manage_guard): a customer-only subject is its purpose'),
   ('keep_one_time_customer_v1(uuid,uuid)',
    'turns one customer of the business into a regular one, under manageBillingCustomers (billing_manage_guard): a customer-only subject is its purpose'),
-  ('save_customer_order_draft_v1(uuid,uuid,integer,uuid,date,date,text,text,jsonb,jsonb,jsonb,uuid)',
-   'an order of the business under the right to issue (customer_order_actor): members are read to name the actor and the order''s customer, and to mark the one-time customer the draft made under manageBillingCustomers'),
   ('order_line_price_v1(uuid,uuid,uuid,uuid,text,numeric,date,text,numeric)',
    'the price of one item for one customer, under the right to issue (customer_order_actor, or customer_quote_actor without sales orders): members are read only to refuse a customer of another business; a customer-only subject is a legitimate target, the seller quotes and bills it'),
   ('take_bank_line_payment_v1(uuid,uuid,uuid)',
@@ -325,7 +323,7 @@ select is((select string_agg(r.sig || ':' || r.tier, ', ' order by r.sig) from p
   'a reader is found whatever its name''s form and however it became definer; each rule is seen in its source');
 select ok((select count(*) from pg_temp.readers() where tier = 'service') > 50, 'the service-only readers are read');
 select ok((select count(*) from pg_temp.readers() where tier in ('own row', 'status gate')) > 100, 'the own-row and status-gated readers are read');
-select ok((select count(*) from listed) = 112, 'the list holds 112 reasoned exceptions');
+select ok((select count(*) from listed) = 111, 'the list holds 111 reasoned exceptions');
 
 select * from finish();
 rollback;
