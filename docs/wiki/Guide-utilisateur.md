@@ -5494,6 +5494,28 @@ Vous voulez savoir à quoi sert une salle, une pièce, un bureau, une table, une
 - La page a sa propre adresse : vous pouvez la copier ou l’ajouter à vos favoris. Qui l’ouvre voit ce qu’il a le droit de voir.
 - Une place seule et une place de parking n’ont pas de page à elles ; touchez-les sur le plan.
 
+<!-- anchor: user.space.site-figures -->
+### Les sites côte à côte
+
+**Public:** Propriétaire · Administrateur·rice
+
+Votre entreprise a plusieurs sites, et vous voulez voir ce que chacun a rapporté et coûté, et comment il a été utilisé.
+
+**Étapes**
+
+1. Ouvrez **Reporting**, puis **Sites côte à côte**. La page d’un site y mène aussi, avec **Comparer les sites**.
+2. Choisissez le mois, le trimestre ou l’année et avancez ou reculez avec les flèches. La page commence par le mois en cours.
+3. Chaque site a une ligne, ou une carte sur un téléphone : **Réservations**, **Locations**, **Cours**, **Coûts**, **Heures utilisées** et **Stock du jour**.
+4. Regardez **Sans site** : ces montants ne nomment aucun site. En dessous, la page dit pourquoi et, là où vous pouvez agir, ouvre le formulaire qui les situe.
+5. **Total** est le chiffre de toute l’entreprise.
+
+**Bon à savoir**
+
+- Les réservations sont hors taxe, les locations et les cours taxe comprise. La page n’additionne donc pas des chiffres de nature différente et n’affiche aucun bénéfice. Deux devises restent séparées.
+- Le stock est celui d’aujourd’hui, quelle que soit la période choisie.
+- Vous ne voyez que les chiffres que vous pouvez aussi ouvrir pour toute l’entreprise. Un chiffre absent n’est pas nommé.
+- Un étage qui a changé de site compte à chaque site pour les jours où il y était. Un site supprimé reste, marqué comme supprimé, dans les périodes où il avait quelque chose.
+
 <!-- anchor: user.space.editor.seat -->
 ### Configurer une place
 

@@ -5494,6 +5494,28 @@ Sie möchten wissen, wofür ein Raum, ein Saal, ein Zimmer, ein Tisch, ein Bespr
 - Die Seite hat eine eigene Adresse: Sie können sie kopieren oder als Lesezeichen speichern. Wer sie öffnet, sieht, was er sehen darf.
 - Ein einzelner Platz und ein Parkplatz haben keine eigene Seite; tippen Sie auf dem Plan darauf.
 
+<!-- anchor: user.space.site-figures -->
+### Die Standorte nebeneinander
+
+**Zielgruppe:** Inhaber · Administrator:in
+
+Ihr Unternehmen hat mehr als einen Standort, und Sie möchten sehen, was jeder eingebracht und gekostet hat und wie er genutzt wurde.
+
+**Schritte**
+
+1. Öffnen Sie **Reporting**, dann **Standorte nebeneinander**. Auch die Seite eines Standorts führt dorthin, mit **Standorte vergleichen**.
+2. Wählen Sie Monat, Quartal oder Jahr und blättern Sie mit den Pfeilen. Die Seite beginnt mit dem laufenden Monat.
+3. Jeder Standort hat eine Zeile, auf dem Telefon eine Karte: **Buchungen**, **Vermietungen**, **Kurse**, **Kosten**, **Genutzte Stunden** und **Waren heute**.
+4. Sehen Sie sich **Nicht zugeordnet** an: Diese Beträge nennen keinen Standort. Darunter steht, warum, und wo Sie etwas tun können, öffnet die Seite das passende Formular.
+5. **Summe** ist die Zahl des ganzen Unternehmens.
+
+**Gut zu wissen**
+
+- Buchungen stehen ohne Steuer, Vermietungen und Kurse mit Steuer. Deshalb zählt die Seite keine Zahlen verschiedener Art zusammen und zeigt keinen Gewinn. Zwei Währungen stehen getrennt.
+- Die Waren sind die von heute, gleich welchen Zeitraum Sie gewählt haben.
+- Sie sehen nur die Zahlen, die Sie auch für das ganze Unternehmen öffnen dürfen. Eine, die fehlt, wird nicht genannt.
+- Eine Etage, die gewechselt hat, zählt bei jedem Standort für die Tage, an denen sie dort war. Ein gelöschter Standort bleibt, als gelöscht gekennzeichnet, in den Zeiträumen stehen, in denen er etwas hatte.
+
 <!-- anchor: user.space.editor.seat -->
 ### Einen Platz einrichten
 

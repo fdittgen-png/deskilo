@@ -5243,6 +5243,27 @@ Vuole sapere a cosa serve una sala, una stanza, un ufficio, un tavolo, una sala 
 - La pagina ha un indirizzo proprio: può copiarlo o salvarlo tra i preferiti. Chi la apre vede ciò che può vedere.
 - Un posto singolo e un posto auto non hanno una pagina propria; li tocchi sulla pianta.
 
+### Le sedi a confronto
+
+**Destinatari:** Proprietario · Amministratore
+
+La sua attività ha più di una sede e vuole vedere quanto ciascuna ha incassato e speso e come è stata usata.
+
+**Passaggi**
+
+1. Apra **Reportistica**, poi **Sedi a confronto**. Anche la pagina di una sede porta lì, con **Confronta le sedi**.
+2. Scelga mese, trimestre o anno e si sposti con le frecce. La pagina inizia con il mese in corso.
+3. Ogni sede ha una riga, o una scheda sul telefono: **Prenotazioni**, **Noleggi**, **Corsi**, **Costi**, **Ore usate** e **Merci oggi**.
+4. Guardi **Senza sede**: questi importi non indicano alcuna sede. Sotto, la pagina dice perché e, dove può fare qualcosa, apre il modulo che li colloca.
+5. **Totale** è la cifra di tutta l’attività.
+
+**Da sapere**
+
+- Le prenotazioni sono senza imposte, i noleggi e i corsi con imposte. Perciò la pagina non somma cifre di tipo diverso e non mostra alcun utile. Due valute restano separate.
+- Le merci sono quelle di oggi, qualunque periodo abbia scelto.
+- Vede solo le cifre che può aprire anche per tutta l’attività. Una che manca non viene nominata.
+- Un piano che ha cambiato sede conta in ciascuna sede per i giorni in cui era lì. Una sede eliminata resta, segnata come eliminata, nei periodi in cui aveva qualcosa.
+
 ### Configurare un posto
 
 **Destinatari:** Proprietario · Amministratore
