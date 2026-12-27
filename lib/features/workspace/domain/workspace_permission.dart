@@ -333,6 +333,13 @@ Set<WorkspacePermission> withImpliedRights(Set<WorkspacePermission> granted) =>
         ? {...granted, WorkspacePermission.deployToDev}
         : granted;
 
+/// The rights that read the business's customers, each alone: the server shows their records to whoever holds one.
+const customerReadingRights = {
+  WorkspacePermission.manageBillingCustomers,
+  WorkspacePermission.issueInvoices,
+  WorkspacePermission.viewFinances,
+};
+
 /// The effective permissions of [member] — the single client-side
 /// entry point (myPermissionsProvider wraps it).
 ///

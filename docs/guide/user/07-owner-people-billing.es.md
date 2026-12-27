@@ -103,6 +103,7 @@ Usted añade una persona o una empresa que su negocio quizá ya conoce. El formu
 - Cuando solo coincide el nombre, la línea es pequeña y no pregunta nada, porque muchas personas se llaman igual. Use el registro si es el correcto, o simplemente continúe.
 - La línea nunca le detiene: puede guardar sin responder.
 - Una empresa para la que quizá trabaja la persona, o una persona que quizá es contacto de la empresa, solo se nombra.
+- Las líneas de [un archivo que usted importa](help:user.money.from-file) se comparan del mismo modo, y cada una dice quién ya está aquí.
 
 **Véase también:** [Clientes facturados](help:user.money.customers.billing) · [Añada un perfil gestionado](help:user.members.managed) · [Profesionales](help:user.sessions.practitioners)
 
@@ -197,6 +198,7 @@ La misma persona o empresa está dos veces en sus listas, por ejemplo como miemb
 - **Clientes facturados** debe estar activado, y usted necesita los derechos **Gestionar miembros** y **Gestionar clientes facturados**. Quien solo gestiona miembros ve las uniones, pero no puede cambiarlas.
 - Ningún acceso y ningún rol pasa a la otra ficha. Si alguien tenía [acceso a las facturas](help:user.money.customers.access) de la ficha que pasa a la otra, ese acceso termina, y separar las fichas no lo devuelve.
 - La ficha unida ya no se ofrece en listas ni búsquedas. Un enlace antiguo a ella dice que se unió, e **Ir a esa ficha** abre la que se queda.
+- Un correo sobre una factura antigua, como un recordatorio, va a la dirección de correo de la ficha que se queda, si tiene una.
 
 **Véase también:** [Roles aquí](help:user.members.roles-here) · [Clientes facturados](help:user.money.customers.billing) · [Termine una membresía](help:user.members.leaving)
 

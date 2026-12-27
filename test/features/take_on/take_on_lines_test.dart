@@ -8,6 +8,7 @@ import 'dart:typed_data';
 import 'package:deskilo/core/failure/app_failure.dart';
 import 'package:deskilo/core/files/file_saver.dart';
 import 'package:deskilo/core/navigation/routes.dart';
+import 'package:deskilo/core/people/same_person.dart';
 import 'package:deskilo/features/money/domain/billing_customer.dart';
 import 'package:deskilo/features/money/providers/billing_customer_providers.dart';
 import 'package:deskilo/features/stock/domain/workspace_units.dart';
@@ -215,30 +216,43 @@ void main() {
     expect(tester.getTopLeft(find.text('customers.xlsx')).dy, greaterThan(0), reason: 'the page itself stands');
   });
 
-  testWidgets('a line that resembles two records names both and opens each, also without their names', (tester) async {
-    const alike = [
-      (alike: TakeOnAlike.name, recordId: 'm1'),
-      (alike: TakeOnAlike.email, recordId: 'm2'),
-      (alike: TakeOnAlike.unknown, recordId: 'gone'),
-    ];
-    final names = Completer<List<BillingParty>>();
-    final server = KeptFile([customerRow(2, 'Müller', remarks: alike), customerRow(3, 'Café Rose')]);
-    final app = await _pump(tester, server, customers: () => names.future);
+  testWidgets('a line says in the words of the forms who is here already, and opens each who has a page', (tester) async {
+    final server = KeptFile([
+      customerRow(
+        2,
+        'Müller',
+        remarks: const [
+          PersonHit(kind: PersonHitKind.customer, id: 'm1', name: 'Miller GmbH', reason: 'vat_id'),
+          PersonHit(
+            kind: PersonHitKind.customerContact,
+            id: 'c1',
+            name: 'Con Tact',
+            reason: 'phone',
+            strength: PersonHitStrength.couldBe,
+            of: 'Dupont',
+            ofId: 'm2',
+          ),
+          PersonHit(kind: PersonHitKind.teacher, id: 't1', name: 'Tea Cher', reason: 'name', strength: PersonHitStrength.nameOnly),
+          PersonHit(kind: PersonHitKind.customer, id: 'm3', name: '', reason: 'email'),
+        ],
+      ),
+      customerRow(3, 'Café Rose'),
+    ]);
+    final app = await _pump(tester, server);
     expect(_choices(tester), ['All (2)*', 'Can be added (2)', 'With a note (1)']);
-    expect(find.text('Same name as one that is there already'), findsOneWidget);
-
-    /// Presses the note [text] and comes back from the customer [id].
-    Future<void> opens(String text, String id) async {
+    expect(find.text('Probably the same'), findsNWidgets(2));
+    expect(find.text('Could be the same'), findsOneWidget);
+    // a name alone is a quiet line without a question, and a teacher has no page
+    expect(find.text('Tea Cher is here already: teaches here'), findsOneWidget);
+    expect(find.byKey(const ValueKey('take-on-remark-2-2')), findsNothing);
+    for (final (text, id) in [
+      ('Miller GmbH is here already: customer', 'm1'),
+      ('Con Tact is here already: contact at Dupont', 'm2'),
+      ('Same e-mail address as one that is there already', 'm3'),
+    ]) {
       await _press(tester, find.text(text));
       await _back(tester, app.router, id);
     }
-
-    await opens('Same e-mail address as one that is there already', 'm2');
-    names.complete([_customer('m1', 'Miller GmbH'), _customer('m2', 'Miller & Sons')]);
-    await tester.pumpAndSettle();
-    await opens('Same name as Miller GmbH', 'm1');
-    await opens('Same e-mail address as Miller & Sons', 'm2');
-    expect(find.text('Similar to one that is there already'), findsOneWidget);
     await _press(tester, _chip(TakeOnFilter.remarked));
     expect(_lines, findsOneWidget);
   });
@@ -360,11 +374,11 @@ void main() {
     ('of a kind this build does not know', null, {WorkspacePermission.manageBillingCustomers}),
   ]) {
     testWidgets('a file $what shows its lines without a way to a record', (tester) async {
-      const remark = [(alike: TakeOnAlike.name, recordId: 'm1')];
+      const remark = [PersonHit(kind: PersonHitKind.customer, id: 'm1', name: 'Miller GmbH', reason: 'name')];
       final server = KeptFile([customerRow(2, 'Atelier Martin', recordId: 'r2', remarks: remark)], kind: kind);
       await _pump(tester, server, held: held);
       await _press(tester, find.text('Row 2 · Added'));
-      await _press(tester, find.text('Same name as one that is there already'));
+      await _press(tester, find.text('Miller GmbH is here already: customer'));
       expect(find.textContaining('customer r'), findsNothing);
       expect(find.byIcon(Icons.chevron_right), findsNothing);
       expect(tester.takeException(), isNull);
@@ -372,13 +386,17 @@ void main() {
   }
 
   testWidgets('a number of notes that cannot be counted leaves the choice out', (tester) async {
-    const remark = [(alike: TakeOnAlike.name, recordId: 'm1')];
+    const remark = [PersonHit(kind: PersonHitKind.customer, id: 'm1', name: 'Miller GmbH', reason: 'name')];
     await _pump(tester, KeptFile([customerRow(2, 'Atelier Martin', remarks: remark)])..uncounted = true);
     expect(_choices(tester), ['All (1)*', 'Can be added (1)']);
   });
 
   testWidgets('while the app is being filmed the lines keep the names of people to themselves', (tester) async {
-    await _pump(tester, KeptFile(_three()), features: WorkspaceFeature.values.toSet());
+    const remark = [PersonHit(kind: PersonHitKind.customer, id: 'm1', name: 'Miller GmbH', reason: 'phone')];
+    final server = KeptFile([..._three().take(2), customerRow(4, 'Studio Nord', other: 2, remarks: remark)]);
+    await _pump(tester, server, features: WorkspaceFeature.values.toSet());
+    expect(find.textContaining('Miller'), findsNothing);
+    expect(find.text('Same telephone number as one that is there already'), findsOneWidget);
     expect(find.text('1004'), findsOneWidget);
     expect(find.textContaining('Studio Nord'), findsNothing);
   });
@@ -386,7 +404,10 @@ void main() {
   for (final locale in AppLocalizations.supportedLocales) {
     testWidgets('${locale.languageCode}: nothing is cut at 390, and Tab reaches each thing once', (tester) async {
       final semantics = tester.ensureSemantics();
-      const alike = [(alike: TakeOnAlike.name, recordId: 'r2'), (alike: TakeOnAlike.email, recordId: 'none')];
+      const alike = [
+        PersonHit(kind: PersonHitKind.customer, id: 'r2', name: 'Atelier Martin und Söhne für Möbel', reason: 'legal_id'),
+        PersonHit(kind: PersonHitKind.teacher, id: 'none', name: '', reason: 'vat_id'),
+      ];
       final server = KeptFile([
         customerRow(2, 'Atelier Martin und Söhne für Möbel und Ausstattung', recordId: 'r2', remarks: alike),
         customerRow(4, 'Studio Nord', other: 2),

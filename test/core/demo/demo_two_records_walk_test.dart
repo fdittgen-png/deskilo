@@ -3,11 +3,16 @@
 // Margaux Delorme stands twice among the customers of the Demo's first business: a visitor joins her two records, sees her
 // pass, her class and her invoice with the one that stays, and separates them again.
 import 'package:deskilo/app/app.dart';
+import 'package:deskilo/app/record_joining/record_joining_providers.dart';
 import 'package:deskilo/core/demo/demo_link.dart';
 import 'package:deskilo/core/demo/demo_space_ids.dart';
 import 'package:deskilo/core/demo/seed/demo_two_records_seed.dart';
 import 'package:deskilo/core/navigation/routes.dart';
 import 'package:deskilo/features/sessions/providers/session_providers.dart';
+import 'package:deskilo/features/take_on/domain/take_on_batch.dart';
+import 'package:deskilo/features/take_on/domain/take_on_file.dart';
+import 'package:deskilo/features/take_on/domain/take_on_kind.dart';
+import 'package:deskilo/features/take_on/providers/take_on_providers.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -48,6 +53,28 @@ Future<({int passes, int classes, int invoices})> _shows(WidgetTester tester, Pr
     classes: booked.length,
     invoices: listed.evaluate().length,
   );
+}
+
+/// Brings a list of customers with one line, her e-mail address, checks it and opens the page of the file.
+/// Answers whom the line names, in their order.
+Future<List<String>> _bringHer(WidgetTester tester, ProviderContainer demo, String mark) async {
+  final files = demo.read(takeOnRepositoryProvider);
+  final file = TakeOnFile(
+    kind: TakeOnKind.customers,
+    name: '$mark.xlsx',
+    sha256: mark,
+    lines: const [
+      TakeOnLine(4, {'key': '1', 'last_name': 'Delorme-Roy', 'email': 'MARGAUX.delorme@example.test'}),
+    ],
+  );
+  final id = (await files.stage(demoFirstSpaceId, file, requestId: mark)).batchId;
+  await files.check(demoFirstSpaceId, id);
+  // the task that brings a file reads the list of files again, which this goes past
+  demo.invalidate(takeOnBatchesProvider(demoFirstSpaceId));
+  await _go(tester, Routes.takeOnFile(id));
+  final line = (await files.allLines(demoFirstSpaceId, id)).single;
+  expect(line.verdict, TakeOnVerdict.accepted, reason: 'a line that is marked is added like every other');
+  return [for (final hit in line.remarks) hit.id];
 }
 
 void main() {
@@ -92,5 +119,28 @@ void main() {
     final after = (await _shows(tester, demo, demoTwiceCustomerId), await _shows(tester, demo, demoTwiceAtDeskId));
     expect((after.$1.passes, after.$1.classes, after.$1.invoices), (0, 0, 0));
     expect((after.$2.passes, after.$2.classes, after.$2.invoices), (1, 1, 1));
+  });
+
+  testWidgets('a file with her e-mail address names both records, and after the joining only the one that stays', (tester) async {
+    final demo = await _open(tester);
+    expect(await _bringHer(tester, demo, 'before'), unorderedEquals([demoTwiceCustomerId, demoTwiceAtDeskId]));
+    expect(find.textContaining('Margaux Delorme is here already: customer'), findsNWidgets(2));
+
+    final joinings = demo.read(recordJoiningsProvider);
+    final way = (await joinings.preview(demoFirstSpaceId, one: demoTwiceCustomerId, other: demoTwiceAtDeskId)).oneStays;
+    await joinings.join(
+      demoFirstSpaceId,
+      stays: demoTwiceCustomerId,
+      goes: demoTwiceAtDeskId,
+      revision: way.revision,
+      requestId: 'join-her',
+    );
+    expect(await _bringHer(tester, demo, 'after'), [demoTwiceCustomerId]);
+    expect(find.textContaining('Margaux Delorme is here already: customer'), findsOneWidget);
+
+    // whoever is named can be opened
+    await tester.tap(find.byKey(const ValueKey('take-on-remark-4-0')));
+    await tester.pumpAndSettle();
+    expect(GoRouter.of(tester.element(find.byType(Scaffold).last)).state.uri.toString(), Routes.moneyCustomer(demoTwiceCustomerId));
   });
 }

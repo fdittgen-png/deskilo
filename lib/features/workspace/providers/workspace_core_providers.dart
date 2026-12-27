@@ -4,6 +4,7 @@
 // Re-exported by workspace_providers.dart, which every reader imports.
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:meta/meta.dart' show visibleForTesting;
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../../../core/backend/connected_installation_providers.dart';
@@ -257,15 +258,50 @@ Future<List<Member>> workspaceMembers(Ref ref) async {
   return ownRecordsOf([for (final member in members) recordingMember(member)]);
 }
 
-/// Which records of the open business were joined into which, from the members the reader has. A read of the members that
-/// brings the same joinings reads nothing again.
-final joinedRecordsProvider = FutureProvider<JoinedRecords>((ref) {
+/// Which records of the open business were joined into which: from the members the reader has, and the reader's own that are
+/// not among those. A read of either that brings the same joinings reads nothing again.
+final joinedRecordsProvider = FutureProvider<JoinedRecords>((ref) async {
   // A change of business is said at once: the joinings of the one before are nobody's answer while the members are read.
   currentWorkspaceId(ref).ignore();
-  // As [currentWorkspacePart]: watched for a change, answered by the members' own read.
+  // As [currentWorkspacePart]: watched for a change, answered by their own reads.
   ref.watch(workspaceMembersProvider.selectAsync((members) => members.joinedRecords)).ignore();
-  return ref.read(workspaceMembersProvider.future).then((members) => members.joinedRecords)..ignore();
+  // Heard and not selected: this one may still be open when the app closes, and a selection would then speak after its end.
+  ref.listen(myJoinedRecordsProvider, (before, after) {
+    final known = before?.value;
+    if (known != null && after.hasValue && !after.isLoading && after.value != known) ref.invalidateSelf();
+  });
+  final members = ref.read(workspaceMembersProvider.future);
+  final mine = ref.read(myJoinedRecordsProvider.future)..ignore();
+  return (await members).joinedRecords.withAlso(await mine);
 }, name: 'joinedRecordsProvider');
+
+/// The records joined into the person's own membership, for whoever does not find them among the members: a customer's record
+/// is shown to nobody but those who may read the customers. Those are not asked for, they have them already.
+///
+/// A read that fails is written to the trace and answers none, so the pages keep what the members say; the next time the
+/// members are read again, as every "Try again" does, these are too.
+@visibleForTesting
+final myJoinedRecordsProvider = FutureProvider<JoinedRecords>((ref) async {
+  ref.listen(workspaceMembersProvider, (before, after) {
+    final readAgain = before != null && before.isLoading && (before.hasValue || before.hasError) && !after.isLoading;
+    if (readAgain && !after.hasError) ref.invalidateSelf();
+  });
+  try {
+    final repository = ref.watch(workspaceRepositoryProvider);
+    ref.watch(myMemberProvider.selectAsync((me) => me?.id)).ignore();
+    final member = ref.read(myMemberProvider.future)..ignore();
+    final workspaceId = await currentWorkspaceId(ref);
+    // the rights are those of the member's own row: before it is read nobody holds any
+    if (workspaceId == null || await member == null || !ref.mounted) return JoinedRecords.none;
+    final readsCustomers = myPermissionsProvider.select((rights) => rights.any(customerReadingRights.contains));
+    ref.listen(readsCustomers, (_, _) => ref.invalidateSelf());
+    if (ref.read(readsCustomers)) return JoinedRecords.none;
+    return await repository.fetchMyJoinedRecords(workspaceId);
+  } on Object catch (e, st) {
+    TraceLogger.instance.warn('workspace', 'the records joined into my own were not read', error: e, stackTrace: st);
+    return JoinedRecords.none;
+  }
+}, retry: (_, _) => null, name: 'myJoinedRecordsProvider');
 
 /// #1514 — whether the active workspace is showing invented people, read
 /// inline rather than through `recordingPrivacyProvider`: that provider is

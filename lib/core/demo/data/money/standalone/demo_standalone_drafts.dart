@@ -45,6 +45,41 @@ class DemoStandaloneDrafts {
     return StandaloneSaved(draftId: id, revision: revision, lines: lines);
   }
 
+  /// The drafts for [memberId] that were not issued, by id: what goes with them when two records are joined.
+  List<String> of(String memberId) => [
+    for (final MapEntry(:key, :value) in _b.drafts.entries)
+      if (value.invoiceId == null && value.draft.subjectMemberId == memberId) key,
+  ];
+
+  /// Writes the draft [id] for [memberId]; what it says and its revision stay as they are.
+  void move(String id, String memberId) {
+    final held = _b.drafts[id];
+    if (held == null) return;
+    final d = held.draft;
+    _b.drafts[id] = (
+      draft: StandaloneDraft(
+        draftId: d.draftId,
+        revision: d.revision,
+        subjectMemberId: memberId,
+        serviceDate: d.serviceDate,
+        dueOn: d.dueOn,
+        buyerReference: d.buyerReference,
+        purchaseOrder: d.purchaseOrder,
+        lines: d.lines,
+        terms: d.terms,
+        paymentMethod: d.paymentMethod,
+      ),
+      revision: held.revision,
+      invoiceId: held.invoiceId,
+    );
+  }
+
+  /// How the draft [id] stands: how often it was saved, and the invoice it became.
+  String stands(String id) => switch (_b.drafts[id]) {
+    final d? => '${d.revision} ${d.invoiceId ?? ''}',
+    null => '',
+  };
+
   PreviewedDocument preview(String workspaceId, String draftId, int revision) {
     final d = _b.drafts[draftId];
     if (d == null) return const PreviewedDocument(missing: ['draft_unknown']);

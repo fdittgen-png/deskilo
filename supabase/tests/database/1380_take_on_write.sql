@@ -222,8 +222,8 @@ do $d$ begin
   perform pg_temp.stage(1, 7, 'customers', 'a', (select jsonb_agg(jsonb_build_object('key', 'C-' || n, 'company', 'Company ' || n) order by n) from generate_series(1, 201) n));
   perform pg_temp.checks(1, pg_temp.batch('customers', 'a'));
 end $d$;
-select is(pg_temp.told(pg_temp.applies(1, pg_temp.batch('customers', 'a'))), 'ERR DKG11 batch/unchecked', 'one line without a verdict keeps the whole file back');
-do $d$ begin perform pg_temp.checks(1, pg_temp.batch('customers', 'a')); end $d$;
+select is(pg_temp.told(pg_temp.applies(1, pg_temp.batch('customers', 'a'))), 'ERR DKG11 batch/unchecked', 'a line without a verdict keeps the whole file back');
+do $d$ begin for i in 1..2 loop perform pg_temp.checks(1, pg_temp.batch('customers', 'a')); end loop; end $d$;
 -- another file with one of the keys is checked while nothing is written yet
 select is(pg_temp.brought(1, 8, 'customers', 'b', '[{"key": "C-1", "company": "Company 1"}, {"key": "C-new", "company": "New"}]'), '2 2 0 0 0', 'a key nobody wrote yet is accepted in two files');
 select is(pg_temp.applies(4, pg_temp.batch('customers', 'a')) || ', ' || pg_temp.applies(6, pg_temp.batch('customers', 'a')) || ', ' || pg_temp.applies(5, pg_temp.batch('customers', 'a'))

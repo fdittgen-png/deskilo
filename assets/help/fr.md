@@ -4296,6 +4296,8 @@ Vous venez d’un autre logiciel et voulez retrouver ici vos clients, vos fourni
 
 **Les lignes refusées.** Chacune dit pourquoi, par exemple parce qu’un nom manque ou qu’un numéro figure deux fois. Les autres lignes peuvent être importées sans elle. **Enregistrer les lignes refusées** vous donne un tableau de ces seules lignes, chacune avec sa ligne dans votre fichier et la raison. Corrigez-les dans ce tableau et importez-le comme tout autre.
 
+**Qui est déjà ici.** Une ligne sur quelqu’un que votre activité connaît le dit dans les mots des formulaires, avec qui c’est et à quel titre : **Probablement la même personne ou entreprise**, **Peut-être la même personne ou entreprise**, ou le nom seul sur une petite ligne. Touchez-la pour ouvrir la fiche existante, et choisissez **Avec une remarque** pour ne voir que ces lignes. La note ne fusionne rien et ne refuse rien : la ligne est importée si vous ne la retirez pas du fichier. Voir [Qui est déjà ici](help:user.members.already-here).
+
 **Les articles sans prix.** Une ligne dont le prix est vide est importée comme article non vendu. Le résultat dit combien il y en a et nomme les premiers. Écrivez 0 pour ce qui est gratuit. Pour vendre un tel article plus tard, ouvrez-le, choisissez **Modifier l’article** et activez **Je vends cet article** : le formulaire demande le prix.
 
 **Anciens et nouveaux numéros.** Quand des clients, des fournisseurs ou des articles sont importés, **Enregistrer les anciens et nouveaux numéros** vous donne un tableau avec le numéro dans l’ancien système à côté du numéro actuel. Pour un article, c’est le code-barres.
@@ -7214,6 +7216,7 @@ Vous ajoutez une personne ou une entreprise que votre activité connaît peut-ê
 - Quand seul le nom correspond, la ligne est petite et ne demande rien, car beaucoup de gens portent le même nom. Prenez la fiche si c'est la bonne, ou continuez simplement.
 - La ligne ne vous arrête jamais : vous pouvez enregistrer sans répondre.
 - Une entreprise pour laquelle la personne travaille peut-être, ou une personne qui est peut-être un contact de l'entreprise, est seulement nommée.
+- Les lignes [d’un fichier que vous importez](help:user.money.from-file) sont comparées de la même façon, et chacune dit qui est déjà ici.
 
 **Voir aussi:** [Clients facturés](help:user.money.customers.billing) · [Ajouter un profil géré](help:user.members.managed) · [Intervenants](help:user.sessions.practitioners)
 
@@ -7305,6 +7308,7 @@ La même personne ou société figure deux fois dans vos listes, par exemple com
 - **Clients facturés** doit être activé, et il vous faut les droits **Gérer les membres** et **Gérer les clients facturés**. Qui gère seulement les membres voit les réunions, sans pouvoir les modifier.
 - Aucune connexion, aucun rôle et aucun accès ne passe à l'autre fiche. Si quelqu'un avait [accès aux factures](help:user.money.customers.access) de la fiche intégrée, cet accès prend fin, et la séparation ne le rétablit pas.
 - La fiche intégrée n'est plus proposée dans les listes et les recherches. Un ancien lien vers elle dit qu'elle a été réunie, et **Aller à cette fiche** ouvre celle qui reste.
+- Un e-mail au sujet d'une ancienne facture, comme un rappel, part à l'adresse e-mail de la fiche qui reste, si elle en a une.
 
 **Voir aussi:** [Rôles ici](help:user.members.roles-here) · [Clients facturés](help:user.money.customers.billing) · [Mettre fin à une adhésion](help:user.members.leaving)
 

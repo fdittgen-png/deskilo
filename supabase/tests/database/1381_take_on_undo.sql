@@ -262,8 +262,8 @@ select is((select count(*) from public.billing_parties p join public.take_on_row
 -- the other way on: checked and written again
 select is(pg_temp.bring('customers', '3', pg_temp.rows('many')) || ', ' || pg_temp.undo('3'), 'applied 250 0 0 0 0 250, undoing 50 0 0 200 0 50 used 0', 'brought again and taken back again');
 do $$ begin perform pg_temp.point('customer_quotes', 'subject_member_id', (select value::uuid from kept where name = 'late')); end $$;
-select is(pg_temp.undo('3') || ', ' || pg_temp.told(pg_temp.call('check', '3')) || ', ' || pg_temp.told(pg_temp.call('apply', '3')),
-  'applying 50 0 0 200 0 50 used 1, applying 250 0 0 0 200 50, applied 250 0 0 0 0 250', 'or the file is checked and written once more');
+select is(pg_temp.undo('3') || ', ' || pg_temp.told(pg_temp.call('check', '3')) || ', ' || pg_temp.told(pg_temp.call('check', '3')) || ', ' || pg_temp.told(pg_temp.call('apply', '3')),
+  'applying 50 0 0 200 0 50 used 1, applying 150 0 0 100 100 50, applying 250 0 0 0 200 50, applied 250 0 0 0 0 250', 'or the file is checked and written once more');
 select is((select count(*) || ' ' || count(*) filter (where p.archived_at is null) || ' ' || count(distinct m.member_number) from public.billing_parties p join public.members m on m.id = p.member_id
             where p.workspace_id = pg_temp.u(101) and p.company like 'Customer %'), '250 250 250', 'and there are still 250 customers, all of them standing');
 select * from finish();

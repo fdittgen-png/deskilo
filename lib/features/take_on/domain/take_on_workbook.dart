@@ -16,6 +16,7 @@ class TakeOnFileWords {
     required this.newNumber,
     required this.remark,
     required this.wasThere,
+    required this.alike,
   });
 
   /// The titles of the columns and the words of the codes, the same ones a file is read with.
@@ -38,6 +39,9 @@ class TakeOnFileWords {
 
   /// What is said of a line whose record was there before.
   final String wasThere;
+
+  /// What is said of a record a line resembles, as at the line on the page.
+  final String Function(TakeOnRemark remark) alike;
 }
 
 /// What the business calls a record now: its [number], or the barcode of an item, and its [name].
@@ -58,7 +62,7 @@ List<int> takeOnExample(TakeOnKind kind, List<Map<String, String>> lines, TakeOn
 );
 
 /// The refused [rows] of a file in the shape of its template, so that the person corrects them in it and brings it
-/// again. Beside the values stand the row in their own table and what [reasonOf] says of the refusal.
+/// again. Beside the values stand the row in their own table, what [reasonOf] says of the refusal and whom it resembles.
 List<int> takeOnRefusedFile(
   TakeOnKind kind,
   List<TakeOnRow> rows,
@@ -79,7 +83,7 @@ List<int> takeOnRefusedFile(
         [
           for (final column in kind.columns) _cell(column, (row.values ?? row.keyValues(kind))[column]),
           row.line,
-          reasonOf(row.refusal!),
+          [reasonOf(row.refusal!), ...row.remarks.map(words.alike)].join('; '),
         ],
     ],
   );
@@ -105,7 +109,16 @@ List<int> takeOnNumbersFile(
       ],
       for (final row in rows)
         if (row.recordId case final id?)
-          [row.key, records[id]?.number, records[id]?.name, if (row.verdict == TakeOnVerdict.known) words.wasThere],
+          [
+            row.key,
+            records[id]?.number,
+            records[id]?.name,
+            if (row.verdict == TakeOnVerdict.known || row.remarks.isNotEmpty)
+              [
+                if (row.verdict == TakeOnVerdict.known) words.wasThere,
+                ...row.remarks.map(words.alike),
+              ].join('; '),
+          ],
     ],
   ),
 ]);
