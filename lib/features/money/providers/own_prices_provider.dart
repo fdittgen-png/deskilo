@@ -38,7 +38,7 @@ final _ownPricesProvider = FutureProvider.autoDispose.family<OwnPrices, String>(
   final bands = await ref.watch(feeBandsProvider.future);
   final deals = negotiates ? await ref.watch(priceNegotiationProvider(memberId).future) : null;
   return ownPricesOf(month: month, statement: statement, bands: bands, deals: deals);
-}), name: 'ownPricesProvider', retry: (_, _) => null); // what it reads is asked again by itself
+}), name: '_ownPricesProvider', retry: (_, _) => null); // what it reads is asked again by itself
 
 /// The tax the prices of the open business hold: none for a business that charges none, the sales tax where its country
 /// has one, VAT otherwise.

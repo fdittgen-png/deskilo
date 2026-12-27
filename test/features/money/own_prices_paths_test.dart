@@ -153,11 +153,7 @@ void main() {
     ]);
     if (!context.mounted) throw StateError('the page is gone');
     _send(context, ref).ignore();
-    // a failed read is asked again by itself for a while, before the person is told
-    for (var i = 0; i < 120 && find.byType(SnackBar).evaluate().isEmpty; i++) {
-      await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 5)));
-      await tester.pump(const Duration(milliseconds: 500));
-    }
+    await untilRealAndPumped(tester, () => find.byType(SnackBar).evaluate().isNotEmpty, what: 'the message');
     expect(find.text(AppLocalizationsEn().ownPricesNotRead), findsOneWidget);
     expect(shared, isEmpty);
     answering = true;

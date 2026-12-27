@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
+import '../../../../core/theme/app_typography.dart';
 import '../../domain/own_price_groups.dart';
 
 /// A member's prices in their three groups, as the agreement prints them: what is owed every month, what is paid only when
@@ -45,7 +46,7 @@ class _Group extends StatelessWidget {
     final theme = Theme.of(context);
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
       const SizedBox(height: AppSpacing.md),
-      Semantics(header: true, child: Text(heading, style: theme.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w700))),
+      Semantics(header: true, child: Text(heading, style: theme.textTheme.titleSmall?.strong)),
       for (final row in rows)
         Padding(
           key: ValueKey('own-price-${row.id}'),
