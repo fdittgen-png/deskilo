@@ -2534,7 +2534,9 @@ You want to leave a workspace and have your data erased.
 
 **Good to know**
 
-- It cancels your open bookings and blanks your messages in this space. Your profile is cleared when this is your last space; past bookings stay as the space's occupancy record.
+- It cancels your open bookings and deletes the messages you sent in this business. Messages from person to person, outside any business, stay until you delete them. Past bookings stay as the business's occupancy record.
+- Your profile is cleared when nothing else of yours needs it. It stays while you are a member of another business, also a paused one, while a request to join waits for its answer, or while you have access to invoices. Before you erase, the question names what it stays for.
+- To be gone everywhere, erase your data in each business, also where your membership is paused. The last one clears the profile.
 - If you belong to several businesses and leave one that is not open, you stay signed in and in the business you have open. If you leave the open one, or your only one, you are signed out.
 - What this device kept of the business you leave goes with it, also a running timer and times that were not saved yet. Save them first if the business should have them.
 - Accounting records stay for the legal retention period, by identifier and not by name.
@@ -7666,7 +7668,7 @@ The same person or company stands in your lists twice, for instance as a member 
 1. Open one of the two: its [member page](#the-member-page), or its record among the [billing customers](#billing-customers). Under **Here twice?**, choose **Join with another record**.
 2. Choose the second record. You can search members, former members and billing customers; those who share a word of the name come first.
 3. Read **Where the two differ**. Name, company, address, country, VAT number, registration number, e-mail address, phone number and payment method are compared. What you have no right to read is named, but not shown.
-4. Choose under **Which record stays?**. That record keeps its own details. The other one goes into it and keeps its details too: nothing in it is deleted.
+4. Choose under **Which record stays?**. That record keeps its own details. The other one goes into it and keeps its details too: nothing in it is deleted. A VAT or registration number that the record that stays does not have is taken over from the other one. If the record that stays has a sign-in and no billing details, the number stays where it is: only that person fills in their profile.
 5. Read **What happens**, then choose **Join**. The record that stays opens, with a line for the one that was joined into it.
 
 **What moves.** What lies ahead goes to the record that stays: coming classes, courses with classes ahead, passes with sessions left, running subscriptions, booked places, drafts of invoices, quotes and orders, and also contact persons, further addresses and item codes.

@@ -169,7 +169,7 @@ La stessa persona o azienda compare due volte nei Suoi elenchi, per esempio come
 1. Apra una delle due: la sua [pagina del membro](help:user.members.page) o la sua scheda tra i [clienti fatturati](help:user.money.customers.billing). Sotto **Presente due volte?**, scelga **Unire a un’altra scheda**.
 2. Scelga la seconda scheda. Può cercare tra i membri, gli ex membri e i clienti fatturati; chi condivide una parola del nome compare per primo.
 3. Legga **In che cosa differiscono**. Si confrontano nome, azienda, indirizzo, Paese, partita IVA, numero di registro, indirizzo e-mail, telefono e metodo di pagamento. Ciò che Lei non ha il diritto di leggere è nominato, ma non mostrato.
-4. Scelga sotto **Quale scheda resta?**. Quella scheda conserva i propri dati. L'altra vi confluisce e conserva anche i suoi: non viene cancellato nulla.
+4. Scelga sotto **Quale scheda resta?**. Quella scheda conserva i propri dati. L'altra vi confluisce e conserva anche i suoi: non viene cancellato nulla. Una partita IVA o un numero di registro che manca alla scheda che resta viene ripreso dall'altra. Se la scheda che resta ha un proprio accesso e nessun dato di fatturazione, il numero resta dov'è: solo quella persona compila il suo profilo.
 5. Legga **Che cosa succede**, poi scelga **Unire**. Si apre la scheda che resta, con una riga per quella che vi è confluita.
 
 **Che cosa passa.** Ciò che deve ancora avvenire passa alla scheda che resta: lezioni future, corsi con lezioni ancora da tenere, tessere con sedute residue, abbonamenti in corso, posti prenotati, bozze di fatture, preventivi e ordini, e inoltre le persone di contatto, gli altri indirizzi e i codici articolo.

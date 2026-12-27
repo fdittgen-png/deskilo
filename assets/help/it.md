@@ -2428,7 +2428,9 @@ Vuole lasciare uno spazio di lavoro e far cancellare i suoi dati.
 
 **Da sapere**
 
-- Annulla le sue prenotazioni aperte e svuota i suoi messaggi in questo spazio. Il suo profilo viene cancellato se è il suo ultimo spazio; le prenotazioni passate restano come registro di occupazione dello spazio.
+- Annulla le sue prenotazioni aperte ed elimina i messaggi che ha inviato in questa attività. I messaggi da persona a persona, fuori da ogni attività, restano finché lei non li elimina. Le prenotazioni passate restano come registro di occupazione dell'attività.
+- Il suo profilo viene cancellato quando nient'altro ne ha bisogno. Resta finché lei è membro di un'altra attività, anche in pausa, finché una richiesta di adesione attende la risposta o finché ha accesso a delle fatture. Prima di cancellare, la domanda indica per che cosa resta.
+- Per sparire ovunque, cancelli i suoi dati in ogni attività, anche dove la sua iscrizione è in pausa. L'ultima cancella il profilo.
 - Se appartiene a più attività e ne lascia una che non è aperta, resta collegato e nell'attività che ha aperto. Se lascia quella aperta, o l'unica che ha, viene scollegato.
 - Ciò che questo dispositivo conservava dell'attività lasciata se ne va con essa, anche un cronometro in corso e i tempi non ancora salvati. Li salvi prima, se l'attività deve averli.
 - Le registrazioni contabili restano per il periodo di conservazione previsto dalla legge, per identificativo e non per nome.
@@ -7316,7 +7318,7 @@ La stessa persona o azienda compare due volte nei Suoi elenchi, per esempio come
 1. Apra una delle due: la sua [pagina del membro](help:user.members.page) o la sua scheda tra i [clienti fatturati](help:user.money.customers.billing). Sotto **Presente due volte?**, scelga **Unire a un’altra scheda**.
 2. Scelga la seconda scheda. Può cercare tra i membri, gli ex membri e i clienti fatturati; chi condivide una parola del nome compare per primo.
 3. Legga **In che cosa differiscono**. Si confrontano nome, azienda, indirizzo, Paese, partita IVA, numero di registro, indirizzo e-mail, telefono e metodo di pagamento. Ciò che Lei non ha il diritto di leggere è nominato, ma non mostrato.
-4. Scelga sotto **Quale scheda resta?**. Quella scheda conserva i propri dati. L'altra vi confluisce e conserva anche i suoi: non viene cancellato nulla.
+4. Scelga sotto **Quale scheda resta?**. Quella scheda conserva i propri dati. L'altra vi confluisce e conserva anche i suoi: non viene cancellato nulla. Una partita IVA o un numero di registro che manca alla scheda che resta viene ripreso dall'altra. Se la scheda che resta ha un proprio accesso e nessun dato di fatturazione, il numero resta dov'è: solo quella persona compila il suo profilo.
 5. Legga **Che cosa succede**, poi scelga **Unire**. Si apre la scheda che resta, con una riga per quella che vi è confluita.
 
 **Che cosa passa.** Ciò che deve ancora avvenire passa alla scheda che resta: lezioni future, corsi con lezioni ancora da tenere, tessere con sedute residue, abbonamenti in corso, posti prenotati, bozze di fatture, preventivi e ordini, e inoltre le persone di contatto, gli altri indirizzi e i codici articolo.

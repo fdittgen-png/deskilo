@@ -169,7 +169,7 @@ La même personne ou société figure deux fois dans vos listes, par exemple com
 1. Ouvrez l'une des deux : sa [page de membre](help:user.members.page), ou sa fiche parmi les [clients facturés](help:user.money.customers.billing). Sous **En double ?**, choisissez **Réunir avec une autre fiche**.
 2. Choisissez la seconde fiche. Vous pouvez chercher parmi les membres, les anciens membres et les clients facturés ; ceux qui partagent un mot du nom viennent en premier.
 3. Lisez **Ce qui diffère entre les deux**. Le nom, la société, l'adresse, le pays, le numéro de TVA, le numéro d'immatriculation, l'adresse e-mail, le téléphone et le moyen de paiement sont comparés. Ce que vous n'avez pas le droit de lire est nommé, mais pas montré.
-4. Choisissez sous **Quelle fiche reste ?**. Cette fiche garde ses propres données. L'autre y est intégrée et garde aussi les siennes : rien n'y est supprimé.
+4. Choisissez sous **Quelle fiche reste ?**. Cette fiche garde ses propres données. L'autre y est intégrée et garde aussi les siennes : rien n'y est supprimé. Un numéro de TVA ou d'immatriculation que la fiche qui reste n'a pas est repris de l'autre. Si la fiche qui reste a sa propre connexion et aucune donnée de facturation, le numéro reste où il est : seule cette personne remplit son profil.
 5. Lisez **Ce qui se passe**, puis choisissez **Réunir**. La fiche qui reste s'ouvre, avec une ligne pour celle qui y a été intégrée.
 
 **Ce qui est transféré.** Ce qui est à venir passe à la fiche qui reste : cours à venir, cycles qui ont encore des cours, cartes avec des séances restantes, abonnements en cours, places réservées, brouillons de factures, de devis et de commandes, ainsi que les contacts, les autres adresses et les codes d'article.
