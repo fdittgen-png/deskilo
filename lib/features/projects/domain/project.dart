@@ -177,6 +177,7 @@ class ProjectEntry {
     required this.day,
     required this.minutes,
     this.atTime,
+    this.place,
     this.supplier,
     this.sell,
     this.cost,
@@ -232,6 +233,9 @@ class ProjectEntry {
 
   /// When it shows on the calendar; null for an entry with no time.
   final DateTime? atTime;
+
+  /// Where an event takes place, as it was typed; null where nobody said it.
+  final String? place;
   final String? supplier;
 
   /// The customer's price before VAT: per hour for time, for one unit of a sale.

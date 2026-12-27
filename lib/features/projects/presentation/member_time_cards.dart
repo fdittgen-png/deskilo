@@ -160,6 +160,7 @@ class MemberTaskCard extends ConsumerWidget {
             Text(
               [
                 memberTimeLine(l10n, format, ref.watch(businessCalendarProvider), project, task.span),
+                ?task.place,
                 if (done != null) l10n.projectsDoneOn(format.date(DateTime.parse(done))),
               ].join('\n'),
             ),

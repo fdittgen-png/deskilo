@@ -44988,6 +44988,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get projectsFieldName => 'Name';
 
   @override
+  String get projectsFieldPlace => 'Place (optional)';
+
+  @override
   String get projectsFieldRole => 'Role';
 
   @override
@@ -75024,6 +75027,11 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get vatChangeNeedsSave =>
       'Save the rate first; then change it by law.';
+
+  @override
+  String vatDeclAbroad(String amount) {
+    return 'Work on buildings abroad: $amount before VAT. It is taxed where the building stands and is in no box of this return. Enter it where your tax office asks for it.';
+  }
 
   @override
   String get vatDeclAcquisitionTax => 'Acquisition tax';

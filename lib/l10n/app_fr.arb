@@ -23225,6 +23225,7 @@
   "projectsFieldHours": "Heures prévues",
   "projectsFieldLead": "Responsable",
   "projectsFieldName": "Nom",
+  "projectsFieldPlace": "Lieu (facultatif)",
   "projectsFieldRole": "Rôle",
   "projectsFieldSell": "Prix HT",
   "projectsFieldSellHourly": "Prix HT / h",
@@ -38812,6 +38813,7 @@
   "@vatChangeNeedsSave": {
     "description": "#985 VAT versions and counterparty: vatChangeNeedsSave"
   },
+  "vatDeclAbroad": "Travaux sur des immeubles à l'étranger : {amount} hors TVA. Ils sont taxés là où se trouve l'immeuble et ne figurent dans aucune case de cette déclaration. Inscrivez ce montant là où votre administration fiscale le demande.",
   "vatDeclAcquisitionTax": "Impôt sur les acquisitions",
   "vatDeclAeat303": "Fichier AEAT (Modelo 303)",
   "@vatDeclAeat303": {

@@ -151,6 +151,7 @@ class ProjectRepository {
     'unit': ?d.unit,
     'item': ?d.item,
     'variant': ?d.variant,
+    'place': ?d.place,
     if (d.milestone case final pick?) ...{'milestone': pick.id, if (pick.extra) 'extra': true},
   });
 
@@ -358,6 +359,7 @@ class ProjectRepository {
       day: r.string('day'),
       minutes: r.intOrNull('minutes') ?? 0,
       atTime: r.dateTimeOrNull('at_time'),
+      place: r.stringOrNull('place'),
       supplier: r.stringOrNull('supplier'),
       sell: _amount(r, 'sell'),
       cost: _amount(r, 'cost'),

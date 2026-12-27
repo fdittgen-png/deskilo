@@ -123,7 +123,7 @@ bool vatFormTaxesAcquisitions(
 VatFormSpec genericVatForm(List<VatDeclarationLine> lines) {
   final rates = {
     for (final l in lines)
-      if (!l.isInput) l.percent,
+      if (!l.isInput && !l.isAbroad) l.percent,
   }.toList()..sort((a, b) => b.compareTo(a));
   return VatFormSpec(
     country: '',

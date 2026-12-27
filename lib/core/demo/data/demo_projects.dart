@@ -626,6 +626,9 @@ void _file(_Book book, _Row project, _Row data, DemoProjectTeam team, {required 
   if (event?['reservation'] != null) {
     data = {...data, for (final k in const ['day', 'at_time', 'minutes', 'reservation']) k: event![k]};
   }
+  final place = (data['place'] as String? ?? '').trim();
+  if (place.isNotEmpty && data['kind'] != 'Event') throw demoProjectRefused('place', 'unexpected');
+  if (place.length > 120) throw demoProjectRefused('place', 'too_long');
   final worker = team.workerOf(data, event: event);
   final day = data['day'] as String;
   if (day.compareTo(project['starts'] as String) < 0 ||
@@ -636,6 +639,7 @@ void _file(_Book book, _Row project, _Row data, DemoProjectTeam team, {required 
   book.entries.insert(0, {
     ...data,
     'worker': worker,
+    'place': place.isEmpty ? null : place,
     for (final k in ['sell', 'cost', 'cost_net'])
       if (data[k] != null) k: num.parse(data[k] as String),
   });

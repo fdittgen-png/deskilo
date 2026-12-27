@@ -11,7 +11,7 @@ abstract final class ProjectField {
   static const supplier = 'supplier', cost = 'cost', worker = 'worker';
   static const quantity = 'quantity', saleUnit = 'sale-unit', item = 'item', variant = 'variant';
   static const lead = 'lead', costBudget = 'cost-budget', supply = 'supply', vatRate = 'vat-rate';
-  static const placeCountry = 'place-country';
+  static const placeCountry = 'place-country', place = 'place';
 }
 
 /// What a sale is of: the chosen item of the stock with its variant, the unit it is counted in, and what the form filled

@@ -85,9 +85,9 @@ begin
   if data ? 'vat_rate_id' then n.vat_rate_id:=(data->>'vat_rate_id')::uuid; end if;
   if data ? 'cost_budget' then n.cost_budget:=(data->>'cost_budget')::numeric; end if;
   if data ? 'place_country' then n.place_country:=nullif(public.eu_country_code(data->>'place_country'),''); end if;
-  -- what was said of the VAT there was said of that country: another one is judged anew
+  -- what was said of the VAT there was said of that country, that customer and that kind of service: another one is judged anew
   if data ? 'place_vat_reviewed' then n.place_vat_reviewed:=(data->>'place_vat_reviewed')::boolean;
-  elsif n.place_country is distinct from p.place_country then n.place_vat_reviewed:=null; end if;
+  elsif (n.place_country,n.customer,n.supply) is distinct from (p.place_country,p.customer,p.supply) then n.place_vat_reviewed:=null; end if;
   if seen<>p.revision then
    -- a category is kept under its name in the list: one that was typed stands there with its id, one that was picked with its label
    if n.category_id=p.category_id or (n.category_id is null and lower(n.category)=lower(btrim(p.category))) then
@@ -153,13 +153,13 @@ begin
   -- a worker who left may stay on the time their event becomes
   if wid is not null and wid is distinct from e.worker and not employed then perform public.refuse('DKG11', '{"field": "worker", "reason": "unknown"}'::jsonb, 'unknown worker'); end if;
   if data->>'kind' in ('Time','Event') and sid is null and not data ? 'worker' then wid:=coalesce(e.worker,(booked->>'member')::uuid,case when not me.is_kiosk then me.id end); end if;
-  insert into public.project_entries(id,workspace_id,project,kind,label,supplier,worker,day,at_time,minutes,sell,cost,cost_net,quantity,unit,item,variant,reservation,milestone,billable)
+  insert into public.project_entries(id,workspace_id,project,kind,label,supplier,worker,day,at_time,minutes,sell,cost,cost_net,quantity,unit,item,variant,reservation,milestone,billable,place)
    values(key_id,w,p.id,data->>'kind',data->>'label',sid,wid,(data->>'day')::date,(data->>'at_time')::timestamptz,
     (data->>'minutes')::int,(data->>'sell')::numeric,(data->>'cost')::numeric,(data->>'cost_net')::numeric,(data->>'quantity')::numeric,
     -- the unit the price was said for stays, also when the item gets another one
     coalesce(nullif(btrim(data->>'unit'),''),(select i.inventory_unit from public.services i where i.workspace_id=w and i.id=(data->>'item')::uuid)),
     (data->>'item')::uuid,(data->>'variant')::uuid,(booked->>'reservation')::uuid,mark.id,
-    public.project_milestone_bills(mark,data->>'kind',(data->>'extra')::boolean))
+    public.project_milestone_bills(mark,data->>'kind',(data->>'extra')::boolean),nullif(btrim(data->>'place'),''))
    on conflict do nothing returning * into e;
   if e.id is null then perform public.refuse('DKG30', null, 'this id already holds another entry'); end if;
   select timezone into strict zone_name from public.workspaces where id=w;

@@ -23225,6 +23225,7 @@
   "projectsFieldHours": "Horas previstas",
   "projectsFieldLead": "Responsable",
   "projectsFieldName": "Nombre",
+  "projectsFieldPlace": "Lugar (opcional)",
   "projectsFieldRole": "Función",
   "projectsFieldSell": "Precio sin IVA",
   "projectsFieldSellHourly": "Precio sin IVA / h",
@@ -38812,6 +38813,7 @@
   "@vatChangeNeedsSave": {
     "description": "#985 VAT versions and counterparty: vatChangeNeedsSave"
   },
+  "vatDeclAbroad": "Trabajos en inmuebles en el extranjero: {amount} sin IVA. Tributan donde está el inmueble y no figuran en ninguna casilla de esta declaración. Indique el importe donde su oficina tributaria lo pida.",
   "vatDeclAcquisitionTax": "Impuesto por adquisición",
   "vatDeclAeat303": "Fichero AEAT (Modelo 303)",
   "@vatDeclAeat303": {

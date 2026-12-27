@@ -20,11 +20,10 @@ void demoCheckProjectPlace(DemoPlaceRow? kept, DemoPlaceRow data) {
   if (!PostalGeography.countries.any((c) => c.code == country)) throw demoProjectRefused('place_country', 'unknown');
 }
 
-/// What [data] changes of the building of the project [kept] beyond its own words: another country is judged anew, so a
-/// word about the VAT that came with none for it goes.
+/// What [data] changes of the building of the project [kept] beyond its own words: another country, customer or kind of
+/// service is judged anew, so a word about the VAT that came with none for it goes.
 DemoPlaceRow demoPlaceJudgedAnew(DemoPlaceRow kept, DemoPlaceRow data) => {
-  if (data.containsKey('place_country') &&
-      !data.containsKey('place_vat_reviewed') &&
-      data['place_country'] != kept['place_country'])
+  if (!data.containsKey('place_vat_reviewed') &&
+      const ['place_country', 'customer', 'supply'].any((k) => data.containsKey(k) && data[k] != kept[k]))
     'place_vat_reviewed': null,
 };

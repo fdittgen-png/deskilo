@@ -59924,6 +59924,10 @@
   "@projectsFieldName": {
     "description": "Label of the field naming a project or a project entry."
   },
+  "projectsFieldPlace": "Place (optional)",
+  "@projectsFieldPlace": {
+    "description": "Label of the field for where an event of a project takes place."
+  },
   "projectsFieldRole": "Role",
   "@projectsFieldRole": {
     "description": "Label of the field naming a partner's role on a project."
@@ -98091,6 +98095,15 @@
   "vatChangeNeedsSave": "Save the rate first; then change it by law.",
   "@vatChangeNeedsSave": {
     "description": "#985 VAT versions and counterparty: vatChangeNeedsSave"
+  },
+  "vatDeclAbroad": "Work on buildings abroad: {amount} before VAT. It is taxed where the building stands and is in no box of this return. Enter it where your tax office asks for it.",
+  "@vatDeclAbroad": {
+    "description": "VAT return, on its page and in its print: the net amount of work on buildings abroad, which no box of the form contains. The amount arrives formatted.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
   },
   "vatDeclAcquisitionTax": "Acquisition tax",
   "@vatDeclAcquisitionTax": {

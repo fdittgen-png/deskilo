@@ -7,7 +7,8 @@ CREATE OR REPLACE FUNCTION public.building_vat_category(p_treatment text, p_sell
  SET search_path TO 'public'
 AS $function$
   select case
-    when p_treatment in ('export', 'exempt', 'reverse_charge', 'domestic') then ''
+    -- 'domestic' speaks of the sales at home: it is no word about the VAT of another country
+    when p_treatment in ('export', 'exempt', 'reverse_charge') then ''
     when coalesce(p_seller_regime, '') <> 'vat_registered' then ''
     when public.eu_country_code(p_place_country) in ('', public.eu_country_code(p_seller_country)) then ''
     when p_place_known is not true then 'place_country'

@@ -45364,6 +45364,9 @@ class AppLocalizationsIt extends AppLocalizations {
   String get projectsFieldName => 'Nome';
 
   @override
+  String get projectsFieldPlace => 'Luogo (facoltativo)';
+
+  @override
   String get projectsFieldRole => 'Ruolo';
 
   @override
@@ -75702,6 +75705,11 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get vatChangeNeedsSave =>
       'Salvi prima l\'aliquota; poi la modifichi per legge.';
+
+  @override
+  String vatDeclAbroad(String amount) {
+    return 'Lavori su immobili all\'estero: $amount IVA esclusa. Sono tassati dove si trova l\'immobile e non sono in nessun rigo di questa dichiarazione. Indichi l\'importo dove il Suo ufficio fiscale lo richiede.';
+  }
 
   @override
   String get vatDeclAcquisitionTax => 'Imposta sull\'acquisto';

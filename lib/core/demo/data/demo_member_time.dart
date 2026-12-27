@@ -133,7 +133,7 @@ class DemoMemberTime {
         for (final e in entries)
           if (e['kind'] == 'Event' && e['worker'] == me && teams.any((p) => p['id'] == e['project']))
             {
-              ...only(e, const [...span, 'done_on']),
+              ...only(e, const [...span, 'place', 'done_on']),
               if (e['reservation'] != null) ...{'removable': e['made_by'] == me, ...bookings.shownOn(e)},
             },
       ],

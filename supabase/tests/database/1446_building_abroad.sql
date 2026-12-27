@@ -3,7 +3,7 @@
 -- the line by itself: it says first that the customer owes the VAT there. The cases of the rule below are the app's too:
 -- test/features/money/building_vat_test.dart runs every building_vat_category(...) line of this file through buildingVat. Rolled back.
 begin;
-select plan(59);
+select plan(83);
 
 -- ── the rule: '' as before, a category, or in small letters what is still to be said ──
 select is(public.building_vat_category('auto','vat_registered','FR','DE',true,true,'business'), 'AE', 'judged, a business, both in the Union: reverse charge');
@@ -18,7 +18,15 @@ select is(public.building_vat_category('auto','vat_registered','FR','DE',true,tr
 select is(public.building_vat_category('auto','vat_registered','FR','XX',false,true,'business'), 'place_country', 'no country');
 select is(public.building_vat_category('auto','vat_registered','FR','fr',true,false,'consumer'), '', 'at home: as before');
 select is(public.building_vat_category('auto','vat_registered','FR','',false,false,'business'), '', 'no place: as before');
-select is(public.building_vat_category('domestic','vat_registered','FR','DE',true,false,'business'), '', 'domestic, set by hand, decides');
+select is(public.building_vat_category('domestic','vat_registered','FR','DE',true,false,'business'), 'place_vat', 'domestic is asked abroad as auto is');
+select is(public.building_vat_category('domestic','vat_registered','FR','DE',true,true,'business'), 'AE', 'domestic, judged, inside the Union');
+select is(public.building_vat_category('domestic','vat_registered','FR','CH',true,true,'business'), 'G', 'domestic, judged, outside the Union');
+select is(public.building_vat_category('domestic','vat_registered','FR','DE',true,true,'consumer'), 'place_vat_buyer', 'domestic, for a consumer');
+select is(public.building_vat_category('domestic','vat_registered','FR','XX',false,true,'business'), 'place_country', 'domestic, no country');
+select is(public.building_vat_category('domestic','vat_registered','FR','fr',true,true,'business'), '', 'domestic, at home: as before');
+select is(public.building_vat_category('reverse_charge','vat_registered','FR','DE',true,true,'business'), '', 'reverse charge decides, judged or not');
+select is(public.building_vat_category('export','vat_registered','FR','DE',true,true,'business'), '', 'export decides, judged or not');
+select is(public.building_vat_category('exempt','vat_registered','FR','DE',true,true,'business'), '', 'exempt decides, judged or not');
 select is(public.building_vat_category('reverse_charge','vat_registered','FR','DE',true,false,'consumer'), '', 'reverse charge, set by hand, decides');
 select is(public.building_vat_category('export','vat_registered','FR','CH',true,false,'business'), '', 'export, set by hand, decides');
 select is(public.building_vat_category('exempt','vat_registered','FR','XX',false,false,'business'), '', 'exempt, set by hand, decides');
@@ -88,6 +96,8 @@ select pg_temp.u(n), 'Building ' || n, 'FR', 'EUR', 'Europe/Paris', pg_temp.u(1)
    r, i, '30326504500014', '4 avenue de Castelnau', 'Pézenas', '34120', '4 avenue de Castelnau, 34120 Pézenas'
   from (values (101, 'vat_registered', 'FR40303265045'), (102, 'not_subject', '')) x(n, r, i);
 update public.workspaces set vat_regime_confirmed_at = now() where id in (pg_temp.u(101), pg_temp.u(102));
+-- the VAT of an invoice is due on its day, so the return below reads every invoice without a payment
+update public.workspaces set invoice_legal = coalesce(invoice_legal, '{}') || '{"vat_exigibility": "invoice"}' where id = pg_temp.u(101);
 insert into public.members (id, workspace_id, user_id, is_owner, is_admin, status, joined_at, customer_capacity) values
   (pg_temp.u(201), pg_temp.u(101), pg_temp.u(1), true, true, 'active', '2026-01-01', null),
   (pg_temp.u(202), pg_temp.u(102), pg_temp.u(1), true, true, 'active', '2026-01-01', null),
@@ -123,8 +133,12 @@ select is(pg_temp.sold(205, array['{"place_country": "FR"}'::jsonb]), 'S 20', 'a
 select is(pg_temp.sold(205, array['{}'::jsonb]), 'S 20', 'no place: French VAT as before');
 select is(pg_temp.sold(206, array['{"place_country": "", "place_vat_reviewed": true}'::jsonb]), 'S 20', 'an empty place is none');
 select is(pg_temp.sold(206, array['{"supply": "general", "place_country": "DE"}'::jsonb]), 'S 20', 'a general service has no building: its place is ignored');
-select is(pg_temp.sold(207, array['{"place_country": "DE"}'::jsonb]), 'S 20 DE', 'domestic, set on the customer, decides and nothing is asked');
-select is(pg_temp.sold(207, array['{"place_country": "XX"}'::jsonb]), 'S 20', 'there, a word that is no country is not kept');
+select is(pg_temp.sold(207, array['{}'::jsonb]), 'S 20', 'a customer set to domestic: home VAT at home');
+select is(pg_temp.sold(207, array['{"place_country": "DE"}'::jsonb]), 'line_1_place_vat', 'and abroad the treatment is asked');
+select is(pg_temp.sold(207, array['{}'::jsonb, '{"place_country": "DE", "place_vat_reviewed": true}', '{"place_country": "CH"}']), 'line_3_place_vat', 'of the line nobody has judged yet, by its number');
+select is(pg_temp.sold(207, array['{}'::jsonb, '{"place_country": "DE", "place_vat_reviewed": true}', '{"place_country": "CH", "place_vat_reviewed": true}']), 'S 20, AE 0 DE, G 0 CH',
+  'both judged: home VAT on the first line alone, each other line with its own place');
+select is(pg_temp.sold(207, array['{"place_country": "XX"}'::jsonb]), 'line_1_place_country', 'there too a word that is no country is refused');
 select ok(pg_temp.sold(208, array['{"place_country": "DE"}'::jsonb], 102) ~ '^[A-Z]+ 0 DE$', 'a seller without VAT is asked nothing');
 select is(pg_temp.sold(205, array['{}'::jsonb, '{"place_country": "DE", "place_vat_reviewed": true}']), 'S 20, AE 0 DE', 'home and abroad on one invoice, each line by its own place');
 update public.members set vat_treatment = 'reverse_charge' where id = pg_temp.u(207);
@@ -153,6 +167,13 @@ select is(pg_temp.got('update', pg_temp.project(401, '{"supply": "property", "ti
 select is(pg_temp.stands(401), 'property DE false', 'and what it does not know stays');
 select is(pg_temp.got('update', pg_temp.project(401, '{"place_vat_reviewed": true}')) || pg_temp.stands(401), '{}property DE true', 'the VAT there is judged');
 select is(pg_temp.got('update', pg_temp.project(401, '{"place_country": "AT"}')) || pg_temp.stands(401), '{}property AT -', 'another country is judged anew');
+select is(pg_temp.got('update', pg_temp.project(401, '{"place_vat_reviewed": true}')) || pg_temp.stands(401), '{}property AT true', 'judged for this customer');
+select is(pg_temp.got('update', pg_temp.project(401, '{}', 207)) || pg_temp.stands(401), '{}property AT -', 'another customer is judged anew');
+select is(pg_temp.got('update', pg_temp.project(401, '{"place_vat_reviewed": true}')) || pg_temp.stands(401), '{}property AT true', 'a word sent with another customer is kept');
+select is(pg_temp.got('update', pg_temp.project(401, '{"title": "Dachstuhl"}')) || pg_temp.stands(401), '{}property AT true', 'a save that changes none of the three leaves the word');
+select ok(pg_temp.got('update', pg_temp.project(401, '{"supply": "general", "place_country": ""}')) = '{}' and pg_temp.got('update', pg_temp.project(401, '{"place_vat_reviewed": true}')) = '{}'
+  and pg_temp.got('update', pg_temp.project(401, '{"supply": "property"}')) = '{}' and pg_temp.stands(401) = 'property - -', 'another kind of service is judged anew');
+select is(pg_temp.got('update', pg_temp.project(401, '{"place_country": "AT"}')) || pg_temp.stands(401), '{}property AT -', 'and the country is said again');
 select is(pg_temp.got('update', pg_temp.project(402, '{"supply": "general", "place_country": "DE"}')), 'DKG11 {"field": "place_country", "reason": "unexpected"}', 'refused on a save too');
 do $$ begin perform pg_temp.act_as(4); end $$;
 select is(pg_temp.got('update', pg_temp.project(401, '{"place_country": "DE"}')), 'P0001 admins may not issue invoices here', 'who may not issue invoices is refused as before');
@@ -195,6 +216,35 @@ begin
     jsonb_build_array(jsonb_build_object('line_id', i.lines #>> '{0,commercial,line_id}', 'quantity', '0.5')), 'half the work');
 end $$;
 select is((select pg_temp.lines_of(i.id) from public.invoices i where i.workspace_id = pg_temp.u(101) and i.total_cents < 0), 'AE 0 DE', 'its credit note has its category and its place');
+
+-- the project moves on: what was invoiced stands as it was issued
+create temporary table issued as select i.id, to_jsonb(i) as was from public.invoices i where i.workspace_id = pg_temp.u(101);
+select is(pg_temp.got('update', pg_temp.project(401, '{"place_country": "CH"}', 207)) || pg_temp.stands(401), '{}property CH -', 'the project gets another customer and another country');
+select is((select count(*) from issued s join public.invoices i on i.id = s.id where to_jsonb(i) is distinct from s.was), 0::bigint, 'no invoice issued before changes with it');
+
+-- ── the VAT return of what was invoiced above ──
+-- the rows of the return: category, rate and net, the sum of the documents of each
+create function pg_temp.returned() returns text language sql volatile as $f$
+  select string_agg(concat_ws(' ', r.category, r.percent, r.net), ', ' order by r.category)
+    from (select v.category, v.percent, sum(v.net_cents) as net
+            from public.compute_vat_return(pg_temp.u(101), public.workspace_today(pg_temp.u(101)) - 40, public.workspace_today(pg_temp.u(101))) v group by 1, 2) r
+$f$;
+-- what the lines themselves say, the work abroad apart
+create function pg_temp.invoiced() returns text language sql stable as $f$
+  select string_agg(concat_ws(' ', r.category, r.percent, r.net), ', ' order by r.category)
+    from (select case when l #>> '{commercial,place_country}' is not null and l ->> 'vat_category' in ('AE', 'G') then 'abroad' else l ->> 'vat_category' end as category,
+                 trim_scale((l ->> 'vat_percent')::numeric) as percent, sum((l #>> '{commercial,amounts,net_minor}')::bigint) as net
+            from public.invoices i, jsonb_array_elements(i.lines) l where i.workspace_id = pg_temp.u(101) group by 1, 2) r
+$f$;
+select is(pg_temp.returned(), pg_temp.invoiced(), 'the return keeps the work abroad apart, the credit note taken off');
+select ok(pg_temp.returned() ~ 'abroad 0 [1-9]\d+', 'and it is there');
+select is((select string_agg(x ->> 'category', ',' order by x ->> 'category') from public.vat_return_summary(pg_temp.u(101), public.workspace_today(pg_temp.u(101)) - 40, public.workspace_today(pg_temp.u(101))) s, jsonb_array_elements(s.lines) x where x ->> 'category' in ('AE', 'G')),
+  (select string_agg(distinct l ->> 'vat_category', ',') from public.invoices i, jsonb_array_elements(i.lines) l where i.workspace_id = pg_temp.u(101) and l ->> 'vat_category' in ('AE', 'G') and l #>> '{commercial,place_country}' is null),
+  'no row of the return says AE or G for it');
+select is((select s.total_net_cents::bigint from public.vat_return_summary(pg_temp.u(101), public.workspace_today(pg_temp.u(101)) - 40, public.workspace_today(pg_temp.u(101))) s),
+  (select sum((l #>> '{commercial,amounts,net_minor}')::bigint)::bigint from public.invoices i, jsonb_array_elements(i.lines) l
+    where i.workspace_id = pg_temp.u(101) and not public.invoice_line_abroad(l)), 'the total of the return leaves it out');
+select ok(not has_function_privilege('authenticated', 'public.invoice_line_abroad(jsonb)', 'execute'), 'nobody calls the test of a line from outside');
 
 select ok(not has_function_privilege('authenticated', 'public.building_vat_category(text,text,text,text,boolean,boolean,text)', 'execute'), 'nobody calls the rule from outside');
 

@@ -45274,6 +45274,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get projectsFieldName => 'Nombre';
 
   @override
+  String get projectsFieldPlace => 'Lugar (opcional)';
+
+  @override
   String get projectsFieldRole => 'Función';
 
   @override
@@ -75569,6 +75572,11 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get vatChangeNeedsSave =>
       'Guarde primero el tipo; después cámbielo por ley.';
+
+  @override
+  String vatDeclAbroad(String amount) {
+    return 'Trabajos en inmuebles en el extranjero: $amount sin IVA. Tributan donde está el inmueble y no figuran en ninguna casilla de esta declaración. Indique el importe donde su oficina tributaria lo pida.';
+  }
 
   @override
   String get vatDeclAcquisitionTax => 'Impuesto por adquisición';

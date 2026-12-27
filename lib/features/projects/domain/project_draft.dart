@@ -212,6 +212,9 @@ class ProjectDraft {
   static String? _plain(String? amount) => amount == null ? null : withoutEmptyDecimals(amount);
 }
 
+/// The most characters the place of an event may have.
+const longestProjectPlace = 120;
+
 /// A new entry on a project, or the time a scheduled event becomes (its
 /// [id] then is the event's).
 class ProjectEntryDraft {
@@ -232,6 +235,7 @@ class ProjectEntryDraft {
     this.item,
     this.variant,
     this.milestone,
+    this.place,
   });
 
   final String id, label;
@@ -260,6 +264,9 @@ class ProjectEntryDraft {
   /// The milestone picked for it; null where nobody picked, and an event that becomes time then keeps its own.
   final ProjectMilestonePick? milestone;
 
+  /// Where an event takes place; null where nobody said it, and for every other kind.
+  final String? place;
+
   /// The same entry filed under [id].
   ProjectEntryDraft under(String id) => ProjectEntryDraft(
     id: id,
@@ -278,6 +285,7 @@ class ProjectEntryDraft {
     item: item,
     variant: variant,
     milestone: milestone,
+    place: place,
   );
 }
 

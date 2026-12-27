@@ -69077,6 +69077,12 @@ abstract class AppLocalizations {
   /// **'Name'**
   String get projectsFieldName;
 
+  /// Label of the field for where an event of a project takes place.
+  ///
+  /// In en, this message translates to:
+  /// **'Place (optional)'**
+  String get projectsFieldPlace;
+
   /// Label of the field naming a partner's role on a project.
   ///
   /// In en, this message translates to:
@@ -114680,6 +114686,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Save the rate first; then change it by law.'**
   String get vatChangeNeedsSave;
+
+  /// VAT return, on its page and in its print: the net amount of work on buildings abroad, which no box of the form contains. The amount arrives formatted.
+  ///
+  /// In en, this message translates to:
+  /// **'Work on buildings abroad: {amount} before VAT. It is taxed where the building stands and is in no box of this return. Enter it where your tax office asks for it.'**
+  String vatDeclAbroad(String amount);
 
   /// #2360 input VAT: the note beside a return line of acquisition tax
   ///

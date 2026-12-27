@@ -151,7 +151,7 @@ List<VatReturnAmount> vatReturnAmountsOf(
   }
 
   for (final a in ledger) {
-    take((_output, a.invoiceId, a.on, a.percent, ''), a.grossCents, a.netCents);
+    take((_output, a.invoiceId, a.on, a.percent, a.abroad ? vatAbroadCategory : ''), a.grossCents, a.netCents);
   }
   for (final i in input) {
     final direction = i.acquisition ? _output : _input;
@@ -259,16 +259,17 @@ List<VatDeclarationLine> vatReturnLinesOf(
   return lines;
 }
 
-/// The documents a return of [amounts] counts: those of its sales, not the purchases it deducts or taxes itself.
+/// The documents a return of [amounts] counts: those of its sales, not the purchases it deducts or taxes itself, nor work on buildings
+/// abroad.
 Set<String> vatDocumentsOf(Iterable<VatReturnAmount> amounts) => {
   for (final a in amounts)
-    if (a.direction == _output && a.category != VatInputAmount.acquisitionCategory) a.invoiceId,
+    if (a.direction == _output && a.category != VatInputAmount.acquisitionCategory && a.category != vatAbroadCategory) a.invoiceId,
 };
 
-/// The totals of a return of [lines]: the net of the sales, and the tax due less the tax deducted.
+/// The totals of a return of [lines]: the net of the sales without work on buildings abroad, and the tax due less the tax deducted.
 ({int netCents, int vatCents}) vatReturnTotalsOf(Iterable<VatDeclarationLine> lines) => (
   netCents: lines
-      .where((l) => l.direction == _output && !l.isAcquisition)
+      .where((l) => l.direction == _output && !l.isAcquisition && !l.isAbroad)
       .fold(0, (sum, l) => sum + l.netCents),
   vatCents: lines.fold(0, (sum, l) => sum + (l.direction == _output ? l.vatCents : -l.vatCents)),
 );

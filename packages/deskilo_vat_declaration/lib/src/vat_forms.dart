@@ -103,6 +103,7 @@ class VatLineSelector {
   /// Whether [line] is picked; [VatDeclarationLine.group] is the fiscal
   /// group the line was taxed in ('' when the rate is in none of them).
   bool matches(VatDeclarationLine line) =>
+      !line.isAbroad &&
       line.isInput == input &&
       (rates == null || rates!.contains(line.percent)) &&
       (groups == null || groups!.contains(line.group)) &&
