@@ -91,6 +91,7 @@ Future<void> _open(
   List<Receivable>? receivables = const [],
   List<Invoice> invoices = const [],
   Size size = const Size(1000, 2400),
+  double textScale = 1,
 }) async {
   Widget named(String page, GoRouterState state) => Text('$page ${state.uri}');
   final router = GoRouter(
@@ -108,6 +109,7 @@ Future<void> _open(
     null,
     router: router,
     size: size,
+    textScale: textScale,
     overrides: [
       ...standardTestOverrides(),
       customerOrderRepositoryProvider.overrideWithValue(SupabaseCustomerOrderRepository(server.client)),
@@ -270,6 +272,23 @@ void main() {
       expect(find.text(_en.orderAdvancePending('€5.00')), findsOneWidget);
       expect(find.text(_en.orderDepositUnpaidNamed('A-2', '€200.00')), findsOneWidget);
     });
+
+    for (final width in [390.0, 768.0, 1440.0]) {
+      testWidgets('and the form of a payment fit a window of $width with larger text', (tester) async {
+        server.payment = depositPayment(
+          deposits: [depositRow('i-1'), depositRow('i-2')],
+          missing: [{'payment_id': 'p-3', 'amount_minor': 1000, 'missing': ['buyer_address', 'seller_vat_id']}],
+          advance: 1000,
+          pending: 500,
+        );
+        await _open(tester, server, size: Size(width, 900), textScale: 1.3);
+        await tester.ensureVisible(_key('order-deposit-make-p-3'));
+        await _openForm(tester);
+        expect(_key('order-payment-deposit-made'), findsOneWidget);
+        await tester.ensureVisible(_key('register-payment-submit'));
+        expect(tester.takeException(), isNull);
+      });
+    }
 
     testWidgets('a payment of the deposit that waits is said, and the same money is not asked for again', (tester) async {
       server.payment = depositPayment(deposits: [depositRow('i-2', amount: 20000, vat: 3333, due: 20000, fromPayment: false)]);
