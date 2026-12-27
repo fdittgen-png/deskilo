@@ -8958,7 +8958,7 @@ Vous avez convenu avec un client de ce qu'un projet livre et pour quand, peut-ê
 
 **Public:** Propriétaire · Administrateur·rice facturation
 
-Vous voulez savoir ce qui a été fait sur un projet en une semaine ou un mois, par qui et pour quelle partie, le remettre au client ou le facturer. La liste du travail y répond : restreignez-la, lisez ce qu'elle représente, puis imprimez-la, exportez-la ou facturez-la.
+Vous voulez savoir ce qui a été fait sur un projet en une semaine ou un mois, par qui et pour quelle partie, ou le facturer. La liste du travail y répond : restreignez-la, lisez ce qu'elle représente, puis imprimez-la, exportez-la ou facturez-la.
 
 **Étapes**
 
@@ -8975,7 +8975,7 @@ Vous voulez savoir ce qui a été fait sur un projet en une semaine ou un mois, 
 - **Par jour de travail.** Le travail compte au jour où il a été fait, pas au jour où il a été saisi ou facturé. Ce qui est prévu pour un jour ultérieur n'est pas compté ; une ligne en dessous dit combien c'est.
 - **Seul le travail terminé peut être coché**, c'est-à-dire celui dans l'état **À facturer**. Une ligne qui ne peut pas être cochée dit pourquoi.
 - **Jalon** est là tant que l'entreprise utilise les jalons. Un filtre sur un jalon ou une personne qui n'existe plus le dit et laisse la liste vide.
-- **Qui voit quoi.** **Imprimer (PDF)** et **Exporter (CSV)** demandent le droit **Exporter la comptabilité et les données**. **Coût HT** et le travail des fournisseurs sont là avec le droit **Saisir les factures fournisseur**, sur la page comme sur papier.
+- **Qui voit quoi.** **Imprimer (PDF)** et **Exporter (CSV)** demandent le droit **Exporter la comptabilité et les données**. **Coût HT** et le travail des fournisseurs sont là avec le droit **Saisir les factures fournisseur**, sur la page, dans le fichier et sur papier. Regardez les colonnes avant de remettre une feuille à un client : elle montre vos coûts si vous avez le droit de les lire.
 - L'adresse de la page garde les filtres : un lien que vous partagez ouvre la même liste pour qui a le droit de la voir.
 - **Pour votre propre temps**, la page **Temps** a le même choix de jours. Elle dit combien d'heures des jours affichés comptent ; le temps qui attend encore une réponse ne compte pas.
 

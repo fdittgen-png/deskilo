@@ -9412,7 +9412,7 @@ Ha concordato con un cliente che cosa consegna un progetto ed entro quando, fors
 
 **Destinatari:** Proprietario · Amministratore fatturazione
 
-Vuole sapere che cosa è stato fatto su un progetto in una settimana o in un mese, da chi e per quale parte, consegnarlo al cliente o fatturarlo. L'elenco del lavoro risponde: lo restringa, legga quanto fa in tutto, poi lo stampi, lo esporti o lo fatturi.
+Vuole sapere che cosa è stato fatto su un progetto in una settimana o in un mese, da chi e per quale parte, o fatturarlo. L'elenco del lavoro risponde: lo restringa, legga quanto fa in tutto, poi lo stampi, lo esporti o lo fatturi.
 
 **Passaggi**
 
@@ -9429,7 +9429,7 @@ Vuole sapere che cosa è stato fatto su un progetto in una settimana o in un mes
 - **Per giorno di lavoro.** Il lavoro conta nel giorno in cui è stato fatto, non in quello in cui è stato registrato o fatturato. Ciò che è previsto per un giorno successivo non è contato; una riga sotto dice quanto è.
 - **Si può spuntare solo il lavoro finito**, cioè quello nello stato **Da fatturare**. Una riga che non si può spuntare dice perché.
 - **Traguardo** c'è finché l'attività usa i traguardi. Un filtro su un traguardo o una persona che non c'è più lo dice e lascia l'elenco vuoto.
-- **Chi vede che cosa.** **Stampa (PDF)** ed **Esporta (CSV)** richiedono il permesso **Esportare contabilità e dati**. **Costo IVA esclusa** e il lavoro dei fornitori ci sono con il permesso **Registrare le fatture dei fornitori**, sulla pagina e su carta.
+- **Chi vede che cosa.** **Stampa (PDF)** ed **Esporta (CSV)** richiedono il permesso **Esportare contabilità e dati**. **Costo IVA esclusa** e il lavoro dei fornitori ci sono con il permesso **Registrare le fatture dei fornitori**, sulla pagina, nel file e su carta. Guardi le colonne prima di dare un foglio a un cliente: mostra i costi della sua attività se lei può leggerli.
 - L'indirizzo della pagina conserva i filtri: un link che condivide apre lo stesso elenco per chi può vederlo.
 - **Per il Suo tempo**, la pagina **Tempo** ha la stessa scelta dei giorni. Dice quante ore dei giorni mostrati contano; il tempo che aspetta ancora una risposta non conta.
 

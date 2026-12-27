@@ -8958,7 +8958,7 @@ Usted acordó con un cliente qué entrega un proyecto y para cuándo, quizá cad
 
 **Público:** Propietario · Administrador/a de facturación
 
-Usted quiere saber qué se hizo en un proyecto en una semana o un mes, quién lo hizo y para qué parte, entregarlo al cliente o facturarlo. La lista del trabajo lo responde: acótela, lea lo que suma y después imprímala, expórtela o factúrela.
+Usted quiere saber qué se hizo en un proyecto en una semana o un mes, quién lo hizo y para qué parte, o facturarlo. La lista del trabajo lo responde: acótela, lea lo que suma y después imprímala, expórtela o factúrela.
 
 **Pasos**
 
@@ -8975,7 +8975,7 @@ Usted quiere saber qué se hizo en un proyecto en una semana o un mes, quién lo
 - **Por día de trabajo.** El trabajo cuenta en el día en que se hizo, no en el día en que se registró o se facturó. Lo previsto para un día posterior no se cuenta; una línea debajo dice cuánto es.
 - **Solo se puede marcar el trabajo terminado**, es decir, el que está en el estado **Por facturar**. Una fila que no se puede marcar dice por qué.
 - **Hito** está mientras el negocio use hitos. Un filtro de un hito o de una persona que ya no existe lo dice y deja la lista vacía.
-- **Quién ve qué.** **Imprimir (PDF)** y **Exportar (CSV)** necesitan el permiso **Exportar contabilidad y datos**. **Coste sin IVA** y el trabajo de los proveedores están con el permiso **Registrar facturas de proveedor**, en la página y en papel.
+- **Quién ve qué.** **Imprimir (PDF)** y **Exportar (CSV)** necesitan el permiso **Exportar contabilidad y datos**. **Coste sin IVA** y el trabajo de los proveedores están con el permiso **Registrar facturas de proveedor**, en la página, en el archivo y en papel. Mire las columnas antes de entregar una hoja a un cliente: muestra sus costes si usted puede leerlos.
 - La dirección de la página guarda los filtros: un enlace que comparta abre la misma lista para quien pueda verla.
 - **Para su propio tiempo**, la página **Tiempo** tiene la misma elección de días. Dice cuántas horas de los días mostrados cuentan; el tiempo que aún espera respuesta no cuenta.
 
