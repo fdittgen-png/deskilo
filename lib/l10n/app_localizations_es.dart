@@ -44623,6 +44623,13 @@ class AppLocalizationsEs extends AppLocalizations {
   String get projectWorkPrice => 'Precio sin IVA';
 
   @override
+  String get projectWorkPrint => 'Imprimir (PDF)';
+
+  @override
+  String get projectWorkPrintFailed =>
+      'No se pudo preparar la lista para imprimir. Inténtelo de nuevo.';
+
+  @override
   String get projectWorkThisWeek => 'Esta semana';
 
   @override

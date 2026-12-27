@@ -23063,6 +23063,8 @@
   "projectWorkNotOnInvoice": "Nur Zeiten und Verkäufe kommen auf eine Rechnung.",
   "projectWorkPersonGone": "Diese Person ist nicht mehr im Projekt.",
   "projectWorkPrice": "Preis vor MwSt.",
+  "projectWorkPrint": "Drucken (PDF)",
+  "projectWorkPrintFailed": "Die Liste konnte nicht für den Druck vorbereitet werden. Versuchen Sie es erneut.",
   "projectWorkThisWeek": "Diese Woche",
   "projectWorkUntil": "Bis {day}",
   "projectsAddKind": "+ {kind}",

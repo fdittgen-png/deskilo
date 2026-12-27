@@ -44339,6 +44339,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get projectWorkPrice => 'Price before VAT';
 
   @override
+  String get projectWorkPrint => 'Print (PDF)';
+
+  @override
+  String get projectWorkPrintFailed =>
+      'The list could not be made ready to print. Try again.';
+
+  @override
   String get projectWorkThisWeek => 'This week';
 
   @override

@@ -1,15 +1,18 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// The file of a project's work list, from the press on the page to its lines: the rows shown and no other, the columns the
-// person may read, and no button without the right to take data out.
+// The work list of a project leaving the page, from the press to the file: as a CSV file the rows shown and no other, with
+// the columns the person may read; as a sheet to print; and no button for either without the right to take data out.
 import 'dart:convert';
+import 'dart:typed_data';
 
 import 'package:deskilo/core/files/file_saver.dart';
 import 'package:deskilo/core/time/clock.dart';
+import 'package:deskilo/features/money/domain/report_layout/pdf_geometry.dart' show textPositions;
 import 'package:deskilo/features/workspace/domain/workspace_permission.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import '../../helpers/real_async.dart';
 import 'projects_fixture.dart';
 
 const _work = '/money/projects/p-1?part=work';
@@ -96,6 +99,28 @@ void main() {
     final saved = await _open(tester, also: {WorkspacePermission.managePurchases});
     expect(_key('project-entry-t-1'), findsOneWidget);
     expect(_key('project-work-export'), findsNothing);
+    expect(_key('project-work-print'), findsNothing);
     expect(saved, isEmpty);
+  });
+
+  testWidgets('the sheet to print is a PDF of the rows shown', (tester) async {
+    /// The PDF of the list at [at].
+    Future<Uint8List> printed(String at) async {
+      await tester.pumpWidget(const SizedBox.shrink());
+      final saved = await _open(tester, at: at, also: {WorkspacePermission.exportData});
+      // the fonts and the PDF are read and written outside the clock of the test
+      await tester.runAsync(() async {
+        await tester.tap(_key('project-work-print'));
+        await untilReal(() async => saved.isNotEmpty, what: 'the PDF');
+      });
+      await settle(tester);
+      expect(saved.keys, ['website-2026-12-22.pdf']);
+      return Uint8List.fromList(saved.values.single);
+    }
+
+    final whole = await printed(_work), sale = await printed('$_work&kind=sale');
+    expect(ascii.decode(whole.sublist(0, 5)), '%PDF-');
+    // two rows less, one line about the filter more
+    expect(textPositions(sale).length, lessThan(textPositions(whole).length));
   });
 }

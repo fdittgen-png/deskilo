@@ -44771,6 +44771,13 @@ class AppLocalizationsDe extends AppLocalizations {
   String get projectWorkPrice => 'Preis vor MwSt.';
 
   @override
+  String get projectWorkPrint => 'Drucken (PDF)';
+
+  @override
+  String get projectWorkPrintFailed =>
+      'Die Liste konnte nicht für den Druck vorbereitet werden. Versuchen Sie es erneut.';
+
+  @override
   String get projectWorkThisWeek => 'Diese Woche';
 
   @override

@@ -212,5 +212,7 @@
   "projectWorkInvoiceSelected": "{count, plural, =0{Auswahl abrechnen} one{Auswahl abrechnen ({count})} other{Auswahl abrechnen ({count})}}",
   "projectWorkNotOnInvoice": "Nur Zeiten und Verkäufe kommen auf eine Rechnung.",
   "projectWorkExport": "Exportieren (CSV)",
+  "projectWorkPrint": "Drucken (PDF)",
+  "projectWorkPrintFailed": "Die Liste konnte nicht für den Druck vorbereitet werden. Versuchen Sie es erneut.",
   "projectWorkCounted": "{time} gezählt, nach Arbeitstag"
 }

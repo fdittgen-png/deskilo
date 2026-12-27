@@ -10,6 +10,7 @@ import 'package:deskilo/features/projects/domain/member_time.dart';
 import 'package:deskilo/features/projects/domain/project.dart';
 import 'package:deskilo/features/projects/domain/project_amount.dart';
 import 'package:deskilo/features/projects/domain/project_invoice_choice.dart';
+import 'package:deskilo/features/projects/domain/project_work_columns.dart';
 import 'package:deskilo/features/projects/domain/project_work_csv.dart';
 import 'package:deskilo/features/projects/domain/project_work_filter.dart';
 import 'package:deskilo/features/projects/domain/project_work_report.dart';
@@ -95,7 +96,7 @@ List<String> _file(ProjectWorkReport report, {bool milestones = true}) => const 
       currency: 'EUR',
       milestones: milestones,
       head: const [('Period', '1 – 31 Dec 2026'), ('Basis', '=By work day')],
-      words: ProjectWorkCsvWords(
+      words: ProjectWorkWords(
         titleOf: (column) => column.name,
         kindOf: (e) => e.kind.name,
         personOf: (e) => e.worker ?? '',

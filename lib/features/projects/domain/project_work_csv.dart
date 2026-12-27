@@ -11,38 +11,8 @@ import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show Currencies,
 import '../../../core/text/csv.dart';
 import 'project.dart';
 import 'project_amount.dart';
+import 'project_work_columns.dart';
 import 'project_work_report.dart';
-
-/// The columns of the report, in their order.
-enum ProjectWorkColumn { day, kind, description, person, milestone, minutes, quantity, price, net, state, supplier, cost, costWithVat }
-
-/// The columns a person reads: those of the [milestones] while the business has them, those of the costs when [seesCost].
-List<ProjectWorkColumn> _columns({required bool milestones, required bool seesCost}) => [
-  for (final column in ProjectWorkColumn.values)
-    if (switch (column) {
-      ProjectWorkColumn.milestone => milestones,
-      ProjectWorkColumn.supplier || ProjectWorkColumn.cost || ProjectWorkColumn.costWithVat => seesCost,
-      _ => true,
-    })
-      column,
-];
-
-/// The words of the file in the reader's language; an entry without the thing asked for answers an empty text.
-class ProjectWorkCsvWords {
-  const ProjectWorkCsvWords({
-    required this.titleOf,
-    required this.kindOf,
-    required this.personOf,
-    required this.supplierOf,
-    required this.milestoneOf,
-    required this.quantityOf,
-    required this.stateOf,
-  });
-
-  /// The heading of a column.
-  final String Function(ProjectWorkColumn column) titleOf;
-  final String Function(ProjectEntry entry) kindOf, personOf, supplierOf, milestoneOf, quantityOf, stateOf;
-}
 
 /// [report] as a CSV file in [currency]: the lines of [head] with a name and a value each, an empty line, the headings and
 /// the rows. UTF-8 with CRLF.
@@ -51,9 +21,9 @@ Uint8List projectWorkCsv(
   required String currency,
   required bool milestones,
   required List<(String, String)> head,
-  required ProjectWorkCsvWords words,
+  required ProjectWorkWords words,
 }) {
-  final columns = _columns(milestones: milestones, seesCost: report.seesCost);
+  final columns = projectWorkColumns(milestones: milestones, seesCost: report.seesCost);
   final lines = [
     for (final (name, value) in head) '${csvCell(name)},${csvCell(value)}',
     '',
@@ -64,7 +34,7 @@ Uint8List projectWorkCsv(
 }
 
 /// The cell of [e] under [column].
-String _cell(ProjectEntry e, ProjectWorkColumn column, int digits, String currency, ProjectWorkCsvWords words) {
+String _cell(ProjectEntry e, ProjectWorkColumn column, int digits, String currency, ProjectWorkWords words) {
   /// [minor] as the file writes an amount; empty for none.
   String amount(int? minor) => minor == null ? '' : csvAmount(minor, currency);
   return switch (column) {

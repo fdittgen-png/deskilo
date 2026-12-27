@@ -1222,6 +1222,14 @@
   "@projectWorkExport": {
     "description": "Saves the work shown as a file."
   },
+  "projectWorkPrint": "Print (PDF)",
+  "@projectWorkPrint": {
+    "description": "Makes a PDF of the work shown, to print."
+  },
+  "projectWorkPrintFailed": "The list could not be made ready to print. Try again.",
+  "@projectWorkPrintFailed": {
+    "description": "The PDF of the work shown could not be made."
+  },
   "projectWorkCounted": "{time} counted, by work day",
   "@projectWorkCounted": {
     "description": "Over a member's own time: the hours of the entries shown that count for their projects. time is formatted with its unit.",

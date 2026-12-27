@@ -23063,6 +23063,8 @@
   "projectWorkNotOnInvoice": "Seuls le temps et les ventes vont sur une facture.",
   "projectWorkPersonGone": "Cette personne n’est plus sur le projet.",
   "projectWorkPrice": "Prix HT",
+  "projectWorkPrint": "Imprimer (PDF)",
+  "projectWorkPrintFailed": "La liste n’a pas pu être préparée pour l’impression. Réessayez.",
   "projectWorkThisWeek": "Cette semaine",
   "projectWorkUntil": "Jusqu’au {day}",
   "projectsAddKind": "+ {kind}",

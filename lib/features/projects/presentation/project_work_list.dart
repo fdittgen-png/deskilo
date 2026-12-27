@@ -25,10 +25,10 @@ import '../domain/project_work_report.dart';
 import '../providers/project_milestone_providers.dart';
 import 'project_entry_card.dart';
 import 'project_parts.dart';
-import 'project_time_words.dart';
 import 'project_words.dart';
 import 'project_work_export.dart';
 import 'project_work_filters.dart';
+import 'project_work_totals.dart';
 
 /// The work of [shown] that [filter] keeps, in the workspace [workspaceId].
 class ProjectWorkList extends ConsumerStatefulWidget {
@@ -166,8 +166,12 @@ class _ProjectWorkListState extends ConsumerState<ProjectWorkList> {
       for (final e in report.rows)
         if (_ticked.contains(e.id) && e.invoiceable) e.id,
     };
+
+    /// These rows on their way out of the page, as a file or a sheet.
+    ProjectWorkExport leave() =>
+        ProjectWorkExport(context, ref, report: report, shown: shown, choices: choices, milestones: milestones);
     return [
-      _TotalsLine(totals: report.totals, seesCost: report.seesCost),
+      ProjectWorkTotalsLine(totals: report.totals, seesCost: report.seesCost),
       Wrap(
         spacing: AppSpacing.sm,
         children: [
@@ -177,20 +181,20 @@ class _ProjectWorkListState extends ConsumerState<ProjectWorkList> {
               onPressed: ticked.isEmpty ? null : () => invoice(ticked),
               child: Text(l10n.projectWorkInvoiceSelected(ticked.length)),
             ),
-          if (ref.watch(myPermissionsProvider).contains(WorkspacePermission.exportData))
+          if (ref.watch(myPermissionsProvider).contains(WorkspacePermission.exportData)) ...[
             TextButton.icon(
               key: const ValueKey('project-work-export'),
               icon: const Icon(Icons.download_outlined),
               label: Text(l10n.projectWorkExport),
-              onPressed: () => unawaited(
-                ProjectWorkExport(context, ref).save(
-                  report: report,
-                  shown: shown,
-                  choices: choices,
-                  milestones: milestones,
-                ),
-              ),
+              onPressed: () => unawaited(leave().save()),
             ),
+            TextButton.icon(
+              key: const ValueKey('project-work-print'),
+              icon: const Icon(Icons.print_outlined),
+              label: Text(l10n.projectWorkPrint),
+              onPressed: () => unawaited(leave().print()),
+            ),
+          ],
         ],
       ),
       for (final e in report.rows)
@@ -214,52 +218,4 @@ class _ProjectWorkListState extends ConsumerState<ProjectWorkList> {
       text: text,
     ),
   );
-}
-
-/// What the rows shown come to, and by which day they are counted.
-class _TotalsLine extends StatelessWidget {
-  const _TotalsLine({required this.totals, required this.seesCost});
-
-  final ProjectWorkTotals totals;
-
-  /// The person reads the work of suppliers too; otherwise the line says that it is not in the list.
-  final bool seesCost;
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = context.l10n, format = appFormatOf(context), text = Theme.of(context).textTheme;
-    final t = totals;
-    return Padding(
-      key: const ValueKey('project-work-totals'),
-      padding: const EdgeInsets.symmetric(vertical: AppSpacing.sm),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Wrap(
-            spacing: AppSpacing.lg,
-            runSpacing: AppSpacing.sm,
-            children: [
-              for (final (name, figure) in [
-                (l10n.dataReportColumnHours, projectTimeText(l10n, format, t.minutes)),
-                (l10n.projectWorkBillableHours, projectTimeText(l10n, format, t.billableMinutes)),
-                (l10n.projectWorkNet, format.money(t.net)),
-                if (t.cost case final cost?) (l10n.projectWorkCost, format.money(cost)),
-              ])
-                MergeSemantics(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [Text(name, style: text.bodySmall), Text(figure, style: text.titleMedium)],
-                  ),
-                ),
-            ],
-          ),
-          Text(l10n.projectWorkByDay, style: text.bodySmall),
-          if (t.later > 0)
-            Text(l10n.projectWorkLater(projectTimeText(l10n, format, t.laterMinutes), format.money(t.laterNet))),
-          if (t.costsWithVat > 0) Text(l10n.projectsCostsWithVat(t.costsWithVat)),
-          if (!seesCost) Text(l10n.projectWorkNoSuppliers, style: text.bodySmall),
-        ],
-      ),
-    );
-  }
 }

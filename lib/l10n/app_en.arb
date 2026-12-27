@@ -59046,6 +59046,14 @@
   "@projectWorkPrice": {
     "description": "A column of the exported work: for one hour or one piece."
   },
+  "projectWorkPrint": "Print (PDF)",
+  "@projectWorkPrint": {
+    "description": "Makes a PDF of the work shown, to print."
+  },
+  "projectWorkPrintFailed": "The list could not be made ready to print. Try again.",
+  "@projectWorkPrintFailed": {
+    "description": "The PDF of the work shown could not be made."
+  },
   "projectWorkThisWeek": "This week",
   "@projectWorkThisWeek": {
     "description": "Narrows a list of work to the days of the present week."

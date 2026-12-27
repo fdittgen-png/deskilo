@@ -68196,6 +68196,18 @@ abstract class AppLocalizations {
   /// **'Price before VAT'**
   String get projectWorkPrice;
 
+  /// Makes a PDF of the work shown, to print.
+  ///
+  /// In en, this message translates to:
+  /// **'Print (PDF)'**
+  String get projectWorkPrint;
+
+  /// The PDF of the work shown could not be made.
+  ///
+  /// In en, this message translates to:
+  /// **'The list could not be made ready to print. Try again.'**
+  String get projectWorkPrintFailed;
+
   /// Narrows a list of work to the days of the present week.
   ///
   /// In en, this message translates to:

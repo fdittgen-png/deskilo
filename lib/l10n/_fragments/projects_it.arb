@@ -212,5 +212,7 @@
   "projectWorkInvoiceSelected": "{count, plural, =0{Fattura la selezione} one{Fattura la selezione ({count})} other{Fattura la selezione ({count})}}",
   "projectWorkNotOnInvoice": "Solo tempo e vendite vanno in fattura.",
   "projectWorkExport": "Esporta (CSV)",
+  "projectWorkPrint": "Stampa (PDF)",
+  "projectWorkPrintFailed": "Non è stato possibile preparare l’elenco per la stampa. Riprova.",
   "projectWorkCounted": "{time} contate, per giorno di lavoro"
 }
