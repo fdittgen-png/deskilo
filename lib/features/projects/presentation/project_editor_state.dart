@@ -16,6 +16,7 @@ import '../domain/project.dart';
 import '../domain/project_amount.dart';
 import '../domain/project_dates.dart';
 import '../domain/project_draft.dart';
+import '../domain/project_milestone_pick.dart';
 import '../domain/project_rules.dart';
 import '../domain/project_time.dart';
 import 'project_editor_request.dart';
@@ -95,6 +96,9 @@ class ProjectEditorState {
 
   /// What a sale is of; empty for every other kind.
   final goods = ProjectGoods();
+
+  /// The milestone the entry is for: at first the one of the event that becomes time.
+  late final milestone = ProjectMilestonePick(request.event?.milestone);
   DateTime day;
 
   /// The project's last day; it stays when the start changes.
@@ -484,5 +488,6 @@ class ProjectEditorState {
     unit: goods.unit,
     item: goods.item,
     variant: goods.variant,
+    milestone: milestone.picked ? milestone : null,
   );
 }

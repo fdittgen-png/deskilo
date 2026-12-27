@@ -360,6 +360,8 @@ public.instance_notices.mcp_delegated_deny
 public.instance_notices.personal_native_session
 public.instance_owner_claims.mcp_delegated_deny
 public.instance_owner_claims.personal_native_session
+public.interworkspace_changes.interworkspace_changes_select
+public.interworkspace_changes.mcp_delegated_deny
 public.interworkspace_orders.interworkspace_orders_select
 public.interworkspace_orders.mcp_delegated_deny
 public.invitations.invitations_select
@@ -612,6 +614,10 @@ public.profiles.profiles_select
 public.profiles.profiles_update
 public.project_entries.mcp_delegated_deny
 public.project_entries.project_entries_select
+public.project_milestone_changes.mcp_delegated_deny
+public.project_milestone_changes.project_milestone_changes_select
+public.project_milestones.mcp_delegated_deny
+public.project_milestones.project_milestones_select
 public.project_task_links.mcp_delegated_deny
 public.project_task_links.project_task_links_select
 public.project_tasks.mcp_delegated_deny

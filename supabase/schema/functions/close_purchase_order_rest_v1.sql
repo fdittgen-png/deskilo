@@ -13,6 +13,7 @@ declare
   v_order public.purchase_orders;
 begin
   perform public.purchase_order_actor(p_workspace_id);
+  perform public.interworkspace_hold(p_workspace_id, null, p_order_id);
   if p_request_id is null then
     perform public.refuse('DKG32', '{"reason": "no_request"}', 'a request id is required');
   end if;

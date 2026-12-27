@@ -395,7 +395,7 @@ You want to write to someone new, or to several people at once.
 - You find people who chose to be reachable: each person decides under **Who can write to me?**.
 - In a group, tap its name to see the members; an administrator can add or remove people, rename it or allow only administrators to post (**Only admins can post**). Anyone can **Leave group**.
 - A long message is limited to 4000 characters.
-- A space is listed once. When you share only its test side, its name carries the mark **DEV**, and so does every conversation inside it.
+- A space is listed once. When you share only its test side, its name carries the mark **Test**, and so does every conversation inside it.
 - Whoever manages the members also reads how many people of the space have no account: they get no messages. **Invite them** lists them, **Write an e-mail** opens your own mail program with their addresses as blind copies.
 
 **See also:** [Message requests](help:user.collaborate.message-requests)

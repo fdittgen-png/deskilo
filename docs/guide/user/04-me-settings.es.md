@@ -522,7 +522,7 @@ Usted quiere decidir, elemento por elemento, quién ve su nombre, su biografía,
 - Nada es público a menos que usted lo elija.
 - Ampliar un público le pide confirmar antes.
 - **Personas bloqueadas**, debajo de estos elementos, enumera a quienes ha bloqueado; no pueden verle ni localizarle y usted no puede localizarlos a ellos. Toque **Desbloquear** para deshacerlo.
-- **Cualquiera con sesión iniciada** solo se ofrece para algunos elementos, como **Nombre y foto** y **Profesión y biografía**. **¿Quién puede ver mis datos de contacto?** y **Hoy en el lugar** nunca van más allá de sus propios lugares.
+- **Cualquiera con sesión iniciada** solo se ofrece para algunos elementos, como **Nombre y foto** y **Profesión y biografía**. **¿Quién puede ver mis datos de contacto?** y **Hoy en el lugar** nunca van más allá de sus propios lugares. Incluso con **Nadie**, los administradores de sus negocios ven lo que su membresía necesita; **Ver qué negocios me conocen**, bajo la respuesta, lleva a la lista.
 
 **Véase también:** [Perfil público](help:user.privacy.public-profile) · [Quién puede ver mis datos](help:user.privacy.visibility)
 

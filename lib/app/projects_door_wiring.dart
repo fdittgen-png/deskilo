@@ -10,12 +10,13 @@ import '../features/money/domain/purchase.dart';
 import '../features/money/domain/standalone_invoice.dart';
 import '../features/money/providers/purchase_providers.dart';
 import '../features/money/providers/standalone_invoice_providers.dart';
+import '../features/projects/providers/project_milestone_providers.dart';
 import '../features/projects/providers/project_providers.dart';
 import '../features/projects/providers/project_schedule_providers.dart';
 
 /// Overrides the projects door with [door], given Money's sales and
 /// purchase commands, read when the door needs them, and the ref of the container it answers, and the door of their
-/// schedules with [schedules], given that one.
+/// schedules and of their milestones with [schedules] and [milestones], given that one.
 List<Override> projectsDoorFromApp(
   ProjectCommand Function(
     StandaloneInvoiceCommands Function() sales,
@@ -24,6 +25,7 @@ List<Override> projectsDoorFromApp(
   )
   door, {
   required ProjectCommand Function(ProjectCommand projects) schedules,
+  required ProjectCommand Function(ProjectCommand projects) milestones,
 }) => [
   projectCommandProvider.overrideWith(
     (ref) => door(
@@ -33,4 +35,5 @@ List<Override> projectsDoorFromApp(
     ),
   ),
   projectScheduleCommandProvider.overrideWith((ref) => schedules(ref.watch(projectCommandProvider))),
+  projectMilestoneCommandProvider.overrideWith((ref) => milestones(ref.watch(projectCommandProvider))),
 ];

@@ -11,6 +11,7 @@ import 'demo_customer_to_member.dart';
 import 'demo_orders_domain.dart';
 import 'fake_billing_access.dart';
 import 'fake_customer_order_seams.dart' show DemoOneTimeCustomers;
+import 'fake_member_terms.dart' show DemoStanding;
 import 'fake_sales_policies.dart';
 
 class FakeBillingCustomerRepository implements BillingCustomerRepository, DemoOneTimeCustomers {
@@ -142,7 +143,14 @@ class FakeBillingCustomerRepository implements BillingCustomerRepository, DemoOn
     // as the server: a customer met once is listed only when asked for
     return [
       for (final p in of(workspaceId))
-        if (includeOneTime || !p.oneTime) _copy(p, oneTime: p.oneTime, group: groups.groupOf(workspaceId, p.subjectId)),
+        if (includeOneTime || !p.oneTime)
+          // whether they are a member is said by the business, not by the billing record
+          _copy(
+            p,
+            oneTime: p.oneTime,
+            group: groups.groupOf(workspaceId, p.subjectId),
+            standing: _standing(p.subjectId),
+          ),
     ];
   }
 
@@ -189,6 +197,8 @@ class FakeBillingCustomerRepository implements BillingCustomerRepository, DemoOn
       archived: current.archived,
       paymentMethod: current.paymentMethod,
       oneTime: current.oneTime,
+      formerMember: current.formerMember,
+      leftOn: current.leftOn,
     );
   }
 
@@ -202,17 +212,128 @@ class FakeBillingCustomerRepository implements BillingCustomerRepository, DemoOn
       of(workspaceId).removeWhere((p) => p.subjectId == subjectId && p.oneTime);
 
   /// [p] with its one-time mark set to [oneTime] and listed in [group], everything else kept.
-  static BillingParty _copy(BillingParty p, {required bool oneTime, CustomerGroup? group}) => BillingParty(
+  static BillingParty _copy(
+    BillingParty p, {
+    required bool oneTime,
+    CustomerGroup? group,
+    DemoStanding? standing,
+  }) => BillingParty(
     subjectId: p.subjectId,
     revision: p.revision,
     draft: p.draft,
-    status: p.status,
+    status: standing?.status ?? p.status,
     capacity: p.capacity,
     archived: p.archived,
     paymentMethod: p.paymentMethod,
     oneTime: oneTime,
     group: group,
+    formerMember: standing == null ? p.formerMember : standing.left && standing.wasMember,
+    leftOn: standing == null ? p.leftOn : (standing.left ? standing.leftOn : null),
   );
+
+  /// How the member [id] stands today; null for a customer who never was a member.
+  DemoStanding? _standing(String id) => members?.standingOf(id);
+
+  /// Who had their data erased when they left: none of them is made a customer.
+  final Set<String> erased = {};
+
+  /// Whether an invoice of a member is not paid yet; the Demo reads its own invoices.
+  bool Function(String memberId) hasOpenInvoice = (_) => false;
+
+  /// Whether an order of a member is confirmed and not finished; the Demo reads its own orders.
+  bool Function(String memberId) hasRunningOrder = (_) => false;
+
+  /// The id of each request to keep somebody as a customer, in the order they came, for tests.
+  final List<String> staysRequests = [];
+
+  /// What the next request to keep somebody as a customer answers instead of being carried out, once.
+  Object? failNextStays;
+
+  /// What the next read of a former member answers instead, once.
+  Object? failFacts;
+
+  /// The rights and the function, asked in the server's order.
+  void _checkFormer(String workspaceId) {
+    if (!mayManage()) _refuse(BillingCustomerRefusalKind.notAllowed);
+    members?.requireRight(workspaceId);
+    requireCustomers?.call(workspaceId);
+  }
+
+  /// What the server says of a member who leaves or left.
+  @override
+  Future<FormerMemberFacts> formerMemberFacts(String workspaceId, String memberId) async {
+    calls.add('formerMemberFacts');
+    final failure = failFacts;
+    failFacts = null;
+    if (failure != null) Error.throwWithStackTrace(failure, StackTrace.current);
+    _checkFormer(workspaceId);
+    final standing = _standing(memberId) ?? _refuse(BillingCustomerRefusalKind.unknownCustomer);
+    final party = of(workspaceId).where((p) => p.subjectId == memberId).firstOrNull;
+    return FormerMemberFacts(
+      record: switch (party?.archived) {
+        null => FormerMemberRecord.none,
+        false => FormerMemberRecord.live,
+        true => FormerMemberRecord.archived,
+      },
+      revision: party?.revision ?? 0,
+      possible: standing.left ? standing.wasMember && !erased.contains(memberId) : standing.here,
+      leftOn: standing.left ? standing.leftOn : null,
+      openInvoice: hasOpenInvoice(memberId),
+      runningOrder: hasRunningOrder(memberId),
+    );
+  }
+
+  /// Keeps somebody who left as a customer as the server does: an answered request first, then whether they left, then the
+  /// record. While the leaving waits the choice waits with it.
+  @override
+  Future<bool> staysCustomer(
+    String workspaceId,
+    String memberId, {
+    required int expectedRevision,
+    required String requestId,
+  }) async {
+    calls.add('staysCustomer');
+    staysRequests.add(requestId);
+    final failure = failNextStays;
+    failNextStays = null;
+    if (failure != null) Error.throwWithStackTrace(failure, StackTrace.current);
+    _checkFormer(workspaceId);
+    final content = [workspaceId, memberId, expectedRevision].join('|');
+    if (_requests[requestId] case final done?) {
+      if (done.content != content) _refuse(BillingCustomerRefusalKind.other);
+      return _standing(memberId)?.waits ?? false;
+    }
+    final standing = _standing(memberId) ?? _refuse(BillingCustomerRefusalKind.unknownCustomer);
+    if (standing.left) {
+      if (erased.contains(memberId)) _refuse(BillingCustomerRefusalKind.erased);
+      if (!standing.wasMember) _refuse(BillingCustomerRefusalKind.unknownCustomer);
+    } else if (!standing.waits) {
+      _refuse(BillingCustomerRefusalKind.notLeft);
+    }
+    final rows = of(workspaceId);
+    final kept = rows.where((p) => p.subjectId == memberId).firstOrNull;
+    if ((kept?.revision ?? 0) != expectedRevision) _refuse(BillingCustomerRefusalKind.stale);
+    final known = kept?.draft ?? members!.knownOf(memberId);
+    if (kept == null && validateBillingParty(known).containsKey(billingPartyNameProblem)) {
+      _refuse(BillingCustomerRefusalKind.nameNeeded);
+    }
+    _requests[requestId] = (content: content, id: memberId);
+    if (standing.waits) return true;
+    if (kept == null) {
+      rows.add(BillingParty(subjectId: memberId, revision: 1, draft: known, status: 'exited', formerMember: true));
+    } else if (kept.archived) {
+      rows[rows.indexOf(kept)] = BillingParty(
+        subjectId: memberId,
+        revision: kept.revision + 1,
+        draft: kept.draft,
+        status: 'exited',
+        capacity: kept.capacity,
+        paymentMethod: kept.paymentMethod,
+        formerMember: true,
+      );
+    }
+    return false;
+  }
 
   /// What each request made, by request id (1099): its content and its customer.
   final Map<String, ({String content, String id})> _requests = {};
@@ -298,6 +419,8 @@ class FakeBillingCustomerRepository implements BillingCustomerRepository, DemoOn
       archived: current.archived,
       paymentMethod: current.paymentMethod,
       oneTime: current.oneTime,
+      formerMember: current.formerMember,
+      leftOn: current.leftOn,
     );
     rows[at] = saved;
     return saved;
@@ -316,8 +439,11 @@ class FakeBillingCustomerRepository implements BillingCustomerRepository, DemoOn
     _check();
     if (!mayManage()) _refuse(BillingCustomerRefusalKind.notAllowed);
     final rows = of(workspaceId);
-    final at = _at(rows, subjectId, expectedRevision, customerOnly: true);
+    final at = _at(rows, subjectId, expectedRevision);
     final current = rows[at];
+    // who left as a member is archived as any customer, a member's identity is not
+    final left = _standing(subjectId)?.left ?? current.formerMember;
+    if (!current.isCustomerOnly && !left) _refuse(BillingCustomerRefusalKind.unknownCustomer);
     rows[at] = BillingParty(
       subjectId: current.subjectId,
       revision: current.revision + 1,
@@ -327,6 +453,8 @@ class FakeBillingCustomerRepository implements BillingCustomerRepository, DemoOn
       archived: archived,
       paymentMethod: current.paymentMethod,
       oneTime: current.oneTime,
+      formerMember: current.formerMember,
+      leftOn: current.leftOn,
     );
   }
 
@@ -401,6 +529,8 @@ class FakeBillingCustomerRepository implements BillingCustomerRepository, DemoOn
       archived: current.archived,
       paymentMethod: method,
       oneTime: current.oneTime,
+      formerMember: current.formerMember,
+      leftOn: current.leftOn,
     );
   }
 

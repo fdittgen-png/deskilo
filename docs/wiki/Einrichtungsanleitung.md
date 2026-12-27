@@ -381,7 +381,7 @@ Sie möchten wissen, wen Sie wofür ansprechen. Drei Personen können beteiligt 
 - Administratoren handeln im Rahmen der Berechtigungen, die der Inhaber ihnen in der [Rollenmatrix](Benutzerhandbuch#die-rollenmatrix) gegeben hat.
 - Steht in einem Abschnitt **Der Serverbetreiber**, kann die App es von Ihrem Bildschirm aus nicht erledigen.
 
-**Siehe auch:** [Festlegen, wer was darf](Benutzerhandbuch#die-rollenmatrix) · [Berechtigungen für Deployments](Benutzerhandbuch#wer-ausrollen-und-in-die-produktion-darf)
+**Siehe auch:** [Festlegen, wer was darf](Benutzerhandbuch#die-rollenmatrix) · [Berechtigungen für Deployments](Benutzerhandbuch#wer-ausrollen-und-auf-die-echte-seite-darf)
 
 <!-- anchor: setup.place.overview -->
 ## Den Ort aufbauen
@@ -878,7 +878,7 @@ Nehmen Sie dann eine Lieferung an, bewegen Sie Ware auf ein Regal und entnehmen 
 - Ein Unternehmen, das das Lager eingeschaltet hat, aber noch keinen Ort und keinen Artikel besitzt, sieht auf der Lagerseite **Ersten Ort hinzufügen** und **Ersten Artikel hinzufügen**.
 - Das Ausschalten einer Funktion löscht nichts: Was erfasst wurde, bleibt und ist wieder lesbar.
 - Probieren Sie es zuerst in der Demo aus, wo der Laden schon ein Lager führt. Siehe [Ausschalten löscht nichts](#ausschalten-löscht-nichts).
-- **Bestellungen mit verbundenen Betrieben.** Ist ein Kunde oder Lieferant ein verbundener Betrieb, gehen Angebote und Bestellungen hin und her, ohne zweimal eingegeben zu werden. Beide Betriebe schalten **Bestellungen mit verbundenen Betrieben** ein. Der Verkäufer braucht außerdem **Kundenaufträge**, für Angebote auch **Kundenangebote**; der Käufer **Einkäufe** und **Bei Lieferanten bestellen**. Antworten darf, wer den Beleg schreiben darf. Siehe [Bestellungen mit verbundenen Betrieben](Benutzerhandbuch#bestellungen-mit-verbundenen-betrieben).
+- **Bestellungen mit verbundenen Betrieben.** Ist ein Kunde oder Lieferant ein verbundener Betrieb, gehen Angebote und Bestellungen hin und her, ohne zweimal eingegeben zu werden. Beide Betriebe schalten **Bestellungen mit verbundenen Betrieben** ein. Der Verkäufer braucht außerdem **Kundenaufträge**, für Angebote auch **Kundenangebote**; der Käufer **Einkäufe** und **Bei Lieferanten bestellen**. Antworten darf, wer den Beleg schreiben darf. Siehe [Bestellungen mit verbundenen Betrieben](Benutzerhandbuch#bestellungen-mit-verbundenen-betrieben). Was eine Seite später ändert oder storniert, geht an die andere, und diese antwortet: siehe [Wenn sich eine gemeinsame Bestellung ändert](Benutzerhandbuch#wenn-sich-eine-gemeinsame-bestellung-ändert).
 
 **Siehe auch:** [Die Reihenfolge beim Einschalten](#die-reihenfolge-beim-einschalten) · [Funktionen, die andere brauchen](#funktionen-die-andere-funktionen-brauchen)
 
@@ -1212,9 +1212,9 @@ Sie möchten, dass jede Rolle hat, was sie braucht, und sonst nichts. Das ist da
 | Die Kasse | **Kassen gestalten**, **Preis an der Kasse ändern**, **Rabatt über der Grenze an der Kasse freigeben** |
 | Kurse | **Teilnehmerlisten der Kurse sehen**, **Anwesenheit in Kursen erfassen** |
 | Dokumente und Kennzahlen | **Dokumentbibliothek verwalten**, **Kennzahlen des Arbeitsbereichs lesen** |
-| Zwei Seiten eines Spaces | **In die Entwicklung ausrollen**, **Den Produktionsraum betreten** |
+| Zwei Seiten eines Spaces | **Auf die Testseite ausrollen**, **Den echten Raum betreten** |
 
-Ein Administrator hat nicht **Rollen & Berechtigungen verwalten**, **Validierungsregeln konfigurieren**, **Workspace-Einstellungen bearbeiten**, **Tarife und Abrechnungsregeln verwalten**, **Dokumente gestalten**, **Integrationen verwalten**, **Konfiguration verwalten** oder **In die Produktion ausrollen**. Eine Mit-Inhaberin hat alle, bis Sie einige abwählen. Der Inhaber hat sie immer alle.
+Ein Administrator hat nicht **Rollen & Berechtigungen verwalten**, **Validierungsregeln konfigurieren**, **Workspace-Einstellungen bearbeiten**, **Tarife und Abrechnungsregeln verwalten**, **Dokumente gestalten**, **Integrationen verwalten**, **Konfiguration verwalten** oder **Auf die echte Seite ausrollen**. Eine Mit-Inhaberin hat alle, bis Sie einige abwählen. Der Inhaber hat sie immer alle.
 
 > **Achtung** In einem neuen Space ist die Karte **Benutzer** leer. Die sechs Alltagsberechtigungen (**Den Messenger nutzen**, **Buchen und Reservierungen nutzen**, **Den Kalender sehen**, **Das Mitgliederverzeichnis sehen**, **Das eigene Konto und die eigenen Rechnungen sehen**, **Die geteilten Dokumente sehen**) gelten nur über die Matrix oder eine Rolle. Solange Sie sie nicht angehakt haben, kann ein beitretendes Mitglied den Plan nicht öffnen. Die Demo zeigt sie schon angehakt, was das verdeckt. **Einrichtung dieses Workspace** zeigt **Was Mitglieder dürfen** als **Nötig für eine erste Buchung**, bis die Karte **Benutzer** **Buchen und Reservierungen nutzen** hält; die fünf anderen prüft sie nicht. Haken Sie sie bei der Karte **Benutzer** an, und bei der Karte **Administrator**, wenn auch Administratoren buchen, und testen Sie dann mit einem zweiten Konto.
 
@@ -1879,7 +1879,7 @@ Sie möchten vor der ersten Rechnung wissen, was Sie danach nicht mehr ändern k
 
 - Ein Angebot und ein Kundenauftrag erhalten ihre Nummer aus ihrem eigenen Kreis (standardmäßig QUO-, ORD-), sobald sie angelegt werden: Ein Entwurf zeigt sie bereits, Senden oder Bestätigen behält sie. Die beiden Kreise erscheinen, solange **Kundenangebote** und **Kundenaufträge** eingeschaltet sind.
 - Nummern gehen nicht verloren: Ein Dokument, dessen Ausstellung scheitert, verbraucht keine.
-- Die zwei Zustände eines Space, Test und Produktion, gibt es, damit nichts hiervon ernsthaft ausprobiert wird; siehe [einen gefahrlosen Probelauf](#ein-gefahrloser-probelauf-in-einem-test-space).
+- Die zwei Zustände eines Space, Test und Echt, gibt es, damit nichts hiervon ernsthaft ausprobiert wird; siehe [einen gefahrlosen Probelauf](#ein-gefahrloser-probelauf-in-einem-test-space).
 - Die Zahlungsreferenz einer Rechnung besteht aus den Buchstaben und Ziffern ihrer Nummer, höchstens 21, und wird bei der Ausstellung festgelegt: Sie steht auf der Rechnung, das Mitglied sieht sie in Meine Finanzen, und der Bankabgleich liest sie. Lassen Präfix und Suffix keinen Platz dafür, sagt es die Rechnungsserie unter ihrer Vorschau.
 
 **Siehe auch:** [Das Rechnungsregister](Benutzerhandbuch#das-rechnungsregister) · [Währung und Zeitzone](Benutzerhandbuch#währung-und-zeitzone)
@@ -1893,7 +1893,7 @@ Sie üben die gesamte Geldroutine einmal durch, ohne dass etwas Echtes auf dem S
 
 **Schritte**
 
-1. Erstellen oder öffnen Sie einen Test-Workspace (**Ein Test-Arbeitsbereich** oder die DEV-Seite eines verbundenen Paars); siehe [Test-Space](Benutzerhandbuch#wofür-ein-testspace-da-ist) und [Umgebungen](Benutzerhandbuch#ein-space-hat-zwei-seiten).
+1. Erstellen oder öffnen Sie einen Test-Workspace (**Ein Test-Arbeitsbereich** oder die Testseite eines verbundenen Paars); siehe [Test-Space](Benutzerhandbuch#wofür-ein-testspace-da-ist) und [Umgebungen](Benutzerhandbuch#ein-space-hat-zwei-seiten).
 2. Tragen Sie die rechtliche Identität, die Sätze, den Tarif und die Zahlungsanweisungen so ein, wie Sie sie betreiben wollen.
 3. Laden Sie zwei oder drei Personen ein, einige Tage zu buchen; fügen Sie für eine davon eine Leistung hinzu.
 4. Führen Sie den [Monatsabschluss-Assistenten](Benutzerhandbuch#der-monatsabschluss-assistent) von Anfang bis Ende durch und lesen Sie das Rechnungs-PDF.
@@ -1903,7 +1903,7 @@ Sie üben die gesamte Geldroutine einmal durch, ohne dass etwas Echtes auf dem S
 **Gut zu wissen**
 
 - Ein Test-Space versieht jedes Dokument mit einem Wasserzeichen und weist es als Test aus; geschuldet wird nichts.
-- Wer einen Space zur Produktion erklärt, entfernt das Wasserzeichen; bereits ausgestellte Rechnungen behalten es.
+- Wer einen Space für echt erklärt, entfernt das Wasserzeichen; bereits ausgestellte Rechnungen behalten es.
 - Das Paar kann die Konfiguration von einer Seite auf die andere übertragen, Zugangsdaten reisen aber nicht mit.
 
 **Ergebnis**
@@ -2756,7 +2756,7 @@ Sie wechseln von der Probe in den echten Space, und Sie tun es nicht allein: Fü
 1. Entscheiden Sie, ob Sie Ihren Test-Space als Probeseite behalten oder den echten Space anlegen. Hat der Space zwei Seiten, stellen Sie von der Testseite auf die echte bereit. Siehe [Zwischen den beiden Seiten bereitstellen](Benutzerhandbuch#zwischen-den-beiden-seiten-ausrollen).
 2. Legen Sie stattdessen den echten Space an, wiederholen Sie, was funktioniert hat: dasselbe Land, dieselbe Währung und Zeitzone, denselben Plan, dieselben Regeln, Tarife und Rollen. Eine Vorlage, eine Konfigurationsübertragung oder ein Deployment zwischen den beiden Seiten übernimmt das meiste. Siehe [Export, Import und Konfiguration](Benutzerhandbuch#den-space-exportieren-xml).
 3. Tragen Sie Ihre rechtliche Identität im echten Space neu ein. Eine Vorlage übernimmt sie nie; ein Deployment zwischen den beiden Seiten übernimmt sie, aber nie Zugangsdaten. Prüfen Sie sie in jedem Fall.
-4. Erklären Sie den Space erst dann zur Produktion, wenn die Rechnungen, die ihn verlassen, wirklich geschuldet sind. Siehe [Die echte oder die Testseite betreten](Benutzerhandbuch#die-echte-oder-die-testseite-betreten).
+4. Erklären Sie den Space erst dann für echt, wenn die Rechnungen, die ihn verlassen, wirklich geschuldet sind. Siehe [Die echte oder die Testseite betreten](Benutzerhandbuch#die-echte-oder-die-testseite-betreten).
 5. Laden Sie fünf Menschen ein, nicht fünfzig. Siehe [Die Einladungsnachricht](Benutzerhandbuch#einladungstext).
 6. Beobachten Sie ihre ersten Buchungen. Öffnen Sie [Reservieren](https://fdittgen-png.github.io/deskilo/#/reserve) und lesen Sie, was die Karte **Erste Schritte** noch verlangt.
 7. Ziehen Sie nach einer Woche Bilanz: Welche Frage wurde gestellt, welche Regel hat überrascht, welche Einstellung möchten Sie jetzt ändern.
@@ -2848,7 +2848,7 @@ Die gesamte Einrichtung auf einer Seite. *Umkehrbar* sagt Ihnen, ob Sie Ihre Mei
 | 10. Einladungsnachricht | Workspace-Einstellungen | 10 Minuten | Ja |
 | 11. Test der Benachrichtigungen | Nachrichten, Anfragen | 20 Minuten | Ja |
 | 12. Probe-Rechnung auf der Testseite | Rechnungsstellung | 1 Stunde | Nur auf der Testseite |
-| 13. Echter Space oder Bereitstellung | [Ich](https://fdittgen-png.github.io/deskilo/#/me) | 1 Stunde | Vorsicht: Produktion heißt, Rechnungen sind geschuldet |
+| 13. Echter Space oder Bereitstellung | [Ich](https://fdittgen-png.github.io/deskilo/#/me) | 1 Stunde | Vorsicht: Echt heißt, Rechnungen sind geschuldet |
 | 14. Die ersten fünf einladen | Workspace-Einstellungen | 10 Minuten | Ja |
 
 **Siehe auch:** [Die Reihenfolge, der Sie folgen](#die-reihenfolge-der-sie-folgen)

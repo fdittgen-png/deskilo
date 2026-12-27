@@ -24,6 +24,7 @@ import 'project_booking_line.dart';
 import 'project_editor_state.dart';
 import 'project_form_fields.dart';
 import 'project_goods_fields.dart';
+import 'project_milestone_choice.dart';
 import 'project_people_fields.dart';
 import 'project_time_words.dart';
 import 'project_words.dart';
@@ -74,6 +75,8 @@ List<Widget> projectEditorFields(
         onChosen: refresh,
       ),
     if (kind == ProjectKind.purchase) _cost(l10n, editor),
+    if (editor.timed || editor.sold)
+      ProjectMilestoneField(key: const ValueKey('project-milestone'), editor: editor, onChosen: refresh),
   ];
 }
 
@@ -122,6 +125,7 @@ Widget _projectPicker(
   value: editor.project,
   items: [for (final p in editor.book.openProjects) (p.id, p.title)],
   onChanged: (v) {
+    if (v != editor.project) editor.milestone.clear();
     editor.project = v;
     refresh();
   },

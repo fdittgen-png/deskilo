@@ -732,6 +732,11 @@ void main() {
       final rows = {for (final c in table) c.memberId: c};
       for (final c in facts.customers) {
         final theirs = facts.bookings.where((b) => b.customerId == c.id);
+        // the desk lists whom it may book: who left is not in it
+        if (c.left != null) {
+          expect(rows, isNot(contains(c.id)), reason: c.name);
+          continue;
+        }
         final row = rows[c.id]!;
         int count(DemoStudioOutcome o) => theirs.where((b) => b.outcome == o).length;
         expect((row.name, row.lateCancellations, row.noShows),
@@ -765,6 +770,7 @@ void main() {
                 (facts.balanceOf(sale).left - booked, sale.validUntil, HeldState.active));
             expect(e.uses, hasLength(facts.balanceOf(sale).used + booked));
           }
+          if (c.left != null) continue; // the desk lists nobody who left
           expect({for (final h in table.singleWhere((r) => r.memberId == c.id).holdings!) h.entitlementId: h.sessionsLeft},
               {for (final e in held) e.id: e.sessionsLeft}, reason: c.name);
         }

@@ -24,8 +24,10 @@ import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/open_modal.dart';
 import '../../domain/billing_customer.dart';
 import '../../domain/billing_party_link.dart';
+import '../../domain/counterpart.dart' show CounterpartSide;
 import '../../providers/billing_customer_providers.dart';
 import 'billing_party_link_texts.dart';
+import 'link_auto_accept_row.dart';
 
 Future<void> showBillingPartyLinkDialog(
   BuildContext context, {
@@ -192,7 +194,7 @@ class _BillingPartyLinkDialogState
             onRetry: _retry,
             refusal: (error) => billingPartyLinkReadRefusalText(l10n, error),
             data: (_) => live != null
-                ? ListTile(
+                ? Column(crossAxisAlignment: CrossAxisAlignment.start, children: [ListTile(
                     key: ValueKey('billing-link-live-${live.id}'),
                     contentPadding: EdgeInsets.zero,
                     title: Text(
@@ -211,7 +213,17 @@ class _BillingPartyLinkDialogState
                       onPressed: _busy ? null : () => _end(live),
                       child: Text(l10n.businessLinkEnd),
                     ),
-                  )
+                  ),
+                  if (live.state == BillingPartyLinkState.confirmed)
+                    LinkAutoAcceptRow(
+                      workspaceId: widget.workspaceId,
+                      linkId: live.id,
+                      side: CounterpartSide.seller,
+                      subjectId: live.subjectId,
+                      business: live.business,
+                      auto: live.autoAccept,
+                    ),
+                  ])
                 : Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [

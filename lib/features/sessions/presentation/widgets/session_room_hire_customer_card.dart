@@ -21,6 +21,7 @@ import '../../../../core/ui/dropdown_field.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../money/domain/billing_customer.dart' show BillingParty;
+import '../../../money/presentation/was_member_text.dart';
 import '../../../money/providers/billing_customer_providers.dart' show billingCustomersProvider;
 import '../../../workspace/domain/workspace_permission.dart';
 import '../../../workspace/providers/workspace_providers.dart' show myPermissionsProvider;
@@ -138,7 +139,11 @@ class SessionRoomHireCustomerCard extends ConsumerWidget {
             key: const ValueKey('room-hire-customer-field'),
             label: l10n.invoicingColCustomer,
             value: chosen,
-            items: [(_nobody, l10n.sessionRoomHireCustomerNobody), for (final c in offered) (c.subjectId, customerNameText(l10n, c.displayName))],
+            items: [
+              (_nobody, l10n.sessionRoomHireCustomerNobody),
+              for (final c in offered)
+                (c.subjectId, nameWithWasMember(context, customerNameText(l10n, c.displayName), c.wasMember)),
+            ],
             itemKey: (id) => ValueKey('room-hire-customer-${id == _nobody ? 'nobody' : id}'),
             onChanged: (id) {
               chosen = id ?? _nobody;

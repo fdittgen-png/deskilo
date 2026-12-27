@@ -314,13 +314,16 @@ class OrderRevisionsCard extends StatelessWidget {
 
 /// Asks for the cancellation and its reason; the reason, or null when the
 /// issuer kept the order.
-Future<String?> askOrderCancel(BuildContext context) => showAppDialog<String>(
+Future<String?> askOrderCancel(BuildContext context, {Widget? reader}) => showAppDialog<String>(
   context: context,
-  builder: (context) => const _CancelDialog(),
+  builder: (context) => _CancelDialog(reader: reader),
 );
 
+/// The question for the reason; [reader] says who else reads it.
 class _CancelDialog extends StatefulWidget {
-  const _CancelDialog();
+  const _CancelDialog({this.reader});
+
+  final Widget? reader;
 
   @override
   State<_CancelDialog> createState() => _CancelDialogState();
@@ -339,12 +342,20 @@ class _CancelDialogState extends State<_CancelDialog> {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     return AlertDialog(
+      scrollable: true,
       title: Text(l10n.orderCancelAction),
-      content: AppTextField(
-        key: const ValueKey('order-cancel-reason-field'),
-        controller: _reason,
-        maxLength: TextLimits.salesOrderCancelReason,
-        label: l10n.orderCancelReason,
+      content: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          ?widget.reader,
+          AppTextField(
+            key: const ValueKey('order-cancel-reason-field'),
+            controller: _reason,
+            maxLength: TextLimits.salesOrderCancelReason,
+            label: l10n.orderCancelReason,
+          ),
+        ],
       ),
       actions: [
         TextButton(

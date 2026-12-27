@@ -60,6 +60,7 @@ class PersonalOverview extends ConsumerWidget {
     final first = home.firstVisit ?? false;
     return MePage(
       title: first ? _welcome(l10n, name) : _greeting(l10n, name, today),
+      windowName: l10n.meTabToday,
       titleKey: const ValueKey('me-overview-greeting'),
       about: first
           ? Text(l10n.meWelcomeSubtitle)

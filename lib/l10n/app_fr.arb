@@ -4323,6 +4323,8 @@
   "billingCustomerUnstated": "Non précisé",
   "billingCustomerVatId": "Numéro de TVA",
   "billingCustomerVatInvalid": "Ceci ne ressemble pas à un numéro de TVA. Seule sa forme est vérifiée, pas son existence.",
+  "billingCustomerWasMember": "Était membre",
+  "billingCustomerWasMemberUntil": "Était membre jusqu'en {month}",
   "billingCustomersAdd": "Ajouter un client",
   "billingCustomersEmpty": "Aucun client facturé pour l'instant. Ajoutez le premier pour le facturer sans lui demander de créer un compte.",
   "billingCustomersEmptyReader": "Aucun client facturé pour l’instant.",
@@ -5821,7 +5823,7 @@
   "claimRefusedRequestChanged": "Ce paiement a déjà été envoyé sous une autre forme. Vérifiez les paiements déclarés, puis réessayez.",
   "claimRefusedStandaloneInMonthly": "Une facture sans mois se règle seule, séparément des factures mensuelles. Rien n'a été débité.",
   "claimRefusedWithdrawn": "Vous avez retiré ce paiement. Sélectionnez à nouveau les factures pour les payer.",
-  "classAddToCalendar": "Ajouter à mon agenda",
+  "classAddToCalendar": "Ajouter à l'agenda de cet appareil",
   "classAudienceLabel": "Visible pour",
   "classAudienceMembers": "Adhérents uniquement",
   "classAudienceOff": "Masqué",
@@ -6026,7 +6028,7 @@
       }
     }
   },
-  "coloursNeverTheirs": "La marque DesKilo, les couleurs des états de place et le bandeau de production appartiennent au produit, dans chaque espace.",
+  "coloursNeverTheirs": "La marque DesKilo, les couleurs des états de place et le bandeau qui dit si un espace est réel ou de test appartiennent au produit, dans chaque espace.",
   "@coloursNeverTheirs": {
     "description": "#1289 colours screen: what a workspace may never restyle"
   },
@@ -6380,11 +6382,33 @@
   "counterpartAccepted": "{business} a accepté.",
   "counterpartAcceptedQuote": "{business} a accepté ce devis. Créez-en votre commande client quand vous êtes prêt.",
   "counterpartAddItem": "Ajouter à mes articles",
+  "counterpartAgreedDraft": "Vous avez accepté cette modification. Elle figure dans le brouillon de votre commande client et comptera une fois confirmée.",
+  "counterpartAgreedThere": "{business} a accepté votre modification et doit encore confirmer sa commande.",
   "counterpartAskChange": "Demander une modification",
+  "counterpartAskReason": "{business} écrit : {reason}",
+  "counterpartAskReasonOurs": "Votre motif : {reason}",
+  "counterpartAskThemToCancel": "Demander à {business} d’annuler aussi",
+  "counterpartAskedCancel": "Vous avez annulé votre commande et demandé à {business} de faire de même.",
+  "counterpartAsksCancel": "{business} a annulé sa commande et vous demande d’annuler la vôtre.",
   "counterpartBeingChanged": "{business} est en train de modifier ceci. Une nouvelle version arrivera.",
+  "counterpartCancelMine": "Annuler aussi ma commande",
+  "counterpartCancelledDocument": "Annulé",
   "counterpartChangeOrder": "Réglez ce point avec {business}, puis envoyez à nouveau.",
   "counterpartChangeQuote": "Modifiez le devis et envoyez la nouvelle version. Envoyez-le ensuite à nouveau à {business}.",
+  "counterpartDiffersBilled": "Les deux documents diffèrent : la commande fournisseur est déjà facturée, elle n’a donc pas repris la modification.",
+  "counterpartDiffersCancelled": "L’un des deux documents est annulé, l’autre non.",
+  "counterpartDiffersClosed": "Les deux documents diffèrent : la commande fournisseur est clôturée et n’accepte plus de modification.",
+  "counterpartDiffersCurrency": "Les deux documents sont dans des devises différentes. Réglez cela avec {business}.",
+  "counterpartDiffersDelivered": "Les deux documents diffèrent : des marchandises de la commande client ont été livrées, elle est donc maintenue.",
+  "counterpartDiffersInvoiced": "Les deux documents diffèrent : la commande client est facturée, elle est donc maintenue.",
+  "counterpartDiffersPrice": "Les deux documents diffèrent : une ligne de la commande client n’a pas de prix en centimes entiers.",
+  "counterpartDiffersReceived": "Les deux documents diffèrent : des marchandises de la commande fournisseur sont arrivées, elle n’a donc pas repris la modification.",
+  "counterpartDiffersSending": "Les deux documents diffèrent : un e-mail de la commande fournisseur était en cours d’envoi, elle n’a donc pas repris la modification.",
+  "counterpartDiffersTerms": "Les deux documents diffèrent.",
+  "counterpartEmailUnderWay": "Un e-mail de cette commande est encore en cours d’envoi. Attendez qu’il soit arrivé ou ait échoué, puis appuyez à nouveau.",
   "counterpartEnded": "Le lien avec {business} a pris fin. Ce document reste tel quel.",
+  "counterpartHeldBill": "Il s’agit de la ligne {line}, sur la facture {bill}.",
+  "counterpartHeldLine": "Il s’agit de la ligne {line}.",
   "counterpartInItems": "Dans vos articles",
   "counterpartIsItem": "Votre article : {item}",
   "counterpartItemAsSent": "La commande envoyée garde sa ligne telle quelle. L’article existe désormais.",
@@ -6394,6 +6418,7 @@
   "counterpartLineRemoved": "Ligne supprimée : {line}",
   "counterpartLineTimes": "{quantity} × {price}",
   "counterpartMadeFrom": "Créé à partir de {reference} de {business}.",
+  "counterpartMine": "Mon document",
   "counterpartNet": "{amount} HT",
   "counterpartNetTotal": "Total HT : {amount}",
   "counterpartNewVersion": "{business} a envoyé une nouvelle version pendant que ceci était ouvert. Elle est maintenant affichée. Rien n’a encore été répondu.",
@@ -6405,12 +6430,18 @@
   "counterpartOrderMade": "Accepté. Votre commande est créée.",
   "counterpartOwnVat": "Tous les montants sont hors taxes. Votre propre TVA figure dans votre propre document.",
   "counterpartPriceChanged": "{line} : prix {now}, avant {before}",
+  "counterpartPriceOpen": "Prix pas encore indiqué",
   "counterpartProposalsTitle": "Envoyé par des entreprises liées",
   "counterpartQuantityChanged": "{line} : quantité {now}, avant {before}",
   "counterpartReason": "Ce qui doit changer",
   "counterpartReasonHint": "{business} lit votre motif et peut envoyer une nouvelle version.",
   "counterpartReasonMissing": "Écrivez ce qui doit changer.",
+  "counterpartReasonShown": "{business} lit la raison que vous saisissez ici.",
+  "counterpartReasonWhy": "Votre motif",
+  "counterpartReasonWhyHint": "{business} lit votre motif. Votre commande reste telle quelle.",
+  "counterpartReasonWhyMissing": "Indiquez un motif.",
   "counterpartRefused": "Cela n’a pas été fait. Rien n’a changé.",
+  "counterpartRefusedOurs": "{business} a refusé votre dernière modification : {reason}",
   "counterpartReturned": "Renvoyé à {business}.",
   "counterpartSalesOrderMade": "Accepté. Le brouillon de votre commande client est créé.",
   "counterpartSameTerms": "Les mêmes conditions qu’avant",
@@ -6420,9 +6451,17 @@
   "counterpartSendBack": "Renvoyer",
   "counterpartSendHint": "{business} lit les conditions et répond dans son propre DesKilo. Rien n’est saisi deux fois.",
   "counterpartSendHintSeveral": "Choisissez l’entreprise à qui l’envoyer. Elle lit les conditions et répond dans son propre DesKilo. Rien n’est saisi deux fois.",
+  "counterpartSendMine": "Envoyer la mienne",
   "counterpartSendNew": "Envoyer la nouvelle version",
   "counterpartSentBack": "{business} a renvoyé ce document : {reason}",
   "counterpartSentBackByUs": "Renvoyé : {reason}",
+  "counterpartSyncAgreed": "Les deux documents disent la même chose.",
+  "counterpartSyncAsksUs": "{business} demande une modification et attend votre réponse.",
+  "counterpartSyncWaits": "Votre modification attend la réponse de {business}.",
+  "counterpartTakeBuys": "Votre commande fournisseur est modifiée aussitôt.",
+  "counterpartTakeSells": "Un brouillon modifié de votre commande client est créé. Il ne compte qu’une fois confirmé par quelqu’un.",
+  "counterpartTakeTheirs": "Reprendre leur version",
+  "counterpartTakenByItself": "Repris automatiquement.",
   "counterpartTitle": "Avec {business}",
   "counterpartTitleSeveral": "Avec une entreprise liée",
   "counterpartTotalChanged": "Total HT {now}, avant {before}",
@@ -6433,6 +6472,17 @@
   "counterpartVersions": "Versions envoyées",
   "counterpartWaits": "En attente de {business} depuis le {date}, version {version}.",
   "counterpartWantedChanged": "Souhaité le {now}, avant {before}",
+  "counterpartWish": "Demander une modification",
+  "counterpartWishArrivedMore": "Pas moins que ce qui est arrivé : {arrived}.",
+  "counterpartWishDay": "Souhaité pour le",
+  "counterpartWishHint": "Votre commande reste telle quelle jusqu’à ce que {business} confirme la modification. Les prix viennent de {business}.",
+  "counterpartWishKeep": "Garder la ligne",
+  "counterpartWishNoLines": "Il reste au moins une ligne. Pour renoncer à toute la commande, annulez-la.",
+  "counterpartWishNothing": "Modifiez d’abord une quantité, une ligne ou le jour.",
+  "counterpartWishOrdered": "Commandé : {quantity}",
+  "counterpartWishOrderedArrived": "Commandé : {quantity} · Arrivé : {arrived}",
+  "counterpartWishReplaces": "Votre modification précédente attend encore une réponse. Ce que vous envoyez maintenant la remplace.",
+  "counterpartWishTakenOut": "Vous demandez de retirer cette ligne.",
   "counterpartWordsChanged": "Ligne désormais intitulée {now}, avant {before}",
   "countryChangeBody": "En {country}, ces fonctionnalités ne sont pas disponibles et cessent de fonctionner : {features}. Leurs interrupteurs sont conservés : elles reviennent si vous remettez le pays d'origine.",
   "@countryChangeBody": {
@@ -7860,19 +7910,19 @@
   "@deploymentConfirmBody": {
     "description": "#1006 deployment confirmation: deploymentConfirmBody"
   },
-  "deploymentConfirmTitleDev": "Déployer dans cette DEV ?",
+  "deploymentConfirmTitleDev": "Déployer dans cette entreprise de test ?",
   "@deploymentConfirmTitleDev": {
     "description": "#1006 deployment confirmation: deploymentConfirmTitleDev"
   },
-  "deploymentConfirmTitleProd": "Déployer dans cette PROD ?",
+  "deploymentConfirmTitleProd": "Déployer dans cette entreprise réelle ?",
   "@deploymentConfirmTitleProd": {
     "description": "#1006 deployment confirmation: deploymentConfirmTitleProd"
   },
-  "deploymentDirectionToDev": "Vers le développement",
+  "deploymentDirectionToDev": "Vers le côté test",
   "@deploymentDirectionToDev": {
     "description": "#988/#990 deployments: deploymentDirectionToDev"
   },
-  "deploymentDirectionToProd": "Vers la production",
+  "deploymentDirectionToProd": "Vers le côté réel",
   "@deploymentDirectionToProd": {
     "description": "#988/#990 deployments: deploymentDirectionToProd"
   },
@@ -7892,35 +7942,35 @@
       }
     }
   },
-  "deploymentFlowFromDev": "Depuis la DEV",
+  "deploymentFlowFromDev": "Depuis le test",
   "@deploymentFlowFromDev": {
     "description": "#998 deployment pull: deploymentFlowFromDev"
   },
-  "deploymentFlowFromProd": "Depuis la PROD",
+  "deploymentFlowFromProd": "Depuis le réel",
   "@deploymentFlowFromProd": {
     "description": "#998 deployment pull: deploymentFlowFromProd"
   },
-  "deploymentFlowToDev": "Vers la DEV",
+  "deploymentFlowToDev": "Vers le test",
   "@deploymentFlowToDev": {
     "description": "#998 deployment pull: deploymentFlowToDev"
   },
-  "deploymentFlowToProd": "Vers la PROD",
+  "deploymentFlowToProd": "Vers le réel",
   "@deploymentFlowToProd": {
     "description": "#998 deployment pull: deploymentFlowToProd"
   },
-  "deploymentIntroFromDev": "Vous êtes du côté production. Ce que vous cochez ci-dessous est tiré du jumeau de développement vers cet espace, après un aperçu.",
+  "deploymentIntroFromDev": "Vous êtes du côté réel. Ce que vous cochez ci-dessous est tiré du jumeau de test vers cet espace, après un aperçu.",
   "@deploymentIntroFromDev": {
     "description": "#998 deployment pull: deploymentIntroFromDev"
   },
-  "deploymentIntroFromProd": "Vous êtes du côté développement. Ce que vous cochez ci-dessous est tiré du jumeau de production vers cet espace, après un aperçu.",
+  "deploymentIntroFromProd": "Vous êtes du côté test. Ce que vous cochez ci-dessous est tiré du jumeau réel vers cet espace, après un aperçu.",
   "@deploymentIntroFromProd": {
     "description": "#998 deployment pull: deploymentIntroFromProd"
   },
-  "deploymentIntroToDev": "Vous êtes du côté production. Ce que vous cochez ci-dessous est déployé vers le jumeau de développement, après un aperçu de ce qui change.",
+  "deploymentIntroToDev": "Vous êtes du côté réel. Ce que vous cochez ci-dessous est déployé vers le jumeau de test, après un aperçu de ce qui change.",
   "@deploymentIntroToDev": {
     "description": "#988/#990 deployments: deploymentIntroToDev"
   },
-  "deploymentIntroToProd": "Vous êtes du côté développement. Ce que vous cochez ci-dessous est déployé vers le jumeau de production, après un aperçu de ce qui change.",
+  "deploymentIntroToProd": "Vous êtes du côté test. Ce que vous cochez ci-dessous est déployé vers le jumeau réel, après un aperçu de ce qui change.",
   "@deploymentIntroToProd": {
     "description": "#988/#990 deployments: deploymentIntroToProd"
   },
@@ -7944,11 +7994,11 @@
   "@deploymentKindReports": {
     "description": "#998 deployment pull: deploymentKindReports"
   },
-  "deploymentNeedsDevPermission": "Déployer en développement demande la permission « Déployer en développement ».",
+  "deploymentNeedsDevPermission": "Déployer vers le côté test demande la permission « Déployer vers le côté test ».",
   "@deploymentNeedsDevPermission": {
     "description": "#988/#990 deployments: deploymentNeedsDevPermission"
   },
-  "deploymentNeedsProdPermission": "Déployer en production demande la permission « Déployer en production ».",
+  "deploymentNeedsProdPermission": "Déployer vers le côté réel demande la permission « Déployer vers le côté réel ».",
   "@deploymentNeedsProdPermission": {
     "description": "#988/#990 deployments: deploymentNeedsProdPermission"
   },
@@ -7964,19 +8014,19 @@
   "@deploymentNothingToDo": {
     "description": "#988/#990 deployments: deploymentNothingToDo"
   },
-  "deploymentPreviewToDev": "Ce qui change côté développement",
+  "deploymentPreviewToDev": "Ce qui change côté test",
   "@deploymentPreviewToDev": {
     "description": "#988/#990 deployments: deploymentPreviewToDev"
   },
-  "deploymentPreviewToProd": "Ce qui change côté production",
+  "deploymentPreviewToProd": "Ce qui change côté réel",
   "@deploymentPreviewToProd": {
     "description": "#988/#990 deployments: deploymentPreviewToProd"
   },
-  "deploymentPullFromDev": "Tirer depuis la DEV…",
+  "deploymentPullFromDev": "Tirer depuis le test…",
   "@deploymentPullFromDev": {
     "description": "#998 deployment pull: deploymentPullFromDev"
   },
-  "deploymentPullFromProd": "Tirer depuis la PROD…",
+  "deploymentPullFromProd": "Tirer depuis le réel…",
   "@deploymentPullFromProd": {
     "description": "#998 deployment pull: deploymentPullFromProd"
   },
@@ -7997,11 +8047,11 @@
   "@deploymentTitle": {
     "description": "#988/#990 deployments: deploymentTitle"
   },
-  "deploymentToDev": "Déployer en DEV…",
+  "deploymentToDev": "Déployer vers le test…",
   "@deploymentToDev": {
     "description": "#988/#990 deployments: deploymentToDev"
   },
-  "deploymentToProd": "Déployer en PROD…",
+  "deploymentToProd": "Déployer vers le réel…",
   "@deploymentToProd": {
     "description": "#988/#990 deployments: deploymentToProd"
   },
@@ -8082,7 +8132,7 @@
   "developerMode": "Mode développeur",
   "developerModeWorkspaceHint": "S'applique à tous les membres de cet espace.",
   "developerTitle": "Développeur",
-  "developmentBanner": "Espace de développement — rien ici n'est réel",
+  "developmentBanner": "Espace de test — rien ici n'est réel",
   "@developmentBanner": {
     "description": "#917 workspace environment: developmentBanner"
   },
@@ -9530,6 +9580,29 @@
   "employmentTakenBack": "Annulé : {terms}",
   "employmentTitle": "Emploi",
   "employmentToday": "Aujourd’hui",
+  "endMembership": "Mettre fin à l’adhésion",
+  "endMembershipCustomerAlready": "{name} est aussi client et le reste.",
+  "endMembershipCustomerAsk": "Toujours client ?",
+  "endMembershipCustomerNo": "Non, plus client",
+  "endMembershipCustomerNoNote": "Vous pouvez encore en décider plus tard, sur cette page.",
+  "endMembershipCustomerUnread": "Impossible de lire si {name} peut rester client. Vous pouvez quand même mettre fin à l’adhésion et en décider plus tard.",
+  "endMembershipCustomerYes": "Oui, garder comme client",
+  "endMembershipCustomerYesNote": "Peut encore être facturé, sur la même fiche. Cela ne donne ni accès ni réservations.",
+  "endMembershipDone": "{name} n’est plus membre.",
+  "endMembershipDoneCustomer": "{name} n’est plus membre et reste client.",
+  "endMembershipEnds": "L’adhésion prend fin aujourd’hui. Dès lors, {name} ne peut plus ouvrir cet espace, y utiliser un badge ni réserver. Un changement de formule ou une pause prévus sont annulés.",
+  "endMembershipNotYetCustomer": "{name} est parti et n’est pas encore client.",
+  "endMembershipRefused": "L’adhésion n’a pas pris fin.",
+  "endMembershipRow": "La personne quitte l’espace. Ce qui est déjà facturé reste.",
+  "endMembershipStays": "Les factures émises et les montants dus restent tels quels. Les réservations déjà faites restent aussi, jusqu’à ce que quelqu’un les annule.",
+  "endMembershipTitle": "Mettre fin à l’adhésion de {name} ?",
+  "endMembershipUnknown": "Aucune réponse n’est arrivée : on ne sait pas si l’adhésion a pris fin. Vérifiez la connexion et réessayez.",
+  "endMembershipWaits": "Un valideur en décide d’abord. D’ici là, {name} reste membre.",
+  "endMembershipWaitsChoice": "Le choix de rester client attend avec elle. Si la demande est refusée, il est abandonné.",
+  "endMembershipWaitsNoChoice": "Le choix de rester client n’est pas encore enregistré.",
+  "endMembershipWhyBoth": "Oui est proposé, car une facture est encore due et une commande est en cours.",
+  "endMembershipWhyInvoice": "Oui est proposé, car une facture est encore due.",
+  "endMembershipWhyOrder": "Oui est proposé, car une commande est encore en cours.",
   "engagementBilledOn": "Facturée sur",
   "@engagementBilledOn": {
     "description": "service engagements (#4178)"
@@ -9725,11 +9798,11 @@
   "entitlementPackageFull": "Vous avez utilisé tous vos jours ce mois-ci. Achetez un forfait pour continuer à réserver.",
   "entitlementPaygRate": "Les jours au-delà de votre forfait sont facturés {rate} chacun.",
   "entitlementTitle": "Ce mois-ci",
-  "environmentDev": "Développement — pour essayer",
+  "environmentDev": "Test — pour essayer",
   "@environmentDev": {
     "description": "#917 workspace environment: environmentDev"
   },
-  "environmentHint": "Une entreprise de développement l'annonce sur chaque écran et filigrane chaque document. Ne la déclarez « production » que lorsque les factures qui en sortent sont réellement dues.",
+  "environmentHint": "Une entreprise de test l'annonce sur chaque écran et filigrane chaque document. Ne la déclarez réelle que lorsque les factures qui en sortent sont réellement dues.",
   "@environmentHint": {
     "description": "#917 workspace environment: environmentHint"
   },
@@ -9741,15 +9814,15 @@
   "@environmentPairsCreateTwin": {
     "description": "#987/#989 environment pairs: environmentPairsCreateTwin"
   },
-  "environmentPairsCreateTwinDesc": "Un espace de développement et un de production du même nom ; la configuration est copiée une fois.",
+  "environmentPairsCreateTwinDesc": "Un espace de test et un espace réel du même nom ; la configuration est copiée une fois.",
   "@environmentPairsCreateTwinDesc": {
     "description": "#987/#989 environment pairs: environmentPairsCreateTwinDesc"
   },
-  "environmentPairsPairedDev": "Apparié à son jumeau de développement",
+  "environmentPairsPairedDev": "Apparié à son jumeau de test",
   "@environmentPairsPairedDev": {
     "description": "#987/#989 environment pairs: environmentPairsPairedDev"
   },
-  "environmentPairsPairedProd": "Apparié à son jumeau de production",
+  "environmentPairsPairedProd": "Apparié à son jumeau réel",
   "@environmentPairsPairedProd": {
     "description": "#987/#989 environment pairs: environmentPairsPairedProd"
   },
@@ -9757,11 +9830,11 @@
   "@environmentPairsTwinCreated": {
     "description": "#987/#989 environment pairs: environmentPairsTwinCreated"
   },
-  "environmentProd": "Production — les factures sont dues",
+  "environmentProd": "Réel — les factures sont dues",
   "@environmentProd": {
     "description": "#917 workspace environment: environmentProd"
   },
-  "environmentProdConfirmAction": "Déclarer en production",
+  "environmentProdConfirmAction": "Déclarer réel",
   "@environmentProdConfirmAction": {
     "description": "#917 workspace environment: environmentProdConfirmAction"
   },
@@ -9769,9 +9842,13 @@
   "@environmentProdConfirmBody": {
     "description": "#917 workspace environment: environmentProdConfirmBody"
   },
-  "environmentProdConfirmTitle": "Déclarer cet espace en production ?",
+  "environmentProdConfirmTitle": "Déclarer cet espace réel ?",
   "@environmentProdConfirmTitle": {
     "description": "#917 workspace environment: environmentProdConfirmTitle"
+  },
+  "environmentRealAlone": "Les factures qui en sortent sont dues",
+  "@environmentRealAlone": {
+    "description": "Under the kind of the workspace in its settings when it is a real one: what that means, without a mark"
   },
   "environmentSaved": "Type d’espace enregistré.",
   "@environmentSaved": {
@@ -11174,7 +11251,7 @@
   "@featureEnvironmentPairs": {
     "description": "#987/#989 environment pairs: featureEnvironmentPairs"
   },
-  "featureEnvironmentPairsDesc": "Un espace et son jumeau — le côté développement et le côté production — comme un couple : une carte dans Profils avec un interrupteur, et le jumeau créé à la demande avec la configuration copiée. Désactivé : deux entrées sans lien.",
+  "featureEnvironmentPairsDesc": "Un espace et son jumeau — le côté test et le côté réel — comme un couple : une carte dans Profils avec un interrupteur, et le jumeau créé à la demande avec la configuration copiée. Désactivé : deux entrées sans lien.",
   "@featureEnvironmentPairsDesc": {
     "description": "#987/#989 environment pairs: featureEnvironmentPairsDesc"
   },
@@ -11368,7 +11445,7 @@
   "@featureMemberDataExportTitle": {
     "description": "#718/#719"
   },
-  "featureMemberEnvironmentsDesc": "Quand vous invitez quelqu'un, choisissez s'il atteint aussi l'espace de production. Il rejoint l'espace de test dans tous les cas, et le rôle doit malgré tout autoriser l'accès à la production.",
+  "featureMemberEnvironmentsDesc": "Quand vous invitez quelqu'un, choisissez s'il atteint aussi l'espace réel. Il rejoint l'espace de test dans tous les cas, et le rôle doit malgré tout autoriser l'accès à l'espace réel.",
   "featureMemberEnvironmentsTitle": "Choisir les environnements sur lesquels une personne est activée",
   "featureMemberGettingStartedDesc": "Après avoir rejoint ou créé un espace, un membre voit une carte compacte sur le hub Réserver : l’espace dans lequel il se trouve et une prochaine étape suggérée — choisir un créneau à réserver, consulter son adhésion ou ouvrir l’aide — seulement là où les fonctionnalités et ses permissions le permettent. Pas maintenant la masque ; les Réglages peuvent la réafficher. Elle ne réserve, ne paie et n’approuve jamais rien. Pour qui configure l’espace, les réglages montrent aussi, section par section, ce qui le sépare d’une première réservation. Désactivée, elle masque la carte et cette liste et ne change rien d’autre.",
   "@featureMemberGettingStartedDesc": {
@@ -11519,7 +11596,7 @@
   "@featurePersonalInfoDesc": {
     "description": "#886 personal-information form / feature: featurePersonalInfoDesc"
   },
-  "featurePersonalShellDesc": "Moi en cinq destinations : Vue d’ensemble, Mes espaces, Découvrir, Messages et Mes données, avec une barre latérale sur une fenêtre large, un rail sur une fenêtre moyenne et une barre sur un téléphone. Désactivée, Moi garde ses quatre onglets.",
+  "featurePersonalShellDesc": "Moi en cinq destinations : Aujourd'hui, Agenda, Lieux, Messages et Découvrir, avec une barre latérale sur une fenêtre large, un rail sur une fenêtre moyenne et une barre sur un téléphone. Mes données et le compte sont derrière votre photo. Désactivée, Moi garde ses quatre onglets.",
   "featurePersonalShellTitle": "Interface personnelle (cinq destinations)",
   "featurePlaceBookingDesc": "L'activité a des places que l'on réserve : sièges, bureaux, salles et un plan. Désactivé : le plan, les réservations et toutes les fonctions liées aux places sont masqués, pour un studio, un cabinet ou un salon qui vend des prestations, pas des places. Les réservations passées restent.",
   "featurePlaceBookingTitle": "Places à réserver",
@@ -11561,6 +11638,8 @@
   "@featurePrivacyRecordsTitle": {
     "description": "#4534 privacy records: featurePrivacyRecordsTitle"
   },
+  "featureProjectMilestonesDesc": "Dites ce qu'un projet livre et pour quand. Chaque jalon a sa part de l'ensemble, et un jalon avec un prix devient une ligne à facturer dès qu'il est atteint ou accepté.",
+  "featureProjectMilestonesTitle": "Jalons de projet",
   "featureProjectScheduleDesc": "Planifiez les tâches d'un projet et ce qui dépend de quoi. Le diagramme montre les jalons, la fin et le chemin qui la détermine.",
   "featureProjectScheduleTitle": "Planning de projet",
   "featureProjectTimeDesc": "Les membres de l’équipe d’un projet saisissent leurs propres heures. Les heures comptent pour le projet dès qu’une personne habilitée les accepte. Un membre ne voit jamais un prix ni un client.",
@@ -12395,6 +12474,7 @@
   "financesIHavePaid": "J’ai payé",
   "financesInPayment": "En cours de paiement",
   "financesInPaymentSince": "En cours de paiement depuis le {date}",
+  "financesIssuedOn": "Émis le {date}",
   "financesLinkAction": "Ouvrir pour {space}",
   "@financesLinkAction": {
     "placeholders": {
@@ -12439,6 +12519,7 @@
       }
     }
   },
+  "financesOverdueHidden": "{count, plural, one{{count} en retard, montant masqué} other{{count} en retard, montants masqués}}",
   "financesOverdueSince": "En retard depuis le {date}",
   "@financesOverdueSince": {
     "description": "Me › Finances",
@@ -12598,6 +12679,12 @@
   },
   "formErrorSummaryGoTo": "Aller au premier problème",
   "formErrorSummaryTitle": "{count, plural, one{{count} champ demande votre attention} other{{count} champs demandent votre attention}}",
+  "formerMemberBringBack": "Reprendre comme client",
+  "formerMemberIsCustomer": "Toujours client",
+  "formerMemberKeep": "Garder comme client",
+  "formerMemberKeepTitle": "Garder {name} comme client ?",
+  "formerMemberKept": "{name} est maintenant client.",
+  "formerMemberStaysEnded": "L’adhésion reste terminée.",
   "frEReportingBlocked": "Le e-reporting France n’a pas été écrit : ces documents ne peuvent pas être classés d’après ce qu’ils ont figé à l’émission : {documents}. Renseignez la qualité du client, puis corrigez-les par un avoir et une nouvelle facture ; les originaux ne sont jamais modifiés.",
   "frEReportingDocumentAmountRuleUnsupported": "{number}: un service dont la TVA figée diffère de son taux, avec un paiement dans la période",
   "frEReportingDocumentBuyerCountryConflict": "{number}: deux pays différents ont été figés",
@@ -12636,8 +12723,7 @@
   "gettingStartedAvailabilityUnknown": "Les disponibilités n’ont pas pu être chargées. L’aide explique comment la réservation fonctionne ici.",
   "gettingStartedBooked": "Votre réservation est {state}. Votre adhésion indique ce qui est compris par ailleurs.",
   "gettingStartedClosedToday": "L’espace est fermé le jour sélectionné. Choisissez un autre jour pour voir ce qui est libre.",
-  "gettingStartedEnvDev": "Espace de développement",
-  "gettingStartedEnvProd": "Espace de production",
+  "gettingStartedEnvDev": "Espace de test",
   "gettingStartedMembershipUnknown": "Votre adhésion n’a pas pu être chargée pour le moment. L’aide explique comment cet espace fonctionne.",
   "gettingStartedNoSpaces": "Rien ne peut encore être réservé ici. Votre adhésion indique ce que comprend votre accès.",
   "gettingStartedNotNow": "Pas maintenant",
@@ -14217,7 +14303,6 @@
   "invitationCheckFailed": "L’invitation n’a pas pu être vérifiée — statut non mis à jour. Rien n’a été modifié ; réessayez.",
   "invitationContinue": "Continuer vers cet espace",
   "invitationDefaultTemplate": "Bonjour{firstName} ! Vous êtes invité·e à rejoindre notre espace de coworking « {workspaceName} » sur DesKilo.\n\n1. Téléchargez l'application :\n{downloadUrl}\n\n2. Ouvrez-la, créez votre compte (e-mail + mot de passe) et connectez-vous.\n\n3. Choisissez « Rejoindre un espace » et saisissez votre code d'invitation personnel :\n{workspaceId}\n(lien d'invitation : {inviteLink})\n\nAstuce : copiez simplement ce message entier et collez-le dans l'application — le code est détecté automatiquement. Votre code est personnel, à usage unique et valable 14 jours.\n\nÀ bientôt chez {workspaceName} !",
-  "invitationEnvironmentProduction": "Espace de production",
   "invitationEnvironmentTest": "Espace de test",
   "invitationExpired": "Cette invitation a expiré. Demandez-en une nouvelle à la personne qui l’a envoyée.",
   "invitationInvalid": "Aucun espace sur {host} ne connaît cette invitation. Vérifiez-la, ou demandez le lien du serveur à l’organisateur.",
@@ -14246,8 +14331,8 @@
   "invitationWrongAccount": "Cette invitation a déjà été utilisée par un autre compte. Si elle vous était destinée, connectez-vous avec ce compte.",
   "inviteAdminExplainer": "Ce code est à usage unique : il admet UNE personne comme admin, puis expire. Ne le remettez qu'à la personne à qui il est destiné.",
   "inviteAdminNewCode": "Nouveau code administrateur·rice",
-  "inviteAlsoProdSubtitle": "La personne rejoint l'espace de test dans tous les cas. Le rôle doit malgré tout autoriser l'accès à la production.",
-  "inviteAlsoProdTitle": "Donner aussi accès à la production",
+  "inviteAlsoProdSubtitle": "La personne rejoint l'espace de test dans tous les cas. Le rôle doit malgré tout autoriser l'accès à l'espace réel.",
+  "inviteAlsoProdTitle": "Donner aussi accès à l'espace réel",
   "inviteCreateFailed": "Impossible de créer l'invitation. Vérifiez votre connexion et réessayez.",
   "inviteFirstNameLabel": "Prénom (facultatif)",
   "inviteLanguageLabel": "Langue du message",
@@ -18017,6 +18102,11 @@
   "@lineUnitAddConversionTitle": {
     "description": "#4545 the title of the choice of the unit to add a conversion for"
   },
+  "linkAutoAccept": "Reprendre automatiquement ce que {business} envoie sur les commandes",
+  "linkAutoAcceptHint": "Désactivé au départ. Une fois activé, une commande de {business} ou une modification est acceptée sans que personne n’appuie sur un bouton. Un devis attend toujours une personne. Rien n’est confirmé automatiquement. Ce qui ne peut pas être repris vous attend.",
+  "linkAutoAcceptResting": "Les commandes liées sont désactivées ici, donc rien n’est repris pour le moment. Vous pouvez tout de même désactiver ce réglage.",
+  "linkAutoAcceptSince": "Activé depuis le {date}.",
+  "linkAutoAcceptSinceBy": "Activé depuis le {date} par {person}.",
   "linkedAccountsIntro": "Connectez-vous à ce compte avec une identité associée. Les fournisseurs disponibles dépendent de votre serveur.",
   "linkedAccountsLink": "Lier",
   "linkedAccountsLinkStarted": "Continuez dans le navigateur pour terminer la liaison.",
@@ -18105,9 +18195,14 @@
   "linkedOrderRefusedCopy": "La copie d’une entreprise n’échange pas de commandes avec une entreprise réelle.",
   "linkedOrderRefusedCurrency": "Les deux entreprises n’utilisent pas la même devise.",
   "linkedOrderRefusedDocument": "Les lignes de ce document ne peuvent pas être transmises telles quelles.",
+  "linkedOrderRefusedDraftOpen": "Une modification de cette commande est déjà ouverte en brouillon. Confirmez-la ou abandonnez-la d’abord.",
   "linkedOrderRefusedFeature": "Les commandes avec des entreprises liées ne sont pas activées dans les deux entreprises avec les commandes nécessaires.",
+  "linkedOrderRefusedLineBilled": "La ligne {line} figure sur la facture {bill}. Ajoutez une nouvelle ligne pour la différence, ou annulez d’abord cette facture.",
   "linkedOrderRefusedLinePrice": "La ligne {line} n’a pas de prix en centimes entiers qui donne son total. Modifiez son prix ou sa quantité, puis proposez à nouveau.",
+  "linkedOrderRefusedLineReceived": "La ligne {line} a déjà été reçue. Sa quantité ne peut pas passer sous ce qui est arrivé, et elle ne peut pas être supprimée.",
   "linkedOrderRefusedNoLink": "Les deux entreprises ne sont plus liées dans les deux sens. Liez-les à nouveau, puis renvoyez la proposition.",
+  "linkedOrderRefusedNoOrder": "Il n’y a pas encore de commande client pour cette proposition. Créez-la d’abord, puis répondez à la modification.",
+  "linkedOrderRefusedNotOpen": "Cette commande n’accepte plus de modification : elle est complète, clôturée, facturée ou annulée.",
   "linkedOrderRefusedService": "Cette ligne est une prestation. Elle n’a pas besoin d’article dans votre stock.",
   "linkedOrderRefusedStale": "Ce document a changé depuis que vous l’avez ouvert. Ouvrez-le à nouveau et regardez la version actuelle.",
   "linkedRentalsNoCharge": "pas encore de frais",
@@ -19060,14 +19155,6 @@
         "type": "int"
       },
       "name": {
-        "type": "String"
-      }
-    }
-  },
-  "meLeaveSide": "Quitter {side}",
-  "@meLeaveSide": {
-    "placeholders": {
-      "side": {
         "type": "String"
       }
     }
@@ -20137,6 +20224,7 @@
   },
   "mySpacesAll": "Tous mes lieux",
   "mySpacesCount": "{count, plural, =0{Aucun lieu} one{1 lieu} other{{count} lieux}}",
+  "mySpacesCountOf": "{shown} sur {total}",
   "mySpacesDiscover": "Découvrir des lieux",
   "mySpacesFilterActive": "Actifs",
   "mySpacesFilterAll": "Tous",
@@ -20146,6 +20234,7 @@
   "mySpacesHostHere": "Sur ce serveur",
   "mySpacesLayoutGrid": "Afficher en grille",
   "mySpacesLayoutList": "Afficher en liste",
+  "mySpacesLookInDiscover": "Chercher dans Découvrir",
   "mySpacesManage": "Gérer les entreprises de ce serveur",
   "mySpacesNoMatch": "Aucun lieu ne correspond à votre recherche.",
   "mySpacesOpen": "Ouvrir",
@@ -20608,7 +20697,7 @@
   "onboardingUsualFor": "{kind, select, coworking{habituel pour un espace de coworking} studio{habituel pour un studio} practice{habituel pour un cabinet} salon{habituel pour un salon} freelancer{habituel pour un indépendant} shop{habituel pour un commerce} service{habituel pour une entreprise de services} association{habituel pour une association} other{habituel pour votre activité}}",
   "onboardingUsualVatRate": "Votre taux de TVA habituel : {rate}",
   "onboardingWhoBuys": "Qui achète chez vous",
-  "onboardingWithTwin": "Créer la paire développement et production",
+  "onboardingWithTwin": "Créer la paire test et réel",
   "@onboardingWithTwin": {
     "description": "#987/#989 environment pairs: onboardingWithTwin"
   },
@@ -21707,12 +21796,12 @@
   "periodReservationsTitle": "Réservations de {period}",
   "periodReservationsUnknownLevel": "Ce n'est pas un niveau de cet espace.",
   "periodReservationsUnnamed": "(lieu sans nom)",
-  "permAccessProd": "Entrer dans l'espace de production",
+  "permAccessProd": "Entrer dans l'espace réel",
   "@permAccessProd": {
     "description": "#987/#989 environment pairs: permAccessProd"
   },
   "permAdministerClientRecords": "Administrer les dossiers clients",
-  "permAllowsAccessProd": "Entrer dans la production d'une paire développement et production.",
+  "permAllowsAccessProd": "Entrer du côté réel d'une paire test et réel.",
   "permAllowsAdministerClientRecords": "Lire tous les dossiers clients, attribuer des praticiens aux clients, et fixer la politique des dossiers et ses gels.",
   "permAllowsApproveCounterDiscounts": "Accorder à une ligne de caisse une remise au-delà de la limite de l'entreprise, ou l'approuver pour un autre caissier avec son code PIN.",
   "permAllowsApproveExpenses": "Approuver les dépenses soumises par les membres.",
@@ -21722,8 +21811,8 @@
   "permAllowsCheckInSessions": "Pointer une personne à une séance et marquer qui n'est pas venu, jusqu'à la clôture des présences.",
   "permAllowsConfigureTill": "Créer, publier, copier et réinitialiser la disposition d'une caisse : ses touches, pages et outils. Les caissiers utilisent la disposition publiée sans ce droit.",
   "permAllowsCountStock": "Compter les lignes d’une tâche d’inventaire tournant sans voir ce que le registre contient : les tâches et le comptage de chaque ligne, rien d’autre.",
-  "permAllowsDeployToDev": "Rafraîchir l'espace de développement depuis la production.",
-  "permAllowsDeployToProd": "Pousser la configuration et les données de base du développement vers la production.",
+  "permAllowsDeployToDev": "Rafraîchir l'espace de test depuis l'espace réel.",
+  "permAllowsDeployToProd": "Pousser la configuration et les données de base du côté test vers le côté réel.",
   "permAllowsDesignDocuments": "Concevoir les modèles, textes et mises en page des documents.",
   "permAllowsExportData": "Exporter la comptabilité, l'archive, Excel et la configuration.",
   "permAllowsIssueInvoices": "Émettre des factures, rapprocher les paiements et envoyer des relances.",
@@ -21778,11 +21867,11 @@
   "permCheckInSessions": "Pointer les présences aux cours",
   "permConfigureTill": "Disposer les caisses",
   "permCountStock": "Compter le stock, à l’aveugle",
-  "permDeployToDev": "Déployer en développement",
+  "permDeployToDev": "Déployer vers le côté test",
   "@permDeployToDev": {
     "description": "#987/#989 environment pairs: permDeployToDev"
   },
-  "permDeployToProd": "Déployer en production",
+  "permDeployToProd": "Déployer vers le côté réel",
   "@permDeployToProd": {
     "description": "#987/#989 environment pairs: permDeployToProd"
   },
@@ -22810,12 +22899,12 @@
   "@profilesCopyEmail": {
     "description": "#937 platform owner: profilesCopyEmail"
   },
-  "profilesDefault": "Profil par défaut au démarrage",
+  "profilesDefault": "S'ouvre en premier",
   "profilesEmailCopied": "E-mail copié.",
   "@profilesEmailCopied": {
     "description": "#937 platform owner: profilesEmailCopied"
   },
-  "profilesMakeDefault": "Utiliser par défaut au démarrage",
+  "profilesMakeDefault": "Ouvrir en premier",
   "profilesNotMember": "Non membre · {count, plural, one{{count} membre} other{{count} membres}}",
   "@profilesNotMember": {
     "description": "#937 platform owner: profilesNotMember",
@@ -22838,11 +22927,11 @@
       }
     }
   },
-  "profilesPairDev": "DEV",
+  "profilesPairDev": "Test",
   "@profilesPairDev": {
     "description": "#987/#989 environment pairs: profilesPairDev"
   },
-  "profilesPairProd": "PROD",
+  "profilesPairProd": "Réel",
   "@profilesPairProd": {
     "description": "#987/#989 environment pairs: profilesPairProd"
   },
@@ -22862,6 +22951,71 @@
     "description": "#974 profiles site: profilesSitePick"
   },
   "profilesTitle": "Profils",
+  "projectMilestoneAccept": "Enregistrer l'acceptation",
+  "projectMilestoneAccepted": "Accepté",
+  "projectMilestoneAcceptedBy": "Accepté par",
+  "projectMilestoneAcceptedOn": "Accepté le",
+  "projectMilestoneAccepts": "Le client l'accepte",
+  "projectMilestoneAcceptsHelp": "Son prix est prêt à facturer une fois l'acceptation enregistrée",
+  "projectMilestoneAchieve": "Marquer comme atteint",
+  "projectMilestoneAchieved": "Atteint",
+  "projectMilestoneAchievedOn": "Atteint le",
+  "projectMilestoneAdd": "Ajouter un jalon",
+  "projectMilestoneAddFirst": "Ajouter le premier jalon",
+  "projectMilestoneAmountProblem": "Un montant supérieur à 0 avec au plus {digits} décimales",
+  "projectMilestoneArchive": "Archiver",
+  "projectMilestoneArchived": "Archivé",
+  "projectMilestoneAwaiting": "En attente d'acceptation",
+  "projectMilestoneChanged": "Quelqu'un d'autre a modifié ce jalon entre-temps. Votre saisie est toujours là.",
+  "projectMilestoneChoose": "Choisir le jalon",
+  "projectMilestoneColumn": "Jalon",
+  "projectMilestoneColumnInvoice": "Facture",
+  "projectMilestoneColumnPrice": "Prix HT",
+  "projectMilestoneColumnState": "État",
+  "projectMilestoneDayBefore": "C'est avant qu'il ait été atteint.",
+  "projectMilestoneDayOutside": "Le jour est en dehors des dates du projet.",
+  "projectMilestoneDayToCome": "Ce jour n'est pas encore arrivé.",
+  "projectMilestoneDelivered": "{percent} livré",
+  "projectMilestoneEdit": "Modifier le jalon",
+  "projectMilestoneExtra": "Le facturer en plus du prix",
+  "projectMilestoneExtraHelp": "Sinon, le prix du jalon le comprend",
+  "projectMilestoneFieldDue": "Échéance",
+  "projectMilestoneFieldPrice": "Prix fixe HT",
+  "projectMilestoneFieldTitle": "Ce qui est livré",
+  "projectMilestoneGone": "Il n'existe plus.",
+  "projectMilestoneHeld": "{count, plural, one{{count} temps ouvert fait maintenant partie du prix et n'est plus facturable.} other{{count} temps ouverts font maintenant partie du prix et ne sont plus facturables.}}",
+  "projectMilestoneInReview": "Sur un brouillon",
+  "projectMilestoneInvoiced": "Facturé",
+  "projectMilestoneIsLine": "Cette ligne appartient à son jalon. Rouvrez le jalon pour la retirer.",
+  "projectMilestoneNext": "Prochain jalon : {title}",
+  "projectMilestoneNone": "Sans jalon",
+  "projectMilestoneNotBillable": "Non facturable",
+  "projectMilestoneNotToAccept": "Il n'y a plus rien à accepter : il a été rouvert ou n'a pas besoin d'acceptation.",
+  "projectMilestoneOf": "Jalon : {title}",
+  "projectMilestoneOnDocument": "Il est sur un brouillon ou une facture.",
+  "projectMilestoneOpenDocument": "Ouvrir",
+  "projectMilestonePlanned": "Prévu",
+  "projectMilestonePriceHelp": "Laissez vide pour facturer le travail à l'heure",
+  "projectMilestonePriceInvoiced": "Il est facturé : le prix et l'acceptation restent.",
+  "projectMilestonePriceOnDraft": "Sa ligne est sur un brouillon : le prix et l'acceptation restent tant qu'elle n'en est pas retirée.",
+  "projectMilestoneReadAgain": "Afficher le nouvel état",
+  "projectMilestoneReady": "Prêt à facturer",
+  "projectMilestoneReference": "Référence",
+  "projectMilestoneRemove": "Retirer",
+  "projectMilestoneRemoveTitle": "Retirer « {title} » ?",
+  "projectMilestoneReopen": "Rouvrir",
+  "projectMilestoneRestore": "Restaurer",
+  "projectMilestoneReview": "Vérifier",
+  "projectMilestoneShare": "{percent} du projet",
+  "projectMilestoneTakesNoWork": "Ce jalon est archivé ou n'existe plus. Restaurez-le ou choisissez-en un autre.",
+  "projectMilestoneUsed": "Il a déjà été atteint, ou du travail y est rattaché. Archivez-le plutôt.",
+  "projectMilestoneWeightHelp": "La part du projet qu'il représente, par rapport aux autres jalons",
+  "projectMilestoneWeightProblem": "Nombre entier de 1 à 1000",
+  "projectMilestonesArchived": "Archivés ({total})",
+  "projectMilestonesEmpty": "Aucun jalon pour le moment",
+  "projectMilestonesEmptyHelp": "Un jalon est quelque chose que le projet livre pour un jour donné. Son poids dit quelle part de l'ensemble il représente ; le projet montre ainsi où il en est. Un jalon avec un prix devient une ligne à facturer.",
+  "projectMilestonesTab": "Jalons",
+  "projectMilestonesWait": "{count, plural, one{{count} jalon avec un prix attend l'acceptation du client.} other{{count} jalons avec un prix attendent l'acceptation du client.}}",
   "projectOpenTime": "{count, plural, one{{count} temps d’un membre attend encore une décision.} other{{count} temps de membres attendent encore une décision.}} Décidez d’abord, puis clôturez le projet.",
   "projectScheduleChangeTask": "Modifier la tâche",
   "projectScheduleDaysProblem": "Saisissez un nombre entier de 0 à 2000.",
@@ -28052,19 +28206,23 @@
     "description": "never shown: everyday words, separated by commas, that lead the search to the function \"Bring data from a file\"; words a person would type, not a translation"
   },
   "searchWordsFunctionDeliveryCharges": "frais de port, transport, emballage, manutention, expédition",
+  "searchWordsFunctionDeployments": "DEV, PROD, développement, production, mise en ligne, publier",
   "searchWordsFunctionDocuments": "fichiers, contrats, dossier",
   "searchWordsFunctionDunning": "impayé, relancer",
   "searchWordsFunctionEinvoiceCustomerDelivery": "recevoir factures, facture fournisseur, facture reçue, facture électronique, plateforme agréée",
   "searchWordsFunctionEmployees": "employé, personnel, salaire, contrat de travail",
+  "searchWordsFunctionEnvironmentPairs": "DEV, PROD, développement, production, jumeau, bac à sable",
   "searchWordsFunctionGoodsDelivery": "numéro de série, expédier, remettre la marchandise",
   "searchWordsFunctionInterWorkspaceOrders": "entreprise liée, commande partenaire, fournisseur, client, devis accepté, commande partagée",
   "searchWordsFunctionInvoiceCreditNotes": "remboursement, rembourser, annuler une facture",
   "searchWordsFunctionMemberDataExport": "supprimer mes données, supprimer mon compte",
+  "searchWordsFunctionMemberEnvironments": "DEV, PROD, développement, production",
   "searchWordsFunctionMultiSite": "succursale, agence, deuxième boutique",
   "searchWordsFunctionNfcBadges": "clé, accès, puce",
   "searchWordsFunctionOnlinePayments": "carte bancaire, stripe, mollie",
   "searchWordsFunctionParking": "voiture, garage, stationnement",
   "searchWordsFunctionPaymentReminders": "impayé, en retard, relancer",
+  "searchWordsFunctionProjectMilestones": "jalons, avancement, forfait, prix fixe, recette, livrables",
   "searchWordsFunctionProjectSchedule": "gantt, échéance, calendrier, rétroplanning",
   "searchWordsFunctionProjectTime": "feuille de temps, heures, temps de travail, saisie des heures",
   "searchWordsFunctionPromotions": "soldes, offre spéciale, réduction",
@@ -31437,7 +31595,7 @@
   "setupLevelOutcomeMoneyInvoices": "Vous pourrez émettre des factures numérotées pour vos clients, les envoyer par e-mail et les suivre jusqu'au paiement.",
   "setupLevelOutcomeMoneyNone": "Vous pourrez gérer l'entreprise sans aucun argent dans l'application.",
   "setupLevelOutcomeMoneyStatements": "Vous pourrez fixer le prix de vos abonnements et services et remettre à chaque membre un relevé mensuel de ce qu'il doit.",
-  "setupLevelOutcomeOperationsAdvanced": "Vous pourrez essayer des changements dans une copie de développement, les déployer et transférer la configuration entre entreprises.",
+  "setupLevelOutcomeOperationsAdvanced": "Vous pourrez essayer des changements dans une copie de test, les déployer et transférer la configuration entre entreprises.",
   "setupLevelOutcomeOperationsBasic": "Vous pourrez suivre le guide de mise en place, exporter documents et données, et essayer dans la démo.",
   "setupLevelOutcomeOperationsInsight": "Vous pourrez voir une vue d'ensemble de l'entreprise et concevoir vos propres rapports.",
   "setupLevelOutcomePaymentsOff": "Vous pourrez encaisser hors de l'application, par virement ou en espèces, et enregistrer ce qui arrive.",
@@ -31528,7 +31686,7 @@
   "setupOnlinePreviewOff": "Aucun prestataire n'est encore connecté : les membres paient selon les seules instructions.",
   "setupOnlinePreviewOn": "Un prestataire est connecté : les membres peuvent payer leur relevé en ligne.",
   "setupOnlineTestBody": "Ce test vérifie ce que ferait le paiement d’un membre avec les clés de cet espace. Rien n’est payé, et aucune facture ni ligne de relevé n’est écrite.",
-  "setupOnlineTestLimits": "Ce que ce test ne voit pas : si le prestataire accepte les clés et signale à DesKilo qu’un paiement est arrivé. Seul un premier paiement fait avec des clés de test dans l’espace de production le prouve ; l’opérateur qui détient les clés le fait.",
+  "setupOnlineTestLimits": "Ce que ce test ne voit pas : si le prestataire accepte les clés et signale à DesKilo qu’un paiement est arrivé. Seul un premier paiement fait avec des clés de test dans l’espace réel le prouve ; l’opérateur qui détient les clés le fait.",
   "setupOnlineTestLiveKeys": "Clés de production : le paiement d’un membre débite une vraie carte.",
   "setupOnlineTestNoProvider": "Aucun prestataire n’est encore connecté : il n’y a rien à tester.",
   "setupOnlineTestRehearsal": "Cet espace est un espace de répétition : son paiement n’ouvre jamais de transaction, quelles que soient les clés.",
@@ -39168,6 +39326,8 @@
   "visibilityConflictUnread": "Le réglage enregistré ne peut pas être lu pour le moment. Votre modification n’a pas été enregistrée.",
   "visibilityConflictYours": "Votre modification : {audience}",
   "visibilityContact": "WhatsApp et e-mail",
+  "visibilityContactMembership": "Les administrateurs de vos entreprises voient toujours ce dont votre adhésion a besoin.",
+  "visibilityContactWho": "Voir quelles entreprises me connaissent",
   "visibilityElsewhereIntro": "Sur un serveur connecté, vous avez le compte de ce serveur. Les personnes qui n'y partagent aucun lieu avec vous voient ce que vous autorisez à toute personne connectée ; vos coordonnées et votre présence ne sortent jamais de vos lieux.",
   "visibilityElsewhereTitle": "Sur mes autres serveurs",
   "visibilityHomeDetails": "Détails du domicile personnel",

@@ -12,6 +12,7 @@ import '../../../core/failure/app_failure.dart';
 import '../../../core/parties/customer_capacity.dart';
 import 'customer_address.dart';
 import 'customer_group.dart';
+import 'former_member_facts.dart';
 import 'payment_method.dart';
 import 'sales_policy.dart';
 
@@ -19,6 +20,7 @@ import 'sales_policy.dart';
 // repository, so its readers need no second import for them
 export 'customer_address.dart' show CustomerAddress, CustomerAddressDraft, CustomerAddressRepository, validateCustomerAddress;
 export 'customer_group.dart' show CustomerGroup, CustomerGroupRepository, OfferedCustomerGroups, validateCustomerGroup;
+export 'former_member_facts.dart' show FormerMemberFacts, FormerMemberRecord;
 export 'payment_method.dart' show PaymentMethod;
 
 /// What a customer is billed under, and how to reach them.
@@ -83,6 +85,8 @@ class BillingParty {
     this.paymentMethod,
     this.oneTime = false,
     this.group,
+    this.formerMember = false,
+    this.leftOn,
   });
 
   /// The status of a subject that is billed and nothing else: no login, no
@@ -120,6 +124,9 @@ class BillingParty {
         final Map<Object?, Object?> group => CustomerGroup.fromJson(group),
         _ => null,
       },
+      formerMember: r.isTrue('former_member'),
+      // a day without a time: read as it is written, in no zone
+      leftOn: DateTime.tryParse(r.stringOrNull('left_on') ?? ''),
     );
   }
 
@@ -151,9 +158,22 @@ class BillingParty {
   /// identity.
   bool get isCustomerOnly => status == customerOnly;
 
+  /// Left as a member and stayed a customer. False from a server that kept nobody who left, and while somebody who left
+  /// waits to come back.
+  final bool formerMember;
+
+  /// The day the membership of a [formerMember] ended; null when the server does not know it.
+  final DateTime? leftOn;
+
+  /// Until when a [formerMember] was a member, for the line that says so; null for anybody else.
+  ({DateTime? until})? get wasMember => formerMember ? (until: leftOn) : null;
+
+  /// A customer who is no member today: a billing customer proper, somebody who left, and one who asks to come back.
+  bool get isCustomer => status != 'active' && status != 'paused';
+
   /// Whether the business keeps a billing record of its own for them, as the server judges it (`customer_record_kept`):
-  /// a customer, and an active or paused member who has one. Other addresses, a group and article codes hang on it.
-  bool get keepsRecord => isCustomerOnly || status == 'active' || status == 'paused';
+  /// a customer, also one who left as a member, and an active or paused member who has one. Other addresses, a group and article codes hang on it.
+  bool get keepsRecord => isCustomerOnly || formerMember || status == 'active' || status == 'paused';
 
   /// `business`, `consumer`, or null while nobody stated it.
   final String? capacity;
@@ -321,6 +341,19 @@ abstract class BillingCustomerRepository {
     required int expectedRevision,
     required String requestId,
     bool? keepAccess,
+  });
+
+  /// What decides whether the member [memberId], who leaves or left, is proposed as a customer.
+  Future<FormerMemberFacts> formerMemberFacts(String workspaceId, String memberId);
+
+  /// Keeps [memberId], who left, as a customer on the same record, when the billing record is still at [expectedRevision]
+  /// (0: there was none). True when a validator still decides the leaving: the choice then waits with it. The same
+  /// [requestId] again answers the first time.
+  Future<bool> staysCustomer(
+    String workspaceId,
+    String memberId, {
+    required int expectedRevision,
+    required String requestId,
   });
 
   /// Edits the fields of [draft] on [subjectId], when the stored revision is

@@ -181,6 +181,7 @@ Future<void> _page(
   double? textScale,
   _Party? party,
   bool mayAdd = true,
+  List<Override> more = const [],
 }) async {
   await pumpApp(
     tester,
@@ -193,6 +194,7 @@ Future<void> _page(
       supplierRepositoryProvider.overrideWithValue(_Suppliers()),
       mayManagePurchasesProvider.overrideWithValue(mayAdd),
       mayManageBillingCustomersProvider.overrideWithValue(mayAdd),
+      ...more,
     ],
   );
   await tester.pumpAndSettle();
@@ -375,6 +377,38 @@ void main() {
     await _tap(tester, 'business-link-confirm');
     expect(party.sent.last, 'asked-supplier:new');
     expect(_outcome(tester), contains(_en.linkedBusinessMadeCustomer('Agence Numa')));
+  });
+
+  testWidgets('a customer who left as a member is found by name, with until when they were one', (tester) async {
+    final party = _Party(answer: const MirrorOutcome(MirrorState.linked, linkId: 'l', recordId: 'm-anna'));
+    final customers = FakeBillingCustomerRepository()
+      ..seed(
+        'ws-1',
+        BillingParty(
+          subjectId: 'm-anna',
+          revision: 1,
+          draft: const BillingPartyDraft(company: 'Anna Design'),
+          status: 'exited',
+          formerMember: true,
+          leftOn: DateTime(2026, 3, 14),
+        ),
+      );
+    await _page(
+      tester,
+      _Asked(),
+      width: 1440,
+      party: party,
+      more: [billingCustomerRepositoryProvider.overrideWithValue(customers)],
+    );
+    await _tap(tester, 'party-link-confirm-asked-supplier');
+    await _tap(tester, 'business-link-other');
+    await tester.enterText(find.descendant(of: _key('business-link-search'), matching: find.byType(EditableText)), 'anna');
+    await _frames(tester);
+    final row = _key('business-link-record-m-anna');
+    expect(find.descendant(of: row, matching: find.text('Was a member until March 2026')), findsOneWidget);
+    await _tap(tester, 'business-link-record-m-anna');
+    await _tap(tester, 'business-link-confirm');
+    expect(party.sent, ['asked-supplier:m-anna']);
   });
 
   group('the card of a supplier', () {

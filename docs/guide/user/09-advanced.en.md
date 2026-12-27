@@ -25,14 +25,14 @@ You want a place to try things out without touching the real bookings and invoic
 
 **Steps**
 
-1. When you create a space, keep **Create the development and production pair** ticked. Both sides belong to you from the first second.
+1. When you create a space, keep **Create the test and real pair** ticked. Both sides belong to you from the first second.
 2. Already have a space on its own? Open [Settings](app:/settings), go to **Governance** and tap **Create its twin**. The configuration is copied once.
 3. From then on the two sides are independent. Only a deployment moves anything from one to the other.
 
 **Good to know**
 
-- The development side is called **Development — for trying things out**. The production side is **Production — the invoices are owed**.
-- Every document printed on the development side carries a watermark, so it cannot be mistaken for a real one.
+- The test side is called **Test — for trying things out**. The real side is **Real — the invoices are owed**.
+- Every document printed on the test side carries a watermark, so it cannot be mistaken for a real one.
 - **Create its twin** only appears when the **Environment pairs** feature is on, and only to the owner. Deploying between the sides belongs to the holders of the deploy permissions.
 - Members, bookings, invoices and payments are never copied between the sides.
 
@@ -49,7 +49,7 @@ You want to open a space on the side you need. Your account sees both sides of a
 
 1. Open [My places](app:/me/spaces) and find the business.
 2. Tap **Open** for the real side, or **Open test business** for the side to practise on.
-3. Or open [Profiles](app:/profiles): the pair is one card. Tap it, then **Choose an environment** between **DEV** and **PROD**.
+3. Or open [Profiles](app:/profiles): the pair is one card. Tap it, then **Choose an environment** between **Test** and **Real**.
 
 **Good to know**
 
@@ -75,17 +75,17 @@ You are about to change prices, rules or the plan and want to see the effect fir
 **Good to know**
 
 - The **Workspace type** switch in [Settings](app:/settings) (under **Governance**) says which kind a space is. Only owners see it.
-- Declaring a space production asks **Declare this workspace production?** — the banner goes away and documents lose their watermark. Invoices already issued keep the watermark they had.
-- Declare production only when the invoices leaving the space are really owed.
+- Declaring a space real asks **Declare this workspace real?** — the banner goes away and documents lose their watermark. Invoices already issued keep the watermark they had.
+- Declare it real only when the invoices leaving the space are really owed.
 - **Decide as the second person (test side)**: on a test side that was never live, its owner takes the decisions that wait for a second person: a request, a supplier bill, a payment, a claim, a credit note. The page names who would decide on the live side, and the history says it was decided alone on the test side. A space that was live keeps asking its second person, also after it was switched to test.
 - An invoice, a reminder or a purchase order you e-mail from the test side goes to you, never to the customer or the supplier. Its subject starts with [Test], and the page says so before you send it. A notification from the test side says at its start that it is a test.
 - Under the **Workspace type** switch, the test side of a pair says what it holds. **Show invented names here** replaces the names, addresses and photos on the screen with invented ones, on this side only; nothing stored changes.
-- When you invite someone, you can choose whether they also reach the production space: **Test workspace** or **Production workspace**. They join the test space either way.
+- When you invite someone, you can choose whether they also reach the real space: **Also give access to the real space**. They join the test space either way.
 
 **See also:** [A space has two sides](help:user.advanced.environments)
 
 <!-- anchor: user.advanced.deploy-permissions -->
-### Who may deploy and enter production
+### Who may deploy and enter the real side
 
 **Audience:** Owner · Co-owner
 
@@ -94,14 +94,14 @@ You decide who may touch the real side. Three permissions in the role matrix con
 **Steps**
 
 1. Open [Roles](app:/roles).
-2. Find **Enter the production workspace**, **Deploy to development** and **Deploy to production**.
+2. Find **Enter the real workspace**, **Deploy to the test side** and **Deploy to the real side**.
 3. Switch each on for the roles that need it.
 
 **Good to know**
 
-- Owners and co-owners hold all three. Administrators hold **Deploy to development** and **Enter the production workspace**. Members hold none until you give it.
-- Whoever may deploy to production may always deploy to development.
-- A role enters the production side only while it holds **Enter the production workspace**: an invitation or a join into production is refused otherwise, and the app says why.
+- Owners and co-owners hold all three. Administrators hold **Deploy to the test side** and **Enter the real workspace**. Members hold none until you give it.
+- Whoever may deploy to the real side may always deploy to the test side.
+- A role enters the real side only while it holds **Enter the real workspace**: an invitation or a join into the real side is refused otherwise, and the app says why.
 
 **See also:** [The role matrix](help:user.roles.matrix) · [Deploy between the sides](help:user.advanced.deploy)
 
@@ -116,9 +116,9 @@ You settled the configuration on one side and want the other to have it.
 
 1. Stand on the side you want to write, and open [Settings](app:/settings) → **Governance** → [Deployment](app:/deployment).
 2. Tick what should travel. Entities are grouped as **Configuration**, **Master data** and **Reports**; what an entity **needs** is ticked with it.
-3. Tap **Pull from PROD…** (from the development side) or **Pull from DEV…** (from the production side).
-4. Read the preview: **What changes on the production side**, or on the development side. When both sides agree, it says **No change**.
-5. Confirm. The question names the side that is written: **Deploy into this DEV?** or **Deploy into this PROD?**
+3. Tap **Pull from Real…** (from the test side) or **Pull from Test…** (from the real side).
+4. Read the preview: **What changes on the real side**, or on the test side. When both sides agree, it says **No change**.
+5. Confirm. The question names the side that is written: **Deploy into this test business?** or **Deploy into this real business?**
 
 **Good to know**
 
@@ -147,7 +147,7 @@ You want one look at what the space invoiced and collected, and a complete file 
 
 - **Net** is neither a profit nor a bank balance. Matched and received payments overlap, so do not add them together.
 - The status appears when the **Workspace status** feature is on.
-- A development space produces files marked DEV: they are not the real books.
+- A test space produces files marked DEV: they are not the real books.
 
 **See also:** [Workspace report](help:user.workspace.export.workspace-report)
 
@@ -716,7 +716,7 @@ The words you meet most, and what they mean here.
 | **Kiosk** | A shared tablet at the door where people check in with a badge. |
 | **Feature** | A function the owner switches on or off for the whole space. |
 | **Role** | What a person may do in a space. Permissions are set per role. |
-| **Environment** | The development side (test) or the production side (real) of a space. |
+| **Environment** | The test side or the real side of a space. |
 | **Twin** | The other side of a pair. |
 | **Deployment** | Moving configuration from one side of a pair to the other. |
 | **Assistant** | An AI tool connected to your account, acting only as you allow. |

@@ -84,9 +84,9 @@ Usted quiere que cada rol tenga lo que necesita y nada más. Es el principio del
 | La caja | **Organizar las cajas**, **Cambiar un precio en la caja**, **Aprobar un descuento por encima del límite en la caja** |
 | Clases | **Ver las listas de asistencia de las clases**, **Registrar la asistencia a las clases** |
 | Documentos y cifras | **Gestionar la biblioteca de documentos**, **Consultar las cifras del espacio** |
-| Las dos caras de un espacio | **Desplegar en desarrollo**, **Entrar en el espacio de producción** |
+| Las dos caras de un espacio | **Desplegar en el lado de prueba**, **Entrar en el espacio real** |
 
-Un administrador no tiene **Gestionar roles y permisos**, **Configurar reglas de validación**, **Editar la configuración del espacio**, **Gestionar tarifas y reglas de facturación**, **Diseñar los documentos**, **Gestionar integraciones**, **Gestionar la configuración** ni **Desplegar en producción**. Un copropietario los tiene todos hasta que usted desmarque alguno. El propietario siempre los tiene todos.
+Un administrador no tiene **Gestionar roles y permisos**, **Configurar reglas de validación**, **Editar la configuración del espacio**, **Gestionar tarifas y reglas de facturación**, **Diseñar los documentos**, **Gestionar integraciones**, **Gestionar la configuración** ni **Desplegar en el lado real**. Un copropietario los tiene todos hasta que usted desmarque alguno. El propietario siempre los tiene todos.
 
 > **Atención** En un espacio nuevo, la tarjeta **Usuario** está vacía. Los seis permisos cotidianos (**Usar la mensajería**, **Reservar y usar las reservas**, **Ver el calendario**, **Ver el directorio de miembros**, **Ver su propia cuenta y sus facturas**, **Ver los documentos compartidos**) solo se tienen a través de la matriz o de un rol. Mientras no los marque, un miembro que se une no puede abrir el plano. La demostración los muestra ya marcados, lo que lo oculta. **Configuración de este espacio** muestra **Lo que pueden hacer los miembros** como **Necesario para una primera reserva** hasta que la tarjeta **Usuario** tenga **Reservar y usar las reservas**; no comprueba los otros cinco. Márquelos en la tarjeta **Usuario**, y en la tarjeta **Administrador** si los administradores también reservan, y pruebe después con una segunda cuenta.
 

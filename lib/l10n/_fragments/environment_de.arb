@@ -1,6 +1,6 @@
 {
   "@@locale": "de",
-  "developmentBanner": "Entwicklungs-Space — nichts hier ist echt",
+  "developmentBanner": "Test-Space — nichts hier ist echt",
   "@developmentBanner": {
     "description": "#917 workspace environment: developmentBanner"
   },
@@ -12,23 +12,27 @@
   "@environmentLabel": {
     "description": "#917 workspace environment: environmentLabel"
   },
-  "environmentHint": "Ein Entwicklungsbetrieb sagt das auf jedem Bildschirm und versieht jedes Dokument mit einem Wasserzeichen. Erklären Sie ihn erst dann zur Produktion, wenn die Rechnungen daraus wirklich geschuldet sind.",
+  "environmentHint": "Ein Testbetrieb sagt das auf jedem Bildschirm und versieht jedes Dokument mit einem Wasserzeichen. Erklären Sie ihn erst dann für echt, wenn die Rechnungen daraus wirklich geschuldet sind.",
   "@environmentHint": {
     "description": "#917 workspace environment: environmentHint"
   },
-  "environmentDev": "Entwicklung — zum Ausprobieren",
+  "environmentDev": "Test — zum Ausprobieren",
   "@environmentDev": {
     "description": "#917 workspace environment: environmentDev"
   },
-  "environmentProd": "Produktion — die Rechnungen sind geschuldet",
+  "environmentProd": "Echt — die Rechnungen sind geschuldet",
   "@environmentProd": {
     "description": "#917 workspace environment: environmentProd"
+  },
+  "environmentRealAlone": "Die Rechnungen daraus sind geschuldet",
+  "@environmentRealAlone": {
+    "description": "Under the kind of the workspace in its settings when it is a real one: what that means, without a mark"
   },
   "environmentSaved": "Art des Space gespeichert.",
   "@environmentSaved": {
     "description": "#917 workspace environment: environmentSaved"
   },
-  "environmentProdConfirmTitle": "Diesen Space zur Produktion erklären?",
+  "environmentProdConfirmTitle": "Diesen Space für echt erklären?",
   "@environmentProdConfirmTitle": {
     "description": "#917 workspace environment: environmentProdConfirmTitle"
   },
@@ -36,7 +40,7 @@
   "@environmentProdConfirmBody": {
     "description": "#917 workspace environment: environmentProdConfirmBody"
   },
-  "environmentProdConfirmAction": "Zur Produktion erklären",
+  "environmentProdConfirmAction": "Für echt erklären",
   "@environmentProdConfirmAction": {
     "description": "#917 workspace environment: environmentProdConfirmAction"
   },

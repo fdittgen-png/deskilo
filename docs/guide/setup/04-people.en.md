@@ -84,9 +84,9 @@ You want each role to hold what it needs and nothing else. That is the principle
 | The till | **Lay out the tills**, **Change a price at the till**, **Approve a discount above the limit at the till** |
 | Classes | **See the rosters of classes**, **Check people in to classes** |
 | Documents and figures | **Manage the document library**, **Read the workspace figures** |
-| Two sides of a space | **Deploy to development**, **Enter the production workspace** |
+| Two sides of a space | **Deploy to the test side**, **Enter the real workspace** |
 
-An administrator does not hold **Manage roles & permissions**, **Configure validation policies**, **Edit workspace settings**, **Manage tariffs and billing rules**, **Design the documents**, **Manage integrations**, **Manage the configuration** or **Deploy to production**. A co-owner holds all of them until you untick some. The owner always holds all of them.
+An administrator does not hold **Manage roles & permissions**, **Configure validation policies**, **Edit workspace settings**, **Manage tariffs and billing rules**, **Design the documents**, **Manage integrations**, **Manage the configuration** or **Deploy to the real side**. A co-owner holds all of them until you untick some. The owner always holds all of them.
 
 > **Careful** In a new space the **User** card is empty. The six everyday permissions (**Use the messenger**, **Book and use reservations**, **See the calendar**, **See the member directory**, **See their own account and invoices**, **See the shared documents**) are held only through the matrix or a role. Until you tick them, a member who joins cannot open the plan. The demo shows them already ticked, which hides this. **Setting up this space** shows **What members may do** as **Needed for a first booking** until the **User** card holds **Book and use reservations**; it does not check the five others. Tick them for the **User** card, and for the **Administrator** card if administrators also book, then test with a second account.
 

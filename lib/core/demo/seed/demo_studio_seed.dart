@@ -54,6 +54,6 @@ void seedStudioPeople(FakeWorkspaceRepository space, DateTime today) {
       (demoStudioDaliaMemberId, 'Dalia Okafor'),
       (demoStudioEmilMemberId, 'Emil Brandt'),
     ],
-    dates: {for (final c in customers) c.id: (joined: c.joined, left: c.left != null)},
+    dates: {for (final c in customers) c.id: (joined: c.joined, left: c.left)},
   );
 }

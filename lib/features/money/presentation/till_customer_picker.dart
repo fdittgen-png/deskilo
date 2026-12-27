@@ -10,8 +10,9 @@ import '../../../core/theme/app_spacing.dart';
 import '../../../core/ui/app_sheet.dart';
 import '../../../core/ui/form_kit.dart';
 import '../domain/counter_till.dart' show TillCustomer;
+import 'was_member_text.dart';
 
-/// Asks the sale's customer among [customers], [current] marked.
+/// Asks the sale's customer among those of [customers] a sale can name, [current] marked.
 Future<(TillCustomer?,)?> pickTillCustomer(
   BuildContext context, {
   required List<TillCustomer> customers,
@@ -48,7 +49,7 @@ class _CustomerSheetState extends State<_CustomerSheet> {
     final l10n = context.l10n;
     final shown = [
       for (final c in widget.customers)
-        if (_needle.isEmpty || foldForSearch(c.name).contains(_needle)) c,
+        if (c.offered && (_needle.isEmpty || foldForSearch(c.name).contains(_needle))) c,
     ];
     return Padding(
       padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(context).bottom),
@@ -83,6 +84,10 @@ class _CustomerSheetState extends State<_CustomerSheet> {
                     key: ValueKey('till-customer-${c.id}'),
                     leading: const Icon(Icons.person_outline),
                     title: Text(c.name),
+                    subtitle: switch (wasMemberText(context, c.wasMember)) {
+                      final was? => Text(was),
+                      null => null,
+                    },
                     selected: widget.current?.id == c.id,
                     onTap: () => Navigator.of(context).pop((c,)),
                   ),

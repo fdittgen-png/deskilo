@@ -25,14 +25,14 @@ Vous voulez un endroit pour essayer des choses sans toucher aux vraies réservat
 
 **Étapes**
 
-1. Quand vous créez un espace, laissez coché **Créer la paire développement et production**. Les deux côtés vous appartiennent dès la première seconde.
+1. Quand vous créez un espace, laissez coché **Créer la paire test et réel**. Les deux côtés vous appartiennent dès la première seconde.
 2. Vous avez déjà un espace seul ? Ouvrez [Réglages](app:/settings), allez à **Gouvernance** et touchez **Créer son jumeau**. La configuration est copiée une fois.
 3. À partir de là, les deux côtés sont indépendants. Seul un déploiement fait passer quelque chose de l'un à l'autre.
 
 **Bon à savoir**
 
-- Le côté développement s'appelle **Développement — pour essayer**. Le côté production s'appelle **Production — les factures sont dues**.
-- Tout document imprimé du côté développement porte un filigrane, pour qu'on ne le prenne pas pour un vrai.
+- Le côté test s'appelle **Test — pour essayer**. Le côté réel s'appelle **Réel — les factures sont dues**.
+- Tout document imprimé du côté test porte un filigrane, pour qu'on ne le prenne pas pour un vrai.
 - **Créer son jumeau** n'apparaît que lorsque la fonctionnalité **Paires d'environnements** est activée, et seulement pour le propriétaire. Le déploiement entre les côtés revient aux titulaires des droits de déploiement.
 - Les membres, les réservations, les factures et les paiements ne sont jamais copiés d'un côté à l'autre.
 
@@ -49,7 +49,7 @@ Vous voulez ouvrir un espace du côté dont vous avez besoin. Votre compte voit 
 
 1. Ouvrez [Mes lieux](app:/me/spaces) et repérez l'entreprise.
 2. Touchez **Ouvrir** pour le côté réel, ou **Ouvrir l'entreprise de test** pour le côté où s'entraîner.
-3. Ou ouvrez [Profils](app:/profiles) : la paire forme une seule carte. Touchez-la, puis **Choisir un environnement** entre **DEV** et **PROD**.
+3. Ou ouvrez [Profils](app:/profiles) : la paire forme une seule carte. Touchez-la, puis **Choisir un environnement** entre **Test** et **Réel**.
 
 **Bon à savoir**
 
@@ -75,17 +75,17 @@ Vous allez changer des prix, des règles ou le plan et vous voulez d'abord voir 
 **Bon à savoir**
 
 - L'interrupteur **Type d’espace** dans [Réglages](app:/settings) (sous **Gouvernance**) indique de quel type est un espace. Seuls les propriétaires le voient.
-- Déclarer un espace en production demande **Déclarer cet espace en production ?** — la bannière disparaît et les documents perdent leur filigrane. Les factures déjà émises gardent le filigrane qu'elles avaient.
-- Ne déclarez la production que lorsque les factures qui quittent l'espace sont vraiment dues.
+- Déclarer un espace réel demande **Déclarer cet espace réel ?** — la bannière disparaît et les documents perdent leur filigrane. Les factures déjà émises gardent le filigrane qu'elles avaient.
+- Ne déclarez l'espace réel que lorsque les factures qui quittent l'espace sont vraiment dues.
 - **Décider comme deuxième personne (côté test)** : sur un côté test qui n'a jamais été réel, son propriétaire prend les décisions qui attendent une deuxième personne : une demande, une facture de fournisseur, un paiement, une créance, un avoir. La page nomme qui déciderait du côté réel, et l'historique indique que la décision a été prise seul du côté test. Un espace qui a été réel continue de demander à sa deuxième personne, même après son passage en test.
 - Une facture, une relance ou une commande que vous envoyez par e-mail depuis le côté test vous parvient à vous, jamais au client ni au fournisseur. Son objet commence par [Test], et la page le dit avant l'envoi. Une notification du côté test dit dès le début qu'il s'agit d'un test.
 - Sous l'interrupteur **Type d’espace**, le côté test d'une paire dit ce qu'il contient. **Afficher ici des noms inventés** remplace à l'écran les noms, les adresses et les photos par des inventés, de ce côté seulement ; rien de ce qui est enregistré ne change.
-- Quand vous invitez quelqu'un, vous pouvez choisir s'il accède aussi à l'espace de production : **Espace de test** ou **Espace de production**. Dans les deux cas, il rejoint l'espace de test.
+- Quand vous invitez quelqu'un, vous pouvez choisir s'il accède aussi à l'espace réel : **Donner aussi accès à l'espace réel**. Dans les deux cas, il rejoint l'espace de test.
 
 **Voir aussi:** [Un espace a deux côtés](help:user.advanced.environments)
 
 <!-- anchor: user.advanced.deploy-permissions -->
-### Qui peut déployer et entrer en production
+### Qui peut déployer et entrer du côté réel
 
 **Public:** Propriétaire · Copropriétaire
 
@@ -94,14 +94,14 @@ Vous décidez qui peut toucher au côté réel. Trois permissions de la matrice 
 **Étapes**
 
 1. Ouvrez [Rôles](app:/roles).
-2. Repérez **Entrer dans l'espace de production**, **Déployer en développement** et **Déployer en production**.
+2. Repérez **Entrer dans l'espace réel**, **Déployer vers le côté test** et **Déployer vers le côté réel**.
 3. Activez chacune pour les rôles qui en ont besoin.
 
 **Bon à savoir**
 
-- Les propriétaires et les copropriétaires détiennent les trois. Les administrateurs détiennent **Déployer en développement** et **Entrer dans l'espace de production**. Les membres n'en ont aucune tant que vous ne la leur donnez pas.
-- Qui peut déployer en production peut toujours déployer en développement.
-- Un rôle n'entre côté production que tant qu'il détient **Entrer dans l'espace de production** : une invitation ou une adhésion en production est refusée sinon, et l'app dit pourquoi.
+- Les propriétaires et les copropriétaires détiennent les trois. Les administrateurs détiennent **Déployer vers le côté test** et **Entrer dans l'espace réel**. Les membres n'en ont aucune tant que vous ne la leur donnez pas.
+- Qui peut déployer vers le côté réel peut toujours déployer vers le côté test.
+- Un rôle n'entre du côté réel que tant qu'il détient **Entrer dans l'espace réel** : une invitation ou une adhésion du côté réel est refusée sinon, et l'app dit pourquoi.
 
 **Voir aussi:** [La matrice des rôles](help:user.roles.matrix) · [Déployer entre les côtés](help:user.advanced.deploy)
 
@@ -116,9 +116,9 @@ Vous avez stabilisé la configuration d'un côté et vous voulez que l'autre l'a
 
 1. Placez-vous du côté que vous voulez écrire, et ouvrez [Réglages](app:/settings) → **Gouvernance** → [Déploiement](app:/deployment).
 2. Cochez ce qui doit voyager. Les entités sont regroupées en **Configuration**, **Données de base** et **Rapports** ; ce dont une entité a **besoin** est coché avec elle.
-3. Touchez **Tirer depuis la PROD…** (depuis le côté développement) ou **Tirer depuis la DEV…** (depuis le côté production).
-4. Lisez l'aperçu : **Ce qui change côté production**, ou côté développement. Quand les deux côtés concordent, il indique **Aucun changement**.
-5. Confirmez. La question nomme le côté qui est écrit : **Déployer dans cette DEV ?** ou **Déployer dans cette PROD ?**
+3. Touchez **Tirer depuis le réel…** (depuis le côté test) ou **Tirer depuis le test…** (depuis le côté réel).
+4. Lisez l'aperçu : **Ce qui change côté réel**, ou côté test. Quand les deux côtés concordent, il indique **Aucun changement**.
+5. Confirmez. La question nomme le côté qui est écrit : **Déployer dans cette entreprise de test ?** ou **Déployer dans cette entreprise réelle ?**
 
 **Bon à savoir**
 
@@ -147,7 +147,7 @@ Vous voulez un coup d'œil sur ce que l'espace a facturé et encaissé, et un fi
 
 - **Net** n'est ni un bénéfice ni un solde bancaire. Les paiements lettrés et les paiements reçus se recoupent : ne les additionnez pas.
 - La situation apparaît lorsque la fonctionnalité **Situation de l'espace** est activée.
-- Un espace de développement produit des fichiers marqués DEV : ce ne sont pas les vrais livres.
+- Un espace de test produit des fichiers marqués DEV : ce ne sont pas les vrais livres.
 
 **Voir aussi:** [Rapport de l'espace](help:user.workspace.export.workspace-report)
 
@@ -716,7 +716,7 @@ Les mots que vous rencontrez le plus, et ce qu'ils signifient ici.
 | **Borne** | Une tablette partagée à la porte où les personnes s'enregistrent avec un badge. |
 | Fonctionnalité | Une fonction que le propriétaire active ou désactive pour tout l'espace. |
 | **Rôle** | Ce qu'une personne peut faire dans un espace. Les permissions se règlent par rôle. |
-| **Environnement** | Le côté développement (test) ou le côté production (réel) d'un espace. |
+| **Environnement** | Le côté test ou le côté réel d'un espace. |
 | Jumeau | L'autre côté d'une paire. |
 | **Déploiement** | Faire passer la configuration d'un côté d'une paire à l'autre. |
 | **Assistant** | Un outil d'IA connecté à votre compte, qui n'agit que comme vous l'autorisez. |

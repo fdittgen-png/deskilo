@@ -48,6 +48,7 @@ import '../order_print.dart' show orderDocumentRevision;
 import '../orders/all_at_once_sheet.dart';
 import '../orders/close_rest_sheet.dart';
 import '../orders/counterpart_card.dart';
+import '../orders/counterpart_reason_shown.dart';
 import '../orders/order_advance_card.dart';
 import '../orders/order_dates_parts.dart';
 import '../orders/order_delivery_sheet.dart';
@@ -149,9 +150,13 @@ class _CustomerOrderScreenState extends ConsumerState<CustomerOrderScreen> {
     });
   }
 
+  /// Who else reads the reason that is typed for [order], where it is shared.
+  Widget _reasonShown(String workspaceId, CustomerOrder order) =>
+      CounterpartReasonShown(workspaceId: workspaceId, kind: CounterpartKind.salesOrder, documentId: order.id);
+
   /// Asks for the reason, then cancels; nothing happens when the issuer keeps the order.
   Future<void> _cancel(String workspaceId, CustomerOrder order) async {
-    final reason = await askOrderCancel(context);
+    final reason = await askOrderCancel(context, reader: _reasonShown(workspaceId, order));
     if (reason == null || !mounted) return;
     await _run(workspaceId, (c) => c.cancel(workspaceId, order.id, reason: reason));
   }
@@ -160,6 +165,7 @@ class _CustomerOrderScreenState extends ConsumerState<CustomerOrderScreen> {
   Future<void> _closeRest(String workspaceId, CustomerOrder order, int revision) => showCloseRestSheet(
     context,
     hint: context.l10n.orderRestHintSales,
+    reader: _reasonShown(workspaceId, order),
     maxLength: TextLimits.salesOrderCancelReason,
     close: (_, reason, requestId) async {
       final saves = SavedTables(ref, const ['customer_orders']);
@@ -423,6 +429,7 @@ class _Content extends ConsumerWidget {
             documentId: order.id,
             partyId: order.subjectId,
             revision: order.status == OrderStatus.confirmed && order.movesGoods ? order.current?.revision : null,
+            draftOpen: order.hasOpenChange || order.status == OrderStatus.draft,
           ),
           // what came in before the invoice, and its assignment once there is one
           OrderAdvanceCard(

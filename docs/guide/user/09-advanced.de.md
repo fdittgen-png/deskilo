@@ -25,14 +25,14 @@ Sie möchten einen Ort zum Ausprobieren, ohne die echten Buchungen und Rechnunge
 
 **Schritte**
 
-1. Lassen Sie beim Anlegen eines Space **Das Paar Entwicklung und Produktion anlegen** angehakt. Beide Seiten gehören Ihnen von der ersten Sekunde an.
+1. Lassen Sie beim Anlegen eines Space **Das Paar Test und Echt anlegen** angehakt. Beide Seiten gehören Ihnen von der ersten Sekunde an.
 2. Sie haben schon einen einzelnen Space? Öffnen Sie die [Einstellungen](app:/settings), gehen Sie zu **Governance** und tippen Sie auf **Zwilling anlegen**. Die Konfiguration wird einmal kopiert.
 3. Ab dann sind die beiden Seiten unabhängig. Nur eine Ausrollung bringt etwas von der einen auf die andere.
 
 **Gut zu wissen**
 
-- Die Entwicklungsseite heißt **Entwicklung — zum Ausprobieren**. Die Produktionsseite heißt **Produktion — die Rechnungen sind geschuldet**.
-- Jedes auf der Entwicklungsseite gedruckte Dokument trägt ein Wasserzeichen, damit es nicht mit einem echten verwechselt wird.
+- Die Testseite heißt **Test — zum Ausprobieren**. Die echte Seite heißt **Echt — die Rechnungen sind geschuldet**.
+- Jedes auf der Testseite gedruckte Dokument trägt ein Wasserzeichen, damit es nicht mit einem echten verwechselt wird.
 - **Zwilling anlegen** erscheint nur, wenn die Funktion **Umgebungspaare** eingeschaltet ist, und nur für den Inhaber. Das Ausspielen zwischen den Seiten liegt bei den Inhabern der Deploy-Berechtigungen.
 - Mitglieder, Buchungen, Rechnungen und Zahlungen werden nie zwischen den Seiten kopiert.
 
@@ -49,7 +49,7 @@ Sie möchten einen Space auf der Seite öffnen, die Sie brauchen. Ihr Konto sieh
 
 1. Öffnen Sie [Meine Orte](app:/me/spaces) und suchen Sie den Betrieb.
 2. Tippen Sie auf **Öffnen** für die echte Seite oder auf **Testbetrieb öffnen** für die Seite zum Üben.
-3. Oder öffnen Sie die [Profile](app:/profiles): Das Paar ist eine Karte. Tippen Sie darauf, dann auf **Umgebung wählen** zwischen **DEV** und **PROD**.
+3. Oder öffnen Sie die [Profile](app:/profiles): Das Paar ist eine Karte. Tippen Sie darauf, dann auf **Umgebung wählen** zwischen **Test** und **Echt**.
 
 **Gut zu wissen**
 
@@ -75,17 +75,17 @@ Sie wollen Preise, Regeln oder den Plan ändern und zuerst die Wirkung sehen. Tu
 **Gut zu wissen**
 
 - Der Schalter **Art des Space** in den [Einstellungen](app:/settings) (unter **Governance**) sagt, welche Art ein Space ist. Nur Inhaber sehen ihn.
-- Wenn Sie einen Space zur Produktion erklären, fragt die App **Diesen Space zur Produktion erklären?** — das Banner verschwindet und Dokumente verlieren ihr Wasserzeichen. Bereits ausgestellte Rechnungen behalten das Wasserzeichen, das sie hatten.
-- Erklären Sie einen Space nur dann zur Produktion, wenn die Rechnungen, die ihn verlassen, wirklich geschuldet sind.
+- Wenn Sie einen Space für echt erklären, fragt die App **Diesen Space für echt erklären?** — das Banner verschwindet und Dokumente verlieren ihr Wasserzeichen. Bereits ausgestellte Rechnungen behalten das Wasserzeichen, das sie hatten.
+- Erklären Sie einen Space nur dann für echt, wenn die Rechnungen, die ihn verlassen, wirklich geschuldet sind.
 - **Als zweite Person entscheiden (Testseite)**: Auf einer Testseite, die nie echt war, trifft ihr Inhaber die Entscheidungen, die sonst auf eine zweite Person warten: eine Anfrage, eine Lieferantenrechnung, eine Zahlung, eine Forderung, eine Gutschrift. Die Seite nennt, wer auf der echten Seite entscheiden würde, und der Verlauf hält fest, dass allein auf der Testseite entschieden wurde. Ein Space, der einmal echt war, fragt weiter seine zweite Person, auch nachdem er auf Test umgestellt wurde.
 - Eine Rechnung, eine Mahnung oder eine Bestellung, die Sie von der Testseite per E-Mail senden, geht an Sie, nie an den Kunden oder den Lieferanten. Ihr Betreff beginnt mit [Test], und die Seite sagt es vor dem Senden. Eine Benachrichtigung von der Testseite sagt am Anfang, dass sie ein Test ist.
 - Unter dem Schalter **Art des Space** sagt die Testseite eines Paars, was sie enthält. **Hier erfundene Namen zeigen** ersetzt Namen, Adressen und Fotos auf dem Bildschirm durch erfundene, nur auf dieser Seite; am Gespeicherten ändert sich nichts.
-- Wenn Sie jemanden einladen, können Sie wählen, ob die Person auch den Produktions-Space erreicht: **Testbereich** oder **Produktions-Workspace**. Dem Testspace tritt sie in jedem Fall bei.
+- Wenn Sie jemanden einladen, können Sie wählen, ob die Person auch den echten Space erreicht: **Auch Zugang zum echten Raum geben**. Dem Testspace tritt sie in jedem Fall bei.
 
 **Siehe auch:** [Ein Space hat zwei Seiten](help:user.advanced.environments)
 
 <!-- anchor: user.advanced.deploy-permissions -->
-### Wer ausrollen und in die Produktion darf
+### Wer ausrollen und auf die echte Seite darf
 
 **Zielgruppe:** Inhaber · Mitinhaber
 
@@ -94,14 +94,14 @@ Sie entscheiden, wer die echte Seite anfassen darf. Drei Berechtigungen in der R
 **Schritte**
 
 1. Öffnen Sie die [Rollen](app:/roles).
-2. Suchen Sie **Den Produktionsraum betreten**, **In die Entwicklung ausrollen** und **In die Produktion ausrollen**.
+2. Suchen Sie **Den echten Raum betreten**, **Auf die Testseite ausrollen** und **Auf die echte Seite ausrollen**.
 3. Schalten Sie jede für die Rollen ein, die sie brauchen.
 
 **Gut zu wissen**
 
-- Inhaber und Mitinhaber haben alle drei. Administratoren haben **In die Entwicklung ausrollen** und **Den Produktionsraum betreten**. Mitglieder haben keine, bis Sie sie vergeben.
-- Wer in die Produktion ausrollen darf, darf immer auch in die Entwicklung ausrollen.
-- Eine Rolle betritt die Produktionsseite nur, solange sie **Den Produktionsraum betreten** hat: Eine Einladung oder ein Beitritt in die Produktion wird sonst abgelehnt, und die App sagt warum.
+- Inhaber und Mitinhaber haben alle drei. Administratoren haben **Auf die Testseite ausrollen** und **Den echten Raum betreten**. Mitglieder haben keine, bis Sie sie vergeben.
+- Wer auf die echte Seite ausrollen darf, darf immer auch auf die Testseite ausrollen.
+- Eine Rolle betritt die echte Seite nur, solange sie **Den echten Raum betreten** hat: Eine Einladung oder ein Beitritt zur echten Seite wird sonst abgelehnt, und die App sagt warum.
 
 **Siehe auch:** [Die Rollenmatrix](help:user.roles.matrix) · [Zwischen den Seiten ausrollen](help:user.advanced.deploy)
 
@@ -116,9 +116,9 @@ Sie haben die Konfiguration auf einer Seite festgelegt und möchten, dass die an
 
 1. Stellen Sie sich auf die Seite, in die geschrieben werden soll, und öffnen Sie [Einstellungen](app:/settings) → **Governance** → [Ausrollung](app:/deployment).
 2. Haken Sie an, was mitreisen soll. Die Objekte sind gruppiert als **Konfiguration**, **Stammdaten** und **Berichte**; was ein Objekt **braucht**, wird mit angehakt.
-3. Tippen Sie auf **Aus der PROD holen…** (von der Entwicklungsseite aus) oder **Aus der DEV holen…** (von der Produktionsseite aus).
-4. Lesen Sie die Vorschau: **Was sich auf der Produktionsseite ändert**, oder auf der Entwicklungsseite. Wenn beide Seiten übereinstimmen, steht dort **Keine Änderung**.
-5. Bestätigen Sie. Die Frage nennt die Seite, in die geschrieben wird: **In diese DEV ausrollen?** oder **In diese PROD ausrollen?**
+3. Tippen Sie auf **Vom echten Betrieb holen…** (von der Testseite aus) oder **Vom Testbetrieb holen…** (von der echten Seite aus).
+4. Lesen Sie die Vorschau: **Was sich auf der echten Seite ändert**, oder auf der Testseite. Wenn beide Seiten übereinstimmen, steht dort **Keine Änderung**.
+5. Bestätigen Sie. Die Frage nennt die Seite, in die geschrieben wird: **In diesen Testbetrieb ausrollen?** oder **In diesen echten Betrieb ausrollen?**
 
 **Gut zu wissen**
 
@@ -147,7 +147,7 @@ Sie möchten auf einen Blick sehen, was der Space in Rechnung gestellt und einge
 
 - **Netto** ist weder ein Gewinn noch ein Kontostand. Zugeordnete und eingegangene Zahlungen überschneiden sich, addieren Sie sie also nicht.
 - Die Lage erscheint, wenn die Funktion **Lage des Arbeitsbereichs** eingeschaltet ist.
-- Ein Entwicklungsspace erzeugt mit DEV gekennzeichnete Dateien: Sie sind nicht die echten Bücher.
+- Ein Test-Space erzeugt mit DEV gekennzeichnete Dateien: Sie sind nicht die echten Bücher.
 
 **Siehe auch:** [Workspace-Bericht](help:user.workspace.export.workspace-report)
 
@@ -716,7 +716,7 @@ Die Wörter, denen Sie am häufigsten begegnen, und was sie hier bedeuten.
 | **Kiosk** | Ein gemeinsames Tablet an der Tür, an dem Menschen mit einem Badge einchecken. |
 | Funktion | Eine Funktion, die der Inhaber für den ganzen Space ein- oder ausschaltet. |
 | **Rolle** | Was eine Person in einem Space tun darf. Berechtigungen werden pro Rolle festgelegt. |
-| **Umgebung** | Die Entwicklungsseite (Test) oder die Produktionsseite (echt) eines Space. |
+| **Umgebung** | Die Testseite oder die echte Seite eines Space. |
 | Zwilling | Die andere Seite eines Paars. |
 | **Ausrollung** | Konfiguration von einer Seite eines Paars auf die andere übertragen. |
 | **Assistent** | Ein KI-Werkzeug, das mit Ihrem Konto verbunden ist und nur so handelt, wie Sie es erlauben. |

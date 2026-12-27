@@ -2,12 +2,13 @@
 //
 // #3599 — what I owe, over my open documents on a phone and in the panel beside them at the desk: one sum per currency and
 // never one across currencies; a credit taken off the invoices of the business that issued it only; a credit a business
-// still holds for me said apart; a sum marked late only where an invoice in that currency is.
+// still holds for me said apart; a sum marked late only where an invoice in that currency is, and how much is late under it.
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/privacy/hides_again.dart';
 import '../../../../core/privacy/private_values.dart';
 import '../../../../core/ui/me_kit/me_card.dart';
 import '../../../../core/ui/me_kit/me_entry.dart' show MeStanding;
@@ -33,23 +34,31 @@ class FinancesOwedSummary extends ConsumerStatefulWidget {
   ConsumerState<FinancesOwedSummary> createState() => _OwedState();
 }
 
-class _OwedState extends ConsumerState<FinancesOwedSummary> {
+class _OwedState extends ConsumerState<FinancesOwedSummary> with HidesAgain {
   /// The eye: null follows the privacy choice; true or false is the person's choice for this view.
   bool? _shown;
+
+  @override
+  void hideAgain() {
+    // only what was shown by hand: hidden by hand stays hidden, whatever the privacy choice is
+    if (_shown ?? false) setState(() => _shown = null);
+  }
 
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n, t = MeTokens.of(context), data = widget.data;
     final money = personalFormatOf(context);
     final shown = !widget.hides || (_shown ?? !ref.watch(privateValuesMaskedProvider));
-    final late = data.overdueCurrencies(widget.now);
+    final late = data.overdueByCurrency(widget.now);
     final overdue = data.payable.where((i) => i.overdueAt(widget.now)).length;
+    String amount(String currency, int cents) =>
+        shown ? money.moneyNamed(currency).formatMinor(cents) : l10n.financesAmountMasked(currency);
     MeSum sum(String key, MapEntry<String, int> e, String word, IconData sign, Color color) => MeSum(
       word: word,
       sign: sign,
       color: color,
       amountKey: ValueKey('$key-${e.key}'),
-      amount: shown ? money.moneyNamed(e.key).formatMinor(e.value) : l10n.financesAmountMasked(e.key),
+      amount: amount(e.key, e.value),
       said: shown ? null : l10n.financesAmountHidden,
     );
     return Padding(
@@ -73,7 +82,7 @@ class _OwedState extends ConsumerState<FinancesOwedSummary> {
                         e,
                         l10n.cashHubToPay,
                         Icons.south_east_rounded,
-                        late.contains(e.key) ? t.states.danger : t.states.warning,
+                        late.containsKey(e.key) ? t.states.danger : t.states.warning,
                       ),
                     // #3682 — paid, the business has not confirmed yet: outside To pay
                     for (final e in data.beingValidatedByCurrency.entries)
@@ -84,8 +93,14 @@ class _OwedState extends ConsumerState<FinancesOwedSummary> {
                 ),
                 if (overdue > 0)
                   Text(
-                    l10n.financesOverdueCount(overdue),
+                    [
+                      l10n.financesOverdueCount(overdue),
+                      // where a business does not say what is left to pay, the count stands alone
+                      for (final e in late.entries)
+                        if (e.value > 0) amount(e.key, e.value),
+                    ].join(' · '),
                     key: const ValueKey('finances-overdue'),
+                    semanticsLabel: shown ? null : l10n.financesOverdueHidden(overdue),
                     style: Theme.of(context).textTheme.bodySmall?.copyWith(color: t.states.danger).meSelected,
                   ),
               ],

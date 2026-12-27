@@ -2,59 +2,27 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../../core/l10n/context_l10n.dart';
-import '../../../../core/theme/app_radius.dart';
 import '../../../../core/theme/app_spacing.dart';
-import '../../../../core/theme/app_typography.dart';
-import '../../../../core/theme/status_colors.dart';
+import '../../../../core/ui/kit/test_mark.dart';
 import '../../providers/test_side_providers.dart';
 
-/// A workspace name followed by PROD / DEV, in the colours of the Start page:
-/// green filled says the space is real, orange outlined one to try things in.
-/// Two spaces of one pair carry the same name, so the word is what tells them
-/// apart.
+/// A workspace's name, followed by the mark of a test business when it is one. Two spaces of one pair carry the same
+/// name, so the mark is what tells them apart; a real one stands without any.
 class EnvironmentLabel extends StatelessWidget {
   const EnvironmentLabel(this.name, {required this.isProd, super.key});
   final String name;
   final bool isProd;
 
   @override
-  Widget build(BuildContext context) {
-    final l10n = context.l10n;
-    final brightness = Theme.of(context).brightness;
-    final fill = isProd
-        ? AppEnvironmentColors.productionOf(brightness)
-        : AppEnvironmentColors.developmentOf(brightness);
-    return Row(
-      children: [
-        Flexible(child: Text(name, overflow: TextOverflow.ellipsis)),
-        const SizedBox(width: AppSpacing.sm),
-        Container(
-          key: ValueKey(isProd ? 'env-pill-prod' : 'env-pill-dev'),
-          padding: const EdgeInsets.symmetric(horizontal: AppSpacing.sm, vertical: 2),
-          decoration: BoxDecoration(
-            color: isProd ? fill : Colors.transparent,
-            borderRadius: AppRadius.lgAll,
-            border: isProd
-                ? null
-                : Border.all(color: fill.withValues(alpha: .4)),
-          ),
-          child: Text(
-            isProd
-                ? (l10n.profilesPairProd)
-                : (l10n.profilesPairDev),
-            style: Theme.of(context).textTheme.labelSmall
-                ?.copyWith(
-                  color: isProd
-                      ? AppStatusColors.onSuccessOf(brightness)
-                      : fill,
-                )
-                .strong,
-          ),
-        ),
+  Widget build(BuildContext context) => Row(
+    children: [
+      Flexible(child: Text(name, overflow: TextOverflow.ellipsis)),
+      if (!isProd) ...const [
+        SizedBox(width: AppSpacing.sm),
+        TestMark(key: ValueKey('env-pill-dev')),
       ],
-    );
-  }
+    ],
+  );
 }
 
 /// Where a conversation takes place, on one line; with the mark when that is the test side of a business of mine.

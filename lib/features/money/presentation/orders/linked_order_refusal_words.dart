@@ -15,6 +15,9 @@ enum _Reason {
   document('document'),
   stale('stale'),
   answered('answered'),
+  notOpen('not_open'),
+  draftOpen('draft_open'),
+  noOrder('no_order'),
   unknown('');
 
   const _Reason(this.wire);
@@ -26,8 +29,35 @@ enum _Reason {
   static _Reason of(String? detail) => values.firstWhere((r) => r.wire == detail, orElse: () => unknown);
 }
 
-/// The line named by the detail `line_3_price`.
-final _linePrice = RegExp(r'^line_(\d+)_price$');
+/// What stands against a line, as the detail that names the line ends.
+enum _LineReason {
+  received('received'),
+  billed('billed'),
+  price('price');
+
+  const _LineReason(this.wire);
+
+  /// The reason in the server's word.
+  final String wire;
+
+  /// The reason a detail ends with, or [price].
+  static _LineReason of(String? word) => values.firstWhere((r) => r.wire == word, orElse: () => price);
+}
+
+/// The line named by the details `line_3_price`, `line_3_received` and `line_3_billed:F-77`, with the bill of the last.
+final _line = RegExp(r'^line_(\d+)_(price|received|billed)(?::(.*))?$', dotAll: true);
+
+/// Why a line cannot be handed over or changed, by the detail that names it; null for a detail that names no line.
+String? _lineWords(AppLocalizations l10n, String? details) {
+  final match = _line.firstMatch(details ?? '');
+  final line = match?.group(1);
+  if (match == null || line == null) return null;
+  return switch (_LineReason.of(match.group(2))) {
+    _LineReason.received => l10n.linkedOrderRefusedLineReceived(line),
+    _LineReason.billed => l10n.linkedOrderRefusedLineBilled(line, match.group(3) ?? ''),
+    _LineReason.price => l10n.linkedOrderRefusedLinePrice(line),
+  };
+}
 
 /// What to tell a person whose proposal to a linked business, or whose answer to one, was refused; null for a code of
 /// another subject.
@@ -39,11 +69,16 @@ String? _linkedOrderRefusalWords(AppLocalizations l10n, String code, String? det
       _Reason.copy => l10n.linkedOrderRefusedCopy,
       _ => l10n.linkedOrderRefusedNoLink,
     },
-    DkCode.dkq19 => switch (_linePrice.firstMatch(details ?? '')?.group(1)) {
-      final line? => l10n.linkedOrderRefusedLinePrice(line),
-      _ => reason == _Reason.currency ? l10n.linkedOrderRefusedCurrency : l10n.linkedOrderRefusedDocument,
+    DkCode.dkq19 =>
+      _lineWords(l10n, details) ??
+          (reason == _Reason.currency ? l10n.linkedOrderRefusedCurrency : l10n.linkedOrderRefusedDocument),
+    DkCode.dkq20 => switch (reason) {
+      _Reason.answered => l10n.linkedOrderRefusedAnswered,
+      _Reason.notOpen => l10n.linkedOrderRefusedNotOpen,
+      _Reason.draftOpen => l10n.linkedOrderRefusedDraftOpen,
+      _Reason.noOrder => l10n.linkedOrderRefusedNoOrder,
+      _ => l10n.linkedOrderRefusedStale,
     },
-    DkCode.dkq20 => reason == _Reason.answered ? l10n.linkedOrderRefusedAnswered : l10n.linkedOrderRefusedStale,
     DkCode.dkq21 => l10n.linkedOrderRefusedService,
     _ => null,
   };

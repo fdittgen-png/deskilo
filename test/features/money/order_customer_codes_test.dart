@@ -40,13 +40,24 @@ const _rights = {WorkspacePermission.viewFinances, WorkspacePermission.viewStock
 const CustomerCodesKey _ofMugs = (workspaceId: 'ws-1', customerId: null, itemId: 'i-mugs');
 const CustomerCodesKey _ofLumi = (workspaceId: 'ws-1', customerId: 'c-lumi', itemId: null);
 
-/// The customers Atelier Lumi, Bureau Nord and one archived.
+/// The customers Atelier Lumi, Bureau Nord, Anna Design, who left as a member in March 2026, and one archived.
 FakeBillingCustomerRepository _customers() {
   final repo = FakeBillingCustomerRepository();
   for (final (id, name) in [('c-lumi', 'Atelier Lumi'), ('c-nord', 'Bureau Nord')]) {
     repo.seed('ws-1', BillingParty(subjectId: id, revision: 1, draft: BillingPartyDraft(company: name)));
   }
   return repo
+    ..seed(
+      'ws-1',
+      BillingParty(
+        subjectId: 'm-anna',
+        revision: 1,
+        draft: const BillingPartyDraft(company: 'Anna Design'),
+        status: 'exited',
+        formerMember: true,
+        leftOn: DateTime(2026, 3, 14),
+      ),
+    )
     ..seed('ws-1', const BillingParty(subjectId: 'c-old', revision: 1, archived: true, draft: BillingPartyDraft(company: 'Old House')));
 }
 
@@ -239,6 +250,7 @@ void main() {
 
       await _tap(tester, 'customer-code-customer');
       expect(find.text('Old House'), findsNothing, reason: 'an archived customer is not offered');
+      expect(find.text('Anna Design · Was a member until March 2026'), findsWidgets, reason: 'who left and is a customer');
       await tester.tap(find.text('Bureau Nord').last);
       await tester.pumpAndSettle();
       await _choose(tester, 'customer-code-variant', 'Blue');

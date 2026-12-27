@@ -84,8 +84,8 @@ void main() {
     final prod = dev.copyWith(id: 'ws-prod', environment: 'prod');
     workspace.workspaces..clear()..addAll([dev, prod]);
     await _pump(tester, workspace: workspace, size: const Size(320, 1100));
-    expect(find.text('Development — for trying things out'), findsWidgets);
-    expect(find.text('Production — the invoices are owed'), findsOneWidget);
+    expect(find.text('Test — for trying things out'), findsWidgets);
+    expect(find.text('Real — the invoices are owed'), findsOneWidget);
     expect(find.text(dev.inviteCode), findsNothing);
     final production = find.byKey(const ValueKey('profile-pair-prod-pair-1'));
     await tester.ensureVisible(production);

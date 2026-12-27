@@ -1,34 +1,34 @@
 {
   "@@locale": "de",
-  "deploymentFlowToProd": "In die PROD",
+  "deploymentFlowToProd": "Zum echten Betrieb",
   "@deploymentFlowToProd": {
     "description": "#998 deployment pull: deploymentFlowToProd"
   },
-  "deploymentFlowToDev": "In die DEV",
+  "deploymentFlowToDev": "Zum Testbetrieb",
   "@deploymentFlowToDev": {
     "description": "#998 deployment pull: deploymentFlowToDev"
   },
-  "deploymentFlowFromProd": "Aus der PROD",
+  "deploymentFlowFromProd": "Vom echten Betrieb",
   "@deploymentFlowFromProd": {
     "description": "#998 deployment pull: deploymentFlowFromProd"
   },
-  "deploymentFlowFromDev": "Aus der DEV",
+  "deploymentFlowFromDev": "Vom Testbetrieb",
   "@deploymentFlowFromDev": {
     "description": "#998 deployment pull: deploymentFlowFromDev"
   },
-  "deploymentIntroFromProd": "Sie stehen auf der Entwicklungsseite. Was Sie unten ankreuzen, wird nach einer Vorschau aus dem Produktionszwilling in diesen Raum geholt.",
+  "deploymentIntroFromProd": "Sie stehen auf der Testseite. Was Sie unten ankreuzen, wird nach einer Vorschau aus dem echten Zwilling in diesen Raum geholt.",
   "@deploymentIntroFromProd": {
     "description": "#998 deployment pull: deploymentIntroFromProd"
   },
-  "deploymentIntroFromDev": "Sie stehen auf der Produktionsseite. Was Sie unten ankreuzen, wird nach einer Vorschau aus dem Entwicklungszwilling in diesen Raum geholt.",
+  "deploymentIntroFromDev": "Sie stehen auf der echten Seite. Was Sie unten ankreuzen, wird nach einer Vorschau aus dem Testzwilling in diesen Raum geholt.",
   "@deploymentIntroFromDev": {
     "description": "#998 deployment pull: deploymentIntroFromDev"
   },
-  "deploymentPullFromProd": "Aus der PROD holen…",
+  "deploymentPullFromProd": "Vom echten Betrieb holen…",
   "@deploymentPullFromProd": {
     "description": "#998 deployment pull: deploymentPullFromProd"
   },
-  "deploymentPullFromDev": "Aus der DEV holen…",
+  "deploymentPullFromDev": "Vom Testbetrieb holen…",
   "@deploymentPullFromDev": {
     "description": "#998 deployment pull: deploymentPullFromDev"
   },

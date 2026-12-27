@@ -1,10 +1,10 @@
 {
   "@@locale": "es",
-  "deploymentConfirmTitleDev": "¿Desplegar en este DEV?",
+  "deploymentConfirmTitleDev": "¿Desplegar en este negocio de prueba?",
   "@deploymentConfirmTitleDev": {
     "description": "#1006 deployment confirmation: deploymentConfirmTitleDev"
   },
-  "deploymentConfirmTitleProd": "¿Desplegar en este PROD?",
+  "deploymentConfirmTitleProd": "¿Desplegar en este negocio real?",
   "@deploymentConfirmTitleProd": {
     "description": "#1006 deployment confirmation: deploymentConfirmTitleProd"
   },

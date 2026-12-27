@@ -25,6 +25,7 @@ class SupabaseBillingPartyLinkRepository implements BillingPartyLinkRepository {
         decidedAt: r.dateTimeOrNull('decided_at'),
         revokedAt: r.dateTimeOrNull('revoked_at'),
         business: r.stringOr('business'),
+        autoAccept: LinkAutoAccept.of(r),
       );
 
   static AskedBillingPartyLink _askedOf(JsonReader r) => AskedBillingPartyLink(

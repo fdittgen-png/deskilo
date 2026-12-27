@@ -55,7 +55,7 @@
   "@coloursResetDone": {
     "description": "#1289 colours screen: the reset confirmation"
   },
-  "coloursNeverTheirs": "La marque DesKilo, les couleurs des états de place et le bandeau de production appartiennent au produit, dans chaque espace.",
+  "coloursNeverTheirs": "La marque DesKilo, les couleurs des états de place et le bandeau qui dit si un espace est réel ou de test appartiennent au produit, dans chaque espace.",
   "@coloursNeverTheirs": {
     "description": "#1289 colours screen: what a workspace may never restyle"
   },

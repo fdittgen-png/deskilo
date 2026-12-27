@@ -94,13 +94,22 @@ begin
 
   begin
     select coalesce(jsonb_object_agg(x.ws, x.said), '{}'::jsonb) into v_orders
-      from (select me.workspace_id as ws, jsonb_build_object('count', count(*), 'since', min(o.proposed_at)) as said
+      from (select me.workspace_id as ws, jsonb_build_object('count', count(*), 'since', min(w.since)) as said
               from public.members me
               cross join lateral public.interworkspace_rights(me.workspace_id) r
-              join public.interworkspace_orders o on o.state = 'proposed'
+              cross join lateral (
+                select o.proposed_at as since from public.interworkspace_orders o
+                 where o.state = 'proposed'
                    and (r.sells and o.workspace_id = me.workspace_id and o.origin = 'purchase_order'
                         or r.buys and o.buyer_workspace_id = me.workspace_id and o.origin <> 'purchase_order')
                    and public.interworkspace_stands(o) and public.interworkspace_current(o)
+                union all
+                -- a wish the seller took into its draft was answered
+                select c.made_at from public.interworkspace_changes c join public.interworkspace_orders o on o.id = c.order_id
+                 where c.state = 'pending' and c.agreed_at is null and o.state = 'linked'
+                   and (r.sells and o.workspace_id = me.workspace_id and c.side = 'buyer'
+                        or r.buys and o.buyer_workspace_id = me.workspace_id and c.side = 'seller')
+                   and public.interworkspace_tells(o)) w
              where me.user_id = auth.uid() and me.status = 'active'
              group by 1) x;
   exception when sqlstate 'P0001' or sqlstate '22023' or sqlstate '42501' then

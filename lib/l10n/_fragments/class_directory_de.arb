@@ -13,7 +13,7 @@
   "classFilterNone": "Kein Kurs passt zu diesen Filtern.",
   "classBookedTitle": "Ihr Platz ist gebucht",
   "classBookedZone": "Zeiten in der Zeitzone des Betriebs ({zone})",
-  "classAddToCalendar": "Zu meinem Kalender hinzufügen",
+  "classAddToCalendar": "In den Kalender dieses Geräts eintragen",
   "classBuyAction": "Für diesen Kurs kaufen",
   "classBuyTitle": "Einen Platz in diesem Kurs kaufen",
   "classBuySeller": "Verkäufer: {seller}",
