@@ -6280,7 +6280,7 @@
   "consentPushTitle": "Notifiche push",
   "consentReadInHelp": "Leggi nell'aiuto",
   "consentReadOnWiki": "Leggi nella guida online",
-  "consentRetentionBody": "Finché è membro. Quando lascia uno spazio e cancella, i suoi messaggi in quello spazio spariscono, e il suo profilo se ne va con il suo ultimo spazio. I documenti contabili restano per il periodo legale di conservazione: il registro per identificativo, le fatture così come sono state emesse.",
+  "consentRetentionBody": "Finché è membro. Quando lascia uno spazio e cancella, i suoi messaggi in quello spazio spariscono, e il suo profilo se ne va quando nient’altro di suo ne ha bisogno. I documenti contabili restano per il periodo legale di conservazione: il registro per identificativo, le fatture così come sono state emesse.",
   "consentRetentionTitle": "Per quanto tempo",
   "consentReviewBody": "Questo testo resta disponibile in Impostazioni → Privacy e dati, nell'aiuto dell'app (Privacy) e nella guida utente online. Una modifica del testo richiede di nuovo la sua accettazione.",
   "consentReviewHint": "Il testo che ha accettato, con la data — lo rilegga quando vuole.",
@@ -10102,6 +10102,12 @@
   "@erasurePreviewTitle": {
     "description": "#1915 rights requests: erasurePreviewTitle"
   },
+  "erasureProfileCleared": "Il profilo viene cancellato quando lei cancella i suoi dati nella sua ultima attività e nient’altro ne ha bisogno.",
+  "erasureProfileInvoices": "Lei ha ricevuto un accesso a delle fatture.",
+  "erasureProfileMember": "Lei è membro di {business}.",
+  "erasureProfileOther": "Qualcos’altro di suo ne ha bisogno.",
+  "erasureProfilePaused": "La sua iscrizione a {business} è in pausa.",
+  "erasureProfileRequest": "Una sua richiesta di adesione a un’attività attende la risposta.",
   "erasureStoreAbsences": "Le sue assenze e richieste di assenza",
   "erasureStoreAccounts": "Fatture e registro — prova contabile, conservata per il periodo di legge; i documenti emessi non vengono riscritti",
   "@erasureStoreAccounts": {
@@ -10130,7 +10136,7 @@
   "@erasureStoreMembership": {
     "description": "#1915 rights requests: erasureStoreMembership"
   },
-  "erasureStoreMessages": "Messaggi che ha inviato",
+  "erasureStoreMessages": "Messaggi che ha inviato in questa attività",
   "@erasureStoreMessages": {
     "description": "#1915 rights requests: erasureStoreMessages"
   },
@@ -10146,7 +10152,7 @@
   "@erasureStorePastBookings": {
     "description": "#1915 rights requests: erasureStorePastBookings"
   },
-  "erasureStoreProfile": "Il suo profilo (se è la sua ultima attività)",
+  "erasureStoreProfile": "Il suo profilo: nome, contatti, indirizzo, compleanno, numeri e foto",
   "@erasureStoreProfile": {
     "description": "#1915 rights requests: erasureStoreProfile"
   },
@@ -12733,6 +12739,17 @@
   "@firstPlanHelper": {
     "description": "under the choice of plan of a person the desk adds"
   },
+  "floorSiteBetween": "{site}, dal {from} al {to}",
+  "floorSiteDayAhead": "Un piano cambia sede oggi o in un giorno passato. Scelga un giorno precedente.",
+  "floorSiteDayClosed": "I libri sono chiusi per quel giorno. Il primo giorno aperto è il {day}.",
+  "floorSiteDayMissing": "Indichi da quale giorno.",
+  "floorSiteEarlier": "Sedi precedenti",
+  "floorSiteFrom": "Da quando?",
+  "floorSiteFromHelp": "Quanto precede quel giorno resta alla vecchia sede: i suoi costi e le sue prenotazioni.",
+  "floorSiteKnownFrom": "Noto dal {day}. La sede prima di quel giorno non è stata registrata.",
+  "floorSiteMoveFailed": "Il piano non è stato spostato. Riprovi.",
+  "floorSiteMoveTitle": "{floor} passa a {site}",
+  "floorSiteUntil": "{site}, fino al {to}",
   "foreignSiteInvoicesEmpty": "Nessuna fattura è stata emessa da una sede di questo tipo.",
   "@foreignSiteInvoicesEmpty": {
     "description": "That list when it is empty"
@@ -20502,17 +20519,14 @@
   "@navigationTitle": {
     "description": "#969 navigation style: navigationTitle"
   },
-  "negotiationActiveSince": "Le sue condizioni si applicano da {month}.",
   "negotiationAddService": "Aggiungi un servizio",
   "@negotiationAddService": {
     "description": "price table of a proposal: brings a row for a service or a package"
   },
   "negotiationCardTitle": "I miei prezzi negoziati",
-  "negotiationDefaultColumn": "Tariffa",
   "negotiationDiscount": "Sconto sui supplementi",
   "negotiationFee": "Quota mensile",
   "negotiationKeepCurrent": "Mantieni attuale",
-  "negotiationMineColumn": "Le mie",
   "negotiationNewDiscount": "Nuovo sconto",
   "@negotiationNewDiscount": {
     "description": "price table of a proposal: the field with the proposed discount in percent"
@@ -20521,7 +20535,6 @@
   "@negotiationNewPrice": {
     "description": "price table of a proposal: the field with the proposed price; the word on VAT follows it"
   },
-  "negotiationNextFrom": "Nuove condizioni sono confermate e iniziano a {month}.",
   "negotiationNotProposed": "La proposta non è stata inviata. Resta valido quanto concordato.",
   "negotiationNothingDiffers": "Ancora nulla differisce dalla tariffa.",
   "@negotiationNothingDiffers": {
@@ -21468,6 +21481,28 @@
       }
     }
   },
+  "ownPricesAgreement": "Accordo",
+  "ownPricesAsOf": "Prezzi al {day}.",
+  "ownPricesDiscount": "Uno sconto del {rate} su posti e accessori è già detratto.",
+  "ownPricesEveryMonth": "Ogni mese",
+  "ownPricesFree": "Gratuito",
+  "ownPricesHalfDays": "{count, plural, one{1 mezza giornata in {month} ({share} dei giorni aperti)} other{{count} mezze giornate in {month} ({share} dei giorni aperti)}}",
+  "ownPricesIncluded": "Incluso",
+  "ownPricesNext": "Un nuovo accordo è confermato e vale dal {day}.",
+  "ownPricesNotRead": "Il documento non è stato creato: non è stato possibile leggere i prezzi di questo membro.",
+  "ownPricesNotSet": "Non fissato",
+  "ownPricesOnUse": "Solo se usato",
+  "ownPricesOverview": "Panoramica dei prezzi",
+  "ownPricesPlaces": "Prenotazione per intero: {names}",
+  "ownPricesSince": "Questi prezzi valgono dal {day}.",
+  "ownPricesWhenAccessory": "per mezza giornata in un posto che lo ha",
+  "ownPricesWhenExtra": "per mezza giornata oltre quelle incluse",
+  "ownPricesWhenPackage": "{days, plural, one{per 1 giorno, all’acquisto} other{per {days} giorni, all’acquisto}}",
+  "ownPricesWhenPlace": "per mezza giornata, prenotato per intero",
+  "ownPricesWhenService": "ogni volta che lo prendi",
+  "ownPricesWithSalesTax": "I prezzi includono l’imposta sulle vendite.",
+  "ownPricesWithVat": "I prezzi includono l’IVA.",
+  "ownPricesWithoutVat": "Non si applica l’IVA.",
   "partialDeliveryAllow": "Consentita",
   "partialDeliveryField": "Consegna parziale",
   "partialDeliveryInherit": "Ereditato",
@@ -22870,7 +22905,7 @@
       }
     }
   },
-  "privacyEraseHint": "Annulla le sue prenotazioni, svuota i suoi messaggi, cancella il suo profilo. I documenti contabili restano per la conservazione legale, per id, non per nome (art. 17).",
+  "privacyEraseHint": "Annulla le sue prenotazioni, elimina i suoi messaggi in quell’attività e cancella il suo profilo quando nient’altro ne ha bisogno. I documenti contabili restano per la conservazione legale, per id, non per nome (art. 17).",
   "@privacyEraseHint": {
     "description": "#719 - privacy & data"
   },
@@ -25117,6 +25152,7 @@
   "recordHoldsOldServer": "I blocchi e l’assegnazione di una politica non sono disponibili qui: prima va aggiornato il server dell’attività.",
   "recordHoldsTitle": "Blocchi in vigore",
   "recordJoinAccessEnds": "Se qualcuno aveva accesso alle fatture di {name}, quell’accesso termina.",
+  "recordJoinApart": "Resta nella scheda che va via: {fields}. Quella che resta ha un accesso proprio, e solo quella persona compila il suo profilo.",
   "recordJoinChanged": "Una delle schede è stata modificata nel frattempo. Ora sono così: le controlli e le unisca di nuovo.",
   "recordJoinChooseOther": "Scegliere un’altra scheda",
   "recordJoinChooseTitle": "Quale scheda è anche {name}?",
@@ -25159,7 +25195,7 @@
   "recordJoinReasonBothLogin": "Entrambe hanno un proprio accesso. Due accessi non possono diventare uno: le schede restano separate.",
   "recordJoinReasonClientRecord": "Una delle due ha fascicoli che Lei non può leggere. Chieda a chi può farlo.",
   "recordJoinReasonDecisionOpen": "Una richiesta della scheda che confluisce attende una decisione. Prima la decida.",
-  "recordJoinReasonDetailsNotSeen": "Lei non vede tutti i dati da confrontare. Chieda a chi vede entrambe le schede per intero.",
+  "recordJoinReasonDetailsNotSeen": "Lei non vede tutti i dati da confrontare. Chieda a un proprietario o a chi vede entrambe le schede per intero.",
   "recordJoinReasonHireOpen": "La scheda che confluisce ha noleggiato una sala per un giorno futuro. Attenda che sia passato o annulli il noleggio.",
   "recordJoinReasonJoined": "Una delle due è già unita a un’altra scheda. Scelga la scheda in cui è confluita, oppure la separi prima.",
   "recordJoinReasonLegalHold": "Qualcosa in una delle schede deve restare invariato per legge. Questo vincolo deve prima terminare.",
@@ -25182,6 +25218,7 @@
   "recordJoinRefused": "{name} per ora non può restare:",
   "recordJoinSame": "Le due schede contengono gli stessi dati.",
   "recordJoinSearch": "Cercare per nome o numero",
+  "recordJoinTakes": "Ripreso dalla scheda che va via, perché quella che resta non ne ha: {fields}.",
   "recordJoinTitle": "Unire due schede",
   "recordJoinUsed": "{table, select, session_entitlements{una tessera} session_bookings{una prenotazione di lezione} session_enrolments{un corso} session_subscriptions{un abbonamento} reservations{un posto prenotato} standalone_invoice_drafts{una bozza di fattura} customer_quotes{un preventivo} customer_orders{un ordine} customer_contacts{una persona di contatto} customer_addresses{un indirizzo} customer_item_codes{un codice articolo} other{un altro elemento}}",
   "recordJoinWhatHappens": "Che cosa succede",
@@ -26740,6 +26777,7 @@
   "@reportFieldMeaningDepositInvoice": {
     "description": "report guide: meaning of deposit_invoice"
   },
+  "reportFieldMeaningDocumentTitle": "Titolo dei prezzi di un membro: Accordo quando ne è confermato uno, prima Panoramica dei prezzi",
   "reportFieldMeaningDueDate": "La data di scadenza",
   "@reportFieldMeaningDueDate": {
     "description": "#966 report guide: meaning of due_date"
@@ -26764,6 +26802,7 @@
   "@reportFieldMeaningIban": {
     "description": "#966 report guide: meaning of iban"
   },
+  "reportFieldMeaningIncludedItems": "Ciò che è incluso per il membro, una riga ciascuno",
   "reportFieldMeaningInsurance": "La dicitura dell'assicurazione professionale",
   "@reportFieldMeaningInsurance": {
     "description": "#966 report guide: meaning of insurance"
@@ -26793,10 +26832,12 @@
   "@reportFieldMeaningMember": {
     "description": "#966 report guide: meaning of member"
   },
+  "reportFieldMeaningMonthlyPrices": "Ciò che il membro deve ogni mese, una riga ciascuno",
   "reportFieldMeaningNetTotal": "Il totale senza IVA",
   "@reportFieldMeaningNetTotal": {
     "description": "#966 report guide: meaning of net_total"
   },
+  "reportFieldMeaningNextTerms": "L’accordo confermato che non è ancora iniziato",
   "reportFieldMeaningNumber": "Il numero del documento",
   "@reportFieldMeaningNumber": {
     "description": "#966 report guide: meaning of number"
@@ -26853,6 +26894,7 @@
   "@reportFieldMeaningPeriodYear": {
     "description": "#1002 report placeholders: reportFieldMeaningPeriodYear"
   },
+  "reportFieldMeaningPriceBasis": "Se i prezzi includono l’imposta",
   "reportFieldMeaningProforma": "Vero su una proforma",
   "@reportFieldMeaningProforma": {
     "description": "#966 report guide: meaning of proforma"
@@ -26997,6 +27039,8 @@
   "@reportFieldMeaningTaxRules": {
     "description": "Report guide: meaning of tax_rules"
   },
+  "reportFieldMeaningTermsDiscount": "Lo sconto dell’accordo del membro, già detratto",
+  "reportFieldMeaningTermsFrom": "Il giorno da cui valgono i prezzi di un membro",
   "reportFieldMeaningTotal": "L'importo dovuto, tutto compreso",
   "@reportFieldMeaningTotal": {
     "description": "#966 report guide: meaning of total"
@@ -27037,6 +27081,7 @@
   "@reportFieldMeaningUsageUsedHalfDays": {
     "description": "#966 report guide: meaning of usage_used_half_days"
   },
+  "reportFieldMeaningUsePrices": "Ciò che il membro paga solo se usato, con unità e occasione, una riga ciascuno",
   "reportFieldMeaningVat": "L'IVA per aliquota — un ciclo",
   "@reportFieldMeaningVat": {
     "description": "#966 report guide: meaning of vat"

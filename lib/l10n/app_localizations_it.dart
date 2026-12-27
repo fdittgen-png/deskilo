@@ -12670,7 +12670,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get consentRetentionBody =>
-      'Finché è membro. Quando lascia uno spazio e cancella, i suoi messaggi in quello spazio spariscono, e il suo profilo se ne va con il suo ultimo spazio. I documenti contabili restano per il periodo legale di conservazione: il registro per identificativo, le fatture così come sono state emesse.';
+      'Finché è membro. Quando lascia uno spazio e cancella, i suoi messaggi in quello spazio spariscono, e il suo profilo se ne va quando nient’altro di suo ne ha bisogno. I documenti contabili restano per il periodo legale di conservazione: il registro per identificativo, le fatture così come sono state emesse.';
 
   @override
   String get consentRetentionTitle => 'Per quanto tempo';
@@ -19483,6 +19483,31 @@ class AppLocalizationsIt extends AppLocalizations {
   String get erasurePreviewTitle => 'Cosa fa qui la cancellazione';
 
   @override
+  String get erasureProfileCleared =>
+      'Il profilo viene cancellato quando lei cancella i suoi dati nella sua ultima attività e nient’altro ne ha bisogno.';
+
+  @override
+  String get erasureProfileInvoices =>
+      'Lei ha ricevuto un accesso a delle fatture.';
+
+  @override
+  String erasureProfileMember(String business) {
+    return 'Lei è membro di $business.';
+  }
+
+  @override
+  String get erasureProfileOther => 'Qualcos’altro di suo ne ha bisogno.';
+
+  @override
+  String erasureProfilePaused(String business) {
+    return 'La sua iscrizione a $business è in pausa.';
+  }
+
+  @override
+  String get erasureProfileRequest =>
+      'Una sua richiesta di adesione a un’attività attende la risposta.';
+
+  @override
   String get erasureStoreAbsences => 'Le sue assenze e richieste di assenza';
 
   @override
@@ -19522,7 +19547,8 @@ class AppLocalizationsIt extends AppLocalizations {
       'La riga di iscrizione — collega i dati conservati; pseudonima, non anonima';
 
   @override
-  String get erasureStoreMessages => 'Messaggi che ha inviato';
+  String get erasureStoreMessages =>
+      'Messaggi che ha inviato in questa attività';
 
   @override
   String get erasureStoreOpenBookings => 'Prenotazioni aperte — annullate';
@@ -19537,7 +19563,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get erasureStoreProfile =>
-      'Il suo profilo (se è la sua ultima attività)';
+      'Il suo profilo: nome, contatti, indirizzo, compleanno, numeri e foto';
 
   @override
   String get errorOffline =>
@@ -24383,6 +24409,51 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get firstPlanHelper =>
       'La persona inizia con questo piano. Può cambiarlo in seguito.';
+
+  @override
+  String floorSiteBetween(String site, String from, String to) {
+    return '$site, dal $from al $to';
+  }
+
+  @override
+  String get floorSiteDayAhead =>
+      'Un piano cambia sede oggi o in un giorno passato. Scelga un giorno precedente.';
+
+  @override
+  String floorSiteDayClosed(String day) {
+    return 'I libri sono chiusi per quel giorno. Il primo giorno aperto è il $day.';
+  }
+
+  @override
+  String get floorSiteDayMissing => 'Indichi da quale giorno.';
+
+  @override
+  String get floorSiteEarlier => 'Sedi precedenti';
+
+  @override
+  String get floorSiteFrom => 'Da quando?';
+
+  @override
+  String get floorSiteFromHelp =>
+      'Quanto precede quel giorno resta alla vecchia sede: i suoi costi e le sue prenotazioni.';
+
+  @override
+  String floorSiteKnownFrom(String day) {
+    return 'Noto dal $day. La sede prima di quel giorno non è stata registrata.';
+  }
+
+  @override
+  String get floorSiteMoveFailed => 'Il piano non è stato spostato. Riprovi.';
+
+  @override
+  String floorSiteMoveTitle(String floor, String site) {
+    return '$floor passa a $site';
+  }
+
+  @override
+  String floorSiteUntil(String site, String to) {
+    return '$site, fino al $to';
+  }
 
   @override
   String get foreignSiteInvoicesEmpty =>
@@ -39111,18 +39182,10 @@ class AppLocalizationsIt extends AppLocalizations {
   String get navigationTitle => 'Navigazione';
 
   @override
-  String negotiationActiveSince(String month) {
-    return 'Le sue condizioni si applicano da $month.';
-  }
-
-  @override
   String get negotiationAddService => 'Aggiungi un servizio';
 
   @override
   String get negotiationCardTitle => 'I miei prezzi negoziati';
-
-  @override
-  String get negotiationDefaultColumn => 'Tariffa';
 
   @override
   String get negotiationDiscount => 'Sconto sui supplementi';
@@ -39134,18 +39197,10 @@ class AppLocalizationsIt extends AppLocalizations {
   String get negotiationKeepCurrent => 'Mantieni attuale';
 
   @override
-  String get negotiationMineColumn => 'Le mie';
-
-  @override
   String get negotiationNewDiscount => 'Nuovo sconto';
 
   @override
   String get negotiationNewPrice => 'Nuovo prezzo';
-
-  @override
-  String negotiationNextFrom(String month) {
-    return 'Nuove condizioni sono confermate e iniziano a $month.';
-  }
 
   @override
   String get negotiationNotProposed =>
@@ -41361,6 +41416,101 @@ class AppLocalizationsIt extends AppLocalizations {
   String overviewUnpinTile(String title) {
     return 'Sblocchi $title';
   }
+
+  @override
+  String get ownPricesAgreement => 'Accordo';
+
+  @override
+  String ownPricesAsOf(String day) {
+    return 'Prezzi al $day.';
+  }
+
+  @override
+  String ownPricesDiscount(String rate) {
+    return 'Uno sconto del $rate su posti e accessori è già detratto.';
+  }
+
+  @override
+  String get ownPricesEveryMonth => 'Ogni mese';
+
+  @override
+  String get ownPricesFree => 'Gratuito';
+
+  @override
+  String ownPricesHalfDays(int count, String month, String share) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count mezze giornate in $month ($share dei giorni aperti)',
+      one: '1 mezza giornata in $month ($share dei giorni aperti)',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get ownPricesIncluded => 'Incluso';
+
+  @override
+  String ownPricesNext(String day) {
+    return 'Un nuovo accordo è confermato e vale dal $day.';
+  }
+
+  @override
+  String get ownPricesNotRead =>
+      'Il documento non è stato creato: non è stato possibile leggere i prezzi di questo membro.';
+
+  @override
+  String get ownPricesNotSet => 'Non fissato';
+
+  @override
+  String get ownPricesOnUse => 'Solo se usato';
+
+  @override
+  String get ownPricesOverview => 'Panoramica dei prezzi';
+
+  @override
+  String ownPricesPlaces(String names) {
+    return 'Prenotazione per intero: $names';
+  }
+
+  @override
+  String ownPricesSince(String day) {
+    return 'Questi prezzi valgono dal $day.';
+  }
+
+  @override
+  String get ownPricesWhenAccessory =>
+      'per mezza giornata in un posto che lo ha';
+
+  @override
+  String get ownPricesWhenExtra => 'per mezza giornata oltre quelle incluse';
+
+  @override
+  String ownPricesWhenPackage(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'per $days giorni, all’acquisto',
+      one: 'per 1 giorno, all’acquisto',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get ownPricesWhenPlace => 'per mezza giornata, prenotato per intero';
+
+  @override
+  String get ownPricesWhenService => 'ogni volta che lo prendi';
+
+  @override
+  String get ownPricesWithSalesTax =>
+      'I prezzi includono l’imposta sulle vendite.';
+
+  @override
+  String get ownPricesWithVat => 'I prezzi includono l’IVA.';
+
+  @override
+  String get ownPricesWithoutVat => 'Non si applica l’IVA.';
 
   @override
   String get partialDeliveryAllow => 'Consentita';
@@ -44602,7 +44752,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get privacyEraseHint =>
-      'Annulla le sue prenotazioni, svuota i suoi messaggi, cancella il suo profilo. I documenti contabili restano per la conservazione legale, per id, non per nome (art. 17).';
+      'Annulla le sue prenotazioni, elimina i suoi messaggi in quell’attività e cancella il suo profilo quando nient’altro ne ha bisogno. I documenti contabili restano per la conservazione legale, per id, non per nome (art. 17).';
 
   @override
   String privacyEraseNamed(String business) {
@@ -49397,6 +49547,11 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String recordJoinApart(String fields) {
+    return 'Resta nella scheda che va via: $fields. Quella che resta ha un accesso proprio, e solo quella persona compila il suo profilo.';
+  }
+
+  @override
   String get recordJoinChanged =>
       'Una delle schede è stata modificata nel frattempo. Ora sono così: le controlli e le unisca di nuovo.';
 
@@ -49675,7 +49830,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get recordJoinReasonDetailsNotSeen =>
-      'Lei non vede tutti i dati da confrontare. Chieda a chi vede entrambe le schede per intero.';
+      'Lei non vede tutti i dati da confrontare. Chieda a un proprietario o a chi vede entrambe le schede per intero.';
 
   @override
   String get recordJoinReasonHireOpen =>
@@ -49763,6 +49918,11 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get recordJoinSearch => 'Cercare per nome o numero';
+
+  @override
+  String recordJoinTakes(String fields) {
+    return 'Ripreso dalla scheda che va via, perché quella che resta non ne ha: $fields.';
+  }
 
   @override
   String get recordJoinTitle => 'Unire due schede';
@@ -52965,6 +53125,10 @@ class AppLocalizationsIt extends AppLocalizations {
       'Vero su una fattura di acconto';
 
   @override
+  String get reportFieldMeaningDocumentTitle =>
+      'Titolo dei prezzi di un membro: Accordo quando ne è confermato uno, prima Panoramica dei prezzi';
+
+  @override
   String get reportFieldMeaningDueDate => 'La data di scadenza';
 
   @override
@@ -52984,6 +53148,10 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get reportFieldMeaningIban => 'L\'IBAN del conto';
+
+  @override
+  String get reportFieldMeaningIncludedItems =>
+      'Ciò che è incluso per il membro, una riga ciascuno';
 
   @override
   String get reportFieldMeaningInsurance =>
@@ -53014,7 +53182,15 @@ class AppLocalizationsIt extends AppLocalizations {
   String get reportFieldMeaningMember => 'Il nome visualizzato del membro';
 
   @override
+  String get reportFieldMeaningMonthlyPrices =>
+      'Ciò che il membro deve ogni mese, una riga ciascuno';
+
+  @override
   String get reportFieldMeaningNetTotal => 'Il totale senza IVA';
+
+  @override
+  String get reportFieldMeaningNextTerms =>
+      'L’accordo confermato che non è ancora iniziato';
 
   @override
   String get reportFieldMeaningNumber => 'Il numero del documento';
@@ -53067,6 +53243,9 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get reportFieldMeaningPeriodYear => 'L\'anno del periodo';
+
+  @override
+  String get reportFieldMeaningPriceBasis => 'Se i prezzi includono l’imposta';
 
   @override
   String get reportFieldMeaningProforma => 'Vero su una proforma';
@@ -53215,6 +53394,14 @@ class AppLocalizationsIt extends AppLocalizations {
       'Le regole fiscali datate fissate all’emissione, una riga per regola';
 
   @override
+  String get reportFieldMeaningTermsDiscount =>
+      'Lo sconto dell’accordo del membro, già detratto';
+
+  @override
+  String get reportFieldMeaningTermsFrom =>
+      'Il giorno da cui valgono i prezzi di un membro';
+
+  @override
   String get reportFieldMeaningTotal => 'L\'importo dovuto, tutto compreso';
 
   @override
@@ -53249,6 +53436,10 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get reportFieldMeaningUsageUsedHalfDays => 'Mezze giornate usate';
+
+  @override
+  String get reportFieldMeaningUsePrices =>
+      'Ciò che il membro paga solo se usato, con unità e occasione, una riga ciascuno';
 
   @override
   String get reportFieldMeaningVat => 'L\'IVA per aliquota — un ciclo';

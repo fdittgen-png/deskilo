@@ -207,7 +207,7 @@ select ok((select not (j -> 'differs' ?| array['last_name', 'phone', 'email']) f
 select ok(pg_temp.preview(203, 302, 1) -> 'differs' -> 'last_name' ->> 'one' = 'Secret', 'who reads personal data sees it');
 select is((select jsonb_build_array(j -> 'one_stays' -> 'open', j -> 'one_stays' -> 'stay' -> 'invoices') from less), '[null, null]'::jsonb, 'open amounts and numbers of invoices are not shown without the finances');
 select is(pg_temp.preview(203, 302, 1) -> 'one_stays' -> 'stay' ->> 'invoices', '1', 'and are shown with them');
-select is((select j -> 'one_stays' ->> 'revision' from less), pg_temp.preview(203, 302, 1) -> 'one_stays' ->> 'revision', 'the revision is the same for both');
+select is((select j -> 'one_stays' -> 'revision' from less), 'null'::jsonb, 'where a detail that decides is not shown there is no revision: it would change with what is hidden');
 -- a detail that decides and is not read
 create function pg_temp.why(p_stays int, p_goes int, p_as int) returns jsonb language sql as $$
   select pg_temp.preview(p_stays, p_goes, p_as) -> 'one_stays' -> 'refused';

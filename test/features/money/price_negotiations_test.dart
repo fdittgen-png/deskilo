@@ -88,7 +88,7 @@ void main() {
     }).negotiated, isNull);
   });
 
-  testWidgets('the Documents face shows my deal beside the tariff, and who '
+  testWidgets('the Documents face shows my own prices in their groups, and who '
       'can see it', (tester) async {
     final money = DemoMoney()..negotiations['member-1'] = _deal;
     await pumpFaces(tester, money: money);
@@ -97,18 +97,18 @@ void main() {
     await tester.scrollUntilVisible(card, 200,
         scrollable: find.byType(Scrollable).first);
     expect(card, findsOneWidget);
-    // Fee: tariff struck through, mine in bold; overage untouched.
-    expect(find.descendant(of: find.byKey(const ValueKey('negotiation-row-fee')),
-        matching: find.text('€150.00')), findsOneWidget);
-    expect(find.descendant(of: find.byKey(const ValueKey('negotiation-row-fee')),
-        matching: find.text('€250.00')), findsOneWidget);
-    expect(find.descendant(
-        of: find.byKey(const ValueKey('negotiation-row-overage')),
-        matching: find.text('—')), findsOneWidget);
-    expect(find.descendant(
-        of: find.byKey(const ValueKey('negotiation-row-discount')),
-        matching: find.text('10%')), findsOneWidget);
-    expect(find.textContaining('applies since May 2026'), findsOneWidget);
+    // What is owed every month is my own fee, and nothing of the catalogue stands beside it.
+    Finder inRow(String id, String text) =>
+        find.descendant(of: find.byKey(ValueKey('own-price-$id')), matching: find.text(text));
+    expect(find.descendant(of: find.byKey(const ValueKey('own-prices-monthly')), matching: find.text('Every month')),
+        findsOneWidget);
+    expect(inRow('fee', '€150.00'), findsOneWidget);
+    expect(inRow('fee', '€250.00'), findsNothing);
+    expect(find.descendant(of: find.byKey(const ValueKey('own-prices-use')), matching: find.text('Only when used')),
+        findsOneWidget);
+    expect(inRow('extra', 'per half-day beyond the included ones'), findsOneWidget);
+    expect(find.textContaining('A discount of 10%'), findsOneWidget);
+    expect(find.text('These prices apply since May 1, 2026.'), findsOneWidget);
 
     await tester.tap(find.byKey(const ValueKey('negotiation-who-can-see')));
     await tester.pumpAndSettle();
@@ -127,8 +127,8 @@ void main() {
     await face(tester, MoneyFace.documents);
     final next = find.byKey(const ValueKey('negotiation-next'));
     await tester.scrollUntilVisible(next, 200, scrollable: find.byType(Scrollable).first);
-    expect(find.textContaining('applies since May 2026'), findsOneWidget);
-    expect(tester.widget<Text>(next).data, startsWith('A new deal is confirmed and begins in '));
+    expect(find.textContaining('apply since May 1, 2026'), findsOneWidget);
+    expect(tester.widget<Text>(next).data, startsWith('A new deal is confirmed and applies from '));
   });
 
   testWidgets('on the tariff the card says so; the feature off hides it',
@@ -146,8 +146,8 @@ void main() {
     await face(tester, MoneyFace.documents);
     final card = find.byKey(const ValueKey('negotiation-card'));
     await tester.scrollUntilVisible(card, 200, scrollable: find.byType(Scrollable).last);
-    final fee = find.byKey(const ValueKey('negotiation-row-fee'));
-    for (final value in ['€150.00', '€250.00']) {
+    final fee = find.byKey(const ValueKey('own-price-fee'));
+    for (final value in ['€150.00']) {
       final amount = tester.renderObject<RenderParagraph>(find.descendant(of: fee, matching: find.text(value)));
       final boxes = amount.getBoxesForSelection(TextSelection(baseOffset: 0, extentOffset: value.length));
       expect(boxes.map((box) => box.top).toSet(), hasLength(1));
@@ -253,8 +253,8 @@ void main() {
   });
 
   // ---- #744 — services, packages and the occupation
-  testWidgets('the card shows the occupation and the negotiated items '
-      'against the catalogue', (tester) async {
+  testWidgets('the card shows the agreed price of a service '
+      'in place of the catalogue', (tester) async {
     final money = DemoMoney();
     money.negotiations['member-1'] = PriceNegotiation(
       defaultFeeCents: 25000,
@@ -272,18 +272,9 @@ void main() {
     final card = find.byKey(const ValueKey('negotiation-card'));
     await tester.scrollUntilVisible(card, 200,
         scrollable: find.byType(Scrollable).first);
-    expect(find.descendant(
-        of: find.byKey(const ValueKey('negotiation-row-occupation')),
-        matching: find.text('60%')), findsOneWidget);
-    expect(find.descendant(
-        of: find.byKey(const ValueKey('negotiation-row-occupation')),
-        matching: find.text('50%')), findsOneWidget);
-    final coffee = find.byKey(const ValueKey('negotiation-item-service-coffee'));
-    expect(coffee, findsOneWidget);
-    expect(find.descendant(of: coffee, matching: find.text('€1.00')),
-        findsOneWidget);
-    expect(find.descendant(of: coffee, matching: find.text('€1.50')),
-        findsOneWidget);
+    final coffee = find.byKey(const ValueKey('own-price-service-service-coffee'));
+    expect(find.descendant(of: coffee, matching: find.text('€1.00')), findsOneWidget);
+    expect(find.descendant(of: coffee, matching: find.text('€1.50')), findsNothing, reason: 'the agreed price stands alone');
   });
 
   testWidgets('a proposal carries the occupation and an item price',

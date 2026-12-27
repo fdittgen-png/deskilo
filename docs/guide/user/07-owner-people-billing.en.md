@@ -169,7 +169,7 @@ The same person or company stands in your lists twice, for instance as a member 
 1. Open one of the two: its [member page](help:user.members.page), or its record among the [billing customers](help:user.money.customers.billing). Under **Here twice?**, choose **Join with another record**.
 2. Choose the second record. You can search members, former members and billing customers; those who share a word of the name come first.
 3. Read **Where the two differ**. Name, company, address, country, VAT number, registration number, e-mail address, phone number and payment method are compared. What you have no right to read is named, but not shown.
-4. Choose under **Which record stays?**. That record keeps its own details. The other one goes into it and keeps its details too: nothing in it is deleted.
+4. Choose under **Which record stays?**. That record keeps its own details. The other one goes into it and keeps its details too: nothing in it is deleted. A VAT or registration number that the record that stays does not have is taken over from the other one. If the record that stays has a sign-in and no billing details, the number stays where it is: only that person fills in their profile. Separating takes it out again, unless it was changed since.
 5. Read **What happens**, then choose **Join**. The record that stays opens, with a line for the one that was joined into it.
 
 **What moves.** What lies ahead goes to the record that stays: coming classes, courses with classes ahead, passes with sessions left, running subscriptions, booked places, drafts of invoices, quotes and orders, and also contact persons, further addresses and item codes.

@@ -104,7 +104,8 @@ class LayoutPageView extends StatelessWidget {
                 if (reserve > 0) SizedBox(height: reserve),
               ],
               Expanded(
-                child: ClipRect(
+                // a body longer than this one sheet is read on by scrolling it, not cut
+                child: SingleChildScrollView(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: box.children(document.body.children,

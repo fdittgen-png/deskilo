@@ -2429,7 +2429,9 @@ You want to leave a workspace and have your data erased.
 
 **Good to know**
 
-- It cancels your open bookings and blanks your messages in this space. Your profile is cleared when this is your last space; past bookings stay as the space's occupancy record.
+- It cancels your open bookings and deletes the messages you sent in this business. Messages from person to person, outside any business, stay until you delete them. Past bookings stay as the business's occupancy record.
+- Your profile is cleared when nothing else of yours needs it. It stays while you are a member of another business, also a paused one, while a request to join waits for its answer, or while you have access to invoices. Before you erase, the question names what it stays for.
+- To be gone everywhere, erase your data in each business, also where your membership is paused. The last one clears the profile.
 - If you belong to several businesses and leave one that is not open, you stay signed in and in the business you have open. If you leave the open one, or your only one, you are signed out.
 - What this device kept of the business you leave goes with it, also a running timer and times that were not saved yet. Save them first if the business should have them.
 - Accounting records stay for the legal retention period, by identifier and not by name.
@@ -2790,15 +2792,15 @@ You want to know whether you pay the workspace tariff or a price agreed just for
 **Steps**
 
 1. Open [My finances](app:/money) and choose **Documents**.
-2. Read **My negotiated prices**: for **Monthly fee**, **Overage per half-day** and **Discount on supplements**, **Tariff** shows what everyone pays and **Mine** what you pay.
+2. Read **My negotiated prices**. Your prices stand in three groups: **Every month** is what you owe each month, **Only when used** is what a half-day beyond your share, a service, a package or a place costs and when, **Included** is what you have without paying more. **My conditions** prints the same groups; its title is **Price overview** until a deal is confirmed, then **Agreement**.
 3. Tap **Who can see this** to learn who can read your prices.
 
 **Good to know**
 
-- "You are on the workspace tariff" means no deal applies; your column shows a dash.
-- When a deal applies, the card says since which month, and the tariff figure is crossed out.
+- "You are on the workspace tariff" means no deal applies; the prices are those of the workspace. **Not set** means nobody has set that price yet.
+- When a deal applies, the card says since which day, and your own prices stand in place of the tariff.
 - A deal proposed for you waits as "awaiting validation" and applies only once validated.
-- A new deal that is confirmed and begins later is announced under the table, with its month. Until then the deal of this month holds.
+- A new deal that is confirmed and begins later is announced under the prices, with its day. Until then the prices shown hold.
 - You cannot change a deal here; an administrator proposes it. See [Price negotiation](help:user.members.negotiation).
 
 **See also:** [Read your statement](help:user.money.statement)
@@ -7177,13 +7179,16 @@ You run more than one address, and want each level and member to belong to the r
 1. Switch on **Sites** in [Features](app:/features).
 2. Open [Sites](app:/settings/sites) and tap **Add a site**.
 3. Fill in **Site name**, **Street and number**, **Postal code**, **City** and **Country**. The form starts with the address of your business: change it to the site's own. Only the name is required.
-4. Save, then choose the levels that belong to it.
+4. Save, then choose the levels that belong to it. **From when?** asks the day the level moves on; it starts with today.
 
 **Good to know**
 
 - **Sites** needs no places: a studio or a shop with a second address switches it on as well. Only a business with places has levels to choose.
 - The default site carries the workspace's address. A member's home site is the address on their documents.
 - A level stays at its site when two running leases would then cover the same place. First give the place a last day in one of the leases: see [The places a lease covers](help:user.money.purchases.lease.places).
+- What was before that day stays with the old site: its costs and its bookings. **Earlier sites** under the level names each one with its days.
+- A level moves today or on a day that is over, never into a closed period of the books. The refusal names the first open day.
+- **Known since** means that the site before that day was not recorded. Costs of an earlier day are shown at the first site that is known.
 - **Delete this site** sends its levels and members back to the default site.
 - A site that is its own legal entity can carry its own registration and VAT number.
 
@@ -7350,7 +7355,7 @@ The same person or company stands in your lists twice, for instance as a member 
 1. Open one of the two: its [member page](help:user.members.page), or its record among the [billing customers](help:user.money.customers.billing). Under **Here twice?**, choose **Join with another record**.
 2. Choose the second record. You can search members, former members and billing customers; those who share a word of the name come first.
 3. Read **Where the two differ**. Name, company, address, country, VAT number, registration number, e-mail address, phone number and payment method are compared. What you have no right to read is named, but not shown.
-4. Choose under **Which record stays?**. That record keeps its own details. The other one goes into it and keeps its details too: nothing in it is deleted.
+4. Choose under **Which record stays?**. That record keeps its own details. The other one goes into it and keeps its details too: nothing in it is deleted. A VAT or registration number that the record that stays does not have is taken over from the other one. If the record that stays has a sign-in and no billing details, the number stays where it is: only that person fills in their profile. Separating takes it out again, unless it was changed since.
 5. Read **What happens**, then choose **Join**. The record that stays opens, with a line for the one that was joined into it.
 
 **What moves.** What lies ahead goes to the record that stays: coming classes, courses with classes ahead, passes with sessions left, running subscriptions, booked places, drafts of invoices, quotes and orders, and also contact persons, further addresses and item codes.

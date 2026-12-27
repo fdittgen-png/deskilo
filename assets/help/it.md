@@ -2429,7 +2429,9 @@ Vuole lasciare uno spazio di lavoro e far cancellare i suoi dati.
 
 **Da sapere**
 
-- Annulla le sue prenotazioni aperte e svuota i suoi messaggi in questo spazio. Il suo profilo viene cancellato se è il suo ultimo spazio; le prenotazioni passate restano come registro di occupazione dello spazio.
+- Annulla le sue prenotazioni aperte ed elimina i messaggi che ha inviato in questa attività. I messaggi da persona a persona, fuori da ogni attività, restano finché lei non li elimina. Le prenotazioni passate restano come registro di occupazione dell'attività.
+- Il suo profilo viene cancellato quando nient'altro ne ha bisogno. Resta finché lei è membro di un'altra attività, anche in pausa, finché una richiesta di adesione attende la risposta o finché ha accesso a delle fatture. Prima di cancellare, la domanda indica per che cosa resta.
+- Per sparire ovunque, cancelli i suoi dati in ogni attività, anche dove la sua iscrizione è in pausa. L'ultima cancella il profilo.
 - Se appartiene a più attività e ne lascia una che non è aperta, resta collegato e nell'attività che ha aperto. Se lascia quella aperta, o l'unica che ha, viene scollegato.
 - Ciò che questo dispositivo conservava dell'attività lasciata se ne va con essa, anche un cronometro in corso e i tempi non ancora salvati. Li salvi prima, se l'attività deve averli.
 - Le registrazioni contabili restano per il periodo di conservazione previsto dalla legge, per identificativo e non per nome.
@@ -2790,15 +2792,15 @@ Vuole sapere se paga la tariffa dello spazio o un prezzo concordato solo per Lei
 **Passaggi**
 
 1. Apra [Le mie finanze](app:/money) e scelga **Documenti**.
-2. Legga **I miei prezzi negoziati**: per **Canone mensile**, **Eccedenza per mezza giornata** e **Sconto sui supplementi**, **Tariffa** mostra ciò che pagano tutti e **Le mie** ciò che paga Lei.
+2. Legga **I miei prezzi negoziati**. I Suoi prezzi sono in tre gruppi: **Ogni mese** è ciò che deve tutti i mesi, **Solo se usato** è ciò che costa una mezza giornata oltre la Sua quota, un servizio, un pacchetto o un posto, e quando, **Incluso** è ciò che ha senza pagare di più. **Le mie condizioni** stampa gli stessi gruppi; il suo titolo è **Panoramica dei prezzi** finché nessun accordo è confermato, poi **Accordo**.
 3. Tocchi **Chi può vedere questo** per sapere chi può leggere i Suoi prezzi.
 
 **Da sapere**
 
-- «Sei alla tariffa dello spazio» significa che non si applica nessun accordo; la Sua colonna mostra un trattino.
-- Quando si applica un accordo, la scheda indica da quale mese e la cifra della tariffa è barrata.
+- «Sei alla tariffa dello spazio» significa che non si applica nessun accordo; i prezzi sono quelli dello spazio. **Non fissato** significa che nessuno ha ancora fissato quel prezzo.
+- Quando si applica un accordo, la scheda indica da quale giorno, e i Suoi prezzi sostituiscono la tariffa.
 - Un accordo proposto per Lei resta «in attesa di convalida» e si applica solo dopo la convalida.
-- Un nuovo accordo confermato che inizia più tardi è annunciato sotto la tabella, con il suo mese. Fino ad allora vale l'accordo di questo mese.
+- Un nuovo accordo confermato che inizia più tardi è annunciato sotto i prezzi, con il suo giorno. Fino ad allora valgono i prezzi mostrati.
 - Qui non può modificare un accordo; lo propone un amministratore. Veda [Negoziazione dei prezzi](help:user.members.negotiation).
 
 **Vedi anche:** [Leggere il proprio estratto](help:user.money.statement)
@@ -7177,13 +7179,16 @@ Gestisce più di un indirizzo e vuole che ogni piano e ogni membro appartengano 
 1. Attivi **Sedi** in [Funzionalità](app:/features).
 2. Apra [Sedi](app:/settings/sites) e tocchi **Aggiungi una sede**.
 3. Compili **Nome della sede**, **Via e numero**, **CAP**, **Città** e **Paese**. Il modulo inizia con l'indirizzo della sua attività: lo sostituisca con quello della sede. Solo il nome è obbligatorio.
-4. Salvi, poi scelga i piani che le appartengono.
+4. Salvi, poi scelga i piani che le appartengono. **Da quando?** chiede il giorno in cui il piano cambia sede; è proposto oggi.
 
 **Da sapere**
 
 - **Sedi** non ha bisogno di posti: anche uno studio o un negozio con un secondo indirizzo la attiva. Solo un’attività con posti ha livelli da scegliere.
 - La sede predefinita porta l'indirizzo dello spazio di lavoro. La sede di un membro è l'indirizzo che compare sui suoi documenti.
 - Un piano resta nella sua sede se due contratti di locazione in corso coprissero poi lo stesso luogo. Dia prima al luogo un ultimo giorno in uno dei contratti: veda [I luoghi compresi in un contratto di locazione](help:user.money.purchases.lease.places).
+- Quanto precede quel giorno resta alla vecchia sede: i suoi costi e le sue prenotazioni. **Sedi precedenti**, sotto il piano, indica ciascuna con i suoi giorni.
+- Un piano cambia sede oggi o in un giorno passato, mai in un periodo chiuso dei libri. Il rifiuto indica il primo giorno aperto.
+- **Noto dal** significa che la sede prima di quel giorno non è stata registrata. I costi di un giorno precedente figurano nella prima sede nota.
 - **Elimina questa sede** riporta i suoi piani e i suoi membri alla sede predefinita.
 - Una sede che è una persona giuridica a sé può avere la propria registrazione e la propria partita IVA.
 
@@ -7350,7 +7355,7 @@ La stessa persona o azienda compare due volte nei Suoi elenchi, per esempio come
 1. Apra una delle due: la sua [pagina del membro](help:user.members.page) o la sua scheda tra i [clienti fatturati](help:user.money.customers.billing). Sotto **Presente due volte?**, scelga **Unire a un’altra scheda**.
 2. Scelga la seconda scheda. Può cercare tra i membri, gli ex membri e i clienti fatturati; chi condivide una parola del nome compare per primo.
 3. Legga **In che cosa differiscono**. Si confrontano nome, azienda, indirizzo, Paese, partita IVA, numero di registro, indirizzo e-mail, telefono e metodo di pagamento. Ciò che Lei non ha il diritto di leggere è nominato, ma non mostrato.
-4. Scelga sotto **Quale scheda resta?**. Quella scheda conserva i propri dati. L'altra vi confluisce e conserva anche i suoi: non viene cancellato nulla.
+4. Scelga sotto **Quale scheda resta?**. Quella scheda conserva i propri dati. L'altra vi confluisce e conserva anche i suoi: non viene cancellato nulla. Una partita IVA o un numero di registro che manca alla scheda che resta viene ripreso dall'altra. Se la scheda che resta ha un proprio accesso e nessun dato di fatturazione, il numero resta dov'è: solo quella persona compila il suo profilo. La separazione lo toglie di nuovo, a meno che sia stato modificato nel frattempo.
 5. Legga **Che cosa succede**, poi scelga **Unire**. Si apre la scheda che resta, con una riga per quella che vi è confluita.
 
 **Che cosa passa.** Ciò che deve ancora avvenire passa alla scheda che resta: lezioni future, corsi con lezioni ancora da tenere, tessere con sedute residue, abbonamenti in corso, posti prenotati, bozze di fatture, preventivi e ordini, e inoltre le persone di contatto, gli altri indirizzi e i codici articolo.

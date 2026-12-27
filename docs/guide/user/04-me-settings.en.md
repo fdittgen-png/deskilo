@@ -617,7 +617,9 @@ You want to leave a workspace and have your data erased.
 
 **Good to know**
 
-- It cancels your open bookings and blanks your messages in this space. Your profile is cleared when this is your last space; past bookings stay as the space's occupancy record.
+- It cancels your open bookings and deletes the messages you sent in this business. Messages from person to person, outside any business, stay until you delete them. Past bookings stay as the business's occupancy record.
+- Your profile is cleared when nothing else of yours needs it. It stays while you are a member of another business, also a paused one, while a request to join waits for its answer, or while you have access to invoices. Before you erase, the question names what it stays for.
+- To be gone everywhere, erase your data in each business, also where your membership is paused. The last one clears the profile.
 - If you belong to several businesses and leave one that is not open, you stay signed in and in the business you have open. If you leave the open one, or your only one, you are signed out.
 - What this device kept of the business you leave goes with it, also a running timer and times that were not saved yet. Save them first if the business should have them.
 - Accounting records stay for the legal retention period, by identifier and not by name.

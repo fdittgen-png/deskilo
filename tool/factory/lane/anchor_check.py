@@ -7,11 +7,13 @@ files, so an anchor copied from a file always matches there. On the hosted datab
 wrap their lines differently: 1277 looked for several lines of feature_effective_in, was green in CI and was refused
 when its batch was applied.
 
-A finding is an anchor over more than one line, or one that is a comment line, on a function last stated in full before
-OLD_BEFORE. The comments of the first functions are missing there: 1400 looked for one inside register_my_nfc_badge and was
-refused (26 Dec 2026); none of the 255 other anchors on such functions since 0600 was a comment line alone. That number is
-proven by what was applied: of the migrations 0940 to 1276 many hold such an anchor on functions stated in 0527 and
-later, and the hosted database took every one of them. Run it from the worktree.
+A finding is any plain anchor on a function last stated in full before OLD_BEFORE. Its lines, its indentation and its
+comments may all be different there: 1277 looked for several lines, 1400 for a comment (26 Dec 2026), 1454 for one line with
+its two leading blanks (27 Dec 2026), and all three were refused. Name the place by the words of its code
+(pg_temp.place_replace), or state the function in full. The number of OLD_BEFORE is proven by what was applied: of the
+migrations 0940 to 1276 many hold an anchor of several lines on functions stated in 0527 and later, and the hosted database
+took every one of them. Anchors are read where they stand in a call, in a variable v_old, and in a list of rows that begin
+with the name of the function. Run it from the worktree.
 Exit: 0 nothing found, 1 findings, 2 wrong use.
 """
 import pathlib
@@ -26,6 +28,10 @@ NAMED = r"functiondef\(\s*'(?:public\.)?(\w+)"
 FULL = re.compile(r'create\s+(?:or\s+replace\s+)?function\s+public\.(\w+)\s*\(', re.I)
 # What a patch does, in the order of the file: it names its function, or gives the text to look for.
 STEP = re.compile(NAMED + r'|(?<!function pg_temp\.)\banchor_replace\(|\bv_old\w*(?:\s+text)?\s*:=\s*(?=\$)', re.I)
+
+
+# A row of a list of patches: ('public.name', $a$the text to look for$a$, ...
+ROW = re.compile(r"\(\s*'(?:public\.)?(\w+)(?:\([^']*\))?'(?:::\w+)?\s*,\s*(?=\$)")
 
 
 def number(path):
@@ -50,6 +56,11 @@ def on_master(path):
     return shown.stdout if shown.returncode == 0 else None
 
 
+def blank(quoted):
+    """A quoted text of the same length without a word in it."""
+    return ' ' * len(quoted.group(0))
+
+
 def anchors(text):
     """Each (function, anchor, line) that [text] patches."""
     name = None
@@ -63,6 +74,14 @@ def anchors(text):
         for inner in re.finditer(NAMED, text[step.end():quoted.start()], re.I):
             name = inner.group(1).lower()
         yield name, quoted.group(2), text.count('\n', 0, quoted.start()) + 1
+    for row in ROW.finditer(text):
+        # The first helper that is called after the row is the one that works through the list.
+        call = re.compile(r'pg_temp\.(\w+)\(|(?<![\w.])(replace)\(', re.I).search(QUOTED.sub(blank, text[row.end():]))
+        if call and call.group(1) and call.group(1).lower() == 'place_replace':
+            continue
+        quoted = QUOTED.match(text, row.end())
+        if quoted and call:
+            yield row.group(1).lower(), quoted.group(2), text.count('\n', 0, quoted.start()) + 1
 
 
 def main(paths):
@@ -82,18 +101,14 @@ def main(paths):
         for name, anchor, line in anchors(text):
             if name in own or last.get(name, OLD_BEFORE) >= OLD_BEFORE:
                 continue
-            if re.match(r'--[^\n]*$', anchor.strip()):
-                findings += 1
-                print(f'{path}:{line}: the anchor on {name} is a comment line, and {name} was last stated in full in '
-                      f'{last[name]:04d}: the hosted database may hold it without that comment and refuse the migration. '
-                      'Name a piece of the code (pg_temp.place_replace of 1277 and 1400 takes any line breaks).')
-                continue
-            if '\n' not in anchor.strip():
-                continue
             findings += 1
-            print(f'{path}:{line}: the anchor on {name} spans several lines, and {name} was last stated in full in '
-                  f'{last[name]:04d}: the hosted database may wrap it differently and refuse the migration. State the '
-                  'function in full, or look for a piece that stands on one line.')
+            piece = anchor.strip()
+            kind = ('is a comment line' if re.match(r'--[^\n]*$', piece) else 'spans several lines' if '\n' in piece else
+                    'holds an indentation' if '  ' in anchor or anchor != anchor.strip() else 'is plain text')
+            print(f'{path}:{line}: the anchor on {name} {kind}, and {name} was last stated in full in {last[name]:04d}: the '
+                  'hosted database may hold it with other lines, blanks and comments and refuse the migration. Two ways '
+                  'out: name the place by its words with pg_temp.place_replace (helper in 1277 and 1400), or state the whole '
+                  'function, with its line in test/lint/anchored_patch_reviewed.')
     return 1 if findings else 0
 
 

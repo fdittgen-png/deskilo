@@ -21,8 +21,10 @@ begin
              phone = '', vat_id = '', legal_id = '', archived_at = coalesce(archived_at, now()), revision = revision + 1
        where member_id = v_id;
       -- a billing customer holds no managed profile, and is not to be written there
-      update public.members set managed_identity = '{}'::jsonb, managed_name = null
-       where id = v_id and status <> 'customer' and (managed_identity <> '{}'::jsonb or managed_name is not null);
+      update public.members set managed_identity = '{}'::jsonb, managed_name = ''
+       where id = v_id and status <> 'customer' and (managed_identity <> '{}'::jsonb or managed_name <> '');
+      -- the kept profile itself, of which the row above holds a short copy
+      delete from public.managed_identities where member_id = v_id;
       perform public.billing_access_end_all(v_id, 'the membership was erased');
     end if;
   end loop;

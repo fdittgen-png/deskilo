@@ -246,6 +246,14 @@ class DemoLazySpaces {
         reads: rights.contains(WorkspacePermission.viewFinances) || rights.contains(WorkspacePermission.manageLease),
       );
     };
+    space.floorPlan
+      ..siteToday = (() => stores.at(key).periods.today)
+      ..siteOpenFrom = () {
+        final closed = [for (final p in stores.at(key).periods.periods) if (p.closed) p.to]..sort();
+        return closed.isEmpty ? null : DateTime(closed.last.year, closed.last.month, closed.last.day + 1);
+      }
+      ..siteName = (id) =>
+          space.workspaces.sites.where((s) => id == null ? s.isDefault : s.id == id).firstOrNull?.name ?? '';
     space.workspaces.leaveSite ??= (siteId) => space.floorPlan.moveFloors([
       for (final level in space.floorPlan.levels)
         if (level.siteId == siteId) level.id,

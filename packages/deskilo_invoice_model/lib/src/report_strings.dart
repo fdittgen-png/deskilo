@@ -48,6 +48,24 @@ class ReportStrings {
     this.courtesyMrs = 'Ms',
     this.paymentsCredits = 'Payments & credits',
     this.agreementExtraHalfDay = 'Extra half-day',
+    this.ownPricesOverview = 'Price overview',
+    this.ownPricesAgreement = 'Agreement',
+    this.priceNotSet = 'Not set',
+    this.priceFree = 'Free of charge',
+    this.priceWhenExtra = 'per half-day beyond the included ones',
+    this.priceWhenService = 'each time you take it',
+    this.priceWhenPlace = 'per half-day, booked as a whole',
+    this.priceWhenAccessory = 'per half-day at a place that has it',
+    this.priceWhenPackage = _priceWhenPackage,
+    this.pricesWithVat = 'Prices include VAT.',
+    this.pricesWithSalesTax = 'Prices include sales tax.',
+    this.pricesWithoutVat = 'No VAT is charged.',
+    this.ownPricesSince = _ownPricesSince,
+    this.ownPricesAsOf = _ownPricesAsOf,
+    this.ownPricesNext = _ownPricesNext,
+    this.ownPricesDiscount = _ownPricesDiscount,
+    this.ownPricesHalfDays = _ownPricesHalfDays,
+    this.ownPricesPlaces = _ownPricesPlaces,
     this.eventTypePayment = 'Payment',
     this.paymentsPendingTag = 'pending validation',
     this.awaitingVerification = 'Awaiting verification',
@@ -133,6 +151,29 @@ class ReportStrings {
   final String courtesyMrs;
   final String paymentsCredits;
   final String agreementExtraHalfDay;
+
+  /// The title of a member's prices before and after something is agreed.
+  final String ownPricesOverview, ownPricesAgreement;
+
+  /// What stands for an amount nobody set, and for one set to nothing.
+  final String priceNotSet, priceFree;
+
+  /// The unit and the trigger of a price that is paid only on use; a package names its days.
+  final String priceWhenExtra, priceWhenService, priceWhenPlace, priceWhenAccessory;
+  final String Function(int days) priceWhenPackage;
+
+  /// Whether the prices hold a tax.
+  final String pricesWithVat, pricesWithSalesTax, pricesWithoutVat;
+
+  /// The day a member's prices apply from, the day of a price list, and the day the next deal begins.
+  final String Function(String day) ownPricesSince, ownPricesAsOf, ownPricesNext;
+
+  /// The discount of a deal, its rate formatted.
+  final String Function(String rate) ownPricesDiscount;
+
+  /// The half-days a share includes in a month, and the places booked without a price.
+  final String Function(int count, String month, String share) ownPricesHalfDays;
+  final String Function(String names) ownPricesPlaces;
   final String eventTypePayment;
   final String paymentsPendingTag;
 
@@ -251,6 +292,14 @@ class ReportStrings {
       'Discount of $pct for payment within $days ${days == 1 ? 'day' : 'days'}.';
   static String _termsLatePenalty(String rate) => 'Late-payment penalty: $rate per year.';
   static String _termsRecovery(String amount) => 'Fixed recovery indemnity for collection costs: $amount.';
+  static String _priceWhenPackage(int days) => days == 1 ? 'for 1 day, when you buy it' : 'for $days days, when you buy it';
+  static String _ownPricesSince(String day) => 'These prices apply since $day.';
+  static String _ownPricesAsOf(String day) => 'Prices as of $day.';
+  static String _ownPricesNext(String day) => 'A new deal is confirmed and applies from $day.';
+  static String _ownPricesDiscount(String rate) => 'A discount of $rate on places and accessories is already taken off.';
+  static String _ownPricesHalfDays(int count, String month, String share) =>
+      '${count == 1 ? '1 half-day' : '$count half-days'} in $month ($share of the open days)';
+  static String _ownPricesPlaces(String names) => 'Booking as a whole: $names';
   static String _percentText(double pct) =>
       '${pct == pct.roundToDouble() ? pct.toStringAsFixed(0) : pct.toString()}%';
   static String _moneyText(int minor, String currency) {

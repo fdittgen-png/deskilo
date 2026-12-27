@@ -617,7 +617,9 @@ Usted quiere dejar un espacio y que se borren sus datos.
 
 **Conviene saber**
 
-- Cancela sus reservas abiertas y deja en blanco sus mensajes en este espacio. Su perfil se borra cuando es su último espacio; las reservas pasadas se conservan como registro de ocupación del espacio.
+- Cancela sus reservas abiertas y borra los mensajes que envió en este negocio. Los mensajes de persona a persona, fuera de cualquier negocio, se conservan hasta que usted los borre. Las reservas pasadas se conservan como registro de ocupación del negocio.
+- Su perfil se borra cuando nada más lo necesita. Se conserva mientras usted sea miembro de otro negocio, también si la membresía está en pausa, mientras una solicitud para unirse espere respuesta o mientras tenga acceso a facturas. Antes de borrar, la pregunta indica para qué se conserva.
+- Para desaparecer de todas partes, borre sus datos en cada negocio, también donde su membresía esté en pausa. El último borra el perfil.
 - Si pertenece a varios negocios y abandona uno que no está abierto, su sesión sigue iniciada y usted sigue en el negocio que tiene abierto. Si abandona el que está abierto, o el único que tiene, se cierra su sesión.
 - Lo que este dispositivo guardaba del negocio que abandona desaparece con él, también un cronómetro en marcha y los tiempos aún sin guardar. Guárdelos antes si el negocio debe tenerlos.
 - Los registros contables se conservan durante el plazo legal de conservación, por identificador y no por nombre.

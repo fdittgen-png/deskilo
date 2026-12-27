@@ -112,9 +112,29 @@ ReportBands defaultAgreementBands(AppLocalizations l10n) =>
     simpleDocPresetBands(
       l10n,
       ReportPresetStyle.classic,
-      l10n.reportDocAgreement,
+      agreementTitle,
       subtitle: '{{ member }}',
+      content: agreementRows(l10n),
     );
+
+/// The title of a member's prices: an agreement or a price overview, as the document says itself.
+const agreementTitle = '{{ document_title }}';
+
+/// The body of the agreement in every [ReportPresetStyle]: the day the prices apply from and the tax they hold, then the
+/// three groups, each with its heading while it has a row, and the deal that has not begun yet.
+String agreementRows(AppLocalizations l10n) {
+  String group(String title, String list, String row) =>
+      '{% for row in $list %}{% if forloop.first %}## $title\n{% endif %}$row\n{% endfor %}';
+  const priced = '{{ row.label }} | {{ row.amount }}';
+  return [
+    for (final key in const ['terms_from', 'price_basis', 'terms_discount'])
+      '{% if $key != "" %}> {{ $key }}\n{% endif %}',
+    group(l10n.ownPricesEveryMonth, 'monthly_prices', priced),
+    group(l10n.ownPricesOnUse, 'use_prices', '{{ row.label }} · {{ row.when }} | {{ row.amount }}'),
+    group(l10n.ownPricesIncluded, 'included_items', '{{ row.label }}'),
+    '{% if next_terms != "" %}\n{{ next_terms }}{% endif %}',
+  ].join();
+}
 
 /// The MONTHLY PAYMENTS document (#494) as editable bands.
 ReportBands defaultPaymentsBands(AppLocalizations l10n) => simpleDocPresetBands(
@@ -227,23 +247,24 @@ ReportBands defaultWorkspaceBands(AppLocalizations l10n) => ReportBands(
 
 /// The shared letter shape of the simple per-member documents (#494):
 /// title + recipient, the lines, an optional totals row, the legal
-/// footer. [totalsLine] defaults to the plain balance row.
+/// footer. [totalsLine] defaults to the plain balance row; [content] stands in place of the lines and the totals.
 ReportBands simpleDocPresetBands(
   AppLocalizations l10n,
   ReportPresetStyle style,
   String title, {
   required String subtitle,
   String? totalsLine,
+  String? content,
 }) {
   final totals = totalsLine ?? '= ${l10n.bookReportBalance} | {{ total }}';
-  const lines =
+  const rows =
       '{% for line in lines %}'
       '{{ line.label }} | {{ line.amount }}\n{% endfor %}';
   switch (style) {
     case ReportPresetStyle.simple:
       return ReportBands(
         header: '# $title\n$subtitle',
-        body: [lines, totals].join(),
+        body: content ?? [rows, totals].join(),
       );
     case ReportPresetStyle.verbose:
       return ReportBands(
@@ -253,7 +274,7 @@ ReportBands simpleDocPresetBands(
 ${reportSellerBlock(l10n)}
 > $subtitle · {{ issued }}
 ---''',
-        body: '$lines---\n$totals',
+        body: content ?? '$rows---\n$totals',
         footer: reportLegalFooter(l10n),
       );
     case ReportPresetStyle.formal:
@@ -271,8 +292,7 @@ ${reportSellerBlock(l10n)}
 
 {{ member }},
 
-$lines---
-$totals''',
+${content ?? '$rows---\n$totals'}''',
         footer:
             '''
 ${l10n.reportRegards},
@@ -287,7 +307,7 @@ ${l10n.reportRegards},
 > $subtitle
 > {{ issued }}
 ---''',
-        body: '$lines---\n$totals',
+        body: content ?? '$rows---\n$totals',
         footer: reportLegalFooter(l10n),
       );
   }

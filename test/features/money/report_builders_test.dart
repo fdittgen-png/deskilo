@@ -7,6 +7,7 @@
 import 'package:deskilo/core/vat/tax_reference_active.dart';
 import 'package:deskilo/features/events/domain/workspace_event.dart';
 import 'package:deskilo/features/money/domain/fee_band.dart';
+import 'package:deskilo/features/money/domain/own_prices.dart';
 import 'package:deskilo/features/money/domain/report_data_letters.dart';
 import 'package:deskilo/features/money/domain/report_facts.dart';
 import 'package:deskilo/features/money/domain/service_item.dart';
@@ -39,12 +40,16 @@ const _service = ServiceItem(
     id: 's1', workspaceId: 'ws-1', name: 'Coffee', priceCents: 150,
     active: true);
 
+/// The prices of a member at half the open days, on the catalogue.
+final _prices = OwnPrices(month: DateTime(2026, 7), sharePct: 50, includedHalfDays: 23, feeCents: 20000, extraHalfDayCents: 1500);
+
 void main() {
   setUpAll(() => initializeDateFormatting('fr'));
 
   group('agreementReportData', () {
     final facts = AgreementFacts(
       now: _now,
+      prices: _prices,
       workspace: _workspace,
       bands: const [_band],
       services: const [_service],
@@ -73,7 +78,7 @@ void main() {
     });
     test('an unbanded percentage lists only the catalogue', () {
       final data = agreementReportData(const ReportStrings(),
-          AgreementFacts(now: _now, workspace: _workspace, services: const [_service]),
+          AgreementFacts(now: _now, prices: _prices, workspace: _workspace, services: const [_service]),
           memberName: 'Ana', subscriptionPct: 50, reference: ActiveTaxReference.current);
       expect((data['lines'] as List).length, 1);
       expect(data['total'], '');
@@ -205,7 +210,7 @@ void main() {
     });
 
     test('the agreement and the payments sheet too', () {
-      final agreement = agreementReportData(const ReportStrings(), AgreementFacts(now: DateTime(2026, 7), workspace: _workspace),
+      final agreement = agreementReportData(const ReportStrings(), AgreementFacts(now: DateTime(2026, 7), prices: _prices, workspace: _workspace),
           memberName: 'Ana', subscriptionPct: 100, reference: ActiveTaxReference.current, memberTerms: terms);
       expect(agreement['payment_terms'], 'Payment due 45 days after the invoice date, end of month.');
       final payments = paymentsReportData(const ReportStrings(), PaymentsFacts(now: DateTime(2026, 7), workspace: _workspace),

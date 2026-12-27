@@ -2429,7 +2429,9 @@ Usted quiere dejar un espacio y que se borren sus datos.
 
 **Conviene saber**
 
-- Cancela sus reservas abiertas y deja en blanco sus mensajes en este espacio. Su perfil se borra cuando es su último espacio; las reservas pasadas se conservan como registro de ocupación del espacio.
+- Cancela sus reservas abiertas y borra los mensajes que envió en este negocio. Los mensajes de persona a persona, fuera de cualquier negocio, se conservan hasta que usted los borre. Las reservas pasadas se conservan como registro de ocupación del negocio.
+- Su perfil se borra cuando nada más lo necesita. Se conserva mientras usted sea miembro de otro negocio, también si la membresía está en pausa, mientras una solicitud para unirse espere respuesta o mientras tenga acceso a facturas. Antes de borrar, la pregunta indica para qué se conserva.
+- Para desaparecer de todas partes, borre sus datos en cada negocio, también donde su membresía esté en pausa. El último borra el perfil.
 - Si pertenece a varios negocios y abandona uno que no está abierto, su sesión sigue iniciada y usted sigue en el negocio que tiene abierto. Si abandona el que está abierto, o el único que tiene, se cierra su sesión.
 - Lo que este dispositivo guardaba del negocio que abandona desaparece con él, también un cronómetro en marcha y los tiempos aún sin guardar. Guárdelos antes si el negocio debe tenerlos.
 - Los registros contables se conservan durante el plazo legal de conservación, por identificador y no por nombre.
@@ -2790,15 +2792,15 @@ Quiere saber si paga la tarifa del espacio o un precio acordado solo para usted.
 **Pasos**
 
 1. Abra [Mis finanzas](app:/money) y elija **Documentos**.
-2. Lea **Mis precios negociados**: para **Cuota mensual**, **Exceso por medio día** y **Descuento en suplementos**, **Tarifa** muestra lo que paga todo el mundo y **Mía** lo que paga usted.
+2. Lea **Mis precios negociados**. Sus precios están en tres grupos: **Cada mes** es lo que debe todos los meses, **Solo si se usa** es lo que cuesta un medio día más allá de su parte, un servicio, un paquete o un puesto, y cuándo, **Incluido** es lo que tiene sin pagar más. **Mis condiciones** imprime los mismos grupos; su título es **Resumen de precios** hasta que se confirma un acuerdo, y después **Acuerdo**.
 3. Pulse **Quién puede ver esto** para saber quién puede leer sus precios.
 
 **Conviene saber**
 
-- «Está con la tarifa del espacio» significa que no se aplica ningún acuerdo; su columna muestra un guion.
-- Cuando se aplica un acuerdo, la tarjeta indica desde qué mes, y la cifra de la tarifa aparece tachada.
+- «Está con la tarifa del espacio» significa que no se aplica ningún acuerdo; los precios son los del espacio. **Sin fijar** significa que nadie ha fijado aún ese precio.
+- Cuando se aplica un acuerdo, la tarjeta indica desde qué día, y sus propios precios sustituyen a la tarifa.
 - Un acuerdo propuesto para usted espera como «pendiente de validación» y solo se aplica una vez validado.
-- Un acuerdo nuevo que está confirmado y empieza más tarde se anuncia debajo de la tabla, con su mes. Hasta entonces vale el acuerdo de este mes.
+- Un acuerdo nuevo que está confirmado y empieza más tarde se anuncia debajo de los precios, con su día. Hasta entonces valen los precios mostrados.
 - No puede cambiar un acuerdo aquí; lo propone un administrador. Véase [Negociación de precios](help:user.members.negotiation).
 
 **Véase también:** [Consulte su extracto](help:user.money.statement)
@@ -7177,13 +7179,16 @@ Usted dirige más de una dirección y quiere que cada planta y cada miembro pert
 1. Active **Sedes** en [Funciones](app:/features).
 2. Abra [Sedes](app:/settings/sites) y toque **Añadir una sede**.
 3. Rellene **Nombre de la sede**, **Calle y número**, **Código postal**, **Ciudad** y **País**. El formulario empieza con la dirección de su empresa: cámbiela por la de la sede. Solo el nombre es obligatorio.
-4. Guarde y elija después las plantas que le pertenecen.
+4. Guarde y elija después las plantas que le pertenecen. **¿Desde cuándo?** pregunta el día en que la planta cambia de sede; se propone hoy.
 
 **Conviene saber**
 
 - **Sedes** no necesita plazas: un estudio o una tienda con una segunda dirección también la activa. Solo un negocio con plazas tiene niveles que elegir.
 - La sede predeterminada lleva la dirección del espacio. La sede de origen de un miembro es la dirección que figura en sus documentos.
 - Una planta se queda en su sede si dos contratos de alquiler en vigor fueran a cubrir entonces el mismo lugar. Dé primero al lugar un último día en uno de los contratos: véase [Los lugares que incluye un contrato de alquiler](help:user.money.purchases.lease.places).
+- Lo anterior a ese día se queda en la sede antigua: sus costes y sus reservas. **Sedes anteriores**, debajo de la planta, nombra cada una con sus días.
+- Una planta cambia de sede hoy o en un día pasado, nunca en un período cerrado de los libros. El rechazo indica el primer día abierto.
+- **Conocido desde** significa que la sede anterior a ese día no se registró. Los costes de un día anterior figuran en la primera sede conocida.
 - **Eliminar esta sede** devuelve sus plantas y miembros a la sede predeterminada.
 - Una sede que es su propia entidad legal puede llevar su propio registro y número de IVA.
 
@@ -7350,7 +7355,7 @@ La misma persona o empresa está dos veces en sus listas, por ejemplo como miemb
 1. Abra una de las dos: su [ficha del miembro](help:user.members.page) o su ficha entre los [clientes facturados](help:user.money.customers.billing). En **¿Está dos veces?**, elija **Unir con otra ficha**.
 2. Elija la segunda ficha. Puede buscar entre los miembros, los antiguos miembros y los clientes facturados; quienes comparten una palabra del nombre aparecen primero.
 3. Lea **En qué se diferencian**. Se comparan el nombre, la empresa, la dirección, el país, el número de IVA, el número de registro, el correo electrónico, el teléfono y la forma de pago. Lo que usted no tiene derecho a leer se nombra, pero no se muestra.
-4. Elija en **¿Qué ficha se queda?**. Esa ficha conserva sus propios datos. La otra pasa a ella y conserva también los suyos: no se borra nada.
+4. Elija en **¿Qué ficha se queda?**. Esa ficha conserva sus propios datos. La otra pasa a ella y conserva también los suyos: no se borra nada. Un número de IVA o de registro que la ficha que se queda no tiene se toma de la otra. Si la ficha que se queda tiene acceso propio y ningún dato de facturación, el número sigue donde está: solo esa persona rellena su perfil. Al separar las fichas se retira, salvo que se haya cambiado desde entonces.
 5. Lea **Qué ocurre** y elija **Unir**. Se abre la ficha que se queda, con una línea para la que se ha unido a ella.
 
 **Lo que se traspasa.** Lo que está por venir pasa a la ficha que se queda: próximas clases, cursos con clases pendientes, bonos con sesiones restantes, suscripciones en curso, plazas reservadas, borradores de facturas, presupuestos y pedidos, y también las personas de contacto, direcciones adicionales y los códigos de artículo.

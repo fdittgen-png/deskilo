@@ -26,8 +26,9 @@ begin
      where ls.minor <> 0 and ls.outcome in ('rule', 'placed', 'site')
        and ((ls.resource_kind = p_resource_kind and ls.resource_id = p_resource_id::text)
             or (p_resource_kind = 'site' and ls.resource_kind <> 'site'
-                and (select coalesce(rs.site_id, (public.default_site(p_workspace_id)).id) from public.purchase_resource_site(
-                       p_workspace_id, ls.resource_kind, ls.resource_id::uuid) rs) = p_resource_id))
+                -- the day of the line, as in the figure
+                and (select p.id from public.place_path(p_workspace_id, ls.resource_kind, ls.resource_id::uuid, ls.dated) p
+                      where p.depth = 0) = p_resource_id))
   ), numbered as (
     select h.*, row_number() over (order by h.dated, h.line_id, h.resource_kind, h.resource_id) as n,
            count(*) over () as total

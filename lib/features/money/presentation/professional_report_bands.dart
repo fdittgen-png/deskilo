@@ -5,6 +5,7 @@ import '../../../l10n/app_localizations.dart';
 import '../domain/book_reports.dart';
 import '../domain/invoice_pdf_template.dart';
 import '../domain/report_kind.dart';
+import 'report_defaults_letters.dart' show agreementTitle;
 import 'report_kind_labels.dart';
 
 ReportBands professionalReportBands({
@@ -38,7 +39,8 @@ ReportBands professionalReportBands({
       }) {
     return content;
   }
-  final title = reportKindLabel(l10n, kind);
+  // a member's prices name themselves: an agreement, or a price overview while nothing is agreed
+  final title = kind.document == ReportDocument.agreement ? agreementTitle : reportKindLabel(l10n, kind);
   return ReportBands(
     header:
         '''

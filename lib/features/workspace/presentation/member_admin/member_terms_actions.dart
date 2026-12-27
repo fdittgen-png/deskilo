@@ -69,12 +69,13 @@ Future<void> sendMemberAgreement(
   await runMemberCommand(
     context,
     message: 'agreement share failed',
+    errorText: context.l10n.ownPricesNotRead,
     action: () async {
       await (
         readDocumentPolicies(ref),
         warmLetterDocProviders(ref, 'agreement'),
       ).wait;
-      final facts = await readAgreementFacts(ref); // #3680 — as read, awaited
+      final facts = await readAgreementFacts(ref, member.id); // #3680 — as read, awaited
       if (!context.mounted) return;
       // #496 — the agreement prints in the MEMBER's language.
       final profile = (await ref.read(memberProfilesAsSentProvider))[member.userId];
@@ -90,8 +91,9 @@ Future<void> sendMemberAgreement(
       );
       final docL10n = await wordsForThisBusiness(ref, language, of: member.workspaceId);
       if (docL10n == null || !context.mounted) return;
+      final strings = reportStringsFor(context, l10n: docL10n, localeName: language);
       final data = agreementReportData(
-        reportStringsFor(context, l10n: docL10n, localeName: language),
+        strings,
         facts,
         memberName: sentName,
         subscriptionPct: member.subscriptionPct,
@@ -103,7 +105,7 @@ Future<void> sendMemberAgreement(
         ref,
         letter: PrintedLetter(
           kind: 'agreement',
-          title: '${docL10n.reportDocAgreement} $sentName',
+          title: '${agreementTitleOf(strings, facts)} $sentName',
         ),
         data: data,
         language: language,

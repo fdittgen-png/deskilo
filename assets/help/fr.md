@@ -2429,7 +2429,9 @@ Vous voulez quitter un espace et faire effacer vos données.
 
 **Bon à savoir**
 
-- Cela annule vos réservations en cours et vide vos messages dans cet espace. Votre profil est effacé si c'est votre dernier espace ; les réservations passées restent comme registre d'occupation de l'espace.
+- Cela annule vos réservations en cours et supprime les messages que vous avez envoyés dans cette entreprise. Les messages de personne à personne, hors de toute entreprise, restent jusqu'à ce que vous les supprimiez. Les réservations passées restent comme registre d'occupation de l'entreprise.
+- Votre profil est effacé quand rien d'autre n'en a besoin. Il reste tant que vous êtes membre d'une autre entreprise, même en pause, tant qu'une demande d'adhésion attend sa réponse ou tant que vous avez accès à des factures. Avant d'effacer, la question indique pourquoi il reste.
+- Pour disparaître partout, effacez vos données dans chaque entreprise, même là où votre adhésion est en pause. La dernière efface le profil.
 - Si vous appartenez à plusieurs entreprises et en quittez une qui n'est pas ouverte, vous restez connecté et dans l'entreprise que vous avez ouverte. Si vous quittez celle qui est ouverte, ou la seule que vous ayez, vous êtes déconnecté.
 - Ce que cet appareil gardait de l'entreprise quittée disparaît avec elle, y compris un chronomètre en marche et des temps pas encore enregistrés. Enregistrez-les d'abord si l'entreprise doit les avoir.
 - Les pièces comptables sont conservées pendant la durée légale de conservation, par identifiant et non par nom.
@@ -2790,15 +2792,15 @@ Vous voulez savoir si vous payez le tarif de l'espace ou un prix convenu rien qu
 **Étapes**
 
 1. Ouvrez [Mes finances](app:/money) et choisissez **Documents**.
-2. Lisez **Mes conditions négociées** : pour **Abonnement mensuel**, **Dépassement par demi-journée** et **Remise sur les suppléments**, **Tarif** indique ce que tout le monde paie et **La mienne** ce que vous payez.
+2. Lisez **Mes conditions négociées**. Vos prix se présentent en trois groupes : **Chaque mois** est ce que vous devez tous les mois, **Seulement à l’usage** est ce que coûte une demi-journée au-delà de votre part, un service, un forfait ou une place, et quand, **Compris** est ce que vous avez sans payer plus. **Mes conditions** imprime les mêmes groupes ; son titre est **Aperçu des prix** tant qu'aucun accord n'est confirmé, puis **Accord**.
 3. Touchez **Qui peut voir ceci** pour savoir qui peut lire vos prix.
 
 **Bon à savoir**
 
-- « Vous êtes au tarif de l'espace » signifie qu'aucun accord ne s'applique ; votre colonne affiche un tiret.
-- Quand un accord s'applique, la carte indique depuis quel mois, et le tarif est barré.
+- « Vous êtes au tarif de l'espace » signifie qu'aucun accord ne s'applique ; les prix sont ceux de l'espace. **Non fixé** signifie que personne n'a encore fixé ce prix.
+- Quand un accord s'applique, la carte indique depuis quel jour, et vos propres prix remplacent le tarif.
 - Un accord proposé pour vous attend « en attente de validation » et ne s'applique qu'une fois validé.
-- Un nouvel accord confirmé qui commence plus tard est annoncé sous le tableau, avec son mois. Jusque-là, l'accord de ce mois s'applique.
+- Un nouvel accord confirmé qui commence plus tard est annoncé sous les prix, avec son jour. Jusque-là, les prix affichés s'appliquent.
 - Vous ne pouvez pas modifier un accord ici ; c'est un administrateur qui le propose. Voir [Négociation tarifaire](help:user.members.negotiation).
 
 **Voir aussi:** [Lire votre relevé](help:user.money.statement)
@@ -7177,13 +7179,16 @@ Vous gérez plus d'une adresse et voulez que chaque étage et chaque membre appa
 1. Activez **Sites** dans [Fonctionnalités](app:/features).
 2. Ouvrez [Sites](app:/settings/sites) et touchez **Ajouter un site**.
 3. Remplissez **Nom du site**, **Rue et numéro**, **Code postal**, **Ville** et **Pays**. Le formulaire commence par l'adresse de votre entreprise : remplacez-la par celle du site. Seul le nom est obligatoire.
-4. Enregistrez, puis choisissez les étages qui en font partie.
+4. Enregistrez, puis choisissez les étages qui en font partie. **À partir de quand ?** demande le jour où l'étage change de site ; aujourd'hui est proposé.
 
 **Bon à savoir**
 
 - **Sites** n’a pas besoin de places : un studio ou un commerce qui a une deuxième adresse l’active aussi. Seule une activité avec des places a des niveaux à choisir.
 - Le site par défaut porte l'adresse de l'espace. Le site d'attache d'un membre est l'adresse figurant sur ses documents.
 - Un étage reste sur son site si deux baux en cours devaient alors couvrir le même lieu. Donnez d'abord au lieu un dernier jour dans l'un des baux : voir [Les lieux couverts par un bail](help:user.money.purchases.lease.places).
+- Ce qui précède ce jour reste à l'ancien site : ses coûts et ses réservations. **Sites précédents**, sous l'étage, nomme chacun avec ses jours.
+- Un étage change de site aujourd'hui ou à un jour passé, jamais dans une période close des livres. Le refus indique le premier jour ouvert.
+- **Connu depuis** signifie que le site d'avant ce jour n'a pas été enregistré. Les coûts d'un jour antérieur figurent au premier site connu.
 - **Supprimer ce site** renvoie ses étages et ses membres au site par défaut.
 - Un site qui est sa propre entité juridique peut porter son propre numéro d'immatriculation et de TVA.
 
@@ -7350,7 +7355,7 @@ La même personne ou société figure deux fois dans vos listes, par exemple com
 1. Ouvrez l'une des deux : sa [page de membre](help:user.members.page), ou sa fiche parmi les [clients facturés](help:user.money.customers.billing). Sous **En double ?**, choisissez **Réunir avec une autre fiche**.
 2. Choisissez la seconde fiche. Vous pouvez chercher parmi les membres, les anciens membres et les clients facturés ; ceux qui partagent un mot du nom viennent en premier.
 3. Lisez **Ce qui diffère entre les deux**. Le nom, la société, l'adresse, le pays, le numéro de TVA, le numéro d'immatriculation, l'adresse e-mail, le téléphone et le moyen de paiement sont comparés. Ce que vous n'avez pas le droit de lire est nommé, mais pas montré.
-4. Choisissez sous **Quelle fiche reste ?**. Cette fiche garde ses propres données. L'autre y est intégrée et garde aussi les siennes : rien n'y est supprimé.
+4. Choisissez sous **Quelle fiche reste ?**. Cette fiche garde ses propres données. L'autre y est intégrée et garde aussi les siennes : rien n'y est supprimé. Un numéro de TVA ou d'immatriculation que la fiche qui reste n'a pas est repris de l'autre. Si la fiche qui reste a sa propre connexion et aucune donnée de facturation, le numéro reste où il est : seule cette personne remplit son profil. La séparation le retire, sauf s'il a été modifié depuis.
 5. Lisez **Ce qui se passe**, puis choisissez **Réunir**. La fiche qui reste s'ouvre, avec une ligne pour celle qui y a été intégrée.
 
 **Ce qui est transféré.** Ce qui est à venir passe à la fiche qui reste : cours à venir, cycles qui ont encore des cours, cartes avec des séances restantes, abonnements en cours, places réservées, brouillons de factures, de devis et de commandes, ainsi que les contacts, les autres adresses et les codes d'article.

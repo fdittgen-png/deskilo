@@ -336,6 +336,9 @@ class MoneyFaceContent {
           UsageFace(period: ops.period),
       ],
       MoneyFace.documents: [
+        // the prices can be a long list: at the desk the reports stand above it, in sight
+        if (_atDesk) ..._reports(),
+        if (_atDesk) const SizedBox(height: AppSpacing.md),
         if (data.priceNegotiationsOn &&
             member != null)
           NegotiationCard(memberId: member.id, currency: data.currency),
@@ -345,7 +348,6 @@ class MoneyFaceContent {
 
   /// The actions under each face.
   Map<MoneyFace, List<Widget>> faceActions() {
-    final statement = data.statement;
     final buyPackage = actions.buyPackage;
     final workspace = data.workspace;
     Widget financesLink() => MyFinancesLinkCard(
@@ -368,30 +370,36 @@ class MoneyFaceContent {
       ],
       MoneyFace.invoices: [financesLink()],
       MoneyFace.usage: const [],
-      MoneyFace.documents: [
-        // #3627 — at the desk the reports are a tool row that names the
-        // month they are made for (the month in the address).
-        if (_atDesk)
-          Text(
-            _l10n.moneyReportsForMonth(
-              appFormatOf(context).dates(DateShape.monthYear).format(ops.month),
-            ),
-            key: const ValueKey('money-reports-month'),
-            style: Theme.of(context).textTheme.titleSmall,
-          ),
-        DocumentsFaceActions(
-          inRow: _atDesk,
-          onAgreement: reportsOn ? () => ops.memberDoc('agreement') : null,
-          onPaymentsReport: reportsOn ? () => ops.memberDoc('payments') : null,
-          onUsageReport: usageReportOn ? () => ops.memberDoc('usage') : null,
-          onStatementPdf:
-              data.pdfExportOn &&
-                      statement != null
-                  ? () => ops.exportBill(statement)
-                  : null,
-          showDocumentLibrary: data.documentsOn,
-        ),
-      ],
+      MoneyFace.documents: _atDesk ? const [] : _reports(),
     };
+  }
+
+  /// The reports a member makes for the month, and the way to the document library.
+  List<Widget> _reports() {
+    final statement = data.statement;
+    return [
+      // #3627 — at the desk the reports are a tool row that names the
+      // month they are made for (the month in the address).
+      if (_atDesk)
+        Text(
+          _l10n.moneyReportsForMonth(
+            appFormatOf(context).dates(DateShape.monthYear).format(ops.month),
+          ),
+          key: const ValueKey('money-reports-month'),
+          style: Theme.of(context).textTheme.titleSmall,
+        ),
+      DocumentsFaceActions(
+        inRow: _atDesk,
+        onAgreement: reportsOn ? () => ops.memberDoc('agreement') : null,
+        onPaymentsReport: reportsOn ? () => ops.memberDoc('payments') : null,
+        onUsageReport: usageReportOn ? () => ops.memberDoc('usage') : null,
+        onStatementPdf:
+            data.pdfExportOn &&
+                    statement != null
+                ? () => ops.exportBill(statement)
+                : null,
+        showDocumentLibrary: data.documentsOn,
+      ),
+    ];
   }
 }

@@ -430,6 +430,8 @@ public.ledger_credit_moves.ledger_credit_moves_select
 public.ledger_credit_moves.mcp_delegated_deny
 public.ledger_entries.ledger_select
 public.ledger_entries.mcp_delegated_deny
+public.level_sites.level_sites_select
+public.level_sites.mcp_delegated_deny
 public.levels.levels_external_hidden
 public.levels.levels_select
 public.levels.levels_write
