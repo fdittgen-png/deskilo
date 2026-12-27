@@ -243,9 +243,12 @@ end;
 $fn$;
 
 -- What is asked before a record is offered, invoiced or booked for says no to a joined one.
+-- a record that was joined stays joined when its house takes the person back
+select pg_temp.patch('public.house_member_return_columns()', '"kept": ["id"', '"kept": ["id", "joined_into"');
 select pg_temp.patch('public.billing_customer_ok(uuid,uuid)', 'and not m.is_kiosk', 'and not m.is_kiosk and m.joined_into is null');
 select pg_temp.patch('public.session_bookable(uuid,uuid)', 'and m.id = p_member_id', 'and m.id = p_member_id and m.joined_into is null');
 -- Whether a record of a person is one that is answered at all: no terminal, nobody whose data were erased, and none that was joined.
+-- restates 1435 (member_is_somebody): 2 of 5 lines change
 create or replace function public.member_is_somebody(p_member public.members)
 returns boolean language sql stable security definer set search_path = public as $fn$
   select not p_member.is_kiosk and p_member.joined_into is null
