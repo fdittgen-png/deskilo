@@ -126,6 +126,53 @@ class FakeCounterpartRepository implements CounterpartRepository {
     return made.id;
   }
 
+  /// Puts an order both businesses have a document of, as the buyer [between] names sent it: the seller's is [saleId], whose
+  /// lines belong to the buyer's by [matches].
+  SharedOrderRow seedJoined({
+    required ({String seller, String buyer}) between,
+    required String purchaseId,
+    required String saleId,
+    required CounterpartTerms terms,
+    required Map<String, String> matches,
+  }) {
+    final id = seed(between: between, kind: CounterpartKind.purchaseOrder, documentId: purchaseId, terms: terms);
+    final row = _rows.firstWhere((r) => r.id == id)
+      ..documents[CounterpartKind.salesOrder] = saleId
+      ..state = CounterpartState.linked
+      ..matches = matches;
+    onLinked?.call(row);
+    return row;
+  }
+
+  /// Puts what [side] of [row] changed, as its [revision] states it in [terms]. It waits for the other side, which has
+  /// [refused] it where a reason and a day are given: the two differ then.
+  void seedChange(
+    SharedOrderRow row,
+    CounterpartSide side,
+    CounterpartTerms terms, {
+    required int revision,
+    ({String reason, DateTime at})? refused,
+  }) {
+    final changes = _changes!;
+    final change = changes.say(
+      row,
+      side,
+      CounterpartAskKind.revise,
+      terms: terms,
+      from: (requestId: null, revision: revision),
+    );
+    if (refused == null) {
+      row.syncState = changes.asks(change);
+      return;
+    }
+    change
+      ..answerReason = refused.reason
+      ..close(SharedOrderChangeState.refused, refused.at);
+    row
+      ..syncState = CounterpartSyncState.diverged
+      ..syncReason = CounterpartSyncReason.terms;
+  }
+
   /// The business that proposed [id], and its document.
   ({String businessId, String documentId}) senderOf(String id) {
     final row = _rows.firstWhere((r) => r.id == id);

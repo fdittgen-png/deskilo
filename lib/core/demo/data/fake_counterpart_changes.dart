@@ -130,12 +130,7 @@ class FakeCounterpartChanges {
   /// not there or not confirmed yet disagrees with nothing.
   Future<({CounterpartSyncState state, CounterpartSyncReason? reason})> _standing(SharedOrderRow row) async {
     if (row.state != CounterpartState.linked) return (state: CounterpartSyncState.inSync, reason: null);
-    if (row.changes.where((c) => c.waits).firstOrNull case final first?) {
-      final asked = first.side == CounterpartSide.seller
-          ? CounterpartSyncState.pendingBuyer
-          : CounterpartSyncState.pendingSeller;
-      return (state: asked, reason: null);
-    }
+    if (row.changes.where((c) => c.waits).firstOrNull case final first?) return (state: asks(first), reason: null);
     final s = await documents.stated(row, CounterpartSide.seller);
     final b = await documents.stated(row, CounterpartSide.buyer);
     final states = {s.state, b.state};
@@ -151,6 +146,11 @@ class FakeCounterpartChanges {
     };
     return (state: reason == null ? CounterpartSyncState.inSync : CounterpartSyncState.diverged, reason: reason);
   }
+
+  /// The state of an order whose [change] waits: the other side is asked.
+  CounterpartSyncState asks(SharedOrderChange change) => change.side == CounterpartSide.seller
+      ? CounterpartSyncState.pendingBuyer
+      : CounterpartSyncState.pendingSeller;
 
   /// Writes down how the two stand; [hold] says why an agreed change could not be written.
   Future<void> settle(SharedOrderRow row, [SharedOrderHold? hold]) async {

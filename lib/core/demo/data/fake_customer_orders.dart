@@ -316,6 +316,9 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
   /// Whom the order [id] of [workspaceId] is for; null for an order it does not hold.
   String? customerOf(String workspaceId, String id) => _of(workspaceId).byId(id)?.subjectId;
 
+  /// The number of the order [id] of [workspaceId]; null for an order it does not hold.
+  String? numberOf(String workspaceId, String id) => _of(workspaceId).byId(id)?.reference;
+
   DemoTable<DemoOrderRow> _of(String workspaceId) =>
       _byWorkspace.putIfAbsent(workspaceId, () => DemoTable<DemoOrderRow>((o) => o.id));
 
@@ -366,9 +369,10 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
   }
 
   /// Seeds a confirmed order (revision 1) for [subjectId], taken on [orderedOn], with the day it is wanted by, the
-  /// customer's reference and the notes in [extras].
+  /// customer's reference and the notes in [extras]. [id] is for an order that is named elsewhere in the seed.
   void seedConfirmed(
     String workspaceId, {
+    String? id,
     required String subjectId,
     required List<StandaloneLine> lines,
     required DateTime orderedOn,
@@ -385,13 +389,36 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
       ..notes = extras.notes;
     // confirmed as the server confirms: with what the customer calls the articles
     _freeze(rev..customerCodes = customerCodes?.call(subjectId, rev.lines));
-    final o = DemoOrderRow('order-${_next++}', subjectId)
+    final o = DemoOrderRow(id ?? 'order-${_next++}', subjectId)
       ..revisions.add(rev)
       ..reference = _newReference(orderedOn)
       ..status = OrderStatus.confirmed
       ..kind = kind;
     _of(workspaceId).add(o);
     _story..note(o.id, OrderEventKind.created, revision: 1)..note(o.id, OrderEventKind.confirmed, revision: 1);
+  }
+
+  /// The last order of [workspaceId], seeded confirmed and then changed: its next revision, confirmed at [confirmedAt], has
+  /// [lines] and is wanted by [requestedOn].
+  void seedAmendedLast(
+    String workspaceId, {
+    required List<StandaloneLine> lines,
+    required DateTime? requestedOn,
+    required DateTime confirmedAt,
+  }) {
+    final o = _of(workspaceId).last;
+    final before = o.revisions.last..superseded = true;
+    final rev = DemoOrderRevision(before.revision + 1, before.orderedOn, _withIds(lines))
+      ..requestedOn = requestedOn
+      ..buyerReference = before.buyerReference
+      ..notes = before.notes
+      ..header = {...before.header}
+      ..confirmedAt = confirmedAt;
+    _freeze(rev..customerCodes = customerCodes?.call(o.subjectId, rev.lines));
+    o.revisions.add(rev);
+    _story
+      ..note(o.id, OrderEventKind.amended, revision: rev.revision)
+      ..note(o.id, OrderEventKind.confirmed, revision: rev.revision);
   }
 
   /// The last order of [workspaceId], seeded and then delivered to the customer's default delivery address: its revision

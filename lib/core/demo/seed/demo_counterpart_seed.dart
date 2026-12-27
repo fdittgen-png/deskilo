@@ -1,8 +1,11 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // What the Demo's linked businesses order from each other: Kessler Conseil's quote for the Atelier's mats was sent twice,
-// 3,500.00 net and then 3,114.00, and waits on top of the Atelier's purchase orders. What the visitor sends, accepts or
+// 3,500.00 net and then 3,114.00, and waits on top of the Atelier's purchase orders. Two orders both have already
+// (demo_shared_order_seed): a change of one waits for the Atelier, of the other the two documents differ and each side has
+// said why. What the visitor sends, accepts or
 // sends back in one business is there in the other in the same visit, by the server's rules.
+import '../../time/calendar_days.dart';
 import '../data/demo_workspace_domain.dart';
 import '../data/fake_business_links.dart' show BillingPartyLink, BillingPartyLinkState;
 import '../data/fake_counterparts.dart';
@@ -16,6 +19,7 @@ import 'demo_counterpart_documents.dart';
 import 'demo_freelancer_seed.dart';
 import 'demo_offer_domain.dart' show ServiceItem;
 import 'demo_party_link_seed.dart';
+import 'demo_shared_order_seed.dart';
 import 'purchasing/demo_purchasing_domain.dart';
 
 final _sessions = Expando<FakeCounterpartRepository>('shared orders');
@@ -27,6 +31,12 @@ FakeCounterpartRepository demoCounterparts(DemoFixture fixture) =>
 /// When Kessler Conseil sent its quote, and sent it again.
 const _firstSentDaysAgo = 3, _sentAgainDaysAgo = 1;
 
+/// When the Atelier sent the price of the bands back, and when Kessler Conseil refused what the Atelier sent in its turn.
+const _priceRefusedDaysAgo = 9, _orderSentAgainDaysAgo = 8, _orderRefusedDaysAgo = 7;
+
+/// Why the two do not agree on the price of the bands, in the words each wrote to the other.
+const _whyNotDearer = 'We agreed on 6.50', _whyNotCheaper = 'The price of rubber went up';
+
 /// The documents of the Demo's businesses behind the orders they share.
 class _DemoCounterparts {
   _DemoCounterparts(this._fixture);
@@ -34,14 +44,14 @@ class _DemoCounterparts {
   final DemoFixture _fixture;
   late final FakeCounterpartRepository _shared;
 
-  /// The day of the quote that is laid down; null once the visitor is there.
+  /// The day of what is laid down; null once the visitor is there.
   DateTime? _sentAt;
 
   /// The links of the teachers and suppliers.
   FakePartyLinkRepository get _parties =>
       demoPartyLinks(_fixture, _fixture.stores.at(DemoSpaceKey.home).buying.suppliers);
 
-  /// The set with the quote that waits.
+  /// The set with the quote that waits and the two orders both businesses have.
   FakeCounterpartRepository _seed() {
     _shared = FakeCounterpartRepository(
       names: (id) => demoBusinessNames(_fixture)[id] ?? '',
@@ -69,7 +79,7 @@ class _DemoCounterparts {
       (quote.revisions.first, _firstSentDaysAgo),
       (quote.revisions.last, _sentAgainDaysAgo),
     ]) {
-      _sentAt = _fixture.seededAt.subtract(Duration(days: daysAgo));
+      _sentAt = _daysAgo(daysAgo);
       _shared.seed(
         between: (seller: demoFreelancerSpaceId, buyer: demoFirstSpaceId),
         kind: CounterpartKind.quote,
@@ -78,8 +88,70 @@ class _DemoCounterparts {
         revision: revision.revision,
       );
     }
+    _seedCushions();
+    _seedBands();
     _sentAt = null;
     return _shared;
+  }
+
+  /// The time [days] before the Demo's day.
+  DateTime _daysAgo(int days) => _fixture.seededAt.subtract(Duration(days: days));
+
+  /// The cushions both have an order of: Kessler Conseil changed its own since, and that waits for the Atelier.
+  void _seedCushions() {
+    final row = _joined(demoCushionOrder);
+    _sentAt = _daysAgo(demoCushionOrder.changedDaysAgo!);
+    _shared.seedChange(row, CounterpartSide.seller, _saleTerms(demoCushionOrder), revision: demoCushionOrder.saleRevision);
+  }
+
+  /// The exercise bands both have an order of, at two prices: the Atelier refused the one of Kessler Conseil, which refused
+  /// the one the Atelier sent in its turn.
+  void _seedBands() {
+    final row = _joined(demoBandOrder);
+    _sentAt = _daysAgo(demoBandOrder.confirmedDaysAgo);
+    _shared.seedChange(
+      row,
+      CounterpartSide.seller,
+      _saleTerms(demoBandOrder),
+      revision: demoBandOrder.saleRevision,
+      refused: (reason: _whyNotDearer, at: _daysAgo(_priceRefusedDaysAgo)),
+    );
+    _sentAt = _daysAgo(_orderSentAgainDaysAgo);
+    final order = _purchaseOf(demoBandOrder);
+    _shared.seedChange(
+      row,
+      CounterpartSide.buyer,
+      demoPurchaseTerms(order),
+      revision: order.revision,
+      refused: (reason: _whyNotCheaper, at: _daysAgo(_orderRefusedDaysAgo)),
+    );
+  }
+
+  /// [order] as the Atelier sent it to Kessler Conseil, which has its own of it.
+  SharedOrderRow _joined(DemoSharedOrder order) {
+    _sentAt = _daysAgo(order.sentDaysAgo);
+    return _shared.seedJoined(
+      between: (seller: demoFreelancerSpaceId, buyer: demoFirstSpaceId),
+      purchaseId: order.purchaseId,
+      saleId: order.saleId,
+      terms: demoPurchaseTerms(_purchaseOf(order)),
+      matches: order.matches,
+    );
+  }
+
+  /// The Atelier's own document of [order], from its store.
+  PurchaseOrder _purchaseOf(DemoSharedOrder order) =>
+      _fixture.stores.at(DemoSpaceKey.home).orders.orders.byId(order.purchaseId)!;
+
+  /// What Kessler Conseil's own document of [order] states, from its store.
+  CounterpartTerms _saleTerms(DemoSharedOrder order) {
+    final sales = demoCustomerOrders(_fixture, DemoSpaceKey.freelancer);
+    return demoSharedTerms(
+      sales.numberOf(demoFreelancerSpaceId, order.saleId) ?? '',
+      _currency(demoFreelancerSpaceId),
+      demoSoldLines(sales.linesInForce(demoFreelancerSpaceId, order.saleId)),
+      wantedOn: addCalendarDays(order.wantedOn(_fixture.seededAt), order.sold.laterDays),
+    );
   }
 
   /// The Demo space of the business [id].
