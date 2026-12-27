@@ -24,7 +24,6 @@ import '../demo_money.dart';
 import '../reservation_repository.dart';
 import '../workspace_repository.dart';
 import 'demo_charge_fixture.dart';
-import 'demo_member_deals.dart';
 
 /// Where a space's statement reads what is not money: its members, who is
 /// asking, the open days of a month, the half-days a member's reservations

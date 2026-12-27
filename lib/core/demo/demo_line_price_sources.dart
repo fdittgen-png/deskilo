@@ -10,7 +10,6 @@ import '../time/clock.dart';
 import 'data/demo_line_prices.dart';
 import 'data/demo_money.dart';
 import 'data/demo_unit_conversions.dart' show demoUnitPriceCents;
-import 'data/money/demo_member_deals.dart';
 import 'data/quotes/demo_quotes_domain.dart';
 import 'routing/demo_routing_features.dart';
 

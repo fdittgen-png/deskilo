@@ -29,7 +29,7 @@ begin
   select n.* into v_next from public.price_negotiations n
    where n.member_id = p_member_id and n.status in ('active', 'superseded')
      and n.valid_from > date_trunc('month', public.workspace_today(v_member.workspace_id))::date
-     and (public.member_deal_in(p_member_id, (n.valid_from + interval '1 month' - interval '1 day')::date)).id = n.id
+     and (public.member_deal_in(p_member_id, (n.valid_from + make_interval(months => 1, days => -1))::date)).id = n.id
    order by n.valid_from limit 1;
   if v_now.id is null then
     v_now := v_next;
@@ -37,7 +37,8 @@ begin
   end if;
   return jsonb_build_object(
     'default', public.default_tariff_of(p_member_id),
-    'active', case when v_now.id is not null then to_jsonb(v_now) || jsonb_build_object('status', 'active') end,
+    'active', (select to_jsonb(n) || jsonb_build_object('status', 'active') from public.price_negotiations n
+                where n.id = v_now.id),
     'next', case when v_next.id is not null then to_jsonb(v_next) end,
     'pending', (select to_jsonb(n) from public.price_negotiations n
                  where n.member_id = p_member_id and n.status = 'pending'));

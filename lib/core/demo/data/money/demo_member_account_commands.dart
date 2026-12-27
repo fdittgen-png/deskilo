@@ -12,7 +12,6 @@ import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
 import '../demo_money.dart';
 import '../workspace_repository.dart';
-import 'demo_member_deals.dart';
 
 /// #2591 — what is recorded against a member's account, in the demo: answered
 /// from one space's in-memory money store ([DemoMoney]); every other

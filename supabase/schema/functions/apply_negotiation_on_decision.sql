@@ -20,17 +20,18 @@ begin
     update public.price_negotiations set status = 'active', decided_at = now()
      where event_id = new.id and status = 'pending'
      returning * into v_deal;
+    -- #744 — the occupation is part of the deal: applied on validation,
+    -- the previous value kept for the comparison.
     if v_deal.id is null then return new; end if;
     v_month := date_trunc('month', public.workspace_today(v_deal.workspace_id))::date;
     -- the first day of a month on or after the day the deal begins
-    v_first := date_trunc('month', v_deal.valid_from + interval '1 month' - interval '1 day')::date;
+    v_first := date_trunc('month', v_deal.valid_from + make_interval(months => 1, days => -1))::date;
     -- the shares of deals that this one replaces before they begin
     update public.member_term_changes c set state = 'cancelled', reason = 'a later deal took its place'
      where c.member_id = v_deal.member_id and c.kind = 'share' and c.state = 'scheduled' and c.due_on >= v_first
        and c.event_id in (select n.event_id from public.price_negotiations n
                            where n.member_id = v_deal.member_id and n.id <> v_deal.id);
     if v_deal.subscription_pct is not null then
-      -- the share before is kept for the comparison
       select m.subscription_pct into v_before from public.members m where m.id = v_deal.member_id;
       update public.price_negotiations set previous_subscription_pct = v_before where id = v_deal.id;
       v_on := public.member_first_open_period(v_deal.member_id, v_first);

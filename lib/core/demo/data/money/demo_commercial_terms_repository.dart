@@ -16,7 +16,6 @@ import '../demo_stock_ledger.dart';
 import '../demo_stock_registry.dart';
 import '../demo_workspace_domain.dart';
 import 'demo_issuing.dart' show demoActorOf;
-import 'demo_member_deals.dart';
 
 /// #2591 — the demo's fee bands, levels, services, packages and negotiations,
 /// answered from one space's in-memory money store ([DemoMoney]);
@@ -369,4 +368,34 @@ void endDemoDeal(WorkspaceEvent e, DemoMoney money, {required bool accepted}) {
   if (accepted) {
     money.decidedDeals[e.subjectMemberId] = [...before, ?money.negotiations[e.subjectMemberId]?.active];
   }
+}
+
+// Which deal holds for a month, as the server's member_deal_in answers it. Every reader of a deal in the Demo asks here.
+
+/// The first day of the month of [day].
+DateTime _monthOf(DateTime day) => DateTime(day.year, day.month);
+
+/// The confirmed deals of [memberId] in [m], in the order they were decided.
+List<NegotiationDeal> demoDecidedDeals(DemoMoney m, String memberId) =>
+    m.decidedDeals[memberId] ?? [?m.negotiations[memberId]?.active];
+
+/// The deal of [memberId] that holds for the month of [day]: the one decided last among those that had begun by the first
+/// day of that month; null when none had.
+NegotiationDeal? demoDealIn(DemoMoney m, String memberId, DateTime day) => demoDecidedDeals(m, memberId)
+    .where((d) => !DateTime(d.validFrom.year, d.validFrom.month, d.validFrom.day).isAfter(_monthOf(day)))
+    .lastOrNull;
+
+/// A day of the first month [deal] can hold for: its own month when it begins on the first, else the month after.
+DateTime _firstMonth(NegotiationDeal deal) =>
+    DateTime(deal.validFrom.year, deal.validFrom.month + (deal.validFrom.day == 1 ? 0 : 1));
+
+/// The next deal of [memberId] to begin after the month of [day]; one that a later decision replaced never begins.
+NegotiationDeal? demoNextDeal(DemoMoney m, String memberId, DateTime day) {
+  final later = [
+    for (final d in demoDecidedDeals(m, memberId))
+      if (DateTime(d.validFrom.year, d.validFrom.month, d.validFrom.day).isAfter(_monthOf(day)) &&
+          identical(demoDealIn(m, memberId, _firstMonth(d)), d))
+        d,
+  ]..sort((a, b) => a.validFrom.compareTo(b.validFrom));
+  return later.firstOrNull;
 }

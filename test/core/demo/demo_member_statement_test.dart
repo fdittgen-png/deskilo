@@ -11,7 +11,6 @@
 // statement by its amount and nobody else's.
 import 'package:deskilo/core/demo/data/demo_money.dart';
 import 'package:deskilo/core/demo/data/money/demo_customer_statement.dart';
-import 'package:deskilo/core/demo/data/money/demo_member_deals.dart';
 import 'package:deskilo/core/demo/data/reservation_repository.dart';
 import 'package:deskilo/core/demo/data/workspace_repository.dart';
 import 'package:deskilo/core/demo/dataset/demo_cast.dart';
