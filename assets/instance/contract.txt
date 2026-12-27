@@ -6335,8 +6335,9 @@ routine public.interworkspace_pair(p_seller uuid, p_buyer uuid, p_quote boolean,
 routine public.interworkspace_pair_held(p_a uuid, p_b uuid) -> boolean | function | definer | volatile | exec:service_role | body:d60737066673
 routine public.interworkspace_paired(p_matches jsonb, p_sales jsonb, p_purchase jsonb) -> TABLE(sale jsonb, purchase jsonb) | function | invoker | immutable | exec:service_role | body:76c2f97ba1ea
 routine public.interworkspace_purchase_changed() -> trigger | function | definer | volatile | exec:service_role | body:fc8190027901
+routine public.interworkspace_purchase_code(p_workspace_id uuid, p_supplier uuid, p_item uuid) -> TABLE(code text, several boolean) | function | definer | stable | exec:service_role | body:e6ad9aa46a91
 routine public.interworkspace_purchase_sent() -> trigger | function | definer | volatile | exec:service_role | body:476da61b4926
-routine public.interworkspace_purchase_terms(p_order purchase_orders) -> jsonb | function | definer | stable | exec:service_role | body:59144fa48d3d
+routine public.interworkspace_purchase_terms(p_order purchase_orders) -> jsonb | function | definer | stable | exec:service_role | body:944626fda147
 routine public.interworkspace_received(p_workspace_id uuid, p_id uuid, OUT me uuid, OUT found_order interworkspace_orders) -> record | function | definer | volatile | exec:service_role | body:45cf0b9fa4a5
 routine public.interworkspace_request(p_request_id uuid) -> void | function | definer | stable | exec:service_role | body:96c6144b62cd
 routine public.interworkspace_rights(p_workspace_id uuid, OUT sells boolean, OUT buys boolean, OUT adds boolean) -> record | function | definer | stable | exec:service_role | body:0c5250071572
@@ -6351,7 +6352,7 @@ routine public.interworkspace_seller_code(p_workspace_id uuid, p_item uuid, p_va
 routine public.interworkspace_seller_item(p_workspace_id uuid, p_customer uuid, p_code text) -> TABLE(item_id uuid, variant_id uuid) | function | definer | stable | exec:service_role | body:2cfce0c32c9a
 routine public.interworkspace_settle(p_id uuid, p_reason text, p_detail jsonb) -> void | function | definer | volatile | exec:service_role | body:6ac14258b3b6
 routine public.interworkspace_settle_difference(p_workspace_id uuid, p_id uuid, p_take boolean, p_digest text, p_request_id uuid) -> jsonb | function | definer | volatile | exec:service_role | body:4b85f38aac58
-routine public.interworkspace_shipment(p_order interworkspace_orders) -> jsonb | function | definer | stable | exec:service_role | body:a81f1b648d4e
+routine public.interworkspace_shipment(p_order interworkspace_orders) -> jsonb | function | definer | stable | exec:service_role | body:4a6bdcceb199
 routine public.interworkspace_shipped_lines(p_order interworkspace_orders) -> jsonb | function | definer | stable | exec:service_role | body:868da93ba45e
 routine public.interworkspace_side(p_order interworkspace_orders, p_side text) -> jsonb | function | definer | stable | exec:service_role | body:92b4aeedbcac
 routine public.interworkspace_stands(p_order interworkspace_orders) -> boolean | function | definer | stable | exec:service_role | body:30f2270b5b6e
@@ -7327,6 +7328,7 @@ routine public.purchase_expense_event_stamp() -> trigger | function | invoker | 
 routine public.purchase_expense_event_state() -> trigger | function | definer | volatile | exec:service_role | body:f22428af16bf
 routine public.purchase_gross_functional(p_purchase_id uuid, p_member_id uuid) -> bigint | function | definer | stable | exec:service_role | body:1e2776aeaf54
 routine public.purchase_inbox_match_link() -> trigger | function | definer | volatile | exec:service_role | body:b812d8a0d69e
+routine public.purchase_line_says_no_code(p_order purchase_orders, p_item uuid) -> boolean | function | definer | stable | exec:service_role | body:5eb6e628b4a2
 routine public.purchase_lines_guard() -> trigger | function | definer | volatile | exec:service_role | body:4027b9abb41d
 routine public.purchase_needs_other_payer(p_ob purchase_obligations, p_member_id uuid) -> boolean | function | definer | stable | exec:service_role | body:17ab3bbff477
 routine public.purchase_obligation_credit_link() -> trigger | function | definer | volatile | exec:service_role | body:72014b7ada91
@@ -7338,7 +7340,7 @@ routine public.purchase_obligations_guard() -> trigger | function | invoker | vo
 routine public.purchase_order_actor(p_workspace_id uuid) -> uuid | function | definer | stable | exec:service_role | body:4983d38061cd
 routine public.purchase_order_arrival_state(p_order_id uuid) -> text | function | definer | stable | exec:service_role | body:391b493a844a
 routine public.purchase_order_expected_cents(p_order_id uuid) -> bigint | function | definer | stable | exec:service_role | body:7883b2003f5e
-routine public.purchase_order_json(p_order uuid) -> jsonb | function | definer | stable | exec:service_role | body:7ebe964d9a7f
+routine public.purchase_order_json(p_order uuid) -> jsonb | function | definer | stable | exec:service_role | body:48562a27c1e9
 routine public.purchase_order_line_bill(p_order_id uuid, p_line_no integer) -> text | function | definer | stable | exec:service_role | body:c27daaa8002a
 routine public.purchase_order_lines_guard() -> trigger | function | invoker | volatile | exec:service_role | body:45ddf688eb8c
 routine public.purchase_order_lines_scale() -> trigger | function | invoker | volatile | exec:service_role | body:ad9cf283566e

@@ -4117,6 +4117,7 @@ The two businesses are linked both ways: one is the customer, the other the supp
 
 - **When it is accepted.** The other business then has its own order. From an accepted quote you make your sales order with **Create the order**, as ever. From then on the card says whether the two documents agree: see [When a shared order changes](help:user.money.orders.changes).
 - **When it is sent back.** Change a quote and send its new revision first. An order can also go again as it is, with **Send again**.
+- **One item, several sizes.** When the supplier has a code for each size and none for the item, your order names no code. The line then asks you to say in the text which size you want; if you are the supplier, a line whose item has several sizes waits in your draft until you have chosen one.
 - **Net amounts.** All amounts are net; your own VAT is in your own document. A line whose total does not come from a price in whole cents cannot be sent: the app names the line, and nothing is sent.
 - **When the link ends,** the documents of both businesses stay as they are. What was still waiting can no longer be accepted.
 
@@ -4185,6 +4186,7 @@ A linked supplier says on which day it ships your order, and what it has sent al
 - **Nothing happens by itself.** What the supplier says changes neither your order nor your stock.
 - **When all of it has arrived.** The deliveries stay on the order, now under **What was sent**.
 - **Goods that went back.** The delivery they came with says how much of it was sent back.
+- **Goods you refused.** What you refused and the supplier took back counts once: when it sends more, you read all of it as on its way.
 - **When you are the supplier.** Open the order in [Sales orders](app:/money/orders), choose **Set ship days**, and enter each delivery with **Deliver**. **Carrier and tracking code** on the delivery takes the code once you have it. The linked customer reads all three, and the forms say so with its name.
 - **In the demo,** looking through **The owner**, the purchase order whose number ends in 0009 has three of five foam rollers on their way.
 

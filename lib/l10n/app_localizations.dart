@@ -71220,6 +71220,12 @@ abstract class AppLocalizations {
     String ordered,
   );
 
+  /// at a line of a purchase order for a linked supplier that has a code for each size of the item: the order names none, so the text of the line has to
+  ///
+  /// In en, this message translates to:
+  /// **'Say in the text which size you want: the supplier has a code for each'**
+  String get purchaseOrderLineSayWhich;
+
   /// #3307 purchase order e-mail
   ///
   /// In en, this message translates to:

@@ -4117,6 +4117,7 @@ Les deux entreprises sont liées dans les deux sens : l’une est le client, l�
 
 - **Une fois accepté.** L’autre entreprise a alors sa propre commande. À partir d’un devis accepté, vous créez votre commande client avec **Créer la commande**, comme toujours. Dès lors, la carte dit si les deux documents concordent : voir [Quand une commande commune change](help:user.money.orders.changes).
 - **S’il est renvoyé.** Modifiez d’abord le devis et envoyez sa nouvelle version. Une commande peut aussi repartir telle quelle, avec **Envoyer à nouveau**.
+- **Un article, plusieurs tailles.** Quand le fournisseur a un code pour chaque taille et aucun pour l’article, votre commande n’indique aucun code. La ligne vous demande alors de préciser la taille dans le texte ; si vous êtes le fournisseur, une ligne dont l’article a plusieurs tailles attend dans votre brouillon que vous en ayez choisi une.
 - **Montants hors taxes.** Tous les montants sont hors taxes ; votre propre TVA figure dans votre propre document. Une ligne dont le total ne vient pas d’un prix en centimes entiers ne peut pas être envoyée : l’app nomme la ligne, et rien n’est envoyé.
 - **Quand le lien prend fin,** les documents des deux entreprises restent tels quels. Ce qui attendait encore ne peut plus être accepté.
 
@@ -4185,6 +4186,7 @@ Un fournisseur lié indique quel jour il expédie votre commande et ce qu’il a
 - **Rien ne se fait tout seul.** Ce que le fournisseur indique ne change ni votre commande ni votre stock.
 - **Quand tout est arrivé.** Les livraisons restent sur la commande, désormais sous **Ce qui a été expédié**.
 - **Marchandise renvoyée.** La livraison avec laquelle elle est venue dit combien en a été renvoyé.
+- **Marchandises refusées.** Ce que vous avez refusé et que le fournisseur a repris compte une seule fois : quand il en envoie d’autres, vous les lisez toutes comme en route.
 - **Quand le fournisseur, c’est vous.** Ouvrez la commande dans [Commandes clients](app:/money/orders), choisissez **Fixer les dates d'expédition** et saisissez chaque livraison avec **Livrer**. **Transporteur et numéro de suivi**, sur la livraison, reçoit le numéro dès que vous l’avez. Le client lié lit les trois, et les formulaires le disent avec son nom.
 - **Dans la démo,** avec le regard **Le propriétaire**, le bon de commande dont le numéro finit par 0009 a trois rouleaux de massage sur cinq (« Foam roller ») en route.
 
