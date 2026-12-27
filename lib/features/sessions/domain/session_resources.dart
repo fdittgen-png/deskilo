@@ -8,15 +8,16 @@
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show JsonReader;
 import 'package:meta/meta.dart';
 
+import '../../../core/places/plan_places.dart' show PlaceKind, PlaceRef;
 import 'practitioner_engagements.dart' show EngagementChanges;
 
 /// A room of the business.
 /// #4690 -- the place a class room is: one office, desk (a table) or level of the business ([kind] is its wire name).
-typedef RoomPlace = ({String kind, String id});
+typedef RoomPlace = PlaceRef;
 
 /// #4690 -- the kinds of place a class room may be: a whole office, table or level, never a seat (the owner, 7 Dec;
 /// the server refuses a seat since 1112).
-const Set<String> roomPlaceKinds = {'office', 'desk', 'level'};
+const Set<PlaceKind> roomPlaceKinds = {PlaceKind.office, PlaceKind.desk, PlaceKind.level};
 
 @immutable
 class SessionRoom {

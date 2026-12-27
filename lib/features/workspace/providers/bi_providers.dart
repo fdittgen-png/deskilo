@@ -442,21 +442,3 @@ Map<String, String> biLevelNames(WidgetRef ref, {bool watched = false}) => {
   if (watched || ref.exists(levelsProvider))
     for (final level in [...?(watched ? ref.watch(levelsProvider) : ref.read(levelsProvider)).settled]) level.id: level.name,
 };
-
-/// #2582 — the levels, each followed by its offices, that a shared cost can
-/// be spread over, as (kind, id, name); what has not loaded yet is absent.
-List<(String, String, String)> allocationResourcesOf(WidgetRef ref) => [
-  for (final level in [...?ref.watch(levelsProvider).value])
-    for (final r in [
-      (_allocationKindLevel, level.id, level.name),
-      for (final office in [
-        ...?ref.watch(floorPlanProvider(level.id)).value?.offices,
-      ])
-        (allocationKindOffice, office.id, office.name),
-    ])
-      r,
-];
-
-/// #4418 -- the kinds of resource a shared cost is spread over.
-const _allocationKindLevel = 'level';
-const allocationKindOffice = 'office';

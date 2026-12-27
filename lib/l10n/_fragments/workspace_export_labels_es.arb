@@ -52,6 +52,7 @@
   "exportSheetNameExpenseRepartitions": "Costes compartidos",
   "exportSheetNamePremisesLeases": "Arrendamientos",
   "exportSheetNameLeaseTerms": "Condiciones del alquiler",
+  "exportSheetNameLeasePlaces": "Lugares del alquiler",
   "exportSheetNameLeaseSettlements": "Liquidaciones del alquiler",
   "exportSheetNameRoomRentals": "Alquileres de salas",
   "exportSheetNameRoomRentalFees": "Tarifas de alquiler",

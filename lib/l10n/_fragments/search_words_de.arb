@@ -42,6 +42,7 @@
   "searchWordsFunctionPublicHolidays": "geschlossen, ruhetag, weihnachten",
   "searchWordsFunctionOnlinePayments": "kreditkarte, stripe, mollie",
   "searchWordsFunctionInvoiceCreditNotes": "rückerstattung, geld zurück, rechnung stornieren",
+  "searchWordsFunctionPremisesLease": "gemietete räume, vermieter, mieter, pacht",
   "searchWordsFunctionPurchaseOrders": "einkaufen, einkauf, nachbestellen",
   "searchWordsFunctionCustomerQuotes": "kostenvoranschlag, offerte, preisangebot, anzahlung, vorauszahlung",
   "searchWordsFunctionSalesOrders": "auftragsbestätigung, bestellung, vorbestellung",

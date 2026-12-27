@@ -4,7 +4,6 @@
 // overrides the repository.
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../core/devices/device_board.dart' show TillBoardPlace;
 import '../../../core/state/keeps_shown_people.dart';
 import '../../../core/state/kept_unless_refused.dart';
 import '../../../core/state/reads.dart';
@@ -109,10 +108,6 @@ export 'session_resource_providers.dart';
 export 'session_room_hire_providers.dart' show roomsHiredOutProvider, sessionRoomHirePortProvider;
 export 'session_room_reservation_providers.dart' show sessionRoomReservationPortProvider;
 export 'session_roster_providers.dart' show sessionRosterPortProvider; // #3635
-
-/// #4690 -- the places a class room may be (each level, then its rooms, desks and seats, named by their path); none
-/// until the app wires the business's floor plan (app/session_wiring.dart), and then the room's sheet offers them.
-final sessionRoomPlacesProvider = FutureProvider<List<TillBoardPlace>>((ref) async => const [], name: 'sessionRoomPlacesProvider');
 
 /// The rooms of [workspaceId], retired ones included, by name.
 final sessionRoomsProvider = FutureProvider.family<List<SessionRoom>, String>(

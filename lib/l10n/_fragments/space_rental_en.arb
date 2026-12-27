@@ -331,18 +331,6 @@
   "@spaceRentalChoosePlace": {
     "description": "Problem under the place field of the rent-out form when nothing is chosen"
   },
-  "spaceRentalPlaceSearch": "Search for a place",
-  "@spaceRentalPlaceSearch": {
-    "description": "Label of the search box over the list of places to rent out"
-  },
-  "spaceRentalNoMatch": "No place with this name.",
-  "@spaceRentalNoMatch": {
-    "description": "Shown when the search finds nothing in the list of places to rent out"
-  },
-  "spaceRentalNoPlaces": "You have no place to rent out yet. Add a floor to your plan first.",
-  "@spaceRentalNoPlaces": {
-    "description": "Shown in the rent-out form when the business has no floor plan yet"
-  },
   "spaceRentalWholeFloor": "The whole floor",
   "@spaceRentalWholeFloor": {
     "description": "Entry of the list of places to rent out, under the heading with the name of the floor: the floor itself"

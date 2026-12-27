@@ -3,14 +3,14 @@
         "counts": {
             "enums": 0,
             "views": 0,
-            "tables": 485,
-            "columns": 7873,
+            "tables": 488,
+            "columns": 7923,
             "domains": 0,
             "partitions": 0,
-            "foreignKeys": 1353
+            "foreignKeys": 1361
         },
         "source": "PostgreSQL catalogues (pg_class, pg_attribute, pg_constraint, pg_index, pg_inherits, pg_type) of the migration replay",
-        "checksum": "d1a9e830966ce2dfeef5b5ce67252f31b21edfb90a767543e45deab6a700fdd0",
+        "checksum": "9f8ae6c0cb6d7db278613b29f3735cc2dd1f18d2f294d0fbf353549380d38026",
         "excluded": [
             "pg_catalog",
             "information_schema",
@@ -19,7 +19,7 @@
             "managed platform schemas (auth, storage, realtime, ...): version-qualified, not application migrations",
             "row values, function bodies, view definitions"
         ],
-        "schemaMarker": 1438,
+        "schemaMarker": 1442,
         "postgresMajor": 17,
         "applicationSchema": "public"
     },
@@ -46972,6 +46972,310 @@
         },
         {
             "kind": "table",
+            "name": "interworkspace_deliveries",
+            "schema": "public",
+            "columns": [
+                {
+                    "name": "id",
+                    "type": "uuid",
+                    "default": "gen_random_uuid()",
+                    "notNull": true,
+                    "position": 1
+                },
+                {
+                    "name": "workspace_id",
+                    "type": "uuid",
+                    "notNull": true,
+                    "position": 2
+                },
+                {
+                    "name": "order_id",
+                    "type": "uuid",
+                    "notNull": true,
+                    "position": 3
+                },
+                {
+                    "name": "delivery_id",
+                    "type": "uuid",
+                    "comment": "The seller's own delivery, to recognise it when it is told again. Shown to nobody.",
+                    "notNull": true,
+                    "position": 4
+                },
+                {
+                    "name": "number",
+                    "type": "integer",
+                    "comment": "The place of the delivery among those told of this order, from one.",
+                    "notNull": true,
+                    "position": 5
+                },
+                {
+                    "name": "delivered_on",
+                    "type": "date",
+                    "notNull": true,
+                    "position": 6
+                },
+                {
+                    "name": "lines",
+                    "type": "jsonb",
+                    "comment": "Per line of the purchase order: line (its id), quantity, and taken_back where goods came back to the seller.",
+                    "default": "'[]'::jsonb",
+                    "notNull": true,
+                    "position": 7
+                },
+                {
+                    "name": "left_out",
+                    "type": "integer",
+                    "comment": "How many lines of the delivery belong to no line of the purchase order.",
+                    "default": "0",
+                    "notNull": true,
+                    "position": 8
+                },
+                {
+                    "name": "carrier_name",
+                    "type": "text",
+                    "notNull": false,
+                    "position": 9
+                },
+                {
+                    "name": "tracking_code",
+                    "type": "text",
+                    "notNull": false,
+                    "position": 10
+                },
+                {
+                    "name": "created_datetime",
+                    "type": "timestamp with time zone",
+                    "default": "now()",
+                    "notNull": true,
+                    "position": 11
+                },
+                {
+                    "name": "modified_datetime",
+                    "type": "timestamp with time zone",
+                    "default": "now()",
+                    "notNull": true,
+                    "position": 12
+                },
+                {
+                    "name": "company_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 13
+                },
+                {
+                    "name": "site_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 14
+                },
+                {
+                    "name": "created_by_user",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 15
+                },
+                {
+                    "name": "modified_by_user",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 16
+                }
+            ],
+            "comment": "What the seller of an order of two linked businesses says it delivered. workspace_id is the buyer, who keeps it when the link ends. Never a receipt. Written and read through functions alone.",
+            "indexes": [
+                {
+                    "name": "interworkspace_deliveries_order_id_delivery_id_key",
+                    "valid": true,
+                    "unique": true,
+                    "primary": false,
+                    "definition": "CREATE UNIQUE INDEX interworkspace_deliveries_order_id_delivery_id_key ON public.interworkspace_deliveries USING btree (order_id, delivery_id)"
+                },
+                {
+                    "name": "interworkspace_deliveries_order_id_number_key",
+                    "valid": true,
+                    "unique": true,
+                    "primary": false,
+                    "definition": "CREATE UNIQUE INDEX interworkspace_deliveries_order_id_number_key ON public.interworkspace_deliveries USING btree (order_id, number)"
+                },
+                {
+                    "name": "interworkspace_deliveries_pkey",
+                    "valid": true,
+                    "unique": true,
+                    "primary": true,
+                    "definition": "CREATE UNIQUE INDEX interworkspace_deliveries_pkey ON public.interworkspace_deliveries USING btree (id)"
+                },
+                {
+                    "name": "interworkspace_deliveries_workspace_idx",
+                    "valid": true,
+                    "unique": false,
+                    "primary": false,
+                    "definition": "CREATE INDEX interworkspace_deliveries_workspace_idx ON public.interworkspace_deliveries USING btree (workspace_id)"
+                }
+            ],
+            "constraints": [
+                {
+                    "name": "interworkspace_deliveries_carrier_name_check",
+                    "type": "check",
+                    "columns": [
+                        "carrier_name"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK (((char_length(carrier_name) >= 1) AND (char_length(carrier_name) <= 80)))"
+                },
+                {
+                    "name": "interworkspace_deliveries_left_out_check",
+                    "type": "check",
+                    "columns": [
+                        "left_out"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((left_out >= 0))"
+                },
+                {
+                    "name": "interworkspace_deliveries_lines_check",
+                    "type": "check",
+                    "columns": [
+                        "lines"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((jsonb_typeof(lines) = 'array'::text))"
+                },
+                {
+                    "name": "interworkspace_deliveries_number_check",
+                    "type": "check",
+                    "columns": [
+                        "number"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((number >= 1))"
+                },
+                {
+                    "name": "interworkspace_deliveries_order_id_delivery_id_key",
+                    "type": "unique",
+                    "columns": [
+                        "order_id",
+                        "delivery_id"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "UNIQUE (order_id, delivery_id)"
+                },
+                {
+                    "name": "interworkspace_deliveries_order_id_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "order_id"
+                    ],
+                    "onDelete": "CASCADE",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (order_id) REFERENCES interworkspace_orders(id) ON DELETE CASCADE",
+                    "references": {
+                        "table": "interworkspace_orders",
+                        "schema": "public",
+                        "columns": [
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
+                },
+                {
+                    "name": "interworkspace_deliveries_order_id_number_key",
+                    "type": "unique",
+                    "columns": [
+                        "order_id",
+                        "number"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "UNIQUE (order_id, number)"
+                },
+                {
+                    "name": "interworkspace_deliveries_pkey",
+                    "type": "primary key",
+                    "columns": [
+                        "id"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "PRIMARY KEY (id)"
+                },
+                {
+                    "name": "interworkspace_deliveries_tracking_code_check",
+                    "type": "check",
+                    "columns": [
+                        "tracking_code"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK (((char_length(tracking_code) >= 1) AND (char_length(tracking_code) <= 64)))"
+                },
+                {
+                    "name": "interworkspace_deliveries_workspace_id_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "workspace_id"
+                    ],
+                    "onDelete": "CASCADE",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE",
+                    "references": {
+                        "table": "workspaces",
+                        "schema": "public",
+                        "columns": [
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
+                },
+                {
+                    "name": "system_columns_order",
+                    "type": "check",
+                    "columns": [
+                        "modified_datetime",
+                        "created_datetime"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((modified_datetime >= created_datetime))"
+                },
+                {
+                    "name": "system_company_present",
+                    "type": "check",
+                    "columns": [
+                        "company_id"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((company_id IS NOT NULL))"
+                }
+            ]
+        },
+        {
+            "kind": "table",
             "name": "interworkspace_orders",
             "schema": "public",
             "columns": [
@@ -62629,6 +62933,241 @@
         },
         {
             "kind": "table",
+            "name": "member_column_decisions",
+            "schema": "public",
+            "columns": [
+                {
+                    "name": "table_name",
+                    "type": "text",
+                    "notNull": true,
+                    "position": 1
+                },
+                {
+                    "name": "column_name",
+                    "type": "text",
+                    "notNull": true,
+                    "position": 2
+                },
+                {
+                    "name": "decision",
+                    "type": "text",
+                    "notNull": true,
+                    "position": 3
+                },
+                {
+                    "name": "reason",
+                    "type": "text",
+                    "notNull": true,
+                    "position": 4
+                },
+                {
+                    "name": "kind",
+                    "type": "text",
+                    "notNull": false,
+                    "position": 5
+                },
+                {
+                    "name": "moves_when",
+                    "type": "text",
+                    "notNull": false,
+                    "position": 6
+                },
+                {
+                    "name": "stops_when",
+                    "type": "text",
+                    "notNull": false,
+                    "position": 7
+                },
+                {
+                    "name": "stops_for",
+                    "type": "text",
+                    "notNull": false,
+                    "position": 8
+                },
+                {
+                    "name": "stops_side",
+                    "type": "text",
+                    "notNull": false,
+                    "position": 9
+                },
+                {
+                    "name": "new_row_when",
+                    "type": "text",
+                    "default": "'false'::text",
+                    "notNull": false,
+                    "position": 10
+                },
+                {
+                    "name": "created_datetime",
+                    "type": "timestamp with time zone",
+                    "default": "now()",
+                    "notNull": true,
+                    "position": 11
+                },
+                {
+                    "name": "modified_datetime",
+                    "type": "timestamp with time zone",
+                    "default": "now()",
+                    "notNull": true,
+                    "position": 12
+                },
+                {
+                    "name": "company_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 13
+                },
+                {
+                    "name": "site_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 14
+                },
+                {
+                    "name": "created_by_user",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 15
+                },
+                {
+                    "name": "modified_by_user",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 16
+                }
+            ],
+            "comment": "Every column that refers to a member, and what joining two records does with it: it stays, moves or stops the joining. Those with a foreign key to members were read from the catalog. Those without one were found by their name, a uuid that ends in member or member_id, and by reading the functions that compare a column or a json key with members.id. The database test looks for all three: the key, that ending, and any name a decided column without a key has already. new_row_when says when a new row may still name a joined record: null always, since it is written for a document, an agreement or an act that is there already, false never, else a condition on the row t. Every column with a value has the trigger member_not_joined.",
+            "indexes": [
+                {
+                    "name": "member_column_decisions_pkey",
+                    "valid": true,
+                    "unique": true,
+                    "primary": true,
+                    "definition": "CREATE UNIQUE INDEX member_column_decisions_pkey ON public.member_column_decisions USING btree (table_name, column_name)"
+                }
+            ],
+            "constraints": [
+                {
+                    "name": "member_column_decisions_check",
+                    "type": "check",
+                    "columns": [
+                        "decision",
+                        "moves_when",
+                        "kind"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK (((decision = 'moves'::text) = ((moves_when IS NOT NULL) AND (kind IS NOT NULL))))"
+                },
+                {
+                    "name": "member_column_decisions_check1",
+                    "type": "check",
+                    "columns": [
+                        "stops_when",
+                        "stops_for",
+                        "stops_side"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((((stops_when IS NULL) = (stops_for IS NULL)) AND ((stops_when IS NULL) = (stops_side IS NULL))))"
+                },
+                {
+                    "name": "member_column_decisions_check2",
+                    "type": "check",
+                    "columns": [
+                        "decision",
+                        "stops_when"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK (((decision <> 'stops'::text) OR (stops_when IS NOT NULL)))"
+                },
+                {
+                    "name": "member_column_decisions_column_name_check",
+                    "type": "check",
+                    "columns": [
+                        "column_name"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((column_name ~ '^[a-z_][a-z0-9_]*(->[a-z_]+)?$'::text))"
+                },
+                {
+                    "name": "member_column_decisions_decision_check",
+                    "type": "check",
+                    "columns": [
+                        "decision"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((decision = ANY (ARRAY['stays'::text, 'moves'::text, 'stops'::text])))"
+                },
+                {
+                    "name": "member_column_decisions_pkey",
+                    "type": "primary key",
+                    "columns": [
+                        "table_name",
+                        "column_name"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "PRIMARY KEY (table_name, column_name)"
+                },
+                {
+                    "name": "member_column_decisions_reason_check",
+                    "type": "check",
+                    "columns": [
+                        "reason"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((btrim(reason) <> ''::text))"
+                },
+                {
+                    "name": "member_column_decisions_stops_side_check",
+                    "type": "check",
+                    "columns": [
+                        "stops_side"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((stops_side = ANY (ARRAY['goes'::text, 'either'::text])))"
+                },
+                {
+                    "name": "member_column_decisions_table_name_check",
+                    "type": "check",
+                    "columns": [
+                        "table_name"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((table_name ~ '^[a-z_][a-z0-9_]*$'::text))"
+                },
+                {
+                    "name": "system_columns_order",
+                    "type": "check",
+                    "columns": [
+                        "modified_datetime",
+                        "created_datetime"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((modified_datetime >= created_datetime))"
+                }
+            ]
+        },
+        {
+            "kind": "table",
             "name": "member_credit_uses",
             "schema": "public",
             "columns": [
@@ -65034,6 +65573,13 @@
                     "comment": "The group the business sorts this billing customer into (set_customer_group_v1). Null: none, and always null for a subject that is no billing customer.",
                     "notNull": false,
                     "position": 47
+                },
+                {
+                    "name": "joined_into",
+                    "type": "uuid",
+                    "comment": "The record this one was joined into; null for a record of its own.",
+                    "notNull": false,
+                    "position": 48
                 }
             ],
             "indexes": [
@@ -65043,6 +65589,13 @@
                     "unique": false,
                     "primary": false,
                     "definition": "CREATE INDEX members_customer_group ON public.members USING btree (workspace_id, customer_group_id) WHERE (customer_group_id IS NOT NULL)"
+                },
+                {
+                    "name": "members_joined_into_idx",
+                    "valid": true,
+                    "unique": false,
+                    "primary": false,
+                    "definition": "CREATE INDEX members_joined_into_idx ON public.members USING btree (joined_into) WHERE (joined_into IS NOT NULL)"
                 },
                 {
                     "name": "members_person_idx",
@@ -65192,6 +65745,29 @@
                     "definition": "FOREIGN KEY (home_site_id) REFERENCES sites(id) ON DELETE SET NULL",
                     "references": {
                         "table": "sites",
+                        "schema": "public",
+                        "columns": [
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
+                },
+                {
+                    "name": "members_joined_into_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "joined_into"
+                    ],
+                    "onDelete": "NO ACTION",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (joined_into) REFERENCES members(id)",
+                    "references": {
+                        "table": "members",
                         "schema": "public",
                         "columns": [
                             "id"
@@ -82957,6 +83533,13 @@
                     "default": "0",
                     "notNull": true,
                     "position": 19
+                },
+                {
+                    "name": "seller_ships_on",
+                    "type": "date",
+                    "comment": "The day the linked seller says it ships this line. Told by the seller, never typed here.",
+                    "notNull": false,
+                    "position": 20
                 }
             ],
             "indexes": [
@@ -84349,6 +84932,13 @@
                     "comment": "The project this is bought for; empty for the business itself. The bills of the order follow it.",
                     "notNull": false,
                     "position": 27
+                },
+                {
+                    "name": "seller_ships_on",
+                    "type": "date",
+                    "comment": "The day the linked seller says it ships the order. Told by the seller, never typed here; expected_on stays the day the buyer wants.",
+                    "notNull": false,
+                    "position": 28
                 }
             ],
             "indexes": [
@@ -87123,6 +87713,306 @@
                 },
                 {
                     "name": "realtime_deletions_workspace_id_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "workspace_id"
+                    ],
+                    "onDelete": "CASCADE",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE",
+                    "references": {
+                        "table": "workspaces",
+                        "schema": "public",
+                        "columns": [
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
+                },
+                {
+                    "name": "system_columns_order",
+                    "type": "check",
+                    "columns": [
+                        "modified_datetime",
+                        "created_datetime"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((modified_datetime >= created_datetime))"
+                },
+                {
+                    "name": "system_company_present",
+                    "type": "check",
+                    "columns": [
+                        "company_id"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((company_id IS NOT NULL))"
+                }
+            ]
+        },
+        {
+            "kind": "table",
+            "name": "record_joinings",
+            "schema": "public",
+            "columns": [
+                {
+                    "name": "id",
+                    "type": "uuid",
+                    "default": "gen_random_uuid()",
+                    "notNull": true,
+                    "position": 1
+                },
+                {
+                    "name": "workspace_id",
+                    "type": "uuid",
+                    "notNull": true,
+                    "position": 2
+                },
+                {
+                    "name": "stays_id",
+                    "type": "uuid",
+                    "notNull": true,
+                    "position": 3
+                },
+                {
+                    "name": "goes_id",
+                    "type": "uuid",
+                    "notNull": true,
+                    "position": 4
+                },
+                {
+                    "name": "joined_by",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 5
+                },
+                {
+                    "name": "joined_at",
+                    "type": "timestamp with time zone",
+                    "default": "now()",
+                    "notNull": true,
+                    "position": 6
+                },
+                {
+                    "name": "moved",
+                    "type": "jsonb",
+                    "default": "'[]'::jsonb",
+                    "notNull": true,
+                    "position": 7
+                },
+                {
+                    "name": "separated_by",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 8
+                },
+                {
+                    "name": "separated_at",
+                    "type": "timestamp with time zone",
+                    "notNull": false,
+                    "position": 9
+                },
+                {
+                    "name": "created_datetime",
+                    "type": "timestamp with time zone",
+                    "default": "now()",
+                    "notNull": true,
+                    "position": 10
+                },
+                {
+                    "name": "modified_datetime",
+                    "type": "timestamp with time zone",
+                    "default": "now()",
+                    "notNull": true,
+                    "position": 11
+                },
+                {
+                    "name": "company_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 12
+                },
+                {
+                    "name": "site_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 13
+                },
+                {
+                    "name": "created_by_user",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 14
+                },
+                {
+                    "name": "modified_by_user",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 15
+                }
+            ],
+            "comment": "Two records of one person or company that were joined: which stays, who did it, when, and the rows that moved.",
+            "indexes": [
+                {
+                    "name": "record_joinings_open_idx",
+                    "valid": true,
+                    "unique": true,
+                    "primary": false,
+                    "definition": "CREATE UNIQUE INDEX record_joinings_open_idx ON public.record_joinings USING btree (goes_id) WHERE (separated_at IS NULL)"
+                },
+                {
+                    "name": "record_joinings_pkey",
+                    "valid": true,
+                    "unique": true,
+                    "primary": true,
+                    "definition": "CREATE UNIQUE INDEX record_joinings_pkey ON public.record_joinings USING btree (id)"
+                },
+                {
+                    "name": "record_joinings_stays_idx",
+                    "valid": true,
+                    "unique": false,
+                    "primary": false,
+                    "definition": "CREATE INDEX record_joinings_stays_idx ON public.record_joinings USING btree (stays_id)"
+                }
+            ],
+            "constraints": [
+                {
+                    "name": "record_joinings_check",
+                    "type": "check",
+                    "columns": [
+                        "stays_id",
+                        "goes_id"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((stays_id <> goes_id))"
+                },
+                {
+                    "name": "record_joinings_goes_id_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "goes_id"
+                    ],
+                    "onDelete": "CASCADE",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (goes_id) REFERENCES members(id) ON DELETE CASCADE",
+                    "references": {
+                        "table": "members",
+                        "schema": "public",
+                        "columns": [
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
+                },
+                {
+                    "name": "record_joinings_joined_by_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "joined_by"
+                    ],
+                    "onDelete": "SET NULL",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (joined_by) REFERENCES members(id) ON DELETE SET NULL",
+                    "references": {
+                        "table": "members",
+                        "schema": "public",
+                        "columns": [
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
+                },
+                {
+                    "name": "record_joinings_moved_check",
+                    "type": "check",
+                    "columns": [
+                        "moved"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((jsonb_typeof(moved) = 'array'::text))"
+                },
+                {
+                    "name": "record_joinings_pkey",
+                    "type": "primary key",
+                    "columns": [
+                        "id"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "PRIMARY KEY (id)"
+                },
+                {
+                    "name": "record_joinings_separated_by_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "separated_by"
+                    ],
+                    "onDelete": "SET NULL",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (separated_by) REFERENCES members(id) ON DELETE SET NULL",
+                    "references": {
+                        "table": "members",
+                        "schema": "public",
+                        "columns": [
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
+                },
+                {
+                    "name": "record_joinings_stays_id_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "stays_id"
+                    ],
+                    "onDelete": "CASCADE",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (stays_id) REFERENCES members(id) ON DELETE CASCADE",
+                    "references": {
+                        "table": "members",
+                        "schema": "public",
+                        "columns": [
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
+                },
+                {
+                    "name": "record_joinings_workspace_id_fkey",
                     "type": "foreign key",
                     "match": "SIMPLE",
                     "columns": [

@@ -8,6 +8,7 @@ import 'package:deskilo/app/project_places/standing_bookings.dart';
 import 'package:deskilo/app/setup_time_page.dart';
 import 'package:deskilo/app/space_rental/rentable_places.dart';
 import 'package:deskilo/core/demo/data/event_repository.dart';
+import 'package:deskilo/core/places/plan_places_provider.dart';
 import 'package:deskilo/features/events/providers/event_providers.dart';
 import 'package:deskilo/features/money/providers/business_receivables_providers.dart';
 import 'package:deskilo/features/plan/domain/floor_plan.dart';
@@ -107,6 +108,11 @@ void main() {
   }
 
   leftEarly('the places that may be rented', rentablePlacesProvider, rentablePlacesProvider.future, _plan);
+  leftEarly('the places a field chooses from', planPlacesProvider, planPlacesProvider.future, (answer) => [
+    ..._plan(answer),
+    planPlacesFromApp,
+    sitesProvider.overrideWith((ref) async => const []),
+  ]);
   leftEarly('the parking areas', parkingAreasProvider, parkingAreasProvider.future, _plan);
 
   final rooms = hiredRoomsProvider(_ws);

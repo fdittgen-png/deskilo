@@ -10887,6 +10887,7 @@
   "exportSheetNameInvoiceLinkDeliveries": "Consegne ai clienti collegati",
   "exportSheetNameInvoiceMatches": "Saldo delle fatture",
   "exportSheetNameInvoiceReminders": "Solleciti",
+  "exportSheetNameLeasePlaces": "Luoghi della locazione",
   "exportSheetNameLeaseSettlements": "Conguagli di locazione",
   "exportSheetNameLeaseTerms": "Condizioni di locazione",
   "exportSheetNameLedger": "Conti dei membri",
@@ -17064,6 +17065,7 @@
   "lateDepositSettled": "Annotato",
   "lateDepositsIntro": "Questi appuntamenti non sono stati mantenuti: il denaro resta un credito del cliente finché non indica se è stato rimborsato o resta come credito.",
   "lateDepositsTitle": "Acconti pagati dopo la fine della prenotazione",
+  "leaseActivate": "Attiva il contratto",
   "leaseAdd": "Aggiungi un contratto",
   "@leaseAdd": {
     "description": "#2569 premises lease"
@@ -17072,6 +17074,7 @@
   "@leaseAddTerm": {
     "description": "#2569 premises lease"
   },
+  "leaseAmountNotAdded": "Il primo importo non è stato aggiunto. Riprovi tra un momento.",
   "leaseCommitmentExpected": "Atteso",
   "@leaseCommitmentExpected": {
     "description": "#2575 commitment matching"
@@ -17108,6 +17111,7 @@
   "@leaseCommitmentsIntro": {
     "description": "#2575 commitment matching"
   },
+  "leaseContinue": "Continua la bozza",
   "leaseDeposit": "Deposito {amount}",
   "@leaseDeposit": {
     "description": "#2569 premises lease",
@@ -17126,6 +17130,7 @@
       }
     }
   },
+  "leaseDraftSaved": "La bozza è salvata.",
   "leaseEmpty": "Nessun contratto registrato.",
   "@leaseEmpty": {
     "description": "#2569 premises lease"
@@ -17194,6 +17199,8 @@
   "@leaseFieldStarts": {
     "description": "#2569 premises lease"
   },
+  "leaseFirstAmount": "Primo importo",
+  "leaseFirstPeriods": "I primi periodi",
   "leaseFixedUntil": "Fisso fino al {date}",
   "@leaseFixedUntil": {
     "description": "#2569 premises lease",
@@ -17356,10 +17363,12 @@
   "@leaseMatchWasReversed": {
     "description": "#2575 commitment matching"
   },
+  "leaseMoreFields": "Superficie e indicizzazione",
   "leaseNeedSupplier": "Registra prima il locatore come fornitore.",
   "@leaseNeedSupplier": {
     "description": "#2569 premises lease"
   },
+  "leaseNoPlaces": "Nessun luogo ancora indicato.",
   "leaseNoticeDeadline": "Disdetta entro il {date}",
   "@leaseNoticeDeadline": {
     "description": "#2569 premises lease",
@@ -17410,6 +17419,30 @@
       }
     }
   },
+  "leaseOldLevels": "Annotato in precedenza: {text}",
+  "leasePeriodLine": "Dal {from} al {to}: {amount}",
+  "leasePlaceBeforeFrom": "L’ultimo giorno di {name} precede il primo, il {date}.",
+  "leasePlaceBeforeStart": "{name} non può essere compreso prima dell’inizio del contratto, il {date}.",
+  "leasePlaceCovered": "{name} è compreso nel contratto «{lease}» dal {from}.",
+  "leasePlaceCoveredUntil": "{name} è compreso nel contratto «{lease}» dal {from} al {to}.",
+  "leasePlaceFrom": "dal {from}",
+  "leasePlaceFromTo": "dal {from} al {to}",
+  "leasePlaceGone": "Un luogo che non è più sulla pianta",
+  "leasePlaceLastDay": "Ultimo giorno di {place}",
+  "leasePlaceLine": "{place}, {days}",
+  "leasePlacePartOf": "{name} fa parte di {other}. Scelga uno dei due.",
+  "leasePlaceTwice": "{name} è indicato due volte per gli stessi giorni.",
+  "leasePlaceUnknown": "Un luogo scelto non è più sulla pianta. Scelga di nuovo i luoghi.",
+  "leasePlaceUntil": "fino al {to}",
+  "leasePlacesLabel": "Luoghi compresi",
+  "leaseProblemAmount": "Inserisca un importo maggiore di zero.",
+  "leaseProblemArea": "Inserisca la superficie come numero o lasci vuoto il campo.",
+  "leaseProblemDeposit": "Inserisca il deposito come importo o lasci vuoto il campo.",
+  "leaseProblemEndsBeforeStart": "La durata fissa termina prima dell’inizio del contratto. Cambi una delle due date.",
+  "leaseProblemLessor": "Scelga il locatore.",
+  "leaseProblemMonths": "Inserisca i mesi con un numero intero, 0 se non ce ne sono.",
+  "leaseProblemPremises": "Indichi i locali.",
+  "leaseProblemStart": "Scelga il giorno in cui inizia il contratto.",
   "leaseRefDocument": "È allegato un documento di contratto",
   "@leaseRefDocument": {
     "description": "#4498 what a lease holds and a save keeps"
@@ -17436,10 +17469,12 @@
   "@leaseRefused": {
     "description": "#2569 premises lease"
   },
+  "leaseRuns": "Il contratto è in corso.",
   "leaseSaved": "Salvato",
   "@leaseSaved": {
     "description": "#2569 premises lease"
   },
+  "leaseSavedNotRunning": "Il contratto è salvato come bozza. Non è ancora in corso.",
   "leaseSettle": "Conguagliare le spese",
   "@leaseSettle": {
     "description": "#2569 premises lease"
@@ -17546,6 +17581,9 @@
   "@leaseStatusNotice": {
     "description": "#2569 premises lease"
   },
+  "leaseStepPlaces": "Che cosa comprende",
+  "leaseStepPremises": "I locali",
+  "leaseStepStart": "Inizio e affitto",
   "leaseTermAmount": "Importo",
   "@leaseTermAmount": {
     "description": "#2569 premises lease"
@@ -22192,15 +22230,24 @@
   "@placeFeedbackZero": {
     "description": "#2185 place feedback"
   },
+  "placeIncludedIn": "Compreso in {place}",
   "placeInquiryAbout": "Buongiorno, vorrei saperne di più su «{service}».",
   "placeInquiryNoWay": "Non è possibile scrivere a questa attività da qui.",
   "placeInquiryReachOtherwise": "Può contattarla qui:",
   "placeInquirySendTo": "Invia a {business}",
+  "placeKindFloor": "Piano",
+  "placeKindRoom": "Stanza",
+  "placeKindSeat": "Posto",
+  "placeNoMatch": "Nessun luogo con questo nome.",
+  "placeNoPlaces": "La sua pianta è ancora vuota. Aggiunga prima un piano.",
+  "placeOffPlan": "Non è più sulla pianta",
   "placePreviewContact": "Contatta",
+  "placeSearch": "Cercare un luogo",
   "placeServiceAsk": "Chiedi di {service}",
   "placeServiceAskShort": "Chiedi",
   "placeServicesOther": "Altri",
   "placeServicesTitle": "Servizi",
+  "placeTakeOff": "Togliere",
   "planAccessorySupplementHint": "I supplementi si applicano per mezza giornata.",
   "planActiveLabel": "Attivo",
   "planAfternoonChip": "Pomeriggio",
@@ -28409,6 +28456,7 @@
   "searchWordsFunctionOnlinePayments": "carta di credito, stripe, mollie",
   "searchWordsFunctionParking": "auto, macchina, garage",
   "searchWordsFunctionPaymentReminders": "scaduto, non pagato, insoluto",
+  "searchWordsFunctionPremisesLease": "sale che affittiamo, padrone di casa, locatore, affitto",
   "searchWordsFunctionProjectMilestones": "traguardi, milestone, avanzamento, prezzo fisso, accettazione, consegne",
   "searchWordsFunctionProjectSchedule": "gantt, cronoprogramma, scadenza, calendario",
   "searchWordsFunctionProjectTime": "foglio ore, ore, tempo di lavoro, registrare ore, rapporto ore",
@@ -32356,8 +32404,6 @@
   "spaceRentalModeWhole": "In tutto",
   "spaceRentalNewCustomer": "Nuovo cliente",
   "spaceRentalNoFee": "Questo spazio non ha una tariffa d’affitto per questa durata. Fissi prima le sue tariffe.",
-  "spaceRentalNoMatch": "Nessuno spazio con questo nome.",
-  "spaceRentalNoPlaces": "Non ha ancora uno spazio da affittare. Aggiunga prima un piano alla sua pianta.",
   "spaceRentalOff": "L’affitto di spazi è disattivato in questa attività.",
   "spaceRentalOpenRentedRooms": "Aprire le sale in affitto",
   "spaceRentalOwnFloor": "Il piano è nostro",
@@ -32366,7 +32412,6 @@
   "spaceRentalPastDay": "Scelga oggi o un giorno successivo.",
   "spaceRentalPerHalfDay": "Per mezza giornata",
   "spaceRentalPlaceColumn": "Spazio",
-  "spaceRentalPlaceSearch": "Cercare uno spazio",
   "spaceRentalPlaceToRent": "Spazio da affittare",
   "spaceRentalPlacesAndPrices": "Spazi e tariffe",
   "spaceRentalPriceChanged": "Il prezzo nel frattempo è cambiato. Controlli il nuovo prezzo, poi affitti.",

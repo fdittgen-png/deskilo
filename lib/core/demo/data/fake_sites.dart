@@ -13,7 +13,10 @@ import 'fake_workspace_state.dart';
 
 mixin FakeSites on FakeWorkspaceState implements SiteRepository {
   @override
-  Future<List<Site>> fetchSites(String workspaceId) async => [
+  Future<List<Site>> fetchSites(String workspaceId) async => sitesOf(workspaceId);
+
+  /// The sites of the space [workspaceId], the default one first.
+  List<Site> sitesOf(String workspaceId) => [
     ...sites.where((s) => s.workspaceId == workspaceId && s.isDefault),
     ...sites.where((s) => s.workspaceId == workspaceId && !s.isDefault),
   ];

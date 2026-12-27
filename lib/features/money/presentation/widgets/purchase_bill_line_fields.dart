@@ -206,7 +206,6 @@ class _PurchaseBillLineFieldsState extends State<PurchaseBillLineFields> {
       const FormGap(),
       PurchasePlaceField(
         fieldKey: _key('purchase-place'),
-        workspaceId: widget.workspaceId,
         value: _line.place,
         // recorder-key-exempt: a data callback; the field is keyed.
         onChanged: (p) {

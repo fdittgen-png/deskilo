@@ -14,12 +14,15 @@ import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/form_sheet.dart';
 import '../../../../core/ui/loading_view.dart';
 import '../../../../l10n/app_localizations.dart';
+import '../../domain/lease_entries.dart';
 import '../../domain/premises_lease.dart';
 import '../../providers/premises_lease_providers.dart';
 import '../settlement_texts.dart';
 import 'lease_commitments_sheet.dart';
 import 'premises_lease_dialogs.dart';
+import 'premises_lease_flow.dart';
 import 'premises_lease_notice_dialog.dart';
+import 'premises_lease_places.dart';
 import 'premises_lease_settlement_dialog.dart';
 import 'premises_lease_term_dialogs.dart';
 
@@ -80,6 +83,84 @@ class PremisesLeaseView extends ConsumerWidget {
     if (context.mounted) AppSnack.success(context, context.l10n.leaseSaved);
   }
 
+  /// Records a lease, or goes on with the draft [lease] at the step [at], and says what came of it.
+  Future<void> _record(BuildContext context, {PremisesLease? lease, LeaseStep at = LeaseStep.premises}) async {
+    final left = await showLeaseFlow(context, workspaceId, currencyCode: currencyCode, lease: lease, at: at);
+    if (left == null || !context.mounted) return;
+    final l10n = context.l10n;
+    AppSnack.success(context, left.status == LeaseStatus.draft ? l10n.leaseDraftSaved : l10n.leaseRuns);
+  }
+
+  /// The card of [lease] with the changes it takes from who may.
+  Widget _card(BuildContext context, WidgetRef ref, PremisesLease lease) => _LeaseCard(
+    lease: lease,
+    currencyCode: currencyCode,
+    onCommitments: () => showLeaseCommitmentsSheet(
+      context,
+      workspaceId,
+      lease.id,
+      currencyCode: currencyCode,
+      canMatch: canMatch,
+      lessorSupplierId: lease.supplierId,
+    ),
+    onTerm: !canManage || lease.terminated
+        ? null
+        : lease.status == LeaseStatus.draft
+        ? () => _record(context, lease: lease, at: LeaseStep.start)
+        : () => _open(
+            context,
+            ref,
+            () => showLeaseTermDialog(
+              context,
+              workspaceId,
+              lease,
+            ),
+          ),
+    onNotice:
+        !canManage || lease.status != LeaseStatus.active
+        ? null
+        : () => _open(
+            context,
+            ref,
+            () => showLeaseNoticeDialog(
+              context,
+              workspaceId,
+              lease,
+            ),
+          ),
+    onSettle:
+        !canManage ||
+            lease.status == LeaseStatus.draft ||
+            !lease.terms.any(
+              (t) =>
+                  t.kind ==
+                  LeaseTermKind.serviceChargeAdvance,
+            )
+        ? null
+        : () => _open(
+            context,
+            ref,
+            () => showLeaseSettlementDialog(
+              context,
+              workspaceId,
+              lease,
+            ),
+          ),
+    onEdit: !canManage || lease.terminated
+        ? null
+        : lease.status == LeaseStatus.draft
+        ? () => _record(context, lease: lease)
+        : () => _open(
+            context,
+            ref,
+            () => showLeaseDialog(
+              context,
+              workspaceId,
+              lease: lease,
+            ),
+          ),
+  );
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
@@ -94,11 +175,7 @@ class PremisesLeaseView extends ConsumerWidget {
             button: (context, {required ready}) => FilledButton.icon(
               key: const ValueKey('lease-add'),
               onPressed: ready
-                  ? () => _open(
-                      context,
-                      ref,
-                      () => showLeaseDialog(context, workspaceId),
-                    )
+                  ? () => _record(context)
                   : null,
               icon: const Icon(Icons.add),
               label: Text(l10n.leaseAdd),
@@ -121,70 +198,7 @@ class PremisesLeaseView extends ConsumerWidget {
               : Column(
                   children: [
                     for (final lease in rows)
-                      _LeaseCard(
-                        lease: lease,
-                        currencyCode: currencyCode,
-                        onCommitments: () => showLeaseCommitmentsSheet(
-                          context,
-                          workspaceId,
-                          lease.id,
-                          currencyCode: currencyCode,
-                          canMatch: canMatch,
-                          lessorSupplierId: lease.supplierId,
-                        ),
-                        onTerm: !canManage || lease.terminated
-                            ? null
-                            : () => _open(
-                                context,
-                                ref,
-                                () => showLeaseTermDialog(
-                                  context,
-                                  workspaceId,
-                                  lease,
-                                ),
-                              ),
-                        onNotice:
-                            !canManage || lease.status != LeaseStatus.active
-                            ? null
-                            : () => _open(
-                                context,
-                                ref,
-                                () => showLeaseNoticeDialog(
-                                  context,
-                                  workspaceId,
-                                  lease,
-                                ),
-                              ),
-                        onSettle:
-                            !canManage ||
-                                lease.status == LeaseStatus.draft ||
-                                !lease.terms.any(
-                                  (t) =>
-                                      t.kind ==
-                                      LeaseTermKind.serviceChargeAdvance,
-                                )
-                            ? null
-                            : () => _open(
-                                context,
-                                ref,
-                                () => showLeaseSettlementDialog(
-                                  context,
-                                  workspaceId,
-                                  lease,
-                                ),
-                              ),
-                        onEdit: !canManage || lease.terminated
-                            ? null
-                            : () => _open(
-                                context,
-                                ref,
-                                () => showLeaseDialog(
-                                  context,
-                                  workspaceId,
-                                  lease: lease,
-                                ),
-                              ),
-                      ),
+                      _card(context, ref, lease),
                   ],
                 ),
         ),
@@ -218,6 +232,7 @@ class _LeaseCard extends StatelessWidget {
   /// What can be done with the lease: its commitments at any time, and the changes it takes, active while [ready].
   Widget _buttons(BuildContext context, {required bool ready}) {
     final l10n = context.l10n;
+    final draft = lease.status == LeaseStatus.draft;
     return Wrap(
       spacing: AppSpacing.sm,
       children: [
@@ -227,8 +242,8 @@ class _LeaseCard extends StatelessWidget {
           child: Text(l10n.leaseCommitments),
         ),
         for (final (key, change, label) in [
-          ('lease-edit', onEdit, l10n.taskWizardEdit),
-          ('lease-term-add', onTerm, l10n.leaseAddTerm),
+          ('lease-edit', onEdit, draft ? l10n.leaseContinue : l10n.taskWizardEdit),
+          ('lease-term-add', onTerm, draft ? l10n.leaseActivate : l10n.leaseAddTerm),
           ('lease-settle', onSettle, l10n.leaseSettle),
           ('lease-notice', onNotice, l10n.leaseGiveNotice),
         ])
@@ -274,6 +289,8 @@ class _LeaseCard extends StatelessWidget {
             if (lease.depositCents > 0)
               Text(l10n.leaseDeposit(money.formatMinor(lease.depositCents))),
             if (lease.indexationNote.isNotEmpty) Text(lease.indexationNote),
+            const SizedBox(height: AppSpacing.sm),
+            LeasePlaceLines(lease: lease),
             const SizedBox(height: AppSpacing.sm),
             Text(
               l10n.leaseTermsHeading,

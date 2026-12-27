@@ -1,0 +1,11 @@
+{
+  "placeKindFloor": "Piano",
+  "placeKindRoom": "Stanza",
+  "placeKindSeat": "Posto",
+  "placeSearch": "Cercare un luogo",
+  "placeNoMatch": "Nessun luogo con questo nome.",
+  "placeNoPlaces": "La sua pianta è ancora vuota. Aggiunga prima un piano.",
+  "placeIncludedIn": "Compreso in {place}",
+  "placeOffPlan": "Non è più sulla pianta",
+  "placeTakeOff": "Togliere"
+}

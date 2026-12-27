@@ -264,6 +264,7 @@ item_units authenticated select
 item_variant_values authenticated select
 item_variants authenticated select
 label_formats authenticated select
+lease_places authenticated select
 lease_settlements authenticated select
 lease_terms authenticated select
 ledger_credit_moves authenticated select
