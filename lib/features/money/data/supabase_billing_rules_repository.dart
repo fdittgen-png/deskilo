@@ -88,4 +88,13 @@ class SupabaseBillingRulesRepository implements BillingRulesRepository {
     final result = await _client.rpc<num?>('session_subscriptions_bill_due', params: {'p_workspace_id': workspaceId});
     return result?.toInt() ?? 0;
   }
+
+  @override
+  Future<BillingRunOverview> fetchRunOverview(String workspaceId) async {
+    final result = await _client.rpc<Object?>(
+      'billing_run_overview_v1',
+      params: {'p_workspace_id': workspaceId},
+    );
+    return BillingRunOverview.fromJson((result! as Map).cast<String, Object?>());
+  }
 }

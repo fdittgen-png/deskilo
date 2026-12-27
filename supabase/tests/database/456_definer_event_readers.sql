@@ -14,6 +14,8 @@ select plan(6);
 
 create temp table listed (sig text primary key, reason text not null check (length(reason) > 0));
 insert into listed (sig, reason) values
+  ('former_member_stays_customer_v1(uuid,uuid,integer,uuid)',
+   'finds the leaving that still waits for its decision, to write the choice on it, for whoever manages the customers and the members; answers no event, only that the choice waits'),
   ('absence_answer(uuid)',
    'callable by the service role only: the answer of the absence commands, an absence with the id of the request it waits for'),
   ('absence_sessions_v1(uuid,uuid)',

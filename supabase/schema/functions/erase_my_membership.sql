@@ -58,6 +58,9 @@ begin
   update public.members set status = 'exited', is_admin = false
    where id = v_me.id;
   perform set_config('deskilo.term_change_applying', '', true);
+  update public.billing_parties set archived_at = now(), revision = revision + 1
+   where member_id = v_me.id and archived_at is null;
+  perform public.billing_access_end_all(v_me.id, 'the membership was erased');
   if not exists (select 1 from public.members
                   where user_id = v_me.user_id and status = 'active') then
     update public.profiles

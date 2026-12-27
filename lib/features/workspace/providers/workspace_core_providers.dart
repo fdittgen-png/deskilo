@@ -352,6 +352,15 @@ Future<Member?> myMember(Ref ref) async {
   return mine == null || !recording ? mine : recordingMember(mine);
 }
 
+/// The person's own membership of the business [id], open or not; null where they have none.
+final myMemberOfProvider = FutureProvider.autoDispose.family<Member?, String>((ref, id) async {
+  // the open business may live on a connected installation, which the list of memberships does not name
+  final open = ref.watch(currentWorkspaceProvider.select((read) => read.value?.id));
+  if (open == id) return ref.watch(myMemberProvider.future);
+  final mine = await ref.watch(myMembershipsProvider.future);
+  return mine.where((member) => member.workspaceId == id).firstOrNull;
+}, name: 'myMemberOfProvider');
+
 /// #915 — one managed profile's identity, from behind the access rule.
 ///
 /// Reading it is an ACCESS: the server refuses when the rule does not

@@ -14,6 +14,9 @@ begin
     select jsonb_agg(public.billing_party_json(b)
                      || jsonb_build_object('status', m.status, 'capacity', m.customer_capacity,
                                            'customer_only', m.status = 'customer',
+                                           -- a customer who was a member, and until when
+                                           'former_member', m.status = 'exited',
+                                           'left_on', case when m.status = 'exited' then public.member_left_on(m.id) end,
                                            'payment_method', m.default_payment_method,
                                            'archived', b.archived_at is not null,
                                            'one_time', m.one_time,
@@ -22,6 +25,7 @@ begin
                      order by lower(b.company), lower(b.last_name), b.member_id)
       from public.billing_parties b join public.members m on m.id = b.member_id
      where b.workspace_id = p_workspace
+       and not (m.status = 'exited' and public.member_erased(m.id))
        -- a customer met once is not one to choose again until the seller keeps it
        and (coalesce(p_include_one_time, false) or not m.one_time)), '[]'::jsonb);
 end

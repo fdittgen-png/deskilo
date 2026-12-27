@@ -68,6 +68,25 @@ Future<PrivacyNotices> privacyNotices(Ref ref) async {
   return repository.fetchPrivacyNotices(workspaceId);
 }
 
+/// Where the notice of the business of an id is read and acknowledged and requests to it are filed: the installation that
+/// holds it, whichever business is open.
+final profileRepositoryOfProvider = Provider.autoDispose.family<ProfileRepository, String>((ref, id) {
+  final host = ref.watch(selectedWorkspaceHostProvider);
+  return ref.watch(host == null || host.workspaceId == id ? memberProfileRepositoryProvider : profileRepositoryProvider);
+}, name: 'profileRepositoryOfProvider');
+
+/// The notices that apply to the person in the business of an id: its own beside the one of the installation.
+final privacyNoticesOfProvider = FutureProvider.autoDispose.family<PrivacyNotices, String>((ref, id) async {
+  if (ref.watch(authStateProvider).value == null) return PrivacyNotices.none;
+  return ref.watch(profileRepositoryOfProvider(id)).fetchPrivacyNotices(id);
+}, name: 'privacyNoticesOfProvider');
+
+/// Whether the person owns the business of an id, for what an owner may not do before handing it over.
+final ownsBusinessProvider = Provider.autoDispose.family<AsyncValue<bool>, String>(
+  (ref, id) => ref.watch(myMemberOfProvider(id)).whenData((member) => member?.isOwner ?? false),
+  name: 'ownsBusinessProvider',
+);
+
 /// #1915 — my rights requests, newest first.
 @riverpod
 Future<List<RightsRequest>> myRightsRequests(Ref ref) async {

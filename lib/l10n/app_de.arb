@@ -4268,6 +4268,7 @@
   "billingCustomerEditTitle": "Rechnungskunden bearbeiten",
   "billingCustomerEmail": "E-Mail für Rechnungen",
   "billingCustomerEmailInvalid": "Das sieht nicht wie eine E-Mail-Adresse aus.",
+  "billingCustomerErased": "Die Daten dieser Person wurden beim Austritt gelöscht. Sie kann nicht als Kunde behalten werden.",
   "billingCustomerGone": "Dieser Kunde gehört nicht mehr zu Ihnen. Nichts wurde gespeichert.",
   "billingCustomerGroup": "Kundengruppe",
   "billingCustomerGroupArchived": "{name} (archiviert)",
@@ -4316,6 +4317,7 @@
   "billingCustomerPhone": "Telefon",
   "billingCustomerSaveFailed": "Der Kunde wurde nicht gespeichert.",
   "billingCustomerStale": "Dieser Kunde wurde seit dem Öffnen geändert. Schließen Sie ihn und öffnen Sie ihn erneut; nichts wurde gespeichert.",
+  "billingCustomerStillMember": "Diese Person ist noch Mitglied. Sie kann als Kunde behalten werden, sobald sie ausgetreten ist.",
   "billingCustomerStreet": "Straße und Hausnummer",
   "billingCustomerUnarchive": "Zurückholen",
   "billingCustomerUnstated": "Nicht angegeben",
@@ -4330,6 +4332,9 @@
   "billingCustomersTitle": "Rechnungskunden",
   "billingCustomersUnavailable": "Rechnungskunden sind auf dieser Installation noch nicht verfügbar. Es wurde nichts geändert.",
   "billingFeeBands": "Gebührenbänder",
+  "billingFirstOfMonth": "Am Ersten des Monats",
+  "billingLastRun": "Letzter Lauf am {day}: {issued, plural, =0{keine Rechnung ausgestellt} one{{issued} Rechnung ausgestellt} other{{issued} Rechnungen ausgestellt}}",
+  "billingLastRunMissed": "{count, plural, one{{count} nicht ausgestellt} other{{count} nicht ausgestellt}}",
   "billingLevelKind": "Art",
   "billingLevelListed": "Diese Stufe ist bereits aufgeführt.",
   "billingLevelNotOffered": "Nicht angeboten",
@@ -4347,6 +4352,7 @@
   "@billingNewPackage": {
     "description": "Title above the new-day-pack form on the billing screen (#537)"
   },
+  "billingNoRunYet": "Der Lauf hat noch nicht stattgefunden.",
   "billingOnColumn": "Im Verkauf",
   "billingOneFeeHint": "Was ein Mitglied jeden Monat zahlt.",
   "billingPackageDays": "Tage",
@@ -16166,6 +16172,8 @@
       }
     }
   },
+  "invoicingTodoNotIssued": "{count, plural, one{{count} Rechnung wurde nicht von selbst ausgestellt} other{{count} Rechnungen wurden nicht von selbst ausgestellt}}",
+  "invoicingTodoNotThrough": "{count, plural, one{{count} Lauf oder geplante Ausgabe ist nicht durchgelaufen} other{{count} Läufe oder geplante Ausgaben sind nicht durchgelaufen}}",
   "invoicingTodoRefunds": "Erstattungen auszahlen",
   "@invoicingTodoRefunds": {
     "description": "#3587 To do: credit notes owed"
@@ -18663,6 +18671,7 @@
     "description": "Who sees me, at Name and photo: whom the choice does not concern"
   },
   "meAvatarMenu": "Ihr Konto",
+  "meCalendarActivityHelp": "Zeigt auch Ihre Anträge und die Entscheidungen darüber",
   "meCalendarAllBusinesses": "Alle Betriebe",
   "@meCalendarAllBusinesses": {
     "description": "#4735 the business filter, nothing chosen"
@@ -18745,6 +18754,11 @@
   },
   "meCalendarOpenBusiness": "{business} öffnen",
   "meCalendarOpenReceived": "Wie erhalten öffnen",
+  "meCalendarRequestAccepted": "{what} · angenommen",
+  "meCalendarRequestExpired": "{what} · abgelaufen",
+  "meCalendarRequestRefused": "{what} · abgelehnt",
+  "meCalendarRequestWaiting": "{what} · wartet",
+  "meCalendarRequestWithdrawn": "{what} · zurückgezogen",
   "meCalendarSiteTime": "{times} Ortszeit {place}",
   "meCalendarSubscribe": "Aus einem anderen Kalender abonnieren",
   "meCalendarTitle": "Kalender",
@@ -20355,6 +20369,33 @@
   "@notFoundTitle": {
     "description": "#4695 the title of the page an unknown address leads to"
   },
+  "notIssuedAgain": "Erneut starten",
+  "notIssuedApproval": "Das Ausstellen braucht eine Freigabe.",
+  "notIssuedAsk": "Freigabe anfragen",
+  "notIssuedBusiness": "Angaben des Betriebs öffnen",
+  "notIssuedClosed": "Das Ausstellen von Rechnungen ist ausgeschaltet.",
+  "notIssuedConfirm": "Rechnung für {name}, {month}, ausstellen?",
+  "notIssuedCustomer": "Kunde öffnen",
+  "notIssuedEmpty": "Hier ist nichts mehr auszustellen.",
+  "notIssuedExpenses": "Nicht eingetragene geplante Ausgaben",
+  "notIssuedFault": "Auf dem Server ist ein Fehler aufgetreten ({code}).",
+  "notIssuedInMonth": "Kunden vom {month} stehen auch beim Monat, der abzurechnen ist; dort stellen Sie die Rechnungen gemeinsam aus.",
+  "notIssuedIssue": "Ausstellen",
+  "notIssuedKindExpense": "Geplante Ausgabe",
+  "notIssuedKindOther": "Andere Rechnung",
+  "notIssuedKindRoomHire": "Raummiete",
+  "notIssuedKindRun": "Lauf des Betriebs",
+  "notIssuedKindStudio": "Studio-Abonnement",
+  "notIssuedKindSubscription": "Abonnement",
+  "notIssuedKindUsage": "Nutzung des Monats",
+  "notIssuedMissing": "Es fehlt: {details}",
+  "notIssuedOther": "Diese Version der App kennt den Grund nicht.",
+  "notIssuedPlanned": "Geplante Ausgaben öffnen",
+  "notIssuedRefused": "Eine Regel des Betriebs hat es abgelehnt ({code}).",
+  "notIssuedRuns": "Nicht durchgelaufene Läufe",
+  "notIssuedShow": "Gründe anzeigen",
+  "notIssuedTitle": "Nicht von selbst ausgestellt",
+  "notIssuedVat": "Die USt-IdNr. des Kunden ist noch nicht geprüft.",
   "noteRefAlert": "Hinweis",
   "noteRefFilterCount": "{shown} von {total}",
   "noteRefFilterEmpty": "Keine Treffer.",
@@ -22424,9 +22465,27 @@
   "@privacyEraseConfirmPhrase": {
     "description": "#719 - privacy & data"
   },
+  "privacyEraseFailed": "Das Löschen Ihrer Daten in {business} ist fehlgeschlagen. Bitte versuchen Sie es erneut.",
+  "@privacyEraseFailed": {
+    "description": "Privacy & data: said when the request to erase the person's data in one business failed; business is its name.",
+    "placeholders": {
+      "business": {
+        "type": "String"
+      }
+    }
+  },
   "privacyEraseHint": "Storniert Ihre Buchungen, leert Ihre Nachrichten, löscht Ihr Profil. Buchhaltungsbelege bleiben für die gesetzliche Frist, per ID, nicht per Name (Art. 17).",
   "@privacyEraseHint": {
     "description": "#719 - privacy & data"
+  },
+  "privacyEraseNamed": "{business} verlassen und meine Daten löschen",
+  "@privacyEraseNamed": {
+    "description": "Privacy & data: the row that leaves one business and erases the person's data there; business is its name.",
+    "placeholders": {
+      "business": {
+        "type": "String"
+      }
+    }
   },
   "privacyEraseOwner": "Ein Eigentümer übergibt den Betrieb zuerst (Mitglieder & Tarife → Miteigentum).",
   "@privacyEraseOwner": {
@@ -22622,6 +22681,10 @@
   },
   "privacySectionData": "Ihre Daten",
   "privacySectionDevice": "Auf diesem Gerät",
+  "privacySectionMe": "Ich und dieses Gerät",
+  "@privacySectionMe": {
+    "description": "Privacy & data in Me: the name of the part about the person and the device in their hand, before the part about one business."
+  },
   "privacySectionPolicy": "Einwilligung und Richtlinie",
   "privacySectionRequests": "Anträge zu Ihren Rechten",
   "privacySelfServiceOff": "Dieser Bereich bearbeitet Datenanfragen selbst. Stellen Sie eine Betroffenenanfrage; der oder die Verantwortliche für personenbezogene Daten beantwortet sie.",

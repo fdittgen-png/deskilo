@@ -443,7 +443,7 @@ Ein Kalender vereint die Termine aller Unternehmen, mit denen Sie verbunden sind
 1. Öffnen Sie in Ich den [Kalender](https://fdittgen-png.github.io/deskilo/#/me/calendar).
 2. Wählen Sie **Tag**, **3 Tage**, **Woche** oder **Monat**, als **Kalender** oder als **Liste**, und blättern Sie mit den Pfeilen oder **Heute**.
 3. Jeder Termin nennt sein Unternehmen, in dessen Farbe. Eine Besprechung, auf die Sie noch nicht geantwortet haben, trägt **Noch nicht bestätigt**, eine abgesagte **Abgesagt**.
-4. Grenzen Sie die Termine auf einen Betrieb (oder **Alle Betriebe**) und mit **Buchungen & Anwesenheit**, **Hinweise & Nachrichten** oder **Finanzen** ein.
+4. Grenzen Sie die Termine auf einen Betrieb (oder **Alle Betriebe**) und mit **Buchungen & Anwesenheit**, **Hinweise & Nachrichten** oder **Finanzen** ein. Ihre Anträge und die Entscheidungen darüber zeigt nur **Hinweise & Nachrichten**.
 5. Tippen Sie auf einen Termin, um sein Unternehmen, seine Uhrzeit und bei einem erhaltenen Dokument Nummer und Betrag zu lesen, und öffnen Sie ihn von dort: in seinem Unternehmen, oder in **Meine Finanzen**, wenn ein anderes Unternehmen ihn Ihnen gesendet hat.
 
 Ein Kurs, den Sie leiten, steht einmal da, als **Kurs, den Sie geben** oder **Kurs, den Sie organisieren**. In einem Unternehmen, dessen Projekte Sie lesen dürfen, stehen auch deren Termine: Arbeit mit Uhrzeit zu dieser Uhrzeit, andere Arbeit sowie der erste und der letzte Tag eines Projekts als **Ganztägig**, **Erster Tag** oder **Letzter Tag** oben am Tag. Jeder nennt den Titel und das Unternehmen, nie einen Betrag oder einen Kunden. **Projekte** grenzt den Kalender darauf ein, und ein geöffneter Termin führt zum Projekt in seinem Unternehmen. Ihre Kalenderadresse gibt solche Tage als Datum ohne Uhrzeit weiter und lässt sie weg, solange sie nur zeigt, wann Sie beschäftigt sind.
@@ -463,6 +463,7 @@ Ein Kurs, den Sie leiten, steht einmal da, als **Kurs, den Sie geben** oder **Ku
 **Gut zu wissen**
 
 - Eine erhaltene Rechnung zeigt ihre Nummer und ihren Betrag. Sonst wird nichts von diesem Unternehmen gezeigt.
+- Eine Kalenderdatei und Ihre Kalenderadresse enthalten keine Anträge und keine Entscheidungen.
 - Nur Sie lesen Ihren Kalender. Ein Assistent, der für Sie handelt, liest ihn nicht.
 - Ein Assistent, der für Sie handelt, kann keine Besprechung anlegen, ändern oder beantworten.
 - Können die Termine nicht gelesen werden, sagt der Kalender es und bietet **Erneut versuchen** an.
@@ -2527,7 +2528,7 @@ Sie möchten einen Workspace verlassen und Ihre Daten löschen lassen.
 **Schritte**
 
 1. Öffnen Sie [Datenschutz & Daten](https://fdittgen-png.github.io/deskilo/#/privacy).
-2. Tippen Sie auf **Diesen Bereich verlassen und meine Daten löschen**.
+2. Tippen Sie auf **… verlassen und meine Daten löschen**. Die Zeile nennt den Betrieb, um den es geht. Gehören Sie zu mehreren, öffnen Sie **Datenschutz & Daten** aus Ich und wählen Sie dort zuerst den Betrieb; der geöffnete bleibt geöffnet.
 3. Lesen Sie, was geschehen wird, geben Sie das Bestätigungswort ein und tippen Sie auf **Löschen**.
 
 **Gut zu wissen**
@@ -7787,6 +7788,9 @@ Sie möchten wählen, wann die beiden automatischen Rechnungen hinausgehen: das 
 
 - Jede Hälfte braucht ihre Funktion, eingeschaltet unter [Funktionen](#ein-funktionsschalter): „Abo-Rechnungen“ und „Monatsend-Rechnungen“.
 - Die Abo-Rechnung kann daher einen Monat nennen, der noch nicht begonnen hat.
+- Die Rechnungen kommen nachts von selbst. Eine Nacht, in der der Lauf nicht stattfand, wird nachgeholt, solange der Monat dauert. Für die Monate davor wird nichts ausgestellt: Diese rechnen Sie selbst unter [Der Bildschirm Rechnungsstellung](#der-bildschirm-rechnungsstellung) ab.
+- Unter den Tagen lesen Sie, wann der letzte Lauf war, wie viele Rechnungen er ausgestellt hat und wie viele nicht. Tippen Sie auf diese Zahl oder auf **Gründe anzeigen**, um zu sehen, für wen und warum. Der nächste Lauf versucht es erneut.
+- Dieselbe Liste nennt geplante Ausgaben, die nicht eingetragen wurden, und Läufe, die fehlgeschlagen sind. Geplante Ausgaben sehen Sie nur, wenn Sie die Ausgaben sehen dürfen.
 
 **Siehe auch:** [Mahnregeln](#mahnregeln) · [Gebührenbänder](#gebührenbänder)
 
@@ -9070,6 +9074,7 @@ Sie öffnen die Rechnungsstellung und sehen, was Ihnen geschuldet wird, was als 
 **Gut zu wissen**
 
 - Ein Kunde mit Vermietungen bis heute, die auf keiner Rechnung stehen, hat unter **Zu tun** einen eigenen Eintrag: Name, Anzahl der Vermietungen, Betrag und **Abrechnen**. Die Schaltfläche öffnet eine neue Rechnung mit diesen Vermietungen; die Seite des Kunden zeigt dieselbe Zeile. Spätere Termine einer wiederholten Vermietung warten, bis ihr Tag gekommen ist.
+- Eine Rechnung, die nicht von selbst ausgestellt wurde, hat einen Eintrag unter **Zu tun**; geplante Ausgaben und Läufe, die nicht durchgelaufen sind, haben einen zweiten. **Gründe anzeigen** öffnet die Liste: der Kunde, der Monat, der Grund und eine Schaltfläche. **Kunde öffnen** führt zur fehlenden Adresse; zurück in der Liste tippen Sie auf **Ausstellen**. Die Zeile verschwindet, sobald die Rechnung da ist. Siehe [Rechnungsplan](#rechnungsplan).
 - Eine Gutschrift, die der Betrieb schuldet, zählt nie zu dem, was Ihnen geschuldet wird: Sie wartet in **Erstattungen auszahlen**.
 - Jeder Status ist ein Wort und eine Farbe: **Heute fällig**, **Zahlung eingegangen · zuzuordnen**, **Wartet auf die Bestätigung des Kunden**, **Angehalten**. Eine Rechnung ist ab dem Tag nach ihrer Fälligkeit überfällig: Erst dann zählt sie die Tage, und erst dann wird eine Mahnung angeboten.
 - Ihre eigenen Rechnungen finden Sie in Ihren Finanzen unter **Meine eigenen Rechnungen**.

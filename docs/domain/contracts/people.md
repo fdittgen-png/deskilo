@@ -1,0 +1,72 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later -->
+# People
+
+## Baseline
+
+- Refs: #5571, #5603, #5448, #3855
+- Who a person or a company is to the business, and what follows from it. A person is one identity with any number of
+  relationships; none of them is a right. ADR 0014 puts a person's details on their profile, and a managed member's on the
+  member record until it is claimed.
+
+## Concepts and identity
+
+| Concept | Meaning | Identity |
+|---|---|---|
+| Identity | Who somebody is, behind their account and their records | `directory_people.id`, named by `profiles.person_id`, `members.person_id` and `suppliers.person_id` |
+| Relationship | What somebody is to this business: member, customer, client at the desk, teacher, employed here, supplier, contact of a customer or of a supplier | the record of each: `members`, `billing_parties`, `session_practitioners`, `suppliers`, `customer_contacts`, `supplier_contacts` |
+| Role | What a member does here, as the business names it | `workspace_roles`, given in `workspace_role_members` |
+| Right | What a role lets somebody read or do | the permissions of the role, asked through `has_permission` |
+| Hit | A record that is, or could be, the person or company a form is about to make | no row of its own: answered by `same_person_v1` |
+| Pair told apart | Two records somebody said are not the same | `people_told_apart`, the two ids in one order |
+
+## Relationships and cardinalities
+
+- A person has one identity and any number of relationships to a business, each with its own record and its own dates.
+- A member, a client at the desk, a customer and somebody who left are one row of `members`; what a customer is invoiced as
+  stands beside it, at most once.
+- A customer or a supplier has any number of contacts; a contact belongs to exactly one of them.
+- Two records stand in at most one pair told apart.
+
+## States and transitions
+
+Declared states: `open`, `told_apart`.
+
+| from | event | guard | to | effects |
+|---|---|---|---|---|
+| `open` | "It is somebody else", once the new record is saved | the caller may make one of the records and reads both | `told_apart` | the pair is written; neither is a hit of the other any more |
+| `told_apart` | either record is deleted, or its person's data are erased | always | `open` | the pair is deleted |
+
+## Invariants
+
+| invariant | enforcement |
+|---|---|
+| a hit is a question, never a decision: it joins nothing and stops nothing | `same_person_v1` is `stable` and writes nothing |
+| two people may share an e-mail address or a telephone number: neither joins two records | `same_person_v1` answers with both; `directory_people` is merged only by `member_directory_person`, when an account claims its own member record |
+| a person and a company are never the same | the `relation` of a hit in `same_person_v1`: `works_for` or `contact_of`, and `same` only between two of a kind; a supplier has one name for both and is taken for what is asked about |
+| VAT number, registration number and e-mail address say "probably", telephone number and name with postal code "could be", the name alone is a quiet line | the `strength` of a hit in `same_person_v1` |
+| facts are compared cleaned, a telephone number in international form with the country of its record | `person_compared_keys`, `phone_compared`, `name_compared` |
+| an answer holds only what the caller reads anyway, and whoever reads a name alone is answered by the name that is shown | `same_person_v1` asks the rule of each kind: `billing_customers_readable`, `can_manage_managed_profile`, `member_profile_purposes`, `member_name_readable`, `session_teachers_v1`, `workspaces_permitting` |
+| nothing is said about another business | every source of `same_person_v1` is of the business that asks |
+| somebody whose data were erased is never named | `member_is_somebody`, `member_erased` |
+| who may make none of the records may not ask | `same_person_guard` |
+| a pair told apart does not come again, and is lifted with either record | `people_told_apart`, the trigger `people_told_apart_lift` |
+| a relationship is not a right: becoming a customer, teacher or supplier gives no access | rights come from `has_permission` alone |
+| ending the membership does not end being a customer | `former_member_is_customer`, `billing_customer_ok` |
+| a profile is written by its person only (ADR 0014) | the policies of `profiles` |
+| a table that holds a person's name with an e-mail address or a telephone number says why it uses no record that exists | `test/lint/person_details_test.dart` |
+| ending one role does not end another without saying so | not enforced: `member_roles_released` tells whoever manages the members afterwards |
+
+## Processing
+
+- A form asks when a field is left. It keeps the hits answered with "It is somebody else" until its record is saved, then
+  calls `people_tell_apart_v1` with the new id, those hits and a request id. After a failure it sends the same request again;
+  a request seen before is answered from the first. When it never comes to it, the question is asked once more.
+- A form that opens a record that exists names it to `same_person_v1`, which leaves out the record itself and its pairs.
+
+## Evidence
+
+- `supabase/tests/database/1435_same_person.sql`: every reason with its strength, every kind with a reader who may and one who
+  may not, the name shown, erased, archived, another business, and the pair.
+- `supabase/tests/database/1433_former_member_customer.sql`: who left stays a customer, and gets nothing of a member.
+- `test/lint/person_details_test.dart`: the list of tables, red for a new one.
+- No test: ending one role does not end another without saying so.

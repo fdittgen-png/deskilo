@@ -8023,6 +8023,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'This does not look like an e-mail address.';
 
   @override
+  String get billingCustomerErased =>
+      'This person had their data erased when they left. They cannot be kept as a customer.';
+
+  @override
   String get billingCustomerGone =>
       'This customer is no longer one of yours. Nothing was saved.';
 
@@ -8199,6 +8203,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'This customer changed since you opened it. Close it and open it again; nothing was saved.';
 
   @override
+  String get billingCustomerStillMember =>
+      'This person is still a member. They can be kept as a customer once they have left.';
+
+  @override
   String get billingCustomerStreet => 'Street and number';
 
   @override
@@ -8245,6 +8253,32 @@ class AppLocalizationsEn extends AppLocalizations {
   String get billingFeeBands => 'Fee bands';
 
   @override
+  String get billingFirstOfMonth => 'On the first of the month';
+
+  @override
+  String billingLastRun(String day, int issued) {
+    String _temp0 = intl.Intl.pluralLogic(
+      issued,
+      locale: localeName,
+      other: '$issued invoices issued',
+      one: '$issued invoice issued',
+      zero: 'no invoice issued',
+    );
+    return 'Last run on $day: $_temp0';
+  }
+
+  @override
+  String billingLastRunMissed(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count not issued',
+      one: '$count not issued',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get billingLevelKind => 'Kind';
 
   @override
@@ -8278,6 +8312,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get billingNewPackage => 'New package';
+
+  @override
+  String get billingNoRunYet => 'The run has not taken place yet.';
 
   @override
   String get billingOnColumn => 'On sale';
@@ -29872,6 +29909,28 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String invoicingTodoNotIssued(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count invoices were not issued by themselves',
+      one: '$count invoice was not issued by itself',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String invoicingTodoNotThrough(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count runs or planned expenses did not go through',
+      one: '$count run or planned expense did not go through',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get invoicingTodoRefunds => 'Pay out refunds';
 
   @override
@@ -34462,6 +34521,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get meAvatarMenu => 'Your account';
 
   @override
+  String get meCalendarActivityHelp =>
+      'Also shows your requests and the decisions on them';
+
+  @override
   String get meCalendarAllBusinesses => 'All businesses';
 
   @override
@@ -34597,6 +34660,31 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get meCalendarOpenReceived => 'Open as received';
+
+  @override
+  String meCalendarRequestAccepted(String what) {
+    return '$what · accepted';
+  }
+
+  @override
+  String meCalendarRequestExpired(String what) {
+    return '$what · expired';
+  }
+
+  @override
+  String meCalendarRequestRefused(String what) {
+    return '$what · refused';
+  }
+
+  @override
+  String meCalendarRequestWaiting(String what) {
+    return '$what · waiting';
+  }
+
+  @override
+  String meCalendarRequestWithdrawn(String what) {
+    return '$what · withdrawn';
+  }
 
   @override
   String meCalendarSiteTime(String times, String place) {
@@ -37934,6 +38022,98 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get notFoundTitle => 'Page not found';
+
+  @override
+  String get notIssuedAgain => 'Run again';
+
+  @override
+  String get notIssuedApproval => 'Issuing needs an approval.';
+
+  @override
+  String get notIssuedAsk => 'Ask for approval';
+
+  @override
+  String get notIssuedBusiness => 'Open business details';
+
+  @override
+  String get notIssuedClosed => 'Issuing invoices is switched off.';
+
+  @override
+  String notIssuedConfirm(String month, String name) {
+    return 'Issue the invoice for $name, $month?';
+  }
+
+  @override
+  String get notIssuedCustomer => 'Open customer';
+
+  @override
+  String get notIssuedEmpty => 'Nothing is left to issue here.';
+
+  @override
+  String get notIssuedExpenses => 'Planned expenses not entered';
+
+  @override
+  String notIssuedFault(String code) {
+    return 'The server had an error ($code).';
+  }
+
+  @override
+  String notIssuedInMonth(String month) {
+    return 'Customers of $month also stand under the month to invoice, where you issue them together.';
+  }
+
+  @override
+  String get notIssuedIssue => 'Issue';
+
+  @override
+  String get notIssuedKindExpense => 'Planned expense';
+
+  @override
+  String get notIssuedKindOther => 'Other invoice';
+
+  @override
+  String get notIssuedKindRoomHire => 'Room hire';
+
+  @override
+  String get notIssuedKindRun => 'Run of the business';
+
+  @override
+  String get notIssuedKindStudio => 'Studio subscription';
+
+  @override
+  String get notIssuedKindSubscription => 'Subscription';
+
+  @override
+  String get notIssuedKindUsage => 'Use of the month';
+
+  @override
+  String notIssuedMissing(String details) {
+    return 'Missing: $details';
+  }
+
+  @override
+  String get notIssuedOther =>
+      'The reason is not known to this version of the app.';
+
+  @override
+  String get notIssuedPlanned => 'Open planned expenses';
+
+  @override
+  String notIssuedRefused(String code) {
+    return 'A rule of the business refused it ($code).';
+  }
+
+  @override
+  String get notIssuedRuns => 'Runs that did not go through';
+
+  @override
+  String get notIssuedShow => 'Show the reasons';
+
+  @override
+  String get notIssuedTitle => 'Not issued by themselves';
+
+  @override
+  String get notIssuedVat => 'The customer’s VAT number is not checked yet.';
 
   @override
   String get noteRefAlert => 'Alert';
@@ -42712,8 +42892,18 @@ class AppLocalizationsEn extends AppLocalizations {
   String get privacyEraseConfirmPhrase => 'ERASE';
 
   @override
+  String privacyEraseFailed(String business) {
+    return 'Erasing your data in $business failed. Please try again.';
+  }
+
+  @override
   String get privacyEraseHint =>
       'Cancels your bookings, blanks your messages, clears your profile. Accounting records stay under the legal retention, by id, not by name (art. 17).';
+
+  @override
+  String privacyEraseNamed(String business) {
+    return 'Leave $business and erase my data';
+  }
 
   @override
   String get privacyEraseOwner =>
@@ -42903,6 +43093,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get privacySectionDevice => 'On this device';
+
+  @override
+  String get privacySectionMe => 'Me and this device';
 
   @override
   String get privacySectionPolicy => 'Consent and policy';
