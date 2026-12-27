@@ -118,7 +118,7 @@ declare
  v_def text := (select pg_get_constraintdef(c.oid) from pg_constraint c where c.conrelid='public.command_request'::regclass and c.conname='command_request_command_check');
  v_new text := regexp_replace(v_def, $p$'project_create'(::text)?$p$, $n$'project_create'\1, 'project_milestone'\1$n$);
 begin
- if v_new is null or v_new=v_def then raise exception '1437: the list of the kept commands is not found' using errcode='P0001'; end if;
+ if v_new is null or v_new=v_def then raise exception '1436: the list of the kept commands is not found' using errcode='P0001'; end if;
  alter table public.command_request drop constraint command_request_command_check;
  execute 'alter table public.command_request add constraint command_request_command_check '||v_new;
 end
@@ -466,7 +466,7 @@ begin
   ('feature_record_sources', $a$    ('projectSchedule', 'project_tasks', null),$a$, $b$    ('projectMilestones', 'project_milestones', null),
     ('projectSchedule', 'project_tasks', null),$b$)) x(name, old, new) loop
   v_def:=pg_temp.anchor_replace((select pg_get_functiondef(p.oid) from pg_proc p where p.pronamespace='public'::regnamespace and p.proname=c.name),c.old,c.new);
-  if v_def is null then raise exception '1437: % is not as expected', c.name using errcode='P0001'; end if;
+  if v_def is null then raise exception '1436: % is not as expected', c.name using errcode='P0001'; end if;
   execute v_def;
  end loop;
 end
@@ -695,4 +695,4 @@ grant execute on function public.project_work_v1(uuid, text, jsonb) to authentic
 
 notify pgrst, 'reload schema';
 
-select public.set_deskilo_schema_version(1437);
+select public.set_deskilo_schema_version(1436);
