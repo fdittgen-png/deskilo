@@ -502,6 +502,9 @@ You want to choose when the two automatic invoices go out: the subscription befo
 
 - Each half needs its feature switched on in [Features](help:user.features.switch): "Subscription invoices" and "End-of-month invoices".
 - The subscription invoice can therefore name a month that has not started yet.
+- The invoices come at night, by themselves. A night on which the run did not take place is made up while the month lasts. Nothing is issued for the months before it: invoice those yourself in [The Invoicing screen](help:user.invoicing.hub).
+- Below the days you read when the last run was, how many invoices it issued and how many it could not. Tap that number, or **Show the reasons**, to see for whom and why. The next run tries again.
+- The same list names planned expenses that were not entered and runs that failed. You see planned expenses only when you may see the expenses.
 
 **See also:** [Reminder rules](help:user.money.reminders.rules) · [Fee bands](help:user.money.billing.fee-bands)
 

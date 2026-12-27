@@ -502,6 +502,9 @@ Sie möchten wählen, wann die beiden automatischen Rechnungen hinausgehen: das 
 
 - Jede Hälfte braucht ihre Funktion, eingeschaltet unter [Funktionen](help:user.features.switch): „Abo-Rechnungen“ und „Monatsend-Rechnungen“.
 - Die Abo-Rechnung kann daher einen Monat nennen, der noch nicht begonnen hat.
+- Die Rechnungen kommen nachts von selbst. Eine Nacht, in der der Lauf nicht stattfand, wird nachgeholt, solange der Monat dauert. Für die Monate davor wird nichts ausgestellt: Diese rechnen Sie selbst unter [Der Bildschirm Rechnungsstellung](help:user.invoicing.hub) ab.
+- Unter den Tagen lesen Sie, wann der letzte Lauf war, wie viele Rechnungen er ausgestellt hat und wie viele nicht. Tippen Sie auf diese Zahl oder auf **Gründe anzeigen**, um zu sehen, für wen und warum. Der nächste Lauf versucht es erneut.
+- Dieselbe Liste nennt geplante Ausgaben, die nicht eingetragen wurden, und Läufe, die fehlgeschlagen sind. Geplante Ausgaben sehen Sie nur, wenn Sie die Ausgaben sehen dürfen.
 
 **Siehe auch:** [Mahnregeln](help:user.money.reminders.rules) · [Gebührenbänder](help:user.money.billing.fee-bands)
 

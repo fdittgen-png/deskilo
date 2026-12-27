@@ -30,12 +30,15 @@ begin
           jsonb_build_object('uid', x.uid, 'start', x.i -> 'at', 'end', x.i -> 'until', 'title', v_row.busy_label)
         else
           jsonb_build_object('uid', x.uid, 'start', x.i -> 'at', 'end', x.i -> 'until', 'day', x.i -> 'day', 'all_day', x.i -> 'all_day',
-            'title', case when coalesce(x.i ->> 'title', '') = '' then x.i ->> 'kind' else x.i ->> 'title' end,
+            -- a date without a title goes under the name of its business, and one of no business under the person's own word
+            'title', coalesce(nullif(x.i ->> 'title', ''), nullif(x.i ->> 'business', ''), v_row.busy_label),
             'kind', x.i -> 'kind', 'business', x.i -> 'business', 'number', x.i -> 'number')
         end order by x.n)
         from (select e.i, e.n, encode(extensions.digest('deskilo-me|' || (e.i ->> 'key'), 'sha256'), 'hex') || '@deskilo.app' as uid
                 from jsonb_array_elements(v_page -> 'items') with ordinality e(i, n)) x
        where case
+         -- what somebody asked for or decided is no date another calendar has to keep free
+         when x.i ->> 'kind' in ('request', 'decision') then false
          -- busy: only what takes the person's time, with no word of what or where; a day without an hour takes none
          when v_row.detail = 'busy' then x.i ->> 'until' is not null and public.me_takes_time(v_row.user_id, x.i)
          -- a date that is not sure stays out: an unanswered or called-off meeting, a place on a waiting list, an appointment that ran out

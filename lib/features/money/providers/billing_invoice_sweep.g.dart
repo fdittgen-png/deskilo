@@ -128,7 +128,7 @@ final class BillingInvoiceSweepProvider
 }
 
 String _$billingInvoiceSweepHash() =>
-    r'9eeaa1d1c79a9121e2c1e7dae364f447887c861b';
+    r'342f1c3542e52a8377e13bdbd68b187f177f8841';
 
 /// #816 — the client-side clock for the billing cycle (#802): the first
 /// issuer who opens Finances in a session runs `sweep_billing_invoices`

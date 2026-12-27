@@ -443,7 +443,7 @@ Un seul agenda réunit les dates de toutes les entreprises auxquelles vous êtes
 1. Dans Moi, ouvrez l'[Agenda](https://fdittgen-png.github.io/deskilo/#/me/calendar).
 2. Choisissez **Jour**, **3 jours**, **Semaine** ou **Mois**, en **Calendrier** ou en **Liste**, et avancez avec les flèches ou **Aujourd'hui**.
 3. Chaque date nomme son entreprise, dans la couleur de celle-ci. Une réunion à laquelle vous n'avez pas répondu porte **Pas encore confirmé**, une réunion annulée **Annulé**.
-4. Limitez les dates à une seule entreprise (ou **Toutes les entreprises**), et affinez avec **Réservations et présence**, **Alertes et messages** ou **Finances**.
+4. Limitez les dates à une seule entreprise (ou **Toutes les entreprises**), et affinez avec **Réservations et présence**, **Alertes et messages** ou **Finances**. Vos demandes et les décisions prises ne s'affichent que sous **Alertes et messages**.
 5. Touchez une date pour lire son entreprise, son heure et, pour un document reçu, son numéro et son montant, puis ouvrez-la de là : dans son entreprise, ou dans **Mes finances** quand une autre entreprise vous l'a envoyée.
 
 Un cours que vous animez y figure une fois, comme **Cours que vous donnez** ou **Cours que vous organisez**. Dans une entreprise dont vous pouvez lire les projets, leurs dates y figurent aussi : un travail avec une heure à cette heure, un autre travail ainsi que le premier et le dernier jour d'un projet en tête de la journée, comme **Toute la journée**, **Premier jour** ou **Dernier jour**. Chacune donne le titre et l'entreprise, jamais un montant ni un client. **Projets** affine l'agenda sur ces dates, et en ouvrir une mène au projet dans son entreprise. Votre adresse d'agenda transmet ces jours comme des dates sans heure, et les laisse de côté tant qu'elle montre seulement quand vous êtes occupé.
@@ -463,6 +463,7 @@ Un cours que vous animez y figure une fois, comme **Cours que vous donnez** ou *
 **Bon à savoir**
 
 - Une facture reçue montre son numéro et son montant. Rien d'autre de cette entreprise n'apparaît.
+- Un fichier d'agenda et l'adresse de votre agenda ne contiennent ni demandes ni décisions.
 - Vous seul lisez votre agenda. Un assistant qui agit pour vous ne le lit pas.
 - Un assistant qui agit pour vous ne peut ni créer, ni modifier, ni répondre à une réunion.
 - Si les dates ne peuvent pas être lues, l'agenda le dit et propose **Réessayer**.
@@ -2527,7 +2528,7 @@ Vous voulez quitter un espace et faire effacer vos données.
 **Étapes**
 
 1. Ouvrez [Confidentialité et données](https://fdittgen-png.github.io/deskilo/#/privacy).
-2. Touchez **Quitter cet espace et effacer mes données**.
+2. Touchez **Quitter … et effacer mes données**. La ligne nomme l'entreprise concernée. Si vous appartenez à plusieurs, ouvrez **Confidentialité et données** depuis Moi et choisissez-y d'abord l'entreprise ; celle qui est ouverte le reste.
 3. Lisez ce que cela va faire, saisissez le mot de confirmation et touchez **Effacer**.
 
 **Bon à savoir**
@@ -7812,6 +7813,9 @@ Vous voulez choisir quand partent les deux factures automatiques : l'abonnement 
 
 - Chaque moitié demande que sa fonctionnalité soit activée dans [Fonctionnalités](#un-interrupteur-de-fonctionnalité) : « Factures d'abonnement » et « Factures de fin de mois ».
 - La facture d'abonnement peut donc porter sur un mois qui n'a pas encore commencé.
+- Les factures partent la nuit, d’elles-mêmes. Une nuit où le passage n’a pas eu lieu est rattrapée tant que le mois dure. Rien n’est émis pour les mois d’avant : facturez-les vous-même dans [L'écran Facturation](#lécran-facturation).
+- Sous les jours, vous lisez quand le dernier passage a eu lieu, combien de factures il a émises et combien il n’a pas pu émettre. Touchez ce nombre, ou **Voir les raisons**, pour voir pour qui et pourquoi. Le passage suivant réessaie.
+- La même liste nomme les dépenses prévues qui n’ont pas été saisies et les passages qui ont échoué. Vous ne voyez les dépenses prévues que si vous pouvez voir les dépenses.
 
 **Voir aussi:** [Règles de rappel](#règles-de-relance) · [Paliers tarifaires](#paliers-tarifaires)
 
@@ -9095,6 +9099,7 @@ Vous ouvrez la facturation et voyez ce qu'on vous doit, ce qu'il reste à faire 
 **Bon à savoir**
 
 - Un client dont des locations jusqu’à aujourd’hui ne sont sur aucune facture a sa propre entrée sous **À faire** : son nom, le nombre de locations, le montant et **Facturer**. Le bouton ouvre une nouvelle facture avec ces locations ; la page du client montre la même ligne. Les dates suivantes d’une location répétée attendent que leur jour soit venu.
+- Une facture qui n’a pas été émise d’elle-même a une entrée sous **À faire** ; les dépenses prévues et les passages qui n’ont pas abouti en ont une seconde. **Voir les raisons** ouvre la liste : le client, le mois, la raison et un bouton. **Ouvrir le client** mène à l’adresse manquante ; de retour dans la liste, touchez **Émettre**. La ligne disparaît dès que la facture existe. Voir [Calendrier de facturation](#calendrier-de-facturation).
 - Un avoir que l'entreprise doit n'est jamais compté dans ce qu'on vous doit : il attend dans **Rembourser les avoirs**.
 - Chaque statut est un mot autant qu'une couleur : **Échéance aujourd’hui**, **Paiement reçu · à rapprocher**, **En attente de la confirmation du client**, **Suspendue**. Une facture est en retard à partir du lendemain de son échéance : c’est seulement alors qu’elle compte les jours de retard et qu’une relance est proposée.
 - Vos propres factures sont dans vos finances, sous **Mes propres factures**.

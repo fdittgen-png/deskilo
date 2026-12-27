@@ -4334,6 +4334,9 @@
   "billingCustomersTitle": "Clienti fatturati",
   "billingCustomersUnavailable": "I clienti fatturati non sono ancora disponibili su questa installazione. Non è stato modificato nulla.",
   "billingFeeBands": "Fasce tariffarie",
+  "billingFirstOfMonth": "Il primo del mese",
+  "billingLastRun": "Ultima esecuzione il {day}: {issued, plural, =0{nessuna fattura emessa} one{{issued} fattura emessa} other{{issued} fatture emesse}}",
+  "billingLastRunMissed": "{count, plural, one{{count} non emessa} other{{count} non emesse}}",
   "billingLevelKind": "Tipo",
   "billingLevelListed": "Questo livello è già nell’elenco.",
   "billingLevelNotOffered": "Non offerto",
@@ -4351,6 +4354,7 @@
   "@billingNewPackage": {
     "description": "Title above the new-day-pack form on the billing screen (#537)"
   },
+  "billingNoRunYet": "L’esecuzione non è ancora avvenuta.",
   "billingOnColumn": "In vendita",
   "billingOneFeeHint": "Quanto paga un membro ogni mese.",
   "billingPackageDays": "Giorni",
@@ -16199,6 +16203,8 @@
       }
     }
   },
+  "invoicingTodoNotIssued": "{count, plural, one{{count} fattura non è stata emessa da sola} other{{count} fatture non sono state emesse da sole}}",
+  "invoicingTodoNotThrough": "{count, plural, one{{count} esecuzione o spesa prevista non è riuscita} other{{count} esecuzioni o spese previste non sono riuscite}}",
   "invoicingTodoRefunds": "Pagare i rimborsi",
   "@invoicingTodoRefunds": {
     "description": "#3587 To do: credit notes owed"
@@ -18696,6 +18702,7 @@
     "description": "Who sees me, at Name and photo: whom the choice does not concern"
   },
   "meAvatarMenu": "Il Suo account",
+  "meCalendarActivityHelp": "Mostra anche le Sue richieste e le decisioni prese",
   "meCalendarAllBusinesses": "Tutte le attività",
   "@meCalendarAllBusinesses": {
     "description": "#4735 the business filter, nothing chosen"
@@ -18778,6 +18785,11 @@
   },
   "meCalendarOpenBusiness": "Apri {business}",
   "meCalendarOpenReceived": "Apri come ricevuto",
+  "meCalendarRequestAccepted": "{what} · accettato",
+  "meCalendarRequestExpired": "{what} · scaduto",
+  "meCalendarRequestRefused": "{what} · rifiutato",
+  "meCalendarRequestWaiting": "{what} · in attesa",
+  "meCalendarRequestWithdrawn": "{what} · ritirato",
   "meCalendarSiteTime": "{times} a {place}",
   "meCalendarSubscribe": "Si abboni da un altro calendario",
   "meCalendarTitle": "Calendario",
@@ -20388,6 +20400,33 @@
   "@notFoundTitle": {
     "description": "#4695 the title of the page an unknown address leads to"
   },
+  "notIssuedAgain": "Esegui di nuovo",
+  "notIssuedApproval": "L’emissione richiede un’approvazione.",
+  "notIssuedAsk": "Chiedi l’approvazione",
+  "notIssuedBusiness": "Apri dati dell’attività",
+  "notIssuedClosed": "L’emissione di fatture è disattivata.",
+  "notIssuedConfirm": "Emettere la fattura di {name}, {month}?",
+  "notIssuedCustomer": "Apri cliente",
+  "notIssuedEmpty": "Qui non resta nulla da emettere.",
+  "notIssuedExpenses": "Spese previste non registrate",
+  "notIssuedFault": "Il server ha avuto un errore ({code}).",
+  "notIssuedInMonth": "I clienti di {month} sono anche nel mese da fatturare, dove Lei le emette insieme.",
+  "notIssuedIssue": "Emetti",
+  "notIssuedKindExpense": "Spesa prevista",
+  "notIssuedKindOther": "Altra fattura",
+  "notIssuedKindRoomHire": "Noleggio sala",
+  "notIssuedKindRun": "Esecuzione dell’attività",
+  "notIssuedKindStudio": "Abbonamento dello studio",
+  "notIssuedKindSubscription": "Abbonamento",
+  "notIssuedKindUsage": "Uso del mese",
+  "notIssuedMissing": "Manca: {details}",
+  "notIssuedOther": "Questa versione dell’app non conosce il motivo.",
+  "notIssuedPlanned": "Apri spese previste",
+  "notIssuedRefused": "Una regola dell’attività l’ha rifiutato ({code}).",
+  "notIssuedRuns": "Esecuzioni non riuscite",
+  "notIssuedShow": "Mostra i motivi",
+  "notIssuedTitle": "Non emesse da sole",
+  "notIssuedVat": "La partita IVA del cliente non è ancora verificata.",
   "noteRefAlert": "Avviso",
   "noteRefFilterCount": "{shown} su {total}",
   "noteRefFilterEmpty": "Nessun risultato.",
@@ -22457,9 +22496,27 @@
   "@privacyEraseConfirmPhrase": {
     "description": "#719 - privacy & data"
   },
+  "privacyEraseFailed": "La cancellazione dei suoi dati in {business} non è riuscita. Riprovi.",
+  "@privacyEraseFailed": {
+    "description": "Privacy & data: said when the request to erase the person's data in one business failed; business is its name.",
+    "placeholders": {
+      "business": {
+        "type": "String"
+      }
+    }
+  },
   "privacyEraseHint": "Annulla le sue prenotazioni, svuota i suoi messaggi, cancella il suo profilo. I documenti contabili restano per la conservazione legale, per id, non per nome (art. 17).",
   "@privacyEraseHint": {
     "description": "#719 - privacy & data"
+  },
+  "privacyEraseNamed": "Lasciare {business} e cancellare i miei dati",
+  "@privacyEraseNamed": {
+    "description": "Privacy & data: the row that leaves one business and erases the person's data there; business is its name.",
+    "placeholders": {
+      "business": {
+        "type": "String"
+      }
+    }
   },
   "privacyEraseOwner": "Un proprietario prima cede l'attività (Membri e piani → Comproprietà).",
   "@privacyEraseOwner": {
@@ -22655,6 +22712,10 @@
   },
   "privacySectionData": "I suoi dati",
   "privacySectionDevice": "Su questo dispositivo",
+  "privacySectionMe": "Io e questo dispositivo",
+  "@privacySectionMe": {
+    "description": "Privacy & data in Me: the name of the part about the person and the device in their hand, before the part about one business."
+  },
   "privacySectionPolicy": "Consenso e informativa",
   "privacySectionRequests": "Richieste sui diritti",
   "privacySelfServiceOff": "Questo spazio gestisce da sé le richieste sui dati. Presenti una richiesta di diritti: l’amministratore dei dati personali risponderà.",

@@ -53,6 +53,12 @@ class DemoInvoiceCommands implements InvoiceCommands {
     );
   }
 
+  /// The lines of the month that an invoice of [kind] names; none: there is nothing to invoice.
+  List<InvoiceLine> monthLines(String memberId, String period, InvoiceKind kind) => [
+    for (final l in _m.derivedLines(memberId, period))
+      if (lineBelongsTo(l, kind)) l,
+  ];
+
   @override
   Future<String> createInvoice({
     required String workspaceId,
@@ -83,10 +89,7 @@ class DemoInvoiceCommands implements InvoiceCommands {
       throw const PostgrestException(message: 'period already invoiced for this member', code: DkCode.dki07);
     }
     // #827 — the kind narrows the lines the way invoice_lines_for does.
-    final lines = demoTaxedLines(_m, [
-      for (final l in _m.derivedLines(memberId, period))
-        if (lineBelongsTo(l, kind)) l,
-    ]); // #4833 at the space's rate in force
+    final lines = demoTaxedLines(_m, monthLines(memberId, period, kind)); // #4833 at the space's rate in force
     if (lines.isEmpty) throw StateError('nothing to invoice for this period');
     var replacesNumber = '';
     if (replacesId != null) {

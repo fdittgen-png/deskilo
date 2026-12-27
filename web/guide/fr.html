@@ -441,7 +441,7 @@
 <li>Dans Moi, ouvrez l'<a class="app-link" target="_blank" rel="noopener" href="https://fdittgen-png.github.io/deskilo/#/me/calendar">Agenda</a>.</li>
 <li>Choisissez <strong>Jour</strong>, <strong>3 jours</strong>, <strong>Semaine</strong> ou <strong>Mois</strong>, en <strong>Calendrier</strong> ou en <strong>Liste</strong>, et avancez avec les flèches ou <strong>Aujourd'hui</strong>.</li>
 <li>Chaque date nomme son entreprise, dans la couleur de celle-ci. Une réunion à laquelle vous n'avez pas répondu porte <strong>Pas encore confirmé</strong>, une réunion annulée <strong>Annulé</strong>.</li>
-<li>Limitez les dates à une seule entreprise (ou <strong>Toutes les entreprises</strong>), et affinez avec <strong>Réservations et présence</strong>, <strong>Alertes et messages</strong> ou <strong>Finances</strong>.</li>
+<li>Limitez les dates à une seule entreprise (ou <strong>Toutes les entreprises</strong>), et affinez avec <strong>Réservations et présence</strong>, <strong>Alertes et messages</strong> ou <strong>Finances</strong>. Vos demandes et les décisions prises ne s'affichent que sous <strong>Alertes et messages</strong>.</li>
 <li>Touchez une date pour lire son entreprise, son heure et, pour un document reçu, son numéro et son montant, puis ouvrez-la de là : dans son entreprise, ou dans <strong>Mes finances</strong> quand une autre entreprise vous l'a envoyée.</li>
 </ol>
 <p>Un cours que vous animez y figure une fois, comme <strong>Cours que vous donnez</strong> ou <strong>Cours que vous organisez</strong>. Dans une entreprise dont vous pouvez lire les projets, leurs dates y figurent aussi : un travail avec une heure à cette heure, un autre travail ainsi que le premier et le dernier jour d'un projet en tête de la journée, comme <strong>Toute la journée</strong>, <strong>Premier jour</strong> ou <strong>Dernier jour</strong>. Chacune donne le titre et l'entreprise, jamais un montant ni un client. <strong>Projets</strong> affine l'agenda sur ces dates, et en ouvrir une mène au projet dans son entreprise. Votre adresse d'agenda transmet ces jours comme des dates sans heure, et les laisse de côté tant qu'elle montre seulement quand vous êtes occupé.</p>
@@ -454,6 +454,7 @@
 <h4 class="lbl lbl-know">Bon à savoir</h4>
 <ul>
 <li>Une facture reçue montre son numéro et son montant. Rien d'autre de cette entreprise n'apparaît.</li>
+<li>Un fichier d'agenda et l'adresse de votre agenda ne contiennent ni demandes ni décisions.</li>
 <li>Vous seul lisez votre agenda. Un assistant qui agit pour vous ne le lit pas.</li>
 <li>Un assistant qui agit pour vous ne peut ni créer, ni modifier, ni répondre à une réunion.</li>
 <li>Si les dates ne peuvent pas être lues, l'agenda le dit et propose <strong>Réessayer</strong>.</li>
@@ -1943,7 +1944,7 @@ Une réservation de place propose aussi <strong>Changer de place</strong> : touc
 <h4 class="lbl lbl-steps">Étapes</h4>
 <ol>
 <li>Ouvrez <a class="app-link" target="_blank" rel="noopener" href="https://fdittgen-png.github.io/deskilo/#/privacy">Confidentialité et données</a>.</li>
-<li>Touchez <strong>Quitter cet espace et effacer mes données</strong>.</li>
+<li>Touchez <strong>Quitter … et effacer mes données</strong>. La ligne nomme l'entreprise concernée. Si vous appartenez à plusieurs, ouvrez <strong>Confidentialité et données</strong> depuis Moi et choisissez-y d'abord l'entreprise ; celle qui est ouverte le reste.</li>
 <li>Lisez ce que cela va faire, saisissez le mot de confirmation et touchez <strong>Effacer</strong>.</li>
 </ol>
 <h4 class="lbl lbl-know">Bon à savoir</h4>
@@ -5533,6 +5534,9 @@ Une réservation de place propose aussi <strong>Changer de place</strong> : touc
 <ul>
 <li>Chaque moitié demande que sa fonctionnalité soit activée dans <a href="#un-interrupteur-de-fonctionnalit%C3%A9">Fonctionnalités</a> : « Factures d'abonnement » et « Factures de fin de mois ».</li>
 <li>La facture d'abonnement peut donc porter sur un mois qui n'a pas encore commencé.</li>
+<li>Les factures partent la nuit, d’elles-mêmes. Une nuit où le passage n’a pas eu lieu est rattrapée tant que le mois dure. Rien n’est émis pour les mois d’avant : facturez-les vous-même dans <a href="#l%C3%A9cran-facturation">L'écran Facturation</a>.</li>
+<li>Sous les jours, vous lisez quand le dernier passage a eu lieu, combien de factures il a émises et combien il n’a pas pu émettre. Touchez ce nombre, ou <strong>Voir les raisons</strong>, pour voir pour qui et pourquoi. Le passage suivant réessaie.</li>
+<li>La même liste nomme les dépenses prévues qui n’ont pas été saisies et les passages qui ont échoué. Vous ne voyez les dépenses prévues que si vous pouvez voir les dépenses.</li>
 </ul>
 <p class="see-also"><strong>Voir aussi:</strong> <a href="#r%C3%A8gles-de-relance">Règles de rappel</a> · <a href="#user.money.billing.fee-bands">Paliers tarifaires</a></p>
 </div></article><article class="section" id="user.money.services.overview" data-roles="owner billing"><header><h3>Un service <a class="permalink" href="#user.money.services.overview" aria-label="link">#</a></h3><div class="roles"><span class="role role-owner">Propriétaire</span><span class="role role-billing">Administrateur·rice facturation</span></div></header><div class="body"><p>Vous vendez autre chose qu'une place : un casier, de l'impression, du café. Vous le listez une fois et l'ajoutez au mois d'un membre en un geste.</p>
@@ -6400,6 +6404,7 @@ Une réservation de place propose aussi <strong>Changer de place</strong> : touc
 <h4 class="lbl lbl-know">Bon à savoir</h4>
 <ul>
 <li>Un client dont des locations jusqu’à aujourd’hui ne sont sur aucune facture a sa propre entrée sous <strong>À faire</strong> : son nom, le nombre de locations, le montant et <strong>Facturer</strong>. Le bouton ouvre une nouvelle facture avec ces locations ; la page du client montre la même ligne. Les dates suivantes d’une location répétée attendent que leur jour soit venu.</li>
+<li>Une facture qui n’a pas été émise d’elle-même a une entrée sous <strong>À faire</strong> ; les dépenses prévues et les passages qui n’ont pas abouti en ont une seconde. <strong>Voir les raisons</strong> ouvre la liste : le client, le mois, la raison et un bouton. <strong>Ouvrir le client</strong> mène à l’adresse manquante ; de retour dans la liste, touchez <strong>Émettre</strong>. La ligne disparaît dès que la facture existe. Voir <a href="#user.money.billing.schedule">Calendrier de facturation</a>.</li>
 <li>Un avoir que l'entreprise doit n'est jamais compté dans ce qu'on vous doit : il attend dans <strong>Rembourser les avoirs</strong>.</li>
 <li>Chaque statut est un mot autant qu'une couleur : <strong>Échéance aujourd’hui</strong>, <strong>Paiement reçu · à rapprocher</strong>, <strong>En attente de la confirmation du client</strong>, <strong>Suspendue</strong>. Une facture est en retard à partir du lendemain de son échéance : c’est seulement alors qu’elle compte les jours de retard et qu’une relance est proposée.</li>
 <li>Vos propres factures sont dans vos finances, sous <strong>Mes propres factures</strong>.</li>

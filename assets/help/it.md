@@ -420,7 +420,7 @@ Un solo calendario riunisce le date di tutte le attività a cui è collegato: le
 1. In Io, apra il [Calendario](app:/me/calendar).
 2. Scelga **Giorno**, **3 giorni**, **Settimana** o **Mese**, come **Calendario** o come **Elenco**, e si sposti con le frecce o **Oggi**.
 3. Ogni data nomina la sua attività, nel colore di questa. Una riunione a cui non ha ancora risposto porta **Non ancora confermato**, una annullata **Annullato**.
-4. Restringa le date a una sola attività (o **Tutte le attività**) e con **Prenotazioni e presenza**, **Avvisi e messaggi** o **Finanze**.
+4. Restringa le date a una sola attività (o **Tutte le attività**) e con **Prenotazioni e presenza**, **Avvisi e messaggi** o **Finanze**. Le Sue richieste e le decisioni prese compaiono solo in **Avvisi e messaggi**.
 5. Tocchi una data per leggerne l'attività, l'ora e, per un documento ricevuto, il numero e l'importo, e la apra da lì: nella sua attività, oppure in **Le mie finanze** quando gliel'ha inviata un'altra attività.
 
 Una lezione che lei conduce compare una volta, come **Lezione che tiene** o **Lezione che organizza**. In un'attività di cui può leggere i progetti compaiono anche le loro date: il lavoro con un orario a quell'ora, l'altro lavoro e il primo e l'ultimo giorno di un progetto in cima alla giornata, come **Tutto il giorno**, **Primo giorno** o **Ultimo giorno**. Ognuna indica il titolo e l'attività, mai un importo o un cliente. **Progetti** restringe il calendario a queste date, e aprirne una porta al progetto nella sua attività. L'indirizzo del suo calendario trasmette questi giorni come date senza orario, e li omette finché mostra solo quando è occupato.
@@ -440,6 +440,7 @@ Una lezione che lei conduce compare una volta, come **Lezione che tiene** o **Le
 **Buono a sapersi**
 
 - Una fattura ricevuta mostra il suo numero e il suo importo. Nient'altro di quell'attività viene mostrato.
+- Un file di calendario e l'indirizzo del Suo calendario non contengono richieste né decisioni.
 - Solo lei legge il suo calendario. Un assistente che agisce per lei non lo legge.
 - Un assistente che agisce per Lei non può creare, modificare né rispondere a una riunione.
 - Se le date non possono essere lette, il calendario lo dice e propone **Riprova**.
@@ -2421,7 +2422,7 @@ Vuole lasciare uno spazio di lavoro e far cancellare i suoi dati.
 **Passaggi**
 
 1. Apra [Privacy e dati](app:/privacy).
-2. Tocchi **Lasciare questo spazio e cancellare i miei dati**.
+2. Tocchi **Lasciare … e cancellare i miei dati**. La riga nomina l'attività di cui si tratta. Se appartiene a più attività, apra **Privacy e dati** da Io e scelga prima lì l'attività; quella aperta resta aperta.
 3. Legga ciò che farà, digiti la parola di conferma e tocchi **Cancella**.
 
 **Da sapere**
@@ -7448,6 +7449,9 @@ Vuole scegliere quando partono le due fatture automatiche: l'abbonamento prima d
 
 - Ciascuna metà richiede che la sua funzione sia attivata in [Funzionalità](help:user.features.switch): «Fatture di abbonamento» e «Fatture di fine mese».
 - La fattura di abbonamento può quindi riferirsi a un mese non ancora iniziato.
+- Le fatture partono di notte, da sole. Una notte in cui l’esecuzione non ha avuto luogo viene recuperata finché dura il mese. Per i mesi precedenti non viene emesso nulla: li fatturi Lei in [La schermata Fatturazione](help:user.invoicing.hub).
+- Sotto i giorni legge quando è avvenuta l’ultima esecuzione, quante fatture ha emesso e quante no. Tocchi quel numero, o **Mostra i motivi**, per vedere per chi e perché. L’esecuzione successiva riprova.
+- Lo stesso elenco nomina le spese previste non registrate e le esecuzioni non riuscite. Vede le spese previste solo se può vedere le spese.
 
 **Vedi anche:** [Regole di sollecito](help:user.money.reminders.rules) · [Fasce tariffarie](help:user.money.billing.fee-bands)
 
@@ -8659,6 +8663,7 @@ Apre la fatturazione e vede cosa le è dovuto, cosa resta da fare e le fatture d
 **Da sapere**
 
 - Un cliente con affitti fino a oggi che non sono su nessuna fattura ha una propria voce sotto **Da fare**: il nome, il numero di affitti, l’importo e **Fattura**. Il pulsante apre una nuova fattura con questi affitti; la pagina del cliente mostra la stessa riga. Le date successive di un affitto ripetuto aspettano che arrivi il loro giorno.
+- Una fattura che non è stata emessa da sola ha una voce sotto **Da fare**; le spese previste e le esecuzioni non riuscite ne hanno una seconda. **Mostra i motivi** apre l’elenco: il cliente, il mese, il motivo e un pulsante. **Apri cliente** porta all’indirizzo mancante; tornato nell’elenco, tocchi **Emetti**. La riga scompare appena la fattura esiste. Veda [Calendario di fatturazione](help:user.money.billing.schedule).
 - Una nota di credito che l'attività deve non conta mai in ciò che le è dovuto: attende in **Pagare i rimborsi**.
 - Ogni stato è una parola oltre che un colore: **Scade oggi**, **Pagamento ricevuto · da abbinare**, **In attesa della conferma del cliente**, **Sospesa**. Una fattura è in ritardo dal giorno dopo la scadenza: solo allora conta i giorni di ritardo e solo allora viene proposto un sollecito.
 - Le sue fatture sono nelle sue finanze, in **Le mie fatture**.

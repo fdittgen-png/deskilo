@@ -92,6 +92,7 @@ const List<String> meShared = [
   'lib/core/ui/row_sign.dart',
   'lib/core/ui/settings_dialog.dart',
   'lib/features/profile/presentation/screens/personal_info_screen.dart',
+  'lib/features/profile/presentation/screens/privacy_screen.dart',
   'lib/features/profile/presentation/screens/profiles_screen.dart',
   'lib/features/profile/presentation/screens/settings_screen.dart',
   'lib/features/profile/presentation/widgets/document_language_tile.dart',

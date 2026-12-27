@@ -2567,6 +2567,14 @@ constraint payment_term_profiles.payment_term_profiles_workspace_id_code_key UNI
 constraint payment_term_profiles.payment_term_profiles_workspace_id_fkey FOREIGN KEY (workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE
 constraint payment_term_profiles.system_columns_order CHECK ((modified_datetime >= created_datetime))
 constraint payment_term_profiles.system_company_present CHECK ((company_id IS NOT NULL))
+constraint people_told_apart.people_told_apart_check CHECK ((one_id < other_id))
+constraint people_told_apart.people_told_apart_one_kind_check CHECK ((one_kind = ANY (ARRAY['member'::text, 'teacher'::text, 'supplier'::text, 'customer_contact'::text, 'supplier_contact'::text])))
+constraint people_told_apart.people_told_apart_other_kind_check CHECK ((other_kind = ANY (ARRAY['member'::text, 'teacher'::text, 'supplier'::text, 'customer_contact'::text, 'supplier_contact'::text])))
+constraint people_told_apart.people_told_apart_pkey PRIMARY KEY (id)
+constraint people_told_apart.people_told_apart_workspace_id_fkey FOREIGN KEY (workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE
+constraint people_told_apart.people_told_apart_workspace_id_one_id_other_id_key UNIQUE (workspace_id, one_id, other_id)
+constraint people_told_apart.system_columns_order CHECK ((modified_datetime >= created_datetime))
+constraint people_told_apart.system_company_present CHECK ((company_id IS NOT NULL))
 constraint personal_export_tables.personal_export_tables_export_key_check CHECK ((export_key ~ '^[a-z_][a-z0-9_]*$'::text))
 constraint personal_export_tables.personal_export_tables_ord_key UNIQUE (ord)
 constraint personal_export_tables.personal_export_tables_person_column_check CHECK ((person_column ~ '^[a-z_][a-z0-9_]*$'::text))
@@ -5714,6 +5722,7 @@ routine public.counter_tse_units(p_workspace_id uuid, p_before timestamp with ti
 routine public.counter_tse_vat_amounts(p_workspace_id uuid, p_receipt_id uuid) -> jsonb | function | invoker | stable | exec:service_role | body:57369b56f4fe
 routine public.counter_tse_vat_rate(p_percent numeric) -> text | function | invoker | immutable | exec:service_role | body:0308d449eb90
 routine public.counterparts_v1(p_workspace_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:17cbed2c1646
+routine public.country_calling_codes() -> jsonb | function | invoker | immutable | exec:authenticated,service_role | body:ef34dbcd0d03
 routine public.country_code_normalised() -> trigger | function | invoker | volatile | exec:service_role | body:10bfd5bc91e2
 routine public.country_code_ok(p_code text, p_allow_empty boolean) -> boolean | function | invoker | immutable | exec:authenticated,service_role | body:79a78296b7cd
 routine public.country_codes_ok(p_codes text[]) -> boolean | function | invoker | immutable | exec:authenticated,service_role | body:0350c732d705
@@ -6648,12 +6657,12 @@ routine public.mcp_usage_summary_workspace(p_workspace_id uuid) -> jsonb | funct
 routine public.mcp_uuid_arg(p_args jsonb, p_key text, p_required boolean) -> uuid | function | invoker | immutable | exec:service_role | body:8e8deb6fc5c3
 routine public.mcp_workspace_context(p_workspace_id uuid) -> jsonb | function | invoker | stable | exec:service_role | body:de063ca7a958
 routine public.me_calendar_feed_caller() -> uuid | function | definer | stable | exec:service_role | body:c84e872988ce
-routine public.me_calendar_feed_read_v1(p_token text) -> jsonb | function | definer | stable | exec:service_role | body:86362f3d63c8
+routine public.me_calendar_feed_read_v1(p_token text) -> jsonb | function | definer | stable | exec:service_role | body:dbea6ff907af
 routine public.me_calendar_feed_revoke_v1() -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:8bc61bd040a9
 routine public.me_calendar_feed_rotate_v1(p_detail text, p_busy_label text) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:f832ae465b39
 routine public.me_calendar_feed_set_v1(p_detail text, p_busy_label text) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:7480d2dba6ad
 routine public.me_calendar_feed_v1() -> jsonb | function | definer | stable | exec:authenticated,service_role | body:afba9173f5db
-routine public.me_calendar_page(p_me uuid, p_from timestamp with time zone, p_to timestamp with time zone, p_after_at timestamp with time zone, p_after_key text, p_limit integer) -> jsonb | function | definer | stable | exec:service_role | body:d40ebccd8fde
+routine public.me_calendar_page(p_me uuid, p_from timestamp with time zone, p_to timestamp with time zone, p_after_at timestamp with time zone, p_after_key text, p_limit integer) -> jsonb | function | definer | stable | exec:service_role | body:399fbca1019e
 routine public.me_calendar_v1(p_from timestamp with time zone, p_to timestamp with time zone, p_after_at timestamp with time zone, p_after_key text, p_limit integer) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:3de9c4f4511d
 routine public.me_function_caller() -> uuid | function | definer | stable | exec:service_role | body:a0c8b2c8052c
 routine public.me_hideable_functions() -> text[] | function | invoker | immutable | exec:service_role | body:a992d64b4db9
@@ -6688,11 +6697,13 @@ routine public.member_field_readable(p_member_id uuid, p_definition_id uuid) -> 
 routine public.member_first_open_period(p_member_id uuid, p_day date) -> date | function | definer | stable | exec:service_role | body:9a9cb1e6deac
 routine public.member_frozen_terms(p_member_id uuid, p_first date) -> member_period_terms | function | definer | stable | exec:service_role | body:f8146efdc728
 routine public.member_has_permission(p_member_id uuid, perm text) -> boolean | function | definer | stable | exec:service_role | body:4fad33110336
+routine public.member_is_somebody(p_member members) -> boolean | function | definer | stable | exec:service_role | body:5438f49110b7
 routine public.member_issuer_country(p_workspace_id uuid, p_member_id uuid) -> text | function | definer | stable | exec:service_role | body:9ea72c30fdf0
 routine public.member_left_on(p_member uuid) -> date | function | definer | stable | exec:service_role | body:7c952761b8eb
 routine public.member_may_give_role(p_giver uuid, p_role workspace_roles) -> boolean | function | definer | stable | exec:service_role | body:cdf8bdeace64
 routine public.member_month_units(p_member_id uuid, p_period text, OUT period_start timestamp with time zone, OUT period_end timestamp with time zone, OUT open_days integer, OUT used_units integer, OUT included_units integer, OUT extended_units integer) -> record | function | definer | stable | exec:service_role | body:0d9836b34d7a
 routine public.member_months_extra_half_days(p_workspace_id uuid, p_members uuid[], p_periods text[]) -> TABLE(member_id uuid, period text, extra_half_days integer) | function | definer | stable | exec:service_role | body:ca4c4053f141
+routine public.member_name_readable(p_member members) -> boolean | function | definer | stable | exec:service_role | body:9a2302cabe1b
 routine public.member_notes_announce_guard() -> trigger | function | definer | volatile | exec:authenticated,service_role | body:7358450eb8ce
 routine public.member_notes_mentions_guard() -> trigger | function | definer | volatile | exec:service_role | body:890b2c3ae02a
 routine public.member_notes_refs_guard() -> trigger | function | definer | volatile | exec:authenticated,service_role | body:7c2de38ad227
@@ -6817,6 +6828,7 @@ routine public.my_workspace_applications(p_before_at timestamp with time zone, p
 routine public.my_workspace_hosts_v1() -> jsonb | function | definer | stable | exec:authenticated,service_role | body:fd101ad4aefc
 routine public.my_workspace_inbox_v1(p_before_at timestamp with time zone, p_before_key text) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:c3dd6d3ba4e1
 routine public.my_workspace_public_page(p_workspace uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:c02f6d89a75f
+routine public.name_compared(p_name text) -> text | function | invoker | immutable | exec:authenticated,service_role | body:ec40e8d9dd6d
 routine public.national_channel_accepted(p_workspace_id uuid, p_country text) -> boolean | function | definer | stable | exec:service_role | body:aa51e6f50ece
 routine public.national_channel_binding(p_workspace_id uuid, p_channel text) -> text | function | definer | stable | exec:service_role | body:eb090529cdbf
 routine public.national_channel_connection(p_workspace_id uuid, p_channel text) -> text | function | definer | stable | exec:service_role | body:b2f6e339721b
@@ -6953,6 +6965,8 @@ routine public.payment_term_profiles_guard() -> trigger | function | invoker | v
 routine public.payment_terms_clean(p jsonb) -> jsonb | function | invoker | immutable | exec:authenticated,service_role | body:5d564cd5085a
 routine public.payment_test_check(p_workspace_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:17dae5ea6441
 routine public.payment_used_cents(p_ledger uuid) -> bigint | function | definer | stable | exec:service_role | body:6e09f58a6cc5
+routine public.people_tell_apart_v1(p_workspace uuid, p_kind text, p_id uuid, p_others jsonb, p_request_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:9c4830e07ac4
+routine public.people_told_apart_lift() -> trigger | function | definer | volatile | exec:service_role | body:d71fadacc1e9
 routine public.period_check_checks(p_workspace_id uuid, p_a timestamp with time zone, p_b timestamp with time zone) -> jsonb | function | definer | stable | exec:service_role | body:3e7de88251cb
 routine public.period_check_exports(p_workspace_id uuid, p_issuer_site_id uuid, p_from date, p_to date, p_tz text, p_utc_days datemultirange) -> jsonb | function | definer | stable | exec:service_role | body:dd4ee931cc0b
 routine public.period_check_moves(p_workspace_id uuid, p_a timestamp with time zone, p_b timestamp with time zone) -> TABLE(member_id uuid, currency text, kind text, item_id uuid, what text, amount_cents bigint) | function | definer | stable | exec:service_role | body:f93f301fa231
@@ -6961,12 +6975,15 @@ routine public.period_check_provider(p_workspace_id uuid, p_a timestamp with tim
 routine public.period_check_receivables(p_workspace_id uuid, p_issuer_site_id uuid, p_a timestamp with time zone, p_b timestamp with time zone) -> jsonb | function | definer | stable | exec:service_role | body:6cf85055d005
 routine public.period_check_takes_unassigned(p_workspace_id uuid, p_issuer_site_id uuid) -> boolean | function | definer | stable | exec:service_role | body:143596773457
 routine public.period_check_v1(p_workspace_id uuid, p_issuer_site_id uuid, p_from date, p_to date) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:413404c3dd8e
+routine public.person_compared_keys(p_first_name text, p_last_name text, p_company text, p_vat_id text, p_legal_id text, p_email text, p_phone text, p_postal_code text, p_country text) -> text[] | function | invoker | immutable | exec:authenticated,service_role | body:3b337f45c3f3
+routine public.person_record_readable(p_workspace uuid, p_kind text, p_id uuid) -> boolean | function | definer | stable | exec:service_role | body:dbbed30f1eed
 routine public.personal_account_recognised() -> boolean | function | definer | stable | exec:authenticated,service_role | body:6e6491901997
 routine public.personal_data_admin_role_names() -> jsonb | function | invoker | immutable | exec:service_role | body:5eba61ffd006
 routine public.personal_directory_relationships(p_user uuid) -> TABLE(network_id text, permitted_name text, fresh boolean, environment text, live_side_listed boolean) | function | definer | stable | exec: | body:b71ab76e3601
 routine public.personal_home_descriptor() -> jsonb | function | definer | stable | exec:service_role | body:1ea555640fdb
 routine public.personal_native_session() -> boolean | function | invoker | stable | exec:anon,authenticated,service_role | body:54c14f4d4611
 routine public.personal_workspace_ref_stamp() -> trigger | function | definer | volatile | exec:service_role | body:49355860cffd
+routine public.phone_compared(p_phone text, p_country text) -> text | function | invoker | immutable | exec:authenticated,service_role | body:1ab385077e7f
 routine public.place_chain(p_kind text, p_id uuid) -> TABLE(depth integer, kind text, id uuid) | function | invoker | stable | exec:service_role | body:1ced617d4b7f
 routine public.place_class_spans(p_workspace_id uuid, p_from timestamp with time zone, p_to timestamp with time zone) -> TABLE(place_kind text, place_id uuid, starts_at timestamp with time zone, ends_at timestamp with time zone, title text) | function | definer | stable | exec:authenticated,service_role | body:d270b7467849
 routine public.place_dunning_hold(p_invoice_id uuid, p_reason text, p_note text) -> uuid | function | definer | volatile | exec:authenticated,service_role | body:d66df323208a
@@ -7414,6 +7431,9 @@ routine public.sales_tax_return(p_workspace_id uuid, p_start date, p_end date) -
 routine public.sales_tax_status(p_state text, p_kind text, p_supply text, p_on date) -> text | function | definer | stable | exec:service_role | body:e391117473d6
 routine public.sales_tax_zip(p_postal text) -> text | function | invoker | immutable | exec:service_role | body:dbc6a0ce027e
 routine public.sales_tax_zip_rate(p_postal text, p_on date) -> jsonb | function | definer | stable | exec:service_role | body:7ad97ea5cbcf
+routine public.same_person_guard(p_workspace uuid) -> void | function | definer | stable | exec:service_role | body:d785a37e658c
+routine public.same_person_hit_limit() -> integer | function | invoker | immutable | exec:service_role | body:33458f912991
+routine public.same_person_v1(p_workspace uuid, p_facts jsonb, p_kind text, p_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:f469251df766
 routine public.same_sha256_hex(p_a text, p_b text) -> boolean | function | invoker | immutable | exec:service_role | body:b82142aa2067
 routine public.sample_data_guard(p_workspace_id uuid) -> void | function | definer | stable | exec:service_role | body:8691af71dc5e
 routine public.sample_data_json(p sample_data_batches) -> jsonb | function | invoker | stable | exec:service_role | body:3210b16d1ab1
@@ -8324,7 +8344,7 @@ routine public.template_priced_plan(p_tpl workspace_templates, p_workspace_id uu
 routine public.template_publication_preview(p_workspace_id uuid, p_groups text[]) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:923d1fcaa4a8
 routine public.template_publication_rules() -> jsonb | function | invoker | immutable | exec:authenticated,service_role | body:832d1303ab43
 routine public.template_regional_capture() -> trigger | function | definer | volatile | exec:service_role | body:ba7262486e35
-routine public.template_search_fold(p_text text) -> text | function | invoker | immutable | exec:service_role | body:83dc55a5dcf9
+routine public.template_search_fold(p_text text) -> text | function | invoker | immutable | exec:authenticated,service_role | body:83dc55a5dcf9
 routine public.template_snapshot(p_template workspace_templates, p_workspace_id uuid) -> jsonb | function | definer | stable | exec:service_role | body:2faa633b79c5
 routine public.template_supported_schema_versions() -> integer[] | function | invoker | immutable | exec:authenticated,service_role | body:53e229c024d6
 routine public.template_walk_payload(p_configuration jsonb, p_floor_plan jsonb) -> jsonb | function | invoker | stable | exec:service_role | body:349b76de70cc
@@ -8667,6 +8687,7 @@ trigger client_record_assignments.zz_system_columns_stamp CREATE TRIGGER zz_syst
 trigger client_record_consents.client_record_consents_rules CREATE TRIGGER client_record_consents_rules BEFORE DELETE OR UPDATE ON public.client_record_consents FOR EACH ROW EXECUTE FUNCTION client_record_rules()
 trigger client_record_consents.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.client_record_consents FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger client_record_disposals.client_record_disposals_rules CREATE TRIGGER client_record_disposals_rules BEFORE DELETE OR UPDATE ON public.client_record_disposals FOR EACH ROW EXECUTE FUNCTION client_record_rules()
+trigger client_record_disposals.people_told_apart_lift CREATE TRIGGER people_told_apart_lift AFTER INSERT ON public.client_record_disposals FOR EACH ROW WHEN (((new.record_id IS NULL) AND (new.cause = 'membership_erasure'::text))) EXECUTE FUNCTION people_told_apart_lift()
 trigger client_record_disposals.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.client_record_disposals FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger client_record_exports.client_record_exports_rules CREATE TRIGGER client_record_exports_rules BEFORE DELETE OR UPDATE ON public.client_record_exports FOR EACH ROW EXECUTE FUNCTION client_record_rules()
 trigger client_record_exports.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.client_record_exports FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
@@ -8770,6 +8791,7 @@ trigger currency_reference.zz_system_columns_stamp CREATE TRIGGER zz_system_colu
 trigger customer_addresses.country_code_normalised CREATE TRIGGER country_code_normalised BEFORE INSERT OR UPDATE ON public.customer_addresses FOR EACH ROW EXECUTE FUNCTION country_code_normalised('country_code')
 trigger customer_addresses.master_references_known CREATE TRIGGER master_references_known BEFORE INSERT OR UPDATE OF country_code ON public.customer_addresses FOR EACH ROW EXECUTE FUNCTION master_references_known('country_code', 'postal_country?')
 trigger customer_addresses.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.customer_addresses FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
+trigger customer_contacts.people_told_apart_lift CREATE TRIGGER people_told_apart_lift AFTER DELETE ON public.customer_contacts FOR EACH ROW EXECUTE FUNCTION people_told_apart_lift()
 trigger customer_contacts.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.customer_contacts FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger customer_groups.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.customer_groups FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger customer_item_codes.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.customer_item_codes FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
@@ -9080,6 +9102,7 @@ trigger members.members_use_catalogue_share CREATE TRIGGER members_use_catalogue
 trigger members.members_vies_guard CREATE TRIGGER members_vies_guard BEFORE INSERT OR UPDATE ON public.members FOR EACH ROW EXECUTE FUNCTION members_vies_guard()
 trigger members.members_zero_subscription_guard CREATE TRIGGER members_zero_subscription_guard BEFORE INSERT OR UPDATE OF subscription_pct, overage_policy ON public.members FOR EACH ROW EXECUTE FUNCTION members_zero_subscription_guard()
 trigger members.membership_fact_on_member_change CREATE TRIGGER membership_fact_on_member_change AFTER INSERT OR DELETE OR UPDATE OF status, user_id, workspace_id ON public.members FOR EACH ROW EXECUTE FUNCTION membership_fact_on_member_change()
+trigger members.people_told_apart_lift CREATE TRIGGER people_told_apart_lift AFTER DELETE ON public.members FOR EACH ROW EXECUTE FUNCTION people_told_apart_lift()
 trigger members.refresh_public_members CREATE TRIGGER refresh_public_members AFTER INSERT OR DELETE OR UPDATE ON public.members FOR EACH ROW EXECUTE FUNCTION refresh_public_profile_cards()
 trigger members.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.members FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger membership_fact_outbox.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.membership_fact_outbox FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
@@ -9127,6 +9150,7 @@ trigger payment_reconciliation_schedule.zz_system_columns_stamp CREATE TRIGGER z
 trigger payment_reconciliation_state.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.payment_reconciliation_state FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger payment_term_profiles.payment_term_profiles_rules CREATE TRIGGER payment_term_profiles_rules BEFORE DELETE OR UPDATE ON public.payment_term_profiles FOR EACH ROW EXECUTE FUNCTION payment_term_profiles_guard()
 trigger payment_term_profiles.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.payment_term_profiles FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
+trigger people_told_apart.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.people_told_apart FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger personal_export_tables.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.personal_export_tables FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger personal_invoice_group_items.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.personal_invoice_group_items FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger personal_invoice_groups.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.personal_invoice_groups FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
@@ -9368,6 +9392,7 @@ trigger session_practitioner_services.session_practitioner_services_rules CREATE
 trigger session_practitioner_services.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.session_practitioner_services FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger session_practitioner_travel.session_practitioner_travel_rules CREATE TRIGGER session_practitioner_travel_rules BEFORE INSERT OR DELETE OR UPDATE ON public.session_practitioner_travel FOR EACH ROW EXECUTE FUNCTION session_model_rules()
 trigger session_practitioner_travel.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.session_practitioner_travel FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
+trigger session_practitioners.people_told_apart_lift CREATE TRIGGER people_told_apart_lift AFTER DELETE ON public.session_practitioners FOR EACH ROW EXECUTE FUNCTION people_told_apart_lift()
 trigger session_practitioners.session_practitioner_linked CREATE TRIGGER session_practitioner_linked AFTER INSERT OR UPDATE OF member_id ON public.session_practitioners FOR EACH ROW EXECUTE FUNCTION session_practitioner_linked()
 trigger session_practitioners.session_practitioners_account CREATE TRIGGER session_practitioners_account BEFORE INSERT OR UPDATE ON public.session_practitioners FOR EACH ROW EXECUTE FUNCTION session_practitioners_account()
 trigger session_practitioners.session_practitioners_consent CREATE TRIGGER session_practitioners_consent BEFORE INSERT OR UPDATE ON public.session_practitioners FOR EACH ROW EXECUTE FUNCTION session_practitioners_consent_rule()
@@ -9495,12 +9520,14 @@ trigger stock_units.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_sta
 trigger supplier_bank_revisions.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.supplier_bank_revisions FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger supplier_contact_roles.supplier_contact_roles_rules CREATE TRIGGER supplier_contact_roles_rules BEFORE DELETE OR UPDATE ON public.supplier_contact_roles FOR EACH ROW EXECUTE FUNCTION supplier_contact_roles_guard()
 trigger supplier_contact_roles.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.supplier_contact_roles FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
+trigger supplier_contacts.people_told_apart_lift CREATE TRIGGER people_told_apart_lift AFTER DELETE ON public.supplier_contacts FOR EACH ROW EXECUTE FUNCTION people_told_apart_lift()
 trigger supplier_contacts.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.supplier_contacts FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger supplier_item_mappings.master_references_known CREATE TRIGGER master_references_known BEFORE INSERT OR UPDATE OF price_currency ON public.supplier_item_mappings FOR EACH ROW EXECUTE FUNCTION master_references_known('price_currency', 'currency')
 trigger supplier_item_mappings.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.supplier_item_mappings FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger supplier_review_candidates.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.supplier_review_candidates FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger suppliers.country_code_normalised CREATE TRIGGER country_code_normalised BEFORE INSERT OR UPDATE ON public.suppliers FOR EACH ROW EXECUTE FUNCTION country_code_normalised('country_code')
 trigger suppliers.master_references_known CREATE TRIGGER master_references_known BEFORE INSERT OR UPDATE OF country_code, order_currency ON public.suppliers FOR EACH ROW EXECUTE FUNCTION master_references_known('country_code', 'postal_country?', 'order_currency', 'currency')
+trigger suppliers.people_told_apart_lift CREATE TRIGGER people_told_apart_lift AFTER DELETE ON public.suppliers FOR EACH ROW EXECUTE FUNCTION people_told_apart_lift()
 trigger suppliers.suppliers_payment_term_profile_follow CREATE TRIGGER suppliers_payment_term_profile_follow BEFORE INSERT OR UPDATE OF payment_term_days, payment_term_profile_id ON public.suppliers FOR EACH ROW EXECUTE FUNCTION suppliers_payment_term_profile_follow()
 trigger suppliers.suppliers_person_by_command CREATE TRIGGER suppliers_person_by_command BEFORE INSERT OR UPDATE OF person_id ON public.suppliers FOR EACH ROW EXECUTE FUNCTION suppliers_person_by_command()
 trigger suppliers.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.suppliers FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
