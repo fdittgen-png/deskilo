@@ -26046,6 +26046,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get helpTopicTrace => 'The trace';
 
   @override
+  String get helpTopicTwoRecords => 'Two records of one person';
+
+  @override
   String get helpTopicVat => 'VAT';
 
   @override

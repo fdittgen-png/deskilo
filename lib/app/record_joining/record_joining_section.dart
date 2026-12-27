@@ -8,6 +8,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../core/help/help_anchors.dart';
+import '../../core/help/help_dot.dart';
 import '../../core/i18n/app_format.dart';
 import '../../core/i18n/format_controller.dart';
 import '../../core/l10n/context_l10n.dart';
@@ -94,11 +96,14 @@ class RecordJoiningSection extends ConsumerWidget {
     final failed = read.hasError && !read.isLoading; // #4414 kept: the shared banner below says it
     if (!mayJoin && here.isEmpty && !failed) return const SizedBox.shrink();
     final name = customer?.displayName ?? names[who.personId] ?? '';
+    final help = HelpDot(l10n.helpTopicTwoRecords, anchor: HelpAnchor.membersTwoRecords);
     return FormSection(
       key: const ValueKey('record-joining'),
       title: l10n.recordJoinHeading,
       children: [
-        for (final joining in here) _line(context, ref, joining, names, mayChange: mayChange),
+        // one symbol for the whole section: beside the first joining, else beside the words that offer one
+        for (final joining in here)
+          _line(context, ref, joining, names, mayChange: mayChange, help: joining == here.first ? help : null),
         if (failed)
           ReadFailureBanner(
             error: read.error!,
@@ -106,7 +111,12 @@ class RecordJoiningSection extends ConsumerWidget {
             onRetry: () => ref.invalidate(list),
           ),
         if (mayJoin) ...[
-          Text(l10n.recordJoinHint, style: Theme.of(context).textTheme.bodySmall),
+          Row(
+            children: [
+              Expanded(child: Text(l10n.recordJoinHint, style: Theme.of(context).textTheme.bodySmall)),
+              if (here.isEmpty) help,
+            ],
+          ),
           const FormGap.small(),
           Align(
             alignment: AlignmentDirectional.centerStart,
@@ -122,13 +132,15 @@ class RecordJoiningSection extends ConsumerWidget {
     );
   }
 
-  /// The record that went into this one: which, when and by whom, and the way back for who may change it.
+  /// The record that went into this one: which, when and by whom, and the way back for who may change it. [help] is the
+  /// symbol that leads to the guide, null where it stands elsewhere.
   Widget _line(
     BuildContext context,
     WidgetRef ref,
     RecordJoining joining,
     Map<String, String> names, {
     required bool mayChange,
+    Widget? help,
   }) {
     final l10n = context.l10n;
     final went = recordTag(l10n, names[joining.goes] ?? '', joining.number);
@@ -143,6 +155,7 @@ class RecordJoiningSection extends ConsumerWidget {
           leading: const Icon(Icons.merge),
           title: Text(l10n.recordJoinedLine(went)),
           subtitle: Text(by == null ? l10n.recordJoinedOn(day) : l10n.recordJoinedOnBy(day, by)),
+          trailing: help,
         ),
         if (mayChange)
           TextButton(

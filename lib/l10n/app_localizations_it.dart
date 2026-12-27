@@ -26254,6 +26254,9 @@ class AppLocalizationsIt extends AppLocalizations {
   String get helpTopicTrace => 'Il registro';
 
   @override
+  String get helpTopicTwoRecords => 'Due schede di una stessa persona';
+
+  @override
   String get helpTopicVat => 'IVA';
 
   @override

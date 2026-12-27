@@ -316,5 +316,9 @@
   "recordWentIntoOpen": "Go to that record",
   "@recordWentIntoOpen": {
     "description": "the button that leads to the record this one was joined into"
+  },
+  "helpTopicTwoRecords": "Two records of one person",
+  "@helpTopicTwoRecords": {
+    "description": "the name of the help symbol beside joining two records; it opens the section of the guide with this title"
   }
 }

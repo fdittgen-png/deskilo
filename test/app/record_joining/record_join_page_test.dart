@@ -3,6 +3,7 @@
 // Joining two records of one person: choosing the other record, both side by side, the reasons against it with what can be
 // done, and a retry that joins once.
 import 'package:deskilo/core/failure/app_failure.dart';
+import 'package:deskilo/core/help/help_dot.dart';
 import 'package:deskilo/core/parties/record_joining.dart';
 import 'package:deskilo/features/workspace/domain/workspace_permission.dart';
 import 'package:deskilo/l10n/app_localizations_en.dart';
@@ -37,6 +38,17 @@ void main() {
     await tapAndSettle(tester, _join);
     final asked = kit.joinings.asked.single;
     expect((asked.stays, asked.goes, asked.revision), ('anna', 'c-1', read.oneStays.revision));
+  });
+
+  testWidgets('the section and the page that compares lead to the guide', (tester) async {
+    await JoinKit().pump(tester);
+    /// The guide section the one help symbol inside [part] opens.
+    String? leadsTo(String part) => tester
+        .widget<HelpDot>(find.descendant(of: find.byKey(ValueKey(part)), matching: find.byType(HelpDot)))
+        .anchor;
+    expect(leadsTo('record-joining'), 'user.members.two-records');
+    await _compare(tester);
+    expect(leadsTo('record-join-compare'), 'user.members.two-records');
   });
 
   testWidgets('what moves and what stays is said in words', (tester) async {

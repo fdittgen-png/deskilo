@@ -336,6 +336,7 @@
   "user.members.already-here": "Who is here already",
   "user.members.page": "The member page",
   "user.members.roles-here": "Roles here",
+  "user.members.two-records": "Two records of one person",
   "user.members.actions": "The member's actions",
   "user.members.pending": "Pending and paused members",
   "user.members.leaving": "End a membership",

@@ -47,5 +47,6 @@
   "recordWentInto": "Cette fiche a été réunie avec {name}",
   "recordWentIntoOther": "Cette fiche a été réunie avec une autre",
   "recordWentIntoHint": "Vous y trouverez tout ce qui concerne les deux.",
-  "recordWentIntoOpen": "Aller à cette fiche"
+  "recordWentIntoOpen": "Aller à cette fiche",
+  "helpTopicTwoRecords": "Deux fiches d’une même personne"
 }

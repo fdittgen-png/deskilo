@@ -26331,6 +26331,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get helpTopicTrace => 'Le journal';
 
   @override
+  String get helpTopicTwoRecords => 'Deux fiches d’une même personne';
+
+  @override
   String get helpTopicVat => 'TVA';
 
   @override

@@ -6268,6 +6268,7 @@ Map<String, _Getter> _part9() => {
   'guideHostPausedScope': (l) => l.guideHostPausedScope,
   'handoverModePickup': (l) => l.handoverModePickup,
   'helpHintRestored': (l) => l.helpHintRestored,
+  'helpTopicTwoRecords': (l) => l.helpTopicTwoRecords,
   'hmrcSubmitButton': (l) => l.hmrcSubmitButton,
   'houseJoinConfirmJoin': (l) => l.houseJoinConfirmJoin,
   'houseOwnTitle': (l) => l.houseOwnTitle,

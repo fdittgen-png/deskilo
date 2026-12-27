@@ -4,6 +4,8 @@
 // speaks against it. On a narrow page the two stand one under the other, field by field.
 import 'package:flutter/material.dart';
 
+import '../../core/help/help_anchors.dart';
+import '../../core/help/help_dot.dart';
 import '../../core/i18n/format_controller.dart';
 import '../../core/l10n/context_l10n.dart';
 import '../../core/parties/record_joining.dart';
@@ -35,7 +37,13 @@ class RecordJoinCompare extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Text(l10n.recordJoinIntro),
+        Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Expanded(child: Text(l10n.recordJoinIntro)),
+            HelpDot(l10n.helpTopicTwoRecords, anchor: HelpAnchor.membersTwoRecords),
+          ],
+        ),
         const FormGap(),
         if (preview.differs.isEmpty)
           Text(l10n.recordJoinSame)

@@ -47,5 +47,6 @@
   "recordWentInto": "Esta ficha se unió con {name}",
   "recordWentIntoOther": "Esta ficha se unió con otra",
   "recordWentIntoHint": "Allí encontrará todo lo de ambas.",
-  "recordWentIntoOpen": "Ir a esa ficha"
+  "recordWentIntoOpen": "Ir a esa ficha",
+  "helpTopicTwoRecords": "Dos fichas de una misma persona"
 }

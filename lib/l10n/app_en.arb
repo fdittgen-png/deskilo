@@ -34830,6 +34830,10 @@
   "@helpTopicTrace": {
     "description": "Shown as the topic of a help symbol in developer screen (profile)."
   },
+  "helpTopicTwoRecords": "Two records of one person",
+  "@helpTopicTwoRecords": {
+    "description": "the name of the help symbol beside joining two records; it opens the section of the guide with this title"
+  },
   "helpTopicVat": "VAT",
   "@helpTopicVat": {
     "description": "Shown as a dialog in member vat treatment (workspace), and 10 other places."

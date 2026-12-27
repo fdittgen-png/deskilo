@@ -47,5 +47,6 @@
   "recordWentInto": "Questa scheda è stata unita a {name}",
   "recordWentIntoOther": "Questa scheda è stata unita a un’altra",
   "recordWentIntoHint": "Lì trova tutto ciò che riguarda entrambe.",
-  "recordWentIntoOpen": "Andare a quella scheda"
+  "recordWentIntoOpen": "Andare a quella scheda",
+  "helpTopicTwoRecords": "Due schede di una stessa persona"
 }
