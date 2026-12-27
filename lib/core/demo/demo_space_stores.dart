@@ -619,7 +619,7 @@ String _customerNumber(FakeWorkspaceRepository workspaces, Iterable<String> cust
 }
 
 /// The joinings of the space [key], over the same members, customers and invoices its pages show.
-/// Its classes, passes, drafts of orders, quotes and invoices, its codes and its other addresses go to the record that stays;
+/// Its classes, courses, passes, drafts of orders, quotes and invoices, its codes and its other addresses go to the record that stays;
 /// all else keeps the record it was written with.
 DemoRecordJoinings _spaceRecordJoinings(
   DemoFixture fixture,
@@ -646,8 +646,15 @@ DemoRecordJoinings _spaceRecordJoinings(
         kind: 'bookings',
         table: 'session_bookings',
         ahead: (_, id) => book.bookingsAheadOf(id),
-        move: (_, row, to) => book.moveBooking(row, to),
+        move: (workspaceId, row, to) => book.moveBooking(row, to, nameOf(workspaceId, to)),
         stands: (_, row) => book.bookingStands(row),
+      ),
+      DemoJoinPart(
+        kind: 'courses',
+        table: 'session_enrolments',
+        ahead: (_, id) => book.courses?.aheadOf(id) ?? const [],
+        move: (workspaceId, row, to) => book.courses?.moveEnrolment(row, to, nameOf(workspaceId, to)),
+        stands: (_, row) => book.courses?.enrolmentStands(row) ?? '',
       ),
       DemoJoinPart(
         kind: 'passes',

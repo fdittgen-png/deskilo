@@ -39,8 +39,10 @@ class _Enrolment {
 
   final String id;
   final String seriesId;
-  final String memberId;
-  final String person;
+
+  /// Who has the place: another record from the day the two of one person are joined.
+  String memberId;
+  String person;
   final int priceMinor;
   final DateTime firstStartsAt;
 
@@ -65,6 +67,28 @@ class _Enrolment {
       ? priceMinor
       : null;
 }
+
+/// [places] with the one of [bookingId] held by [memberId], named [person]; the others as they are.
+List<RosterPlace> demoPlacesHeldBy(
+  List<RosterPlace> places,
+  String bookingId, {
+  required String memberId,
+  required String person,
+}) => [
+  for (final p in places)
+    if (p.bookingId == bookingId)
+      RosterPlace(
+        bookingId: p.bookingId,
+        memberId: memberId,
+        person: person,
+        state: p.state,
+        checkedInAt: p.checkedInAt,
+        checkedInVia: p.checkedInVia,
+        payment: p.payment,
+      )
+    else
+      p,
+];
 
 /// The courses of one Demo business, whose money is [_money] and whose bookings are in [_book].
 class DemoSessionCourses implements SessionCoursePort, RosterCourses {
@@ -675,6 +699,54 @@ class DemoSessionCourses implements SessionCoursePort, RosterCourses {
     );
     e.invoiceId = issued.invoiceId;
     return e.paidBy = PlacePaidBy(PlacePaidKind.invoice, number: issued.number);
+  }
+
+  // ── two records of one person ──
+
+  /// The courses [memberId] is in with a session still to come, by the id of their place: what goes with them when two
+  /// records are joined.
+  List<String> aheadOf(String memberId) => [
+    for (final e in _enrolments)
+      if (e.active && e.memberId == memberId)
+        if (e.bookings.keys.any(
+          (id) => _rosters[id]?.startsAt.isAfter(_money.clock()) ?? false,
+        ))
+          e.id,
+  ];
+
+  /// Writes the place [id] in a course for [memberId], named [person]: what is owed for it is theirs from now on. Its
+  /// sessions follow one by one with their bookings ([placeMoved]), so one that was held keeps who came.
+  void moveEnrolment(String id, String memberId, String person) {
+    for (final e in _enrolments.where((e) => e.id == id)) {
+      e
+        ..memberId = memberId
+        ..person = person;
+    }
+  }
+
+  /// How the place [id] in a course stands: whether it is kept, what is owed and what paid it.
+  String enrolmentStands(String id) {
+    final e = _enrolments.where((e) => e.id == id).firstOrNull;
+    return e == null ? '' : '${e.active} ${e.openMinor} ${e.invoiceId}';
+  }
+
+  /// The booking [bookingId] of the session [sessionId] is held by [memberId], named [person], from now on.
+  void placeMoved(
+    String sessionId,
+    String bookingId, {
+    required String memberId,
+    required String person,
+  }) {
+    final roster = _rosters[sessionId];
+    if (roster == null) return;
+    _rosters[sessionId] = roster.withPlaces(
+      demoPlacesHeldBy(
+        roster.places,
+        bookingId,
+        memberId: memberId,
+        person: person,
+      ),
+    );
   }
 
   // ── the Demo's start ──

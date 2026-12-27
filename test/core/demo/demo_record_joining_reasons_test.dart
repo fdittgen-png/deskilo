@@ -19,6 +19,7 @@ import 'package:deskilo/features/members/providers/employment_providers.dart';
 import 'package:deskilo/features/money/domain/customer_order.dart';
 import 'package:deskilo/features/money/providers/billing_customer_providers.dart';
 import 'package:deskilo/features/money/providers/customer_order_providers.dart';
+import 'package:deskilo/features/sessions/domain/session_roster.dart';
 import 'package:deskilo/features/sessions/providers/session_booking_providers.dart';
 import 'package:deskilo/features/workspace/domain/kpi_overview.dart';
 import 'package:deskilo/features/workspace/providers/overview_kpi_providers.dart';
@@ -131,6 +132,28 @@ void main() {
     final first = customers.takeWhile((id) => !ids.contains(id)).take(2).toList();
     final seen = await joinings.preview(ws, one: first.first, other: first.last);
     expect(seen.numbers, {first.first: 'M-0009', first.last: 'M-0010'});
+  });
+
+  test('a list of a class the desk wrote names who stays, and again who went after a separation', () async {
+    final book = look.read(sessionBookingPortProvider) as DemoSessionBooking;
+    await book.bookingsOf(ws, _goes);
+    final booked = book.bookingsAheadOf(_goes).first;
+    final session = book.sessionOf(
+      (await book.bookingsOf(ws, _goes)).firstWhere((b) => b.id == booked).sessionId,
+    )!;
+    book.keepPlaces(
+      SessionRoster(
+        sessionId: session.id, startsAt: session.startsAt, endsAt: session.endsAt, state: RosterSessionState.scheduled,
+        service: session.serviceName, practitioner: '', capacity: session.capacity,
+        places: [RosterPlace(bookingId: booked, memberId: _goes, person: 'Desk', state: RosterPlaceState.booked)],
+      ),
+    );
+    String holder() => book.keptPlacesOf(session.id)!.single.memberId;
+    final way = (await joinings.preview(ws, one: _stays, other: _goes)).oneStays;
+    final done = await joinings.join(ws, stays: _stays, goes: _goes, revision: way.revision, requestId: 'r-1');
+    expect(holder(), _stays);
+    await joinings.separate(ws, joiningId: done.id, requestId: 's-1');
+    expect(holder(), _goes);
   });
 
   test('a joined member is not among the members the Overview counts', () async {

@@ -1277,10 +1277,16 @@ class DemoSessionBooking implements SessionBookingPort {
       .where((b) => b.memberId == memberId && !(_sessions.byId(b.booking.sessionId)?.startsAt.isAfter(_now()) ?? true))
       .length;
 
-  /// Writes the booking [id] for [memberId], who holds it from now on.
-  void moveBooking(String id, String memberId) {
+  /// Writes the booking [id] for [memberId], named [person], who holds it from now on, on the lists of the desk too.
+  void moveBooking(String id, String memberId, String person) {
     for (final (i, b) in _bookings.indexed) {
-      if (b.booking.id == id) _bookings[i] = (memberId: memberId, booking: b.booking);
+      if (b.booking.id != id) continue;
+      _bookings[i] = (memberId: memberId, booking: b.booking);
+      final sessionId = b.booking.sessionId;
+      if (_kept[sessionId] case final places?) {
+        _kept[sessionId] = demoPlacesHeldBy(places, id, memberId: memberId, person: person);
+      }
+      courses?.placeMoved(sessionId, id, memberId: memberId, person: person);
     }
   }
 
