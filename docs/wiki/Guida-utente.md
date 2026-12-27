@@ -5473,6 +5473,28 @@ Affitta un piano, un ufficio, un tavolo o un posto della sua attività a una soc
 - Con **Affitta e fattura**, la fattura di un affitto ripetuto prende le date del mese della prima. Le date successive aspettano: quando arriva il loro giorno, il cliente è sotto **Da fare** in [Fatturazione](https://fdittgen-png.github.io/deskilo/#/invoices).
 - **Affitti in arrivo** mostra gli spazi affittati da ora in poi; ne tocchi uno per annullarlo. Per un altro orario o un altro spazio, lo annulli e affitti di nuovo lo spazio. **Prendiamo in affitto**, nella stessa pagina, riunisce ciò che Lei affitta da altri: il contratto dei locali e i piani in affitto.
 
+<!-- anchor: user.space.place-page -->
+### Tutto su un luogo
+
+**Destinatari:** Tutti
+
+Vuole sapere a cosa serve una sala, una stanza, un ufficio, un tavolo, una sala riunioni, un piano o una sede intera, e che cosa vi succede dopo.
+
+**Passaggi**
+
+1. Sulla pianta, tocchi il luogo e poi **Tutto su questo luogo**. La stessa via si trova accanto a una sala corsi, a un posto di magazzino, a un luogo di un contratto di locazione e a una sede.
+2. In alto ci sono la sede, il piano e la sala in cui si trova; ne tocchi uno per aprire la sua pagina.
+3. **A cosa serve** ha una riga per ogni uso, in poche parole: **Prenotazioni**, **Corsi**, **Dato in affitto**, **Merci conservate qui**, **Cassa**, **Contratto di locazione** e **Quota dei costi**. Tocchi una riga per aprire la pagina relativa.
+4. **I prossimi appuntamenti qui** nomina le prossime prenotazioni e i prossimi corsi delle due settimane a venire.
+5. In **Usarlo anche per altro**, scelga per esempio **Tenere corsi qui** o **Conservare merci qui**. Il modulo si apre con questo luogo già inserito.
+
+**Da sapere**
+
+- Vede solo le righe di cui può aprire la pagina. Una riga che manca non significa che il luogo non serva a quello.
+- Conta anche ciò che si trova nel luogo. Ciò che vale per tutto il piano o tutta la sede è detto con il suo nome, per esempio un contratto «(per Piano terra)».
+- La pagina ha un indirizzo proprio: può copiarlo o salvarlo tra i preferiti. Chi la apre vede ciò che può vedere.
+- Un posto singolo e un posto auto non hanno una pagina propria; li tocchi sulla pianta.
+
 <!-- anchor: user.space.editor.seat -->
 ### Configurare un posto
 

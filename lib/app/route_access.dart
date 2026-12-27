@@ -33,6 +33,11 @@ const Map<String, Set<WorkspacePermission>> routePermissions = {
   '/conversation/:conversationId': {_P.useMessages},
   '/res/:id': {_P.useMessages, _P.makeReservations},
   '/space/:kind/:id': {_P.useMessages, _P.makeReservations},
+  // the page of a place: whoever may read one of its lines or comes to it from a page of their own
+  '/place/:kind/:id': {
+    _P.makeReservations, _P.viewCalendar, _P.manageServices, _P.manageBilling, _P.viewStock, _P.manageStock, //
+    _P.issueInvoices, _P.viewFinances, _P.manageLease, _P.manageSites,
+  },
   '/reserve': {_P.makeReservations},
   '/plan': {_P.makeReservations},
   '/calendar': {_P.viewCalendar},

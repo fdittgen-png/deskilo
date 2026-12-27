@@ -170,6 +170,7 @@ const List<RouteCoverage> routeCoverage = [
   RouteCoverage.excluded('/conversation/:conversationId', ProtectedSurface.messenger, record: RecordKind.conversation, list: '/messages'),
   RouteCoverage('/res/:id', CoverageStatus.recorded, record: RecordKind.booking, list: '/calendar'),
   RouteCoverage('/space/:kind/:id', CoverageStatus.planned, owner: '#1881 A', record: RecordKind.place, list: '/discover'),
+  RouteCoverage('/place/:kind/:id', CoverageStatus.planned, owner: '#1881 A', record: RecordKind.place, list: '/reserve'),
   RouteCoverage('/library', CoverageStatus.planned, owner: '#1884', title: 'libraryTitle'),
   RouteCoverage('/workspace-code', CoverageStatus.planned, owner: '#1884', title: 'workspaceCodeTitle'),
   RouteCoverage.excluded('/nfc-config', ProtectedSurface.secrets, title: 'nfcConfigTitle'),
