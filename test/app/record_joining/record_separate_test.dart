@@ -4,6 +4,7 @@
 // and the two are separated again unless something that moved was used.
 import 'package:deskilo/app/record_joining/record_joining_section.dart';
 import 'package:deskilo/core/failure/app_failure.dart';
+import 'package:deskilo/core/help/help_dot.dart';
 import 'package:deskilo/features/money/domain/billing_customer.dart';
 import 'package:deskilo/features/workspace/domain/workspace_permission.dart';
 import 'package:deskilo/l10n/app_localizations_en.dart';
@@ -111,5 +112,7 @@ void main() {
     // the customers are not theirs to read, so the record is named by its number alone
     expect(find.text(_en.recordJoinedLine('No. 12')), findsOneWidget);
     expect(_separate, findsNothing);
+    final help = find.descendant(of: find.byKey(const ValueKey('record-joining')), matching: find.byType(HelpDot));
+    expect(tester.widget<HelpDot>(help).anchor, 'user.members.two-records', reason: 'a reader finds the guide too');
   });
 }

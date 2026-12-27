@@ -47,5 +47,6 @@
   "recordWentInto": "Dieser Eintrag ist in {name} aufgegangen",
   "recordWentIntoOther": "Dieser Eintrag ist in einem anderen aufgegangen",
   "recordWentIntoHint": "Dort finden Sie alles zu beiden.",
-  "recordWentIntoOpen": "Zu diesem Eintrag"
+  "recordWentIntoOpen": "Zu diesem Eintrag",
+  "helpTopicTwoRecords": "Zwei Einträge einer Person"
 }

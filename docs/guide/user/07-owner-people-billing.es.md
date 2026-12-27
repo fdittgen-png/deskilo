@@ -105,6 +105,7 @@ Quiere ver todo sobre una persona en una sola página: quién es, qué ha reserv
 - Su propia ficha es más corta: nadie puede concederse derechos a sí mismo.
 - Si la ficha no está activada en su espacio, las mismas acciones aparecen en una lista al pulsar la fila.
 - **Roles aquí** muestra lo que la persona es para su negocio y permite añadir un rol; consulte [Roles aquí](help:user.members.roles-here). Cuando un miembro se va, quienes gestionan los miembros saben qué funciones quedan sin él.
+- **¿Está dos veces?** une dos fichas de la misma persona o empresa; consulte [Dos fichas de una misma persona](help:user.members.two-records).
 
 **Véase también:** [Las acciones del miembro](help:user.members.actions) · [Roles y copropietarios](help:user.roles.matrix)
 
@@ -131,6 +132,51 @@ Una persona puede ser varias cosas para su negocio: miembro, cliente, docente, c
 - Cuando un miembro se va, su ficha de docente sigue, ya sin vínculo con la persona.
 
 **Véase también:** [Termine una membresía](help:user.members.leaving) · [Empleo y personal empleado](help:user.members.employment)
+
+<!-- anchor: user.members.two-records -->
+### Dos fichas de una misma persona
+
+**Público:** Administrador/a · Propietario
+
+La misma persona o empresa está dos veces en sus listas, por ejemplo como miembro y como cliente facturado. Usted quiere una sola ficha que lo muestre todo, sin cambiar ningún documento.
+
+**Pasos**
+
+1. Abra una de las dos: su [ficha del miembro](help:user.members.page) o su ficha entre los [clientes facturados](help:user.money.customers.billing). En **¿Está dos veces?**, elija **Unir con otra ficha**.
+2. Elija la segunda ficha. Puede buscar entre los miembros, los antiguos miembros y los clientes facturados; quienes comparten una palabra del nombre aparecen primero.
+3. Lea **En qué se diferencian**. Se comparan el nombre, la empresa, la dirección, el país, el número de IVA, el número de registro, el correo electrónico, el teléfono y la forma de pago. Lo que usted no tiene derecho a leer se nombra, pero no se muestra.
+4. Elija en **¿Qué ficha se queda?**. Esa ficha conserva sus propios datos. La otra pasa a ella y conserva también los suyos: no se borra nada.
+5. Lea **Qué ocurre** y elija **Unir**. Se abre la ficha que se queda, con una línea para la que se ha unido a ella.
+
+**Lo que se traspasa.** Lo que está por venir pasa a la ficha que se queda: próximas clases, cursos con clases pendientes, bonos con sesiones restantes, suscripciones en curso, plazas reservadas, borradores de facturas, presupuestos y pedidos, y también las personas de contacto, direcciones adicionales y los códigos de artículo.
+
+**Lo que se queda en la ficha anterior.** Las facturas emitidas, los pagos, los bonos agotados y las clases pasadas siguen donde se anotaron. Usted los ve junto con los de la ficha que se queda, y su importe pendiente cuenta ambos. Una factura emitida nunca se reescribe: conserva su número, su nombre y su dirección. Un pago puede liquidar una factura de cualquiera de las dos fichas, pero [Agrupar facturas en una](help:user.invoicing.settlement) toma solo las facturas de una ficha cada vez.
+
+**Cuando se rechaza.** La página da cada motivo. Si es posible al revés, lo dice.
+
+- Ha elegido dos veces la misma ficha, o una que no representa a ninguna persona ni empresa: elija otra. Si una ya está unida, elija la ficha a la que pasó o sepárela primero.
+- Las dos tienen su propio acceso, una de las dos da clases aquí o una está empleada aquí: siguen separadas.
+- La ficha que pasa a la otra tiene el acceso o es de un miembro: deje que se quede esa ficha. También puede terminar primero una membresía.
+- La ficha que pasa a la otra tiene un rol con derechos: quite primero el rol.
+- Una es su propia ficha, tiene expedientes que usted no puede leer o datos que usted no ve: pídaselo a alguien que pueda.
+- Los números de IVA o de registro son diferentes: corrija el incorrecto en su ficha.
+- Una es una persona y la otra una empresa: si son lo mismo, indique la empresa en las dos fichas o en ninguna.
+- Las dos están vinculadas a un negocio en DesKilo: termine primero uno de los dos vínculos.
+- Las dos tienen reserva en la misma clase, o una plaza reservada no encaja con las reservas de la ficha que se queda: cancele una de las dos; una plaza también se puede mover.
+- La ficha que pasa a la otra tiene algo abierto: un pedido, un presupuesto enviado o aceptado, cargos en ninguna factura, una solicitud que espera una decisión, un pago en curso o una sala alquilada para un día próximo. Termínelo primero.
+- Algo debe conservarse sin cambios por ley: esa retención tiene que terminar primero.
+- La aplicación no sabe nombrar el motivo: actualícela y vuelva a mirar.
+
+**Volver a separar.** En la ficha que se queda, elija **Volver a separar** en la línea de la unión. La otra vuelve a ser una ficha propia y recupera lo que se había traspasado. Lo que usted haya añadido desde entonces a la ficha que se queda permanece allí. Si algo de lo traspasado se ha usado o cambiado, por ejemplo un bono, las dos siguen unidas y la página lo nombra.
+
+**Conviene saber**
+
+- **Clientes facturados** debe estar activado, y usted necesita los derechos **Gestionar miembros** y **Gestionar clientes facturados**. Quien solo gestiona miembros ve las uniones, pero no puede cambiarlas.
+- Ningún acceso y ningún rol pasa a la otra ficha. Si alguien tenía [acceso a las facturas](help:user.money.customers.access) de la ficha que pasa a la otra, ese acceso termina, y separar las fichas no lo devuelve.
+- La ficha unida ya no se ofrece en listas ni búsquedas. Un enlace antiguo a ella dice que se unió, e **Ir a esa ficha** abre la que se queda.
+- Un correo sobre una factura antigua, como un recordatorio, va a la dirección de correo de la ficha que se queda, si tiene una.
+
+**Véase también:** [Roles aquí](help:user.members.roles-here) · [Clientes facturados](help:user.money.customers.billing) · [Termine una membresía](help:user.members.leaving)
 
 <!-- anchor: user.members.actions -->
 ### Las acciones del miembro

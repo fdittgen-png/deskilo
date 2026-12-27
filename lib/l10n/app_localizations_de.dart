@@ -26160,6 +26160,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get helpTopicTrace => 'Das Protokoll';
 
   @override
+  String get helpTopicTwoRecords => 'Zwei Einträge einer Person';
+
+  @override
   String get helpTopicVat => 'MwSt';
 
   @override

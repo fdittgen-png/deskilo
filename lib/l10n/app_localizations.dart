@@ -39781,6 +39781,12 @@ abstract class AppLocalizations {
   /// **'The trace'**
   String get helpTopicTrace;
 
+  /// the name of the help symbol beside joining two records; it opens the section of the guide with this title
+  ///
+  /// In en, this message translates to:
+  /// **'Two records of one person'**
+  String get helpTopicTwoRecords;
+
   /// Shown as a dialog in member vat treatment (workspace), and 10 other places.
   ///
   /// In en, this message translates to:

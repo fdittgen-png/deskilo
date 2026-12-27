@@ -26060,6 +26060,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get helpTopicTrace => 'El registro';
 
   @override
+  String get helpTopicTwoRecords => 'Dos fichas de una misma persona';
+
+  @override
   String get helpTopicVat => 'IVA';
 
   @override

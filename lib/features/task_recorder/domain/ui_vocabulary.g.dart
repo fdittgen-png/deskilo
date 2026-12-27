@@ -16676,6 +16676,7 @@ const Set<String> uiLabelKeys = {
   'helpTopicServer',
   'helpTopicSettings',
   'helpTopicTrace',
+  'helpTopicTwoRecords',
   'helpTopicVat',
   'helpTopicWorkingHours',
   'helpTopicWorkspaceId',
