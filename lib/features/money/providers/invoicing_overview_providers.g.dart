@@ -10,7 +10,7 @@ part of 'invoicing_overview_providers.dart';
 // ignore_for_file: type=lint, type=warning
 /// The invoicing overview (issuers only — callers gate on canIssue).
 ///
-///  * TO INVOICE: every active non-kiosk member whose PREVIOUS month
+///  * TO INVOICE: every active non-kiosk member, and whoever left and was there in it, whose PREVIOUS month
 ///    derives positions and has no non-voided invoice covering it.
 ///  * OPEN: non-voided, non-replaced invoices whose month's LIVE solde
 ///    (re-derived) is still positive; the live amount is what is shown
@@ -25,7 +25,7 @@ final invoicingOverviewProvider = InvoicingOverviewProvider._();
 
 /// The invoicing overview (issuers only — callers gate on canIssue).
 ///
-///  * TO INVOICE: every active non-kiosk member whose PREVIOUS month
+///  * TO INVOICE: every active non-kiosk member, and whoever left and was there in it, whose PREVIOUS month
 ///    derives positions and has no non-voided invoice covering it.
 ///  * OPEN: non-voided, non-replaced invoices whose month's LIVE solde
 ///    (re-derived) is still positive; the live amount is what is shown
@@ -47,7 +47,7 @@ final class InvoicingOverviewProvider
         $FutureProvider<InvoicingOverview> {
   /// The invoicing overview (issuers only — callers gate on canIssue).
   ///
-  ///  * TO INVOICE: every active non-kiosk member whose PREVIOUS month
+  ///  * TO INVOICE: every active non-kiosk member, and whoever left and was there in it, whose PREVIOUS month
   ///    derives positions and has no non-voided invoice covering it.
   ///  * OPEN: non-voided, non-replaced invoices whose month's LIVE solde
   ///    (re-derived) is still positive; the live amount is what is shown
@@ -82,4 +82,4 @@ final class InvoicingOverviewProvider
   }
 }
 
-String _$invoicingOverviewHash() => r'fdd678064b0424ea08bbf7d66072ed0de3584186';
+String _$invoicingOverviewHash() => r'53db169f6b7ebf3d1f63c974d9c4eb286aa9ab81';

@@ -153,7 +153,7 @@ class DemoInvoiceQueries implements InvoiceQueries {
       final bill = await previewInvoice(workspaceId: workspaceId, memberId: id, period: period);
       if (bill.lines.isNotEmpty) bills[id] = bill;
     }
-    return (bills: bills, failed: const <String>{});
+    return (bills: bills, failed: const <String>{}, left: const <LeftMonth>[]);
   }
 
   @override

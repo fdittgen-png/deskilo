@@ -49,6 +49,7 @@ import '../invoice_proforma.dart';
 import '../issue_judgement.dart';
 import '../period_label.dart';
 import '../screens/money_view_data.dart';
+import '../was_member_text.dart';
 import '../widgets/e_invoice_sheet.dart';
 import '../widgets/einvoice_gaps_warning.dart';
 import '../widgets/linked_delivery.dart';
@@ -104,7 +105,8 @@ class _InvoiceMonthFlowState extends ConsumerState<InvoiceMonthFlow> {
   /// #4945 -- each customer's name as last read: the overview's, or the one given since (a repair).
   Map<String, String> _names = const {};
 
-  String _nameOf(ToInvoiceEntry e) => (_names[e.memberId] ?? e.name).trim();
+  /// Who left keeps the name their invoice carries: the list of members may hold none, or one that was to go.
+  String _nameOf(ToInvoiceEntry e) => ((e.wasMember == null ? _names[e.memberId] : null) ?? e.name).trim();
 
   /// #4945 -- each row's name, identifiable when two customers share one: by their e-mail (an administrator reads
   /// them; until they are read, or without them, by their place among those sharing the name). Watched in build.
@@ -437,7 +439,7 @@ class _InvoiceMonthFlowState extends ConsumerState<InvoiceMonthFlow> {
             onChanged: _state.busy || !_state.isEligible(e.memberId)
                 ? (_) {}
                 : (on) => _state.toggle(e.memberId, on: on),
-            title: _nameOf(e).isEmpty ? l10n.invoiceMissingBuyerName : _shown[e.memberId]!, // #4945 never blank, never twice
+            title: _nameOf(e).isEmpty ? l10n.invoiceMissingBuyerName : nameWithWasMember(context, _shown[e.memberId]!, e.wasMember), // #4945 never blank, never twice
             caption: fix
                 ? Text(
                     l10n.invoiceMonthNeedsFixLine(

@@ -8,7 +8,7 @@ part of 'invoicing_wizard_providers.dart';
 
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
-/// #827 — what every active member would be invoiced for [period], ALL
+/// #827 — what every active member, and whoever left and may still be invoiced for it, would be invoiced for [period], ALL
 /// kinds (the wizard narrows to its run's kind), asked [monthPreviewBatch]
 /// people at a time. A member whose bill failed is left out and traced, never
 /// a blocked run; a request that fails is the failure of the read, which the
@@ -17,7 +17,7 @@ part of 'invoicing_wizard_providers.dart';
 @ProviderFor(wizardPreviews)
 final wizardPreviewsProvider = WizardPreviewsFamily._();
 
-/// #827 — what every active member would be invoiced for [period], ALL
+/// #827 — what every active member, and whoever left and may still be invoiced for it, would be invoiced for [period], ALL
 /// kinds (the wizard narrows to its run's kind), asked [monthPreviewBatch]
 /// people at a time. A member whose bill failed is left out and traced, never
 /// a blocked run; a request that fails is the failure of the read, which the
@@ -26,14 +26,12 @@ final wizardPreviewsProvider = WizardPreviewsFamily._();
 final class WizardPreviewsProvider
     extends
         $FunctionalProvider<
-          AsyncValue<Map<String, InvoicePreview>>,
-          Map<String, InvoicePreview>,
-          FutureOr<Map<String, InvoicePreview>>
+          AsyncValue<MonthPreviews>,
+          MonthPreviews,
+          FutureOr<MonthPreviews>
         >
-    with
-        $FutureModifier<Map<String, InvoicePreview>>,
-        $FutureProvider<Map<String, InvoicePreview>> {
-  /// #827 — what every active member would be invoiced for [period], ALL
+    with $FutureModifier<MonthPreviews>, $FutureProvider<MonthPreviews> {
+  /// #827 — what every active member, and whoever left and may still be invoiced for it, would be invoiced for [period], ALL
   /// kinds (the wizard narrows to its run's kind), asked [monthPreviewBatch]
   /// people at a time. A member whose bill failed is left out and traced, never
   /// a blocked run; a request that fails is the failure of the read, which the
@@ -61,12 +59,12 @@ final class WizardPreviewsProvider
 
   @$internal
   @override
-  $FutureProviderElement<Map<String, InvoicePreview>> $createElement(
+  $FutureProviderElement<MonthPreviews> $createElement(
     $ProviderPointer pointer,
   ) => $FutureProviderElement(pointer);
 
   @override
-  FutureOr<Map<String, InvoicePreview>> create(Ref ref) {
+  FutureOr<MonthPreviews> create(Ref ref) {
     final argument = this.argument as String;
     return wizardPreviews(ref, argument);
   }
@@ -82,20 +80,16 @@ final class WizardPreviewsProvider
   }
 }
 
-String _$wizardPreviewsHash() => r'2a29c7c06b0e5b8f5ad02add42be26b8dab3201b';
+String _$wizardPreviewsHash() => r'890b84062bd924ed2d9cd1eebce03da51beb0b7a';
 
-/// #827 — what every active member would be invoiced for [period], ALL
+/// #827 — what every active member, and whoever left and may still be invoiced for it, would be invoiced for [period], ALL
 /// kinds (the wizard narrows to its run's kind), asked [monthPreviewBatch]
 /// people at a time. A member whose bill failed is left out and traced, never
 /// a blocked run; a request that fails is the failure of the read, which the
 /// wizard says with Try again.
 
 final class WizardPreviewsFamily extends $Family
-    with
-        $FunctionalFamilyOverride<
-          FutureOr<Map<String, InvoicePreview>>,
-          String
-        > {
+    with $FunctionalFamilyOverride<FutureOr<MonthPreviews>, String> {
   WizardPreviewsFamily._()
     : super(
         retry: null,
@@ -105,7 +99,7 @@ final class WizardPreviewsFamily extends $Family
         isAutoDispose: true,
       );
 
-  /// #827 — what every active member would be invoiced for [period], ALL
+  /// #827 — what every active member, and whoever left and may still be invoiced for it, would be invoiced for [period], ALL
   /// kinds (the wizard narrows to its run's kind), asked [monthPreviewBatch]
   /// people at a time. A member whose bill failed is left out and traced, never
   /// a blocked run; a request that fails is the failure of the read, which the
