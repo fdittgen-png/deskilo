@@ -8538,6 +8538,7 @@ routine public.workspace_units_relink() -> trigger | function | definer | volati
 routine public.workspace_units_seed(p_workspace_id uuid) -> void | function | definer | volatile | exec:service_role | body:4dc6ea73cb44
 routine public.workspace_units_seed_trigger() -> trigger | function | definer | volatile | exec:service_role | body:856d2cbe5a46
 routine public.workspace_vat_tax_point(p_workspace_id uuid, p_period text) -> date | function | invoker | stable | exec:service_role | body:7eb39a74ba35
+routine public.workspace_waiting_v1(p_workspace_id uuid, p_only text[]) -> jsonb | function | invoker | stable | exec:authenticated,service_role | body:5b4fd15820ce
 routine public.workspaces_administrator_role() -> trigger | function | definer | volatile | exec:service_role | body:7826864bdda3
 routine public.workspaces_cash_reasons_seed() -> trigger | function | definer | volatile | exec:service_role | body:5717d0edd480
 routine public.workspaces_delegated_columns() -> trigger | function | invoker | volatile | exec:service_role | body:62d32635919b
