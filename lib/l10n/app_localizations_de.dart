@@ -47528,6 +47528,14 @@ class AppLocalizationsDe extends AppLocalizations {
       'Einer der beiden Datensätze wurde inzwischen geändert. Öffnen Sie die Vorschau noch einmal und prüfen Sie sie.';
 
   @override
+  String get recordsJoinDetailsNotSeen =>
+      'Einige Angaben dieser Datensätze werden Ihnen nicht angezeigt. Jemand, der sie lesen darf, muss sie vergleichen.';
+
+  @override
+  String get recordsJoinOwnRecord =>
+      'Das muss jemand anderes tun: Einer dieser Datensätze ist Ihr eigener.';
+
+  @override
   String get recordsJoinRefused =>
       'Diese beiden Datensätze können nicht zusammengeführt werden.';
 

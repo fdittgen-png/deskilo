@@ -47366,6 +47366,14 @@ class AppLocalizationsEs extends AppLocalizations {
       'Una de las dos fichas ha cambiado entretanto. Vuelva a abrir la vista previa y compruébela.';
 
   @override
+  String get recordsJoinDetailsNotSeen =>
+      'Algunos datos de estas fichas no se le muestran. Tiene que compararlos alguien que pueda leerlos.';
+
+  @override
+  String get recordsJoinOwnRecord =>
+      'Tiene que hacerlo otra persona: una de estas fichas es la suya.';
+
+  @override
   String get recordsJoinRefused => 'Estas dos fichas no se pueden unir.';
 
   @override

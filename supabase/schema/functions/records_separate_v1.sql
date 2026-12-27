@@ -23,6 +23,11 @@ begin
   -- the records before the joining, in the order the joining takes them
   perform 1 from public.members m where m.workspace_id = p_workspace and m.id in (j.stays_id, j.goes_id) order by m.id for update;
   select * into j from public.record_joinings where id = p_joining for update;
+  -- somebody else decides about a person's own records, as with the joining
+  if exists (select 1 from public.members m
+              where m.id in (j.stays_id, j.goes_id, public.member_record_kept(j.stays_id)) and m.user_id = auth.uid()) then
+    perform public.refuse('DKU22', '{"reasons": ["own_record"]}'::jsonb, 'somebody else has to separate your own records');
+  end if;
   if j.separated_at is not null then
     perform public.refuse('DKU24', '{"used": ["separated"]}'::jsonb, 'these records are separated already');
   end if;

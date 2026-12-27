@@ -8,8 +8,9 @@ CREATE OR REPLACE FUNCTION public.record_join_details(p_member uuid, p_shown boo
 AS $function$
   select coalesce(jsonb_object_agg(k, case
            when b.j ->> k is not null then case when not p_shown or public.billing_customers_readable(m.workspace_id) then btrim(b.j ->> k) end
-           when nullif(m.managed_identity, '{}'::jsonb) ->> k is not null
-             then case when not p_shown or public.can_manage_managed_profile(m.id) then btrim(m.managed_identity ->> k) end
+           -- not read: also a field it does not hold is no answer, or an empty one would tell what it holds
+           when p_shown and m.managed_identity <> '{}'::jsonb and not public.can_manage_managed_profile(m.id) then null
+           when nullif(m.managed_identity, '{}'::jsonb) ->> k is not null then btrim(m.managed_identity ->> k)
            when p.j ->> k is not null
              then case when not p_shown or 'operational' = any (public.member_profile_purposes(m.workspace_id, m.user_id)) then btrim(p.j ->> k) end
            else '' end), '{}'::jsonb)

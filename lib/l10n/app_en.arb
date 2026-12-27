@@ -62617,6 +62617,14 @@
   "@recordsJoinChanged": {
     "description": "the preview of joining two records is out of date"
   },
+  "recordsJoinDetailsNotSeen": "Some details of these records are not shown to you. They have to be compared by somebody who may read them.",
+  "@recordsJoinDetailsNotSeen": {
+    "description": "the person joining two records does not read every detail that decides"
+  },
+  "recordsJoinOwnRecord": "Somebody else has to do this: one of these records is your own.",
+  "@recordsJoinOwnRecord": {
+    "description": "one of the two records belongs to the person who joins or separates them"
+  },
   "recordsJoinRefused": "These two records cannot be joined.",
   "@recordsJoinRefused": {
     "description": "two records of a person or company cannot be joined"

@@ -47573,6 +47573,14 @@ class AppLocalizationsFr extends AppLocalizations {
       'L’une des deux fiches a changé entre-temps. Rouvrez l’aperçu et vérifiez-le.';
 
   @override
+  String get recordsJoinDetailsNotSeen =>
+      'Certaines informations de ces fiches ne vous sont pas affichées. Elles doivent être comparées par une personne autorisée à les lire.';
+
+  @override
+  String get recordsJoinOwnRecord =>
+      'Quelqu’un d’autre doit le faire : l’une de ces fiches est la vôtre.';
+
+  @override
   String get recordsJoinRefused =>
       'Ces deux fiches ne peuvent pas être réunies.';
 

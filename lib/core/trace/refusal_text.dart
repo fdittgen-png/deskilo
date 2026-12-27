@@ -46,14 +46,8 @@ enum KnownRefusal {
   /// the server deleted nothing.
   retentionKept,
 
-  /// Two records of a person or company cannot be joined.
-  recordsJoinRefused,
-
-  /// One of the two records changed since their preview was read.
-  recordsJoinChanged,
-
-  /// A joining is not taken back once something that moved was used.
-  recordsJoinUsed,
+  /// Two records of a person or company are not joined, or not separated again: the code and its details say why.
+  recordsJoin,
 
   /// #3278 (0666) — the workspace handles data requests itself: the member's
   /// own export and erasure are off and a rights request is filed instead.
@@ -264,9 +258,7 @@ KnownRefusal? knownRefusalOf(Object error) {
   if (serverErrorCode(error) == DkCode.dk423) return KnownRefusal.moneyLocaleLocked;
   if (serverErrorCode(error) == DkCode.dkv01) return KnownRefusal.vatRateVersioned;
   if (serverErrorCode(error) == DkCode.dke01) return KnownRefusal.retentionKept;
-  if (serverErrorCode(error) == DkCode.dku22) return KnownRefusal.recordsJoinRefused;
-  if (serverErrorCode(error) == DkCode.dku23) return KnownRefusal.recordsJoinChanged;
-  if (serverErrorCode(error) == DkCode.dku24) return KnownRefusal.recordsJoinUsed;
+  if (const {DkCode.dku22, DkCode.dku23, DkCode.dku24}.contains(serverErrorCode(error))) return KnownRefusal.recordsJoin;
   final coded = _codedRefusals[serverErrorCode(error)];
   if (coded != null) return coded;
   final message = serverErrorMessage(error)?.toLowerCase();
@@ -299,9 +291,7 @@ String? knownRefusalText(AppLocalizations l10n, Object error, {bool filming = fa
         l10n.refusalMoneyLocaleLocked,
       KnownRefusal.vatRateVersioned =>
         l10n.refusalVatRateVersioned,
-      KnownRefusal.recordsJoinRefused => l10n.recordsJoinRefused,
-      KnownRefusal.recordsJoinChanged => l10n.recordsJoinChanged,
-      KnownRefusal.recordsJoinUsed => l10n.recordsJoinUsed,
+      KnownRefusal.recordsJoin => _recordsJoinText(l10n, error),
       KnownRefusal.retentionKept =>
         l10n.retentionResetRefused(l10n.retentionKeptReview),
       KnownRefusal.privacySelfServiceOff => l10n.privacySelfServiceOff,
@@ -353,6 +343,16 @@ String? _counterRefusalText(AppLocalizations l10n, KnownRefusal refusal) => swit
       KnownRefusal.calendarRange => l10n.refusalCalendarRange,
       KnownRefusal.requestOfAnother => l10n.refusalRequestOfAnother,
       _ => _tillInvoiceRefusalText(l10n, refusal),
+    };
+
+/// Why two records are not joined or separated. Where somebody else can do it, it says who: for the person's own record, and
+/// for details they are not shown.
+String _recordsJoinText(AppLocalizations l10n, Object error) => switch (serverErrorDetails(error) ?? '') {
+      _ when serverErrorCode(error) == DkCode.dku23 => l10n.recordsJoinChanged,
+      _ when serverErrorCode(error) == DkCode.dku24 => l10n.recordsJoinUsed,
+      final d when d.contains('"own_record"') => l10n.recordsJoinOwnRecord,
+      final d when d.contains('"details_not_seen"') => l10n.recordsJoinDetailsNotSeen,
+      _ => l10n.recordsJoinRefused,
     };
 
 /// The invoice number the details of [error] name, as {"number": "INV-7"}; null when they name none.

@@ -20889,6 +20889,8 @@ const Set<String> uiLabelKeys = {
   'recordsFailed',
   'recordsFilter',
   'recordsJoinChanged',
+  'recordsJoinDetailsNotSeen',
+  'recordsJoinOwnRecord',
   'recordsJoinRefused',
   'recordsJoinUsed',
   'recordsLocationAoNotice',

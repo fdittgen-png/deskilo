@@ -2,7 +2,7 @@
 -- Two records of one person or company are joined (1436): the invoices of before stay as they are, the statement adds up over
 -- both, what lies ahead moves, every reason against it is said at once, and the joining is taken back until something is used.
 begin;
-select plan(68);
+select plan(80);
 
 create function pg_temp.u(n int) returns uuid language sql as $$
   select ('00000000-0000-4000-8000-00001436' || lpad(n::text, 4, '0'))::uuid;
@@ -173,16 +173,46 @@ select ok(pg_temp.preview(203, 302, 1) -> 'differs' -> 'last_name' ->> 'one' = '
 select is((select jsonb_build_array(j -> 'one_stays' -> 'open', j -> 'one_stays' -> 'stay' -> 'invoices') from less), '[null, null]'::jsonb, 'open amounts and numbers of invoices are not shown without the finances');
 select is(pg_temp.preview(203, 302, 1) -> 'one_stays' -> 'stay' ->> 'invoices', '1', 'and are shown with them');
 select is((select j -> 'one_stays' ->> 'revision' from less), pg_temp.preview(203, 302, 1) -> 'one_stays' ->> 'revision', 'the revision is the same for both');
+-- a detail that decides and is not read
+create function pg_temp.why(p_stays int, p_goes int, p_as int) returns jsonb language sql as $$
+  select pg_temp.preview(p_stays, p_goes, p_as) -> 'one_stays' -> 'refused';
+$$;
+update public.profiles set vat_id = 'FR11111111111' where id = pg_temp.u(3);
+select is(pg_temp.why(203, 306, 4), '["details_not_seen", "teaches"]'::jsonb, 'a VAT number that is not read and is the same: one neutral reason');
+select is(pg_temp.why(203, 307, 4), '["details_not_seen"]'::jsonb, 'one that differs: the same reason');
+select is(pg_temp.why(203, 307, 1), '["vat_id"]'::jsonb, 'who reads both is told which detail');
+select is(pg_temp.joins(203, 307, 621, pg_temp.preview(203, 307) -> 'one_stays' ->> 'revision', 4) -> 'detail', '{"reasons": ["details_not_seen"]}'::jsonb, 'the joining says the same as the preview');
+select is(pg_temp.preview(307, 203, 4) -> 'one_stays' -> 'refused' ? 'details_not_seen', true, 'also when it is the one that goes');
+update public.profiles set vat_id = '' where id = pg_temp.u(3);
+
+-- nobody joins or separates their own record
+update public.members set user_id = null where id = pg_temp.u(204);
+insert into public.members (id, workspace_id, user_id, status) values (pg_temp.u(210), pg_temp.u(101), pg_temp.u(4), 'active');
+insert into public.workspace_role_members (workspace_id, role_id, member_id)
+select pg_temp.u(101), r.id, pg_temp.u(210) from public.workspace_roles r where r.workspace_id = pg_temp.u(101) and r.key = 'both';
+select is(pg_temp.why(210, 304, 4), '["own_record"]'::jsonb, 'their own record as the one that stays');
+select ok(pg_temp.why(304, 210, 4) ? 'own_record', 'and as the one that goes');
+select is(pg_temp.joins(210, 304, 622, 'x', 4) -> 'detail', '{"reasons": ["own_record"]}'::jsonb, 'the joining refuses it');
+select is(pg_temp.why(210, 304, 1), '[]'::jsonb, 'somebody else may');
+select is(pg_temp.joins(210, 304, 623) ->> 'goes', pg_temp.u(304)::text, 'and joins them');
+create function pg_temp.back(p_goes int, p_as int, p_req int) returns jsonb language sql as $$
+  select pg_temp.q(p_as, format('select public.records_separate_v1(%L, %L, %L)', pg_temp.u(101),
+    (select id from public.record_joinings where goes_id = pg_temp.u(p_goes) and separated_at is null), pg_temp.u(p_req)));
+$$;
+select is(pg_temp.back(304, 4, 624) -> 'detail', '{"reasons": ["own_record"]}'::jsonb, 'their own is not separated by them');
+select is(pg_temp.back(304, 1, 625) ->> 'returned', '0', 'and by somebody else it is');
+
 -- a person with a login, a customer joined into them, and one that was joined into that customer before
 insert into public.customer_addresses (workspace_id, member_id, label, recipient, street, postal_code, city, country_code)
 select pg_temp.u(101), pg_temp.u(n), 'Home', 'Sophie', 'Street ' || n, '75001', 'Paris', 'FR' from (values (302), (308)) x(n);
 insert into public.billing_access_grants (workspace_id, financial_subject_id, inviter_user_id, code, request_id, expires_at)
 values (pg_temp.u(101), pg_temp.u(302), pg_temp.u(1), 'join-code-1436', pg_temp.u(701), now() + interval '5 days');
-select is(pg_temp.joins(302, 308, 611) ->> 'goes', pg_temp.u(308)::text, 'the first joining');
-create temp table j2 as select pg_temp.q(4, format('select public.records_join_v1(%L, %L, %L, %L, %L)', pg_temp.u(101), pg_temp.u(203), pg_temp.u(302),
-  pg_temp.preview(203, 302, 4) -> 'one_stays' ->> 'revision', pg_temp.u(612))) as j;
+create temp table j1 as select pg_temp.joins(302, 308, 611, pg_temp.preview(302, 308) -> 'one_stays' ->> 'revision', 4) as j;
+select is((select j ->> 'goes' from j1), pg_temp.u(308)::text, 'the first joining');
+select is((select j -> 'stay' -> 'invoices' from j1), 'null'::jsonb, 'the answer of the joining has no number of invoices without the finances either');
+create temp table j2 as select pg_temp.q(1, format('select public.records_join_v1(%L, %L, %L, %L, %L)', pg_temp.u(101), pg_temp.u(203), pg_temp.u(302),
+  pg_temp.preview(203, 302, 1) -> 'one_stays' ->> 'revision', pg_temp.u(612))) as j;
 select is((select j ->> 'goes' from j2), pg_temp.u(302)::text, 'then the customer into the member');
-select is((select j -> 'stay' -> 'invoices' from j2), 'null'::jsonb, 'the answer of the joining has no number of invoices without the finances either');
 select is((select count(*)::int from public.billing_access_grants where financial_subject_id = pg_temp.u(302) and revoked_at is null), 0, 'an access to the invoices of the record that goes ended');
 select is(public.member_record_kept(pg_temp.u(308)), pg_temp.u(203), 'the chain leads to the member');
 create temp table mine as select pg_temp.q(3, format('select public.export_my_data(%L)', pg_temp.u(101))) as j;

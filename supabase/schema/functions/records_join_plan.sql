@@ -11,6 +11,8 @@ declare
   g public.members;
   v_s jsonb := public.record_join_details(p_stays, false);
   v_g jsonb := public.record_join_details(p_goes, false);
+  v_ss jsonb := public.record_join_details(p_stays, true);
+  v_gs jsonb := public.record_join_details(p_goes, true);
   v_rule public.member_column_decisions;
   v_no text[] := '{}';
   v_rows jsonb;
@@ -18,6 +20,7 @@ declare
   v_moved jsonb := '[]'::jsonb;
   v_hit boolean;
   v_member uuid;
+  v_key text;
 begin
   select * into s from public.members where id = p_stays and workspace_id = p_workspace;
   select * into g from public.members where id = p_goes and workspace_id = p_workspace;
@@ -33,11 +36,17 @@ begin
   elsif g.user_id is not null then v_no := v_no || 'login_goes'::text; end if;
   -- a membership that runs has a plan, limits and bills of its own: it ends first, or is the one that stays
   if g.status not in ('customer', 'exited') then v_no := v_no || 'member_goes'::text; end if;
-  if upper(regexp_replace(v_s ->> 'vat_id', '[^A-Za-z0-9]', '', 'g')) <> upper(regexp_replace(v_g ->> 'vat_id', '[^A-Za-z0-9]', '', 'g'))
-     and v_s ->> 'vat_id' <> '' and v_g ->> 'vat_id' <> '' then v_no := v_no || 'vat_id'::text; end if;
-  if upper(regexp_replace(v_s ->> 'legal_id', '[^A-Za-z0-9]', '', 'g')) <> upper(regexp_replace(v_g ->> 'legal_id', '[^A-Za-z0-9]', '', 'g'))
-     and v_s ->> 'legal_id' <> '' and v_g ->> 'legal_id' <> '' then v_no := v_no || 'legal_id'::text; end if;
-  if (v_s ->> 'company' = '') <> (v_g ->> 'company' = '') then v_no := v_no || 'person_and_company'::text; end if;
+  -- somebody else decides about a person's own records: afterwards that person reads both
+  if auth.uid() in (s.user_id, g.user_id) then v_no := v_no || 'own_record'::text; end if;
+  -- A detail that decides is compared only where the caller reads it on both sides. Where not, one reason says so, whatever
+  -- the values are, and somebody who reads them has to join the two.
+  foreach v_key in array array['vat_id', 'legal_id'] loop
+    if v_ss ->> v_key is null or v_gs ->> v_key is null then v_no := v_no || 'details_not_seen'::text;
+    elsif upper(regexp_replace(v_ss ->> v_key, '[^A-Za-z0-9]', '', 'g')) <> upper(regexp_replace(v_gs ->> v_key, '[^A-Za-z0-9]', '', 'g'))
+          and v_ss ->> v_key <> '' and v_gs ->> v_key <> '' then v_no := v_no || v_key; end if;
+  end loop;
+  if v_ss ->> 'company' is null or v_gs ->> 'company' is null then v_no := v_no || 'details_not_seen'::text;
+  elsif (v_ss ->> 'company' = '') <> (v_gs ->> 'company' = '') then v_no := v_no || 'person_and_company'::text; end if;
   if (select count(distinct l.member_id) from public.billing_party_links l
        where l.member_id in (s.id, g.id) and l.state in ('requested', 'confirmed')) = 2 then v_no := v_no || 'both_linked'::text; end if;
   foreach v_member in array array[s.id, g.id] loop

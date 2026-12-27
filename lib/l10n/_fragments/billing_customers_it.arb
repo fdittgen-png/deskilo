@@ -71,5 +71,7 @@
   "billingCustomerMemberPageFailed": "Il cliente ora è un membro, ma la sua pagina non si è aperta. La apra da questa scheda.",
   "recordsJoinRefused": "Queste due schede non possono essere unite.",
   "recordsJoinChanged": "Una delle due schede è cambiata nel frattempo. Riapri l’anteprima e controllala.",
-  "recordsJoinUsed": "Questa unione non può più essere annullata: qualcosa che è stato spostato è stato usato o modificato da allora."
+  "recordsJoinUsed": "Questa unione non può più essere annullata: qualcosa che è stato spostato è stato usato o modificato da allora.",
+  "recordsJoinOwnRecord": "Deve farlo qualcun altro: una di queste schede è la tua.",
+  "recordsJoinDetailsNotSeen": "Alcuni dati di queste schede non ti vengono mostrati. Deve confrontarli qualcuno che può leggerli."
 }

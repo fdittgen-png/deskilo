@@ -47050,6 +47050,14 @@ class AppLocalizationsEn extends AppLocalizations {
       'One of the two records changed in the meantime. Open the preview again and check it.';
 
   @override
+  String get recordsJoinDetailsNotSeen =>
+      'Some details of these records are not shown to you. They have to be compared by somebody who may read them.';
+
+  @override
+  String get recordsJoinOwnRecord =>
+      'Somebody else has to do this: one of these records is your own.';
+
+  @override
   String get recordsJoinRefused => 'These two records cannot be joined.';
 
   @override
