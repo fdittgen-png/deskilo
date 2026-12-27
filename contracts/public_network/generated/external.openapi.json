@@ -272,6 +272,66 @@
         }
       }
     },
+    "/rest/v1/rpc/public_workspace_listing_v1": {
+      "get": {
+        "operationId": "directoryWorkspacesListed",
+        "summary": "List the published workspace cards of one installation without the test side of a business whose real side is published; a test business that stands alone comes last. The filters are those of directory.workspaces.search.",
+        "x-deskilo-operation": "directory.workspaces.listed",
+        "x-deskilo-surface": "public",
+        "x-deskilo-principal": "anonymous",
+        "x-deskilo-mutation": "read",
+        "x-deskilo-features": [
+          "publicListings"
+        ],
+        "x-deskilo-pagination": {
+          "kind": "offset",
+          "page_size": 25
+        },
+        "x-deskilo-limits": {
+          "timeout_seconds": 12
+        },
+        "x-deskilo-cardinality": "many",
+        "security": [
+          {
+            "publishableKey": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [],
+                "properties": {}
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The allow-listed answer",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/PublicWorkspaceCard"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "No or an invalid publishable key"
+          },
+          "400": {
+            "description": "A refusal: PostgREST error body with the SQL message"
+          }
+        }
+      }
+    },
     "/rest/v1/rpc/public_availability_read": {
       "post": {
         "operationId": "directoryAvailabilityRead",
@@ -704,6 +764,9 @@
             "maxItems": 12
           },
           "takes_inquiries": {
+            "type": "boolean"
+          },
+          "test": {
             "type": "boolean"
           },
           "amenities": {

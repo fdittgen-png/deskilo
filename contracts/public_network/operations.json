@@ -233,6 +233,9 @@
         "takes_inquiries": {
           "type": "boolean"
         },
+        "test": {
+          "type": "boolean"
+        },
         "amenities": {
           "type": "string_list",
           "values": [
@@ -889,6 +892,60 @@
       ],
       "requires": [],
       "baseline": true
+    },
+    {
+      "id": "directory.workspaces.listed",
+      "summary": "List the published workspace cards of one installation without the test side of a business whose real side is published; a test business that stands alone comes last. The filters are those of directory.workspaces.search.",
+      "surface": "public",
+      "principal": "anonymous",
+      "binding": {
+        "kind": "rpc",
+        "method": "GET",
+        "rpc": "public_workspace_listing_v1",
+        "params": {},
+        "select": [
+          "workspace_id",
+          "name",
+          "document",
+          "updated_at"
+        ],
+        "order": [
+          "document->test.asc.nullsfirst",
+          "name.asc",
+          "workspace_id.asc"
+        ],
+        "filters": {
+          "search_text": "ilike %query% with % and _ escaped; omitted for a blank query"
+        }
+      },
+      "pagination": {
+        "kind": "offset",
+        "page_size": 25
+      },
+      "limits": {
+        "timeout_seconds": 12
+      },
+      "output": {
+        "schema": "PublicWorkspaceCard",
+        "cardinality": "many"
+      },
+      "mutation": "read",
+      "features": [
+        "publicListings"
+      ],
+      "versions": [
+        1
+      ],
+      "requires": [],
+      "baseline": false,
+      "absent": "Not in the descriptor: the host has no such list and is asked directory.workspaces.search instead",
+      "consumers": [
+        "lib/features/directory/data/supabase_public_discovery_repository.dart"
+      ],
+      "tests": [
+        "test/features/directory/discovery_test_side_test.dart",
+        "supabase/tests/database/1445_discover_says_test.sql"
+      ]
     },
     {
       "id": "directory.availability.read",

@@ -27,7 +27,7 @@ begin
                                          where p.workspace_id = w.id and p.published)
                    then jsonb_build_object('name', d.doc -> 'name', 'address', d.doc -> 'address',
                                            'host_type', d.doc -> 'host_type')
-                   else d.doc end as card) c
+                   else d.doc end || case when w.environment = 'dev' then '{"test": true}'::jsonb else '{}'::jsonb end as card) c
     where w.id = p_workspace
    on conflict (workspace_id) do update
      set name = excluded.name, search_text = excluded.search_text,

@@ -44,6 +44,14 @@
       "requires": [],
       "baseline": true
     },
+    "directory.workspaces.listed": {
+      "surface": "public",
+      "versions": [
+        1
+      ],
+      "requires": [],
+      "baseline": false
+    },
     "directory.availability.read": {
       "surface": "public",
       "versions": [
@@ -228,12 +236,12 @@
   ],
   "hashes": {
     "sources": {
-      "contracts/public_network/operations.json": "5da91daa57aaa12b65c9b038ca9df9669c43518538c093a931d41e47c6e23947",
+      "contracts/public_network/operations.json": "62039656f64aabd362ffb6fe9d97154871f721e4a5e939be7e2679d8b09accf7",
       "contracts/public_network/support.json": "8457a89593641d6ef7fe028be57520f5884deb49ca28d69ba265f54b1cf85585"
     },
     "artifacts": {
-      "lib/core/public_network/public_network_operations.dart": "f74f4903ca4ce23fe266d25df6bb20f2bfecc7bbec5c25dd3f318fd279db9eee",
-      "public_network_descriptor()": "18db4578994566f2d69ec38c8422ed101f26528930184ae6f5ed2421c450dbf2"
+      "lib/core/public_network/public_network_operations.dart": "e106f96fca0c311d5f81f3e816e20af33cf53dddb5cf3a611b85496bf9950226",
+      "public_network_descriptor()": "b3c9fb66cee23b47406bd4a43a18f2bb162bc28ba0936df98401934f84b607a4"
     },
     "evidence": {
       "supabase/tests/database/130_public_network_negotiation.sql": "1e9e84cc05cacff545b9e686c65d14066fdacf49fd15a48fd797c53fc953acb8",
