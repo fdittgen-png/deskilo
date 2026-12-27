@@ -118,6 +118,10 @@ void main() {
         'concurrency=failure\nflags=success\nmcp=success\nposted=success\n',
       ),
       (
+        'billing_run_race.sh',
+        'concurrency=failure\nflags=success\nmcp=success\nposted=success\n',
+      ),
+      (
         'posted_documents_check.sh',
         'concurrency=success\nflags=success\nmcp=success\nposted=failure\n',
       ),

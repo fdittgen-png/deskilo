@@ -9,7 +9,7 @@
 -- feature off a room is reserved, moved and cancelled as before. Two closings at once: scripts/session_room_hire_race.sh.
 -- Rolled back.
 begin;
-select plan(92);
+select plan(100);
 
 create function pg_temp.u(n int) returns uuid language sql immutable as $$
   select ('00000000-0000-4000-8000-00009541' || lpad(n::text, 4, '0'))::uuid;
@@ -383,9 +383,25 @@ select is(pg_temp.setting('invoicing', '"reservation"') || ' ' || pg_temp.bill(1
 
 -- ── an invoice that cannot be made yet ────────────────────────────────────────────────────────────────────────────
 select is(pg_temp.f(pg_temp.reserve(6, 9050, 401, 'own_work', 30, '09:00', '10:00'), 'state') || ' ' || pg_temp.shift(9050, pg_temp.last_month(9, '09:00')), 'reserved reserved', 'Noor, whose address nobody knows, used a room');
+select is(pg_temp.f(pg_temp.reserve(6, 9051, 401, 'own_work', 31, '09:00', '10:00'), 'state'), 'reserved', 'and will use it once more');
 update public.members set status = 'exited' where id = pg_temp.u(206);
 select is(pg_temp.bill(1) || ' ' || pg_temp.owed(9050), '0 hire 2400 unknown_subject', 'what cannot be invoiced says why and stays owed');
 select is(pg_temp.link(1, 506, 202) || pg_temp.bill(1) || ' ' || pg_temp.owed(9050), '1 hire 2400 2400/1', 'linked to a customer who can be invoiced, it is');
+-- a fault of the server at one customer is kept with its reason, and a business that fails as a whole does not end the hourly run
+select is(pg_temp.shift(9051, pg_temp.last_month(10, '09:00')), 'reserved', 'one more hour, last month');
+create function pg_temp.fault() returns trigger language plpgsql as $f$ begin raise exception 'synthetic' using errcode = 'XX000'; end $f$;
+create trigger synthetic_fault before insert on public.invoices for each row
+  when (new.member_id = '00000000-0000-4000-8000-000095410202') execute function pg_temp.fault();
+select is(pg_temp.bill(1) || ' ' || pg_temp.owed(9051), '0 hire 2400 server_fault', 'a fault of the server is kept at the charge');
+select is((select string_agg(concat_ws(' ', r.member_id = pg_temp.u(202), r.code, r.detail), ', ') from public.billing_refusals r where r.kind = 'room_hire'),
+  't server_fault XX000', 'and in the list of what was not issued');
+drop trigger synthetic_fault on public.invoices;
+create trigger synthetic_fault before update on public.session_room_hire_charges for each row execute function pg_temp.fault();
+select is(public.session_room_hire_bill_tick(), 0, 'a business that fails does not end the run over all of them');
+select is((select count(*)::int from public.billing_refusals r where r.kind = 'room_hire' and r.member_id is null and r.code = 'server_fault'), 1, 'it is written down');
+drop trigger synthetic_fault on public.session_room_hire_charges;
+select is(public.session_room_hire_bill_tick() || ' ' || pg_temp.owed(9051), '1 hire 2400 2400/1', 'the next run invoices it');
+select is((select count(*)::int from public.billing_refusals), 0, 'and nothing is left of either');
 
 -- ── a place rented out ────────────────────────────────────────────────────────────────────────────────────────────
 insert into public.billing_parties (member_id, workspace_id, company) values (pg_temp.u(204), pg_temp.u(101), 'Atelier M');
