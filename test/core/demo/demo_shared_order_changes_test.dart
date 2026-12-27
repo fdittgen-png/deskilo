@@ -7,6 +7,7 @@ import 'package:deskilo/core/codes/dk_code.dart';
 import 'package:deskilo/core/demo/data/fake_counterparts.dart';
 import 'package:deskilo/core/demo/data/fake_customer_orders.dart';
 import 'package:deskilo/core/demo/data/purchase_order_repository.dart';
+import 'package:deskilo/core/demo/data/quotes/demo_quotes_domain.dart' show StandaloneLine;
 import 'package:deskilo/core/demo/demo_fixture.dart';
 import 'package:deskilo/core/demo/demo_persona.dart';
 import 'package:deskilo/core/demo/demo_space_ids.dart';
@@ -16,6 +17,7 @@ import 'package:deskilo/core/demo/seed/demo_counterpart_seed.dart';
 import 'package:deskilo/core/demo/seed/demo_freelancer_seed.dart' show demoBillingPartyLinks;
 import 'package:deskilo/core/demo/seed/demo_party_link_seed.dart' show demoPartyLinks;
 import 'package:deskilo/features/money/domain/party_link.dart' show PartyLinkKind;
+import 'package:deskilo/features/money/domain/purchase.dart';
 import 'package:deskilo/features/money/domain/purchase_order.dart';
 import 'package:deskilo/features/money/domain/purchase_order_receipt.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show ExactQuantity;
@@ -80,6 +82,21 @@ class _Order {
     final o = await sent(before: before);
     o.seller();
     await o.shared.accept(_kessler, o.id, version: 1, requestId: o.request);
+    await o.confirm();
+    return o;
+  }
+
+  /// Kessler Conseil's quote for the mats accepted by the Atelier, whose order is sent with it, and the sales order Kessler
+  /// Conseil made from the quote and confirmed.
+  static Future<_Order> quoted() async {
+    final o = _Order._(DemoFixture.build())..buyer();
+    final quote = (await o.shared.of(_atelier))!.firstWhere((c) => c.origin == CounterpartKind.quote);
+    o.id = quote.id;
+    final made = await o.shared.accept(_atelier, quote.id, version: quote.version, requestId: o.request);
+    o
+      ..purchaseId = made.documentId
+      ..seller();
+    await o.sales.fromQuote(_kessler, o.shared.senderOf(quote.id).documentId);
     await o.confirm();
     return o;
   }
@@ -154,6 +171,33 @@ class _Order {
         quantities: {1: ExactQuantity.parse('$quantity')},
       ),
     );
+  }
+
+  /// The supplier's bill [reference] for the order waits for approval at the Atelier.
+  void bill(String reference) {
+    fixture.stores
+        .at(DemoSpaceKey.home)
+        .buying
+        .purchases
+        .addPendingBill(
+          PurchaseDetail(
+            summary: PurchaseSummary(
+              id: 'bill-$reference',
+              kind: PurchaseKind.bill,
+              state: PurchaseState.draft,
+              category: 'Goods',
+              reference: reference,
+              currency: 'EUR',
+              grossCents: 7800,
+              receivedOn: fixture.seededAt,
+            ),
+            revision: 1,
+            lines: const [],
+            sources: const [],
+            supplierName: 'Bruno Kessler',
+          ),
+        );
+    purchases.billOrders['bill-$reference'] = purchaseId;
   }
 
   /// The one who sells ([_kessler]) or buys switches on, in the name of whoever works there, that it takes over by itself.
@@ -334,6 +378,124 @@ void main() {
     final told = await o.sync(_kessler);
     expect((told.reason, told.lineNo, told.bill), (CounterpartSyncReason.received, null, ''));
     expect(o.purchase.lines.single.quantity, 12);
+  });
+
+  test('a wish below what a bill charges names the bill, which only the buyer reads when a change is held by it', () async {
+    final o = await _Order.joined();
+    o.bill('KC-77');
+    await expectLater(o.wish(11), _refused(DkCode.dkq19, 'line_1_billed:KC-77'));
+    await o.wish(13);
+    expect((await o.sync(_atelier)).asks.single.terms!.lines.single.quantity, 13, reason: 'more may be asked for');
+    await o.wish(12);
+    await o.sellerSays(10);
+    await o.shared.acceptChange(_atelier, (await o.sync(_atelier)).toAnswer!, requestId: o.request);
+    final own = await o.sync(_atelier);
+    expect(_stand(own), (CounterpartSyncState.diverged, CounterpartSyncReason.billed));
+    expect((own.lineNo, own.bill), (1, 'KC-77'));
+    final told = await o.sync(_kessler);
+    expect((told.reason, told.lineNo, told.bill), (CounterpartSyncReason.billed, null, ''));
+    expect(o.purchase.lines.single.quantity, 12);
+  });
+
+  test('a wish is not taken where the seller has let its order go, and waits on', () async {
+    final o = await _Order.sent();
+    o.seller();
+    await o.shared.accept(_kessler, o.id, version: 1, requestId: o.request);
+    final draft = await o.sale();
+    await o.wish(15);
+    final ask = (await o.sync(_kessler)).toAnswer!;
+    await o.sales.discardDraft(_kessler, draft.id);
+    await expectLater(o.shared.acceptChange(_kessler, ask, requestId: o.request), _refused(DkCode.dkq20, 'no_order'));
+    expect((await o.sync(_kessler)).toAnswer!.id, ask.id);
+  });
+
+  test('the buyer closes the rest: the seller is asked for what arrived, and its confirmation makes the two equal', () async {
+    final o = await _Order.joined();
+    await o.arrive(8);
+    await o.purchases.closeRest(_atelier, o.purchaseId, o.purchase.revision, 'Eight are enough', o.request);
+    final ask = (await o.sync(_kessler)).toAnswer!;
+    expect((ask.kind, ask.reason, ask.terms!.lines.single.quantity), (
+      CounterpartAskKind.revise,
+      'Eight are enough',
+      8,
+    ));
+    await o.shared.acceptChange(_kessler, ask, requestId: o.request);
+    await o.confirm();
+    expect((await o.sale()).current!.lines.single.quantity, '8');
+    expect(o.purchase.state, PurchaseOrderState.closed);
+    for (final business in [_atelier, _kessler]) {
+      expect(_stand(await o.sync(business)), (CounterpartSyncState.inSync, null));
+    }
+  });
+
+  test('the seller closes the rest: the buyer is asked for what was delivered, and its order takes it', () async {
+    final o = await _Order.joined();
+    // the goods leave Kessler Conseil by its deliveries, of which this order has had eight pieces
+    var sale = await o.sale();
+    await o.sales.amend(_kessler, sale.id);
+    sale = await o.sale();
+    await o.sales.saveDraft(
+      _kessler,
+      orderId: sale.id,
+      expectedVersion: sale.draft!.draftVersion,
+      input: OrderDraftInput(
+        subjectId: sale.subjectId,
+        orderedOn: sale.draft!.orderedOn,
+        requestedOn: sale.draft!.requestedOn,
+        lines: [
+          for (final l in sale.draft!.lines)
+            StandaloneLine(
+              lineId: l.lineId,
+              description: l.description,
+              quantity: l.quantity,
+              unitCode: l.unitCode,
+              unitLabel: l.unitLabel,
+              unitPrice: l.unitPrice,
+              supply: 'goods',
+              itemId: 'item-board',
+            ),
+        ],
+      ),
+    );
+    await o.confirm();
+    sale = await o.sale();
+    final line = sale.current!.lines.single.lineId!;
+    o.sales
+      ..goodsLeaveWithInvoice = (() => false)
+      ..deliveredOf = (id, _) => {if (id == sale.id) line: ExactQuantity.parse('8')};
+    await o.sales.closeRest(
+      _kessler,
+      sale.id,
+      revision: sale.current!.revision,
+      reason: 'No more boards this year',
+      requestId: o.request,
+    );
+    final ask = (await o.sync(_atelier)).toAnswer!;
+    expect((ask.kind, ask.reason, ask.terms!.lines.single.quantity), (
+      CounterpartAskKind.revise,
+      'No more boards this year',
+      8,
+    ));
+    await o.shared.acceptChange(_atelier, ask, requestId: o.request);
+    expect(o.purchase.lines.single.quantity, 8);
+    for (final business in [_atelier, _kessler]) {
+      expect(_stand(await o.sync(business)), (CounterpartSyncState.inSync, null));
+    }
+  });
+
+  test('the sales order made from an accepted quote follows the order of the buyer from then on', () async {
+    final o = await _Order.quoted();
+    final seen = await o.at(_kessler);
+    expect(seen.documents.keys, containsAll([CounterpartKind.quote, CounterpartKind.salesOrder]));
+    expect(_stand(seen.sync!), (CounterpartSyncState.inSync, null));
+    await o.sellerSays(40);
+    final ask = (await o.sync(_atelier)).toAnswer!;
+    expect([for (final l in ask.terms!.lines) (l.quantity, l.match)], [(40, '1'), (40, '2')]);
+    await o.shared.acceptChange(_atelier, ask, requestId: o.request);
+    expect([for (final l in o.purchase.lines) l.quantity], [40, 40]);
+    for (final business in [_atelier, _kessler]) {
+      expect(_stand(await o.sync(business)), (CounterpartSyncState.inSync, null));
+    }
   });
 
   test('an open draft of the seller is confirmed or discarded before a change is taken into it', () async {
