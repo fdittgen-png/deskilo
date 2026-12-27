@@ -19,11 +19,6 @@ import '../../tool/dead_code/scan.dart';
 /// `path::name` → why it stays, naming the issue that resolves it.
 const Map<String, String> _allowed = {
   // What the page that joins two records reads and has words for; its values, adapters and Demo came before it.
-  'lib/app/record_joining/record_joining_providers.dart::recordJoinPreviewProvider': '#5571 — the page of the joining reads it',
-  'lib/app/record_joining/record_joining_providers.dart::openRecordJoiningsProvider': '#5571 — the page of the joining reads it',
-  'lib/core/parties/record_joining.dart::recordJoinReasons': '#5571 — the page of the joining reads it',
-  'lib/core/parties/record_joining.dart::recordJoinKinds': '#5571 — the page of the joining reads it',
-  'lib/core/parties/record_joining.dart::recordJoinRefusalOf': '#5571 — the page of the joining reads it',
   // The registry as JSON and the keys a rows block writes: the generator's own checks read them (feature_registry_sql,
   // feature_countries, feature_registry tests) while the registry moves to rows; #4396 removes them with its last table.
   'lib/features/workspace/domain/feature_registry_sql.dart::featureRegistryJson':
