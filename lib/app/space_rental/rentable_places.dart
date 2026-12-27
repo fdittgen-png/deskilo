@@ -79,12 +79,6 @@ final rentablePlacesProvider = FutureProvider.autoDispose<List<RentablePlace>>(
   name: 'rentablePlacesProvider',
 );
 
-/// The ids of the seats that are meeting rooms.
-final _meetingRoomsProvider = FutureProvider.autoDispose<Set<String>>(
-  (ref) async => meetingRoomsOf(await _floors(ref)),
-  name: '_meetingRoomsProvider',
-);
-
 /// The ids of the areas that are for parking.
 final parkingAreasProvider = FutureProvider.autoDispose<Set<String>>((ref) async => {
   for (final floor in await _floors(ref))
@@ -93,27 +87,28 @@ final parkingAreasProvider = FutureProvider.autoDispose<Set<String>>((ref) async
 }, name: 'parkingAreasProvider');
 
 /// The sites, the floors and what stands on them, as the choice of places and the form that rents one out both take them: one
-/// read of the plan, asked for before anything is waited for. The first failure is the one said.
-Future<({List<Site> sites, List<Level> levels, List<RentablePlace> places})> _planParts(Ref ref) async {
+/// read of the plan, asked for before anything is waited for, with the seats that are meeting rooms. The first failure is the
+/// one said.
+Future<({List<Site> sites, List<Level> levels, List<RentablePlace> places, Set<String> meetingRooms})> _planParts(
+  Ref ref,
+) async {
   readAgainIfFailed(ref, sitesProvider);
-  readAgainIfFailed(ref, rentablePlacesProvider);
-  final reads = (
-    ref.watch(sitesProvider.future),
-    ref.watch(levelsProvider.future),
-    ref.watch(rentablePlacesProvider.future),
+  final sites = ref.watch(sitesProvider.future);
+  final read = _floors(ref);
+  await Future.wait<Object?>([sites, read]);
+  final floors = await read;
+  return (
+    sites: await sites,
+    levels: [for (final floor in floors) floor.level],
+    places: placesOfFloors(floors),
+    meetingRooms: meetingRoomsOf(floors),
   );
-  await Future.wait<Object?>([reads.$1, reads.$2, reads.$3]);
-  return (sites: await reads.$1, levels: await reads.$2, places: await reads.$3);
 }
 
 /// Gives every field that chooses a place the plan of the business.
 final Override planPlacesFromApp = planPlacesProvider.overrideWith((ref) async {
-  readAgainIfFailed(ref, _meetingRoomsProvider);
-  final meetingRooms = ref.watch(_meetingRoomsProvider.future);
-  final parts = _planParts(ref);
-  await Future.wait<Object?>([parts, meetingRooms]);
-  final plan = await parts;
-  return planPlacesOf(sites: plan.sites, levels: plan.levels, places: plan.places, meetingRooms: await meetingRooms);
+  final plan = await _planParts(ref);
+  return planPlacesOf(sites: plan.sites, levels: plan.levels, places: plan.places, meetingRooms: plan.meetingRooms);
 });
 
 /// Gives the form that rents a place out what the business can rent: its whole sites and its places, and what has a price.
@@ -126,7 +121,7 @@ final Override rentOutPlacesFromApp = rentOutPlacesProvider.overrideWith((ref, w
   );
   // waited for together: the first failure is the one said
   await Future.wait<Object?>([reads.$1, reads.$2, reads.$3]);
-  final (:sites, :levels, :places) = await reads.$1;
+  final (:sites, :levels, :places, meetingRooms: _) = await reads.$1;
   return RentOutPlaces.of(
     plan: planPlacesOf(sites: sites, levels: levels, places: places),
     places: places,
