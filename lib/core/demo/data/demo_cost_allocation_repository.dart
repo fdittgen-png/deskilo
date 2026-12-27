@@ -348,6 +348,24 @@ class DemoCostAllocationRepository implements CostAllocationRepository {
     );
   }
 
+  /// The costs of the months and the part of each site: the site a line names, or the one its place stood at on its day.
+  Future<({String currency, int total, Map<String, int> sites})> bySite(
+    String workspaceId, {
+    required String fromMonth,
+    required String toMonth,
+  }) async {
+    final currency = _currency(workspaceId);
+    final (lines, _) = _lines(await demoPurchaseDocuments(purchases, workspaceId), currency, fromMonth, toMonth);
+    final sites = <String, int>{};
+    for (final x in lines.map(_share)) {
+      for (final s in x.shares) {
+        final site = s.resourceKind == 'site' ? s.resourceId : _site(s, x.line.dated);
+        if (site != null) sites[site] = (sites[site] ?? 0) + s.minor;
+      }
+    }
+    return (currency: currency, total: lines.fold(0, (sum, l) => sum + l.cost), sites: sites);
+  }
+
   /// The most shares one answer holds, as `kpi_cost_allocation_lines`.
   static const _linesLimit = 200;
 

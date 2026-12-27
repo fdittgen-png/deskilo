@@ -138,6 +138,27 @@ class DemoSalesKpiRepository implements SalesKpiRepository {
     );
   }
 
+  /// What an invoice line of a booking is called; a membership and any other service is none.
+  static const bookingKinds = {'overage', 'accessories', 'level', 'office', 'desk'};
+
+  /// The lines of the bookings on the invoices of the months, without tax, as [quality] counts them.
+  Future<List<({String memberId, String period, String currency, int net})>> bookingLines(
+    String fromMonth,
+    String toMonth,
+  ) async {
+    await ready;
+    return [
+      for (final i in invoices())
+        if (i.period case final month?
+            when !i.isVoided &&
+                i.kind != InvoiceKind.settlement &&
+                month.compareTo(fromMonth) >= 0 &&
+                month.compareTo(toMonth) <= 0)
+          for (final l in i.lines)
+            if (bookingKinds.contains(l.kind)) (memberId: i.memberId, period: month, currency: i.currency, net: _net(l)),
+    ];
+  }
+
   /// The rented rooms of the months, the largest margin first.
   RoomMargins _margins(
     String fromMonth,

@@ -243,7 +243,12 @@ class DemoStockConfigCommands implements StockConfigCommands, SupplierTermsReade
   PlanPlaces Function()? plan;
 
   /// Where each storage place says that it stands.
-  final Map<String, PlaceRef> _stands = {DemoStockPlace.cupboard: (kind: PlaceKind.office.name, id: DemoSpace.studio)};
+  final Map<String, PlaceRef> _stands = {
+    DemoStockPlace.cupboard: (kind: PlaceKind.office.name, id: DemoSpace.studio),
+    // a shelf of the main store hangs in the open room, the depot is the garage; the main store itself says nothing
+    DemoStockPlace.shelf: (kind: PlaceKind.office.name, id: DemoSpace.mainRoom),
+    DemoStockPlace.depot: (kind: PlaceKind.site.name, id: 'demo-site-garage'),
+  };
 
   /// Where the place [id] stands, as the server answers it: its own link, else that of the nearest place around it. A place
   /// that left the plan took its links along.
