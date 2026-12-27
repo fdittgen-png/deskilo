@@ -4,6 +4,7 @@
 // Re-exported by workspace_providers.dart, which every reader imports.
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:meta/meta.dart' show visibleForTesting;
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../../../core/backend/connected_installation_providers.dart';
@@ -273,6 +274,7 @@ final joinedRecordsProvider = FutureProvider<JoinedRecords>((ref) async {
 ///
 /// A read that fails is written to the trace and answers none, so the pages keep what the members say; the next time the
 /// members are read again, as every "Try again" does, these are too.
+@visibleForTesting
 final myJoinedRecordsProvider = FutureProvider<JoinedRecords>((ref) async {
   ref.listen(workspaceMembersProvider, (before, after) {
     final readAgain = before != null && before.isLoading && (before.hasValue || before.hasError) && !after.isLoading;

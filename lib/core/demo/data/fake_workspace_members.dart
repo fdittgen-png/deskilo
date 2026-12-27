@@ -8,7 +8,6 @@ import 'package:deskilo/features/workspace/domain/invitation_answer.dart';
 import 'package:deskilo/features/workspace/domain/invite_uri.dart';
 import 'package:deskilo/features/workspace/domain/member.dart';
 import 'package:deskilo/features/workspace/domain/membership_repository.dart';
-import 'package:deskilo/features/workspace/domain/my_joined_records_repository.dart';
 import 'package:deskilo/features/workspace/domain/new_member_defaults.dart';
 import 'package:deskilo/features/workspace/domain/overage_policy.dart';
 import 'package:deskilo/features/workspace/domain/workspace.dart';
@@ -22,7 +21,7 @@ import 'demo_workspace_domain.dart';
 import 'fake_workspace_state.dart';
 
 mixin FakeWorkspaceMembers on FakeWorkspaceState
-    implements MembershipRepository, MyJoinedRecordsRepository {
+    implements MembershipRepository {
   /// Mirrors the server rules (0051): admins mint member invites, only
   /// owners mint admin invites.
   @override
@@ -229,7 +228,7 @@ mixin FakeWorkspaceMembers on FakeWorkspaceState
   /// The records joined into another, each with the one it went into.
   final Map<String, String> joinedInto = {};
 
-  @override
+  /// The records joined into the person's own, as the server answers them: also those not among the members they read.
   Future<JoinedRecords> fetchMyJoinedRecords(String workspaceId) async {
     final me = (await fetchMyMember(workspaceId))?.id;
     final mine = JoinedRecords(joinedInto).recordsOf(me ?? '');

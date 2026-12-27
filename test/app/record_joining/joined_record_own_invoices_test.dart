@@ -89,7 +89,7 @@ void main() {
 
   testWidgets('a failed question leaves the own invoices, is in the trace, and is asked again with the members', (tester) async {
     final space = _Asked()..fails = true;
-    TraceLogger.instance.clear();
+    TraceLogger.instance.clear().ignore();
     await _open(tester, space);
     expect((_row('own').evaluate().length, _row('old').evaluate().length, space.asked), (1, 0, 1));
     expect(
@@ -122,7 +122,7 @@ void main() {
     test('from before the question names none, and a refusal is none of that', () async {
       final (read, _) = await ask(404, {'code': PgCode.pgrstFunctionNotFound, 'message': 'no such function'});
       expect(read, JoinedRecords.none);
-      await expectLater(ask(403, {'code': '42501', 'message': 'permission denied'}), throwsA(isA<PostgrestException>()));
+      await expectLater(ask(403, {'code': PgCode.insufficientPrivilege, 'message': 'permission denied'}), throwsA(isA<PostgrestException>()));
     });
   });
 }
