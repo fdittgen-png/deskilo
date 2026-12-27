@@ -25,12 +25,12 @@ import '../features/workspace/providers/workspace_providers.dart' show currentAc
 final Override deviceErasureFromApp = erasureOnDeviceProvider.overrideWith((ref, workspace) {
   final timer = ref.watch(timeDraftStoreProvider(workspace));
   final cache = ref.watch(cacheStoreProvider);
-  final mine = ref.watch(myWorkspacesProvider).value ?? const [];
-  final left = mine.where((w) => w.id == workspace).firstOrNull;
+  final mine = ref.watch(myWorkspacesProvider).value;
+  final left = mine?.where((w) => w.id == workspace).firstOrNull;
   final networkId = left?.networkId;
   // the two sides of a pair are one entry on Me: it stays with the side that remains
   final row = left == null ? null : spaceRowKeyOf(left);
-  final rowGoes = row != null && !mine.any((w) => w.id != workspace && spaceRowKeyOf(w) == row);
+  final rowGoes = row != null && !(mine?.any((w) => w.id != workspace && spaceRowKeyOf(w) == row) ?? true);
   final level = ref.watch(defaultLevelStoreProvider), period = ref.watch(defaultPeriodStoreProvider);
   final places = ref.watch(spacePrefsProvider.notifier);
   final namespace = _namespaceOf(
