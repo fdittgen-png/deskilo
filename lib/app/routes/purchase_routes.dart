@@ -261,7 +261,8 @@ List<RouteBase> _moneyMasterDataRoutes(RouteEnv env) {
     // #5136 -- the bank statements: load a file, map its movements.
     GoRoute(
       path: Routes.moneyBank,
-      builder: (context, state) => const BankStatementsScreen(),
+      builder: (context, state) =>
+          BankStatementsScreen(matching: state.uri.queryParameters.containsKey(BankStatementsScreen.matchQuery)),
       redirect: env.guard(
         const RouteAccess(
           features: [WorkspaceFeature.bankImport],

@@ -5375,6 +5375,16 @@
       }
     }
   },
+  "bankLinesDone": "Done ({count, plural, one{{count}} other{{count}}})",
+  "@bankLinesDone": {
+    "description": "Heading above the movements of a bank statement that wait for nobody any more, below those still to do. The placeholder count is how many they are.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
   "bankMarkAmount": "amount equal",
   "@bankMarkAmount": {
     "description": "Why an invoice fits, inside a list of reasons."
@@ -6674,6 +6684,31 @@
   "bankUnmatchTitle": "Undo this match?",
   "@bankUnmatchTitle": {
     "description": "#2380 money-in unmatch: the dialog title"
+  },
+  "bankWorkCompleted": "Completed statements",
+  "@bankWorkCompleted": {
+    "description": "Bank statements page opened to match what is left: heading of the statements in which nothing is to do, below those with work."
+  },
+  "bankWorkNext": "Next: {statement}, {open, plural, one{{open} to do} other{{open} to do}}",
+  "@bankWorkNext": {
+    "description": "Button above the movements of a statement in which nothing is left: opens the next statement with work. The placeholder statement is its account and its days, open how many of its movements are to do.",
+    "placeholders": {
+      "statement": {
+        "type": "String"
+      },
+      "open": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "bankWorkNone": "Nothing is left to match.",
+  "@bankWorkNone": {
+    "description": "Bank statements page opened to match what is left: no movement of any statement waits for a person any more."
+  },
+  "bankWorkStatementDone": "Nothing is left to match in this statement.",
+  "@bankWorkStatementDone": {
+    "description": "Bank statements page, above the movements of a statement: none of them waits any more, but another statement may still have some."
   },
   "baseRoleNote": "Everyone has exactly one base role: User, Administrator, Co-owner or Owner. Other roles add to it; none takes anything away.",
   "@baseRoleNote": {
