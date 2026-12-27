@@ -65,24 +65,9 @@ begin
   if v_delivered = 0 then
     raise exception 'nothing was delivered yet: cancel the order' using errcode = 'DKQ16', detail = 'nothing_delivered';
   end if;
-  select jsonb_agg(case when g.line_id is null then x.e
-                        else x.e || jsonb_build_object('quantity',
-                               trim_scale((x.e ->> 'quantity')::numeric - g.quantity_left)::text) end order by x.pos)
-    into v_lines
-    from jsonb_array_elements(v_rev.lines) with ordinality x (e, pos)
-    left join public.order_goods_left(v_o.id) g on g.line_id = x.e ->> 'line_id'
-   where g.line_id is null or (x.e ->> 'quantity')::numeric > g.quantity_left;
-
-  -- the total of what was delivered, worked out as a confirmation does; the prices are the order's own
-  v_dry := public.customer_quote_dry_run(p_workspace_id, v_actor, v_o.subject_member_id, v_lines, v_rev.ordered_on);
-  if jsonb_array_length(v_dry -> 'missing') > 0 then
-    raise exception 'the order is not complete' using errcode = 'DKQ06',
-      detail = array_to_string(array(select jsonb_array_elements_text(v_dry -> 'missing')), ',');
-  end if;
-  if public.customer_order_revision_currency(v_rev) is distinct from (v_dry #>> '{result,currency}') then
-    raise exception 'the order is in another currency than the business prices in' using errcode = 'DKQ06',
-      detail = 'currency';
-  end if;
+  -- the lines and the total of what was delivered, as the page showed them before the person confirmed
+  v_dry := public.customer_order_rest_worked(v_actor, v_o, v_rev);
+  v_lines := v_dry -> 'lines';
   v_over := (select coalesce(sum(a.counted_minor), 0) from public.customer_order_advances(v_o) a)
             - (v_dry #>> '{result,total_cents}')::bigint;
   if v_over > 0 then

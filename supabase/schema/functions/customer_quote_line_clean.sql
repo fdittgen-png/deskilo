@@ -112,7 +112,7 @@ begin
     -- a charge: its code, whether the server made it, and the group of the lines one charge is split into
     'charge', case when v_charge is not null then jsonb_build_object('code', btrim(v_charge ->> 'code'),
       'auto', coalesce((v_charge ->> 'auto')::boolean, false),
-      'group', lower(coalesce(v_charge ->> 'group', gen_random_uuid()::text))) end,
+      'group', lower(coalesce(v_charge ->> 'group', gen_random_uuid()::text)), 'with', v_charge ->> 'with') end,
     -- which address the line's goods go to, as a choice alone; document_line_addresses_set copies the address
     'delivery_address', case when jsonb_typeof(p_line -> 'delivery_address') = 'object' then jsonb_build_object(
       'source', p_line #> '{delivery_address,source}', 'address_id', p_line #> '{delivery_address,address_id}') end)));

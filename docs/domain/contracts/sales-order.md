@@ -237,7 +237,7 @@ while services wait for the money). What the official texts say, read on 27 Dece
   220 add that the seller must have ordered it in the customer's name and for the customer's account, from a carrier, and pass it
   on at exactly the carrier's price. Paragraph 280 treats the postage of parcels the same way. These pages cite article 267, I, 2
   of the general tax code; the article itself was not read here.
-- [BOI-TVA-BASE-20-10](https://bofip.impots.gouv.fr/bofip/283-PGP.html) (version of 21 December 2022, in force), paragraph 1: the
+- [BOI-TVA-BASE-20-10](https://bofip.impots.gouv.fr/doctrine/pgp/534-PGP) (version of 21 December 2022, in force), paragraph 1: the
   VAT of goods falls due when they are delivered; paragraph 65: a deposit received before the delivery falls due when it is received.
 
 So a charge that is part of the price falls due with the goods. This reading has not been confirmed by a tax professional. The texts
