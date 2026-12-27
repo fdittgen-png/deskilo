@@ -83,7 +83,7 @@ Map<String, Object?> statementReportData(
     'vat': const <Map<String, Object?>>[],
     if (bill != null) ...billReportData(bill, facts, currency: currency, dates: dates),
     // #4522 -- the member's conditions: their own texts, the profile in force.
-    ...legalMentionData(strings, workspace, reference: reference, memberTerms: facts.memberTerms),
+    ...legalMentionData(strings, workspace, reference: reference, asOf: printedAt == null ? null : isoDay(printedAt), memberTerms: facts.memberTerms),
   };
 }
 
@@ -220,7 +220,7 @@ Map<String, Object?> agreementReportData(
     'lines': lines,
     'vat': const <Map<String, Object?>>[],
     ...ownPriceGroups(strings, facts).data,
-    ...legalMentionData(strings, workspace, reference: reference, memberTerms: memberTerms),
+    ...legalMentionData(strings, workspace, reference: reference, asOf: isoDay(facts.now), memberTerms: memberTerms),
   };
 }
 
@@ -311,7 +311,7 @@ Map<String, Object?> paymentsReportData(
         },
     ],
     'vat': const <Map<String, Object?>>[],
-    ...legalMentionData(strings, workspace, reference: reference, memberTerms: memberTerms),
+    ...legalMentionData(strings, workspace, reference: reference, asOf: isoDay(facts.now), memberTerms: memberTerms),
   };
 }
 
@@ -377,7 +377,7 @@ Map<String, Object?> workspaceReportData(
     ],
     'vat': const <Map<String, Object?>>[],
     // #4522 -- the business's terms in force: the default profile's clauses
-    ...legalMentionData(strings, workspace, reference: reference, memberTerms: facts.terms),
+    ...legalMentionData(strings, workspace, reference: reference, asOf: isoDay(facts.now), memberTerms: facts.terms),
   };
 }
 
@@ -419,6 +419,8 @@ Map<String, Object?> reminderReportData(
       strings,
       workspace,
       reference: reference,
+      // a reminder repeats the notes of its invoice, whatever day it is written on
+      asOf: notesDayOf(invoice),
       seller: invoice.sellerParty,
       buyer: invoice.buyerParty,
       // #5291 -- abroad as seen from the country the invoice was issued from.

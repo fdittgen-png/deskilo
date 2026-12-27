@@ -6,6 +6,7 @@
 // is left or exceeded — and the records behind the numbers. Every
 // figure comes from member_statement and usage_records; nothing is
 // re-aggregated here.
+import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show isoDay;
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
@@ -118,6 +119,7 @@ Map<String, Object?> usageReportData(
           'corrected': r.isCorrected,
         },
     ],
-    ...legalMentionData(reportStringsOf(l10n, formatLocale: appFormatOf(context).locale), workspace, reference: requireWorkspaceTaxReference(ref)),
+    ...legalMentionData(reportStringsOf(l10n, formatLocale: appFormatOf(context).locale), workspace,
+        reference: requireWorkspaceTaxReference(ref), asOf: isoDay(ref.read(clockProvider).now())),
   };
 }

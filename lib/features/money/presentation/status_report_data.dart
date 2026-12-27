@@ -2,6 +2,7 @@
 //
 // #934 — the workspace status as the report engine reads it: the same
 // numbers the screen shows, formatted, with the per-member rows.
+import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show isoDay;
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
@@ -79,6 +80,7 @@ Map<String, Object?> workspaceStatusReportData(
           'paid': currency.formatMinor(m.paidCents),
         },
     ],
-    ...legalMentionData(reportStringsOf(l10n, formatLocale: appFormatOf(context).locale), workspace, reference: requireWorkspaceTaxReference(ref)),
+    ...legalMentionData(reportStringsOf(l10n, formatLocale: appFormatOf(context).locale), workspace,
+        reference: requireWorkspaceTaxReference(ref), asOf: isoDay(ref.read(clockProvider).now())),
   };
 }

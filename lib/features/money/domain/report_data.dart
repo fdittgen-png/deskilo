@@ -10,7 +10,6 @@
 // facts from the providers are presentation/report_facts_of.dart; the
 // widget boundary for the words is presentation/report_strings_l10n.dart.
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
-import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:deskilo_tax_reference/deskilo_tax_reference.dart';
 import 'package:deskilo_vat_declaration/deskilo_vat_declaration.dart';
 import 'package:intl/intl.dart';
@@ -43,11 +42,14 @@ export 'seller_address.dart' show siteAddressOf, siteNameOf;
 /// printed under; anything else qualifies the live settings, with the
 /// [memberCapacity] over the workspace default. [seller] (the invoice's
 /// frozen party) wins over the live [workspace] for the identity
-/// numbers — the snapshot is what the signature covers.
+/// numbers — the snapshot is what the signature covers. [asOf] is the day of
+/// the document, which decides the law its statutory notes name; without it
+/// the last confirmed words answer.
 Map<String, Object?> legalMentionData(
   ReportStrings strings,
   Workspace? workspace, {
   required TaxReferenceSet reference,
+  String? asOf,
   InvoiceParty? seller,
   InvoiceParty? buyer,
   String clientAddress = '',
@@ -119,7 +121,7 @@ Map<String, Object?> legalMentionData(
     'seller_legal_id': identity.legalId,
     // #878/#895/#896 — the statutory mentions: why no tax is charged and
     // when it falls due (#2478: the texts are reference data).
-    ...statutoryMentionData(reference: reference, strings: strings, (
+    ...statutoryMentionData(reference: reference, asOf: asOf, strings: strings, (
       workspace: workspace,
       seller: seller,
       buyer: buyer,
@@ -155,7 +157,8 @@ Map<String, Object?> legalMentionData(
 
 /// [legalMentionData] of an invoice: its frozen parties and clauses, and the
 /// statutory texts in force on the day it was issued (#2478), so a text
-/// changed later never reaches a document issued before.
+/// changed later never reaches a document issued before. A credit note has
+/// those of the invoice it credits ([notesDayOf]).
 Map<String, Object?> _invoiceLegalMentionData(
   ReportStrings strings,
   Invoice invoice,
@@ -181,7 +184,7 @@ Map<String, Object?> _invoiceLegalMentionData(
     counterpartyCategory: invoice.counterpartyCategory,
     rateExemptionReasons: rateReasons,
     frozen: invoice.legalClauses,
-  ), lines: isLegacyInvoice(invoice) ? const [] : invoice.lines, asOf: isoDay(invoice.issuedAt), strings: strings, sold: suppliesOutsideUnion(invoice));
+  ), lines: isLegacyInvoice(invoice) ? const [] : invoice.lines, asOf: notesDayOf(invoice), strings: strings, sold: suppliesOutsideUnion(invoice));
   // The stamp duty is due because no VAT is: it is said under the reason.
   final stamp = stampDutyMention(invoice);
   return {
