@@ -22,7 +22,8 @@
 #   Mustang — Factur-X: PDF/A-3 (veraPDF), the embedded XML, the
 #     Factur-X/ZUGFeRD schematron and the French CIUS (BR-FR), which
 #     Mustang reports as warnings and this script treats as refusals
-#   xmllint + the SdI schema — FatturaPA FPR12 1.2.3
+#   xmllint + the SdI schemas — FatturaPA FPR12 1.2.3, valid until 10 January
+#     2027, and 1.2.4, valid from the day after: every sample passes both
 #   xmllint + the KSeF schema — FA(3)
 #
 # Needs java (17+), curl, unzip, xmllint, sha256sum (or shasum).
@@ -82,6 +83,7 @@ XR=https://github.com/itplr-kosit/validator-configuration-xrechnung/releases/dow
 BIS=https://github.com/itplr-kosit/validator-configuration-bis/releases/download/release-3.0.21/validation-configuration-bis-3.0.21.zip
 MUSTANG=https://repo1.maven.org/maven2/org/mustangproject/Mustang-CLI/2.26.0/Mustang-CLI-2.26.0.jar
 FPR12=https://www.fatturapa.gov.it/export/documenti/fatturapa/v1.4/Schema_VFPR12_v1.2.3.xsd
+FPR12_2027=https://www.fatturapa.gov.it/export/documenti/fatturapa/v1.5/Schema_VFPR12_v1.2.4.xsd
 XMLDSIG=http://www.w3.org/TR/2002/REC-xmldsig-core-20020212/xmldsig-core-schema.xsd
 FA3=https://crd.gov.pl/wzor/2025/06/25/13775/schemat.xsd
 PLTYPES=http://crd.gov.pl/xml/schematy/dziedzinowe/mf/2022/01/05/eD/DefinicjeTypy
@@ -91,6 +93,7 @@ fetch "$XR" "$work/dl/xr.zip" 2530cd107c414511c5d0462ec10f886910395abfca820db82e
 fetch "$BIS" "$work/dl/bis.zip" 399395de5f6240a76ccc5751e4ee9dd329e37f5f7cfe4ee5c93188294ce8cd68
 fetch "$MUSTANG" "$work/dl/mustang.jar" 42d7868cb68264874a7b8cab4c3587b03b23ccc7cd72373da917f66758bb9736
 fetch "$FPR12" "$work/dl/fpr12.xsd" 152944f6eef9f5d69ef6e955ee173b32142b00a8c1c5222fc97dfab5910e8a8c
+fetch "$FPR12_2027" "$work/dl/fpr12-2027.xsd" 0b238434b0ad24c4cfc543afd6d1adcabc5978cdeab0b4235b0bc72f748e7b31
 fetch "$XMLDSIG" "$work/dl/xmldsig.xsd" 35cf8197da812c85e40d57891b35c94187569ed474a2dac813ce5090dafcd35c
 fetch "$FA3" "$work/dl/fa3.xsd" b646b6b525f51adf1bb2545f111fc8ca6e7aa6dd2f98948f1667d3695c06d958
 fetch "$PLTYPES/StrukturyDanych_v10-0E.xsd" "$work/dl/sd.xsd" 1137ce6e3c11c2b9ef3f05e4e72d6dcd6b4fa94908ea558f2ba15de0259bb2aa
@@ -107,7 +110,7 @@ cp "$(dirname "$0")/cius-ro-scenarios.xml" "$work/xr/cius-ro-scenarios.xml"
 # the pinned local files instead of the network (the pristine downloads
 # stay as fetched, so a second run still matches its checksum).
 cp "$work"/dl/*.xsd "$work/xsd/"
-sed -i.bak "s#$XMLDSIG#xmldsig.xsd#" "$work/xsd/fpr12.xsd"
+sed -i.bak "s#$XMLDSIG#xmldsig.xsd#" "$work/xsd/fpr12.xsd" "$work/xsd/fpr12-2027.xsd"
 sed -i.bak "s#$PLTYPES/StrukturyDanych_v10-0E.xsd#sd.xsd#" "$work/xsd/fa3.xsd"
 sed -i.bak "s#$PLTYPES/ElementarneTypyDanych_v10-0E.xsd#et.xsd#" "$work/xsd/sd.xsd"
 sed -i.bak "s#$PLTYPES/KodyKrajow_v10-0E.xsd#kk.xsd#" "$work/xsd/et.xsd"
@@ -241,16 +244,24 @@ xsd() { # xsd <sample> <label> <schema>
   fi
 }
 
-xsd fatturapa.xml "SdI schema FPR12 1.2.3" "$work/xsd/fpr12.xsd"
+# An Italian sample against the schema of each side of 11 January 2027: a file
+# written before that day can be sent after it.
+sdi() { # sdi <sample> <what it is>
+  xsd "$1" "SdI schema FPR12 1.2.3 ($2)" "$work/xsd/fpr12.xsd"
+  xsd "$1" "SdI schema FPR12 1.2.4 ($2)" "$work/xsd/fpr12-2027.xsd"
+}
+
+sdi fatturapa.xml "an invoice"
+sdi fatturapa-when-paid.xml "VAT that is settled when it is paid"
 xsd ksef-fa3.xml "KSeF schema FA(3) 1-0E" "$work/xsd/fa3.xsd"
-xsd fatturapa-measured.xml "SdI schema FPR12 1.2.3 (a measured line, #4162)" "$work/xsd/fpr12.xsd"
+sdi fatturapa-measured.xml "a measured line, #4162"
 xsd ksef-fa3-measured.xml "KSeF schema FA(3) 1-0E (a measured line, #4162)" "$work/xsd/fa3.xsd"
-xsd fatturapa-credit-note.xml "SdI schema FPR12 1.2.3 (its TD04 credit note, #4162)" "$work/xsd/fpr12.xsd"
+sdi fatturapa-credit-note.xml "its TD04 credit note, #4162"
 xsd ksef-fa3-credit-note.xml "KSeF schema FA(3) 1-0E (its KOR correction, #4162)" "$work/xsd/fa3.xsd"
-xsd fatturapa-gross.xml "SdI schema FPR12 1.2.3 (a price entered gross, #4162)" "$work/xsd/fpr12.xsd"
+sdi fatturapa-gross.xml "a price entered gross, #4162"
 # The national code of each agreed method: SdI's list has none for an online wallet, KSeF names the wallet in words.
 for paid in card cash; do
-  xsd "fatturapa-$paid.xml" "SdI schema FPR12 1.2.3 (paid by $paid)" "$work/xsd/fpr12.xsd"
+  sdi "fatturapa-$paid.xml" "paid by $paid"
 done
 for paid in card cash wallet; do
   xsd "ksef-fa3-$paid.xml" "KSeF schema FA(3) 1-0E (paid by $paid)" "$work/xsd/fa3.xsd"
@@ -258,13 +269,13 @@ done
 
 # Work on buildings abroad for a customer at home, one in the Union and one outside it.
 for buyer in home eu world; do
-  xsd "fatturapa-abroad-$buyer.xml" "SdI schema FPR12 1.2.3 (a building abroad, customer: $buyer)" "$work/xsd/fpr12.xsd"
+  sdi "fatturapa-abroad-$buyer.xml" "a building abroad, customer: $buyer"
   xsd "ksef-fa3-abroad-$buyer.xml" "KSeF schema FA(3) 1-0E (a building abroad, customer: $buyer)" "$work/xsd/fa3.xsd"
 done
 
 # A credit note without VAT; outside the scope a business has no VAT number, which both formats ask for.
 for why in small exempt reverse world mixed; do
-  xsd "fatturapa-no-vat-credit-$why.xml" "SdI schema FPR12 1.2.3 (a TD04 without VAT, $why)" "$work/xsd/fpr12.xsd"
+  sdi "fatturapa-no-vat-credit-$why.xml" "a TD04 without VAT, $why"
   xsd "ksef-fa3-no-vat-credit-$why.xml" "KSeF schema FA(3) 1-0E (a KOR without VAT, $why)" "$work/xsd/fa3.xsd"
 done
 
@@ -275,6 +286,7 @@ xsd_refuses() { # xsd_refuses <sample> <label> <element> <schema>
 }
 
 xsd_refuses refused-fatturapa.xml "SdI schema FPR12 1.2.3" Imposta "$work/xsd/fpr12.xsd"
+xsd_refuses refused-fatturapa.xml "SdI schema FPR12 1.2.4" Imposta "$work/xsd/fpr12-2027.xsd"
 xsd_refuses refused-ksef-fa3.xml "KSeF schema FA(3) 1-0E" P_14_1 "$work/xsd/fa3.xsd"
 
 exit $failed

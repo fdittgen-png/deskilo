@@ -342,6 +342,7 @@ final _measuredSamples = {
   'en16931-cii-measured.xml',
   'en16931-ubl-credit-note.xml',
   'en16931-cii-credit-note.xml',
+  'fatturapa-when-paid.xml',
   'fatturapa-measured.xml',
   'ksef-fa3-measured.xml',
   'fatturapa-credit-note.xml',
@@ -583,12 +584,13 @@ Future<Map<String, Uint8List>> _samples() async {
     baseFont: _ttf('assets/fonts/Roboto-Regular.ttf'),
     boldFont: _ttf('assets/fonts/Roboto-Bold.ttf')));
   // each national sample, for an order paid by the method the server calls [word] ('' : none known)
-  String fatturaPa([String word = '']) => buildChannelEInvoiceXml(EInvoiceFormat.fatturaPa, EInvoiceInput(paymentReferenceRules: installedPaymentReferenceRules, nationalRules: installedNationalInvoiceRules, invoice: _nationalInvoice(
+  // [frozen]: what the invoice froze when it was issued
+  String fatturaPa([String word = '', Map<String, Object?>? frozen]) => buildChannelEInvoiceXml(EInvoiceFormat.fatturaPa, EInvoiceInput(paymentReferenceRules: installedPaymentReferenceRules, nationalRules: installedNationalInvoiceRules, invoice: _nationalInvoice(
       currency: 'EUR',
       percent: 22,
       gross: 24400,
       net: 20000,
-    ).copyWith(paymentMethod: word),
+    ).copyWith(paymentMethod: word, legalSnapshot: frozen),
     seller: _sellerIt,
     buyer: _buyerIt,
     lineText: _line,
@@ -883,6 +885,7 @@ Future<Map<String, Uint8List>> _samples() async {
         _sellerRo, _buyerRo, 'RO49AAAA1B31007593840000')),
     },
     'fatturapa.xml': utf8.encode(fatturaPa()),
+    'fatturapa-when-paid.xml': utf8.encode(fatturaPa('', const {'schema': 1, 'seller_country': 'IT', 'vat_exigibility': 'payment'})),
     'ksef-fa3.xml': utf8.encode(ksef()),
     for (final name in _paidNationally['fatturapa']!)
       'fatturapa-$name.xml': utf8.encode(fatturaPa(_paidBy[name]!)),
