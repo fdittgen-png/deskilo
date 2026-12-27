@@ -83,7 +83,7 @@ class _Record {
 
   void el(String tag, String text) => b.element('sii:$tag', nest: text);
   String amount(int cents) => minorToText(cents, invoice.currency);
-  EsOperation op(RegisterVatLine t) => esOperationOf(t.category, country);
+  EsOperation op(RegisterVatLine t) => esOperationOf(t.category, country, nature: t.nature);
 
   /// A buyer identified by a Spanish NIF.
   bool get domestic => buyer.id.isNotEmpty && buyer.type.isEmpty;

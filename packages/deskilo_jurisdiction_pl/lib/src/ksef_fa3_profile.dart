@@ -27,7 +27,7 @@ import 'ksef_buyer_id.dart';
 const _namespace = 'http://crd.gov.pl/wzor/2025/06/25/13775/';
 
 /// Bumped in the same commit as any change of the bytes this profile writes.
-const plKsefFa3ImplementationVersion = '2';
+const plKsefFa3ImplementationVersion = '3';
 
 /// The FA(3) schema version the profile follows.
 const plKsefFa3FormatVersion = 'FA (3) 1-0E';
@@ -83,7 +83,7 @@ class _KsefWriter {
   _KsefWriter(this.c) {
     // Band → (net, tax). Iterated in schema order below.
     for (final total in c.vatBreakdown) {
-      final band = _band(total.percent, total.category, buyer);
+      final band = _band(total, buyer);
       final before = bands[band] ?? (net: 0, tax: 0);
       bands[band] = (
         net: before.net + total.netMinor,
@@ -257,13 +257,16 @@ class _KsefWriter {
 
   void annotations() {
     final exempt = bands.containsKey('7');
-    final domesticReverse = bands.containsKey('10');
+    // The note goes with every supply whose VAT the customer owes, so with work on a building in the Union too.
+    final reverse =
+        bands.containsKey('10') ||
+        c.vatBreakdown.any((t) => t.category == 'AE' && t.nature == SupplyNature.workAbroad);
     builder.element(
       'Adnotacje',
       nest: () {
         el('P_16', '2'); // no cash accounting
         el('P_17', '2'); // not self-billed
-        el('P_18', domesticReverse ? '1' : '2'); // reverse charge
+        el('P_18', reverse ? '1' : '2'); // reverse charge
         el('P_18A', '2'); // no split payment
         builder
           ..element(
@@ -344,7 +347,7 @@ class _KsefWriter {
           el('P_9A', amount(lineNet ~/ units));
         }
         el('P_11', amount(lineNet));
-        if (_rateCode(line.vatPercent, lineCategory, buyer) case final code?) {
+        if (_rateCode(line.vatPercent, lineCategory, line.nature, buyer) case final code?) {
           el('P_12', code);
         }
       },
@@ -404,41 +407,48 @@ class _KsefWriter {
 
 /// Which FA(3) field carries a breakdown entry: the rate bands 1–4 for
 /// taxed supplies, otherwise the field that says why there is no tax.
-String _band(double percent, String category, DocumentParty buyer) {
-  if (percent > 0) {
-    return switch (percent) {
+String _band(DocumentVatTotal total, DocumentParty buyer) {
+  if (total.percent > 0) {
+    return switch (total.percent) {
       >= 22 => '1',
       >= 7 => '2',
       >= 5 => '3',
       _ => '4',
     };
   }
-  return switch (category) {
-    'Z' => '6_1',
-    'K' => '6_2',
-    'G' => '6_3',
-    'E' => '7',
-    'AE' => buyer.country.toUpperCase() == 'PL' ? '10' : '9',
-    _ => '8',
-  };
+  return _untaxed(total.category, total.nature, buyer).band;
 }
+
+/// Why a supply bears no tax in FA(3): the code of its line in P_12 and the total P_13_x it belongs to. One table, so the
+/// lines and the totals cannot part.
+///
+/// Source: Ministry of Finance, information sheet on the FA(3) structure, August 2026, the fields P_12 and P_13_6_1 to
+/// P_13_10. A service outside the country by its place (art. 28e for a building) is "np I" in P_13_8, whoever the customer
+/// is; "np II" in P_13_9 is only for the services of art. 100(1)(4), and "oo" in P_13_10 for a reverse charge at home.
+({String code, String band}) _untaxed(String category, SupplyNature nature, DocumentParty buyer) =>
+    nature == SupplyNature.workAbroad
+    ? _outsideTheCountry
+    : switch (category) {
+        'Z' => (code: '0 KR', band: '6_1'),
+        'K' => (code: '0 WDT', band: '6_2'),
+        'G' => (code: '0 EX', band: '6_3'),
+        'E' => (code: 'zw', band: '7'),
+        'AE' => buyer.country.toUpperCase() == 'PL' ? (code: 'oo', band: '10') : (code: 'np II', band: '9'),
+        _ => _outsideTheCountry,
+      };
+
+/// A supply outside the country that is not taxed in Poland.
+const _outsideTheCountry = (code: 'np I', band: '8');
 
 /// P_12 — the line's rate, or the code for why it carries none. Null for
 /// a rate the enumeration does not know.
-String? _rateCode(double percent, String category, DocumentParty buyer) {
+String? _rateCode(double percent, String category, SupplyNature nature, DocumentParty buyer) {
   if (percent > 0) {
     final whole = percent.round();
     const known = {23, 22, 8, 7, 5, 4, 3};
     return whole == percent && known.contains(whole) ? '$whole' : null;
   }
-  return switch (category) {
-    'Z' => '0 KR',
-    'K' => '0 WDT',
-    'G' => '0 EX',
-    'E' => 'zw',
-    'AE' => buyer.country.toUpperCase() == 'PL' ? 'oo' : 'np II',
-    _ => 'np I',
-  };
+  return _untaxed(category, nature, buyer).code;
 }
 
 String _date(DateTime value) => value.toIso8601String().split('T').first;

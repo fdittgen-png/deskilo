@@ -6,10 +6,13 @@
 // from lines: a pre-0072 invoice derives its single zero-rated entry
 // exactly as the documents do (vatBreakdown).
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
+import 'package:deskilo_jurisdiction_api/deskilo_jurisdiction_api.dart' show SupplyNature;
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:deskilo_tax_reference/deskilo_tax_reference.dart';
+import 'package:deskilo_vat_declaration/deskilo_vat_declaration.dart' show vatAbroadCategory;
 
 import '../../../core/text/csv.dart';
+import 'supply_nature.dart';
 
 /// One invoice × one rate.
 class VatReportPosition {
@@ -78,7 +81,29 @@ class VatReport {
   int get netCents => rateTotals.fold(0, (s, t) => s + t.netCents);
   int get vatCents => rateTotals.fold(0, (s, t) => s + t.vatCents);
   int get grossCents => rateTotals.fold(0, (s, t) => s + t.grossCents);
+
+  /// The net amount of work on buildings abroad, which stands on a line of its own.
+  int get abroadNetCents =>
+      rateTotals.where((t) => t.category == vatAbroadCategory).fold(0, (s, t) => s + t.netCents);
+
   int get documentCount => positions.map((p) => p.invoiceId).toSet().length;
+}
+
+/// The category [invoice] froze for each rate, so a reverse-charged or exempt supply keeps saying why it bears no tax whenever
+/// its tax point falls. Work on a building abroad is left out: it never lends its category to a line beside it.
+Map<double, String> _frozenCategories(Invoice invoice, {required String zeroCategory, required TaxReferenceSet reference}) => {
+  for (final (:total, :nature) in vatTotalsByNature(
+    vatBreakdownOf(invoice, zeroCategory: zeroCategory, reference: reference),
+    invoice.lines,
+  ))
+    if (nature != SupplyNature.workAbroad) total.percent: total.category,
+};
+
+/// The category [amount] is reported in: the word of the return for work on buildings abroad, else what the document [frozen] for its
+/// rate, else the seller's own.
+String _categoryOf(VatTaxPointAmount amount, Map<double, String> frozen, {required String zeroCategory}) {
+  if (amount.abroad) return vatAbroadCategory;
+  return frozen[amount.percent] ?? (amount.percent == 0 ? zeroCategory : 'S');
 }
 
 /// The tax points of [start]..[end] (inclusive days), one position per
@@ -123,21 +148,17 @@ VatReport buildVatReport(
   for (final amount in amounts) {
     if (!amount.within(start, end)) continue;
     final invoice = byId[amount.invoiceId]!;
-    // The category the document froze for each rate, so a
-    // reverse-charged or exempt supply keeps saying why it bears no tax
-    // whenever its tax point falls.
-    final frozen = categories.putIfAbsent(invoice.id, () => {
-          for (final total in vatBreakdownOf(invoice, zeroCategory: zeroCategory, reference: reference))
-            total.percent: total.category,
-        });
+    final frozen = categories.putIfAbsent(
+      invoice.id,
+      () => _frozenCategories(invoice, zeroCategory: zeroCategory, reference: reference),
+    );
     positions.add(VatReportPosition(
       invoiceId: invoice.id,
       number: invoice.number,
       issuedAt: amount.on,
       customer: customerOf(invoice),
       percent: amount.percent,
-      category:
-          frozen[amount.percent] ?? (amount.percent == 0 ? zeroCategory : 'S'),
+      category: _categoryOf(amount, frozen, zeroCategory: zeroCategory),
       netCents: amount.netCents,
       vatCents: amount.vatCents,
       grossCents: amount.grossCents,
