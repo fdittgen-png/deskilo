@@ -65,12 +65,18 @@ Future<int?> openProjectMilestone(
         },
       ),
       builder: (context, refresh) => [
+        if (editor.unread case final problem?)
+          Text(
+            problem,
+            key: const ValueKey('milestone-read-again-problem'),
+            style: TextStyle(color: Theme.of(context).colorScheme.error),
+          ),
         if (editor.overtaken)
           Align(
             alignment: AlignmentDirectional.centerStart,
             child: TextButton.icon(
               key: const ValueKey('milestone-read-again'),
-              onPressed: () => _readAgain(ref, workspaceId, editor, refresh),
+              onPressed: () => _readAgain(ref, l10n, workspaceId, editor, refresh),
               icon: const Icon(Icons.refresh),
               label: Text(l10n.projectMilestoneReadAgain),
             ),
@@ -82,18 +88,26 @@ Future<int?> openProjectMilestone(
   return held;
 }
 
-/// Puts what the server holds now into the form of [editor], in place of what was typed.
-Future<void> _readAgain(WidgetRef ref, String workspaceId, _MilestoneEditor editor, VoidCallback refresh) async {
-  await guardSave(
+/// Puts what the server holds now into the form of [editor], in place of what was typed. Where it cannot be read, what was
+/// typed stays and the form says why.
+Future<void> _readAgain(
+  WidgetRef ref,
+  AppLocalizations l10n,
+  String workspaceId,
+  _MilestoneEditor editor,
+  VoidCallback refresh,
+) async {
+  editor.unread = await guardSave(
     domain: 'projects',
     message: 'milestone read failed',
     action: () async {
       final now = await ref.read(projectMilestoneActionsProvider).of(workspaceId, editor.project.id);
       editor.adopt(now);
-      refresh();
     },
-    problem: (e) => '',
+    problem: (e) => projectMilestoneFailureText(l10n, e),
   );
+  // the form may have been closed while the server answered
+  if (ref.context.mounted) refresh();
 }
 
 /// What is typed so far for a milestone.
@@ -119,6 +133,9 @@ class _MilestoneEditor {
 
   /// Whether somebody else changed it since.
   bool overtaken = false;
+
+  /// Why the new state could not be read; null while nothing went wrong.
+  String? unread;
 
   /// Its line is on a draft or an invoice.
   bool get priceStands => before?.priceStands ?? false;

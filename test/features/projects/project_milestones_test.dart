@@ -25,12 +25,16 @@ const _wide = Size(768, 1400), _phone = Size(390, 1400), _beside = Size(1440, 14
 class _Door extends FakeProjectDoor {
   _Door() : super(projects: [], entries: []);
 
+  /// Whether the milestones cannot be read.
+  bool down = false;
+
   final server = demoProjects(() => throw StateError('no sales'), () => throw StateError('no purchases'));
   late final milestones = demoProjectMilestoneDoor(server);
 
   @override
   Future<ProjectRow> call(String w, String op, ProjectRow data) async {
     calls.add((op, data));
+    if (down && op == 'milestones') throw Exception('no connection');
     return answers[op] ?? await server(w, op, data);
   }
 
@@ -180,6 +184,22 @@ void main() {
     expect(find.text('Their words'), findsWidgets);
     await _press(tester, 'milestone-save');
     expect(_key('milestone-save'), findsNothing);
+  });
+
+  testWidgets('the new state that cannot be read says so, what was typed stays, and it can be asked again', (tester) async {
+    final door = await _open(tester);
+    await _choose(tester, _workshop, 'edit');
+    await _type(tester, 'milestone-title', 'My words');
+    await door.elsewhere('save', _workshop, {'title': 'Their words', 'expected_revision': 1});
+    await _press(tester, 'milestone-save');
+    door.down = true;
+    await _press(tester, 'milestone-read-again');
+    expect(_key('milestone-read-again-problem'), findsOneWidget);
+    expect(find.text('My words'), findsOneWidget);
+    door.down = false;
+    await _press(tester, 'milestone-read-again');
+    expect(_key('milestone-read-again-problem'), findsNothing);
+    expect(find.text('Their words'), findsWidgets);
   });
 
   testWidgets('while its line is invoiced, the price and the acceptance are closed with the reason', (tester) async {
