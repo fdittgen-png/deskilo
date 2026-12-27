@@ -6,6 +6,7 @@ import 'invoice.dart';
 import 'invoice_line_cash.dart';
 import 'national_invoice_rules.dart';
 import 'payment_reference_rules.dart';
+import 'place_of_supply.dart';
 import 'swiss_qr_bill.dart';
 import 'vat_compliance.dart';
 import 'vat_rate.dart';
@@ -203,7 +204,7 @@ bool _saysWhyNoVat(InvoiceVatTotal total, InvoiceParty buyer) {
   if (category == 'E') {
     return total.exemptionReason.trim().isNotEmpty || buyer.taxExemptionReason.trim().isNotEmpty;
   }
-  return const {'AE', 'G'}.contains(category);
+  return category == uncl5305ReverseCharge || category == 'G';
 }
 
 /// What keeps [invoice] from leaving as a structured document, between [seller] and [buyer] as it names them.
