@@ -4,7 +4,7 @@
 -- business said about the provider. One business with fees of three providers in March, a fee in dollars, and a January
 -- file and a closed February from before the migration. Rolled back.
 begin;
-select plan(35);
+select plan(39);
 
 create function pg_temp.u(n int) returns uuid language sql immutable as $$
   select ('00000000-0000-4000-8000-0001456' || lpad(n::text, 5, '0'))::uuid $$;
@@ -177,6 +177,39 @@ do $$ begin perform public.set_provider_fee_kind_v1(pg_temp.u(10), 'stripe', 'va
 select is((select p -> 'choices' from jsonb_array_elements(public.provider_fee_kinds_v1(pg_temp.u(10)) -> 'providers') p
             where p ->> 'provider' = 'stripe'), '[{"kind": "vat_free", "effective_from": "2026-04-01"}]'::jsonb,
   'and a choice from that day is kept and read back');
+
+-- ── a file made before its days were over ─────────────────────────────────────────────────────────────────────────
+reset role;
+insert into public.book_exports (workspace_id, format_id, period_from, period_to, sha256, byte_count, row_count, document_count, closed_period,
+                                 exported_at, fee_vat_always)
+values (pg_temp.u(10), 'fr_fec', '2026-01-01', '2026-12-31', repeat('b', 64), 1, 1, 1, false, '2026-03-12 12:00+01', true);
+set local role authenticated;
+select is(pg_temp.lines('early') || ' | ' || pg_temp.lines('late'),
+  'fees 1000/0, vat_input 200/0, vat_output 0/200, clearing 0/1000 | fees 1000/0, clearing 0/1000',
+  'a file of a whole year keeps the posting up to the day it was made, not of the days after it');
+
+-- ── the first answer about the VAT ────────────────────────────────────────────────────────────────────────────────
+reset role;
+delete from public.provider_fee_kinds where workspace_id = pg_temp.u(10);
+insert into public.workspaces(id,name,country_code,currency_code,timezone,created_by,environment) values
+ (pg_temp.u(11),'New','FR','EUR','Europe/Paris',pg_temp.u(1),'dev');
+update public.workspaces set vat_regime = 'vat_registered', vat_regime_confirmed_at = now() where id in (pg_temp.u(10), pg_temp.u(11));
+set local role authenticated;
+select is(pg_temp.lines('late') || ' | ' || pg_temp.lines('april'),
+  'fees 1000/0, clearing 0/1000 | fees 1000/0, vat_input 200/0, vat_output 0/200, clearing 0/1000',
+  'who says for the first time that the business charges VAT says it for the open days before too, never for a closed month');
+reset role;
+select is((select count(*)::int from public.workspace_vat_statuses where workspace_id = pg_temp.u(11)), 0,
+  'with nothing closed or handed out the first answer holds for every day');
+
+-- ── a status that waited for the end of a closed period ───────────────────────────────────────────────────────────
+insert into public.book_periods (workspace_id, period_from, period_to, reason)
+values (pg_temp.u(11), public.workspace_today(pg_temp.u(11)) - 5, public.workspace_today(pg_temp.u(11)) + 30, 'owner');
+update public.workspaces set vat_regime = 'exempt' where id = pg_temp.u(11);
+update public.book_periods set reopened_at = now(), reopened_by_member_id = pg_temp.u(21), reopen_reason = 'owner' where workspace_id = pg_temp.u(11);
+update public.workspaces set vat_regime = 'vat_registered' where id = pg_temp.u(11);
+select ok(public.workspace_charges_vat_on(pg_temp.u(11), public.workspace_today(pg_temp.u(11)) + 40),
+  'after the period is opened again the last status said is the one that holds');
 
 select * from finish();
 rollback;

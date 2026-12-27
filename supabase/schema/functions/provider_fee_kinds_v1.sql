@@ -19,7 +19,7 @@ begin
     from (select bp.period_to from public.book_periods bp
            where bp.workspace_id = p_workspace_id and (bp.reopened_at is null or bp.fee_vat_always)
           union all
-          select be.period_to from public.book_exports be
+          select public.book_file_last_day(be) from public.book_exports be
            where be.workspace_id = p_workspace_id and (be.fee_vat_always or be.period_to < v_today)) x;
   select min(f.day) into v_first from public.provider_fees(p_workspace_id, null, null) f;
   return jsonb_build_object(

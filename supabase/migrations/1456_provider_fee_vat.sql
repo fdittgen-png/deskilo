@@ -43,6 +43,15 @@ comment on column public.book_periods.fee_vat_always is
 comment on column public.book_exports.fee_vat_always is
   'Handed out while the fee of a payment provider was always posted with VAT owed and deducted: its days keep that posting.';
 
+-- The last day a file holds figures of: the end of its days, or the day it was made when that came first, as with a file of
+-- the whole year made in March.
+create or replace function public.book_file_last_day(p_file public.book_exports)
+returns date language sql stable security definer set search_path = public as $$
+  select least(p_file.period_to, (p_file.exported_at at time zone coalesce(nullif(w.timezone, ''), 'UTC'))::date)
+    from public.workspaces w where w.id = p_file.workspace_id
+$$;
+revoke execute on function public.book_file_last_day(public.book_exports) from public, anon, authenticated;
+
 -- The days whose provider fees keep the posting of the time before, closed periods and files together. A period opened
 -- again later counts too: its figures were handed out.
 create or replace function public.provider_fee_days_kept(p_workspace_id uuid)
@@ -50,7 +59,8 @@ returns datemultirange language sql stable security definer set search_path = pu
   select coalesce(range_agg(daterange(x.period_from, x.period_to, '[]')), '{}')
     from (select bp.period_from, bp.period_to from public.book_periods bp where bp.workspace_id = p_workspace_id and bp.fee_vat_always
           union all
-          select be.period_from, be.period_to from public.book_exports be where be.workspace_id = p_workspace_id and be.fee_vat_always) x
+          select be.period_from, public.book_file_last_day(be) from public.book_exports be
+           where be.workspace_id = p_workspace_id and be.fee_vat_always and be.period_from <= public.book_file_last_day(be)) x
 $$;
 revoke execute on function public.provider_fee_days_kept(uuid) from public, anon, authenticated;
 
@@ -70,15 +80,26 @@ comment on table public.workspace_vat_statuses is
 
 -- Keeps the new VAT status of a business with the business's own day. The first change also keeps what stood there before,
 -- for every earlier day; a second change on the same day replaces the first. A day that is already closed keeps its
--- status: the new one then begins on the day after.
+-- status: the new one then begins on the day after, and replaces what was to begin later still.
+-- The first answer of a business is no change: until then the column holds its default, which nobody said. It counts for
+-- every day whose figures were neither closed nor handed out, and with none of those nothing has to be kept.
 create or replace function public.workspace_vat_status_kept()
 returns trigger language plpgsql security definer set search_path = public as $$
 declare
   v_day date := public.workspace_today(new.id);
+  v_known boolean := exists (select 1 from public.workspace_vat_statuses s where s.workspace_id = new.id);
+  v_closed_to date;
 begin
-  select greatest(v_day, max(bp.period_to) + 1) into v_day
-    from public.book_periods bp where bp.workspace_id = new.id and bp.reopened_at is null;
-  if not exists (select 1 from public.workspace_vat_statuses s where s.workspace_id = new.id) then
+  select max(bp.period_to) into v_closed_to from public.book_periods bp where bp.workspace_id = new.id and bp.reopened_at is null;
+  if not v_known and old.vat_regime = 'not_subject' and old.vat_regime_confirmed_at is null then
+    select greatest(v_closed_to, max(public.book_file_last_day(be))) + 1 into v_day
+      from public.book_exports be where be.workspace_id = new.id;
+    if v_day is null then return null; end if;
+  else
+    v_day := greatest(v_day, v_closed_to + 1);
+  end if;
+  delete from public.workspace_vat_statuses s where s.workspace_id = new.id and s.valid_from > v_day;
+  if not v_known then
     insert into public.workspace_vat_statuses (workspace_id, vat_regime, valid_from) values (new.id, old.vat_regime, '0001-01-01');
   end if;
   insert into public.workspace_vat_statuses (workspace_id, vat_regime, valid_from) values (new.id, new.vat_regime, v_day)
@@ -189,7 +210,7 @@ begin
     from (select bp.period_to from public.book_periods bp
            where bp.workspace_id = p_workspace_id and (bp.reopened_at is null or bp.fee_vat_always)
           union all
-          select be.period_to from public.book_exports be
+          select public.book_file_last_day(be) from public.book_exports be
            where be.workspace_id = p_workspace_id and (be.fee_vat_always or be.period_to < v_today)) x;
   select min(f.day) into v_first from public.provider_fees(p_workspace_id, null, null) f;
   return jsonb_build_object(
