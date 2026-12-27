@@ -21,8 +21,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 import '../helpers/test_workspace_context.dart';
 
-/// Shows [body] on a phone's width, tall enough for a whole form.
-/// Shows [body] on a phone; [around] puts what the forms read above the app, as main does, so that a form opened over the
+/// Shows [body] on a phone's width, tall enough for a whole form; [around] puts what the forms read above the app, as main does, so that a form opened over the
 /// page finds it too.
 Future<void> _pump(
   WidgetTester tester,
