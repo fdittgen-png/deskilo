@@ -17,7 +17,8 @@ import 'workspace_providers.dart';
 /// work belongs to.
 ///
 /// [single] makes the figure from the list the source's own page reads; [lines] gives the function that words a figure, and
-/// watches what it needs besides (a clock) before anything is awaited.
+/// watches what it needs besides (a clock) before anything is awaited. With [lapses] the day a figure is due is the time its
+/// first thing no longer stands, so a figure read before that time is not worded after it.
 AttentionSource figuredAttentionSource({
   required String id,
   required Future<WaitingFigure> Function(Ref ref, String workspaceId) single,
@@ -25,6 +26,7 @@ AttentionSource figuredAttentionSource({
   List<WorkspaceFeature> features = const [],
   Set<WorkspacePermission> permissions = const {},
   List<ProviderOrFamily> reads = const [],
+  bool lapses = false,
 }) => AttentionSource(
   id: id,
   feature: features.firstOrNull,
@@ -38,7 +40,12 @@ AttentionSource figuredAttentionSource({
     if (!features.every(on.contains)) return const [];
     final workspaceId = await currentWorkspaceId(ref);
     if (workspaceId == null || !ref.mounted) return const [];
-    final said = asks ? await ref.watch(waitingFigureProvider((workspaceId: workspaceId, source: id)).future) : null;
+    final key = (workspaceId: workspaceId, source: id);
+    final said = switch (asks) {
+      true when lapses => await standingWaitingFigure(ref, key),
+      true => await ref.watch(waitingFigureProvider(key).future),
+      false => null,
+    };
     if (said != null) return worded(said);
     if (!ref.mounted) return const [];
     return worded(await single(ref, workspaceId));

@@ -80,22 +80,27 @@ Future<List<Attention>> attention(Ref ref) async {
 }
 
 /// What a page shows of [attentionProvider]: its answer, except while another
-/// business has just been opened.
+/// business has just been opened or another account has signed in.
 ///
 /// The list keeps its last lines while it is read again, which is right for
 /// the same business and wrong for another one: the names and the amounts of
-/// the business before would stand under the new one's name. So from a change
-/// of business until the list answers, the pages have no line to show.
+/// the business before would stand under the new one's name, and what one person
+/// may see before the next. So from a change of business or of account until the
+/// list answers, the pages have no line to show.
 @riverpod
 class ShownAttention extends _$ShownAttention {
   /// The business the shown lines are of.
   String? _business;
 
-  /// Whether the new business's own answer is still awaited.
+  /// Whether the own answer of the new business or account is still awaited.
   bool _waits = false;
 
   @override
   AsyncValue<List<Attention>> build() {
+    onAccountChange(ref, () {
+      _waits = true;
+      ref.invalidateSelf();
+    });
     final business = ref.watch(
       currentWorkspaceProvider.select((w) => w.value?.id),
     );
@@ -138,8 +143,8 @@ final _answersOf = FutureProvider.autoDispose
 ///   [menuCountQuiet] has passed without another and never twice within
 ///   [menuCountRest]; every [menuCountUnheard] such a reading takes along the
 ///   sources that no change reports on;
-/// - starts over, at once, when the business, the features or the
-///   permissions that decide which sources open change.
+/// - starts over, at once, when the business, the account, the features or
+///   the permissions that decide which sources open change.
 /// Between those, it keeps its last value.
 @Riverpod(keepAlive: true)
 class AttentionMenuCount extends _$AttentionMenuCount {
@@ -193,6 +198,10 @@ class AttentionMenuCount extends _$AttentionMenuCount {
       currentWorkspaceProvider.select((w) => w.value?.id),
     );
     ref.onDispose(_startOver);
+    onAccountChange(ref, () {
+      _countedFor = null;
+      ref.invalidateSelf();
+    });
     final shown = business == _countedFor ? stateOrNull ?? 0 : 0;
     if (business != _countedFor || !surfaceOn) _lines = const [];
     _countedFor = business;

@@ -10,8 +10,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/backend/own_writes.dart';
 import '../../../core/failure/app_failure.dart' show Refusal;
+import '../../../core/time/clock.dart';
 import '../domain/waiting_figures.dart';
 import 'attention_changes.dart';
+import 'workspace_providers.dart' show onAccountChange;
 
 /// How long a figure that is read again waits for others: one save arrives as several changes, and they are one request.
 @visibleForTesting
@@ -44,6 +46,19 @@ final waitingFigureProvider = FutureProvider.autoDispose
       return answer.figures[key.source] ?? WaitingFigure.none;
     }, retry: (_, _) => null);
 
+/// The figure of [key] for a source whose things lapse at their time: where the first of them has lapsed since the figure was
+/// asked for, it is asked for once more, because the server counts only what still stands. Called when the lines are made.
+Future<WaitingFigure?> standingWaitingFigure(Ref ref, ({String workspaceId, String source}) key) async {
+  final figure = await ref.watch(waitingFigureProvider(key).future);
+  final until = figure?.due;
+  if (until == null || !ref.mounted || until.isAfter(ref.read(clockProvider).now())) return figure;
+  final asked = ref.read(_readerProvider(key.workspaceId)).askedAt(key.source);
+  // Asked for after that time, it is the answer, also where the clock of the device is ahead of the server's.
+  if (asked == null || !asked.isBefore(until)) return figure;
+  ref.invalidate(waitingFigureProvider(key));
+  return ref.read(waitingFigureProvider(key).future);
+}
+
 /// Has the figure of [source] read again after each change that touches it.
 void _hearChanges(Ref ref, String source) {
   for (final table in attentionTables) {
@@ -58,22 +73,28 @@ void _hearChanges(Ref ref, String source) {
   ref.onDispose(heard.cancel);
 }
 
-/// The reader the sources of one business ask, as long as one of them holds a figure.
+/// The reader the sources of one business ask, as long as one of them holds a figure. Another account has a reader of its own,
+/// and with it every figure is asked for again: what one person may see says nothing of the next.
 final _readerProvider = Provider.autoDispose.family<_Reader, String>((ref, workspaceId) {
-  final reader = _Reader(ref.watch(waitingFiguresProvider), workspaceId);
+  final reader = _Reader(ref.watch(waitingFiguresProvider), workspaceId, () => ref.read(clockProvider).now());
+  onAccountChange(ref, ref.invalidateSelf);
   ref.onDispose(reader.close);
   return reader;
 });
 
 /// Gathers the sources that ask together into one read.
 class _Reader {
-  _Reader(this._figures, this._workspaceId);
+  _Reader(this._figures, this._workspaceId, this._now);
 
   final WaitingFigures _figures;
   final String _workspaceId;
+  final DateTime Function() _now;
 
-  /// The sources that have asked before: they ask again because something changed.
-  final _asked = <String>{};
+  /// The sources that have asked before, with the last time they did: they ask again because something changed.
+  final _asked = <String, DateTime>{};
+
+  /// When [source] last asked; null where it has not.
+  DateTime? askedAt(String source) => _asked[source];
 
   /// The read to come: who is in it, and the answer they wait for.
   ({Set<String> sources, Completer<WaitingAnswer?> answer})? _next;
@@ -82,7 +103,8 @@ class _Reader {
   /// The answer of the next read, which [source] is part of. The first figures of a page go out at once; one that is read
   /// again waits [waitingFiguresTogether] for the others of the same change.
   Future<WaitingAnswer?> ask(String source) {
-    final again = !_asked.add(source);
+    final again = _asked.containsKey(source);
+    _asked[source] = _now();
     if (_next == null) {
       _next = (sources: {}, answer: Completer());
       _timer = Timer(again ? waitingFiguresTogether : Duration.zero, _send);
