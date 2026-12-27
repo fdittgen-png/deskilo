@@ -10066,6 +10066,7 @@ What you sell at the till is not part of the check yet. Beside the result, also 
 - Five parts are checked: **Customer balances**, **Entries in the books**, **Provider payments**, **Standing checks** and **Sent to the accountant**. The period adds up only when all five do.
 - **Not checked** means that a part could not be read. It never means that the part is right. Run the check again, or choose a shorter period.
 - **Known and correct** lists what looks unusual and is right, such as a tax that belongs to another month.
+- **To be clarified** lists what somebody has to choose or to ask, such as a payment provider whose fees have no choice yet. It is not counted as a difference.
 - **Not recorded** beside **Sent to the accountant** means that accounting periods and accounting systems are both switched off. It is a setting, not an error.
 - The check also names an invoice when a closed period holds another amount received than the payments of those days. You decide: reopen the period with a reason and export it again, or have your accountant book the difference in an open period. Too much in the closed period: customers debit, bank credit. Too little: the other way round.
 - A payment you approve after its month was closed is booked on the day of the approval. Its text in the books names the day the money came in.
@@ -10127,7 +10128,7 @@ You keep the books in DesKilo, or your accountant does, and you want the files o
 
 **Steps**
 
-1. Open [Books](https://fdittgen-png.github.io/deskilo/#/money/accounting/chart) under **Cash & accounting**, or from its card on the **Master data** page. The page shows three steps with their state and opens at the first one to do. With several sites, pick the site in the bar.
+1. Open [Books](https://fdittgen-png.github.io/deskilo/#/money/accounting/chart) under **Cash & accounting**, or from its card on the **Master data** page. The page shows four steps with their state and opens at the first one to do. With several sites, pick the site in the bar.
 2. Answer **Who keeps your books?**: **I do, here** or **My accountant does**. The issuer, the currency and the start of the year are filled in; **Change** shows them. **I do, here** also adds the suggested accounts.
 3. Under **Accounts**, tap **Add an account**, or tap an account to edit it. Under **Entry kinds**, tap **Change** beside a kind, pick the account and the day it holds from, and save.
 4. Under **Journals and export**, tap a file. A file that cannot be made says why, with a button to the step that puts it right.
@@ -10139,6 +10140,31 @@ You keep the books in DesKilo, or your accountant does, and you want the files o
 - No journal is written while the books hold none of the year's documents: the page says how many are missing.
 - Once an entry kind books to an account, its code, type and postings stay as they are. An account no entry kind uses can be removed.
 - A change holds from its day and rewrites nothing booked before.
+
+<!-- anchor: user.money.accounting.provider-fees -->
+### Fees of payment providers
+
+**Audience:** Owner · Billing administrator
+
+A payment provider keeps a fee from each payment. You say once for each provider how that fee is taxed, and the books follow.
+
+**Steps**
+
+1. Open [Books](https://fdittgen-png.github.io/deskilo/#/money/accounting/chart) and choose **Fees of payment providers**. A provider without a choice shows **Open**.
+2. Tap the provider and choose one of the three kinds. The contract or the provider's invoice tells you which.
+3. Check the day under **Holds from** and save. The app proposes the first day whose books are open.
+
+**Good to know**
+
+- **Service from abroad, VAT owed by us**: the VAT is added to the fee, owed and deducted.
+- **With VAT on the provider's invoice**: the VAT is contained in the fee. The expense is the fee without the VAT.
+- **Free of VAT**: the whole fee is an expense.
+- A business that charges no VAT posts every fee as an expense without VAT, whatever is chosen. When the business starts or stops charging VAT, each fee follows the status of its own day.
+- Until you choose, the fee counts as a service from abroad, and the check of a period names the provider.
+- A later choice leaves the earlier days as they are. A day in or before a closed period is refused. Months that were closed or exported before this choice existed keep their figures.
+- Fees in another currency than your books are not posted. The check of a period names the provider and the amount.
+
+**See also:** [Does the period add up?](#does-the-period-add-up) · [The books](#the-books)
 
 <!-- anchor: user.invoicing.records-location -->
 ### Where the records are kept

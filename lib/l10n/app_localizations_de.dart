@@ -10248,6 +10248,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get booksStepExport => 'Journale und Export';
 
   @override
+  String get booksStepFees => 'Gebühren der Zahlungsanbieter';
+
+  @override
   String get booksStepKeeper => 'Wer die Bücher führt';
 
   @override
@@ -42424,6 +42427,21 @@ class AppLocalizationsDe extends AppLocalizations {
       'Die Prüfung konnte nicht gelesen werden. Führen Sie sie erneut aus oder wählen Sie einen kürzeren Zeitraum.';
 
   @override
+  String periodCheckFeeKindMissing(String provider, String amount) {
+    return '$provider: Wie die Gebühren besteuert werden, ist noch nicht gewählt. Bis dahin gelten $amount als Leistung aus dem Ausland.';
+  }
+
+  @override
+  String periodCheckFeeOtherCurrency(String provider, String amount) {
+    return '$provider hat $amount an Gebühren einbehalten. Sie stehen nicht in den Büchern, weil die Bücher in einer anderen Währung geführt werden.';
+  }
+
+  @override
+  String periodCheckFeeVatToCheck(String amount) {
+    return 'Gebühren für Leistungen aus dem Ausland an Tagen ohne Umsatzsteuer: $amount. Mit Ihrer Steuerberatung zu prüfen.';
+  }
+
+  @override
   String get periodCheckIntro =>
       'Vergleicht, was Kunden am Anfang schuldeten, was sich bewegt hat und was sie am Ende schulden. Es wird nur angezeigt, nichts geändert.';
 
@@ -42611,6 +42629,9 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get periodCheckTitle => 'Geht der Zeitraum auf?';
+
+  @override
+  String get periodCheckToClear => 'Zu klären';
 
   @override
   String periodCheckUnchanged(String when) {
@@ -46507,6 +46528,85 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get provenanceWorkspaceSetting => 'Einstellung des Raums';
+
+  @override
+  String providerFeeChoice(String kind, String day) {
+    return '$kind, ab $day';
+  }
+
+  @override
+  String get providerFeeDayClosed =>
+      'Die Bücher dieses Tages sind abgeschlossen. Wählen Sie einen späteren Tag.';
+
+  @override
+  String providerFeeDayClosedTo(String day) {
+    return 'Die Bücher sind bis $day abgeschlossen. Wählen Sie einen späteren Tag.';
+  }
+
+  @override
+  String providerFeeFirstOpenDay(String day) {
+    return 'Der erste Tag mit offenen Büchern ist der $day. Frühere Tage bleiben, wie sie sind.';
+  }
+
+  @override
+  String get providerFeeKindMissing =>
+      'Wählen Sie, wie die Gebühr besteuert wird.';
+
+  @override
+  String get providerFeeNotChosen =>
+      'Noch nicht gewählt. Bis dahin gilt die Gebühr als Leistung aus dem Ausland.';
+
+  @override
+  String get providerFeeQuestion => 'Wie wird die Gebühr besteuert?';
+
+  @override
+  String get providerFeeReverseCharge =>
+      'Leistung aus dem Ausland, Umsatzsteuer schulden wir';
+
+  @override
+  String get providerFeeReverseChargeEffect =>
+      'Die Umsatzsteuer kommt zur Gebühr hinzu, wird geschuldet und abgezogen.';
+
+  @override
+  String providerFeeSaved(String provider, String kind, String day) {
+    return '$provider: $kind, ab $day';
+  }
+
+  @override
+  String providerFeeTaskTitle(String provider) {
+    return 'Gebühr von $provider';
+  }
+
+  @override
+  String get providerFeeUnknownKind =>
+      'Eine Wahl, die diese Version der App nicht kennt';
+
+  @override
+  String get providerFeeVatFree => 'Ohne Umsatzsteuer';
+
+  @override
+  String get providerFeeVatFreeEffect =>
+      'Die ganze Gebühr ist Aufwand, ohne Umsatzsteuer.';
+
+  @override
+  String get providerFeeVatOnInvoice =>
+      'Mit Umsatzsteuer auf der Rechnung des Anbieters';
+
+  @override
+  String get providerFeeVatOnInvoiceEffect =>
+      'Die Umsatzsteuer ist in der Gebühr enthalten und wird abgezogen.';
+
+  @override
+  String get providerFeesIntro =>
+      'Ein Zahlungsanbieter behält von jeder Zahlung eine Gebühr ein. Geben Sie für jeden an, wie die Gebühr besteuert wird. Das steht im Vertrag oder auf der Rechnung des Anbieters.';
+
+  @override
+  String get providerFeesNoVat =>
+      'Dieses Geschäft berechnet keine Umsatzsteuer. Jede Gebühr wird deshalb ohne Umsatzsteuer als Aufwand gebucht, gleich was Sie wählen. Die Gebühren für Leistungen aus dem Ausland nennt die Prüfung eines Zeitraums, für Ihre Steuerberatung.';
+
+  @override
+  String get providerFeesNone =>
+      'Noch kein Zahlungsanbieter. Sobald Sie Zahlungen über einen annehmen, steht er hier.';
 
   @override
   String get publicHolidaysAction => 'Feiertage hinzufügen';

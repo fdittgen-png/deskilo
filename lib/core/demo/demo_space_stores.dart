@@ -33,6 +33,7 @@ import 'data/lease_commitment_repository.dart';
 import 'data/money/demo_customer_statement.dart';
 import 'data/money/demo_payment_apply.dart' show demoStillDue;
 import 'data/premises_lease_repository.dart';
+import 'data/provider_fee_repository.dart';
 import 'data/purchase_order_repository.dart';
 import 'data/purchase_repository.dart';
 import 'data/room_rental_repository.dart';
@@ -137,6 +138,13 @@ class DemoSpaceStores {
   final FakeBankStatementRepository bank;
   final FakeBookProfileRepository books;
   final FakeBookPeriodRepository periods;
+
+  /// How the fees of the space's payment providers are taxed.
+  late final FakeProviderFeeRepository providerFees = FakeProviderFeeRepository(
+    today: fixture.seededAt,
+    connected: () => fixture.space(key).money.paymentProviders,
+    periods: periods,
+  );
   final FakeAccountingConnectionRepository accounting;
   final DemoSpaceBooks figures;
 

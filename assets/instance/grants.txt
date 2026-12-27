@@ -335,6 +335,7 @@ profile_birthdays authenticated update
 profiles authenticated select
 profiles authenticated update
 provenance_envelopes authenticated select
+provider_fee_kinds authenticated select
 provider_payouts authenticated select
 provider_settlement_costs authenticated select
 provider_settlement_reviews authenticated select
@@ -613,6 +614,7 @@ workspace_template_applications authenticated select
 workspace_template_grants authenticated select
 workspace_templates authenticated select
 workspace_units authenticated select
+workspace_vat_statuses authenticated select
 workspaces authenticated delete
 workspaces authenticated select
 workspaces authenticated update

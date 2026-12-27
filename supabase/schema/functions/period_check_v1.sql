@@ -40,7 +40,8 @@ begin
       v_section := case v_name
         when 'receivables' then public.period_check_receivables(p_workspace_id, p_issuer_site_id, v_a, v_b)
         when 'postings' then public.period_check_postings(p_workspace_id, p_issuer_site_id, p_from, p_to, v_tz, v_utc_days)
-        when 'provider' then public.period_check_provider(p_workspace_id, v_a, v_b)
+        when 'provider' then public.period_check_fees(public.period_check_provider(p_workspace_id, v_a, v_b),
+                                                      p_workspace_id, p_issuer_site_id, p_from, p_to)
         when 'checks' then public.period_check_checks(p_workspace_id, v_a, v_b)
         else public.period_check_exports(p_workspace_id, p_issuer_site_id, p_from, p_to, v_tz, v_utc_days) end;
     exception
