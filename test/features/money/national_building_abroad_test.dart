@@ -313,6 +313,30 @@ void main() {
       );
     });
 
+    test('a sale at a zero rate and goods delivered inside the Union name one cause in Verifactu and in the SII', () {
+      final zero = abroadInvoice('ES', 'ES', [abroadLine(10000, category: 'Z')]);
+      expect(_verifactu(zero), ['02 E2 100.00']);
+      expect(_siiOperations(zero), (keys: ['02'], operations: ['DesgloseFactura E2 100.00']).asMatcher);
+      for (final category in ['K', uncl5305ReverseCharge]) {
+        final delivered = abroadInvoice('ES', 'DE', [abroadLine(10000, category: category, supply: 'goods')]);
+        expect(_verifactu(delivered), ['01 E5 100.00'], reason: category);
+        expect(_siiOperations(delivered), (keys: ['01'], operations: ['Entrega E5 100.00']).asMatcher, reason: category);
+        expect(_siiSchemaFault(_siiXml(delivered)), isNull, reason: category);
+      }
+    }, skip: _hasXmllint() ? false : 'xmllint is not installed');
+
+    test('goods beside a service for one customer in the Union keep a cause each', () {
+      final both = abroadInvoice('ES', 'DE', [abroadLine(10000, supply: 'goods'), abroadLine(4000)]);
+      expect(_verifactu(both), ['01 N2 40.00', '01 E5 100.00']);
+      expect(_siiOperations(both), (keys: ['01'], operations: ['PrestacionServicios 40.00', 'Entrega E5 100.00']).asMatcher);
+    });
+
+    test('goods under a reverse charge at home are owed by the customer', () {
+      final sold = abroadInvoice('ES', 'ES', [abroadLine(10000, supply: 'goods')]);
+      expect(_verifactu(sold), ['01 S2 0.00 0.00 100.00']);
+      expect(_sii(sold), (subject: ['S2'], elsewhere: <String>[]).asMatcher);
+    });
+
     test('exported goods stay out of the 347, as exports do', () {
       final sold = abroadInvoice('ES', 'ES', [_exported(900000)]);
       expect(modelo347Lines([sold], year: 2027, reference: ActiveTaxReference.current, immediateSupply: false)!.lines, isEmpty);

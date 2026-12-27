@@ -13,23 +13,6 @@ const _verifactuNamespace =
     'https://www2.agenciatributaria.gob.es/static_files/common/internet/'
     'dep/aplicaciones/es/aeat/tike/cont/ws/SuministroInformacion.xsd';
 
-/// Whether [total] is not subject to Spanish VAT for a buyer in [buyerCountry]: outside the scope, or a service or work on a
-/// building located outside the territory, by the table the SII reads ([esOperationOf]). Goods under a reverse charge are no
-/// service and keep their entry.
-bool _notSubject(RegisterVatLine total, String buyerCountry) =>
-    total.category == 'O' ||
-    (total.nature != SupplyNature.goods &&
-        esOperationOf(total.category, buyerCountry, nature: total.nature).qualification == 'N2');
-
-/// The cause and the regime key of [total] where it is exempt: an operation exempt at home (art. 20 LIVA), or goods exported
-/// outside the Union, by the table the SII reads ([esOperationOf]). Null for everything else.
-({String cause, String key})? _exemption(RegisterVatLine total, String buyerCountry) {
-  if (total.category == 'E') return (cause: 'E1', key: '01');
-  if (total.category != 'G') return null;
-  final operation = esOperationOf(total.category, buyerCountry, nature: total.nature);
-  return operation.exemption.isEmpty ? null : (cause: operation.exemption, key: operation.key);
-}
-
 /// The software that produced the record (SistemaInformatico). The
 /// producer's NIF is the software maker's, which an instance operator
 /// states in its connector configuration.
@@ -107,40 +90,23 @@ String verifactuRecordXml(
         'sum1:Desglose',
         nest: () {
           for (final t in r.breakdown) {
-            final exemption = _exemption(t, r.buyerCountry);
+            // the table of the SII, so that both name one cause
+            final op = esOperationOf(t.category, r.buyerCountry, nature: t.nature);
             b.element(
               'sum1:DetalleDesglose',
               nest: () {
                 el('Impuesto', '01');
-                el('ClaveRegimen', exemption?.key ?? '01');
-                switch (t.category) {
-                  case _ when exemption != null:
-                    // Exempt: no rate and no tax.
-                    el('OperacionExenta', exemption.cause);
-                    el(
-                      'BaseImponibleOimporteNoSujeto',
-                      verifactuAmount(t.netCents),
-                    );
-                  case _ when _notSubject(t, r.buyerCountry):
-                    // Outside the scope: the amount is "no sujeto", with no rate and no tax.
-                    el('CalificacionOperacion', 'N2');
-                    el(
-                      'BaseImponibleOimporteNoSujeto',
-                      verifactuAmount(t.netCents),
-                    );
-                  default:
-                    // S1 taxed by the seller; S2 the customer reverse-charges.
-                    el(
-                      'CalificacionOperacion',
-                      t.category == 'AE' ? 'S2' : 'S1',
-                    );
-                    el('TipoImpositivo', t.percent.toStringAsFixed(2));
-                    el(
-                      'BaseImponibleOimporteNoSujeto',
-                      verifactuAmount(t.netCents),
-                    );
-                    el('CuotaRepercutida', verifactuAmount(t.vatCents));
+                el('ClaveRegimen', op.key);
+                if (op.exemption.isNotEmpty) {
+                  el('OperacionExenta', op.exemption);
+                } else {
+                  el('CalificacionOperacion', op.qualification);
                 }
+                // Only what is subject and not exempt states a rate and a tax (S1 the seller's, S2 the customer's).
+                final stated = op.exemption.isEmpty && op.qualification.startsWith('S');
+                if (stated) el('TipoImpositivo', t.percent.toStringAsFixed(2));
+                el('BaseImponibleOimporteNoSujeto', verifactuAmount(t.netCents));
+                if (stated) el('CuotaRepercutida', verifactuAmount(t.vatCents));
               },
             );
           }
