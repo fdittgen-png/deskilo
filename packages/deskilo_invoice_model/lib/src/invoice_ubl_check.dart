@@ -8,6 +8,7 @@ import 'national_invoice_rules.dart';
 import 'payment_reference_rules.dart';
 import 'swiss_qr_bill.dart';
 import 'vat_compliance.dart';
+import 'vat_rate.dart';
 import 'vat_regime.dart';
 /// One thing standing between this invoice and a VALID EN 16931 file.
 ///
@@ -16,7 +17,7 @@ import 'vat_regime.dart';
 /// — in its own words, before the file leaves the phone. Exporting an XML
 /// that a platform silently rejects is worse than not exporting at all.
 enum EInvoiceGap {
-  /// The workspace charges VAT but the invoice carries NO breakdown —
+  /// The workspace charges VAT but the invoice shows none and does not say why —
   /// either it was issued before VAT management (0072) or no rate was
   /// configured when it was. Declaring a zero tax the seller does owe is
   /// worse than refusing, so this blocks; adding the rates and issuing a
@@ -186,9 +187,22 @@ List<EInvoiceGap> _sellerIdentityGaps(
 }
 
 /// Whether [invoice] shows no VAT where it should. A credit note of a total of
-/// zero lacks none: it gives as much VAT back as it takes.
-bool _lacksVat(Invoice invoice) =>
-    invoice.vatCents == 0 && !(invoice.isCreditNote && invoice.totalCents == 0);
+/// zero lacks none: it gives as much VAT back as it takes. Neither does a
+/// document each of whose amounts says why it bears no VAT.
+bool _lacksVat(Invoice invoice, InvoiceParty buyer) =>
+    invoice.vatCents == 0 &&
+    !(invoice.isCreditNote && invoice.totalCents == 0) &&
+    (invoice.vatTotals.isEmpty || !invoice.vatTotals.every((t) => _saysWhyNoVat(t, buyer)));
+
+/// Whether [total] states why it bears no VAT: the customer owes it, the supply
+/// is outside the Union, or it is exempt with a reason, its own or the one
+/// [buyer] gave. An exempt total without a reason is what the server also
+/// writes when no rate was set up, so it says nothing.
+bool _saysWhyNoVat(InvoiceVatTotal total, InvoiceParty buyer) => switch (total.category) {
+  'AE' || 'G' => true,
+  'E' => total.exemptionReason.trim().isNotEmpty || buyer.taxExemptionReason.trim().isNotEmpty,
+  _ => false,
+};
 
 /// What keeps [invoice] from leaving as a structured document, between [seller] and [buyer] as it names them.
 EInvoiceReadiness checkEInvoiceReadiness({
@@ -205,9 +219,8 @@ EInvoiceReadiness checkEInvoiceReadiness({
   final regime = vatRegimeFromWire(seller.vatRegime);
   final stated = invoice.statedLines;
   return EInvoiceReadiness([
-    // A VAT-charging seller must show tax. With the breakdown present the
-    // document is as valid as any other — that is the whole point of 0072.
-    if (regime == VatRegime.vatRegistered && _lacksVat(invoice))
+    // A VAT-charging seller must show tax, or say why there is none.
+    if (regime == VatRegime.vatRegistered && _lacksVat(invoice, buyer))
       EInvoiceGap.vatNotSupported,
     ..._sellerIdentityGaps(seller, regime, account.national),
     if (seller.country.isEmpty) EInvoiceGap.missingSellerCountry,
