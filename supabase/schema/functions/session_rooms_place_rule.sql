@@ -8,22 +8,23 @@ CREATE OR REPLACE FUNCTION public.session_rooms_place_rule()
 AS $function$
 declare
   v_ours boolean;
+  v_resource text;
 begin
   if new.place_id is null then return new; end if;
   if new.place_kind = 'seat' then
-    raise exception 'a class room is an office, a table or a level, never a seat' using errcode = 'DKO01',
-          detail = 'place_seat';
+    select s.resource_kind into v_resource from public.seats s where s.id = new.place_id and s.workspace_id = new.workspace_id;
+    if v_resource <> 'room' then
+      -- the seat of these words is one to sit on; the app says it in the reader's language by the detail
+      raise exception 'a class room is an office, a table or a level, never a seat' using errcode = 'DKO01', detail = 'place_seat';
+    end if;
+    v_ours := v_resource is not null;
+  else
+    v_ours := exists (select 1 from public.place_path(new.workspace_id, new.place_kind, new.place_id, null) p where p.id = new.place_id);
   end if;
-  -- (a CASE inside an IF condition would end the condition at its first THEN)
-  v_ours := case new.place_kind
-              when 'desk' then exists (select 1 from public.desks d where d.id = new.place_id and d.workspace_id = new.workspace_id)
-              when 'office' then exists (select 1 from public.offices o where o.id = new.place_id and o.workspace_id = new.workspace_id)
-              when 'level' then exists (select 1 from public.levels l where l.id = new.place_id and l.workspace_id = new.workspace_id)
-            end;
-  if not coalesce(v_ours, false) then
+  if not v_ours then
     raise exception 'a room is a place of its own business' using errcode = 'DKO01', detail = 'place_unknown';
   end if;
-  -- #4719 the bookings that meet the room's classes are listed by session_room_place_clashes_v1, never refused here
+  -- the bookings that meet the room's classes are listed by session_room_place_clashes_v1, never refused here
   return new;
 end;
 $function$

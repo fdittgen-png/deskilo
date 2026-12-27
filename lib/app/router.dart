@@ -23,8 +23,10 @@ import 'entry_intents.dart';
 import 'entry_resumption.dart';
 import 'format_surface_sync.dart';
 import 'not_found/not_found_page.dart';
+import 'open_rights.dart';
 import 'opening_route.dart';
 import 'page_routes.dart';
+import 'page_waits.dart';
 import 'resume_places.dart';
 import 'route_classes.dart' show kDefaultHome;
 import 'route_env.dart';
@@ -89,6 +91,7 @@ GoRouter router(Ref ref) {
       keeper.reasking = true;
       reaskRedirect(router);
       keeper.reasking = false;
+      if (ref.read(openRightsProvider).whole) ref.read(pageWaitsProvider).settle(router);
       // Whoever may stay where they already are has arrived there only now.
       if (router.routerDelegate.currentConfiguration.isNotEmpty) spendOnArrival(router, ref);
     });
@@ -129,7 +132,9 @@ GoRouter router(Ref ref) {
     // Where a cold start goes, once it is known (resume_places.dart).
     ..listen(startPlaceProvider, (_, _) => reask())
     // The start page of whoever waits for it (route_env.dart).
-    ..listen(startPageProvider, (_, _) => reask());
+    ..listen(startPageProvider, (_, _) => reask())
+    // Whoever was asked for a right before it was known (page_waits.dart).
+    ..listen(openRightsProvider, (_, _) => reask());
 
   // #3065 — a screen opened with push shows its own address, so reload and
   // Back return to it and it can be shared.

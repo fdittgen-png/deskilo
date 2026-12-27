@@ -4379,6 +4379,8 @@ Ouvrez **Stock → Paramétrage → Emplacements**. Un emplacement a un niveau :
 
 Chaque emplacement a une **adresse**, écrite avec les codes de ses parents : `MAIN-SALES-A03-B02-S4` est le magasin principal, la surface de vente, l’allée 3, la travée 2, l’étagère 4. Le code d’un emplacement doit seulement différer de ses voisins sous le même parent : chaque travée peut avoir son étagère `S4`. Renommez un emplacement et les adresses en dessous suivent. Saisissez une partie d’une adresse, un nom ou un code-barres dans la recherche pour trouver un emplacement. Un emplacement est lu par son adresse partout où il apparaît : dans le stock, les mouvements, le trajet d’un transfert et les emplacements qu’un déplacement propose. **Imprimer les étiquettes** crée un PDF des emplacements affichés, une étiquette chacun : l’adresse en grand, le nom dessous et un code-barres (celui de l’emplacement, sinon son adresse) qu’un scan retrouve.
 
+**Où il se trouve** indique dans quelle partie du bâtiment est un emplacement : un étage, une salle ou une table de votre plan, par exemple le placard du studio. Un emplacement qui n’est dans aucun autre peut aussi se trouver sur un site entier. Un emplacement placé dans un autre se trouve là où est celui-ci, tant que vous n’en choisissez pas un pour lui. Si un lieu du plan porte le même nom, le formulaire le propose et un toucher suffit. La liste montre où se trouve chaque emplacement. Cela ne déplace aucune marchandise et ne donne aucun droit. Une entreprise sans plan n’est pas interrogée.
+
 **Bon à savoir**
 - Un site indique s’il **reçoit des fournisseurs** ; désactivé, les marchandises n’y arrivent que par transfert depuis un autre site.
 - Un emplacement sous un site est **prélèvement** (en rayon) ou **réserve** (surstock) ; c’est un conseil, jamais une quantité.
@@ -5743,6 +5745,7 @@ Vous tenez les salles où se donnent vos séances : leur type et le nombre de pe
 - La carte apparaît quand la fonction **Cours et rendez-vous** est active et que vous pouvez gérer les prestations.
 - Deux salles en service ne portent jamais le même nom. Une salle n'est jamais supprimée : retirez-la, et rétablissez-la depuis la liste des retirées.
 - Le **Type de salle** est rapproché du type de salle demandé par une prestation ; laissez-le vide pour tout type. Choisissez-en un dans la liste ou créez-en un autre avec **Nouveau type** ; deux graphies du même mot sont un seul type.
+- **Cette salle est un espace** indique quel étage, quelle salle, quelle table ou quelle **Salle de réunion** de votre plan elle est ; un cours dans cette salle et une réservation de ce lieu ne se chevauchent alors jamais.
 
 **Voir aussi:** [Intervenants](help:user.sessions.practitioners)
 

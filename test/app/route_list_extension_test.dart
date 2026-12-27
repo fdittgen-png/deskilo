@@ -3,6 +3,7 @@
 // #2493 — the demonstration that a route is one GoRoute and one RouteAccess
 // in a list: a throwaway list, written here and never registered in
 // router.dart, is opened only as its declaration says.
+import 'package:deskilo/app/open_rights.dart';
 import 'package:deskilo/app/route_access.dart';
 import 'package:deskilo/app/route_env.dart';
 import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
@@ -41,6 +42,7 @@ Future<String> _land(
     overrides: [
       enabledFeaturesSyncProvider.overrideWithValue(features),
       myPermissionsProvider.overrideWithValue(permissions),
+      openRightsProvider.overrideWithValue((business: true, whole: true, error: null)),
     ],
   );
   addTearDown(container.dispose);

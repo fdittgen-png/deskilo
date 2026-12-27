@@ -6,20 +6,8 @@ CREATE OR REPLACE FUNCTION public.purchase_resource_site(p_workspace_id uuid, p_
  STABLE SECURITY DEFINER
  SET search_path TO 'public'
 AS $function$
-  select true, x.site_id from (
-    select lv.site_id from public.levels lv
-     where p_kind = 'level' and lv.id = p_id and lv.workspace_id = p_workspace_id
-    union all
-    select lv.site_id from public.offices o join public.levels lv on lv.id = o.level_id
-     where p_kind = 'office' and o.id = p_id and o.workspace_id = p_workspace_id
-    union all
-    select lv.site_id from public.desks d join public.offices o on o.id = d.office_id
-      join public.levels lv on lv.id = o.level_id
-     where p_kind = 'desk' and d.id = p_id and d.workspace_id = p_workspace_id
-    union all
-    select lv.site_id from public.seats s join public.desks d on d.id = s.desk_id
-      join public.offices o on o.id = d.office_id join public.levels lv on lv.id = o.level_id
-     where p_kind = 'seat' and s.id = p_id and s.workspace_id = p_workspace_id
-  ) x
-  limit 1;
+  select true, l.site_id
+    from public.place_chain(p_kind, p_id) c
+    join public.levels l on l.id = c.id and l.workspace_id = p_workspace_id
+   where c.kind = 'level'
 $function$

@@ -34,6 +34,7 @@ import '../data/money/demo_consumed_goods.dart';
 import '../data/money/demo_delivery_store.dart';
 import '../data/money/demo_goods_delivery.dart' show DemoGoodsDelivery, demoGoodsDeliveryOf;
 import '../demo_fixture.dart';
+import '../demo_plan_places.dart';
 import '../demo_space_orders.dart'
     show demoCustomerCodes, demoCustomerOrders, demoPromisedGoods, seedDemoOrderDelivery;
 import '../demo_space_pick.dart';
@@ -102,7 +103,7 @@ class DemoStock {
           if (s.active) (id: s.id, name: s.name),
       ],
     );
-    config = DemoStockConfigCommands(id, candidates: candidates)
+    config = DemoStockConfigCommands(id, candidates: candidates, plan: () => demoPlanPlaces(fixture.space(key), key))
       // an article may be of any supplier the business buys from
       ..purchasing = fixture.stores.at(key).buying.suppliers;
     ledger = DemoStockLedger(

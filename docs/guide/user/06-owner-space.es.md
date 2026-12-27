@@ -706,6 +706,7 @@ Lleva las salas donde se dan sus sesiones: su tipo y cuántas personas caben en 
 - La tarjeta aparece cuando la función **Clases y citas** está activa y puede gestionar los servicios.
 - Dos salas en uso nunca comparten nombre. Una sala nunca se borra: retírela y recupérela desde la lista de retiradas.
 - El **Tipo de sala** se compara con el tipo de sala que pide un servicio; déjelo vacío para cualquiera. Elija uno de la lista o cree otro con **Nuevo tipo**; dos formas de escribir la misma palabra son un solo tipo.
+- **Esta sala es un espacio** indica qué planta, sala, mesa o **Sala de reuniones** de su plano es; una clase en ella y una reserva de ese lugar no se solapan nunca.
 
 **Véase también:** [Profesionales](help:user.sessions.practitioners)
 

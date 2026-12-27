@@ -110,6 +110,13 @@ enum StockRefusal {
   /// A save of an item changes a value without saying what the person saw there: only a request put together wrongly does.
   seenMissing('seen_missing'),
   siteUnknown('site_unknown'),
+
+  /// Where a storage place stands: sent without its kind or its place, of a kind the server does not know, a whole site
+  /// for a place that is inside another, or a place that is not on the plan.
+  standsHalf('stands_half'),
+  standsKindUnknown('stands_kind_unknown'),
+  standsSiteInside('stands_site_inside'),
+  standsUnknown('stands_unknown'),
   stockOnHand('stock_on_hand'),
   stockWithoutVariant('stock_without_variant'),
   supplierForeign('supplier_foreign'),
