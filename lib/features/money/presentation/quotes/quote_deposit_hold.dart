@@ -70,7 +70,7 @@ class QuoteDepositHold extends ConsumerWidget {
           if (_cancelHelps && depositCreditOffered(ref))
             OutlinedButton(
               key: ValueKey('$keys-deposit-credit'),
-              onPressed: enabled ? () => _take(ref, () => creditDeposit(context, ref, invoice, invoices)) : null,
+              onPressed: enabled ? () => _take(ref, () => credit(context, ref, invoice, invoices)) : null,
               child: Text(l10n.depositHoldCancel),
             ),
         ],
@@ -109,6 +109,16 @@ class QuoteDepositHold extends ConsumerWidget {
     await saved.readAgain();
     await onReturned();
   }
+
+  /// Opens the credit note of [invoice] against [all], filled with everything that is left of it.
+  static Future<void> credit(BuildContext context, WidgetRef ref, Invoice invoice, Iterable<Invoice> all) async {
+    if (!_creditOn(ref.read(enabledFeaturesSyncProvider)) &&
+        !(await ref.read(creditNotesSwitchOnProvider)?.call(context, ref) ?? false)) {
+      return;
+    }
+    if (!context.mounted) return;
+    await InvoiceCreditNoteSheet(context, invoice, all, whole: true).show();
+  }
 }
 
 /// Whether a credit note can be made: they are on, or can be switched on right here.
@@ -117,13 +127,3 @@ bool depositCreditOffered(WidgetRef ref) =>
 
 /// Whether credit notes are among the [features] that are on.
 bool _creditOn(Set<WorkspaceFeature> features) => features.contains(WorkspaceFeature.invoiceCreditNotes);
-
-/// Opens the credit note of [invoice] against [all], filled with everything that is left of it.
-Future<void> creditDeposit(BuildContext context, WidgetRef ref, Invoice invoice, Iterable<Invoice> all) async {
-  if (!_creditOn(ref.read(enabledFeaturesSyncProvider)) &&
-      !(await ref.read(creditNotesSwitchOnProvider)?.call(context, ref) ?? false)) {
-    return;
-  }
-  if (!context.mounted) return;
-  await InvoiceCreditNoteSheet(context, invoice, all, whole: true).show();
-}

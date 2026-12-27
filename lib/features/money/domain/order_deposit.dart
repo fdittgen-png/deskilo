@@ -1,7 +1,8 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 // The deposit invoices of an order as its reader names them, and what a payment on it would make, asked before it is
 // recorded.
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
-import 'package:flutter/foundation.dart';
+import 'package:meta/meta.dart';
 
 /// One deposit invoice that stands on an order.
 @immutable

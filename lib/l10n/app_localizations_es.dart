@@ -40009,6 +40009,9 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String get orderDepositNotMade => 'La factura de anticipo no se ha emitido.';
+
+  @override
   String orderDepositOpen(String amount) {
     return '$amount pendiente';
   }

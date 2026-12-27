@@ -19691,6 +19691,7 @@ const Set<String> uiLabelKeys = {
   'orderDepositCompleteBusiness',
   'orderDepositCompleteCustomer',
   'orderDepositMake',
+  'orderDepositNotMade',
   'orderDepositPaymentHint',
   'orderDepositUnread',
   'orderDepositVatChanged',

@@ -16,5 +16,6 @@
   "orderDepositsStand": "La commande est annulée, mais ces factures d'acompte restent valables. Si l'argent est rendu, annulez-les par un avoir.",
   "orderBelowDeposits": "Le nouveau total est inférieur de {amount} aux factures d'acompte de cette commande. Annulez d'abord l'une d'elles par un avoir, puis confirmez la modification.",
   "orderDepositCompleteCustomer": "Compléter le client",
-  "orderDepositCompleteBusiness": "Compléter les informations de l'entreprise"
+  "orderDepositCompleteBusiness": "Compléter les informations de l'entreprise",
+  "orderDepositNotMade": "La facture d'acompte n'a pas été établie."
 }

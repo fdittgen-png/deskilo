@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 // What the form of an order's payment says under the amount: the deposit invoice the payment makes, what is missing for
 // it, or why the payment is refused. The server answers for each amount; an old answer never stands beside a new one.
 import 'dart:async';
@@ -6,17 +7,17 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../core/failure/app_failure.dart';
+import '../../../../core/failure/problem_report.dart' show causeUnknown;
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/navigation/routes.dart';
 import '../../../../core/theme/app_spacing.dart';
+import '../../../../core/ui/app_durations.dart';
+import '../../../../l10n/app_localizations.dart';
 import '../../domain/customer_order.dart';
 import '../standalone/standalone_missing_text.dart';
 import '../widgets/register_payment_sheet.dart';
 import 'order_text.dart';
-
-/// How long the amount must rest before the server is asked about it.
-const _rest = Duration(milliseconds: 500);
 
 /// Asks the server about each amount of one opened form and says its answer.
 class OrderPaymentDepositAnswer extends PaymentAnswer {
@@ -49,7 +50,7 @@ class OrderPaymentDepositAnswer extends PaymentAnswer {
     _said = null;
     _vatChanged = false;
     _resting?.cancel();
-    if (minor != null) _resting = Timer(first ? Duration.zero : _rest, () => unawaited(_read()));
+    if (minor != null) _resting = Timer(first ? Duration.zero : AppDurations.searchDebounce, () => unawaited(_read()));
     notifyListeners();
   }
 
@@ -81,6 +82,16 @@ class OrderPaymentDepositAnswer extends PaymentAnswer {
     super.dispose();
   }
 
+  /// The [words] for an answer that could not be read, and the button that asks again.
+  List<Widget> _unread(AppLocalizations l10n, String words, TextStyle error) => [
+    Text(words, key: const ValueKey('order-payment-deposit-unread'), style: error),
+    TextButton(
+      key: const ValueKey('order-payment-deposit-again'),
+      onPressed: askAgain,
+      child: Text(l10n.billingCustomersRetry),
+    ),
+  ];
+
   @override
   Widget view(BuildContext context) {
     if (_amount == null) return const SizedBox.shrink();
@@ -108,14 +119,8 @@ class OrderPaymentDepositAnswer extends PaymentAnswer {
       CommandRefused(refusal: Refusal(cause: final OrderRefusal refusal)) => [
         Text(orderRefusalText(l10n, refusal, format: format), key: const ValueKey('order-payment-deposit-refused'), style: error),
       ],
-      _ => [
-        Text(l10n.orderDepositUnread, key: const ValueKey('order-payment-deposit-unread'), style: error),
-        TextButton(
-          key: const ValueKey('order-payment-deposit-again'),
-          onPressed: askAgain,
-          child: Text(l10n.billingCustomersRetry),
-        ),
-      ],
+      CommandUnreached() => _unread(l10n, l10n.orderDepositUnread, error),
+      _ => _unread(l10n, causeUnknown(l10n, l10n.orderDepositUnread), error),
     };
     return Padding(
       padding: const EdgeInsets.only(top: AppSpacing.sm),

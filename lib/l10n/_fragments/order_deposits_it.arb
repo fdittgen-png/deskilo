@@ -16,5 +16,6 @@
   "orderDepositsStand": "L'ordine è annullato, ma queste fatture di acconto restano valide. Se il denaro viene restituito, le annulli con una nota di credito.",
   "orderBelowDeposits": "Il nuovo totale è inferiore di {amount} alle fatture di acconto di questo ordine. Ne annulli prima una con una nota di credito, poi confermi la modifica.",
   "orderDepositCompleteCustomer": "Completa il cliente",
-  "orderDepositCompleteBusiness": "Completa i dati dell'azienda"
+  "orderDepositCompleteBusiness": "Completa i dati dell'azienda",
+  "orderDepositNotMade": "La fattura di acconto non è stata emessa."
 }

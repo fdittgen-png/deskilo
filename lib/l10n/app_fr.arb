@@ -20967,6 +20967,7 @@
   "orderDepositLine": "{amount}, dont {vat} de TVA",
   "orderDepositMake": "Établir la facture d'acompte",
   "orderDepositMissingFor": "{amount} reçus. La facture d'acompte n'est pas encore établie, car il manque : {missing}.",
+  "orderDepositNotMade": "La facture d'acompte n'a pas été établie.",
   "orderDepositOpen": "{amount} restant dû",
   "orderDepositPaymentHint": "Une fois confirmé, le paiement reçoit sa propre facture d'acompte. La facture finale la déduit.",
   "orderDepositUnpaidNamed": "La facture d'acompte {number} de cette commande n'est pas payée : {amount} restent dus. Le paiement s'enregistre sur cette facture.",

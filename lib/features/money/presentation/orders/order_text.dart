@@ -5,6 +5,7 @@
 // customers' names are said as the quotes say them (quote_text.dart).
 import 'package:flutter/material.dart';
 
+import '../../../../core/failure/problem_report.dart' show causeUnknown;
 import '../../../../core/i18n/app_format.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
@@ -262,7 +263,8 @@ String _prepaidRefusalText(AppLocalizations l10n, OrderRefusal refusal, AppForma
     OrderRefusalKind.depositUnpaid => l10n.orderDepositUnpaidNamed(refusal.missing.firstOrNull ?? '', amount),
     OrderRefusalKind.depositVatChanged => l10n.orderDepositVatChanged,
     OrderRefusalKind.belowDeposits => l10n.orderBelowDeposits(amount),
-    _ => l10n.orderAdvanceTooHigh(amount),
+    OrderRefusalKind.advanceTooHigh => l10n.orderAdvanceTooHigh(amount),
+    _ => causeUnknown(l10n, l10n.orderDepositNotMade),
   };
 }
 

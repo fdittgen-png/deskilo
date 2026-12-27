@@ -16,5 +16,6 @@
   "orderDepositsStand": "El pedido está cancelado, pero estas facturas de anticipo siguen vigentes. Si se devuelve el dinero, anúlelas con una factura rectificativa.",
   "orderBelowDeposits": "El nuevo total queda {amount} por debajo de las facturas de anticipo de este pedido. Anule primero una de ellas con una factura rectificativa y confirme después el cambio.",
   "orderDepositCompleteCustomer": "Completar el cliente",
-  "orderDepositCompleteBusiness": "Completar los datos de la empresa"
+  "orderDepositCompleteBusiness": "Completar los datos de la empresa",
+  "orderDepositNotMade": "La factura de anticipo no se ha emitido."
 }

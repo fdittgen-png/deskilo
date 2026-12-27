@@ -144,17 +144,17 @@ class _RegisterPaymentSheetState extends ConsumerState<_RegisterPaymentSheet> {
     super.didChangeDependencies();
     // heard only after the first amount was told, which must not rebuild while the sheet is being built
     widget.target?.answer?.amountChanged(_cents);
-    if (!_listening) widget.target?.answer?.addListener(_answered);
+    if (!_listening) widget.target?.answer?.addListener(_changed);
     _listening = true;
   }
 
-  /// What is said under the amount changed, and with it whether the payment may be recorded.
-  void _answered() => setState(() {});
+  /// The amount or what is said under it changed, and with it whether the payment may be recorded.
+  void _changed() => setState(() {});
 
   @override
   void dispose() {
     widget.target?.answer
-      ?..removeListener(_answered)
+      ?..removeListener(_changed)
       ..dispose();
     _amount.dispose();
     _note.dispose();
@@ -349,8 +349,8 @@ class _RegisterPaymentSheetState extends ConsumerState<_RegisterPaymentSheet> {
                     currency: currency,
                     allowNegative: false,
                     onChanged: (_) {
-                      setState(() {});
                       target?.answer?.amountChanged(_cents);
+                      _changed();
                     },
                   ),
                   if (target?.answer case final answer?) answer.view(context),

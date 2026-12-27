@@ -53,7 +53,7 @@ bool _orderTakesDeposit(CustomerOrder order) {
 /// What More offers on [quote] about its deposit: to ask for one, where one can be asked.
 List<PageMoreEntry> quoteDepositEntries(BuildContext context, WidgetRef ref, String workspaceId, CustomerQuote quote) =>
     _quoteTakesDeposit(quote)
-    ? _askEntry(context, _depositsOn(ref), 'quote', () => showAskDeposit(context, workspaceId: workspaceId, quoteId: quote.id, subjectId: quote.subjectId))
+    ? _askEntry(context, _depositsOn(ref), 'quote', () => _showAskDepositOfQuote(context, workspaceId: workspaceId, quoteId: quote.id, subjectId: quote.subjectId))
     : const [];
 
 /// What More offers on [order] about the deposit of its quote: to ask for one, where one can be asked.
@@ -90,7 +90,7 @@ List<PageMoreEntry> _askEntry(BuildContext context, bool on, String page, Future
 
 /// Opens the sheet that asks a deposit on the quote [quoteId] of the customer [subjectId]; true when its invoice was
 /// issued and opened from here.
-Future<bool> showAskDeposit(
+Future<bool> _showAskDepositOfQuote(
   BuildContext context, {
   required String workspaceId,
   required String quoteId,
@@ -101,7 +101,7 @@ Future<bool> showAskDeposit(
 /// that knows no deposits of orders is asked for the quote's.
 Future<bool> showAskDepositOfOrder(BuildContext context, {required String workspaceId, required CustomerOrder order}) =>
     order.payment.deposits == null
-    ? showAskDeposit(context, workspaceId: workspaceId, quoteId: order.originQuoteId!, subjectId: order.subjectId)
+    ? _showAskDepositOfQuote(context, workspaceId: workspaceId, quoteId: order.originQuoteId!, subjectId: order.subjectId)
     : _showAsk(
         context,
         workspaceId: workspaceId,

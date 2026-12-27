@@ -39757,6 +39757,9 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get orderDepositNotMade => 'The deposit invoice was not made.';
+
+  @override
   String orderDepositOpen(String amount) {
     return '$amount open';
   }

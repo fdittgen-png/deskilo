@@ -40091,6 +40091,9 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String get orderDepositNotMade => 'La fattura di acconto non è stata emessa.';
+
+  @override
   String orderDepositOpen(String amount) {
     return '$amount da pagare';
   }

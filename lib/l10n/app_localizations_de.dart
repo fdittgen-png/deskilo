@@ -40151,6 +40151,10 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get orderDepositNotMade =>
+      'Die Anzahlungsrechnung wurde nicht erstellt.';
+
+  @override
   String orderDepositOpen(String amount) {
     return '$amount offen';
   }

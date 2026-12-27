@@ -61046,7 +61046,7 @@ abstract class AppLocalizations {
   /// **'Assign {amount} to this invoice'**
   String orderAssignAdvance(String amount);
 
-  /// A changed order is not confirmed: its new total is below the deposit invoices that stand, by this amount
+  /// A changed order is not confirmed: its new total is below the deposit invoices that stand, by this amount; the amount arrives formatted
   ///
   /// In en, this message translates to:
   /// **'The new total is {amount} below the deposit invoices of this order. Cancel one of them with a credit note first, then confirm the change.'**
@@ -61232,7 +61232,7 @@ abstract class AppLocalizations {
   /// **'Complete the customer'**
   String get orderDepositCompleteCustomer;
 
-  /// One deposit invoice of an order: its amount and the VAT in it
+  /// One deposit invoice of an order: its amount and the VAT in it; the amounts arrive formatted
   ///
   /// In en, this message translates to:
   /// **'{amount}, of which {vat} VAT'**
@@ -61244,13 +61244,19 @@ abstract class AppLocalizations {
   /// **'Make the deposit invoice'**
   String get orderDepositMake;
 
-  /// A payment of the order whose deposit invoice could not be made
+  /// A payment of the order whose deposit invoice could not be made; the amount arrives formatted
   ///
   /// In en, this message translates to:
   /// **'{amount} received. The deposit invoice is not made yet, because this is missing: {missing}.'**
   String orderDepositMissingFor(String amount, String missing);
 
-  /// What is still open on a deposit invoice
+  /// What did not happen, before the sentence that the cause is not known
+  ///
+  /// In en, this message translates to:
+  /// **'The deposit invoice was not made.'**
+  String get orderDepositNotMade;
+
+  /// What is still open on a deposit invoice; the amount arrives formatted
   ///
   /// In en, this message translates to:
   /// **'{amount} open'**
@@ -61262,7 +61268,7 @@ abstract class AppLocalizations {
   /// **'Once the payment is confirmed, it gets a deposit invoice of its own. The final invoice takes it off.'**
   String get orderDepositPaymentHint;
 
-  /// An unpaid deposit invoice of the order: its money is recorded there
+  /// An unpaid deposit invoice of the order: its money is recorded there; the number is a reference, the amount arrives formatted
   ///
   /// In en, this message translates to:
   /// **'The deposit invoice {number} of this order is not paid: {amount} is open. The payment is recorded on that invoice.'**
@@ -61286,13 +61292,13 @@ abstract class AppLocalizations {
   /// **'Its deposit invoice is made when the payment is confirmed.'**
   String get orderDepositWhenConfirmed;
 
-  /// Under the amount of an order payment: the deposit invoice it makes and its VAT
+  /// Under the amount of an order payment: the deposit invoice it makes and its VAT; the amounts arrive formatted
   ///
   /// In en, this message translates to:
   /// **'A deposit invoice over {amount} is made, with {vat} VAT.'**
   String orderDepositWillBeMade(String amount, String vat);
 
-  /// The same without VAT
+  /// The same without VAT; the amount arrives formatted
   ///
   /// In en, this message translates to:
   /// **'A deposit invoice over {amount} is made, without VAT.'**

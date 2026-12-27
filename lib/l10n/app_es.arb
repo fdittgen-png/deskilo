@@ -20967,6 +20967,7 @@
   "orderDepositLine": "{amount}, de los cuales {vat} de IVA",
   "orderDepositMake": "Emitir la factura de anticipo",
   "orderDepositMissingFor": "{amount} recibidos. La factura de anticipo aún no se ha emitido porque falta: {missing}.",
+  "orderDepositNotMade": "La factura de anticipo no se ha emitido.",
   "orderDepositOpen": "{amount} pendiente",
   "orderDepositPaymentHint": "Una vez confirmado, el pago recibe su propia factura de anticipo. La factura final la descuenta.",
   "orderDepositUnpaidNamed": "La factura de anticipo {number} de este pedido no está pagada: quedan {amount} pendientes. El pago se registra en esa factura.",

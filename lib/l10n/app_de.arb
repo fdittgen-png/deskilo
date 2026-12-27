@@ -20967,6 +20967,7 @@
   "orderDepositLine": "{amount}, darin {vat} USt.",
   "orderDepositMake": "Anzahlungsrechnung erstellen",
   "orderDepositMissingFor": "{amount} erhalten. Die Anzahlungsrechnung ist noch nicht erstellt, weil Folgendes fehlt: {missing}.",
+  "orderDepositNotMade": "Die Anzahlungsrechnung wurde nicht erstellt.",
   "orderDepositOpen": "{amount} offen",
   "orderDepositPaymentHint": "Sobald die Zahlung bestätigt ist, erhält sie eine eigene Anzahlungsrechnung. Die Schlussrechnung zieht sie ab.",
   "orderDepositUnpaidNamed": "Die Anzahlungsrechnung {number} dieses Auftrags ist nicht bezahlt: {amount} sind offen. Die Zahlung wird bei dieser Rechnung erfasst.",

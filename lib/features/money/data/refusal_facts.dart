@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 // The facts the server writes into the details of a refusal as one JSON object.
 import 'dart:convert';
 

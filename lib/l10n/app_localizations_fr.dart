@@ -40189,6 +40189,10 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get orderDepositNotMade =>
+      'La facture d\'acompte n\'a pas été établie.';
+
+  @override
   String orderDepositOpen(String amount) {
     return '$amount restant dû';
   }

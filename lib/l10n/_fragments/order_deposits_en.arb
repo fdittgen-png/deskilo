@@ -2,7 +2,7 @@
   "@@locale": "en",
   "orderDepositWillBeMade": "A deposit invoice over {amount} is made, with {vat} VAT.",
   "@orderDepositWillBeMade": {
-    "description": "Under the amount of an order payment: the deposit invoice it makes and its VAT",
+    "description": "Under the amount of an order payment: the deposit invoice it makes and its VAT; the amounts arrive formatted",
     "placeholders": {
       "amount": {
         "type": "String",
@@ -16,7 +16,7 @@
   },
   "orderDepositWillBeMadeNoVat": "A deposit invoice over {amount} is made, without VAT.",
   "@orderDepositWillBeMadeNoVat": {
-    "description": "The same without VAT",
+    "description": "The same without VAT; the amount arrives formatted",
     "placeholders": {
       "amount": {
         "type": "String",
@@ -44,7 +44,7 @@
   },
   "orderDepositUnpaidNamed": "The deposit invoice {number} of this order is not paid: {amount} is open. The payment is recorded on that invoice.",
   "@orderDepositUnpaidNamed": {
-    "description": "An unpaid deposit invoice of the order: its money is recorded there",
+    "description": "An unpaid deposit invoice of the order: its money is recorded there; the number is a reference, the amount arrives formatted",
     "placeholders": {
       "number": {
         "type": "String",
@@ -70,7 +70,7 @@
   },
   "orderDepositLine": "{amount}, of which {vat} VAT",
   "@orderDepositLine": {
-    "description": "One deposit invoice of an order: its amount and the VAT in it",
+    "description": "One deposit invoice of an order: its amount and the VAT in it; the amounts arrive formatted",
     "placeholders": {
       "amount": {
         "type": "String",
@@ -84,7 +84,7 @@
   },
   "orderDepositOpen": "{amount} open",
   "@orderDepositOpen": {
-    "description": "What is still open on a deposit invoice",
+    "description": "What is still open on a deposit invoice; the amount arrives formatted",
     "placeholders": {
       "amount": {
         "type": "String",
@@ -94,7 +94,7 @@
   },
   "orderDepositMissingFor": "{amount} received. The deposit invoice is not made yet, because this is missing: {missing}.",
   "@orderDepositMissingFor": {
-    "description": "A payment of the order whose deposit invoice could not be made",
+    "description": "A payment of the order whose deposit invoice could not be made; the amount arrives formatted",
     "placeholders": {
       "amount": {
         "type": "String",
@@ -116,7 +116,7 @@
   },
   "orderBelowDeposits": "The new total is {amount} below the deposit invoices of this order. Cancel one of them with a credit note first, then confirm the change.",
   "@orderBelowDeposits": {
-    "description": "A changed order is not confirmed: its new total is below the deposit invoices that stand, by this amount",
+    "description": "A changed order is not confirmed: its new total is below the deposit invoices that stand, by this amount; the amount arrives formatted",
     "placeholders": {
       "amount": {
         "type": "String",
@@ -131,5 +131,9 @@
   "orderDepositCompleteBusiness": "Complete the business's details",
   "@orderDepositCompleteBusiness": {
     "description": "Button: opens the legal details of the business to add what the deposit invoice is missing"
+  },
+  "orderDepositNotMade": "The deposit invoice was not made.",
+  "@orderDepositNotMade": {
+    "description": "What did not happen, before the sentence that the cause is not known"
   }
 }

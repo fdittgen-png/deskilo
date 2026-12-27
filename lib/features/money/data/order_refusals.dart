@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 // Refusals that the commands of an order and those of its deposits share.
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 

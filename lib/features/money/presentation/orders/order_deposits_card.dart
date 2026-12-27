@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 // The deposit invoices of an order on its page: each with its amount, its VAT and whether it is paid, the payments whose
 // invoice is still missing with why and the way to make it, and the credit note once the order is cancelled.
 import 'dart:async';
@@ -7,6 +8,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../core/failure/app_failure.dart';
+import '../../../../core/failure/problem_report.dart' show causeUnknown;
 import '../../../../core/i18n/app_format.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
@@ -19,7 +21,7 @@ import '../../domain/customer_order.dart';
 import '../../providers/customer_order_providers.dart';
 import '../../providers/money_providers.dart';
 import '../quotes/quote_deposit_card.dart' show depositPaymentWords;
-import '../quotes/quote_deposit_hold.dart' show creditDeposit, depositCreditOffered;
+import '../quotes/quote_deposit_hold.dart' show QuoteDepositHold, depositCreditOffered;
 import '../quotes/quote_text.dart' show quoteDate;
 import '../standalone/standalone_missing_text.dart';
 import 'order_payment_deposit.dart';
@@ -66,7 +68,8 @@ class _OrderDepositsCardState extends ConsumerState<OrderDepositsCard> {
           l10n.orderDepositCannotBeMade(standaloneMissingList(l10n, missing)),
         CommandDone() => null,
         CommandRefused(refusal: Refusal(cause: final OrderRefusal refusal)) => orderRefusalText(l10n, refusal, format: format),
-        _ => l10n.orderUnreached,
+        CommandUnreached() => l10n.orderUnreached,
+        _ => causeUnknown(l10n, l10n.orderDepositNotMade),
       };
     });
     unawaited(savedTo(ref, orderDepositTables));
@@ -137,7 +140,7 @@ class _OrderDepositsCardState extends ConsumerState<OrderDepositsCard> {
             key: ValueKey('order-deposit-credit-${deposit.invoiceId}'),
             onPressed: () async {
               final saved = SavedTables(ref, orderDepositTables);
-              await creditDeposit(context, ref, invoice, invoices);
+              await QuoteDepositHold.credit(context, ref, invoice, invoices);
               await saved.readAgain();
             },
             child: Text(l10n.depositHoldCancel),
