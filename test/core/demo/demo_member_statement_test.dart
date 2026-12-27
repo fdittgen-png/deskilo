@@ -195,7 +195,9 @@ void main() {
               // no fee for a month that began after they left
               final left = s.workspaces.membersLeftOn[member.id];
               final gone = left != null && period.compareTo(yearMonth(left.year, left.month)) > 0;
-              final fee = gone ? 0 : band?.feeCents ?? 0;
+              // The deal of the month goes before the band, and its discount before the price of a seat's accessories.
+              final deal = demoDealIn(s.money, member.id, DateTime.parse('$period-01'));
+              final fee = gone || pct == 0 ? 0 : deal?.feeCents ?? band?.feeCents ?? 0;
               if (ledger != 0 || fee != 0) withLedger++;
               // The count itself is pinned by hand below (#3314); here the
               // arithmetic around it.
@@ -203,9 +205,6 @@ void main() {
               final openDays = _openDaysOf(s, period);
               final included = (openDays * 2 * pct / 100).ceil();
               final extra = used > included ? used - included : 0;
-              // The deal of the month goes before the band, and its discount before the price of a seat's accessories.
-              final deal = demoDealIn(s.money, member.id, DateTime.parse('$period-01'));
-              final fee = pct == 0 ? 0 : deal?.feeCents ?? band?.feeCents ?? 0;
               final overage = extra * (deal?.overageFeeCents ?? band?.overageFeeCents ?? 0);
               final accessories = (s.money.accountQueries.statementSource!.accessoryCents(member.id, period) *
                       (100 - (deal?.discountPercent ?? 0)) / 100)
