@@ -13,7 +13,7 @@ import 'setup_first_goal.dart';
 import 'setup_goal_answer.dart';
 import 'workspace_feature.dart';
 
-export 'setup_first_goal.dart' show SetupFirstGoal, SetupGoal, SetupGoalChoices, SetupGoalOff;
+export 'setup_first_goal.dart' show SetupFirstGoal, SetupGoal, SetupGoalChoices, SetupGoalOff, setupGoalSettingKey;
 export 'setup_goal_answer.dart';
 
 /// A step's state, as the server words it.

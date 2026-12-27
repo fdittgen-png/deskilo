@@ -196,7 +196,7 @@ class _FirstGoalAnswer extends StatelessWidget {
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(setupGoalTitle(context.l10n, goal), style: Theme.of(context).textTheme.titleMedium),
+        Text(setupGoalName(context.l10n, goal), style: Theme.of(context).textTheme.titleMedium),
         SetupGoalAnswerLine(workspaceId: workspaceId, goal: goal, answer: answer, repair: repair),
       ],
     ),

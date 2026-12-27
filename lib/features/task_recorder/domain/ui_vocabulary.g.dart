@@ -23446,7 +23446,6 @@ const Set<String> uiLabelKeys = {
   'setupEmployeesNoRight',
   'setupEmployeesOpen',
   'setupEmployeesRoles',
-  'setupFirstGoalBooking',
   'setupFirstGoalFee',
   'setupFirstGoalInvoice',
   'setupFirstGoalQuote',

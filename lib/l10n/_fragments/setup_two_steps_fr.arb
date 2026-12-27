@@ -1,6 +1,5 @@
 {
   "setupFirstGoalInvoice": "Envoyez votre première facture",
-  "setupFirstGoalBooking": "Prenez la première réservation",
   "setupFirstGoalFee": "Facturez la première cotisation",
   "setupFirstGoalCount": "{done} sur {total} fait",
   "setupValueUsual": "Valeurs habituelles",

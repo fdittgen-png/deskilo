@@ -90770,12 +90770,6 @@ abstract class AppLocalizations {
   /// **'Open the roles'**
   String get setupEmployeesRoles;
 
-  /// Heading of the setup guide while nobody has booked a place, a class or an appointment yet.
-  ///
-  /// In en, this message translates to:
-  /// **'Take the first booking'**
-  String get setupFirstGoalBooking;
-
   /// The one counter of the setup guide, under its heading: how many of the one or two steps before the first goal are done. Both numbers are figures read as values. [not a count: done, total]
   ///
   /// In en, this message translates to:
