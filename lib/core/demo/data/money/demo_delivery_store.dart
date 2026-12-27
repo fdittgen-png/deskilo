@@ -8,6 +8,7 @@ import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show ExactQuanti
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
 import '../../../codes/dk_code.dart';
+import '../demo_sold_parts.dart' show DemoSoldGoods;
 import '../demo_stock_expiry.dart';
 import '../demo_stock_ids.dart';
 import '../demo_stock_ledger.dart';
@@ -32,6 +33,31 @@ class DemoDeliveryStore {
   final DemoStockTags _tags;
   final DemoStockExpiry _expiry;
   final DemoItemTracking _tracking;
+
+  /// What left the stock on each line of a delivery, by the delivery.
+  final Map<String, Map<String, DemoSoldGoods>> _gone = {};
+
+  /// How much of each of the [lines] of the delivery [deliveryId] came back since, in the line's unit: a line made of
+  /// several items came back as far as each of them did. A line that moved nothing has nothing to bring back.
+  Map<String, ExactQuantity> backOf(String deliveryId, Map<String, ExactQuantity> lines) => {
+    for (final MapEntry(key: line, value: goods) in (_gone[deliveryId] ?? const <String, DemoSoldGoods>{}).entries)
+      if (lines[line] case final left?) line: _backOf(goods, left),
+  };
+
+  /// The part of [left], the quantity of one line, that came back of its [goods].
+  ExactQuantity _backOf(DemoSoldGoods goods, ExactQuantity left) {
+    final items = <(String, String?), (ExactQuantity, ExactQuantity)>{};
+    for (final m in goods.movements) {
+      final (gone, back) = items[(m.itemId, m.variantId)] ?? (ExactQuantity.zero, ExactQuantity.zero);
+      items[(m.itemId, m.variantId)] = (gone + m.quantity, back + m.back + _ledger.reversedOf(m.movementId));
+    }
+    ExactQuantity? least;
+    for (final (gone, back) in items.values) {
+      final part = back >= gone ? left : ExactQuantity.fromMicro(left.micro * back.micro ~/ gone.micro);
+      if (least == null || part < least) least = part;
+    }
+    return least ?? ExactQuantity.zero;
+  }
 
   /// What the delivery of [lines] needs to know beside its [today], [since] and what was [delivered].
   Future<DeliveryFacts> facts(
@@ -86,9 +112,10 @@ class DemoDeliveryStore {
     for (final (i, line) in lines.indexed) {
       await run.line(i + 1, line, asked[line.lineId]!, extras.picks[line.lineId] ?? const []);
     }
-    _ledger.leave(from, [for (final p in run.parts) p.goods], causes, [
+    final gone = _ledger.leave(from, [for (final p in run.parts) p.goods], causes, [
       for (final (i, l) in lines.indexed) (n: i + 1, itemId: l.itemId, quantity: run._inventory(l, asked[l.lineId]!)),
     ]);
+    _gone[deliveryId] = {for (final (i, l) in lines.indexed) l.lineId: gone[i]};
     _tags.leave(run.pieces);
     final left = <String, List<DeliveredGoods>>{};
     for (final p in run.parts) {

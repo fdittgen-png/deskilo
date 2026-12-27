@@ -4295,6 +4295,29 @@ Un’azienda collegata e Lei avete ciascuno il proprio documento dello stesso or
 
 **Vedi anche:** [Quando i due documenti sono diversi](#quando-i-due-documenti-sono-diversi) · [Riprendere automaticamente ciò che invia un’azienda collegata](#riprendere-automaticamente-ciò-che-invia-unazienda-collegata) · [Inviato da aziende collegate](#inviato-da-aziende-collegate)
 
+<!-- anchor: user.money.orders.shipment -->
+### Quando un fornitore collegato spedisce
+
+**Destinatari:** Amministratore · Proprietario
+
+Un fornitore collegato dichiara in quale giorno spedisce il Suo ordine e che cosa ha già spedito. Lei legge entrambe le cose sul Suo ordine di acquisto. Vale come ricevuto solo ciò che registra Lei.
+
+**Passaggi**
+
+1. Apra l’ordine in [Ordini di acquisto](https://fdittgen-png.github.io/deskilo/#/money/purchase-orders). Sopra le righe stanno il giorno entro cui desidera la merce e il giorno in cui il fornitore dichiara di spedire. Una riga spedita in un altro giorno ha una frase propria.
+2. In **In viaggio** legge ogni consegna: il giorno della spedizione, quanto di quale riga, il corriere e il codice di tracciamento. Il simbolo accanto al codice lo copia.
+3. Quando la merce è qui, scelga **Registra una consegna**. Il modulo parte dalle quantità in viaggio. Le confronti con quanto è arrivato e corregga ciò che non corrisponde.
+
+**Da sapere**
+
+- **Nulla avviene da solo.** Ciò che il fornitore dichiara non cambia né il Suo ordine né il Suo magazzino.
+- **Quando tutto è arrivato.** Le consegne restano sull’ordine, ora in **Quanto è stato spedito**.
+- **Merce rispedita.** La consegna con cui è arrivata dice quanto ne è stato rispedito.
+- **Quando il fornitore è Lei.** Apra l’ordine in [Ordini clienti](https://fdittgen-png.github.io/deskilo/#/money/orders), scelga **Fissa le date di spedizione** e inserisca ogni consegna con **Consegnare**. **Corriere e codice di tracciamento**, sulla consegna, accoglie il codice appena lo ha. Il cliente collegato legge tutte e tre le cose, e i moduli lo dicono con il suo nome.
+- **Nella demo,** con lo sguardo di **Proprietario**, l’ordine di acquisto il cui numero finisce con 0009 ha in viaggio tre rulli in schiuma su cinque («Foam roller»).
+
+**Vedi anche:** [Registrare una consegna](#registrare-una-consegna) · [Consegnare le merci a parte dalla fattura](#consegnare-le-merci-a-parte-dalla-fattura) · [Quando cambia un ordine condiviso](#quando-cambia-un-ordine-condiviso)
+
 <!-- anchor: user.money.orders.wish -->
 ### Chiedere a un fornitore di modificare un ordine
 

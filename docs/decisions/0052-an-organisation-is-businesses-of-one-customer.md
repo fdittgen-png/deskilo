@@ -90,8 +90,11 @@ Grouping businesses leaves every money rule where it is.
   article code, whether it is a service). One side proposes a document it has
   sent or confirmed; the other accepts it, and its own save makes its own
   document with its own rights, VAT and number, or sends it back with a
-  reason. Everything else stays with each side: customer, margin, cost,
-  notes, approvals, people and the books. The contract is in
+  reason. The same terms pass again when one side changes or cancels the
+  order, and the seller's side tells the day it ships and what it delivered:
+  day, quantity per line, carrier and tracking code. Everything else stays
+  with each side: customer, margin, cost, notes, approvals, people, stock
+  and the books. The contract is in
   `docs/domain/contracts/sales-order.md`.
 - New definers read across businesses (the overview, the list of houses).
   Each checks the caller's right house by house; none trusts the

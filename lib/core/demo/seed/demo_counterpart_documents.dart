@@ -236,6 +236,7 @@ class DemoSharedDocuments implements SharedOrderDocuments {
           unitPriceCents: sale.unitPriceCents,
           vatRatePercent: was?.vatRatePercent,
           vatRateId: was?.vatRateId,
+          sellerShipsOn: was?.sellerShipsOn,
           receivedQuantity: was?.receivedQuantity,
           rejectedQuantity: was?.rejectedQuantity,
         ),

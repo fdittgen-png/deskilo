@@ -4114,6 +4114,28 @@ Un’azienda collegata e Lei avete ciascuno il proprio documento dello stesso or
 
 **Vedi anche:** [Quando i due documenti sono diversi](help:user.money.orders.differ) · [Riprendere automaticamente ciò che invia un’azienda collegata](help:user.money.orders.automatic) · [Inviato da aziende collegate](help:user.money.orders.received)
 
+### Quando un fornitore collegato spedisce
+
+**Destinatari:** Amministratore · Proprietario
+
+Un fornitore collegato dichiara in quale giorno spedisce il Suo ordine e che cosa ha già spedito. Lei legge entrambe le cose sul Suo ordine di acquisto. Vale come ricevuto solo ciò che registra Lei.
+
+**Passaggi**
+
+1. Apra l’ordine in [Ordini di acquisto](app:/money/purchase-orders). Sopra le righe stanno il giorno entro cui desidera la merce e il giorno in cui il fornitore dichiara di spedire. Una riga spedita in un altro giorno ha una frase propria.
+2. In **In viaggio** legge ogni consegna: il giorno della spedizione, quanto di quale riga, il corriere e il codice di tracciamento. Il simbolo accanto al codice lo copia.
+3. Quando la merce è qui, scelga **Registra una consegna**. Il modulo parte dalle quantità in viaggio. Le confronti con quanto è arrivato e corregga ciò che non corrisponde.
+
+**Da sapere**
+
+- **Nulla avviene da solo.** Ciò che il fornitore dichiara non cambia né il Suo ordine né il Suo magazzino.
+- **Quando tutto è arrivato.** Le consegne restano sull’ordine, ora in **Quanto è stato spedito**.
+- **Merce rispedita.** La consegna con cui è arrivata dice quanto ne è stato rispedito.
+- **Quando il fornitore è Lei.** Apra l’ordine in [Ordini clienti](app:/money/orders), scelga **Fissa le date di spedizione** e inserisca ogni consegna con **Consegnare**. **Corriere e codice di tracciamento**, sulla consegna, accoglie il codice appena lo ha. Il cliente collegato legge tutte e tre le cose, e i moduli lo dicono con il suo nome.
+- **Nella demo,** con lo sguardo di **Proprietario**, l’ordine di acquisto il cui numero finisce con 0009 ha in viaggio tre rulli in schiuma su cinque («Foam roller»).
+
+**Vedi anche:** [Registrare una consegna](help:user.money.purchases.delivery) · [Consegnare le merci a parte dalla fattura](help:user.money.goods-delivery) · [Quando cambia un ordine condiviso](help:user.money.orders.changes)
+
 ### Chiedere a un fornitore di modificare un ordine
 
 **Destinatari:** Amministratore · Proprietario

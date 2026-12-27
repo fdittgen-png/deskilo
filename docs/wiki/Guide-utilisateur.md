@@ -4295,6 +4295,29 @@ Une entreprise liée et vous avez chacune votre propre document de la même comm
 
 **Voir aussi:** [Quand les deux documents diffèrent](#quand-les-deux-documents-diffèrent) · [Reprendre automatiquement ce qu’une entreprise liée envoie](#reprendre-automatiquement-ce-quune-entreprise-liée-envoie) · [Envoyé par des entreprises liées](#envoyé-par-des-entreprises-liées)
 
+<!-- anchor: user.money.orders.shipment -->
+### Quand un fournisseur lié expédie
+
+**Public:** Administrateur·rice · Propriétaire
+
+Un fournisseur lié indique quel jour il expédie votre commande et ce qu’il a déjà expédié. Vous lisez les deux sur votre bon de commande. Seul compte comme reçu ce que vous enregistrez vous-même.
+
+**Étapes**
+
+1. Ouvrez la commande dans [Bons de commande](https://fdittgen-png.github.io/deskilo/#/money/purchase-orders). Au-dessus des lignes figurent le jour pour lequel vous souhaitez la marchandise et celui où le fournisseur annonce l’expédition. Une ligne expédiée un autre jour a sa propre phrase.
+2. Sous **En route**, vous lisez chaque livraison : le jour de l’expédition, combien de quelle ligne, le transporteur et le numéro de suivi. Le symbole à côté du numéro le copie.
+3. Une fois la marchandise arrivée, choisissez **Enregistrer une réception**. Le formulaire commence par les quantités qui sont en route. Vérifiez-les avec ce qui est arrivé et corrigez ce qui diffère.
+
+**Bon à savoir**
+
+- **Rien ne se fait tout seul.** Ce que le fournisseur indique ne change ni votre commande ni votre stock.
+- **Quand tout est arrivé.** Les livraisons restent sur la commande, désormais sous **Ce qui a été expédié**.
+- **Marchandise renvoyée.** La livraison avec laquelle elle est venue dit combien en a été renvoyé.
+- **Quand le fournisseur, c’est vous.** Ouvrez la commande dans [Commandes clients](https://fdittgen-png.github.io/deskilo/#/money/orders), choisissez **Fixer les dates d'expédition** et saisissez chaque livraison avec **Livrer**. **Transporteur et numéro de suivi**, sur la livraison, reçoit le numéro dès que vous l’avez. Le client lié lit les trois, et les formulaires le disent avec son nom.
+- **Dans la démo,** avec le regard **Le propriétaire**, le bon de commande dont le numéro finit par 0009 a trois rouleaux de massage sur cinq (« Foam roller ») en route.
+
+**Voir aussi:** [Enregistrer une livraison](#enregistrer-une-livraison) · [Livrer les marchandises à part de la facture](#livrer-les-marchandises-à-part-de-la-facture) · [Quand une commande commune change](#quand-une-commande-commune-change)
+
 <!-- anchor: user.money.orders.wish -->
 ### Demander à un fournisseur de modifier une commande
 

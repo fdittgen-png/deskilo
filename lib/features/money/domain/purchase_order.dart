@@ -14,12 +14,14 @@ import 'dart:math' as math;
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'order_closed_rest.dart';
 import 'purchase_match.dart';
+import 'purchase_order_line.dart';
 import 'purchase_order_mail_settings.dart';
 import 'purchase_order_receipt.dart';
 import 'purchase_order_send.dart';
 
 export 'order_closed_rest.dart';
 export 'purchase_match.dart' show MatchBill, OrderBills;
+export 'purchase_order_line.dart';
 export 'purchase_order_mail_settings.dart' show PurchaseOrderMailDraft, PurchaseOrderMailSettings;
 export 'purchase_order_send.dart';
 
@@ -53,77 +55,6 @@ enum PurchaseOrderState {
   bool get open => this == draft || this == sent || this == partlyReceived;
 }
 
-/// One line: a catalogue item or free text, how many, in what unit, at what
-/// unit price (minor units, before VAT) and VAT rate.
-class PurchaseOrderLine {
-  PurchaseOrderLine({
-    required this.lineNo,
-    required this.description,
-    required this.quantity,
-    required this.unitPriceCents,
-    this.serviceId,
-    this.unit = '',
-    this.vatRatePercent,
-    this.vatRateId,
-    ExactQuantity? receivedQuantity,
-    ExactQuantity? rejectedQuantity,
-  }) : receivedQuantity = receivedQuantity ?? ExactQuantity.zero,
-       rejectedQuantity = rejectedQuantity ?? ExactQuantity.zero;
-
-  factory PurchaseOrderLine.fromJson(Object? raw) {
-    final r = JsonReader.of(raw, context: 'purchase order line');
-    return PurchaseOrderLine(
-      lineNo: r.integer('line_no'),
-      serviceId: r.stringOrNull('service_id'),
-      description: r.stringOr('description'),
-      quantity: r.doubleOrNull('quantity') ?? 0,
-      unit: r.stringOr('unit'),
-      unitPriceCents: r.integer('unit_price_cents'),
-      vatRatePercent: r.doubleOrNull('vat_rate_percent'),
-      vatRateId: r.stringOrNull('vat_rate_id'),
-      receivedQuantity: orderQuantityOf(r.raw('received_quantity')),
-      rejectedQuantity: orderQuantityOf(r.raw('rejected_quantity')),
-    );
-  }
-
-  final int lineNo;
-  final String? serviceId;
-  final String description;
-  final double quantity;
-  final String unit;
-  final int unitPriceCents;
-
-  /// Null when the order does not state it.
-  final double? vatRatePercent;
-
-  /// The rate that was picked, when the line names one (#4479); a line stored before holds its percent alone.
-  final String? vatRateId;
-
-  /// Whether the line names a VAT rate, also one of 0 percent; a line without VAT names none.
-  bool get statesVat => vatRateId != null || vatRatePercent != null;
-
-  /// What arrived of the line, exactly (#4963).
-  final ExactQuantity receivedQuantity;
-
-  /// #4968 -- what was refused at the door: never received, never put away, never charged.
-  final ExactQuantity rejectedQuantity;
-
-  /// #4963 -- what was ordered, exactly: what a delivery is checked against (purchase_match.dart).
-  ExactQuantity get ordered => orderQuantityOf(quantity);
-
-  /// The line before VAT, rounded to the minor unit.
-  int get netCents => (quantity * unitPriceCents).round();
-
-  /// What the match reads of the line: its accepted goods at the ordered price (#4968, purchase_match.dart).
-  AcceptedLine get accepted => (accepted: receivedQuantity, unitPriceCents: unitPriceCents);
-
-  /// Its VAT at the stated rate; 0 when none is stated.
-  int get vatCents => vatOn(netCents);
-
-  /// The VAT of [net], a part of the line, at the stated rate; 0 when none is stated.
-  int vatOn(int net) => ((net * (vatRatePercent ?? 0)) / 100).round();
-}
-
 /// One order as the server holds it.
 class PurchaseOrder {
   const PurchaseOrder({
@@ -136,6 +67,7 @@ class PurchaseOrder {
     required this.revision,
     required this.lines,
     this.expectedOn,
+    this.sellerShipsOn,
     this.note = '',
     this.recipientEmail = '',
     this.sentAt,
@@ -172,6 +104,7 @@ class PurchaseOrder {
       revision: r.integer('revision'),
       lines: lines,
       expectedOn: DateTime.tryParse(r.stringOr('expected_on')),
+      sellerShipsOn: DateTime.tryParse(r.stringOr('seller_ships_on')),
       note: r.stringOr('note'),
       recipientEmail: r.stringOr('recipient_email'),
       sentAt: DateTime.tryParse(r.stringOr('sent_at')),
@@ -212,7 +145,12 @@ class PurchaseOrder {
   final String currency;
   final int revision;
   final List<PurchaseOrderLine> lines;
+
+  /// The day the business wants the goods by, as it wrote it.
   final DateTime? expectedOn;
+
+  /// The day the linked seller says it ships the order; null while it said none.
+  final DateTime? sellerShipsOn;
   final String note;
 
   /// Where the order is e-mailed; '' when it is only printed.
@@ -230,6 +168,18 @@ class PurchaseOrder {
   /// Why the rest was closed; '' while it is open.
   final String closeReason;
   final DateTime? createdAt;
+
+  /// The day [line] is expected: the one the seller says of it, else of the order, else the day wanted. Every page asks
+  /// here; the printed order and the supplier's delivery figure keep [expectedOn], the day that was asked for.
+  DateTime? expectedDayOf(PurchaseOrderLine line) => line.sellerShipsOn ?? sellerShipsOn ?? expectedOn;
+
+  /// The day the order is expected: the seller's, else the first day a line that is still to come is expected on.
+  DateTime? get expectedDay {
+    if (sellerShipsOn != null) return sellerShipsOn;
+    final open = lines.where((l) => l.remaining > ExactQuantity.zero);
+    final days = [for (final l in open.isEmpty ? lines : open) ?expectedDayOf(l)]..sort();
+    return days.firstOrNull ?? expectedOn;
+  }
 
   int get netCents => lines.fold(0, (s, l) => s + l.netCents);
   int get vatCents => lines.fold(0, (s, l) => s + l.vatCents);

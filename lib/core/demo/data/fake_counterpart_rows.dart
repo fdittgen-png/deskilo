@@ -3,6 +3,7 @@
 // A shared order as the server keeps it, what one side asks the other to change on it, and how the lines of its two
 // documents belong together.
 
+import '../demo_table.dart';
 import 'demo_orders_domain.dart';
 
 /// Why a document cannot take what was agreed: the reason, and the line and the bill that hold it, which only the buyer
@@ -81,6 +82,10 @@ class SharedOrderChange {
   }
 }
 
+/// A delivery of the seller as the buyer was told it: [id] is the seller's own, by which it is known when it is told again;
+/// nobody reads it.
+typedef ToldDelivery = ({String id, SentDelivery said});
+
 /// One shared order as the server keeps it, read by both businesses.
 class SharedOrderRow {
   SharedOrderRow(this.id, this.seller, this.buyer, this.origin, this.services);
@@ -112,6 +117,9 @@ class SharedOrderRow {
 
   /// The bills that were there when an agreed change added a line, by the line's number: they do not charge it.
   final Map<int, Set<String>> billsBefore = {};
+
+  /// What the buyer was told of the seller's deliveries, the first one first; it keeps them when the link ends.
+  final DemoTable<ToldDelivery> told = DemoTable((t) => t.id);
 
   /// How the two stood when something was last said, answered or written; an ended link keeps it.
   CounterpartSyncState syncState = CounterpartSyncState.inSync;

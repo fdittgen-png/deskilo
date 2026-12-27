@@ -1,7 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // The sheet that says who carries a delivery and the code to follow it by, once the goods have left. A blank field takes
-// the word away. The carrier is a name typed here; nothing is asked of the carrier itself.
+// the word away. The carrier is a name typed here; nothing is asked of the carrier itself. A linked customer who reads the
+// word is named above the fields.
 import 'package:flutter/material.dart';
 
 import '../../../core/l10n/context_l10n.dart';
@@ -11,6 +12,7 @@ import '../../../core/trace/trace_logger.dart';
 import '../../../core/ui/app_snack.dart';
 import '../../../core/ui/form_kit.dart';
 import '../providers/goods_delivery_providers.dart';
+import 'orders/order_shipment_reader.dart';
 
 /// The two fields of the sheet.
 const _carrier = 'carrier';
@@ -50,6 +52,11 @@ Future<void> showDeliveryTrackingSheet(
         }
       },
       builder: (context, refresh) => [
+        ?OrderShipmentReader.ofDelivery(
+          workspaceId: document.workspaceId,
+          source: document.source,
+          sourceId: document.sourceId,
+        ),
         AppTextField(
           key: const ValueKey('delivery-tracking-carrier'),
           controller: fields[_carrier],

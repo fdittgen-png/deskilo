@@ -5,9 +5,11 @@
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show JsonReader;
 import 'package:meta/meta.dart';
 
+import 'counterpart_shipment.dart';
 import 'counterpart_sync.dart';
 import 'link_auto_accept.dart';
 
+export 'counterpart_shipment.dart';
 export 'counterpart_sync.dart';
 export 'link_auto_accept.dart';
 
@@ -235,6 +237,7 @@ class Counterpart {
     this.versions = const [],
     this.items = const {},
     this.sync,
+    this.shipment,
   });
 
   /// Reads one row of `counterparts_v1`.
@@ -272,6 +275,7 @@ class Counterpart {
             e.string('id'): (state: CounterpartLineItem.of(e.string('item')), itemId: e.stringOrNull('item_id')),
       },
       sync: CounterpartSync.of(r),
+      shipment: CounterpartShipment.of(r.objectOrNull('shipment')),
     );
   }
 
@@ -321,6 +325,34 @@ class Counterpart {
 
   /// How the two documents stand to each other; null before both have one, and on a server that does not compare them.
   final CounterpartSync? sync;
+
+  /// What the seller says it ships, at the buyer; null while it said nothing, at the seller, and on a server that does
+  /// not tell it.
+  final CounterpartShipment? shipment;
+}
+
+/// Whether the other business reads what the seller of [order] ships now: the order is joined, both businesses share
+/// orders (else the server sends no `theirs`), and neither document is a draft or cancelled, nor the buyer's closed.
+bool sellerShipmentTold(Counterpart order) {
+  /// Whether a document that stands as [state] takes part.
+  bool stands(CounterpartDocumentState? state) =>
+      state == CounterpartDocumentState.stands || state == CounterpartDocumentState.unstated;
+  final sync = order.sync;
+  return order.side == CounterpartSide.seller &&
+      order.state == CounterpartState.linked &&
+      stands(sync?.mine.state) &&
+      stands(sync?.theirs?.state) &&
+      sync?.reason != CounterpartSyncReason.closed;
+}
+
+/// The shared order of the document [documentId] of [kind] among [rows]: one that stands before one that has ended; null
+/// when it is not shared, or [rows] could not be read.
+Counterpart? counterpartOf(List<Counterpart>? rows, CounterpartKind kind, String documentId) {
+  final own = [
+    for (final r in rows ?? const <Counterpart>[]) // empty-ok: a document whose shared order cannot be read is shown as any other
+      if (r.documents[kind] == documentId) r,
+  ];
+  return own.where((r) => r.state != CounterpartState.ended).firstOrNull ?? own.firstOrNull;
 }
 
 /// One line of an order as the buyer wishes it: a line it has by its [id] with another quantity, or a new one, without
