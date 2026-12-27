@@ -16674,6 +16674,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'Aucun lieu enregistré sur cet appareil pour l’instant.';
 
   @override
+  String get discoveryOwnOnly =>
+      'Les lieux d’autres installations manquent pour le moment.';
+
+  @override
   String get discoveryRemoveBookmark => 'Retirer l’enregistrement';
 
   @override
@@ -26797,6 +26801,55 @@ class AppLocalizationsFr extends AppLocalizations {
       'Des faits d\'adhésion attendent plus longtemps qu\'une période d\'actualisation';
 
   @override
+  String instanceDoctorGrantsAdditionalDetail(String names) {
+    return '$names\n        Aucune autre installation ne l\'a. Écrire la migration qui le donne, ou le retirer.';
+  }
+
+  @override
+  String get instanceDoctorGrantsAdditionalTitle =>
+      'Un droit de lecture ou d\'écriture qu\'aucune migration ne donne';
+
+  @override
+  String instanceDoctorGrantsMatchDetail(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count droits, exactement ceux que donnent les migrations',
+      one: '$count droit, exactement celui que donnent les migrations',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get instanceDoctorGrantsMatchTitle =>
+      'Les droits de lecture et d\'écriture correspondent aux migrations';
+
+  @override
+  String instanceDoctorGrantsMissingDetail(String names) {
+    return '$names\n        Les migrations le donnent et ce serveur ne l\'a pas : une page qui en a besoin est refusée. Une nouvelle migration le redonne.';
+  }
+
+  @override
+  String get instanceDoctorGrantsMissingTitle =>
+      'Un droit de lecture ou d\'écriture manque';
+
+  @override
+  String get instanceDoctorGrantsSkippedDetail =>
+      'la liste attendue est vide — assets/instance/grants.txt n\'a pas été lu, les droits ne peuvent donc pas être comparés';
+
+  @override
+  String get instanceDoctorGrantsSkippedTitle =>
+      'Droits de lecture et d\'écriture non vérifiés';
+
+  @override
+  String get instanceDoctorGrantsUnansweredDetail =>
+      'le serveur n\'a nommé aucun droit, on ne sait donc rien à leur sujet';
+
+  @override
+  String get instanceDoctorGrantsUnansweredTitle =>
+      'Aucune réponse sur les droits de lecture et d\'écriture';
+
+  @override
   String instanceDoctorGuardAnonViewDetail(String names) {
     return '$names\n        Sans security_invoker, la vue lit avec les droits du propriétaire et contourne les politiques des tables sous-jacentes.';
   }
@@ -26926,6 +26979,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String instanceDoctorProbeFailedTitle(String probe) {
     return 'La requête « $probe » a échoué';
   }
+
+  @override
+  String get instanceDoctorProbeGrants => 'Droits de lecture et d\'écriture';
 
   @override
   String get instanceDoctorProbeHardening => 'Durcissement';
@@ -44936,6 +44992,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get publicProfileTitle => 'Profil public';
 
   @override
+  String get publicReadRefused =>
+      'Cette installation ne répond pas à cette question pour le moment.';
+
+  @override
   String get purchaseApprovalApplied => 'Approuvé';
 
   @override
@@ -59940,9 +60000,6 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get setupEmployeesRoles => 'Ouvrir les rôles';
-
-  @override
-  String get setupFirstGoalBooking => 'Prenez la première réservation';
 
   @override
   String setupFirstGoalCount(int done, int total) {

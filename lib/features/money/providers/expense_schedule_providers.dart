@@ -57,6 +57,7 @@ Future<int> expenseScheduleSweep(Ref ref, String workspaceId) async {
     'money',
     'sweep expense schedules',
     () => ref.read(expenseRepositoryProvider).sweepExpenseSchedules(workspaceId),
+    source: expenseScheduleSweepProvider.name,
   );
 }
 

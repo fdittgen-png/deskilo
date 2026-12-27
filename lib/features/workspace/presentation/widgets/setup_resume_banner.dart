@@ -42,7 +42,7 @@ class SetupResumeBanner extends ConsumerWidget {
     final plan = _watchPlan(ref, workspaceId);
     final goal = plan?.goal;
     if (plan == null || goal == null) return const SizedBox.shrink();
-    final title = setupGoalTitle(l10n, goal.goal);
+    final title = setupGoalName(l10n, goal.goal);
     final answer = goal.can;
     final resume = TextButton(
       key: const ValueKey('setup-resume-open'),

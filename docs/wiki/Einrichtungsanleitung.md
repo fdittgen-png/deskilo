@@ -61,7 +61,7 @@ In diesem Kapitel:
 
 **Zielgruppe:** Inhaber · Mitinhaber
 
-Sie möchten, dass die App zu Ihrem Unternehmen passt, bevor Sie etwas einrichten. Die App stellt diese Frage, wenn Sie das Unternehmen anlegen. Später steht sie im Schritt **Name, Land und Zeitzone** des Einrichtungsassistenten. Die Antwort bestimmt auch Ihr [erstes Ziel](Benutzerhandbuch#ein-unternehmen-mit-der-einrichtungsführung-der-app-einrichten).
+Sie möchten, dass die App zu Ihrem Unternehmen passt, bevor Sie etwas einrichten. Die App stellt diese Frage, wenn Sie das Unternehmen anlegen. Später steht sie im Schritt **Name, Land und Zeitzone** des Einrichtungsassistenten. Die Antwort schlägt auch Ihr [erstes Ziel](Benutzerhandbuch#ein-unternehmen-mit-der-einrichtungsführung-der-app-einrichten) vor; Sie können ein anderes wählen.
 
 <!-- image: setup-kind-choose -->
 

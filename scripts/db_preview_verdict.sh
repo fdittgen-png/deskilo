@@ -6,8 +6,8 @@
 # non-zero exit unless every check succeeded. A check that did not run
 # (skipped after a failed replay, or an empty outcome) is not a success.
 #
-#   REPLAY POLICIES CONTRACT PGTAP   each step's outcome
-#   FILES                            "true": a policy list or contract that
+#   REPLAY POLICIES GRANTS CONTRACT PGTAP   each step's outcome
+#   FILES                            "true": a policy list, a list of rights or a contract that
 #                                    differs is a file to commit, not a failure
 #   GITHUB_STEP_SUMMARY              optional; the same lines go to stdout
 #   GITHUB_RUN_ID                    optional; named in the download line
@@ -37,6 +37,7 @@ out "| Check | Result | When it is not ok |"
 out "| --- | --- | --- |"
 row "Migration replay" "${REPLAY:-}" "a migration does not apply onto an empty database: read the replay step"
 row "Policies" "${POLICIES:-}" "commit \`policies.txt\` of the artifact as \`assets/instance/policies.txt\`" file
+row "Read and write rights" "${GRANTS:-}" "commit \`grants.txt\` of the artifact as \`assets/instance/grants.txt\`" file
 row "Effective contract" "${CONTRACT:-}" "commit \`contract.txt\` of the artifact as \`assets/instance/contract.txt\` and its \`functions/\` over \`supabase/schema/functions/\`, then run the preflight generators" file
 row "Database tests" "${PGTAP:-}" "read \`pgtap.log\` of the artifact: the failing file and its plan are named there"
 out ""

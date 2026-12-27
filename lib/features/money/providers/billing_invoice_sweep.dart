@@ -43,7 +43,7 @@ Future<int> billingInvoiceSweep(Ref ref, String workspaceId) async {
     return await traced('money', 'sweep billing invoices', () async {
       final raised = community ? await repository.sweepBillingInvoices(workspaceId) : 0;
       return raised + (studio ? await repository.sweepSessionSubscriptions(workspaceId) : 0);
-    });
+    }, source: billingInvoiceSweepProvider.name);
   } finally {
     // a run that failed half way has written down what it could not make too
     ref.invalidate(billingRunOverviewProvider);

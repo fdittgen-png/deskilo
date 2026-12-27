@@ -258,7 +258,7 @@ a new CI run. A generator that writes a committed file therefore:
 `test/tool/generated_merge_test.dart` merges two fixture contributions to
 each converted file with `git merge-file`, beside the old layout as a
 negative control. Migration aggregates (`APPLIED.sha256`, the bundle,
-`contract.txt`, `policies.txt`, `requiredSchemaVersion`) still conflict
+`contract.txt`, `policies.txt`, `grants.txt`, `requiredSchemaVersion`) still conflict
 between two migration pull requests, on purpose: that conflict is the
 signal that the later one must take the next number.
 

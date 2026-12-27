@@ -53,7 +53,7 @@ export default {
     // A new business opens on its guide: the first goal, how far it is, and the step to do now.
     await owner.step('sees the first goal of the business', async (app) => {
       await app.see(t('setupGuideTitle'));
-      await app.see(t('setupFirstGoalBooking'));
+      await app.see(t('setupGoalNameClass'));
       await app.see(t('setupFirstGoalCount', { done: 0, total: 2 }));
       await app.see(business);
     });

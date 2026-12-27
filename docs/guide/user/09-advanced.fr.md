@@ -357,7 +357,7 @@ Vous exploitez l'installation et voulez voir ce qui s'est mal passé dans les ap
 
 **Bon à savoir**
 
-- Un rapport indique l'endroit de l'application et le type d'erreur, son code, la version de l'application, la plateforme et l'heure. Il ne contient jamais ce qu'une personne a saisi, une adresse e-mail, un nom ou une clé.
+- Un rapport a pour titre le nom que le programme donne à la partie en échec ; une application plus ancienne n'en envoie pas, et le type d'erreur prend alors sa place. En dessous figurent le type d'erreur et l'endroit de l'application, la version de l'application, la plateforme, l'heure et son code. Il ne contient jamais ce qu'une personne a saisi, une adresse e-mail, le nom d'une personne ou une clé.
 - Seul l'opérateur de l'installation les lit ; les entreprises de l'installation ne les voient jamais.
 - Dans les paramètres, **Rapports d'erreur par personne et par heure**, **Taille maximale d'un rapport d'erreur** et **Durée de conservation des rapports d'erreur** fixent combien en arrivent, leur taille et leur durée. Chaque personne peut désactiver les rapports sur son appareil.
 

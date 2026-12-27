@@ -603,7 +603,7 @@ Usted abre un espacio y no sabe por dónde empezar. La tarjeta **Primeros pasos*
 
 **Público:** Propietario
 
-La guía de configuración lleva su empresa a su primer objetivo: la primera factura, la primera reserva o la primera cuota de socio. Antes hay dos pasos como máximo. Todo lo demás puede esperar.
+La guía de configuración lleva su empresa a su primer objetivo, por ejemplo la primera factura, la primera reserva o el primer presupuesto. Antes hay dos pasos como máximo. Todo lo demás puede esperar.
 
 ![](assets/help/images/user-start-guide-goal.es.b52c27427.jpg)
 
@@ -612,21 +612,40 @@ La guía de configuración lleva su empresa a su primer objetivo: la primera fac
 **Pasos**
 
 1. Cree o abra su empresa en la aplicación.
-2. Abra **Configurar el espacio** > **Configurar el espacio**. El título nombra su primer objetivo y debajo se lee hasta dónde ha llegado: «0 de 2 hechos».
+2. Abra **Configurar el espacio** > **Configurar el espacio**. El título nombra su primer objetivo y debajo, si el objetivo tiene pasos, se lee hasta dónde ha llegado: «0 de 2 hechos».
 3. El siguiente paso está en una tarjeta. Toque **Continuar**, rellene la página y guarde.
 4. Donde la tarjeta muestra **Valores habituales**, la aplicación ha elegido lo que toma la mayoría de las empresas de su tipo. Toque **Conservar** para aceptar o **Cambiar** para poner los suyos.
 5. Haga el otro paso del objetivo. La línea dice ahora «1 de 2 hechos».
-6. Cuando la tarjeta diga **Ya puede recibir su primera reserva.** o lo mismo sobre su factura o su cuota, toque su botón: abre una factura nueva, el calendario, el plano o las cuotas.
+6. Cuando la tarjeta diga **Ya puede recibir su primera reserva.** o lo mismo sobre otro objetivo, toque su botón. Abre la página donde lo hace: una factura nueva, un presupuesto nuevo, el calendario, el plano, las cuotas o la página donde se registra tiempo.
 
-La guía dice también si esa primera reserva o factura es realmente posible. Una frase como **Ya puede recibir su primera reserva.** significa que DesKilo acaba de comprobarlo. Si no, la guía nombra lo único que falta, por ejemplo **Todas las clases están completas.**, con el botón a la página donde lo resuelve. **No se pudo comprobar** significa que nadie lo sabe por ahora, así que no es un sí: toque **Reintentar**. La misma frase está en el resumen y en **Revisar y abrir**.
+**Listo** significa que lo primero se puede hacer de verdad ahora. Una frase como **Ya puede recibir su primera reserva.** solo aparece cuando DesKilo acaba de comprobarlo. Si no, la guía nombra lo único que falta, por ejemplo **Todas las clases están completas.**, con el botón a la página donde lo resuelve. **No se pudo comprobar** significa que nadie lo sabe por ahora, así que no es un sí: toque **Reintentar**. La misma frase está en el resumen y en **Revisar y abrir**.
 
-*El primer objetivo de cada tipo de negocio*
+**Elegir otro primer objetivo**
 
-| Tipo de negocio | Primer objetivo | Sus pasos |
+El tipo de su negocio solo sugiere un objetivo. Usted decide.
+
+1. En la guía de configuración, vaya a la tarjeta **¿Qué quiere hacer primero?** y toque **Cambiar**. La tarjeta no aparece cuando no hay otro objetivo que elegir ni una vez alcanzado el objetivo sugerido.
+2. Marque un objetivo. **Sugerido** está debajo del que es habitual para su tipo de negocio.
+3. Toque **Empezar por esto**. La guía lleva ahora a ese objetivo.
+
+La lista contiene los objetivos cuya función está activada. Elegir un objetivo no activa ninguna función. Dos objetivos necesitan una función que no todas las empresas tienen:
+
+- **Envíe su primer presupuesto** necesita **Presupuestos de clientes**. Su paso es **Identidad legal**, y tiene que haber un cliente.
+- **Registre su primer tiempo** necesita **Tiempo de los miembros**. No tiene ningún paso; tiene que haber un proyecto abierto.
+
+Un profesional independiente y una empresa de servicios encuentran estos dos justo después de la factura.
+
+Su elección es también un ajuste: **Valores de los ajustes** > **Negocio** > **Qué hacer primero**. Ahí puede volver a **Lo que conviene al tipo de negocio** o tomar **Ningún objetivo más**.
+
+Cuando alcanza su objetivo, una tarjeta lo dice, por ejemplo **Su primer presupuesto está enviado.**, y ofrece el siguiente. Toque **A continuación: Envíe su primera factura** para seguir, o **Nada más** para una guía sin objetivo. Nada se abre por sí solo.
+
+*El objetivo que la aplicación sugiere a cada tipo de negocio*
+
+| Tipo de negocio | Objetivo sugerido | Sus pasos |
 |---|---|---|
-| **Espacio de coworking** | Reciba la primera reserva | **Puestos en el plano** · **Precios y planes** |
-| **Estudio** | Reciba la primera reserva | **Clases y citas** · **Horario semanal** |
-| **Consulta** · **Salón** | Reciba la primera reserva | **Clases y citas** · **Profesores y horarios** |
+| **Espacio de coworking** | Reciba la primera reserva de una plaza | **Puestos en el plano** · **Precios y planes** |
+| **Estudio** | Reciba la primera reserva de una clase | **Clases y citas** · **Horario semanal** |
+| **Consulta** · **Salón** | Reciba su primera cita | **Clases y citas** · **Profesores y horarios** |
 | **Tienda** · **Profesional independiente** · **Empresa de servicios** | Envíe su primera factura | **Identidad legal** · **Cómo le pagan** |
 | **Asociación** | Cobre la primera cuota de socio | **Precios y planes** · **Invitar a miembros** |
 
@@ -635,7 +654,7 @@ La guía dice también si esa primera reserva o factura es realmente posible. Un
 - Un paso que espera a otro dice a cuál. Si una función está desactivada, sus pasos desaparecen y ocupa su lugar el siguiente objetivo que encaja con su empresa.
 - **Más tarde** contiene los pasos que pueden esperar y **Hecho**, los terminados. Ambos están plegados; el número tras el nombre dice cuántos hay.
 - Después de **Conservar**, **Deshacer** retira su sí hasta que cierre la aplicación.
-- Una vez alcanzado el objetivo, el título desaparece. Los pasos de **Más tarde** siguen ahí para cuando los necesite.
+- Una vez alcanzado el objetivo, su título desaparece. Los pasos de **Más tarde** siguen ahí para cuando los necesite.
 - Abrir un paso no lo termina. Lo que usted guarda, sí.
 - Debajo de la lista, **Lo que hace su empresa** cambia las funciones que usa, y **Revisar y abrir** muestra qué está listo, qué queda por hacer y qué es público. **Ajustes avanzados** está plegado debajo.
 - En un teléfono, una barra al pie lleva de vuelta a la guía y al paso siguiente. En una ventana ancha, la lista permanece junto a la página del paso.
@@ -2470,7 +2489,8 @@ Usted quiere saber qué envía la app cuando algo falla, o impedirlo.
 **Conviene saber**
 
 - Un informe solo va a la instalación en la que ha iniciado sesión, nunca a otra empresa. Su operador lo lee; las empresas de las que es miembro no lo ven.
-- Indica la versión de la app, la plataforma, el tipo de error y el lugar de la app donde ocurrió. Nunca lleva lo que usted escribió, el texto del error, una dirección de correo, un nombre ni una clave.
+- Indica la versión de la app, la plataforma, el tipo de error, el lugar de la app donde ocurrió y el nombre que el propio programa da a la parte que falló. Nunca lleva lo que usted escribió, el texto del error, una dirección de correo, el nombre de una persona ni una clave.
+- Un rechazo que la app espera, por ejemplo un puesto ya ocupado, no es un error y no se envía.
 - Cada persona envía como mucho un número fijado de informes por hora, un informe tiene un tamaño máximo y la instalación borra los informes tras un número fijado de días. El operador fija los tres.
 - Desactivado, nada sale del dispositivo: el error queda en el registro de este dispositivo. Un asistente conectado a su cuenta nunca envía un informe.
 - Donde una empresa activa **Tiempos de los formularios**, el mismo interruptor permite también a la app enviar cuánto tardó cada formulario en mostrarse y qué esperó: el patrón de dirección del formulario, los nombres de lo que cargó y cuánto duró cada parte. Nunca un identificador, un valor escrito, una dirección de correo o un nombre; la instalación los limpia de nuevo antes de guardarlos. Desactivado, ningún tiempo sale del dispositivo.
@@ -9676,7 +9696,7 @@ Usted opera la instalación y quiere ver qué falló en las apps conectadas a el
 
 **Conviene saber**
 
-- Un informe indica el lugar de la app y el tipo de error, su código, la versión de la app, la plataforma y la hora. Nunca lleva lo que una persona escribió, una dirección de correo, un nombre ni una clave.
+- Un informe lleva como título el nombre que el programa da a la parte que falló; una app anterior no envía ninguno y entonces aparece allí el tipo de error. Debajo están el tipo de error y el lugar de la app, la versión de la app, la plataforma, la hora y su código. Nunca lleva lo que una persona escribió, una dirección de correo, el nombre de una persona ni una clave.
 - Solo el operador de la instalación los lee; las empresas de la instalación nunca los ven.
 - En los ajustes, **Informes de error por persona y hora**, **Tamaño máximo de un informe de error** y **Conservar los informes de error durante** fijan cuántos llegan, su tamaño y cuánto tiempo. Cada persona puede desactivar los informes en su dispositivo.
 
@@ -10133,7 +10153,7 @@ En este capítulo:
 
 **Público:** Propietario · Copropietario
 
-Quiere que la aplicación se ajuste a su negocio antes de configurar nada. La aplicación hace esta pregunta cuando crea la empresa. Después está en el paso **Nombre, país y zona horaria** de la guía de configuración. La respuesta decide también su [primer objetivo](help:user.start.questionnaire).
+Quiere que la aplicación se ajuste a su negocio antes de configurar nada. La aplicación hace esta pregunta cuando crea la empresa. Después está en el paso **Nombre, país y zona horaria** de la guía de configuración. La respuesta sugiere también su [primer objetivo](help:user.start.questionnaire); puede elegir otro.
 
 <!-- image: setup-kind-choose -->
 
