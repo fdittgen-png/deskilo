@@ -313,7 +313,8 @@ void main() {
           ? null
           : {'code': DkCode.dkg11, 'field': 'key', 'reason': 'repeated', 'line': 1, 'message': 'words'},
       'remarks': [
-        {'alike': 'name', 'record_id': 'r'},
+        {'alike': 'name', 'record_id': 'r', 'kind': 'customer', 'strength': 'name_only', 'relation': 'same'},
+        {'alike': 'vat_id', 'record_id': 's', 'kind': 'customer', 'strength': 'probably', 'relation': 'same'},
       ],
       'record_id': null,
       'applied_at': null,
@@ -329,7 +330,11 @@ void main() {
       ],
     );
     expect((page.rows.first.refusal!.reason, page.rows.first.refusal!.otherLine), ('repeated', 1));
-    expect(page.rows.first.remarks.single, (alike: TakeOnAlike.name, recordId: 'r'));
+    // a reason this build has no words for is a remark all the same, and what a newer server says besides is left
+    expect(page.rows.first.remarks, [
+      (alike: TakeOnAlike.name, recordId: 'r'),
+      (alike: TakeOnAlike.unknown, recordId: 's'),
+    ]);
     final asked = sent.single.url.queryParameters;
     expect(
       (asked['workspace_id'], asked['batch_id'], asked['line'], asked['remarks'], asked['limit']),

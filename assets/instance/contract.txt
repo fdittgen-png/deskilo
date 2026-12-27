@@ -7610,7 +7610,8 @@ routine public.sales_tax_zip(p_postal text) -> text | function | invoker | immut
 routine public.sales_tax_zip_rate(p_postal text, p_on date) -> jsonb | function | definer | stable | exec:service_role | body:7ad97ea5cbcf
 routine public.same_person_guard(p_workspace uuid) -> void | function | definer | stable | exec:service_role | body:d785a37e658c
 routine public.same_person_hit_limit() -> integer | function | invoker | immutable | exec:service_role | body:33458f912991
-routine public.same_person_hits(p_workspace uuid, p_facts jsonb, p_kind text, p_id uuid, p_list text, p_except uuid[]) -> jsonb | function | definer | stable | exec:service_role | body:72da3c643c09
+routine public.same_person_hits(p_workspace uuid, p_facts jsonb, p_kind text, p_id uuid, p_reads jsonb, p_except uuid[]) -> jsonb | function | definer | stable | exec:service_role | body:bdc3b85fcb82
+routine public.same_person_reads(p_workspace uuid, p_list text) -> jsonb | function | definer | stable | exec:service_role | body:ba8ab4e4594b
 routine public.same_person_v1(p_workspace uuid, p_facts jsonb, p_kind text, p_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:53de2d3e76eb
 routine public.same_sha256_hex(p_a text, p_b text) -> boolean | function | invoker | immutable | exec:service_role | body:b82142aa2067
 routine public.sample_data_guard(p_workspace_id uuid) -> void | function | definer | stable | exec:service_role | body:8691af71dc5e
@@ -8490,7 +8491,7 @@ routine public.take_on_money_digits(p_workspace uuid) -> integer | function | de
 routine public.take_on_person_facts(p_kind text, p_data jsonb) -> jsonb | function | invoker | immutable | exec:service_role | body:772d2ba29df8
 routine public.take_on_place(p_workspace uuid, p_text text, p_field text) -> uuid | function | definer | stable | exec:service_role | body:61e3541a22c9
 routine public.take_on_refusal(p_code text, p_message text, p_detail text) -> jsonb | function | invoker | immutable | exec:service_role | body:a0c3dc2f87e3
-routine public.take_on_remark(p_workspace uuid, p_kind text, p_rows uuid[]) -> void | function | definer | volatile | exec:service_role | body:bd5535f90cdb
+routine public.take_on_remark(p_workspace uuid, p_kind text, p_rows uuid[]) -> void | function | definer | volatile | exec:service_role | body:5a2688264182
 routine public.take_on_remarked_v1(p_workspace uuid, p_batch uuid) -> integer | function | definer | stable | exec:authenticated,service_role | body:ca4f22fdf4f9
 routine public.take_on_remarks_of(p_hits jsonb, p_alike jsonb) -> jsonb | function | invoker | immutable | exec:service_role | body:72a17dfc4fe5
 routine public.take_on_request(p_row take_on_rows, p_step text) -> uuid | function | invoker | immutable | exec:service_role | body:46c986721954

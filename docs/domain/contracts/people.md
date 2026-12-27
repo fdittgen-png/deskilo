@@ -56,6 +56,8 @@ Declared states: `open`, `told_apart`.
 | a joining gives no login, role or access to the other record | `records_join_v1`, the trigger `members_joined_frozen` |
 | nothing is said about another business | every source of `same_person_v1` is of the business that asks |
 | somebody whose data were erased is never named | `member_is_somebody`, `member_erased` |
+| a line of a file is marked by the same comparison as a form, and nothing is joined, taken or refused by it | `take_on_remark` asks `same_person_hits`, the comparison behind `same_person_v1` |
+| a file says of a record only what each of its readers reads | `take_on_rows.remarks` holds what everybody reads who may bring such a file; what one reader sees beyond that is in `take_on_row_remarks`, answered by `take_on_lines_v1` to that reader alone |
 | who may make none of the records may not ask | `same_person_guard` |
 | a pair told apart does not come again, and is lifted with either record | `people_told_apart`, the trigger `people_told_apart_lift` |
 | a relationship is not a right: becoming a customer, teacher or supplier gives no access | rights come from `has_permission` alone |

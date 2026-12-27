@@ -153,7 +153,7 @@ select is(pg_temp.run_as(4, format('select public.take_on_lines_v1(%L, %L)::text
   'ERR DKG11 batch/unknown', 'who may not bring such a file does not know it');
 select is(pg_temp.run_as(2, format('select public.take_on_lines_v1(%L, %L, ''odd'')::text', pg_temp.u(101), (select file from brought where what = 'vat'))),
   'ERR DKG11 filter/unknown', 'an unknown choice of lines is refused');
-select is((select count(*) from unnest(array['authenticated', 'anon']) w where has_function_privilege(w, 'public.same_person_hits(uuid,jsonb,text,uuid,text,uuid[])', 'execute')),
+select is((select count(*) from unnest(array['authenticated', 'anon']) w where has_function_privilege(w, 'public.same_person_hits(uuid,jsonb,text,uuid,jsonb,uuid[])', 'execute')),
   0::bigint, 'the comparison without its guard is the server''s alone');
 
 -- ── nothing outlives its line ──

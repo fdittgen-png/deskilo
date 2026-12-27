@@ -1,12 +1,15 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
 -- Written by scripts/function_snapshot.py from pg_get_functiondef: never edited by hand (#4397).
-CREATE OR REPLACE FUNCTION public.same_person_hits(p_workspace uuid, p_facts jsonb, p_kind text DEFAULT NULL::text, p_id uuid DEFAULT NULL::uuid, p_list text DEFAULT NULL::text, p_except uuid[] DEFAULT '{}'::uuid[])
+CREATE OR REPLACE FUNCTION public.same_person_hits(p_workspace uuid, p_facts jsonb, p_kind text DEFAULT NULL::text, p_id uuid DEFAULT NULL::uuid, p_reads jsonb DEFAULT NULL::jsonb, p_except uuid[] DEFAULT '{}'::uuid[])
  RETURNS jsonb
  LANGUAGE plpgsql
  STABLE SECURITY DEFINER
  SET search_path TO 'public'
 AS $function$
 declare
+  v_reads jsonb := coalesce(p_reads, public.same_person_reads(p_workspace));
+  v_people boolean := (v_reads -> 'people')::boolean;
+  v_detail boolean := (v_reads -> 'detail')::boolean;
   v_facts jsonb := case when jsonb_typeof(p_facts) = 'object' then p_facts else '{}'::jsonb end;
   v_name text := btrim(coalesce(v_facts ->> 'name', ''));
   v_company boolean := coalesce(v_facts ->> 'party' = 'company',
@@ -50,14 +53,13 @@ begin
   then v_open := p_id; end if;
   v_names := array(select k from unnest(v_given) k where k like 'n|%');
 
-  -- With a list named, only that list is asked: the teachers, members and contacts beside it count for nothing.
-  v_customers := p_list is distinct from 'suppliers' and public.billing_customers_readable(p_workspace);
-  v_contacts := p_list is null and v_customers and public.feature_effective(p_workspace, 'salesOrders');
-  v_personal := p_list is null and public.has_permission(p_workspace, 'viewPersonalData');
-  v_members := p_list is null and public.has_permission(p_workspace, 'manageMembers');
-  v_services := p_list is null and public.has_permission(p_workspace, 'manageServices');
-  v_suppliers := p_list is distinct from 'customers' and p_workspace in (select public.workspaces_permitting(array['viewFinances', 'manageBilling', 'managePurchases']));
-  v_supplier_contacts := p_list is null and p_workspace in (select public.workspaces_permitting(array['viewFinances', 'manageBilling']));
+  v_customers := (v_reads -> 'customers')::boolean;
+  v_contacts := (v_reads -> 'contacts')::boolean;
+  v_personal := (v_reads -> 'personal')::boolean;
+  v_members := (v_reads -> 'members')::boolean;
+  v_services := (v_reads -> 'services')::boolean;
+  v_suppliers := (v_reads -> 'suppliers')::boolean;
+  v_supplier_contacts := (v_reads -> 'supplier_contacts')::boolean;
 
   with found as materialized (
     -- what each source knows of a person; [reads] is null where the caller does not read it, and then it counts for nothing
@@ -68,12 +70,12 @@ begin
     select i.member_id, public.person_compared_keys(i.identity ->> 'first_name', i.identity ->> 'last_name', i.identity ->> 'company', i.identity ->> 'vat_id', i.identity ->> 'legal_id', i.identity ->> 'email', i.identity ->> 'phone', i.identity ->> 'postal_code', coalesce(nullif(btrim(i.identity ->> 'country_code'), ''), v_country)),
            case when (m.status <> 'customer' or v_customers) and public.can_manage_managed_profile(m.id) then 'all' end
       from public.managed_identities i join public.members m on m.id = i.member_id
-     where p_list is null and i.workspace_id = p_workspace and public.person_compared_keys(i.identity ->> 'first_name', i.identity ->> 'last_name', i.identity ->> 'company', i.identity ->> 'vat_id', i.identity ->> 'legal_id', i.identity ->> 'email', i.identity ->> 'phone', i.identity ->> 'postal_code', i.identity ->> 'country_code') && v_wide
+     where v_people and i.workspace_id = p_workspace and public.person_compared_keys(i.identity ->> 'first_name', i.identity ->> 'last_name', i.identity ->> 'company', i.identity ->> 'vat_id', i.identity ->> 'legal_id', i.identity ->> 'email', i.identity ->> 'phone', i.identity ->> 'postal_code', i.identity ->> 'country_code') && v_wide
     union all
     select m.id, public.person_compared_keys(case when btrim(coalesce(p.first_name, '') || coalesce(p.last_name, '')) = '' then p.display_name else p.first_name end, p.last_name, p.company, p.vat_id, p.legal_id, p.email, p.phone, p.postal_code, coalesce(nullif(btrim(p.country_code), ''), v_country)),
            case when 'operational' = any (public.member_profile_purposes(p_workspace, p.id)) then 'all' end
       from public.profiles p join public.members m on m.user_id = p.id and m.workspace_id = p_workspace
-     where p_list is null and public.person_compared_keys(case when btrim(coalesce(p.first_name, '') || coalesce(p.last_name, '')) = '' then p.display_name else p.first_name end, p.last_name, p.company, p.vat_id, p.legal_id, p.email, p.phone, p.postal_code, p.country_code) && v_wide
+     where v_people and public.person_compared_keys(case when btrim(coalesce(p.first_name, '') || coalesce(p.last_name, '')) = '' then p.display_name else p.first_name end, p.last_name, p.company, p.vat_id, p.legal_id, p.email, p.phone, p.postal_code, p.country_code) && v_wide
     union all
     -- the address of the account, for whoever member_emails answers
     select m.id, array['e|' || lower(u.email)], 'all'
@@ -87,13 +89,13 @@ begin
            case when public.member_name_readable(m)
                   or 'operational' = any (public.member_profile_purposes(p_workspace, m.user_id)) then 'all' end
       from (select a.id from public.profiles p join public.members a on a.user_id = p.id and a.workspace_id = p_workspace
-             where p_list is null and public.person_compared_keys(p.display_name, '', '', '', '', '', '', '', '') && v_names
+             where v_people and public.person_compared_keys(p.display_name, '', '', '', '', '', '', '', '') && v_names
             union
             select a.id from public.members a
-             where p_list is null and a.workspace_id = p_workspace and public.person_compared_keys(a.managed_name, '', '', '', '', '', '', '', '') && v_names
+             where v_people and a.workspace_id = p_workspace and public.person_compared_keys(a.managed_name, '', '', '', '', '', '', '', '') && v_names
             union
             select b.member_id from public.billing_parties b
-             where p_list is null and b.workspace_id = p_workspace and public.person_compared_keys(b.first_name, b.last_name, b.company, b.vat_id, b.legal_id, b.email, b.phone, b.postal_code, b.country_code) && v_names) s
+             where v_people and b.workspace_id = p_workspace and public.person_compared_keys(b.first_name, b.last_name, b.company, b.vat_id, b.legal_id, b.email, b.phone, b.postal_code, b.country_code) && v_names) s
       join public.members m on m.id = s.id
   ), people as (
     select m.id, m as member, b as party, x.company,
@@ -105,7 +107,7 @@ begin
       left join public.managed_identities i on i.member_id = m.id
       -- a member is a person whose invoices may name a company; a customer with a company name is that company
       cross join lateral (select case when m.status = 'customer' then coalesce(btrim(b.company), '') <> ''
-        else p_list is null and public.can_manage_managed_profile(m.id) and btrim(coalesce(i.identity ->> 'company', '')) <> ''
+        else v_people and public.can_manage_managed_profile(m.id) and btrim(coalesce(i.identity ->> 'company', '')) <> ''
              and btrim(coalesce(i.identity ->> 'first_name', '') || coalesce(i.identity ->> 'last_name', '')) = '' end as company) x
      where public.member_is_somebody(m)
   ), hits as (
@@ -116,7 +118,7 @@ begin
                 else 'member' end as kind,
            coalesce(case when (p.member).status = 'customer' then nullif(btrim((p.party).company), '') end,
                     nullif(public.session_person_name(p.member), ''), '') as name,
-           jsonb_build_object(
+           case when v_detail then jsonb_build_object(
              'since', (case when (p.member).status = 'customer' and v_customers then (p.party).created_datetime
                             when (p.member).status <> 'customer' then (p.member).joined_at::timestamptz end at time zone v_zone)::date,
              'until', case when (p.member).status = 'exited' and (v_members or (p.party).member_id is not null)
@@ -133,13 +135,13 @@ begin
                     then 'teacher' end,
                case when v_suppliers and exists (select 1 from public.suppliers s
                                                   where s.workspace_id = p_workspace and s.person_id = (p.member).person_id)
-                    then 'supplier' end], null))) as more
+                    then 'supplier' end], null))) else '{}'::jsonb end as more
       from people p
     union all
     select 'teacher', t.id, public.person_compared_keys(t.display_name, '', '', '', '', '', '', '', ''), false, 'teacher', t.display_name,
            jsonb_build_object('archived', t.retired_at is not null)
       from public.session_practitioners t
-     where p_list is null and t.workspace_id = p_workspace and public.person_compared_keys(t.display_name, '', '', '', '', '', '', '', '') && v_wide
+     where v_people and t.workspace_id = p_workspace and public.person_compared_keys(t.display_name, '', '', '', '', '', '', '', '') && v_wide
        and (v_services or t.id in (select x.practitioner_id from public.session_teachers_v1(p_workspace) x))
        -- a teacher who is a member is answered once, as the member with that role
        and not (v_services and t.member_id is not null and t.retired_at is null
