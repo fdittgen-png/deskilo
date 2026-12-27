@@ -17,8 +17,9 @@ final billingRunOverviewProvider = FutureProvider.autoDispose<BillingRunOverview
       !ref.watch(myPermissionsProvider).contains(WorkspacePermission.issueInvoices)) {
     return BillingRunOverview.none;
   }
-  // an invoice made anywhere in the app ends its row
-  ref.watch(invoicesProvider);
+  // An invoice made anywhere in the app ends its row. Waited for, so that one change of the invoices is one reading here and
+  // not one when they are asked for and one when they answer; invoices that cannot be read do not hide this list.
+  await ref.watch(invoicesProvider.future).then<void>((_) {}, onError: (Object _) {});
   final repository = ref.watch(billingRulesRepositoryProvider);
   final workspaceId = await currentWorkspaceId(ref);
   return workspaceId == null ? BillingRunOverview.none : repository.fetchRunOverview(workspaceId);
