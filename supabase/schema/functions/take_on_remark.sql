@@ -2,40 +2,35 @@
 -- Written by scripts/function_snapshot.py from pg_get_functiondef: never edited by hand (#4397).
 CREATE OR REPLACE FUNCTION public.take_on_remark(p_workspace uuid, p_kind text, p_rows uuid[])
  RETURNS void
- LANGUAGE sql
+ LANGUAGE plpgsql
  SECURITY DEFINER
  SET search_path TO 'public'
 AS $function$
-  with entered as (
-    select r.id, n.alike, n.value
-      from public.take_on_rows r
-      cross join lateral (values
-        ('name', public.take_on_alike(r.data ->> case when p_kind = 'customers' then 'company' else 'name' end)),
-        ('name', public.take_on_alike(concat(r.data ->> 'first_name', r.data ->> 'last_name'))),
-        ('email', lower(btrim(r.data ->> case when p_kind = 'customers' then 'email' else 'contact' end)))) n(alike, value)
-     where r.id = any (p_rows)
-  ), held as (
-    select p.member_id record_id, n.alike, n.value
-      from public.billing_parties p
-      cross join lateral (values ('name', public.take_on_alike(p.company)),
-                                 ('name', public.take_on_alike(concat(p.first_name, p.last_name))),
-                                 ('email', lower(btrim(p.email)))) n(alike, value)
-     where p_kind = 'customers' and p.workspace_id = p_workspace
-       and p.member_id not in (select public.take_on_withdrawn(p_workspace, 'customers'))
-    union all
-    select s.id, n.alike, n.value
-      from public.suppliers s
-      cross join lateral (values ('name', public.take_on_alike(s.name)), ('email', lower(btrim(s.contact)))) n(alike, value)
-     where p_kind = 'suppliers' and s.workspace_id = p_workspace
-       and s.id not in (select public.take_on_withdrawn(p_workspace, 'suppliers'))
-  ), found as (
-    select f.id, f.alike, f.record_id, row_number() over (partition by f.id order by f.alike, f.record_id) n
-      from (select distinct e.id, h.alike, h.record_id from entered e join held h on h.alike = e.alike and h.value = e.value
-             -- the contact of a supplier is a free text: only an address in it is compared
-             where e.value <> '' and (e.alike = 'name' or e.value like '%@%')) f
-  )
-  update public.take_on_rows r set remarks = x.remarks
-    from (select id, jsonb_agg(jsonb_build_object('alike', alike, 'record_id', record_id) order by n) remarks
-            from found where n <= 5 group by id) x
-   where r.id = x.id;
+declare
+  v_except uuid[];
+  r record;
+  v_own jsonb;
+  v_all jsonb;
+begin
+  if p_kind not in ('customers', 'suppliers') then return; end if;
+  v_except := array(select public.take_on_withdrawn(p_workspace, 'customers') union all select public.take_on_withdrawn(p_workspace, 'suppliers'));
+  for r in
+    select t.id, public.take_on_person_facts(p_kind, t.data) as facts, coalesce(a.remarks, '[]'::jsonb) as alike
+      from public.take_on_rows t left join public.take_on_written_alike(p_workspace, p_kind, p_rows, v_except) a on a.id = t.id
+     where t.id = any (p_rows) and t.data is not null
+  loop
+    v_own := public.same_person_hits(p_workspace, r.facts, p_except => v_except) -> 'hits';
+    -- whoever brings such a file reads its list, so without a hit of their own there is none for everybody either
+    v_all := case when v_own = '[]'::jsonb then v_own
+                  else public.same_person_hits(p_workspace, r.facts, p_list => p_kind, p_except => v_except) -> 'hits' end;
+    v_own := public.take_on_remarks_of(v_own, r.alike);
+    v_all := public.take_on_remarks_of(v_all, r.alike);
+    continue when v_own = '[]'::jsonb;
+    if v_all <> '[]'::jsonb then update public.take_on_rows set remarks = v_all where id = r.id; end if;
+    if v_own <> v_all then
+      insert into public.take_on_row_remarks (row_id, workspace_id, reader_id, remarks) values (r.id, p_workspace, auth.uid(), v_own)
+      on conflict (row_id) do update set reader_id = excluded.reader_id, remarks = excluded.remarks;
+    end if;
+  end loop;
+end;
 $function$
