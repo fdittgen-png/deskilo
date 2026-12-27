@@ -1,9 +1,9 @@
 {
-  "profilesDefault": "Default at startup",
+  "profilesDefault": "Opens first",
   "@profilesDefault": {
     "description": "Shown as the text in profiles screen (profile)."
   },
-  "profilesMakeDefault": "Use as default at startup",
+  "profilesMakeDefault": "Open first",
   "@profilesMakeDefault": {
     "description": "Shown as the text in profiles screen (profile)."
   }

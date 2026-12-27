@@ -15,7 +15,7 @@
   "@uxRealWorkspace": {
     "description": "Shown as the text in development banner (app), and 1 other place."
   },
-  "meRealBusiness": "Business",
+  "meRealBusiness": "Real business",
   "@meRealBusiness": {
     "description": "Me, a business card: label of a real (not test) business (#3555: Me says business; the development banner keeps uxRealWorkspace)"
   },

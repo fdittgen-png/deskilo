@@ -116,7 +116,7 @@
   "setupLevelOutcomePresentationPublic": "Sie können eine öffentliche Seite veröffentlichen und Anfragen von Menschen erhalten, die noch keine Mitglieder sind.",
   "setupLevelOutcomeOperationsBasic": "Sie können der Einrichtungsanleitung folgen, Dokumente und Daten exportieren und Dinge in der Demo ausprobieren.",
   "setupLevelOutcomeOperationsInsight": "Sie können eine Übersicht des Unternehmens sehen und eigene Berichte gestalten.",
-  "setupLevelOutcomeOperationsAdvanced": "Sie können Änderungen in einer Entwicklungskopie erproben, sie übernehmen und Konfiguration zwischen Unternehmen übertragen.",
+  "setupLevelOutcomeOperationsAdvanced": "Sie können Änderungen in einer Testkopie erproben, sie übernehmen und Konfiguration zwischen Unternehmen übertragen.",
   "setupLevelOutcomeAssistantOff": "Sie können das Unternehmen führen, ohne dass ein Assistent auf seine Daten zugreift.",
   "setupLevelOutcomeAssistantOn": "Sie können einen Assistenten Ihrer Wahl für Sie handeln lassen und Abläufe aufzeichnen, die andere anleiten.",
   "setupLevelsOutcomeTitle": "Mit dieser Änderung:"

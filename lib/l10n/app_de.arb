@@ -174,6 +174,15 @@
   "@accessRuleReservations": {
     "description": "#718/#719 - calendar hub"
   },
+  "accessWhoCanSeeIn": "Wer meine Daten in {business} sehen kann",
+  "@accessWhoCanSeeIn": {
+    "description": "The title of the panel that says who can see the reader's data in one business, which it names.",
+    "placeholders": {
+      "business": {
+        "type": "String"
+      }
+    }
+  },
   "accessoriesActive": "Aktiv",
   "accessoriesEdit": "Zubehör bearbeiten",
   "accessoriesEmpty": "Noch kein Zubehör.",
@@ -5821,7 +5830,7 @@
   "claimRefusedRequestChanged": "Diese Zahlung wurde bereits anders gemeldet. Prüfen Sie die gemeldeten Zahlungen und versuchen Sie es erneut.",
   "claimRefusedStandaloneInMonthly": "Eine Rechnung ohne Monat wird für sich bezahlt, getrennt von Monatsrechnungen. Es wurde nichts belastet.",
   "claimRefusedWithdrawn": "Sie haben diese Zahlung zurückgezogen. Wählen Sie die Rechnungen erneut aus, um sie zu bezahlen.",
-  "classAddToCalendar": "Zu meinem Kalender hinzufügen",
+  "classAddToCalendar": "In den Kalender dieses Geräts eintragen",
   "classAudienceLabel": "Sichtbar für",
   "classAudienceMembers": "Nur Mitglieder",
   "classAudienceOff": "Verborgen",
@@ -6026,7 +6035,7 @@
       }
     }
   },
-  "coloursNeverTheirs": "Die DesKilo-Marke, die Farben der Platzzustände und das Produktions-Banner gehören dem Produkt, in jedem Bereich.",
+  "coloursNeverTheirs": "Die DesKilo-Marke, die Farben der Platzzustände und das Band, das sagt, ob ein Bereich echt oder ein Test ist, gehören dem Produkt, in jedem Bereich.",
   "@coloursNeverTheirs": {
     "description": "#1289 colours screen: what a workspace may never restyle"
   },
@@ -7908,19 +7917,19 @@
   "@deploymentConfirmBody": {
     "description": "#1006 deployment confirmation: deploymentConfirmBody"
   },
-  "deploymentConfirmTitleDev": "In diese DEV ausrollen?",
+  "deploymentConfirmTitleDev": "In diesen Testbetrieb ausrollen?",
   "@deploymentConfirmTitleDev": {
     "description": "#1006 deployment confirmation: deploymentConfirmTitleDev"
   },
-  "deploymentConfirmTitleProd": "In diese PROD ausrollen?",
+  "deploymentConfirmTitleProd": "In diesen echten Betrieb ausrollen?",
   "@deploymentConfirmTitleProd": {
     "description": "#1006 deployment confirmation: deploymentConfirmTitleProd"
   },
-  "deploymentDirectionToDev": "In die Entwicklung",
+  "deploymentDirectionToDev": "Auf die Testseite",
   "@deploymentDirectionToDev": {
     "description": "#988/#990 deployments: deploymentDirectionToDev"
   },
-  "deploymentDirectionToProd": "In die Produktion",
+  "deploymentDirectionToProd": "Auf die echte Seite",
   "@deploymentDirectionToProd": {
     "description": "#988/#990 deployments: deploymentDirectionToProd"
   },
@@ -7940,35 +7949,35 @@
       }
     }
   },
-  "deploymentFlowFromDev": "Aus der DEV",
+  "deploymentFlowFromDev": "Vom Testbetrieb",
   "@deploymentFlowFromDev": {
     "description": "#998 deployment pull: deploymentFlowFromDev"
   },
-  "deploymentFlowFromProd": "Aus der PROD",
+  "deploymentFlowFromProd": "Vom echten Betrieb",
   "@deploymentFlowFromProd": {
     "description": "#998 deployment pull: deploymentFlowFromProd"
   },
-  "deploymentFlowToDev": "In die DEV",
+  "deploymentFlowToDev": "Zum Testbetrieb",
   "@deploymentFlowToDev": {
     "description": "#998 deployment pull: deploymentFlowToDev"
   },
-  "deploymentFlowToProd": "In die PROD",
+  "deploymentFlowToProd": "Zum echten Betrieb",
   "@deploymentFlowToProd": {
     "description": "#998 deployment pull: deploymentFlowToProd"
   },
-  "deploymentIntroFromDev": "Sie stehen auf der Produktionsseite. Was Sie unten ankreuzen, wird nach einer Vorschau aus dem Entwicklungszwilling in diesen Raum geholt.",
+  "deploymentIntroFromDev": "Sie stehen auf der echten Seite. Was Sie unten ankreuzen, wird nach einer Vorschau aus dem Testzwilling in diesen Raum geholt.",
   "@deploymentIntroFromDev": {
     "description": "#998 deployment pull: deploymentIntroFromDev"
   },
-  "deploymentIntroFromProd": "Sie stehen auf der Entwicklungsseite. Was Sie unten ankreuzen, wird nach einer Vorschau aus dem Produktionszwilling in diesen Raum geholt.",
+  "deploymentIntroFromProd": "Sie stehen auf der Testseite. Was Sie unten ankreuzen, wird nach einer Vorschau aus dem echten Zwilling in diesen Raum geholt.",
   "@deploymentIntroFromProd": {
     "description": "#998 deployment pull: deploymentIntroFromProd"
   },
-  "deploymentIntroToDev": "Sie stehen auf der Produktionsseite. Was Sie unten ankreuzen, wird nach einer Vorschau der Änderungen auf den Entwicklungszwilling ausgerollt.",
+  "deploymentIntroToDev": "Sie stehen auf der echten Seite. Was Sie unten ankreuzen, wird nach einer Vorschau der Änderungen auf den Testzwilling ausgerollt.",
   "@deploymentIntroToDev": {
     "description": "#988/#990 deployments: deploymentIntroToDev"
   },
-  "deploymentIntroToProd": "Sie stehen auf der Entwicklungsseite. Was Sie unten ankreuzen, wird nach einer Vorschau der Änderungen auf den Produktionszwilling ausgerollt.",
+  "deploymentIntroToProd": "Sie stehen auf der Testseite. Was Sie unten ankreuzen, wird nach einer Vorschau der Änderungen auf den echten Zwilling ausgerollt.",
   "@deploymentIntroToProd": {
     "description": "#988/#990 deployments: deploymentIntroToProd"
   },
@@ -7992,11 +8001,11 @@
   "@deploymentKindReports": {
     "description": "#998 deployment pull: deploymentKindReports"
   },
-  "deploymentNeedsDevPermission": "Für die Ausrollung in die Entwicklung braucht es die Berechtigung „In die Entwicklung ausrollen“.",
+  "deploymentNeedsDevPermission": "Für die Ausrollung auf die Testseite braucht es die Berechtigung „Auf die Testseite ausrollen“.",
   "@deploymentNeedsDevPermission": {
     "description": "#988/#990 deployments: deploymentNeedsDevPermission"
   },
-  "deploymentNeedsProdPermission": "Für die Ausrollung in die Produktion braucht es die Berechtigung „In die Produktion ausrollen“.",
+  "deploymentNeedsProdPermission": "Für die Ausrollung auf die echte Seite braucht es die Berechtigung „Auf die echte Seite ausrollen“.",
   "@deploymentNeedsProdPermission": {
     "description": "#988/#990 deployments: deploymentNeedsProdPermission"
   },
@@ -8012,19 +8021,19 @@
   "@deploymentNothingToDo": {
     "description": "#988/#990 deployments: deploymentNothingToDo"
   },
-  "deploymentPreviewToDev": "Was sich auf der Entwicklungsseite ändert",
+  "deploymentPreviewToDev": "Was sich auf der Testseite ändert",
   "@deploymentPreviewToDev": {
     "description": "#988/#990 deployments: deploymentPreviewToDev"
   },
-  "deploymentPreviewToProd": "Was sich auf der Produktionsseite ändert",
+  "deploymentPreviewToProd": "Was sich auf der echten Seite ändert",
   "@deploymentPreviewToProd": {
     "description": "#988/#990 deployments: deploymentPreviewToProd"
   },
-  "deploymentPullFromDev": "Aus der DEV holen…",
+  "deploymentPullFromDev": "Vom Testbetrieb holen…",
   "@deploymentPullFromDev": {
     "description": "#998 deployment pull: deploymentPullFromDev"
   },
-  "deploymentPullFromProd": "Aus der PROD holen…",
+  "deploymentPullFromProd": "Vom echten Betrieb holen…",
   "@deploymentPullFromProd": {
     "description": "#998 deployment pull: deploymentPullFromProd"
   },
@@ -8045,11 +8054,11 @@
   "@deploymentTitle": {
     "description": "#988/#990 deployments: deploymentTitle"
   },
-  "deploymentToDev": "In die DEV ausrollen…",
+  "deploymentToDev": "In den Testbetrieb ausrollen…",
   "@deploymentToDev": {
     "description": "#988/#990 deployments: deploymentToDev"
   },
-  "deploymentToProd": "In die PROD ausrollen…",
+  "deploymentToProd": "In den echten Betrieb ausrollen…",
   "@deploymentToProd": {
     "description": "#988/#990 deployments: deploymentToProd"
   },
@@ -8130,7 +8139,7 @@
   "developerMode": "Entwicklermodus",
   "developerModeWorkspaceHint": "Gilt für alle Mitglieder dieses Workspace.",
   "developerTitle": "Entwickler",
-  "developmentBanner": "Entwicklungs-Space — nichts hier ist echt",
+  "developmentBanner": "Test-Space — nichts hier ist echt",
   "@developmentBanner": {
     "description": "#917 workspace environment: developmentBanner"
   },
@@ -9773,11 +9782,11 @@
   "entitlementPackageFull": "Sie haben diesen Monat alle Tage aufgebraucht. Kaufen Sie ein Paket, um weiter zu buchen.",
   "entitlementPaygRate": "Tage über Ihren Tarif hinaus kosten je {rate}.",
   "entitlementTitle": "Diesen Monat",
-  "environmentDev": "Entwicklung — zum Ausprobieren",
+  "environmentDev": "Test — zum Ausprobieren",
   "@environmentDev": {
     "description": "#917 workspace environment: environmentDev"
   },
-  "environmentHint": "Ein Entwicklungsbetrieb sagt das auf jedem Bildschirm und versieht jedes Dokument mit einem Wasserzeichen. Erklären Sie ihn erst dann zur Produktion, wenn die Rechnungen daraus wirklich geschuldet sind.",
+  "environmentHint": "Ein Testbetrieb sagt das auf jedem Bildschirm und versieht jedes Dokument mit einem Wasserzeichen. Erklären Sie ihn erst dann für echt, wenn die Rechnungen daraus wirklich geschuldet sind.",
   "@environmentHint": {
     "description": "#917 workspace environment: environmentHint"
   },
@@ -9789,15 +9798,15 @@
   "@environmentPairsCreateTwin": {
     "description": "#987/#989 environment pairs: environmentPairsCreateTwin"
   },
-  "environmentPairsCreateTwinDesc": "Ein Entwicklungs- und ein Produktionsraum gleichen Namens; die Konfiguration wird einmal kopiert.",
+  "environmentPairsCreateTwinDesc": "Ein Testraum und ein echter Raum gleichen Namens; die Konfiguration wird einmal kopiert.",
   "@environmentPairsCreateTwinDesc": {
     "description": "#987/#989 environment pairs: environmentPairsCreateTwinDesc"
   },
-  "environmentPairsPairedDev": "Gepaart mit seinem Entwicklungszwilling",
+  "environmentPairsPairedDev": "Gepaart mit seinem Testzwilling",
   "@environmentPairsPairedDev": {
     "description": "#987/#989 environment pairs: environmentPairsPairedDev"
   },
-  "environmentPairsPairedProd": "Gepaart mit seinem Produktionszwilling",
+  "environmentPairsPairedProd": "Gepaart mit seinem echten Zwilling",
   "@environmentPairsPairedProd": {
     "description": "#987/#989 environment pairs: environmentPairsPairedProd"
   },
@@ -9805,11 +9814,11 @@
   "@environmentPairsTwinCreated": {
     "description": "#987/#989 environment pairs: environmentPairsTwinCreated"
   },
-  "environmentProd": "Produktion — die Rechnungen sind geschuldet",
+  "environmentProd": "Echt — die Rechnungen sind geschuldet",
   "@environmentProd": {
     "description": "#917 workspace environment: environmentProd"
   },
-  "environmentProdConfirmAction": "Zur Produktion erklären",
+  "environmentProdConfirmAction": "Für echt erklären",
   "@environmentProdConfirmAction": {
     "description": "#917 workspace environment: environmentProdConfirmAction"
   },
@@ -9817,9 +9826,13 @@
   "@environmentProdConfirmBody": {
     "description": "#917 workspace environment: environmentProdConfirmBody"
   },
-  "environmentProdConfirmTitle": "Diesen Space zur Produktion erklären?",
+  "environmentProdConfirmTitle": "Diesen Space für echt erklären?",
   "@environmentProdConfirmTitle": {
     "description": "#917 workspace environment: environmentProdConfirmTitle"
+  },
+  "environmentRealAlone": "Die Rechnungen daraus sind geschuldet",
+  "@environmentRealAlone": {
+    "description": "Under the kind of the workspace in its settings when it is a real one: what that means, without a mark"
   },
   "environmentSaved": "Art des Space gespeichert.",
   "@environmentSaved": {
@@ -11222,7 +11235,7 @@
   "@featureEnvironmentPairs": {
     "description": "#987/#989 environment pairs: featureEnvironmentPairs"
   },
-  "featureEnvironmentPairsDesc": "Ein Raum und sein Zwilling — die Entwicklungs- und die Produktionsseite — als ein Paar: eine Karte in Profile mit Umschalter, und der Zwilling auf Wunsch mit kopierter Konfiguration. Aus: zwei Einträge ohne Bezug.",
+  "featureEnvironmentPairsDesc": "Ein Raum und sein Zwilling — die Testseite und die echte Seite — als ein Paar: eine Karte in Profile mit Umschalter, und der Zwilling auf Wunsch mit kopierter Konfiguration. Aus: zwei Einträge ohne Bezug.",
   "@featureEnvironmentPairsDesc": {
     "description": "#987/#989 environment pairs: featureEnvironmentPairsDesc"
   },
@@ -11416,7 +11429,7 @@
   "@featureMemberDataExportTitle": {
     "description": "#718/#719"
   },
-  "featureMemberEnvironmentsDesc": "Wenn Sie jemanden einladen, wählen Sie, ob er auch den Produktionsraum erreicht. Dem Testraum tritt er in jedem Fall bei, und die Rolle muss den Produktionszugang trotzdem erlauben.",
+  "featureMemberEnvironmentsDesc": "Wenn Sie jemanden einladen, wählen Sie, ob er auch den echten Raum erreicht. Dem Testraum tritt er in jedem Fall bei, und die Rolle muss den Zugang zum echten Raum trotzdem erlauben.",
   "featureMemberEnvironmentsTitle": "Die Umgebungen wählen, für die eine Person freigeschaltet wird",
   "featureMemberGettingStartedDesc": "Nach dem Beitritt oder dem Anlegen eines Workspace sieht ein Mitglied eine kompakte Karte im Reservieren-Hub: in welchem Workspace es ist und einen vorgeschlagenen nächsten Schritt — eine Zeit zum Buchen wählen, die eigene Mitgliedschaft ansehen oder die Hilfe öffnen — nur dort, wo Funktionen und Berechtigungen es erlauben. „Jetzt nicht“ blendet sie aus; die Einstellungen zeigen sie wieder an. Sie bucht, zahlt und genehmigt nie etwas. Wer den Workspace einrichtet, sieht in den Einstellungen außerdem Bereich für Bereich, was bis zu einer ersten Buchung fehlt. Aus blendet die Karte und diese Liste aus und ändert sonst nichts.",
   "@featureMemberGettingStartedDesc": {
@@ -11567,7 +11580,7 @@
   "@featurePersonalInfoDesc": {
     "description": "#886 personal-information form / feature: featurePersonalInfoDesc"
   },
-  "featurePersonalShellDesc": "Ich als fünf Ziele: Überblick, Meine Spaces, Entdecken, Nachrichten und Meine Daten, mit einer Seitenleiste in einem breiten Fenster, einer schmalen Leiste in einem mittleren und einer Leiste unten auf dem Telefon. Ausgeschaltet behält Ich seine vier Tabs.",
+  "featurePersonalShellDesc": "Ich als fünf Ziele: Heute, Kalender, Orte, Nachrichten und Entdecken, mit einer Seitenleiste in einem breiten Fenster, einer schmalen Leiste in einem mittleren und einer Leiste unten auf dem Telefon. Meine Daten und das Konto liegen hinter Ihrem Bild. Ausgeschaltet behält Ich seine vier Tabs.",
   "featurePersonalShellTitle": "Persönliche Oberfläche (fünf Ziele)",
   "featurePlaceBookingDesc": "Das Unternehmen hat Plätze, die gebucht werden: Sitzplätze, Tische, Räume und einen Raumplan. Aus: Plan, Reservierungen und alle Platzfunktionen sind ausgeblendet, für ein Studio, eine Praxis oder einen Salon, der Leistungen verkauft, keine Plätze. Frühere Buchungen bleiben.",
   "featurePlaceBookingTitle": "Buchbare Plätze",
@@ -12445,6 +12458,7 @@
   "financesIHavePaid": "Ich habe bezahlt",
   "financesInPayment": "In Zahlung",
   "financesInPaymentSince": "In Zahlung seit {date}",
+  "financesIssuedOn": "Ausgestellt am {date}",
   "financesLinkAction": "Für {space} öffnen",
   "@financesLinkAction": {
     "placeholders": {
@@ -12489,6 +12503,7 @@
       }
     }
   },
+  "financesOverdueHidden": "{count, plural, one{1 überfällig, Betrag verborgen} other{{count} überfällig, Beträge verborgen}}",
   "financesOverdueSince": "Überfällig seit {date}",
   "@financesOverdueSince": {
     "description": "Me › Finances",
@@ -12686,8 +12701,7 @@
   "gettingStartedAvailabilityUnknown": "Die Verfügbarkeit konnte nicht geladen werden. Die Hilfe erklärt, wie Buchen hier funktioniert.",
   "gettingStartedBooked": "Ihre Buchung ist {state}. Ihre Mitgliedschaft zeigt, was sonst noch enthalten ist.",
   "gettingStartedClosedToday": "Der Workspace ist am gewählten Tag geschlossen. Wählen Sie einen anderen Tag, um zu sehen, was frei ist.",
-  "gettingStartedEnvDev": "Entwicklungs-Workspace",
-  "gettingStartedEnvProd": "Produktions-Workspace",
+  "gettingStartedEnvDev": "Test-Workspace",
   "gettingStartedMembershipUnknown": "Ihre Mitgliedschaft konnte gerade nicht geladen werden. Die Hilfe erklärt, wie dieser Workspace funktioniert.",
   "gettingStartedNoSpaces": "Hier kann noch nichts gebucht werden. Ihre Mitgliedschaft zeigt, was Ihr Zugang umfasst.",
   "gettingStartedNotNow": "Jetzt nicht",
@@ -14267,7 +14281,6 @@
   "invitationCheckFailed": "Die Einladung konnte nicht geprüft werden — Status nicht aktualisiert. Nichts wurde geändert; versuchen Sie es erneut.",
   "invitationContinue": "Weiter zu diesem Bereich",
   "invitationDefaultTemplate": "Hallo{firstName}! Sie sind eingeladen, unserem Coworking-Space „{workspaceName}“ auf DesKilo beizutreten.\n\n1. Laden Sie die App herunter:\n{downloadUrl}\n\n2. Öffnen Sie sie, legen Sie Ihr Konto an (E-Mail + Passwort) und melden Sie sich an.\n\n3. Wählen Sie „Workspace beitreten“ und geben Sie Ihren persönlichen Einladungscode ein:\n{workspaceId}\n(Einladungslink: {inviteLink})\n\nTipp: Kopieren Sie einfach diese ganze Nachricht und fügen Sie sie in der App ein — der Code wird automatisch erkannt. Ihr Code ist persönlich, einmalig nutzbar und 14 Tage gültig.\n\nBis bald bei {workspaceName}!",
-  "invitationEnvironmentProduction": "Produktivbereich",
   "invitationEnvironmentTest": "Testbereich",
   "invitationExpired": "Diese Einladung ist abgelaufen. Bitten Sie die Person, die sie geschickt hat, um eine neue.",
   "invitationInvalid": "Kein Bereich auf {host} kennt diese Einladung. Prüfen Sie sie oder bitten Sie die Organisation um ihren Server-Link.",
@@ -14296,8 +14309,8 @@
   "invitationWrongAccount": "Diese Einladung wurde bereits von einem anderen Konto verwendet. Wenn sie für Sie war, melden Sie sich mit diesem Konto an.",
   "inviteAdminExplainer": "Dieser Code ist einmalig nutzbar: Er lässt EINE Person als Admin beitreten und verfällt dann. Geben Sie ihn nur der Person, für die er bestimmt ist.",
   "inviteAdminNewCode": "Neuer Code für Administrator:innen",
-  "inviteAlsoProdSubtitle": "Die Person tritt dem Testraum in jedem Fall bei. Die Rolle muss den Produktionszugang trotzdem erlauben.",
-  "inviteAlsoProdTitle": "Auch Zugang zur Produktion geben",
+  "inviteAlsoProdSubtitle": "Die Person tritt dem Testraum in jedem Fall bei. Die Rolle muss den Zugang zum echten Raum trotzdem erlauben.",
+  "inviteAlsoProdTitle": "Auch Zugang zum echten Raum geben",
   "inviteCreateFailed": "Die Einladung konnte nicht erstellt werden. Prüfen Sie Ihre Verbindung und versuchen Sie es erneut.",
   "inviteFirstNameLabel": "Vorname (optional)",
   "inviteLanguageLabel": "Sprache der Nachricht",
@@ -19124,14 +19137,6 @@
       }
     }
   },
-  "meLeaveSide": "{side} verlassen",
-  "@meLeaveSide": {
-    "placeholders": {
-      "side": {
-        "type": "String"
-      }
-    }
-  },
   "meLeaveTeacher": "Wenn Sie dort unterrichten: Ihr Lehrereintrag bleibt beim Betrieb und ist nicht mehr mit Ihnen verknüpft.",
   "@meLeaveTeacher": {
     "description": "In the question before leaving a business: what becomes of the record of a person who teaches there"
@@ -19290,7 +19295,7 @@
   "mePlaceMember": "Mitglied",
   "mePlaceRequestSent": "Anfrage gesendet · wartet auf eine Antwort",
   "mePrivacySelfServiceOff": "Dieser Betrieb bearbeitet Datenanfragen selbst. Stellen Sie eine Betroffenenanfrage; der oder die Verantwortliche für personenbezogene Daten beantwortet sie.",
-  "meRealBusiness": "Betrieb",
+  "meRealBusiness": "Echter Betrieb",
   "meRefDefault": "Standard",
   "meRefNoRelationship": "Keine Mitgliedschaft auf diesem Server",
   "meRefStale": "Mitgliedschaft seit einiger Zeit nicht bestätigt",
@@ -20197,6 +20202,7 @@
   },
   "mySpacesAll": "Alle meine Orte",
   "mySpacesCount": "{count, plural, =0{Kein Ort} one{1 Ort} other{{count} Orte}}",
+  "mySpacesCountOf": "{shown} von {total}",
   "mySpacesDiscover": "Orte entdecken",
   "mySpacesFilterActive": "Aktiv",
   "mySpacesFilterAll": "Alle",
@@ -20206,6 +20212,7 @@
   "mySpacesHostHere": "Auf diesem Server",
   "mySpacesLayoutGrid": "Als Raster anzeigen",
   "mySpacesLayoutList": "Als Liste anzeigen",
+  "mySpacesLookInDiscover": "In Entdecken suchen",
   "mySpacesManage": "Betriebe auf diesem Server verwalten",
   "mySpacesNoMatch": "Kein Ort passt zu Ihrer Suche.",
   "mySpacesOpen": "Öffnen",
@@ -20668,7 +20675,7 @@
   "onboardingUsualFor": "{kind, select, coworking{üblich für einen Coworking-Space} studio{üblich für ein Studio} practice{üblich für eine Praxis} salon{üblich für einen Salon} freelancer{üblich für Freiberufler:innen} shop{üblich für einen Laden} service{üblich für einen Dienstleister} association{üblich für einen Verein} other{üblich für Ihr Unternehmen}}",
   "onboardingUsualVatRate": "Ihr üblicher Umsatzsteuersatz: {rate}",
   "onboardingWhoBuys": "Wer bei Ihnen kauft",
-  "onboardingWithTwin": "Das Paar Entwicklung und Produktion anlegen",
+  "onboardingWithTwin": "Das Paar Test und Echt anlegen",
   "@onboardingWithTwin": {
     "description": "#987/#989 environment pairs: onboardingWithTwin"
   },
@@ -21767,12 +21774,12 @@
   "periodReservationsTitle": "Buchungen von {period}",
   "periodReservationsUnknownLevel": "Das ist keine Ebene dieses Raums.",
   "periodReservationsUnnamed": "(Platz ohne Namen)",
-  "permAccessProd": "Den Produktionsraum betreten",
+  "permAccessProd": "Den echten Raum betreten",
   "@permAccessProd": {
     "description": "#987/#989 environment pairs: permAccessProd"
   },
   "permAdministerClientRecords": "Kundenakten verwalten",
-  "permAllowsAccessProd": "Die Produktionsseite eines Entwicklungs- und Produktionspaars betreten.",
+  "permAllowsAccessProd": "Die echte Seite eines Paars aus Test und Echt betreten.",
   "permAllowsAdministerClientRecords": "Jede Kundenakte lesen, Fachkräfte Kunden zuweisen und die Aktenrichtlinie und ihre Sperren festlegen.",
   "permAllowsApproveCounterDiscounts": "Einer Kassenzeile einen Rabatt über der Grenze des Unternehmens geben oder ihn für eine andere Kassenkraft mit der eigenen PIN freigeben.",
   "permAllowsApproveExpenses": "Von Mitgliedern eingereichte Ausgaben genehmigen.",
@@ -21782,8 +21789,8 @@
   "permAllowsCheckInSessions": "Eine Person in einer Sitzung als anwesend erfassen und markieren, wer nicht gekommen ist, bis die Anwesenheit schließt.",
   "permAllowsConfigureTill": "Das Layout einer Kasse erstellen, veröffentlichen, kopieren und zurücksetzen: ihre Tasten, Seiten und Werkzeuge. Kassierer nutzen das veröffentlichte Layout ohne dieses Recht.",
   "permAllowsCountStock": "Die Zeilen einer Inventuraufgabe zählen, ohne zu sehen, was das Buch führt: die Aufgaben und das Zählen jeder Zeile, sonst nichts.",
-  "permAllowsDeployToDev": "Den Entwicklungs-Space aus der Produktion auffrischen.",
-  "permAllowsDeployToProd": "Konfiguration und Stammdaten von der Entwicklung in die Produktion übertragen.",
+  "permAllowsDeployToDev": "Den Test-Space aus dem echten auffrischen.",
+  "permAllowsDeployToProd": "Konfiguration und Stammdaten von der Testseite auf die echte Seite übertragen.",
   "permAllowsDesignDocuments": "Vorlagen, Texte und Layouts der Dokumente gestalten.",
   "permAllowsExportData": "Buchhaltung, Archivpaket, Excel und Konfiguration exportieren.",
   "permAllowsIssueInvoices": "Rechnungen ausstellen, Zahlungen zuordnen und Mahnungen senden.",
@@ -21838,11 +21845,11 @@
   "permCheckInSessions": "Anwesenheit in Kursen erfassen",
   "permConfigureTill": "Kassen gestalten",
   "permCountStock": "Bestand blind zählen",
-  "permDeployToDev": "In die Entwicklung ausrollen",
+  "permDeployToDev": "Auf die Testseite ausrollen",
   "@permDeployToDev": {
     "description": "#987/#989 environment pairs: permDeployToDev"
   },
-  "permDeployToProd": "In die Produktion ausrollen",
+  "permDeployToProd": "Auf die echte Seite ausrollen",
   "@permDeployToProd": {
     "description": "#987/#989 environment pairs: permDeployToProd"
   },
@@ -22870,12 +22877,12 @@
   "@profilesCopyEmail": {
     "description": "#937 platform owner: profilesCopyEmail"
   },
-  "profilesDefault": "Standard beim Start",
+  "profilesDefault": "Öffnet zuerst",
   "profilesEmailCopied": "E-Mail kopiert.",
   "@profilesEmailCopied": {
     "description": "#937 platform owner: profilesEmailCopied"
   },
-  "profilesMakeDefault": "Beim Start als Standard verwenden",
+  "profilesMakeDefault": "Zuerst öffnen",
   "profilesNotMember": "Kein Mitglied · {count, plural, one{1 Mitglied} other{{count} Mitglieder}}",
   "@profilesNotMember": {
     "description": "#937 platform owner: profilesNotMember",
@@ -22898,11 +22905,11 @@
       }
     }
   },
-  "profilesPairDev": "DEV",
+  "profilesPairDev": "Test",
   "@profilesPairDev": {
     "description": "#987/#989 environment pairs: profilesPairDev"
   },
-  "profilesPairProd": "PROD",
+  "profilesPairProd": "Echt",
   "@profilesPairProd": {
     "description": "#987/#989 environment pairs: profilesPairProd"
   },
@@ -28172,14 +28179,17 @@
     "description": "never shown: everyday words, separated by commas, that lead the search to the function \"Bring data from a file\"; words a person would type, not a translation"
   },
   "searchWordsFunctionDeliveryCharges": "fracht, frachtkosten, verpackung, versandkosten, porto, mindermengenzuschlag",
+  "searchWordsFunctionDeployments": "DEV, PROD, Entwicklung, Produktion, live schalten, Änderungen übertragen",
   "searchWordsFunctionDocuments": "dateien, verträge, ordner",
   "searchWordsFunctionDunning": "überfällig, unbezahlt, zahlungsverzug",
   "searchWordsFunctionEinvoiceCustomerDelivery": "rechnungen empfangen, lieferantenrechnung, eingangsrechnung, elektronische rechnung, plattform",
   "searchWordsFunctionEmployees": "mitarbeiter, personal, gehalt, arbeitsvertrag",
+  "searchWordsFunctionEnvironmentPairs": "DEV, PROD, Entwicklung, Produktion, Zwilling, Spielwiese",
   "searchWordsFunctionGoodsDelivery": "seriennummer, los, warenausgang, ware übergeben",
   "searchWordsFunctionInterWorkspaceOrders": "verbundener Betrieb, Partnerbestellung, Lieferant, Kunde, Angebot angenommen, gemeinsame Bestellung",
   "searchWordsFunctionInvoiceCreditNotes": "rückerstattung, geld zurück, rechnung stornieren",
   "searchWordsFunctionMemberDataExport": "daten löschen, konto löschen",
+  "searchWordsFunctionMemberEnvironments": "DEV, PROD, Entwicklung, Produktion",
   "searchWordsFunctionMultiSite": "filiale, zweigstelle, zweites geschäft",
   "searchWordsFunctionNfcBadges": "schlüssel, zugang, chip, ausweis",
   "searchWordsFunctionOnlinePayments": "kreditkarte, stripe, mollie",
@@ -31558,7 +31568,7 @@
   "setupLevelOutcomeMoneyInvoices": "Sie können Ihren Kunden nummerierte Rechnungen ausstellen, sie per E-Mail senden und bis zur Zahlung verfolgen.",
   "setupLevelOutcomeMoneyNone": "Sie können das Unternehmen ganz ohne Geld in der App führen.",
   "setupLevelOutcomeMoneyStatements": "Sie können Mitgliedschaften und Leistungen bepreisen und jedem Mitglied eine monatliche Abrechnung über seine Schulden geben.",
-  "setupLevelOutcomeOperationsAdvanced": "Sie können Änderungen in einer Entwicklungskopie erproben, sie übernehmen und Konfiguration zwischen Unternehmen übertragen.",
+  "setupLevelOutcomeOperationsAdvanced": "Sie können Änderungen in einer Testkopie erproben, sie übernehmen und Konfiguration zwischen Unternehmen übertragen.",
   "setupLevelOutcomeOperationsBasic": "Sie können der Einrichtungsanleitung folgen, Dokumente und Daten exportieren und Dinge in der Demo ausprobieren.",
   "setupLevelOutcomeOperationsInsight": "Sie können eine Übersicht des Unternehmens sehen und eigene Berichte gestalten.",
   "setupLevelOutcomePaymentsOff": "Sie können Zahlungen außerhalb der App annehmen, per Überweisung oder bar, und erfassen, was eingeht.",
@@ -31649,7 +31659,7 @@
   "setupOnlinePreviewOff": "Noch kein Anbieter verbunden: Mitglieder zahlen nur nach den Zahlungshinweisen.",
   "setupOnlinePreviewOn": "Ein Anbieter ist verbunden: Mitglieder können ihre Abrechnung online bezahlen.",
   "setupOnlineTestBody": "Dieser Test prüft, was die Zahlung eines Mitglieds mit den Schlüsseln dieses Bereichs tun würde. Es wird nichts bezahlt und keine Rechnung oder Abrechnungszeile geschrieben.",
-  "setupOnlineTestLimits": "Was dieser Test nicht sieht: ob der Anbieter die Schlüssel annimmt und DesKilo meldet, dass eine Zahlung eingegangen ist. Das beweist nur eine erste Zahlung mit Testschlüsseln im Produktionsbereich; der Betreiber, der die Schlüssel hält, führt sie aus.",
+  "setupOnlineTestLimits": "Was dieser Test nicht sieht: ob der Anbieter die Schlüssel annimmt und DesKilo meldet, dass eine Zahlung eingegangen ist. Das beweist nur eine erste Zahlung mit Testschlüsseln im echten Bereich; der Betreiber, der die Schlüssel hält, führt sie aus.",
   "setupOnlineTestLiveKeys": "Live-Schlüssel: Die Zahlung eines Mitglieds belastet eine echte Karte.",
   "setupOnlineTestNoProvider": "Noch kein Anbieter verbunden: Es gibt nichts zu testen.",
   "setupOnlineTestRehearsal": "Dies ist ein Probebereich: Seine Zahlung eröffnet nie eine Transaktion, gleich welche Schlüssel.",
@@ -39289,6 +39299,8 @@
   "visibilityConflictUnread": "Die gespeicherte Einstellung kann gerade nicht gelesen werden. Ihre Änderung wurde nicht gespeichert.",
   "visibilityConflictYours": "Ihre Änderung: {audience}",
   "visibilityContact": "WhatsApp und E-Mail",
+  "visibilityContactMembership": "Die Administratoren Ihrer Betriebe sehen weiterhin, was Ihre Mitgliedschaft braucht.",
+  "visibilityContactWho": "Zeigen, welche Betriebe mich kennen",
   "visibilityElsewhereIntro": "Auf einem verbundenen Server haben Sie das Konto dieses Servers. Wer dort keinen Ort mit Ihnen teilt, sieht, was Sie allen angemeldeten Personen erlauben; Kontaktdaten und Anwesenheit verlassen nie Ihre Orte.",
   "visibilityElsewhereTitle": "Auf meinen anderen Servern",
   "visibilityHomeDetails": "Details zum Zuhause",

@@ -13,7 +13,7 @@
   "classFilterNone": "Nessun corso corrisponde a questi filtri.",
   "classBookedTitle": "Il suo posto è prenotato",
   "classBookedZone": "Orari nel fuso orario dell’attività ({zone})",
-  "classAddToCalendar": "Aggiungi al mio calendario",
+  "classAddToCalendar": "Aggiungi al calendario di questo dispositivo",
   "classBuyAction": "Acquista per questa lezione",
   "classBuyTitle": "Acquistare un posto in questa lezione",
   "classBuySeller": "Venditore: {seller}",

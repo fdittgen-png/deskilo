@@ -83,6 +83,9 @@ void main() {
     await _settingsAt(tester, find.byKey(const ValueKey('workspace-environment')));
     expect(find.byKey(const ValueKey('test-side-holds')), findsNothing);
     expect(find.byKey(const ValueKey('test-side-invented-names')), findsNothing);
+    final kind = find.byKey(const ValueKey('workspace-environment'));
+    expect(find.descendant(of: kind, matching: find.text('The invoices leaving it are owed')), findsOneWidget);
+    expect(find.descendant(of: kind, matching: find.textContaining('Real')), findsNothing);
   });
 
   testWidgets('a development workspace carries the strip', (tester) async {

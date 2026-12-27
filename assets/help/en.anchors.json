@@ -452,7 +452,7 @@
   "user.advanced.environments": "A space has two sides",
   "user.advanced.enter-environment": "Enter the real side or the test side",
   "user.advanced.test-space": "What a test space is for",
-  "user.advanced.deploy-permissions": "Who may deploy and enter production",
+  "user.advanced.deploy-permissions": "Who may deploy and enter the real side",
   "user.advanced.deploy": "Deploy between the two sides",
   "user.advanced.status-archive": "Workspace status and the year archive",
   "user.advanced.own-server": "Run your own server",

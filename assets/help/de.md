@@ -361,8 +361,8 @@ Sie möchten an einer Stelle sehen, was als Nächstes kommt, was auf Sie wartet 
 **Schritte**
 
 1. Öffnen Sie [Ich](app:/me). Es beginnt mit **Heute**. **Als Nächstes** zeigt die Buchung oder den Kurs, der zuerst kommt, in der Farbe des Betriebs, und darunter die Kurse, für die Sie auf einer Warteliste stehen.
-2. Lesen Sie **Wartet auf Sie**: offene Rechnungen, wartende Anfragen und ungelesene Nachrichten, jeweils mit der Schaltfläche, die sie erledigt. **Geld** rechnet zusammen, was Sie zu zahlen haben, mit einer Summe je Währung; **Meine Finanzen** listet es auf.
-3. Öffnen Sie [Meine Orte](app:/me/spaces), um in einen Betrieb zu gehen. Tippen Sie auf **Öffnen** oder, für die Seite zum Üben, auf **Testbetrieb öffnen**. Der Bildschirm füllt sich mit Farbe, Muster und Logo des Betriebs, dann öffnet sich der Betrieb.
+2. Lesen Sie **Wartet auf Sie**: offene Rechnungen, wartende Anfragen und ungelesene Nachrichten, jeweils mit der Schaltfläche, die sie erledigt. **Geld** rechnet zusammen, was Sie zu zahlen haben, mit einer Summe je Währung; **Meine Finanzen** listet es auf. Tippen Sie auf das Auge, um die Summen zu zeigen; sobald Sie die App verlassen, sind sie wieder verborgen.
+3. Öffnen Sie [Meine Orte](app:/me/spaces), um in einen Betrieb zu gehen. Tippen Sie auf **Öffnen** oder, für die Seite zum Üben, auf **Testbetrieb öffnen**. Der Bildschirm füllt sich mit Farbe, Muster und Logo des Betriebs, dann öffnet sich der Betrieb. Die Suche grenzt Ihre Orte nach dem Namen ein und sagt, wie viele davon sie zeigt; findet sie keinen, fragt **In Entdecken suchen** dort nach denselben Wörtern.
 4. Um einen Ort hinzuzufügen, wählen Sie oben **Mit Code beitreten** oder hinter den drei Punkten **Betrieb gründen**.
 
 ![](assets/help/images/user-me-home--card.de.bee5c9eb1.jpg)
@@ -431,7 +431,7 @@ Ein Kurs, den Sie leiten, steht einmal da, als **Kurs, den Sie geben** oder **Ku
 
 **Besprechungen.** Um Personen außerhalb eines Unternehmens zu treffen, tippen Sie oben auf **Neue Besprechung**: Geben Sie **Was**, den **Tag**, **Beginn** und **Ende**, **Wo** oder einen **Link zum Teilnehmen** (eine Adresse, die mit https:// beginnt), eine **Notiz** an und **Personen einladen**. Sie können die Personen einladen, mit denen Sie ein Unternehmen teilen und die es erlauben. Die Besprechung erscheint im Kalender jedes Gastes, der sie öffnet, um **Zusagen** oder **Ablehnen** zu wählen; eine abgelehnte Besprechung verlässt seinen Kalender. Öffnen Sie eine Besprechung, die Sie organisieren, um die Antwort jedes Gastes zu sehen, um die **Besprechung ändern** (eine neue Zeit fragt jeden Gast erneut) oder um **Absagen**: Sie bleibt im Kalender jedes Gastes, als **Abgesagt** markiert, bis der Gast sie ablehnt. Ein Gast sieht die anderen Gäste, deren Namen er sehen darf, und von den übrigen nur die Anzahl. Ihre Abonnement-Adresse enthält die Besprechungen, die Sie organisieren oder zugesagt haben. Eine Besprechung über Mitternacht oder mehrere Tage endet an dem Tag, den Sie unter **Endet am** wählen, höchstens eine Woche später.
 
-**Kurse.** In Ich › **Entdecken** zeigt **Kurse** die Kurse, die Sie buchen können, eine Woche nach der anderen, als **Liste** oder als **Kalender**. **Filter** grenzt sie auf einen Kurs, eine Fachkraft oder eine Stufe ein, wenn es eine Auswahl gibt. **Buchen** bucht Ihren Platz sofort; die Bestätigung nennt den Betrieb, die Uhrzeit in der Zeitzone dieses Betriebs und bis wann die Stornierung kostenlos ist, und **Zu meinem Kalender hinzufügen** speichert den Kurs als Kalenderdatei. Tippen Sie auf einen Kurs, um alles über ihn zu lesen und ihn erneut zu speichern. **Buchung stornieren** sagt zuerst, welcher Kurs, in welchem Betrieb und wann.
+**Kurse.** In Ich › **Entdecken** zeigt **Kurse** die Kurse, die Sie buchen können, eine Woche nach der anderen, als **Liste** oder als **Kalender**. **Filter** grenzt sie auf einen Kurs, eine Fachkraft oder eine Stufe ein, wenn es eine Auswahl gibt. **Buchen** bucht Ihren Platz sofort; die Bestätigung nennt den Betrieb, die Uhrzeit in der Zeitzone dieses Betriebs und bis wann die Stornierung kostenlos ist, und **In den Kalender dieses Geräts eintragen** speichert den Kurs als Kalenderdatei. Tippen Sie auf einen Kurs, um alles über ihn zu lesen und ihn erneut zu speichern. **Buchung stornieren** sagt zuerst, welcher Kurs, in welchem Betrieb und wann.
 
 **Ihre Kurse in Ihrer Liste.** In [Meine Daten](app:/me/data?view=reservations) › **Buchungen** stehen Ihre Kurse unter Ihren Platzbuchungen, in **Kurse**. **Anstehend**, **Vergangen** und **Storniert**, der Zeitraum und der Betrieb grenzen beides ein. Jeder Kurs zeigt Tag und Uhrzeit in der Zeitzone seines Betriebs, wer ihn gibt, wo, und wo Sie stehen: gebucht (mit dem Ende der kostenlosen Stornierung), Ihre Nummer auf der Warteliste, ein für Sie bis zu einer Uhrzeit gehaltener Platz, **Teilgenommen** oder **Verpasst**. Tippen Sie auf einen Kurs, um ihn zu lesen und um **Buchung stornieren** oder **Verzichten** zu wählen; **Platz nehmen** steht direkt beim Kurs. Jedes davon wirkt in dem Betrieb, aus dem der Kurs gelesen wurde, nachdem gesagt wurde, welcher Kurs, in welchem Betrieb und wann; **Platz behalten** ändert nichts. Lehnt der Betrieb ab, sagt der Kurs warum, mit **Erneut versuchen**; kam die Antwort nicht an, sendet **Erneut senden** dieselbe Anfrage, nie eine zweite Buchung. Ein Betrieb, dessen Kurse nicht gelesen werden konnten, sagt es mit **Erneut versuchen**. Mit einem Bildschirmleser nennt jede Schaltfläche ihren Kurs, Tag, Uhrzeit und Betrieb.
 
@@ -494,12 +494,12 @@ Ein Konto kann zu vielen Spaces gehören. Jeder Space gibt Ihnen dort ein Profil
 1. Öffnen Sie [Profile](app:/profiles) oder wählen Sie in [Meine Orte](app:/me/spaces) hinter den drei Punkten **Betriebe auf diesem Server verwalten**.
 2. Lesen Sie jede Zeile: den Namen des Spaces, Ihre Rolle dort und die Umgebung, in der er liegt.
 3. Tippen Sie auf eine Zeile, um zu diesem Profil zu wechseln. Das Häkchen steht für **Aktives Profil**. Die App öffnet sich beim nächsten Mal damit, auf jedem Gerät.
-4. Um ein Profil zum Standard zu machen, ohne zu ihm zu wechseln, tippen Sie auf den Stern (**Beim Start als Standard verwenden**); ein zweiter Tipp hebt es wieder auf.
+4. Damit die App ein Profil zuerst öffnet, ohne jetzt zu ihm zu wechseln, tippen Sie auf das Haus (**Zuerst öffnen**); es füllt sich und sagt **Öffnet zuerst**. Ein zweiter Tipp hebt es wieder auf.
 5. Für ein weiteres Profil treten Sie in [Meine Orte](app:/me/spaces) einem Betrieb bei oder gründen Sie einen.
 
 **Gut zu wissen**
 
-- Ein Space mit Testzwilling zeigt eine Zeile, die sich in zwei Auswahlmöglichkeiten öffnet: **Entwicklung — zum Ausprobieren** und **Produktion — die Rechnungen sind geschuldet**. Tippen Sie auf die gewünschte; das Häkchen folgt.
+- Ein Space mit Testzwilling zeigt eine Zeile, die sich in zwei Auswahlmöglichkeiten öffnet: **Test — zum Ausprobieren** und **Echt — die Rechnungen sind geschuldet**. Tippen Sie auf die gewünschte; das Häkchen folgt.
 - Alles, was Sie in der App sehen, gehört zum aktiven Space.
 - Ihr Konto, Ihr Foto und Ihre Sprache gehören nicht zu einem Profil: Sie liegen in Ich und sind überall gleich.
 
@@ -1678,7 +1678,7 @@ Sie möchten jemandem Neuen schreiben oder mehreren Personen auf einmal.
 - Sie finden Personen, die sich dafür entschieden haben, erreichbar zu sein: Jede Person entscheidet unter **Wer kann mir schreiben?**.
 - Tippen Sie in einer Gruppe auf ihren Namen, um die Mitglieder zu sehen; ein Administrator kann Personen hinzufügen oder entfernen, die Gruppe umbenennen oder erlauben, dass nur Administratoren schreiben (**Nur Admins dürfen schreiben**). Jeder kann **Gruppe verlassen**.
 - Eine lange Nachricht ist auf 4000 Zeichen begrenzt.
-- Ein Space steht nur einmal in der Liste. Teilen Sie nur seine Testseite, trägt sein Name das Zeichen **DEV**, ebenso jedes Gespräch darin.
+- Ein Space steht nur einmal in der Liste. Teilen Sie nur seine Testseite, trägt sein Name das Zeichen **Test**, ebenso jedes Gespräch darin.
 - Wer die Mitglieder verwaltet, liest auch, wie viele Personen des Space kein Konto haben: Sie erhalten keine Nachrichten. **Einladen** listet sie auf, **E-Mail schreiben** öffnet Ihr eigenes Mailprogramm mit ihren Adressen als Blindkopien.
 
 **Siehe auch:** [Nachrichtenanfragen](help:user.collaborate.message-requests)
@@ -2306,7 +2306,7 @@ Sie möchten wissen, wer was über Sie lesen kann und wer tatsächlich nachgeseh
 **Schritte**
 
 1. Öffnen Sie [Datenschutz & Daten](app:/privacy).
-2. Tippen Sie auf **Wer meine Daten sehen kann**.
+2. Tippen Sie auf **Wer meine Daten sehen kann**. Gehören Sie zu mehreren Betrieben, öffnen Sie **Datenschutz & Daten** aus Ich und wählen Sie dort zuerst den Betrieb: Die Übersicht nennt ihn und gilt für ihn, egal welcher geöffnet ist.
 3. Lesen Sie die Regel für jede Kategorie, die Personen, die sie heute nennt, und **Wer auf Ihre Daten zugegriffen hat**.
 
 **Gut zu wissen**
@@ -2336,7 +2336,7 @@ Sie möchten Punkt für Punkt entscheiden, wer Ihren Namen, Ihre Kurzbiografie, 
 - Nichts ist öffentlich, es sei denn, Sie wählen es.
 - Wenn Sie ein Publikum erweitern, werden Sie zuerst um Bestätigung gebeten.
 - **Blockierte Personen** unter diesen Einträgen listet, wen Sie blockiert haben; diese Personen können Sie weder sehen noch erreichen, und Sie können sie nicht erreichen. Tippen Sie auf **Blockierung aufheben**, um es rückgängig zu machen.
-- **Alle Angemeldeten** wird nur für manche Einträge angeboten, etwa **Name und Foto** und **Beruf und Kurzprofil**. **Wer kann meine Kontaktdaten sehen?** und **Heute am Ort** gehen nie über Ihre eigenen Orte hinaus.
+- **Alle Angemeldeten** wird nur für manche Einträge angeboten, etwa **Name und Foto** und **Beruf und Kurzprofil**. **Wer kann meine Kontaktdaten sehen?** und **Heute am Ort** gehen nie über Ihre eigenen Orte hinaus. Auch bei **Niemand** sehen die Administratoren Ihrer Betriebe, was Ihre Mitgliedschaft braucht; **Zeigen, welche Betriebe mich kennen** unter der Antwort führt zur Liste.
 
 **Siehe auch:** [Öffentliches Profil](help:user.privacy.public-profile) · [Wer meine Daten sehen kann](help:user.privacy.visibility)
 
@@ -2428,6 +2428,8 @@ Sie möchten einen Workspace verlassen und Ihre Daten löschen lassen.
 **Gut zu wissen**
 
 - Es storniert Ihre offenen Buchungen und schwärzt Ihre Nachrichten in diesem Bereich. Ihr Profil wird geleert, wenn dies Ihr letzter Space ist; vergangene Buchungen bleiben als Belegungsnachweis des Bereichs.
+- Gehören Sie zu mehreren Betrieben und verlassen einen, der nicht geöffnet ist, bleiben Sie angemeldet und in dem Betrieb, den Sie geöffnet haben. Verlassen Sie den geöffneten oder Ihren einzigen, werden Sie abgemeldet.
+- Was dieses Gerät von dem verlassenen Betrieb behalten hat, geht mit, auch eine laufende Zeitmessung und noch nicht gespeicherte Zeiten. Speichern Sie sie vorher, wenn der Betrieb sie haben soll.
 - Buchhaltungsunterlagen bleiben für die gesetzliche Aufbewahrungsfrist erhalten, mit Kennung und nicht mit Namen.
 - Die Zeile ist immer da, ob der Datenexport an ist oder nicht. **Löschen** wird erst angeboten, wenn das Bestätigungswort genau eingegeben ist; ein falsches Wort sendet nichts. Bearbeitet Ihr Workspace Datenanfragen selbst, werden Sie gebeten, stattdessen eine Rechteanfrage zu stellen. Für einen Inhaber ist die Zeile ausgegraut; er muss den Workspace zuvor übergeben, unter Mitinhaberschaft.
 
@@ -6602,7 +6604,7 @@ Sie möchten, dass die App Ihre Farbe trägt. Wählen Sie eine, und die App leit
 
 - Die App wahrt ihren eigenen Kontrast. Wäre eine Farbe irgendwo unlesbar, wird sie abgelehnt, und der Bildschirm nennt das Paar.
 - Unter **Raumfarben** können Sie bis zu acht eigene Farben für die Räume auf dem Plan hinzufügen.
-- Das DesKilo-Zeichen, die Farben der Platzzustände und das Banner der Produktivumgebung werden nie umgestaltet.
+- Das DesKilo-Zeichen, die Farben der Platzzustände und das Band, das sagt, ob ein Space echt oder ein Test ist, werden nie umgestaltet.
 
 **Siehe auch:** [Muster](help:user.workspace.settings.pattern) · [Symbol und Emblem](help:user.workspace.settings.branding)
 
@@ -7647,7 +7649,7 @@ Sie möchten, dass Mitglieder eine offene Rechnung online auf Ihr eigenes Anbiet
 
 Die Schlüssel stammen aus dem eigenen Dashboard des Anbieters: **Client-ID**, **Secret**, **Umgebung**, **Webhook-ID** und **Rückkehr-URL** für PayPal; **Secret Key**, **Webhook-Signaturgeheimnis** und **Rückkehr-URL** für Stripe; **API-Schlüssel** und **Rückkehr-URL** für Mollie und Wero. Halten Sie Test- und Live-Schlüssel getrennt: Alle Schlüssel, die Sie eingeben, müssen zum selben Modus gehören.
 
-Ein Produktionsbereich nimmt Zahlungen nur mit Live-Schlüsseln an: Mit Testschlüsseln wird die Online-Zahlung eines Mitglieds abgelehnt. Für Stripe hört der Webhook-Endpunkt auch auf **charge.dispute.created** und **charge.refunded**: Eine Zahlung, die der Anbieter rückgängig macht (eine Erstattung oder ein Widerspruch), wird dann als rückgängig gemacht markiert, und Sie berichtigen den Saldo des Mitglieds. Solange niemand, der die Finanzen sieht, sie unter **Vom Anbieter rückgängig gemacht** auf dem Zahlungsbildschirm als **Angesehen** markiert hat, nennt die Übersicht, wie viele Rückbuchungen warten.
+Ein echter Bereich nimmt Zahlungen nur mit Live-Schlüsseln an: Mit Testschlüsseln wird die Online-Zahlung eines Mitglieds abgelehnt. Für Stripe hört der Webhook-Endpunkt auch auf **charge.dispute.created** und **charge.refunded**: Eine Zahlung, die der Anbieter rückgängig macht (eine Erstattung oder ein Widerspruch), wird dann als rückgängig gemacht markiert, und Sie berichtigen den Saldo des Mitglieds. Solange niemand, der die Finanzen sieht, sie unter **Vom Anbieter rückgängig gemacht** auf dem Zahlungsbildschirm als **Angesehen** markiert hat, nennt die Übersicht, wie viele Rückbuchungen warten.
 
 Eine Installation, die Zahlungen nur probt, kann `DESKILO_ALLOW_TEST_PAYMENTS=true` in der Umgebung ihrer Funktionen setzen: Dann werden Bestellungen mit Testschlüsseln eröffnet und Ereignisse im Testmodus verarbeitet; auf einer Installation, die echte Zahlungen annimmt, darf diese Einstellung nie gesetzt sein.
 
@@ -9492,14 +9494,14 @@ Sie möchten einen Ort zum Ausprobieren, ohne die echten Buchungen und Rechnunge
 
 **Schritte**
 
-1. Lassen Sie beim Anlegen eines Space **Das Paar Entwicklung und Produktion anlegen** angehakt. Beide Seiten gehören Ihnen von der ersten Sekunde an.
+1. Lassen Sie beim Anlegen eines Space **Das Paar Test und Echt anlegen** angehakt. Beide Seiten gehören Ihnen von der ersten Sekunde an.
 2. Sie haben schon einen einzelnen Space? Öffnen Sie die [Einstellungen](app:/settings), gehen Sie zu **Governance** und tippen Sie auf **Zwilling anlegen**. Die Konfiguration wird einmal kopiert.
 3. Ab dann sind die beiden Seiten unabhängig. Nur eine Ausrollung bringt etwas von der einen auf die andere.
 
 **Gut zu wissen**
 
-- Die Entwicklungsseite heißt **Entwicklung — zum Ausprobieren**. Die Produktionsseite heißt **Produktion — die Rechnungen sind geschuldet**.
-- Jedes auf der Entwicklungsseite gedruckte Dokument trägt ein Wasserzeichen, damit es nicht mit einem echten verwechselt wird.
+- Die Testseite heißt **Test — zum Ausprobieren**. Die echte Seite heißt **Echt — die Rechnungen sind geschuldet**.
+- Jedes auf der Testseite gedruckte Dokument trägt ein Wasserzeichen, damit es nicht mit einem echten verwechselt wird.
 - **Zwilling anlegen** erscheint nur, wenn die Funktion **Umgebungspaare** eingeschaltet ist, und nur für den Inhaber. Das Ausspielen zwischen den Seiten liegt bei den Inhabern der Deploy-Berechtigungen.
 - Mitglieder, Buchungen, Rechnungen und Zahlungen werden nie zwischen den Seiten kopiert.
 
@@ -9515,7 +9517,7 @@ Sie möchten einen Space auf der Seite öffnen, die Sie brauchen. Ihr Konto sieh
 
 1. Öffnen Sie [Meine Orte](app:/me/spaces) und suchen Sie den Betrieb.
 2. Tippen Sie auf **Öffnen** für die echte Seite oder auf **Testbetrieb öffnen** für die Seite zum Üben.
-3. Oder öffnen Sie die [Profile](app:/profiles): Das Paar ist eine Karte. Tippen Sie darauf, dann auf **Umgebung wählen** zwischen **DEV** und **PROD**.
+3. Oder öffnen Sie die [Profile](app:/profiles): Das Paar ist eine Karte. Tippen Sie darauf, dann auf **Umgebung wählen** zwischen **Test** und **Echt**.
 
 **Gut zu wissen**
 
@@ -9540,16 +9542,16 @@ Sie wollen Preise, Regeln oder den Plan ändern und zuerst die Wirkung sehen. Tu
 **Gut zu wissen**
 
 - Der Schalter **Art des Space** in den [Einstellungen](app:/settings) (unter **Governance**) sagt, welche Art ein Space ist. Nur Inhaber sehen ihn.
-- Wenn Sie einen Space zur Produktion erklären, fragt die App **Diesen Space zur Produktion erklären?** — das Banner verschwindet und Dokumente verlieren ihr Wasserzeichen. Bereits ausgestellte Rechnungen behalten das Wasserzeichen, das sie hatten.
-- Erklären Sie einen Space nur dann zur Produktion, wenn die Rechnungen, die ihn verlassen, wirklich geschuldet sind.
+- Wenn Sie einen Space für echt erklären, fragt die App **Diesen Space für echt erklären?** — das Banner verschwindet und Dokumente verlieren ihr Wasserzeichen. Bereits ausgestellte Rechnungen behalten das Wasserzeichen, das sie hatten.
+- Erklären Sie einen Space nur dann für echt, wenn die Rechnungen, die ihn verlassen, wirklich geschuldet sind.
 - **Als zweite Person entscheiden (Testseite)**: Auf einer Testseite, die nie echt war, trifft ihr Inhaber die Entscheidungen, die sonst auf eine zweite Person warten: eine Anfrage, eine Lieferantenrechnung, eine Zahlung, eine Forderung, eine Gutschrift. Die Seite nennt, wer auf der echten Seite entscheiden würde, und der Verlauf hält fest, dass allein auf der Testseite entschieden wurde. Ein Space, der einmal echt war, fragt weiter seine zweite Person, auch nachdem er auf Test umgestellt wurde.
 - Eine Rechnung, eine Mahnung oder eine Bestellung, die Sie von der Testseite per E-Mail senden, geht an Sie, nie an den Kunden oder den Lieferanten. Ihr Betreff beginnt mit [Test], und die Seite sagt es vor dem Senden. Eine Benachrichtigung von der Testseite sagt am Anfang, dass sie ein Test ist.
 - Unter dem Schalter **Art des Space** sagt die Testseite eines Paars, was sie enthält. **Hier erfundene Namen zeigen** ersetzt Namen, Adressen und Fotos auf dem Bildschirm durch erfundene, nur auf dieser Seite; am Gespeicherten ändert sich nichts.
-- Wenn Sie jemanden einladen, können Sie wählen, ob die Person auch den Produktions-Space erreicht: **Testbereich** oder **Produktions-Workspace**. Dem Testspace tritt sie in jedem Fall bei.
+- Wenn Sie jemanden einladen, können Sie wählen, ob die Person auch den echten Space erreicht: **Auch Zugang zum echten Raum geben**. Dem Testspace tritt sie in jedem Fall bei.
 
 **Siehe auch:** [Ein Space hat zwei Seiten](help:user.advanced.environments)
 
-### Wer ausrollen und in die Produktion darf
+### Wer ausrollen und auf die echte Seite darf
 
 **Zielgruppe:** Inhaber · Mitinhaber
 
@@ -9558,14 +9560,14 @@ Sie entscheiden, wer die echte Seite anfassen darf. Drei Berechtigungen in der R
 **Schritte**
 
 1. Öffnen Sie die [Rollen](app:/roles).
-2. Suchen Sie **Den Produktionsraum betreten**, **In die Entwicklung ausrollen** und **In die Produktion ausrollen**.
+2. Suchen Sie **Den echten Raum betreten**, **Auf die Testseite ausrollen** und **Auf die echte Seite ausrollen**.
 3. Schalten Sie jede für die Rollen ein, die sie brauchen.
 
 **Gut zu wissen**
 
-- Inhaber und Mitinhaber haben alle drei. Administratoren haben **In die Entwicklung ausrollen** und **Den Produktionsraum betreten**. Mitglieder haben keine, bis Sie sie vergeben.
-- Wer in die Produktion ausrollen darf, darf immer auch in die Entwicklung ausrollen.
-- Eine Rolle betritt die Produktionsseite nur, solange sie **Den Produktionsraum betreten** hat: Eine Einladung oder ein Beitritt in die Produktion wird sonst abgelehnt, und die App sagt warum.
+- Inhaber und Mitinhaber haben alle drei. Administratoren haben **Auf die Testseite ausrollen** und **Den echten Raum betreten**. Mitglieder haben keine, bis Sie sie vergeben.
+- Wer auf die echte Seite ausrollen darf, darf immer auch auf die Testseite ausrollen.
+- Eine Rolle betritt die echte Seite nur, solange sie **Den echten Raum betreten** hat: Eine Einladung oder ein Beitritt zur echten Seite wird sonst abgelehnt, und die App sagt warum.
 
 **Siehe auch:** [Die Rollenmatrix](help:user.roles.matrix) · [Zwischen den Seiten ausrollen](help:user.advanced.deploy)
 
@@ -9579,9 +9581,9 @@ Sie haben die Konfiguration auf einer Seite festgelegt und möchten, dass die an
 
 1. Stellen Sie sich auf die Seite, in die geschrieben werden soll, und öffnen Sie [Einstellungen](app:/settings) → **Governance** → [Ausrollung](app:/deployment).
 2. Haken Sie an, was mitreisen soll. Die Objekte sind gruppiert als **Konfiguration**, **Stammdaten** und **Berichte**; was ein Objekt **braucht**, wird mit angehakt.
-3. Tippen Sie auf **Aus der PROD holen…** (von der Entwicklungsseite aus) oder **Aus der DEV holen…** (von der Produktionsseite aus).
-4. Lesen Sie die Vorschau: **Was sich auf der Produktionsseite ändert**, oder auf der Entwicklungsseite. Wenn beide Seiten übereinstimmen, steht dort **Keine Änderung**.
-5. Bestätigen Sie. Die Frage nennt die Seite, in die geschrieben wird: **In diese DEV ausrollen?** oder **In diese PROD ausrollen?**
+3. Tippen Sie auf **Vom echten Betrieb holen…** (von der Testseite aus) oder **Vom Testbetrieb holen…** (von der echten Seite aus).
+4. Lesen Sie die Vorschau: **Was sich auf der echten Seite ändert**, oder auf der Testseite. Wenn beide Seiten übereinstimmen, steht dort **Keine Änderung**.
+5. Bestätigen Sie. Die Frage nennt die Seite, in die geschrieben wird: **In diesen Testbetrieb ausrollen?** oder **In diesen echten Betrieb ausrollen?**
 
 **Gut zu wissen**
 
@@ -9609,7 +9611,7 @@ Sie möchten auf einen Blick sehen, was der Space in Rechnung gestellt und einge
 
 - **Netto** ist weder ein Gewinn noch ein Kontostand. Zugeordnete und eingegangene Zahlungen überschneiden sich, addieren Sie sie also nicht.
 - Die Lage erscheint, wenn die Funktion **Lage des Arbeitsbereichs** eingeschaltet ist.
-- Ein Entwicklungsspace erzeugt mit DEV gekennzeichnete Dateien: Sie sind nicht die echten Bücher.
+- Ein Test-Space erzeugt mit DEV gekennzeichnete Dateien: Sie sind nicht die echten Bücher.
 
 **Siehe auch:** [Workspace-Bericht](help:user.workspace.export.workspace-report)
 
@@ -10154,7 +10156,7 @@ Die Wörter, denen Sie am häufigsten begegnen, und was sie hier bedeuten.
 | **Kiosk** | Ein gemeinsames Tablet an der Tür, an dem Menschen mit einem Badge einchecken. |
 | Funktion | Eine Funktion, die der Inhaber für den ganzen Space ein- oder ausschaltet. |
 | **Rolle** | Was eine Person in einem Space tun darf. Berechtigungen werden pro Rolle festgelegt. |
-| **Umgebung** | Die Entwicklungsseite (Test) oder die Produktionsseite (echt) eines Space. |
+| **Umgebung** | Die Testseite oder die echte Seite eines Space. |
 | Zwilling | Die andere Seite eines Paars. |
 | **Ausrollung** | Konfiguration von einer Seite eines Paars auf die andere übertragen. |
 | **Assistent** | Ein KI-Werkzeug, das mit Ihrem Konto verbunden ist und nur so handelt, wie Sie es erlauben. |
@@ -11382,9 +11384,9 @@ Sie möchten, dass jede Rolle hat, was sie braucht, und sonst nichts. Das ist da
 | Die Kasse | **Kassen gestalten**, **Preis an der Kasse ändern**, **Rabatt über der Grenze an der Kasse freigeben** |
 | Kurse | **Teilnehmerlisten der Kurse sehen**, **Anwesenheit in Kursen erfassen** |
 | Dokumente und Kennzahlen | **Dokumentbibliothek verwalten**, **Kennzahlen des Arbeitsbereichs lesen** |
-| Zwei Seiten eines Spaces | **In die Entwicklung ausrollen**, **Den Produktionsraum betreten** |
+| Zwei Seiten eines Spaces | **Auf die Testseite ausrollen**, **Den echten Raum betreten** |
 
-Ein Administrator hat nicht **Rollen & Berechtigungen verwalten**, **Validierungsregeln konfigurieren**, **Workspace-Einstellungen bearbeiten**, **Tarife und Abrechnungsregeln verwalten**, **Dokumente gestalten**, **Integrationen verwalten**, **Konfiguration verwalten** oder **In die Produktion ausrollen**. Eine Mit-Inhaberin hat alle, bis Sie einige abwählen. Der Inhaber hat sie immer alle.
+Ein Administrator hat nicht **Rollen & Berechtigungen verwalten**, **Validierungsregeln konfigurieren**, **Workspace-Einstellungen bearbeiten**, **Tarife und Abrechnungsregeln verwalten**, **Dokumente gestalten**, **Integrationen verwalten**, **Konfiguration verwalten** oder **Auf die echte Seite ausrollen**. Eine Mit-Inhaberin hat alle, bis Sie einige abwählen. Der Inhaber hat sie immer alle.
 
 > **Achtung** In einem neuen Space ist die Karte **Benutzer** leer. Die sechs Alltagsberechtigungen (**Den Messenger nutzen**, **Buchen und Reservierungen nutzen**, **Den Kalender sehen**, **Das Mitgliederverzeichnis sehen**, **Das eigene Konto und die eigenen Rechnungen sehen**, **Die geteilten Dokumente sehen**) gelten nur über die Matrix oder eine Rolle. Solange Sie sie nicht angehakt haben, kann ein beitretendes Mitglied den Plan nicht öffnen. Die Demo zeigt sie schon angehakt, was das verdeckt. **Einrichtung dieses Workspace** zeigt **Was Mitglieder dürfen** als **Nötig für eine erste Buchung**, bis die Karte **Benutzer** **Buchen und Reservierungen nutzen** hält; die fünf anderen prüft sie nicht. Haken Sie sie bei der Karte **Benutzer** an, und bei der Karte **Administrator**, wenn auch Administratoren buchen, und testen Sie dann mit einem zweiten Konto.
 
@@ -12027,7 +12029,7 @@ Sie möchten vor der ersten Rechnung wissen, was Sie danach nicht mehr ändern k
 
 - Ein Angebot und ein Kundenauftrag erhalten ihre Nummer aus ihrem eigenen Kreis (standardmäßig QUO-, ORD-), sobald sie angelegt werden: Ein Entwurf zeigt sie bereits, Senden oder Bestätigen behält sie. Die beiden Kreise erscheinen, solange **Kundenangebote** und **Kundenaufträge** eingeschaltet sind.
 - Nummern gehen nicht verloren: Ein Dokument, dessen Ausstellung scheitert, verbraucht keine.
-- Die zwei Zustände eines Space, Test und Produktion, gibt es, damit nichts hiervon ernsthaft ausprobiert wird; siehe [einen gefahrlosen Probelauf](help:setup.money.dry-run).
+- Die zwei Zustände eines Space, Test und Echt, gibt es, damit nichts hiervon ernsthaft ausprobiert wird; siehe [einen gefahrlosen Probelauf](help:setup.money.dry-run).
 - Die Zahlungsreferenz einer Rechnung besteht aus den Buchstaben und Ziffern ihrer Nummer, höchstens 21, und wird bei der Ausstellung festgelegt: Sie steht auf der Rechnung, das Mitglied sieht sie in Meine Finanzen, und der Bankabgleich liest sie. Lassen Präfix und Suffix keinen Platz dafür, sagt es die Rechnungsserie unter ihrer Vorschau.
 
 **Siehe auch:** [Das Rechnungsregister](help:user.invoicing.register) · [Währung und Zeitzone](help:user.workspace.settings.currency-timezone)
@@ -12040,7 +12042,7 @@ Sie üben die gesamte Geldroutine einmal durch, ohne dass etwas Echtes auf dem S
 
 **Schritte**
 
-1. Erstellen oder öffnen Sie einen Test-Workspace (**Ein Test-Arbeitsbereich** oder die DEV-Seite eines verbundenen Paars); siehe [Test-Space](help:user.advanced.test-space) und [Umgebungen](help:user.advanced.environments).
+1. Erstellen oder öffnen Sie einen Test-Workspace (**Ein Test-Arbeitsbereich** oder die Testseite eines verbundenen Paars); siehe [Test-Space](help:user.advanced.test-space) und [Umgebungen](help:user.advanced.environments).
 2. Tragen Sie die rechtliche Identität, die Sätze, den Tarif und die Zahlungsanweisungen so ein, wie Sie sie betreiben wollen.
 3. Laden Sie zwei oder drei Personen ein, einige Tage zu buchen; fügen Sie für eine davon eine Leistung hinzu.
 4. Führen Sie den [Monatsabschluss-Assistenten](help:user.invoicing.wizard) von Anfang bis Ende durch und lesen Sie das Rechnungs-PDF.
@@ -12050,7 +12052,7 @@ Sie üben die gesamte Geldroutine einmal durch, ohne dass etwas Echtes auf dem S
 **Gut zu wissen**
 
 - Ein Test-Space versieht jedes Dokument mit einem Wasserzeichen und weist es als Test aus; geschuldet wird nichts.
-- Wer einen Space zur Produktion erklärt, entfernt das Wasserzeichen; bereits ausgestellte Rechnungen behalten es.
+- Wer einen Space für echt erklärt, entfernt das Wasserzeichen; bereits ausgestellte Rechnungen behalten es.
 - Das Paar kann die Konfiguration von einer Seite auf die andere übertragen, Zugangsdaten reisen aber nicht mit.
 
 **Ergebnis**
@@ -12874,7 +12876,7 @@ Sie wechseln von der Probe in den echten Space, und Sie tun es nicht allein: Fü
 1. Entscheiden Sie, ob Sie Ihren Test-Space als Probeseite behalten oder den echten Space anlegen. Hat der Space zwei Seiten, stellen Sie von der Testseite auf die echte bereit. Siehe [Zwischen den beiden Seiten bereitstellen](help:user.advanced.deploy).
 2. Legen Sie stattdessen den echten Space an, wiederholen Sie, was funktioniert hat: dasselbe Land, dieselbe Währung und Zeitzone, denselben Plan, dieselben Regeln, Tarife und Rollen. Eine Vorlage, eine Konfigurationsübertragung oder ein Deployment zwischen den beiden Seiten übernimmt das meiste. Siehe [Export, Import und Konfiguration](help:user.workspace.export.space-xml).
 3. Tragen Sie Ihre rechtliche Identität im echten Space neu ein. Eine Vorlage übernimmt sie nie; ein Deployment zwischen den beiden Seiten übernimmt sie, aber nie Zugangsdaten. Prüfen Sie sie in jedem Fall.
-4. Erklären Sie den Space erst dann zur Produktion, wenn die Rechnungen, die ihn verlassen, wirklich geschuldet sind. Siehe [Die echte oder die Testseite betreten](help:user.advanced.enter-environment).
+4. Erklären Sie den Space erst dann für echt, wenn die Rechnungen, die ihn verlassen, wirklich geschuldet sind. Siehe [Die echte oder die Testseite betreten](help:user.advanced.enter-environment).
 5. Laden Sie fünf Menschen ein, nicht fünfzig. Siehe [Die Einladungsnachricht](help:user.workspace.settings.invitation-message).
 6. Beobachten Sie ihre ersten Buchungen. Öffnen Sie [Reservieren](app:/reserve) und lesen Sie, was die Karte **Erste Schritte** noch verlangt.
 7. Ziehen Sie nach einer Woche Bilanz: Welche Frage wurde gestellt, welche Regel hat überrascht, welche Einstellung möchten Sie jetzt ändern.
@@ -12963,7 +12965,7 @@ Die gesamte Einrichtung auf einer Seite. *Umkehrbar* sagt Ihnen, ob Sie Ihre Mei
 | 10. Einladungsnachricht | Workspace-Einstellungen | 10 Minuten | Ja |
 | 11. Test der Benachrichtigungen | Nachrichten, Anfragen | 20 Minuten | Ja |
 | 12. Probe-Rechnung auf der Testseite | Rechnungsstellung | 1 Stunde | Nur auf der Testseite |
-| 13. Echter Space oder Bereitstellung | [Ich](app:/me) | 1 Stunde | Vorsicht: Produktion heißt, Rechnungen sind geschuldet |
+| 13. Echter Space oder Bereitstellung | [Ich](app:/me) | 1 Stunde | Vorsicht: Echt heißt, Rechnungen sind geschuldet |
 | 14. Die ersten fünf einladen | Workspace-Einstellungen | 10 Minuten | Ja |
 
 **Siehe auch:** [Die Reihenfolge, der Sie folgen](help:setup.reports.sequence)

@@ -3,7 +3,7 @@
   "@featurePersonalShellTitle": {
     "description": "#2552 Features screen: the five-destination Me shell, a platform flag."
   },
-  "featurePersonalShellDesc": "Me as five destinations: Overview, My spaces, Discover, Messages and My data, with a sidebar on a wide window, a rail on a medium one and a bar on a phone. Off, Me keeps its four tabs.",
+  "featurePersonalShellDesc": "Me as five destinations: Today, Calendar, Places, Messages and Discover, with a sidebar on a wide window, a rail on a medium one and a bar on a phone. My data and the account are behind your picture. Off, Me keeps its four tabs.",
   "@featurePersonalShellDesc": {
     "description": "#2552 Features screen: what the personal shell changes and what off means."
   },

@@ -340,6 +340,11 @@ class AppLocalizationsEn extends AppLocalizations {
       'Every member of the workspace — the floor plan shows occupancy to everyone.';
 
   @override
+  String accessWhoCanSeeIn(String business) {
+    return 'Who can see my data in $business';
+  }
+
+  @override
   String get accessoriesActive => 'Active';
 
   @override
@@ -11319,7 +11324,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'You withdrew this payment. Select the invoices again to pay them.';
 
   @override
-  String get classAddToCalendar => 'Add to my calendar';
+  String get classAddToCalendar => 'Add to this device\'s calendar';
 
   @override
   String get classAudienceLabel => 'Shown to';
@@ -11946,7 +11951,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get coloursNeverTheirs =>
-      'The DesKilo mark, the colours of the seat states and the production banner are the product’s, in every space.';
+      'The DesKilo mark, the colours of the seat states and the strip that says whether a space is real or a test are the product’s, in every space.';
 
   @override
   String get coloursPatternDots => 'Dots';
@@ -15366,16 +15371,16 @@ class AppLocalizationsEn extends AppLocalizations {
       'What this workspace holds for the ticked entities is replaced by the twin\'s. The journal keeps the way back.';
 
   @override
-  String get deploymentConfirmTitleDev => 'Deploy into this DEV?';
+  String get deploymentConfirmTitleDev => 'Deploy into this test business?';
 
   @override
-  String get deploymentConfirmTitleProd => 'Deploy into this PROD?';
+  String get deploymentConfirmTitleProd => 'Deploy into this real business?';
 
   @override
-  String get deploymentDirectionToDev => 'To development';
+  String get deploymentDirectionToDev => 'To the test side';
 
   @override
-  String get deploymentDirectionToProd => 'To production';
+  String get deploymentDirectionToProd => 'To the real side';
 
   @override
   String get deploymentDone => 'Deployed. The journal has it.';
@@ -15386,32 +15391,32 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get deploymentFlowFromDev => 'From DEV';
+  String get deploymentFlowFromDev => 'From Test';
 
   @override
-  String get deploymentFlowFromProd => 'From PROD';
+  String get deploymentFlowFromProd => 'From Real';
 
   @override
-  String get deploymentFlowToDev => 'To DEV';
+  String get deploymentFlowToDev => 'To Test';
 
   @override
-  String get deploymentFlowToProd => 'To PROD';
+  String get deploymentFlowToProd => 'To Real';
 
   @override
   String get deploymentIntroFromDev =>
-      'You stand on the production side. What you tick below is pulled from the development twin into this workspace, after a preview.';
+      'You stand on the real side. What you tick below is pulled from the test twin into this workspace, after a preview.';
 
   @override
   String get deploymentIntroFromProd =>
-      'You stand on the development side. What you tick below is pulled from the production twin into this workspace, after a preview.';
+      'You stand on the test side. What you tick below is pulled from the real twin into this workspace, after a preview.';
 
   @override
   String get deploymentIntroToDev =>
-      'You stand on the production side. What you tick below is deployed to the development twin, after a preview of what changes.';
+      'You stand on the real side. What you tick below is deployed to the test twin, after a preview of what changes.';
 
   @override
   String get deploymentIntroToProd =>
-      'You stand on the development side. What you tick below is deployed to the production twin, after a preview of what changes.';
+      'You stand on the test side. What you tick below is deployed to the real twin, after a preview of what changes.';
 
   @override
   String get deploymentJournal => 'Journal';
@@ -15430,11 +15435,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get deploymentNeedsDevPermission =>
-      'Deploying to development needs the \"Deploy to development\" permission.';
+      'Deploying to the test side needs the \"Deploy to the test side\" permission.';
 
   @override
   String get deploymentNeedsProdPermission =>
-      'Deploying to production needs the \"Deploy to production\" permission.';
+      'Deploying to the real side needs the \"Deploy to the real side\" permission.';
 
   @override
   String get deploymentNoChange => 'No change';
@@ -15448,16 +15453,16 @@ class AppLocalizationsEn extends AppLocalizations {
       'The two sides already agree on these entities.';
 
   @override
-  String get deploymentPreviewToDev => 'What changes on the development side';
+  String get deploymentPreviewToDev => 'What changes on the test side';
 
   @override
-  String get deploymentPreviewToProd => 'What changes on the production side';
+  String get deploymentPreviewToProd => 'What changes on the real side';
 
   @override
-  String get deploymentPullFromDev => 'Pull from DEV…';
+  String get deploymentPullFromDev => 'Pull from Test…';
 
   @override
-  String get deploymentPullFromProd => 'Pull from PROD…';
+  String get deploymentPullFromProd => 'Pull from Real…';
 
   @override
   String deploymentRequiresList(String entities) {
@@ -15477,10 +15482,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get deploymentTitle => 'Deployment';
 
   @override
-  String get deploymentToDev => 'Deploy to DEV…';
+  String get deploymentToDev => 'Deploy to Test…';
 
   @override
-  String get deploymentToProd => 'Deploy to PROD…';
+  String get deploymentToProd => 'Deploy to Real…';
 
   @override
   String depositHoldAwaiting(String number) {
@@ -15733,8 +15738,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get developerTitle => 'Developer';
 
   @override
-  String get developmentBanner =>
-      'Development workspace — nothing here is real';
+  String get developmentBanner => 'Test workspace — nothing here is real';
 
   @override
   String get developmentWatermark => 'DEVELOPMENT';
@@ -18815,11 +18819,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get entitlementTitle => 'This month';
 
   @override
-  String get environmentDev => 'Development — for trying things out';
+  String get environmentDev => 'Test — for trying things out';
 
   @override
   String get environmentHint =>
-      'A development business says so on every screen and watermarks every document. Declare it production only when the invoices leaving it are genuinely owed.';
+      'A test business says so on every screen and watermarks every document. Declare it real only when the invoices leaving it are genuinely owed.';
 
   @override
   String get environmentLabel => 'Workspace type';
@@ -18829,30 +18833,32 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get environmentPairsCreateTwinDesc =>
-      'A development and a production workspace with the same name; the configuration is copied once.';
+      'A test and a real workspace with the same name; the configuration is copied once.';
 
   @override
-  String get environmentPairsPairedDev => 'Paired with its development twin';
+  String get environmentPairsPairedDev => 'Paired with its test twin';
 
   @override
-  String get environmentPairsPairedProd => 'Paired with its production twin';
+  String get environmentPairsPairedProd => 'Paired with its real twin';
 
   @override
   String get environmentPairsTwinCreated => 'The twin is created.';
 
   @override
-  String get environmentProd => 'Production — the invoices are owed';
+  String get environmentProd => 'Real — the invoices are owed';
 
   @override
-  String get environmentProdConfirmAction => 'Declare production';
+  String get environmentProdConfirmAction => 'Declare it real';
 
   @override
   String get environmentProdConfirmBody =>
       'The banner goes away and documents lose their watermark. Invoices already issued do not change: they keep the watermark they carried when they were issued.';
 
   @override
-  String get environmentProdConfirmTitle =>
-      'Declare this workspace production?';
+  String get environmentProdConfirmTitle => 'Declare this workspace real?';
+
+  @override
+  String get environmentRealAlone => 'The invoices leaving it are owed';
 
   @override
   String get environmentSaved => 'Workspace type saved.';
@@ -21529,7 +21535,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get featureEnvironmentPairsDesc =>
-      'A workspace and its twin — the development and the production side — as one couple: one card in Profiles with a switch, and the twin created on demand with the configuration copied. Off: two unrelated entries.';
+      'A workspace and its twin — the test side and the real side — as one couple: one card in Profiles with a switch, and the twin created on demand with the configuration copied. Off: two unrelated entries.';
 
   @override
   String get featureEventsTab => 'Events tab';
@@ -21841,7 +21847,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get featureMemberEnvironmentsDesc =>
-      'When you invite somebody, choose whether they also reach the production space. They join the test space either way, and the role still has to allow production access.';
+      'When you invite somebody, choose whether they also reach the real space. They join the test space either way, and the role still has to allow access to the real one.';
 
   @override
   String get featureMemberEnvironmentsTitle =>
@@ -22094,7 +22100,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get featurePersonalShellDesc =>
-      'Me as five destinations: Overview, My spaces, Discover, Messages and My data, with a sidebar on a wide window, a rail on a medium one and a bar on a phone. Off, Me keeps its four tabs.';
+      'Me as five destinations: Today, Calendar, Places, Messages and Discover, with a sidebar on a wide window, a rail on a medium one and a bar on a phone. My data and the account are behind your picture. Off, Me keeps its four tabs.';
 
   @override
   String get featurePersonalShellTitle => 'Personal shell (five destinations)';
@@ -23555,6 +23561,11 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String financesIssuedOn(String date) {
+    return 'Issued on $date';
+  }
+
+  @override
   String financesLinkAction(String space) {
     return 'Open for $space';
   }
@@ -23594,6 +23605,17 @@ class AppLocalizationsEn extends AppLocalizations {
       locale: localeName,
       other: '$count overdue',
       one: '1 overdue',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String financesOverdueHidden(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count overdue, amounts hidden',
+      one: '1 overdue, amount hidden',
     );
     return '$_temp0';
   }
@@ -24031,10 +24053,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'The workspace is closed on the selected day. Choose another day to see what is free.';
 
   @override
-  String get gettingStartedEnvDev => 'Development workspace';
-
-  @override
-  String get gettingStartedEnvProd => 'Production workspace';
+  String get gettingStartedEnvDev => 'Test workspace';
 
   @override
   String get gettingStartedMembershipUnknown =>
@@ -27555,9 +27574,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get invitationEnvironmentProduction => 'Production workspace';
-
-  @override
   String get invitationEnvironmentTest => 'Test workspace';
 
   @override
@@ -27666,10 +27682,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get inviteAlsoProdSubtitle =>
-      'They join the test space either way. The role still has to allow production access.';
+      'They join the test space either way. The role still has to allow access to the real one.';
 
   @override
-  String get inviteAlsoProdTitle => 'Also give access to production';
+  String get inviteAlsoProdTitle => 'Also give access to the real space';
 
   @override
   String get inviteCreateFailed =>
@@ -35375,11 +35391,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String meLeaveSide(String side) {
-    return 'Leave $side';
-  }
-
-  @override
   String get meLeaveTeacher =>
       'If you teach there, your teacher\'s record stays with the business and is no longer linked to you.';
 
@@ -35836,7 +35847,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'This business handles data requests itself. File a rights request and the personal data admin will answer it.';
 
   @override
-  String get meRealBusiness => 'Business';
+  String get meRealBusiness => 'Real business';
 
   @override
   String get meRefDefault => 'Default';
@@ -37879,6 +37890,11 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String mySpacesCountOf(int shown, int total) {
+    return '$shown of $total';
+  }
+
+  @override
   String get mySpacesDiscover => 'Discover places';
 
   @override
@@ -37904,6 +37920,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get mySpacesLayoutList => 'Show as a list';
+
+  @override
+  String get mySpacesLookInDiscover => 'Look in Discover';
 
   @override
   String get mySpacesManage => 'Manage businesses on this server';
@@ -38822,7 +38841,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get onboardingWhoBuys => 'Who buys from you';
 
   @override
-  String get onboardingWithTwin => 'Create the development and production pair';
+  String get onboardingWithTwin => 'Create the test and real pair';
 
   @override
   String get onboardingWithTwinHint =>
@@ -41495,14 +41514,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String get periodReservationsUnnamed => '(unnamed place)';
 
   @override
-  String get permAccessProd => 'Enter the production workspace';
+  String get permAccessProd => 'Enter the real workspace';
 
   @override
   String get permAdministerClientRecords => 'Administer client records';
 
   @override
   String get permAllowsAccessProd =>
-      'Enter the production side of a development and production pair.';
+      'Enter the real side of a pair of test and real.';
 
   @override
   String get permAllowsAdministerClientRecords =>
@@ -41542,11 +41561,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get permAllowsDeployToDev =>
-      'Refresh the development space from production.';
+      'Refresh the test space from the real one.';
 
   @override
   String get permAllowsDeployToProd =>
-      'Push configuration and master data from development to production.';
+      'Push configuration and master data from the test side to the real side.';
 
   @override
   String get permAllowsDesignDocuments =>
@@ -41742,10 +41761,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get permCountStock => 'Count stock, blind';
 
   @override
-  String get permDeployToDev => 'Deploy to development';
+  String get permDeployToDev => 'Deploy to the test side';
 
   @override
-  String get permDeployToProd => 'Deploy to production';
+  String get permDeployToProd => 'Deploy to the real side';
 
   @override
   String get permDesignDocuments => 'Design the documents';
@@ -43723,13 +43742,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get profilesCopyEmail => 'Copy e-mail';
 
   @override
-  String get profilesDefault => 'Default at startup';
+  String get profilesDefault => 'Opens first';
 
   @override
   String get profilesEmailCopied => 'E-mail copied.';
 
   @override
-  String get profilesMakeDefault => 'Use as default at startup';
+  String get profilesMakeDefault => 'Open first';
 
   @override
   String profilesNotMember(int count) {
@@ -43751,10 +43770,10 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get profilesPairDev => 'DEV';
+  String get profilesPairDev => 'Test';
 
   @override
-  String get profilesPairProd => 'PROD';
+  String get profilesPairProd => 'Real';
 
   @override
   String get profilesSectionMine => 'Your places';
@@ -53342,6 +53361,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'shipping, postage, freight, packing, handling, surcharge';
 
   @override
+  String get searchWordsFunctionDeployments =>
+      'DEV, PROD, development, production, go live, publish changes';
+
+  @override
   String get searchWordsFunctionDocuments => 'files, contracts, folder';
 
   @override
@@ -53354,6 +53377,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get searchWordsFunctionEmployees =>
       'staff, salary, wages, payroll, work contract';
+
+  @override
+  String get searchWordsFunctionEnvironmentPairs =>
+      'DEV, PROD, development, production, twin, sandbox';
 
   @override
   String get searchWordsFunctionGoodsDelivery =>
@@ -53369,6 +53396,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get searchWordsFunctionMemberDataExport => 'delete my data';
+
+  @override
+  String get searchWordsFunctionMemberEnvironments =>
+      'DEV, PROD, development, production';
 
   @override
   String get searchWordsFunctionMultiSite => 'branch, second shop';
@@ -60627,7 +60658,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get setupLevelOutcomeOperationsAdvanced =>
-      'You will be able to try changes in a development copy, deploy them and move configuration between businesses.';
+      'You will be able to try changes in a test copy, deploy them and move configuration between businesses.';
 
   @override
   String get setupLevelOutcomeOperationsBasic =>
@@ -61004,7 +61035,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get setupOnlineTestLimits =>
-      'What this test cannot see: whether the provider accepts the keys and tells DesKilo that a payment arrived. Only a first payment made with test keys in the production space proves that; the operator who holds the keys makes it.';
+      'What this test cannot see: whether the provider accepts the keys and tells DesKilo that a payment arrived. Only a first payment made with test keys in the real space proves that; the operator who holds the keys makes it.';
 
   @override
   String get setupOnlineTestLiveKeys =>
@@ -75276,6 +75307,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get visibilityContact => 'WhatsApp and e-mail';
+
+  @override
+  String get visibilityContactMembership =>
+      'Administrators of your businesses still see what your membership needs.';
+
+  @override
+  String get visibilityContactWho => 'See which businesses know me';
 
   @override
   String get visibilityElsewhereIntro =>

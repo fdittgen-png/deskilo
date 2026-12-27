@@ -23,10 +23,13 @@ import 'visibility_editing.dart';
 import 'visibility_flow.dart';
 
 class MeWhoSeesMe extends ConsumerWidget {
-  const MeWhoSeesMe({super.key, this.card = true});
+  const MeWhoSeesMe({super.key, this.card = true, this.toKnown});
 
   /// Whether the person as others see them follows the parts; where there is room for it the page shows them beside.
   final bool card;
+
+  /// To the list of the businesses that know the person, which stands on the page of this one.
+  final VoidCallback? toKnown;
 
   /// The parts in the order a person thinks of them: who I am, what I do, how to reach me, where I am, who may
   /// write to me, and what a business I work for learns.
@@ -79,6 +82,16 @@ class MeWhoSeesMe extends ConsumerWidget {
               note: switch (field) {
                 VisibilityField.identity => l10n.meAudienceAlways,
                 VisibilityField.busyTimes => l10n.visibilityBusyTimesNote,
+                // a membership shows what a business needs, whatever is chosen here
+                VisibilityField.contactChannels when _toNobody(visibility) => l10n.visibilityContactMembership,
+                _ => null,
+              },
+              way: switch (toKnown) {
+                final go? when field == VisibilityField.contactChannels && _toNobody(visibility) => (
+                  label: l10n.visibilityContactWho,
+                  key: const ValueKey('visibility-contact-known'),
+                  go: go,
+                ),
                 _ => null,
               },
               onEditAbout: field == VisibilityField.about ? () => editing.editAbout(context, visibility) : null,
@@ -97,6 +110,10 @@ class MeWhoSeesMe extends ConsumerWidget {
       ],
     );
   }
+
+  /// Whether the person shows their contact details to nobody.
+  static bool _toNobody(MyVisibility visibility) =>
+      visibility.of(VisibilityField.contactChannels).audience == VisibilityAudience.nobody;
 
   /// A pill of [field]'s dial was tapped. Any audience but chosen places is the change itself; chosen places opens
   /// the sheet to pick them. A change reviewed after a conflict reopens the sheet from the person's draft.

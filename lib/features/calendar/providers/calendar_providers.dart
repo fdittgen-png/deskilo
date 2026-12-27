@@ -46,11 +46,11 @@ Future<CalendarPage> calendarItems(Ref ref, CalendarQuery query) async {
   );
 }
 
-/// Who could look at my data (#719).
+/// Who could look at my data (#719) in [business], asked where it lives; in the open one without an id.
 @riverpod
-Future<AccessMap> whoCanAccessMe(Ref ref) async {
-  final repository = ref.watch(calendarRepositoryProvider);
-  final workspaceId = await currentWorkspaceId(ref);
+Future<AccessMap> whoCanAccessMe(Ref ref, [String? business]) async {
+  final repository = ref.watch(business == null ? calendarRepositoryProvider : calendarRepositoryOfProvider(business));
+  final workspaceId = business ?? await currentWorkspaceId(ref);
   if (workspaceId == null) return AccessMap.empty;
   return traced(
     'privacy',
@@ -60,12 +60,12 @@ Future<AccessMap> whoCanAccessMe(Ref ref) async {
   );
 }
 
-/// Who DID look (#719): rows about me, or the workspace's for a member
+/// Who DID look (#719) in [business], or in the open one without an id: rows about me, or the workspace's for a member
 /// who manages members — the server decides which.
 @riverpod
-Future<List<DataAccessEntry>> dataAccessLog(Ref ref) async {
-  final repository = ref.watch(calendarRepositoryProvider);
-  final workspaceId = await currentWorkspaceId(ref);
+Future<List<DataAccessEntry>> dataAccessLog(Ref ref, [String? business]) async {
+  final repository = ref.watch(business == null ? calendarRepositoryProvider : calendarRepositoryOfProvider(business));
+  final workspaceId = business ?? await currentWorkspaceId(ref);
   if (workspaceId == null) return const [];
   return traced(
     'privacy',

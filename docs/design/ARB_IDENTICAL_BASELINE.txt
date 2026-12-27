@@ -7,6 +7,7 @@
 # this file when it is translated; the file only shrinks.
 # The words of the kinds of activity (lexiconWord...) are said the same there: Coach, Trainer, Workshop, Patient, Tutor; so is the kind Coaching.
 # So are some of the categories a kind starts with (sessionStarter...): Piano, Ballet, Conversation, Couples, Endurance, Relaxation, Manicure, Teams.
+# The mark of a test business (profilesPairDev) is the word Test in German and French as well.
 de aboutAttribution
 de aboutVersion
 de accessoriesName
@@ -139,7 +140,7 @@ de privacyAdminDetails
 de privacyNoticeRegion
 de profileStatusFieldLabel
 de profileStatusTitle
-de profilesPairProd
+de profilesPairDev
 de projectScheduleFieldPhase
 de projectsBudget
 de projectsTabTeam
@@ -482,7 +483,7 @@ fr plansEditorInactive
 fr portalAssociation
 fr portalDescription
 fr profilePhotoTitle
-fr profilesPairProd
+fr profilesPairDev
 fr projectScheduleFieldPhase
 fr projectsBudget
 fr purchasesDescription
@@ -658,7 +659,6 @@ it paymentMethodWero
 it paymentMethodWise
 it paymentProviderMollie
 it portalChat
-it profilesPairProd
 it projectsBudget
 it projectsTabTeam
 it pushPendingTitle

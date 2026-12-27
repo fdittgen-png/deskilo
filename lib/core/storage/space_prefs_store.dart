@@ -165,6 +165,15 @@ class SpacePrefs {
     return start.copyWith(order: start.withGroupOrder(sequence), sort: SpaceSort.byHand);
   }
 
+  /// These preferences without anything about the place [key]; the person's groups stay.
+  SpacePrefs without(String key) => copyWith(
+    order: [...order]..remove(key),
+    favorites: {...favorites}..remove(key),
+    ratings: {...ratings}..remove(key),
+    groupOf: {...groupOf}..remove(key),
+    lastUsed: {...lastUsed}..remove(key),
+  );
+
   SpacePrefs copyWith({
     List<String>? order,
     Set<String>? favorites,

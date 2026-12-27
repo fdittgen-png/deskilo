@@ -116,7 +116,7 @@
   "setupLevelOutcomePresentationPublic": "Podrá publicar una página pública y recibir consultas de personas que aún no son miembros.",
   "setupLevelOutcomeOperationsBasic": "Podrá seguir la guía de puesta en marcha, exportar documentos y datos, y probar en la demo.",
   "setupLevelOutcomeOperationsInsight": "Podrá ver un resumen de la empresa y diseñar sus propios informes.",
-  "setupLevelOutcomeOperationsAdvanced": "Podrá probar cambios en una copia de desarrollo, desplegarlos y trasladar la configuración entre empresas.",
+  "setupLevelOutcomeOperationsAdvanced": "Podrá probar cambios en una copia de prueba, desplegarlos y trasladar la configuración entre empresas.",
   "setupLevelOutcomeAssistantOff": "Podrá gestionar la empresa sin que ningún asistente acceda a sus datos.",
   "setupLevelOutcomeAssistantOn": "Podrá dejar que un asistente de su elección actúe por usted, y grabar tareas que guíen a otros.",
   "setupLevelsOutcomeTitle": "Con este cambio:"

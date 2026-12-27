@@ -1,6 +1,6 @@
 {
   "@@locale": "en",
-  "developmentBanner": "Development workspace — nothing here is real",
+  "developmentBanner": "Test workspace — nothing here is real",
   "@developmentBanner": {
     "description": "#917 workspace environment: developmentBanner"
   },
@@ -12,23 +12,27 @@
   "@environmentLabel": {
     "description": "#917 workspace environment: environmentLabel"
   },
-  "environmentHint": "A development business says so on every screen and watermarks every document. Declare it production only when the invoices leaving it are genuinely owed.",
+  "environmentHint": "A test business says so on every screen and watermarks every document. Declare it real only when the invoices leaving it are genuinely owed.",
   "@environmentHint": {
     "description": "#917 workspace environment: environmentHint"
   },
-  "environmentDev": "Development — for trying things out",
+  "environmentDev": "Test — for trying things out",
   "@environmentDev": {
     "description": "#917 workspace environment: environmentDev"
   },
-  "environmentProd": "Production — the invoices are owed",
+  "environmentProd": "Real — the invoices are owed",
   "@environmentProd": {
     "description": "#917 workspace environment: environmentProd"
+  },
+  "environmentRealAlone": "The invoices leaving it are owed",
+  "@environmentRealAlone": {
+    "description": "Under the kind of the workspace in its settings when it is a real one: what that means, without a mark"
   },
   "environmentSaved": "Workspace type saved.",
   "@environmentSaved": {
     "description": "#917 workspace environment: environmentSaved"
   },
-  "environmentProdConfirmTitle": "Declare this workspace production?",
+  "environmentProdConfirmTitle": "Declare this workspace real?",
   "@environmentProdConfirmTitle": {
     "description": "#917 workspace environment: environmentProdConfirmTitle"
   },
@@ -36,7 +40,7 @@
   "@environmentProdConfirmBody": {
     "description": "#917 workspace environment: environmentProdConfirmBody"
   },
-  "environmentProdConfirmAction": "Declare production",
+  "environmentProdConfirmAction": "Declare it real",
   "@environmentProdConfirmAction": {
     "description": "#917 workspace environment: environmentProdConfirmAction"
   },

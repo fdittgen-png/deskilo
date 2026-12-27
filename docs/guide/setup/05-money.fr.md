@@ -381,7 +381,7 @@ Vous voulez savoir, avant la première facture, ce que vous ne pourrez plus chan
 
 - Un devis et une commande client prennent leur numéro dans leur propre série (QUO-, ORD- par défaut) dès leur création : un brouillon l'affiche déjà, et l'envoi ou la confirmation le garde. Les deux séries sont listées tant que **Devis clients** et **Commandes clients** sont activées.
 - Les numéros ne sont pas gaspillés : un document dont l'émission échoue n'en prend aucun.
-- Les deux états d'un espace, test et production, existent pour que rien de tout cela ne soit essayé pour de vrai ; voir [une répétition sans risque](help:setup.money.dry-run).
+- Les deux états d'un espace, test et réel, existent pour que rien de tout cela ne soit essayé pour de vrai ; voir [une répétition sans risque](help:setup.money.dry-run).
 - La référence de paiement d'une facture est faite des lettres et chiffres de son numéro, 21 au plus, et fixée à l'émission : elle est imprimée sur la facture, montrée au membre dans Mes finances et lue par le rapprochement bancaire. Quand le préfixe et le suffixe ne lui laissent pas de place, la série des factures le dit sous son aperçu.
 
 **Voir aussi:** [Le registre des factures](help:user.invoicing.register) · [Devise et fuseau horaire](help:user.workspace.settings.currency-timezone)
@@ -395,7 +395,7 @@ Vous répétez une fois toute la routine financière, sans rien risquer de réel
 
 **Étapes**
 
-1. Créez ou ouvrez un espace de test (**Un espace de test**, ou le côté DEV d'une paire liée) ; voir [Espace de test](help:user.advanced.test-space) et [Environnements](help:user.advanced.environments).
+1. Créez ou ouvrez un espace de test (**Un espace de test**, ou le côté test d'une paire liée) ; voir [Espace de test](help:user.advanced.test-space) et [Environnements](help:user.advanced.environments).
 2. Saisissez l'identité légale, les taux, le tarif et les instructions de paiement tels que vous comptez les utiliser.
 3. Invitez deux ou trois personnes à réserver quelques jours ; ajoutez un service pour l'une d'elles.
 4. Parcourez l'[assistant de clôture du mois](help:user.invoicing.wizard) du début à la fin et lisez le PDF de la facture.
@@ -405,7 +405,7 @@ Vous répétez une fois toute la routine financière, sans rien risquer de réel
 **Bon à savoir**
 
 - Un espace de test met un filigrane sur chaque document et indique qu'il s'agit d'un test ; rien n'est dû.
-- Déclarer un espace en production retire le filigrane ; les factures déjà émises gardent le leur.
+- Déclarer un espace réel retire le filigrane ; les factures déjà émises gardent le leur.
 - La paire peut tirer la configuration d'un côté vers l'autre, mais les identifiants ne voyagent pas.
 
 **Résultat**

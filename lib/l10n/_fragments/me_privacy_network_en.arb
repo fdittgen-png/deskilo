@@ -14,6 +14,14 @@
   "@visibilityAskContact": {
     "description": "#2558 privacy summary: first question, the contact-details audience"
   },
+  "visibilityContactMembership": "Administrators of your businesses still see what your membership needs.",
+  "@visibilityContactMembership": {
+    "description": "Who can see my contact details, under the answer Nobody: a business still reads what it needs of its members"
+  },
+  "visibilityContactWho": "See which businesses know me",
+  "@visibilityContactWho": {
+    "description": "The button under it, to the list of the businesses that know the person"
+  },
   "visibilityAskWrite": "Who can write to me?",
   "@visibilityAskWrite": {
     "description": "#2558 privacy summary: second question, who can start a conversation"

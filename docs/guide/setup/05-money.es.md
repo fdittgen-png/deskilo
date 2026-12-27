@@ -381,7 +381,7 @@ Quiere saber, antes de la primera factura, qué no podrá cambiar después.
 
 - Un presupuesto y un pedido de cliente toman su número de su propia serie (QUO-, ORD- por defecto) en el momento en que se crean: un borrador ya lo muestra, y enviarlo o confirmarlo lo conserva. Las dos series aparecen mientras **Presupuestos de clientes** y **Pedidos de clientes** están activados.
 - Los números no se desperdician: un documento que no llega a emitirse no consume ninguno.
-- Los dos estados de un espacio, prueba y producción, existen para que nada de esto se ensaye de verdad; véase [un ensayo seguro](help:setup.money.dry-run).
+- Los dos estados de un espacio, prueba y real, existen para que nada de esto se ensaye de verdad; véase [un ensayo seguro](help:setup.money.dry-run).
 - La referencia de pago de una factura se forma con las letras y cifras de su número, 21 como máximo, y se fija al emitirla: se imprime en la factura, el miembro la ve en Mis finanzas y la lee la conciliación bancaria. Cuando el prefijo y el sufijo no le dejan sitio, la serie de facturas lo dice bajo su vista previa.
 
 **Véase también:** [El registro de facturas](help:user.invoicing.register) · [Moneda y zona horaria](help:user.workspace.settings.currency-timezone)
@@ -395,7 +395,7 @@ Ensaya una vez toda la rutina del dinero, sin nada real en juego.
 
 **Pasos**
 
-1. Cree o abra un espacio de prueba (**Un espacio de prueba**, o el lado DEV de un par vinculado); véase [Espacio de prueba](help:user.advanced.test-space) y [Entornos](help:user.advanced.environments).
+1. Cree o abra un espacio de prueba (**Un espacio de prueba**, o el lado de prueba de un par vinculado); véase [Espacio de prueba](help:user.advanced.test-space) y [Entornos](help:user.advanced.environments).
 2. Introduzca la identidad legal, los tipos, la tarifa y las instrucciones de pago tal como piensa usarlos.
 3. Invite a dos o tres personas a reservar unos días; añada un servicio para una de ellas.
 4. Ejecute el [asistente de cierre mensual](help:user.invoicing.wizard) de principio a fin y lea el PDF de la factura.
@@ -405,7 +405,7 @@ Ensaya una vez toda la rutina del dinero, sin nada real en juego.
 **Conviene saber**
 
 - Un espacio de prueba pone una marca de agua en cada documento y dice que es una prueba; no se debe nada.
-- Declarar un espacio como producción quita la marca de agua; las facturas ya emitidas conservan la suya.
+- Declarar real un espacio quita la marca de agua; las facturas ya emitidas conservan la suya.
 - El par puede traer la configuración de un lado al otro, pero las credenciales no viajan.
 
 **Resultado**

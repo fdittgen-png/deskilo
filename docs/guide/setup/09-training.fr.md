@@ -159,7 +159,7 @@ Vous passez de la répétition à l'espace réel, et vous ne le faites pas seul�
 1. Décidez si vous gardez votre espace de test comme côté de répétition ou si vous créez l'espace réel. Si l'espace a deux côtés, déployez du côté test vers le côté réel. Voir [Déployer entre les deux côtés](help:user.advanced.deploy).
 2. Si vous créez plutôt l'espace réel, refaites ce qui a marché : même pays, même devise et même fuseau horaire, même plan, mêmes règles, mêmes tarifs et mêmes rôles. Un modèle, un transfert de configuration ou un déploiement entre les deux côtés en reprend l'essentiel. Voir [Export, import et configuration](help:user.workspace.export.space-xml).
 3. Saisissez de nouveau votre identité légale dans l'espace réel. Un modèle ne la reprend jamais ; un déploiement entre les deux côtés, si, mais jamais les identifiants. Vérifiez-la dans tous les cas.
-4. Déclarez l'espace en production seulement quand les factures qui en sortent sont réellement dues. Voir [Entrer du côté réel ou du côté test](help:user.advanced.enter-environment).
+4. Déclarez l'espace réel seulement quand les factures qui en sortent sont réellement dues. Voir [Entrer du côté réel ou du côté test](help:user.advanced.enter-environment).
 5. Invitez cinq personnes, pas cinquante. Voir [Le message d'invitation](help:user.workspace.settings.invitation-message).
 6. Regardez leurs premières réservations. Ouvrez [Réserver](app:/reserve) et lisez ce que la carte **Premiers pas** demande encore.
 7. Après une semaine, faites le bilan : quelle question ont-elles posée, quelle règle les a surprises, quel réglage voulez-vous maintenant changer.
@@ -251,7 +251,7 @@ Toute la mise en place sur une page. *Réversible* vous dit si vous pouvez chang
 | 10. Message d'invitation | Réglages de l'espace | 10 minutes | Oui |
 | 11. Test des notifications | Messages, demandes | 20 minutes | Oui |
 | 12. Facture d'essai du côté test | Facturation | 1 heure | Du côté test uniquement |
-| 13. Espace réel ou déploiement | [Moi](app:/me) | 1 heure | Attention : la production signifie que les factures sont dues |
+| 13. Espace réel ou déploiement | [Moi](app:/me) | 1 heure | Attention : réel signifie que les factures sont dues |
 | 14. Inviter les cinq premières personnes | Réglages de l'espace | 10 minutes | Oui |
 
 **Voir aussi:** [L'ordre à suivre](help:setup.reports.sequence)

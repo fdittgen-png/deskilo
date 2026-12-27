@@ -21,6 +21,9 @@ class SupabaseSettingsRepository implements SettingsStore {
   static const _prefix = 'settings:v1:';
   static const _ttl = Duration(hours: 12);
 
+  /// Drops the copy [cache] has of the settings of the business [workspaceId], and of no other.
+  static Future<void> forgetCopies(CacheStore cache, String workspaceId) => cache.invalidatePrefix('$_prefix$workspaceId');
+
   @override
   Future<SettingsSet> load(String? workspaceId) => cachedFetch<SettingsSet>(
         cache: _cache,

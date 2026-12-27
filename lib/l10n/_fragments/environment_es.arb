@@ -1,6 +1,6 @@
 {
   "@@locale": "es",
-  "developmentBanner": "Espacio de desarrollo — aquí nada es real",
+  "developmentBanner": "Espacio de prueba — aquí nada es real",
   "@developmentBanner": {
     "description": "#917 workspace environment: developmentBanner"
   },
@@ -12,23 +12,27 @@
   "@environmentLabel": {
     "description": "#917 workspace environment: environmentLabel"
   },
-  "environmentHint": "Un negocio de desarrollo lo anuncia en cada pantalla y pone marca de agua en cada documento. Declárelo producción solo cuando las facturas que salen de él se deban de verdad.",
+  "environmentHint": "Un negocio de prueba lo anuncia en cada pantalla y pone marca de agua en cada documento. Declárelo real solo cuando las facturas que salen de él se deban de verdad.",
   "@environmentHint": {
     "description": "#917 workspace environment: environmentHint"
   },
-  "environmentDev": "Desarrollo — para probar",
+  "environmentDev": "Prueba — para ensayar",
   "@environmentDev": {
     "description": "#917 workspace environment: environmentDev"
   },
-  "environmentProd": "Producción — las facturas se deben",
+  "environmentProd": "Real — las facturas se deben",
   "@environmentProd": {
     "description": "#917 workspace environment: environmentProd"
+  },
+  "environmentRealAlone": "Las facturas que salen de él se deben",
+  "@environmentRealAlone": {
+    "description": "Under the kind of the workspace in its settings when it is a real one: what that means, without a mark"
   },
   "environmentSaved": "Tipo de espacio guardado.",
   "@environmentSaved": {
     "description": "#917 workspace environment: environmentSaved"
   },
-  "environmentProdConfirmTitle": "¿Declarar este espacio de producción?",
+  "environmentProdConfirmTitle": "¿Declarar real este espacio?",
   "@environmentProdConfirmTitle": {
     "description": "#917 workspace environment: environmentProdConfirmTitle"
   },
@@ -36,7 +40,7 @@
   "@environmentProdConfirmBody": {
     "description": "#917 workspace environment: environmentProdConfirmBody"
   },
-  "environmentProdConfirmAction": "Declarar producción",
+  "environmentProdConfirmAction": "Declarar real",
   "@environmentProdConfirmAction": {
     "description": "#917 workspace environment: environmentProdConfirmAction"
   },
