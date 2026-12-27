@@ -29,7 +29,8 @@ begin
      or not exists (select 1 from public.customer_order_advances(v_o) a where a.payment_id = p_ledger_id and a.left_minor = v_ledger.amount_cents) then
     return jsonb_build_object('state', 'none');
   end if;
-  select m.* into v_actor from public.members m join public.events e on e.actor_member_id = m.id where e.id = v_link.event_id;
+  select m.* into v_actor from public.members m join public.customer_order_advances(v_o) a on a.actor_member_id = m.id
+   where a.event_id = v_link.event_id;
   begin
     v_invoice := public.order_deposit_issue(v_o, v_actor, v_ledger.amount_cents, p_ledger_id);
   exception when sqlstate 'DKI01' then

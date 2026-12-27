@@ -7117,7 +7117,7 @@ routine public.order_delivery_policy_check(p_order_id uuid, p_lines jsonb) -> vo
 routine public.order_deposit_applies(p_order customer_orders) -> boolean | function | definer | stable | exec:service_role | body:80ce32c7d188
 routine public.order_deposit_draft_lines(p_order customer_orders, p_draft_id uuid, p_percent numeric, p_amount bigint) -> jsonb | function | definer | stable | exec:service_role | body:2243a0241d75
 routine public.order_deposit_issue(p_order customer_orders, p_actor members, p_amount bigint, p_ledger_id uuid) -> uuid | function | definer | volatile | exec:service_role | body:6b6296adacad
-routine public.order_deposit_make(p_ledger_id uuid) -> jsonb | function | definer | volatile | exec:service_role | body:6c7512b136b3
+routine public.order_deposit_make(p_ledger_id uuid) -> jsonb | function | definer | volatile | exec:service_role | body:224b1e44b06d
 routine public.order_deposit_on_credit() -> trigger | function | definer | volatile | exec:service_role | body:2affc0e4c770
 routine public.order_deposit_on_reversal() -> trigger | function | definer | volatile | exec:service_role | body:418e65b190db
 routine public.order_deposit_order(p_workspace_id uuid, p_order_id uuid) -> customer_orders | function | definer | volatile | exec:service_role | body:5ec4ae314245
