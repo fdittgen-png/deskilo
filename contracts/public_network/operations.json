@@ -944,7 +944,7 @@
       ],
       "tests": [
         "test/features/directory/discovery_test_side_test.dart",
-        "supabase/tests/database/1445_discover_says_test.sql"
+        "supabase/tests/database/1440_discover_says_test.sql"
       ]
     },
     {

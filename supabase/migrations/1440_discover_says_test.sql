@@ -83,4 +83,4 @@ grant execute on function public.public_network_descriptor() to anon, authentica
 
 notify pgrst, 'reload schema';
 
-select public.set_deskilo_schema_version(1445);
+select public.set_deskilo_schema_version(1440);
