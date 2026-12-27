@@ -97,6 +97,7 @@ class PageWaitsHost extends ConsumerWidget {
                   child: SafeArea(
                     child: AsyncReadBody<void>(
                       value: switch (rights.error) {
+                        // #4414 kept: handed to the shared view
                         final error? => AsyncError(error, StackTrace.empty),
                         null => const AsyncLoading(),
                       },

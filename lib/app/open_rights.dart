@@ -37,8 +37,8 @@ final openRightsProvider = Provider<OpenRights>((ref) {
 
 /// Reads again whatever of the rights could not be read.
 void readRightsAgain(WidgetRef ref) {
-  // #4414 kept: what to read again, not a view
   void again(ProviderBase<AsyncValue<Object?>> read) {
+    // #4414 kept: what to read again, not a view
     if (ref.read(read).hasError) ref.invalidate(read);
   }
 
@@ -50,6 +50,7 @@ void readRightsAgain(WidgetRef ref) {
 }
 
 /// Whether [read] holds the answer to what is asked now: neither one of before nor a failure.
+// #4414 kept: whether a redirect may decide, not a view
 bool _settled(AsyncValue<Object?> read) => read.hasValue && !read.isReloading && !read.hasError;
 
 /// Nothing is known yet, for the first error among [reads] or because they still run.
@@ -60,13 +61,14 @@ OpenRights _missing(List<AsyncValue<Object?>> reads) =>
 /// change of business the one of before stays its value until the chosen one is read.
 bool _isOpenOne(Ref ref, AsyncValue<Object?> business) {
   if (!business.hasValue) return false;
+  // #4414 kept: whether the value is of the business chosen, not a view
   if (!business.isLoading && !business.hasError) return true;
   final shown = ref.read(currentWorkspaceProvider).value?.id;
   if (shown == null) return false;
   final connected = ref.watch(selectedWorkspaceHostProvider)?.workspaceId;
   if (connected != null) return connected == shown;
   final chosen = ref.watch(activeWorkspaceIdProvider).value;
-  final listed = ref.watch(myWorkspacesProvider).value ?? const [];
+  final listed = ref.watch(myWorkspacesProvider).value ?? const []; // empty-ok: a list not read names no other business
   // A choice that is no longer in the list opens the first business, as [currentWorkspaceProvider] does.
   return chosen == shown || !listed.any((one) => one.id == chosen);
 }

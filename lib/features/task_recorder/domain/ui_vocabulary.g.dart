@@ -4824,6 +4824,7 @@ const Set<String> uiKeys = {
   'package-5',
   'packages-card',
   'page-back',
+  'page-waits',
   'parking-kind',
   'part-delivered',
   'partial-delivery',
