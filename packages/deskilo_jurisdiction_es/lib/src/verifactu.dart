@@ -6,8 +6,8 @@
 // invoice it issues, a record chained to the previous one by a SHA-256
 // "huella", print a QR code that lets the customer check the invoice at
 // the AEAT, and either send each record to the AEAT ("VERI*FACTU" mode)
-// or sign and keep them. This file builds the record, its huella, the QR
-// URL and the record XML from the invoice's own snapshot.
+// or sign and keep them. This file builds the record, its huella and the QR
+// URL from the invoice's own snapshot; `verifactu_xml.dart` writes the record.
 //
 // The submission (a SOAP call to the AEAT, authenticated with the
 // seller's qualified certificate) is owner-blocked and lives in the
@@ -20,9 +20,6 @@ import 'dart:convert';
 import 'package:crypto/crypto.dart';
 import 'package:deskilo_jurisdiction_api/deskilo_jurisdiction_api.dart';
 import 'package:meta/meta.dart';
-import 'package:xml/xml.dart';
-
-import 'vat_register_es.dart' show esOperationOf;
 
 /// The legend a Verifactu invoice prints. It is fixed by the Order, in
 /// Spanish, whatever language the reader uses, so it is not an l10n string.
@@ -32,11 +29,6 @@ const verifactuLegend = 'VERI*FACTU';
 /// [verifactuLegend].
 const verifactuMention =
     'Factura verificable en la sede electrónica de la AEAT';
-
-/// The AEAT schema the record elements belong to.
-const _verifactuNamespace =
-    'https://www2.agenciatributaria.gob.es/static_files/common/internet/'
-    'dep/aplicaciones/es/aeat/tike/cont/ws/SuministroInformacion.xsd';
 
 /// One alta record (RegistroAlta), the fields the huella covers plus the
 /// link to its predecessor.
@@ -234,7 +226,8 @@ String verifactuTimestamp(DateTime d) {
 
 /// Euro cents as the AEAT writes an amount: two decimals, '.', a leading '-' when negative (a record is in EUR only,
 /// [RegisterProblem.currency]).
-String _verifactuAmount(int cents, [String currency = 'EUR']) {
+@internal
+String verifactuAmount(int cents, [String currency = 'EUR']) {
   if (currency.trim().toUpperCase() != 'EUR') throw const RegisterRefusal(RegisterProblem.currency);
   final sign = cents < 0 ? '-' : '';
   final abs = cents.abs();
@@ -280,8 +273,8 @@ VerifactuRecord verifactuRecordFor({
     seller.vatId.isNotEmpty ? seller.vatId : seller.legalId,
   );
   final issueDate = _verifactuDate(invoice.issuedAt);
-  final taxTotal = _verifactuAmount(tax, invoice.currency);
-  final grandTotal = _verifactuAmount(sign * gross, invoice.currency);
+  final taxTotal = verifactuAmount(tax, invoice.currency);
+  final grandTotal = verifactuAmount(sign * gross, invoice.currency);
   final stamp = verifactuTimestamp(generatedAt);
   final spanishBuyer =
       buyer.country.toUpperCase() == 'ES' && buyerId.isNotEmpty;
@@ -312,14 +305,6 @@ VerifactuRecord verifactuRecordFor({
     buyerCountry: buyer.country,
   );
 }
-
-/// Whether [total] is not subject to Spanish VAT for a buyer in [buyerCountry]: outside the scope, or a service or work on a
-/// building located outside the territory, by the table the SII reads ([esOperationOf]). Goods sent abroad are no service
-/// and keep their entry.
-bool _notSubject(RegisterVatLine total, String buyerCountry) =>
-    total.category == 'O' ||
-    (total.nature != SupplyNature.goods &&
-        esOperationOf(total.category, buyerCountry, nature: total.nature).qualification == 'N2');
 
 /// Whether every record's huella still matches its fields and names its
 /// predecessor's huella — the check an inspector runs on the stored chain.
@@ -355,159 +340,4 @@ Uri verifactuQrUrl(VerifactuRecord r, {bool test = false}) {
     '$host/wlpl/TIKE-CONT/ValidarQR?'
     '${[param('nif', r.issuerNif), param('numserie', r.number), param('fecha', r.issueDate), param('importe', r.grandTotal)].join('&')}',
   );
-}
-
-/// The software that produced the record (SistemaInformatico). The
-/// producer's NIF is the software maker's, which an instance operator
-/// states in its connector configuration.
-class VerifactuSystem {
-  const VerifactuSystem({
-    this.producerName = 'DesKilo',
-    this.producerNif = '',
-    this.version = '1.0',
-    this.installationNumber = '1',
-  });
-
-  final String producerName;
-  final String producerNif;
-  final String version;
-  final String installationNumber;
-}
-
-/// The record as the AEAT's RegistroAlta element, in the schema's
-/// element order (an out-of-order record is refused before any rule).
-String verifactuRecordXml(
-  VerifactuRecord r, {
-  required String issuerName,
-  String description = 'Servicios de espacio de trabajo',
-  VerifactuSystem system = const VerifactuSystem(),
-}) {
-  final b = XmlBuilder();
-  void el(String name, String text) =>
-      b.element('sum1:$name', nest: () => b.text(text));
-  void id(String nif, String number, String date) {
-    el('IDEmisorFactura', nif);
-    el('NumSerieFactura', number);
-    el('FechaExpedicionFactura', date);
-  }
-
-  b.element(
-    'sum1:RegistroAlta',
-    nest: () {
-      b.namespace(_verifactuNamespace, 'sum1');
-      el('IDVersion', '1.0');
-      b.element(
-        'sum1:IDFactura',
-        nest: () => id(r.issuerNif, r.number, r.issueDate),
-      );
-      el('NombreRazonEmisor', issuerName);
-      el('TipoFactura', r.type);
-      // A rectification "por diferencias" states the change itself.
-      if (r.type.startsWith('R')) el('TipoRectificativa', 'I');
-      // #4560 -- the invoice it rectifies, by the issuer's NIF, its number
-      // and its date (Validaciones §4: only on R1-R5).
-      if (r.rectifiedNumber.isNotEmpty) {
-        b.element(
-          'sum1:FacturasRectificadas',
-          nest: () => b.element(
-            'sum1:IDFacturaRectificada',
-            nest: () => id(r.issuerNif, r.rectifiedNumber, r.rectifiedIssueDate),
-          ),
-        );
-      }
-      el('DescripcionOperacion', description);
-      if (r.buyerNif.isNotEmpty) {
-        b.element(
-          'sum1:Destinatarios',
-          nest: () {
-            b.element(
-              'sum1:IDDestinatario',
-              nest: () {
-                el('NombreRazon', r.buyerName);
-                el('NIF', r.buyerNif);
-              },
-            );
-          },
-        );
-      }
-      b.element(
-        'sum1:Desglose',
-        nest: () {
-          for (final t in r.breakdown) {
-            b.element(
-              'sum1:DetalleDesglose',
-              nest: () {
-                el('Impuesto', '01');
-                el('ClaveRegimen', '01');
-                switch (t.category) {
-                  case 'E':
-                    // Exempt (art. 20 LIVA): no rate and no tax.
-                    el('OperacionExenta', 'E1');
-                    el(
-                      'BaseImponibleOimporteNoSujeto',
-                      _verifactuAmount(t.netCents),
-                    );
-                  case _ when _notSubject(t, r.buyerCountry):
-                    // Outside the scope: the amount is "no sujeto", with no rate and no tax.
-                    el('CalificacionOperacion', 'N2');
-                    el(
-                      'BaseImponibleOimporteNoSujeto',
-                      _verifactuAmount(t.netCents),
-                    );
-                  default:
-                    // S1 taxed by the seller; S2 the customer reverse-charges.
-                    el(
-                      'CalificacionOperacion',
-                      t.category == 'AE' ? 'S2' : 'S1',
-                    );
-                    el('TipoImpositivo', t.percent.toStringAsFixed(2));
-                    el(
-                      'BaseImponibleOimporteNoSujeto',
-                      _verifactuAmount(t.netCents),
-                    );
-                    el('CuotaRepercutida', _verifactuAmount(t.vatCents));
-                }
-              },
-            );
-          }
-        },
-      );
-      el('CuotaTotal', r.taxTotal);
-      el('ImporteTotal', r.grandTotal);
-      b.element(
-        'sum1:Encadenamiento',
-        nest: () {
-          if (r.isFirst) {
-            el('PrimerRegistro', 'S');
-          } else {
-            b.element(
-              'sum1:RegistroAnterior',
-              nest: () {
-                id(r.issuerNif, r.previousNumber, r.previousIssueDate);
-                el('Huella', r.previousHuella);
-              },
-            );
-          }
-        },
-      );
-      b.element(
-        'sum1:SistemaInformatico',
-        nest: () {
-          el('NombreRazon', system.producerName);
-          el('NIF', system.producerNif);
-          el('NombreSistemaInformatico', 'DesKilo');
-          el('IdSistemaInformatico', 'DK');
-          el('Version', system.version);
-          el('NumeroInstalacion', system.installationNumber);
-          el('TipoUsoPosibleSoloVerifactu', 'S');
-          el('TipoUsoPosibleMultiOT', 'N');
-          el('IndicadorMultiplesOT', 'N');
-        },
-      );
-      el('FechaHoraHusoGenRegistro', r.generatedAt);
-      el('TipoHuella', '01');
-      el('Huella', r.huella);
-    },
-  );
-  return b.buildDocument().toXmlString(pretty: true, indent: '  ');
 }
