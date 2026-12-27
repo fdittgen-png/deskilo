@@ -88,7 +88,7 @@ end
 $f$;
 
 insert into auth.users (id, instance_id, aud, role, email, encrypted_password, email_confirmed_at, created_at, updated_at)
-select pg_temp.u(n), '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated', 'building1446-' || n || '@example.test', '', now(), now(), now()
+select pg_temp.u(n), '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated', 'building1445-' || n || '@example.test', '', now(), now(), now()
   from generate_series(1, 9) n;
 insert into public.workspaces (id, name, country_code, currency_code, timezone, created_by, feature_flags, vat_regime, vat_id, legal_id,
                                street, city, postal_code, address)

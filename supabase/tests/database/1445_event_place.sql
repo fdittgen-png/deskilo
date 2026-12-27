@@ -33,10 +33,10 @@ create function pg_temp.read_place(answer text, list text, n int) returns text l
 $f$;
 
 insert into auth.users (id, instance_id, aud, role, email, encrypted_password, email_confirmed_at, created_at, updated_at)
-select pg_temp.u(n), '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated', 'place1446-' || n || '@example.test', '', now(), now(), now()
+select pg_temp.u(n), '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated', 'place1445-' || n || '@example.test', '', now(), now(), now()
   from generate_series(1, 3) n;
 insert into public.workspaces (id, name, country_code, currency_code, timezone, created_by, feature_flags, role_permissions) values
-  (pg_temp.u(101), 'Place 1446', 'FR', 'EUR', 'Europe/Paris', pg_temp.u(1), '{"standaloneInvoicing": true, "purchases": true, "projectTime": true}',
+  (pg_temp.u(101), 'Place 1445', 'FR', 'EUR', 'Europe/Paris', pg_temp.u(1), '{"standaloneInvoicing": true, "purchases": true, "projectTime": true}',
    '{"member": ["recordProjectTime"]}');
 -- 201 the owner, 202 on the team of project 401, 203 on no team, 210 a customer
 insert into public.members (id, workspace_id, user_id, is_owner, is_admin, status, joined_at) values

@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // The VAT of work on a building abroad is one rule in two languages: buildingVat here and public.building_vat_category on the server.
-// Every building_vat_category(...) case the pgTAP file 1446 runs against the database is run through the Dart twin.
+// Every building_vat_category(...) case the pgTAP file 1445 runs against the database is run through the Dart twin.
 import 'dart:io';
 
 import 'package:deskilo/core/vat/tax_reference_active.dart';
@@ -15,7 +15,7 @@ final _case = RegExp(
 
 void main() {
   test('every SQL case of the rule gives the same answer in Dart', () {
-    final sql = File('supabase/tests/database/1446_building_abroad.sql').readAsStringSync();
+    final sql = File('supabase/tests/database/1445_building_abroad.sql').readAsStringSync();
     final cases = _case.allMatches(sql).toList();
     expect(cases, hasLength('select is(public.building_vat_category('.allMatches(sql).length), reason: 'every case is read');
     expect(cases.length, greaterThanOrEqualTo(18));
