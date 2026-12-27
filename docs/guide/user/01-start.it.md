@@ -335,6 +335,7 @@ In Io trova cinque pagine: **Oggi**, **Calendario**, **I miei posti**, **Messagg
 - Se fa parte di più attività, **La aspetta** nomina anche ciascuna di quelle in cui qualcosa La aspetta: quante cose ci sono da decidere e da quando. **Apri** porta all'elenco di quell'attività. Un'attività di prova è indicata come tale e viene per ultima.
 - Il numero accanto a un posto conta ciò che La aspetta lì. Un posto in cui la sua richiesta è ancora aperta mostra **Richiesta inviata · in attesa di risposta** invece del suo ruolo.
 - Un posto che si trova su un altro server sta sotto il nome di quel server e si apre lì, con l'account che ha su quel server.
+- Un’azienda sta in un quadrato con gli angoli arrotondati, una persona in un cerchio. Un’azienda su un altro server mostra solo le prime lettere del suo nome, mai la sua immagine (veda [Icona dell’azienda](help:user.workspace.settings.branding)).
 
 **Vedi anche:** [Tenere in ordine i propri posti](help:user.me.organise) · [Profili: un account, più spazi](help:user.profile.profiles)
 

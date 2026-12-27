@@ -123,6 +123,7 @@ class _PaneState extends ConsumerState<WorkspaceConversationPane> {
         kind: entry.kind,
         title: name,
         business: entry.workspaceId,
+        here: entry.source.isEmpty,
         group: conversation?.isGroup ?? false,
       ),
       onTitle: onOpen,

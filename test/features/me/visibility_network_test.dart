@@ -7,6 +7,7 @@
 // unavailable unless its membership fact is in force (#2558 C2: the
 // checked writer takes network references). Widening lists the spaces
 // added and removed.
+import 'package:deskilo/core/ui/business_icon.dart';
 import 'package:deskilo/core/ui/me_kit/me_face.dart';
 import 'package:deskilo/features/me/application/me_actions.dart';
 import 'package:deskilo/features/me/domain/audience_space.dart';
@@ -366,9 +367,9 @@ void main() {
         of: _key('visibility-space-${me.refOf(id)}'),
         matching: f,
       );
-      for (final id in ['ws-1', 'ws-2']) {
+      for (final (id, sign) in [('ws-1', BusinessIcon), ('ws-2', MeFace)]) {
         expect(inRow(id, find.text('Atelier')), findsOneWidget);
-        expect(inRow(id, find.byType(MeFace)), findsOneWidget);
+        expect(inRow(id, find.byType(sign)), findsOneWidget);
       }
       expect(inRow('ws-2', find.text('Test business')), findsOneWidget);
       expect(inRow('ws-2', find.byIcon(Icons.science_outlined)), findsOneWidget);

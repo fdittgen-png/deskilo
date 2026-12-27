@@ -122,6 +122,8 @@ for (const lang of langs) {
         else await click(target, s.nth ?? 0); await sleep(page, s.wait ?? 1400); }
       else if (s.at) { const top = await topOfApp(); await page.mouse.click(s.at[0], top + s.at[1]); await sleep(page, s.wait ?? 1400); }
       else if (s.viewport) { [w, h] = s.viewport; await page.setViewportSize({ width: w, height: h }); await sleep(page, 1500); }
+      // a control that asks for a file gets one of the repository, invented like the Demo itself
+      else if (s.file) { const [asked] = await Promise.all([page.waitForEvent('filechooser', { timeout: 15000 }), click(txt(s.file[0]))]); await asked.setFiles(path.join(repo, s.file[1])); await sleep(page, s.wait ?? 2500); }
       else if (s.type) { await page.keyboard.type(s.type, { delay: 40 }); await sleep(page, 500); }
       else if (s.fill) await app.fill(txt(s.fill[0]), txt(s.fill[1]), { nth: s.nth }); // the lines of a document have fields of one name
       else if (s.scroll != null) { await page.mouse.move(w / 2, h / 2); await page.mouse.wheel(0, s.scroll); await sleep(page, s.wait ?? 900); }

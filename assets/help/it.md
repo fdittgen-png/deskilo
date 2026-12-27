@@ -375,6 +375,7 @@ In Io trova cinque pagine: **Oggi**, **Calendario**, **I miei posti**, **Messagg
 - Se fa parte di più attività, **La aspetta** nomina anche ciascuna di quelle in cui qualcosa La aspetta: quante cose ci sono da decidere e da quando. **Apri** porta all'elenco di quell'attività. Un'attività di prova è indicata come tale e viene per ultima.
 - Il numero accanto a un posto conta ciò che La aspetta lì. Un posto in cui la sua richiesta è ancora aperta mostra **Richiesta inviata · in attesa di risposta** invece del suo ruolo.
 - Un posto che si trova su un altro server sta sotto il nome di quel server e si apre lì, con l'account che ha su quel server.
+- Un’azienda sta in un quadrato con gli angoli arrotondati, una persona in un cerchio. Un’azienda su un altro server mostra solo le prime lettere del suo nome, mai la sua immagine (veda [Icona dell’azienda](help:user.workspace.settings.branding)).
 
 **Vedi anche:** [Tenere in ordine i propri posti](help:user.me.organise) · [Profili: un account, più spazi](help:user.profile.profiles)
 
@@ -5618,6 +5619,7 @@ Gestisce uno studio, un ambulatorio o un salone invece di uno spazio di coworkin
 - **Negozio** è per un’attività che acquista, tiene a magazzino e vende merce. Tiene disattivati i luoghi e propone il magazzino (ricezione, prelievo, lotti per data, punti di riordino), i servizi come catalogo, gli acquisti e gli ordini. Sceglie anche il **tipo di negozio** — alimentari, panificio, macelleria, fiorista, negozio di quartiere, ingrosso o altro negozio: cambia le parole e gli esempi, mai ciò che fa l’app. Se vende a peso, attivi **La merce si vende a peso** nelle impostazioni del magazzino: un nuovo articolo viene allora proposto in chilogrammi. La cassa (**Scontrini di cassa**, **Sessioni di cassa e chiusura della giornata**) è proposta a ogni negozio e attivata in Francia, Germania e Spagna, i paesi in cui l’app ha una cassa; i tag RFID sono offerti, mai proposti.
 - **Associazione** è per un club, un’associazione o una cooperativa. Tiene disattivati i luoghi e propone una quota per membro, le fatture, gli acquisti, i messaggi, i documenti e gli eventi. Una spesa o un pagamento attende una decisione; chi è solo decide da solo.
 - Me indica il tipo che ciascuna delle sue attività ha scelto, accanto al paese e alla valuta.
+- La stessa sezione ha la riga **Icona dell’azienda**, un’immagine o lettere che accompagnano il suo nome: veda [Icona dell’azienda](help:user.workspace.settings.branding).
 
 **Vedi anche:** [Funzioni](help:user.features.processes)
 
@@ -6721,7 +6723,7 @@ Vuole che l'app porti il suo colore. Ne scelga uno e l'app ne ricava i temi chia
 - Sotto **Colori delle sale** può aggiungere fino a otto colori suoi per le sale sulla piantina.
 - Il marchio DesKilo, i colori degli stati dei posti e la striscia che dice se uno spazio è reale o di prova non vengono mai ridisegnati.
 
-**Vedi anche:** [Motivo](help:user.workspace.settings.pattern) · [Simbolo ed emblema](help:user.workspace.settings.branding)
+**Vedi anche:** [Motivo](help:user.workspace.settings.pattern) · [Icona dell’azienda](help:user.workspace.settings.branding)
 
 ### Motivo
 
@@ -6743,27 +6745,32 @@ Vuole che il suo spazio si distingua facilmente dagli altri a cui una persona ap
 
 **Vedi anche:** [Colori](help:user.workspace.settings.colours)
 
-### Simbolo ed emblema
+### Icona dell’azienda
 
 **Destinatari:** Proprietario · Amministratore con il permesso
 
-Vuole un piccolo segno che rappresenti lo spazio: lettere su un colore, oppure il suo logo.
+Vuole che si veda a colpo d’occhio di quale azienda si tratta. Ogni azienda ha una sola icona: la sua immagine, oppure una o due lettere su un colore, oppure, finché non si sceglie nulla, le prime lettere del suo nome.
 
-![](assets/help/images/user-workspace-settings-colours--branding.it.b254ff59b.jpg)
+![](assets/help/images/user-workspace-settings-branding.it.bc048e278.jpg)
 
 **Passaggi**
 
-1. Apra [Colori](app:/settings/colours) e vada a **Simbolo**.
-2. Digiti una o due **Lettere**, scelga un colore e tocchi **Salva**.
-3. Sotto **Emblema**, tocchi **Scegli un’immagine** per aggiungere il suo logo. **Rimuovi** lo toglie.
+1. Apra [Spazio di lavoro](app:/workspace-settings?section=business), sezione **Attività**, e tocchi **Icona dell’azienda**. Il passo **Nome, paese e fuso orario** della [guida di configurazione](help:user.start.questionnaire) ha la stessa riga, e [Colori](app:/settings/colours) offre la stessa scelta più in basso.
+2. Per un’immagine, vada a **Immagine**, tocchi **Scegli un’immagine** e prenda un logo o una foto.
+3. Si apre **Scegliere il quadrato**. Trascini l’immagine o la sposti con le frecce, e cambi la **Dimensione dell’immagine**, finché il quadrato contiene ciò che conta. Per un logo largo, attivi **Mostrare l’immagine intera, con spazio intorno**. Sotto vede l’icona in tre dimensioni, in **Chiaro** e in **Scuro**. Tocchi **Usare questa immagine**.
+4. Per le lettere, ne digiti una o due sotto **Lettere**, tocchi un colore e poi **Salva**.
+5. **Rimuovi** toglie l’immagine o le lettere. **Fatto** chiude il modulo.
+
+![](assets/help/images/user-workspace-settings-branding-square.it.bc048e278.jpg)
 
 **Da sapere**
 
-- Le lettere su un colore sono uniche per ogni spazio di lavoro. Se un altro spazio ha già le stesse, l'app le chiede di cambiare il colore o le lettere.
-- L'emblema è mostrato sotto il nome dell'app nel menu e mentre qualcuno apre questo spazio. Viene ridisegnato con una larghezza massima di 512 pixel, e i dettagli propri della foto, come il luogo in cui è stata scattata, non vengono conservati.
-- L'emblema non sostituisce mai il logo DesKilo.
+- L’immagine viene prima delle lettere, e le lettere vengono prima delle prime lettere del nome. Può scegliere entrambe: tolta l’immagine, tornano le sue lettere.
+- L’icona accompagna il nome in [I miei posti](app:/me/spaces), dove passa da un’azienda all’altra, nei messaggi, e accanto a prenotazioni, date e lezioni. Il menu mostra l’immagine anche sotto il nome dell’azienda. Non sostituisce mai il logo DesKilo.
+- Un’azienda è sempre un quadrato con gli angoli arrotondati, una persona è un cerchio. L’icona aiuta a distinguere le aziende; non prova nulla su chi sia un’azienda.
+- Due aziende non hanno mai le stesse lettere sullo stesso colore: l’app ne chiede allora altre. Chi non fa parte dell’azienda vede solo le prime lettere del suo nome. I dettagli propri di una foto, come il luogo in cui è stata scattata, non vengono conservati.
 
-**Vedi anche:** [Colori](help:user.workspace.settings.colours)
+**Vedi anche:** [Colori](help:user.workspace.settings.colours) · [I miei posti](help:user.me.home)
 
 ### Trasparenza dei tavoli
 
@@ -10919,6 +10926,7 @@ Vuole che lo spazio sappia dove si trova. Queste quattro scelte determinano più
 - L’app elenca molti paesi, ma l’emissione di fatture dentro DesKilo funziona per gli Stati membri dell’Unione europea, il Regno Unito, la Svizzera e il Canada. In Spagna, Italia, Polonia e Romania la piattaforma nazionale di fatturazione deve prima essere aperta per la Sua impresa. Altrove conserva qui gli estratti conto ed emette le fatture fuori dall’app.
 - Ciò che ogni paese consente in questa versione, operazione per operazione (dichiarazione IVA, fatture elettroniche, la cassa), è nella [tabella di copertura per paese](https://github.com/fdittgen-png/deskilo/blob/master/docs/domain/COUNTRY_COVERAGE.md). Una sede in un altro paese con la valuta dello spazio resta una sede di questo spazio; un’altra valuta la rende una casa, un’impresa a sé con le regole del suo paese: usi **Aggiungere una casa all’estero** (vedi [Organizzazione](help:user.workspace.settings.organisation)).
 - La lingua dello spazio non è la lingua della sua app, che si trova nelle sue impostazioni personali.
+- Il passo **Nome, paese e fuso orario** della guida di configurazione offre anche l’**Icona dell’azienda**. Può lasciarla per dopo: fino ad allora si vedono le prime lettere del nome. Veda [Icona dell’azienda](help:user.workspace.settings.branding).
 
 **Vedi anche:** [Paese](help:user.workspace.settings.country) · [Valuta e fuso orario](help:user.workspace.settings.currency-timezone) · [Lingua dello spazio](help:user.workspace.settings.language)
 

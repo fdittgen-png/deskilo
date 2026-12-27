@@ -10404,6 +10404,13 @@ class AppLocalizationsIt extends AppLocalizations {
       'Per esempio: le Sue fatture riportano l\'IVA e Lei presenta le dichiarazioni IVA.';
 
   @override
+  String get businessIconHint =>
+      'Un’immagine, o una o due lettere su un colore. Accompagna il nome ovunque.';
+
+  @override
+  String get businessIconTitle => 'Icona dell’azienda';
+
+  @override
   String get businessKindBetaOnce =>
       'Queste funzioni sono in beta: ci dica se qualcosa non va.';
 
@@ -18678,11 +18685,11 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get emblemFailed =>
-      'Non è stato possibile salvare l’emblema. Nulla è cambiato.';
+      'Non è stato possibile salvare l’immagine. Nulla è cambiato.';
 
   @override
   String get emblemHint =>
-      'Una piccola immagine mostrata sotto il nome dell’app nel menu. Viene ridisegnata a un massimo di 512 pixel e salvata senza i metadati del file.';
+      'Un logo o una foto. È mostrata in un quadrato con gli angoli arrotondati e viene prima delle lettere.';
 
   @override
   String get emblemNotAnImage => 'Quel file non è un’immagine.';
@@ -18691,17 +18698,17 @@ class AppLocalizationsIt extends AppLocalizations {
   String get emblemRemove => 'Rimuovi';
 
   @override
-  String get emblemRemoved => 'Emblema rimosso.';
+  String get emblemRemoved => 'Immagine rimossa.';
 
   @override
-  String get emblemSaved => 'Emblema salvato.';
+  String get emblemSaved => 'Immagine salvata.';
 
   @override
-  String get emblemTitle => 'Emblema';
+  String get emblemTitle => 'Immagine';
 
   @override
   String get emblemTooHeavy =>
-      'Quell’immagine è troppo pesante per un segno mostrato a 28 pixel.';
+      'Questa immagine è troppo pesante per un’icona. Ne scelga una più semplice.';
 
   @override
   String get employeesAdd => 'Aggiungi una persona';
@@ -43151,6 +43158,23 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get phoneNotValidForCountry =>
       'Questo non può essere un numero di telefono del paese scelto.';
+
+  @override
+  String get pictureSectionHint =>
+      'Trascini l’immagine o la sposti con le frecce. Più e meno cambiano la dimensione.';
+
+  @override
+  String get pictureSectionSize => 'Dimensione dell’immagine';
+
+  @override
+  String get pictureSectionTitle => 'Scegliere il quadrato';
+
+  @override
+  String get pictureSectionUse => 'Usare questa immagine';
+
+  @override
+  String get pictureSectionWhole =>
+      'Mostrare l’immagine intera, con spazio intorno';
 
   @override
   String get placeAddClasses => 'Tenere corsi qui';
@@ -69751,28 +69775,27 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get symbolHint =>
-      'Un segno rotondo di una o due lettere su un colore, unico per questo spazio — oppure usi una foto qui sotto.';
+      'Una o due lettere su un colore che nessun’altra azienda ha. Sono mostrate finché non c’è un’immagine.';
 
   @override
   String get symbolLetters => 'Lettere';
 
   @override
-  String get symbolLettersRule =>
-      'Usi una o due lettere o cifre per il simbolo.';
+  String get symbolLettersRule => 'Usi una o due lettere o cifre per l’icona.';
 
   @override
   String get symbolSaveFailed =>
-      'Impossibile salvare il simbolo. Nulla è cambiato.';
+      'Impossibile salvare le lettere. Nulla è cambiato.';
 
   @override
-  String get symbolSaved => 'Simbolo salvato.';
+  String get symbolSaved => 'Lettere salvate.';
 
   @override
   String get symbolTaken =>
-      'Un altro spazio usa già queste lettere con questo colore. Scelga un altro colore o altre lettere — oppure usi una foto.';
+      'Un’altra azienda usa già queste lettere con questo colore. Scelga un altro colore o altre lettere — oppure usi un’immagine.';
 
   @override
-  String get symbolTitle => 'Simbolo';
+  String get symbolTitle => 'Lettere';
 
   @override
   String get tabCalendar => 'Calendario';

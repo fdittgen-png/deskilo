@@ -41,6 +41,7 @@ You want the space to know where it lives. These four choices drive more than th
 - The app lists many countries, but issuing invoices inside DesKilo works for the member states of the European Union, the United Kingdom, Switzerland and Canada. In Spain, Italy, Poland and Romania the national invoicing platform must be open for your business first. Elsewhere you keep statements here and issue invoices outside the app.
 - What each country can do in this build, operation by operation (VAT filing, e-invoices, the counter), is in the [country coverage table](https://github.com/fdittgen-png/deskilo/blob/master/docs/domain/COUNTRY_COVERAGE.md). A site in another country with the space's currency stays a site of this space; another currency makes it a house, a business of its own with its country's rules: use **Add a house abroad** (see [Organisation](help:user.workspace.settings.organisation)).
 - The workspace language is not your own app language, which is in your personal settings.
+- The step **Name, country and time zone** of the setup guide also offers the **Icon of the business**. You can leave it for later: until then the first letters of the name stand there. See [Icon of the business](help:user.workspace.settings.branding).
 
 **See also:** [Country](help:user.workspace.settings.country) · [Currency and time zone](help:user.workspace.settings.currency-timezone) · [Workspace language](help:user.workspace.settings.language)
 

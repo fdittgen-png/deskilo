@@ -21,6 +21,12 @@ abstract final class AppRadius {
   /// Hero surfaces.
   static const double xxl = 24;
 
+  /// How round the icon of a business is, as a share of its side: a fixed corner would make a circle of a small one.
+  static const double _iconCorner = 0.28;
+
+  /// The corners of the icon of a business that is [size] wide.
+  static BorderRadius iconOf(double size) => BorderRadius.all(Radius.circular(size * _iconCorner));
+
   static const BorderRadius smAll = BorderRadius.all(Radius.circular(sm));
   static const BorderRadius mdAll = BorderRadius.all(Radius.circular(md));
   static const BorderRadius lgAll = BorderRadius.all(Radius.circular(lg));
