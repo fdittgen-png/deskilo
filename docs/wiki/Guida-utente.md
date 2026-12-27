@@ -396,6 +396,7 @@ In Io trova cinque pagine: **Oggi**, **Calendario**, **I miei posti**, **Messagg
 - Se fa parte di più attività, **La aspetta** nomina anche ciascuna di quelle in cui qualcosa La aspetta: quante cose ci sono da decidere e da quando. **Apri** porta all'elenco di quell'attività. Un'attività di prova è indicata come tale e viene per ultima.
 - Il numero accanto a un posto conta ciò che La aspetta lì. Un posto in cui la sua richiesta è ancora aperta mostra **Richiesta inviata · in attesa di risposta** invece del suo ruolo.
 - Un posto che si trova su un altro server sta sotto il nome di quel server e si apre lì, con l'account che ha su quel server.
+- Un’azienda sta in un quadrato con gli angoli arrotondati, una persona in un cerchio. Un’azienda su un altro server mostra solo le prime lettere del suo nome, mai la sua immagine (veda [Icona dell’azienda](#icona-dellazienda)).
 
 **Vedi anche:** [Tenere in ordine i propri posti](#tenere-in-ordine-i-propri-posti) · [Profili: un account, più spazi](#profili-un-account-più-spazi)
 
@@ -3881,7 +3882,9 @@ Un fornitore che è anche uno dei suoi membri o clienti fatturati (un insegnante
 
 Un fornitore o un insegnante con una propria azienda su DesKilo può essere collegato anche a quell’azienda, con il suo consenso. La scheda la mostra allora in **Azienda collegata**: veda [Lavorare con un’azienda collegata](#lavorare-con-unazienda-collegata).
 
-Una volta confermato il collegamento di un insegnante con la sua attività, può anche permettere a quell'attività di leggere le lezioni che l'insegnante ha tenuto da Lei, per fatturarLe: sul collegamento dell'insegnante, attivi **Condividere le lezioni tenute e le loro ore con …**. Legge, mese per mese, ogni lezione tenuta (terminata e non annullata) con giorno, orari e servizio, e le ore in tutto; nient'altro della Sua attività: né sala, né partecipanti, né prezzo. Lo disattivi per ritirare la condivisione. Nell'attività dell'insegnante, le lezioni compaiono nella Sua scheda di cliente fatturato, sotto **Lezioni tenute per questo cliente**, non appena quel cliente è collegato alla Sua attività.
+Una volta confermato il collegamento di un insegnante con la sua attività, può anche permettere a quell'attività di leggere le lezioni che l'insegnante ha tenuto da Lei, per fatturarLe: sul collegamento dell'insegnante, attivi **Condividere le lezioni tenute e le loro ore con …**. Legge, mese per mese, ogni lezione completata e tenuta per essa, con giorno, orari e servizio, e le ore in tutto; nient'altro della Sua attività: né sala, né partecipanti, né prezzo. Lo disattivi per ritirare la condivisione. Nell'attività dell'insegnante, le lezioni compaiono nella Sua scheda di cliente fatturato, sotto **Lezioni tenute per questo cliente**, non appena quel cliente è collegato alla Sua attività.
+
+Le lezioni tenute per un'attività sono quelle che l'insegnante ha dato con un rapporto di lavoro che ha quell'attività come fornitore, entro i giorni di quel rapporto. Servono due cose: sulla scheda dell'insegnante, in **Rapporti di lavoro**, un rapporto con quel fornitore, e sulla scheda del fornitore il suo collegamento con l'attività. Finché ne manca una, il collegamento dell'insegnante dice quale, con la strada per arrivarci, e l'attività legge che non c'è ancora un rapporto di lavoro. La condivisione comincia da oggi e mostra **Condivise dal …**; in **Primo giorno condiviso** inserisca un giorno precedente e scelga **Salva**. Una condivisione di prima di questa scelta conta dal giorno in cui il collegamento è stato confermato. Un collegamento terminato e rifatto non condivide nulla finché non lo riattiva.
 
 <!-- anchor: user.money.customers.billing -->
 ### Clienti fatturati
@@ -3940,7 +3943,7 @@ Quando un Suo cliente, fornitore o insegnante è un’azienda che usa anch’ess
 - **Scrivere.** **Scrivere** nella scheda invia un messaggio alla persona che ha accettato il collegamento. C’è anche nel menu di una fattura, di un ordine o di una fattura fornitore; il messaggio inizia allora con il numero del documento.
 - **Affari con questo cliente.** La scheda di un cliente mostra **Deve** (quanto resta, prima dei pagamenti non ancora abbinati), **Ordini aperti** (bozze e confermati) e **Nuovo**, che inizia un preventivo, un ordine o una fattura per quel cliente.
 - **Ordini di un’azienda collegata.** Nel collegamento di un cliente o di un fornitore, un interruttore riprende automaticamente ciò che quell’azienda invia sugli ordini. All’inizio è disattivato: veda [Riprendere automaticamente ciò che invia un’azienda collegata](#riprendere-automaticamente-ciò-che-invia-unazienda-collegata).
-- **Che cosa noleggia.** Se un’azienda La tiene come cliente collegato, **Aziende collegate** mostra in **Che cosa noleggia dalle aziende collegate** ogni posto, l’orario e quanto addebitato. Per leggerlo serve il permesso di gestire gli acquisti.
+- **Che cosa noleggia.** Se un’azienda La tiene come cliente collegato, **Aziende collegate** mostra in **Che cosa noleggia dalle aziende collegate** ogni posto prenotato come noleggio o con un addebito di noleggio, l’orario e quanto addebitato, dal giorno in cui il collegamento è stato confermato. Per leggerlo serve il permesso di gestire gli acquisti.
 - Chiedere richiede il permesso di gestire i clienti fatturati per un cliente, gli acquisti per un fornitore e i servizi per un insegnante.
 - Un codice errato, usato, scaduto o revocato è rifiutato con le stesse parole. Chiedere di nuovo dopo una risposta persa chiede una volta sola; dopo un rifiuto usi un codice nuovo.
 - Ciascuna parte termina il collegamento con **Termina il collegamento**. Cessano allora i suoi dati, i messaggi dalla scheda e l’elenco di ciò che si noleggia. Le Sue schede e i Suoi documenti restano.
@@ -5473,6 +5476,28 @@ Affitta un piano, un ufficio, un tavolo o un posto della sua attività a una soc
 - Con **Affitta e fattura**, la fattura di un affitto ripetuto prende le date del mese della prima. Le date successive aspettano: quando arriva il loro giorno, il cliente è sotto **Da fare** in [Fatturazione](https://fdittgen-png.github.io/deskilo/#/invoices).
 - **Affitti in arrivo** mostra gli spazi affittati da ora in poi; ne tocchi uno per annullarlo. Per un altro orario o un altro spazio, lo annulli e affitti di nuovo lo spazio. **Prendiamo in affitto**, nella stessa pagina, riunisce ciò che Lei affitta da altri: il contratto dei locali e i piani in affitto.
 
+<!-- anchor: user.space.place-page -->
+### Tutto su un luogo
+
+**Destinatari:** Tutti
+
+Vuole sapere a cosa serve una sala, una stanza, un ufficio, un tavolo, una sala riunioni, un piano o una sede intera, e che cosa vi succede dopo.
+
+**Passaggi**
+
+1. Sulla pianta, tocchi il luogo e poi **Tutto su questo luogo**. La stessa via si trova accanto a una sala corsi, a un posto di magazzino, a un luogo di un contratto di locazione e a una sede.
+2. In alto ci sono la sede, il piano e la sala in cui si trova; ne tocchi uno per aprire la sua pagina.
+3. **A cosa serve** ha una riga per ogni uso, in poche parole: **Prenotazioni**, **Corsi**, **Dato in affitto**, **Merci conservate qui**, **Cassa**, **Contratto di locazione** e **Quota dei costi**. Tocchi una riga per aprire la pagina relativa.
+4. **I prossimi appuntamenti qui** nomina le prossime prenotazioni e i prossimi corsi delle due settimane a venire.
+5. In **Usarlo anche per altro**, scelga per esempio **Tenere corsi qui** o **Conservare merci qui**. Il modulo si apre con questo luogo già inserito.
+
+**Da sapere**
+
+- Vede solo le righe di cui può aprire la pagina. Una riga che manca non significa che il luogo non serva a quello.
+- Conta anche ciò che si trova nel luogo. Ciò che vale per tutto il piano o tutta la sede è detto con il suo nome, per esempio un contratto «(per Piano terra)».
+- La pagina ha un indirizzo proprio: può copiarlo o salvarlo tra i preferiti. Chi la apre vede ciò che può vedere.
+- Un posto singolo e un posto auto non hanno una pagina propria; li tocchi sulla pianta.
+
 <!-- anchor: user.space.editor.seat -->
 ### Configurare un posto
 
@@ -5866,6 +5891,7 @@ Gestisce uno studio, un ambulatorio o un salone invece di uno spazio di coworkin
 - **Negozio** è per un’attività che acquista, tiene a magazzino e vende merce. Tiene disattivati i luoghi e propone il magazzino (ricezione, prelievo, lotti per data, punti di riordino), i servizi come catalogo, gli acquisti e gli ordini. Sceglie anche il **tipo di negozio** — alimentari, panificio, macelleria, fiorista, negozio di quartiere, ingrosso o altro negozio: cambia le parole e gli esempi, mai ciò che fa l’app. Se vende a peso, attivi **La merce si vende a peso** nelle impostazioni del magazzino: un nuovo articolo viene allora proposto in chilogrammi. La cassa (**Scontrini di cassa**, **Sessioni di cassa e chiusura della giornata**) è proposta a ogni negozio e attivata in Francia, Germania e Spagna, i paesi in cui l’app ha una cassa; i tag RFID sono offerti, mai proposti.
 - **Associazione** è per un club, un’associazione o una cooperativa. Tiene disattivati i luoghi e propone una quota per membro, le fatture, gli acquisti, i messaggi, i documenti e gli eventi. Una spesa o un pagamento attende una decisione; chi è solo decide da solo.
 - Me indica il tipo che ciascuna delle sue attività ha scelto, accanto al paese e alla valuta.
+- La stessa sezione ha la riga **Icona dell’azienda**, un’immagine o lettere che accompagnano il suo nome: veda [Icona dell’azienda](#icona-dellazienda).
 
 **Vedi anche:** [Funzioni](#attivare-o-disattivare-interi-processi)
 
@@ -6660,7 +6686,10 @@ Un compenso è ciò che un professionista esterno guadagna per una sessione o pe
 
 - Se dopo la conferma un pagamento viene rimborsato o una fattura corretta, il rendiconto confermato resta com’è. Il successivo aperto indica la sessione sotto **Sessioni con valore cambiato**, con il valore e il compenso di allora e di ora. **Riporta la differenza** apre la rettifica già compilata; nulla viene corretto finché Lei non la salva.
 - L'effetto della conferma si sceglie in **Compensi: alla conferma di un rendiconto**: viene creato subito un documento, oppure non se ne crea nessuno e si attende la fattura del fornitore. Il documento creato qui è una Sua registrazione, non la fattura del professionista; non indica imposte ed è dovuto solo quando una seconda persona lo ha approvato.
-- Una fattura collegata prima dell'approvazione prende il posto del documento. Una collegata dopo vi viene allegata, e deve essere dello stesso importo e non indicare imposte. In entrambi i casi i compensi sono dovuti una volta sola.
+- **Un fornitore, un'altra scelta**: dove imposta il compenso, **Alla conferma di un rendiconto di questo fornitore** lo decide solo per questo fornitore: **Creare il documento da approvare** o **Attendere la fattura dell’insegnante**. Vale per tutti coloro che insegnano tramite lui. Per un fornitore con partita IVA l'attesa è proposta, perché la sua fattura indica l'IVA e un documento creato qui no.
+- La fattura del fornitore prende il posto del documento creato qui, anche quando è già approvato, purché non sia stato pagato o accreditato nulla. Il documento approvato viene allora ritirato: **Acquisti** lo mostra sostituito dalla fattura, un **Ritiro di una fattura** con la data di oggi lo toglie dai libri, e nessun mese precedente cambia. La fattura deve ancora essere approvata prima di essere dovuta. In entrambi i casi i compensi sono dovuti una volta sola.
+- Per ritirare un documento approvato serve l'autorizzazione **Approvare le spese**. Se ha registrato Lei stesso la fattura, la collega un'altra persona con questa autorizzazione, a meno che la Sua attività non Le permetta di decidere da solo.
+- Un documento su cui è stato pagato o accreditato qualcosa resta. Una fattura dell'importo ancora dovuto che non indica imposte vi viene allegata; ogni altra è rifiutata. Se un pagamento è stato registrato per errore, lo storni sul documento e colleghi di nuovo la fattura. Altrimenti una nota di credito del fornitore riprende ciò che è di troppo e un'altra fattura aggiunge ciò che manca.
 - **Gli importi differiscono**: se la fattura ha un altro importo, Lei vede entrambi e la differenza. Se la accetta, è dovuta la fattura; se torna indietro, non cambia nulla. Se una fattura collegata viene modificata in seguito, il rendiconto mostra la differenza: corregga il documento finché non è approvato, oppure riporti la differenza nel prossimo rendiconto come rettifica.
 - Se il documento è stato respinto, non è dovuto nulla: tocchi **Crea di nuovo il documento**, oppure colleghi un'altra fattura.
 - Un mese confermato resta com'è. Sul rendiconto successivo, tocchi **Correggi una sessione precedente**, scelga la sessione e indichi il compenso giusto: vi si aggiunge solo l'importo che manca, o pagato in più.
@@ -7018,7 +7047,7 @@ Vuole che l'app porti il suo colore. Ne scelga uno e l'app ne ricava i temi chia
 - Sotto **Colori delle sale** può aggiungere fino a otto colori suoi per le sale sulla piantina.
 - Il marchio DesKilo, i colori degli stati dei posti e la striscia che dice se uno spazio è reale o di prova non vengono mai ridisegnati.
 
-**Vedi anche:** [Motivo](#motivo) · [Simbolo ed emblema](#simbolo-ed-emblema)
+**Vedi anche:** [Motivo](#motivo) · [Icona dell’azienda](#icona-dellazienda)
 
 <!-- anchor: user.workspace.settings.pattern -->
 ### Motivo
@@ -7042,27 +7071,32 @@ Vuole che il suo spazio si distingua facilmente dagli altri a cui una persona ap
 **Vedi anche:** [Colori](#colori)
 
 <!-- anchor: user.workspace.settings.branding -->
-### Simbolo ed emblema
+### Icona dell’azienda
 
 **Destinatari:** Proprietario · Amministratore con il permesso
 
-Vuole un piccolo segno che rappresenti lo spazio: lettere su un colore, oppure il suo logo.
+Vuole che si veda a colpo d’occhio di quale azienda si tratta. Ogni azienda ha una sola icona: la sua immagine, oppure una o due lettere su un colore, oppure, finché non si sceglie nulla, le prime lettere del suo nome.
 
-<p><img src="images/user-workspace-settings-colours--branding.it.b254ff59b.jpg" width="280"></p>
+<p><img src="images/user-workspace-settings-branding.it.bc048e278.jpg" width="280"></p>
 
 **Passaggi**
 
-1. Apra [Colori](https://fdittgen-png.github.io/deskilo/#/settings/colours) e vada a **Simbolo**.
-2. Digiti una o due **Lettere**, scelga un colore e tocchi **Salva**.
-3. Sotto **Emblema**, tocchi **Scegli un’immagine** per aggiungere il suo logo. **Rimuovi** lo toglie.
+1. Apra [Spazio di lavoro](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=business), sezione **Attività**, e tocchi **Icona dell’azienda**. Il passo **Nome, paese e fuso orario** della [guida di configurazione](#configurare-unattività-con-la-configurazione-guidata-dellapp) ha la stessa riga, e [Colori](https://fdittgen-png.github.io/deskilo/#/settings/colours) offre la stessa scelta più in basso.
+2. Per un’immagine, vada a **Immagine**, tocchi **Scegli un’immagine** e prenda un logo o una foto.
+3. Si apre **Scegliere il quadrato**. Trascini l’immagine o la sposti con le frecce, e cambi la **Dimensione dell’immagine**, finché il quadrato contiene ciò che conta. Per un logo largo, attivi **Mostrare l’immagine intera, con spazio intorno**. Sotto vede l’icona in tre dimensioni, in **Chiaro** e in **Scuro**. Tocchi **Usare questa immagine**.
+4. Per le lettere, ne digiti una o due sotto **Lettere**, tocchi un colore e poi **Salva**.
+5. **Rimuovi** toglie l’immagine o le lettere. **Fatto** chiude il modulo.
+
+<p><img src="images/user-workspace-settings-branding-square.it.bc048e278.jpg" width="280"></p>
 
 **Da sapere**
 
-- Le lettere su un colore sono uniche per ogni spazio di lavoro. Se un altro spazio ha già le stesse, l'app le chiede di cambiare il colore o le lettere.
-- L'emblema è mostrato sotto il nome dell'app nel menu e mentre qualcuno apre questo spazio. Viene ridisegnato con una larghezza massima di 512 pixel, e i dettagli propri della foto, come il luogo in cui è stata scattata, non vengono conservati.
-- L'emblema non sostituisce mai il logo DesKilo.
+- L’immagine viene prima delle lettere, e le lettere vengono prima delle prime lettere del nome. Può scegliere entrambe: tolta l’immagine, tornano le sue lettere.
+- L’icona accompagna il nome in [I miei posti](https://fdittgen-png.github.io/deskilo/#/me/spaces), dove passa da un’azienda all’altra, nei messaggi, e accanto a prenotazioni, date e lezioni. Il menu mostra l’immagine anche sotto il nome dell’azienda. Non sostituisce mai il logo DesKilo.
+- Un’azienda è sempre un quadrato con gli angoli arrotondati, una persona è un cerchio. L’icona aiuta a distinguere le aziende; non prova nulla su chi sia un’azienda.
+- Due aziende non hanno mai le stesse lettere sullo stesso colore: l’app ne chiede allora altre. Chi non fa parte dell’azienda vede solo le prime lettere del suo nome. I dettagli propri di una foto, come il luogo in cui è stata scattata, non vengono conservati.
 
-**Vedi anche:** [Colori](#colori)
+**Vedi anche:** [Colori](#colori) · [I miei posti](#io-la-sua-giornata-e-i-suoi-posti)
 
 <!-- anchor: user.workspace.settings.desk-transparency -->
 ### Trasparenza dei tavoli
@@ -10036,6 +10070,7 @@ Ciò che Lei vende alla cassa non è ancora verificato qui. Accanto al risultato
 - Si controllano cinque parti: **Saldi dei clienti**, **Registrazioni contabili**, **Pagamenti dei fornitori di pagamento**, **Controlli permanenti** e **Inviato al commercialista**. Il periodo quadra solo quando quadrano tutte e cinque.
 - **Non controllato** significa che una parte non è stata letta. Non significa mai che sia giusta. Ripeta il controllo o scelga un periodo più breve.
 - **Noto e corretto** mostra ciò che sembra insolito ed è giusto, come un'imposta che appartiene a un altro mese.
+- **Da chiarire** mostra ciò che qualcuno deve scegliere o chiedere, come un fornitore di pagamento le cui commissioni non hanno ancora una scelta. Non conta come differenza.
 - **Non registrato** accanto a **Inviato al commercialista** significa che i periodi contabili e i sistemi contabili sono disattivati. È un'impostazione, non un errore.
 - Il controllo nomina anche una fattura quando un periodo chiuso contiene un altro importo incassato rispetto ai pagamenti di quei giorni. Decide Lei: riapra il periodo con un motivo e lo esporti di nuovo, oppure faccia registrare la differenza dal Suo commercialista in un periodo aperto. Troppo nel periodo chiuso: clienti in dare, banca in avere. Troppo poco: il contrario.
 - Un pagamento che approva dopo la chiusura del suo mese è registrato il giorno dell'approvazione. Il suo testo nei libri nomina il giorno in cui è arrivato il denaro.
@@ -10097,7 +10132,7 @@ Tiene i conti in DesKilo, o li tiene il suo commercialista, e vuole i file dell�
 
 **Passaggi**
 
-1. Apra [Contabilità](https://fdittgen-png.github.io/deskilo/#/money/accounting/chart) in **Cassa e contabilità**, o dalla sua scheda nella pagina **Dati di base**. La pagina mostra tre passi con il loro stato e si apre al primo da fare. Con più sedi, scelga la sede nella barra.
+1. Apra [Contabilità](https://fdittgen-png.github.io/deskilo/#/money/accounting/chart) in **Cassa e contabilità**, o dalla sua scheda nella pagina **Dati di base**. La pagina mostra quattro passi con il loro stato e si apre al primo da fare. Con più sedi, scelga la sede nella barra.
 2. Risponda a **Chi tiene la sua contabilità?**: **Io, qui** o **Il mio commercialista**. Emittente, valuta e inizio dell’anno sono compilati; **Cambia** li mostra. **Io, qui** aggiunge anche i conti proposti.
 3. In **Conti**, aggiunga un conto o ne tocchi uno per modificarlo. In **Tipi di scrittura**, tocchi **Cambia** accanto a un tipo, scelga il conto e il giorno da cui vale, e salvi.
 4. In **Registri ed esportazione**, tocchi un file. Un file che non si può creare dice perché, con un pulsante verso il passo che risolve il problema.
@@ -10109,6 +10144,31 @@ Tiene i conti in DesKilo, o li tiene il suo commercialista, e vuole i file dell�
 - Nessun registro viene scritto finché i conti non contengono alcun documento dell’anno: la pagina dice quanti ne mancano.
 - Quando un tipo di scrittura usa un conto, codice, tipo e registrazioni non cambiano. Un conto senza tipo di scrittura si può eliminare.
 - Una modifica vale dal suo giorno e non riscrive nulla di precedente.
+
+<!-- anchor: user.money.accounting.provider-fees -->
+### Commissioni dei fornitori di pagamento
+
+**Destinatari:** Proprietario · Amministratore fatturazione
+
+Un fornitore di pagamento trattiene una commissione su ogni pagamento. Lei indica una volta per fornitore come è tassata la commissione, e i libri seguono.
+
+**Passaggi**
+
+1. Apra [Contabilità](https://fdittgen-png.github.io/deskilo/#/money/accounting/chart) e scelga **Commissioni dei fornitori di pagamento**. Un fornitore senza scelta mostra **Da fare**.
+2. Tocchi il fornitore e scelga uno dei tre tipi. Il contratto o la fattura del fornitore dice quale.
+3. Controlli il giorno in **Vale dal** e salvi. L'app propone il primo giorno con i libri aperti.
+
+**Da sapere**
+
+- **Servizio dall'estero, IVA dovuta da noi**: l'IVA si aggiunge alla commissione, è dovuta e detratta.
+- **Con IVA sulla fattura del fornitore**: l'IVA è compresa nella commissione. Il costo è la commissione senza l'IVA.
+- **Senza IVA**: l'intera commissione è un costo.
+- Un'attività che non addebita IVA registra ogni commissione come costo senza IVA, qualunque sia la scelta. Quando l'attività inizia o smette di addebitare l'IVA, ogni commissione segue la situazione del proprio giorno.
+- Finché non sceglie, la commissione vale come servizio dall'estero, e il controllo di un periodo indica il fornitore.
+- Una scelta successiva lascia i giorni precedenti come sono. Un giorno dentro o prima di un periodo chiuso è rifiutato. I mesi chiusi o esportati prima che questa scelta esistesse conservano le loro cifre.
+- Le commissioni in una valuta diversa da quella dei suoi libri non sono registrate. Il controllo di un periodo indica il fornitore e l'importo.
+
+**Vedi anche:** [Il periodo quadra?](#il-periodo-quadra) · [La contabilità](#la-contabilità)
 
 <!-- anchor: user.invoicing.records-location -->
 ### Dove sono conservate le scritture

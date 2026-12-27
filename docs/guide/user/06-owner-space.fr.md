@@ -147,6 +147,28 @@ Vous louez un niveau, un bureau, une table ou une place de votre entreprise à u
 - Avec **Louer et facturer**, la facture d’une location répétée prend les dates du mois de la première. Les dates suivantes attendent : une fois leur jour venu, le client figure sous **À faire** dans la [Facturation](app:/invoices).
 - **Locations à venir** montre les espaces loués à partir de maintenant ; touchez-en une pour l’annuler. Pour une autre heure ou un autre espace, annulez-la et louez de nouveau l’espace. **Nous prenons en location**, sur la même page, réunit ce que vous louez à d’autres : le bail des locaux et les étages loués.
 
+<!-- anchor: user.space.place-page -->
+### Tout sur un lieu
+
+**Public:** Tout le monde
+
+Vous voulez savoir à quoi sert une salle, une pièce, un bureau, une table, une salle de réunion, un étage ou un site entier, et ce qui s’y passe ensuite.
+
+**Étapes**
+
+1. Sur le plan, touchez le lieu, puis **Tout sur ce lieu**. Le même chemin se trouve à côté d’une salle de cours, d’un emplacement de stock, d’un lieu d’un bail et d’un site.
+2. En haut figurent le site, l’étage et la salle où il se trouve ; touchez l’un d’eux pour ouvrir sa page.
+3. **À quoi il sert** a une ligne par usage, en quelques mots : **Réservations**, **Cours**, **Donné en location**, **Marchandises rangées ici**, **Caisse**, **Bail** et **Part des frais**. Touchez une ligne pour ouvrir la page correspondante.
+4. **La suite dans ce lieu** nomme les prochaines réservations et les prochains cours des deux semaines à venir.
+5. Sous **L’utiliser aussi pour autre chose**, choisissez par exemple **Y donner des cours** ou **Y ranger des marchandises**. Le formulaire s’ouvre avec ce lieu déjà rempli.
+
+**Bon à savoir**
+
+- Vous ne voyez que les lignes dont vous pouvez ouvrir la page. Une ligne absente ne veut pas dire que le lieu ne sert pas à cela.
+- Ce qui se trouve dans le lieu compte aussi. Ce qui vaut pour tout l’étage ou tout le site est dit avec son nom, par exemple un bail « (pour Rez-de-chaussée) ».
+- La page a sa propre adresse : vous pouvez la copier ou l’ajouter à vos favoris. Qui l’ouvre voit ce qu’il a le droit de voir.
+- Une place seule et une place de parking n’ont pas de page à elles ; touchez-les sur le plan.
+
 <!-- anchor: user.space.editor.seat -->
 ### Configurer une place
 
@@ -540,6 +562,7 @@ Vous tenez un studio, un cabinet ou un salon plutôt qu’un espace de coworking
 - **Commerce** est pour une entreprise qui achète, tient en stock et vend des marchandises. Il garde les lieux désactivés et propose le stock (réception, sortie, lots par date, seuils de réapprovisionnement), les prestations comme catalogue, les achats et les commandes. Vous choisissez aussi le **type de commerce** — épicerie, boulangerie, boucherie, fleuriste, supérette, commerce de gros ou autre commerce : il change les mots et les exemples, jamais ce que fait l’application. Si vous vendez au poids, activez **Les marchandises se vendent au poids** dans les réglages du stock : un nouvel article est alors proposé en kilogrammes. La caisse (**Tickets de caisse**, **Sessions de caisse et clôture de journée**) est proposée à chaque commerce et activée en France, en Allemagne et en Espagne, les pays où l’application a une caisse ; les puces RFID sont offertes, jamais proposées.
 - **Association** est pour un club, une association ou une coopérative. Elle garde les lieux désactivés et propose une cotisation par membre, les factures, les achats, les messages, les documents et les événements. Une dépense ou un paiement attend une décision ; qui est seul décide seul.
 - Me nomme le type que chacune de vos activités a choisi, à côté de son pays et de sa devise.
+- La même rubrique a la ligne **Icône de l’entreprise**, une image ou des lettres qui accompagnent son nom : voir [Icône de l’entreprise](help:user.workspace.settings.branding).
 
 **Voir aussi:** [Fonctions](help:user.features.processes)
 
@@ -1334,7 +1357,10 @@ Les honoraires sont ce qu'un intervenant indépendant gagne pour une séance ou 
 
 - Si un paiement est remboursé ou une facture corrigée après la confirmation, le relevé confirmé reste tel quel. Le prochain relevé ouvert indique la séance sous **Séances dont la valeur a changé**, avec la valeur et les honoraires d’alors et de maintenant. **Reprendre la différence** ouvre la correction déjà remplie ; rien n’est corrigé avant que vous l’enregistriez.
 - L'effet de la confirmation se règle dans **Honoraires : à la confirmation d’un relevé** : une facture est créée aussitôt, ou aucune ne l'est et celle du fournisseur est attendue. La pièce créée ici est votre propre document, pas la facture de l'intervenant ; elle ne mentionne aucune taxe et n'est due qu'une fois approuvée par une seconde personne.
-- Une facture liée avant l'approbation prend la place de cette pièce. Une facture liée après y est jointe ; elle doit être du même montant et ne mentionner aucune taxe. Dans les deux cas, les honoraires sont dus une seule fois.
+- **Un fournisseur, un autre choix** : là où vous fixez les honoraires, **À la confirmation d’un relevé de ce fournisseur** le règle pour ce fournisseur seul : **Créer la pièce à approuver** ou **Attendre la facture du professeur**. Cela vaut pour toutes les personnes qui enseignent par lui. Pour un fournisseur qui a un numéro de TVA, l'attente est proposée, car sa facture indique la TVA et une pièce créée ici non.
+- La facture du fournisseur prend la place de la pièce créée ici, même si celle-ci est déjà approuvée, tant que rien n'a été payé ni crédité dessus. La pièce approuvée est alors retirée : **Achats** la montre remplacée par la facture, un **Retrait d'une facture** daté d'aujourd'hui l'annule dans les livres, et aucun mois antérieur ne change. La facture doit encore être approuvée avant d'être due. Dans les deux cas, les honoraires sont dus une seule fois.
+- Retirer une pièce approuvée demande l'autorisation **Approuver les dépenses**. Si vous avez saisi la facture vous-même, une autre personne qui a cette autorisation la lie, sauf si votre entreprise vous laisse décider seul.
+- Une pièce sur laquelle quelque chose a été payé ou crédité reste. Une facture du montant encore dû qui ne mentionne aucune taxe y est jointe ; toute autre est refusée. Si un paiement a été enregistré par erreur, annulez-le sur la pièce et liez la facture à nouveau. Sinon, un avoir du fournisseur reprend ce qui est en trop, et une facture de plus ajoute ce qui manque.
 - **Les montants diffèrent** : si la facture porte un autre montant, vous voyez les deux et la différence. Si vous l'acceptez, c'est la facture qui est due ; si vous revenez en arrière, rien ne change. Si une facture liée est modifiée plus tard, le relevé montre la différence : corrigez la facture tant qu'elle n'est pas approuvée, ou reportez la différence sur le prochain relevé, comme ajustement.
 - Si la facture a été refusée, rien n'est dû par elle : touchez **Créer la facture à nouveau**, ou liez une autre facture.
 - Un mois confirmé reste tel quel. Sur le relevé suivant, touchez **Corriger une séance antérieure**, choisissez la séance et indiquez les honoraires justes : seul le montant manquant, ou versé en trop, s'y ajoute.
@@ -1692,7 +1718,7 @@ Vous voulez que l'application porte votre couleur. Choisissez-en une et l'applic
 - Sous **Couleurs des salles**, vous pouvez ajouter jusqu'à huit couleurs à vous pour les pièces du plan.
 - Le logo DesKilo, les couleurs des états des places et le bandeau qui dit si un espace est réel ou de test ne sont jamais modifiés.
 
-**Voir aussi:** [Motif](help:user.workspace.settings.pattern) · [Symbole et emblème](help:user.workspace.settings.branding)
+**Voir aussi:** [Motif](help:user.workspace.settings.pattern) · [Icône de l’entreprise](help:user.workspace.settings.branding)
 
 <!-- anchor: user.workspace.settings.pattern -->
 ### Motif
@@ -1716,27 +1742,32 @@ Vous voulez que votre espace se distingue facilement des autres auxquels une per
 **Voir aussi:** [Couleurs](help:user.workspace.settings.colours)
 
 <!-- anchor: user.workspace.settings.branding -->
-### Symbole et emblème
+### Icône de l’entreprise
 
 **Public:** Propriétaire · Administrateur·rice avec l'autorisation
 
-Vous voulez une petite marque qui représente l'espace : des lettres sur une couleur, ou votre propre logo.
+Vous voulez que l’on voie d’un coup d’œil de quelle entreprise il s’agit. Chaque entreprise a une seule icône : son image, ou une ou deux lettres sur une couleur, ou, tant que rien n’est choisi, les premières lettres de son nom.
 
-<p><img src="images/user-workspace-settings-colours--branding.fr.jpg" width="280"></p>
+<p><img src="images/user-workspace-settings-branding.fr.jpg" width="280"></p>
 
 **Étapes**
 
-1. Ouvrez [Couleurs](app:/settings/colours) et allez à **Symbole**.
-2. Saisissez une ou deux **Lettres**, choisissez une couleur et touchez **Enregistrer**.
-3. Sous **Emblème**, touchez **Choisir une image** pour ajouter votre logo. **Retirer** l'enlève.
+1. Ouvrez [Espace](app:/workspace-settings?section=business), rubrique **Activité**, et touchez **Icône de l’entreprise**. L’étape **Nom, pays et fuseau horaire** du [guide de mise en place](help:user.start.questionnaire) a la même ligne, et [Couleurs](app:/settings/colours) propose le même choix plus bas.
+2. Pour une image, allez à **Image**, touchez **Choisir une image** et prenez un logo ou une photo.
+3. **Choisir le carré** s’ouvre. Faites glisser l’image ou déplacez-la avec les flèches, et changez la **Taille de l’image**, jusqu’à ce que le carré contienne l’essentiel. Pour un logo large, activez **Montrer l’image entière, avec de l’espace autour**. En dessous, vous voyez l’icône en trois tailles, en **Clair** et en **Sombre**. Touchez **Utiliser cette image**.
+4. Pour des lettres, saisissez-en une ou deux sous **Lettres**, touchez une couleur, puis **Enregistrer**.
+5. **Retirer** enlève l’image ou les lettres. **Terminé** ferme le formulaire.
+
+<p><img src="images/user-workspace-settings-branding-square.fr.jpg" width="280"></p>
 
 **Bon à savoir**
 
-- Les lettres sur une couleur sont uniques pour un espace. Si un autre espace a déjà les mêmes, l'application vous demande de changer la couleur ou les lettres.
-- L'emblème s'affiche sous le nom de l'application dans le menu, et pendant que l'on ouvre cet espace. Il est redessiné à 512 pixels de large au plus, et les détails propres à la photo, comme le lieu de la prise de vue, ne sont pas conservés.
-- L'emblème ne remplace jamais le logo DesKilo.
+- L’image passe avant les lettres, et les lettres passent avant les premières lettres du nom. Vous pouvez choisir les deux : une fois l’image retirée, vos lettres reviennent.
+- L’icône accompagne le nom dans [Mes lieux](app:/me/spaces), là où vous passez d’une entreprise à l’autre, dans les messages, et à côté des réservations, des dates et des cours. Le menu montre aussi l’image sous le nom de l’entreprise. Elle ne remplace jamais le logo DesKilo.
+- Une entreprise est toujours un carré aux coins arrondis, une personne un cercle. L’icône aide à distinguer les entreprises ; elle ne prouve rien sur l’identité d’une entreprise.
+- Deux entreprises n’ont jamais les mêmes lettres sur la même couleur : l’application en demande alors d’autres. Qui ne fait pas partie de l’entreprise ne voit que les premières lettres de son nom. Les détails propres à une photo, comme le lieu de la prise de vue, ne sont pas conservés.
 
-**Voir aussi:** [Couleurs](help:user.workspace.settings.colours)
+**Voir aussi:** [Couleurs](help:user.workspace.settings.colours) · [Mes lieux](help:user.me.home)
 
 <!-- anchor: user.workspace.settings.desk-transparency -->
 ### Transparence des tables

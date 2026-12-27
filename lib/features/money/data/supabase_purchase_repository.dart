@@ -27,7 +27,7 @@ class SupabasePurchaseRepository implements PurchaseRepository {
           .from(ServerTable.purchaseDocuments)
           .select(
             'id, kind, state, category, original_reference, currency, '
-            'received_on, original_date, legacy_qualification, supplier_id, category_id, '
+            'received_on, original_date, legacy_qualification, supplier_id, category_id, original_document_id, gives_way_to, '
             'purchase_lines(gross_cents, net_cents, tax_cents, tax_rate_percent, recoverable_tax_cents, recognition_kind), '
             'purchase_sources(id)',
           )
@@ -35,7 +35,7 @@ class SupabasePurchaseRepository implements PurchaseRepository {
           .order('created_datetime', ascending: false)
           .order('id', ascending: true),
     );
-    return [for (final r in rows) PurchaseSummary.fromRow(r)];
+    return purchasesWithWithdrawals([for (final r in rows) PurchaseSummary.fromRow(r)]);
   }
 
   /// The document in one call: `purchase_detail_v1` names its expense category id beside its label, so the detail

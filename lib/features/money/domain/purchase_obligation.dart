@@ -133,6 +133,7 @@ class PurchaseObligation {
     this.appliedInvoice,
     this.hold = const ObligationHold(),
     this.creditNotes = const [],
+    this.withdrawal,
     // a claim of the reader with nothing said about it is another person's to settle
   }) : own = own ?? (mine ? const ObligationOwn() : null);
 
@@ -172,6 +173,7 @@ class PurchaseObligation {
       creditNotes: r.raw('credit_notes') is! List
           ? const []
           : [for (final n in r.list('credit_notes')) SupplierCredit.fromJson(n)],
+      withdrawal: r.objectOrNull('withdrawal') == null ? null : PurchaseWithdrawal.fromJson(r.raw('withdrawal')),
     );
   }
 
@@ -220,6 +222,9 @@ class PurchaseObligation {
 
   /// The credit notes applied to the bill, in the order they were; none from a server that does not send them.
   final List<SupplierCredit> creditNotes;
+
+  /// What withdrew the bill it stands for; null for every other payable.
+  final PurchaseWithdrawal? withdrawal;
 
   /// Held for a variance: a person who approves expenses may release it, with a reason (#4968).
   bool get releasable => state == ObligationState.held && hold.reason == ObligationHold.variance;

@@ -924,6 +924,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String get acctKindSupplierBill => 'Lieferantenrechnung';
 
   @override
+  String get acctKindSupplierBillWithdrawn =>
+      'Beleg zurückgezogen, ersetzt durch Rechnung';
+
+  @override
   String get acctKindSupplierCreditNote => 'Lieferantengutschrift';
 
   @override
@@ -7972,6 +7976,14 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get billStateWithdrawn => 'Zurückgezogen: durch eine Rechnung ersetzt';
+
+  @override
+  String billStateWithdrawnFor(String reference) {
+    return 'Zurückgezogen: durch Rechnung $reference ersetzt';
+  }
+
+  @override
   String billSubscription(String pct) {
     return 'Abo $pct';
   }
@@ -10236,6 +10248,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get booksStepExport => 'Journale und Export';
 
   @override
+  String get booksStepFees => 'Gebühren der Zahlungsanbieter';
+
+  @override
   String get booksStepKeeper => 'Wer die Bücher führt';
 
   @override
@@ -10410,6 +10425,13 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get businessExampleVatRegistered =>
       'Zum Beispiel: Ihre Rechnungen weisen Umsatzsteuer aus, und Sie geben Umsatzsteuererklärungen ab.';
+
+  @override
+  String get businessIconHint =>
+      'Ein Bild oder ein bis zwei Buchstaben auf einer Farbe. Es steht überall neben dem Namen.';
+
+  @override
+  String get businessIconTitle => 'Symbol des Betriebs';
 
   @override
   String get businessKindBetaOnce =>
@@ -18701,11 +18723,11 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get emblemFailed =>
-      'Das Emblem konnte nicht gespeichert werden. Es hat sich nichts geändert.';
+      'Das Bild konnte nicht gespeichert werden. Es hat sich nichts geändert.';
 
   @override
   String get emblemHint =>
-      'Ein kleines Bild unter dem Namen der App im Menü. Es wird auf höchstens 512 Pixel neu gezeichnet und ohne die Metadaten der Datei gespeichert.';
+      'Ein Logo oder ein Foto. Es steht in einem Quadrat mit runden Ecken und geht den Buchstaben vor.';
 
   @override
   String get emblemNotAnImage => 'Diese Datei ist kein Bild.';
@@ -18714,17 +18736,17 @@ class AppLocalizationsDe extends AppLocalizations {
   String get emblemRemove => 'Entfernen';
 
   @override
-  String get emblemRemoved => 'Emblem entfernt.';
+  String get emblemRemoved => 'Bild entfernt.';
 
   @override
-  String get emblemSaved => 'Emblem gespeichert.';
+  String get emblemSaved => 'Bild gespeichert.';
 
   @override
-  String get emblemTitle => 'Emblem';
+  String get emblemTitle => 'Bild';
 
   @override
   String get emblemTooHeavy =>
-      'Dieses Bild ist zu schwer für ein Zeichen, das mit 28 Pixeln angezeigt wird.';
+      'Dieses Bild ist zu groß für ein Symbol. Wählen Sie ein einfacheres.';
 
   @override
   String get employeesAdd => 'Person hinzufügen';
@@ -26097,6 +26119,11 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get handoverTaxPlaceWarning =>
       'Die Ware geht in ein anderes Land als das des Kunden. Die MwSt. bleibt die des Kunden: Bitte prüfen, ob sie stimmt.';
+
+  @override
+  String heldClassesNoEngagement(String teacher) {
+    return 'Keine Stunden von $teacher: Bei diesem Kunden läuft kein Tätigkeitsverhältnis über Ihr Unternehmen. Bitten Sie den Kunden, es hinzuzufügen.';
+  }
 
   @override
   String get heldClassesNone => 'In diesem Monat wurde kein Kurs gehalten.';
@@ -41447,6 +41474,34 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get partyLinkHoursDay => 'Erster geteilter Tag';
+
+  @override
+  String get partyLinkHoursDayAhead =>
+      'Dieser Tag ist noch nicht gekommen. Es wurde nichts gespeichert.';
+
+  @override
+  String partyLinkHoursNoEngagement(String business) {
+    return '$business liest noch keine Stunden: Kein Tätigkeitsverhältnis dieser Lehrkraft läuft über das Unternehmen. Fügen Sie ein Tätigkeitsverhältnis mit diesem Unternehmen als Lieferant hinzu.';
+  }
+
+  @override
+  String partyLinkHoursNoSupplierLink(String business) {
+    return '$business liest noch keine Stunden: Der Lieferant im Tätigkeitsverhältnis dieser Lehrkraft ist nicht mit dem Unternehmen verknüpft. Verknüpfen Sie diesen Lieferanten mit dem Unternehmen.';
+  }
+
+  @override
+  String partyLinkHoursSince(String date) {
+    return 'Geteilt ab $date';
+  }
+
+  @override
+  String get partyLinkHoursToEngagements => 'Zu den Tätigkeitsverhältnissen';
+
+  @override
+  String get partyLinkHoursToSuppliers => 'Lieferanten öffnen';
+
+  @override
   String get partyLinkIntroSupplier =>
       'Ein Lieferant mit eigenem Unternehmen auf DesKilo: Geben Sie den Verknüpfungscode ein, den dieses Unternehmen Ihnen gegeben hat; dessen Administrator bestätigt. Danach sieht jede Seite die Angaben, die die andere auf ihre Rechnungen druckt, sonst nichts.';
 
@@ -42431,6 +42486,21 @@ class AppLocalizationsDe extends AppLocalizations {
       'Die Prüfung konnte nicht gelesen werden. Führen Sie sie erneut aus oder wählen Sie einen kürzeren Zeitraum.';
 
   @override
+  String periodCheckFeeKindMissing(String provider, String amount) {
+    return '$provider: Wie die Gebühren besteuert werden, ist noch nicht gewählt. Bis dahin gelten $amount als Leistung aus dem Ausland.';
+  }
+
+  @override
+  String periodCheckFeeOtherCurrency(String provider, String amount) {
+    return '$provider hat $amount an Gebühren einbehalten. Sie stehen nicht in den Büchern, weil die Bücher in einer anderen Währung geführt werden.';
+  }
+
+  @override
+  String periodCheckFeeVatToCheck(String amount) {
+    return 'Gebühren für Leistungen aus dem Ausland an Tagen ohne Umsatzsteuer: $amount. Mit Ihrer Steuerberatung zu prüfen.';
+  }
+
+  @override
   String get periodCheckIntro =>
       'Vergleicht, was Kunden am Anfang schuldeten, was sich bewegt hat und was sie am Ende schulden. Es wird nur angezeigt, nichts geändert.';
 
@@ -42618,6 +42688,9 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get periodCheckTitle => 'Geht der Zeitraum auf?';
+
+  @override
+  String get periodCheckToClear => 'Zu klären';
 
   @override
   String periodCheckUnchanged(String when) {
@@ -43204,6 +43277,82 @@ class AppLocalizationsDe extends AppLocalizations {
       'Dies kann keine Telefonnummer des gewählten Landes sein.';
 
   @override
+  String get pictureSectionHint =>
+      'Ziehen Sie das Bild oder bewegen Sie es mit den Pfeiltasten. Plus und Minus ändern die Größe.';
+
+  @override
+  String get pictureSectionSize => 'Größe des Bildes';
+
+  @override
+  String get pictureSectionTitle => 'Quadrat festlegen';
+
+  @override
+  String get pictureSectionUse => 'Dieses Bild verwenden';
+
+  @override
+  String get pictureSectionWhole => 'Ganzes Bild zeigen, mit Rand daneben';
+
+  @override
+  String get placeAddClasses => 'Hier Kurse geben';
+
+  @override
+  String get placeAddCosts => 'Kosten darauf verteilen';
+
+  @override
+  String get placeAddGoods => 'Hier Waren lagern';
+
+  @override
+  String get placeAddLease => 'Mietvertrag erfassen';
+
+  @override
+  String get placeAddRental => 'Vermieten';
+
+  @override
+  String placeBookingsWeek(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Buchungen in dieser Woche',
+      one: '$count Buchung in dieser Woche',
+      zero: 'Keine Buchungen in dieser Woche',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String placeClassRoom(String room, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Plätze',
+      one: '$count Platz',
+    );
+    return '$room, $_temp0';
+  }
+
+  @override
+  String placeClassRooms(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Kursräume',
+      one: '$count Kursraum',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String placeCostRules(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Kostenregeln',
+      one: '$count Kostenregel',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String placeFeedbackAverage(String average, int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -43290,6 +43439,17 @@ class AppLocalizationsDe extends AppLocalizations {
   String get placeKindSeat => 'Platz';
 
   @override
+  String placeLeases(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Mietverträge',
+      one: '$count Mietvertrag',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get placeNoMatch => 'Nichts im Plan heißt so.';
 
   @override
@@ -43300,7 +43460,49 @@ class AppLocalizationsDe extends AppLocalizations {
   String get placeOffPlan => 'Nicht mehr im Plan';
 
   @override
+  String get placePageMore => 'Auch für etwas anderes nutzen';
+
+  @override
+  String get placePageNext => 'Was hier als Nächstes ist';
+
+  @override
+  String get placePageNextNone =>
+      'In den nächsten zwei Wochen ist hier nichts geplant.';
+
+  @override
+  String get placePageNone =>
+      'Dieser Ort steht nicht auf dem Plan oder ist für Sie nicht zugänglich.';
+
+  @override
+  String get placePageNothing => 'Hier gibt es noch nichts zu zeigen.';
+
+  @override
+  String get placePageOpen => 'Alles zu diesem Ort';
+
+  @override
+  String get placePageTitle => 'Ort';
+
+  @override
+  String get placePageUses => 'Wofür er genutzt wird';
+
+  @override
   String get placePreviewContact => 'Kontakt aufnehmen';
+
+  @override
+  String placeRentalsToCome(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count kommende Vermietungen',
+      one: '$count kommende Vermietung',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String placeRentedUntil(String date) {
+    return 'Vermietet bis $date';
+  }
 
   @override
   String get placeSearch => 'Im Plan suchen';
@@ -43320,7 +43522,49 @@ class AppLocalizationsDe extends AppLocalizations {
   String get placeServicesTitle => 'Leistungen';
 
   @override
+  String placeStores(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Lagerplätze',
+      one: '$count Lagerplatz',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get placeTakeOff => 'Entfernen';
+
+  @override
+  String placeTills(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Kassen',
+      one: '$count Kasse',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String placeUseAround(String use, String place) {
+    return '$use (für $place)';
+  }
+
+  @override
+  String get placeUseClasses => 'Kurse';
+
+  @override
+  String get placeUseCosts => 'Anteil an den Kosten';
+
+  @override
+  String get placeUseGoods => 'Waren an diesem Ort';
+
+  @override
+  String get placeUseLease => 'Mietvertrag';
+
+  @override
+  String get placeUseRentedOut => 'Vermietet';
 
   @override
   String get planAccessorySupplementHint => 'Aufpreise gelten pro halbem Tag.';
@@ -46345,6 +46589,85 @@ class AppLocalizationsDe extends AppLocalizations {
   String get provenanceWorkspaceSetting => 'Einstellung des Raums';
 
   @override
+  String providerFeeChoice(String kind, String day) {
+    return '$kind, ab $day';
+  }
+
+  @override
+  String get providerFeeDayClosed =>
+      'Die Bücher dieses Tages sind abgeschlossen. Wählen Sie einen späteren Tag.';
+
+  @override
+  String providerFeeDayClosedTo(String day) {
+    return 'Die Bücher sind bis $day abgeschlossen. Wählen Sie einen späteren Tag.';
+  }
+
+  @override
+  String providerFeeFirstOpenDay(String day) {
+    return 'Der erste Tag mit offenen Büchern ist der $day. Frühere Tage bleiben, wie sie sind.';
+  }
+
+  @override
+  String get providerFeeKindMissing =>
+      'Wählen Sie, wie die Gebühr besteuert wird.';
+
+  @override
+  String get providerFeeNotChosen =>
+      'Noch nicht gewählt. Bis dahin gilt die Gebühr als Leistung aus dem Ausland.';
+
+  @override
+  String get providerFeeQuestion => 'Wie wird die Gebühr besteuert?';
+
+  @override
+  String get providerFeeReverseCharge =>
+      'Leistung aus dem Ausland, Umsatzsteuer schulden wir';
+
+  @override
+  String get providerFeeReverseChargeEffect =>
+      'Die Umsatzsteuer kommt zur Gebühr hinzu, wird geschuldet und abgezogen.';
+
+  @override
+  String providerFeeSaved(String provider, String kind, String day) {
+    return '$provider: $kind, ab $day';
+  }
+
+  @override
+  String providerFeeTaskTitle(String provider) {
+    return 'Gebühr von $provider';
+  }
+
+  @override
+  String get providerFeeUnknownKind =>
+      'Eine Wahl, die diese Version der App nicht kennt';
+
+  @override
+  String get providerFeeVatFree => 'Ohne Umsatzsteuer';
+
+  @override
+  String get providerFeeVatFreeEffect =>
+      'Die ganze Gebühr ist Aufwand, ohne Umsatzsteuer.';
+
+  @override
+  String get providerFeeVatOnInvoice =>
+      'Mit Umsatzsteuer auf der Rechnung des Anbieters';
+
+  @override
+  String get providerFeeVatOnInvoiceEffect =>
+      'Die Umsatzsteuer ist in der Gebühr enthalten und wird abgezogen.';
+
+  @override
+  String get providerFeesIntro =>
+      'Ein Zahlungsanbieter behält von jeder Zahlung eine Gebühr ein. Geben Sie für jeden an, wie die Gebühr besteuert wird. Das steht im Vertrag oder auf der Rechnung des Anbieters.';
+
+  @override
+  String get providerFeesNoVat =>
+      'Dieses Geschäft berechnet keine Umsatzsteuer. Jede Gebühr wird deshalb ohne Umsatzsteuer als Aufwand gebucht, gleich was Sie wählen. Die Gebühren für Leistungen aus dem Ausland nennt die Prüfung eines Zeitraums, für Ihre Steuerberatung.';
+
+  @override
+  String get providerFeesNone =>
+      'Noch kein Zahlungsanbieter. Sobald Sie Zahlungen über einen annehmen, steht er hier.';
+
+  @override
   String get publicHolidaysAction => 'Feiertage hinzufügen';
 
   @override
@@ -47376,6 +47699,30 @@ class AppLocalizationsDe extends AppLocalizations {
   String get purchaseUnverified => 'Ungeprüft (vor dem Einkauf abgelegt)';
 
   @override
+  String get purchaseWithdrawnAbout =>
+      'Die Rechnung des Lieferanten ist an die Stelle der Rechnung getreten, die die App geschrieben hat. Für diese ist nichts mehr zu zahlen.';
+
+  @override
+  String purchaseWithdrawnAboutOn(String day) {
+    return 'Am $day ist die Rechnung des Lieferanten an die Stelle der Rechnung getreten, die die App geschrieben hat. Für diese ist nichts mehr zu zahlen.';
+  }
+
+  @override
+  String get purchaseWithdrawnToBill => 'Die zurückgezogene Rechnung';
+
+  @override
+  String get purchaseWithdrawnToInvoice => 'Die Rechnung, die sie ersetzt';
+
+  @override
+  String purchaseWithdrawnToInvoiceNumber(String reference) {
+    return 'Rechnung $reference';
+  }
+
+  @override
+  String get purchaseWithdrawnToWithdrawal =>
+      'Die Rücknahme in der Buchhaltung';
+
+  @override
   String get purchasesAddBill => 'Lieferantenrechnung hinzufügen';
 
   @override
@@ -47545,6 +47892,9 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get purchasesKindReceipt => 'Mitgliedsbeleg';
+
+  @override
+  String get purchasesKindWithdrawal => 'Rücknahme einer Rechnung';
 
   @override
   String get purchasesLegacyTag =>
@@ -50802,7 +51152,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get refusalSessionFeeBillApproved =>
-      'Der Beleg dieser Abrechnung ist bereits genehmigt. Erfassen Sie zuerst eine Gutschrift des Lieferanten dafür, dann verknüpfen Sie die Rechnung';
+      'Der Beleg dieser Abrechnung ist teilweise bezahlt oder gutgeschrieben und bleibt deshalb bestehen. Erfassen Sie zuerst eine Gutschrift des Lieferanten dafür, dann verknüpfen Sie die Rechnung';
 
   @override
   String get refusalSessionFeeConfirmed =>
@@ -50865,6 +51215,10 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get refusalSessionFeeUnknown =>
       'Das gibt es hier nicht mehr. Öffnen Sie die Honorare erneut und wählen Sie noch einmal';
+
+  @override
+  String get refusalSessionFeeWithdrawalRight =>
+      'Der Beleg dieser Abrechnung ist genehmigt. Nur wer Ausgaben genehmigen darf, kann ihn für die Rechnung zurückziehen. Es wurde nichts geändert';
 
   @override
   String get refusalSessionFreezeOverlap =>
@@ -57019,6 +57373,18 @@ class AppLocalizationsDe extends AppLocalizations {
   String get sessionFeeEveryService => 'Alle Leistungen';
 
   @override
+  String get sessionFeeExchangeAhead =>
+      'Wenn Sie die Rechnung des Lieferanten verknüpfen, wird die genehmigte Rechnung zurückgezogen, solange nichts darauf gezahlt oder gutgeschrieben ist. Die neue Rechnung muss danach noch genehmigt werden.';
+
+  @override
+  String get sessionFeeExchangeRight =>
+      'Sie können die genehmigte Rechnung nicht zurückziehen: Die neue Rechnung muss jemand verknüpfen, der Ausgaben genehmigen darf.';
+
+  @override
+  String get sessionFeeExchangeWaits =>
+      'Diese Rechnung muss noch genehmigt werden, bevor sie zu zahlen ist.';
+
+  @override
   String sessionFeeFrom(String day) {
     return 'ab $day';
   }
@@ -57111,6 +57477,18 @@ class AppLocalizationsDe extends AppLocalizations {
   String sessionFeeNoneYet(String month) {
     return 'Für $month gibt es noch keine Abrechnung. Sie führt jede gegebene Stunde der Lehrkräfte mit ihrem Honorar auf.';
   }
+
+  @override
+  String get sessionFeeOnConfirmScope =>
+      'Das gilt für alle, die über diesen Lieferanten unterrichten';
+
+  @override
+  String get sessionFeeOnConfirmTitle =>
+      'Beim Bestätigen einer Abrechnung dieses Lieferanten';
+
+  @override
+  String get sessionFeeOnConfirmVat =>
+      'Das Warten ist vorgeschlagen, weil dieser Lieferant eine Umsatzsteuer-Identifikationsnummer hat: Seine Rechnung weist die Umsatzsteuer aus, ein Beleg der App nicht';
 
   @override
   String get sessionFeeOpenRoster => 'Anwesenheit öffnen';
@@ -64300,6 +64678,7 @@ class AppLocalizationsDe extends AppLocalizations {
       'billRejected': 'Rechnung abgelehnt',
       'holdReleased': 'Gesperrte Rechnung freigegeben',
       'creditApplied': 'Gutschrift angewendet',
+      'billWithdrawn': 'Beleg für die Rechnung zurückgezogen',
       'claimOffset': 'Eigene Erstattung verrechnet',
       'claimPaid': 'Eigene Erstattung bezahlt',
       'paymentReversed': 'Zahlung der eigenen Erstattung storniert',
@@ -69582,7 +69961,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get symbolHint =>
-      'Ein rundes Zeichen aus einem oder zwei Buchstaben auf einer Farbe, einmalig für diesen Arbeitsbereich — oder stattdessen unten ein Foto verwenden.';
+      'Ein oder zwei Buchstaben auf einer Farbe, die kein anderer Betrieb hat. Sie stehen da, solange es kein Bild gibt.';
 
   @override
   String get symbolLetters => 'Buchstaben';
@@ -69593,17 +69972,17 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get symbolSaveFailed =>
-      'Das Symbol konnte nicht gespeichert werden. Nichts wurde geändert.';
+      'Die Buchstaben konnten nicht gespeichert werden. Nichts wurde geändert.';
 
   @override
-  String get symbolSaved => 'Symbol gespeichert.';
+  String get symbolSaved => 'Buchstaben gespeichert.';
 
   @override
   String get symbolTaken =>
-      'Ein anderer Arbeitsbereich nutzt diese Buchstaben bereits in dieser Farbe. Wählen Sie eine andere Farbe oder andere Buchstaben — oder verwenden Sie ein Foto.';
+      'Ein anderer Betrieb nutzt diese Buchstaben bereits in dieser Farbe. Wählen Sie eine andere Farbe oder andere Buchstaben — oder verwenden Sie ein Bild.';
 
   @override
-  String get symbolTitle => 'Symbol';
+  String get symbolTitle => 'Buchstaben';
 
   @override
   String get tabCalendar => 'Kalender';

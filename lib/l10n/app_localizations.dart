@@ -1592,6 +1592,12 @@ abstract class AppLocalizations {
   /// **'Supplier bill'**
   String get acctKindSupplierBill;
 
+  /// Transfers list and exports: the app withdrew a bill it had written, because the supplier's invoice took its place; the invoice number stands beside it
+  ///
+  /// In en, this message translates to:
+  /// **'Bill withdrawn, replaced by invoice'**
+  String get acctKindSupplierBillWithdrawn;
+
   /// #2370 Transfers list: the kind of document event a line carried.
   ///
   /// In en, this message translates to:
@@ -11641,6 +11647,18 @@ abstract class AppLocalizations {
   /// **'the supplier owes {amount}'**
   String billStateSupplierOwes(String amount);
 
+  /// State of a bill that gave way to an invoice without a number
+  ///
+  /// In en, this message translates to:
+  /// **'Withdrawn: replaced by an invoice'**
+  String get billStateWithdrawn;
+
+  /// State of a bill that gave way to an invoice; reference is the number of the invoice
+  ///
+  /// In en, this message translates to:
+  /// **'Withdrawn: replaced by invoice {reference}'**
+  String billStateWithdrawnFor(String reference);
+
   /// Bill section header (#132): the member's percentage; the band fee renders as the trailing amount. The percentage arrives already formatted by the formatting boundary (AppFormat.ratePercent).
   ///
   /// In en, this message translates to:
@@ -15013,6 +15031,12 @@ abstract class AppLocalizations {
   /// **'Journals and export'**
   String get booksStepExport;
 
+  /// Page of the books: the step about the fees payment providers keep
+  ///
+  /// In en, this message translates to:
+  /// **'Fees of payment providers'**
+  String get booksStepFees;
+
   /// Page of the books
   ///
   /// In en, this message translates to:
@@ -15288,6 +15312,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'For example: your invoices show VAT and you file VAT returns.'**
   String get businessExampleVatRegistered;
+
+  /// Line below the row that opens the choice of the icon.
+  ///
+  /// In en, this message translates to:
+  /// **'A picture, or one or two letters on a colour. It stands beside the name everywhere.'**
+  String get businessIconHint;
+
+  /// Row and sheet where the icon of the business is chosen.
+  ///
+  /// In en, this message translates to:
+  /// **'Icon of the business'**
+  String get businessIconTitle;
 
   /// once above the lists of the kind sheet: the functions are in beta
   ///
@@ -28260,13 +28296,13 @@ abstract class AppLocalizations {
   /// #1289 emblem: the write failed and nothing changed
   ///
   /// In en, this message translates to:
-  /// **'The emblem could not be saved. Nothing changed.'**
+  /// **'The picture could not be saved. Nothing changed.'**
   String get emblemFailed;
 
   /// #1289 emblem: what it is and what happens to the file
   ///
   /// In en, this message translates to:
-  /// **'A small image shown beneath the app’s own name in the menu. It is redrawn at most 512 pixels wide and stored without the file’s metadata.'**
+  /// **'A logo or a photo. It is shown in a square with round corners and goes before the letters.'**
   String get emblemHint;
 
   /// #1289 emblem: the file could not be decoded
@@ -28284,25 +28320,25 @@ abstract class AppLocalizations {
   /// #1289 emblem: removed
   ///
   /// In en, this message translates to:
-  /// **'Emblem removed.'**
+  /// **'Picture removed.'**
   String get emblemRemoved;
 
   /// #1289 emblem: stored
   ///
   /// In en, this message translates to:
-  /// **'Emblem saved.'**
+  /// **'Picture saved.'**
   String get emblemSaved;
 
   /// #1289 emblem: the section heading
   ///
   /// In en, this message translates to:
-  /// **'Emblem'**
+  /// **'Picture'**
   String get emblemTitle;
 
   /// #1289 emblem: still too heavy after re-encoding
   ///
   /// In en, this message translates to:
-  /// **'That image is too heavy for a mark shown at 28 pixels.'**
+  /// **'That picture is too heavy for an icon. Choose a simpler one.'**
   String get emblemTooHeavy;
 
   /// opens the employment of somebody who has none yet
@@ -39630,6 +39666,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The goods go to another country than the customer’s. The VAT stays the customer’s: check that it is right.'**
   String get handoverTaxPlaceWarning;
+
+  /// Beside a customer that shares hours: none can be shown for this teacher, because the customer has no engagement through the reading business.
+  ///
+  /// In en, this message translates to:
+  /// **'No hours of {teacher}: this customer has no engagement that runs through your business. Ask the customer to add it.'**
+  String heldClassesNoEngagement(String teacher);
 
   /// Shown when no class was held in the month chosen.
   ///
@@ -63031,6 +63073,48 @@ abstract class AppLocalizations {
   /// **'End the link of {name} to its business?'**
   String partyLinkEndAsk(String name);
 
+  /// The field for the first day whose hours are shared.
+  ///
+  /// In en, this message translates to:
+  /// **'First shared day'**
+  String get partyLinkHoursDay;
+
+  /// Under the switch that shares a teacher's hours: the first day entered is later than today at the business.
+  ///
+  /// In en, this message translates to:
+  /// **'That day has not come yet. Nothing was saved.'**
+  String get partyLinkHoursDayAhead;
+
+  /// On a teacher's link whose hours are shared: no engagement of the teacher names a supplier, so the business reads none.
+  ///
+  /// In en, this message translates to:
+  /// **'{business} reads no hours yet: no engagement of this teacher runs through it. Add an engagement with this business as the supplier.'**
+  String partyLinkHoursNoEngagement(String business);
+
+  /// On a teacher's link whose hours are shared: the supplier in the engagement is not linked with the business, so it reads none.
+  ///
+  /// In en, this message translates to:
+  /// **'{business} reads no hours yet: the supplier in this teacher’s engagement is not linked with it. Link that supplier with the business.'**
+  String partyLinkHoursNoSupplierLink(String business);
+
+  /// Under the switch that shares a teacher's hours, and beside a teacher's classes: the first day whose hours are shared.
+  ///
+  /// In en, this message translates to:
+  /// **'Shared from {date} on'**
+  String partyLinkHoursSince(String date);
+
+  /// The button that leads from the link to the engagements of the teacher.
+  ///
+  /// In en, this message translates to:
+  /// **'Go to the engagements'**
+  String get partyLinkHoursToEngagements;
+
+  /// The button that leads from the link to the suppliers.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the suppliers'**
+  String get partyLinkHoursToSuppliers;
+
   /// Explains, on a supplier's record, how to link the supplier to its own DesKilo business with a link code.
   ///
   /// In en, this message translates to:
@@ -64505,6 +64589,24 @@ abstract class AppLocalizations {
   /// **'The check could not be read. Run it again, or choose a shorter period.'**
   String get periodCheckFailed;
 
+  /// a line of the check: a provider without a choice; the amount arrives formatted with its currency
+  ///
+  /// In en, this message translates to:
+  /// **'{provider}: how its fees are taxed is not chosen yet. Until then {amount} counts as a service from abroad.'**
+  String periodCheckFeeKindMissing(String provider, String amount);
+
+  /// a line of the check: fees in another currency are not posted; the amount arrives formatted with its currency
+  ///
+  /// In en, this message translates to:
+  /// **'{provider} kept {amount} in fees. They are not in the books, because the books are kept in another currency.'**
+  String periodCheckFeeOtherCurrency(String provider, String amount);
+
+  /// a line of the check: the app does not say whether VAT is owed; the amount arrives formatted with its currency
+  ///
+  /// In en, this message translates to:
+  /// **'Fees for services from abroad on days without VAT: {amount}. To be checked with your accountant.'**
+  String periodCheckFeeVatToCheck(String amount);
+
   /// one line under the heading: what the check compares, and that it changes nothing
   ///
   /// In en, this message translates to:
@@ -64780,6 +64882,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Does the period add up?'**
   String get periodCheckTitle;
+
+  /// heading of the lines a person has to clear up and that are no difference
+  ///
+  /// In en, this message translates to:
+  /// **'To be clarified'**
+  String get periodCheckToClear;
 
   /// after running the check again: the books say the same as before
   ///
@@ -65771,6 +65879,90 @@ abstract class AppLocalizations {
   /// **'This cannot be a phone number of the chosen country.'**
   String get phoneNotValidForCountry;
 
+  /// How the square section is moved.
+  ///
+  /// In en, this message translates to:
+  /// **'Drag the picture, or move it with the arrow keys. Plus and minus change the size.'**
+  String get pictureSectionHint;
+
+  /// Label of the slider that brings the picture closer.
+  ///
+  /// In en, this message translates to:
+  /// **'Size of the picture'**
+  String get pictureSectionSize;
+
+  /// Sheet where the square section of a chosen picture is set.
+  ///
+  /// In en, this message translates to:
+  /// **'Set the square'**
+  String get pictureSectionTitle;
+
+  /// Button that takes the square section.
+  ///
+  /// In en, this message translates to:
+  /// **'Use this picture'**
+  String get pictureSectionUse;
+
+  /// Switch: fit the whole picture into the square instead of cutting it.
+  ///
+  /// In en, this message translates to:
+  /// **'Show the whole picture, with space beside it'**
+  String get pictureSectionWhole;
+
+  /// Button that opens the form of a class room with this place
+  ///
+  /// In en, this message translates to:
+  /// **'Give classes here'**
+  String get placeAddClasses;
+
+  /// Button that opens the form of a cost rule with this place
+  ///
+  /// In en, this message translates to:
+  /// **'Give it a share of the costs'**
+  String get placeAddCosts;
+
+  /// Button that opens the form of a storage place that stands here
+  ///
+  /// In en, this message translates to:
+  /// **'Keep goods here'**
+  String get placeAddGoods;
+
+  /// Button that opens the form of a lease with this place
+  ///
+  /// In en, this message translates to:
+  /// **'Record its lease'**
+  String get placeAddLease;
+
+  /// Button that opens the form that rents this place out
+  ///
+  /// In en, this message translates to:
+  /// **'Rent it out'**
+  String get placeAddRental;
+
+  /// How often a place is booked in the running week
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No bookings this week} one{{count} booking this week} other{{count} bookings this week}}'**
+  String placeBookingsWeek(int count);
+
+  /// The one class room of a place, and how many people it holds
+  ///
+  /// In en, this message translates to:
+  /// **'{room}, {count, plural, one{{count} place} other{{count} places}}'**
+  String placeClassRoom(String room, int count);
+
+  /// How many class rooms a place has in it
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} class room} other{{count} class rooms}}'**
+  String placeClassRooms(int count);
+
+  /// How many rules spread costs over a place
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} cost rule} other{{count} cost rules}}'**
+  String placeCostRules(int count);
+
   /// #2185 place feedback
   ///
   /// In en, this message translates to:
@@ -65879,6 +66071,12 @@ abstract class AppLocalizations {
   /// **'Seat'**
   String get placeKindSeat;
 
+  /// How many running leases cover places inside a place
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} lease} other{{count} leases}}'**
+  String placeLeases(int count);
+
   /// Shown when the search finds no place of the plan
   ///
   /// In en, this message translates to:
@@ -65897,11 +66095,71 @@ abstract class AppLocalizations {
   /// **'No longer on the plan'**
   String get placeOffPlan;
 
+  /// Heading over the forms that give a place one more use
+  ///
+  /// In en, this message translates to:
+  /// **'Use it for something else too'**
+  String get placePageMore;
+
+  /// Heading over the next bookings and classes of a place
+  ///
+  /// In en, this message translates to:
+  /// **'What is next here'**
+  String get placePageNext;
+
+  /// Under the heading of what is next, where nothing is planned
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing is planned here in the next two weeks.'**
+  String get placePageNextNone;
+
+  /// The page of a place that is gone or that this person may not see: the same words for both
+  ///
+  /// In en, this message translates to:
+  /// **'This place is not on the plan, or it is not open to you.'**
+  String get placePageNone;
+
+  /// Under the heading of the uses, where this person sees none
+  ///
+  /// In en, this message translates to:
+  /// **'There is nothing to show here yet.'**
+  String get placePageNothing;
+
+  /// Button and tooltip that open the page of a place
+  ///
+  /// In en, this message translates to:
+  /// **'Everything about this place'**
+  String get placePageOpen;
+
+  /// Title of the page of a place before its name is known, and the name of its help
+  ///
+  /// In en, this message translates to:
+  /// **'Place'**
+  String get placePageTitle;
+
+  /// Heading over the uses of a place
+  ///
+  /// In en, this message translates to:
+  /// **'What it is used for'**
+  String get placePageUses;
+
   /// #3554 A business's page: the button that opens an inquiry to a business that is not a coworking space
   ///
   /// In en, this message translates to:
   /// **'Get in touch'**
   String get placePreviewContact;
+
+  /// How many rentals of a place are still to come
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} rental to come} other{{count} rentals to come}}'**
+  String placeRentalsToCome(int count);
+
+  /// A place that a customer rents now, with the last day
+  ///
+  /// In en, this message translates to:
+  /// **'Rented out until {date}'**
+  String placeRentedUntil(String date);
 
   /// Label of the search box over the places of the plan
   ///
@@ -65933,11 +66191,59 @@ abstract class AppLocalizations {
   /// **'Services'**
   String get placeServicesTitle;
 
+  /// How many storage places stand at a place
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} storage place} other{{count} storage places}}'**
+  String placeStores(int count);
+
   /// Button beside a chosen place that is no longer on the plan: the record names it no more
   ///
   /// In en, this message translates to:
   /// **'Take off'**
   String get placeTakeOff;
+
+  /// How many tills sell at a place
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} till} other{{count} tills}}'**
+  String placeTills(int count);
+
+  /// A use that covers a place from above, with the name of the place it is made for
+  ///
+  /// In en, this message translates to:
+  /// **'{use} (for {place})'**
+  String placeUseAround(String use, String place);
+
+  /// One use of a place: classes are held in it
+  ///
+  /// In en, this message translates to:
+  /// **'Classes'**
+  String get placeUseClasses;
+
+  /// One use of a place: rules spread costs over it
+  ///
+  /// In en, this message translates to:
+  /// **'Share of the costs'**
+  String get placeUseCosts;
+
+  /// One use of a place: storage places stand here
+  ///
+  /// In en, this message translates to:
+  /// **'Goods kept here'**
+  String get placeUseGoods;
+
+  /// One use of a place: a lease of the business covers it
+  ///
+  /// In en, this message translates to:
+  /// **'Lease'**
+  String get placeUseLease;
+
+  /// One use of a place: it is rented out to customers
+  ///
+  /// In en, this message translates to:
+  /// **'Rented out'**
+  String get placeUseRentedOut;
 
   /// Unit hint under the booking sheet's accessory chips when the accessorySupplements toggle shows (+price) suffixes (#169)
   ///
@@ -70425,6 +70731,120 @@ abstract class AppLocalizations {
   /// **'Workspace setting'**
   String get provenanceWorkspaceSetting;
 
+  /// one choice and the day it holds from
+  ///
+  /// In en, this message translates to:
+  /// **'{kind}, from {day}'**
+  String providerFeeChoice(String kind, String day);
+
+  /// refusal of a day inside or before a closed period
+  ///
+  /// In en, this message translates to:
+  /// **'The books of this day are closed. Choose a later day.'**
+  String get providerFeeDayClosed;
+
+  /// refusal of a day inside or before a closed period, with the last closed day
+  ///
+  /// In en, this message translates to:
+  /// **'The books are closed up to {day}. Choose a later day.'**
+  String providerFeeDayClosedTo(String day);
+
+  /// under the day the choice holds from
+  ///
+  /// In en, this message translates to:
+  /// **'The first day whose books are open is {day}. Earlier days stay as they are.'**
+  String providerFeeFirstOpenDay(String day);
+
+  /// shown when nothing was chosen
+  ///
+  /// In en, this message translates to:
+  /// **'Choose how the fee is taxed.'**
+  String get providerFeeKindMissing;
+
+  /// under a provider without a choice
+  ///
+  /// In en, this message translates to:
+  /// **'Not chosen yet. Until then the fee counts as a service from abroad.'**
+  String get providerFeeNotChosen;
+
+  /// question above the three kinds
+  ///
+  /// In en, this message translates to:
+  /// **'How is the fee taxed?'**
+  String get providerFeeQuestion;
+
+  /// how a provider's fee is taxed: reverse charge
+  ///
+  /// In en, this message translates to:
+  /// **'Service from abroad, VAT owed by us'**
+  String get providerFeeReverseCharge;
+
+  /// what this choice does in the books
+  ///
+  /// In en, this message translates to:
+  /// **'The VAT is added to the fee, owed and deducted.'**
+  String get providerFeeReverseChargeEffect;
+
+  /// said after a choice was saved
+  ///
+  /// In en, this message translates to:
+  /// **'{provider}: {kind}, from {day}'**
+  String providerFeeSaved(String provider, String kind, String day);
+
+  /// title of the task that chooses how a provider's fee is taxed
+  ///
+  /// In en, this message translates to:
+  /// **'Fee of {provider}'**
+  String providerFeeTaskTitle(String provider);
+
+  /// a choice made in a newer version of the app
+  ///
+  /// In en, this message translates to:
+  /// **'A choice this version of the app does not know'**
+  String get providerFeeUnknownKind;
+
+  /// how a provider's fee is taxed: no VAT
+  ///
+  /// In en, this message translates to:
+  /// **'Free of VAT'**
+  String get providerFeeVatFree;
+
+  /// what this choice does in the books
+  ///
+  /// In en, this message translates to:
+  /// **'The whole fee is an expense, without VAT.'**
+  String get providerFeeVatFreeEffect;
+
+  /// how a provider's fee is taxed: the provider charges VAT
+  ///
+  /// In en, this message translates to:
+  /// **'With VAT on the provider\'s invoice'**
+  String get providerFeeVatOnInvoice;
+
+  /// what this choice does in the books
+  ///
+  /// In en, this message translates to:
+  /// **'The VAT is contained in the fee and deducted.'**
+  String get providerFeeVatOnInvoiceEffect;
+
+  /// one line above the providers: what is asked, and where the answer stands
+  ///
+  /// In en, this message translates to:
+  /// **'A payment provider keeps a fee from each payment. Say for each one how the fee is taxed. The contract or the provider\'s invoice tells you.'**
+  String get providerFeesIntro;
+
+  /// note above the providers of a business that charges no VAT
+  ///
+  /// In en, this message translates to:
+  /// **'This business charges no VAT, so each fee is posted as an expense without VAT, whatever you choose. The fees of services from abroad are named in the check of a period, for your accountant.'**
+  String get providerFeesNoVat;
+
+  /// shown when the business has no payment provider
+  ///
+  /// In en, this message translates to:
+  /// **'No payment provider yet. Once you take payments with one, it is listed here.'**
+  String get providerFeesNone;
+
   /// #1274 the action that opens the holiday preview
   ///
   /// In en, this message translates to:
@@ -71986,6 +72406,42 @@ abstract class AppLocalizations {
   /// **'Unverified (filed before purchases)'**
   String get purchaseUnverified;
 
+  /// On the page of a withdrawn bill: what happened, where the day is not known
+  ///
+  /// In en, this message translates to:
+  /// **'The supplier\'s own invoice took the place of the bill the app wrote. Nothing is owed for that bill any more.'**
+  String get purchaseWithdrawnAbout;
+
+  /// On the page of a withdrawn bill: what happened and on which day; the day arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'On {day} the supplier\'s own invoice took the place of the bill the app wrote. Nothing is owed for that bill any more.'**
+  String purchaseWithdrawnAboutOn(String day);
+
+  /// Opens the bill that was withdrawn, from the document that withdraws it
+  ///
+  /// In en, this message translates to:
+  /// **'The withdrawn bill'**
+  String get purchaseWithdrawnToBill;
+
+  /// Opens the invoice that took the place of a withdrawn bill, where it has no number
+  ///
+  /// In en, this message translates to:
+  /// **'The invoice that replaced it'**
+  String get purchaseWithdrawnToInvoice;
+
+  /// Opens the invoice that took the place of a withdrawn bill; reference is its number
+  ///
+  /// In en, this message translates to:
+  /// **'Invoice {reference}'**
+  String purchaseWithdrawnToInvoiceNumber(String reference);
+
+  /// Opens the document that withdraws the bill, from the page of the bill
+  ///
+  /// In en, this message translates to:
+  /// **'The withdrawal in the books'**
+  String get purchaseWithdrawnToWithdrawal;
+
   /// #2573 purchases
   ///
   /// In en, this message translates to:
@@ -72267,6 +72723,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Member receipt'**
   String get purchasesKindReceipt;
+
+  /// What the document is that the app wrote to withdraw a bill of its own
+  ///
+  /// In en, this message translates to:
+  /// **'Withdrawal of a bill'**
+  String get purchasesKindWithdrawal;
 
   /// #2573 purchases
   ///
@@ -76981,7 +77443,7 @@ abstract class AppLocalizations {
   /// refusal DKO18 approved_without_tax, approved_other_amount, two_payables
   ///
   /// In en, this message translates to:
-  /// **'The bill of this statement is already approved. Record a credit note of the supplier for it first, then link the invoice'**
+  /// **'A part of the bill of this statement is paid or credited, so it stays. Record a credit note of the supplier for it first, then link the invoice'**
   String get refusalSessionFeeBillApproved;
 
   /// refusal DKO18 statement_confirmed
@@ -77079,6 +77541,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This is no longer here. Open the fees again and choose once more'**
   String get refusalSessionFeeUnknown;
+
+  /// refusal DKO18 withdrawal_right: linking the invoice would withdraw an approved bill
+  ///
+  /// In en, this message translates to:
+  /// **'The bill of this statement is approved. Only somebody who may approve expenses can withdraw it for the invoice. Nothing was changed'**
+  String get refusalSessionFeeWithdrawalRight;
 
   /// #3633 the words of a session entitlement's refusal (1074)
   ///
@@ -86206,6 +86674,24 @@ abstract class AppLocalizations {
   /// **'Every service'**
   String get sessionFeeEveryService;
 
+  /// On a fee statement whose bill is approved, before the invoice of the teacher is linked
+  ///
+  /// In en, this message translates to:
+  /// **'If you link the supplier\'s invoice, the approved bill is withdrawn, as long as nothing has been paid or credited on it. The invoice still has to be approved afterwards.'**
+  String get sessionFeeExchangeAhead;
+
+  /// Beside the exchange of an approved bill: the reader has no right to approve expenses
+  ///
+  /// In en, this message translates to:
+  /// **'You cannot withdraw the approved bill: somebody who may approve expenses has to link the invoice.'**
+  String get sessionFeeExchangeRight;
+
+  /// On a fee statement whose bill is the supplier's invoice, while it waits for approval
+  ///
+  /// In en, this message translates to:
+  /// **'This invoice still has to be approved before it is owed.'**
+  String get sessionFeeExchangeWaits;
+
   /// since when a fee applies; day arrives formatted
   ///
   /// In en, this message translates to:
@@ -86337,6 +86823,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No statement was made for {month} yet. It lists every session the teachers gave, with its fee.'**
   String sessionFeeNoneYet(String month);
+
+  /// whom the choice about the bills of a supplier is for
+  ///
+  /// In en, this message translates to:
+  /// **'This holds for everybody who teaches through this supplier'**
+  String get sessionFeeOnConfirmScope;
+
+  /// above the choice, on the sheet of a fee, of whether a confirmed statement of the supplier writes a bill or waits for the invoice
+  ///
+  /// In en, this message translates to:
+  /// **'When a statement of this supplier is confirmed'**
+  String get sessionFeeOnConfirmTitle;
+
+  /// why waiting for the invoice is chosen before anybody chose
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting is proposed because this supplier has a VAT number: their invoice states the VAT, a bill the app writes does not'**
+  String get sessionFeeOnConfirmVat;
 
   /// button: opens the attendance of the session
   ///
@@ -97516,7 +98020,7 @@ abstract class AppLocalizations {
   /// What was decided alone
   ///
   /// In en, this message translates to:
-  /// **'{what, select, billApproved{Bill approved} billRejected{Bill rejected} holdReleased{Held bill released} creditApplied{Credit note applied} claimOffset{Own reimbursement offset} claimPaid{Own reimbursement paid} paymentReversed{Payment of own reimbursement reversed} billPaid{Bill paid} billTaxStated{VAT of a bill stated} requestAccepted{Own request accepted} requestDeclined{Own request declined} tillRefund{Money given back at the till} cashDifference{Till closed with a difference} other{Decided}}'**
+  /// **'{what, select, billApproved{Bill approved} billRejected{Bill rejected} holdReleased{Held bill released} creditApplied{Credit note applied} billWithdrawn{Bill withdrawn for the invoice} claimOffset{Own reimbursement offset} claimPaid{Own reimbursement paid} paymentReversed{Payment of own reimbursement reversed} billPaid{Bill paid} billTaxStated{VAT of a bill stated} requestAccepted{Own request accepted} requestDeclined{Own request declined} tillRefund{Money given back at the till} cashDifference{Till closed with a difference} other{Decided}}'**
   String soleDecisionWhat(String what);
 
   /// Shown as the text in space act sheet (reservations), and 1 other place.
@@ -105552,7 +106056,7 @@ abstract class AppLocalizations {
   /// workspace symbol
   ///
   /// In en, this message translates to:
-  /// **'A round mark of one or two letters on a colour, unique to this workspace — or use a photo below instead.'**
+  /// **'One or two letters on a colour that no other business has. They are shown while there is no picture.'**
   String get symbolHint;
 
   /// workspace symbol
@@ -105564,31 +106068,31 @@ abstract class AppLocalizations {
   /// workspace symbol
   ///
   /// In en, this message translates to:
-  /// **'Use one or two letters or digits for the symbol.'**
+  /// **'Use one or two letters or digits for the icon.'**
   String get symbolLettersRule;
 
   /// workspace symbol
   ///
   /// In en, this message translates to:
-  /// **'The symbol could not be saved. Nothing changed.'**
+  /// **'The letters could not be saved. Nothing changed.'**
   String get symbolSaveFailed;
 
   /// workspace symbol
   ///
   /// In en, this message translates to:
-  /// **'Symbol saved.'**
+  /// **'Letters saved.'**
   String get symbolSaved;
 
   /// workspace symbol
   ///
   /// In en, this message translates to:
-  /// **'Another workspace already uses these letters in this colour. Choose another colour or letters — or use a photo instead.'**
+  /// **'Another business already uses these letters in this colour. Choose another colour or letters — or use a picture instead.'**
   String get symbolTaken;
 
   /// workspace symbol
   ///
   /// In en, this message translates to:
-  /// **'Symbol'**
+  /// **'Letters'**
   String get symbolTitle;
 
   /// Bottom-navigation label for the reservations calendar tab

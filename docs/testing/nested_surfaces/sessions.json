@@ -1,6 +1,5 @@
 {
   "debt": {
-    "lib/features/sessions/presentation/practitioner_engagement_dialog.dart::showAppDialog>_EngagementDialog": 1,
     "lib/features/sessions/presentation/practitioner_hours_fields.dart::showAppTimePicker>inline": 1,
     "lib/features/sessions/presentation/session_notices_dialog.dart::showAppDialog>SessionNoticesDialog": 1,
     "lib/features/sessions/presentation/session_product_sheet.dart::showScopedFormSheet>inline": 1,

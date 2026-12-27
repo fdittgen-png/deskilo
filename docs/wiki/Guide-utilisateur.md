@@ -396,6 +396,7 @@ Moi compte cinq pages : **Aujourd'hui**, **Agenda**, **Mes lieux**, **Messages**
 - Si vous faites partie de plusieurs entreprises, **Vous attend** nomme aussi chacune de celles où quelque chose vous attend : combien de choses à décider et depuis quand. **Ouvrir** mène à la liste de cette entreprise. Une entreprise de test est signalée comme telle et vient en dernier.
 - Le nombre à côté d'un lieu compte ce qui vous y attend. Un lieu où votre demande est encore ouverte affiche **Demande envoyée · en attente de réponse** à la place de votre rôle.
 - Un lieu hébergé sur un autre serveur figure sous le nom de ce serveur et s'ouvre là-bas, avec le compte que vous y avez.
+- Une entreprise figure dans un carré aux coins arrondis, une personne dans un cercle. Une entreprise d’un autre serveur ne montre que les premières lettres de son nom, jamais son image (voir [Icône de l’entreprise](#icône-de-lentreprise)).
 
 **Voir aussi:** [Mettre de l'ordre dans vos lieux](#mettre-de-lordre-dans-vos-lieux) · [Profils : un compte, plusieurs espaces](#profils--un-compte-plusieurs-espaces)
 
@@ -3881,7 +3882,9 @@ Un fournisseur qui est aussi l'un de vos membres ou clients facturés (un enseig
 
 Un fournisseur ou un enseignant qui a sa propre entreprise sur DesKilo peut aussi être lié à cette entreprise, avec son accord. Sa fiche l’affiche alors sous **Entreprise liée** : voir [Travailler avec une entreprise liée](#travailler-avec-une-entreprise-liée).
 
-Une fois le lien d'un enseignant avec son entreprise confirmé, vous pouvez aussi permettre à cette entreprise de lire les cours que l'enseignant a donnés chez vous, pour vous facturer : sur le lien de l'enseignant, activez **Partager les cours donnés et leurs heures avec …**. Elle lit, mois par mois, chaque cours donné (terminé et non annulé) avec son jour, ses horaires et sa prestation, et les heures en tout ; rien d'autre de votre entreprise : ni salle, ni participants, ni prix. Désactivez-le pour retirer le partage. Dans l'entreprise de l'enseignant, les cours apparaissent sur votre fiche de client facturé, sous **Cours donnés pour ce client**, dès que ce client est lié à votre entreprise.
+Une fois le lien d'un enseignant avec son entreprise confirmé, vous pouvez aussi permettre à cette entreprise de lire les cours que l'enseignant a donnés chez vous, pour vous facturer : sur le lien de l'enseignant, activez **Partager les cours donnés et leurs heures avec …**. Elle lit, mois par mois, chaque cours achevé donné pour elle, avec son jour, ses horaires et sa prestation, et les heures en tout ; rien d'autre de votre entreprise : ni salle, ni participants, ni prix. Désactivez-le pour retirer le partage. Dans l'entreprise de l'enseignant, les cours apparaissent sur votre fiche de client facturé, sous **Cours donnés pour ce client**, dès que ce client est lié à votre entreprise.
+
+Les cours donnés pour une entreprise sont ceux que l'enseignant a donnés sous un engagement dont cette entreprise est le fournisseur, pendant les jours de cet engagement. Il faut deux choses : sur la fiche de l'enseignant, sous **Formes d’engagement**, un engagement avec ce fournisseur, et sur la fiche du fournisseur, son propre lien avec l'entreprise. Tant que l'une manque, le lien de l'enseignant dit laquelle, avec le chemin pour y aller, et l'entreprise lit qu'il n'y a pas encore d'engagement. Le partage commence aujourd'hui et affiche **Partagées à partir du …** ; dans **Premier jour partagé**, saisissez un jour antérieur et choisissez **Enregistrer**. Un partage d'avant ce choix compte à partir du jour où le lien a été confirmé. Un lien terminé puis refait ne partage rien tant que vous ne l'activez pas de nouveau.
 
 <!-- anchor: user.money.customers.billing -->
 ### Clients facturés
@@ -3940,7 +3943,7 @@ Lorsqu’un client, un fournisseur ou un enseignant est une entreprise qui utili
 - **Écrire.** **Écrire** sur la fiche envoie un message à la personne qui a accepté le lien. Le menu d’une facture, d’une commande ou d’une facture fournisseur le propose aussi ; le message commence alors par le numéro du document.
 - **Affaires avec ce client.** La fiche d’un client affiche **Doit** (ce qui reste dû, avant les paiements pas encore rapprochés), **Commandes en cours** (brouillons et confirmées) et **Nouveau**, qui commence un devis, une commande ou une facture pour ce client.
 - **Commandes d’une entreprise liée.** Au lien d’un client ou d’un fournisseur, un interrupteur reprend automatiquement ce que cette entreprise envoie sur les commandes. Il est désactivé au départ : voir [Reprendre automatiquement ce qu’une entreprise liée envoie](#reprendre-automatiquement-ce-quune-entreprise-liée-envoie).
-- **Ce que vous louez.** Si une entreprise vous a comme client lié, **Entreprises liées** affiche sous **Ce que vous louez aux entreprises liées** chaque place, l’horaire et le montant facturé. Il faut le droit de gérer les achats.
+- **Ce que vous louez.** Si une entreprise vous a comme client lié, **Entreprises liées** affiche sous **Ce que vous louez aux entreprises liées** chaque place réservée en location ou avec des frais de location, l’horaire et le montant facturé, à partir du jour où le lien a été confirmé. Il faut le droit de gérer les achats.
 - Demander requiert le droit de gérer les clients facturés pour un client, les achats pour un fournisseur et les prestations pour un enseignant.
 - Un code mal saisi, utilisé, expiré ou révoqué est refusé avec les mêmes mots. Redemander après une réponse perdue ne demande qu’une fois ; après un refus, utilisez un nouveau code.
 - Chaque partie met fin au lien avec **Mettre fin au lien**. Ses données, les messages depuis la fiche et la liste de ce qui est loué s’arrêtent alors. Vos fiches et vos documents restent.
@@ -5473,6 +5476,28 @@ Vous louez un niveau, un bureau, une table ou une place de votre entreprise à u
 - Avec **Louer et facturer**, la facture d’une location répétée prend les dates du mois de la première. Les dates suivantes attendent : une fois leur jour venu, le client figure sous **À faire** dans la [Facturation](https://fdittgen-png.github.io/deskilo/#/invoices).
 - **Locations à venir** montre les espaces loués à partir de maintenant ; touchez-en une pour l’annuler. Pour une autre heure ou un autre espace, annulez-la et louez de nouveau l’espace. **Nous prenons en location**, sur la même page, réunit ce que vous louez à d’autres : le bail des locaux et les étages loués.
 
+<!-- anchor: user.space.place-page -->
+### Tout sur un lieu
+
+**Public:** Tout le monde
+
+Vous voulez savoir à quoi sert une salle, une pièce, un bureau, une table, une salle de réunion, un étage ou un site entier, et ce qui s’y passe ensuite.
+
+**Étapes**
+
+1. Sur le plan, touchez le lieu, puis **Tout sur ce lieu**. Le même chemin se trouve à côté d’une salle de cours, d’un emplacement de stock, d’un lieu d’un bail et d’un site.
+2. En haut figurent le site, l’étage et la salle où il se trouve ; touchez l’un d’eux pour ouvrir sa page.
+3. **À quoi il sert** a une ligne par usage, en quelques mots : **Réservations**, **Cours**, **Donné en location**, **Marchandises rangées ici**, **Caisse**, **Bail** et **Part des frais**. Touchez une ligne pour ouvrir la page correspondante.
+4. **La suite dans ce lieu** nomme les prochaines réservations et les prochains cours des deux semaines à venir.
+5. Sous **L’utiliser aussi pour autre chose**, choisissez par exemple **Y donner des cours** ou **Y ranger des marchandises**. Le formulaire s’ouvre avec ce lieu déjà rempli.
+
+**Bon à savoir**
+
+- Vous ne voyez que les lignes dont vous pouvez ouvrir la page. Une ligne absente ne veut pas dire que le lieu ne sert pas à cela.
+- Ce qui se trouve dans le lieu compte aussi. Ce qui vaut pour tout l’étage ou tout le site est dit avec son nom, par exemple un bail « (pour Rez-de-chaussée) ».
+- La page a sa propre adresse : vous pouvez la copier ou l’ajouter à vos favoris. Qui l’ouvre voit ce qu’il a le droit de voir.
+- Une place seule et une place de parking n’ont pas de page à elles ; touchez-les sur le plan.
+
 <!-- anchor: user.space.editor.seat -->
 ### Configurer une place
 
@@ -5866,6 +5891,7 @@ Vous tenez un studio, un cabinet ou un salon plutôt qu’un espace de coworking
 - **Commerce** est pour une entreprise qui achète, tient en stock et vend des marchandises. Il garde les lieux désactivés et propose le stock (réception, sortie, lots par date, seuils de réapprovisionnement), les prestations comme catalogue, les achats et les commandes. Vous choisissez aussi le **type de commerce** — épicerie, boulangerie, boucherie, fleuriste, supérette, commerce de gros ou autre commerce : il change les mots et les exemples, jamais ce que fait l’application. Si vous vendez au poids, activez **Les marchandises se vendent au poids** dans les réglages du stock : un nouvel article est alors proposé en kilogrammes. La caisse (**Tickets de caisse**, **Sessions de caisse et clôture de journée**) est proposée à chaque commerce et activée en France, en Allemagne et en Espagne, les pays où l’application a une caisse ; les puces RFID sont offertes, jamais proposées.
 - **Association** est pour un club, une association ou une coopérative. Elle garde les lieux désactivés et propose une cotisation par membre, les factures, les achats, les messages, les documents et les événements. Une dépense ou un paiement attend une décision ; qui est seul décide seul.
 - Me nomme le type que chacune de vos activités a choisi, à côté de son pays et de sa devise.
+- La même rubrique a la ligne **Icône de l’entreprise**, une image ou des lettres qui accompagnent son nom : voir [Icône de l’entreprise](#icône-de-lentreprise).
 
 **Voir aussi:** [Fonctions](#activer-ou-désactiver-des-processus-entiers)
 
@@ -6660,7 +6686,10 @@ Les honoraires sont ce qu'un intervenant indépendant gagne pour une séance ou 
 
 - Si un paiement est remboursé ou une facture corrigée après la confirmation, le relevé confirmé reste tel quel. Le prochain relevé ouvert indique la séance sous **Séances dont la valeur a changé**, avec la valeur et les honoraires d’alors et de maintenant. **Reprendre la différence** ouvre la correction déjà remplie ; rien n’est corrigé avant que vous l’enregistriez.
 - L'effet de la confirmation se règle dans **Honoraires : à la confirmation d’un relevé** : une facture est créée aussitôt, ou aucune ne l'est et celle du fournisseur est attendue. La pièce créée ici est votre propre document, pas la facture de l'intervenant ; elle ne mentionne aucune taxe et n'est due qu'une fois approuvée par une seconde personne.
-- Une facture liée avant l'approbation prend la place de cette pièce. Une facture liée après y est jointe ; elle doit être du même montant et ne mentionner aucune taxe. Dans les deux cas, les honoraires sont dus une seule fois.
+- **Un fournisseur, un autre choix** : là où vous fixez les honoraires, **À la confirmation d’un relevé de ce fournisseur** le règle pour ce fournisseur seul : **Créer la pièce à approuver** ou **Attendre la facture du professeur**. Cela vaut pour toutes les personnes qui enseignent par lui. Pour un fournisseur qui a un numéro de TVA, l'attente est proposée, car sa facture indique la TVA et une pièce créée ici non.
+- La facture du fournisseur prend la place de la pièce créée ici, même si celle-ci est déjà approuvée, tant que rien n'a été payé ni crédité dessus. La pièce approuvée est alors retirée : **Achats** la montre remplacée par la facture, un **Retrait d'une facture** daté d'aujourd'hui l'annule dans les livres, et aucun mois antérieur ne change. La facture doit encore être approuvée avant d'être due. Dans les deux cas, les honoraires sont dus une seule fois.
+- Retirer une pièce approuvée demande l'autorisation **Approuver les dépenses**. Si vous avez saisi la facture vous-même, une autre personne qui a cette autorisation la lie, sauf si votre entreprise vous laisse décider seul.
+- Une pièce sur laquelle quelque chose a été payé ou crédité reste. Une facture du montant encore dû qui ne mentionne aucune taxe y est jointe ; toute autre est refusée. Si un paiement a été enregistré par erreur, annulez-le sur la pièce et liez la facture à nouveau. Sinon, un avoir du fournisseur reprend ce qui est en trop, et une facture de plus ajoute ce qui manque.
 - **Les montants diffèrent** : si la facture porte un autre montant, vous voyez les deux et la différence. Si vous l'acceptez, c'est la facture qui est due ; si vous revenez en arrière, rien ne change. Si une facture liée est modifiée plus tard, le relevé montre la différence : corrigez la facture tant qu'elle n'est pas approuvée, ou reportez la différence sur le prochain relevé, comme ajustement.
 - Si la facture a été refusée, rien n'est dû par elle : touchez **Créer la facture à nouveau**, ou liez une autre facture.
 - Un mois confirmé reste tel quel. Sur le relevé suivant, touchez **Corriger une séance antérieure**, choisissez la séance et indiquez les honoraires justes : seul le montant manquant, ou versé en trop, s'y ajoute.
@@ -7018,7 +7047,7 @@ Vous voulez que l'application porte votre couleur. Choisissez-en une et l'applic
 - Sous **Couleurs des salles**, vous pouvez ajouter jusqu'à huit couleurs à vous pour les pièces du plan.
 - Le logo DesKilo, les couleurs des états des places et le bandeau qui dit si un espace est réel ou de test ne sont jamais modifiés.
 
-**Voir aussi:** [Motif](#motif) · [Symbole et emblème](#symbole-et-emblème)
+**Voir aussi:** [Motif](#motif) · [Icône de l’entreprise](#icône-de-lentreprise)
 
 <!-- anchor: user.workspace.settings.pattern -->
 ### Motif
@@ -7042,27 +7071,32 @@ Vous voulez que votre espace se distingue facilement des autres auxquels une per
 **Voir aussi:** [Couleurs](#couleurs)
 
 <!-- anchor: user.workspace.settings.branding -->
-### Symbole et emblème
+### Icône de l’entreprise
 
 **Public:** Propriétaire · Administrateur·rice avec l'autorisation
 
-Vous voulez une petite marque qui représente l'espace : des lettres sur une couleur, ou votre propre logo.
+Vous voulez que l’on voie d’un coup d’œil de quelle entreprise il s’agit. Chaque entreprise a une seule icône : son image, ou une ou deux lettres sur une couleur, ou, tant que rien n’est choisi, les premières lettres de son nom.
 
-<p><img src="images/user-workspace-settings-colours--branding.fr.b254ff59b.jpg" width="280"></p>
+<p><img src="images/user-workspace-settings-branding.fr.bc048e278.jpg" width="280"></p>
 
 **Étapes**
 
-1. Ouvrez [Couleurs](https://fdittgen-png.github.io/deskilo/#/settings/colours) et allez à **Symbole**.
-2. Saisissez une ou deux **Lettres**, choisissez une couleur et touchez **Enregistrer**.
-3. Sous **Emblème**, touchez **Choisir une image** pour ajouter votre logo. **Retirer** l'enlève.
+1. Ouvrez [Espace](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=business), rubrique **Activité**, et touchez **Icône de l’entreprise**. L’étape **Nom, pays et fuseau horaire** du [guide de mise en place](#configurer-une-entreprise-avec-le-guide-de-configuration-de-lapplication) a la même ligne, et [Couleurs](https://fdittgen-png.github.io/deskilo/#/settings/colours) propose le même choix plus bas.
+2. Pour une image, allez à **Image**, touchez **Choisir une image** et prenez un logo ou une photo.
+3. **Choisir le carré** s’ouvre. Faites glisser l’image ou déplacez-la avec les flèches, et changez la **Taille de l’image**, jusqu’à ce que le carré contienne l’essentiel. Pour un logo large, activez **Montrer l’image entière, avec de l’espace autour**. En dessous, vous voyez l’icône en trois tailles, en **Clair** et en **Sombre**. Touchez **Utiliser cette image**.
+4. Pour des lettres, saisissez-en une ou deux sous **Lettres**, touchez une couleur, puis **Enregistrer**.
+5. **Retirer** enlève l’image ou les lettres. **Terminé** ferme le formulaire.
+
+<p><img src="images/user-workspace-settings-branding-square.fr.bc048e278.jpg" width="280"></p>
 
 **Bon à savoir**
 
-- Les lettres sur une couleur sont uniques pour un espace. Si un autre espace a déjà les mêmes, l'application vous demande de changer la couleur ou les lettres.
-- L'emblème s'affiche sous le nom de l'application dans le menu, et pendant que l'on ouvre cet espace. Il est redessiné à 512 pixels de large au plus, et les détails propres à la photo, comme le lieu de la prise de vue, ne sont pas conservés.
-- L'emblème ne remplace jamais le logo DesKilo.
+- L’image passe avant les lettres, et les lettres passent avant les premières lettres du nom. Vous pouvez choisir les deux : une fois l’image retirée, vos lettres reviennent.
+- L’icône accompagne le nom dans [Mes lieux](https://fdittgen-png.github.io/deskilo/#/me/spaces), là où vous passez d’une entreprise à l’autre, dans les messages, et à côté des réservations, des dates et des cours. Le menu montre aussi l’image sous le nom de l’entreprise. Elle ne remplace jamais le logo DesKilo.
+- Une entreprise est toujours un carré aux coins arrondis, une personne un cercle. L’icône aide à distinguer les entreprises ; elle ne prouve rien sur l’identité d’une entreprise.
+- Deux entreprises n’ont jamais les mêmes lettres sur la même couleur : l’application en demande alors d’autres. Qui ne fait pas partie de l’entreprise ne voit que les premières lettres de son nom. Les détails propres à une photo, comme le lieu de la prise de vue, ne sont pas conservés.
 
-**Voir aussi:** [Couleurs](#couleurs)
+**Voir aussi:** [Couleurs](#couleurs) · [Mes lieux](#moi--votre-journée-et-vos-lieux)
 
 <!-- anchor: user.workspace.settings.desk-transparency -->
 ### Transparence des tables
@@ -10036,6 +10070,7 @@ Ce que vous vendez à la caisse n’est pas encore vérifié ici. À côté du r
 - Cinq parties sont vérifiées : **Soldes des clients**, **Écritures comptables**, **Paiements des prestataires**, **Contrôles permanents** et **Envoyé au comptable**. La période n'est juste que si les cinq le sont.
 - **Non vérifié** veut dire qu'une partie n'a pas pu être lue. Cela ne veut jamais dire qu'elle est juste. Relancez la vérification ou choisissez une période plus courte.
 - **Connu et correct** montre ce qui paraît inhabituel et qui est juste, comme une taxe qui appartient à un autre mois.
+- **À clarifier** montre ce que quelqu'un doit choisir ou demander, comme un prestataire de paiement dont les frais n'ont pas encore de choix. Cela ne compte pas comme un écart.
 - **Non enregistré** à côté de **Envoyé au comptable** veut dire que les périodes comptables et les systèmes comptables sont désactivés. C'est un réglage, pas une erreur.
 - La vérification nomme aussi une facture quand une période clôturée contient un autre montant encaissé que les paiements de ces jours. C'est vous qui décidez : rouvrez la période avec un motif et exportez-la à nouveau, ou faites enregistrer l'écart par votre comptable dans une période ouverte. Trop dans la période clôturée : clients au débit, banque au crédit. Pas assez : l'inverse.
 - Un paiement que vous approuvez après la clôture de son mois est enregistré le jour de l'approbation. Son libellé dans les livres nomme le jour où l'argent est arrivé.
@@ -10097,7 +10132,7 @@ Vous tenez les comptes dans DesKilo, ou votre comptable les tient, et vous voule
 
 **Étapes**
 
-1. Ouvrez [Comptabilité](https://fdittgen-png.github.io/deskilo/#/money/accounting/chart) sous **Caisse et comptabilité**, ou par sa carte de la page **Données de base**. La page montre trois étapes avec leur état et s’ouvre à la première à faire. Avec plusieurs sites, choisissez le site dans la barre.
+1. Ouvrez [Comptabilité](https://fdittgen-png.github.io/deskilo/#/money/accounting/chart) sous **Caisse et comptabilité**, ou par sa carte de la page **Données de base**. La page montre quatre étapes avec leur état et s’ouvre à la première à faire. Avec plusieurs sites, choisissez le site dans la barre.
 2. Répondez à **Qui tient votre comptabilité ?** : **Moi, ici** ou **Mon comptable**. L’émetteur, la devise et le début de l’année sont remplis ; **Modifier** les montre. **Moi, ici** ajoute aussi les comptes proposés.
 3. Sous **Comptes**, ajoutez un compte ou touchez-en un pour le modifier. Sous **Types d’écriture**, touchez **Modifier** à côté d’un type, choisissez le compte et le jour où il commence, puis enregistrez.
 4. Sous **Journaux et export**, touchez un fichier. Un fichier impossible à créer dit pourquoi, avec un bouton vers l’étape qui règle le problème.
@@ -10109,6 +10144,31 @@ Vous tenez les comptes dans DesKilo, ou votre comptable les tient, et vous voule
 - Aucun journal n’est écrit tant que les comptes ne contiennent aucun document de l’année : la page dit combien manquent.
 - Dès qu’un type d’écriture utilise un compte, son numéro, son type et ses écritures ne changent plus. Un compte sans type d’écriture peut être supprimé.
 - Un changement vaut à partir de son jour et ne réécrit rien d’antérieur.
+
+<!-- anchor: user.money.accounting.provider-fees -->
+### Frais des prestataires de paiement
+
+**Public:** Propriétaire · Administrateur·rice facturation
+
+Un prestataire de paiement retient des frais sur chaque paiement. Vous indiquez une fois par prestataire comment ces frais sont taxés, et les livres suivent.
+
+**Étapes**
+
+1. Ouvrez [Comptabilité](https://fdittgen-png.github.io/deskilo/#/money/accounting/chart) et choisissez **Frais des prestataires de paiement**. Un prestataire sans choix affiche **À faire**.
+2. Touchez le prestataire et choisissez l'un des trois types. Le contrat ou la facture du prestataire dit lequel.
+3. Vérifiez le jour sous **Valable à partir du** et enregistrez. L'app propose le premier jour dont les livres sont ouverts.
+
+**Bon à savoir**
+
+- **Service de l'étranger, TVA due par nous** : la TVA s'ajoute aux frais ; elle est due et déduite.
+- **Avec TVA sur la facture du prestataire** : la TVA est comprise dans les frais. La charge est le montant des frais sans la TVA.
+- **Sans TVA** : la totalité des frais est une charge.
+- Une entreprise qui ne facture pas de TVA comptabilise chaque frais en charge sans TVA, quel que soit le choix. Quand l'entreprise commence ou cesse de facturer la TVA, chaque frais suit la situation de son propre jour.
+- Tant que vous n'avez pas choisi, les frais comptent comme un service de l'étranger, et la vérification d'une période nomme le prestataire.
+- Un choix ultérieur laisse les jours précédents tels quels. Un jour dans ou avant une période clôturée est refusé. Les mois clôturés ou exportés avant l'existence de ce choix gardent leurs chiffres.
+- Les frais dans une autre monnaie que celle de vos livres ne sont pas comptabilisés. La vérification d'une période nomme le prestataire et le montant.
+
+**Voir aussi:** [La période est-elle juste ?](#la-période-est-elle-juste) · [La comptabilité](#la-comptabilité)
 
 <!-- anchor: user.invoicing.records-location -->
 ### Où les registres sont conservés

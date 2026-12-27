@@ -39,16 +39,17 @@ String stockPlaceKindLabel(AppLocalizations l10n, String kind) => switch (StockP
 String stockPlaceRoleLabel(AppLocalizations l10n, String role) =>
     StockPlaceRole.of(role) == StockPlaceRole.reserve ? l10n.stockPlaceRoleReserve : l10n.stockPlaceRolePicking;
 
-/// The editor of one place ([place] null: a new one); true when saved.
+/// The editor of one place ([place] null: a new one, which opens standing at [stands]); true when saved.
 Future<bool> showStockPlaceEditor(
   BuildContext context,
   StockConfigCommands commands, {
   required String workspaceId,
   required StockPlaceConfig? place,
   required List<StockPlaceConfig> all,
+  PlaceRef? stands,
 }) {
   final l10n = context.l10n;
-  final draft = _PlaceDraft(place, all);
+  final draft = _PlaceDraft(place, all, at: stands);
   return showAppFormSheet(
     context,
     AppFormSheet(
@@ -64,7 +65,8 @@ Future<bool> showStockPlaceEditor(
 }
 
 class _PlaceDraft {
-  _PlaceDraft(this.place, List<StockPlaceConfig> all)
+  /// The entries of [place], or of a new one that stands at [at].
+  _PlaceDraft(this.place, List<StockPlaceConfig> all, {PlaceRef? at})
     : fields = FormControllers({
         'code': place?.code ?? '',
         'name': place?.name ?? '',
@@ -75,7 +77,7 @@ class _PlaceDraft {
       active = place?.active ?? true,
       receives = place?.receivesFromSuppliers ?? true,
       role = place?.pickRole,
-      stands = place?.ownStanding?.place,
+      stands = place == null ? at : place.ownStanding?.place,
       standsHidden = place?.ownStanding != null && place?.ownStanding?.place == null,
       all = [
         for (final p in all)

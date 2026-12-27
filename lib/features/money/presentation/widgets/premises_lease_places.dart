@@ -14,6 +14,7 @@ import '../../../../core/ui/adaptive/task_surface.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/place_choice/place_choice_field.dart';
 import '../../../../core/ui/place_choice/place_tree.dart';
+import '../../../../core/ui/place_page_button.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/lease_places.dart';
 import '../../domain/premises_lease.dart';
@@ -190,12 +191,27 @@ class LeasePlaceLines extends StatelessWidget {
         Text(l10n.leasePlacesLabel, style: Theme.of(context).textTheme.labelLarge),
         if (lease.places.isEmpty) Text(l10n.leaseNoPlaces, key: ValueKey('lease-no-places-${lease.id}')),
         for (final p in lease.places)
-          Text(
-            switch (_placeDays(context, p, lease.startsOn)) {
-              final days? => l10n.leasePlaceLine(_nameOf(l10n, p), days),
-              null => _nameOf(l10n, p),
-            },
-            key: ValueKey('lease-place-${lease.id}-${p.id}'),
+          Row(
+            children: [
+              Expanded(
+                child: Text(
+                  switch (_placeDays(context, p, lease.startsOn)) {
+                    final days? => l10n.leasePlaceLine(_nameOf(l10n, p), days),
+                    null => _nameOf(l10n, p),
+                  },
+                  key: ValueKey('lease-place-${lease.id}-${p.id}'),
+                ),
+              ),
+              // a place that left the plan has no name any more, and no page
+              if (p.name.isNotEmpty)
+                PlacePageButton(
+                  key: ValueKey('lease-place-page-${lease.id}-${p.id}'),
+                  place: p.ref,
+                  name: p.name,
+                  signOnly: true,
+                  onLeave: () => Navigator.of(context).popUntil((route) => route.settings is Page || route.isFirst),
+                ),
+            ],
           ),
         if (lease.coveredLevels.isNotEmpty) Text(l10n.leaseOldLevels(lease.coveredLevels)),
       ],

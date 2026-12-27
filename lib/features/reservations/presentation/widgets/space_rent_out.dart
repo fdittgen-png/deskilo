@@ -103,6 +103,7 @@ class RentOutTask extends ConsumerStatefulWidget {
     super.key,
     required this.business,
     this.place,
+    this.site,
     this.title,
     this.startsAt,
     this.endsAt,
@@ -114,6 +115,9 @@ class RentOutTask extends ConsumerStatefulWidget {
   /// The place it opens with, by its name [title]; null: it is chosen in the form.
   final RentalPlace? place;
   final String? title;
+
+  /// The whole site it opens with, by its name [title]; null: a place, or none yet.
+  final RentalSite? site;
 
   /// The time it opens with; null: the next full hour.
   final DateTime? startsAt;
@@ -129,6 +133,7 @@ class RentOutTask extends ConsumerStatefulWidget {
     final form = RentOutTask(
       business: business,
       place: place,
+      site: site,
       title: title,
       startsAt: startsAt,
       endsAt: endsAt,
@@ -164,10 +169,9 @@ class _RentOutTaskState extends ConsumerState<RentOutTask> {
     (final start?, final end?) => RentOutTime.of(start, end, _location),
     _ => RentOutTime.nextHour(ref.read(clockProvider).now(), _location),
   };
-  late RentOutTarget? _target = switch (widget.place) {
-    final place? => (name: widget.title ?? '', place: place, site: null),
-    null => null,
-  };
+  late RentOutTarget? _target = widget.place == null && widget.site == null
+      ? null
+      : (name: widget.title ?? '', place: widget.place, site: widget.site);
   final _repeat = RentOutRepeat();
 
   /// The subject id of whoever rents; null while nobody is chosen.

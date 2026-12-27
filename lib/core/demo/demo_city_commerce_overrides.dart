@@ -39,7 +39,7 @@ import 'data/demo_orders_domain.dart'
         orderDiscountMost,
         partialDeliveryOfBusiness;
 import 'data/demo_record_joinings.dart';
-import 'data/demo_sessions.dart' show demoReadDesk;
+import 'data/demo_sessions.dart' show demoEngagementsNow, demoReadDesk;
 import 'data/demo_workspace_domain.dart';
 import 'data/fake_billing_customers.dart' show FakeBillingCustomerRepository;
 import 'data/fake_business_payables.dart';
@@ -75,7 +75,8 @@ import 'routing/demo_routing_features.dart'
         goodsOnDeliveryProvider,
         linkedInvoiceRepositoryProvider,
         partyLinkRepositoryProvider,
-        personalBillingAccessRepositoryProvider;
+        personalBillingAccessRepositoryProvider,
+        providerFeeRepositoryProvider;
 import 'routing/demo_space_stock_kit.dart' show DemoStocks;
 import 'routing/demo_space_stock_ports.dart' show demoContributionOf, demoStockSeeded, demoSupplyOf;
 import 'seed/demo_business_link_seed.dart';
@@ -83,7 +84,7 @@ import 'seed/demo_counterpart_seed.dart' show demoCounterparts;
 import 'seed/demo_feature_choice_seed.dart';
 import 'seed/demo_freelancer_seed.dart' show demoBillingPartyLinks, demoTellWaitingLink;
 import 'seed/demo_linked_invoice_seed.dart' show demoLinkedInvoices;
-import 'seed/demo_party_link_seed.dart' show demoPartyLinks;
+import 'seed/demo_party_link_seed.dart' show demoPartyLinkEngagements, demoPartyLinks;
 import 'seed/demo_purchase_seed.dart';
 
 DemoCapacityKpiRepository demoCapacityKpi(Ref ref, DemoFixture fixture) {
@@ -186,7 +187,7 @@ List<Override> demoCityCommerceOverrides(DemoFixture fixture) {
     // #4690 -- the teachers' and suppliers' links, the same way: one set.
     partyLinkRepositoryProvider.overrideWith((ref) {
       demoBusinessLinks(fixture);
-      return demoPartyLinks(fixture, buying.home.suppliers);
+      return demoPartyLinkEngagements(fixture, demoPartyLinks(fixture, buying.home.suppliers), demoEngagementsNow(ref));
     }),
     // the deposits of those quotes, through the same space's money
     quoteDepositPortProvider.overrideWith(
@@ -233,13 +234,8 @@ List<Override> demoCityCommerceOverrides(DemoFixture fixture) {
     // #3307 — the orders to their suppliers.
     ...demoPurchaseOrderOverrides(fixture, orderSpaces),
     // #3866 — every space reads its own books and accounting connection.
-    bookProfileRepositoryProvider.overrideWith(
-      (ref) => demoPickSpace(ref, demoMapSpaces(stores, (s) => s.books)),
-    ),
+    ..._booksOverrides(stores),
     retentionHoldRepositoryProvider.overrideWithValue(fixture.holds),
-    bookPeriodRepositoryProvider.overrideWith(
-      (ref) => demoPickSpace(ref, demoMapSpaces(stores, (s) => s.periods)),
-    ),
     accountingConnectionRepositoryProvider.overrideWith(
       (ref) {
         final accounting = demoPickSpace(ref, demoMapSpaces(stores, (s) => s.accounting));
@@ -457,6 +453,19 @@ class _DemoFeatureRecords implements FeatureRecordsReader {
     return counted;
   }
 }
+
+/// The books of the space that is open: who keeps them, their periods, and how the fees of its providers are taxed.
+List<Override> _booksOverrides(DemoSpaces<DemoSpaceStores> stores) => [
+  bookProfileRepositoryProvider.overrideWith(
+    (ref) => demoPickSpace(ref, demoMapSpaces(stores, (s) => s.books)),
+  ),
+  bookPeriodRepositoryProvider.overrideWith(
+    (ref) => demoPickSpace(ref, demoMapSpaces(stores, (s) => s.periods)),
+  ),
+  providerFeeRepositoryProvider.overrideWith(
+    (ref) => demoPickSpace(ref, demoMapSpaces(stores, (s) => s.providerFees)),
+  ),
+];
 
 /// The joinings of the business that is open. What the desk of a business sold stands once its desk is read, so that is read
 /// first: a joining moves the passes. Whoever is employed there is joined with nobody.

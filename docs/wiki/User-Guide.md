@@ -396,6 +396,7 @@ Me has five pages: **Today**, **Calendar**, **My places**, **Messages** and **Di
 - If you belong to several businesses, **Needs you** also names each one in which something waits for you: how many things there are to decide and since when. **Open** takes you to that business's own list. A test business says so and comes last.
 - The number at a place counts what waits for you there. A place where your request is still open says **Request sent · waiting for an answer** instead of your role.
 - A place that lives on another server stands under the name of that server and opens there, with your account on it.
+- A business stands in a square with round corners, a person in a circle. A business on another server shows only the first letters of its name, never its picture (see [Icon of the business](#icon-of-the-business)).
 
 **See also:** [Keep your places in order](#keep-your-places-in-order) · [Profiles: one account, several spaces](#profiles-one-account-several-spaces)
 
@@ -3881,7 +3882,9 @@ A supplier who is also one of your members or billing customers (a teacher who s
 
 A supplier or a teacher that runs its own business on DesKilo can also be linked to that business, with its consent. The record or the teacher's sheet then shows it under **Linked business**: see [Work with a linked business](#work-with-a-linked-business).
 
-Once a teacher's link to their business is confirmed, you may also let that business read the classes the teacher held for you, to invoice you: on the teacher's link, switch on **Share the classes held and their hours with …**. It reads, a month at a time, each class held (ended and not cancelled) with its day, times and service, and the hours in all; nothing else of your business: no room, no participant, no price. Switch it off to withdraw it. In the teacher's business, the classes show on your record as its billing customer, under **Classes held for this customer**, once that customer is linked to your business.
+Once a teacher's link to their business is confirmed, you may also let that business read the classes the teacher held for you, to invoice you: on the teacher's link, switch on **Share the classes held and their hours with …**. It reads, a month at a time, each completed class held for it with its day, times and service, and the hours in all; nothing else of your business: no room, no participant, no price. Switch it off to withdraw it. In the teacher's business, the classes show on your record as its billing customer, under **Classes held for this customer**, once that customer is linked to your business.
+
+The classes held for a business are those the teacher gave under an engagement that has this business as its supplier, inside the days of that engagement. Two things lead there: under **Engagements** on the teacher's record, an engagement with that supplier, and on the supplier's record its own link with the business. While one of them is missing, the teacher's link says which, with the way to it, and the business reads that there is no engagement yet. The switch starts with today and says **Shared from … on**; in **First shared day** you enter an earlier day and choose **Save**. A share from before you could choose a day counts from the day the link was confirmed. A link that ended and was made again shares nothing until you switch it on again.
 
 <!-- anchor: user.money.customers.billing -->
 ### Billing customers
@@ -3940,7 +3943,7 @@ When a customer, a supplier or a teacher of yours is a business that also uses D
 - **Write.** **Write** on the record sends a message to the person who agreed to the link. The menu of an invoice, an order or a supplier's bill has it too, and the message then starts with the number of the document.
 - **Business with this customer.** A customer's record shows **Owes** (still due, before payments not yet matched), **Open orders** (drafts and confirmed ones) and **New**, which starts a quote, an order or an invoice for this customer.
 - **Orders of a linked business.** At the link of a customer or a supplier, a switch takes over by itself what that business sends about orders. It is off at first: see [Take over by itself what a linked business sends](#take-over-by-itself-what-a-linked-business-sends).
-- **What you rent.** If a business holds you as its linked customer, **Linked businesses** shows under **What you rent from linked businesses** each place, the time and what was charged. Reading it needs the right to manage purchases.
+- **What you rent.** If a business holds you as its linked customer, **Linked businesses** shows under **What you rent from linked businesses** each place booked as a rental or with a rental charge, the time and what was charged, from the day the link was confirmed. Reading it needs the right to manage purchases.
 - Asking needs the right to manage billing customers for a customer, purchases for a supplier, and services for a teacher.
 - A code that is mistyped, used, expired or revoked is refused with the same words. Asking again after a lost answer asks once; after a refusal, use a new code.
 - Either side ends the link with **End the link**. Their details, writing from the record and the list of what is rented then stop. Your records and documents stay.
@@ -5473,6 +5476,28 @@ You rent a level, an office, a table or a seat of your business to a company tha
 - With **Rent out and invoice**, the invoice of a repeated rental takes the dates in the month of the first one. Later dates wait: once their day has come, the customer is under **To do** in [Invoicing](https://fdittgen-png.github.io/deskilo/#/invoices).
 - **Rentals to come** lists the places rented out from now on; tap one to cancel it. For another time or place, cancel it and rent the place out again. **We rent**, on the same page, holds what you rent from others: the premises lease and the rented floors.
 
+<!-- anchor: user.space.place-page -->
+### Everything about one place
+
+**Audience:** Everyone
+
+You want to know what a room, a hall, a table, a meeting room, a floor or a whole site is used for, and what happens in it next.
+
+**Steps**
+
+1. On the plan, tap the place, then **Everything about this place**. The same way stands beside a class room, a storage place, a place of a lease and a site.
+2. The top shows the site, the floor and the room it lies in; tap one to open its page.
+3. **What it is used for** has one line for each use, in a few words: **Bookings**, **Classes**, **Rented out**, **Goods kept here**, **Till**, **Lease** and **Share of the costs**. Tap a line to open the page behind it.
+4. **What is next here** names the next bookings and classes of the coming two weeks.
+5. Under **Use it for something else too**, choose for example **Give classes here** or **Keep goods here**. The form opens with this place filled in.
+
+**Good to know**
+
+- You see only the lines whose page you may open yourself. A line that is missing does not mean that the place is not used for it.
+- What is inside the place counts too. What holds for the whole floor or the whole site is named with it, for example a lease “(for Ground floor)”.
+- The page has an address of its own: copy or bookmark it. Whoever opens it sees what they may see.
+- A single seat and a parking space have no page of their own; tap them on the plan.
+
 <!-- anchor: user.space.editor.seat -->
 ### Set up a seat
 
@@ -5866,6 +5891,7 @@ You run a studio, a practice or a salon rather than a coworking space, and want 
 - **Shop** is for a business that buys, keeps in stock and sells goods. It keeps places off and proposes the stock (receiving, take-out, lots by date, reorder points), services as the catalogue, purchases and purchase orders. You also choose the **type of shop** — grocery, bakery, butcher, florist, corner shop, wholesale or another shop: it changes words and examples, never what the app does. If you sell by weight, switch on **Goods are sold by weight** in the stock settings and a new item is proposed in kilograms. The till (**Counter receipts**, **Till sessions and day close**) is proposed to every shop and switched on in France, Germany and Spain, the countries where the app has a till; RFID tags are offered, never proposed.
 - **Association** is for a club, an association or a cooperative. It keeps places off and proposes a fee for each member, invoices, purchases, messages, documents and events. An expense or a payment waits for a decision; whoever is alone decides alone.
 - Me names the kind each of your businesses set, beside its country and currency.
+- The same section has the line **Icon of the business**, a picture or letters that stand beside its name: see [Icon of the business](#icon-of-the-business).
 
 **See also:** [Features](#switch-whole-processes-on-or-off)
 
@@ -6660,7 +6686,10 @@ A fee is what a freelance teacher earns for a session or an hour. One statement 
 
 - When a payment is refunded or an invoice corrected after the confirmation, the confirmed statement stays as it is. The next open one lists the class under **Classes whose worth changed**, with the worth and the fee then and now. **Take the difference over** opens the correction filled in; nothing is corrected before you save it.
 - What confirming does is set in **Teachers’ fees: when a statement is confirmed**: a bill is made at once, or none is made and the supplier's invoice is awaited. A bill made here is your own record, not the teacher's invoice; it states no tax, and is owed only once a second person approved it.
-- An invoice linked before the bill is approved takes its place. One linked after the approval is filed with it, and must be of the same amount and state no tax. Either way the fees are owed once.
+- **One supplier, another choice**: where you set the fee, **When a statement of this supplier is confirmed** says it for this supplier alone: **Make the bill to approve** or **Wait for the teacher’s invoice**. It holds for everybody who teaches through them. For a supplier with a VAT number, waiting is proposed, because their invoice states the VAT and a bill made here does not.
+- The supplier's invoice takes the place of the bill made here, also when that bill is approved already, as long as nothing is paid or credited on it. The approved bill is then withdrawn: **Purchases** shows it as replaced by the invoice, a **Withdrawal of a bill** dated today takes it back in the books, and no earlier month changes. The invoice still has to be approved before it is owed. Either way the fees are owed once.
+- Withdrawing an approved bill needs the permission **Approve expenses**. If you entered the invoice yourself, somebody else with that permission links it, unless your business lets you decide on your own.
+- A bill on which something is paid or credited stays. An invoice of the amount still owed that states no tax is filed with it; any other is refused. If a payment was recorded by mistake, reverse it on the bill and link the invoice again. Otherwise a credit note of the supplier takes back what is too much, and a further bill adds what is missing.
 - **The amounts differ**: if the invoice is of another amount, you see both and the difference. Accept it, and the invoice is what is owed; go back, and nothing changes. If a linked invoice is changed later, the statement shows the difference: correct the bill while it is not approved, or bring the difference onto the next statement as an adjustment.
 - If the bill was rejected, nothing is owed by it: tap **Make the bill again**, or link another invoice.
 - A confirmed month stays as it is. On the next statement, tap **Correct an earlier session**, choose the session and enter the right fee: only the amount missing, or paid too much, is added there.
@@ -7018,7 +7047,7 @@ You want the app to wear your colour. Pick one and the app derives its light and
 - Under **Room colours** you can add up to eight colours of your own for the rooms on the plan.
 - The DesKilo mark, the colours of the seat states and the strip that says whether a space is real or a test are never restyled.
 
-**See also:** [Pattern](#pattern) · [Symbol and emblem](#symbol-and-emblem)
+**See also:** [Pattern](#pattern) · [Icon of the business](#icon-of-the-business)
 
 <!-- anchor: user.workspace.settings.pattern -->
 ### Pattern
@@ -7042,27 +7071,32 @@ You want your space easy to tell apart from the others a person belongs to.
 **See also:** [Colours](#colours)
 
 <!-- anchor: user.workspace.settings.branding -->
-### Symbol and emblem
+### Icon of the business
 
 **Audience:** Owner · Administrator with the permission
 
-You want a small mark that stands for the space: letters on a colour, or your own logo.
+You want people to see at a glance which business is meant. Each business has one icon: its picture, or one or two letters on a colour, or, while nothing is chosen, the first letters of its name.
 
-<p><img src="images/user-workspace-settings-colours--branding.en.b254ff59b.jpg" width="280"></p>
+<p><img src="images/user-workspace-settings-branding.en.bc048e278.jpg" width="280"></p>
 
 **Steps**
 
-1. Open [Colours](https://fdittgen-png.github.io/deskilo/#/settings/colours) and go to **Symbol**.
-2. Type one or two **Letters**, pick a colour and tap **Save**.
-3. Under **Emblem**, tap **Choose an image** to add your logo. **Remove** takes it away.
+1. Open [Workspace](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=business), section **Business**, and tap **Icon of the business**. The step **Name, country and time zone** of the [setup guide](#configure-a-business-with-the-in-app-setup-guide) has the same line, and [Colours](https://fdittgen-png.github.io/deskilo/#/settings/colours) has the same choice further down.
+2. For a picture, go to **Picture**, tap **Choose an image** and take a logo or a photo.
+3. **Set the square** opens. Drag the picture or move it with the arrow keys, and change the **Size of the picture**, until the square holds what matters. For a wide logo, switch on **Show the whole picture, with space beside it**. Below you see the icon in three sizes, in **Light** and in **Dark**. Tap **Use this picture**.
+4. For letters, type one or two under **Letters**, tap a colour, then **Save**.
+5. **Remove** takes the picture or the letters away again. **Done** closes the form.
+
+<p><img src="images/user-workspace-settings-branding-square.en.bc048e278.jpg" width="280"></p>
 
 **Good to know**
 
-- Letters on a colour are unique to a workspace. If another space already has the same, the app asks you to change the colour or the letters.
-- The emblem is shown beneath the app's name in the menu, and while someone opens this space. It is redrawn at most 512 pixels wide, and the photo's own details, such as where it was taken, are not kept.
-- The emblem never replaces the DesKilo logo.
+- The picture goes before the letters, and the letters go before the first letters of the name. You can choose both: once the picture is removed, your letters are back.
+- The icon stands beside the name in [My places](https://fdittgen-png.github.io/deskilo/#/me/spaces), where you change from one business to another, in messages, and at bookings, dates and classes. The menu also shows the picture under the name of the business. It never replaces the DesKilo logo.
+- A business is always a square with round corners, a person is a circle. The icon helps to tell businesses apart; it proves nothing about who a business is.
+- Two businesses never have the same letters on the same colour: the app then asks for others. Whoever does not belong to the business sees only the first letters of its name. A photo's own details, such as where it was taken, are not kept.
 
-**See also:** [Colours](#colours)
+**See also:** [Colours](#colours) · [My places](#me-your-day-and-your-places)
 
 <!-- anchor: user.workspace.settings.desk-transparency -->
 ### Desk transparency
@@ -10036,6 +10070,7 @@ What you sell at the till is not part of the check yet. Beside the result, also 
 - Five parts are checked: **Customer balances**, **Entries in the books**, **Provider payments**, **Standing checks** and **Sent to the accountant**. The period adds up only when all five do.
 - **Not checked** means that a part could not be read. It never means that the part is right. Run the check again, or choose a shorter period.
 - **Known and correct** lists what looks unusual and is right, such as a tax that belongs to another month.
+- **To be clarified** lists what somebody has to choose or to ask, such as a payment provider whose fees have no choice yet. It is not counted as a difference.
 - **Not recorded** beside **Sent to the accountant** means that accounting periods and accounting systems are both switched off. It is a setting, not an error.
 - The check also names an invoice when a closed period holds another amount received than the payments of those days. You decide: reopen the period with a reason and export it again, or have your accountant book the difference in an open period. Too much in the closed period: customers debit, bank credit. Too little: the other way round.
 - A payment you approve after its month was closed is booked on the day of the approval. Its text in the books names the day the money came in.
@@ -10097,7 +10132,7 @@ You keep the books in DesKilo, or your accountant does, and you want the files o
 
 **Steps**
 
-1. Open [Books](https://fdittgen-png.github.io/deskilo/#/money/accounting/chart) under **Cash & accounting**, or from its card on the **Master data** page. The page shows three steps with their state and opens at the first one to do. With several sites, pick the site in the bar.
+1. Open [Books](https://fdittgen-png.github.io/deskilo/#/money/accounting/chart) under **Cash & accounting**, or from its card on the **Master data** page. The page shows four steps with their state and opens at the first one to do. With several sites, pick the site in the bar.
 2. Answer **Who keeps your books?**: **I do, here** or **My accountant does**. The issuer, the currency and the start of the year are filled in; **Change** shows them. **I do, here** also adds the suggested accounts.
 3. Under **Accounts**, tap **Add an account**, or tap an account to edit it. Under **Entry kinds**, tap **Change** beside a kind, pick the account and the day it holds from, and save.
 4. Under **Journals and export**, tap a file. A file that cannot be made says why, with a button to the step that puts it right.
@@ -10109,6 +10144,31 @@ You keep the books in DesKilo, or your accountant does, and you want the files o
 - No journal is written while the books hold none of the year's documents: the page says how many are missing.
 - Once an entry kind books to an account, its code, type and postings stay as they are. An account no entry kind uses can be removed.
 - A change holds from its day and rewrites nothing booked before.
+
+<!-- anchor: user.money.accounting.provider-fees -->
+### Fees of payment providers
+
+**Audience:** Owner · Billing administrator
+
+A payment provider keeps a fee from each payment. You say once for each provider how that fee is taxed, and the books follow.
+
+**Steps**
+
+1. Open [Books](https://fdittgen-png.github.io/deskilo/#/money/accounting/chart) and choose **Fees of payment providers**. A provider without a choice shows **Open**.
+2. Tap the provider and choose one of the three kinds. The contract or the provider's invoice tells you which.
+3. Check the day under **Holds from** and save. The app proposes the first day whose books are open.
+
+**Good to know**
+
+- **Service from abroad, VAT owed by us**: the VAT is added to the fee, owed and deducted.
+- **With VAT on the provider's invoice**: the VAT is contained in the fee. The expense is the fee without the VAT.
+- **Free of VAT**: the whole fee is an expense.
+- A business that charges no VAT posts every fee as an expense without VAT, whatever is chosen. When the business starts or stops charging VAT, each fee follows the status of its own day.
+- Until you choose, the fee counts as a service from abroad, and the check of a period names the provider.
+- A later choice leaves the earlier days as they are. A day in or before a closed period is refused. Months that were closed or exported before this choice existed keep their figures.
+- Fees in another currency than your books are not posted. The check of a period names the provider and the amount.
+
+**See also:** [Does the period add up?](#does-the-period-add-up) · [The books](#the-books)
 
 <!-- anchor: user.invoicing.records-location -->
 ### Where the records are kept

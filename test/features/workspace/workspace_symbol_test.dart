@@ -1,8 +1,9 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// A workspace's symbol: one or two letters on a colour, round, unique as a
+// A workspace's symbol: one or two letters on a colour, unique as a
 // pair. A taken pair is refused with the advice to change colour or use a
 // photo.
+import 'package:deskilo/core/ui/business_icon.dart';
 import 'package:deskilo/features/workspace/domain/workspace_branding.dart';
 import 'package:deskilo/features/workspace/presentation/screens/colours_screen.dart';
 import 'package:deskilo/features/workspace/presentation/widgets/workspace_avatar.dart';
@@ -47,8 +48,8 @@ void main() {
     await tester.pumpWidget(_app(repo, Scaffold(body: WorkspaceAvatar(workspace: ws))));
     await tester.pumpAndSettle();
     expect(find.text('AB'), findsOneWidget);
-    final avatar = tester.widget<CircleAvatar>(find.byType(CircleAvatar));
-    expect(avatar.backgroundColor, const Color(0xFFC2410C));
+    expect(find.byType(CircleAvatar), findsNothing);
+    expect(tester.widget<BusinessIcon>(find.byType(BusinessIcon)).hue, const Color(0xFFC2410C));
   });
 
   testWidgets('the same letters on a taken colour are refused with the photo '

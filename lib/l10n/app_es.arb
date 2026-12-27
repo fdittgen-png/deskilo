@@ -434,6 +434,7 @@
   "acctKindReceipt": "Cobro",
   "acctKindReimbursement": "Devolución a un miembro",
   "acctKindSupplierBill": "Factura de proveedor",
+  "acctKindSupplierBillWithdrawn": "Documento retirado, sustituido por la factura",
   "acctKindSupplierCreditNote": "Abono de proveedor",
   "acctKindSupplierPayment": "Pago a un proveedor",
   "acctKindVatRelease": "IVA devengada",
@@ -4226,6 +4227,8 @@
   "billStatePaidOn": "Pagada el {date}",
   "billStateSettledByCredit": "Saldada con un abono",
   "billStateSupplierOwes": "el proveedor debe {amount}",
+  "billStateWithdrawn": "Anulada: sustituida por una factura",
+  "billStateWithdrawnFor": "Anulada: sustituida por la factura {reference}",
   "billSubscription": "Suscripción {pct}",
   "billSubscriptionMonth": "Suscripción {month} {pct}",
   "@billSubscriptionMonth": {
@@ -5116,6 +5119,7 @@
   "booksQuestion": "¿Quién lleva su contabilidad?",
   "booksStepDone": "Listo",
   "booksStepExport": "Diarios y exportación",
+  "booksStepFees": "Comisiones de los proveedores de pago",
   "booksStepKeeper": "Quién lleva las cuentas",
   "booksStepNotNeeded": "No hace falta",
   "booksStepOpen": "Pendiente",
@@ -5179,6 +5183,14 @@
   "businessExampleTakesOrders": "Por ejemplo: se piden veinte sillas, ocho se entregan hoy y el resto la semana que viene.",
   "businessExampleTracksPurchases": "Por ejemplo: el alquiler, la limpieza, la cafetera.",
   "businessExampleVatRegistered": "Por ejemplo: sus facturas muestran el IVA y usted presenta declaraciones de IVA.",
+  "businessIconHint": "Una imagen, o una o dos letras sobre un color. Acompaña al nombre en todas partes.",
+  "@businessIconHint": {
+    "description": "Line below the row that opens the choice of the icon."
+  },
+  "businessIconTitle": "Icono de la empresa",
+  "@businessIconTitle": {
+    "description": "Row and sheet where the icon of the business is chosen."
+  },
   "businessKindBetaOnce": "Estas funciones están en beta: díganos si algo no va bien.",
   "businessKindBrings": "Marcado también, porque {feature} lo necesita: {features}",
   "businessKindComesOn": "Se activa",
@@ -9528,11 +9540,11 @@
   "@emblemChoose": {
     "description": "#1289 emblem: the pick button"
   },
-  "emblemFailed": "No se pudo guardar el emblema. Nada ha cambiado.",
+  "emblemFailed": "No se pudo guardar la imagen. Nada ha cambiado.",
   "@emblemFailed": {
     "description": "#1289 emblem: the write failed and nothing changed"
   },
-  "emblemHint": "Una imagen pequeña que aparece bajo el nombre de la aplicación en el menú. Se redibuja a 512 píxeles como máximo y se guarda sin los metadatos del archivo.",
+  "emblemHint": "Un logotipo o una foto. Se muestra en un cuadrado de esquinas redondeadas y va antes que las letras.",
   "@emblemHint": {
     "description": "#1289 emblem: what it is and what happens to the file"
   },
@@ -9544,19 +9556,19 @@
   "@emblemRemove": {
     "description": "#1289 emblem: the remove button"
   },
-  "emblemRemoved": "Emblema quitado.",
+  "emblemRemoved": "Imagen quitada.",
   "@emblemRemoved": {
     "description": "#1289 emblem: removed"
   },
-  "emblemSaved": "Emblema guardado.",
+  "emblemSaved": "Imagen guardada.",
   "@emblemSaved": {
     "description": "#1289 emblem: stored"
   },
-  "emblemTitle": "Emblema",
+  "emblemTitle": "Imagen",
   "@emblemTitle": {
     "description": "#1289 emblem: the section heading"
   },
-  "emblemTooHeavy": "Esa imagen es demasiado pesada para una marca que se muestra a 28 píxeles.",
+  "emblemTooHeavy": "Esa imagen pesa demasiado para un icono. Elija una más sencilla.",
   "@emblemTooHeavy": {
     "description": "#1289 emblem: still too heavy after re-encoding"
   },
@@ -13566,6 +13578,7 @@
   "handoverModePickup": "Recogida por el cliente",
   "handoverModeUnsaid": "Sin elección: {mode}",
   "handoverTaxPlaceWarning": "La mercancía va a un país distinto del del cliente. El IVA sigue siendo el del cliente: compruebe que es correcto.",
+  "heldClassesNoEngagement": "Ninguna hora de {teacher}: en este cliente ningún vínculo de trabajo pasa por su empresa. Pida al cliente que lo añada.",
   "heldClassesNone": "Ninguna clase impartida este mes.",
   "heldClassesTitle": "Clases impartidas para este cliente",
   "heldClassesTotal": "{hours, plural, one{{hours} hora} other{{hours} horas}} {minutes, plural, one{{minutes} minuto} other{{minutes} minutos}} en total",
@@ -21493,6 +21506,13 @@
   "partyLinkAskedSupplier": "{host} pide vincular a su proveedor {name} con esta empresa",
   "partyLinkAskedTeacher": "{host} pide vincular a su profesor {name} con esta empresa",
   "partyLinkEndAsk": "¿Terminar el vínculo de {name} con su empresa?",
+  "partyLinkHoursDay": "Primer día compartido",
+  "partyLinkHoursDayAhead": "Ese día aún no ha llegado. No se guardó nada.",
+  "partyLinkHoursNoEngagement": "{business} aún no lee ninguna hora: ningún vínculo de trabajo de este profesor pasa por esa empresa. Añada uno con esa empresa como proveedor.",
+  "partyLinkHoursNoSupplierLink": "{business} aún no lee ninguna hora: el proveedor del vínculo de trabajo de este profesor no está vinculado con esa empresa. Vincule ese proveedor con la empresa.",
+  "partyLinkHoursSince": "Compartidas desde el {date}",
+  "partyLinkHoursToEngagements": "Ir a los vínculos de trabajo",
+  "partyLinkHoursToSuppliers": "Abrir los proveedores",
   "partyLinkIntroSupplier": "Un proveedor con su propia empresa en DesKilo: escriba el código de vínculo que esa empresa le dio; su administrador confirma. Después, cada parte ve los datos que la otra imprime en sus facturas, nada más.",
   "partyLinkIntroTeacher": "Un profesor con su propia empresa en DesKilo: escriba el código de vínculo que esa empresa le dio; su administrador confirma. El vínculo dice quién es el profesor; no lee nada ni concede nada.",
   "partyLinkShareHours": "Compartir las clases impartidas y sus horas con {business}",
@@ -21951,6 +21971,9 @@
   "periodCheckEntryElsewhere": "Un apunte de una cuenta de cliente pertenece a otro negocio.",
   "periodCheckExtraPayment": "{number}: un pago adicional no coincide con el dinero recibido.",
   "periodCheckFailed": "No se pudo leer la comprobación. Repítala o elija un periodo más corto.",
+  "periodCheckFeeKindMissing": "{provider}: aún no se ha elegido cómo tributan sus comisiones. Hasta entonces {amount} cuentan como servicio del extranjero.",
+  "periodCheckFeeOtherCurrency": "{provider} retuvo {amount} en comisiones. No están en los libros, porque los libros se llevan en otra moneda.",
+  "periodCheckFeeVatToCheck": "Comisiones por servicios del extranjero en días sin IVA: {amount}. A comprobar con su contable.",
   "periodCheckIntro": "Compara lo que los clientes debían al principio, lo que cambió y lo que deben al final. Solo muestra; no cambia nada.",
   "periodCheckInvoiceElsewhere": "{number}: su cliente pertenece a otro negocio.",
   "periodCheckKnown": "Conocido y correcto",
@@ -21997,6 +22020,7 @@
   "periodCheckStateNotLogged": "No registrado",
   "periodCheckTaxOtherMonth": "{number}: {amount} de impuesto corresponden a otro mes.",
   "periodCheckTitle": "¿Cuadra el periodo?",
+  "periodCheckToClear": "Por aclarar",
   "periodCheckUnchanged": "Nada ha cambiado desde la comprobación del {when}.",
   "periodCheckUnknown": "Algo que esta versión de la aplicación no conoce. Cuenta como no comprobado; actualice la aplicación.",
   "periodCheckUnspent": "Recibido y aún sin usar: {opening} al principio, {closing} al final",
@@ -22303,6 +22327,35 @@
   "phoneNoCountry": "Elija el país de este número o escríbalo con su prefijo +.",
   "phoneNotANumber": "Escriba solo cifras, con una extensión al final si la hay.",
   "phoneNotValidForCountry": "Esto no puede ser un número de teléfono del país elegido.",
+  "pictureSectionHint": "Arrastre la imagen o muévala con las flechas. Más y menos cambian el tamaño.",
+  "@pictureSectionHint": {
+    "description": "How the square section is moved."
+  },
+  "pictureSectionSize": "Tamaño de la imagen",
+  "@pictureSectionSize": {
+    "description": "Label of the slider that brings the picture closer."
+  },
+  "pictureSectionTitle": "Elegir el cuadrado",
+  "@pictureSectionTitle": {
+    "description": "Sheet where the square section of a chosen picture is set."
+  },
+  "pictureSectionUse": "Usar esta imagen",
+  "@pictureSectionUse": {
+    "description": "Button that takes the square section."
+  },
+  "pictureSectionWhole": "Mostrar la imagen entera, con espacio alrededor",
+  "@pictureSectionWhole": {
+    "description": "Switch: fit the whole picture into the square instead of cutting it."
+  },
+  "placeAddClasses": "Dar clases aquí",
+  "placeAddCosts": "Asignarle parte de los gastos",
+  "placeAddGoods": "Guardar mercancías aquí",
+  "placeAddLease": "Registrar su contrato",
+  "placeAddRental": "Alquilarlo",
+  "placeBookingsWeek": "{count, plural, =0{Ninguna reserva esta semana} one{{count} reserva esta semana} other{{count} reservas esta semana}}",
+  "placeClassRoom": "{room}, {count, plural, one{{count} plaza} other{{count} plazas}}",
+  "placeClassRooms": "{count, plural, one{{count} sala de clases} other{{count} salas de clases}}",
+  "placeCostRules": "{count, plural, one{{count} regla de gastos} other{{count} reglas de gastos}}",
   "placeFeedbackAverage": "{average} · {count, plural, one{1 valoración} other{{count} valoraciones}}",
   "@placeFeedbackAverage": {
     "description": "#2185 place feedback",
@@ -22355,16 +22408,35 @@
   "placeKindFloor": "Planta",
   "placeKindRoom": "Sala",
   "placeKindSeat": "Puesto",
+  "placeLeases": "{count, plural, one{{count} contrato} other{{count} contratos}}",
   "placeNoMatch": "Ningún lugar con este nombre.",
   "placeNoPlaces": "Su plano todavía está vacío. Añada primero una planta.",
   "placeOffPlan": "Ya no está en el plano",
+  "placePageMore": "Usarlo también para otra cosa",
+  "placePageNext": "Lo próximo aquí",
+  "placePageNextNone": "No hay nada previsto aquí en las próximas dos semanas.",
+  "placePageNone": "Este lugar no está en el plano o no está disponible para usted.",
+  "placePageNothing": "Todavía no hay nada que mostrar aquí.",
+  "placePageOpen": "Todo sobre este lugar",
+  "placePageTitle": "Lugar",
+  "placePageUses": "Para qué se usa",
   "placePreviewContact": "Contactar",
+  "placeRentalsToCome": "{count, plural, one{{count} alquiler próximo} other{{count} alquileres próximos}}",
+  "placeRentedUntil": "Alquilado hasta el {date}",
   "placeSearch": "Buscar un lugar",
   "placeServiceAsk": "Preguntar por {service}",
   "placeServiceAskShort": "Preguntar",
   "placeServicesOther": "Otros",
   "placeServicesTitle": "Servicios",
+  "placeStores": "{count, plural, one{{count} ubicación de existencias} other{{count} ubicaciones de existencias}}",
   "placeTakeOff": "Quitar",
+  "placeTills": "{count, plural, one{{count} caja} other{{count} cajas}}",
+  "placeUseAround": "{use} (para {place})",
+  "placeUseClasses": "Clases",
+  "placeUseCosts": "Parte de los gastos",
+  "placeUseGoods": "Mercancías guardadas aquí",
+  "placeUseLease": "Contrato de arrendamiento",
+  "placeUseRentedOut": "Alquilado a clientes",
   "planAccessorySupplementHint": "Los suplementos se aplican por media jornada.",
   "planActiveLabel": "Activo",
   "planAfternoonChip": "Tarde",
@@ -23497,6 +23569,25 @@
   "provenanceResetToDefault": "Volver al valor predeterminado",
   "provenanceResetToTemplate": "Volver a la plantilla",
   "provenanceWorkspaceSetting": "Ajuste del espacio",
+  "providerFeeChoice": "{kind}, desde el {day}",
+  "providerFeeDayClosed": "Los libros de este día están cerrados. Elija un día posterior.",
+  "providerFeeDayClosedTo": "Los libros están cerrados hasta el {day}. Elija un día posterior.",
+  "providerFeeFirstOpenDay": "El primer día con los libros abiertos es el {day}. Los días anteriores quedan como están.",
+  "providerFeeKindMissing": "Elija cómo tributa la comisión.",
+  "providerFeeNotChosen": "Aún sin elegir. Hasta entonces la comisión cuenta como servicio del extranjero.",
+  "providerFeeQuestion": "¿Cómo tributa la comisión?",
+  "providerFeeReverseCharge": "Servicio del extranjero, el IVA lo debemos nosotros",
+  "providerFeeReverseChargeEffect": "El IVA se suma a la comisión, se debe y se deduce.",
+  "providerFeeSaved": "{provider}: {kind}, desde el {day}",
+  "providerFeeTaskTitle": "Comisión de {provider}",
+  "providerFeeUnknownKind": "Una elección que esta versión de la app no conoce",
+  "providerFeeVatFree": "Sin IVA",
+  "providerFeeVatFreeEffect": "Toda la comisión es gasto, sin IVA.",
+  "providerFeeVatOnInvoice": "Con IVA en la factura del proveedor",
+  "providerFeeVatOnInvoiceEffect": "El IVA está incluido en la comisión y se deduce.",
+  "providerFeesIntro": "Un proveedor de pago retiene una comisión de cada pago. Indique para cada uno cómo tributa la comisión. Lo dice el contrato o la factura del proveedor.",
+  "providerFeesNoVat": "Este negocio no cobra IVA, así que cada comisión se contabiliza como gasto sin IVA, elija lo que elija. La comprobación de un periodo indica las comisiones por servicios del extranjero, para su contable.",
+  "providerFeesNone": "Todavía no hay ningún proveedor de pago. Cuando cobre con uno, aparecerá aquí.",
   "publicHolidaysAction": "Añadir días festivos",
   "@publicHolidaysAction": {
     "description": "#1274 the action that opens the holiday preview"
@@ -23996,6 +24087,12 @@
   "purchaseTaxState": "Indicar el IVA deducible",
   "purchaseTitleNumber": "{kind} {number}",
   "purchaseUnverified": "Sin verificar (archivado antes de las compras)",
+  "purchaseWithdrawnAbout": "La factura del proveedor ha ocupado el lugar de la que escribió la aplicación. Por esta ya no se debe nada.",
+  "purchaseWithdrawnAboutOn": "El {day} la factura del proveedor ocupó el lugar de la que escribió la aplicación. Por esta ya no se debe nada.",
+  "purchaseWithdrawnToBill": "La factura anulada",
+  "purchaseWithdrawnToInvoice": "La factura que la sustituye",
+  "purchaseWithdrawnToInvoiceNumber": "Factura {reference}",
+  "purchaseWithdrawnToWithdrawal": "La anulación en la contabilidad",
   "purchasesAddBill": "Añadir factura de proveedor",
   "@purchasesAddBill": {
     "description": "#2573 purchases"
@@ -24154,6 +24251,7 @@
   "@purchasesKindReceipt": {
     "description": "#2573 purchases"
   },
+  "purchasesKindWithdrawal": "Anulación de una factura",
   "purchasesLegacyTag": "Registrado antes de los documentos de compra: proveedor, fecha y clasificación sin verificar.",
   "@purchasesLegacyTag": {
     "description": "#2573 purchases"
@@ -25542,7 +25640,7 @@
   "refusalSessionEngagementOverlap": "Esta persona ya tiene un vínculo de este tipo en esas fechas",
   "refusalSessionEngagementRooms": "Una sala de este vínculo ya no se usa aquí. Elija de nuevo sus salas.",
   "refusalSessionEntryChanged": "Esta entrada del horario se ha cambiado mientras tanto: vuelva a abrirla.",
-  "refusalSessionFeeBillApproved": "El documento de esta liquidación ya está aprobado. Registre primero una nota de abono del proveedor y después vincule la factura",
+  "refusalSessionFeeBillApproved": "El documento de esta liquidación está pagado o abonado en parte y por eso se mantiene. Registre primero una nota de abono del proveedor y después vincule la factura",
   "refusalSessionFeeConfirmed": "Esta liquidación está confirmada. Corríjala en la siguiente",
   "refusalSessionFeeCorrectedElsewhere": "Otra liquidación abierta ya corrige esta sesión",
   "refusalSessionFeeEntry": "Compruebe el importe, las fechas y el texto",
@@ -25559,6 +25657,7 @@
   "refusalSessionFeeSupplierArchived": "Este proveedor está archivado. Restáurelo primero",
   "refusalSessionFeeToSettle": "Algunas sesiones de este período aún no están cerradas o no tienen contrato ni honorarios. Resuélvalas, o déjelas para una liquidación posterior",
   "refusalSessionFeeUnknown": "Esto ya no está aquí. Abra de nuevo los honorarios y elija otra vez",
+  "refusalSessionFeeWithdrawalRight": "El documento de esta liquidación está aprobado. Solo quien puede aprobar gastos puede retirarlo en favor de la factura. No se ha cambiado nada",
   "refusalSessionFreezeOverlap": "Estas fechas se solapan con una congelación del mismo bono.",
   "refusalSessionFreezePast": "Una congelación empieza hoy o más tarde.",
   "refusalSessionFreezeRefused": "Este bono no se puede congelar para estas fechas.",
@@ -29306,6 +29405,9 @@
   "sessionFeeEnd": "Terminar los honorarios",
   "sessionFeeEndHint": "Una liquidación confirmada usó estos honorarios hasta el {day}. Puede terminarlos y fijar otros a partir de entonces.",
   "sessionFeeEveryService": "Todos los servicios",
+  "sessionFeeExchangeAhead": "Si vincula la factura del proveedor, la factura aprobada se anula, siempre que no se haya pagado ni abonado nada de ella. Después aún hay que aprobar la factura vinculada.",
+  "sessionFeeExchangeRight": "Usted no puede anular la factura aprobada: debe vincular la nueva alguien que pueda aprobar gastos.",
+  "sessionFeeExchangeWaits": "Esta factura aún debe aprobarse antes de que se deba.",
   "sessionFeeFrom": "desde el {day}",
   "sessionFeeFromTo": "del {from} al {until}",
   "sessionFeeGapCurrency": "pagos en otra moneda",
@@ -29328,6 +29430,9 @@
   "sessionFeeMovedGone": "Quitado: {line}",
   "sessionFeeMovedShort": "La liquidación ha cambiado. Revísela e inténtelo de nuevo.",
   "sessionFeeNoneYet": "Aún no hay liquidación de {month}. Recoge cada sesión impartida por los profesores, con sus honorarios.",
+  "sessionFeeOnConfirmScope": "Vale para todas las personas que enseñan a través de este proveedor",
+  "sessionFeeOnConfirmTitle": "Al confirmar una liquidación de este proveedor",
+  "sessionFeeOnConfirmVat": "Se propone esperar porque este proveedor tiene un número de IVA: su factura indica el IVA, un documento creado por la aplicación no",
   "sessionFeeOpenRoster": "Abrir la asistencia",
   "sessionFeeOpenTeachers": "Abrir los profesores",
   "sessionFeePerHour": "{amount} por hora",
@@ -32525,7 +32630,7 @@
       }
     }
   },
-  "soleDecisionWhat": "{what, select, billApproved{Factura aprobada} billRejected{Factura rechazada} holdReleased{Factura retenida liberada} creditApplied{Nota de crédito aplicada} claimOffset{Reembolso propio compensado} claimPaid{Reembolso propio pagado} paymentReversed{Pago del reembolso propio anulado} billPaid{Factura pagada} billTaxStated{IVA de una factura indicado} requestAccepted{Solicitud propia aceptada} requestDeclined{Solicitud propia rechazada} tillRefund{Dinero devuelto en la caja} cashDifference{Caja cerrada con una diferencia} other{Decidido}}",
+  "soleDecisionWhat": "{what, select, billApproved{Factura aprobada} billRejected{Factura rechazada} holdReleased{Factura retenida liberada} creditApplied{Nota de crédito aplicada} billWithdrawn{Documento retirado en favor de la factura} claimOffset{Reembolso propio compensado} claimPaid{Reembolso propio pagado} paymentReversed{Pago del reembolso propio anulado} billPaid{Factura pagada} billTaxStated{IVA de una factura indicado} requestAccepted{Solicitud propia aceptada} requestDeclined{Solicitud propia rechazada} tillRefund{Dinero devuelto en la caja} cashDifference{Caja cerrada con una diferencia} other{Decidido}}",
   "spaceAlreadyCheckedInHere": "Ya ha fichado aquí. Elija « Fichar la salida » para dejar la plaza.",
   "spaceBackToMe": "Volver a Yo",
   "spaceBlockedByYou": "Ya tiene este espacio para ese periodo.",
@@ -35797,7 +35902,7 @@
     }
   },
   "supportTitle": "Detalles de soporte",
-  "symbolHint": "Una marca redonda de una o dos letras sobre un color, única de este espacio — o use una foto abajo.",
+  "symbolHint": "Una o dos letras sobre un color que ninguna otra empresa tiene. Se muestran mientras no hay imagen.",
   "@symbolHint": {
     "description": "workspace symbol"
   },
@@ -35805,23 +35910,23 @@
   "@symbolLetters": {
     "description": "workspace symbol"
   },
-  "symbolLettersRule": "Use una o dos letras o dígitos para el símbolo.",
+  "symbolLettersRule": "Use una o dos letras o dígitos para el icono.",
   "@symbolLettersRule": {
     "description": "workspace symbol"
   },
-  "symbolSaveFailed": "No se pudo guardar el símbolo. No cambió nada.",
+  "symbolSaveFailed": "No se pudieron guardar las letras. No cambió nada.",
   "@symbolSaveFailed": {
     "description": "workspace symbol"
   },
-  "symbolSaved": "Símbolo guardado.",
+  "symbolSaved": "Letras guardadas.",
   "@symbolSaved": {
     "description": "workspace symbol"
   },
-  "symbolTaken": "Otro espacio ya usa estas letras en este color. Elija otro color u otras letras — o use una foto.",
+  "symbolTaken": "Otra empresa ya usa estas letras en este color. Elija otro color u otras letras — o use una imagen.",
   "@symbolTaken": {
     "description": "workspace symbol"
   },
-  "symbolTitle": "Símbolo",
+  "symbolTitle": "Letras",
   "@symbolTitle": {
     "description": "workspace symbol"
   },

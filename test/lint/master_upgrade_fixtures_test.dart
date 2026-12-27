@@ -95,6 +95,14 @@ final class _Owed extends _Proof {
 
 /// Every migration from [_floor] on that changes a master's shape and writes its rows, and what proves it.
 const Map<String, _Proof> _shapeChanges = {
+  // the fees of a month that was closed or handed out keep their posting
+  '1457_provider_fee_vat.sql': _Fixture(
+    'supabase/tests/database/1457_provider_fee_vat.sql',
+  ),
+  '1456_teacher_invoice_replaces_bill.sql': _NoOwnerRows(
+    'one empty column on the suppliers, the choice whether a confirmed fee statement writes a bill, where empty means the '
+    'setting of the business as before; the only write is the save of a fee, which sets it when a person chose',
+  ),
   '1450_one_place.sql': _NoOwnerRows(
     'two empty columns on the storage places, where one stands, and a check of the class rooms that lets a meeting room pass '
     'as well, so every row that exists passes it; the writes are the save of a storage place and the deletion of a place',

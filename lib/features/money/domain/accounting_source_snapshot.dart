@@ -5,6 +5,7 @@ import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import '../../../core/data/read_provenance.dart';
 import '../../../core/time/business_day.dart';
 import 'invoice_match_row.dart';
+import 'purchase_withdrawal.dart';
 
 /// Why a fiscal source was not accepted. None of them is a smaller file:
 /// the export stops and says which.
@@ -46,12 +47,14 @@ typedef SourcePurchaseLine = ({
 
 /// #2587 — an approved purchase document of the period (a supplier bill, a
 /// credit note or a member's receipt), read in the same snapshot as the
-/// sales side, with its lines.
+/// sales side, with its lines. [withdrawal] is set on a bill that gave way to
+/// the supplier's invoice and on the document that withdraws it.
 typedef SourcePurchase = ({
   String id,
   String kind,
   String currency,
   DateTime? dated,
+  PurchaseWithdrawal? withdrawal,
   List<SourcePurchaseLine> lines,
 });
 
@@ -359,6 +362,7 @@ SourcePurchase _purchase(JsonReader row) {
     kind: row.string('kind'),
     currency: row.string('currency'),
     dated: dated == null ? null : DateTime.parse(dated),
+    withdrawal: PurchaseWithdrawal.ofDocument(row),
     lines: row.objects(
       'lines',
       (l) => (

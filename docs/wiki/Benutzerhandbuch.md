@@ -396,6 +396,7 @@ Sie möchten an einer Stelle sehen, was als Nächstes kommt, was auf Sie wartet 
 - Gehören Sie zu mehreren Betrieben, nennt **Wartet auf Sie** auch jeden Betrieb, in dem etwas auf Sie wartet: wie viel zu entscheiden ist und seit wann. **Öffnen** führt zur Liste dieses Betriebs. Ein Testbetrieb ist so benannt und steht zuletzt.
 - Die Zahl bei einem Ort zählt, was dort auf Sie wartet. Ein Ort, an dem Ihre Anfrage noch offen ist, zeigt **Anfrage gesendet · wartet auf eine Antwort** statt Ihrer Rolle.
 - Ein Ort auf einem anderen Server steht unter dem Namen dieses Servers und öffnet sich auf ihm, mit Ihrem dortigen Konto.
+- Ein Betrieb steht in einem Quadrat mit runden Ecken, eine Person in einem Kreis. Ein Betrieb auf einem anderen Server zeigt nur die ersten Buchstaben seines Namens, nie sein Bild (siehe [Symbol des Betriebs](#symbol-des-betriebs)).
 
 **Siehe auch:** [Ihre Orte ordnen](#ihre-orte-ordnen) · [Profile: ein Konto, mehrere Spaces](#profile-ein-konto-mehrere-spaces)
 
@@ -3881,7 +3882,9 @@ Ein Lieferant, der auch eines Ihrer Mitglieder oder einer Ihrer Rechnungskunden 
 
 Ein Lieferant oder eine Lehrkraft mit eigenem Unternehmen bei DesKilo kann auch mit diesem Unternehmen verknüpft werden, mit dessen Zustimmung. Der Datensatz oder das Blatt der Lehrkraft zeigt es dann unter **Verknüpftes Unternehmen**: siehe [Mit einem verknüpften Unternehmen arbeiten](#mit-einem-verknüpften-unternehmen-arbeiten).
 
-Ist die Verknüpfung einer Lehrkraft mit ihrem Unternehmen bestätigt, können Sie diesem Unternehmen auch erlauben, die von der Lehrkraft bei Ihnen gehaltenen Kurse zu lesen, um Ihnen Rechnungen zu stellen: Schalten Sie an der Verknüpfung der Lehrkraft **Gehaltene Kurse und ihre Stunden mit …** ein. Gelesen wird Monat für Monat jeder gehaltene Kurs (beendet und nicht abgesagt) mit Tag, Zeiten und Leistung sowie die Stunden insgesamt; sonst nichts von Ihrem Unternehmen: kein Raum, keine Teilnehmenden, kein Preis. Schalten Sie es aus, um die Freigabe zurückzunehmen. Im Unternehmen der Lehrkraft erscheinen die Kurse in Ihrem Datensatz als Rechnungskunde unter **Für diesen Kunden gehaltene Kurse**, sobald dieser Kunde mit Ihrem Unternehmen verknüpft ist.
+Ist die Verknüpfung einer Lehrkraft mit ihrem Unternehmen bestätigt, können Sie diesem Unternehmen auch erlauben, die von der Lehrkraft bei Ihnen gehaltenen Kurse zu lesen, um Ihnen Rechnungen zu stellen: Schalten Sie an der Verknüpfung der Lehrkraft **Gehaltene Kurse und ihre Stunden mit …** ein. Gelesen wird Monat für Monat jeder abgeschlossene, für das Unternehmen gehaltene Kurs mit Tag, Zeiten und Leistung sowie die Stunden insgesamt; sonst nichts von Ihrem Unternehmen: kein Raum, keine Teilnehmenden, kein Preis. Schalten Sie es aus, um die Freigabe zurückzunehmen. Im Unternehmen der Lehrkraft erscheinen die Kurse in Ihrem Datensatz als Rechnungskunde unter **Für diesen Kunden gehaltene Kurse**, sobald dieser Kunde mit Ihrem Unternehmen verknüpft ist.
+
+Für ein Unternehmen gehalten sind die Kurse, die die Lehrkraft in einem Tätigkeitsverhältnis mit diesem Unternehmen als Lieferant gegeben hat, innerhalb der Tage dieses Tätigkeitsverhältnisses. Dafür braucht es zweierlei: im Datensatz der Lehrkraft unter **Tätigkeitsverhältnisse** ein Tätigkeitsverhältnis mit diesem Lieferanten, und im Datensatz des Lieferanten dessen eigene Verknüpfung mit dem Unternehmen. Fehlt eines davon, sagt die Verknüpfung der Lehrkraft, was fehlt, mit dem Weg dorthin, und das Unternehmen liest, dass es noch kein Tätigkeitsverhältnis gibt. Der Schalter beginnt mit dem heutigen Tag und zeigt **Geteilt ab …**; unter **Erster geteilter Tag** geben Sie einen früheren Tag ein und wählen **Speichern**. Eine Freigabe aus der Zeit, als noch kein Tag gewählt werden konnte, zählt ab dem Tag, an dem die Verknüpfung bestätigt wurde. Eine beendete und neu angelegte Verknüpfung teilt nichts, bis Sie es wieder einschalten.
 
 <!-- anchor: user.money.customers.billing -->
 ### Rechnungskunden
@@ -3940,7 +3943,7 @@ Wenn ein Kunde, ein Lieferant oder eine Lehrkraft von Ihnen ein Unternehmen ist,
 - **Schreiben.** **Schreiben** im Datensatz schickt eine Nachricht an die Person, die der Verknüpfung zugestimmt hat. Auch das Menü einer Rechnung, eines Auftrags oder einer Lieferantenrechnung hat es; die Nachricht beginnt dann mit der Nummer des Dokuments.
 - **Geschäfte mit diesem Kunden.** Der Datensatz eines Kunden zeigt **Schuldet** (noch offen, vor nicht zugeordneten Zahlungen), **Offene Aufträge** (Entwürfe und bestätigte) und **Neu**; damit beginnen Sie ein Angebot, einen Auftrag oder eine Rechnung für diesen Kunden.
 - **Bestellungen eines verknüpften Unternehmens.** An der Verknüpfung eines Kunden oder Lieferanten übernimmt ein Schalter von selbst, was dieses Unternehmen zu Bestellungen sendet. Er ist anfangs ausgeschaltet: siehe [Von selbst übernehmen, was ein verbundener Betrieb sendet](#von-selbst-übernehmen-was-ein-verbundener-betrieb-sendet).
-- **Was Sie mieten.** Führt ein Unternehmen Sie als verknüpften Kunden, zeigt **Verknüpfte Unternehmen** unter **Was Sie bei verknüpften Unternehmen mieten** jeden Platz, die Zeit und was berechnet wurde. Dafür brauchen Sie das Recht, Einkäufe zu verwalten.
+- **Was Sie mieten.** Führt ein Unternehmen Sie als verknüpften Kunden, zeigt **Verknüpfte Unternehmen** unter **Was Sie bei verknüpften Unternehmen mieten** jeden Platz, der als Vermietung gebucht ist oder für den Miete berechnet wurde, mit der Zeit und dem Betrag, ab dem Tag, an dem die Verknüpfung bestätigt wurde. Dafür brauchen Sie das Recht, Einkäufe zu verwalten.
 - Zum Anfragen brauchen Sie für einen Kunden das Recht, Rechnungskunden zu verwalten, für einen Lieferanten das für Einkäufe und für eine Lehrkraft das für Leistungen.
 - Ein vertippter, benutzter, abgelaufener oder widerrufener Code wird mit denselben Worten abgelehnt. Eine erneute Anfrage nach einer verlorenen Antwort fragt nur einmal; nach einer Ablehnung nehmen Sie einen neuen Code.
 - Jede Seite beendet die Verknüpfung mit **Verknüpfung beenden**. Deren Angaben, das Schreiben aus dem Datensatz und die Liste des Gemieteten enden dann. Ihre Datensätze und Dokumente bleiben.
@@ -5473,6 +5476,28 @@ Sie vermieten eine Etage, ein Büro, einen Tisch oder einen Platz Ihres Unterneh
 - Mit **Vermieten und abrechnen** kommen bei einer wiederholten Vermietung die Termine im Monat des ersten Termins auf die Rechnung. Spätere Termine warten: Sobald ihr Tag gekommen ist, steht der Kunde in der [Rechnungsstellung](https://fdittgen-png.github.io/deskilo/#/invoices) unter **Zu tun**.
 - **Kommende Vermietungen** zeigt die ab jetzt vermieteten Plätze; tippen Sie auf eine, um sie zu stornieren. Für eine andere Zeit oder einen anderen Platz stornieren Sie sie und vermieten den Platz neu. **Wir mieten** auf derselben Seite enthält, was Sie von anderen mieten: den Mietvertrag der Räumlichkeiten und die gemieteten Etagen.
 
+<!-- anchor: user.space.place-page -->
+### Alles zu einem Ort
+
+**Zielgruppe:** Alle
+
+Sie möchten wissen, wofür ein Raum, ein Saal, ein Zimmer, ein Tisch, ein Besprechungsraum, eine Etage oder ein ganzer Standort genutzt wird und was dort als Nächstes ist.
+
+**Schritte**
+
+1. Tippen Sie auf dem Plan auf den Ort und dann auf **Alles zu diesem Ort**. Derselbe Weg steht neben einem Kursraum, einem Lagerplatz, einem Ort eines Mietvertrags und einem Standort.
+2. Oben stehen der Standort, die Etage und der Raum, in dem der Ort liegt; tippen Sie darauf, um deren Seite zu öffnen.
+3. **Wofür er genutzt wird** hat eine Zeile je Nutzung, in wenigen Worten: **Buchungen**, **Kurse**, **Vermietet**, **Waren an diesem Ort**, **Kasse**, **Mietvertrag** und **Anteil an den Kosten**. Tippen Sie auf eine Zeile, um die Seite dahinter zu öffnen.
+4. **Was hier als Nächstes ist** nennt die nächsten Buchungen und Kurse der kommenden zwei Wochen.
+5. Wählen Sie unter **Auch für etwas anderes nutzen** zum Beispiel **Hier Kurse geben** oder **Hier Waren lagern**. Das Formular öffnet sich mit diesem Ort.
+
+**Gut zu wissen**
+
+- Sie sehen nur die Zeilen, deren Seite Sie selbst öffnen dürfen. Fehlt eine Zeile, heißt das nicht, dass der Ort nicht dafür genutzt wird.
+- Was im Ort liegt, zählt mit. Was für die ganze Etage oder den ganzen Standort gilt, wird mit deren Namen genannt, zum Beispiel ein Mietvertrag „(für Erdgeschoss)“.
+- Die Seite hat eine eigene Adresse: Sie können sie kopieren oder als Lesezeichen speichern. Wer sie öffnet, sieht, was er sehen darf.
+- Ein einzelner Platz und ein Parkplatz haben keine eigene Seite; tippen Sie auf dem Plan darauf.
+
 <!-- anchor: user.space.editor.seat -->
 ### Einen Platz einrichten
 
@@ -5866,6 +5891,7 @@ Sie führen ein Studio, eine Praxis oder einen Salon statt eines Coworking-Space
 - **Laden** ist für einen Betrieb, der Ware einkauft, lagert und verkauft. Er lässt die Platzbuchung aus und schlägt das Lager vor (Wareneingang, Ausbuchen, Chargen nach Datum, Meldebestände), Leistungen als Katalog, Einkäufe und Bestellungen. Außerdem wählen Sie die **Art des Ladens** – Lebensmittelgeschäft, Bäckerei, Metzgerei, Blumenladen, Späti, Großhandel oder anderer Laden: Sie ändert Wörter und Beispiele, nie das Verhalten der App. Wenn Sie nach Gewicht verkaufen, schalten Sie in den Lagereinstellungen **Ware wird nach Gewicht verkauft** ein; ein neuer Artikel wird dann in Kilogramm vorgeschlagen. Die Kasse (**Kassenbelege**, **Kassensitzungen und Tagesabschluss**) wird jedem Laden vorgeschlagen und in Frankreich, Deutschland und Spanien eingeschaltet, den Ländern, für die die App eine Kasse hat; RFID-Tags werden angeboten, nie vorgeschlagen.
 - **Verein** ist für einen Klub, einen Verein oder eine Genossenschaft. Orte bleiben ausgeschaltet; vorgeschlagen werden ein Beitrag je Mitglied, Rechnungen, Einkäufe, Nachrichten, Dokumente und Ereignisse. Eine Ausgabe oder eine Zahlung wartet auf eine Entscheidung; wer allein ist, entscheidet allein.
 - Me nennt die Art, die jedes Ihrer Geschäfte gewählt hat, neben Land und Währung.
+- Derselbe Abschnitt hat die Zeile **Symbol des Betriebs**, ein Bild oder Buchstaben neben seinem Namen: siehe [Symbol des Betriebs](#symbol-des-betriebs).
 
 **Siehe auch:** [Funktionen](#ganze-prozesse-ein--oder-ausschalten)
 
@@ -6660,7 +6686,10 @@ Ein Honorar ist, was eine freie Lehrkraft für einen Termin oder eine Stunde ver
 
 - Wird nach der Bestätigung eine Zahlung erstattet oder eine Rechnung korrigiert, bleibt die bestätigte Abrechnung, wie sie ist. Die nächste offene nennt die Stunde unter **Stunden mit geändertem Wert**, mit Wert und Honorar damals und jetzt. **Differenz übernehmen** öffnet die ausgefüllte Korrektur; nichts wird korrigiert, bevor Sie sie speichern.
 - Was das Bestätigen bewirkt, legt die Einstellung **Honorare: beim Bestätigen einer Abrechnung** fest: Es entsteht sofort ein Beleg, oder es entsteht keiner und die Rechnung des Lieferanten wird erwartet. Ein hier erstellter Beleg ist Ihre eigene Aufzeichnung und keine Rechnung der Lehrkraft; er weist keine Steuer aus und wird erst geschuldet, wenn eine zweite Person ihn genehmigt hat.
-- Eine Rechnung, die vor der Genehmigung verknüpft wird, tritt an die Stelle des Belegs. Eine, die danach verknüpft wird, wird dazu abgelegt und muss denselben Betrag haben und keine Steuer ausweisen. In beiden Fällen werden die Honorare einmal geschuldet.
+- **Ein Lieferant, eine andere Wahl**: Dort, wo Sie das Honorar festlegen, bestimmt **Beim Bestätigen einer Abrechnung dieses Lieferanten** es für diesen Lieferanten allein: **Beleg zur Genehmigung anlegen** oder **Auf die Rechnung der Lehrkraft warten**. Das gilt für alle, die über ihn unterrichten. Hat der Lieferant eine Umsatzsteuer-Identifikationsnummer, ist das Warten vorgeschlagen, weil seine Rechnung die Umsatzsteuer ausweist und ein hier erstellter Beleg nicht.
+- Die Rechnung des Lieferanten tritt an die Stelle des hier erstellten Belegs, auch wenn dieser schon genehmigt ist, solange nichts darauf gezahlt oder gutgeschrieben wurde. Der genehmigte Beleg wird dann zurückgezogen: **Einkäufe** zeigt ihn als durch die Rechnung ersetzt, eine **Rücknahme einer Rechnung** mit dem Datum von heute nimmt ihn in den Büchern zurück, und kein früherer Monat ändert sich. Die Rechnung muss noch genehmigt werden, bevor sie geschuldet wird. In beiden Fällen werden die Honorare einmal geschuldet.
+- Einen genehmigten Beleg zurückzuziehen erfordert die Berechtigung **Ausgaben genehmigen**. Haben Sie die Rechnung selbst erfasst, verknüpft sie eine andere Person mit dieser Berechtigung, es sei denn, Ihr Betrieb lässt Sie allein entscheiden.
+- Ein Beleg, auf den etwas gezahlt oder gutgeschrieben wurde, bleibt bestehen. Eine Rechnung über den noch geschuldeten Betrag, die keine Steuer ausweist, wird dazu abgelegt; jede andere wird abgelehnt. Wurde eine Zahlung versehentlich erfasst, buchen Sie sie am Beleg zurück und verknüpfen Sie die Rechnung noch einmal. Sonst nimmt eine Gutschrift des Lieferanten zurück, was zu viel ist, und eine weitere Rechnung ergänzt, was fehlt.
 - **Die Beträge weichen ab**: Lautet die Rechnung auf einen anderen Betrag, sehen Sie beide und die Differenz. Nehmen Sie sie an, wird die Rechnung geschuldet; gehen Sie zurück, ändert sich nichts. Wird eine verknüpfte Rechnung später geändert, zeigt die Abrechnung die Differenz: Korrigieren Sie den Beleg, solange er nicht genehmigt ist, oder übernehmen Sie die Differenz als Anpassung in die nächste Abrechnung.
 - Wurde der Beleg abgelehnt, wird durch ihn nichts geschuldet: Tippen Sie auf **Beleg neu erstellen**, oder verknüpfen Sie eine andere Rechnung.
 - Ein bestätigter Monat bleibt, wie er ist. Tippen Sie in der nächsten Abrechnung auf **Frühere Stunde korrigieren**, wählen Sie die Stunde und geben Sie das richtige Honorar ein: Nur der fehlende oder zu viel gezahlte Betrag kommt dort hinzu.
@@ -7018,7 +7047,7 @@ Sie möchten, dass die App Ihre Farbe trägt. Wählen Sie eine, und die App leit
 - Unter **Raumfarben** können Sie bis zu acht eigene Farben für die Räume auf dem Plan hinzufügen.
 - Das DesKilo-Zeichen, die Farben der Platzzustände und das Band, das sagt, ob ein Space echt oder ein Test ist, werden nie umgestaltet.
 
-**Siehe auch:** [Muster](#muster) · [Symbol und Emblem](#symbol-und-emblem)
+**Siehe auch:** [Muster](#muster) · [Symbol des Betriebs](#symbol-des-betriebs)
 
 <!-- anchor: user.workspace.settings.pattern -->
 ### Muster
@@ -7042,27 +7071,32 @@ Sie möchten, dass sich Ihr Space leicht von den anderen unterscheiden lässt, d
 **Siehe auch:** [Farben](#farben)
 
 <!-- anchor: user.workspace.settings.branding -->
-### Symbol und Emblem
+### Symbol des Betriebs
 
 **Zielgruppe:** Inhaber · Administrator:in mit Berechtigung
 
-Sie möchten ein kleines Zeichen, das für den Space steht: Buchstaben auf einer Farbe oder Ihr eigenes Logo.
+Sie möchten, dass man auf einen Blick sieht, welcher Betrieb gemeint ist. Jeder Betrieb hat ein einziges Symbol: sein Bild, oder ein bis zwei Buchstaben auf einer Farbe, oder, solange nichts gewählt ist, die ersten Buchstaben seines Namens.
 
-<p><img src="images/user-workspace-settings-colours--branding.de.b254ff59b.jpg" width="280"></p>
+<p><img src="images/user-workspace-settings-branding.de.bc048e278.jpg" width="280"></p>
 
 **Schritte**
 
-1. Öffnen Sie [Farben](https://fdittgen-png.github.io/deskilo/#/settings/colours) und gehen Sie zu **Symbol**.
-2. Geben Sie ein oder zwei **Buchstaben** ein, wählen Sie eine Farbe und tippen Sie auf **Speichern**.
-3. Tippen Sie unter **Emblem** auf **Bild auswählen**, um Ihr Logo hinzuzufügen. **Entfernen** nimmt es weg.
+1. Öffnen Sie [Workspace](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=business), Abschnitt **Betrieb**, und tippen Sie auf **Symbol des Betriebs**. Der Schritt **Name, Land und Zeitzone** des [Einrichtungsleitfadens](#ein-unternehmen-mit-der-einrichtungsführung-der-app-einrichten) hat dieselbe Zeile, und [Farben](https://fdittgen-png.github.io/deskilo/#/settings/colours) hat dieselbe Auswahl weiter unten.
+2. Für ein Bild gehen Sie zu **Bild**, tippen auf **Bild auswählen** und nehmen ein Logo oder ein Foto.
+3. **Quadrat festlegen** öffnet sich. Ziehen Sie das Bild oder bewegen Sie es mit den Pfeiltasten und ändern Sie die **Größe des Bildes**, bis das Quadrat das Wichtige zeigt. Für ein breites Logo schalten Sie **Ganzes Bild zeigen, mit Rand daneben** ein. Darunter sehen Sie das Symbol in drei Größen, **Hell** und **Dunkel**. Tippen Sie auf **Dieses Bild verwenden**.
+4. Für Buchstaben geben Sie unter **Buchstaben** einen oder zwei ein, tippen auf eine Farbe und dann auf **Speichern**.
+5. **Entfernen** nimmt das Bild oder die Buchstaben wieder weg. **Fertig** schließt das Formular.
+
+<p><img src="images/user-workspace-settings-branding-square.de.bc048e278.jpg" width="280"></p>
 
 **Gut zu wissen**
 
-- Buchstaben auf einer Farbe sind in einem Workspace einmalig. Hat ein anderer Space schon dieselben, bittet die App Sie, die Farbe oder die Buchstaben zu ändern.
-- Das Emblem steht im Menü unter dem Namen der App und während jemand diesen Space öffnet. Es wird höchstens 512 Pixel breit neu gezeichnet, und die eigenen Angaben des Fotos, etwa wo es aufgenommen wurde, werden nicht behalten.
-- Das Emblem ersetzt nie das DesKilo-Logo.
+- Das Bild geht den Buchstaben vor, und die Buchstaben gehen den ersten Buchstaben des Namens vor. Sie können beides wählen: Ist das Bild entfernt, sind Ihre Buchstaben wieder da.
+- Das Symbol steht neben dem Namen in [Meine Orte](https://fdittgen-png.github.io/deskilo/#/me/spaces), dort, wo Sie von einem Betrieb zum anderen wechseln, in Nachrichten und bei Buchungen, Terminen und Kursen. Das Menü zeigt das Bild auch unter dem Namen des Betriebs. Es ersetzt nie das DesKilo-Logo.
+- Ein Betrieb ist immer ein Quadrat mit runden Ecken, eine Person ein Kreis. Das Symbol hilft, Betriebe auseinanderzuhalten; es beweist nichts darüber, wer ein Betrieb ist.
+- Zwei Betriebe haben nie dieselben Buchstaben auf derselben Farbe: Die App bittet dann um andere. Wer nicht zum Betrieb gehört, sieht nur die ersten Buchstaben seines Namens. Die eigenen Angaben eines Fotos, etwa wo es aufgenommen wurde, werden nicht behalten.
 
-**Siehe auch:** [Farben](#farben)
+**Siehe auch:** [Farben](#farben) · [Meine Orte](#ich-ihr-tag-und-ihre-orte)
 
 <!-- anchor: user.workspace.settings.desk-transparency -->
 ### Tisch-Transparenz
@@ -10036,6 +10070,7 @@ Was Sie an der Kasse verkaufen, wird hier noch nicht mitgeprüft. Neben dem Erge
 - Fünf Teile werden geprüft: **Kundensalden**, **Buchungen**, **Zahlungen über Anbieter**, **Laufende Prüfungen** und **An die Buchhaltung gesendet**. Der Zeitraum geht nur auf, wenn alle fünf aufgehen.
 - **Nicht geprüft** heißt, dass ein Teil nicht gelesen werden konnte. Es heißt nie, dass der Teil stimmt. Führen Sie die Prüfung erneut aus oder wählen Sie einen kürzeren Zeitraum.
 - **Bekannt und richtig** zeigt, was ungewöhnlich aussieht und stimmt, etwa eine Steuer, die zu einem anderen Monat gehört.
+- **Zu klären** zeigt, was jemand wählen oder erfragen muss, etwa einen Zahlungsanbieter, für dessen Gebühren noch nichts gewählt ist. Es zählt nicht als Abweichung.
 - **Nicht festgehalten** neben **An die Buchhaltung gesendet** heißt, dass Buchungszeiträume und Buchhaltungssysteme ausgeschaltet sind. Das ist eine Einstellung, kein Fehler.
 - Die Prüfung nennt auch eine Rechnung, wenn in einem abgeschlossenen Zeitraum ein anderer Zahlungseingang steht, als die Zahlungen dieser Tage ergeben. Sie entscheiden: Öffnen Sie den Zeitraum mit einem Grund wieder und exportieren Sie ihn erneut, oder lassen Sie die Abweichung von Ihrer Buchhaltung in einem offenen Zeitraum buchen. Zu viel im abgeschlossenen Zeitraum: Kunden im Soll, Bank im Haben. Zu wenig: umgekehrt.
 - Eine Zahlung, die Sie erst nach dem Abschluss ihres Monats genehmigen, wird am Tag der Genehmigung gebucht. Ihr Text in den Büchern nennt den Tag, an dem das Geld eingegangen ist.
@@ -10097,7 +10132,7 @@ Sie führen die Bücher in DesKilo, oder Ihr Steuerberater führt sie, und Sie m
 
 **Schritte**
 
-1. Öffnen Sie [Buchhaltung](https://fdittgen-png.github.io/deskilo/#/money/accounting/chart) unter **Kasse und Buchhaltung** oder über die Karte auf der Seite **Stammdaten**. Die Seite zeigt drei Schritte mit ihrem Stand und öffnet beim ersten offenen. Bei mehreren Standorten wählen Sie den Standort in der Leiste.
+1. Öffnen Sie [Buchhaltung](https://fdittgen-png.github.io/deskilo/#/money/accounting/chart) unter **Kasse und Buchhaltung** oder über die Karte auf der Seite **Stammdaten**. Die Seite zeigt vier Schritte mit ihrem Stand und öffnet beim ersten offenen. Bei mehreren Standorten wählen Sie den Standort in der Leiste.
 2. Beantworten Sie **Wer führt Ihre Bücher?**: **Ich selbst, hier** oder **Mein Steuerberater**. Aussteller, Währung und Jahresbeginn sind ausgefüllt; **Ändern** zeigt sie. **Ich selbst, hier** legt auch die vorgeschlagenen Konten an.
 3. Unter **Konten** legen Sie ein Konto an oder tippen eines an, um es zu bearbeiten. Unter **Buchungsarten** tippen Sie neben einer Art auf **Ändern**, wählen das Konto und den Tag, ab dem es gilt, und speichern.
 4. Unter **Journale und Export** tippen Sie auf eine Datei. Kann eine Datei nicht erstellt werden, steht der Grund daneben, mit einer Schaltfläche zum passenden Schritt.
@@ -10109,6 +10144,31 @@ Sie führen die Bücher in DesKilo, oder Ihr Steuerberater führt sie, und Sie m
 - Es wird kein Journal geschrieben, solange die Bücher keinen Beleg des Jahres enthalten: Die Seite sagt, wie viele fehlen.
 - Sobald eine Buchungsart ein Konto benutzt, bleiben Nummer, Typ und Buchungen unverändert. Ein Konto ohne Buchungsart lässt sich entfernen.
 - Eine Änderung gilt ab ihrem Tag und schreibt nichts Früheres um.
+
+<!-- anchor: user.money.accounting.provider-fees -->
+### Gebühren der Zahlungsanbieter
+
+**Zielgruppe:** Inhaber · Abrechnungsadministrator:in
+
+Ein Zahlungsanbieter behält von jeder Zahlung eine Gebühr ein. Sie geben einmal je Anbieter an, wie diese Gebühr besteuert wird, und die Bücher folgen.
+
+**Schritte**
+
+1. Öffnen Sie [Buchhaltung](https://fdittgen-png.github.io/deskilo/#/money/accounting/chart) und wählen Sie **Gebühren der Zahlungsanbieter**. Ein Anbieter ohne Wahl zeigt **Offen**.
+2. Tippen Sie auf den Anbieter und wählen Sie eine der drei Arten. Welche gilt, steht im Vertrag oder auf der Rechnung des Anbieters.
+3. Prüfen Sie den Tag unter **Gilt ab** und speichern Sie. Die App schlägt den ersten Tag mit offenen Büchern vor.
+
+**Gut zu wissen**
+
+- **Leistung aus dem Ausland, Umsatzsteuer schulden wir**: Die Umsatzsteuer kommt zur Gebühr hinzu, wird geschuldet und abgezogen.
+- **Mit Umsatzsteuer auf der Rechnung des Anbieters**: Die Umsatzsteuer ist in der Gebühr enthalten. Aufwand ist die Gebühr ohne die Umsatzsteuer.
+- **Ohne Umsatzsteuer**: Die ganze Gebühr ist Aufwand.
+- Ein Geschäft, das keine Umsatzsteuer berechnet, bucht jede Gebühr ohne Umsatzsteuer als Aufwand, gleich was gewählt ist. Beginnt oder endet die Umsatzsteuerpflicht, folgt jede Gebühr dem Stand ihres eigenen Tages.
+- Bis Sie wählen, gilt die Gebühr als Leistung aus dem Ausland, und die Prüfung eines Zeitraums nennt den Anbieter.
+- Eine spätere Wahl lässt die früheren Tage, wie sie sind. Ein Tag in oder vor einem abgeschlossenen Zeitraum wird abgelehnt. Monate, die abgeschlossen oder exportiert waren, bevor es diese Wahl gab, behalten ihre Zahlen.
+- Gebühren in einer anderen Währung als der Ihrer Bücher werden nicht gebucht. Die Prüfung eines Zeitraums nennt den Anbieter und den Betrag.
+
+**Siehe auch:** [Geht der Zeitraum auf?](#geht-der-zeitraum-auf) · [Die Buchhaltung](#die-buchhaltung)
 
 <!-- anchor: user.invoicing.records-location -->
 ### Wo die Aufzeichnungen aufbewahrt werden

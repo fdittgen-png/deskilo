@@ -36,6 +36,18 @@
   "@settingChoiceSessionsFeeOnConfirmAwait": {
     "description": "the choice await of the setting sessions.fee_on_confirm"
   },
+  "sessionFeeOnConfirmTitle": "When a statement of this supplier is confirmed",
+  "@sessionFeeOnConfirmTitle": {
+    "description": "above the choice, on the sheet of a fee, of whether a confirmed statement of the supplier writes a bill or waits for the invoice"
+  },
+  "sessionFeeOnConfirmVat": "Waiting is proposed because this supplier has a VAT number: their invoice states the VAT, a bill the app writes does not",
+  "@sessionFeeOnConfirmVat": {
+    "description": "why waiting for the invoice is chosen before anybody chose"
+  },
+  "sessionFeeOnConfirmScope": "This holds for everybody who teaches through this supplier",
+  "@sessionFeeOnConfirmScope": {
+    "description": "whom the choice about the bills of a supplier is for"
+  },
   "refusalSessionFeeUnknown": "This is no longer here. Open the fees again and choose once more",
   "@refusalSessionFeeUnknown": {
     "description": "refusal DKO18 a rule, engagement, service, supplier, teacher, statement, line or invoice that is not of this business"
@@ -96,7 +108,11 @@
   "@refusalSessionFeeInvoiceApproved": {
     "description": "refusal DKO18 document_approved"
   },
-  "refusalSessionFeeBillApproved": "The bill of this statement is already approved. Record a credit note of the supplier for it first, then link the invoice",
+  "refusalSessionFeeWithdrawalRight": "The bill of this statement is approved. Only somebody who may approve expenses can withdraw it for the invoice. Nothing was changed",
+  "@refusalSessionFeeWithdrawalRight": {
+    "description": "refusal DKO18 withdrawal_right: linking the invoice would withdraw an approved bill"
+  },
+  "refusalSessionFeeBillApproved": "A part of the bill of this statement is paid or credited, so it stays. Record a credit note of the supplier for it first, then link the invoice",
   "@refusalSessionFeeBillApproved": {
     "description": "refusal DKO18 approved_without_tax, approved_other_amount, two_payables"
   },

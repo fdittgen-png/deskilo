@@ -18,6 +18,7 @@ import '../../../core/ui/me_kit/me_says.dart';
 import '../../../core/ui/me_kit/me_tokens.dart';
 import '../../../core/ui/row_sign.dart';
 import '../../../core/ui/server_label.dart';
+import '../../workspace/presentation/widgets/workspace_avatar.dart';
 import '../../workspace/providers/workspace_directory_providers.dart';
 import '../domain/audience_space.dart';
 import '../domain/visibility.dart';
@@ -135,7 +136,7 @@ class _AudienceSheetState extends ConsumerState<AudienceSheet> {
       value: chosen,
       secondary: test
           ? MeFace.sign(Icons.science_outlined, hue: hue)
-          : MeFace.business(audienceSpaceLabel(l10n, space), hue: hue),
+          : BusinessFace(id: id, name: audienceSpaceLabel(l10n, space), here: space?.hostedHere ?? false),
       title: Text(audienceSpaceLabel(l10n, space)),
       subtitle: notes.isEmpty ? null : Text(notes.join(' · ')),
       enabled: enabled,

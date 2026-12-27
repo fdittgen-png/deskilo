@@ -24,7 +24,8 @@ import '../../../core/ui/form_kit.dart';
 import '../../../core/ui/kit/page_bar.dart';
 import '../../money/domain/purchase.dart' show PurchaseSummary;
 import '../../money/providers/business_day_provider.dart' show businessDayProvider;
-import '../../workspace/providers/workspace_providers.dart' show currentWorkspaceProvider;
+import '../../workspace/domain/workspace_permission.dart';
+import '../../workspace/providers/workspace_providers.dart' show currentWorkspaceProvider, myPermissionsProvider;
 import '../application/session_fee_commands.dart';
 import '../domain/session_fee_changes.dart';
 import '../domain/session_fee_worth.dart';
@@ -247,11 +248,10 @@ class _FeeStatementBodyState extends ConsumerState<_FeeStatementBody> {
         ),
       );
     }
-    final makes = ref.watch(feeMakesBillProvider(widget.workspaceId));
+    final rights = ref.watch(myPermissionsProvider);
     final key = (workspaceId: widget.workspaceId, supplierId: widget.supplierId, from: widget.month);
     final bills = ref.watch(unlinkedFeeBillsProvider(key));
     final free = bills.value;
-    final makesBill = makes.value;
     final lines = SessionFeeLines(
       lines: s.lines,
       currency: s.currency,
@@ -263,12 +263,7 @@ class _FeeStatementBodyState extends ConsumerState<_FeeStatementBody> {
     final side = Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        if (!s.confirmed) ...[_acts(s, makesBill: makesBill, bills: bills), const FormGap()],
-        if (makes.hasError)
-          ReadFailureBanner(
-            error: makes.error!,
-            onRetry: () => ref.invalidate(feeMakesBillProvider(widget.workspaceId)),
-          ),
+        if (!s.confirmed) ...[_acts(s, bills: bills), const FormGap()],
         if (bills.hasError)
           ReadFailureBanner(
             error: bills.error!,
@@ -280,7 +275,8 @@ class _FeeStatementBodyState extends ConsumerState<_FeeStatementBody> {
           unlinked: free?.length ?? 0,
           onLink: _busy || free == null ? null : () => _link(s, free),
           onOpenBill: _openBill,
-          onMakeAgain: makesBill != true || _busy
+          mayWithdraw: rights.isEmpty ? null : rights.contains(WorkspacePermission.approveExpenses), // empty while it is read
+          onMakeAgain: !s.makesBill || _busy
               ? null
               : () => _act((_) => _commands.confirm(widget.workspaceId, s, replaceRejected: true)),
         ),
@@ -296,6 +292,7 @@ class _FeeStatementBodyState extends ConsumerState<_FeeStatementBody> {
           const FormGap.large(),
           SessionFeeSettleList(
             workspaceId: widget.workspaceId,
+            supplierId: widget.supplierId,
             currency: s.currency,
             sessions: s.toSettle,
             onSettled: () async {
@@ -338,7 +335,7 @@ class _FeeStatementBodyState extends ConsumerState<_FeeStatementBody> {
   }
 
   /// What a person does with the proposed statement [s].
-  Widget _acts(SessionFeeStatement s, {required bool? makesBill, required AsyncValue<List<PurchaseSummary>> bills}) {
+  Widget _acts(SessionFeeStatement s, {required AsyncValue<List<PurchaseSummary>> bills}) {
     final l10n = context.l10n;
     final running = s.periodEnd.isAfter(ref.watch(businessDayProvider));
     final confirmed = [
@@ -357,12 +354,12 @@ class _FeeStatementBodyState extends ConsumerState<_FeeStatementBody> {
           children: [
             FilledButton(
               key: const ValueKey('fee-confirm'),
-              // what confirming does is said first, so it waits until that is known
-              onPressed: running || _busy || makesBill == null || bills.isLoading
+              // the bills that could be the invoice are named first, so it waits until they are read
+              onPressed: running || _busy || bills.isLoading
                   ? null
                   : () => _confirm(
                       s,
-                      makesBill: makesBill,
+                      makesBill: s.makesBill,
                       bills: switch (bills) {
                         AsyncData(:final value) => value,
                         _ => null,

@@ -20,6 +20,7 @@ import '../../../core/ui/me_kit/me_says.dart';
 import '../../../core/ui/me_kit/me_tokens.dart';
 import '../../../core/ui/scoped_messenger.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../workspace/presentation/widgets/workspace_avatar.dart';
 import '../../workspace/providers/workspace_providers.dart';
 import '../domain/business_capacities.dart';
 import '../domain/personal_workspace_refs.dart';
@@ -48,7 +49,7 @@ class KnownBusinessPeek extends StatelessWidget {
         backgroundColor: MeTokens.none,
         body: MeSheet(
           title: name,
-          face: MeFace.business(name, hue: MeTokens.of(context).sourceHueOf(business.workspaceId)),
+          face: BusinessFace(id: business.workspaceId, name: name, here: false),
           closeKey: const ValueKey('known-business-peek-close'),
           fills: true,
           child: SingleChildScrollView(

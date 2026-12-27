@@ -147,6 +147,28 @@ Affitta un piano, un ufficio, un tavolo o un posto della sua attività a una soc
 - Con **Affitta e fattura**, la fattura di un affitto ripetuto prende le date del mese della prima. Le date successive aspettano: quando arriva il loro giorno, il cliente è sotto **Da fare** in [Fatturazione](app:/invoices).
 - **Affitti in arrivo** mostra gli spazi affittati da ora in poi; ne tocchi uno per annullarlo. Per un altro orario o un altro spazio, lo annulli e affitti di nuovo lo spazio. **Prendiamo in affitto**, nella stessa pagina, riunisce ciò che Lei affitta da altri: il contratto dei locali e i piani in affitto.
 
+<!-- anchor: user.space.place-page -->
+### Tutto su un luogo
+
+**Destinatari:** Tutti
+
+Vuole sapere a cosa serve una sala, una stanza, un ufficio, un tavolo, una sala riunioni, un piano o una sede intera, e che cosa vi succede dopo.
+
+**Passaggi**
+
+1. Sulla pianta, tocchi il luogo e poi **Tutto su questo luogo**. La stessa via si trova accanto a una sala corsi, a un posto di magazzino, a un luogo di un contratto di locazione e a una sede.
+2. In alto ci sono la sede, il piano e la sala in cui si trova; ne tocchi uno per aprire la sua pagina.
+3. **A cosa serve** ha una riga per ogni uso, in poche parole: **Prenotazioni**, **Corsi**, **Dato in affitto**, **Merci conservate qui**, **Cassa**, **Contratto di locazione** e **Quota dei costi**. Tocchi una riga per aprire la pagina relativa.
+4. **I prossimi appuntamenti qui** nomina le prossime prenotazioni e i prossimi corsi delle due settimane a venire.
+5. In **Usarlo anche per altro**, scelga per esempio **Tenere corsi qui** o **Conservare merci qui**. Il modulo si apre con questo luogo già inserito.
+
+**Da sapere**
+
+- Vede solo le righe di cui può aprire la pagina. Una riga che manca non significa che il luogo non serva a quello.
+- Conta anche ciò che si trova nel luogo. Ciò che vale per tutto il piano o tutta la sede è detto con il suo nome, per esempio un contratto «(per Piano terra)».
+- La pagina ha un indirizzo proprio: può copiarlo o salvarlo tra i preferiti. Chi la apre vede ciò che può vedere.
+- Un posto singolo e un posto auto non hanno una pagina propria; li tocchi sulla pianta.
+
 <!-- anchor: user.space.editor.seat -->
 ### Configurare un posto
 
@@ -540,6 +562,7 @@ Gestisce uno studio, un ambulatorio o un salone invece di uno spazio di coworkin
 - **Negozio** è per un’attività che acquista, tiene a magazzino e vende merce. Tiene disattivati i luoghi e propone il magazzino (ricezione, prelievo, lotti per data, punti di riordino), i servizi come catalogo, gli acquisti e gli ordini. Sceglie anche il **tipo di negozio** — alimentari, panificio, macelleria, fiorista, negozio di quartiere, ingrosso o altro negozio: cambia le parole e gli esempi, mai ciò che fa l’app. Se vende a peso, attivi **La merce si vende a peso** nelle impostazioni del magazzino: un nuovo articolo viene allora proposto in chilogrammi. La cassa (**Scontrini di cassa**, **Sessioni di cassa e chiusura della giornata**) è proposta a ogni negozio e attivata in Francia, Germania e Spagna, i paesi in cui l’app ha una cassa; i tag RFID sono offerti, mai proposti.
 - **Associazione** è per un club, un’associazione o una cooperativa. Tiene disattivati i luoghi e propone una quota per membro, le fatture, gli acquisti, i messaggi, i documenti e gli eventi. Una spesa o un pagamento attende una decisione; chi è solo decide da solo.
 - Me indica il tipo che ciascuna delle sue attività ha scelto, accanto al paese e alla valuta.
+- La stessa sezione ha la riga **Icona dell’azienda**, un’immagine o lettere che accompagnano il suo nome: veda [Icona dell’azienda](help:user.workspace.settings.branding).
 
 **Vedi anche:** [Funzioni](help:user.features.processes)
 
@@ -1334,7 +1357,10 @@ Un compenso è ciò che un professionista esterno guadagna per una sessione o pe
 
 - Se dopo la conferma un pagamento viene rimborsato o una fattura corretta, il rendiconto confermato resta com’è. Il successivo aperto indica la sessione sotto **Sessioni con valore cambiato**, con il valore e il compenso di allora e di ora. **Riporta la differenza** apre la rettifica già compilata; nulla viene corretto finché Lei non la salva.
 - L'effetto della conferma si sceglie in **Compensi: alla conferma di un rendiconto**: viene creato subito un documento, oppure non se ne crea nessuno e si attende la fattura del fornitore. Il documento creato qui è una Sua registrazione, non la fattura del professionista; non indica imposte ed è dovuto solo quando una seconda persona lo ha approvato.
-- Una fattura collegata prima dell'approvazione prende il posto del documento. Una collegata dopo vi viene allegata, e deve essere dello stesso importo e non indicare imposte. In entrambi i casi i compensi sono dovuti una volta sola.
+- **Un fornitore, un'altra scelta**: dove imposta il compenso, **Alla conferma di un rendiconto di questo fornitore** lo decide solo per questo fornitore: **Creare il documento da approvare** o **Attendere la fattura dell’insegnante**. Vale per tutti coloro che insegnano tramite lui. Per un fornitore con partita IVA l'attesa è proposta, perché la sua fattura indica l'IVA e un documento creato qui no.
+- La fattura del fornitore prende il posto del documento creato qui, anche quando è già approvato, purché non sia stato pagato o accreditato nulla. Il documento approvato viene allora ritirato: **Acquisti** lo mostra sostituito dalla fattura, un **Ritiro di una fattura** con la data di oggi lo toglie dai libri, e nessun mese precedente cambia. La fattura deve ancora essere approvata prima di essere dovuta. In entrambi i casi i compensi sono dovuti una volta sola.
+- Per ritirare un documento approvato serve l'autorizzazione **Approvare le spese**. Se ha registrato Lei stesso la fattura, la collega un'altra persona con questa autorizzazione, a meno che la Sua attività non Le permetta di decidere da solo.
+- Un documento su cui è stato pagato o accreditato qualcosa resta. Una fattura dell'importo ancora dovuto che non indica imposte vi viene allegata; ogni altra è rifiutata. Se un pagamento è stato registrato per errore, lo storni sul documento e colleghi di nuovo la fattura. Altrimenti una nota di credito del fornitore riprende ciò che è di troppo e un'altra fattura aggiunge ciò che manca.
 - **Gli importi differiscono**: se la fattura ha un altro importo, Lei vede entrambi e la differenza. Se la accetta, è dovuta la fattura; se torna indietro, non cambia nulla. Se una fattura collegata viene modificata in seguito, il rendiconto mostra la differenza: corregga il documento finché non è approvato, oppure riporti la differenza nel prossimo rendiconto come rettifica.
 - Se il documento è stato respinto, non è dovuto nulla: tocchi **Crea di nuovo il documento**, oppure colleghi un'altra fattura.
 - Un mese confermato resta com'è. Sul rendiconto successivo, tocchi **Correggi una sessione precedente**, scelga la sessione e indichi il compenso giusto: vi si aggiunge solo l'importo che manca, o pagato in più.
@@ -1692,7 +1718,7 @@ Vuole che l'app porti il suo colore. Ne scelga uno e l'app ne ricava i temi chia
 - Sotto **Colori delle sale** può aggiungere fino a otto colori suoi per le sale sulla piantina.
 - Il marchio DesKilo, i colori degli stati dei posti e la striscia che dice se uno spazio è reale o di prova non vengono mai ridisegnati.
 
-**Vedi anche:** [Motivo](help:user.workspace.settings.pattern) · [Simbolo ed emblema](help:user.workspace.settings.branding)
+**Vedi anche:** [Motivo](help:user.workspace.settings.pattern) · [Icona dell’azienda](help:user.workspace.settings.branding)
 
 <!-- anchor: user.workspace.settings.pattern -->
 ### Motivo
@@ -1716,27 +1742,32 @@ Vuole che il suo spazio si distingua facilmente dagli altri a cui una persona ap
 **Vedi anche:** [Colori](help:user.workspace.settings.colours)
 
 <!-- anchor: user.workspace.settings.branding -->
-### Simbolo ed emblema
+### Icona dell’azienda
 
 **Destinatari:** Proprietario · Amministratore con il permesso
 
-Vuole un piccolo segno che rappresenti lo spazio: lettere su un colore, oppure il suo logo.
+Vuole che si veda a colpo d’occhio di quale azienda si tratta. Ogni azienda ha una sola icona: la sua immagine, oppure una o due lettere su un colore, oppure, finché non si sceglie nulla, le prime lettere del suo nome.
 
-<p><img src="images/user-workspace-settings-colours--branding.it.jpg" width="280"></p>
+<p><img src="images/user-workspace-settings-branding.it.jpg" width="280"></p>
 
 **Passaggi**
 
-1. Apra [Colori](app:/settings/colours) e vada a **Simbolo**.
-2. Digiti una o due **Lettere**, scelga un colore e tocchi **Salva**.
-3. Sotto **Emblema**, tocchi **Scegli un’immagine** per aggiungere il suo logo. **Rimuovi** lo toglie.
+1. Apra [Spazio di lavoro](app:/workspace-settings?section=business), sezione **Attività**, e tocchi **Icona dell’azienda**. Il passo **Nome, paese e fuso orario** della [guida di configurazione](help:user.start.questionnaire) ha la stessa riga, e [Colori](app:/settings/colours) offre la stessa scelta più in basso.
+2. Per un’immagine, vada a **Immagine**, tocchi **Scegli un’immagine** e prenda un logo o una foto.
+3. Si apre **Scegliere il quadrato**. Trascini l’immagine o la sposti con le frecce, e cambi la **Dimensione dell’immagine**, finché il quadrato contiene ciò che conta. Per un logo largo, attivi **Mostrare l’immagine intera, con spazio intorno**. Sotto vede l’icona in tre dimensioni, in **Chiaro** e in **Scuro**. Tocchi **Usare questa immagine**.
+4. Per le lettere, ne digiti una o due sotto **Lettere**, tocchi un colore e poi **Salva**.
+5. **Rimuovi** toglie l’immagine o le lettere. **Fatto** chiude il modulo.
+
+<p><img src="images/user-workspace-settings-branding-square.it.jpg" width="280"></p>
 
 **Da sapere**
 
-- Le lettere su un colore sono uniche per ogni spazio di lavoro. Se un altro spazio ha già le stesse, l'app le chiede di cambiare il colore o le lettere.
-- L'emblema è mostrato sotto il nome dell'app nel menu e mentre qualcuno apre questo spazio. Viene ridisegnato con una larghezza massima di 512 pixel, e i dettagli propri della foto, come il luogo in cui è stata scattata, non vengono conservati.
-- L'emblema non sostituisce mai il logo DesKilo.
+- L’immagine viene prima delle lettere, e le lettere vengono prima delle prime lettere del nome. Può scegliere entrambe: tolta l’immagine, tornano le sue lettere.
+- L’icona accompagna il nome in [I miei posti](app:/me/spaces), dove passa da un’azienda all’altra, nei messaggi, e accanto a prenotazioni, date e lezioni. Il menu mostra l’immagine anche sotto il nome dell’azienda. Non sostituisce mai il logo DesKilo.
+- Un’azienda è sempre un quadrato con gli angoli arrotondati, una persona è un cerchio. L’icona aiuta a distinguere le aziende; non prova nulla su chi sia un’azienda.
+- Due aziende non hanno mai le stesse lettere sullo stesso colore: l’app ne chiede allora altre. Chi non fa parte dell’azienda vede solo le prime lettere del suo nome. I dettagli propri di una foto, come il luogo in cui è stata scattata, non vengono conservati.
 
-**Vedi anche:** [Colori](help:user.workspace.settings.colours)
+**Vedi anche:** [Colori](help:user.workspace.settings.colours) · [I miei posti](help:user.me.home)
 
 <!-- anchor: user.workspace.settings.desk-transparency -->
 ### Trasparenza dei tavoli

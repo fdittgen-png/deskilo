@@ -60,6 +60,9 @@ begin
   if r.valid_from is null or r.valid_until <= r.valid_from then
     perform public.refuse('DKO18', '{"reason": "dates"}'::jsonb, 'a rule starts on a day and ends after it');
   end if;
+  if p_rule ->> 'fee_on_confirm' not in ('generate', 'await') then
+    perform public.refuse('DKO18', '{"reason": "on_confirm"}'::jsonb, 'a confirmed statement writes the bill or waits for the invoice');
+  end if;
   select e.kind into v_kind from public.session_practitioner_engagements e
    where e.workspace_id = p_workspace_id and e.id = r.engagement_id;
   if v_kind is null then
@@ -99,6 +102,11 @@ begin
            valid_from = r.valid_from, valid_until = r.valid_until
      where x.id = o.id returning * into o;
   end if;
+  -- the choice is the supplier's: it holds for everybody who teaches through them
+  update public.suppliers s set fee_on_confirm = p_rule ->> 'fee_on_confirm'
+   where p_rule ->> 'fee_on_confirm' is not null and s.fee_on_confirm is distinct from p_rule ->> 'fee_on_confirm'
+     and s.workspace_id = p_workspace_id
+     and s.id in (select l.supplier_id from public.session_practitioner_engagement_suppliers l where l.engagement_id = o.engagement_id);
   return public.purchase_request_end(p_workspace_id, p_request_id, 'fee_rule', v_digest, public.session_fee_rule_json(o));
 end;
 $function$
