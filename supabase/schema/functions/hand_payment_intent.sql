@@ -17,7 +17,7 @@ begin
   if v_intent.claimed_invoice_ids is not null then
     perform 1 from public.invoices i
      where i.id = any (v_intent.claimed_invoice_ids)
-       and i.workspace_id = v_intent.workspace_id and i.member_id = v_intent.member_id
+       and i.workspace_id = v_intent.workspace_id and public.member_same_person(i.member_id, v_intent.member_id)
      order by i.id for update;
     if public.payment_claim_charge_state(v_intent) is distinct from 'ready' then return false; end if;
   end if;
@@ -25,7 +25,7 @@ begin
   if v_intent.claimed_invoice_ids is not null then
     perform 1 from public.invoices i
      where i.id = any (v_intent.claimed_invoice_ids)
-       and i.workspace_id = v_intent.workspace_id and i.member_id = v_intent.member_id
+       and i.workspace_id = v_intent.workspace_id and public.member_same_person(i.member_id, v_intent.member_id)
      order by i.id for update;
     if v_intent.created_at <= clock_timestamp() - public.payment_resend_window(v_intent.provider) then
       return false;

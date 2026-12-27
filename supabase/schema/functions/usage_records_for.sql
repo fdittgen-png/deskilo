@@ -23,7 +23,7 @@ begin
     from public.usage_records u
    where u.workspace_id = p_workspace_id
      and u.period = p_period
-     and (p_member_id is null or u.member_id = p_member_id)
+     and (p_member_id is null or u.member_id = any (public.member_records(p_member_id)))
      -- Own records always; anybody else's only through the money gate.
      and (u.member_id = v_me.id
           or public.may_view_member_finances(u.member_id));

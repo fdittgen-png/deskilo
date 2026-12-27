@@ -29,9 +29,9 @@ AS $function$
             when m.na = 0 and exists (select 1 from public.invoices s
                                        where s.id = i.settled_by_invoice_id and s.issued_at = p_at) then 'settled'
             when abs(m.na) > abs(m.pa) then 'reopened'
-            when exists (select 1 from public.invoice_member_matches_at(p_workspace_id, p_member_id, p_at + interval '1 microsecond') x
+            when exists (select 1 from public.invoice_members_matches_at(p_workspace_id, public.member_records(p_member_id), p_at + interval '1 microsecond') x
                           where x.invoice_id = m.id and x.writeoff_at is not null)
-             and not exists (select 1 from public.invoice_member_matches_at(p_workspace_id, p_member_id, p_at) x
+             and not exists (select 1 from public.invoice_members_matches_at(p_workspace_id, public.member_records(p_member_id), p_at) x
                               where x.invoice_id = m.id and x.writeoff_at is not null) then 'written_off'
             else 'paid'
           end
@@ -41,7 +41,7 @@ AS $function$
             when exists (select 1 from public.ledger_credit_moves cm
                           where (cm.from_credit_id = m.id or cm.reversal_ledger_id = m.id) and cm.created_datetime = p_at) then 'moved'
             when exists (select 1 from public.invoices x
-                          where x.workspace_id = p_workspace_id and x.member_id = p_member_id
+                          where x.workspace_id = p_workspace_id and x.member_id = le.member_id
                             and x.period = le.period and x.issued_at = p_at) then 'applied'
             when abs(m.na) > abs(m.pa) then 'freed'
             else 'allocated'
@@ -51,7 +51,7 @@ AS $function$
         when 'invoice' then
           coalesce(case when m.na < m.pa and i.total_cents > 0 then (
                      select max(coalesce(pl.occurred_on, (pl.created_at at time zone p_tz)::date))
-                       from public.invoice_member_match_payments_at(p_workspace_id, p_member_id, p_at + interval '1 microsecond') pt
+                       from public.invoice_members_match_payments_at(p_workspace_id, public.member_records(p_member_id), p_at + interval '1 microsecond') pt
                        join public.ledger_entries pl on pl.id = pt.payment_ledger_id
                       where pt.invoice_id = m.id) end,
                    (i.issued_at at time zone p_tz)::date)

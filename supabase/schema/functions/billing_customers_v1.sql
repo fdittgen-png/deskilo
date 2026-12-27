@@ -24,7 +24,7 @@ begin
                                                       where g.id = m.customer_group_id))
                      order by lower(b.company), lower(b.last_name), b.member_id)
       from public.billing_parties b join public.members m on m.id = b.member_id
-     where b.workspace_id = p_workspace
+     where b.workspace_id = p_workspace and m.joined_into is null
        and not (m.status = 'exited' and public.member_erased(m.id))
        -- a customer met once is not one to choose again until the seller keeps it
        and (coalesce(p_include_one_time, false) or not m.one_time)), '[]'::jsonb);

@@ -66,7 +66,7 @@ create temporary table booking_fns on commit drop as
      and p.proname in ('create_reservation', 'enforce_booking_rules', 'update_reservation', 'cancel_reservation',
                        'check_in_reservation', 'check_out_reservation', 'assert_member_quota',
                        'assert_workspace_open', 'assert_seat_not_blocked', 'enforce_reservation_limit',
-                       'enforce_one_place', 'my_active_member', 'create_series', 'kiosk_act',
+                       'enforce_one_place', 'assert_one_place', 'assert_reservation_limit', 'my_active_member', 'create_series', 'kiosk_act',
                        'admin_create_reservation_for', 'create_reservation_once',
                        'assert_place_free');
 

@@ -22,6 +22,14 @@ insert into listed (sig, tables, reason) values
    'writes: spends and gives back a member-month''s passes from the catalogue (#4718), returns nothing, callable by the service role only'),
   ('analytics_seat_reopen(uuid)', 'desks,offices,seats',
    'callable by the service role only'),
+  ('assert_one_place(reservations)', 'reservations',
+   'the rule of a new booking: refuses or says nothing, names no booking of anybody; its trigger and the joining of two records call it'),
+  ('assert_reservation_limit(uuid)', 'reservations',
+   'the rule of a new booking: refuses or says nothing but the limit; its trigger and the joining of two records call it'),
+  ('record_places_fit(uuid,uuid[])', 'reservations',
+   'answers yes or no whether a member could hold bookings that would move to them, and takes its trial back; only the joining calls it'),
+  ('reservation_agreed(uuid)', 'reservations',
+   'answers yes or no whether something is agreed on a booking; only joining and separating two records call it'),
   ('assert_place_free(uuid,uuid,uuid,timestamp with time zone,timestamp with time zone,uuid)', 'desks,offices,reservations,seats',
    'callable by the service role only'),
   ('assert_seat_not_blocked(uuid,timestamp with time zone,timestamp with time zone)', 'seats',
@@ -227,7 +235,7 @@ select is((select coalesce(string_agg(l.sig, ', ' order by l.sig), '') from list
             where l.reason like 'callable by the service role only%'
               and has_function_privilege('authenticated', l.sig::regprocedure, 'execute')), '',
   'every entry listed as callable by the service role only is not executable by a signed-in client');
-select ok((select count(*) from listed) = 84, 'the list holds 84 reasoned exceptions');
+select ok((select count(*) from listed) = 88, 'the list holds 88 reasoned exceptions');
 
 select * from finish();
 rollback;

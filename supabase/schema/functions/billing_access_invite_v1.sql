@@ -25,7 +25,7 @@ begin
   end if;
   -- Only a billing-only customer: a member already reads their documents through their membership.
   if not exists (select 1 from public.members m
-                  where m.id = p_subject and m.workspace_id = p_workspace and (m.status = 'customer' or public.former_member_is_customer(m))) then
+                  where m.id = p_subject and m.workspace_id = p_workspace and m.joined_into is null and (m.status = 'customer' or public.former_member_is_customer(m))) then
     raise exception 'an access invitation is for a billing customer of this business' using errcode = 'DKH02';
   end if;
   insert into public.billing_access_grants (workspace_id, financial_subject_id, request_id, inviter_user_id)

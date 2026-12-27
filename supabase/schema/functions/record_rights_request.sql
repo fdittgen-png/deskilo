@@ -15,7 +15,7 @@ begin
     raise exception 'only the space''s controller records a rights request';
   end if;
   select * into v_member from public.members
-   where id = p_member_id and workspace_id = p_workspace_id;
+   where id = public.member_record_kept(p_member_id) and workspace_id = p_workspace_id;
   if v_member.id is null then
     raise exception 'that person is not a member of this space';
   end if;

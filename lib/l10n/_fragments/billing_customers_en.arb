@@ -300,5 +300,25 @@
   "billingCustomerMemberPageFailed": "The customer is a member now, but their page could not be opened. Open it from this record.",
   "@billingCustomerMemberPageFailed": {
     "description": "the customer became a member, and the page of the member did not open"
+  },
+  "recordsJoinRefused": "These two records cannot be joined.",
+  "@recordsJoinRefused": {
+    "description": "two records of a person or company cannot be joined"
+  },
+  "recordsJoinChanged": "One of the two records changed in the meantime. Open the preview again and check it.",
+  "@recordsJoinChanged": {
+    "description": "the preview of joining two records is out of date"
+  },
+  "recordsJoinUsed": "This joining cannot be taken back any more: something that moved was used or changed since.",
+  "@recordsJoinUsed": {
+    "description": "a joining of two records cannot be undone after use"
+  },
+  "recordsJoinOwnRecord": "Somebody else has to do this: one of these records is your own.",
+  "@recordsJoinOwnRecord": {
+    "description": "one of the two records belongs to the person who joins or separates them"
+  },
+  "recordsJoinDetailsNotSeen": "Some details of these records are not shown to you. They have to be compared by somebody who may read them.",
+  "@recordsJoinDetailsNotSeen": {
+    "description": "the person joining two records does not read every detail that decides"
   }
 }
