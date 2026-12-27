@@ -18,7 +18,9 @@ import '../../../../core/navigation/address_query.dart';
 import '../../../../core/navigation/feature_sheets.dart';
 import '../../../../core/navigation/list_detail_route.dart';
 import '../../../../core/navigation/routes.dart';
+import '../../../../core/parties/joined_record_view.dart';
 import '../../../../core/privacy/recording_providers.dart';
+import '../../../../core/state/settled_value.dart';
 import '../../../../core/storage/pane_width_store.dart';
 import '../../../../core/ui/adaptive/window_class.dart';
 import '../../../../core/ui/async_read_body.dart';
@@ -26,10 +28,10 @@ import '../../../../core/ui/kit/bottom_action_bar.dart';
 import '../../../../core/ui/kit/list_detail_scaffold.dart';
 import '../../../../core/ui/kit/page_bar.dart';
 import '../../../../core/ui/kit/page_title.dart';
-import '../../../workspace/presentation/widgets/joined_record_view.dart';
 import '../../domain/billing_customer.dart';
 import '../../domain/billing_party_link.dart';
 import '../../providers/billing_customer_providers.dart';
+import '../../providers/money_workspace_seam.dart' show joinedRecordsProvider, memberNamesProvider;
 import '../../providers/recorded_billing_customers.dart';
 import '../widgets/billing_customer_opener.dart';
 import '../widgets/billing_customer_record.dart';
@@ -88,7 +90,7 @@ class _BillingCustomersScreenState
         ?.where((p) => p.subjectId == shownId)
         .firstOrNull; // empty-ok: a customer no longer in the list closes its record
     // the customer of an old address went into another record: the page says so, at every width
-    final into = open == null && shownId != null ? watchJoinedInto(ref, shownId) : null;
+    final into = open == null && shownId != null ? ref.watch(joinedRecordsProvider).settled?.intoOf(shownId) : null;
     // Below a large window the open record is the page: its bar leads back.
     final asPage = into != null || (open != null && !recordBesideList(context));
     final add = canManage && workspace != null && !asPage
@@ -145,7 +147,7 @@ class _BillingCustomersScreenState
             ? MoneyViewData.workspaceStandIn(ref)
             : into != null
             ? JoinedRecordView(
-                into: into,
+                name: ref.watch(memberNamesProvider).settled?[into],
                 onOpen: () => (customers.value ?? const []).any((p) => p.subjectId == into) // empty-ok: a member has a page
                     ? _show(into)
                     : openMemberProfile(context, ref, memberId: into),

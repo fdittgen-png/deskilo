@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/motion/motion.dart';
+import '../../../../core/parties/joined_record_view.dart';
 import '../../../../core/settings/directory_windows.dart';
 import '../../../../core/state/settled_value.dart';
 import '../../../../core/theme/app_spacing.dart';
@@ -21,7 +22,6 @@ import '../../../workspace/domain/booking_policies.dart';
 import '../../../workspace/domain/member.dart';
 import '../../../workspace/domain/workspace_feature.dart';
 import '../../../workspace/domain/workspace_permission.dart';
-import '../../../workspace/presentation/widgets/joined_record_view.dart';
 import '../../../workspace/presentation/widgets/member_roles_card.dart';
 import '../../../workspace/presentation/widgets/open_conversation.dart';
 import '../../../workspace/providers/workspace_providers.dart';
@@ -69,9 +69,12 @@ class MemberPage extends ConsumerWidget {
     final names = ref.watch(memberNamesProvider);
     final name = shownMemberName(context, names, memberId);
     if (member == null && !membersAsync.isLoading) {
-      final into = watchJoinedInto(ref, memberId);
+      final into = ref.watch(joinedRecordsProvider).settled?.intoOf(memberId);
       final body = into != null
-          ? JoinedRecordView(into: into, onOpen: () => openMemberProfile(context, ref, memberId: into))
+          ? JoinedRecordView(
+              name: names.settled?[into],
+              onOpen: () => openMemberProfile(context, ref, memberId: into),
+            )
           : EmptyState(
               icon: Icons.person_off_outlined,
               title: l10n.workspaceGenericError,

@@ -12,6 +12,7 @@ import '../../core/i18n/app_format.dart';
 import '../../core/i18n/format_controller.dart';
 import '../../core/l10n/context_l10n.dart';
 import '../../core/navigation/list_detail_route.dart';
+import '../../core/parties/joined_record_view.dart';
 import '../../core/state/settled_value.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/time/clock.dart';
@@ -29,7 +30,6 @@ import '../../features/reservations/presentation/widgets/reservation_detail_shee
 import '../../features/workspace/domain/member.dart';
 import '../../features/workspace/domain/workspace_feature.dart';
 import '../../features/workspace/domain/workspace_permission.dart';
-import '../../features/workspace/presentation/widgets/joined_record_view.dart';
 import '../../features/workspace/presentation/widgets/member_note_dialog.dart';
 import '../../features/workspace/presentation/widgets/open_conversation.dart';
 import '../../features/workspace/providers/workspace_providers.dart';
@@ -54,7 +54,7 @@ class MemberRecord extends ConsumerWidget {
     final member = membersAsync.settled
         ?.where((m) => m.id == memberId)
         .firstOrNull;
-    final into = member == null ? watchJoinedInto(ref, memberId) : null;
+    final into = member == null ? ref.watch(joinedRecordsProvider).settled?.intoOf(memberId) : null;
     final me = ref.watch(myMemberProvider).value;
     final rights = membersDeskRights(me, ref.watch(myPermissionsProvider));
     final isSelf = me?.id == memberId;
@@ -143,7 +143,7 @@ class MemberRecord extends ConsumerWidget {
         body: FocusTraversalOrder(
           order: const NumericFocusOrder(2),
           child: into != null
-              ? JoinedRecordView(into: into, onOpen: () => moveToRecord(context, membersPath, into))
+              ? JoinedRecordView(name: ref.watch(memberNamesProvider).settled?[into], onOpen: () => moveToRecord(context, membersPath, into))
               : member == null && !membersAsync.isLoading
               ? Center(
                   child: Text(

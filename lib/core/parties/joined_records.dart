@@ -29,6 +29,9 @@ class JoinedRecords {
     return at;
   }
 
+  /// The record [id] went into in the end; null when it stands for itself.
+  String? intoOf(String id) => isJoined(id) ? keptOf(id) : null;
+
   /// [id] and every record that was joined into it, over any number of steps.
   Set<String> recordsOf(String id) {
     final all = {id};

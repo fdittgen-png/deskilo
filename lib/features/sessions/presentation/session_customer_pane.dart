@@ -28,6 +28,7 @@ import 'session_desk_task_sheets.dart';
 import 'session_roster_words.dart' show rosterStateWords;
 
 /// The bookings of one customer and of the records joined into theirs, the latest first, for the pane's bookings tab.
+@visibleForTesting
 final deskCustomerBookingsProvider = FutureProvider.autoDispose
     .family<List<DeskCustomerBooking>, ({String workspaceId, String memberId})>(
       (ref, key) async {

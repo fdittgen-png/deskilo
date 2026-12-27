@@ -22,13 +22,15 @@ import '../../../../core/navigation/feature_sheets.dart';
 import '../../../../core/navigation/list_detail_route.dart';
 import '../../../../core/navigation/page_spec.dart';
 import '../../../../core/navigation/routes.dart';
+import '../../../../core/parties/joined_record_view.dart';
+import '../../../../core/state/settled_value.dart';
 import '../../../../core/ui/kit/page_bar.dart';
 import '../../../../core/ui/kit/record_pane_bar.dart';
 import '../../../../core/ui/loading_view.dart';
 import '../../../../core/ui/scoped_messenger.dart';
-import '../../../workspace/presentation/widgets/joined_record_view.dart';
 import '../../application/receivables.dart';
 import '../../providers/money_providers.dart';
+import '../../providers/money_workspace_seam.dart' show joinedRecordsProvider, memberNamesProvider;
 import '../invoice_actions.dart';
 import 'invoicing_live_pages.dart';
 import 'invoicing_reads.dart';
@@ -169,12 +171,12 @@ class _Unreadable extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final into = watchJoinedInto(ref, customerId);
+    final into = ref.watch(joinedRecordsProvider).settled?.intoOf(customerId);
     return Scaffold(
       appBar: bar,
       body: into != null
           ? JoinedRecordView(
-              into: into,
+              name: ref.watch(memberNamesProvider).settled?[into],
               // without an invoice the record that stays has no page here: its own page is the one that can be read
               onOpen: () => _hasInvoices(ref, into)
                   ? moveToRecord(context, address, into)
