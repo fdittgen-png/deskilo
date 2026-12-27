@@ -4,7 +4,7 @@
   "recordJoinHint": "Hat dieselbe Person oder Firma zwei Einträge, führen Sie sie zu einem zusammen.",
   "recordJoinOpen": "Mit einem anderen Eintrag zusammenführen",
   "recordJoinChooseTitle": "Welcher Eintrag ist auch {name}?",
-  "recordJoinSearch": "Mitglieder, frühere Mitglieder und Kundschaft suchen",
+  "recordJoinSearch": "Name oder Nummer suchen",
   "recordJoinNoMatch": "Kein anderer Eintrag passt dazu.",
   "recordJoinFormerMember": "Früheres Mitglied",
   "recordJoinTitle": "Zwei Einträge zusammenführen",

@@ -14,6 +14,7 @@ import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../helpers/mock_providers.dart';
 import '../../helpers/pump_app.dart';
@@ -27,9 +28,10 @@ Future<void> tapAndSettle(WidgetTester tester, Finder what) async {
 
 /// The joinings of a test, whose answers get lost while [lost] gives a failure.
 class _Joinings extends DemoRecordJoinings {
-  _Joinings({required super.recordOf, required this.lost, super.now}) : super(me: 'me');
+  _Joinings({required super.recordOf, required this.lost, required this.separationLost, super.now}) : super(me: 'me');
 
   final AppFailure? Function() lost;
+  final AppFailure? Function() separationLost;
 
   @override
   Future<RecordJoined> join(
@@ -42,6 +44,12 @@ class _Joinings extends DemoRecordJoinings {
     final done = await super.join(workspaceId, stays: stays, goes: goes, revision: revision, requestId: requestId);
     if (lost() case final failure?) throw failure;
     return done;
+  }
+
+  @override
+  Future<void> separate(String workspaceId, {required String joiningId, required String requestId}) async {
+    await super.separate(workspaceId, joiningId: joiningId, requestId: requestId);
+    if (separationLost() case final failure?) throw failure;
   }
 }
 
@@ -68,8 +76,12 @@ class JoinKit {
   /// Thrown after a joining was done, as when its answer gets lost.
   AppFailure? failAfterJoin;
 
+  /// The same after a separation.
+  AppFailure? failAfterSeparate;
+
   late final DemoRecordJoinings joinings = _Joinings(
     lost: () => failAfterJoin,
+    separationLost: () => failAfterSeparate,
     now: () => DateTime.utc(2026, 12, 24, 10),
     recordOf: (_, id) => (
       number: switch (id) { 'anna' => '7', 'c-1' => '12', _ => '20' },
@@ -83,10 +95,10 @@ class JoinKit {
     ),
   );
 
-  /// Opens the page of Anna, or [page], for the owner.
+  /// Opens the page of Anna, or the pages of [router], for the owner.
   Future<void> pump(
     WidgetTester tester, {
-    Widget? page,
+    GoRouter? router,
     double width = 768,
     double height = 2400,
     ThemeData? theme,
@@ -111,7 +123,8 @@ class JoinKit {
       ..seed('ws-1', const BillingParty(subjectId: 'c-2', revision: 1, draft: BillingPartyDraft(company: 'Lumi')));
     await pumpApp(
       tester,
-      page ?? const MemberPage(memberId: 'anna'),
+      router == null ? const MemberPage(memberId: 'anna') : null,
+      router: router,
       size: Size(width, height),
       theme: theme,
       locale: locale,

@@ -48565,8 +48565,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get recordJoinSame => 'Beide Einträge enthalten dieselben Angaben.';
 
   @override
-  String get recordJoinSearch =>
-      'Mitglieder, frühere Mitglieder und Kundschaft suchen';
+  String get recordJoinSearch => 'Name oder Nummer suchen';
 
   @override
   String get recordJoinTitle => 'Zwei Einträge zusammenführen';

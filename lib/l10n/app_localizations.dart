@@ -73766,7 +73766,7 @@ abstract class AppLocalizations {
   /// label of the search field over all records that can be chosen
   ///
   /// In en, this message translates to:
-  /// **'Search members, former members and customers'**
+  /// **'Search by name or number'**
   String get recordJoinSearch;
 
   /// title of the page that shows two records side by side before they are joined

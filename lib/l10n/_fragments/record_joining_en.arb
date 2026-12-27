@@ -21,7 +21,7 @@
       }
     }
   },
-  "recordJoinSearch": "Search members, former members and customers",
+  "recordJoinSearch": "Search by name or number",
   "@recordJoinSearch": {
     "description": "label of the search field over all records that can be chosen"
   },

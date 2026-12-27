@@ -48618,8 +48618,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get recordJoinSame => 'Les deux fiches contiennent les mêmes données.';
 
   @override
-  String get recordJoinSearch =>
-      'Chercher parmi les membres, anciens membres et clients';
+  String get recordJoinSearch => 'Chercher par nom ou numéro';
 
   @override
   String get recordJoinTitle => 'Réunir deux fiches';

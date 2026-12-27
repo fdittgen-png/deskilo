@@ -4,7 +4,7 @@
   "recordJoinHint": "Se la stessa persona o azienda ha due schede, le unisca in una sola.",
   "recordJoinOpen": "Unire a un’altra scheda",
   "recordJoinChooseTitle": "Quale scheda è anche {name}?",
-  "recordJoinSearch": "Cercare tra membri, ex membri e clienti",
+  "recordJoinSearch": "Cercare per nome o numero",
   "recordJoinNoMatch": "Nessun’altra scheda corrisponde.",
   "recordJoinFormerMember": "Ex membro",
   "recordJoinTitle": "Unire due schede",

@@ -4,7 +4,7 @@
   "recordJoinHint": "Si la même personne ou société a deux fiches, réunissez-les en une seule.",
   "recordJoinOpen": "Réunir avec une autre fiche",
   "recordJoinChooseTitle": "Quelle fiche est aussi {name} ?",
-  "recordJoinSearch": "Chercher parmi les membres, anciens membres et clients",
+  "recordJoinSearch": "Chercher par nom ou numéro",
   "recordJoinNoMatch": "Aucune autre fiche ne correspond.",
   "recordJoinFormerMember": "Ancien membre",
   "recordJoinTitle": "Réunir deux fiches",

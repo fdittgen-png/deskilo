@@ -48492,7 +48492,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get recordJoinSame => 'Le due schede contengono gli stessi dati.';
 
   @override
-  String get recordJoinSearch => 'Cercare tra membri, ex membri e clienti';
+  String get recordJoinSearch => 'Cercare per nome o numero';
 
   @override
   String get recordJoinTitle => 'Unire due schede';

@@ -48094,7 +48094,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get recordJoinSame => 'Both records hold the same details.';
 
   @override
-  String get recordJoinSearch => 'Search members, former members and customers';
+  String get recordJoinSearch => 'Search by name or number';
 
   @override
   String get recordJoinTitle => 'Join two records';

@@ -48405,8 +48405,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get recordJoinSame => 'Las dos fichas contienen los mismos datos.';
 
   @override
-  String get recordJoinSearch =>
-      'Buscar entre miembros, antiguos miembros y clientes';
+  String get recordJoinSearch => 'Buscar por nombre o número';
 
   @override
   String get recordJoinTitle => 'Unir dos fichas';

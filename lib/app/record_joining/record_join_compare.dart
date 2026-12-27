@@ -101,8 +101,8 @@ class RecordJoinCompare extends StatelessWidget {
         ],
       ),
     );
-    Widget under(String id, String value) => Wrap(
-      spacing: AppSpacing.sm,
+    Widget under(String id, String value) => Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
       children: [Text(tags[id]!, style: Theme.of(context).textTheme.bodySmall), Text(value)],
     );
     return Column(

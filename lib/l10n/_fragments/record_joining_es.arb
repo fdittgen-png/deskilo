@@ -4,7 +4,7 @@
   "recordJoinHint": "Si la misma persona o empresa tiene dos fichas, únalas en una sola.",
   "recordJoinOpen": "Unir con otra ficha",
   "recordJoinChooseTitle": "¿Qué ficha es también {name}?",
-  "recordJoinSearch": "Buscar entre miembros, antiguos miembros y clientes",
+  "recordJoinSearch": "Buscar por nombre o número",
   "recordJoinNoMatch": "Ninguna otra ficha coincide.",
   "recordJoinFormerMember": "Antiguo miembro",
   "recordJoinTitle": "Unir dos fichas",
