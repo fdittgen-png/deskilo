@@ -4,6 +4,7 @@
 // meanwhile, it says so and names the invoice that is the way for them; any other refusal keeps its own words.
 import 'dart:async';
 
+import 'package:deskilo/core/codes/dk_code.dart';
 import 'package:deskilo/features/money/domain/command_receipt.dart';
 import 'package:deskilo/features/money/presentation/widgets/invoice_form_sheet.dart';
 import 'package:deskilo/features/workspace/domain/member.dart';
@@ -62,7 +63,7 @@ class _RefusingCommands extends DemoInvoiceCommands {
   @override
   Future<String> issueInvoiceWithReceipt(InvoiceIssueCommand command) async {
     _o.meanwhile();
-    throw const PostgrestException(message: 'unknown subject member', code: 'DKN04');
+    throw const PostgrestException(message: 'unknown subject member', code: DkCode.dkn04);
   }
 }
 

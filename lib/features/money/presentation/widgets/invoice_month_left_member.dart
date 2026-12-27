@@ -13,8 +13,7 @@ import '../../../../core/trace/refusal_text.dart';
 import '../../../../core/trace/trace_logger.dart';
 import '../../../../core/ui/inline_banner.dart';
 import '../../../../l10n/app_localizations.dart';
-import '../../../workspace/domain/member.dart';
-import '../../../workspace/providers/workspace_providers.dart';
+import '../../providers/money_workspace_seam.dart';
 
 /// Whether [memberId] is somebody of [members] who left.
 bool hasLeft(Iterable<Member> members, String? memberId) =>
