@@ -9,6 +9,7 @@ import 'package:deskilo/features/money/presentation/orders/order_shipment_reader
 import 'package:deskilo/features/money/providers/counterpart_providers.dart';
 import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
 import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
+import 'package:deskilo/features/workspace/providers/workspace_schema_providers.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
