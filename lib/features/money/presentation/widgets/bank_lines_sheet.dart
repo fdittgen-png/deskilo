@@ -56,6 +56,7 @@ class BankLinesView extends ConsumerStatefulWidget {
     required this.canReconcile,
     this.canRecordBill = false,
     this.panes = false,
+    this.toDoFirst = false,
     this.onClose,
     this.answerWait = bankAnswerWait,
     super.key,
@@ -73,6 +74,9 @@ class BankLinesView extends ConsumerStatefulWidget {
   /// the chosen one on the right; choosing one is a proposal confirmed in
   /// the match dialog.
   final bool panes;
+
+  /// Whether the movements still to do stand first and the settled ones after them, not in the order of the bank.
+  final bool toDoFirst;
 
   final String workspaceId;
   final StoredBankStatement statement;
@@ -328,15 +332,30 @@ class _BankLinesViewState extends ConsumerState<BankLinesView> {
     final names = ref.watch(memberNamesProvider).value ?? const <String, String>{}; // empty-ok: names are labels, never a figure
     // What waits for an answer stands first and together: in the order of the bank it would be lost among the others.
     final waiting = [for (final i in list.items) if (i.line.booked.toClarify != null) i];
+    final others = [for (final i in list.items) if (i.line.booked.toClarify == null) i];
+    // Nothing is hidden: a movement just settled goes down to the settled ones and can still be opened and undone.
+    final settled = widget.toDoFirst ? [for (final i in others) if (!i.line.isToDo) i] : const <BankWorkItem>[];
+    final heading = Theme.of(context).textTheme.titleSmall;
     final rows = [
       check,
+      if (widget.toDoFirst)
+        Text(
+          context.l10n.bankStatementCounts(list.items.length, list.items.where((i) => i.line.isToDo).length),
+          key: const ValueKey('bank-lines-counts'),
+          style: heading,
+        ),
       if (waiting.isNotEmpty) ...[
         BankToClarifyHeading([for (final i in waiting) i.line]),
         for (final i in waiting) _tile(list, i, names: names, last: last[i.line.id]),
         const Divider(),
       ],
-      for (final i in list.items)
-        if (i.line.booked.toClarify == null) _tile(list, i, names: names, last: last[i.line.id]),
+      for (final i in others)
+        if (!widget.toDoFirst || i.line.isToDo) _tile(list, i, names: names, last: last[i.line.id]),
+      if (settled.isNotEmpty) ...[
+        const Divider(),
+        Text(context.l10n.bankLinesDone(settled.length), key: const ValueKey('bank-lines-done'), style: heading),
+        for (final i in settled) _tile(list, i, names: names, last: last[i.line.id]),
+      ],
     ];
     return ListView.builder(itemCount: rows.length, itemBuilder: (_, row) => rows[row]);
   }

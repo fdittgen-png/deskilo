@@ -10,5 +10,10 @@
   "bankPageChoose": "Importez un fichier ou choisissez un relevé : ses mouvements s'affichent ici pour être affectés.",
   "bankPageStatements": "Relevés importés",
   "bankNoticeMap": "Affecter ses mouvements",
-  "bankPageBack": "Retour aux relevés"
+  "bankPageBack": "Retour aux relevés",
+  "bankWorkNone": "Il ne reste rien à rapprocher.",
+  "bankWorkStatementDone": "Il ne reste rien à rapprocher dans ce relevé.",
+  "bankWorkNext": "Suivant : {statement}, {open, plural, one{{open} à traiter} other{{open} à traiter}}",
+  "bankWorkCompleted": "Relevés terminés",
+  "bankLinesDone": "Traités ({count, plural, one{{count}} other{{count}}})"
 }
