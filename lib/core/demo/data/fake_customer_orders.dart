@@ -405,7 +405,7 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
   }
 
   /// Seeds a confirmed order (revision 1) for [subjectId], taken on [orderedOn], with the day it is wanted by, the
-  /// customer's reference and the notes in [extras].
+  /// customer's reference and the notes in [extras]; its history says it was confirmed [confirmedAt], or now.
   void seedConfirmed(
     String workspaceId, {
     required String subjectId,
@@ -417,6 +417,7 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
       notes: '',
     ),
     DemoOrderKind kind = const DemoOrderKind(),
+    DateTime? confirmedAt,
   }) {
     final rev = DemoOrderRevision(1, orderedOn, _withIds(lines))
       ..requestedOn = extras.requestedOn
@@ -430,7 +431,9 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
       ..status = OrderStatus.confirmed
       ..kind = kind;
     _of(workspaceId).add(o);
-    _story..note(o.id, OrderEventKind.created, revision: 1)..note(o.id, OrderEventKind.confirmed, revision: 1);
+    _story
+      ..note(o.id, OrderEventKind.created, revision: 1, at: confirmedAt)
+      ..note(o.id, OrderEventKind.confirmed, revision: 1, at: confirmedAt);
   }
 
   /// The last order of [workspaceId], seeded confirmed and then changed: its next revision, confirmed at [confirmedAt], has

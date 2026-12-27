@@ -22,7 +22,6 @@ import 'package:deskilo/core/demo/seed/demo_counterpart_seed.dart';
 import 'package:deskilo/core/time/calendar_days.dart';
 import 'package:deskilo/features/money/domain/purchase_order.dart';
 import 'package:deskilo/features/money/domain/purchase_order_receipt.dart';
-import 'package:deskilo/features/money/domain/standalone_invoice.dart';
 import 'package:deskilo/features/money/providers/goods_delivery_providers.dart';
 import 'package:deskilo/features/stock/domain/stock_reversals.dart';
 import 'package:deskilo/features/workspace/domain/workspace_feature.dart';

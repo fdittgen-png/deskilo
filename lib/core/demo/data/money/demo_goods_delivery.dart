@@ -120,9 +120,12 @@ class DemoGoodsDelivery implements GoodsDeliveryPort {
   Future<void> seeded = Future.value();
   final Map<String, DeliveryMade> _requests = {};
 
-  /// What the deliveries of [invoiceId] took out of [lineId].
+  /// The order an invoice was made of, whose deliveries are the invoice's too. Unset, an invoice has its own only.
+  String? Function(String invoiceId) orderBehind = (_) => null;
+
+  /// What the deliveries of [invoiceId], and of the order it was made of, took out of [lineId].
   ExactQuantity deliveredOf(String invoiceId, String lineId) => _made
-      .where((m) => m.sourceId == invoiceId)
+      .where((m) => m.sourceId == invoiceId || m.sourceId == orderBehind(invoiceId))
       .map((m) => m.delivery.lines[lineId] ?? ExactQuantity.zero)
       .fold(ExactQuantity.zero, (a, b) => a + b);
 

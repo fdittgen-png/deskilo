@@ -18,10 +18,18 @@ class DemoOrderStory {
   final DateTime Function() _clock;
   final Map<String, List<Map<String, Object?>>> _byOrder = {};
 
-  /// Notes that [kind] (an order event kind, by its name) happened to [orderId] now, with what that kind carries and
-  /// the person [by] who did it, when the Demo knows them.
-  void note(String orderId, Enum kind, {int? revision, String? reason, String? invoiceNumber, DemoOrderActor? by}) =>
-      _add(orderId, kind, _clock(), {
+  /// Notes that [kind] (an order event kind, by its name) happened to [orderId] now or [at] a moment, with what that
+  /// kind carries and the person [by] who did it, when the Demo knows them.
+  void note(
+    String orderId,
+    Enum kind, {
+    int? revision,
+    String? reason,
+    String? invoiceNumber,
+    DemoOrderActor? by,
+    DateTime? at,
+  }) =>
+      _add(orderId, kind, at ?? _clock(), {
         'member_id': ?by?.memberId,
         'actor': ?by?.name,
         'revision': ?revision,

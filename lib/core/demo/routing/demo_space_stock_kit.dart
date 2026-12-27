@@ -215,13 +215,13 @@ class DemoStock {
           (await itemGroups.effective(id, item)).groupId == group,
     )).expiresOn;
     final deliveries = demoGoodsDeliveryOf(money, () => ledger, now)
-      ..store = DemoDeliveryStore(ledger, tags, expiry, itemGroups.trackingOf);
+      ..store = DemoDeliveryStore(ledger, tags, expiry, itemGroups.trackingOf)
+      ..orderBehind = (invoiceId) => demoCustomerOrders(fixture, key).orderInvoicedAs(id, invoiceId);
     // what a credit note or a return brings back is said on the delivery it left with, to a linked customer too
     ledger
-      ..deliveriesOf = ((invoiceId) => switch (demoCustomerOrders(fixture, key).orderInvoicedAs(id, invoiceId)) {
-        final order? => [for (final d in deliveries.shippedOf({order})) d.delivery.id],
-        null => const [],
-      })
+      ..deliveriesOf = ((invoiceId) => [
+        for (final d in deliveries.shippedOf({invoiceId, ?deliveries.orderBehind(invoiceId)})) d.delivery.id,
+      ])
       ..onBack = () async => demoCustomerOrders(fixture, key).onShipped?.call(id);
     // #4558, #4561; #4623 SO5: the orders deliver too
     seeded =
