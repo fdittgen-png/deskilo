@@ -25,6 +25,9 @@ class MemberAdminCommands {
         : MemberStatus.paused,
   );
 
+  /// Ends the membership of [member]; a validator may have to decide it first.
+  Future<void> endMembership(Member member) => _members.updateMemberStatus(member.id, MemberStatus.exited);
+
   Future<void> toggleKiosk(Member member) =>
       _members.setMemberKiosk(member.id, isKiosk: !member.isKiosk);
 
