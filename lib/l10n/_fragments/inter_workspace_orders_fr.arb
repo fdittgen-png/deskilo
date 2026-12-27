@@ -4,7 +4,7 @@
   "featureInterWorkspaceOrdersDesc": "Envoyez un devis ou une commande à une entreprise liée. Elle accepte, et sa propre commande est créée à partir de la vôtre : rien n’est saisi deux fois. Les deux entreprises activent cette fonction.",
   "searchWordsFunctionInterWorkspaceOrders": "entreprise liée, commande partenaire, fournisseur, client, devis accepté, commande partagée",
   "linkedOrderRefusedNoLink": "Les deux entreprises ne sont plus liées dans les deux sens. Liez-les à nouveau, puis renvoyez la proposition.",
-  "linkedOrderRefusedCopy": "La copie d’une entreprise n’échange pas de commandes avec une entreprise réelle.",
+  "linkedOrderRefusedCopy": "Une entreprise réelle et une entreprise de test n’échangent pas de commandes.",
   "linkedOrderRefusedFeature": "Les commandes avec des entreprises liées ne sont pas activées dans les deux entreprises avec les commandes nécessaires.",
   "linkedOrderRefusedLinePrice": "La ligne {line} n’a pas de prix en centimes entiers qui donne son total. Modifiez son prix ou sa quantité, puis proposez à nouveau.",
   "linkedOrderRefusedCurrency": "Les deux entreprises n’utilisent pas la même devise.",

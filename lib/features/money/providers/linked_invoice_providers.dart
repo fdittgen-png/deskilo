@@ -22,15 +22,15 @@ final linkedDeliveryCommandProvider = Provider<LinkedDeliveryCommands>(
 final keptUnticksProvider = outstandingAttemptsProvider<Set<String>>();
 
 /// The day each delivered invoice of a business went; null on a server that knows no deliveries.
-final linkedInvoiceDeliveriesProvider = FutureProvider.autoDispose.family<Map<String, DateTime>?, String>(
+final linkedInvoiceDeliveriesProvider = FutureProvider.autoDispose.family<Map<String, LinkedInvoiceDelivery>?, String>(
   (ref, workspaceId) => ref.watch(linkedInvoiceRepositoryProvider).deliveriesOf(workspaceId),
   retry: (_, _) => null,
   name: 'linkedInvoiceDeliveriesProvider',
 );
 
-/// The customers an invoice can go straight to, each with its confirmed link. Empty on a server that delivers nothing; an
+/// The customers an invoice can go straight to, each with its confirmed links. Empty on a server that delivers nothing; an
 /// error for whoever may not read the links or the deliveries.
-final linkedCustomersProvider = FutureProvider.autoDispose.family<Map<String, BillingPartyLink>, String>(
+final linkedCustomersProvider = FutureProvider.autoDispose.family<Map<String, List<BillingPartyLink>>, String>(
   (ref, workspaceId) async {
     final links = ref.watch(billingPartyLinksProvider(workspaceId).future)..ignore();
     if (await ref.watch(linkedInvoiceDeliveriesProvider(workspaceId).future) == null) return const {};

@@ -233,7 +233,7 @@ void main() {
   });
 
   /// The page behind the credit note of an invoice of the linked customer c-1; its button opens the note.
-  Future<_CreditNotes> openInvoice(WidgetTester tester) async {
+  Future<_CreditNotes> openInvoice(WidgetTester tester, {List<BillingPartyLink>? links}) async {
     final notes = _CreditNotes();
     final session = TestSession();
     final sale = soldTo('c-1');
@@ -253,7 +253,7 @@ void main() {
         ...standardTestOverrides(),
         session.override,
         creditNoteIssuanceProvider.overrideWithValue(CreditNoteIssuance(notes, DemoMoney().invoiceQueries)),
-        ...linked(() => [linkTo('c-1', 'Agence Numa')]),
+        ...linked(() => links ?? [linkTo('c-1', 'Agence Numa')]),
       ],
     );
     session.follow(ProviderScope.containerOf(tester.element(_key('open-credit-note'))));
@@ -261,14 +261,42 @@ void main() {
     return notes;
   }
 
-  testWidgets('a credit note unticked before a lost answer is still unticked, and is not delivered', (tester) async {
-    final notes = await openInvoice(tester);
+  /// Opens the credit note, credits everything and goes on to the check.
+  Future<void> check(WidgetTester tester) async {
     await _press(tester, 'open-credit-note');
     await _press(tester, 'invoice-credit-all');
     await _press(tester, 'invoice-credit-reason');
     await tester.tap(_key('invoice-credit-reason-wrong_item').last);
     await _frames(tester);
     await _press(tester, 'invoice-credit-check');
+  }
+
+  testWidgets('a credit note goes to the business that has its invoice, and nothing is asked', (tester) async {
+    server.delivered['inv-1'] = deliveredTo('Bureau Sud');
+    final notes = await openInvoice(tester, links: [linkTo('c-1', 'Bureau Nord'), linkTo('c-1', 'Bureau Sud')]);
+    notes.lost = false;
+    await check(tester);
+    expect(find.text('Goes straight to Bureau Sud'), findsOneWidget);
+    expect(find.text('Which business does it go to?'), findsNothing);
+    await _press(tester, 'invoice-credit-submit');
+    expect(server.sentTo.single, (to: 'w-Bureau Sud', ofSeveral: true));
+  });
+
+  testWidgets('a credit note whose link has ended says so, and goes to no other business', (tester) async {
+    server.delivered['inv-1'] = deliveredTo('Bureau Sud');
+    final notes = await openInvoice(tester, links: [linkTo('c-1', 'Bureau Nord')]);
+    notes.lost = false;
+    await check(tester);
+    expect(find.text('Does not go to Bureau Sud: the link has ended'), findsOneWidget);
+    expect(find.textContaining('Bureau Nord'), findsNothing);
+    await _press(tester, 'invoice-credit-submit');
+    expect(find.text('Credit note AV-1 issued.'), findsOneWidget);
+    expect(server.asked, isEmpty);
+  });
+
+  testWidgets('a credit note unticked before a lost answer is still unticked, and is not delivered', (tester) async {
+    final notes = await openInvoice(tester);
+    await check(tester);
     await tester.tap(find.text('Goes straight to Agence Numa'));
     await tester.pump();
     await _press(tester, 'invoice-credit-submit');

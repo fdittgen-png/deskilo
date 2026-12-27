@@ -16,7 +16,7 @@
   "@linkedOrderRefusedNoLink": {
     "description": "why a proposal to a linked business, or the answer to one, was refused"
   },
-  "linkedOrderRefusedCopy": "A copy of a business exchanges no orders with a live one.",
+  "linkedOrderRefusedCopy": "A real business and a test business exchange no orders.",
   "@linkedOrderRefusedCopy": {
     "description": "why a proposal to a linked business, or the answer to one, was refused"
   },

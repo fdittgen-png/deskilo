@@ -9,7 +9,7 @@ import 'package:deskilo/core/demo/demo_persona.dart';
 import 'package:deskilo/core/demo/demo_space_ids.dart';
 import 'package:deskilo/core/demo/demo_spaces.dart';
 import 'package:deskilo/core/demo/seed/demo_billing_customer_seed.dart' show demoKesslerCustomerId;
-import 'package:deskilo/core/demo/seed/demo_freelancer_seed.dart' show demoKesslerLindnerId;
+import 'package:deskilo/core/demo/seed/demo_freelancer_seed.dart' show demoBillingPartyLinks, demoKesslerLindnerId;
 import 'package:deskilo/core/demo/seed/demo_linked_invoice_seed.dart';
 import 'package:deskilo/features/money/domain/einvoice_inbox.dart';
 import 'package:deskilo/features/money/domain/linked_invoice_delivery.dart';
@@ -46,7 +46,7 @@ Future<LinkedDeliveryState> _send(DemoFixture fixture, Invoice invoice) async {
     now: () => fixture.seededAt,
   ).deliver(invoice.id, 'r-${invoice.id}');
   fixture.becomePersona(DemoPersona.owner);
-  return answer;
+  return answer.state;
 }
 
 void main() {
@@ -184,6 +184,34 @@ void main() {
     rows[at] = rows[at].copyWith(featureFlags: {...rows[at].featureFlags, 'purchases': false});
     expect(await _send(fixture, seeded.copyWith(id: 'k-9', number: 'KC-2026-0009')), LinkedDeliveryState.noPurchases);
     expect(await buying.inbox.fetchInbox(_practice), hasLength(1));
+  });
+
+  test('the invoice of the website asks which business it goes to, and its credit note follows it', () async {
+    final fixture = DemoFixture.build()..becomePersona(DemoPersona.member);
+    final money = fixture.space(DemoSpaceKey.freelancer).money;
+    final website = money.invoices.singleWhere((i) => i.number == 'KC-2026-0004');
+    final demo = demoLinkedInvoices(fixture, workspaceId: () => demoFreelancerSpaceId, now: () => fixture.seededAt);
+    final links = confirmedLinks(await demoBillingPartyLinks(fixture).linksOf(demoFreelancerSpaceId))[website.memberId]!;
+    expect(links.map((l) => l.business), ['Kontorhaus Plagwitz', 'Épicerie du Marché']);
+    expect((await demo.deliveriesOf(demoFreelancerSpaceId))!.keys, isNot(contains(website.id)));
+
+    expect((await demo.deliver(website.id, 'r-1')).state, LinkedDeliveryState.choose);
+    expect(
+      (await demo.deliver(website.id, 'r-1', businessId: demoSecondSpaceId)).state,
+      LinkedDeliveryState.noLink,
+      reason: 'the Kontorhaus does not hold Kessler Conseil as its supplier',
+    );
+    expect((await demo.deliver(website.id, 'r-1', businessId: demoShopSpaceId)).state, LinkedDeliveryState.delivered);
+    final shop = fixture.stores.at(DemoSpaceKey.shop).buying.inbox;
+    expect(shop.documents.map((d) => (d.number, d.supplierName)), contains(('KC-2026-0004', 'Kessler Conseil')));
+
+    money.invoices.add(website.copyWith(id: 'k-credit', number: 'KC-2026-0010', creditOfInvoiceId: website.id));
+    expect(await demo.deliver('k-credit', 'r-2', businessId: demoSecondSpaceId), (
+      state: LinkedDeliveryState.otherBusiness,
+      business: 'Épicerie du Marché',
+    ));
+    expect((await demo.deliver('k-credit', 'r-2')).state, LinkedDeliveryState.delivered);
+    expect(shop.documents.map((d) => d.number), contains('KC-2026-0010'));
   });
 }
 

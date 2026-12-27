@@ -67,7 +67,7 @@ const _country = 'FR';
 const demoKesslerProjectId = 'kessler-project-website';
 
 /// The customer the project is for.
-const _airesId = 'kessler-customer-aires';
+const demoKesslerAiresId = 'kessler-customer-aires';
 
 /// The number of the invoice of the project's order, and how many days ago it was issued.
 const _websiteInvoice = 'KC-2026-0004', _websiteInvoiceDaysAgo = 5;
@@ -82,7 +82,7 @@ const _atelierCustomerId = 'kessler-customer-atelier';
 /// The customers, none of them with an account here.
 const _customers = <BillingParty>[
   BillingParty(
-    subjectId: _airesId,
+    subjectId: demoKesslerAiresId,
     revision: 1,
     capacity: 'business',
     draft: BillingPartyDraft(
@@ -289,7 +289,7 @@ FakeCustomerQuoteRepository seedFreelancerQuotes(
     ..invoicing = invoicing
     ..seedSent(
       demoFreelancerSpaceId,
-      subjectId: _airesId,
+      subjectId: demoKesslerAiresId,
       lines: const [_lesson],
       extras: (notes: '', amendments: const [[_lesson, _training]]),
       issuedOn: issued,
@@ -318,7 +318,7 @@ void seedFreelancerOrder(FakeCustomerOrderRepository orders, DateTime now) {
   orders
     ..seedConfirmed(
       demoFreelancerSpaceId,
-      subjectId: _airesId,
+      subjectId: demoKesslerAiresId,
       lines: const [
         StandaloneLine(
           description: 'Website, fixed price',
@@ -449,7 +449,7 @@ void seedFreelancerInvoices(DemoMoney money, DateTime today) {
   issue(
     'invoice-$_websiteInvoice',
     _websiteInvoice,
-    _airesId,
+    demoKesslerAiresId,
     'Website, fixed price',
     150000,
     daysAgo: _websiteInvoiceDaysAgo,
@@ -562,6 +562,10 @@ const demoLindnerInvoiceDaysAgo = 9;
 const demoLindnerAskedDaysAgo = 20;
 const demoLindnerAnsweredAfterDays = 1;
 
+/// The two links of the Domaine des Aires, which runs the Épicerie du Marché and the Kontorhaus: an invoice made out to it
+/// asks which of the two it goes to. The Kontorhaus does not hold Kessler Conseil as its supplier.
+const _airesShopLinkId = 'demo-link-aires-shop', _airesHouseLinkId = 'demo-link-aires-house';
+
 /// The links of the reference business and Kessler Conseil, which hold each other as customer.
 const _atelierLinkId = 'demo-link-atelier', _kesslerLinkId = 'demo-link-kessler';
 
@@ -665,14 +669,20 @@ FakeBillingPartyLinkRepository _seedLinks(DemoFixture fixture) {
     }
   }
   final asked = fixture.seededAt.subtract(const Duration(days: demoLindnerAskedDaysAgo));
-  repository.seedConfirmed(
-    linkId: demoLindnerLinkId,
-    seller: demoFreelancerSpaceId,
-    subjectId: demoKesslerLindnerId,
-    targetWorkspaceId: demoPracticeSpaceId,
-    requestedAt: asked,
-    decidedAt: asked.add(const Duration(days: demoLindnerAnsweredAfterDays)),
-  );
+  for (final (id, customer, target) in const [
+    (demoLindnerLinkId, demoKesslerLindnerId, demoPracticeSpaceId),
+    (_airesShopLinkId, demoKesslerAiresId, demoShopSpaceId),
+    (_airesHouseLinkId, demoKesslerAiresId, demoSecondSpaceId),
+  ]) {
+    repository.seedConfirmed(
+      linkId: id,
+      seller: demoFreelancerSpaceId,
+      subjectId: customer,
+      targetWorkspaceId: target,
+      requestedAt: asked,
+      decidedAt: asked.add(const Duration(days: demoLindnerAnsweredAfterDays)),
+    );
+  }
   final paired = fixture.seededAt.subtract(const Duration(days: demoPairAskedDaysAgo));
   for (final (id, seller, customer, target) in const [
     (_atelierLinkId, demoFreelancerSpaceId, _atelierCustomerId, demoFirstSpaceId),

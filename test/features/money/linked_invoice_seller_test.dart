@@ -118,7 +118,7 @@ void main() {
       testWidgets('only a customer with one confirmed link has the line, ticked', (tester) async {
         await open(tester, width);
         expect(find.text('Goes straight to Agence Numa'), findsOneWidget);
-        expect(find.byType(Checkbox), findsNWidgets(2));
+        expect(find.byType(Checkbox), findsNWidgets(2), reason: 'a customer with two links is asked instead');
         expect(tester.widgetList<Checkbox>(find.byType(Checkbox)).every((c) => c.value!), isTrue);
       });
 
@@ -142,7 +142,7 @@ void main() {
       for (final (state, words) in [
         (LinkedDeliveryState.noPurchases, 'Agence Numa does not take invoices here'),
         (LinkedDeliveryState.noLink, 'Not delivered: the two businesses are not linked both ways'),
-        (LinkedDeliveryState.copy, 'Not delivered: a copy of a business delivers nothing'),
+        (LinkedDeliveryState.copy, 'Not delivered: a real business and a test business exchange no invoices'),
       ]) {
         testWidgets('${state.name} is said, with nothing to send again', (tester) async {
           server.answers['inv-numa'] = [state];
@@ -303,7 +303,7 @@ void main() {
   for (final width in [390.0, 1440.0]) {
     group('the opened invoice at $width', () {
       testWidgets('says to whom it was delivered and since when, and nothing of what became of it there', (tester) async {
-        server.delivered['inv-1'] = DateTime.utc(2026, 12, 20, 12);
+        server.delivered['inv-1'] = deliveredTo('Agence Numa');
         await openInvoice(tester, width);
         final said = tester.widget<Text>(find.byKey(const ValueKey('linked-invoice-delivered'))).data!;
         expect(said, startsWith('Delivered to Agence Numa · '));
@@ -338,8 +338,8 @@ void main() {
         await expectNothing(tester);
       });
 
-      testWidgets('of a customer without a link, or with two, it has neither', (tester) async {
-        await openInvoice(tester, width, links: [linkTo('numa', 'Agence Numa'), linkTo('numa', 'Bureau Nord')]);
+      testWidgets('of a customer without a link it has neither', (tester) async {
+        await openInvoice(tester, width, links: const []);
         await expectNothing(tester);
       });
 
@@ -379,7 +379,9 @@ void main() {
     expect(
       linkedStandingOf(
         draft,
-        links: {'numa': linkTo('numa', 'Agence Numa')},
+        links: {
+          'numa': [linkTo('numa', 'Agence Numa')],
+        },
         deliveries: const {},
         dayOf: (t) => DateTime(t.year, t.month, t.day),
       ),
@@ -399,23 +401,25 @@ void main() {
       (i) => i.number == 'KC-2026-0003',
     );
     final links = confirmedLinks(await demoBillingPartyLinks(fixture).linksOf(demoFreelancerSpaceId));
-    expect(links[invoice.memberId]?.targetWorkspaceId, demoPracticeSpaceId);
-    expect(links[invoice.memberId]!.decidedAt!.isBefore(invoice.issuedAt), isTrue);
+    expect(links[invoice.memberId]?.single.targetWorkspaceId, demoPracticeSpaceId);
+    expect(links[invoice.memberId]!.single.decidedAt!.isBefore(invoice.issuedAt), isTrue);
     expect(
       linkedStandingOf(invoice, links: links, deliveries: deliveries!, dayOf: (t) => DateTime(t.year, t.month, t.day)),
       LinkedStanding.delivered,
     );
   });
 
-  test('the Demo delivers to no customer with two confirmed links', () async {
+  test('the Demo delivers to a customer with two confirmed links once one is chosen', () async {
     final demo = FakeLinkedInvoices(
       workspaceId: () => 'w',
       invoicesOf: (_) async => [soldTo('twice')],
       linksOf: (_) async => [linkTo('twice', 'Bureau Nord'), linkTo('twice', 'Bureau Sud')],
       now: () => DateTime.utc(2026, 12, 25),
     );
-    expect(await demo.deliver('inv-1', 'r'), LinkedDeliveryState.noLink);
+    expect((await demo.deliver('inv-1', 'r')).state, LinkedDeliveryState.choose);
     expect(await demo.deliveriesOf('w'), isEmpty);
+    expect((await demo.deliver('inv-1', 'r', businessId: 'w-Bureau Sud')).state, LinkedDeliveryState.delivered);
+    expect((await demo.deliveriesOf('w'))!['inv-1']!.business, 'Bureau Sud');
   });
 
   test('the Demo delivers nothing it does not know', () async {
