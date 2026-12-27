@@ -7,6 +7,8 @@
 // (practitioner_account_field.dart). Their week
 // and its dated exceptions are written in the same sheet (practitioner_hours_fields.dart), and so are its engagements
 // (#4352, practitioner_engagements_fields.dart).
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -18,6 +20,8 @@ import '../../../core/i18n/week_start.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/l10n/lexicon.dart';
 import '../../../core/parties/roles_left_seam.dart';
+import '../../../core/people/already_here.dart';
+import '../../../core/people/same_person.dart';
 import '../../../core/privacy/recording_providers.dart';
 import '../../../core/state/settled_value.dart';
 import '../../../core/text/collation.dart';
@@ -30,7 +34,8 @@ import '../../../core/ui/kit/master_list_page.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../money/domain/service_item.dart';
 import '../../money/providers/money_providers.dart' show allServicesProvider;
-import '../../workspace/providers/workspace_providers.dart' show currentWorkspaceProvider, readyWorkspaceContextProvider;
+import '../../workspace/domain/workspace_permission.dart';
+import '../../workspace/providers/workspace_providers.dart' show currentWorkspaceProvider, myPermissionsProvider, readyWorkspaceContextProvider;
 import '../application/session_refused.dart';
 import '../application/session_resource_commands.dart';
 import '../domain/session_resources.dart';
@@ -109,16 +114,20 @@ class _LinkAfterSave {
   /// The id the save answered, while only the link is still to go through.
   String? _saved;
 
-  /// Runs [save] unless it went through before, then the link; null once both did, else what the sheet says.
+  /// Runs [save] unless it went through before, then the link; null once both did, else what the sheet says. [here] hears
+  /// of the record once it is saved.
   Future<String?> run(
     ProviderContainer scope,
-    Future<({String? id, SessionRefused<SessionResourceProblem>? refused})> Function() save,
-  ) async {
+    Future<({String? id, SessionRefused<SessionResourceProblem>? refused})> Function() save, {
+    AlreadyHere? here,
+  }) async {
     if (_saved == null) {
       final (:id, :refused) = await save();
       scope.invalidate(sessionPractitionersProvider(workspaceId));
       if (refused != null) return sessionResourceRefusalText(l10n, refused, nameTaken: l10n.sessionPractitionerNameTaken);
       _saved = id;
+      // the save does not wait for it, and stands whatever comes of it
+      if (id != null) unawaited(here?.saved(PersonHitKind.teacher, id));
     }
     final (member, saved) = (this.member, _saved);
     if (member == null || saved == null) return null;
@@ -155,11 +164,12 @@ abstract final class _Editor {
     if (_travelOf(fields) == null) 'practitionerTravel': l10n.sessionPractitionerTravelRange(SessionResourceLimits.travelMinutesMax),
   };
 
-  /// The fields as [held] fills them; a new practitioner starts with the name [known] of the person they are.
-  static FormControllers _fieldsOf(SessionPractitioner? held, String? known) => FormControllers({
+  /// The fields as [held] fills them; a new practitioner starts with the name [known] of the person they are,
+  /// and with what was [typed] before they were chosen.
+  static FormControllers _fieldsOf(SessionPractitioner? held, String? known, PractitionerDraft? typed) => FormControllers({
     'practitionerName': held?.displayName ?? known ?? '',
-    'practitionerLines': held?.publicLines ?? '',
-    'practitionerTravel': '${held?.travelMinutes ?? 0}',
+    'practitionerLines': held?.publicLines ?? typed?.publicLines ?? '',
+    'practitionerTravel': '${held?.travelMinutes ?? typed?.travelMinutes ?? 0}',
   });
 
   /// The minutes between two places as typed, none for an empty field; null when they are more than the server takes.
@@ -170,30 +180,58 @@ abstract final class _Editor {
   }
 
   /// The sheet of a practitioner: the name shown, the public lines and the services given; saved as one write. A new one
-  /// for a [member] opens with their name and is linked to them after the save.
+  /// for a [member] opens with their name and is linked to them after the save. It shows who is here already: a teacher is
+  /// opened instead, and a member gets the sheet for themselves, with what was [typed].
   static Future<void> open(
     BuildContext context,
     WidgetRef ref,
     String workspaceId,
     SessionPractitioner? held, {
     ({String id, String name})? member,
+    PractitionerDraft? typed,
   }) async {
     final l10n = context.l10n;
     final commands = ref.read(sessionResourceCommandsProvider);
-    final fields = _fieldsOf(held, member?.name);
-    final given = {...?held?.serviceIds};
+    final fields = _fieldsOf(held, member?.name, typed);
+    final given = {...?held?.serviceIds ?? typed?.serviceIds};
     final work = ref.read(readyWorkspaceContextProvider)?.calendar.workHours ?? WorkHours.defaults;
     final firstDay = weekStartOf(appFormatOf(context));
     PractitionerHoursDraft hoursOf(List<WeeklyHours> hours, [List<HoursException> exceptions = const []]) =>
         PractitionerHoursDraft(work: work, firstDay: firstDay, hours: hours, exceptions: exceptions);
-    final hours = hoursOf(held?.hours ?? const [], held?.exceptions ?? const []);
+    final hours = hoursOf(held?.hours ?? typed?.hours ?? const [], held?.exceptions ?? typed?.exceptions ?? const []);
     // the account is written apart from the sheet, which then saves over the revision that left
     var revision = held?.revision;
     final linking = _LinkAfterSave(workspaceId, member, commands, l10n);
     // #4352 -- the engagements the sheet ends and adds, saved with the practitioner
-    final engagements = PractitionerEngagementsDraft();
+    final engagements = PractitionerEngagementsDraft(added: typed?.engagements.added ?? const []);
     // #4910 -- the sheet reads and saves through the app's providers, not the page under it, which may be built again.
     final scope = ProviderScope.containerOf(context, listen: false);
+    PractitionerDraft entered() {
+      final travel = _travelOf(fields);
+      return PractitionerDraft(
+        displayName: fields.text('practitionerName').trim(),
+        publicLines: fields.text('practitionerLines').trim(),
+        serviceIds: given,
+        hours: hours.weekly,
+        exceptions: hours.exceptions,
+        travelMinutes: travel == (held?.travelMinutes ?? 0) ? null : travel,
+        engagements: engagements.changes,
+      );
+    }
+
+    // how the page goes on once the sheet is closed for somebody who is here
+    Future<void> Function()? goOn;
+    final here = held != null
+        ? null
+        : AlreadyHere.within(
+            scope,
+            workspaceId: workspaceId,
+            about: member?.id,
+            facts: () => PersonFacts(name: fields.text('practitionerName'), isPerson: true),
+            take: (hit) =>
+                member == null ? _with(context, ref, workspaceId, hit, entered, (next) => goOn = next) : null,
+            leaves: true,
+          );
     await showAppFormSheet(
       context,
       AppFormSheet(
@@ -201,27 +239,16 @@ abstract final class _Editor {
         submitLabel: MaterialLocalizations.of(context).saveButtonLabel,
         submitKey: const ValueKey('session-practitioner-save'),
         onDispose: () {
+          here?.dispose();
           fields.dispose();
           hours.dispose();
         },
         validate: () => _problems(l10n, fields, hours),
-        onSubmit: () => linking.run(scope, () {
-          final travel = _travelOf(fields);
-          return commands.savePractitioner(
-            workspaceId,
-            PractitionerDraft(
-              displayName: fields.text('practitionerName').trim(),
-              publicLines: fields.text('practitionerLines').trim(),
-              serviceIds: given,
-              hours: hours.weekly,
-              exceptions: hours.exceptions,
-              travelMinutes: travel == (held?.travelMinutes ?? 0) ? null : travel,
-              engagements: engagements.changes,
-            ),
-            id: held?.id,
-            expectedRevision: revision,
-          );
-        }),
+        onSubmit: () => linking.run(
+          scope,
+          here: here,
+          () => commands.savePractitioner(workspaceId, entered(), id: held?.id, expectedRevision: revision),
+        ),
         builder: (context, refresh) => [
           AppTextField(
             key: const ValueKey('session-practitioner-name'),
@@ -231,6 +258,7 @@ abstract final class _Editor {
             maxLength: SessionResourceLimits.nameMaxLength,
             autofocus: held == null,
           ),
+          if (here != null) AlreadyHereLines(here),
           AppTextField(
             key: const ValueKey('session-practitioner-lines'),
             controller: fields['practitionerLines'],
@@ -292,6 +320,39 @@ abstract final class _Editor {
         ],
       ),
     );
+    if (goOn case final next? when context.mounted) await next();
+  }
+
+  /// How the sheet of a new teacher goes on with [hit]: the teacher who is here is opened, and a member gets the sheet for
+  /// themselves with what was [entered], each handed to [goOn] for when this one is closed; null for whom the reader cannot
+  /// make a teacher.
+  static VoidCallback? _with(
+    BuildContext context,
+    WidgetRef ref,
+    String workspaceId,
+    PersonHit hit,
+    PractitionerDraft Function() entered,
+    ValueChanged<Future<void> Function()> goOn,
+  ) {
+    switch (hit.kind) {
+      case PersonHitKind.teacher:
+        final all = ref.read(sessionPractitionersProvider(workspaceId)).settledRead;
+        final teacher = switch (all) {
+          AsyncData(:final value) => value.where((p) => p.id == hit.id && !p.retired).firstOrNull,
+          _ => null,
+        };
+        return teacher == null ? null : () => goOn(() => open(context, ref, workspaceId, teacher));
+      case PersonHitKind.member
+          when !hit.roles.contains('teacher') &&
+              ref.read(myPermissionsProvider).contains(WorkspacePermission.manageMembers):
+        return () {
+          // read before the sheet lets go of its fields
+          final typed = entered();
+          goOn(() => open(context, ref, workspaceId, null, member: (id: hit.id, name: hit.name), typed: typed));
+        };
+      default:
+        return null;
+    }
   }
 }
 

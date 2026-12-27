@@ -751,11 +751,12 @@ The space rents its premises, and you want the rent and charges it owes recorded
 **Steps**
 
 1. Open [Purchases](app:/money/purchases) and tap **Premises lease**.
-2. Tap **Add a lease**. Choose the **Lessor (a supplier)**, write the **Premises (address)** and the **Starts on** date. Add **Fixed until**, **Notice in months**, the **Deposit** and an **Indexation (note)** if the lease has them.
-3. Under **Rent and charges**, tap **New amount**. Choose the **Charge** (**Rent**, **Service charge advance** or **Other charge**), the **Amount**, how often it is **Paid** and **From** which day.
-4. When the rent changes, add a **New amount** from its date. It replaces the amount in force; the earlier one stays in the history.
-5. To end the lease, tap **Give notice**. Enter **Notice given on**, **The lease ends on** and **Why does it end?**.
-6. Once the lessor bills the year's service charges, tap **Settle charges**. Enter the period, the **Amount billed** and the day it is **Due on**.
+2. Tap **Add a lease**. A lease is recorded in three steps. In **The premises**, choose the **Lessor (a supplier)** and write the **Premises (address)**. Add **Fixed until**, **Notice in months** and the **Deposit** if the lease has them; the rest is folded under **Area and indexation**.
+3. In **What it covers**, tick the floors or rooms you rent: see [The places a lease covers](help:user.money.purchases.lease.places).
+4. In **Start and rent**, give **Starts on**, the **First amount** and how often it is **Paid**. **The first periods** show what is due and for which days. Tap **Activate lease**, and the lease runs. Or tap **Save draft** and finish it another day with **Continue the draft**.
+5. For the service charges, or when the rent changes, tap **New amount** under **Rent and charges**. Choose the **Charge** (**Rent**, **Service charge advance** or **Other charge**), the **Amount**, how often it is **Paid** and **From** which day. It replaces the amount in force for the same charge; the earlier one stays in the history.
+6. To end the lease, tap **Give notice**. Enter **Notice given on**, **The lease ends on** and **Why does it end?**.
+7. Once the lessor bills the year's service charges, tap **Settle charges**. Enter the period, the **Amount billed** and the day it is **Due on**.
 
 **Good to know**
 
@@ -765,6 +766,29 @@ The space rents its premises, and you want the rent and charges it owes recorded
 - Recording the lease needs **Record the premises lease**; the space must have **Premises lease** switched on.
 
 **See also:** [Rent commitments and the bills that meet them](help:user.money.purchases.commitments) · [Suppliers](help:user.money.suppliers.balance)
+
+<!-- anchor: user.money.purchases.lease.places -->
+### The places a lease covers
+
+**Audience:** Owner · Administrator with the permission
+
+You want to know which rooms belong to which lease, and never to rent the same room twice.
+
+**Steps**
+
+1. Open [Purchases](app:/money/purchases) and tap **Premises lease**. Record a new lease, or tap **Edit** on one that runs.
+2. Under **Places it covers**, tick what you rent: a floor, a room, a table or a seat, or a whole site if you have several. A floor takes in all its rooms. If you rent only some of them, tick those and not the floor.
+3. When a place is refused, the reason stands under the choice. If the place belongs to another lease that runs, take its tick off here, or first give it a last day in the other lease.
+4. When a place leaves a running lease, tap **Edit** on the lease, take the tick off and choose the last day of the place. It belongs to the lease up to that day, that day included.
+
+**Good to know**
+
+- You can leave the places out and name them later. The lease runs all the same.
+- A draft blocks nobody: two drafts may name the same room. A running lease holds its places until its last day, and no other lease can take them for the same days, not even as a draft.
+- Naming places does not divide the rent among them. The rent stays one cost of the lease.
+- A place you add to a running lease belongs to it from today. If it takes the turn of one that leaves, it begins the day after.
+
+**See also:** [The premises lease](help:user.money.purchases.lease) · [Rented rooms](help:user.money.purchases.rented-rooms)
 
 <!-- anchor: user.money.purchases.commitments -->
 ### Rent commitments and the bills that meet them
@@ -1119,7 +1143,7 @@ A supplier has contacts, each with a role, and one of them is its preferred purc
 
 **Steps**
 
-1. Open **Purchases**, then **Suppliers**, and tap **Contacts** on a supplier.
+1. Open **Purchases**, then **Suppliers**, and tap **Contacts** on a supplier. For a supplier you do not have yet, tap **Add supplier**. If the supplier may be here already, the form says so: [Who is here already](help:user.members.already-here).
 2. Tap **New contact**, give its **Name**, **Role**, **E-mail** and **Phone**, and switch on **Preferred purchasing contact** for the person a new order is addressed to. Another contact that was preferred stops being so.
 3. Under **Terms agreed with this supplier** enter the **Currency of its orders**, the **Days a bill is due after its date** and the **Days an order expects its goods after it is sent**, and save.
 4. Open **Settings**, then **Master data**, then **Contact roles** to add, rename, order or retire the roles.
@@ -1155,7 +1179,7 @@ Once a teacher's link to their business is confirmed, you may also let that busi
 
 Open **Sales & collections** and then **Billing customers**. This is where you keep the people and businesses you invoice, with or without an account. They are not members: they have no account, see nothing of your business, and are not counted among your members.
 
-Choose **Add a customer** and give a company or a name, the postal address, the country (any country, picked from a list in your language; where the country has a list of regions, the region is picked from it too), the VAT number and an e-mail address for the invoice. A new customer starts in your own country, and only the name is required: what an invoice needs besides is asked when you make it. With **VAT number check (VIES)** on, **Find by VAT number** asks the EU's register and fills in the name and the address it holds; you check them and can change them before saving. A number you type yourself is checked for its shape only. **Billed as** (business or person) decides the legal mentions and the tax treatment of what you invoice; only someone who may issue invoices can change it. Choose a customer to open its record, then **Edit** to change it. If someone else changed the customer since you opened it, nothing is saved and you are asked to open it again. If the list cannot be read, retry rather than treating it as empty. Changing a customer never rewrites an invoice already issued: each keeps the name and address it was issued with.
+Choose **Add a customer** and give a company or a name, the postal address, the country (any country, picked from a list in your language; where the country has a list of regions, the region is picked from it too), the VAT number and an e-mail address for the invoice. A new customer starts in your own country, and only the name is required: what an invoice needs besides is asked when you make it. With **VAT number check (VIES)** on, **Find by VAT number** asks the EU's register and fills in the name and the address it holds; you check them and can change them before saving. A number you type yourself is checked for its shape only. **Billed as** (business or person) decides the legal mentions and the tax treatment of what you invoice; only someone who may issue invoices can change it. Choose a customer to open its record, then **Edit** to change it. If someone else changed the customer since you opened it, nothing is saved and you are asked to open it again. If the list cannot be read, retry rather than treating it as empty. Changing a customer never rewrites an invoice already issued: each keeps the name and address it was issued with. If the customer may be here already, the form says so: [Who is here already](help:user.members.already-here).
 
 A customer added by mistake is never deleted: open it and choose **Archive**. After a question, it is marked **Archived** and is no longer offered for a new quote, engagement or invoice; the documents already made keep naming it, and **Take back** offers it again. A member who chose a billing identity appears in the same list, marked **Member**; their billing identity is changed with the member, not archived here. Whoever may only read the customers opens each one and reads every field. Before that, the task names the other roles the person keeps; see [Roles here](help:user.members.roles-here).
 

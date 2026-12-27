@@ -86,7 +86,7 @@ final practitionerWalks = [
   ),
   SurfaceWalk(
     'a practitioner',
-    row: 'lib/features/sessions/presentation/session_practitioners_screen.dart::_Editor.open::showAppFormSheet>PractitionerDraft',
+    row: 'lib/features/sessions/presentation/session_practitioners_screen.dart::_Editor.open::showAppFormSheet>PractitionerHoursFields',
     page: '/sessions/practitioners',
     taps: const ['session-practitioner-open-demo-practitioner-ines'],
     facts: (app) async {

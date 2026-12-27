@@ -52,6 +52,7 @@
   "exportSheetNameExpenseRepartitions": "Geteilte Kosten",
   "exportSheetNamePremisesLeases": "Mietverträge",
   "exportSheetNameLeaseTerms": "Mietbedingungen",
+  "exportSheetNameLeasePlaces": "Gemietete Orte",
   "exportSheetNameLeaseSettlements": "Mietabrechnungen",
   "exportSheetNameRoomRentals": "Raumanmietungen",
   "exportSheetNameRoomRentalFees": "Mietgebühren",

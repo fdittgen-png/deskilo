@@ -3432,11 +3432,12 @@ L'espace loue ses locaux, et vous voulez enregistrer une seule fois le loyer et 
 **Étapes**
 
 1. Ouvrez [Achats](https://fdittgen-png.github.io/deskilo/#/money/purchases) et touchez **Bail des locaux**.
-2. Touchez **Ajouter un bail**. Choisissez le **Bailleur (un fournisseur)**, écrivez les **Locaux (adresse)** et la date de **Début**. Ajoutez **Ferme jusqu’au**, **Préavis en mois**, le **Dépôt de garantie** et une **Indexation (note)** si le bail en prévoit.
-3. Sous **Loyer et charges**, touchez **Nouveau montant**. Choisissez la **Charge** (**Loyer**, **Provision sur charges** ou **Autre charge**), le **Montant**, la fréquence (**Payé**) et la date de départ (**À partir du**).
-4. Quand le loyer change, ajoutez un **Nouveau montant** à sa date. Il remplace le montant en vigueur ; l'ancien reste dans l'historique.
-5. Pour mettre fin au bail, touchez **Donner congé**. Saisissez **Congé donné le**, **Le bail se termine le** et **Pourquoi se termine-t-il ?**.
-6. Quand le bailleur facture les charges de l'année, touchez **Régulariser les charges**. Saisissez la période, le **Montant facturé** et le jour de paiement (**Échéance le**).
+2. Touchez **Ajouter un bail**. Un bail s'enregistre en trois étapes. Dans **Les locaux**, choisissez le **Bailleur (un fournisseur)** et écrivez les **Locaux (adresse)**. Ajoutez **Ferme jusqu’au**, **Préavis en mois** et le **Dépôt de garantie** si le bail en prévoit ; le reste est replié sous **Surface et indexation**.
+3. Dans **Ce qu’il couvre**, cochez les étages ou les salles que vous louez : voir [Les lieux couverts par un bail](#les-lieux-couverts-par-un-bail).
+4. Dans **Début et loyer**, indiquez le **Début**, le **Premier montant** et la fréquence (**Payé**). **Les premières périodes** montrent ce qui sera dû et pour quels jours. Touchez **Activer le bail**, et le bail est en cours. Ou touchez **Enregistrer le brouillon** et terminez un autre jour avec **Continuer le brouillon**.
+5. Pour les charges, ou quand le loyer change, touchez **Nouveau montant** sous **Loyer et charges**. Choisissez la **Charge** (**Loyer**, **Provision sur charges** ou **Autre charge**), le **Montant**, la fréquence (**Payé**) et la date de départ (**À partir du**). Il remplace le montant en vigueur de la même charge ; l'ancien reste dans l'historique.
+6. Pour mettre fin au bail, touchez **Donner congé**. Saisissez **Congé donné le**, **Le bail se termine le** et **Pourquoi se termine-t-il ?**.
+7. Quand le bailleur facture les charges de l'année, touchez **Régulariser les charges**. Saisissez la période, le **Montant facturé** et le jour de paiement (**Échéance le**).
 
 **Bon à savoir**
 
@@ -3446,6 +3447,29 @@ L'espace loue ses locaux, et vous voulez enregistrer une seule fois le loyer et 
 - Enregistrer le bail demande **Enregistrer le bail des locaux** ; l'espace doit avoir activé **Bail des locaux**.
 
 **Voir aussi:** [Les échéances de loyer et les factures qui les règlent](#les-échéances-de-loyer-et-les-factures-qui-les-règlent) · [Soldes des fournisseurs](#soldes-des-fournisseurs)
+
+<!-- anchor: user.money.purchases.lease.places -->
+### Les lieux couverts par un bail
+
+**Public:** Propriétaire · Administrateur·rice avec l'autorisation
+
+Vous voulez savoir quelle salle relève de quel bail, et ne jamais louer deux fois la même salle.
+
+**Étapes**
+
+1. Ouvrez [Achats](https://fdittgen-png.github.io/deskilo/#/money/purchases) et touchez **Bail des locaux**. Enregistrez un nouveau bail, ou touchez **Modifier** sur un bail en cours.
+2. Sous **Lieux couverts**, cochez ce que vous louez : un étage, une salle, une table ou une place, ou un site entier si vous en avez plusieurs. Un étage comprend toutes ses salles. Si vous n'en louez que certaines, cochez-les, et pas l'étage.
+3. Quand un lieu est refusé, la raison s'affiche sous le choix. Si le lieu relève d'un autre bail en cours, décochez-le ici, ou donnez-lui d'abord un dernier jour dans l'autre bail.
+4. Quand un lieu quitte un bail en cours, touchez **Modifier** sur le bail, décochez le lieu et choisissez son dernier jour. Il fait partie du bail jusqu'à ce jour inclus.
+
+**Bon à savoir**
+
+- Vous pouvez laisser les lieux de côté et les indiquer plus tard. Le bail est en cours malgré tout.
+- Un brouillon ne bloque personne : deux brouillons peuvent indiquer la même salle. Un bail en cours garde ses lieux jusqu'à son dernier jour, et aucun autre bail ne peut les prendre pour les mêmes jours, même en brouillon.
+- Indiquer des lieux ne répartit pas le loyer entre eux. Le loyer reste un seul coût du bail.
+- Un lieu ajouté à un bail en cours en fait partie à partir d'aujourd'hui. S'il prend la suite d'un lieu qui s'en va, il commence le lendemain.
+
+**Voir aussi:** [Le bail des locaux](#le-bail-des-locaux) · [Salles louées](#salles-louées)
 
 <!-- anchor: user.money.purchases.commitments -->
 ### Les échéances de loyer et les factures qui les règlent
@@ -3800,7 +3824,7 @@ Un fournisseur a des contacts, chacun avec un rôle, et l’un d’eux est son c
 
 **Étapes**
 
-1. Ouvrez **Achats**, puis **Fournisseurs**, et touchez **Contacts** sur un fournisseur.
+1. Ouvrez **Achats**, puis **Fournisseurs**, et touchez **Contacts** sur un fournisseur. Pour un fournisseur que vous n'avez pas encore, touchez **Ajouter un fournisseur**. Si le fournisseur est peut-être déjà ici, le formulaire le dit : [Qui est déjà ici](#qui-est-déjà-ici).
 2. Touchez **Nouveau contact**, indiquez **Nom**, **Rôle**, **E-mail** et **Téléphone**, et activez **Contact d’achat préféré** pour la personne à qui une nouvelle commande est adressée. Un autre contact préféré ne l’est plus.
 3. Sous **Conditions convenues avec ce fournisseur**, saisissez **Devise de ses commandes**, **Jours d’échéance d’une facture après sa date** et **Jours de livraison attendus d’une commande après son envoi**, puis enregistrez.
 4. Ouvrez **Paramètres**, puis **Données de référence**, puis **Rôles des contacts** pour ajouter, renommer, ordonner ou retirer les rôles.
@@ -3836,7 +3860,7 @@ Une fois le lien d'un enseignant avec son entreprise confirmé, vous pouvez auss
 
 Ouvrez **Ventes et encaissements** puis **Clients facturés**. C'est ici que vous gardez les personnes et entreprises que vous facturez, avec ou sans compte. Ce ne sont pas des membres : elles n'ont pas de compte, ne voient rien de votre activité et ne comptent pas parmi vos membres.
 
-Choisissez **Ajouter un client** et indiquez une société ou un nom, l'adresse postale, le pays (n'importe quel pays, choisi dans une liste dans votre langue ; si le pays a une liste de régions, la région y est choisie aussi), le numéro de TVA et une adresse e-mail pour la facture. Un nouveau client commence avec votre propre pays, et seul le nom est obligatoire : ce qu'il faut de plus à une facture est demandé quand vous la faites. Avec **Vérification du numéro de TVA (VIES)** activée, **Rechercher par numéro de TVA** interroge le registre de l'UE et remplit le nom et l'adresse qu'il détient ; vous les vérifiez et pouvez les modifier avant d'enregistrer. Un numéro saisi à la main n'est contrôlé que dans sa forme. **Facturé comme** (entreprise ou particulier) détermine les mentions légales et le traitement de la taxe ; seule une personne autorisée à émettre des factures peut le modifier. Choisissez un client pour ouvrir sa fiche, puis **Modifier** pour le changer. Si quelqu'un d'autre l'a modifié depuis votre ouverture, rien n'est enregistré et il vous est demandé de le rouvrir. Si la liste ne peut pas être lue, réessayez plutôt que de la croire vide. Modifier un client ne réécrit jamais une facture déjà émise : chacune garde le nom et l'adresse avec lesquels elle a été émise.
+Choisissez **Ajouter un client** et indiquez une société ou un nom, l'adresse postale, le pays (n'importe quel pays, choisi dans une liste dans votre langue ; si le pays a une liste de régions, la région y est choisie aussi), le numéro de TVA et une adresse e-mail pour la facture. Un nouveau client commence avec votre propre pays, et seul le nom est obligatoire : ce qu'il faut de plus à une facture est demandé quand vous la faites. Avec **Vérification du numéro de TVA (VIES)** activée, **Rechercher par numéro de TVA** interroge le registre de l'UE et remplit le nom et l'adresse qu'il détient ; vous les vérifiez et pouvez les modifier avant d'enregistrer. Un numéro saisi à la main n'est contrôlé que dans sa forme. **Facturé comme** (entreprise ou particulier) détermine les mentions légales et le traitement de la taxe ; seule une personne autorisée à émettre des factures peut le modifier. Choisissez un client pour ouvrir sa fiche, puis **Modifier** pour le changer. Si quelqu'un d'autre l'a modifié depuis votre ouverture, rien n'est enregistré et il vous est demandé de le rouvrir. Si la liste ne peut pas être lue, réessayez plutôt que de la croire vide. Modifier un client ne réécrit jamais une facture déjà émise : chacune garde le nom et l'adresse avec lesquels elle a été émise. Si le client est peut-être déjà ici, le formulaire le dit : [Qui est déjà ici](#qui-est-déjà-ici).
 
 Un client ajouté par erreur n'est jamais supprimé : ouvrez-le et choisissez **Archiver**. Après une question, il est marqué **Archivé** et n'est plus proposé pour un nouveau devis, une nouvelle prestation ou une nouvelle facture ; les documents déjà faits le nomment toujours, et **Reprendre** le propose de nouveau. Un membre qui a choisi une identité de facturation apparaît dans la même liste, marqué **Membre** ; son identité de facturation se modifie avec le membre, elle ne s'archive pas ici. Qui peut seulement lire les clients ouvre chacun et en lit tous les champs. Avant cela, la tâche nomme les autres rôles que garde la personne ; voir [Rôles ici](#rôles-ici).
 
@@ -5981,7 +6005,7 @@ Vous tenez qui donne vos séances, les prestations de chacun et ses horaires.
 **Étapes**
 
 1. Ouvrez **Données de base** et touchez **Intervenants**.
-2. Touchez **Ajouter un intervenant**, remplissez **Nom affiché** et **Quelques lignes de présentation**, et choisissez les **Prestations assurées**.
+2. Touchez **Ajouter un intervenant**, remplissez **Nom affiché** et **Quelques lignes de présentation**, et choisissez les **Prestations assurées**. Si la personne est peut-être déjà ici, le formulaire le dit : [Qui est déjà ici](#qui-est-déjà-ici).
 3. Ajoutez ses horaires et ses exceptions (ci-dessous), puis enregistrez.
 
 **Bon à savoir**
@@ -6439,7 +6463,7 @@ Les personnes inscrites à un cours, qui est venu et qui ne l'est pas : pointez-
 - Qui gère la facturation ou les services lit sous chaque nom ce qui a payé, **Carte · 9 restantes** ou **Abonnement**, ou bien **Sans carte · 20,00 € TTC à régler**, et au-dessus des personnes combien de places restent à régler et pour quel montant. Les autres ne voient aucun montant ni rien sur le paiement. Une place à régler se règle de trois façons, dans le menu de la ligne sur un téléphone : **Utiliser une carte** quand la personne en a une, **Vendre une carte**, dont la facture doit être payée avant que la carte compte, ou **Facturer cette séance**, qui émet une seule facture de la séance à son prix TTC et demande le droit d'émettre des factures. Une place n'est jamais facturée deux fois. Annuler la facture rend la place à régler ; un avoir ne le fait pas. Une place annulée à temps ne doit rien, et une facture déjà émise pour elle fait l'objet d'un avoir ; une place annulée tard sans carte ne doit rien non plus. Qui n'est pas venu doit la séance, sauf si vos règles disent qu'une absence ne coûte rien. Les places réservées avant que la séance ait un prix restent gratuites.
 - Une place d'un cycle nomme le cycle et son montant unique, **Cycle : Breathwork · 90,00 £ à régler pour le cycle entier**. **Facturer ce cycle** émet une seule facture du cycle entier ; réglé depuis un soir, il est payé sur tous. Une carte ne paie pas un cycle. Un cycle que quelqu'un a annulé et doit encore figure sous les personnes de sa première séance, sous **Cycles annulés, encore à régler**, et s'y facture.
 - Qui gère la facturation et voit les listes d'appel trouve aussi les places à régler dans **Ce qui vous attend** : combien il y en a et ce qu'elles doivent ensemble, TVA comprise, celles des jours passés aussi. La ligne ouvre le cours qui attend depuis le plus longtemps et disparaît quand chaque place est réglée. Un cycle compte une fois, avec son montant entier.
-- Un nouveau client est enregistré avec son seul nom : sans connexion, sans abonnement, sans adhésion. Deux clients du même nom restent deux personnes : choisissez celui qui a été trouvé avant d'en ajouter un nouveau.
+- Un nouveau client est enregistré avec son seul nom : sans connexion, sans abonnement, sans adhésion. Deux clients du même nom restent deux personnes : choisissez celui qui a été trouvé avant d'en ajouter un nouveau. Si quelqu'un de ce nom est peut-être déjà ici, le formulaire le dit : [Qui est déjà ici](#qui-est-déjà-ici).
 - Si la connexion tombe, touchez à nouveau **Ajouter et pointer** : la personne n'est jamais ajoutée deux fois.
 
 <!-- anchor: user.sessions.reserve-room -->
@@ -6546,7 +6570,7 @@ L'équipe inscrit n'importe quel client à un cours à venir, ou réserve un ren
 - La recherche montre seulement des noms, avec la dernière fois que vous avez eu le client en séance. Elle ne montre ni solde ni dossier client.
 - Une réservation que vous faites pour un client, à laquelle il n'est pas venu et qu'il n'a pas confirmée, ne vous ouvre aucun dossier client.
 - Les créneaux libres, l'acompte et les **Créneaux libres suivants** suivent les mêmes règles qu'un rendez-vous qu'une personne réserve pour elle-même.
-- Un nouveau client est enregistré avec son seul nom : sans connexion, sans abonnement, sans adhésion.
+- Un nouveau client est enregistré avec son seul nom : sans connexion, sans abonnement, sans adhésion. Si quelqu'un de ce nom est peut-être déjà ici, le formulaire le dit : [Qui est déjà ici](#qui-est-déjà-ici).
 - Au comptoir, sur une grande fenêtre, touchez un rendez-vous à venir puis **Réattribuer** pour le confier à un autre praticien à la même heure : choisissez le **Praticien** parmi ceux qui donnent le service, gardez la salle ou choisissez-en une autre libre du même type sous **Salle**, puis touchez **Réattribuer**. Le client garde la même réservation. Vous pouvez aussi faire glisser le rendez-vous sur la ligne de l'autre praticien.
 - Réattribuer demande **Gérer les réservations des autres** ou **Gérer les services et forfaits**. Le serveur refuse un praticien qui ne donne pas le service, qui ne travaille pas ou n'est pas libre à cette heure (il indique son prochain créneau libre), et une salle qui n'est pas libre ; rien ne change quand il refuse.
 
@@ -7502,7 +7526,7 @@ Quelqu'un n'a pas encore de compte, mais vous voulez réserver, facturer et gér
 **Étapes**
 
 1. Dans [Membres et forfaits](https://fdittgen-png.github.io/deskilo/#/members), touchez **Ajouter un profil géré**.
-2. Renseignez l'identité de la personne et enregistrez. La page du membre porte alors une pastille **Géré**. Dans un espace qui réserve des places, **Formule** indique avec quoi la personne commence : **Aucune formule**, sauf si vous choisissez un niveau avec son prix par mois.
+2. Renseignez l'identité de la personne et enregistrez. La page du membre porte alors une pastille **Géré**. Dans un espace qui réserve des places, **Formule** indique avec quoi la personne commence : **Aucune formule**, sauf si vous choisissez un niveau avec son prix par mois. Si la personne est peut-être déjà ici, le formulaire le dit : [Qui est déjà ici](#qui-est-déjà-ici).
 3. Pour corriger les informations plus tard, ouvrez la page du membre et choisissez **Modifier l'identité**.
 4. Quand la personne est prête, choisissez **Remettre à la personne**. Cela crée un code personnel lié à ce profil.
 5. Vous avez changé d'avis avant l'utilisation du code ? Choisissez **Annuler la remise**.
@@ -7515,6 +7539,29 @@ Quelqu'un n'a pas encore de compte, mais vous voulez réserver, facturer et gér
 - La fonctionnalité doit être activée dans [Fonctionnalités](#un-interrupteur-de-fonctionnalité).
 
 **Voir aussi:** [La page du membre](#la-page-du-membre)
+
+<!-- anchor: user.members.already-here -->
+### Qui est déjà ici
+
+**Public:** Administrateur·rice · Propriétaire
+
+Vous ajoutez une personne ou une entreprise que votre activité connaît peut-être déjà. Le formulaire le dit avant l'enregistrement, pour que personne ne figure deux fois dans vos listes.
+
+**Étapes**
+
+1. Remplissez le formulaire d'un nouveau client facturé, d'un profil géré, d'un client, d'un intervenant ou d'un fournisseur. Chaque fois que vous quittez un champ, DesKilo compare votre saisie avec les fiches de votre activité.
+2. Lisez la ligne sous le champ. Elle dit qui est déjà ici, et à quel titre : « Sophie Martin est déjà ici : client depuis mars 2026, 3 factures ». **Probablement la même personne ou entreprise** figure au-dessus quand le numéro de TVA, le numéro d'immatriculation ou l'adresse e-mail correspond ; **Peut-être la même personne ou entreprise** quand le téléphone correspond, ou le nom et le code postal.
+3. Si c'est la même, choisissez **Prendre cette fiche**. Vous continuez avec la fiche existante au lieu d'en créer une deuxième. Si la personne est ici à un autre titre, vous lui ajoutez le rôle qui manque.
+4. Sinon, choisissez **C’est quelqu’un d’autre**. La ligne disparaît et, dès que vous enregistrez, DesKilo retient que ce ne sont pas les mêmes.
+
+**Bon à savoir**
+
+- Rien n'est fusionné : aucun des deux boutons ne réunit deux fiches.
+- Quand seul le nom correspond, la ligne est petite et ne demande rien, car beaucoup de gens portent le même nom. Prenez la fiche si c'est la bonne, ou continuez simplement.
+- La ligne ne vous arrête jamais : vous pouvez enregistrer sans répondre.
+- Une entreprise pour laquelle la personne travaille peut-être, ou une personne qui est peut-être un contact de l'entreprise, est seulement nommée.
+
+**Voir aussi:** [Clients facturés](#clients-facturés) · [Ajouter un profil géré](#ajouter-un-profil-géré) · [Intervenants](#intervenants)
 
 <!-- anchor: user.members.page -->
 ### La page du membre

@@ -372,7 +372,6 @@ void main() {
         final purchasing = seedDemoPurchasing(
           fixture.seededAt,
           money: fixture.money,
-          plan: (fixture.workspaces, fixture.floorPlan),
           actor: () => fixture.activeMemberId,
         );
         final books = demoMainBooks(fixture, purchasing);
@@ -402,7 +401,6 @@ void main() {
         final purchasing = seedDemoPurchasing(
           fixture.seededAt,
           money: fixture.money,
-          plan: (fixture.workspaces, fixture.floorPlan),
           actor: () => fixture.activeMemberId,
         );
         Future<List<PurchaseDetail>> details() async => [

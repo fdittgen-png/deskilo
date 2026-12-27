@@ -3432,11 +3432,12 @@ Lo spazio prende in affitto i suoi locali, e vuole registrare una sola volta il 
 **Passaggi**
 
 1. Apra [Acquisti](https://fdittgen-png.github.io/deskilo/#/money/purchases) e tocchi **Contratto di locazione**.
-2. Tocchi **Aggiungi un contratto**. Scelga il **Locatore (un fornitore)**, scriva i **Locali (indirizzo)** e la data di **Inizio**. Aggiunga **Fisso fino al**, **Preavviso in mesi**, il **Deposito** e una **Indicizzazione (nota)** se il contratto li prevede.
-3. In **Canone e spese**, tocchi **Nuovo importo**. Scelga la **Voce** (**Canone**, **Anticipo spese** o **Altra voce**), l'**Importo**, la frequenza (**Pagamento**) e il giorno di inizio (**Dal**).
-4. Quando il canone cambia, aggiunga un **Nuovo importo** dalla sua data. Sostituisce l'importo in vigore; il precedente resta nella storia.
-5. Per terminare il contratto, tocchi **Dare disdetta**. Inserisca **Disdetta data il**, **Il contratto termina il** e **Perché termina?**.
-6. Quando il locatore fattura le spese dell'anno, tocchi **Conguagliare le spese**. Inserisca il periodo, l'**Importo fatturato** e il giorno di pagamento (**Scadenza il**).
+2. Tocchi **Aggiungi un contratto**. Un contratto si registra in tre passaggi. In **I locali**, scelga il **Locatore (un fornitore)** e scriva i **Locali (indirizzo)**. Aggiunga **Fisso fino al**, **Preavviso in mesi** e il **Deposito** se il contratto li prevede; il resto è ripiegato sotto **Superficie e indicizzazione**.
+3. In **Che cosa comprende**, selezioni i piani o le sale che prende in affitto: veda [I luoghi compresi in un contratto di locazione](#i-luoghi-compresi-in-un-contratto-di-locazione).
+4. In **Inizio e affitto**, indichi l'**Inizio**, il **Primo importo** e la frequenza (**Pagamento**). **I primi periodi** mostrano che cosa sarà dovuto e per quali giorni. Tocchi **Attiva il contratto** e il contratto è in corso. Oppure tocchi **Salva bozza** e lo finisca un altro giorno con **Continua la bozza**.
+5. Per le spese, o quando il canone cambia, tocchi **Nuovo importo** in **Canone e spese**. Scelga la **Voce** (**Canone**, **Anticipo spese** o **Altra voce**), l'**Importo**, la frequenza (**Pagamento**) e il giorno di inizio (**Dal**). Sostituisce l'importo in vigore della stessa voce; il precedente resta nella storia.
+6. Per terminare il contratto, tocchi **Dare disdetta**. Inserisca **Disdetta data il**, **Il contratto termina il** e **Perché termina?**.
+7. Quando il locatore fattura le spese dell'anno, tocchi **Conguagliare le spese**. Inserisca il periodo, l'**Importo fatturato** e il giorno di pagamento (**Scadenza il**).
 
 **Da sapere**
 
@@ -3446,6 +3447,29 @@ Lo spazio prende in affitto i suoi locali, e vuole registrare una sola volta il 
 - Registrare il contratto richiede **Registrare il contratto di locazione**; lo spazio deve avere attivato **Contratto di locazione dei locali**.
 
 **Vedi anche:** [Le scadenze del canone e le fatture che le coprono](#le-scadenze-del-canone-e-le-fatture-che-le-coprono) · [Saldi dei fornitori](#saldi-dei-fornitori)
+
+<!-- anchor: user.money.purchases.lease.places -->
+### I luoghi compresi in un contratto di locazione
+
+**Destinatari:** Proprietario · Amministratore con il permesso
+
+Vuole sapere quale sala fa parte di quale contratto e non prendere mai in affitto due volte la stessa sala.
+
+**Passaggi**
+
+1. Apra [Acquisti](https://fdittgen-png.github.io/deskilo/#/money/purchases) e tocchi **Contratto di locazione**. Registri un nuovo contratto, oppure tocchi **Modifica** su uno in corso.
+2. In **Luoghi compresi**, selezioni che cosa prende in affitto: un piano, una sala, un tavolo o un posto, oppure un'intera sede se ne ha più di una. Un piano comprende tutte le sue sale. Se ne affitta solo alcune, selezioni quelle e non il piano.
+3. Quando un luogo è rifiutato, il motivo compare sotto la scelta. Se il luogo fa parte di un altro contratto in corso, tolga qui la selezione, oppure gli dia prima un ultimo giorno nell'altro contratto.
+4. Quando un luogo lascia un contratto in corso, tocchi **Modifica** sul contratto, tolga la selezione e scelga l'ultimo giorno del luogo. Fa parte del contratto fino a quel giorno compreso.
+
+**Da sapere**
+
+- Può tralasciare i luoghi e indicarli più tardi. Il contratto è in corso lo stesso.
+- Una bozza non blocca nessuno: due bozze possono indicare la stessa sala. Un contratto in corso conserva i suoi luoghi fino al suo ultimo giorno, e nessun altro contratto può prenderli per gli stessi giorni, nemmeno come bozza.
+- Indicare i luoghi non ripartisce il canone tra loro. Il canone resta un solo costo del contratto.
+- Un luogo aggiunto a un contratto in corso ne fa parte da oggi. Se subentra a uno che se ne va, comincia il giorno dopo.
+
+**Vedi anche:** [Il contratto di locazione dei locali](#il-contratto-di-locazione-dei-locali) · [Sale in affitto](#sale-in-affitto)
 
 <!-- anchor: user.money.purchases.commitments -->
 ### Le scadenze del canone e le fatture che le coprono
@@ -3800,7 +3824,7 @@ Un fornitore ha contatti, ciascuno con un ruolo, e uno di essi è il suo contatt
 
 **Passaggi**
 
-1. Aprire **Acquisti**, poi **Fornitori**, e toccare **Contatti** su un fornitore.
+1. Aprire **Acquisti**, poi **Fornitori**, e toccare **Contatti** su un fornitore. Per un fornitore che non ha ancora, tocchi **Aggiungi fornitore**. Se il fornitore è forse già qui, il modulo lo dice: [Chi è già qui](#chi-è-già-qui).
 2. Toccare **Nuovo contatto**, indicare **Nome**, **Ruolo**, **E-mail** e **Telefono**, e attivare **Contatto di acquisto preferito** per la persona a cui è indirizzato un nuovo ordine. Un altro contatto che era preferito smette di esserlo.
 3. In **Condizioni concordate con questo fornitore** inserire **Valuta dei suoi ordini**, **Giorni di scadenza di una fattura dopo la sua data** e **Giorni di consegna attesi per un ordine dopo il suo invio**, e salvare.
 4. Aprire **Impostazioni**, poi **Dati anagrafici**, poi **Ruoli dei contatti** per aggiungere, rinominare, ordinare o ritirare i ruoli.
@@ -3836,7 +3860,7 @@ Una volta confermato il collegamento di un insegnante con la sua attività, può
 
 Aprire **Vendite e incassi** e poi **Clienti fatturati**. Qui si tengono le persone e le aziende a cui si fattura, con o senza account. Non sono membri: non hanno un account, non vedono nulla dell'attività e non contano tra i membri.
 
-Scegliere **Aggiungere un cliente** e indicare un'azienda o un nome, l'indirizzo postale, il paese (qualsiasi paese, scelto da un elenco nella sua lingua; se il paese ha un elenco di regioni, anche la regione si sceglie da lì), la partita IVA e un indirizzo e-mail per la fattura. Un nuovo cliente inizia con il paese della propria azienda, e solo il nome è obbligatorio: ciò che serve in più a una fattura viene chiesto quando la si crea. Con **Verifica della partita IVA (VIES)** attiva, **Cerca con la partita IVA** interroga il registro dell'UE e compila il nome e l'indirizzo che possiede; li si controlla e si possono cambiare prima di salvare. Un numero scritto a mano è controllato solo nella forma. **Fatturato come** (azienda o privato) determina le diciture legali e il trattamento fiscale; solo chi può emettere fatture può modificarlo. Scegliere un cliente per aprirne la scheda, poi **Modifica** per cambiarlo. Se qualcun altro lo ha cambiato dopo l'apertura, non viene salvato nulla e si deve riaprirlo. Se l'elenco non può essere letto, riprovare invece di darlo per vuoto. Modificare un cliente non riscrive mai una fattura già emessa: ognuna conserva il nome e l'indirizzo con cui è stata emessa.
+Scegliere **Aggiungere un cliente** e indicare un'azienda o un nome, l'indirizzo postale, il paese (qualsiasi paese, scelto da un elenco nella sua lingua; se il paese ha un elenco di regioni, anche la regione si sceglie da lì), la partita IVA e un indirizzo e-mail per la fattura. Un nuovo cliente inizia con il paese della propria azienda, e solo il nome è obbligatorio: ciò che serve in più a una fattura viene chiesto quando la si crea. Con **Verifica della partita IVA (VIES)** attiva, **Cerca con la partita IVA** interroga il registro dell'UE e compila il nome e l'indirizzo che possiede; li si controlla e si possono cambiare prima di salvare. Un numero scritto a mano è controllato solo nella forma. **Fatturato come** (azienda o privato) determina le diciture legali e il trattamento fiscale; solo chi può emettere fatture può modificarlo. Scegliere un cliente per aprirne la scheda, poi **Modifica** per cambiarlo. Se qualcun altro lo ha cambiato dopo l'apertura, non viene salvato nulla e si deve riaprirlo. Se l'elenco non può essere letto, riprovare invece di darlo per vuoto. Modificare un cliente non riscrive mai una fattura già emessa: ognuna conserva il nome e l'indirizzo con cui è stata emessa. Se il cliente è forse già qui, il modulo lo dice: [Chi è già qui](#chi-è-già-qui).
 
 Un cliente aggiunto per errore non viene mai cancellato: aprirlo e scegliere **Archivia**. Dopo una domanda è segnato come **Archiviato** e non viene più proposto per un nuovo preventivo, servizio o fattura; i documenti già fatti continuano a nominarlo, e **Ripristina** lo propone di nuovo. Un membro che ha scelto un'identità di fatturazione compare nello stesso elenco, segnato come **Membro**; la sua identità di fatturazione si modifica con il membro, non si archivia qui. Chi può solo leggere i clienti apre ognuno e ne legge tutti i campi. Prima, l'attività nomina gli altri ruoli che la persona mantiene; veda [Ruoli qui](#ruoli-qui).
 
@@ -5981,7 +6005,7 @@ Tiene chi svolge le sessioni, i servizi di ciascuno e quando lavora.
 **Passaggi**
 
 1. Apra **Dati anagrafici** e tocchi **Professionisti**.
-2. Tocchi **Aggiungi un professionista**, compili **Nome mostrato** e **Qualche riga di presentazione**, e scelga i **Servizi offerti**.
+2. Tocchi **Aggiungi un professionista**, compili **Nome mostrato** e **Qualche riga di presentazione**, e scelga i **Servizi offerti**. Se la persona è forse già qui, il modulo lo dice: [Chi è già qui](#chi-è-già-qui).
 3. Aggiunga orari ed eccezioni (sotto) e salvi.
 
 **Da sapere**
@@ -6439,7 +6463,7 @@ Le persone prenotate a un corso, chi è venuto e chi no: le registri quando arri
 - Chi gestisce la fatturazione o i servizi legge sotto ogni nome che cosa ha pagato, **Tessera · 9 rimaste** o **Abbonamento**, oppure **Nessuna tessera · 20,00 € IVA inclusa da pagare**, e sopra le persone quanti posti sono da pagare e per quale importo. Gli altri non vedono alcun importo né nulla sul pagamento. Un posto da pagare si salda in tre modi, nel menu della riga su un telefono: **Usa una tessera** quando la persona ne possiede una, **Vendere una tessera**, la cui fattura deve essere pagata prima che la tessera valga, oppure **Addebita questa lezione**, che emette una sola fattura della lezione al suo prezzo IVA inclusa e richiede il diritto di emettere fatture. Un posto non viene mai addebitato due volte. Annullare la fattura rende il posto di nuovo da pagare; una nota di credito no. Un posto annullato in tempo non deve nulla, e una fattura già emessa per esso viene stornata con una nota di credito; uno annullato tardi senza tessera non deve nulla. Chi non è venuto deve la lezione, a meno che le Sue regole dicano che un'assenza non costa nulla. I posti prenotati prima che il corso avesse un prezzo restano gratuiti.
 - Un posto di un corso indica il corso e il suo unico importo, **Corso: Breathwork · 90,00 £ da pagare per l'intero corso**. **Addebita questo corso** emette una sola fattura dell'intero corso; saldato da una sera, è pagato in tutte. Una tessera non paga un corso. Un corso che qualcuno ha annullato e deve ancora sta sotto le persone della sua prima sessione, in **Corsi annullati, ancora da pagare**, e si addebita lì.
 - Chi gestisce la fatturazione e vede gli elenchi presenze trova i posti da pagare anche in **Cosa la aspetta**: quanti sono e quanto devono in tutto, IVA inclusa, anche quelli dei giorni passati. La riga apre la lezione che attende da più tempo e scompare quando ogni posto è saldato. Un corso conta una volta, con il suo intero importo.
-- Un nuovo cliente è registrato solo con il nome: senza accesso, senza abbonamento, senza adesione. Due clienti con lo stesso nome restano due persone: scelga quello trovato prima di aggiungerne uno nuovo.
+- Un nuovo cliente è registrato solo con il nome: senza accesso, senza abbonamento, senza adesione. Due clienti con lo stesso nome restano due persone: scelga quello trovato prima di aggiungerne uno nuovo. Se qualcuno con questo nome è forse già qui, il modulo lo dice: [Chi è già qui](#chi-è-già-qui).
 - Se la connessione cade, tocchi di nuovo **Aggiungere e registrare la presenza**: la persona non viene mai aggiunta due volte.
 
 <!-- anchor: user.sessions.reserve-room -->
@@ -6546,7 +6570,7 @@ Il personale prenota per qualsiasi cliente una lezione in arrivo, o un appuntame
 - La ricerca mostra solo nomi, con l'ultima volta che ha avuto il cliente in una sessione. Non mostra alcun saldo né alcuna scheda cliente.
 - Una prenotazione che fa per un cliente, a cui il cliente non ha partecipato né l'ha confermata, non Le apre alcuna scheda cliente.
 - Gli orari liberi, l'acconto e gli **Orari liberi successivi** seguono le stesse regole di un appuntamento che una persona prenota per sé.
-- Un nuovo cliente è registrato solo con il nome: senza accesso, senza abbonamento, senza adesione.
+- Un nuovo cliente è registrato solo con il nome: senza accesso, senza abbonamento, senza adesione. Se qualcuno con questo nome è forse già qui, il modulo lo dice: [Chi è già qui](#chi-è-già-qui).
 - Al banco, su una finestra grande, tocchi un appuntamento futuro e poi **Riassegna** per affidarlo a un altro professionista alla stessa ora: scelga il **Professionista** tra quelli che offrono il servizio, mantenga la sala o ne scelga un'altra libera dello stesso tipo in **Sala**, e tocchi **Riassegna**. Il cliente mantiene la stessa prenotazione. Può anche trascinare l'appuntamento sulla riga dell'altro professionista.
 - Riassegnare richiede **Gestire le prenotazioni degli altri** o **Gestire servizi e pacchetti**. Il server rifiuta un professionista che non offre il servizio, che non lavora o non è libero a quell'ora (indica il suo prossimo orario libero), e una sala che non è libera; quando rifiuta, non cambia nulla.
 
@@ -7502,7 +7526,7 @@ Qualcuno non ha ancora un account, ma Lei vuole prenotare, fatturare e gestire p
 **Passaggi**
 
 1. In [Membri e piani](https://fdittgen-png.github.io/deskilo/#/members), tocchi **Aggiungi un profilo gestito**.
-2. Compili l'identità della persona e salvi. La pagina del membro riporta quindi un indicatore **Gestito**. In uno spazio che prenota posti, **Piano** indica con cosa inizia la persona: **Nessun piano**, a meno che non scelga un livello con il suo prezzo al mese.
+2. Compili l'identità della persona e salvi. La pagina del membro riporta quindi un indicatore **Gestito**. In uno spazio che prenota posti, **Piano** indica con cosa inizia la persona: **Nessun piano**, a meno che non scelga un livello con il suo prezzo al mese. Se la persona è forse già qui, il modulo lo dice: [Chi è già qui](#chi-è-già-qui).
 3. Per correggere i dati in seguito, apra la pagina del membro e scelga **Modifica identità**.
 4. Quando la persona è pronta, scelga **Consegna alla persona**. Viene creato un codice personale legato a questo profilo.
 5. Ha cambiato idea prima che il codice fosse usato? Scelga **Revoca la consegna**.
@@ -7515,6 +7539,29 @@ Qualcuno non ha ancora un account, ma Lei vuole prenotare, fatturare e gestire p
 - La funzione deve essere attivata in [Funzionalità](#un-interruttore-di-funzionalità).
 
 **Vedi anche:** [La pagina del membro](#la-pagina-del-membro)
+
+<!-- anchor: user.members.already-here -->
+### Chi è già qui
+
+**Destinatari:** Amministratore · Proprietario
+
+Lei aggiunge una persona o un'azienda che la Sua attività forse conosce già. Il modulo lo dice prima del salvataggio, così nessuno compare due volte nei Suoi elenchi.
+
+**Passaggi**
+
+1. Compili il modulo di un nuovo cliente fatturato, un profilo gestito, un cliente, un professionista o un fornitore. Ogni volta che lascia un campo, DesKilo confronta ciò che ha inserito con le schede della Sua attività.
+2. Legga la riga sotto il campo. Dice chi è già qui e a che titolo: «Sophie Martin è già qui: cliente da marzo 2026, 3 fatture». Sopra compare **Probabilmente la stessa persona o azienda** quando coincide la partita IVA, il numero di registrazione o l'indirizzo e-mail; **Potrebbe essere la stessa persona o azienda** quando coincide il telefono, oppure il nome e il codice postale.
+3. Se è la stessa, scelga **Usa questa scheda**. Prosegue con la scheda che c'è già invece di crearne una seconda. Se la persona è qui con un altro ruolo, Lei le aggiunge quello che manca.
+4. Se non lo è, scelga **È qualcun altro**. La riga scompare e, appena salva, DesKilo ricorda che non sono la stessa.
+
+**Da sapere**
+
+- Non si unisce nulla: nessuno dei due pulsanti riunisce due schede.
+- Quando coincide solo il nome, la riga è piccola e non chiede nulla, perché molte persone hanno lo stesso nome. Usi la scheda se è quella giusta, oppure prosegua semplicemente.
+- La riga non La ferma mai: può salvare senza rispondere.
+- Un'azienda per cui la persona forse lavora, o una persona che forse è un contatto dell'azienda, viene solo nominata.
+
+**Vedi anche:** [Clienti fatturati](#clienti-fatturati) · [Aggiungere un profilo gestito](#aggiungere-un-profilo-gestito) · [Professionisti](#professionisti)
 
 <!-- anchor: user.members.page -->
 ### La pagina del membro

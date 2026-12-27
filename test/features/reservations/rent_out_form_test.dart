@@ -371,7 +371,9 @@ void main() {
     await _tap(tester, 'space-rent-out-place');
     expect(_key('rent-out-place-o-studio'), findsOneWidget);
     expect(_key('rent-out-place-o-archive'), findsNothing);
+    expect(_key('rent-out-site-s-1'), findsNothing, reason: 'its floor has no price');
     await _tap(tester, 'rent-out-show-unpriced');
+    expect(find.text('${_en.spaceRentalWholeFloor} · ${_en.spaceRentalWithoutPrice}'), findsOneWidget);
     expect(find.text(_en.spaceRentalWithoutPrice), findsOneWidget);
     await _tap(tester, 'rent-out-place-o-archive');
     expect(find.text(_en.spaceRentalNoFee), findsOneWidget);
@@ -388,7 +390,7 @@ void main() {
     await tester.enterText(_key('rent-out-place-search'), 'cellar');
     await _frames(tester);
     expect(_key('rent-out-place-o-studio'), findsNothing);
-    expect(find.text(_en.spaceRentalNoMatch), findsOneWidget);
+    expect(find.text(_en.placeNoMatch), findsOneWidget);
   });
 
   testWidgets('a whole site is an entry of the same field, rented at the prices shown', (tester) async {

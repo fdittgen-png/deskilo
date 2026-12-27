@@ -461,10 +461,6 @@ abstract interface class PurchaseRepository {
   /// revision (DK409) and a category the business does not offer (DKX01) are refused.
   Future<PurchaseCategorySet> setBillCategory(String workspaceId, String requestId, PurchaseBillCategoryChange change);
 
-  /// #2573 — the sites, levels and offices a purchase line can name, sites
-  /// first, each level followed by its offices.
-  Future<List<PurchasePlace>> fetchPlaces(String workspaceId);
-
   /// The exchange rate recorded with a purchase in another currency than
   /// the space's; null when none is.
   Future<DocumentExchangeRate?> fetchExchangeRate(

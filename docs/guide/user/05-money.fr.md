@@ -751,11 +751,12 @@ L'espace loue ses locaux, et vous voulez enregistrer une seule fois le loyer et 
 **Étapes**
 
 1. Ouvrez [Achats](app:/money/purchases) et touchez **Bail des locaux**.
-2. Touchez **Ajouter un bail**. Choisissez le **Bailleur (un fournisseur)**, écrivez les **Locaux (adresse)** et la date de **Début**. Ajoutez **Ferme jusqu’au**, **Préavis en mois**, le **Dépôt de garantie** et une **Indexation (note)** si le bail en prévoit.
-3. Sous **Loyer et charges**, touchez **Nouveau montant**. Choisissez la **Charge** (**Loyer**, **Provision sur charges** ou **Autre charge**), le **Montant**, la fréquence (**Payé**) et la date de départ (**À partir du**).
-4. Quand le loyer change, ajoutez un **Nouveau montant** à sa date. Il remplace le montant en vigueur ; l'ancien reste dans l'historique.
-5. Pour mettre fin au bail, touchez **Donner congé**. Saisissez **Congé donné le**, **Le bail se termine le** et **Pourquoi se termine-t-il ?**.
-6. Quand le bailleur facture les charges de l'année, touchez **Régulariser les charges**. Saisissez la période, le **Montant facturé** et le jour de paiement (**Échéance le**).
+2. Touchez **Ajouter un bail**. Un bail s'enregistre en trois étapes. Dans **Les locaux**, choisissez le **Bailleur (un fournisseur)** et écrivez les **Locaux (adresse)**. Ajoutez **Ferme jusqu’au**, **Préavis en mois** et le **Dépôt de garantie** si le bail en prévoit ; le reste est replié sous **Surface et indexation**.
+3. Dans **Ce qu’il couvre**, cochez les étages ou les salles que vous louez : voir [Les lieux couverts par un bail](help:user.money.purchases.lease.places).
+4. Dans **Début et loyer**, indiquez le **Début**, le **Premier montant** et la fréquence (**Payé**). **Les premières périodes** montrent ce qui sera dû et pour quels jours. Touchez **Activer le bail**, et le bail est en cours. Ou touchez **Enregistrer le brouillon** et terminez un autre jour avec **Continuer le brouillon**.
+5. Pour les charges, ou quand le loyer change, touchez **Nouveau montant** sous **Loyer et charges**. Choisissez la **Charge** (**Loyer**, **Provision sur charges** ou **Autre charge**), le **Montant**, la fréquence (**Payé**) et la date de départ (**À partir du**). Il remplace le montant en vigueur de la même charge ; l'ancien reste dans l'historique.
+6. Pour mettre fin au bail, touchez **Donner congé**. Saisissez **Congé donné le**, **Le bail se termine le** et **Pourquoi se termine-t-il ?**.
+7. Quand le bailleur facture les charges de l'année, touchez **Régulariser les charges**. Saisissez la période, le **Montant facturé** et le jour de paiement (**Échéance le**).
 
 **Bon à savoir**
 
@@ -765,6 +766,29 @@ L'espace loue ses locaux, et vous voulez enregistrer une seule fois le loyer et 
 - Enregistrer le bail demande **Enregistrer le bail des locaux** ; l'espace doit avoir activé **Bail des locaux**.
 
 **Voir aussi:** [Les échéances de loyer et les factures qui les règlent](help:user.money.purchases.commitments) · [Soldes des fournisseurs](help:user.money.suppliers.balance)
+
+<!-- anchor: user.money.purchases.lease.places -->
+### Les lieux couverts par un bail
+
+**Public:** Propriétaire · Administrateur·rice avec l'autorisation
+
+Vous voulez savoir quelle salle relève de quel bail, et ne jamais louer deux fois la même salle.
+
+**Étapes**
+
+1. Ouvrez [Achats](app:/money/purchases) et touchez **Bail des locaux**. Enregistrez un nouveau bail, ou touchez **Modifier** sur un bail en cours.
+2. Sous **Lieux couverts**, cochez ce que vous louez : un étage, une salle, une table ou une place, ou un site entier si vous en avez plusieurs. Un étage comprend toutes ses salles. Si vous n'en louez que certaines, cochez-les, et pas l'étage.
+3. Quand un lieu est refusé, la raison s'affiche sous le choix. Si le lieu relève d'un autre bail en cours, décochez-le ici, ou donnez-lui d'abord un dernier jour dans l'autre bail.
+4. Quand un lieu quitte un bail en cours, touchez **Modifier** sur le bail, décochez le lieu et choisissez son dernier jour. Il fait partie du bail jusqu'à ce jour inclus.
+
+**Bon à savoir**
+
+- Vous pouvez laisser les lieux de côté et les indiquer plus tard. Le bail est en cours malgré tout.
+- Un brouillon ne bloque personne : deux brouillons peuvent indiquer la même salle. Un bail en cours garde ses lieux jusqu'à son dernier jour, et aucun autre bail ne peut les prendre pour les mêmes jours, même en brouillon.
+- Indiquer des lieux ne répartit pas le loyer entre eux. Le loyer reste un seul coût du bail.
+- Un lieu ajouté à un bail en cours en fait partie à partir d'aujourd'hui. S'il prend la suite d'un lieu qui s'en va, il commence le lendemain.
+
+**Voir aussi:** [Le bail des locaux](help:user.money.purchases.lease) · [Salles louées](help:user.money.purchases.rented-rooms)
 
 <!-- anchor: user.money.purchases.commitments -->
 ### Les échéances de loyer et les factures qui les règlent
@@ -1119,7 +1143,7 @@ Un fournisseur a des contacts, chacun avec un rôle, et l’un d’eux est son c
 
 **Étapes**
 
-1. Ouvrez **Achats**, puis **Fournisseurs**, et touchez **Contacts** sur un fournisseur.
+1. Ouvrez **Achats**, puis **Fournisseurs**, et touchez **Contacts** sur un fournisseur. Pour un fournisseur que vous n'avez pas encore, touchez **Ajouter un fournisseur**. Si le fournisseur est peut-être déjà ici, le formulaire le dit : [Qui est déjà ici](help:user.members.already-here).
 2. Touchez **Nouveau contact**, indiquez **Nom**, **Rôle**, **E-mail** et **Téléphone**, et activez **Contact d’achat préféré** pour la personne à qui une nouvelle commande est adressée. Un autre contact préféré ne l’est plus.
 3. Sous **Conditions convenues avec ce fournisseur**, saisissez **Devise de ses commandes**, **Jours d’échéance d’une facture après sa date** et **Jours de livraison attendus d’une commande après son envoi**, puis enregistrez.
 4. Ouvrez **Paramètres**, puis **Données de référence**, puis **Rôles des contacts** pour ajouter, renommer, ordonner ou retirer les rôles.
@@ -1155,7 +1179,7 @@ Une fois le lien d'un enseignant avec son entreprise confirmé, vous pouvez auss
 
 Ouvrez **Ventes et encaissements** puis **Clients facturés**. C'est ici que vous gardez les personnes et entreprises que vous facturez, avec ou sans compte. Ce ne sont pas des membres : elles n'ont pas de compte, ne voient rien de votre activité et ne comptent pas parmi vos membres.
 
-Choisissez **Ajouter un client** et indiquez une société ou un nom, l'adresse postale, le pays (n'importe quel pays, choisi dans une liste dans votre langue ; si le pays a une liste de régions, la région y est choisie aussi), le numéro de TVA et une adresse e-mail pour la facture. Un nouveau client commence avec votre propre pays, et seul le nom est obligatoire : ce qu'il faut de plus à une facture est demandé quand vous la faites. Avec **Vérification du numéro de TVA (VIES)** activée, **Rechercher par numéro de TVA** interroge le registre de l'UE et remplit le nom et l'adresse qu'il détient ; vous les vérifiez et pouvez les modifier avant d'enregistrer. Un numéro saisi à la main n'est contrôlé que dans sa forme. **Facturé comme** (entreprise ou particulier) détermine les mentions légales et le traitement de la taxe ; seule une personne autorisée à émettre des factures peut le modifier. Choisissez un client pour ouvrir sa fiche, puis **Modifier** pour le changer. Si quelqu'un d'autre l'a modifié depuis votre ouverture, rien n'est enregistré et il vous est demandé de le rouvrir. Si la liste ne peut pas être lue, réessayez plutôt que de la croire vide. Modifier un client ne réécrit jamais une facture déjà émise : chacune garde le nom et l'adresse avec lesquels elle a été émise.
+Choisissez **Ajouter un client** et indiquez une société ou un nom, l'adresse postale, le pays (n'importe quel pays, choisi dans une liste dans votre langue ; si le pays a une liste de régions, la région y est choisie aussi), le numéro de TVA et une adresse e-mail pour la facture. Un nouveau client commence avec votre propre pays, et seul le nom est obligatoire : ce qu'il faut de plus à une facture est demandé quand vous la faites. Avec **Vérification du numéro de TVA (VIES)** activée, **Rechercher par numéro de TVA** interroge le registre de l'UE et remplit le nom et l'adresse qu'il détient ; vous les vérifiez et pouvez les modifier avant d'enregistrer. Un numéro saisi à la main n'est contrôlé que dans sa forme. **Facturé comme** (entreprise ou particulier) détermine les mentions légales et le traitement de la taxe ; seule une personne autorisée à émettre des factures peut le modifier. Choisissez un client pour ouvrir sa fiche, puis **Modifier** pour le changer. Si quelqu'un d'autre l'a modifié depuis votre ouverture, rien n'est enregistré et il vous est demandé de le rouvrir. Si la liste ne peut pas être lue, réessayez plutôt que de la croire vide. Modifier un client ne réécrit jamais une facture déjà émise : chacune garde le nom et l'adresse avec lesquels elle a été émise. Si le client est peut-être déjà ici, le formulaire le dit : [Qui est déjà ici](help:user.members.already-here).
 
 Un client ajouté par erreur n'est jamais supprimé : ouvrez-le et choisissez **Archiver**. Après une question, il est marqué **Archivé** et n'est plus proposé pour un nouveau devis, une nouvelle prestation ou une nouvelle facture ; les documents déjà faits le nomment toujours, et **Reprendre** le propose de nouveau. Un membre qui a choisi une identité de facturation apparaît dans la même liste, marqué **Membre** ; son identité de facturation se modifie avec le membre, elle ne s'archive pas ici. Qui peut seulement lire les clients ouvre chacun et en lit tous les champs. Avant cela, la tâche nomme les autres rôles que garde la personne ; voir [Rôles ici](help:user.members.roles-here).
 

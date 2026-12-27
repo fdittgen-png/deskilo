@@ -379,38 +379,6 @@ class SupabasePurchaseRepository implements PurchaseRepository {
     return (revision: r.integer('revision'), categoryId: r.stringOrNull('category_id'));
   }
 
-  /// Read under the tables' own policies: a member sees the space's plan.
-  @override
-  Future<List<PurchasePlace>> fetchPlaces(String workspaceId) async {
-    final sites = await fetchConfigurationList(table: ServerTable.sites, build: () => _client
-        .from(ServerTable.sites)
-        .select('id, name')
-        .eq('workspace_id', workspaceId)
-        .order('sort_order', ascending: true)
-        .order('name', ascending: true)
-        .order('id', ascending: true));
-    final levels = await fetchConfigurationList(table: ServerTable.levels, build: () => _client
-        .from(ServerTable.levels)
-        .select('id, name, offices(id, name)')
-        .eq('workspace_id', workspaceId)
-        .order('sort_order', ascending: true)
-        .order('name', ascending: true)
-        .order('id', ascending: true));
-    PurchasePlace place(String kind, Object? row) {
-      final r = JsonReader.of(row, context: kind);
-      return PurchasePlace(kind: kind, id: r.string('id'), name: r.string('name'));
-    }
-
-    return [
-      for (final s in sites) place('site', s),
-      for (final l in levels) ...[
-        place('level', l),
-        for (final o in JsonReader.of(l, context: 'level').listOrAbsent('offices'))
-          place('office', o),
-      ],
-    ];
-  }
-
   @override
   Future<DocumentExchangeRate?> fetchExchangeRate(
     String workspaceId,

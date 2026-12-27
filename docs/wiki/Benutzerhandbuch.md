@@ -3432,11 +3432,12 @@ Der Raum mietet seine Räumlichkeiten, und Sie möchten Miete und Nebenkosten ei
 **Schritte**
 
 1. Öffnen Sie [Einkauf](https://fdittgen-png.github.io/deskilo/#/money/purchases) und tippen Sie auf **Mietvertrag**.
-2. Tippen Sie auf **Mietvertrag hinzufügen**. Wählen Sie den **Vermieter (ein Lieferant)**, schreiben Sie die **Räume (Adresse)** und den **Beginn**. Ergänzen Sie **Fest bis**, **Kündigungsfrist in Monaten**, die **Kaution** und eine **Indexierung (Notiz)**, wenn der Vertrag sie vorsieht.
-3. Tippen Sie unter **Miete und Nebenkosten** auf **Neuer Betrag**. Wählen Sie die **Kostenart** (**Miete**, **Nebenkostenvorauszahlung** oder **Andere Kosten**), den **Betrag**, den Rhythmus (**Zahlung**) und den Starttag (**Ab**).
-4. Ändert sich die Miete, fügen Sie ab ihrem Datum einen **Neuer Betrag** hinzu. Er ersetzt den geltenden Betrag; der frühere bleibt im Verlauf.
-5. Um den Vertrag zu beenden, tippen Sie auf **Kündigen**. Geben Sie **Gekündigt am**, **Der Vertrag endet am** und **Warum endet er?** ein.
-6. Rechnet der Vermieter die Nebenkosten des Jahres ab, tippen Sie auf **Nebenkosten abrechnen**. Geben Sie den Zeitraum, den **Abgerechneter Betrag** und den Zahltag (**Fällig am**) ein.
+2. Tippen Sie auf **Mietvertrag hinzufügen**. Ein Mietvertrag wird in drei Schritten erfasst. In **Die Räume** wählen Sie den **Vermieter (ein Lieferant)** und schreiben die **Räume (Adresse)**. Ergänzen Sie **Fest bis**, **Kündigungsfrist in Monaten** und die **Kaution**, wenn der Vertrag sie vorsieht; der Rest liegt eingeklappt unter **Fläche und Indexierung**.
+3. In **Was dazugehört** haken Sie die Stockwerke oder Räume an, die Sie mieten: siehe [Die Orte, die zu einem Mietvertrag gehören](#die-orte-die-zu-einem-mietvertrag-gehören).
+4. In **Beginn und Miete** geben Sie den **Beginn**, den **Erster Betrag** und den Rhythmus (**Zahlung**) an. **Die ersten Zeiträume** zeigen, was für welche Tage fällig wird. Tippen Sie auf **Mietvertrag aktivieren**, und der Vertrag läuft. Oder tippen Sie auf **Entwurf speichern** und machen Sie ihn an einem anderen Tag mit **Entwurf fortsetzen** fertig.
+5. Für die Nebenkosten, oder wenn sich die Miete ändert, tippen Sie unter **Miete und Nebenkosten** auf **Neuer Betrag**. Wählen Sie die **Kostenart** (**Miete**, **Nebenkostenvorauszahlung** oder **Andere Kosten**), den **Betrag**, den Rhythmus (**Zahlung**) und den Starttag (**Ab**). Er ersetzt den geltenden Betrag derselben Kostenart; der frühere bleibt im Verlauf.
+6. Um den Vertrag zu beenden, tippen Sie auf **Kündigen**. Geben Sie **Gekündigt am**, **Der Vertrag endet am** und **Warum endet er?** ein.
+7. Rechnet der Vermieter die Nebenkosten des Jahres ab, tippen Sie auf **Nebenkosten abrechnen**. Geben Sie den Zeitraum, den **Abgerechneter Betrag** und den Zahltag (**Fällig am**) ein.
 
 **Gut zu wissen**
 
@@ -3446,6 +3447,29 @@ Der Raum mietet seine Räumlichkeiten, und Sie möchten Miete und Nebenkosten ei
 - Den Vertrag zu erfassen braucht **Mietvertrag der Räume erfassen**; der Raum muss **Mietvertrag der Räume** eingeschaltet haben.
 
 **Siehe auch:** [Mietfälligkeiten und die Rechnungen, die sie decken](#mietfälligkeiten-und-die-rechnungen-die-sie-decken) · [Lieferantensalden](#lieferantensalden)
+
+<!-- anchor: user.money.purchases.lease.places -->
+### Die Orte, die zu einem Mietvertrag gehören
+
+**Zielgruppe:** Inhaber · Administrator:in mit Berechtigung
+
+Sie möchten wissen, welcher Raum zu welchem Mietvertrag gehört, und keinen Raum doppelt mieten.
+
+**Schritte**
+
+1. Öffnen Sie [Einkauf](https://fdittgen-png.github.io/deskilo/#/money/purchases) und tippen Sie auf **Mietvertrag**. Erfassen Sie einen neuen Vertrag, oder tippen Sie bei einem laufenden auf **Bearbeiten**.
+2. Haken Sie unter **Orte, die dazugehören** an, was Sie mieten: ein Stockwerk, einen Raum, einen Tisch oder einen Platz, oder einen ganzen Standort, wenn Sie mehrere haben. Zu einem Stockwerk gehören alle seine Räume. Mieten Sie nur einige davon, haken Sie diese an und nicht das Stockwerk.
+3. Wird ein Ort abgelehnt, steht der Grund unter der Auswahl. Gehört der Ort zu einem anderen laufenden Mietvertrag, nehmen Sie den Haken hier weg, oder geben Sie dem Ort zuerst im anderen Vertrag einen letzten Tag.
+4. Verlässt ein Ort einen laufenden Vertrag, tippen Sie beim Vertrag auf **Bearbeiten**, nehmen Sie den Haken weg und wählen Sie den letzten Tag des Ortes. Er gehört bis zu diesem Tag zum Vertrag, dieser Tag eingeschlossen.
+
+**Gut zu wissen**
+
+- Sie können die Orte weglassen und später nennen. Der Vertrag läuft trotzdem.
+- Ein Entwurf hält niemanden auf: Zwei Entwürfe dürfen denselben Raum nennen. Ein laufender Mietvertrag behält seine Orte bis zu seinem letzten Tag, und kein anderer Vertrag kann sie für dieselben Tage übernehmen, auch nicht als Entwurf.
+- Orte zu nennen teilt die Miete nicht unter ihnen auf. Die Miete bleibt ein einziger Kostenbetrag des Vertrags.
+- Ein Ort, den Sie einem laufenden Vertrag hinzufügen, gehört ab heute dazu. Tritt er an die Stelle eines Ortes, der den Vertrag verlässt, beginnt er am Tag danach.
+
+**Siehe auch:** [Der Mietvertrag der Räume](#der-mietvertrag-der-räume) · [Gemietete Räume](#gemietete-räume)
 
 <!-- anchor: user.money.purchases.commitments -->
 ### Mietfälligkeiten und die Rechnungen, die sie decken
@@ -3800,7 +3824,7 @@ Ein Lieferant hat Kontakte mit je einer Rolle, einer davon ist sein bevorzugter 
 
 **Schritte**
 
-1. Öffnen Sie **Einkäufe**, dann **Lieferanten**, und tippen Sie bei einem Lieferanten auf **Kontakte**.
+1. Öffnen Sie **Einkäufe**, dann **Lieferanten**, und tippen Sie bei einem Lieferanten auf **Kontakte**. Für einen Lieferanten, den Sie noch nicht haben, tippen Sie auf **Lieferant hinzufügen**. Ist der Lieferant vielleicht schon hier, sagt es das Formular: [Wer schon hier ist](#wer-schon-hier-ist).
 2. Tippen Sie auf **Neuer Kontakt**, geben Sie **Name**, **Rolle**, **E-Mail** und **Telefon** an und schalten Sie **Bevorzugter Einkaufskontakt** für die Person ein, an die eine neue Bestellung geht. Ein anderer bisher bevorzugter Kontakt ist es dann nicht mehr.
 3. Geben Sie unter **Mit diesem Lieferanten vereinbarte Bedingungen** die **Währung seiner Bestellungen**, die **Tage bis zur Fälligkeit einer Rechnung nach ihrem Datum** und die **Tage, nach denen eine Bestellung nach dem Versand ihre Ware erwartet** an und speichern Sie.
 4. Öffnen Sie **Einstellungen**, dann **Stammdaten**, dann **Kontaktrollen**, um Rollen hinzuzufügen, umzubenennen, zu ordnen oder stillzulegen.
@@ -3836,7 +3860,7 @@ Ist die Verknüpfung einer Lehrkraft mit ihrem Unternehmen bestätigt, können S
 
 Öffnen Sie **Verkauf & Zahlungseingang** und dann **Rechnungskunden**. Hier verwalten Sie die Personen und Unternehmen, denen Sie Rechnungen stellen, mit oder ohne Konto. Sie sind keine Mitglieder: Sie haben kein Konto, sehen nichts von Ihrem Betrieb und zählen nicht zu Ihren Mitgliedern.
 
-Wählen Sie **Kunden hinzufügen** und geben Sie eine Firma oder einen Namen, die Anschrift, das Land (jedes Land, aus einer Liste in Ihrer Sprache gewählt; hat das Land eine Liste von Regionen, wird auch die Region daraus gewählt), die USt-IdNr. und eine E-Mail-Adresse für die Rechnung an. Ein neuer Kunde beginnt mit Ihrem eigenen Land, und nur der Name ist Pflicht: Was eine Rechnung darüber hinaus braucht, wird beim Erstellen der Rechnung gefragt. Ist **USt-IdNr.-Prüfung (VIES)** eingeschaltet, fragt **Mit der USt-IdNr. suchen** das Register der EU und trägt Namen und Anschrift ein, die es hat; Sie prüfen sie und können sie vor dem Speichern ändern. Eine selbst eingetippte Nummer wird nur auf ihre Form geprüft. **Abgerechnet als** (Unternehmen oder Privatperson) bestimmt die Pflichtangaben und die steuerliche Behandlung; nur wer Rechnungen ausstellen darf, kann es ändern. Wählen Sie einen Kunden, um seinen Datensatz zu öffnen, und dann **Bearbeiten**, um ihn zu ändern. Hat jemand anderes den Kunden seit dem Öffnen geändert, wird nichts gespeichert und Sie öffnen ihn erneut. Lässt sich die Liste nicht lesen, versuchen Sie es erneut, statt sie für leer zu halten. Eine Änderung schreibt nie eine bereits ausgestellte Rechnung um: Jede behält Namen und Anschrift, mit denen sie ausgestellt wurde.
+Wählen Sie **Kunden hinzufügen** und geben Sie eine Firma oder einen Namen, die Anschrift, das Land (jedes Land, aus einer Liste in Ihrer Sprache gewählt; hat das Land eine Liste von Regionen, wird auch die Region daraus gewählt), die USt-IdNr. und eine E-Mail-Adresse für die Rechnung an. Ein neuer Kunde beginnt mit Ihrem eigenen Land, und nur der Name ist Pflicht: Was eine Rechnung darüber hinaus braucht, wird beim Erstellen der Rechnung gefragt. Ist **USt-IdNr.-Prüfung (VIES)** eingeschaltet, fragt **Mit der USt-IdNr. suchen** das Register der EU und trägt Namen und Anschrift ein, die es hat; Sie prüfen sie und können sie vor dem Speichern ändern. Eine selbst eingetippte Nummer wird nur auf ihre Form geprüft. **Abgerechnet als** (Unternehmen oder Privatperson) bestimmt die Pflichtangaben und die steuerliche Behandlung; nur wer Rechnungen ausstellen darf, kann es ändern. Wählen Sie einen Kunden, um seinen Datensatz zu öffnen, und dann **Bearbeiten**, um ihn zu ändern. Hat jemand anderes den Kunden seit dem Öffnen geändert, wird nichts gespeichert und Sie öffnen ihn erneut. Lässt sich die Liste nicht lesen, versuchen Sie es erneut, statt sie für leer zu halten. Eine Änderung schreibt nie eine bereits ausgestellte Rechnung um: Jede behält Namen und Anschrift, mit denen sie ausgestellt wurde. Ist der Kunde vielleicht schon hier, sagt es das Formular: [Wer schon hier ist](#wer-schon-hier-ist).
 
 Ein versehentlich angelegter Kunde wird nie gelöscht: Öffnen Sie ihn und wählen Sie **Archivieren**. Nach einer Rückfrage ist er als **Archiviert** markiert und wird für kein neues Angebot, keinen neuen Auftrag und keine neue Rechnung mehr angeboten; bereits erstellte Dokumente nennen ihn weiter, und **Zurückholen** bietet ihn wieder an. Ein Mitglied, das eine Rechnungsidentität gewählt hat, steht in derselben Liste, markiert als **Mitglied**; seine Rechnungsidentität wird beim Mitglied geändert, nicht hier archiviert. Wer die Kunden nur lesen darf, öffnet jeden und liest alle Felder. Vorher nennt die Aufgabe die anderen Rollen, die die Person behält; siehe [Rollen hier](#rollen-hier).
 
@@ -5981,7 +6005,7 @@ Sie führen, wer Ihre Sitzungen gibt, welche Leistungen jede Person gibt und wan
 **Schritte**
 
 1. Öffnen Sie **Stammdaten** und tippen Sie auf **Fachkräfte**.
-2. Tippen Sie auf **Fachkraft hinzufügen**, füllen Sie **Angezeigter Name** und **Ein paar Zeilen zur Person** aus und wählen Sie die **Angebotene Leistungen**.
+2. Tippen Sie auf **Fachkraft hinzufügen**, füllen Sie **Angezeigter Name** und **Ein paar Zeilen zur Person** aus und wählen Sie die **Angebotene Leistungen**. Ist die Person vielleicht schon hier, sagt es das Formular: [Wer schon hier ist](#wer-schon-hier-ist).
 3. Fügen Sie die Zeiten und Ausnahmen hinzu (unten) und speichern Sie.
 
 **Gut zu wissen**
@@ -6439,7 +6463,7 @@ Die für einen Kurs gebuchten Personen, wer gekommen ist und wer nicht: Checken 
 - Wer die Abrechnung oder die Leistungen verwaltet, liest unter jedem Namen, was bezahlt hat, **Karte · noch 9** oder **Mitgliedschaft**, oder **Keine Karte · 20,00 € inkl. MwSt. offen**, und über den Personen, wie viele Plätze offen sind und mit welchem Betrag. Alle anderen sehen keinen Betrag und nichts zur Bezahlung. Ein offener Platz wird auf eine von drei Arten bezahlt, am Telefon im Menü der Zeile: **Karte verwenden**, wenn die Person eine hält, **Karte verkaufen**, deren Rechnung bezahlt sein muss, bevor die Karte zählt, oder **Diese Stunde berechnen**: Das stellt eine einzige Rechnung über den Kurs zu seinem Preis inkl. MwSt. aus und braucht das Recht, Rechnungen auszustellen. Ein Platz wird nie doppelt berechnet. Wird die Rechnung storniert, ist der Platz wieder offen; durch eine Gutschrift nicht. Ein rechtzeitig abgesagter Platz schuldet nichts, und eine schon ausgestellte Rechnung wird gutgeschrieben; ein spät abgesagter ohne Karte schuldet ebenfalls nichts. Wer nicht gekommen ist, schuldet den Kurs, außer Ihre Regeln sagen, dass ein Fernbleiben nichts kostet. Plätze, die gebucht wurden, bevor der Kurs einen Preis hatte, bleiben kostenlos.
 - Ein Platz einer Kursreihe nennt die Kursreihe und ihren einen Betrag, **Kursreihe: Breathwork · 90,00 £ offen für die ganze Kursreihe**. **Diese Kursreihe berechnen** stellt eine einzige Rechnung über die ganze Kursreihe aus; von einem Abend aus beglichen, ist sie an allen bezahlt. Eine Karte bezahlt keine Kursreihe. Eine Kursreihe, die jemand storniert hat und noch schuldet, steht unter den Personen ihres ersten Termins, unter **Stornierte Kursreihen, noch offen**, und wird dort berechnet.
 - Wer die Abrechnung verwaltet und die Teilnehmerlisten sieht, findet die offenen Plätze auch unter **Was auf Sie wartet**: wie viele es sind und was sie zusammen schulden, inklusive MwSt., auch die vergangener Tage. Die Zeile öffnet den Kurs, der am längsten wartet, und verschwindet, sobald jeder Platz bezahlt ist. Eine Kursreihe zählt einmal, mit ihrem ganzen Betrag.
-- Ein neuer Kunde wird nur mit Namen geführt: ohne Anmeldung, ohne Abonnement, ohne Mitgliedschaft. Zwei Kunden gleichen Namens bleiben zwei Personen; wählen Sie also die gefundene, bevor Sie eine neue anlegen.
+- Ein neuer Kunde wird nur mit Namen geführt: ohne Anmeldung, ohne Abonnement, ohne Mitgliedschaft. Zwei Kunden gleichen Namens bleiben zwei Personen; wählen Sie also die gefundene, bevor Sie eine neue anlegen. Ist jemand mit diesem Namen vielleicht schon hier, sagt es das Formular: [Wer schon hier ist](#wer-schon-hier-ist).
 - Bricht die Verbindung ab, tippen Sie erneut auf **Hinzufügen und erfassen**: Die Person wird nie zweimal hinzugefügt.
 
 <!-- anchor: user.sessions.reserve-room -->
@@ -6546,7 +6570,7 @@ Das Team bucht jeden Kunden in einen kommenden Kurs oder einen Termin mit jedem 
 - Die Suche zeigt nur Namen und wann Sie den Kunden zuletzt in einer Sitzung hatten. Sie zeigt weder Saldo noch Kundenakte.
 - Eine Buchung, die Sie für einen Kunden anlegen und die der Kunde weder wahrgenommen noch bestätigt hat, öffnet Ihnen keine Kundenakte.
 - Die freien Zeiten, die Anzahlung und die **Nächste freie Zeiten** folgen denselben Regeln wie ein Termin, den eine Person für sich selbst bucht.
-- Ein neuer Kunde wird nur mit Namen geführt: ohne Anmeldung, ohne Abonnement, ohne Mitgliedschaft.
+- Ein neuer Kunde wird nur mit Namen geführt: ohne Anmeldung, ohne Abonnement, ohne Mitgliedschaft. Ist jemand mit diesem Namen vielleicht schon hier, sagt es das Formular: [Wer schon hier ist](#wer-schon-hier-ist).
 - Am Empfang, auf einem großen Fenster, tippen Sie auf einen kommenden Termin und dann auf **Neu zuweisen**, um ihn zur selben Zeit einem anderen Behandler zu geben: Wählen Sie den **Behandler** unter denen, die den Service anbieten, behalten Sie den Raum oder wählen Sie unter **Raum** einen anderen freien derselben Art, und tippen Sie auf **Neu zuweisen**. Der Kunde behält dieselbe Buchung. Sie können den Termin auch in die Zeile der anderen Fachkraft ziehen.
 - Neu zuweisen erfordert **Reservierungen anderer verwalten** oder **Services & Pakete verwalten**. Der Server lehnt einen Behandler ab, der den Service nicht anbietet, der zu dieser Zeit nicht arbeitet oder nicht frei ist (er nennt seine nächste freie Zeit), und einen Raum, der dann nicht frei ist; bei einer Ablehnung ändert sich nichts.
 
@@ -7502,7 +7526,7 @@ Jemand hat noch kein Konto, Sie möchten aber für diese Person buchen, Rechnung
 **Schritte**
 
 1. Tippen Sie in [Mitglieder & Tarife](https://fdittgen-png.github.io/deskilo/#/members) auf **Verwaltetes Profil anlegen**.
-2. Tragen Sie die Identität der Person ein und speichern Sie. Die Mitgliederseite trägt dann einen Chip **Verwaltet**. In einem Bereich mit buchbaren Plätzen sagt **Tarif**, womit die Person beginnt: **Kein Tarif**, solange Sie keine Stufe mit ihrem Monatspreis wählen.
+2. Tragen Sie die Identität der Person ein und speichern Sie. Die Mitgliederseite trägt dann einen Chip **Verwaltet**. In einem Bereich mit buchbaren Plätzen sagt **Tarif**, womit die Person beginnt: **Kein Tarif**, solange Sie keine Stufe mit ihrem Monatspreis wählen. Ist die Person vielleicht schon hier, sagt es das Formular: [Wer schon hier ist](#wer-schon-hier-ist).
 3. Um die Angaben später zu korrigieren, öffnen Sie die Mitgliederseite und wählen **Identität bearbeiten**.
 4. Wenn die Person bereit ist, wählen Sie **An die Person übergeben**. Das erzeugt einen persönlichen Code, der an dieses Profil gebunden ist.
 5. Sie haben es sich anders überlegt, bevor der Code verwendet wurde? Wählen Sie **Übergabe zurückziehen**.
@@ -7515,6 +7539,29 @@ Jemand hat noch kein Konto, Sie möchten aber für diese Person buchen, Rechnung
 - Die Funktion muss unter [Funktionen](#ein-funktionsschalter) eingeschaltet sein.
 
 **Siehe auch:** [Die Mitgliederseite](#die-mitgliederseite)
+
+<!-- anchor: user.members.already-here -->
+### Wer schon hier ist
+
+**Zielgruppe:** Administrator:in · Inhaber
+
+Sie legen eine Person oder Firma an, die Ihr Betrieb vielleicht schon kennt. Das Formular sagt es, bevor Sie speichern, damit niemand doppelt in Ihren Listen steht.
+
+**Schritte**
+
+1. Füllen Sie das Formular für einen neuen Rechnungskunden, ein verwaltetes Profil, einen Kunden am Empfang, eine Fachkraft oder einen Lieferanten aus. Jedes Mal, wenn Sie ein Feld verlassen, vergleicht DesKilo Ihre Angaben mit den Einträgen Ihres Betriebs.
+2. Lesen Sie die Zeile unter dem Feld. Sie sagt, wer schon hier ist und als was: „Sophie Martin ist schon hier: in der Kundschaft seit März 2026, 3 Rechnungen“. **Wahrscheinlich dieselbe Person oder Firma** steht darüber, wenn USt-IdNr., Registernummer oder E-Mail-Adresse übereinstimmen; **Könnte dieselbe Person oder Firma sein**, wenn die Telefonnummer übereinstimmt oder Name und Postleitzahl.
+3. Ist es dieselbe, wählen Sie **Diesen Eintrag nehmen**. Sie machen mit dem vorhandenen Eintrag weiter, statt einen zweiten anzulegen. Ist die Person in einer anderen Rolle hier, geben Sie ihr die fehlende Rolle dazu.
+4. Ist sie es nicht, wählen Sie **Es ist jemand anderes**. Die Zeile verschwindet, und sobald Sie speichern, merkt sich DesKilo, dass die beiden nicht dieselben sind.
+
+**Gut zu wissen**
+
+- Es wird nichts zusammengeführt: Keine der beiden Schaltflächen legt zwei Einträge zusammen.
+- Stimmt nur der Name überein, ist die Zeile klein und fragt nichts, denn viele Menschen heißen gleich. Nehmen Sie den Eintrag, wenn es der richtige ist, oder machen Sie einfach weiter.
+- Die Zeile hält Sie nie auf: Sie können auch ohne Antwort speichern.
+- Eine Firma, für die die Person vielleicht arbeitet, oder eine Person, die vielleicht Kontakt der Firma ist, wird nur genannt.
+
+**Siehe auch:** [Rechnungskunden](#rechnungskunden) · [Ein verwaltetes Profil anlegen](#ein-verwaltetes-profil-anlegen) · [Fachkräfte](#fachkräfte)
 
 <!-- anchor: user.members.page -->
 ### Die Mitgliederseite

@@ -599,6 +599,23 @@
   "allocationRulesTitle": "Verteilungsregeln",
   "allocationSiteSummary": "{placed} beim Standort, {received} von seinen Ressourcen erhalten",
   "allocationSitesHeading": "Standorte (nie zu den Ressourcen addiert)",
+  "alreadyHereClient": "am Empfang bekannt",
+  "alreadyHereContactAt": "Kontakt bei {company}",
+  "alreadyHereContactOf": "{name} ist hier als Person, die ein Kontakt dieser Firma sein könnte: {what}",
+  "alreadyHereCouldBe": "Könnte dieselbe Person oder Firma sein",
+  "alreadyHereCustomer": "in der Kundschaft",
+  "alreadyHereCustomerSince": "in der Kundschaft seit {month}",
+  "alreadyHereIs": "{name} ist schon hier: {what}",
+  "alreadyHereMemberSince": "Mitglied seit {month}",
+  "alreadyHereMore": "Es gibt weitere ähnliche Einträge.",
+  "alreadyHereOther": "Es ist jemand anderes",
+  "alreadyHereProbably": "Wahrscheinlich dieselbe Person oder Firma",
+  "alreadyHereSupplier": "Lieferant",
+  "alreadyHereTake": "Diesen Eintrag nehmen",
+  "alreadyHereTeaches": "unterrichtet hier",
+  "alreadyHereWasMember": "war Mitglied",
+  "alreadyHereWasMemberUntil": "war Mitglied bis {month}",
+  "alreadyHereWorksFor": "{name} ist hier als Firma, für die die Person arbeiten könnte: {what}",
   "amenityDock": "Dockingstation",
   "amenityErgonomicChair": "Ergonomischer Stuhl",
   "amenityMonitor": "Monitor",
@@ -10877,6 +10894,7 @@
   "exportSheetNameInvoiceLinkDeliveries": "An verknüpfte Kunden zugestellt",
   "exportSheetNameInvoiceMatches": "Rechnungsausgleich",
   "exportSheetNameInvoiceReminders": "Mahnungen",
+  "exportSheetNameLeasePlaces": "Gemietete Orte",
   "exportSheetNameLeaseSettlements": "Mietabrechnungen",
   "exportSheetNameLeaseTerms": "Mietbedingungen",
   "exportSheetNameLedger": "Mitgliederkonten",
@@ -13623,6 +13641,7 @@
   "helpSearchPosition": "{current} von {total}",
   "helpTitle": "Hilfe",
   "helpTopicAccounting": "Buchhaltungsexporte",
+  "helpTopicAlreadyHere": "Wer schon hier ist",
   "helpTopicBilling": "Abrechnung",
   "helpTopicBookingLimits": "Buchungsgrenzen",
   "helpTopicDeployment": "Deployen",
@@ -17053,6 +17072,7 @@
   "lateDepositSettled": "Vermerkt",
   "lateDepositsIntro": "Diese Termine wurden nicht gehalten: Das Geld bleibt ein Guthaben der Kundin oder des Kunden, bis Sie angeben, ob es erstattet wurde oder als Guthaben bleibt.",
   "lateDepositsTitle": "Anzahlungen, die nach dem Ende ihrer Reservierung bezahlt wurden",
+  "leaseActivate": "Mietvertrag aktivieren",
   "leaseAdd": "Mietvertrag hinzufügen",
   "@leaseAdd": {
     "description": "#2569 premises lease"
@@ -17061,6 +17081,7 @@
   "@leaseAddTerm": {
     "description": "#2569 premises lease"
   },
+  "leaseAmountNotAdded": "Der erste Betrag wurde nicht hinzugefügt. Versuchen Sie es gleich noch einmal.",
   "leaseCommitmentExpected": "Erwartet",
   "@leaseCommitmentExpected": {
     "description": "#2575 commitment matching"
@@ -17097,6 +17118,7 @@
   "@leaseCommitmentsIntro": {
     "description": "#2575 commitment matching"
   },
+  "leaseContinue": "Entwurf fortsetzen",
   "leaseDeposit": "Kaution {amount}",
   "@leaseDeposit": {
     "description": "#2569 premises lease",
@@ -17115,6 +17137,7 @@
       }
     }
   },
+  "leaseDraftSaved": "Der Entwurf ist gespeichert.",
   "leaseEmpty": "Kein Mietvertrag erfasst.",
   "@leaseEmpty": {
     "description": "#2569 premises lease"
@@ -17183,6 +17206,8 @@
   "@leaseFieldStarts": {
     "description": "#2569 premises lease"
   },
+  "leaseFirstAmount": "Erster Betrag",
+  "leaseFirstPeriods": "Die ersten Zeiträume",
   "leaseFixedUntil": "Fest bis {date}",
   "@leaseFixedUntil": {
     "description": "#2569 premises lease",
@@ -17345,10 +17370,12 @@
   "@leaseMatchWasReversed": {
     "description": "#2575 commitment matching"
   },
+  "leaseMoreFields": "Fläche und Indexierung",
   "leaseNeedSupplier": "Erfassen Sie den Vermieter zuerst als Lieferanten.",
   "@leaseNeedSupplier": {
     "description": "#2569 premises lease"
   },
+  "leaseNoPlaces": "Noch keine Orte genannt.",
   "leaseNoticeDeadline": "Kündigung bis {date}",
   "@leaseNoticeDeadline": {
     "description": "#2569 premises lease",
@@ -17399,6 +17426,30 @@
       }
     }
   },
+  "leaseOldLevels": "Früher notiert: {text}",
+  "leasePeriodLine": "{from} bis {to}: {amount}",
+  "leasePlaceBeforeFrom": "Der letzte Tag von {name} liegt vor dem ersten Tag, dem {date}.",
+  "leasePlaceBeforeStart": "{name} kann nicht vor dem Beginn des Mietvertrags am {date} dazugehören.",
+  "leasePlaceCovered": "{name} gehört ab {from} zum Mietvertrag „{lease}“.",
+  "leasePlaceCoveredUntil": "{name} gehört von {from} bis {to} zum Mietvertrag „{lease}“.",
+  "leasePlaceFrom": "ab {from}",
+  "leasePlaceFromTo": "von {from} bis {to}",
+  "leasePlaceGone": "Ein Ort, der nicht mehr im Plan ist",
+  "leasePlaceLastDay": "Letzter Tag von {place}",
+  "leasePlaceLine": "{place}, {days}",
+  "leasePlacePartOf": "{name} gehört zu {other}. Wählen Sie eines von beiden.",
+  "leasePlaceTwice": "{name} ist für dieselben Tage zweimal genannt.",
+  "leasePlaceUnknown": "Ein gewählter Ort ist nicht mehr im Plan. Wählen Sie die Orte neu.",
+  "leasePlaceUntil": "bis {to}",
+  "leasePlacesLabel": "Orte, die dazugehören",
+  "leaseProblemAmount": "Geben Sie einen Betrag über null ein.",
+  "leaseProblemArea": "Geben Sie die Fläche als Zahl an oder lassen Sie das Feld leer.",
+  "leaseProblemDeposit": "Geben Sie die Kaution als Betrag an oder lassen Sie das Feld leer.",
+  "leaseProblemEndsBeforeStart": "Die feste Laufzeit endet vor dem Beginn des Mietvertrags. Ändern Sie einen der beiden Tage.",
+  "leaseProblemLessor": "Wählen Sie den Vermieter.",
+  "leaseProblemMonths": "Geben Sie die Monate als ganze Zahl an, 0 für keine.",
+  "leaseProblemPremises": "Nennen Sie die Räume.",
+  "leaseProblemStart": "Wählen Sie den Tag, an dem der Mietvertrag beginnt.",
   "leaseRefDocument": "Ein Vertragsdokument ist angehängt",
   "@leaseRefDocument": {
     "description": "#4498 what a lease holds and a save keeps"
@@ -17425,10 +17476,12 @@
   "@leaseRefused": {
     "description": "#2569 premises lease"
   },
+  "leaseRuns": "Der Mietvertrag läuft.",
   "leaseSaved": "Gespeichert",
   "@leaseSaved": {
     "description": "#2569 premises lease"
   },
+  "leaseSavedNotRunning": "Der Mietvertrag ist als Entwurf gespeichert. Er läuft noch nicht.",
   "leaseSettle": "Nebenkosten abrechnen",
   "@leaseSettle": {
     "description": "#2569 premises lease"
@@ -17535,6 +17588,9 @@
   "@leaseStatusNotice": {
     "description": "#2569 premises lease"
   },
+  "leaseStepPlaces": "Was dazugehört",
+  "leaseStepPremises": "Die Räume",
+  "leaseStepStart": "Beginn und Miete",
   "leaseTermAmount": "Betrag",
   "@leaseTermAmount": {
     "description": "#2569 premises lease"
@@ -22184,15 +22240,24 @@
   "@placeFeedbackZero": {
     "description": "#2185 place feedback"
   },
+  "placeIncludedIn": "In {place} enthalten",
   "placeInquiryAbout": "Guten Tag, ich möchte mehr über „{service}“ erfahren.",
   "placeInquiryNoWay": "Diesem Betrieb kann man von hier aus nicht schreiben.",
   "placeInquiryReachOtherwise": "Sie erreichen ihn hier:",
   "placeInquirySendTo": "An {business} senden",
+  "placeKindFloor": "Etage",
+  "placeKindRoom": "Raum",
+  "placeKindSeat": "Platz",
+  "placeNoMatch": "Nichts im Plan heißt so.",
+  "placeNoPlaces": "Ihr Plan ist noch leer. Legen Sie zuerst eine Etage an.",
+  "placeOffPlan": "Nicht mehr im Plan",
   "placePreviewContact": "Kontakt aufnehmen",
+  "placeSearch": "Im Plan suchen",
   "placeServiceAsk": "Nach {service} fragen",
   "placeServiceAskShort": "Fragen",
   "placeServicesOther": "Weitere",
   "placeServicesTitle": "Leistungen",
+  "placeTakeOff": "Entfernen",
   "planAccessorySupplementHint": "Aufpreise gelten pro halbem Tag.",
   "planActiveLabel": "Aktiv",
   "planAfternoonChip": "Nachmittag",
@@ -28402,6 +28467,7 @@
   "searchWordsFunctionOnlinePayments": "kreditkarte, stripe, mollie",
   "searchWordsFunctionParking": "auto, stellplatz, garage",
   "searchWordsFunctionPaymentReminders": "überfällig, unbezahlt, mahnung",
+  "searchWordsFunctionPremisesLease": "gemietete räume, vermieter, mieter, pacht",
   "searchWordsFunctionProjectMilestones": "Meilensteine, Fortschritt, Festpreis, Abnahme, Lieferung",
   "searchWordsFunctionProjectSchedule": "gantt, balkenplan, termine, abgabe",
   "searchWordsFunctionProjectTime": "Stundenzettel, Stunden, Arbeitszeit, Zeiterfassung, Stundenbericht",
@@ -32349,8 +32415,6 @@
   "spaceRentalModeWhole": "Insgesamt",
   "spaceRentalNewCustomer": "Neuer Kunde",
   "spaceRentalNoFee": "Dieser Raum hat keinen Mietpreis für diese Dauer. Legen Sie zuerst seine Mietpreise fest.",
-  "spaceRentalNoMatch": "Kein Mietobjekt mit diesem Namen.",
-  "spaceRentalNoPlaces": "Sie haben noch nichts zu vermieten. Legen Sie zuerst eine Etage in Ihrem Plan an.",
   "spaceRentalOff": "Die Vermietung von Räumen ist in diesem Unternehmen ausgeschaltet.",
   "spaceRentalOpenRentedRooms": "Gemietete Räume öffnen",
   "spaceRentalOwnFloor": "Es ist unsere eigene Etage",
@@ -32359,7 +32423,6 @@
   "spaceRentalPastDay": "Wählen Sie heute oder einen späteren Tag.",
   "spaceRentalPerHalfDay": "Pro Halbtag",
   "spaceRentalPlaceColumn": "Platz",
-  "spaceRentalPlaceSearch": "Mietobjekt suchen",
   "spaceRentalPlaceToRent": "Mietobjekt",
   "spaceRentalPlacesAndPrices": "Plätze und Preise",
   "spaceRentalPriceChanged": "Der Preis hat sich inzwischen geändert. Prüfen Sie den neuen Preis und vermieten Sie dann.",

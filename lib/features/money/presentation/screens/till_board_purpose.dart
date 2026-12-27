@@ -8,13 +8,15 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/devices/device_board.dart';
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/places/plan_places.dart';
 import '../../../../core/trace/trace_logger.dart';
 import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/dropdown_field.dart';
 import '../../../../core/ui/form_choice_controls.dart';
 import '../../../../core/ui/form_kit.dart';
+import '../../../../core/ui/place_choice/place_choice_field.dart';
+import '../../../../core/ui/place_choice/place_tree.dart';
 import '../../providers/money_providers.dart' show servicesProvider;
-import '../../providers/till_providers.dart' show tillBoardPlacesProvider;
 import 'till_board_list.dart' show tillBoardFailureText;
 
 const _itemField = 'item';
@@ -194,9 +196,8 @@ class _ItemPicker extends ConsumerWidget {
   }
 }
 
-/// #4473 -- the places on the business's plan, by their path; a chosen place no longer on it is not offered. #4761 --
-/// [levelsOnly]: the levels alone, for a kiosk.
-class _PlacePicker extends ConsumerWidget {
+/// #4473 -- the place on the business's plan a seat display shows. #4761 -- [levelsOnly]: the levels alone, for a kiosk.
+class _PlacePicker extends StatelessWidget {
   const _PlacePicker({super.key, required this.value, required this.onChanged, this.levelsOnly = false});
 
   final TillBoardPlace? value;
@@ -204,22 +205,20 @@ class _PlacePicker extends ConsumerWidget {
   final bool levelsOnly;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final places = [
-      for (final p in [...?ref.watch(tillBoardPlacesProvider).value])
-        if (!levelsOnly || p.isLevel) p,
-    ];
-    final field = levelsOnly ? _levelField : _placeField;
-    return AppDropdownField<TillBoardPlace>(
-      key: ValueKey(levelsOnly ? 'device-board-purpose-level' : 'device-board-purpose-place'),
-      label: levelsOnly ? context.l10n.devicePairingPurposeLevel : context.l10n.devicePairingPurposePlace,
-      value: places.contains(value) ? value : null,
-      items: [for (final p in places) (p, p.label)],
-      error: FormErrorsScope.maybeOf(context)?.errors[field],
-      onChanged: (v) {
-        FormErrorsScope.maybeOf(context)?.onEdit(field);
-        onChanged(v);
-      },
-    );
-  }
+  Widget build(BuildContext context) => PlaceChoiceField(
+    look: PlaceLineLook(
+      keyPrefix: levelsOnly ? 'device-board-purpose-level' : 'device-board-purpose-place',
+      nameOf: (_) => value?.label,
+    ),
+    label: levelsOnly ? context.l10n.devicePairingPurposeLevel : context.l10n.devicePairingPurposePlace,
+    kinds: levelsOnly
+        ? const {PlaceKind.level}
+        : const {PlaceKind.level, PlaceKind.office, PlaceKind.desk, PlaceKind.seat},
+    chosen: switch (value) {
+      final place? => (kind: place.kind, id: place.id),
+      null => null,
+    },
+    problemKey: levelsOnly ? _levelField : _placeField,
+    onChanged: (p) => onChanged(p == null ? null : TillBoardPlace(kind: p.kind.name, id: p.id, label: p.path)),
+  );
 }

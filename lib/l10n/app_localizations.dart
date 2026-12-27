@@ -2312,6 +2312,108 @@ abstract class AppLocalizations {
   /// **'Sites (never added to the resources)'**
   String get allocationSitesHeading;
 
+  /// part of a list of what somebody is here, after a colon: somebody who was booked in at the desk
+  ///
+  /// In en, this message translates to:
+  /// **'client at the desk'**
+  String get alreadyHereClient;
+
+  /// part of a list of what somebody is here, after a colon
+  ///
+  /// In en, this message translates to:
+  /// **'contact at {company}'**
+  String alreadyHereContactAt(String company);
+
+  /// the form makes a company and the record found is a person
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is here as a person who may be a contact of this company: {what}'**
+  String alreadyHereContactOf(String name, String what);
+
+  /// above a record found by the same telephone number, or the same name and postal code
+  ///
+  /// In en, this message translates to:
+  /// **'Could be the same'**
+  String get alreadyHereCouldBe;
+
+  /// part of a list of what somebody is here, after a colon
+  ///
+  /// In en, this message translates to:
+  /// **'customer'**
+  String get alreadyHereCustomer;
+
+  /// part of a list of what somebody is here, after a colon; month such as March 2026
+  ///
+  /// In en, this message translates to:
+  /// **'customer since {month}'**
+  String alreadyHereCustomerSince(String month);
+
+  /// a new record would be a second one of this person or company; what lists what they are here, such as customer since March 2026, 3 invoices
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is here already: {what}'**
+  String alreadyHereIs(String name, String what);
+
+  /// part of a list of what somebody is here, after a colon; month such as March 2026
+  ///
+  /// In en, this message translates to:
+  /// **'member since {month}'**
+  String alreadyHereMemberSince(String month);
+
+  /// under the ten records shown
+  ///
+  /// In en, this message translates to:
+  /// **'There are more like these.'**
+  String get alreadyHereMore;
+
+  /// button: the record found is not the one of the form
+  ///
+  /// In en, this message translates to:
+  /// **'It is somebody else'**
+  String get alreadyHereOther;
+
+  /// above a record found by the same VAT number, registration number or e-mail address
+  ///
+  /// In en, this message translates to:
+  /// **'Probably the same'**
+  String get alreadyHereProbably;
+
+  /// part of a list of what somebody is here, after a colon
+  ///
+  /// In en, this message translates to:
+  /// **'supplier'**
+  String get alreadyHereSupplier;
+
+  /// button: goes on with the record that is here instead of making a second one
+  ///
+  /// In en, this message translates to:
+  /// **'Take this one'**
+  String get alreadyHereTake;
+
+  /// part of a list of what somebody is here, after a colon
+  ///
+  /// In en, this message translates to:
+  /// **'teaches here'**
+  String get alreadyHereTeaches;
+
+  /// part of a list of what somebody is here, after a colon
+  ///
+  /// In en, this message translates to:
+  /// **'was a member'**
+  String get alreadyHereWasMember;
+
+  /// part of a list of what somebody is here, after a colon; month such as March 2026
+  ///
+  /// In en, this message translates to:
+  /// **'was a member until {month}'**
+  String alreadyHereWasMemberUntil(String month);
+
+  /// the form makes a person and the record found is a company
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is here as a company the person may work for: {what}'**
+  String alreadyHereWorksFor(String name, String what);
+
   /// Seat amenity chip
   ///
   /// In en, this message translates to:
@@ -32038,6 +32140,12 @@ abstract class AppLocalizations {
   /// **'Reminders'**
   String get exportSheetNameInvoiceReminders;
 
+  /// exportSheetName: the label for case 'lease_places', the sites, floors, rooms, tables and seats a lease covers.
+  ///
+  /// In en, this message translates to:
+  /// **'Leased places'**
+  String get exportSheetNameLeasePlaces;
+
   /// #3485 exportSheetName: the label for case 'lease_settlements'.
   ///
   /// In en, this message translates to:
@@ -39846,6 +39954,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Accounting exports'**
   String get helpTopicAccounting;
+
+  /// what the help symbol beside a record found by the form is about; the heading of that section of the guide
+  ///
+  /// In en, this message translates to:
+  /// **'Who is here already'**
+  String get helpTopicAlreadyHere;
 
   /// Shown as the topic of a help symbol in billing editor sections (money).
   ///
@@ -48730,6 +48844,12 @@ abstract class AppLocalizations {
   /// **'Deposits paid after their hold ended'**
   String get lateDepositsTitle;
 
+  /// Recording and showing a premises lease: "Activate lease"
+  ///
+  /// In en, this message translates to:
+  /// **'Activate lease'**
+  String get leaseActivate;
+
   /// #2569 premises lease
   ///
   /// In en, this message translates to:
@@ -48741,6 +48861,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'New amount'**
   String get leaseAddTerm;
+
+  /// Said after "The lease is saved as a draft" when its first amount could not be added
+  ///
+  /// In en, this message translates to:
+  /// **'The first amount was not added. Try again in a moment.'**
+  String get leaseAmountNotAdded;
 
   /// #2575 commitment matching
   ///
@@ -48784,6 +48910,12 @@ abstract class AppLocalizations {
   /// **'The rent the lease expects each month and the bills that replaced it. A bill allocated to a month replaces its expectation; it never adds a second cost.'**
   String get leaseCommitmentsIntro;
 
+  /// Recording and showing a premises lease: "Continue the draft"
+  ///
+  /// In en, this message translates to:
+  /// **'Continue the draft'**
+  String get leaseContinue;
+
   /// #2569 premises lease
   ///
   /// In en, this message translates to:
@@ -48795,6 +48927,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Deposit due back: {amount}'**
   String leaseDepositBack(String amount);
+
+  /// Recording and showing a premises lease: "The draft is saved."
+  ///
+  /// In en, this message translates to:
+  /// **'The draft is saved.'**
+  String get leaseDraftSaved;
 
   /// #2569 premises lease
   ///
@@ -48885,6 +49023,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Starts on'**
   String get leaseFieldStarts;
+
+  /// Recording and showing a premises lease: "First amount"
+  ///
+  /// In en, this message translates to:
+  /// **'First amount'**
+  String get leaseFirstAmount;
+
+  /// Recording and showing a premises lease: "The first periods"
+  ///
+  /// In en, this message translates to:
+  /// **'The first periods'**
+  String get leaseFirstPeriods;
 
   /// #2569 premises lease
   ///
@@ -49072,11 +49222,23 @@ abstract class AppLocalizations {
   /// **'Reversed'**
   String get leaseMatchWasReversed;
 
+  /// Recording and showing a premises lease: "Area and indexation"
+  ///
+  /// In en, this message translates to:
+  /// **'Area and indexation'**
+  String get leaseMoreFields;
+
   /// #2569 premises lease
   ///
   /// In en, this message translates to:
   /// **'Record the lessor as a supplier first.'**
   String get leaseNeedSupplier;
+
+  /// Recording and showing a premises lease: "No places named yet."
+  ///
+  /// In en, this message translates to:
+  /// **'No places named yet.'**
+  String get leaseNoPlaces;
 
   /// #2569 premises lease
   ///
@@ -49138,6 +49300,155 @@ abstract class AppLocalizations {
   /// **'{count, plural, one{1 occurrence was already presented for a date after the end.} other{{count} occurrences were already presented for a date after the end.}}'**
   String leaseOccurrencesAfter(int count);
 
+  /// Recording and showing a premises lease: "Written earlier: {text}"
+  ///
+  /// In en, this message translates to:
+  /// **'Written earlier: {text}'**
+  String leaseOldLevels(String text);
+
+  /// One of the first periods of a lease; the days and the amount arrive formatted
+  ///
+  /// In en, this message translates to:
+  /// **'{from} to {to}: {amount}'**
+  String leasePeriodLine(String from, String to, String amount);
+
+  /// Recording and showing a premises lease: "The last day of {name} is before its first day, {date}."
+  ///
+  /// In en, this message translates to:
+  /// **'The last day of {name} is before its first day, {date}.'**
+  String leasePlaceBeforeFrom(String name, String date);
+
+  /// Recording and showing a premises lease: "{name} cannot be covered before the lease starts on {date}."
+  ///
+  /// In en, this message translates to:
+  /// **'{name} cannot be covered before the lease starts on {date}.'**
+  String leasePlaceBeforeStart(String name, String date);
+
+  /// Recording and showing a premises lease: "{name} is covered by the lease “{lease}” from {from} on."
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is covered by the lease “{lease}” from {from} on.'**
+  String leasePlaceCovered(String name, String lease, String from);
+
+  /// Recording and showing a premises lease: "{name} is covered by the lease “{lease}” from {from} to {to}."
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is covered by the lease “{lease}” from {from} to {to}.'**
+  String leasePlaceCoveredUntil(
+    String name,
+    String lease,
+    String from,
+    String to,
+  );
+
+  /// Recording and showing a premises lease: "from {from}"
+  ///
+  /// In en, this message translates to:
+  /// **'from {from}'**
+  String leasePlaceFrom(String from);
+
+  /// Recording and showing a premises lease: "from {from} to {to}"
+  ///
+  /// In en, this message translates to:
+  /// **'from {from} to {to}'**
+  String leasePlaceFromTo(String from, String to);
+
+  /// Recording and showing a premises lease: "A place that is no longer on the plan"
+  ///
+  /// In en, this message translates to:
+  /// **'A place that is no longer on the plan'**
+  String get leasePlaceGone;
+
+  /// The button with the last day a place is covered by a running lease
+  ///
+  /// In en, this message translates to:
+  /// **'Last day of {place}'**
+  String leasePlaceLastDay(String place);
+
+  /// Recording and showing a premises lease: "{place}, {days}"
+  ///
+  /// In en, this message translates to:
+  /// **'{place}, {days}'**
+  String leasePlaceLine(String place, String days);
+
+  /// Recording and showing a premises lease: "{name} is part of {other}. Choose one of the two."
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is part of {other}. Choose one of the two.'**
+  String leasePlacePartOf(String name, String other);
+
+  /// Recording and showing a premises lease: "{name} is named twice for the same days."
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is named twice for the same days.'**
+  String leasePlaceTwice(String name);
+
+  /// Recording and showing a premises lease: "A chosen place is no longer on the plan. Choose the places again."
+  ///
+  /// In en, this message translates to:
+  /// **'A chosen place is no longer on the plan. Choose the places again.'**
+  String get leasePlaceUnknown;
+
+  /// Recording and showing a premises lease: "until {to}"
+  ///
+  /// In en, this message translates to:
+  /// **'until {to}'**
+  String leasePlaceUntil(String to);
+
+  /// Recording and showing a premises lease: "Places it covers"
+  ///
+  /// In en, this message translates to:
+  /// **'Places it covers'**
+  String get leasePlacesLabel;
+
+  /// Recording and showing a premises lease: "Enter an amount above zero."
+  ///
+  /// In en, this message translates to:
+  /// **'Enter an amount above zero.'**
+  String get leaseProblemAmount;
+
+  /// Recording and showing a premises lease: "Enter the area as a number, or leave it empty."
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the area as a number, or leave it empty.'**
+  String get leaseProblemArea;
+
+  /// Recording and showing a premises lease: "Enter the deposit as an amount, or leave it empty."
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the deposit as an amount, or leave it empty.'**
+  String get leaseProblemDeposit;
+
+  /// Recording and showing a premises lease: "The fixed term ends before the lease starts. Change one of the two days."
+  ///
+  /// In en, this message translates to:
+  /// **'The fixed term ends before the lease starts. Change one of the two days.'**
+  String get leaseProblemEndsBeforeStart;
+
+  /// Recording and showing a premises lease: "Choose the lessor."
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the lessor.'**
+  String get leaseProblemLessor;
+
+  /// Recording and showing a premises lease: "Enter the months as a whole number, 0 for none."
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the months as a whole number, 0 for none.'**
+  String get leaseProblemMonths;
+
+  /// Recording and showing a premises lease: "Name the premises."
+  ///
+  /// In en, this message translates to:
+  /// **'Name the premises.'**
+  String get leaseProblemPremises;
+
+  /// Recording and showing a premises lease: "Choose the day the lease starts."
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the day the lease starts.'**
+  String get leaseProblemStart;
+
   /// #4498 what a lease holds and a save keeps
   ///
   /// In en, this message translates to:
@@ -49162,11 +49473,23 @@ abstract class AppLocalizations {
   /// **'It was not saved. Check the lessor, the dates and that the lease is not already terminated.'**
   String get leaseRefused;
 
+  /// Recording and showing a premises lease: "The lease is running."
+  ///
+  /// In en, this message translates to:
+  /// **'The lease is running.'**
+  String get leaseRuns;
+
   /// #2569 premises lease
   ///
   /// In en, this message translates to:
   /// **'Saved'**
   String get leaseSaved;
+
+  /// Recording and showing a premises lease: "The lease is saved as a draft. It is not running yet."
+  ///
+  /// In en, this message translates to:
+  /// **'The lease is saved as a draft. It is not running yet.'**
+  String get leaseSavedNotRunning;
 
   /// #2569 premises lease
   ///
@@ -49269,6 +49592,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Notice given'**
   String get leaseStatusNotice;
+
+  /// Recording and showing a premises lease: "What it covers"
+  ///
+  /// In en, this message translates to:
+  /// **'What it covers'**
+  String get leaseStepPlaces;
+
+  /// Recording and showing a premises lease: "The premises"
+  ///
+  /// In en, this message translates to:
+  /// **'The premises'**
+  String get leaseStepPremises;
+
+  /// Recording and showing a premises lease: "Start and rent"
+  ///
+  /// In en, this message translates to:
+  /// **'Start and rent'**
+  String get leaseStepStart;
 
   /// #2569 premises lease
   ///
@@ -65142,6 +65483,12 @@ abstract class AppLocalizations {
   /// **'0 stars'**
   String get placeFeedbackZero;
 
+  /// Beside a place that needs no tick, because the place it is part of is chosen
+  ///
+  /// In en, this message translates to:
+  /// **'Included in {place}'**
+  String placeIncludedIn(String place);
+
   /// #3554 Inquiry sheet: the first message, prefilled when the person tapped a service; names the service only, never its price; {service} is its name
   ///
   /// In en, this message translates to:
@@ -65166,11 +65513,53 @@ abstract class AppLocalizations {
   /// **'Send to {business}'**
   String placeInquirySendTo(String business);
 
+  /// Kind of a place in the choice of places: a floor (a level)
+  ///
+  /// In en, this message translates to:
+  /// **'Floor'**
+  String get placeKindFloor;
+
+  /// Kind of a place in the choice of places: a room (an office)
+  ///
+  /// In en, this message translates to:
+  /// **'Room'**
+  String get placeKindRoom;
+
+  /// Kind of a place in the choice of places: a seat
+  ///
+  /// In en, this message translates to:
+  /// **'Seat'**
+  String get placeKindSeat;
+
+  /// Shown when the search finds no place of the plan
+  ///
+  /// In en, this message translates to:
+  /// **'No place with this name.'**
+  String get placeNoMatch;
+
+  /// Shown instead of the places to choose from while the business has no floor plan
+  ///
+  /// In en, this message translates to:
+  /// **'There is nothing on your plan yet. Add a floor to it first.'**
+  String get placeNoPlaces;
+
+  /// Beside a chosen place that was taken off the floor plan since
+  ///
+  /// In en, this message translates to:
+  /// **'No longer on the plan'**
+  String get placeOffPlan;
+
   /// #3554 A business's page: the button that opens an inquiry to a business that is not a coworking space
   ///
   /// In en, this message translates to:
   /// **'Get in touch'**
   String get placePreviewContact;
+
+  /// Label of the search box over the places of the plan
+  ///
+  /// In en, this message translates to:
+  /// **'Search for a place'**
+  String get placeSearch;
 
   /// #3554 A business's page: what a service row does, read by assistive technology; {service} is the service's name
   ///
@@ -65195,6 +65584,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Services'**
   String get placeServicesTitle;
+
+  /// Button beside a chosen place that is no longer on the plan: the record names it no more
+  ///
+  /// In en, this message translates to:
+  /// **'Take off'**
+  String get placeTakeOff;
 
   /// Unit hint under the booking sheet's accessory chips when the accessorySupplements toggle shows (+price) suffixes (#169)
   ///
@@ -82629,6 +83024,12 @@ abstract class AppLocalizations {
   /// **'unpaid, overdue, chase'**
   String get searchWordsFunctionPaymentReminders;
 
+  /// never shown: everyday words, separated by commas, that lead the search to the function "Premises lease"; words a person would type, not a translation
+  ///
+  /// In en, this message translates to:
+  /// **'rooms we rent, landlord, tenant'**
+  String get searchWordsFunctionPremisesLease;
+
   /// other words people type to find the function projectMilestones, separated by commas
   ///
   /// In en, this message translates to:
@@ -96691,18 +97092,6 @@ abstract class AppLocalizations {
   /// **'This place has no rental price for this length. Set its rental prices first.'**
   String get spaceRentalNoFee;
 
-  /// Shown when the search finds nothing in the list of places to rent out
-  ///
-  /// In en, this message translates to:
-  /// **'No place with this name.'**
-  String get spaceRentalNoMatch;
-
-  /// Shown in the rent-out form when the business has no floor plan yet
-  ///
-  /// In en, this message translates to:
-  /// **'You have no place to rent out yet. Add a floor to your plan first.'**
-  String get spaceRentalNoPlaces;
-
   /// #4690 renting out a space
   ///
   /// In en, this message translates to:
@@ -96750,12 +97139,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Place'**
   String get spaceRentalPlaceColumn;
-
-  /// Label of the search box over the list of places to rent out
-  ///
-  /// In en, this message translates to:
-  /// **'Search for a place'**
-  String get spaceRentalPlaceSearch;
 
   /// #4994 the label of the rental form field choosing the place or site a business rents out.
   ///

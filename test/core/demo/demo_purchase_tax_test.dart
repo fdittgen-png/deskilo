@@ -286,7 +286,6 @@ void main() {
     final purchasing = seedDemoPurchasing(
       fixture.seededAt,
       money: fixture.money,
-      plan: (fixture.workspaces, fixture.floorPlan),
       actor: () => fixture.activeMemberId,
     );
     demoMainBooks(fixture, purchasing);

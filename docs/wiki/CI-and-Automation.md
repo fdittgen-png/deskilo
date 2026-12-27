@@ -91,10 +91,10 @@ The assignment comes from [`tool/quality_rows/shard_of.dart`](https://github.com
 | `secrets` (not a test shard) | `quality · secret scan` | The files and, on a pull request, every commit of its range, read by the pinned scanner; beside the static gates since 26 December 2026, because the range of a batch holds thousands of commits; the aggregate waits for it | 30 min |
 | `static` (not a test shard) | `quality · static gates` | The preconditions that used to run before the gate shard's tests: the l10n and codegen drift gates, `dart analyze --fatal-infos` and the browser startup proof (#3475); the aggregate waits for it | 30 min |
 | `packages` (not a test shard) | `quality · packages` | Every package of `packages/` that has tests: resolved, analyzed and tested on its own; the aggregate waits for it | 20 min |
-| `gate` | `quality · test · gates` | All `test/**/*_test.dart` outside `test/features/`, except `test/core/`, `test/app/`, `test/a11y/` and `test/ux/`; includes lint, tool, i18n and perf tests, the demo files from `demo_h` to `demo_l`, and `test/ux/nested_*`, `invoic*` and `billing_*` | 30 min |
+| `gate` | `quality · test · gates` | All `test/**/*_test.dart` outside `test/features/`, except `test/core/`, `test/app/`, `test/a11y/` and `test/ux/`; includes lint, tool, i18n and perf tests, the demo files from `demo_h` to `demo_l` and from `demo_s` up to `demo_studio`, and `test/ux/nested_*`, `invoic*` and `billing_*` | 30 min |
 | `gate2` | `quality · test · UX` | `test/ux/` and `test/app/desk_measures_test.dart`, except the files of `test/ux/` that another shard names | 30 min |
 | `money` | `quality · test · money a-m` | `test/features/money/` files whose path under it sorts before `n`, `test/ux/desk_guard_money_pages*` and `test/ux/role_walk_*` | 45 min |
-| `reservations` | `quality · test · reservations` | `test/features/reservations/`, `test/a11y/`, `test/app/shell/`, the demo files from `demo_s` up to `demo_studio`, `test/ux/desk_guard_rest_pages*` and `test/ux/desk_guard_settings_pages*` | 30 min |
+| `reservations` | `quality · test · reservations` | `test/features/reservations/`, `test/a11y/`, `test/app/shell/`, `test/ux/desk_guard_rest_pages*` and `test/ux/desk_guard_settings_pages*` | 30 min |
 | `money2` | `quality · test · money n-z, me and auth` | `test/features/money/` files from `n` on, `test/features/me/` and `auth/`, and `test/ux/demo_*` | 40 min |
 | `workspace` | `quality · test · workspace` | `test/features/workspace/` and the demo files from `demo_m` to `demo_r` | 40 min |
 | `rest` | `quality · test · other features` | All remaining feature tests, including `events/`; the tests of the calendar board: `test/app/calendar/` and `test/core/ui/board/` | 40 min |
@@ -274,6 +274,17 @@ No change may drop a test. A new layout is proven by a full run on its own branc
 | 26 December 2026 | The rule that every test file has a runner listed the whole working copy, and was red when a test run beside it removed its folder of results in that moment | It no longer enters the folders it does not count |
 | 26 December 2026 | The registry of the server images answered 503 for a quarter of a minute, and a journey of the browser walk was red because its local server did not start | An answer of that kind starts the server again, up to three times, as a fault of the network of the runner does |
 | 26 December 2026 | The tests of money n to z, me and auth had less free memory from batch to batch: 1,538, 1,115 and 1,081 MB at the lowest. A test process grows with every file of its bundle, and two of them stood at 4 GB at once | Twelve bundles instead of nine for this group; three processes as before |
+| 27 December 2026 | Items merge side by side, and an item proved on one state of the integration branch joins a newer one | The merge queue checks the merged commit before it pushes it, see [below](#the-merged-commit). The first trials took 2.5 to 4.5 minutes, and seconds when nothing new had come |
+
+### The merged commit
+
+A merge run proves an item on the integration branch as it stood when the run began. By the time the run is green, other items have often merged. The merge queue then builds the merged commit and checks it on the development machine before it pushes it (`tool/factory/lead/tree_check.sh`):
+
+1. It asks what the integration branch holds in `lib`, `test` and `supabase` that the green run did not contain. If there is nothing, it pushes at once.
+2. Otherwise it runs the source rules on the merged commit, and then the test files the item itself added or changed, at most five. Tests of the whole app and files beyond the fifth are left to the run of the batch, and the log names them.
+3. Green pushes the commit. Red blocks the item and pushes nothing; the item is repaired on the newest state and handed in again. No verdict, for example when there is no memory for the tests, pushes nothing either: the item stays in the queue, and after the third time a new merge run decides.
+
+Each check leaves one line in the log of the queue: the verdict, its seconds, how many of them it waited for memory, and how often the memory guard stopped its tests. The check covers what meets in the item's own tests and in the source rules. An older test that the item does not touch can still be red on the combination; the run of the batch, which nothing bypasses, finds it.
 
 ## Scheduled health and maintenance
 

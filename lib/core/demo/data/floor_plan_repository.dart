@@ -85,7 +85,10 @@ class FakeFloorPlanRepository implements FloorPlanRepository {
   }
 
   @override
-  Future<List<Level>> fetchLevels(String workspaceId) async =>
+  Future<List<Level>> fetchLevels(String workspaceId) async => levelsOf(workspaceId);
+
+  /// The floors of the space [workspaceId] in their order.
+  List<Level> levelsOf(String workspaceId) =>
       levels.where((l) => l.workspaceId == workspaceId).toList()
         ..sort((a, b) => a.sortOrder.compareTo(b.sortOrder));
 
@@ -350,6 +353,11 @@ class FakeFloorPlanRepository implements FloorPlanRepository {
   @override
   Future<FloorPlan> fetchPlan(String levelId) async {
     if (failPlanReads) throw StateError('the plan read failed');
+    return planOf(levelId);
+  }
+
+  /// What is drawn on the floor [levelId] now.
+  FloorPlan planOf(String levelId) {
     final levelOffices = offices.where((o) => o.levelId == levelId).toList();
     final officeIds = levelOffices.map((o) => o.id).toSet();
     final levelDesks =

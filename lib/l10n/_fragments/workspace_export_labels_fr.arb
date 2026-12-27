@@ -52,6 +52,7 @@
   "exportSheetNameExpenseRepartitions": "Frais partagés",
   "exportSheetNamePremisesLeases": "Baux",
   "exportSheetNameLeaseTerms": "Conditions du bail",
+  "exportSheetNameLeasePlaces": "Lieux du bail",
   "exportSheetNameLeaseSettlements": "Régularisations du bail",
   "exportSheetNameRoomRentals": "Locations de salles",
   "exportSheetNameRoomRentalFees": "Tarifs des locations",

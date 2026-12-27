@@ -171,6 +171,10 @@
   "@searchWordsFunctionInvoiceCreditNotes": {
     "description": "never shown: everyday words, separated by commas, that lead the search to the function \"Credit notes for invoices\"; words a person would type, not a translation"
   },
+  "searchWordsFunctionPremisesLease": "rooms we rent, landlord, tenant",
+  "@searchWordsFunctionPremisesLease": {
+    "description": "never shown: everyday words, separated by commas, that lead the search to the function \"Premises lease\"; words a person would type, not a translation"
+  },
   "searchWordsFunctionPurchaseOrders": "buy, reorder",
   "@searchWordsFunctionPurchaseOrders": {
     "description": "never shown: everyday words, separated by commas, that lead the search to the function \"Order from suppliers\"; words a person would type, not a translation"

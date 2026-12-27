@@ -751,11 +751,12 @@ Der Raum mietet seine Räumlichkeiten, und Sie möchten Miete und Nebenkosten ei
 **Schritte**
 
 1. Öffnen Sie [Einkauf](app:/money/purchases) und tippen Sie auf **Mietvertrag**.
-2. Tippen Sie auf **Mietvertrag hinzufügen**. Wählen Sie den **Vermieter (ein Lieferant)**, schreiben Sie die **Räume (Adresse)** und den **Beginn**. Ergänzen Sie **Fest bis**, **Kündigungsfrist in Monaten**, die **Kaution** und eine **Indexierung (Notiz)**, wenn der Vertrag sie vorsieht.
-3. Tippen Sie unter **Miete und Nebenkosten** auf **Neuer Betrag**. Wählen Sie die **Kostenart** (**Miete**, **Nebenkostenvorauszahlung** oder **Andere Kosten**), den **Betrag**, den Rhythmus (**Zahlung**) und den Starttag (**Ab**).
-4. Ändert sich die Miete, fügen Sie ab ihrem Datum einen **Neuer Betrag** hinzu. Er ersetzt den geltenden Betrag; der frühere bleibt im Verlauf.
-5. Um den Vertrag zu beenden, tippen Sie auf **Kündigen**. Geben Sie **Gekündigt am**, **Der Vertrag endet am** und **Warum endet er?** ein.
-6. Rechnet der Vermieter die Nebenkosten des Jahres ab, tippen Sie auf **Nebenkosten abrechnen**. Geben Sie den Zeitraum, den **Abgerechneter Betrag** und den Zahltag (**Fällig am**) ein.
+2. Tippen Sie auf **Mietvertrag hinzufügen**. Ein Mietvertrag wird in drei Schritten erfasst. In **Die Räume** wählen Sie den **Vermieter (ein Lieferant)** und schreiben die **Räume (Adresse)**. Ergänzen Sie **Fest bis**, **Kündigungsfrist in Monaten** und die **Kaution**, wenn der Vertrag sie vorsieht; der Rest liegt eingeklappt unter **Fläche und Indexierung**.
+3. In **Was dazugehört** haken Sie die Stockwerke oder Räume an, die Sie mieten: siehe [Die Orte, die zu einem Mietvertrag gehören](help:user.money.purchases.lease.places).
+4. In **Beginn und Miete** geben Sie den **Beginn**, den **Erster Betrag** und den Rhythmus (**Zahlung**) an. **Die ersten Zeiträume** zeigen, was für welche Tage fällig wird. Tippen Sie auf **Mietvertrag aktivieren**, und der Vertrag läuft. Oder tippen Sie auf **Entwurf speichern** und machen Sie ihn an einem anderen Tag mit **Entwurf fortsetzen** fertig.
+5. Für die Nebenkosten, oder wenn sich die Miete ändert, tippen Sie unter **Miete und Nebenkosten** auf **Neuer Betrag**. Wählen Sie die **Kostenart** (**Miete**, **Nebenkostenvorauszahlung** oder **Andere Kosten**), den **Betrag**, den Rhythmus (**Zahlung**) und den Starttag (**Ab**). Er ersetzt den geltenden Betrag derselben Kostenart; der frühere bleibt im Verlauf.
+6. Um den Vertrag zu beenden, tippen Sie auf **Kündigen**. Geben Sie **Gekündigt am**, **Der Vertrag endet am** und **Warum endet er?** ein.
+7. Rechnet der Vermieter die Nebenkosten des Jahres ab, tippen Sie auf **Nebenkosten abrechnen**. Geben Sie den Zeitraum, den **Abgerechneter Betrag** und den Zahltag (**Fällig am**) ein.
 
 **Gut zu wissen**
 
@@ -765,6 +766,29 @@ Der Raum mietet seine Räumlichkeiten, und Sie möchten Miete und Nebenkosten ei
 - Den Vertrag zu erfassen braucht **Mietvertrag der Räume erfassen**; der Raum muss **Mietvertrag der Räume** eingeschaltet haben.
 
 **Siehe auch:** [Mietfälligkeiten und die Rechnungen, die sie decken](help:user.money.purchases.commitments) · [Lieferantensalden](help:user.money.suppliers.balance)
+
+<!-- anchor: user.money.purchases.lease.places -->
+### Die Orte, die zu einem Mietvertrag gehören
+
+**Zielgruppe:** Inhaber · Administrator:in mit Berechtigung
+
+Sie möchten wissen, welcher Raum zu welchem Mietvertrag gehört, und keinen Raum doppelt mieten.
+
+**Schritte**
+
+1. Öffnen Sie [Einkauf](app:/money/purchases) und tippen Sie auf **Mietvertrag**. Erfassen Sie einen neuen Vertrag, oder tippen Sie bei einem laufenden auf **Bearbeiten**.
+2. Haken Sie unter **Orte, die dazugehören** an, was Sie mieten: ein Stockwerk, einen Raum, einen Tisch oder einen Platz, oder einen ganzen Standort, wenn Sie mehrere haben. Zu einem Stockwerk gehören alle seine Räume. Mieten Sie nur einige davon, haken Sie diese an und nicht das Stockwerk.
+3. Wird ein Ort abgelehnt, steht der Grund unter der Auswahl. Gehört der Ort zu einem anderen laufenden Mietvertrag, nehmen Sie den Haken hier weg, oder geben Sie dem Ort zuerst im anderen Vertrag einen letzten Tag.
+4. Verlässt ein Ort einen laufenden Vertrag, tippen Sie beim Vertrag auf **Bearbeiten**, nehmen Sie den Haken weg und wählen Sie den letzten Tag des Ortes. Er gehört bis zu diesem Tag zum Vertrag, dieser Tag eingeschlossen.
+
+**Gut zu wissen**
+
+- Sie können die Orte weglassen und später nennen. Der Vertrag läuft trotzdem.
+- Ein Entwurf hält niemanden auf: Zwei Entwürfe dürfen denselben Raum nennen. Ein laufender Mietvertrag behält seine Orte bis zu seinem letzten Tag, und kein anderer Vertrag kann sie für dieselben Tage übernehmen, auch nicht als Entwurf.
+- Orte zu nennen teilt die Miete nicht unter ihnen auf. Die Miete bleibt ein einziger Kostenbetrag des Vertrags.
+- Ein Ort, den Sie einem laufenden Vertrag hinzufügen, gehört ab heute dazu. Tritt er an die Stelle eines Ortes, der den Vertrag verlässt, beginnt er am Tag danach.
+
+**Siehe auch:** [Der Mietvertrag der Räume](help:user.money.purchases.lease) · [Gemietete Räume](help:user.money.purchases.rented-rooms)
 
 <!-- anchor: user.money.purchases.commitments -->
 ### Mietfälligkeiten und die Rechnungen, die sie decken
@@ -1119,7 +1143,7 @@ Ein Lieferant hat Kontakte mit je einer Rolle, einer davon ist sein bevorzugter 
 
 **Schritte**
 
-1. Öffnen Sie **Einkäufe**, dann **Lieferanten**, und tippen Sie bei einem Lieferanten auf **Kontakte**.
+1. Öffnen Sie **Einkäufe**, dann **Lieferanten**, und tippen Sie bei einem Lieferanten auf **Kontakte**. Für einen Lieferanten, den Sie noch nicht haben, tippen Sie auf **Lieferant hinzufügen**. Ist der Lieferant vielleicht schon hier, sagt es das Formular: [Wer schon hier ist](help:user.members.already-here).
 2. Tippen Sie auf **Neuer Kontakt**, geben Sie **Name**, **Rolle**, **E-Mail** und **Telefon** an und schalten Sie **Bevorzugter Einkaufskontakt** für die Person ein, an die eine neue Bestellung geht. Ein anderer bisher bevorzugter Kontakt ist es dann nicht mehr.
 3. Geben Sie unter **Mit diesem Lieferanten vereinbarte Bedingungen** die **Währung seiner Bestellungen**, die **Tage bis zur Fälligkeit einer Rechnung nach ihrem Datum** und die **Tage, nach denen eine Bestellung nach dem Versand ihre Ware erwartet** an und speichern Sie.
 4. Öffnen Sie **Einstellungen**, dann **Stammdaten**, dann **Kontaktrollen**, um Rollen hinzuzufügen, umzubenennen, zu ordnen oder stillzulegen.
@@ -1155,7 +1179,7 @@ Ist die Verknüpfung einer Lehrkraft mit ihrem Unternehmen bestätigt, können S
 
 Öffnen Sie **Verkauf & Zahlungseingang** und dann **Rechnungskunden**. Hier verwalten Sie die Personen und Unternehmen, denen Sie Rechnungen stellen, mit oder ohne Konto. Sie sind keine Mitglieder: Sie haben kein Konto, sehen nichts von Ihrem Betrieb und zählen nicht zu Ihren Mitgliedern.
 
-Wählen Sie **Kunden hinzufügen** und geben Sie eine Firma oder einen Namen, die Anschrift, das Land (jedes Land, aus einer Liste in Ihrer Sprache gewählt; hat das Land eine Liste von Regionen, wird auch die Region daraus gewählt), die USt-IdNr. und eine E-Mail-Adresse für die Rechnung an. Ein neuer Kunde beginnt mit Ihrem eigenen Land, und nur der Name ist Pflicht: Was eine Rechnung darüber hinaus braucht, wird beim Erstellen der Rechnung gefragt. Ist **USt-IdNr.-Prüfung (VIES)** eingeschaltet, fragt **Mit der USt-IdNr. suchen** das Register der EU und trägt Namen und Anschrift ein, die es hat; Sie prüfen sie und können sie vor dem Speichern ändern. Eine selbst eingetippte Nummer wird nur auf ihre Form geprüft. **Abgerechnet als** (Unternehmen oder Privatperson) bestimmt die Pflichtangaben und die steuerliche Behandlung; nur wer Rechnungen ausstellen darf, kann es ändern. Wählen Sie einen Kunden, um seinen Datensatz zu öffnen, und dann **Bearbeiten**, um ihn zu ändern. Hat jemand anderes den Kunden seit dem Öffnen geändert, wird nichts gespeichert und Sie öffnen ihn erneut. Lässt sich die Liste nicht lesen, versuchen Sie es erneut, statt sie für leer zu halten. Eine Änderung schreibt nie eine bereits ausgestellte Rechnung um: Jede behält Namen und Anschrift, mit denen sie ausgestellt wurde.
+Wählen Sie **Kunden hinzufügen** und geben Sie eine Firma oder einen Namen, die Anschrift, das Land (jedes Land, aus einer Liste in Ihrer Sprache gewählt; hat das Land eine Liste von Regionen, wird auch die Region daraus gewählt), die USt-IdNr. und eine E-Mail-Adresse für die Rechnung an. Ein neuer Kunde beginnt mit Ihrem eigenen Land, und nur der Name ist Pflicht: Was eine Rechnung darüber hinaus braucht, wird beim Erstellen der Rechnung gefragt. Ist **USt-IdNr.-Prüfung (VIES)** eingeschaltet, fragt **Mit der USt-IdNr. suchen** das Register der EU und trägt Namen und Anschrift ein, die es hat; Sie prüfen sie und können sie vor dem Speichern ändern. Eine selbst eingetippte Nummer wird nur auf ihre Form geprüft. **Abgerechnet als** (Unternehmen oder Privatperson) bestimmt die Pflichtangaben und die steuerliche Behandlung; nur wer Rechnungen ausstellen darf, kann es ändern. Wählen Sie einen Kunden, um seinen Datensatz zu öffnen, und dann **Bearbeiten**, um ihn zu ändern. Hat jemand anderes den Kunden seit dem Öffnen geändert, wird nichts gespeichert und Sie öffnen ihn erneut. Lässt sich die Liste nicht lesen, versuchen Sie es erneut, statt sie für leer zu halten. Eine Änderung schreibt nie eine bereits ausgestellte Rechnung um: Jede behält Namen und Anschrift, mit denen sie ausgestellt wurde. Ist der Kunde vielleicht schon hier, sagt es das Formular: [Wer schon hier ist](help:user.members.already-here).
 
 Ein versehentlich angelegter Kunde wird nie gelöscht: Öffnen Sie ihn und wählen Sie **Archivieren**. Nach einer Rückfrage ist er als **Archiviert** markiert und wird für kein neues Angebot, keinen neuen Auftrag und keine neue Rechnung mehr angeboten; bereits erstellte Dokumente nennen ihn weiter, und **Zurückholen** bietet ihn wieder an. Ein Mitglied, das eine Rechnungsidentität gewählt hat, steht in derselben Liste, markiert als **Mitglied**; seine Rechnungsidentität wird beim Mitglied geändert, nicht hier archiviert. Wer die Kunden nur lesen darf, öffnet jeden und liest alle Felder. Vorher nennt die Aufgabe die anderen Rollen, die die Person behält; siehe [Rollen hier](help:user.members.roles-here).
 

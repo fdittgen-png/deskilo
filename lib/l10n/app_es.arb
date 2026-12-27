@@ -599,6 +599,23 @@
   "allocationRulesTitle": "Reglas de reparto",
   "allocationSiteSummary": "{placed} en la sede, {received} recibidos por sus recursos",
   "allocationSitesHeading": "Sedes (nunca sumadas a los recursos)",
+  "alreadyHereClient": "cliente en recepción",
+  "alreadyHereContactAt": "contacto en {company}",
+  "alreadyHereContactOf": "{name} está aquí como persona que quizá sea un contacto de esta empresa: {what}",
+  "alreadyHereCouldBe": "Podría ser la misma persona o empresa",
+  "alreadyHereCustomer": "cliente",
+  "alreadyHereCustomerSince": "cliente desde {month}",
+  "alreadyHereIs": "{name} ya está aquí: {what}",
+  "alreadyHereMemberSince": "miembro desde {month}",
+  "alreadyHereMore": "Hay más registros parecidos.",
+  "alreadyHereOther": "Es otra persona",
+  "alreadyHereProbably": "Probablemente la misma persona o empresa",
+  "alreadyHereSupplier": "proveedor",
+  "alreadyHereTake": "Usar este registro",
+  "alreadyHereTeaches": "enseña aquí",
+  "alreadyHereWasMember": "fue miembro",
+  "alreadyHereWasMemberUntil": "fue miembro hasta {month}",
+  "alreadyHereWorksFor": "{name} está aquí como empresa para la que quizá trabaja la persona: {what}",
   "amenityDock": "Estación de acoplamiento",
   "amenityErgonomicChair": "Silla ergonómica",
   "amenityMonitor": "Monitor",
@@ -10877,6 +10894,7 @@
   "exportSheetNameInvoiceLinkDeliveries": "Entregas a clientes vinculados",
   "exportSheetNameInvoiceMatches": "Liquidación de facturas",
   "exportSheetNameInvoiceReminders": "Recordatorios",
+  "exportSheetNameLeasePlaces": "Lugares del alquiler",
   "exportSheetNameLeaseSettlements": "Liquidaciones del alquiler",
   "exportSheetNameLeaseTerms": "Condiciones del alquiler",
   "exportSheetNameLedger": "Cuentas de miembros",
@@ -13623,6 +13641,7 @@
   "helpSearchPosition": "{current} de {total}",
   "helpTitle": "Ayuda",
   "helpTopicAccounting": "Exportaciones contables",
+  "helpTopicAlreadyHere": "Quién ya está aquí",
   "helpTopicBilling": "Facturación",
   "helpTopicBookingLimits": "Límites de reserva",
   "helpTopicDeployment": "Desplegar",
@@ -17053,6 +17072,7 @@
   "lateDepositSettled": "Anotado",
   "lateDepositsIntro": "Estas citas no se mantuvieron: el dinero sigue siendo un crédito del cliente hasta que indique si se reembolsó o se mantiene como crédito.",
   "lateDepositsTitle": "Anticipos pagados tras terminar su reserva",
+  "leaseActivate": "Activar el contrato",
   "leaseAdd": "Añadir un contrato",
   "@leaseAdd": {
     "description": "#2569 premises lease"
@@ -17061,6 +17081,7 @@
   "@leaseAddTerm": {
     "description": "#2569 premises lease"
   },
+  "leaseAmountNotAdded": "El primer importe no se ha añadido. Inténtelo de nuevo en un momento.",
   "leaseCommitmentExpected": "Esperado",
   "@leaseCommitmentExpected": {
     "description": "#2575 commitment matching"
@@ -17097,6 +17118,7 @@
   "@leaseCommitmentsIntro": {
     "description": "#2575 commitment matching"
   },
+  "leaseContinue": "Continuar el borrador",
   "leaseDeposit": "Fianza {amount}",
   "@leaseDeposit": {
     "description": "#2569 premises lease",
@@ -17115,6 +17137,7 @@
       }
     }
   },
+  "leaseDraftSaved": "El borrador está guardado.",
   "leaseEmpty": "Ningún contrato registrado.",
   "@leaseEmpty": {
     "description": "#2569 premises lease"
@@ -17183,6 +17206,8 @@
   "@leaseFieldStarts": {
     "description": "#2569 premises lease"
   },
+  "leaseFirstAmount": "Primer importe",
+  "leaseFirstPeriods": "Los primeros periodos",
   "leaseFixedUntil": "Fijo hasta el {date}",
   "@leaseFixedUntil": {
     "description": "#2569 premises lease",
@@ -17345,10 +17370,12 @@
   "@leaseMatchWasReversed": {
     "description": "#2575 commitment matching"
   },
+  "leaseMoreFields": "Superficie e indexación",
   "leaseNeedSupplier": "Registre primero al arrendador como proveedor.",
   "@leaseNeedSupplier": {
     "description": "#2569 premises lease"
   },
+  "leaseNoPlaces": "Todavía no se ha indicado ningún lugar.",
   "leaseNoticeDeadline": "Preaviso antes del {date}",
   "@leaseNoticeDeadline": {
     "description": "#2569 premises lease",
@@ -17399,6 +17426,30 @@
       }
     }
   },
+  "leaseOldLevels": "Anotado antes: {text}",
+  "leasePeriodLine": "Del {from} al {to}: {amount}",
+  "leasePlaceBeforeFrom": "El último día de {name} es anterior al primero, el {date}.",
+  "leasePlaceBeforeStart": "{name} no puede estar incluido antes de que empiece el contrato, el {date}.",
+  "leasePlaceCovered": "{name} está incluido en el contrato «{lease}» desde el {from}.",
+  "leasePlaceCoveredUntil": "{name} está incluido en el contrato «{lease}» del {from} al {to}.",
+  "leasePlaceFrom": "desde el {from}",
+  "leasePlaceFromTo": "del {from} al {to}",
+  "leasePlaceGone": "Un lugar que ya no está en el plano",
+  "leasePlaceLastDay": "Último día de {place}",
+  "leasePlaceLine": "{place}, {days}",
+  "leasePlacePartOf": "{name} forma parte de {other}. Elija uno de los dos.",
+  "leasePlaceTwice": "{name} aparece dos veces para los mismos días.",
+  "leasePlaceUnknown": "Un lugar elegido ya no está en el plano. Elija de nuevo los lugares.",
+  "leasePlaceUntil": "hasta el {to}",
+  "leasePlacesLabel": "Lugares incluidos",
+  "leaseProblemAmount": "Indique un importe mayor que cero.",
+  "leaseProblemArea": "Indique la superficie con un número o deje el campo vacío.",
+  "leaseProblemDeposit": "Indique la fianza como importe o deje el campo vacío.",
+  "leaseProblemEndsBeforeStart": "El plazo fijo termina antes de que empiece el contrato. Cambie una de las dos fechas.",
+  "leaseProblemLessor": "Elija el arrendador.",
+  "leaseProblemMonths": "Indique los meses con un número entero, 0 si no hay.",
+  "leaseProblemPremises": "Indique los locales.",
+  "leaseProblemStart": "Elija el día en que empieza el contrato.",
   "leaseRefDocument": "Hay un documento de contrato adjunto",
   "@leaseRefDocument": {
     "description": "#4498 what a lease holds and a save keeps"
@@ -17425,10 +17476,12 @@
   "@leaseRefused": {
     "description": "#2569 premises lease"
   },
+  "leaseRuns": "El contrato está en vigor.",
   "leaseSaved": "Guardado",
   "@leaseSaved": {
     "description": "#2569 premises lease"
   },
+  "leaseSavedNotRunning": "El contrato está guardado como borrador. Todavía no está en vigor.",
   "leaseSettle": "Liquidar gastos",
   "@leaseSettle": {
     "description": "#2569 premises lease"
@@ -17535,6 +17588,9 @@
   "@leaseStatusNotice": {
     "description": "#2569 premises lease"
   },
+  "leaseStepPlaces": "Qué incluye",
+  "leaseStepPremises": "Los locales",
+  "leaseStepStart": "Inicio y alquiler",
   "leaseTermAmount": "Importe",
   "@leaseTermAmount": {
     "description": "#2569 premises lease"
@@ -22184,15 +22240,24 @@
   "@placeFeedbackZero": {
     "description": "#2185 place feedback"
   },
+  "placeIncludedIn": "Incluido en {place}",
   "placeInquiryAbout": "Hola, me gustaría saber más sobre «{service}».",
   "placeInquiryNoWay": "No se puede escribir a este negocio desde aquí.",
   "placeInquiryReachOtherwise": "Puede contactarlo aquí:",
   "placeInquirySendTo": "Enviar a {business}",
+  "placeKindFloor": "Planta",
+  "placeKindRoom": "Sala",
+  "placeKindSeat": "Puesto",
+  "placeNoMatch": "Ningún lugar con este nombre.",
+  "placeNoPlaces": "Su plano todavía está vacío. Añada primero una planta.",
+  "placeOffPlan": "Ya no está en el plano",
   "placePreviewContact": "Contactar",
+  "placeSearch": "Buscar un lugar",
   "placeServiceAsk": "Preguntar por {service}",
   "placeServiceAskShort": "Preguntar",
   "placeServicesOther": "Otros",
   "placeServicesTitle": "Servicios",
+  "placeTakeOff": "Quitar",
   "planAccessorySupplementHint": "Los suplementos se aplican por media jornada.",
   "planActiveLabel": "Activo",
   "planAfternoonChip": "Tarde",
@@ -28402,6 +28467,7 @@
   "searchWordsFunctionOnlinePayments": "tarjeta, stripe, mollie",
   "searchWordsFunctionParking": "coche, garaje, estacionar",
   "searchWordsFunctionPaymentReminders": "vencido, impagado, moroso",
+  "searchWordsFunctionPremisesLease": "salas que alquilamos, casero, arrendador, inquilino",
   "searchWordsFunctionProjectMilestones": "hitos, avance, precio cerrado, aceptación, entregables",
   "searchWordsFunctionProjectSchedule": "gantt, cronograma, plazo, calendario",
   "searchWordsFunctionProjectTime": "hoja de horas, horas, tiempo de trabajo, anotar horas, informe de horas",
@@ -32349,8 +32415,6 @@
   "spaceRentalModeWhole": "En total",
   "spaceRentalNewCustomer": "Nuevo cliente",
   "spaceRentalNoFee": "Este espacio no tiene tarifa de alquiler para esta duración. Fije primero sus tarifas.",
-  "spaceRentalNoMatch": "Ningún espacio con este nombre.",
-  "spaceRentalNoPlaces": "Todavía no tiene ningún espacio para alquilar. Añada primero una planta a su plano.",
   "spaceRentalOff": "El alquiler de espacios está desactivado en esta empresa.",
   "spaceRentalOpenRentedRooms": "Abrir las salas alquiladas",
   "spaceRentalOwnFloor": "La planta es nuestra",
@@ -32359,7 +32423,6 @@
   "spaceRentalPastDay": "Elija hoy o un día posterior.",
   "spaceRentalPerHalfDay": "Por media jornada",
   "spaceRentalPlaceColumn": "Espacio",
-  "spaceRentalPlaceSearch": "Buscar un espacio",
   "spaceRentalPlaceToRent": "Espacio de alquiler",
   "spaceRentalPlacesAndPrices": "Espacios y tarifas",
   "spaceRentalPriceChanged": "El precio ha cambiado mientras tanto. Compruebe el nuevo precio y después alquile.",

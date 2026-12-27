@@ -1378,6 +1378,72 @@ class AppLocalizationsFr extends AppLocalizations {
   String get allocationSitesHeading => 'Sites (jamais ajoutés aux ressources)';
 
   @override
+  String get alreadyHereClient => 'client à l’accueil';
+
+  @override
+  String alreadyHereContactAt(String company) {
+    return 'contact chez $company';
+  }
+
+  @override
+  String alreadyHereContactOf(String name, String what) {
+    return '$name est ici comme personne qui est peut-être un contact de cette entreprise : $what';
+  }
+
+  @override
+  String get alreadyHereCouldBe => 'Peut-être la même personne ou entreprise';
+
+  @override
+  String get alreadyHereCustomer => 'client';
+
+  @override
+  String alreadyHereCustomerSince(String month) {
+    return 'client depuis $month';
+  }
+
+  @override
+  String alreadyHereIs(String name, String what) {
+    return '$name est déjà ici : $what';
+  }
+
+  @override
+  String alreadyHereMemberSince(String month) {
+    return 'membre depuis $month';
+  }
+
+  @override
+  String get alreadyHereMore => 'Il y a d’autres fiches semblables.';
+
+  @override
+  String get alreadyHereOther => 'C’est quelqu’un d’autre';
+
+  @override
+  String get alreadyHereProbably =>
+      'Probablement la même personne ou entreprise';
+
+  @override
+  String get alreadyHereSupplier => 'fournisseur';
+
+  @override
+  String get alreadyHereTake => 'Prendre cette fiche';
+
+  @override
+  String get alreadyHereTeaches => 'enseigne ici';
+
+  @override
+  String get alreadyHereWasMember => 'a été membre';
+
+  @override
+  String alreadyHereWasMemberUntil(String month) {
+    return 'a été membre jusqu’à $month';
+  }
+
+  @override
+  String alreadyHereWorksFor(String name, String what) {
+    return '$name est ici comme entreprise pour laquelle la personne travaille peut-être : $what';
+  }
+
+  @override
   String get amenityDock => 'Station d\'accueil';
 
   @override
@@ -21083,6 +21149,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get exportSheetNameInvoiceReminders => 'Relances';
 
   @override
+  String get exportSheetNameLeasePlaces => 'Lieux du bail';
+
+  @override
   String get exportSheetNameLeaseSettlements => 'Régularisations du bail';
 
   @override
@@ -26244,6 +26313,9 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get helpTopicAccounting => 'Exports comptables';
+
+  @override
+  String get helpTopicAlreadyHere => 'Qui est déjà ici';
 
   @override
   String get helpTopicBilling => 'Facturation';
@@ -32243,10 +32315,17 @@ class AppLocalizationsFr extends AppLocalizations {
       'Acomptes payés après la fin de leur réservation';
 
   @override
+  String get leaseActivate => 'Activer le bail';
+
+  @override
   String get leaseAdd => 'Ajouter un bail';
 
   @override
   String get leaseAddTerm => 'Nouveau montant';
+
+  @override
+  String get leaseAmountNotAdded =>
+      'Le premier montant n’a pas été ajouté. Réessayez dans un instant.';
 
   @override
   String get leaseCommitmentExpected => 'Attendu';
@@ -32273,6 +32352,9 @@ class AppLocalizationsFr extends AppLocalizations {
       'Le loyer que le bail attend chaque mois et les factures qui l’ont remplacé. Une facture affectée à un mois remplace son attente ; elle n’ajoute jamais un second coût.';
 
   @override
+  String get leaseContinue => 'Continuer le brouillon';
+
+  @override
   String leaseDeposit(String amount) {
     return 'Dépôt de garantie $amount';
   }
@@ -32281,6 +32363,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String leaseDepositBack(String amount) {
     return 'Dépôt à restituer : $amount';
   }
+
+  @override
+  String get leaseDraftSaved => 'Le brouillon est enregistré.';
 
   @override
   String get leaseEmpty => 'Aucun bail enregistré.';
@@ -32328,6 +32413,12 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get leaseFieldStarts => 'Début';
+
+  @override
+  String get leaseFirstAmount => 'Premier montant';
+
+  @override
+  String get leaseFirstPeriods => 'Les premières périodes';
 
   @override
   String leaseFixedUntil(String date) {
@@ -32443,8 +32534,14 @@ class AppLocalizationsFr extends AppLocalizations {
   String get leaseMatchWasReversed => 'Annulé';
 
   @override
+  String get leaseMoreFields => 'Surface et indexation';
+
+  @override
   String get leaseNeedSupplier =>
       'Enregistrez d’abord le bailleur comme fournisseur.';
+
+  @override
+  String get leaseNoPlaces => 'Aucun lieu indiqué pour l’instant.';
 
   @override
   String leaseNoticeDeadline(String date) {
@@ -32492,6 +32589,114 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String leaseOldLevels(String text) {
+    return 'Noté auparavant : $text';
+  }
+
+  @override
+  String leasePeriodLine(String from, String to, String amount) {
+    return 'Du $from au $to : $amount';
+  }
+
+  @override
+  String leasePlaceBeforeFrom(String name, String date) {
+    return 'Le dernier jour de $name précède son premier jour, le $date.';
+  }
+
+  @override
+  String leasePlaceBeforeStart(String name, String date) {
+    return '$name ne peut pas être couvert avant le début du bail, le $date.';
+  }
+
+  @override
+  String leasePlaceCovered(String name, String lease, String from) {
+    return '$name est couvert par le bail « $lease » à partir du $from.';
+  }
+
+  @override
+  String leasePlaceCoveredUntil(
+    String name,
+    String lease,
+    String from,
+    String to,
+  ) {
+    return '$name est couvert par le bail « $lease » du $from au $to.';
+  }
+
+  @override
+  String leasePlaceFrom(String from) {
+    return 'à partir du $from';
+  }
+
+  @override
+  String leasePlaceFromTo(String from, String to) {
+    return 'du $from au $to';
+  }
+
+  @override
+  String get leasePlaceGone => 'Un lieu qui n’est plus sur le plan';
+
+  @override
+  String leasePlaceLastDay(String place) {
+    return 'Dernier jour de $place';
+  }
+
+  @override
+  String leasePlaceLine(String place, String days) {
+    return '$place, $days';
+  }
+
+  @override
+  String leasePlacePartOf(String name, String other) {
+    return '$name fait partie de $other. Choisissez l’un des deux.';
+  }
+
+  @override
+  String leasePlaceTwice(String name) {
+    return '$name est indiqué deux fois pour les mêmes jours.';
+  }
+
+  @override
+  String get leasePlaceUnknown =>
+      'Un lieu choisi n’est plus sur le plan. Choisissez à nouveau les lieux.';
+
+  @override
+  String leasePlaceUntil(String to) {
+    return 'jusqu’au $to';
+  }
+
+  @override
+  String get leasePlacesLabel => 'Lieux couverts';
+
+  @override
+  String get leaseProblemAmount => 'Saisissez un montant supérieur à zéro.';
+
+  @override
+  String get leaseProblemArea =>
+      'Saisissez la surface en chiffres ou laissez le champ vide.';
+
+  @override
+  String get leaseProblemDeposit =>
+      'Saisissez le dépôt de garantie sous forme de montant ou laissez le champ vide.';
+
+  @override
+  String get leaseProblemEndsBeforeStart =>
+      'La durée ferme se termine avant le début du bail. Modifiez l’une des deux dates.';
+
+  @override
+  String get leaseProblemLessor => 'Choisissez le bailleur.';
+
+  @override
+  String get leaseProblemMonths =>
+      'Saisissez les mois en nombre entier, 0 s’il n’y en a pas.';
+
+  @override
+  String get leaseProblemPremises => 'Indiquez les locaux.';
+
+  @override
+  String get leaseProblemStart => 'Choisissez le jour où le bail commence.';
+
+  @override
   String get leaseRefDocument => 'Un document de contrat est joint';
 
   @override
@@ -32509,7 +32714,14 @@ class AppLocalizationsFr extends AppLocalizations {
       'Non enregistré. Vérifiez le bailleur, les dates et que le bail n’est pas déjà résilié.';
 
   @override
+  String get leaseRuns => 'Le bail est en cours.';
+
+  @override
   String get leaseSaved => 'Enregistré';
+
+  @override
+  String get leaseSavedNotRunning =>
+      'Le bail est enregistré comme brouillon. Il n’est pas encore en cours.';
 
   @override
   String get leaseSettle => 'Régulariser les charges';
@@ -32577,6 +32789,15 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get leaseStatusNotice => 'Préavis donné';
+
+  @override
+  String get leaseStepPlaces => 'Ce qu’il couvre';
+
+  @override
+  String get leaseStepPremises => 'Les locaux';
+
+  @override
+  String get leaseStepStart => 'Début et loyer';
 
   @override
   String get leaseTermAmount => 'Montant';
@@ -42825,6 +43046,11 @@ class AppLocalizationsFr extends AppLocalizations {
   String get placeFeedbackZero => '0 étoile';
 
   @override
+  String placeIncludedIn(String place) {
+    return 'Compris dans $place';
+  }
+
+  @override
   String placeInquiryAbout(String service) {
     return 'Bonjour, j’aimerais en savoir plus sur « $service ».';
   }
@@ -42842,7 +43068,29 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get placeKindFloor => 'Étage';
+
+  @override
+  String get placeKindRoom => 'Pièce';
+
+  @override
+  String get placeKindSeat => 'Place';
+
+  @override
+  String get placeNoMatch => 'Aucun lieu de ce nom.';
+
+  @override
+  String get placeNoPlaces =>
+      'Votre plan est encore vide. Ajoutez d’abord un étage.';
+
+  @override
+  String get placeOffPlan => 'N’est plus sur le plan';
+
+  @override
   String get placePreviewContact => 'Prendre contact';
+
+  @override
+  String get placeSearch => 'Rechercher un lieu';
 
   @override
   String placeServiceAsk(String service) {
@@ -42857,6 +43105,9 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get placeServicesTitle => 'Prestations';
+
+  @override
+  String get placeTakeOff => 'Retirer';
 
   @override
   String get planAccessorySupplementHint =>
@@ -54545,6 +54796,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'impayé, en retard, relancer';
 
   @override
+  String get searchWordsFunctionPremisesLease =>
+      'salles que nous louons, propriétaire, bailleur, locataire';
+
+  @override
   String get searchWordsFunctionProjectMilestones =>
       'jalons, avancement, forfait, prix fixe, recette, livrables';
 
@@ -63727,13 +63982,6 @@ class AppLocalizationsFr extends AppLocalizations {
       'Ce lieu n’a pas de tarif de location pour cette durée. Fixez d’abord ses tarifs.';
 
   @override
-  String get spaceRentalNoMatch => 'Aucun espace de ce nom.';
-
-  @override
-  String get spaceRentalNoPlaces =>
-      'Vous n’avez pas encore d’espace à louer. Ajoutez d’abord un étage à votre plan.';
-
-  @override
   String get spaceRentalOff =>
       'La location d’espaces est désactivée dans cette entreprise.';
 
@@ -63758,9 +64006,6 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get spaceRentalPlaceColumn => 'Espace';
-
-  @override
-  String get spaceRentalPlaceSearch => 'Rechercher un espace';
 
   @override
   String get spaceRentalPlaceToRent => 'Espace à louer';

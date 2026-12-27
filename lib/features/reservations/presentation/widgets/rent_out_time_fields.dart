@@ -13,11 +13,11 @@ import '../../../../core/ui/dropdown_field.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/kit/field_pair.dart';
 import '../../../../core/ui/open_modal.dart';
+import '../../../../core/ui/picked_field.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../money/domain/price_units.dart';
 import '../../../money/presentation/rental/rental_words.dart';
 import '../../domain/rent_out_time.dart';
-import 'rent_out_picked_field.dart';
 
 /// The fields of the time, by the key each shows its problem under.
 abstract final class RentOutTimeKeys {

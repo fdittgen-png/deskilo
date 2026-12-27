@@ -1,6 +1,10 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 
+import 'lease_places.dart';
+
+export 'lease_places.dart' show LeasePlace;
+
 /// #2569 — the premises lease the space holds as tenant (`premises_leases`,
 /// 0474). The server owns every rule; these are the shapes it answers with
 /// and the commands it takes.
@@ -132,6 +136,9 @@ class PremisesLease {
     required this.startsOn,
     required this.status,
     this.coveredLevels = '',
+    this.places = const [],
+    this.firstAmountCents,
+    this.firstEveryMonths,
     this.areaM2,
     this.siteId,
     this.responsibleMemberId,
@@ -159,6 +166,9 @@ class PremisesLease {
       supplierName: r.stringOr('supplier_name'),
       premises: r.stringOr('premises'),
       coveredLevels: r.stringOr('covered_levels'),
+      places: [for (final p in r.listOrAbsent('places')) LeasePlace.fromJson(p)],
+      firstAmountCents: r.intOrNull('first_amount_cents'),
+      firstEveryMonths: r.intOrNull('first_every_months'),
       areaM2: r.doubleOrNull('area_m2'),
       siteId: r.stringOrNull('site_id'),
       responsibleMemberId: r.stringOrNull('responsible_member_id'),
@@ -187,7 +197,16 @@ class PremisesLease {
   final String supplierId;
   final String supplierName;
   final String premises;
+
+  /// What an old lease says in words about its floors; no longer asked for.
   final String coveredLevels;
+
+  /// The places it covers, in the order of the plan.
+  final List<LeasePlace> places;
+
+  /// What a draft keeps of its first amount and how often it is paid; null once a term says it.
+  final int? firstAmountCents;
+  final int? firstEveryMonths;
   final double? areaM2;
 
   /// #4498 -- what the lease refers to: its site, the member responsible for it and its contract document (kept by an edit).
@@ -234,6 +253,8 @@ class LeaseDraft {
     this.indexationNote = '',
     this.areaM2,
     this.coveredLevels = '',
+    this.places,
+    this.first,
     this.responsibleMemberId,
     this.contractDocumentId,
   });
@@ -249,9 +270,35 @@ class LeaseDraft {
   final String indexationNote;
   final double? areaM2;
   final String coveredLevels;
+
+  /// What it covers from now on; null leaves the places as they are.
+  final List<LeasePlace>? places;
+
+  /// The first amount a draft keeps, each part empty while it is not typed; null for a lease that runs.
+  final ({int? cents, int? everyMonths})? first;
   final String? responsibleMemberId;
   final String? contractDocumentId;
   final String requestId;
+
+  /// The same entries under the request id [id], on [lease] where the server has it already.
+  LeaseDraft sentAs(String id, {PremisesLease? lease}) => LeaseDraft(
+    leaseId: lease?.id ?? leaseId,
+    revision: lease?.revision ?? revision,
+    supplierId: supplierId,
+    premises: premises,
+    startsOn: startsOn,
+    fixedUntil: fixedUntil,
+    noticeMonths: noticeMonths,
+    depositCents: depositCents,
+    indexationNote: indexationNote,
+    areaM2: areaM2,
+    coveredLevels: coveredLevels,
+    places: places,
+    first: first,
+    responsibleMemberId: responsibleMemberId,
+    contractDocumentId: contractDocumentId,
+    requestId: id,
+  );
 
   Map<String, Object?> toPayload() => {
     'supplier_id': supplierId,
@@ -263,6 +310,8 @@ class LeaseDraft {
     'indexation_note': indexationNote,
     'area_m2': areaM2,
     'covered_levels': coveredLevels,
+    if (places case final covered?) 'places': [for (final p in covered) p.toPayload()],
+    if (first case final amount?) ...{'first_amount_cents': amount.cents, 'first_every_months': amount.everyMonths},
     // a reference the lease holds is sent back as it is; its site is not sent at all (the server keeps what a save does not name)
     'responsible_member_id': ?responsibleMemberId,
     'contract_document_id': ?contractDocumentId,

@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // #2582 C2 — one revision of a cost allocation rule: the category, from when,
-// why, and a weight per level and office. It is a form, so it opens as a task
+// why, and a weight for each place that carries a share. It is a form, so it opens as a task
 // (a sheet on a phone, a side panel at the desk) from the rules list
 // (cost_allocation_editor.dart). Saving appends a revision (0531); the server
 // checks manageBilling again.
@@ -11,6 +11,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/i18n/app_format.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/places/plan_places.dart';
 import '../../../../core/text/text_limits.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/time/clock.dart';
@@ -21,12 +22,14 @@ import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/dropdown_field.dart';
 import '../../../../core/ui/form_kit.dart';
+import '../../../../core/ui/place_choice/place_choice_field.dart';
+import '../../../../core/ui/place_choice/place_tree.dart';
+import '../../../../core/ui/place_choice/place_words.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../application/save_allocation_rule.dart';
 import '../../domain/cost_allocation.dart';
 import '../../domain/cost_allocation_rules.dart';
 import '../../providers/allocation_categories_provider.dart';
-import '../../providers/bi_providers.dart';
 import '../../providers/workspace_providers.dart';
 import 'bi_module_section.dart';
 
@@ -83,8 +86,8 @@ Future<bool> allocationRuleSaved(BuildContext context, Future<void> Function() s
   }
 }
 
-/// One revision: the category, from when, why, and a weight per level and
-/// office. A weight left empty or 0 names no share.
+/// One revision: the category, from when, why, the places that carry a share
+/// and the weight of each. A weight left empty or 0 names no share.
 class CostAllocationRuleForm extends ConsumerStatefulWidget {
   const CostAllocationRuleForm({super.key, required this.workspaceId, required this.rule});
 
@@ -102,7 +105,15 @@ class _RuleFormState extends ConsumerState<CostAllocationRuleForm> {
   };
   late final _basis = TextEditingController(text: widget.rule?.basis ?? '');
   late DateTime _from = widget.rule?.effectiveFrom ?? _monthStart();
-  final _weights = <String, TextEditingController>{};
+
+  /// The places ticked, those the rule held at first. One that is on the plan no longer, or could not be read, keeps its
+  /// weight until it is taken off.
+  late List<PlaceRef> _places = [
+    for (final w in widget.rule?.weights ?? const <AllocationWeight>[]) (kind: w.resourceKind, id: w.resourceId),
+  ];
+
+  /// What is typed as the weight of each place; a place ticked again finds its weight again.
+  final _weights = <PlaceRef, TextEditingController>{};
   String? _error;
   bool _saving = false;
 
@@ -111,25 +122,16 @@ class _RuleFormState extends ConsumerState<CostAllocationRuleForm> {
     return DateTime(now.year, now.month);
   }
 
-  TextEditingController _weight(String kind, String id) =>
-      _weights.putIfAbsent('$kind:$id', () {
+  /// The field of the weight of [place], filled with what the rule holds.
+  TextEditingController _weight(PlaceRef place) =>
+      _weights.putIfAbsent(place, () {
         final known = widget.rule?.weights
-            .where((w) => w.resourceKind == kind && w.resourceId == id)
+            .where((w) => w.resourceKind == place.kind && w.resourceId == place.id)
             .firstOrNull;
         return TextEditingController(
           text: known == null ? '' : '${known.weight}',
         );
       });
-
-  @override
-  void initState() {
-    super.initState();
-    // Every weight the revision had, even of a desk or seat not listed
-    // below, carries into the next revision.
-    for (final w in widget.rule?.weights ?? const <AllocationWeight>[]) {
-      _weight(w.resourceKind, w.resourceId);
-    }
-  }
 
   @override
   void dispose() {
@@ -140,12 +142,13 @@ class _RuleFormState extends ConsumerState<CostAllocationRuleForm> {
     super.dispose();
   }
 
+  /// The ticked places with a share, as the rule keeps them.
   List<AllocationWeight> _entered() => [
-    for (final MapEntry(:key, :value) in _weights.entries)
-      if (int.tryParse(value.text.trim()) case final w? when w > 0)
+    for (final place in _places)
+      if (int.tryParse(_weight(place).text.trim()) case final w? when w > 0)
         AllocationWeight(
-          resourceKind: key.split(':').first,
-          resourceId: key.substring(key.indexOf(':') + 1),
+          resourceKind: place.kind,
+          resourceId: place.id,
           weight: w,
         ),
   ];
@@ -163,9 +166,11 @@ class _RuleFormState extends ConsumerState<CostAllocationRuleForm> {
     } else {
       error = null;
     }
-    setState(() => _error = error);
+    setState(() {
+      _error = error;
+      _saving = error == null;
+    });
     if (error != null) return;
-    setState(() => _saving = true);
     final save = ref.read(saveAllocationRuleProvider);
     final saved = await allocationRuleSaved(
       context,
@@ -247,23 +252,30 @@ class _RuleFormState extends ConsumerState<CostAllocationRuleForm> {
                 },
               ),
               const SizedBox(height: AppSpacing.sm),
-              Text(
-                l10n.allocationRuleWeights,
-                style: Theme.of(context).textTheme.titleSmall,
-              ),
-              for (final (kind, id, name) in allocationResourcesOf(ref))
-                Padding(
-                  padding: kind == allocationKindOffice
-                      ? const EdgeInsetsDirectional.only(start: AppSpacing.lg)
-                      : EdgeInsetsDirectional.zero,
-                  child: AppTextField(
-                    key: ValueKey('allocation-weight-$kind-$id'),
-                    label: name,
-                    controller: _weight(kind, id),
-                    keyboardType: TextInputType.number,
-                    onChanged: (_) => setState(() {}),
-                  ),
+              PlacesChoiceField(
+                key: const ValueKey('allocation-places'),
+                look: const PlaceLineLook(keyPrefix: 'allocation-place'),
+                label: l10n.allocationRuleWeights,
+                kinds: const {PlaceKind.level, PlaceKind.office, PlaceKind.desk, PlaceKind.seat},
+                chosen: _places,
+                insideChosen: true,
+                onChanged: (places) => setState(() => _places = places),
+                below: (plan) => Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    for (final place in _places) ...[
+                      const FormGap(),
+                      AppTextField(
+                        key: ValueKey('allocation-weight-${place.kind}-${place.id}'),
+                        label: placeText(l10n, plan, place),
+                        controller: _weight(place),
+                        keyboardType: TextInputType.number,
+                        onChanged: (_) => setState(() {}),
+                      ),
+                    ],
+                  ],
                 ),
+              ),
               if (preview != null)
                 Padding(
                   padding: const EdgeInsets.only(top: AppSpacing.sm),
