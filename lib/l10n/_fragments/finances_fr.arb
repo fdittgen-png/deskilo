@@ -99,6 +99,7 @@
       }
     }
   },
+  "financesOverdueHidden": "{count, plural, one{{count} en retard, montant masqué} other{{count} en retard, montants masqués}}",
   "financesIssuedOn": "Émis le {date}",
   "financesRemindedTimes": "Relancée ×{count}",
   "@financesRemindedTimes": {

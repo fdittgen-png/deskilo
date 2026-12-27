@@ -25,7 +25,7 @@ void main() {
       ),
     );
     expect(_late(tester).data, '3 overdue · EUR •••• · GBP ••••', reason: 'hidden as the sums above it are');
-    expect(_late(tester).semanticsLabel, '3 overdue, Amount hidden');
+    expect(_late(tester).semanticsLabel, '3 overdue, amounts hidden');
     await showSums(tester);
     expect(_late(tester).data, '3 overdue · €130.00 · £70.00');
   });

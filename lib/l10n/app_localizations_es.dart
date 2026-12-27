@@ -23483,6 +23483,17 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String financesOverdueHidden(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count vencidas, importes ocultos',
+      one: '1 vencida, importe oculto',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String financesOverdueSince(String date) {
     return 'Vencida desde el $date';
   }

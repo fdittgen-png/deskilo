@@ -99,6 +99,7 @@
       }
     }
   },
+  "financesOverdueHidden": "{count, plural, one{1 scaduta, importo nascosto} other{{count} scadute, importi nascosti}}",
   "financesIssuedOn": "Emesso il {date}",
   "financesRemindedTimes": "Sollecitata ×{count}",
   "@financesRemindedTimes": {

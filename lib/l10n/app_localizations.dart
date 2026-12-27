@@ -36195,6 +36195,12 @@ abstract class AppLocalizations {
   /// **'{count, plural, one{1 overdue} other{{count} overdue}}'**
   String financesOverdueCount(int count);
 
+  /// Me › Finances: what a screen reader says of the late documents while their amounts are hidden
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 overdue, amount hidden} other{{count} overdue, amounts hidden}}'**
+  String financesOverdueHidden(int count);
+
   /// Me › Finances
   ///
   /// In en, this message translates to:
@@ -57855,7 +57861,7 @@ abstract class AppLocalizations {
   /// **'{count, plural, =0{No place} one{1 place} other{{count} places}}'**
   String mySpacesCount(int count);
 
-  /// My places while a search or a view narrows them: how many are shown of all there are
+  /// My places while a search or a view narrows them: how many are shown of all there are. Two figures read as a value, with no noun to agree with. [not a count: shown, count]
   ///
   /// In en, this message translates to:
   /// **'{shown} of {count}'**

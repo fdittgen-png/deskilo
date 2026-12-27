@@ -12429,6 +12429,7 @@
       }
     }
   },
+  "financesOverdueHidden": "{count, plural, one{{count} en retard, montant masqué} other{{count} en retard, montants masqués}}",
   "financesOverdueSince": "En retard depuis le {date}",
   "@financesOverdueSince": {
     "description": "Me › Finances",

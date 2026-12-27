@@ -12429,6 +12429,7 @@
       }
     }
   },
+  "financesOverdueHidden": "{count, plural, one{1 vencida, importe oculto} other{{count} vencidas, importes ocultos}}",
   "financesOverdueSince": "Vencida desde el {date}",
   "@financesOverdueSince": {
     "description": "Me › Finances",

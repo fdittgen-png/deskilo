@@ -99,6 +99,15 @@
       }
     }
   },
+  "financesOverdueHidden": "{count, plural, one{1 overdue, amount hidden} other{{count} overdue, amounts hidden}}",
+  "@financesOverdueHidden": {
+    "description": "Me › Finances: what a screen reader says of the late documents while their amounts are hidden",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "financesIssuedOn": "Issued on {date}",
   "@financesIssuedOn": {
     "description": "Me › Finances: the day beside a document that has no other day to say, an invoice or a credit note",

@@ -12429,6 +12429,7 @@
       }
     }
   },
+  "financesOverdueHidden": "{count, plural, one{1 überfällig, Betrag verborgen} other{{count} überfällig, Beträge verborgen}}",
   "financesOverdueSince": "Überfällig seit {date}",
   "@financesOverdueSince": {
     "description": "Me › Finances",

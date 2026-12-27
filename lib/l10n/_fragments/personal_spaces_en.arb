@@ -11,7 +11,7 @@
   },
   "mySpacesCountOf": "{shown} of {count}",
   "@mySpacesCountOf": {
-    "description": "My places while a search or a view narrows them: how many are shown of all there are",
+    "description": "My places while a search or a view narrows them: how many are shown of all there are. Two figures read as a value, with no noun to agree with. [not a count: shown, count]",
     "placeholders": {
       "shown": {
         "type": "int"

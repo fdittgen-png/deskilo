@@ -100,7 +100,7 @@ class _OwedState extends ConsumerState<FinancesOwedSummary> with HidesAgain {
                         if (e.value > 0) amount(e.key, e.value),
                     ].join(' · '),
                     key: const ValueKey('finances-overdue'),
-                    semanticsLabel: shown ? null : '${l10n.financesOverdueCount(overdue)}, ${l10n.financesAmountHidden}',
+                    semanticsLabel: shown ? null : l10n.financesOverdueHidden(overdue),
                     style: Theme.of(context).textTheme.bodySmall?.copyWith(color: t.states.danger).meSelected,
                   ),
               ],
