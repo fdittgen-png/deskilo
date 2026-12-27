@@ -5,6 +5,7 @@
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show isoDay;
 
 import '../data/demo_member_time.dart';
+import '../data/demo_project_place.dart' show demoNoPlace;
 import '../data/event_repository.dart';
 import '../demo_clock.dart';
 import '../demo_persona.dart';
@@ -28,6 +29,7 @@ Map<String, Object?> demoOpenHouse(DateTime now) => {
   'vat_rate_id': null,
   'cost_budget': null,
   'closed_on': null,
+  ...demoNoPlace,
   'revision': 1,
 };
 

@@ -35,7 +35,9 @@ comment on function public.same_person_reads(uuid, text) is
 
 create function public.same_person_hits(p_workspace uuid, p_facts jsonb, p_kind text default null, p_id uuid default null,
                                         p_reads jsonb default null, p_except uuid[] default '{}')
-returns jsonb language plpgsql stable security definer set search_path = public as $fn$
+returns jsonb language plpgsql stable security definer set search_path = public
+-- no table is read whole for a question, whatever its statistics say
+set enable_seqscan = off as $fn$
 declare
   -- Asked as text so that no index of the workspace answers it: right after a file was loaded a table has no statistics, and the
   -- planner would read every record of the business and compare each instead of asking the index of the compared keys.
@@ -110,12 +112,12 @@ begin
       -- the accounts are searched by themselves first (offset 0): else each member of the business is compared
       from (select p.* from public.profiles p
              where public.person_compared_keys(case when btrim(coalesce(p.first_name, '') || coalesce(p.last_name, '')) = '' then p.display_name else p.first_name end, p.last_name, p.company, p.vat_id, p.legal_id, p.email, p.phone, p.postal_code, p.country_code) && v_wide offset 0) p
-      join public.members m on m.user_id = p.id and m.workspace_id = p_workspace
+      join public.members m on m.user_id = p.id and m.workspace_id::text = v_space
      where v_people
     union all
     -- the address of the account, for whoever member_emails answers
     select m.id, array['e|' || lower(u.email)], 'all'
-      from auth.users u join public.members m on m.user_id = u.id and m.workspace_id = p_workspace
+      from auth.users u join public.members m on m.user_id = u.id and m.workspace_id::text = v_space
      where v_personal and m.status <> 'pending' and u.is_sso_user = false
        and u.email = lower(btrim(coalesce(v_facts ->> 'email', '')))
     union all
@@ -125,7 +127,7 @@ begin
            case when public.member_name_readable(m)
                   or 'operational' = any (public.member_profile_purposes(p_workspace, m.user_id)) then 'all' end
       from (select a.id from (select p.id from public.profiles p where public.person_compared_keys(p.display_name, '', '', '', '', '', '', '', '') && v_names offset 0) p
-              join public.members a on a.user_id = p.id and a.workspace_id = p_workspace
+              join public.members a on a.user_id = p.id and a.workspace_id::text = v_space
              where v_people
             union
             select a.id from public.members a

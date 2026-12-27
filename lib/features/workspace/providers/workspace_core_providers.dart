@@ -265,7 +265,11 @@ final joinedRecordsProvider = FutureProvider<JoinedRecords>((ref) async {
   currentWorkspaceId(ref).ignore();
   // As [currentWorkspacePart]: watched for a change, answered by their own reads.
   ref.watch(workspaceMembersProvider.selectAsync((members) => members.joinedRecords)).ignore();
-  ref.watch(myJoinedRecordsProvider.selectAsync((mine) => mine)).ignore();
+  // Heard and not selected: this one may still be open when the app closes, and a selection would then speak after its end.
+  ref.listen(myJoinedRecordsProvider, (before, after) {
+    final known = before?.value;
+    if (known != null && after.hasValue && !after.isLoading && after.value != known) ref.invalidateSelf();
+  });
   final members = ref.read(workspaceMembersProvider.future);
   final mine = ref.read(myJoinedRecordsProvider.future)..ignore();
   return (await members).joinedRecords.withAlso(await mine);

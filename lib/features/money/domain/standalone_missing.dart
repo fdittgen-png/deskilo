@@ -16,6 +16,12 @@ enum StandaloneLineFact {
   supply('supply'),
   vatRate('vat_rate'),
 
+  // Work on a building abroad: nobody said yet that the customer owes the VAT there, the customer is no business, or the
+  // place is no country.
+  placeVat('place_vat'),
+  placeVatBuyer('place_vat_buyer'),
+  placeCountry('place_country'),
+
   /// What the line sells: another word than goods or service.
   sells('sells'),
   amount('amount'),

@@ -1,0 +1,7 @@
+{
+  "@@locale": "en",
+  "projectsFieldPlace": "Place (optional)",
+  "@projectsFieldPlace": {
+    "description": "Label of the field for where an event of a project takes place."
+  }
+}

@@ -8,12 +8,14 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/i18n/format_controller.dart';
 import '../../../core/l10n/context_l10n.dart';
+import '../../../core/state/settled_value.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/ui/async_read_body.dart';
 import '../../../core/ui/dropdown_field.dart';
 import '../../../core/ui/form_kit.dart';
 import '../../../core/ui/kit/field_pair.dart';
 import '../../money/presentation/standalone/line_rate_field.dart' show usualRateText, vatRateText;
+import '../../money/presentation/widgets/building_place_fields.dart';
 import '../../money/presentation/widgets/service_category_picker.dart';
 import '../../money/providers/credit_providers.dart' show businessChargesVatProvider;
 import '../../money/providers/money_providers.dart' show vatRatesProvider;
@@ -47,6 +49,7 @@ class _ProjectMoreFieldsState extends ConsumerState<ProjectMoreFields> {
     ProjectField.lead,
     ProjectField.costBudget,
     ProjectField.supply,
+    ProjectField.placeCountry,
     ProjectField.vatRate,
   };
 
@@ -109,6 +112,7 @@ class _ProjectMoreFieldsState extends ConsumerState<ProjectMoreFields> {
       // each on a line of its own: half a line cuts the longer kind of service
       if (taxed) ...[
         _SupplyField(key: const ValueKey('project-field-supply'), editor: editor, onChosen: widget.onChosen),
+        if (editor.asksPlace) _place(),
         _RateField(key: const ValueKey('project-field-vat-rate'), editor: editor, onChosen: widget.onChosen),
       ],
     ];
@@ -125,6 +129,22 @@ class _ProjectMoreFieldsState extends ConsumerState<ProjectMoreFields> {
   List<Widget> _paired(Widget? first, Widget? second) => [
     if (first != null && second != null) FieldPair(first: first, second: second) else ?(first ?? second),
   ];
+
+  /// Where the building stands, and who owes the VAT there.
+  Widget _place() => BuildingPlaceFields(
+    key: const ValueKey('project-field-place-country'),
+    keyPrefix: 'project-place',
+    fieldKey: ProjectField.placeCountry,
+    home: ref.watch(currentWorkspaceProvider).settled?.countryCode ?? '',
+    country: widget.editor.placeCountry,
+    customerOwes: widget.editor.placeVatReviewed,
+    onChanged: (country, {required owes}) {
+      widget.editor
+        ..placeCountry = country
+        ..placeVatReviewed = owes;
+      widget.onChosen();
+    },
+  );
 
   /// The project's service category.
   Widget _category() {
@@ -173,6 +193,8 @@ class _SupplyField extends StatelessWidget {
       ],
       // recorder-key-exempt: the field is keyed where it is built
       onChanged: (supply) {
+        // who owes the VAT abroad was said for the kind of service before
+        if (supply != editor.supply) editor.placeVatReviewed = false;
         editor.supply = supply ?? ProjectSupply.general;
         onChosen();
       },

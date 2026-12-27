@@ -56,6 +56,14 @@ class RecapitulativeLine {
   return (country: prefix == 'GR' ? 'EL' : prefix, number: v);
 }
 
+/// The reverse-charged net amount of the work on buildings abroad in [invoice]. It is taxed where the building stands (art. 47), and the
+/// list holds only the services that follow the customer (art. 44).
+int _buildingsAbroad(Invoice invoice) => invoice.lines.fold(0, (sum, line) => switch (line.commercial) {
+  CommercialLineV1(:final placeCountry, :final amounts) when line.vatCategory == uncl5305ReverseCharge && placeCountry.isNotEmpty =>
+    sum + amounts.netMinor,
+  _ => sum,
+});
+
 /// The list for invoices issued in `[from, to)`: every issued, not voided
 /// document's category-AE amount, summed per month and customer number.
 /// A credit note's AE amount is negative and reduces its month's line.
@@ -73,7 +81,7 @@ List<RecapitulativeLine> recapitulativeStatement(
     }
     final ae = invoice.vatTotals
         .where((t) => t.category == 'AE')
-        .fold(0, (sum, t) => sum + t.netCents);
+        .fold(0, (sum, t) => sum + t.netCents) - _buildingsAbroad(invoice);
     if (ae == 0) continue;
     final buyer = invoice.buyerParty;
     final parts = _vatNumberParts(

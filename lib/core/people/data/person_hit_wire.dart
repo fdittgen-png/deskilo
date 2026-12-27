@@ -11,7 +11,7 @@ PersonHit? personHitOf(Object? json, {required String context}) {
   final kind = PersonHitKind.values.where((k) => k.wire == r.string('kind')).firstOrNull;
   if (kind == null) return null;
   final map = json! as Map<Object?, Object?>;
-  final of = map['of'];
+  final of = r.objectOrNull('of');
   return PersonHit(
     kind: kind,
     id: r.string('id'),
@@ -32,7 +32,7 @@ PersonHit? personHitOf(Object? json, {required String context}) {
     archived: map['archived'] == true,
     invoices: map['invoices'] as int?,
     roles: {for (final role in (map['roles'] as List<Object?>?) ?? const []) '$role'},
-    of: of is Map ? of['name'] as String? : null,
-    ofId: of is Map ? of['id'] as String? : null,
+    of: of?.stringOrNull('name'),
+    ofId: of?.stringOrNull('id'),
   );
 }

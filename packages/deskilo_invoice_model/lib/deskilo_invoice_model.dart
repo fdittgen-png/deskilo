@@ -40,6 +40,7 @@ export 'src/national_invoice_rules.dart';
 export 'src/payment_means.dart';
 export 'src/payment_reference_rules.dart';
 export 'src/payment_terms.dart';
+export 'src/building_vat.dart';
 export 'src/place_of_supply.dart';
 export 'src/report_strings.dart';
 export 'src/subdivision.dart';

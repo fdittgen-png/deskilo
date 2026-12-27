@@ -151,6 +151,7 @@ class ProjectRepository {
     'unit': ?d.unit,
     'item': ?d.item,
     'variant': ?d.variant,
+    'place': ?d.place,
     if (d.milestone case final pick?) ...{'milestone': pick.id, if (pick.extra) 'extra': true},
   });
 
@@ -263,6 +264,10 @@ class ProjectRepository {
     vatRateId: r.stringOrNull(ProjectFact.vatRate.wire),
     costBudget: _amount(r, ProjectFact.costBudget.wire),
     revision: r.intOrNull('revision'),
+    placeCountry: r.stringOrNull(ProjectFact.placeCountry.wire),
+    placeVatReviewed: r.json[ProjectFact.placeVatReviewed.wire] == true,
+    // named on every project, as empty where there is none
+    knowsPlace: r.json.containsKey(ProjectFact.placeCountry.wire),
     closedOn: r.stringOrNull('closed_on'),
     // the server names the day of an open project too, as empty
     knowsClosing: r.json.containsKey('closed_on'),
@@ -354,6 +359,7 @@ class ProjectRepository {
       day: r.string('day'),
       minutes: r.intOrNull('minutes') ?? 0,
       atTime: r.dateTimeOrNull('at_time'),
+      place: r.stringOrNull('place'),
       supplier: r.stringOrNull('supplier'),
       sell: _amount(r, 'sell'),
       cost: _amount(r, 'cost'),

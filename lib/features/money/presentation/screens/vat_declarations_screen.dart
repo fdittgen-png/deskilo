@@ -125,7 +125,7 @@ class _VatDeclarationsScreenState
       workspaceName: workspace?.name ?? '',
       vatId: workspace?.vatId ?? '',
       countryCode: workspace?.countryCode ?? '',
-      disclaimer: l10n.vatDeclDisclaimerWithBasis(_basisNote(l10n, reference)),
+      disclaimer: vatPrintNote(l10n, appFormatOf(context), declaration, l10n.vatDeclDisclaimerWithBasis(_basisNote(l10n, reference))),
       statusLabel: _statusLabel(l10n, declaration),
       rate: appFormatOf(context).ratePercent,
       lineNote: (line) => _lineNote(l10n, line),

@@ -87,6 +87,31 @@ SageAuditTrail sageRowsOfInvoices({
   return sageAuditTrail(rows, blockers);
 }
 
+/// The VAT breakdown of [invoice] as Sage is told it: work on buildings abroad is taxed where the building stands, so its part of a
+/// category is out of scope there and no service to a business in another member state.
+List<InvoiceVatTotal> sageVatTotals(Invoice invoice) => [
+  for (final t in invoice.vatTotals)
+    if (_netAbroad(invoice, t) case final abroad when abroad != 0) ...[
+      if (t.netCents != abroad) _partOf(t, t.category, t.netCents - abroad),
+      _partOf(t, 'O', abroad),
+    ] else
+      t,
+];
+
+/// What the lines of [invoice] in the category of [total] come to for work on buildings abroad.
+int _netAbroad(Invoice invoice, InvoiceVatTotal total) => invoice.lines
+    .where((l) => l.isWorkAbroad && l.vatCategory == total.category && total.vatCents == 0)
+    .fold(0, (sum, l) => sum + l.authoritativeNetCents);
+
+/// The part of [total], which carries no VAT, that comes to [net], in [category].
+InvoiceVatTotal _partOf(InvoiceVatTotal total, String category, int net) => InvoiceVatTotal(
+  percent: total.percent,
+  category: category,
+  grossCents: net,
+  netCents: net,
+  vatCents: total.vatCents,
+);
+
 /// One invoice's rows.
 class _Document {
   _Document(
@@ -196,7 +221,7 @@ class _Document {
     final parts = invoice.vatTotals.isEmpty
         ? [(net: invoice.netCents, tax: invoice.vatCents, group: '', category: 'O')]
         : [
-            for (final t in invoice.vatTotals)
+            for (final t in sageVatTotals(invoice))
               (
                 net: t.netCents,
                 tax: t.vatCents,
