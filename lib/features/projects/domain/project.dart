@@ -7,6 +7,7 @@
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show ExactDecimal;
 
 import 'project_booking.dart';
+import 'project_milestone_day.dart';
 
 /// What one editor files: a project, or one kind of entry on a project.
 enum ProjectKind {
@@ -178,6 +179,7 @@ class ProjectEntry {
     this.item,
     this.variant,
     this.booking,
+    this.milestone,
   });
 
   final String id, project, label, day;
@@ -210,6 +212,9 @@ class ProjectEntry {
 
   /// The booking of a place it was made of; null for an entry without one.
   final ProjectBooking? booking;
+
+  /// The id of the milestone it is for; null for none.
+  final String? milestone;
 
   /// When it shows on the calendar; null for an entry with no time.
   final DateTime? atTime;
@@ -276,6 +281,7 @@ class ProjectBook {
     this.entries = const [],
     this.waiting = const [],
     this.lastCosts = const {},
+    this.milestones = const [],
   });
 
   final List<Project> projects;
@@ -289,6 +295,9 @@ class ProjectBook {
   /// What each supplier asked last for an hour before VAT, on any project of the workspace, by the supplier's id. Empty for
   /// a person who may not see it.
   final Map<String, ExactDecimal> lastCosts;
+
+  /// The milestones due on the days asked for, of any project, archived ones left out.
+  final List<ProjectMilestoneDay> milestones;
 
   /// These projects with the entries of [work], which was read apart from them.
   ProjectBook withWork(ProjectBook work) =>

@@ -11,6 +11,7 @@ import '../../failure/app_failure.dart';
 import '../demo_clock.dart';
 import '../demo_fixture.dart';
 import '../demo_table.dart';
+import 'demo_projects.dart' show demoProjectMarks;
 
 /// One JSON object of the door.
 typedef _Row = Map<String, Object?>;
@@ -51,6 +52,7 @@ Future<Map<String, Object?>> Function(String w, String op, Map<String, Object?> 
         for (final key in ['title', 'starts', 'ends']) key: project[key],
         'tasks': [...tasks],
         'links': [...links],
+        'milestones': ?await demoProjectMarks(projects, w, project['id']),
       };
     }
     final id = data['id'] as String?, seen = data['revision'] as int?;

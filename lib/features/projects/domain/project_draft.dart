@@ -209,6 +209,8 @@ class ProjectEntryDraft {
     this.unit,
     this.item,
     this.variant,
+    this.milestone,
+    this.extra = false,
   });
 
   final String id, label;
@@ -234,6 +236,12 @@ class ProjectEntryDraft {
   /// The ids of the business's item that is sold, and of its variant.
   final String? item, variant;
 
+  /// The id of the milestone it is for; null for none, and an event that becomes time then keeps its own.
+  final String? milestone;
+
+  /// Whether time under a milestone with a price is invoiced beside that price.
+  final bool extra;
+
   /// The same entry filed under [id].
   ProjectEntryDraft under(String id) => ProjectEntryDraft(
     id: id,
@@ -251,6 +259,8 @@ class ProjectEntryDraft {
     unit: unit,
     item: item,
     variant: variant,
+    milestone: milestone,
+    extra: extra,
   );
 }
 

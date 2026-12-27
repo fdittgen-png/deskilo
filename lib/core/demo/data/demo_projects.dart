@@ -7,6 +7,7 @@ import 'dart:convert';
 
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show Currencies, ExactDecimal, isoDay;
 
+import '../../../features/workspace/domain/workspace_feature.dart';
 import '../../codes/dk_code.dart';
 import '../../codes/pg_code.dart';
 import '../../failure/app_failure.dart';
@@ -18,10 +19,12 @@ import '../demo_space_ids.dart';
 import '../routing/demo_viewer.dart';
 import '../seed/demo_freelancer_seed.dart' show demoKesslerPrinter, demoKesslerProjectId;
 import '../seed/demo_member_time_seed.dart';
+import 'demo_feature_gate.dart';
 import 'demo_member_time.dart';
 import 'demo_project_bookings.dart';
 import 'demo_project_documents.dart';
 import 'demo_project_invoice.dart';
+import 'demo_project_milestones.dart';
 import 'demo_project_overview.dart';
 import 'demo_project_parts.dart';
 import 'demo_project_team.dart';
@@ -34,7 +37,7 @@ import 'workspace_repository.dart' show FakeWorkspaceMembership;
 typedef _Row = Map<String, Object?>;
 
 /// The projects of one business, what was recorded on them, and the requests carried out.
-typedef _Book = ({List<_Row> projects, List<_Row> entries, DemoProjectRequests asked});
+typedef _Book = ({List<_Row> projects, List<_Row> entries, List<_Row> milestones, DemoProjectRequests asked});
 
 /// The answer to a request that was carried out before.
 const _Row _replayed = {'replayed': true};
@@ -48,8 +51,13 @@ _Book _bookOf(Map<String, _Book> books, String w) => books.putIfAbsent(
   w,
   () => switch (w) {
     demoFreelancerSpaceId => _kesslerBook(),
-    _studio => (projects: [demoOpenHouse(demoSeedNow)], entries: demoOpenHouseEntries(demoSeedNow), asked: {}),
-    _ => (projects: <_Row>[], entries: <_Row>[], asked: {}),
+    _studio => (
+      projects: [demoOpenHouse(demoSeedNow)],
+      entries: demoOpenHouseEntries(demoSeedNow),
+      milestones: demoOpenHouseMilestones(demoSeedNow),
+      asked: {},
+    ),
+    _ => (projects: <_Row>[], entries: <_Row>[], milestones: <_Row>[], asked: {}),
   },
 );
 
@@ -100,6 +108,42 @@ bool? demoProjectClosed(DemoFixture visit, String w, String id) {
   );
 }
 
+/// What stands before a question to the projects door that belongs to the milestones' own door, or to the schedule: both
+/// share the book of the projects.
+const _milestonesDoor = 'project_milestone_v1 ', _marks = 'marks';
+
+/// The milestones' door of the Demo, over the [projects] door, which holds the book.
+Future<Map<String, Object?>> Function(String w, String op, Map<String, Object?> data) demoProjectMilestoneDoor(
+  Future<Map<String, Object?>> Function(String w, String op, Map<String, Object?> data) projects,
+) => (w, op, data) => projects(w, '$_milestonesDoor$op', data);
+
+/// The milestones the schedule of [project] marks, asked of the [projects] door; null while the function is off.
+Future<Object?> demoProjectMarks(
+  Future<Map<String, Object?>> Function(String w, String op, Map<String, Object?> data) projects,
+  String w,
+  Object? project,
+) async => (await projects(w, '$_milestonesDoor$_marks', {'project': project}))['milestones'];
+
+/// The milestones of the [book] of the business [w] of [visit], whose lines are as far as the drafts of [sales].
+DemoProjectMilestones _milestonesOf(
+  _Book book,
+  DemoFixture? visit,
+  String w,
+  StandaloneInvoiceCommands Function() sales,
+) => DemoProjectMilestones(
+  projects: book.projects,
+  entries: book.entries,
+  rows: book.milestones,
+  asked: book.asked,
+  business: (
+    on: visit == null ||
+        demoFeatureRefusal(visit.workspaces, WorkspaceFeature.projectMilestones, workspaceId: w) == null,
+    today: _todayOf(visit, w),
+    decimals: _decimalsOf(visit, w),
+    stateOf: (e) => demoProjectEntryState(e, sales),
+  ),
+);
+
 /// The Demo's projects door, in memory for the [visit], whichever person looks; without one, for this door alone. Its
 /// drafts go through Money's own [sales] and [purchases], as the server's do. [vatPercent] is the business's own rate,
 /// which the bill of a cost before VAT states. Only a [viewer] who manages purchases sees and changes a cost budget;
@@ -119,13 +163,21 @@ demoProjects(
     final buys = viewer?.managesPurchases ?? true;
     final book = _bookOf(books, w);
     if (demoAsksAsMember(op, data, viewer)) return _memberTimeOf(book, visit, w, viewer).run(op, data, viewer);
+    final milestones = _milestonesOf(book, visit, w, sales);
+    if (op == '$_milestonesDoor$_marks') return milestones.marks(data['project']);
+    if (op.startsWith(_milestonesDoor)) return milestones.run(op.substring(_milestonesDoor.length), data);
+    if (op == 'milestones') return milestones.list(data);
+    if (op == 'set_milestone') return milestones.put(data) ? _replayed : {};
     if (op == 'list' || demoProjectParts.contains(op)) {
-      final bookings = _bookingsOf(visit, w, viewer);
-      return _read(book, sales, op, data, bookings, (buys: buys, zone: visit?.workspaces.target(w)?.timezone));
+      final bookings = _bookingsOf(visit, w, viewer), zone = visit?.workspaces.target(w)?.timezone;
+      final part = _read(book, sales, op, data, bookings, (buys: buys, zone: zone));
+      if (op != 'dated' || data['whole_days'] != true || data['after'] != null) return part;
+      return {...part, ...milestones.due(data, (at) => _dayOf(visit, w, at))};
     }
     if (op == 'overview' || op == 'documents') {
       final kept = _booksOn(book, visit, w, data['project'], sales, await records?.call(w) ?? demoNoProjectRecords);
-      return op == 'documents' ? kept.documents() : _overview(kept, visit, w, buys: buys);
+      if (op == 'documents') return kept.documents();
+      return {..._overview(kept, visit, w, buys: buys), ...milestones.figures(data['project'])};
     }
     if (!buys) _checkNoCosts(op, data);
     if (const {'create', 'add', 'convert', 'remove'}.contains(op) && data['id'] == null) {
@@ -151,7 +203,7 @@ demoProjects(
       buys: buys,
       currency: _currencyOf(visit, w),
     );
-    return _onProject(book, w, op, data, documents, _teamOf(visit, w, viewer));
+    return _onProject(book, w, op, data, documents, _teamOf(visit, w, viewer), milestones);
   };
 }
 
@@ -231,7 +283,10 @@ _Row _listed(
           ...e,
           ...bookings.shownOn(e),
           if (e['review'] case final review?) 'state': review else ...demoProjectStateShown(e, sales),
-        }..removeWhere((key, _) => _unsaid.contains(key) || !buys && _bought.contains(key)),
+        }..removeWhere(
+          (key, value) =>
+              _unsaid.contains(key) || !buys && _bought.contains(key) || key == 'milestone' && (!states || value == null),
+        ),
   ],
 };
 
@@ -327,7 +382,8 @@ int _decimalsOf(DemoFixture? visit, String w) => switch (_currencyOf(visit, w)) 
   null => 2,
 };
 
-/// Carries out [op] with [data] on the project it names, or on one of its entries; [team] says who may be given work.
+/// Carries out [op] with [data] on the project it names, or on one of its entries; [team] says who may be given work, and
+/// [milestones] what a new entry is for.
 Future<_Row> _onProject(
   _Book book,
   String w,
@@ -335,6 +391,7 @@ Future<_Row> _onProject(
   _Row data,
   DemoProjectDocuments documents,
   DemoProjectTeam team,
+  DemoProjectMilestones milestones,
 ) async {
   final project = book.projects.where((p) => p['id'] == data['project']).firstOrNull;
   if (project == null) throw const Refusal(code: PgCode.noDataFound, message: 'unknown project');
@@ -352,7 +409,8 @@ Future<_Row> _onProject(
   final invoicing = DemoProjectInvoicing(w, project, work, documents);
   if (op == 'close_project') {
     final awaiting = all.where((e) => e['review'] == demoTimeAwaiting).length;
-    return invoicing.close(data, team.today, awaiting: awaiting) ? _replayed : {};
+    final wait = milestones.awaiting(project['id']);
+    return invoicing.close(data, team.today, awaiting: awaiting, milestones: wait) ? _replayed : {};
   }
   if (op == 'reopen_project') return invoicing.reopen() ? _replayed : {};
   if (op == 'add' || op == 'convert') {
@@ -362,7 +420,9 @@ Future<_Row> _onProject(
       _ => null,
     };
     demoCheckGoods(data, goods);
-    _file(book, project, {...data, ...demoGoodsKept(data, goods)}, team, converting: op == 'convert');
+    final event = op == 'convert' ? all.where((e) => e['id'] == id).firstOrNull : null;
+    final marked = milestones.marked(data, event: event);
+    _file(book, project, {...marked, ...demoGoodsKept(data, goods)}, team, converting: op == 'convert');
     _keep(book, op, data);
     return {};
   }
@@ -390,6 +450,7 @@ Future<_Row> _onEntry(
   }
   if (op == 'set_billable') return invoicing.setBillable(e, data) ? _replayed : {};
   final open = const [null, demoEntryReady, demoEntryNotBillable].contains(invoicing.stateOf(e));
+  if (op == 'remove') demoKeepMilestoneLine(e);
   if (op == 'remove' && open && e['bill'] == null) {
     book.entries.remove(e);
     return {};
@@ -464,6 +525,7 @@ _Book _kesslerBook() {
       {'id': 'kessler-entry-design', 'project': demoKesslerProjectId, 'kind': 'Time', 'label': 'Design',
         'day': day(-2), 'at_time': at(-2, 10), 'minutes': 120, 'sell': 90, 'worker': owner},
     ],
+    milestones: <_Row>[],
     asked: {},
   );
 }

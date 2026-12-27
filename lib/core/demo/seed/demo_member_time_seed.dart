@@ -31,6 +31,25 @@ Map<String, Object?> demoOpenHouse(DateTime now) => {
   'revision': 1,
 };
 
+/// The milestones of the open house: the first is achieved and its price is ready to invoice, the workshops come next, and
+/// the customer accepts the last one.
+List<Map<String, Object?>> demoOpenHouseMilestones(DateTime now) {
+  Map<String, Object?> row(String id, String title, int weight, int due) => {
+    'id': 'open-house-$id',
+    'project': demoOpenHouseId,
+    'title': title,
+    'due': _day(now, due),
+    'weight': weight,
+    'needs_acceptance': false,
+    'revision': 1,
+  };
+  return [
+    {...row('milestone-plan', 'Rooms planned', 20, -3), 'achieved_on': _day(now, -3), 'was_achieved': true, 'revision': 2},
+    {...row('milestone-workshop', 'First workshop', 30, 3), 'amount': 2160},
+    {...row('milestone-day', 'The day itself', 50, 28), 'needs_acceptance': true},
+  ];
+}
+
 /// The team, the events and the time of the open house.
 List<Map<String, Object?>> demoOpenHouseEntries(DateTime now) {
   final owner = DemoPersona.owner.memberId, bruno = DemoPersona.member.memberId, chiara = DemoPersona.admin.memberId;
