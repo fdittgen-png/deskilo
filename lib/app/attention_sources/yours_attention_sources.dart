@@ -59,7 +59,6 @@ final _placeOffersAttention = figuredAttentionSource(
   features: const [WorkspaceFeature.sessions],
   permissions: const {WorkspacePermission.makeReservations},
   reads: [myMemberProvider, memberSessionBookingsProvider],
-  lapses: true,
   // The bookings are read up to 1,000: above that the server's figure is the right one.
   single: (ref, workspaceId) async {
     final now = ref.watch(clockProvider).now();

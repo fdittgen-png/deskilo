@@ -2,6 +2,7 @@
 //
 // The first opening of the Overview as a page, with the app's own repositories over a server that notes every request: how many
 // go out, that none goes out twice, and that no floor plan and no figure is read again while the page fills.
+import 'dart:async';
 import 'dart:convert';
 
 import 'package:deskilo/app/attention_wiring.dart';
@@ -78,6 +79,7 @@ Future<({List<String> asked, Map<String, int> builds})> _open(WidgetTester teste
   addTearDown(tester.view.reset);
   final asked = <String>[];
   final builds = _Builds();
+  final me = Completer<Member>();
   final client = SupabaseClient(
     'https://overview.example',
     'sb_publishable_overview',
@@ -134,19 +136,7 @@ Future<({List<String> asked, Map<String, int> builds})> _open(WidgetTester teste
             featureFlags: {for (final f in WorkspaceFeature.values) f.name: true},
           ),
         ),
-        myMemberProvider.overrideWith(
-          (ref) => Future.delayed(
-            const Duration(milliseconds: 50),
-            () => const Member(
-              id: 'member-1',
-              workspaceId: 'ws-1',
-              userId: 'user-1',
-              isAdmin: true,
-              isOwner: true,
-              status: MemberStatus.active,
-            ),
-          ),
-        ),
+        myMemberProvider.overrideWith((ref) => me.future),
         testReadyWorkspaceContext(),
       ],
       child: const MaterialApp(
@@ -154,6 +144,17 @@ Future<({List<String> asked, Map<String, int> builds})> _open(WidgetTester teste
         supportedLocales: AppLocalizations.supportedLocales,
         home: WorkspaceOverviewScreen(),
       ),
+    ),
+  );
+  await tester.pump();
+  me.complete(
+    const Member(
+      id: 'member-1',
+      workspaceId: 'ws-1',
+      userId: 'user-1',
+      isAdmin: true,
+      isOwner: true,
+      status: MemberStatus.active,
     ),
   );
   for (var i = 0; i < 40; i++) {
