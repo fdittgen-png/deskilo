@@ -3,6 +3,8 @@
 // What decides whether a member who leaves is proposed as a customer, and whether somebody who left can still be one.
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show JsonReader;
 
+import '../../../core/data/enum_wire.dart';
+
 /// The billing record the business keeps of a person.
 enum FormerMemberRecord {
   /// There is none.
@@ -13,6 +15,9 @@ enum FormerMemberRecord {
 
   /// There is one, put aside.
   archived,
+
+  /// A state this version of the app does not know: nothing is asked and nothing is sent.
+  unknown,
 }
 
 /// What the server knows of a member who leaves, or who left, before "Still a customer?" is asked.
@@ -26,11 +31,11 @@ class FormerMemberFacts {
     this.runningOrder = false,
   });
 
-  /// Reads one answer of the server; a record in a state this app does not know is an answer it cannot read.
+  /// Reads one answer of the server.
   factory FormerMemberFacts.fromJson(Object? json) {
     final r = JsonReader.of(json, context: 'former_member_customer_facts');
     return FormerMemberFacts(
-      record: FormerMemberRecord.values.byName(r.string('state')),
+      record: enumOr(FormerMemberRecord.values, r.string('state'), FormerMemberRecord.unknown, area: 'money'),
       revision: r.integer('revision'),
       possible: r.isTrue('possible'),
       // a day without a time: read as it is written, in no zone
@@ -61,5 +66,5 @@ class FormerMemberFacts {
   bool get proposed => openInvoice || runningOrder;
 
   /// Whether the question is open: they can be a customer, and are none by themselves.
-  bool get asks => possible && record != FormerMemberRecord.live;
+  bool get asks => possible && (record == FormerMemberRecord.none || record == FormerMemberRecord.archived);
 }

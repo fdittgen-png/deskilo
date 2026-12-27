@@ -18,7 +18,7 @@ import '../../../workspace/presentation/member_admin_actions.dart';
 import '../../../workspace/presentation/member_labels.dart';
 import '../../../workspace/presentation/widgets/invite_sheet.dart';
 import '../../../workspace/providers/workspace_providers.dart';
-import 'end_membership_task.dart';
+import '../../providers/end_membership_seam.dart';
 import 'member_page_context.dart';
 
 class MemberManageTile extends StatelessWidget {
@@ -169,8 +169,11 @@ List<Widget> _memberStandingTiles(MemberPageContext c) {
 
 /// Ends the membership, for whoever manages the members: an owner hands the space over first, and nobody ends their own
 /// here. A terminal is no person, and who left or waits to be let in has no membership to end.
-List<Widget> _memberLeavingTiles(MemberPageContext c) => <Widget>[
-    if (c.perms.contains(WorkspacePermission.manageMembers) &&
+List<Widget> _memberLeavingTiles(MemberPageContext c) {
+  final open = c.ref.watch(endMembershipOpenerProvider);
+  return <Widget>[
+    if (open != null &&
+        c.perms.contains(WorkspacePermission.manageMembers) &&
         !c.isSelf &&
         !c.member.isOwner &&
         !c.member.isKiosk &&
@@ -180,9 +183,10 @@ List<Widget> _memberLeavingTiles(MemberPageContext c) => <Widget>[
         icon: Icons.logout_outlined,
         title: c.l10n.endMembership,
         subtitle: c.l10n.endMembershipRow,
-        onTap: () => showEndMembership(c.context, member: c.member, name: c.name),
+        onTap: () => open(c.context, workspaceId: c.member.workspaceId, memberId: c.member.id, name: c.name),
       ),
   ];
+}
 
 /// The owner names or activates a co-owner.
 List<Widget> _memberCoOwnerTiles(MemberPageContext c) {

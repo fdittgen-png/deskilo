@@ -24682,7 +24682,7 @@
   "@endMembershipCustomerAsk": {
     "description": "the question in the task that ends a membership"
   },
-  "endMembershipCustomerNo": "No",
+  "endMembershipCustomerNo": "No, not a customer any more",
   "@endMembershipCustomerNo": {
     "description": "an answer: the person who leaves is no customer"
   },
@@ -31751,10 +31751,6 @@
   "formerMemberStaysEnded": "The membership stays ended.",
   "@formerMemberStaysEnded": {
     "description": "in the task that makes somebody who left a customer"
-  },
-  "formerMemberUnread": "Whether this person is a customer could not be read.",
-  "@formerMemberUnread": {
-    "description": "on the page of somebody who left, when the server did not answer"
   },
   "frEReportingBlocked": "The France e-reporting was not written: these documents cannot be sorted from what they froze at issue: {documents}. Record the customer's capacity, then correct them with a credit note and a new invoice; the originals are never edited.",
   "@frEReportingBlocked": {

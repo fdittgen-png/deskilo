@@ -18570,7 +18570,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get endMembershipCustomerAsk => 'Weiterhin Kunde?';
 
   @override
-  String get endMembershipCustomerNo => 'Nein';
+  String get endMembershipCustomerNo => 'Nein, nicht mehr Kunde';
 
   @override
   String get endMembershipCustomerNoNote =>
@@ -23955,10 +23955,6 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get formerMemberStaysEnded => 'Die Mitgliedschaft bleibt beendet.';
-
-  @override
-  String get formerMemberUnread =>
-      'Ob diese Person Kunde ist, konnte nicht gelesen werden.';
 
   @override
   String frEReportingBlocked(String documents) {

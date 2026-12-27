@@ -42,7 +42,7 @@
   "@endMembershipCustomerYesNote": {
     "description": "under the answer yes, and in the task that keeps somebody who left as a customer"
   },
-  "endMembershipCustomerNo": "No",
+  "endMembershipCustomerNo": "No, not a customer any more",
   "@endMembershipCustomerNo": {
     "description": "an answer: the person who leaves is no customer"
   },
@@ -165,9 +165,5 @@
         "type": "String"
       }
     }
-  },
-  "formerMemberUnread": "Whether this person is a customer could not be read.",
-  "@formerMemberUnread": {
-    "description": "on the page of somebody who left, when the server did not answer"
   }
 }

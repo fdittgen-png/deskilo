@@ -8,7 +8,7 @@
   "endMembershipCustomerAsk": "Toujours client ?",
   "endMembershipCustomerYes": "Oui, garder comme client",
   "endMembershipCustomerYesNote": "Peut encore être facturé, sur la même fiche. Cela ne donne ni accès ni réservations.",
-  "endMembershipCustomerNo": "Non",
+  "endMembershipCustomerNo": "Non, plus client",
   "endMembershipCustomerNoNote": "Vous pouvez encore en décider plus tard, sur cette page.",
   "endMembershipWhyInvoice": "Oui est proposé, car une facture est encore due.",
   "endMembershipWhyOrder": "Oui est proposé, car une commande est encore en cours.",
@@ -28,6 +28,5 @@
   "formerMemberKeepTitle": "Garder {name} comme client ?",
   "formerMemberStaysEnded": "L’adhésion reste terminée.",
   "formerMemberIsCustomer": "Toujours client",
-  "formerMemberKept": "{name} est maintenant client.",
-  "formerMemberUnread": "Impossible de lire si cette personne est cliente."
+  "formerMemberKept": "{name} est maintenant client."
 }

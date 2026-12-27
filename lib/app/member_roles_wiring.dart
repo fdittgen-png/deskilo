@@ -5,6 +5,7 @@
 // where the features are, so members and sessions import none of them.
 import 'package:flutter_riverpod/misc.dart' show Override;
 
+import '../features/members/providers/end_membership_seam.dart';
 import '../features/members/providers/member_absence_seam.dart';
 import '../features/members/providers/member_role_tiles.dart';
 import '../features/money/domain/party_link.dart';
@@ -16,6 +17,7 @@ import '../features/sessions/presentation/person_absences.dart';
 import '../features/sessions/presentation/widgets/session_room_hire_customer_card.dart';
 import '../features/sessions/presentation/widgets/teacher_role_tile.dart';
 import '../features/sessions/providers/practitioner_record_cards.dart';
+import 'desk_members/end_membership_task.dart';
 import 'employment_erasure_wiring.dart';
 import 'employment_wiring.dart';
 
@@ -27,6 +29,7 @@ final List<Override> memberRolesFromFeatures = [
     (workspaceId, memberId) => FormerMemberCustomerTile(workspaceId: workspaceId, memberId: memberId),
     (workspaceId, memberId) => SupplierRoleTile(workspaceId: workspaceId, memberId: memberId),
   ]),
+  endMembershipOpenerProvider.overrideWithValue(showEndMembership),
   erasureBesideProvider.overrideWithValue(employmentErasure),
   employmentReaderFromApp,
   memberAbsenceSectionProvider.overrideWithValue(

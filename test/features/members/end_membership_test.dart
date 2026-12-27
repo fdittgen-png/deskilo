@@ -8,6 +8,7 @@ import 'package:deskilo/core/demo/data/fake_billing_customers.dart';
 import 'package:deskilo/core/failure/app_failure.dart';
 import 'package:deskilo/features/members/presentation/screens/member_page.dart';
 import 'package:deskilo/features/money/domain/billing_customer.dart';
+import 'package:deskilo/features/money/presentation/widgets/former_member_customer_task.dart';
 import 'package:deskilo/features/money/providers/billing_customer_providers.dart';
 import 'package:deskilo/features/workspace/domain/member.dart';
 import 'package:deskilo/features/workspace/domain/workspace_permission.dart';
@@ -84,7 +85,7 @@ Future<_Stores> _pump(
   return stores;
 }
 
-/// Opens the task from the page.
+/// Opens the task (showEndMembership) from the page.
 Future<void> _open(WidgetTester tester) => _tap(tester, _row);
 
 /// Taps [what] and lets the page settle.
@@ -310,6 +311,22 @@ void main() {
       expect(_later, findsNothing);
     });
 
+    testWidgets('another page opens the same way back', (tester) async {
+      final s = await _pump(tester, member: gone, before: (s) => s.space.membersLeftOn['ben'] = null);
+      final facts = await s.customers.formerMemberFacts('ws-1', 'ben');
+      final opened = showKeepFormerMember(
+        tester.element(find.byType(MemberPage)),
+        workspaceId: 'ws-1',
+        memberId: 'ben',
+        name: 'Ben Ott',
+        facts: facts,
+      );
+      await tester.pumpAndSettle();
+      await _tap(tester, find.byKey(const ValueKey('keep-former-member-confirm')));
+      await opened;
+      expect(find.text('Ben Ott is a customer now.'), findsOneWidget);
+    });
+
     testWidgets('an archived one is brought back on the same record', (tester) async {
       final s = await _pump(
         tester,
@@ -348,7 +365,7 @@ void main() {
           s.customers.failFacts = const TransportFailure('offline');
         },
       );
-      expect(find.byKey(const ValueKey('former-member-unread')), findsOneWidget);
+      expect(_later, findsNothing);
       await _tap(tester, find.byKey(const ValueKey('former-member-retry')));
       expect(_later, findsOneWidget);
     });

@@ -8,33 +8,38 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../../core/data/app_failure_from.dart';
-import '../../../../core/failure/app_failure.dart';
-import '../../../../core/failure/problem_report.dart';
-import '../../../../core/l10n/context_l10n.dart';
-import '../../../../core/ui/adaptive/task_choice.dart';
-import '../../../../core/ui/adaptive/task_surface.dart';
-import '../../../../core/ui/app_snack.dart';
-import '../../../../core/ui/form_choice_controls.dart';
-import '../../../../core/ui/form_kit.dart';
-import '../../../../core/ui/loading_view.dart';
-import '../../../money/application/billing_customer_commands.dart';
-import '../../../money/domain/billing_customer.dart';
-import '../../../money/presentation/widgets/billing_customer_sheet.dart' show billingCustomerProblemText;
-import '../../../money/presentation/widgets/former_member_customer_tile.dart';
-import '../../../money/providers/billing_customer_providers.dart';
-import '../../../money/providers/former_member_providers.dart';
-import '../../../workspace/domain/member.dart';
-import '../../../workspace/providers/member_admin_providers.dart';
-import '../../../workspace/providers/workspace_providers.dart';
+import '../../core/data/app_failure_from.dart';
+import '../../core/failure/app_failure.dart';
+import '../../core/failure/problem_report.dart';
+import '../../core/l10n/context_l10n.dart';
+import '../../core/ui/adaptive/task_choice.dart';
+import '../../core/ui/adaptive/task_surface.dart';
+import '../../core/ui/app_snack.dart';
+import '../../core/ui/form_choice_controls.dart';
+import '../../core/ui/form_kit.dart';
+import '../../core/ui/loading_view.dart';
+import '../../features/money/application/billing_customer_commands.dart';
+import '../../features/money/domain/billing_customer.dart';
+import '../../features/money/presentation/widgets/billing_customer_sheet.dart' show billingCustomerProblemText;
+import '../../features/money/presentation/widgets/former_member_customer_task.dart';
+import '../../features/money/providers/billing_customer_providers.dart';
+import '../../features/money/providers/former_member_providers.dart';
+import '../../features/workspace/domain/member.dart';
+import '../../features/workspace/providers/member_admin_providers.dart';
+import '../../features/workspace/providers/workspace_providers.dart';
 
-/// Asks before the membership of [member], shown as [name], ends, and ends it.
-Future<void> showEndMembership(BuildContext context, {required Member member, required String name}) async {
+/// Asks before the membership of [memberId] in [workspaceId], shown as [name], ends, and ends it.
+Future<void> showEndMembership(
+  BuildContext context, {
+  required String workspaceId,
+  required String memberId,
+  required String name,
+}) async {
   final stays = await showTask<bool>(
     context,
     size: TaskSize.short,
-    sessionKey: ('end-membership', member.workspaceId, member.id),
-    builder: (_) => _EndMembershipTask(member: member, name: name),
+    sessionKey: ('end-membership', workspaceId, memberId),
+    builder: (_) => _EndMembershipTask(workspaceId: workspaceId, memberId: memberId, name: name),
   );
   if (stays == null || !context.mounted) return;
   final l10n = context.l10n;
@@ -55,9 +60,10 @@ enum _Step {
 
 /// The task, with what it read and what it sent.
 class _EndMembershipTask extends ConsumerStatefulWidget {
-  const _EndMembershipTask({required this.member, required this.name});
+  const _EndMembershipTask({required this.workspaceId, required this.memberId, required this.name});
 
-  final Member member;
+  final String workspaceId;
+  final String memberId;
   final String name;
 
   @override
@@ -90,19 +96,23 @@ class _EndMembershipTaskState extends ConsumerState<_EndMembershipTask> {
     if (_mayKeep) unawaited(_readFacts());
   }
 
-  String get _workspaceId => widget.member.workspaceId;
+  /// The buttons wait, and what was said before is gone.
+  void _begin() => setState(() {
+    _busy = true;
+    _problem = null;
+  });
 
   /// Reads what decides whether the question is asked and how it is preset.
   Future<void> _readFacts() async {
-    setState(() => _unread = false);
-    final read = await ref.read(billingCustomerCommandProvider).formerMemberFacts(_workspaceId, widget.member.id);
+    _begin();
+    final read = await ref.read(billingCustomerCommandProvider).formerMemberFacts(widget.workspaceId, widget.memberId);
     if (!mounted) return;
     setState(() {
+      _busy = false;
+      _unread = read is! CommandDone;
       if (read case CommandDone(:final value)) {
         _facts = value;
         _keep = value.asks && value.proposed;
-      } else {
-        _unread = true;
       }
     });
   }
@@ -110,7 +120,7 @@ class _EndMembershipTaskState extends ConsumerState<_EndMembershipTask> {
   /// Has everything that shows this person read again.
   void _refresh() {
     ref.invalidate(workspaceMembersProvider);
-    readFormerMembersAgain(ref, _workspaceId);
+    readFormerMembersAgain(ref, widget.workspaceId);
   }
 
   /// Closes the task; [stays] says whether the person is a customer now.
@@ -121,33 +131,30 @@ class _EndMembershipTaskState extends ConsumerState<_EndMembershipTask> {
 
   /// Ends the membership, then sends the choice.
   Future<void> _send() async {
-    setState(() {
-      _busy = true;
-      _problem = null;
-    });
+    _begin();
     final ended = await runCommand(
-      () => ref.read(memberAdminCommandsProvider).endMembership(widget.member),
+      () => ref.read(memberAdminCommandsProvider).endMembership(widget.memberId),
       what: 'membership not ended',
     );
     if (!mounted) return;
     // an answer that got lost says nothing: the members do
     final left = ended is CommandDone || (ended is CommandUnreached && await _hasLeft());
     if (!mounted) return;
-    if (!left && ended is! CommandHeld) {
-      final l10n = context.l10n;
-      return setState(() {
-        _busy = false;
-        _problem = switch (ended) {
-          CommandRefused() => causeUnknown(l10n, l10n.endMembershipRefused),
-          _ => l10n.endMembershipUnknown,
-        };
-      });
-    }
+    final l10n = context.l10n;
+    final step = left ? _Step.left : (ended is CommandHeld ? _Step.waits : _Step.asking);
+    setState(() {
+      _step = step;
+      _busy = false;
+      _problem = switch (ended) {
+        _ when step != _Step.asking => null,
+        CommandRefused() => causeUnknown(l10n, l10n.endMembershipRefused),
+        CommandDone() || CommandHeld() || CommandUnreached() => l10n.endMembershipUnknown,
+      };
+    });
+    if (step == _Step.asking) return;
     _refresh();
-    setState(() => _step = left ? _Step.left : _Step.waits);
     if (_keep) return _sendChoice();
-    if (left) return _close(stays: _facts?.record == FormerMemberRecord.live);
-    setState(() => _busy = false);
+    if (left) _close(stays: _facts?.record == FormerMemberRecord.live);
   }
 
   /// Whether the members, read now, show that the person has left.
@@ -157,18 +164,15 @@ class _EndMembershipTaskState extends ConsumerState<_EndMembershipTask> {
       what: 'members not read after a leaving without an answer',
     );
     return switch (read) {
-      CommandDone(:final value) => value.any((m) => m.id == widget.member.id && m.status == MemberStatus.exited),
+      CommandDone(:final value) => value.any((m) => m.id == widget.memberId && m.status == MemberStatus.exited),
       _ => false,
     };
   }
 
   /// Sends the choice to stay a customer, the first time and again after a failure.
   Future<void> _sendChoice() async {
-    setState(() {
-      _busy = true;
-      _problem = null;
-    });
-    final kept = await keepFormerMember(ref, _workspaceId, widget.member.id, facts: _facts!, attempt: _attempt);
+    _begin();
+    final kept = await keepFormerMember(ref, widget.workspaceId, widget.memberId, facts: _facts!, attempt: _attempt);
     if (!mounted) return;
     _refresh();
     setState(() {
@@ -227,7 +231,7 @@ class _EndMembershipTaskState extends ConsumerState<_EndMembershipTask> {
     ),
     FilledButton(
       key: const ValueKey('end-membership-confirm'),
-      onPressed: _busy || (_mayKeep && _facts == null && !_unread) ? null : _send,
+      onPressed: _busy ? null : _send,
       child: Text(context.l10n.endMembership),
     ),
   ];
@@ -263,6 +267,7 @@ class _EndMembershipTaskState extends ConsumerState<_EndMembershipTask> {
     }
     if (facts == null) return const [LoadingView()];
     if (!facts.possible) return const [];
+    if (facts.record == FormerMemberRecord.unknown) return const [];
     if (!facts.asks) {
       return [Text(l10n.endMembershipCustomerAlready(widget.name), key: const ValueKey('end-membership-already'))];
     }

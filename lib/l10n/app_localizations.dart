@@ -28164,7 +28164,7 @@ abstract class AppLocalizations {
   /// an answer: the person who leaves is no customer
   ///
   /// In en, this message translates to:
-  /// **'No'**
+  /// **'No, not a customer any more'**
   String get endMembershipCustomerNo;
 
   /// under the answer no
@@ -36740,12 +36740,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The membership stays ended.'**
   String get formerMemberStaysEnded;
-
-  /// on the page of somebody who left, when the server did not answer
-  ///
-  /// In en, this message translates to:
-  /// **'Whether this person is a customer could not be read.'**
-  String get formerMemberUnread;
 
   /// #4163 France e-reporting refused: the documents it cannot sort from their frozen facts, each with its reasons.
   ///

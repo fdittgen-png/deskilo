@@ -14,6 +14,10 @@ import 'package:deskilo/features/workspace/domain/member_term_change.dart';
 import 'fake_workspace_members.dart';
 import 'fake_workspace_state.dart';
 
+/// How somebody stands in a Demo business: the status as it is sent, whether they are in or out, whether a membership of
+/// theirs ended and on which day, and whether their leaving still waits for a decision.
+typedef DemoStanding = ({String status, bool here, bool left, bool wasMember, DateTime? leftOn, bool waits});
+
 mixin FakeMemberTerms on FakeWorkspaceState, FakeWorkspaceMembers {
   /// #3858 — the Demo's dated plan changes and pauses.
   final memberTermChanges = <MemberTermChange>[];
@@ -38,6 +42,20 @@ mixin FakeMemberTerms on FakeWorkspaceState, FakeWorkspaceMembers {
 
   /// The day each membership ended, as far as it is known; null: ended on a day nobody wrote down.
   final Map<String, DateTime?> membersLeftOn = {};
+
+  /// How [memberId] stands today; null for whoever is not among the members, and for a terminal.
+  DemoStanding? standingOf(String memberId) {
+    final member = [myMember, ...otherMembers].where((m) => m.id == memberId && !m.isKiosk).firstOrNull;
+    if (member == null) return null;
+    return (
+      status: member.status.name,
+      here: member.status == MemberStatus.active || member.status == MemberStatus.paused,
+      left: member.status == MemberStatus.exited,
+      wasMember: membersLeftOn.containsKey(memberId),
+      leftOn: membersLeftOn[memberId],
+      waits: leavingWaits.contains(memberId),
+    );
+  }
 
   /// Whoever's leaving a validator still has to decide.
   final Set<String> leavingWaits = {};

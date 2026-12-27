@@ -3,7 +3,6 @@
 // #4164 A2 -- the in-memory billing customers: the Demo's reference
 // organisations and the widget tests read this, with the server's own rules
 // (the revision check, the right, a customer only).
-import 'package:deskilo/features/workspace/domain/member.dart' show MemberStatus;
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
 import '../../codes/dk_code.dart';
@@ -12,6 +11,7 @@ import 'demo_customer_to_member.dart';
 import 'demo_orders_domain.dart';
 import 'fake_billing_access.dart';
 import 'fake_customer_order_seams.dart' show DemoOneTimeCustomers;
+import 'fake_member_terms.dart' show DemoStanding;
 import 'fake_sales_policies.dart';
 
 class FakeBillingCustomerRepository implements BillingCustomerRepository, DemoOneTimeCustomers {
@@ -212,18 +212,23 @@ class FakeBillingCustomerRepository implements BillingCustomerRepository, DemoOn
       of(workspaceId).removeWhere((p) => p.subjectId == subjectId && p.oneTime);
 
   /// [p] with its one-time mark set to [oneTime] and listed in [group], everything else kept.
-  static BillingParty _copy(BillingParty p, {required bool oneTime, CustomerGroup? group, DemoStanding? standing}) => BillingParty(
+  static BillingParty _copy(
+    BillingParty p, {
+    required bool oneTime,
+    CustomerGroup? group,
+    DemoStanding? standing,
+  }) => BillingParty(
     subjectId: p.subjectId,
     revision: p.revision,
     draft: p.draft,
-    status: standing?.status.name ?? p.status,
+    status: standing?.status ?? p.status,
     capacity: p.capacity,
     archived: p.archived,
     paymentMethod: p.paymentMethod,
     oneTime: oneTime,
     group: group,
-    formerMember: standing == null ? p.formerMember : standing.status == MemberStatus.exited && standing.wasMember,
-    leftOn: standing == null ? p.leftOn : (standing.status == MemberStatus.exited ? standing.leftOn : null),
+    formerMember: standing == null ? p.formerMember : standing.left && standing.wasMember,
+    leftOn: standing == null ? p.leftOn : (standing.left ? standing.leftOn : null),
   );
 
   /// How the member [id] stands today; null for a customer who never was a member.
@@ -264,7 +269,6 @@ class FakeBillingCustomerRepository implements BillingCustomerRepository, DemoOn
     _checkFormer(workspaceId);
     final standing = _standing(memberId) ?? _refuse(BillingCustomerRefusalKind.unknownCustomer);
     final party = of(workspaceId).where((p) => p.subjectId == memberId).firstOrNull;
-    final left = standing.status == MemberStatus.exited;
     return FormerMemberFacts(
       record: switch (party?.archived) {
         null => FormerMemberRecord.none,
@@ -272,8 +276,8 @@ class FakeBillingCustomerRepository implements BillingCustomerRepository, DemoOn
         true => FormerMemberRecord.archived,
       },
       revision: party?.revision ?? 0,
-      possible: left ? standing.wasMember && !erased.contains(memberId) : standing.status != MemberStatus.pending,
-      leftOn: left ? standing.leftOn : null,
+      possible: standing.left ? standing.wasMember && !erased.contains(memberId) : standing.here,
+      leftOn: standing.left ? standing.leftOn : null,
       openInvoice: hasOpenInvoice(memberId),
       runningOrder: hasRunningOrder(memberId),
     );
@@ -300,26 +304,25 @@ class FakeBillingCustomerRepository implements BillingCustomerRepository, DemoOn
       return _standing(memberId)?.waits ?? false;
     }
     final standing = _standing(memberId) ?? _refuse(BillingCustomerRefusalKind.unknownCustomer);
-    if (standing.status == MemberStatus.exited) {
+    if (standing.left) {
       if (erased.contains(memberId)) _refuse(BillingCustomerRefusalKind.erased);
       if (!standing.wasMember) _refuse(BillingCustomerRefusalKind.unknownCustomer);
     } else if (!standing.waits) {
       _refuse(BillingCustomerRefusalKind.notLeft);
     }
     final rows = of(workspaceId);
-    final at = rows.indexWhere((p) => p.subjectId == memberId);
-    if ((at < 0 ? 0 : rows[at].revision) != expectedRevision) _refuse(BillingCustomerRefusalKind.stale);
-    final known = at < 0 ? members!.knownOf(memberId) : rows[at].draft;
-    if (at < 0 && validateBillingParty(known).containsKey(billingPartyNameProblem)) {
+    final kept = rows.where((p) => p.subjectId == memberId).firstOrNull;
+    if ((kept?.revision ?? 0) != expectedRevision) _refuse(BillingCustomerRefusalKind.stale);
+    final known = kept?.draft ?? members!.knownOf(memberId);
+    if (kept == null && validateBillingParty(known).containsKey(billingPartyNameProblem)) {
       _refuse(BillingCustomerRefusalKind.nameNeeded);
     }
     _requests[requestId] = (content: content, id: memberId);
     if (standing.waits) return true;
-    if (at < 0) {
+    if (kept == null) {
       rows.add(BillingParty(subjectId: memberId, revision: 1, draft: known, status: 'exited', formerMember: true));
-    } else if (rows[at].archived) {
-      final kept = rows[at];
-      rows[at] = BillingParty(
+    } else if (kept.archived) {
+      rows[rows.indexOf(kept)] = BillingParty(
         subjectId: memberId,
         revision: kept.revision + 1,
         draft: kept.draft,
@@ -439,7 +442,8 @@ class FakeBillingCustomerRepository implements BillingCustomerRepository, DemoOn
     final at = _at(rows, subjectId, expectedRevision);
     final current = rows[at];
     // who left as a member is archived as any customer, a member's identity is not
-    if (!current.isCustomerOnly && !current.formerMember && _standing(subjectId)?.status != MemberStatus.exited) _refuse(BillingCustomerRefusalKind.unknownCustomer);
+    final left = _standing(subjectId)?.left ?? current.formerMember;
+    if (!current.isCustomerOnly && !left) _refuse(BillingCustomerRefusalKind.unknownCustomer);
     rows[at] = BillingParty(
       subjectId: current.subjectId,
       revision: current.revision + 1,

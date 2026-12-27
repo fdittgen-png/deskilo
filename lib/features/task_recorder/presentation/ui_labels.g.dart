@@ -8876,7 +8876,6 @@ Map<String, _Getter> _part13() => {
   'fileExportKeepHint': (l) => l.fileExportKeepHint,
   'fileExportTitle': (l) => l.fileExportTitle,
   'financesSelectionHint': (l) => l.financesSelectionHint,
-  'formerMemberUnread': (l) => l.formerMemberUnread,
   'gobdProcedureExportsBody': (l) => l.gobdProcedureExportsBody,
   'gobdProcedureExportsHeading': (l) => l.gobdProcedureExportsHeading,
   'goodsDeliverNegative': (l) => l.goodsDeliverNegative,
