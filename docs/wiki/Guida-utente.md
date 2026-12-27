@@ -2919,6 +2919,7 @@ Vuole sapere se paga la tariffa dello spazio o un prezzo concordato solo per Lei
 - «Sei alla tariffa dello spazio» significa che non si applica nessun accordo; la Sua colonna mostra un trattino.
 - Quando si applica un accordo, la scheda indica da quale mese e la cifra della tariffa è barrata.
 - Un accordo proposto per Lei resta «in attesa di convalida» e si applica solo dopo la convalida.
+- Un nuovo accordo confermato che inizia più tardi è annunciato sotto la tabella, con il suo mese. Fino ad allora vale l'accordo di questo mese.
 - Qui non può modificare un accordo; lo propone un amministratore. Veda [Negoziazione dei prezzi](#negoziazione-di-prezzo).
 
 **Vedi anche:** [Leggere il proprio estratto](#leggere-il-proprio-estratto)
@@ -5466,6 +5467,28 @@ Affitta un piano, un ufficio, un tavolo o un posto della sua attività a una soc
 - Con **Affitta e fattura**, la fattura di un affitto ripetuto prende le date del mese della prima. Le date successive aspettano: quando arriva il loro giorno, il cliente è sotto **Da fare** in [Fatturazione](https://fdittgen-png.github.io/deskilo/#/invoices).
 - **Affitti in arrivo** mostra gli spazi affittati da ora in poi; ne tocchi uno per annullarlo. Per un altro orario o un altro spazio, lo annulli e affitti di nuovo lo spazio. **Prendiamo in affitto**, nella stessa pagina, riunisce ciò che Lei affitta da altri: il contratto dei locali e i piani in affitto.
 
+<!-- anchor: user.space.place-page -->
+### Tutto su un luogo
+
+**Destinatari:** Tutti
+
+Vuole sapere a cosa serve una sala, una stanza, un ufficio, un tavolo, una sala riunioni, un piano o una sede intera, e che cosa vi succede dopo.
+
+**Passaggi**
+
+1. Sulla pianta, tocchi il luogo e poi **Tutto su questo luogo**. La stessa via si trova accanto a una sala corsi, a un posto di magazzino, a un luogo di un contratto di locazione e a una sede.
+2. In alto ci sono la sede, il piano e la sala in cui si trova; ne tocchi uno per aprire la sua pagina.
+3. **A cosa serve** ha una riga per ogni uso, in poche parole: **Prenotazioni**, **Corsi**, **Dato in affitto**, **Merci conservate qui**, **Cassa**, **Contratto di locazione** e **Quota dei costi**. Tocchi una riga per aprire la pagina relativa.
+4. **I prossimi appuntamenti qui** nomina le prossime prenotazioni e i prossimi corsi delle due settimane a venire.
+5. In **Usarlo anche per altro**, scelga per esempio **Tenere corsi qui** o **Conservare merci qui**. Il modulo si apre con questo luogo già inserito.
+
+**Da sapere**
+
+- Vede solo le righe di cui può aprire la pagina. Una riga che manca non significa che il luogo non serva a quello.
+- Conta anche ciò che si trova nel luogo. Ciò che vale per tutto il piano o tutta la sede è detto con il suo nome, per esempio un contratto «(per Piano terra)».
+- La pagina ha un indirizzo proprio: può copiarlo o salvarlo tra i preferiti. Chi la apre vede ciò che può vedere.
+- Un posto singolo e un posto auto non hanno una pagina propria; li tocchi sulla pianta.
+
 <!-- anchor: user.space.editor.seat -->
 ### Configurare un posto
 
@@ -7907,6 +7930,7 @@ Ha concordato con un membro un prezzo diverso dalla Sua tariffa e vuole registra
 
 - Una riga uguale alla tariffa non propone nulla. Quanto è concordato oggi torna come righe, con la tariffa accanto. Il nuovo canone mensile sta sopra il pulsante.
 - L'accordo attende la convalida prima di applicarsi, come descritto in [Regole di convalida](#regole-di-convalida-ambito-per-ambito).
+- Per un mese intero vale un solo accordo: l'ultimo confermato tra quelli già iniziati il primo giorno del mese. Un accordo successivo vale dal suo primo mese, con la sua occupazione; i mesi precedenti mantengono il loro. L'estratto e la fattura di un mese addebitano lo stesso.
 - Finché un prezzo proposto attende, i prezzi del membro dicono che cosa è stato proposto, da quando e **In attesa di:** con i nomi. **Ritira** riprende la Sua proposta. Se Lei è il proprietario e nessun altro può decidere, **Decidere da sé** la risolve, e viene registrato.
 - Una volta attivo, il membro lo vede nella sua pagina Finanze, con **Chi può vedere questo**. Chi può solo consultare le negoziazioni lo vede come **Sola lettura**.
 

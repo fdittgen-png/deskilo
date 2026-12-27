@@ -42,8 +42,7 @@ begin
   -- a service has one price, whatever its line calls the unit
   v_unit := case when v_item.stockable then p_unit end;
   if p_member_id is not null and public.feature_effective(p_workspace_id, 'priceNegotiations') then
-    select * into v_deal from public.price_negotiations n
-     where n.workspace_id = p_workspace_id and n.member_id = p_member_id and n.status = 'active' and n.valid_from <= p_on;
+    select * into v_deal from public.member_deal_in(p_member_id, p_on) n where n.workspace_id = p_workspace_id;
   end if;
   begin
     if v_variant.price_cents is not null then

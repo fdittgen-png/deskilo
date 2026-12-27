@@ -238,6 +238,7 @@ Quiere saber si paga la tarifa del espacio o un precio acordado solo para usted.
 - «Está con la tarifa del espacio» significa que no se aplica ningún acuerdo; su columna muestra un guion.
 - Cuando se aplica un acuerdo, la tarjeta indica desde qué mes, y la cifra de la tarifa aparece tachada.
 - Un acuerdo propuesto para usted espera como «pendiente de validación» y solo se aplica una vez validado.
+- Un acuerdo nuevo que está confirmado y empieza más tarde se anuncia debajo de la tabla, con su mes. Hasta entonces vale el acuerdo de este mes.
 - No puede cambiar un acuerdo aquí; lo propone un administrador. Véase [Negociación de precios](help:user.members.negotiation).
 
 **Véase también:** [Consulte su extracto](help:user.money.statement)

@@ -103,7 +103,7 @@ final vatTaxPointsTodayProvider =
           InvoiceLegal.fromJson(workspace.invoiceLegal),
           workspace.countryCode,
           reference: reference,
-        ),
+        ).forReturnOf(workspace.countryCode),
         reference: reference,
         dayOf: context.calendar.dateOf,
       );

@@ -39,7 +39,7 @@ AS $function$
      where r.workspace_id = p_workspace_id
        and exists (select 1 from earlier l
                     where r.tax_point between l.period_start and l.period_end)
-  ), delta as (
+  ), changed as (
     select g.direction, g.invoice_id, g.tax_point, g.percent, g.category,
            g.credit_note,
            sum(g.gross_cents)::bigint as gross, sum(g.net_cents)::bigint as net
@@ -47,6 +47,15 @@ AS $function$
      group by g.direction, g.invoice_id, g.tax_point, g.percent, g.category,
               g.credit_note
     having sum(g.gross_cents) <> 0 or sum(g.net_cents) <> 0
+  ), delta as (
+    -- Where the return states the kinds of untaxed sales apart, a document filed before it did so has the same amounts under
+    -- other categories: that is no change of what was filed. Its untaxed amounts of a day come to the same sum.
+    select s.direction, s.invoice_id, s.tax_point, s.percent, s.category, s.credit_note, s.gross, s.net
+      from (select c.*, sum(c.gross) over same as same_gross, sum(c.net) over same as same_net
+              from changed c
+            window same as (partition by c.direction, c.invoice_id, c.tax_point, c.percent, c.credit_note)) s
+     where s.percent <> 0 or s.same_gross <> 0 or s.same_net <> 0
+        or not (select public.vat_return_states_apart(w.country_code) from public.workspaces w where w.id = p_workspace_id)
   ), own as (
     select 'output'::text as direction, a.invoice_id, a.tax_point, a.percent,
            a.category, a.credit_note, a.gross_cents, a.net_cents

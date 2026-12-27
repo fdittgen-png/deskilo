@@ -2797,6 +2797,7 @@ Sie möchten wissen, ob Sie den Tarif des Workspace zahlen oder einen eigens fü
 - „Sie sind im Tarif des Workspace“ bedeutet, dass keine Vereinbarung gilt; Ihre Spalte zeigt einen Strich.
 - Gilt eine Vereinbarung, nennt die Karte den Monat, seit dem sie gilt, und der Tarifwert ist durchgestrichen.
 - Eine für Sie vorgeschlagene Vereinbarung wartet als „wartet auf Bestätigung“ und gilt erst nach der Bestätigung.
+- Eine neue Vereinbarung, die bestätigt ist und später beginnt, wird unter der Tabelle mit ihrem Monat angekündigt. Bis dahin gilt die Vereinbarung dieses Monats.
 - Eine Vereinbarung können Sie hier nicht ändern; eine Administrator:in schlägt sie vor. Siehe [Preisverhandlung](help:user.members.negotiation).
 
 **Siehe auch:** [Ihre Abrechnung lesen](help:user.money.statement)
@@ -5216,6 +5217,27 @@ Sie vermieten eine Etage, ein Büro, einen Tisch oder einen Platz Ihres Unterneh
 - Mit **Vermieten und abrechnen** kommen bei einer wiederholten Vermietung die Termine im Monat des ersten Termins auf die Rechnung. Spätere Termine warten: Sobald ihr Tag gekommen ist, steht der Kunde in der [Rechnungsstellung](app:/invoices) unter **Zu tun**.
 - **Kommende Vermietungen** zeigt die ab jetzt vermieteten Plätze; tippen Sie auf eine, um sie zu stornieren. Für eine andere Zeit oder einen anderen Platz stornieren Sie sie und vermieten den Platz neu. **Wir mieten** auf derselben Seite enthält, was Sie von anderen mieten: den Mietvertrag der Räumlichkeiten und die gemieteten Etagen.
 
+### Alles zu einem Ort
+
+**Zielgruppe:** Alle
+
+Sie möchten wissen, wofür ein Raum, ein Saal, ein Zimmer, ein Tisch, ein Besprechungsraum, eine Etage oder ein ganzer Standort genutzt wird und was dort als Nächstes ist.
+
+**Schritte**
+
+1. Tippen Sie auf dem Plan auf den Ort und dann auf **Alles zu diesem Ort**. Derselbe Weg steht neben einem Kursraum, einem Lagerplatz, einem Ort eines Mietvertrags und einem Standort.
+2. Oben stehen der Standort, die Etage und der Raum, in dem der Ort liegt; tippen Sie darauf, um deren Seite zu öffnen.
+3. **Wofür er genutzt wird** hat eine Zeile je Nutzung, in wenigen Worten: **Buchungen**, **Kurse**, **Vermietet**, **Waren an diesem Ort**, **Kasse**, **Mietvertrag** und **Anteil an den Kosten**. Tippen Sie auf eine Zeile, um die Seite dahinter zu öffnen.
+4. **Was hier als Nächstes ist** nennt die nächsten Buchungen und Kurse der kommenden zwei Wochen.
+5. Wählen Sie unter **Auch für etwas anderes nutzen** zum Beispiel **Hier Kurse geben** oder **Hier Waren lagern**. Das Formular öffnet sich mit diesem Ort.
+
+**Gut zu wissen**
+
+- Sie sehen nur die Zeilen, deren Seite Sie selbst öffnen dürfen. Fehlt eine Zeile, heißt das nicht, dass der Ort nicht dafür genutzt wird.
+- Was im Ort liegt, zählt mit. Was für die ganze Etage oder den ganzen Standort gilt, wird mit deren Namen genannt, zum Beispiel ein Mietvertrag „(für Erdgeschoss)“.
+- Die Seite hat eine eigene Adresse: Sie können sie kopieren oder als Lesezeichen speichern. Wer sie öffnet, sieht, was er sehen darf.
+- Ein einzelner Platz und ein Parkplatz haben keine eigene Seite; tippen Sie auf dem Plan darauf.
+
 ### Einen Platz einrichten
 
 **Zielgruppe:** Inhaber · Administrator:in
@@ -7548,6 +7570,7 @@ Sie haben mit einem Mitglied einen Preis vereinbart, der von Ihrem Tarif abweich
 
 - Eine Zeile, die dem Tarif gleicht, schlägt nichts vor. Was heute vereinbart ist, erscheint wieder als Zeilen, mit dem Tarif daneben. Der neue Monatsbeitrag steht über der Schaltfläche.
 - Die Vereinbarung wartet auf die Validierung, bevor sie gilt, wie unter [Validierungsregeln](help:user.validation.overview) beschrieben.
+- Für einen ganzen Monat gilt eine Vereinbarung: die zuletzt bestätigte unter denen, die am Ersten des Monats schon begonnen hatten. Eine spätere Vereinbarung gilt ab ihrem eigenen ersten Monat, mit ihrem Belegungsanteil; die Monate davor behalten ihre. Abrechnung und Rechnung eines Monats berechnen dasselbe.
 - Solange ein vorgeschlagener Preis wartet, nennen die Preise des Mitglieds, was vorgeschlagen wurde, seit wann und **Wartet auf:** mit den Namen. **Zurückziehen** nimmt Ihren eigenen Vorschlag zurück. Sind Sie Inhaber und kann sonst niemand entscheiden, erledigt ihn **Selbst entscheiden**, und das wird festgehalten.
 - Sobald sie aktiv ist, sieht das Mitglied sie auf seiner Finanzseite, mit **Wer das sehen kann**. Personen, die Verhandlungen nur ansehen dürfen, sehen sie als **Nur lesen**.
 

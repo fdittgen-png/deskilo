@@ -24,34 +24,38 @@ import 'premises_lease_places.dart';
 import 'wizard_scaffold.dart';
 
 /// Records a new lease, or goes on with the draft [lease], from the step [at] on. Gives the lease as it was left: running, or
-/// a draft; null when nothing was finished.
+/// a draft; null when nothing was finished. A new lease covers [place] from the start, where one is given.
 Future<PremisesLease?> showLeaseFlow(
   BuildContext context,
   String workspaceId, {
   required String currencyCode,
   PremisesLease? lease,
   LeaseStep at = LeaseStep.premises,
+  LeasePlace? place,
 }) => showTask<PremisesLease>(
   context,
   size: TaskSize.review,
-  builder: (_) => _LeaseFlow(workspaceId: workspaceId, currencyCode: currencyCode, lease: lease, at: at),
+  builder: (_) => _LeaseFlow(workspaceId: workspaceId, currencyCode: currencyCode, lease: lease, at: at, place: place),
 );
 
 /// The three steps, with what was typed kept while they change.
 class _LeaseFlow extends ConsumerStatefulWidget {
-  const _LeaseFlow({required this.workspaceId, required this.currencyCode, required this.at, this.lease});
+  const _LeaseFlow({required this.workspaceId, required this.currencyCode, required this.at, this.lease, this.place});
 
   final String workspaceId;
   final String currencyCode;
   final PremisesLease? lease;
   final LeaseStep at;
 
+  /// The place a new lease opens with.
+  final LeasePlace? place;
+
   @override
   ConsumerState<_LeaseFlow> createState() => _LeaseFlowState();
 }
 
 class _LeaseFlowState extends ConsumerState<_LeaseFlow> {
-  late final _fields = LeaseFormFields(widget.lease);
+  late final _fields = LeaseFormFields(widget.lease, covers: widget.place);
   late final _sending = LeaseSending(ref.read(leaseCommandProvider), widget.workspaceId, lease: widget.lease);
   late LeaseStep _step = widget.at;
   FieldErrors _errors = const {};

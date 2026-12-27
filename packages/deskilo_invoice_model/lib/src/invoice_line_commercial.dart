@@ -3,6 +3,7 @@
 // #4162 -- what a reader may say of a line that carries the `commercial`
 // contract. The integer [InvoiceLine.quantity] is the legacy field: on such a
 // line it is NOT the quantity, so every reader asks here and never prints it.
+import 'commercial_deposit.dart';
 import 'commercial_line_snapshot.dart';
 import 'invoice.dart';
 import 'place_of_supply.dart' show uncl5305ReverseCharge;
@@ -51,6 +52,9 @@ extension InvoiceLineCommercial on InvoiceLine {
   /// line with the seller's own VAT, or one whose treatment was set by hand to something else, stays in the boxes.
   bool get isWorkAbroad =>
       (vatCategory == uncl5305ReverseCharge || vatCategory == 'G') && (exactFacts?.placeCountry.isNotEmpty ?? false);
+
+  /// Whether the line sells goods; a line of a deposit is what the deposit is for.
+  bool get sellsGoods => exactFacts?.supply == CommercialSupply.goods || deposit?.asksFor == 'goods';
 }
 
 extension InvoiceLinePrinted on InvoiceLine {

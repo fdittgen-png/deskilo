@@ -240,6 +240,7 @@
   "user.space.editor.rooms": "Draw rooms, desks and seats",
   "user.space.editor.office": "Name an office or a desk and put a price on it",
   "user.space.rental": "Renting out a place",
+  "user.space.place-page": "Everything about one place",
   "user.space.editor.seat": "Set up a seat",
   "user.workspace.code": "The workspace ID",
   "user.workspace.code.admin": "Invite an administrator",

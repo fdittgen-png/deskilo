@@ -68,6 +68,7 @@ class PriceNegotiation {
     required this.defaultFeeCents,
     required this.defaultOverageFeeCents,
     this.active,
+    this.next,
     this.pending,
   });
 
@@ -82,6 +83,7 @@ class PriceNegotiation {
       defaultFeeCents: def?.intOrNull('fee_cents') ?? 0,
       defaultOverageFeeCents: def?.intOrNull('overage_fee_cents') ?? 0,
       active: deal('active'),
+      next: deal('next'),
       pending: deal('pending'),
     );
   }
@@ -89,6 +91,9 @@ class PriceNegotiation {
   final int defaultFeeCents;
   final int defaultOverageFeeCents;
   final NegotiationDeal? active;
+
+  /// The confirmed deal that begins after this month, while [active] still holds; null without one.
+  final NegotiationDeal? next;
   final NegotiationDeal? pending;
 
   PriceNegotiation copyWith({NegotiationDeal? active, NegotiationDeal? pending}) =>
@@ -96,6 +101,7 @@ class PriceNegotiation {
         defaultFeeCents: defaultFeeCents,
         defaultOverageFeeCents: defaultOverageFeeCents,
         active: active ?? this.active,
+        next: next,
         pending: pending ?? this.pending,
       );
 }

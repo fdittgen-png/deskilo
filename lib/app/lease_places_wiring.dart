@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// Where a lease meets the places: the calendar of a place from the lease, the lease on the page of a place, what spreads its rent, and the words for a
-// floor that two leases would cover. Each only for whoever may see what it leads to.
+// Where a lease meets the places: the calendar of a place from the lease, what spreads its rent, and the words for a floor
+// that two leases would cover. Each only for whoever may see what it leads to.
 import 'dart:convert';
 
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
@@ -26,20 +26,13 @@ import '../features/workspace/presentation/widgets/lease_rent_spread_line.dart';
 import '../features/workspace/providers/cost_allocation_providers.dart';
 import '../features/workspace/providers/workspace_providers.dart';
 import 'calendar/calendar_address.dart';
-import 'lease_of_place.dart';
 
-/// Gives the lease its way to the calendar and the line of its rent, the page of a place its lease, and a refused move of a floor its words.
+/// Gives the lease its way to the calendar and the line of its rent, and a refused move of a floor its words.
 final List<Override> leasePlacesFromApp = [
   // the calendar has its places for everybody while places are booked
   placeCalendarOpenerProvider.overrideWith(
     (ref) => ref.watch(enabledFeaturesSyncProvider).contains(WorkspaceFeature.placeBooking) ? _openCalendar : null,
   ),
-  placeNoteProvider.overrideWith((ref) {
-    final reads = ref.watch(myPermissionsProvider);
-    final may = reads.contains(WorkspacePermission.viewFinances) || reads.contains(WorkspacePermission.manageLease);
-    if (!may || !ref.watch(enabledFeaturesSyncProvider).contains(WorkspaceFeature.premisesLease)) return null;
-    return (place) => LeaseOfPlace(place: place);
-  }),
   // the same rights and functions the server asks for
   leaseRentLineProvider.overrideWith((ref) {
     final may = ref.watch(myPermissionsProvider);

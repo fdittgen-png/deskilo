@@ -75,6 +75,7 @@ Otros | Régimen general, otros tipos |  |  | modelo303/Otros | cents | cents
 59 | Entregas intracomunitarias de bienes y servicios | 59 |  | - | cents | cents
 60 | Exportaciones y operaciones asimiladas | 60 |  | - | cents | cents
 120 | Operaciones no sujetas por reglas de localización | 120 |  | - | cents | cents
+122 | Operaciones sujetas con inversión del sujeto pasivo | 122 |  | - | cents | cents
 ## IT | Liquidazione periodica IVA (quadro VP) | 2024-01-01
 VP2 | Totale operazioni attive (al netto dell'IVA) | VP2 |  | - | cents | cents | always
 VP3 | Totale operazioni passive (al netto dell'IVA) | VP3 |  | - | cents | cents | always

@@ -305,6 +305,7 @@ abstract final class HelpAnchor {
 
   /// #3630 -- the rooms sessions are given in, the practitioners, their hours, and a service offered as a session.
   static const sessionRooms = 'user.sessions.rooms';
+  static const spacePlacePage = 'user.space.place-page';
   static const sessionPractitioners = 'user.sessions.practitioners';
   static const sessionBooking = 'user.sessions.booking'; // #3632
   static const businessesSummary = 'user.businesses.summary'; // #4621

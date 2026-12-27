@@ -89,10 +89,13 @@ Future<bool> allocationRuleSaved(BuildContext context, Future<void> Function() s
 /// One revision: the category, from when, why, the places that carry a share
 /// and the weight of each. A weight left empty or 0 names no share.
 class CostAllocationRuleForm extends ConsumerStatefulWidget {
-  const CostAllocationRuleForm({super.key, required this.workspaceId, required this.rule});
+  const CostAllocationRuleForm({super.key, required this.workspaceId, required this.rule, this.place});
 
   final String workspaceId;
   final AllocationRule? rule;
+
+  /// The place a new rule opens with.
+  final PlaceRef? place;
 
   @override
   ConsumerState<CostAllocationRuleForm> createState() => _RuleFormState();
@@ -109,6 +112,7 @@ class _RuleFormState extends ConsumerState<CostAllocationRuleForm> {
   /// The places ticked, those the rule held at first. One that is on the plan no longer, or could not be read, keeps its
   /// weight until it is taken off.
   late List<PlaceRef> _places = [
+    if (widget.rule == null) ?widget.place,
     for (final w in widget.rule?.weights ?? const <AllocationWeight>[]) (kind: w.resourceKind, id: w.resourceId),
   ];
 

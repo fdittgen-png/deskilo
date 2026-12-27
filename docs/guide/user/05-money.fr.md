@@ -238,6 +238,7 @@ Vous voulez savoir si vous payez le tarif de l'espace ou un prix convenu rien qu
 - « Vous êtes au tarif de l'espace » signifie qu'aucun accord ne s'applique ; votre colonne affiche un tiret.
 - Quand un accord s'applique, la carte indique depuis quel mois, et le tarif est barré.
 - Un accord proposé pour vous attend « en attente de validation » et ne s'applique qu'une fois validé.
+- Un nouvel accord confirmé qui commence plus tard est annoncé sous le tableau, avec son mois. Jusque-là, l'accord de ce mois s'applique.
 - Vous ne pouvez pas modifier un accord ici ; c'est un administrateur qui le propose. Voir [Négociation tarifaire](help:user.members.negotiation).
 
 **Voir aussi:** [Lire votre relevé](help:user.money.statement)

@@ -40,6 +40,10 @@ returns void language sql as $$
   insert into public.price_negotiations (workspace_id, member_id, discount_percent, items, valid_from, status)
   values (pg_temp.u(101), current_setting(p_key)::uuid, p_percent, jsonb_build_object('services', p_items), pg_temp.today() + p_from, p_status);
 $$;
+-- the days from today to the first of next month: a deal holds for whole months
+create function pg_temp.next_month() returns int language sql as $$
+  select (date_trunc('month', pg_temp.today()) + interval '1 month')::date - pg_temp.today();
+$$;
 create function pg_temp.flag(p_name text, p_on boolean) returns void language sql as $$
   update public.workspaces set feature_flags = feature_flags || jsonb_build_object(p_name, p_on) where id = pg_temp.u(101);
 $$;
@@ -104,7 +108,7 @@ do $setup$ begin
   perform pg_temp.deal('c.wait', 50, '{}', 'pending');
   perform pg_temp.deal('c.wait', 50, '{}', 'rejected');
   perform pg_temp.deal('c.wait', 50, '{}', 'superseded');
-  perform pg_temp.deal('c.wait', 20, '{}', 'active', 5);
+  perform pg_temp.deal('c.wait', 20, '{}', 'active', pg_temp.next_month());
 end $setup$;
 
 -- ── the list, a price agreed, a percentage agreed ──
@@ -133,8 +137,9 @@ select is(pg_temp.since('c.ten', 402), '-', 'a promotion that is lower names no 
 select is(pg_temp.since('c.none', 401), '-', 'nor does the list price');
 
 -- ── negotiations not in force ──
-select is(pg_temp.price('c.wait', 401), '10|10|-|list', 'one waiting, refused, replaced or not started yet is ignored');
-select is(pg_temp.price('c.wait', 401, 'piece', null, 5), '8|10|20|negotiated_discount', 'it counts for a document dated on its first day');
+select is(pg_temp.price('c.wait', 401), '5|10|50|negotiated_discount',
+  'one waiting, refused or not started yet is ignored; the replaced one holds until the next one starts');
+select is(pg_temp.price('c.wait', 401, 'piece', null, pg_temp.next_month()), '8|10|20|negotiated_discount', 'it counts for a document dated on its first day');
 
 -- ── units ──
 select is(pg_temp.price('c.none', 401, 'carton'), '110|110|-|list', 'a unit with a price of its own takes it');

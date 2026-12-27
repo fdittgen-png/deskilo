@@ -54,13 +54,22 @@ enum VatCashBackstop {
 
 /// The rule a declaration applies, with its backstop.
 class VatTaxPointBasis {
-  const VatTaxPointBasis(this.rule, [this.backstop = VatCashBackstop.none]);
+  const VatTaxPointBasis(this.rule, [this.backstop = VatCashBackstop.none]) : returnCountry = '';
+
+  const VatTaxPointBasis._(this.rule, this.backstop, this.returnCountry);
 
   static const invoiceDate = VatTaxPointBasis(VatTaxPointRule.invoiceDate);
   static const receipt = VatTaxPointBasis(VatTaxPointRule.receipt);
 
   final VatTaxPointRule rule;
   final VatCashBackstop backstop;
+
+  /// The country whose return the amounts are for, whose form may ask for sales without VAT apart; '' for the books and for lists
+  /// of documents, which never do.
+  final String returnCountry;
+
+  /// This basis for the return of [country].
+  VatTaxPointBasis forReturnOf(String country) => VatTaxPointBasis._(rule, backstop, country);
 
   /// Whether the tax waits for the money: the invoice then says so.
   bool get onReceipts => rule == VatTaxPointRule.receipt;
@@ -69,10 +78,11 @@ class VatTaxPointBasis {
   bool operator ==(Object other) =>
       other is VatTaxPointBasis &&
       other.rule == rule &&
-      other.backstop == backstop;
+      other.backstop == backstop &&
+      other.returnCountry == returnCountry;
 
   @override
-  int get hashCode => Object.hash(rule, backstop);
+  int get hashCode => Object.hash(rule, backstop, returnCountry);
 }
 
 /// What one country allows.
