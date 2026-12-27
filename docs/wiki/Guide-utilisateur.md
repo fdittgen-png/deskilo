@@ -3839,6 +3839,8 @@ Un client ajouté par erreur n'est jamais supprimé : ouvrez-le et choisissez **
 
 **Un client devient membre.** Ouvrez le client et choisissez **En faire un membre** (il vous faut le droit de gérer les clients et celui de gérer les membres) : il apparaît parmi les membres, et son numéro, ses factures, ses cartes et ses réservations restent. Si quelqu’un a accès à ses factures, la page demande si cet accès reste ou prend fin ; il n’est pas possible d’y revenir en arrière.
 
+Qui est parti comme membre et reste client figure dans la même liste, avec la ligne « Était membre jusqu'en » et le mois. La personne est proposée partout où vous choisissez un client et facturée sur la fiche qu'elle avait ; elle ne peut rien réserver. Comment on y arrive : [Mettre fin à une adhésion](#mettre-fin-à-une-adhésion).
+
 **Groupes de clients.** Classez vos clients dans vos propres groupes : ouvrez **Paramètres**, puis **Données de référence**, puis **Groupes de clients**, touchez **Nouveau groupe** et donnez un **Code** (20 caractères au plus, jamais deux fois le même) et un **Nom**. Dès qu’un groupe existe, la fiche d’un client propose **Groupe de clients**, et la liste a une pastille par groupe qui ne garde que ses clients. Un groupe devenu inutile s’archive : il reste sur les clients qui l’ont et n’est donné à aucun autre, jusqu’à ce que **Reprendre** le propose de nouveau. Créer et modifier des groupes demande le droit de gérer les clients facturés.
 
 **Autres adresses.** La fiche d’un client présente, sous **Autres adresses**, les lieux que vous gardez en plus de son adresse de facturation, comme un entrepôt ou une seconde boutique. Choisissez **Nouvelle adresse** et indiquez le **Nom de l’adresse**, le **Destinataire**, l’adresse postale, le pays et, si besoin, un téléphone et une note. Activez **Par défaut pour la livraison** sur celle où vont d’ordinaire les marchandises : un client a au plus une adresse par défaut, et une nouvelle la remplace. **Archiver** garde l’adresse dans la fiche, marquée **Archivé** ; une adresse par défaut archivée laisse le client sans aucune, et **Reprendre** la ramène sans la remettre par défaut. Ces adresses ne changent jamais une facture : elle nomme l’adresse de facturation du client. Les ajouter et les modifier demande le droit de gérer les clients facturés.
@@ -7519,7 +7521,7 @@ Vous voulez savoir quel réglage se trouve où, et qui peut le modifier.
 **Étapes**
 
 1. Ouvrez la [page d'un membre](#la-page-du-membre) et allez à **Gérer**.
-2. Dans **Adhésion**, choisissez **Mettre l'adhésion en pause** ou **Réactiver l'adhésion**, réglez la [Copropriété](#copropriété), ou choisissez **Transformer en borne**.
+2. Dans **Adhésion**, choisissez **Mettre l'adhésion en pause** ou **Réactiver l'adhésion**, réglez la [Copropriété](#copropriété), choisissez **Transformer en borne** ou **Mettre fin à l’adhésion** (voir [Mettre fin à une adhésion](#mettre-fin-à-une-adhésion)).
 3. Dans **Règles de réservation**, réglez la [Limite de réservations](#limite-de-réservations), les [Réservations simultanées](#réservations-simultanées) et le [Traitement TVA](#traitement-tva) ; l'interrupteur **Réservations d'un espace entier** apparaît quand la fonctionnalité est activée.
 4. Dans **Facturation**, réglez l'[Abonnement](#labonnement-dun-membre), [Quand les jours sont épuisés](#quand-les-jours-sont-épuisés) et la [Négociation tarifaire](#négociation-tarifaire).
 5. Dans **Badges et accès**, ouvrez **Badges** pour délivrer ou révoquer les badges de la personne.
@@ -7556,6 +7558,29 @@ Un nouvel arrivant attend votre décision, ou un membre fait une pause, et vous 
 - Une suspension et un changement de part comptent par mois entiers, à partir du premier mois dont le premier jour tombe à leur date ou après ; rien n'est calculé au prorata. Un mois déjà facturé garde ce que dit sa facture ; un changement compte à partir du premier mois pas encore facturé. Un mois suspendu dès son premier jour ne doit aucun abonnement et n'inclut aucune demi-journée ; une suspension qui commence le 15 laisse ce mois facturé en entier et libère le suivant. L'onglet **Formule** d'un membre liste les changements programmés, avec les mois facturés et libérés, et le premier relevé où figure un changement de part. Pour changer une formule, choisissez **Dès que possible** ou **À partir du premier d'un mois** ; une suspension prend le jour où elle commence et, s'il est connu, le jour **De nouveau actif le**. Avant d'appliquer, la tâche dit ce que le changement signifie en argent et combien de réservations tombent dans les mois libérés ; une date impossible est refusée avec la plus proche possible.
 
 **Voir aussi:** [Inviter un membre](#inviter-un-membre)
+
+<!-- anchor: user.members.leaving -->
+### Mettre fin à une adhésion
+
+**Public:** Administrateur·rice · Propriétaire
+
+Quelqu'un quitte votre espace. Vous mettez fin à son adhésion et décidez si vous continuez à lui adresser des factures.
+
+**Étapes**
+
+1. Ouvrez la [page du membre](#la-page-du-membre), allez à **Gérer** et choisissez **Mettre fin à l’adhésion**. Il vous faut le droit de gérer les membres.
+2. Lisez ce qui prend fin et ce qui reste. L'adhésion prend fin aujourd'hui : la personne ne peut plus ouvrir l'espace, y utiliser un badge ni réserver, et un changement de formule ou une pause prévus sont annulés. Les factures émises et les montants dus restent tels quels ; les réservations déjà faites restent jusqu'à ce que quelqu'un les annule.
+3. Sous **Toujours client ?**, choisissez **Oui, garder comme client** pour continuer à facturer la personne sur la même fiche, ou **Non, plus client**. Oui est proposé quand une facture est encore ouverte ou une commande encore en cours, et la raison figure sous la question.
+4. Choisissez **Mettre fin à l’adhésion**.
+
+**Bon à savoir**
+
+- La question est posée quand **Clients facturés** est activé et que vous pouvez gérer à la fois les membres et les clients facturés. Qui est déjà client le reste, et la tâche le dit. Un client n'a pas accès à l'espace et ne peut rien réserver.
+- Si votre espace demande qu'un valideur confirme, la personne reste membre jusqu'à la décision. Votre choix attend avec la demande ; si elle est refusée, il est abandonné.
+- Vous pouvez décider plus tard : sur la page de la personne partie, choisissez **Garder comme client**, ou **Reprendre comme client** quand sa fiche a été archivée. L'adhésion reste terminée. Ce n'est pas proposé si les données de la personne ont été effacées.
+- Personne ne met fin ici à sa propre adhésion, et un propriétaire transmet d'abord l'espace.
+
+**Voir aussi:** [Clients facturés](#clients-facturés) · [Membres en attente et en pause](#membres-en-attente-et-en-pause)
 
 <!-- anchor: user.members.subscription -->
 ### L'abonnement d'un membre
@@ -9252,7 +9277,7 @@ Vous créez un projet pour un client, vous saisissez le travail effectué et vou
 
 **Bon à savoir**
 
-- **La page d'un projet a trois onglets.** **Aperçu** : où en est le projet. **Travail** : tout ce qui a été saisi, avec les boutons pour en ajouter. **Équipe** : le client, qui dirige le projet, les membres et les fournisseurs. Sur un grand écran, la page s'ouvre à côté de la liste.
+- **La page d'un projet a trois onglets.** **Aperçu** : où en est le projet. **Travail** : tout ce qui a été saisi, avec les boutons pour en ajouter. **Équipe** : le client, qui dirige le projet, les membres et les fournisseurs. Sur un grand écran, la page s'ouvre à côté de la liste. Tant que **Jalons de projet** est activé, il y en a un quatrième : [Jalons](#jalons-et-prix-fixes).
 
 <p><img src="images/user-invoicing-project-overview.fr.b6547715b.jpg" width="280"></p>
 
@@ -9351,6 +9376,34 @@ Vous voulez savoir quand un projet peut se terminer, et quelle tâche en décide
 - Le planning existe dès que **Planning de projet** est activé, sous [Fonctionnalités](https://fdittgen-png.github.io/deskilo/#/features). **Enregistrer comme fichier d'agenda** transmet ses jours à Outlook, Calendrier Apple ou Google Agenda.
 
 **Voir aussi:** [Mener un projet client](#mener-un-projet-client) · [Jour, semaine, mois et liste dans le Calendrier](#jour-semaine-mois-et-liste-dans-le-calendrier)
+
+<!-- anchor: user.invoicing.project-milestones -->
+### Jalons et prix fixes
+
+**Public:** Propriétaire · Administrateur·rice facturation
+
+Vous avez convenu avec un client de ce qu'un projet livre et pour quand, peut-être chaque partie à un prix fixe. Les jalons disent combien est livré et mettent le prix sur une facture une fois la partie terminée.
+
+**Étapes**
+
+1. Activez **Jalons de projet** sous [Fonctions](https://fdittgen-png.github.io/deskilo/#/features). La page d'un projet a alors l'onglet **Jalons**.
+2. Ouvrez un projet, touchez **Jalons**, puis **Ajouter le premier jalon**.
+3. Dites sous **Ce qui est livré** de quoi il s'agit. Le jour sous **Échéance** est compris dans les dates du projet ; vous pouvez l'omettre.
+4. Donnez-lui un **Poids**, un nombre entier. La ligne en dessous dit combien de pour cent du projet cela fait aujourd'hui.
+5. Si vous avez convenu d'un prix, saisissez le **Prix fixe HT**. Activez **Le client l'accepte** si rien n'est facturé avant l'accord du client.
+6. Quand c'est fait, touchez **Marquer comme atteint**, puis **Enregistrer l'acceptation** si le client l'accepte. Touchez ensuite **Vérifier** pour mettre le prix sur une facture.
+
+**Bon à savoir**
+
+- **Ce qui est livré.** L'aperçu montre le poids des jalons atteints par rapport au poids de tous, et lequel vient ensuite. Un jalon trois fois plus lourd compte trois fois plus.
+- **Ce que le prix comprend.** Le temps saisi pour un jalon qui a un prix fait partie de ce prix et n'est pas facturé. Activez **Le facturer en plus du prix** pour une heure qui s'y ajoute. Si vous fixez un prix plus tard, l'application dit combien d'heures ouvertes en font désormais partie.
+- **Pour quel jalon est un travail.** Le formulaire d'un temps, d'un événement ou d'une vente le demande. Pour un travail déjà saisi, touchez **Choisir le jalon** sur sa carte. Le choix de ce qui va sur une facture présente le travail par jalon.
+- **Une fois sur un brouillon ou une facture**, le prix et l'acceptation restent tels quels. Retirez la ligne du brouillon pour les changer.
+- **Rouvrir** annule le fait qu'il est atteint. **Archiver** met un jalon de côté, **Restaurer** le ramène. **Retirer** n'existe que s'il n'a jamais été atteint et qu'aucun travail ne le nomme.
+- **Clôturer le projet.** Tant qu'un jalon avec un prix attend le client, le projet reste ouvert et le dit.
+- Un jalon daté figure aussi dans le calendrier, pour qui facture, et comme repère sur le **Planning**. Les jalons que vous y planifiez comme tâches sont distincts : ils décident de la fin du projet.
+
+**Voir aussi:** [Mener un projet client](#mener-un-projet-client) · [Planifier un projet](#planifier-un-projet)
 
 <!-- anchor: user.invoicing.open -->
 ### Suivre une facture

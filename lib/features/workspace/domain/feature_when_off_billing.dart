@@ -12,6 +12,10 @@ const Map<WorkspaceFeature, WhenOff> whenOffBilling = {
     ['project_schedule_v1'],
     'the chart of the tasks of a project',
   ),
+  WorkspaceFeature.projectMilestones: Refuses(
+    ['project_milestone_v1'],
+    'the milestones of a project; what they put on an invoice stays',
+  ),
   WorkspaceFeature.projectTime: Refuses(
     ['project_member_time'],
     'the time members record themselves; whoever may invoice records time as before',

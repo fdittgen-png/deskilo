@@ -28,7 +28,10 @@ begin
       order by x.created_datetime,x.id),'[]') from public.project_tasks x where x.workspace_id=w and x.project=p.id),
    'links',(select coalesce(jsonb_agg(jsonb_build_object('from',l.from_task,'to',l.to_task,'kind',l.kind,'lag',l.lag)
       order by l.created_datetime,l.from_task,l.to_task),'[]') from public.project_task_links l
-      where l.workspace_id=w and l.project=p.id));
+      where l.workspace_id=w and l.project=p.id))
+   ||case when public.feature_effective(w,'projectMilestones') then jsonb_build_object('milestones',(select coalesce(jsonb_agg(jsonb_strip_nulls(jsonb_build_object('id',m.id,
+      'title',m.title,'due',m.due,'state',public.project_milestone_state(m))) order by m.due nulls last,m.created_datetime,m.id),'[]') from public.project_milestones m
+      where m.workspace_id=w and m.project=p.id and m.archived_on is null)) else '{}' end;
  end if;
 
  if op='remove' then

@@ -32,6 +32,7 @@ AS $function$
     ('premisesLease', 'premises_leases', null),
     ('priceNegotiations', 'price_negotiations', null),
     ('privacyRecords', 'privacy_data_stores', null),
+    ('projectMilestones', 'project_milestones', null),
     ('projectSchedule', 'project_tasks', null),
     ('projectTime', 'project_entries', 'member_time'),
     ('purchaseOrders', 'purchase_orders', null),

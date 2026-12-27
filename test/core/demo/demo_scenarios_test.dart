@@ -185,6 +185,7 @@ import '../../helpers/demo_outbox_journeys.dart';
 import '../../helpers/demo_pass_einvoice_journeys.dart';
 import '../../helpers/demo_payment_journeys.dart';
 import '../../helpers/demo_plan_booking_journeys.dart';
+import '../../helpers/demo_project_milestones_journey.dart';
 import '../../helpers/demo_project_schedule_journey.dart';
 import '../../helpers/demo_receipt_printer_journey.dart';
 import '../../helpers/demo_settings_shell_journeys.dart';
@@ -2622,6 +2623,14 @@ final Map<WorkspaceFeature, _Scenario> _scenarios = {
     'and that the lamps have three days to spare; two more days of carpet open it two working days later, and taken back '
     'it opens as before',
     (_) => projectScheduleJourney(),
+  ),
+  // What a project delivers, by weight, and the price of a part that is done.
+  WorkspaceFeature.projectMilestones: _action(
+    _owner,
+    'The open house is 20 % delivered; Ada achieves the first workshop, asked twice and done once: it is half delivered, '
+    'the price of the workshop is ready to invoice and the day itself comes next; a change made on what stood before is '
+    'refused',
+    (_) => projectMilestonesJourney(),
   ),
   // #4561 — goods leave on a delivery of their own: the mugs invoice keeps eight to deliver after its first delivery.
   WorkspaceFeature.goodsDelivery: _action(

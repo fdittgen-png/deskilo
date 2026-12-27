@@ -49,6 +49,8 @@
   "billingCustomerArchiveAsk": "Archiviare {name}? Non viene più proposto per un nuovo preventivo, servizio o fattura; i documenti già fatti continuano a nominarlo.",
   "billingCustomerArchivedNote": "Archiviato: non proposto per nulla di nuovo.",
   "billingCustomerArchivedMark": "Archiviato",
+  "billingCustomerWasMember": "Era membro",
+  "billingCustomerWasMemberUntil": "Era membro fino a {month}",
   "billingCustomerMemberMark": "Membro",
   "billingCustomersEmptyReader": "Nessun cliente fatturato per ora.",
   "billingCustomerMakeMember": "Rendi membro",

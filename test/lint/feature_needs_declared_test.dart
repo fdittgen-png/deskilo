@@ -20,6 +20,8 @@ const Map<String, String> _asksForBoth = {
   'counter_receipt_finalize_v1':
       'a till without sessions or without stock still sells; each is asked for its own lines',
   'create_invoice': 'taxes, the check of a VAT number and the series of numbers are parts of an invoice',
+  'project_work_v1':
+      'members recording their own time and milestones are two parts of a project; a business alone has milestones too',
   'create_replenishment_draft_v1': 'the days a supplier needs are read from the contacts when there are any',
   'create_service_v1': 'an article made from an order belongs to both; the articles alone need no orders',
   'einvoice_inbox_rights': 'what is sent and what is received are two rights in one answer',

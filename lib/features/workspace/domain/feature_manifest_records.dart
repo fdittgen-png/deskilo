@@ -41,6 +41,16 @@ const Map<WorkspaceFeature, FeatureManifestEntry> recordsFeatureManifest = {
     defaultOn: false,
     since: 1360,
   ),
+  // The milestones of a project, the percentage delivered, and one line to invoice for each agreed price. Asked for. It does not
+  // need the members' time: who works alone has milestones too.
+  WorkspaceFeature.projectMilestones: FeatureManifestEntry(
+    feature: WorkspaceFeature.projectMilestones,
+    surface: FeatureSurface.money,
+    tier: FeatureTier.platform,
+    requires: WorkspaceFeature.standaloneInvoicing,
+    defaultOn: false,
+    since: 1438,
+  ),
   // Members on a project's team record their own hours. The hours count once somebody entitled accepts them. Asked for.
   WorkspaceFeature.projectTime: FeatureManifestEntry(
     feature: WorkspaceFeature.projectTime,

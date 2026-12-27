@@ -16,6 +16,7 @@ import '../core/devices/usb_link_host.dart';
 import '../core/devices/usb_recovery_waits.dart';
 import '../core/devices/usb_serial.dart';
 import '../core/settings/settings.dart' show SettingScope;
+import '../core/state/settled_value.dart';
 import '../core/text/collation.dart' show compareNames;
 import '../features/money/data/secure_offline_store.dart';
 import '../features/money/data/supabase_counter_book.dart';
@@ -29,8 +30,11 @@ import '../features/money/data/supabase_till_journal.dart';
 import '../features/money/data/supabase_till_layouts.dart';
 import '../features/money/data/supabase_till_second_person.dart';
 import '../features/money/data/supabase_tse_connection.dart';
+import '../features/money/domain/billing_customer.dart' show BillingParty;
 import '../features/money/domain/counter_till.dart' show TillCustomer, TillKey;
 import '../features/money/domain/till_drawer.dart';
+import '../features/money/providers/billing_customer_names.dart' show billingCustomersReadableProvider;
+import '../features/money/providers/billing_customer_providers.dart' show billingCustomersProvider;
 import '../features/money/providers/counter_book_providers.dart';
 import '../features/money/providers/money_providers.dart' show servicesProvider;
 import '../features/money/providers/till_drawer_providers.dart';
@@ -44,6 +48,7 @@ import '../features/money/providers/usb_link_providers.dart';
 import '../features/plan/providers/floor_plan_providers.dart' show floorPlanProvider, levelsProvider;
 import '../features/sessions/providers/session_product_providers.dart' show sessionProductsProvider;
 import '../features/stock/presentation/stock_nfc_button.dart';
+import '../features/workspace/domain/member.dart';
 import '../features/workspace/domain/workspace_feature.dart';
 import '../features/workspace/domain/workspace_permission.dart';
 import '../features/workspace/presentation/widgets/settings_editor.dart';
@@ -51,7 +56,7 @@ import '../features/workspace/providers/active_workspace_providers.dart' show ac
 import '../features/workspace/providers/operation_context_providers.dart';
 import '../features/workspace/providers/settings_providers.dart';
 import '../features/workspace/providers/workspace_providers.dart'
-    show currentWorkspaceProvider, enabledFeaturesSyncProvider, memberNamesProvider, myMemberProvider, myPermissionsProvider;
+    show currentWorkspaceProvider, enabledFeaturesSyncProvider, memberNamesProvider, myMemberProvider, myPermissionsProvider, workspaceMembersProvider;
 
 /// Puts the live till in a scope's overrides (main.dart).
 final Override tillPortFromApp = tillPortProvider.overrideWith(
@@ -186,12 +191,31 @@ final Override counterDocumentChannelFromApp = counterDocumentChannelProvider.ov
   return value is String ? value : 'share';
 });
 
-/// #4583 -- the business's members the till may name as a sale's customer, by name, sorted as names sort.
+/// The people of the business the till names, by name, sorted as names sort. Who left stays among them for the receipts they
+/// already have, and is offered for a new sale only while they are a customer.
 final Override tillCustomersFromApp = tillCustomersProvider.overrideWith((ref, workspaceId) {
   final names = ref.watch(memberNamesProvider);
+  final left = {
+    for (final m in ref.watch(workspaceMembersProvider).settled ?? const <Member>[]) // empty-ok: until then all are offered
+      if (m.status == MemberStatus.exited) m.id,
+  };
+  final read = left.isNotEmpty && ref.watch(billingCustomersReadableProvider);
+  final former = {
+    if (read)
+      for (final c in ref.watch(billingCustomersProvider(workspaceId)).settled ?? const <BillingParty>[]) // empty-ok: offered once read
+        if (c.formerMember && !c.archived) c.subjectId: c,
+  };
   return switch (names) {
     AsyncData(value: final Map<String, String> byId) => AsyncData(
-      [for (final e in byId.entries) TillCustomer(id: e.key, name: e.value)]..sort((a, b) => compareNames(a.name, b.name)),
+      [
+        for (final MapEntry(key: id, value: name) in byId.entries)
+          TillCustomer(
+            id: id,
+            name: name,
+            offered: !left.contains(id) || former.containsKey(id),
+            wasMember: former[id]?.wasMember,
+          ),
+      ]..sort((a, b) => compareNames(a.name, b.name)),
     ),
     // #4414 kept: the members' read failing is handed on as it is; the picker then offers nobody but "No customer"
     AsyncError(:final error, :final stackTrace) => AsyncError(error, stackTrace),

@@ -4,12 +4,15 @@
 // edited: the command sends only what can be right, the demo books what
 // 0688 books, and the member page offers the move to the role that bills.
 import 'package:deskilo/core/codes/pg_code.dart';
+import 'package:deskilo/core/demo/data/fake_billing_customers.dart';
 import 'package:deskilo/core/demo/data/money/demo_credit_moves.dart';
 import 'package:deskilo/core/demo/demo_fixture.dart';
 import 'package:deskilo/core/demo/demo_scope.dart';
 import 'package:deskilo/features/members/presentation/widgets/member_money_card.dart';
 import 'package:deskilo/features/money/application/credit_move_commands.dart';
+import 'package:deskilo/features/money/domain/billing_customer.dart';
 import 'package:deskilo/features/money/domain/credit_move.dart';
+import 'package:deskilo/features/money/providers/billing_customer_providers.dart';
 import 'package:deskilo/features/money/providers/credit_move_providers.dart';
 import 'package:deskilo/features/workspace/domain/member.dart';
 import 'package:deskilo/features/workspace/domain/workspace_permission.dart';
@@ -299,6 +302,51 @@ void main() {
       await tester.pumpAndSettle();
       return repo;
     }
+
+    testWidgets('a payment is moved to somebody who left only while they are a customer', (tester) async {
+      Member left(String id) => Member(
+        id: id,
+        workspaceId: 'ws-1',
+        userId: 'user-$id',
+        isAdmin: false,
+        isOwner: false,
+        status: MemberStatus.exited,
+        subscriptionPct: 50,
+      );
+      final customers = FakeBillingCustomerRepository()
+        ..seed(
+          'ws-1',
+          BillingParty(
+            subjectId: 'member-4',
+            revision: 1,
+            status: 'exited',
+            formerMember: true,
+            leftOn: DateTime(2026, 3, 14),
+            draft: const BillingPartyDraft(firstName: 'Cleo', lastName: 'Marin'),
+          ),
+        );
+      await pumpApp(
+        tester,
+        const Scaffold(
+          body: SingleChildScrollView(child: MemberMoneyCard(memberId: 'member-2', isSelf: false)),
+        ),
+        overrides: [
+          ...standardTestOverrides(
+            money: DemoMoney()..ledger.add(_entry()),
+            workspace: FakeWorkspaceRepository.withWorkspace(featureFlags: {'bankImport': true, 'billingCustomers': true})
+              ..memberNames = {'member-1': 'Flo', 'member-2': 'Ana', 'member-5': 'Dora'}
+              ..otherMembers.addAll([left('member-4'), left('member-5')]),
+            creditMoves: _Recording(),
+          ),
+          billingCustomerRepositoryProvider.overrideWithValue(customers),
+        ],
+      );
+      await tester.pumpAndSettle();
+      await _tap(tester, find.byKey(const ValueKey('member-payment-move-c-1')));
+      await _tap(tester, find.byKey(const ValueKey('credit-move-member')));
+      expect(find.text('Cleo Marin · Was a member until March 2026'), findsWidgets);
+      expect(find.text('Dora'), findsNothing);
+    });
 
     testWidgets('the role that bills moves a payment to the member who paid', (
       tester,

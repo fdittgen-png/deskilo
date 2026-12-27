@@ -336,6 +336,29 @@ void main() {
     expect(repo.partyMembers['s-mats'], 'c-atelier');
   });
 
+  testWidgets('the pick offers a customer who left as a member, with until when they were one', (tester) async {
+    final repo = await _pump(
+      tester,
+      customers: [
+        BillingParty(
+          subjectId: 'm-anna',
+          revision: 1,
+          draft: const BillingPartyDraft(company: 'Anna Design'),
+          status: 'exited',
+          formerMember: true,
+          leftOn: DateTime(2026, 3, 14),
+        ),
+      ],
+    );
+    await tester.tap(_key('supplier-party-link'));
+    await _settle(tester);
+    final row = _key('supplier-party-pick-m-anna');
+    expect(find.descendant(of: row, matching: find.text('Was a member until March 2026')), findsOneWidget);
+    await tester.tap(row);
+    await _settle(tester);
+    expect(repo.partyMembers.values, ['m-anna']);
+  });
+
   testWidgets('an e-mail address is no reason to suggest a customer', (tester) async {
     await _pump(
       tester,
