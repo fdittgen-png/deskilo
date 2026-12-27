@@ -43353,6 +43353,14 @@ class AppLocalizationsIt extends AppLocalizations {
   String get portalSendCode => 'Invia codice di accesso';
 
   @override
+  String get portalTestBusiness =>
+      'Un’attività di prova: qui nulla viene prenotato o fatturato davvero.';
+
+  @override
+  String get portalTestPublish =>
+      'Questa è un’attività di prova. Tutti possono vederla non appena è visibile nella directory pubblica.';
+
+  @override
   String get portalUseCode => 'Usa un codice via email';
 
   @override

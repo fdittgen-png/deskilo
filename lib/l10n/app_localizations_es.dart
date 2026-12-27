@@ -43267,6 +43267,14 @@ class AppLocalizationsEs extends AppLocalizations {
   String get portalSendCode => 'Enviar código de acceso';
 
   @override
+  String get portalTestBusiness =>
+      'Un negocio de prueba: aquí nada se reserva ni se factura de verdad.';
+
+  @override
+  String get portalTestPublish =>
+      'Este es un negocio de prueba. Todo el mundo puede verlo en cuanto es visible en el directorio público.';
+
+  @override
   String get portalUseCode => 'Usar un código por correo';
 
   @override

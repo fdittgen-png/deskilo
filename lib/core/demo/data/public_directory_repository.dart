@@ -38,9 +38,22 @@ class FakeDirectoryRepository
   /// inquiries), as the server's projection does; empty for another's.
   Future<Map<String, Object?>> Function(String workspace)? offer;
 
+  /// Whether a business of the Demo is a test, and the real side of one that is: what the server knows of a pair. Only the
+  /// first is ever answered.
+  bool Function(String workspace)? isTest;
+  String? Function(String workspace)? realSideOf;
+
+  /// Whether [card] is the test side of a business whose real side the same installation publishes: the list leaves it
+  /// out, its own page still opens.
+  bool _besideReal(PublicWorkspace card) {
+    final real = realSideOf?.call(card.id);
+    return real != null && cards.any((c) => c.id == real && c.source == card.source);
+  }
+
+  /// [card] as it is published now: with its live offer, and with the word of a test business.
   Future<PublicWorkspace> _withOffer(PublicWorkspace card) async {
-    final own = await offer?.call(card.id);
-    if (own == null || own.isEmpty) return card;
+    final own = {...?await offer?.call(card.id), if (isTest?.call(card.id) ?? false) 'test': true};
+    if (own.isEmpty) return card;
     return PublicWorkspace(card.id, card.source, card.key, {
       ...card.document,
       ...own,
@@ -103,7 +116,7 @@ class FakeDirectoryRepository
     }
     final own = [
       for (final w in cards.where((w) => w.source == source.origin))
-        await _withOffer(w),
+        if (!_besideReal(w)) await _withOffer(w),
     ];
     final matching = own
         .where((w) => _matches(w, query))
@@ -114,7 +127,9 @@ class FakeDirectoryRepository
         .where((w) => amenities.every((a) => w.amenities?.contains(a) ?? false))
         .where((w) => accessibility.every((a) => w.accessibility?.contains(a) ?? false))
         .toList();
-    final slice = matching.skip(page * pageSize).take(pageSize).toList();
+    // the real ones first, as the server orders its list
+    final listed = [...matching.where((w) => !w.isTest), ...matching.where((w) => w.isTest)];
+    final slice = listed.skip(page * pageSize).take(pageSize).toList();
     return SourceCardsPage(slice, more: slice.length == pageSize);
   }
 

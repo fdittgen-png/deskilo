@@ -463,6 +463,9 @@
           "takes_inquiries": {
             "type": "boolean"
           },
+          "test": {
+            "type": "boolean"
+          },
           "amenities": {
             "type": "array",
             "items": {

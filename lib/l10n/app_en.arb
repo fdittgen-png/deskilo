@@ -57394,6 +57394,14 @@
   "@portalSendCode": {
     "description": "Shown as the text in connection dialog (directory)."
   },
+  "portalTestBusiness": "A test business: nothing here is booked or invoiced for real.",
+  "@portalTestBusiness": {
+    "description": "Under the name of a published test business, on its public page (directory)."
+  },
+  "portalTestPublish": "This is a test business. Everybody can see it once it is visible in the public directory.",
+  "@portalTestPublish": {
+    "description": "Before the switch that makes a test business visible in the public directory (public page editor, setup)."
+  },
   "portalUseCode": "Use an email code",
   "@portalUseCode": {
     "description": "Shown as the title in connection dialog (directory)."

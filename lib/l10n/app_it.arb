@@ -22452,6 +22452,8 @@
   "portalSavePreview": "Salva e mostra la vista esterna",
   "portalSearch": "Cerca posti",
   "portalSendCode": "Invia codice di accesso",
+  "portalTestBusiness": "Un’attività di prova: qui nulla viene prenotato o fatturato davvero.",
+  "portalTestPublish": "Questa è un’attività di prova. Tutti possono vederla non appena è visibile nella directory pubblica.",
   "portalUseCode": "Usa un codice via email",
   "portalUseWorkspaceInfo": "Usa le informazioni dello spazio",
   "portalVisibilityLink": "Chi può trovarmi e scrivermi",

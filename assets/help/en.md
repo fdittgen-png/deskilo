@@ -1768,6 +1768,7 @@ You want to find businesses that publish themselves, and write to their hosts.
 - Writing to someone or asking to join connects you to that business's server first, and asks you before anything is sent.
 - Your messages with people on other servers appear in [Messages](help:user.collaborate.messages); manage those servers under **Connected servers** in [Privacy and account](app:/me/account).
 - Owners publish their page from their settings.
+- A test business carries the mark **Test**: nothing there is booked or invoiced for real. A business that is published together with its test side appears once, as the real one.
 
 **See also:** [Find a workspace](help:user.start.find) · [Start a conversation or a group](help:user.collaborate.messages-new)
 
@@ -6695,6 +6696,7 @@ Choose **Facilities** and **Accessibility** only for facts you can confirm. Leav
 - Fields marked **From workspace information** follow the workspace's own details. **Use workspace information** puts them back after you changed them.
 - **Reset all public data to workspace information** replaces every field that has a workspace counterpart.
 - Administrators can choose for themselves whether they are shown as public administrators.
+- The page of a test business is marked **Test** for every visitor. While the real side is published too, Discover lists only the real one; the page of the test side still opens by its address.
 
 **See also:** [Discover and the public network](help:user.collaborate.discover)
 

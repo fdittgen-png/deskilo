@@ -14,6 +14,8 @@
   "portalRegisterDirectory": "Collega un server alla directory globale",
   "portalPublication": "Pagina pubblica dello spazio",
   "portalPublished": "Visibile nella directory pubblica",
+  "portalTestBusiness": "Un’attività di prova: qui nulla viene prenotato o fatturato davvero.",
+  "portalTestPublish": "Questa è un’attività di prova. Tutti possono vederla non appena è visibile nella directory pubblica.",
   "portalPreview": "Vista esterna",
   "portalSavePreview": "Salva e mostra la vista esterna",
   "portalDescription": "Descrizione",
