@@ -12530,12 +12530,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String configurationRowChangedHere(String part, String name, String fields) {
-    return '$part: « $name » was changed here. These stay as they are: $fields.';
+    return '$part: “$name” was changed here. These stay as they are: $fields.';
   }
 
   @override
   String configurationRowClash(String part, String name) {
-    return '$part: « $name » stays as it is. This business has its own of this name.';
+    return '$part: “$name” stays as it is. This business has its own of this name.';
   }
 
   @override
@@ -12545,7 +12545,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String configurationRowOther(String part, String name) {
-    return '$part: « $name » needs a look.';
+    return '$part: “$name” needs a look.';
   }
 
   @override

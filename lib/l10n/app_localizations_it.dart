@@ -12629,12 +12629,12 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String configurationRowChangedHere(String part, String name, String fields) {
-    return '$part: « $name » è stato modificato qui. Questo resta com\'è: $fields.';
+    return '$part: «$name» è stato modificato qui. Questo resta com\'è: $fields.';
   }
 
   @override
   String configurationRowClash(String part, String name) {
-    return '$part: « $name » resta com\'è. Questa attività ha già il suo con questo nome.';
+    return '$part: «$name» resta com\'è. Questa attività ha già il suo con questo nome.';
   }
 
   @override
@@ -12644,7 +12644,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String configurationRowOther(String part, String name) {
-    return '$part: « $name » è da controllare.';
+    return '$part: «$name» è da controllare.';
   }
 
   @override

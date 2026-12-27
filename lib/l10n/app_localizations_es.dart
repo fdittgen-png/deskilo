@@ -12607,12 +12607,12 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String configurationRowChangedHere(String part, String name, String fields) {
-    return '$part: « $name » se cambió aquí. Esto queda como está: $fields.';
+    return '$part: «$name» se cambió aquí. Esto queda como está: $fields.';
   }
 
   @override
   String configurationRowClash(String part, String name) {
-    return '$part: « $name » queda como está. Este negocio tiene lo suyo con este nombre.';
+    return '$part: «$name» queda como está. Este negocio tiene lo suyo con este nombre.';
   }
 
   @override
@@ -12622,7 +12622,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String configurationRowOther(String part, String name) {
-    return '$part: « $name » necesita una revisión.';
+    return '$part: «$name» necesita una revisión.';
   }
 
   @override

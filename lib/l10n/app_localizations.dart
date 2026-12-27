@@ -18673,13 +18673,13 @@ abstract class AppLocalizations {
   /// Preview: the fields of a row that were changed here stay
   ///
   /// In en, this message translates to:
-  /// **'{part}: « {name} » was changed here. These stay as they are: {fields}.'**
+  /// **'{part}: “{name}” was changed here. These stay as they are: {fields}.'**
   String configurationRowChangedHere(String part, String name, String fields);
 
   /// Preview: a row stays because the business has its own of the name
   ///
   /// In en, this message translates to:
-  /// **'{part}: « {name} » stays as it is. This business has its own of this name.'**
+  /// **'{part}: “{name}” stays as it is. This business has its own of this name.'**
   String configurationRowClash(String part, String name);
 
   /// Preview: what the business said itself stays
@@ -18691,7 +18691,7 @@ abstract class AppLocalizations {
   /// Preview: a row needs a look for a reason this app does not know
   ///
   /// In en, this message translates to:
-  /// **'{part}: « {name} » needs a look.'**
+  /// **'{part}: “{name}” needs a look.'**
   String configurationRowOther(String part, String name);
 
   /// Title over what a person still does after a configuration arrived

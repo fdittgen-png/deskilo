@@ -16595,7 +16595,7 @@
   "@configurationRefusedTitle": {
     "description": "#4028 Title of the dialog that lists what a restored file or an applied template left out"
   },
-  "configurationRowChangedHere": "{part}: « {name} » was changed here. These stay as they are: {fields}.",
+  "configurationRowChangedHere": "{part}: “{name}” was changed here. These stay as they are: {fields}.",
   "@configurationRowChangedHere": {
     "description": "Preview: the fields of a row that were changed here stay",
     "placeholders": {
@@ -16610,7 +16610,7 @@
       }
     }
   },
-  "configurationRowClash": "{part}: « {name} » stays as it is. This business has its own of this name.",
+  "configurationRowClash": "{part}: “{name}” stays as it is. This business has its own of this name.",
   "@configurationRowClash": {
     "description": "Preview: a row stays because the business has its own of the name",
     "placeholders": {
@@ -16631,7 +16631,7 @@
       }
     }
   },
-  "configurationRowOther": "{part}: « {name} » needs a look.",
+  "configurationRowOther": "{part}: “{name}” needs a look.",
   "@configurationRowOther": {
     "description": "Preview: a row needs a look for a reason this app does not know",
     "placeholders": {
