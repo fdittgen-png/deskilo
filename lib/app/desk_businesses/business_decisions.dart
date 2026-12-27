@@ -10,9 +10,9 @@ import '../../features/workspace/providers/workspace_providers.dart' show myMemb
 
 /// How many events of [workspaceId] wait for the person's decision: the inbox's own rule, read for that business.
 final businessDecisionsProvider = FutureProvider.autoDispose.family<int, String>((ref, workspaceId) async {
+  final repository = ref.watch(eventRepositoryProvider);
   final member = (await ref.watch(myMembershipsProvider.future)).where((m) => m.workspaceId == workspaceId).firstOrNull;
   if (member == null) return 0;
-  final repository = ref.watch(eventRepositoryProvider);
   final events = await repository.fetchEvents(workspaceId);
   final policies = await repository.fetchValidationPolicies(workspaceId);
   final decisions = await repository.fetchDecisions(workspaceId, [for (final e in events) e.id]);

@@ -7,6 +7,7 @@
 // calendar surfaces use, so a booking made anywhere refreshes this too.
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../core/data/read_to_end.dart';
 import '../../features/plan/domain/floor_plan.dart';
 import '../../features/plan/domain/level.dart';
 import '../../features/plan/domain/seat.dart';
@@ -57,20 +58,21 @@ List<String> _deskMonthKeys(DeskSpan span) {
   return keys;
 }
 
-/// The desk calendar's read of [span] (date-only, half-open).
+/// The desk calendar's read of [span] (date-only, half-open). The plans are those of the levels, so it is held until they are
+/// asked for.
 final deskCalendarDataProvider = FutureProvider.autoDispose
-    .family<DeskCalendarData, DeskSpan>((ref, span) async {
+    .family<DeskCalendarData, DeskSpan>((ref, span) => readToEnd(ref, () async {
       final reads = [
         for (final key in _deskMonthKeys(span))
           ref.watch(reservationsForMonthProvider(key).future),
       ];
+      final names = ref.watch(targetNamesProvider.future);
+      final levelOf = ref.watch(targetLevelsProvider.future);
       final levels = await ref.watch(levelsProvider.future);
       final plans = [
         for (final level in levels)
           ref.watch(floorPlanProvider(level.id).future),
       ];
-      final names = ref.watch(targetNamesProvider.future);
-      final levelOf = ref.watch(targetLevelsProvider.future);
       return DeskCalendarData(
         reservations: [for (final read in reads) ...await read],
         levels: levels,
@@ -78,7 +80,7 @@ final deskCalendarDataProvider = FutureProvider.autoDispose
         names: await names,
         levelOf: await levelOf,
       );
-    });
+    }));
 
 /// The booking [id] as it stands now, for the pane beside the grid; null when
 /// there is none. Read by id, so a booking an address names is shown whatever
