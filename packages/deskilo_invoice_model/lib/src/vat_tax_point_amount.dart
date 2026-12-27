@@ -43,7 +43,7 @@ class VatTaxPointAmount {
   /// Whether the amount is of work on buildings abroad, which no box of a return reads.
   final bool abroad;
 
-  /// What a sale without VAT is to a return that asks for its kinds apart ([vatUntaxedCategory]); '' in every other return.
+  /// What a sale without VAT is to a return that asks for its kinds apart ([VatUntaxedKinds]); '' in every other return.
   final String category;
 
   /// The category the return states the amount in; '' where only its rate tells it apart.

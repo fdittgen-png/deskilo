@@ -11,14 +11,14 @@
 --   * The kinds are cut out of an amount after the money is spread over the rates, so no sum of a return changes with them.
 --   * A return already filed stays as it is, and the next one does not correct it for the new names alone.
 
--- Whether the return of a country asks apart for the kinds of sales without VAT; the twin of vatReturnStatesApart in the app.
+-- Whether the return of a country asks apart for the kinds of sales without VAT; the twin of vatFormStatesUntaxedKinds in the app.
 create function public.vat_return_states_apart(p_country text) returns boolean language sql immutable set search_path = public
 as $fn$
   select upper(btrim(coalesce(p_country, ''))) = 'ES'
 $fn$;
 revoke execute on function public.vat_return_states_apart(text) from public, anon, authenticated;
 
--- The category in which such a return states a line sold without VAT, '' for a line without one; the twin of vatUntaxedCategory in the
+-- The category in which such a return states a line sold without VAT, '' for a line without one; the twin of VatUntaxedKinds in the
 -- app, by the causes of the libro and the SII. Work on a building abroad is O: the instructions of the form name no buildings for box 120,
 -- it is read from their "any other supply not subject by the rules of location". Goods without a country of the customer count as sold at
 -- home: nothing says that they left.

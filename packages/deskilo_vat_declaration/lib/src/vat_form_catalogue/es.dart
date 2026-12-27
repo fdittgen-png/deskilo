@@ -10,6 +10,7 @@ final esModelo303Spec = VatFormSpec(
   country: 'ES',
   name: 'Modelo 303',
   validFrom: DateTime(2024),
+  untaxedKindsApart: true,
   boxes: [
     VatBoxSpec(
       '01/03',
