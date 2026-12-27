@@ -4165,6 +4165,21 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String bankLinesDone(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countString',
+      one: '$countString',
+    );
+    return 'Tratados ($_temp0)';
+  }
+
+  @override
   String get bankMarkAmount => 'importe igual';
 
   @override
@@ -5099,6 +5114,32 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get bankUnmatchTitle => '¿Deshacer esta conciliación con la factura?';
+
+  @override
+  String get bankWorkCompleted => 'Extractos completados';
+
+  @override
+  String bankWorkNext(String statement, int open) {
+    final intl.NumberFormat openNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String openString = openNumberFormat.format(open);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      open,
+      locale: localeName,
+      other: '$openString pendientes',
+      one: '$openString pendiente',
+    );
+    return 'Siguiente: $statement, $_temp0';
+  }
+
+  @override
+  String get bankWorkNone => 'No queda nada por conciliar.';
+
+  @override
+  String get bankWorkStatementDone =>
+      'No queda nada por conciliar en este extracto.';
 
   @override
   String get baseRoleNote =>
@@ -8038,6 +8079,10 @@ class AppLocalizationsEs extends AppLocalizations {
       'Esto no parece una dirección de correo.';
 
   @override
+  String get billingCustomerErased =>
+      'Los datos de esta persona se borraron cuando se dio de baja. No se puede conservar como cliente.';
+
+  @override
   String get billingCustomerGone =>
       'Este cliente ya no es suyo. No se guardó nada.';
 
@@ -8211,6 +8256,10 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get billingCustomerStale =>
       'Este cliente cambió desde que lo abrió. Ciérrelo y ábralo de nuevo; no se guardó nada.';
+
+  @override
+  String get billingCustomerStillMember =>
+      'Esta persona todavía es miembro. Podrá conservarla como cliente cuando se haya dado de baja.';
 
   @override
   String get billingCustomerStreet => 'Calle y número';
@@ -34659,6 +34708,10 @@ class AppLocalizationsEs extends AppLocalizations {
   String get meAvatarMenu => 'Su cuenta';
 
   @override
+  String get meCalendarActivityHelp =>
+      'Muestra también sus solicitudes y las decisiones tomadas';
+
+  @override
   String get meCalendarAllBusinesses => 'Todos los negocios';
 
   @override
@@ -34794,6 +34847,31 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get meCalendarOpenReceived => 'Abrir tal como se recibió';
+
+  @override
+  String meCalendarRequestAccepted(String what) {
+    return '$what · aceptado';
+  }
+
+  @override
+  String meCalendarRequestExpired(String what) {
+    return '$what · caducado';
+  }
+
+  @override
+  String meCalendarRequestRefused(String what) {
+    return '$what · rechazado';
+  }
+
+  @override
+  String meCalendarRequestWaiting(String what) {
+    return '$what · en espera';
+  }
+
+  @override
+  String meCalendarRequestWithdrawn(String what) {
+    return '$what · retirado';
+  }
 
   @override
   String meCalendarSiteTime(String times, String place) {
@@ -59841,9 +59919,6 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get setupEmployeesRoles => 'Abrir los roles';
-
-  @override
-  String get setupFirstGoalBooking => 'Reciba la primera reserva';
 
   @override
   String setupFirstGoalCount(int done, int total) {

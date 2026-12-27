@@ -443,7 +443,7 @@ Un solo calendario riunisce le date di tutte le attività a cui è collegato: le
 1. In Io, apra il [Calendario](https://fdittgen-png.github.io/deskilo/#/me/calendar).
 2. Scelga **Giorno**, **3 giorni**, **Settimana** o **Mese**, come **Calendario** o come **Elenco**, e si sposti con le frecce o **Oggi**.
 3. Ogni data nomina la sua attività, nel colore di questa. Una riunione a cui non ha ancora risposto porta **Non ancora confermato**, una annullata **Annullato**.
-4. Restringa le date a una sola attività (o **Tutte le attività**) e con **Prenotazioni e presenza**, **Avvisi e messaggi** o **Finanze**.
+4. Restringa le date a una sola attività (o **Tutte le attività**) e con **Prenotazioni e presenza**, **Avvisi e messaggi** o **Finanze**. Le Sue richieste e le decisioni prese compaiono solo in **Avvisi e messaggi**.
 5. Tocchi una data per leggerne l'attività, l'ora e, per un documento ricevuto, il numero e l'importo, e la apra da lì: nella sua attività, oppure in **Le mie finanze** quando gliel'ha inviata un'altra attività.
 
 Una lezione che lei conduce compare una volta, come **Lezione che tiene** o **Lezione che organizza**. In un'attività di cui può leggere i progetti compaiono anche le loro date: il lavoro con un orario a quell'ora, l'altro lavoro e il primo e l'ultimo giorno di un progetto in cima alla giornata, come **Tutto il giorno**, **Primo giorno** o **Ultimo giorno**. Ognuna indica il titolo e l'attività, mai un importo o un cliente. **Progetti** restringe il calendario a queste date, e aprirne una porta al progetto nella sua attività. L'indirizzo del suo calendario trasmette questi giorni come date senza orario, e li omette finché mostra solo quando è occupato.
@@ -463,6 +463,7 @@ Una lezione che lei conduce compare una volta, come **Lezione che tiene** o **Le
 **Buono a sapersi**
 
 - Una fattura ricevuta mostra il suo numero e il suo importo. Nient'altro di quell'attività viene mostrato.
+- Un file di calendario e l'indirizzo del Suo calendario non contengono richieste né decisioni.
 - Solo lei legge il suo calendario. Un assistente che agisce per lei non lo legge.
 - Un assistente che agisce per Lei non può creare, modificare né rispondere a una riunione.
 - Se le date non possono essere lette, il calendario lo dice e propone **Riprova**.
@@ -633,7 +634,7 @@ Apre uno spazio e non sa da dove cominciare. La scheda **Primi passi** le indica
 
 **Destinatari:** Proprietario
 
-La guida alla configurazione porta la Sua attività al suo primo obiettivo: la prima fattura, la prima prenotazione o la prima quota associativa. Prima ci sono al massimo due passi. Tutto il resto può aspettare.
+La guida alla configurazione porta la Sua attività al suo primo obiettivo, per esempio la prima fattura, la prima prenotazione o il primo preventivo. Prima ci sono al massimo due passi. Tutto il resto può aspettare.
 
 <p><img src="images/user-start-guide-goal.it.b52c27427.jpg" width="280"></p>
 
@@ -642,21 +643,40 @@ La guida alla configurazione porta la Sua attività al suo primo obiettivo: la p
 **Passaggi**
 
 1. Crei o apra la Sua attività nell'app.
-2. Apra **Configurare lo spazio** > **Configurare lo spazio**. Il titolo indica il Suo primo obiettivo e sotto si legge a che punto è: «0 di 2 fatti».
+2. Apra **Configurare lo spazio** > **Configurare lo spazio**. Il titolo indica il Suo primo obiettivo e sotto, se l'obiettivo ha dei passi, si legge a che punto è: «0 di 2 fatti».
 3. Il passo successivo si trova su una scheda. Tocchi **Continua**, compili la pagina e salvi.
 4. Dove la scheda mostra **Valori abituali**, l'app ha scelto ciò che prende la maggior parte delle attività del Suo tipo. Tocchi **Mantieni** per accettare o **Modifica** per indicare i Suoi.
 5. Faccia l'altro passo dell'obiettivo. Ora la riga dice «1 di 2 fatti».
-6. Quando la scheda dice **Può ricevere la Sua prima prenotazione.** o la stessa cosa per la fattura o la quota, tocchi il suo pulsante: apre una nuova fattura, il calendario, la pianta o le quote.
+6. Quando la scheda dice **Può ricevere la Sua prima prenotazione.** o la stessa cosa per un altro obiettivo, tocchi il suo pulsante. Apre la pagina in cui lo fa: una nuova fattura, un nuovo preventivo, il calendario, la pianta, le quote o la pagina in cui si registra il tempo.
 
-La guida dice anche se quella prima prenotazione o fattura è davvero possibile. Una frase come **Può ricevere la Sua prima prenotazione.** significa che DesKilo lo ha appena verificato. Altrimenti la guida nomina l’unica cosa che manca, per esempio **Tutte le lezioni sono al completo.**, con il pulsante per la pagina in cui rimediare. **Impossibile verificare** significa che per ora nessuno lo sa, quindi non è un sì: tocchi **Riprova**. La stessa frase si trova nella panoramica e in **Controlla e apri**.
+**Pronto** significa che la prima cosa si può fare davvero adesso. Una frase come **Può ricevere la Sua prima prenotazione.** compare solo quando DesKilo lo ha appena verificato. Altrimenti la guida nomina l’unica cosa che manca, per esempio **Tutte le lezioni sono al completo.**, con il pulsante per la pagina in cui rimediare. **Impossibile verificare** significa che per ora nessuno lo sa, quindi non è un sì: tocchi **Riprova**. La stessa frase si trova nella panoramica e in **Controlla e apri**.
 
-*Il primo obiettivo di ogni tipo di attività*
+**Scegliere un altro primo obiettivo**
 
-| Tipo di attività | Primo obiettivo | I suoi passi |
+Il tipo della Sua attività suggerisce soltanto un obiettivo. Decide Lei.
+
+1. Nella guida alla configurazione, vada alla scheda **Che cosa vuole fare per prima?** e tocchi **Cambia**. La scheda manca quando non c'è un altro obiettivo da scegliere e una volta raggiunto l'obiettivo suggerito.
+2. Selezioni un obiettivo. **Suggerito** si trova sotto quello abituale per il Suo tipo di attività.
+3. Tocchi **Iniziare da qui**. La guida porta ora a questo obiettivo.
+
+L'elenco contiene gli obiettivi la cui funzione è attiva. Scegliere un obiettivo non attiva nessuna funzione. Due obiettivi richiedono una funzione che non tutte le attività hanno:
+
+- **Invii il Suo primo preventivo** richiede **Preventivi ai clienti**. Il suo passo è **Identità legale**, e ci deve essere un cliente.
+- **Registri il Suo primo tempo** richiede **Tempo dei membri**. Non ha nessun passo; ci deve essere un progetto aperto.
+
+Un libero professionista e un'impresa di servizi trovano questi due subito dopo la fattura.
+
+La Sua scelta è anche un'impostazione: **Valori delle impostazioni** > **Attività** > **Che cosa fare per prima**. Lì può tornare a **Ciò che si adatta al tipo di attività** o prendere **Nessun obiettivo**.
+
+Quando il Suo obiettivo è raggiunto, una scheda lo dice, per esempio **Il Suo primo preventivo è inviato.**, e propone il successivo. Tocchi **Poi: Invii la Sua prima fattura** per continuare, o **Nient’altro** per una guida senza obiettivo. Nulla si apre da solo.
+
+*L'obiettivo che l'app suggerisce a ogni tipo di attività*
+
+| Tipo di attività | Obiettivo suggerito | I suoi passi |
 |---|---|---|
-| **Spazio di coworking** | Riceva la prima prenotazione | **Posti sulla pianta** · **Prezzi e piani** |
-| **Studio** | Riceva la prima prenotazione | **Lezioni e appuntamenti** · **Orario settimanale** |
-| **Ambulatorio** · **Salone** | Riceva la prima prenotazione | **Lezioni e appuntamenti** · **Insegnanti e orari** |
+| **Spazio di coworking** | Riceva la prima prenotazione di un posto | **Posti sulla pianta** · **Prezzi e piani** |
+| **Studio** | Riceva la prima prenotazione di una lezione | **Lezioni e appuntamenti** · **Orario settimanale** |
+| **Ambulatorio** · **Salone** | Riceva il Suo primo appuntamento | **Lezioni e appuntamenti** · **Insegnanti e orari** |
 | **Negozio** · **Libero professionista** · **Impresa di servizi** | Invii la Sua prima fattura | **Identità legale** · **Come riceve i pagamenti** |
 | **Associazione** | Addebiti la prima quota associativa | **Prezzi e piani** · **Invitare membri** |
 
@@ -665,9 +685,9 @@ La guida dice anche se quella prima prenotazione o fattura è davvero possibile.
 - Un passo che ne aspetta un altro dice quale. Se una funzione è disattivata, i suoi passi scompaiono e subentra l'obiettivo successivo adatto alla Sua attività.
 - **Più tardi** contiene i passi che possono aspettare, **Fatto** quelli conclusi. Entrambi sono chiusi; il numero dopo il nome dice quanti sono.
 - Dopo **Mantieni**, **Annulla** ritira il Suo sì finché non chiude l'app.
-- Raggiunto l'obiettivo, il titolo scompare. I passi sotto **Più tardi** restano per quando Le serviranno.
+- Raggiunto l'obiettivo, il suo titolo scompare. I passi sotto **Più tardi** restano per quando Le serviranno.
 - Aprire un passo non lo conclude. Lo conclude ciò che salva.
-- Sotto l'elenco, **Che cosa fa la Sua attività** cambia le funzioni che usa e **Verifichi e apra** mostra che cosa è pronto, che cosa resta da fare e che cosa è pubblico. **Impostazioni avanzate** è chiuso più in basso.
+- Sotto l'elenco, **Che cosa fa la Sua attività** cambia le funzioni che usa e **Controlla e apri** mostra che cosa è pronto, che cosa resta da fare e che cosa è pubblico. **Impostazioni avanzate** è chiuso più in basso.
 - Su un telefono, una barra in basso riporta alla guida e porta al passo successivo. In una finestra larga, l'elenco resta accanto alla pagina del passo.
 - Quando sceglie il paese, in **Nome, paese e fuso orario** o per un'altra attività, una frase dice se le fatture, le fatture elettroniche e la dichiarazione IVA sono pronte lì. **Altro** apre i dettagli.
 - La guida di avvio online è documentazione, non un modulo di configurazione separato.
@@ -3551,7 +3571,7 @@ Ogni movimento di un estratto importato attende che una persona dica che cos'è.
 
 **Passaggi**
 
-1. Apri [Estratti conto](https://fdittgen-png.github.io/deskilo/#/money/bank) e tocca un estratto: i suoi movimenti sono elencati sotto **2 · Assegnare i movimenti**.
+1. Apri [Estratti conto](https://fdittgen-png.github.io/deskilo/#/money/bank) e tocca un estratto: i suoi movimenti sono elencati sotto **2 · Assegnare i movimenti**. L'attività **Abbinare 17 movimenti bancari** sotto **Da fare**, e **Movimenti bancari da abbinare** nella contabilità, portano direttamente a questo lavoro: se un solo estratto ha movimenti da trattare, si apre con questi in alto e quelli già trattati sotto. Se più estratti ne hanno, questi vengono per primi, ciascuno con il numero da trattare.
 2. Denaro in entrata: tocca il movimento e scegli la fattura che paga. Le più probabili sono in cima, ognuna con il suo motivo: *Importo uguale, numero nel testo, 2 giorni di distanza*. Si apre **Controlla il pagamento**, che mostra per ogni fattura quanto è aperto, quanto copre questo pagamento e quanto resta. Controlla e tocca il pulsante che indica l'importo, per esempio quello per 150,00 € e 2 fatture. Se alcune fatture danno insieme esattamente l'importo ricevuto, sono già scelte. Quando DesKilo è sicuro di alcuni movimenti, un pulsante li indica con il loro totale, per esempio **Confermi i 3 abbinamenti sicuri · 1.234,00 €**. Sicuro vuol dire: il testo della banca indica una sola fattura aperta, con il suo numero o il suo riferimento, e l'importo è esattamente quanto deve ancora. L'elenco si apre prima che si scriva qualcosa; tolga la spunta a ciò che non vuole e confermi. Un abbinamento che non riesce è indicato con il suo motivo, gli altri restano fatti e **Riprova** invia solo ciò che resta.
 3. Denaro in entrata da un cliente ancora senza fattura: tocchi il movimento, poi **Non è una fattura** e **Ancora nessuna fattura: pagamento di un cliente**, scelga il **Cliente** e tocchi **Registra il pagamento**. Il movimento si legge allora come pagamento di quel cliente, da assegnare in Fatture.
 4. Un pagamento di un cliente in attesa di assegnazione: toccalo, poi **Apri Fatture** per assegnarlo in **Da fare** a una o più fatture, **Abbina a una fattura** per saldare qui una fattura, oppure **Ritira** se non è denaro di quel cliente.

@@ -420,7 +420,7 @@ Un seul agenda réunit les dates de toutes les entreprises auxquelles vous êtes
 1. Dans Moi, ouvrez l'[Agenda](app:/me/calendar).
 2. Choisissez **Jour**, **3 jours**, **Semaine** ou **Mois**, en **Calendrier** ou en **Liste**, et avancez avec les flèches ou **Aujourd'hui**.
 3. Chaque date nomme son entreprise, dans la couleur de celle-ci. Une réunion à laquelle vous n'avez pas répondu porte **Pas encore confirmé**, une réunion annulée **Annulé**.
-4. Limitez les dates à une seule entreprise (ou **Toutes les entreprises**), et affinez avec **Réservations et présence**, **Alertes et messages** ou **Finances**.
+4. Limitez les dates à une seule entreprise (ou **Toutes les entreprises**), et affinez avec **Réservations et présence**, **Alertes et messages** ou **Finances**. Vos demandes et les décisions prises ne s'affichent que sous **Alertes et messages**.
 5. Touchez une date pour lire son entreprise, son heure et, pour un document reçu, son numéro et son montant, puis ouvrez-la de là : dans son entreprise, ou dans **Mes finances** quand une autre entreprise vous l'a envoyée.
 
 Un cours que vous animez y figure une fois, comme **Cours que vous donnez** ou **Cours que vous organisez**. Dans une entreprise dont vous pouvez lire les projets, leurs dates y figurent aussi : un travail avec une heure à cette heure, un autre travail ainsi que le premier et le dernier jour d'un projet en tête de la journée, comme **Toute la journée**, **Premier jour** ou **Dernier jour**. Chacune donne le titre et l'entreprise, jamais un montant ni un client. **Projets** affine l'agenda sur ces dates, et en ouvrir une mène au projet dans son entreprise. Votre adresse d'agenda transmet ces jours comme des dates sans heure, et les laisse de côté tant qu'elle montre seulement quand vous êtes occupé.
@@ -440,6 +440,7 @@ Un cours que vous animez y figure une fois, comme **Cours que vous donnez** ou *
 **Bon à savoir**
 
 - Une facture reçue montre son numéro et son montant. Rien d'autre de cette entreprise n'apparaît.
+- Un fichier d'agenda et l'adresse de votre agenda ne contiennent ni demandes ni décisions.
 - Vous seul lisez votre agenda. Un assistant qui agit pour vous ne le lit pas.
 - Un assistant qui agit pour vous ne peut ni créer, ni modifier, ni répondre à une réunion.
 - Si les dates ne peuvent pas être lues, l'agenda le dit et propose **Réessayer**.
@@ -603,7 +604,7 @@ Vous ouvrez un espace et ne savez pas par où commencer. La carte **Premiers pas
 
 **Public:** Propriétaire
 
-Le guide de mise en place mène votre entreprise à son premier objectif : la première facture, la première réservation ou la première cotisation. Deux étapes au plus l’en séparent. Tout le reste peut attendre.
+Le guide de mise en place mène votre entreprise à son premier objectif, par exemple la première facture, la première réservation ou le premier devis. Deux étapes au plus l’en séparent. Tout le reste peut attendre.
 
 ![](assets/help/images/user-start-guide-goal.fr.b13625c10.jpg)
 
@@ -612,21 +613,40 @@ Le guide de mise en place mène votre entreprise à son premier objectif : la pr
 **Étapes**
 
 1. Créez ou ouvrez votre entreprise dans l’application.
-2. Ouvrez **Configurer l’espace** > **Configurer l’espace**. Le titre nomme votre premier objectif et, dessous, une ligne dit où vous en êtes : « 0 sur 2 fait ».
+2. Ouvrez **Configurer l’espace** > **Configurer l’espace**. Le titre nomme votre premier objectif et, dessous, pour un objectif qui a des étapes, une ligne dit où vous en êtes : « 0 sur 2 fait ».
 3. La prochaine étape figure sur une carte. Touchez **Continuer**, remplissez la page et enregistrez.
 4. Quand la carte affiche **Valeurs habituelles**, l’application a choisi ce que prennent la plupart des entreprises de votre genre. Touchez **Garder** pour accepter, ou **Modifier** pour indiquer les vôtres.
 5. Faites l’autre étape de l’objectif. La ligne dit maintenant « 1 sur 2 fait ».
-6. Quand la carte affiche **Vous pouvez prendre votre première réservation.** ou la même chose pour votre facture ou votre cotisation, touchez son bouton : il ouvre une nouvelle facture, le calendrier, le plan ou les cotisations.
+6. Quand la carte affiche **Vous pouvez prendre votre première réservation.** ou la même chose pour un autre objectif, touchez son bouton. Il ouvre la page où vous le faites : une nouvelle facture, un nouveau devis, le calendrier, le plan, les cotisations ou la page où l’on saisit du temps.
 
-Le guide dit aussi si cette première réservation ou facture est vraiment possible. Une phrase comme **Vous pouvez prendre votre première réservation.** signifie que DesKilo vient de le vérifier. Sinon, le guide nomme la seule chose qui manque, par exemple **Tous les cours sont complets.**, avec le bouton vers la page où vous y remédiez. **Impossible de vérifier** signifie que personne ne le sait pour le moment ; ce n’est donc pas un oui : touchez **Réessayer**. La même phrase se trouve dans l’aperçu et sous **Vérifier et ouvrir**.
+**Prêt** signifie que la première chose peut vraiment se faire maintenant. Une phrase comme **Vous pouvez prendre votre première réservation.** ne s’affiche que si DesKilo vient de le vérifier. Sinon, le guide nomme la seule chose qui manque, par exemple **Tous les cours sont complets.**, avec le bouton vers la page où vous y remédiez. **Impossible de vérifier** signifie que personne ne le sait pour le moment ; ce n’est donc pas un oui : touchez **Réessayer**. La même phrase se trouve dans l’aperçu et sous **Vérifier et ouvrir**.
 
-*Le premier objectif de chaque genre d’activité*
+**Choisir un autre premier objectif**
 
-| Genre d’activité | Premier objectif | Ses étapes |
+Le genre de votre activité ne fait que suggérer un objectif. C’est vous qui décidez.
+
+1. Dans le guide de mise en place, allez à la carte **Que voulez-vous faire en premier ?** et touchez **Changer**. La carte n’apparaît pas quand il n’y a pas d’autre objectif à choisir, ni une fois l’objectif suggéré atteint.
+2. Cochez un objectif. **Suggéré** figure sous celui qui est habituel pour votre genre d’activité.
+3. Touchez **Commencer par là**. Le guide mène maintenant à cet objectif.
+
+La liste contient les objectifs dont la fonctionnalité est activée. Choisir un objectif n’active aucune fonctionnalité. Deux objectifs demandent une fonctionnalité que toutes les entreprises n’ont pas :
+
+- **Envoyez votre premier devis** demande **Devis clients**. Son étape est **Identité légale**, et il faut un client.
+- **Saisissez votre premier temps** demande **Temps des membres**. Il n’a pas d’étape ; il faut un projet ouvert.
+
+Un indépendant et une entreprise de services les trouvent juste après la facture.
+
+Votre choix est aussi un réglage : **Valeurs des réglages** > **Activité** > **Ce qu’il faut faire d’abord**. Vous pouvez y revenir à **Ce qui convient au type d’activité** ou prendre **Plus d’objectif**.
+
+Quand votre objectif est atteint, une carte le dit, par exemple **Votre premier devis est envoyé.**, et propose le suivant. Touchez **Ensuite : Envoyez votre première facture** pour continuer, ou **Rien de plus** pour un guide sans objectif. Rien ne s’ouvre tout seul.
+
+*L’objectif que l’application suggère à chaque genre d’activité*
+
+| Genre d’activité | Objectif suggéré | Ses étapes |
 |---|---|---|
-| **Espace de coworking** | Prenez la première réservation | **Places sur le plan** · **Tarifs et formules** |
-| **Studio** | Prenez la première réservation | **Cours et rendez-vous** · **Planning hebdomadaire** |
-| **Cabinet** · **Salon** | Prenez la première réservation | **Cours et rendez-vous** · **Intervenants et horaires** |
+| **Espace de coworking** | Prenez la première réservation d’une place | **Places sur le plan** · **Tarifs et formules** |
+| **Studio** | Prenez la première réservation d’un cours | **Cours et rendez-vous** · **Planning hebdomadaire** |
+| **Cabinet** · **Salon** | Prenez votre premier rendez-vous | **Cours et rendez-vous** · **Intervenants et horaires** |
 | **Commerce** · **Indépendant·e** · **Entreprise de services** | Envoyez votre première facture | **Identité légale** · **Comment recevoir vos paiements** |
 | **Association** | Facturez la première cotisation | **Tarifs et formules** · **Inviter des membres** |
 
@@ -635,7 +655,7 @@ Le guide dit aussi si cette première réservation ou facture est vraiment possi
 - Une étape qui en attend une autre dit laquelle. Si une fonctionnalité est désactivée, ses étapes disparaissent et l’objectif suivant qui convient à votre entreprise prend la place.
 - **Plus tard** contient les étapes qui peuvent attendre, **Fait** celles qui sont terminées. Les deux sont repliés ; le nombre après le nom dit combien il y en a.
 - Après **Garder**, **Annuler** retire votre accord jusqu’à la fermeture de l’application.
-- Une fois l’objectif atteint, le titre disparaît. Les étapes sous **Plus tard** restent là pour le jour où vous en aurez besoin.
+- Une fois l’objectif atteint, son titre disparaît. Les étapes sous **Plus tard** restent là pour le jour où vous en aurez besoin.
 - Ouvrir une étape ne la termine pas. Ce que vous enregistrez, si.
 - Sous la liste, **Ce que fait votre entreprise** change les fonctionnalités que vous utilisez, et **Vérifier et ouvrir** montre ce qui est prêt, ce qui reste à faire et ce qui est public. **Réglages avancés** se trouve replié en dessous.
 - Sur un téléphone, une barre en bas ramène au guide et mène à l’étape suivante. Dans une fenêtre large, la liste reste à côté de la page de l’étape.
@@ -3396,7 +3416,7 @@ Chaque mouvement d'un relevé importé attend qu'une personne dise ce qu'il est.
 
 **Étapes**
 
-1. Ouvrez [Relevés bancaires](app:/money/bank) et touchez un relevé : ses mouvements sont listés sous **2 · Affecter les mouvements**.
+1. Ouvrez [Relevés bancaires](app:/money/bank) et touchez un relevé : ses mouvements sont listés sous **2 · Affecter les mouvements**. La tâche **Rapprocher 17 mouvements bancaires** sous **À traiter**, et **Lignes bancaires à rapprocher** dans la comptabilité, mènent droit à ce travail : si un seul relevé a des mouvements à traiter, il s'ouvre avec ceux-ci en haut et les mouvements traités en dessous. Si plusieurs en ont, ces relevés viennent en premier, chacun avec son nombre à traiter.
 2. Argent reçu : touchez le mouvement et choisissez la facture qu'il règle. Les plus probables viennent d'abord, chacune avec sa raison : *Montant égal, numéro dans le texte, 2 jours d'écart*. **Vérifier le paiement** s'ouvre et montre, pour chaque facture, ce qui est dû, ce que ce paiement couvre et ce qui reste dû. Vérifiez et touchez le bouton qui nomme le montant, par exemple **Confirmer 150,00 € pour 2 factures**. Si des factures font ensemble exactement le montant reçu, elles sont déjà choisies. Quand DesKilo est sûr de certains mouvements, un bouton les nomme avec leur total, par exemple **Confirmer les 3 rapprochements sûrs · 1 234,00 €**. Sûr veut dire : le texte de la banque nomme une seule facture ouverte, par son numéro ou sa référence, et le montant est exactement ce qu'elle doit encore. La liste s'ouvre avant que rien ne soit écrit ; décochez ce que vous ne voulez pas et confirmez. Un rapprochement qui échoue est nommé avec sa raison, les autres restent faits, et **Réessayer** n'envoie que ce qui reste.
 3. Argent reçu d'un client sans facture pour l'instant : touchez le mouvement, puis **Pas une facture** et **Pas encore de facture : paiement d'un client**, choisissez le **Client** et touchez **Enregistrer le paiement**. Le mouvement se lit alors comme le paiement de ce client, à affecter dans Factures.
 4. Un paiement de client en attente d'affectation : touchez-le, puis **Ouvrir Factures** pour l'affecter sous **À faire** à une ou plusieurs factures, **Rapprocher d'une facture** pour régler ici une facture, ou **Reprendre** si ce n'est pas l'argent de ce client.
@@ -10157,7 +10177,7 @@ Dans ce chapitre :
 
 **Public:** Propriétaire · Copropriétaire
 
-Vous voulez que l’application corresponde à votre activité avant de configurer quoi que ce soit. L’application pose cette question quand vous créez l’entreprise. Ensuite, elle se trouve dans l’étape **Nom, pays et fuseau horaire** du guide de mise en place. La réponse décide aussi de votre [premier objectif](help:user.start.questionnaire).
+Vous voulez que l’application corresponde à votre activité avant de configurer quoi que ce soit. L’application pose cette question quand vous créez l’entreprise. Ensuite, elle se trouve dans l’étape **Nom, pays et fuseau horaire** du guide de mise en place. La réponse suggère aussi votre [premier objectif](help:user.start.questionnaire) ; vous pouvez en choisir un autre.
 
 <!-- image: setup-kind-choose -->
 

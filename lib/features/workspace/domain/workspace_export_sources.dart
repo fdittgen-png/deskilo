@@ -396,6 +396,7 @@ const List<ExportSource> workspaceExportSources = [
   // #4623 — the sales orders, revisions (a confirmed one as frozen), the invoice each became; the customers' contacts
   ExportSource.everyColumn('customer_orders'), ExportSource.everyColumn('customer_order_revisions'),
   ExportSource.everyColumn('customer_order_invoicings'), ExportSource.everyColumn('customer_contacts'),
+  ExportSource.everyColumn('people_told_apart'),
   ExportSource.everyColumn('customer_groups'), // the groups the customers are sorted into
   ExportSource.everyColumn('customer_addresses'), // the addresses kept beside the billed one
   ExportSource.everyColumn('sales_policy_overrides'), // what a group or a customer says of partial deliveries

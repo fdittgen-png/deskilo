@@ -111,7 +111,7 @@ select is((select string_agg(distinct x ->> 'state', ' ') || ' ' || count(*) fro
 select is((select count(*)::int from jsonb_array_elements(pg_temp.got(1, 'list', '{"states": true}')::jsonb -> 'entries') x where x ?| array['review', 'event']), 0, 'and nothing else of it');
 select is((select count(*)::int from jsonb_array_elements(public.me_calendar_page(pg_temp.u(1), '2026-03-10', '2026-03-11', null, null, 500) -> 'items') i where i ->> 'title' like 'Work%'), 0, 'the owner''s calendar does not show it');
 select is((select count(*)::int from jsonb_array_elements(public.me_calendar_page(pg_temp.u(3), now() - interval '1 day', now() + interval '1 day', null, null, 500) -> 'items') i
-  where i ->> 'kind' = 'request' and i ->> 'title' = 'project_time.submitted'), 12, 'the member''s calendar shows what they asked');
+  where i ->> 'kind' = 'request' and i ->> 'title' = '' and i -> 'about' = '{"type": "project_time", "action": "submitted"}'), 12, 'the member''s calendar shows what they asked');
 
 -- ── who decides, and who reads ──
 select is(pg_temp.decided(n, 501, true), wants, who) from (values (1, 3, 'DKN01', 'the member does not decide their own request'), (2, 7, 'DKN01', 'nor a colleague'),

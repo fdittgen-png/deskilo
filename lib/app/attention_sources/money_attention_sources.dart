@@ -8,8 +8,7 @@
 // (attention_wiring.dart registers them).
 import '../../core/navigation/routes.dart';
 import '../../core/time/clock.dart';
-import '../../features/money/application/payment_reversals.dart';
-import '../../features/money/providers/money_providers.dart';
+import '../../features/money/providers/payment_reversals_provider.dart';
 import '../../features/sessions/providers/open_places_providers.dart';
 import '../../features/workspace/domain/attention.dart';
 import '../../features/workspace/domain/workspace_feature.dart';
@@ -34,12 +33,11 @@ final _reversalsAttention = AttentionSource(
   id: 'reversals',
   feature: WorkspaceFeature.moneyTab,
   permissions: const {WorkspacePermission.viewFinances},
-  reads: [currentWorkspaceProvider],
+  reads: [paymentReversalsProvider],
   lines: (ref) async {
-    final payments = ref.watch(paymentGatewayRepositoryProvider);
     final workspaceId = await currentWorkspaceId(ref);
-    if (workspaceId == null) return const [];
-    final reversed = await reversalsAwaitingReviewIn(payments, workspaceId);
+    if (workspaceId == null || !ref.mounted) return const [];
+    final reversed = await ref.watch(paymentReversalsProvider(workspaceId).future);
     if (reversed.isEmpty) return const [];
     return [
       Attention(

@@ -12,6 +12,9 @@ import 'setup_status.dart';
 import 'setup_step_id.dart';
 import 'workspace_feature.dart';
 
+/// The setting that holds the owner's choice of the first goal: the code of a goal, 'none', or empty for the suggestion.
+const setupGoalSettingKey = 'business.first_goal';
+
 /// A first goal, with the [steps] that come before it.
 enum SetupGoal {
   invoice('invoice', WorkspaceFeature.invoicing, [SetupStepId.legalIdentity, SetupStepId.paymentMethods]),

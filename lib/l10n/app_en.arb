@@ -5375,6 +5375,16 @@
       }
     }
   },
+  "bankLinesDone": "Done ({count, plural, one{{count}} other{{count}}})",
+  "@bankLinesDone": {
+    "description": "Heading above the movements of a bank statement that wait for nobody any more, below those still to do. The placeholder count is how many they are.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
   "bankMarkAmount": "amount equal",
   "@bankMarkAmount": {
     "description": "Why an invoice fits, inside a list of reasons."
@@ -6674,6 +6684,31 @@
   "bankUnmatchTitle": "Undo this match?",
   "@bankUnmatchTitle": {
     "description": "#2380 money-in unmatch: the dialog title"
+  },
+  "bankWorkCompleted": "Completed statements",
+  "@bankWorkCompleted": {
+    "description": "Bank statements page opened to match what is left: heading of the statements in which nothing is to do, below those with work."
+  },
+  "bankWorkNext": "Next: {statement}, {open, plural, one{{open} to do} other{{open} to do}}",
+  "@bankWorkNext": {
+    "description": "Button above the movements of a statement in which nothing is left: opens the next statement with work. The placeholder statement is its account and its days, open how many of its movements are to do.",
+    "placeholders": {
+      "statement": {
+        "type": "String"
+      },
+      "open": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "bankWorkNone": "Nothing is left to match.",
+  "@bankWorkNone": {
+    "description": "Bank statements page opened to match what is left: no movement of any statement waits for a person any more."
+  },
+  "bankWorkStatementDone": "Nothing is left to match in this statement.",
+  "@bankWorkStatementDone": {
+    "description": "Bank statements page, above the movements of a statement: none of them waits any more, but another statement may still have some."
   },
   "baseRoleNote": "Everyone has exactly one base role: User, Administrator, Co-owner or Owner. Other roles add to it; none takes anything away.",
   "@baseRoleNote": {
@@ -10658,6 +10693,10 @@
   "@billingCustomerEmailInvalid": {
     "description": "the billing customers screen and editor (#4164)"
   },
+  "billingCustomerErased": "This person had their data erased when they left. They cannot be kept as a customer.",
+  "@billingCustomerErased": {
+    "description": "Why somebody who left was not kept as a customer: their data were erased with the membership."
+  },
   "billingCustomerGone": "This customer is no longer one of yours. Nothing was saved.",
   "@billingCustomerGone": {
     "description": "the billing customers screen and editor (#4164)"
@@ -10872,6 +10911,10 @@
   "billingCustomerStale": "This customer changed since you opened it. Close it and open it again; nothing was saved.",
   "@billingCustomerStale": {
     "description": "the billing customers screen and editor (#4164)"
+  },
+  "billingCustomerStillMember": "This person is still a member. They can be kept as a customer once they have left.",
+  "@billingCustomerStillMember": {
+    "description": "Why somebody was not kept as a customer: they have not left as a member yet."
   },
   "billingCustomerStreet": "Street and number",
   "@billingCustomerStreet": {
@@ -45940,6 +45983,10 @@
   "@meAvatarMenu": {
     "description": "The person's avatar in the Me dock and header, which opens the menu with the account, my data and help (#4921)."
   },
+  "meCalendarActivityHelp": "Also shows your requests and the decisions on them",
+  "@meCalendarActivityHelp": {
+    "description": "help line of the chip that narrows the calendar of Me to alerts and messages"
+  },
   "meCalendarAllBusinesses": "All businesses",
   "@meCalendarAllBusinesses": {
     "description": "#4735 the business filter, nothing chosen"
@@ -46121,6 +46168,51 @@
   "meCalendarOpenReceived": "Open as received",
   "@meCalendarOpenReceived": {
     "description": "#4735 the date pane at the desk: open a document a business sent, as the person received it"
+  },
+  "meCalendarRequestAccepted": "{what} · accepted",
+  "@meCalendarRequestAccepted": {
+    "description": "a request that was accepted",
+    "placeholders": {
+      "what": {
+        "type": "String"
+      }
+    }
+  },
+  "meCalendarRequestExpired": "{what} · expired",
+  "@meCalendarRequestExpired": {
+    "description": "a request nobody decided in time",
+    "placeholders": {
+      "what": {
+        "type": "String"
+      }
+    }
+  },
+  "meCalendarRequestRefused": "{what} · refused",
+  "@meCalendarRequestRefused": {
+    "description": "a request that was refused",
+    "placeholders": {
+      "what": {
+        "type": "String"
+      }
+    }
+  },
+  "meCalendarRequestWaiting": "{what} · waiting",
+  "@meCalendarRequestWaiting": {
+    "description": "a request that waits for a decision; {what} is the kind of request, such as Expense",
+    "placeholders": {
+      "what": {
+        "type": "String"
+      }
+    }
+  },
+  "meCalendarRequestWithdrawn": "{what} · withdrawn",
+  "@meCalendarRequestWithdrawn": {
+    "description": "a request the person took back",
+    "placeholders": {
+      "what": {
+        "type": "String"
+      }
+    }
   },
   "meCalendarSiteTime": "{times} in {place}",
   "@meCalendarSiteTime": {
@@ -78097,10 +78189,6 @@
   "setupEmployeesRoles": "Open the roles",
   "@setupEmployeesRoles": {
     "description": "the button of the setup step to the page where a role gets a right"
-  },
-  "setupFirstGoalBooking": "Take the first booking",
-  "@setupFirstGoalBooking": {
-    "description": "Heading of the setup guide while nobody has booked a place, a class or an appointment yet."
   },
   "setupFirstGoalCount": "{done} of {total} done",
   "@setupFirstGoalCount": {

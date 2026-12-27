@@ -36,12 +36,12 @@ begin
       left join public.services sv on sv.id = s.service_id
      where (mine.id is not null or g.account_id is not null) and b.state <> 'cancelled' and s.state <> 'cancelled' and s.starts_at < p_to and s.ends_at > p_from
     union all
-    select 'request', e.id, e.workspace_id, true, e.created_at, null, e.type || '.' || e.action, e.status, null, null, null
+    select 'request', e.id, e.workspace_id, true, e.created_at, null, '', e.status, null, null, null
       from public.events e join mine on mine.id = e.actor_member_id
      where e.status = 'pending' and e.created_at >= p_from and e.created_at < p_to
        and public.event_readable_by(mine.id, e.workspace_id, e.type, e.actor_member_id, e.subject_member_id)
     union all
-    select 'decision', e.id, e.workspace_id, true, e.decided_at, null, e.type || '.' || e.action, e.status, null, null, null
+    select 'decision', e.id, e.workspace_id, true, e.decided_at, null, '', e.status, null, null, null
       from public.events e join mine on mine.id = e.actor_member_id
      where e.status <> 'pending' and e.decided_at >= p_from and e.decided_at < p_to
        and public.event_readable_by(mine.id, e.workspace_id, e.type, e.actor_member_id, e.subject_member_id)
@@ -135,10 +135,13 @@ begin
            'at', p.at, 'until', p.until, 'title', p.title, 'state', p.state, 'amount_minor', p.amount_minor,
            'currency', p.currency, 'number', p.number, 'key', p.key,
            'role', p.role, 'all_day', p.all_day,
+           -- what a request or a decision is about, as codes: the reader has the words for them in their language
+           'about', case when e.id is not null then jsonb_build_object('type', e.type, 'action', e.action) end,
            'day', coalesce(p.own_day, (p.at at time zone coalesce(w.timezone, 'UTC'))::date)) order by p.at, p.key), '[]'::jsonb),
          count(*)
     into v_items, v_count
-    from page p left join public.workspaces w on w.id = p.workspace_id;
+    from page p left join public.workspaces w on w.id = p.workspace_id
+    left join public.events e on p.kind in ('request', 'decision') and e.id = p.id;
 
   if v_count > v_limit then
     v_items := v_items - v_limit;

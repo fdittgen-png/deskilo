@@ -58,7 +58,7 @@ begin
   end if;
   select * into v_to from public.members
    where id = p_to_member_id and workspace_id = v_ws;
-  if v_to.id is null or v_to.status = 'exited' then
+  if v_to.id is null or (v_to.status = 'exited' and not public.former_member_is_customer(v_to)) then
     raise exception 'unknown or departed member' using errcode = '22023';
   end if;
   -- #3346 — the biller never moves money onto, or off, their own account:

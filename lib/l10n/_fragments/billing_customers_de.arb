@@ -37,6 +37,8 @@
   "billingCustomerNotAllowed": "Sie dürfen hier keine Rechnungskunden verwalten. Nichts wurde gespeichert.",
   "billingCustomerMemberArchived": "Dieser Kunde ist archiviert. Holen Sie ihn zuerst zurück und machen Sie ihn dann zum Mitglied.",
   "billingCustomerMemberMetOnce": "Dieser Kunde wurde nur für einen Auftrag angelegt. Behalten Sie ihn zuerst als Kunden und machen Sie ihn dann zum Mitglied.",
+  "billingCustomerStillMember": "Diese Person ist noch Mitglied. Sie kann als Kunde behalten werden, sobald sie ausgetreten ist.",
+  "billingCustomerErased": "Die Daten dieser Person wurden beim Austritt gelöscht. Sie kann nicht als Kunde behalten werden.",
   "billingCustomerMemberAccessOpen": "Jemand hat Zugang zu den Rechnungen dieses Kunden. Geben Sie zuerst an, ob dieser Zugang bleibt oder endet.",
   "billingCustomerGone": "Dieser Kunde gehört nicht mehr zu Ihnen. Nichts wurde gespeichert.",
   "billingCustomerSaveFailed": "Der Kunde wurde nicht gespeichert.",

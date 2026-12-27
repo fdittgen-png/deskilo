@@ -94,7 +94,7 @@ The assignment comes from [`tool/quality_rows/shard_of.dart`](https://github.com
 | `gate` | `quality · test · gates` | All `test/**/*_test.dart` outside `test/features/`, except `test/core/`, `test/app/`, `test/a11y/` and `test/ux/`; includes lint, tool, i18n and perf tests, the demo files from `demo_h` to `demo_l`, and `test/ux/nested_*`, `invoic*` and `billing_*` | 30 min |
 | `gate2` | `quality · test · UX` | `test/ux/` and `test/app/desk_measures_test.dart`, except the files of `test/ux/` that another shard names | 30 min |
 | `money` | `quality · test · money a-m` | `test/features/money/` files whose path under it sorts before `n`, `test/ux/desk_guard_money_pages*` and `test/ux/role_walk_*` | 45 min |
-| `reservations` | `quality · test · reservations` | `test/features/reservations/`, `test/a11y/`, `test/app/shell/`, `test/ux/desk_guard_rest_pages*` and `test/ux/desk_guard_settings_pages*` | 30 min |
+| `reservations` | `quality · test · reservations` | `test/features/reservations/`, `test/a11y/`, `test/app/shell/`, the demo files from `demo_s` up to `demo_studio`, `test/ux/desk_guard_rest_pages*` and `test/ux/desk_guard_settings_pages*` | 30 min |
 | `money2` | `quality · test · money n-z, me and auth` | `test/features/money/` files from `n` on, `test/features/me/` and `auth/`, and `test/ux/demo_*` | 40 min |
 | `workspace` | `quality · test · workspace` | `test/features/workspace/` and the demo files from `demo_m` to `demo_r` | 40 min |
 | `rest` | `quality · test · other features` | All remaining feature tests, including `events/`; the tests of the calendar board: `test/app/calendar/` and `test/core/ui/board/` | 40 min |

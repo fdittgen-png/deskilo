@@ -125,6 +125,9 @@ abstract final class Routes {
 
   /// #5136 -- the bank statements: load a file, map its movements.
   static const moneyBank = '/money/bank';
+
+  /// The same page asked for the movements still to match: what a count of them opens.
+  static const moneyBankToMatch = '/money/bank?match=1';
   static const guestPasses = '/money/guest-passes'; // #3308
   static const useCatalogue = '/money/catalogue'; // #4718
   /// #4512 -- the categories an expense is filed under.

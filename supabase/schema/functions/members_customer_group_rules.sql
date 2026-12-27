@@ -14,7 +14,7 @@ begin
   -- judged by the row as it will be: the table still holds the status of before
   if new.customer_group_id is not null and new.status <> 'customer'
      and (current_user in ('authenticated', 'anon') and old.customer_group_id is null
-          or not (new.status in ('active', 'paused')
+          or not (new.status in ('active', 'paused', 'exited')
                   and exists (select 1 from public.billing_parties b where b.member_id = new.id))) then
     new.customer_group_id := null;
   end if;
