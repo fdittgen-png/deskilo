@@ -106,7 +106,7 @@ class VatDeclarationCard extends StatelessWidget {
         if (declaration.abroadNetCents != 0)
           Text(
             key: ValueKey('vat-decl-abroad-${declaration.id}'),
-            vatWords(l10n).vatDeclAbroad(money.formatMinor(declaration.abroadNetCents)),
+            vatAbroadNote(l10n, appFormatOf(context), declaration),
             style: theme.textTheme.bodySmall,
           ),
         // #2357 — with deductible VAT, what is

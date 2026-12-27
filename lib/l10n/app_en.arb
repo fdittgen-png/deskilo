@@ -98053,7 +98053,7 @@
   },
   "vatDeclAbroad": "Work on buildings abroad: {amount} before VAT. It is taxed where the building stands and is in no box of this return. Enter it where your tax office asks for it.",
   "@vatDeclAbroad": {
-    "description": "VAT return, on its page and in its print: the net amount of work on buildings abroad, which no box of the form contains.",
+    "description": "VAT return, on its page and in its print: the net amount of work on buildings abroad, which no box of the form contains. The amount arrives formatted.",
     "placeholders": {
       "amount": {
         "type": "String"

@@ -5,6 +5,7 @@
 // line it is NOT the quantity, so every reader asks here and never prints it.
 import 'commercial_line_snapshot.dart';
 import 'invoice.dart';
+import 'place_of_supply.dart' show uncl5305ReverseCharge;
 import 'vat_rate.dart';
 
 extension InvoiceLineCommercial on InvoiceLine {
@@ -49,7 +50,7 @@ extension InvoiceLineCommercial on InvoiceLine {
   /// Whether the line is work on a building abroad without VAT, which the VAT return states apart. The twin of `invoice_line_abroad`: a
   /// line with the seller's own VAT, or one whose treatment was set by hand to something else, stays in the boxes.
   bool get isWorkAbroad =>
-      (vatCategory == 'AE' || vatCategory == 'G') && (exactFacts?.placeCountry.isNotEmpty ?? false);
+      (vatCategory == uncl5305ReverseCharge || vatCategory == 'G') && (exactFacts?.placeCountry.isNotEmpty ?? false);
 }
 
 extension InvoiceLinePrinted on InvoiceLine {

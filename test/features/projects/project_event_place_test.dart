@@ -76,7 +76,6 @@ void main() {
     expect(projectCalendarItems(await _read(FakeProjectDoor(entries: [_meeting()])), days).single.body, 'Website');
     final own = MemberTimeBook(
       projects: const [MemberProject(id: 'p-1', title: 'Website', starts: '2026-01-01')],
-      times: const [],
       tasks: [MemberTask(id: 'e-1', project: 'p-1', day: '2026-05-12', minutes: 60, label: 'Site meeting', atTime: _day, place: 'Cellar')],
     );
     expect(memberCalendarItems(own, days).single.body, 'Website · Cellar');

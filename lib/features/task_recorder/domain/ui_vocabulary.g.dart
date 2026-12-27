@@ -7764,6 +7764,7 @@ const Set<String> uiKeys = {
   'vat-report',
   'vat-report-csv',
   'vat-report-pdf',
+  'vat-return-abroad',
   'vat-return-boxes',
   'vat-return-comparison',
   'vat-return-unreadable',
