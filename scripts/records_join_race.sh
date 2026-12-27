@@ -119,7 +119,7 @@ SQL
 # told NAME: the code the contender was refused with and its reasons, 'done' without one.
 told() {
   local code; code=$(sed -n 's/^ERROR: *\([A-Z0-9]\{5\}\):.*/\1/p' "$scratch/$1.b" | head -1)
-  if [[ -z "$code" ]]; then echo "done"; else echo "$code$(sed -n 's/^DETAIL: */ /p' "$scratch/$1.b" | head -1)"; fi
+  if [[ -z "$code" ]]; then echo "done"; else echo "$code$(sed -n 's/^DETAIL: *\(.\)/ \1/p' "$scratch/$1.b" | head -1)"; fi
 }
 joined='DKU22 {"reasons": ["joined"]}'
 
