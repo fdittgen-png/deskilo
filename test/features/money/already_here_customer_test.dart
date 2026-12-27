@@ -138,6 +138,21 @@ void main() {
     expect(_key('already-here-$id'), findsNothing);
   });
 
+  testWidgets('the name alone asks nothing: it can be taken, and saving past it tells nobody apart', (tester) async {
+    final id = await open(tester);
+    port.hits = [
+      PersonHit(kind: PersonHitKind.customer, id: id, name: 'Sophie Martin', reason: 'name', strength: PersonHitStrength.nameOnly),
+    ];
+    await leave(tester, 'billing-customer-last-name', 'Martin');
+    expect(_key('already-here-$id'), findsOneWidget);
+    expect(_key('already-here-take-$id'), findsOneWidget);
+    expect(_key('already-here-other-$id'), findsNothing);
+    await leave(tester, 'billing-customer-company', 'Atelier Nord');
+    await press(tester, 'billing-customer-save');
+    expect(made?.subjectId, isNot(id));
+    expect(port.told, isEmpty);
+  });
+
   testWidgets('a person who may work for the company is said, and cannot be taken', (tester) async {
     final id = await open(tester);
     port.hits = [

@@ -169,8 +169,8 @@ class AlreadyHereLines extends StatelessWidget {
   );
 }
 
-/// One hit: how sure it is, who it is, and the two answers. A name alone is a quiet line; a person beside a company is
-/// only said.
+/// One hit: how sure it is, who it is, and the two answers. A name alone is a quiet line that asks nothing and can only be
+/// taken; a person beside a company is only said.
 class _HitLine extends StatelessWidget {
   const _HitLine({required this.here, required this.hit});
 
@@ -199,7 +199,8 @@ class _HitLine extends StatelessWidget {
             _text(l10n, appFormatOf(context), hit),
             style: quiet ? theme.textTheme.bodySmall : theme.textTheme.bodyMedium,
           ),
-          if (same) ...[
+          // the name alone is no question: many people share one, so nothing is there to be answered with no
+          if (take != null || (same && !quiet)) ...[
             const FormGap.small(),
             Wrap(
               spacing: AppSpacing.sm,
@@ -209,11 +210,12 @@ class _HitLine extends StatelessWidget {
                   TextButton(key: ValueKey('already-here-take-${hit.id}'), onPressed: take, child: Text(l10n.alreadyHereTake)),
                 if (take != null && !quiet)
                   OutlinedButton(key: ValueKey('already-here-take-${hit.id}'), onPressed: take, child: Text(l10n.alreadyHereTake)),
-                TextButton(
-                  key: ValueKey('already-here-other-${hit.id}'),
-                  onPressed: () => here.isSomebodyElse(hit),
-                  child: Text(l10n.alreadyHereOther),
-                ),
+                if (!quiet)
+                  TextButton(
+                    key: ValueKey('already-here-other-${hit.id}'),
+                    onPressed: () => here.isSomebodyElse(hit),
+                    child: Text(l10n.alreadyHereOther),
+                  ),
               ],
             ),
           ],
