@@ -9,6 +9,7 @@ import '../../../../core/i18n/app_format.dart';
 import '../../../../core/ids/request_id.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/trace/order_rest_refusal.dart';
+import '../../../../core/ui/adaptive/task_surface.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/order_closed_rest.dart';
@@ -17,40 +18,73 @@ import '../../domain/order_closed_rest.dart';
 const _reason = 'reason';
 
 /// Asks why the rest is closed under [hint], which says what closing does, with [reader], who else reads the reason, and
-/// sends it through [close]. What [close]
+/// sends it through [close]. [facts] is read with the form's own ref: what the person sees before confirming, and whether it is
+/// there yet; the confirmation waits until it is. What [close]
 /// answers is the refusal in words, shown in the form; null closes the form. One form sends one request identity.
 Future<void> showCloseRestSheet(
   BuildContext context, {
   required String hint,
   required int maxLength,
   Widget? reader,
+  ({bool ready, Widget shown}) Function(WidgetRef ref)? facts,
   required Future<String?> Function(WidgetRef ref, String reason, String requestId) close,
-}) async {
-  final l10n = context.l10n;
-  final reason = FormControllers();
-  final requestId = newRequestId();
-  await showScopedFormSheet(
-    context,
-    (ref) => AppFormSheet(
+}) => showTask<bool>(
+  context,
+  size: TaskSize.standard,
+  builder: (_) => _CloseRestForm(hint: hint, maxLength: maxLength, reader: reader, facts: facts, close: close),
+);
+
+/// The form of [showCloseRestSheet]. It is built again when what [facts] watches changes, and keeps what was typed.
+class _CloseRestForm extends ConsumerStatefulWidget {
+  const _CloseRestForm({
+    required this.hint,
+    required this.maxLength,
+    required this.reader,
+    required this.facts,
+    required this.close,
+  });
+
+  final String hint;
+  final int maxLength;
+  final Widget? reader;
+  final ({bool ready, Widget shown}) Function(WidgetRef ref)? facts;
+  final Future<String?> Function(WidgetRef ref, String reason, String requestId) close;
+
+  @override
+  ConsumerState<_CloseRestForm> createState() => _CloseRestFormState();
+}
+
+/// Holds the reason and the one request identity of the form.
+class _CloseRestFormState extends ConsumerState<_CloseRestForm> {
+  final _fields = FormControllers();
+  final _requestId = newRequestId();
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final now = widget.facts?.call(ref);
+    return AppFormSheet(
       title: l10n.orderRestClose,
       submitLabel: l10n.orderRestClose,
       submitKey: const ValueKey('close-rest-confirm'),
-      onDispose: reason.dispose,
-      validate: () => reason.values[_reason]!.isEmpty ? {_reason: l10n.orderRestReason} : const {},
-      onSubmit: () => close(ref, reason.values[_reason]!, requestId),
+      submitWaits: !(now?.ready ?? true),
+      onDispose: _fields.dispose,
+      validate: () => _fields.values[_reason]!.isEmpty ? {_reason: l10n.orderRestReason} : const {},
+      onSubmit: () => widget.close(ref, _fields.values[_reason]!, _requestId),
       builder: (context, refresh) => [
-        Text(hint, key: const ValueKey('close-rest-hint')),
-        ?reader,
+        Text(widget.hint, key: const ValueKey('close-rest-hint')),
+        if (now != null) ...[const FormGap.small(), now.shown, const FormGap.small()],
+        ?widget.reader,
         AppTextField(
           key: const ValueKey('close-rest-reason'),
-          controller: reason[_reason],
+          controller: _fields[_reason],
           fieldKey: _reason,
           label: l10n.orderRestReason,
-          maxLength: maxLength,
+          maxLength: widget.maxLength,
         ),
       ],
-    ),
-  );
+    );
+  }
 }
 
 /// The words for [word], one of [RestRefusalWords]; null for any other. [amount] writes what is to be paid back.

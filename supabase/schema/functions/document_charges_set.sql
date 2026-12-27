@@ -134,7 +134,7 @@ begin
     v_out := v_out || public.document_charge_lines(
       jsonb_build_object('description', v_code.label, 'unit', '{"code": "flat", "label": "flat", "un_ece_code": "LS"}'::jsonb)
         || (v_line - 'line_id' - 'line_no' - 'origin' - 'vat_rate_id' - 'charge' - 'requested_on' - 'delivery_address' - 'policies'),
-      jsonb_build_object('code', v_code.code, 'auto', false, 'group', v_group), v_total,
+      jsonb_build_object('code', v_code.code, 'auto', false, 'group', v_group) || public.document_charge_choice(v_code), v_total,
       case when v_code.vat_mode = 'own_rate' then jsonb_build_array(jsonb_build_object('vat_rate_id', v_code.vat_rate_id, 'line_no', 0, 'net', 0))
            else v_shares end, v_digits, v_parts, '[]'::jsonb);
   end loop;
@@ -155,7 +155,7 @@ begin
       v_out := v_out || public.document_charge_lines(
         jsonb_build_object('description', v_code.label, 'quantity', '1', 'basis', 'net', 'base_quantity', '1', 'supply', 'general',
                            'price_source', 'none', 'unit', '{"code": "flat", "label": "flat", "un_ece_code": "LS"}'::jsonb),
-        jsonb_build_object('code', v_code.code, 'auto', true, 'group', coalesce(v_parts #>> '{0,charge,group}', gen_random_uuid()::text)),
+        jsonb_build_object('code', v_code.code, 'auto', true, 'group', coalesce(v_parts #>> '{0,charge,group}', gen_random_uuid()::text)) || public.document_charge_choice(v_code),
         v_code.amount_minor,
         case when v_code.vat_mode = 'own_rate' then jsonb_build_array(jsonb_build_object('vat_rate_id', v_code.vat_rate_id, 'line_no', 0, 'net', 0))
              else v_shares end, v_digits, v_parts, v_taken);

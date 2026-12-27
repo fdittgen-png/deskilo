@@ -412,6 +412,7 @@ L'IVA di ogni fattura diventa esigibile il giorno che fissa la legge del suo Pae
 Lei vende beni e servizi in Francia e vuole sapere in quale mese diventa esigibile l'IVA di ciascuno. Seguono due giorni diversi, anche quando una fattura contiene entrambi:
 
 - I beni: alla loro consegna, anche se la fattura non è pagata.
+- Le spese di consegna: con i beni che accompagnano, salvo che la spesa sia **Un servizio a sé**: veda [Spese di consegna](help:user.money.delivery-charges).
 - I servizi: al loro incasso. Il pagamento di una parte della fattura conta per i servizi secondo la loro quota.
 - Un acconto: al suo incasso, anche per i beni.
 

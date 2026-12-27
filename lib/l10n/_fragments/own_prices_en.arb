@@ -1,0 +1,163 @@
+{
+  "ownPricesOverview": "Price overview",
+  "@ownPricesOverview": {
+    "description": "title of the document with a member's prices while nothing is agreed"
+  },
+  "ownPricesAgreement": "Agreement",
+  "@ownPricesAgreement": {
+    "description": "title of the document with a member's prices once a deal is confirmed"
+  },
+  "ownPricesEveryMonth": "Every month",
+  "@ownPricesEveryMonth": {
+    "description": "heading: the prices a member owes every month"
+  },
+  "ownPricesOnUse": "Only when used",
+  "@ownPricesOnUse": {
+    "description": "heading: the prices a member pays only for what they use"
+  },
+  "ownPricesIncluded": "Included",
+  "@ownPricesIncluded": {
+    "description": "heading: what a member has without paying more"
+  },
+  "ownPricesNotSet": "Not set",
+  "@ownPricesNotSet": {
+    "description": "in place of an amount: nobody has set this price"
+  },
+  "ownPricesFree": "Free of charge",
+  "@ownPricesFree": {
+    "description": "in place of an amount: the price is set to nothing"
+  },
+  "ownPricesWhenExtra": "per half-day beyond the included ones",
+  "@ownPricesWhenExtra": {
+    "description": "beside the price of an extra half-day: its unit and when it is due"
+  },
+  "ownPricesWhenService": "each time you take it",
+  "@ownPricesWhenService": {
+    "description": "beside the price of a service: when it is due"
+  },
+  "ownPricesWhenPlace": "per half-day, booked as a whole",
+  "@ownPricesWhenPlace": {
+    "description": "beside the price of a level, a room or a desk: its unit and when it is due"
+  },
+  "ownPricesWhenAccessory": "per half-day at a place that has it",
+  "@ownPricesWhenAccessory": {
+    "description": "beside the price of an accessory: its unit and when it is due"
+  },
+  "ownPricesWhenPackage": "{days, plural, one{for 1 day, when you buy it} other{for {days} days, when you buy it}}",
+  "@ownPricesWhenPackage": {
+    "description": "beside the price of a package of days: how many days, and when it is due",
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "ownPricesWithVat": "Prices include VAT.",
+  "@ownPricesWithVat": {
+    "description": "under the title of a member's prices: the amounts hold the VAT"
+  },
+  "ownPricesWithSalesTax": "Prices include sales tax.",
+  "@ownPricesWithSalesTax": {
+    "description": "under the title of a member's prices: the amounts hold the sales tax of the United States"
+  },
+  "ownPricesWithoutVat": "No VAT is charged.",
+  "@ownPricesWithoutVat": {
+    "description": "under the title of a member's prices: the business charges no VAT"
+  },
+  "ownPricesSince": "These prices apply since {day}.",
+  "@ownPricesSince": {
+    "description": "the first day the member's deal applies; day arrives formatted",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "ownPricesAsOf": "Prices as of {day}.",
+  "@ownPricesAsOf": {
+    "description": "the day of a price overview; day arrives formatted",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "ownPricesNext": "A new deal is confirmed and applies from {day}.",
+  "@ownPricesNext": {
+    "description": "below a member's prices: a deal that has not begun; day arrives formatted",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "ownPricesDiscount": "A discount of {rate} on places and accessories is already taken off.",
+  "@ownPricesDiscount": {
+    "description": "the discount of a deal; rate arrives formatted with its percent sign",
+    "placeholders": {
+      "rate": {
+        "type": "String"
+      }
+    }
+  },
+  "ownPricesHalfDays": "{count, plural, one{1 half-day in {month} ({share} of the open days)} other{{count} half-days in {month} ({share} of the open days)}}",
+  "@ownPricesHalfDays": {
+    "description": "the half-days a subscription includes in a month; month and share arrive formatted",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "month": {
+        "type": "String"
+      },
+      "share": {
+        "type": "String"
+      }
+    }
+  },
+  "ownPricesPlaces": "Booking as a whole: {names}",
+  "@ownPricesPlaces": {
+    "description": "the levels, rooms and desks that cost nothing when booked as a whole; names is a list with commas",
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "ownPricesNotRead": "The document was not made: the prices of this member could not be read.",
+  "@ownPricesNotRead": {
+    "description": "message: the agreement of a member was not made because a price could not be read"
+  },
+  "reportFieldMeaningDocumentTitle": "Title of a member's prices: Agreement once a deal is confirmed, Price overview before",
+  "@reportFieldMeaningDocumentTitle": {
+    "description": "report guide: meaning of document_title"
+  },
+  "reportFieldMeaningTermsFrom": "The day a member's prices apply from",
+  "@reportFieldMeaningTermsFrom": {
+    "description": "report guide: meaning of terms_from"
+  },
+  "reportFieldMeaningPriceBasis": "Whether the prices include tax",
+  "@reportFieldMeaningPriceBasis": {
+    "description": "report guide: meaning of price_basis"
+  },
+  "reportFieldMeaningTermsDiscount": "The discount of the member's deal, already taken off",
+  "@reportFieldMeaningTermsDiscount": {
+    "description": "report guide: meaning of terms_discount"
+  },
+  "reportFieldMeaningNextTerms": "The confirmed deal that has not begun yet",
+  "@reportFieldMeaningNextTerms": {
+    "description": "report guide: meaning of next_terms"
+  },
+  "reportFieldMeaningMonthlyPrices": "What the member owes every month, one row each",
+  "@reportFieldMeaningMonthlyPrices": {
+    "description": "report guide: meaning of monthly_prices"
+  },
+  "reportFieldMeaningUsePrices": "What the member pays only when used, with unit and occasion, one row each",
+  "@reportFieldMeaningUsePrices": {
+    "description": "report guide: meaning of use_prices"
+  },
+  "reportFieldMeaningIncludedItems": "What is included for the member, one row each",
+  "@reportFieldMeaningIncludedItems": {
+    "description": "report guide: meaning of included_items"
+  }
+}

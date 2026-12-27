@@ -5868,6 +5868,11 @@
   "chargeCodeStale": "Este gasto de entrega cambió desde que lo abrió. Ciérrelo y ábralo de nuevo; no se guardó nada.",
   "chargeCodeVat": "IVA",
   "chargeCodeVatOwn": "Un tipo propio",
+  "chargeCodeWith": "Tipo de gasto",
+  "chargeCodeWithGoods": "Forma parte de la mercancía",
+  "chargeCodeWithHint": "Es un servicio propio cuando la mercancía viaja por cuenta y riesgo del cliente y usted repercute el transporte exactamente a su coste. Su IVA espera entonces al pago allí donde lo hace el IVA de los servicios.",
+  "chargeCodeWithInvalid": "Elija si el gasto forma parte de la mercancía o es un servicio propio.",
+  "chargeCodeWithService": "Un servicio propio",
   "chargeCodesEmpty": "Aún no hay gastos de entrega.",
   "chargeCodesSubtitle": "El transporte, el embalaje y la manipulación que pueden llevar sus presupuestos y pedidos",
   "chromeChipWithHint": "{label}, {hint}",
@@ -20514,17 +20519,14 @@
   "@navigationTitle": {
     "description": "#969 navigation style: navigationTitle"
   },
-  "negotiationActiveSince": "Sus condiciones se aplican desde {month}.",
   "negotiationAddService": "Añadir un servicio",
   "@negotiationAddService": {
     "description": "price table of a proposal: brings a row for a service or a package"
   },
   "negotiationCardTitle": "Mis precios negociados",
-  "negotiationDefaultColumn": "Tarifa",
   "negotiationDiscount": "Descuento en suplementos",
   "negotiationFee": "Cuota mensual",
   "negotiationKeepCurrent": "Mantener la actual",
-  "negotiationMineColumn": "Las mías",
   "negotiationNewDiscount": "Descuento nuevo",
   "@negotiationNewDiscount": {
     "description": "price table of a proposal: the field with the proposed discount in percent"
@@ -20533,7 +20535,6 @@
   "@negotiationNewPrice": {
     "description": "price table of a proposal: the field with the proposed price; the word on VAT follows it"
   },
-  "negotiationNextFrom": "Hay nuevas condiciones confirmadas que empiezan en {month}.",
   "negotiationNotProposed": "La propuesta no se ha enviado. Sigue valiendo lo acordado.",
   "negotiationNothingDiffers": "Todavía nada difiere de la tarifa.",
   "@negotiationNothingDiffers": {
@@ -21122,6 +21123,9 @@
   "orderRestRefusedNothingLeft": "El pedido está completo: no hay resto que cerrar.",
   "orderRestRefusedNothingReceived": "Todavía no ha llegado nada. Cancele el pedido en su lugar.",
   "orderRestStale": "El pedido ha cambiado desde que usted lo abrió. Ábralo de nuevo para ver cómo está.",
+  "orderRestTotalAfter": "Total después del cierre: {amount}",
+  "orderRestTotalChanged": "El pedido ha cambiado entretanto, por eso no se ha cerrado nada. Compruebe el nuevo total y confirme de nuevo.",
+  "orderRestTotalNow": "Total actual del pedido: {amount}",
   "orderReturnExceeds": "Una devolución solo recoge líneas del pedido devuelto, y no más de lo entregado y aún no devuelto.",
   "orderReturnNotMoved": "Un pedido de devolución es solo un documento: no se entrega mercancía con él y no se factura.",
   "orderReturnsField": "Pedido devuelto",
@@ -21477,6 +21481,28 @@
       }
     }
   },
+  "ownPricesAgreement": "Acuerdo",
+  "ownPricesAsOf": "Precios a {day}.",
+  "ownPricesDiscount": "Un descuento del {rate} en puestos y accesorios ya está restado.",
+  "ownPricesEveryMonth": "Cada mes",
+  "ownPricesFree": "Gratis",
+  "ownPricesHalfDays": "{count, plural, one{1 medio día en {month} ({share} de los días abiertos)} other{{count} medios días en {month} ({share} de los días abiertos)}}",
+  "ownPricesIncluded": "Incluido",
+  "ownPricesNext": "Un nuevo acuerdo está confirmado y se aplica a partir del {day}.",
+  "ownPricesNotRead": "El documento no se ha creado: no se han podido leer los precios de este miembro.",
+  "ownPricesNotSet": "Sin fijar",
+  "ownPricesOnUse": "Solo si se usa",
+  "ownPricesOverview": "Resumen de precios",
+  "ownPricesPlaces": "Reserva entera: {names}",
+  "ownPricesSince": "Estos precios se aplican desde el {day}.",
+  "ownPricesWhenAccessory": "por medio día en un puesto que lo tiene",
+  "ownPricesWhenExtra": "por medio día más allá de los incluidos",
+  "ownPricesWhenPackage": "{days, plural, one{para 1 día, al comprarlo} other{para {days} días, al comprarlo}}",
+  "ownPricesWhenPlace": "por medio día, reservado entero",
+  "ownPricesWhenService": "cada vez que lo toma",
+  "ownPricesWithSalesTax": "Los precios incluyen el impuesto sobre las ventas.",
+  "ownPricesWithVat": "Los precios incluyen el IVA.",
+  "ownPricesWithoutVat": "No se cobra IVA.",
   "partialDeliveryAllow": "Permitida",
   "partialDeliveryField": "Entrega parcial",
   "partialDeliveryInherit": "Heredado",
@@ -26751,6 +26777,7 @@
   "@reportFieldMeaningDepositInvoice": {
     "description": "report guide: meaning of deposit_invoice"
   },
+  "reportFieldMeaningDocumentTitle": "Título de los precios de un miembro: Acuerdo cuando hay uno confirmado, Resumen de precios antes",
   "reportFieldMeaningDueDate": "La fecha de vencimiento",
   "@reportFieldMeaningDueDate": {
     "description": "#966 report guide: meaning of due_date"
@@ -26775,6 +26802,7 @@
   "@reportFieldMeaningIban": {
     "description": "#966 report guide: meaning of iban"
   },
+  "reportFieldMeaningIncludedItems": "Lo que está incluido para el miembro, una línea cada uno",
   "reportFieldMeaningInsurance": "La mención del seguro profesional",
   "@reportFieldMeaningInsurance": {
     "description": "#966 report guide: meaning of insurance"
@@ -26804,10 +26832,12 @@
   "@reportFieldMeaningMember": {
     "description": "#966 report guide: meaning of member"
   },
+  "reportFieldMeaningMonthlyPrices": "Lo que el miembro debe cada mes, una línea cada uno",
   "reportFieldMeaningNetTotal": "El total sin IVA",
   "@reportFieldMeaningNetTotal": {
     "description": "#966 report guide: meaning of net_total"
   },
+  "reportFieldMeaningNextTerms": "El acuerdo confirmado que aún no ha empezado",
   "reportFieldMeaningNumber": "El número del documento",
   "@reportFieldMeaningNumber": {
     "description": "#966 report guide: meaning of number"
@@ -26864,6 +26894,7 @@
   "@reportFieldMeaningPeriodYear": {
     "description": "#1002 report placeholders: reportFieldMeaningPeriodYear"
   },
+  "reportFieldMeaningPriceBasis": "Si los precios incluyen el impuesto",
   "reportFieldMeaningProforma": "Verdadero en una proforma",
   "@reportFieldMeaningProforma": {
     "description": "#966 report guide: meaning of proforma"
@@ -27008,6 +27039,8 @@
   "@reportFieldMeaningTaxRules": {
     "description": "Report guide: meaning of tax_rules"
   },
+  "reportFieldMeaningTermsDiscount": "El descuento del acuerdo del miembro, ya restado",
+  "reportFieldMeaningTermsFrom": "El día desde el que se aplican los precios de un miembro",
   "reportFieldMeaningTotal": "El importe debido, todo incluido",
   "@reportFieldMeaningTotal": {
     "description": "#966 report guide: meaning of total"
@@ -27048,6 +27081,7 @@
   "@reportFieldMeaningUsageUsedHalfDays": {
     "description": "#966 report guide: meaning of usage_used_half_days"
   },
+  "reportFieldMeaningUsePrices": "Lo que el miembro paga solo si se usa, con unidad y ocasión, una línea cada uno",
   "reportFieldMeaningVat": "El IVA por tipo — un bucle",
   "@reportFieldMeaningVat": {
     "description": "#966 report guide: meaning of vat"

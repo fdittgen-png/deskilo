@@ -83,7 +83,7 @@ Map<String, Object?>? _liveReportData(
       final names = ref.read(memberNamesProvider).requireValue;
       if (me == null) return null;
       return agreementReportData(
-          reportStringsFor(context), agreementFactsOf(ref),
+          reportStringsFor(context), agreementFactsOf(ref, me.id),
           memberName: names[me.id] ?? '',
           subscriptionPct: me.subscriptionPct, reference: reference,
           memberTerms: memberTermsFor(ref, me.id));

@@ -16,5 +16,8 @@
   "orderRestRefusedCancelled": "La commande est annulée : il n’y a pas de reste à solder.",
   "orderRestRefusedInvoiced": "Toute la commande est facturée, elle garde donc son reste.",
   "orderRestRefusedAdvance": "Le client a versé {amount} de plus en acompte que le prix de la marchandise livrée. Remboursez d’abord la différence.",
-  "orderEventClosed": "Reste soldé"
+  "orderEventClosed": "Reste soldé",
+  "orderRestTotalNow": "Total actuel de la commande : {amount}",
+  "orderRestTotalAfter": "Total après la clôture : {amount}",
+  "orderRestTotalChanged": "La commande a changé entre-temps, rien n’a donc été clôturé. Vérifiez le nouveau total et confirmez de nouveau."
 }

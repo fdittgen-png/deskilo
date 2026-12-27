@@ -13,10 +13,11 @@ Future<bool> runMemberCommand(
   BuildContext context, {
   required String message,
   required Future<void> Function() action,
+  String? errorText,
 }) => runGuarded(
   context,
   domain: 'workspace',
   message: message,
-  errorText: context.l10n.workspaceGenericError,
+  errorText: errorText ?? context.l10n.workspaceGenericError,
   action: action,
 );

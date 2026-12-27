@@ -16,5 +16,8 @@
   "orderRestRefusedCancelled": "Die Bestellung ist storniert: Es gibt keinen Rest zum Abschließen.",
   "orderRestRefusedInvoiced": "Der ganze Auftrag ist berechnet und behält deshalb seinen Rest.",
   "orderRestRefusedAdvance": "Der Kunde hat {amount} mehr angezahlt, als die gelieferte Ware kostet. Zahlen Sie zuerst die Differenz zurück.",
-  "orderEventClosed": "Rest abgeschlossen"
+  "orderEventClosed": "Rest abgeschlossen",
+  "orderRestTotalNow": "Summe des Auftrags jetzt: {amount}",
+  "orderRestTotalAfter": "Summe nach dem Abschließen: {amount}",
+  "orderRestTotalChanged": "Der Auftrag hat sich inzwischen geändert, deshalb wurde nichts abgeschlossen. Prüfen Sie die neue Summe und bestätigen Sie noch einmal."
 }

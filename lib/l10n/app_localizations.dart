@@ -17045,6 +17045,36 @@ abstract class AppLocalizations {
   /// **'A rate of its own'**
   String get chargeCodeVatOwn;
 
+  /// Label of the choice what a delivery charge with a rate of its own is
+  ///
+  /// In en, this message translates to:
+  /// **'Kind of charge'**
+  String get chargeCodeWith;
+
+  /// Choice: the charge is part of the price of the goods
+  ///
+  /// In en, this message translates to:
+  /// **'Belongs to the goods'**
+  String get chargeCodeWithGoods;
+
+  /// Help under the choice: when a delivery charge is a service of its own, and what that means for its VAT
+  ///
+  /// In en, this message translates to:
+  /// **'It is a service of its own when the goods travel at the customer’s risk and you pass the transport on at exactly its cost. Its VAT then waits for the payment where the VAT on services does.'**
+  String get chargeCodeWithHint;
+
+  /// The server refused the choice what a delivery charge is
+  ///
+  /// In en, this message translates to:
+  /// **'Choose whether the charge belongs to the goods or is a service of its own.'**
+  String get chargeCodeWithInvalid;
+
+  /// Choice: the charge is a service apart from the goods
+  ///
+  /// In en, this message translates to:
+  /// **'A service of its own'**
+  String get chargeCodeWithService;
+
   /// The list of the kinds of delivery charge is empty
   ///
   /// In en, this message translates to:
@@ -59714,12 +59744,6 @@ abstract class AppLocalizations {
   /// **'Navigation'**
   String get navigationTitle;
 
-  /// Shown as a text in negotiation card (money). Placeholders: {month} (String).
-  ///
-  /// In en, this message translates to:
-  /// **'Your deal applies since {month}.'**
-  String negotiationActiveSince(String month);
-
   /// price table of a proposal: brings a row for a service or a package
   ///
   /// In en, this message translates to:
@@ -59731,12 +59755,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'My negotiated prices'**
   String get negotiationCardTitle;
-
-  /// Shown as a text in negotiation card (money).
-  ///
-  /// In en, this message translates to:
-  /// **'Tariff'**
-  String get negotiationDefaultColumn;
 
   /// Shown as a text in negotiation card (money), and 1 other place.
   ///
@@ -59756,12 +59774,6 @@ abstract class AppLocalizations {
   /// **'Keep current'**
   String get negotiationKeepCurrent;
 
-  /// Shown as a text in negotiation card (money).
-  ///
-  /// In en, this message translates to:
-  /// **'Mine'**
-  String get negotiationMineColumn;
-
   /// price table of a proposal: the field with the proposed discount in percent
   ///
   /// In en, this message translates to:
@@ -59773,12 +59785,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'New price'**
   String get negotiationNewPrice;
-
-  /// Shown as a text in negotiation card (money), below the deal that holds this month. Placeholders: {month} (String).
-  ///
-  /// In en, this message translates to:
-  /// **'A new deal is confirmed and begins in {month}.'**
-  String negotiationNextFrom(String month);
 
   /// Shown as a message when a proposed price could not be sent (money).
   ///
@@ -61742,6 +61748,24 @@ abstract class AppLocalizations {
   /// **'The order changed since you opened it. Open it again to see where it stands.'**
   String get orderRestStale;
 
+  /// Before the rest of a sales order is closed: the total it will have then; amount arrives formatted as money
+  ///
+  /// In en, this message translates to:
+  /// **'Total after closing: {amount}'**
+  String orderRestTotalAfter(String amount);
+
+  /// The rest was not closed because the total is no longer the one that was shown
+  ///
+  /// In en, this message translates to:
+  /// **'The order changed in the meantime, so nothing was closed. Check the new total and confirm again.'**
+  String get orderRestTotalChanged;
+
+  /// Before the rest of a sales order is closed: its total as it stands; amount arrives formatted as money
+  ///
+  /// In en, this message translates to:
+  /// **'Total of the order now: {amount}'**
+  String orderRestTotalNow(String amount);
+
   /// said when a return order takes back a line that is not on the order returned, or more than was delivered and not returned yet
   ///
   /// In en, this message translates to:
@@ -63042,6 +63066,138 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Unpin {title}'**
   String overviewUnpinTile(String title);
+
+  /// title of the document with a member's prices once a deal is confirmed
+  ///
+  /// In en, this message translates to:
+  /// **'Agreement'**
+  String get ownPricesAgreement;
+
+  /// the day of a price overview; day arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'Prices as of {day}.'**
+  String ownPricesAsOf(String day);
+
+  /// the discount of a deal; rate arrives formatted with its percent sign
+  ///
+  /// In en, this message translates to:
+  /// **'A discount of {rate} on places and accessories is already taken off.'**
+  String ownPricesDiscount(String rate);
+
+  /// heading: the prices a member owes every month
+  ///
+  /// In en, this message translates to:
+  /// **'Every month'**
+  String get ownPricesEveryMonth;
+
+  /// in place of an amount: the price is set to nothing
+  ///
+  /// In en, this message translates to:
+  /// **'Free of charge'**
+  String get ownPricesFree;
+
+  /// the half-days a subscription includes in a month; month and share arrive formatted
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 half-day in {month} ({share} of the open days)} other{{count} half-days in {month} ({share} of the open days)}}'**
+  String ownPricesHalfDays(int count, String month, String share);
+
+  /// heading: what a member has without paying more
+  ///
+  /// In en, this message translates to:
+  /// **'Included'**
+  String get ownPricesIncluded;
+
+  /// below a member's prices: a deal that has not begun; day arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'A new deal is confirmed and applies from {day}.'**
+  String ownPricesNext(String day);
+
+  /// message: the agreement of a member was not made because a price could not be read
+  ///
+  /// In en, this message translates to:
+  /// **'The document was not made: the prices of this member could not be read.'**
+  String get ownPricesNotRead;
+
+  /// in place of an amount: nobody has set this price
+  ///
+  /// In en, this message translates to:
+  /// **'Not set'**
+  String get ownPricesNotSet;
+
+  /// heading: the prices a member pays only for what they use
+  ///
+  /// In en, this message translates to:
+  /// **'Only when used'**
+  String get ownPricesOnUse;
+
+  /// title of the document with a member's prices while nothing is agreed
+  ///
+  /// In en, this message translates to:
+  /// **'Price overview'**
+  String get ownPricesOverview;
+
+  /// the levels, rooms and desks that cost nothing when booked as a whole; names is a list with commas
+  ///
+  /// In en, this message translates to:
+  /// **'Booking as a whole: {names}'**
+  String ownPricesPlaces(String names);
+
+  /// the first day the member's deal applies; day arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'These prices apply since {day}.'**
+  String ownPricesSince(String day);
+
+  /// beside the price of an accessory: its unit and when it is due
+  ///
+  /// In en, this message translates to:
+  /// **'per half-day at a place that has it'**
+  String get ownPricesWhenAccessory;
+
+  /// beside the price of an extra half-day: its unit and when it is due
+  ///
+  /// In en, this message translates to:
+  /// **'per half-day beyond the included ones'**
+  String get ownPricesWhenExtra;
+
+  /// beside the price of a package of days: how many days, and when it is due
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, one{for 1 day, when you buy it} other{for {days} days, when you buy it}}'**
+  String ownPricesWhenPackage(int days);
+
+  /// beside the price of a level, a room or a desk: its unit and when it is due
+  ///
+  /// In en, this message translates to:
+  /// **'per half-day, booked as a whole'**
+  String get ownPricesWhenPlace;
+
+  /// beside the price of a service: when it is due
+  ///
+  /// In en, this message translates to:
+  /// **'each time you take it'**
+  String get ownPricesWhenService;
+
+  /// under the title of a member's prices: the amounts hold the sales tax of the United States
+  ///
+  /// In en, this message translates to:
+  /// **'Prices include sales tax.'**
+  String get ownPricesWithSalesTax;
+
+  /// under the title of a member's prices: the amounts hold the VAT
+  ///
+  /// In en, this message translates to:
+  /// **'Prices include VAT.'**
+  String get ownPricesWithVat;
+
+  /// under the title of a member's prices: the business charges no VAT
+  ///
+  /// In en, this message translates to:
+  /// **'No VAT is charged.'**
+  String get ownPricesWithoutVat;
 
   /// partial deliveries are allowed
   ///
@@ -80258,6 +80414,12 @@ abstract class AppLocalizations {
   /// **'True on an invoice that asks for a deposit'**
   String get reportFieldMeaningDepositInvoice;
 
+  /// report guide: meaning of document_title
+  ///
+  /// In en, this message translates to:
+  /// **'Title of a member\'s prices: Agreement once a deal is confirmed, Price overview before'**
+  String get reportFieldMeaningDocumentTitle;
+
   /// #966 report guide: meaning of due_date
   ///
   /// In en, this message translates to:
@@ -80293,6 +80455,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The account\'s IBAN'**
   String get reportFieldMeaningIban;
+
+  /// report guide: meaning of included_items
+  ///
+  /// In en, this message translates to:
+  /// **'What is included for the member, one row each'**
+  String get reportFieldMeaningIncludedItems;
 
   /// #966 report guide: meaning of insurance
   ///
@@ -80342,11 +80510,23 @@ abstract class AppLocalizations {
   /// **'The member\'s display name'**
   String get reportFieldMeaningMember;
 
+  /// report guide: meaning of monthly_prices
+  ///
+  /// In en, this message translates to:
+  /// **'What the member owes every month, one row each'**
+  String get reportFieldMeaningMonthlyPrices;
+
   /// #966 report guide: meaning of net_total
   ///
   /// In en, this message translates to:
   /// **'The total before VAT'**
   String get reportFieldMeaningNetTotal;
+
+  /// report guide: meaning of next_terms
+  ///
+  /// In en, this message translates to:
+  /// **'The confirmed deal that has not begun yet'**
+  String get reportFieldMeaningNextTerms;
 
   /// #966 report guide: meaning of number
   ///
@@ -80431,6 +80611,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The year of the period'**
   String get reportFieldMeaningPeriodYear;
+
+  /// report guide: meaning of price_basis
+  ///
+  /// In en, this message translates to:
+  /// **'Whether the prices include tax'**
+  String get reportFieldMeaningPriceBasis;
 
   /// #966 report guide: meaning of proforma
   ///
@@ -80666,6 +80852,18 @@ abstract class AppLocalizations {
   /// **'The dated tax rules frozen at issue, one line for each rule'**
   String get reportFieldMeaningTaxRules;
 
+  /// report guide: meaning of terms_discount
+  ///
+  /// In en, this message translates to:
+  /// **'The discount of the member\'s deal, already taken off'**
+  String get reportFieldMeaningTermsDiscount;
+
+  /// report guide: meaning of terms_from
+  ///
+  /// In en, this message translates to:
+  /// **'The day a member\'s prices apply from'**
+  String get reportFieldMeaningTermsFrom;
+
   /// #966 report guide: meaning of total
   ///
   /// In en, this message translates to:
@@ -80725,6 +80923,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Half-days used'**
   String get reportFieldMeaningUsageUsedHalfDays;
+
+  /// report guide: meaning of use_prices
+  ///
+  /// In en, this message translates to:
+  /// **'What the member pays only when used, with unit and occasion, one row each'**
+  String get reportFieldMeaningUsePrices;
 
   /// #966 report guide: meaning of vat
   ///

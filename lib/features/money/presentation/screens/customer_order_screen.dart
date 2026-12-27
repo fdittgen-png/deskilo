@@ -24,7 +24,6 @@ import '../../../../core/navigation/routes.dart';
 import '../../../../core/privacy/recording_providers.dart';
 import '../../../../core/realtime/saved_to.dart';
 import '../../../../core/state/settled_value.dart';
-import '../../../../core/text/text_limits.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/kit/page_bar.dart';
@@ -46,7 +45,7 @@ import '../goods_delivery_row.dart' show DeliveryRows;
 import '../goods_delivery_section.dart';
 import '../order_print.dart' show orderDocumentRevision;
 import '../orders/all_at_once_sheet.dart';
-import '../orders/close_rest_sheet.dart';
+import '../orders/close_sales_rest.dart';
 import '../orders/counterpart_card.dart';
 import '../orders/counterpart_reason_shown.dart';
 import '../orders/order_advance_card.dart';
@@ -161,29 +160,12 @@ class _CustomerOrderScreenState extends ConsumerState<CustomerOrderScreen> {
     await _run(workspaceId, (c) => c.cancel(workspaceId, order.id, reason: reason));
   }
 
-  /// Asks why the rest is closed and closes it; a refusal is told in the form.
-  Future<void> _closeRest(String workspaceId, CustomerOrder order, int revision) => showCloseRestSheet(
+  /// Asks why the rest is closed, shows what the total becomes, and closes it.
+  Future<void> _closeRest(String workspaceId, CustomerOrder order) => showCloseSalesRestSheet(
     context,
-    hint: context.l10n.orderRestHintSales,
+    workspaceId: workspaceId,
+    orderId: order.id,
     reader: _reasonShown(workspaceId, order),
-    maxLength: TextLimits.salesOrderCancelReason,
-    close: (_, reason, requestId) async {
-      final saves = SavedTables(ref, const ['customer_orders']);
-      final outcome = await ref
-          .read(customerOrderCommandProvider)
-          .closeRest(workspaceId, order.id, revision: revision, reason: reason, requestId: requestId);
-      // the form closes over an order that already says so; a refusal may mean that the order changed
-      await saves.readAgain();
-      if (!mounted) return null;
-      return switch (outcome) {
-        CommandDone() => null,
-        CommandRefused(refusal: Refusal(cause: final OrderRefusal refusal)) =>
-          refusal.kind == OrderRefusalKind.stale
-              ? context.l10n.orderRestStale
-              : orderRefusalText(context.l10n, refusal, format: appFormatOf(context)),
-        _ => context.l10n.orderUnreached,
-      };
-    },
   );
 
   /// The corrections of the order, behind More: a draft is discarded (a first
@@ -205,11 +187,11 @@ class _CustomerOrderScreenState extends ConsumerState<CustomerOrderScreen> {
           ),
         ),
       if (draft == null && order.status == OrderStatus.confirmed) ...[
-        if (order.current case final inForce? when order.restClosable)
+        if (order.current != null && order.restClosable)
           PageMoreEntry(
             key: const ValueKey('order-close-rest'),
             label: l10n.orderRestClose,
-            onSelected: () => unawaited(_closeRest(workspaceId, order, inForce.revision)),
+            onSelected: () => unawaited(_closeRest(workspaceId, order)),
           ),
         // a closed order holds what was delivered: it is neither changed nor cancelled again
         if (order.closed == null) ...[

@@ -2792,15 +2792,15 @@ You want to know whether you pay the workspace tariff or a price agreed just for
 **Steps**
 
 1. Open [My finances](app:/money) and choose **Documents**.
-2. Read **My negotiated prices**: for **Monthly fee**, **Overage per half-day** and **Discount on supplements**, **Tariff** shows what everyone pays and **Mine** what you pay.
+2. Read **My negotiated prices**. Your prices stand in three groups: **Every month** is what you owe each month, **Only when used** is what a half-day beyond your share, a service, a package or a place costs and when, **Included** is what you have without paying more. **My conditions** prints the same groups; its title is **Price overview** until a deal is confirmed, then **Agreement**.
 3. Tap **Who can see this** to learn who can read your prices.
 
 **Good to know**
 
-- "You are on the workspace tariff" means no deal applies; your column shows a dash.
-- When a deal applies, the card says since which month, and the tariff figure is crossed out.
+- "You are on the workspace tariff" means no deal applies; the prices are those of the workspace. **Not set** means nobody has set that price yet.
+- When a deal applies, the card says since which day, and your own prices stand in place of the tariff.
 - A deal proposed for you waits as "awaiting validation" and applies only once validated.
-- A new deal that is confirmed and begins later is announced under the table, with its month. Until then the deal of this month holds.
+- A new deal that is confirmed and begins later is announced under the prices, with its day. Until then the prices shown hold.
 - You cannot change a deal here; an administrator proposes it. See [Price negotiation](help:user.members.negotiation).
 
 **See also:** [Read your statement](help:user.money.statement)
@@ -4057,7 +4057,7 @@ An order is no invoice: nothing is owed, booked or paid by it, and it takes no i
 
 **What is left.** The list says **Partly delivered** or **Delivered** beside each order, and the chip **Partly delivered** shows only the orders that left in part. **Remaining to deliver** above the list turns it into one row per line with something left, the earliest day wanted first; tap a row to open its order. In the Demo, Atelier Lumi, a customer of a group, ordered six mugs and received four: two are left.
 
-**When the rest never comes.** A confirmed order of which a part was delivered can be closed: open it and choose **Close the rest** under **More**, with the reason. The order then reads **Closed · 6 of 8 delivered**, leaves **Remaining to deliver**, and its invoice takes what was delivered. An order that already has an invoice keeps its rest. When the customer paid more in advance than the delivered goods come to, the app names the difference: pay it back first.
+**When the rest never comes.** A confirmed order of which a part was delivered can be closed: open it and choose **Close the rest** under **More**, with the reason. The order then reads **Closed · 6 of 8 delivered**, leaves **Remaining to deliver**, and its invoice takes what was delivered. Before you confirm, the app shows the total of the order now and after closing. Delivery charges keep the amount agreed and are shared again among the goods that were delivered. An order that already has an invoice keeps its rest. When the customer paid more in advance than the delivered goods come to, the app names the difference: pay it back first.
 
 **The order confirmation.** A confirmed order has its document: under **Order confirmation** choose **View** to see it, save it or share it, as with a quote. It carries the order's number, the day it was taken and the day it is wanted by, your customer's own reference, the quote it came from, the lines with what they come to as they were confirmed, the VAT per rate and the payment terms the order names. It is no invoice and carries no invoice number. When the letter standard is on, your customer's address sits in the envelope window. Where a price is below the list price, the list price stands beside it, with the percentage taken off when there is one. When there is a discount on the order, it is printed under the order's dates. The confirmation also names what your customer calls an article: see [Customers' own codes](help:user.money.customer-codes).
 
@@ -4077,6 +4077,7 @@ You want freight, packing or handling on your quotes and orders, with the right 
 **Good to know**
 
 - **VAT as on the goods** means that the charge has the rate of the goods it goes with. When these have several rates, the charge is shared among them by their value and stands on one line per rate. A charge with **A rate of its own** is never shared.
+- For the VAT, a delivery charge belongs to the goods it goes with: it falls due on the same day, and the reports count it with them. A charge with a rate of its own has the choice **Kind of charge**. Choose **A service of its own** only when the goods travel at your customer's risk and you pass the transport on at exactly its cost.
 - A charge is a line like any other: it is printed, confirmed and invoiced with the rest. It is never delivered, and no price list and no discount changes it.
 - Where charges are stopped, the document says who stopped them, and one added by hand is refused when you save. For the whole business the setting **Charge for delivery** decides.
 - When you change or switch off a charge that comes by itself, a draft takes that over the next time it is saved. One added by hand keeps its amount. A confirmed order keeps what it was confirmed with until you amend it.
@@ -8373,6 +8374,7 @@ Each invoice's VAT falls due on the day the law of your country sets — when yo
 You sell goods and services in France and want to know in which month the VAT of each falls due. They follow two different days, also when one invoice holds both:
 
 - Goods: with their delivery, even while the invoice is unpaid.
+- Delivery charges: with the goods they go with, unless the charge is **A service of its own**: see [Delivery charges](help:user.money.delivery-charges).
 - Services: when they are paid. A payment of part of the invoice counts for the services by their share of it.
 - A deposit: when it is paid, also for goods.
 

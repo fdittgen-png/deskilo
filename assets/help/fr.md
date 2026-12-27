@@ -2792,15 +2792,15 @@ Vous voulez savoir si vous payez le tarif de l'espace ou un prix convenu rien qu
 **Étapes**
 
 1. Ouvrez [Mes finances](app:/money) et choisissez **Documents**.
-2. Lisez **Mes conditions négociées** : pour **Abonnement mensuel**, **Dépassement par demi-journée** et **Remise sur les suppléments**, **Tarif** indique ce que tout le monde paie et **La mienne** ce que vous payez.
+2. Lisez **Mes conditions négociées**. Vos prix se présentent en trois groupes : **Chaque mois** est ce que vous devez tous les mois, **Seulement à l’usage** est ce que coûte une demi-journée au-delà de votre part, un service, un forfait ou une place, et quand, **Compris** est ce que vous avez sans payer plus. **Mes conditions** imprime les mêmes groupes ; son titre est **Aperçu des prix** tant qu'aucun accord n'est confirmé, puis **Accord**.
 3. Touchez **Qui peut voir ceci** pour savoir qui peut lire vos prix.
 
 **Bon à savoir**
 
-- « Vous êtes au tarif de l'espace » signifie qu'aucun accord ne s'applique ; votre colonne affiche un tiret.
-- Quand un accord s'applique, la carte indique depuis quel mois, et le tarif est barré.
+- « Vous êtes au tarif de l'espace » signifie qu'aucun accord ne s'applique ; les prix sont ceux de l'espace. **Non fixé** signifie que personne n'a encore fixé ce prix.
+- Quand un accord s'applique, la carte indique depuis quel jour, et vos propres prix remplacent le tarif.
 - Un accord proposé pour vous attend « en attente de validation » et ne s'applique qu'une fois validé.
-- Un nouvel accord confirmé qui commence plus tard est annoncé sous le tableau, avec son mois. Jusque-là, l'accord de ce mois s'applique.
+- Un nouvel accord confirmé qui commence plus tard est annoncé sous les prix, avec son jour. Jusque-là, les prix affichés s'appliquent.
 - Vous ne pouvez pas modifier un accord ici ; c'est un administrateur qui le propose. Voir [Négociation tarifaire](help:user.members.negotiation).
 
 **Voir aussi:** [Lire votre relevé](help:user.money.statement)
@@ -4057,7 +4057,7 @@ Une commande n'est pas une facture : rien n'est dû, comptabilisé ni payé par 
 
 **Ce qui reste.** La liste dit **Livrée en partie** ou **Livrée** à côté de chaque commande, et le filtre **Livrée en partie** ne montre que les commandes parties en partie. **Reste à livrer**, au-dessus de la liste, la change en une rangée par ligne dont il reste quelque chose, le jour souhaité le plus proche d'abord ; touchez une rangée pour ouvrir sa commande. Dans la Démo, Atelier Lumi, un client d'un groupe, a commandé six tasses et en a reçu quatre : il en reste deux.
 
-**Quand le reste ne viendra pas.** Une commande confirmée et livrée en partie peut être soldée : ouvrez-la et choisissez **Solder le reste** sous **Plus**, avec le motif. La commande indique alors **Soldée · 6 sur 8 livrés**, quitte **Reste à livrer**, et sa facture reprend ce qui a été livré. Une commande qui a déjà une facture garde son reste. Si le client a versé d'avance plus que le prix des biens livrés, l'application nomme la différence : remboursez-la d'abord.
+**Quand le reste ne viendra pas.** Une commande confirmée et livrée en partie peut être soldée : ouvrez-la et choisissez **Solder le reste** sous **Plus**, avec le motif. La commande indique alors **Soldée · 6 sur 8 livrés**, quitte **Reste à livrer**, et sa facture reprend ce qui a été livré. Avant que vous confirmiez, l'application montre le total de la commande, actuel et après la clôture. Les frais de livraison gardent le montant convenu et sont répartis de nouveau sur les biens livrés. Une commande qui a déjà une facture garde son reste. Si le client a versé d'avance plus que le prix des biens livrés, l'application nomme la différence : remboursez-la d'abord.
 
 **La confirmation de commande.** Une commande confirmée a son document : sous **Confirmation de commande**, choisissez **Voir** pour l'afficher, l'enregistrer ou la partager, comme pour un devis. Elle porte le numéro de la commande, le jour où elle a été prise et le jour souhaité, la référence propre de votre client, le devis dont elle est issue, les lignes avec leur montant tel qu'il a été confirmé, la TVA par taux et les conditions de paiement que nomme la commande. Ce n'est pas une facture et elle ne porte aucun numéro de facture. Quand la norme de lettre est activée, l'adresse de votre client se place dans la fenêtre de l'enveloppe. Quand un prix est inférieur au prix catalogue, celui-ci figure à côté, avec le pourcentage déduit s'il y en a un. S'il y a une remise sur la commande, elle est imprimée sous les dates de la commande. La confirmation porte aussi le code que votre client donne à un article : voir [Codes des clients](help:user.money.customer-codes).
 
@@ -4077,6 +4077,7 @@ Vous voulez le port, l’emballage ou la manutention sur vos devis et vos comman
 **Bon à savoir**
 
 - **TVA comme les marchandises** signifie que les frais ont le taux des marchandises qu’ils accompagnent. Si celles-ci ont plusieurs taux, les frais sont répartis selon leur valeur et occupent une ligne par taux. Des frais avec **Un taux propre** ne sont jamais répartis.
+- Pour la TVA, des frais de livraison font partie des marchandises qu’ils accompagnent : leur TVA devient exigible le même jour, et les rapports les comptent avec elles. Des frais avec un taux propre ont le choix **Nature des frais**. Choisissez **Un service à part** seulement si les marchandises voyagent aux risques du client et que vous refacturez le transport exactement à son coût.
 - Les frais sont une ligne comme les autres : ils sont imprimés, confirmés et facturés avec le reste. Ils ne sont jamais livrés, et ni une liste de prix ni une remise ne les change.
 - Là où les frais sont bloqués, le document dit par quoi, et ceux ajoutés à la main sont refusés à l’enregistrement. Pour toute l’entreprise, c’est le réglage **Facturer la livraison** qui décide.
 - Quand vous modifiez ou désactivez des frais qui s’ajoutent tout seuls, un brouillon en tient compte au prochain enregistrement. Ceux ajoutés à la main gardent leur montant. Une commande confirmée garde ceux avec lesquels elle a été confirmée jusqu’à ce que vous la modifiiez.
@@ -8373,6 +8374,7 @@ La TVA de chaque facture devient exigible le jour que fixe la loi de votre pays 
 Vous vendez des biens et des services en France et vous voulez savoir quel mois la TVA de chacun devient exigible. Ils suivent deux jours différents, même quand une facture contient les deux :
 
 - Les biens : à leur livraison, même si la facture n'est pas payée.
+- Les frais de livraison : avec les biens qu'ils accompagnent, sauf si les frais sont **Un service à part** : voir [Frais de livraison](help:user.money.delivery-charges).
 - Les services : à leur encaissement. Le paiement d'une partie de la facture compte pour les services selon leur part dans celle-ci.
 - Un acompte : à son encaissement, même pour des biens.
 

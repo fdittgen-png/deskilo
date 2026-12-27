@@ -9,7 +9,9 @@ class LetterStrings {
     this.invoice = 'Invoice',
     this.proforma = 'Proforma',
     this.statement = 'Statement',
-    this.agreement = 'Financial agreement',
+    this.everyMonth = 'Every month',
+    this.onlyWhenUsed = 'Only when used',
+    this.included = 'Included',
     this.payments = 'Payments report',
     this.usage = 'Consumption report',
     this.status = 'Workspace status',
@@ -59,7 +61,10 @@ class LetterStrings {
     this.memberNumber = 'Member number',
   });
 
-  final String invoice, proforma, statement, agreement, payments, usage, status,
+  /// The headings of the three groups of a member's prices.
+  final String everyMonth, onlyWhenUsed, included;
+
+  final String invoice, proforma, statement, payments, usage, status,
       sites,
       reminder, issuedOn, dueOn, orderRef, serviceRef, description, qty, unitPrice, total,
       paymentsLabel,

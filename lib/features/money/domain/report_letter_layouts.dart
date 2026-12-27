@@ -186,14 +186,7 @@ $simpleLines
       <row><cell>$payments</cell><cell>{{ payments }}</cell></row>
       <row bold="true"><cell>$balance</cell><cell>{{ total }}</cell></row>
     </table>''',
-    'agreement' => '''
-    <text style="heading">$title</text>
-    <text style="small">{{ member }} · {{ issued }}</text>
-    <spacer size="4mm"/>
-$simpleLines
-    <spacer size="6mm"/>
-    <text>$regards</text>
-    <text>{{ issued_by }}</text>''',
+    'agreement' => _agreementBody(s, title, regards),
     'payments' => '''
     <text style="heading">$title — {{ period }}</text>
     <text style="small">{{ member }} · {{ issued }}</text>
@@ -292,13 +285,40 @@ $body
 ''';
 }
 
+/// The body of a member's prices: the title the document names itself, the day and the tax, the three groups and the deal
+/// that has not begun yet.
+String _agreementBody(LetterStrings s, String title, String regards) => '''
+    <text style="heading">$title</text>
+    <text style="small">{{ member }} · {{ issued }}</text>
+    {% if terms_from != "" %}<text style="small">{{ terms_from }}</text>{% endif %}
+    {% if price_basis != "" %}<text style="small">{{ price_basis }}</text>{% endif %}
+    {% if terms_discount != "" %}<text style="small">{{ terms_discount }}</text>{% endif %}
+${_priceGroup(s.everyMonth, 'monthly_prices')}
+${_priceGroup(s.onlyWhenUsed, 'use_prices')}
+${_priceGroup(s.included, 'included_items')}
+    {% if next_terms != "" %}<spacer size="4mm"/><text>{{ next_terms }}</text>{% endif %}
+    <spacer size="6mm"/>
+    <text>$regards</text>
+    <text>{{ issued_by }}</text>''';
+
+/// One group of a member's prices under its [heading]: each row of [list] with its unit and its amount; a group without a
+/// row leaves its heading out.
+String _priceGroup(String heading, String list) => '''
+    {% for row in $list %}{% if forloop.first %}<spacer size="4mm"/>
+    <text style="subheading">${_esc(heading)}</text>
+    <table>
+      <col w="130mm"/><col w="40mm" align="right"/>{% endif %}
+      <row><cell>{{ row.label }}{% if row.when != "" %} · {{ row.when }}{% endif %}</cell><cell>{{ row.amount }}</cell></row>
+      {% if forloop.last %}</table>{% endif %}{% endfor %}''';
+
 /// The title of the letter [kindId] (a reminder names its [level]).
 String _letterTitle(String kindId, LetterStrings s, int level) =>
     switch (kindId) {
       'invoice' => s.invoice,
       'proforma' => s.proforma,
       'statement' => s.statement,
-      'agreement' => s.agreement,
+      // a member's prices name themselves: an agreement, or a price overview while nothing is agreed
+      'agreement' => '{{ document_title }}',
       'payments' => s.payments,
       'usage' => s.usage,
       'status' => s.status,

@@ -837,6 +837,13 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
     return OrderSaved(orderId: o.id, revision: next.revision, version: next.version);
   }
 
+  @override
+  Future<OrderRestPreview> previewRest(String workspaceId, String orderId, {required int revision}) async {
+    _check('previewRest', write: true);
+    final o = _find(workspaceId, orderId);
+    return demoPreviewRest(o, _delivery(o), revision: revision, currency: currency, freeze: _freeze);
+  }
+
   /// Closes the rest as the server does: a last confirmed revision holds what was delivered.
   @override
   Future<void> closeRest(
@@ -845,6 +852,7 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
     required int revision,
     required String reason,
     required String requestId,
+    int? totalMinor,
   }) async {
     _check('closeRest', write: true);
     final o = _find(workspaceId, orderId);
@@ -854,7 +862,14 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
     _story.note(
       o.id,
       OrderEventKind.closed,
-      revision: demoCloseRest(o, delivery, revision: revision, reason: why, requestId: requestId, freeze: _freeze),
+      revision: demoCloseRest(
+        o,
+        delivery,
+        seen: (revision: revision, totalMinor: totalMinor),
+        reason: why,
+        requestId: requestId,
+        freeze: _freeze,
+      ),
       reason: why,
       by: actor?.call(),
     );

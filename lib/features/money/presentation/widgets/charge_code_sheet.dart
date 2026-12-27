@@ -51,6 +51,7 @@ String _problemText(AppLocalizations l10n, ChargeCodeProblem problem) => switch 
   ChargeCodeProblem.codeTaken => l10n.chargeCodeCodeTaken,
   ChargeCodeProblem.labelInvalid => l10n.chargeCodeNameInvalid,
   ChargeCodeProblem.rateMissing => l10n.chargeCodeRateMissing,
+  ChargeCodeProblem.goesWithInvalid => l10n.chargeCodeWithInvalid,
   ChargeCodeProblem.amountInvalid || ChargeCodeProblem.freeFromInvalid => l10n.chargeCodeAmountInvalid,
   ChargeCodeProblem.stale => l10n.chargeCodeStale,
   ChargeCodeProblem.failed => l10n.chargeCodeNotSaved,
@@ -61,6 +62,7 @@ class _ChargeCodeForm {
   _ChargeCodeForm(this.existing, this.format)
     : ownRate = existing?.vatRateId != null,
       rateId = existing?.vatRateId,
+      goesWith = existing?.goesWith ?? ChargeGoesWith.goods,
       auto = existing?.auto ?? false,
       active = existing?.active ?? true,
       fields = FormControllers({
@@ -76,6 +78,9 @@ class _ChargeCodeForm {
   final FormControllers fields;
   bool ownRate, auto, active;
   String? rateId;
+
+  /// What the charge is where it has a rate of its own.
+  ChargeGoesWith goesWith;
 
   /// What the server refused last; null: nothing.
   ChargeCodeProblem? _refusal;
@@ -126,6 +131,7 @@ class _ChargeCodeForm {
       code: fields.text(ChargeCodeFields.code).trim(),
       label: fields.text(ChargeCodeFields.label).trim(),
       vatRateId: ownRate ? rateId : null,
+      goesWith: goesWith,
       auto: auto,
       amountMinor: _read(ChargeCodeFields.amount).minor,
       // only a charge that comes by itself stays away from a free amount
@@ -168,10 +174,12 @@ class _ChargeCodeForm {
       itemKey: (own) => ValueKey(own ? 'charge-code-vat-own' : 'charge-code-vat-follow'),
       onChanged: (own) {
         ownRate = own ?? false;
+        // one that follows the goods belongs to them, and starts so when it gets a rate of its own again
+        if (!ownRate) goesWith = ChargeGoesWith.goods;
         refresh();
       },
     ),
-    if (ownRate) ...[const FormGap(), _rateField(l10n, ref, refresh)],
+    if (ownRate) ...[const FormGap(), _rateField(l10n, ref, refresh), const FormGap(), _goesWithField(l10n, refresh)],
     const FormGap(),
     AppSwitchRow(
       key: const ValueKey('charge-code-auto'),
@@ -223,6 +231,21 @@ class _ChargeCodeForm {
       },
     );
   }
+
+  /// What the charge is for the VAT; the help says when it is a service of its own.
+  Widget _goesWithField(AppLocalizations l10n, VoidCallback refresh) => AppDropdownField<ChargeGoesWith>(
+    key: const ValueKey('charge-code-with'),
+    fieldKey: ChargeCodeFields.goesWith,
+    label: l10n.chargeCodeWith,
+    helper: l10n.chargeCodeWithHint,
+    value: goesWith,
+    items: [(ChargeGoesWith.goods, l10n.chargeCodeWithGoods), (ChargeGoesWith.service, l10n.chargeCodeWithService)],
+    itemKey: (it) => ValueKey('charge-code-with-${it.wire}'),
+    onChanged: (it) {
+      goesWith = it ?? ChargeGoesWith.goods;
+      refresh();
+    },
+  );
 
   /// The amount held under [field], in the business's currency.
   Widget _amountField(String field, String key, String label, [String? helper]) => AppAmountField(

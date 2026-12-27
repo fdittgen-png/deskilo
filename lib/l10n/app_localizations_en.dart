@@ -11458,6 +11458,23 @@ class AppLocalizationsEn extends AppLocalizations {
   String get chargeCodeVatOwn => 'A rate of its own';
 
   @override
+  String get chargeCodeWith => 'Kind of charge';
+
+  @override
+  String get chargeCodeWithGoods => 'Belongs to the goods';
+
+  @override
+  String get chargeCodeWithHint =>
+      'It is a service of its own when the goods travel at the customer’s risk and you pass the transport on at exactly its cost. Its VAT then waits for the payment where the VAT on services does.';
+
+  @override
+  String get chargeCodeWithInvalid =>
+      'Choose whether the charge belongs to the goods or is a service of its own.';
+
+  @override
+  String get chargeCodeWithService => 'A service of its own';
+
+  @override
   String get chargeCodesEmpty => 'No delivery charges yet.';
 
   @override
@@ -38833,18 +38850,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get navigationTitle => 'Navigation';
 
   @override
-  String negotiationActiveSince(String month) {
-    return 'Your deal applies since $month.';
-  }
-
-  @override
   String get negotiationAddService => 'Add a service';
 
   @override
   String get negotiationCardTitle => 'My negotiated prices';
-
-  @override
-  String get negotiationDefaultColumn => 'Tariff';
 
   @override
   String get negotiationDiscount => 'Discount on supplements';
@@ -38856,18 +38865,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get negotiationKeepCurrent => 'Keep current';
 
   @override
-  String get negotiationMineColumn => 'Mine';
-
-  @override
   String get negotiationNewDiscount => 'New discount';
 
   @override
   String get negotiationNewPrice => 'New price';
-
-  @override
-  String negotiationNextFrom(String month) {
-    return 'A new deal is confirmed and begins in $month.';
-  }
 
   @override
   String get negotiationNotProposed =>
@@ -40082,6 +40083,20 @@ class AppLocalizationsEn extends AppLocalizations {
       'The order changed since you opened it. Open it again to see where it stands.';
 
   @override
+  String orderRestTotalAfter(String amount) {
+    return 'Total after closing: $amount';
+  }
+
+  @override
+  String get orderRestTotalChanged =>
+      'The order changed in the meantime, so nothing was closed. Check the new total and confirm again.';
+
+  @override
+  String orderRestTotalNow(String amount) {
+    return 'Total of the order now: $amount';
+  }
+
+  @override
   String get orderReturnExceeds =>
       'A return takes back only lines of the order returned, and no more than was delivered and not returned yet.';
 
@@ -41054,6 +41069,99 @@ class AppLocalizationsEn extends AppLocalizations {
   String overviewUnpinTile(String title) {
     return 'Unpin $title';
   }
+
+  @override
+  String get ownPricesAgreement => 'Agreement';
+
+  @override
+  String ownPricesAsOf(String day) {
+    return 'Prices as of $day.';
+  }
+
+  @override
+  String ownPricesDiscount(String rate) {
+    return 'A discount of $rate on places and accessories is already taken off.';
+  }
+
+  @override
+  String get ownPricesEveryMonth => 'Every month';
+
+  @override
+  String get ownPricesFree => 'Free of charge';
+
+  @override
+  String ownPricesHalfDays(int count, String month, String share) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count half-days in $month ($share of the open days)',
+      one: '1 half-day in $month ($share of the open days)',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get ownPricesIncluded => 'Included';
+
+  @override
+  String ownPricesNext(String day) {
+    return 'A new deal is confirmed and applies from $day.';
+  }
+
+  @override
+  String get ownPricesNotRead =>
+      'The document was not made: the prices of this member could not be read.';
+
+  @override
+  String get ownPricesNotSet => 'Not set';
+
+  @override
+  String get ownPricesOnUse => 'Only when used';
+
+  @override
+  String get ownPricesOverview => 'Price overview';
+
+  @override
+  String ownPricesPlaces(String names) {
+    return 'Booking as a whole: $names';
+  }
+
+  @override
+  String ownPricesSince(String day) {
+    return 'These prices apply since $day.';
+  }
+
+  @override
+  String get ownPricesWhenAccessory => 'per half-day at a place that has it';
+
+  @override
+  String get ownPricesWhenExtra => 'per half-day beyond the included ones';
+
+  @override
+  String ownPricesWhenPackage(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'for $days days, when you buy it',
+      one: 'for 1 day, when you buy it',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get ownPricesWhenPlace => 'per half-day, booked as a whole';
+
+  @override
+  String get ownPricesWhenService => 'each time you take it';
+
+  @override
+  String get ownPricesWithSalesTax => 'Prices include sales tax.';
+
+  @override
+  String get ownPricesWithVat => 'Prices include VAT.';
+
+  @override
+  String get ownPricesWithoutVat => 'No VAT is charged.';
 
   @override
   String get partialDeliveryAllow => 'Allowed';
@@ -52596,6 +52704,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'True on an invoice that asks for a deposit';
 
   @override
+  String get reportFieldMeaningDocumentTitle =>
+      'Title of a member\'s prices: Agreement once a deal is confirmed, Price overview before';
+
+  @override
   String get reportFieldMeaningDueDate => 'The settlement date';
 
   @override
@@ -52613,6 +52725,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get reportFieldMeaningIban => 'The account\'s IBAN';
+
+  @override
+  String get reportFieldMeaningIncludedItems =>
+      'What is included for the member, one row each';
 
   @override
   String get reportFieldMeaningInsurance =>
@@ -52643,7 +52759,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get reportFieldMeaningMember => 'The member\'s display name';
 
   @override
+  String get reportFieldMeaningMonthlyPrices =>
+      'What the member owes every month, one row each';
+
+  @override
   String get reportFieldMeaningNetTotal => 'The total before VAT';
+
+  @override
+  String get reportFieldMeaningNextTerms =>
+      'The confirmed deal that has not begun yet';
 
   @override
   String get reportFieldMeaningNumber => 'The document\'s number';
@@ -52695,6 +52819,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get reportFieldMeaningPeriodYear => 'The year of the period';
+
+  @override
+  String get reportFieldMeaningPriceBasis => 'Whether the prices include tax';
 
   @override
   String get reportFieldMeaningProforma => 'True on a proforma';
@@ -52838,6 +52965,14 @@ class AppLocalizationsEn extends AppLocalizations {
       'The dated tax rules frozen at issue, one line for each rule';
 
   @override
+  String get reportFieldMeaningTermsDiscount =>
+      'The discount of the member\'s deal, already taken off';
+
+  @override
+  String get reportFieldMeaningTermsFrom =>
+      'The day a member\'s prices apply from';
+
+  @override
   String get reportFieldMeaningTotal => 'The amount due, everything included';
 
   @override
@@ -52870,6 +53005,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get reportFieldMeaningUsageUsedHalfDays => 'Half-days used';
+
+  @override
+  String get reportFieldMeaningUsePrices =>
+      'What the member pays only when used, with unit and occasion, one row each';
 
   @override
   String get reportFieldMeaningVat => 'VAT by rate — a loop';
