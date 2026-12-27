@@ -3714,7 +3714,9 @@ A supplier who is also one of your members or billing customers (a teacher who s
 
 A supplier or a teacher that runs its own business on DesKilo can also be linked to that business, with its consent. The record or the teacher's sheet then shows it under **Linked business**: see [Work with a linked business](help:user.money.customers.link).
 
-Once a teacher's link to their business is confirmed, you may also let that business read the classes the teacher held for you, to invoice you: on the teacher's link, switch on **Share the classes held and their hours with …**. It reads, a month at a time, each class held (ended and not cancelled) with its day, times and service, and the hours in all; nothing else of your business: no room, no participant, no price. Switch it off to withdraw it. In the teacher's business, the classes show on your record as its billing customer, under **Classes held for this customer**, once that customer is linked to your business.
+Once a teacher's link to their business is confirmed, you may also let that business read the classes the teacher held for you, to invoice you: on the teacher's link, switch on **Share the classes held and their hours with …**. It reads, a month at a time, each completed class held for it with its day, times and service, and the hours in all; nothing else of your business: no room, no participant, no price. Switch it off to withdraw it. In the teacher's business, the classes show on your record as its billing customer, under **Classes held for this customer**, once that customer is linked to your business.
+
+The classes held for a business are those the teacher gave under an engagement that has this business as its supplier, inside the days of that engagement. Two things lead there: under **Engagements** on the teacher's record, an engagement with that supplier, and on the supplier's record its own link with the business. While one of them is missing, the teacher's link says which, with the way to it, and the business reads that there is no engagement yet. The switch starts with today and says **Shared from … on**; in **First shared day** you enter an earlier day and choose **Save**. A share from before you could choose a day counts from the day the link was confirmed. A link that ended and was made again shares nothing until you switch it on again.
 
 ### Billing customers
 
@@ -3770,7 +3772,7 @@ When a customer, a supplier or a teacher of yours is a business that also uses D
 - **Write.** **Write** on the record sends a message to the person who agreed to the link. The menu of an invoice, an order or a supplier's bill has it too, and the message then starts with the number of the document.
 - **Business with this customer.** A customer's record shows **Owes** (still due, before payments not yet matched), **Open orders** (drafts and confirmed ones) and **New**, which starts a quote, an order or an invoice for this customer.
 - **Orders of a linked business.** At the link of a customer or a supplier, a switch takes over by itself what that business sends about orders. It is off at first: see [Take over by itself what a linked business sends](help:user.money.orders.automatic).
-- **What you rent.** If a business holds you as its linked customer, **Linked businesses** shows under **What you rent from linked businesses** each place, the time and what was charged. Reading it needs the right to manage purchases.
+- **What you rent.** If a business holds you as its linked customer, **Linked businesses** shows under **What you rent from linked businesses** each place booked as a rental or with a rental charge, the time and what was charged, from the day the link was confirmed. Reading it needs the right to manage purchases.
 - Asking needs the right to manage billing customers for a customer, purchases for a supplier, and services for a teacher.
 - A code that is mistyped, used, expired or revoked is refused with the same words. Asking again after a lost answer asks once; after a refusal, use a new code.
 - Either side ends the link with **End the link**. Their details, writing from the record and the list of what is rented then stop. Your records and documents stay.
@@ -6376,7 +6378,10 @@ A fee is what a freelance teacher earns for a session or an hour. One statement 
 
 - When a payment is refunded or an invoice corrected after the confirmation, the confirmed statement stays as it is. The next open one lists the class under **Classes whose worth changed**, with the worth and the fee then and now. **Take the difference over** opens the correction filled in; nothing is corrected before you save it.
 - What confirming does is set in **Teachers’ fees: when a statement is confirmed**: a bill is made at once, or none is made and the supplier's invoice is awaited. A bill made here is your own record, not the teacher's invoice; it states no tax, and is owed only once a second person approved it.
-- An invoice linked before the bill is approved takes its place. One linked after the approval is filed with it, and must be of the same amount and state no tax. Either way the fees are owed once.
+- **One supplier, another choice**: where you set the fee, **When a statement of this supplier is confirmed** says it for this supplier alone: **Make the bill to approve** or **Wait for the teacher’s invoice**. It holds for everybody who teaches through them. For a supplier with a VAT number, waiting is proposed, because their invoice states the VAT and a bill made here does not.
+- The supplier's invoice takes the place of the bill made here, also when that bill is approved already, as long as nothing is paid or credited on it. The approved bill is then withdrawn: **Purchases** shows it as replaced by the invoice, a **Withdrawal of a bill** dated today takes it back in the books, and no earlier month changes. The invoice still has to be approved before it is owed. Either way the fees are owed once.
+- Withdrawing an approved bill needs the permission **Approve expenses**. If you entered the invoice yourself, somebody else with that permission links it, unless your business lets you decide on your own.
+- A bill on which something is paid or credited stays. An invoice of the amount still owed that states no tax is filed with it; any other is refused. If a payment was recorded by mistake, reverse it on the bill and link the invoice again. Otherwise a credit note of the supplier takes back what is too much, and a further bill adds what is missing.
 - **The amounts differ**: if the invoice is of another amount, you see both and the difference. Accept it, and the invoice is what is owed; go back, and nothing changes. If a linked invoice is changed later, the statement shows the difference: correct the bill while it is not approved, or bring the difference onto the next statement as an adjustment.
 - If the bill was rejected, nothing is owed by it: tap **Make the bill again**, or link another invoice.
 - A confirmed month stays as it is. On the next statement, tap **Correct an earlier session**, choose the session and enter the right fee: only the amount missing, or paid too much, is added there.
@@ -9553,6 +9558,7 @@ What you sell at the till is not part of the check yet. Beside the result, also 
 - Five parts are checked: **Customer balances**, **Entries in the books**, **Provider payments**, **Standing checks** and **Sent to the accountant**. The period adds up only when all five do.
 - **Not checked** means that a part could not be read. It never means that the part is right. Run the check again, or choose a shorter period.
 - **Known and correct** lists what looks unusual and is right, such as a tax that belongs to another month.
+- **To be clarified** lists what somebody has to choose or to ask, such as a payment provider whose fees have no choice yet. It is not counted as a difference.
 - **Not recorded** beside **Sent to the accountant** means that accounting periods and accounting systems are both switched off. It is a setting, not an error.
 - The check also names an invoice when a closed period holds another amount received than the payments of those days. You decide: reopen the period with a reason and export it again, or have your accountant book the difference in an open period. Too much in the closed period: customers debit, bank credit. Too little: the other way round.
 - A payment you approve after its month was closed is booked on the day of the approval. Its text in the books names the day the money came in.
@@ -9611,7 +9617,7 @@ You keep the books in DesKilo, or your accountant does, and you want the files o
 
 **Steps**
 
-1. Open [Books](app:/money/accounting/chart) under **Cash & accounting**, or from its card on the **Master data** page. The page shows three steps with their state and opens at the first one to do. With several sites, pick the site in the bar.
+1. Open [Books](app:/money/accounting/chart) under **Cash & accounting**, or from its card on the **Master data** page. The page shows four steps with their state and opens at the first one to do. With several sites, pick the site in the bar.
 2. Answer **Who keeps your books?**: **I do, here** or **My accountant does**. The issuer, the currency and the start of the year are filled in; **Change** shows them. **I do, here** also adds the suggested accounts.
 3. Under **Accounts**, tap **Add an account**, or tap an account to edit it. Under **Entry kinds**, tap **Change** beside a kind, pick the account and the day it holds from, and save.
 4. Under **Journals and export**, tap a file. A file that cannot be made says why, with a button to the step that puts it right.
@@ -9623,6 +9629,30 @@ You keep the books in DesKilo, or your accountant does, and you want the files o
 - No journal is written while the books hold none of the year's documents: the page says how many are missing.
 - Once an entry kind books to an account, its code, type and postings stay as they are. An account no entry kind uses can be removed.
 - A change holds from its day and rewrites nothing booked before.
+
+### Fees of payment providers
+
+**Audience:** Owner · Billing administrator
+
+A payment provider keeps a fee from each payment. You say once for each provider how that fee is taxed, and the books follow.
+
+**Steps**
+
+1. Open [Books](app:/money/accounting/chart) and choose **Fees of payment providers**. A provider without a choice shows **Open**.
+2. Tap the provider and choose one of the three kinds. The contract or the provider's invoice tells you which.
+3. Check the day under **Holds from** and save. The app proposes the first day whose books are open.
+
+**Good to know**
+
+- **Service from abroad, VAT owed by us**: the VAT is added to the fee, owed and deducted.
+- **With VAT on the provider's invoice**: the VAT is contained in the fee. The expense is the fee without the VAT.
+- **Free of VAT**: the whole fee is an expense.
+- A business that charges no VAT posts every fee as an expense without VAT, whatever is chosen. When the business starts or stops charging VAT, each fee follows the status of its own day.
+- Until you choose, the fee counts as a service from abroad, and the check of a period names the provider.
+- A later choice leaves the earlier days as they are. A day in or before a closed period is refused. Months that were closed or exported before this choice existed keep their figures.
+- Fees in another currency than your books are not posted. The check of a period names the provider and the amount.
+
+**See also:** [Does the period add up?](help:user.money.accounting.period-check) · [The books](help:user.invoicing.chart-of-accounts)
 
 ### Where the records are kept
 

@@ -401,6 +401,7 @@ begin
         null, v_day, v_sign * v_gross, false);
       v_postings := array_append(v_postings, public.posting_entry('purchases',
         case when d.kind = 'member_receipt' then 'member_receipt'
+             when d.gives_way_to is not null then 'supplier_bill_withdrawn'
              when v_sign < 0 then 'supplier_credit_note' else 'supplier_bill' end,
         v_day, d.id, d.original_reference, d.currency, v_lines) -> 0);
     end loop;
@@ -557,7 +558,7 @@ begin
   v_converted := '{}';
   for v_entry in select x.p from unnest(v_postings) with ordinality x(p, n) order by x.n loop
     if v_entry.p ->> 'currency' = v_space
-       or v_entry.p ->> 'kind' not in ('supplier_bill', 'supplier_credit_note', 'member_receipt',
+       or v_entry.p ->> 'kind' not in ('supplier_bill', 'supplier_bill_withdrawn', 'supplier_credit_note', 'member_receipt',
                                  'supplier_payment', 'supplier_refund', 'reimbursement') then
       v_converted := array_append(v_converted, v_entry.p);
       continue;

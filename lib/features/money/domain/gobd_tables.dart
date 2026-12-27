@@ -5,13 +5,19 @@
 // joins it declares. The names and descriptions are German, the language of
 // the auditor who reads the index.
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
+import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show PostingKind;
 import 'package:deskilo_tax_reference/deskilo_tax_reference.dart';
 
+import 'accounting_source_snapshot.dart' show SourcePurchase;
 import 'gobd_package.dart';
 
 const _invoices = 'rechnungen';
 const _customers = 'kunden';
 const _purchases = 'eingangsbelege';
+
+/// What [p] is called: its own kind, except the document that withdraws a bill, which is no credit note of the supplier and
+/// is named as the ledger names it.
+String _purchaseKind(SourcePurchase p) => p.withdrawal?.id == p.id ? PostingKind.supplierBillWithdrawn.wire : p.kind;
 
 GobdColumn _k(String n, String d, GobdType t) => GobdColumn(n, d, t, key: true);
 GobdColumn _c(String n, String d, GobdType t) => GobdColumn(n, d, t);
@@ -289,7 +295,7 @@ List<GobdTable> _bookTables(GobdRequest r) => [
       _c('datum', 'Belegdatum', _date),
     ],
     rows: [
-      for (final p in r.purchases) [p.id, p.kind, p.currency, p.dated],
+      for (final p in r.purchases) [p.id, _purchaseKind(p), p.currency, p.dated],
     ],
   ),
   GobdTable(

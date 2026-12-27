@@ -113,6 +113,9 @@ enum PostingKind {
   expense('expense'),
   supplierBill('supplier_bill'),
   supplierCreditNote('supplier_credit_note'),
+
+  /// The app withdrew a bill it had written, because the supplier's invoice took its place.
+  supplierBillWithdrawn('supplier_bill_withdrawn'),
   supplierPayment('supplier_payment'),
 
   /// #2365 (0521) — output tax leaving `vat_pending` on its tax point.

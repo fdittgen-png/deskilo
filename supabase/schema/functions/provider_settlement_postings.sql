@@ -14,20 +14,16 @@ declare
   v_grp text;
   v_pct numeric;
   v_vat bigint;
+  v_kind text;
+  v_kept datemultirange := public.provider_fee_days_kept(p_workspace_id);
 begin
   for f in
-    select pi.id, pi.provider, pi.order_id, pi.currency, pi.provider_fee_cents as fee,
-           coalesce(le.occurred_on, (le.created_at at time zone coalesce(nullif(p_tz, ''), 'UTC'))::date) as day
-      from public.payment_intents pi
-      join public.ledger_entries le on le.id = pi.ledger_entry_id
-     where pi.workspace_id = p_workspace_id and pi.status in ('captured', 'reversed')
-       and pi.provider_fee_cents is not null and pi.provider_fee_cents > 0
-       and upper(pi.provider_fee_currency) = upper(p_currency)
-       and coalesce(le.occurred_on, (le.created_at at time zone coalesce(nullif(p_tz, ''), 'UTC'))::date) between p_from and p_to
-     order by 6, pi.order_id
+    select * from public.provider_fees(p_workspace_id, p_from, p_to) x where x.fee_currency = upper(p_currency) order by x.day, x.order_id
   loop
-    v_lines := public.posting_line(p_issuer_site_id, 'fees', f.provider, f.day, f.fee, true);
-    -- Reverse charge: the standard rate group of the space's country on the day.
+    v_kind := case when f.day <@ v_kept then 'reverse_charge'
+                   when not public.workspace_charges_vat_on(p_workspace_id, f.day) then 'vat_free'
+                   else coalesce(public.provider_fee_kind_on(p_workspace_id, f.provider, f.day), 'reverse_charge') end;
+    -- The standard rate group of the space's country on the day.
     select r.value ->> 'group', (r.value ->> 'percent')::numeric into v_grp, v_pct
       from public.tax_reference r
      where r.domain = 'rate' and r.country = upper(btrim(p_country))
@@ -35,14 +31,19 @@ begin
        and r.valid_from <= f.day and (r.valid_to is null or r.valid_to > f.day)
      order by (r.value ->> 'percent')::numeric desc
      limit 1;
-    if v_grp is not null and v_grp <> '' and v_pct is not null and v_pct > 0 then
-      v_vat := round(f.fee * v_pct / 100);
-      v_lines := v_lines
-        || public.posting_line(p_issuer_site_id, 'vat_input', v_grp, f.day, v_vat, true)
-        || public.posting_line(p_issuer_site_id, 'vat_output', v_grp, f.day, v_vat, false);
+    -- On an invoice with VAT the amount the provider keeps contains it; a service from abroad comes without, and the VAT
+    -- owed on it is worked out on top.
+    v_vat := case when v_kind = 'vat_free' or coalesce(v_grp, '') = '' or coalesce(v_pct, 0) <= 0 then 0
+                  when v_kind = 'vat_on_invoice' then round(f.fee_cents * v_pct / (100 + v_pct))
+                  else round(f.fee_cents * v_pct / 100) end;
+    v_lines := public.posting_line(p_issuer_site_id, 'fees', f.provider, f.day,
+                                   f.fee_cents - case when v_kind = 'vat_on_invoice' then v_vat else 0 end, true)
+      || public.posting_line(p_issuer_site_id, 'vat_input', v_grp, f.day, v_vat, true);
+    if v_kind = 'reverse_charge' then
+      v_lines := v_lines || public.posting_line(p_issuer_site_id, 'vat_output', v_grp, f.day, v_vat, false);
     end if;
-    v_lines := v_lines || public.posting_line(p_issuer_site_id, 'clearing', f.provider, f.day, f.fee, false);
-    v_out := v_out || public.posting_entry('purchases', 'expense', f.day, f.id, f.order_id, upper(f.currency), v_lines);
+    v_lines := v_lines || public.posting_line(p_issuer_site_id, 'clearing', f.provider, f.day, f.fee_cents, false);
+    v_out := v_out || public.posting_entry('purchases', 'expense', f.day, f.id, f.order_id, f.currency, v_lines);
   end loop;
   for po in
     select p.id, p.provider, p.payout_id, p.currency, p.amount_cents, p.arrival_date

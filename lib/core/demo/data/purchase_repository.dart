@@ -8,6 +8,7 @@ import '../../codes/dk_code.dart';
 import '../../time/calendar_days.dart';
 import 'purchase_exchange_rates.dart';
 import 'purchase_maker_tracking.dart';
+import 'purchases/demo_bill_withdrawals.dart';
 import 'purchases/demo_credit_note_links.dart';
 import 'purchases/demo_inbox_evidence.dart';
 import 'purchases/demo_own_decisions.dart';
@@ -36,6 +37,7 @@ class FakePurchaseRepository extends DemoPurchaseBook
         DemoPurchaseExchangeRates,
         DemoPurchaseMakerTracking,
         DemoOwnDecisions,
+        DemoBillWithdrawals,
         DemoPurchaseVariance
     implements PurchaseRepository {
   FakePurchaseRepository({
@@ -299,15 +301,6 @@ class FakePurchaseRepository extends DemoPurchaseBook
       },
     );
   }
-
-  /// The document [d] as a decision taken alone names it.
-  DemoSoleRecord recordOf(PurchaseDetail d, SoleDecisionKind what) => (
-    what: what,
-    amountCents: d.grossCents,
-    currency: d.summary.currency.isEmpty ? functionalCurrency : d.summary.currency,
-    purchaseId: d.summary.id,
-    reference: d.summary.reference,
-  );
 
   /// Applies the note [purchaseId]; what it is refused for before the rule on one's own is asked first, as on the server.
   @override

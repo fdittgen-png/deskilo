@@ -61,13 +61,13 @@ class _PurchaseDocumentListState extends ConsumerState<PurchaseDocumentList> {
             key: ValueKey('purchase-${p.id}'),
             contentPadding: EdgeInsets.zero,
             title: Text(
-              p.reference.isEmpty
-                  ? purchaseKindLabel(l10n, p.kind)
+              p.reference.isEmpty || p.withdraws
+                  ? purchaseDocumentLabel(l10n, p)
                   : '${purchaseKindLabel(l10n, p.kind)} · ${p.reference}',
             ),
             subtitle: Text(
               [
-                purchaseStateLabel(l10n, p.state, wire: p.stateWire),
+                purchaseListState(l10n, p),
                 if (p.category.isNotEmpty) p.category,
               ].join(' · '),
             ),

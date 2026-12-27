@@ -36,6 +36,7 @@ class PractitionerFeeRules extends ConsumerWidget {
       FeeRuleTarget(
         workspaceId: workspaceId,
         engagementId: engagement.id,
+        supplierId: engagement.supplierId,
         practitionerId: engagement.practitionerId,
         currency: appFormatOf(context).currencyCode,
         // the month is billed as a whole: a fee set today is meant for what the month already holds
