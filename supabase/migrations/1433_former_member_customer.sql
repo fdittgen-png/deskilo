@@ -191,45 +191,20 @@ end;
 $function$;
 revoke execute on function public.members_customer_group_rules() from public, anon, authenticated;
 
--- The access to the invoices is given to a customer who is no member, also to one who was.
--- restates 0910
-CREATE OR REPLACE FUNCTION public.billing_access_invite_v1(p_workspace uuid, p_subject uuid, p_request_id uuid)
- RETURNS jsonb
- LANGUAGE plpgsql
- SECURITY DEFINER
- SET search_path TO 'public'
-AS $function$
+-- The access to the invoices is given to a customer who is no member, also to one who was: a member reads and pays their
+-- documents through the membership, which whoever left does no more.
+do $patch$
 declare
-  v_old public.billing_access_grants;
-  v_new public.billing_access_grants;
+  v_def text := pg_get_functiondef('public.billing_access_invite_v1(uuid, uuid, uuid)'::regprocedure);
 begin
-  perform public.billing_manage_guard(p_workspace);
-  if p_request_id is null then
-    raise exception 'an invitation names its request id' using errcode = '22023';
+  v_def := pg_temp.anchor_replace(v_def, $o$m.status = 'customer') then$o$,
+    $n$(m.status = 'customer' or public.former_member_is_customer(m))) then$n$);
+  if v_def is null then
+    raise exception '1433: a place of billing_access_invite_v1 is not found exactly once' using errcode = 'P0001';
   end if;
-  select g.* into v_old from public.billing_access_grants g
-   where g.workspace_id = p_workspace and g.request_id = p_request_id;
-  if v_old.id is not null then
-    if v_old.financial_subject_id <> p_subject then
-      raise exception 'this request id was used for another invitation' using errcode = 'DKH05';
-    end if;
-    return jsonb_build_object('grant_id', v_old.id, 'code', v_old.code, 'expires_at', v_old.expires_at,
-                              'replayed', true);
-  end if;
-  -- A customer who is no member: a member already reads and pays their documents through their membership, which whoever
-  -- left does no more.
-  if not exists (select 1 from public.members m
-                  where m.id = p_subject and m.workspace_id = p_workspace 
-                    and (m.status = 'customer' or public.former_member_is_customer(m))) then
-    raise exception 'an access invitation is for a billing customer of this business' using errcode = 'DKH02';
-  end if;
-  insert into public.billing_access_grants (workspace_id, financial_subject_id, request_id, inviter_user_id)
-  values (p_workspace, p_subject, p_request_id, auth.uid())
-  returning * into v_new;
-  return jsonb_build_object('grant_id', v_new.id, 'code', v_new.code, 'expires_at', v_new.expires_at,
-                            'replayed', false);
+  execute v_def;
 end
-$function$;
+$patch$;
 revoke execute on function public.billing_access_invite_v1(uuid, uuid, uuid) from public, anon;
 
 -- A supplier is linked to a person who is here, also to one who left as a member and stays a customer.

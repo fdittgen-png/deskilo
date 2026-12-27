@@ -5328,7 +5328,7 @@ routine public.bi_views_team_writer(p_workspace_id uuid) -> boolean | function |
 routine public.billing_access_accept_v1(p_code text) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:b8a62f798142
 routine public.billing_access_end_all(p_member uuid, p_reason text) -> void | function | definer | volatile | exec:service_role | body:e807318b3936
 routine public.billing_access_grants_v1(p_workspace_id uuid, p_subject_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:97b7f4ffb056
-routine public.billing_access_invite_v1(p_workspace uuid, p_subject uuid, p_request_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:3599c1d3e8d7
+routine public.billing_access_invite_v1(p_workspace uuid, p_subject uuid, p_request_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:8a6c44492b33
 routine public.billing_access_preview_v1(p_code text) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:bbee23010629
 routine public.billing_access_revoke_v1(p_grant_id uuid, p_reason text) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:424033b9b914
 routine public.billing_customer_archive_v1(p_workspace uuid, p_subject uuid, p_archived boolean, p_expected_revision integer) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:1ee38c50d2b4
