@@ -43,7 +43,7 @@ commit;
 SQL
 }
 customer() {
-  run "$owner" "select public.billing_customer_create_v1('$ws', '{\"company\": \"$1\", \"street\": \"1 rue du Port\", \"postal_code\": \"34120\", \"city\": \"Pezenas\", \"country_code\": \"FR\"}'::jsonb, 'business')"
+  run "$owner" "select public.billing_customer_create_v1('$ws', '{\"company\": \"$1\", \"street\": \"1 rue du Port\", \"postal_code\": \"34120\", \"city\": \"Pezenas\", \"country_code\": \"FR\", \"vat_id\": \"FR12345678901\"}'::jsonb, 'business')"
 }
 buyer=$(customer 'Atelier Lumi'); other=$(customer 'Hanna Weiss')
 # a confirmed order of 100.00; answers its id
