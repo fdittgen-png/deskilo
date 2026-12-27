@@ -74,7 +74,7 @@ final class PriceNegotiationProvider
   }
 }
 
-String _$priceNegotiationHash() => r'0eb11626e8ddac701d1cd099bdb71ce849c1422c';
+String _$priceNegotiationHash() => r'fcf21cecea536e198e263514887b4aa5366762f3';
 
 /// #739 — a member's deal (default, active, pending). The server logs
 /// a read by anyone but the member; the provider is per member so the

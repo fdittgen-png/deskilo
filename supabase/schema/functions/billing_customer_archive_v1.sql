@@ -12,7 +12,8 @@ begin
   perform public.billing_manage_guard(p_workspace);
   select b.* into v_party
     from public.billing_parties b join public.members m on m.id = b.member_id
-   where b.member_id = p_subject and b.workspace_id = p_workspace and m.status = 'customer'
+   where b.member_id = p_subject and b.workspace_id = p_workspace 
+     and (m.status = 'customer' or (m.status = 'exited' and public.customer_record_kept(m)))
    for update of b;
   if v_party.member_id is null then raise exception 'unknown billing subject' using errcode = 'DKU04'; end if;
   if v_party.revision is distinct from p_expected_revision then

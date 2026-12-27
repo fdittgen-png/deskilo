@@ -22,6 +22,7 @@ InvoiceLine invoiceLineFromSnapshot(Map<Object?, Object?> line) => InvoiceLine(
       taxCents: (line['tax_cents'] as num?)?.toInt() ?? 0,
       text: _textFactsOf(line['text']),
       commercial: commercialLineFromSnapshot(line['commercial']),
+      sells: line['sells'] as String? ?? '',
     );
 
 /// One annex activity row as the server froze it (`details.ledger`).

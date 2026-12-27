@@ -14,7 +14,6 @@ import 'package:go_router/go_router.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/app_snack.dart';
-import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/inline_banner.dart';
 import '../../../../core/ui/kit/page_bar.dart';
@@ -34,6 +33,7 @@ import '../launch_report.dart';
 import '../setup_step_values.dart';
 import '../setup_step_words.dart';
 import '../widgets/feature_missing_needs.dart';
+import '../widgets/setup_goal_answer_line.dart';
 
 class SetupLaunchScreen extends ConsumerWidget {
   const SetupLaunchScreen({super.key});
@@ -72,7 +72,7 @@ class _LaunchBody extends ConsumerWidget {
       ),
       AsyncError(:final error) => Padding(
         padding: AppSpacing.mdAll,
-        child: ReadFailureBanner(
+        child: SetupReadFailed(
           error: error,
           onRetry: () =>
               ref.invalidate(workspaceSetupStatusProvider(workspace.id)),
@@ -80,6 +80,14 @@ class _LaunchBody extends ConsumerWidget {
       ),
       _ => const LoadingView(),
     };
+  }
+
+  /// The step that repairs what the first goal lacks, unless the page names it
+  /// among what is left to fix, with a button of its own.
+  static SetupStepStatus? _repairOf(SetupStatus status, LaunchReview review) {
+    final step = status.repairStep;
+    final named = !review.canGoLive && review.blockers.any((s) => s.step == step?.step);
+    return named ? null : step;
   }
 
   Widget _review(
@@ -100,6 +108,8 @@ class _LaunchBody extends ConsumerWidget {
         id: 'setup-launch',
         header: [
           FeatureMissingNeeds(workspace: workspace),
+          if (status.firstGoal case SetupFirstGoal(:final goal, :final can?))
+            _FirstGoalAnswer(workspaceId: workspace.id, goal: goal, answer: can, repair: _repairOf(status, review)),
           if (!review.canGoLive && status.goal != null)
             _GoalBecause(goal: status.goal!, open: open),
           _GoLive(workspace: workspace, review: review, open: open),
@@ -169,6 +179,28 @@ Future<void> _copy(BuildContext context, String text) async {
   final copied = context.l10n.setupLaunchCopied;
   await Clipboard.setData(ClipboardData(text: text));
   if (page.mounted) AppSnack.success(page, copied);
+}
+
+/// The first thing the business wants to do, and whether it can be done.
+class _FirstGoalAnswer extends StatelessWidget {
+  const _FirstGoalAnswer({required this.workspaceId, required this.goal, required this.answer, required this.repair});
+
+  final String workspaceId;
+  final SetupGoal goal;
+  final SetupGoalAnswer answer;
+  final SetupStepStatus? repair;
+
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.only(bottom: AppSpacing.md),
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(setupGoalName(context.l10n, goal), style: Theme.of(context).textTheme.titleMedium),
+        SetupGoalAnswerLine(workspaceId: workspaceId, goal: goal, answer: answer, repair: repair),
+      ],
+    ),
+  );
 }
 
 /// #3076 — which goal decides what stops opening, and the way to change it.

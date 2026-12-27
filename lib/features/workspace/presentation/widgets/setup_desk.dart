@@ -29,7 +29,6 @@ import '../../domain/launch_review.dart';
 import '../../domain/setup_guide_plan.dart';
 import '../../domain/setup_status.dart';
 import '../../providers/business_kind_providers.dart';
-import '../../providers/local_setup_providers.dart';
 import '../../providers/workspace_providers.dart';
 import '../screens/setup_guide_screen.dart';
 import 'setup_guide_list.dart';
@@ -210,7 +209,7 @@ class _SetupDeskState extends ConsumerState<_SetupDesk> {
                             key: ValueKey('setup-desk-page|${ready ? 'ready' : now ?? ''}'),
                             child: BesidePageTitle(
                               shown: shown && open != null && page != null,
-                              child: ready ? _readyPage(plan!.goal!.goal) : page ?? const Scaffold(body: LoadingView()),
+                              child: ready && _workspaceId != null ? _readyPage(_workspaceId!, plan!.goal!) : page ?? const Scaffold(body: LoadingView()),
                             ),
                           ),
                         ),
@@ -251,18 +250,13 @@ class _SetupDeskState extends ConsumerState<_SetupDesk> {
   };
 
   /// The page beside the list once every step before [goal] is settled.
-  Widget _readyPage(SetupGoal goal) => Scaffold(
+  Widget _readyPage(String workspaceId, SetupFirstGoal goal) => Scaffold(
     body: SafeArea(
       child: Padding(
         padding: AppSpacing.lgAll,
         child: Align(
           alignment: AlignmentDirectional.topStart,
-          child: SetupReadyCard(
-            goal: goal,
-            onReturn: () {
-              if (_workspaceId case final id?) ref.invalidate(workspaceSetupStatusProvider(id));
-            },
-          ),
+          child: SetupReadyCard(workspaceId: workspaceId, goal: goal),
         ),
       ),
     ),

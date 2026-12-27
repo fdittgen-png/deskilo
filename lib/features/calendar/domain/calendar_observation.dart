@@ -34,5 +34,5 @@ String? calendarOpenedKind(CalendarItem item) => switch (item.link) {
   LedgerLink() => 'payment',
   InvoiceLink() => 'invoice',
   SessionLink() => 'session',
-  ProjectLink() => 'project',
+  ProjectLink() || MemberTimeLink() => 'project',
 };

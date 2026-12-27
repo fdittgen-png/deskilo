@@ -101,9 +101,12 @@ String projectMoney(AppFormat format, ExactDecimal amount) {
 /// The workspace's wall-clock time (`HH:mm`) an entry shows on the calendar
 /// at; empty for an entry with no time.
 String projectEntryClock(WorkspaceCalendar? calendar, ProjectEntry entry) => switch (entry.atTime) {
-  final at? => projectWall(calendar, at).toString().substring(11, 16),
+  final at? => projectClock(calendar, at),
   null => '',
 };
+
+/// The workspace's wall-clock time (`HH:mm`) of [at].
+String projectClock(WorkspaceCalendar? calendar, DateTime at) => projectWall(calendar, at).toString().substring(11, 16);
 
 /// The name of the customer of [project], from [customers]: that it has none is said, and a name that could not be read
 /// is left out.

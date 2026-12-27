@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import '../../../core/jurisdiction/installed_invoice_rules.dart';
 import '../../../core/time/business_day_providers.dart';
 import '../../../core/time/clock.dart';
 import '../../../core/trace/guarded.dart';
@@ -89,6 +90,13 @@ final purchaseApprovalAccessProvider = Provider.family<bool, String>((
       );
 });
 
+/// Whether it is still open if the person decides on purchases: the business or
+/// the membership has not answered yet. [purchaseApprovalAccessProvider] says no
+/// meanwhile; whoever would report that no as a refusal waits instead.
+final purchaseApprovalAccessPendingProvider = Provider<bool>(
+  (ref) => ref.watch(currentWorkspaceProvider).isLoading || ref.watch(myMemberProvider).isLoading,
+);
+
 /// #3587 — the open business as the invoicing screens need it: its id, its
 /// currency, its country, and its calendar day of an instant (the
 /// workspace's own context; the plain calendar day while it is not ready).
@@ -110,6 +118,13 @@ final businessNoVatProvider = Provider.autoDispose<({bool exempt, String wording
   final regime = vatRegimeFromWire(workspace.vatRegime);
   if (regime == VatRegime.vatRegistered) return null;
   return (exempt: regime == VatRegime.exempt, wording: workspace.taxExemptionReason.trim());
+});
+
+/// Whether a line typed freely is asked if it sells goods or a service: the open business charges VAT, and the invoices of
+/// its country state it. False while the business is not read yet.
+final asksGoodsOrServiceProvider = Provider.autoDispose<bool>((ref) {
+  final workspace = ref.watch(currentWorkspaceProvider).value;
+  return workspace != null && ref.watch(businessChargesVatProvider) && statesGoodsOrServices(workspace.countryCode);
 });
 
 /// The business that is open, as far as it is known now; a provider that asks does not run again when it changes.

@@ -14,6 +14,7 @@ import '../../../workspace/providers/workspace_providers.dart';
 import '../../domain/reservation_repository.dart';
 import '../../domain/series_preview.dart';
 import '../../domain/space_bookability.dart';
+import '../../providers/booking_made_provider.dart';
 import '../../providers/reservation_providers.dart';
 import '../booked_for_text.dart';
 import '../booking_error_text.dart';
@@ -59,8 +60,9 @@ class SpaceSheetBooking {
     if (workspace == null || isBusy()) return;
     setBusy(true);
     final window = this.window();
+    final String made;
     try {
-      await repository.create(
+      made = await repository.create(
             workspaceId: workspace.id,
             deskId: ids.deskId,
             officeId: ids.officeId,
@@ -97,6 +99,7 @@ class SpaceSheetBooking {
       l10n.kioskDone,
       replace: true,
     );
+    ref.read(bookingsMadeProvider.notifier).tell(made);
     invalidateBookingData(ref);
   }
 
@@ -115,8 +118,9 @@ class SpaceSheetBooking {
     if (workspace == null || isBusy()) return;
     setBusy(true);
     final booked = bookedForText(l10n, ref, subjectMemberId);
+    final String made;
     try {
-      await repository.createFor(
+      made = await repository.createFor(
             workspaceId: workspace.id,
             subjectMemberId: subjectMemberId,
             levelId: levelId,
@@ -149,6 +153,7 @@ class SpaceSheetBooking {
       booked,
       replace: true,
     );
+    ref.read(bookingsMadeProvider.notifier).tell(made);
     invalidateBookingData(ref);
   }
 
@@ -294,6 +299,7 @@ class SpaceSheetBooking {
     }
     if (!context.mounted) return;
     Navigator.of(context).pop();
+    ref.read(bookingsMadeProvider.notifier).tell(null);
     invalidateBookingData(ref);
     await showSeriesResultDialog(context, result);
   }

@@ -866,7 +866,7 @@ final class LevelPeriodReservationsProvider
 }
 
 String _$levelPeriodReservationsHash() =>
-    r'b64b55626ea96f56fae844911d2a4e6c75924488';
+    r'8923694923848f7f4a24e670ebfb97ef49a71840';
 
 /// The bookings of the months on level [levelId] only: a whole-level
 /// booking of it, or one of a place standing on it. A place the plan no

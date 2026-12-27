@@ -9,7 +9,7 @@
 -- the same way; a cancellation in time is always returned; an unpaid deposit is released. A cancelled appointment frees
 -- its time, and the person's sessions name the appointment's origin. Rolled back.
 begin;
-select plan(33);
+select plan(34);
 
 create function pg_temp.u(n int) returns uuid language sql immutable as $$
   select ('00000000-0000-4000-8000-00036379' || lpad(n::text, 4, '0'))::uuid;
@@ -193,6 +193,9 @@ select is((select format('%s|%s|%s|%s', i.lines -> 0 ->> 'label', (i.lines -> 0 
             where d.id = current_setting('t.dora_dep')::uuid),
           'Indemnité d''annulation : Massage|0|O|Hors champ d''application de la TVA',
           'the indemnity is outside the scope of VAT, in the business''s language');
+select is((select coalesce(i.lines #>> '{0,commercial,sells}', '-') from public.session_deposits d
+             join public.invoices i on i.id = d.indemnity_invoice_id where d.id = current_setting('t.dora_dep')::uuid),
+          '-', 'an indemnity sells nothing');
 
 -- ── the next day: kept as invoiced on a no-show, returned in time, an unpaid one released, a held one moved ──────────
 do $$ begin

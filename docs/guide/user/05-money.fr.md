@@ -893,7 +893,7 @@ Chaque mouvement d'un relevé importé attend qu'une personne dise ce qu'il est.
 
 **Étapes**
 
-1. Ouvrez [Relevés bancaires](app:/money/bank) et touchez un relevé : ses mouvements sont listés sous **2 · Affecter les mouvements**.
+1. Ouvrez [Relevés bancaires](app:/money/bank) et touchez un relevé : ses mouvements sont listés sous **2 · Affecter les mouvements**. La tâche **Rapprocher 17 mouvements bancaires** sous **À traiter**, et **Lignes bancaires à rapprocher** dans la comptabilité, mènent droit à ce travail : si un seul relevé a des mouvements à traiter, il s'ouvre avec ceux-ci en haut et les mouvements traités en dessous. Si plusieurs en ont, ces relevés viennent en premier, chacun avec son nombre à traiter.
 2. Argent reçu : touchez le mouvement et choisissez la facture qu'il règle. Les plus probables viennent d'abord, chacune avec sa raison : *Montant égal, numéro dans le texte, 2 jours d'écart*. **Vérifier le paiement** s'ouvre et montre, pour chaque facture, ce qui est dû, ce que ce paiement couvre et ce qui reste dû. Vérifiez et touchez le bouton qui nomme le montant, par exemple **Confirmer 150,00 € pour 2 factures**. Si des factures font ensemble exactement le montant reçu, elles sont déjà choisies. Quand DesKilo est sûr de certains mouvements, un bouton les nomme avec leur total, par exemple **Confirmer les 3 rapprochements sûrs · 1 234,00 €**. Sûr veut dire : le texte de la banque nomme une seule facture ouverte, par son numéro ou sa référence, et le montant est exactement ce qu'elle doit encore. La liste s'ouvre avant que rien ne soit écrit ; décochez ce que vous ne voulez pas et confirmez. Un rapprochement qui échoue est nommé avec sa raison, les autres restent faits, et **Réessayer** n'envoie que ce qui reste.
 3. Argent reçu d'un client sans facture pour l'instant : touchez le mouvement, puis **Pas une facture** et **Pas encore de facture : paiement d'un client**, choisissez le **Client** et touchez **Enregistrer le paiement**. Le mouvement se lit alors comme le paiement de ce client, à affecter dans Factures.
 4. Un paiement de client en attente d'affectation : touchez-le, puis **Ouvrir Factures** pour l'affecter sous **À faire** à une ou plusieurs factures, **Rapprocher d'une facture** pour régler ici une facture, ou **Reprendre** si ce n'est pas l'argent de ce client.
@@ -1256,6 +1256,7 @@ Vous avez rendu un service à un client désigné aujourd'hui (une consultation,
 
 - Un autre client ou une autre date de prestation apporte le prix qui vaut pour eux. Un prix que vous avez saisi reste, tout comme le prix d’un brouillon enregistré. Un prix qui n’a pas pu être lu est signalé sous le prix.
 - Le taux de TVA montre toujours son chiffre et son origine : l’article, le service ou le taux habituel de l’entreprise. Une entreprise qui ne facture pas de TVA ne voit aucun taux, seulement le motif en vigueur.
+- Une entreprise française qui facture la TVA voit **Bien ou service ?** sur une ligne écrite en toutes lettres. Sa facture indique alors si elle porte sur des biens, des services ou les deux ; tant qu’une ligne reste sans réponse, elle n’indique rien. Un article ou un service du catalogue et une location le disent d’eux-mêmes.
 - La liste **Unité** contient les unités de votre entreprise et, avec elles, heure, jour, semaine, mois, année et forfait. Une nouvelle ligne commence à la pièce.
 - Le prix convenu avec un client vaut aussi sur une facture, même si l’entreprise n’utilise ni devis ni commandes. Si le prix ne peut pas être lu, un prix que vous avez saisi reste, et la ligne indique **Le prix configuré n'a pas pu être lu. Réessayez.** ; aucun autre prix ne prend sa place.
 - Le même champ client figure sur un devis et sur une commande. Un **Client sans nom** n'a pas encore de nom : choisissez-le, et sa fiche s'ouvre pour que vous puissiez le saisir.
@@ -1307,7 +1308,7 @@ Un avoir corrige une facture sans mois émise à bon droit : le client rend deux
 - Jamais plus que ce qui a été facturé. Une ligne peut être créditée en plusieurs avoirs, mais jamais au-delà de sa quantité facturée ; l'avoir qui prend le reste d'une ligne prend exactement ce qui reste de son montant.
 - Il réduit la facture une seule fois. Ce que l'avoir déduit n'est plus demandé : ni sur la facture, ni dans une relance, ni au rapprochement d'un paiement. Une facture soldée par les deux indique par exemple **Soldée : 3 559,20 € payés, 177,60 € crédités**, et son avoir **Déduit de la facture**.
 - Seul ce que le client a payé en trop est remboursé. **Rembourser les avoirs** sous **À faire** ne cite un avoir que tant qu'il reste quelque chose à rembourser, et le client porte alors **Vous devez** avec le montant.
-- Où le trouver. Le filtre **Avoirs** au-dessus de la liste des factures les montre tous, chacun nommé et avec un montant négatif ; ils réduisent le chiffre **Facturé** de leur mois. Sous **Ce qui s’est passé**, la facture nomme ses avoirs et l'avoir sa facture : touchez l'un pour l'ouvrir. Dessous figurent le motif, s'il a été enregistré, et ce qui a été remboursé et quand.
+- Où le trouver. Le filtre **Avoirs** au-dessus de la liste des factures les montre tous, chacun nommé et avec un montant négatif, ou de 0,00 quand la marchandise rendue et sa consigne s'annulent ; ils réduisent le chiffre **Facturé** de leur mois. Sous **Ce qui s’est passé**, la facture nomme ses avoirs et l'avoir sa facture : touchez l'un pour l'ouvrir. Dessous figurent le motif, s'il a été enregistré, et ce qui a été remboursé et quand.
 - Les marchandises vont où vous le choisissez. Pour des marchandises endommagées, **Le client les garde** est proposé, sinon **Retour à leur emplacement**. Celles qui reviennent sont enregistrées comme un retour client de l'avoir, jamais plus que ce qui est encore chez le client : les biens déjà rendus par le stock comptent.
 - Ce qui est imprimé. Le client lit la facture corrigée, les lignes créditées avec leur TVA et le motif.
 - Avoirs désactivés. **Plus** montre alors **Émettre un avoir (désactivé)**. Touchez-le et choisissez **Activer et continuer**. Il faut pour cela le droit **Modifier les réglages de l'espace** ; sans lui, vous lisez qui peut le faire.
@@ -1913,7 +1914,10 @@ Ouvrez l’article dans **Stock → Articles** (il faut la fonction *De quoi un 
 
 **Bon à savoir**
 
-- La vente d’un tel article ne sort pas encore ses composants du stock.
+- Quand vous vendez un tel article, ses composants sortent du stock : à la caisse, sur une facture, avec une livraison ou à la confirmation d’une consommation. Ce sont les composants du jour de la vente qui comptent. Ce qui périme en premier sort en premier.
+- S’il manque un composant, rien n’est vendu et rien ne sort du stock. Le message nomme ce composant.
+- Un retour remet en stock ce qui est sorti à la vente, même si vous avez changé les composants depuis.
+- L’article lui-même n’est jamais reçu, compté ni déplacé. Faites-le avec ses composants.
 - Des composants enregistrés ne sont jamais écrasés : chaque enregistrement est une nouvelle liste, qui vaut à partir de son jour.
 - Changer les composants demande le droit de gérer les prestations ou celui de gérer le stock. Qui peut seulement voir le stock lit la carte, sans le bouton.
 - Quand quelqu’un d’autre a enregistré les composants entre-temps, votre saisie reste dans le formulaire. **Relire les composants** montre les siens.
@@ -1945,7 +1949,8 @@ Vous voulez dire ce qu’est un article, combien il coûte, et si vous le vendez
 
 - **Plus** affiche la **Description** et l’**Unité de vente**, qui suit l’unité tant que vous n’en choisissez pas une autre. Pour un article existant, **Catégorie, promotion et page publique** ouvre le reste par-dessus le formulaire : ce que vous avez saisi reste en place et est enregistré avec le formulaire.
 - **Si une partie seulement a été enregistrée**, le formulaire reste ouvert et indique ce qui est enregistré, ce qui ne l’est pas et pourquoi. Enregistrez à nouveau : seul le reste est envoyé.
-- **Si quelqu’un d’autre a modifié l’article entre-temps**, le formulaire indique ce qui est enregistré maintenant. Un champ que vous n’avez pas touché prend la nouvelle valeur. Vérifiez les champs et enregistrez à nouveau.
+- **Si quelqu’un d’autre a modifié entre-temps l’unité, le code-barres ou un interrupteur**, le formulaire indique ce qui est enregistré maintenant. Un champ que vous n’avez pas touché prend la nouvelle valeur. Vérifiez les champs et enregistrez à nouveau.
+- **Si quelqu’un d’autre a modifié entre-temps le nom, le prix, le taux de TVA ou la description**, rien n’est écrasé. Le formulaire reste ouvert et indique sous le champ ce qui est enregistré maintenant et ce que vous avez vu. **Prendre 4,80 €** met la valeur enregistrée dans le champ, et vous enregistrez comme d’habitude. **Garder ma saisie** enregistre ce que vous avez saisi ; le formulaire s’enregistre de lui-même dès qu’aucune question de ce genre n’est ouverte. D’ici là, rien d’autre du formulaire n’est enregistré ; seul un article que vous retirez de la vente l’est tout de suite.
 - **Si les taux de TVA ou les emplacements ne peuvent pas être lus**, le formulaire le dit et propose **Réessayer**.
 - **Qui peut modifier quoi.** Le nom, le prix, le taux et la description demandent le droit de gérer les services, le reste celui de gérer le stock. Ce que vous ne pouvez pas modifier est grisé, avec le droit nécessaire.
 
@@ -2434,6 +2439,7 @@ Vous appartenez à plusieurs espaces et vous voulez toutes vos factures, vos pai
 **Bon à savoir**
 
 - **À payer** met en premier ce qui est en retard, puis ce qui reste à payer. « Rien à payer — vous êtes à jour » s'affiche quand vous ne devez rien.
+- **Votre avoir** y vient en dernier : les avoirs qu'une entreprise doit encore vous rembourser, chacun avec ce qu'il en reste, et leur somme au-dessus de la liste. Un avoir qui a seulement réduit une facture que vous n'aviez pas payée se trouve sous **Payées** et indique **Déduit de la facture**.
 - **Rappels** liste les rappels que vous avez reçus, avec leur niveau.
 - L'historique complet, l'usage et les autres serveurs sont accessibles depuis le même écran.
 - Une facture encore à payer affiche **Référence à indiquer** : la référence imprimée sur la facture, fixée à son émission. Copiez-la avec le bouton de copie et indiquez-la dans votre virement, pour que l'entreprise retrouve votre paiement sur son relevé. Une facture plus ancienne, ou venant d'un serveur qui ne la donne pas, n'en affiche aucune.

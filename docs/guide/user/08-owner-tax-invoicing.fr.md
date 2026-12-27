@@ -642,6 +642,8 @@ Un taux change à partir d'une date donnée. Les anciennes prestations gardent l
 
 Vous voulez la TVA d'une période calculée à partir de vos factures et de vos encaissements, prête à déposer auprès de l'administration fiscale ou à remettre à votre comptable. Qui lit les finances ouvre la page, lit les déclarations et en exporte les fichiers ; seul le propriétaire prépare et dépose une déclaration.
 
+Ce que vous vendez à la caisse n’est pas encore dans les chiffres de la déclaration. La page dit combien de ventes et de corrections de la période manquent et leur total ; **Ouvrir les rapports de journée** montre les chiffres pour vos comptes.
+
 <p><img src="images/user-money-vat-declaration.fr.jpg" width="280"></p>
 
 **Étapes**
@@ -1167,6 +1169,10 @@ Vous créez un projet pour un client, vous saisissez le travail effectué et vou
 - Dans l'onglet **Travail**, touchez **+ Temps**, **+ Vente**, **+ Achat**, **+ Personne** ou **+ Événement**. Le projet est déjà choisi. Au milieu de votre journée, touchez un travail dans le [Calendrier](app:/calendar) : son projet s'ouvre sur cet onglet, là où se trouve ce travail.
 - **Qui fait quoi.** Dès que l'entreprise a plusieurs membres actifs, un événement et un temps disent qui s'en charge. Un événement ouvert dont personne ne s'occupe indique **encore personne**. Dans le formulaire, le champ s'appelle **Qui s’en charge** ; avec **Attribuer**, vous confiez un événement à quelqu'un d'autre.
 - **Terminé** garde, sur un événement, le jour où il a été fait ; **Rouvrir** l'annule.
+- **Réserver un espace.** Dans l'onglet **Travail**, **Réserver un espace** ouvre la [page de réservation](help:user.reserve.book) pour le projet. Choisissez l'espace et l'horaire comme d'habitude. Dès que la réservation est confirmée, le projet montre un événement avec son jour et ses horaires. **Réserver sans le projet** ne fait qu'une réservation. Le bouton est là tant que les réservations sont activées et que vous pouvez en faire.
+- **Une réservation, un événement.** Un événement avec un espace réservé prend son jour et ses horaires de la réservation : modifiez-les là, avec **Ouvrir la réservation**. Si la réservation est annulée, l'événement reste et le dit. Si vous retirez l'événement, la réservation reste. Qui ne peut pas voir la réservation lit seulement **Un espace est réservé**.
+- **Une réservation sans projet.** Une réservation qui attendait une décision, ou qui n'a pas pu entrer dans le projet, figure sous **Réservations sans projet**. **Lier cette réservation au projet** crée son événement, une seule fois même si vous insistez.
+- **Déjà pris ?** Si vous saisissez un événement à une heure où cette personne a un autre travail, le formulaire indique **Aussi prévu** avec ce travail. C'est une indication ; vous pouvez enregistrer quand même.
 - Dans l'onglet **Équipe**, **Ajouter à l’équipe** fait entrer un membre ou un fournisseur, avec ce qu'il fait. Un fournisseur ne reçoit pas de compte pour autant. Qui peut commander ouvre un **Nouveau bon de commande** depuis la fiche d'un fournisseur de l'équipe ; le fournisseur et le projet sont déjà choisis.
 - **Le tarif d'un membre.** Tant que **Temps des membres** est activé, les membres de l'équipe [saisissent leur temps eux-mêmes](help:user.invoicing.project-time). Dans l'onglet **Équipe**, **Définir le tarif** fixe le prix auquel une de leurs heures est facturée. Sans tarif, un membre ne peut pas saisir de temps ; un nouveau tarif ne vaut que pour le temps saisi ensuite.
 - **Le temps en attente.** Dans l'onglet **Travail**, **En attente d'une décision** liste le temps des membres que personne n'a encore accepté ou qui leur a été renvoyé. Il ne compte dans aucun total et n'arrive sur aucune facture. Tant que du temps attend, le projet ne peut pas être clôturé : qui peut décider l'accepte ou le refuse dans [Événements](app:/events).
@@ -1219,6 +1225,7 @@ Sans chronomètre, touchez **Saisir du temps** à côté de **Mon temps** et rem
 - **Abandonner** retire définitivement un temps que vous n'avez pas enregistré.
 - **Avant d'enregistrer.** Personne d'autre ne voit ce temps, et il ne compte pas.
 - **Qui peut saisir.** **Temps** figure dans le menu tant que **Temps des membres** est activé sous [Fonctionnalités](app:/features), pour qui a le droit **Saisir son temps sur les projets**. Le formulaire propose les projets ouverts dont l'équipe vous nomme. S'il dit que votre tarif manque, demandez à la personne qui suit le projet.
+- **Une salle pour votre travail.** **Réserver un espace** sur la page **Temps** ouvre la [page de réservation](help:user.reserve.book) ; votre réservation apparaît ensuite sous **Mes tâches**. **Lier cette réservation à un projet** fait de même pour une réservation antérieure. Le temps que vous en saisissez prend son jour et ses horaires de la réservation.
 - **Ce que le formulaire refuse.** Un jour à venir, un jour en dehors des dates du projet et plus de 24 heures dans une saisie. Il le dit au champ, avant tout envoi.
 - **Tant qu'il n'est pas accepté.** Sous **Mon temps**, il indique **En attente d'une décision** ; **Retirer** vous le rend. Un temps refusé, ou resté sept jours sans réponse, vous revient aussi : il indique **Pas encore compté : corrigez-le ou retirez-le**, avec le motif s'il y en a un. Touchez **Corriger et renvoyer** ou **Retirer** : d'ici là, il ne compte pas.
 - **Accepté**, le temps compte pour le projet et vous ne pouvez plus le modifier. Si votre activité ne demande aucune décision, votre temps est accepté dès que vous l'enregistrez.
@@ -1282,7 +1289,8 @@ Vous ouvrez une facture et voyez où elle en est, ce qui s'est passé et la seul
 
 **Bon à savoir**
 
-- **Par e-mail** envoie la facture à l'e-mail de contact du client, et **Renvoyer** l'envoie une fois de plus. Un e-mail accepté par le fournisseur ne prouve pas qu'il a été lu.
+- **Par e-mail** envoie la facture à l'adresse de la fiche de facturation du client. Si elle n'en porte aucune, la facture part à l'adresse du compte du client ou, pour un membre sans compte, à celle du profil que vous tenez pour lui. **Renvoyer** l'envoie une fois de plus, à l'adresse qui y figure alors. Les relances partent à la même adresse. Un e-mail accepté par le fournisseur ne prouve pas qu'il a été lu.
+- Quand la page dit que le client n'a pas d'adresse, ou qu'une adresse n'est pas complète, **Saisir l'adresse e-mail** ouvre la fiche où elle se saisit. Un client qui a un compte tient lui-même son adresse à jour.
 - Depuis le côté test, la facture vous parvient à vous, pas au client, et la page le dit avant l'envoi : voir [À quoi sert un espace de test](help:user.advanced.test-space).
 - Suspendue, aucune relance ne part tant que vous ne la levez pas.
 - Le remplacement ou l'annulation sont proposés tant que rien n'est rapproché de la facture, **Passer le reste en perte** dès qu'une partie a été payée. Une facture ne se modifie jamais.
@@ -1603,6 +1611,8 @@ Le logiciel de votre comptable connaît vos journaux sous ses propres codes, et 
 
 Vous remettez à votre comptable les factures et les paiements de l'année.
 
+Ce que vous vendez à la caisse n’est pas encore dans ces fichiers. Avant que vous choisissiez un fichier, l’application dit combien de ventes manquent et leur total, et le dossier pour votre comptable le dit aussi ; le rapport de journée a les chiffres pour les comptes.
+
 <p><img src="images/user-invoicing-accounting-export.fr.jpg" width="280"></p>
 
 **Étapes**
@@ -1628,6 +1638,8 @@ Vous remettez à votre comptable les factures et les paiements de l'année.
 **Public:** Propriétaire · Administrateur·rice facturation
 
 Avant que les chiffres partent chez votre comptable, vous voyez si une période est juste : ce que les clients devaient au début, ce qui a changé et ce qu'ils doivent à la fin.
+
+Ce que vous vendez à la caisse n’est pas encore vérifié ici. À côté du résultat, même quand tout concorde, vous lisez combien de ventes manquent et leur total ; le rapport de journée a les chiffres pour les comptes.
 
 **Étapes**
 

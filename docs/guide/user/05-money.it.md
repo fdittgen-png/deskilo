@@ -893,7 +893,7 @@ Ogni movimento di un estratto importato attende che una persona dica che cos'è.
 
 **Passaggi**
 
-1. Apri [Estratti conto](app:/money/bank) e tocca un estratto: i suoi movimenti sono elencati sotto **2 · Assegnare i movimenti**.
+1. Apri [Estratti conto](app:/money/bank) e tocca un estratto: i suoi movimenti sono elencati sotto **2 · Assegnare i movimenti**. L'attività **Abbinare 17 movimenti bancari** sotto **Da fare**, e **Movimenti bancari da abbinare** nella contabilità, portano direttamente a questo lavoro: se un solo estratto ha movimenti da trattare, si apre con questi in alto e quelli già trattati sotto. Se più estratti ne hanno, questi vengono per primi, ciascuno con il numero da trattare.
 2. Denaro in entrata: tocca il movimento e scegli la fattura che paga. Le più probabili sono in cima, ognuna con il suo motivo: *Importo uguale, numero nel testo, 2 giorni di distanza*. Si apre **Controlla il pagamento**, che mostra per ogni fattura quanto è aperto, quanto copre questo pagamento e quanto resta. Controlla e tocca il pulsante che indica l'importo, per esempio quello per 150,00 € e 2 fatture. Se alcune fatture danno insieme esattamente l'importo ricevuto, sono già scelte. Quando DesKilo è sicuro di alcuni movimenti, un pulsante li indica con il loro totale, per esempio **Confermi i 3 abbinamenti sicuri · 1.234,00 €**. Sicuro vuol dire: il testo della banca indica una sola fattura aperta, con il suo numero o il suo riferimento, e l'importo è esattamente quanto deve ancora. L'elenco si apre prima che si scriva qualcosa; tolga la spunta a ciò che non vuole e confermi. Un abbinamento che non riesce è indicato con il suo motivo, gli altri restano fatti e **Riprova** invia solo ciò che resta.
 3. Denaro in entrata da un cliente ancora senza fattura: tocchi il movimento, poi **Non è una fattura** e **Ancora nessuna fattura: pagamento di un cliente**, scelga il **Cliente** e tocchi **Registra il pagamento**. Il movimento si legge allora come pagamento di quel cliente, da assegnare in Fatture.
 4. Un pagamento di un cliente in attesa di assegnazione: toccalo, poi **Apri Fatture** per assegnarlo in **Da fare** a una o più fatture, **Abbina a una fattura** per saldare qui una fattura, oppure **Ritira** se non è denaro di quel cliente.
@@ -1256,6 +1256,7 @@ Oggi ha reso un servizio a un cliente indicato (una consulenza, una lezione, un 
 
 - Un altro cliente o un’altra data della prestazione porta il prezzo che vale per loro. Un prezzo digitato resta, come il prezzo di una bozza salvata. Se un prezzo non è stato letto, è detto sotto il prezzo.
 - L’aliquota IVA mostra sempre la sua cifra e l’origine: l’articolo, il servizio o l’aliquota abituale dell’azienda. Un’azienda che non applica l’IVA non vede alcuna aliquota, solo il motivo in vigore.
+- Un'azienda francese che applica l'IVA vede **Bene o servizio?** su una riga scritta a parole. La sua fattura indica allora se addebita beni, servizi o entrambi; finché una riga resta senza risposta, non indica nulla. Un articolo o un servizio del catalogo e un noleggio lo dicono da soli.
 - L’elenco **Unità** contiene le unità della sua azienda e, insieme, ora, giorno, settimana, mese, anno e forfait. Una nuova riga parte dal pezzo.
 - Il prezzo concordato con un cliente vale anche su una fattura, anche se l’azienda non usa né preventivi né ordini. Se il prezzo non può essere letto, un prezzo digitato resta, e la riga dice **Impossibile leggere il prezzo configurato. Riprovare.**; nessun altro prezzo prende il suo posto.
 - Lo stesso campo cliente si trova su un preventivo e su un ordine. Un **Cliente senza nome** non ha ancora un nome: lo scelga e si apre la sua scheda, dove può inserirlo.
@@ -1307,7 +1308,7 @@ Una nota di credito corregge una fattura senza mese emessa a ragione: il cliente
 - Mai più di quanto fatturato. Una riga può essere accreditata in più note di credito, ma mai oltre la quantità fatturata; la nota di credito che prende l'ultimo di una riga prende esattamente quanto resta del suo importo.
 - Riduce la fattura una sola volta. Quanto la nota di credito detrae non è più chiesto: né sulla fattura, né in un sollecito, né abbinando un pagamento. Una fattura saldata da entrambi riporta per esempio **Saldata: 3.559,20 € pagati, 177,60 € accreditati**, e la sua nota di credito **Detratta dalla fattura**.
 - Si rimborsa solo quanto il cliente ha pagato in più. **Pagare i rimborsi** in **Da fare** cita una nota di credito solo finché resta qualcosa da rimborsare, e il cliente riporta allora **Lei deve** con l'importo.
-- Dove trovarla. Il filtro **Note di credito** sopra l'elenco delle fatture le mostra tutte, ciascuna con il suo nome e un importo sotto zero; riducono la cifra **Fatturato** del loro mese. In **Cosa è successo** la fattura nomina le sue note di credito e la nota di credito la sua fattura: ne tocchi una per aprirla. Sotto stanno il motivo, se è stato registrato, e quanto è stato rimborsato e quando.
+- Dove trovarla. Il filtro **Note di credito** sopra l'elenco delle fatture le mostra tutte, ciascuna con il suo nome e un importo sotto zero, o di 0,00 quando la merce resa e la sua cauzione si compensano; riducono la cifra **Fatturato** del loro mese. In **Cosa è successo** la fattura nomina le sue note di credito e la nota di credito la sua fattura: ne tocchi una per aprirla. Sotto stanno il motivo, se è stato registrato, e quanto è stato rimborsato e quando.
 - La merce va dove sceglie Lei. Per la merce danneggiata è proposto **Il cliente la tiene**, altrimenti **Di nuovo alla sua ubicazione**. La merce che torna è registrata come reso del cliente della nota di credito, mai più di quanto è ancora presso il cliente: contano i beni già resi tramite il magazzino.
 - Che cosa è stampato. Il cliente legge la fattura corretta, le righe accreditate con la loro IVA e il motivo.
 - Note di credito disattivate. **Altro** mostra allora **Emettere una nota di credito (disattivato)**. La tocchi e scelga **Attivare e continuare**. Serve il diritto **Modificare le impostazioni dello spazio**; senza, legge chi può farlo.
@@ -1913,7 +1914,10 @@ Apra l’articolo in **Magazzino → Articoli** (serve la funzione *Di cosa è f
 
 **Da sapere**
 
-- La vendita di un articolo simile non toglie ancora i suoi componenti dalla giacenza.
+- Quando vende un articolo simile, i suoi componenti escono dalla giacenza: alla cassa, su una fattura, con una consegna o alla conferma di un addebito. Contano i componenti del giorno della vendita. Ciò che scade prima esce prima.
+- Se un componente non basta, non si vende e non si preleva nulla. Il messaggio dice quale componente manca.
+- Un reso riporta in giacenza ciò che è uscito con la vendita, anche se nel frattempo ha cambiato i componenti.
+- L’articolo in sé non si riceve, non si conta e non si sposta mai. Lo faccia con i suoi componenti.
 - I componenti salvati non vengono mai sovrascritti: ogni salvataggio è un nuovo elenco, che vale dal suo giorno.
 - Cambiare i componenti richiede il diritto di gestire i servizi o quello di gestire il magazzino. Chi può solo vedere il magazzino legge la scheda, senza il pulsante.
 - Se nel frattempo qualcun altro ha salvato i componenti, quanto ha scritto resta nel modulo. **Rileggi i componenti** mostra i suoi.
@@ -1945,7 +1949,8 @@ Lei vuole dire che cos’è un articolo, quanto costa e se lo vende, lo acquista
 
 - **Altro** mostra la **Descrizione** e l’**Unità di vendita**, che segue l’unità finché Lei non ne sceglie un’altra. Per un articolo esistente, **Categoria, promozione e pagina pubblica** apre il resto sopra il modulo: ciò che ha scritto rimane e viene salvato con il modulo.
 - **Se è stata salvata solo una parte**, il modulo resta aperto e indica che cosa è salvato, che cosa no e perché. Salvi di nuovo: viene inviato solo il resto.
-- **Se nel frattempo qualcun altro ha modificato l’articolo**, il modulo indica che cosa è salvato ora. Un campo che Lei non ha toccato prende il nuovo valore. Controlli i campi e salvi di nuovo.
+- **Se nel frattempo qualcun altro ha modificato l’unità, il codice a barre o un interruttore**, il modulo indica che cosa è salvato ora. Un campo che Lei non ha toccato prende il nuovo valore. Controlli i campi e salvi di nuovo.
+- **Se nel frattempo qualcun altro ha modificato il nome, il prezzo, l’aliquota IVA o la descrizione**, nulla viene sovrascritto. Il modulo resta aperto e indica sotto il campo che cosa è salvato ora e che cosa Lei ha visto. **Prendi 4,80 €** mette nel campo il valore salvato, e Lei salva come sempre. **Tieni il mio** salva ciò che ha scritto; il modulo si salva da solo appena nessuna domanda di questo tipo è aperta. Fino ad allora non viene salvato altro del modulo; solo un articolo che toglie dalla vendita ne è tolto subito.
 - **Se le aliquote IVA o le posizioni non si possono leggere**, il modulo lo dice e propone **Riprova**.
 - **Chi può modificare che cosa.** Nome, prezzo, aliquota e descrizione richiedono il diritto di gestire i servizi, il resto quello di gestire le scorte. Ciò che Lei non può modificare è in grigio, con il diritto necessario.
 
@@ -2434,6 +2439,7 @@ Appartiene a più spazi e vuole tutte le Sue fatture, i Suoi pagamenti e i Suoi 
 **Da sapere**
 
 - **Da pagare** mette per primo ciò che è scaduto, poi ciò che resta da pagare. Mostra «Niente da pagare — è in regola» quando non deve nulla.
+- **Il suo credito** viene lì per ultimo: le note di credito che un'azienda deve ancora rimborsarLe, ciascuna con quanto ne resta, e la loro somma sopra l'elenco. Una che ha solo ridotto una fattura che Lei non aveva pagato si trova sotto **Pagate** e riporta **Detratta dalla fattura**.
 - **Solleciti** elenca i solleciti ricevuti, con il loro livello.
 - Cronologia completa, utilizzo e altri server sono raggiungibili dalla stessa schermata.
 - Una fattura ancora da pagare mostra **Riferimento da indicare**: il riferimento stampato sulla fattura, fissato alla sua emissione. Lo copi con il pulsante di copia e lo indichi nel bonifico, perché l'azienda trovi il Suo pagamento sul proprio estratto conto. Una fattura più vecchia, o di un server che non lo indica, non ne mostra nessuno.

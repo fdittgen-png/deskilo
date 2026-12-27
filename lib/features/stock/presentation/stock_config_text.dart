@@ -39,7 +39,7 @@ String stockRefusalText(AppLocalizations l10n, StockRefusal reason, {StockSubjec
     switch ((subject, reason)) {
       (StockSubject.group, StockRefusal.nameDuplicate) => l10n.stockReasonGroupNameDuplicate,
       (StockSubject.measureUnit, StockRefusal.unitInUse) => l10n.measureReasonInUse,
-      (_, StockRefusal.unknown || StockRefusal.other) when notDone != null => causeUnknown(l10n, notDone),
+      (_, StockRefusal.notChanged || StockRefusal.seenMissing || StockRefusal.unknown || StockRefusal.other) when notDone != null => causeUnknown(l10n, notDone),
       _ => _reasonText(l10n, reason),
     };
 
@@ -52,6 +52,7 @@ String _reasonText(AppLocalizations l10n, StockRefusal reason) => switch (reason
   StockRefusal.compositionTwice => l10n.stockReasonCompositionTwice,
   StockRefusal.compositionHasStock => l10n.stockReasonCompositionHasStock,
   StockRefusal.compositionInsideItself => l10n.stockReasonCompositionInsideItself,
+  StockRefusal.compositionNotStocked => l10n.stockReasonCompositionNotStocked,
   StockRefusal.compositionQuantity => l10n.stockReasonCompositionQuantity,
   StockRefusal.compositionService => l10n.stockReasonCompositionService,
   StockRefusal.compositionUnitFactor => l10n.stockReasonCompositionUnitFactor,
@@ -166,7 +167,11 @@ String _reasonText(AppLocalizations l10n, StockRefusal reason) => switch (reason
   StockRefusal.needsPreferred => l10n.stockReasonNeedsPreferred,
   // no words of their own yet: the generic refusal of what was entered
   StockRefusal.oneSubject || StockRefusal.tagsOff => l10n.stockReasonOther,
-  StockRefusal.unknown || StockRefusal.other => causeUnknown(l10n, l10n.failureNothingSaved),
+  // a request the app put together wrongly: nothing the person typed is at fault, so no field's words fit
+  StockRefusal.notChanged ||
+  StockRefusal.seenMissing ||
+  StockRefusal.unknown ||
+  StockRefusal.other => causeUnknown(l10n, l10n.failureNothingSaved),
 };
 
 /// What a failed stock command says: a stale read, a unit the first movement

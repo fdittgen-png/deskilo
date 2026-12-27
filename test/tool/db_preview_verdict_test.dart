@@ -16,6 +16,7 @@ ProcessResult _verdict(Map<String, String> outcomes) => Process.runSync(
 const _allGreen = {
   'REPLAY': 'success',
   'POLICIES': 'success',
+  'GRANTS': 'success',
   'CONTRACT': 'success',
   'PGTAP': 'success',
 };
@@ -44,6 +45,7 @@ void main() {
     final r = _verdict({
       'REPLAY': 'failure',
       'POLICIES': 'skipped',
+      'GRANTS': 'skipped',
       'CONTRACT': 'skipped',
       'PGTAP': 'skipped',
     });
@@ -63,11 +65,13 @@ void main() {
       ..._allGreen,
       'CONTRACT': 'failure',
       'POLICIES': 'failure',
+      'GRANTS': 'failure',
       'FILES': 'true',
     });
     expect(r.exitCode, 0, reason: '${r.stdout}${r.stderr}');
     expect(r.stdout, contains('| Effective contract | to commit |'));
     expect(r.stdout, contains('| Policies | to commit |'));
+    expect(r.stdout, contains('| Read and write rights | to commit |'));
     expect(r.stdout, contains('gh run download 42 -n database-preview'));
     expect(r.stdout, isNot(contains('Every check succeeded')));
   });
@@ -76,6 +80,7 @@ void main() {
     final replay = _verdict({
       'REPLAY': 'failure',
       'POLICIES': 'skipped',
+      'GRANTS': 'skipped',
       'CONTRACT': 'skipped',
       'PGTAP': 'skipped',
       'FILES': 'true',

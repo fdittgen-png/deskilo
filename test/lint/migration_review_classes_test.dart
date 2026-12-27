@@ -38,9 +38,12 @@ String _code(String sql) => sql.replaceAll(_lineComment, '');
 
 final _today = RegExp(r'\bcurrent_date\b|now\(\)\s*::\s*date', caseSensitive: false);
 
-/// The server-clock dates [sql] reads, comments left out.
+/// The text a patch looks for in a live function (`$o$…$o$`): what it takes away, not what the migration runs.
+final _oldText = RegExp(r'\$o\$.*?\$o\$', dotAll: true);
+
+/// The server-clock dates [sql] reads, comments and the old text of a patch left out.
 List<String> serverDates(String sql) =>
-    [for (final m in _today.allMatches(_code(sql))) m.group(0)!];
+    [for (final m in _today.allMatches(_code(sql).replaceAll(_oldText, ''))) m.group(0)!];
 
 final _create = RegExp(
   r'create\s+or\s+replace\s+function\s+public\.([a-z0-9_]+)',
@@ -172,6 +175,9 @@ void main() {
       expect(serverDates('select current_date;'), isNotEmpty);
       expect(serverDates('select now()::date;'), isNotEmpty);
       expect(serverDates('-- current_date is wrong\nselect 1;'), isEmpty);
+      // a patch that takes a server date away is no reader of one; one that puts it in is
+      expect(serverDates(r"f(d, $o$x <= current_date$o$, $n$x <= v_day$n$);"), isEmpty);
+      expect(serverDates(r"f(d, $o$x <= v_day$o$, $n$x <= current_date$n$);"), isNotEmpty);
     });
     test('SHARE', () {
       final body = [for (var i = 0; i < 88; i++) '  select $i;'].join('\n');

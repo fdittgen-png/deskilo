@@ -30,5 +30,12 @@
   "stockReasonCompositionLevels": "Los artículos se pueden anidar hasta {levels} niveles, y este componente iría más allá. Indique aquí sus propios componentes en su lugar.",
   "itemCompositionStale": "Los componentes se han guardado mientras tanto. Lo que ha escrito sigue aquí; si vuelve a leerlos, se sustituye por lo guardado.",
   "stockReasonCompositionVariant": "Este componente tiene variantes: elija una.",
-  "stockReasonCompositionChoose": "Elija un componente."
+  "stockReasonCompositionChoose": "Elija un componente.",
+  "refusalComponentShortBy": "No hay suficiente {component}: hay {held} y hacen falta {asked}. No se ha vendido ni retirado nada.",
+  "refusalComponentShort": "No hay suficiente {component} para esta venta. No se ha vendido ni retirado nada.",
+  "refusalComponentExpired": "Queda muy poco {component} sin caducar, y lo caducado nunca se vende. No se ha vendido ni retirado nada.",
+  "refusalComponentUnit": "La cantidad de {component} ya no se puede convertir a su unidad de existencias. Añada la conversión en la página de {component} y repita la venta.",
+  "refusalComponentPieces": "{component} se sigue pieza a pieza, y dentro de un artículo compuesto no se pueden nombrar sus piezas. Venda {component} en una línea propia. No se ha vendido ni retirado nada.",
+  "standaloneFieldOfComponent": "{component} (componente): {fact}",
+  "stockReasonCompositionNotStocked": "Este artículo se compone de otros y no se guarda en existencias. Elija sus componentes: son ellos los que están en el estante."
 }

@@ -893,7 +893,7 @@ Jede Bewegung eines importierten Kontoauszugs wartet, bis eine Person sagt, was 
 
 **Schritte**
 
-1. Öffnen Sie [Kontoauszüge](app:/money/bank) und tippen Sie auf einen Auszug: Seine Bewegungen stehen unter **2 · Bewegungen zuordnen**.
+1. Öffnen Sie [Kontoauszüge](app:/money/bank) und tippen Sie auf einen Auszug: Seine Bewegungen stehen unter **2 · Bewegungen zuordnen**. Die Aufgabe **17 Kontobewegungen zuordnen** unter **Zu erledigen** und **Zuzuordnende Bankbuchungen** in der Buchhaltung führen direkt zu dieser Arbeit: Hat nur ein Auszug offene Bewegungen, öffnet er sich mit ihnen zuoberst, die erledigten stehen darunter. Haben mehrere welche, stehen diese Auszüge zuerst, jeder mit der Zahl der offenen Bewegungen.
 2. Geldeingang: Tippen Sie auf die Bewegung und wählen Sie die Rechnung, die sie bezahlt. Die wahrscheinlichen stehen zuerst, jede mit ihrem Grund: *Betrag gleich, Nummer im Text, 2 Tage Abstand*. **Zahlung prüfen** öffnet sich und zeigt je Rechnung, was offen ist, was diese Zahlung deckt und was noch offen bleibt. Prüfen Sie es und tippen Sie auf die Schaltfläche, die den Betrag nennt, etwa **150,00 € für 2 Rechnungen bestätigen**. Ergeben Rechnungen zusammen genau den eingegangenen Betrag, sind sie schon gewählt. Ist sich DesKilo bei Bewegungen sicher, nennt eine Schaltfläche sie mit ihrer Summe, etwa **Die 3 sicheren Zuordnungen bestätigen · 1.234,00 €**. Sicher heißt: Der Text der Bank nennt eine offene Rechnung mit ihrer Nummer oder Referenz, und der Betrag ist genau das, was sie noch schuldet. Bevor etwas geschrieben wird, öffnet sich die Liste; nehmen Sie den Haken weg, wo Sie nicht zustimmen, und bestätigen Sie. Eine Zuordnung, die nicht gelingt, wird mit ihrem Grund genannt, die anderen bleiben erledigt, und **Erneut versuchen** sendet nur den Rest.
 3. Geldeingang eines Kunden ohne Rechnung: Tippen Sie auf die Bewegung, dann auf **Keine Rechnung** und **Noch keine Rechnung: Zahlung eines Kunden**, wählen Sie den **Kunden** und tippen Sie auf **Zahlung erfassen**. Die Bewegung gilt dann als Zahlung dieses Kunden, in Rechnungen zuzuordnen.
 4. Eine Zahlung eines Kunden, die auf ihre Zuordnung wartet: Tippen Sie darauf, dann auf **Rechnungen öffnen**, um sie unter **Zu tun** einer oder mehreren Rechnungen zuzuordnen, auf **Mit einer Rechnung abgleichen**, um hier eine Rechnung zu begleichen, oder auf **Zurücknehmen**, wenn es nicht das Geld dieses Kunden ist.
@@ -1256,6 +1256,7 @@ Sie haben heute eine Leistung für einen benannten Kunden erbracht (eine Beratun
 
 - Ein anderer Kunde oder ein anderes Leistungsdatum bringt den Preis, der dafür gilt. Ein eingetippter Preis bleibt, ebenso der Preis eines gespeicherten Entwurfs. Konnte ein Preis nicht gelesen werden, steht das unter dem Preis.
 - Der MwSt.-Satz zeigt immer seine Zahl und woher er kommt: vom Artikel, von der Leistung oder als üblicher Satz des Betriebs. Ein Betrieb ohne MwSt. sieht keinen Satz, nur den geltenden Grund.
+- Ein französischer Betrieb, der Mehrwertsteuer berechnet, sieht bei einer in Worten geschriebenen Zeile **Ware oder Dienstleistung?**. Seine Rechnung nennt dann, ob sie Waren, Dienstleistungen oder beides berechnet; solange eine Zeile ohne Antwort ist, nennt sie nichts. Ein Artikel oder eine Leistung aus dem Katalog und eine Vermietung sagen es von selbst.
 - Die Liste **Einheit** enthält die Einheiten Ihres Betriebs und dazu Stunde, Tag, Woche, Monat, Jahr und Pauschale. Eine neue Zeile beginnt mit Stück.
 - Der mit einem Kunden vereinbarte Preis gilt auch auf einer Rechnung, auch wenn der Betrieb weder Angebote noch Aufträge nutzt. Kann der Preis nicht gelesen werden, bleibt ein von Ihnen eingegebener Preis stehen, und die Position sagt **Der hinterlegte Preis konnte nicht gelesen werden. Versuchen Sie es erneut.**; kein anderer Preis tritt an seine Stelle.
 - Dasselbe Kundenfeld steht auf einem Angebot und auf einem Auftrag. Wer als **Kunde ohne Namen** aufgeführt ist, hat noch keinen Namen: Wählen Sie ihn, und sein Datensatz öffnet sich, damit Sie ihn eintragen können.
@@ -1307,7 +1308,7 @@ Eine Gutschrift korrigiert eine zu Recht ausgestellte Rechnung ohne Monat: Der K
 - Nie mehr als berechnet. Eine Position kann in mehreren Gutschriften gutgeschrieben werden, aber nie über ihre berechnete Menge hinaus; die Gutschrift, die den Rest einer Position nimmt, nimmt genau den Rest ihres Betrags.
 - Sie senkt die Rechnung einmal. Was die Gutschrift abzieht, wird nicht mehr verlangt: nicht auf der Rechnung, nicht in einer Mahnung, nicht beim Zuordnen einer Zahlung. Eine durch beides beglichene Rechnung lautet zum Beispiel **Ausgeglichen: 3.559,20 € bezahlt, 177,60 € gutgeschrieben**, ihre Gutschrift **Von der Rechnung abgezogen**.
 - Zurückgezahlt wird nur, was der Kunde zu viel bezahlt hat. **Erstattungen auszahlen** unter **Zu tun** nennt eine Gutschrift nur, solange auf sie etwas zurückzuzahlen ist, und beim Kunden steht dann **Sie schulden** mit dem Betrag.
-- Wo Sie sie finden. Der Filter **Gutschriften** über der Rechnungsliste zeigt alle, jede benannt und mit einem Betrag unter null; sie senken die Zahl **Berechnet** ihres Monats. Unter **Was geschah** nennt die Rechnung ihre Gutschriften und die Gutschrift ihre Rechnung: Tippen Sie darauf, um sie zu öffnen. Darunter stehen der Grund, wenn einer erfasst wurde, und was wann zurückgezahlt wurde.
+- Wo Sie sie finden. Der Filter **Gutschriften** über der Rechnungsliste zeigt alle, jede benannt und mit einem Betrag unter null, oder mit 0,00, wenn sich zurückgegebene Ware und ihr Pfand aufheben; sie senken die Zahl **Berechnet** ihres Monats. Unter **Was geschah** nennt die Rechnung ihre Gutschriften und die Gutschrift ihre Rechnung: Tippen Sie darauf, um sie zu öffnen. Darunter stehen der Grund, wenn einer erfasst wurde, und was wann zurückgezahlt wurde.
 - Die Ware geht dorthin, wo Sie es wählen. Bei beschädigter Ware ist **Der Kunde behält sie** vorgeschlagen, sonst **Zurück an ihren Lagerort**. Ware, die zurückkommt, wird als Kundenrücknahme der Gutschrift verbucht, nie mehr, als noch beim Kunden ist: Bereits über das Lager zurückgegebene Waren zählen.
 - Was gedruckt wird. Der Kunde liest die korrigierte Rechnung, die gutgeschriebenen Positionen mit ihrer Umsatzsteuer und den Grund.
 - Gutschriften sind ausgeschaltet. **Mehr** zeigt dann **Gutschrift ausstellen (ausgeschaltet)**. Tippen Sie darauf und wählen Sie **Einschalten und fortfahren**. Dafür brauchen Sie das Recht **Workspace-Einstellungen bearbeiten**; ohne dieses Recht lesen Sie, wer es kann.
@@ -1913,7 +1914,10 @@ Sie verkaufen etwas, das Sie selbst zusammenstellen, ein Gericht oder ein Gesche
 
 **Gut zu wissen**
 
-- Der Verkauf eines solchen Artikels nimmt seine Bestandteile noch nicht aus dem Bestand.
+- Verkaufen Sie einen solchen Artikel, gehen seine Bestandteile aus dem Bestand: an der Kasse, auf einer Rechnung, bei einer Lieferung oder wenn eine Buchung bestätigt wird. Es gelten die Bestandteile vom Tag des Verkaufs. Was zuerst abläuft, geht zuerst.
+- Reicht ein Bestandteil nicht, wird nichts verkauft und nichts entnommen. Die Meldung nennt den Bestandteil.
+- Eine Rückgabe bringt zurück, was beim Verkauf entnommen wurde, auch wenn Sie die Bestandteile inzwischen geändert haben.
+- Der Artikel selbst wird nie angenommen, gezählt oder umgelagert. Das tun Sie mit seinen Bestandteilen.
 - Gespeicherte Bestandteile werden nie überschrieben: Jedes Speichern ergibt eine neue Liste, die ab ihrem Tag gilt.
 - Die Bestandteile zu ändern braucht das Recht, Leistungen zu verwalten, oder das Recht, das Lager zu verwalten. Wer das Lager nur sehen darf, liest die Karte ohne die Schaltfläche.
 - Hat jemand anderes die Bestandteile inzwischen gespeichert, bleiben Ihre Eingaben im Formular stehen. **Bestandteile neu lesen** zeigt die gespeicherten.
@@ -1945,7 +1949,8 @@ Sie möchten festlegen, was ein Artikel ist, was er kostet und ob Sie ihn verkau
 
 - **Mehr** zeigt die **Beschreibung** und die **Verkaufseinheit**; sie folgt der Einheit, bis Sie eine andere wählen. Bei einem vorhandenen Artikel öffnet **Kategorie, Aktion und öffentliche Seite** den Rest über dem Formular: Was Sie eingegeben haben, bleibt stehen und wird mit dem Formular gespeichert.
 - **Wurde nur ein Teil gespeichert**, bleibt das Formular offen und nennt, was gespeichert ist, was nicht und warum. Speichern Sie noch einmal: Nur der Rest wird gesendet.
-- **Hat jemand anderes den Artikel inzwischen geändert**, nennt das Formular, was jetzt gespeichert ist. Ein Feld, das Sie nicht berührt haben, übernimmt den neuen Wert. Prüfen Sie die Felder und speichern Sie noch einmal.
+- **Hat jemand anderes inzwischen die Einheit, den Barcode oder einen Schalter geändert**, nennt das Formular, was jetzt gespeichert ist. Ein Feld, das Sie nicht berührt haben, übernimmt den neuen Wert. Prüfen Sie die Felder und speichern Sie noch einmal.
+- **Hat jemand anderes inzwischen den Namen, den Preis, den Steuersatz oder die Beschreibung geändert**, wird nichts überschrieben. Das Formular bleibt offen und nennt unter dem Feld, was jetzt gespeichert ist und was Sie gesehen haben. **4,80 € übernehmen** setzt den gespeicherten Wert in das Feld, und Sie speichern wie gewohnt. **Meine Angabe behalten** speichert, was Sie eingegeben haben; das Formular speichert von selbst, sobald keine solche Frage mehr offen ist. Bis dahin wird auch vom Rest des Formulars nichts gespeichert; nur ein Artikel, den Sie aus dem Verkauf nehmen, ist sofort aus dem Verkauf.
 - **Können die Steuersätze oder die Orte nicht gelesen werden**, sagt es das Formular und bietet **Erneut versuchen** an.
 - **Wer was ändern darf.** Name, Preis, Steuersatz und Beschreibung brauchen das Recht, Leistungen zu verwalten, alles andere das Recht, den Bestand zu verwalten. Was Sie nicht ändern dürfen, ist ausgegraut, und das nötige Recht steht dabei.
 
@@ -2434,6 +2439,7 @@ Sie gehören mehreren Spaces an und möchten alle Ihre Rechnungen, Zahlungen und
 **Gut zu wissen**
 
 - **Ausstehend** zeigt zuerst, was überfällig ist, dann, was zu zahlen ist. Dort steht „Nichts zu zahlen — alles beglichen“, wenn Sie nichts schulden.
+- **Ihr Guthaben** steht dort zuletzt: die Gutschriften, die ein Betrieb Ihnen noch zurückzahlen muss, jede mit dem, was davon offen ist, und ihre Summe über der Liste. Eine Gutschrift, die nur eine noch nicht bezahlte Rechnung gesenkt hat, steht unter **Bezahlt** mit den Worten **Von der Rechnung abgezogen**.
 - **Erinnerungen** listet die erhaltenen Erinnerungen mit ihrer Stufe auf.
 - Vollständiger Verlauf, Nutzung und andere Server sind von demselben Bildschirm aus erreichbar.
 - Eine noch zu zahlende Rechnung zeigt **Anzugebende Referenz**: die Referenz, die auf der Rechnung steht und bei ihrer Ausstellung festgelegt wurde. Kopieren Sie sie mit der Kopierschaltfläche und geben Sie sie bei Ihrer Überweisung an, damit das Unternehmen Ihre Zahlung auf seinem Kontoauszug findet. Eine ältere Rechnung oder eine von einem Server, der sie nicht nennt, zeigt keine.

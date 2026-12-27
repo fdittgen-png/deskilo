@@ -16,6 +16,7 @@ declare
   v_base text := btrim(coalesce(nullif(p_line ->> 'base_quantity', ''), '1'));
   v_basis text := coalesce(nullif(p_line ->> 'basis', ''), 'net');
   v_supply text := coalesce(p_line ->> 'supply', '');
+  v_sells text := nullif(p_line ->> 'sells', '');
   v_unit jsonb := coalesce(nullif(p_line -> 'unit', 'null'::jsonb), '{}'::jsonb);
   v_no_unit boolean;
   v_line_id uuid;
@@ -72,6 +73,10 @@ begin
   elsif (p_line ->> 'service_id') ~ '^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$' then v_service := (p_line ->> 'service_id')::uuid;
   else v_missing := v_missing || (v_pre || 'service'); end if;
   if v_service is not null and v_supply = 'goods' then v_missing := v_missing || (v_pre || 'service'); end if;
+  -- what the line sells: a stock item says it by its supply and a catalogue service is a service, whatever was sent
+  if v_supply = 'goods' then v_sells := null;
+  elsif v_service is not null then v_sells := 'service';
+  elsif v_sells not in ('goods', 'service') then v_missing := v_missing || (v_pre || 'sells'); end if;
   -- the day the line is wanted by, a calendar day; the document's save judges it against the document's date
   if coalesce(btrim(p_line ->> 'requested_on'), '') <> '' and public.document_day(p_line ->> 'requested_on') is null then
     v_missing := v_missing || (v_pre || 'requested_on');
@@ -96,7 +101,7 @@ begin
     'unit', case when not v_no_unit then jsonb_build_object('code', btrim(v_unit ->> 'code'), 'label', btrim(v_unit ->> 'label'),
                                'un_ece_code', coalesce(v_unit ->> 'un_ece_code', '')) end,
     'vat_rate_id', v_rate,
-    'service_id', v_service,
+    'service_id', v_service, 'sells', v_sells,
     'item_id', case when v_supply = 'goods' then nullif(p_line ->> 'item_id', '') end,
     'variant_id', case when v_supply = 'goods' then nullif(p_line ->> 'variant_id', '') end,
     -- #4996: the line number as typed or given, kept as text; document_lines_numbered judges it

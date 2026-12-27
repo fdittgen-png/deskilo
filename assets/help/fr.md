@@ -603,7 +603,7 @@ Vous ouvrez un espace et ne savez pas par où commencer. La carte **Premiers pas
 
 **Public:** Propriétaire
 
-Le guide de mise en place mène votre entreprise à son premier objectif : la première facture, la première réservation ou la première cotisation. Deux étapes au plus l’en séparent. Tout le reste peut attendre.
+Le guide de mise en place mène votre entreprise à son premier objectif, par exemple la première facture, la première réservation ou le premier devis. Deux étapes au plus l’en séparent. Tout le reste peut attendre.
 
 ![](assets/help/images/user-start-guide-goal.fr.b13625c10.jpg)
 
@@ -612,19 +612,40 @@ Le guide de mise en place mène votre entreprise à son premier objectif : la pr
 **Étapes**
 
 1. Créez ou ouvrez votre entreprise dans l’application.
-2. Ouvrez **Configurer l’espace** > **Configurer l’espace**. Le titre nomme votre premier objectif et, dessous, une ligne dit où vous en êtes : « 0 sur 2 fait ».
+2. Ouvrez **Configurer l’espace** > **Configurer l’espace**. Le titre nomme votre premier objectif et, dessous, pour un objectif qui a des étapes, une ligne dit où vous en êtes : « 0 sur 2 fait ».
 3. La prochaine étape figure sur une carte. Touchez **Continuer**, remplissez la page et enregistrez.
 4. Quand la carte affiche **Valeurs habituelles**, l’application a choisi ce que prennent la plupart des entreprises de votre genre. Touchez **Garder** pour accepter, ou **Modifier** pour indiquer les vôtres.
 5. Faites l’autre étape de l’objectif. La ligne dit maintenant « 1 sur 2 fait ».
-6. Quand la carte affiche **Tout est prêt**, touchez son bouton : il ouvre une nouvelle facture, le calendrier, le plan ou les cotisations.
+6. Quand la carte affiche **Vous pouvez prendre votre première réservation.** ou la même chose pour un autre objectif, touchez son bouton. Il ouvre la page où vous le faites : une nouvelle facture, un nouveau devis, le calendrier, le plan, les cotisations ou la page où l’on saisit du temps.
 
-*Le premier objectif de chaque genre d’activité*
+**Prêt** signifie que la première chose peut vraiment se faire maintenant. Une phrase comme **Vous pouvez prendre votre première réservation.** ne s’affiche que si DesKilo vient de le vérifier. Sinon, le guide nomme la seule chose qui manque, par exemple **Tous les cours sont complets.**, avec le bouton vers la page où vous y remédiez. **Impossible de vérifier** signifie que personne ne le sait pour le moment ; ce n’est donc pas un oui : touchez **Réessayer**. La même phrase se trouve dans l’aperçu et sous **Vérifier et ouvrir**.
 
-| Genre d’activité | Premier objectif | Ses étapes |
+**Choisir un autre premier objectif**
+
+Le genre de votre activité ne fait que suggérer un objectif. C’est vous qui décidez.
+
+1. Dans le guide de mise en place, allez à la carte **Que voulez-vous faire en premier ?** et touchez **Changer**. La carte n’apparaît pas quand il n’y a pas d’autre objectif à choisir, ni une fois l’objectif suggéré atteint.
+2. Cochez un objectif. **Suggéré** figure sous celui qui est habituel pour votre genre d’activité.
+3. Touchez **Commencer par là**. Le guide mène maintenant à cet objectif.
+
+La liste contient les objectifs dont la fonctionnalité est activée. Choisir un objectif n’active aucune fonctionnalité. Deux objectifs demandent une fonctionnalité que toutes les entreprises n’ont pas :
+
+- **Envoyez votre premier devis** demande **Devis clients**. Son étape est **Identité légale**, et il faut un client.
+- **Saisissez votre premier temps** demande **Temps des membres**. Il n’a pas d’étape ; il faut un projet ouvert.
+
+Un indépendant et une entreprise de services les trouvent juste après la facture.
+
+Votre choix est aussi un réglage : **Valeurs des réglages** > **Activité** > **Ce qu’il faut faire d’abord**. Vous pouvez y revenir à **Ce qui convient au type d’activité** ou prendre **Plus d’objectif**.
+
+Quand votre objectif est atteint, une carte le dit, par exemple **Votre premier devis est envoyé.**, et propose le suivant. Touchez **Ensuite : Envoyez votre première facture** pour continuer, ou **Rien de plus** pour un guide sans objectif. Rien ne s’ouvre tout seul.
+
+*L’objectif que l’application suggère à chaque genre d’activité*
+
+| Genre d’activité | Objectif suggéré | Ses étapes |
 |---|---|---|
-| **Espace de coworking** | Prenez la première réservation | **Places sur le plan** · **Tarifs et formules** |
-| **Studio** | Prenez la première réservation | **Cours et rendez-vous** · **Planning hebdomadaire** |
-| **Cabinet** · **Salon** | Prenez la première réservation | **Cours et rendez-vous** · **Intervenants et horaires** |
+| **Espace de coworking** | Prenez la première réservation d’une place | **Places sur le plan** · **Tarifs et formules** |
+| **Studio** | Prenez la première réservation d’un cours | **Cours et rendez-vous** · **Planning hebdomadaire** |
+| **Cabinet** · **Salon** | Prenez votre premier rendez-vous | **Cours et rendez-vous** · **Intervenants et horaires** |
 | **Commerce** · **Indépendant·e** · **Entreprise de services** | Envoyez votre première facture | **Identité légale** · **Comment recevoir vos paiements** |
 | **Association** | Facturez la première cotisation | **Tarifs et formules** · **Inviter des membres** |
 
@@ -633,7 +654,7 @@ Le guide de mise en place mène votre entreprise à son premier objectif : la pr
 - Une étape qui en attend une autre dit laquelle. Si une fonctionnalité est désactivée, ses étapes disparaissent et l’objectif suivant qui convient à votre entreprise prend la place.
 - **Plus tard** contient les étapes qui peuvent attendre, **Fait** celles qui sont terminées. Les deux sont repliés ; le nombre après le nom dit combien il y en a.
 - Après **Garder**, **Annuler** retire votre accord jusqu’à la fermeture de l’application.
-- Une fois l’objectif atteint, le titre disparaît. Les étapes sous **Plus tard** restent là pour le jour où vous en aurez besoin.
+- Une fois l’objectif atteint, son titre disparaît. Les étapes sous **Plus tard** restent là pour le jour où vous en aurez besoin.
 - Ouvrir une étape ne la termine pas. Ce que vous enregistrez, si.
 - Sous la liste, **Ce que fait votre entreprise** change les fonctionnalités que vous utilisez, et **Vérifier et ouvrir** montre ce qui est prêt, ce qui reste à faire et ce qui est public. **Réglages avancés** se trouve replié en dessous.
 - Sur un téléphone, une barre en bas ramène au guide et mène à l’étape suivante. Dans une fenêtre large, la liste reste à côté de la page de l’étape.
@@ -1158,7 +1179,7 @@ Vous voulez tout ce qui est daté au même endroit : vos réservations, vos cour
 
 - Tout le monde dans l'espace voit les réservations dans **Emplacements**, car le plan montre l'occupation à tous. Les messages et l'argent restent privés pour vous et pour les personnes que les règles de l'espace autorisent.
 - Avec la permission sur les finances ou sur les membres, vous ouvrez le calendrier d'un autre membre dans **Filtres**. Ce que le serveur n'autorise pas est nommé au-dessus des jours et ne ressemble jamais à un jour vide.
-- Si vous émettez des factures depuis les Ventes, le travail de projet qui porte une date et une heure, comme le temps saisi, figure dans le Calendrier et ouvre son projet. Le travail sans heure, et le projet lui-même, n'y figurent pas.
+- Le travail de projet figure dans le Calendrier à son jour et ouvre son projet : le travail avec une heure à cette heure, un événement sans heure en tête de sa journée. Si vous émettez des factures depuis les Ventes, vous voyez le travail de toute l'entreprise. Les autres membres d'une équipe voient leurs propres événements et temps, qui mènent à la page **Temps**.
 - Votre espace peut limiter le Calendrier aux réservations, ou à une liste.
 
 **Voir aussi:** [Jour, semaine, mois et liste dans le Calendrier](help:user.reserve.calendar-views) · [Déplacer ou prolonger une réservation dans le Calendrier](help:user.reserve.calendar-move) · [Enregistrer une réservation dans votre propre calendrier](help:user.reserve.calendar-file)
@@ -1417,13 +1438,13 @@ Vous voulez un seul endroit qui répond : quelque chose a-t-il besoin de moi auj
 
 **Étapes**
 
-1. Ouvrez [Ce qui vous attend](app:/attention) depuis le menu. Sur la vue d'ensemble, **À traiter** montre les cinq premières lignes, et « Tout (n) » ouvre la liste entière.
+1. Ouvrez [Ce qui vous attend](app:/attention) depuis le menu. Sur la vue d'ensemble, **À traiter** montre les cinq premières lignes et dit combien de tâches cela fait (« 5 tâches affichées sur 6 ») ; « Voir les 6 » ouvre la liste entière.
 2. Lisez le résumé en haut (« 3 choses vous attendent »), puis les lignes sous leurs titres : **L’argent qui sort**, **Une personne qui attend**, **Le travail qui attend**, **Un mois qui se clôt**, **Une configuration qui ne fait pas ce qu’elle dit** et, en dernier, **Pour vous**. Chaque titre indique combien de lignes il compte. Les retards les plus coûteux viennent d'abord, et sous un titre ce qui est en retard ou attend depuis le plus longtemps vient en premier.
 3. Touchez une ligne pour la traiter : elle ouvre l'écran où le travail se fait.
 
 **Bon à savoir**
 
-- Cet écran n'existe que lorsque votre espace a activé la fonctionnalité **Ce qui vous attend** ; sans elle, l'adresse ramène à la page d'accueil, et la vue d'ensemble montre ses premières lignes sans « Tout (n) ».
+- Cet écran n'existe que lorsque votre espace a activé la fonctionnalité **Ce qui vous attend** ; sans elle, l'adresse ramène à la page d'accueil, et la vue d'ensemble montre ses premières lignes sans le bouton « Voir les … ».
 - Une ligne représente un type de travail : « Admettre 2 personnes qui demandent à rejoindre » est une ligne pour deux personnes, tandis que chaque demande à confirmer est une ligne à part. Quand rien n'attend, l'écran indique **Rien ne vous attend**.
 - Vous ne voyez que le travail que vous pouvez faire : une ligne demande que sa fonctionnalité soit activée et la permission de l'écran qu'elle ouvre. Outre les demandes à confirmer et les personnes qui demandent à rejoindre, la liste rassemble l'argent (documents d'achat à décider, places de cours à régler, mouvements bancaires à rapprocher, déclarations de TVA à déposer, rapports de règlement et factures électroniques fournisseur à examiner, le « À faire » de la facturation), le stock (articles à leur seuil de commande, inventaires à approuver ou à faire, transferts à recevoir) et les personnes (demandes sur les données personnelles, liaisons demandées par d'autres entreprises).
 - **Pour vous** rassemble votre propre travail dans cette entreprise, après tout ce que l'entreprise attend : une place de cours qui vous est proposée, à prendre avant la fin de l'offre (elle ouvre les cours) ; une de vos réservations restée sans réponse (elle ouvre la page de réservation, qui interroge à nouveau le serveur) ; vos documents de cette entreprise encore à payer, celui qui est dû le premier décidant de la place de la ligne (elle ouvre vos finances pour cette entreprise) ; les demandes de message à accepter ou ignorer (elles ouvrent vos messages) ; et votre accès aux assistants qui prend bientôt fin. Un membre sans aucune autre permission ne voit que cette section.
@@ -2468,7 +2489,8 @@ Vous voulez savoir ce que l'application envoie quand quelque chose se passe mal,
 **Bon à savoir**
 
 - Un rapport part uniquement vers l'installation à laquelle vous êtes connecté, jamais vers une autre société. Son opérateur le lit ; les entreprises dont vous êtes membre ne le voient pas.
-- Il indique la version de l'application, la plateforme, le type d'erreur et l'endroit de l'application où elle s'est produite. Il ne contient jamais ce que vous avez saisi, le texte de l'erreur, une adresse e-mail, un nom ou une clé.
+- Il indique la version de l'application, la plateforme, le type d'erreur, l'endroit de l'application où elle s'est produite et le nom que le programme donne lui-même à la partie en échec. Il ne contient jamais ce que vous avez saisi, le texte de l'erreur, une adresse e-mail, le nom d'une personne ou une clé.
+- Un refus auquel l'application s'attend, par exemple une place déjà prise, n'est pas une erreur et n'est pas envoyé.
 - Chaque personne envoie au plus un nombre fixé de rapports par heure, un rapport a une taille maximale, et l'installation supprime les rapports après un nombre de jours fixé. L'opérateur règle les trois.
 - Désactivé, rien ne quitte l'appareil : l'erreur reste dans le journal de cet appareil. Un assistant relié à votre compte n'envoie jamais de rapport.
 - Là où une entreprise active **Temps des formulaires**, ce même réglage permet aussi à l'app d'envoyer le temps qu'a mis chaque formulaire à s'afficher et ce qu'il a attendu : le modèle d'adresse du formulaire, le nom de ce qu'il a chargé et la durée de chaque partie. Jamais un identifiant, une saisie, une adresse e-mail ou un nom ; l'installation les nettoie encore avant de les garder. Désactivé, aucun temps ne quitte l'appareil.
@@ -3393,7 +3415,7 @@ Chaque mouvement d'un relevé importé attend qu'une personne dise ce qu'il est.
 
 **Étapes**
 
-1. Ouvrez [Relevés bancaires](app:/money/bank) et touchez un relevé : ses mouvements sont listés sous **2 · Affecter les mouvements**.
+1. Ouvrez [Relevés bancaires](app:/money/bank) et touchez un relevé : ses mouvements sont listés sous **2 · Affecter les mouvements**. La tâche **Rapprocher 17 mouvements bancaires** sous **À traiter**, et **Lignes bancaires à rapprocher** dans la comptabilité, mènent droit à ce travail : si un seul relevé a des mouvements à traiter, il s'ouvre avec ceux-ci en haut et les mouvements traités en dessous. Si plusieurs en ont, ces relevés viennent en premier, chacun avec son nombre à traiter.
 2. Argent reçu : touchez le mouvement et choisissez la facture qu'il règle. Les plus probables viennent d'abord, chacune avec sa raison : *Montant égal, numéro dans le texte, 2 jours d'écart*. **Vérifier le paiement** s'ouvre et montre, pour chaque facture, ce qui est dû, ce que ce paiement couvre et ce qui reste dû. Vérifiez et touchez le bouton qui nomme le montant, par exemple **Confirmer 150,00 € pour 2 factures**. Si des factures font ensemble exactement le montant reçu, elles sont déjà choisies. Quand DesKilo est sûr de certains mouvements, un bouton les nomme avec leur total, par exemple **Confirmer les 3 rapprochements sûrs · 1 234,00 €**. Sûr veut dire : le texte de la banque nomme une seule facture ouverte, par son numéro ou sa référence, et le montant est exactement ce qu'elle doit encore. La liste s'ouvre avant que rien ne soit écrit ; décochez ce que vous ne voulez pas et confirmez. Un rapprochement qui échoue est nommé avec sa raison, les autres restent faits, et **Réessayer** n'envoie que ce qui reste.
 3. Argent reçu d'un client sans facture pour l'instant : touchez le mouvement, puis **Pas une facture** et **Pas encore de facture : paiement d'un client**, choisissez le **Client** et touchez **Enregistrer le paiement**. Le mouvement se lit alors comme le paiement de ce client, à affecter dans Factures.
 4. Un paiement de client en attente d'affectation : touchez-le, puis **Ouvrir Factures** pour l'affecter sous **À faire** à une ou plusieurs factures, **Rapprocher d'une facture** pour régler ici une facture, ou **Reprendre** si ce n'est pas l'argent de ce client.
@@ -3742,6 +3764,7 @@ Vous avez rendu un service à un client désigné aujourd'hui (une consultation,
 
 - Un autre client ou une autre date de prestation apporte le prix qui vaut pour eux. Un prix que vous avez saisi reste, tout comme le prix d’un brouillon enregistré. Un prix qui n’a pas pu être lu est signalé sous le prix.
 - Le taux de TVA montre toujours son chiffre et son origine : l’article, le service ou le taux habituel de l’entreprise. Une entreprise qui ne facture pas de TVA ne voit aucun taux, seulement le motif en vigueur.
+- Une entreprise française qui facture la TVA voit **Bien ou service ?** sur une ligne écrite en toutes lettres. Sa facture indique alors si elle porte sur des biens, des services ou les deux ; tant qu’une ligne reste sans réponse, elle n’indique rien. Un article ou un service du catalogue et une location le disent d’eux-mêmes.
 - La liste **Unité** contient les unités de votre entreprise et, avec elles, heure, jour, semaine, mois, année et forfait. Une nouvelle ligne commence à la pièce.
 - Le prix convenu avec un client vaut aussi sur une facture, même si l’entreprise n’utilise ni devis ni commandes. Si le prix ne peut pas être lu, un prix que vous avez saisi reste, et la ligne indique **Le prix configuré n'a pas pu être lu. Réessayez.** ; aucun autre prix ne prend sa place.
 - Le même champ client figure sur un devis et sur une commande. Un **Client sans nom** n'a pas encore de nom : choisissez-le, et sa fiche s'ouvre pour que vous puissiez le saisir.
@@ -3791,7 +3814,7 @@ Un avoir corrige une facture sans mois émise à bon droit : le client rend deux
 - Jamais plus que ce qui a été facturé. Une ligne peut être créditée en plusieurs avoirs, mais jamais au-delà de sa quantité facturée ; l'avoir qui prend le reste d'une ligne prend exactement ce qui reste de son montant.
 - Il réduit la facture une seule fois. Ce que l'avoir déduit n'est plus demandé : ni sur la facture, ni dans une relance, ni au rapprochement d'un paiement. Une facture soldée par les deux indique par exemple **Soldée : 3 559,20 € payés, 177,60 € crédités**, et son avoir **Déduit de la facture**.
 - Seul ce que le client a payé en trop est remboursé. **Rembourser les avoirs** sous **À faire** ne cite un avoir que tant qu'il reste quelque chose à rembourser, et le client porte alors **Vous devez** avec le montant.
-- Où le trouver. Le filtre **Avoirs** au-dessus de la liste des factures les montre tous, chacun nommé et avec un montant négatif ; ils réduisent le chiffre **Facturé** de leur mois. Sous **Ce qui s’est passé**, la facture nomme ses avoirs et l'avoir sa facture : touchez l'un pour l'ouvrir. Dessous figurent le motif, s'il a été enregistré, et ce qui a été remboursé et quand.
+- Où le trouver. Le filtre **Avoirs** au-dessus de la liste des factures les montre tous, chacun nommé et avec un montant négatif, ou de 0,00 quand la marchandise rendue et sa consigne s'annulent ; ils réduisent le chiffre **Facturé** de leur mois. Sous **Ce qui s’est passé**, la facture nomme ses avoirs et l'avoir sa facture : touchez l'un pour l'ouvrir. Dessous figurent le motif, s'il a été enregistré, et ce qui a été remboursé et quand.
 - Les marchandises vont où vous le choisissez. Pour des marchandises endommagées, **Le client les garde** est proposé, sinon **Retour à leur emplacement**. Celles qui reviennent sont enregistrées comme un retour client de l'avoir, jamais plus que ce qui est encore chez le client : les biens déjà rendus par le stock comptent.
 - Ce qui est imprimé. Le client lit la facture corrigée, les lignes créditées avec leur TVA et le motif.
 - Avoirs désactivés. **Plus** montre alors **Émettre un avoir (désactivé)**. Touchez-le et choisissez **Activer et continuer**. Il faut pour cela le droit **Modifier les réglages de l'espace** ; sans lui, vous lisez qui peut le faire.
@@ -4374,7 +4397,10 @@ Ouvrez l’article dans **Stock → Articles** (il faut la fonction *De quoi un 
 
 **Bon à savoir**
 
-- La vente d’un tel article ne sort pas encore ses composants du stock.
+- Quand vous vendez un tel article, ses composants sortent du stock : à la caisse, sur une facture, avec une livraison ou à la confirmation d’une consommation. Ce sont les composants du jour de la vente qui comptent. Ce qui périme en premier sort en premier.
+- S’il manque un composant, rien n’est vendu et rien ne sort du stock. Le message nomme ce composant.
+- Un retour remet en stock ce qui est sorti à la vente, même si vous avez changé les composants depuis.
+- L’article lui-même n’est jamais reçu, compté ni déplacé. Faites-le avec ses composants.
 - Des composants enregistrés ne sont jamais écrasés : chaque enregistrement est une nouvelle liste, qui vaut à partir de son jour.
 - Changer les composants demande le droit de gérer les prestations ou celui de gérer le stock. Qui peut seulement voir le stock lit la carte, sans le bouton.
 - Quand quelqu’un d’autre a enregistré les composants entre-temps, votre saisie reste dans le formulaire. **Relire les composants** montre les siens.
@@ -4405,7 +4431,8 @@ Vous voulez dire ce qu’est un article, combien il coûte, et si vous le vendez
 
 - **Plus** affiche la **Description** et l’**Unité de vente**, qui suit l’unité tant que vous n’en choisissez pas une autre. Pour un article existant, **Catégorie, promotion et page publique** ouvre le reste par-dessus le formulaire : ce que vous avez saisi reste en place et est enregistré avec le formulaire.
 - **Si une partie seulement a été enregistrée**, le formulaire reste ouvert et indique ce qui est enregistré, ce qui ne l’est pas et pourquoi. Enregistrez à nouveau : seul le reste est envoyé.
-- **Si quelqu’un d’autre a modifié l’article entre-temps**, le formulaire indique ce qui est enregistré maintenant. Un champ que vous n’avez pas touché prend la nouvelle valeur. Vérifiez les champs et enregistrez à nouveau.
+- **Si quelqu’un d’autre a modifié entre-temps l’unité, le code-barres ou un interrupteur**, le formulaire indique ce qui est enregistré maintenant. Un champ que vous n’avez pas touché prend la nouvelle valeur. Vérifiez les champs et enregistrez à nouveau.
+- **Si quelqu’un d’autre a modifié entre-temps le nom, le prix, le taux de TVA ou la description**, rien n’est écrasé. Le formulaire reste ouvert et indique sous le champ ce qui est enregistré maintenant et ce que vous avez vu. **Prendre 4,80 €** met la valeur enregistrée dans le champ, et vous enregistrez comme d’habitude. **Garder ma saisie** enregistre ce que vous avez saisi ; le formulaire s’enregistre de lui-même dès qu’aucune question de ce genre n’est ouverte. D’ici là, rien d’autre du formulaire n’est enregistré ; seul un article que vous retirez de la vente l’est tout de suite.
 - **Si les taux de TVA ou les emplacements ne peuvent pas être lus**, le formulaire le dit et propose **Réessayer**.
 - **Qui peut modifier quoi.** Le nom, le prix, le taux et la description demandent le droit de gérer les services, le reste celui de gérer le stock. Ce que vous ne pouvez pas modifier est grisé, avec le droit nécessaire.
 
@@ -4859,6 +4886,7 @@ Vous appartenez à plusieurs espaces et vous voulez toutes vos factures, vos pai
 **Bon à savoir**
 
 - **À payer** met en premier ce qui est en retard, puis ce qui reste à payer. « Rien à payer — vous êtes à jour » s'affiche quand vous ne devez rien.
+- **Votre avoir** y vient en dernier : les avoirs qu'une entreprise doit encore vous rembourser, chacun avec ce qu'il en reste, et leur somme au-dessus de la liste. Un avoir qui a seulement réduit une facture que vous n'aviez pas payée se trouve sous **Payées** et indique **Déduit de la facture**.
 - **Rappels** liste les rappels que vous avez reçus, avec leur niveau.
 - L'historique complet, l'usage et les autres serveurs sont accessibles depuis le même écran.
 - Une facture encore à payer affiche **Référence à indiquer** : la référence imprimée sur la facture, fixée à son émission. Copiez-la avec le bouton de copie et indiquez-la dans votre virement, pour que l'entreprise retrouve votre paiement sur son relevé. Une facture plus ancienne, ou venant d'un serveur qui ne la donne pas, n'en affiche aucune.
@@ -7503,6 +7531,7 @@ Vous vendez autre chose qu'une place : un casier, de l'impression, du café. Vou
 **Bon à savoir**
 
 - Un service n'est jamais supprimé, seulement désactivé, car des factures s'y réfèrent.
+- Si quelqu'un d'autre a modifié le même champ d'un service pendant que vous l'aviez ouvert, rien n'est écrasé : le formulaire indique sous le champ ce qui est enregistré maintenant et ce que vous avez vu, et vous prenez cette valeur ou gardez la vôtre.
 - Un service issu d'un stock indique combien il en reste, ou **Épuisé**.
 - Pour en enregistrer un pour un membre, utilisez **Ajouter un service** sur sa page. Choisissez le service et la quantité ; le bouton nomme le montant. Le mois est celui en cours ; **Un autre mois** permet de revenir en arrière.
 - **Afficher sur notre page publique** : la page publique, sa fiche dans Découvrir et la recherche par service reprennent les 12 premiers services publics, dans l'ordre de la liste des services (catégorie, puis nom). La liste indique combien de services sont publics et signale ceux que la page n'affiche pas.
@@ -8290,6 +8319,8 @@ Un taux change à partir d'une date donnée. Les anciennes prestations gardent l
 
 Vous voulez la TVA d'une période calculée à partir de vos factures et de vos encaissements, prête à déposer auprès de l'administration fiscale ou à remettre à votre comptable. Qui lit les finances ouvre la page, lit les déclarations et en exporte les fichiers ; seul le propriétaire prépare et dépose une déclaration.
 
+Ce que vous vendez à la caisse n’est pas encore dans les chiffres de la déclaration. La page dit combien de ventes et de corrections de la période manquent et leur total ; **Ouvrir les rapports de journée** montre les chiffres pour vos comptes.
+
 ![](assets/help/images/user-money-vat-declaration.fr.b8fa17aa9.jpg)
 
 **Étapes**
@@ -8781,6 +8812,10 @@ Vous créez un projet pour un client, vous saisissez le travail effectué et vou
 - Dans l'onglet **Travail**, touchez **+ Temps**, **+ Vente**, **+ Achat**, **+ Personne** ou **+ Événement**. Le projet est déjà choisi. Au milieu de votre journée, touchez un travail dans le [Calendrier](app:/calendar) : son projet s'ouvre sur cet onglet, là où se trouve ce travail.
 - **Qui fait quoi.** Dès que l'entreprise a plusieurs membres actifs, un événement et un temps disent qui s'en charge. Un événement ouvert dont personne ne s'occupe indique **encore personne**. Dans le formulaire, le champ s'appelle **Qui s’en charge** ; avec **Attribuer**, vous confiez un événement à quelqu'un d'autre.
 - **Terminé** garde, sur un événement, le jour où il a été fait ; **Rouvrir** l'annule.
+- **Réserver un espace.** Dans l'onglet **Travail**, **Réserver un espace** ouvre la [page de réservation](help:user.reserve.book) pour le projet. Choisissez l'espace et l'horaire comme d'habitude. Dès que la réservation est confirmée, le projet montre un événement avec son jour et ses horaires. **Réserver sans le projet** ne fait qu'une réservation. Le bouton est là tant que les réservations sont activées et que vous pouvez en faire.
+- **Une réservation, un événement.** Un événement avec un espace réservé prend son jour et ses horaires de la réservation : modifiez-les là, avec **Ouvrir la réservation**. Si la réservation est annulée, l'événement reste et le dit. Si vous retirez l'événement, la réservation reste. Qui ne peut pas voir la réservation lit seulement **Un espace est réservé**.
+- **Une réservation sans projet.** Une réservation qui attendait une décision, ou qui n'a pas pu entrer dans le projet, figure sous **Réservations sans projet**. **Lier cette réservation au projet** crée son événement, une seule fois même si vous insistez.
+- **Déjà pris ?** Si vous saisissez un événement à une heure où cette personne a un autre travail, le formulaire indique **Aussi prévu** avec ce travail. C'est une indication ; vous pouvez enregistrer quand même.
 - Dans l'onglet **Équipe**, **Ajouter à l’équipe** fait entrer un membre ou un fournisseur, avec ce qu'il fait. Un fournisseur ne reçoit pas de compte pour autant. Qui peut commander ouvre un **Nouveau bon de commande** depuis la fiche d'un fournisseur de l'équipe ; le fournisseur et le projet sont déjà choisis.
 - **Le tarif d'un membre.** Tant que **Temps des membres** est activé, les membres de l'équipe [saisissent leur temps eux-mêmes](help:user.invoicing.project-time). Dans l'onglet **Équipe**, **Définir le tarif** fixe le prix auquel une de leurs heures est facturée. Sans tarif, un membre ne peut pas saisir de temps ; un nouveau tarif ne vaut que pour le temps saisi ensuite.
 - **Le temps en attente.** Dans l'onglet **Travail**, **En attente d'une décision** liste le temps des membres que personne n'a encore accepté ou qui leur a été renvoyé. Il ne compte dans aucun total et n'arrive sur aucune facture. Tant que du temps attend, le projet ne peut pas être clôturé : qui peut décider l'accepte ou le refuse dans [Événements](app:/events).
@@ -8832,6 +8867,7 @@ Sans chronomètre, touchez **Saisir du temps** à côté de **Mon temps** et rem
 - **Abandonner** retire définitivement un temps que vous n'avez pas enregistré.
 - **Avant d'enregistrer.** Personne d'autre ne voit ce temps, et il ne compte pas.
 - **Qui peut saisir.** **Temps** figure dans le menu tant que **Temps des membres** est activé sous [Fonctionnalités](app:/features), pour qui a le droit **Saisir son temps sur les projets**. Le formulaire propose les projets ouverts dont l'équipe vous nomme. S'il dit que votre tarif manque, demandez à la personne qui suit le projet.
+- **Une salle pour votre travail.** **Réserver un espace** sur la page **Temps** ouvre la [page de réservation](help:user.reserve.book) ; votre réservation apparaît ensuite sous **Mes tâches**. **Lier cette réservation à un projet** fait de même pour une réservation antérieure. Le temps que vous en saisissez prend son jour et ses horaires de la réservation.
 - **Ce que le formulaire refuse.** Un jour à venir, un jour en dehors des dates du projet et plus de 24 heures dans une saisie. Il le dit au champ, avant tout envoi.
 - **Tant qu'il n'est pas accepté.** Sous **Mon temps**, il indique **En attente d'une décision** ; **Retirer** vous le rend. Un temps refusé, ou resté sept jours sans réponse, vous revient aussi : il indique **Pas encore compté : corrigez-le ou retirez-le**, avec le motif s'il y en a un. Touchez **Corriger et renvoyer** ou **Retirer** : d'ici là, il ne compte pas.
 - **Accepté**, le temps compte pour le projet et vous ne pouvez plus le modifier. Si votre activité ne demande aucune décision, votre temps est accepté dès que vous l'enregistrez.
@@ -8886,7 +8922,8 @@ Vous ouvrez une facture et voyez où elle en est, ce qui s'est passé et la seul
 
 **Bon à savoir**
 
-- **Par e-mail** envoie la facture à l'e-mail de contact du client, et **Renvoyer** l'envoie une fois de plus. Un e-mail accepté par le fournisseur ne prouve pas qu'il a été lu.
+- **Par e-mail** envoie la facture à l'adresse de la fiche de facturation du client. Si elle n'en porte aucune, la facture part à l'adresse du compte du client ou, pour un membre sans compte, à celle du profil que vous tenez pour lui. **Renvoyer** l'envoie une fois de plus, à l'adresse qui y figure alors. Les relances partent à la même adresse. Un e-mail accepté par le fournisseur ne prouve pas qu'il a été lu.
+- Quand la page dit que le client n'a pas d'adresse, ou qu'une adresse n'est pas complète, **Saisir l'adresse e-mail** ouvre la fiche où elle se saisit. Un client qui a un compte tient lui-même son adresse à jour.
 - Depuis le côté test, la facture vous parvient à vous, pas au client, et la page le dit avant l'envoi : voir [À quoi sert un espace de test](help:user.advanced.test-space).
 - Suspendue, aucune relance ne part tant que vous ne la levez pas.
 - Le remplacement ou l'annulation sont proposés tant que rien n'est rapproché de la facture, **Passer le reste en perte** dès qu'une partie a été payée. Une facture ne se modifie jamais.
@@ -9167,6 +9204,8 @@ Le logiciel de votre comptable connaît vos journaux sous ses propres codes, et 
 
 Vous remettez à votre comptable les factures et les paiements de l'année.
 
+Ce que vous vendez à la caisse n’est pas encore dans ces fichiers. Avant que vous choisissiez un fichier, l’application dit combien de ventes manquent et leur total, et le dossier pour votre comptable le dit aussi ; le rapport de journée a les chiffres pour les comptes.
+
 ![](assets/help/images/user-invoicing-accounting-export.fr.b8fa17aa9.jpg)
 
 **Étapes**
@@ -9191,6 +9230,8 @@ Vous remettez à votre comptable les factures et les paiements de l'année.
 **Public:** Propriétaire · Administrateur·rice facturation
 
 Avant que les chiffres partent chez votre comptable, vous voyez si une période est juste : ce que les clients devaient au début, ce qui a changé et ce qu'ils doivent à la fin.
+
+Ce que vous vendez à la caisse n’est pas encore vérifié ici. À côté du résultat, même quand tout concorde, vous lisez combien de ventes manquent et leur total ; le rapport de journée a les chiffres pour les comptes.
 
 **Étapes**
 
@@ -9737,7 +9778,7 @@ Vous exploitez l'installation et voulez voir ce qui s'est mal passé dans les ap
 
 **Bon à savoir**
 
-- Un rapport indique l'endroit de l'application et le type d'erreur, son code, la version de l'application, la plateforme et l'heure. Il ne contient jamais ce qu'une personne a saisi, une adresse e-mail, un nom ou une clé.
+- Un rapport a pour titre le nom que le programme donne à la partie en échec ; une application plus ancienne n'en envoie pas, et le type d'erreur prend alors sa place. En dessous figurent le type d'erreur et l'endroit de l'application, la version de l'application, la plateforme, l'heure et son code. Il ne contient jamais ce qu'une personne a saisi, une adresse e-mail, le nom d'une personne ou une clé.
 - Seul l'opérateur de l'installation les lit ; les entreprises de l'installation ne les voient jamais.
 - Dans les paramètres, **Rapports d'erreur par personne et par heure**, **Taille maximale d'un rapport d'erreur** et **Durée de conservation des rapports d'erreur** fixent combien en arrivent, leur taille et leur durée. Chaque personne peut désactiver les rapports sur son appareil.
 
@@ -10194,7 +10235,7 @@ Dans ce chapitre :
 
 **Public:** Propriétaire · Copropriétaire
 
-Vous voulez que l’application corresponde à votre activité avant de configurer quoi que ce soit. L’application pose cette question quand vous créez l’entreprise. Ensuite, elle se trouve dans l’étape **Nom, pays et fuseau horaire** du guide de mise en place. La réponse décide aussi de votre [premier objectif](help:user.start.questionnaire).
+Vous voulez que l’application corresponde à votre activité avant de configurer quoi que ce soit. L’application pose cette question quand vous créez l’entreprise. Ensuite, elle se trouve dans l’étape **Nom, pays et fuseau horaire** du guide de mise en place. La réponse suggère aussi votre [premier objectif](help:user.start.questionnaire) ; vous pouvez en choisir un autre.
 
 <!-- image: setup-kind-choose -->
 
@@ -10358,6 +10399,8 @@ Vous voulez une vue d’ensemble avant de choisir quoi que ce soit. DesKilo regr
 **Public:** Propriétaire · Copropriétaire · Administrateur·rice
 
 Le guide de mise en place reste dans le menu, sous **Configurer l’espace** > **Configurer l’espace**. Il nomme le premier objectif de votre entreprise et les étapes qui le précèdent, deux au plus, avec une ligne comme « 1 sur 2 fait ». Elles seules sont nécessaires pour commencer. Ce qui peut attendre se trouve sous **Plus tard**, ce qui est terminé sous **Fait**. Une fois l’objectif atteint, son titre disparaît. **Vérifier et ouvrir** montre ce qui est prêt et ce qui reste à faire. Voir [le premier objectif de chaque genre d’activité](help:user.start.questionnaire).
+
+Le guide dit aussi si cette première réservation ou facture est vraiment possible. Une phrase comme **Vous pouvez prendre votre première réservation.** signifie que DesKilo vient de le vérifier. Sinon, le guide nomme la seule chose qui manque, par exemple **Tous les cours sont complets.**, avec le bouton vers la page où vous y remédiez. **Impossible de vérifier** signifie que personne ne le sait pour le moment ; ce n’est donc pas un oui : touchez **Réessayer**. La même phrase se trouve dans l’aperçu et sous **Vérifier et ouvrir**.
 
 Vous voulez connaître le chemin le plus court vers un espace que l’on peut réserver. L’application tient une liste de préparation, **Mise en place de cet espace**, et, sur l’écran Réserver, dit aux propriétaires ce qui manque : *Avant que quiconque puisse réserver ici*.
 

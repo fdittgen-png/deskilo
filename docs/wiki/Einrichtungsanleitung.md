@@ -61,7 +61,7 @@ In diesem Kapitel:
 
 **Zielgruppe:** Inhaber · Mitinhaber
 
-Sie möchten, dass die App zu Ihrem Unternehmen passt, bevor Sie etwas einrichten. Die App stellt diese Frage, wenn Sie das Unternehmen anlegen. Später steht sie im Schritt **Name, Land und Zeitzone** des Einrichtungsassistenten. Die Antwort bestimmt auch Ihr [erstes Ziel](Benutzerhandbuch#ein-unternehmen-mit-der-einrichtungsführung-der-app-einrichten).
+Sie möchten, dass die App zu Ihrem Unternehmen passt, bevor Sie etwas einrichten. Die App stellt diese Frage, wenn Sie das Unternehmen anlegen. Später steht sie im Schritt **Name, Land und Zeitzone** des Einrichtungsassistenten. Die Antwort schlägt auch Ihr [erstes Ziel](Benutzerhandbuch#ein-unternehmen-mit-der-einrichtungsführung-der-app-einrichten) vor; Sie können ein anderes wählen.
 
 <!-- image: setup-kind-choose -->
 
@@ -231,6 +231,8 @@ Sie möchten das Ganze überblicken, bevor Sie etwas auswählen. DesKilo glieder
 **Zielgruppe:** Inhaber · Mitinhaber · Administrator:in
 
 Der Einrichtungsassistent bleibt im Menü unter **Workspace einrichten** > **Bereich konfigurieren**. Er nennt das erste Ziel Ihres Unternehmens und die Schritte davor, höchstens zwei, mit einer Zeile wie „1 von 2 erledigt“. Nur diese sind für den Anfang nötig. Was warten kann, steht unter **Später**, was fertig ist, unter **Erledigt**. Ist das Ziel erreicht, verschwindet seine Überschrift. **Prüfen und live gehen** zeigt, was bereit ist und was noch offen ist. Siehe [das erste Ziel jeder Art von Unternehmen](Benutzerhandbuch#ein-unternehmen-mit-der-einrichtungsführung-der-app-einrichten).
+
+Der Assistent sagt auch, ob diese erste Buchung oder Rechnung wirklich möglich ist. Ein Satz wie **Sie können die erste Buchung annehmen.** heißt: DesKilo hat es gerade geprüft. Sonst nennt der Assistent das eine, das fehlt, zum Beispiel **Alle Kurstermine sind ausgebucht.**, mit der Schaltfläche zu der Seite, auf der Sie es ergänzen. **Konnte nicht geprüft werden** heißt, dass es im Moment niemand weiß; es ist also kein Ja. Tippen Sie auf **Erneut versuchen**. Derselbe Satz steht in der Übersicht und unter **Prüfen und live gehen**.
 
 Sie möchten den kürzesten Weg zu einem Space, den man buchen kann. Die App führt eine Bereitschaftsliste namens **Einrichtung dieses Workspace** und sagt Inhabern auf dem Bildschirm Reservieren unter *Bevor hier jemand buchen kann*, was noch fehlt.
 

@@ -3,14 +3,14 @@
         "counts": {
             "enums": 0,
             "views": 0,
-            "tables": 477,
-            "columns": 7726,
+            "tables": 479,
+            "columns": 7757,
             "domains": 0,
             "partitions": 0,
-            "foreignKeys": 1330
+            "foreignKeys": 1339
         },
         "source": "PostgreSQL catalogues (pg_class, pg_attribute, pg_constraint, pg_index, pg_inherits, pg_type) of the migration replay",
-        "checksum": "12effe97ffefb4097571c43a92a1bcba23ad02f05cb3491a18b4941d39527bd1",
+        "checksum": "8cfd8d3f6918719b61865756ab3fd19c9bba7b249947bd213e7a4ce746130db3",
         "excluded": [
             "pg_catalog",
             "information_schema",
@@ -19,7 +19,7 @@
             "managed platform schemas (auth, storage, realtime, ...): version-qualified, not application migrations",
             "row values, function bodies, view definitions"
         ],
-        "schemaMarker": 1413,
+        "schemaMarker": 1425,
         "postgresMajor": 17,
         "applicationSchema": "public"
     },
@@ -19149,6 +19149,14 @@
                     "type": "uuid",
                     "notNull": false,
                     "position": 16
+                },
+                {
+                    "name": "place",
+                    "type": "bigint",
+                    "comment": "The order the rows were written in, for rows of the same transaction.",
+                    "notNull": true,
+                    "identity": "a",
+                    "position": 17
                 }
             ],
             "indexes": [
@@ -51663,6 +51671,569 @@
         },
         {
             "kind": "table",
+            "name": "item_composition_parts",
+            "schema": "public",
+            "columns": [
+                {
+                    "name": "id",
+                    "type": "uuid",
+                    "default": "gen_random_uuid()",
+                    "notNull": true,
+                    "position": 1
+                },
+                {
+                    "name": "workspace_id",
+                    "type": "uuid",
+                    "notNull": true,
+                    "position": 2
+                },
+                {
+                    "name": "composition_id",
+                    "type": "uuid",
+                    "notNull": true,
+                    "position": 3
+                },
+                {
+                    "name": "position",
+                    "type": "integer",
+                    "notNull": true,
+                    "position": 4
+                },
+                {
+                    "name": "component_item_id",
+                    "type": "uuid",
+                    "notNull": true,
+                    "position": 5
+                },
+                {
+                    "name": "component_variant_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 6
+                },
+                {
+                    "name": "quantity",
+                    "type": "numeric",
+                    "notNull": true,
+                    "position": 7
+                },
+                {
+                    "name": "unit",
+                    "type": "text",
+                    "notNull": true,
+                    "position": 8
+                },
+                {
+                    "name": "waste_percent",
+                    "type": "numeric",
+                    "comment": "What is lost on the way, added on top: 1 kg with 10 percent takes 1.1 kg.",
+                    "default": "0",
+                    "notNull": true,
+                    "position": 9
+                },
+                {
+                    "name": "created_datetime",
+                    "type": "timestamp with time zone",
+                    "default": "now()",
+                    "notNull": true,
+                    "position": 10
+                },
+                {
+                    "name": "modified_datetime",
+                    "type": "timestamp with time zone",
+                    "default": "now()",
+                    "notNull": true,
+                    "position": 11
+                },
+                {
+                    "name": "company_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 12
+                },
+                {
+                    "name": "site_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 13
+                },
+                {
+                    "name": "created_by_user",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 14
+                },
+                {
+                    "name": "modified_by_user",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 15
+                }
+            ],
+            "comment": "A component of one revision of a composition: what goes into one inventory unit of the composed item.",
+            "indexes": [
+                {
+                    "name": "item_composition_parts_component",
+                    "valid": true,
+                    "unique": false,
+                    "primary": false,
+                    "definition": "CREATE INDEX item_composition_parts_component ON public.item_composition_parts USING btree (workspace_id, component_item_id)"
+                },
+                {
+                    "name": "item_composition_parts_item",
+                    "valid": true,
+                    "unique": true,
+                    "primary": false,
+                    "definition": "CREATE UNIQUE INDEX item_composition_parts_item ON public.item_composition_parts USING btree (composition_id, component_item_id, component_variant_id) NULLS NOT DISTINCT"
+                },
+                {
+                    "name": "item_composition_parts_pkey",
+                    "valid": true,
+                    "unique": true,
+                    "primary": true,
+                    "definition": "CREATE UNIQUE INDEX item_composition_parts_pkey ON public.item_composition_parts USING btree (id)"
+                },
+                {
+                    "name": "item_composition_parts_place",
+                    "valid": true,
+                    "unique": true,
+                    "primary": false,
+                    "definition": "CREATE UNIQUE INDEX item_composition_parts_place ON public.item_composition_parts USING btree (composition_id, \"position\")"
+                }
+            ],
+            "constraints": [
+                {
+                    "name": "item_composition_parts_component_item_id_component_variant_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "component_item_id",
+                        "component_variant_id"
+                    ],
+                    "onDelete": "NO ACTION",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (component_item_id, component_variant_id) REFERENCES item_variants(item_id, id)",
+                    "references": {
+                        "table": "item_variants",
+                        "schema": "public",
+                        "columns": [
+                            "item_id",
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
+                },
+                {
+                    "name": "item_composition_parts_composition_id_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "composition_id"
+                    ],
+                    "onDelete": "CASCADE",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (composition_id) REFERENCES item_compositions(id) ON DELETE CASCADE",
+                    "references": {
+                        "table": "item_compositions",
+                        "schema": "public",
+                        "columns": [
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
+                },
+                {
+                    "name": "item_composition_parts_item",
+                    "type": "unique",
+                    "columns": [
+                        "composition_id",
+                        "component_item_id",
+                        "component_variant_id"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "UNIQUE NULLS NOT DISTINCT (composition_id, component_item_id, component_variant_id)"
+                },
+                {
+                    "name": "item_composition_parts_pkey",
+                    "type": "primary key",
+                    "columns": [
+                        "id"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "PRIMARY KEY (id)"
+                },
+                {
+                    "name": "item_composition_parts_place",
+                    "type": "unique",
+                    "columns": [
+                        "composition_id",
+                        "position"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "UNIQUE (composition_id, \"position\")"
+                },
+                {
+                    "name": "item_composition_parts_position_check",
+                    "type": "check",
+                    "columns": [
+                        "position"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((\"position\" >= 0))"
+                },
+                {
+                    "name": "item_composition_parts_quantity_check",
+                    "type": "check",
+                    "columns": [
+                        "quantity"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK (((quantity > (0)::numeric) AND (quantity < ('1000000000000'::bigint)::numeric)))"
+                },
+                {
+                    "name": "item_composition_parts_waste_percent_check",
+                    "type": "check",
+                    "columns": [
+                        "waste_percent"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK (((waste_percent >= (0)::numeric) AND (waste_percent < (100)::numeric)))"
+                },
+                {
+                    "name": "item_composition_parts_workspace_id_component_item_id_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "workspace_id",
+                        "component_item_id"
+                    ],
+                    "onDelete": "NO ACTION",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (workspace_id, component_item_id) REFERENCES services(workspace_id, id)",
+                    "references": {
+                        "table": "services",
+                        "schema": "public",
+                        "columns": [
+                            "workspace_id",
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
+                },
+                {
+                    "name": "item_composition_parts_workspace_id_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "workspace_id"
+                    ],
+                    "onDelete": "CASCADE",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE",
+                    "references": {
+                        "table": "workspaces",
+                        "schema": "public",
+                        "columns": [
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
+                },
+                {
+                    "name": "system_columns_order",
+                    "type": "check",
+                    "columns": [
+                        "modified_datetime",
+                        "created_datetime"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((modified_datetime >= created_datetime))"
+                },
+                {
+                    "name": "system_company_present",
+                    "type": "check",
+                    "columns": [
+                        "company_id"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((company_id IS NOT NULL))"
+                }
+            ]
+        },
+        {
+            "kind": "table",
+            "name": "item_compositions",
+            "schema": "public",
+            "columns": [
+                {
+                    "name": "id",
+                    "type": "uuid",
+                    "default": "gen_random_uuid()",
+                    "notNull": true,
+                    "position": 1
+                },
+                {
+                    "name": "workspace_id",
+                    "type": "uuid",
+                    "notNull": true,
+                    "position": 2
+                },
+                {
+                    "name": "item_id",
+                    "type": "uuid",
+                    "notNull": true,
+                    "position": 3
+                },
+                {
+                    "name": "variant_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 4
+                },
+                {
+                    "name": "revision",
+                    "type": "integer",
+                    "notNull": true,
+                    "position": 5
+                },
+                {
+                    "name": "valid_from",
+                    "type": "date",
+                    "comment": "The business's day the revision was written; the highest revision counts.",
+                    "notNull": true,
+                    "position": 6
+                },
+                {
+                    "name": "created_datetime",
+                    "type": "timestamp with time zone",
+                    "default": "now()",
+                    "notNull": true,
+                    "position": 7
+                },
+                {
+                    "name": "modified_datetime",
+                    "type": "timestamp with time zone",
+                    "default": "now()",
+                    "notNull": true,
+                    "position": 8
+                },
+                {
+                    "name": "company_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 9
+                },
+                {
+                    "name": "site_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 10
+                },
+                {
+                    "name": "created_by_user",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 11
+                },
+                {
+                    "name": "modified_by_user",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 12
+                }
+            ],
+            "comment": "One revision of what an item, or one of its variants, is made of. Never edited: a change is the next revision.",
+            "indexes": [
+                {
+                    "name": "item_compositions_once",
+                    "valid": true,
+                    "unique": true,
+                    "primary": false,
+                    "definition": "CREATE UNIQUE INDEX item_compositions_once ON public.item_compositions USING btree (item_id, variant_id, revision) NULLS NOT DISTINCT"
+                },
+                {
+                    "name": "item_compositions_pkey",
+                    "valid": true,
+                    "unique": true,
+                    "primary": true,
+                    "definition": "CREATE UNIQUE INDEX item_compositions_pkey ON public.item_compositions USING btree (id)"
+                },
+                {
+                    "name": "item_compositions_workspace",
+                    "valid": true,
+                    "unique": false,
+                    "primary": false,
+                    "definition": "CREATE INDEX item_compositions_workspace ON public.item_compositions USING btree (workspace_id)"
+                }
+            ],
+            "constraints": [
+                {
+                    "name": "item_compositions_item_id_variant_id_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "item_id",
+                        "variant_id"
+                    ],
+                    "onDelete": "CASCADE",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (item_id, variant_id) REFERENCES item_variants(item_id, id) ON DELETE CASCADE",
+                    "references": {
+                        "table": "item_variants",
+                        "schema": "public",
+                        "columns": [
+                            "item_id",
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
+                },
+                {
+                    "name": "item_compositions_once",
+                    "type": "unique",
+                    "columns": [
+                        "item_id",
+                        "variant_id",
+                        "revision"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "UNIQUE NULLS NOT DISTINCT (item_id, variant_id, revision)"
+                },
+                {
+                    "name": "item_compositions_pkey",
+                    "type": "primary key",
+                    "columns": [
+                        "id"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "PRIMARY KEY (id)"
+                },
+                {
+                    "name": "item_compositions_revision_check",
+                    "type": "check",
+                    "columns": [
+                        "revision"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((revision >= 1))"
+                },
+                {
+                    "name": "item_compositions_workspace_id_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "workspace_id"
+                    ],
+                    "onDelete": "CASCADE",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE",
+                    "references": {
+                        "table": "workspaces",
+                        "schema": "public",
+                        "columns": [
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
+                },
+                {
+                    "name": "item_compositions_workspace_id_item_id_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "workspace_id",
+                        "item_id"
+                    ],
+                    "onDelete": "CASCADE",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (workspace_id, item_id) REFERENCES services(workspace_id, id) ON DELETE CASCADE",
+                    "references": {
+                        "table": "services",
+                        "schema": "public",
+                        "columns": [
+                            "workspace_id",
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
+                },
+                {
+                    "name": "system_columns_order",
+                    "type": "check",
+                    "columns": [
+                        "modified_datetime",
+                        "created_datetime"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((modified_datetime >= created_datetime))"
+                },
+                {
+                    "name": "system_company_present",
+                    "type": "check",
+                    "columns": [
+                        "company_id"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((company_id IS NOT NULL))"
+                }
+            ]
+        },
+        {
+            "kind": "table",
             "name": "item_dimension_values",
             "schema": "public",
             "columns": [
@@ -75235,9 +75806,23 @@
                     "comment": "The request of the last time the entry was sent for a decision.",
                     "notNull": false,
                     "position": 30
+                },
+                {
+                    "name": "reservation",
+                    "type": "uuid",
+                    "comment": "The booking of a place this event was made of, or the time made of that event; the booking lives on without it.",
+                    "notNull": false,
+                    "position": 31
                 }
             ],
             "indexes": [
+                {
+                    "name": "project_entries_by_hour",
+                    "valid": true,
+                    "unique": false,
+                    "primary": false,
+                    "definition": "CREATE INDEX project_entries_by_hour ON public.project_entries USING btree (workspace_id, at_time) WHERE (at_time IS NOT NULL)"
+                },
                 {
                     "name": "project_entries_by_item",
                     "valid": true,
@@ -75265,6 +75850,13 @@
                     "unique": true,
                     "primary": true,
                     "definition": "CREATE UNIQUE INDEX project_entries_pkey ON public.project_entries USING btree (id)"
+                },
+                {
+                    "name": "project_entries_reservation_once",
+                    "valid": true,
+                    "unique": true,
+                    "primary": false,
+                    "definition": "CREATE UNIQUE INDEX project_entries_reservation_once ON public.project_entries USING btree (reservation, project) WHERE (reservation IS NOT NULL)"
                 }
             ],
             "constraints": [
@@ -75578,6 +76170,41 @@
                     "validated": true,
                     "deferrable": false,
                     "definition": "CHECK (((quantity > (0)::numeric) AND (quantity < ('1000000000000'::bigint)::numeric) AND (scale(trim_scale(quantity)) <= 6)))"
+                },
+                {
+                    "name": "project_entries_reservation",
+                    "type": "check",
+                    "columns": [
+                        "reservation",
+                        "kind"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK (((reservation IS NULL) OR (kind = ANY (ARRAY['Event'::text, 'Time'::text]))))"
+                },
+                {
+                    "name": "project_entries_reservation_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "reservation"
+                    ],
+                    "onDelete": "SET NULL",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (reservation) REFERENCES reservations(id) ON DELETE SET NULL",
+                    "references": {
+                        "table": "reservations",
+                        "schema": "public",
+                        "columns": [
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
                 },
                 {
                     "name": "project_entries_review",
@@ -93418,6 +94045,14 @@
                     "type": "text",
                     "notNull": false,
                     "position": 81
+                },
+                {
+                    "name": "value_changes",
+                    "type": "jsonb",
+                    "comment": "For each value an item is saved with: when it was changed last (at) and by which account (by). Written by the database alone.",
+                    "default": "'{}'::jsonb",
+                    "notNull": true,
+                    "position": 82
                 }
             ],
             "indexes": [
@@ -118796,9 +119431,23 @@
                     "comment": "What the person wrote beside the cause of a loss; null without one.",
                     "notNull": false,
                     "position": 34
+                },
+                {
+                    "name": "composition_id",
+                    "type": "uuid",
+                    "comment": "The composition a sold component came from: written by the sales commands only, null for an item sold as itself.",
+                    "notNull": false,
+                    "position": 35
                 }
             ],
             "indexes": [
+                {
+                    "name": "stock_movements_composition_idx",
+                    "valid": true,
+                    "unique": false,
+                    "primary": false,
+                    "definition": "CREATE INDEX stock_movements_composition_idx ON public.stock_movements USING btree (composition_id) WHERE (composition_id IS NOT NULL)"
+                },
                 {
                     "name": "stock_movements_counter_receipt",
                     "valid": true,
@@ -118861,6 +119510,29 @@
                     "validated": true,
                     "deferrable": false,
                     "definition": "CHECK ((from_location_id <> to_location_id))"
+                },
+                {
+                    "name": "stock_movements_composition_id_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "composition_id"
+                    ],
+                    "onDelete": "NO ACTION",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (composition_id) REFERENCES item_compositions(id)",
+                    "references": {
+                        "table": "item_compositions",
+                        "schema": "public",
+                        "columns": [
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
                 },
                 {
                     "name": "stock_movements_counter_line_fkey",

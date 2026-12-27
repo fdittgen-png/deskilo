@@ -9,9 +9,14 @@
 // one is an alarm too.
 import 'package:flutter/services.dart' show rootBundle;
 
+import 'instance_grants.dart';
 import 'instance_policy_parser.dart';
 export 'instance_policy_parser.dart';
 
 /// The list as the app carries it.
 Future<Set<String>> loadInstancePoliciesAsset() async =>
     parseInstancePolicies(await rootBundle.loadString(instancePoliciesAssetPath));
+
+/// The rights of anon and authenticated as the app carries them.
+Future<Set<String>> loadInstanceGrantsAsset() async =>
+    parseInstanceGrants(await rootBundle.loadString(instanceGrantsAssetPath));

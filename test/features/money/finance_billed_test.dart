@@ -18,6 +18,7 @@ Map<String, dynamic> _row(
   String state = 'open',
   String issued = '2026-11-01T09:00:00Z',
   String? billedAs,
+  int? refundDue,
 }) => {
   'id': id,
   'workspace_id': workspace,
@@ -32,6 +33,7 @@ Map<String, dynamic> _row(
   'state': state,
   'still_due_cents': state == 'open' ? total : 0,
   'billed_as': ?billedAs,
+  'refund_due_cents': refundDue,
 };
 
 FinanceOverview _read(
@@ -66,6 +68,7 @@ void main() {
         'c1',
         subject: 'personal',
         total: -1500,
+        refundDue: 1500,
         issued: '2026-11-06T09:00:00Z',
       ),
     ]);

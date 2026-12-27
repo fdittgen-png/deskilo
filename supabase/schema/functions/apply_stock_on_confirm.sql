@@ -73,11 +73,10 @@ begin
       -- exactly what the charge says, from that place and the places inside it: less
       -- there refuses the confirmation (DKG03, naming what is there), never clips.
       -- The item is locked first, as every stock command does (no deadlock with a return)
+      perform public.sold_items_lock(new.workspace_id, jsonb_build_array(jsonb_build_object('item_id', v_service_id)), public.workspace_today(new.workspace_id));
       perform 1 from public.services s where s.id = v_service_id for update;
-      perform public.stock_apply_lines(new.workspace_id, new.actor_member_id, new.id, coalesce((
-          select jsonb_agg(jsonb_build_object('item_id', v_service_id, 'lot_id', x.lot_id, 'from', x.location_id,
-                                              'to', public.stock_place(new.workspace_id, 'customer'), 'quantity', x.quantity::text, 'expired_ack', true))
-            from public.stock_take_in_tree(new.workspace_id, v_service_id, v_main, v_qty) x), '[]'::jsonb),
+      perform public.stock_apply_lines(new.workspace_id, new.actor_member_id, new.id,
+        public.charge_goods_lines(new.workspace_id, v_service_id, v_main, v_qty),
         'sale', now(), jsonb_build_object('event_id', new.id), 'bridge');
     elsif not v_ledger then
       update public.services

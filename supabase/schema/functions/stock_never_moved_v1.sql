@@ -14,6 +14,7 @@ begin
       from public.services s
       left join public.item_variants v on v.workspace_id = s.workspace_id and v.item_id = s.id and v.active
      where s.workspace_id = p_workspace_id and s.stockable and s.active
+       and not exists (select 1 from public.item_composition_in_use(s.id, v.id, public.workspace_today(p_workspace_id)))
        -- goods that moved without naming a variant may have been any of them
        and not exists (select 1 from public.stock_movements m
                         where m.workspace_id = s.workspace_id and m.item_id = s.id

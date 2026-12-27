@@ -8,6 +8,7 @@ import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 /// How many reports the operator's list reads at a time.
 const int traceReportsPageSize = 50;
 
+/// One error report in the operator's list.
 class InstanceTraceReport {
   const InstanceTraceReport({
     required this.id,
@@ -18,8 +19,10 @@ class InstanceTraceReport {
     required this.stack,
     this.schemaVersion,
     this.failureCode,
+    this.source,
   });
 
+  /// One row of the installation's answer.
   factory InstanceTraceReport.fromJson(Map<String, Object?> json) {
     final r = JsonReader.of(json, context: 'instance_trace_reports_v1');
     return InstanceTraceReport(
@@ -30,6 +33,7 @@ class InstanceTraceReport {
       platform: r.string('platform'),
       failureType: r.string('failure_type'),
       failureCode: r.stringOrNull('failure_code'),
+      source: r.stringOrNull('source'),
       stack: r.stringOr('stack'),
     );
   }
@@ -43,6 +47,10 @@ class InstanceTraceReport {
   /// Where in the app and what kind (`money/StateError`).
   final String failureType;
   final String? failureCode;
+
+  /// The program's own name for what failed (`myStatementProvider`), or null:
+  /// an older app sends none, and an older installation keeps none.
+  final String? source;
 
   /// Redacted by the app before it was sent.
   final String stack;

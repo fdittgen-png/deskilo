@@ -21,6 +21,7 @@ import '../../features/events/providers/waiting_bookings.dart';
 import '../../features/plan/domain/level.dart';
 import '../../features/plan/providers/floor_plan_providers.dart';
 import '../../features/reservations/domain/reservation.dart';
+import '../../features/reservations/presentation/widgets/booking_range_text.dart';
 import '../../features/reservations/presentation/widgets/my_reservations_layout.dart' show myReservationStatusWords;
 import '../../features/reservations/providers/reservation_providers.dart';
 import '../../features/workspace/providers/workspace_providers.dart';
@@ -59,7 +60,7 @@ class TodayBookingsCard extends ConsumerWidget {
       for (final b in bookings.value ?? const <Reservation>[]) // empty-ok: a failed read shows the banner below
         if (b.held && b.endsAt.isAfter(now)) b,
     ]..sort((a, b) => a.startsAt.compareTo(b.startsAt));
-    final format = appFormatOf(context);
+    final format = businessClockFormatOf(context);
     final who = names.value ?? const <String, String>{}; // empty-ok: a failed read shows the banner below
     return Card(
       key: const ValueKey('overview-today-bookings'),
@@ -93,7 +94,8 @@ class TodayBookingsCard extends ConsumerWidget {
                   subtitle: Text(
                     [
                       places.label(b.seatId ?? b.deskId ?? b.officeId ?? b.levelId ?? ''),
-                      '${format.time(b.startsAt)} – ${format.time(b.endsAt)}',
+                      bookingRangeText(context, format, l10n, b.startsAt, b.endsAt),
+                      if (!b.startsAt.isAfter(now)) l10n.overviewTodayOngoing,
                       myReservationStatusWords(l10n, b.status,
                           waiting: ref.watch(waitingBookingIdsProvider).contains(b.id)),
                     ].where((p) => p.trim().isNotEmpty).join(' · '),

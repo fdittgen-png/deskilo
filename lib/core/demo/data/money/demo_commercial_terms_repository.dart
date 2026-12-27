@@ -7,12 +7,15 @@ import 'package:deskilo/features/money/domain/service_item.dart';
 import 'package:deskilo/features/money/domain/subscription_levels.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 
+import '../../../failure/item_column.dart';
+import '../../../failure/moved_value.dart';
 import '../../../text/collation.dart';
 import '../../dataset/demo_dataset_domain.dart' show EventAction, EventStatus, EventType, WorkspaceEvent;
 import '../demo_money.dart';
 import '../demo_stock_ledger.dart';
 import '../demo_stock_registry.dart';
 import '../demo_workspace_domain.dart';
+import 'demo_issuing.dart' show demoActorOf;
 
 /// #2591 — the demo's fee bands, levels, services, packages and negotiations,
 /// answered from one space's in-memory money store ([DemoMoney]);
@@ -21,6 +24,9 @@ class DemoCommercialTerms implements CommercialTermsRepository {
   DemoCommercialTerms(this._m);
 
   final DemoMoney _m;
+
+  /// When each value of an item was changed last and by whom, by item and column.
+  final Map<String, Map<String, ({DateTime at, String? by})>> _changes = {};
 
   @override
   Future<List<FeeBand>> fetchFeeBands(String workspaceId) async =>
@@ -131,30 +137,53 @@ class DemoCommercialTerms implements CommercialTermsRepository {
     String? name,
     int? priceCents,
     String? vatRateId,
-  }) => updateService(serviceId, ServiceChange(name: name, priceCents: priceCents, vatRateId: vatRateId, active: on));
+  }) => updateService(
+    _m.services[_at(serviceId)],
+    ServiceChange(name: name, priceCents: priceCents, vatRateId: vatRateId, active: on),
+  );
+
+  /// Where the service [serviceId] stands in the store.
+  int _at(String serviceId) {
+    final i = _m.services.indexWhere((s) => s.id == serviceId);
+    return i < 0 ? throw StateError('unknown service') : i;
+  }
 
   @override
-  Future<ServiceItem> updateService(String serviceId, ServiceChange change) async {
-    final i = _m.services.indexWhere((s) => s.id == serviceId);
-    if (i < 0) throw StateError('unknown service');
-    final d = change.details ?? ServiceDetails.of(_m.services[i]);
-    final updated = _m.services[i].copyWith(
-      description: d.description,
-      durationMinutes: d.durationMinutes,
-      category: d.category,
-      categoryId: d.categoryId,
-      isPublic: d.isPublic,
-      offerTerms: d.offerTerms, // #2833
-      supplyClass: change.supplyClass ?? _m.services[i].supplyClass,
-      session: change.session ?? _m.services[i].session, // #3630
-      promotion: change.promotion ?? _m.services[i].promotion, // #4681
-      name: change.name ?? _m.services[i].name,
-      priceCents: change.priceCents ?? _m.services[i].priceCents,
-      active: change.active ?? _m.services[i].active,
-      vatRateId: change.vatRateId ?? _m.services[i].vatRateId,
+  Future<ServiceItem> updateService(ServiceItem seen, ServiceChange change) async {
+    final i = _at(seen.id);
+    final values = changedServiceValues(seen, change);
+    final moved = movedServiceValues(_m.services[i], values);
+    if (moved.isNotEmpty) {
+      throw ServiceChangedMeanwhile([for (final column in moved) _moved(_m.services[i], column, values)]);
+    }
+    final label = change.details?.category;
+    // the label is the category's own on the server; this store keeps it beside the id
+    final stored = label == null || label == seen.category ? _m.services[i] : _m.services[i].copyWith(category: label);
+    if (values.changed.isEmpty) return _m.services[i] = stored;
+    final by = demoActorOf(_m);
+    final now = serviceSavedValues(stored);
+    (_changes[seen.id] ??= {}).addAll({
+      for (final MapEntry(:key, :value) in values.changed.entries)
+        if (now[key] != value) key: (at: _m.clock(), by: by),
+    });
+    return _m.services[i] = serviceWithValues(stored, values.changed);
+  }
+
+  /// What the refusal says of the [column] of [stored] that is not what [values] was seen with.
+  MovedValue _moved(ServiceItem stored, String column, ServiceValues values) {
+    final last = _changes[stored.id]?[column];
+    return MovedValue(
+      column: column,
+      seen: values.seen[column],
+      now: serviceSavedValues(stored)[column],
+      label: switch (column) {
+        ItemColumn.vatRate => _m.vatRates.where((r) => r.id == stored.vatRateId).firstOrNull?.label,
+        ItemColumn.category when stored.category.isNotEmpty => stored.category,
+        _ => null,
+      },
+      changedAt: last?.at,
+      changedBy: last?.by,
     );
-    _m.services[i] = updated;
-    return updated;
   }
 
   @override

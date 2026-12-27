@@ -642,6 +642,8 @@ Ein Satz ändert sich ab einem bestimmten Datum. Frühere Leistungen behalten de
 
 Sie möchten die Umsatzsteuer eines Zeitraums aus Ihren Rechnungen und Zahlungseingängen berechnet haben, bereit zur Abgabe beim Finanzamt oder zur Übergabe an Ihre Buchhaltung. Wer die Finanzen lesen darf, öffnet die Seite, liest die Erklärungen und exportiert ihre Dateien; nur der Eigentümer erstellt und reicht eine Erklärung ein.
 
+Was Sie an der Kasse verkaufen, steht noch nicht in den Zahlen der Meldung. Die Seite sagt, wie viele Verkäufe und Korrekturen des Zeitraums fehlen und wie hoch ihre Summe ist; **Tagesberichte öffnen** zeigt die Zahlen für Ihre Bücher.
+
 <p><img src="images/user-money-vat-declaration.de.jpg" width="280"></p>
 
 **Schritte**
@@ -1167,6 +1169,10 @@ Sie legen ein Projekt für einen Kunden an, erfassen die Arbeit daran und sehen,
 - Tippen Sie im Tab **Arbeit** auf **+ Zeit**, **+ Verkauf**, **+ Einkauf**, **+ Person** oder **+ Termin**. Das Projekt ist schon gewählt. Mitten am Tag tippen Sie im [Kalender](app:/calendar) auf eine Arbeit: Das Projekt dazu öffnet sich in diesem Tab, dort, wo diese Arbeit steht.
 - **Wer was macht.** Sobald das Unternehmen mehrere aktive Mitglieder hat, steht bei einem Termin und bei einer Zeit, wer sie macht. Bei einem offenen Termin, den niemand macht, steht **noch niemand**. Im Formular heißt das Feld **Wer macht es**; mit **Zuweisen** geben Sie einen Termin jemand anderem.
 - **Erledigt** hält bei einem Termin den Tag fest, an dem er erledigt wurde; **Wieder öffnen** nimmt das zurück.
+- **Platz reservieren.** Im Tab **Arbeit** öffnet **Platz reservieren** die [Buchungsseite](help:user.reserve.book) für das Projekt. Wählen Sie Platz und Zeit wie immer. Sobald die Buchung gilt, zeigt das Projekt einen Termin mit ihrem Tag und ihren Zeiten. **Ohne das Projekt buchen** macht nur eine Buchung. Die Schaltfläche ist da, solange Buchungen eingeschaltet sind und Sie buchen dürfen.
+- **Eine Buchung, ein Termin.** Ein Termin mit reserviertem Platz nimmt Tag und Zeiten aus der Buchung: Ändern Sie sie dort, mit **Buchung öffnen**. Wird die Buchung storniert, bleibt der Termin und sagt es. Entfernen Sie den Termin, bleibt die Buchung. Wer die Buchung nicht sehen darf, liest nur **Ein Platz ist reserviert**.
+- **Eine Buchung ohne Projekt.** Hat eine Buchung auf eine Entscheidung gewartet oder kam sie nicht ins Projekt, steht sie unter **Buchungen ohne Projekt**. **Diese Buchung mit dem Projekt verknüpfen** macht daraus den Termin, einmal, auch wenn Sie öfter tippen.
+- **Schon belegt?** Geben Sie einen Termin zu einer Uhrzeit ein, zu der die Person andere Arbeit hat, zeigt das Formular **Auch geplant** mit dieser Arbeit. Das ist ein Hinweis; Sie können trotzdem speichern.
 - Im Tab **Team** nehmen Sie mit **Ins Team aufnehmen** ein Mitglied oder einen Lieferanten auf, mit der Aufgabe im Projekt. Ein Lieferant bekommt dadurch kein Konto. Wer bestellen darf, beginnt auf der Karte eines Lieferanten eine **Neue Bestellung**; der Lieferant und das Projekt sind schon gewählt.
 - **Der Satz eines Mitglieds.** Solange **Zeit der Mitglieder** eingeschaltet ist, [erfassen die Mitglieder des Teams ihre Zeit selbst](help:user.invoicing.project-time). Im Tab **Team** legen Sie mit **Satz festlegen** fest, zu welchem Preis eine Stunde von ihnen berechnet wird. Ohne Satz kann ein Mitglied keine Zeit erfassen; ein neuer Satz gilt nur für Zeit, die danach erfasst wird.
 - **Zeit, die wartet.** Im Tab **Arbeit** steht unter **Wartet auf eine Entscheidung** die Zeit von Mitgliedern, die noch niemand angenommen hat oder die an sie zurückging. Sie zählt in keiner Summe und kommt auf keine Rechnung. Solange Zeit wartet, lässt sich das Projekt nicht abschließen: Wer entscheiden darf, nimmt sie unter [Ereignisse](app:/events) an oder lehnt sie ab.
@@ -1219,6 +1225,7 @@ Ohne Timer tippen Sie neben **Meine Zeit** auf **Zeit erfassen** und füllen das
 - **Verwerfen** entfernt eine Zeit, die Sie nicht gespeichert haben, endgültig.
 - **Bevor Sie speichern.** Niemand sonst sieht die Zeit, und sie zählt nicht.
 - **Wer erfassen kann.** **Zeit** steht im Menü, solange **Zeit der Mitglieder** unter [Funktionen](app:/features) eingeschaltet ist, für alle mit dem Recht **Eigene Zeit auf Projekten erfassen**. Das Formular bietet die offenen Projekte an, deren Team Sie nennt. Sagt es, dass Ihr Satz fehlt, fragen Sie die Person, die das Projekt betreut.
+- **Ein Raum für Ihre Arbeit.** **Platz reservieren** auf der Seite **Zeit** öffnet die [Buchungsseite](help:user.reserve.book); Ihre Buchung steht danach unter **Meine Aufgaben**. **Diese Buchung mit einem Projekt verknüpfen** macht dasselbe für eine frühere Buchung. Zeit, die Sie daraus erfassen, nimmt Tag und Zeiten aus der Buchung.
 - **Was das Formular ablehnt.** Einen Tag, der erst kommt, einen Tag außerhalb der Projektdaten und mehr als 24 Stunden in einem Eintrag. Es sagt das am Feld, bevor etwas gesendet wird.
 - **Bis sie angenommen ist.** Unter **Meine Zeit** steht **Wartet auf eine Entscheidung**; mit **Zurücknehmen** holen Sie sie zurück. Auch eine abgelehnte Zeit und eine, auf die sieben Tage lang niemand antwortet, kommt zu Ihnen zurück: Dort steht **Zählt noch nicht: berichtigen oder entfernen**, mit dem Grund, wenn einer angegeben wurde. Tippen Sie auf **Berichtigen und erneut senden** oder auf **Entfernen**: Bis dahin zählt sie nicht.
 - **Angenommen** heißt: Die Zeit zählt für das Projekt, und Sie können sie nicht mehr ändern. Verlangt Ihr Betrieb keine Entscheidung, ist Ihre Zeit angenommen, sobald Sie sie speichern.
@@ -1282,7 +1289,8 @@ Sie öffnen eine Rechnung und sehen, wo sie steht, was geschah und das eine, was
 
 **Gut zu wissen**
 
-- **Per E-Mail** sendet die Rechnung an die Kontakt-E-Mail des Kunden, und **Erneut senden** sendet sie noch einmal. Eine vom Anbieter angenommene E-Mail beweist nicht, dass sie gelesen wurde.
+- **Per E-Mail** sendet die Rechnung an die Adresse in den Rechnungsdaten des Kunden. Steht dort keine, geht sie an die Adresse seines Kontos oder, bei einem Mitglied ohne Konto, an die im Profil, das Sie für es führen. **Erneut senden** sendet sie noch einmal, an die Adresse, die dann dort steht. Mahnungen gehen an dieselbe Adresse. Eine vom Anbieter angenommene E-Mail beweist nicht, dass sie gelesen wurde.
+- Sagt die Seite, dass der Kunde keine Adresse hat oder dass eine Adresse nicht vollständig ist, öffnet **E-Mail-Adresse eintragen** die Stelle, an der sie steht. Ein Kunde mit einem Konto pflegt seine Adresse selbst.
 - Von der Testseite geht die Rechnung an Sie, nicht an den Kunden, und die Seite sagt es vor dem Senden: siehe [Wofür ein Testspace da ist](help:user.advanced.test-space).
 - Ist sie angehalten, geht keine Mahnung hinaus, bis Sie sie freigeben.
 - Ersetzen oder Stornieren wird angeboten, solange der Rechnung nichts zugeordnet ist, **Den Rest abschreiben**, sobald ein Teil bezahlt wurde. Eine Rechnung wird nie bearbeitet.
@@ -1603,6 +1611,8 @@ Die Software Ihrer Steuerberatung kennt Ihre Journale unter eigenen Codes, und j
 
 Sie übergeben Ihrer Buchhaltung die Rechnungen und Zahlungen des Jahres.
 
+Was Sie an der Kasse verkaufen, steht noch nicht in diesen Dateien. Bevor Sie eine Datei wählen, sagt die App, wie viele Verkäufe fehlen und wie hoch ihre Summe ist; auch im Ordner für Ihr Steuerbüro steht es. Die Zahlen für die Bücher stehen im Tagesbericht.
+
 <p><img src="images/user-invoicing-accounting-export.de.jpg" width="280"></p>
 
 **Schritte**
@@ -1628,6 +1638,8 @@ Sie übergeben Ihrer Buchhaltung die Rechnungen und Zahlungen des Jahres.
 **Zielgruppe:** Inhaber · Abrechnungsadministrator:in
 
 Bevor Zahlen an Ihre Buchhaltung gehen, sehen Sie, ob ein Zeitraum aufgeht: was Kunden am Anfang schuldeten, was sich bewegt hat und was sie am Ende schulden.
+
+Was Sie an der Kasse verkaufen, wird hier noch nicht mitgeprüft. Neben dem Ergebnis steht, auch wenn alles aufgeht, wie viele Verkäufe fehlen und wie hoch ihre Summe ist; die Zahlen für die Bücher stehen im Tagesbericht.
 
 **Schritte**
 

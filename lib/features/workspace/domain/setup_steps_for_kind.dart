@@ -48,7 +48,8 @@ bool _needsPlaces(SetupStep step) {
 extension SetupStatusForKind on SetupStatus {
   /// This status without [ids] (the steps a business is not offered); the
   /// milestones are the server's own and stay as they are. The first goal
-  /// keeps the steps that are left, and goes when none is.
+  /// keeps the steps that are left, and goes when none is, unless the owner
+  /// chose it.
   SetupStatus withoutSteps(Set<String> ids) {
     final kept = [
       for (final s in steps)
@@ -57,7 +58,8 @@ extension SetupStatusForKind on SetupStatus {
     return SetupStatus(
       steps: kept,
       milestones: milestones,
-      firstGoal: firstGoal?.withStepsOf(kept),
+      goalChoices: goalChoices,
+      firstGoal: firstGoal?.withStepsOf(kept, kept: goalChoices.chosen),
     );
   }
 }

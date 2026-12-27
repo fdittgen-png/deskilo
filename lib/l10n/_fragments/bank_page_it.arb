@@ -10,5 +10,10 @@
   "bankPageChoose": "Importi un file o scelga un estratto: i suoi movimenti compaiono qui per essere assegnati.",
   "bankPageStatements": "Estratti importati",
   "bankNoticeMap": "Assegnare i suoi movimenti",
-  "bankPageBack": "Torna agli estratti"
+  "bankPageBack": "Torna agli estratti",
+  "bankWorkNone": "Non resta nulla da abbinare.",
+  "bankWorkStatementDone": "In questo estratto non resta nulla da abbinare.",
+  "bankWorkNext": "Prossimo: {statement}, {open, plural, one{{open} da trattare} other{{open} da trattare}}",
+  "bankWorkCompleted": "Estratti completati",
+  "bankLinesDone": "Trattati ({count, plural, one{{count}} other{{count}}})"
 }

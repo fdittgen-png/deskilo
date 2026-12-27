@@ -56,7 +56,7 @@ import 'project_assign.dart';
 import 'project_contacts.dart';
 import 'project_documents.dart';
 import 'project_editor.dart';
-import 'project_entry_card.dart' show confirmEntryRemoval;
+import 'project_entry_card.dart' show confirmEntryRemoval, projectBookingOpener;
 import 'project_figures.dart';
 import 'project_invoice_task.dart';
 import 'project_orders.dart';
@@ -191,7 +191,8 @@ class _ProjectRecordScreenState extends ConsumerState<ProjectRecordScreen> with 
   });
 
   Future<void> _remove(String w, ProjectEntry entry) async {
-    if (!await confirmEntryRemoval(context) || !mounted) return;
+    final booking = entry.booking, open = projectBookingOpener(ref, booking);
+    if (!await confirmEntryRemoval(context, booking: booking, open: open) || !mounted) return;
     await _busyWith(w, () async {
       final repo = ref.read(projectActionsProvider);
       if (!await _guarded('remove', () => repo.remove(w, entry))) return;
@@ -199,8 +200,7 @@ class _ProjectRecordScreenState extends ConsumerState<ProjectRecordScreen> with 
     });
   }
 
-  /// Opens the sales draft of [entry]: the issued invoice once there is one,
-  /// else the invoice editor over the draft.
+  /// Opens the sales draft of [entry]: the issued invoice once there is one, else the invoice editor over the draft.
   Future<void> _openDraft(String w, ProjectEntry entry) => _busyWith(w, () async {
     final repo = ref.read(projectActionsProvider);
     ProjectDraftOpening? draft;

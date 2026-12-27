@@ -10,5 +10,10 @@
   "bankPageChoose": "Importe un archivo o elija un extracto: sus movimientos aparecen aquí para asignarlos.",
   "bankPageStatements": "Extractos importados",
   "bankNoticeMap": "Asignar sus movimientos",
-  "bankPageBack": "Volver a los extractos"
+  "bankPageBack": "Volver a los extractos",
+  "bankWorkNone": "No queda nada por conciliar.",
+  "bankWorkStatementDone": "No queda nada por conciliar en este extracto.",
+  "bankWorkNext": "Siguiente: {statement}, {open, plural, one{{open} pendiente} other{{open} pendientes}}",
+  "bankWorkCompleted": "Extractos completados",
+  "bankLinesDone": "Tratados ({count, plural, one{{count}} other{{count}}})"
 }

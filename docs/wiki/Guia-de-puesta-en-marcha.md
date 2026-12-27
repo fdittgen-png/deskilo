@@ -61,7 +61,7 @@ En este capítulo:
 
 **Público:** Propietario · Copropietario
 
-Quiere que la aplicación se ajuste a su negocio antes de configurar nada. La aplicación hace esta pregunta cuando crea la empresa. Después está en el paso **Nombre, país y zona horaria** de la guía de configuración. La respuesta decide también su [primer objetivo](Guia-de-usuario#configurar-un-negocio-con-la-guía-de-configuración-de-la-aplicación).
+Quiere que la aplicación se ajuste a su negocio antes de configurar nada. La aplicación hace esta pregunta cuando crea la empresa. Después está en el paso **Nombre, país y zona horaria** de la guía de configuración. La respuesta sugiere también su [primer objetivo](Guia-de-usuario#configurar-un-negocio-con-la-guía-de-configuración-de-la-aplicación); puede elegir otro.
 
 <!-- image: setup-kind-choose -->
 
@@ -231,6 +231,8 @@ Usted quiere ver el conjunto antes de elegir nada. DesKilo agrupa sus funciones 
 **Público:** Propietario · Copropietario · Administrador/a
 
 La guía de configuración sigue en el menú, en **Configurar el espacio** > **Configurar el espacio**. Nombra el primer objetivo de su empresa y los pasos previos, dos como máximo, con una línea como «1 de 2 hechos». Solo estos hacen falta para empezar. Lo que puede esperar está en **Más tarde** y lo terminado, en **Hecho**. Una vez alcanzado el objetivo, su título desaparece. **Revisar y abrir** muestra qué está listo y qué queda por hacer. Véase [el primer objetivo de cada tipo de negocio](Guia-de-usuario#configurar-un-negocio-con-la-guía-de-configuración-de-la-aplicación).
+
+La guía dice también si esa primera reserva o factura es realmente posible. Una frase como **Ya puede recibir su primera reserva.** significa que DesKilo acaba de comprobarlo. Si no, la guía nombra lo único que falta, por ejemplo **Todas las clases están completas.**, con el botón a la página donde lo resuelve. **No se pudo comprobar** significa que nadie lo sabe por ahora, así que no es un sí: toque **Reintentar**. La misma frase está en el resumen y en **Revisar y abrir**.
 
 Usted quiere conocer el camino más corto hacia un espacio que se pueda reservar. La aplicación mantiene una lista de preparación llamada **Configuración de este espacio** y, en la pantalla Reservar, dice a los propietarios **Antes de que alguien pueda reservar aquí** qué falta.
 

@@ -770,6 +770,18 @@ abstract class AppLocalizations {
   /// **'Credit on account'**
   String get accountCredit;
 
+  /// The state of a credit note in a person's own activity: it was issued
+  ///
+  /// In en, this message translates to:
+  /// **'Credit note issued'**
+  String get accountCreditNoteIssued;
+
+  /// The state of a credit note in a person's own activity: it was voided
+  ///
+  /// In en, this message translates to:
+  /// **'Credit note voided'**
+  String get accountCreditNoteVoided;
+
   /// Account card hint shown when credit and open invoices coexist (#512)
   ///
   /// In en, this message translates to:
@@ -6123,6 +6135,12 @@ abstract class AppLocalizations {
   /// **'To clarify: {note}'**
   String bankLineToClarify(String note);
 
+  /// Heading above the movements of a bank statement that wait for nobody any more, below those still to do. The placeholder count is how many they are.
+  ///
+  /// In en, this message translates to:
+  /// **'Done ({count, plural, one{{count}} other{{count}}})'**
+  String bankLinesDone(int count);
+
   /// Why an invoice fits, inside a list of reasons.
   ///
   /// In en, this message translates to:
@@ -7430,6 +7448,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Undo this match?'**
   String get bankUnmatchTitle;
+
+  /// Bank statements page opened to match what is left: heading of the statements in which nothing is to do, below those with work.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed statements'**
+  String get bankWorkCompleted;
+
+  /// Button above the movements of a statement in which nothing is left: opens the next statement with work. The placeholder statement is its account and its days, open how many of its movements are to do.
+  ///
+  /// In en, this message translates to:
+  /// **'Next: {statement}, {open, plural, one{{open} to do} other{{open} to do}}'**
+  String bankWorkNext(String statement, int open);
+
+  /// Bank statements page opened to match what is left: no movement of any statement waits for a person any more.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing is left to match.'**
+  String get bankWorkNone;
+
+  /// Bank statements page, above the movements of a statement: none of them waits any more, but another statement may still have some.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing is left to match in this statement.'**
+  String get bankWorkStatementDone;
 
   /// the mandatory base role
   ///
@@ -11833,6 +11875,12 @@ abstract class AppLocalizations {
   /// **'This does not look like an e-mail address.'**
   String get billingCustomerEmailInvalid;
 
+  /// Why somebody who left was not kept as a customer: their data were erased with the membership.
+  ///
+  /// In en, this message translates to:
+  /// **'This person had their data erased when they left. They cannot be kept as a customer.'**
+  String get billingCustomerErased;
+
   /// the billing customers screen and editor (#4164)
   ///
   /// In en, this message translates to:
@@ -12120,6 +12168,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This customer changed since you opened it. Close it and open it again; nothing was saved.'**
   String get billingCustomerStale;
+
+  /// Why somebody was not kept as a customer: they have not left as a member yet.
+  ///
+  /// In en, this message translates to:
+  /// **'This person is still a member. They can be kept as a customer once they have left.'**
+  String get billingCustomerStillMember;
 
   /// the billing customers screen and editor (#4164)
   ///
@@ -25208,6 +25262,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No places saved on this device yet.'**
   String get discoveryNoSaved;
+
+  /// Discover: one line above the places of this installation when the list of the other installations could not be read.
+  ///
+  /// In en, this message translates to:
+  /// **'Places of other installations are missing at the moment.'**
+  String get discoveryOwnOnly;
 
   /// Shown as a tooltip in saved place button (directory).
   ///
@@ -41022,6 +41082,66 @@ abstract class AppLocalizations {
   /// **'Membership facts wait longer than a refresh period'**
   String get instanceDoctorFactBacklogTitle;
 
+  /// Detail: {names} lists the rights as table.column role right.
+  ///
+  /// In en, this message translates to:
+  /// **'{names}\n        No other installation has it. Write the migration that gives it, or take it back.'**
+  String instanceDoctorGrantsAdditionalDetail(String names);
+
+  /// Alarm: the server has a right no migration gives.
+  ///
+  /// In en, this message translates to:
+  /// **'A read or write right no migration gives'**
+  String get instanceDoctorGrantsAdditionalTitle;
+
+  /// Detail: number of rights.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 right, exactly the one the migrations give} other{{count} rights, exactly those the migrations give}}'**
+  String instanceDoctorGrantsMatchDetail(int count);
+
+  /// The read and write rights equal the migrations.
+  ///
+  /// In en, this message translates to:
+  /// **'Read and write rights match the migrations'**
+  String get instanceDoctorGrantsMatchTitle;
+
+  /// Detail: {names} lists the rights as table.column role right.
+  ///
+  /// In en, this message translates to:
+  /// **'{names}\n        The migrations give it and this server lacks it: a page that needs it is refused. A new migration gives it again.'**
+  String instanceDoctorGrantsMissingDetail(String names);
+
+  /// Alarm: the server lacks a right the migrations give.
+  ///
+  /// In en, this message translates to:
+  /// **'A read or write right is missing'**
+  String get instanceDoctorGrantsMissingTitle;
+
+  /// Detail: the expected list of rights is empty.
+  ///
+  /// In en, this message translates to:
+  /// **'the expected list is empty — assets/instance/grants.txt was not read, so the rights cannot be compared'**
+  String get instanceDoctorGrantsSkippedDetail;
+
+  /// The read and write rights could not be compared.
+  ///
+  /// In en, this message translates to:
+  /// **'Read and write rights not checked'**
+  String get instanceDoctorGrantsSkippedTitle;
+
+  /// Detail: no right was named.
+  ///
+  /// In en, this message translates to:
+  /// **'the server named no right at all, so nothing is known about them'**
+  String get instanceDoctorGrantsUnansweredDetail;
+
+  /// The server answered the question about the rights with nothing.
+  ///
+  /// In en, this message translates to:
+  /// **'The read and write rights were not answered'**
+  String get instanceDoctorGrantsUnansweredTitle;
+
   /// #3489 Detail of the alarm: a view readable by anon runs as its owner; {names} lists the objects.
   ///
   /// In en, this message translates to:
@@ -41159,6 +41279,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{probe} query failed'**
   String instanceDoctorProbeFailedTitle(String probe);
+
+  /// Doctor probe name: who may read or write a table or a column.
+  ///
+  /// In en, this message translates to:
+  /// **'Read and write rights'**
+  String get instanceDoctorProbeGrants;
 
   /// #3489 Doctor probe name: hardening.
   ///
@@ -50133,6 +50259,30 @@ abstract class AppLocalizations {
   /// **'Draft saved, but its prices could not be read back. Save it again before you go on.'**
   String get linePricesUnchecked;
 
+  /// Answer to lineSellsQuestion: the line sells goods
+  ///
+  /// In en, this message translates to:
+  /// **'Goods'**
+  String get lineSellsGoods;
+
+  /// Help under lineSellsQuestion
+  ///
+  /// In en, this message translates to:
+  /// **'Without an answer the invoice states neither goods nor services.'**
+  String get lineSellsHelp;
+
+  /// Question on a line typed freely of a quote, an order or an invoice: what the line sells
+  ///
+  /// In en, this message translates to:
+  /// **'Goods or service?'**
+  String get lineSellsQuestion;
+
+  /// Answer to lineSellsQuestion: the line sells a service
+  ///
+  /// In en, this message translates to:
+  /// **'Service'**
+  String get lineSellsService;
+
   /// Under the unit of a line whose service is sold in a unit the business does not offer
   ///
   /// In en, this message translates to:
@@ -50960,6 +51110,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'At least one site'**
   String get localSlotSite;
+
+  /// Invoice page: opens the customer's record, where the missing e-mail address is entered
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the e-mail address'**
+  String get mailAddressEnterAction;
+
+  /// Invoices and reminders by e-mail: what is typed as the customer's address cannot be one
+  ///
+  /// In en, this message translates to:
+  /// **'The address {address} is not complete'**
+  String mailAddressIncomplete(String address);
+
+  /// Invoice page: the customer signs in, so nobody else enters their e-mail address
+  ///
+  /// In en, this message translates to:
+  /// **'The customer keeps their e-mail address themselves, in their own account'**
+  String get mailAddressOwnAccount;
 
   /// #3774 e-mail refusals: mailRefusalInvalid
   ///
@@ -57477,6 +57645,78 @@ abstract class AppLocalizations {
   /// **'{free}/{total}'**
   String monthFreeCount(int free, int total);
 
+  /// In movedValueSentence: whether the item is active.
+  ///
+  /// In en, this message translates to:
+  /// **'{on, select, yes{active} other{not active}}'**
+  String movedValueActive(String on);
+
+  /// After movedValueSentence: who changed the value and when.
+  ///
+  /// In en, this message translates to:
+  /// **'Changed by {name} on {date}.'**
+  String movedValueBy(String name, String date);
+
+  /// Button: save what the person typed over the value stored now.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep mine'**
+  String get movedValueKeep;
+
+  /// In movedValueSentence: no value.
+  ///
+  /// In en, this message translates to:
+  /// **'empty'**
+  String get movedValueNone;
+
+  /// Note under a field: the value stored now and the one the form showed.
+  ///
+  /// In en, this message translates to:
+  /// **'{what} is {now} now, you saw {seen}.'**
+  String movedValueSentence(String what, String now, String seen);
+
+  /// In movedValueSentence: the business's standard VAT rate.
+  ///
+  /// In en, this message translates to:
+  /// **'the standard rate'**
+  String get movedValueStandardRate;
+
+  /// In movedValueSentence: how a switch stands.
+  ///
+  /// In en, this message translates to:
+  /// **'{on, select, yes{on} other{off}}'**
+  String movedValueSwitch(String on);
+
+  /// Button: put the value stored now into the field.
+  ///
+  /// In en, this message translates to:
+  /// **'Take {value}'**
+  String movedValueTake(String value);
+
+  /// Button: put the longer text stored now into the field.
+  ///
+  /// In en, this message translates to:
+  /// **'Take the text stored now'**
+  String get movedValueTakeText;
+
+  /// What of an item somebody else changed, as the first words of movedValueSentence.
+  ///
+  /// In en, this message translates to:
+  /// **'{field, select, name{The name} price_cents{The price} active{The item} vat_rate_id{The VAT rate} description{The description} duration_minutes{The duration in minutes} category_id{The category} other{“{label}”}}'**
+  String movedValueWhat(String field, String label);
+
+  /// After movedValueSentence, when it is not known who changed it.
+  ///
+  /// In en, this message translates to:
+  /// **'Changed on {date}.'**
+  String movedValueWhen(String date);
+
+  /// Above the changed values that have no field in this form.
+  ///
+  /// In en, this message translates to:
+  /// **'Somebody else changed this in the meantime'**
+  String get movedValuesTitle;
+
   /// Shown as a title in my badge tile (workspace).
   ///
   /// In en, this message translates to:
@@ -60971,8 +61211,14 @@ abstract class AppLocalizations {
   /// Overview, under the first lines of what needs the person: the button that opens the whole list, with its number of lines
   ///
   /// In en, this message translates to:
-  /// **'{count, plural, one{All ({count})} other{All ({count})}}'**
+  /// **'{count, plural, one{View the list} other{View all {count}}}'**
   String overviewAttentionAll(int count);
+
+  /// Overview, above the first lines of what needs the person, while some are left out: how many tasks are shown of how many
+  ///
+  /// In en, this message translates to:
+  /// **'Showing {shown, plural, one{{shown}} other{{shown}}} of {count, plural, one{{count} task} other{{count} tasks}}'**
+  String overviewAttentionShown(int shown, int count);
 
   /// The figures on memberships, places and passes, and the lists behind them
   ///
@@ -61235,7 +61481,7 @@ abstract class AppLocalizations {
   /// #2580 overview: how many requests wait in the whole space, beside the list of what waits on this person. Shown only when at least one waits.
   ///
   /// In en, this message translates to:
-  /// **'{count, plural, one{1 request waits on a decision in the space.} other{{count} requests wait on a decision in the space.}}'**
+  /// **'{count, plural, one{Whole space: 1 request waits on a decision, by you or by others.} other{Whole space: {count} requests wait on a decision, by you or by others.}}'**
   String overviewPendingInSpace(int count);
 
   /// The figures on memberships, places and passes, and the lists behind them
@@ -61351,6 +61597,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No more bookings today.'**
   String get overviewTodayNoBookings;
+
+  /// Overview, Today's bookings: a booking that has started and is not over yet, beside its time
+  ///
+  /// In en, this message translates to:
+  /// **'Ongoing'**
+  String get overviewTodayOngoing;
 
   /// #4935 a booking whose member's name is not known to the reader
   ///
@@ -66996,6 +67248,23 @@ abstract class AppLocalizations {
   /// **'Meanwhile somebody else changed: {fields}. Nothing was saved; what you typed is still here.'**
   String projectsAlsoChanged(String fields);
 
+  /// Under the hour of an event: project work the person already has at that hour
+  ///
+  /// In en, this message translates to:
+  /// **'Also planned: {work}, {from} to {until}'**
+  String projectsAlsoPlanned(String work, String from, String until);
+
+  /// Under the hour of an event: the first of several pieces of project work the person already has then, and how many more
+  ///
+  /// In en, this message translates to:
+  /// **'{more, plural, one{Also planned: {work}, {from} to {until}, and {more} more} other{Also planned: {work}, {from} to {until}, and {more} more}}'**
+  String projectsAlsoPlannedMore(
+    String work,
+    String from,
+    String until,
+    int more,
+  );
+
   /// Shown under a project amount field whose value is not a positive amount, or has more decimals than the currency; decimals is how many it may have.
   ///
   /// In en, this message translates to:
@@ -67025,6 +67294,114 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Billable'**
   String get projectsBillable;
+
+  /// State of an event whose booking was cancelled; the event stays.
+  ///
+  /// In en, this message translates to:
+  /// **'The booking of the place was cancelled'**
+  String get projectsBookingCancelled;
+
+  /// State of an event whose person is at the reserved place.
+  ///
+  /// In en, this message translates to:
+  /// **'Checked in at the reserved place'**
+  String get projectsBookingCheckedIn;
+
+  /// State of an event whose reserved place was used and left.
+  ///
+  /// In en, this message translates to:
+  /// **'The reserved place was used'**
+  String get projectsBookingCompleted;
+
+  /// Why a booking was not linked to a project.
+  ///
+  /// In en, this message translates to:
+  /// **'The booking was cancelled or is no longer there.'**
+  String get projectsBookingGone;
+
+  /// Button on such a booking on the page Time; a choice of projects may follow.
+  ///
+  /// In en, this message translates to:
+  /// **'Link this booking to a project'**
+  String get projectsBookingLink;
+
+  /// Button on such a booking on the page of one project.
+  ///
+  /// In en, this message translates to:
+  /// **'Link this booking to the project'**
+  String get projectsBookingLinkHere;
+
+  /// Said of an event whose booking has other times than the event; state is what is said of the booking, such as A place is reserved.
+  ///
+  /// In en, this message translates to:
+  /// **'{state}. The booking has other times now.'**
+  String projectsBookingMoved(String state);
+
+  /// Why a booking was not linked to a project.
+  ///
+  /// In en, this message translates to:
+  /// **'You may not book places in this business.'**
+  String get projectsBookingNotAllowed;
+
+  /// Why a booking was not linked to a project.
+  ///
+  /// In en, this message translates to:
+  /// **'You are not on the team of this project.'**
+  String get projectsBookingNotOnTeam;
+
+  /// Why a booking was not linked to a project.
+  ///
+  /// In en, this message translates to:
+  /// **'The booking belongs to somebody else.'**
+  String get projectsBookingNotYours;
+
+  /// Heading over standing bookings that belong to no project yet.
+  ///
+  /// In en, this message translates to:
+  /// **'Bookings without a project'**
+  String get projectsBookingOffers;
+
+  /// Button that opens the booking an event was made of.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the booking'**
+  String get projectsBookingOpen;
+
+  /// Why a booking was not linked to a project.
+  ///
+  /// In en, this message translates to:
+  /// **'The booking lies outside the dates of the project.'**
+  String get projectsBookingOutside;
+
+  /// Name of an event made of a booking whose place has no name.
+  ///
+  /// In en, this message translates to:
+  /// **'Reserved place'**
+  String get projectsBookingPlace;
+
+  /// State of an event that was made of a booking of a place.
+  ///
+  /// In en, this message translates to:
+  /// **'A place is reserved'**
+  String get projectsBookingReserved;
+
+  /// In the question before an event made of a booking is removed.
+  ///
+  /// In en, this message translates to:
+  /// **'The booking of the place stays. It is cancelled only on the booking itself.'**
+  String get projectsBookingStays;
+
+  /// In the form that makes time of an event with a booking: why its day, hour and length cannot be changed.
+  ///
+  /// In en, this message translates to:
+  /// **'The day and the times come from the booking. Change them there.'**
+  String get projectsBookingTimes;
+
+  /// Why a booking was not linked to a project.
+  ///
+  /// In en, this message translates to:
+  /// **'The booking still waits for a decision.'**
+  String get projectsBookingUndecided;
 
   /// A figure of a project: what was done, against its budget.
   ///
@@ -67751,6 +68128,42 @@ abstract class AppLocalizations {
   /// **'Required'**
   String get projectsRequired;
 
+  /// Button on a project and on the page Time that opens the booking of a place for the project.
+  ///
+  /// In en, this message translates to:
+  /// **'Reserve space'**
+  String get projectsReserve;
+
+  /// Line above the booking page while a place is booked for a project.
+  ///
+  /// In en, this message translates to:
+  /// **'For {project}: your booking becomes an event there.'**
+  String projectsReserveFor(String project);
+
+  /// Said when the place was booked but the event could not be filed on the project; reason is a whole sentence.
+  ///
+  /// In en, this message translates to:
+  /// **'Your booking stands, but it is not on the project yet. {reason}'**
+  String projectsReserveKept(String reason);
+
+  /// Button that books without the project.
+  ///
+  /// In en, this message translates to:
+  /// **'Book without the project'**
+  String get projectsReserveLeave;
+
+  /// Said after booking a repeat for a project.
+  ///
+  /// In en, this message translates to:
+  /// **'Several bookings were made. Link the ones you need from the project or the page Time.'**
+  String get projectsReserveSeries;
+
+  /// Said after booking for a project when the booking awaits a decision.
+  ///
+  /// In en, this message translates to:
+  /// **'The booking waits for a decision. Once it stands, the project and the page Time offer to link it.'**
+  String get projectsReserveWaits;
+
   /// Button that opens the supplier bill made from a project entry.
   ///
   /// In en, this message translates to:
@@ -68182,6 +68595,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Public profile'**
   String get publicProfileTitle;
+
+  /// A public page whose read the installation refused; beside it stands Try again. No administrator of a workspace can change it.
+  ///
+  /// In en, this message translates to:
+  /// **'This installation does not answer this question at the moment.'**
+  String get publicReadRefused;
 
   /// #3615 outcome: the document was approved
   ///
@@ -73218,6 +73637,36 @@ abstract class AppLocalizations {
   /// **'Choose each day of the week once.'**
   String get refusalClassWeekdays;
 
+  /// A sale of an item made of others was refused because what is missing of a component is there but past its date
+  ///
+  /// In en, this message translates to:
+  /// **'Too little {component} is still within its date, and expired goods are never sold. Nothing was sold or taken out of stock.'**
+  String refusalComponentExpired(String component);
+
+  /// A sale of an item made of others was refused because a component is tracked piece by piece and nobody can name its pieces there
+  ///
+  /// In en, this message translates to:
+  /// **'{component} is tracked piece by piece, and its pieces cannot be named inside an item made of others. Sell {component} on a line of its own. Nothing was sold or taken out of stock.'**
+  String refusalComponentPieces(String component);
+
+  /// A sale of an item made of others was refused because a component is short, when the quantities are not told
+  ///
+  /// In en, this message translates to:
+  /// **'There is not enough {component} for this sale. Nothing was sold or taken out of stock.'**
+  String refusalComponentShort(String component);
+
+  /// A sale of an item made of others was refused: the component that is short, how much of it there is, how much the sale needs
+  ///
+  /// In en, this message translates to:
+  /// **'Not enough {component}: {held} there, {asked} needed. Nothing was sold or taken out of stock.'**
+  String refusalComponentShortBy(String component, String held, String asked);
+
+  /// A sale of an item made of others was refused because the unit a component is counted in has lost its conversion
+  ///
+  /// In en, this message translates to:
+  /// **'The quantity of {component} can no longer be converted into the unit it is stocked in. Add the conversion on the page of {component}, then sell again.'**
+  String refusalComponentUnit(String component);
+
   /// #4367 setting label/hint or refusal
   ///
   /// In en, this message translates to:
@@ -75099,7 +75548,7 @@ abstract class AppLocalizations {
   /// #3673 reminders by e-mail: reminderEmailTo
   ///
   /// In en, this message translates to:
-  /// **'To {recipient}, the contact e-mail of the customer\'s profile'**
+  /// **'To {recipient}, the customer\'s e-mail address'**
   String reminderEmailTo(String recipient);
 
   /// #3673 reminders by e-mail: reminderEmailUnconfirmed
@@ -80863,7 +81312,7 @@ abstract class AppLocalizations {
   /// Time of members on projects: searchWordsMemberTime.
   ///
   /// In en, this message translates to:
-  /// **'timesheet, hours worked, record hours, my hours, timer, stopwatch, start and stop'**
+  /// **'timesheet, hours worked, record hours, my hours, timer, stopwatch, start and stop, reserve a room for a project, link a booking'**
   String get searchWordsMemberTime;
 
   /// never shown: everyday words, separated by commas, that lead the search to the page of the items, where an item is said to be sold, bought or free of charge; words a person would type, not a translation
@@ -80877,6 +81326,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'arrive early'**
   String get searchWordsSettingBookingCheckInLeewayMinutes;
+
+  /// words a person types who looks for the setting business.first_goal, separated by commas
+  ///
+  /// In en, this message translates to:
+  /// **'first goal, setup, get started, where to begin'**
+  String get searchWordsSettingBusinessFirstGoal;
 
   /// never shown: everyday words, separated by commas, that lead the search to the setting "Hours shown"; words a person would type, not a translation
   ///
@@ -86613,6 +87068,18 @@ abstract class AppLocalizations {
   /// **'Add and check in'**
   String get sessionWalkInSubmit;
 
+  /// the choice none of the setting business.first_goal: the setup guide names no goal
+  ///
+  /// In en, this message translates to:
+  /// **'No goal any more'**
+  String get settingChoiceBusinessFirstGoalNone;
+
+  /// the empty choice of the setting business.first_goal: the goal the kind of the business suggests
+  ///
+  /// In en, this message translates to:
+  /// **'What suits the kind of business'**
+  String get settingChoiceBusinessFirstGoalSuggested;
+
   /// calendar: calendar.ask_before
   ///
   /// In en, this message translates to:
@@ -87164,6 +87631,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Length of the stay booked on the spot with a badge or a space code on a minute grid.'**
   String get settingHintBookingWalkUpWindowMinutes;
+
+  /// what the setting business.first_goal does
+  ///
+  /// In en, this message translates to:
+  /// **'Where the setup leads you, for example to the first invoice or the first quote. A goal whose function is off waits; until then the suggestion counts.'**
+  String get settingHintBusinessFirstGoal;
 
   /// Settings editor: the hint under the business kind setting (#3549).
   ///
@@ -88442,6 +88915,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'A stay taken on the spot lasts'**
   String get settingLabelBookingWalkUpWindowMinutes;
+
+  /// the name of the setting business.first_goal
+  ///
+  /// In en, this message translates to:
+  /// **'What to do first'**
+  String get settingLabelBusinessFirstGoal;
 
   /// Settings editor: the label of the setting that says what kind of business the workspace is (#3549).
   ///
@@ -90681,12 +91160,6 @@ abstract class AppLocalizations {
   /// **'Open the roles'**
   String get setupEmployeesRoles;
 
-  /// Heading of the setup guide while nobody has booked a place, a class or an appointment yet.
-  ///
-  /// In en, this message translates to:
-  /// **'Take the first booking'**
-  String get setupFirstGoalBooking;
-
   /// The one counter of the setup guide, under its heading: how many of the one or two steps before the first goal are done. Both numbers are figures read as values. [not a count: done, total]
   ///
   /// In en, this message translates to:
@@ -90704,6 +91177,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Send your first invoice'**
   String get setupFirstGoalInvoice;
+
+  /// Setup: the first goal, sending a quote.
+  ///
+  /// In en, this message translates to:
+  /// **'Send your first quote'**
+  String get setupFirstGoalQuote;
+
+  /// Setup: the first goal, recording time on a project.
+  ///
+  /// In en, this message translates to:
+  /// **'Record your first time'**
+  String get setupFirstGoalTime;
 
   /// The setup banner as one text, where it has no title: the first goal, such as Send your first invoice, then how far the business is, such as 1 of 2 done and the next step.
   ///
@@ -90723,6 +91208,48 @@ abstract class AppLocalizations {
   /// **'Because your goal is {milestone}.'**
   String setupGoalBecause(String milestone);
 
+  /// Setup: the first appointment can be taken now.
+  ///
+  /// In en, this message translates to:
+  /// **'You can take your first appointment.'**
+  String get setupGoalCanAppointment;
+
+  /// Setup: the first booking of a class can be taken now.
+  ///
+  /// In en, this message translates to:
+  /// **'You can take your first class booking.'**
+  String get setupGoalCanClass;
+
+  /// Setup: the first membership fee can be charged now.
+  ///
+  /// In en, this message translates to:
+  /// **'You can charge your first membership fee.'**
+  String get setupGoalCanFee;
+
+  /// Setup: the first invoice can be written now.
+  ///
+  /// In en, this message translates to:
+  /// **'You can write your first invoice.'**
+  String get setupGoalCanInvoice;
+
+  /// Setup: the first booking of a place can be taken now.
+  ///
+  /// In en, this message translates to:
+  /// **'You can take your first booking.'**
+  String get setupGoalCanPlace;
+
+  /// Setup: the first quote can be sent now.
+  ///
+  /// In en, this message translates to:
+  /// **'You can send your first quote.'**
+  String get setupGoalCanQuote;
+
+  /// Setup: the first time can be recorded now.
+  ///
+  /// In en, this message translates to:
+  /// **'You can record your first time.'**
+  String get setupGoalCanTime;
+
   /// #3076 — opens the screen where the space's levels, and so its goal, are chosen.
   ///
   /// In en, this message translates to:
@@ -90734,6 +91261,96 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Charge the fees'**
   String get setupGoalChargeFees;
+
+  /// Setup guide: choosing the first goal failed.
+  ///
+  /// In en, this message translates to:
+  /// **'Your choice was not saved. What counted before still counts.'**
+  String get setupGoalChoiceFailed;
+
+  /// Setup guide: the chosen first goal was refused because its function is off.
+  ///
+  /// In en, this message translates to:
+  /// **'This function is off by now, so nothing has changed. Choose something else.'**
+  String get setupGoalChoiceOff;
+
+  /// Setup guide: the button that opens the list of goals while no goal counts.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose'**
+  String get setupGoalChoose;
+
+  /// Setup guide: the first appointment has been booked, said once above what comes next.
+  ///
+  /// In en, this message translates to:
+  /// **'Your first appointment is booked.'**
+  String get setupGoalHappenedAppointment;
+
+  /// Setup guide: the first class has been booked, said once above what comes next.
+  ///
+  /// In en, this message translates to:
+  /// **'Your first class booking is in.'**
+  String get setupGoalHappenedClass;
+
+  /// Setup guide: the first membership fee has been invoiced, said once above what comes next.
+  ///
+  /// In en, this message translates to:
+  /// **'Your first membership fee is invoiced.'**
+  String get setupGoalHappenedFee;
+
+  /// Setup guide: the first invoice has been issued, said once above what comes next.
+  ///
+  /// In en, this message translates to:
+  /// **'Your first invoice is written.'**
+  String get setupGoalHappenedInvoice;
+
+  /// Setup guide: the first place has been booked, said once above what comes next.
+  ///
+  /// In en, this message translates to:
+  /// **'Your first booking of a place is in.'**
+  String get setupGoalHappenedPlace;
+
+  /// Setup guide: the first quote has been sent, said once above what comes next.
+  ///
+  /// In en, this message translates to:
+  /// **'Your first quote is sent.'**
+  String get setupGoalHappenedQuote;
+
+  /// Setup guide: the first time has been recorded, said once above what comes next.
+  ///
+  /// In en, this message translates to:
+  /// **'Your first time is recorded.'**
+  String get setupGoalHappenedTime;
+
+  /// Setup: a goal in the list of goals, beside the other kinds of booking
+  ///
+  /// In en, this message translates to:
+  /// **'Take your first appointment'**
+  String get setupGoalNameAppointment;
+
+  /// Setup: a goal in the list of goals, beside the other kinds of booking
+  ///
+  /// In en, this message translates to:
+  /// **'Take your first class booking'**
+  String get setupGoalNameClass;
+
+  /// Setup: a goal in the list of goals, beside the other kinds of booking
+  ///
+  /// In en, this message translates to:
+  /// **'Take your first booking of a place'**
+  String get setupGoalNamePlace;
+
+  /// Setup guide: the button that goes on with the next goal; {goal} is its name, such as Send your first quote.
+  ///
+  /// In en, this message translates to:
+  /// **'Next: {goal}'**
+  String setupGoalNext(String goal);
+
+  /// Setup guide: the button beside it, for an owner who wants no goal in the guide any more.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing more'**
+  String get setupGoalNothingMore;
 
   /// Button of the ready card: opens the calendar, where a class or an appointment is booked.
   ///
@@ -90747,11 +91364,35 @@ abstract class AppLocalizations {
   /// **'Open the plan'**
   String get setupGoalOpenPlan;
 
+  /// Setup guide: the question above the first goal, and the title of the list of goals.
+  ///
+  /// In en, this message translates to:
+  /// **'What do you want to do first?'**
+  String get setupGoalQuestion;
+
   /// Card of the setup guide once the steps before the first goal are done.
   ///
   /// In en, this message translates to:
   /// **'Everything is ready'**
   String get setupGoalReady;
+
+  /// Setup guide: marks the goal in the list that is usual for the kind of business.
+  ///
+  /// In en, this message translates to:
+  /// **'Suggested'**
+  String get setupGoalSuggested;
+
+  /// Setup guide: the button under the list of goals that takes the marked one.
+  ///
+  /// In en, this message translates to:
+  /// **'Start with this'**
+  String get setupGoalTake;
+
+  /// Setup: whether the first booking or invoice is possible is not known. Beside it stands Try again.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not be checked'**
+  String get setupGoalUnchecked;
 
   /// #2875 setup grow steps: setupGrowBooksAccrual
   ///
@@ -91316,6 +91957,114 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The kiosk could not be set up. Try again.'**
   String get setupKioskSaveFailed;
+
+  /// Setup: what is missing before the first booking of a class.
+  ///
+  /// In en, this message translates to:
+  /// **'No coming class can be booked yet.'**
+  String get setupLacksClass;
+
+  /// Setup: what is missing before the first invoice.
+  ///
+  /// In en, this message translates to:
+  /// **'There is no customer yet.'**
+  String get setupLacksCustomer;
+
+  /// Setup: what is missing before the first membership fee.
+  ///
+  /// In en, this message translates to:
+  /// **'No membership has a fee yet.'**
+  String get setupLacksFee;
+
+  /// Setup: what is missing before the first appointment.
+  ///
+  /// In en, this message translates to:
+  /// **'No free time can be booked.'**
+  String get setupLacksFreeTime;
+
+  /// Setup: what is missing before the first appointment.
+  ///
+  /// In en, this message translates to:
+  /// **'Nobody has working hours yet.'**
+  String get setupLacksHours;
+
+  /// Setup: what is missing before the first invoice: the seller's address or company number.
+  ///
+  /// In en, this message translates to:
+  /// **'Your address or your number is missing.'**
+  String get setupLacksIdentity;
+
+  /// Setup: what is missing before the first booking of a place.
+  ///
+  /// In en, this message translates to:
+  /// **'No open day can be booked.'**
+  String get setupLacksOpenDay;
+
+  /// Setup: what is missing before the first time is recorded, while projects exist.
+  ///
+  /// In en, this message translates to:
+  /// **'No project is open: each one is closed or has not begun yet.'**
+  String get setupLacksOpenProject;
+
+  /// Setup: what is missing before the first membership fee.
+  ///
+  /// In en, this message translates to:
+  /// **'Nobody has a membership with a fee yet.'**
+  String get setupLacksPayingMember;
+
+  /// Setup: what is missing before the first booking of a place.
+  ///
+  /// In en, this message translates to:
+  /// **'No place can be booked.'**
+  String get setupLacksPlace;
+
+  /// Setup: what is missing before the first booking of a class.
+  ///
+  /// In en, this message translates to:
+  /// **'Every class is full.'**
+  String get setupLacksPlaceInClass;
+
+  /// Setup: what is missing before the first booking of a place.
+  ///
+  /// In en, this message translates to:
+  /// **'A price is missing.'**
+  String get setupLacksPrice;
+
+  /// Setup: what is missing before the first time is recorded.
+  ///
+  /// In en, this message translates to:
+  /// **'There is no project yet.'**
+  String get setupLacksProject;
+
+  /// Setup: what is missing before the first booking of a class or an appointment.
+  ///
+  /// In en, this message translates to:
+  /// **'A room is missing.'**
+  String get setupLacksRoom;
+
+  /// Setup: what is missing before the first appointment.
+  ///
+  /// In en, this message translates to:
+  /// **'No service is offered as an appointment.'**
+  String get setupLacksService;
+
+  /// Setup: what is missing before the first booking of a class.
+  ///
+  /// In en, this message translates to:
+  /// **'The next class has no teacher.'**
+  String get setupLacksTeacher;
+
+  /// Setup: what is missing before the first invoice: whether the business charges VAT is not answered.
+  ///
+  /// In en, this message translates to:
+  /// **'The question about VAT is open.'**
+  String get setupLacksVat;
+
+  /// Setup: what is missing before the first appointment.
+  ///
+  /// In en, this message translates to:
+  /// **'Nobody offers this service yet.'**
+  String get setupLacksWhoOffers;
 
   /// #2876 setup launch: setupLaunchAnswers
   ///
@@ -95036,6 +95785,12 @@ abstract class AppLocalizations {
   /// **'a lot of this item'**
   String get standaloneFieldLot;
 
+  /// What a line of an invoice lacks, when a component of the item it sells is the cause: the component and the missing fact, as in Milk: enough on hand
+  ///
+  /// In en, this message translates to:
+  /// **'{component} (a component): {fact}'**
+  String standaloneFieldOfComponent(String component, String fact);
+
   /// #4433 goods sold on an invoice: standaloneFieldPieces
   ///
   /// In en, this message translates to:
@@ -95071,6 +95826,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'this rental is on another line too. Remove one of the two'**
   String get standaloneFieldRentalTwice;
+
+  /// A part of a line that is missing or wrong, in the list of what an invoice still needs
+  ///
+  /// In en, this message translates to:
+  /// **'whether it is goods or a service'**
+  String get standaloneFieldSells;
 
   /// #4510 FIN-05 service catalogue as a line source: standaloneFieldService
   ///
@@ -98323,6 +99084,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Items may be nested up to {levels} levels, and this component would go deeper. Name its own components here instead.'**
   String stockReasonCompositionLevels(String levels);
+
+  /// Why an item made of others was refused where stock is received, counted, moved or taken out
+  ///
+  /// In en, this message translates to:
+  /// **'This item is made of others and is not stocked itself. Choose its components instead: they are what lies on the shelf.'**
+  String get stockReasonCompositionNotStocked;
 
   /// why the quantity of a component was refused
   ///
@@ -106989,6 +107756,12 @@ abstract class AppLocalizations {
   /// **'Confirm the sale'**
   String get tillConfirmSale;
 
+  /// After the sentence about the sales at the till that are missing: the corrections of sales that are missing too, with the amount they took back; amount arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} correction at the till, which took back {amount}, is not in here.} other{{count} corrections at the till, which took back {amount} in total, are not in here.}}'**
+  String tillCorrectionsLeftOut(int count, String amount);
+
   /// #4583: the basket's and the cell's action that opens the customer picker while no customer is named
   ///
   /// In en, this message translates to:
@@ -109863,6 +110636,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Ring up an item first.'**
   String get tillRingUpFirst;
+
+  /// Beside a VAT return, an accounting export, a sales report or the check of a period: the sales at the till these figures do not hold, with their total in one currency; amount arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} sale at the till, {amount} in total, is not in here.} other{{count} sales at the till, {amount} in total, are not in here.}}'**
+  String tillSalesLeftOut(int count, String amount);
+
+  /// Button beside the number of missing sales: opens the page with the reports of the closed days of the till
+  ///
+  /// In en, this message translates to:
+  /// **'Open the day reports'**
+  String get tillSalesLeftOutOpen;
+
+  /// Shown while the sales at the till of the period are counted
+  ///
+  /// In en, this message translates to:
+  /// **'Counting the sales at the till…'**
+  String get tillSalesLeftOutReading;
+
+  /// Shown when the sales at the till of the period could not be counted; a button to try again follows
+  ///
+  /// In en, this message translates to:
+  /// **'The sales at the till could not be read, so how many are missing in here is not known.'**
+  String get tillSalesLeftOutUnread;
 
   /// #4366 the till
   ///

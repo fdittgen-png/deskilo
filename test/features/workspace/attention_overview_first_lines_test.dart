@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// The Overview shows the first five lines of What needs you and "All (n)",
-// which opens the whole list; n counts the lines of work, as the menu entry
-// and the list's summary do. While the decision surface is off the list has
+// The Overview shows the first five lines of What needs you, says how many of
+// all the tasks they are, and a button opens the whole list; the numbers count
+// the lines of work, as the menu entry and the list's summary do. While the decision surface is off the list has
 // no page, so the Overview offers no way to it.
 import 'package:deskilo/features/workspace/domain/attention.dart';
 import 'package:deskilo/features/workspace/domain/kpi_overview.dart';
@@ -24,9 +24,9 @@ import '../../helpers/overview_more.dart';
 
 final _now = DateTime.utc(2026, 12, 21, 9);
 
-/// Seven decisions waiting for the person, a day apart.
-final _lines = rankAttention([
-  for (var i = 0; i < 7; i++)
+/// [n] decisions waiting for the person, a day apart.
+List<Attention> _tasks(int n) => rankAttention([
+  for (var i = 0; i < n; i++)
     Attention(
       kind: AttentionKind.person,
       subject: 'member_join',
@@ -60,8 +60,13 @@ class _Count implements OverviewKpiRepository {
 ///
 /// [pendingInSpace] is what waits in the whole space, read by a person who may
 /// read the analytics; null for one who may not.
-Future<List<String>> _pump(WidgetTester tester, {required bool surface, int? pendingInSpace}) async {
-  tester.view.physicalSize = const Size(400, 2000);
+Future<List<String>> _pump(WidgetTester tester, {
+  required bool surface,
+  int? pendingInSpace,
+  List<Attention> Function()? lines,
+  double width = 400,
+}) async {
+  tester.view.physicalSize = Size(width, 2000);
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.reset);
   final opened = <String>[];
@@ -95,7 +100,7 @@ Future<List<String>> _pump(WidgetTester tester, {required bool surface, int? pen
           if (pendingInSpace != null) WorkspacePermission.viewAnalytics,
         }),
         overviewKpiRepositoryProvider.overrideWithValue(_Count(pendingInSpace ?? 0)),
-        attentionProvider.overrideWith((ref) async => _lines),
+        attentionProvider.overrideWith((ref) async => (lines ?? () => _tasks(7))()),
       ],
       child: MaterialApp.router(
         localizationsDelegates: AppLocalizations.localizationsDelegates,
@@ -109,7 +114,7 @@ Future<List<String>> _pump(WidgetTester tester, {required bool surface, int? pen
 }
 
 void main() {
-  testWidgets('the first five lines, then All (n), which opens the list', (
+  testWidgets('the first five lines, how many they are of all, and the button that opens the list', (
     tester,
   ) async {
     final opened = await _pump(tester, surface: true);
@@ -122,8 +127,9 @@ void main() {
       reason: 'the Overview is a glance; the list is its own page',
     );
     final all = find.byKey(AttentionPreview.allKey);
-    expect(find.descendant(of: all, matching: find.text('All (7)')),
+    expect(find.descendant(of: all, matching: find.text('View all 7')),
         findsOneWidget);
+    expect(find.text('Showing 5 of 7 tasks'), findsOneWidget);
 
     await tester.ensureVisible(all);
     await tester.tap(all);
@@ -131,7 +137,40 @@ void main() {
     expect(opened, ['/attention']);
   });
 
-  testWidgets('with the decision surface off the list has no page: no All', (
+  for (final width in const [400.0, 1440.0]) {
+    testWidgets('0, 1, 5, 6 and 12 tasks at ${width.toInt()}: the numbers count them all', (tester) async {
+      for (final n in const [0, 1, 5, 6, 12]) {
+        await _pump(tester, surface: true, width: width, lines: () => _tasks(n));
+        final all = find.byKey(AttentionPreview.allKey);
+        expect(all, n == 0 ? findsNothing : findsOneWidget, reason: '$n');
+        if (n > 1) expect(find.text('View all $n'), findsOneWidget, reason: '$n');
+        expect(find.byKey(AttentionPreview.shownKey), n > 5 ? findsOneWidget : findsNothing, reason: '$n');
+        if (n > 5) expect(find.text('Showing 5 of $n tasks'), findsOneWidget);
+        await tester.pumpWidget(const SizedBox());
+      }
+    });
+  }
+
+  testWidgets('a part that could not be read has a row and is no task', (tester) async {
+    await _pump(tester, surface: true, lines: () => [
+      const Attention(kind: AttentionKind.work, subject: 'stockLow', action: AttentionAction.retryRead),
+      ..._tasks(6),
+    ]);
+    expect(find.text('Showing 4 of 6 tasks'), findsOneWidget);
+    expect(find.text('View all 6'), findsOneWidget);
+  });
+
+  testWidgets('a task done leaves both numbers', (tester) async {
+    var n = 7;
+    await _pump(tester, surface: true, lines: () => _tasks(n));
+    n = 6;
+    ProviderScope.containerOf(tester.element(find.byType(WorkspaceOverviewScreen))).invalidate(attentionProvider);
+    await tester.pumpAndSettle();
+    expect(find.text('Showing 5 of 6 tasks'), findsOneWidget);
+    expect(find.text('View all 6'), findsOneWidget);
+  });
+
+  testWidgets('with the decision surface off the list has no page: no button', (
     tester,
   ) async {
     await _pump(tester, surface: false);
@@ -153,6 +192,10 @@ void main() {
 
     await tester.pumpWidget(const SizedBox());
     await _pump(tester, surface: true, pendingInSpace: 2);
-    expect(find.byKey(space), findsOneWidget);
+    expect(
+      tester.widget<Text>(find.byKey(space)).data,
+      'Whole space: 2 requests wait on a decision, by you or by others.',
+      reason: 'a number of the whole space, beside the seven tasks of the person',
+    );
   });
 }

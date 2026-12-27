@@ -197,6 +197,8 @@
   "@accountCredit": {
     "description": "Account card: unconsumed credit spendable on open invoices"
   },
+  "accountCreditNoteIssued": "Nota de crédito emitida",
+  "accountCreditNoteVoided": "Nota de crédito anulada",
   "accountImputationHint": "Su crédito puede saldar facturas abiertas: el espacio lo imputa al conciliar los pagos.",
   "@accountImputationHint": {
     "description": "Account card hint shown when credit and open invoices coexist (#512)"
@@ -1645,6 +1647,7 @@
   "bankLineSetAside": "Apartado: {kind}",
   "bankLineSuggested": "Propuesta: {number} ({why})",
   "bankLineToClarify": "Por aclarar: {note}",
+  "bankLinesDone": "Tratados ({count, plural, one{{count}} other{{count}}})",
   "bankMarkAmount": "importe igual",
   "@bankMarkAmount": {
     "description": "Why an invoice fits, inside a list of reasons."
@@ -2197,6 +2200,10 @@
   "@bankUnmatchTitle": {
     "description": "#2380 money-in unmatch: the dialog title"
   },
+  "bankWorkCompleted": "Extractos completados",
+  "bankWorkNext": "Siguiente: {statement}, {open, plural, one{{open} pendiente} other{{open} pendientes}}",
+  "bankWorkNone": "No queda nada por conciliar.",
+  "bankWorkStatementDone": "No queda nada por conciliar en este extracto.",
   "baseRoleNote": "Cada persona tiene exactamente un rol base: Usuario, Administrador, Copropietario o Propietario. Los demás roles se suman; ninguno quita nada.",
   "@baseRoleNote": {
     "description": "the mandatory base role"
@@ -4261,6 +4268,7 @@
   "billingCustomerEditTitle": "Editar cliente facturado",
   "billingCustomerEmail": "Correo para facturas",
   "billingCustomerEmailInvalid": "Esto no parece una dirección de correo.",
+  "billingCustomerErased": "Los datos de esta persona se borraron cuando se dio de baja. No se puede conservar como cliente.",
   "billingCustomerGone": "Este cliente ya no es suyo. No se guardó nada.",
   "billingCustomerGroup": "Grupo de clientes",
   "billingCustomerGroupArchived": "{name} (archivado)",
@@ -4309,6 +4317,7 @@
   "billingCustomerPhone": "Teléfono",
   "billingCustomerSaveFailed": "El cliente no se ha guardado.",
   "billingCustomerStale": "Este cliente cambió desde que lo abrió. Ciérrelo y ábralo de nuevo; no se guardó nada.",
+  "billingCustomerStillMember": "Esta persona todavía es miembro. Podrá conservarla como cliente cuando se haya dado de baja.",
   "billingCustomerStreet": "Calle y número",
   "billingCustomerUnarchive": "Recuperar",
   "billingCustomerUnstated": "Sin indicar",
@@ -8366,6 +8375,7 @@
   "discoveryMoreDirectoriesFailed": "No se pudieron cargar más directorios.",
   "discoveryNoMatchTitle": "No se encontró nada para «{query}»",
   "discoveryNoSaved": "Todavía no hay lugares guardados en este dispositivo.",
+  "discoveryOwnOnly": "Faltan por el momento los lugares de otras instalaciones.",
   "discoveryRemoveBookmark": "Quitar de guardados",
   "discoverySaved": "Guardado en este dispositivo",
   "discoverySavedFilter": "Guardados",
@@ -13968,6 +13978,16 @@
   "instanceDoctorAuthReauthOffTitle": "Un cambio de contraseña no pide volver a iniciar sesión",
   "instanceDoctorFactBacklogDetail": "{overdue} de {waiting} hechos en espera tienen más de un periodo de actualización; hay {live} relaciones vivas y un periodo entrega {capacity}.\n        Solución: suba federation.fact_drain_batch (o alargue el periodo de actualización) para que lote x periodo / 60 supere las relaciones vivas.",
   "instanceDoctorFactBacklogTitle": "Hay hechos de pertenencia que esperan más de un periodo de actualización",
+  "instanceDoctorGrantsAdditionalDetail": "{names}\n        Ninguna otra instalación lo tiene. Hay que escribir la migración que lo da, o retirarlo.",
+  "instanceDoctorGrantsAdditionalTitle": "Un permiso de lectura o escritura que ninguna migración da",
+  "instanceDoctorGrantsMatchDetail": "{count, plural, one{1 permiso, exactamente el que dan las migraciones} other{{count} permisos, exactamente los que dan las migraciones}}",
+  "instanceDoctorGrantsMatchTitle": "Los permisos de lectura y escritura coinciden con las migraciones",
+  "instanceDoctorGrantsMissingDetail": "{names}\n        Las migraciones lo dan y este servidor no lo tiene: se rechaza una página que lo necesita. Una nueva migración lo vuelve a dar.",
+  "instanceDoctorGrantsMissingTitle": "Falta un permiso de lectura o escritura",
+  "instanceDoctorGrantsSkippedDetail": "la lista esperada está vacía: no se leyó assets/instance/grants.txt, así que no se pueden comparar los permisos",
+  "instanceDoctorGrantsSkippedTitle": "Permisos de lectura y escritura no comprobados",
+  "instanceDoctorGrantsUnansweredDetail": "el servidor no ha nombrado ningún permiso, así que no se sabe nada de ellos",
+  "instanceDoctorGrantsUnansweredTitle": "Sin respuesta sobre los permisos de lectura y escritura",
   "instanceDoctorGuardAnonViewDetail": "{names}\n        Sin security_invoker, la vista lee con los derechos del propietario y esquiva las políticas de las tablas que hay debajo.",
   "instanceDoctorGuardAnonViewTitle": "Una vista legible por anon se ejecuta como su propietario",
   "instanceDoctorGuardDefinerDetail": "{names}\n        Se ejecuta como propietario; un search_path sin fijar deja que quien llama decida a qué tabla se refieren sus nombres sin calificar.",
@@ -13991,6 +14011,7 @@
   "instanceDoctorProbeFactDelivery": "Envío de hechos de pertenencia",
   "instanceDoctorProbeFailedDetail": "Supabase respondió {status}: {message}\n        Las demás comprobaciones se ejecutaron sin ella.",
   "instanceDoctorProbeFailedTitle": "Falló la consulta «{probe}»",
+  "instanceDoctorProbeGrants": "Permisos de lectura y escritura",
   "instanceDoctorProbeHardening": "Endurecimiento",
   "instanceDoctorProbePolicies": "Políticas",
   "instanceDoctorProbePush": "Configuración de notificaciones",
@@ -18004,6 +18025,22 @@
   "@linePricesUnchecked": {
     "description": "#5077 quotations and orders: the draft was saved but could not be read back, so the prices shown may not be the saved ones"
   },
+  "lineSellsGoods": "Bien",
+  "@lineSellsGoods": {
+    "description": "Answer to lineSellsQuestion: the line sells goods"
+  },
+  "lineSellsHelp": "Sin respuesta, la factura no indica ni bienes ni servicios.",
+  "@lineSellsHelp": {
+    "description": "Help under lineSellsQuestion"
+  },
+  "lineSellsQuestion": "¿Bien o servicio?",
+  "@lineSellsQuestion": {
+    "description": "Question on a line typed freely of a quote, an order or an invoice: what the line sells"
+  },
+  "lineSellsService": "Servicio",
+  "@lineSellsService": {
+    "description": "Answer to lineSellsQuestion: the line sells a service"
+  },
   "lineServiceUnitNotOffered": "El servicio se vende en «{unit}», una unidad que su empresa no ofrece. La línea cuenta piezas.",
   "@lineServiceUnitNotOffered": {
     "description": "Under the unit of a line whose service is sold in a unit the business does not offer",
@@ -18156,6 +18193,23 @@
   "localSlotPaymentProvider": "Un proveedor de pagos en línea",
   "localSlotRecommended": "Recomendado",
   "localSlotSite": "Al menos una sede",
+  "mailAddressEnterAction": "Introducir la dirección de correo",
+  "@mailAddressEnterAction": {
+    "description": "Invoice page: opens the customer's record, where the missing e-mail address is entered"
+  },
+  "mailAddressIncomplete": "La dirección {address} no está completa",
+  "@mailAddressIncomplete": {
+    "description": "Invoices and reminders by e-mail: what is typed as the customer's address cannot be one",
+    "placeholders": {
+      "address": {
+        "type": "String"
+      }
+    }
+  },
+  "mailAddressOwnAccount": "El propio cliente mantiene su dirección de correo, en su cuenta",
+  "@mailAddressOwnAccount": {
+    "description": "Invoice page: the customer signs in, so nobody else enters their e-mail address"
+  },
   "mailRefusalInvalid": "una dirección o la carta adjunta no era válida",
   "@mailRefusalInvalid": {
     "description": "#3774 e-mail refusals: mailRefusalInvalid"
@@ -20016,6 +20070,18 @@
   "moneyUsage": "{used} de {included, plural, one{1 media jornada usada} other{{included} medias jornadas usadas}}",
   "moneyUsageUnlimited": "{used, plural, one{{used} media jornada usada} other{{used} medias jornadas usadas}}",
   "monthFreeCount": "{free}/{total}",
+  "movedValueActive": "{on, select, yes{activo} other{inactivo}}",
+  "movedValueBy": "Modificado por {name} el {date}.",
+  "movedValueKeep": "Conservar lo mío",
+  "movedValueNone": "vacío",
+  "movedValueSentence": "{what} ahora es {now}; usted vio {seen}.",
+  "movedValueStandardRate": "el tipo general",
+  "movedValueSwitch": "{on, select, yes{activado} other{desactivado}}",
+  "movedValueTake": "Tomar {value}",
+  "movedValueTakeText": "Tomar el texto guardado",
+  "movedValueWhat": "{field, select, name{El nombre} price_cents{El precio} active{El artículo} vat_rate_id{El tipo de IVA} description{La descripción} duration_minutes{La duración en minutos} category_id{La categoría} other{«{label}»}}",
+  "movedValueWhen": "Modificado el {date}.",
+  "movedValuesTitle": "Otra persona ha cambiado esto mientras tanto",
   "myBadgeTitle": "Mi credencial",
   "myBusinessAwaiting": "Pendiente de aprobación",
   "myBusinessDeclared": "Declarado, pendiente de confirmación",
@@ -20960,7 +21026,8 @@
   "overviewAppointmentsAhead": "{days, plural, one{Citas de hoy} other{Citas, próximos {days} días}}",
   "overviewAppointmentsDefinition": "Las citas que tienen lugar hoy y los días siguientes. Una cancelada no cuenta.",
   "overviewAppointmentsTitle": "Próximas citas",
-  "overviewAttentionAll": "{count, plural, one{Todo ({count})} other{Todo ({count})}}",
+  "overviewAttentionAll": "{count, plural, one{Ver la lista} other{Ver las {count}}}",
+  "overviewAttentionShown": "Se {shown, plural, one{muestra {shown}} other{muestran {shown}}} de {count, plural, one{{count} tarea} other{{count} tareas}}",
   "overviewClassPlacesAhead": "Plazas reservadas, {days, plural, one{próximo {days} día} other{próximos {days} días}}",
   "overviewClassPlacesDefinition": "Las clases previstas {days, plural, one{del próximo {days} día} other{de los próximos {days} días}}, hoy incluido: cuántas de sus plazas están ocupadas. Las clases canceladas y las citas no cuentan.",
   "overviewClassPlacesOf": "{taken} de {places}",
@@ -21058,7 +21125,7 @@
   "overviewPassesEndingRule": "Como máximo {sessions, plural, one{{sessions} clase} other{{sessions} clases}} o {days, plural, one{{days} día} other{{days} días}} restantes",
   "overviewPendingActions": "En espera de una decisión",
   "overviewPendingActionsDefinition": "Las solicitudes que los validadores del espacio aún no han decidido y las personas que piden unirse, hoy.",
-  "overviewPendingInSpace": "{count, plural, one{1 solicitud espera una decisión en el espacio.} other{{count} solicitudes esperan una decisión en el espacio.}}",
+  "overviewPendingInSpace": "{count, plural, one{Todo el espacio: 1 solicitud espera una decisión, suya o de otras personas.} other{Todo el espacio: {count} solicitudes esperan una decisión, suya o de otras personas.}}",
   "overviewPeople": "{count, plural, one{{count} persona} other{{count} personas}}",
   "overviewPinned": "Sus mosaicos fijados",
   "@overviewPinned": {
@@ -21095,6 +21162,7 @@
   "overviewTodayAll": "Todas",
   "overviewTodayBookings": "Reservas de hoy",
   "overviewTodayNoBookings": "No hay más reservas hoy.",
+  "overviewTodayOngoing": "En curso",
   "overviewTodaySomeone": "Un miembro",
   "overviewUnavailable": "No disponible",
   "overviewUnpinTile": "Desfijar {title}",
@@ -22822,11 +22890,31 @@
   "projectsAllDocuments": "{count, plural, one{Todos los documentos ({count})} other{Todos los documentos ({count})}}",
   "projectsAllWork": "Todo el trabajo",
   "projectsAlsoChanged": "Entretanto, otra persona ha cambiado: {fields}. No se ha guardado nada; lo que usted escribió sigue aquí.",
+  "projectsAlsoPlanned": "También previsto: {work}, de {from} a {until}",
+  "projectsAlsoPlannedMore": "{more, plural, one{También previsto: {work}, de {from} a {until}, y {more} más} other{También previsto: {work}, de {from} a {until}, y {more} más}}",
   "projectsAmount": "{decimals, plural, =0{Introduzca un importe entero positivo} one{Introduzca un importe positivo con 1 decimal como máximo} other{Introduzca un importe positivo con {decimals} decimales como máximo}}",
   "projectsAmounts": "Importes sin IVA",
   "projectsAssign": "Asignar",
   "projectsAssignTitle": "¿Quién hace «{label}»?",
   "projectsBillable": "Facturable",
+  "projectsBookingCancelled": "La reserva del espacio se ha cancelado",
+  "projectsBookingCheckedIn": "Llegada registrada en el espacio reservado",
+  "projectsBookingCompleted": "El espacio reservado se ha usado",
+  "projectsBookingGone": "La reserva se ha cancelado o ya no existe.",
+  "projectsBookingLink": "Vincular esta reserva a un proyecto",
+  "projectsBookingLinkHere": "Vincular esta reserva al proyecto",
+  "projectsBookingMoved": "{state}. La reserva tiene ahora otro horario.",
+  "projectsBookingNotAllowed": "No puede reservar espacios en esta empresa.",
+  "projectsBookingNotOnTeam": "No forma parte del equipo de este proyecto.",
+  "projectsBookingNotYours": "La reserva es de otra persona.",
+  "projectsBookingOffers": "Reservas sin proyecto",
+  "projectsBookingOpen": "Abrir la reserva",
+  "projectsBookingOutside": "La reserva está fuera de las fechas del proyecto.",
+  "projectsBookingPlace": "Espacio reservado",
+  "projectsBookingReserved": "Hay un espacio reservado",
+  "projectsBookingStays": "La reserva del espacio se mantiene. Solo se cancela en la propia reserva.",
+  "projectsBookingTimes": "El día y el horario vienen de la reserva. Cámbielos allí.",
+  "projectsBookingUndecided": "La reserva aún espera una decisión.",
   "projectsBudget": "Presupuesto",
   "projectsBudgetOf": "de {budget}",
   "projectsBudgetOver": "de {budget}, por encima del presupuesto",
@@ -22947,6 +23035,12 @@
   "projectsRemoveEntry": "Quitar entrada",
   "projectsRemoveEntryTitle": "¿Quitar esta entrada?",
   "projectsRequired": "Obligatorio",
+  "projectsReserve": "Reservar un espacio",
+  "projectsReserveFor": "Para {project}: su reserva será allí un evento.",
+  "projectsReserveKept": "Su reserva es válida, pero aún no está en el proyecto. {reason}",
+  "projectsReserveLeave": "Reservar sin el proyecto",
+  "projectsReserveSeries": "Se han hecho varias reservas. Vincule las que necesite desde el proyecto o la página Tiempo.",
+  "projectsReserveWaits": "La reserva espera una decisión. Cuando sea firme, podrá vincularla desde el proyecto o la página Tiempo.",
   "projectsReviewBill": "Revisar factura del proveedor",
   "projectsReviewInvoice": "Revisar factura",
   "projectsRunsOpen": "En curso, sin fecha de fin",
@@ -23061,6 +23155,7 @@
   "publicProfileRegularHours": "Horario habitual en la zona horaria del negocio; las excepciones y la disponibilidad actual pueden variar.",
   "publicProfileTakesInquiries": "Acepta consultas",
   "publicProfileTitle": "Perfil público",
+  "publicReadRefused": "Esta instalación no responde a esta pregunta en este momento.",
   "purchaseApprovalApplied": "Aprobado",
   "purchaseApprovalChanged": "Cambiado entretanto, no enviado",
   "purchaseApprovalEvidenceOnPurchasesPage": "Los justificantes y la factura del proveedor de esta compra están en la página de compras.",
@@ -24635,6 +24730,11 @@
   "refusalClassOwnNameMissing": "Su cuenta aún no tiene nombre. Indíquelo en su perfil y guarde de nuevo.",
   "refusalClassTeacherUnknown": "Esta persona ya no da clases aquí. Elija a otra.",
   "refusalClassWeekdays": "Elija cada día de la semana una sola vez.",
+  "refusalComponentExpired": "Queda muy poco {component} sin caducar, y lo caducado nunca se vende. No se ha vendido ni retirado nada.",
+  "refusalComponentPieces": "{component} se sigue pieza a pieza, y dentro de un artículo compuesto no se pueden nombrar sus piezas. Venda {component} en una línea propia. No se ha vendido ni retirado nada.",
+  "refusalComponentShort": "No hay suficiente {component} para esta venta. No se ha vendido ni retirado nada.",
+  "refusalComponentShortBy": "No hay suficiente {component}: hay {held} y hacen falta {asked}. No se ha vendido ni retirado nada.",
+  "refusalComponentUnit": "La cantidad de {component} ya no se puede convertir a su unidad de existencias. Añada la conversión en la página de {component} y repita la venta.",
   "refusalCounterCashEntry": "Este apunte de efectivo no se acepta: el motivo no está en la lista, el importe supera su límite, o las cuentas no suman.",
   "refusalCounterChanged": "Este ticket cambió mientras tanto: ábralo de nuevo.",
   "refusalCounterCorrectionBeyond": "Una corrección no puede ir más allá de lo que queda de la línea original.",
@@ -25197,7 +25297,7 @@
   "@reminderEmailRetry": {
     "description": "#3673 reminders by e-mail: reminderEmailRetry"
   },
-  "reminderEmailTo": "A {recipient}, el correo de contacto del perfil del cliente",
+  "reminderEmailTo": "A {recipient}, la dirección de correo del cliente",
   "@reminderEmailTo": {
     "description": "#3673 reminders by e-mail: reminderEmailTo",
     "placeholders": {
@@ -27977,12 +28077,13 @@
   "searchWordsFunctionSupplyExpenses": "recibo, tique, reembolso",
   "searchWordsFunctionWorkingHours": "horario de apertura, abierto, cerrado",
   "searchWordsFunctionWorkspaceBranding": "logotipo, aspecto, diseño",
-  "searchWordsMemberTime": "hoja de horas, horas trabajadas, registrar horas, mis horas, cronómetro, temporizador, iniciar y detener",
+  "searchWordsMemberTime": "hoja de horas, horas trabajadas, registrar horas, mis horas, cronómetro, temporizador, iniciar y detener, reservar una sala para un proyecto, vincular una reserva",
   "searchWordsPageItems": "no está en venta, no se vende, solo se compra, vendo este artículo, compro este artículo, gratis, gratuito, regalo, consumibles",
   "@searchWordsPageItems": {
     "description": "never shown: everyday words, separated by commas, that lead the search to the page of the items, where an item is said to be sold, bought or free of charge; words a person would type, not a translation"
   },
   "searchWordsSettingBookingCheckInLeewayMinutes": "llegar antes, llegar temprano",
+  "searchWordsSettingBusinessFirstGoal": "primer objetivo, configuración, empezar, por dónde empezar",
   "searchWordsSettingCalendarHours": "horario, apertura, inicio del día",
   "searchWordsSettingCalendarWeekdays": "fin de semana, sábado, domingo",
   "searchWordsSettingClientRecordsAccessWindowMonths": "notas, salud, historial, paciente",
@@ -29660,6 +29761,8 @@
   "sessionVariantNameTutoring": "Clases particulares",
   "sessionWalkInDone": "{name} se ha añadido y su asistencia está registrada.",
   "sessionWalkInSubmit": "Añadir y registrar la asistencia",
+  "settingChoiceBusinessFirstGoalNone": "Ningún objetivo más",
+  "settingChoiceBusinessFirstGoalSuggested": "Lo que conviene al tipo de negocio",
   "settingChoiceCalendarAskBeforeAlways": "Siempre",
   "settingChoiceCalendarAskBeforeNever": "Nunca",
   "settingChoiceCalendarAskBeforeOthers": "Cuando afecta a otros",
@@ -29852,6 +29955,7 @@
   "@settingHintBookingWalkUpWindowMinutes": {
     "description": "#2486 settings: Setting hint."
   },
+  "settingHintBusinessFirstGoal": "Adónde le lleva la configuración, por ejemplo a la primera factura o al primer presupuesto. Un objetivo cuya función está desactivada espera; hasta entonces cuenta la sugerencia.",
   "settingHintBusinessKind": "Qué es el negocio: un espacio de coworking, un estudio, una consulta, un salón u otro negocio de servicios. Propone las funciones y las palabras que necesita; un espacio de coworking lo conserva todo como estaba.",
   "settingHintBusinessMoreKinds": "Otros tipos que el negocio también es, si los hay, además del principal.",
   "settingHintBusinessShopType": "Tienda de comestibles, panadería, carnicería, floristería, tienda de barrio, venta al por mayor u otra tienda. Cambia las palabras y los ejemplos de la aplicación, nunca lo que hace.",
@@ -30260,6 +30364,7 @@
   "@settingLabelBookingWalkUpWindowMinutes": {
     "description": "#2486 settings: Setting label."
   },
+  "settingLabelBusinessFirstGoal": "Qué hacer primero",
   "settingLabelBusinessKind": "Tipo de negocio",
   "settingLabelBusinessMoreKinds": "También un tipo de negocio",
   "settingLabelBusinessShopType": "Tipo de tienda",
@@ -31042,10 +31147,11 @@
   "setupEmployeesNoRight": "Aún no tiene ninguno de los dos derechos. La página del personal se abre en cuanto su rol tenga uno de ellos.",
   "setupEmployeesOpen": "Abrir el personal empleado",
   "setupEmployeesRoles": "Abrir los roles",
-  "setupFirstGoalBooking": "Reciba la primera reserva",
   "setupFirstGoalCount": "{done} de {total} hechos",
   "setupFirstGoalFee": "Cobre la primera cuota de socio",
   "setupFirstGoalInvoice": "Envíe su primera factura",
+  "setupFirstGoalQuote": "Envíe su primer presupuesto",
+  "setupFirstGoalTime": "Registre su primer tiempo",
   "setupGoalBannerLine": "{goal}: {progress}",
   "setupGoalBannerNext": "{done} de {total} hechos · Siguiente: {step}",
   "setupGoalBecause": "Porque su objetivo es: {milestone}.",
@@ -31057,14 +31163,40 @@
       }
     }
   },
+  "setupGoalCanAppointment": "Ya puede recibir su primera cita.",
+  "setupGoalCanClass": "Ya puede recibir la primera reserva de una clase.",
+  "setupGoalCanFee": "Ya puede cobrar la primera cuota de socio.",
+  "setupGoalCanInvoice": "Ya puede hacer su primera factura.",
+  "setupGoalCanPlace": "Ya puede recibir su primera reserva.",
+  "setupGoalCanQuote": "Ya puede enviar su primer presupuesto.",
+  "setupGoalCanTime": "Ya puede registrar su primer tiempo.",
   "setupGoalChange": "Cambiar",
   "@setupGoalChange": {
     "description": "#3076 — opens the screen where the space's levels, and so its goal, are chosen."
   },
   "setupGoalChargeFees": "Cobrar las cuotas",
+  "setupGoalChoiceFailed": "Su elección no se ha guardado. Sigue valiendo lo anterior.",
+  "setupGoalChoiceOff": "Esta función está desactivada ahora, así que nada ha cambiado. Elija otra cosa.",
+  "setupGoalChoose": "Elegir",
+  "setupGoalHappenedAppointment": "Ya tiene su primera cita.",
+  "setupGoalHappenedClass": "Ya tiene la primera reserva de una clase.",
+  "setupGoalHappenedFee": "La primera cuota de socio está cobrada.",
+  "setupGoalHappenedInvoice": "Su primera factura está hecha.",
+  "setupGoalHappenedPlace": "Ya tiene la primera reserva de una plaza.",
+  "setupGoalHappenedQuote": "Su primer presupuesto está enviado.",
+  "setupGoalHappenedTime": "Su primer tiempo está registrado.",
+  "setupGoalNameAppointment": "Reciba su primera cita",
+  "setupGoalNameClass": "Reciba la primera reserva de una clase",
+  "setupGoalNamePlace": "Reciba la primera reserva de una plaza",
+  "setupGoalNext": "A continuación: {goal}",
+  "setupGoalNothingMore": "Nada más",
   "setupGoalOpenCalendar": "Abrir el calendario",
   "setupGoalOpenPlan": "Abrir el plano",
+  "setupGoalQuestion": "¿Qué quiere hacer primero?",
   "setupGoalReady": "Todo está listo",
+  "setupGoalSuggested": "Sugerido",
+  "setupGoalTake": "Empezar por esto",
+  "setupGoalUnchecked": "No se pudo comprobar",
   "setupGrowBooksAccrual": "Los ingresos cuentan al facturarse.",
   "setupGrowBooksCash": "Los ingresos cuentan al cobrarse.",
   "setupGrowBooksCurrency": "Los importes se llevan en {currency}.",
@@ -31159,6 +31291,24 @@
   "setupKioskNone": "Todavía no hay ninguna cuenta de quiosco.",
   "setupKioskPick": "Cuenta de la tableta",
   "setupKioskSaveFailed": "No se ha podido configurar el quiosco. Inténtelo de nuevo.",
+  "setupLacksClass": "Todavía no hay ninguna clase que se pueda reservar.",
+  "setupLacksCustomer": "Todavía no hay ningún cliente.",
+  "setupLacksFee": "Ninguna membresía tiene cuota todavía.",
+  "setupLacksFreeTime": "No hay ningún hueco libre que se pueda reservar.",
+  "setupLacksHours": "Todavía nadie tiene horario de trabajo.",
+  "setupLacksIdentity": "Falta su dirección o su número de empresa.",
+  "setupLacksOpenDay": "No se puede reservar ningún día de apertura.",
+  "setupLacksOpenProject": "No hay ningún proyecto abierto: todos están cerrados o aún no han empezado.",
+  "setupLacksPayingMember": "Todavía nadie tiene una membresía con cuota.",
+  "setupLacksPlace": "No se puede reservar ningún puesto.",
+  "setupLacksPlaceInClass": "Todas las clases están completas.",
+  "setupLacksPrice": "Falta un precio.",
+  "setupLacksProject": "Todavía no hay ningún proyecto.",
+  "setupLacksRoom": "Falta una sala.",
+  "setupLacksService": "Ningún servicio se ofrece con cita.",
+  "setupLacksTeacher": "La próxima clase no tiene profesor.",
+  "setupLacksVat": "La pregunta sobre el IVA sigue abierta.",
+  "setupLacksWhoOffers": "Todavía nadie ofrece este servicio.",
   "setupLaunchAnswers": "Sus respuestas",
   "@setupLaunchAnswers": {
     "description": "#2876 setup launch: setupLaunchAnswers"
@@ -32021,6 +32171,7 @@
   "@standaloneFieldLot": {
     "description": "#4433 goods sold on an invoice: standaloneFieldLot"
   },
+  "standaloneFieldOfComponent": "{component} (componente): {fact}",
   "standaloneFieldPieces": "las etiquetas de las piezas, como códigos de etiqueta",
   "@standaloneFieldPieces": {
     "description": "#4433 goods sold on an invoice: standaloneFieldPieces"
@@ -32036,6 +32187,10 @@
   "standaloneFieldRental": "este alquiler no es de este cliente. Quite la línea",
   "standaloneFieldRentalCancelled": "este alquiler se canceló. Quite la línea",
   "standaloneFieldRentalTwice": "este alquiler está también en otra línea. Quite una de las dos",
+  "standaloneFieldSells": "si es un bien o un servicio",
+  "@standaloneFieldSells": {
+    "description": "A part of a line that is missing or wrong, in the list of what an invoice still needs"
+  },
   "standaloneFieldService": "un servicio del catálogo que está en oferta",
   "@standaloneFieldService": {
     "description": "#4510 FIN-05 service catalogue as a line source: standaloneFieldService"
@@ -33493,6 +33648,7 @@
   "stockReasonCompositionHeld": "Hay {quantity} de este artículo en existencias, y un artículo compuesto nunca se guarda en existencias. Agote o retire primero estas existencias y después indique los componentes.",
   "stockReasonCompositionInsideItself": "Un artículo no puede componerse de sí mismo, y este componente es o contiene el artículo. Elija otro.",
   "stockReasonCompositionLevels": "Los artículos se pueden anidar hasta {levels} niveles, y este componente iría más allá. Indique aquí sus propios componentes en su lugar.",
+  "stockReasonCompositionNotStocked": "Este artículo se compone de otros y no se guarda en existencias. Elija sus componentes: son ellos los que están en el estante.",
   "stockReasonCompositionQuantity": "La cantidad debe ser superior a cero.",
   "stockReasonCompositionService": "Un servicio no tiene existencias y no puede ser un componente. Elija una mercancía.",
   "stockReasonCompositionTwice": "Este componente está dos veces en la lista. Ponga las dos cantidades en una sola línea.",
@@ -36353,6 +36509,7 @@
   "@tillConfirmSale": {
     "description": "#4366 the till: the sale was sent and its answer was lost; send it again under the same request"
   },
+  "tillCorrectionsLeftOut": "{count, plural, one{{count} corrección en caja, que devolvió {amount}, no está incluida aquí.} other{{count} correcciones en caja, que devolvieron {amount} en total, no están incluidas aquí.}}",
   "tillCustomerAdd": "Indicar el cliente",
   "tillCustomerNone": "Sin cliente",
   "tillCustomerRequired": "Esta empresa indica un cliente en cada venta",
@@ -37301,6 +37458,10 @@
   "tillReturnedLabel": "Envase devuelto: {item}",
   "tillReturnedLine": "Envase devuelto",
   "tillRingUpFirst": "Registre primero un artículo.",
+  "tillSalesLeftOut": "{count, plural, one{{count} venta en caja, {amount} en total, no está incluida aquí.} other{{count} ventas en caja, {amount} en total, no están incluidas aquí.}}",
+  "tillSalesLeftOutOpen": "Abrir los informes del día",
+  "tillSalesLeftOutReading": "Contando las ventas en caja…",
+  "tillSalesLeftOutUnread": "No se han podido leer las ventas en caja, así que no se sabe cuántas faltan aquí.",
   "tillScanLabel": "Escanear un código",
   "@tillScanLabel": {
     "description": "#4366 the till"

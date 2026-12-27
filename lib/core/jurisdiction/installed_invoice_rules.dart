@@ -30,6 +30,11 @@ NationalInvoiceRules get installedNationalInvoiceRules => NationalInvoiceRules(
   },
 );
 
+/// Whether an invoice of a seller in [country] states if it bills goods, services or both.
+bool statesGoodsOrServices(String country) => installedInvoiceMentions.any(
+  (c) => c.statesGoodsOrServices && c.descriptor.country == country.toUpperCase(),
+);
+
 /// The account a document names with the rules it is judged by (the payment
 /// reference countries of the installed slips and the national rules above).
 InvoiceAccount installedInvoiceAccount({String iban = ''}) => InvoiceAccount(

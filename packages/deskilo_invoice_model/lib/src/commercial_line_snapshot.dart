@@ -63,6 +63,7 @@ final class CommercialLineV1 extends CommercialLine {
     this.creditsLineId = '',
     this.reservationChargeId = '',
     this.deposit,
+    this.sells = '',
   });
 
   /// The line's own identity in its document, scoped to the seller.
@@ -76,6 +77,9 @@ final class CommercialLineV1 extends CommercialLine {
 
   /// What the line has to do with a deposit; null on a line without one.
   final CommercialDeposit? deposit;
+
+  /// What the line sells as it was said, `goods` or `service`; empty where nobody said it. It decides no VAT.
+  final String sells;
   final CommercialDecimal quantity;
   final CommercialUnit unit;
   final CommercialUnitPrice unitPrice;
@@ -126,6 +130,7 @@ final class CommercialLineV1 extends CommercialLine {
     'tax_facts': taxFacts,
     'amounts': amounts.toJson(),
     if (deposit != null) 'deposit': deposit!.raw,
+    if (sells.isNotEmpty) 'sells': sells,
   };
 }
 
@@ -226,6 +231,7 @@ CommercialLine? commercialLineFromSnapshot(Object? member) {
     creditsLineId: _text(raw['credits_line_id']),
     reservationChargeId: _text(raw['reservation_charge_id']),
     deposit: deposit,
+    sells: _text(raw['sells']),
   );
 }
 

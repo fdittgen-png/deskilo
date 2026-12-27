@@ -107,7 +107,7 @@ Future<_Timetable> _open(
   for (final name in classes) {
     final made = await money.commercialTerms.createService('ws-1', name: name, priceCents: 1500);
     await money.commercialTerms.updateService(
-      made.id,
+      made,
       const ServiceChange(session: ServiceSessionFacts(offeredAs: ServiceOffer.klass, usualCapacity: 12)),
     );
     ids.add(made.id);

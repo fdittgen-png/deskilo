@@ -123,8 +123,9 @@ class AttentionSections extends StatelessWidget {
   }
 }
 
-/// The Overview's share of What needs you: the first [shown] lines and, while
-/// the screen can be opened, "All (n)", which opens it.
+/// The Overview's share of What needs you: the first [shown] lines, how many of
+/// all the tasks they are where some are left out, and, while the screen can be
+/// opened, the button that opens it with every task.
 class AttentionPreview extends StatelessWidget {
   const AttentionPreview({
     super.key,
@@ -146,25 +147,40 @@ class AttentionPreview extends StatelessWidget {
   /// The key of the button that opens the whole list.
   static const allKey = ValueKey('overview-attention-all');
 
+  /// The key of the line saying how many of the tasks are shown.
+  static const shownKey = ValueKey('overview-attention-shown');
+
   @override
-  Widget build(BuildContext context) => Column(
-    crossAxisAlignment: CrossAxisAlignment.stretch,
-    children: [
-      for (final (i, item) in lines.take(shown).indexed)
-        AttentionRow(key: ValueKey('overview-attention-$i'), item: item),
-      if (opensAll)
-        Align(
-          alignment: AlignmentDirectional.centerStart,
-          child: TextButton(
-            key: allKey,
-            onPressed: () => unawaited(context.push(Routes.attention)),
-            child: Text(
-              context.l10n.overviewAttentionAll(workLinesOf(lines).length),
+  Widget build(BuildContext context) {
+    // A part that could not be read has a row here and is not a task, so both
+    // numbers count the lines of work only, as the menu entry does.
+    final tasks = workLinesOf(lines).length;
+    final shownTasks = workLinesOf(lines.take(shown)).length;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        if (shownTasks < tasks)
+          Text(
+            context.l10n.overviewAttentionShown(shownTasks, tasks),
+            key: shownKey,
+            style: Theme.of(context).textTheme.bodySmall,
+          ),
+        for (final (i, item) in lines.take(shown).indexed)
+          AttentionRow(key: ValueKey('overview-attention-$i'), item: item),
+        if (opensAll)
+          Align(
+            alignment: AlignmentDirectional.centerStart,
+            child: TextButton(
+              key: allKey,
+              onPressed: () => unawaited(context.push(Routes.attention)),
+              child: Text(
+                context.l10n.overviewAttentionAll(tasks),
+              ),
             ),
           ),
-        ),
-    ],
-  );
+      ],
+    );
+  }
 }
 
 /// One line: the decision as a sentence in the reader's language, and
@@ -443,7 +459,7 @@ String _usualRoute(AttentionAction action) => switch (action) {
       AttentionAction.reviewSettlements => '/payment-config',
       AttentionAction.reviewEInvoices => '/einvoice-config',
       AttentionAction.takeOverInvoices => Routes.moneyPurchases,
-      AttentionAction.matchBankLines => '/money/bank',
+      AttentionAction.matchBankLines => Routes.moneyBankToMatch,
       AttentionAction.fileVatReturns => '/vat-declarations',
       AttentionAction.reconnectAccounting => '/money/accounting',
       AttentionAction.reorderStock => '/stock/reorder',

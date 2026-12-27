@@ -357,7 +357,7 @@ Usted opera la instalación y quiere ver qué falló en las apps conectadas a el
 
 **Conviene saber**
 
-- Un informe indica el lugar de la app y el tipo de error, su código, la versión de la app, la plataforma y la hora. Nunca lleva lo que una persona escribió, una dirección de correo, un nombre ni una clave.
+- Un informe lleva como título el nombre que el programa da a la parte que falló; una app anterior no envía ninguno y entonces aparece allí el tipo de error. Debajo están el tipo de error y el lugar de la app, la versión de la app, la plataforma, la hora y su código. Nunca lleva lo que una persona escribió, una dirección de correo, el nombre de una persona ni una clave.
 - Solo el operador de la instalación los lee; las empresas de la instalación nunca los ven.
 - En los ajustes, **Informes de error por persona y hora**, **Tamaño máximo de un informe de error** y **Conservar los informes de error durante** fijan cuántos llegan, su tamaño y cuánto tiempo. Cada persona puede desactivar los informes en su dispositivo.
 

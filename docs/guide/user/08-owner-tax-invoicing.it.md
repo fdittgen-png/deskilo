@@ -642,6 +642,8 @@ Un'aliquota cambia a partire da una data. Le operazioni passate conservano il ve
 
 Vuole l'IVA di un periodo calcolata dalle Sue fatture e dagli incassi, pronta da presentare all'amministrazione finanziaria o da consegnare al Suo commercialista. Chi legge le finanze apre la pagina, legge le dichiarazioni ed esporta i loro file; solo il proprietario prepara e presenta una dichiarazione.
 
+Ciò che Lei vende alla cassa non è ancora nelle cifre della dichiarazione. La pagina dice quante vendite e correzioni del periodo mancano e il loro totale; **Aprire i rapporti di giornata** mostra le cifre per i Suoi libri.
+
 <p><img src="images/user-money-vat-declaration.it.jpg" width="280"></p>
 
 **Passaggi**
@@ -1167,6 +1169,10 @@ Lei crea un progetto per un cliente, registra il lavoro svolto e vede quanto ren
 - Nella scheda **Lavoro**, toccare **+ Tempo**, **+ Vendita**, **+ Acquisto**, **+ Persona** o **+ Evento**. Il progetto è già scelto. Nel mezzo della Sua giornata, toccare un lavoro nel [Calendario](app:/calendar): il suo progetto si apre in questa scheda, dove si trova quel lavoro.
 - **Chi fa che cosa.** Quando l'azienda ha più membri attivi, un evento e un tempo dicono chi se ne occupa. Un evento aperto di cui non si occupa nessuno riporta **ancora nessuno**. Nel modulo il campo si chiama **Chi se ne occupa**; con **Assegna** si affida un evento a un'altra persona.
 - **Fatto** conserva, su un evento, il giorno in cui è stato svolto; **Riapri** lo annulla.
+- **Prenota uno spazio.** Nella scheda **Lavoro**, **Prenota uno spazio** apre la [pagina di prenotazione](help:user.reserve.book) per il progetto. Scelga lo spazio e l'orario come sempre. Quando la prenotazione è confermata, il progetto mostra un evento con il suo giorno e i suoi orari. **Prenota senza il progetto** fa solo una prenotazione. Il pulsante c'è finché le prenotazioni sono attive e Lei può farne.
+- **Una prenotazione, un evento.** Un evento con uno spazio prenotato prende il giorno e gli orari dalla prenotazione: li modifichi lì, con **Apri la prenotazione**. Se la prenotazione viene annullata, l'evento resta e lo dice. Se toglie l'evento, la prenotazione resta. Chi non può vedere la prenotazione legge solo **Uno spazio è prenotato**.
+- **Una prenotazione senza progetto.** Una prenotazione che attendeva una decisione, o che non è potuta entrare nel progetto, figura in **Prenotazioni senza progetto**. **Collega questa prenotazione al progetto** crea il suo evento, una volta sola anche se lo chiede più volte.
+- **Già occupato?** Se inserisce un evento a un'ora in cui quella persona ha altro lavoro, il modulo indica **Anche previsto** con quel lavoro. È un avviso; può salvare comunque.
 - Nella scheda **Team**, **Aggiungi al team** inserisce un membro o un fornitore, con ciò che fa. Un fornitore non riceve per questo un account. Chi può ordinare apre un **Nuovo ordine di acquisto** dalla voce di un fornitore del team; il fornitore e il progetto sono già scelti.
 - **La tariffa di un membro.** Finché **Tempo dei membri** è attivo, i membri del team [registrano da sé il proprio tempo](help:user.invoicing.project-time). Nella scheda **Team**, **Imposta tariffa** dice a quale prezzo si fattura una loro ora. Senza tariffa un membro non può registrare tempo; una nuova tariffa vale solo per il tempo registrato da allora in poi.
 - **Il tempo in attesa.** Nella scheda **Lavoro**, **In attesa di una decisione** elenca il tempo dei membri che nessuno ha ancora accettato o che è stato loro restituito. Non conta in nessun totale e non arriva su nessuna fattura. Finché c'è tempo in attesa, il progetto non si può chiudere: chi può decidere lo accetta o lo rifiuta in [Eventi](app:/events).
@@ -1219,6 +1225,7 @@ Senza cronometro, tocchi **Registra tempo** accanto a **Il mio tempo** e compili
 - **Scarti** rimuove per sempre un tempo che non ha salvato.
 - **Prima di salvare.** Nessun altro vede quel tempo, e non conta.
 - **Chi può registrare.** **Tempo** è nel menu finché **Tempo dei membri** è attivo in [Funzionalità](app:/features), per chi ha il diritto **Registrare il proprio tempo sui progetti**. Il modulo offre i progetti aperti il cui team La nomina. Se dice che manca la Sua tariffa, chieda a chi segue il progetto.
+- **Una sala per il Suo lavoro.** **Prenota uno spazio** nella pagina **Tempo** apre la [pagina di prenotazione](help:user.reserve.book); la Sua prenotazione figura poi in **I miei incarichi**. **Collega questa prenotazione a un progetto** fa lo stesso per una prenotazione precedente. Il tempo che ne registra prende il giorno e gli orari dalla prenotazione.
 - **Che cosa rifiuta il modulo.** Un giorno che deve ancora venire, un giorno fuori dalle date del progetto e più di 24 ore in una voce. Lo dice al campo, prima di inviare qualcosa.
 - **Finché non è accettato.** In **Il mio tempo** dice **In attesa di una decisione**; **Ritira** lo restituisce a Lei. Anche un tempo rifiutato, o a cui nessuno risponde per sette giorni, torna a Lei: dice **Non conta ancora: lo corregga o lo rimuova**, con il motivo se è stato dato. Tocchi **Correggi e invia di nuovo** o **Rimuovere**: fino ad allora non conta.
 - **Accettato**, il tempo conta per il progetto e Lei non può più modificarlo. Se la Sua attività non chiede alcuna decisione, il Suo tempo è accettato appena lo salva.
@@ -1282,7 +1289,8 @@ Apre una fattura e vede a che punto è, cosa è successo e l'unica cosa da fare 
 
 **Da sapere**
 
-- **Via e-mail** invia la fattura all'e-mail di contatto del cliente, e **Invia di nuovo** la invia ancora una volta. Un'e-mail accettata dal fornitore non prova che sia stata letta.
+- **Via e-mail** invia la fattura all'indirizzo della scheda di fatturazione del cliente. Se non ne riporta nessuno, va all'indirizzo dell'account del cliente o, per un membro senza account, a quello del profilo che lei tiene per lui. **Invia di nuovo** la invia ancora una volta, all'indirizzo che vi figura in quel momento. I solleciti vanno allo stesso indirizzo. Un'e-mail accettata dal fornitore non prova che sia stata letta.
+- Se la pagina dice che il cliente non ha un indirizzo, o che un indirizzo non è completo, **Inserisci l'indirizzo e-mail** apre la scheda in cui si inserisce. Un cliente con un account tiene aggiornato da sé il proprio indirizzo.
 - Dal lato di prova la fattura arriva a Lei, non al cliente, e la pagina lo dice prima dell'invio: veda [A che cosa serve uno spazio di prova](help:user.advanced.test-space).
 - Sospesa, nessun sollecito parte finché non la riattiva.
 - La sostituzione o l'annullamento sono proposti finché niente è abbinato alla fattura, **Stralcia il resto** appena una parte è stata pagata. Una fattura non si modifica mai.
@@ -1603,6 +1611,8 @@ Il software del suo commercialista conosce i suoi registri con codici propri, e 
 
 Consegna al Suo commercialista le fatture e i pagamenti dell'anno.
 
+Ciò che Lei vende alla cassa non è ancora in questi file. Prima che Lei scelga un file, l’app dice quante vendite mancano e il loro totale, e lo dice anche la cartella per il Suo commercialista; il rapporto di giornata ha le cifre per i libri.
+
 <p><img src="images/user-invoicing-accounting-export.it.jpg" width="280"></p>
 
 **Passaggi**
@@ -1628,6 +1638,8 @@ Consegna al Suo commercialista le fatture e i pagamenti dell'anno.
 **Destinatari:** Proprietario · Amministratore fatturazione
 
 Prima che le cifre arrivino al Suo commercialista, vede se un periodo quadra: quanto dovevano i clienti all'inizio, che cosa è cambiato e quanto devono alla fine.
+
+Ciò che Lei vende alla cassa non è ancora verificato qui. Accanto al risultato, anche quando tutto torna, Lei legge quante vendite mancano e il loro totale; il rapporto di giornata ha le cifre per i libri.
 
 **Passaggi**
 

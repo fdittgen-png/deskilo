@@ -79,6 +79,10 @@ final Set<String> _exported = {
 const Map<String, String> _notExported = {
   'interworkspace_changes': 'a change of an order of two linked businesses, with the terms of both: a row names the document of the other business, which neither side may read. '
       'What was agreed is in each side\'s own sales order and purchase order, which are exported whole with their tables',
+  'billing_runs': 'the day through which the run that issues invoices by itself has looked: a state of this installation; '
+      'another space starts on its own first day and makes up nothing',
+  'billing_refusals': 'what a run could not issue yet, written again by every run and gone when it is issued: the next '
+      'night run says it anew',
   'interworkspace_orders': 'one order of two linked businesses: a row names the document of the other business too, which neither side may read. Each side\'s own quote, '
       'sales order and purchase order are exported whole with their tables',
   'member_absences': 'when a member is away and why: read through absences_v1, and the kind only by the person and whoever decides; a person\'s own export carries their rows',
@@ -764,6 +768,9 @@ const Map<String, Set<String>> _notExportedColumns = {
     'customer_group_id',
   },
   'services': {
+    // Who changed which value last and when, as account ids of this installation: a stamp like the row's own system
+    // columns, which another installation makes for itself.
+    'value_changes',
     // #4293 — the place an item belongs at: this installation's own place row. The places of a
     // configuration transfer are made again on import, so the id means nothing there; the home
     // is advice that moves no stock, set again from the registry.

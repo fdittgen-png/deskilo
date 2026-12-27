@@ -28,7 +28,7 @@ begin
   v_line := v_line || jsonb_build_object(
     'label', public.indemnity_line_label(v_service, v_lang), 'amount_cents', v_amount,
     'vat_percent', 0, 'vat_category', 'O',
-    'commercial', (v_line -> 'commercial') || jsonb_build_object(
+    'commercial', ((v_line -> 'commercial') - 'sells') || jsonb_build_object(
       'line_id', md5('session_deposit_indemnity:' || p_deposit.id::text)::uuid,
       'unit_price', (v_line #> '{commercial,unit_price}') || jsonb_build_object('basis', 'gross',
         'amount', trim_scale(v_amount::numeric / power(10::numeric, public.currency_minor_digits(p_deposit.currency)))::text),

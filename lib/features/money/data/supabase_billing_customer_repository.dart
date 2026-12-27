@@ -162,6 +162,9 @@ class SupabaseBillingCustomerRepository implements BillingCustomerRepository {
         DkCode.dku17 => BillingCustomerRefusalKind.archived,
         DkCode.dku18 => BillingCustomerRefusalKind.metOnce,
         DkCode.dku19 => BillingCustomerRefusalKind.accessUnanswered,
+        // a member who leaves and stays a customer (1433)
+        DkCode.dku20 => BillingCustomerRefusalKind.notLeft,
+        DkCode.dku21 => BillingCustomerRefusalKind.erased,
         // a request id that holds another create (1099)
         DkCode.dkg30 => BillingCustomerRefusalKind.other,
         // a method off the list, or sales orders switched off, for a customer's usual method (1247)

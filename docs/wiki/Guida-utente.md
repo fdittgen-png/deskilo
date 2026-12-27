@@ -633,7 +633,7 @@ Apre uno spazio e non sa da dove cominciare. La scheda **Primi passi** le indica
 
 **Destinatari:** Proprietario
 
-La guida alla configurazione porta la Sua attività al suo primo obiettivo: la prima fattura, la prima prenotazione o la prima quota associativa. Prima ci sono al massimo due passi. Tutto il resto può aspettare.
+La guida alla configurazione porta la Sua attività al suo primo obiettivo, per esempio la prima fattura, la prima prenotazione o il primo preventivo. Prima ci sono al massimo due passi. Tutto il resto può aspettare.
 
 <p><img src="images/user-start-guide-goal.it.b52c27427.jpg" width="280"></p>
 
@@ -642,19 +642,40 @@ La guida alla configurazione porta la Sua attività al suo primo obiettivo: la p
 **Passaggi**
 
 1. Crei o apra la Sua attività nell'app.
-2. Apra **Configurare lo spazio** > **Configurare lo spazio**. Il titolo indica il Suo primo obiettivo e sotto si legge a che punto è: «0 di 2 fatti».
+2. Apra **Configurare lo spazio** > **Configurare lo spazio**. Il titolo indica il Suo primo obiettivo e sotto, se l'obiettivo ha dei passi, si legge a che punto è: «0 di 2 fatti».
 3. Il passo successivo si trova su una scheda. Tocchi **Continua**, compili la pagina e salvi.
 4. Dove la scheda mostra **Valori abituali**, l'app ha scelto ciò che prende la maggior parte delle attività del Suo tipo. Tocchi **Mantieni** per accettare o **Modifica** per indicare i Suoi.
 5. Faccia l'altro passo dell'obiettivo. Ora la riga dice «1 di 2 fatti».
-6. Quando la scheda dice **È tutto pronto**, tocchi il suo pulsante: apre una nuova fattura, il calendario, la pianta o le quote.
+6. Quando la scheda dice **Può ricevere la Sua prima prenotazione.** o la stessa cosa per un altro obiettivo, tocchi il suo pulsante. Apre la pagina in cui lo fa: una nuova fattura, un nuovo preventivo, il calendario, la pianta, le quote o la pagina in cui si registra il tempo.
 
-*Il primo obiettivo di ogni tipo di attività*
+**Pronto** significa che la prima cosa si può fare davvero adesso. Una frase come **Può ricevere la Sua prima prenotazione.** compare solo quando DesKilo lo ha appena verificato. Altrimenti la guida nomina l’unica cosa che manca, per esempio **Tutte le lezioni sono al completo.**, con il pulsante per la pagina in cui rimediare. **Impossibile verificare** significa che per ora nessuno lo sa, quindi non è un sì: tocchi **Riprova**. La stessa frase si trova nella panoramica e in **Controlla e apri**.
 
-| Tipo di attività | Primo obiettivo | I suoi passi |
+**Scegliere un altro primo obiettivo**
+
+Il tipo della Sua attività suggerisce soltanto un obiettivo. Decide Lei.
+
+1. Nella guida alla configurazione, vada alla scheda **Che cosa vuole fare per prima?** e tocchi **Cambia**. La scheda manca quando non c'è un altro obiettivo da scegliere e una volta raggiunto l'obiettivo suggerito.
+2. Selezioni un obiettivo. **Suggerito** si trova sotto quello abituale per il Suo tipo di attività.
+3. Tocchi **Iniziare da qui**. La guida porta ora a questo obiettivo.
+
+L'elenco contiene gli obiettivi la cui funzione è attiva. Scegliere un obiettivo non attiva nessuna funzione. Due obiettivi richiedono una funzione che non tutte le attività hanno:
+
+- **Invii il Suo primo preventivo** richiede **Preventivi ai clienti**. Il suo passo è **Identità legale**, e ci deve essere un cliente.
+- **Registri il Suo primo tempo** richiede **Tempo dei membri**. Non ha nessun passo; ci deve essere un progetto aperto.
+
+Un libero professionista e un'impresa di servizi trovano questi due subito dopo la fattura.
+
+La Sua scelta è anche un'impostazione: **Valori delle impostazioni** > **Attività** > **Che cosa fare per prima**. Lì può tornare a **Ciò che si adatta al tipo di attività** o prendere **Nessun obiettivo**.
+
+Quando il Suo obiettivo è raggiunto, una scheda lo dice, per esempio **Il Suo primo preventivo è inviato.**, e propone il successivo. Tocchi **Poi: Invii la Sua prima fattura** per continuare, o **Nient’altro** per una guida senza obiettivo. Nulla si apre da solo.
+
+*L'obiettivo che l'app suggerisce a ogni tipo di attività*
+
+| Tipo di attività | Obiettivo suggerito | I suoi passi |
 |---|---|---|
-| **Spazio di coworking** | Riceva la prima prenotazione | **Posti sulla pianta** · **Prezzi e piani** |
-| **Studio** | Riceva la prima prenotazione | **Lezioni e appuntamenti** · **Orario settimanale** |
-| **Ambulatorio** · **Salone** | Riceva la prima prenotazione | **Lezioni e appuntamenti** · **Insegnanti e orari** |
+| **Spazio di coworking** | Riceva la prima prenotazione di un posto | **Posti sulla pianta** · **Prezzi e piani** |
+| **Studio** | Riceva la prima prenotazione di una lezione | **Lezioni e appuntamenti** · **Orario settimanale** |
+| **Ambulatorio** · **Salone** | Riceva il Suo primo appuntamento | **Lezioni e appuntamenti** · **Insegnanti e orari** |
 | **Negozio** · **Libero professionista** · **Impresa di servizi** | Invii la Sua prima fattura | **Identità legale** · **Come riceve i pagamenti** |
 | **Associazione** | Addebiti la prima quota associativa | **Prezzi e piani** · **Invitare membri** |
 
@@ -663,9 +684,9 @@ La guida alla configurazione porta la Sua attività al suo primo obiettivo: la p
 - Un passo che ne aspetta un altro dice quale. Se una funzione è disattivata, i suoi passi scompaiono e subentra l'obiettivo successivo adatto alla Sua attività.
 - **Più tardi** contiene i passi che possono aspettare, **Fatto** quelli conclusi. Entrambi sono chiusi; il numero dopo il nome dice quanti sono.
 - Dopo **Mantieni**, **Annulla** ritira il Suo sì finché non chiude l'app.
-- Raggiunto l'obiettivo, il titolo scompare. I passi sotto **Più tardi** restano per quando Le serviranno.
+- Raggiunto l'obiettivo, il suo titolo scompare. I passi sotto **Più tardi** restano per quando Le serviranno.
 - Aprire un passo non lo conclude. Lo conclude ciò che salva.
-- Sotto l'elenco, **Che cosa fa la Sua attività** cambia le funzioni che usa e **Verifichi e apra** mostra che cosa è pronto, che cosa resta da fare e che cosa è pubblico. **Impostazioni avanzate** è chiuso più in basso.
+- Sotto l'elenco, **Che cosa fa la Sua attività** cambia le funzioni che usa e **Controlla e apri** mostra che cosa è pronto, che cosa resta da fare e che cosa è pubblico. **Impostazioni avanzate** è chiuso più in basso.
 - Su un telefono, una barra in basso riporta alla guida e porta al passo successivo. In una finestra larga, l'elenco resta accanto alla pagina del passo.
 - Quando sceglie il paese, in **Nome, paese e fuso orario** o per un'altra attività, una frase dice se le fatture, le fatture elettroniche e la dichiarazione IVA sono pronte lì. **Altro** apre i dettagli.
 - La guida di avvio online è documentazione, non un modulo di configurazione separato.
@@ -1209,7 +1230,7 @@ Vuole tutto ciò che ha una data in un unico posto: le Sue prenotazioni, le lezi
 
 - Tutti nello spazio vedono le prenotazioni in **Posti**, perché la piantina mostra l'occupazione a tutti. I messaggi e il denaro restano privati per Lei e per le persone che le regole dello spazio autorizzano.
 - Con il permesso sulle finanze o sui membri apre il calendario di un altro membro in **Filtri**. Ciò che il server non consente è nominato sopra i giorni e non sembra mai un giorno vuoto.
-- Se emette fatture dalle Vendite, il lavoro di progetto con una data e un'ora, come il tempo registrato, sta nel Calendario e apre il suo progetto. Il lavoro senza ora, e il progetto stesso, ne restano fuori.
+- Il lavoro di progetto sta nel Calendario nel suo giorno e apre il suo progetto: il lavoro con un'ora a quell'ora, un evento senza ora in testa al suo giorno. Se emette fatture dalle Vendite, vede il lavoro di tutta l'azienda. Gli altri membri di un team vedono i propri eventi e tempi, che portano alla pagina **Tempo**.
 - Il Suo spazio può limitare il Calendario alle prenotazioni oppure a un elenco.
 
 **Vedi anche:** [Giorno, settimana, mese ed elenco nel Calendario](#giorno-settimana-mese-ed-elenco-nel-calendario) · [Spostare o prolungare una prenotazione nel Calendario](#spostare-o-prolungare-una-prenotazione-nel-calendario) · [Salvare una prenotazione nel proprio calendario](#salvare-una-prenotazione-nel-proprio-calendario)
@@ -1480,13 +1501,13 @@ Vuole un unico posto che risponda: oggi c'è qualcosa che ha bisogno di me?
 
 **Passaggi**
 
-1. Apra [Cosa ti aspetta](https://fdittgen-png.github.io/deskilo/#/attention) dal menu. Nella panoramica, **Da fare** mostra le prime cinque righe, e «Tutto (n)» apre l'elenco intero.
+1. Apra [Cosa ti aspetta](https://fdittgen-png.github.io/deskilo/#/attention) dal menu. Nella panoramica, **Da fare** mostra le prime cinque righe e dice quante attività sono («5 di 6 attività mostrate»); «Vedi tutte (6)» apre l'elenco intero.
 2. Legga il riepilogo in alto («3 cose la aspettano»), poi le righe sotto i loro titoli: **Denaro che esce**, **Una persona che aspetta**, **Lavoro che aspetta**, **Un mese che si chiude**, **Configurazione che non fa ciò che dice** e, per ultimo, **Per lei**. Ogni titolo indica quante righe ha. I ritardi più costosi vengono per primi, e sotto un titolo viene prima ciò che è scaduto o aspetta da più tempo.
 3. Tocchi una riga per occuparsene: apre la schermata in cui si fa il lavoro.
 
 **Da sapere**
 
-- Questa schermata esiste solo se il suo spazio di lavoro ha attivato la funzione **Cosa la aspetta**; senza di essa l'indirizzo riporta alla pagina iniziale, e la panoramica mostra le sue prime righe senza «Tutto (n)».
+- Questa schermata esiste solo se il suo spazio di lavoro ha attivato la funzione **Cosa la aspetta**; senza di essa l'indirizzo riporta alla pagina iniziale, e la panoramica mostra le sue prime righe senza «Vedi tutte».
 - Una riga rappresenta un tipo di lavoro: «Ammettere 2 persone che chiedono di entrare» è una riga per due persone, mentre ogni richiesta da confermare è una riga a sé. Quando non c'è nulla in attesa, la schermata indica **Niente la aspetta**.
 - Vede solo il lavoro che può fare: una riga richiede che la sua funzione sia attiva e il permesso della schermata che apre. Oltre alle richieste da confermare e alle persone che chiedono di entrare, l'elenco raccoglie il denaro (documenti d'acquisto da decidere, posti a lezione da pagare, movimenti bancari da abbinare, dichiarazioni IVA da presentare, rapporti di regolamento e fatture elettroniche del fornitore da esaminare, il «Da fare» della fatturazione), il magazzino (articoli al punto di riordino, conteggi da approvare o da fare, trasferimenti da ricevere) e le persone (richieste sui dati personali, collegamenti chiesti da altre aziende).
 - **Per lei** raccoglie il suo lavoro in questa azienda, dopo tutto ciò che l'azienda aspetta: un posto a lezione offerto a lei, da prendere prima che l'offerta scada (apre le lezioni); una sua prenotazione ancora senza risposta (apre la pagina delle prenotazioni, che interroga di nuovo il server); i suoi documenti di questa azienda ancora da pagare, e quello in scadenza per primo decide dove sta la riga (apre le sue finanze per questa azienda); le richieste di messaggio da accettare o ignorare (aprono i suoi messaggi); e il suo accesso agli assistenti che termina presto. Un membro senza nessun altro permesso vede solo questa sezione.
@@ -2577,7 +2598,8 @@ Vuole sapere che cosa invia l'app quando qualcosa va storto, oppure impedirlo.
 **Da sapere**
 
 - Una segnalazione va solo all'installazione a cui ha effettuato l'accesso, mai a un'altra società. Il suo operatore la legge; le aziende di cui è membro non la vedono.
-- Indica la versione dell'app, la piattaforma, il tipo di errore e il punto dell'app in cui è avvenuto. Non contiene mai ciò che ha digitato, il testo dell'errore, un indirizzo e-mail, un nome o una chiave.
+- Indica la versione dell'app, la piattaforma, il tipo di errore, il punto dell'app in cui è avvenuto e il nome che il programma stesso dà alla parte che non ha funzionato. Non contiene mai ciò che ha digitato, il testo dell'errore, un indirizzo e-mail, il nome di una persona o una chiave.
+- Un rifiuto che l'app prevede, per esempio un posto già occupato, non è un errore e non viene inviato.
 - Ogni persona invia al massimo un numero stabilito di segnalazioni all'ora, una segnalazione ha una dimensione massima e l'installazione elimina le segnalazioni dopo un numero stabilito di giorni. L'operatore stabilisce tutti e tre.
 - Disattivato, nulla lascia il dispositivo: l'errore resta nel registro di questo dispositivo. Un assistente collegato al Suo account non invia mai una segnalazione.
 - Dove un'azienda attiva **Tempi dei moduli**, lo stesso interruttore consente anche all'app di inviare quanto ha impiegato ogni modulo a comparire e cosa ha atteso: lo schema di indirizzo del modulo, i nomi di ciò che ha caricato e la durata di ogni parte. Mai un identificativo, un valore digitato, un indirizzo e-mail o un nome; l'installazione li ripulisce di nuovo prima di conservarli. Disattivato, nessun tempo lascia il dispositivo.
@@ -3548,7 +3570,7 @@ Ogni movimento di un estratto importato attende che una persona dica che cos'è.
 
 **Passaggi**
 
-1. Apri [Estratti conto](https://fdittgen-png.github.io/deskilo/#/money/bank) e tocca un estratto: i suoi movimenti sono elencati sotto **2 · Assegnare i movimenti**.
+1. Apri [Estratti conto](https://fdittgen-png.github.io/deskilo/#/money/bank) e tocca un estratto: i suoi movimenti sono elencati sotto **2 · Assegnare i movimenti**. L'attività **Abbinare 17 movimenti bancari** sotto **Da fare**, e **Movimenti bancari da abbinare** nella contabilità, portano direttamente a questo lavoro: se un solo estratto ha movimenti da trattare, si apre con questi in alto e quelli già trattati sotto. Se più estratti ne hanno, questi vengono per primi, ciascuno con il numero da trattare.
 2. Denaro in entrata: tocca il movimento e scegli la fattura che paga. Le più probabili sono in cima, ognuna con il suo motivo: *Importo uguale, numero nel testo, 2 giorni di distanza*. Si apre **Controlla il pagamento**, che mostra per ogni fattura quanto è aperto, quanto copre questo pagamento e quanto resta. Controlla e tocca il pulsante che indica l'importo, per esempio quello per 150,00 € e 2 fatture. Se alcune fatture danno insieme esattamente l'importo ricevuto, sono già scelte. Quando DesKilo è sicuro di alcuni movimenti, un pulsante li indica con il loro totale, per esempio **Confermi i 3 abbinamenti sicuri · 1.234,00 €**. Sicuro vuol dire: il testo della banca indica una sola fattura aperta, con il suo numero o il suo riferimento, e l'importo è esattamente quanto deve ancora. L'elenco si apre prima che si scriva qualcosa; tolga la spunta a ciò che non vuole e confermi. Un abbinamento che non riesce è indicato con il suo motivo, gli altri restano fatti e **Riprova** invia solo ciò che resta.
 3. Denaro in entrata da un cliente ancora senza fattura: tocchi il movimento, poi **Non è una fattura** e **Ancora nessuna fattura: pagamento di un cliente**, scelga il **Cliente** e tocchi **Registra il pagamento**. Il movimento si legge allora come pagamento di quel cliente, da assegnare in Fatture.
 4. Un pagamento di un cliente in attesa di assegnazione: toccalo, poi **Apri Fatture** per assegnarlo in **Da fare** a una o più fatture, **Abbina a una fattura** per saldare qui una fattura, oppure **Ritira** se non è denaro di quel cliente.
@@ -3911,6 +3933,7 @@ Oggi ha reso un servizio a un cliente indicato (una consulenza, una lezione, un 
 
 - Un altro cliente o un’altra data della prestazione porta il prezzo che vale per loro. Un prezzo digitato resta, come il prezzo di una bozza salvata. Se un prezzo non è stato letto, è detto sotto il prezzo.
 - L’aliquota IVA mostra sempre la sua cifra e l’origine: l’articolo, il servizio o l’aliquota abituale dell’azienda. Un’azienda che non applica l’IVA non vede alcuna aliquota, solo il motivo in vigore.
+- Un'azienda francese che applica l'IVA vede **Bene o servizio?** su una riga scritta a parole. La sua fattura indica allora se addebita beni, servizi o entrambi; finché una riga resta senza risposta, non indica nulla. Un articolo o un servizio del catalogo e un noleggio lo dicono da soli.
 - L’elenco **Unità** contiene le unità della sua azienda e, insieme, ora, giorno, settimana, mese, anno e forfait. Una nuova riga parte dal pezzo.
 - Il prezzo concordato con un cliente vale anche su una fattura, anche se l’azienda non usa né preventivi né ordini. Se il prezzo non può essere letto, un prezzo digitato resta, e la riga dice **Impossibile leggere il prezzo configurato. Riprovare.**; nessun altro prezzo prende il suo posto.
 - Lo stesso campo cliente si trova su un preventivo e su un ordine. Un **Cliente senza nome** non ha ancora un nome: lo scelga e si apre la sua scheda, dove può inserirlo.
@@ -3962,7 +3985,7 @@ Una nota di credito corregge una fattura senza mese emessa a ragione: il cliente
 - Mai più di quanto fatturato. Una riga può essere accreditata in più note di credito, ma mai oltre la quantità fatturata; la nota di credito che prende l'ultimo di una riga prende esattamente quanto resta del suo importo.
 - Riduce la fattura una sola volta. Quanto la nota di credito detrae non è più chiesto: né sulla fattura, né in un sollecito, né abbinando un pagamento. Una fattura saldata da entrambi riporta per esempio **Saldata: 3.559,20 € pagati, 177,60 € accreditati**, e la sua nota di credito **Detratta dalla fattura**.
 - Si rimborsa solo quanto il cliente ha pagato in più. **Pagare i rimborsi** in **Da fare** cita una nota di credito solo finché resta qualcosa da rimborsare, e il cliente riporta allora **Lei deve** con l'importo.
-- Dove trovarla. Il filtro **Note di credito** sopra l'elenco delle fatture le mostra tutte, ciascuna con il suo nome e un importo sotto zero; riducono la cifra **Fatturato** del loro mese. In **Cosa è successo** la fattura nomina le sue note di credito e la nota di credito la sua fattura: ne tocchi una per aprirla. Sotto stanno il motivo, se è stato registrato, e quanto è stato rimborsato e quando.
+- Dove trovarla. Il filtro **Note di credito** sopra l'elenco delle fatture le mostra tutte, ciascuna con il suo nome e un importo sotto zero, o di 0,00 quando la merce resa e la sua cauzione si compensano; riducono la cifra **Fatturato** del loro mese. In **Cosa è successo** la fattura nomina le sue note di credito e la nota di credito la sua fattura: ne tocchi una per aprirla. Sotto stanno il motivo, se è stato registrato, e quanto è stato rimborsato e quando.
 - La merce va dove sceglie Lei. Per la merce danneggiata è proposto **Il cliente la tiene**, altrimenti **Di nuovo alla sua ubicazione**. La merce che torna è registrata come reso del cliente della nota di credito, mai più di quanto è ancora presso il cliente: contano i beni già resi tramite il magazzino.
 - Che cosa è stampato. Il cliente legge la fattura corretta, le righe accreditate con la loro IVA e il motivo.
 - Note di credito disattivate. **Altro** mostra allora **Emettere una nota di credito (disattivato)**. La tocchi e scelga **Attivare e continuare**. Serve il diritto **Modificare le impostazioni dello spazio**; senza, legge chi può farlo.
@@ -4568,7 +4591,10 @@ Apra l’articolo in **Magazzino → Articoli** (serve la funzione *Di cosa è f
 
 **Da sapere**
 
-- La vendita di un articolo simile non toglie ancora i suoi componenti dalla giacenza.
+- Quando vende un articolo simile, i suoi componenti escono dalla giacenza: alla cassa, su una fattura, con una consegna o alla conferma di un addebito. Contano i componenti del giorno della vendita. Ciò che scade prima esce prima.
+- Se un componente non basta, non si vende e non si preleva nulla. Il messaggio dice quale componente manca.
+- Un reso riporta in giacenza ciò che è uscito con la vendita, anche se nel frattempo ha cambiato i componenti.
+- L’articolo in sé non si riceve, non si conta e non si sposta mai. Lo faccia con i suoi componenti.
 - I componenti salvati non vengono mai sovrascritti: ogni salvataggio è un nuovo elenco, che vale dal suo giorno.
 - Cambiare i componenti richiede il diritto di gestire i servizi o quello di gestire il magazzino. Chi può solo vedere il magazzino legge la scheda, senza il pulsante.
 - Se nel frattempo qualcun altro ha salvato i componenti, quanto ha scritto resta nel modulo. **Rileggi i componenti** mostra i suoi.
@@ -4600,7 +4626,8 @@ Lei vuole dire che cos’è un articolo, quanto costa e se lo vende, lo acquista
 
 - **Altro** mostra la **Descrizione** e l’**Unità di vendita**, che segue l’unità finché Lei non ne sceglie un’altra. Per un articolo esistente, **Categoria, promozione e pagina pubblica** apre il resto sopra il modulo: ciò che ha scritto rimane e viene salvato con il modulo.
 - **Se è stata salvata solo una parte**, il modulo resta aperto e indica che cosa è salvato, che cosa no e perché. Salvi di nuovo: viene inviato solo il resto.
-- **Se nel frattempo qualcun altro ha modificato l’articolo**, il modulo indica che cosa è salvato ora. Un campo che Lei non ha toccato prende il nuovo valore. Controlli i campi e salvi di nuovo.
+- **Se nel frattempo qualcun altro ha modificato l’unità, il codice a barre o un interruttore**, il modulo indica che cosa è salvato ora. Un campo che Lei non ha toccato prende il nuovo valore. Controlli i campi e salvi di nuovo.
+- **Se nel frattempo qualcun altro ha modificato il nome, il prezzo, l’aliquota IVA o la descrizione**, nulla viene sovrascritto. Il modulo resta aperto e indica sotto il campo che cosa è salvato ora e che cosa Lei ha visto. **Prendi 4,80 €** mette nel campo il valore salvato, e Lei salva come sempre. **Tieni il mio** salva ciò che ha scritto; il modulo si salva da solo appena nessuna domanda di questo tipo è aperta. Fino ad allora non viene salvato altro del modulo; solo un articolo che toglie dalla vendita ne è tolto subito.
 - **Se le aliquote IVA o le posizioni non si possono leggere**, il modulo lo dice e propone **Riprova**.
 - **Chi può modificare che cosa.** Nome, prezzo, aliquota e descrizione richiedono il diritto di gestire i servizi, il resto quello di gestire le scorte. Ciò che Lei non può modificare è in grigio, con il diritto necessario.
 
@@ -5089,6 +5116,7 @@ Appartiene a più spazi e vuole tutte le Sue fatture, i Suoi pagamenti e i Suoi 
 **Da sapere**
 
 - **Da pagare** mette per primo ciò che è scaduto, poi ciò che resta da pagare. Mostra «Niente da pagare — è in regola» quando non deve nulla.
+- **Il suo credito** viene lì per ultimo: le note di credito che un'azienda deve ancora rimborsarLe, ciascuna con quanto ne resta, e la loro somma sopra l'elenco. Una che ha solo ridotto una fattura che Lei non aveva pagato si trova sotto **Pagate** e riporta **Detratta dalla fattura**.
 - **Solleciti** elenca i solleciti ricevuti, con il loro livello.
 - Cronologia completa, utilizzo e altri server sono raggiungibili dalla stessa schermata.
 - Una fattura ancora da pagare mostra **Riferimento da indicare**: il riferimento stampato sulla fattura, fissato alla sua emissione. Lo copi con il pulsante di copia e lo indichi nel bonifico, perché l'azienda trovi il Suo pagamento sul proprio estratto conto. Una fattura più vecchia, o di un server che non lo indica, non ne mostra nessuno.
@@ -7871,6 +7899,7 @@ Vende qualcosa che non è un posto: un armadietto, la stampa, il caffè. Lo elen
 **Da sapere**
 
 - Un servizio non viene mai eliminato, solo disattivato, perché le fatture vi fanno riferimento.
+- Se qualcun altro ha modificato lo stesso campo di un servizio mentre Lei lo aveva aperto, nulla viene sovrascritto: il modulo indica sotto il campo che cosa è salvato ora e che cosa Lei ha visto, e Lei prende quel valore o tiene il Suo.
 - Un servizio che proviene da una scorta mostra quanti ne restano, oppure **Esaurito**.
 - Per registrarne uno per un membro, usi **Aggiungi un servizio** sulla sua pagina. Scelga il servizio e la quantità; il pulsante indica l'importo. Il mese è quello in corso; **Un altro mese** permette di tornare indietro.
 - **Mostra sulla nostra pagina pubblica**: la pagina pubblica, la sua scheda in Scopri e la ricerca per servizio riportano i primi 12 servizi pubblici, nell'ordine dell'elenco dei servizi (categoria, poi nome). L'elenco indica quanti servizi sono pubblici e segnala quelli che la pagina non mostra.
@@ -8705,6 +8734,8 @@ Un'aliquota cambia a partire da una data. Le operazioni passate conservano il ve
 
 Vuole l'IVA di un periodo calcolata dalle Sue fatture e dagli incassi, pronta da presentare all'amministrazione finanziaria o da consegnare al Suo commercialista. Chi legge le finanze apre la pagina, legge le dichiarazioni ed esporta i loro file; solo il proprietario prepara e presenta una dichiarazione.
 
+Ciò che Lei vende alla cassa non è ancora nelle cifre della dichiarazione. La pagina dice quante vendite e correzioni del periodo mancano e il loro totale; **Aprire i rapporti di giornata** mostra le cifre per i Suoi libri.
+
 <p><img src="images/user-money-vat-declaration.it.b8fa17aa9.jpg" width="280"></p>
 
 **Passaggi**
@@ -9230,6 +9261,10 @@ Lei crea un progetto per un cliente, registra il lavoro svolto e vede quanto ren
 - Nella scheda **Lavoro**, toccare **+ Tempo**, **+ Vendita**, **+ Acquisto**, **+ Persona** o **+ Evento**. Il progetto è già scelto. Nel mezzo della Sua giornata, toccare un lavoro nel [Calendario](https://fdittgen-png.github.io/deskilo/#/calendar): il suo progetto si apre in questa scheda, dove si trova quel lavoro.
 - **Chi fa che cosa.** Quando l'azienda ha più membri attivi, un evento e un tempo dicono chi se ne occupa. Un evento aperto di cui non si occupa nessuno riporta **ancora nessuno**. Nel modulo il campo si chiama **Chi se ne occupa**; con **Assegna** si affida un evento a un'altra persona.
 - **Fatto** conserva, su un evento, il giorno in cui è stato svolto; **Riapri** lo annulla.
+- **Prenota uno spazio.** Nella scheda **Lavoro**, **Prenota uno spazio** apre la [pagina di prenotazione](#prenotare-un-posto) per il progetto. Scelga lo spazio e l'orario come sempre. Quando la prenotazione è confermata, il progetto mostra un evento con il suo giorno e i suoi orari. **Prenota senza il progetto** fa solo una prenotazione. Il pulsante c'è finché le prenotazioni sono attive e Lei può farne.
+- **Una prenotazione, un evento.** Un evento con uno spazio prenotato prende il giorno e gli orari dalla prenotazione: li modifichi lì, con **Apri la prenotazione**. Se la prenotazione viene annullata, l'evento resta e lo dice. Se toglie l'evento, la prenotazione resta. Chi non può vedere la prenotazione legge solo **Uno spazio è prenotato**.
+- **Una prenotazione senza progetto.** Una prenotazione che attendeva una decisione, o che non è potuta entrare nel progetto, figura in **Prenotazioni senza progetto**. **Collega questa prenotazione al progetto** crea il suo evento, una volta sola anche se lo chiede più volte.
+- **Già occupato?** Se inserisce un evento a un'ora in cui quella persona ha altro lavoro, il modulo indica **Anche previsto** con quel lavoro. È un avviso; può salvare comunque.
 - Nella scheda **Team**, **Aggiungi al team** inserisce un membro o un fornitore, con ciò che fa. Un fornitore non riceve per questo un account. Chi può ordinare apre un **Nuovo ordine di acquisto** dalla voce di un fornitore del team; il fornitore e il progetto sono già scelti.
 - **La tariffa di un membro.** Finché **Tempo dei membri** è attivo, i membri del team [registrano da sé il proprio tempo](#registrare-il-suo-tempo-su-un-progetto). Nella scheda **Team**, **Imposta tariffa** dice a quale prezzo si fattura una loro ora. Senza tariffa un membro non può registrare tempo; una nuova tariffa vale solo per il tempo registrato da allora in poi.
 - **Il tempo in attesa.** Nella scheda **Lavoro**, **In attesa di una decisione** elenca il tempo dei membri che nessuno ha ancora accettato o che è stato loro restituito. Non conta in nessun totale e non arriva su nessuna fattura. Finché c'è tempo in attesa, il progetto non si può chiudere: chi può decidere lo accetta o lo rifiuta in [Eventi](https://fdittgen-png.github.io/deskilo/#/events).
@@ -9282,6 +9317,7 @@ Senza cronometro, tocchi **Registra tempo** accanto a **Il mio tempo** e compili
 - **Scarti** rimuove per sempre un tempo che non ha salvato.
 - **Prima di salvare.** Nessun altro vede quel tempo, e non conta.
 - **Chi può registrare.** **Tempo** è nel menu finché **Tempo dei membri** è attivo in [Funzionalità](https://fdittgen-png.github.io/deskilo/#/features), per chi ha il diritto **Registrare il proprio tempo sui progetti**. Il modulo offre i progetti aperti il cui team La nomina. Se dice che manca la Sua tariffa, chieda a chi segue il progetto.
+- **Una sala per il Suo lavoro.** **Prenota uno spazio** nella pagina **Tempo** apre la [pagina di prenotazione](#prenotare-un-posto); la Sua prenotazione figura poi in **I miei incarichi**. **Collega questa prenotazione a un progetto** fa lo stesso per una prenotazione precedente. Il tempo che ne registra prende il giorno e gli orari dalla prenotazione.
 - **Che cosa rifiuta il modulo.** Un giorno che deve ancora venire, un giorno fuori dalle date del progetto e più di 24 ore in una voce. Lo dice al campo, prima di inviare qualcosa.
 - **Finché non è accettato.** In **Il mio tempo** dice **In attesa di una decisione**; **Ritira** lo restituisce a Lei. Anche un tempo rifiutato, o a cui nessuno risponde per sette giorni, torna a Lei: dice **Non conta ancora: lo corregga o lo rimuova**, con il motivo se è stato dato. Tocchi **Correggi e invia di nuovo** o **Rimuovere**: fino ad allora non conta.
 - **Accettato**, il tempo conta per il progetto e Lei non può più modificarlo. Se la Sua attività non chiede alcuna decisione, il Suo tempo è accettato appena lo salva.
@@ -9345,7 +9381,8 @@ Apre una fattura e vede a che punto è, cosa è successo e l'unica cosa da fare 
 
 **Da sapere**
 
-- **Via e-mail** invia la fattura all'e-mail di contatto del cliente, e **Invia di nuovo** la invia ancora una volta. Un'e-mail accettata dal fornitore non prova che sia stata letta.
+- **Via e-mail** invia la fattura all'indirizzo della scheda di fatturazione del cliente. Se non ne riporta nessuno, va all'indirizzo dell'account del cliente o, per un membro senza account, a quello del profilo che lei tiene per lui. **Invia di nuovo** la invia ancora una volta, all'indirizzo che vi figura in quel momento. I solleciti vanno allo stesso indirizzo. Un'e-mail accettata dal fornitore non prova che sia stata letta.
+- Se la pagina dice che il cliente non ha un indirizzo, o che un indirizzo non è completo, **Inserisci l'indirizzo e-mail** apre la scheda in cui si inserisce. Un cliente con un account tiene aggiornato da sé il proprio indirizzo.
 - Dal lato di prova la fattura arriva a Lei, non al cliente, e la pagina lo dice prima dell'invio: veda [A che cosa serve uno spazio di prova](#a-che-cosa-serve-uno-spazio-di-prova).
 - Sospesa, nessun sollecito parte finché non la riattiva.
 - La sostituzione o l'annullamento sono proposti finché niente è abbinato alla fattura, **Stralcia il resto** appena una parte è stata pagata. Una fattura non si modifica mai.
@@ -9666,6 +9703,8 @@ Il software del suo commercialista conosce i suoi registri con codici propri, e 
 
 Consegna al Suo commercialista le fatture e i pagamenti dell'anno.
 
+Ciò che Lei vende alla cassa non è ancora in questi file. Prima che Lei scelga un file, l’app dice quante vendite mancano e il loro totale, e lo dice anche la cartella per il Suo commercialista; il rapporto di giornata ha le cifre per i libri.
+
 <p><img src="images/user-invoicing-accounting-export.it.b8fa17aa9.jpg" width="280"></p>
 
 **Passaggi**
@@ -9691,6 +9730,8 @@ Consegna al Suo commercialista le fatture e i pagamenti dell'anno.
 **Destinatari:** Proprietario · Amministratore fatturazione
 
 Prima che le cifre arrivino al Suo commercialista, vede se un periodo quadra: quanto dovevano i clienti all'inizio, che cosa è cambiato e quanto devono alla fine.
+
+Ciò che Lei vende alla cassa non è ancora verificato qui. Accanto al risultato, anche quando tutto torna, Lei legge quante vendite mancano e il loro totale; il rapporto di giornata ha le cifre per i libri.
 
 **Passaggi**
 
@@ -10261,7 +10302,7 @@ Gestisce l'installazione e vuole vedere che cosa è andato storto nelle app coll
 
 **Da sapere**
 
-- Una segnalazione indica il punto dell'app e il tipo di errore, il suo codice, la versione dell'app, la piattaforma e l'ora. Non contiene mai ciò che una persona ha digitato, un indirizzo e-mail, un nome o una chiave.
+- Una segnalazione ha come titolo il nome che il programma dà alla parte che non ha funzionato; un'app precedente non ne invia, e allora al suo posto c'è il tipo di errore. Sotto ci sono il tipo di errore e il punto dell'app, la versione dell'app, la piattaforma, l'ora e il suo codice. Non contiene mai ciò che una persona ha digitato, un indirizzo e-mail, il nome di una persona o una chiave.
 - Solo l'operatore dell'installazione le legge; le aziende dell'installazione non le vedono mai.
 - Nelle impostazioni, **Segnalazioni di errore per persona e ora**, **Dimensione massima di una segnalazione di errore** e **Conservare le segnalazioni di errore per** stabiliscono quante ne arrivano, quanto grandi e per quanto tempo. Ogni persona può disattivare le segnalazioni sul proprio dispositivo.
 

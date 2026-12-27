@@ -151,5 +151,72 @@
   "stockReasonCompositionChoose": "Choose a component.",
   "@stockReasonCompositionChoose": {
     "description": "At a line of the components whose item was not chosen"
+  },
+  "refusalComponentShortBy": "Not enough {component}: {held} there, {asked} needed. Nothing was sold or taken out of stock.",
+  "@refusalComponentShortBy": {
+    "description": "A sale of an item made of others was refused: the component that is short, how much of it there is, how much the sale needs",
+    "placeholders": {
+      "component": {
+        "type": "String"
+      },
+      "held": {
+        "type": "String"
+      },
+      "asked": {
+        "type": "String"
+      }
+    }
+  },
+  "refusalComponentShort": "There is not enough {component} for this sale. Nothing was sold or taken out of stock.",
+  "@refusalComponentShort": {
+    "description": "A sale of an item made of others was refused because a component is short, when the quantities are not told",
+    "placeholders": {
+      "component": {
+        "type": "String"
+      }
+    }
+  },
+  "refusalComponentExpired": "Too little {component} is still within its date, and expired goods are never sold. Nothing was sold or taken out of stock.",
+  "@refusalComponentExpired": {
+    "description": "A sale of an item made of others was refused because what is missing of a component is there but past its date",
+    "placeholders": {
+      "component": {
+        "type": "String"
+      }
+    }
+  },
+  "refusalComponentUnit": "The quantity of {component} can no longer be converted into the unit it is stocked in. Add the conversion on the page of {component}, then sell again.",
+  "@refusalComponentUnit": {
+    "description": "A sale of an item made of others was refused because the unit a component is counted in has lost its conversion",
+    "placeholders": {
+      "component": {
+        "type": "String"
+      }
+    }
+  },
+  "refusalComponentPieces": "{component} is tracked piece by piece, and its pieces cannot be named inside an item made of others. Sell {component} on a line of its own. Nothing was sold or taken out of stock.",
+  "@refusalComponentPieces": {
+    "description": "A sale of an item made of others was refused because a component is tracked piece by piece and nobody can name its pieces there",
+    "placeholders": {
+      "component": {
+        "type": "String"
+      }
+    }
+  },
+  "standaloneFieldOfComponent": "{component} (a component): {fact}",
+  "@standaloneFieldOfComponent": {
+    "description": "What a line of an invoice lacks, when a component of the item it sells is the cause: the component and the missing fact, as in Milk: enough on hand",
+    "placeholders": {
+      "component": {
+        "type": "String"
+      },
+      "fact": {
+        "type": "String"
+      }
+    }
+  },
+  "stockReasonCompositionNotStocked": "This item is made of others and is not stocked itself. Choose its components instead: they are what lies on the shelf.",
+  "@stockReasonCompositionNotStocked": {
+    "description": "Why an item made of others was refused where stock is received, counted, moved or taken out"
   }
 }

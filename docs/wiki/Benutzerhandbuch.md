@@ -633,7 +633,7 @@ Sie öffnen einen Space und wissen nicht, was Sie zuerst tun sollen. Die Karte *
 
 **Zielgruppe:** Inhaber
 
-Der Einrichtungsassistent führt Ihr Unternehmen zu seinem ersten Ziel: der ersten Rechnung, der ersten Buchung oder dem ersten Mitgliedsbeitrag. Davor stehen höchstens zwei Schritte. Alles andere kann warten.
+Der Einrichtungsassistent führt Ihr Unternehmen zu seinem ersten Ziel, zum Beispiel der ersten Rechnung, der ersten Buchung oder dem ersten Angebot. Davor stehen höchstens zwei Schritte. Alles andere kann warten.
 
 <p><img src="images/user-start-guide-goal.de.b52c27427.jpg" width="280"></p>
 
@@ -642,19 +642,40 @@ Der Einrichtungsassistent führt Ihr Unternehmen zu seinem ersten Ziel: der erst
 **Schritte**
 
 1. Legen Sie Ihr Unternehmen in der App an oder öffnen Sie es.
-2. Öffnen Sie **Workspace einrichten** > **Bereich konfigurieren**. Die Überschrift nennt Ihr erstes Ziel, darunter steht, wie weit Sie sind: „0 von 2 erledigt“.
+2. Öffnen Sie **Workspace einrichten** > **Bereich konfigurieren**. Die Überschrift nennt Ihr erstes Ziel, darunter steht bei einem Ziel mit Schritten, wie weit Sie sind: „0 von 2 erledigt“.
 3. Der nächste Schritt steht auf einer Karte. Tippen Sie auf **Weiter**, füllen Sie die Seite aus und speichern Sie.
 4. Wo die Karte **Übliche Werte** zeigt, hat die App gewählt, was die meisten Unternehmen Ihrer Art nehmen. Tippen Sie auf **Beibehalten**, um zuzustimmen, oder auf **Ändern**, um eigene Werte zu setzen.
 5. Erledigen Sie den anderen Schritt des Ziels. Jetzt steht dort „1 von 2 erledigt“.
-6. Wenn auf der Karte **Alles ist bereit** steht, tippen Sie auf ihren Knopf: Er öffnet eine neue Rechnung, den Kalender, den Plan oder die Beiträge.
+6. Wenn auf der Karte **Sie können die erste Buchung annehmen.** oder dasselbe über ein anderes Ziel steht, tippen Sie auf ihren Knopf. Er öffnet die Seite dafür: eine neue Rechnung, ein neues Angebot, den Kalender, den Plan, die Beiträge oder die Seite, auf der Zeit erfasst wird.
 
-*Das erste Ziel jeder Art von Unternehmen*
+**Bereit** heißt: Das Erste lässt sich jetzt wirklich tun. Ein Satz wie **Sie können die erste Buchung annehmen.** steht nur da, wenn DesKilo es gerade geprüft hat. Sonst nennt der Assistent das eine, das fehlt, zum Beispiel **Alle Kurstermine sind ausgebucht.**, mit der Schaltfläche zu der Seite, auf der Sie es ergänzen. **Konnte nicht geprüft werden** heißt, dass es im Moment niemand weiß; es ist also kein Ja. Tippen Sie auf **Erneut versuchen**. Derselbe Satz steht in der Übersicht und unter **Prüfen und live gehen**.
 
-| Art des Unternehmens | Erstes Ziel | Seine Schritte |
+**Ein anderes erstes Ziel wählen**
+
+Die Art Ihres Unternehmens schlägt ein Ziel nur vor. Sie entscheiden.
+
+1. Gehen Sie im Einrichtungsassistenten zur Karte **Was möchten Sie zuerst tun?** und tippen Sie auf **Ändern**. Die Karte fehlt, wenn es kein anderes Ziel zu wählen gibt, und sobald das vorgeschlagene Ziel erreicht ist.
+2. Markieren Sie ein Ziel. Unter dem, das für Ihre Art von Unternehmen üblich ist, steht **Vorgeschlagen**.
+3. Tippen Sie auf **Damit beginnen**. Der Assistent führt jetzt zu diesem Ziel.
+
+Die Liste enthält die Ziele, deren Funktion an ist. Ein Ziel zu wählen, schaltet keine Funktion ein. Zwei Ziele brauchen eine Funktion, die nicht jedes Unternehmen hat:
+
+- **Verschicken Sie Ihr erstes Angebot** braucht **Kundenangebote**. Der Schritt dazu ist **Rechtliche Angaben**, und es muss einen Kunden geben.
+- **Erfassen Sie Ihre erste Arbeitszeit** braucht **Zeit der Mitglieder**. Dazu gehört kein Schritt; es muss ein Projekt geben, das offen ist.
+
+Freiberufler:innen und Dienstleistungsunternehmen finden diese beiden direkt nach der Rechnung.
+
+Ihre Wahl ist auch eine Einstellung: **Einstellungswerte** > **Geschäft** > **Was zuerst geschehen soll**. Dort können Sie zu **Was zur Art des Betriebs passt** zurückkehren oder **Kein Ziel mehr** nehmen.
+
+Ist Ihr Ziel erreicht, sagt es eine Karte, zum Beispiel **Ihr erstes Angebot ist verschickt.**, und bietet das nächste an. Tippen Sie auf **Als Nächstes: Verschicken Sie Ihre erste Rechnung**, um weiterzumachen, oder auf **Nichts weiter** für einen Assistenten ohne Ziel. Von selbst öffnet sich nichts.
+
+*Das Ziel, das die App jeder Art von Unternehmen vorschlägt*
+
+| Art des Unternehmens | Vorgeschlagenes Ziel | Seine Schritte |
 |---|---|---|
-| **Coworking-Space** | Nehmen Sie die erste Buchung an | **Plätze auf dem Plan** · **Preise und Tarife** |
-| **Studio** | Nehmen Sie die erste Buchung an | **Kurse und Termine** · **Wochenplan** |
-| **Praxis** · **Salon** | Nehmen Sie die erste Buchung an | **Kurse und Termine** · **Kursleitung und Zeiten** |
+| **Coworking-Space** | Nehmen Sie die erste Platzbuchung an | **Plätze auf dem Plan** · **Preise und Tarife** |
+| **Studio** | Nehmen Sie die erste Kursbuchung an | **Kurse und Termine** · **Wochenplan** |
+| **Praxis** · **Salon** | Nehmen Sie den ersten Termin an | **Kurse und Termine** · **Kursleitung und Zeiten** |
 | **Laden** · **Freiberufler:in** · **Dienstleistungsunternehmen** | Verschicken Sie Ihre erste Rechnung | **Rechtliche Angaben** · **Wie Sie bezahlt werden** |
 | **Verein** | Berechnen Sie den ersten Mitgliedsbeitrag | **Preise und Tarife** · **Mitglieder einladen** |
 
@@ -663,7 +684,7 @@ Der Einrichtungsassistent führt Ihr Unternehmen zu seinem ersten Ziel: der erst
 - Ein Schritt, der auf einen anderen wartet, sagt, auf welchen. Ist eine Funktion aus, fallen ihre Schritte weg, und das nächste Ziel, das zu Ihrem Unternehmen passt, tritt an die Stelle.
 - Unter **Später** stehen die Schritte, die warten können, unter **Erledigt** die fertigen. Beide sind zugeklappt; die Zahl hinter dem Namen sagt, wie viele es sind.
 - Nach **Beibehalten** nimmt **Rückgängig** Ihr Ja zurück, bis Sie die App schließen.
-- Ist das Ziel erreicht, verschwindet die Überschrift. Die Schritte unter **Später** bleiben, bis Sie sie brauchen.
+- Ist das Ziel erreicht, verschwindet seine Überschrift. Die Schritte unter **Später** bleiben, bis Sie sie brauchen.
 - Einen Schritt zu öffnen, erledigt ihn nicht. Das tut erst, was Sie speichern.
 - Unter der Liste ändert **Was Ihr Unternehmen tut** die Funktionen, die Sie nutzen, und **Prüfen und live gehen** zeigt, was bereit ist, was noch offen ist und was öffentlich ist. Darunter sind **Erweiterte Einstellungen** zugeklappt.
 - Auf dem Telefon führt eine Leiste am unteren Rand zurück zum Assistenten und weiter zum nächsten Schritt. In einem breiten Fenster bleibt die Liste neben der Seite des Schritts stehen.
@@ -1209,7 +1230,7 @@ Sie möchten alles Terminierte an einem Ort: Ihre Buchungen, Kurse, Hinweise, Na
 
 - Die Buchungen in **Plätze** sehen alle im Space, weil der Plan allen die Belegung zeigt. Nachrichten und Geld bleiben privat für Sie und für die Personen, die die Regeln des Spaces zulassen.
 - Mit der Finanz- oder Mitgliederberechtigung öffnen Sie in **Filter** den Kalender eines anderen Mitglieds. Was der Server nicht erlaubt, wird über den Tagen genannt und sieht nie wie ein leerer Tag aus.
-- Stellen Sie Rechnungen im Verkauf aus, steht Projektarbeit mit Datum und Uhrzeit, etwa erfasste Zeit, im Kalender und öffnet ihr Projekt. Arbeit ohne Uhrzeit und das Projekt selbst stehen nicht darin.
+- Projektarbeit steht im Kalender an ihrem Tag und öffnet ihr Projekt: Arbeit mit Uhrzeit zu dieser Uhrzeit, ein Termin ohne Uhrzeit oben am Tag. Wenn Sie Rechnungen im Verkauf ausstellen, sehen Sie die Arbeit des ganzen Unternehmens. Alle anderen im Team sehen ihre eigenen Termine und Zeiten und gelangen von dort auf die Seite **Zeit**.
 - Ihr Space kann den Kalender auf Buchungen oder auf eine Liste beschränken.
 
 **Siehe auch:** [Tag, Woche, Monat und Liste im Kalender](#tag-woche-monat-und-liste-im-kalender) · [Eine Buchung im Kalender verschieben oder verlängern](#eine-buchung-im-kalender-verschieben-oder-verlängern) · [Eine Buchung im eigenen Kalender speichern](#eine-buchung-im-eigenen-kalender-speichern)
@@ -1480,13 +1501,13 @@ Sie möchten einen Ort, der antwortet: Braucht mich heute etwas?
 
 **Schritte**
 
-1. Öffnen Sie [Was auf Sie wartet](https://fdittgen-png.github.io/deskilo/#/attention) über das Menü. In der Übersicht zeigt **Zu erledigen** die ersten fünf Zeilen, und „Alle (n)“ öffnet die ganze Liste.
+1. Öffnen Sie [Was auf Sie wartet](https://fdittgen-png.github.io/deskilo/#/attention) über das Menü. In der Übersicht zeigt **Zu erledigen** die ersten fünf Zeilen und sagt, wie viele Aufgaben das sind („5 von 6 Aufgaben“); „Alle 6 ansehen“ öffnet die ganze Liste.
 2. Lesen Sie die Zusammenfassung oben („3 Sachen warten auf Sie“), dann die Zeilen unter ihren Überschriften: **Geld, das abfließt**, **Eine Person wartet**, **Arbeit, die wartet**, **Ein Monat, der schließt**, **Einrichtung, die nicht tut, was sie sagt** und zuletzt **Für Sie**. Jede Überschrift zeigt, wie viele Zeilen sie hat. Die teuersten Verzögerungen kommen zuerst, und unter einer Überschrift kommt zuerst, was überfällig ist oder am längsten wartet.
 3. Tippen Sie auf eine Zeile, um sie zu erledigen: Sie öffnet den Bildschirm, auf dem die Arbeit getan wird.
 
 **Gut zu wissen**
 
-- Dieser Bildschirm existiert nur, wenn Ihr Workspace die Funktion **Was auf Sie wartet** eingeschaltet hat; ohne sie führt die Adresse zurück zur Startseite, und die Übersicht zeigt ihre ersten Zeilen ohne „Alle (n)“.
+- Dieser Bildschirm existiert nur, wenn Ihr Workspace die Funktion **Was auf Sie wartet** eingeschaltet hat; ohne sie führt die Adresse zurück zur Startseite, und die Übersicht zeigt ihre ersten Zeilen ohne „Alle ansehen“.
 - Eine Zeile steht für eine Art von Arbeit: „2 Beitrittsanfragen annehmen“ ist eine Zeile für zwei Personen, während jede zu bestätigende Anfrage eine eigene Zeile ist. Wartet nichts, sagt der Bildschirm **Nichts wartet auf Sie**.
 - Sie sehen nur die Arbeit, die Sie tun dürfen: Eine Zeile verlangt, dass ihre Funktion eingeschaltet ist, und die Berechtigung des Bildschirms, den sie öffnet. Neben den zu bestätigenden Anfragen und den Personen, die beitreten möchten, sammelt die Liste Geld (Einkaufsbelege zur Entscheidung, noch unbezahlte Kursplätze, Bankbewegungen zum Zuordnen, Umsatzsteuererklärungen zum Einreichen, Abrechnungsberichte und Lieferanten-E-Rechnungen zum Ansehen, das „Zu erledigen“ der Rechnungsstellung), Lager (Artikel am Meldebestand, Zählungen zum Genehmigen oder Durchführen, Umlagerungen zum Empfangen) und Personen (Anfragen zu personenbezogenen Daten, Verknüpfungen, die andere Unternehmen angefragt haben).
 - **Für Sie** ist Ihre eigene Arbeit in diesem Unternehmen, nach allem, worauf das Unternehmen wartet: ein Ihnen angebotener Kursplatz, den Sie annehmen, bevor das Angebot endet (öffnet die Kurse); eine Ihrer Buchungen ohne Antwort (öffnet die Buchungsseite, die den Server erneut fragt); Ihre noch zu zahlenden Belege dieses Unternehmens, wobei der zuerst fällige bestimmt, wo die Zeile steht (öffnet Ihre Finanzen für dieses Unternehmen); Nachrichtenanfragen zum Annehmen oder Ignorieren (öffnen Ihre Nachrichten); und Ihr Assistentenzugang, der bald endet. Ein Mitglied ohne weitere Berechtigung sieht nur diesen Abschnitt.
@@ -2577,7 +2598,8 @@ Sie möchten wissen, was die App sendet, wenn etwas schiefgeht, oder es abstelle
 **Gut zu wissen**
 
 - Ein Bericht geht nur an die Installation, bei der Sie angemeldet sind, nie an ein anderes Unternehmen. Ihr Betreiber liest ihn; die Unternehmen, bei denen Sie Mitglied sind, sehen ihn nicht.
-- Er nennt die App-Version, die Plattform, die Art des Fehlers und die Stelle der App, an der er auftrat. Er enthält nie, was Sie eingegeben haben, den Text des Fehlers, eine E-Mail-Adresse, einen Namen oder einen Schlüssel.
+- Er nennt die App-Version, die Plattform, die Art des Fehlers, die Stelle der App, an der er auftrat, und den Namen, den das Programm selbst dem fehlgeschlagenen Teil gibt. Er enthält nie, was Sie eingegeben haben, den Text des Fehlers, eine E-Mail-Adresse, den Namen einer Person oder einen Schlüssel.
+- Eine Ablehnung, mit der die App rechnet, etwa ein schon vergebener Platz, ist kein Fehler und wird nicht gesendet.
 - Jede Person sendet höchstens eine festgelegte Zahl von Berichten pro Stunde, ein Bericht hat eine Größengrenze, und die Installation löscht Berichte nach einer festgelegten Zahl von Tagen. Alle drei legt der Betreiber fest.
 - Ist es aus, verlässt nichts das Gerät: Der Fehler bleibt im Protokoll dieses Geräts. Ein mit Ihrem Konto verbundener Assistent sendet nie einen Bericht.
 - Wo ein Unternehmen **Formularzeiten** einschaltet, erlaubt derselbe Schalter der App auch zu senden, wie lange jedes Formular zum Anzeigen brauchte und worauf es wartete: das Adressmuster des Formulars, die Namen dessen, was es geladen hat, und wie lange jeder Teil dauerte. Nie eine Kennung, eine Eingabe, eine E-Mail-Adresse oder einen Namen; die Installation bereinigt sie vor dem Speichern noch einmal. Aus, verlässt keine Zeit das Gerät.
@@ -3548,7 +3570,7 @@ Jede Bewegung eines importierten Kontoauszugs wartet, bis eine Person sagt, was 
 
 **Schritte**
 
-1. Öffnen Sie [Kontoauszüge](https://fdittgen-png.github.io/deskilo/#/money/bank) und tippen Sie auf einen Auszug: Seine Bewegungen stehen unter **2 · Bewegungen zuordnen**.
+1. Öffnen Sie [Kontoauszüge](https://fdittgen-png.github.io/deskilo/#/money/bank) und tippen Sie auf einen Auszug: Seine Bewegungen stehen unter **2 · Bewegungen zuordnen**. Die Aufgabe **17 Kontobewegungen zuordnen** unter **Zu erledigen** und **Zuzuordnende Bankbuchungen** in der Buchhaltung führen direkt zu dieser Arbeit: Hat nur ein Auszug offene Bewegungen, öffnet er sich mit ihnen zuoberst, die erledigten stehen darunter. Haben mehrere welche, stehen diese Auszüge zuerst, jeder mit der Zahl der offenen Bewegungen.
 2. Geldeingang: Tippen Sie auf die Bewegung und wählen Sie die Rechnung, die sie bezahlt. Die wahrscheinlichen stehen zuerst, jede mit ihrem Grund: *Betrag gleich, Nummer im Text, 2 Tage Abstand*. **Zahlung prüfen** öffnet sich und zeigt je Rechnung, was offen ist, was diese Zahlung deckt und was noch offen bleibt. Prüfen Sie es und tippen Sie auf die Schaltfläche, die den Betrag nennt, etwa **150,00 € für 2 Rechnungen bestätigen**. Ergeben Rechnungen zusammen genau den eingegangenen Betrag, sind sie schon gewählt. Ist sich DesKilo bei Bewegungen sicher, nennt eine Schaltfläche sie mit ihrer Summe, etwa **Die 3 sicheren Zuordnungen bestätigen · 1.234,00 €**. Sicher heißt: Der Text der Bank nennt eine offene Rechnung mit ihrer Nummer oder Referenz, und der Betrag ist genau das, was sie noch schuldet. Bevor etwas geschrieben wird, öffnet sich die Liste; nehmen Sie den Haken weg, wo Sie nicht zustimmen, und bestätigen Sie. Eine Zuordnung, die nicht gelingt, wird mit ihrem Grund genannt, die anderen bleiben erledigt, und **Erneut versuchen** sendet nur den Rest.
 3. Geldeingang eines Kunden ohne Rechnung: Tippen Sie auf die Bewegung, dann auf **Keine Rechnung** und **Noch keine Rechnung: Zahlung eines Kunden**, wählen Sie den **Kunden** und tippen Sie auf **Zahlung erfassen**. Die Bewegung gilt dann als Zahlung dieses Kunden, in Rechnungen zuzuordnen.
 4. Eine Zahlung eines Kunden, die auf ihre Zuordnung wartet: Tippen Sie darauf, dann auf **Rechnungen öffnen**, um sie unter **Zu tun** einer oder mehreren Rechnungen zuzuordnen, auf **Mit einer Rechnung abgleichen**, um hier eine Rechnung zu begleichen, oder auf **Zurücknehmen**, wenn es nicht das Geld dieses Kunden ist.
@@ -3911,6 +3933,7 @@ Sie haben heute eine Leistung für einen benannten Kunden erbracht (eine Beratun
 
 - Ein anderer Kunde oder ein anderes Leistungsdatum bringt den Preis, der dafür gilt. Ein eingetippter Preis bleibt, ebenso der Preis eines gespeicherten Entwurfs. Konnte ein Preis nicht gelesen werden, steht das unter dem Preis.
 - Der MwSt.-Satz zeigt immer seine Zahl und woher er kommt: vom Artikel, von der Leistung oder als üblicher Satz des Betriebs. Ein Betrieb ohne MwSt. sieht keinen Satz, nur den geltenden Grund.
+- Ein französischer Betrieb, der Mehrwertsteuer berechnet, sieht bei einer in Worten geschriebenen Zeile **Ware oder Dienstleistung?**. Seine Rechnung nennt dann, ob sie Waren, Dienstleistungen oder beides berechnet; solange eine Zeile ohne Antwort ist, nennt sie nichts. Ein Artikel oder eine Leistung aus dem Katalog und eine Vermietung sagen es von selbst.
 - Die Liste **Einheit** enthält die Einheiten Ihres Betriebs und dazu Stunde, Tag, Woche, Monat, Jahr und Pauschale. Eine neue Zeile beginnt mit Stück.
 - Der mit einem Kunden vereinbarte Preis gilt auch auf einer Rechnung, auch wenn der Betrieb weder Angebote noch Aufträge nutzt. Kann der Preis nicht gelesen werden, bleibt ein von Ihnen eingegebener Preis stehen, und die Position sagt **Der hinterlegte Preis konnte nicht gelesen werden. Versuchen Sie es erneut.**; kein anderer Preis tritt an seine Stelle.
 - Dasselbe Kundenfeld steht auf einem Angebot und auf einem Auftrag. Wer als **Kunde ohne Namen** aufgeführt ist, hat noch keinen Namen: Wählen Sie ihn, und sein Datensatz öffnet sich, damit Sie ihn eintragen können.
@@ -3962,7 +3985,7 @@ Eine Gutschrift korrigiert eine zu Recht ausgestellte Rechnung ohne Monat: Der K
 - Nie mehr als berechnet. Eine Position kann in mehreren Gutschriften gutgeschrieben werden, aber nie über ihre berechnete Menge hinaus; die Gutschrift, die den Rest einer Position nimmt, nimmt genau den Rest ihres Betrags.
 - Sie senkt die Rechnung einmal. Was die Gutschrift abzieht, wird nicht mehr verlangt: nicht auf der Rechnung, nicht in einer Mahnung, nicht beim Zuordnen einer Zahlung. Eine durch beides beglichene Rechnung lautet zum Beispiel **Ausgeglichen: 3.559,20 € bezahlt, 177,60 € gutgeschrieben**, ihre Gutschrift **Von der Rechnung abgezogen**.
 - Zurückgezahlt wird nur, was der Kunde zu viel bezahlt hat. **Erstattungen auszahlen** unter **Zu tun** nennt eine Gutschrift nur, solange auf sie etwas zurückzuzahlen ist, und beim Kunden steht dann **Sie schulden** mit dem Betrag.
-- Wo Sie sie finden. Der Filter **Gutschriften** über der Rechnungsliste zeigt alle, jede benannt und mit einem Betrag unter null; sie senken die Zahl **Berechnet** ihres Monats. Unter **Was geschah** nennt die Rechnung ihre Gutschriften und die Gutschrift ihre Rechnung: Tippen Sie darauf, um sie zu öffnen. Darunter stehen der Grund, wenn einer erfasst wurde, und was wann zurückgezahlt wurde.
+- Wo Sie sie finden. Der Filter **Gutschriften** über der Rechnungsliste zeigt alle, jede benannt und mit einem Betrag unter null, oder mit 0,00, wenn sich zurückgegebene Ware und ihr Pfand aufheben; sie senken die Zahl **Berechnet** ihres Monats. Unter **Was geschah** nennt die Rechnung ihre Gutschriften und die Gutschrift ihre Rechnung: Tippen Sie darauf, um sie zu öffnen. Darunter stehen der Grund, wenn einer erfasst wurde, und was wann zurückgezahlt wurde.
 - Die Ware geht dorthin, wo Sie es wählen. Bei beschädigter Ware ist **Der Kunde behält sie** vorgeschlagen, sonst **Zurück an ihren Lagerort**. Ware, die zurückkommt, wird als Kundenrücknahme der Gutschrift verbucht, nie mehr, als noch beim Kunden ist: Bereits über das Lager zurückgegebene Waren zählen.
 - Was gedruckt wird. Der Kunde liest die korrigierte Rechnung, die gutgeschriebenen Positionen mit ihrer Umsatzsteuer und den Grund.
 - Gutschriften sind ausgeschaltet. **Mehr** zeigt dann **Gutschrift ausstellen (ausgeschaltet)**. Tippen Sie darauf und wählen Sie **Einschalten und fortfahren**. Dafür brauchen Sie das Recht **Workspace-Einstellungen bearbeiten**; ohne dieses Recht lesen Sie, wer es kann.
@@ -4568,7 +4591,10 @@ Sie verkaufen etwas, das Sie selbst zusammenstellen, ein Gericht oder ein Gesche
 
 **Gut zu wissen**
 
-- Der Verkauf eines solchen Artikels nimmt seine Bestandteile noch nicht aus dem Bestand.
+- Verkaufen Sie einen solchen Artikel, gehen seine Bestandteile aus dem Bestand: an der Kasse, auf einer Rechnung, bei einer Lieferung oder wenn eine Buchung bestätigt wird. Es gelten die Bestandteile vom Tag des Verkaufs. Was zuerst abläuft, geht zuerst.
+- Reicht ein Bestandteil nicht, wird nichts verkauft und nichts entnommen. Die Meldung nennt den Bestandteil.
+- Eine Rückgabe bringt zurück, was beim Verkauf entnommen wurde, auch wenn Sie die Bestandteile inzwischen geändert haben.
+- Der Artikel selbst wird nie angenommen, gezählt oder umgelagert. Das tun Sie mit seinen Bestandteilen.
 - Gespeicherte Bestandteile werden nie überschrieben: Jedes Speichern ergibt eine neue Liste, die ab ihrem Tag gilt.
 - Die Bestandteile zu ändern braucht das Recht, Leistungen zu verwalten, oder das Recht, das Lager zu verwalten. Wer das Lager nur sehen darf, liest die Karte ohne die Schaltfläche.
 - Hat jemand anderes die Bestandteile inzwischen gespeichert, bleiben Ihre Eingaben im Formular stehen. **Bestandteile neu lesen** zeigt die gespeicherten.
@@ -4600,7 +4626,8 @@ Sie möchten festlegen, was ein Artikel ist, was er kostet und ob Sie ihn verkau
 
 - **Mehr** zeigt die **Beschreibung** und die **Verkaufseinheit**; sie folgt der Einheit, bis Sie eine andere wählen. Bei einem vorhandenen Artikel öffnet **Kategorie, Aktion und öffentliche Seite** den Rest über dem Formular: Was Sie eingegeben haben, bleibt stehen und wird mit dem Formular gespeichert.
 - **Wurde nur ein Teil gespeichert**, bleibt das Formular offen und nennt, was gespeichert ist, was nicht und warum. Speichern Sie noch einmal: Nur der Rest wird gesendet.
-- **Hat jemand anderes den Artikel inzwischen geändert**, nennt das Formular, was jetzt gespeichert ist. Ein Feld, das Sie nicht berührt haben, übernimmt den neuen Wert. Prüfen Sie die Felder und speichern Sie noch einmal.
+- **Hat jemand anderes inzwischen die Einheit, den Barcode oder einen Schalter geändert**, nennt das Formular, was jetzt gespeichert ist. Ein Feld, das Sie nicht berührt haben, übernimmt den neuen Wert. Prüfen Sie die Felder und speichern Sie noch einmal.
+- **Hat jemand anderes inzwischen den Namen, den Preis, den Steuersatz oder die Beschreibung geändert**, wird nichts überschrieben. Das Formular bleibt offen und nennt unter dem Feld, was jetzt gespeichert ist und was Sie gesehen haben. **4,80 € übernehmen** setzt den gespeicherten Wert in das Feld, und Sie speichern wie gewohnt. **Meine Angabe behalten** speichert, was Sie eingegeben haben; das Formular speichert von selbst, sobald keine solche Frage mehr offen ist. Bis dahin wird auch vom Rest des Formulars nichts gespeichert; nur ein Artikel, den Sie aus dem Verkauf nehmen, ist sofort aus dem Verkauf.
 - **Können die Steuersätze oder die Orte nicht gelesen werden**, sagt es das Formular und bietet **Erneut versuchen** an.
 - **Wer was ändern darf.** Name, Preis, Steuersatz und Beschreibung brauchen das Recht, Leistungen zu verwalten, alles andere das Recht, den Bestand zu verwalten. Was Sie nicht ändern dürfen, ist ausgegraut, und das nötige Recht steht dabei.
 
@@ -5089,6 +5116,7 @@ Sie gehören mehreren Spaces an und möchten alle Ihre Rechnungen, Zahlungen und
 **Gut zu wissen**
 
 - **Ausstehend** zeigt zuerst, was überfällig ist, dann, was zu zahlen ist. Dort steht „Nichts zu zahlen — alles beglichen“, wenn Sie nichts schulden.
+- **Ihr Guthaben** steht dort zuletzt: die Gutschriften, die ein Betrieb Ihnen noch zurückzahlen muss, jede mit dem, was davon offen ist, und ihre Summe über der Liste. Eine Gutschrift, die nur eine noch nicht bezahlte Rechnung gesenkt hat, steht unter **Bezahlt** mit den Worten **Von der Rechnung abgezogen**.
 - **Erinnerungen** listet die erhaltenen Erinnerungen mit ihrer Stufe auf.
 - Vollständiger Verlauf, Nutzung und andere Server sind von demselben Bildschirm aus erreichbar.
 - Eine noch zu zahlende Rechnung zeigt **Anzugebende Referenz**: die Referenz, die auf der Rechnung steht und bei ihrer Ausstellung festgelegt wurde. Kopieren Sie sie mit der Kopierschaltfläche und geben Sie sie bei Ihrer Überweisung an, damit das Unternehmen Ihre Zahlung auf seinem Kontoauszug findet. Eine ältere Rechnung oder eine von einem Server, der sie nicht nennt, zeigt keine.
@@ -7871,6 +7899,7 @@ Sie verkaufen etwas, das kein Sitzplatz ist: ein Schließfach, Drucken, Kaffee. 
 **Gut zu wissen**
 
 - Eine Leistung wird nie gelöscht, nur deaktiviert, weil Rechnungen auf sie verweisen.
+- Hat jemand anderes dasselbe Feld einer Leistung geändert, während Sie sie geöffnet hatten, wird nichts überschrieben: Das Formular nennt unter dem Feld, was jetzt gespeichert ist und was Sie gesehen haben, und Sie übernehmen diesen Wert oder behalten Ihren.
 - Eine Leistung, die aus einem Bestand stammt, zeigt, wie viele noch übrig sind, oder **Ausverkauft**.
 - Um eine für ein Mitglied zu erfassen, nutzen Sie **Leistung hinzufügen** auf seiner Seite. Wählen Sie die Leistung und die Menge; die Schaltfläche nennt den Betrag. Es gilt der laufende Monat; mit **Anderer Monat** gehen Sie zurück.
 - **Auf unserer öffentlichen Seite zeigen**: Die öffentliche Seite, ihre Karte in Entdecken und die Suche nach Leistungen zeigen die ersten 12 öffentlichen Leistungen, in der Reihenfolge der Leistungsliste (Kategorie, dann Name). Die Liste nennt, wie viele Leistungen öffentlich sind, und markiert die, die die Seite nicht zeigt.
@@ -8705,6 +8734,8 @@ Ein Satz ändert sich ab einem bestimmten Datum. Frühere Leistungen behalten de
 
 Sie möchten die Umsatzsteuer eines Zeitraums aus Ihren Rechnungen und Zahlungseingängen berechnet haben, bereit zur Abgabe beim Finanzamt oder zur Übergabe an Ihre Buchhaltung. Wer die Finanzen lesen darf, öffnet die Seite, liest die Erklärungen und exportiert ihre Dateien; nur der Eigentümer erstellt und reicht eine Erklärung ein.
 
+Was Sie an der Kasse verkaufen, steht noch nicht in den Zahlen der Meldung. Die Seite sagt, wie viele Verkäufe und Korrekturen des Zeitraums fehlen und wie hoch ihre Summe ist; **Tagesberichte öffnen** zeigt die Zahlen für Ihre Bücher.
+
 <p><img src="images/user-money-vat-declaration.de.b8fa17aa9.jpg" width="280"></p>
 
 **Schritte**
@@ -9230,6 +9261,10 @@ Sie legen ein Projekt für einen Kunden an, erfassen die Arbeit daran und sehen,
 - Tippen Sie im Tab **Arbeit** auf **+ Zeit**, **+ Verkauf**, **+ Einkauf**, **+ Person** oder **+ Termin**. Das Projekt ist schon gewählt. Mitten am Tag tippen Sie im [Kalender](https://fdittgen-png.github.io/deskilo/#/calendar) auf eine Arbeit: Das Projekt dazu öffnet sich in diesem Tab, dort, wo diese Arbeit steht.
 - **Wer was macht.** Sobald das Unternehmen mehrere aktive Mitglieder hat, steht bei einem Termin und bei einer Zeit, wer sie macht. Bei einem offenen Termin, den niemand macht, steht **noch niemand**. Im Formular heißt das Feld **Wer macht es**; mit **Zuweisen** geben Sie einen Termin jemand anderem.
 - **Erledigt** hält bei einem Termin den Tag fest, an dem er erledigt wurde; **Wieder öffnen** nimmt das zurück.
+- **Platz reservieren.** Im Tab **Arbeit** öffnet **Platz reservieren** die [Buchungsseite](#einen-platz-buchen) für das Projekt. Wählen Sie Platz und Zeit wie immer. Sobald die Buchung gilt, zeigt das Projekt einen Termin mit ihrem Tag und ihren Zeiten. **Ohne das Projekt buchen** macht nur eine Buchung. Die Schaltfläche ist da, solange Buchungen eingeschaltet sind und Sie buchen dürfen.
+- **Eine Buchung, ein Termin.** Ein Termin mit reserviertem Platz nimmt Tag und Zeiten aus der Buchung: Ändern Sie sie dort, mit **Buchung öffnen**. Wird die Buchung storniert, bleibt der Termin und sagt es. Entfernen Sie den Termin, bleibt die Buchung. Wer die Buchung nicht sehen darf, liest nur **Ein Platz ist reserviert**.
+- **Eine Buchung ohne Projekt.** Hat eine Buchung auf eine Entscheidung gewartet oder kam sie nicht ins Projekt, steht sie unter **Buchungen ohne Projekt**. **Diese Buchung mit dem Projekt verknüpfen** macht daraus den Termin, einmal, auch wenn Sie öfter tippen.
+- **Schon belegt?** Geben Sie einen Termin zu einer Uhrzeit ein, zu der die Person andere Arbeit hat, zeigt das Formular **Auch geplant** mit dieser Arbeit. Das ist ein Hinweis; Sie können trotzdem speichern.
 - Im Tab **Team** nehmen Sie mit **Ins Team aufnehmen** ein Mitglied oder einen Lieferanten auf, mit der Aufgabe im Projekt. Ein Lieferant bekommt dadurch kein Konto. Wer bestellen darf, beginnt auf der Karte eines Lieferanten eine **Neue Bestellung**; der Lieferant und das Projekt sind schon gewählt.
 - **Der Satz eines Mitglieds.** Solange **Zeit der Mitglieder** eingeschaltet ist, [erfassen die Mitglieder des Teams ihre Zeit selbst](#ihre-zeit-auf-einem-projekt-erfassen). Im Tab **Team** legen Sie mit **Satz festlegen** fest, zu welchem Preis eine Stunde von ihnen berechnet wird. Ohne Satz kann ein Mitglied keine Zeit erfassen; ein neuer Satz gilt nur für Zeit, die danach erfasst wird.
 - **Zeit, die wartet.** Im Tab **Arbeit** steht unter **Wartet auf eine Entscheidung** die Zeit von Mitgliedern, die noch niemand angenommen hat oder die an sie zurückging. Sie zählt in keiner Summe und kommt auf keine Rechnung. Solange Zeit wartet, lässt sich das Projekt nicht abschließen: Wer entscheiden darf, nimmt sie unter [Ereignisse](https://fdittgen-png.github.io/deskilo/#/events) an oder lehnt sie ab.
@@ -9282,6 +9317,7 @@ Ohne Timer tippen Sie neben **Meine Zeit** auf **Zeit erfassen** und füllen das
 - **Verwerfen** entfernt eine Zeit, die Sie nicht gespeichert haben, endgültig.
 - **Bevor Sie speichern.** Niemand sonst sieht die Zeit, und sie zählt nicht.
 - **Wer erfassen kann.** **Zeit** steht im Menü, solange **Zeit der Mitglieder** unter [Funktionen](https://fdittgen-png.github.io/deskilo/#/features) eingeschaltet ist, für alle mit dem Recht **Eigene Zeit auf Projekten erfassen**. Das Formular bietet die offenen Projekte an, deren Team Sie nennt. Sagt es, dass Ihr Satz fehlt, fragen Sie die Person, die das Projekt betreut.
+- **Ein Raum für Ihre Arbeit.** **Platz reservieren** auf der Seite **Zeit** öffnet die [Buchungsseite](#einen-platz-buchen); Ihre Buchung steht danach unter **Meine Aufgaben**. **Diese Buchung mit einem Projekt verknüpfen** macht dasselbe für eine frühere Buchung. Zeit, die Sie daraus erfassen, nimmt Tag und Zeiten aus der Buchung.
 - **Was das Formular ablehnt.** Einen Tag, der erst kommt, einen Tag außerhalb der Projektdaten und mehr als 24 Stunden in einem Eintrag. Es sagt das am Feld, bevor etwas gesendet wird.
 - **Bis sie angenommen ist.** Unter **Meine Zeit** steht **Wartet auf eine Entscheidung**; mit **Zurücknehmen** holen Sie sie zurück. Auch eine abgelehnte Zeit und eine, auf die sieben Tage lang niemand antwortet, kommt zu Ihnen zurück: Dort steht **Zählt noch nicht: berichtigen oder entfernen**, mit dem Grund, wenn einer angegeben wurde. Tippen Sie auf **Berichtigen und erneut senden** oder auf **Entfernen**: Bis dahin zählt sie nicht.
 - **Angenommen** heißt: Die Zeit zählt für das Projekt, und Sie können sie nicht mehr ändern. Verlangt Ihr Betrieb keine Entscheidung, ist Ihre Zeit angenommen, sobald Sie sie speichern.
@@ -9345,7 +9381,8 @@ Sie öffnen eine Rechnung und sehen, wo sie steht, was geschah und das eine, was
 
 **Gut zu wissen**
 
-- **Per E-Mail** sendet die Rechnung an die Kontakt-E-Mail des Kunden, und **Erneut senden** sendet sie noch einmal. Eine vom Anbieter angenommene E-Mail beweist nicht, dass sie gelesen wurde.
+- **Per E-Mail** sendet die Rechnung an die Adresse in den Rechnungsdaten des Kunden. Steht dort keine, geht sie an die Adresse seines Kontos oder, bei einem Mitglied ohne Konto, an die im Profil, das Sie für es führen. **Erneut senden** sendet sie noch einmal, an die Adresse, die dann dort steht. Mahnungen gehen an dieselbe Adresse. Eine vom Anbieter angenommene E-Mail beweist nicht, dass sie gelesen wurde.
+- Sagt die Seite, dass der Kunde keine Adresse hat oder dass eine Adresse nicht vollständig ist, öffnet **E-Mail-Adresse eintragen** die Stelle, an der sie steht. Ein Kunde mit einem Konto pflegt seine Adresse selbst.
 - Von der Testseite geht die Rechnung an Sie, nicht an den Kunden, und die Seite sagt es vor dem Senden: siehe [Wofür ein Testspace da ist](#wofür-ein-testspace-da-ist).
 - Ist sie angehalten, geht keine Mahnung hinaus, bis Sie sie freigeben.
 - Ersetzen oder Stornieren wird angeboten, solange der Rechnung nichts zugeordnet ist, **Den Rest abschreiben**, sobald ein Teil bezahlt wurde. Eine Rechnung wird nie bearbeitet.
@@ -9666,6 +9703,8 @@ Die Software Ihrer Steuerberatung kennt Ihre Journale unter eigenen Codes, und j
 
 Sie übergeben Ihrer Buchhaltung die Rechnungen und Zahlungen des Jahres.
 
+Was Sie an der Kasse verkaufen, steht noch nicht in diesen Dateien. Bevor Sie eine Datei wählen, sagt die App, wie viele Verkäufe fehlen und wie hoch ihre Summe ist; auch im Ordner für Ihr Steuerbüro steht es. Die Zahlen für die Bücher stehen im Tagesbericht.
+
 <p><img src="images/user-invoicing-accounting-export.de.b8fa17aa9.jpg" width="280"></p>
 
 **Schritte**
@@ -9691,6 +9730,8 @@ Sie übergeben Ihrer Buchhaltung die Rechnungen und Zahlungen des Jahres.
 **Zielgruppe:** Inhaber · Abrechnungsadministrator:in
 
 Bevor Zahlen an Ihre Buchhaltung gehen, sehen Sie, ob ein Zeitraum aufgeht: was Kunden am Anfang schuldeten, was sich bewegt hat und was sie am Ende schulden.
+
+Was Sie an der Kasse verkaufen, wird hier noch nicht mitgeprüft. Neben dem Ergebnis steht, auch wenn alles aufgeht, wie viele Verkäufe fehlen und wie hoch ihre Summe ist; die Zahlen für die Bücher stehen im Tagesbericht.
 
 **Schritte**
 
@@ -10261,7 +10302,7 @@ Sie betreiben die Installation und möchten sehen, was in den angemeldeten Apps 
 
 **Gut zu wissen**
 
-- Ein Bericht nennt die Stelle in der App und die Art des Fehlers, seinen Code, die App-Version, die Plattform und die Zeit. Er enthält nie, was eine Person eingegeben hat, eine E-Mail-Adresse, einen Namen oder einen Schlüssel.
+- Über einem Bericht steht der Name, den das Programm dem fehlgeschlagenen Teil gibt; eine ältere App sendet keinen, dann steht dort die Art des Fehlers. Darunter stehen die Art des Fehlers und die Stelle in der App, die App-Version, die Plattform, die Zeit und sein Code. Er enthält nie, was eine Person eingegeben hat, eine E-Mail-Adresse, den Namen einer Person oder einen Schlüssel.
 - Nur der Betreiber der Installation liest sie; die Unternehmen der Installation sehen sie nie.
 - In den Einstellungen legen **Fehlerberichte pro Person und Stunde**, **Größter Fehlerbericht** und **Fehlerberichte aufbewahren für** fest, wie viele ankommen, wie groß und wie lange. Jede Person kann Berichte auf ihrem Gerät ausschalten.
 

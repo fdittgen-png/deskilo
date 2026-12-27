@@ -335,10 +335,12 @@ Future<List<Reservation>> levelPeriodReservations(
   String toMonth,
   String levelId,
 ) async {
+  // Asked before the wait: whoever turns the pages of the period has left this one before its rows are here.
+  final levelsAnswer = ref.watch(bookingTargetLevelsProvider.future)..ignore();
   final rows = await ref.watch(
     periodReservationsProvider(fromMonth, toMonth).future,
   );
-  final levels = await ref.watch(bookingTargetLevelsProvider.future);
+  final levels = await levelsAnswer;
   return [
     for (final r in rows)
       if ((r.levelId ?? levels[r.seatId ?? r.deskId ?? r.officeId ?? '']) ==

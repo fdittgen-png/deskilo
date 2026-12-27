@@ -205,7 +205,10 @@ begin
   v_items := array(select distinct (x ->> 'item_id')::uuid from jsonb_array_elements(v_calc -> 'lines') x
                     where x #>> '{line,supply}' = 'goods'
                       and coalesce(x ->> 'item_id', '') ~ '^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$');
-  perform 1 from public.services where id = any (v_items) and workspace_id = p_workspace_id order by id for update;
+  perform public.sold_items_lock(p_workspace_id, (
+    select jsonb_agg(jsonb_build_object('item_id', x ->> 'item_id', 'variant_id', x #>> '{input,variant_id}'))
+      from jsonb_array_elements(v_calc -> 'lines') x where x #>> '{line,supply}' = 'goods' and (x ->> 'item_id') = any (v_items::text[])),
+    public.counter_sale_day(p_workspace_id));
   for r in select value from jsonb_array_elements(v_calc -> 'lines') loop
     v_gno := v_gno + 1;
     -- a returned deposit comes back into stock, from the customer to the selling place itself
@@ -233,19 +236,23 @@ begin
       -- a line that names its place leaves from that place alone; any other from the selling place and every place
       -- below it. What the earlier lines of this sale already take at each place is planned around, not drawn twice
       v_below := nullif(r #>> '{input,from_location_id}', '') is null;
-      for p in select value from jsonb_array_elements(public.counter_goods_parts(p_workspace_id, (r ->> 'item_id')::uuid,
+      for p in select value from jsonb_array_elements(public.counter_line_parts(p_workspace_id, (r ->> 'item_id')::uuid,
                  nullif(r #>> '{input,variant_id}', '')::uuid, v_main, r #>> '{line,commercial,quantity}',
                  r #>> '{line,commercial,unit,code}', r -> 'input', v_taken, v_below)) loop
         v_place := coalesce(nullif(p ->> 'from', '')::uuid, v_main);
         if p ? 'taken' then
-          v_key := v_place::text || ':' || coalesce(p ->> 'lot_id', '-');
+          v_key := v_place::text || ':' || coalesce(p ->> 'lot_id',
+            '-' || coalesce(p ->> 'item_id', r ->> 'item_id')
+                || coalesce(case when p ? 'item_id' then p ->> 'variant_id' else nullif(r #>> '{input,variant_id}', '') end, ''));
           v_taken := v_taken || jsonb_build_object(v_key, (coalesce((v_taken ->> v_key)::numeric, 0) + (p ->> 'taken')::numeric)::text);
         end if;
         v_goods := v_goods || jsonb_build_array(jsonb_strip_nulls(jsonb_build_object(
-          'item_id', r ->> 'item_id', 'variant_id', nullif(r #>> '{input,variant_id}', ''),
+          -- a component of a composed line names itself
+          'item_id', coalesce(p ->> 'item_id', r ->> 'item_id'),
+          'variant_id', case when p ? 'item_id' then p ->> 'variant_id' else nullif(r #>> '{input,variant_id}', '') end,
           'quantity', p ->> 'quantity', 'unit', p ->> 'unit',
           'from', v_place, 'to', public.stock_place(p_workspace_id, 'customer'), 'lot_id', p ->> 'lot_id',
-          'units', p -> 'units', 'counter_line_id', v_line_id)));
+          'units', p -> 'units', 'composition_id', p ->> 'composition_id', 'counter_line_id', v_line_id)));
       end loop;
     end if;
   end loop;

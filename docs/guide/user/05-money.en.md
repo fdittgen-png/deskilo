@@ -893,7 +893,7 @@ Each movement of an imported statement waits until a person says what it is. A s
 
 **Steps**
 
-1. Open [Bank statements](app:/money/bank) and tap a statement: its movements are listed under **2 · Map the movements**.
+1. Open [Bank statements](app:/money/bank) and tap a statement: its movements are listed under **2 · Map the movements**. The task **Match 17 bank movements** under **Needs attention**, and **Bank lines to match** in the books, take you straight to this work: when only one statement has movements to do, it opens with them on top and the done ones below. When several have some, those statements come first, each with its number to do.
 2. Money in: tap the movement and pick the invoice it pays. The likely ones come first, each with its reason: *Amount equal, number in the text, 2 days apart*. **Review the payment** opens and shows, for each invoice, what is open, what this payment covers and what is still due. Check it and tap the button that names the amount, such as **Confirm €150.00 for 2 invoices**. When some invoices add up to exactly the amount received, they are already chosen. When DesKilo is sure of some movements, one button names them with their total, such as **Confirm the 3 sure matches · €1,234.00**. Sure means: the bank's text names one open invoice, by its number or its reference, and the amount is exactly what it still owes. The list opens before anything is written; take the tick off what you do not want and confirm. A match that fails is named with its reason, the others stay done, and **Try again** sends only what is left.
 3. Money in from a customer with no invoice yet: tap the movement, then **Not an invoice** and **No invoice yet: a customer's payment**, choose the **Customer** and tap **Record the payment**. The movement then reads as that customer's payment, to assign in Invoices.
 4. A customer's payment waiting to be assigned: tap it, then **Open Invoices** to assign it under **To do** to one invoice or several, **Match to an invoice** to settle one invoice here, or **Take back** when it is not this customer's money.
@@ -1256,6 +1256,7 @@ You have done a job for a named customer today (a consultation, a lesson, an agr
 
 - Another customer or another service date brings the price that holds for them. A price you typed stays, and so does the price of a saved draft. A price that could not be read is said under the price.
 - The VAT rate always shows its figure and where it comes from: the item, the service or the business's usual rate. A business that charges no VAT sees no rate, only the reason in force.
+- A French business that charges VAT sees **Goods or service?** on a line written in words. Its invoice then states whether it bills goods, services or both; as long as one line has no answer, it states nothing. An item of the catalogue, a service of it and a rental say it themselves.
 - The **Unit** list holds the units of your business and, with them, hour, day, week, month, year and flat rate. A new line starts as a piece.
 - The price agreed with a customer holds on an invoice too, also when the business uses neither quotes nor orders. When the price cannot be read, a price you typed stays, and the line says **The configured price could not be read. Try again.**; no other price takes its place.
 - The same customer field stands on a quote and on an order. Somebody listed as **Customer without a name** has no name yet: choose them, and their record opens so that you can enter it.
@@ -1307,7 +1308,7 @@ A credit note corrects an invoice without a month that was rightly issued: the c
 - Never more than was invoiced. A line can be credited in several credit notes, but never beyond its invoiced quantity; the credit note that takes the last of a line takes exactly what is left of its amount.
 - It lowers the invoice once. What the credit note takes off is no longer asked for: not on the invoice, not in a reminder, not when a payment is matched. An invoice settled by both reads, for example, **Settled: €3,559.20 paid, €177.60 credited**, and its credit note reads **Taken off the invoice**.
 - Only what the customer paid too much is paid back. **Pay out refunds** under **To do** lists a credit note only while something is to be paid back on it, and the customer then reads **You owe** with the amount.
-- Where to find it. The filter **Credit notes** above the invoice list shows them all, each named and with an amount below zero; they lower the figure **Invoiced** of their month. Under **What happened**, the invoice names its credit notes and the credit note its invoice: tap one to open it. The reason, where one was recorded, and what was paid back and when stand below it.
+- Where to find it. The filter **Credit notes** above the invoice list shows them all, each named and with an amount below zero, or 0.00 where goods given back and their deposit cancel out; they lower the figure **Invoiced** of their month. Under **What happened**, the invoice names its credit notes and the credit note its invoice: tap one to open it. The reason, where one was recorded, and what was paid back and when stand below it.
 - Goods go where you choose. For damaged goods **The customer keeps them** is proposed, otherwise **Back to their place**. Goods that come back are recorded as a customer return of the credit note, never more than is still at the customer: goods already returned through the stock count.
 - What is printed. The customer reads the invoice that is corrected, the credited lines with their VAT, and the reason.
 - Credit notes switched off. **More** then shows **Issue a credit note (switched off)**. Tap it and choose **Switch on and go on**. This takes the right **Edit workspace settings**; without it you read who can do it.
@@ -1913,7 +1914,10 @@ Open the item in **Stock → Items** (this needs the *What an item is made of* f
 
 **Good to know**
 
-- Selling such an item does not take its components out of stock yet.
+- Selling such an item takes its components out of stock: at the till, on an invoice, with a delivery, or when a charge is confirmed. What the day of the sale says it is made of counts. Expiring first leaves first.
+- If one component runs short, nothing is sold and nothing leaves the stock. The message names the component.
+- A return brings back what left at the sale. If you changed the components since, that makes no difference: the old ones come back.
+- The item itself is never received, counted or moved. Do that with its components.
 - Saved components are never overwritten: each save is a new list that counts from its day.
 - Changing the components needs the right to manage services or the right to manage the stock. Whoever may only see the stock reads the card, without the button.
 - When somebody else saved the components meanwhile, what you typed stays in the form. **Read the components anew** shows theirs.
@@ -1945,7 +1949,8 @@ You want to say what an item is, what it costs, and whether you sell it, buy it 
 
 - **More** shows the **Description** and the **Sale unit**, which follows the unit until you choose another. For an item already kept, **Category, promotion and public page** opens the rest of it over the form: what you typed stays, and is saved when you save the form.
 - **When only a part was saved**, the form stays open, names what is saved and what is not, and why. Press save again: only the rest is sent.
-- **When somebody else changed the item in the meantime**, the form says what is stored now. A field you had not touched takes the new value. Check the fields and save again.
+- **When somebody else changed the unit, the barcode or a switch in the meantime**, the form says what is stored now. A field you had not touched takes the new value. Check the fields and save again.
+- **When somebody else changed the name, the price, the VAT rate or the description in the meantime**, nothing is overwritten. The form stays open and says under the field what is stored now and what you saw. **Take €4.80** puts the stored value into the field, and you save as usual. **Keep mine** stores what you typed; the form saves by itself once no such question is open. Until then nothing else of the form is stored, except that an item you take off sale is taken off at once.
 - **When the VAT rates or the places cannot be read**, the form says so and offers **Try again**.
 - **Who may change what.** Name, price, rate and description need the right to manage services, the rest the right to manage the stock. What you may not change is shown greyed out, with the right it needs.
 
@@ -2434,6 +2439,7 @@ You belong to several spaces and want all your invoices, payments and reminders 
 **Good to know**
 
 - **Outstanding** puts what is overdue first, then what is to be paid. It says "Nothing to pay — you are up to date" when you owe nothing.
+- **Your credit** stands last there: the credit notes a business still has to pay back to you, each with what is left of it, and their sum above the list. One that only lowered an invoice you had not paid stands under **Paid** and reads **Taken off the invoice**.
 - **Reminders** lists the reminders you have received, with their level.
 - Full history, usage and other servers are reachable from the same screen.
 - An invoice still to pay shows **Reference to quote**: the reference printed on the invoice, fixed when it was issued. Copy it with the copy button and quote it with your bank transfer, so the business finds your payment on its statement. An older invoice, or one from a server that does not say it, shows none.

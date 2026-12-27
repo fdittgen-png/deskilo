@@ -498,6 +498,13 @@ defined,public.item_codes,item_id unit,public.item_units,item_id unit,item_codes
 defined,public.item_codes,item_id variant_id,public.item_variants,item_id id,item_codes_variant_fkey,NO ACTION,NO ACTION,true
 defined,public.item_codes,workspace_id,public.workspaces,id,item_codes_workspace_id_fkey,CASCADE,NO ACTION,true
 defined,public.item_codes,workspace_id item_id,public.services,workspace_id id,item_codes_workspace_id_item_id_fkey,CASCADE,NO ACTION,true
+defined,public.item_composition_parts,component_item_id component_variant_id,public.item_variants,item_id id,item_composition_parts_component_item_id_component_variant_fkey,NO ACTION,NO ACTION,true
+defined,public.item_composition_parts,composition_id,public.item_compositions,id,item_composition_parts_composition_id_fkey,CASCADE,NO ACTION,true
+defined,public.item_composition_parts,workspace_id,public.workspaces,id,item_composition_parts_workspace_id_fkey,CASCADE,NO ACTION,true
+defined,public.item_composition_parts,workspace_id component_item_id,public.services,workspace_id id,item_composition_parts_workspace_id_component_item_id_fkey,NO ACTION,NO ACTION,true
+defined,public.item_compositions,item_id variant_id,public.item_variants,item_id id,item_compositions_item_id_variant_id_fkey,CASCADE,NO ACTION,true
+defined,public.item_compositions,workspace_id,public.workspaces,id,item_compositions_workspace_id_fkey,CASCADE,NO ACTION,true
+defined,public.item_compositions,workspace_id item_id,public.services,workspace_id id,item_compositions_workspace_id_item_id_fkey,CASCADE,NO ACTION,true
 defined,public.item_dimension_values,workspace_id,public.workspaces,id,item_dimension_values_workspace_id_fkey,CASCADE,NO ACTION,true
 defined,public.item_dimension_values,workspace_id dimension_id,public.item_dimensions,workspace_id id,item_dimension_values_workspace_id_dimension_id_fkey,CASCADE,NO ACTION,true
 defined,public.item_dimensions,workspace_id,public.workspaces,id,item_dimensions_workspace_id_fkey,CASCADE,NO ACTION,true
@@ -708,6 +715,7 @@ defined,public.profiles,person_id,public.directory_people,id,profiles_person_id_
 defined,public.project_entries,bill,public.purchase_documents,id,project_entries_bill_fkey,NO ACTION,NO ACTION,true
 defined,public.project_entries,invoice,public.standalone_invoice_drafts,id,project_entries_invoice_fkey,NO ACTION,NO ACTION,true
 defined,public.project_entries,item variant,public.item_variants,item_id id,project_entries_item_variant_fkey,NO ACTION,NO ACTION,true
+defined,public.project_entries,reservation,public.reservations,id,project_entries_reservation_fkey,SET NULL,NO ACTION,true
 defined,public.project_entries,workspace_id item,public.services,workspace_id id,project_entries_workspace_id_item_fkey,NO ACTION,NO ACTION,true
 defined,public.project_entries,workspace_id project,public.freelance_projects,workspace_id id,project_entries_workspace_id_project_fkey,NO ACTION,NO ACTION,true
 defined,public.project_entries,workspace_id worker,public.members,workspace_id id,project_entries_workspace_id_worker_fkey,NO ACTION,NO ACTION,true
@@ -1157,6 +1165,7 @@ defined,public.stock_movement_handling_units,workspace_id unit_id,public.stock_h
 defined,public.stock_movement_units,movement_id,public.stock_movements,id,stock_movement_units_movement_fkey,NO ACTION,NO ACTION,true
 defined,public.stock_movement_units,workspace_id,public.workspaces,id,stock_movement_units_workspace_id_fkey,CASCADE,NO ACTION,true
 defined,public.stock_movement_units,workspace_id unit_id,public.stock_tagged_units,workspace_id id,stock_movement_units_workspace_id_unit_id_fkey,CASCADE,NO ACTION,true
+defined,public.stock_movements,composition_id,public.item_compositions,id,stock_movements_composition_id_fkey,NO ACTION,NO ACTION,true
 defined,public.stock_movements,item_id variant_id,public.item_variants,item_id id,stock_movements_variant_fkey,NO ACTION,NO ACTION,true
 defined,public.stock_movements,reason,public.stock_reasons,key,stock_movements_reason_fkey,NO ACTION,NO ACTION,true
 defined,public.stock_movements,workspace_id,public.workspaces,id,stock_movements_workspace_id_fkey,CASCADE,NO ACTION,true

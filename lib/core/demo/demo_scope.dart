@@ -132,6 +132,7 @@ import '../push/push_providers.dart';
 import '../realtime/realtime_providers.dart';
 import '../scan/front_camera.dart';
 import '../scan/scan_prefs.dart';
+import '../settings/settings.dart' show SettingsStore;
 import '../share/file_sharer.dart';
 import '../share/text_sharer.dart';
 import '../storage/active_workspace_store.dart';
@@ -176,6 +177,7 @@ import 'demo_house_reveal.dart';
 import 'demo_organisation_overview.dart';
 import 'demo_receipt_printer_overrides.dart';
 import 'demo_space_pick.dart';
+import 'demo_space_quotes.dart' show demoSeedsSentQuote;
 import 'demo_space_routing.dart';
 import 'demo_till_layout_overrides.dart';
 import 'routing/demo_routing_features.dart'
@@ -201,9 +203,20 @@ import 'seed/demo_reachable_seed.dart';
 /// The setup guide over each space's own fixture: Pézenas holds what
 /// every step names, Leipzig what a space a few weeks old holds. A space's
 /// sources are made when its guide is read (#3846).
-DemoSetupRepository _setupGuide(DemoFixture fixture) => DemoSetupRepository(
+DemoSetupRepository _setupGuide(DemoFixture fixture, SettingsStore settings) => DemoSetupRepository(
   rows: fixture.workspaces,
-  kindOf: demoSeedKind,
+  settings: settings,
+  workOf: (id) async {
+    final key = DemoSpaceKey.values.where((k) => k.id == id).firstOrNull;
+    final time = demoProjectTime(fixture, id, fixture.seededAt.toIso8601String().substring(0, 10));
+    return (
+      // opening the quotes writes the invoice of the seeded deposit, which a page already open would not count
+      quoteSent: key != null && (demoSeedsSentQuote(key) || await fixture.stores.at(key).customerQuotes.hasSent(id)),
+      project: time.project,
+      open: time.open,
+      timed: time.timed,
+    );
+  },
   sourcesOf: (id) {
     final key = DemoSpaceKey.values.where((k) => k.id == id).firstOrNull;
     if (key == null) return null;
@@ -316,7 +329,7 @@ List<Override> demoOverrides(DemoFixture fixture) {
       ),
       // #1656 — Demo lacks nothing locally; #2872 — its setup guide reads
       // each space's own fixture.
-      localSetupRepositoryProvider.overrideWithValue(_setupGuide(fixture)),
+      localSetupRepositoryProvider.overrideWith((ref) => _setupGuide(fixture, ref.watch(settingsRepositoryProvider))),
       // #1659 — Demo searches only its own fixture templates.
       templateSearchRepositoryProvider
           .overrideWithValue(FakeTemplateSearchRepository(source: () => fixture.workspaces.templates)),

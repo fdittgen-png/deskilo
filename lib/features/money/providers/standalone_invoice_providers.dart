@@ -52,7 +52,8 @@ class ServiceItemCatalogue implements InvoiceServiceCatalogue {
   @override
   Future<List<InvoiceService>> services(String workspaceId) async => [
     for (final s in await _read(workspaceId))
-      if (ItemOffer.sells(s) && s.stock == null)
+      // goods are named by the goods catalogue; one made of others counts nothing and is goods all the same
+      if (ItemOffer.sells(s) && s.stock == null && s.kind == ItemKind.service)
         InvoiceService(
           id: s.id,
           name: s.name,

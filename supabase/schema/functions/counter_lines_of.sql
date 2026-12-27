@@ -92,6 +92,7 @@ begin
         v_missing := v_missing || ('line_' || v_idx || '_kind');
         continue;
       end if;
+      v_in := (v_in - 'sells') || case when v_item.stockable then '{}'::jsonb else '{"sells": "service"}'::jsonb end;
       if coalesce(v_in ->> 'description', '') = '' then v_in := v_in || jsonb_build_object('description', v_item.name); end if;
       if coalesce(v_in ->> 'unit_price', '') = '' then
         if p_basis <> 'gross' then

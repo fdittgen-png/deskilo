@@ -572,7 +572,7 @@ Vous ouvrez un espace et ne savez pas par où commencer. La carte **Premiers pas
 
 **Public:** Propriétaire
 
-Le guide de mise en place mène votre entreprise à son premier objectif : la première facture, la première réservation ou la première cotisation. Deux étapes au plus l’en séparent. Tout le reste peut attendre.
+Le guide de mise en place mène votre entreprise à son premier objectif, par exemple la première facture, la première réservation ou le premier devis. Deux étapes au plus l’en séparent. Tout le reste peut attendre.
 
 <p><img src="images/user-start-guide-goal.fr.jpg" width="280"></p>
 
@@ -581,19 +581,40 @@ Le guide de mise en place mène votre entreprise à son premier objectif : la pr
 **Étapes**
 
 1. Créez ou ouvrez votre entreprise dans l’application.
-2. Ouvrez **Configurer l’espace** > **Configurer l’espace**. Le titre nomme votre premier objectif et, dessous, une ligne dit où vous en êtes : « 0 sur 2 fait ».
+2. Ouvrez **Configurer l’espace** > **Configurer l’espace**. Le titre nomme votre premier objectif et, dessous, pour un objectif qui a des étapes, une ligne dit où vous en êtes : « 0 sur 2 fait ».
 3. La prochaine étape figure sur une carte. Touchez **Continuer**, remplissez la page et enregistrez.
 4. Quand la carte affiche **Valeurs habituelles**, l’application a choisi ce que prennent la plupart des entreprises de votre genre. Touchez **Garder** pour accepter, ou **Modifier** pour indiquer les vôtres.
 5. Faites l’autre étape de l’objectif. La ligne dit maintenant « 1 sur 2 fait ».
-6. Quand la carte affiche **Tout est prêt**, touchez son bouton : il ouvre une nouvelle facture, le calendrier, le plan ou les cotisations.
+6. Quand la carte affiche **Vous pouvez prendre votre première réservation.** ou la même chose pour un autre objectif, touchez son bouton. Il ouvre la page où vous le faites : une nouvelle facture, un nouveau devis, le calendrier, le plan, les cotisations ou la page où l’on saisit du temps.
 
-*Le premier objectif de chaque genre d’activité*
+**Prêt** signifie que la première chose peut vraiment se faire maintenant. Une phrase comme **Vous pouvez prendre votre première réservation.** ne s’affiche que si DesKilo vient de le vérifier. Sinon, le guide nomme la seule chose qui manque, par exemple **Tous les cours sont complets.**, avec le bouton vers la page où vous y remédiez. **Impossible de vérifier** signifie que personne ne le sait pour le moment ; ce n’est donc pas un oui : touchez **Réessayer**. La même phrase se trouve dans l’aperçu et sous **Vérifier et ouvrir**.
 
-| Genre d’activité | Premier objectif | Ses étapes |
+**Choisir un autre premier objectif**
+
+Le genre de votre activité ne fait que suggérer un objectif. C’est vous qui décidez.
+
+1. Dans le guide de mise en place, allez à la carte **Que voulez-vous faire en premier ?** et touchez **Changer**. La carte n’apparaît pas quand il n’y a pas d’autre objectif à choisir, ni une fois l’objectif suggéré atteint.
+2. Cochez un objectif. **Suggéré** figure sous celui qui est habituel pour votre genre d’activité.
+3. Touchez **Commencer par là**. Le guide mène maintenant à cet objectif.
+
+La liste contient les objectifs dont la fonctionnalité est activée. Choisir un objectif n’active aucune fonctionnalité. Deux objectifs demandent une fonctionnalité que toutes les entreprises n’ont pas :
+
+- **Envoyez votre premier devis** demande **Devis clients**. Son étape est **Identité légale**, et il faut un client.
+- **Saisissez votre premier temps** demande **Temps des membres**. Il n’a pas d’étape ; il faut un projet ouvert.
+
+Un indépendant et une entreprise de services les trouvent juste après la facture.
+
+Votre choix est aussi un réglage : **Valeurs des réglages** > **Activité** > **Ce qu’il faut faire d’abord**. Vous pouvez y revenir à **Ce qui convient au type d’activité** ou prendre **Plus d’objectif**.
+
+Quand votre objectif est atteint, une carte le dit, par exemple **Votre premier devis est envoyé.**, et propose le suivant. Touchez **Ensuite : Envoyez votre première facture** pour continuer, ou **Rien de plus** pour un guide sans objectif. Rien ne s’ouvre tout seul.
+
+*L’objectif que l’application suggère à chaque genre d’activité*
+
+| Genre d’activité | Objectif suggéré | Ses étapes |
 |---|---|---|
-| **Espace de coworking** | Prenez la première réservation | **Places sur le plan** · **Tarifs et formules** |
-| **Studio** | Prenez la première réservation | **Cours et rendez-vous** · **Planning hebdomadaire** |
-| **Cabinet** · **Salon** | Prenez la première réservation | **Cours et rendez-vous** · **Intervenants et horaires** |
+| **Espace de coworking** | Prenez la première réservation d’une place | **Places sur le plan** · **Tarifs et formules** |
+| **Studio** | Prenez la première réservation d’un cours | **Cours et rendez-vous** · **Planning hebdomadaire** |
+| **Cabinet** · **Salon** | Prenez votre premier rendez-vous | **Cours et rendez-vous** · **Intervenants et horaires** |
 | **Commerce** · **Indépendant·e** · **Entreprise de services** | Envoyez votre première facture | **Identité légale** · **Comment recevoir vos paiements** |
 | **Association** | Facturez la première cotisation | **Tarifs et formules** · **Inviter des membres** |
 
@@ -602,7 +623,7 @@ Le guide de mise en place mène votre entreprise à son premier objectif : la pr
 - Une étape qui en attend une autre dit laquelle. Si une fonctionnalité est désactivée, ses étapes disparaissent et l’objectif suivant qui convient à votre entreprise prend la place.
 - **Plus tard** contient les étapes qui peuvent attendre, **Fait** celles qui sont terminées. Les deux sont repliés ; le nombre après le nom dit combien il y en a.
 - Après **Garder**, **Annuler** retire votre accord jusqu’à la fermeture de l’application.
-- Une fois l’objectif atteint, le titre disparaît. Les étapes sous **Plus tard** restent là pour le jour où vous en aurez besoin.
+- Une fois l’objectif atteint, son titre disparaît. Les étapes sous **Plus tard** restent là pour le jour où vous en aurez besoin.
 - Ouvrir une étape ne la termine pas. Ce que vous enregistrez, si.
 - Sous la liste, **Ce que fait votre entreprise** change les fonctionnalités que vous utilisez, et **Vérifier et ouvrir** montre ce qui est prêt, ce qui reste à faire et ce qui est public. **Réglages avancés** se trouve replié en dessous.
 - Sur un téléphone, une barre en bas ramène au guide et mène à l’étape suivante. Dans une fenêtre large, la liste reste à côté de la page de l’étape.

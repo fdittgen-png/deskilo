@@ -29,6 +29,7 @@ List<String> _lineMissing(
     if (!parsed.quantity) 'line_${n}_quantity',
     if (!parsed.price) 'line_${n}_unit_price',
     if (!parsed.base) 'line_${n}_base_quantity',
+    if (!l.sellsIsKnown) 'line_${n}_sells',
   ];
   final sells = l.supply == 'goods';
   if (sells && goods == null) {
@@ -100,6 +101,7 @@ List<String> _lineMissing(
         'version': 1,
         'line_id': l.lineId,
         if (l.serviceId != null) 'service_id': l.serviceId,
+        'sells': ?l.frozenSells,
         if (l.reservationChargeId != null) 'reservation_charge_id': l.reservationChargeId,
         'quantity': qty.value!.text,
         'unit': {

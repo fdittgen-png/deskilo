@@ -248,6 +248,7 @@ void main() {
         (await money.accountQueries.fetchLedger(_customer)).singleWhere((e) => e.id == open.chargeId);
 
     expect((lines(), balance()), (7000, -7000));
+    expect(money.derivedLines(_customer, month).where((l) => l.kind == LedgerCategory.service.name).map((l) => l.sells), ['service']);
     expect((await rental()).ownInvoiceNumber, isNull);
 
     money.invoices.add(_invoice('1', open.chargeId, 7000));

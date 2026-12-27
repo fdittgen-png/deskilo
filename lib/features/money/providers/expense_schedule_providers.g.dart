@@ -344,7 +344,7 @@ final class ExpenseScheduleSweepProvider
 }
 
 String _$expenseScheduleSweepHash() =>
-    r'00c5f567a65a5ac8ff67e0d5d0c498ef6c14e77e';
+    r'ceb45a815547e6ad4c2059da05046e458ddf92f2';
 
 /// #767 — the client-side clock for scheduled expenses: the first member
 /// who opens Finances in a session materialises what is due (the

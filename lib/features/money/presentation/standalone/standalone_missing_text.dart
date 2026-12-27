@@ -14,7 +14,10 @@ String _text(AppLocalizations l, String key) {
   final line = standaloneLineMissing(key);
   if (line == null) return _draftText(l, key);
   final fact = _lineFact(l, line.fact) ?? _goodsFact(l, line.fact) ?? line.raw;
-  return l.standaloneInvoiceMissingLine(line.position, fact);
+  return l.standaloneInvoiceMissingLine(line.position, switch (line.component) {
+    final component? => l.standaloneFieldOfComponent(component, fact),
+    null => fact,
+  });
 }
 
 String? _lineFact(AppLocalizations l, StandaloneLineFact fact) => switch (fact) {
@@ -43,8 +46,9 @@ String? _lineFact(AppLocalizations l, StandaloneLineFact fact) => switch (fact) 
   _ => null,
 };
 
-/// #4433 -- a goods line: what it sells, and what the stock says when it would leave.
+/// What a line sells, and on a goods line what the stock says when it would leave.
 String? _goodsFact(AppLocalizations l, StandaloneLineFact fact) => switch (fact) {
+  StandaloneLineFact.sells => l.standaloneFieldSells,
   StandaloneLineFact.item => l.standaloneFieldItem,
   StandaloneLineFact.variant => l.standaloneFieldVariant,
   StandaloneLineFact.lot => l.standaloneFieldLot,

@@ -3,21 +3,27 @@
 // #4366, #4372, #4611 -- a correction at the Demo's till: a new receipt citing the sale, its lines credited up to
 // what is left of the original, the passes it sold taken back, a German till's correction frozen with its TSE; its
 // money refunded and its goods (and tagged pieces) taken back.
+import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show ExactQuantity;
+
 import '../../../codes/dk_code.dart';
 import '../demo_till_parts.dart';
 import 'demo_till_domain.dart';
 import 'demo_till_finalize.dart';
+import 'demo_till_goods.dart';
 import 'demo_till_passes.dart';
 import 'demo_till_rules.dart' show demoTillTax;
 import 'demo_till_setup.dart';
 import 'demo_till_store.dart';
 
 class DemoTillCorrection {
-  DemoTillCorrection(this._t, this._s, this._passes);
+  DemoTillCorrection(this._t, this._s, this._passes, this._goods);
 
   final DemoTillSetup _t;
   final DemoTillStore _s;
   final DemoTillPasses _passes;
+
+  /// The business's stock ledger, which what comes back goes into; null where the business keeps none.
+  final DemoCounterGoods? Function() _goods;
 
   /// #4611 -- the whole of the sale [receiptId] taken back, as the cashier corrects it.
   Future<String> takeBackWhole(
@@ -219,6 +225,15 @@ class DemoTillCorrection {
     }
     for (final e in moves.entries) {
       rec.returned[e.key] = (rec.returned[e.key] ?? 0) + e.value;
+    }
+    // the stock gets back what the sale took, line by line
+    final stock = _goods();
+    for (final q in lines) {
+      final line = rec.lines.firstWhere((l) => l.id == q.lineId);
+      final sale = _s.book[rec.correctsId]?.lines.where((o) => o.id == line.correctsLineId).firstOrNull;
+      if (stock == null || sale == null) continue;
+      stock.takeBackAtCounter(rec.correctsId!, correctionId,
+          line: sale.lineNo, quantity: ExactQuantity.parse(q.quantity), unit: sale.unit);
     }
     _s.piecesBack.addAll(back);
     _s.replayed[requestId] = true;

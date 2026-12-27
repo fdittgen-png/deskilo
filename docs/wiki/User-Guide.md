@@ -633,7 +633,7 @@ You open a space and are not sure what to do first. The **Get started** card nam
 
 **Audience:** Owner
 
-The setup guide leads your business to its first goal: the first invoice, the first booking or the first membership fee. At most two steps stand before it. Everything else can wait.
+The setup guide leads your business to its first goal, for example the first invoice, the first booking or the first quote. At most two steps stand before it. Everything else can wait.
 
 <p><img src="images/user-start-guide-goal.en.b52c27427.jpg" width="280"></p>
 
@@ -642,19 +642,40 @@ The setup guide leads your business to its first goal: the first invoice, the fi
 **Steps**
 
 1. Create or open your business in the app.
-2. Open **Workspace setup** > **Configure workspace**. The heading names your first goal, and under it stands how far you are: "0 of 2 done".
+2. Open **Workspace setup** > **Configure workspace**. The heading names your first goal, and under it stands, for a goal with steps, how far you are: "0 of 2 done".
 3. The next step stands on a card. Tap **Continue**, fill in the page and save.
 4. Where the card shows **Usual values**, the app has chosen what most businesses of your kind take. Tap **Keep** to say yes, or **Change** to set your own.
 5. Do the other step of the goal. The line now says "1 of 2 done".
-6. When the card says **Everything is ready**, tap its button: it opens a new invoice, the calendar, the plan or the fees.
+6. When the card says **You can take your first booking.** or the same about another goal, tap its button. It opens the page where you do it: a new invoice, a new quote, the calendar, the plan, the fees or the page where time is recorded.
 
-*The first goal of each kind of business*
+**Ready** means that the first thing can really be done now. A sentence such as **You can take your first booking.** stands there only when DesKilo has just checked it. Otherwise the guide names the one thing that is missing, for example **Every class is full.**, with the button to the page where you put it right. **Could not be checked** means that nobody knows at the moment, so it is not a yes: tap **Try again**. The same line stands on the overview and under **Check and go live**.
 
-| Kind of business | First goal | Its steps |
+**Choose another first goal**
+
+The kind of your business only suggests a goal. You decide.
+
+1. In the setup guide, go to the card **What do you want to do first?** and tap **Change**. The card is missing where there is no other goal to choose, and once the suggested goal is reached.
+2. Mark a goal. **Suggested** stands under the one that is usual for your kind of business.
+3. Tap **Start with this**. The guide now leads to this goal.
+
+The list holds the goals whose function is on. Choosing a goal switches no function on. Two goals need a function that not every business has:
+
+- **Send your first quote** needs **Customer quotes**. Its step is **Legal identity**, and there must be a customer.
+- **Record your first time** needs **Members' time**. It has no step; there must be a project that is open.
+
+A freelancer and a service business find these two directly after the invoice.
+
+Your choice is also a setting: **Settings values** > **Business** > **What to do first**. There you can go back to **What suits the kind of business** or take **No goal any more**.
+
+When your goal is reached, a card says so, for example **Your first quote is sent.**, and offers the next one. Tap **Next: Send your first invoice** to go on, or **Nothing more** for a guide without a goal. Nothing opens by itself.
+
+*The goal the app suggests for each kind of business*
+
+| Kind of business | Suggested goal | Its steps |
 |---|---|---|
-| **Coworking space** | Take the first booking | **Places on the plan** · **Prices and plans** |
-| **Studio** | Take the first booking | **Classes and appointments** · **Weekly timetable** |
-| **Practice** · **Salon** | Take the first booking | **Classes and appointments** · **Teachers and their hours** |
+| **Coworking space** | Take your first booking of a place | **Places on the plan** · **Prices and plans** |
+| **Studio** | Take your first class booking | **Classes and appointments** · **Weekly timetable** |
+| **Practice** · **Salon** | Take your first appointment | **Classes and appointments** · **Teachers and their hours** |
 | **Shop** · **Freelancer** · **Service business** | Send your first invoice | **Legal identity** · **How you get paid** |
 | **Association** | Charge the first membership fee | **Prices and plans** · **Invite members** |
 
@@ -663,7 +684,7 @@ The setup guide leads your business to its first goal: the first invoice, the fi
 - A step that waits for another one says which. If a function is off, its steps fall away and the next goal that fits your business takes its place.
 - **Later** holds the steps that can wait, **Done** the ones that are finished. Both are folded; the number behind the name says how many there are.
 - After **Keep**, **Undo** takes your yes back until you close the app.
-- Once the goal is reached, the heading goes. The steps under **Later** stay for whenever you need them.
+- Once the goal is reached, its heading goes. The steps under **Later** stay for whenever you need them.
 - Opening a step does not finish it. What you save does.
 - Below the list, **What your business does** changes the functions you use, and **Check and go live** shows what is ready, what is still open and what is public. **Advanced settings** is folded under them.
 - On a phone, a bar at the foot leads back to the guide and on to the next step. In a wide window, the list stays beside the page of the step.
@@ -1209,7 +1230,7 @@ You want everything dated in one place: your bookings, classes, alerts, messages
 
 - Everyone in the space sees the bookings in **Places**, because the plan shows occupancy to everyone. Messages and money stay private to you and to the people the space's rules allow.
 - With the finance or member permission you open another member's calendar in **Filters**. What the server does not allow is named above the days; it never looks like an empty day.
-- If you issue invoices from Sales, project work with a date and an hour, such as recorded time, stands in the Calendar and opens its project. Work without an hour, and the project itself, stay off it.
+- Project work stands in the Calendar on its day and opens its project: work with an hour at that hour, an event without an hour at the head of its day. If you issue invoices from Sales, you see the work of the whole business. Everybody else who is on a team sees their own events and times, and is led to the page **Time**.
 - Your space can keep the Calendar to bookings only, or to a list.
 
 **See also:** [Day, week, month and list in the Calendar](#day-week-month-and-list-in-the-calendar) · [Move or lengthen a booking in the Calendar](#move-or-lengthen-a-booking-in-the-calendar) · [Save a booking to your own calendar](#save-a-booking-to-your-own-calendar)
@@ -1480,13 +1501,13 @@ You want one place that answers: does anything need me today?
 
 **Steps**
 
-1. Open [What needs you](https://fdittgen-png.github.io/deskilo/#/attention) from the menu. On the Overview, **Needs attention** shows the first five lines, and “All (n)” opens the whole list.
+1. Open [What needs you](https://fdittgen-png.github.io/deskilo/#/attention) from the menu. On the Overview, **Needs attention** shows the first five lines, says how many tasks that is (“Showing 5 of 6 tasks”), and “View all 6” opens the whole list.
 2. Read the summary at the top ("3 things wait for you"), then the lines under their headings: **Money that leaves**, **A person waiting**, **Work that waits**, **A month that closes**, **Setup not doing what it says** and, last, **Yours**. Each heading shows how many lines it has. The most costly delays come first, and under a heading what is overdue or has waited longest comes first.
 3. Tap a line to deal with it: it opens the screen where the work is done.
 
 **Good to know**
 
-- This screen exists only when your workspace has switched on the **What needs you** feature; without it the address leads back to the start page, and the Overview shows its first lines without “All (n)”.
+- This screen exists only when your workspace has switched on the **What needs you** feature; without it the address leads back to the start page, and the Overview shows its first lines without “View all”.
 - One line stands for one kind of work: "Admit 2 people asking to join" is one line for two people, while each request to confirm is a line of its own. When nothing is waiting, the screen says **Nothing needs you**.
 - You see only the work you may do: a line needs its feature switched on and the permission of the screen it opens. Besides the requests to confirm and the people asking to join, the list gathers money (purchase documents to decide on, class places nobody paid for yet, bank movements to match, VAT returns to file, settlement reports and supplier e-invoices to look at, the invoicing "To do"), stock (items at their reorder point, counts to approve or make, transfers to receive) and people (personal data requests, links other businesses asked for).
 - **Yours** is your own work in this business, after everything the business waits on: a class place offered to you, to take before the offer ends (it opens the classes); a booking of yours still without an answer (it opens the booking page, which asks the server again); your documents of this business still to pay, the one due first deciding where the line stands (it opens your finances for this business); message requests to accept or ignore (they open your messages); and your assistant access ending soon. A member without any other permission sees only this section.
@@ -2577,7 +2598,8 @@ You want to know what the app sends when something goes wrong, or to stop it.
 **Good to know**
 
 - A report goes only to the installation you are signed in to, never to another company. Its operator reads it; the businesses you belong to do not.
-- It says which app version, platform and kind of error, and where in the app it happened. It never carries what you typed, the error's own text, an e-mail address, a name or a key.
+- It says which app version, platform and kind of error, where in the app it happened, and the name the program itself gives the part that failed. It never carries what you typed, the error's own text, an e-mail address, a person's name or a key.
+- A refusal the app expects, such as a place that is already taken, is no error and is not sent.
 - Each person sends at most a set number of reports an hour, a report has a size limit, and the installation deletes reports after a set number of days. The operator sets all three.
 - Off, nothing leaves the device: the error stays in this device's own log. An assistant connected to your account never sends a report.
 - Where a business turns on **Form timings**, the same switch also lets the app send how long each form took to show and what it waited for: the form's address pattern, the names of what it loaded and how long each part took. Never an id, a typed value, an e-mail address or a name; the installation cleans them again before keeping them. Off, no timing leaves the device.
@@ -3548,7 +3570,7 @@ Each movement of an imported statement waits until a person says what it is. A s
 
 **Steps**
 
-1. Open [Bank statements](https://fdittgen-png.github.io/deskilo/#/money/bank) and tap a statement: its movements are listed under **2 · Map the movements**.
+1. Open [Bank statements](https://fdittgen-png.github.io/deskilo/#/money/bank) and tap a statement: its movements are listed under **2 · Map the movements**. The task **Match 17 bank movements** under **Needs attention**, and **Bank lines to match** in the books, take you straight to this work: when only one statement has movements to do, it opens with them on top and the done ones below. When several have some, those statements come first, each with its number to do.
 2. Money in: tap the movement and pick the invoice it pays. The likely ones come first, each with its reason: *Amount equal, number in the text, 2 days apart*. **Review the payment** opens and shows, for each invoice, what is open, what this payment covers and what is still due. Check it and tap the button that names the amount, such as **Confirm €150.00 for 2 invoices**. When some invoices add up to exactly the amount received, they are already chosen. When DesKilo is sure of some movements, one button names them with their total, such as **Confirm the 3 sure matches · €1,234.00**. Sure means: the bank's text names one open invoice, by its number or its reference, and the amount is exactly what it still owes. The list opens before anything is written; take the tick off what you do not want and confirm. A match that fails is named with its reason, the others stay done, and **Try again** sends only what is left.
 3. Money in from a customer with no invoice yet: tap the movement, then **Not an invoice** and **No invoice yet: a customer's payment**, choose the **Customer** and tap **Record the payment**. The movement then reads as that customer's payment, to assign in Invoices.
 4. A customer's payment waiting to be assigned: tap it, then **Open Invoices** to assign it under **To do** to one invoice or several, **Match to an invoice** to settle one invoice here, or **Take back** when it is not this customer's money.
@@ -3911,6 +3933,7 @@ You have done a job for a named customer today (a consultation, a lesson, an agr
 
 - Another customer or another service date brings the price that holds for them. A price you typed stays, and so does the price of a saved draft. A price that could not be read is said under the price.
 - The VAT rate always shows its figure and where it comes from: the item, the service or the business's usual rate. A business that charges no VAT sees no rate, only the reason in force.
+- A French business that charges VAT sees **Goods or service?** on a line written in words. Its invoice then states whether it bills goods, services or both; as long as one line has no answer, it states nothing. An item of the catalogue, a service of it and a rental say it themselves.
 - The **Unit** list holds the units of your business and, with them, hour, day, week, month, year and flat rate. A new line starts as a piece.
 - The price agreed with a customer holds on an invoice too, also when the business uses neither quotes nor orders. When the price cannot be read, a price you typed stays, and the line says **The configured price could not be read. Try again.**; no other price takes its place.
 - The same customer field stands on a quote and on an order. Somebody listed as **Customer without a name** has no name yet: choose them, and their record opens so that you can enter it.
@@ -3962,7 +3985,7 @@ A credit note corrects an invoice without a month that was rightly issued: the c
 - Never more than was invoiced. A line can be credited in several credit notes, but never beyond its invoiced quantity; the credit note that takes the last of a line takes exactly what is left of its amount.
 - It lowers the invoice once. What the credit note takes off is no longer asked for: not on the invoice, not in a reminder, not when a payment is matched. An invoice settled by both reads, for example, **Settled: €3,559.20 paid, €177.60 credited**, and its credit note reads **Taken off the invoice**.
 - Only what the customer paid too much is paid back. **Pay out refunds** under **To do** lists a credit note only while something is to be paid back on it, and the customer then reads **You owe** with the amount.
-- Where to find it. The filter **Credit notes** above the invoice list shows them all, each named and with an amount below zero; they lower the figure **Invoiced** of their month. Under **What happened**, the invoice names its credit notes and the credit note its invoice: tap one to open it. The reason, where one was recorded, and what was paid back and when stand below it.
+- Where to find it. The filter **Credit notes** above the invoice list shows them all, each named and with an amount below zero, or 0.00 where goods given back and their deposit cancel out; they lower the figure **Invoiced** of their month. Under **What happened**, the invoice names its credit notes and the credit note its invoice: tap one to open it. The reason, where one was recorded, and what was paid back and when stand below it.
 - Goods go where you choose. For damaged goods **The customer keeps them** is proposed, otherwise **Back to their place**. Goods that come back are recorded as a customer return of the credit note, never more than is still at the customer: goods already returned through the stock count.
 - What is printed. The customer reads the invoice that is corrected, the credited lines with their VAT, and the reason.
 - Credit notes switched off. **More** then shows **Issue a credit note (switched off)**. Tap it and choose **Switch on and go on**. This takes the right **Edit workspace settings**; without it you read who can do it.
@@ -4568,7 +4591,10 @@ Open the item in **Stock → Items** (this needs the *What an item is made of* f
 
 **Good to know**
 
-- Selling such an item does not take its components out of stock yet.
+- Selling such an item takes its components out of stock: at the till, on an invoice, with a delivery, or when a charge is confirmed. What the day of the sale says it is made of counts. Expiring first leaves first.
+- If one component runs short, nothing is sold and nothing leaves the stock. The message names the component.
+- A return brings back what left at the sale. If you changed the components since, that makes no difference: the old ones come back.
+- The item itself is never received, counted or moved. Do that with its components.
 - Saved components are never overwritten: each save is a new list that counts from its day.
 - Changing the components needs the right to manage services or the right to manage the stock. Whoever may only see the stock reads the card, without the button.
 - When somebody else saved the components meanwhile, what you typed stays in the form. **Read the components anew** shows theirs.
@@ -4600,7 +4626,8 @@ You want to say what an item is, what it costs, and whether you sell it, buy it 
 
 - **More** shows the **Description** and the **Sale unit**, which follows the unit until you choose another. For an item already kept, **Category, promotion and public page** opens the rest of it over the form: what you typed stays, and is saved when you save the form.
 - **When only a part was saved**, the form stays open, names what is saved and what is not, and why. Press save again: only the rest is sent.
-- **When somebody else changed the item in the meantime**, the form says what is stored now. A field you had not touched takes the new value. Check the fields and save again.
+- **When somebody else changed the unit, the barcode or a switch in the meantime**, the form says what is stored now. A field you had not touched takes the new value. Check the fields and save again.
+- **When somebody else changed the name, the price, the VAT rate or the description in the meantime**, nothing is overwritten. The form stays open and says under the field what is stored now and what you saw. **Take €4.80** puts the stored value into the field, and you save as usual. **Keep mine** stores what you typed; the form saves by itself once no such question is open. Until then nothing else of the form is stored, except that an item you take off sale is taken off at once.
 - **When the VAT rates or the places cannot be read**, the form says so and offers **Try again**.
 - **Who may change what.** Name, price, rate and description need the right to manage services, the rest the right to manage the stock. What you may not change is shown greyed out, with the right it needs.
 
@@ -5089,6 +5116,7 @@ You belong to several spaces and want all your invoices, payments and reminders 
 **Good to know**
 
 - **Outstanding** puts what is overdue first, then what is to be paid. It says "Nothing to pay — you are up to date" when you owe nothing.
+- **Your credit** stands last there: the credit notes a business still has to pay back to you, each with what is left of it, and their sum above the list. One that only lowered an invoice you had not paid stands under **Paid** and reads **Taken off the invoice**.
 - **Reminders** lists the reminders you have received, with their level.
 - Full history, usage and other servers are reachable from the same screen.
 - An invoice still to pay shows **Reference to quote**: the reference printed on the invoice, fixed when it was issued. Copy it with the copy button and quote it with your bank transfer, so the business finds your payment on its statement. An older invoice, or one from a server that does not say it, shows none.
@@ -7871,6 +7899,7 @@ You sell something that is not a seat: a locker, printing, coffee. You list it o
 **Good to know**
 
 - A service is never deleted, only deactivated, because invoices refer to it.
+- When somebody else changed the same field of a service while you had it open, nothing is overwritten: the form says under the field what is stored now and what you saw, and you take that value or keep yours.
 - A service that comes from a stock shows how many are left, or **Out of stock**.
 - To record one for a member, use **Add a service** on their page. Choose the service and the quantity; the button names the amount. The month is the current one; **Another month** lets you go back.
 - **Show on our public page**: the public page, its card in Discover and the search by service carry the first 12 public services, in the order of the services list (category, then name). The list says how many services are public and marks the ones the page does not show.
@@ -8705,6 +8734,8 @@ A rate changes from a given date. Old supplies keep the old value; the new one a
 
 You want the VAT of a period computed from your invoices and payments, ready to file with the tax office or hand to your accountant. Whoever reads the finances may open the page, read the returns and export their files; only the owner prepares and files a return.
 
+What you sell at the till is not in the figures of the return yet. The page says how many sales and corrections of the period are missing and their total, and **Open the day reports** shows the figures for your books.
+
 <p><img src="images/user-money-vat-declaration.en.b8fa17aa9.jpg" width="280"></p>
 
 **Steps**
@@ -9230,6 +9261,10 @@ You make a project for a customer, record the work done on it, and see what it s
 - On the tab **Work**, tap **+ Time**, **+ Sale**, **+ Purchase**, **+ Person** or **+ Event**. The project is already chosen. In the middle of your day, tap a piece of work in the [Calendar](https://fdittgen-png.github.io/deskilo/#/calendar): its project opens on this tab, where that work stands.
 - **Who does what.** Once the business has several active members, an event and a time say who does it. An open event without anyone says **nobody yet**. In the form the field is called **Who does it**; with **Assign** you give an event to somebody else.
 - **Done** on an event keeps the day it was done; **Reopen** takes that back.
+- **Reserve space.** On the tab **Work**, **Reserve space** opens the [booking page](#book-a-place) for the project. Choose the place and the time as always. Once the booking stands, the project shows an event with its day and its times. **Book without the project** makes a booking alone. The button is there while bookings are on and you may make them.
+- **One booking, one event.** An event with a reserved place takes its day and its times from the booking: change them there, with **Open the booking**. If the booking is cancelled, the event stays and says so. If you remove the event, the booking stays. Whoever may not see the booking reads only **A place is reserved**.
+- **A booking without a project.** If a booking waited for a decision, or could not be put on the project, it is listed under **Bookings without a project**. **Link this booking to the project** makes its event, once however often you ask.
+- **Already busy?** When you enter an event at an hour at which that person has other work, the form says **Also planned** with that work. It is a hint; you can save all the same.
 - On the tab **Team**, **Add to team** takes in a member or a supplier, with what they do. A supplier gets no account by it. Whoever may order starts a **New purchase order** from a supplier's card; the supplier and the project are already chosen.
 - **The rate of a member.** While **Members' time** is on, the members of the team [record their own time](#record-your-time-on-a-project). On the tab **Team**, **Set rate** says what an hour of theirs is invoiced at. Without a rate a member cannot record time; a new rate counts only for time recorded from then on.
 - **Time that waits.** On the tab **Work**, **Waiting for a decision** lists the time of members that nobody has accepted yet or that was returned to them. It counts in no total and comes on no invoice. While time waits, the project cannot be closed: whoever may decide accepts or declines it in [Events](https://fdittgen-png.github.io/deskilo/#/events).
@@ -9282,6 +9317,7 @@ Without a timer, tap **Record time** beside **My time** and fill in the same for
 - **Discard** removes a time you have not saved, for good.
 - **Before you save.** Nobody else sees the time, and it counts for nothing.
 - **Who can record.** **Time** stands in the menu while **Members' time** is on under [Features](https://fdittgen-png.github.io/deskilo/#/features), for whoever has the right **Record own time on projects**. The form offers the open projects whose team names you. If it says that your rate is missing, ask the person who looks after the project.
+- **A room for your work.** **Reserve space** on the page **Time** opens the [booking page](#book-a-place); your booking becomes one of **My assignments**. **Link this booking to a project** does the same for a booking you made before. Time you record from it takes its day and its times from the booking.
 - **What the form refuses.** A day still to come, a day outside the dates of the project, and more than 24 hours in one entry. It says so at the field, before anything is sent.
 - **Until it is accepted.** Under **My time** it says **Waiting for a decision**; **Take back** returns it to you. A time that is declined, or that nobody answers for seven days, comes back too: it says **Not counted yet: correct it or remove it**, with the reason if one was given. Tap **Correct and send again** or **Remove**: until then it counts for nothing.
 - **Accepted** time counts for the project, and you can no longer change it. Where your business asks for no decision, your time is accepted as soon as you save it.
@@ -9345,7 +9381,8 @@ You open an invoice and see where it stands, what happened and the one thing to 
 
 **Good to know**
 
-- **By e-mail** sends the invoice to the customer's contact e-mail, and **Send again** sends it once more. An e-mail the provider accepted is not proof it was read.
+- **By e-mail** sends the invoice to the address on the customer's billing record. Where that names none, it goes to the address of the customer's account or, for a member without an account, to the one in the profile you keep for them. **Send again** sends it once more, to the address that stands there then. Reminders go to the same address. An e-mail the provider accepted is not proof it was read.
+- Where the page says that the customer has no address, or that an address is not complete, **Enter the e-mail address** opens the record it is entered on. A customer with an account keeps the address themselves.
 - From the test side the invoice goes to you, not to the customer, and the page says so before you send it: see [What a test space is for](#what-a-test-space-is-for).
 - On hold, no reminder goes out until you release it.
 - A replacement or a cancellation is offered while nothing is matched to the invoice, **Write off the rest** once part of it was paid. An invoice is never edited.
@@ -9666,6 +9703,8 @@ Your accountant's software knows your journals by its own codes, and you want ev
 
 You hand the year's invoices and payments to your accountant.
 
+What you sell at the till is not in these files yet. The app says how many sales are missing and their total before you choose a file, and the folder for your accountant says it too; the day report has the figures for the books.
+
 <p><img src="images/user-invoicing-accounting-export.en.b8fa17aa9.jpg" width="280"></p>
 
 **Steps**
@@ -9691,6 +9730,8 @@ You hand the year's invoices and payments to your accountant.
 **Audience:** Owner · Billing administrator
 
 Before figures go to your accountant, you see whether a period adds up: what customers owed at the start, what moved it, and what they owe at the end.
+
+What you sell at the till is not part of the check yet. Beside the result, also when everything adds up, you read how many sales are missing and their total; the day report has the figures for the books.
 
 **Steps**
 
@@ -10261,7 +10302,7 @@ You run the installation and want to see what went wrong in the apps signed in t
 
 **Good to know**
 
-- A report says where in the app and what kind of error, its code, the app version, the platform and the time. It never carries what a person typed, an e-mail address, a name or a key.
+- A report is headed by the name the program gives the part that failed; an older app sends none, and then the kind of error stands there. Below are the kind of error and where in the app it happened, the app version, the platform, the time and its code. It never carries what a person typed, an e-mail address, a person's name or a key.
 - Only the installation's operator reads them; the businesses on the installation never see them.
 - In the settings, **Error reports per person and hour**, **Largest error report** and **Error reports kept for** set how many arrive, how large and for how long. Each person can switch reports off on their device.
 

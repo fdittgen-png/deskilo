@@ -6,11 +6,64 @@ import '../../../l10n/app_localizations.dart';
 import '../../../l10n/dictionary_labels.dart';
 import '../domain/setup_status.dart';
 
-/// The first goal of a business as a person reads it, on the guide's page and on its banner.
-String setupGoalTitle(AppLocalizations l10n, SetupGoal goal) => switch (goal) {
+/// The name of [goal] as a person reads it, the same in the question, in the heading under it, on the banner and in the
+/// settings.
+String setupGoalName(AppLocalizations l10n, SetupGoal goal) => switch (goal) {
   SetupGoal.invoice => l10n.setupFirstGoalInvoice,
-  SetupGoal.classBooking || SetupGoal.appointment || SetupGoal.placeBooking => l10n.setupFirstGoalBooking,
+  SetupGoal.classBooking => l10n.setupGoalNameClass,
+  SetupGoal.appointment => l10n.setupGoalNameAppointment,
+  SetupGoal.placeBooking => l10n.setupGoalNamePlace,
   SetupGoal.membershipFee => l10n.setupFirstGoalFee,
+  SetupGoal.quote => l10n.setupFirstGoalQuote,
+  SetupGoal.time => l10n.setupFirstGoalTime,
+};
+
+/// That [goal] has happened, in one sentence.
+String setupGoalHappenedWords(AppLocalizations l10n, SetupGoal goal) => switch (goal) {
+  SetupGoal.invoice => l10n.setupGoalHappenedInvoice,
+  SetupGoal.classBooking => l10n.setupGoalHappenedClass,
+  SetupGoal.appointment => l10n.setupGoalHappenedAppointment,
+  SetupGoal.placeBooking => l10n.setupGoalHappenedPlace,
+  SetupGoal.membershipFee => l10n.setupGoalHappenedFee,
+  SetupGoal.quote => l10n.setupGoalHappenedQuote,
+  SetupGoal.time => l10n.setupGoalHappenedTime,
+};
+
+/// Whether [goal] can be done, in one sentence: that it can, the one piece that is missing, or that nobody could check.
+String setupGoalAnswerWords(AppLocalizations l10n, SetupGoal goal, SetupGoalAnswer answer) => switch (answer) {
+  SetupGoalCan() => switch (goal) {
+    SetupGoal.invoice => l10n.setupGoalCanInvoice,
+    SetupGoal.classBooking => l10n.setupGoalCanClass,
+    SetupGoal.appointment => l10n.setupGoalCanAppointment,
+    SetupGoal.placeBooking => l10n.setupGoalCanPlace,
+    SetupGoal.membershipFee => l10n.setupGoalCanFee,
+    SetupGoal.quote => l10n.setupGoalCanQuote,
+    SetupGoal.time => l10n.setupGoalCanTime,
+  },
+  SetupGoalLacks(:final piece) => _missingPiece(l10n, piece),
+  SetupGoalUnchecked() => l10n.setupGoalUnchecked,
+};
+
+/// What is missing when [piece] is, as the owner would say it.
+String _missingPiece(AppLocalizations l10n, SetupGoalPiece piece) => switch (piece) {
+  SetupGoalPiece.noClass => l10n.setupLacksClass,
+  SetupGoalPiece.classFull => l10n.setupLacksPlaceInClass,
+  SetupGoalPiece.noTeacher => l10n.setupLacksTeacher,
+  SetupGoalPiece.noRoom => l10n.setupLacksRoom,
+  SetupGoalPiece.noService => l10n.setupLacksService,
+  SetupGoalPiece.nobodyOffers => l10n.setupLacksWhoOffers,
+  SetupGoalPiece.noHours => l10n.setupLacksHours,
+  SetupGoalPiece.nothingFree => l10n.setupLacksFreeTime,
+  SetupGoalPiece.noPlace => l10n.setupLacksPlace,
+  SetupGoalPiece.noOpenDay => l10n.setupLacksOpenDay,
+  SetupGoalPiece.noPrice => l10n.setupLacksPrice,
+  SetupGoalPiece.noFee => l10n.setupLacksFee,
+  SetupGoalPiece.nobodyOnFee => l10n.setupLacksPayingMember,
+  SetupGoalPiece.noIdentity => l10n.setupLacksIdentity,
+  SetupGoalPiece.noVat => l10n.setupLacksVat,
+  SetupGoalPiece.noCustomer => l10n.setupLacksCustomer,
+  SetupGoalPiece.noProject => l10n.setupLacksProject,
+  SetupGoalPiece.noOpenProject => l10n.setupLacksOpenProject,
 };
 
 /// How far a business is from [goal], and its [next] step; without one, that all is ready for the goal itself.

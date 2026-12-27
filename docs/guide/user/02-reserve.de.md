@@ -535,7 +535,7 @@ Sie möchten alles Terminierte an einem Ort: Ihre Buchungen, Kurse, Hinweise, Na
 
 - Die Buchungen in **Plätze** sehen alle im Space, weil der Plan allen die Belegung zeigt. Nachrichten und Geld bleiben privat für Sie und für die Personen, die die Regeln des Spaces zulassen.
 - Mit der Finanz- oder Mitgliederberechtigung öffnen Sie in **Filter** den Kalender eines anderen Mitglieds. Was der Server nicht erlaubt, wird über den Tagen genannt und sieht nie wie ein leerer Tag aus.
-- Stellen Sie Rechnungen im Verkauf aus, steht Projektarbeit mit Datum und Uhrzeit, etwa erfasste Zeit, im Kalender und öffnet ihr Projekt. Arbeit ohne Uhrzeit und das Projekt selbst stehen nicht darin.
+- Projektarbeit steht im Kalender an ihrem Tag und öffnet ihr Projekt: Arbeit mit Uhrzeit zu dieser Uhrzeit, ein Termin ohne Uhrzeit oben am Tag. Wenn Sie Rechnungen im Verkauf ausstellen, sehen Sie die Arbeit des ganzen Unternehmens. Alle anderen im Team sehen ihre eigenen Termine und Zeiten und gelangen von dort auf die Seite **Zeit**.
 - Ihr Space kann den Kalender auf Buchungen oder auf eine Liste beschränken.
 
 **Siehe auch:** [Tag, Woche, Monat und Liste im Kalender](help:user.reserve.calendar-views) · [Eine Buchung im Kalender verschieben oder verlängern](help:user.reserve.calendar-move) · [Eine Buchung im eigenen Kalender speichern](help:user.reserve.calendar-file)

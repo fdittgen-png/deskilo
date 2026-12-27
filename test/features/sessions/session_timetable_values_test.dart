@@ -45,7 +45,7 @@ Future<(InMemorySessionTimetable, String, String)> _pump(WidgetTester tester) as
   Future<String> offer(String name, int minutes, int places) async {
     final made = await money.commercialTerms.createService('ws-1', name: name, priceCents: 1500, details: ServiceDetails(durationMinutes: minutes));
     await money.commercialTerms.updateService(
-      made.id,
+      made,
       ServiceChange(session: ServiceSessionFacts(offeredAs: ServiceOffer.klass, usualCapacity: places)),
     );
     return made.id;

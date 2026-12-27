@@ -11,11 +11,13 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/privacy/recording_providers.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/kit/status_chip.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../application/reminder_queue.dart';
 import '../../domain/reminder_mail.dart';
+import 'reminder_queue_mail.dart' show queueAddressShown;
 
 /// What a line's buttons do.
 typedef ReminderQueueLineActions = ({
@@ -97,7 +99,13 @@ class ReminderQueueLineView extends ConsumerWidget {
             alignment: WrapAlignment.end,
             crossAxisAlignment: WrapCrossAlignment.center,
             children: [
-              ..._actions(l10n, handled: handled, left: left, email: email),
+              ..._actions(
+                l10n,
+                handled: handled,
+                left: left,
+                email: email,
+                filming: ref.watch(recordingPrivacyProvider),
+              ),
             ],
           ),
         ],
@@ -137,12 +145,14 @@ class ReminderQueueLineView extends ConsumerWidget {
   VoidCallback? _act(VoidCallback onTap) => busy ? null : onTap;
 
   /// The line's buttons: Preview, then the decision, Record, its state, or
-  /// the ways out.
+  /// the ways out. While the app is being filmed ([filming]) its state names
+  /// the invented address.
   List<Widget> _actions(
     AppLocalizations l10n, {
     required ReminderHandled? handled,
     required bool left,
     required QueuedEmail email,
+    required bool filming,
   }) => [
     TextButton(
       key: ValueKey('reminder-queue-preview-${line.invoiceId}'),
@@ -156,7 +166,10 @@ class ReminderQueueLineView extends ConsumerWidget {
       // It already left: Record, never a second share.
       _ when left => [_record(l10n)],
       QueuedEmail.sent => [
-        _chip('emailed', l10n.reminderQueueEmailed(row!.lastSend!.recipient)),
+        _chip(
+          'emailed',
+          l10n.reminderQueueEmailed(queueAddressShown(line, row!.lastSend!.recipient, filming: filming)),
+        ),
       ],
       _ when handled == ReminderHandled.shared => [
         _chip('shared', l10n.reminderQueueShared),
