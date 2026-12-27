@@ -15,7 +15,9 @@ import 'package:deskilo/features/money/providers/billing_customer_providers.dart
 import 'package:deskilo/features/money/providers/supplier_providers.dart';
 import 'package:deskilo_accounting_interchange/deskilo_accounting_interchange.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../helpers/mock_providers.dart';
 import '../../helpers/pump_app.dart';
@@ -65,8 +67,13 @@ class _Codes extends Fake implements BusinessLinkRepository {
   }
 }
 
-/// No suppliers, and none is saved by typing.
+/// No suppliers, and none is saved by typing; it keeps who was linked to whom.
 class _Suppliers extends Fake implements SupplierRepository {
+  final Map<String, String> linked = {};
+
+  @override
+  Future<void> linkToMember(String supplierId, String memberId, {String? expectedPersonId}) async => linked[supplierId] = memberId;
+
   @override
   Future<List<SupplierPartyMember>> fetchPartyMembers(String workspaceId) async => const [];
 
@@ -79,8 +86,15 @@ final _code = _key('new-from-code');
 
 const _typed = 'ABCDE-FGH12';
 
-/// Draws [page] at [width] px.
-Future<_Codes> _pump(WidgetTester tester, Widget page, {double width = 390, double? textScale}) async {
+/// Draws [page] at [width] px, or what [router] opens.
+Future<_Codes> _pump(
+  WidgetTester tester,
+  Widget? page, {
+  double width = 390,
+  double? textScale,
+  GoRouter? router,
+  _Suppliers? suppliers,
+}) async {
   final customers = FakeBillingCustomerRepository();
   final asked = _Asked();
   final codes = _Codes(customers, asked);
@@ -89,13 +103,14 @@ Future<_Codes> _pump(WidgetTester tester, Widget page, {double width = 390, doub
     page,
     size: Size(width, 3000), // the whole record, also with large text
     textScale: textScale,
+    router: router,
     overrides: [
       ...standardTestOverrides(),
       testReadyWorkspaceContext(), // the form of a supplier needs the tax settings of the business
       billingCustomerRepositoryProvider.overrideWithValue(customers),
       billingPartyLinkRepositoryProvider.overrideWithValue(asked),
       businessLinkRepositoryProvider.overrideWithValue(codes),
-      supplierRepositoryProvider.overrideWithValue(_Suppliers()),
+      supplierRepositoryProvider.overrideWithValue(suppliers ?? _Suppliers()),
     ],
   );
   await tester.pumpAndSettle();
@@ -230,4 +245,38 @@ void main() {
     expect(made, 's-numa');
     expect(find.text('Agence Numa is added. The link waits for their answer.'), findsOneWidget);
   });
+
+  for (final here in [false, true]) {
+    testWidgets('a supplier from a code, for a person: ${here ? 'one here before is opened, not linked' : 'a new one is linked'}',
+        (tester) async {
+      final suppliers = _Suppliers();
+      final router = GoRouter(
+        routes: [
+          GoRoute(
+            path: '/',
+            builder: (_, _) => Scaffold(
+              body: Consumer(
+                builder: (context, ref, _) => TextButton(
+                  onPressed: () => unawaited(
+                    NewSupplierFlow(ref, workspaceId: 'ws-1').addForPerson(context, personId: 'anna', name: 'Anna Berg'),
+                  ),
+                  child: const Text('add'),
+                ),
+              ),
+            ),
+          ),
+          GoRoute(path: '/money/suppliers/:id', builder: (_, state) => Scaffold(body: Text('record ${state.pathParameters['id']}'))),
+        ],
+      );
+      addTearDown(router.dispose);
+      final codes = await _pump(tester, null, router: router, suppliers: suppliers);
+      codes.replayed = here;
+      await tester.tap(find.text('add'));
+      await tester.pumpAndSettle();
+      await _type(tester, _code, _typed);
+      await _press(tester, 'supplier-save');
+      expect(suppliers.linked, here ? isEmpty : {'s-numa': 'anna'});
+      expect(find.text('record s-numa'), here ? findsOneWidget : findsNothing);
+    });
+  }
 }

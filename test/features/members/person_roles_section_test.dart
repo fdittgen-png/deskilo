@@ -43,7 +43,7 @@ typedef _Stores = ({
 /// [takenBy] right after it was saved.
 class _Teachers extends InMemorySessionResources {
   _Teachers({this.failLinks = 0, this.takenBy, List<SessionPractitioner> held = const []})
-    : super(offered: ((_, _) async => true), practitioners: {'ws-1': [...held]});
+    : super(offered: (_, _) async => true, practitioners: {'ws-1': [...held]});
 
   int failLinks;
   final String? takenBy;

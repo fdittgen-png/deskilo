@@ -73,7 +73,8 @@ class NewSupplierFlow {
         return (id: supplier.id, made: false);
       case SupplierDialogLinked(:final record):
         byCode.tell(context, record);
-        return (id: await _read(record.recordId), made: true);
+        // a business that is linked or asked already answers with the supplier that was here
+        return (id: await _read(record.recordId), made: !record.replayed);
       case SupplierDialogSaved(:final id):
         return (id: await _read(id), made: true);
     }
