@@ -73715,7 +73715,7 @@ abstract class AppLocalizations {
   /// **'Not shown to you: {fields}. The two may differ there.'**
   String recordJoinNotShown(String fields);
 
-  /// the number of a record
+  /// the number of a record; number is a reference such as 12 or M-0012, no amount
   ///
   /// In en, this message translates to:
   /// **'No. {number}'**

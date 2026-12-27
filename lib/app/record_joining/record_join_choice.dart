@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/l10n/context_l10n.dart';
+import '../../core/state/keeps_shown_people.dart';
 import '../../core/state/settled_value.dart';
 import '../../core/text/search_match.dart';
 import '../../core/ui/async_read_body.dart';
@@ -83,8 +84,10 @@ class _RecordJoinChoicesState extends ConsumerState<RecordJoinChoices> {
     final l10n = context.l10n;
     final open = openRecordJoiningsProvider(widget.workspaceId);
     final customers = billingCustomersWithOneTimeProvider(widget.workspaceId);
-    final reads = [ref.watch(workspaceMembersProvider), ref.watch(customers), ref.watch(memberNamesProvider), ref.watch(open)];
+    final named = ref.watch(memberNamesProvider).shownRead(keep: ref.watch(keepsShownPeopleProvider));
+    final reads = [ref.watch(workspaceMembersProvider), ref.watch(customers), named, ref.watch(open)];
     // all four are needed: a list without the joinings would offer a joined record
+    // #4414 kept: the shared banner says it, once for all four
     if (reads.where((r) => r.hasError && !r.isLoading).firstOrNull case final failed?) {
       return ReadFailureBanner(
         error: failed.error!,
@@ -98,7 +101,7 @@ class _RecordJoinChoicesState extends ConsumerState<RecordJoinChoices> {
     }
     final members = ref.watch(workspaceMembersProvider).settled;
     final parties = ref.watch(customers).settled;
-    final names = ref.watch(memberNamesProvider).settled;
+    final names = named.settled;
     final joinings = ref.watch(open).settled;
     if (members == null || parties == null || names == null || joinings == null) return const LoadingView();
     final found = _found(_choices(members, parties, names, {for (final j in joinings) j.goes}));

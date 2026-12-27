@@ -12,7 +12,7 @@ import '../../core/ui/form_choice_controls.dart';
 import '../../core/ui/form_kit.dart';
 import 'record_join_words.dart';
 
-/// From this width on the two records stand beside each other.
+/// From this width on the two records stand beside each other: a label and two values of an address or a VAT number.
 const _besideFrom = 480.0;
 
 /// The comparison of [preview] while the record [stays] stays; [tags] names both records by their id.
@@ -42,7 +42,12 @@ class RecordJoinCompare extends StatelessWidget {
         else ...[
           Text(l10n.recordJoinDiffers, style: title),
           const FormGap.small(),
-          LayoutBuilder(builder: (context, room) => _fields(context, beside: room.maxWidth >= _besideFrom)),
+          LayoutBuilder(
+            builder: (context, room) => _fields(
+              context,
+              beside: room.maxWidth >= _besideFrom, // content-fit: a label and two values need this much, wherever they are
+            ),
+          ),
         ],
         if (preview.notShown.isNotEmpty) ...[
           const FormGap.small(),

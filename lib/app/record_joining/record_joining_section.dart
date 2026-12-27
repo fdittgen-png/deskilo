@@ -16,6 +16,7 @@ import '../../core/navigation/routes.dart';
 import '../../core/parties/record_joining.dart';
 import '../../core/privacy/recording_providers.dart';
 import '../../core/realtime/saved_to.dart';
+import '../../core/state/keeps_shown_people.dart';
 import '../../core/state/settled_value.dart';
 import '../../core/ui/app_snack.dart';
 import '../../core/ui/async_read_body.dart';
@@ -81,7 +82,8 @@ class RecordJoiningSection extends ConsumerWidget {
     final list = openRecordJoiningsProvider(who.workspaceId);
     final read = ref.watch(list);
     final joinings = read.settled ?? const <RecordJoining>[]; // empty-ok: a failed read is said below
-    final names = ref.watch(memberNamesProvider).settled ?? const <String, String>{};
+    final named = ref.watch(memberNamesProvider).shownRead(keep: ref.watch(keepsShownPeopleProvider));
+    final names = named.settled ?? const <String, String>{}; // empty-ok: a record without a name is named by its number
     final mayChange = rights.contains(WorkspacePermission.manageBillingCustomers) &&
         // names are invented while the app is filmed: nobody is joined by one
         !ref.watch(recordingPrivacyProvider) &&
@@ -89,7 +91,7 @@ class RecordJoiningSection extends ConsumerWidget {
         ref.watch(myMemberProvider).settled?.id != who.personId;
     final mayJoin = mayChange && !joinings.any((j) => j.goes == who.personId);
     final here = [for (final j in joinings) if (j.stays == who.personId) j];
-    final failed = read.hasError && !read.isLoading;
+    final failed = read.hasError && !read.isLoading; // #4414 kept: the shared banner below says it
     if (!mayJoin && here.isEmpty && !failed) return const SizedBox.shrink();
     final name = customer?.displayName ?? names[who.personId] ?? '';
     return FormSection(

@@ -15,7 +15,7 @@ final _en = AppLocalizationsEn();
 final _open = find.byKey(const ValueKey('record-join-open'));
 final _join = find.byKey(const ValueKey('record-join-confirm'));
 
-/// Opens the comparison of Anna with the customer c-1.
+/// Opens the task (showRecordJoin) and in it the comparison of Anna with the customer c-1.
 Future<void> _compare(WidgetTester tester) async {
   await tapAndSettle(tester, _open);
   await tapAndSettle(tester, find.byKey(const ValueKey('record-join-choice-c-1')));

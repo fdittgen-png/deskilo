@@ -14,6 +14,7 @@ import '../../core/ids/request_id.dart';
 import '../../core/l10n/context_l10n.dart';
 import '../../core/parties/record_joining.dart';
 import '../../core/realtime/saved_to.dart';
+import '../../core/state/keeps_shown_people.dart';
 import '../../core/state/settled_value.dart';
 import '../../core/ui/adaptive/task_choice.dart';
 import '../../core/ui/adaptive/task_surface.dart';
@@ -68,7 +69,8 @@ class _RecordJoinTaskState extends ConsumerState<_RecordJoinTask> {
 
   /// Both records by their id, as the texts name them.
   Map<String, String> _tags(RecordJoinPreview read) {
-    final names = ref.watch(memberNamesProvider).settled ?? const <String, String>{};
+    final named = ref.watch(memberNamesProvider).shownRead(keep: ref.watch(keepsShownPeopleProvider));
+    final names = named.settled ?? const <String, String>{}; // empty-ok: the number names the record without it
     return {
       for (final id in [read.one, read.other])
         id: recordTag(context.l10n, id == widget.id ? widget.name : names[id] ?? '', read.numbers[id]),

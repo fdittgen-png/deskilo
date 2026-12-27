@@ -43,7 +43,7 @@
   },
   "recordJoinNumber": "No. {number}",
   "@recordJoinNumber": {
-    "description": "the number of a record",
+    "description": "the number of a record; number is a reference such as 12 or M-0012, no amount",
     "placeholders": {
       "number": {
         "type": "String"

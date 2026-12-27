@@ -48410,7 +48410,8 @@ class AppLocalizationsFr extends AppLocalizations {
       locale: localeName,
       other:
           '$n factures restent telles qu’elles ont été émises et apparaissent avec la fiche qui reste.',
-      one: '1 facture reste telle qu’elle a été émise et apparaît avec la fiche qui reste.',
+      one:
+          '$n facture reste telle qu’elle a été émise et apparaît avec la fiche qui reste.',
     );
     return '$_temp0';
   }
@@ -48421,73 +48422,73 @@ class AppLocalizationsFr extends AppLocalizations {
       n,
       locale: localeName,
       other: '$n cours à venir',
-      one: '1 cours à venir',
+      one: '$n cours à venir',
     );
     String _temp1 = intl.Intl.pluralLogic(
       n,
       locale: localeName,
       other: '$n cycles de cours',
-      one: '1 cycle de cours',
+      one: '$n cycle de cours',
     );
     String _temp2 = intl.Intl.pluralLogic(
       n,
       locale: localeName,
       other: '$n cartes',
-      one: '1 carte',
+      one: '$n carte',
     );
     String _temp3 = intl.Intl.pluralLogic(
       n,
       locale: localeName,
       other: '$n abonnements',
-      one: '1 abonnement',
+      one: '$n abonnement',
     );
     String _temp4 = intl.Intl.pluralLogic(
       n,
       locale: localeName,
       other: '$n places réservées',
-      one: '1 place réservée',
+      one: '$n place réservée',
     );
     String _temp5 = intl.Intl.pluralLogic(
       n,
       locale: localeName,
       other: '$n brouillons de facture',
-      one: '1 brouillon de facture',
+      one: '$n brouillon de facture',
     );
     String _temp6 = intl.Intl.pluralLogic(
       n,
       locale: localeName,
       other: '$n brouillons de devis',
-      one: '1 brouillon de devis',
+      one: '$n brouillon de devis',
     );
     String _temp7 = intl.Intl.pluralLogic(
       n,
       locale: localeName,
       other: '$n brouillons de commande',
-      one: '1 brouillon de commande',
+      one: '$n brouillon de commande',
     );
     String _temp8 = intl.Intl.pluralLogic(
       n,
       locale: localeName,
       other: '$n contacts',
-      one: '1 contact',
+      one: '$n contact',
     );
     String _temp9 = intl.Intl.pluralLogic(
       n,
       locale: localeName,
       other: '$n autres adresses',
-      one: '1 autre adresse',
+      one: '$n autre adresse',
     );
     String _temp10 = intl.Intl.pluralLogic(
       n,
       locale: localeName,
       other: '$n codes article',
-      one: '1 code article',
+      one: '$n code article',
     );
     String _temp11 = intl.Intl.pluralLogic(
       n,
       locale: localeName,
       other: '$n autres éléments',
-      one: '1 autre élément',
+      one: '$n autre élément',
     );
     String _temp12 = intl.Intl.selectLogic(kind, {
       'bookings': '$_temp0',
@@ -48512,7 +48513,7 @@ class AppLocalizationsFr extends AppLocalizations {
       n,
       locale: localeName,
       other: '$n autres fiches correspondent. Saisissez davantage du nom.',
-      one: '1 autre fiche correspond. Saisissez davantage du nom.',
+      one: '$n autre fiche correspond. Saisissez davantage du nom.',
     );
     return '$_temp0';
   }
@@ -48570,7 +48571,7 @@ class AppLocalizationsFr extends AppLocalizations {
       n,
       locale: localeName,
       other: '$n cours passés restent avec la fiche intégrée.',
-      one: '1 cours passé reste avec la fiche intégrée.',
+      one: '$n cours passé reste avec la fiche intégrée.',
     );
     return '$_temp0';
   }

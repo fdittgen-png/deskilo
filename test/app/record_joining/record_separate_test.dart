@@ -17,7 +17,7 @@ final _en = AppLocalizationsEn();
 final _separate = find.byKey(const ValueKey('record-separate-joining-q'));
 final _confirm = find.byKey(const ValueKey('record-separate-confirm'));
 
-/// A business where the customer c-1 went into Anna already.
+/// A business where the customer c-1 went into Anna already; the line of it opens the way back (showRecordSeparate).
 Future<JoinKit> _joined({Set<WorkspacePermission>? rights}) async {
   final kit = JoinKit(rights: rights);
   final way = (await kit.joinings.preview('ws-1', one: 'anna', other: 'c-1')).oneStays;

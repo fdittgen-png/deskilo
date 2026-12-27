@@ -90,7 +90,7 @@ class SupabaseRecordJoinings implements RecordJoinings {
   };
 
   /// The records that went into another one, with their [columns].
-  Future<List<Map<String, dynamic>>> _joined(String workspaceId, String columns) => fetchAllPages(
+  Future<List<Map<String, Object?>>> _joined(String workspaceId, String columns) => fetchAllPages(
     table: ServerTable.members,
     build: () => _client
         .from(ServerTable.members)
