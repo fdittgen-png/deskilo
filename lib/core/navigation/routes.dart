@@ -143,6 +143,9 @@ abstract final class Routes {
   static const moneyVatFilingProfiles = '/money/vat-filing-profiles';
   // #3630 -- the rooms and the practitioners of a business that gives sessions (Master data)
   static const sessionRooms = '/sessions/rooms';
+
+  /// The page of one place of the plan or of a site: what kind it is and its id.
+  static String place(String kind, String id) => '/place/$kind/$id';
   static const sessionPractitioners = '/sessions/practitioners';
   /// #3631 -- the timetable of the weekly classes.
   static const sessionTimetable = '/sessions/timetable';

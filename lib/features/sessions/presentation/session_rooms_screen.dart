@@ -10,11 +10,13 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/help/help_anchors.dart';
 import '../../../core/help/help_dot.dart';
 import '../../../core/l10n/context_l10n.dart';
+import '../../../core/places/plan_places.dart';
 import '../../../core/ui/app_snack.dart';
 import '../../../core/ui/async_read_body.dart';
 import '../../../core/ui/form_kit.dart';
 import '../../../core/ui/kit/field_pair.dart';
 import '../../../core/ui/kit/master_list_page.dart';
+import '../../../core/ui/place_page_button.dart';
 import '../../workspace/providers/workspace_providers.dart' show currentWorkspaceProvider;
 import '../application/session_refused.dart';
 import '../application/session_resource_commands.dart';
@@ -57,6 +59,10 @@ class SessionRoomsScreen extends ConsumerWidget {
 }
 
 
+/// Opens the sheet of [room], or of a new one that is the place [at], from another page.
+Future<void> openSessionRoomEditor(BuildContext context, WidgetRef ref, String workspaceId, SessionRoom? room, {PlanPlace? at}) =>
+    _Editor.open(context, ref, workspaceId, room, at: at);
+
 /// What the page does: the sheet of a room, and the changes the cards make.
 abstract final class _Editor {
   /// Says what the server refused, and reads the list again.
@@ -69,18 +75,19 @@ abstract final class _Editor {
   }
 
   /// The sheet of a room: its name, kind and capacity; saved as one write.
-  static Future<void> open(BuildContext context, WidgetRef ref, String workspaceId, SessionRoom? room) async {
+  /// A new room opens as the place [at] with its name, where one is given.
+  static Future<void> open(BuildContext context, WidgetRef ref, String workspaceId, SessionRoom? room, {PlanPlace? at}) async {
     final l10n = context.l10n;
     final commands = ref.read(sessionResourceCommandsProvider);
     final fields = FormControllers({
-      'roomName': room?.name ?? '',
+      'roomName': room?.name ?? at?.name ?? '',
       'roomKind': room?.kind ?? '',
       'roomCapacity': '${room?.capacity ?? SessionResourceLimits.minCapacity}',
     });
     int? capacity() => int.tryParse(fields.text('roomCapacity').trim());
     // #4690 -- the offices, tables and levels of the floor plan this room may be, by level; none wired hides the choice.
     // #5150 -- read inside the sheet: a read that failed is said there with Try again, and the room keeps its place.
-    var place = room?.place;
+    var place = room == null ? at?.ref : room.place;
     // #4910 -- the sheet reads and saves through the app's providers, not the page under it, which may be built again.
     final scope = ProviderScope.containerOf(context, listen: false);
     await showAppFormSheet(
@@ -189,6 +196,11 @@ class _Rooms extends ConsumerWidget {
                       onPressed: () => open(context, ref, workspaceId, r),
                       label: Text(l10n.sessionRoomHireRates),
                     ),
+                  ),
+                if (r.place case final place?)
+                  Align(
+                    alignment: AlignmentDirectional.centerStart,
+                    child: PlacePageButton(key: ValueKey('session-room-place-${r.id}'), place: place),
                   ),
                 // #4719 the bookings of its place that meet its classes, to move or cancel
                 if (r.place != null) RoomPlaceClashes(workspaceId: workspaceId, roomId: r.id),

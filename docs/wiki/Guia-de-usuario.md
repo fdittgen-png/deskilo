@@ -5464,6 +5464,28 @@ Alquila una planta, una oficina, una mesa o un puesto de su empresa a una socied
 - Con **Alquilar y facturar**, la factura de un alquiler repetido toma las fechas del mes de la primera. Las fechas posteriores esperan: cuando llega su día, el cliente está en **Pendiente**, en [Facturación](https://fdittgen-png.github.io/deskilo/#/invoices).
 - **Próximos alquileres** muestra los espacios alquilados a partir de ahora; toque uno para cancelarlo. Para otra hora u otro espacio, cancélelo y alquile de nuevo el espacio. **Tomamos en alquiler**, en la misma página, reúne lo que usted alquila a otros: el contrato del local y las plantas alquiladas.
 
+<!-- anchor: user.space.place-page -->
+### Todo sobre un lugar
+
+**Público:** Todos
+
+Quiere saber para qué se usa una sala, un cuarto, un despacho, una mesa, una sala de reuniones, una planta o una sede entera, y qué es lo próximo que ocurre allí.
+
+**Pasos**
+
+1. En el plano, toque el lugar y después **Todo sobre este lugar**. El mismo camino está junto a una sala de clases, una ubicación de existencias, un lugar de un contrato de arrendamiento y una sede.
+2. Arriba aparecen la sede, la planta y la sala donde está; toque una para abrir su página.
+3. **Para qué se usa** tiene una línea por cada uso, en pocas palabras: **Reservas**, **Clases**, **Alquilado a clientes**, **Mercancías guardadas aquí**, **Caja**, **Contrato de arrendamiento** y **Parte de los gastos**. Toque una línea para abrir la página correspondiente.
+4. **Lo próximo aquí** nombra las próximas reservas y clases de las dos semanas siguientes.
+5. En **Usarlo también para otra cosa**, elija por ejemplo **Dar clases aquí** o **Guardar mercancías aquí**. El formulario se abre con este lugar ya puesto.
+
+**Conviene saber**
+
+- Solo ve las líneas cuya página puede abrir usted. Que falte una línea no significa que el lugar no se use para eso.
+- Lo que está dentro del lugar también cuenta. Lo que vale para toda la planta o toda la sede se dice con su nombre, por ejemplo un contrato «(para Planta baja)».
+- La página tiene su propia dirección: puede copiarla o guardarla en favoritos. Quien la abre ve lo que puede ver.
+- Un asiento suelto y una plaza de aparcamiento no tienen página propia; tóquelos en el plano.
+
 <!-- anchor: user.space.editor.seat -->
 ### Configurar un asiento
 

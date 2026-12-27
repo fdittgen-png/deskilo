@@ -6,6 +6,7 @@
 import 'package:go_router/go_router.dart';
 
 import '../../features/plan/presentation/screens/accessories_screen.dart';
+import '../../features/plan/presentation/screens/place_page.dart';
 import '../../features/workspace/domain/workspace_feature.dart';
 import '../../features/workspace/domain/workspace_permission.dart';
 import '../route_access.dart';
@@ -19,6 +20,13 @@ List<RouteBase> planRoutes(RouteEnv env) {
     // link someone already sent all point at it, and a dead path is a
     // worse answer than the map they were asking for.
     GoRoute(path: '/plan', redirect: (context, state) => '/reserve'),
+    // the page of one place; it stands with the plan and says for itself what the person may see
+    GoRoute(
+      path: '/place/:kind/:id',
+      redirect: env.guard(const RouteAccess(features: [WorkspaceFeature.placeBooking])),
+      builder: (context, state) =>
+          PlacePage(place: (kind: state.pathParameters['kind'] ?? '', id: state.pathParameters['id'] ?? '')),
+    ),
     GoRoute(
       // Owner AND admins (#167, epic decision): catalog management is a
       // canAdminister capability, not owner-only.

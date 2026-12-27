@@ -65669,6 +65669,60 @@ abstract class AppLocalizations {
   /// **'This cannot be a phone number of the chosen country.'**
   String get phoneNotValidForCountry;
 
+  /// Button that opens the form of a class room with this place
+  ///
+  /// In en, this message translates to:
+  /// **'Give classes here'**
+  String get placeAddClasses;
+
+  /// Button that opens the form of a cost rule with this place
+  ///
+  /// In en, this message translates to:
+  /// **'Give it a share of the costs'**
+  String get placeAddCosts;
+
+  /// Button that opens the form of a storage place that stands here
+  ///
+  /// In en, this message translates to:
+  /// **'Keep goods here'**
+  String get placeAddGoods;
+
+  /// Button that opens the form of a lease with this place
+  ///
+  /// In en, this message translates to:
+  /// **'Record its lease'**
+  String get placeAddLease;
+
+  /// Button that opens the form that rents this place out
+  ///
+  /// In en, this message translates to:
+  /// **'Rent it out'**
+  String get placeAddRental;
+
+  /// How often a place is booked in the running week
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No bookings this week} one{{count} booking this week} other{{count} bookings this week}}'**
+  String placeBookingsWeek(int count);
+
+  /// The one class room of a place, and how many people it holds
+  ///
+  /// In en, this message translates to:
+  /// **'{room}, {count, plural, one{{count} place} other{{count} places}}'**
+  String placeClassRoom(String room, int count);
+
+  /// How many class rooms a place has in it
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} class room} other{{count} class rooms}}'**
+  String placeClassRooms(int count);
+
+  /// How many rules spread costs over a place
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} cost rule} other{{count} cost rules}}'**
+  String placeCostRules(int count);
+
   /// #2185 place feedback
   ///
   /// In en, this message translates to:
@@ -65777,6 +65831,12 @@ abstract class AppLocalizations {
   /// **'Seat'**
   String get placeKindSeat;
 
+  /// How many running leases cover places inside a place
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} lease} other{{count} leases}}'**
+  String placeLeases(int count);
+
   /// Shown when the search finds no place of the plan
   ///
   /// In en, this message translates to:
@@ -65795,11 +65855,71 @@ abstract class AppLocalizations {
   /// **'No longer on the plan'**
   String get placeOffPlan;
 
+  /// Heading over the forms that give a place one more use
+  ///
+  /// In en, this message translates to:
+  /// **'Use it for something else too'**
+  String get placePageMore;
+
+  /// Heading over the next bookings and classes of a place
+  ///
+  /// In en, this message translates to:
+  /// **'What is next here'**
+  String get placePageNext;
+
+  /// Under the heading of what is next, where nothing is planned
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing is planned here in the next two weeks.'**
+  String get placePageNextNone;
+
+  /// The page of a place that is gone or that this person may not see: the same words for both
+  ///
+  /// In en, this message translates to:
+  /// **'This place is not on the plan, or it is not open to you.'**
+  String get placePageNone;
+
+  /// Under the heading of the uses, where this person sees none
+  ///
+  /// In en, this message translates to:
+  /// **'There is nothing to show here yet.'**
+  String get placePageNothing;
+
+  /// Button and tooltip that open the page of a place
+  ///
+  /// In en, this message translates to:
+  /// **'Everything about this place'**
+  String get placePageOpen;
+
+  /// Title of the page of a place before its name is known, and the name of its help
+  ///
+  /// In en, this message translates to:
+  /// **'Place'**
+  String get placePageTitle;
+
+  /// Heading over the uses of a place
+  ///
+  /// In en, this message translates to:
+  /// **'What it is used for'**
+  String get placePageUses;
+
   /// #3554 A business's page: the button that opens an inquiry to a business that is not a coworking space
   ///
   /// In en, this message translates to:
   /// **'Get in touch'**
   String get placePreviewContact;
+
+  /// How many rentals of a place are still to come
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} rental to come} other{{count} rentals to come}}'**
+  String placeRentalsToCome(int count);
+
+  /// A place that a customer rents now, with the last day
+  ///
+  /// In en, this message translates to:
+  /// **'Rented out until {date}'**
+  String placeRentedUntil(String date);
 
   /// Label of the search box over the places of the plan
   ///
@@ -65831,11 +65951,71 @@ abstract class AppLocalizations {
   /// **'Services'**
   String get placeServicesTitle;
 
+  /// How many storage places stand at a place
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} storage place} other{{count} storage places}}'**
+  String placeStores(int count);
+
   /// Button beside a chosen place that is no longer on the plan: the record names it no more
   ///
   /// In en, this message translates to:
   /// **'Take off'**
   String get placeTakeOff;
+
+  /// How many tills sell at a place
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} till} other{{count} tills}}'**
+  String placeTills(int count);
+
+  /// A use that covers a place from above, with the name of the place it is made for
+  ///
+  /// In en, this message translates to:
+  /// **'{use} (for {place})'**
+  String placeUseAround(String use, String place);
+
+  /// One use of a place: it is booked
+  ///
+  /// In en, this message translates to:
+  /// **'Bookings'**
+  String get placeUseBooked;
+
+  /// One use of a place: classes are held in it
+  ///
+  /// In en, this message translates to:
+  /// **'Classes'**
+  String get placeUseClasses;
+
+  /// One use of a place: rules spread costs over it
+  ///
+  /// In en, this message translates to:
+  /// **'Share of the costs'**
+  String get placeUseCosts;
+
+  /// One use of a place: storage places stand here
+  ///
+  /// In en, this message translates to:
+  /// **'Goods kept here'**
+  String get placeUseGoods;
+
+  /// One use of a place: a lease of the business covers it
+  ///
+  /// In en, this message translates to:
+  /// **'Lease'**
+  String get placeUseLease;
+
+  /// One use of a place: it is rented out to customers
+  ///
+  /// In en, this message translates to:
+  /// **'Rented out'**
+  String get placeUseRentedOut;
+
+  /// One use of a place: a till sells here
+  ///
+  /// In en, this message translates to:
+  /// **'Till'**
+  String get placeUseTill;
 
   /// Unit hint under the booking sheet's accessory chips when the accessorySupplements toggle shows (+price) suffixes (#169)
   ///

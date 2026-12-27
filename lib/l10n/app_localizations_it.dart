@@ -43074,6 +43074,66 @@ class AppLocalizationsIt extends AppLocalizations {
       'Questo non può essere un numero di telefono del paese scelto.';
 
   @override
+  String get placeAddClasses => 'Tenere corsi qui';
+
+  @override
+  String get placeAddCosts => 'Assegnargli una quota dei costi';
+
+  @override
+  String get placeAddGoods => 'Conservare merci qui';
+
+  @override
+  String get placeAddLease => 'Registrare il contratto';
+
+  @override
+  String get placeAddRental => 'Darlo in affitto';
+
+  @override
+  String placeBookingsWeek(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count prenotazioni questa settimana',
+      one: '$count prenotazione questa settimana',
+      zero: 'Nessuna prenotazione questa settimana',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String placeClassRoom(String room, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count posti',
+      one: '$count posto',
+    );
+    return '$room, $_temp0';
+  }
+
+  @override
+  String placeClassRooms(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count sale corsi',
+      one: '$count sala corsi',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String placeCostRules(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count regole dei costi',
+      one: '$count regola dei costi',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String placeFeedbackAverage(String average, int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -43159,6 +43219,17 @@ class AppLocalizationsIt extends AppLocalizations {
   String get placeKindSeat => 'Posto';
 
   @override
+  String placeLeases(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count contratti',
+      one: '$count contratto',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get placeNoMatch => 'Nessun luogo con questo nome.';
 
   @override
@@ -43169,7 +43240,49 @@ class AppLocalizationsIt extends AppLocalizations {
   String get placeOffPlan => 'Non è più sulla pianta';
 
   @override
+  String get placePageMore => 'Usarlo anche per altro';
+
+  @override
+  String get placePageNext => 'I prossimi appuntamenti qui';
+
+  @override
+  String get placePageNextNone =>
+      'Qui non è previsto nulla nelle prossime due settimane.';
+
+  @override
+  String get placePageNone =>
+      'Questo luogo non è sulla pianta o non è accessibile per lei.';
+
+  @override
+  String get placePageNothing => 'Qui non c’è ancora nulla da mostrare.';
+
+  @override
+  String get placePageOpen => 'Tutto su questo luogo';
+
+  @override
+  String get placePageTitle => 'Luogo';
+
+  @override
+  String get placePageUses => 'A cosa serve';
+
+  @override
   String get placePreviewContact => 'Contatta';
+
+  @override
+  String placeRentalsToCome(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count affitti in arrivo',
+      one: '$count affitto in arrivo',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String placeRentedUntil(String date) {
+    return 'In affitto fino al $date';
+  }
 
   @override
   String get placeSearch => 'Cercare un luogo';
@@ -43189,7 +43302,55 @@ class AppLocalizationsIt extends AppLocalizations {
   String get placeServicesTitle => 'Servizi';
 
   @override
+  String placeStores(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count posti di magazzino',
+      one: '$count posto di magazzino',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get placeTakeOff => 'Togliere';
+
+  @override
+  String placeTills(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count casse',
+      one: '$count cassa',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String placeUseAround(String use, String place) {
+    return '$use (per $place)';
+  }
+
+  @override
+  String get placeUseBooked => 'Prenotazioni';
+
+  @override
+  String get placeUseClasses => 'Corsi';
+
+  @override
+  String get placeUseCosts => 'Quota dei costi';
+
+  @override
+  String get placeUseGoods => 'Merci conservate qui';
+
+  @override
+  String get placeUseLease => 'Contratto di locazione';
+
+  @override
+  String get placeUseRentedOut => 'Dato in affitto';
+
+  @override
+  String get placeUseTill => 'Cassa';
 
   @override
   String get planAccessorySupplementHint =>

@@ -244,6 +244,12 @@ final stockTagsStoreProvider = Provider<StockTags>(
   (ref) => SupabaseStockTags(ref.watch(selectedWorkspaceClientProvider)),
 );
 
+/// Whether the places of the plan have pages, which stand with the booking of places.
+final stockPlacePagesProvider = Provider<bool>(
+  (ref) => ref.watch(enabledFeaturesSyncProvider).contains(WorkspaceFeature.placeBooking),
+  name: 'stockPlacePagesProvider',
+);
+
 /// #4363 -- whether tags (RFID/NFC) are used: the `stockTags` feature of the business. The tag sheets and the
 /// NFC button show only with it on.
 final stockTagsProvider = Provider<bool>((ref) => ref.watch(enabledFeaturesSyncProvider).contains(WorkspaceFeature.stockTags));

@@ -8,6 +8,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart' show rootBundle;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:pdf/widgets.dart' as pw;
 
 import '../../../core/files/file_delivery.dart';
@@ -16,6 +17,7 @@ import '../../../core/help/help_anchors.dart';
 import '../../../core/help/help_dot.dart';
 import '../../../core/i18n/capitalize.dart';
 import '../../../core/l10n/context_l10n.dart';
+import '../../../core/navigation/routes.dart';
 import '../../../core/scan/scan_scope.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/trace/guarded.dart';
@@ -25,6 +27,7 @@ import '../../../core/ui/empty_state.dart';
 import '../../../core/ui/kit/page_bar.dart';
 import '../../../core/ui/kit/records_table.dart';
 import '../../../core/ui/loading_view.dart';
+import '../../../core/ui/place_page_button.dart';
 import '../../../l10n/app_localizations.dart';
 import '../application/stock_reads.dart';
 import '../domain/place_labels_pdf.dart';
@@ -72,7 +75,7 @@ String _placeStands(AppLocalizations l10n, StockPlaceConfig p) => switch (p.stan
 };
 
 /// One place on a phone: its address, then its kind, name, where it stands and its use on a second line.
-Widget _placeCard(AppLocalizations l10n, StockPlaceConfig p, String separator, {VoidCallback? onTags}) {
+Widget _placeCard(AppLocalizations l10n, StockPlaceConfig p, String separator, {VoidCallback? onTags, bool pages = false}) {
   final use = _placeUse(l10n, p);
   final stands = _placeStands(l10n, p);
   return ListTile(
@@ -86,9 +89,15 @@ Widget _placeCard(AppLocalizations l10n, StockPlaceConfig p, String separator, {
         if (use.isNotEmpty) use,
       ].join(' · '),
     ),
-    trailing: onTags == null
-        ? null
-        : IconButton(key: ValueKey('stock-place-tags-${p.id}'), icon: const Icon(Icons.nfc), tooltip: l10n.stockTagsOpen, onPressed: onTags),
+    trailing: Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        if (p.standing?.place case final at? when pages)
+          PlacePageButton(key: ValueKey('stock-place-page-${p.id}'), place: at, name: p.standing?.names.lastOrNull, signOnly: true),
+        if (onTags != null)
+          IconButton(key: ValueKey('stock-place-tags-${p.id}'), icon: const Icon(Icons.nfc), tooltip: l10n.stockTagsOpen, onPressed: onTags),
+      ],
+    ),
   );
 }
 
@@ -277,6 +286,8 @@ class _PlacesSheetState extends ConsumerState<StockPlacesBody> {
       );
     }
     final tags = widget.canEdit && ref.watch(stockTagsProvider);
+    // where it stands has a page of its own while places are booked
+    final pages = ref.watch(stockPlacePagesProvider);
     void openTags(StockPlaceConfig p) => unawaited(
       showStockTagsDialog(context, workspaceId: widget.workspaceId, owner: TagOwner.place(p.id), name: stockPlaceCodeTitle(p)),
     );
@@ -297,6 +308,13 @@ class _PlacesSheetState extends ConsumerState<StockPlacesBody> {
       rowActions: (p) => [
         if (tags && !p.virtual)
           RecordAction(id: 'tags', label: l10n.stockTagsOpen, icon: Icons.nfc, onRun: openTags),
+        if (p.standing?.place case final at? when pages)
+          RecordAction(
+            id: 'place',
+            label: l10n.placePageOpen,
+            icon: Icons.place_outlined,
+            onRun: (_) => unawaited(context.push(Routes.place(at.kind, at.id))),
+          ),
       ],
       columns: [
         RecordColumn(
@@ -348,7 +366,7 @@ class _PlacesSheetState extends ConsumerState<StockPlacesBody> {
           cell: (_, p) => Text(p.barcode ?? ''),
         ),
       ],
-      cardBuilder: (context, p) => _placeCard(l10n, p, separator, onTags: tags && !p.virtual ? () => openTags(p) : null),
+      cardBuilder: (context, p) => _placeCard(l10n, p, separator, pages: pages, onTags: tags && !p.virtual ? () => openTags(p) : null),
     );
   }
 }
