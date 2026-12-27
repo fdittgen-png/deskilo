@@ -433,7 +433,7 @@ class _ContextThreadState extends ConsumerState<ContextThreadScreen> {
       key: const ValueKey('context-thread'),
       title: widget.title,
       about: widget.subtitle.isEmpty ? null : ConversationPlace(widget.subtitle, workspaceId: widget.workspaceId),
-      face: ConversationFace(kind: widget.kind, title: widget.title, business: widget.business),
+      face: ConversationFace(kind: widget.kind, title: widget.title, business: widget.business, here: widget.source.isEmpty),
       onTitle: openGroup,
       titleKey: const ValueKey('agroup-title'),
       back: onBack == null ? null : ThreadBack(onBack),

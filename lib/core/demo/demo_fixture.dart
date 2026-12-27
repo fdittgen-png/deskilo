@@ -71,9 +71,9 @@ import 'seed/demo_city_people_seed.dart';
 import 'seed/demo_commerce_seed.dart';
 import 'seed/demo_cycle_count_seed.dart';
 import 'seed/demo_decision_seed.dart';
-import 'seed/demo_flags.dart';
 import 'seed/demo_french_reporting_seed.dart';
 import 'seed/demo_history_seed.dart';
+import 'seed/demo_logo.dart';
 import 'seed/demo_member_numbers_seed.dart';
 import 'seed/demo_member_time_seed.dart';
 import 'seed/demo_money_finish.dart';
@@ -185,8 +185,7 @@ class DemoFixture implements DemoSpaceParts {
   factory DemoFixture.build({DateTime? now}) {
     // #2327 — 10:00 in the space's own zone, on any device.
     final today = now ?? demoSeedNow;
-    // #2313 — the features a fresh space keeps off are on in the demo.
-    final workspaces = FakeWorkspaceRepository.withWorkspace(featureFlags: demoFeatureFlags);
+    final workspaces = demoHomeBusiness();
     final floorPlan = FakeFloorPlanRepository();
     seedDemoPlan(floorPlan);
     seedDemoSpace(floorPlan);
@@ -237,7 +236,7 @@ class DemoFixture implements DemoSpaceParts {
     // #3305 — each member reads their own statement.
     money.accountQueries.statementSource =
         demoStatementSource(workspaces, reservations, 'ws-1',
-            actor: () => actor.memberId, credits: credits);
+            actor: () => actor.memberId, credits: credits, accessories: accessories);
     seedDemoHistoryMoney(money, today);
     seedDemoMoneyStory(money, today, reservations.reservations);
     seedDemoFrenchReporting(money, DateTime(today.year, today.month - 1, 28));

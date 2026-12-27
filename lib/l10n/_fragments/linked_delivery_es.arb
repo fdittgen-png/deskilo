@@ -3,10 +3,15 @@
   "linkedDelivered": "Entregada a {business}",
   "linkedDeliveryNoPurchases": "{business} no recibe facturas aquí",
   "linkedDeliveryNoLink": "No entregada: las dos empresas no están vinculadas en ambos sentidos",
-  "linkedDeliveryCopy": "No entregada: la copia de una empresa no entrega nada",
+  "linkedDeliveryCopy": "No entregada: una empresa real y una empresa de prueba no intercambian facturas",
   "linkedDeliveryNotDelivered": "No entregada",
   "linkedDeliverySendAgain": "Enviar de nuevo",
   "linkedDeliveryCount": "{done, plural, =0{Ninguna factura entregada} one{{done} factura entregada} other{{done} facturas entregadas}}",
   "linkedDeliveredOn": "Entregada a {business} · {day}",
-  "linkedInvoiceSendTo": "Enviar a {business}"
+  "linkedInvoiceSendTo": "Enviar a {business}",
+  "linkedDeliveryWhich": "¿A qué empresa va?",
+  "linkedDeliveryToNone": "A ninguna de ellas",
+  "linkedDeliveryChoose": "No entregada: elija en la factura a qué empresa va",
+  "linkedDeliveryOther": "No entregada: la factura pertenece a {business} y no va a ninguna otra empresa",
+  "linkedDeliveryEnded": "No va a {business}: el vínculo ha terminado"
 }

@@ -116,6 +116,21 @@ void main() {
     expect(find.byKey(const ValueKey('access-rule-negotiations')), findsOneWidget);
   });
 
+  testWidgets('a deal confirmed for a later month is announced below the one that holds', (tester) async {
+    final money = DemoMoney()..negotiations['member-1'] = _deal;
+    final now = money.clock();
+    money.decidedDeals['member-1'] = [
+      _deal.active!,
+      NegotiationDeal(feeCents: 17500, validFrom: DateTime(now.year, now.month + 1), status: 'active'),
+    ];
+    await pumpFaces(tester, money: money);
+    await face(tester, MoneyFace.documents);
+    final next = find.byKey(const ValueKey('negotiation-next'));
+    await tester.scrollUntilVisible(next, 200, scrollable: find.byType(Scrollable).first);
+    expect(find.textContaining('applies since May 2026'), findsOneWidget);
+    expect(tester.widget<Text>(next).data, startsWith('A new deal is confirmed and begins in '));
+  });
+
   testWidgets('on the tariff the card says so; the feature off hides it',
       (tester) async {
     await pumpFaces(tester);

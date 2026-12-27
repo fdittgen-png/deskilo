@@ -15289,6 +15289,18 @@ abstract class AppLocalizations {
   /// **'For example: your invoices show VAT and you file VAT returns.'**
   String get businessExampleVatRegistered;
 
+  /// Line below the row that opens the choice of the icon.
+  ///
+  /// In en, this message translates to:
+  /// **'A picture, or one or two letters on a colour. It stands beside the name everywhere.'**
+  String get businessIconHint;
+
+  /// Row and sheet where the icon of the business is chosen.
+  ///
+  /// In en, this message translates to:
+  /// **'Icon of the business'**
+  String get businessIconTitle;
+
   /// once above the lists of the kind sheet: the functions are in beta
   ///
   /// In en, this message translates to:
@@ -28260,13 +28272,13 @@ abstract class AppLocalizations {
   /// #1289 emblem: the write failed and nothing changed
   ///
   /// In en, this message translates to:
-  /// **'The emblem could not be saved. Nothing changed.'**
+  /// **'The picture could not be saved. Nothing changed.'**
   String get emblemFailed;
 
   /// #1289 emblem: what it is and what happens to the file
   ///
   /// In en, this message translates to:
-  /// **'A small image shown beneath the app’s own name in the menu. It is redrawn at most 512 pixels wide and stored without the file’s metadata.'**
+  /// **'A logo or a photo. It is shown in a square with round corners and goes before the letters.'**
   String get emblemHint;
 
   /// #1289 emblem: the file could not be decoded
@@ -28284,25 +28296,25 @@ abstract class AppLocalizations {
   /// #1289 emblem: removed
   ///
   /// In en, this message translates to:
-  /// **'Emblem removed.'**
+  /// **'Picture removed.'**
   String get emblemRemoved;
 
   /// #1289 emblem: stored
   ///
   /// In en, this message translates to:
-  /// **'Emblem saved.'**
+  /// **'Picture saved.'**
   String get emblemSaved;
 
   /// #1289 emblem: the section heading
   ///
   /// In en, this message translates to:
-  /// **'Emblem'**
+  /// **'Picture'**
   String get emblemTitle;
 
   /// #1289 emblem: still too heavy after re-encoding
   ///
   /// In en, this message translates to:
-  /// **'That image is too heavy for a mark shown at 28 pixels.'**
+  /// **'That picture is too heavy for an icon. Choose a simpler one.'**
   String get emblemTooHeavy;
 
   /// opens the employment of somebody who has none yet
@@ -51614,10 +51626,16 @@ abstract class AppLocalizations {
   /// **'Delivered to {business} · {day}'**
   String linkedDeliveredOn(String business, String day);
 
+  /// Why an invoice was not delivered: its customer is linked with several businesses and none was chosen.
+  ///
+  /// In en, this message translates to:
+  /// **'Not delivered: choose on the invoice which business it goes to'**
+  String get linkedDeliveryChoose;
+
   /// Why an invoice was not delivered.
   ///
   /// In en, this message translates to:
-  /// **'Not delivered: a copy of a business delivers nothing'**
+  /// **'Not delivered: a real business and a test business exchange no invoices'**
   String get linkedDeliveryCopy;
 
   /// The result of several invoices issued in one go; those not delivered are named below it.
@@ -51625,6 +51643,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{done, plural, =0{No invoice delivered} one{{done} invoice delivered} other{{done} invoices delivered}}'**
   String linkedDeliveryCount(int done);
+
+  /// Of a credit note: its invoice is at this business, and the two are linked no more.
+  ///
+  /// In en, this message translates to:
+  /// **'Does not go to {business}: the link has ended'**
+  String linkedDeliveryEnded(String business);
 
   /// Why an invoice was not delivered.
   ///
@@ -51644,6 +51668,12 @@ abstract class AppLocalizations {
   /// **'Not delivered'**
   String get linkedDeliveryNotDelivered;
 
+  /// Why an invoice was not delivered: it, or the invoice a credit note lowers, was delivered to this business first.
+  ///
+  /// In en, this message translates to:
+  /// **'Not delivered: the invoice belongs to {business} and goes to no other business'**
+  String linkedDeliveryOther(String business);
+
   /// Sends the invoice to the linked business once more.
   ///
   /// In en, this message translates to:
@@ -51655,6 +51685,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Goes straight to {business}'**
   String linkedDeliveryTo(String business);
+
+  /// The last answer of the question which linked business an invoice goes to: it is sent as a PDF as ever.
+  ///
+  /// In en, this message translates to:
+  /// **'To none of them'**
+  String get linkedDeliveryToNone;
+
+  /// Over the names of the businesses a customer is linked with, before the invoice or its credit note is issued.
+  ///
+  /// In en, this message translates to:
+  /// **'Which business does it go to?'**
+  String get linkedDeliveryWhich;
 
   /// Use theirs was refused: somebody changed the supplier since it was read.
   ///
@@ -51863,7 +51905,7 @@ abstract class AppLocalizations {
   /// why a proposal to a linked business, or the answer to one, was refused
   ///
   /// In en, this message translates to:
-  /// **'A copy of a business exchanges no orders with a live one.'**
+  /// **'A real business and a test business exchange no orders.'**
   String get linkedOrderRefusedCopy;
 
   /// why a proposal to a linked business, or the answer to one, was refused
@@ -59600,6 +59642,12 @@ abstract class AppLocalizations {
   /// **'New price'**
   String get negotiationNewPrice;
 
+  /// Shown as a text in negotiation card (money), below the deal that holds this month. Placeholders: {month} (String).
+  ///
+  /// In en, this message translates to:
+  /// **'A new deal is confirmed and begins in {month}.'**
+  String negotiationNextFrom(String month);
+
   /// Shown as a message when a proposed price could not be sent (money).
   ///
   /// In en, this message translates to:
@@ -65699,6 +65747,90 @@ abstract class AppLocalizations {
   /// **'This cannot be a phone number of the chosen country.'**
   String get phoneNotValidForCountry;
 
+  /// How the square section is moved.
+  ///
+  /// In en, this message translates to:
+  /// **'Drag the picture, or move it with the arrow keys. Plus and minus change the size.'**
+  String get pictureSectionHint;
+
+  /// Label of the slider that brings the picture closer.
+  ///
+  /// In en, this message translates to:
+  /// **'Size of the picture'**
+  String get pictureSectionSize;
+
+  /// Sheet where the square section of a chosen picture is set.
+  ///
+  /// In en, this message translates to:
+  /// **'Set the square'**
+  String get pictureSectionTitle;
+
+  /// Button that takes the square section.
+  ///
+  /// In en, this message translates to:
+  /// **'Use this picture'**
+  String get pictureSectionUse;
+
+  /// Switch: fit the whole picture into the square instead of cutting it.
+  ///
+  /// In en, this message translates to:
+  /// **'Show the whole picture, with space beside it'**
+  String get pictureSectionWhole;
+
+  /// Button that opens the form of a class room with this place
+  ///
+  /// In en, this message translates to:
+  /// **'Give classes here'**
+  String get placeAddClasses;
+
+  /// Button that opens the form of a cost rule with this place
+  ///
+  /// In en, this message translates to:
+  /// **'Give it a share of the costs'**
+  String get placeAddCosts;
+
+  /// Button that opens the form of a storage place that stands here
+  ///
+  /// In en, this message translates to:
+  /// **'Keep goods here'**
+  String get placeAddGoods;
+
+  /// Button that opens the form of a lease with this place
+  ///
+  /// In en, this message translates to:
+  /// **'Record its lease'**
+  String get placeAddLease;
+
+  /// Button that opens the form that rents this place out
+  ///
+  /// In en, this message translates to:
+  /// **'Rent it out'**
+  String get placeAddRental;
+
+  /// How often a place is booked in the running week
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No bookings this week} one{{count} booking this week} other{{count} bookings this week}}'**
+  String placeBookingsWeek(int count);
+
+  /// The one class room of a place, and how many people it holds
+  ///
+  /// In en, this message translates to:
+  /// **'{room}, {count, plural, one{{count} place} other{{count} places}}'**
+  String placeClassRoom(String room, int count);
+
+  /// How many class rooms a place has in it
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} class room} other{{count} class rooms}}'**
+  String placeClassRooms(int count);
+
+  /// How many rules spread costs over a place
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} cost rule} other{{count} cost rules}}'**
+  String placeCostRules(int count);
+
   /// #2185 place feedback
   ///
   /// In en, this message translates to:
@@ -65807,6 +65939,12 @@ abstract class AppLocalizations {
   /// **'Seat'**
   String get placeKindSeat;
 
+  /// How many running leases cover places inside a place
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} lease} other{{count} leases}}'**
+  String placeLeases(int count);
+
   /// Shown when the search finds no place of the plan
   ///
   /// In en, this message translates to:
@@ -65825,11 +65963,71 @@ abstract class AppLocalizations {
   /// **'No longer on the plan'**
   String get placeOffPlan;
 
+  /// Heading over the forms that give a place one more use
+  ///
+  /// In en, this message translates to:
+  /// **'Use it for something else too'**
+  String get placePageMore;
+
+  /// Heading over the next bookings and classes of a place
+  ///
+  /// In en, this message translates to:
+  /// **'What is next here'**
+  String get placePageNext;
+
+  /// Under the heading of what is next, where nothing is planned
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing is planned here in the next two weeks.'**
+  String get placePageNextNone;
+
+  /// The page of a place that is gone or that this person may not see: the same words for both
+  ///
+  /// In en, this message translates to:
+  /// **'This place is not on the plan, or it is not open to you.'**
+  String get placePageNone;
+
+  /// Under the heading of the uses, where this person sees none
+  ///
+  /// In en, this message translates to:
+  /// **'There is nothing to show here yet.'**
+  String get placePageNothing;
+
+  /// Button and tooltip that open the page of a place
+  ///
+  /// In en, this message translates to:
+  /// **'Everything about this place'**
+  String get placePageOpen;
+
+  /// Title of the page of a place before its name is known, and the name of its help
+  ///
+  /// In en, this message translates to:
+  /// **'Place'**
+  String get placePageTitle;
+
+  /// Heading over the uses of a place
+  ///
+  /// In en, this message translates to:
+  /// **'What it is used for'**
+  String get placePageUses;
+
   /// #3554 A business's page: the button that opens an inquiry to a business that is not a coworking space
   ///
   /// In en, this message translates to:
   /// **'Get in touch'**
   String get placePreviewContact;
+
+  /// How many rentals of a place are still to come
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} rental to come} other{{count} rentals to come}}'**
+  String placeRentalsToCome(int count);
+
+  /// A place that a customer rents now, with the last day
+  ///
+  /// In en, this message translates to:
+  /// **'Rented out until {date}'**
+  String placeRentedUntil(String date);
 
   /// Label of the search box over the places of the plan
   ///
@@ -65861,11 +66059,59 @@ abstract class AppLocalizations {
   /// **'Services'**
   String get placeServicesTitle;
 
+  /// How many storage places stand at a place
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} storage place} other{{count} storage places}}'**
+  String placeStores(int count);
+
   /// Button beside a chosen place that is no longer on the plan: the record names it no more
   ///
   /// In en, this message translates to:
   /// **'Take off'**
   String get placeTakeOff;
+
+  /// How many tills sell at a place
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} till} other{{count} tills}}'**
+  String placeTills(int count);
+
+  /// A use that covers a place from above, with the name of the place it is made for
+  ///
+  /// In en, this message translates to:
+  /// **'{use} (for {place})'**
+  String placeUseAround(String use, String place);
+
+  /// One use of a place: classes are held in it
+  ///
+  /// In en, this message translates to:
+  /// **'Classes'**
+  String get placeUseClasses;
+
+  /// One use of a place: rules spread costs over it
+  ///
+  /// In en, this message translates to:
+  /// **'Share of the costs'**
+  String get placeUseCosts;
+
+  /// One use of a place: storage places stand here
+  ///
+  /// In en, this message translates to:
+  /// **'Goods kept here'**
+  String get placeUseGoods;
+
+  /// One use of a place: a lease of the business covers it
+  ///
+  /// In en, this message translates to:
+  /// **'Lease'**
+  String get placeUseLease;
+
+  /// One use of a place: it is rented out to customers
+  ///
+  /// In en, this message translates to:
+  /// **'Rented out'**
+  String get placeUseRentedOut;
 
   /// Unit hint under the booking sheet's accessory chips when the accessorySupplements toggle shows (+price) suffixes (#169)
   ///
@@ -105468,7 +105714,7 @@ abstract class AppLocalizations {
   /// workspace symbol
   ///
   /// In en, this message translates to:
-  /// **'A round mark of one or two letters on a colour, unique to this workspace — or use a photo below instead.'**
+  /// **'One or two letters on a colour that no other business has. They are shown while there is no picture.'**
   String get symbolHint;
 
   /// workspace symbol
@@ -105480,31 +105726,31 @@ abstract class AppLocalizations {
   /// workspace symbol
   ///
   /// In en, this message translates to:
-  /// **'Use one or two letters or digits for the symbol.'**
+  /// **'Use one or two letters or digits for the icon.'**
   String get symbolLettersRule;
 
   /// workspace symbol
   ///
   /// In en, this message translates to:
-  /// **'The symbol could not be saved. Nothing changed.'**
+  /// **'The letters could not be saved. Nothing changed.'**
   String get symbolSaveFailed;
 
   /// workspace symbol
   ///
   /// In en, this message translates to:
-  /// **'Symbol saved.'**
+  /// **'Letters saved.'**
   String get symbolSaved;
 
   /// workspace symbol
   ///
   /// In en, this message translates to:
-  /// **'Another workspace already uses these letters in this colour. Choose another colour or letters — or use a photo instead.'**
+  /// **'Another business already uses these letters in this colour. Choose another colour or letters — or use a picture instead.'**
   String get symbolTaken;
 
   /// workspace symbol
   ///
   /// In en, this message translates to:
-  /// **'Symbol'**
+  /// **'Letters'**
   String get symbolTitle;
 
   /// Bottom-navigation label for the reservations calendar tab

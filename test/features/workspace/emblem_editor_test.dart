@@ -6,6 +6,7 @@ import 'dart:typed_data';
 import 'dart:ui' as ui;
 
 import 'package:deskilo/core/files/file_picker.dart';
+import 'package:deskilo/core/ui/business_icon.dart';
 import 'package:deskilo/features/workspace/presentation/screens/colours_screen.dart';
 import 'package:file_selector/file_selector.dart';
 import 'package:flutter/material.dart';
@@ -67,18 +68,18 @@ void main() {
     await tester.runAsync(() async => source = await _png(900));
     final workspace = await _pump(tester, picked: source);
 
-    // The re-draw goes through the engine's codec, which does not run
-    // under fake async — the seat-photo lesson again (#618).
-    await tester.runAsync(() async {
-      await tester.tap(find.byKey(const ValueKey('emblem-pick')));
-      await tester.pump();
-      // Poll the observable result, never a fixed delay (#1334): the
-      // codec takes as long as the machine takes.
-      await untilReal(
-        () => workspace.emblems['ws-1'] != null,
-        what: 'the emblem was decoded, re-drawn and stored',
-      );
-    });
+    // The picture is read and re-drawn by the engine's codec, in real time.
+    await tester.tap(find.byKey(const ValueKey('emblem-pick')));
+    final use = find.byKey(const ValueKey('picture-section-use'));
+    await untilRealAndPumped(tester, () => tester.any(use), what: 'the square of the picture is asked for');
+    await tester.pumpAndSettle();
+    expect(workspace.emblems['ws-1'], isNull, reason: 'nothing is stored before the square is set');
+    await tester.tap(use);
+    await untilRealAndPumped(
+      tester,
+      () => workspace.emblems['ws-1'] != null,
+      what: 'the emblem was decoded, re-drawn and stored',
+    );
     await tester.pumpAndSettle();
 
     final stored = workspace.emblems['ws-1'];
@@ -86,6 +87,16 @@ void main() {
     expect(stored, isNot(source),
         reason: 'the file is decoded and re-encoded, never passed through');
     expect(stored!.sublist(1, 4), 'PNG'.codeUnits);
+  });
+
+  testWidgets('the picture is seen as the icon that others see, in a square with round corners', (tester) async {
+    late Uint8List stored;
+    await tester.runAsync(() async => stored = await _png(128));
+    await _pump(tester, existing: stored);
+
+    final preview = tester.widget<BusinessIcon>(find.byKey(const ValueKey('emblem-preview')));
+    expect(preview.picture, stored);
+    expect(tester.getSize(find.byKey(const ValueKey('emblem-preview'))), Size.square(preview.size));
   });
 
   testWidgets('removing an emblem leaves the space with none', (tester) async {

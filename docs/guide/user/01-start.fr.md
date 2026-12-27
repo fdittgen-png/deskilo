@@ -335,6 +335,7 @@ Moi compte cinq pages : **Aujourd'hui**, **Agenda**, **Mes lieux**, **Messages**
 - Si vous faites partie de plusieurs entreprises, **Vous attend** nomme aussi chacune de celles où quelque chose vous attend : combien de choses à décider et depuis quand. **Ouvrir** mène à la liste de cette entreprise. Une entreprise de test est signalée comme telle et vient en dernier.
 - Le nombre à côté d'un lieu compte ce qui vous y attend. Un lieu où votre demande est encore ouverte affiche **Demande envoyée · en attente de réponse** à la place de votre rôle.
 - Un lieu hébergé sur un autre serveur figure sous le nom de ce serveur et s'ouvre là-bas, avec le compte que vous y avez.
+- Une entreprise figure dans un carré aux coins arrondis, une personne dans un cercle. Une entreprise d’un autre serveur ne montre que les premières lettres de son nom, jamais son image (voir [Icône de l’entreprise](help:user.workspace.settings.branding)).
 
 **Voir aussi:** [Mettre de l'ordre dans vos lieux](help:user.me.organise) · [Profils : un compte, plusieurs espaces](help:user.profile.profiles)
 

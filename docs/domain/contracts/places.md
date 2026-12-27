@@ -63,6 +63,8 @@ Declared states: `not_said`, `own`, `from_around`.
 | a link to a place the caller does not see is not made by them, and one that is there is kept when they save something else | `stock_location_stand_save`, the reason `stands_unknown` |
 | nothing is linked because two names agree: the form may offer it, a person confirms | `StockPlaceStandsField` |
 | a class in a meeting room and a booking of it refuse each other, as do the places it is in | the guards over `places_meet` |
+| the page of a place grants nothing: a use is said only while its function is on and to whoever may open the page behind it, and a use left out is not denied | `placeUsesFromApp`; `test/app/place_uses_wiring_test.dart` holds the functions and rights of each |
+| a place that is gone, one that is not open to the reader and one without a page are said in the same words, without a name | `PlacePage` |
 | a link does not outlive its place | the trigger function `stock_locations_stand_gone` on the sites and the four tables of the plan |
 
 ## Processing
@@ -73,6 +75,12 @@ Declared states: `not_said`, `own`, `from_around`.
 - The list of storage places reads `stock_places_standing_v1`, which answers for each one the way up and which storage place
   gives it.
 - A business without a plan is not asked where a storage place stands.
+- The page of a place, `/place/:kind/:id`, belongs to a site, a floor, a room, a table and a meeting room, and stands with
+  the booking of places. It reads what the pages behind its lines read and has no answer of its own on the server. A use
+  counts for a place when it is made for the place, for a part of it or for a place it is part of; what covers it from above is
+  said with the name of that place, except goods and tills, which only count where they are.
+- Its forms are those of the uses, with the place filled in. A class room that is this very place and a lease that covers it
+  are opened instead of a second one.
 
 ## Evidence
 
@@ -82,3 +90,5 @@ Declared states: `not_said`, `own`, `from_around`.
 - `test/features/stock/stock_place_stands_test.dart`: the editor, the offered name, and a link that is not open to the reader.
 - `test/features/sessions/session_room_place_field_test.dart`: a meeting room is offered to a class, a chair is not.
 - `test/core/demo/demo_place_links_test.dart`: the same rules in the Demo.
+- `test/features/plan/place_page_test.dart` and `test/app/place_page_ways_test.dart`: the page, what lies inside and above, a
+  line that fails, the forms, and the ways to it; `test/app/place_till_and_costs_test.dart`: its tills and its costs.

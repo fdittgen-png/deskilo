@@ -3,10 +3,15 @@
   "linkedDelivered": "Zugestellt an {business}",
   "linkedDeliveryNoPurchases": "{business} nimmt hier keine Rechnungen an",
   "linkedDeliveryNoLink": "Nicht zugestellt: Die beiden Betriebe sind nicht in beide Richtungen verknüpft",
-  "linkedDeliveryCopy": "Nicht zugestellt: Die Kopie eines Betriebs stellt nichts zu",
+  "linkedDeliveryCopy": "Nicht zugestellt: Ein echter Betrieb und ein Testbetrieb tauschen keine Rechnungen aus",
   "linkedDeliveryNotDelivered": "Nicht zugestellt",
   "linkedDeliverySendAgain": "Erneut senden",
   "linkedDeliveryCount": "{done, plural, =0{Keine Rechnung zugestellt} one{{done} Rechnung zugestellt} other{{done} Rechnungen zugestellt}}",
   "linkedDeliveredOn": "Zugestellt an {business} · {day}",
-  "linkedInvoiceSendTo": "An {business} senden"
+  "linkedInvoiceSendTo": "An {business} senden",
+  "linkedDeliveryWhich": "An welchen Betrieb geht sie?",
+  "linkedDeliveryToNone": "An keinen davon",
+  "linkedDeliveryChoose": "Nicht zugestellt: Auf der Rechnung wählen, an welchen Betrieb sie geht",
+  "linkedDeliveryOther": "Nicht zugestellt: Die Rechnung gehört zu {business} und geht an keinen anderen Betrieb",
+  "linkedDeliveryEnded": "Geht nicht an {business}: Die Verknüpfung ist beendet"
 }

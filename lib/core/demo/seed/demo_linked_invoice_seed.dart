@@ -15,9 +15,10 @@ import '../demo_space_ids.dart';
 import '../demo_spaces.dart';
 import 'demo_freelancer_seed.dart';
 import 'demo_party_link_seed.dart';
+import 'demo_practice_seed.dart' show demoPracticeSpace;
 import 'purchasing/demo_purchasing_domain.dart';
 
-final _sent = Expando<Map<String, Map<String, DateTime>>>('invoices sent to linked businesses');
+final _sent = Expando<Map<String, Map<String, LinkedInvoiceDelivery>>>('invoices sent to linked businesses');
 
 /// The deliveries of invoices between the Demo's linked businesses: Kessler Conseil's invoice for Lindner Beratung went, and
 /// what the visitor sends from the open business ([workspaceId]) goes at [now]. What was sent is kept for the visit, whoever
@@ -34,7 +35,11 @@ FakeLinkedInvoices demoLinkedInvoices(
   arrive: (invoice, link) async => _arrive(fixture, invoice, link.targetWorkspaceId),
   delivered: _sent[fixture] ??= {
     demoFreelancerSpaceId: {
-      demoLindnerInvoiceId: fixture.seededAt.subtract(const Duration(days: demoLindnerInvoiceDaysAgo)),
+      demoLindnerInvoiceId: LinkedInvoiceDelivery(
+        fixture.seededAt.subtract(const Duration(days: demoLindnerInvoiceDaysAgo)),
+        businessId: demoPracticeSpaceId,
+        business: demoPracticeSpace().name,
+      ),
     },
   },
 );

@@ -315,7 +315,12 @@ class _AttentionRow extends ConsumerWidget {
         title: title,
         said: null,
         business: entry.workspaceId,
-        face: ConversationFace(kind: entry.kind, title: title, business: entry.workspaceId),
+        face: ConversationFace(
+          kind: entry.kind,
+          title: title,
+          business: entry.workspaceId,
+          here: entry.source.isEmpty,
+        ),
         lines: [Text(context.l10n.meOverviewAttentionConversation(entry.unread))],
       ),
       () => unawaited(openInboxEntry(context, ref, entry)),

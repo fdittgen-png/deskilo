@@ -56,4 +56,5 @@ export 'src/vat_tax_point.dart';
 export 'src/vat_tax_point_index.dart';
 export 'src/vat_tax_point_policy.dart';
 export 'src/vat_treatment.dart';
+export 'src/vat_untaxed_kinds.dart';
 export 'src/vatex_codes.dart';

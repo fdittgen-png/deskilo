@@ -396,6 +396,7 @@ Usted quiere ver en un solo sitio qué viene después, qué le espera y qué deb
 - Si pertenece a varios negocios, **Le espera** nombra también cada uno en el que algo le espera: cuántas cosas hay por decidir y desde cuándo. **Abrir** lleva a la lista de ese negocio. Un negocio de prueba lo indica y va al final.
 - El número junto a un lugar cuenta lo que le espera allí. Un lugar donde su solicitud sigue abierta muestra **Solicitud enviada · esperando respuesta** en vez de su rol.
 - Un lugar que está en otro servidor aparece bajo el nombre de ese servidor y se abre allí, con la cuenta que usted tiene en él.
+- Una empresa aparece en un cuadrado de esquinas redondeadas, una persona en un círculo. Una empresa de otro servidor muestra solo las primeras letras de su nombre, nunca su imagen (véase [Icono de la empresa](#icono-de-la-empresa)).
 
 **Véase también:** [Mantener sus lugares en orden](#mantener-sus-lugares-en-orden) · [Perfiles: una cuenta, varios espacios](#perfiles-una-cuenta-varios-espacios)
 
@@ -2919,6 +2920,7 @@ Quiere saber si paga la tarifa del espacio o un precio acordado solo para usted.
 - «Está con la tarifa del espacio» significa que no se aplica ningún acuerdo; su columna muestra un guion.
 - Cuando se aplica un acuerdo, la tarjeta indica desde qué mes, y la cifra de la tarifa aparece tachada.
 - Un acuerdo propuesto para usted espera como «pendiente de validación» y solo se aplica una vez validado.
+- Un acuerdo nuevo que está confirmado y empieza más tarde se anuncia debajo de la tabla, con su mes. Hasta entonces vale el acuerdo de este mes.
 - No puede cambiar un acuerdo aquí; lo propone un administrador. Véase [Negociación de precios](#negociación-de-precios).
 
 **Véase también:** [Consulte su extracto](#consulte-su-extracto)
@@ -3954,7 +3956,7 @@ Su cliente es una empresa vinculada y quiere que su factura llegue allí sin pas
 **Pasos**
 
 1. Prepare la factura o el abono como siempre, hasta el último paso antes de emitir.
-2. Mire la línea marcada **Va directamente a** con el nombre de la empresa. Déjela marcada para entregar la factura; desmárquela para enviarla usted.
+2. Mire la línea marcada **Va directamente a** con el nombre de la empresa. Déjela marcada para entregar la factura; desmárquela para enviarla usted. Si el cliente está vinculado con varias empresas, la aplicación pregunta en su lugar **¿A qué empresa va?** y nombra cada una: elija una, o **A ninguna de ellas**.
 3. Emita la factura. Se entrega justo después, y la aplicación dice **Entregada a** con el nombre de la empresa.
 4. Abra la factura más tarde para ver cómo está: **Entregada a** con el nombre y el día, o **No entregada** con **Enviar de nuevo**.
 
@@ -3963,9 +3965,12 @@ Su cliente es una empresa vinculada y quiere que su factura llegue allí sin pas
 - **No entregada.** La factura está emitida y queda como está; solo falló el camino hacia la otra empresa, o se quitó la marca. **Enviar de nuevo** la entrega; por muchas veces que la envíe, la otra empresa la tiene una sola vez.
 - **Allí no se reciben facturas.** Si la otra empresa no lleva sus compras en DesKilo, la aplicación dice que no recibe facturas aquí. Envíe el PDF como antes.
 - **Una factura anterior.** Una factura emitida antes de confirmarse el vínculo no se envía sola. Ábrala, elija **Más** y luego **Enviar a** con el nombre de la empresa.
+- **Varias empresas vinculadas.** La aplicación no elige ninguna por usted. Sin respuesta, la factura se emite, no va a ninguna parte, y la aplicación dice **No entregada: elija en la factura a qué empresa va**. Abra la factura y elija **Enviar a** con el nombre de la empresa; hay un botón para cada una. También puede hacerlo después de **A ninguna de ellas**. Cuando una empresa tiene la factura, no va a ninguna otra.
+- **El abono sigue a su factura.** Va a la empresa que tiene la factura, y la aplicación no vuelve a preguntar.
+- **Cuando el vínculo ha terminado.** La empresa conserva la factura que tiene. Un abono de esa factura dice **No va a …: el vínculo ha terminado**, con el nombre de la empresa, y no va a ninguna otra. Envíelo en PDF.
 - **Varias facturas a la vez.** Cada cliente tiene su propia línea, y las facturas se entregan una tras otra. Las que no se entregaron se nombran.
 - Usted ve que la factura se entregó y nada más: si la otra empresa la ha leído, aprobado o pagado, se lo dice ella misma.
-- La línea falta mientras el vínculo espera su respuesta, y para un cliente vinculado a más de una empresa. Una factura anulada no se puede enviar.
+- La línea falta mientras el vínculo espera su respuesta. Una factura anulada no se puede enviar.
 
 **Véase también:** [Trabajar con una empresa vinculada](#trabajar-con-una-empresa-vinculada) · [Una factura de cliente sin mes](#una-factura-de-cliente-sin-mes) · [Una factura de una empresa vinculada](#una-factura-de-una-empresa-vinculada)
 
@@ -4300,6 +4305,7 @@ Las dos empresas están vinculadas en ambos sentidos: una es el cliente, la otra
 - **Cuando se devuelve.** Cambie primero el presupuesto y envíe su nueva versión. Un pedido también puede volver a salir tal como está, con **Enviar de nuevo**.
 - **Un artículo, varias tallas.** Cuando el proveedor tiene un código para cada talla y ninguno para el artículo, su pedido no indica ningún código. La línea le pide entonces que diga la talla en el texto; si usted es el proveedor, una línea cuyo artículo tiene varias tallas espera en su borrador hasta que haya elegido una.
 - **Importes netos.** Todos los importes son netos; su propio IVA figura en su propio documento. Una línea cuyo total no sale de un precio en céntimos enteros no se puede enviar: la aplicación nombra la línea y no se envía nada.
+- **Una empresa real y una empresa de prueba** no intercambian nada, en ningún sentido: ni presupuestos ni pedidos. La aplicación dice **Una empresa real y una empresa de prueba no intercambian pedidos.**
 - **Cuando termina el vínculo,** los documentos de las dos empresas quedan como están. Lo que aún esperaba ya no se puede aceptar.
 
 **Véase también:** [Enviado por empresas vinculadas](#enviado-por-empresas-vinculadas) · [Trabajar con una empresa vinculada](#trabajar-con-una-empresa-vinculada) · [Presupuestos](#presupuestos)
@@ -5466,6 +5472,28 @@ Alquila una planta, una oficina, una mesa o un puesto de su empresa a una socied
 - Con **Alquilar y facturar**, la factura de un alquiler repetido toma las fechas del mes de la primera. Las fechas posteriores esperan: cuando llega su día, el cliente está en **Pendiente**, en [Facturación](https://fdittgen-png.github.io/deskilo/#/invoices).
 - **Próximos alquileres** muestra los espacios alquilados a partir de ahora; toque uno para cancelarlo. Para otra hora u otro espacio, cancélelo y alquile de nuevo el espacio. **Tomamos en alquiler**, en la misma página, reúne lo que usted alquila a otros: el contrato del local y las plantas alquiladas.
 
+<!-- anchor: user.space.place-page -->
+### Todo sobre un lugar
+
+**Público:** Todos
+
+Quiere saber para qué se usa una sala, un cuarto, un despacho, una mesa, una sala de reuniones, una planta o una sede entera, y qué es lo próximo que ocurre allí.
+
+**Pasos**
+
+1. En el plano, toque el lugar y después **Todo sobre este lugar**. El mismo camino está junto a una sala de clases, una ubicación de existencias, un lugar de un contrato de arrendamiento y una sede.
+2. Arriba aparecen la sede, la planta y la sala donde está; toque una para abrir su página.
+3. **Para qué se usa** tiene una línea por cada uso, en pocas palabras: **Reservas**, **Clases**, **Alquilado a clientes**, **Mercancías guardadas aquí**, **Caja**, **Contrato de arrendamiento** y **Parte de los gastos**. Toque una línea para abrir la página correspondiente.
+4. **Lo próximo aquí** nombra las próximas reservas y clases de las dos semanas siguientes.
+5. En **Usarlo también para otra cosa**, elija por ejemplo **Dar clases aquí** o **Guardar mercancías aquí**. El formulario se abre con este lugar ya puesto.
+
+**Conviene saber**
+
+- Solo ve las líneas cuya página puede abrir usted. Que falte una línea no significa que el lugar no se use para eso.
+- Lo que está dentro del lugar también cuenta. Lo que vale para toda la planta o toda la sede se dice con su nombre, por ejemplo un contrato «(para Planta baja)».
+- La página tiene su propia dirección: puede copiarla o guardarla en favoritos. Quien la abre ve lo que puede ver.
+- Un asiento suelto y una plaza de aparcamiento no tienen página propia; tóquelos en el plano.
+
 <!-- anchor: user.space.editor.seat -->
 ### Configurar un asiento
 
@@ -5859,6 +5887,7 @@ Lleva un estudio, una consulta o un salón en lugar de un espacio de coworking y
 - **Tienda** es para un negocio que compra, guarda en stock y vende mercancías. Mantiene los lugares desactivados y propone el stock (recepción, salida, lotes por fecha, puntos de reposición), los servicios como catálogo, las compras y los pedidos. También elige el **tipo de tienda** — comestibles, panadería, carnicería, floristería, tienda de barrio, venta al por mayor u otra tienda: cambia las palabras y los ejemplos, nunca lo que hace la aplicación. Si vende al peso, active **Las mercancías se venden al peso** en los ajustes del stock: un artículo nuevo se propone entonces en kilogramos. La caja (**Tickets de caja**, **Sesiones de caja y cierre del día**) se propone a cada tienda y se activa en Francia, Alemania y España, los países donde la aplicación tiene una caja; las etiquetas RFID se ofrecen, nunca se proponen.
 - **Asociación** es para un club, una asociación o una cooperativa. Mantiene los lugares desactivados y propone una cuota por socio, las facturas, las compras, los mensajes, los documentos y los eventos. Un gasto o un pago espera una decisión; quien está solo decide solo.
 - Me nombra el tipo que cada uno de sus negocios eligió, junto a su país y su moneda.
+- La misma sección tiene la línea **Icono de la empresa**, una imagen o unas letras que acompañan a su nombre: véase [Icono de la empresa](#icono-de-la-empresa).
 
 **Véase también:** [Funciones](#activar-o-desactivar-procesos-enteros)
 
@@ -7011,7 +7040,7 @@ Usted quiere que la app vista su color. Elija uno y la app deriva de él sus tem
 - En **Colores de las salas** puede añadir hasta ocho colores propios para las salas del plano.
 - La marca DesKilo, los colores de los estados de los asientos y la franja que dice si un espacio es real o de prueba nunca se modifican.
 
-**Véase también:** [Motivo](#motivo) · [Símbolo y emblema](#símbolo-y-emblema)
+**Véase también:** [Motivo](#motivo) · [Icono de la empresa](#icono-de-la-empresa)
 
 <!-- anchor: user.workspace.settings.pattern -->
 ### Motivo
@@ -7035,27 +7064,32 @@ Usted quiere que su espacio se distinga fácilmente de los demás a los que pert
 **Véase también:** [Colores](#colores)
 
 <!-- anchor: user.workspace.settings.branding -->
-### Símbolo y emblema
+### Icono de la empresa
 
 **Público:** Propietario · Administrador/a con el permiso
 
-Usted quiere una pequeña marca que represente al espacio: letras sobre un color, o su propio logotipo.
+Usted quiere que se vea de un vistazo de qué empresa se trata. Cada empresa tiene un solo icono: su imagen, o una o dos letras sobre un color, o, mientras no se elige nada, las primeras letras de su nombre.
 
-<p><img src="images/user-workspace-settings-colours--branding.es.b254ff59b.jpg" width="280"></p>
+<p><img src="images/user-workspace-settings-branding.es.bc048e278.jpg" width="280"></p>
 
 **Pasos**
 
-1. Abra [Colores](https://fdittgen-png.github.io/deskilo/#/settings/colours) y vaya a **Símbolo**.
-2. Escriba una o dos **Letras**, elija un color y toque **Guardar**.
-3. En **Emblema**, toque **Elegir una imagen** para añadir su logotipo. **Quitar** lo retira.
+1. Abra [Espacio](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=business), sección **Negocio**, y toque **Icono de la empresa**. El paso **Nombre, país y zona horaria** de la [guía de configuración](#configurar-un-negocio-con-la-guía-de-configuración-de-la-aplicación) tiene la misma línea, y [Colores](https://fdittgen-png.github.io/deskilo/#/settings/colours) ofrece la misma elección más abajo.
+2. Para una imagen, vaya a **Imagen**, toque **Elegir una imagen** y tome un logotipo o una foto.
+3. Se abre **Elegir el cuadrado**. Arrastre la imagen o muévala con las flechas, y cambie el **Tamaño de la imagen**, hasta que el cuadrado contenga lo importante. Para un logotipo ancho, active **Mostrar la imagen entera, con espacio alrededor**. Debajo ve el icono en tres tamaños, en **Claro** y en **Oscuro**. Toque **Usar esta imagen**.
+4. Para unas letras, escriba una o dos en **Letras**, toque un color y después **Guardar**.
+5. **Quitar** retira la imagen o las letras. **Listo** cierra el formulario.
+
+<p><img src="images/user-workspace-settings-branding-square.es.bc048e278.jpg" width="280"></p>
 
 **Conviene saber**
 
-- Las letras sobre un color son únicas en un espacio. Si otro espacio ya tiene las mismas, la app le pide cambiar el color o las letras.
-- El emblema se muestra bajo el nombre de la app en el menú y mientras alguien abre este espacio. Se redibuja con un máximo de 512 píxeles de ancho, y los datos propios de la foto, como dónde se tomó, no se conservan.
-- El emblema nunca sustituye al logotipo de DesKilo.
+- La imagen va antes que las letras, y las letras van antes que las primeras letras del nombre. Puede elegir ambas: una vez quitada la imagen, vuelven sus letras.
+- El icono acompaña al nombre en [Mis lugares](https://fdittgen-png.github.io/deskilo/#/me/spaces), donde pasa de una empresa a otra, en los mensajes, y junto a las reservas, las fechas y las clases. El menú muestra también la imagen bajo el nombre de la empresa. Nunca sustituye al logotipo de DesKilo.
+- Una empresa es siempre un cuadrado de esquinas redondeadas, una persona es un círculo. El icono ayuda a distinguir las empresas; no prueba nada sobre quién es una empresa.
+- Dos empresas nunca tienen las mismas letras sobre el mismo color: la app pide entonces otras. Quien no pertenece a la empresa ve solo las primeras letras de su nombre. Los datos propios de una foto, como dónde se tomó, no se conservan.
 
-**Véase también:** [Colores](#colores)
+**Véase también:** [Colores](#colores) · [Mis lugares](#yo-su-día-y-sus-lugares)
 
 <!-- anchor: user.workspace.settings.desk-transparency -->
 ### Transparencia de mesas
@@ -7904,6 +7938,7 @@ Ha acordado con un miembro un precio distinto de su tarifa y quiere registrarlo 
 
 - Una fila igual a la tarifa no propone nada. Lo acordado hoy vuelve en forma de filas, con la tarifa al lado. La nueva cuota mensual figura encima del botón.
 - El acuerdo espera su validación antes de aplicarse, como se explica en las [Reglas de validación](#reglas-de-validación-dominio-por-dominio).
+- Para un mes entero vale un solo acuerdo: el último confirmado entre los que ya habían empezado el primer día del mes. Un acuerdo posterior vale desde su propio primer mes, con su ocupación; los meses anteriores conservan el suyo. El extracto y la factura de un mes cobran lo mismo.
 - Mientras un precio propuesto espera, los precios del miembro dicen qué se propuso, desde cuándo y **A la espera de:** con los nombres. **Retirar** recupera su propia propuesta. Si usted es el propietario y nadie más puede decidir, **Decidirlo usted mismo** la resuelve, y queda registrado.
 - Una vez activo, el miembro lo ve en su página de finanzas, con **Quién puede ver esto**. Quienes solo pueden consultar las negociaciones lo ven como **Solo lectura**.
 

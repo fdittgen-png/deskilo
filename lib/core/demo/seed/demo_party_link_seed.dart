@@ -27,11 +27,17 @@ final _sessions = Expando<FakePartyLinkRepository>('party links');
 const _kesslerTeacherId = 'demo-practitioner-kessler', _workshop = 'Workshop', _workshopHour = 14, _workshopHours = 2;
 
 /// Kessler Conseil as the practice's supplier: what the business prints about itself, linked to it.
-Supplier demoPracticeKesslerSupplier() {
+Supplier demoPracticeKesslerSupplier() => _kesslerAs('practice-supplier-kessler', number: '1');
+
+/// Kessler Conseil as a supplier of the Épicerie du Marché, linked to it.
+Supplier demoShopKesslerSupplier() => _kesslerAs('shop-supplier-kessler', number: '2');
+
+/// The supplier record [id] of Kessler Conseil under this [number].
+Supplier _kesslerAs(String id, {required String number}) {
   final business = demoFreelancerSpace();
   return Supplier(
-    id: 'practice-supplier-kessler',
-    number: '1',
+    id: id,
+    number: number,
     name: business.name,
     street: business.street,
     postalCode: business.postalCode,
@@ -50,6 +56,7 @@ FakePartyLinkRepository _seed(DemoFixture fixture, FakeSupplierRepository suppli
   final today = fixture.seededAt;
   final lindnerAsked = today.subtract(const Duration(days: demoLindnerAskedDaysAgo));
   final kessler = demoPracticeKesslerSupplier();
+  final shopKessler = demoShopKesslerSupplier();
   return FakePartyLinkRepository(
       businesses: demoBusinessNames(fixture),
       useCode: demoBillingPartyLinks(fixture).useCode,
@@ -65,6 +72,7 @@ FakePartyLinkRepository _seed(DemoFixture fixture, FakeSupplierRepository suppli
     ..nameOf = nameOf
     ..subjectNames[_kesslerTeacherId] = 'Bruno Kessler'
     ..subjectNames[kessler.id] = kessler.name
+    ..subjectNames[shopKessler.id] = shopKessler.name
     ..classesOf = ((id) => [
       if (id == _kesslerTeacherId)
         for (var d = DateTime(today.year, today.month - 1); d.isBefore(today); d = DateTime(d.year, d.month, d.day + 1))
@@ -90,6 +98,13 @@ FakePartyLinkRepository _seed(DemoFixture fixture, FakeSupplierRepository suppli
       host: demoPracticeSpaceId,
       kind: 'supplier',
       subjectId: kessler.id,
+      targetWorkspaceId: demoFreelancerSpaceId,
+      on: (asked: lindnerAsked, decided: lindnerAsked.add(const Duration(days: demoLindnerAnsweredAfterDays))),
+    )
+    ..seedConfirmed(
+      host: demoShopSpaceId,
+      kind: 'supplier',
+      subjectId: shopKessler.id,
       targetWorkspaceId: demoFreelancerSpaceId,
       on: (asked: lindnerAsked, decided: lindnerAsked.add(const Duration(days: demoLindnerAnsweredAfterDays))),
     )

@@ -3,10 +3,15 @@
   "linkedDelivered": "Remise à {business}",
   "linkedDeliveryNoPurchases": "{business} ne reçoit pas de factures ici",
   "linkedDeliveryNoLink": "Non remise : les deux entreprises ne sont pas liées dans les deux sens",
-  "linkedDeliveryCopy": "Non remise : la copie d’une entreprise ne remet rien",
+  "linkedDeliveryCopy": "Non remise : une entreprise réelle et une entreprise de test n’échangent pas de factures",
   "linkedDeliveryNotDelivered": "Non remise",
   "linkedDeliverySendAgain": "Renvoyer",
   "linkedDeliveryCount": "{done, plural, =0{Aucune facture remise} one{{done} facture remise} other{{done} factures remises}}",
   "linkedDeliveredOn": "Remise à {business} · {day}",
-  "linkedInvoiceSendTo": "Envoyer à {business}"
+  "linkedInvoiceSendTo": "Envoyer à {business}",
+  "linkedDeliveryWhich": "À quelle entreprise va-t-elle ?",
+  "linkedDeliveryToNone": "À aucune d’elles",
+  "linkedDeliveryChoose": "Non remise : choisissez sur la facture à quelle entreprise elle va",
+  "linkedDeliveryOther": "Non remise : la facture appartient à {business} et ne va à aucune autre entreprise",
+  "linkedDeliveryEnded": "Ne va pas à {business} : la liaison a pris fin"
 }

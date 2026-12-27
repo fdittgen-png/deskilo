@@ -245,6 +245,7 @@ void _grantExtraHalfDays(WorkspaceEvent e, DemoMoney money, DateTime at) {
     period: e.payload['period'] as String? ?? yearMonth(at.year, at.month),
     halfDays: halfDays,
     lineId: null,
+    paid: false,
   ));
 }
 

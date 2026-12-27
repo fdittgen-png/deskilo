@@ -3,14 +3,14 @@
         "counts": {
             "enums": 0,
             "views": 0,
-            "tables": 489,
-            "columns": 7942,
+            "tables": 490,
+            "columns": 7952,
             "domains": 0,
             "partitions": 0,
-            "foreignKeys": 1363
+            "foreignKeys": 1366
         },
         "source": "PostgreSQL catalogues (pg_class, pg_attribute, pg_constraint, pg_index, pg_inherits, pg_type) of the migration replay",
-        "checksum": "31c2b1016742cdd6a9e2e92369ab315c9d139f1b9d7f2d7888c78e03ffaf29c2",
+        "checksum": "7e052b4b4179bdaa1df00e7bd4268fbd98f2821dad38e697b03e7eaca6d61d3e",
         "excluded": [
             "pg_catalog",
             "information_schema",
@@ -19,7 +19,7 @@
             "managed platform schemas (auth, storage, realtime, ...): version-qualified, not application migrations",
             "row values, function bodies, view definitions"
         ],
-        "schemaMarker": 1445,
+        "schemaMarker": 1449,
         "postgresMajor": 17,
         "applicationSchema": "public"
     },
@@ -12137,7 +12137,7 @@
                     "valid": true,
                     "unique": false,
                     "primary": false,
-                    "definition": "CREATE INDEX billing_parties_compared_idx ON public.billing_parties USING gin (person_compared_keys(first_name, last_name, company, vat_id, legal_id, email, phone, postal_code, country_code))"
+                    "definition": "CREATE INDEX billing_parties_compared_idx ON public.billing_parties USING gin (person_compared_keys(first_name, last_name, company, vat_id, legal_id, email, phone, postal_code, country_code)) WITH (fastupdate=off)"
                 },
                 {
                     "name": "billing_parties_pkey",
@@ -19497,7 +19497,7 @@
                     "inherited": false,
                     "validated": true,
                     "deferrable": false,
-                    "definition": "CHECK ((command = ANY (ARRAY['sell_credit'::text, 'buy_package'::text, 'submit_expense'::text, 'distribute_expense'::text, 'billing_customer_create'::text, 'former_member_stays_customer'::text, 'billing_customer_becomes_member'::text, 'space_rental_book'::text, 'service_charge'::text, 'move_reservation'::text, 'withdraw_event'::text, 'stuck_decisions'::text, 'absence_request'::text, 'absence_withdraw'::text, 'absence_report'::text, 'absence_extend'::text, 'absence_return'::text, 'take_on_stage'::text, 'project_create'::text, 'project_milestone'::text, 'project_add'::text, 'project_convert'::text, 'project_invoice'::text])))"
+                    "definition": "CHECK ((command = ANY (ARRAY['sell_credit'::text, 'buy_package'::text, 'submit_expense'::text, 'distribute_expense'::text, 'billing_customer_create'::text, 'former_member_stays_customer'::text, 'billing_customer_becomes_member'::text, 'space_rental_book'::text, 'service_charge'::text, 'move_reservation'::text, 'withdraw_event'::text, 'stuck_decisions'::text, 'absence_request'::text, 'absence_withdraw'::text, 'absence_report'::text, 'absence_extend'::text, 'absence_return'::text, 'take_on_stage'::text, 'project_create'::text, 'request_member_status_change'::text, 'project_milestone'::text, 'project_add'::text, 'project_convert'::text, 'project_invoice'::text])))"
                 },
                 {
                     "name": "command_request_pkey",
@@ -30400,7 +30400,7 @@
                     "valid": true,
                     "unique": false,
                     "primary": false,
-                    "definition": "CREATE INDEX customer_contacts_compared_idx ON public.customer_contacts USING gin (person_compared_keys(name, ''::text, ''::text, ''::text, ''::text, email, phone, ''::text, ''::text))"
+                    "definition": "CREATE INDEX customer_contacts_compared_idx ON public.customer_contacts USING gin (person_compared_keys(name, ''::text, ''::text, ''::text, ''::text, email, phone, ''::text, ''::text)) WITH (fastupdate=off)"
                 },
                 {
                     "name": "customer_contacts_customer",
@@ -58858,7 +58858,7 @@
                     "valid": true,
                     "unique": false,
                     "primary": false,
-                    "definition": "CREATE INDEX managed_identities_compared_idx ON public.managed_identities USING gin (person_compared_keys((identity ->> 'first_name'::text), (identity ->> 'last_name'::text), (identity ->> 'company'::text), (identity ->> 'vat_id'::text), (identity ->> 'legal_id'::text), (identity ->> 'email'::text), (identity ->> 'phone'::text), (identity ->> 'postal_code'::text), (identity ->> 'country_code'::text)))"
+                    "definition": "CREATE INDEX managed_identities_compared_idx ON public.managed_identities USING gin (person_compared_keys((identity ->> 'first_name'::text), (identity ->> 'last_name'::text), (identity ->> 'company'::text), (identity ->> 'vat_id'::text), (identity ->> 'legal_id'::text), (identity ->> 'email'::text), (identity ->> 'phone'::text), (identity ->> 'postal_code'::text), (identity ->> 'country_code'::text))) WITH (fastupdate=off)"
                 },
                 {
                     "name": "managed_identities_pkey",
@@ -65858,7 +65858,7 @@
                     "valid": true,
                     "unique": false,
                     "primary": false,
-                    "definition": "CREATE INDEX members_shown_name_idx ON public.members USING gin (person_compared_keys(managed_name, ''::text, ''::text, ''::text, ''::text, ''::text, ''::text, ''::text, ''::text))"
+                    "definition": "CREATE INDEX members_shown_name_idx ON public.members USING gin (person_compared_keys(managed_name, ''::text, ''::text, ''::text, ''::text, ''::text, ''::text, ''::text, ''::text)) WITH (fastupdate=off)"
                 },
                 {
                     "name": "members_user_idx",
@@ -77440,7 +77440,7 @@
                     "valid": true,
                     "unique": false,
                     "primary": false,
-                    "definition": "CREATE INDEX profiles_compared_idx ON public.profiles USING gin (person_compared_keys(\nCASE\n    WHEN (btrim((COALESCE(first_name, ''::text) || COALESCE(last_name, ''::text))) = ''::text) THEN display_name\n    ELSE first_name\nEND, last_name, company, vat_id, legal_id, email, phone, postal_code, country_code))"
+                    "definition": "CREATE INDEX profiles_compared_idx ON public.profiles USING gin (person_compared_keys(\nCASE\n    WHEN (btrim((COALESCE(first_name, ''::text) || COALESCE(last_name, ''::text))) = ''::text) THEN display_name\n    ELSE first_name\nEND, last_name, company, vat_id, legal_id, email, phone, postal_code, country_code)) WITH (fastupdate=off)"
                 },
                 {
                     "name": "profiles_person_idx",
@@ -77461,7 +77461,7 @@
                     "valid": true,
                     "unique": false,
                     "primary": false,
-                    "definition": "CREATE INDEX profiles_shown_name_idx ON public.profiles USING gin (person_compared_keys(display_name, ''::text, ''::text, ''::text, ''::text, ''::text, ''::text, ''::text, ''::text))"
+                    "definition": "CREATE INDEX profiles_shown_name_idx ON public.profiles USING gin (person_compared_keys(display_name, ''::text, ''::text, ''::text, ''::text, ''::text, ''::text, ''::text, ''::text)) WITH (fastupdate=off)"
                 }
             ],
             "constraints": [
@@ -109146,7 +109146,7 @@
                     "valid": true,
                     "unique": false,
                     "primary": false,
-                    "definition": "CREATE INDEX session_practitioners_compared_idx ON public.session_practitioners USING gin (person_compared_keys(display_name, ''::text, ''::text, ''::text, ''::text, ''::text, ''::text, ''::text, ''::text))"
+                    "definition": "CREATE INDEX session_practitioners_compared_idx ON public.session_practitioners USING gin (person_compared_keys(display_name, ''::text, ''::text, ''::text, ''::text, ''::text, ''::text, ''::text, ''::text)) WITH (fastupdate=off)"
                 },
                 {
                     "name": "session_practitioners_one_member",
@@ -127176,7 +127176,7 @@
                     "valid": true,
                     "unique": false,
                     "primary": false,
-                    "definition": "CREATE INDEX supplier_contacts_compared_idx ON public.supplier_contacts USING gin (person_compared_keys(name, ''::text, ''::text, ''::text, ''::text, email, phone, ''::text, ''::text))"
+                    "definition": "CREATE INDEX supplier_contacts_compared_idx ON public.supplier_contacts USING gin (person_compared_keys(name, ''::text, ''::text, ''::text, ''::text, email, phone, ''::text, ''::text)) WITH (fastupdate=off)"
                 },
                 {
                     "name": "supplier_contacts_one_preferred",
@@ -128353,7 +128353,7 @@
                     "valid": true,
                     "unique": false,
                     "primary": false,
-                    "definition": "CREATE INDEX suppliers_compared_idx ON public.suppliers USING gin (person_compared_keys(name, ''::text, name, tax_id_entered, ''::text, ''::text, ''::text, postal_code, country_code))"
+                    "definition": "CREATE INDEX suppliers_compared_idx ON public.suppliers USING gin (person_compared_keys(name, ''::text, name, tax_id_entered, ''::text, ''::text, ''::text, postal_code, country_code)) WITH (fastupdate=off)"
                 },
                 {
                     "name": "suppliers_one_per_tax_identifier",
@@ -128985,6 +128985,217 @@
         },
         {
             "kind": "table",
+            "name": "take_on_row_remarks",
+            "schema": "public",
+            "columns": [
+                {
+                    "name": "row_id",
+                    "type": "uuid",
+                    "notNull": true,
+                    "position": 1
+                },
+                {
+                    "name": "workspace_id",
+                    "type": "uuid",
+                    "notNull": true,
+                    "position": 2
+                },
+                {
+                    "name": "reader_id",
+                    "type": "uuid",
+                    "comment": "The account the remarks are answered to; nobody else learns that there are any.",
+                    "notNull": true,
+                    "position": 3
+                },
+                {
+                    "name": "remarks",
+                    "type": "jsonb",
+                    "comment": "All remarks for that reader, in the form of take_on_rows.remarks: ids and reasons, no name.",
+                    "notNull": true,
+                    "position": 4
+                },
+                {
+                    "name": "created_datetime",
+                    "type": "timestamp with time zone",
+                    "default": "now()",
+                    "notNull": true,
+                    "position": 5
+                },
+                {
+                    "name": "modified_datetime",
+                    "type": "timestamp with time zone",
+                    "default": "now()",
+                    "notNull": true,
+                    "position": 6
+                },
+                {
+                    "name": "company_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 7
+                },
+                {
+                    "name": "site_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 8
+                },
+                {
+                    "name": "created_by_user",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 9
+                },
+                {
+                    "name": "modified_by_user",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 10
+                }
+            ],
+            "comment": "The remarks of a line for the person who had the file checked, where they read more records than everybody who may bring such a file.",
+            "indexes": [
+                {
+                    "name": "take_on_row_remarks_pkey",
+                    "valid": true,
+                    "unique": true,
+                    "primary": true,
+                    "definition": "CREATE UNIQUE INDEX take_on_row_remarks_pkey ON public.take_on_row_remarks USING btree (row_id)"
+                },
+                {
+                    "name": "take_on_row_remarks_reader",
+                    "valid": true,
+                    "unique": false,
+                    "primary": false,
+                    "definition": "CREATE INDEX take_on_row_remarks_reader ON public.take_on_row_remarks USING btree (reader_id)"
+                },
+                {
+                    "name": "take_on_row_remarks_workspace",
+                    "valid": true,
+                    "unique": false,
+                    "primary": false,
+                    "definition": "CREATE INDEX take_on_row_remarks_workspace ON public.take_on_row_remarks USING btree (workspace_id)"
+                }
+            ],
+            "constraints": [
+                {
+                    "name": "system_columns_order",
+                    "type": "check",
+                    "columns": [
+                        "modified_datetime",
+                        "created_datetime"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((modified_datetime >= created_datetime))"
+                },
+                {
+                    "name": "system_company_present",
+                    "type": "check",
+                    "columns": [
+                        "company_id"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((company_id IS NOT NULL))"
+                },
+                {
+                    "name": "take_on_row_remarks_pkey",
+                    "type": "primary key",
+                    "columns": [
+                        "row_id"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "PRIMARY KEY (row_id)"
+                },
+                {
+                    "name": "take_on_row_remarks_reader_id_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "reader_id"
+                    ],
+                    "onDelete": "CASCADE",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (reader_id) REFERENCES auth.users(id) ON DELETE CASCADE",
+                    "references": {
+                        "table": "users",
+                        "schema": "auth",
+                        "columns": [
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
+                },
+                {
+                    "name": "take_on_row_remarks_remarks_check",
+                    "type": "check",
+                    "columns": [
+                        "remarks"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((jsonb_typeof(remarks) = 'array'::text))"
+                },
+                {
+                    "name": "take_on_row_remarks_row_id_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "row_id"
+                    ],
+                    "onDelete": "CASCADE",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (row_id) REFERENCES take_on_rows(id) ON DELETE CASCADE",
+                    "references": {
+                        "table": "take_on_rows",
+                        "schema": "public",
+                        "columns": [
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
+                },
+                {
+                    "name": "take_on_row_remarks_workspace_id_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "workspace_id"
+                    ],
+                    "onDelete": "CASCADE",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE",
+                    "references": {
+                        "table": "workspaces",
+                        "schema": "public",
+                        "columns": [
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
+                }
+            ]
+        },
+        {
+            "kind": "table",
             "name": "take_on_rows",
             "schema": "public",
             "columns": [
@@ -129045,7 +129256,7 @@
                 {
                     "name": "remarks",
                     "type": "jsonb",
-                    "comment": "What the line resembles: [{alike: name | email, record_id}], at most five. Never a refusal. Null once the values are emptied.",
+                    "comment": "The records the line resembles, among those everybody reads who may bring such a file: record_id, kind, strength, relation, and alike, the fact that agrees. Nothing is joined by it. Null once the values are emptied.",
                     "default": "'[]'::jsonb",
                     "notNull": false,
                     "position": 9

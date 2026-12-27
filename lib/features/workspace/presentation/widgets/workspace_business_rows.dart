@@ -15,6 +15,7 @@ import '../../../directory/presentation/admin_visibility_tile.dart';
 import '../../domain/workspace.dart';
 import '../../domain/workspace_feature.dart';
 import '../../providers/workspace_providers.dart';
+import 'business_icon_tile.dart';
 import 'business_kind_sheet.dart';
 import 'business_link_tiles.dart';
 import 'local_setup_views.dart';
@@ -38,6 +39,7 @@ class WorkspaceBusinessRows extends ConsumerWidget {
         const HelpHint(HelpHintId.workspaceSettings),
         Text(workspace.name, style: Theme.of(context).textTheme.titleMedium),
         const SizedBox(height: AppSpacing.sm),
+        const BusinessIconTile(),
         const AdminVisibilityTile(),
         const BusinessKindTile(),
         BusinessLinkTiles(helpTopic: helpTopic),

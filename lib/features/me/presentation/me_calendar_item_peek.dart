@@ -11,6 +11,7 @@ import '../../../core/i18n/format_controller.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/ui/me_kit/me_peek.dart';
 import '../../../core/ui/me_kit/me_tokens.dart';
+import '../../workspace/presentation/widgets/workspace_avatar.dart';
 import '../domain/me_calendar.dart';
 import '../providers/me_calendar_providers.dart';
 import 'me_calendar_style.dart';
@@ -69,7 +70,12 @@ class MeCalendarItemPeek extends ConsumerWidget {
         padding: const EdgeInsets.only(top: MeSpace.s3),
         children: [
           line(Icons.label_outline, meCalendarItemKind(l10n, item), 'me-calendar-peek-kind'),
-          if (item.business.isNotEmpty) line(Icons.storefront_outlined, item.business, 'me-calendar-peek-place'),
+          if (item.business.isNotEmpty)
+            MeFact.faced(
+              BusinessFace(id: item.businessId, name: item.business, here: false, size: MeFact.faceSize),
+              item.business,
+              key: const ValueKey('me-calendar-peek-place'),
+            ),
           line(Icons.schedule, when, 'me-calendar-peek-when'),
           if (meCalendarSiteTimeText(l10n, format, item, ref.watch(meCalendarZonesProvider)) case final there?)
             line(Icons.public, there, 'me-calendar-peek-there'),

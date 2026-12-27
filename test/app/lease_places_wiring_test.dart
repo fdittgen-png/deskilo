@@ -5,6 +5,7 @@
 import 'package:deskilo/app/calendar/places_calendar.dart';
 import 'package:deskilo/app/lease_of_place.dart';
 import 'package:deskilo/app/lease_places_wiring.dart';
+import 'package:deskilo/app/place_page/place_uses_wiring.dart';
 import 'package:deskilo/core/codes/dk_code.dart';
 import 'package:deskilo/core/demo/demo_persona.dart';
 import 'package:deskilo/core/demo/demo_session.dart';
@@ -37,6 +38,7 @@ ProviderContainer _app(Set<WorkspacePermission> held, Set<WorkspaceFeature> on) 
   final container = ProviderContainer(
     overrides: [
       ...leasePlacesFromApp,
+      ...placeUsesFromApp,
       myPermissionsProvider.overrideWithValue(held),
       enabledFeaturesSyncProvider.overrideWithValue(on),
     ],
@@ -107,10 +109,10 @@ void main() {
   test('either right shows the lease on a place, nothing else does; the calendar is there while places are booked', () {
     const lease = {WorkspaceFeature.premisesLease};
     for (final right in [WorkspacePermission.viewFinances, WorkspacePermission.manageLease]) {
-      expect(_app({right}, lease).read(placeNoteProvider), isNotNull);
-      expect(_app({right}, const {}).read(placeNoteProvider), isNull);
+      expect(_app({right}, lease).read(placeUsesProvider).keys, contains(PlaceUseKind.lease));
+      expect(_app({right}, const {}).read(placeUsesProvider).keys, isNot(contains(PlaceUseKind.lease)));
     }
-    expect(_app(const {WorkspacePermission.manageSites}, lease).read(placeNoteProvider), isNull);
+    expect(_app(const {WorkspacePermission.manageSites}, lease).read(placeUsesProvider).keys, isNot(contains(PlaceUseKind.lease)));
     expect(_app(const {}, const {WorkspaceFeature.placeBooking}).read(placeCalendarOpenerProvider), isNotNull);
     expect(_app(const {}, lease).read(placeCalendarOpenerProvider), isNull);
   });
@@ -120,7 +122,10 @@ void main() {
     journey.root.read(demoSessionControllerProvider.notifier).viewAs(DemoPersona.member);
     await tester.pumpAndSettle();
     await goTo(tester, '/space/office/${DemoSpace.studio}');
-    expect(find.byType(LeaseOfPlace), findsNothing);
+    expect(
+      find.descendant(of: find.byKey(const ValueKey('place-lease')), matching: find.byType(ListTile)),
+      findsNothing,
+    );
   });
 
   test('the lease that covers a place is the one that runs today, with the first of its last days', () {

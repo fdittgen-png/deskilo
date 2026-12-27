@@ -396,6 +396,7 @@ Me has five pages: **Today**, **Calendar**, **My places**, **Messages** and **Di
 - If you belong to several businesses, **Needs you** also names each one in which something waits for you: how many things there are to decide and since when. **Open** takes you to that business's own list. A test business says so and comes last.
 - The number at a place counts what waits for you there. A place where your request is still open says **Request sent · waiting for an answer** instead of your role.
 - A place that lives on another server stands under the name of that server and opens there, with your account on it.
+- A business stands in a square with round corners, a person in a circle. A business on another server shows only the first letters of its name, never its picture (see [Icon of the business](#icon-of-the-business)).
 
 **See also:** [Keep your places in order](#keep-your-places-in-order) · [Profiles: one account, several spaces](#profiles-one-account-several-spaces)
 
@@ -2919,6 +2920,7 @@ You want to know whether you pay the workspace tariff or a price agreed just for
 - "You are on the workspace tariff" means no deal applies; your column shows a dash.
 - When a deal applies, the card says since which month, and the tariff figure is crossed out.
 - A deal proposed for you waits as "awaiting validation" and applies only once validated.
+- A new deal that is confirmed and begins later is announced under the table, with its month. Until then the deal of this month holds.
 - You cannot change a deal here; an administrator proposes it. See [Price negotiation](#price-negotiation).
 
 **See also:** [Read your statement](#read-your-statement)
@@ -3954,7 +3956,7 @@ When your customer is a linked business, you want your invoice to arrive there w
 **Steps**
 
 1. Prepare the invoice or the credit note as always, up to the last step before you issue it.
-2. Look at the ticked line **Goes straight to** with the name of the business. Leave it ticked to deliver the invoice; take the tick away to send it yourself.
+2. Look at the ticked line **Goes straight to** with the name of the business. Leave it ticked to deliver the invoice; take the tick away to send it yourself. If the customer is linked with several businesses, the app asks **Which business does it go to?** instead and names each of them: choose one, or **To none of them**.
 3. Issue. The invoice is delivered right after it was issued, and the app says **Delivered to** with the name of the business.
 4. Open the invoice later to see where it stands: **Delivered to** with the name and the day, or **Not delivered** with **Send again**.
 
@@ -3963,9 +3965,12 @@ When your customer is a linked business, you want your invoice to arrive there w
 - **Not delivered.** The invoice is issued and stays as it is; only the way to the other business did not work out, or the tick was taken away. **Send again** delivers it; however often you send it, the other business has it once.
 - **No invoices taken there.** If the other business does not keep its purchases in DesKilo, the app says that it does not take invoices here. Send the PDF as before.
 - **An older invoice.** An invoice issued before the link was confirmed is not sent by itself. Open it, choose **More** and then **Send to** with the name of the business.
+- **Several linked businesses.** The app chooses none for you. Without an answer the invoice is issued, goes nowhere, and the app says **Not delivered: choose on the invoice which business it goes to**. Open the invoice and choose **Send to** with the name of the business; there is one button for each. You can also do this after **To none of them**. Once one business has the invoice, it goes to no other.
+- **The credit note follows its invoice.** It goes to the business that has the invoice, and the app does not ask again.
+- **When the link has ended.** The business keeps the invoice it has. A credit note for it says **Does not go to …: the link has ended**, with the name of the business, and goes to no other business. Send it as a PDF.
 - **Several invoices at once.** Each customer has a line of its own, and the invoices are delivered one after the other. Those that were not delivered are named.
 - You see that the invoice was delivered and nothing else: whether the other business has read, approved or paid it, it tells you itself.
-- The line is missing while the link waits for its answer, and for a customer linked to more than one business. A cancelled invoice cannot be sent.
+- The line is missing while the link waits for its answer. A cancelled invoice cannot be sent.
 
 **See also:** [Work with a linked business](#work-with-a-linked-business) · [A customer invoice without a month](#a-customer-invoice-without-a-month) · [An invoice of a linked business](#an-invoice-of-a-linked-business)
 
@@ -4300,6 +4305,7 @@ The two businesses are linked both ways: one is the customer, the other the supp
 - **When it is sent back.** Change a quote and send its new revision first. An order can also go again as it is, with **Send again**.
 - **One item, several sizes.** When the supplier has a code for each size and none for the item, your order names no code. The line then asks you to say in the text which size you want; if you are the supplier, a line whose item has several sizes waits in your draft until you have chosen one.
 - **Net amounts.** All amounts are net; your own VAT is in your own document. A line whose total does not come from a price in whole cents cannot be sent: the app names the line, and nothing is sent.
+- **A real business and a test business** exchange nothing, in neither direction: no quote and no order. The app says **A real business and a test business exchange no orders.**
 - **When the link ends,** the documents of both businesses stay as they are. What was still waiting can no longer be accepted.
 
 **See also:** [Sent by linked businesses](#sent-by-linked-businesses) · [Work with a linked business](#work-with-a-linked-business) · [Quotes](#quotes)
@@ -5466,6 +5472,28 @@ You rent a level, an office, a table or a seat of your business to a company tha
 - With **Rent out and invoice**, the invoice of a repeated rental takes the dates in the month of the first one. Later dates wait: once their day has come, the customer is under **To do** in [Invoicing](https://fdittgen-png.github.io/deskilo/#/invoices).
 - **Rentals to come** lists the places rented out from now on; tap one to cancel it. For another time or place, cancel it and rent the place out again. **We rent**, on the same page, holds what you rent from others: the premises lease and the rented floors.
 
+<!-- anchor: user.space.place-page -->
+### Everything about one place
+
+**Audience:** Everyone
+
+You want to know what a room, a hall, a table, a meeting room, a floor or a whole site is used for, and what happens in it next.
+
+**Steps**
+
+1. On the plan, tap the place, then **Everything about this place**. The same way stands beside a class room, a storage place, a place of a lease and a site.
+2. The top shows the site, the floor and the room it lies in; tap one to open its page.
+3. **What it is used for** has one line for each use, in a few words: **Bookings**, **Classes**, **Rented out**, **Goods kept here**, **Till**, **Lease** and **Share of the costs**. Tap a line to open the page behind it.
+4. **What is next here** names the next bookings and classes of the coming two weeks.
+5. Under **Use it for something else too**, choose for example **Give classes here** or **Keep goods here**. The form opens with this place filled in.
+
+**Good to know**
+
+- You see only the lines whose page you may open yourself. A line that is missing does not mean that the place is not used for it.
+- What is inside the place counts too. What holds for the whole floor or the whole site is named with it, for example a lease “(for Ground floor)”.
+- The page has an address of its own: copy or bookmark it. Whoever opens it sees what they may see.
+- A single seat and a parking space have no page of their own; tap them on the plan.
+
 <!-- anchor: user.space.editor.seat -->
 ### Set up a seat
 
@@ -5859,6 +5887,7 @@ You run a studio, a practice or a salon rather than a coworking space, and want 
 - **Shop** is for a business that buys, keeps in stock and sells goods. It keeps places off and proposes the stock (receiving, take-out, lots by date, reorder points), services as the catalogue, purchases and purchase orders. You also choose the **type of shop** — grocery, bakery, butcher, florist, corner shop, wholesale or another shop: it changes words and examples, never what the app does. If you sell by weight, switch on **Goods are sold by weight** in the stock settings and a new item is proposed in kilograms. The till (**Counter receipts**, **Till sessions and day close**) is proposed to every shop and switched on in France, Germany and Spain, the countries where the app has a till; RFID tags are offered, never proposed.
 - **Association** is for a club, an association or a cooperative. It keeps places off and proposes a fee for each member, invoices, purchases, messages, documents and events. An expense or a payment waits for a decision; whoever is alone decides alone.
 - Me names the kind each of your businesses set, beside its country and currency.
+- The same section has the line **Icon of the business**, a picture or letters that stand beside its name: see [Icon of the business](#icon-of-the-business).
 
 **See also:** [Features](#switch-whole-processes-on-or-off)
 
@@ -7011,7 +7040,7 @@ You want the app to wear your colour. Pick one and the app derives its light and
 - Under **Room colours** you can add up to eight colours of your own for the rooms on the plan.
 - The DesKilo mark, the colours of the seat states and the strip that says whether a space is real or a test are never restyled.
 
-**See also:** [Pattern](#pattern) · [Symbol and emblem](#symbol-and-emblem)
+**See also:** [Pattern](#pattern) · [Icon of the business](#icon-of-the-business)
 
 <!-- anchor: user.workspace.settings.pattern -->
 ### Pattern
@@ -7035,27 +7064,32 @@ You want your space easy to tell apart from the others a person belongs to.
 **See also:** [Colours](#colours)
 
 <!-- anchor: user.workspace.settings.branding -->
-### Symbol and emblem
+### Icon of the business
 
 **Audience:** Owner · Administrator with the permission
 
-You want a small mark that stands for the space: letters on a colour, or your own logo.
+You want people to see at a glance which business is meant. Each business has one icon: its picture, or one or two letters on a colour, or, while nothing is chosen, the first letters of its name.
 
-<p><img src="images/user-workspace-settings-colours--branding.en.b254ff59b.jpg" width="280"></p>
+<p><img src="images/user-workspace-settings-branding.en.bc048e278.jpg" width="280"></p>
 
 **Steps**
 
-1. Open [Colours](https://fdittgen-png.github.io/deskilo/#/settings/colours) and go to **Symbol**.
-2. Type one or two **Letters**, pick a colour and tap **Save**.
-3. Under **Emblem**, tap **Choose an image** to add your logo. **Remove** takes it away.
+1. Open [Workspace](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=business), section **Business**, and tap **Icon of the business**. The step **Name, country and time zone** of the [setup guide](#configure-a-business-with-the-in-app-setup-guide) has the same line, and [Colours](https://fdittgen-png.github.io/deskilo/#/settings/colours) has the same choice further down.
+2. For a picture, go to **Picture**, tap **Choose an image** and take a logo or a photo.
+3. **Set the square** opens. Drag the picture or move it with the arrow keys, and change the **Size of the picture**, until the square holds what matters. For a wide logo, switch on **Show the whole picture, with space beside it**. Below you see the icon in three sizes, in **Light** and in **Dark**. Tap **Use this picture**.
+4. For letters, type one or two under **Letters**, tap a colour, then **Save**.
+5. **Remove** takes the picture or the letters away again. **Done** closes the form.
+
+<p><img src="images/user-workspace-settings-branding-square.en.bc048e278.jpg" width="280"></p>
 
 **Good to know**
 
-- Letters on a colour are unique to a workspace. If another space already has the same, the app asks you to change the colour or the letters.
-- The emblem is shown beneath the app's name in the menu, and while someone opens this space. It is redrawn at most 512 pixels wide, and the photo's own details, such as where it was taken, are not kept.
-- The emblem never replaces the DesKilo logo.
+- The picture goes before the letters, and the letters go before the first letters of the name. You can choose both: once the picture is removed, your letters are back.
+- The icon stands beside the name in [My places](https://fdittgen-png.github.io/deskilo/#/me/spaces), where you change from one business to another, in messages, and at bookings, dates and classes. The menu also shows the picture under the name of the business. It never replaces the DesKilo logo.
+- A business is always a square with round corners, a person is a circle. The icon helps to tell businesses apart; it proves nothing about who a business is.
+- Two businesses never have the same letters on the same colour: the app then asks for others. Whoever does not belong to the business sees only the first letters of its name. A photo's own details, such as where it was taken, are not kept.
 
-**See also:** [Colours](#colours)
+**See also:** [Colours](#colours) · [My places](#me-your-day-and-your-places)
 
 <!-- anchor: user.workspace.settings.desk-transparency -->
 ### Desk transparency
@@ -7904,6 +7938,7 @@ You agreed a price with a member that differs from your tariff, and you want it 
 
 - A row equal to the tariff proposes nothing. What a deal holds today comes back as rows, with the tariff beside it. The new monthly fee stands above the button.
 - The deal waits for validation before it applies, as described in [Validation rules](#validation-rules-domain-by-domain).
+- One deal holds for a whole month: the one confirmed last among those that had begun by the first of that month. A later deal takes over from its own first month, with its occupation; the months before keep theirs. The statement and the invoice of a month charge the same.
 - While a proposed price waits, the member's prices say what was proposed, since when and **Waiting for:** with the names. **Withdraw** takes your own proposal back. If you are the owner and nobody else can decide, **Decide it yourself** settles it, and it is recorded.
 - Once active, the member sees it on their money page, with **Who can see this**. People who may only view negotiations see it as **Read only**.
 

@@ -297,6 +297,7 @@
   "negotiationOnTariff": "Vous êtes au tarif de l'espace.",
   "negotiationPending": "Des conditions attendent validation.",
   "negotiationActiveSince": "Vos conditions s'appliquent depuis {month}.",
+  "negotiationNextFrom": "De nouvelles conditions sont confirmées et commencent en {month}.",
   "negotiationFee": "Abonnement mensuel",
   "negotiationOverage": "Dépassement par demi-journée",
   "negotiationDiscount": "Remise sur les suppléments",

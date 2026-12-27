@@ -297,6 +297,7 @@
   "negotiationOnTariff": "È alla tariffa dello spazio.",
   "negotiationPending": "Delle condizioni attendono convalida.",
   "negotiationActiveSince": "Le sue condizioni si applicano da {month}.",
+  "negotiationNextFrom": "Nuove condizioni sono confermate e iniziano a {month}.",
   "negotiationFee": "Quota mensile",
   "negotiationOverage": "Eccedenza per mezza giornata",
   "negotiationDiscount": "Sconto sui supplementi",

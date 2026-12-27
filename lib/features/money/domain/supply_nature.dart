@@ -9,8 +9,7 @@ import 'package:deskilo_jurisdiction_api/deskilo_jurisdiction_api.dart' show Sup
 /// deposit is for; a line without commercial facts is a service.
 SupplyNature supplyNatureOf(InvoiceLine line) {
   if (line.isWorkAbroad) return SupplyNature.workAbroad;
-  final goods = line.exactFacts?.supply == CommercialSupply.goods || line.deposit?.asksFor == 'goods';
-  return goods ? SupplyNature.goods : SupplyNature.service;
+  return line.sellsGoods ? SupplyNature.goods : SupplyNature.service;
 }
 
 /// A VAT total of a document, or the part of it that is of one nature.

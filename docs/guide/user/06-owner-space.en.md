@@ -147,6 +147,28 @@ You rent a level, an office, a table or a seat of your business to a company tha
 - With **Rent out and invoice**, the invoice of a repeated rental takes the dates in the month of the first one. Later dates wait: once their day has come, the customer is under **To do** in [Invoicing](app:/invoices).
 - **Rentals to come** lists the places rented out from now on; tap one to cancel it. For another time or place, cancel it and rent the place out again. **We rent**, on the same page, holds what you rent from others: the premises lease and the rented floors.
 
+<!-- anchor: user.space.place-page -->
+### Everything about one place
+
+**Audience:** Everyone
+
+You want to know what a room, a hall, a table, a meeting room, a floor or a whole site is used for, and what happens in it next.
+
+**Steps**
+
+1. On the plan, tap the place, then **Everything about this place**. The same way stands beside a class room, a storage place, a place of a lease and a site.
+2. The top shows the site, the floor and the room it lies in; tap one to open its page.
+3. **What it is used for** has one line for each use, in a few words: **Bookings**, **Classes**, **Rented out**, **Goods kept here**, **Till**, **Lease** and **Share of the costs**. Tap a line to open the page behind it.
+4. **What is next here** names the next bookings and classes of the coming two weeks.
+5. Under **Use it for something else too**, choose for example **Give classes here** or **Keep goods here**. The form opens with this place filled in.
+
+**Good to know**
+
+- You see only the lines whose page you may open yourself. A line that is missing does not mean that the place is not used for it.
+- What is inside the place counts too. What holds for the whole floor or the whole site is named with it, for example a lease “(for Ground floor)”.
+- The page has an address of its own: copy or bookmark it. Whoever opens it sees what they may see.
+- A single seat and a parking space have no page of their own; tap them on the plan.
+
 <!-- anchor: user.space.editor.seat -->
 ### Set up a seat
 
@@ -540,6 +562,7 @@ You run a studio, a practice or a salon rather than a coworking space, and want 
 - **Shop** is for a business that buys, keeps in stock and sells goods. It keeps places off and proposes the stock (receiving, take-out, lots by date, reorder points), services as the catalogue, purchases and purchase orders. You also choose the **type of shop** — grocery, bakery, butcher, florist, corner shop, wholesale or another shop: it changes words and examples, never what the app does. If you sell by weight, switch on **Goods are sold by weight** in the stock settings and a new item is proposed in kilograms. The till (**Counter receipts**, **Till sessions and day close**) is proposed to every shop and switched on in France, Germany and Spain, the countries where the app has a till; RFID tags are offered, never proposed.
 - **Association** is for a club, an association or a cooperative. It keeps places off and proposes a fee for each member, invoices, purchases, messages, documents and events. An expense or a payment waits for a decision; whoever is alone decides alone.
 - Me names the kind each of your businesses set, beside its country and currency.
+- The same section has the line **Icon of the business**, a picture or letters that stand beside its name: see [Icon of the business](help:user.workspace.settings.branding).
 
 **See also:** [Features](help:user.features.processes)
 
@@ -1692,7 +1715,7 @@ You want the app to wear your colour. Pick one and the app derives its light and
 - Under **Room colours** you can add up to eight colours of your own for the rooms on the plan.
 - The DesKilo mark, the colours of the seat states and the strip that says whether a space is real or a test are never restyled.
 
-**See also:** [Pattern](help:user.workspace.settings.pattern) · [Symbol and emblem](help:user.workspace.settings.branding)
+**See also:** [Pattern](help:user.workspace.settings.pattern) · [Icon of the business](help:user.workspace.settings.branding)
 
 <!-- anchor: user.workspace.settings.pattern -->
 ### Pattern
@@ -1716,27 +1739,32 @@ You want your space easy to tell apart from the others a person belongs to.
 **See also:** [Colours](help:user.workspace.settings.colours)
 
 <!-- anchor: user.workspace.settings.branding -->
-### Symbol and emblem
+### Icon of the business
 
 **Audience:** Owner · Administrator with the permission
 
-You want a small mark that stands for the space: letters on a colour, or your own logo.
+You want people to see at a glance which business is meant. Each business has one icon: its picture, or one or two letters on a colour, or, while nothing is chosen, the first letters of its name.
 
-<p><img src="images/user-workspace-settings-colours--branding.en.jpg" width="280"></p>
+<p><img src="images/user-workspace-settings-branding.en.jpg" width="280"></p>
 
 **Steps**
 
-1. Open [Colours](app:/settings/colours) and go to **Symbol**.
-2. Type one or two **Letters**, pick a colour and tap **Save**.
-3. Under **Emblem**, tap **Choose an image** to add your logo. **Remove** takes it away.
+1. Open [Workspace](app:/workspace-settings?section=business), section **Business**, and tap **Icon of the business**. The step **Name, country and time zone** of the [setup guide](help:user.start.questionnaire) has the same line, and [Colours](app:/settings/colours) has the same choice further down.
+2. For a picture, go to **Picture**, tap **Choose an image** and take a logo or a photo.
+3. **Set the square** opens. Drag the picture or move it with the arrow keys, and change the **Size of the picture**, until the square holds what matters. For a wide logo, switch on **Show the whole picture, with space beside it**. Below you see the icon in three sizes, in **Light** and in **Dark**. Tap **Use this picture**.
+4. For letters, type one or two under **Letters**, tap a colour, then **Save**.
+5. **Remove** takes the picture or the letters away again. **Done** closes the form.
+
+<p><img src="images/user-workspace-settings-branding-square.en.jpg" width="280"></p>
 
 **Good to know**
 
-- Letters on a colour are unique to a workspace. If another space already has the same, the app asks you to change the colour or the letters.
-- The emblem is shown beneath the app's name in the menu, and while someone opens this space. It is redrawn at most 512 pixels wide, and the photo's own details, such as where it was taken, are not kept.
-- The emblem never replaces the DesKilo logo.
+- The picture goes before the letters, and the letters go before the first letters of the name. You can choose both: once the picture is removed, your letters are back.
+- The icon stands beside the name in [My places](app:/me/spaces), where you change from one business to another, in messages, and at bookings, dates and classes. The menu also shows the picture under the name of the business. It never replaces the DesKilo logo.
+- A business is always a square with round corners, a person is a circle. The icon helps to tell businesses apart; it proves nothing about who a business is.
+- Two businesses never have the same letters on the same colour: the app then asks for others. Whoever does not belong to the business sees only the first letters of its name. A photo's own details, such as where it was taken, are not kept.
 
-**See also:** [Colours](help:user.workspace.settings.colours)
+**See also:** [Colours](help:user.workspace.settings.colours) · [My places](help:user.me.home)
 
 <!-- anchor: user.workspace.settings.desk-transparency -->
 ### Desk transparency

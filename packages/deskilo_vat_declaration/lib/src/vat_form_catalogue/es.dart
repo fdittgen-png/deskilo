@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
+import '../vat_declaration.dart';
 import '../vat_form_terms.dart';
 import '../vat_forms.dart';
 
@@ -9,6 +10,7 @@ final esModelo303Spec = VatFormSpec(
   country: 'ES',
   name: 'Modelo 303',
   validFrom: DateTime(2024),
+  untaxedKindsApart: true,
   boxes: [
     VatBoxSpec(
       '01/03',
@@ -107,6 +109,14 @@ final esModelo303Spec = VatFormSpec(
         vatSales(categories: {'G', 'O'}),
       ],
       baseKey: '120',
+    ),
+    VatBoxSpec(
+      '122',
+      'Operaciones sujetas con inversión del sujeto pasivo',
+      base: [
+        vatSales(categories: {vatDomesticReverseCategory}),
+      ],
+      baseKey: '122',
     ),
   ],
 );

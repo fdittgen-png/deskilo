@@ -5,7 +5,6 @@ import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/app_typography.dart';
 import '../../../../core/ui/me_kit/me_entry.dart';
-import '../../../../core/ui/me_kit/me_face.dart';
 import '../../../../core/ui/me_kit/me_source_chip.dart';
 import '../../../../core/ui/me_kit/me_tokens.dart';
 import '../../../workspace/domain/workspace.dart';
@@ -16,6 +15,9 @@ import '../../../workspace/presentation/widgets/workspace_avatar.dart';
 /// couple is the unit the owner thinks in; two unrelated entries were
 /// two chances to bill real people from the wrong one.
 class WorkspacePairCard extends StatelessWidget {
+  /// The icon of one side of a pair, and of a business that stands alone beside the pairs.
+  static Widget faceOf(Workspace side) => WorkspaceAvatar(workspace: side);
+
   const WorkspacePairCard({
     super.key,
     required this.dev,
@@ -66,7 +68,7 @@ class WorkspacePairCard extends StatelessWidget {
         title: dev.name,
         hue: hue,
         open: active,
-        face: MeFace.business(dev.name, hue: hue),
+        face: faceOf(dev),
         lines: [
           if (roleLabel case final role?) Text(role),
           MeChips(

@@ -10374,6 +10374,13 @@ class AppLocalizationsEs extends AppLocalizations {
       'Por ejemplo: sus facturas muestran el IVA y usted presenta declaraciones de IVA.';
 
   @override
+  String get businessIconHint =>
+      'Una imagen, o una o dos letras sobre un color. Acompaña al nombre en todas partes.';
+
+  @override
+  String get businessIconTitle => 'Icono de la empresa';
+
+  @override
   String get businessKindBetaOnce =>
       'Estas funciones están en beta: díganos si algo no va bien.';
 
@@ -18631,11 +18638,11 @@ class AppLocalizationsEs extends AppLocalizations {
   String get emblemChoose => 'Elegir una imagen';
 
   @override
-  String get emblemFailed => 'No se pudo guardar el emblema. Nada ha cambiado.';
+  String get emblemFailed => 'No se pudo guardar la imagen. Nada ha cambiado.';
 
   @override
   String get emblemHint =>
-      'Una imagen pequeña que aparece bajo el nombre de la aplicación en el menú. Se redibuja a 512 píxeles como máximo y se guarda sin los metadatos del archivo.';
+      'Un logotipo o una foto. Se muestra en un cuadrado de esquinas redondeadas y va antes que las letras.';
 
   @override
   String get emblemNotAnImage => 'Ese archivo no es una imagen.';
@@ -18644,17 +18651,17 @@ class AppLocalizationsEs extends AppLocalizations {
   String get emblemRemove => 'Quitar';
 
   @override
-  String get emblemRemoved => 'Emblema quitado.';
+  String get emblemRemoved => 'Imagen quitada.';
 
   @override
-  String get emblemSaved => 'Emblema guardado.';
+  String get emblemSaved => 'Imagen guardada.';
 
   @override
-  String get emblemTitle => 'Emblema';
+  String get emblemTitle => 'Imagen';
 
   @override
   String get emblemTooHeavy =>
-      'Esa imagen es demasiado pesada para una marca que se muestra a 28 píxeles.';
+      'Esa imagen pesa demasiado para un icono. Elija una más sencilla.';
 
   @override
   String get employeesAdd => 'Añadir una persona';
@@ -33929,8 +33936,12 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String get linkedDeliveryChoose =>
+      'No entregada: elija en la factura a qué empresa va';
+
+  @override
   String get linkedDeliveryCopy =>
-      'No entregada: la copia de una empresa no entrega nada';
+      'No entregada: una empresa real y una empresa de prueba no intercambian facturas';
 
   @override
   String linkedDeliveryCount(int done) {
@@ -33942,6 +33953,11 @@ class AppLocalizationsEs extends AppLocalizations {
       zero: 'Ninguna factura entregada',
     );
     return '$_temp0';
+  }
+
+  @override
+  String linkedDeliveryEnded(String business) {
+    return 'No va a $business: el vínculo ha terminado';
   }
 
   @override
@@ -33957,12 +33973,23 @@ class AppLocalizationsEs extends AppLocalizations {
   String get linkedDeliveryNotDelivered => 'No entregada';
 
   @override
+  String linkedDeliveryOther(String business) {
+    return 'No entregada: la factura pertenece a $business y no va a ninguna otra empresa';
+  }
+
+  @override
   String get linkedDeliverySendAgain => 'Enviar de nuevo';
 
   @override
   String linkedDeliveryTo(String business) {
     return 'Va directamente a $business';
   }
+
+  @override
+  String get linkedDeliveryToNone => 'A ninguna de ellas';
+
+  @override
+  String get linkedDeliveryWhich => '¿A qué empresa va?';
 
   @override
   String get linkedDetailsChanged =>
@@ -34100,7 +34127,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get linkedOrderRefusedCopy =>
-      'La copia de una empresa no intercambia pedidos con una empresa real.';
+      'Una empresa real y una empresa de prueba no intercambian pedidos.';
 
   @override
   String get linkedOrderRefusedCurrency =>
@@ -38999,6 +39026,11 @@ class AppLocalizationsEs extends AppLocalizations {
   String get negotiationNewPrice => 'Precio nuevo';
 
   @override
+  String negotiationNextFrom(String month) {
+    return 'Hay nuevas condiciones confirmadas que empiezan en $month.';
+  }
+
+  @override
   String get negotiationNotProposed =>
       'La propuesta no se ha enviado. Sigue valiendo lo acordado.';
 
@@ -43007,6 +43039,83 @@ class AppLocalizationsEs extends AppLocalizations {
       'Esto no puede ser un número de teléfono del país elegido.';
 
   @override
+  String get pictureSectionHint =>
+      'Arrastre la imagen o muévala con las flechas. Más y menos cambian el tamaño.';
+
+  @override
+  String get pictureSectionSize => 'Tamaño de la imagen';
+
+  @override
+  String get pictureSectionTitle => 'Elegir el cuadrado';
+
+  @override
+  String get pictureSectionUse => 'Usar esta imagen';
+
+  @override
+  String get pictureSectionWhole =>
+      'Mostrar la imagen entera, con espacio alrededor';
+
+  @override
+  String get placeAddClasses => 'Dar clases aquí';
+
+  @override
+  String get placeAddCosts => 'Asignarle parte de los gastos';
+
+  @override
+  String get placeAddGoods => 'Guardar mercancías aquí';
+
+  @override
+  String get placeAddLease => 'Registrar su contrato';
+
+  @override
+  String get placeAddRental => 'Alquilarlo';
+
+  @override
+  String placeBookingsWeek(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count reservas esta semana',
+      one: '$count reserva esta semana',
+      zero: 'Ninguna reserva esta semana',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String placeClassRoom(String room, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count plazas',
+      one: '$count plaza',
+    );
+    return '$room, $_temp0';
+  }
+
+  @override
+  String placeClassRooms(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count salas de clases',
+      one: '$count sala de clases',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String placeCostRules(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count reglas de gastos',
+      one: '$count regla de gastos',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String placeFeedbackAverage(String average, int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -43092,6 +43201,17 @@ class AppLocalizationsEs extends AppLocalizations {
   String get placeKindSeat => 'Puesto';
 
   @override
+  String placeLeases(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count contratos',
+      one: '$count contrato',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get placeNoMatch => 'Ningún lugar con este nombre.';
 
   @override
@@ -43102,7 +43222,49 @@ class AppLocalizationsEs extends AppLocalizations {
   String get placeOffPlan => 'Ya no está en el plano';
 
   @override
+  String get placePageMore => 'Usarlo también para otra cosa';
+
+  @override
+  String get placePageNext => 'Lo próximo aquí';
+
+  @override
+  String get placePageNextNone =>
+      'No hay nada previsto aquí en las próximas dos semanas.';
+
+  @override
+  String get placePageNone =>
+      'Este lugar no está en el plano o no está disponible para usted.';
+
+  @override
+  String get placePageNothing => 'Todavía no hay nada que mostrar aquí.';
+
+  @override
+  String get placePageOpen => 'Todo sobre este lugar';
+
+  @override
+  String get placePageTitle => 'Lugar';
+
+  @override
+  String get placePageUses => 'Para qué se usa';
+
+  @override
   String get placePreviewContact => 'Contactar';
+
+  @override
+  String placeRentalsToCome(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count alquileres próximos',
+      one: '$count alquiler próximo',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String placeRentedUntil(String date) {
+    return 'Alquilado hasta el $date';
+  }
 
   @override
   String get placeSearch => 'Buscar un lugar';
@@ -43122,7 +43284,49 @@ class AppLocalizationsEs extends AppLocalizations {
   String get placeServicesTitle => 'Servicios';
 
   @override
+  String placeStores(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ubicaciones de existencias',
+      one: '$count ubicación de existencias',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get placeTakeOff => 'Quitar';
+
+  @override
+  String placeTills(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count cajas',
+      one: '$count caja',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String placeUseAround(String use, String place) {
+    return '$use (para $place)';
+  }
+
+  @override
+  String get placeUseClasses => 'Clases';
+
+  @override
+  String get placeUseCosts => 'Parte de los gastos';
+
+  @override
+  String get placeUseGoods => 'Mercancías guardadas aquí';
+
+  @override
+  String get placeUseLease => 'Contrato de arrendamiento';
+
+  @override
+  String get placeUseRentedOut => 'Alquilado a clientes';
 
   @override
   String get planAccessorySupplementHint =>
@@ -69302,28 +69506,28 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get symbolHint =>
-      'Una marca redonda de una o dos letras sobre un color, única de este espacio — o use una foto abajo.';
+      'Una o dos letras sobre un color que ninguna otra empresa tiene. Se muestran mientras no hay imagen.';
 
   @override
   String get symbolLetters => 'Letras';
 
   @override
   String get symbolLettersRule =>
-      'Use una o dos letras o dígitos para el símbolo.';
+      'Use una o dos letras o dígitos para el icono.';
 
   @override
   String get symbolSaveFailed =>
-      'No se pudo guardar el símbolo. No cambió nada.';
+      'No se pudieron guardar las letras. No cambió nada.';
 
   @override
-  String get symbolSaved => 'Símbolo guardado.';
+  String get symbolSaved => 'Letras guardadas.';
 
   @override
   String get symbolTaken =>
-      'Otro espacio ya usa estas letras en este color. Elija otro color u otras letras — o use una foto.';
+      'Otra empresa ya usa estas letras en este color. Elija otro color u otras letras — o use una imagen.';
 
   @override
-  String get symbolTitle => 'Símbolo';
+  String get symbolTitle => 'Letras';
 
   @override
   String get tabCalendar => 'Calendario';

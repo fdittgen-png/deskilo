@@ -16,6 +16,7 @@ import 'package:flutter_riverpod/misc.dart' show Override;
 
 import '../../app/attention_wiring.dart';
 import '../../app/business_day_wiring.dart';
+import '../../app/business_icon_wiring.dart';
 import '../../app/country_coverage_wiring.dart';
 import '../../app/demo_business_start_wiring.dart';
 import '../../app/finance_hosts_wiring.dart';
@@ -185,7 +186,7 @@ List<Override> demoSpaceOverrides(DemoFixture fixture) {
     // #4167 — My businesses names the person's production spaces.
     businessWorkspacesFromApp,
     // #4426 — the money screens offer the business's day.
-    businessDayFromApp,
+    businessDayFromApp, businessIconFromApp,
     // #2552 XPRIV-01 — the persona's mask choice, as the app reads it.
     privateValuesFromAccount,
     // The app's own derivations over the Demo's data: the till's policies; an audience and the active settings.

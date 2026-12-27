@@ -147,6 +147,28 @@ Alquila una planta, una oficina, una mesa o un puesto de su empresa a una socied
 - Con **Alquilar y facturar**, la factura de un alquiler repetido toma las fechas del mes de la primera. Las fechas posteriores esperan: cuando llega su día, el cliente está en **Pendiente**, en [Facturación](app:/invoices).
 - **Próximos alquileres** muestra los espacios alquilados a partir de ahora; toque uno para cancelarlo. Para otra hora u otro espacio, cancélelo y alquile de nuevo el espacio. **Tomamos en alquiler**, en la misma página, reúne lo que usted alquila a otros: el contrato del local y las plantas alquiladas.
 
+<!-- anchor: user.space.place-page -->
+### Todo sobre un lugar
+
+**Público:** Todos
+
+Quiere saber para qué se usa una sala, un cuarto, un despacho, una mesa, una sala de reuniones, una planta o una sede entera, y qué es lo próximo que ocurre allí.
+
+**Pasos**
+
+1. En el plano, toque el lugar y después **Todo sobre este lugar**. El mismo camino está junto a una sala de clases, una ubicación de existencias, un lugar de un contrato de arrendamiento y una sede.
+2. Arriba aparecen la sede, la planta y la sala donde está; toque una para abrir su página.
+3. **Para qué se usa** tiene una línea por cada uso, en pocas palabras: **Reservas**, **Clases**, **Alquilado a clientes**, **Mercancías guardadas aquí**, **Caja**, **Contrato de arrendamiento** y **Parte de los gastos**. Toque una línea para abrir la página correspondiente.
+4. **Lo próximo aquí** nombra las próximas reservas y clases de las dos semanas siguientes.
+5. En **Usarlo también para otra cosa**, elija por ejemplo **Dar clases aquí** o **Guardar mercancías aquí**. El formulario se abre con este lugar ya puesto.
+
+**Conviene saber**
+
+- Solo ve las líneas cuya página puede abrir usted. Que falte una línea no significa que el lugar no se use para eso.
+- Lo que está dentro del lugar también cuenta. Lo que vale para toda la planta o toda la sede se dice con su nombre, por ejemplo un contrato «(para Planta baja)».
+- La página tiene su propia dirección: puede copiarla o guardarla en favoritos. Quien la abre ve lo que puede ver.
+- Un asiento suelto y una plaza de aparcamiento no tienen página propia; tóquelos en el plano.
+
 <!-- anchor: user.space.editor.seat -->
 ### Configurar un asiento
 
@@ -540,6 +562,7 @@ Lleva un estudio, una consulta o un salón en lugar de un espacio de coworking y
 - **Tienda** es para un negocio que compra, guarda en stock y vende mercancías. Mantiene los lugares desactivados y propone el stock (recepción, salida, lotes por fecha, puntos de reposición), los servicios como catálogo, las compras y los pedidos. También elige el **tipo de tienda** — comestibles, panadería, carnicería, floristería, tienda de barrio, venta al por mayor u otra tienda: cambia las palabras y los ejemplos, nunca lo que hace la aplicación. Si vende al peso, active **Las mercancías se venden al peso** en los ajustes del stock: un artículo nuevo se propone entonces en kilogramos. La caja (**Tickets de caja**, **Sesiones de caja y cierre del día**) se propone a cada tienda y se activa en Francia, Alemania y España, los países donde la aplicación tiene una caja; las etiquetas RFID se ofrecen, nunca se proponen.
 - **Asociación** es para un club, una asociación o una cooperativa. Mantiene los lugares desactivados y propone una cuota por socio, las facturas, las compras, los mensajes, los documentos y los eventos. Un gasto o un pago espera una decisión; quien está solo decide solo.
 - Me nombra el tipo que cada uno de sus negocios eligió, junto a su país y su moneda.
+- La misma sección tiene la línea **Icono de la empresa**, una imagen o unas letras que acompañan a su nombre: véase [Icono de la empresa](help:user.workspace.settings.branding).
 
 **Véase también:** [Funciones](help:user.features.processes)
 
@@ -1692,7 +1715,7 @@ Usted quiere que la app vista su color. Elija uno y la app deriva de él sus tem
 - En **Colores de las salas** puede añadir hasta ocho colores propios para las salas del plano.
 - La marca DesKilo, los colores de los estados de los asientos y la franja que dice si un espacio es real o de prueba nunca se modifican.
 
-**Véase también:** [Motivo](help:user.workspace.settings.pattern) · [Símbolo y emblema](help:user.workspace.settings.branding)
+**Véase también:** [Motivo](help:user.workspace.settings.pattern) · [Icono de la empresa](help:user.workspace.settings.branding)
 
 <!-- anchor: user.workspace.settings.pattern -->
 ### Motivo
@@ -1716,27 +1739,32 @@ Usted quiere que su espacio se distinga fácilmente de los demás a los que pert
 **Véase también:** [Colores](help:user.workspace.settings.colours)
 
 <!-- anchor: user.workspace.settings.branding -->
-### Símbolo y emblema
+### Icono de la empresa
 
 **Público:** Propietario · Administrador/a con el permiso
 
-Usted quiere una pequeña marca que represente al espacio: letras sobre un color, o su propio logotipo.
+Usted quiere que se vea de un vistazo de qué empresa se trata. Cada empresa tiene un solo icono: su imagen, o una o dos letras sobre un color, o, mientras no se elige nada, las primeras letras de su nombre.
 
-<p><img src="images/user-workspace-settings-colours--branding.es.jpg" width="280"></p>
+<p><img src="images/user-workspace-settings-branding.es.jpg" width="280"></p>
 
 **Pasos**
 
-1. Abra [Colores](app:/settings/colours) y vaya a **Símbolo**.
-2. Escriba una o dos **Letras**, elija un color y toque **Guardar**.
-3. En **Emblema**, toque **Elegir una imagen** para añadir su logotipo. **Quitar** lo retira.
+1. Abra [Espacio](app:/workspace-settings?section=business), sección **Negocio**, y toque **Icono de la empresa**. El paso **Nombre, país y zona horaria** de la [guía de configuración](help:user.start.questionnaire) tiene la misma línea, y [Colores](app:/settings/colours) ofrece la misma elección más abajo.
+2. Para una imagen, vaya a **Imagen**, toque **Elegir una imagen** y tome un logotipo o una foto.
+3. Se abre **Elegir el cuadrado**. Arrastre la imagen o muévala con las flechas, y cambie el **Tamaño de la imagen**, hasta que el cuadrado contenga lo importante. Para un logotipo ancho, active **Mostrar la imagen entera, con espacio alrededor**. Debajo ve el icono en tres tamaños, en **Claro** y en **Oscuro**. Toque **Usar esta imagen**.
+4. Para unas letras, escriba una o dos en **Letras**, toque un color y después **Guardar**.
+5. **Quitar** retira la imagen o las letras. **Listo** cierra el formulario.
+
+<p><img src="images/user-workspace-settings-branding-square.es.jpg" width="280"></p>
 
 **Conviene saber**
 
-- Las letras sobre un color son únicas en un espacio. Si otro espacio ya tiene las mismas, la app le pide cambiar el color o las letras.
-- El emblema se muestra bajo el nombre de la app en el menú y mientras alguien abre este espacio. Se redibuja con un máximo de 512 píxeles de ancho, y los datos propios de la foto, como dónde se tomó, no se conservan.
-- El emblema nunca sustituye al logotipo de DesKilo.
+- La imagen va antes que las letras, y las letras van antes que las primeras letras del nombre. Puede elegir ambas: una vez quitada la imagen, vuelven sus letras.
+- El icono acompaña al nombre en [Mis lugares](app:/me/spaces), donde pasa de una empresa a otra, en los mensajes, y junto a las reservas, las fechas y las clases. El menú muestra también la imagen bajo el nombre de la empresa. Nunca sustituye al logotipo de DesKilo.
+- Una empresa es siempre un cuadrado de esquinas redondeadas, una persona es un círculo. El icono ayuda a distinguir las empresas; no prueba nada sobre quién es una empresa.
+- Dos empresas nunca tienen las mismas letras sobre el mismo color: la app pide entonces otras. Quien no pertenece a la empresa ve solo las primeras letras de su nombre. Los datos propios de una foto, como dónde se tomó, no se conservan.
 
-**Véase también:** [Colores](help:user.workspace.settings.colours)
+**Véase también:** [Colores](help:user.workspace.settings.colours) · [Mis lugares](help:user.me.home)
 
 <!-- anchor: user.workspace.settings.desk-transparency -->
 ### Transparencia de mesas

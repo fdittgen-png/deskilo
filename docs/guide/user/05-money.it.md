@@ -238,6 +238,7 @@ Vuole sapere se paga la tariffa dello spazio o un prezzo concordato solo per Lei
 - «Sei alla tariffa dello spazio» significa che non si applica nessun accordo; la Sua colonna mostra un trattino.
 - Quando si applica un accordo, la scheda indica da quale mese e la cifra della tariffa è barrata.
 - Un accordo proposto per Lei resta «in attesa di convalida» e si applica solo dopo la convalida.
+- Un nuovo accordo confermato che inizia più tardi è annunciato sotto la tabella, con il suo mese. Fino ad allora vale l'accordo di questo mese.
 - Qui non può modificare un accordo; lo propone un amministratore. Veda [Negoziazione dei prezzi](help:user.members.negotiation).
 
 **Vedi anche:** [Leggere il proprio estratto](help:user.money.statement)
@@ -1273,7 +1274,7 @@ Il suo cliente è un’azienda collegata e la sua fattura deve arrivarci senza p
 **Passaggi**
 
 1. Prepari la fattura o la nota di credito come sempre, fino all’ultimo passaggio prima dell’emissione.
-2. Guardi la riga spuntata **Va direttamente a** con il nome dell’azienda. La lasci spuntata per consegnare la fattura; tolga la spunta per inviarla da sé.
+2. Guardi la riga spuntata **Va direttamente a** con il nome dell’azienda. La lasci spuntata per consegnare la fattura; tolga la spunta per inviarla da sé. Se il cliente è collegato a più aziende, l’app chiede invece **A quale azienda va?** e le nomina una per una: ne scelga una, oppure **A nessuna di queste**.
 3. Emetta la fattura. Viene consegnata subito dopo, e l’app dice **Consegnata a** con il nome dell’azienda.
 4. Apra la fattura più tardi per vedere a che punto è: **Consegnata a** con il nome e il giorno, oppure **Non consegnata** con **Invia di nuovo**.
 
@@ -1282,9 +1283,12 @@ Il suo cliente è un’azienda collegata e la sua fattura deve arrivarci senza p
 - **Non consegnata.** La fattura è emessa e resta com’è; solo la strada verso l’altra azienda non ha funzionato, oppure la spunta è stata tolta. **Invia di nuovo** la consegna; per quante volte la invii, l’altra azienda la ha una volta sola.
 - **Lì non si ricevono fatture.** Se l’altra azienda non tiene i suoi acquisti in DesKilo, l’app dice che non riceve fatture qui. Invii il PDF come prima.
 - **Una fattura precedente.** Una fattura emessa prima della conferma del collegamento non parte da sola. La apra, scelga **Altro** e poi **Invia a** con il nome dell’azienda.
+- **Più aziende collegate.** L’app non ne sceglie nessuna per Lei. Senza risposta la fattura viene emessa, non va da nessuna parte, e l’app dice **Non consegnata: scelga nella fattura a quale azienda va**. Apra la fattura e scelga **Invia a** con il nome dell’azienda; c’è un pulsante per ciascuna. Può farlo anche dopo **A nessuna di queste**. Quando un’azienda ha la fattura, questa non va a nessun’altra.
+- **La nota di credito segue la sua fattura.** Va all’azienda che ha la fattura, e l’app non lo chiede di nuovo.
+- **Quando il collegamento è terminato.** L’azienda conserva la fattura che ha. Una nota di credito su quella fattura dice **Non va a …: il collegamento è terminato**, con il nome dell’azienda, e non va a nessun’altra. La invii in PDF.
 - **Più fatture insieme.** Ogni cliente ha la sua riga, e le fatture vengono consegnate una dopo l’altra. Quelle non consegnate vengono nominate.
 - Lei vede che la fattura è stata consegnata e nient’altro: se l’altra azienda l’ha letta, approvata o pagata, glielo dice lei stessa.
-- La riga manca finché il collegamento attende la sua risposta, e per un cliente collegato a più di un’azienda. Una fattura annullata non si può inviare.
+- La riga manca finché il collegamento attende la sua risposta. Una fattura annullata non si può inviare.
 
 **Vedere anche:** [Lavorare con un’azienda collegata](help:user.money.customers.link) · [Una fattura cliente senza mese](help:user.money.invoices.standalone) · [Una fattura di un’azienda collegata](help:user.money.purchases.linked)
 
@@ -1619,6 +1623,7 @@ Le due aziende sono collegate in entrambe le direzioni: una è il cliente, l’a
 - **Quando torna indietro.** Modifichi prima il preventivo e invii la nuova versione. Un ordine può anche ripartire così com’è, con **Invia di nuovo**.
 - **Un articolo, più taglie.** Quando il fornitore ha un codice per ogni taglia e nessuno per l’articolo, il Suo ordine non indica alcun codice. La riga Le chiede allora di indicare la taglia nel testo; se Lei è il fornitore, una riga il cui articolo ha più taglie attende nella Sua bozza finché non ne ha scelta una.
 - **Importi netti.** Tutti gli importi sono netti; la Sua IVA compare nel Suo documento. Una riga il cui totale non deriva da un prezzo in centesimi interi non si può inviare: l’app indica la riga e non viene inviato nulla.
+- **Un’azienda reale e un’azienda di prova** non si scambiano nulla, in nessuna direzione: né preventivi né ordini. L’app dice **Un’azienda reale e un’azienda di prova non si scambiano ordini.**
 - **Quando il collegamento termina,** i documenti delle due aziende restano come sono. Ciò che era ancora in attesa non si può più accettare.
 
 **Vedi anche:** [Inviato da aziende collegate](help:user.money.orders.received) · [Lavorare con un’azienda collegata](help:user.money.customers.link) · [Preventivi](help:user.money.quotes)

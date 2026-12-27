@@ -5179,6 +5179,14 @@
   "businessExampleTakesOrders": "Per esempio: si ordinano venti sedie, otto si consegnano oggi e le altre la settimana prossima.",
   "businessExampleTracksPurchases": "Per esempio: l’affitto, le pulizie, la macchina del caffè.",
   "businessExampleVatRegistered": "Per esempio: le Sue fatture riportano l'IVA e Lei presenta le dichiarazioni IVA.",
+  "businessIconHint": "Un’immagine, o una o due lettere su un colore. Accompagna il nome ovunque.",
+  "@businessIconHint": {
+    "description": "Line below the row that opens the choice of the icon."
+  },
+  "businessIconTitle": "Icona dell’azienda",
+  "@businessIconTitle": {
+    "description": "Row and sheet where the icon of the business is chosen."
+  },
   "businessKindBetaOnce": "Queste funzioni sono in beta: ci dica se qualcosa non va.",
   "businessKindBrings": "Spuntato anche, perché {feature} ne ha bisogno: {features}",
   "businessKindComesOn": "Si attiva",
@@ -9528,11 +9536,11 @@
   "@emblemChoose": {
     "description": "#1289 emblem: the pick button"
   },
-  "emblemFailed": "Non è stato possibile salvare l’emblema. Nulla è cambiato.",
+  "emblemFailed": "Non è stato possibile salvare l’immagine. Nulla è cambiato.",
   "@emblemFailed": {
     "description": "#1289 emblem: the write failed and nothing changed"
   },
-  "emblemHint": "Una piccola immagine mostrata sotto il nome dell’app nel menu. Viene ridisegnata a un massimo di 512 pixel e salvata senza i metadati del file.",
+  "emblemHint": "Un logo o una foto. È mostrata in un quadrato con gli angoli arrotondati e viene prima delle lettere.",
   "@emblemHint": {
     "description": "#1289 emblem: what it is and what happens to the file"
   },
@@ -9544,19 +9552,19 @@
   "@emblemRemove": {
     "description": "#1289 emblem: the remove button"
   },
-  "emblemRemoved": "Emblema rimosso.",
+  "emblemRemoved": "Immagine rimossa.",
   "@emblemRemoved": {
     "description": "#1289 emblem: removed"
   },
-  "emblemSaved": "Emblema salvato.",
+  "emblemSaved": "Immagine salvata.",
   "@emblemSaved": {
     "description": "#1289 emblem: stored"
   },
-  "emblemTitle": "Emblema",
+  "emblemTitle": "Immagine",
   "@emblemTitle": {
     "description": "#1289 emblem: the section heading"
   },
-  "emblemTooHeavy": "Quell’immagine è troppo pesante per un segno mostrato a 28 pixel.",
+  "emblemTooHeavy": "Questa immagine è troppo pesante per un’icona. Ne scelga una più semplice.",
   "@emblemTooHeavy": {
     "description": "#1289 emblem: still too heavy after re-encoding"
   },
@@ -18336,13 +18344,18 @@
   "linkedBusinessWith": "Collegata a {business}",
   "linkedDelivered": "Consegnata a {business}",
   "linkedDeliveredOn": "Consegnata a {business} · {day}",
-  "linkedDeliveryCopy": "Non consegnata: la copia di un’azienda non consegna nulla",
+  "linkedDeliveryChoose": "Non consegnata: scelga nella fattura a quale azienda va",
+  "linkedDeliveryCopy": "Non consegnata: un’azienda reale e un’azienda di prova non si scambiano fatture",
   "linkedDeliveryCount": "{done, plural, =0{Nessuna fattura consegnata} one{{done} fattura consegnata} other{{done} fatture consegnate}}",
+  "linkedDeliveryEnded": "Non va a {business}: il collegamento è terminato",
   "linkedDeliveryNoLink": "Non consegnata: le due aziende non sono collegate in entrambe le direzioni",
   "linkedDeliveryNoPurchases": "{business} non riceve fatture qui",
   "linkedDeliveryNotDelivered": "Non consegnata",
+  "linkedDeliveryOther": "Non consegnata: la fattura appartiene a {business} e non va a nessun’altra azienda",
   "linkedDeliverySendAgain": "Invia di nuovo",
   "linkedDeliveryTo": "Va direttamente a {business}",
+  "linkedDeliveryToNone": "A nessuna di queste",
+  "linkedDeliveryWhich": "A quale azienda va?",
   "linkedDetailsChanged": "Questo fornitore è stato modificato nel frattempo. Confronti di nuovo i dati.",
   "linkedDetailsDiffer": "I suoi dati sono diversi",
   "linkedDetailsNoVat": "Non applica l’IVA",
@@ -18377,7 +18390,7 @@
   "linkedInvoiceTitle": "Fattura {number} di {seller}",
   "linkedInvoicesTitle": "Fatture di attività collegate",
   "linkedOrderRefusedAnswered": "Questa proposta ha già ricevuto una risposta.",
-  "linkedOrderRefusedCopy": "La copia di un’azienda non scambia ordini con un’azienda reale.",
+  "linkedOrderRefusedCopy": "Un’azienda reale e un’azienda di prova non si scambiano ordini.",
   "linkedOrderRefusedCurrency": "Le due aziende non usano la stessa valuta.",
   "linkedOrderRefusedDocument": "Le righe di questo documento non si possono trasmettere così come sono.",
   "linkedOrderRefusedDraftOpen": "Una modifica di questo ordine è già aperta come bozza. Occorre prima confermarla o eliminarla.",
@@ -20498,6 +20511,7 @@
   "@negotiationNewPrice": {
     "description": "price table of a proposal: the field with the proposed price; the word on VAT follows it"
   },
+  "negotiationNextFrom": "Nuove condizioni sono confermate e iniziano a {month}.",
   "negotiationNotProposed": "La proposta non è stata inviata. Resta valido quanto concordato.",
   "negotiationNothingDiffers": "Ancora nulla differisce dalla tariffa.",
   "@negotiationNothingDiffers": {
@@ -22291,6 +22305,35 @@
   "phoneNoCountry": "Scegli il paese di questo numero o scrivilo con il suo prefisso +.",
   "phoneNotANumber": "Scrivi solo cifre, con un interno alla fine se c'è.",
   "phoneNotValidForCountry": "Questo non può essere un numero di telefono del paese scelto.",
+  "pictureSectionHint": "Trascini l’immagine o la sposti con le frecce. Più e meno cambiano la dimensione.",
+  "@pictureSectionHint": {
+    "description": "How the square section is moved."
+  },
+  "pictureSectionSize": "Dimensione dell’immagine",
+  "@pictureSectionSize": {
+    "description": "Label of the slider that brings the picture closer."
+  },
+  "pictureSectionTitle": "Scegliere il quadrato",
+  "@pictureSectionTitle": {
+    "description": "Sheet where the square section of a chosen picture is set."
+  },
+  "pictureSectionUse": "Usare questa immagine",
+  "@pictureSectionUse": {
+    "description": "Button that takes the square section."
+  },
+  "pictureSectionWhole": "Mostrare l’immagine intera, con spazio intorno",
+  "@pictureSectionWhole": {
+    "description": "Switch: fit the whole picture into the square instead of cutting it."
+  },
+  "placeAddClasses": "Tenere corsi qui",
+  "placeAddCosts": "Assegnargli una quota dei costi",
+  "placeAddGoods": "Conservare merci qui",
+  "placeAddLease": "Registrare il contratto",
+  "placeAddRental": "Darlo in affitto",
+  "placeBookingsWeek": "{count, plural, =0{Nessuna prenotazione questa settimana} one{{count} prenotazione questa settimana} other{{count} prenotazioni questa settimana}}",
+  "placeClassRoom": "{room}, {count, plural, one{{count} posto} other{{count} posti}}",
+  "placeClassRooms": "{count, plural, one{{count} sala corsi} other{{count} sale corsi}}",
+  "placeCostRules": "{count, plural, one{{count} regola dei costi} other{{count} regole dei costi}}",
   "placeFeedbackAverage": "{average} · {count, plural, one{1 valutazione} other{{count} valutazioni}}",
   "@placeFeedbackAverage": {
     "description": "#2185 place feedback",
@@ -22343,16 +22386,35 @@
   "placeKindFloor": "Piano",
   "placeKindRoom": "Stanza",
   "placeKindSeat": "Posto",
+  "placeLeases": "{count, plural, one{{count} contratto} other{{count} contratti}}",
   "placeNoMatch": "Nessun luogo con questo nome.",
   "placeNoPlaces": "La sua pianta è ancora vuota. Aggiunga prima un piano.",
   "placeOffPlan": "Non è più sulla pianta",
+  "placePageMore": "Usarlo anche per altro",
+  "placePageNext": "I prossimi appuntamenti qui",
+  "placePageNextNone": "Qui non è previsto nulla nelle prossime due settimane.",
+  "placePageNone": "Questo luogo non è sulla pianta o non è accessibile per lei.",
+  "placePageNothing": "Qui non c’è ancora nulla da mostrare.",
+  "placePageOpen": "Tutto su questo luogo",
+  "placePageTitle": "Luogo",
+  "placePageUses": "A cosa serve",
   "placePreviewContact": "Contatta",
+  "placeRentalsToCome": "{count, plural, one{{count} affitto in arrivo} other{{count} affitti in arrivo}}",
+  "placeRentedUntil": "In affitto fino al {date}",
   "placeSearch": "Cercare un luogo",
   "placeServiceAsk": "Chiedi di {service}",
   "placeServiceAskShort": "Chiedi",
   "placeServicesOther": "Altri",
   "placeServicesTitle": "Servizi",
+  "placeStores": "{count, plural, one{{count} posto di magazzino} other{{count} posti di magazzino}}",
   "placeTakeOff": "Togliere",
+  "placeTills": "{count, plural, one{{count} cassa} other{{count} casse}}",
+  "placeUseAround": "{use} (per {place})",
+  "placeUseClasses": "Corsi",
+  "placeUseCosts": "Quota dei costi",
+  "placeUseGoods": "Merci conservate qui",
+  "placeUseLease": "Contratto di locazione",
+  "placeUseRentedOut": "Dato in affitto",
   "planAccessorySupplementHint": "I supplementi si applicano per mezza giornata.",
   "planActiveLabel": "Attivo",
   "planAfternoonChip": "Pomeriggio",
@@ -35783,7 +35845,7 @@
     }
   },
   "supportTitle": "Dettagli per l’assistenza",
-  "symbolHint": "Un segno rotondo di una o due lettere su un colore, unico per questo spazio — oppure usi una foto qui sotto.",
+  "symbolHint": "Una o due lettere su un colore che nessun’altra azienda ha. Sono mostrate finché non c’è un’immagine.",
   "@symbolHint": {
     "description": "workspace symbol"
   },
@@ -35791,23 +35853,23 @@
   "@symbolLetters": {
     "description": "workspace symbol"
   },
-  "symbolLettersRule": "Usi una o due lettere o cifre per il simbolo.",
+  "symbolLettersRule": "Usi una o due lettere o cifre per l’icona.",
   "@symbolLettersRule": {
     "description": "workspace symbol"
   },
-  "symbolSaveFailed": "Impossibile salvare il simbolo. Nulla è cambiato.",
+  "symbolSaveFailed": "Impossibile salvare le lettere. Nulla è cambiato.",
   "@symbolSaveFailed": {
     "description": "workspace symbol"
   },
-  "symbolSaved": "Simbolo salvato.",
+  "symbolSaved": "Lettere salvate.",
   "@symbolSaved": {
     "description": "workspace symbol"
   },
-  "symbolTaken": "Un altro spazio usa già queste lettere con questo colore. Scelga un altro colore o altre lettere — oppure usi una foto.",
+  "symbolTaken": "Un’altra azienda usa già queste lettere con questo colore. Scelga un altro colore o altre lettere — oppure usi un’immagine.",
   "@symbolTaken": {
     "description": "workspace symbol"
   },
-  "symbolTitle": "Simbolo",
+  "symbolTitle": "Lettere",
   "@symbolTitle": {
     "description": "workspace symbol"
   },

@@ -137,7 +137,7 @@ screen is only shot once it stopped loading.
 ```
 
 Steps: `{"hash":"#/route"}` · `{"click":"@arbKey"}` or literal text · `{"at":[x,y]}` · `{"fill":["@label","text"]}` ·
-`{"scroll":px}` · `{"press":"Escape"}` · `{"wait":ms}`. `@key` is an ARB key, resolved in the guide's language.
+`{"file":["@label","tool/guide_shots/files/…"]}` · `{"scroll":px}` · `{"press":"Escape"}` · `{"wait":ms}`. `@key` is an ARB key, resolved in the guide's language.
 `"full": false` keeps the window size; `"clip": false` writes only the parts.
 Run: `PW_DIR=<dir with playwright-core> node tool/guide_shots/capture.mjs --web <build/web> --lang en --chapter 02 --repo .`
 
