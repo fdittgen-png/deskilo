@@ -48525,6 +48525,7 @@ class AppLocalizationsFr extends AppLocalizations {
       locale: localeName,
       other: '$what : transfert vers la fiche qui reste.',
       one: '$what : transfert vers la fiche qui reste.',
+      zero: 'Rien n’est à transférer.',
     );
     return '$_temp0';
   }

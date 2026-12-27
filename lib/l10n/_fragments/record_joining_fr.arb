@@ -17,7 +17,7 @@
   "recordJoinWhoStays": "Quelle fiche reste ?",
   "recordJoinWhatHappens": "Ce qui se passe",
   "recordJoinKind": "{kind, select, bookings{{n, plural, one{{n} cours à venir} other{{n} cours à venir}}} courses{{n, plural, one{{n} cycle de cours} other{{n} cycles de cours}}} passes{{n, plural, one{{n} carte} other{{n} cartes}}} subscriptions{{n, plural, one{{n} abonnement} other{{n} abonnements}}} places{{n, plural, one{{n} place réservée} other{{n} places réservées}}} drafts{{n, plural, one{{n} brouillon de facture} other{{n} brouillons de facture}}} quote_drafts{{n, plural, one{{n} brouillon de devis} other{{n} brouillons de devis}}} order_drafts{{n, plural, one{{n} brouillon de commande} other{{n} brouillons de commande}}} contacts{{n, plural, one{{n} contact} other{{n} contacts}}} addresses{{n, plural, one{{n} autre adresse} other{{n} autres adresses}}} item_codes{{n, plural, one{{n} code article} other{{n} codes article}}} other{{n, plural, one{{n} autre élément} other{{n} autres éléments}}}}",
-  "recordJoinMoves": "{n, plural, =1{{what} : transfert vers la fiche qui reste.} other{{what} : transfert vers la fiche qui reste.}}",
+  "recordJoinMoves": "{n, plural, =0{Rien n’est à transférer.} one{{what} : transfert vers la fiche qui reste.} other{{what} : transfert vers la fiche qui reste.}}",
   "recordJoinMovesNothing": "Rien n’est à transférer.",
   "recordJoinInvoicesStay": "{n, plural, one{{n} facture reste telle qu’elle a été émise et apparaît avec la fiche qui reste.} other{{n} factures restent telles qu’elles ont été émises et apparaissent avec la fiche qui reste.}}",
   "recordJoinInvoicesNotShown": "Les factures restent telles qu’elles ont été émises. Leur nombre n’est pas visible pour vous.",
