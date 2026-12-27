@@ -49,7 +49,7 @@ const Map<WorkspaceFeature, FeatureManifestEntry> recordsFeatureManifest = {
     tier: FeatureTier.platform,
     requires: WorkspaceFeature.standaloneInvoicing,
     defaultOn: false,
-    since: 1436,
+    since: 1438,
   ),
   // Members on a project's team record their own hours. The hours count once somebody entitled accepts them. Asked for.
   WorkspaceFeature.projectTime: FeatureManifestEntry(

@@ -6,7 +6,7 @@ begin;
 select plan(154);
 
 create function pg_temp.u(n int) returns uuid language sql immutable as $$
-  select ('00000000-0000-4000-8000-1436' || lpad(n::text, 8, '0'))::uuid;
+  select ('00000000-0000-4000-8000-1438' || lpad(n::text, 8, '0'))::uuid;
 $$;
 create function pg_temp.act_as(n int, more jsonb default '{}') returns void language sql as $f$
   select set_config('request.jwt.claims', (jsonb_build_object('sub', pg_temp.u(n), 'role', 'authenticated') || more)::text, true);
@@ -62,15 +62,15 @@ create function pg_temp.hours(n int, p int, more jsonb default '{}') returns jso
 $f$;
 
 insert into auth.users (id, instance_id, aud, role, email, encrypted_password, email_confirmed_at, created_at, updated_at)
-select pg_temp.u(n), '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated', 'milestone1436-' || n || '@example.test', '', now(), now(), now()
+select pg_temp.u(n), '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated', 'milestone1438-' || n || '@example.test', '', now(), now(), now()
   from generate_series(1, 7) n;
 insert into public.workspaces (id, name, country_code, currency_code, timezone, created_by, feature_flags, role_permissions,
                                vat_regime, vat_id, legal_id, street, city, postal_code, address) values
-  (pg_temp.u(101), 'Milestones 1436', 'FR', 'EUR', 'Europe/Paris', pg_temp.u(1),
+  (pg_temp.u(101), 'Milestones 1438', 'FR', 'EUR', 'Europe/Paris', pg_temp.u(1),
    '{"invoicing": true, "standaloneInvoicing": true, "projectTime": true, "projectSchedule": true, "projectMilestones": true}',
    '{"co_owner": ["issueInvoices"], "admin": ["viewFinances"], "member": ["recordProjectTime"]}', 'vat_registered', 'FR40303265045', '30326504500014',
    '4 avenue de Castelnau', 'Pézenas', '34120', '4 avenue de Castelnau, 34120 Pézenas'),
-  (pg_temp.u(102), 'Milestones 1436 elsewhere', 'FR', 'EUR', 'Europe/Paris', pg_temp.u(5), '{"standaloneInvoicing": true, "projectMilestones": true}', '{}',
+  (pg_temp.u(102), 'Milestones 1438 elsewhere', 'FR', 'EUR', 'Europe/Paris', pg_temp.u(5), '{"standaloneInvoicing": true, "projectMilestones": true}', '{}',
    'not_subject', '', '', '', '', '', '');
 update public.workspaces set vat_regime_confirmed_at = now() where id = pg_temp.u(101);
 -- 201 the owner, 202 a co-owner who invoices, 203 sees the finances and may not invoice, 204 on the team of project 401, 205 another
