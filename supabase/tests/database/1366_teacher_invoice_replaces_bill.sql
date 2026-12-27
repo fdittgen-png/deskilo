@@ -6,7 +6,7 @@
 -- What a race would be: a payment while the invoice is linked. Both lock the payable before they read what is settled.
 begin;
 set local check_function_bodies = off;
-select plan(50);
+select plan(52);
 
 create function pg_temp.u(n int) returns uuid language sql immutable as $$
   select ('00000000-0000-4000-8000-00013661' || lpad(n::text, 4, '0'))::uuid;
@@ -260,6 +260,13 @@ select is(pg_temp.owed(pg_temp.k('g8')) || ' ' || pg_temp.withdrawal(pg_temp.k('
 do $do$ begin perform pg_temp.admins('["approveExpenses"]'); end $do$;
 select is(pg_temp.f(pg_temp.link(2, 1811, 351, 2, pg_temp.k('i8'), 2000), 'x') || ' ' || pg_temp.owed(pg_temp.k('g8')), 'DKX11 1 10000',
           'who captured the invoice leaves it to the other person who may decide');
+do $do$ begin perform set_config('deskilo_test.by', '1', true); end $do$;
+insert into kept values ('i10', pg_temp.taxed(351, 'E-10'));
+do $do$ begin perform set_config('deskilo_test.by', '2', true); perform pg_temp.submit(pg_temp.k('i10')); end $do$;
+select is((select d.state || ' ' || (d.submitter_member_id = pg_temp.u(201)) || ' ' || (d.submitted_by_member_id = pg_temp.u(202))
+            from public.purchase_documents d where d.id = pg_temp.k('i10')::uuid), 'pending true true', 'one person captures an invoice and the other one submits it');
+select is(pg_temp.f(pg_temp.link(2, 1813, 351, 2, pg_temp.k('i10'), 2000), 'x') || ' ' || pg_temp.owed(pg_temp.k('g8')) || ' ' || pg_temp.withdrawal(pg_temp.k('g8')),
+          'DKX11 1 10000 0 false 0 -', 'who submitted it leaves it to the other person as well');
 do $do$ begin perform pg_temp.admins('[]'); perform set_config('deskilo_test.by', '1', true); end $do$;
 insert into kept values ('i9', pg_temp.taxed(351, 'E-9'));
 select is((select count(*) from public.events e where e.type = 'sole_decision' and e.payload ->> 'what' = 'bill_withdrawn'), 0::bigint, 'nobody decided alone so far');

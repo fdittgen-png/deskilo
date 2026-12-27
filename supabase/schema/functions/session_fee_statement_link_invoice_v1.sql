@@ -70,7 +70,8 @@ begin
       perform public.refuse('DKO18', '{"reason": "withdrawal_right"}'::jsonb,
         'the approved bill is withdrawn by somebody who may approve expenses');
     end if;
-    if i.submitter_member_id = v_me then
+    -- one's own as in the decision on a bill: captured or submitted
+    if i.submitter_member_id = v_me or i.submitted_by_member_id = v_me then
       v_rule := public.may_decide_own(p_workspace_id, 'approveExpenses', v_me, public.purchase_amount_functional(d.id, o.amount_cents, v_me));
       if v_rule is null then
         perform public.refuse_own_decision(p_workspace_id, 'approveExpenses', v_me,

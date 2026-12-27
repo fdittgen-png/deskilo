@@ -11,7 +11,7 @@
 --     turned; what lists credit notes leaves it out, and the books name it by a kind of its own.
 --   * session_fee_statement_link_invoice_v1 withdraws an approved bill without a payment and without a credit; one that is paid
 --     or credited in part stays, as before. The withdrawal undoes a decision, so whoever links then also needs the right to
---     approve expenses, and somebody else decides it where they captured the invoice themselves.
+--     approve expenses, and somebody else decides it where they captured or submitted the invoice.
 --   * suppliers.fee_on_confirm: whether a confirmed statement of this supplier writes a bill or waits for the invoice. Empty,
 --     the setting sessions.fee_on_confirm of the business holds.
 
@@ -115,7 +115,8 @@ begin
       perform public.refuse('DKO18', '{"reason": "withdrawal_right"}'::jsonb,
         'the approved bill is withdrawn by somebody who may approve expenses');
     end if;
-    if i.submitter_member_id = v_me then
+    -- one's own as in the decision on a bill: captured or submitted
+    if i.submitter_member_id = v_me or i.submitted_by_member_id = v_me then
       v_rule := public.may_decide_own(p_workspace_id, 'approveExpenses', v_me, public.purchase_amount_functional(d.id, o.amount_cents, v_me));
       if v_rule is null then
         perform public.refuse_own_decision(p_workspace_id, 'approveExpenses', v_me,
