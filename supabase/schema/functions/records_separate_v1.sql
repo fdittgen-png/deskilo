@@ -38,7 +38,11 @@ begin
     if v_now is distinct from v_row ->> 'after'
        or (v_row ->> 'table' = 'session_entitlements'
            and exists (select 1 from public.session_entitlement_uses u
-                        where u.entitlement_id = (v_row ->> 'id')::uuid and u.created_datetime >= j.joined_at)) then
+                        where u.entitlement_id = (v_row ->> 'id')::uuid and u.created_datetime >= j.joined_at))
+       -- a booking does not change when it is charged or paid with a credit
+       or (v_row ->> 'table' = 'reservations'
+           and (exists (select 1 from public.reservation_charges c where c.reservation_id = (v_row ->> 'id')::uuid and c.reversed_at is null)
+                or exists (select 1 from public.member_credit_uses u where u.reservation_id = (v_row ->> 'id')::uuid and u.released_at is null))) then
       v_used := v_used || (v_row ->> 'table');
     end if;
   end loop;

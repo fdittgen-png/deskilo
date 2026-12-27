@@ -135,10 +135,10 @@ insert into public.member_column_decisions (table_name, column_name, decision, k
  'a draft is no document yet and is issued to the record that stays', 't.status = ''draft'' and (t.origin_order_id is not null or t.origin_quote_id is not null or t.deposit_quote_id is not null)', 'order_open', 'goes'),
 ('customer_quotes', 'subject_member_id', 'moves', 'quote_drafts',
  't.status = ''draft''',
- 'a quote that was not sent is no document yet', 't.status in (''sent'', ''accepted'')', 'quote_open', 'goes'),
+ 'a quote that was not sent is no document yet; one that was sent or accepted is an offer to this customer, and only they can take it', 't.status in (''sent'', ''accepted'')', 'quote_open', 'goes'),
 ('customer_orders', 'subject_member_id', 'moves', 'order_drafts',
  't.status = ''draft''',
- 'an order that was not confirmed is no document yet; a confirmed one is frozen and is finished first', 't.status = ''confirmed'' and t.closed_at is null', 'order_open', 'goes'),
+ 'an order that was not confirmed is no document yet; a confirmed one is an agreement with this customer, frozen with their name, and is delivered and invoiced to them first', 't.status = ''confirmed'' and t.closed_at is null', 'order_open', 'goes'),
 ('customer_contacts', 'member_id', 'moves', 'contacts',
  't.retired_at is null and not exists (select 1 from public.customer_contacts o where o.member_id = $2 and o.retired_at is null and lower(btrim(o.name)) = lower(btrim(t.name)) and lower(coalesce(o.email, '''')) = lower(coalesce(t.email, '''')))',
  'the people to reach go with the customer; one both records have stays, the other record has it already', null, null, null),
@@ -148,6 +148,19 @@ insert into public.member_column_decisions (table_name, column_name, decision, k
 ('customer_item_codes', 'customer_id', 'moves', 'item_codes',
  't.active and not exists (select 1 from public.customer_item_codes o where o.customer_id = $2 and o.kind = t.kind and o.code = t.code)',
  'the customer goes on ordering by their own codes', null, null, null);
+-- A place booked ahead moves while nothing is agreed on it: no charge, no credit or pass that pays for it, no place rented by an
+-- agreement. Where one of them is there, it was written for the record that booked, and moving the booking alone would part them.
+insert into public.member_column_decisions (table_name, column_name, decision, kind, moves_when, reason, stops_when, stops_for, stops_side)
+select 'reservations', 'member_id', 'moves', 'places', 't.status = ''reserved'' and t.starts_at > now() and not ' || agreed,
+       'a place booked ahead is used by the person who stays; one with a charge, a credit, a pass or a rental on it, or where a customer stays, who holds none, is moved or cancelled first',
+       't.status in (''reserved'', ''checked_in'') and t.ends_at > now() and (t.status = ''checked_in'' or t.starts_at <= now() or ' || agreed || ')',
+       'place_booked', 'goes'
+  from (select '(t.rented or exists (select 1 from public.reservation_charges c where c.reservation_id = t.id and c.reversed_at is null)
+          or exists (select 1 from public.member_credit_uses u where u.reservation_id = t.id and u.released_at is null)
+          or exists (select 1 from public.session_entitlement_uses u where u.reservation_id = t.id)
+          or exists (select 1 from public.project_entries p where p.reservation = t.id)
+          -- a billing customer holds no place
+          or exists (select 1 from public.members k where k.id = $2 and k.status = ''customer''))' as agreed) x;
 insert into public.member_column_decisions (table_name, column_name, decision, stops_side, stops_when, stops_for, reason) values
 ('session_practitioners', 'member_id', 'stops', 'either', 'true', 'teaches', 'whoever teaches here has engagements and fees written for that record'),
 ('session_practitioner_accounts', 'member_id', 'stops', 'either', 'true', 'teaches', 'the account of a teacher opens their own classes'),
@@ -158,7 +171,6 @@ insert into public.member_column_decisions (table_name, column_name, decision, s
 ('employee_bank_revisions', 'member_id', 'stops', 'either', 'true', 'works_here', 'wages are paid to the account of this record'),
 ('workspace_role_members', 'member_id', 'stops', 'goes', 'true', 'works_here', 'a role is never handed on by joining'),
 ('class_guest_keys', 'member_id', 'stops', 'goes', 'true', 'login_goes', 'a guest books with an account of their own, which stays with its record'),
-('reservations', 'member_id', 'stops', 'goes', 't.status in (''reserved'', ''checked_in'') and t.ends_at > now()', 'place_booked', 'a place booked ahead has its charge written with the record that booked; it is moved or cancelled first'),
 ('reservation_charges', 'member_id', 'stops', 'goes', 't.invoice_id is null and t.reversed_at is null and t.ledger_charge_id is not null', 'unbilled', 'a charge no invoice has taken would be left without a customer'),
 ('service_fulfilments', 'subject_member_id', 'stops', 'goes', 't.state in (''ordered'', ''started'')', 'order_open', 'a service that is under way names the customer of its document'),
 ('payment_intents', 'member_id', 'stops', 'goes', 't.status = ''created''', 'payment_open', 'a payment under way ends at the record that started it'),
@@ -1042,7 +1054,11 @@ begin
     if v_now is distinct from v_row ->> 'after'
        or (v_row ->> 'table' = 'session_entitlements'
            and exists (select 1 from public.session_entitlement_uses u
-                        where u.entitlement_id = (v_row ->> 'id')::uuid and u.created_datetime >= j.joined_at)) then
+                        where u.entitlement_id = (v_row ->> 'id')::uuid and u.created_datetime >= j.joined_at))
+       -- a booking does not change when it is charged or paid with a credit
+       or (v_row ->> 'table' = 'reservations'
+           and (exists (select 1 from public.reservation_charges c where c.reservation_id = (v_row ->> 'id')::uuid and c.reversed_at is null)
+                or exists (select 1 from public.member_credit_uses u where u.reservation_id = (v_row ->> 'id')::uuid and u.released_at is null))) then
       v_used := v_used || (v_row ->> 'table');
     end if;
   end loop;
