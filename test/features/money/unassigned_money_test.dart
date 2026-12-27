@@ -7,6 +7,7 @@
 // come.
 
 import 'package:deskilo/core/demo/data/demo_money.dart';
+import 'package:deskilo/core/parties/joined_records.dart';
 import 'package:deskilo/features/money/application/payment_candidates.dart';
 import 'package:deskilo/features/money/application/receivables.dart';
 import 'package:deskilo/features/money/application/receivables_answers.dart';
@@ -15,6 +16,7 @@ import 'package:deskilo/features/money/domain/credit_move.dart';
 import 'package:deskilo/features/money/presentation/invoicing/invoicing_reads.dart';
 import 'package:deskilo/features/money/providers/credit_move_providers.dart';
 import 'package:deskilo/features/money/providers/money_providers.dart';
+import 'package:deskilo/features/workspace/providers/workspace_providers.dart' show joinedRecordsProvider;
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -85,7 +87,7 @@ class _RepoAccountQueries extends DemoMemberAccountQueries {
   }
 
   @override
-  Future<List<LedgerEntry>> fetchLedger(String memberId) async {
+  Future<List<LedgerEntry>> fetchLedger(String memberId, {Set<String> joined = const {}}) async {
     _o.memberReads++;
     return [
       for (final e in _o.ledger)
@@ -129,6 +131,7 @@ void main() {
   ProviderContainer container() {
     final c = ProviderContainer(
       overrides: [
+        joinedRecordsProvider.overrideWith((ref) async => JoinedRecords.none),
         invoicesProvider.overrideWith((ref) async => const <Invoice>[]),
         invoiceMatchesProvider.overrideWith(
           (ref) async => const <String, InvoiceMatch>{},

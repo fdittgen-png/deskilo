@@ -342,9 +342,12 @@ Future<void> matchInvoiceToPayment(
   // 0068 — the candidates: the member's registered payments (incl. settled
   // online payments) not yet consumed by another match.
   final invoiceQueries = ref.read(invoiceQueriesProvider);
+  // A payment of either record of the customer settles it.
+  final joined = await ref.read(joinedRecordsProvider.future);
+  if (!context.mounted) return;
   final ledger = await ref
       .read(memberAccountQueriesProvider)
-      .fetchLedger(invoice.memberId);
+      .fetchLedger(invoice.memberId, joined: joined.recordsOf(joined.keptOf(invoice.memberId)));
   final matches = await ref.read(invoiceMatchesProvider.future);
   // #506/#3671 — the junction knows what EVERY match used of each payment.
   // #3349 — a credit moved to another member is no longer this member's
@@ -376,6 +379,7 @@ Future<void> matchInvoiceToPayment(
       ledger: ledger,
       use: use,
       invoices: memberInvoices,
+      joined: joined,
     ))
       if (!p.waits) p,
   ];

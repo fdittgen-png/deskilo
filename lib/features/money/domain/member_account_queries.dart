@@ -24,7 +24,8 @@ abstract interface class MemberAccountQueries {
 
   Future<Statement> fetchStatement(String memberId, String period);
 
-  Future<List<LedgerEntry>> fetchLedger(String memberId);
+  /// The entries of [memberId] and of the records [joined] into it, newest first.
+  Future<List<LedgerEntry>> fetchLedger(String memberId, {Set<String> joined = const {}});
 
   /// EVERY member's ledger of the workspace — the payments/services tabs
   /// of the data export (#395). RLS already grants admins the full table
