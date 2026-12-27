@@ -63,7 +63,7 @@ export '../domain/session_analysis_lists.dart';
 export '../domain/session_booking.dart';
 export '../domain/session_booking_refusal.dart' show SessionBookingRefusal;
 // #3631 -- what becomes of a single date of the timetable, as the Demo's seed writes it
-export '../domain/session_change_set.dart' show DateChange, DateMoved;
+export '../domain/session_change_set.dart' show DateChange, DateMoved, DateRestaffed;
 export '../domain/session_clients.dart'; // #3635 #4356: the Demo's clients answer the same port
 export '../domain/session_desk_customers.dart';
 export '../domain/session_desk_tasks.dart' show DeskGiveBackDone, DeskTasksPort; // the Demo's sales answer the same port

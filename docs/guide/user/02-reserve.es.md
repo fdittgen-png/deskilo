@@ -624,7 +624,7 @@ Usted solo busca reservas, o una sola sala. **Filtros** muestra lo que necesita 
 
 1. Abra **Mi calendario**, **Plazas** o **Clases** y toque **Filtros**.
 2. En **Mi calendario**, elija uno o varios tipos, como **Reservas**, **Clases** o **Pagos por vencer**; **Todos** muestra todos los tipos. En **Plazas**, elija el nivel, el tipo de plaza, el miembro o el estado; en **Clases**, la clase, el profesional o la sala.
-3. Lo que ha elegido aparece encima de los días. Toque su cruz para quitarlo.
+3. Lo que ha elegido aparece encima de los días. Toque su cruz para quitarlo. Si viene de un lugar concreto, por ejemplo desde el contrato de alquiler, ahí aparece **Lugar** con su nombre.
 
 **Conviene saber**
 

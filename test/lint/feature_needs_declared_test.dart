@@ -31,6 +31,7 @@ const Map<String, String> _asksForBoth = {
   'kpi_customer_quality': 'the reminders are one part of the figure',
   'kpi_sales_quality': 'the rented rooms are one part of the figure',
   'kpi_vendor_quality': 'the deliveries are one part of the figure',
+  'lease_places_standing': 'the classes and the bookings are two parts of what stands on a place, each left out while its function is off',
   'member_permission_raw': 'own roles and invoicing by an administrator are two ways to a right',
   'member_statement': 'extras and agreed prices are two parts of a statement',
   'my_businesses_summary_v1': 'the classes of today are one line of the summary',
