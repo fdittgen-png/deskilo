@@ -198,11 +198,13 @@ bool _lacksVat(Invoice invoice, InvoiceParty buyer) =>
 /// is outside the Union, or it is exempt with a reason, its own or the one
 /// [buyer] gave. An exempt total without a reason is what the server also
 /// writes when no rate was set up, so it says nothing.
-bool _saysWhyNoVat(InvoiceVatTotal total, InvoiceParty buyer) => switch (total.category) {
-  'AE' || 'G' => true,
-  'E' => total.exemptionReason.trim().isNotEmpty || buyer.taxExemptionReason.trim().isNotEmpty,
-  _ => false,
-};
+bool _saysWhyNoVat(InvoiceVatTotal total, InvoiceParty buyer) {
+  final category = total.category;
+  if (category == 'E') {
+    return total.exemptionReason.trim().isNotEmpty || buyer.taxExemptionReason.trim().isNotEmpty;
+  }
+  return const {'AE', 'G'}.contains(category);
+}
 
 /// What keeps [invoice] from leaving as a structured document, between [seller] and [buyer] as it names them.
 EInvoiceReadiness checkEInvoiceReadiness({
