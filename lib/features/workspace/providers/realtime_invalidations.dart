@@ -90,9 +90,9 @@ final workspaceInvalidations = [
     const ['members', 'fee_bands', 'vat_rates', 'number_sequences', 'validation_policies'],
     [workspaceSetupStatusProvider],
   ),
-  // The figures of the sites follow a floor that moved, an invoice and a booking.
+  // The figures of the sites follow a floor that moved, an invoice, a booking, a purchase and goods that moved.
   InvalidationContribution(
-    const ['levels', 'invoices', 'reservations'],
+    const ['levels', 'invoices', 'reservations', 'purchase_documents', 'stock_movements'],
     [siteFiguresProvider],
   ),
   InvalidationContribution(const ['member_notes'], [myNotesProvider]),

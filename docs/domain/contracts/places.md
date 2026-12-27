@@ -134,6 +134,9 @@ and what is not placed are the business: per currency to the cent, and the hours
 
 - `supabase/tests/database/1463_site_figures.sql`: every figure against the figure of the business, three months one by one and in
   one, two currencies, a deleted site, a class in a meeting room, a whole site rented, and every mix of the rights and functions.
+- `test/parity/site_figures_contract_test.dart`, `test/features/workspace/site_figures_page_test.dart`,
+  `test/features/workspace/site_figures_way_test.dart`: the app reads the answer, shows each figure apart, and opens the page to
+  nobody who may read no figure.
 
 - `supabase/tests/database/1450_one_place.sql`: the way up of every kind, the class in a meeting room, where a storage place
   stands, another business, a deleted place, a place that is not open to the reader, and each refusal.

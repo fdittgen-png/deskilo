@@ -9,6 +9,7 @@ import 'package:deskilo/core/navigation/routes.dart';
 import 'package:deskilo/core/places/plan_places.dart';
 import 'package:deskilo/core/places/plan_places_provider.dart';
 import 'package:deskilo/features/workspace/presentation/screens/site_figures_page.dart';
+import 'package:deskilo/features/workspace/presentation/widgets/cost_allocation_editor.dart';
 import 'package:deskilo/features/workspace/providers/site_figures_providers.dart';
 import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
 import 'package:flutter/material.dart';
@@ -58,6 +59,16 @@ void main() {
     await goToPlace(tester, Routes.place('site', places.firstWhere((p) => p.kind == PlaceKind.site).id));
     await pressOnPlace(tester, way);
     expect(placeAddress(tester), Routes.siteFigures);
+  });
+
+  testWidgets('what is not placed leads to the form that places it', (tester) async {
+    await openPlaceDemo(tester, Routes.siteFigures);
+    await pressOnPlace(tester, find.byKey(const ValueKey('site-figures-fix-costs')));
+    expect(find.byType(CostAllocationRulesDialog), findsOneWidget);
+    await escapeFromPlace(tester);
+    expect(placeAddress(tester), Routes.siteFigures);
+    await pressOnPlace(tester, find.byKey(const ValueKey('site-figures-fix-goods')));
+    expect(placeAddress(tester), Routes.stockPlaces);
   });
 
   testWidgets('a member finds no entry, and the address does not open for them', (tester) async {
