@@ -18,7 +18,10 @@ begin
                       order by r.starts_at desc, r.id)
                from public.reservations r
                left join public.reservation_charges c on c.reservation_id = r.id and c.reversed_at is null
-              where r.workspace_id = l.workspace_id and r.member_id = l.member_id and r.status <> 'cancelled'), '[]'::jsonb))
+              where r.workspace_id = l.workspace_id and r.member_id = l.member_id and r.status <> 'cancelled'
+                and (r.rented or c.id is not null)
+                -- the whole day of the confirmation, where the place is
+                and r.ends_at > date_trunc('day', coalesce(l.decided_at, l.requested_at), w.timezone)), '[]'::jsonb))
              order by w.name, l.id)
       from public.billing_party_links l join public.workspaces w on w.id = l.workspace_id
      where l.target_workspace_id = p_workspace_id and l.state = 'confirmed'), '[]'::jsonb);
