@@ -24146,6 +24146,48 @@ class AppLocalizationsEn extends AppLocalizations {
       'The person starts with this plan. You can change it later.';
 
   @override
+  String floorSiteBetween(String site, String from, String to) {
+    return '$site, $from to $to';
+  }
+
+  @override
+  String get floorSiteDayAhead =>
+      'A floor moves today or on a day that is over. Choose an earlier day.';
+
+  @override
+  String floorSiteDayClosed(String day) {
+    return 'The books are closed for that day. The first open day is $day.';
+  }
+
+  @override
+  String get floorSiteDayMissing => 'Say from which day on.';
+
+  @override
+  String get floorSiteEarlier => 'Earlier sites';
+
+  @override
+  String get floorSiteFrom => 'From when?';
+
+  @override
+  String get floorSiteFromHelp =>
+      'What was before this day stays with the old site: its costs and its bookings.';
+
+  @override
+  String floorSiteKnownFrom(String day) {
+    return 'Known since $day. The site before that day was not recorded.';
+  }
+
+  @override
+  String floorSiteMoveTitle(String floor, String site) {
+    return '$floor moves to $site';
+  }
+
+  @override
+  String floorSiteUntil(String site, String to) {
+    return '$site, until $to';
+  }
+
+  @override
   String get foreignSiteInvoicesEmpty =>
       'No invoice was issued from such a site.';
 

@@ -3,8 +3,11 @@
 // The plan's levels written: created, placed on a site, renamed, booked as a
 // whole, deleted (#587 through the owner-only RPC) and reordered as one command
 // (#2010). Every write drops the cached plan after it.
+import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show isoDay;
+
 import '../../../core/data/server_names.dart';
 import '../domain/floor_plan_repository.dart';
+import '../domain/floor_sites.dart';
 import '../domain/level.dart';
 import 'plan_rows.dart';
 import 'plan_write_seam.dart';
@@ -28,13 +31,19 @@ mixin PlanLevelWrites on PlanWriteSeam {
     return levelFromRow(row);
   }
 
-  Future<void> setLevelSite(String levelId, String? siteId) async {
+  /// Moves a floor to a site; a server that is asked without a day means today.
+  Future<void> setLevelSite(String levelId, String? siteId, {DateTime? from}) async {
     await planClient.rpc<dynamic>(
       'set_level_site',
-      params: {'p_level_id': levelId, 'p_site_id': siteId},
+      params: {'p_level_id': levelId, 'p_site_id': siteId, if (from != null) 'p_day': isoDay(from)},
     );
     await bustPlanCache(); // #2010 — else a warm cache shows the old site
   }
+
+  /// Reads the sites the floors had. Not kept on the device: the days a move may count from change with the books.
+  Future<FloorSites> fetchFloorSites(String workspaceId) async => FloorSites.fromJson(
+    await planClient.rpc<Map<String, dynamic>>('level_sites_v1', params: {'p_workspace_id': workspaceId}),
+  );
 
   Future<void> renameLevel(String levelId, String name) async {
     await planClient

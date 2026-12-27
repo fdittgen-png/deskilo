@@ -3,6 +3,7 @@ import 'dart:typed_data';
 
 import 'desk.dart';
 import 'floor_plan.dart';
+import 'floor_sites.dart';
 import 'grid_geometry.dart';
 import 'level.dart';
 import 'office.dart';
@@ -21,8 +22,11 @@ abstract class FloorPlanRepository {
   Future<Level> createLevel(String workspaceId, String name, int sortOrder);
   Future<void> renameLevel(String levelId, String name);
 
-  /// #945 — the site a level stands at; null for the default site.
-  Future<void> setLevelSite(String levelId, String? siteId);
+  /// The site a floor belongs to from the day [from] on, today when it is not given; null for the default site.
+  Future<void> setLevelSite(String levelId, String? siteId, {DateTime? from});
+
+  /// The sites the floors of the business had, for whoever sets them.
+  Future<FloorSites> fetchFloorSites(String workspaceId);
 
   /// Owner-only (0050): mark a level bookable as a whole and price it per
   /// half-day (cents, >= 0).

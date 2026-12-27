@@ -83,7 +83,7 @@ const _covered = PostgrestException(message: 'no', code: DkCode.dkg11, details: 
 /// A plan whose floors stay where they are.
 class _HeldFloors extends FakeFloorPlanRepository {
   @override
-  Future<void> setLevelSite(String levelId, String? siteId) async => throw _covered;
+  Future<void> setLevelSite(String levelId, String? siteId, {DateTime? from}) async => throw _covered;
 }
 
 /// A business whose sites cannot be deleted, and none made the default one.
@@ -113,7 +113,12 @@ void main() {
 
     tester.widget<AppCompactDropdown<String>>(_key('site-level-pick-level-1')).onChanged!('site-2');
     await tester.pumpAndSettle();
-    await said();
+    await tester.tap(_key('floor-site-save'));
+    await tester.pumpAndSettle();
+    // the form stays open and says it there
+    expect(why, findsOneWidget);
+    Navigator.of(tester.element(_key('floor-site-save'))).pop();
+    await tester.pumpAndSettle();
 
     for (final button in ['site-save', 'site-delete']) {
       await tester.tap(_key('site-site-2'));

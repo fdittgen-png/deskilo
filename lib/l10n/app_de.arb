@@ -12716,6 +12716,16 @@
   "@firstPlanHelper": {
     "description": "under the choice of plan of a person the desk adds"
   },
+  "floorSiteBetween": "{site}, {from} bis {to}",
+  "floorSiteDayAhead": "Eine Etage zieht heute um oder an einem vergangenen Tag. Wählen Sie einen früheren Tag.",
+  "floorSiteDayClosed": "Die Bücher sind für diesen Tag geschlossen. Der erste offene Tag ist der {day}.",
+  "floorSiteDayMissing": "Sagen Sie, ab welchem Tag.",
+  "floorSiteEarlier": "Frühere Standorte",
+  "floorSiteFrom": "Ab wann?",
+  "floorSiteFromHelp": "Was vor diesem Tag war, bleibt beim alten Standort: seine Kosten und seine Buchungen.",
+  "floorSiteKnownFrom": "Bekannt seit {day}. Der Standort vor diesem Tag wurde nicht festgehalten.",
+  "floorSiteMoveTitle": "{floor} zieht um zu {site}",
+  "floorSiteUntil": "{site}, bis {to}",
   "foreignSiteInvoicesEmpty": "Von einem solchen Standort wurde keine Rechnung ausgestellt.",
   "@foreignSiteInvoicesEmpty": {
     "description": "That list when it is empty"

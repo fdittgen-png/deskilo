@@ -63,5 +63,15 @@
   "memberHomeSiteDefault": "Adresse de l'espace",
   "@memberHomeSiteDefault": {
     "description": "#945 sites: memberHomeSiteDefault"
-  }
+  },
+  "floorSiteMoveTitle": "{floor} passe à {site}",
+  "floorSiteFrom": "À partir de quand ?",
+  "floorSiteFromHelp": "Ce qui précède ce jour reste à l’ancien site : ses coûts et ses réservations.",
+  "floorSiteDayMissing": "Indiquez à partir de quel jour.",
+  "floorSiteDayAhead": "Un étage change de site aujourd’hui ou un jour passé. Choisissez un jour antérieur.",
+  "floorSiteDayClosed": "Les livres sont clos pour ce jour. Le premier jour ouvert est le {day}.",
+  "floorSiteEarlier": "Sites précédents",
+  "floorSiteUntil": "{site}, jusqu’au {to}",
+  "floorSiteBetween": "{site}, du {from} au {to}",
+  "floorSiteKnownFrom": "Connu depuis le {day}. Le site d’avant ce jour n’a pas été enregistré."
 }

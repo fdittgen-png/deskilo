@@ -63,5 +63,15 @@
   "memberHomeSiteDefault": "Indirizzo dello spazio",
   "@memberHomeSiteDefault": {
     "description": "#945 sites: memberHomeSiteDefault"
-  }
+  },
+  "floorSiteMoveTitle": "{floor} passa a {site}",
+  "floorSiteFrom": "Da quando?",
+  "floorSiteFromHelp": "Quanto precede quel giorno resta alla vecchia sede: i suoi costi e le sue prenotazioni.",
+  "floorSiteDayMissing": "Indichi da quale giorno.",
+  "floorSiteDayAhead": "Un piano cambia sede oggi o in un giorno passato. Scelga un giorno precedente.",
+  "floorSiteDayClosed": "I libri sono chiusi per quel giorno. Il primo giorno aperto è il {day}.",
+  "floorSiteEarlier": "Sedi precedenti",
+  "floorSiteUntil": "{site}, fino al {to}",
+  "floorSiteBetween": "{site}, dal {from} al {to}",
+  "floorSiteKnownFrom": "Noto dal {day}. La sede prima di quel giorno non è stata registrata."
 }

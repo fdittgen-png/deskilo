@@ -4,6 +4,7 @@ import 'dart:typed_data';
 import 'package:deskilo/features/plan/domain/desk.dart';
 import 'package:deskilo/features/plan/domain/floor_plan.dart';
 import 'package:deskilo/features/plan/domain/floor_plan_repository.dart';
+import 'package:deskilo/features/plan/domain/floor_sites.dart';
 import 'package:deskilo/features/plan/domain/grid_geometry.dart';
 import 'package:deskilo/features/plan/domain/level.dart';
 import 'package:deskilo/features/plan/domain/office.dart';
@@ -120,11 +121,65 @@ class FakeFloorPlanRepository implements FloorPlanRepository {
     if (i >= 0) levels[i] = levels[i].copyWith(siteId: siteId);
   }
 
-  @override
-  Future<void> setLevelSite(String levelId, String? siteId) async {
-    if (siteId != null) requireFunction?.call(WorkspaceFeature.multiSite);
-    moveFloors([levelId], siteId);
+  /// The days each floor moved on, the oldest first, with the site it had before its first move under no day.
+  final _siteDays = <String, List<({DateTime? from, String? siteId})>>{};
+
+  /// The day of the business, the first day its books are open from and the name of a site; the Demo wires them.
+  DateTime Function() siteToday = DateTime.now;
+  DateTime? Function()? siteOpenFrom;
+  String Function(String? siteId)? siteName;
+
+  /// The present day of the business, without its time.
+  DateTime _siteDay() {
+    final now = siteToday();
+    return DateTime(now.year, now.month, now.day);
   }
+
+  /// Refuses a day as the server does: one that lies ahead, and one whose move would change a closed period.
+  void _checkSiteDay(DateTime day, DateTime today) {
+    final open = siteOpenFrom?.call();
+    final refused = day.isAfter(today)
+        ? '{"field": "day", "reason": "ahead"}'
+        : open != null && day.isBefore(open) && day.isBefore(today)
+        ? '{"field": "day", "reason": "closed", "open_from": "${open.toIso8601String().substring(0, 10)}"}'
+        : null;
+    if (refused != null) throw PostgrestException(message: 'a floor does not move on this day', code: 'DKG11', details: refused);
+  }
+
+  @override
+  Future<void> setLevelSite(String levelId, String? siteId, {DateTime? from}) async {
+    if (siteId != null) requireFunction?.call(WorkspaceFeature.multiSite);
+    final today = _siteDay();
+    final day = from ?? today;
+    _checkSiteDay(day, today);
+    final had = levelSites[levelId] ?? levels.where((l) => l.id == levelId).firstOrNull?.siteId;
+    moveFloors([levelId], siteId);
+    final days = _siteDays.putIfAbsent(levelId, () => [(from: null, siteId: had)])
+      ..removeWhere((d) => d.from != null && !d.from!.isBefore(day));
+    if (days.last.siteId != siteId) days.add((from: day, siteId: siteId));
+  }
+
+  @override
+  Future<FloorSites> fetchFloorSites(String workspaceId) async => FloorSites(
+    today: _siteDay(),
+    openFrom: siteOpenFrom?.call(),
+    spans: {
+      for (final level in levelsOf(workspaceId))
+        level.id: [
+          for (final (i, d) in (_siteDays[level.id] ?? [(from: null, siteId: level.siteId)]).indexed)
+            (
+              siteId: d.siteId,
+              name: siteName?.call(d.siteId) ?? '',
+              from: d.from,
+              to: switch (_siteDays[level.id]?.elementAtOrNull(i + 1)?.from) {
+                final next? => DateTime(next.year, next.month, next.day - 1),
+                null => null,
+              },
+              takenOver: null,
+            ),
+        ],
+    },
+  );
 
   @override
   Future<List<Level>> fetchLevels(String workspaceId) async => levelsOf(workspaceId);
