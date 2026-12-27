@@ -35,9 +35,7 @@ comment on function public.same_person_reads(uuid, text) is
 
 create function public.same_person_hits(p_workspace uuid, p_facts jsonb, p_kind text default null, p_id uuid default null,
                                         p_reads jsonb default null, p_except uuid[] default '{}')
-returns jsonb language plpgsql stable security definer set search_path = public
--- no table is read whole for a question, whatever its statistics say
-set enable_seqscan = off as $fn$
+returns jsonb language plpgsql stable security definer set search_path = public as $fn$
 declare
   -- Asked as text so that no index of the workspace answers it: right after a file was loaded a table has no statistics, and the
   -- planner would read every record of the business and compare each instead of asking the index of the compared keys.
