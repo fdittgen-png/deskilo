@@ -30,6 +30,7 @@ import 'demo_studio_activities.dart';
 import 'demo_studio_course.dart';
 import 'demo_studio_history_seed.dart';
 import 'demo_studio_leaders.dart';
+import 'demo_two_records_seed.dart' show demoTwiceAtDeskId, demoTwiceBoughtDaysAgo;
 
 export 'demo_session_facts.dart'; // the booked dates, the setup evidence and whom the engagements name
 
@@ -600,10 +601,23 @@ SessionProductKind? demoStudioKindOf(DemoStudioSaleKind kind) => switch (kind) {
   DemoStudioSaleKind.single => null,
 };
 
+/// The ten-class card of the person who stands twice in the reference business: four classes used, one a week, six left.
+HeldEntitlement _passAtDesk(DateTime today) {
+  DateTime day(int offset) => DateTime(today.year, today.month, today.day + offset);
+  return HeldEntitlement(
+    id: 'demo-held-ten-delorme', kind: SessionProductKind.sessionPass, name: DemoNames.of(DemoName.tenClassCard),
+    state: HeldState.active, validFrom: day(-demoTwiceBoughtDaysAgo), validUntil: day(179 - demoTwiceBoughtDaysAgo),
+    sessions: 10, sessionsLeft: 6, uses: [
+      for (var week = 1; week <= 4; week++) HeldUse(id: '${_rosterUse}delorme-$week', day: day(-7 * week)),
+    ],
+  );
+}
+
 /// What [memberId] holds on [today] when the Demo starts. The clients on the rosters hold what the desk's table says of
 /// them and what paid their places there; the studio's other customers, those made at the desk and those of the invoices
 /// ([made]) among them, hold nothing yet; everybody else holds what the Demo's person does ([demoSessionHoldings]).
 List<HeldEntitlement> demoHeldBy(String memberId, DateTime today, {bool made = false}) {
+  if (memberId == demoTwiceAtDeskId) return [_passAtDesk(today)];
   if (made || memberId.startsWith('brighton-customer-')) return const [];
   if (!memberId.startsWith(_rosterMember)) return demoSessionHoldings(today).entitlements;
   DateTime day(int offset) => DateTime(today.year, today.month, today.day + offset);

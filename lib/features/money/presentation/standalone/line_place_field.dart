@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/state/settled_value.dart';
 import '../../providers/money_workspace_seam.dart' show currentWorkspaceProvider;
 import '../widgets/building_place_fields.dart';
 import 'line_asks.dart';
@@ -27,7 +28,7 @@ class LinePlaceField extends ConsumerWidget {
     return BuildingPlaceFields(
       key: ValueKey('standalone-line-$index-place'),
       keyPrefix: 'standalone-line-$index-place',
-      home: ref.watch(currentWorkspaceProvider).value?.countryCode ?? '',
+      home: ref.watch(currentWorkspaceProvider).settled?.countryCode ?? '',
       country: form.placeCountry,
       customerOwes: form.placeVatReviewed,
       countryError: form.ask(l, StandaloneLineFact.placeCountry),

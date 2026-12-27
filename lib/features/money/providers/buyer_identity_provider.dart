@@ -15,7 +15,7 @@ final buyerIdentityProvider = FutureProvider.autoDispose.family<({String address
   ref,
   memberId,
 ) => readToEnd(ref, () async {
-  final member = (await ref.watch(workspaceMembersProvider.future)).where((m) => m.id == memberId).firstOrNull;
+  final member = (await ref.watch(workspaceMembersProvider.future)).withJoined.where((m) => m.id == memberId).firstOrNull;
   if (member == null) return null;
   var identity = member.managedIdentity;
   if (member.userId.isNotEmpty) {

@@ -3696,7 +3696,7 @@ Ist die Verknüpfung einer Lehrkraft mit ihrem Unternehmen bestätigt, können S
 
 Wählen Sie **Kunden hinzufügen** und geben Sie eine Firma oder einen Namen, die Anschrift, das Land (jedes Land, aus einer Liste in Ihrer Sprache gewählt; hat das Land eine Liste von Regionen, wird auch die Region daraus gewählt), die USt-IdNr. und eine E-Mail-Adresse für die Rechnung an. Ein neuer Kunde beginnt mit Ihrem eigenen Land, und nur der Name ist Pflicht: Was eine Rechnung darüber hinaus braucht, wird beim Erstellen der Rechnung gefragt. Ist **USt-IdNr.-Prüfung (VIES)** eingeschaltet, fragt **Mit der USt-IdNr. suchen** das Register der EU und trägt Namen und Anschrift ein, die es hat; Sie prüfen sie und können sie vor dem Speichern ändern. Eine selbst eingetippte Nummer wird nur auf ihre Form geprüft. **Abgerechnet als** (Unternehmen oder Privatperson) bestimmt die Pflichtangaben und die steuerliche Behandlung; nur wer Rechnungen ausstellen darf, kann es ändern. Wählen Sie einen Kunden, um seinen Datensatz zu öffnen, und dann **Bearbeiten**, um ihn zu ändern. Hat jemand anderes den Kunden seit dem Öffnen geändert, wird nichts gespeichert und Sie öffnen ihn erneut. Lässt sich die Liste nicht lesen, versuchen Sie es erneut, statt sie für leer zu halten. Eine Änderung schreibt nie eine bereits ausgestellte Rechnung um: Jede behält Namen und Anschrift, mit denen sie ausgestellt wurde. Ist der Kunde vielleicht schon hier, sagt es das Formular: [Wer schon hier ist](help:user.members.already-here).
 
-Ein versehentlich angelegter Kunde wird nie gelöscht: Öffnen Sie ihn und wählen Sie **Archivieren**. Nach einer Rückfrage ist er als **Archiviert** markiert und wird für kein neues Angebot, keinen neuen Auftrag und keine neue Rechnung mehr angeboten; bereits erstellte Dokumente nennen ihn weiter, und **Zurückholen** bietet ihn wieder an. Ein Mitglied, das eine Rechnungsidentität gewählt hat, steht in derselben Liste, markiert als **Mitglied**; seine Rechnungsidentität wird beim Mitglied geändert, nicht hier archiviert. Wer die Kunden nur lesen darf, öffnet jeden und liest alle Felder. Vorher nennt die Aufgabe die anderen Rollen, die die Person behält; siehe [Rollen hier](help:user.members.roles-here).
+Ein versehentlich angelegter Kunde wird nie gelöscht: Öffnen Sie ihn und wählen Sie **Archivieren**. Nach einer Rückfrage ist er als **Archiviert** markiert und wird für kein neues Angebot, keinen neuen Auftrag und keine neue Rechnung mehr angeboten; bereits erstellte Dokumente nennen ihn weiter, und **Zurückholen** bietet ihn wieder an. Ein Mitglied, das eine Rechnungsidentität gewählt hat, steht in derselben Liste, markiert als **Mitglied**; seine Rechnungsidentität wird beim Mitglied geändert, nicht hier archiviert. Wer die Kunden nur lesen darf, öffnet jeden und liest alle Felder. Vorher nennt die Aufgabe die anderen Rollen, die die Person behält; siehe [Rollen hier](help:user.members.roles-here). Ist ein Kunde doppelt vorhanden, können Sie die beiden Einträge zusammenführen: siehe [Zwei Einträge einer Person](help:user.members.two-records).
 
 **Ein Kunde wird Mitglied.** Öffnen Sie den Kunden und wählen Sie **Zum Mitglied machen** (dafür brauchen Sie das Recht, Kunden zu verwalten, und das Recht, Mitglieder zu verwalten): Er erscheint unter den Mitgliedern, und Nummer, Rechnungen, Karten und Buchungen bleiben. Hat jemand Zugang zu seinen Rechnungen, fragt die Seite, ob dieser Zugang bleibt oder endet; der Schritt lässt sich dort nicht zurücknehmen.
 
@@ -7210,7 +7210,7 @@ Sie legen eine Person oder Firma an, die Ihr Betrieb vielleicht schon kennt. Das
 
 **Gut zu wissen**
 
-- Es wird nichts zusammengeführt: Keine der beiden Schaltflächen legt zwei Einträge zusammen.
+- Es wird nichts zusammengeführt: Keine der beiden Schaltflächen legt zwei Einträge zusammen. Wie Sie zwei vorhandene Einträge zusammenführen, steht unter [Zwei Einträge einer Person](help:user.members.two-records).
 - Stimmt nur der Name überein, ist die Zeile klein und fragt nichts, denn viele Menschen heißen gleich. Nehmen Sie den Eintrag, wenn es der richtige ist, oder machen Sie einfach weiter.
 - Die Zeile hält Sie nie auf: Sie können auch ohne Antwort speichern.
 - Eine Firma, für die die Person vielleicht arbeitet, oder eine Person, die vielleicht Kontakt der Firma ist, wird nur genannt.
@@ -7238,6 +7238,7 @@ Sie möchten alles über eine Person auf einer Seite haben: wer sie ist, was sie
 - Ihre eigene Seite ist kürzer: Niemand kann sich selbst Rechte geben.
 - Ist die Seite für Ihren Space nicht eingeschaltet, erscheinen dieselben Aktionen in einer Liste, wenn Sie auf die Zeile tippen.
 - **Rollen hier** zeigt, was die Person für Ihren Betrieb ist, und lässt Sie eine Rolle hinzufügen; siehe [Rollen hier](help:user.members.roles-here). Geht ein Mitglied, erfahren die Mitgliederverwalter, welche Rollen ohne es bleiben.
+- **Doppelt vorhanden?** führt zwei Einträge derselben Person oder Firma zusammen; siehe [Zwei Einträge einer Person](help:user.members.two-records).
 
 **Siehe auch:** [Die Aktionen des Mitglieds](help:user.members.actions) · [Rollen und Mit-Inhaber](help:user.roles.matrix)
 
@@ -7263,6 +7264,49 @@ Eine Person kann für Ihren Betrieb mehreres zugleich sein: Mitglied, Kundschaft
 - Verlässt ein Mitglied den Space, bleibt der Datensatz der Lehrkraft bestehen, ist aber nicht mehr verknüpft.
 
 **Siehe auch:** [Eine Mitgliedschaft beenden](help:user.members.leaving) · [Beschäftigung und Beschäftigte](help:user.members.employment)
+
+### Zwei Einträge einer Person
+
+**Zielgruppe:** Administrator:in · Inhaber
+
+Dieselbe Person oder Firma steht zweimal in Ihren Listen, zum Beispiel als Mitglied und als Rechnungskunde. Sie möchten einen Eintrag, der alles zeigt, ohne dass sich ein Beleg ändert.
+
+**Schritte**
+
+1. Öffnen Sie einen der beiden: seine [Mitgliederseite](help:user.members.page) oder seinen Eintrag unter den [Rechnungskunden](help:user.money.customers.billing). Wählen Sie unter **Doppelt vorhanden?** die Schaltfläche **Mit einem anderen Eintrag zusammenführen**.
+2. Wählen Sie den zweiten Eintrag. Suchen können Sie unter Mitgliedern, ehemaligen Mitgliedern und Rechnungskunden; wer ein Wort des Namens teilt, steht oben.
+3. Lesen Sie **Worin sich die beiden unterscheiden**. Verglichen werden Name, Firma, Anschrift, Land, USt-IdNr., Registernummer, E-Mail-Adresse, Telefonnummer und Zahlungsart. Was Sie nicht lesen dürfen, wird genannt, aber nicht gezeigt.
+4. Wählen Sie unter **Welcher Eintrag bleibt?**. Dieser Eintrag behält seine eigenen Angaben. Der andere geht in ihm auf und behält seine Angaben ebenfalls: Nichts darin wird gelöscht.
+5. Lesen Sie **Was geschieht** und wählen Sie dann **Zusammenführen**. Der Eintrag, der bleibt, öffnet sich, mit einer Zeile für den, der in ihm aufgegangen ist.
+
+**Was wechselt.** Was noch bevorsteht, geht an den Eintrag, der bleibt: kommende Stunden, Kurse mit kommenden Stunden, Karten mit übrigen Stunden, laufende Abos, gebuchte Plätze, Entwürfe von Rechnungen, Angeboten und Aufträgen, dazu Kontaktpersonen, weitere Adressen und Artikelnummern.
+
+**Was beim alten Eintrag bleibt.** Ausgestellte Rechnungen, Zahlungen, aufgebrauchte Karten und vergangene Stunden bleiben, wo sie geschrieben wurden. Sie sehen sie zusammen mit denen des Eintrags, der bleibt, und sein offener Betrag zählt beide. Eine ausgestellte Rechnung wird nie umgeschrieben: Sie behält ihre Nummer, ihren Namen und ihre Anschrift. Eine Zahlung kann eine Rechnung jedes der beiden Einträge begleichen, aber [Rechnungen zu einer zusammenfassen](help:user.invoicing.settlement) nimmt immer nur die Rechnungen eines Eintrags.
+
+**Wenn es abgelehnt wird.** Die Seite nennt jeden Grund. Geht es andersherum, sagt sie das.
+
+- Sie haben zweimal denselben Eintrag gewählt oder einen, der für keine Person oder Firma steht: Wählen Sie einen anderen. Ist einer schon zusammengeführt, wählen Sie den Eintrag, in dem er aufging, oder trennen Sie ihn zuerst.
+- Beide haben eine eigene Anmeldung, einer der beiden unterrichtet hier oder einer ist hier angestellt: Die beiden bleiben getrennt.
+- Der Eintrag, der aufgeht, hat die Anmeldung oder ist Mitglied: Lassen Sie diesen Eintrag bleiben. Eine Mitgliedschaft können Sie auch zuerst beenden.
+- Der Eintrag, der aufgeht, hat eine Rolle mit Rechten: Nehmen Sie zuerst die Rolle weg.
+- Einer ist Ihr eigener Eintrag, hat Klientenakten, die Sie nicht lesen dürfen, oder Angaben, die Sie nicht sehen: Bitten Sie jemanden, der es darf.
+- Die USt-IdNr. oder die Registernummern sind verschieden: Berichtigen Sie die falsche in ihrem Eintrag.
+- Das eine ist eine Person, das andere eine Firma: Sind sie dasselbe, tragen Sie die Firma in beiden Einträgen ein oder in keinem.
+- Beide sind mit einem Betrieb in DesKilo verbunden: Beenden Sie zuerst eine der beiden Verbindungen.
+- Beide sind in derselben Stunde gebucht, oder ein gebuchter Platz passt nicht zu den Buchungen des Eintrags, der bleibt: Stornieren Sie eine der beiden; einen Platz können Sie auch verlegen.
+- Beim Eintrag, der aufgeht, ist noch etwas offen: ein Auftrag, ein gesendetes oder angenommenes Angebot, Kosten auf keiner Rechnung, eine Anfrage, die auf eine Entscheidung wartet, eine laufende Zahlung oder ein für einen kommenden Tag gemieteter Raum. Schließen Sie das zuerst ab.
+- Etwas muss von Gesetzes wegen unverändert bleiben: Diese Sperre muss zuerst enden.
+- Die App hat keine Worte für den Grund: Aktualisieren Sie sie und sehen Sie noch einmal nach.
+
+**Wieder trennen.** Wählen Sie beim Eintrag, der bleibt, in der Zeile der Zusammenführung **Wieder trennen**. Der andere wird wieder ein eigener Eintrag, und was gewechselt hat, geht an ihn zurück. Was Sie seither beim Eintrag, der bleibt, hinzugefügt haben, bleibt dort. Wurde etwas davon benutzt oder geändert, zum Beispiel eine Karte, bleiben die beiden zusammengeführt, und die Seite nennt es.
+
+**Gut zu wissen**
+
+- **Rechnungskunden** muss eingeschaltet sein, und Sie brauchen die Rechte **Mitglieder verwalten** und **Rechnungskunden verwalten**. Wer nur Mitglieder verwaltet, sieht die Zusammenführungen, kann sie aber nicht ändern.
+- Keine Anmeldung, keine Rolle und kein Zugang geht auf den anderen Eintrag über. Hatte jemand [Zugang zu den Rechnungen](help:user.money.customers.access) des Eintrags, der aufgeht, endet dieser Zugang, und das Trennen bringt ihn nicht zurück.
+- Der aufgegangene Eintrag wird in Listen und Suchen nicht mehr angeboten. Ein alter Link zu ihm sagt, dass er aufgegangen ist, und **Zu diesem Eintrag** öffnet den, der bleibt.
+
+**Siehe auch:** [Rollen hier](help:user.members.roles-here) · [Rechnungskunden](help:user.money.customers.billing) · [Eine Mitgliedschaft beenden](help:user.members.leaving)
 
 ### Die Aktionen des Mitglieds
 

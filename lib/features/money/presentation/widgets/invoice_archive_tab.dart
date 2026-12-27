@@ -7,6 +7,8 @@ import '../../../../core/i18n/app_format.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/l10n/customer_name_text.dart';
+import '../../../../core/parties/joined_records.dart';
+import '../../../../core/state/settled_value.dart';
 import '../../../../core/text/collation.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/async_read_body.dart';
@@ -153,10 +155,9 @@ class _InvoiceArchiveTabState extends ConsumerState<InvoiceArchiveTab> {
     // Filter options come from the ARCHIVE itself: member names are the
     // invoices' snapshots (departed members keep working), periods the
     // distinct issued months.
-    final memberOptions = <String, String>{};
-    for (final invoice in invoices) {
-      memberOptions.putIfAbsent(invoice.memberId, () => invoice.memberName);
-    }
+    // Two joined records are one customer to filter by, under the name of the one that stays.
+    final joined = ref.watch(joinedRecordsProvider).settled ?? JoinedRecords.none; // empty-ok: each record is one to filter by until it answers
+    final memberOptions = _customersOf(invoices, joined);
     final periodOptions = {
       for (final invoice in invoices) ?invoice.period,
     }.toList()
@@ -184,7 +185,7 @@ class _InvoiceArchiveTabState extends ConsumerState<InvoiceArchiveTab> {
                     !(_hideVoided && invoice.isVoided)
                 : !invoice.isVoided) &&
             (_filterMemberId == null ||
-                invoice.memberId == _filterMemberId) &&
+                joined.keptOf(invoice.memberId) == _filterMemberId) &&
             (_filterPeriod == null || invoice.period == _filterPeriod))
           invoice,
     ]..sort((a, b) => switch (_sort) {
@@ -451,3 +452,11 @@ class _ArchiveLayout extends StatelessWidget {
     ]),
   );
 }
+
+/// The customers [invoices] can be filtered by, each once, under the name on a document of the record that stays of
+/// [joined] ones; where it has none, under the name of the joined one.
+Map<String, String> _customersOf(List<Invoice> invoices, JoinedRecords joined) => {
+  for (final i in invoices.reversed) joined.keptOf(i.memberId): i.memberName,
+  for (final i in invoices.reversed)
+    if (!joined.isJoined(i.memberId)) i.memberId: i.memberName,
+};

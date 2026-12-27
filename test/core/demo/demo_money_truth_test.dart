@@ -9,6 +9,7 @@
 import 'package:deskilo/core/demo/demo_fixture.dart';
 import 'package:deskilo/core/demo/demo_scope.dart';
 import 'package:deskilo/core/demo/demo_space_ids.dart';
+import 'package:deskilo/core/demo/seed/demo_billing_customer_seed.dart';
 import 'package:deskilo/features/money/domain/billing_rules.dart';
 import 'package:deskilo/features/money/domain/purchase.dart';
 import 'package:deskilo/features/money/providers/purchase_providers.dart';
@@ -35,6 +36,8 @@ void main() {
       final members = {
         space.home.myMember.id,
         ...space.home.otherMembers.map((m) => m.id),
+        // a customer who is no member is invoiced too
+        ...demoBillingCustomerIds,
       };
       final money = space.money;
       expect(money.invoices, isNotEmpty);

@@ -10,6 +10,7 @@ import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:flutter/foundation.dart' show visibleForTesting;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../../core/parties/joined_records.dart';
 import '../../../../core/time/clock.dart';
 import '../../../events/providers/decidable_requests_provider.dart';
 import '../../application/receivables.dart';
@@ -24,7 +25,7 @@ import '../../providers/billing_run_overview_providers.dart';
 import '../../providers/credit_move_providers.dart';
 import '../../providers/customer_statement_providers.dart';
 import '../../providers/money_providers.dart';
-import '../../providers/money_workspace_seam.dart' show currentWorkspaceProvider;
+import '../../providers/money_workspace_seam.dart' show currentWorkspaceProvider, joinedRecordsProvider, workspaceMembersProvider;
 import '../../providers/pay_back_providers.dart';
 import '../../providers/rental_charge_providers.dart';
 import '../widgets/invoice_journey_view.dart';
@@ -56,6 +57,7 @@ final invoicingReaderProvider = Provider.autoDispose<ReceivablesReader>((ref) {
     fold: ref
         .watch(enabledFeaturesSyncProvider)
         .contains(WorkspaceFeature.settlementFold),
+    joined: ref.watch(joinedRecordsProvider).value ?? JoinedRecords.none, // empty-ok: no receivable is built before it answered (below)
   );
 });
 
@@ -75,6 +77,7 @@ final invoicingReceivablesProvider = Provider.autoDispose<List<Receivable>?>((
     ref.watch(eventsProvider),
     // #3742 — the business's reminder rules, never their defaults.
     ref.watch(dunningRulesProvider),
+    ref.watch(joinedRecordsProvider),
   ];
   if (statuses.any((r) => !r.hasValue)) return null;
   return switch (ref.watch(shownInvoicesProvider).value) {
@@ -90,7 +93,8 @@ final invoicingFailedSourcesProvider =
     Provider.autoDispose<Set<InvoicingSource>>(
       (ref) => {
         // #4414 kept: the failed sources, each named by the source banner
-        if (ref.watch(shownInvoicesProvider).hasError) InvoicingSource.invoices,
+        if (ref.watch(shownInvoicesProvider).hasError || ref.watch(joinedRecordsProvider).hasError)
+          InvoicingSource.invoices,
         // #4414 kept: as above
         if (ref.watch(invoiceMatchesProvider).hasError) InvoicingSource.matches,
         // #4414 kept: as above
@@ -120,6 +124,7 @@ final invoicingStatusesWaitingProvider = Provider.autoDispose<bool>(
     ref.watch(invoiceTransmissionsProvider),
     ref.watch(eventsProvider),
     ref.watch(dunningRulesProvider),
+    ref.watch(joinedRecordsProvider),
   ].any((r) => !r.hasValue && !r.hasError), // #4414 kept: still reading
 );
 
@@ -141,7 +146,9 @@ final invoicingListReadProvider = Provider.autoDispose<bool>(
 /// Reads [source] again.
 void retryInvoicingSource(WidgetRef ref, InvoicingSource source) =>
     switch (source) {
-      InvoicingSource.invoices => ref.invalidate(invoicesProvider),
+      InvoicingSource.invoices =>
+        // #4414 kept: the same source stands for the members when it is they who did not answer
+        ref.invalidate(ref.read(joinedRecordsProvider).hasError ? workspaceMembersProvider : invoicesProvider),
       InvoicingSource.matches => ref.invalidate(invoiceMatchesProvider),
       InvoicingSource.reminders => ref.invalidate(invoiceRemindersProvider),
       InvoicingSource.holds => ref.invalidate(dunningHoldsProvider),
@@ -209,6 +216,7 @@ final unassignedMoneyProvider = FutureProvider.autoDispose<UnassignedMoney>((
   final invoicesRead = ref.watch(shownInvoicesReadProvider);
   // A match writes junction rows: it refreshes this answer.
   final matchesRead = ref.watch(invoiceMatchesProvider.future);
+  final joinedRead = ref.watch(joinedRecordsProvider.future)..ignore();
   final invoices = await invoicesRead;
   await matchesRead;
   final use = await readPaymentUse(
@@ -218,12 +226,14 @@ final unassignedMoneyProvider = FutureProvider.autoDispose<UnassignedMoney>((
   );
   final ledger = await accounts.fetchWorkspaceLedger(id);
   refuseUnreadableLedger(id);
+  final joined = await joinedRead;
   return UnassignedMoney(
     currency: currency,
     paymentsOf: unassignedPaymentsByCustomer(
       ledger: ledger,
       use: use,
       invoices: invoices,
+      joined: joined,
     ),
   );
 }, name: 'unassignedMoneyProvider');

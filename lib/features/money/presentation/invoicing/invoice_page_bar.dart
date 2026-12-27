@@ -20,7 +20,7 @@ import '../../application/receivables.dart';
 import '../../application/unassigned_money.dart';
 import '../../providers/credit_move_providers.dart';
 import '../../providers/money_providers.dart';
-import '../../providers/money_workspace_seam.dart' show WorkspacePermission, myPermissionsProvider;
+import '../../providers/money_workspace_seam.dart' show WorkspacePermission, joinedRecordsProvider, myPermissionsProvider;
 import '../../providers/pay_back_providers.dart';
 import '../invoice_actions.dart';
 import '../widgets/invoice_detail_sheet.dart' as sheet show InvoiceAction;
@@ -139,9 +139,12 @@ class _InvoicePageBarState extends ConsumerState<InvoicePageBar> {
       message: 'match after confirmation failed',
       errorText: context.l10n.invoicePageMatchRefused,
       action: () async {
-        final ledger = await ref
-            .read(memberAccountQueriesProvider)
-            .fetchLedger(invoice.memberId);
+        final accounts = ref.read(memberAccountQueriesProvider);
+        final joined = await ref.read(joinedRecordsProvider.future);
+        final ledger = await accounts.fetchLedger(
+          invoice.memberId,
+          joined: joined.recordsOf(joined.keptOf(invoice.memberId)),
+        );
         // One definition of what is left of a payment, moved credits included.
         final use = await readPaymentUse(
           invoices: ref.read(invoiceQueriesProvider),
@@ -150,7 +153,7 @@ class _InvoicePageBarState extends ConsumerState<InvoicePageBar> {
         );
         final payment = confirmedPaymentFor(
           ledger,
-          customerId: invoice.memberId,
+          records: joined.recordsOf(joined.keptOf(invoice.memberId)),
           amountCents: amount,
           invoiceCurrency: invoice.currency,
           accountCurrency: business.currency,

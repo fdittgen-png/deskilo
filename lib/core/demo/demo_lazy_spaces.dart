@@ -27,6 +27,7 @@ import 'demo_spaces.dart';
 import 'demo_studio_space.dart';
 import 'demo_trade_city_space.dart';
 import 'demo_twin_space.dart';
+import 'seed/demo_billing_customer_seed.dart' show demoBillingCustomerIds;
 import 'seed/demo_member_numbers_seed.dart';
 import 'seed/demo_trade_city_seed.dart';
 
@@ -267,6 +268,7 @@ class DemoLazySpaces {
           plan: space(key).floorPlan,
           reservations: space(key).reservations,
           money: space(key).money,
+          customerIds: key == DemoSpaceKey.home ? demoBillingCustomerIds : const {},
         ),
   ];
 

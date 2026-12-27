@@ -26360,6 +26360,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get helpTopicTrace => 'Le journal';
 
   @override
+  String get helpTopicTwoRecords => 'Deux fiches d’une même personne';
+
+  @override
   String get helpTopicVat => 'TVA';
 
   @override
@@ -48898,6 +48901,424 @@ class AppLocalizationsFr extends AppLocalizations {
   String get recordHoldsTitle => 'Conservations imposées';
 
   @override
+  String recordJoinAccessEnds(String name) {
+    return 'Si quelqu’un avait accès aux factures de $name, cet accès prend fin.';
+  }
+
+  @override
+  String get recordJoinChanged =>
+      'L’une des fiches a été modifiée entre-temps. Voici leur état actuel : vérifiez-les et réunissez-les à nouveau.';
+
+  @override
+  String get recordJoinChooseOther => 'Choisir une autre fiche';
+
+  @override
+  String recordJoinChooseTitle(String name) {
+    return 'Quelle fiche est aussi $name ?';
+  }
+
+  @override
+  String get recordJoinDiffers => 'Ce qui diffère entre les deux';
+
+  @override
+  String get recordJoinDo => 'Réunir';
+
+  @override
+  String recordJoinDone(String goes, String stays, String moved) {
+    return '$goes a été intégrée à $stays. $moved';
+  }
+
+  @override
+  String get recordJoinEmpty => 'non indiqué';
+
+  @override
+  String get recordJoinFormerMember => 'Ancien membre';
+
+  @override
+  String get recordJoinHeading => 'En double ?';
+
+  @override
+  String get recordJoinHint =>
+      'Si la même personne ou société a deux fiches, réunissez-les en une seule.';
+
+  @override
+  String get recordJoinIntro =>
+      'Une fiche reste, l’autre y est intégrée. La fiche qui reste garde ses propres données. Vous pouvez séparer les deux tant que rien de ce qui a été déplacé n’a servi.';
+
+  @override
+  String get recordJoinInvoicesNotShown =>
+      'Les factures restent telles qu’elles ont été émises. Leur nombre n’est pas visible pour vous.';
+
+  @override
+  String recordJoinInvoicesStay(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other:
+          '$n factures restent telles qu’elles ont été émises et apparaissent avec la fiche qui reste.',
+      one:
+          '$n facture reste telle qu’elle a été émise et apparaît avec la fiche qui reste.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String recordJoinKindAddresses(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n autres adresses',
+      one: '$n autre adresse',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String recordJoinKindBookings(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n cours à venir',
+      one: '$n cours à venir',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String recordJoinKindContacts(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n contacts',
+      one: '$n contact',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String recordJoinKindCourses(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n cycles de cours',
+      one: '$n cycle de cours',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String recordJoinKindDrafts(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n brouillons de facture',
+      one: '$n brouillon de facture',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String recordJoinKindItemCodes(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n codes article',
+      one: '$n code article',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String recordJoinKindOrderDrafts(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n brouillons de commande',
+      one: '$n brouillon de commande',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String recordJoinKindOther(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n autres éléments',
+      one: '$n autre élément',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String recordJoinKindPasses(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n cartes',
+      one: '$n carte',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String recordJoinKindPlaces(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n places réservées',
+      one: '$n place réservée',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String recordJoinKindQuoteDrafts(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n brouillons de devis',
+      one: '$n brouillon de devis',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String recordJoinKindSubscriptions(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n abonnements',
+      one: '$n abonnement',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String recordJoinMore(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n autres fiches correspondent. Saisissez davantage du nom.',
+      one: '$n autre fiche correspond. Saisissez davantage du nom.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String recordJoinMoves(String what, int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$what : transfert vers la fiche qui reste.',
+      one: '$what : transfert vers la fiche qui reste.',
+      zero: 'Rien n’est à transférer.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get recordJoinMovesNothing => 'Rien n’est à transférer.';
+
+  @override
+  String get recordJoinNoAnswer =>
+      'Aucune réponse n’est arrivée. Réessayez : cela ne se fera qu’une fois.';
+
+  @override
+  String get recordJoinNoMatch => 'Aucune autre fiche ne correspond.';
+
+  @override
+  String get recordJoinNotDone => 'Rien n’a été modifié.';
+
+  @override
+  String recordJoinNotShown(String fields) {
+    return 'Non visible pour vous : $fields. Les deux peuvent y différer.';
+  }
+
+  @override
+  String recordJoinNumber(String number) {
+    return 'N° $number';
+  }
+
+  @override
+  String get recordJoinOpen => 'Réunir avec une autre fiche';
+
+  @override
+  String recordJoinOpenAmount(String amounts) {
+    return 'Encore dû sur cette fiche : $amounts.';
+  }
+
+  @override
+  String recordJoinOtherWay(String name) {
+    return 'C’est possible si $name reste.';
+  }
+
+  @override
+  String recordJoinPastClasses(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n cours passés restent avec la fiche intégrée.',
+      one: '$n cours passé reste avec la fiche intégrée.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get recordJoinReasonBothBooked =>
+      'Les deux sont inscrites au même cours. Annulez l’une des deux réservations.';
+
+  @override
+  String get recordJoinReasonBothLinked =>
+      'Les deux sont liées à une entreprise dans DesKilo. Mettez d’abord fin à l’une des deux liaisons.';
+
+  @override
+  String get recordJoinReasonBothLogin =>
+      'Les deux ont leur propre connexion. Deux connexions ne peuvent pas devenir une seule : les fiches restent séparées.';
+
+  @override
+  String get recordJoinReasonClientRecord =>
+      'L’une des deux a des dossiers que vous ne pouvez pas lire. Demandez à une personne qui y a droit.';
+
+  @override
+  String get recordJoinReasonDecisionOpen =>
+      'Une demande de la fiche intégrée attend une décision. Décidez-la d’abord.';
+
+  @override
+  String get recordJoinReasonDetailsNotSeen =>
+      'Vous ne voyez pas toutes les données à comparer. Demandez à une personne qui voit les deux fiches en entier.';
+
+  @override
+  String get recordJoinReasonHireOpen =>
+      'La fiche intégrée a loué une salle pour un jour à venir. Attendez que ce soit passé, ou annulez la location.';
+
+  @override
+  String get recordJoinReasonJoined =>
+      'L’une des deux est déjà réunie avec une autre fiche. Choisissez la fiche qui l’a intégrée, ou séparez-la d’abord.';
+
+  @override
+  String get recordJoinReasonLegalHold =>
+      'Un élément de l’une des fiches doit légalement rester inchangé. Cette obligation doit d’abord prendre fin.';
+
+  @override
+  String get recordJoinReasonLegalId =>
+      'Les numéros d’immatriculation diffèrent. Si l’un est faux, corrigez-le sur sa fiche.';
+
+  @override
+  String get recordJoinReasonLoginGoes =>
+      'La fiche intégrée possède la connexion. Faites rester cette fiche.';
+
+  @override
+  String get recordJoinReasonMemberGoes =>
+      'La fiche intégrée est celle d’un membre. Faites-la rester, ou mettez d’abord fin à l’adhésion.';
+
+  @override
+  String get recordJoinReasonNobody =>
+      'L’une des deux ne représente ni personne ni société. Choisissez une autre fiche.';
+
+  @override
+  String get recordJoinReasonOrderOpen =>
+      'La fiche intégrée a une commande en cours. Terminez-la ou annulez-la d’abord.';
+
+  @override
+  String get recordJoinReasonOther =>
+      'Quelque chose s’y oppose que cette application ne sait pas nommer. Mettez-la à jour et regardez à nouveau.';
+
+  @override
+  String get recordJoinReasonOwnRecord =>
+      'L’une des deux est votre propre fiche. Demandez à une autre personne qui gère les membres et les clients.';
+
+  @override
+  String get recordJoinReasonPaymentOpen =>
+      'Un paiement de la fiche intégrée est en cours. Attendez qu’il soit terminé.';
+
+  @override
+  String get recordJoinReasonPersonAndCompany =>
+      'L’une est une personne, l’autre une société. Si c’est la même, indiquez la société sur les deux fiches ou sur aucune.';
+
+  @override
+  String get recordJoinReasonPlaceBooked =>
+      'Une place réservée ne va pas avec les réservations de la fiche qui reste. Déplacez ou annulez l’une d’elles.';
+
+  @override
+  String get recordJoinReasonQuoteOpen =>
+      'La fiche intégrée a un devis envoyé ou accepté. Réglez-le d’abord.';
+
+  @override
+  String get recordJoinReasonSameRecord =>
+      'C’est deux fois la même fiche. Choisissez-en une autre.';
+
+  @override
+  String get recordJoinReasonTeaches =>
+      'L’une des deux enseigne ici, avec des accords et des honoraires à ce nom. Les fiches restent séparées.';
+
+  @override
+  String get recordJoinReasonUnbilled =>
+      'La fiche intégrée a des frais qui ne figurent encore sur aucune facture. Facturez-les d’abord.';
+
+  @override
+  String get recordJoinReasonVatId =>
+      'Les numéros de TVA diffèrent. Si l’un est faux, corrigez-le sur sa fiche.';
+
+  @override
+  String get recordJoinReasonWorksHere =>
+      'L’une des deux est salariée ici, ou la fiche intégrée a un rôle avec des droits. Retirez d’abord le rôle ; un emploi ne peut pas être transféré.';
+
+  @override
+  String recordJoinRefused(String name) {
+    return '$name ne peut pas rester pour l’instant :';
+  }
+
+  @override
+  String get recordJoinSame => 'Les deux fiches contiennent les mêmes données.';
+
+  @override
+  String get recordJoinSearch => 'Chercher par nom ou numéro';
+
+  @override
+  String get recordJoinTitle => 'Réunir deux fiches';
+
+  @override
+  String recordJoinUsed(String table) {
+    String _temp0 = intl.Intl.selectLogic(table, {
+      'session_entitlements': 'une carte',
+      'session_bookings': 'une réservation de cours',
+      'session_enrolments': 'un cycle de cours',
+      'session_subscriptions': 'un abonnement',
+      'reservations': 'une place réservée',
+      'standalone_invoice_drafts': 'un brouillon de facture',
+      'customer_quotes': 'un devis',
+      'customer_orders': 'une commande',
+      'customer_contacts': 'un contact',
+      'customer_addresses': 'une adresse',
+      'customer_item_codes': 'un code article',
+      'other': 'un autre élément',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get recordJoinWhatHappens => 'Ce qui se passe';
+
+  @override
+  String get recordJoinWhoStays => 'Quelle fiche reste ?';
+
+  @override
+  String recordJoinedLine(String name) {
+    return '$name a été intégrée à cette fiche';
+  }
+
+  @override
+  String recordJoinedOn(String day) {
+    return 'Réunies le $day';
+  }
+
+  @override
+  String recordJoinedOnBy(String day, String who) {
+    return 'Réunies le $day par $who';
+  }
+
+  @override
   String get recordPolicyChanged =>
       'Quelqu’un a modifié ce dossier entre-temps : aucune politique n’a été choisie. La page le montre maintenant tel qu’il est.';
 
@@ -48949,6 +49370,46 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get recordPolicySays =>
       'Choisir une politique n’élimine rien. Dès lors, c’est elle qui dit quand le dossier est échu.';
+
+  @override
+  String get recordSeparate => 'Séparer à nouveau';
+
+  @override
+  String get recordSeparateAlready => 'Les deux ont déjà été séparées.';
+
+  @override
+  String recordSeparateAsk(String name) {
+    return '$name redevient une fiche à part, et ce qui a été transféré y retourne.';
+  }
+
+  @override
+  String get recordSeparateBusy =>
+      'Quelqu’un modifie l’une des fiches en ce moment. Réessayez dans un instant.';
+
+  @override
+  String recordSeparateUsed(String list) {
+    return 'Les deux restent réunies, car ceci a servi ou a changé depuis : $list.';
+  }
+
+  @override
+  String recordSeparated(String name) {
+    return '$name est à nouveau une fiche à part.';
+  }
+
+  @override
+  String recordWentInto(String name) {
+    return 'Cette fiche a été réunie avec $name';
+  }
+
+  @override
+  String get recordWentIntoHint =>
+      'Vous y trouverez tout ce qui concerne les deux.';
+
+  @override
+  String get recordWentIntoOpen => 'Aller à cette fiche';
+
+  @override
+  String get recordWentIntoOther => 'Cette fiche a été réunie avec une autre';
 
   @override
   String get recordedPaymentsColMatched => 'Rapproché le';

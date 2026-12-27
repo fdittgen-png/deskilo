@@ -8,6 +8,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/i18n/format_controller.dart';
 import '../../../core/l10n/context_l10n.dart';
+import '../../../core/state/settled_value.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/ui/async_read_body.dart';
 import '../../../core/ui/dropdown_field.dart';
@@ -134,7 +135,7 @@ class _ProjectMoreFieldsState extends ConsumerState<ProjectMoreFields> {
     key: const ValueKey('project-field-place-country'),
     keyPrefix: 'project-place',
     fieldKey: ProjectField.placeCountry,
-    home: ref.watch(currentWorkspaceProvider).value?.countryCode ?? '',
+    home: ref.watch(currentWorkspaceProvider).settled?.countryCode ?? '',
     country: widget.editor.placeCountry,
     customerOwes: widget.editor.placeVatReviewed,
     onChanged: (country, {required owes}) {

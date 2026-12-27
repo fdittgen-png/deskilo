@@ -7,6 +7,7 @@
 // it went; a credit note is a refund the business owes (or has paid out).
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 
+import '../../../../core/parties/joined_records.dart';
 import '../../application/receivables.dart';
 import '../../domain/dunning.dart';
 import '../../domain/einvoice_gateway.dart';
@@ -39,7 +40,11 @@ class ReceivablesReader {
     this.payBackWaits,
     this.mayDecide,
     this.fold = true,
+    this.joined = JoinedRecords.none,
   });
+
+  /// The joined records: an invoice of one counts with the record that stays.
+  final JoinedRecords joined;
 
   final Map<String, InvoiceMatch> matches;
   final Map<String, ({int count, DateTime last})> reminders;
@@ -109,7 +114,7 @@ class ReceivablesReader {
     final declaration = declared ? waitingPayment : null;
     return Receivable(
       invoiceId: invoice.id,
-      customerId: invoice.memberId,
+      customerId: joined.keptOf(invoice.memberId),
       customerName: invoice.memberName,
       number: invoice.number,
       currency: invoice.currency,

@@ -235,7 +235,7 @@ Future<({WorkspaceExportDetails details, int unreadable})>
     events: const [],
     decisions: const {},
     invoices: await invoices.fetchInvoices(workspace.id),
-    members: await ref.read(workspaceMembersProvider.future),
+    members: (await ref.read(workspaceMembersProvider.future)).withJoined,
     reservations: bookings.rows,
     invoiceMatches: await invoices.fetchInvoiceMatches(workspace.id),
   ));

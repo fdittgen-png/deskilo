@@ -10,6 +10,7 @@ import 'package:deskilo/core/demo/data/reservation_repository.dart';
 import 'package:deskilo/core/demo/data/workspace_repository.dart';
 import 'package:deskilo/core/demo/demo_dataset.dart';
 import 'package:deskilo/core/demo/demo_fixture.dart';
+import 'package:deskilo/core/demo/seed/demo_billing_customer_seed.dart';
 import 'package:deskilo/core/demo/seed/demo_newcomers_seed.dart';
 import 'package:deskilo/features/plan/domain/seat.dart';
 import 'package:deskilo/features/reservations/domain/reservation.dart';
@@ -37,8 +38,9 @@ void main() {
       expect(memberIds, contains(reservation.memberId),
           reason: 'a booking by nobody');
     }
+    // an invoice may be of a customer who is no member; a booking never is
     for (final invoice in fixture.money.invoices) {
-      expect(memberIds, contains(invoice.memberId),
+      expect({...memberIds, ...demoBillingCustomerIds}, contains(invoice.memberId),
           reason: 'a bill for nobody');
     }
     // The story: the person with the open invoice is the one whose
