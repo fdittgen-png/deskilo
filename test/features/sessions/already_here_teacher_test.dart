@@ -5,6 +5,7 @@ import 'dart:async';
 
 import 'package:deskilo/core/people/same_person.dart';
 import 'package:deskilo/core/people/same_person_port_provider.dart';
+import 'package:deskilo/features/sessions/presentation/practitioner_hours_fields.dart';
 import 'package:deskilo/features/sessions/presentation/session_practitioners_screen.dart';
 import 'package:deskilo/features/sessions/providers/session_providers.dart';
 import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
@@ -54,6 +55,7 @@ void main() {
     );
     await tester.pumpAndSettle();
     await pressKey(tester, 'session-practitioner-add');
+    expect(find.byType(PractitionerHoursFields), findsOneWidget);
   }
 
   Future<List<SessionPractitioner>> teachers() => resources.practitioners('ws-1');

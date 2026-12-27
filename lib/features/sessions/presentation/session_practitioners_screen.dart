@@ -205,14 +205,19 @@ abstract final class _Editor {
     final engagements = PractitionerEngagementsDraft();
     // #4910 -- the sheet reads and saves through the app's providers, not the page under it, which may be built again.
     final scope = ProviderScope.containerOf(context, listen: false);
-    PractitionerDraft entered() => PractitionerDraft(
-      displayName: fields.text('practitionerName').trim(),
-      publicLines: fields.text('practitionerLines').trim(),
-      serviceIds: given,
-      hours: hours.weekly,
-      exceptions: hours.exceptions,
-      travelMinutes: _travelOf(fields),
-    );
+    PractitionerDraft entered() {
+      final travel = _travelOf(fields);
+      return PractitionerDraft(
+        displayName: fields.text('practitionerName').trim(),
+        publicLines: fields.text('practitionerLines').trim(),
+        serviceIds: given,
+        hours: hours.weekly,
+        exceptions: hours.exceptions,
+        travelMinutes: travel == (held?.travelMinutes ?? 0) ? null : travel,
+        engagements: engagements.changes,
+      );
+    }
+
     // how the page goes on once the sheet is closed for somebody who is here
     Future<void> Function()? goOn;
     final here = held != null
@@ -222,11 +227,8 @@ abstract final class _Editor {
             workspaceId: workspaceId,
             about: member?.id,
             facts: () => PersonFacts(name: fields.text('practitionerName'), isPerson: true),
-            take: (hit) {
-              final next = member == null ? _with(context, ref, workspaceId, hit, entered) : null;
-              if (next == null) return null;
-              return () => goOn = next();
-            },
+            take: (hit) =>
+                member == null ? _with(context, ref, workspaceId, hit, entered, (next) => goOn = next) : null,
             leaves: true,
           );
     await showAppFormSheet(
@@ -241,23 +243,11 @@ abstract final class _Editor {
           hours.dispose();
         },
         validate: () => _problems(l10n, fields, hours),
-        onSubmit: () => linking.run(scope, here: here, () {
-          final travel = _travelOf(fields);
-          return commands.savePractitioner(
-            workspaceId,
-            PractitionerDraft(
-              displayName: fields.text('practitionerName').trim(),
-              publicLines: fields.text('practitionerLines').trim(),
-              serviceIds: given,
-              hours: hours.weekly,
-              exceptions: hours.exceptions,
-              travelMinutes: travel == (held?.travelMinutes ?? 0) ? null : travel,
-              engagements: engagements.changes,
-            ),
-            id: held?.id,
-            expectedRevision: revision,
-          );
-        }),
+        onSubmit: () => linking.run(
+          scope,
+          here: here,
+          () => commands.savePractitioner(workspaceId, entered(), id: held?.id, expectedRevision: revision),
+        ),
         builder: (context, refresh) => [
           AppTextField(
             key: const ValueKey('session-practitioner-name'),
@@ -333,13 +323,15 @@ abstract final class _Editor {
   }
 
   /// How the sheet of a new teacher goes on with [hit]: the teacher who is here is opened, and a member gets the sheet for
-  /// themselves with what was [entered]; null for whom the reader cannot make a teacher.
-  static Future<void> Function() Function()? _with(
+  /// themselves with what was [entered], each handed to [goOn] for when this one is closed; null for whom the reader cannot
+  /// make a teacher.
+  static VoidCallback? _with(
     BuildContext context,
     WidgetRef ref,
     String workspaceId,
     PersonHit hit,
     PractitionerDraft Function() entered,
+    ValueChanged<Future<void> Function()> goOn,
   ) {
     switch (hit.kind) {
       case PersonHitKind.teacher:
@@ -348,14 +340,14 @@ abstract final class _Editor {
           AsyncData(:final value) => value.where((p) => p.id == hit.id && !p.retired).firstOrNull,
           _ => null,
         };
-        return teacher == null ? null : () => () => open(context, ref, workspaceId, teacher);
+        return teacher == null ? null : () => goOn(() => open(context, ref, workspaceId, teacher));
       case PersonHitKind.member
           when !hit.roles.contains('teacher') &&
               ref.read(myPermissionsProvider).contains(WorkspacePermission.manageMembers):
         return () {
           // read before the sheet lets go of its fields
           final typed = entered();
-          return () => open(context, ref, workspaceId, null, member: (id: hit.id, name: hit.name), typed: typed);
+          goOn(() => open(context, ref, workspaceId, null, member: (id: hit.id, name: hit.name), typed: typed));
         };
       default:
         return null;

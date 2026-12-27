@@ -23,7 +23,9 @@ import 'same_person_port_provider.dart';
 /// The question of one open form: what it holds is compared each time a field is left, and what the person answered is
 /// kept until the form saved its record.
 class AlreadyHere extends ChangeNotifier {
-  AlreadyHere({required this.port, required this.workspaceId, required this.facts, required this.take, this.about, this.leaves = false, this.filmed}) {
+  AlreadyHere({required this.port, required this.workspaceId, required this.facts, required this.take, ({String? about, bool leaves}) form = (about: null, leaves: false), this.filmed})
+    : about = form.about,
+      leaves = form.leaves {
     // what the form opened with was not typed here: it is no reason to ask
     _asked = facts().key;
     FocusManager.instance.addListener(_left);
@@ -42,8 +44,7 @@ class AlreadyHere extends ChangeNotifier {
          workspaceId: workspaceId,
          facts: facts,
          take: take,
-         about: about,
-         leaves: leaves,
+         form: (about: about, leaves: leaves),
          filmed: () => scope.read(recordingPrivacyProvider),
        );
 

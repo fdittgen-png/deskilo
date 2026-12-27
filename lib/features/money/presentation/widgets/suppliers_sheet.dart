@@ -108,7 +108,6 @@ class SuppliersView extends ConsumerWidget {
         byCode: byCode.ask,
       ),
       compared: compared,
-      askIn: workspaceId,
       onSave: (draft) => command.save(workspaceId, draft),
     );
     if (result == null || !context.mounted) return;

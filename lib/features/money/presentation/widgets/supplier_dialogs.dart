@@ -71,8 +71,8 @@ class SupplierDialogForPerson extends SupplierDialogResult {
 /// the person's own: a new supplier starts in its `country`, and with
 /// `lookupWorkspaceId` the form offers Find by VAT number, which fills the
 /// fields from a registry for review. [compared] is what the duplicate checks
-/// read and how a message names one of them. A new supplier is compared with who is here in the workspace [askIn]; without
-/// it the form does not ask. With a [business] that can ask by code, a new supplier can be made from the
+/// read and how a message names one of them; a new supplier is also compared with who else is here, where it says so. With a
+/// [business] that can ask by code, a new supplier can be made from the
 /// code of its business.
 Future<SupplierDialogResult?> showSupplierDialog(
   BuildContext context,
@@ -80,14 +80,13 @@ Future<SupplierDialogResult?> showSupplierDialog(
   required Future<String?> Function(SupplierDraft draft) onSave,
   required TaxReferenceSet reference,
   required ({String country, String? lookupWorkspaceId, AskByCode? byCode}) business,
-  SuppliersCompared compared = (existing: const [], labelOf: supplierOwnLabel),
-  String? askIn,
+  SuppliersCompared compared = (existing: const [], labelOf: supplierOwnLabel, asksIn: null),
 }) => showTask<SupplierDialogResult>(
   context,
   size: TaskSize.standard,
   builder: (_) => _SupplierDialog(
     supplier: supplier,
-    here: supplier == null && askIn != null ? (workspaceId: askIn, personId: null) : null,
+    here: supplier == null ? compared.asksIn : null,
     onSave: onSave,
     homeCountry: business.country,
     lookupWorkspaceId: business.lookupWorkspaceId,
@@ -98,8 +97,8 @@ Future<SupplierDialogResult?> showSupplierDialog(
   ),
 );
 
-/// Opens the form of a new supplier filled in with [start], for a person the business knows already. It asks who is here in
-/// [here], and does not name the person it was opened for.
+/// Opens the form of a new supplier filled in with [start], for a person the business knows already. It asks who
+/// is here where [compared] says so, and does not name the person it was opened for.
 Future<SupplierDialogResult?> showSupplierDialogFor(
   BuildContext context,
   SupplierStart? start, {
@@ -107,14 +106,13 @@ Future<SupplierDialogResult?> showSupplierDialogFor(
   required TaxReferenceSet reference,
   required ({String country, String? lookupWorkspaceId, AskByCode? byCode}) business,
   required SuppliersCompared compared,
-  required SupplierAsksIn here,
 }) => showTask<SupplierDialogResult>(
   context,
   size: TaskSize.standard,
   builder: (_) => _SupplierDialog(
     supplier: null,
     start: start,
-    here: here,
+    here: compared.asksIn,
     onSave: onSave,
     homeCountry: business.country,
     lookupWorkspaceId: business.lookupWorkspaceId,
