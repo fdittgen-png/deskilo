@@ -52,7 +52,8 @@ class DemoDocumentCharges {
     List<StandaloneLine> sent, {
     required String currency,
   }) async {
-    final lines = [for (final l in _known(document, sent)) if (l.charge?.auto != true) l];
+    final known = await codes(document.workspaceId);
+    final lines = [for (final l in _known(document, sent)) if (l.charge?.auto != true) _chosen(l, known)];
     if (!on()) return _plain(lines);
     final header = document.header;
     final goods = _bearing(_plain(lines));
@@ -66,13 +67,23 @@ class DemoDocumentCharges {
     final net = demoFrozenTotal([for (final l in goods) demoFrozenLine(l, vatPercent: 0, currency: currency)]);
     final declined = DocumentCharge.declinedOf(header[DocumentCharge.declinedKey]) ?? const <String>[];
     final out = [...lines];
-    for (final code in await codes(document.workspaceId)) {
+    for (final code in known) {
       if (!code.active || !code.auto || declined.any((c) => _same(c, code.code))) continue;
       if (code.freeFromMinor case final free? when net >= free) continue;
       final had = document.stored.where((l) => l.charge?.auto == true && _same(l.charge!.code, code.code)).firstOrNull;
       out.add(_made(code, had: had, lines: out, rate: goods.first.vatRateId, currency: currency));
     }
     return out;
+  }
+
+  /// The [line] with what its code among [codes] says it goes with, whatever was sent; one that is no charge stays as it is.
+  static StandaloneLine _chosen(StandaloneLine line, List<ChargeCode> codes) {
+    final charge = line.charge;
+    final code = charge == null ? null : codes.where((c) => _same(c.code, charge.code)).firstOrNull;
+    if (charge == null || code == null) return line;
+    return line.withCharge(
+      DocumentCharge(code: charge.code, auto: charge.auto, group: charge.group, goesWith: code.lineGoesWith),
+    );
   }
 
   /// The charge [code] makes by itself: the line it [had] before keeps its identity, its group and its number, but one of
@@ -136,6 +147,23 @@ class DemoDocumentCharges {
   static bool _same(String a, String b) => a.toLowerCase() == b.toLowerCase();
 }
 
+/// The [lines] of an order that hold what was delivered, with each charge that follows the goods shared again over them. It keeps
+/// the amount agreed, and it is one line here: where no goods left have its rate, it takes the rate of the first of them. A charge
+/// with a rate of its own stays as it is, and no charge comes or goes.
+List<StandaloneLine> demoChargesReshared(List<StandaloneLine> lines) {
+  final goods = [for (final l in lines) if (l.suppliesGoods) l];
+  final bearing = [for (final l in goods) if (l.policies.deliveryCharges != false) l];
+  // where every line that was delivered stops the charges for itself, the charge agreed still goes with those goods
+  final rates = [for (final l in bearing.isEmpty ? goods : bearing) l.vatRateId];
+  return [
+    for (final l in lines)
+      if (l.charge == null || l.charge!.goesWith != null || rates.isEmpty || rates.contains(l.vatRateId))
+        l
+      else
+        l.copyWith(vatRateId: () => rates.first),
+  ];
+}
+
 /// The line a charge of [code] is when it comes by itself: one unit at the amount of the code, held together by [group].
 StandaloneLine demoChargeLine(ChargeCode code, {required String currency, required String group, String? vatRateId}) =>
     StandaloneLine(
@@ -147,5 +175,5 @@ StandaloneLine demoChargeLine(ChargeCode code, {required String currency, requir
       unitPrice: demoAmountText(code.amountMinor ?? 0, currency: currency),
       vatRateId: vatRateId,
       price: LinePrice.none,
-      charge: DocumentCharge(code: code.code, auto: true, group: group),
+      charge: DocumentCharge(code: code.code, auto: true, group: group, goesWith: code.lineGoesWith),
     );

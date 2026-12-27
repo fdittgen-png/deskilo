@@ -3,6 +3,7 @@
 // The Demo's closing of the rest of a sales order, with the server's refusals.
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 
+import 'demo_document_charges.dart' show demoChargesReshared;
 import 'demo_orders_domain.dart';
 import 'fake_customer_order_rows.dart';
 
@@ -10,17 +11,15 @@ import 'fake_customer_order_rows.dart';
 OrderRefusal _kept(String word, [int? minor]) =>
     OrderRefusal(OrderRefusalKind.restKept, missing: [word, if (minor != null) '$minor']);
 
-/// Closes the rest of [o], of which [delivery] says what left, and answers the number of the revision that holds what
-/// was delivered: a goods line of which nothing left goes, every other line stays. [freeze] prices and confirms it.
-int demoCloseRest(
+/// The revision [o] has once its rest is closed: a goods line of which nothing left goes, one of which something left holds
+/// that, and the charges that follow the goods are shared again over them. [delivery] says what left and [freeze] prices and
+/// confirms it. The closing and its preview both ask here, so they cannot differ. It is refused unless [revision] is in force.
+DemoOrderRevision _restOf(
   DemoOrderRow o,
   OrderDelivery? delivery, {
   required int revision,
-  required String reason,
-  required String requestId,
   required void Function(DemoOrderRevision) freeze,
 }) {
-  if (reason.isEmpty) throw const OrderRefusal(OrderRefusalKind.incomplete, missing: ['reason']);
   if (o.kind.type == OrderType.returnOrder) throw const OrderRefusal(OrderRefusalKind.returnNotMoved);
   if (o.closed != null) throw _kept(RestRefusalWords.closed);
   if (o.invoice != null) throw _kept(RestRefusalWords.invoiced);
@@ -31,13 +30,13 @@ int demoCloseRest(
   if (delivery != null && goods.every((l) => l.left <= ExactQuantity.zero)) throw _kept(RestRefusalWords.nothingLeft);
   if (goods.every((l) => l.delivered <= ExactQuantity.zero)) throw _kept(RestRefusalWords.nothingDelivered);
 
-  final rest = DemoOrderRevision(last.revision + 1, last.orderedOn, [
+  final rest = DemoOrderRevision(last.revision + 1, last.orderedOn, demoChargesReshared([
     for (final l in last.lines)
       if (delivery?.line(l.lineId ?? '') case final part?) ...[
         if (part.delivered > ExactQuantity.zero) l.copyWith(quantity: part.delivered.toString()),
       ] else
         l,
-  ])
+  ]))
     ..requestedOn = last.requestedOn
     ..buyerReference = last.buyerReference
     ..notes = last.notes
@@ -46,6 +45,43 @@ int demoCloseRest(
     ..header = {...last.header}
     ..origins = {...last.origins};
   freeze(rest);
+  return rest;
+}
+
+/// What closing the rest of [o] at [revision] would make of its total, in the order's own currency or else in [currency].
+/// Nothing is kept.
+OrderRestPreview demoPreviewRest(
+  DemoOrderRow o,
+  OrderDelivery? delivery, {
+  required int revision,
+  required String currency,
+  required void Function(DemoOrderRevision) freeze,
+}) {
+  final rest = _restOf(o, delivery, revision: revision, freeze: freeze);
+  return OrderRestPreview(
+    revision: revision,
+    totalBefore: o.revisions.last.totalCents,
+    totalAfter: rest.totalCents,
+    currency: rest.currencyOr(currency),
+  );
+}
+
+/// Closes the rest of [o], of which [delivery] says what left, and answers the number of the revision that holds what
+/// was delivered. [freeze] prices and confirms it. [totalMinor] is the total the person saw: another one means that goods left
+/// since, and nothing is closed.
+int demoCloseRest(
+  DemoOrderRow o,
+  OrderDelivery? delivery, {
+  required int revision,
+  required String reason,
+  required String requestId,
+  required void Function(DemoOrderRevision) freeze,
+  int? totalMinor,
+}) {
+  if (reason.isEmpty) throw const OrderRefusal(OrderRefusalKind.incomplete, missing: ['reason']);
+  final rest = _restOf(o, delivery, revision: revision, freeze: freeze);
+  if (totalMinor != null && totalMinor != rest.totalCents) throw const OrderRefusal(OrderRefusalKind.stale);
+  final last = o.revisions.last;
   final over = o.advances.fold<int>(0, (sum, a) => sum + a.amountMinor) - rest.totalCents;
   if (over > 0) throw _kept(RestRefusalWords.advance, over);
   last.superseded = true;

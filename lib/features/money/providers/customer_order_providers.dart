@@ -107,6 +107,21 @@ final customerOrderProvider = FutureProvider.autoDispose
       name: 'customerOrderProvider',
     );
 
+/// What closing the rest of one order makes of its total, at the revision in force. It is read again with the order, so a delivery
+/// recorded elsewhere changes it. A refusal stays an error the form words.
+final orderRestPreviewProvider = FutureProvider.autoDispose
+    .family<OrderRestPreview, ({String workspaceId, String orderId})>(
+      (ref, key) async {
+        final orders = ref.watch(customerOrderRepositoryProvider);
+        final order = await ref.watch(customerOrderProvider(key).future);
+        final inForce = order.current;
+        if (inForce == null) throw const OrderRefusal(OrderRefusalKind.state);
+        return orders.previewRest(key.workspaceId, key.orderId, revision: inForce.revision);
+      },
+      retry: (_, _) => null,
+      name: 'orderRestPreviewProvider',
+    );
+
 /// Whether the person may ask what an order needs: the business keeps stock, and they see it, manage it or buy.
 final mayReadOrderSupplyProvider = Provider.autoDispose<bool>((ref) {
   if (!ref.watch(enabledFeaturesSyncProvider).contains(WorkspaceFeature.stockManagement)) return false;
