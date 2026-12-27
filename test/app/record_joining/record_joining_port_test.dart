@@ -24,7 +24,7 @@ DemoJoinRecord record({String number = '1', Map<String, String> fields = const {
 );
 
 /// Matches a call the server refused, where [says] holds for what it answered.
-Matcher refusedWith(bool Function(RecordJoinRefusal answer) says) =>
+Matcher refusedWith(bool Function(({List<String> reasons, bool stale, List<String> used}) answer) says) =>
     throwsA(predicate<Object>((e) => switch (recordJoinRefusalOf(e)) { final r? => says(r), null => false }));
 
 void main() {

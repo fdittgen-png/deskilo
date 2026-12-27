@@ -143,10 +143,6 @@ class RecordJoined {
 /// A joining that holds: [goes] went into [stays], done by the member [by] at the moment [at].
 typedef RecordJoining = ({String id, String stays, String goes, String? by, DateTime at});
 
-/// What the server answered instead of joining or separating: the [reasons] against it, that a record changed since it was
-/// read ([stale]: the preview is read again), or the tables of what was [used] since it moved, `separated` among them.
-typedef RecordJoinRefusal = ({List<String> reasons, bool stale, List<String> used});
-
 /// The refusal of a joining as the server words it, for [reasons].
 Refusal recordJoinRefused(List<String> reasons) =>
     Refusal(code: DkCode.dku22, details: jsonEncode({'reasons': reasons}));
@@ -157,9 +153,11 @@ Refusal recordJoinStale() => const Refusal(code: DkCode.dku23);
 /// The refusal of a separation after something that moved was [used].
 Refusal recordJoinUsed(List<String> used) => Refusal(code: DkCode.dku24, details: jsonEncode({'used': used}));
 
-/// Reads what [error] says about a joining; null for a failure that is no answer to it. A reason is kept as it came, also one
+/// Reads what [error] says about a joining: the reasons against it, that a record changed since it was read (stale: the
+/// preview is read again), or the tables of what was used since it moved, `separated` among them. Null for a failure that is
+/// no answer to it. A reason is kept as it came, also one
 /// this app does not know, and lists the server left out are empty: the page then speaks in general words.
-RecordJoinRefusal? recordJoinRefusalOf(Object error) {
+({List<String> reasons, bool stale, List<String> used})? recordJoinRefusalOf(Object error) {
   if (error is! Refusal) return null;
   List<String> named(String key) {
     final list = RegExp('"$key"\\s*:\\s*\\[([^\\]]*)\\]').firstMatch(error.details ?? '')?[1] ?? '';

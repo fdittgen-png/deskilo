@@ -166,7 +166,7 @@ class DemoSpaceStores {
   }
 
   /// The records of this space that were joined.
-  late final DemoRecordJoinings recordJoinings = demoSpaceRecordJoinings(fixture, key, billingCustomers);
+  late final DemoRecordJoinings recordJoinings = _spaceRecordJoinings(fixture, key, billingCustomers);
 
   /// #4164 B2 — the account's billing-access grants, kept for the session.
   late final billingAccess = seedDemoBillingAccess(fixture);
@@ -593,7 +593,7 @@ _EmptySpaceStores _emptyBooks(
 
 /// The joinings of the space [key], over the same members, customers and invoices its pages show.
 /// What would move is not counted yet: no record of the Demo that can go has a pass or a coming class.
-DemoRecordJoinings demoSpaceRecordJoinings(
+DemoRecordJoinings _spaceRecordJoinings(
   DemoFixture fixture,
   DemoSpaceKey key,
   FakeBillingCustomerRepository customers,
