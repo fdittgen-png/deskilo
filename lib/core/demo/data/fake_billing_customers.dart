@@ -9,6 +9,7 @@ import '../../codes/dk_code.dart';
 import '../../text/collation.dart';
 import 'demo_customer_to_member.dart';
 import 'demo_orders_domain.dart';
+import 'demo_preferred_on_move.dart';
 import 'fake_billing_access.dart';
 import 'fake_customer_order_seams.dart' show DemoOneTimeCustomers;
 import 'fake_member_terms.dart' show DemoStanding;
@@ -723,6 +724,42 @@ class FakeCustomerAddressRepository implements CustomerAddressRepository {
 
   /// Adds [address] to [workspaceId].
   void seed(String workspaceId, CustomerAddress address) => _of(workspaceId)[address.id] = address;
+
+  final _preferred = DemoPreferredOnMove();
+
+  /// Whether [subjectId] has the address [id] too: the same street, postal code and recipient.
+  bool hasTwin(String workspaceId, String id, String subjectId) {
+    ({String street, String postalCode, String recipient}) place(CustomerAddressDraft d) =>
+        (street: d.street.trim().toLowerCase(), postalCode: d.postalCode, recipient: d.recipient.toLowerCase());
+    final held = _of(workspaceId)[id];
+    return held != null && inUse(workspaceId, subjectId).any((a) => place(a.draft) == place(held.draft));
+  }
+
+  /// Gives the address [id] to [subjectId]; whoever has a default one keeps theirs.
+  void move(String workspaceId, String id, String subjectId) {
+    final all = _of(workspaceId);
+    final a = all[id];
+    if (a == null) return;
+    final d = a.draft;
+    final taken = all.values.any((o) => o.id != id && o.subjectId == subjectId && o.draft.defaultForDelivery);
+    all[id] = CustomerAddress(
+      id: id,
+      subjectId: subjectId,
+      draft: CustomerAddressDraft(
+        label: d.label, recipient: d.recipient, street: d.street, postalCode: d.postalCode, city: d.city,
+        subdivision: d.subdivision, countryCode: d.countryCode, phone: d.phone, note: d.note,
+        defaultForDelivery: _preferred.after(id, a.revision, preferred: d.defaultForDelivery, taken: taken),
+      ),
+      archived: a.archived,
+      revision: a.revision,
+    );
+  }
+
+  /// How the address [id] stands: how often it was saved, whether it is the default one and whether it is in use.
+  String stands(String workspaceId, String id) => switch (_of(workspaceId)[id]) {
+    final a? => '${a.revision} ${a.draft.defaultForDelivery} ${a.archived}',
+    null => '',
+  };
 
   Never _refuse(String code, [String? detail]) =>
       throw PostgrestException(message: 'customer address: $code', code: code, details: detail);
