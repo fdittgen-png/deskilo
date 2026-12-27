@@ -19,6 +19,21 @@ import 'in_memory_fee_lines.dart';
 import 'in_memory_fee_rules.dart';
 import 'in_memory_fee_worth.dart';
 
+/// What becomes of the bill of a statement when the invoice of the teacher is linked.
+enum _BillFate {
+  /// There is no bill, or nothing is owed by it any more.
+  none,
+
+  /// Nobody approved it yet: it is cancelled.
+  cancelled,
+
+  /// It is approved, and nobody paid or credited it: it is withdrawn.
+  givesWay,
+
+  /// Something of it is paid or credited: it is still what is owed.
+  stays,
+}
+
 /// The [SessionFeePort] of the Demo and the tests.
 class InMemorySessionFees extends InMemoryFeeRules {
   /// The fees of [books], starting with [rules], or going on with what [store] holds.
@@ -302,12 +317,31 @@ class InMemorySessionFees extends InMemoryFeeRules {
     return invoice;
   }
 
-  /// Files [invoice] beside the approved bill [document], which stays what is owed: one of its amount only.
-  Future<void> _fileBeside(KeptFeeStatement s, SessionFeeBill document, SessionFeeBill invoice) async {
+  /// What becomes of the bill [document] of [s] when [invoice] is linked, asked before anything is written.
+  Future<_BillFate> _fateOf(KeptFeeStatement s, SessionFeeBill? document, SessionFeeBill invoice) async {
+    if (document == null || document.dead) return _BillFate.none;
+    if (document.state != 'approved') return s.generated ? _BillFate.cancelled : _BillFate.none;
     if (!s.generated) throw InMemoryFeeRules.refused(SessionFeeRefusalReason.documentApproved);
+    final settled = await books.bills.settled(document.purchaseId);
+    // credited in full, or never owed: the invoice takes its place and nothing is left to turn round
+    if (settled == null || (settled.paidMinor == 0 && settled.creditedMinor >= document.grossMinor)) return _BillFate.none;
+    if (settled.paidMinor != 0 || settled.creditedMinor != 0) return _BillFate.stays;
+    if (!books.approvesExpenses()) throw InMemoryFeeRules.refused(SessionFeeRefusalReason.withdrawalRight);
+    await books.bills.requireGivingWay(document.purchaseId, invoiceId: invoice.purchaseId);
+    return _BillFate.givesWay;
+  }
+
+  /// Files [invoice] beside the approved bill [document], which stays what is owed: one of what is left of it only.
+  Future<void> _fileBeside(SessionFeeBill document, SessionFeeBill invoice) async {
     if (invoice.state == 'approved') throw InMemoryFeeRules.refused(SessionFeeRefusalReason.twoPayables);
     if (await books.bills.statesTax(invoice.purchaseId)) throw InMemoryFeeRules.refused(SessionFeeRefusalReason.approvedWithoutTax);
-    if (invoice.grossMinor != document.grossMinor) throw InMemoryFeeRules.refused(SessionFeeRefusalReason.approvedOtherAmount);
+    final credited = (await books.bills.settled(document.purchaseId))?.creditedMinor ?? 0;
+    if (invoice.grossMinor != document.grossMinor - credited) {
+      throw InMemoryFeeRules.refused(SessionFeeRefusalReason.approvedOtherAmount, {
+        'owed_minor': document.grossMinor - credited,
+        'invoice_minor': invoice.grossMinor,
+      });
+    }
     await books.bills.withdraw(invoice.purchaseId);
   }
 
@@ -324,11 +358,13 @@ class InMemorySessionFees extends InMemoryFeeRules {
     final invoice = await _invoiceFor(s, purchaseId);
     final document = s.documentId == null ? null : await books.bills.bill(s.documentId!);
     final difference = invoice.grossMinor - s.totalMinor;
-    if (document != null && document.state == 'approved') {
-      await _fileBeside(s, document, invoice);
+    final fate = await _fateOf(s, document, invoice);
+    if (fate == _BillFate.stays) {
+      await _fileBeside(document!, invoice);
     } else {
       if (await _asked(s, invoice, acceptDifferenceMinor) case final question?) return question;
-      if (s.generated && document != null && !document.dead) await books.bills.withdraw(document.purchaseId);
+      if (fate == _BillFate.cancelled) await books.bills.withdraw(document!.purchaseId);
+      if (fate == _BillFate.givesWay) await books.bills.giveWay(document!.purchaseId, invoiceId: purchaseId);
       s
         ..documentId = purchaseId
         ..generated = false;
