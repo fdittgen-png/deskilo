@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # SPDX-License-Identifier: AGPL-3.0-or-later
 # Two records of a person joined from two connections at the same moment, or joined while something is written for the record
-# that goes. The pgTAP files 1439_records_join run in one transaction and cannot show it; here each side is its own psql
+# that goes. The pgTAP files 1441_records_join run in one transaction and cannot show it; here each side is its own psql
 # process on CI's disposable database.
 #   (A) the record is joined into two others at once: the second one WAITS, then is told that it is joined. The same request
 #       sent twice WAITS and gets the first answer;

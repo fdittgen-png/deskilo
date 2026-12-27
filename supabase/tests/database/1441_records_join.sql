@@ -1,5 +1,5 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
--- Two records of one person or company are joined (1439): the invoices of before stay as they are, the statement adds up over
+-- Two records of one person or company are joined (1441): the invoices of before stay as they are, the statement adds up over
 -- both, what lies ahead moves, every reason against it is said at once, and the joining is taken back until something is used.
 begin;
 select plan(94);
@@ -241,7 +241,7 @@ select is(pg_temp.back(304, 1, 625) ->> 'returned', '0', 'and by somebody else i
 insert into public.customer_addresses (workspace_id, member_id, label, recipient, street, postal_code, city, country_code)
 select pg_temp.u(101), pg_temp.u(n), 'Home', 'Sophie', 'Street ' || n, '75001', 'Paris', 'FR' from (values (302), (308)) x(n);
 insert into public.billing_access_grants (workspace_id, financial_subject_id, inviter_user_id, code, request_id, expires_at)
-values (pg_temp.u(101), pg_temp.u(302), pg_temp.u(1), 'join-code-1439', pg_temp.u(701), now() + interval '5 days');
+values (pg_temp.u(101), pg_temp.u(302), pg_temp.u(1), 'join-code-1441', pg_temp.u(701), now() + interval '5 days');
 create temp table j1 as select pg_temp.joins(302, 308, 611, pg_temp.preview(302, 308) -> 'one_stays' ->> 'revision', 4) as j;
 select is((select j ->> 'goes' from j1), pg_temp.u(308)::text, 'the first joining');
 select is((select j -> 'stay' -> 'invoices' from j1), 'null'::jsonb, 'the answer of the joining has no number of invoices without the finances either');

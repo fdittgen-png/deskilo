@@ -1,12 +1,12 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
--- Two joined records (1439) where money arrives and customers are named: a payment of one settles an invoice of the other, one
+-- Two joined records (1441) where money arrives and customers are named: a payment of one settles an invoice of the other, one
 -- transfer pays both, an online payment is opened over both, the figures count one customer, and what is kept or left to pay of
 -- a deposit finds its customer. The record that goes has the smaller id, so that a list that takes the first one is seen.
 begin;
 select plan(40);
 
 create function pg_temp.u(n int) returns uuid language sql immutable as $$
-  select ('00000000-0000-4000-8000-00001439' || lpad(n::text, 4, '0'))::uuid;
+  select ('00000000-0000-4000-8000-00001441' || lpad(n::text, 4, '0'))::uuid;
 $$;
 insert into auth.users (id, instance_id, aud, role, email, encrypted_password, email_confirmed_at, created_at, updated_at)
 select pg_temp.u(n), '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated', 'join-money-' || n || '@example.test', '', now(), now(), now()

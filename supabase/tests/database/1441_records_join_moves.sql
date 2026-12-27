@@ -1,5 +1,5 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
--- Joining two records (1439), case by case: what lies ahead moves and returns, what was agreed on stops the joining. Every case
+-- Joining two records (1441), case by case: what lies ahead moves and returns, what was agreed on stops the joining. Every case
 -- has two customers of its own, so that no case reads what another left.
 begin;
 select plan(90);
