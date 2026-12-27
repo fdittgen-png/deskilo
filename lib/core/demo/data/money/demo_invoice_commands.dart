@@ -59,6 +59,13 @@ class DemoInvoiceCommands implements InvoiceCommands {
       if (lineBelongsTo(l, kind)) l,
   ];
 
+  /// Refuses a month that may not be written for [memberId], as the server does; a test fake without members takes anybody.
+  void _requireBillable(String memberId, String period, InvoiceKind kind) {
+    if (!(_m.accountQueries.statementSource?.months.billableIn(memberId, period, kind) ?? true)) {
+      throw const PostgrestException(message: 'unknown subject member', code: DkCode.dkn04);
+    }
+  }
+
   @override
   Future<String> createInvoice({
     required String workspaceId,
@@ -75,10 +82,7 @@ class DemoInvoiceCommands implements InvoiceCommands {
     _m.lastCorrectionReason = correctionReason;
     _m.lastBuyerReference = buyerReference;
     _m.lastPurchaseOrder = purchaseOrder;
-    // Whose month it is and whether it may be written, by the rule of the server; a test fake without members takes anybody.
-    if (!(_m.accountQueries.statementSource?.months.billableIn(memberId, period, kind) ?? true)) {
-      throw const PostgrestException(message: 'unknown subject member', code: DkCode.dkn04);
-    }
+    _requireBillable(memberId, period, kind);
     // Server contract (0067/0142): one ACTIVE invoice per member, month and KIND; a full one blocks both.
     if (_m.invoices.any(
       (i) =>
@@ -144,9 +148,7 @@ class DemoInvoiceCommands implements InvoiceCommands {
                     on: entry.createdAt.toIso8601String().split('T').first,
                     category: entry.category.name,
                     label: entry.description,
-                    amountCents: entry.kind == LedgerKind.credit
-                        ? -entry.amountCents
-                        : entry.amountCents,
+                    amountCents: entry.kind == LedgerKind.credit ? -entry.amountCents : entry.amountCents,
                   ),
             ]
           : const [],

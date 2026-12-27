@@ -15,7 +15,6 @@
 //     see what the product looks like in use, not a development strip.
 import '../../features/profile/domain/profile.dart';
 import '../../features/workspace/domain/bi_saved_view.dart';
-import '../time/clock.dart' show FixedClock;
 import 'data/accessory_repository.dart';
 import 'data/auth_repository.dart';
 import 'data/book_profile_repository.dart';
@@ -187,8 +186,7 @@ class DemoFixture implements DemoSpaceParts {
     // #2327 — 10:00 in the space's own zone, on any device.
     final today = now ?? demoSeedNow;
     // #2313 — the features a fresh space keeps off are on in the demo.
-    final workspaces = FakeWorkspaceRepository.withWorkspace(featureFlags: demoFeatureFlags)
-      ..termClock = FixedClock(today); // whoever leaves during the visit leaves on the Demo's day
+    final workspaces = FakeWorkspaceRepository.withWorkspace(featureFlags: demoFeatureFlags);
     final floorPlan = FakeFloorPlanRepository();
     seedDemoPlan(floorPlan);
     seedDemoSpace(floorPlan);

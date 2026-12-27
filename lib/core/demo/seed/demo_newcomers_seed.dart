@@ -25,6 +25,7 @@ import 'package:meta/meta.dart';
 import '../../../features/money/domain/statement.dart';
 import '../../../features/reservations/domain/reservation.dart';
 import '../../../features/workspace/domain/member.dart';
+import '../../time/clock.dart' show FixedClock;
 import '../data/demo_member_months.dart';
 import '../data/demo_money.dart';
 import '../data/floor_plan_repository.dart';
@@ -92,6 +93,8 @@ void seedDemoNewcomers(
 }
 
 void _people(FakeWorkspaceRepository workspaces, DateTime now) {
+  // whoever leaves during the visit leaves on the Demo's day
+  workspaces.termClock = FixedClock(now);
   final joined = DateTime(now.year, now.month - 1, 2);
   const nord = PersonalInfo(company: 'Studio Nord');
   const iris = PersonalInfo(

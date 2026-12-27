@@ -192,7 +192,11 @@ void main() {
                   .where((b) => b.fromPct < pct && pct <= b.toPct)
                   .firstOrNull;
               final ledger = _ledgerOf(s.money, member.id, period);
-              if (ledger != 0 || (band?.feeCents ?? 0) != 0) withLedger++;
+              // no fee for a month that began after they left
+              final left = s.workspaces.membersLeftOn[member.id];
+              final gone = left != null && period.compareTo(yearMonth(left.year, left.month)) > 0;
+              final fee = gone ? 0 : band?.feeCents ?? 0;
+              if (ledger != 0 || fee != 0) withLedger++;
               // The count itself is pinned by hand below (#3314); here the
               // arithmetic around it.
               final used = st.usedHalfDays;
@@ -203,14 +207,14 @@ void main() {
               final reason = '${s.name} ${member.id} $period';
               expect(st.period, period, reason: reason);
               expect(st.subscriptionPct, pct, reason: reason);
-              expect(st.feeCents, band?.feeCents ?? 0, reason: reason);
+              expect(st.feeCents, fee, reason: reason);
               expect(st.openDays, openDays, reason: reason);
               expect(st.includedHalfDays, included, reason: reason);
               expect(st.extraHalfDays, extra, reason: reason);
               expect(st.overageCents, overage, reason: reason);
               expect(st.creditsCents, ledger, reason: reason);
               expect(st.balanceCents,
-                  ledger - (band?.feeCents ?? 0) - overage,
+                  ledger - fee - overage,
                   reason: reason);
             }
           }
