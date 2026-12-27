@@ -7,6 +7,7 @@ import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show yearMonth;
 import 'package:meta/meta.dart' show visibleForTesting;
 
+import '../../time/calendar_days.dart';
 import '../data/demo_customers_domain.dart';
 import '../data/demo_money.dart';
 import '../demo_names.dart';
@@ -26,6 +27,9 @@ const demoTwiceInvoiceId = 'demo-invoice-delorme-pass';
 
 /// How many days ago she bought the pass: long enough for the classes she used of it.
 const demoTwiceBoughtDaysAgo = 35;
+
+/// The days the reference business gives to pay, as its own terms say.
+const _dueDays = 10;
 
 /// The country of the reference business, where she lives.
 const _country = 'FR';
@@ -85,7 +89,7 @@ void seedDemoTwoRecordsInvoice(DemoMoney money, DateTime today) {
       signature: 'demo',
       buyerParty: const InvoiceParty(name: buyer, country: _country),
       legalSnapshot: demoFrozenCapacity('consumer'),
-      dueOn: bought,
+      dueOn: addCalendarDays(bought, _dueDays),
     ),
   );
   money.ledger.add(

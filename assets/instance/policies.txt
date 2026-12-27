@@ -418,6 +418,8 @@ public.kiosk_devices.mcp_delegated_deny
 public.label_formats.label_formats_read
 public.label_formats.mcp_delegated_deny
 public.label_formats.personal_native_session
+public.lease_places.lease_places_select
+public.lease_places.mcp_delegated_deny
 public.lease_settlements.lease_settlements_select
 public.lease_settlements.mcp_delegated_deny
 public.lease_terms.lease_terms_select

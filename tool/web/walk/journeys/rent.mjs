@@ -84,7 +84,7 @@ async function typeRental(app, t, { place, entry, unit, count }) {
   await app.idle(); // the customers are read meanwhile
   await app.choose(t('invoicingColCustomer'), TENANT);
   await app.tap(t('spaceRentalPlaceToRent'));
-  await app.see(t('spaceRentalPlaceSearch')); // the list has opened under the field
+  await app.see(t('placeSearch')); // the list has opened under the field
   await app.tap(entry, { exact: true }); // the page beside the form names the same place, with its floor before it
   await app.see(t('spaceRentalTaskTitle', { place }));
   await app.fill(t('appointmentDay'), typedDate(now.date));

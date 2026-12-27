@@ -9,19 +9,13 @@
 // once; a refusal keeps every entry and the retry reuses both request ids;
 // an amount that is not one is named under its field and nothing is sent.
 // The detail names the place of each line. The demonstration mirrors it.
-import 'package:deskilo/core/demo/data/floor_plan_repository.dart';
-import 'package:deskilo/core/demo/data/purchase_receipt_line.dart';
 import 'package:deskilo/core/demo/data/purchase_repository.dart';
-import 'package:deskilo/core/demo/data/workspace_repository.dart';
+import 'package:deskilo/core/places/plan_places.dart';
 import 'package:deskilo/features/money/application/purchase_commands.dart';
 import 'package:deskilo/features/money/domain/purchase.dart';
 import 'package:deskilo/features/money/presentation/widgets/purchases_sheet.dart';
 import 'package:deskilo/features/money/providers/money_providers.dart';
 import 'package:deskilo/features/money/providers/purchase_providers.dart';
-import 'package:deskilo/features/plan/domain/grid_geometry.dart';
-import 'package:deskilo/features/plan/domain/level.dart';
-import 'package:deskilo/features/plan/domain/office.dart';
-import 'package:deskilo/features/workspace/domain/site.dart';
 import 'package:deskilo/features/workspace/domain/workspace.dart';
 import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
 import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
@@ -32,19 +26,22 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import '../../helpers/plan_places.dart';
+
 const _office = PurchasePlace(kind: 'office', id: 'o1', name: 'Blue room');
 const _site = PurchasePlace(kind: 'site', id: 's2', name: 'Quai Bas');
 
-/// Places to choose from; refuses the first submit; remembers every id.
+/// Two sites, the first with a floor and a room.
+final _plan = planOf(const [
+  (PlaceKind.site, 's1', 'Rue Haute', null),
+  (PlaceKind.level, 'l1', 'Ground floor', (kind: 'site', id: 's1')),
+  (PlaceKind.office, 'o1', 'Blue room', (kind: 'level', id: 'l1')),
+  (PlaceKind.site, 's2', 'Quai Bas', null),
+]);
+
+/// Refuses the first submit; remembers every id.
 class _Receipts extends FakePurchaseRepository {
-  _Receipts({this.failSubmit = false}) {
-    placesOf = (_) => const [
-      PurchasePlace(kind: 'site', id: 's1', name: 'Rue Haute'),
-      _site,
-      PurchasePlace(kind: 'level', id: 'l1', name: 'Ground floor'),
-      _office,
-    ];
-  }
+  _Receipts({this.failSubmit = false});
 
   bool failSubmit;
   final saveIds = <String>[];
@@ -94,6 +91,7 @@ Widget _app(_Receipts repo) {
   final container = ProviderContainer(
     overrides: <Override>[
       purchaseRepositoryProvider.overrideWithValue(repo),
+      planPlacesOfTest(_plan),
       expenseCategoryRepositoryProvider.overrideWithValue(InMemoryExpenseCategories()),
       currentWorkspaceProvider.overrideWith((ref) async => _workspace),
       enabledFeaturesSyncProvider.overrideWithValue({
@@ -131,6 +129,15 @@ Future<void> _pick(WidgetTester tester, String key, String label) async {
   await tester.pumpAndSettle();
 }
 
+/// Opens the tree of the place field [key] and taps the line [place].
+Future<void> _choosePlace(WidgetTester tester, String key, String place) async {
+  for (final part in [key, '$key-$place']) {
+    await tester.ensureVisible(find.byKey(ValueKey(part)));
+    await tester.tap(find.byKey(ValueKey(part)));
+    await tester.pumpAndSettle();
+  }
+}
+
 Future<void> _type(WidgetTester tester, String key, String text) async {
   final field = find.descendant(
     of: find.byKey(ValueKey(key)),
@@ -149,14 +156,14 @@ Future<void> _fillTwoLines(WidgetTester tester) async {
   await _type(tester, 'receipt-gross-0', '120');
   await _pick(tester, 'receipt-rate-0', '20%');
   await _pick(tester, 'receipt-purpose-0', 'Day-to-day use');
-  await _pick(tester, 'receipt-place-0', 'Blue room');
+  await _choosePlace(tester, 'receipt-place-0', 'office-o1');
   await tester.ensureVisible(find.byKey(const ValueKey('receipt-add-line')));
   await tester.tap(find.byKey(const ValueKey('receipt-add-line')));
   await tester.pumpAndSettle();
   await _type(tester, 'receipt-gross-1', '10.55');
   await _pick(tester, 'receipt-rate-1', '5.5%');
   await _type(tester, 'receipt-share-1', '50');
-  await _pick(tester, 'receipt-place-1', 'Quai Bas');
+  await _choosePlace(tester, 'receipt-place-1', 'site-s2');
 }
 
 Future<void> _submit(WidgetTester tester) async {
@@ -340,43 +347,6 @@ void main() {
     expect(
       (await repo.fetchDetail('ws', id)).summary.state,
       PurchaseState.pending,
-    );
-  });
-
-  test('the demonstration offers its own sites, then each level and its '
-      'offices, never another space\'s', () async {
-    final workspaces = FakeWorkspaceRepository()
-      ..sites.addAll(const [
-        Site(id: 's1', workspaceId: 'ws', name: 'Rue Haute'),
-        Site(id: 'sx', workspaceId: 'other', name: 'Elsewhere'),
-      ]);
-    final plan = FakeFloorPlanRepository()
-      ..levels.addAll(const [
-        Level(id: 'l2', workspaceId: 'ws', name: 'First', sortOrder: 1),
-        Level(id: 'l1', workspaceId: 'ws', name: 'Ground', sortOrder: 0),
-      ])
-      ..offices.add(
-        const Office(
-          id: 'o1',
-          workspaceId: 'ws',
-          levelId: 'l2',
-          name: 'Blue room',
-          color: 0,
-          bookableAsWhole: false,
-          rect: GridRect(x: 0, y: 0, w: 1, h: 1),
-        ),
-      );
-    expect(
-      [
-        for (final p in demoPurchasePlaces(workspaces, plan, 'ws'))
-          '${p.kind}:${p.name}',
-      ],
-      ['site:Rue Haute', 'level:Ground', 'level:First', 'office:Blue room'],
-    );
-    expect(
-      await FakePurchaseRepository().fetchPlaces('ws'),
-      isEmpty,
-      reason: 'nothing handed over, nothing offered',
     );
   });
 

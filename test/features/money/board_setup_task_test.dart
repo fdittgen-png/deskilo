@@ -23,18 +23,19 @@ import 'package:deskilo/core/devices/pairing_waits.dart';
 import 'package:deskilo/core/devices/usb_link_host.dart';
 import 'package:deskilo/core/devices/usb_recovery_waits.dart';
 import 'package:deskilo/core/i18n/rate_format.dart';
+import 'package:deskilo/core/places/plan_places.dart';
 import 'package:deskilo/features/money/presentation/widgets/board_configure_task.dart';
 import 'package:deskilo/features/money/presentation/widgets/board_install_task.dart';
 import 'package:deskilo/features/money/presentation/widgets/board_model_question.dart';
 import 'package:deskilo/features/money/providers/board_install_providers.dart';
 import 'package:deskilo/features/money/providers/money_providers.dart' show servicesProvider;
-import 'package:deskilo/features/money/providers/till_providers.dart' show tillBoardPlacesProvider;
 import 'package:deskilo/features/money/providers/usb_link_providers.dart';
 import 'package:deskilo/l10n/app_localizations_en.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../helpers/fake_file_drop.dart';
+import '../../helpers/plan_places.dart';
 import '../../helpers/pump_app.dart';
 import 'board_setup_fakes.dart';
 
@@ -336,7 +337,7 @@ void main() {
               pairingWaitsStoreProvider.overrideWithValue(InMemoryPairingWaitsStore()),
               recoveryWaitsStoreProvider.overrideWithValue(InMemoryRecoveryWaitsStore()),
               servicesProvider.overrideWith((ref) async => const []),
-              tillBoardPlacesProvider.overrideWith((ref) async => const [TillBoardPlace(kind: 'level', id: 'l1', label: 'Ground')]),
+              planPlacesOfTest(planOf(const [(PlaceKind.level, 'l1', 'Ground', null)])),
             ],
           );
           await tester.pumpAndSettle();
@@ -349,8 +350,7 @@ void main() {
           await _tap(tester, 'board-configure-choose');
           await _tap(tester, 'device-board-purpose-kiosk');
           await _tap(tester, 'device-board-purpose-level');
-          await tester.tap(find.text('Ground').last);
-          await tester.pumpAndSettle();
+          await _tap(tester, 'device-board-purpose-level-level-l1');
           await _tap(tester, 'device-board-purpose-save');
           expect(port.calls, ['kiosk b1 l1']);
           expect(installer.configured.single, (_path, (boardId: _id, role: 'kiosk', revision: null)));
@@ -366,8 +366,7 @@ void main() {
           await _tap(tester, 'board-configure-choose');
           await _tap(tester, 'device-board-purpose-kiosk');
           await _tap(tester, 'device-board-purpose-level');
-          await tester.tap(find.text('Ground').last);
-          await tester.pumpAndSettle();
+          await _tap(tester, 'device-board-purpose-level-level-l1');
           await _tap(tester, 'device-board-purpose-save');
           expect(_text(tester, 'board-configure-failure'), _en.boardSetupOtherRole(_en.tillTitle));
         });

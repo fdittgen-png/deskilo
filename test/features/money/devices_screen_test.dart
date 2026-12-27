@@ -19,6 +19,7 @@ import 'package:deskilo/core/devices/usb_recovery_waits.dart';
 import 'package:deskilo/core/i18n/app_format.dart';
 import 'package:deskilo/core/i18n/format_controller.dart' show appFormatProvider;
 import 'package:deskilo/core/i18n/format_prefs.dart' show ClockPref, TimeZoneMode;
+import 'package:deskilo/core/places/plan_places.dart';
 import 'package:deskilo/core/scan/front_camera.dart';
 import 'package:deskilo/core/scan/qr_scan_widget.dart';
 import 'package:deskilo/core/time/workspace_time.dart';
@@ -31,12 +32,12 @@ import 'package:deskilo/features/money/presentation/screens/till_board_list.dart
 import 'package:deskilo/features/money/providers/money_providers.dart' show servicesProvider;
 import 'package:deskilo/features/money/providers/till_drawer_providers.dart';
 import 'package:deskilo/features/money/providers/till_layout_providers.dart';
-import 'package:deskilo/features/money/providers/till_providers.dart' show tillBoardPlacesProvider;
 import 'package:deskilo/l10n/app_localizations_en.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
 
+import '../../helpers/plan_places.dart';
 import '../../helpers/pump_app.dart';
 
 final _l10n = AppLocalizationsEn();
@@ -188,11 +189,13 @@ Future<_Boards> _pump(
           ServiceItem(id: 'cup', workspaceId: 'ws-1', name: 'Cup', priceCents: 900, active: true, sellable: false),
         ],
       ),
-      tillBoardPlacesProvider.overrideWith(
-        (ref) async => const [
-          TillBoardPlace(kind: 'level', id: 'l1', label: 'Ground'),
-          TillBoardPlace(kind: 'seat', id: 's1', label: 'Ground › Open space › D1 › Window seat'),
-        ],
+      planPlacesOfTest(
+        planOf(const [
+          (PlaceKind.level, 'l1', 'Ground', null),
+          (PlaceKind.office, 'o1', 'Open space', (kind: 'level', id: 'l1')),
+          (PlaceKind.desk, 'd1', 'D1', (kind: 'office', id: 'o1')),
+          (PlaceKind.seat, 's1', 'Window seat', (kind: 'desk', id: 'd1')),
+        ]),
       ),
       tillDrawerProvider('ws-1').overrideWith(
         (ref) async => const [
@@ -558,8 +561,10 @@ void main() {
         expect(port.calls, isEmpty);
 
         await _tap(tester, const ValueKey('device-board-purpose-place'));
-        await tester.tap(find.text('Ground › Open space › D1 › Window seat').last);
-        await tester.pump(const Duration(milliseconds: 600));
+        await _tap(tester, const ValueKey('place-fold-o1'));
+        await _tap(tester, const ValueKey('place-fold-d1'));
+        await _tap(tester, const ValueKey('device-board-purpose-place-seat-s1'));
+        expect(find.text('Ground › Open space › D1 › Window seat'), findsOneWidget);
         port.refuse = TillBoardRefusal.place;
         await _tap(tester, const ValueKey('device-board-purpose-save'));
         expect(find.text(_l10n.devicePairingPlaceRefused), findsOneWidget, reason: "the server's refusal, in words");
@@ -588,9 +593,8 @@ void main() {
         expect(port.calls, isEmpty);
 
         await _tap(tester, const ValueKey('device-board-purpose-level'));
-        expect(find.text('Ground › Open space › D1 › Window seat'), findsNothing, reason: 'a seat is not a level');
-        await tester.tap(find.text('Ground').last);
-        await tester.pump(const Duration(milliseconds: 600));
+        expect(find.text('Open space'), findsNothing, reason: 'a room is not a level');
+        await _tap(tester, const ValueKey('device-board-purpose-level-level-l1'));
         await _tap(tester, const ValueKey('device-board-purpose-save'));
         expect(port.calls, ['kiosk b9 l1']);
       });

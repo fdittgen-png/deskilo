@@ -3,6 +3,7 @@
 // #2582 C2 — a shared cost spread over resources by largest remainder: the
 // issue's own figures, never an even split invented for a missing weight.
 import 'package:deskilo/app/feature_sheets_wiring.dart';
+import 'package:deskilo/app/space_rental/rentable_places.dart' show planPlacesFromApp;
 import 'package:deskilo/core/time/clock.dart';
 import 'package:deskilo/features/money/domain/expense_category.dart';
 import 'package:deskilo/features/money/providers/expense_category_providers.dart';
@@ -55,6 +56,7 @@ Future<void> _pumpRules(
           expenseCategories: categories,
         ),
         costAllocationRepositoryProvider.overrideWithValue(rules),
+        planPlacesFromApp,
         levelsProvider.overrideWith(
           (ref) async => const [
             Level(
@@ -283,6 +285,11 @@ void main() {
     expect(find.byKey(const ValueKey('allocation-error')), findsOneWidget);
     expect(rules.saved, isEmpty, reason: 'no weight, no rule');
 
+    // the weight is asked for once its place is ticked
+    expect(find.byKey(const ValueKey('allocation-weight-office-of-1')), findsNothing);
+    await tester.ensureVisible(find.byKey(const ValueKey('allocation-place-office-of-1')));
+    await tester.tap(find.byKey(const ValueKey('allocation-place-office-of-1')));
+    await tester.pump();
     await tester.enterText(
       find.descendant(
         of: find.byKey(const ValueKey('allocation-weight-office-of-1')),

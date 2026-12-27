@@ -17,7 +17,8 @@ import '../../../../core/ui/form_kit.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/premises_lease.dart';
 import '../../providers/premises_lease_providers.dart';
-import 'premises_lease_dialogs.dart';
+import 'lease_date_button.dart';
+import 'premises_lease_fields.dart';
 
 String leaseTermKindLabel(AppLocalizations l10n, LeaseTermKind kind) =>
     switch (kind) {
@@ -169,12 +170,7 @@ class _TermDialogState extends ConsumerState<_TermDialog> {
               key: const ValueKey('term-every'),
               value: _every,
               label: l10n.leaseTermEvery,
-              items: [
-                (1, l10n.leaseEveryMonth),
-                (3, l10n.leaseEveryQuarter),
-                (6, l10n.leaseEveryHalfYear),
-                (12, l10n.leaseEveryYear),
-              ],
+              items: leaseEveryChoices(l10n),
               onChanged: (v) => setState(() {
                 TaskSession.maybeOf(context)?.markChanged();
                 _every = v ?? _every;

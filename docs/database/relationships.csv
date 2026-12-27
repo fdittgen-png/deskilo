@@ -439,6 +439,8 @@ defined,public.interworkspace_changes,answered_by,public.members,id,interworkspa
 defined,public.interworkspace_changes,made_by,public.members,id,interworkspace_changes_made_by_fkey,SET NULL,NO ACTION,true
 defined,public.interworkspace_changes,order_id,public.interworkspace_orders,id,interworkspace_changes_order_id_fkey,CASCADE,NO ACTION,true
 defined,public.interworkspace_changes,workspace_id,public.workspaces,id,interworkspace_changes_workspace_id_fkey,CASCADE,NO ACTION,true
+defined,public.interworkspace_deliveries,order_id,public.interworkspace_orders,id,interworkspace_deliveries_order_id_fkey,CASCADE,NO ACTION,true
+defined,public.interworkspace_deliveries,workspace_id,public.workspaces,id,interworkspace_deliveries_workspace_id_fkey,CASCADE,NO ACTION,true
 defined,public.interworkspace_orders,answered_by,public.members,id,interworkspace_orders_answered_by_fkey,SET NULL,NO ACTION,true
 defined,public.interworkspace_orders,buyer_workspace_id,public.workspaces,id,interworkspace_orders_buyer_workspace_id_fkey,CASCADE,NO ACTION,true
 defined,public.interworkspace_orders,proposed_by,public.members,id,interworkspace_orders_proposed_by_fkey,SET NULL,NO ACTION,true
@@ -628,6 +630,7 @@ defined,public.member_term_changes,member_id,public.members,id,member_term_chang
 defined,public.member_term_changes,requested_by,public.members,id,member_term_changes_requested_by_fkey,SET NULL,NO ACTION,true
 defined,public.member_term_changes,workspace_id,public.workspaces,id,member_term_changes_workspace_id_fkey,CASCADE,NO ACTION,true
 defined,public.members,home_site_id,public.sites,id,members_home_site_id_fkey,SET NULL,NO ACTION,true
+defined,public.members,joined_into,public.members,id,members_joined_into_fkey,NO ACTION,NO ACTION,true
 defined,public.members,managed_by,auth.users,id,members_managed_by_fkey,SET NULL,NO ACTION,true
 defined,public.members,payment_term_profile_id,public.payment_term_profiles,id,members_payment_term_profile_id_fkey,NO ACTION,NO ACTION,true
 defined,public.members,person_id,public.directory_people,id,members_person_id_fkey,NO ACTION,NO ACTION,true
@@ -817,6 +820,11 @@ defined,public.quota_extensions,workspace_id member_id,public.members,workspace_
 defined,public.readiness_acknowledgements,user_id,auth.users,id,readiness_acknowledgements_user_id_fkey,CASCADE,NO ACTION,true
 defined,public.readiness_acknowledgements,workspace_id,public.workspaces,id,readiness_acknowledgements_workspace_id_fkey,CASCADE,NO ACTION,true
 defined,public.realtime_deletions,workspace_id,public.workspaces,id,realtime_deletions_workspace_id_fkey,CASCADE,NO ACTION,true
+defined,public.record_joinings,goes_id,public.members,id,record_joinings_goes_id_fkey,CASCADE,NO ACTION,true
+defined,public.record_joinings,joined_by,public.members,id,record_joinings_joined_by_fkey,SET NULL,NO ACTION,true
+defined,public.record_joinings,separated_by,public.members,id,record_joinings_separated_by_fkey,SET NULL,NO ACTION,true
+defined,public.record_joinings,stays_id,public.members,id,record_joinings_stays_id_fkey,CASCADE,NO ACTION,true
+defined,public.record_joinings,workspace_id,public.workspaces,id,record_joinings_workspace_id_fkey,CASCADE,NO ACTION,true
 defined,public.reminder_attempts,intent_id,public.reminder_intents,id,reminder_attempts_intent_id_fkey,CASCADE,NO ACTION,true
 defined,public.reminder_attempts,workspace_id,public.workspaces,id,reminder_attempts_workspace_id_fkey,CASCADE,NO ACTION,true
 defined,public.reminder_email_sends,intent_id,public.reminder_intents,id,reminder_email_sends_intent_id_fkey,CASCADE,NO ACTION,true

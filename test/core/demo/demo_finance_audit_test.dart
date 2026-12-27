@@ -11,6 +11,7 @@ import 'package:deskilo/core/demo/data/demo_money.dart';
 import 'package:deskilo/core/demo/data/workspace_repository.dart';
 import 'package:deskilo/core/demo/demo_fixture.dart';
 import 'package:deskilo/core/demo/seed/demo_asset_seed.dart';
+import 'package:deskilo/core/demo/seed/demo_billing_customer_seed.dart';
 import 'package:deskilo/core/demo/seed/demo_lease_seed.dart';
 import 'package:deskilo/core/demo/seed/demo_main_books_seed.dart';
 import 'package:deskilo/core/demo/seed/demo_purchase_seed.dart';
@@ -63,13 +64,15 @@ void main() {
         final members = {
           for (final m in [s.workspaces.myMember, ...s.workspaces.otherMembers])
             m.id,
+          // the customers of the main space who are no members are invoiced too
+          if (s.workspaceId == 'ws-1') ...demoBillingCustomerIds,
         };
         final currency = s.workspaces.workspaces
             .singleWhere((w) => w.id == s.workspaceId)
             .currencyCode;
 
         test('${s.name}: every invoice is in its own space, its currency, to '
-            'one of its members, with a unique number', () {
+            'one of its members or customers, with a unique number', () {
           expect(s.money.invoices, isNotEmpty);
           final numbers = <String>{};
           for (final i in s.money.invoices) {
@@ -187,7 +190,7 @@ void main() {
           }
         });
 
-        test('${s.name}: the account ledger is the space\'s own members', () {
+        test('${s.name}: the account ledger is the space\'s own members and customers', () {
           for (final l in s.money.ledger) {
             expect(members, contains(l.memberId), reason: l.id);
             expect(l.amountCents, greaterThanOrEqualTo(0), reason: l.id);
@@ -372,7 +375,6 @@ void main() {
         final purchasing = seedDemoPurchasing(
           fixture.seededAt,
           money: fixture.money,
-          plan: (fixture.workspaces, fixture.floorPlan),
           actor: () => fixture.activeMemberId,
         );
         final books = demoMainBooks(fixture, purchasing);
@@ -402,7 +404,6 @@ void main() {
         final purchasing = seedDemoPurchasing(
           fixture.seededAt,
           money: fixture.money,
-          plan: (fixture.workspaces, fixture.floorPlan),
           actor: () => fixture.activeMemberId,
         );
         Future<List<PurchaseDetail>> details() async => [

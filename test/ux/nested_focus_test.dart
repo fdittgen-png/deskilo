@@ -95,7 +95,8 @@ void main() {
     DateTime opensOn() => tester.widget<DatePickerDialog>(find.byType(DatePickerDialog)).initialDate!;
     final today = DateUtils.dateOnly(app.app.read(clockProvider).now());
     await app.openSurface(leaseForm);
-    for (final control in ['lease-starts', 'lease-until']) {
+    // the start is asked at the last step, which the flow's own test opens
+    for (final control in ['lease-until']) {
       await app.tap(control);
       expect(opensOn().difference(today).inDays.abs(), lessThanOrEqualTo(1), reason: control);
       await app.leave('back');

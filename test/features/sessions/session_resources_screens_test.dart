@@ -7,7 +7,8 @@
 import 'dart:async';
 
 import 'package:deskilo/app/app.dart';
-import 'package:deskilo/core/devices/device_board.dart' show TillBoardPlace;
+import 'package:deskilo/core/places/plan_places.dart';
+import 'package:deskilo/core/places/plan_places_provider.dart';
 import 'package:deskilo/core/ui/ask_text_dialog.dart';
 import 'package:deskilo/features/money/domain/service_item.dart';
 import 'package:deskilo/features/sessions/domain/session_resources.dart';
@@ -24,6 +25,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../helpers/demo_money.dart';
 import '../../helpers/mock_providers.dart';
+import '../../helpers/plan_places.dart';
 
 const _phone = Size(390, 844);
 
@@ -94,6 +96,14 @@ Future<void> _newKind(WidgetTester tester, String name) async {
   await tester.tap(_key('ask-text-save'));
   await _frames(tester);
 }
+
+/// A floor with a room, a table and a seat.
+final _plan = planOf(const [
+  (PlaceKind.level, 'lv-1', 'Ground floor', null),
+  (PlaceKind.office, 'of-1', 'Salle Lumière', (kind: 'level', id: 'lv-1')),
+  (PlaceKind.desk, 'dk-1', 'Big table', (kind: 'office', id: 'of-1')),
+  (PlaceKind.seat, 'st-1', 'Seat 1', (kind: 'desk', id: 'dk-1')),
+]);
 
 void main() {
   for (final width in [390.0, 768.0, 1440.0]) {
@@ -209,12 +219,7 @@ void main() {
   // #4690 -- a room is a place of the floor plan: chosen in its sheet, said to keep classes and bookings apart, stored
   testWidgets('a room is given its place on the floor plan, and the sheet says what that means', (tester) async {
     final (_, resources) = await _pump(tester, '/sessions/rooms', extra: [
-      sessionRoomPlacesProvider.overrideWith((ref) async => const [
-            TillBoardPlace(kind: 'level', id: 'lv-1', label: 'Ground floor'),
-            TillBoardPlace(kind: 'office', id: 'of-1', label: 'Ground floor › Salle Lumière'),
-            TillBoardPlace(kind: 'desk', id: 'dk-1', label: 'Ground floor › Salle Lumière › Big table'),
-            TillBoardPlace(kind: 'seat', id: 'st-1', label: 'Ground floor › Salle Lumière › Big table › Seat 1'),
-          ]),
+      planPlacesOfTest(_plan),
     ]);
     await tester.tap(_key('session-room-add'));
     await _frames(tester);
@@ -222,11 +227,12 @@ void main() {
     expect(_key('session-room-place-notice'), findsNothing);
     await _tap(tester, _key('session-room-place'));
     // the owner's rule (1112): a class room is an office, a table or a level, never a seat
-    expect(find.text('Ground floor'), findsWidgets);
-    expect(find.text('Ground floor › Salle Lumière › Big table'), findsWidgets);
-    expect(find.text('Ground floor › Salle Lumière › Big table › Seat 1'), findsNothing);
-    await tester.tap(find.text('Ground floor › Salle Lumière').last);
-    await _frames(tester);
+    expect(_key('session-room-place-level-lv-1'), findsOneWidget);
+    await _tap(tester, _key('place-fold-of-1'));
+    expect(_key('session-room-place-desk-dk-1'), findsOneWidget);
+    expect(find.text('Seat 1'), findsNothing);
+    await _tap(tester, _key('session-room-place-office-of-1'));
+    expect(find.text('Ground floor › Salle Lumière'), findsOneWidget);
     expect(_key('session-room-place-notice'), findsOneWidget);
     await _tap(tester, _key('session-room-save'));
     final room = (await resources.rooms('ws-1')).single;
@@ -238,10 +244,7 @@ void main() {
   testWidgets('a failed read of the places is shown with Try again, and the room keeps its place', (tester) async {
     var fail = true;
     final (_, resources) = await _pump(tester, '/sessions/rooms', retry: false, extra: [
-      sessionRoomPlacesProvider.overrideWith((ref) async {
-        if (fail) throw StateError('places unreachable');
-        return const [TillBoardPlace(kind: 'office', id: 'of-1', label: 'Ground floor › Salle Lumière')];
-      }),
+      planPlacesProvider.overrideWith((ref) async => fail ? throw StateError('places unreachable') : _plan),
     ]);
     final held = await resources.saveRoom('ws-1', (name: 'Studio A', kind: '', capacity: 8, place: (kind: 'office', id: 'of-1')));
     ProviderScope.containerOf(tester.element(find.byType(Scaffold).first)).invalidate(sessionRoomsProvider('ws-1'));
@@ -255,20 +258,24 @@ void main() {
     final kept = (await resources.rooms('ws-1')).single;
     expect(kept.place, (kind: 'office', id: 'of-1'), reason: 'a read that failed changes nothing of the room');
 
-    fail = false;
     await _tap(tester, _key('session-room-open-${held.id}'));
+    fail = false;
     await _tap(tester, _key('session-room-places-retry'));
     expect(_key('read-failure'), findsNothing);
     expect(_key('session-room-place'), findsOneWidget);
+    expect(find.text('Ground floor › Salle Lumière'), findsOneWidget, reason: 'the room opens with the place it has');
     expect(_key('session-room-place-notice'), findsOneWidget);
+    await _tap(tester, _key('session-room-place'));
+    await _tap(tester, _key('session-room-place-none'));
+    expect(_key('session-room-place-notice'), findsNothing);
+    await _tap(tester, _key('session-room-save'));
+    expect((await resources.rooms('ws-1')).single.place, isNull);
   });
 
   testWidgets('#4719 a room is given an office booked during its classes: it is saved, and the booking is listed under it',
       (tester) async {
     final (_, resources) = await _pump(tester, '/sessions/rooms', extra: [
-      sessionRoomPlacesProvider.overrideWith((ref) async => const [
-            TillBoardPlace(kind: 'office', id: 'of-1', label: 'Ground floor › Salle Lumière'),
-          ]),
+      planPlacesOfTest(_plan),
     ], clashes: (ws, room) => [
       if (room.place?.id == 'of-1')
         RoomPlaceClash(
@@ -295,8 +302,7 @@ void main() {
     await _frames(tester);
     await tester.enterText(_key('session-room-name'), 'Studio Lumière');
     await _tap(tester, _key('session-room-place'));
-    await tester.tap(find.text('Ground floor › Salle Lumière').last);
-    await _frames(tester);
+    await _tap(tester, _key('session-room-place-office-of-1'));
     await _tap(tester, _key('session-room-save'));
 
     final room = (await resources.rooms('ws-1')).single;

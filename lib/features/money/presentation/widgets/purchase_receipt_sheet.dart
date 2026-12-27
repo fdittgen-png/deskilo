@@ -303,7 +303,6 @@ class _PurchaseReceiptSheetState extends ConsumerState<_PurchaseReceiptSheet> {
       const FormGap.small(),
       PurchasePlaceField(
         fieldKey: 'receipt-place-${l.id}',
-        workspaceId: widget.workspaceId,
         value: l.place,
         onChanged: (p) => l.place = p,
       ),
