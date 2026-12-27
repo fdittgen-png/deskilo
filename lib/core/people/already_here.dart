@@ -192,8 +192,8 @@ class AlreadyHereLines extends StatelessWidget {
   );
 }
 
-/// One hit: how sure it is, who it is, the two answers, and beside the first the way to the guide. A name alone is a quiet line that asks nothing and can only be
-/// taken; a person beside a company is only said.
+/// One hit: how sure it is, who it is, the two answers, and beside the first the way to the guide. A name alone is a
+/// quiet line that asks nothing and can only be taken; a person beside a company is only said.
 class _HitLine extends StatelessWidget {
   const _HitLine({required this.here, required this.hit, required this.help});
 
