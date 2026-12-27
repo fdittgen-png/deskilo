@@ -9,6 +9,7 @@ import '../../../../core/links/link_launcher.dart';
 import '../../../../core/phone/phone_entry.dart';
 import '../../../../core/privacy/recording_providers.dart';
 import '../../../../core/theme/app_spacing.dart';
+import '../../../../core/ui/adaptive/task_session.dart';
 import '../../../../core/ui/adaptive/task_surface.dart';
 import '../../../../core/ui/app_text_field.dart';
 import '../../domain/whatsapp_handover.dart';
@@ -141,10 +142,13 @@ class _WhatsappHandoverSheetState extends ConsumerState<WhatsappHandoverSheet> {
                     key: ValueKey('whatsapp-handover-count-$n'),
                     label: Text(l10n.whatsappHandoverCount(n)),
                     selected: _count == n,
-                    onSelected: (_) => setState(() {
-                      _count = n;
-                      _write();
-                    }),
+                    onSelected: (_) {
+                      TaskSession.maybeOf(context)?.markChanged();
+                      setState(() {
+                        _count = n;
+                        _write();
+                      });
+                    },
                   ),
               ],
             ),

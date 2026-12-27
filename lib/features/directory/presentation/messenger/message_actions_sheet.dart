@@ -16,7 +16,6 @@ import '../../../workspace/domain/member_note_refs.dart';
 import '../../../workspace/providers/workspace_providers.dart';
 import '../../domain/message_marks.dart';
 import '../../domain/messenger.dart';
-import '../../domain/whatsapp_handover.dart';
 import '../../providers/messenger_providers.dart';
 import '../../providers/whatsapp_handover_providers.dart';
 import 'edit_message_dialog.dart';

@@ -81,27 +81,7 @@ class WhatsappWay {
   /// Offers to ask the other one for a number, and asks with one ordinary message.
   Future<void> _ask() async {
     final l10n = context.l10n;
-    final yes = await showAppDialog<bool>(
-      context: context,
-      builder: (dialog) => AlertDialog(
-        key: const ValueKey('whatsapp-ask-dialog'),
-        scrollable: true,
-        title: Text(l10n.whatsappHandoverAskTitle),
-        content: Text(l10n.whatsappHandoverAskBody),
-        actions: [
-          TextButton(
-            key: const ValueKey('whatsapp-ask-cancel'),
-            onPressed: () => Navigator.of(dialog).pop(false),
-            child: Text(l10n.commonCancel),
-          ),
-          FilledButton(
-            key: const ValueKey('whatsapp-ask-send'),
-            onPressed: () => Navigator.of(dialog).pop(true),
-            child: Text(l10n.whatsappHandoverAskSend),
-          ),
-        ],
-      ),
-    );
+    final yes = await showAppDialog<bool>(context: context, builder: (_) => const WhatsappAskDialog());
     if (yes != true || !context.mounted) return;
     await runMessenger(
       context,
@@ -143,34 +123,7 @@ class WhatsappHandoverStrip extends ConsumerWidget {
   Future<void> _write(BuildContext context, WidgetRef ref) async {
     final l10n = context.l10n;
     ref.read(whatsappReturnsProvider.notifier).done(place);
-    final field = TextEditingController(text: l10n.whatsappHandoverAgreedPrefix);
-    final body = await showAppDialog<String>(
-      context: context,
-      builder: (dialog) => AlertDialog(
-        scrollable: true,
-        title: Text(l10n.whatsappHandoverAgreed),
-        content: AppTextField(
-          key: const ValueKey('whatsapp-agreed-field'),
-          controller: field,
-          label: '',
-          autofocus: true,
-          minLines: 2,
-          maxLines: 6,
-        ),
-        actions: [
-          TextButton(
-            key: const ValueKey('whatsapp-agreed-cancel'),
-            onPressed: () => Navigator.of(dialog).pop(),
-            child: Text(l10n.commonCancel),
-          ),
-          FilledButton(
-            key: const ValueKey('whatsapp-agreed-send'),
-            onPressed: () => Navigator.of(dialog).pop(field.text.trim()),
-            child: Text(l10n.whatsappHandoverAskSend),
-          ),
-        ],
-      ),
-    );
+    final body = await showAppDialog<String>(context: context, builder: (_) => const WhatsappAgreedDialog());
     if (body != null && body.isNotEmpty && body != l10n.whatsappHandoverAgreedPrefix.trim()) await onWrite(body);
   }
 
@@ -200,6 +153,83 @@ class WhatsappHandoverStrip extends ConsumerWidget {
             ),
         ],
       ),
+    );
+  }
+}
+
+/// Offers to ask the other one for a number; true when the person says so.
+@visibleForTesting
+class WhatsappAskDialog extends StatelessWidget {
+  const WhatsappAskDialog({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    return AlertDialog(
+      key: const ValueKey('whatsapp-ask-dialog'),
+      scrollable: true,
+      title: Text(l10n.whatsappHandoverAskTitle),
+      content: Text(l10n.whatsappHandoverAskBody),
+      actions: [
+        TextButton(
+          key: const ValueKey('whatsapp-ask-cancel'),
+          onPressed: () => Navigator.of(context).pop(false),
+          child: Text(l10n.commonCancel),
+        ),
+        FilledButton(
+          key: const ValueKey('whatsapp-ask-send'),
+          onPressed: () => Navigator.of(context).pop(true),
+          child: Text(l10n.whatsappHandoverAskSend),
+        ),
+      ],
+    );
+  }
+}
+
+/// The field for what was agreed in WhatsApp; answers the words the person sends, or nothing.
+@visibleForTesting
+class WhatsappAgreedDialog extends StatefulWidget {
+  const WhatsappAgreedDialog({super.key});
+
+  @override
+  State<WhatsappAgreedDialog> createState() => _WhatsappAgreedDialogState();
+}
+
+class _WhatsappAgreedDialogState extends State<WhatsappAgreedDialog> {
+  late final _field = TextEditingController(text: context.l10n.whatsappHandoverAgreedPrefix);
+
+  @override
+  void dispose() {
+    _field.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    return AlertDialog(
+      scrollable: true,
+      title: Text(l10n.whatsappHandoverAgreed),
+      content: AppTextField(
+        key: const ValueKey('whatsapp-agreed-field'),
+        controller: _field,
+        label: '',
+        autofocus: true,
+        minLines: 2,
+        maxLines: 6,
+      ),
+      actions: [
+        TextButton(
+          key: const ValueKey('whatsapp-agreed-cancel'),
+          onPressed: () => Navigator.of(context).pop(),
+          child: Text(l10n.commonCancel),
+        ),
+        FilledButton(
+          key: const ValueKey('whatsapp-agreed-send'),
+          onPressed: () => Navigator.of(context).pop(_field.text.trim()),
+          child: Text(l10n.whatsappHandoverAskSend),
+        ),
+      ],
     );
   }
 }

@@ -9,7 +9,6 @@ import 'package:deskilo/core/phone/phone_entry.dart';
 import 'package:deskilo/core/privacy/recording_providers.dart';
 import 'package:deskilo/features/directory/domain/conversation_link.dart';
 import 'package:deskilo/features/directory/domain/messenger.dart';
-import 'package:deskilo/features/directory/domain/whatsapp_handover.dart';
 import 'package:deskilo/features/directory/presentation/messenger/message_actions_sheet.dart';
 import 'package:deskilo/features/directory/presentation/messenger/whatsapp_handover_sheet.dart';
 import 'package:deskilo/features/directory/presentation/messenger/whatsapp_handover_strip.dart';
@@ -65,6 +64,13 @@ class _Server extends FakeMessengerRepository {
       asked.add(body);
 }
 
+/// Taps what carries [key], scrolled into view, and waits for what it opens or closes.
+Future<void> _tap(WidgetTester tester, String key) async {
+  await tester.ensureVisible(find.byKey(ValueKey(key)));
+  await tester.tap(find.byKey(ValueKey(key)));
+  await tester.pumpAndSettle();
+}
+
 const _place = (kind: MessageContextKind.account, id: 'c1', source: '');
 
 /// Shows the header line of a conversation of two; what the person writes down lands in [written].
@@ -101,6 +107,7 @@ Future<void> _openMenu(WidgetTester tester, {required bool locked, required List
     overrides: [
       recordingPrivacyProvider.overrideWithValue(false),
       messengerRepositoryProvider.overrideWith((ref, _) => FakeMessengerRepository()),
+      linkLauncherProvider.overrideWithValue((uri) async => true),
       whatsappHandoverProvider(place).overrideWith((ref) async {
         asked.add(1);
         return const WhatsappHandover(WhatsappState.ready, number: '+33612345678');
@@ -141,11 +148,10 @@ void main() {
   testWidgets('no number to show: nobody is asked before the person says so', (tester) async {
     final server = _Server()..whatsappAnswer = const WhatsappHandover(WhatsappState.theirsMissing);
     await _pumpStrip(tester, server, []);
-    await tester.tap(find.byKey(const ValueKey('whatsapp-handover')));
-    await tester.pumpAndSettle();
+    await _tap(tester, 'whatsapp-handover');
+    expect(find.byType(WhatsappAskDialog), findsOneWidget);
     expect(server.asked, isEmpty);
-    await tester.tap(find.byKey(const ValueKey('whatsapp-ask-send')));
-    await tester.pumpAndSettle();
+    await _tap(tester, 'whatsapp-ask-send');
     expect(server.asked.single, contains('#/settings'));
   });
 
@@ -161,12 +167,11 @@ void main() {
     expect(find.byKey(const ValueKey('whatsapp-agreed')), findsNothing);
     container.read(whatsappReturnsProvider.notifier).left(_place);
     await tester.pumpAndSettle();
-    await tester.tap(find.byKey(const ValueKey('whatsapp-agreed')));
-    await tester.pumpAndSettle();
+    await _tap(tester, 'whatsapp-agreed');
+    expect(find.byType(WhatsappAgreedDialog), findsOneWidget);
     expect(written, isEmpty);
     await tester.enterText(find.byKey(const ValueKey('whatsapp-agreed-field')), 'From WhatsApp: Monday at nine');
-    await tester.tap(find.byKey(const ValueKey('whatsapp-agreed-send')));
-    await tester.pumpAndSettle();
+    await _tap(tester, 'whatsapp-agreed-send');
     expect(written, ['From WhatsApp: Monday at nine']);
     expect(find.byKey(const ValueKey('whatsapp-agreed')), findsNothing);
   });
@@ -181,9 +186,12 @@ void main() {
 
   testWidgets('a message that may be forwarded has the way, and the sheet shows it', (tester) async {
     await _openMenu(tester, locked: false, asked: []);
-    await tester.tap(find.byKey(const ValueKey('message-action-whatsapp')));
-    await tester.pumpAndSettle();
+    await _tap(tester, 'message-action-whatsapp');
     expect(find.textContaining('See you on Monday'), findsOneWidget);
+    await _tap(tester, 'whatsapp-handover-count-0');
+    expect(find.textContaining('See you on Monday'), findsNothing, reason: 'the quotation can be switched off');
+    await _tap(tester, 'whatsapp-handover-open');
+    expect(find.byType(WhatsappHandoverSheet), findsNothing, reason: 'WhatsApp is open, the sheet is done');
   });
 
   testWidgets('while the screen is filmed the sheet shows no name, no text and no number', (tester) async {
@@ -222,9 +230,7 @@ void main() {
     expect(find.byKey(const ValueKey('whatsapp-handover-left')), findsOneWidget);
     expect(opened, isEmpty, reason: 'nothing goes before the person says so');
 
-    await tester.ensureVisible(find.byKey(const ValueKey('whatsapp-handover-open')));
-    await tester.tap(find.byKey(const ValueKey('whatsapp-handover-open')));
-    await tester.pumpAndSettle();
+    await _tap(tester, 'whatsapp-handover-open');
     expect(opened.single.path, '/33612345678');
     expect(opened.single.queryParameters['text'], contains('Bea: See you on Monday'));
     expect(opened.single.queryParameters['text'], endsWith('conversation=x'));
@@ -232,9 +238,7 @@ void main() {
 
   testWidgets('WhatsApp not there: the sheet stays and offers the text and the number', (tester) async {
     await _pumpSheet(tester, there: false, opened: []);
-    await tester.ensureVisible(find.byKey(const ValueKey('whatsapp-handover-open')));
-    await tester.tap(find.byKey(const ValueKey('whatsapp-handover-open')));
-    await tester.pumpAndSettle();
+    await _tap(tester, 'whatsapp-handover-open');
     expect(find.byKey(const ValueKey('whatsapp-handover-failed')), findsOneWidget);
     expect(find.byKey(const ValueKey('whatsapp-handover-copy-text')), findsOneWidget);
     expect(find.byKey(const ValueKey('whatsapp-handover-copy-number')), findsOneWidget);
