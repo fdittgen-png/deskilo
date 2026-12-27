@@ -40,6 +40,9 @@ const _pins = <String, int>{
   // service. Two sections were added (Messages, Push notifications), so
   // everybody is asked again.
   '2026-10-10': 196460937,
+  // 2026-12-27 (#5665) -- how long the profile stays: it goes with the last business only when nothing else of the
+  // person needs it, for example a request that waits or access to invoices. Everybody is asked again.
+  '2026-12-27': 3296302241,
 };
 
 void main() {
