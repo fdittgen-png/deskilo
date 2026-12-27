@@ -172,7 +172,7 @@ create function pg_temp.same_projects(who int) returns bigint language sql volat
 $f$;
 select is(pg_temp.same_projects(1), 100::bigint, 'the projects are those of the list, in its order');
 select is((select string_agg(k, ' ' order by k collate "C") from jsonb_object_keys(pg_temp.projects(1, 'projects') -> 0) k),
-  'budget category category_id closed_on cost_budget customer ends hours id lead revision starts supply title vat_rate_id', 'with what the app reads of them');
+  'budget category category_id closed_on cost_budget customer ends hours id lead place_country place_vat_reviewed revision starts supply title vat_rate_id', 'with what the app reads of them');
 select ok(not (pg_temp.got(1, 'projects', '{}')::jsonb ? 'entries'), 'and no entry beside them');
 select is(pg_temp.same_projects(2), 100::bigint, 'who does not manage purchases is told the projects as well');
 select ok(not jsonb_path_exists(pg_temp.projects(2, 'projects'), '$[*].cost_budget'), 'without what they may cost');

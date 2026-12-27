@@ -14,7 +14,8 @@
 --     names no country, is judged as before.
 
 -- audience: all row readers
-alter table public.freelance_projects add column place_country text, add column place_vat_reviewed boolean;
+alter table public.freelance_projects add column place_country text
+  check (place_country is null or public.country_code_ok(place_country, false)), add column place_vat_reviewed boolean;
 comment on column public.freelance_projects.place_country is 'The country the building stands in, for work on a building; empty means the country of the business.';
 comment on column public.freelance_projects.place_vat_reviewed is 'The business has said that the customer owes the VAT in the country of the building; empty means it has not.';
 
