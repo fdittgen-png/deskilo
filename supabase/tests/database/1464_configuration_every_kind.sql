@@ -2,7 +2,7 @@
 -- A studio saved and started again in another business has the same activities, classes, passes and rules, and no
 -- person. The other business has another currency, its own tax rates and an unrelated room of the same name.
 begin;
-select plan(34);
+select plan(35);
 
 create or replace function pg_temp.act_as(p_user uuid) returns void language plpgsql as $act$
 begin
@@ -80,6 +80,9 @@ do $$ begin
 end $$;
 reset role;
 
+select pg_temp.act_as('00000000-0000-4000-8000-000000001465');
+select is(public.inspect_workspace_template(pg_temp.id('tpl'))->>'status', 'ok', 'the inspection knows every field of it');
+reset role;
 select is((select e->'names' from jsonb_array_elements(current_setting('deskilo.kind.needs')::jsonb) e where e->>'slot' = 'class_teacher'),
   '["First talk", "Morning flow"]'::jsonb, 'who teaches is a local need, and it names the offers');
 select is((select e->>'currency' from jsonb_array_elements(current_setting('deskilo.kind.needs')::jsonb) e where e->>'slot' = 'prices'), 'EUR', 'the prices are a local need with their currency');

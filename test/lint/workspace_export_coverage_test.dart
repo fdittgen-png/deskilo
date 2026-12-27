@@ -77,6 +77,8 @@ final Set<String> _exported = {
 /// quietly becomes partial, so each one is an argument somebody has to
 /// disagree with in review.
 const Map<String, String> _notExported = {
+  'configuration_row_origins':
+      'which row a saved configuration became here: keys and copies of values whose rows are exported themselves; it only keeps a second application from doubling them',
   'take_on_row_remarks':
       'what one reader alone is told about a line of a file: ids of records that are exported themselves, found again by the next check',
   'interworkspace_changes': 'a change of an order of two linked businesses, with the terms of both: a row names the document of the other business, which neither side may read. '

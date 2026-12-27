@@ -99,6 +99,12 @@ actually moves.
 | floor_plan | master_data | floor_plan | B | requires accessories, sites |
 | sites | master_data | sites | B | |
 | booking_rules | configuration | booking_rules, desk_opacity | B | |
+| business_kinds | configuration | business_kind, business_more_kinds | B | a business that says what it is keeps it |
+| business_settings | configuration | business_settings | B | choices and numbers; no text, no amount |
+| units | master_data | workspace_units | B | the business's own units |
+| class_rooms | master_data | session_rooms | B | without the place on the plan |
+| activities | master_data | service_categories | B | requires class_rooms; without who teaches |
+| passes | master_data | session_entitlement_products | B | requires vat, activities, services; never a sold pass |
 | validation_rules | configuration | validation_policies | B | |
 | roles | configuration | role_permissions | B | the matrix of the four roles the product decided |
 | workspace_roles | configuration | workspace_roles | B | the roles the space invented for itself — key, names per locale, permissions, order — group `roles_access`, `keyed_update` on the role's own key (0251). Never `workspace_role_members`: a grant names a member, members do not travel, and a role that arrives holds NOBODY until an owner assigns it (#1505) |

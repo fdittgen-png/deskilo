@@ -530,18 +530,23 @@ begin
 end;
 $function$;
 
-do $do$
-declare v_f text;
-begin
-  foreach v_f in array array['configuration_row_spec()', 'configuration_row_key(text,uuid,uuid)', 'configuration_rows_keyed(jsonb)', 'configuration_row_out(uuid,text,jsonb)',
-    'configuration_row_local(uuid,text,uuid)', 'configuration_rows_export(uuid,text)', 'configuration_row_find(uuid,text,text)', 'configuration_row_here(uuid,text,jsonb)',
-    'configuration_row_decide(uuid,text,jsonb,text)', 'configuration_row_write(uuid,text,uuid,jsonb,jsonb)', 'configuration_setting_travels(text)',
-    'configuration_settings_export(uuid)', 'configuration_settings_import(uuid,jsonb,jsonb,text)', 'configuration_rows_import(uuid,jsonb,jsonb,text)',
-    'configuration_rows_items(uuid,text,jsonb,text)', 'configuration_rows_fence(jsonb,text)', 'configuration_text_check(uuid,jsonb)'] loop
-    execute 'revoke execute on function public.' || v_f || ' from public, anon, authenticated';
-  end loop;
-end
-$do$;
+revoke execute on function public.configuration_row_spec() from public, anon, authenticated;
+revoke execute on function public.configuration_row_key(text,uuid,uuid) from public, anon, authenticated;
+revoke execute on function public.configuration_rows_keyed(jsonb) from public, anon, authenticated;
+revoke execute on function public.configuration_row_out(uuid,text,jsonb) from public, anon, authenticated;
+revoke execute on function public.configuration_row_local(uuid,text,uuid) from public, anon, authenticated;
+revoke execute on function public.configuration_rows_export(uuid,text) from public, anon, authenticated;
+revoke execute on function public.configuration_row_find(uuid,text,text) from public, anon, authenticated;
+revoke execute on function public.configuration_row_here(uuid,text,jsonb) from public, anon, authenticated;
+revoke execute on function public.configuration_row_decide(uuid,text,jsonb,text) from public, anon, authenticated;
+revoke execute on function public.configuration_row_write(uuid,text,uuid,jsonb,jsonb) from public, anon, authenticated;
+revoke execute on function public.configuration_setting_travels(text) from public, anon, authenticated;
+revoke execute on function public.configuration_settings_export(uuid) from public, anon, authenticated;
+revoke execute on function public.configuration_settings_import(uuid,jsonb,jsonb,text) from public, anon, authenticated;
+revoke execute on function public.configuration_rows_import(uuid,jsonb,jsonb,text) from public, anon, authenticated;
+revoke execute on function public.configuration_rows_items(uuid,text,jsonb,text) from public, anon, authenticated;
+revoke execute on function public.configuration_rows_fence(jsonb,text) from public, anon, authenticated;
+revoke execute on function public.configuration_text_check(uuid,jsonb) from public, anon, authenticated;
 
 -- ── the functions that exist take the new parts in ───────────────────────────────────────────────────────────────
 -- Replaces the one place a pattern names; null when it is not there exactly once.
@@ -648,10 +653,112 @@ begin
       || coalesce((select jsonb_agg(s order by ord)$n$)
     ) v(fn, pattern, new) loop
     v_def := pg_temp.place_replace(pg_get_functiondef(('public.' || v_p.fn)::regprocedure), v_p.pattern, v_p.new);
-    if v_def is null then raise exception '1464: the place in % is not there exactly once', v_p.fn; end if;
+    if v_def is null then raise exception '1464: the place in % is not there exactly once', v_p.fn using errcode = 'DKG11'; end if;
     execute v_def;
   end loop;
 end
 $do$;
+
+-- ── what the inspection of a saved configuration knows ───────────────────────────────────────────────────────────
+-- BEGIN TEMPLATE FIELD ROWS (dart run tool/build_template_field_registry_sql.dart)
+insert into public.template_field_entries (field_id, entry) values
+('tables.business_settings[].key', '{"entity":"business_settings","type":"text","portability":"literal","absent":"inherit","key":"key","process":"operations"}'),
+('tables.business_settings[].value', '{"entity":"business_settings","type":"text","portability":"literal","absent":"inherit","key":"key","process":"operations"}'),
+('tables.service_categories[].built_in', '{"entity":"activities","type":"boolean","portability":"literal","absent":"inherit","key":"label","process":"membershipCommerce"}'),
+('tables.service_categories[].code', '{"entity":"activities","type":"text","portability":"literal","absent":"inherit","key":"label","process":"membershipCommerce"}'),
+('tables.service_categories[].label', '{"entity":"activities","type":"text","portability":"literal","absent":"inherit","key":"label","process":"membershipCommerce"}'),
+('tables.service_categories[].rooms', '{"entity":"activities","type":"list","portability":"reference","absent":"inherit","key":"label","bindings":["session_rooms.row_key"],"process":"membershipCommerce"}'),
+('tables.service_categories[].row_key', '{"entity":"activities","type":"text","portability":"literal","absent":"inherit","key":"label","process":"membershipCommerce"}'),
+('tables.service_categories[].session_cancel_hours', '{"entity":"activities","type":"integer","portability":"literal","absent":"inherit","key":"label","process":"membershipCommerce"}'),
+('tables.service_categories[].session_closes_minutes', '{"entity":"activities","type":"integer","portability":"literal","absent":"inherit","key":"label","process":"membershipCommerce"}'),
+('tables.service_categories[].session_late_cost', '{"entity":"activities","type":"text","portability":"literal","absent":"inherit","key":"label","process":"membershipCommerce"}'),
+('tables.service_categories[].session_max_places', '{"entity":"activities","type":"integer","portability":"literal","absent":"inherit","key":"label","process":"membershipCommerce"}'),
+('tables.service_categories[].session_min_participants', '{"entity":"activities","type":"integer","portability":"literal","absent":"inherit","key":"label","process":"membershipCommerce"}'),
+('tables.service_categories[].session_no_show_cost', '{"entity":"activities","type":"text","portability":"literal","absent":"inherit","key":"label","process":"membershipCommerce"}'),
+('tables.service_categories[].session_opens_days', '{"entity":"activities","type":"integer","portability":"literal","absent":"inherit","key":"label","process":"membershipCommerce"}'),
+('tables.service_categories[].session_promote_until_minutes', '{"entity":"activities","type":"integer","portability":"literal","absent":"inherit","key":"label","process":"membershipCommerce"}'),
+('tables.service_categories[].session_waiting_list', '{"entity":"activities","type":"boolean","portability":"literal","absent":"inherit","key":"label","process":"membershipCommerce"}'),
+('tables.service_categories[].sort_order', '{"entity":"activities","type":"integer","portability":"literal","absent":"inherit","key":"label","process":"membershipCommerce"}'),
+('tables.service_categories[].variant', '{"entity":"activities","type":"text","portability":"literal","absent":"inherit","key":"label","process":"membershipCommerce"}'),
+('tables.service_categories[].words', '{"entity":"activities","type":"map","portability":"literal","absent":"inherit","key":"label","process":"membershipCommerce"}'),
+('tables.services[].activity', '{"entity":"services","type":"text","portability":"reference","absent":"inherit","key":"name","bindings":["service_categories.row_key"],"process":"membershipCommerce"}'),
+('tables.services[].currency', '{"entity":"services","type":"text","portability":"literal","absent":"inherit","key":"name","process":"membershipCommerce"}'),
+('tables.services[].delivery', '{"entity":"services","type":"text","portability":"literal","absent":"inherit","key":"name","process":"membershipCommerce"}'),
+('tables.services[].description', '{"entity":"services","type":"text","portability":"literal","absent":"inherit","key":"name","process":"membershipCommerce"}'),
+('tables.services[].duration_minutes', '{"entity":"services","type":"integer","portability":"literal","absent":"inherit","key":"name","process":"membershipCommerce"}'),
+('tables.services[].level', '{"entity":"services","type":"text","portability":"literal","absent":"inherit","key":"name","process":"membershipCommerce"}'),
+('tables.services[].min_age', '{"entity":"services","type":"integer","portability":"literal","absent":"inherit","key":"name","process":"membershipCommerce"}'),
+('tables.services[].offer_eligibility', '{"entity":"services","type":"text","portability":"literal","absent":"inherit","key":"name","process":"membershipCommerce"}'),
+('tables.services[].offer_fees_cents', '{"entity":"services","type":"cents","portability":"literal","absent":"inherit","key":"name","process":"membershipCommerce"}'),
+('tables.services[].offer_party_size', '{"entity":"services","type":"integer","portability":"literal","absent":"inherit","key":"name","process":"membershipCommerce"}'),
+('tables.services[].offer_resource', '{"entity":"services","type":"text","portability":"literal","absent":"inherit","key":"name","process":"membershipCommerce"}'),
+('tables.services[].offer_unit', '{"entity":"services","type":"text","portability":"literal","absent":"inherit","key":"name","process":"membershipCommerce"}'),
+('tables.services[].offered_as', '{"entity":"services","type":"text","portability":"literal","absent":"inherit","key":"name","process":"membershipCommerce"}'),
+('tables.services[].purchasable', '{"entity":"services","type":"boolean","portability":"literal","absent":"inherit","key":"name","process":"membershipCommerce"}'),
+('tables.services[].room_kind', '{"entity":"services","type":"text","portability":"literal","absent":"inherit","key":"name","process":"membershipCommerce"}'),
+('tables.services[].row_key', '{"entity":"services","type":"text","portability":"literal","absent":"inherit","key":"name","process":"membershipCommerce"}'),
+('tables.services[].sellable', '{"entity":"services","type":"boolean","portability":"literal","absent":"inherit","key":"name","process":"membershipCommerce"}'),
+('tables.services[].session_buffer_after_minutes', '{"entity":"services","type":"integer","portability":"literal","absent":"inherit","key":"name","process":"membershipCommerce"}'),
+('tables.services[].session_buffer_before_minutes', '{"entity":"services","type":"integer","portability":"literal","absent":"inherit","key":"name","process":"membershipCommerce"}'),
+('tables.services[].session_cancel_hours', '{"entity":"services","type":"integer","portability":"literal","absent":"inherit","key":"name","process":"membershipCommerce"}'),
+('tables.services[].session_closes_minutes', '{"entity":"services","type":"integer","portability":"literal","absent":"inherit","key":"name","process":"membershipCommerce"}'),
+('tables.services[].session_deposit_percent', '{"entity":"services","type":"integer","portability":"literal","absent":"inherit","key":"name","process":"membershipCommerce"}'),
+('tables.services[].session_join', '{"entity":"services","type":"text","portability":"literal","absent":"inherit","key":"name","process":"membershipCommerce"}'),
+('tables.services[].session_late_cost', '{"entity":"services","type":"text","portability":"literal","absent":"inherit","key":"name","process":"membershipCommerce"}'),
+('tables.services[].session_max_places', '{"entity":"services","type":"integer","portability":"literal","absent":"inherit","key":"name","process":"membershipCommerce"}'),
+('tables.services[].session_min_participants', '{"entity":"services","type":"integer","portability":"literal","absent":"inherit","key":"name","process":"membershipCommerce"}'),
+('tables.services[].session_no_show_cost', '{"entity":"services","type":"text","portability":"literal","absent":"inherit","key":"name","process":"membershipCommerce"}'),
+('tables.services[].session_opens_days', '{"entity":"services","type":"integer","portability":"literal","absent":"inherit","key":"name","process":"membershipCommerce"}'),
+('tables.services[].session_promote_until_minutes', '{"entity":"services","type":"integer","portability":"literal","absent":"inherit","key":"name","process":"membershipCommerce"}'),
+('tables.services[].session_step_minutes', '{"entity":"services","type":"integer","portability":"literal","absent":"inherit","key":"name","process":"membershipCommerce"}'),
+('tables.services[].session_waiting_list', '{"entity":"services","type":"boolean","portability":"literal","absent":"inherit","key":"name","process":"membershipCommerce"}'),
+('tables.services[].sort_order', '{"entity":"services","type":"integer","portability":"literal","absent":"inherit","key":"name","process":"membershipCommerce"}'),
+('tables.services[].stockable', '{"entity":"services","type":"boolean","portability":"literal","absent":"inherit","key":"name","process":"membershipCommerce"}'),
+('tables.services[].supply_class', '{"entity":"services","type":"text","portability":"literal","absent":"inherit","key":"name","process":"membershipCommerce"}'),
+('tables.services[].usual_capacity', '{"entity":"services","type":"integer","portability":"literal","absent":"inherit","key":"name","process":"membershipCommerce"}'),
+('tables.session_entitlement_products[].active', '{"entity":"passes","type":"boolean","portability":"literal","absent":"inherit","key":"name","process":"membershipCommerce"}'),
+('tables.session_entitlement_products[].activities', '{"entity":"passes","type":"list","portability":"reference","absent":"inherit","key":"name","bindings":["service_categories.row_key"],"process":"membershipCommerce"}'),
+('tables.session_entitlement_products[].covers', '{"entity":"passes","type":"map","portability":"literal","absent":"inherit","key":"name","process":"membershipCommerce"}'),
+('tables.session_entitlement_products[].currency', '{"entity":"passes","type":"text","portability":"literal","absent":"inherit","key":"name","process":"membershipCommerce"}'),
+('tables.session_entitlement_products[].fee_rule', '{"entity":"passes","type":"text","portability":"literal","absent":"inherit","key":"name","process":"membershipCommerce"}'),
+('tables.session_entitlement_products[].kind', '{"entity":"passes","type":"text","portability":"literal","absent":"inherit","key":"name","process":"membershipCommerce"}'),
+('tables.session_entitlement_products[].name', '{"entity":"passes","type":"text","portability":"literal","absent":"inherit","key":"name","process":"membershipCommerce"}'),
+('tables.session_entitlement_products[].price_minor', '{"entity":"passes","type":"cents","portability":"literal","absent":"inherit","key":"name","process":"membershipCommerce"}'),
+('tables.session_entitlement_products[].quota', '{"entity":"passes","type":"integer","portability":"literal","absent":"inherit","key":"name","process":"membershipCommerce"}'),
+('tables.session_entitlement_products[].quota_basis', '{"entity":"passes","type":"text","portability":"literal","absent":"inherit","key":"name","process":"membershipCommerce"}'),
+('tables.session_entitlement_products[].quota_period', '{"entity":"passes","type":"text","portability":"literal","absent":"inherit","key":"name","process":"membershipCommerce"}'),
+('tables.session_entitlement_products[].row_key', '{"entity":"passes","type":"text","portability":"literal","absent":"inherit","key":"name","process":"membershipCommerce"}'),
+('tables.session_entitlement_products[].service', '{"entity":"passes","type":"text","portability":"reference","absent":"inherit","key":"name","bindings":["services.row_key"],"process":"membershipCommerce"}'),
+('tables.session_entitlement_products[].sessions', '{"entity":"passes","type":"integer","portability":"literal","absent":"inherit","key":"name","process":"membershipCommerce"}'),
+('tables.session_entitlement_products[].share_pct', '{"entity":"passes","type":"integer","portability":"literal","absent":"inherit","key":"name","process":"membershipCommerce"}'),
+('tables.session_entitlement_products[].unit', '{"entity":"passes","type":"text","portability":"literal","absent":"inherit","key":"name","process":"membershipCommerce"}'),
+('tables.session_entitlement_products[].validity_days', '{"entity":"passes","type":"integer","portability":"literal","absent":"inherit","key":"name","process":"membershipCommerce"}'),
+('tables.session_entitlement_products[].validity_months', '{"entity":"passes","type":"integer","portability":"literal","absent":"inherit","key":"name","process":"membershipCommerce"}'),
+('tables.session_entitlement_products[].validity_rule', '{"entity":"passes","type":"text","portability":"literal","absent":"inherit","key":"name","process":"membershipCommerce"}'),
+('tables.session_rooms[].capacity', '{"entity":"class_rooms","type":"integer","portability":"literal","absent":"inherit","key":"name","process":"spaceManagement"}'),
+('tables.session_rooms[].kind', '{"entity":"class_rooms","type":"text","portability":"literal","absent":"inherit","key":"name","process":"spaceManagement"}'),
+('tables.session_rooms[].name', '{"entity":"class_rooms","type":"text","portability":"literal","absent":"inherit","key":"name","process":"spaceManagement"}'),
+('tables.session_rooms[].reserve_ahead_days', '{"entity":"class_rooms","type":"integer","portability":"literal","absent":"inherit","key":"name","process":"spaceManagement"}'),
+('tables.session_rooms[].reserve_approval', '{"entity":"class_rooms","type":"text","portability":"literal","absent":"inherit","key":"name","process":"spaceManagement"}'),
+('tables.session_rooms[].reserve_cancel_hours', '{"entity":"class_rooms","type":"integer","portability":"literal","absent":"inherit","key":"name","process":"spaceManagement"}'),
+('tables.session_rooms[].reserve_from_minute', '{"entity":"class_rooms","type":"integer","portability":"literal","absent":"inherit","key":"name","process":"spaceManagement"}'),
+('tables.session_rooms[].reserve_max_minutes', '{"entity":"class_rooms","type":"integer","portability":"literal","absent":"inherit","key":"name","process":"spaceManagement"}'),
+('tables.session_rooms[].reserve_min_minutes', '{"entity":"class_rooms","type":"integer","portability":"literal","absent":"inherit","key":"name","process":"spaceManagement"}'),
+('tables.session_rooms[].reserve_notice_minutes', '{"entity":"class_rooms","type":"integer","portability":"literal","absent":"inherit","key":"name","process":"spaceManagement"}'),
+('tables.session_rooms[].reserve_own_work', '{"entity":"class_rooms","type":"boolean","portability":"literal","absent":"inherit","key":"name","process":"spaceManagement"}'),
+('tables.session_rooms[].reserve_until_minute', '{"entity":"class_rooms","type":"integer","portability":"literal","absent":"inherit","key":"name","process":"spaceManagement"}'),
+('tables.session_rooms[].row_key', '{"entity":"class_rooms","type":"text","portability":"literal","absent":"inherit","key":"name","process":"spaceManagement"}'),
+('tables.workspace_units[].code', '{"entity":"units","type":"text","portability":"literal","absent":"inherit","key":"code","process":"operations"}'),
+('tables.workspace_units[].dimension', '{"entity":"units","type":"text","portability":"literal","absent":"inherit","key":"code","process":"operations"}'),
+('tables.workspace_units[].factor_den', '{"entity":"units","type":"integer","portability":"literal","absent":"inherit","key":"code","process":"operations"}'),
+('tables.workspace_units[].factor_num', '{"entity":"units","type":"integer","portability":"literal","absent":"inherit","key":"code","process":"operations"}'),
+('tables.workspace_units[].label', '{"entity":"units","type":"text","portability":"literal","absent":"inherit","key":"code","process":"operations"}'),
+('tables.workspace_units[].row_key', '{"entity":"units","type":"text","portability":"literal","absent":"inherit","key":"code","process":"operations"}'),
+('tables.workspace_units[].sort_order', '{"entity":"units","type":"integer","portability":"literal","absent":"inherit","key":"code","process":"operations"}'),
+('tables.workspace_units[].un_ece_code', '{"entity":"units","type":"text","portability":"literal","absent":"inherit","key":"code","process":"operations"}'),
+('workspace.business_kind', '{"entity":"business_kinds","type":"text","portability":"literal","absent":"product_default","process":"operations"}'),
+('workspace.business_more_kinds', '{"entity":"business_kinds","type":"text","portability":"literal","absent":"product_default","process":"operations"}')
+on conflict (field_id) do update set entry = excluded.entry;
+-- END TEMPLATE FIELD ROWS
 
 select public.set_deskilo_schema_version(1464);

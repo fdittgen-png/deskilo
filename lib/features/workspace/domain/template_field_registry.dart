@@ -97,6 +97,8 @@ const Map<String, String> entityProcesses = {
   'document_design': 'documentsInformation', 'document_links': 'documentsInformation',
   'number_sequences': 'billingPayments', 'closure_days': 'coordination',
   'invitations': 'workspaceAccess', 'lexicon': 'operations', 'branding': 'operations',
+  'business_kinds': 'operations', 'business_settings': 'operations', 'units': 'operations',
+  'class_rooms': 'spaceManagement', 'activities': 'membershipCommerce', 'passes': 'membershipCommerce',
   'field_definitions': 'workspaceAccess', 'workspace': 'operations', 'template': 'operations',
 };
 
@@ -191,6 +193,8 @@ List<TemplateFieldSpec> _workspaceColumns() => [
           values: ['A4', 'Letter'], dependsOn: ['workspace.country_code']),
       _f('workspace.document_language_confirmed', 'workspace', _bool, p: _never,
           reason: "this space's own to-do, set when its language is saved"),
+      for (final c in ['business_kind', 'business_more_kinds'])
+        _f('workspace.$c', 'business_kinds', _text, absent: _product),
       _f('workspace.vat_regime', 'identity', TemplateFieldType.enumeration, absent: _product),
       _f('workspace.subscription_vat_rate', 'vat', _text, p: _ref, bindings: ['vat_rates.label']),
       _f('workspace.desk_opacity', 'booking_rules', TemplateFieldType.percent, absent: _product, min: 20, max: 100),
@@ -266,6 +270,13 @@ List<TemplateFieldSpec> _wordingAndLooks() => [
       _f('workspace.branding.seat_palette', 'branding', TemplateFieldType.enumeration, absent: _product),
     ];
 
+/// The rules of booking and cancelling that an activity and an offer both carry.
+const Map<String, TemplateFieldType> _sessionRules = {
+  'session_opens_days': _int, 'session_closes_minutes': _int, 'session_cancel_hours': _int,
+  'session_late_cost': _text, 'session_no_show_cost': _text, 'session_min_participants': _int,
+  'session_max_places': _int, 'session_waiting_list': _bool, 'session_promote_until_minutes': _int,
+};
+
 List<TemplateFieldSpec> _row(String table, String entity, String key,
         Map<String, TemplateFieldType> columns,
         {Map<String, TemplatePortability> portability = const {},
@@ -303,8 +314,36 @@ List<TemplateFieldSpec> _tables() => [
           c: 'retired: a business\'s tariffs are its fee bands (#4042)',
       }),
       ..._row('services', 'services', 'name', {
-        'name': _text, 'price_cents': _cents, 'active': _bool, 'stock': _int, 'vat_rate': _text,
-      }, refs: {'vat_rate': 'vat_rates.label'}),
+        for (final c in ['row_key', 'name', 'currency', 'supply_class', 'description', 'vat_rate', 'activity', 'offered_as',
+          'level', 'room_kind', 'delivery', 'session_join', 'offer_unit', 'offer_resource', 'offer_eligibility']) c: _text,
+        for (final c in ['price_cents', 'offer_fees_cents']) c: _cents,
+        for (final c in ['active', 'stockable', 'purchasable', 'sellable']) c: _bool,
+        for (final c in ['stock', 'duration_minutes', 'sort_order', 'min_age', 'usual_capacity', 'session_buffer_before_minutes',
+          'session_buffer_after_minutes', 'session_step_minutes', 'session_deposit_percent', 'offer_party_size']) c: _int,
+        ..._sessionRules,
+      }, refs: {'vat_rate': 'vat_rates.label', 'activity': 'service_categories.row_key'}),
+      ..._row('business_settings', 'business_settings', 'key', {'key': _text, 'value': _text}),
+      ..._row('workspace_units', 'units', 'code', {
+        for (final c in ['row_key', 'code', 'label', 'dimension', 'un_ece_code']) c: _text,
+        for (final c in ['factor_num', 'factor_den', 'sort_order']) c: _int,
+      }),
+      ..._row('session_rooms', 'class_rooms', 'name', {
+        for (final c in ['row_key', 'name', 'kind', 'reserve_approval']) c: _text,
+        'reserve_own_work': _bool,
+        for (final c in ['capacity', 'reserve_from_minute', 'reserve_until_minute', 'reserve_ahead_days',
+          'reserve_notice_minutes', 'reserve_min_minutes', 'reserve_max_minutes', 'reserve_cancel_hours']) c: _int,
+      }),
+      ..._row('service_categories', 'activities', 'label', {
+        for (final c in ['row_key', 'code', 'label', 'variant']) c: _text,
+        'built_in': _bool, 'sort_order': _int, 'words': TemplateFieldType.map, 'rooms': TemplateFieldType.list,
+        ..._sessionRules,
+      }, refs: {'rooms': 'session_rooms.row_key'}),
+      ..._row('session_entitlement_products', 'passes', 'name', {
+        for (final c in ['row_key', 'name', 'kind', 'currency', 'quota_period', 'unit', 'validity_rule', 'quota_basis',
+          'fee_rule', 'service']) c: _text,
+        for (final c in ['sessions', 'quota', 'validity_days', 'validity_months', 'share_pct']) c: _int,
+        'price_minor': _cents, 'active': _bool, 'covers': TemplateFieldType.map, 'activities': TemplateFieldType.list,
+      }, refs: {'activities': 'service_categories.row_key', 'service': 'services.row_key'}),
       ..._row('packages', 'packages', 'name', {
         'name': _text, 'days': _int, 'price_cents': _cents, 'active': _bool, 'vat_rate': _text,
       }, refs: {'vat_rate': 'vat_rates.label'}),
