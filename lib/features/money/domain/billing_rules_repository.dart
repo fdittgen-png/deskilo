@@ -33,4 +33,7 @@ abstract interface class BillingRulesRepository {
   /// #3633 — bills the studio's monthly subscriptions that are due (the month each is in, the coming one in the advance
   /// window), apart from the community's runs; answers how many months it billed.
   Future<int> sweepSessionSubscriptions(String workspaceId);
+
+  /// The last run and what the runs could not make, with the reason; refused (DKN01) for whoever issues no invoices.
+  Future<BillingRunOverview> fetchRunOverview(String workspaceId);
 }

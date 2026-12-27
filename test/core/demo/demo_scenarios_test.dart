@@ -50,6 +50,7 @@ import 'package:deskilo/core/demo/data/demo_tse_connection.dart';
 import 'package:deskilo/core/demo/data/demo_tse_counter.dart';
 import 'package:deskilo/core/demo/data/demo_tse_signer.dart';
 import 'package:deskilo/core/demo/data/demo_workspace_units.dart';
+import 'package:deskilo/core/demo/data/fake_counterparts.dart' show CounterpartKind;
 import 'package:deskilo/core/demo/data/fake_organisation_repository.dart';
 import 'package:deskilo/core/demo/data/fixture_clock.dart';
 import 'package:deskilo/core/demo/data/kpi_repositories.dart';
@@ -2414,7 +2415,7 @@ final Map<WorkspaceFeature, _Scenario> _scenarios = {
     'Ada accepts the quote of Kessler Conseil, which came a second time for less, and has her purchase order',
     (w) async {
       final shared = demoCounterparts(w.f);
-      final waiting = (await shared.of(demoFirstSpaceId))!.single;
+      final waiting = (await shared.of(demoFirstSpaceId))!.firstWhere((c) => c.origin == CounterpartKind.quote);
       final made = await shared.accept(demoFirstSpaceId, waiting.id, version: waiting.version, requestId: 'scenario');
       final order = w.f.stores.at(DemoSpaceKey.home).orders.orders.byId(made.documentId);
       return waiting.versions.length == 2 &&

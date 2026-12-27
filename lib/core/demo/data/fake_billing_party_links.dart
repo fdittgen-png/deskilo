@@ -136,6 +136,9 @@ class FakeBillingPartyLinkRepository implements BillingPartyLinkRepository, Fake
   Never _refuse(BillingPartyLinkRefusalKind kind) =>
       throw BillingPartyLinkRefusal(kind);
 
+  /// What the seller set at one of its links: whether what the customer sends about orders is taken over by itself.
+  LinkAutoAccept? Function(String linkId) autoAcceptOf = (_) => null;
+
   /// A link as it stands, seeded (the Demo's verified Lindner Beratung).
   void seed(String seller, String customerName, BillingPartyLink link) =>
       _links.add((seller: seller, customer: customerName, link: link));
@@ -202,6 +205,7 @@ class FakeBillingPartyLinkRepository implements BillingPartyLinkRepository, Fake
             decidedAt: l.link.decidedAt,
             revokedAt: l.link.revokedAt,
             business: businesses[l.link.targetWorkspaceId] ?? '',
+            autoAccept: autoAcceptOf(l.link.id),
           )
         else if (l.seller == workspaceId)
           l.link,

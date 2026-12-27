@@ -2422,7 +2422,7 @@ Vous voulez quitter un espace et faire effacer vos données.
 **Étapes**
 
 1. Ouvrez [Confidentialité et données](app:/privacy).
-2. Touchez **Quitter cet espace et effacer mes données**.
+2. Touchez **Quitter … et effacer mes données**. La ligne nomme l'entreprise concernée. Si vous appartenez à plusieurs, ouvrez **Confidentialité et données** depuis Moi et choisissez-y d'abord l'entreprise ; celle qui est ouverte le reste.
 3. Lisez ce que cela va faire, saisissez le mot de confirmation et touchez **Effacer**.
 
 **Bon à savoir**
@@ -3713,6 +3713,7 @@ Lorsqu’un client, un fournisseur ou un enseignant est une entreprise qui utili
 - **Ses données.** Si la fiche dit autre chose que ce que l’entreprise déclare d’elle-même, elle affiche **Ses propres données sont différentes**, les deux côte à côte. **Utiliser les siennes** les enregistre dans votre fiche ; rien ne change tout seul. Une facture déjà émise garde ce qu’elle disait. Les coordonnées bancaires ne passent jamais par un lien : prenez-les sur la facture. Une nouvelle fiche créée en confirmant un lien porte ses données aussitôt si l’administrateur de l’autre entreprise a demandé le lien ; sinon, elle ne porte que le nom jusqu’à l’accord de cet administrateur.
 - **Écrire.** **Écrire** sur la fiche envoie un message à la personne qui a accepté le lien. Le menu d’une facture, d’une commande ou d’une facture fournisseur le propose aussi ; le message commence alors par le numéro du document.
 - **Affaires avec ce client.** La fiche d’un client affiche **Doit** (ce qui reste dû, avant les paiements pas encore rapprochés), **Commandes en cours** (brouillons et confirmées) et **Nouveau**, qui commence un devis, une commande ou une facture pour ce client.
+- **Commandes d’une entreprise liée.** Au lien d’un client ou d’un fournisseur, un interrupteur reprend automatiquement ce que cette entreprise envoie sur les commandes. Il est désactivé au départ : voir [Reprendre automatiquement ce qu’une entreprise liée envoie](help:user.money.orders.automatic).
 - **Ce que vous louez.** Si une entreprise vous a comme client lié, **Entreprises liées** affiche sous **Ce que vous louez aux entreprises liées** chaque place, l’horaire et le montant facturé. Il faut le droit de gérer les achats.
 - Demander requiert le droit de gérer les clients facturés pour un client, les achats pour un fournisseur et les prestations pour un enseignant.
 - Un code mal saisi, utilisé, expiré ou révoqué est refusé avec les mêmes mots. Redemander après une réponse perdue ne demande qu’une fois ; après un refus, utilisez un nouveau code.
@@ -4055,7 +4056,7 @@ Les deux entreprises sont liées dans les deux sens : l’une est le client, l�
 
 **Bon à savoir**
 
-- **Une fois accepté.** L’autre entreprise a alors sa propre commande. À partir d’un devis accepté, vous créez votre commande client avec **Créer la commande**, comme toujours.
+- **Une fois accepté.** L’autre entreprise a alors sa propre commande. À partir d’un devis accepté, vous créez votre commande client avec **Créer la commande**, comme toujours. Dès lors, la carte dit si les deux documents concordent : voir [Quand une commande commune change](help:user.money.orders.changes).
 - **S’il est renvoyé.** Modifiez d’abord le devis et envoyez sa nouvelle version. Une commande peut aussi repartir telle quelle, avec **Envoyer à nouveau**.
 - **Montants hors taxes.** Tous les montants sont hors taxes ; votre propre TVA figure dans votre propre document. Une ligne dont le total ne vient pas d’un prix en centimes entiers ne peut pas être envoyée : l’app nomme la ligne, et rien n’est envoyé.
 - **Quand le lien prend fin,** les documents des deux entreprises restent tels quels. Ce qui attendait encore ne peut plus être accepté.
@@ -4066,7 +4067,7 @@ Les deux entreprises sont liées dans les deux sens : l’une est le client, l�
 
 **Public:** Administrateur·rice · Propriétaire
 
-Un fournisseur lié vous a envoyé un devis ou une commande, ou un client lié a commandé chez vous. Vous lisez, vous répondez, et votre propre commande est créée à partir de là.
+Un fournisseur lié vous a envoyé un devis ou une commande, ou un client lié a commandé chez vous. Vous lisez, vous répondez, et votre propre commande est créée à partir de là. Ce que l’une d’elles demande de modifier dans une commande que vous avez toutes les deux attend au même endroit : voir [Quand une commande commune change](help:user.money.orders.changes).
 
 <!-- image: user-money-orders-received -->
 
@@ -4085,6 +4086,91 @@ Un fournisseur lié vous a envoyé un devis ou une commande, ou un client lié a
 - **Dans la démo,** avec le regard **Le propriétaire**, un devis de Kessler Conseil envoyé deux fois attend dans les bons de commande de l’Atelier du Marché.
 
 **Voir aussi:** [Commandes avec des entreprises liées](help:user.money.orders.linked) · [Enregistrer une livraison](help:user.money.purchases.delivery) · [Une facture d’une entreprise liée](help:user.money.purchases.linked)
+
+### Quand une commande commune change
+
+**Public:** Administrateur·rice · Propriétaire
+
+Une entreprise liée et vous avez chacune votre propre document de la même commande. Quand un côté modifie ou annule le sien, l’autre est consulté et répond.
+
+**Étapes**
+
+1. Ouvrez [Bons de commande](app:/money/purchase-orders) ou [Commandes clients](app:/money/orders). Ce qui attend votre réponse figure au-dessus de la liste, sous **Envoyé par des entreprises liées**. Si vous faites partie de plusieurs entreprises, **Vous attend** dans Moi le compte parmi ce qui est à décider dans celle-ci.
+2. Touchez-le. Votre commande s’ouvre, et la carte au nom de l’entreprise dit ce qui doit changer et pourquoi. Sur un bon de commande, la carte se trouve au-dessus des lignes.
+3. Choisissez **Accepter**. Un bon de commande est modifié aussitôt. Pour une commande client, un brouillon modifié est créé ; il compte dès que quelqu’un choisit **Confirmer la commande**.
+4. Ou choisissez **Renvoyer** et écrivez pourquoi sous **Votre motif**. L’autre entreprise le lit, et votre commande reste telle quelle.
+
+**Bon à savoir**
+
+- **Ce que dit la carte.** Les deux documents disent la même chose, un côté attend la réponse de l’autre, ou les deux diffèrent et pourquoi.
+- **Quand vous modifiez la vôtre.** Confirmez la commande client modifiée comme toujours : l’acheteur est consulté. Pour un bon de commande envoyé, voir [Demander à un fournisseur de modifier une commande](help:user.money.orders.wish).
+- **Annuler et solder le reste.** Choisissez **Annuler la commande** ou **Solder le reste** comme toujours. L’autre entreprise est invitée à suivre et lit le motif que vous avez écrit. Si l’on vous demande d’annuler, choisissez **Annuler aussi ma commande**. Cela n’est possible que tant que rien n’est arrivé, n’a été livré ni ne figure sur une facture ; sinon, la commande reste.
+- **Dans la démo,** avec le regard **Le propriétaire**, Kessler Conseil demande de modifier un bon de commande de l’Atelier du Marché, celui dont le numéro finit par 0007 : 16 coussins de méditation (« Meditation cushion ») au lieu de 20, et une semaine plus tard.
+
+**Voir aussi:** [Quand les deux documents diffèrent](help:user.money.orders.differ) · [Reprendre automatiquement ce qu’une entreprise liée envoie](help:user.money.orders.automatic) · [Envoyé par des entreprises liées](help:user.money.orders.received)
+
+### Demander à un fournisseur de modifier une commande
+
+**Public:** Administrateur·rice · Propriétaire
+
+Vous avez envoyé un bon de commande à un fournisseur lié et il vous faut plus, moins ou une autre date. Votre commande reste telle quelle jusqu’à ce que le fournisseur confirme la modification.
+
+**Étapes**
+
+1. Ouvrez la commande dans [Bons de commande](app:/money/purchase-orders) et choisissez **Demander une modification** sur la carte au nom du fournisseur.
+2. Changez une **Quantité** ou la date sous **Souhaité pour le**, enlevez une ligne avec **Retirer la ligne** ou ajoutez-en une avec **Ajouter une ligne**. Vous n’indiquez pas de prix : les prix viennent du fournisseur.
+3. Choisissez **Envoyer à …**. La carte dit alors que votre modification attend la réponse.
+
+**Bon à savoir**
+
+- **Une fois acceptée.** Le fournisseur a un brouillon modifié de sa commande client. Dès qu’il le confirme comme vous l’avez demandé, votre commande est modifiée. S’il confirme autre chose, cela attend votre réponse.
+- **Si elle est refusée.** La carte affiche le motif du fournisseur, et votre commande reste telle quelle.
+- **Ce qui n’est plus possible.** Une quantité inférieure à ce qui est arrivé ou figure sur une facture. Une ligne dont quelque chose est arrivé reste dans la commande.
+- **Une autre modification.** Tant qu’une modification attend, le formulaire part d’elle, et ce que vous envoyez alors prend sa place.
+
+**Voir aussi:** [Quand une commande commune change](help:user.money.orders.changes) · [Enregistrer une livraison](help:user.money.purchases.delivery)
+
+### Quand les deux documents diffèrent
+
+**Public:** Administrateur·rice · Propriétaire
+
+Une modification a été refusée, ou l’une des deux commandes n’a pas pu la recevoir. La carte affiche alors les deux documents et dit ce qui s’y oppose, par exemple des marchandises arrivées ou une facture.
+
+**Étapes**
+
+1. Ouvrez la commande et comparez **Mon document** avec celui de l’autre entreprise.
+2. Si le leur est juste, choisissez **Reprendre leur version**. Un bon de commande est modifié aussitôt ; pour une commande client, un brouillon modifié est créé, que quelqu’un confirme.
+3. Si le vôtre est juste, choisissez **Envoyer la mienne**. L’autre entreprise est consultée et répond.
+4. Si l’un des deux est annulé, choisissez **Annuler aussi ma commande**, ou **Demander à … d’annuler aussi** quand c’est la vôtre qui est annulée.
+
+**Bon à savoir**
+
+- **Si vous ne faites rien,** les deux documents restent tels quels, et la carte continue de dire qu’ils diffèrent.
+- **Un bouton manque.** Il n’est là que tant que l’étape est possible. Réglez le reste avec l’autre entreprise.
+- **Dans la démo,** avec le regard **Le propriétaire**, c’est le bon de commande de l’Atelier du Marché dont le numéro finit par 0008 : 30 bandes d’exercice (« Exercise band »), commandées à 6,50 et confirmées par Kessler Conseil à 7,20. Chaque côté lit le motif que l’autre a donné.
+
+**Voir aussi:** [Quand une commande commune change](help:user.money.orders.changes) · [Commandes avec des entreprises liées](help:user.money.orders.linked)
+
+### Reprendre automatiquement ce qu’une entreprise liée envoie
+
+**Public:** Administrateur·rice · Propriétaire
+
+Vous acceptez de toute façon chaque commande et chaque modification d’une entreprise liée. Un interrupteur au lien le fait sans que personne n’appuie sur un bouton.
+
+**Étapes**
+
+1. Ouvrez le client ou le fournisseur et choisissez **Gérer** sous **Entreprise liée**.
+2. Activez **Reprendre automatiquement ce que … envoie sur les commandes**. En dessous figure depuis quand c’est activé et par qui.
+3. Désactivez-le au même endroit quand vous le souhaitez.
+
+**Bon à savoir**
+
+- **Qui peut l’activer.** C’est désactivé au départ. Pour un client, il vous faut le droit **Émettre les factures et rapprocher les paiements** ; pour un fournisseur, le droit **Saisir les factures fournisseur**.
+- **Ce qui est repris.** Une commande qui arrive devient votre brouillon. La modification d’un fournisseur entre dans votre bon de commande ; celle d’un client donne un brouillon modifié de votre commande client. Une annulation est suivie. La carte dit alors **Repris automatiquement.**
+- **Ce qui vous attend.** Un devis, toujours ; et rien n’est confirmé automatiquement. Ce qui ne peut pas être repris attend aussi, par exemple une modification de marchandises qui figurent sur une facture, et tout attend dès que la personne qui l’a activé est partie ou a perdu le droit.
+- **Quand cela prend fin.** Avec le lien.
+
+**Voir aussi:** [Travailler avec une entreprise liée](help:user.money.customers.link) · [Quand une commande commune change](help:user.money.orders.changes)
 
 ### Choisir une ligne parmi vos services
 
@@ -7425,6 +7511,9 @@ Vous voulez choisir quand partent les deux factures automatiques : l'abonnement 
 
 - Chaque moitié demande que sa fonctionnalité soit activée dans [Fonctionnalités](help:user.features.switch) : « Factures d'abonnement » et « Factures de fin de mois ».
 - La facture d'abonnement peut donc porter sur un mois qui n'a pas encore commencé.
+- Les factures partent la nuit, d’elles-mêmes. Une nuit où le passage n’a pas eu lieu est rattrapée tant que le mois dure. Rien n’est émis pour les mois d’avant : facturez-les vous-même dans [L'écran Facturation](help:user.invoicing.hub).
+- Sous les jours, vous lisez quand le dernier passage a eu lieu, combien de factures il a émises et combien il n’a pas pu émettre. Touchez ce nombre, ou **Voir les raisons**, pour voir pour qui et pourquoi. Le passage suivant réessaie.
+- La même liste nomme les dépenses prévues qui n’ont pas été saisies et les passages qui ont échoué. Vous ne voyez les dépenses prévues que si vous pouvez voir les dépenses.
 
 **Voir aussi:** [Règles de rappel](help:user.money.reminders.rules) · [Paliers tarifaires](help:user.money.billing.fee-bands)
 
@@ -8636,6 +8725,7 @@ Vous ouvrez la facturation et voyez ce qu'on vous doit, ce qu'il reste à faire 
 **Bon à savoir**
 
 - Un client dont des locations jusqu’à aujourd’hui ne sont sur aucune facture a sa propre entrée sous **À faire** : son nom, le nombre de locations, le montant et **Facturer**. Le bouton ouvre une nouvelle facture avec ces locations ; la page du client montre la même ligne. Les dates suivantes d’une location répétée attendent que leur jour soit venu.
+- Une facture qui n’a pas été émise d’elle-même a une entrée sous **À faire** ; les dépenses prévues et les passages qui n’ont pas abouti en ont une seconde. **Voir les raisons** ouvre la liste : le client, le mois, la raison et un bouton. **Ouvrir le client** mène à l’adresse manquante ; de retour dans la liste, touchez **Émettre**. La ligne disparaît dès que la facture existe. Voir [Calendrier de facturation](help:user.money.billing.schedule).
 - Un avoir que l'entreprise doit n'est jamais compté dans ce qu'on vous doit : il attend dans **Rembourser les avoirs**.
 - Chaque statut est un mot autant qu'une couleur : **Échéance aujourd’hui**, **Paiement reçu · à rapprocher**, **En attente de la confirmation du client**, **Suspendue**. Une facture est en retard à partir du lendemain de son échéance : c’est seulement alors qu’elle compte les jours de retard et qu’une relance est proposée.
 - Vos propres factures sont dans vos finances, sous **Mes propres factures**.
@@ -10965,7 +11055,7 @@ Recevez ensuite une livraison, déplacez des marchandises vers une étagère et 
 - Une entreprise qui a activé le stock mais n’a encore ni emplacement ni article voit **Ajouter votre premier emplacement** et **Ajouter votre premier article** sur la page Stock.
 - Désactiver une fonction ne supprime rien : ce qui a été enregistré reste et peut être relu.
 - Essayez d’abord dans la démo, où la boutique tient déjà un stock. Voir [Désactiver ne supprime rien](help:setup.features.off).
-- **Commandes avec des entreprises liées.** Quand un de vos clients ou fournisseurs est une entreprise liée, devis et commandes vont et viennent sans être saisis deux fois. Les deux entreprises activent **Commandes avec des entreprises liées**. Il faut en plus au vendeur **Commandes clients**, et **Devis clients** pour les devis ; à l’acheteur **Achats** et **Commander auprès des fournisseurs**. Peut répondre qui peut écrire la commande. Voir [Commandes avec des entreprises liées](help:user.money.orders.linked).
+- **Commandes avec des entreprises liées.** Quand un de vos clients ou fournisseurs est une entreprise liée, devis et commandes vont et viennent sans être saisis deux fois. Les deux entreprises activent **Commandes avec des entreprises liées**. Il faut en plus au vendeur **Commandes clients**, et **Devis clients** pour les devis ; à l’acheteur **Achats** et **Commander auprès des fournisseurs**. Peut répondre qui peut écrire la commande. Voir [Commandes avec des entreprises liées](help:user.money.orders.linked). Ce qu’un côté modifie ou annule ensuite est soumis à l’autre, qui répond : voir [Quand une commande commune change](help:user.money.orders.changes).
 
 **Voir aussi :** [L’ordre pour activer les fonctions](help:setup.features.order) · [Des fonctions qui en demandent d’autres](help:setup.features.dependencies)
 

@@ -14,6 +14,7 @@ import '../demo_fixture.dart';
 import '../demo_space_ids.dart';
 import 'demo_freelancer_notices.dart';
 import 'demo_freelancer_seed.dart';
+import 'demo_party_seed.dart' show demoMemberSupplierId;
 import 'demo_session_seed.dart' show demoSessionPractitioners;
 
 /// The Demo's party links: one set, whichever space is open.
@@ -95,7 +96,7 @@ FakePartyLinkRepository _seed(DemoFixture fixture, FakeSupplierRepository suppli
     ..seedConfirmed(
       host: 'ws-1',
       kind: 'supplier',
-      subjectId: 'demo-supplier-mats',
+      subjectId: demoMemberSupplierId,
       targetWorkspaceId: demoFreelancerSpaceId,
       on: (asked: asked, decided: asked.add(const Duration(days: demoPairAnsweredAfterDays))),
     );
