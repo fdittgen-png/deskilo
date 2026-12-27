@@ -15,14 +15,12 @@ import '../../codes/dk_code.dart';
 import '../../documents/deposit_wording.dart';
 import '../../failure/app_failure.dart';
 import '../demo_workspace_context.dart';
-import 'demo_line_prices.dart';
 import 'demo_money.dart';
 import 'demo_orders_domain.dart';
 import 'demo_workspace_domain.dart';
 import 'event_repository.dart';
 import 'fake_customer_order_rows.dart';
 import 'money/demo_payment_apply.dart';
-import 'money/demo_standalone_invoice_commands.dart';
 import 'quotes/demo_invoice_through_money.dart';
 import 'quotes/demo_quote_deposits.dart';
 import 'quotes/demo_quotes_domain.dart';
@@ -313,7 +311,8 @@ class DemoOrderDeposits implements QuoteDepositPort {
       a.depositMissing = draft.missing;
       return PaymentDeposit(PaymentDepositState.missing, missing: draft.missing);
     }
-    final invoice = await _issue(workspaceId, o, draft, 'order-deposit-$credit', a.amountMinor, paymentId: credit);
+    final invoice = await _issue(workspaceId, o, draft, 'order-deposit-$credit', a.amountMinor,
+        by: (paymentId: credit, percent: null));
     a.depositMissing = null;
     final now = _money.clock();
     final paid = a.input.paidOn;
@@ -324,7 +323,6 @@ class DemoOrderDeposits implements QuoteDepositPort {
         invoiceId: invoice.invoiceId,
         paidCents: a.amountMinor,
         resolution: MatchResolution.exact.wire,
-        note: '',
         paymentLedgerId: credit,
         // the VAT falls due on the day the money came in
         matchedAt: paid.isBefore(_commands.today) ? DateTime(paid.year, paid.month, paid.day, 12) : now,
@@ -332,15 +330,15 @@ class DemoOrderDeposits implements QuoteDepositPort {
     return PaymentDeposit(PaymentDepositState.made, vatMinor: draft.vat);
   }
 
-  /// Issues the deposit [draft] of [o] and keeps it among the deposits of the space.
+  /// Issues the deposit [draft] of [o] and keeps it among the deposits of the space, [by] the payment that made it or the
+  /// share that was asked.
   Future<StandaloneIssued> _issue(
     String workspaceId,
     DemoOrderRow o,
     ({String draftId, int revision, int vat, List<String> missing}) draft,
     String requestId,
     int amount, {
-    String? paymentId,
-    num? percent,
+    ({String? paymentId, num? percent}) by = (paymentId: null, percent: null),
   }) async {
     final lines = _commands.build(workspaceId, draft.draftId).preview?['lines'] as List<Map<String, Object?>>?;
     final issued = await _commands.issue(
@@ -352,9 +350,9 @@ class DemoOrderDeposits implements QuoteDepositPort {
     _commands.deposits.asked.add((
       quoteId: null,
       orderId: o.id,
-      paymentId: paymentId,
+      paymentId: by.paymentId,
       invoiceId: issued.invoiceId,
-      percent: percent,
+      percent: by.percent,
       amountCents: amount,
       askedOn: _commands.today,
       lines: lines ?? const [],
@@ -475,7 +473,7 @@ class DemoOrderDeposits implements QuoteDepositPort {
       throw QuoteRefusal(QuoteRefusalKind.needsReview, detail: open.digest);
     }
     final draft = (draftId: open.draftId, revision: draftRevision, vat: 0, missing: const <String>[]);
-    final issued = await _issue(workspaceId, o, draft, requestId, amount, percent: percent);
+    final issued = await _issue(workspaceId, o, draft, requestId, amount, by: (paymentId: null, percent: percent));
     _open.remove(o.id);
     return QuoteConverted(invoiceId: issued.invoiceId, number: issued.number, replayed: false);
   }

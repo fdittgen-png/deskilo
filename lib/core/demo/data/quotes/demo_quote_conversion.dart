@@ -72,7 +72,7 @@ class DemoQuoteConversion {
         terms: DocumentTerms(accepted.termsProfileId),
       ),
       (totalCents: accepted.totalCents, currency: _b.currency, digestKey: q.id),
-      quoteId: q.id,
+      finalOf: (quoteId: q.id, orderId: null),
     );
     q
       ..conversionDraftId = prepared.draftId

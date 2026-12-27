@@ -5,15 +5,15 @@
 import 'package:deskilo/core/demo/data/demo_money.dart';
 import 'package:deskilo/core/demo/data/fake_customer_orders.dart';
 import 'package:deskilo/core/demo/data/money/demo_credit_moves.dart';
+import 'package:deskilo/core/demo/data/quotes/demo_quote_deposits.dart';
 import 'package:deskilo/core/demo/demo_fixture.dart';
 import 'package:deskilo/core/demo/demo_scope.dart';
 import 'package:deskilo/core/demo/demo_space_ids.dart';
 import 'package:deskilo/core/demo/demo_spaces.dart';
+import 'package:deskilo/core/failure/app_failure.dart';
 import 'package:deskilo/features/events/domain/validation_policy.dart';
 import 'package:deskilo/features/events/domain/workspace_event.dart';
 import 'package:deskilo/features/money/domain/customer_order.dart';
-import 'package:deskilo/features/money/domain/customer_order_payment.dart';
-import 'package:deskilo/features/money/domain/order_deposit.dart';
 import 'package:deskilo/features/money/domain/payment_method.dart';
 import 'package:deskilo/features/money/domain/quote_deposit.dart';
 import 'package:deskilo/features/money/providers/customer_order_providers.dart';
@@ -238,5 +238,89 @@ void main() {
     await orders.cancel(home, id, reason: 'no longer needed');
     final said = await deposits(id);
     expect((said.standing.single.amountMinor, said.applies), (4000, false));
+  });
+
+  test('closing the rest is refused while more was paid in advance than what was delivered costs', () async {
+    const goods = StandaloneLine(
+      lineId: 'goods-1',
+      description: 'Lamp',
+      quantity: '2',
+      unitCode: 'unit',
+      unitLabel: 'unit',
+      unEceCode: 'C62',
+      unitPrice: '41.665',
+      supply: 'goods',
+      itemId: 'lamp',
+    );
+    final saved = await orders.saveDraft(home, input: OrderDraftInput(subjectId: customer, lines: const [goods]));
+    final id = saved.orderId;
+    await orders.confirm(home, id, revision: saved.revision, version: saved.version);
+    await pay(id, 6000);
+    // the goods of this business leave on deliveries of their own
+    orders.goodsLeaveWithInvoice = () => false;
+    final before = orders.deliveredOf;
+    final lamp = orders.linesInForce(home, id).single.lineId!;
+    orders.deliveredOf = (order, invoice) =>
+        order == id ? {lamp: ExactQuantity.parse('1')} : before(order, invoice);
+    final rest = await orders.previewRest(home, id, revision: 1);
+    await expectLater(
+      orders.closeRest(home, id, revision: 1, reason: 'out of stock', requestId: 'rest'),
+      _refused(OrderRefusalKind.restKept, [RestRefusalWords.advance, '${6000 - rest.totalAfter}']),
+    );
+  });
+
+  test('a payment taken back after the final invoice leaves its deposit standing, unpaid', () async {
+    final id = await order();
+    await pay(id, 4000);
+    final credit = money.ledger.last.id;
+    expect((await finalInvoice(id)).totalCents, 6000);
+    await money.onPaymentBack!(credit);
+    final left = (await deposits(id)).standing.single;
+    expect((left.amountMinor, left.dueMinor), (4000, 4000));
+    expect(money.invoices.where((i) => i.creditOfInvoiceId == left.invoiceId), isEmpty);
+  });
+
+  test('each deposit takes what the rates still have, so none is ever passed', () {
+    Map<String, Object?> frozen(num percent, int gross) => {
+      'vat_percent': percent,
+      'vat_category': 'S',
+      'commercial': {
+        'line_id': 'l-$percent',
+        'supply': 'general',
+        'amounts': {'gross_minor': '$gross'},
+      },
+    };
+    final lines = [frozen(20, 12000), frozen(5.5, 10550)];
+    final taken = {(20, 'S', 'service'): 12000, (5.5, 'S', 'service'): 550};
+    final parts = demoDepositSplit(lines, const [], 10000, taken: taken);
+    expect([for (final p in parts) (p.percent, p.cents)], [(5.5, 10000)]);
+    expect(demoDepositSplit(lines, const [], 1, taken: {...taken, (5.5, 'S', 'service'): 10550}), isEmpty);
+  });
+
+  test('a return order takes no payment, and one request id is not two payments', () async {
+    final a = await order();
+    final b = await order();
+    await record(a, 4000, requestId: 'one');
+    await expectLater(record(b, 4000, requestId: 'one'), throwsA(isA<Refusal>()));
+      final saved = await orders.saveDraft(
+      home,
+      input: OrderDraftInput(
+        subjectId: customer,
+        lines: const [
+          StandaloneLine(
+            description: 'Work',
+            quantity: '1',
+            unitCode: 'unit',
+            unitLabel: 'unit',
+            unEceCode: 'C62',
+            unitPrice: '83.33',
+          ),
+        ],
+        header: CustomerOrderHeader({OrderTypeKeys.type: OrderType.returnOrder.wire, OrderTypeKeys.returnsOrder: a}),
+      ),
+    );
+    await orders.confirm(home, saved.orderId, revision: saved.revision, version: saved.version);
+    expect((await deposits(saved.orderId)).applies, isFalse);
+    await expectLater(record(saved.orderId, 100), _refused(OrderRefusalKind.returnNotMoved));
   });
 }

@@ -74,11 +74,11 @@ int demoCloseRest(
   DemoOrderRow o,
   OrderDelivery? delivery, {
   required ({int revision, int? totalMinor}) seen,
-  required String reason,
-  required String requestId,
+  required ({String reason, String requestId}) request,
   required void Function(DemoOrderRevision) freeze,
   int? prepaidMinor,
 }) {
+  final (:reason, :requestId) = request;
   if (reason.isEmpty) throw const OrderRefusal(OrderRefusalKind.incomplete, missing: ['reason']);
   final rest = _restOf(o, delivery, revision: seen.revision, freeze: freeze);
   if (seen.totalMinor != null && seen.totalMinor != rest.totalCents) throw const OrderRefusal(OrderRefusalKind.stale);

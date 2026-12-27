@@ -891,8 +891,7 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
         o,
         delivery,
         seen: (revision: revision, totalMinor: totalMinor),
-        reason: why,
-        requestId: requestId,
+        request: (reason: why, requestId: requestId),
         prepaidMinor: deposits?.prepaidMinor(o),
         freeze: _freeze,
       ),
@@ -1099,7 +1098,7 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
           paymentMethod: rev.header[CustomerOrderHeader.paymentMethodKey] as String? ?? '');
       final prepared = await demoPrepareInvoice(
           commands, workspaceId, draft, (totalCents: rev.totalCents, currency: currency, digestKey: o.id),
-          quoteId: o.quoteId, orderId: o.id);
+          finalOf: (quoteId: o.quoteId, orderId: o.id));
       o
         ..draft = prepared.draftId
         ..draftRevision = prepared.prep.draftRevision

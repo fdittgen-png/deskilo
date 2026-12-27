@@ -16,21 +16,20 @@ typedef DemoAccepted = ({int totalCents, String currency, String digestKey});
 /// reviewed against (empty: nothing changed).
 typedef DemoPrepared = ({QuoteConversionPrep prep, String draftId, String digest});
 
-/// Saves [draft] in [commands]' money and previews it against [accepted]. [quoteId] names the quote whose final invoice
-/// it is and [orderId] the order, so that their paid deposits are taken off; [askedFor] says for what each line asks a deposit.
+/// Saves [draft] in [commands]' money and previews it against [accepted]. [finalOf] names the quote and the order whose
+/// final invoice it is, so that their paid deposits are taken off; [askedFor] says for what each line asks a deposit.
 Future<DemoPrepared> demoPrepareInvoice(
   StandaloneInvoiceCommands commands,
   String workspaceId,
   StandaloneDraft draft,
   DemoAccepted accepted, {
-  String? quoteId,
-  String? orderId,
+  ({String? quoteId, String? orderId})? finalOf,
   List<String>? askedFor,
 }) async {
   final saved = await commands.saveDraft(workspaceId: workspaceId, draft: draft);
   final deposits = commands is DemoStandaloneInvoiceCommands ? commands.deposits : null;
-  if (quoteId != null) deposits?.finalOf[saved.draftId] = quoteId;
-  if (orderId != null) deposits?.finalOfOrder[saved.draftId] = orderId;
+  if (finalOf?.quoteId case final quoteId?) deposits?.finalOf[saved.draftId] = quoteId;
+  if (finalOf?.orderId case final orderId?) deposits?.finalOfOrder[saved.draftId] = orderId;
   if (askedFor != null) deposits?.askedFor[saved.draftId] = askedFor;
   final preview = await commands.preview(
     workspaceId: workspaceId,
@@ -57,7 +56,7 @@ Future<DemoPrepared> demoPrepareInvoice(
       lines: preview.lines,
       vatTotals: preview.vatTotals,
       deducted: deducted,
-      deposit: QuoteDeposit.maybeFromJson(switch (deposits?.say(quoteId)) {
+      deposit: QuoteDeposit.maybeFromJson(switch (deposits?.say(finalOf?.quoteId)) {
         final said? => JsonReader.of(said, context: 'the deposit of a Demo quote'),
         null => null,
       }),
