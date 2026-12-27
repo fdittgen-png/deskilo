@@ -44,14 +44,16 @@ const _uxToReservations = [
 
 /// #3475 — the demo folder of the core shard, split by file name: the names
 /// before [_demoToGate] and from [_demoBackToCore] on stay in core. The names
-/// between are spread by measured memory: all files from [_demoToReservations]
+/// between are spread by measured memory: all files from [_demoBackToGate]
 /// on take about 3 GB of a runner, so one shard cannot hold them all. In core
 /// they left 921 MB free (batch 303, 26 Dec 2026), in reservations 699 MB (run
-/// 52021668578), while the other of the two kept about 4 GB each time.
+/// 52021668578), while the other of the two kept about 4 GB each time. Split
+/// between the two, reservations still fell to 810 and 685 MB (batches 307 and
+/// 308), so its part runs in gate since 27 Dec, which kept more than 4 GB.
 const _demoRoot = 'test/core/demo/';
 const _demoToGate = 'demo_h';
 const _demoToWorkspace = 'demo_m';
-const _demoToReservations = 'demo_s';
+const _demoBackToGate = 'demo_s';
 const _demoBackToCore = 'demo_studio';
 
 /// The heaviest folders of core, moved by measured weight (the 28 full runs
@@ -82,7 +84,7 @@ String shardOf(String path) {
   if (path.startsWith(_demoRoot)) {
     final name = path.substring(_demoRoot.length);
     if (name.compareTo(_demoBackToCore) >= 0) return coreShard;
-    if (name.compareTo(_demoToReservations) >= 0) return reservationsShard;
+    if (name.compareTo(_demoBackToGate) >= 0) return gateShard;
     if (name.compareTo(_demoToWorkspace) >= 0) return workspaceShard;
     if (name.compareTo(_demoToGate) >= 0) return gateShard;
     return coreShard;
