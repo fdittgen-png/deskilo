@@ -4,6 +4,8 @@
 // with THE identity form (PersonalInfoForm): the same fields, in the
 // same words, as the person will see in their own settings once they
 // claim the profile.
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -11,6 +13,8 @@ import 'package:go_router/go_router.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/navigation/routes.dart';
+import '../../../../core/people/already_here.dart';
+import '../../../../core/people/same_person.dart';
 import '../../../../core/privacy/recording_banner.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/guarded.dart';
@@ -63,6 +67,28 @@ class _ManagedProfileScreenState extends ConsumerState<ManagedProfileScreen> {
   /// The plan a new person begins with, in percent; 0 is none.
   int _share = 0;
 
+  /// The question of the form of a new person, which made it and lets go of it; null while somebody is edited.
+  AlreadyHere? _here;
+
+  /// Asks who of the business is here already with the facts of the form.
+  AlreadyHere _whoIsHere(String workspaceId, PersonFacts Function() facts) => _here = AlreadyHere.within(
+    ProviderScope.containerOf(context, listen: false),
+    workspaceId: workspaceId,
+    facts: facts,
+    take: _take,
+  );
+
+  /// Opens the record of [hit] in the place of the form, where the role that is missing is added: the page of a member or
+  /// of somebody who left, or the record of a customer. The others have none a member is made from.
+  VoidCallback? _take(PersonHit hit) {
+    final record = switch (hit.kind) {
+      PersonHitKind.member || PersonHitKind.formerMember => Routes.member(hit.id),
+      PersonHitKind.customer when !hit.archived => Routes.moneyCustomer(hit.id),
+      _ => null,
+    };
+    return record == null ? null : () => context.pushReplacement(record);
+  }
+
   Future<void> _save(PersonalInfo info) async {
     // #1514 — this form was prefilled from the recording seam.
     if (refusedWhileRecording(context, ref)) return;
@@ -92,6 +118,8 @@ class _ManagedProfileScreenState extends ConsumerState<ManagedProfileScreen> {
         }
       },
     );
+    // the save does not wait for it, and stands whatever comes of it
+    if (createdId case final id? when ok) unawaited(_here?.saved(PersonHitKind.member, id));
     if (!mounted) return;
     // a plan can wait for somebody's decision: the message then says so
     final waiting = switch (createdId) {
@@ -137,7 +165,8 @@ class _ManagedProfileScreenState extends ConsumerState<ManagedProfileScreen> {
   ) =>
       PersonalInfoForm(
         managed: true,
-        key: ValueKey('managed-form-${widget.memberId}'),
+        // the form of a new person starts again once the business is read: only then can it ask and propose the country
+        key: ValueKey('managed-form-${widget.memberId ?? ref.watch(currentWorkspaceProvider).value?.id}'),
         initial: initial,
         workspaceCountry: workspaceCountry,
         saving: _saving,
@@ -148,6 +177,10 @@ class _ManagedProfileScreenState extends ConsumerState<ManagedProfileScreen> {
                 (share) => setState(() => _share = share),
               )
             : null,
+        whoIsHere: switch (ref.watch(currentWorkspaceProvider).value?.id) {
+          final id? when widget.memberId == null => (facts) => _whoIsHere(id, facts),
+          _ => null,
+        },
         onSave: _save,
       );
 

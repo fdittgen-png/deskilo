@@ -333,6 +333,7 @@
   "user.members.list": "Members & plans",
   "user.members.invite": "Invite a member",
   "user.members.managed": "Add a managed profile",
+  "user.members.already-here": "Who is here already",
   "user.members.page": "The member page",
   "user.members.roles-here": "Roles here",
   "user.members.two-records": "Two records of one person",

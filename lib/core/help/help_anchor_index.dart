@@ -244,6 +244,7 @@ const helpAnchorIndex = <String>{
   HelpAnchor.membersRolesHere,
   HelpAnchor.membersTwoRecords,
   HelpAnchor.membersActions,
+  HelpAnchor.membersAlreadyHere,
   HelpAnchor.membersLeaving,
   HelpAnchor.rolesMatrix,
   HelpAnchor.rolesSpace,

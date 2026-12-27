@@ -69,7 +69,7 @@ Qualcuno non ha ancora un account, ma Lei vuole prenotare, fatturare e gestire p
 **Passaggi**
 
 1. In [Membri e piani](app:/members), tocchi **Aggiungi un profilo gestito**.
-2. Compili l'identità della persona e salvi. La pagina del membro riporta quindi un indicatore **Gestito**. In uno spazio che prenota posti, **Piano** indica con cosa inizia la persona: **Nessun piano**, a meno che non scelga un livello con il suo prezzo al mese.
+2. Compili l'identità della persona e salvi. La pagina del membro riporta quindi un indicatore **Gestito**. In uno spazio che prenota posti, **Piano** indica con cosa inizia la persona: **Nessun piano**, a meno che non scelga un livello con il suo prezzo al mese. Se la persona è forse già qui, il modulo lo dice: [Chi è già qui](help:user.members.already-here).
 3. Per correggere i dati in seguito, apra la pagina del membro e scelga **Modifica identità**.
 4. Quando la persona è pronta, scelga **Consegna alla persona**. Viene creato un codice personale legato a questo profilo.
 5. Ha cambiato idea prima che il codice fosse usato? Scelga **Revoca la consegna**.
@@ -82,6 +82,29 @@ Qualcuno non ha ancora un account, ma Lei vuole prenotare, fatturare e gestire p
 - La funzione deve essere attivata in [Funzionalità](help:user.features.switch).
 
 **Vedi anche:** [La pagina del membro](help:user.members.page)
+
+<!-- anchor: user.members.already-here -->
+### Chi è già qui
+
+**Destinatari:** Amministratore · Proprietario
+
+Lei aggiunge una persona o un'azienda che la Sua attività forse conosce già. Il modulo lo dice prima del salvataggio, così nessuno compare due volte nei Suoi elenchi.
+
+**Passaggi**
+
+1. Compili il modulo di un nuovo cliente fatturato, un profilo gestito, un cliente, un professionista o un fornitore. Ogni volta che lascia un campo, DesKilo confronta ciò che ha inserito con le schede della Sua attività.
+2. Legga la riga sotto il campo. Dice chi è già qui e a che titolo: «Sophie Martin è già qui: cliente da marzo 2026, 3 fatture». Sopra compare **Probabilmente la stessa persona o azienda** quando coincide la partita IVA, il numero di registrazione o l'indirizzo e-mail; **Potrebbe essere la stessa persona o azienda** quando coincide il telefono, oppure il nome e il codice postale.
+3. Se è la stessa, scelga **Usa questa scheda**. Prosegue con la scheda che c'è già invece di crearne una seconda. Se la persona è qui con un altro ruolo, Lei le aggiunge quello che manca.
+4. Se non lo è, scelga **È qualcun altro**. La riga scompare e, appena salva, DesKilo ricorda che non sono la stessa.
+
+**Da sapere**
+
+- Non si unisce nulla: nessuno dei due pulsanti riunisce due schede. Per unire due schede già esistenti, veda [Due schede di una stessa persona](help:user.members.two-records).
+- Quando coincide solo il nome, la riga è piccola e non chiede nulla, perché molte persone hanno lo stesso nome. Usi la scheda se è quella giusta, oppure prosegua semplicemente.
+- La riga non La ferma mai: può salvare senza rispondere.
+- Un'azienda per cui la persona forse lavora, o una persona che forse è un contatto dell'azienda, viene solo nominata.
+
+**Vedi anche:** [Clienti fatturati](help:user.money.customers.billing) · [Aggiungere un profilo gestito](help:user.members.managed) · [Professionisti](help:user.sessions.practitioners)
 
 <!-- anchor: user.members.page -->
 ### La pagina del membro
@@ -174,7 +197,6 @@ La stessa persona o azienda compare due volte nei Suoi elenchi, per esempio come
 - **Clienti fatturati** deve essere attivo, e Le servono i diritti **Gestire i membri** e **Gestire i clienti fatturati**. Chi gestisce solo i membri vede le unioni, ma non può modificarle.
 - Nessun accesso e nessun ruolo passa all'altra scheda. Se qualcuno aveva [accesso alle fatture](help:user.money.customers.access) della scheda che confluisce, quell'accesso termina, e la separazione non lo ripristina.
 - La scheda unita non è più proposta negli elenchi e nelle ricerche. Un vecchio link a essa dice che è stata unita, e **Andare a quella scheda** apre quella che resta.
-- Un'e-mail su una vecchia fattura, come un sollecito, va all'indirizzo e-mail della scheda che resta, se ne ha uno.
 
 **Vedi anche:** [Ruoli qui](help:user.members.roles-here) · [Clienti fatturati](help:user.money.customers.billing) · [Terminare un'iscrizione](help:user.members.leaving)
 

@@ -3,14 +3,14 @@
         "counts": {
             "enums": 0,
             "views": 0,
-            "tables": 482,
-            "columns": 7799,
+            "tables": 485,
+            "columns": 7873,
             "domains": 0,
             "partitions": 0,
-            "foreignKeys": 1343
+            "foreignKeys": 1353
         },
         "source": "PostgreSQL catalogues (pg_class, pg_attribute, pg_constraint, pg_index, pg_inherits, pg_type) of the migration replay",
-        "checksum": "679843a216da9a62bfd6a6cf54788c966d467a7f449e9b33444d8d7079a13823",
+        "checksum": "d1a9e830966ce2dfeef5b5ce67252f31b21edfb90a767543e45deab6a700fdd0",
         "excluded": [
             "pg_catalog",
             "information_schema",
@@ -19,7 +19,7 @@
             "managed platform schemas (auth, storage, realtime, ...): version-qualified, not application migrations",
             "row values, function bodies, view definitions"
         ],
-        "schemaMarker": 1435,
+        "schemaMarker": 1438,
         "postgresMajor": 17,
         "applicationSchema": "public"
     },
@@ -13108,6 +13108,26 @@
                     "type": "uuid",
                     "notNull": false,
                     "position": 17
+                },
+                {
+                    "name": "auto_accept",
+                    "type": "boolean",
+                    "comment": "Whether this business takes over by itself what the linked buyer sends about orders, since when and switched on by whom. A new link starts off.",
+                    "default": "false",
+                    "notNull": true,
+                    "position": 18
+                },
+                {
+                    "name": "auto_accept_since",
+                    "type": "timestamp with time zone",
+                    "notNull": false,
+                    "position": 19
+                },
+                {
+                    "name": "auto_accept_by",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 20
                 }
             ],
             "indexes": [
@@ -13141,6 +13161,42 @@
                 }
             ],
             "constraints": [
+                {
+                    "name": "billing_party_links_auto_accept_by_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "auto_accept_by"
+                    ],
+                    "onDelete": "SET NULL",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (auto_accept_by) REFERENCES members(id) ON DELETE SET NULL",
+                    "references": {
+                        "table": "members",
+                        "schema": "public",
+                        "columns": [
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
+                },
+                {
+                    "name": "billing_party_links_auto_accept_check",
+                    "type": "check",
+                    "columns": [
+                        "auto_accept",
+                        "auto_accept_since",
+                        "auto_accept_by"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK (((auto_accept = (auto_accept_since IS NOT NULL)) AND (auto_accept OR (auto_accept_by IS NULL))))"
+                },
                 {
                     "name": "billing_party_links_check",
                     "type": "check",
@@ -19441,7 +19497,7 @@
                     "inherited": false,
                     "validated": true,
                     "deferrable": false,
-                    "definition": "CHECK ((command = ANY (ARRAY['sell_credit'::text, 'buy_package'::text, 'submit_expense'::text, 'distribute_expense'::text, 'billing_customer_create'::text, 'former_member_stays_customer'::text, 'billing_customer_becomes_member'::text, 'space_rental_book'::text, 'service_charge'::text, 'move_reservation'::text, 'withdraw_event'::text, 'stuck_decisions'::text, 'absence_request'::text, 'absence_withdraw'::text, 'absence_report'::text, 'absence_extend'::text, 'absence_return'::text, 'take_on_stage'::text, 'project_create'::text, 'project_add'::text, 'project_convert'::text, 'project_invoice'::text])))"
+                    "definition": "CHECK ((command = ANY (ARRAY['sell_credit'::text, 'buy_package'::text, 'submit_expense'::text, 'distribute_expense'::text, 'billing_customer_create'::text, 'former_member_stays_customer'::text, 'billing_customer_becomes_member'::text, 'space_rental_book'::text, 'service_charge'::text, 'move_reservation'::text, 'withdraw_event'::text, 'stuck_decisions'::text, 'absence_request'::text, 'absence_withdraw'::text, 'absence_report'::text, 'absence_extend'::text, 'absence_return'::text, 'take_on_stage'::text, 'project_create'::text, 'project_milestone'::text, 'project_add'::text, 'project_convert'::text, 'project_invoice'::text])))"
                 },
                 {
                     "name": "command_request_pkey",
@@ -46435,6 +46491,487 @@
         },
         {
             "kind": "table",
+            "name": "interworkspace_changes",
+            "schema": "public",
+            "columns": [
+                {
+                    "name": "id",
+                    "type": "uuid",
+                    "default": "gen_random_uuid()",
+                    "notNull": true,
+                    "position": 1
+                },
+                {
+                    "name": "workspace_id",
+                    "type": "uuid",
+                    "notNull": true,
+                    "position": 2
+                },
+                {
+                    "name": "order_id",
+                    "type": "uuid",
+                    "notNull": true,
+                    "position": 3
+                },
+                {
+                    "name": "side",
+                    "type": "text",
+                    "notNull": true,
+                    "position": 4
+                },
+                {
+                    "name": "number",
+                    "type": "integer",
+                    "notNull": true,
+                    "position": 5
+                },
+                {
+                    "name": "kind",
+                    "type": "text",
+                    "notNull": true,
+                    "position": 6
+                },
+                {
+                    "name": "payload",
+                    "type": "jsonb",
+                    "notNull": true,
+                    "position": 7
+                },
+                {
+                    "name": "digest",
+                    "type": "text",
+                    "notNull": true,
+                    "position": 8
+                },
+                {
+                    "name": "state",
+                    "type": "text",
+                    "default": "'pending'::text",
+                    "notNull": true,
+                    "position": 9
+                },
+                {
+                    "name": "reason",
+                    "type": "text",
+                    "comment": "What the side that cancelled or closed the rest said about it; the other side reads it.",
+                    "default": "''::text",
+                    "notNull": true,
+                    "position": 10
+                },
+                {
+                    "name": "made_by",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 11
+                },
+                {
+                    "name": "made_at",
+                    "type": "timestamp with time zone",
+                    "default": "clock_timestamp()",
+                    "notNull": true,
+                    "position": 12
+                },
+                {
+                    "name": "request_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 13
+                },
+                {
+                    "name": "agreed_by",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 14
+                },
+                {
+                    "name": "agreed_at",
+                    "type": "timestamp with time zone",
+                    "comment": "When the seller took a wish into a draft of its order; the wish waits on until that draft is confirmed.",
+                    "notNull": false,
+                    "position": 15
+                },
+                {
+                    "name": "answered_by",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 16
+                },
+                {
+                    "name": "answered_at",
+                    "type": "timestamp with time zone",
+                    "notNull": false,
+                    "position": 17
+                },
+                {
+                    "name": "answered_request_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 18
+                },
+                {
+                    "name": "answer_reason",
+                    "type": "text",
+                    "default": "''::text",
+                    "notNull": true,
+                    "position": 19
+                },
+                {
+                    "name": "refusal",
+                    "type": "text",
+                    "comment": "Why an agreed change could not be written, as a code.",
+                    "default": "''::text",
+                    "notNull": true,
+                    "position": 20
+                },
+                {
+                    "name": "terms_before",
+                    "type": "jsonb",
+                    "comment": "The terms of the purchase order before the change was written into it; terms_after are those since. Neither is shown to the other side.",
+                    "notNull": false,
+                    "position": 21
+                },
+                {
+                    "name": "terms_after",
+                    "type": "jsonb",
+                    "notNull": false,
+                    "position": 22
+                },
+                {
+                    "name": "first_line",
+                    "type": "integer",
+                    "comment": "The number of the first line this change added to the purchase order.",
+                    "notNull": false,
+                    "position": 23
+                },
+                {
+                    "name": "applying_xact",
+                    "type": "xid8",
+                    "comment": "The transaction that writes this change into the purchase order; the guards of the order ask for it.",
+                    "notNull": false,
+                    "position": 24
+                },
+                {
+                    "name": "automatic",
+                    "type": "boolean",
+                    "comment": "Whether it was agreed to by itself, for the member who switched that on. Read by the side that answered alone.",
+                    "default": "false",
+                    "notNull": true,
+                    "position": 25
+                },
+                {
+                    "name": "created_datetime",
+                    "type": "timestamp with time zone",
+                    "default": "now()",
+                    "notNull": true,
+                    "position": 26
+                },
+                {
+                    "name": "modified_datetime",
+                    "type": "timestamp with time zone",
+                    "default": "now()",
+                    "notNull": true,
+                    "position": 27
+                },
+                {
+                    "name": "company_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 28
+                },
+                {
+                    "name": "site_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 29
+                },
+                {
+                    "name": "created_by_user",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 30
+                },
+                {
+                    "name": "modified_by_user",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 31
+                }
+            ],
+            "comment": "What one of two linked businesses changed or wishes to change on their order, and the answer. workspace_id is the side that made it. Written and read through functions alone.",
+            "indexes": [
+                {
+                    "name": "interworkspace_changes_order_id_side_number_key",
+                    "valid": true,
+                    "unique": true,
+                    "primary": false,
+                    "definition": "CREATE UNIQUE INDEX interworkspace_changes_order_id_side_number_key ON public.interworkspace_changes USING btree (order_id, side, number)"
+                },
+                {
+                    "name": "interworkspace_changes_pkey",
+                    "valid": true,
+                    "unique": true,
+                    "primary": true,
+                    "definition": "CREATE UNIQUE INDEX interworkspace_changes_pkey ON public.interworkspace_changes USING btree (id)"
+                },
+                {
+                    "name": "interworkspace_changes_waiting_key",
+                    "valid": true,
+                    "unique": true,
+                    "primary": false,
+                    "definition": "CREATE UNIQUE INDEX interworkspace_changes_waiting_key ON public.interworkspace_changes USING btree (order_id, side) WHERE (state = 'pending'::text)"
+                },
+                {
+                    "name": "interworkspace_changes_workspace_idx",
+                    "valid": true,
+                    "unique": false,
+                    "primary": false,
+                    "definition": "CREATE INDEX interworkspace_changes_workspace_idx ON public.interworkspace_changes USING btree (workspace_id, state)"
+                }
+            ],
+            "constraints": [
+                {
+                    "name": "interworkspace_changes_agreed_by_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "agreed_by"
+                    ],
+                    "onDelete": "SET NULL",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (agreed_by) REFERENCES members(id) ON DELETE SET NULL",
+                    "references": {
+                        "table": "members",
+                        "schema": "public",
+                        "columns": [
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
+                },
+                {
+                    "name": "interworkspace_changes_answer_reason_check",
+                    "type": "check",
+                    "columns": [
+                        "answer_reason"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((char_length(answer_reason) <= 500))"
+                },
+                {
+                    "name": "interworkspace_changes_answered_by_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "answered_by"
+                    ],
+                    "onDelete": "SET NULL",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (answered_by) REFERENCES members(id) ON DELETE SET NULL",
+                    "references": {
+                        "table": "members",
+                        "schema": "public",
+                        "columns": [
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
+                },
+                {
+                    "name": "interworkspace_changes_kind_check",
+                    "type": "check",
+                    "columns": [
+                        "kind"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((kind = ANY (ARRAY['revise'::text, 'cancel'::text])))"
+                },
+                {
+                    "name": "interworkspace_changes_made_by_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "made_by"
+                    ],
+                    "onDelete": "SET NULL",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (made_by) REFERENCES members(id) ON DELETE SET NULL",
+                    "references": {
+                        "table": "members",
+                        "schema": "public",
+                        "columns": [
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
+                },
+                {
+                    "name": "interworkspace_changes_number_check",
+                    "type": "check",
+                    "columns": [
+                        "number"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((number >= 1))"
+                },
+                {
+                    "name": "interworkspace_changes_order_id_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "order_id"
+                    ],
+                    "onDelete": "CASCADE",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (order_id) REFERENCES interworkspace_orders(id) ON DELETE CASCADE",
+                    "references": {
+                        "table": "interworkspace_orders",
+                        "schema": "public",
+                        "columns": [
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
+                },
+                {
+                    "name": "interworkspace_changes_order_id_side_number_key",
+                    "type": "unique",
+                    "columns": [
+                        "order_id",
+                        "side",
+                        "number"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "UNIQUE (order_id, side, number)"
+                },
+                {
+                    "name": "interworkspace_changes_payload_check",
+                    "type": "check",
+                    "columns": [
+                        "payload"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((jsonb_typeof(payload) = 'object'::text))"
+                },
+                {
+                    "name": "interworkspace_changes_pkey",
+                    "type": "primary key",
+                    "columns": [
+                        "id"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "PRIMARY KEY (id)"
+                },
+                {
+                    "name": "interworkspace_changes_reason_check",
+                    "type": "check",
+                    "columns": [
+                        "reason"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((char_length(reason) <= 500))"
+                },
+                {
+                    "name": "interworkspace_changes_side_check",
+                    "type": "check",
+                    "columns": [
+                        "side"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((side = ANY (ARRAY['seller'::text, 'buyer'::text])))"
+                },
+                {
+                    "name": "interworkspace_changes_state_check",
+                    "type": "check",
+                    "columns": [
+                        "state"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((state = ANY (ARRAY['pending'::text, 'applied'::text, 'refused'::text, 'superseded'::text])))"
+                },
+                {
+                    "name": "interworkspace_changes_workspace_id_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "workspace_id"
+                    ],
+                    "onDelete": "CASCADE",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE",
+                    "references": {
+                        "table": "workspaces",
+                        "schema": "public",
+                        "columns": [
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
+                },
+                {
+                    "name": "system_columns_order",
+                    "type": "check",
+                    "columns": [
+                        "modified_datetime",
+                        "created_datetime"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((modified_datetime >= created_datetime))"
+                },
+                {
+                    "name": "system_company_present",
+                    "type": "check",
+                    "columns": [
+                        "company_id"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((company_id IS NOT NULL))"
+                }
+            ]
+        },
+        {
+            "kind": "table",
             "name": "interworkspace_orders",
             "schema": "public",
             "columns": [
@@ -46505,6 +47042,7 @@
                 {
                     "name": "sync_state",
                     "type": "text",
+                    "comment": "How the two documents stand to each other after the last write: in_sync, pending_seller and pending_buyer (that side is asked), diverged.",
                     "default": "'in_sync'::text",
                     "notNull": true,
                     "position": 11
@@ -46633,6 +47171,38 @@
                     "type": "uuid",
                     "notNull": false,
                     "position": 30
+                },
+                {
+                    "name": "sync_reason",
+                    "type": "text",
+                    "comment": "Why the two differ, as a code: all the other side reads about it.",
+                    "default": "''::text",
+                    "notNull": true,
+                    "position": 31
+                },
+                {
+                    "name": "sync_detail",
+                    "type": "jsonb",
+                    "comment": "The line and the bill behind the reason. Read by the buyer's side alone.",
+                    "default": "'{}'::jsonb",
+                    "notNull": true,
+                    "position": 32
+                },
+                {
+                    "name": "line_matches",
+                    "type": "jsonb",
+                    "comment": "Which line of the purchase order belongs to which line of the seller, by their ids.",
+                    "default": "'{}'::jsonb",
+                    "notNull": true,
+                    "position": 33
+                },
+                {
+                    "name": "automatic",
+                    "type": "boolean",
+                    "comment": "Whether the proposal was accepted by itself, for the member who switched that on. Read by the side that answered alone.",
+                    "default": "false",
+                    "notNull": true,
+                    "position": 34
                 }
             ],
             "comment": "One order of two linked businesses: workspace_id sells, buyer_workspace_id buys, each with its own document. The two never change. Written and read through functions alone.",
@@ -46818,6 +47388,17 @@
                     "definition": "CHECK ((jsonb_typeof(items) = 'object'::text))"
                 },
                 {
+                    "name": "interworkspace_orders_line_matches_check",
+                    "type": "check",
+                    "columns": [
+                        "line_matches"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((jsonb_typeof(line_matches) = 'object'::text))"
+                },
+                {
                     "name": "interworkspace_orders_origin_check",
                     "type": "check",
                     "columns": [
@@ -46919,6 +47500,28 @@
                     "definition": "CHECK ((state = ANY (ARRAY['proposed'::text, 'linked'::text, 'refused'::text, 'ended'::text])))"
                 },
                 {
+                    "name": "interworkspace_orders_sync_detail_check",
+                    "type": "check",
+                    "columns": [
+                        "sync_detail"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((jsonb_typeof(sync_detail) = 'object'::text))"
+                },
+                {
+                    "name": "interworkspace_orders_sync_reason_check",
+                    "type": "check",
+                    "columns": [
+                        "sync_reason"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((sync_reason = ANY (ARRAY[''::text, 'terms'::text, 'price'::text, 'currency'::text, 'cancelled'::text, 'received'::text, 'billed'::text, 'closed'::text, 'sending'::text, 'delivered'::text, 'invoiced'::text])))"
+                },
+                {
                     "name": "interworkspace_orders_sync_state_check",
                     "type": "check",
                     "columns": [
@@ -46927,7 +47530,7 @@
                     "inherited": false,
                     "validated": true,
                     "deferrable": false,
-                    "definition": "CHECK ((sync_state = 'in_sync'::text))"
+                    "definition": "CHECK ((sync_state = ANY (ARRAY['in_sync'::text, 'pending_seller'::text, 'pending_buyer'::text, 'diverged'::text])))"
                 },
                 {
                     "name": "interworkspace_orders_version_check",
@@ -69459,6 +70062,26 @@
                     "type": "uuid",
                     "notNull": false,
                     "position": 21
+                },
+                {
+                    "name": "auto_accept",
+                    "type": "boolean",
+                    "comment": "Whether this business takes over by itself what the linked supplier sends about orders, since when and switched on by whom. A new link starts off.",
+                    "default": "false",
+                    "notNull": true,
+                    "position": 22
+                },
+                {
+                    "name": "auto_accept_since",
+                    "type": "timestamp with time zone",
+                    "notNull": false,
+                    "position": 23
+                },
+                {
+                    "name": "auto_accept_by",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 24
                 }
             ],
             "indexes": [
@@ -69492,6 +70115,43 @@
                 }
             ],
             "constraints": [
+                {
+                    "name": "party_links_auto_accept_by_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "auto_accept_by"
+                    ],
+                    "onDelete": "SET NULL",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (auto_accept_by) REFERENCES members(id) ON DELETE SET NULL",
+                    "references": {
+                        "table": "members",
+                        "schema": "public",
+                        "columns": [
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
+                },
+                {
+                    "name": "party_links_auto_accept_check",
+                    "type": "check",
+                    "columns": [
+                        "auto_accept",
+                        "auto_accept_since",
+                        "auto_accept_by",
+                        "subject_kind"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK (((auto_accept = (auto_accept_since IS NOT NULL)) AND (auto_accept OR (auto_accept_by IS NULL)) AND ((NOT auto_accept) OR (subject_kind = 'supplier'::text))))"
+                },
                 {
                     "name": "party_links_check",
                     "type": "check",
@@ -76527,6 +77187,13 @@
                     "comment": "The booking of a place this event was made of, or the time made of that event; the booking lives on without it.",
                     "notNull": false,
                     "position": 31
+                },
+                {
+                    "name": "milestone",
+                    "type": "uuid",
+                    "comment": "The milestone of the same project this work is for.",
+                    "notNull": false,
+                    "position": 32
                 }
             ],
             "indexes": [
@@ -76543,6 +77210,13 @@
                     "unique": false,
                     "primary": false,
                     "definition": "CREATE INDEX project_entries_by_item ON public.project_entries USING btree (workspace_id, item) WHERE (item IS NOT NULL)"
+                },
+                {
+                    "name": "project_entries_by_milestone",
+                    "valid": true,
+                    "unique": false,
+                    "primary": false,
+                    "definition": "CREATE INDEX project_entries_by_milestone ON public.project_entries USING btree (milestone) WHERE (milestone IS NOT NULL)"
                 },
                 {
                     "name": "project_entries_by_project",
@@ -76763,6 +77437,33 @@
                     "validated": true,
                     "deferrable": false,
                     "definition": "CHECK (((length(TRIM(BOTH FROM label)) >= 1) AND (length(TRIM(BOTH FROM label)) <= 180)))"
+                },
+                {
+                    "name": "project_entries_milestone",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "workspace_id",
+                        "project",
+                        "milestone"
+                    ],
+                    "onDelete": "NO ACTION",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (workspace_id, project, milestone) REFERENCES project_milestones(workspace_id, project, id)",
+                    "references": {
+                        "table": "project_milestones",
+                        "schema": "public",
+                        "columns": [
+                            "workspace_id",
+                            "project",
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
                 },
                 {
                     "name": "project_entries_minutes_check",
@@ -77041,6 +77742,492 @@
                     },
                     "onDeleteColumns": [
                     ]
+                },
+                {
+                    "name": "system_columns_order",
+                    "type": "check",
+                    "columns": [
+                        "modified_datetime",
+                        "created_datetime"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((modified_datetime >= created_datetime))"
+                },
+                {
+                    "name": "system_company_present",
+                    "type": "check",
+                    "columns": [
+                        "company_id"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((company_id IS NOT NULL))"
+                }
+            ]
+        },
+        {
+            "kind": "table",
+            "name": "project_milestone_changes",
+            "schema": "public",
+            "columns": [
+                {
+                    "name": "workspace_id",
+                    "type": "uuid",
+                    "notNull": true,
+                    "position": 1
+                },
+                {
+                    "name": "milestone",
+                    "type": "uuid",
+                    "notNull": true,
+                    "position": 2
+                },
+                {
+                    "name": "revision",
+                    "type": "integer",
+                    "notNull": true,
+                    "position": 3
+                },
+                {
+                    "name": "what",
+                    "type": "text",
+                    "comment": "The operation that made the change.",
+                    "notNull": true,
+                    "position": 4
+                },
+                {
+                    "name": "changes",
+                    "type": "jsonb",
+                    "comment": "The values that changed, each from what to what.",
+                    "default": "'{}'::jsonb",
+                    "notNull": true,
+                    "position": 5
+                },
+                {
+                    "name": "created_datetime",
+                    "type": "timestamp with time zone",
+                    "default": "now()",
+                    "notNull": true,
+                    "position": 6
+                },
+                {
+                    "name": "modified_datetime",
+                    "type": "timestamp with time zone",
+                    "default": "now()",
+                    "notNull": true,
+                    "position": 7
+                },
+                {
+                    "name": "company_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 8
+                },
+                {
+                    "name": "site_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 9
+                },
+                {
+                    "name": "created_by_user",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 10
+                },
+                {
+                    "name": "modified_by_user",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 11
+                }
+            ],
+            "comment": "Every change of a milestone, with who and when in its system columns; it leaves only with the milestone.",
+            "indexes": [
+                {
+                    "name": "project_milestone_changes_pkey",
+                    "valid": true,
+                    "unique": true,
+                    "primary": true,
+                    "definition": "CREATE UNIQUE INDEX project_milestone_changes_pkey ON public.project_milestone_changes USING btree (milestone, revision)"
+                }
+            ],
+            "constraints": [
+                {
+                    "name": "project_milestone_changes_pkey",
+                    "type": "primary key",
+                    "columns": [
+                        "milestone",
+                        "revision"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "PRIMARY KEY (milestone, revision)"
+                },
+                {
+                    "name": "project_milestone_changes_workspace_id_milestone_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "workspace_id",
+                        "milestone"
+                    ],
+                    "onDelete": "CASCADE",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (workspace_id, milestone) REFERENCES project_milestones(workspace_id, id) ON DELETE CASCADE",
+                    "references": {
+                        "table": "project_milestones",
+                        "schema": "public",
+                        "columns": [
+                            "workspace_id",
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
+                },
+                {
+                    "name": "system_columns_order",
+                    "type": "check",
+                    "columns": [
+                        "modified_datetime",
+                        "created_datetime"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((modified_datetime >= created_datetime))"
+                },
+                {
+                    "name": "system_company_present",
+                    "type": "check",
+                    "columns": [
+                        "company_id"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((company_id IS NOT NULL))"
+                }
+            ]
+        },
+        {
+            "kind": "table",
+            "name": "project_milestones",
+            "schema": "public",
+            "columns": [
+                {
+                    "name": "id",
+                    "type": "uuid",
+                    "notNull": true,
+                    "position": 1
+                },
+                {
+                    "name": "workspace_id",
+                    "type": "uuid",
+                    "notNull": true,
+                    "position": 2
+                },
+                {
+                    "name": "project",
+                    "type": "uuid",
+                    "notNull": true,
+                    "position": 3
+                },
+                {
+                    "name": "title",
+                    "type": "text",
+                    "notNull": true,
+                    "position": 4
+                },
+                {
+                    "name": "due",
+                    "type": "date",
+                    "notNull": false,
+                    "position": 5
+                },
+                {
+                    "name": "weight",
+                    "type": "integer",
+                    "comment": "The share of the whole: the percentage delivered is the weight of the achieved ones over the weight of all.",
+                    "notNull": true,
+                    "position": 6
+                },
+                {
+                    "name": "amount",
+                    "type": "numeric(14,4)",
+                    "comment": "The agreed price before VAT; with one, the milestone is one line to invoice and the hours under it are not billable.",
+                    "notNull": false,
+                    "position": 7
+                },
+                {
+                    "name": "needs_acceptance",
+                    "type": "boolean",
+                    "default": "false",
+                    "notNull": true,
+                    "position": 8
+                },
+                {
+                    "name": "achieved_on",
+                    "type": "date",
+                    "notNull": false,
+                    "position": 9
+                },
+                {
+                    "name": "accepted_on",
+                    "type": "date",
+                    "notNull": false,
+                    "position": 10
+                },
+                {
+                    "name": "accepted_by",
+                    "type": "text",
+                    "comment": "Who accepted for the customer: a name the business writes down, no account.",
+                    "notNull": false,
+                    "position": 11
+                },
+                {
+                    "name": "accepted_reference",
+                    "type": "text",
+                    "notNull": false,
+                    "position": 12
+                },
+                {
+                    "name": "archived_on",
+                    "type": "date",
+                    "notNull": false,
+                    "position": 13
+                },
+                {
+                    "name": "revision",
+                    "type": "integer",
+                    "default": "1",
+                    "notNull": true,
+                    "position": 14
+                },
+                {
+                    "name": "created_datetime",
+                    "type": "timestamp with time zone",
+                    "default": "now()",
+                    "notNull": true,
+                    "position": 15
+                },
+                {
+                    "name": "modified_datetime",
+                    "type": "timestamp with time zone",
+                    "default": "now()",
+                    "notNull": true,
+                    "position": 16
+                },
+                {
+                    "name": "company_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 17
+                },
+                {
+                    "name": "site_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 18
+                },
+                {
+                    "name": "created_by_user",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 19
+                },
+                {
+                    "name": "modified_by_user",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 20
+                }
+            ],
+            "comment": "What a project is to deliver, with its share of the whole and, where one was agreed, its price.",
+            "indexes": [
+                {
+                    "name": "project_milestones_pkey",
+                    "valid": true,
+                    "unique": true,
+                    "primary": true,
+                    "definition": "CREATE UNIQUE INDEX project_milestones_pkey ON public.project_milestones USING btree (id)"
+                },
+                {
+                    "name": "project_milestones_workspace_id_id_key",
+                    "valid": true,
+                    "unique": true,
+                    "primary": false,
+                    "definition": "CREATE UNIQUE INDEX project_milestones_workspace_id_id_key ON public.project_milestones USING btree (workspace_id, id)"
+                },
+                {
+                    "name": "project_milestones_workspace_id_project_id_key",
+                    "valid": true,
+                    "unique": true,
+                    "primary": false,
+                    "definition": "CREATE UNIQUE INDEX project_milestones_workspace_id_project_id_key ON public.project_milestones USING btree (workspace_id, project, id)"
+                }
+            ],
+            "constraints": [
+                {
+                    "name": "project_milestones_accepted_by_check",
+                    "type": "check",
+                    "columns": [
+                        "accepted_by"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK (((length(TRIM(BOTH FROM accepted_by)) >= 1) AND (length(TRIM(BOTH FROM accepted_by)) <= 180)))"
+                },
+                {
+                    "name": "project_milestones_accepted_reference_check",
+                    "type": "check",
+                    "columns": [
+                        "accepted_reference"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK (((length(TRIM(BOTH FROM accepted_reference)) >= 1) AND (length(TRIM(BOTH FROM accepted_reference)) <= 180)))"
+                },
+                {
+                    "name": "project_milestones_amount_check",
+                    "type": "check",
+                    "columns": [
+                        "amount"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((amount > (0)::numeric))"
+                },
+                {
+                    "name": "project_milestones_check",
+                    "type": "check",
+                    "columns": [
+                        "accepted_on",
+                        "achieved_on"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((accepted_on >= achieved_on))"
+                },
+                {
+                    "name": "project_milestones_check1",
+                    "type": "check",
+                    "columns": [
+                        "accepted_on",
+                        "achieved_on"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK (((accepted_on IS NULL) OR (achieved_on IS NOT NULL)))"
+                },
+                {
+                    "name": "project_milestones_check2",
+                    "type": "check",
+                    "columns": [
+                        "accepted_on",
+                        "accepted_by",
+                        "accepted_reference"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK (((accepted_on IS NOT NULL) OR ((accepted_by IS NULL) AND (accepted_reference IS NULL))))"
+                },
+                {
+                    "name": "project_milestones_pkey",
+                    "type": "primary key",
+                    "columns": [
+                        "id"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "PRIMARY KEY (id)"
+                },
+                {
+                    "name": "project_milestones_title_check",
+                    "type": "check",
+                    "columns": [
+                        "title"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK (((length(TRIM(BOTH FROM title)) >= 1) AND (length(TRIM(BOTH FROM title)) <= 180)))"
+                },
+                {
+                    "name": "project_milestones_weight_check",
+                    "type": "check",
+                    "columns": [
+                        "weight"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK (((weight >= 1) AND (weight <= 1000)))"
+                },
+                {
+                    "name": "project_milestones_workspace_id_id_key",
+                    "type": "unique",
+                    "columns": [
+                        "workspace_id",
+                        "id"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "UNIQUE (workspace_id, id)"
+                },
+                {
+                    "name": "project_milestones_workspace_id_project_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "workspace_id",
+                        "project"
+                    ],
+                    "onDelete": "CASCADE",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (workspace_id, project) REFERENCES freelance_projects(workspace_id, id) ON DELETE CASCADE",
+                    "references": {
+                        "table": "freelance_projects",
+                        "schema": "public",
+                        "columns": [
+                            "workspace_id",
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
+                },
+                {
+                    "name": "project_milestones_workspace_id_project_id_key",
+                    "type": "unique",
+                    "columns": [
+                        "workspace_id",
+                        "project",
+                        "id"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "UNIQUE (workspace_id, project, id)"
                 },
                 {
                     "name": "system_columns_order",
@@ -79937,6 +81124,13 @@
                     "type": "uuid",
                     "notNull": false,
                     "position": 37
+                },
+                {
+                    "name": "order_lines_to",
+                    "type": "integer",
+                    "comment": "The last line number its purchase order had when this bill was handed in: the bill charges those lines, and none added later. Null for a bill of before.",
+                    "notNull": false,
+                    "position": 38
                 }
             ],
             "indexes": [

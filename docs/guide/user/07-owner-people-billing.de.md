@@ -69,7 +69,7 @@ Jemand hat noch kein Konto, Sie möchten aber für diese Person buchen, Rechnung
 **Schritte**
 
 1. Tippen Sie in [Mitglieder & Tarife](app:/members) auf **Verwaltetes Profil anlegen**.
-2. Tragen Sie die Identität der Person ein und speichern Sie. Die Mitgliederseite trägt dann einen Chip **Verwaltet**. In einem Bereich mit buchbaren Plätzen sagt **Tarif**, womit die Person beginnt: **Kein Tarif**, solange Sie keine Stufe mit ihrem Monatspreis wählen.
+2. Tragen Sie die Identität der Person ein und speichern Sie. Die Mitgliederseite trägt dann einen Chip **Verwaltet**. In einem Bereich mit buchbaren Plätzen sagt **Tarif**, womit die Person beginnt: **Kein Tarif**, solange Sie keine Stufe mit ihrem Monatspreis wählen. Ist die Person vielleicht schon hier, sagt es das Formular: [Wer schon hier ist](help:user.members.already-here).
 3. Um die Angaben später zu korrigieren, öffnen Sie die Mitgliederseite und wählen **Identität bearbeiten**.
 4. Wenn die Person bereit ist, wählen Sie **An die Person übergeben**. Das erzeugt einen persönlichen Code, der an dieses Profil gebunden ist.
 5. Sie haben es sich anders überlegt, bevor der Code verwendet wurde? Wählen Sie **Übergabe zurückziehen**.
@@ -82,6 +82,29 @@ Jemand hat noch kein Konto, Sie möchten aber für diese Person buchen, Rechnung
 - Die Funktion muss unter [Funktionen](help:user.features.switch) eingeschaltet sein.
 
 **Siehe auch:** [Die Mitgliederseite](help:user.members.page)
+
+<!-- anchor: user.members.already-here -->
+### Wer schon hier ist
+
+**Zielgruppe:** Administrator:in · Inhaber
+
+Sie legen eine Person oder Firma an, die Ihr Betrieb vielleicht schon kennt. Das Formular sagt es, bevor Sie speichern, damit niemand doppelt in Ihren Listen steht.
+
+**Schritte**
+
+1. Füllen Sie das Formular für einen neuen Rechnungskunden, ein verwaltetes Profil, einen Kunden am Empfang, eine Fachkraft oder einen Lieferanten aus. Jedes Mal, wenn Sie ein Feld verlassen, vergleicht DesKilo Ihre Angaben mit den Einträgen Ihres Betriebs.
+2. Lesen Sie die Zeile unter dem Feld. Sie sagt, wer schon hier ist und als was: „Sophie Martin ist schon hier: in der Kundschaft seit März 2026, 3 Rechnungen“. **Wahrscheinlich dieselbe Person oder Firma** steht darüber, wenn USt-IdNr., Registernummer oder E-Mail-Adresse übereinstimmen; **Könnte dieselbe Person oder Firma sein**, wenn die Telefonnummer übereinstimmt oder Name und Postleitzahl.
+3. Ist es dieselbe, wählen Sie **Diesen Eintrag nehmen**. Sie machen mit dem vorhandenen Eintrag weiter, statt einen zweiten anzulegen. Ist die Person in einer anderen Rolle hier, geben Sie ihr die fehlende Rolle dazu.
+4. Ist sie es nicht, wählen Sie **Es ist jemand anderes**. Die Zeile verschwindet, und sobald Sie speichern, merkt sich DesKilo, dass die beiden nicht dieselben sind.
+
+**Gut zu wissen**
+
+- Es wird nichts zusammengeführt: Keine der beiden Schaltflächen legt zwei Einträge zusammen. Wie Sie zwei vorhandene Einträge zusammenführen, steht unter [Zwei Einträge einer Person](help:user.members.two-records).
+- Stimmt nur der Name überein, ist die Zeile klein und fragt nichts, denn viele Menschen heißen gleich. Nehmen Sie den Eintrag, wenn es der richtige ist, oder machen Sie einfach weiter.
+- Die Zeile hält Sie nie auf: Sie können auch ohne Antwort speichern.
+- Eine Firma, für die die Person vielleicht arbeitet, oder eine Person, die vielleicht Kontakt der Firma ist, wird nur genannt.
+
+**Siehe auch:** [Rechnungskunden](help:user.money.customers.billing) · [Ein verwaltetes Profil anlegen](help:user.members.managed) · [Fachkräfte](help:user.sessions.practitioners)
 
 <!-- anchor: user.members.page -->
 ### Die Mitgliederseite
@@ -174,7 +197,6 @@ Dieselbe Person oder Firma steht zweimal in Ihren Listen, zum Beispiel als Mitgl
 - **Rechnungskunden** muss eingeschaltet sein, und Sie brauchen die Rechte **Mitglieder verwalten** und **Rechnungskunden verwalten**. Wer nur Mitglieder verwaltet, sieht die Zusammenführungen, kann sie aber nicht ändern.
 - Keine Anmeldung, keine Rolle und kein Zugang geht auf den anderen Eintrag über. Hatte jemand [Zugang zu den Rechnungen](help:user.money.customers.access) des Eintrags, der aufgeht, endet dieser Zugang, und das Trennen bringt ihn nicht zurück.
 - Der aufgegangene Eintrag wird in Listen und Suchen nicht mehr angeboten. Ein alter Link zu ihm sagt, dass er aufgegangen ist, und **Zu diesem Eintrag** öffnet den, der bleibt.
-- Eine E-Mail zu einer alten Rechnung, etwa eine Mahnung, geht an die E-Mail-Adresse des Eintrags, der bleibt, wenn er eine hat.
 
 **Siehe auch:** [Rollen hier](help:user.members.roles-here) · [Rechnungskunden](help:user.money.customers.billing) · [Eine Mitgliedschaft beenden](help:user.members.leaving)
 
