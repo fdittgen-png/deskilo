@@ -1,0 +1,220 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+//
+// The pages of a saved configuration say, row by row, what arrives and what does not: before it is applied, after it,
+// and when a save is refused because a text names a person.
+import 'package:deskilo/core/demo/data/workspace_repository.dart';
+import 'package:deskilo/features/workspace/domain/template_preview.dart';
+import 'package:deskilo/features/workspace/domain/template_publication.dart';
+import 'package:deskilo/features/workspace/domain/workspace_template.dart';
+import 'package:deskilo/features/workspace/presentation/widgets/save_template_sheet.dart';
+import 'package:deskilo/features/workspace/presentation/widgets/template_apply_sheet.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
+
+import '../../helpers/mock_providers.dart';
+import '../../helpers/pump_app.dart';
+
+const _template = WorkspaceTemplate(
+  id: 'tpl-1',
+  key: 'studio',
+  name: 'Studio',
+  entities: ['services', 'activities'],
+);
+
+/// One item of the server's change set.
+Map<String, Object?> _item(
+  String entity,
+  String key, {
+  String op = 'change',
+  Object? before = const {'name': 'x'},
+  Object? after = const {'name': 'x'},
+  String? reason,
+  List<String>? fields,
+}) => {
+  'scope': 'row',
+  'op': op,
+  'entity': entity,
+  'key': key,
+  'before': before,
+  'after': after,
+  'attention': reason != null,
+  'reason': ?reason,
+  'fields': ?fields,
+};
+
+/// The preview the server answers with one group of [items] that needs a look, after one that is new.
+TemplatePreview _previewOf(List<Map<String, Object?>> items) =>
+    TemplatePreview.fromJson({
+      'compatibility': 'supported',
+      'groups': [
+        {
+          'group': 'space',
+          'state': 'new',
+          'items': [_item('class_rooms', 'Studio 1', op: 'add', before: null)],
+        },
+        {
+          'group': 'pricing_credits',
+          'state': 'needs_attention',
+          'reason': 'changed_here,clash',
+          'items': items,
+        },
+      ],
+    });
+
+/// Shows the apply sheet with [preview], and [result] as the answer of the apply.
+Future<FakeWorkspaceRepository> _pumpApply(
+  WidgetTester tester,
+  TemplatePreview preview, {
+  TemplateApplyResult? result,
+}) async {
+  tester.view.physicalSize = const Size(800, 1600);
+  tester.view.devicePixelRatio = 1.0;
+  addTearDown(tester.view.reset);
+  final workspace = FakeWorkspaceRepository()
+    ..templates.add(_template)
+    ..templatePreviews['tpl-1'] = preview;
+  if (result != null) workspace.templateApplyResult = result;
+  await pumpApp(
+    tester,
+    const Scaffold(
+      body: TemplateApplySheet(workspaceId: 'ws-1', template: _template),
+    ),
+    overrides: standardTestOverrides(workspace: workspace),
+  );
+  await tester.pumpAndSettle();
+  return workspace;
+}
+
+/// A server that refuses the save because a text of the configuration names a person.
+class _RefusingSave extends FakeWorkspaceRepository {
+  _RefusingSave(this.field);
+
+  final String field;
+
+  @override
+  Future<String> saveWorkspaceAsTemplate(
+    String workspaceId, {
+    required String key,
+    required String name,
+    String description = '',
+    TemplateVisibility visibility = TemplateVisibility.private,
+    List<String> tags = const [],
+    List<String>? groups,
+    String? requestId,
+  }) async => throw PostgrestException(
+    message: 'a text of services names a person',
+    code: 'DKG11',
+    details: '{"field": "$field", "reason": "names_a_person"}',
+  );
+}
+
+void main() {
+  testWidgets('the preview says in a sentence what stays as it is here, and that group stands first', (tester) async {
+    await _pumpApply(tester, _previewOf([
+      _item('services', 'Yoga', reason: 'clash'),
+      _item('passes', 'Ten classes', reason: 'changed_here', fields: ['name', 'price_minor']),
+      _item('services', 'Pilates', op: 'add', before: null),
+    ]));
+    expect(find.text('Services: « Yoga » stays as it is. This business has its own of this name.'), findsOneWidget);
+    expect(find.text('Passes: « Ten classes » was changed here. These stay as they are: Name, Price.'), findsOneWidget);
+    final first = tester.getTopLeft(find.byKey(const ValueKey('template-group-pricing_credits'))).dy;
+    final second = tester.getTopLeft(find.byKey(const ValueKey('template-group-space'))).dy;
+    expect(first, lessThan(second));
+  });
+
+  testWidgets('one name that clashes does not hold back the rest of its group', (tester) async {
+    final workspace = await _pumpApply(tester, _previewOf([
+      _item('services', 'Yoga', reason: 'clash'),
+      _item('services', 'Pilates', op: 'add', before: null),
+    ]));
+    expect(find.text('Apply 1 change'), findsOneWidget);
+    await tester.tap(find.descendant(
+      of: find.byKey(const ValueKey('template-group-pricing_credits')),
+      matching: find.byType(Checkbox),
+    ));
+    await tester.pumpAndSettle();
+    expect(find.text('Apply 2 changes'), findsOneWidget);
+    await tester.tap(find.byKey(const ValueKey('library-apply-confirm')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('library-apply-sensitive-confirm')));
+    await tester.pumpAndSettle();
+    expect(workspace.appliedTemplates.single.groups, containsAll(['space', 'pricing_credits']));
+  });
+
+  testWidgets('after the apply every code is told, by reason and with the names', (tester) async {
+    await _pumpApply(
+      tester,
+      _previewOf([_item('services', 'Pilates', op: 'add', before: null)]),
+      result: TemplateApplyResult.fromResult({
+        'refused': [
+          {'entity': 'services', 'code': 'currency', 'source': 'GBP', 'target': 'EUR'},
+          {'entity': 'services', 'code': 'clash', 'name': 'Yoga'},
+          {'entity': 'activities', 'code': 'clash', 'name': 'Dance'},
+          {'entity': 'passes', 'code': 'changed_here', 'name': 'Ten classes', 'field': 'price_minor'},
+          {'entity': 'business_kinds', 'code': 'kept_here', 'name': 'studio'},
+          {'entity': 'business_kinds', 'code': 'unknown_here', 'name': 'circus'},
+          {'entity': 'services', 'code': 'currency', 'name': 'Pilates', 'field': 'price'},
+          {'entity': 'services', 'code': 'price', 'name': 'Trial', 'field': 'price'},
+          {'entity': 'services', 'code': 'vat_rate', 'name': 'Course', 'field': 'vat_rate'},
+          {'entity': 'passes', 'code': 'unlinked', 'name': 'Month', 'field': 'activities'},
+          {'entity': 'class_rooms', 'code': 'feature'},
+          {'entity': 'business_settings', 'code': 'permission', 'name': 'booking.a'},
+          {'entity': 'business_settings', 'code': 'value', 'name': 'booking.b'},
+          {'entity': 'business_settings', 'code': 'not_carried', 'name': 'booking.c'},
+          {'entity': 'services', 'code': 'from_a_newer_server', 'name': 'Later'},
+        ],
+      }),
+    );
+    await tester.tap(find.byKey(const ValueKey('library-apply-confirm')));
+    await tester.pumpAndSettle();
+    final dialog = find.byKey(const Key('configurationRefusals'));
+    expect(dialog, findsOneWidget);
+    final said = tester
+        .widgetList<Text>(find.descendant(of: dialog, matching: find.byType(Text)))
+        .map((t) => t.data ?? '')
+        .join('\n');
+    for (final name in [
+      'GBP', 'Yoga', 'Dance', 'Ten classes', 'circus', 'Pilates', 'Trial', 'Course', 'Month',
+      'Rooms for classes', 'booking.a', 'booking.b', 'booking.c', 'Later',
+    ]) {
+      expect(said, contains(name), reason: 'nothing the server left out is dropped');
+    }
+    expect('This business has its own of this name'.allMatches(said), hasLength(1), reason: 'one reason, one group');
+  });
+
+  testWidgets('a save refused for a name says where it stands, and what was typed stays', (tester) async {
+    tester.view.physicalSize = const Size(800, 1800);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.reset);
+    final workspace = _RefusingSave('services.description')
+      ..publication = const TemplatePublication(
+        published: [PublishedEntity(entity: 'services', group: TemplateGroup.pricingCredits, stripped: [])],
+        neverPublished: [],
+        planNames: [],
+      );
+    await pumpApp(
+      tester,
+      Consumer(
+        builder: (context, ref, _) => Scaffold(
+          body: TextButton(
+            onPressed: () => showSaveTemplateSheet(context, ref, 'ws-1'),
+            child: const Text('go'),
+          ),
+        ),
+      ),
+      overrides: standardTestOverrides(workspace: workspace),
+    );
+    await tester.tap(find.text('go'));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byKey(const ValueKey('save-template-name')), 'My studio');
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('save-template-confirm')));
+    await tester.pumpAndSettle();
+    final said = tester.widget<Text>(find.byKey(const ValueKey('save-template-names-a-person'))).data!;
+    expect(said, contains('Services'));
+    expect(said, contains('Description'));
+    expect(find.text('My studio'), findsOneWidget);
+  });
+}
