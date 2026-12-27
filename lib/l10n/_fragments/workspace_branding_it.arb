@@ -145,15 +145,15 @@
   "@emblemRemove": {
     "description": "#1289 emblem: the remove button"
   },
-  "emblemSaved": "Emblema salvato.",
+  "emblemSaved": "Immagine salvata.",
   "@emblemSaved": {
     "description": "#1289 emblem: stored"
   },
-  "emblemRemoved": "Emblema rimosso.",
+  "emblemRemoved": "Immagine rimossa.",
   "@emblemRemoved": {
     "description": "#1289 emblem: removed"
   },
-  "emblemFailed": "Non è stato possibile salvare l’emblema. Nulla è cambiato.",
+  "emblemFailed": "Non è stato possibile salvare l’immagine. Nulla è cambiato.",
   "@emblemFailed": {
     "description": "#1289 emblem: the write failed and nothing changed"
   },
@@ -177,19 +177,19 @@
   "@symbolLetters": {
     "description": "workspace symbol"
   },
-  "symbolLettersRule": "Usi una o due lettere o cifre per il simbolo.",
+  "symbolLettersRule": "Usi una o due lettere o cifre per l’icona.",
   "@symbolLettersRule": {
     "description": "workspace symbol"
   },
-  "symbolSaveFailed": "Impossibile salvare il simbolo. Nulla è cambiato.",
+  "symbolSaveFailed": "Impossibile salvare le lettere. Nulla è cambiato.",
   "@symbolSaveFailed": {
     "description": "workspace symbol"
   },
-  "symbolSaved": "Simbolo salvato.",
+  "symbolSaved": "Lettere salvate.",
   "@symbolSaved": {
     "description": "workspace symbol"
   },
-  "symbolTaken": "Un altro spazio usa già queste lettere con questo colore. Scelga un altro colore o altre lettere — oppure usi una foto.",
+  "symbolTaken": "Un’altra azienda usa già queste lettere con questo colore. Scelga un altro colore o altre lettere — oppure usi un’immagine.",
   "@symbolTaken": {
     "description": "workspace symbol"
   },

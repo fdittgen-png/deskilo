@@ -18670,7 +18670,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get emblemFailed =>
-      'Non è stato possibile salvare l’emblema. Nulla è cambiato.';
+      'Non è stato possibile salvare l’immagine. Nulla è cambiato.';
 
   @override
   String get emblemHint =>
@@ -18683,10 +18683,10 @@ class AppLocalizationsIt extends AppLocalizations {
   String get emblemRemove => 'Rimuovi';
 
   @override
-  String get emblemRemoved => 'Emblema rimosso.';
+  String get emblemRemoved => 'Immagine rimossa.';
 
   @override
-  String get emblemSaved => 'Emblema salvato.';
+  String get emblemSaved => 'Immagine salvata.';
 
   @override
   String get emblemTitle => 'Immagine';
@@ -69431,19 +69431,18 @@ class AppLocalizationsIt extends AppLocalizations {
   String get symbolLetters => 'Lettere';
 
   @override
-  String get symbolLettersRule =>
-      'Usi una o due lettere o cifre per il simbolo.';
+  String get symbolLettersRule => 'Usi una o due lettere o cifre per l’icona.';
 
   @override
   String get symbolSaveFailed =>
-      'Impossibile salvare il simbolo. Nulla è cambiato.';
+      'Impossibile salvare le lettere. Nulla è cambiato.';
 
   @override
-  String get symbolSaved => 'Simbolo salvato.';
+  String get symbolSaved => 'Lettere salvate.';
 
   @override
   String get symbolTaken =>
-      'Un altro spazio usa già queste lettere con questo colore. Scelga un altro colore o altre lettere — oppure usi una foto.';
+      'Un’altra azienda usa già queste lettere con questo colore. Scelga un altro colore o altre lettere — oppure usi un’immagine.';
 
   @override
   String get symbolTitle => 'Lettere';

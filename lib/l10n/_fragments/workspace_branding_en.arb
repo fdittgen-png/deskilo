@@ -145,15 +145,15 @@
   "@emblemRemove": {
     "description": "#1289 emblem: the remove button"
   },
-  "emblemSaved": "Emblem saved.",
+  "emblemSaved": "Picture saved.",
   "@emblemSaved": {
     "description": "#1289 emblem: stored"
   },
-  "emblemRemoved": "Emblem removed.",
+  "emblemRemoved": "Picture removed.",
   "@emblemRemoved": {
     "description": "#1289 emblem: removed"
   },
-  "emblemFailed": "The emblem could not be saved. Nothing changed.",
+  "emblemFailed": "The picture could not be saved. Nothing changed.",
   "@emblemFailed": {
     "description": "#1289 emblem: the write failed and nothing changed"
   },
@@ -177,19 +177,19 @@
   "@symbolLetters": {
     "description": "workspace symbol"
   },
-  "symbolLettersRule": "Use one or two letters or digits for the symbol.",
+  "symbolLettersRule": "Use one or two letters or digits for the icon.",
   "@symbolLettersRule": {
     "description": "workspace symbol"
   },
-  "symbolSaveFailed": "The symbol could not be saved. Nothing changed.",
+  "symbolSaveFailed": "The letters could not be saved. Nothing changed.",
   "@symbolSaveFailed": {
     "description": "workspace symbol"
   },
-  "symbolSaved": "Symbol saved.",
+  "symbolSaved": "Letters saved.",
   "@symbolSaved": {
     "description": "workspace symbol"
   },
-  "symbolTaken": "Another workspace already uses these letters in this colour. Choose another colour or letters — or use a photo instead.",
+  "symbolTaken": "Another business already uses these letters in this colour. Choose another colour or letters — or use a picture instead.",
   "@symbolTaken": {
     "description": "workspace symbol"
   },

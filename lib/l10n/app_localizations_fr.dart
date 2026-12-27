@@ -18725,7 +18725,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get emblemFailed =>
-      'L’emblème n’a pas pu être enregistré. Rien n’a changé.';
+      'L’image n’a pas pu être enregistrée. Rien n’a changé.';
 
   @override
   String get emblemHint =>
@@ -18738,10 +18738,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get emblemRemove => 'Retirer';
 
   @override
-  String get emblemRemoved => 'Emblème retiré.';
+  String get emblemRemoved => 'Image retirée.';
 
   @override
-  String get emblemSaved => 'Emblème enregistré.';
+  String get emblemSaved => 'Image enregistrée.';
 
   @override
   String get emblemTitle => 'Image';
@@ -69645,18 +69645,18 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get symbolLettersRule =>
-      'Utilisez une ou deux lettres ou chiffres pour le symbole.';
+      'Utilisez une ou deux lettres ou chiffres pour l’icône.';
 
   @override
   String get symbolSaveFailed =>
-      'Le symbole n’a pas pu être enregistré. Rien n’a changé.';
+      'Les lettres n’ont pas pu être enregistrées. Rien n’a changé.';
 
   @override
-  String get symbolSaved => 'Symbole enregistré.';
+  String get symbolSaved => 'Lettres enregistrées.';
 
   @override
   String get symbolTaken =>
-      'Un autre espace utilise déjà ces lettres dans cette couleur. Choisissez une autre couleur ou d’autres lettres — ou utilisez une photo.';
+      'Une autre entreprise utilise déjà ces lettres dans cette couleur. Choisissez une autre couleur ou d’autres lettres — ou utilisez une image.';
 
   @override
   String get symbolTitle => 'Lettres';

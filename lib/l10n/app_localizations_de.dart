@@ -18708,7 +18708,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get emblemFailed =>
-      'Das Emblem konnte nicht gespeichert werden. Es hat sich nichts geändert.';
+      'Das Bild konnte nicht gespeichert werden. Es hat sich nichts geändert.';
 
   @override
   String get emblemHint =>
@@ -18721,10 +18721,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String get emblemRemove => 'Entfernen';
 
   @override
-  String get emblemRemoved => 'Emblem entfernt.';
+  String get emblemRemoved => 'Bild entfernt.';
 
   @override
-  String get emblemSaved => 'Emblem gespeichert.';
+  String get emblemSaved => 'Bild gespeichert.';
 
   @override
   String get emblemTitle => 'Bild';
@@ -69550,14 +69550,14 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get symbolSaveFailed =>
-      'Das Symbol konnte nicht gespeichert werden. Nichts wurde geändert.';
+      'Die Buchstaben konnten nicht gespeichert werden. Nichts wurde geändert.';
 
   @override
-  String get symbolSaved => 'Symbol gespeichert.';
+  String get symbolSaved => 'Buchstaben gespeichert.';
 
   @override
   String get symbolTaken =>
-      'Ein anderer Arbeitsbereich nutzt diese Buchstaben bereits in dieser Farbe. Wählen Sie eine andere Farbe oder andere Buchstaben — oder verwenden Sie ein Foto.';
+      'Ein anderer Betrieb nutzt diese Buchstaben bereits in dieser Farbe. Wählen Sie eine andere Farbe oder andere Buchstaben — oder verwenden Sie ein Bild.';
 
   @override
   String get symbolTitle => 'Buchstaben';

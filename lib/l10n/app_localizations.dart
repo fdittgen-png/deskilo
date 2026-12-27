@@ -28272,7 +28272,7 @@ abstract class AppLocalizations {
   /// #1289 emblem: the write failed and nothing changed
   ///
   /// In en, this message translates to:
-  /// **'The emblem could not be saved. Nothing changed.'**
+  /// **'The picture could not be saved. Nothing changed.'**
   String get emblemFailed;
 
   /// #1289 emblem: what it is and what happens to the file
@@ -28296,13 +28296,13 @@ abstract class AppLocalizations {
   /// #1289 emblem: removed
   ///
   /// In en, this message translates to:
-  /// **'Emblem removed.'**
+  /// **'Picture removed.'**
   String get emblemRemoved;
 
   /// #1289 emblem: stored
   ///
   /// In en, this message translates to:
-  /// **'Emblem saved.'**
+  /// **'Picture saved.'**
   String get emblemSaved;
 
   /// #1289 emblem: the section heading
@@ -105516,25 +105516,25 @@ abstract class AppLocalizations {
   /// workspace symbol
   ///
   /// In en, this message translates to:
-  /// **'Use one or two letters or digits for the symbol.'**
+  /// **'Use one or two letters or digits for the icon.'**
   String get symbolLettersRule;
 
   /// workspace symbol
   ///
   /// In en, this message translates to:
-  /// **'The symbol could not be saved. Nothing changed.'**
+  /// **'The letters could not be saved. Nothing changed.'**
   String get symbolSaveFailed;
 
   /// workspace symbol
   ///
   /// In en, this message translates to:
-  /// **'Symbol saved.'**
+  /// **'Letters saved.'**
   String get symbolSaved;
 
   /// workspace symbol
   ///
   /// In en, this message translates to:
-  /// **'Another workspace already uses these letters in this colour. Choose another colour or letters — or use a photo instead.'**
+  /// **'Another business already uses these letters in this colour. Choose another colour or letters — or use a picture instead.'**
   String get symbolTaken;
 
   /// workspace symbol

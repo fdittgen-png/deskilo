@@ -18516,7 +18516,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get emblemChoose => 'Choose an image';
 
   @override
-  String get emblemFailed => 'The emblem could not be saved. Nothing changed.';
+  String get emblemFailed => 'The picture could not be saved. Nothing changed.';
 
   @override
   String get emblemHint =>
@@ -18529,10 +18529,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get emblemRemove => 'Remove';
 
   @override
-  String get emblemRemoved => 'Emblem removed.';
+  String get emblemRemoved => 'Picture removed.';
 
   @override
-  String get emblemSaved => 'Emblem saved.';
+  String get emblemSaved => 'Picture saved.';
 
   @override
   String get emblemTitle => 'Picture';
@@ -68824,18 +68824,18 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get symbolLettersRule =>
-      'Use one or two letters or digits for the symbol.';
+      'Use one or two letters or digits for the icon.';
 
   @override
   String get symbolSaveFailed =>
-      'The symbol could not be saved. Nothing changed.';
+      'The letters could not be saved. Nothing changed.';
 
   @override
-  String get symbolSaved => 'Symbol saved.';
+  String get symbolSaved => 'Letters saved.';
 
   @override
   String get symbolTaken =>
-      'Another workspace already uses these letters in this colour. Choose another colour or letters — or use a photo instead.';
+      'Another business already uses these letters in this colour. Choose another colour or letters — or use a picture instead.';
 
   @override
   String get symbolTitle => 'Letters';

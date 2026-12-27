@@ -145,15 +145,15 @@
   "@emblemRemove": {
     "description": "#1289 emblem: the remove button"
   },
-  "emblemSaved": "Emblem gespeichert.",
+  "emblemSaved": "Bild gespeichert.",
   "@emblemSaved": {
     "description": "#1289 emblem: stored"
   },
-  "emblemRemoved": "Emblem entfernt.",
+  "emblemRemoved": "Bild entfernt.",
   "@emblemRemoved": {
     "description": "#1289 emblem: removed"
   },
-  "emblemFailed": "Das Emblem konnte nicht gespeichert werden. Es hat sich nichts geändert.",
+  "emblemFailed": "Das Bild konnte nicht gespeichert werden. Es hat sich nichts geändert.",
   "@emblemFailed": {
     "description": "#1289 emblem: the write failed and nothing changed"
   },
@@ -181,15 +181,15 @@
   "@symbolLettersRule": {
     "description": "workspace symbol"
   },
-  "symbolSaveFailed": "Das Symbol konnte nicht gespeichert werden. Nichts wurde geändert.",
+  "symbolSaveFailed": "Die Buchstaben konnten nicht gespeichert werden. Nichts wurde geändert.",
   "@symbolSaveFailed": {
     "description": "workspace symbol"
   },
-  "symbolSaved": "Symbol gespeichert.",
+  "symbolSaved": "Buchstaben gespeichert.",
   "@symbolSaved": {
     "description": "workspace symbol"
   },
-  "symbolTaken": "Ein anderer Arbeitsbereich nutzt diese Buchstaben bereits in dieser Farbe. Wählen Sie eine andere Farbe oder andere Buchstaben — oder verwenden Sie ein Foto.",
+  "symbolTaken": "Ein anderer Betrieb nutzt diese Buchstaben bereits in dieser Farbe. Wählen Sie eine andere Farbe oder andere Buchstaben — oder verwenden Sie ein Bild.",
   "@symbolTaken": {
     "description": "workspace symbol"
   },
