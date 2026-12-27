@@ -15,7 +15,7 @@
   "@configurationFieldOther": {
     "description": "A field of a configuration without a name of its own"
   },
-  "configurationRowClash": "{part}: « {name} » stays as it is. This business has its own of this name.",
+  "configurationRowClash": "{part}: “{name}” stays as it is. This business has its own of this name.",
   "@configurationRowClash": {
     "description": "Preview: a row stays because the business has its own of the name",
     "placeholders": {
@@ -27,7 +27,7 @@
       }
     }
   },
-  "configurationRowChangedHere": "{part}: « {name} » was changed here. These stay as they are: {fields}.",
+  "configurationRowChangedHere": "{part}: “{name}” was changed here. These stay as they are: {fields}.",
   "@configurationRowChangedHere": {
     "description": "Preview: the fields of a row that were changed here stay",
     "placeholders": {
@@ -51,7 +51,7 @@
       }
     }
   },
-  "configurationRowOther": "{part}: « {name} » needs a look.",
+  "configurationRowOther": "{part}: “{name}” needs a look.",
   "@configurationRowOther": {
     "description": "Preview: a row needs a look for a reason this app does not know",
     "placeholders": {
