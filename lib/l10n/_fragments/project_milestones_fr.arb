@@ -1,0 +1,6 @@
+{
+  "@@locale": "fr",
+  "featureProjectMilestonesTitle": "Jalons de projet",
+  "featureProjectMilestonesDesc": "Dites ce qu'un projet livre et pour quand. Chaque jalon a sa part de l'ensemble, et un jalon avec un prix devient une ligne à facturer dès qu'il est atteint ou accepté.",
+  "searchWordsFunctionProjectMilestones": "jalons, avancement, forfait, prix fixe, recette, livrables"
+}

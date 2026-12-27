@@ -22033,6 +22033,13 @@ class AppLocalizationsEs extends AppLocalizations {
   String get featurePrivacyRecordsTitle => 'Registros de privacidad';
 
   @override
+  String get featureProjectMilestonesDesc =>
+      'Indique qué entrega un proyecto y para cuándo. Cada hito tiene su parte del total, y uno con precio se convierte en una línea que facturar en cuanto se alcanza o se acepta.';
+
+  @override
+  String get featureProjectMilestonesTitle => 'Hitos del proyecto';
+
+  @override
   String get featureProjectScheduleDesc =>
       'Planifique las tareas de un proyecto y qué depende de qué. El diagrama muestra los hitos, el final y el camino que lo determina.';
 
@@ -53011,6 +53018,10 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get searchWordsFunctionPaymentReminders => 'vencido, impagado, moroso';
+
+  @override
+  String get searchWordsFunctionProjectMilestones =>
+      'hitos, avance, precio cerrado, aceptación, entregables';
 
   @override
   String get searchWordsFunctionProjectSchedule =>

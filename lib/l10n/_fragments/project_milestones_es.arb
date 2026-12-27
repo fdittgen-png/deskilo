@@ -1,0 +1,6 @@
+{
+  "@@locale": "es",
+  "featureProjectMilestonesTitle": "Hitos del proyecto",
+  "featureProjectMilestonesDesc": "Indique qué entrega un proyecto y para cuándo. Cada hito tiene su parte del total, y uno con precio se convierte en una línea que facturar en cuanto se alcanza o se acepta.",
+  "searchWordsFunctionProjectMilestones": "hitos, avance, precio cerrado, aceptación, entregables"
+}

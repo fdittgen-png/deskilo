@@ -1,0 +1,6 @@
+{
+  "@@locale": "de",
+  "featureProjectMilestonesTitle": "Projekt-Meilensteine",
+  "featureProjectMilestonesDesc": "Legen Sie fest, was ein Projekt liefert und bis wann. Jeder Meilenstein hat seinen Anteil am Ganzen, und einer mit Preis wird zu einer Rechnungszeile, sobald er erreicht oder abgenommen ist.",
+  "searchWordsFunctionProjectMilestones": "Meilensteine, Fortschritt, Festpreis, Abnahme, Lieferung"
+}

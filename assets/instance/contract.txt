@@ -7057,7 +7057,7 @@ routine public.project_fields_check(w uuid, op text, data jsonb) -> void | funct
 routine public.project_invoice_entries(w uuid, op text, data jsonb, p freelance_projects, buys boolean) -> jsonb | function | invoker | volatile | exec:service_role | body:370a6237987c
 routine public.project_member_time(w uuid, op text, data jsonb) -> jsonb | function | invoker | volatile | exec:service_role | body:35f674e8bb58
 routine public.project_milestone_bills(m project_milestones, kind text, extra boolean) -> boolean | function | invoker | immutable | exec:service_role | body:dce4c5d6789e
-routine public.project_milestone_changes_kept() -> trigger | function | invoker | volatile | exec:service_role | body:d2c1e5b0e524
+routine public.project_milestone_changes_kept() -> trigger | function | invoker | volatile | exec:service_role | body:cc20ade4341e
 routine public.project_milestone_check(w uuid, data jsonb) -> void | function | invoker | stable | exec:service_role | body:ce23c32caaee
 routine public.project_milestone_figures(w uuid, only_project uuid) -> jsonb | function | invoker | stable | exec:service_role | body:0ffbcd4a8047
 routine public.project_milestone_line(m project_milestones, p freelance_projects) -> void | function | invoker | volatile | exec:service_role | body:fdc4594324a1
@@ -8018,7 +8018,7 @@ routine public.setup_invitation_plan(p_workspace_id uuid, p_args jsonb) -> jsonb
 routine public.setup_journey_store(p_workspace_id uuid, p_answers jsonb, p_levels jsonb, p_expected_version integer, p_request_id uuid, p_answer_sources jsonb, p_level_sources jsonb, p_undecided text[], p_catalogue_version integer) -> jsonb | function | definer | volatile | exec:service_role | body:11dd43f44857
 routine public.setup_journey_write(p_workspace_id uuid, p_answers jsonb, p_levels jsonb, p_expected_version integer, p_request_id uuid, p_answer_sources jsonb, p_level_sources jsonb, p_undecided text[], p_catalogue_version integer) -> jsonb | function | definer | volatile | exec:service_role | body:5a0d06d50483
 routine public.setup_level_arguments() -> text[] | function | invoker | immutable | exec:service_role | body:ee404aa15ad6
-routine public.setup_level_catalogue() -> jsonb | function | invoker | immutable | exec:service_role | body:b77ddae6f9d4
+routine public.setup_level_catalogue() -> jsonb | function | invoker | immutable | exec:service_role | body:8ad1fe3aff67
 routine public.setup_level_rank(p_process text, p_level text) -> integer | function | invoker | immutable | exec:service_role | body:a54edb860b1c
 routine public.setup_levels_plan(p_workspace_id uuid, p_args jsonb) -> jsonb | function | definer | stable | exec:service_role | body:a21be35a1fdf
 routine public.setup_main_kind(p_workspace_id uuid) -> text | function | definer | stable | exec:service_role | body:78f2d7f6fe65

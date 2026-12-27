@@ -29441,6 +29441,14 @@
   "@featurePrivacyRecordsTitle": {
     "description": "#4534 privacy records: featurePrivacyRecordsTitle"
   },
+  "featureProjectMilestonesDesc": "Say what a project delivers and by when. Each milestone has its share of the whole, and one with a price becomes one line to invoice once it is achieved or accepted.",
+  "@featureProjectMilestonesDesc": {
+    "description": "what the feature switch projectMilestones does"
+  },
+  "featureProjectMilestonesTitle": "Project milestones",
+  "@featureProjectMilestonesTitle": {
+    "description": "the name of the feature switch projectMilestones"
+  },
   "featureProjectScheduleDesc": "Plan the tasks of a project and what waits for what. The chart shows the milestones, the end and the path that decides it.",
   "@featureProjectScheduleDesc": {
     "description": "calendar: description of the feature that plans a project's tasks and shows its critical path"
@@ -69642,6 +69650,10 @@
   "searchWordsFunctionPaymentReminders": "unpaid, overdue, chase",
   "@searchWordsFunctionPaymentReminders": {
     "description": "never shown: everyday words, separated by commas, that lead the search to the function \"Automatic payment reminders\"; words a person would type, not a translation"
+  },
+  "searchWordsFunctionProjectMilestones": "milestones, percent complete, fixed price, acceptance, deliverables",
+  "@searchWordsFunctionProjectMilestones": {
+    "description": "other words people type to find the function projectMilestones, separated by commas"
   },
   "searchWordsFunctionProjectSchedule": "gantt, timeline, deadline, to-do list",
   "@searchWordsFunctionProjectSchedule": {

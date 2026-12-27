@@ -11550,6 +11550,8 @@
   "@featurePrivacyRecordsTitle": {
     "description": "#4534 privacy records: featurePrivacyRecordsTitle"
   },
+  "featureProjectMilestonesDesc": "Indichi che cosa consegna un progetto ed entro quando. Ogni traguardo ha la sua parte del totale, e uno con un prezzo diventa una riga da fatturare quando è raggiunto o accettato.",
+  "featureProjectMilestonesTitle": "Traguardi del progetto",
   "featureProjectScheduleDesc": "Pianifichi le attività di un progetto e che cosa dipende da che cosa. Il diagramma mostra le tappe, la fine e il percorso che la determina.",
   "featureProjectScheduleTitle": "Pianificazione dei progetti",
   "featureProjectTimeDesc": "I membri del team di un progetto registrano le proprie ore. Le ore contano per il progetto quando una persona autorizzata le accetta. Un membro non vede mai un prezzo o un cliente.",
@@ -27992,6 +27994,7 @@
   "searchWordsFunctionOnlinePayments": "carta di credito, stripe, mollie",
   "searchWordsFunctionParking": "auto, macchina, garage",
   "searchWordsFunctionPaymentReminders": "scaduto, non pagato, insoluto",
+  "searchWordsFunctionProjectMilestones": "traguardi, milestone, avanzamento, prezzo fisso, accettazione, consegne",
   "searchWordsFunctionProjectSchedule": "gantt, cronoprogramma, scadenza, calendario",
   "searchWordsFunctionProjectTime": "foglio ore, ore, tempo di lavoro, registrare ore",
   "searchWordsFunctionPromotions": "saldi, offerta speciale, sconto",

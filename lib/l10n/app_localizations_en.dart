@@ -21884,6 +21884,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get featurePrivacyRecordsTitle => 'Privacy records';
 
   @override
+  String get featureProjectMilestonesDesc =>
+      'Say what a project delivers and by when. Each milestone has its share of the whole, and one with a price becomes one line to invoice once it is achieved or accepted.';
+
+  @override
+  String get featureProjectMilestonesTitle => 'Project milestones';
+
+  @override
   String get featureProjectScheduleDesc =>
       'Plan the tasks of a project and what waits for what. The chart shows the milestones, the end and the path that decides it.';
 
@@ -52663,6 +52670,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get searchWordsFunctionPaymentReminders => 'unpaid, overdue, chase';
+
+  @override
+  String get searchWordsFunctionProjectMilestones =>
+      'milestones, percent complete, fixed price, acceptance, deliverables';
 
   @override
   String get searchWordsFunctionProjectSchedule =>

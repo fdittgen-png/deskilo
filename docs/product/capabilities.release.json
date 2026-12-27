@@ -2257,6 +2257,12 @@
       "capabilities": []
     },
     {
+      "key": "projectMilestones",
+      "maturity": "beta",
+      "lifecycle": "active",
+      "capabilities": []
+    },
+    {
       "key": "projectSchedule",
       "maturity": "beta",
       "lifecycle": "active",

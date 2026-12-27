@@ -11550,6 +11550,8 @@
   "@featurePrivacyRecordsTitle": {
     "description": "#4534 privacy records: featurePrivacyRecordsTitle"
   },
+  "featureProjectMilestonesDesc": "Legen Sie fest, was ein Projekt liefert und bis wann. Jeder Meilenstein hat seinen Anteil am Ganzen, und einer mit Preis wird zu einer Rechnungszeile, sobald er erreicht oder abgenommen ist.",
+  "featureProjectMilestonesTitle": "Projekt-Meilensteine",
   "featureProjectScheduleDesc": "Planen Sie die Aufgaben eines Projekts und was worauf wartet. Das Diagramm zeigt die Meilensteine, das Ende und den Weg, der es bestimmt.",
   "featureProjectScheduleTitle": "Projektzeitplan",
   "featureProjectTimeDesc": "Mitglieder im Team eines Projekts erfassen ihre eigenen Stunden. Die Stunden zählen für das Projekt, sobald jemand Berechtigtes sie annimmt. Ein Mitglied sieht nie einen Preis oder einen Kunden.",
@@ -27992,6 +27994,7 @@
   "searchWordsFunctionOnlinePayments": "kreditkarte, stripe, mollie",
   "searchWordsFunctionParking": "auto, stellplatz, garage",
   "searchWordsFunctionPaymentReminders": "überfällig, unbezahlt, mahnung",
+  "searchWordsFunctionProjectMilestones": "Meilensteine, Fortschritt, Festpreis, Abnahme, Lieferung",
   "searchWordsFunctionProjectSchedule": "gantt, balkenplan, termine, abgabe",
   "searchWordsFunctionProjectTime": "Stundenzettel, Stunden, Arbeitszeit, Zeiterfassung",
   "searchWordsFunctionPromotions": "sonderangebot, rabatt, schlussverkauf",

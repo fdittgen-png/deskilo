@@ -25,4 +25,9 @@ final projectsInvalidations = [
   ),
   InvalidationContribution(const ['customer_orders', 'invoices'], [projectOrdersInvoicedProvider]),
   InvalidationContribution(const ['project_tasks', 'project_task_links'], [projectScheduleProvider]),
+  // a milestone changes the percentage delivered, and stands on its day in the calendar and in the schedule
+  InvalidationContribution(
+    const ['project_milestones', 'project_milestone_changes'],
+    [projectOverviewProvider, projectDatedWorkProvider, projectScheduleProvider],
+  ),
 ];

@@ -11550,6 +11550,8 @@
   "@featurePrivacyRecordsTitle": {
     "description": "#4534 privacy records: featurePrivacyRecordsTitle"
   },
+  "featureProjectMilestonesDesc": "Indique qué entrega un proyecto y para cuándo. Cada hito tiene su parte del total, y uno con precio se convierte en una línea que facturar en cuanto se alcanza o se acepta.",
+  "featureProjectMilestonesTitle": "Hitos del proyecto",
   "featureProjectScheduleDesc": "Planifique las tareas de un proyecto y qué depende de qué. El diagrama muestra los hitos, el final y el camino que lo determina.",
   "featureProjectScheduleTitle": "Planificación de proyectos",
   "featureProjectTimeDesc": "Los miembros del equipo de un proyecto anotan sus propias horas. Las horas cuentan para el proyecto cuando alguien autorizado las acepta. Un miembro nunca ve un precio ni un cliente.",
@@ -27992,6 +27994,7 @@
   "searchWordsFunctionOnlinePayments": "tarjeta, stripe, mollie",
   "searchWordsFunctionParking": "coche, garaje, estacionar",
   "searchWordsFunctionPaymentReminders": "vencido, impagado, moroso",
+  "searchWordsFunctionProjectMilestones": "hitos, avance, precio cerrado, aceptación, entregables",
   "searchWordsFunctionProjectSchedule": "gantt, cronograma, plazo, calendario",
   "searchWordsFunctionProjectTime": "hoja de horas, horas, tiempo de trabajo, anotar horas",
   "searchWordsFunctionPromotions": "rebajas, oferta, descuento",

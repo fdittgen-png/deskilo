@@ -1,0 +1,15 @@
+{
+  "@@locale": "en",
+  "featureProjectMilestonesTitle": "Project milestones",
+  "@featureProjectMilestonesTitle": {
+    "description": "the name of the feature switch projectMilestones"
+  },
+  "featureProjectMilestonesDesc": "Say what a project delivers and by when. Each milestone has its share of the whole, and one with a price becomes one line to invoice once it is achieved or accepted.",
+  "@featureProjectMilestonesDesc": {
+    "description": "what the feature switch projectMilestones does"
+  },
+  "searchWordsFunctionProjectMilestones": "milestones, percent complete, fixed price, acceptance, deliverables",
+  "@searchWordsFunctionProjectMilestones": {
+    "description": "other words people type to find the function projectMilestones, separated by commas"
+  }
+}

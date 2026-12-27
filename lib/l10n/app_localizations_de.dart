@@ -22117,6 +22117,13 @@ class AppLocalizationsDe extends AppLocalizations {
   String get featurePrivacyRecordsTitle => 'Datenschutzverzeichnisse';
 
   @override
+  String get featureProjectMilestonesDesc =>
+      'Legen Sie fest, was ein Projekt liefert und bis wann. Jeder Meilenstein hat seinen Anteil am Ganzen, und einer mit Preis wird zu einer Rechnungszeile, sobald er erreicht oder abgenommen ist.';
+
+  @override
+  String get featureProjectMilestonesTitle => 'Projekt-Meilensteine';
+
+  @override
   String get featureProjectScheduleDesc =>
       'Planen Sie die Aufgaben eines Projekts und was worauf wartet. Das Diagramm zeigt die Meilensteine, das Ende und den Weg, der es bestimmt.';
 
@@ -53196,6 +53203,10 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get searchWordsFunctionPaymentReminders =>
       'überfällig, unbezahlt, mahnung';
+
+  @override
+  String get searchWordsFunctionProjectMilestones =>
+      'Meilensteine, Fortschritt, Festpreis, Abnahme, Lieferung';
 
   @override
   String get searchWordsFunctionProjectSchedule =>

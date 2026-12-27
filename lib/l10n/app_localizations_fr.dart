@@ -22134,6 +22134,13 @@ class AppLocalizationsFr extends AppLocalizations {
   String get featurePrivacyRecordsTitle => 'Registres de confidentialité';
 
   @override
+  String get featureProjectMilestonesDesc =>
+      'Dites ce qu\'un projet livre et pour quand. Chaque jalon a sa part de l\'ensemble, et un jalon avec un prix devient une ligne à facturer dès qu\'il est atteint ou accepté.';
+
+  @override
+  String get featureProjectMilestonesTitle => 'Jalons de projet';
+
+  @override
   String get featureProjectScheduleDesc =>
       'Planifiez les tâches d\'un projet et ce qui dépend de quoi. Le diagramme montre les jalons, la fin et le chemin qui la détermine.';
 
@@ -53249,6 +53256,10 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get searchWordsFunctionPaymentReminders =>
       'impayé, en retard, relancer';
+
+  @override
+  String get searchWordsFunctionProjectMilestones =>
+      'jalons, avancement, forfait, prix fixe, recette, livrables';
 
   @override
   String get searchWordsFunctionProjectSchedule =>

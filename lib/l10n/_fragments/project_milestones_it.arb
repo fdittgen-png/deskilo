@@ -1,0 +1,6 @@
+{
+  "@@locale": "it",
+  "featureProjectMilestonesTitle": "Traguardi del progetto",
+  "featureProjectMilestonesDesc": "Indichi che cosa consegna un progetto ed entro quando. Ogni traguardo ha la sua parte del totale, e uno con un prezzo diventa una riga da fatturare quando è raggiunto o accettato.",
+  "searchWordsFunctionProjectMilestones": "traguardi, milestone, avanzamento, prezzo fisso, accettazione, consegne"
+}

@@ -7,6 +7,6 @@ CREATE OR REPLACE FUNCTION public.project_milestone_changes_kept()
 AS $function$
 begin
  if tg_op='DELETE' and not exists(select from public.project_milestones m where m.id=old.milestone) then return old; end if;
- perform public.refuse('DKG11', '{"field": "id", "reason": "append_only"}'::jsonb, 'what was changed on a milestone is not rewritten');
- return null;
+ -- raised here and not through refuse(), which whoever writes a table may not call
+ raise exception 'what was changed on a milestone is not rewritten' using errcode='DKG11', detail='{"field": "id", "reason": "append_only"}';
 end $function$
