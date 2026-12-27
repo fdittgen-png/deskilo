@@ -20,7 +20,6 @@ import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/currency_field.dart';
 import '../../../../core/ui/dropdown_field.dart';
-import '../../../../core/ui/form_choice_controls.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/moved_values.dart';
 import '../../../../l10n/app_localizations.dart';
@@ -32,6 +31,7 @@ import '../../providers/payment_term_profile_providers.dart';
 import '../../providers/supplier_contact_providers.dart';
 import '../payment_term_profile_names.dart';
 import '../supplier_contact_names.dart';
+import 'supplier_contact_form.dart';
 import 'supplier_moved_words.dart';
 
 /// What a refusal says.
@@ -43,14 +43,6 @@ String _problemText(AppLocalizations l10n, SupplierContactProblem problem) => sw
   SupplierContactProblem.termsInvalid => l10n.supplierTermsInvalid,
   SupplierContactProblem.changedMeanwhile => l10n.movedValuesTitle,
   SupplierContactProblem.failed => l10n.supplierContactSaveFailed,
-};
-
-/// The field of the contact form that holds each column of text.
-const _contactFields = {
-  SupplierColumn.name: 'contactName',
-  SupplierColumn.email: 'contactEmail',
-  SupplierColumn.phone: 'contactPhone',
-  SupplierColumn.note: 'contactNote',
 };
 
 /// Opens the contacts and the terms of [supplier].
@@ -75,138 +67,27 @@ class _SupplierContactsDialog extends ConsumerWidget {
     if (problem != null && context.mounted) AppSnack.error(context, _problemText(context.l10n, problem));
   }
 
+  /// Opens the form of [contact], or of a new one.
   Future<void> _edit(BuildContext context, WidgetRef ref, SupplierContact? contact, List<SupplierContactRole> roles) async {
     final l10n = context.l10n;
     final commands = ref.read(supplierContactCommandsProvider);
-    final active = activeSupplierContactRoles(roles);
-    final fields = FormControllers({
-      'contactName': contact?.name ?? '',
-      'contactEmail': contact?.email ?? '',
-      'contactPhone': contact?.phone ?? '',
-      'contactNote': contact?.note ?? '',
-    });
-    var roleId = contact?.roleId ?? active.firstOrNull?.id;
-    var preferred = contact?.preferred ?? false;
-    final names = {for (final r in roles) r.id: supplierContactRoleName(l10n, r)};
-    VoidCallback redraw = () {};
-    // what the form showed, and of a value somebody else changed what the person was told
-    final seen = contact == null ? null : supplierContactValues(supplierContactDraftOf(contact));
-    final moved = MovedValues(
-      put: (value) {
-        final now = value.now;
-        switch (value.column) {
-          case SupplierColumn.role:
-            roleId = now as String?;
-          case SupplierColumn.preferred:
-            preferred = now == true;
-          case final column:
-            if (_contactFields[column] case final field?) fields[field].text = now as String? ?? '';
-        }
-        redraw();
-      },
-      again: () {},
-    );
+    final form = SupplierContactForm(contact, supplierId: supplier.id, roles: roles);
     await showScopedFormSheet(
       context,
       (ref) => AppFormSheet(
         title: contact == null ? l10n.supplierContactAdd : l10n.supplierContactEditTitle,
         submitLabel: MaterialLocalizations.of(ref.context).saveButtonLabel,
         submitKey: const ValueKey('supplier-contact-save'),
-        onDispose: () {
-          fields.dispose();
-          moved.dispose();
-        },
-        validate: () => {
-          if (fields.text('contactName').trim().isEmpty) 'contactName': l10n.supplierContactNameRequired,
-        },
+        onDispose: form.dispose,
+        validate: () => {if (!form.named) 'contactName': l10n.supplierContactNameRequired},
         onSubmit: () async {
-          final role = roleId;
-          if (role == null) return l10n.supplierContactSaveFailed;
-          seen?.addAll(moved.handOver());
-          final problem = await commands.saveContact(
-            workspaceId,
-            SupplierContactDraft(
-              id: contact?.id,
-              supplierId: supplier.id,
-              name: fields.text('contactName'),
-              roleId: role,
-              email: fields.text('contactEmail'),
-              phone: fields.text('contactPhone'),
-              note: fields.text('contactNote'),
-              preferred: preferred,
-              seen: seen,
-            ),
-            onMoved: moved.refused,
-          );
+          final draft = form.draft();
+          if (draft == null) return l10n.supplierContactSaveFailed;
+          final problem = await commands.saveContact(workspaceId, draft, onMoved: form.moved.refused);
           ref.invalidate(supplierContactsProvider(_key));
           return problem == null ? null : _problemText(l10n, problem);
         },
-        builder: (context, refresh) {
-          redraw = refresh;
-          return [
-          MovedValuesScope(
-            values: moved,
-            words: (value) => supplierMovedWords(context, value, seen: seen ?? const {}, names: names),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-          MovedValuePlace(columns: const {SupplierColumn.name}, child: AppTextField(
-            key: const ValueKey('supplier-contact-name'),
-            controller: fields['contactName'],
-            fieldKey: 'contactName',
-            label: l10n.supplierContactName,
-            autofocus: true,
-          )),
-          const FormGap(),
-          MovedValuePlace(columns: const {SupplierColumn.role}, child: AppDropdownField<String>(
-            key: const ValueKey('supplier-contact-role'),
-            label: l10n.supplierContactRole,
-            value: roleId,
-            items: [
-              for (final r in roles)
-                if (!r.retired || r.id == contact?.roleId) (r.id, supplierContactRoleName(l10n, r)),
-            ],
-            onChanged: (v) {
-              roleId = v ?? roleId;
-              refresh();
-            },
-          )),
-          const FormGap(),
-          MovedValuePlace(columns: const {SupplierColumn.email}, child: AppTextField(
-            key: const ValueKey('supplier-contact-email'),
-            controller: fields['contactEmail'],
-            fieldKey: 'contactEmail',
-            label: l10n.supplierContactEmail,
-            keyboardType: TextInputType.emailAddress,
-            autofillHints: const [AutofillHints.email],
-          )),
-          const FormGap(),
-          MovedValuePlace(columns: const {SupplierColumn.phone}, child: AppTextField(
-            key: const ValueKey('supplier-contact-phone'),
-            controller: fields['contactPhone'],
-            fieldKey: 'contactPhone',
-            label: l10n.billingCustomerPhone,
-            keyboardType: TextInputType.phone,
-            autofillHints: const [AutofillHints.telephoneNumber],
-          )),
-          const FormGap(),
-          MovedValuePlace(columns: const {SupplierColumn.note}, child: AppTextField(key: const ValueKey('supplier-contact-note'), controller: fields['contactNote'], fieldKey: 'contactNote', label: l10n.supplierContactNote)),
-          if (!(contact?.retired ?? false))
-            MovedValuePlace(columns: const {SupplierColumn.preferred}, child: AppSwitchRow(
-              key: const ValueKey('supplier-contact-preferred'),
-              title: l10n.supplierContactPreferred,
-              value: preferred,
-              onChanged: (v) {
-                preferred = v;
-                refresh();
-              },
-            )),
-              ],
-            ),
-          ),
-        ];
-        },
+        builder: (context, refresh) => [SupplierContactFields(form: form, refresh: refresh)],
       ),
     );
   }

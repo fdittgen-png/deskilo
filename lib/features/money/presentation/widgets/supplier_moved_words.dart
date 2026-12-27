@@ -57,10 +57,8 @@ String _field(AppLocalizations l10n, String column) => switch (column) {
 
 /// What [stored] says where that is a code, an id, or a value that counts with another one of [row]; null where it says it itself.
 String? _said(AppLocalizations l10n, String column, Object? stored, Map<String, Object?> row, Map<String, String> names) => switch (column) {
-  SupplierColumn.taxId when supplierIdKindOf(row[SupplierColumn.taxIdKind]) == SupplierIdKind.vatGroup => [
-    if ('${stored ?? ''}'.isNotEmpty) '$stored',
-    l10n.suppliersFieldGroup,
-  ].join(' · '),
+  SupplierColumn.taxId when '${stored ?? ''}'.isNotEmpty && supplierIdKindOf(row[SupplierColumn.taxIdKind]) == SupplierIdKind.vatGroup =>
+    l10n.suppliersGroupNumber('$stored'),
   SupplierColumn.country when '${stored ?? ''}'.isNotEmpty => [
     localizedCountryName(l10n, '$stored'),
     if (row[SupplierColumn.subdivision] case final String region when region.isNotEmpty) region,

@@ -2,9 +2,9 @@
 import 'package:deskilo_accounting_interchange/deskilo_accounting_interchange.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
-import '../../../features/money/domain/supplier_saved_values.dart';
 import '../../codes/dk_code.dart';
 import '../../failure/saved_as_seen.dart';
+import '../../parties/supplier_draft_values.dart';
 import '../demo_table.dart';
 
 

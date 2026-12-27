@@ -106305,6 +106305,12 @@ abstract class AppLocalizations {
   /// **'Leave blank for the next free number.'**
   String get suppliersFieldNumberHelp;
 
+  /// A VAT number that belongs to a VAT group, in the note about a value somebody else changed. The number is a reference.
+  ///
+  /// In en, this message translates to:
+  /// **'{number} (VAT group)'**
+  String suppliersGroupNumber(String number);
+
   /// #3070 portion of the supplier balance on hold
   ///
   /// In en, this message translates to:

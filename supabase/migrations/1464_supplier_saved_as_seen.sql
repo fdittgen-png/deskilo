@@ -222,7 +222,7 @@ begin
   if p_supplier_id is not null then
     select * into v_row from public.suppliers s where s.id = p_supplier_id and s.workspace_id = p_workspace_id for update;
     if v_row.id is null then
-      raise exception 'unknown supplier' using errcode = 'P0001';
+      raise exception 'unknown supplier' using errcode = 'DKX02', detail = 'supplier_unknown';
     end if;
     v_held := to_jsonb(v_row);
   end if;
@@ -288,6 +288,7 @@ $function$;
 revoke execute on function public.supplier_terms_put(public.suppliers, jsonb) from public, anon, authenticated;
 comment on function public.supplier_terms_put(public.suppliers, jsonb) is 'Checks the terms of a supplier and writes them, for the functions that save them.';
 
+-- restates 1003 (with the payment terms 1013 put in)
 -- The save of the last release: as it was, with its checks and its write in supplier_terms_put.
 create or replace function public.save_supplier_terms_v1(p_workspace_id uuid, p_request_id uuid, p_supplier_id uuid, p_terms jsonb)
  RETURNS jsonb
@@ -319,6 +320,8 @@ begin
   return public.request_finish(p_workspace_id, p_request_id, 'supplier_terms_save', v_digest, v_out);
 end;
 $function$;
+revoke execute on function public.save_supplier_terms_v1(uuid, uuid, uuid, jsonb) from public, anon;
+grant execute on function public.save_supplier_terms_v1(uuid, uuid, uuid, jsonb) to authenticated;
 
 -- Saves the changed terms (p_changes) of a supplier when each of them is still what the form showed (p_seen).
 create or replace function public.save_supplier_terms_v2(p_workspace_id uuid, p_supplier_id uuid, p_request_id uuid, p_seen jsonb, p_changes jsonb)
@@ -437,6 +440,7 @@ $function$;
 revoke execute on function public.supplier_contact_put(uuid, public.supplier_contacts, uuid, jsonb) from public, anon, authenticated;
 comment on function public.supplier_contact_put(uuid, public.supplier_contacts, uuid, jsonb) is 'Checks the values of a contact of a supplier and writes them, for the functions that save one.';
 
+-- restates 1003
 -- The save of the last release: as it was, with its checks and its write in supplier_contact_put.
 create or replace function public.supplier_contact_save_v1(p_workspace_id uuid, p_request_id uuid, p_contact jsonb)
  RETURNS jsonb
@@ -474,6 +478,8 @@ begin
   return public.request_finish(p_workspace_id, p_request_id, 'supplier_contact_save', v_digest, v_out);
 end;
 $function$;
+revoke execute on function public.supplier_contact_save_v1(uuid, uuid, jsonb) from public, anon;
+grant execute on function public.supplier_contact_save_v1(uuid, uuid, jsonb) to authenticated;
 
 -- Saves the changed values (p_changes) of a contact when each of them is still what the form showed (p_seen); without an id it makes a
 -- new contact of the supplier p_changes names.

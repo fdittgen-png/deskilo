@@ -8,9 +8,9 @@ import 'package:deskilo/core/demo/data/supplier_repository.dart';
 import 'package:deskilo/core/failure/saved_as_seen.dart';
 import 'package:deskilo/core/vat/tax_reference_active.dart';
 import 'package:deskilo/features/money/application/supplier_commands.dart';
-import 'package:deskilo/features/money/data/in_memory_supplier_contact_repository.dart';
 import 'package:deskilo/features/money/domain/supplier_contact.dart';
 import 'package:deskilo/features/money/domain/supplier_saved_values.dart';
+import 'package:deskilo/features/money/presentation/widgets/supplier_contact_form.dart';
 import 'package:deskilo/features/money/presentation/widgets/supplier_contacts_dialog.dart';
 import 'package:deskilo/features/money/presentation/widgets/supplier_dialogs.dart';
 import 'package:deskilo/features/money/providers/supplier_contact_providers.dart';
@@ -200,6 +200,7 @@ void main() {
       await tester.enterText(_key('supplier-tax-id'), 'FR83404833048');
       await tester.enterText(find.descendant(of: _key('supplier-country'), matching: find.byType(EditableText)).first, 'BE');
       await _tap(tester, 'supplier-save');
+      expect(find.textContaining('FR40303265045 (VAT group) now'), findsOneWidget);
       await _tap(tester, 'moved-take-tax_id_entered');
       await _tap(tester, 'moved-take-country_code');
       await _tap(tester, 'supplier-save');
@@ -262,6 +263,7 @@ void main() {
       await world.start();
       await open(tester, world);
       await _tap(tester, 'supplier-contact-c1');
+      expect(find.byType(SupplierContactFields), findsOneWidget);
       final held = (await world.contacts.contacts('ws', world.supplier.id)).single;
       await world.contacts.saveContact('ws', supplierContactWith(supplierContactDraftOf(held), {'phone': '2'}), requestId: 'r');
       await tester.enterText(_key('supplier-contact-phone'), '3');

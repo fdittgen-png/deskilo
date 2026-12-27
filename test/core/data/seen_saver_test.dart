@@ -4,6 +4,8 @@
 // moved, and a server without the function gets the save of the last release.
 import 'dart:convert';
 
+import 'package:deskilo/core/codes/dk_code.dart';
+import 'package:deskilo/core/codes/pg_code.dart';
 import 'package:deskilo/core/data/seen_saver.dart';
 import 'package:deskilo/core/failure/saved_as_seen.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -42,7 +44,7 @@ void main() {
       'reason': 'changed_meanwhile',
       'fields': [{'field': 'city', 'now': 'Metz', 'changed_by': 'Ada', 'changed_at': '2026-12-24T10:00:00Z', 'also': {'x': 1}}],
     });
-    final it = saver([() => said(409, {'code': 'DK409', 'message': 'changed', 'details': detail})], []);
+    final it = saver([() => said(409, {'code': DkCode.dk409, 'message': 'changed', 'details': detail})], []);
     await expectLater(
       save(it),
       throwsA(isA<ValuesChangedMeanwhile>().having((e) => (e.values.single.seen, e.values.single.now, e.values.single.changedBy, e.values.single.also['x']), 'value', ('Paris', 'Metz', 'Ada', 1))),
@@ -50,7 +52,7 @@ void main() {
   });
 
   test('a server without the function gets the save of the last release', () async {
-    final it = saver([() => said(404, {'code': 'PGRST202', 'message': 'no function'})], []);
+    final it = saver([() => said(404, {'code': PgCode.pgrstFunctionNotFound, 'message': 'no function'})], []);
     expect(await save(it), 'released');
   });
 }

@@ -27,8 +27,8 @@ class MovedValue {
         label: entry.stringOrNull('label'),
         changedAt: DateTime.tryParse(entry.stringOr('changed_at')),
         changedBy: entry.stringOrNull('changed_by'),
-        also: switch (json['also']) {
-          final Map<Object?, Object?> also => also.cast<String, Object?>(),
+        also: switch (json) {
+          {'also': final Map<Object?, Object?> also} => also.cast<String, Object?>(),
           _ => const {},
         },
       );

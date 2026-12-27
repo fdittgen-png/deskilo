@@ -69908,6 +69908,11 @@ class AppLocalizationsEs extends AppLocalizations {
       'Déjelo vacío para el siguiente número libre.';
 
   @override
+  String suppliersGroupNumber(String number) {
+    return '$number (grupo de IVA)';
+  }
+
+  @override
   String suppliersHeld(String amount) {
     return 'En espera: $amount';
   }

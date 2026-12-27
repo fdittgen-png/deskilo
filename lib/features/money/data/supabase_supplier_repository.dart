@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import 'package:deskilo_accounting_interchange/deskilo_accounting_interchange.dart';
+import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show JsonReader;
 import 'package:supabase_flutter/supabase_flutter.dart';
 import '../../../core/data/paged_fetch.dart';
 import '../../../core/data/seen_saver.dart';
@@ -70,7 +71,7 @@ class SupabaseSupplierRepository implements SupplierRepository {
       changes: supplierChanges(draft),
       released: () async => {'id': await _saveWhole(workspaceId, draft)},
     );
-    return (saved! as Map)['id'] as String;
+    return JsonReader.of(saved, context: 'save_supplier_v2').string('id');
   }
 
   /// Writes every value of [draft], without asking what is there.

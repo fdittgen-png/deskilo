@@ -75,6 +75,7 @@
   "@suppliersFieldNumberHelp": {
     "description": "#2567 suppliers"
   },
+  "suppliersGroupNumber": "{number} (grupo de IVA)",
   "suppliersFieldGroup": "Es un identificador de grupo de IVA",
   "@suppliersFieldGroup": {
     "description": "#2567 suppliers"

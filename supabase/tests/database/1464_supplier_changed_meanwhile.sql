@@ -139,7 +139,7 @@ select is(pg_temp.said(pg_temp.save(2, 1027, '{"city": "Paris"}', '{"city": "Lil
 
 -- 32-38: who may, what is known
 select is(pg_temp.save(3, 1030, '{"city": "Lille"}', '{"city": "Nice"}'), 'ERR DKN01 not allowed to manage suppliers', 'without the right nothing is saved');
-select is(pg_temp.save(1, 1031, '{"city": ""}', '{"city": "Nice"}', 102), 'ERR P0001 unknown supplier', 'nor through another business');
+select is(pg_temp.save(1, 1031, '{"city": ""}', '{"city": "Nice"}', 102), 'ERR DKX02 supplier_unknown', 'nor through another business');
 select is(pg_temp.save(1, 1032, '{"city": ""}', '{"city": "Nice"}', 103, 504), 'ERR DKN01 supplier management is switched off in this space', 'nor with the function off');
 select ok(pg_temp.terms(1, 1033, '{"order_lead_days": null}', '{"order_lead_days": 3}', 103, 504) like 'ERR %' and pg_temp.terms(3, 1034, '{"order_lead_days": null}', '{"order_lead_days": 3}') like 'ERR %'
   and pg_temp.terms(1, 1035, '{"order_lead_days": null}', '{"order_lead_days": 3}', 102) = 'ERR DKX02 supplier_unknown', 'the same for the terms');

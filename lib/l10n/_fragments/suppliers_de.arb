@@ -75,6 +75,7 @@
   "@suppliersFieldNumberHelp": {
     "description": "#2567 suppliers"
   },
+  "suppliersGroupNumber": "{number} (Umsatzsteuer-Gruppe)",
   "suppliersFieldGroup": "Das ist eine Umsatzsteuer-Gruppennummer",
   "@suppliersFieldGroup": {
     "description": "#2567 suppliers"

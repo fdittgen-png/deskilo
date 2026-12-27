@@ -28,7 +28,7 @@ begin
   if p_supplier_id is not null then
     select * into v_row from public.suppliers s where s.id = p_supplier_id and s.workspace_id = p_workspace_id for update;
     if v_row.id is null then
-      raise exception 'unknown supplier' using errcode = 'P0001';
+      raise exception 'unknown supplier' using errcode = 'DKX02', detail = 'supplier_unknown';
     end if;
     v_held := to_jsonb(v_row);
   end if;
