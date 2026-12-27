@@ -599,6 +599,23 @@
   "allocationRulesTitle": "Reglas de reparto",
   "allocationSiteSummary": "{placed} en la sede, {received} recibidos por sus recursos",
   "allocationSitesHeading": "Sedes (nunca sumadas a los recursos)",
+  "alreadyHereClient": "cliente en recepción",
+  "alreadyHereContactAt": "contacto en {company}",
+  "alreadyHereContactOf": "{name} está aquí como persona que quizá sea un contacto de esta empresa: {what}",
+  "alreadyHereCouldBe": "Podría ser la misma persona o empresa",
+  "alreadyHereCustomer": "cliente",
+  "alreadyHereCustomerSince": "cliente desde {month}",
+  "alreadyHereIs": "{name} ya está aquí: {what}",
+  "alreadyHereMemberSince": "miembro desde {month}",
+  "alreadyHereMore": "Hay más registros parecidos.",
+  "alreadyHereOther": "Es otra persona",
+  "alreadyHereProbably": "Probablemente la misma persona o empresa",
+  "alreadyHereSupplier": "proveedor",
+  "alreadyHereTake": "Usar este registro",
+  "alreadyHereTeaches": "enseña aquí",
+  "alreadyHereWasMember": "fue miembro",
+  "alreadyHereWasMemberUntil": "fue miembro hasta {month}",
+  "alreadyHereWorksFor": "{name} está aquí como empresa para la que quizá trabaja la persona: {what}",
   "amenityDock": "Estación de acoplamiento",
   "amenityErgonomicChair": "Silla ergonómica",
   "amenityMonitor": "Monitor",
@@ -2409,6 +2426,7 @@
   "@biBasisDocumentDate": {
     "description": "#2581 analytical report print layout and exports"
   },
+  "biBasisInvoiceAndWorkDay": "ventas según el mes de la factura, costes según el día del trabajo",
   "biBasisInvoiceDue": "fecha de vencimiento de la factura",
   "biBasisInvoiceMonth": "mes de la factura",
   "@biBasisInvoiceMonth": {
@@ -2439,6 +2457,7 @@
   "@biBasisSessionTime": {
     "description": "What places a class in a period of the analysis: the time the class itself starts, on an export"
   },
+  "biBasisWorkDay": "día del trabajo",
   "biBookingBasis": "La capacidad reservada mide reservas, no la asistencia real.",
   "biCards": "Análisis mostrados",
   "biCardsDragHandle": "Arrastrar para reordenar",
@@ -2695,6 +2714,7 @@
   "@biEditorBasisDocumentDate": {
     "description": "#2580 BI report editor"
   },
+  "biEditorBasisInvoiceAndWorkDay": "según el mes de factura, costes según el día del trabajo",
   "biEditorBasisInvoiceDue": "según el vencimiento de la factura",
   "biEditorBasisInvoiceMonth": "según el mes de factura",
   "@biEditorBasisInvoiceMonth": {
@@ -2725,6 +2745,7 @@
   "@biEditorBasisSessionTime": {
     "description": "The same in the report editor, after the name of a figure"
   },
+  "biEditorBasisWorkDay": "según el día del trabajo",
   "biEditorChangeFigure": "Cambiar",
   "@biEditorChangeFigure": {
     "description": "#2580 BI report editor"
@@ -3253,6 +3274,7 @@
   "@biEditorUnitPercent": {
     "description": "#2580 BI report editor"
   },
+  "biEditorUnitTime": "Horas y minutos",
   "biEditorValueLabels": "Valores escritos en las marcas",
   "@biEditorValueLabels": {
     "description": "#2580 BI report editor"
@@ -3723,6 +3745,19 @@
   "@biPrintWorkspace": {
     "description": "#2581 analytical report print layout and exports"
   },
+  "biProjectHoursBasis": "{billable} facturables, en {count, plural, one{{count} proyecto} other{{count} proyectos}}",
+  "biProjectHoursDefinition": "Las horas cuentan según el día del trabajo, hasta hoy. El tiempo que aún espera su aprobación no se cuenta. Es facturable todo el tiempo que no está marcado como no facturable, esté ya facturado o no.",
+  "biProjectHoursNone": "En este periodo no se registraron horas en proyectos.",
+  "biProjectHoursPart": "{time}, de las cuales {billable} facturables",
+  "biProjectHoursPeople": "Por persona",
+  "biProjectHoursTitle": "Horas en proyectos",
+  "biProjectMarginBasis": "Ventas {sales}, costes {cost}, sin IVA",
+  "biProjectMarginDefinition": "Las ventas cuentan en el mes de la factura, una factura rectificativa en su propio mes, un coste en el día del trabajo y la factura de un proveedor en su fecha. El margen son las ventas menos los costes, todo sin IVA.",
+  "biProjectMarginNone": "Ningún proyecto tiene facturas ni costes en este periodo.",
+  "biProjectMarginParts": "Ventas y costes por proyecto",
+  "biProjectMarginTitle": "Margen de los proyectos",
+  "biProjectMarginWhole": "Una factura cuenta entera, también sus líneas escritas a mano. Por eso este margen puede diferir del que muestra la página del proyecto.",
+  "biProjectMarginWithVat": "{count, plural, one{El margen no se conoce: {count} coste se introdujo con IVA y no indica el importe sin IVA} other{El margen no se conoce: {count} costes se introdujeron con IVA y no indican el importe sin IVA}}",
   "biProjectionBasis": "Una recta trazada sobre {count, plural, one{el último periodo completo} other{los últimos {count} periodos completos}}, prolongada. La banda sombreada es el rango probable. Una estimación, no una promesa.",
   "@biProjectionBasis": {
     "description": "Business analytics dashboard: biProjectionBasis",
@@ -13598,6 +13633,7 @@
   "helpSearchPosition": "{current} de {total}",
   "helpTitle": "Ayuda",
   "helpTopicAccounting": "Exportaciones contables",
+  "helpTopicAlreadyHere": "Quién ya está aquí",
   "helpTopicBilling": "Facturación",
   "helpTopicBookingLimits": "Límites de reserva",
   "helpTopicDeployment": "Desplegar",
@@ -28435,6 +28471,7 @@
   "searchWordsFunctionSessionRoomHire": "alquilar una sala, alquilar, estudio",
   "searchWordsFunctionSessions": "horario, yoga, taller, profesor, maestra",
   "searchWordsFunctionSpaceRental": "alquilar una sala, alquilar, arrendar",
+  "searchWordsFunctionStandaloneInvoicing": "margen por proyecto, horas por proyecto, rentabilidad de proyectos",
   "searchWordsFunctionStockManagement": "inventario, almacén, productos",
   "searchWordsFunctionStockRecipes": "receta, ingredientes, escandallo, lista de materiales, lote, kit, plato, menú, componentes, raciones",
   "searchWordsFunctionStockReorder": "stock mínimo, agotado, reponer",

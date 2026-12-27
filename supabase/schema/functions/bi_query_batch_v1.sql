@@ -52,6 +52,8 @@ declare
     "purchases.open_payables": "kpi_open_payables",
     "sessions.appointments_ahead": "kpi_appointments_ahead",
     "stock.below_minimum": "kpi_stock_below_minimum",
+    "projects.hours": "kpi_project_hours",
+    "projects.margin": "kpi_project_margin",
     "sessions.fill_rate": "kpi_sessions",
     "sessions.attendance": "kpi_sessions",
     "sessions.no_shows": "kpi_sessions",
@@ -177,6 +179,10 @@ begin
           v_res := public.kpi_appointments_ahead(p_workspace_id, r ->> 'from_month', r ->> 'to_month');
         when 'kpi_stock_below_minimum' then
           v_res := public.kpi_stock_below_minimum(p_workspace_id, r ->> 'from_month', r ->> 'to_month');
+        when 'kpi_project_hours' then
+          v_res := public.kpi_project_hours(p_workspace_id, r ->> 'from_month', r ->> 'to_month');
+        when 'kpi_project_margin' then
+          v_res := public.kpi_project_margin(p_workspace_id, r ->> 'from_month', r ->> 'to_month');
         when 'kpi_session_sales' then
           v_res := public.kpi_session_sales(
             p_workspace_id, (r ->> 'from')::timestamptz, (r ->> 'to')::timestamptz, nullif(r ->> 'cut', ''),

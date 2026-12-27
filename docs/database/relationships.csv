@@ -145,6 +145,7 @@ defined,public.billing_party_link_decisions,link_id,public.billing_party_links,i
 defined,public.billing_party_link_decisions,workspace_id,public.workspaces,id,billing_party_link_decisions_workspace_id_fkey,CASCADE,NO ACTION,true
 defined,public.billing_party_link_decisions,workspace_id decided_by,public.members,workspace_id id,billing_party_link_decisions_workspace_id_decided_by_fkey,SET NULL (decided_by),NO ACTION,true
 defined,public.billing_party_link_decisions,workspace_id revoked_by,public.members,workspace_id id,billing_party_link_decisions_workspace_id_revoked_by_fkey,SET NULL (revoked_by),NO ACTION,true
+defined,public.billing_party_links,auto_accept_by,public.members,id,billing_party_links_auto_accept_by_fkey,SET NULL,NO ACTION,true
 defined,public.billing_party_links,requested_by,public.members,id,billing_party_links_requested_by_fkey,SET NULL,NO ACTION,true
 defined,public.billing_party_links,revoked_by,public.members,id,billing_party_links_revoked_by_fkey,SET NULL,NO ACTION,true
 defined,public.billing_party_links,target_workspace_id,public.workspaces,id,billing_party_links_target_workspace_id_fkey,CASCADE,NO ACTION,true
@@ -433,6 +434,11 @@ defined,public.installation_features,feature_key,public.feature_registry_entries
 defined,public.instance_delegates,granted_by,auth.users,id,instance_delegates_granted_by_fkey,SET NULL,NO ACTION,true
 defined,public.instance_delegates,user_id,auth.users,id,instance_delegates_user_id_fkey,CASCADE,NO ACTION,true
 defined,public.instance_notices,user_id,auth.users,id,instance_notices_user_id_fkey,CASCADE,NO ACTION,true
+defined,public.interworkspace_changes,agreed_by,public.members,id,interworkspace_changes_agreed_by_fkey,SET NULL,NO ACTION,true
+defined,public.interworkspace_changes,answered_by,public.members,id,interworkspace_changes_answered_by_fkey,SET NULL,NO ACTION,true
+defined,public.interworkspace_changes,made_by,public.members,id,interworkspace_changes_made_by_fkey,SET NULL,NO ACTION,true
+defined,public.interworkspace_changes,order_id,public.interworkspace_orders,id,interworkspace_changes_order_id_fkey,CASCADE,NO ACTION,true
+defined,public.interworkspace_changes,workspace_id,public.workspaces,id,interworkspace_changes_workspace_id_fkey,CASCADE,NO ACTION,true
 defined,public.interworkspace_orders,answered_by,public.members,id,interworkspace_orders_answered_by_fkey,SET NULL,NO ACTION,true
 defined,public.interworkspace_orders,buyer_workspace_id,public.workspaces,id,interworkspace_orders_buyer_workspace_id_fkey,CASCADE,NO ACTION,true
 defined,public.interworkspace_orders,proposed_by,public.members,id,interworkspace_orders_proposed_by_fkey,SET NULL,NO ACTION,true
@@ -654,6 +660,7 @@ defined,public.party_link_decisions,link_id,public.party_links,id,party_link_dec
 defined,public.party_link_decisions,workspace_id,public.workspaces,id,party_link_decisions_workspace_id_fkey,CASCADE,NO ACTION,true
 defined,public.party_link_decisions,workspace_id decided_by,public.members,workspace_id id,party_link_decisions_workspace_id_decided_by_fkey,SET NULL (decided_by),NO ACTION,true
 defined,public.party_link_decisions,workspace_id revoked_by,public.members,workspace_id id,party_link_decisions_workspace_id_revoked_by_fkey,SET NULL (revoked_by),NO ACTION,true
+defined,public.party_links,auto_accept_by,public.members,id,party_links_auto_accept_by_fkey,SET NULL,NO ACTION,true
 defined,public.party_links,practitioner_id,public.session_practitioners,id,party_links_practitioner_id_fkey,CASCADE,NO ACTION,true
 defined,public.party_links,supplier_id,public.suppliers,id,party_links_supplier_id_fkey,CASCADE,NO ACTION,true
 defined,public.party_links,target_workspace_id,public.workspaces,id,party_links_target_workspace_id_fkey,CASCADE,NO ACTION,true
@@ -722,7 +729,10 @@ defined,public.project_entries,item variant,public.item_variants,item_id id,proj
 defined,public.project_entries,reservation,public.reservations,id,project_entries_reservation_fkey,SET NULL,NO ACTION,true
 defined,public.project_entries,workspace_id item,public.services,workspace_id id,project_entries_workspace_id_item_fkey,NO ACTION,NO ACTION,true
 defined,public.project_entries,workspace_id project,public.freelance_projects,workspace_id id,project_entries_workspace_id_project_fkey,NO ACTION,NO ACTION,true
+defined,public.project_entries,workspace_id project milestone,public.project_milestones,workspace_id project id,project_entries_milestone,NO ACTION,NO ACTION,true
 defined,public.project_entries,workspace_id worker,public.members,workspace_id id,project_entries_workspace_id_worker_fkey,NO ACTION,NO ACTION,true
+defined,public.project_milestone_changes,workspace_id milestone,public.project_milestones,workspace_id id,project_milestone_changes_workspace_id_milestone_fkey,CASCADE,NO ACTION,true
+defined,public.project_milestones,workspace_id project,public.freelance_projects,workspace_id id,project_milestones_workspace_id_project_fkey,CASCADE,NO ACTION,true
 defined,public.project_task_links,workspace_id project from_task,public.project_tasks,workspace_id project id,project_task_links_workspace_id_project_from_task_fkey,CASCADE,NO ACTION,true
 defined,public.project_task_links,workspace_id project to_task,public.project_tasks,workspace_id project id,project_task_links_workspace_id_project_to_task_fkey,CASCADE,NO ACTION,true
 defined,public.project_tasks,workspace_id project,public.freelance_projects,workspace_id id,project_tasks_workspace_id_project_fkey,CASCADE,NO ACTION,true

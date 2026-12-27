@@ -36,10 +36,14 @@ import 'practitioner_hours_fields.dart';
 /// What the sheet holds of the engagements while it is open: those it ends, those it gives other rooms or hours, and
 /// those it adds. The sheet reads [changes] when it saves.
 class PractitionerEngagementsDraft {
+  /// Starts with the engagements [added] on a sheet before this one; ending one or moving it needs a practitioner who is
+  /// saved, so nothing else can come along.
+  PractitionerEngagementsDraft({List<EngagementDraft> added = const []}) : _added = [...added];
+
   final Map<String, DateTime> _ended = {};
   final Map<String, EngagementPlace> _places = {};
   final Map<String, EngagementPlaceChange> _placed = {};
-  final List<EngagementDraft> _added = [];
+  final List<EngagementDraft> _added;
 
   /// The rooms and the hours of [e] as the sheet has them.
   EngagementPlace _placeOf(PractitionerEngagement e) => _places[e.id] ?? (roomIds: e.roomIds, hours: e.hours);

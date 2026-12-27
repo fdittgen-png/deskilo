@@ -400,6 +400,7 @@ const Set<String> demoOverriddenProviders = {
   'costKpiRepositoryProvider', // #2582 C2
   'sampleDataRepositoryProvider', // #2872
   'overviewKpiRepositoryProvider', // #2583
+  'projectKpiRepositoryProvider', // #5412
   'costAllocationRepositoryProvider', // #2582 C2
   'biExportRepositoryProvider', // #2581
   'linkedInvoiceRepositoryProvider', // an issued invoice that goes straight to a linked business

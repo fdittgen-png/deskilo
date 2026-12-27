@@ -24,6 +24,7 @@ String biUnitLabel(AppLocalizations l10n, String unit) =>
     switch (KpiUnit.fromWire(unit)) {
       KpiUnit.percent => l10n.biEditorUnitPercent,
       KpiUnit.currencyMinor => l10n.biEditorUnitAmount,
+      KpiUnit.minutes => l10n.biEditorUnitTime,
       KpiUnit.count || KpiUnit.days || null => l10n.biEditorUnitCount,
     };
 
@@ -42,6 +43,8 @@ String biDateBasisLabel(AppLocalizations l10n, KpiDateBasis basis) =>
       KpiDateBasis.periodEnd => l10n.biEditorBasisPeriodEnd,
       KpiDateBasis.currentState => l10n.biEditorBasisCurrentState,
       KpiDateBasis.bankBookingDate => l10n.biEditorBasisBankBooking,
+      KpiDateBasis.workDay => l10n.biEditorBasisWorkDay,
+      KpiDateBasis.invoiceMonthAndWorkDay => l10n.biEditorBasisInvoiceAndWorkDay,
     };
 
 String biCoverageLabel(AppLocalizations l10n, KpiCoverage coverage) =>

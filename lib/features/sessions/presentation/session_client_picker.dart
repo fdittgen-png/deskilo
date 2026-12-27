@@ -12,6 +12,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/i18n/app_format.dart';
 import '../../../core/i18n/format_controller.dart';
 import '../../../core/l10n/context_l10n.dart';
+import '../../../core/people/already_here.dart';
+import '../../../core/people/same_person.dart';
 import '../../../core/state/keeps_shown_people.dart';
 import '../../../core/state/settled_value.dart';
 import '../../../core/theme/app_spacing.dart';
@@ -125,7 +127,7 @@ class _SessionClientPickerState extends ConsumerState<SessionClientPicker> {
           ),
         );
       }
-      if (c.adding) return _NewClient(controller: c);
+      if (c.adding) return _NewClient(workspaceId: widget.workspaceId, controller: c);
       return Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -198,14 +200,50 @@ class _Found extends ConsumerWidget {
   }
 }
 
-class _NewClient extends StatelessWidget {
-  const _NewClient({required this.controller});
+/// The name of a client who is not there yet, and who of the business has it already: the one taken is chosen as from the
+/// search. The two are never told apart here, for a name alone is all there is, and the record comes with the command.
+class _NewClient extends StatefulWidget {
+  const _NewClient({required this.workspaceId, required this.controller});
 
+  final String workspaceId;
   final ClientPickerController controller;
+
+  @override
+  State<_NewClient> createState() => _NewClientState();
+}
+
+class _NewClientState extends State<_NewClient> {
+  late final AlreadyHere _here;
+
+  @override
+  void initState() {
+    super.initState();
+    final c = widget.controller;
+    _here = AlreadyHere.within(
+      ProviderScope.containerOf(context, listen: false),
+      workspaceId: widget.workspaceId,
+      facts: () => PersonFacts(firstName: c.firstName.text, lastName: c.lastName.text, isPerson: true),
+      take: _take,
+    );
+  }
+
+  /// Chooses [hit], as the search would; null for a record nothing can be booked for.
+  VoidCallback? _take(PersonHit hit) {
+    const booked = {PersonHitKind.customer, PersonHitKind.client, PersonHitKind.member};
+    if (!booked.contains(hit.kind) || hit.archived) return null;
+    return () => widget.controller.choose(SessionClient(memberId: hit.id, name: hit.name));
+  }
+
+  @override
+  void dispose() {
+    _here.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
+    final controller = widget.controller;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -226,6 +264,7 @@ class _NewClient extends StatelessWidget {
           autofillHints: const [AutofillHints.familyName],
           textCapitalization: TextCapitalization.words,
         ),
+        AlreadyHereLines(_here),
         const FormGap.small(),
         Text(l10n.sessionClientNewNote, style: Theme.of(context).textTheme.bodySmall),
         Align(

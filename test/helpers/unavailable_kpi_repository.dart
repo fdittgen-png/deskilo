@@ -7,6 +7,7 @@ import 'package:deskilo/features/workspace/domain/cost_allocation_rules.dart';
 import 'package:deskilo/features/workspace/domain/kpi_contract.dart';
 import 'package:deskilo/features/workspace/domain/kpi_customers.dart';
 import 'package:deskilo/features/workspace/domain/kpi_items.dart';
+import 'package:deskilo/features/workspace/domain/kpi_projects.dart';
 import 'package:deskilo/features/workspace/domain/kpi_purchases.dart';
 import 'package:deskilo/features/workspace/domain/kpi_sales.dart';
 import 'package:deskilo/features/workspace/domain/kpi_vendors.dart';
@@ -69,6 +70,19 @@ class UnavailableItemKpiRepository implements ItemKpiRepository {
     required String fromMonth,
     required String toMonth,
   }) async => throw const KpiUnavailable('no server in this mode');
+}
+
+/// No server to read the figures over the projects from.
+class UnavailableProjectKpiRepository implements ProjectKpiRepository {
+  const UnavailableProjectKpiRepository();
+
+  @override
+  Future<ProjectHoursKpi> hours(String workspaceId, {required String fromMonth, required String toMonth}) async =>
+      throw const KpiUnavailable('no server in this mode');
+
+  @override
+  Future<ProjectMarginKpi> margin(String workspaceId, {required String fromMonth, required String toMonth}) async =>
+      throw const KpiUnavailable('no server in this mode');
 }
 
 /// #2582 C2 — no server to read the cost figures from.

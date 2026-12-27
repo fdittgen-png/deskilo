@@ -69,7 +69,7 @@ Quelqu'un n'a pas encore de compte, mais vous voulez réserver, facturer et gér
 **Étapes**
 
 1. Dans [Membres et forfaits](app:/members), touchez **Ajouter un profil géré**.
-2. Renseignez l'identité de la personne et enregistrez. La page du membre porte alors une pastille **Géré**. Dans un espace qui réserve des places, **Formule** indique avec quoi la personne commence : **Aucune formule**, sauf si vous choisissez un niveau avec son prix par mois.
+2. Renseignez l'identité de la personne et enregistrez. La page du membre porte alors une pastille **Géré**. Dans un espace qui réserve des places, **Formule** indique avec quoi la personne commence : **Aucune formule**, sauf si vous choisissez un niveau avec son prix par mois. Si la personne est peut-être déjà ici, le formulaire le dit : [Qui est déjà ici](help:user.members.already-here).
 3. Pour corriger les informations plus tard, ouvrez la page du membre et choisissez **Modifier l'identité**.
 4. Quand la personne est prête, choisissez **Remettre à la personne**. Cela crée un code personnel lié à ce profil.
 5. Vous avez changé d'avis avant l'utilisation du code ? Choisissez **Annuler la remise**.
@@ -82,6 +82,29 @@ Quelqu'un n'a pas encore de compte, mais vous voulez réserver, facturer et gér
 - La fonctionnalité doit être activée dans [Fonctionnalités](help:user.features.switch).
 
 **Voir aussi:** [La page du membre](help:user.members.page)
+
+<!-- anchor: user.members.already-here -->
+### Qui est déjà ici
+
+**Public:** Administrateur·rice · Propriétaire
+
+Vous ajoutez une personne ou une entreprise que votre activité connaît peut-être déjà. Le formulaire le dit avant l'enregistrement, pour que personne ne figure deux fois dans vos listes.
+
+**Étapes**
+
+1. Remplissez le formulaire d'un nouveau client facturé, d'un profil géré, d'un client, d'un intervenant ou d'un fournisseur. Chaque fois que vous quittez un champ, DesKilo compare votre saisie avec les fiches de votre activité.
+2. Lisez la ligne sous le champ. Elle dit qui est déjà ici, et à quel titre : « Sophie Martin est déjà ici : client depuis mars 2026, 3 factures ». **Probablement la même personne ou entreprise** figure au-dessus quand le numéro de TVA, le numéro d'immatriculation ou l'adresse e-mail correspond ; **Peut-être la même personne ou entreprise** quand le téléphone correspond, ou le nom et le code postal.
+3. Si c'est la même, choisissez **Prendre cette fiche**. Vous continuez avec la fiche existante au lieu d'en créer une deuxième. Si la personne est ici à un autre titre, vous lui ajoutez le rôle qui manque.
+4. Sinon, choisissez **C’est quelqu’un d’autre**. La ligne disparaît et, dès que vous enregistrez, DesKilo retient que ce ne sont pas les mêmes.
+
+**Bon à savoir**
+
+- Rien n'est fusionné : aucun des deux boutons ne réunit deux fiches.
+- Quand seul le nom correspond, la ligne est petite et ne demande rien, car beaucoup de gens portent le même nom. Prenez la fiche si c'est la bonne, ou continuez simplement.
+- La ligne ne vous arrête jamais : vous pouvez enregistrer sans répondre.
+- Une entreprise pour laquelle la personne travaille peut-être, ou une personne qui est peut-être un contact de l'entreprise, est seulement nommée.
+
+**Voir aussi:** [Clients facturés](help:user.money.customers.billing) · [Ajouter un profil géré](help:user.members.managed) · [Intervenants](help:user.sessions.practitioners)
 
 <!-- anchor: user.members.page -->
 ### La page du membre
