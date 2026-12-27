@@ -9,6 +9,7 @@
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:meta/meta.dart';
 
+import '../../../core/parties/joined_records.dart';
 import '../domain/payment_intent.dart' show PaymentAllocationMode;
 import 'receivables.dart';
 
@@ -96,7 +97,8 @@ class PaymentLeft {
   String get id => entry.id;
 }
 
-/// The payments of [memberId] that no invoice has taken (all of them, or
+/// The payments of [memberId], on whichever of their [joined] records they
+/// stand, that no invoice has taken (all of them, or
 /// what is left of them): credits that are a payment or an adjustment (an
 /// avoir's excess settles too), with something left (`PaymentUse`), and not
 /// spent inside an invoice issued after them (a credit baked into an invoice
@@ -109,20 +111,22 @@ List<PaymentLeft> unmatchedPaymentsOf({
   required List<LedgerEntry> ledger,
   required PaymentUse use,
   required List<Invoice> invoices,
+  JoinedRecords joined = JoinedRecords.none,
 }) {
+  final records = joined.recordsOf(joined.keptOf(memberId));
   // A credit booked to be assigned by a person is a line of no invoice.
   bool byMonth(LedgerEntry entry) =>
       PaymentAllocationMode.fromWire(entry.allocationMode) == PaymentAllocationMode.legacy;
   bool baked(LedgerEntry entry) => byMonth(entry) && invoices.any(
     (i) =>
-        i.memberId == memberId &&
+        i.memberId == entry.memberId &&
         !i.isVoided &&
         i.period == entry.period &&
         i.issuedAt.isAfter(entry.createdAt),
   );
   return [
     for (final entry in ledger)
-      if (entry.memberId == memberId &&
+      if (records.contains(entry.memberId) &&
           entry.kind == LedgerKind.credit &&
           (entry.category == LedgerCategory.payment ||
               entry.category == LedgerCategory.adjustment) &&

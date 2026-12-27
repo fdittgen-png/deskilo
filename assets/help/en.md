@@ -3696,7 +3696,7 @@ Open **Sales & collections** and then **Billing customers**. This is where you k
 
 Choose **Add a customer** and give a company or a name, the postal address, the country (any country, picked from a list in your language; where the country has a list of regions, the region is picked from it too), the VAT number and an e-mail address for the invoice. A new customer starts in your own country, and only the name is required: what an invoice needs besides is asked when you make it. With **VAT number check (VIES)** on, **Find by VAT number** asks the EU's register and fills in the name and the address it holds; you check them and can change them before saving. A number you type yourself is checked for its shape only. **Billed as** (business or person) decides the legal mentions and the tax treatment of what you invoice; only someone who may issue invoices can change it. Choose a customer to open its record, then **Edit** to change it. If someone else changed the customer since you opened it, nothing is saved and you are asked to open it again. If the list cannot be read, retry rather than treating it as empty. Changing a customer never rewrites an invoice already issued: each keeps the name and address it was issued with. If the customer may be here already, the form says so: [Who is here already](help:user.members.already-here).
 
-A customer added by mistake is never deleted: open it and choose **Archive**. After a question, it is marked **Archived** and is no longer offered for a new quote, engagement or invoice; the documents already made keep naming it, and **Take back** offers it again. A member who chose a billing identity appears in the same list, marked **Member**; their billing identity is changed with the member, not archived here. Whoever may only read the customers opens each one and reads every field. Before that, the task names the other roles the person keeps; see [Roles here](help:user.members.roles-here).
+A customer added by mistake is never deleted: open it and choose **Archive**. After a question, it is marked **Archived** and is no longer offered for a new quote, engagement or invoice; the documents already made keep naming it, and **Take back** offers it again. A member who chose a billing identity appears in the same list, marked **Member**; their billing identity is changed with the member, not archived here. Whoever may only read the customers opens each one and reads every field. Before that, the task names the other roles the person keeps; see [Roles here](help:user.members.roles-here). If a customer is here twice, you can join the two records: see [Two records of one person](help:user.members.two-records).
 
 **A customer becomes a member.** Open the customer and choose **Make a member** (you need the right to manage customers and the right to manage members): they appear among the members, and their number, invoices, passes and bookings stay. If somebody has access to their invoices, the page asks whether that access stays or ends; the step cannot be taken back there.
 
@@ -3793,6 +3793,11 @@ You have done a job for a named customer today (a consultation, a lesson, an agr
 
 - Another customer or another service date brings the price that holds for them. A price you typed stays, and so does the price of a saved draft. A price that could not be read is said under the price.
 - The VAT rate always shows its figure and where it comes from: the item, the service or the business's usual rate. A business that charges no VAT sees no rate, only the reason in force.
+- **Work on a building or land abroad.** It is taxed where the building stands. A line from a project with that kind of service, or with a service whose **Place of supply** is **Connected with the premises**, asks for the **Country of the building** under **More about this line**. It starts with your own country; at home nothing changes. For another country, switch on **The customer owes the VAT in this country** once you know that this is so.
+- **While that is not confirmed, the invoice is not issued.** The line says what to do, and **Go to the field** leads there. Only a business can be invoiced this way: if the customer is one, set **Billed as** to **Business** in their record. For a private customer you may have to register for VAT in that country. The app registers you nowhere and gives no VAT rate of another country: ask a tax adviser when in doubt.
+- **When it is asked again.** Another customer, another country or another kind of service takes the confirmation back. A customer whose **VAT treatment** you set to **Domestic VAT** is asked about a building abroad too.
+- **Why a line has no VAT** stands beside it on the checked invoice. A business in Cologne that paints an office in Strasbourg for a French company reads: "No VAT: the building stands in France, the VAT is owed there".
+- **A quote does not ask for the country yet**, and neither does a sales order. When you make the invoice from one, check the country of the building on the line before you issue it.
 - A French business that charges VAT sees **Goods or service?** on a line written in words. Its invoice then states whether it bills goods, services or both; as long as one line has no answer, it states nothing. An item of the catalogue, a service of it and a rental say it themselves.
 - The **Unit** list holds the units of your business and, with them, hour, day, week, month, year and flat rate. A new line starts as a piece.
 - The price agreed with a customer holds on an invoice too, also when the business uses neither quotes nor orders. When the price cannot be read, a price you typed stays, and the line says **The configured price could not be read. Try again.**; no other price takes its place.
@@ -7205,7 +7210,7 @@ You add a person or a company your business may know already. The form says so b
 
 **Good to know**
 
-- Nothing is joined: neither button puts two records together.
+- Nothing is joined: neither button puts two records together. To join two records that exist already, see [Two records of one person](help:user.members.two-records).
 - When only the name agrees, the line is small and asks nothing, because many people share a name. Take the record if it is the right one, or simply go on.
 - The line never stops you: you can save without an answer.
 - A company the person may work for, or a person who may be a contact of the company, is only named.
@@ -7233,6 +7238,7 @@ You want everything about one person on a single page: who they are, what they b
 - Your own page is shorter: nobody can grant themselves rights.
 - If the page is not switched on for your space, the same actions appear in a list when you tap the row.
 - **Roles here** shows what the person is to your business and lets you add a role; see [Roles here](help:user.members.roles-here). When a member leaves, those who manage members are told which roles stay without them.
+- **Here twice?** joins two records of the same person or company; see [Two records of one person](help:user.members.two-records).
 
 **See also:** [The member's actions](help:user.members.actions) · [Roles and co-owners](help:user.roles.matrix)
 
@@ -7258,6 +7264,49 @@ One person can be several things to your business: a member, a customer, a teach
 - When a member leaves, their teacher record stays, no longer linked to them.
 
 **See also:** [End a membership](help:user.members.leaving) · [Employment and employees](help:user.members.employment)
+
+### Two records of one person
+
+**Audience:** Administrator · Owner
+
+The same person or company stands in your lists twice, for instance as a member and as a billing customer. You want one record that shows everything, without changing any document.
+
+**Steps**
+
+1. Open one of the two: its [member page](help:user.members.page), or its record among the [billing customers](help:user.money.customers.billing). Under **Here twice?**, choose **Join with another record**.
+2. Choose the second record. You can search members, former members and billing customers; those who share a word of the name come first.
+3. Read **Where the two differ**. Name, company, address, country, VAT number, registration number, e-mail address, phone number and payment method are compared. What you have no right to read is named, but not shown.
+4. Choose under **Which record stays?**. That record keeps its own details. The other one goes into it and keeps its details too: nothing in it is deleted.
+5. Read **What happens**, then choose **Join**. The record that stays opens, with a line for the one that was joined into it.
+
+**What moves.** What lies ahead goes to the record that stays: coming classes, courses with classes ahead, passes with sessions left, running subscriptions, booked places, drafts of invoices, quotes and orders, and also contact persons, further addresses and item codes.
+
+**What stays with its old record.** Issued invoices, payments, passes that are used up and past classes stay where they were written. You see them together with those of the record that stays, and its open amount counts both. An issued invoice is never rewritten: it keeps its number, its name and its address. A payment can settle an invoice of either record, but [Regroup invoices into one](help:user.invoicing.settlement) takes the invoices of one record at a time.
+
+**When it is refused.** The page gives every reason. If it works the other way round, it says so.
+
+- You chose the same record twice, or one that stands for no person or company: choose another. If one is already joined, choose the record it went into, or separate it first.
+- Both have a sign-in of their own, one of the two teaches here, or one is employed here: the two stay apart.
+- The record that goes has the sign-in or is a member: let that record stay. A membership can also be ended first.
+- The record that goes holds a role with rights: take away the role first.
+- One is your own record, has client records you may not read, or has details you do not see: ask somebody who may do it.
+- The VAT numbers or the registration numbers differ: correct the wrong one on its record.
+- One is a person and the other a company: if they are the same, enter the company on both records or on neither.
+- Both are linked to a business in DesKilo: end one of the two links first.
+- Both are booked in the same class, or a booked place does not fit with the bookings of the record that stays: cancel one of the two; a place can also be moved.
+- Something of the record that goes is still open: an order, a quote that was sent or accepted, charges on no invoice, a request that waits for a decision, a payment under way or a room hired for a day ahead. Finish it first.
+- Something must be kept unchanged by law: that hold has to end first.
+- The app has no words for the reason: update it and look again.
+
+**Separating again.** On the record that stays, choose **Separate again** in the line of the joining. The other one becomes a record of its own again, and what moved goes back to it. What you added to the record that stays since then remains there. If something that moved was used or changed, for instance a pass, the two stay joined and the page names it.
+
+**Good to know**
+
+- You need **Billing customers** switched on and the rights **Manage members** and **Manage billing customers**. Whoever only manages members sees the joinings, but cannot change them.
+- No sign-in, role or access passes to the other record. If somebody had [access to the invoices](help:user.money.customers.access) of the record that goes, that access ends, and separating does not bring it back.
+- The joined record is no longer offered in lists and searches. An old link to it says that it was joined, and **Go to that record** opens the one that stays.
+
+**See also:** [Roles here](help:user.members.roles-here) · [Billing customers](help:user.money.customers.billing) · [End a membership](help:user.members.leaving)
 
 ### The member's actions
 
@@ -7853,6 +7902,7 @@ You want to know, before you rely on it, which invoices DesKilo issues itself an
 |---|---|---|
 | A space in the European Union, the United Kingdom, Switzerland or Canada, whether it charges VAT or not | Invoices issued, numbered, sent and followed up | — |
 | A desk, an office or a room, whoever the customer is, also abroad | Issued with your VAT: the place of supply is the building | — |
+| Work on a building or land abroad, for a business | Issued without VAT, once you have confirmed that the customer owes it there | Private customers, and a VAT registration abroad, with your tax adviser |
 | A space in another country | Bookings, statements and payments | The invoices, with your accountant |
 | Reverse charge, export, exempt buyer | Recorded on the member | The invoices, with your accountant |
 | E-invoicing | The EN 16931 file, posted to the platform you configure | The choice of platform and what the national scheme asks of you |
@@ -8458,6 +8508,7 @@ What you sell at the till is not in the figures of the return yet. The page says
 - **Bills can be missing from a return.** The return names each one, and filing asks you first: see [Bills missing from the VAT return](help:user.money.vat.left-out).
 - It exists only under the VAT-registered regime. The note at the top says when the period's VAT falls due.
 - The server computes the figures, from the invoices, the payments recorded one by one and each invoice's tax point. Each rate is split by category: standard, reverse charge, exempt and zero-rated stay apart. Settlements are left out; their payment counts for the invoices they regroup.
+- **Work on buildings abroad** stands on a line of its own, with its amount before VAT. It is taxed where the building stands and is in no box of the return. Enter the amount where your tax office asks for it; when in doubt, ask your tax adviser.
 - A return goes **Draft** → **Prepared** → **Filed**. Preparing again replaces the figures; once filed, nothing changes it. If an invoice or a payment of the period changed since you prepared it, the app refuses to mark it filed until you prepare it again.
 - The **Period** list offers only periods of the length chosen under **VAT return period** in [Legal identity & e-invoicing](app:/legal-identity) — monthly, quarterly or annual; quarterly until you choose. A period that overlaps a filed return cannot be prepared.
 - **PDF** and **XML export** list the boxes of your country's form — the French CA3, the German UStVA, the UK VAT return, the Swiss MWST return, the Canadian GST/HST return, the Spanish Modelo 303, the Italian periodic settlement — with each amount rounded the way that form wants it: whole euros on the CA3, whole euros with the cents dropped on the UStVA bases, whole pounds on UK boxes 6 to 9. Sales are split by category (exports, intra-EU services, exempt), deductible VAT on fixed assets apart from the rest. Any other country gets one box per rate.
@@ -8936,6 +8987,7 @@ You make a project for a customer, record the work done on it, and see what it s
 - On the tab **Work**, tap **+ Time**, **+ Sale**, **+ Purchase**, **+ Person** or **+ Event**. The project is already chosen. In the middle of your day, tap a piece of work in the [Calendar](app:/calendar): its project opens on this tab, where that work stands.
 - **Who does what.** Once the business has several active members, an event and a time say who does it. An open event without anyone says **nobody yet**. In the form the field is called **Who does it**; with **Assign** you give an event to somebody else.
 - **Done** on an event keeps the day it was done; **Reopen** takes that back.
+- **Where an event takes place.** An event has a field **Place (optional)**, for example "Site, 12 Mill Lane". The place then stands on the line of the event, in the calendar and with the member who does it. When the event becomes time, the note of that time names the place.
 - **Reserve space.** On the tab **Work**, **Reserve space** opens the [booking page](help:user.reserve.book) for the project. Choose the place and the time as always. Once the booking stands, the project shows an event with its day and its times. **Book without the project** makes a booking alone. The button is there while bookings are on and you may make them.
 - **One booking, one event.** An event with a reserved place takes its day and its times from the booking: change them there, with **Open the booking**. If the booking is cancelled, the event stays and says so. If you remove the event, the booking stays. Whoever may not see the booking reads only **A place is reserved**.
 - **A booking without a project.** If a booking waited for a decision, or could not be put on the project, it is listed under **Bookings without a project**. **Link this booking to the project** makes its event, once however often you ask.
@@ -8960,6 +9012,10 @@ You make a project for a customer, record the work done on it, and see what it s
 
 ![](assets/help/images/user-invoicing-project-more.en.b74cb7135.jpg)
 
+- **Work on a building abroad.** Such work is taxed where the building stands, not where the customer lives. Choose **Work on a building or land** as the **Kind of service**, and a country field appears: **Country of the building**. It starts with your own country; at home nothing changes. For another country, switch on **The customer owes the VAT in this country** once you know that this is so. The invoice drafts of the project take both over.
+- **An example.** A painter in Cologne paints an office in Strasbourg for a French company, for 1,200.00 before VAT. The painter chooses France and switches on **The customer owes the VAT in this country**. The invoice comes to 1,200.00, without VAT.
+- **Not confirmed, or a private customer.** The project can be saved, but its invoice is not issued. Confirm it on the line, or correct the country. A private customer cannot be invoiced this way: you may have to register for VAT in that country. The app registers you nowhere and gives no VAT rate of another country. When in doubt, ask a tax adviser before you invoice.
+- **Another customer, country or kind of service** takes the confirmation back. Look at it again and switch it on anew.
 - **New category** under **More** makes one, for whoever may change the settings of the business. To add or rename one later, open **Settings**, then **Master data**, then **Service categories**. A project from before keeps its own words until you pick a category.
 - To change a project, tap **Edit project** on the overview. If the change is refused, for example because a new period would leave recorded work outside it, the form says why and keeps what you typed.
 - **When somebody else changed the project meanwhile.** Changes to different fields both stand. If you both changed the same field, the form names it and saves nothing. Tap **Save** again to file what you typed, or **Load the project again** to see what stands now; what you typed is then gone.
@@ -9014,6 +9070,7 @@ You want to know when a project can end, and which task decides it. The schedule
 **Good to know**
 
 - Work is planned on the days your business is open. **Not before** keeps a task from starting too early.
+- The schedule holds tasks and milestones. An event with its day and its **Place (optional)**, such as a site meeting, stands on the tab **Work** and in the [Calendar](app:/calendar).
 - A milestone can carry the day you **Promised for**; when it moves later, the chart keeps showing that day. The **End** of the project is its **Deadline** in the chart.
 - When a task is done, enter **Really began on** and **Really ended on**: what waits for it is planned from these days.
 - The schedule is there once **Project schedule** is on, under [Features](app:/features). **Save as calendar file** hands its days to Outlook, Apple Calendar or Google Calendar.

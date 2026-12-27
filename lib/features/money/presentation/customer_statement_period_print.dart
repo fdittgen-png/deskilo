@@ -18,6 +18,7 @@ import '../../../core/ui/app_date_picker.dart';
 import '../../../core/ui/app_snack.dart';
 import '../../../core/ui/open_modal.dart';
 import '../../../core/ui/print_or_retry.dart';
+import '../application/statement_customer.dart';
 import '../domain/customer_statement.dart';
 import '../domain/customer_statement_period_report.dart';
 import '../domain/customer_statement_report.dart';
@@ -83,6 +84,7 @@ class CustomerStatementPeriodPrint {
         .read(customerStatementReaderProvider)
         .period(workspaceId, customerId, from, to);
     final invoices = await ref.read(invoicesProvider.future);
+    final joined = await ref.read(joinedRecordsProvider.future);
     if (!context.mounted) return;
     if (period.currencies.isEmpty) {
       AppSnack.info(context, context.l10n.customerStatementPeriodNothing);
@@ -93,9 +95,7 @@ class CustomerStatementPeriodPrint {
         : await _pick(period.currencies);
     if (one == null || !context.mounted) return;
     // The customer as last invoiced, under the space as it last printed.
-    final theirs = invoices.where((i) => i.memberId == customerId).toList()
-      ..sort((a, b) => b.issuedAt.compareTo(a.issuedAt));
-    final latest = theirs.firstOrNull;
+    final latest = statementCustomerOf(invoices, customerId, joined);
     final space = ([
       ...invoices,
     ]..sort((a, b) => b.issuedAt.compareTo(a.issuedAt))).firstOrNull;

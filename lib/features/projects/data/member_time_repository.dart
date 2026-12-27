@@ -88,5 +88,6 @@ class MemberTimeRepository {
     doneOn: r.stringOrNull('done_on'),
     booking: projectBookingOf(r),
     removable: r.raw('removable') == true,
+    place: r.stringOrNull('place'),
   );
 }

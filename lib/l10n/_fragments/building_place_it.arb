@@ -1,0 +1,13 @@
+{
+  "@@locale": "it",
+  "buildingPlaceCountry": "Paese dell’edificio",
+  "buildingPlaceNotExpected": "Il paese di un edificio riguarda solo i lavori su un edificio o un terreno.",
+  "buildingPlaceUnknown": "Scelga il paese dell’edificio dall’elenco.",
+  "buildingPlaceOwes": "Il cliente deve l’IVA in questo paese",
+  "buildingPlaceOwesWhy": "Senza questa indicazione non si può emettere alcuna fattura. A un cliente privato non si può fatturare così.",
+  "buildingPlaceAskOwes": "Confermi che il cliente deve l’IVA nel paese dell’edificio, oppure cambi il paese",
+  "buildingPlaceAskBuyer": "Per un edificio all’estero si può fatturare solo a un’impresa. Se il cliente lo è, lo indichi nei suoi dati",
+  "noVatBuildingAbroad": "l’edificio si trova in questo paese: {country}, l’IVA è dovuta lì",
+  "noVatCustomerOwes": "il cliente deve l’IVA",
+  "noVatSetOnCustomer": "impostato così per questo cliente"
+}

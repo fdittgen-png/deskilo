@@ -122,7 +122,8 @@ List<CalendarItem> projectCalendarItems(ProjectBook book, CalendarDays days, {St
       days,
       id: entry.id,
       label: entry.label,
-      project: book.project(entry.project)?.title ?? '',
+      // where it takes place stands beside the project it belongs to
+      project: [?book.project(entry.project)?.title, ?entry.place].join(' · '),
       when: (day: entry.day, at: entry.atTime, minutes: entry.minutes),
       link: ProjectLink(entry.project),
     ),
@@ -148,19 +149,19 @@ List<CalendarItem> milestoneCalendarItems(ProjectBook book, CalendarDays days) =
 /// it waits for a decision; time that was declined counts for nothing and is left out. Each leads to their page Time.
 @visibleForTesting
 List<CalendarItem> memberCalendarItems(MemberTimeBook book, CalendarDays days) => [
-  for (final (:id, :label, :project, :span) in [
+  for (final (:id, :label, :project, :place, :span) in [
     for (final t in book.tasks)
       if (t.atTime == null ? days.touches(DateTime.parse(t.day)) : days.holds(t.atTime!))
-        (id: t.id, label: t.label, project: t.project, span: t.span),
+        (id: t.id, label: t.label, project: t.project, place: t.place, span: t.span),
     for (final t in book.times)
       if (t.atTime case final at? when t.state != MemberTimeState.returned && days.holds(at))
-        (id: t.id, label: t.label, project: t.project, span: t.span),
+        (id: t.id, label: t.label, project: t.project, place: null, span: t.span),
   ])
     _itemOf(
       days,
       id: id,
       label: label,
-      project: book.project(project)?.title ?? '',
+      project: [?book.project(project)?.title, ?place].join(' · '),
       when: span,
       link: MemberTimeLink(project),
     ),

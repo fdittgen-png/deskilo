@@ -28,6 +28,7 @@ begin
  if op='projects' then
   return jsonb_build_object('projects',(select coalesce(jsonb_agg(jsonb_build_object('id',a.id,'title',a.title,'category',a.category,'category_id',a.category_id,
      'customer',a.customer,'starts',a.starts,'ends',a.ends,'hours',a.hours,'budget',a.budget,'lead',a.lead,'supply',a.supply,'vat_rate_id',a.vat_rate_id,
+     'place_country',a.place_country,'place_vat_reviewed',a.place_vat_reviewed,
      'revision',a.revision,'closed_on',a.closed_on)||case when buys then jsonb_build_object('cost_budget',a.cost_budget) else '{}' end order by a.starts desc,a.id),'[]')
     from public.freelance_projects a where a.workspace_id=w));
  end if;
@@ -83,6 +84,7 @@ begin
    ||case when s.state is null then '{}' else jsonb_build_object('state',s.state) end
    ||case when buys then jsonb_build_object('supplier',b.supplier,'cost',b.cost,'cost_net',b.cost_net,'bill',b.bill) else '{}' end
    ||case when marks and b.milestone is not null then jsonb_build_object('milestone',b.milestone) else '{}' end
+   ||case when b.place is null then '{}' else jsonb_build_object('place',b.place) end
    ||case when b.reservation is null then '{}' else public.project_entry_booking(w,b.reservation,b.at_time,b.minutes) end order by b.ordinality),'[]')
   into answer from unnest(page) with ordinality b cross join lateral (select states->>b.id::text state) s;
  return jsonb_build_object('entries',answer,'next',next,'total',in_all)

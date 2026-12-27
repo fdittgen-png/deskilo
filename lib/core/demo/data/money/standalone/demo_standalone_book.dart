@@ -125,13 +125,18 @@ class DemoStandaloneBook {
     final lines = <Map<String, Object?>>[];
     for (final (i, l) in rental.lines.indexed) {
       final rate = money.vatRates.where((r) => r.id == l.vatRateId).firstOrNull;
+      final judged = tax.taxOf(workspaceId, d.subjectMemberId, l);
+      if (judged.ask case final ask?) {
+        missing.add('line_${i + 1}_${ask.wire}');
+        continue;
+      }
       final built = demoStandaloneLine(
         i + 1,
         l,
         rental.rates[l.reservationChargeId] ?? rate?.percent ?? money.defaultVatPercent,
         currency: currency,
         goods: goods,
-        category: tax.categoryOf(workspaceId, d.subjectMemberId, l.supply),
+        vat: judged.vat,
       );
       missing.addAll(built.missing);
       if (built.line case final line?) lines.add(line);

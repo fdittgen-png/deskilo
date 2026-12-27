@@ -3862,7 +3862,7 @@ Ist die Verknüpfung einer Lehrkraft mit ihrem Unternehmen bestätigt, können S
 
 Wählen Sie **Kunden hinzufügen** und geben Sie eine Firma oder einen Namen, die Anschrift, das Land (jedes Land, aus einer Liste in Ihrer Sprache gewählt; hat das Land eine Liste von Regionen, wird auch die Region daraus gewählt), die USt-IdNr. und eine E-Mail-Adresse für die Rechnung an. Ein neuer Kunde beginnt mit Ihrem eigenen Land, und nur der Name ist Pflicht: Was eine Rechnung darüber hinaus braucht, wird beim Erstellen der Rechnung gefragt. Ist **USt-IdNr.-Prüfung (VIES)** eingeschaltet, fragt **Mit der USt-IdNr. suchen** das Register der EU und trägt Namen und Anschrift ein, die es hat; Sie prüfen sie und können sie vor dem Speichern ändern. Eine selbst eingetippte Nummer wird nur auf ihre Form geprüft. **Abgerechnet als** (Unternehmen oder Privatperson) bestimmt die Pflichtangaben und die steuerliche Behandlung; nur wer Rechnungen ausstellen darf, kann es ändern. Wählen Sie einen Kunden, um seinen Datensatz zu öffnen, und dann **Bearbeiten**, um ihn zu ändern. Hat jemand anderes den Kunden seit dem Öffnen geändert, wird nichts gespeichert und Sie öffnen ihn erneut. Lässt sich die Liste nicht lesen, versuchen Sie es erneut, statt sie für leer zu halten. Eine Änderung schreibt nie eine bereits ausgestellte Rechnung um: Jede behält Namen und Anschrift, mit denen sie ausgestellt wurde. Ist der Kunde vielleicht schon hier, sagt es das Formular: [Wer schon hier ist](#wer-schon-hier-ist).
 
-Ein versehentlich angelegter Kunde wird nie gelöscht: Öffnen Sie ihn und wählen Sie **Archivieren**. Nach einer Rückfrage ist er als **Archiviert** markiert und wird für kein neues Angebot, keinen neuen Auftrag und keine neue Rechnung mehr angeboten; bereits erstellte Dokumente nennen ihn weiter, und **Zurückholen** bietet ihn wieder an. Ein Mitglied, das eine Rechnungsidentität gewählt hat, steht in derselben Liste, markiert als **Mitglied**; seine Rechnungsidentität wird beim Mitglied geändert, nicht hier archiviert. Wer die Kunden nur lesen darf, öffnet jeden und liest alle Felder. Vorher nennt die Aufgabe die anderen Rollen, die die Person behält; siehe [Rollen hier](#rollen-hier).
+Ein versehentlich angelegter Kunde wird nie gelöscht: Öffnen Sie ihn und wählen Sie **Archivieren**. Nach einer Rückfrage ist er als **Archiviert** markiert und wird für kein neues Angebot, keinen neuen Auftrag und keine neue Rechnung mehr angeboten; bereits erstellte Dokumente nennen ihn weiter, und **Zurückholen** bietet ihn wieder an. Ein Mitglied, das eine Rechnungsidentität gewählt hat, steht in derselben Liste, markiert als **Mitglied**; seine Rechnungsidentität wird beim Mitglied geändert, nicht hier archiviert. Wer die Kunden nur lesen darf, öffnet jeden und liest alle Felder. Vorher nennt die Aufgabe die anderen Rollen, die die Person behält; siehe [Rollen hier](#rollen-hier). Ist ein Kunde doppelt vorhanden, können Sie die beiden Einträge zusammenführen: siehe [Zwei Einträge einer Person](#zwei-einträge-einer-person).
 
 **Ein Kunde wird Mitglied.** Öffnen Sie den Kunden und wählen Sie **Zum Mitglied machen** (dafür brauchen Sie das Recht, Kunden zu verwalten, und das Recht, Mitglieder zu verwalten): Er erscheint unter den Mitgliedern, und Nummer, Rechnungen, Karten und Buchungen bleiben. Hat jemand Zugang zu seinen Rechnungen, fragt die Seite, ob dieser Zugang bleibt oder endet; der Schritt lässt sich dort nicht zurücknehmen.
 
@@ -3963,6 +3963,11 @@ Sie haben heute eine Leistung für einen benannten Kunden erbracht (eine Beratun
 
 - Ein anderer Kunde oder ein anderes Leistungsdatum bringt den Preis, der dafür gilt. Ein eingetippter Preis bleibt, ebenso der Preis eines gespeicherten Entwurfs. Konnte ein Preis nicht gelesen werden, steht das unter dem Preis.
 - Der MwSt.-Satz zeigt immer seine Zahl und woher er kommt: vom Artikel, von der Leistung oder als üblicher Satz des Betriebs. Ein Betrieb ohne MwSt. sieht keinen Satz, nur den geltenden Grund.
+- **Arbeiten an einem Gebäude oder Grundstück im Ausland.** Sie werden dort besteuert, wo das Gebäude steht. Eine Position aus einem Projekt mit dieser Art der Leistung oder mit einer Leistung, deren **Leistungsort** **Mit den Räumlichkeiten verbunden** ist, fragt unter **Mehr zu dieser Position** nach dem **Land des Gebäudes**. Es beginnt mit Ihrem eigenen Land; im Inland ändert sich nichts. Bei einem anderen Land schalten Sie **Der Kunde schuldet die Mehrwertsteuer in diesem Land** ein, sobald Sie wissen, dass es so ist.
+- **Solange das nicht bestätigt ist, wird die Rechnung nicht ausgestellt.** Die Position sagt, was zu tun ist, und **Zum Feld** führt dorthin. Nur einem Unternehmen kann so eine Rechnung gestellt werden: Ist der Kunde eines, setzen Sie in seinen Angaben **Abgerechnet als** auf **Unternehmer**. Bei einem Privatkunden müssen Sie sich vielleicht in diesem Land für die Mehrwertsteuer registrieren. Die App meldet Sie nirgends an und nennt keinen Steuersatz eines anderen Landes: Fragen Sie im Zweifel eine Steuerberatung.
+- **Wann neu gefragt wird.** Ein anderer Kunde, ein anderes Land oder eine andere Art der Leistung nimmt die Bestätigung zurück. Auch bei einem Kunden, dessen **USt-Behandlung** Sie auf **Inlands-USt** gesetzt haben, wird nach einem Gebäude im Ausland gefragt.
+- **Warum eine Position keine MwSt. hat**, steht auf der geprüften Rechnung daneben. Ein Betrieb in Köln, der für ein französisches Unternehmen ein Büro in Straßburg streicht, liest: „Keine MwSt.: Das Gebäude steht in folgendem Land: Frankreich. Die Steuer fällt dort an“.
+- **Ein Angebot fragt noch nicht nach dem Land**, ein Kundenauftrag auch nicht. Machen Sie daraus die Rechnung, prüfen Sie an der Position das Land des Gebäudes, bevor Sie sie ausstellen.
 - Ein französischer Betrieb, der Mehrwertsteuer berechnet, sieht bei einer in Worten geschriebenen Zeile **Ware oder Dienstleistung?**. Seine Rechnung nennt dann, ob sie Waren, Dienstleistungen oder beides berechnet; solange eine Zeile ohne Antwort ist, nennt sie nichts. Ein Artikel oder eine Leistung aus dem Katalog und eine Vermietung sagen es von selbst.
 - Die Liste **Einheit** enthält die Einheiten Ihres Betriebs und dazu Stunde, Tag, Woche, Monat, Jahr und Pauschale. Eine neue Zeile beginnt mit Stück.
 - Der mit einem Kunden vereinbarte Preis gilt auch auf einer Rechnung, auch wenn der Betrieb weder Angebote noch Aufträge nutzt. Kann der Preis nicht gelesen werden, bleibt ein von Ihnen eingegebener Preis stehen, und die Position sagt **Der hinterlegte Preis konnte nicht gelesen werden. Versuchen Sie es erneut.**; kein anderer Preis tritt an seine Stelle.
@@ -7551,7 +7556,7 @@ Sie legen eine Person oder Firma an, die Ihr Betrieb vielleicht schon kennt. Das
 
 **Gut zu wissen**
 
-- Es wird nichts zusammengeführt: Keine der beiden Schaltflächen legt zwei Einträge zusammen.
+- Es wird nichts zusammengeführt: Keine der beiden Schaltflächen legt zwei Einträge zusammen. Wie Sie zwei vorhandene Einträge zusammenführen, steht unter [Zwei Einträge einer Person](#zwei-einträge-einer-person).
 - Stimmt nur der Name überein, ist die Zeile klein und fragt nichts, denn viele Menschen heißen gleich. Nehmen Sie den Eintrag, wenn es der richtige ist, oder machen Sie einfach weiter.
 - Die Zeile hält Sie nie auf: Sie können auch ohne Antwort speichern.
 - Eine Firma, für die die Person vielleicht arbeitet, oder eine Person, die vielleicht Kontakt der Firma ist, wird nur genannt.
@@ -7580,6 +7585,7 @@ Sie möchten alles über eine Person auf einer Seite haben: wer sie ist, was sie
 - Ihre eigene Seite ist kürzer: Niemand kann sich selbst Rechte geben.
 - Ist die Seite für Ihren Space nicht eingeschaltet, erscheinen dieselben Aktionen in einer Liste, wenn Sie auf die Zeile tippen.
 - **Rollen hier** zeigt, was die Person für Ihren Betrieb ist, und lässt Sie eine Rolle hinzufügen; siehe [Rollen hier](#rollen-hier). Geht ein Mitglied, erfahren die Mitgliederverwalter, welche Rollen ohne es bleiben.
+- **Doppelt vorhanden?** führt zwei Einträge derselben Person oder Firma zusammen; siehe [Zwei Einträge einer Person](#zwei-einträge-einer-person).
 
 **Siehe auch:** [Die Aktionen des Mitglieds](#die-aktionen-des-mitglieds) · [Rollen und Mit-Inhaber](#die-rollenmatrix)
 
@@ -7606,6 +7612,50 @@ Eine Person kann für Ihren Betrieb mehreres zugleich sein: Mitglied, Kundschaft
 - Verlässt ein Mitglied den Space, bleibt der Datensatz der Lehrkraft bestehen, ist aber nicht mehr verknüpft.
 
 **Siehe auch:** [Eine Mitgliedschaft beenden](#eine-mitgliedschaft-beenden) · [Beschäftigung und Beschäftigte](#beschäftigung-und-beschäftigte)
+
+<!-- anchor: user.members.two-records -->
+### Zwei Einträge einer Person
+
+**Zielgruppe:** Administrator:in · Inhaber
+
+Dieselbe Person oder Firma steht zweimal in Ihren Listen, zum Beispiel als Mitglied und als Rechnungskunde. Sie möchten einen Eintrag, der alles zeigt, ohne dass sich ein Beleg ändert.
+
+**Schritte**
+
+1. Öffnen Sie einen der beiden: seine [Mitgliederseite](#die-mitgliederseite) oder seinen Eintrag unter den [Rechnungskunden](#rechnungskunden). Wählen Sie unter **Doppelt vorhanden?** die Schaltfläche **Mit einem anderen Eintrag zusammenführen**.
+2. Wählen Sie den zweiten Eintrag. Suchen können Sie unter Mitgliedern, ehemaligen Mitgliedern und Rechnungskunden; wer ein Wort des Namens teilt, steht oben.
+3. Lesen Sie **Worin sich die beiden unterscheiden**. Verglichen werden Name, Firma, Anschrift, Land, USt-IdNr., Registernummer, E-Mail-Adresse, Telefonnummer und Zahlungsart. Was Sie nicht lesen dürfen, wird genannt, aber nicht gezeigt.
+4. Wählen Sie unter **Welcher Eintrag bleibt?**. Dieser Eintrag behält seine eigenen Angaben. Der andere geht in ihm auf und behält seine Angaben ebenfalls: Nichts darin wird gelöscht.
+5. Lesen Sie **Was geschieht** und wählen Sie dann **Zusammenführen**. Der Eintrag, der bleibt, öffnet sich, mit einer Zeile für den, der in ihm aufgegangen ist.
+
+**Was wechselt.** Was noch bevorsteht, geht an den Eintrag, der bleibt: kommende Stunden, Kurse mit kommenden Stunden, Karten mit übrigen Stunden, laufende Abos, gebuchte Plätze, Entwürfe von Rechnungen, Angeboten und Aufträgen, dazu Kontaktpersonen, weitere Adressen und Artikelnummern.
+
+**Was beim alten Eintrag bleibt.** Ausgestellte Rechnungen, Zahlungen, aufgebrauchte Karten und vergangene Stunden bleiben, wo sie geschrieben wurden. Sie sehen sie zusammen mit denen des Eintrags, der bleibt, und sein offener Betrag zählt beide. Eine ausgestellte Rechnung wird nie umgeschrieben: Sie behält ihre Nummer, ihren Namen und ihre Anschrift. Eine Zahlung kann eine Rechnung jedes der beiden Einträge begleichen, aber [Rechnungen zu einer zusammenfassen](#rechnungen-zu-einer-zusammenfassen) nimmt immer nur die Rechnungen eines Eintrags.
+
+**Wenn es abgelehnt wird.** Die Seite nennt jeden Grund. Geht es andersherum, sagt sie das.
+
+- Sie haben zweimal denselben Eintrag gewählt oder einen, der für keine Person oder Firma steht: Wählen Sie einen anderen. Ist einer schon zusammengeführt, wählen Sie den Eintrag, in dem er aufging, oder trennen Sie ihn zuerst.
+- Beide haben eine eigene Anmeldung, einer der beiden unterrichtet hier oder einer ist hier angestellt: Die beiden bleiben getrennt.
+- Der Eintrag, der aufgeht, hat die Anmeldung oder ist Mitglied: Lassen Sie diesen Eintrag bleiben. Eine Mitgliedschaft können Sie auch zuerst beenden.
+- Der Eintrag, der aufgeht, hat eine Rolle mit Rechten: Nehmen Sie zuerst die Rolle weg.
+- Einer ist Ihr eigener Eintrag, hat Klientenakten, die Sie nicht lesen dürfen, oder Angaben, die Sie nicht sehen: Bitten Sie jemanden, der es darf.
+- Die USt-IdNr. oder die Registernummern sind verschieden: Berichtigen Sie die falsche in ihrem Eintrag.
+- Das eine ist eine Person, das andere eine Firma: Sind sie dasselbe, tragen Sie die Firma in beiden Einträgen ein oder in keinem.
+- Beide sind mit einem Betrieb in DesKilo verbunden: Beenden Sie zuerst eine der beiden Verbindungen.
+- Beide sind in derselben Stunde gebucht, oder ein gebuchter Platz passt nicht zu den Buchungen des Eintrags, der bleibt: Stornieren Sie eine der beiden; einen Platz können Sie auch verlegen.
+- Beim Eintrag, der aufgeht, ist noch etwas offen: ein Auftrag, ein gesendetes oder angenommenes Angebot, Kosten auf keiner Rechnung, eine Anfrage, die auf eine Entscheidung wartet, eine laufende Zahlung oder ein für einen kommenden Tag gemieteter Raum. Schließen Sie das zuerst ab.
+- Etwas muss von Gesetzes wegen unverändert bleiben: Diese Sperre muss zuerst enden.
+- Die App hat keine Worte für den Grund: Aktualisieren Sie sie und sehen Sie noch einmal nach.
+
+**Wieder trennen.** Wählen Sie beim Eintrag, der bleibt, in der Zeile der Zusammenführung **Wieder trennen**. Der andere wird wieder ein eigener Eintrag, und was gewechselt hat, geht an ihn zurück. Was Sie seither beim Eintrag, der bleibt, hinzugefügt haben, bleibt dort. Wurde etwas davon benutzt oder geändert, zum Beispiel eine Karte, bleiben die beiden zusammengeführt, und die Seite nennt es.
+
+**Gut zu wissen**
+
+- **Rechnungskunden** muss eingeschaltet sein, und Sie brauchen die Rechte **Mitglieder verwalten** und **Rechnungskunden verwalten**. Wer nur Mitglieder verwaltet, sieht die Zusammenführungen, kann sie aber nicht ändern.
+- Keine Anmeldung, keine Rolle und kein Zugang geht auf den anderen Eintrag über. Hatte jemand [Zugang zu den Rechnungen](#kontozugang-für-einen-rechnungskunden) des Eintrags, der aufgeht, endet dieser Zugang, und das Trennen bringt ihn nicht zurück.
+- Der aufgegangene Eintrag wird in Listen und Suchen nicht mehr angeboten. Ein alter Link zu ihm sagt, dass er aufgegangen ist, und **Zu diesem Eintrag** öffnet den, der bleibt.
+
+**Siehe auch:** [Rollen hier](#rollen-hier) · [Rechnungskunden](#rechnungskunden) · [Eine Mitgliedschaft beenden](#eine-mitgliedschaft-beenden)
 
 <!-- anchor: user.members.actions -->
 ### Die Aktionen des Mitglieds
@@ -8246,6 +8296,7 @@ Sie möchten wissen, bevor Sie sich darauf verlassen, welche Rechnungen DesKilo 
 |---|---|---|
 | Ein Space in der Europäischen Union, im Vereinigten Königreich, in der Schweiz oder in Kanada, ob er Umsatzsteuer berechnet oder nicht | Rechnungen ausgestellt, nummeriert, versendet und verfolgt | — |
 | Ein Platz, ein Büro oder ein Raum, für jeden Kunden, auch im Ausland | Mit Ihrer Umsatzsteuer ausgestellt: Ort der Leistung ist das Gebäude | — |
+| Arbeiten an einem Gebäude oder Grundstück im Ausland, für ein Unternehmen | Ohne Umsatzsteuer ausgestellt, sobald Sie bestätigt haben, dass der Kunde sie dort schuldet | Privatkunden und eine Registrierung für die Mehrwertsteuer im Ausland, mit Ihrer Steuerberatung |
 | Ein Space in einem anderen Land | Buchungen, Abrechnungen und Zahlungen | Die Rechnungen, mit Ihrer Steuerberatung |
 | Reverse-Charge, Ausfuhr, befreiter Käufer | Beim Mitglied erfasst | Die Rechnungen, mit Ihrer Steuerberatung |
 | E-Rechnung | Die Datei nach EN 16931, an die von Ihnen eingerichtete Plattform übermittelt | Die Wahl der Plattform und was das nationale Verfahren von Ihnen verlangt |
@@ -8878,6 +8929,7 @@ Was Sie an der Kasse verkaufen, steht noch nicht in den Zahlen der Meldung. Die 
 - **In einer Voranmeldung können Rechnungen fehlen.** Sie nennt jede einzelne, und vor der Abgabe fragt die App nach: siehe [Rechnungen, die in der Voranmeldung fehlen](#rechnungen-die-in-der-voranmeldung-fehlen).
 - Es gibt sie nur beim Regime „umsatzsteuerpflichtig“. Der Hinweis oben sagt, wann die Umsatzsteuer des Zeitraums entsteht.
 - Der Server berechnet die Beträge aus den Rechnungen, den einzeln erfassten Zahlungseingängen und dem Steuerzeitpunkt jeder Rechnung. Jeder Steuersatz wird nach Kategorie aufgeteilt: Regelsatz, Reverse Charge, steuerfrei und Nullsatz bleiben getrennt. Sammelrechnungen bleiben außen vor; ihre Zahlung zählt für die zusammengefassten Rechnungen.
+- **Arbeiten an Gebäuden im Ausland** stehen in einer eigenen Zeile, mit ihrem Betrag ohne MwSt. Sie werden dort besteuert, wo das Gebäude steht, und stehen in keinem Feld der Voranmeldung. Tragen Sie den Betrag dort ein, wo Ihr Finanzamt danach fragt; fragen Sie im Zweifel Ihre Steuerberatung.
 - Eine Voranmeldung geht von **Entwurf** über **Vorbereitet** zu **Abgegeben**. Erneutes Vorbereiten ersetzt die Beträge; abgegeben ändert sie nichts mehr. Hat sich seit der Vorbereitung eine Rechnung oder Zahlung des Zeitraums geändert, verweigert die App das Markieren als abgegeben, bis Sie sie erneut vorbereiten.
 - Die Liste **Zeitraum** bietet nur Zeiträume der Länge an, die unter **Voranmeldungszeitraum** in [Rechtliche Identität & E-Rechnung](https://fdittgen-png.github.io/deskilo/#/legal-identity) gewählt ist — monatlich, vierteljährlich oder jährlich; vierteljährlich, solange Sie nichts gewählt haben. Ein Zeitraum, der sich mit einer abgegebenen Voranmeldung überschneidet, kann nicht vorbereitet werden.
 - **PDF** und **XML-Export** führen die Felder des Formulars Ihres Landes auf — die deutsche UStVA, die französische CA3, die britische VAT-Erklärung, die Schweizer MWST-Abrechnung, die kanadische GST/HST-Erklärung, das spanische Modelo 303, die italienische periodische Abrechnung —, jeder Betrag so gerundet, wie das Formular es verlangt: Bemessungsgrundlagen der UStVA in vollen Euro ohne Cent, die CA3 in ganzen Euro, die britischen Felder 6 bis 9 in ganzen Pfund. Die Umsätze werden nach Kategorie getrennt (Ausfuhren, innergemeinschaftliche Leistungen, steuerfreie Umsätze), die Vorsteuer auf Anlagegüter getrennt vom Rest. Andere Länder erhalten ein Feld je Steuersatz.
@@ -9390,6 +9442,7 @@ Sie legen ein Projekt für einen Kunden an, erfassen die Arbeit daran und sehen,
 - Tippen Sie im Tab **Arbeit** auf **+ Zeit**, **+ Verkauf**, **+ Einkauf**, **+ Person** oder **+ Termin**. Das Projekt ist schon gewählt. Mitten am Tag tippen Sie im [Kalender](https://fdittgen-png.github.io/deskilo/#/calendar) auf eine Arbeit: Das Projekt dazu öffnet sich in diesem Tab, dort, wo diese Arbeit steht.
 - **Wer was macht.** Sobald das Unternehmen mehrere aktive Mitglieder hat, steht bei einem Termin und bei einer Zeit, wer sie macht. Bei einem offenen Termin, den niemand macht, steht **noch niemand**. Im Formular heißt das Feld **Wer macht es**; mit **Zuweisen** geben Sie einen Termin jemand anderem.
 - **Erledigt** hält bei einem Termin den Tag fest, an dem er erledigt wurde; **Wieder öffnen** nimmt das zurück.
+- **Wo ein Termin stattfindet.** Ein Termin hat das Feld **Ort (optional)**, zum Beispiel „Baustelle, Mühlweg 12“. Der Ort steht dann in der Zeile des Termins, im Kalender und bei dem Mitglied, das ihn wahrnimmt. Wird aus dem Termin eine Zeit, nennt deren Notiz den Ort.
 - **Platz reservieren.** Im Tab **Arbeit** öffnet **Platz reservieren** die [Buchungsseite](#einen-platz-buchen) für das Projekt. Wählen Sie Platz und Zeit wie immer. Sobald die Buchung gilt, zeigt das Projekt einen Termin mit ihrem Tag und ihren Zeiten. **Ohne das Projekt buchen** macht nur eine Buchung. Die Schaltfläche ist da, solange Buchungen eingeschaltet sind und Sie buchen dürfen.
 - **Eine Buchung, ein Termin.** Ein Termin mit reserviertem Platz nimmt Tag und Zeiten aus der Buchung: Ändern Sie sie dort, mit **Buchung öffnen**. Wird die Buchung storniert, bleibt der Termin und sagt es. Entfernen Sie den Termin, bleibt die Buchung. Wer die Buchung nicht sehen darf, liest nur **Ein Platz ist reserviert**.
 - **Eine Buchung ohne Projekt.** Hat eine Buchung auf eine Entscheidung gewartet oder kam sie nicht ins Projekt, steht sie unter **Buchungen ohne Projekt**. **Diese Buchung mit dem Projekt verknüpfen** macht daraus den Termin, einmal, auch wenn Sie öfter tippen.
@@ -9414,6 +9467,10 @@ Sie legen ein Projekt für einen Kunden an, erfassen die Arbeit daran und sehen,
 
 <p><img src="images/user-invoicing-project-more.de.b74cb7135.jpg" width="280"></p>
 
+- **Arbeiten an einem Gebäude im Ausland.** Solche Arbeiten werden dort besteuert, wo das Gebäude steht, nicht dort, wo der Kunde sitzt. Wählen Sie als **Art der Leistung** **Arbeiten an einem Gebäude oder Grundstück**, dann erscheint ein Länderfeld: **Land des Gebäudes**. Es beginnt mit Ihrem eigenen Land; im Inland ändert sich nichts. Bei einem anderen Land schalten Sie **Der Kunde schuldet die Mehrwertsteuer in diesem Land** ein, sobald Sie wissen, dass es so ist. Die Rechnungsentwürfe des Projekts übernehmen beides.
+- **Ein Beispiel.** Ein Malerbetrieb in Köln streicht für ein französisches Unternehmen ein Büro in Straßburg, für 1.200,00 ohne Umsatzsteuer. Er wählt Frankreich und schaltet **Der Kunde schuldet die Mehrwertsteuer in diesem Land** ein. Die Rechnung lautet auf 1.200,00, ohne Umsatzsteuer.
+- **Nicht bestätigt oder ein Privatkunde.** Das Projekt lässt sich speichern, seine Rechnung wird aber nicht ausgestellt. Bestätigen Sie es an der Position oder berichtigen Sie das Land. Einem Privatkunden kann so keine Rechnung gestellt werden: Vielleicht müssen Sie sich in diesem Land für die Mehrwertsteuer registrieren. Die App meldet Sie nirgends an und nennt keinen Steuersatz eines anderen Landes. Fragen Sie im Zweifel eine Steuerberatung, bevor Sie abrechnen.
+- **Ein anderer Kunde, ein anderes Land oder eine andere Art der Leistung** nimmt die Bestätigung zurück. Prüfen Sie es dann noch einmal und schalten Sie sie neu ein.
 - **Neue Kategorie** unter **Mehr** legt eine Kategorie an, für alle, die die Einstellungen des Unternehmens ändern dürfen. Um später eine hinzuzufügen oder umzubenennen, öffnen Sie **Einstellungen**, dann **Stammdaten**, dann **Leistungskategorien**. Ein früheres Projekt behält seine eigenen Worte, bis Sie eine Kategorie wählen.
 - Um ein Projekt zu ändern, tippen Sie in der Übersicht auf **Projekt bearbeiten**. Wird die Änderung abgelehnt, etwa weil ein neuer Zeitraum erfasste Arbeit außerhalb ließe, nennt das Formular den Grund und behält Ihre Eingaben.
 - **Wenn inzwischen jemand anderes das Projekt geändert hat.** Änderungen an verschiedenen Feldern gelten beide. Haben Sie beide dasselbe Feld geändert, nennt das Formular es und speichert nichts. Tippen Sie noch einmal auf **Speichern**, damit Ihre Eingaben gelten, oder auf **Projekt neu laden**, um den jetzigen Stand zu sehen; Ihre Eingaben sind dann weg.
@@ -9470,6 +9527,7 @@ Sie möchten wissen, wann ein Projekt enden kann und welche Aufgabe das bestimmt
 **Gut zu wissen**
 
 - Gearbeitet wird an den Tagen, an denen Ihr Unternehmen geöffnet ist. **Nicht vor** verhindert, dass eine Aufgabe zu früh beginnt.
+- Der Zeitplan enthält Aufgaben und Meilensteine. Ein Termin mit seinem Tag und seinem **Ort (optional)**, etwa eine Baubesprechung, steht auf dem Tab **Arbeit** und im [Kalender](https://fdittgen-png.github.io/deskilo/#/calendar).
 - Ein Meilenstein kann den Tag tragen, den Sie zugesagt haben: **Zugesagt für**. Rückt er nach hinten, zeigt das Diagramm diesen Tag weiter. Das **Ende** des Projekts ist im Diagramm sein **Termin**.
 - Ist eine Aufgabe erledigt, geben Sie **Wirklich begonnen am** und **Wirklich beendet am** ein: Was auf sie wartet, wird von diesen Tagen an geplant.
 - Den Zeitplan gibt es, sobald **Projektzeitplan** unter [Funktionen](https://fdittgen-png.github.io/deskilo/#/features) eingeschaltet ist. **Als Kalenderdatei speichern** gibt seine Tage an Outlook, Apple Kalender oder Google Kalender weiter.

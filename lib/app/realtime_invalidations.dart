@@ -18,6 +18,9 @@ import '../features/calendar/providers/realtime_invalidations.dart';
 import '../features/events/providers/realtime_invalidations.dart';
 import '../features/me/providers/realtime_invalidations.dart';
 import '../features/members/providers/realtime_invalidations.dart';
+import '../features/money/providers/billing_customer_providers.dart';
+import '../features/money/providers/customer_address_providers.dart';
+import '../features/money/providers/customer_contact_providers.dart';
 import '../features/money/providers/realtime_invalidations.dart';
 import '../features/plan/providers/floor_plan_providers.dart';
 import '../features/plan/providers/realtime_invalidations.dart';
@@ -30,6 +33,7 @@ import '../features/take_on/providers/realtime_invalidations.dart';
 import '../features/workspace/providers/realtime_invalidations.dart';
 import '../features/workspace/providers/workspace_providers.dart';
 import 'project_places/standing_bookings.dart';
+import 'record_joining/record_joining_providers.dart';
 
 /// Puts the registry, the plan-cache bust and the active workspace in a
 /// scope's overrides (main.dart, the demo container, the test helper).
@@ -62,6 +66,14 @@ final InvalidationRegistry realtimeInvalidationRegistry = InvalidationRegistry([
     [standingBookingsProvider, projectWorkProvider, memberTimeProvider],
   ),
   ...reservationsInvalidations,
+  // what is kept with a record goes with it when two records are joined, and comes back when they are separated
+  InvalidationContribution(const [recordJoiningsTable], [
+    openRecordJoiningsProvider,
+    recordJoinPreviewProvider,
+    billingCustomersProvider,
+    customerAddressesProvider,
+    customerContactsProvider,
+  ]),
   ...stockInvalidations,
   ...takeOnInvalidations,
   ...workspaceInvalidations,

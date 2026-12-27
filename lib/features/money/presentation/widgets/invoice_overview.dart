@@ -12,6 +12,7 @@ import '../../domain/invoice_due.dart';
 import '../../domain/money_face.dart';
 import '../../providers/money_face_controller.dart';
 import '../../providers/money_providers.dart';
+import '../../providers/money_workspace_seam.dart' show joinedRecordsProvider;
 import '../invoice_status.dart';
 import 'invoice_journey_view.dart';
 import 'invoice_process_sheet.dart';
@@ -114,9 +115,11 @@ InvoiceExposure? watchExposure(WidgetRef ref, String memberId, String currency) 
   final matches = ref.watch(invoiceMatchesProvider).value;
   // #3742 — nor before the business's own reminder rules.
   final rules = ref.watch(dunningRulesProvider).value;
-  if (invoices == null || matches == null || rules == null) return null;
+  // Nor before the joined records: the exposure is over all of a person's.
+  final records = ref.watch(joinedRecordsProvider).value?.recordsOf(memberId);
+  if (invoices == null || matches == null || rules == null || records == null) return null;
   return InvoiceExposure.of(
-    invoices: invoices.where((i) => i.memberId == memberId),
+    invoices: invoices.where((i) => records.contains(i.memberId)),
     matches: matches,
     rules: rules,
     now: ref.watch(clockProvider).now(),

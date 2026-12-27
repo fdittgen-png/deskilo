@@ -3862,7 +3862,7 @@ Ouvrez **Ventes et encaissements** puis **Clients facturés**. C'est ici que vou
 
 Choisissez **Ajouter un client** et indiquez une société ou un nom, l'adresse postale, le pays (n'importe quel pays, choisi dans une liste dans votre langue ; si le pays a une liste de régions, la région y est choisie aussi), le numéro de TVA et une adresse e-mail pour la facture. Un nouveau client commence avec votre propre pays, et seul le nom est obligatoire : ce qu'il faut de plus à une facture est demandé quand vous la faites. Avec **Vérification du numéro de TVA (VIES)** activée, **Rechercher par numéro de TVA** interroge le registre de l'UE et remplit le nom et l'adresse qu'il détient ; vous les vérifiez et pouvez les modifier avant d'enregistrer. Un numéro saisi à la main n'est contrôlé que dans sa forme. **Facturé comme** (entreprise ou particulier) détermine les mentions légales et le traitement de la taxe ; seule une personne autorisée à émettre des factures peut le modifier. Choisissez un client pour ouvrir sa fiche, puis **Modifier** pour le changer. Si quelqu'un d'autre l'a modifié depuis votre ouverture, rien n'est enregistré et il vous est demandé de le rouvrir. Si la liste ne peut pas être lue, réessayez plutôt que de la croire vide. Modifier un client ne réécrit jamais une facture déjà émise : chacune garde le nom et l'adresse avec lesquels elle a été émise. Si le client est peut-être déjà ici, le formulaire le dit : [Qui est déjà ici](#qui-est-déjà-ici).
 
-Un client ajouté par erreur n'est jamais supprimé : ouvrez-le et choisissez **Archiver**. Après une question, il est marqué **Archivé** et n'est plus proposé pour un nouveau devis, une nouvelle prestation ou une nouvelle facture ; les documents déjà faits le nomment toujours, et **Reprendre** le propose de nouveau. Un membre qui a choisi une identité de facturation apparaît dans la même liste, marqué **Membre** ; son identité de facturation se modifie avec le membre, elle ne s'archive pas ici. Qui peut seulement lire les clients ouvre chacun et en lit tous les champs. Avant cela, la tâche nomme les autres rôles que garde la personne ; voir [Rôles ici](#rôles-ici).
+Un client ajouté par erreur n'est jamais supprimé : ouvrez-le et choisissez **Archiver**. Après une question, il est marqué **Archivé** et n'est plus proposé pour un nouveau devis, une nouvelle prestation ou une nouvelle facture ; les documents déjà faits le nomment toujours, et **Reprendre** le propose de nouveau. Un membre qui a choisi une identité de facturation apparaît dans la même liste, marqué **Membre** ; son identité de facturation se modifie avec le membre, elle ne s'archive pas ici. Qui peut seulement lire les clients ouvre chacun et en lit tous les champs. Avant cela, la tâche nomme les autres rôles que garde la personne ; voir [Rôles ici](#rôles-ici). Si un client est en double, vous pouvez réunir les deux fiches ; voir [Deux fiches d'une même personne](#deux-fiches-dune-même-personne).
 
 **Un client devient membre.** Ouvrez le client et choisissez **En faire un membre** (il vous faut le droit de gérer les clients et celui de gérer les membres) : il apparaît parmi les membres, et son numéro, ses factures, ses cartes et ses réservations restent. Si quelqu’un a accès à ses factures, la page demande si cet accès reste ou prend fin ; il n’est pas possible d’y revenir en arrière.
 
@@ -3963,6 +3963,11 @@ Vous avez rendu un service à un client désigné aujourd'hui (une consultation,
 
 - Un autre client ou une autre date de prestation apporte le prix qui vaut pour eux. Un prix que vous avez saisi reste, tout comme le prix d’un brouillon enregistré. Un prix qui n’a pas pu être lu est signalé sous le prix.
 - Le taux de TVA montre toujours son chiffre et son origine : l’article, le service ou le taux habituel de l’entreprise. Une entreprise qui ne facture pas de TVA ne voit aucun taux, seulement le motif en vigueur.
+- **Travaux sur un bâtiment ou un terrain à l'étranger.** Ils sont taxés là où se trouve le bâtiment. Une ligne issue d'un projet de ce type de prestation, ou d'un service dont le **Lieu de prestation** est **Rattaché aux locaux**, demande le **Pays du bâtiment** sous **Plus sur cette ligne**. Il commence par votre propre pays ; chez vous, rien ne change. Pour un autre pays, activez **Le client doit la TVA dans ce pays** une fois que vous savez que c'est le cas.
+- **Tant que ce n'est pas confirmé, la facture n'est pas émise.** La ligne dit ce qu'il faut faire, et **Aller au champ** y mène. Seule une entreprise peut être facturée ainsi : si le client en est une, réglez **Facturé comme** sur **Professionnel** dans sa fiche. Pour un client particulier, vous devrez peut-être vous immatriculer à la TVA dans ce pays. L'application ne vous immatricule nulle part et ne donne aucun taux de TVA d'un autre pays : en cas de doute, demandez à un conseiller fiscal.
+- **Quand la question revient.** Un autre client, un autre pays ou un autre type de prestation annule la confirmation. Un client dont vous avez réglé le **Traitement TVA** sur **TVA nationale** est aussi concerné par la question pour un bâtiment à l'étranger.
+- **La raison d'une ligne sans TVA** figure à côté d'elle sur la facture vérifiée. Une entreprise de Cologne qui repeint un bureau à Strasbourg pour une entreprise française lit : « Sans TVA : le bâtiment se trouve dans ce pays : France, la TVA y est due ».
+- **Un devis ne demande pas encore le pays**, une commande client non plus. Quand vous en faites la facture, vérifiez sur la ligne le pays du bâtiment avant de l'émettre.
 - Une entreprise française qui facture la TVA voit **Bien ou service ?** sur une ligne écrite en toutes lettres. Sa facture indique alors si elle porte sur des biens, des services ou les deux ; tant qu’une ligne reste sans réponse, elle n’indique rien. Un article ou un service du catalogue et une location le disent d’eux-mêmes.
 - La liste **Unité** contient les unités de votre entreprise et, avec elles, heure, jour, semaine, mois, année et forfait. Une nouvelle ligne commence à la pièce.
 - Le prix convenu avec un client vaut aussi sur une facture, même si l’entreprise n’utilise ni devis ni commandes. Si le prix ne peut pas être lu, un prix que vous avez saisi reste, et la ligne indique **Le prix configuré n'a pas pu être lu. Réessayez.** ; aucun autre prix ne prend sa place.
@@ -7551,7 +7556,7 @@ Vous ajoutez une personne ou une entreprise que votre activité connaît peut-ê
 
 **Bon à savoir**
 
-- Rien n'est fusionné : aucun des deux boutons ne réunit deux fiches.
+- Rien n'est fusionné : aucun des deux boutons ne réunit deux fiches. Pour réunir deux fiches qui existent déjà, voyez [Deux fiches d'une même personne](#deux-fiches-dune-même-personne).
 - Quand seul le nom correspond, la ligne est petite et ne demande rien, car beaucoup de gens portent le même nom. Prenez la fiche si c'est la bonne, ou continuez simplement.
 - La ligne ne vous arrête jamais : vous pouvez enregistrer sans répondre.
 - Une entreprise pour laquelle la personne travaille peut-être, ou une personne qui est peut-être un contact de l'entreprise, est seulement nommée.
@@ -7580,6 +7585,7 @@ Vous voulez tout savoir d'une personne sur une seule page : qui elle est, ce qu'
 - Votre propre page est plus courte : personne ne peut s'accorder des droits à soi-même.
 - Si la page n'est pas activée pour votre espace, les mêmes actions apparaissent dans une liste quand vous touchez la ligne.
 - **Rôles ici** montre ce que la personne est pour votre entreprise et permet d'ajouter un rôle ; voir [Rôles ici](#rôles-ici). Quand un membre part, ceux qui gèrent les membres sont informés des rôles qui restent sans lui.
+- **En double ?** réunit deux fiches de la même personne ou société ; voir [Deux fiches d'une même personne](#deux-fiches-dune-même-personne).
 
 **Voir aussi:** [Les actions sur le membre](#les-actions-sur-le-membre) · [Rôles et copropriétaires](#la-matrice-des-rôles)
 
@@ -7606,6 +7612,50 @@ Une personne peut être plusieurs choses pour votre entreprise : membre, client,
 - Quand un membre part, sa fiche d'intervenant reste, sans lien avec la personne.
 
 **Voir aussi:** [Mettre fin à une adhésion](#mettre-fin-à-une-adhésion) · [Emploi et salariés](#emploi-et-salariés)
+
+<!-- anchor: user.members.two-records -->
+### Deux fiches d'une même personne
+
+**Public:** Administrateur·rice · Propriétaire
+
+La même personne ou société figure deux fois dans vos listes, par exemple comme membre et comme client facturé. Vous voulez une seule fiche qui montre tout, sans modifier aucun document.
+
+**Étapes**
+
+1. Ouvrez l'une des deux : sa [page de membre](#la-page-du-membre), ou sa fiche parmi les [clients facturés](#clients-facturés). Sous **En double ?**, choisissez **Réunir avec une autre fiche**.
+2. Choisissez la seconde fiche. Vous pouvez chercher parmi les membres, les anciens membres et les clients facturés ; ceux qui partagent un mot du nom viennent en premier.
+3. Lisez **Ce qui diffère entre les deux**. Le nom, la société, l'adresse, le pays, le numéro de TVA, le numéro d'immatriculation, l'adresse e-mail, le téléphone et le moyen de paiement sont comparés. Ce que vous n'avez pas le droit de lire est nommé, mais pas montré.
+4. Choisissez sous **Quelle fiche reste ?**. Cette fiche garde ses propres données. L'autre y est intégrée et garde aussi les siennes : rien n'y est supprimé.
+5. Lisez **Ce qui se passe**, puis choisissez **Réunir**. La fiche qui reste s'ouvre, avec une ligne pour celle qui y a été intégrée.
+
+**Ce qui est transféré.** Ce qui est à venir passe à la fiche qui reste : cours à venir, cycles qui ont encore des cours, cartes avec des séances restantes, abonnements en cours, places réservées, brouillons de factures, de devis et de commandes, ainsi que les contacts, les autres adresses et les codes d'article.
+
+**Ce qui reste avec l'ancienne fiche.** Les factures émises, les paiements, les cartes épuisées et les cours passés restent là où ils ont été inscrits. Vous les voyez avec ceux de la fiche qui reste, et son montant dû compte les deux. Une facture émise n'est jamais réécrite : elle garde son numéro, son nom et son adresse. Un paiement peut régler une facture de l'une ou de l'autre fiche, mais [Regrouper des factures en une seule](#regrouper-des-factures-en-une-seule) ne prend que les factures d'une fiche à la fois.
+
+**Quand c'est refusé.** La page donne chaque raison. Si c'est possible dans l'autre sens, elle le dit.
+
+- Vous avez choisi deux fois la même fiche, ou une fiche qui ne représente ni personne ni société : choisissez-en une autre. Si l'une est déjà réunie, choisissez la fiche qui l'a intégrée, ou séparez-la d'abord.
+- Les deux ont leur propre connexion, l'une des deux enseigne ici ou l'une est salariée ici : les fiches restent séparées.
+- La fiche intégrée possède la connexion ou est celle d'un membre : faites rester cette fiche. Vous pouvez aussi mettre d'abord fin à une adhésion.
+- La fiche intégrée a un rôle avec des droits : retirez d'abord le rôle.
+- L'une est votre propre fiche, a des dossiers que vous ne pouvez pas lire ou des données que vous ne voyez pas : demandez à une personne qui y a droit.
+- Les numéros de TVA ou d'immatriculation diffèrent : corrigez celui qui est faux sur sa fiche.
+- L'une est une personne, l'autre une société : si c'est la même, indiquez la société sur les deux fiches ou sur aucune.
+- Les deux sont liées à une entreprise dans DesKilo : mettez d'abord fin à l'une des deux liaisons.
+- Les deux sont inscrites au même cours, ou une place réservée ne va pas avec les réservations de la fiche qui reste : annulez l'une des deux ; une place peut aussi être déplacée.
+- Quelque chose est encore en cours sur la fiche intégrée : une commande, un devis envoyé ou accepté, des frais sur aucune facture, une demande qui attend une décision, un paiement en cours ou une salle louée pour un jour à venir. Terminez-le d'abord.
+- Un élément doit légalement rester inchangé : cette obligation doit d'abord prendre fin.
+- L'application ne sait pas nommer la raison : mettez-la à jour et regardez à nouveau.
+
+**Séparer à nouveau.** Sur la fiche qui reste, choisissez **Séparer à nouveau** dans la ligne de la réunion. L'autre redevient une fiche à part, et ce qui avait été transféré lui revient. Ce que vous avez ajouté depuis à la fiche qui reste y demeure. Si un élément transféré a été utilisé ou modifié, par exemple une carte, les deux restent réunies et la page le nomme.
+
+**Bon à savoir**
+
+- **Clients facturés** doit être activé, et il vous faut les droits **Gérer les membres** et **Gérer les clients facturés**. Qui gère seulement les membres voit les réunions, sans pouvoir les modifier.
+- Aucune connexion, aucun rôle et aucun accès ne passe à l'autre fiche. Si quelqu'un avait [accès aux factures](#accès-par-compte-dun-client-facturé) de la fiche intégrée, cet accès prend fin, et la séparation ne le rétablit pas.
+- La fiche intégrée n'est plus proposée dans les listes et les recherches. Un ancien lien vers elle dit qu'elle a été réunie, et **Aller à cette fiche** ouvre celle qui reste.
+
+**Voir aussi:** [Rôles ici](#rôles-ici) · [Clients facturés](#clients-facturés) · [Mettre fin à une adhésion](#mettre-fin-à-une-adhésion)
 
 <!-- anchor: user.members.actions -->
 ### Les actions sur le membre
@@ -8246,6 +8296,7 @@ Vous voulez savoir, avant de vous y fier, quelles factures DesKilo émet lui-mê
 |---|---|---|
 | Un espace dans l'Union européenne, au Royaume-Uni, en Suisse ou au Canada, qu'il facture la TVA ou non | Factures émises, numérotées, envoyées et suivies | — |
 | Un poste, un bureau ou une salle, quel que soit le client, même à l'étranger | Émis avec votre TVA : le lieu de la prestation est le bâtiment | — |
+| Des travaux sur un bâtiment ou un terrain à l'étranger, pour une entreprise | Émis sans TVA, une fois que vous avez confirmé que le client la doit là-bas | Les clients particuliers et une immatriculation à la TVA à l'étranger, avec votre conseiller fiscal |
 | Un espace dans un autre pays | Réservations, relevés et paiements | Les factures, avec votre comptable |
 | Autoliquidation, export, acheteur exonéré | Enregistré sur le membre | Les factures, avec votre comptable |
 | Facturation électronique | Le fichier EN 16931, déposé sur la plateforme que vous configurez | Le choix de la plateforme et ce que le dispositif national vous demande |
@@ -8878,6 +8929,7 @@ Ce que vous vendez à la caisse n’est pas encore dans les chiffres de la décl
 - **Des factures peuvent manquer dans une déclaration.** Elle nomme chacune d'elles, et l'application vous interroge avant le dépôt : voir [Les factures absentes de la déclaration de TVA](#les-factures-absentes-de-la-déclaration-de-tva).
 - Elle n'existe que sous le régime des assujettis à la TVA. La note en haut indique quand la TVA de la période devient exigible.
 - Le serveur calcule les montants, à partir des factures, des encaissements enregistrés un à un et de l'exigibilité de chaque facture. Chaque taux est ventilé par catégorie : taux normal, autoliquidation, exonération et taux zéro restent séparés. Les factures de regroupement sont écartées ; leur paiement compte pour les factures qu'elles regroupent.
+- **Les travaux sur des immeubles à l'étranger** figurent sur une ligne à part, avec leur montant hors TVA. Ils sont taxés là où se trouve l'immeuble et ne figurent dans aucune case de la déclaration. Inscrivez ce montant là où votre administration fiscale le demande ; en cas de doute, demandez à votre conseiller fiscal.
 - Une déclaration passe de **Brouillon** à **Préparée** puis **Déposée**. La préparer à nouveau remplace les montants ; une fois déposée, plus rien ne la modifie. Si une facture ou un encaissement de la période a changé depuis la préparation, l'application refuse de la marquer déposée tant qu'elle n'a pas été préparée à nouveau.
 - La liste **Période** ne propose que des périodes de la durée choisie sous **Périodicité de la déclaration de TVA** dans [Identité légale et facturation électronique](https://fdittgen-png.github.io/deskilo/#/legal-identity) — mensuelle, trimestrielle ou annuelle ; trimestrielle tant que vous n'avez pas choisi. Une période qui chevauche une déclaration déposée ne peut pas être préparée.
 - **PDF** et **Export XML** listent les cases du formulaire de votre pays — la CA3, l'UStVA allemande, la déclaration britannique, le décompte TVA suisse, la déclaration TPS/TVH canadienne, le Modelo 303 espagnol, la liquidation périodique italienne — chaque montant arrondi comme ce formulaire le veut : à l'euro sur la CA3, à l'euro sans les centimes pour les bases de l'UStVA, à la livre pour les cases 6 à 9 britanniques. Les ventes sont ventilées par catégorie (exportations, services intracommunautaires, exonérations), la TVA déductible sur immobilisations à part du reste. Les autres pays reçoivent une case par taux.
@@ -9390,6 +9442,7 @@ Vous créez un projet pour un client, vous saisissez le travail effectué et vou
 - Dans l'onglet **Travail**, touchez **+ Temps**, **+ Vente**, **+ Achat**, **+ Personne** ou **+ Événement**. Le projet est déjà choisi. Au milieu de votre journée, touchez un travail dans le [Calendrier](https://fdittgen-png.github.io/deskilo/#/calendar) : son projet s'ouvre sur cet onglet, là où se trouve ce travail.
 - **Qui fait quoi.** Dès que l'entreprise a plusieurs membres actifs, un événement et un temps disent qui s'en charge. Un événement ouvert dont personne ne s'occupe indique **encore personne**. Dans le formulaire, le champ s'appelle **Qui s’en charge** ; avec **Attribuer**, vous confiez un événement à quelqu'un d'autre.
 - **Terminé** garde, sur un événement, le jour où il a été fait ; **Rouvrir** l'annule.
+- **Où un événement a lieu.** Un événement a un champ **Lieu (facultatif)**, par exemple « Chantier, 12 rue du Moulin ». Le lieu figure alors sur la ligne de l'événement, dans le calendrier et chez le membre qui s'en charge. Quand l'événement devient un temps, la note de ce temps nomme le lieu.
 - **Réserver un espace.** Dans l'onglet **Travail**, **Réserver un espace** ouvre la [page de réservation](#réserver-une-place) pour le projet. Choisissez l'espace et l'horaire comme d'habitude. Dès que la réservation est confirmée, le projet montre un événement avec son jour et ses horaires. **Réserver sans le projet** ne fait qu'une réservation. Le bouton est là tant que les réservations sont activées et que vous pouvez en faire.
 - **Une réservation, un événement.** Un événement avec un espace réservé prend son jour et ses horaires de la réservation : modifiez-les là, avec **Ouvrir la réservation**. Si la réservation est annulée, l'événement reste et le dit. Si vous retirez l'événement, la réservation reste. Qui ne peut pas voir la réservation lit seulement **Un espace est réservé**.
 - **Une réservation sans projet.** Une réservation qui attendait une décision, ou qui n'a pas pu entrer dans le projet, figure sous **Réservations sans projet**. **Lier cette réservation au projet** crée son événement, une seule fois même si vous insistez.
@@ -9414,6 +9467,10 @@ Vous créez un projet pour un client, vous saisissez le travail effectué et vou
 
 <p><img src="images/user-invoicing-project-more.fr.b74cb7135.jpg" width="280"></p>
 
+- **Travaux sur un bâtiment à l'étranger.** Ces travaux sont taxés là où se trouve le bâtiment, et non là où est établi le client. Choisissez **Travaux sur un bâtiment ou un terrain** comme **Type de prestation** : un champ de pays apparaît, **Pays du bâtiment**. Il commence par votre propre pays ; chez vous, rien ne change. Pour un autre pays, activez **Le client doit la TVA dans ce pays** une fois que vous savez que c'est le cas. Les brouillons de facture du projet reprennent les deux.
+- **Un exemple.** Un peintre de Cologne repeint un bureau à Strasbourg pour une entreprise française, pour 1 200,00 hors TVA. Il choisit la France et active **Le client doit la TVA dans ce pays**. La facture s'élève à 1 200,00, sans TVA.
+- **Pas confirmé, ou un client particulier.** Le projet peut être enregistré, mais sa facture n'est pas émise. Confirmez-le sur la ligne, ou corrigez le pays. Un client particulier ne peut pas être facturé ainsi : vous devrez peut-être vous immatriculer à la TVA dans ce pays. L'application ne vous immatricule nulle part et ne donne aucun taux de TVA d'un autre pays. En cas de doute, demandez à un conseiller fiscal avant de facturer.
+- **Un autre client, un autre pays ou un autre type de prestation** annule la confirmation. Vérifiez alors et activez-la de nouveau.
 - **Nouvelle catégorie**, sous **Plus**, crée une catégorie, pour qui peut modifier les paramètres de l'entreprise. Pour en ajouter ou en renommer une plus tard, ouvrez **Paramètres**, puis **Données de base**, puis **Catégories de services**. Un projet plus ancien garde ses propres mots jusqu'à ce que vous choisissiez une catégorie.
 - Pour modifier un projet, touchez **Modifier le projet** dans l'aperçu. Si la modification est refusée, par exemple parce qu'une nouvelle période laisserait du travail enregistré en dehors, le formulaire dit pourquoi et garde votre saisie.
 - **Quand quelqu'un d'autre a modifié le projet entre-temps.** Des modifications de champs différents restent toutes les deux. Si vous avez modifié le même champ, le formulaire le nomme et n'enregistre rien. Touchez de nouveau **Enregistrer** pour garder votre saisie, ou **Recharger le projet** pour voir l'état actuel ; votre saisie est alors perdue.
@@ -9470,6 +9527,7 @@ Vous voulez savoir quand un projet peut se terminer, et quelle tâche en décide
 **Bon à savoir**
 
 - Le travail est prévu les jours où votre entreprise est ouverte. **Pas avant** empêche une tâche de commencer trop tôt.
+- Le planning contient les tâches et les jalons. Un événement avec son jour et son **Lieu (facultatif)**, par exemple une réunion de chantier, se trouve dans l'onglet **Travail** et dans le [Calendrier](https://fdittgen-png.github.io/deskilo/#/calendar).
 - Un jalon peut porter le jour que vous avez **Promis pour le** ; s'il recule, le diagramme continue de montrer ce jour. La **Fin** du projet est son **Échéance** dans le diagramme.
 - Quand une tâche est faite, saisissez **Réellement commencé le** et **Réellement terminé le** : ce qui l'attend est planifié à partir de ces jours.
 - Le planning existe dès que **Planning de projet** est activé, sous [Fonctionnalités](https://fdittgen-png.github.io/deskilo/#/features). **Enregistrer comme fichier d'agenda** transmet ses jours à Outlook, Calendrier Apple ou Google Agenda.

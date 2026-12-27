@@ -3862,7 +3862,7 @@ Abra **Ventas y cobros** y luego **Clientes facturados**. Aquí guarda las perso
 
 Elija **Añadir un cliente** e indique una empresa o un nombre, la dirección postal, el país (cualquier país, elegido de una lista en su idioma; si el país tiene una lista de regiones, la región también se elige de ella), el número de IVA y un correo para la factura. Un cliente nuevo empieza con el país de su propia empresa, y solo el nombre es obligatorio: lo demás que necesita una factura se pide al hacerla. Con **Comprobación del número de IVA (VIES)** activada, **Buscar por número de IVA** consulta el registro de la UE y rellena el nombre y la dirección que este tiene; usted los revisa y puede cambiarlos antes de guardar. Un número escrito a mano solo se comprueba en su forma. **Facturado como** (empresa o particular) determina las menciones legales y el tratamiento fiscal; solo quien puede emitir facturas puede cambiarlo. Elija un cliente para abrir su ficha y después **Editar** para cambiarlo. Si alguien más lo cambió desde que lo abrió, no se guarda nada y se le pide abrirlo de nuevo. Si no se puede leer la lista, reintente en lugar de darla por vacía. Cambiar un cliente nunca reescribe una factura ya emitida: cada una conserva el nombre y la dirección con los que se emitió. Si el cliente quizá ya está aquí, el formulario lo dice: [Quién ya está aquí](#quién-ya-está-aquí).
 
-Un cliente añadido por error nunca se borra: ábralo y elija **Archivar**. Tras una pregunta, queda marcado como **Archivado** y ya no se ofrece para un nuevo presupuesto, servicio o factura; los documentos ya hechos lo siguen nombrando, y **Recuperar** lo ofrece de nuevo. Un miembro que eligió una identidad de facturación aparece en la misma lista, marcado como **Miembro**; su identidad de facturación se cambia con el miembro, no se archiva aquí. Quien solo puede leer los clientes abre cada uno y lee todos sus campos. Antes, la tarea nombra los demás roles que conserva la persona; consulte [Roles aquí](#roles-aquí).
+Un cliente añadido por error nunca se borra: ábralo y elija **Archivar**. Tras una pregunta, queda marcado como **Archivado** y ya no se ofrece para un nuevo presupuesto, servicio o factura; los documentos ya hechos lo siguen nombrando, y **Recuperar** lo ofrece de nuevo. Un miembro que eligió una identidad de facturación aparece en la misma lista, marcado como **Miembro**; su identidad de facturación se cambia con el miembro, no se archiva aquí. Quien solo puede leer los clientes abre cada uno y lee todos sus campos. Antes, la tarea nombra los demás roles que conserva la persona; consulte [Roles aquí](#roles-aquí). Si un cliente está dos veces, puede unir las dos fichas; consulte [Dos fichas de una misma persona](#dos-fichas-de-una-misma-persona).
 
 **Un cliente pasa a ser miembro.** Abra el cliente y elija **Convertir en miembro** (necesita el derecho de gestionar clientes y el de gestionar miembros): aparece entre los miembros, y su número, sus facturas, sus bonos y sus reservas se quedan. Si alguien tiene acceso a sus facturas, la página pregunta si ese acceso se mantiene o termina; el paso no se puede deshacer allí.
 
@@ -3963,6 +3963,11 @@ Hoy ha prestado un servicio a un cliente concreto (una consulta, una clase, un e
 
 - Otro cliente u otra fecha de prestación trae el precio que vale para ellos. Un precio que usted escribió se mantiene, igual que el precio de un borrador guardado. Si un precio no se pudo leer, se dice bajo el precio.
 - El tipo de IVA muestra siempre su cifra y su origen: el artículo, el servicio o el tipo habitual de la empresa. Una empresa que no cobra IVA no ve ningún tipo, solo el motivo vigente.
+- **Trabajos en un edificio o terreno en el extranjero.** Tributan donde está el edificio. Una línea de un proyecto con ese tipo de servicio, o de un servicio cuyo **Lugar de prestación** es **Vinculado a los locales**, pide el **País del edificio** en **Más sobre esta línea**. Empieza con su propio país; en su país nada cambia. Para otro país, active **El cliente debe el IVA en este país** cuando sepa que es así.
+- **Mientras no esté confirmado, la factura no se emite.** La línea dice qué hacer, e **Ir al campo** lleva hasta allí. Solo se puede facturar así a una empresa: si el cliente lo es, ponga **Facturado como** en **Empresa** en sus datos. Con un cliente particular, quizá tenga usted que registrarse a efectos de IVA en ese país. La aplicación no le registra en ningún sitio y no da ningún tipo de IVA de otro país: en caso de duda, pregunte a un gestor.
+- **Cuándo se pregunta de nuevo.** Otro cliente, otro país u otro tipo de servicio anula la confirmación. También se pregunta por un edificio en el extranjero cuando usted ha puesto el **Tratamiento del IVA** del cliente en **IVA nacional**.
+- **Por qué una línea no lleva IVA** se lee junto a ella en la factura revisada. Una empresa de Colonia que pinta una oficina en Estrasburgo para una empresa francesa lee: «Sin IVA: el edificio está en este país: Francia, el IVA se debe allí».
+- **Un presupuesto todavía no pregunta el país**, y un pedido de cliente tampoco. Cuando haga la factura a partir de uno, compruebe en la línea el país del edificio antes de emitirla.
 - Una empresa francesa que cobra IVA ve **¿Bien o servicio?** en una línea escrita con palabras. Su factura indica entonces si factura bienes, servicios o ambos; mientras una línea quede sin respuesta, no indica nada. Un artículo o un servicio del catálogo y un alquiler lo dicen por sí mismos.
 - La lista **Unidad** contiene las unidades de su empresa y, con ellas, hora, día, semana, mes, año y tarifa fija. Una línea nueva empieza por pieza.
 - El precio acordado con un cliente vale también en una factura, aunque la empresa no use ni presupuestos ni pedidos. Si el precio no se puede leer, un precio que usted escribió se queda, y la línea dice **No se pudo leer el precio configurado. Inténtelo de nuevo.**; ningún otro precio ocupa su lugar.
@@ -7551,7 +7556,7 @@ Usted añade una persona o una empresa que su negocio quizá ya conoce. El formu
 
 **Conviene saber**
 
-- No se une nada: ninguno de los dos botones junta dos registros.
+- No se une nada: ninguno de los dos botones junta dos registros. Para unir dos fichas que ya existen, vea [Dos fichas de una misma persona](#dos-fichas-de-una-misma-persona).
 - Cuando solo coincide el nombre, la línea es pequeña y no pregunta nada, porque muchas personas se llaman igual. Use el registro si es el correcto, o simplemente continúe.
 - La línea nunca le detiene: puede guardar sin responder.
 - Una empresa para la que quizá trabaja la persona, o una persona que quizá es contacto de la empresa, solo se nombra.
@@ -7580,6 +7585,7 @@ Quiere ver todo sobre una persona en una sola página: quién es, qué ha reserv
 - Su propia ficha es más corta: nadie puede concederse derechos a sí mismo.
 - Si la ficha no está activada en su espacio, las mismas acciones aparecen en una lista al pulsar la fila.
 - **Roles aquí** muestra lo que la persona es para su negocio y permite añadir un rol; consulte [Roles aquí](#roles-aquí). Cuando un miembro se va, quienes gestionan los miembros saben qué funciones quedan sin él.
+- **¿Está dos veces?** une dos fichas de la misma persona o empresa; consulte [Dos fichas de una misma persona](#dos-fichas-de-una-misma-persona).
 
 **Véase también:** [Las acciones del miembro](#las-acciones-del-miembro) · [Roles y copropietarios](#la-matriz-de-roles)
 
@@ -7606,6 +7612,50 @@ Una persona puede ser varias cosas para su negocio: miembro, cliente, docente, c
 - Cuando un miembro se va, su ficha de docente sigue, ya sin vínculo con la persona.
 
 **Véase también:** [Termine una membresía](#termine-una-membresía) · [Empleo y personal empleado](#empleo-y-personal-empleado)
+
+<!-- anchor: user.members.two-records -->
+### Dos fichas de una misma persona
+
+**Público:** Administrador/a · Propietario
+
+La misma persona o empresa está dos veces en sus listas, por ejemplo como miembro y como cliente facturado. Usted quiere una sola ficha que lo muestre todo, sin cambiar ningún documento.
+
+**Pasos**
+
+1. Abra una de las dos: su [ficha del miembro](#la-ficha-del-miembro) o su ficha entre los [clientes facturados](#clientes-facturados). En **¿Está dos veces?**, elija **Unir con otra ficha**.
+2. Elija la segunda ficha. Puede buscar entre los miembros, los antiguos miembros y los clientes facturados; quienes comparten una palabra del nombre aparecen primero.
+3. Lea **En qué se diferencian**. Se comparan el nombre, la empresa, la dirección, el país, el número de IVA, el número de registro, el correo electrónico, el teléfono y la forma de pago. Lo que usted no tiene derecho a leer se nombra, pero no se muestra.
+4. Elija en **¿Qué ficha se queda?**. Esa ficha conserva sus propios datos. La otra pasa a ella y conserva también los suyos: no se borra nada.
+5. Lea **Qué ocurre** y elija **Unir**. Se abre la ficha que se queda, con una línea para la que se ha unido a ella.
+
+**Lo que se traspasa.** Lo que está por venir pasa a la ficha que se queda: próximas clases, cursos con clases pendientes, bonos con sesiones restantes, suscripciones en curso, plazas reservadas, borradores de facturas, presupuestos y pedidos, y también las personas de contacto, direcciones adicionales y los códigos de artículo.
+
+**Lo que se queda en la ficha anterior.** Las facturas emitidas, los pagos, los bonos agotados y las clases pasadas siguen donde se anotaron. Usted los ve junto con los de la ficha que se queda, y su importe pendiente cuenta ambos. Una factura emitida nunca se reescribe: conserva su número, su nombre y su dirección. Un pago puede liquidar una factura de cualquiera de las dos fichas, pero [Agrupar facturas en una](#agrupar-facturas-en-una) toma solo las facturas de una ficha cada vez.
+
+**Cuando se rechaza.** La página da cada motivo. Si es posible al revés, lo dice.
+
+- Ha elegido dos veces la misma ficha, o una que no representa a ninguna persona ni empresa: elija otra. Si una ya está unida, elija la ficha a la que pasó o sepárela primero.
+- Las dos tienen su propio acceso, una de las dos da clases aquí o una está empleada aquí: siguen separadas.
+- La ficha que pasa a la otra tiene el acceso o es de un miembro: deje que se quede esa ficha. También puede terminar primero una membresía.
+- La ficha que pasa a la otra tiene un rol con derechos: quite primero el rol.
+- Una es su propia ficha, tiene expedientes que usted no puede leer o datos que usted no ve: pídaselo a alguien que pueda.
+- Los números de IVA o de registro son diferentes: corrija el incorrecto en su ficha.
+- Una es una persona y la otra una empresa: si son lo mismo, indique la empresa en las dos fichas o en ninguna.
+- Las dos están vinculadas a un negocio en DesKilo: termine primero uno de los dos vínculos.
+- Las dos tienen reserva en la misma clase, o una plaza reservada no encaja con las reservas de la ficha que se queda: cancele una de las dos; una plaza también se puede mover.
+- La ficha que pasa a la otra tiene algo abierto: un pedido, un presupuesto enviado o aceptado, cargos en ninguna factura, una solicitud que espera una decisión, un pago en curso o una sala alquilada para un día próximo. Termínelo primero.
+- Algo debe conservarse sin cambios por ley: esa retención tiene que terminar primero.
+- La aplicación no sabe nombrar el motivo: actualícela y vuelva a mirar.
+
+**Volver a separar.** En la ficha que se queda, elija **Volver a separar** en la línea de la unión. La otra vuelve a ser una ficha propia y recupera lo que se había traspasado. Lo que usted haya añadido desde entonces a la ficha que se queda permanece allí. Si algo de lo traspasado se ha usado o cambiado, por ejemplo un bono, las dos siguen unidas y la página lo nombra.
+
+**Conviene saber**
+
+- **Clientes facturados** debe estar activado, y usted necesita los derechos **Gestionar miembros** y **Gestionar clientes facturados**. Quien solo gestiona miembros ve las uniones, pero no puede cambiarlas.
+- Ningún acceso y ningún rol pasa a la otra ficha. Si alguien tenía [acceso a las facturas](#acceso-por-cuenta-de-un-cliente-facturado) de la ficha que pasa a la otra, ese acceso termina, y separar las fichas no lo devuelve.
+- La ficha unida ya no se ofrece en listas ni búsquedas. Un enlace antiguo a ella dice que se unió, e **Ir a esa ficha** abre la que se queda.
+
+**Véase también:** [Roles aquí](#roles-aquí) · [Clientes facturados](#clientes-facturados) · [Termine una membresía](#termine-una-membresía)
 
 <!-- anchor: user.members.actions -->
 ### Las acciones del miembro
@@ -8246,6 +8296,7 @@ Quiere saber, antes de confiar en ella, qué facturas emite DesKilo por sí mism
 |---|---|---|
 | Un espacio en la Unión Europea, el Reino Unido, Suiza o Canadá, cobre IVA o no | Facturas emitidas, numeradas, enviadas y seguidas | — |
 | Un puesto, una oficina o una sala, sea quien sea el cliente, también en el extranjero | Emitidas con su IVA: el lugar de la prestación es el edificio | — |
+| Trabajos en un edificio o terreno en el extranjero, para una empresa | Emitidas sin IVA, una vez que usted ha confirmado que el cliente lo debe allí | Los clientes particulares y un registro de IVA en el extranjero, con su gestor |
 | Un espacio en otro país | Reservas, extractos y pagos | Las facturas, con su gestor |
 | Inversión del sujeto pasivo, exportación, comprador exento | Registrado en el miembro | Las facturas, con su gestor |
 | Factura electrónica | El archivo EN 16931, enviado a la plataforma que usted configura | La elección de la plataforma y lo que le exige el sistema nacional |
@@ -8878,6 +8929,7 @@ Lo que usted vende en caja todavía no está en las cifras de la declaración. L
 - **En una declaración pueden faltar facturas.** La declaración nombra cada una, y antes de presentar la aplicación le pregunta: consulte [Facturas que faltan en la declaración de IVA](#facturas-que-faltan-en-la-declaración-de-iva).
 - Solo existe con el régimen de sujeto a IVA. La nota de arriba indica cuándo se devenga el IVA del periodo.
 - El servidor calcula los importes a partir de las facturas, de los cobros registrados uno a uno y del devengo de cada factura. Cada tipo se desglosa por categoría: tipo general, inversión del sujeto pasivo, exenta y tipo cero quedan separadas. Las facturas de agrupación se excluyen; su cobro cuenta para las facturas que agrupan.
+- **Los trabajos en inmuebles en el extranjero** figuran en una línea aparte, con su importe sin IVA. Tributan donde está el inmueble y no figuran en ninguna casilla de la declaración. Indique el importe donde su oficina tributaria lo pida; en caso de duda, pregunte a su gestor.
 - Una declaración pasa de **Borrador** a **Preparada** y luego a **Presentada**. Prepararla de nuevo sustituye los importes; una vez presentada, nada la modifica. Si una factura o un cobro del periodo ha cambiado desde la preparación, la aplicación se niega a marcarla como presentada hasta que la prepare de nuevo.
 - La lista **Periodo** solo ofrece periodos de la duración elegida en **Periodo de declaración del IVA** en [Identidad legal y facturación electrónica](https://fdittgen-png.github.io/deskilo/#/legal-identity) — mensual, trimestral o anual; trimestral mientras usted no elija. Un periodo que se solapa con una declaración presentada no puede prepararse.
 - **PDF** y **Exportar XML** listan las casillas del formulario de su país — el Modelo 303 español, la CA3 francesa, la UStVA alemana, la declaración británica, la declaración suiza del IVA, la declaración GST/HST canadiense, la liquidación periódica italiana — con cada importe redondeado como lo pide ese formulario: euros enteros en la CA3, euros sin céntimos en las bases de la UStVA, libras enteras en las casillas 6 a 9 británicas. Las ventas se desglosan por categoría (exportaciones, servicios intracomunitarios, exentas), el IVA deducible de bienes de inversión aparte del resto. Los demás países reciben una casilla por tipo.
@@ -9390,6 +9442,7 @@ Usted crea un proyecto para un cliente, registra el trabajo hecho y ve lo que ap
 - En la pestaña **Trabajo**, toque **+ Tiempo**, **+ Venta**, **+ Compra**, **+ Persona** o **+ Evento**. El proyecto ya está elegido. En mitad de su jornada, toque un trabajo en el [Calendario](https://fdittgen-png.github.io/deskilo/#/calendar): su proyecto se abre en esta pestaña, donde está ese trabajo.
 - **Quién hace qué.** En cuanto la empresa tiene varios miembros activos, un evento y un tiempo dicen quién lo hace. Un evento abierto que no hace nadie dice **nadie todavía**. En el formulario, el campo se llama **Quién lo hace**; con **Asignar** usted da un evento a otra persona.
 - **Hecho** guarda en un evento el día en que se hizo; **Reabrir** lo deshace.
+- **Dónde tiene lugar un evento.** Un evento tiene el campo **Lugar (opcional)**, por ejemplo «Obra, calle del Molino 12». El lugar aparece entonces en la línea del evento, en el calendario y en la página del miembro que lo hace. Cuando el evento se convierte en tiempo, la nota de ese tiempo nombra el lugar.
 - **Reservar un espacio.** En la pestaña **Trabajo**, **Reservar un espacio** abre la [página de reserva](#reservar-una-plaza) para el proyecto. Elija el espacio y el horario como siempre. Cuando la reserva es firme, el proyecto muestra un evento con su día y su horario. **Reservar sin el proyecto** hace solo una reserva. El botón está mientras las reservas estén activadas y usted pueda hacerlas.
 - **Una reserva, un evento.** Un evento con un espacio reservado toma el día y el horario de la reserva: cámbielos allí, con **Abrir la reserva**. Si la reserva se cancela, el evento se queda y lo indica. Si quita el evento, la reserva se mantiene. Quien no puede ver la reserva solo lee **Hay un espacio reservado**.
 - **Una reserva sin proyecto.** Una reserva que esperaba una decisión, o que no pudo entrar en el proyecto, figura en **Reservas sin proyecto**. **Vincular esta reserva al proyecto** crea su evento, una sola vez aunque lo pida varias.
@@ -9414,6 +9467,10 @@ Usted crea un proyecto para un cliente, registra el trabajo hecho y ve lo que ap
 
 <p><img src="images/user-invoicing-project-more.es.b74cb7135.jpg" width="280"></p>
 
+- **Trabajos en un edificio en el extranjero.** Estos trabajos tributan donde está el edificio, no donde está el cliente. Elija **Trabajos en un edificio o terreno** como **Tipo de servicio** y aparece un campo de país: **País del edificio**. Empieza con su propio país; en su país nada cambia. Para otro país, active **El cliente debe el IVA en este país** cuando sepa que es así. Los borradores de factura del proyecto toman ambos datos.
+- **Un ejemplo.** Un pintor de Colonia pinta una oficina en Estrasburgo para una empresa francesa, por 1.200,00 sin IVA. Elige Francia y activa **El cliente debe el IVA en este país**. La factura es de 1.200,00, sin IVA.
+- **Sin confirmar, o un cliente particular.** El proyecto se puede guardar, pero su factura no se emite. Confírmelo en la línea o corrija el país. A un cliente particular no se le puede facturar así: quizá tenga usted que registrarse a efectos de IVA en ese país. La aplicación no le registra en ningún sitio y no da ningún tipo de IVA de otro país. En caso de duda, pregunte a un gestor antes de facturar.
+- **Otro cliente, otro país u otro tipo de servicio** anula la confirmación. Compruébelo entonces y actívela de nuevo.
 - **Nueva categoría**, en **Más**, crea una categoría, para quien puede cambiar los ajustes de la empresa. Para añadir o renombrar una más tarde, abra **Ajustes**, luego **Datos maestros**, luego **Categorías de servicios**. Un proyecto anterior conserva sus propias palabras hasta que elija una categoría.
 - Para cambiar un proyecto, toque **Editar proyecto** en el resumen. Si el cambio se rechaza, por ejemplo porque un nuevo periodo dejaría trabajo registrado fuera, el formulario dice por qué y conserva lo que escribió.
 - **Cuando otra persona ha cambiado el proyecto entretanto.** Los cambios en campos distintos se conservan ambos. Si los dos cambiaron el mismo campo, el formulario lo nombra y no guarda nada. Toque otra vez **Guardar** para que valga lo que escribió, o **Volver a cargar el proyecto** para ver cómo está ahora; lo que escribió se pierde entonces.
@@ -9470,6 +9527,7 @@ Usted quiere saber cuándo puede terminar un proyecto y qué tarea lo decide. La
 **Conviene saber**
 
 - El trabajo se planifica en los días en que su empresa está abierta. **No antes del** evita que una tarea empiece demasiado pronto.
+- La planificación contiene tareas e hitos. Un evento con su día y su **Lugar (opcional)**, como una reunión de obra, está en la pestaña **Trabajo** y en el [Calendario](https://fdittgen-png.github.io/deskilo/#/calendar).
 - Un hito puede llevar el día que usted prometió: **Prometido para el**. Si se retrasa, el diagrama sigue mostrando ese día. El **Fin** del proyecto es su **Fecha límite** en el diagrama.
 - Cuando una tarea está hecha, introduzca **Empezó realmente el** y **Terminó realmente el**: lo que la espera se planifica desde esos días.
 - La planificación existe en cuanto **Planificación de proyectos** está activada, en [Funciones](https://fdittgen-png.github.io/deskilo/#/features). **Guardar como archivo de calendario** entrega sus días a Outlook, Calendario de Apple o Google Calendar.

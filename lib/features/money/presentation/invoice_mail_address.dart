@@ -30,7 +30,7 @@ class InvoiceMailAddress extends ConsumerWidget {
     if (!read.hasValue) return const SizedBox.shrink();
     final party = read.requireValue.where((p) => p.subjectId == invoice.memberId).firstOrNull;
     final member = switch (ref.watch(workspaceMembersProvider)) {
-      AsyncData(:final value) => value.where((m) => m.id == invoice.memberId).firstOrNull,
+      AsyncData(:final value) => value.withJoined.where((m) => m.id == invoice.memberId).firstOrNull,
       _ => null,
     };
     if (party == null && member == null) return const SizedBox.shrink();

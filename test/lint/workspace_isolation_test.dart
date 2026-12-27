@@ -73,7 +73,8 @@ void main() {
     final call = RegExp(r"\.from\(\s*'(\w+)'\s*\)");
     final scoped = RegExp(
       r"workspace_id|workspaceId|\.eq\(\s*'id'|\.inFilter\(\s*'id'|\.match\(|"
-      r"\.eq\(\s*'member_id'|\.eq\(\s*'user_id'|conversation_id",
+      // a member belongs to one workspace, and so do the records joined into it
+      r"\.eq\(\s*'member_id'|\.inFilter\(\s*'member_id'|\.eq\(\s*'user_id'|conversation_id",
     );
     final offenders = <String>[];
     final used = <String>{};

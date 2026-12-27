@@ -8,6 +8,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/ui/country_field.dart' show CountryList, isKnownOrEmptyCountry;
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/standalone_invoice.dart';
 import '../../domain/standalone_missing.dart';
@@ -43,10 +44,18 @@ const _parts = [
   StandaloneLineFact.quantity,
   StandaloneLineFact.unitPrice,
   StandaloneLineFact.unit,
+  ...placeAsks,
 ];
 
+/// What may be asked about the place of a building.
+const placeAsks = [StandaloneLineFact.placeCountry, StandaloneLineFact.placeVat, StandaloneLineFact.placeVatBuyer];
+
 /// The parts whose fields stand under the row of the line, where they show only while it is open.
-const _inside = {StandaloneLineFact.item, StandaloneLineFact.variant};
+const _inside = {
+  StandaloneLineFact.item,
+  StandaloneLineFact.variant,
+  ...placeAsks,
+};
 
 /// What to do about a part of a line that was left out, in the words of its field; null for a fact that is never left
 /// out.
@@ -57,6 +66,9 @@ String? _askWords(AppLocalizations l, StandaloneLineFact fact) => switch (fact) 
   StandaloneLineFact.quantity => l.lineAskQuantity,
   StandaloneLineFact.unitPrice => l.lineAskPrice,
   StandaloneLineFact.unit => l.lineAskUnit,
+  StandaloneLineFact.placeCountry => l.buildingPlaceUnknown,
+  StandaloneLineFact.placeVat => l.buildingPlaceAskOwes,
+  StandaloneLineFact.placeVatBuyer => l.buildingPlaceAskBuyer,
   _ => null,
 };
 
@@ -70,6 +82,10 @@ extension LineAsks on StandaloneLineForm {
     StandaloneLineFact.quantity => quantityField.text.trim().isEmpty,
     StandaloneLineFact.unitPrice => price.text.trim().isEmpty,
     StandaloneLineFact.unit => (goodsUnit?.code ?? unit).isEmpty,
+    StandaloneLineFact.placeCountry => onProperty && placeCountry != null && !isKnownOrEmptyCountry(placeCountry!, list: CountryList.postal),
+    StandaloneLineFact.placeVat => onProperty && placeCountry != null && !placeVatReviewed,
+    // the customer is asked about, not the line: it stands until the place changes or the draft is checked again
+    StandaloneLineFact.placeVatBuyer => onProperty && placeCountry != null && placeVatReviewed,
     _ => false,
   };
 

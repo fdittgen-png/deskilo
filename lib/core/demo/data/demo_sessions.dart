@@ -665,6 +665,13 @@ InMemoryPlacePayments _demoPlacePayments(
 /// What the people of one Demo business hold, by its money: kept while a visitor changes whom they look through.
 final _deskStores = Expando<DemoDeskStore>('demo desk holdings');
 
+/// Reads the desk of the business that is open, so that [demoDeskHoldingsOf] knows what it sold.
+void demoReadDesk(Ref ref) => ref.watch(deskTasksPortProvider);
+
+/// What the people of the Demo business of [money] hold, for whoever joins two of their records; null before the desk was
+/// read.
+InMemorySessionDeskTasks? demoDeskHoldingsOf(DemoMoney money) => _deskStores[money];
+
 /// The desk's store of a Demo business. It knows which class each use paid for, so that a class cancelled in time gives
 /// back its own use, and a pass of the years behind the studio counts once its invoice is paid.
 class DemoDeskStore extends InMemorySessionDeskTasks {
@@ -1239,6 +1246,50 @@ class DemoSessionBooking implements SessionBookingPort {
     return (late: late, missed: missed);
   }
 
+  /// The bookings of [memberId] in classes that lie ahead, by id: what goes with them when two records are joined. The
+  /// classes everybody starts with count once somebody looked at them, else any two people would hold the same ones.
+  List<String> bookingsAheadOf(String memberId) => [
+    for (final b in _bookings)
+      if (b.memberId == memberId && _holdsPlace(b.booking.state))
+        if (_sessions.byId(b.booking.sessionId)?.startsAt.isAfter(_now()) ?? false) b.booking.id,
+  ];
+
+  /// [memberId] starts with no classes any more: their record was joined, and only what was written for it is shown.
+  void keepAsItIs(String memberId) => _seeded.add(memberId);
+
+  /// Whether a booking in [state] still waits for its class.
+  static bool _holdsPlace(SessionBookingState state) => const {
+    SessionBookingState.booked, SessionBookingState.waiting, SessionBookingState.offered, SessionBookingState.held,
+  }.contains(state);
+
+  /// The classes ahead that [one] and [other] both hold a booking in.
+  bool bothBooked(String one, String other) {
+    Set<String> of(String id) {
+      final ahead = bookingsAheadOf(id).toSet();
+      return {for (final b in _bookings) if (ahead.contains(b.booking.id)) b.booking.sessionId};
+    }
+
+    return of(one).intersection(of(other)).isNotEmpty;
+  }
+
+  /// How many classes of before stand with [memberId].
+  int pastClassesOf(String memberId) => _bookings
+      .where((b) => b.memberId == memberId && !(_sessions.byId(b.booking.sessionId)?.startsAt.isAfter(_now()) ?? true))
+      .length;
+
+  /// Writes the booking [id] for [memberId], who holds it from now on.
+  void moveBooking(String id, String memberId) {
+    for (final (i, b) in _bookings.indexed) {
+      if (b.booking.id == id) _bookings[i] = (memberId: memberId, booking: b.booking);
+    }
+  }
+
+  /// How the booking [id] stands: its state and its class.
+  String bookingStands(String id) {
+    final b = _bookings.where((b) => b.booking.id == id).firstOrNull?.booking;
+    return b == null ? '' : '${b.state.name} ${b.sessionId}';
+  }
+
   /// The classes [memberId] booked, as the desk's page of a customer lists them; one they wait for is not a visit yet.
   List<DeskCustomerBooking> deskBookingsOf(String memberId) => [
     for (final b in _bookings)
@@ -1323,8 +1374,26 @@ class DemoSessionBooking implements SessionBookingPort {
       off ? _callOff(session.id) : calledOff.remove(session.id);
       _walked.add(session.id);
     }
+    _bookByName(week);
     gone.forEach(_callOff);
     _tellBooked(week);
+  }
+
+  /// Writes the bookings people have under their own name when the Demo starts, once, as soon as their classes are there;
+  /// these people start with no other classes.
+  void _bookByName(DemoClassWeek week) {
+    for (final MapEntry(key: id, value: c) in demoBookedByName(week.workspaceId, demoDateOf(_now())).entries) {
+      if (!_seeded.add(id) || c == null || _sessions.byId(c.sessionId) == null) continue;
+      _bookings.add((
+        memberId: id,
+        booking: MySessionBooking(
+          id: 'booking-$id',
+          sessionId: c.sessionId,
+          state: SessionBookingState.booked,
+          cancelDeadline: c.startsAt.subtract(const Duration(hours: demoSessionCancelHours)),
+        ),
+      ));
+    }
   }
 
   /// The business no longer holds [sessionId]: who had a place or waited has it no more.
