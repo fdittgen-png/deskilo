@@ -50,9 +50,11 @@ begin
            -- #3556 (1b) — the online payment whose open claim names it: the
            -- one its member may withdraw. Null for a declared payment.
            oc.id as claim_payment_id,
-           coalesce(mem.status in ('active', 'customer') and public.payment_claim_resume_state(oc) = 'ready', false)
+           coalesce((mem.status in ('active', 'customer') or (public.former_member_is_customer(mem)
+                      and public.billing_grant_live(i.workspace_id, i.member_id))) and public.payment_claim_resume_state(oc) = 'ready', false)
              as claim_can_continue,
-           case when mem.status not in ('active', 'customer') then 'unavailable'
+           case when mem.status not in ('active', 'customer') and not (public.former_member_is_customer(mem)
+                     and public.billing_grant_live(i.workspace_id, i.member_id)) then 'unavailable'
                 else public.payment_claim_resume_state(latest_payment) end as claim_payment_state,
            -- #4140 — the declared payment waiting for the business whose
            -- claim names it: the one its member may take back

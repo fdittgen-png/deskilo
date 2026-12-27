@@ -10693,6 +10693,10 @@
   "@billingCustomerEmailInvalid": {
     "description": "the billing customers screen and editor (#4164)"
   },
+  "billingCustomerErased": "This person had their data erased when they left. They cannot be kept as a customer.",
+  "@billingCustomerErased": {
+    "description": "Why somebody who left was not kept as a customer: their data were erased with the membership."
+  },
   "billingCustomerGone": "This customer is no longer one of yours. Nothing was saved.",
   "@billingCustomerGone": {
     "description": "the billing customers screen and editor (#4164)"
@@ -10907,6 +10911,10 @@
   "billingCustomerStale": "This customer changed since you opened it. Close it and open it again; nothing was saved.",
   "@billingCustomerStale": {
     "description": "the billing customers screen and editor (#4164)"
+  },
+  "billingCustomerStillMember": "This person is still a member. They can be kept as a customer once they have left.",
+  "@billingCustomerStillMember": {
+    "description": "Why somebody was not kept as a customer: they have not left as a member yet."
   },
   "billingCustomerStreet": "Street and number",
   "@billingCustomerStreet": {

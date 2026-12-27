@@ -11875,6 +11875,12 @@ abstract class AppLocalizations {
   /// **'This does not look like an e-mail address.'**
   String get billingCustomerEmailInvalid;
 
+  /// Why somebody who left was not kept as a customer: their data were erased with the membership.
+  ///
+  /// In en, this message translates to:
+  /// **'This person had their data erased when they left. They cannot be kept as a customer.'**
+  String get billingCustomerErased;
+
   /// the billing customers screen and editor (#4164)
   ///
   /// In en, this message translates to:
@@ -12162,6 +12168,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This customer changed since you opened it. Close it and open it again; nothing was saved.'**
   String get billingCustomerStale;
+
+  /// Why somebody was not kept as a customer: they have not left as a member yet.
+  ///
+  /// In en, this message translates to:
+  /// **'This person is still a member. They can be kept as a customer once they have left.'**
+  String get billingCustomerStillMember;
 
   /// the billing customers screen and editor (#4164)
   ///

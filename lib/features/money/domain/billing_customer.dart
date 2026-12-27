@@ -237,6 +237,12 @@ enum BillingCustomerRefusalKind {
   /// Somebody has access to the customer's invoices, and nobody said whether it stays once they are a member.
   accessUnanswered,
 
+  /// Somebody who is still a member is not kept as a former one.
+  notLeft,
+
+  /// Whoever left had their data erased and is not made a customer.
+  erased,
+
   /// Anything else: shown with the screen's own sentence.
   other,
 }
