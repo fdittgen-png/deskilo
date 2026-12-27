@@ -57011,6 +57011,18 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String get sessionFeeOnConfirmScope =>
+      'Vale per tutti coloro che insegnano tramite questo fornitore';
+
+  @override
+  String get sessionFeeOnConfirmTitle =>
+      'Alla conferma di un rendiconto di questo fornitore';
+
+  @override
+  String get sessionFeeOnConfirmVat =>
+      'L’attesa è proposta perché questo fornitore ha una partita IVA: la sua fattura indica l’IVA, un documento creato dall’app no';
+
+  @override
   String get sessionFeeOpenRoster => 'Apri le presenze';
 
   @override

@@ -74698,6 +74698,18 @@
       }
     }
   },
+  "sessionFeeOnConfirmScope": "This holds for everybody who teaches through this supplier",
+  "@sessionFeeOnConfirmScope": {
+    "description": "whom the choice about the bills of a supplier is for"
+  },
+  "sessionFeeOnConfirmTitle": "When a statement of this supplier is confirmed",
+  "@sessionFeeOnConfirmTitle": {
+    "description": "above the choice, on the sheet of a fee, of whether a confirmed statement of the supplier writes a bill or waits for the invoice"
+  },
+  "sessionFeeOnConfirmVat": "Waiting is proposed because this supplier has a VAT number: their invoice states the VAT, a bill the app writes does not",
+  "@sessionFeeOnConfirmVat": {
+    "description": "why waiting for the invoice is chosen before anybody chose"
+  },
   "sessionFeeOpenRoster": "Open the attendance",
   "@sessionFeeOpenRoster": {
     "description": "button: opens the attendance of the session"

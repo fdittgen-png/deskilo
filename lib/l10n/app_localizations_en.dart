@@ -56520,6 +56520,18 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get sessionFeeOnConfirmScope =>
+      'This holds for everybody who teaches through this supplier';
+
+  @override
+  String get sessionFeeOnConfirmTitle =>
+      'When a statement of this supplier is confirmed';
+
+  @override
+  String get sessionFeeOnConfirmVat =>
+      'Waiting is proposed because this supplier has a VAT number: their invoice states the VAT, a bill the app writes does not';
+
+  @override
   String get sessionFeeOpenRoster => 'Open the attendance';
 
   @override

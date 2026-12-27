@@ -7,11 +7,13 @@ import 'package:flutter/services.dart' show FilteringTextInputFormatter;
 import '../../../core/i18n/app_format.dart';
 import '../../../core/i18n/format_controller.dart';
 import '../../../core/l10n/context_l10n.dart';
+import '../../../core/state/settled_value.dart';
 import '../../../core/ui/dropdown_field.dart';
 import '../../../core/ui/form_choice_controls.dart';
 import '../../../core/ui/form_kit.dart';
 import '../../../l10n/app_localizations.dart';
 import '../providers/session_fee_providers.dart';
+import 'session_fee_on_confirm_field.dart';
 import 'session_fee_words.dart';
 
 const _amount = 'feeAmount';
@@ -31,9 +33,13 @@ class FeeRuleTarget {
     required this.currency,
     required this.from,
     required this.services,
+    this.supplierId,
   });
 
   final String workspaceId;
+
+  /// The supplier of the engagement, whose bills the sheet asks about; null when the reader is not told.
+  final String? supplierId;
   final String engagementId;
   final String practitionerId;
   final String currency;
@@ -67,7 +73,13 @@ Future<bool> showSessionFeeRuleSheet(BuildContext context, FeeRuleTarget target,
             const [], // empty-ok: an overlap the sheet cannot see is refused by the server
       ),
       onSubmit: () async {
-        final outcome = await ref.read(sessionFeeCommandsProvider).saveRule(target.workspaceId, edit.draft());
+        final read = switch (target.supplierId) {
+          final supplier? => ref.read(feeOnConfirmProvider((workspaceId: target.workspaceId, supplierId: supplier))).settled,
+          null => null,
+        };
+        final outcome = await ref
+            .read(sessionFeeCommandsProvider)
+            .saveRule(target.workspaceId, edit.draft(onConfirm: edit.onConfirm.toSave(read)));
         refreshFees(ref.invalidate, target.workspaceId);
         return feeOutcomeText(l10n, outcome);
       },
@@ -75,6 +87,15 @@ Future<bool> showSessionFeeRuleSheet(BuildContext context, FeeRuleTarget target,
         if (edit.locked) ...edit.paid() else ...edit.open(refresh),
         const FormGap(),
         edit.lastDay(refresh),
+        if (target.supplierId case final supplier?) ...[
+          const FormGap(),
+          FeeOnConfirmField(
+            workspaceId: target.workspaceId,
+            supplierId: supplier,
+            edit: edit.onConfirm,
+            onChanged: refresh,
+          ),
+        ],
       ],
     ),
   );
@@ -109,6 +130,9 @@ class _FeeRuleEdit {
   DateTime? firstRead;
   DateTime? last;
 
+  /// The choice about the bills of the supplier.
+  late final onConfirm = FeeOnConfirmEdit(proposes: !locked);
+
   /// Whether a confirmed statement paid with the rule, which leaves its end alone to change.
   bool get locked => rule?.usedUntil != null;
 
@@ -128,8 +152,8 @@ class _FeeRuleEdit {
     return format.readAmount(raw, currency: currency, allowNegative: false).minor;
   }
 
-  /// The rule as the sheet says it.
-  SessionFeeRuleDraft draft() => SessionFeeRuleDraft(
+  /// The rule as the sheet says it, with what is kept about the bills of the supplier.
+  SessionFeeRuleDraft draft({FeeOnConfirm? onConfirm}) => SessionFeeRuleDraft(
     id: rule?.id,
     engagementId: target.engagementId,
     serviceId: service,
@@ -139,6 +163,7 @@ class _FeeRuleEdit {
     sharePoints: locked ? rule!.sharePoints : feeSharePointsOf(fields.text(_share)),
     validFrom: firstRead,
     validUntil: _shifted(last, 1),
+    onConfirm: onConfirm,
   );
 
   /// What keeps the rule from being saved beside those [held], by field.

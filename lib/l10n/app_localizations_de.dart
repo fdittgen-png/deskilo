@@ -57107,6 +57107,18 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get sessionFeeOnConfirmScope =>
+      'Das gilt für alle, die über diesen Lieferanten unterrichten';
+
+  @override
+  String get sessionFeeOnConfirmTitle =>
+      'Beim Bestätigen einer Abrechnung dieses Lieferanten';
+
+  @override
+  String get sessionFeeOnConfirmVat =>
+      'Das Warten ist vorgeschlagen, weil dieser Lieferant eine Umsatzsteuer-Identifikationsnummer hat: Seine Rechnung weist die Umsatzsteuer aus, ein Beleg der App nicht';
+
+  @override
   String get sessionFeeOpenRoster => 'Anwesenheit öffnen';
 
   @override

@@ -86338,6 +86338,24 @@ abstract class AppLocalizations {
   /// **'No statement was made for {month} yet. It lists every session the teachers gave, with its fee.'**
   String sessionFeeNoneYet(String month);
 
+  /// whom the choice about the bills of a supplier is for
+  ///
+  /// In en, this message translates to:
+  /// **'This holds for everybody who teaches through this supplier'**
+  String get sessionFeeOnConfirmScope;
+
+  /// above the choice, on the sheet of a fee, of whether a confirmed statement of the supplier writes a bill or waits for the invoice
+  ///
+  /// In en, this message translates to:
+  /// **'When a statement of this supplier is confirmed'**
+  String get sessionFeeOnConfirmTitle;
+
+  /// why waiting for the invoice is chosen before anybody chose
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting is proposed because this supplier has a VAT number: their invoice states the VAT, a bill the app writes does not'**
+  String get sessionFeeOnConfirmVat;
+
   /// button: opens the attendance of the session
   ///
   /// In en, this message translates to:

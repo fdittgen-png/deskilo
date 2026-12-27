@@ -141,11 +141,13 @@ class FeeBooks {
     required this.serviceNames,
     required this.bills,
     this.generates = _always,
+    this.hasVatNumber = _never,
     this.myPractitionerIds = _nobody,
     this.worthOf = _worthNothing,
   });
 
   static bool _always() => true;
+  static bool _never(String supplierId) => false;
   static Set<String> _nobody() => const {};
   static FeeWorth _worthNothing(String sessionId) => (minor: 0, missing: const []);
 
@@ -164,6 +166,9 @@ class FeeBooks {
 
   /// Whether a confirmed statement makes a bill (the setting), or the invoice is awaited.
   final bool Function() generates;
+
+  /// Whether the supplier with this id has a VAT number.
+  final bool Function(String supplierId) hasVatNumber;
 
   /// The practitioners the signed-in person is.
   final Set<String> Function() myPractitionerIds;

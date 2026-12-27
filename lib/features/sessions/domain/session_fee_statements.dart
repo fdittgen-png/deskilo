@@ -7,6 +7,7 @@ import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show JsonReader;
 import 'package:meta/meta.dart';
 
 import 'practitioner_engagements.dart' show EngagementKind;
+import 'session_fee_on_confirm.dart';
 import 'session_fee_rules.dart';
 import 'session_fee_worth.dart';
 
@@ -283,6 +284,7 @@ class SessionFeeStatement {
     this.invoice,
     this.differenceMinor,
     this.acceptedDifferenceMinor,
+    this.makesBill = true,
   });
 
   /// Reads a statement as every command and the desk's read answer it.
@@ -313,6 +315,7 @@ class SessionFeeStatement {
       invoice: invoice == null ? null : SessionFeeBill.fromJson(invoice),
       differenceMinor: r.intOrNull('difference_minor'),
       acceptedDifferenceMinor: r.intOrNull('accepted_difference_minor'),
+      makesBill: r.stringOr('on_confirm', FeeOnConfirm.writeBill.wire) == FeeOnConfirm.writeBill.wire,
     );
   }
 
@@ -330,6 +333,11 @@ class SessionFeeStatement {
 
   /// What a command names, so that nobody confirms lines they did not read.
   final int revision;
+
+  /// Whether confirming writes the bill, or the invoice of this supplier is awaited: the supplier's choice, or the setting of
+  /// the business.
+  final bool makesBill;
+
   final DateTime? confirmedAt;
   final List<SessionFeeLine> lines;
   final int totalMinor;
