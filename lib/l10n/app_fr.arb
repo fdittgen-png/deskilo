@@ -22152,7 +22152,6 @@
   "placeKindFloor": "Étage",
   "placeKindRoom": "Pièce",
   "placeKindSeat": "Place",
-  "placeKindTable": "Table",
   "placeNoMatch": "Aucun lieu de ce nom.",
   "placeNoPlaces": "Votre plan est encore vide. Ajoutez d’abord un étage.",
   "placeOffPlan": "N’est plus sur le plan",

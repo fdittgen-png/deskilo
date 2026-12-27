@@ -7,10 +7,6 @@
   "@placeKindRoom": {
     "description": "Kind of a place in the choice of places: a room (an office)"
   },
-  "placeKindTable": "Table",
-  "@placeKindTable": {
-    "description": "Kind of a place in the choice of places: a table (a desk)"
-  },
   "placeKindSeat": "Seat",
   "@placeKindSeat": {
     "description": "Kind of a place in the choice of places: a seat"

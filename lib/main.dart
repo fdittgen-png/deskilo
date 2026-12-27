@@ -28,7 +28,7 @@ import 'app/server_choice_app.dart';
 import 'app/session_wiring.dart';
 import 'app/setup_step_values_wiring.dart';
 import 'app/space_rental/place_rate_card.dart' show openPlaceRateCardFromApp;
-import 'app/space_rental/rentable_places.dart' show rentOutPlacesFromApp;
+import 'app/space_rental/rentable_places.dart' show planPlacesFromApp, rentOutPlacesFromApp;
 import 'app/space_rental/rented_rooms_way.dart' show openRentedRoomsFromApp;
 import 'app/space_rental/room_rate_card.dart' show openRoomRateCardFromApp;
 import 'app/take_on_wiring.dart';
@@ -164,7 +164,7 @@ Future<void> main() async {
         tillPortFromApp, // #4366
         tillDrawerPortFromApp, tseConnectionPortFromApp, dsfinvkPortFromApp, tillJournalPortFromApp, tillCommissioningPortFromApp, // #4367, #4369, #4371, #4932
         tillSessionsFromApp, // #4367
-        tillTagReaderFromApp, tillSellingPlaceFromApp, tillPassKeysFromApp, tillPassesOfferedFromApp, tillBoardPlacesFromApp, cashReasonsEditableFromApp, sessionRoomPlacesFromApp, serviceRoomKindsFromApp, serviceActivityBusinessFromApp, sessionActivityStartFromApp, serviceActivityRoomsFromApp, serviceActivityPeopleFromApp, classFilterNamesFromApp, biTeacherNamesFromApp, serviceDepositsFromApp, placeClassSpansFromApp, rosterOutboxOwnerFromApp, planClassInRoomFromApp, openRoomRateCardFromApp, openPlaceRateCardFromApp, openRentedRoomsFromApp, rentOutPlacesFromApp, // #4578, #4473, #4629, #4690, #5254
+        tillTagReaderFromApp, tillSellingPlaceFromApp, tillPassKeysFromApp, tillPassesOfferedFromApp, cashReasonsEditableFromApp, serviceRoomKindsFromApp, serviceActivityBusinessFromApp, sessionActivityStartFromApp, serviceActivityRoomsFromApp, serviceActivityPeopleFromApp, classFilterNamesFromApp, biTeacherNamesFromApp, serviceDepositsFromApp, placeClassSpansFromApp, rosterOutboxOwnerFromApp, planClassInRoomFromApp, openRoomRateCardFromApp, openPlaceRateCardFromApp, openRentedRoomsFromApp, rentOutPlacesFromApp, planPlacesFromApp, // #4578, #4473, #4629, #4690, #5254
         drawerSettingsFromApp, // #4367
         tillOfflinePortFromApp, // #4373
         tillOfflineStoreFromApp, // #4373

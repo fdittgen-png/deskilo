@@ -42688,9 +42688,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get placeKindSeat => 'Place';
 
   @override
-  String get placeKindTable => 'Table';
-
-  @override
   String get placeNoMatch => 'Aucun lieu de ce nom.';
 
   @override

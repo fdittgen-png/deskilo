@@ -12,11 +12,8 @@ import 'package:deskilo_accounting_interchange/deskilo_accounting_interchange.da
 
 import '../data/demo_money.dart';
 import '../data/einvoice_inbox_repository.dart';
-import '../data/floor_plan_repository.dart';
-import '../data/purchase_receipt_line.dart';
 import '../data/purchase_repository.dart';
 import '../data/supplier_repository.dart';
-import '../data/workspace_repository.dart';
 import 'demo_party_seed.dart';
 import 'demo_purchase_approval_seed.dart';
 import 'demo_purchase_history_seed.dart';
@@ -78,7 +75,6 @@ class DemoPurchasing {
 DemoPurchasing seedDemoPurchasing(
   DateTime now, {
   DemoMoney? money,
-  (FakeWorkspaceRepository, FakeFloorPlanRepository)? plan,
   String Function()? actor,
   String? workspaceId,
 }) {
@@ -86,10 +82,6 @@ DemoPurchasing seedDemoPurchasing(
   final inbox = FakeEInvoiceInboxRepository();
   final today = DateTime(now.year, now.month, now.day);
   final purchases = FakePurchaseRepository.demo(actor: actor, today: today, workspaceId: workspaceId);
-  // #2573 — a line names the demo space's own sites, levels and offices.
-  if (plan != null) {
-    purchases.placesOf = (ws) => demoPurchasePlaces(plan.$1, plan.$2, ws);
-  }
   if (money != null) {
     purchases.onOffset = (invoiceId, cents) =>
         demoSettleOffset(money, invoiceId, cents, now);

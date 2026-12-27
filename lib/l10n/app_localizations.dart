@@ -64950,12 +64950,6 @@ abstract class AppLocalizations {
   /// **'Seat'**
   String get placeKindSeat;
 
-  /// Kind of a place in the choice of places: a table (a desk)
-  ///
-  /// In en, this message translates to:
-  /// **'Table'**
-  String get placeKindTable;
-
   /// Shown when the search finds no place of the plan
   ///
   /// In en, this message translates to:

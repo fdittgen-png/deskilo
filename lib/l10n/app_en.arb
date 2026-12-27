@@ -56354,10 +56354,6 @@
   "@placeKindSeat": {
     "description": "Kind of a place in the choice of places: a seat"
   },
-  "placeKindTable": "Table",
-  "@placeKindTable": {
-    "description": "Kind of a place in the choice of places: a table (a desk)"
-  },
   "placeNoMatch": "No place with this name.",
   "@placeNoMatch": {
     "description": "Shown when the search finds no place of the plan"

@@ -2,9 +2,7 @@
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 
 import '../../../features/money/domain/purchase.dart';
-import 'floor_plan_repository.dart';
 import 'purchases/demo_purchase_book.dart';
-import 'workspace_repository.dart';
 
 /// A claim's receipt as the server reads it: one line, its claim, an
 /// operating cost of the space (#3794: what a member pays out of pocket for
@@ -76,35 +74,4 @@ PurchaseDetail demoDraftDetail(
     supplierNumber: corrects?.supplierNumber,
     originalDocumentId: corrects?.summary.id,
   );
-}
-
-/// #2573 — the places of [workspaceId] in the demonstration, read from its
-/// own sites and plan: the sites first, each level followed by its offices.
-List<PurchasePlace> demoPurchasePlaces(
-  FakeWorkspaceRepository workspaces,
-  FakeFloorPlanRepository plan,
-  String workspaceId,
-) => [
-  for (final s in workspaces.sites)
-    if (s.workspaceId == workspaceId)
-      PurchasePlace(kind: 'site', id: s.id, name: s.name),
-  for (final l in [
-    for (final l in plan.levels)
-      if (l.workspaceId == workspaceId) l,
-  ]..sort((a, b) => a.sortOrder.compareTo(b.sortOrder))) ...[
-    PurchasePlace(kind: 'level', id: l.id, name: l.name),
-    for (final o in plan.offices)
-      if (o.levelId == l.id)
-        PurchasePlace(kind: 'office', id: o.id, name: o.name),
-  ],
-];
-
-/// The places a line can name in the demonstration; none until the demo
-/// space hands its own over.
-mixin DemoPurchasePlaces implements PurchaseRepository {
-  List<PurchasePlace> Function(String workspaceId) placesOf = (_) => const [];
-
-  @override
-  Future<List<PurchasePlace>> fetchPlaces(String workspaceId) async =>
-      placesOf(workspaceId);
 }

@@ -42495,9 +42495,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String get placeKindSeat => 'Puesto';
 
   @override
-  String get placeKindTable => 'Mesa';
-
-  @override
   String get placeNoMatch => 'Ningún lugar con este nombre.';
 
   @override

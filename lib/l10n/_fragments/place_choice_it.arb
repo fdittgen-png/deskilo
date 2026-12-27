@@ -1,7 +1,6 @@
 {
   "placeKindFloor": "Piano",
   "placeKindRoom": "Stanza",
-  "placeKindTable": "Tavolo",
   "placeKindSeat": "Posto",
   "placeSearch": "Cercare un luogo",
   "placeNoMatch": "Nessun luogo con questo nome.",

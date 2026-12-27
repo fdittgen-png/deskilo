@@ -1,7 +1,6 @@
 {
   "placeKindFloor": "Planta",
   "placeKindRoom": "Sala",
-  "placeKindTable": "Mesa",
   "placeKindSeat": "Puesto",
   "placeSearch": "Buscar un lugar",
   "placeNoMatch": "Ningún lugar con este nombre.",

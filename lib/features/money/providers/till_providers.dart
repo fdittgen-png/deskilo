@@ -2,7 +2,6 @@
 import 'package:flutter/widgets.dart' show SizedBox, ValueChanged, Widget;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../core/devices/device_board.dart' show TillBoardPlace;
 import '../../../core/ids/request_id.dart';
 import '../domain/counter_receipt_document.dart';
 import '../domain/counter_till.dart';
@@ -27,10 +26,6 @@ final tillPassKeysProvider = Provider.family<List<TillKey>, String>((ref, worksp
 
 /// #4578 -- whether a till layout may hold the studio's passes: the editor offers the tile only then (the app composes it).
 final tillPassesOfferedProvider = Provider<bool>((ref) => false);
-
-/// #4473 -- the places of the business a seat display may show (levels, rooms, desks and seats, each named by its path
-/// on the plan). The app composes it from the floor plan (tillBoardPlacesFromApp); none until it does.
-final tillBoardPlacesProvider = FutureProvider<List<TillBoardPlace>>((ref) async => const [], name: 'tillBoardPlacesProvider');
 
 /// #4476 -- the till's copies of a receipt: the till port itself where it prints them, null where it does not.
 final tillCopyPortProvider = Provider<TillCopyPort?>((ref) => switch (ref.watch(tillPortProvider)) {

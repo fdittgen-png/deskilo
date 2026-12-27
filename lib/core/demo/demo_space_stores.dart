@@ -358,7 +358,6 @@ DemoSpaceStores _home(DemoFixture fixture, _Orders orders) {
   final buying = seedDemoPurchasing(
     now,
     money: fixture.money,
-    plan: (fixture.workspaces, fixture.floorPlan),
     actor: () => fixture.activeMemberId,
     workspaceId: demoFirstSpaceId,
   );

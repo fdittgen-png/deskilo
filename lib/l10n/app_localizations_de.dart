@@ -42637,9 +42637,6 @@ class AppLocalizationsDe extends AppLocalizations {
   String get placeKindSeat => 'Platz';
 
   @override
-  String get placeKindTable => 'Tisch';
-
-  @override
   String get placeNoMatch => 'Nichts im Plan heißt so.';
 
   @override

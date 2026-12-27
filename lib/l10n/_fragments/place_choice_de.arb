@@ -1,7 +1,6 @@
 {
   "placeKindFloor": "Etage",
   "placeKindRoom": "Raum",
-  "placeKindTable": "Tisch",
   "placeKindSeat": "Platz",
   "placeSearch": "Im Plan suchen",
   "placeNoMatch": "Nichts im Plan heißt so.",

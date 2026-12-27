@@ -42580,9 +42580,6 @@ class AppLocalizationsIt extends AppLocalizations {
   String get placeKindSeat => 'Posto';
 
   @override
-  String get placeKindTable => 'Tavolo';
-
-  @override
   String get placeNoMatch => 'Nessun luogo con questo nome.';
 
   @override

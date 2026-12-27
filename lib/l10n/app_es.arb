@@ -22152,7 +22152,6 @@
   "placeKindFloor": "Planta",
   "placeKindRoom": "Sala",
   "placeKindSeat": "Puesto",
-  "placeKindTable": "Mesa",
   "placeNoMatch": "Ningún lugar con este nombre.",
   "placeNoPlaces": "Su plano todavía está vacío. Añada primero una planta.",
   "placeOffPlan": "Ya no está en el plano",

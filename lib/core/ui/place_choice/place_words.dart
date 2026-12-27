@@ -9,7 +9,7 @@ String placeKindWord(AppLocalizations l10n, PlaceKind kind) => switch (kind) {
   PlaceKind.site => l10n.stockPlaceKindSite,
   PlaceKind.level => l10n.placeKindFloor,
   PlaceKind.office => l10n.placeKindRoom,
-  PlaceKind.desk => l10n.placeKindTable,
+  PlaceKind.desk => l10n.decorTable,
   PlaceKind.seat => l10n.placeKindSeat,
   PlaceKind.unknown => '',
 };

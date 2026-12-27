@@ -90,14 +90,6 @@ final supplierCreditsProvider = FutureProvider.autoDispose
       name: 'supplierCreditsProvider',
     );
 
-/// #2573 — the sites, levels and offices a purchase line can name.
-final purchasePlacesProvider = FutureProvider.autoDispose
-    .family<List<PurchasePlace>, String>(
-      (ref, workspaceId) =>
-          ref.watch(purchaseRepositoryProvider).fetchPlaces(workspaceId),
-      name: 'purchasePlacesProvider',
-    );
-
 /// The exchange rate recorded with a purchase in another currency than the
 /// space's; null when none is.
 final purchaseExchangeRateProvider = FutureProvider.autoDispose

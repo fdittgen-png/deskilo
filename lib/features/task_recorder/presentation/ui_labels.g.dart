@@ -12390,7 +12390,6 @@ Map<String, _Getter> _part18() => {
   'permManagePay': (l) => l.permManagePay,
   'permReadClientRecords': (l) => l.permReadClientRecords,
   'permRecordProjectTime': (l) => l.permRecordProjectTime,
-  'placeKindTable': (l) => l.placeKindTable,
   'planNowButton': (l) => l.planNowButton,
   'planStartNow': (l) => l.planStartNow,
   'policyAllowPastTitle': (l) => l.policyAllowPastTitle,

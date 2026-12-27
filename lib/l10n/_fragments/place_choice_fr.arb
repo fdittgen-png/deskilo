@@ -1,7 +1,6 @@
 {
   "placeKindFloor": "Étage",
   "placeKindRoom": "Pièce",
-  "placeKindTable": "Table",
   "placeKindSeat": "Place",
   "placeSearch": "Rechercher un lieu",
   "placeNoMatch": "Aucun lieu de ce nom.",
