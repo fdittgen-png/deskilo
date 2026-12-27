@@ -79563,6 +79563,18 @@ abstract class AppLocalizations {
   /// **'The role was not saved.'**
   String get roleEditorSaveFailed;
 
+  /// the button that ends the role
+  ///
+  /// In en, this message translates to:
+  /// **'End role'**
+  String get roleEndConfirm;
+
+  /// the title of the task that ends one role of a person; role is customer, teacher, supplier or another word
+  ///
+  /// In en, this message translates to:
+  /// **'{role, select, customer{{name} stops being a customer} teacher{{name} stops being a teacher} supplier{{name} stops being a supplier} other{A role of {name} ends}}'**
+  String roleEndTitle(String name, String role);
+
   /// #2085 giving roles: roleGiveFailed
   ///
   /// In en, this message translates to:
@@ -79652,6 +79664,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Read-only: these are the permissions each role holds. Your role is highlighted.'**
   String get rolesIntroReadOnly;
+
+  /// under a teacher in the list of roles that stay: how many planned classes they still give, never zero
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} class ahead} other{{count} classes ahead}}'**
+  String rolesLeftClasses(int count);
+
+  /// the planned classes of a teacher could not be read
+  ///
+  /// In en, this message translates to:
+  /// **'The classes ahead could not be read.'**
+  String get rolesLeftClassesUnread;
+
+  /// under the lead: each role in the list has a box
+  ///
+  /// In en, this message translates to:
+  /// **'Tick a role to end it today too.'**
+  String get rolesLeftHint;
+
+  /// before a role ends: over the list of the other roles the person keeps
+  ///
+  /// In en, this message translates to:
+  /// **'{name} stays here as:'**
+  String rolesLeftLead(String name);
+
+  /// under a role that should have ended and did not
+  ///
+  /// In en, this message translates to:
+  /// **'Not ended yet'**
+  String get rolesLeftNotEnded;
+
+  /// several roles were ended and some failed; the button tries those again
+  ///
+  /// In en, this message translates to:
+  /// **'Not every role was ended. What went through stays. Try again for the rest.'**
+  String get rolesLeftRetry;
+
+  /// before a role ends: a list of roles could not be read
+  ///
+  /// In en, this message translates to:
+  /// **'Not every role could be read. More may stay than is named here.'**
+  String get rolesLeftUnread;
 
   /// #1528 the roles of a space: rolesOfSpaceAdd
   ///

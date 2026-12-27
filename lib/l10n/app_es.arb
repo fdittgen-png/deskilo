@@ -27444,6 +27444,8 @@
   "@roleEditorSaveFailed": {
     "description": "#1528 the roles of a space: roleEditorSaveFailed"
   },
+  "roleEndConfirm": "Terminar el rol",
+  "roleEndTitle": "{role, select, customer{{name} deja de ser cliente} teacher{{name} deja de dar clases} supplier{{name} deja de ser proveedor} other{Termina un rol de {name}}}",
   "roleGiveFailed": "El rol no se asignó.",
   "@roleGiveFailed": {
     "description": "#2085 giving roles: roleGiveFailed"
@@ -27501,6 +27503,13 @@
   "@rolesIntroReadOnly": {
     "description": "Roles screen intro for non-editors (#513)"
   },
+  "rolesLeftClasses": "{count, plural, one{{count} clase prevista} other{{count} clases previstas}}",
+  "rolesLeftClassesUnread": "No se pudieron leer las clases previstas.",
+  "rolesLeftHint": "Marque un rol para terminarlo hoy también.",
+  "rolesLeftLead": "{name} sigue aquí como:",
+  "rolesLeftNotEnded": "Aún no terminado",
+  "rolesLeftRetry": "No se terminaron todos los roles. Lo que se hizo se mantiene. Inténtelo de nuevo con el resto.",
+  "rolesLeftUnread": "No se pudieron leer todos los roles. Puede quedar más de lo que se indica aquí.",
   "rolesOfSpaceAdd": "Añadir un rol",
   "@rolesOfSpaceAdd": {
     "description": "#1528 the roles of a space: rolesOfSpaceAdd"

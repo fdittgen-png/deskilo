@@ -17,6 +17,7 @@ import '../../../core/i18n/format_controller.dart';
 import '../../../core/i18n/week_start.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/l10n/lexicon.dart';
+import '../../../core/parties/roles_left_seam.dart';
 import '../../../core/privacy/recording_providers.dart';
 import '../../../core/state/settled_value.dart';
 import '../../../core/text/collation.dart';
@@ -308,9 +309,21 @@ class _Practitioners extends ConsumerWidget {
     final retired = [for (final p in all) if (p.retired) p];
     if (all.isEmpty) return Text(l10n.sessionPractitionersEmpty, key: const ValueKey('session-practitioners-none'));
     Future<void> retire(SessionPractitioner p, {required bool retired}) async {
+      final member = retired ? p.memberId : null;
+      final left = member == null
+          ? null
+          : ref.read(rolesLeftProvider)?.call(
+              context,
+              holder: (workspaceId: workspaceId, personId: member, name: p.displayName),
+              ending: PersonRole.teacher,
+              recordId: p.id,
+            );
+      if (left != null && !await left.ask()) return;
+      if (!context.mounted) return;
       final problem =
           await ref.read(sessionResourceCommandsProvider).setPractitionerRetired(workspaceId, p.id, retired: retired);
       if (context.mounted) _Editor.done(context, ref, workspaceId, problem);
+      if (problem == null) await left?.endTicked();
     }
 
     return SessionSetupGrid(

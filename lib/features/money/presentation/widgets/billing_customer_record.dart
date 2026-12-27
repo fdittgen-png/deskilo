@@ -8,16 +8,17 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../../core/failure/app_failure.dart';
 import '../../../../core/i18n/app_format.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/navigation/feature_sheets.dart';
+import '../../../../core/parties/roles_left_seam.dart';
 import '../../../../core/privacy/recording_providers.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/time/clock.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/form_kit.dart';
-import '../../../../core/ui/open_modal.dart';
 import '../../domain/billing_customer.dart';
 import '../../domain/billing_party_link.dart';
 import '../../domain/linked_details.dart';
@@ -67,32 +68,21 @@ class BillingCustomerRecord extends ConsumerWidget {
   /// Archives the customer ([archived] true) after asking, or takes it back; the list is read again either way.
   Future<void> _archive(BuildContext context, WidgetRef ref, bool archived) async {
     final l10n = context.l10n;
-    if (archived) {
-      final sure = await showAppDialog<bool>(
-        context: context,
-        builder: (context) => AlertDialog(
-          title: Text(l10n.billingCustomerArchive),
-          content: Text(l10n.billingCustomerArchiveAsk(customer.displayName)),
-          actions: [
-            TextButton(
-              key: const ValueKey('billing-customer-archive-keep'),
-              onPressed: () => Navigator.of(context).pop(false),
-              child: Text(l10n.commonCancel),
-            ),
-            FilledButton(
-              key: const ValueKey('billing-customer-archive-confirm'),
-              onPressed: () => Navigator.of(context).pop(true),
-              child: Text(l10n.billingCustomerArchive),
-            ),
-          ],
-        ),
-      );
-      if (sure != true || !context.mounted) return;
-    }
-    final outcome = await ref.read(billingCustomerCommandProvider).archive(workspaceId, customer, archived: archived);
+    final left = archived
+        ? ref.read(rolesLeftProvider)?.call(
+            context,
+            holder: (workspaceId: workspaceId, personId: customer.subjectId, name: customer.displayName),
+            ending: PersonRole.customer,
+          )
+        : null;
+    if (left != null && !await left.ask(explains: l10n.billingCustomerArchiveAsk(customer.displayName))) return;
     if (!context.mounted) return;
-    ref.invalidate(billingCustomersProvider(workspaceId));
-    if (billingCustomerProblemText(l10n, outcome) case final problem?) AppSnack.error(context, problem);
+    final outcome = await ref.read(billingCustomerCommandProvider).archive(workspaceId, customer, archived: archived);
+    if (context.mounted) {
+      ref.invalidate(billingCustomersProvider(workspaceId));
+      if (billingCustomerProblemText(l10n, outcome) case final problem?) AppSnack.error(context, problem);
+    }
+    if (outcome is CommandDone) await left?.endTicked();
   }
 
   /// Saves the details [taken] from the linked business in the customer, at the revision it was read; the list is read

@@ -51822,6 +51822,20 @@ class AppLocalizationsEn extends AppLocalizations {
   String get roleEditorSaveFailed => 'The role was not saved.';
 
   @override
+  String get roleEndConfirm => 'End role';
+
+  @override
+  String roleEndTitle(String name, String role) {
+    String _temp0 = intl.Intl.selectLogic(role, {
+      'customer': '$name stops being a customer',
+      'teacher': '$name stops being a teacher',
+      'supplier': '$name stops being a supplier',
+      'other': 'A role of $name ends',
+    });
+    return '$_temp0';
+  }
+
+  @override
   String get roleGiveFailed => 'The role was not given.';
 
   @override
@@ -51870,6 +51884,39 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get rolesIntroReadOnly =>
       'Read-only: these are the permissions each role holds. Your role is highlighted.';
+
+  @override
+  String rolesLeftClasses(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count classes ahead',
+      one: '$count class ahead',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get rolesLeftClassesUnread => 'The classes ahead could not be read.';
+
+  @override
+  String get rolesLeftHint => 'Tick a role to end it today too.';
+
+  @override
+  String rolesLeftLead(String name) {
+    return '$name stays here as:';
+  }
+
+  @override
+  String get rolesLeftNotEnded => 'Not ended yet';
+
+  @override
+  String get rolesLeftRetry =>
+      'Not every role was ended. What went through stays. Try again for the rest.';
+
+  @override
+  String get rolesLeftUnread =>
+      'Not every role could be read. More may stay than is named here.';
 
   @override
   String get rolesOfSpaceAdd => 'Add a role';

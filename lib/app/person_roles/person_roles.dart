@@ -38,6 +38,7 @@ class PersonRoles {
     required this.employment,
     required this.suppliers,
     required this.failed,
+    required this.reading,
     required this.mayTeach,
     required this.mayEmploy,
     required this.maySupply,
@@ -64,6 +65,9 @@ class PersonRoles {
 
   /// The reads that failed, each with its error: said on the page, never taken for a missing role.
   final List<(ProviderOrFamily, Object)> failed;
+
+  /// Whether something is still being read, and a role may be missing for that alone.
+  final bool reading;
 
   /// Whether the reader may make the person a teacher, employ them or make them a supplier now.
   final bool mayTeach;
@@ -102,6 +106,7 @@ class _RolesRead {
   final WidgetRef ref;
   final PersonKey who;
   final failed = <(ProviderOrFamily, Object)>[];
+  bool _reading = false;
 
   late final bool _keep = ref.watch(keepsShownPeopleProvider);
   late final Set<WorkspacePermission> _rights = ref.watch(myPermissionsProvider);
@@ -111,6 +116,7 @@ class _RolesRead {
   T? _read<T>(ProviderOrFamily provider, AsyncValue<T> value) {
     // #4414 kept: the section says it, through the shared banner
     if (value.hasError && !value.isLoading) failed.add((provider, value.error!));
+    if (value.settled == null && value.isLoading) _reading = true;
     return value.settled;
   }
 
@@ -162,7 +168,8 @@ class _RolesRead {
 
   /// All of it, with what the reader may add. Names are invented while the app is filmed: nobody gets a role by one.
   PersonRoles roles() {
-    final member = ref.watch(workspaceMembersProvider).settled?.where((m) => m.id == who.personId).firstOrNull;
+    final members = _read(workspaceMembersProvider, ref.watch(workspaceMembersProvider));
+    final member = members?.where((m) => m.id == who.personId).firstOrNull;
     final party = _party();
     final facts = _facts(member);
     final all = _teachers();
@@ -181,6 +188,7 @@ class _RolesRead {
       employment: employment,
       suppliers: suppliers.mine,
       failed: failed,
+      reading: _reading,
       // the server links a teacher to an active member only, and one member is one teacher
       mayTeach: adds && present && member.status == MemberStatus.active && all != null && teachers.isEmpty &&
           _rights.contains(WorkspacePermission.manageMembers),

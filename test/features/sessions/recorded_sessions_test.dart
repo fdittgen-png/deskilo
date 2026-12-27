@@ -328,6 +328,10 @@ void main() {
     expect(find.byKey(const ValueKey('session-practitioner-name')), findsNothing);
 
     await tester.tap(find.byKey(const ValueKey('session-practitioner-retire-p-ana')));
+    await tester.pumpAndSettle();
+    if (find.byKey(const ValueKey('end-role-confirm')).evaluate().isNotEmpty) {
+      await tester.tap(find.byKey(const ValueKey('end-role-confirm')));
+    }
     await tester.pump(const Duration(milliseconds: 300));
     final kept = await resources.practitioners('ws-1');
     expect(kept.singleWhere((p) => p.id == 'p-ana'), isA<SessionPractitioner>()

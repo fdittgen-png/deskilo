@@ -68489,6 +68489,22 @@
   "@roleEditorSaveFailed": {
     "description": "#1528 the roles of a space: roleEditorSaveFailed"
   },
+  "roleEndConfirm": "End role",
+  "@roleEndConfirm": {
+    "description": "the button that ends the role"
+  },
+  "roleEndTitle": "{role, select, customer{{name} stops being a customer} teacher{{name} stops being a teacher} supplier{{name} stops being a supplier} other{A role of {name} ends}}",
+  "@roleEndTitle": {
+    "description": "the title of the task that ends one role of a person; role is customer, teacher, supplier or another word",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "role": {
+        "type": "String"
+      }
+    }
+  },
   "roleGiveFailed": "The role was not given.",
   "@roleGiveFailed": {
     "description": "#2085 giving roles: roleGiveFailed"
@@ -68548,6 +68564,44 @@
   "rolesIntroReadOnly": "Read-only: these are the permissions each role holds. Your role is highlighted.",
   "@rolesIntroReadOnly": {
     "description": "Roles screen intro for non-editors (#513)"
+  },
+  "rolesLeftClasses": "{count, plural, one{{count} class ahead} other{{count} classes ahead}}",
+  "@rolesLeftClasses": {
+    "description": "under a teacher in the list of roles that stay: how many planned classes they still give, never zero",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "rolesLeftClassesUnread": "The classes ahead could not be read.",
+  "@rolesLeftClassesUnread": {
+    "description": "the planned classes of a teacher could not be read"
+  },
+  "rolesLeftHint": "Tick a role to end it today too.",
+  "@rolesLeftHint": {
+    "description": "under the lead: each role in the list has a box"
+  },
+  "rolesLeftLead": "{name} stays here as:",
+  "@rolesLeftLead": {
+    "description": "before a role ends: over the list of the other roles the person keeps",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "rolesLeftNotEnded": "Not ended yet",
+  "@rolesLeftNotEnded": {
+    "description": "under a role that should have ended and did not"
+  },
+  "rolesLeftRetry": "Not every role was ended. What went through stays. Try again for the rest.",
+  "@rolesLeftRetry": {
+    "description": "several roles were ended and some failed; the button tries those again"
+  },
+  "rolesLeftUnread": "Not every role could be read. More may stay than is named here.",
+  "@rolesLeftUnread": {
+    "description": "before a role ends: a list of roles could not be read"
   },
   "rolesOfSpaceAdd": "Add a role",
   "@rolesOfSpaceAdd": {
