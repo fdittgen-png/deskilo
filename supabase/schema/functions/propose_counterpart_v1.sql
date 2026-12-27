@@ -80,6 +80,10 @@ begin
   v_digest := encode(sha256(convert_to(v_terms::text, 'UTF8')), 'hex');
   v_seller := case when p_kind = 'purchase_order' then p_partner_id else p_workspace_id end;
   v_buyer := case when p_kind = 'purchase_order' then p_workspace_id else p_partner_id end;
+  select * into v_row from public.interworkspace_orders o where o.state = 'linked' and o.automatic and o.proposed_request_id = p_request_id
+     and (o.workspace_id, o.buyer_workspace_id, o.document_revision) = (v_seller, v_buyer, p_revision)
+     and p_document_id = case p_kind when 'quote' then o.quote_id when 'sales_order' then o.sales_order_id else o.purchase_order_id end;
+  if v_row.id is not null then return jsonb_build_object('id', v_row.id, 'state', v_row.state, 'version', v_row.version); end if;
   if exists (select 1 from public.interworkspace_orders o where o.state = 'linked'
                 and p_document_id = case p_kind when 'quote' then o.quote_id when 'sales_order' then o.sales_order_id else o.purchase_order_id end) then
     raise exception 'the document already has its counterpart' using errcode = 'DKQ20', detail = 'answered';
@@ -97,6 +101,7 @@ begin
     values (v_seller, v_buyer, v_pair.billing_link_id, v_pair.party_link_id, p_kind,
       v_quote.id, v_sale.id, v_purchase.id, p_revision, v_terms, v_digest, v_me, p_request_id)
     returning * into v_row;
+    v_row := public.interworkspace_take_over(v_row.id, null);
   elsif v_row.state <> 'proposed' or v_row.document_revision <> p_revision or v_row.digest <> v_digest
         or v_row.billing_link_id <> v_pair.billing_link_id or v_row.party_link_id <> v_pair.party_link_id then
     update public.interworkspace_orders o set
@@ -106,6 +111,7 @@ begin
       billing_link_id = v_pair.billing_link_id, party_link_id = v_pair.party_link_id, proposed_by = v_me, proposed_at = now(),
       proposed_request_id = p_request_id, answered_by = null, answered_at = null, answered_request_id = null
      where o.id = v_row.id returning * into v_row;
+    v_row := public.interworkspace_take_over(v_row.id, null);
   end if;
   return jsonb_build_object('id', v_row.id, 'state', v_row.state, 'version', v_row.version);
 end;

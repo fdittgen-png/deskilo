@@ -17040,9 +17040,70 @@
   "@counterpartAddItem": {
     "description": "a line of a quote or an order that a linked supplier sent, and the item of this business it stands for; the button that makes the item"
   },
+  "counterpartAgreedDraft": "You accepted this change. It stands in the draft of your sales order and counts once somebody confirms it.",
+  "@counterpartAgreedDraft": {
+    "description": "how the two documents of an order shared with a linked business stand, and the answers to a change of it"
+  },
+  "counterpartAgreedThere": "{business} accepted your change and has still to confirm its order.",
+  "@counterpartAgreedThere": {
+    "description": "how the two documents of an order shared with a linked business stand, and the answers to a change of it",
+    "placeholders": {
+      "business": {
+        "type": "String"
+      }
+    }
+  },
   "counterpartAskChange": "Ask for a change",
   "@counterpartAskChange": {
     "description": "a quote or an order that a linked business sent to this one, waiting for an answer"
+  },
+  "counterpartAskReason": "{business} writes: {reason}",
+  "@counterpartAskReason": {
+    "description": "how the two documents of an order shared with a linked business stand, and the answers to a change of it",
+    "placeholders": {
+      "business": {
+        "type": "String"
+      },
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "counterpartAskReasonOurs": "Your reason: {reason}",
+  "@counterpartAskReasonOurs": {
+    "description": "how the two documents of an order shared with a linked business stand, and the answers to a change of it",
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "counterpartAskThemToCancel": "Ask {business} to cancel too",
+  "@counterpartAskThemToCancel": {
+    "description": "how the two documents of an order shared with a linked business stand, and the answers to a change of it",
+    "placeholders": {
+      "business": {
+        "type": "String"
+      }
+    }
+  },
+  "counterpartAskedCancel": "You cancelled yours and asked {business} to do the same.",
+  "@counterpartAskedCancel": {
+    "description": "how the two documents of an order shared with a linked business stand, and the answers to a change of it",
+    "placeholders": {
+      "business": {
+        "type": "String"
+      }
+    }
+  },
+  "counterpartAsksCancel": "{business} cancelled its order and asks you to cancel yours.",
+  "@counterpartAsksCancel": {
+    "description": "how the two documents of an order shared with a linked business stand, and the answers to a change of it",
+    "placeholders": {
+      "business": {
+        "type": "String"
+      }
+    }
   },
   "counterpartBeingChanged": "{business} is changing this. It comes again as a new version.",
   "@counterpartBeingChanged": {
@@ -17052,6 +17113,14 @@
         "type": "String"
       }
     }
+  },
+  "counterpartCancelMine": "Cancel my order too",
+  "@counterpartCancelMine": {
+    "description": "how the two documents of an order shared with a linked business stand, and the answers to a change of it"
+  },
+  "counterpartCancelledDocument": "Cancelled",
+  "@counterpartCancelledDocument": {
+    "description": "how the two documents of an order shared with a linked business stand, and the answers to a change of it"
   },
   "counterpartChangeOrder": "Settle this with {business}, then send it again.",
   "@counterpartChangeOrder": {
@@ -17071,11 +17140,81 @@
       }
     }
   },
+  "counterpartDiffersBilled": "The two documents differ: a bill already charges the purchase order, so it did not take the change.",
+  "@counterpartDiffersBilled": {
+    "description": "how the two documents of an order shared with a linked business stand, and the answers to a change of it"
+  },
+  "counterpartDiffersCancelled": "One of the two documents is cancelled, the other is not.",
+  "@counterpartDiffersCancelled": {
+    "description": "how the two documents of an order shared with a linked business stand, and the answers to a change of it"
+  },
+  "counterpartDiffersClosed": "The two documents differ: the purchase order is closed and takes no change any more.",
+  "@counterpartDiffersClosed": {
+    "description": "how the two documents of an order shared with a linked business stand, and the answers to a change of it"
+  },
+  "counterpartDiffersCurrency": "The two documents are in different currencies. Settle this with {business}.",
+  "@counterpartDiffersCurrency": {
+    "description": "how the two documents of an order shared with a linked business stand, and the answers to a change of it",
+    "placeholders": {
+      "business": {
+        "type": "String"
+      }
+    }
+  },
+  "counterpartDiffersDelivered": "The two documents differ: goods of the sales order have been delivered, so it stays.",
+  "@counterpartDiffersDelivered": {
+    "description": "how the two documents of an order shared with a linked business stand, and the answers to a change of it"
+  },
+  "counterpartDiffersInvoiced": "The two documents differ: the sales order is invoiced, so it stays.",
+  "@counterpartDiffersInvoiced": {
+    "description": "how the two documents of an order shared with a linked business stand, and the answers to a change of it"
+  },
+  "counterpartDiffersPrice": "The two documents differ: a line of the sales order has no price in whole cents.",
+  "@counterpartDiffersPrice": {
+    "description": "how the two documents of an order shared with a linked business stand, and the answers to a change of it"
+  },
+  "counterpartDiffersReceived": "The two documents differ: goods of the purchase order have arrived, so it did not take the change.",
+  "@counterpartDiffersReceived": {
+    "description": "how the two documents of an order shared with a linked business stand, and the answers to a change of it"
+  },
+  "counterpartDiffersSending": "The two documents differ: an e-mail of the purchase order was on its way, so it did not take the change.",
+  "@counterpartDiffersSending": {
+    "description": "how the two documents of an order shared with a linked business stand, and the answers to a change of it"
+  },
+  "counterpartDiffersTerms": "The two documents differ.",
+  "@counterpartDiffersTerms": {
+    "description": "how the two documents of an order shared with a linked business stand, and the answers to a change of it"
+  },
+  "counterpartEmailUnderWay": "An e-mail of this order is still on its way. Wait until it has arrived or failed, then press again.",
+  "@counterpartEmailUnderWay": {
+    "description": "how the two documents of an order shared with a linked business stand, and the answers to a change of it"
+  },
   "counterpartEnded": "The link with {business} has ended. This document stays as it is.",
   "@counterpartEnded": {
     "description": "the card of an order shared with a linked business, on its quote, sales order or purchase order",
     "placeholders": {
       "business": {
+        "type": "String"
+      }
+    }
+  },
+  "counterpartHeldBill": "It is about line {line}, on the bill {bill}.",
+  "@counterpartHeldBill": {
+    "description": "how the two documents of an order shared with a linked business stand, and the answers to a change of it",
+    "placeholders": {
+      "line": {
+        "type": "String"
+      },
+      "bill": {
+        "type": "String"
+      }
+    }
+  },
+  "counterpartHeldLine": "It is about line {line}.",
+  "@counterpartHeldLine": {
+    "description": "how the two documents of an order shared with a linked business stand, and the answers to a change of it",
+    "placeholders": {
+      "line": {
         "type": "String"
       }
     }
@@ -17152,6 +17291,10 @@
       }
     }
   },
+  "counterpartMine": "My document",
+  "@counterpartMine": {
+    "description": "how the two documents of an order shared with a linked business stand, and the answers to a change of it"
+  },
   "counterpartNet": "{amount} net",
   "@counterpartNet": {
     "description": "a quote or an order that a linked business sent to this one, waiting for an answer; an amount without VAT; amount arrives formatted",
@@ -17227,6 +17370,10 @@
       }
     }
   },
+  "counterpartPriceOpen": "Price not stated yet",
+  "@counterpartPriceOpen": {
+    "description": "how the two documents of an order shared with a linked business stand, and the answers to a change of it"
+  },
   "counterpartProposalsTitle": "Sent by linked businesses",
   "@counterpartProposalsTitle": {
     "description": "the heading above what linked businesses have sent and nobody has answered, on top of the list of orders"
@@ -17263,9 +17410,47 @@
   "@counterpartReasonMissing": {
     "description": "a quote or an order that a linked business sent to this one, waiting for an answer"
   },
+  "counterpartReasonShown": "{business} reads the reason you type here.",
+  "@counterpartReasonShown": {
+    "description": "a change a business asks of an order it shares with a linked business, and who reads the reason of a cancellation",
+    "placeholders": {
+      "business": {
+        "type": "String"
+      }
+    }
+  },
+  "counterpartReasonWhy": "Your reason",
+  "@counterpartReasonWhy": {
+    "description": "how the two documents of an order shared with a linked business stand, and the answers to a change of it"
+  },
+  "counterpartReasonWhyHint": "{business} reads your reason. Your order stays as it is.",
+  "@counterpartReasonWhyHint": {
+    "description": "how the two documents of an order shared with a linked business stand, and the answers to a change of it",
+    "placeholders": {
+      "business": {
+        "type": "String"
+      }
+    }
+  },
+  "counterpartReasonWhyMissing": "Write a reason.",
+  "@counterpartReasonWhyMissing": {
+    "description": "how the two documents of an order shared with a linked business stand, and the answers to a change of it"
+  },
   "counterpartRefused": "This was not done. Nothing changed.",
   "@counterpartRefused": {
     "description": "the card of an order shared with a linked business, on its quote, sales order or purchase order"
+  },
+  "counterpartRefusedOurs": "{business} refused your last change: {reason}",
+  "@counterpartRefusedOurs": {
+    "description": "how the two documents of an order shared with a linked business stand, and the answers to a change of it",
+    "placeholders": {
+      "business": {
+        "type": "String"
+      },
+      "reason": {
+        "type": "String"
+      }
+    }
   },
   "counterpartReturned": "Sent back to {business}.",
   "@counterpartReturned": {
@@ -17318,6 +17503,10 @@
   "@counterpartSendHintSeveral": {
     "description": "the card of an order shared with a linked business, on its quote, sales order or purchase order, for a customer or supplier linked with several businesses"
   },
+  "counterpartSendMine": "Send mine",
+  "@counterpartSendMine": {
+    "description": "how the two documents of an order shared with a linked business stand, and the answers to a change of it"
+  },
   "counterpartSendNew": "Send the new version",
   "@counterpartSendNew": {
     "description": "the card of an order shared with a linked business, on its quote, sales order or purchase order"
@@ -17342,6 +17531,44 @@
         "type": "String"
       }
     }
+  },
+  "counterpartSyncAgreed": "Both documents say the same.",
+  "@counterpartSyncAgreed": {
+    "description": "how the two documents of an order shared with a linked business stand, and the answers to a change of it"
+  },
+  "counterpartSyncAsksUs": "{business} asks for a change and waits for your answer.",
+  "@counterpartSyncAsksUs": {
+    "description": "how the two documents of an order shared with a linked business stand, and the answers to a change of it",
+    "placeholders": {
+      "business": {
+        "type": "String"
+      }
+    }
+  },
+  "counterpartSyncWaits": "Your change waits for the answer of {business}.",
+  "@counterpartSyncWaits": {
+    "description": "how the two documents of an order shared with a linked business stand, and the answers to a change of it",
+    "placeholders": {
+      "business": {
+        "type": "String"
+      }
+    }
+  },
+  "counterpartTakeBuys": "Your purchase order is changed at once.",
+  "@counterpartTakeBuys": {
+    "description": "how the two documents of an order shared with a linked business stand, and the answers to a change of it"
+  },
+  "counterpartTakeSells": "This makes a changed draft of your sales order. It counts once somebody confirms the draft.",
+  "@counterpartTakeSells": {
+    "description": "how the two documents of an order shared with a linked business stand, and the answers to a change of it"
+  },
+  "counterpartTakeTheirs": "Take theirs",
+  "@counterpartTakeTheirs": {
+    "description": "how the two documents of an order shared with a linked business stand, and the answers to a change of it"
+  },
+  "counterpartTakenByItself": "Taken over by itself.",
+  "@counterpartTakenByItself": {
+    "description": "how the two documents of an order shared with a linked business stand, and the answers to a change of it"
   },
   "counterpartTitle": "With {business}",
   "@counterpartTitle": {
@@ -17438,6 +17665,73 @@
         "type": "String"
       }
     }
+  },
+  "counterpartWish": "Ask for a change",
+  "@counterpartWish": {
+    "description": "a change a business asks of an order it shares with a linked business, and who reads the reason of a cancellation"
+  },
+  "counterpartWishArrivedMore": "Not less than what has arrived: {arrived}.",
+  "@counterpartWishArrivedMore": {
+    "description": "why a quantity cannot be asked for; arrived is what came of the line, formatted with its unit",
+    "placeholders": {
+      "arrived": {
+        "type": "String"
+      }
+    }
+  },
+  "counterpartWishDay": "Wanted by",
+  "@counterpartWishDay": {
+    "description": "a change a business asks of an order it shares with a linked business, and who reads the reason of a cancellation"
+  },
+  "counterpartWishHint": "Your order stays as it is until {business} confirms the change. The prices come from {business}.",
+  "@counterpartWishHint": {
+    "description": "a change a business asks of an order it shares with a linked business, and who reads the reason of a cancellation",
+    "placeholders": {
+      "business": {
+        "type": "String"
+      }
+    }
+  },
+  "counterpartWishKeep": "Keep the line",
+  "@counterpartWishKeep": {
+    "description": "a change a business asks of an order it shares with a linked business, and who reads the reason of a cancellation"
+  },
+  "counterpartWishNoLines": "At least one line stays. To give up the whole order, cancel it.",
+  "@counterpartWishNoLines": {
+    "description": "a change a business asks of an order it shares with a linked business, and who reads the reason of a cancellation"
+  },
+  "counterpartWishNothing": "Change a quantity, a line or the day first.",
+  "@counterpartWishNothing": {
+    "description": "a change a business asks of an order it shares with a linked business, and who reads the reason of a cancellation"
+  },
+  "counterpartWishOrdered": "Ordered: {quantity}",
+  "@counterpartWishOrdered": {
+    "description": "what was ordered of a line, in the form that asks a linked supplier for a change; quantity arrives formatted with its unit",
+    "placeholders": {
+      "quantity": {
+        "type": "String"
+      }
+    }
+  },
+  "counterpartWishOrderedArrived": "Ordered: {quantity} · Arrived: {arrived}",
+  "@counterpartWishOrderedArrived": {
+    "description": "what was ordered of a line and what of it arrived, in the form that asks a linked supplier for a change; quantity and arrived arrive formatted with their unit",
+    "placeholders": {
+      "quantity": {
+        "type": "String"
+      },
+      "arrived": {
+        "type": "String"
+      }
+    }
+  },
+  "counterpartWishReplaces": "Your earlier change still waits for an answer. What you send now takes its place.",
+  "@counterpartWishReplaces": {
+    "description": "a change a business asks of an order it shares with a linked business, and who reads the reason of a cancellation"
+  },
+  "counterpartWishTakenOut": "You ask to take this line out.",
+  "@counterpartWishTakenOut": {
+    "description": "a change a business asks of an order it shares with a linked business, and who reads the reason of a cancellation"
   },
   "counterpartWordsChanged": "Line now called {now}, was {before}",
   "@counterpartWordsChanged": {
@@ -43601,6 +43895,49 @@
   "@lineUnitAddConversionTitle": {
     "description": "#4545 the title of the choice of the unit to add a conversion for"
   },
+  "linkAutoAccept": "Take over by itself what {business} sends about orders",
+  "@linkAutoAccept": {
+    "description": "the switch at a link: what the linked business sends about orders is taken over by itself",
+    "placeholders": {
+      "business": {
+        "type": "String"
+      }
+    }
+  },
+  "linkAutoAcceptHint": "Off at first. When it is on, an order from {business} or a change to one is accepted without anyone pressing a button. A quote always waits for a person. Nothing is confirmed by itself. What cannot be taken over waits for you.",
+  "@linkAutoAcceptHint": {
+    "description": "the switch at a link: what the linked business sends about orders is taken over by itself",
+    "placeholders": {
+      "business": {
+        "type": "String"
+      }
+    }
+  },
+  "linkAutoAcceptResting": "Linked orders are switched off here, so nothing is taken over now. You can still switch this off.",
+  "@linkAutoAcceptResting": {
+    "description": "the switch at a link: what the linked business sends about orders is taken over by itself"
+  },
+  "linkAutoAcceptSince": "On since {date}.",
+  "@linkAutoAcceptSince": {
+    "description": "the switch at a link: what the linked business sends about orders is taken over by itself",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "linkAutoAcceptSinceBy": "On since {date}, switched on by {person}.",
+  "@linkAutoAcceptSinceBy": {
+    "description": "the switch at a link: what the linked business sends about orders is taken over by itself",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "person": {
+        "type": "String"
+      }
+    }
+  },
   "linkedAccountsIntro": "Sign into this account with any linked identity. The available providers depend on your server.",
   "@linkedAccountsIntro": {
     "description": "Shown as the text in linked accounts screen (auth)."
@@ -44106,9 +44443,25 @@
   "@linkedOrderRefusedDocument": {
     "description": "why a proposal to a linked business, or the answer to one, was refused"
   },
+  "linkedOrderRefusedDraftOpen": "A change of this order is already open as a draft. Confirm or discard it first.",
+  "@linkedOrderRefusedDraftOpen": {
+    "description": "why a change of an order kept with a linked business was refused"
+  },
   "linkedOrderRefusedFeature": "Orders with linked businesses are not switched on at both businesses, with the orders they need.",
   "@linkedOrderRefusedFeature": {
     "description": "why a proposal to a linked business, or the answer to one, was refused"
+  },
+  "linkedOrderRefusedLineBilled": "Line {line} is charged on the bill {bill}. Add a new line for the difference, or cancel that bill first.",
+  "@linkedOrderRefusedLineBilled": {
+    "description": "why a change of an order kept with a linked business was refused",
+    "placeholders": {
+      "line": {
+        "type": "String"
+      },
+      "bill": {
+        "type": "String"
+      }
+    }
   },
   "linkedOrderRefusedLinePrice": "Line {line} has no price in whole cents that gives its total. Change its price or quantity, then propose it again.",
   "@linkedOrderRefusedLinePrice": {
@@ -44119,9 +44472,26 @@
       }
     }
   },
+  "linkedOrderRefusedLineReceived": "Line {line} was already received. Its quantity cannot go below what arrived, and it cannot be removed.",
+  "@linkedOrderRefusedLineReceived": {
+    "description": "why a change of an order kept with a linked business was refused",
+    "placeholders": {
+      "line": {
+        "type": "String"
+      }
+    }
+  },
   "linkedOrderRefusedNoLink": "The two businesses are no longer linked both ways. Link them again, then send the proposal once more.",
   "@linkedOrderRefusedNoLink": {
     "description": "why a proposal to a linked business, or the answer to one, was refused"
+  },
+  "linkedOrderRefusedNoOrder": "There is no sales order for this proposal yet. Make it first, then answer the change.",
+  "@linkedOrderRefusedNoOrder": {
+    "description": "why a change of an order kept with a linked business was refused"
+  },
+  "linkedOrderRefusedNotOpen": "This order takes no change any more: it is complete, closed, invoiced or cancelled.",
+  "@linkedOrderRefusedNotOpen": {
+    "description": "why a change of an order kept with a linked business was refused"
   },
   "linkedOrderRefusedService": "This line is a service. It needs no item in your stock.",
   "@linkedOrderRefusedService": {

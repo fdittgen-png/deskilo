@@ -25,11 +25,13 @@ import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/open_modal.dart';
 import '../../application/supplier_commands.dart';
 import '../../domain/business_link.dart' show NewLinkedRecordKind;
+import '../../domain/counterpart.dart' show CounterpartSide;
 import '../../domain/linked_details.dart';
 import '../../domain/party_link.dart';
 import '../../providers/billing_customer_providers.dart';
 import '../../providers/supplier_providers.dart';
 import 'billing_party_link_texts.dart';
+import 'link_auto_accept_row.dart';
 import 'linked_business_details.dart';
 import 'linked_business_write.dart';
 
@@ -277,6 +279,15 @@ class _PartyLinkTaskState extends ConsumerState<_PartyLinkTask> {
                       title: l10n.partyLinkShareHours(live.business),
                       value: live.hoursShared,
                       onCommit: _busy ? null : (share) => _shareHours(live, share: share),
+                    ),
+                  if (live.kind == PartyLinkKind.supplier && live.state == BillingPartyLinkState.confirmed)
+                    LinkAutoAcceptRow(
+                      workspaceId: widget.workspaceId,
+                      linkId: live.id,
+                      side: CounterpartSide.buyer,
+                      subjectId: live.subjectId,
+                      business: live.business,
+                      auto: live.autoAccept,
                     ),
                   ])
                 : Column(

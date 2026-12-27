@@ -54,6 +54,59 @@ class CounterpartCommands {
         _repository.addItem(workspaceId, proposal.id, lineId, version: proposal.version, requestId: request),
   );
 
+  /// Accepts the change [ask] that was shown.
+  Future<CommandOutcome<void>> acceptChange(String workspaceId, CounterpartAsk ask) => _ask(
+    ('accept change', workspaceId, ask.id, ask.number),
+    (request) => _repository.acceptChange(workspaceId, ask, requestId: request),
+  );
+
+  /// Refuses the change [ask] that was shown with [reason]; another reason is another intent.
+  Future<CommandOutcome<void>> refuseChange(String workspaceId, CounterpartAsk ask, String reason) => _ask(
+    ('refuse change', workspaceId, ask.id, ask.number, reason),
+    (request) => _repository.refuseChange(workspaceId, ask, reason: reason, requestId: request),
+  );
+
+  /// Asks the seller to change revision [revision] of the sent order [id] to [lines], wanted on [wantedOn]; anything
+  /// typed otherwise is another intent.
+  Future<CommandOutcome<void>> wish(
+    String workspaceId,
+    String id, {
+    required int revision,
+    required List<CounterpartWish> lines,
+    required DateTime? wantedOn,
+  }) => _ask(
+    ('wish', workspaceId, id, revision, lines.join('\n'), wantedOn),
+    (request) => _repository.wish(
+      workspaceId,
+      id,
+      revision: revision,
+      lines: lines,
+      wantedOn: wantedOn,
+      requestId: request,
+    ),
+  );
+
+  /// Takes what the other document of [order] states, as it was shown, into the own one.
+  Future<CommandOutcome<void>> takeTheirs(String workspaceId, Counterpart order) {
+    final digest = order.sync?.theirs?.digest ?? '';
+    return _ask(
+      ('take', workspaceId, order.id, digest),
+      (request) => _repository.takeTheirs(workspaceId, order.id, digest: digest, requestId: request),
+    );
+  }
+
+  /// Sends what the own document of the order [id] states to the other business.
+  Future<CommandOutcome<void>> sendMine(String workspaceId, String id) => _ask(
+    ('send', workspaceId, id),
+    (request) => _repository.sendMine(workspaceId, id, requestId: request),
+  );
+
+  /// Switches [on] or off at the own link [linkId] that what the linked business sends is taken over by itself.
+  Future<CommandOutcome<LinkAutoAccept?>> setAutoAccept(String workspaceId, String linkId, {required bool on}) => _ask(
+    ('auto', workspaceId, linkId, on),
+    (request) => _repository.setAutoAccept(workspaceId, linkId, on: on, requestId: request),
+  );
+
   /// Runs [act] under the request kept for [intent], and lets it go once the server said yes or no.
   Future<CommandOutcome<T>> _ask<T>(Object intent, Future<T> Function(String request) act) async {
     final request = _open[intent] ??= newRequestId();

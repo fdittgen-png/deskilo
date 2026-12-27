@@ -20,6 +20,7 @@ begin
           old.unit_price_cents, old.vat_rate_percent) then
     return new;
   end if;
+  if public.interworkspace_line_moves(tg_op, old, new) then return coalesce(new, old); end if;
   raise exception 'the lines of a sent purchase order are frozen';
 end;
 $function$

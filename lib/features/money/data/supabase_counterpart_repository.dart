@@ -105,4 +105,92 @@ class SupabaseCounterpartRepository implements CounterpartRepository {
       orderLine: AddedOrderLine.of(r.stringOrNull('order_line')),
     );
   }
+
+  @override
+  Future<void> acceptChange(String workspaceId, CounterpartAsk ask, {required String requestId}) =>
+      _client.rpc<Object?>(
+        'accept_counterpart_change_v1',
+        params: {
+          'p_workspace_id': workspaceId,
+          'p_change_id': ask.id,
+          'p_number': ask.number,
+          'p_request_id': requestId,
+        },
+      );
+
+  @override
+  Future<void> refuseChange(
+    String workspaceId,
+    CounterpartAsk ask, {
+    required String reason,
+    required String requestId,
+  }) => _client.rpc<Object?>(
+    'refuse_counterpart_change_v1',
+    params: {
+      'p_workspace_id': workspaceId,
+      'p_change_id': ask.id,
+      'p_number': ask.number,
+      'p_reason': reason,
+      'p_request_id': requestId,
+    },
+  );
+
+  @override
+  Future<void> wish(
+    String workspaceId,
+    String id, {
+    required int revision,
+    required List<CounterpartWish> lines,
+    required DateTime? wantedOn,
+    required String requestId,
+  }) => _client.rpc<Object?>(
+    'change_counterpart_v1',
+    params: {
+      'p_workspace_id': workspaceId,
+      'p_id': id,
+      'p_revision': revision,
+      'p_lines': [for (final l in lines) _wishJson(l)],
+      'p_wanted_on': wantedOn == null ? null : isoDay(wantedOn),
+      'p_request_id': requestId,
+    },
+  );
+
+  /// The line [l] as the server reads it: one of the order by its id, a new one by its words.
+  static Map<String, Object?> _wishJson(CounterpartWish l) => switch (l.id) {
+    final id? => {'id': id, 'quantity': '${l.quantity}'},
+    null => {
+      'description': l.description,
+      'quantity': '${l.quantity}',
+      if (l.unit.isNotEmpty) 'unit': l.unit,
+      if (l.articleCode.isNotEmpty) 'article_code': l.articleCode,
+    },
+  };
+
+  @override
+  Future<void> takeTheirs(String workspaceId, String id, {required String digest, required String requestId}) =>
+      _client.rpc<Object?>(
+        'take_counterpart_v1',
+        params: {'p_workspace_id': workspaceId, 'p_id': id, 'p_digest': digest, 'p_request_id': requestId},
+      );
+
+  @override
+  Future<void> sendMine(String workspaceId, String id, {required String requestId}) => _client.rpc<Object?>(
+    'send_counterpart_v1',
+    params: {'p_workspace_id': workspaceId, 'p_id': id, 'p_request_id': requestId},
+  );
+
+  @override
+  Future<LinkAutoAccept?> setAutoAccept(
+    String workspaceId,
+    String linkId, {
+    required bool on,
+    required String requestId,
+  }) async {
+    const fn = 'set_counterpart_auto_v1';
+    final answer = await _client.rpc<Object?>(
+      fn,
+      params: {'p_workspace_id': workspaceId, 'p_link_id': linkId, 'p_on': on, 'p_request_id': requestId},
+    );
+    return LinkAutoAccept.of(JsonReader.of(answer, context: fn));
+  }
 }
