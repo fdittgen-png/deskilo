@@ -361,8 +361,8 @@ Usted quiere ver en un solo sitio qué viene después, qué le espera y qué deb
 **Pasos**
 
 1. Abra [Yo](app:/me). Empieza en **Hoy**. **A continuación** muestra la reserva o la clase que viene primero, con el color del negocio, y debajo las clases en las que está en lista de espera.
-2. Lea **Le espera**: las facturas por pagar, las solicitudes pendientes y los mensajes sin leer, cada uno con el botón que lo resuelve. **Dinero** suma lo que tiene que pagar, con un total por moneda; **Mis finanzas** lo detalla.
-3. Abra [Mis lugares](app:/me/spaces) para entrar en un negocio. Toque **Abrir**, o **Abrir el negocio de prueba** para practicar en su lado de prueba. La pantalla se llena con el color, el motivo y el logotipo del negocio, y después el negocio se abre.
+2. Lea **Le espera**: las facturas por pagar, las solicitudes pendientes y los mensajes sin leer, cada uno con el botón que lo resuelve. **Dinero** suma lo que tiene que pagar, con un total por moneda; **Mis finanzas** lo detalla. Toque el ojo para mostrar las sumas; se ocultan de nuevo en cuanto sale de la aplicación.
+3. Abra [Mis lugares](app:/me/spaces) para entrar en un negocio. Toque **Abrir**, o **Abrir el negocio de prueba** para practicar en su lado de prueba. La pantalla se llena con el color, el motivo y el logotipo del negocio, y después el negocio se abre. La búsqueda reduce sus lugares por el nombre y dice cuántos muestra; si no encuentra ninguno, **Buscar en Descubrir** pregunta allí por las mismas palabras.
 4. Para añadir un lugar, elija **Unirse con un código** arriba, o **Crear un negocio** en el menú de los tres puntos.
 
 ![](assets/help/images/user-me-home--card.es.bee5c9eb1.jpg)
@@ -431,7 +431,7 @@ Una clase que usted dirige aparece una vez, como **Clase que imparte** o **Clase
 
 **Reuniones.** Para reunirse con personas fuera de cualquier negocio, toque **Nueva reunión** arriba: indique **Qué**, el **Día**, cuándo **Empieza** y **Termina**, **Dónde** o un **Enlace para unirse** (una dirección que empieza por https://), una **Nota**, e **Invitar a personas**. Puede invitar a las personas con quienes comparte un negocio y que lo permiten. La reunión entra en el calendario de cada invitado, que la abre para **Aceptar** o **Rechazar**; una reunión rechazada sale de su calendario. Abra una reunión que organiza para ver la respuesta de cada invitado, para **Cambiar la reunión** (una nueva hora pregunta de nuevo a cada invitado) o para **Cancelarla**: sigue en el calendario de cada invitado, marcada **Cancelada**, hasta que el invitado la rechace. Un invitado ve a los demás invitados cuyo nombre puede ver, y solo el número de los demás. Su dirección de suscripción lleva las reuniones que organiza o ha aceptado. Una reunión que pasa de medianoche o dura varios días termina el día elegido en **Termina el**, una semana como máximo.
 
-**Clases.** En Yo › **Descubrir**, **Clases** muestra las clases que puede reservar, una semana cada vez, como **Lista** o como **Calendario**. **Filtros** las reduce a una clase, un profesional o un nivel, cuando hay donde elegir. **Reservar** reserva su plaza al instante; la confirmación nombra el negocio, la hora en la zona horaria de ese negocio y hasta cuándo la cancelación es gratuita, y **Añadir a mi calendario** guarda la clase como archivo de calendario. Toque una clase para leerlo todo sobre ella y para guardarla de nuevo. **Cancelar la reserva** dice primero qué clase, en qué negocio y cuándo.
+**Clases.** En Yo › **Descubrir**, **Clases** muestra las clases que puede reservar, una semana cada vez, como **Lista** o como **Calendario**. **Filtros** las reduce a una clase, un profesional o un nivel, cuando hay donde elegir. **Reservar** reserva su plaza al instante; la confirmación nombra el negocio, la hora en la zona horaria de ese negocio y hasta cuándo la cancelación es gratuita, y **Añadir al calendario de este dispositivo** guarda la clase como archivo de calendario. Toque una clase para leerlo todo sobre ella y para guardarla de nuevo. **Cancelar la reserva** dice primero qué clase, en qué negocio y cuándo.
 
 **Sus clases en su lista.** En [Mis datos](app:/me/data?view=reservations) › **Reservas**, sus clases aparecen bajo sus reservas de plazas, en **Clases**. **Próximas**, **Pasadas** y **Canceladas**, el periodo y el negocio acotan unas y otras. Cada clase muestra su día y sus horas en la zona horaria de su negocio, quién la imparte, dónde, y en qué punto está usted: reservada (con hasta cuándo la cancelación es gratuita), su número en la lista de espera, una plaza guardada para usted hasta una hora, **Asistida** o **Perdida**. Toque una clase para leerla y para usar **Cancelar la reserva** o **Renunciar**; **Aceptar la plaza** está en la propia clase. Cada uno de estos botones actúa en el negocio del que se leyó la clase, tras decir qué clase, en qué negocio y cuándo; **Mantener mi plaza** no cambia nada. Si el negocio lo rechaza, la clase dice por qué con **Reintentar**; si la respuesta no llegó, **Enviar de nuevo** envía la misma solicitud, nunca una segunda reserva. Un negocio cuyas clases no se han podido leer lo dice con **Reintentar**. Con un lector de pantalla, cada botón nombra su clase, su día, su hora y su negocio.
 
@@ -494,7 +494,7 @@ Una cuenta puede pertenecer a muchos espacios. Cada espacio le da allí un perfi
 1. Abra [Perfiles](app:/profiles), o elija **Gestionar los negocios de este servidor** en el menú de los tres puntos de [Mis lugares](app:/me/spaces).
 2. Lea cada fila: el nombre del espacio, su rol allí y el entorno en el que está.
 3. Toque una fila para cambiar a ese perfil. La marca de verificación indica el **Perfil activo**. La próxima vez la app se abrirá con él, en todos sus dispositivos.
-4. Para fijar un perfil como predeterminado sin cambiar a él, toque la estrella (**Usar como predeterminado al iniciar**); un segundo toque lo quita.
+4. Para que la aplicación abra primero un perfil sin cambiar ahora a él, toque la casa (**Abrir primero**); se rellena y dice **Se abre primero**. Un segundo toque lo quita.
 5. Para añadir otro, únase a un negocio o cree uno desde [Mis lugares](app:/me/spaces).
 
 **Conviene saber**
@@ -2336,7 +2336,7 @@ Usted quiere decidir, elemento por elemento, quién ve su nombre, su biografía,
 - Nada es público a menos que usted lo elija.
 - Ampliar un público le pide confirmar antes.
 - **Personas bloqueadas**, debajo de estos elementos, enumera a quienes ha bloqueado; no pueden verle ni localizarle y usted no puede localizarlos a ellos. Toque **Desbloquear** para deshacerlo.
-- **Cualquiera con sesión iniciada** solo se ofrece para algunos elementos, como **Nombre y foto** y **Profesión y biografía**. **¿Quién puede ver mis datos de contacto?** y **Hoy en el lugar** nunca van más allá de sus propios lugares.
+- **Cualquiera con sesión iniciada** solo se ofrece para algunos elementos, como **Nombre y foto** y **Profesión y biografía**. **¿Quién puede ver mis datos de contacto?** y **Hoy en el lugar** nunca van más allá de sus propios lugares. Incluso con **Nadie**, los administradores de sus negocios ven lo que su membresía necesita; **Ver qué negocios me conocen**, bajo la respuesta, lleva a la lista.
 
 **Véase también:** [Perfil público](help:user.privacy.public-profile) · [Quién puede ver mis datos](help:user.privacy.visibility)
 

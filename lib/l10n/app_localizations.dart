@@ -16850,7 +16850,7 @@ abstract class AppLocalizations {
   /// #3634 the action saving a booked class as a calendar file for the person's own calendar.
   ///
   /// In en, this message translates to:
-  /// **'Add to my calendar'**
+  /// **'Add to this device\'s calendar'**
   String get classAddToCalendar;
 
   /// #5000 Label of the row of choices that sets who sees a published class (hidden, members only, all accounts).
@@ -33870,7 +33870,7 @@ abstract class AppLocalizations {
   /// #2552 Features screen: what the personal shell changes and what off means.
   ///
   /// In en, this message translates to:
-  /// **'Me as five destinations: Overview, My spaces, Discover, Messages and My data, with a sidebar on a wide window, a rail on a medium one and a bar on a phone. Off, Me keeps its four tabs.'**
+  /// **'Me as five destinations: Today, Calendar, Places, Messages and Discover, with a sidebar on a wide window, a rail on a medium one and a bar on a phone. My data and the account are behind your picture. Off, Me keeps its four tabs.'**
   String get featurePersonalShellDesc;
 
   /// #2552 Features screen: the five-destination Me shell, a platform flag.
@@ -36189,6 +36189,12 @@ abstract class AppLocalizations {
   /// **'In payment since {date}'**
   String financesInPaymentSince(String date);
 
+  /// Me › Finances: the day beside a document that has no other day to say, an invoice or a credit note
+  ///
+  /// In en, this message translates to:
+  /// **'Issued on {date}'**
+  String financesIssuedOn(String date);
+
   /// Shown as a text in my finances link card (money). Placeholders: {space} (String).
   ///
   /// In en, this message translates to:
@@ -36254,6 +36260,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count, plural, one{1 overdue} other{{count} overdue}}'**
   String financesOverdueCount(int count);
+
+  /// Me › Finances: what a screen reader says of the late documents while their amounts are hidden
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 overdue, amount hidden} other{{count} overdue, amounts hidden}}'**
+  String financesOverdueHidden(int count);
 
   /// Me › Finances
   ///
@@ -57927,6 +57939,12 @@ abstract class AppLocalizations {
   /// **'{count, plural, =0{No place} one{1 place} other{{count} places}}'**
   String mySpacesCount(int count);
 
+  /// My places while a search or a view narrows them: how many are shown of all there are. Two figures read as a value, with no noun to agree with. [not a count: shown, total]
+  ///
+  /// In en, this message translates to:
+  /// **'{shown} of {total}'**
+  String mySpacesCountOf(int shown, int total);
+
   /// #2554 My spaces: link to Discover
   ///
   /// In en, this message translates to:
@@ -57980,6 +57998,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Show as a list'**
   String get mySpacesLayoutList;
+
+  /// My places, where the search finds nothing: the button that asks the same words in Discover
+  ///
+  /// In en, this message translates to:
+  /// **'Look in Discover'**
+  String get mySpacesLookInDiscover;
 
   /// #2554 My spaces: link to the management of this server's spaces
   ///
@@ -66891,7 +66915,7 @@ abstract class AppLocalizations {
   /// Shown as the text in profiles screen (profile).
   ///
   /// In en, this message translates to:
-  /// **'Default at startup'**
+  /// **'Opens first'**
   String get profilesDefault;
 
   /// #937 platform owner: profilesEmailCopied
@@ -66903,7 +66927,7 @@ abstract class AppLocalizations {
   /// Shown as the text in profiles screen (profile).
   ///
   /// In en, this message translates to:
-  /// **'Use as default at startup'**
+  /// **'Open first'**
   String get profilesMakeDefault;
 
   /// #937 platform owner: profilesNotMember
@@ -114433,6 +114457,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'WhatsApp and e-mail'**
   String get visibilityContact;
+
+  /// Who can see my contact details, under the answer Nobody: a business still reads what it needs of its members
+  ///
+  /// In en, this message translates to:
+  /// **'Administrators of your businesses still see what your membership needs.'**
+  String get visibilityContactMembership;
+
+  /// The button under it, to the list of the businesses that know the person
+  ///
+  /// In en, this message translates to:
+  /// **'See which businesses know me'**
+  String get visibilityContactWho;
 
   /// #2211 who sees me on a connected server: visibilityElsewhereIntro
   ///

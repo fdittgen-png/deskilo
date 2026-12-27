@@ -24,6 +24,7 @@ import '../../../core/navigation/navigation_style.dart';
 import '../../../core/navigation/routes.dart';
 import '../../../core/trace/trace_logger.dart';
 import '../../../core/ui/adaptive/window_class.dart';
+import '../../../core/ui/kit/page_title.dart';
 import '../../../core/ui/me_kit/me_page.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../directory/presentation/directory_screen.dart';
@@ -283,9 +284,12 @@ class _MeShellState extends ConsumerState<MeShell> {
               '${l10n.appTitle} · ${l10n.meTabMe}',
               style: Theme.of(context).textTheme.labelLarge,
             ),
-            Text(
+            NamesPage(
               _tab.label(l10n),
-              style: Theme.of(context).textTheme.titleMedium,
+              child: Text(
+                _tab.label(l10n),
+                style: Theme.of(context).textTheme.titleMedium,
+              ),
             ),
           ],
         ),

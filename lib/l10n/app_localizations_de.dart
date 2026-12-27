@@ -11438,7 +11438,7 @@ class AppLocalizationsDe extends AppLocalizations {
       'Sie haben diese Zahlung zurückgezogen. Wählen Sie die Rechnungen erneut aus, um sie zu bezahlen.';
 
   @override
-  String get classAddToCalendar => 'Zu meinem Kalender hinzufügen';
+  String get classAddToCalendar => 'In den Kalender dieses Geräts eintragen';
 
   @override
   String get classAudienceLabel => 'Sichtbar für';
@@ -22133,7 +22133,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get featurePersonalShellDesc =>
-      'Ich als fünf Ziele: Überblick, Meine Spaces, Entdecken, Nachrichten und Meine Daten, mit einer Seitenleiste in einem breiten Fenster, einer schmalen Leiste in einem mittleren und einer Leiste unten auf dem Telefon. Ausgeschaltet behält Ich seine vier Tabs.';
+      'Ich als fünf Ziele: Heute, Kalender, Orte, Nachrichten und Entdecken, mit einer Seitenleiste in einem breiten Fenster, einer schmalen Leiste in einem mittleren und einer Leiste unten auf dem Telefon. Meine Daten und das Konto liegen hinter Ihrem Bild. Ausgeschaltet behält Ich seine vier Tabs.';
 
   @override
   String get featurePersonalShellTitle => 'Persönliche Oberfläche (fünf Ziele)';
@@ -23595,6 +23595,11 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String financesIssuedOn(String date) {
+    return 'Ausgestellt am $date';
+  }
+
+  @override
   String financesLinkAction(String space) {
     return 'Für $space öffnen';
   }
@@ -23636,6 +23641,17 @@ class AppLocalizationsDe extends AppLocalizations {
       locale: localeName,
       other: '$count überfällig',
       one: '1 überfällig',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String financesOverdueHidden(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count überfällig, Beträge verborgen',
+      one: '1 überfällig, Betrag verborgen',
     );
     return '$_temp0';
   }
@@ -38012,6 +38028,11 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String mySpacesCountOf(int shown, int total) {
+    return '$shown von $total';
+  }
+
+  @override
   String get mySpacesDiscover => 'Orte entdecken';
 
   @override
@@ -38037,6 +38058,9 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get mySpacesLayoutList => 'Als Liste anzeigen';
+
+  @override
+  String get mySpacesLookInDiscover => 'In Entdecken suchen';
 
   @override
   String get mySpacesManage => 'Betriebe auf diesem Server verwalten';
@@ -43907,13 +43931,13 @@ class AppLocalizationsDe extends AppLocalizations {
   String get profilesCopyEmail => 'E-Mail kopieren';
 
   @override
-  String get profilesDefault => 'Standard beim Start';
+  String get profilesDefault => 'Öffnet zuerst';
 
   @override
   String get profilesEmailCopied => 'E-Mail kopiert.';
 
   @override
-  String get profilesMakeDefault => 'Beim Start als Standard verwenden';
+  String get profilesMakeDefault => 'Zuerst öffnen';
 
   @override
   String profilesNotMember(int count) {
@@ -75588,6 +75612,13 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get visibilityContact => 'WhatsApp und E-Mail';
+
+  @override
+  String get visibilityContactMembership =>
+      'Die Administratoren Ihrer Betriebe sehen weiterhin, was Ihre Mitgliedschaft braucht.';
+
+  @override
+  String get visibilityContactWho => 'Zeigen, welche Betriebe mich kennen';
 
   @override
   String get visibilityElsewhereIntro =>

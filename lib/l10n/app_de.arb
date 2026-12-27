@@ -5821,7 +5821,7 @@
   "claimRefusedRequestChanged": "Diese Zahlung wurde bereits anders gemeldet. Prüfen Sie die gemeldeten Zahlungen und versuchen Sie es erneut.",
   "claimRefusedStandaloneInMonthly": "Eine Rechnung ohne Monat wird für sich bezahlt, getrennt von Monatsrechnungen. Es wurde nichts belastet.",
   "claimRefusedWithdrawn": "Sie haben diese Zahlung zurückgezogen. Wählen Sie die Rechnungen erneut aus, um sie zu bezahlen.",
-  "classAddToCalendar": "Zu meinem Kalender hinzufügen",
+  "classAddToCalendar": "In den Kalender dieses Geräts eintragen",
   "classAudienceLabel": "Sichtbar für",
   "classAudienceMembers": "Nur Mitglieder",
   "classAudienceOff": "Verborgen",
@@ -11519,7 +11519,7 @@
   "@featurePersonalInfoDesc": {
     "description": "#886 personal-information form / feature: featurePersonalInfoDesc"
   },
-  "featurePersonalShellDesc": "Ich als fünf Ziele: Überblick, Meine Spaces, Entdecken, Nachrichten und Meine Daten, mit einer Seitenleiste in einem breiten Fenster, einer schmalen Leiste in einem mittleren und einer Leiste unten auf dem Telefon. Ausgeschaltet behält Ich seine vier Tabs.",
+  "featurePersonalShellDesc": "Ich als fünf Ziele: Heute, Kalender, Orte, Nachrichten und Entdecken, mit einer Seitenleiste in einem breiten Fenster, einer schmalen Leiste in einem mittleren und einer Leiste unten auf dem Telefon. Meine Daten und das Konto liegen hinter Ihrem Bild. Ausgeschaltet behält Ich seine vier Tabs.",
   "featurePersonalShellTitle": "Persönliche Oberfläche (fünf Ziele)",
   "featurePlaceBookingDesc": "Das Unternehmen hat Plätze, die gebucht werden: Sitzplätze, Tische, Räume und einen Raumplan. Aus: Plan, Reservierungen und alle Platzfunktionen sind ausgeblendet, für ein Studio, eine Praxis oder einen Salon, der Leistungen verkauft, keine Plätze. Frühere Buchungen bleiben.",
   "featurePlaceBookingTitle": "Buchbare Plätze",
@@ -12395,6 +12395,7 @@
   "financesIHavePaid": "Ich habe bezahlt",
   "financesInPayment": "In Zahlung",
   "financesInPaymentSince": "In Zahlung seit {date}",
+  "financesIssuedOn": "Ausgestellt am {date}",
   "financesLinkAction": "Für {space} öffnen",
   "@financesLinkAction": {
     "placeholders": {
@@ -12439,6 +12440,7 @@
       }
     }
   },
+  "financesOverdueHidden": "{count, plural, one{1 überfällig, Betrag verborgen} other{{count} überfällig, Beträge verborgen}}",
   "financesOverdueSince": "Überfällig seit {date}",
   "@financesOverdueSince": {
     "description": "Me › Finances",
@@ -20137,6 +20139,7 @@
   },
   "mySpacesAll": "Alle meine Orte",
   "mySpacesCount": "{count, plural, =0{Kein Ort} one{1 Ort} other{{count} Orte}}",
+  "mySpacesCountOf": "{shown} von {total}",
   "mySpacesDiscover": "Orte entdecken",
   "mySpacesFilterActive": "Aktiv",
   "mySpacesFilterAll": "Alle",
@@ -20146,6 +20149,7 @@
   "mySpacesHostHere": "Auf diesem Server",
   "mySpacesLayoutGrid": "Als Raster anzeigen",
   "mySpacesLayoutList": "Als Liste anzeigen",
+  "mySpacesLookInDiscover": "In Entdecken suchen",
   "mySpacesManage": "Betriebe auf diesem Server verwalten",
   "mySpacesNoMatch": "Kein Ort passt zu Ihrer Suche.",
   "mySpacesOpen": "Öffnen",
@@ -22810,12 +22814,12 @@
   "@profilesCopyEmail": {
     "description": "#937 platform owner: profilesCopyEmail"
   },
-  "profilesDefault": "Standard beim Start",
+  "profilesDefault": "Öffnet zuerst",
   "profilesEmailCopied": "E-Mail kopiert.",
   "@profilesEmailCopied": {
     "description": "#937 platform owner: profilesEmailCopied"
   },
-  "profilesMakeDefault": "Beim Start als Standard verwenden",
+  "profilesMakeDefault": "Zuerst öffnen",
   "profilesNotMember": "Kein Mitglied · {count, plural, one{1 Mitglied} other{{count} Mitglieder}}",
   "@profilesNotMember": {
     "description": "#937 platform owner: profilesNotMember",
@@ -39163,6 +39167,8 @@
   "visibilityConflictUnread": "Die gespeicherte Einstellung kann gerade nicht gelesen werden. Ihre Änderung wurde nicht gespeichert.",
   "visibilityConflictYours": "Ihre Änderung: {audience}",
   "visibilityContact": "WhatsApp und E-Mail",
+  "visibilityContactMembership": "Die Administratoren Ihrer Betriebe sehen weiterhin, was Ihre Mitgliedschaft braucht.",
+  "visibilityContactWho": "Zeigen, welche Betriebe mich kennen",
   "visibilityElsewhereIntro": "Auf einem verbundenen Server haben Sie das Konto dieses Servers. Wer dort keinen Ort mit Ihnen teilt, sieht, was Sie allen angemeldeten Personen erlauben; Kontaktdaten und Anwesenheit verlassen nie Ihre Orte.",
   "visibilityElsewhereTitle": "Auf meinen anderen Servern",
   "visibilityHomeDetails": "Details zum Zuhause",

@@ -5821,7 +5821,7 @@
   "claimRefusedRequestChanged": "Questo pagamento è già stato inviato con altri dati. Controlli i pagamenti dichiarati e riprovi.",
   "claimRefusedStandaloneInMonthly": "Una fattura senza mese si paga da sola, separatamente dalle fatture mensili. Non è stato addebitato nulla.",
   "claimRefusedWithdrawn": "Ha ritirato questo pagamento. Selezioni di nuovo le fatture per pagarle.",
-  "classAddToCalendar": "Aggiungi al mio calendario",
+  "classAddToCalendar": "Aggiungi al calendario di questo dispositivo",
   "classAudienceLabel": "Visibile a",
   "classAudienceMembers": "Solo iscritti",
   "classAudienceOff": "Nascosta",
@@ -11519,7 +11519,7 @@
   "@featurePersonalInfoDesc": {
     "description": "#886 personal-information form / feature: featurePersonalInfoDesc"
   },
-  "featurePersonalShellDesc": "Io in cinque destinazioni: Panoramica, I miei spazi, Scopri, Messaggi e I miei dati, con una barra laterale in una finestra ampia, una barra verticale in una media e una barra in basso sul telefono. Disattivata, Io mantiene le sue quattro schede.",
+  "featurePersonalShellDesc": "Io in cinque destinazioni: Oggi, Calendario, Posti, Messaggi e Scopri, con una barra laterale in una finestra ampia, una barra verticale in una media e una barra in basso sul telefono. I miei dati e l’account sono dietro la sua foto. Disattivata, Io mantiene le sue quattro schede.",
   "featurePersonalShellTitle": "Interfaccia personale (cinque destinazioni)",
   "featurePlaceBookingDesc": "L'attività ha posti che si prenotano: sedute, scrivanie, sale e una planimetria. Disattivato: la planimetria, le prenotazioni e tutte le funzioni dei posti sono nascoste, per uno studio, un ambulatorio o un salone che vende servizi, non posti. Le prenotazioni passate restano.",
   "featurePlaceBookingTitle": "Posti prenotabili",
@@ -12395,6 +12395,7 @@
   "financesIHavePaid": "Ho pagato",
   "financesInPayment": "In pagamento",
   "financesInPaymentSince": "In pagamento dal {date}",
+  "financesIssuedOn": "Emesso il {date}",
   "financesLinkAction": "Apri per {space}",
   "@financesLinkAction": {
     "placeholders": {
@@ -12439,6 +12440,7 @@
       }
     }
   },
+  "financesOverdueHidden": "{count, plural, one{1 scaduta, importo nascosto} other{{count} scadute, importi nascosti}}",
   "financesOverdueSince": "Scaduta dal {date}",
   "@financesOverdueSince": {
     "description": "Me › Finances",
@@ -20137,6 +20139,7 @@
   },
   "mySpacesAll": "Tutti i miei posti",
   "mySpacesCount": "{count, plural, =0{Nessun posto} one{1 posto} other{{count} posti}}",
+  "mySpacesCountOf": "{shown} di {total}",
   "mySpacesDiscover": "Scopri i posti",
   "mySpacesFilterActive": "Attivi",
   "mySpacesFilterAll": "Tutti",
@@ -20146,6 +20149,7 @@
   "mySpacesHostHere": "Su questo server",
   "mySpacesLayoutGrid": "Mostra come griglia",
   "mySpacesLayoutList": "Mostra come elenco",
+  "mySpacesLookInDiscover": "Cerca in Scopri",
   "mySpacesManage": "Gestisci le attività di questo server",
   "mySpacesNoMatch": "Nessun posto corrisponde alla Sua ricerca.",
   "mySpacesOpen": "Apri",
@@ -22810,12 +22814,12 @@
   "@profilesCopyEmail": {
     "description": "#937 platform owner: profilesCopyEmail"
   },
-  "profilesDefault": "Predefinito all'avvio",
+  "profilesDefault": "Si apre per prima",
   "profilesEmailCopied": "E-mail copiata.",
   "@profilesEmailCopied": {
     "description": "#937 platform owner: profilesEmailCopied"
   },
-  "profilesMakeDefault": "Usa come predefinito all'avvio",
+  "profilesMakeDefault": "Apri per prima",
   "profilesNotMember": "Non membro · {count, plural, one{1 membro} other{{count} membri}}",
   "@profilesNotMember": {
     "description": "#937 platform owner: profilesNotMember",
@@ -39163,6 +39167,8 @@
   "visibilityConflictUnread": "Al momento non è possibile leggere l’impostazione salvata. La Sua modifica non è stata salvata.",
   "visibilityConflictYours": "La Sua modifica: {audience}",
   "visibilityContact": "WhatsApp ed e-mail",
+  "visibilityContactMembership": "Gli amministratori delle sue attività vedono comunque ciò che serve alla sua iscrizione.",
+  "visibilityContactWho": "Vedere quali attività mi conoscono",
   "visibilityElsewhereIntro": "Su un server collegato ha l'account di quel server. Chi lì non condivide alcun posto con Lei vede ciò che consente a chiunque abbia effettuato l'accesso; contatti e presenza non escono mai dai suoi posti.",
   "visibilityElsewhereTitle": "Sui miei altri server",
   "visibilityHomeDetails": "Dettagli della casa personale",

@@ -5,13 +5,15 @@
 // text is in no tooltip, no semantics node and no selection, so it cannot
 // be read aloud or copied. A screen reader hears a generic "hidden" label
 // and a reveal action. Revealing shows this value alone; the same action
-// hides it again. When the person chose to show private values
+// hides it again, and so do the app leaving the screen and another account
+// (core/privacy/hides_again.dart). When the person chose to show private values
 // (core/privacy/private_values.dart), the value is shown plainly.
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../l10n/app_localizations.dart';
 import '../l10n/context_l10n.dart';
+import '../privacy/hides_again.dart';
 import '../privacy/private_values.dart';
 import 'tap_room.dart';
 
@@ -59,8 +61,13 @@ class PrivateValue extends ConsumerStatefulWidget {
   ConsumerState<PrivateValue> createState() => _PrivateValueState();
 }
 
-class _PrivateValueState extends ConsumerState<PrivateValue> {
+class _PrivateValueState extends ConsumerState<PrivateValue> with HidesAgain {
   bool _shown = false;
+
+  @override
+  void hideAgain() {
+    if (_shown) setState(() => _shown = false);
+  }
 
   void _toggle() => setState(() => _shown = !_shown);
 

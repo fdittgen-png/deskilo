@@ -11319,7 +11319,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'You withdrew this payment. Select the invoices again to pay them.';
 
   @override
-  String get classAddToCalendar => 'Add to my calendar';
+  String get classAddToCalendar => 'Add to this device\'s calendar';
 
   @override
   String get classAudienceLabel => 'Shown to';
@@ -21900,7 +21900,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get featurePersonalShellDesc =>
-      'Me as five destinations: Overview, My spaces, Discover, Messages and My data, with a sidebar on a wide window, a rail on a medium one and a bar on a phone. Off, Me keeps its four tabs.';
+      'Me as five destinations: Today, Calendar, Places, Messages and Discover, with a sidebar on a wide window, a rail on a medium one and a bar on a phone. My data and the account are behind your picture. Off, Me keeps its four tabs.';
 
   @override
   String get featurePersonalShellTitle => 'Personal shell (five destinations)';
@@ -23354,6 +23354,11 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String financesIssuedOn(String date) {
+    return 'Issued on $date';
+  }
+
+  @override
   String financesLinkAction(String space) {
     return 'Open for $space';
   }
@@ -23393,6 +23398,17 @@ class AppLocalizationsEn extends AppLocalizations {
       locale: localeName,
       other: '$count overdue',
       one: '1 overdue',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String financesOverdueHidden(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count overdue, amounts hidden',
+      one: '1 overdue, amount hidden',
     );
     return '$_temp0';
   }
@@ -37632,6 +37648,11 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String mySpacesCountOf(int shown, int total) {
+    return '$shown of $total';
+  }
+
+  @override
   String get mySpacesDiscover => 'Discover places';
 
   @override
@@ -37657,6 +37678,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get mySpacesLayoutList => 'Show as a list';
+
+  @override
+  String get mySpacesLookInDiscover => 'Look in Discover';
 
   @override
   String get mySpacesManage => 'Manage businesses on this server';
@@ -43476,13 +43500,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get profilesCopyEmail => 'Copy e-mail';
 
   @override
-  String get profilesDefault => 'Default at startup';
+  String get profilesDefault => 'Opens first';
 
   @override
   String get profilesEmailCopied => 'E-mail copied.';
 
   @override
-  String get profilesMakeDefault => 'Use as default at startup';
+  String get profilesMakeDefault => 'Open first';
 
   @override
   String profilesNotMember(int count) {
@@ -74785,6 +74809,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get visibilityContact => 'WhatsApp and e-mail';
+
+  @override
+  String get visibilityContactMembership =>
+      'Administrators of your businesses still see what your membership needs.';
+
+  @override
+  String get visibilityContactWho => 'See which businesses know me';
 
   @override
   String get visibilityElsewhereIntro =>

@@ -99,6 +99,8 @@
       }
     }
   },
+  "financesOverdueHidden": "{count, plural, one{1 vencida, importe oculto} other{{count} vencidas, importes ocultos}}",
+  "financesIssuedOn": "Emitido el {date}",
   "financesRemindedTimes": "Recordada ×{count}",
   "@financesRemindedTimes": {
     "description": "Me › Finances",

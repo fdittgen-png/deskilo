@@ -361,8 +361,8 @@ You want one place that shows what comes next, what waits for you and what you o
 **Steps**
 
 1. Open [Me](app:/me). It starts on **Today**. **Next up** shows the booking or class that comes first, in the colour of its business, and below it the classes for which you are on a waiting list.
-2. Read **Needs you**: invoices to pay, requests that wait and unread messages, each with the button that settles it. **Money** adds up what you have to pay, one sum per currency; **My finances** lists it.
-3. Open [My places](app:/me/spaces) to go into a business. Tap **Open**, or **Open test business** for its practice side. The screen fills with the business's colour, pattern and logo, then the business opens.
+2. Read **Needs you**: invoices to pay, requests that wait and unread messages, each with the button that settles it. **Money** adds up what you have to pay, one sum per currency; **My finances** lists it. Tap the eye to show the sums; they hide again once you leave the app.
+3. Open [My places](app:/me/spaces) to go into a business. Tap **Open**, or **Open test business** for its practice side. The screen fills with the business's colour, pattern and logo, then the business opens. The search narrows your places by name and says how many of them it shows; when it finds none, **Look in Discover** asks for the same words there.
 4. To add a place, choose **Join with a code** at the top, or **Create a business** behind the three dots.
 
 ![](assets/help/images/user-me-home--card.en.bee5c9eb1.jpg)
@@ -431,7 +431,7 @@ A class you lead shows once, as **Class you teach** or **Class you organise**. I
 
 **Meetings.** To meet people outside any business, tap **New meeting** at the top: say **What**, the **Day**, when it **Starts** and **Ends**, **Where** or a **Link to join** (an address starting with https://), a **Note**, and **Invite people**. You can invite the people you share a business with who allow it. The meeting enters each guest's calendar, who opens it to **Accept** or **Decline** it; a declined meeting leaves their calendar. Open a meeting you organise to see each guest's answer, to **Change the meeting** (a new time asks every guest again) or to **Call it off**: it stays in every guest's calendar, marked **Called off**, until the guest declines it. A guest sees the other guests whose name they may see, and only the number of the others. Your subscription address carries the meetings you organise or accepted. A meeting past midnight or over several days ends on the day you choose in **Ends on**, a week at most.
 
-**Classes.** In Me › **Discover**, **Classes** shows the classes you may book, one week at a time, as a **List** or as a **Calendar**. **Filters** narrows them to a class, a practitioner or a level, when there is a choice. **Book** books your place at once; the confirmation names the business, the time in that business's time zone and until when cancelling is free, and **Add to my calendar** saves the class as a calendar file. Tap a class to read everything about it and to save it again. **Cancel booking** first says which class, in which business and when.
+**Classes.** In Me › **Discover**, **Classes** shows the classes you may book, one week at a time, as a **List** or as a **Calendar**. **Filters** narrows them to a class, a practitioner or a level, when there is a choice. **Book** books your place at once; the confirmation names the business, the time in that business's time zone and until when cancelling is free, and **Add to this device's calendar** saves the class as a calendar file. Tap a class to read everything about it and to save it again. **Cancel booking** first says which class, in which business and when.
 
 **Your classes in your list.** In [My data](app:/me/data?view=reservations) › **Reservations**, your classes stand under your place bookings, in **Classes**. **Upcoming**, **Past** and **Cancelled**, the period and the business narrow both. Each class shows its day and hours in its business's time zone, who gives it, where, and where you stand: booked (with until when cancelling is free), your number on the waiting list, a place held for you until a time, **Attended** or **Missed**. Tap a class to read it and to use **Cancel booking** or **Give up**; **Take the place** stands at the class itself. Each acts in the business the class was read from, after saying which class, in which business and when; **Keep my place** changes nothing. If the business refuses, the class says why with **Try again**; if the answer did not arrive, **Send again** sends the same request, never a second booking. A business whose classes could not be read says so with **Try again**. With a screen reader, each button names its class, day, time and business.
 
@@ -494,7 +494,7 @@ One account can belong to many spaces. Each space gives you a profile there: you
 1. Open [Profiles](app:/profiles), or choose **Manage businesses on this server** behind the three dots of [My places](app:/me/spaces).
 2. Read each row: the space's name, your role there and the environment it is in.
 3. Tap a row to switch to that profile. The check mark shows the **Active profile**. The app opens with it next time, on every device.
-4. To make a profile the default without switching to it, tap the star (**Use as default at startup**); tap it again to clear it.
+4. To have the app open a profile first without switching to it now, tap the house (**Open first**); it fills and says **Opens first**. Tap it again to clear it.
 5. To add one more, join or create it from [My places](app:/me/spaces).
 
 **Good to know**
@@ -2336,7 +2336,7 @@ You want to decide, one item at a time, who sees your name, bio, contact details
 - Nothing is public unless you choose it.
 - Widening an audience asks you to confirm first.
 - **Blocked people** below them lists whoever you blocked; they cannot see or reach you and you cannot reach them. Tap **Unblock** to undo it.
-- **Anyone signed in** is offered only for some items, such as **Name and photo** and **Profession and bio**. **Who can see my contact details?** and **At the place today** never go wider than your own places.
+- **Anyone signed in** is offered only for some items, such as **Name and photo** and **Profession and bio**. **Who can see my contact details?** and **At the place today** never go wider than your own places. Even with **Nobody**, the administrators of your businesses see what your membership needs; **See which businesses know me**, under the answer, leads to the list.
 
 **See also:** [Public profile](help:user.privacy.public-profile) · [Who can see my data](help:user.privacy.visibility)
 

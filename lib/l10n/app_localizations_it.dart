@@ -11407,7 +11407,8 @@ class AppLocalizationsIt extends AppLocalizations {
       'Ha ritirato questo pagamento. Selezioni di nuovo le fatture per pagarle.';
 
   @override
-  String get classAddToCalendar => 'Aggiungi al mio calendario';
+  String get classAddToCalendar =>
+      'Aggiungi al calendario di questo dispositivo';
 
   @override
   String get classAudienceLabel => 'Visibile a';
@@ -22082,7 +22083,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get featurePersonalShellDesc =>
-      'Io in cinque destinazioni: Panoramica, I miei spazi, Scopri, Messaggi e I miei dati, con una barra laterale in una finestra ampia, una barra verticale in una media e una barra in basso sul telefono. Disattivata, Io mantiene le sue quattro schede.';
+      'Io in cinque destinazioni: Oggi, Calendario, Posti, Messaggi e Scopri, con una barra laterale in una finestra ampia, una barra verticale in una media e una barra in basso sul telefono. I miei dati e l’account sono dietro la sua foto. Disattivata, Io mantiene le sue quattro schede.';
 
   @override
   String get featurePersonalShellTitle =>
@@ -23549,6 +23550,11 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String financesIssuedOn(String date) {
+    return 'Emesso il $date';
+  }
+
+  @override
   String financesLinkAction(String space) {
     return 'Apri per $space';
   }
@@ -23588,6 +23594,17 @@ class AppLocalizationsIt extends AppLocalizations {
       locale: localeName,
       other: '$count scadute',
       one: '1 scaduta',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String financesOverdueHidden(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count scadute, importi nascosti',
+      one: '1 scaduta, importo nascosto',
     );
     return '$_temp0';
   }
@@ -37951,6 +37968,11 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String mySpacesCountOf(int shown, int total) {
+    return '$shown di $total';
+  }
+
+  @override
   String get mySpacesDiscover => 'Scopri i posti';
 
   @override
@@ -37976,6 +37998,9 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get mySpacesLayoutList => 'Mostra come elenco';
+
+  @override
+  String get mySpacesLookInDiscover => 'Cerca in Scopri';
 
   @override
   String get mySpacesManage => 'Gestisci le attività di questo server';
@@ -43844,13 +43869,13 @@ class AppLocalizationsIt extends AppLocalizations {
   String get profilesCopyEmail => 'Copia e-mail';
 
   @override
-  String get profilesDefault => 'Predefinito all\'avvio';
+  String get profilesDefault => 'Si apre per prima';
 
   @override
   String get profilesEmailCopied => 'E-mail copiata.';
 
   @override
-  String get profilesMakeDefault => 'Usa come predefinito all\'avvio';
+  String get profilesMakeDefault => 'Apri per prima';
 
   @override
   String profilesNotMember(int count) {
@@ -75468,6 +75493,13 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get visibilityContact => 'WhatsApp ed e-mail';
+
+  @override
+  String get visibilityContactMembership =>
+      'Gli amministratori delle sue attività vedono comunque ciò che serve alla sua iscrizione.';
+
+  @override
+  String get visibilityContactWho => 'Vedere quali attività mi conoscono';
 
   @override
   String get visibilityElsewhereIntro =>

@@ -122,7 +122,7 @@ class _MessengerState extends ConsumerState<AccountMessengerScreen> {
     void submit(String value) => setState(() => _query = value);
     return MePage(
       key: const ValueKey('account-messenger'),
-      title: handOffTo == null ? l.portalMessenger : l.newConversationTitle,
+      title: l.newConversationTitle,
       moreKey: const ValueKey('account-messenger-more'),
       tools: [
         // who may find and write to me HERE is chosen per audience in Me › Who sees me, with a live preview; a linked
