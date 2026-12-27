@@ -358,12 +358,10 @@ select is((select e.status || '|' || (e.actor_member_id = pg_temp.u(201)) || '|'
 do $$ begin
   perform set_config('dep.k', pg_temp.new_order(jsonb_build_array(pg_temp.line('100')), 'retail'), false);
   perform set_config('dep.l11', pg_temp.paid(current_setting('dep.k'), 10000, 742)::text, false);
-  perform set_config('dep.k.told', pg_temp.deposits(current_setting('dep.k')) || pg_temp.told(current_setting('dep.i'), 100), false);
   perform set_config('dep.f3', pg_temp.final_invoice(current_setting('dep.k'), 743), false);
-  perform pg_temp.must(1, format('select public.match_invoice(%L, %L, ''exact'')::text', current_setting('dep.f3'), current_setting('dep.l11')));
 end $$;
 select is(pg_temp.deposits(current_setting('dep.k')) || '|' || (select i.total_cents || '|' || public.invoice_settled_cents(i.id) from public.invoices i where i.id::text = current_setting('dep.f3')),
-  '0|10000|10000', 'on a retail order the final invoice is paid with the money, without a deposit invoice in between');
+  '1|0|0', 'a payment on a retail order makes its deposit invoice, and the final invoice takes it off');
 
 -- ── goods, a charge that goes with goods, no VAT, withdrawn, twice, a quote's deposit of before ──
 do $$ declare v text; begin

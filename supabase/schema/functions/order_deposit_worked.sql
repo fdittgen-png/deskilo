@@ -14,7 +14,7 @@ declare
   v_message text;
   v_detail text;
 begin
-  if not public.order_payment_makes_deposit(p_order) then
+  if not public.order_deposit_applies(p_order) then
     return jsonb_build_object('state', 'none', 'amount_minor', p_amount, 'vat_minor', 0, 'missing', '[]'::jsonb);
   end if;
   select * into v_actor from public.members m where m.id = p_actor_id;

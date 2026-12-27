@@ -25,7 +25,7 @@ begin
   select d.invoice_id into v_invoice from public.customer_quote_deposits d where d.payment_ledger_id = p_ledger_id;
   if v_invoice is not null then return jsonb_build_object('state', 'made', 'invoice_id', v_invoice); end if;
   select * into v_ledger from public.ledger_entries le where le.id = p_ledger_id for update;
-  if not public.order_payment_makes_deposit(v_o)
+  if not public.order_deposit_applies(v_o)
      or not exists (select 1 from public.customer_order_advances(v_o) a where a.payment_id = p_ledger_id and a.left_minor = v_ledger.amount_cents) then
     return jsonb_build_object('state', 'none');
   end if;

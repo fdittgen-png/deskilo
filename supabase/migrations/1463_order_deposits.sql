@@ -374,15 +374,6 @@ $fn$;
 comment on function public.order_deposit_applies(public.customer_orders) is 'Whether a payment on this order gets a deposit invoice: a confirmed sale without a final invoice, where the country knows one.';
 revoke execute on function public.order_deposit_applies(public.customer_orders) from public, anon, authenticated;
 
--- Whether a payment recorded on this order makes a deposit invoice by itself. On a retail order the money comes with the
--- goods: its payment waits for the final invoice, and who takes money ahead there asks for a deposit.
-create or replace function public.order_payment_makes_deposit(p_order public.customer_orders) returns boolean
-language sql stable security definer set search_path to 'public' as $fn$
-  select p_order.order_type <> 'retail' and public.order_deposit_applies(p_order)
-$fn$;
-comment on function public.order_payment_makes_deposit(public.customer_orders) is 'Whether a payment recorded on this order makes a deposit invoice by itself: not on a retail order, where the money comes with the goods.';
-revoke execute on function public.order_payment_makes_deposit(public.customer_orders) from public, anon, authenticated;
-
 -- What a payment of this amount makes: the deposit invoice with its VAT, what the issuer misses for it, or nothing. It runs the real issuer and rolls it back.
 create or replace function public.order_deposit_worked(p_order public.customer_orders, p_amount bigint, p_actor_id uuid) returns jsonb
 language plpgsql security definer set search_path to 'public' as $fn$
@@ -394,7 +385,7 @@ declare
   v_message text;
   v_detail text;
 begin
-  if not public.order_payment_makes_deposit(p_order) then
+  if not public.order_deposit_applies(p_order) then
     return jsonb_build_object('state', 'none', 'amount_minor', p_amount, 'vat_minor', 0, 'missing', '[]'::jsonb);
   end if;
   select * into v_actor from public.members m where m.id = p_actor_id;
@@ -440,7 +431,7 @@ begin
   select d.invoice_id into v_invoice from public.customer_quote_deposits d where d.payment_ledger_id = p_ledger_id;
   if v_invoice is not null then return jsonb_build_object('state', 'made', 'invoice_id', v_invoice); end if;
   select * into v_ledger from public.ledger_entries le where le.id = p_ledger_id for update;
-  if not public.order_payment_makes_deposit(v_o)
+  if not public.order_deposit_applies(v_o)
      or not exists (select 1 from public.customer_order_advances(v_o) a where a.payment_id = p_ledger_id and a.left_minor = v_ledger.amount_cents) then
     return jsonb_build_object('state', 'none');
   end if;
