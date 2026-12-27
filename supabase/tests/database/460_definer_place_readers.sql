@@ -104,15 +104,17 @@ insert into listed (sig, tables, reason) values
    'whether the plan lets anybody book a place a lease covers: yes or no and no place''s name; no client calls it, only the lease''s own functions'),
   ('lease_places_standing(uuid,text[],uuid[],timestamp with time zone,timestamp with time zone)', 'reservations',
    'the time and the place of the bookings on what a lease covers, without the person, for who reads or writes the lease under the finance or the lease right; no client calls it, only the lease''s own functions'),
-  ('site_offices_on(uuid,uuid,date)', 'levels,offices',
+  ('site_offices_on(uuid,uuid,date)', 'offices',
    'the ids of the offices of a site, without a name, by which the share of a site is spread; no client calls it, only the cost allocation, for who reads it under the finance and the analysis right'),
+  ('floor_site_on(uuid,uuid,date)', 'levels',
+   'the id and the name of the site a floor belongs to on a day; no client calls it, only the way up and the functions that place a cost or a booking'),
+  ('floor_site_spans(uuid)', 'levels',
+   'the sites the floors had with their days; no client calls it, only the lease''s own functions, the cost allocation and the read of the floors under the sites right'),
   ('place_path(uuid,text,uuid,date)', 'desks,levels,offices,seats',
    'the names from the site down to a place; no client calls it, only the lease''s own functions and the read of where the storage places stand, for who reads the stock under the stock rights'),
   ('lease_place_spot(uuid,text,uuid)', 'desks,levels,offices,seats',
    'the names of the places a lease covers, for who reads or writes the lease under the finance or the lease right; no client calls it, only the lease''s own functions'),
   ('purchase_place_name(purchase_lines)', 'desks,levels,offices,seats',
-   'callable by the service role only'),
-  ('purchase_resource_site(uuid,text,uuid)', 'levels',
    'callable by the service role only'),
   ('rebalance_member_credits(uuid,timestamp with time zone,uuid)', 'reservations',
    'callable by the service role only'),
@@ -146,7 +148,7 @@ insert into listed (sig, tables, reason) values
    'callable by the service role only'),
   ('set_level_kind_v1(uuid,uuid,text)', 'desks,levels,offices,reservations,seats',
    'writes or checks: returns an id, nothing, or a refusal about what the caller acts on, under the right to manage the rooms'),
-  ('set_level_site(uuid,uuid)', 'levels',
+  ('set_level_site(uuid,uuid,date)', 'levels',
    'under the sites right'),
   ('price_rule_place_ours(uuid,text,uuid)', 'desks,levels,offices,seats',
    'callable by the service role only'),
@@ -245,7 +247,7 @@ select is((select coalesce(string_agg(l.sig, ', ' order by l.sig), '') from list
             where l.reason like 'callable by the service role only%'
               and has_function_privilege('authenticated', l.sig::regprocedure, 'execute')), '',
   'every entry listed as callable by the service role only is not executable by a signed-in client');
-select ok((select count(*) from listed) = 93, 'the list holds 93 reasoned exceptions');
+select ok((select count(*) from listed) = 94, 'the list holds 94 reasoned exceptions');
 
 select * from finish();
 rollback;

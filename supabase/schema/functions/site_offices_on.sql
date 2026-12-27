@@ -7,9 +7,9 @@ CREATE OR REPLACE FUNCTION public.site_offices_on(p_workspace_id uuid, p_site_id
  SET search_path TO ''
 AS $function$
   select o.id
-    from public.levels l
-    join public.offices o on o.level_id = l.id and o.workspace_id = l.workspace_id
-   where l.workspace_id = p_workspace_id
-     and coalesce(l.site_id, (public.default_site(p_workspace_id)).id) = p_site_id
+    from public.floor_site_spans(p_workspace_id) f
+    join public.offices o on o.level_id = f.floor_id and o.workspace_id = p_workspace_id
+   where f.site_id = p_site_id and coalesce(p_on, 'infinity') >= f.from_day
+     and (coalesce(p_on, 'infinity') < f.until_day or f.until_day = 'infinity')
    order by o.id;
 $function$

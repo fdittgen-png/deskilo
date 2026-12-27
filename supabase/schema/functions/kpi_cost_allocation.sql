@@ -71,21 +71,22 @@ begin
                     from ls where ls.outcome = 'rule'
                    group by ls.rule_row, ls.rule_id, ls.revision, ls.basis, ls.total_weight) y), '[]'::jsonb),
          coalesce((select jsonb_agg(jsonb_build_object(
-             'site_id', z.site_id, 'name', coalesce(si.name, ''),
+             'site_id', z.site_id, 'name', coalesce(si.name, (select max(h.site_name) from public.level_sites h
+                 where h.workspace_id = p_workspace_id and h.belongs_to = z.site_id), ''),
              'placed_minor', z.placed::text, 'resources_minor', z.received::text)
              order by z.site_id)
             from (select q.site_id,
                          coalesce(sum(q.minor) filter (where q.on_site), 0) as placed,
                          coalesce(sum(q.minor) filter (where not q.on_site), 0) as received
                     from (select case when ls.resource_kind = 'site' then ls.resource_id::uuid
-                                      else (select coalesce(rs.site_id, (public.default_site(p_workspace_id)).id)
-                                              from public.purchase_resource_site(
-                                              p_workspace_id, ls.resource_kind, ls.resource_id::uuid) rs) end as site_id,
+                                      -- the day of the line: its document's, or its bank line's
+                                      else (select p.id from public.place_path(p_workspace_id, ls.resource_kind,
+                                              ls.resource_id::uuid, ls.dated) p where p.depth = 0) end as site_id,
                                  ls.resource_kind = 'site' as on_site, ls.minor
                             from ls where ls.minor <> 0 and ls.outcome in ('rule', 'placed', 'site')) q
                    where q.site_id is not null
                    group by q.site_id) z
-            left join public.sites si on si.id = z.site_id), '[]'::jsonb)
+            left join public.sites si on si.id = z.site_id and si.workspace_id = p_workspace_id), '[]'::jsonb)
     into v_total, v_direct, v_shared, v_placed, v_conflicts, v_mixed, v_resources, v_rules, v_sites;
 
   if v_mixed then

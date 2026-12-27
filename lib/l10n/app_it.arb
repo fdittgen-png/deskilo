@@ -12734,6 +12734,17 @@
   "@firstPlanHelper": {
     "description": "under the choice of plan of a person the desk adds"
   },
+  "floorSiteBetween": "{site}, dal {from} al {to}",
+  "floorSiteDayAhead": "Un piano cambia sede oggi o in un giorno passato. Scelga un giorno precedente.",
+  "floorSiteDayClosed": "I libri sono chiusi per quel giorno. Il primo giorno aperto è il {day}.",
+  "floorSiteDayMissing": "Indichi da quale giorno.",
+  "floorSiteEarlier": "Sedi precedenti",
+  "floorSiteFrom": "Da quando?",
+  "floorSiteFromHelp": "Quanto precede quel giorno resta alla vecchia sede: i suoi costi e le sue prenotazioni.",
+  "floorSiteKnownFrom": "Noto dal {day}. La sede prima di quel giorno non è stata registrata.",
+  "floorSiteMoveFailed": "Il piano non è stato spostato. Riprovi.",
+  "floorSiteMoveTitle": "{floor} passa a {site}",
+  "floorSiteUntil": "{site}, fino al {to}",
   "foreignSiteInvoicesEmpty": "Nessuna fattura è stata emessa da una sede di questo tipo.",
   "@foreignSiteInvoicesEmpty": {
     "description": "That list when it is empty"

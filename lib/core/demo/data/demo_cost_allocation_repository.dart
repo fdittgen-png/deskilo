@@ -250,7 +250,7 @@ class DemoCostAllocationRepository implements CostAllocationRepository {
       final positive = _landed([
         for (final w in x.rule!.weights)
           if (w.weight > 0) AllocationShare(resourceKind: w.resourceKind, resourceId: w.resourceId, minor: 0),
-      ], _officesOf).length;
+      ], _officesOn(x.line.dated)).length;
       if (positive == 1) direct += minor;
       if (positive > 1) spread += minor;
     }
@@ -310,16 +310,16 @@ class DemoCostAllocationRepository implements CostAllocationRepository {
       toMonth,
     );
     // A resource's shares; a site's placed lines and its resources' shares.
-    bool behind(AllocationShare s) =>
+    bool behind(AllocationShare s, DateTime day) =>
         s.minor != 0 &&
         ((s.resourceKind == resourceKind && s.resourceId == resourceId) ||
             (resourceKind == 'site' &&
                 s.resourceKind != 'site' &&
-                _site(s) == resourceId));
+                _site(s, day) == resourceId));
     final out = <CostAllocationLine>[
       for (final x in lines.map(_share))
         for (final s in x.shares)
-          if (behind(s))
+          if (behind(s, x.line.dated))
             CostAllocationLine(
               purchaseLineId: x.line.key,
               purchaseId: x.line.purchaseId,
@@ -446,7 +446,7 @@ class DemoCostAllocationRepository implements CostAllocationRepository {
         line: line,
         outcome: AllocationOutcome.rule,
         rule: rule,
-        shares: _landed(shares ?? const [], _officesOf),
+        shares: _landed(shares ?? const [], _officesOn(line.dated)),
         conflict: false,
       );
     }
@@ -494,11 +494,13 @@ class DemoCostAllocationRepository implements CostAllocationRepository {
     ];
   }
 
-  String? _site(AllocationShare s) =>
-      demoResourceSite(plan, s.resourceKind, s.resourceId) ?? defaultSiteId;
+  /// The site the place of a share stood at on [day], the day of its line.
+  String? _site(AllocationShare s, DateTime day) =>
+      demoResourceSite(plan, s.resourceKind, s.resourceId, day) ?? defaultSiteId;
 
-  /// The offices that take the part of a site.
-  List<String> _officesOf(String siteId) => demoSiteOffices(plan, siteId, defaultSiteId: defaultSiteId);
+  /// The offices that take the part of a site on [day].
+  List<String> Function(String siteId) _officesOn(DateTime day) =>
+      (siteId) => demoSiteOffices(plan, siteId, day, defaultSiteId: defaultSiteId);
 
   @override
   Future<LeaseRentSpread> rentSpread(String workspaceId, String leaseId) async {
@@ -544,7 +546,7 @@ class DemoCostAllocationRepository implements CostAllocationRepository {
         if (s.minor == 0) continue;
         if (s.resourceKind == 'site') {
           placed[s.resourceId] = (placed[s.resourceId] ?? 0) + s.minor;
-        } else if (_site(s) case final site?) {
+        } else if (_site(s, x.line.dated) case final site?) {
           received[site] = (received[site] ?? 0) + s.minor;
         }
       }

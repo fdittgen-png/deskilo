@@ -24394,6 +24394,51 @@ class AppLocalizationsIt extends AppLocalizations {
       'La persona inizia con questo piano. Può cambiarlo in seguito.';
 
   @override
+  String floorSiteBetween(String site, String from, String to) {
+    return '$site, dal $from al $to';
+  }
+
+  @override
+  String get floorSiteDayAhead =>
+      'Un piano cambia sede oggi o in un giorno passato. Scelga un giorno precedente.';
+
+  @override
+  String floorSiteDayClosed(String day) {
+    return 'I libri sono chiusi per quel giorno. Il primo giorno aperto è il $day.';
+  }
+
+  @override
+  String get floorSiteDayMissing => 'Indichi da quale giorno.';
+
+  @override
+  String get floorSiteEarlier => 'Sedi precedenti';
+
+  @override
+  String get floorSiteFrom => 'Da quando?';
+
+  @override
+  String get floorSiteFromHelp =>
+      'Quanto precede quel giorno resta alla vecchia sede: i suoi costi e le sue prenotazioni.';
+
+  @override
+  String floorSiteKnownFrom(String day) {
+    return 'Noto dal $day. La sede prima di quel giorno non è stata registrata.';
+  }
+
+  @override
+  String get floorSiteMoveFailed => 'Il piano non è stato spostato. Riprovi.';
+
+  @override
+  String floorSiteMoveTitle(String floor, String site) {
+    return '$floor passa a $site';
+  }
+
+  @override
+  String floorSiteUntil(String site, String to) {
+    return '$site, fino al $to';
+  }
+
+  @override
   String get foreignSiteInvoicesEmpty =>
       'Nessuna fattura è stata emessa da una sede di questo tipo.';
 

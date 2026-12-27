@@ -9,6 +9,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import '../../../core/cache/cache_store.dart';
 import '../../workspace/domain/workspace_feature.dart';
 import '../../workspace/providers/workspace_providers.dart';
+import '../application/floor_site_commands.dart';
 import '../data/supabase_floor_plan_repository.dart';
 import '../domain/floor_plan.dart';
 import '../domain/floor_plan_repository.dart';
@@ -42,6 +43,21 @@ Future<List<Level>> levels(Ref ref) async {
   if (workspaceId == null) return const [];
   return repository.fetchLevels(workspaceId);
 }
+
+/// The sites the floors of the current business had, with the days a move may count from.
+@riverpod
+Future<FloorSites?> floorSites(Ref ref) async {
+  final repository = ref.watch(floorPlanRepositoryProvider);
+  // a floor that was written is read again with its days
+  final levels = ref.watch(levelsProvider.future);
+  final workspaceId = await currentWorkspaceId(ref);
+  await levels;
+  return workspaceId == null ? null : repository.fetchFloorSites(workspaceId);
+}
+
+/// The moves of the floors between the sites.
+@riverpod
+FloorSiteCommands floorSiteCommands(Ref ref) => FloorSiteCommands(ref.watch(floorPlanRepositoryProvider));
 
 /// Everything drawn on one level. Family-keyed by level id.
 @riverpod

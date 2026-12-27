@@ -4,11 +4,12 @@ CREATE OR REPLACE FUNCTION public.lease_floor_moved()
  RETURNS trigger
  LANGUAGE plpgsql
  SECURITY DEFINER
- SET search_path TO ''
+ SET search_path TO 'public'
 AS $function$
 begin
   perform public.lease_floors_check(new.workspace_id, case when tg_table_name = 'levels' then array[new.id]
-    else array(select v.id from public.levels v where v.workspace_id = new.workspace_id and v.site_id is null) end);
+    else array(select v.id from public.levels v where v.workspace_id = new.workspace_id and v.site_id is null) end,
+    public.workspace_today(new.workspace_id));
   return null;
 end;
 $function$

@@ -16,14 +16,12 @@ import '../../../../core/navigation/place_seams.dart';
 import '../../../../core/navigation/routes.dart';
 import '../../../../core/parties/party_values.dart';
 import '../../../../core/places/plan_places.dart';
-import '../../../../core/theme/app_spacing.dart';
+import '../../../../core/realtime/saved_to.dart';
 import '../../../../core/trace/guarded.dart';
 import '../../../../core/ui/app_snack.dart';
-import '../../../../core/ui/async_read_body.dart';
-import '../../../../core/ui/dropdown_field.dart';
 import '../../../../core/ui/kit/master_list_page.dart';
 import '../../../../core/ui/kit/records_table.dart';
-import '../../../plan/providers/floor_plan_providers.dart';
+import '../../../plan/presentation/widgets/floor_site_list.dart';
 import '../../domain/site.dart';
 import '../../domain/workspace.dart';
 import '../../providers/workspace_providers.dart';
@@ -57,7 +55,7 @@ class SitesScreen extends ConsumerWidget {
         children: [
           Expanded(flex: 3, child: _table(context, ref, sites)),
           if (sites.value case final rows? when rows.length > 1)
-            Flexible(child: SingleChildScrollView(child: _Levels(sites: rows))),
+            Flexible(child: SingleChildScrollView(child: FloorSiteList(sites: [for (final s in rows) (id: s.id, name: s.name, isDefault: s.isDefault)]))),
         ],
       ),
     );
@@ -141,9 +139,9 @@ class SitesScreen extends ConsumerWidget {
       },
     );
     if (!context.mounted) return;
-    ref
-      ..invalidate(sitesProvider)
-      ..invalidate(levelsProvider);
+    ref.invalidate(sitesProvider);
+    await savedTo(ref, const ['levels']);
+    if (!context.mounted) return;
     if (ok && !result.delete) {
       AppSnack.success(context, l10n.siteSaved);
     }
@@ -176,62 +174,4 @@ Future<bool> _movingFloors(
   );
   if (refused case final why? when context.mounted) AppSnack.error(context, why);
   return ok;
-}
-
-/// The levels, each with the site it stands at: picked here, a level with no site of its own is at the default one.
-class _Levels extends ConsumerWidget {
-  const _Levels({required this.sites});
-
-  final List<Site> sites;
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final l10n = context.l10n;
-    final rows = sites;
-    final read = ref.watch(levelsProvider);
-    if (read case AsyncError(:final error)) {
-      // a failed levels read says so, with Try again; it never reads as "no level to place"
-      return ReadFailureBanner(
-        key: const ValueKey('sites-levels-failed'),
-        error: error,
-        onRetry: () => ref.invalidate(levelsProvider),
-      );
-    }
-    final levels = read.value;
-    if (levels == null || levels.isEmpty) return const SizedBox.shrink();
-    return Column(
-      key: const ValueKey('sites-levels'),
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        const SizedBox(height: AppSpacing.md),
-        Text(l10n.sitesLevels, style: Theme.of(context).textTheme.titleSmall),
-        const SizedBox(height: AppSpacing.sm),
-        for (final level in levels)
-          ListTile(
-            key: ValueKey('site-level-${level.id}'),
-            contentPadding: EdgeInsets.zero,
-            title: Text(level.name),
-            trailing: AppCompactDropdown<String>(
-              key: ValueKey('site-level-pick-${level.id}'),
-              semanticLabel: level.name,
-              value: rows.any((s) => s.id == level.siteId && !s.isDefault)
-                  ? level.siteId!
-                  : '',
-              items: [for (final s in rows) (s.isDefault ? '' : s.id, s.name)],
-              onChanged: (v) async {
-                final ok = await _movingFloors(
-                  context,
-                  ref.read(floorMoveRefusalProvider),
-                  message: 'level site change failed',
-                  action: () => ref
-                      .read(floorPlanRepositoryProvider)
-                      .setLevelSite(level.id, v.isEmpty ? null : v),
-                );
-                if (ok) ref.invalidate(levelsProvider);
-              },
-            ),
-          ),
-      ],
-    );
-  }
 }

@@ -7,6 +7,7 @@ CREATE OR REPLACE FUNCTION public.lease_place_spot(p_workspace_id uuid, p_kind t
  SET search_path TO ''
 AS $function$
   select array_agg(p.id order by p.depth), array_agg(p.name order by p.depth), array_agg(r.rank || p.id::text order by p.depth)
+    -- now: whoever asks for another day reads floor_site_spans beside it
     from public.place_path(p_workspace_id, p_kind, p_id, null) p
     cross join lateral (select case p.kind
       when 'seat' then (select lpad(s.y::text, 10, '0') || lpad(s.x::text, 10, '0') from public.seats s where s.id = p.id)

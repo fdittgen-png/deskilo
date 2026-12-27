@@ -7178,13 +7178,16 @@ Usted dirige más de una dirección y quiere que cada planta y cada miembro pert
 1. Active **Sedes** en [Funciones](app:/features).
 2. Abra [Sedes](app:/settings/sites) y toque **Añadir una sede**.
 3. Rellene **Nombre de la sede**, **Calle y número**, **Código postal**, **Ciudad** y **País**. El formulario empieza con la dirección de su empresa: cámbiela por la de la sede. Solo el nombre es obligatorio.
-4. Guarde y elija después las plantas que le pertenecen.
+4. Guarde y elija después las plantas que le pertenecen. **¿Desde cuándo?** pregunta el día en que la planta cambia de sede; se propone hoy.
 
 **Conviene saber**
 
 - **Sedes** no necesita plazas: un estudio o una tienda con una segunda dirección también la activa. Solo un negocio con plazas tiene niveles que elegir.
 - La sede predeterminada lleva la dirección del espacio. La sede de origen de un miembro es la dirección que figura en sus documentos.
 - Una planta se queda en su sede si dos contratos de alquiler en vigor fueran a cubrir entonces el mismo lugar. Dé primero al lugar un último día en uno de los contratos: véase [Los lugares que incluye un contrato de alquiler](help:user.money.purchases.lease.places).
+- Lo anterior a ese día se queda en la sede antigua: sus costes y sus reservas. **Sedes anteriores**, debajo de la planta, nombra cada una con sus días.
+- Una planta cambia de sede hoy o en un día pasado, nunca en un período cerrado de los libros. El rechazo indica el primer día abierto.
+- **Conocido desde** significa que la sede anterior a ese día no se registró. Los costes de un día anterior figuran en la primera sede conocida.
 - **Eliminar esta sede** devuelve sus plantas y miembros a la sede predeterminada.
 - Una sede que es su propia entidad legal puede llevar su propio registro y número de IVA.
 

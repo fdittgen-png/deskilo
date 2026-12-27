@@ -1,0 +1,9 @@
+# set_level_site (restated in 1447) is restated from its snapshot (supabase/schema/functions, pg_get_functiondef of the replayed
+# schema): the right to the sites, the function of several sites, the lock of the business and both refusals stand as before, in
+# the same order. Against it the change is the day the floor moves on, with its two refusals, the record of that day, and the
+# leases asked from that day. pgTAP 148, 1447 and 1460 run it.
+set_level_site@1460
+# purchase_write_lines (0675, patched by 0960, 1334 and 1343) is restated from its snapshot, which carries the patches: the picked
+# units, the VAT of the bill and that of its category. Against it the change is the site of a place, taken on the day of the bill
+# and only while the site exists. The refusals keep their words and say the code they had. pgTAP 221, 1449 and 1460 run it.
+purchase_write_lines@1460

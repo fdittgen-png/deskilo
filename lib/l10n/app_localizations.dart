@@ -37413,6 +37413,72 @@ abstract class AppLocalizations {
   /// **'The person starts with this plan. You can change it later.'**
   String get firstPlanHelper;
 
+  /// a site a floor had, with its first and last day
+  ///
+  /// In en, this message translates to:
+  /// **'{site}, {from} to {to}'**
+  String floorSiteBetween(String site, String from, String to);
+
+  /// the server refuses a day in the future
+  ///
+  /// In en, this message translates to:
+  /// **'A floor moves today or on a day that is over. Choose an earlier day.'**
+  String get floorSiteDayAhead;
+
+  /// the server refuses a day in a closed period
+  ///
+  /// In en, this message translates to:
+  /// **'The books are closed for that day. The first open day is {day}.'**
+  String floorSiteDayClosed(String day);
+
+  /// said when no day is given
+  ///
+  /// In en, this message translates to:
+  /// **'Say from which day on.'**
+  String get floorSiteDayMissing;
+
+  /// above the sites a floor had before
+  ///
+  /// In en, this message translates to:
+  /// **'Earlier sites'**
+  String get floorSiteEarlier;
+
+  /// label of the first day of a floor at its new site
+  ///
+  /// In en, this message translates to:
+  /// **'From when?'**
+  String get floorSiteFrom;
+
+  /// under the day of a move
+  ///
+  /// In en, this message translates to:
+  /// **'What was before this day stays with the old site: its costs and its bookings.'**
+  String get floorSiteFromHelp;
+
+  /// under a site that was taken over when the days began to be kept
+  ///
+  /// In en, this message translates to:
+  /// **'Known since {day}. The site before that day was not recorded.'**
+  String floorSiteKnownFrom(String day);
+
+  /// said in the form when the move of a floor failed for no reason the server names
+  ///
+  /// In en, this message translates to:
+  /// **'The floor was not moved. Try again.'**
+  String get floorSiteMoveFailed;
+
+  /// title of the form that moves a floor to another site
+  ///
+  /// In en, this message translates to:
+  /// **'{floor} moves to {site}'**
+  String floorSiteMoveTitle(String floor, String site);
+
+  /// a site a floor had since always, with its last day
+  ///
+  /// In en, this message translates to:
+  /// **'{site}, until {to}'**
+  String floorSiteUntil(String site, String to);
+
   /// That list when it is empty
   ///
   /// In en, this message translates to:
