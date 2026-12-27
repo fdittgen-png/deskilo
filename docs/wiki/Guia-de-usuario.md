@@ -3432,11 +3432,12 @@ El espacio alquila su local, y quiere registrar una sola vez la renta y los gast
 **Pasos**
 
 1. Abra [Compras](https://fdittgen-png.github.io/deskilo/#/money/purchases) y toque **Contrato de alquiler**.
-2. Toque **Añadir un contrato**. Elija el **Arrendador (un proveedor)**, escriba el **Local (dirección)** y la fecha de **Inicio**. Añada **Fijo hasta**, **Preaviso en meses**, la **Fianza** y una **Indexación (nota)** si el contrato los prevé.
-3. En **Renta y gastos**, toque **Nuevo importe**. Elija el **Concepto** (**Renta**, **Anticipo de gastos** u **Otro concepto**), el **Importe**, la periodicidad (**Pago**) y el día de inicio (**Desde**).
-4. Cuando la renta cambie, añada un **Nuevo importe** desde su fecha. Sustituye al importe vigente; el anterior queda en el historial.
-5. Para terminar el contrato, toque **Dar preaviso**. Introduzca **Preaviso dado el**, **El contrato termina el** y **¿Por qué termina?**.
-6. Cuando el arrendador facture los gastos del año, toque **Liquidar gastos**. Introduzca el período, el **Importe facturado** y el día de pago (**Vence el**).
+2. Toque **Añadir un contrato**. Un contrato se registra en tres pasos. En **Los locales**, elija el **Arrendador (un proveedor)** y escriba el **Local (dirección)**. Añada **Fijo hasta**, **Preaviso en meses** y la **Fianza** si el contrato los prevé; lo demás está plegado en **Superficie e indexación**.
+3. En **Qué incluye**, marque las plantas o salas que alquila: vea [Los lugares que incluye un contrato de alquiler](#los-lugares-que-incluye-un-contrato-de-alquiler).
+4. En **Inicio y alquiler**, indique el **Inicio**, el **Primer importe** y la periodicidad (**Pago**). **Los primeros periodos** muestran qué se deberá y por qué días. Toque **Activar el contrato** y el contrato queda en vigor. O toque **Guardar borrador** y termínelo otro día con **Continuar el borrador**.
+5. Para los gastos, o cuando la renta cambie, toque **Nuevo importe** en **Renta y gastos**. Elija el **Concepto** (**Renta**, **Anticipo de gastos** u **Otro concepto**), el **Importe**, la periodicidad (**Pago**) y el día de inicio (**Desde**). Sustituye al importe vigente del mismo concepto; el anterior queda en el historial.
+6. Para terminar el contrato, toque **Dar preaviso**. Introduzca **Preaviso dado el**, **El contrato termina el** y **¿Por qué termina?**.
+7. Cuando el arrendador facture los gastos del año, toque **Liquidar gastos**. Introduzca el período, el **Importe facturado** y el día de pago (**Vence el**).
 
 **Conviene saber**
 
@@ -3446,6 +3447,29 @@ El espacio alquila su local, y quiere registrar una sola vez la renta y los gast
 - Registrar el contrato requiere **Registrar el contrato de alquiler**; el espacio debe tener activado **Contrato de alquiler del local**.
 
 **Véase también:** [Los vencimientos de renta y las facturas que los cubren](#los-vencimientos-de-renta-y-las-facturas-que-los-cubren) · [Saldos de proveedores](#saldos-de-proveedores)
+
+<!-- anchor: user.money.purchases.lease.places -->
+### Los lugares que incluye un contrato de alquiler
+
+**Público:** Propietario · Administrador/a con el permiso
+
+Quiere saber qué sala pertenece a qué contrato y no alquilar nunca dos veces la misma sala.
+
+**Pasos**
+
+1. Abra [Compras](https://fdittgen-png.github.io/deskilo/#/money/purchases) y toque **Contrato de alquiler**. Registre un contrato nuevo, o toque **Editar** en uno en vigor.
+2. En **Lugares incluidos**, marque lo que alquila: una planta, una sala, una mesa o un puesto, o una sede entera si tiene varias. Una planta incluye todas sus salas. Si solo alquila algunas, márquelas a ellas y no la planta.
+3. Cuando se rechaza un lugar, el motivo aparece debajo de la selección. Si el lugar pertenece a otro contrato en vigor, quite aquí la marca, o dele antes un último día en el otro contrato.
+4. Cuando un lugar deja un contrato en vigor, toque **Editar** en el contrato, quite la marca y elija el último día del lugar. Pertenece al contrato hasta ese día, incluido.
+
+**Conviene saber**
+
+- Puede dejar los lugares para más tarde. El contrato está en vigor de todos modos.
+- Un borrador no bloquea a nadie: dos borradores pueden indicar la misma sala. Un contrato en vigor conserva sus lugares hasta su último día, y ningún otro contrato puede tomarlos para los mismos días, ni siquiera como borrador.
+- Indicar lugares no reparte la renta entre ellos. La renta sigue siendo un solo coste del contrato.
+- Un lugar que añade a un contrato en vigor pertenece a él desde hoy. Si toma el relevo de otro que se va, empieza al día siguiente.
+
+**Véase también:** [El contrato de alquiler del local](#el-contrato-de-alquiler-del-local) · [Salas alquiladas](#salas-alquiladas)
 
 <!-- anchor: user.money.purchases.commitments -->
 ### Los vencimientos de renta y las facturas que los cubren

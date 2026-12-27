@@ -61,10 +61,7 @@ List<String> overridesWatchingLate(String source) {
 }
 
 /// Closures that read one record per row of the first read, so they cannot watch everything first. The set only shrinks.
-const _perRow = {
-  // the places a till's board may stand on: one plan per level, listened to by the open settings page
-  'lib/app/till_wiring.dart: tillBoardPlacesProvider',
-};
+const _perRow = <String>{};
 
 void main() {
   test('no overriding closure watches after its first await', () {

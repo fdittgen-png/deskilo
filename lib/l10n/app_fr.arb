@@ -10887,6 +10887,7 @@
   "exportSheetNameInvoiceLinkDeliveries": "Remises aux clients liés",
   "exportSheetNameInvoiceMatches": "Règlements des factures",
   "exportSheetNameInvoiceReminders": "Relances",
+  "exportSheetNameLeasePlaces": "Lieux du bail",
   "exportSheetNameLeaseSettlements": "Régularisations du bail",
   "exportSheetNameLeaseTerms": "Conditions du bail",
   "exportSheetNameLedger": "Comptes des membres",
@@ -17065,6 +17066,7 @@
   "lateDepositSettled": "Noté",
   "lateDepositsIntro": "Ces rendez-vous n’ont pas été maintenus : l’argent reste un crédit du client jusqu’à ce que vous indiquiez s’il a été remboursé ou s’il est gardé en crédit.",
   "lateDepositsTitle": "Acomptes payés après la fin de leur réservation",
+  "leaseActivate": "Activer le bail",
   "leaseAdd": "Ajouter un bail",
   "@leaseAdd": {
     "description": "#2569 premises lease"
@@ -17073,6 +17075,7 @@
   "@leaseAddTerm": {
     "description": "#2569 premises lease"
   },
+  "leaseAmountNotAdded": "Le premier montant n’a pas été ajouté. Réessayez dans un instant.",
   "leaseCommitmentExpected": "Attendu",
   "@leaseCommitmentExpected": {
     "description": "#2575 commitment matching"
@@ -17109,6 +17112,7 @@
   "@leaseCommitmentsIntro": {
     "description": "#2575 commitment matching"
   },
+  "leaseContinue": "Continuer le brouillon",
   "leaseDeposit": "Dépôt de garantie {amount}",
   "@leaseDeposit": {
     "description": "#2569 premises lease",
@@ -17127,6 +17131,7 @@
       }
     }
   },
+  "leaseDraftSaved": "Le brouillon est enregistré.",
   "leaseEmpty": "Aucun bail enregistré.",
   "@leaseEmpty": {
     "description": "#2569 premises lease"
@@ -17195,6 +17200,8 @@
   "@leaseFieldStarts": {
     "description": "#2569 premises lease"
   },
+  "leaseFirstAmount": "Premier montant",
+  "leaseFirstPeriods": "Les premières périodes",
   "leaseFixedUntil": "Ferme jusqu’au {date}",
   "@leaseFixedUntil": {
     "description": "#2569 premises lease",
@@ -17357,10 +17364,12 @@
   "@leaseMatchWasReversed": {
     "description": "#2575 commitment matching"
   },
+  "leaseMoreFields": "Surface et indexation",
   "leaseNeedSupplier": "Enregistrez d’abord le bailleur comme fournisseur.",
   "@leaseNeedSupplier": {
     "description": "#2569 premises lease"
   },
+  "leaseNoPlaces": "Aucun lieu indiqué pour l’instant.",
   "leaseNoticeDeadline": "Préavis à donner avant le {date}",
   "@leaseNoticeDeadline": {
     "description": "#2569 premises lease",
@@ -17411,6 +17420,30 @@
       }
     }
   },
+  "leaseOldLevels": "Noté auparavant : {text}",
+  "leasePeriodLine": "Du {from} au {to} : {amount}",
+  "leasePlaceBeforeFrom": "Le dernier jour de {name} précède son premier jour, le {date}.",
+  "leasePlaceBeforeStart": "{name} ne peut pas être couvert avant le début du bail, le {date}.",
+  "leasePlaceCovered": "{name} est couvert par le bail « {lease} » à partir du {from}.",
+  "leasePlaceCoveredUntil": "{name} est couvert par le bail « {lease} » du {from} au {to}.",
+  "leasePlaceFrom": "à partir du {from}",
+  "leasePlaceFromTo": "du {from} au {to}",
+  "leasePlaceGone": "Un lieu qui n’est plus sur le plan",
+  "leasePlaceLastDay": "Dernier jour de {place}",
+  "leasePlaceLine": "{place}, {days}",
+  "leasePlacePartOf": "{name} fait partie de {other}. Choisissez l’un des deux.",
+  "leasePlaceTwice": "{name} est indiqué deux fois pour les mêmes jours.",
+  "leasePlaceUnknown": "Un lieu choisi n’est plus sur le plan. Choisissez à nouveau les lieux.",
+  "leasePlaceUntil": "jusqu’au {to}",
+  "leasePlacesLabel": "Lieux couverts",
+  "leaseProblemAmount": "Saisissez un montant supérieur à zéro.",
+  "leaseProblemArea": "Saisissez la surface en chiffres ou laissez le champ vide.",
+  "leaseProblemDeposit": "Saisissez le dépôt de garantie sous forme de montant ou laissez le champ vide.",
+  "leaseProblemEndsBeforeStart": "La durée ferme se termine avant le début du bail. Modifiez l’une des deux dates.",
+  "leaseProblemLessor": "Choisissez le bailleur.",
+  "leaseProblemMonths": "Saisissez les mois en nombre entier, 0 s’il n’y en a pas.",
+  "leaseProblemPremises": "Indiquez les locaux.",
+  "leaseProblemStart": "Choisissez le jour où le bail commence.",
   "leaseRefDocument": "Un document de contrat est joint",
   "@leaseRefDocument": {
     "description": "#4498 what a lease holds and a save keeps"
@@ -17437,10 +17470,12 @@
   "@leaseRefused": {
     "description": "#2569 premises lease"
   },
+  "leaseRuns": "Le bail est en cours.",
   "leaseSaved": "Enregistré",
   "@leaseSaved": {
     "description": "#2569 premises lease"
   },
+  "leaseSavedNotRunning": "Le bail est enregistré comme brouillon. Il n’est pas encore en cours.",
   "leaseSettle": "Régulariser les charges",
   "@leaseSettle": {
     "description": "#2569 premises lease"
@@ -17547,6 +17582,9 @@
   "@leaseStatusNotice": {
     "description": "#2569 premises lease"
   },
+  "leaseStepPlaces": "Ce qu’il couvre",
+  "leaseStepPremises": "Les locaux",
+  "leaseStepStart": "Début et loyer",
   "leaseTermAmount": "Montant",
   "@leaseTermAmount": {
     "description": "#2569 premises lease"
@@ -22193,15 +22231,24 @@
   "@placeFeedbackZero": {
     "description": "#2185 place feedback"
   },
+  "placeIncludedIn": "Compris dans {place}",
   "placeInquiryAbout": "Bonjour, j’aimerais en savoir plus sur « {service} ».",
   "placeInquiryNoWay": "Ce commerce ne peut pas être contacté d’ici.",
   "placeInquiryReachOtherwise": "Vous pouvez le joindre ici :",
   "placeInquirySendTo": "Envoyer à {business}",
+  "placeKindFloor": "Étage",
+  "placeKindRoom": "Pièce",
+  "placeKindSeat": "Place",
+  "placeNoMatch": "Aucun lieu de ce nom.",
+  "placeNoPlaces": "Votre plan est encore vide. Ajoutez d’abord un étage.",
+  "placeOffPlan": "N’est plus sur le plan",
   "placePreviewContact": "Prendre contact",
+  "placeSearch": "Rechercher un lieu",
   "placeServiceAsk": "Se renseigner sur {service}",
   "placeServiceAskShort": "Demander",
   "placeServicesOther": "Autres",
   "placeServicesTitle": "Prestations",
+  "placeTakeOff": "Retirer",
   "planAccessorySupplementHint": "Les suppléments s'appliquent par demi-journée.",
   "planActiveLabel": "Active",
   "planAfternoonChip": "Après-midi",
@@ -28493,6 +28540,7 @@
   "searchWordsFunctionOnlinePayments": "carte bancaire, stripe, mollie",
   "searchWordsFunctionParking": "voiture, garage, stationnement",
   "searchWordsFunctionPaymentReminders": "impayé, en retard, relancer",
+  "searchWordsFunctionPremisesLease": "salles que nous louons, propriétaire, bailleur, locataire",
   "searchWordsFunctionProjectMilestones": "jalons, avancement, forfait, prix fixe, recette, livrables",
   "searchWordsFunctionProjectSchedule": "gantt, échéance, calendrier, rétroplanning",
   "searchWordsFunctionProjectTime": "feuille de temps, heures, temps de travail, saisie des heures, rapport d’heures",
@@ -32440,8 +32488,6 @@
   "spaceRentalModeWhole": "Au total",
   "spaceRentalNewCustomer": "Nouveau client",
   "spaceRentalNoFee": "Ce lieu n’a pas de tarif de location pour cette durée. Fixez d’abord ses tarifs.",
-  "spaceRentalNoMatch": "Aucun espace de ce nom.",
-  "spaceRentalNoPlaces": "Vous n’avez pas encore d’espace à louer. Ajoutez d’abord un étage à votre plan.",
   "spaceRentalOff": "La location d’espaces est désactivée dans cette entreprise.",
   "spaceRentalOpenRentedRooms": "Ouvrir les salles louées",
   "spaceRentalOwnFloor": "Cet étage est à nous",
@@ -32450,7 +32496,6 @@
   "spaceRentalPastDay": "Choisissez aujourd’hui ou un jour suivant.",
   "spaceRentalPerHalfDay": "Par demi-journée",
   "spaceRentalPlaceColumn": "Espace",
-  "spaceRentalPlaceSearch": "Rechercher un espace",
   "spaceRentalPlaceToRent": "Espace à louer",
   "spaceRentalPlacesAndPrices": "Espaces et tarifs",
   "spaceRentalPriceChanged": "Le prix a changé entre-temps. Vérifiez le nouveau prix, puis louez.",

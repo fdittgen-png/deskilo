@@ -751,11 +751,12 @@ The space rents its premises, and you want the rent and charges it owes recorded
 **Steps**
 
 1. Open [Purchases](app:/money/purchases) and tap **Premises lease**.
-2. Tap **Add a lease**. Choose the **Lessor (a supplier)**, write the **Premises (address)** and the **Starts on** date. Add **Fixed until**, **Notice in months**, the **Deposit** and an **Indexation (note)** if the lease has them.
-3. Under **Rent and charges**, tap **New amount**. Choose the **Charge** (**Rent**, **Service charge advance** or **Other charge**), the **Amount**, how often it is **Paid** and **From** which day.
-4. When the rent changes, add a **New amount** from its date. It replaces the amount in force; the earlier one stays in the history.
-5. To end the lease, tap **Give notice**. Enter **Notice given on**, **The lease ends on** and **Why does it end?**.
-6. Once the lessor bills the year's service charges, tap **Settle charges**. Enter the period, the **Amount billed** and the day it is **Due on**.
+2. Tap **Add a lease**. A lease is recorded in three steps. In **The premises**, choose the **Lessor (a supplier)** and write the **Premises (address)**. Add **Fixed until**, **Notice in months** and the **Deposit** if the lease has them; the rest is folded under **Area and indexation**.
+3. In **What it covers**, tick the floors or rooms you rent: see [The places a lease covers](help:user.money.purchases.lease.places).
+4. In **Start and rent**, give **Starts on**, the **First amount** and how often it is **Paid**. **The first periods** show what is due and for which days. Tap **Activate lease**, and the lease runs. Or tap **Save draft** and finish it another day with **Continue the draft**.
+5. For the service charges, or when the rent changes, tap **New amount** under **Rent and charges**. Choose the **Charge** (**Rent**, **Service charge advance** or **Other charge**), the **Amount**, how often it is **Paid** and **From** which day. It replaces the amount in force for the same charge; the earlier one stays in the history.
+6. To end the lease, tap **Give notice**. Enter **Notice given on**, **The lease ends on** and **Why does it end?**.
+7. Once the lessor bills the year's service charges, tap **Settle charges**. Enter the period, the **Amount billed** and the day it is **Due on**.
 
 **Good to know**
 
@@ -765,6 +766,29 @@ The space rents its premises, and you want the rent and charges it owes recorded
 - Recording the lease needs **Record the premises lease**; the space must have **Premises lease** switched on.
 
 **See also:** [Rent commitments and the bills that meet them](help:user.money.purchases.commitments) · [Suppliers](help:user.money.suppliers.balance)
+
+<!-- anchor: user.money.purchases.lease.places -->
+### The places a lease covers
+
+**Audience:** Owner · Administrator with the permission
+
+You want to know which rooms belong to which lease, and never to rent the same room twice.
+
+**Steps**
+
+1. Open [Purchases](app:/money/purchases) and tap **Premises lease**. Record a new lease, or tap **Edit** on one that runs.
+2. Under **Places it covers**, tick what you rent: a floor, a room, a table or a seat, or a whole site if you have several. A floor takes in all its rooms. If you rent only some of them, tick those and not the floor.
+3. When a place is refused, the reason stands under the choice. If the place belongs to another lease that runs, take its tick off here, or first give it a last day in the other lease.
+4. When a place leaves a running lease, tap **Edit** on the lease, take the tick off and choose the last day of the place. It belongs to the lease up to that day, that day included.
+
+**Good to know**
+
+- You can leave the places out and name them later. The lease runs all the same.
+- A draft blocks nobody: two drafts may name the same room. A running lease holds its places until its last day, and no other lease can take them for the same days, not even as a draft.
+- Naming places does not divide the rent among them. The rent stays one cost of the lease.
+- A place you add to a running lease belongs to it from today. If it takes the turn of one that leaves, it begins the day after.
+
+**See also:** [The premises lease](help:user.money.purchases.lease) · [Rented rooms](help:user.money.purchases.rented-rooms)
 
 <!-- anchor: user.money.purchases.commitments -->
 ### Rent commitments and the bills that meet them

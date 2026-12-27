@@ -18,6 +18,9 @@ enum SurfaceForm {
   /// A task: a sheet on a phone, a dialog on a tablet, a panel at the side from there on.
   task,
 
+  /// A task with long lists: the whole window on a phone, a panel at the side from a tablet on.
+  review,
+
   /// A dialog, centred at every width.
   dialog,
 
@@ -49,7 +52,7 @@ class NestedSurface {
 
 /// The form of a lease, a task over the sheet of the premises.
 const leaseForm = NestedSurface('the form of a lease', '/money/purchases', ['premises-lease-button', 'lease-add'],
-    last: 'lease-save', picker: 'lease-starts');
+    last: 'wizard-next', picker: 'lease-until', form: SurfaceForm.review);
 
 /// The form of a supplier.
 const supplierForm = NestedSurface('the form of a supplier', '/money/suppliers', ['supplier-add'], last: 'supplier-save');
@@ -109,13 +112,13 @@ extension NestedSurfaceApp on RoleApp {
   /// Fails unless the window on top stands as [form] asks at the present width.
   void expectForm(SurfaceForm form) {
     final screen = tester.view.physicalSize;
-    if (form == SurfaceForm.task) {
+    if (form == SurfaceForm.task || form == SurfaceForm.review) {
       final wanted = switch (WindowClass.ofWidth(screen.width)) {
-        WindowClass.compact => 'task-sheet',
-        WindowClass.medium => 'task-dialog',
+        WindowClass.compact => form == SurfaceForm.review ? 'task-page' : 'task-sheet',
+        WindowClass.medium => form == SurfaceForm.review ? 'task-side-panel' : 'task-dialog',
         _ => 'task-side-panel',
       };
-      for (final key in ['task-sheet', 'task-dialog', 'task-side-panel']) {
+      for (final key in ['task-sheet', 'task-dialog', 'task-side-panel', 'task-page']) {
         expect(find.descendant(of: top, matching: find.byKey(ValueKey(key))), key == wanted ? findsOneWidget : findsNothing,
             reason: '$key at ${screen.width}');
       }

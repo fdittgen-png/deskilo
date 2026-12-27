@@ -20,8 +20,9 @@ lib/features/money/presentation/widgets/book_periods_sheet.dart: 4
 lib/features/money/presentation/widgets/book_profile_sheet.dart: 1
 lib/features/money/presentation/widgets/equipment_dialogs.dart: 4
 lib/features/money/presentation/widgets/member_tax_certificates.dart: 1
-lib/features/money/presentation/widgets/premises_lease_dialogs.dart: 8
+lib/features/money/presentation/widgets/premises_lease_fields.dart: 4
 lib/features/money/presentation/widgets/premises_lease_notice_dialog.dart: 4
+lib/features/money/presentation/widgets/premises_lease_places.dart: 1
 lib/features/money/presentation/widgets/premises_lease_settlement_dialog.dart: 3
 lib/features/money/presentation/widgets/premises_lease_term_dialogs.dart: 2
 lib/features/money/presentation/widgets/purchase_payment_dialogs.dart: 2

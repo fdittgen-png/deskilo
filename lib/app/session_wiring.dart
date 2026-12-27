@@ -12,14 +12,13 @@ import '../features/money/providers/money_providers.dart' show allServicesProvid
 import '../features/money/providers/service_activity_provider.dart';
 import '../features/money/providers/service_category_providers.dart' show serviceCategoriesProvider, serviceCategoryCommandsProvider;
 import '../features/money/providers/service_room_kinds_provider.dart' show serviceRoomKindsProvider;
-import '../features/money/providers/till_providers.dart' show tillBoardPlacesProvider;
 import '../features/reservations/data/supabase_place_class_spans.dart';
 import '../features/reservations/providers/reservation_providers.dart' show placeClassSpansReaderProvider;
 import '../features/sessions/domain/roster_outbox.dart';
 import '../features/sessions/providers/recorded_session_providers.dart' show shownWithPractitioners;
 import '../features/sessions/providers/recorded_sessions.dart' show recordingPractitionerName;
 import '../features/sessions/providers/session_providers.dart'
-    show sessionPlanReaderProvider, sessionResourceRepositoryProvider, sessionRoomPlacesProvider, sessionRoomsProvider;
+    show sessionPlanReaderProvider, sessionResourceRepositoryProvider, sessionRoomsProvider;
 import '../features/sessions/providers/session_resource_providers.dart' show sessionPractitionersProvider;
 import '../features/sessions/providers/session_room_reservation_providers.dart' show planClassInRoomProvider;
 import '../features/sessions/providers/session_roster_providers.dart' show rosterOutboxOwnerProvider;
@@ -40,10 +39,6 @@ import '../features/workspace/providers/settings_providers.dart' show settingsSe
 import '../features/workspace/providers/workspace_providers.dart' show currentAccountIdProvider, enabledFeaturesSyncProvider;
 import 'calendar/class_rooms.dart' show planClassInHeldRoom;
 import 'plan_place_class_spans.dart';
-
-/// The places a class room may be, from the business's floor plan.
-final Override sessionRoomPlacesFromApp =
-    sessionRoomPlacesProvider.overrideWith((ref) => ref.watch(tillBoardPlacesProvider.future));
 
 /// Whether an active service asks a deposit of its own, for the settings that say what happens to a kept one.
 final Override serviceDepositsFromApp = serviceDepositsProvider.overrideWith((ref) async => (await ref.watch(
