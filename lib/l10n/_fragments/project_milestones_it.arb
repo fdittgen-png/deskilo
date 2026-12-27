@@ -9,7 +9,7 @@
   "projectMilestoneAddFirst": "Aggiungi il primo traguardo",
   "projectMilestoneAdd": "Aggiungi traguardo",
   "projectMilestoneEdit": "Modifica traguardo",
-  "projectMilestonesArchived": "Archiviati ({count})",
+  "projectMilestonesArchived": "Archiviati ({total})",
   "projectMilestoneColumn": "Traguardo",
   "projectMilestoneColumnPrice": "Prezzo IVA esclusa",
   "projectMilestoneColumnState": "Stato",

@@ -67122,11 +67122,11 @@ abstract class AppLocalizations {
   /// **'Whole number from 1 to 1000'**
   String get projectMilestoneWeightProblem;
 
-  /// filter that shows the archived milestones too [not a count: count]
+  /// filter that shows the archived milestones too [not a count: total]
   ///
   /// In en, this message translates to:
-  /// **'Archived ({count})'**
-  String projectMilestonesArchived(int count);
+  /// **'Archived ({total})'**
+  String projectMilestonesArchived(int total);
 
   /// title of the empty milestones of a project
   ///

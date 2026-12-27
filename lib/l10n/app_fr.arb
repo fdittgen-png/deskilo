@@ -22869,7 +22869,7 @@
   "projectMilestoneUsed": "Il a déjà été atteint, ou du travail y est rattaché. Archivez-le plutôt.",
   "projectMilestoneWeightHelp": "La part du projet qu'il représente, par rapport aux autres jalons",
   "projectMilestoneWeightProblem": "Nombre entier de 1 à 1000",
-  "projectMilestonesArchived": "Archivés ({count})",
+  "projectMilestonesArchived": "Archivés ({total})",
   "projectMilestonesEmpty": "Aucun jalon pour le moment",
   "projectMilestonesEmptyHelp": "Un jalon est quelque chose que le projet livre pour un jour donné. Son poids dit quelle part de l'ensemble il représente ; le projet montre ainsi où il en est. Un jalon avec un prix devient une ligne à facturer.",
   "projectMilestonesTab": "Jalons",

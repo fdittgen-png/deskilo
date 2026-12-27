@@ -58010,11 +58010,11 @@
   "@projectMilestoneWeightProblem": {
     "description": "the typed weight is not one the server takes"
   },
-  "projectMilestonesArchived": "Archived ({count})",
+  "projectMilestonesArchived": "Archived ({total})",
   "@projectMilestonesArchived": {
-    "description": "filter that shows the archived milestones too [not a count: count]",
+    "description": "filter that shows the archived milestones too [not a count: total]",
     "placeholders": {
-      "count": {
+      "total": {
         "type": "int"
       }
     }

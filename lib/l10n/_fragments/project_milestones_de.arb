@@ -9,7 +9,7 @@
   "projectMilestoneAddFirst": "Ersten Meilenstein anlegen",
   "projectMilestoneAdd": "Meilenstein anlegen",
   "projectMilestoneEdit": "Meilenstein ändern",
-  "projectMilestonesArchived": "Archiviert ({count})",
+  "projectMilestonesArchived": "Archiviert ({total})",
   "projectMilestoneColumn": "Meilenstein",
   "projectMilestoneColumnPrice": "Preis ohne USt",
   "projectMilestoneColumnState": "Stand",

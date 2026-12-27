@@ -22869,7 +22869,7 @@
   "projectMilestoneUsed": "Ya se alcanzó alguna vez, o hay trabajo en él. Archívelo en su lugar.",
   "projectMilestoneWeightHelp": "Qué parte del proyecto representa, frente a los otros hitos",
   "projectMilestoneWeightProblem": "Número entero de 1 a 1000",
-  "projectMilestonesArchived": "Archivados ({count})",
+  "projectMilestonesArchived": "Archivados ({total})",
   "projectMilestonesEmpty": "Aún no hay hitos",
   "projectMilestonesEmptyHelp": "Un hito es algo que el proyecto entrega para un día. Su peso dice qué parte del total representa, y así el proyecto muestra cuánto lleva. Uno con precio se convierte en una línea por facturar.",
   "projectMilestonesTab": "Hitos",

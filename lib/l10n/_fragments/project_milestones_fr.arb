@@ -9,7 +9,7 @@
   "projectMilestoneAddFirst": "Ajouter le premier jalon",
   "projectMilestoneAdd": "Ajouter un jalon",
   "projectMilestoneEdit": "Modifier le jalon",
-  "projectMilestonesArchived": "Archivés ({count})",
+  "projectMilestonesArchived": "Archivés ({total})",
   "projectMilestoneColumn": "Jalon",
   "projectMilestoneColumnPrice": "Prix HT",
   "projectMilestoneColumnState": "État",

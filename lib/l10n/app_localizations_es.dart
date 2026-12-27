@@ -43874,8 +43874,8 @@ class AppLocalizationsEs extends AppLocalizations {
   String get projectMilestoneWeightProblem => 'Número entero de 1 a 1000';
 
   @override
-  String projectMilestonesArchived(int count) {
-    return 'Archivados ($count)';
+  String projectMilestonesArchived(int total) {
+    return 'Archivados ($total)';
   }
 
   @override

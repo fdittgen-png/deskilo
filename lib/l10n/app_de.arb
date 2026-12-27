@@ -22869,7 +22869,7 @@
   "projectMilestoneUsed": "Er wurde schon einmal erreicht, oder Arbeit gehört zu ihm. Archivieren Sie ihn stattdessen.",
   "projectMilestoneWeightHelp": "Wie viel des Projekts er ist, gemessen an den anderen Meilensteinen",
   "projectMilestoneWeightProblem": "Ganze Zahl von 1 bis 1000",
-  "projectMilestonesArchived": "Archiviert ({count})",
+  "projectMilestonesArchived": "Archiviert ({total})",
   "projectMilestonesEmpty": "Noch keine Meilensteine",
   "projectMilestonesEmptyHelp": "Ein Meilenstein ist etwas, das das Projekt bis zu einem Tag liefert. Sein Gewicht sagt, wie viel des Ganzen er ist; so zeigt das Projekt, wie weit es ist. Einer mit Preis wird eine Zeile zum Abrechnen.",
   "projectMilestonesTab": "Meilensteine",

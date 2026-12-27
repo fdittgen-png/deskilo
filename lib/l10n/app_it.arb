@@ -22869,7 +22869,7 @@
   "projectMilestoneUsed": "È già stato raggiunto, o c'è lavoro collegato. Archivialo invece.",
   "projectMilestoneWeightHelp": "Quanta parte del progetto rappresenta, rispetto agli altri traguardi",
   "projectMilestoneWeightProblem": "Numero intero da 1 a 1000",
-  "projectMilestonesArchived": "Archiviati ({count})",
+  "projectMilestonesArchived": "Archiviati ({total})",
   "projectMilestonesEmpty": "Ancora nessun traguardo",
   "projectMilestonesEmptyHelp": "Un traguardo è qualcosa che il progetto consegna entro un giorno. Il suo peso dice quanta parte del totale rappresenta, così il progetto mostra a che punto è. Uno con un prezzo diventa una riga da fatturare.",
   "projectMilestonesTab": "Traguardi",

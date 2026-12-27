@@ -36,11 +36,11 @@
   "@projectMilestoneEdit": {
     "description": "menu entry and form title for a milestone that stands"
   },
-  "projectMilestonesArchived": "Archived ({count})",
+  "projectMilestonesArchived": "Archived ({total})",
   "@projectMilestonesArchived": {
-    "description": "filter that shows the archived milestones too [not a count: count]",
+    "description": "filter that shows the archived milestones too [not a count: total]",
     "placeholders": {
-      "count": {
+      "total": {
         "type": "int"
       }
     }
