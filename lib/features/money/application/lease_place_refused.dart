@@ -14,7 +14,7 @@ LeasePlaceRefusal? leasePlaceRefused(Object error) {
   try {
     return leasePlaceRefusal(jsonDecode(details));
   } on FormatException {
-    // a detail that is not our JSON is no hint: the general words stand
+    // trace-exempt: a detail that is not our JSON is no hint; the caller traces the refusal and shows the general words
     return null;
   }
 }

@@ -176,7 +176,7 @@ class FakePremisesLeaseRepository implements PremisesLeaseRepository {
     final sent = draft.places;
     if (sent == null) {
       return [
-        for (final p in had?.places ?? const <LeasePlace>[]) p.from == had?.startsOn ? _named(p, starts) : p,
+        for (final p in had?.places ?? const <LeasePlace>[]) if (p.from == had?.startsOn) _named(p, starts) else p,
       ];
     }
     final on = plan?.call();
@@ -217,42 +217,62 @@ class FakePremisesLeaseRepository implements PremisesLeaseRepository {
   /// Refuses [places] of the lease [id] that cover a place twice at one time, or one a running lease covers: the place itself,
   /// what it is part of or what is part of it.
   void _checkCovered(List<LeasePlace> places, {String? id}) {
-    final on = plan?.call();
-    bool inside(LeasePlace a, LeasePlace b) {
-      final at = on?[a.ref];
-      return a.ref == b.ref || (at != null && on!.above(at).any((up) => up.ref == b.ref));
-    }
-
-    Map<String, Object?> said(LeasePlace p) => {'kind': p.kind, 'id': p.id, 'name': on?[p.ref]?.name ?? p.name, 'path': p.path};
-    for (final (n, a) in places.indexed) {
-      for (final (m, b) in places.indexed) {
-        if (n == m || !inside(a, b) || _bothCovered(a, b.from, b.to) == null) continue;
-        throw demoRefused(DkCode.dkg11, 'a place of a lease is named twice', {
-          'field': 'places',
-          'reason': a.ref == b.ref ? 'twice' : 'part_of',
-          'place': said(a),
-          'other': said(b),
-        });
-      }
-    }
+    _checkOwn(places);
     for (final l in leases) {
-      if (l.id == id || l.status == LeaseStatus.draft || l.status == LeaseStatus.ended) continue;
-      for (final b in l.places) {
-        final end = l.effectiveEnd;
-        final last = b.to == null || (end != null && end.isBefore(b.to!)) ? end : b.to;
-        for (final a in places) {
-          final both = inside(a, b) || inside(b, a) ? _bothCovered(a, b.from, last) : null;
-          if (both == null) continue;
-          throw demoRefused(DkCode.dkg11, 'a running lease covers this place already', {
-            'field': 'places',
-            'reason': 'covered',
-            'place': said(a),
-            'other': said(b),
-            'lease': {'id': l.id, 'premises': l.premises, 'supplier_name': l.supplierName},
-            'from': isoDay(both.from),
-            'to': both.to == null ? null : isoDay(both.to!),
-          });
-        }
+      if (l.id != id && l.status != LeaseStatus.draft && l.status != LeaseStatus.ended) _checkAgainst(l, places);
+    }
+  }
+
+  /// Whether [a] is [b] or part of it.
+  bool _within(LeasePlace a, LeasePlace b) {
+    if (a.ref == b.ref) return true;
+    final on = plan?.call();
+    final at = on?[a.ref];
+    return on != null && at != null && on.above(at).any((up) => up.ref == b.ref);
+  }
+
+  /// How a refusal names [place].
+  Map<String, Object?> _said(LeasePlace place) => {
+    'kind': place.kind,
+    'id': place.id,
+    'name': plan?.call()[place.ref]?.name ?? place.name,
+    'path': place.path,
+  };
+
+  /// Refuses [places] of one lease when one is named twice for the same days or is part of another.
+  void _checkOwn(List<LeasePlace> places) {
+    for (final (n, a) in places.indexed) {
+      final b = places.indexed
+          .where((other) => other.$1 != n && _within(a, other.$2) && _bothCovered(a, other.$2.from, other.$2.to) != null)
+          .firstOrNull
+          ?.$2;
+      if (b == null) continue;
+      throw demoRefused(DkCode.dkg11, 'a place of a lease is named twice', {
+        'field': 'places',
+        'reason': a.ref == b.ref ? 'twice' : 'part_of',
+        'place': _said(a),
+        'other': _said(b),
+      });
+    }
+  }
+
+  /// Refuses [places] when the running lease [l] covers one of them on the same days; it covers nothing after the day it ends.
+  void _checkAgainst(PremisesLease l, List<LeasePlace> places) {
+    final end = l.effectiveEnd;
+    for (final b in l.places) {
+      final last = b.to == null || (end != null && end.isBefore(b.to!)) ? end : b.to;
+      for (final a in places.where((a) => _within(a, b) || _within(b, a))) {
+        final both = _bothCovered(a, b.from, last);
+        if (both == null) continue;
+        throw demoRefused(DkCode.dkg11, 'a running lease covers this place already', {
+          'field': 'places',
+          'reason': 'covered',
+          'place': _said(a),
+          'other': _said(b),
+          'lease': {'id': l.id, 'premises': l.premises, 'supplier_name': l.supplierName},
+          'from': isoDay(both.from),
+          'to': both.to == null ? null : isoDay(both.to!),
+        });
       }
     }
   }
