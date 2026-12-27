@@ -10,6 +10,7 @@ import '../time/clock.dart';
 import 'data/demo_line_prices.dart';
 import 'data/demo_money.dart';
 import 'data/demo_unit_conversions.dart' show demoUnitPriceCents;
+import 'data/money/demo_member_deals.dart';
 import 'data/quotes/demo_quotes_domain.dart';
 import 'routing/demo_routing_features.dart';
 
@@ -76,7 +77,7 @@ class _OpenSpacePrices implements DemoPriceSources {
 
   @override
   DemoDealPrice? dealOf(String memberId, String itemId) {
-    final deal = _money.negotiations[memberId]?.active;
+    final deal = demoDealIn(_money, memberId, today);
     return deal == null
         ? null
         : (validFrom: deal.validFrom, percent: deal.discountPercent, itemCents: deal.itemPrice('services', itemId));

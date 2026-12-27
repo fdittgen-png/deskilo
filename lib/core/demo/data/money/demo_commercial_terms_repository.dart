@@ -16,6 +16,7 @@ import '../demo_stock_ledger.dart';
 import '../demo_stock_registry.dart';
 import '../demo_workspace_domain.dart';
 import 'demo_issuing.dart' show demoActorOf;
+import 'demo_member_deals.dart';
 
 /// #2591 — the demo's fee bands, levels, services, packages and negotiations,
 /// answered from one space's in-memory money store ([DemoMoney]);
@@ -242,7 +243,18 @@ class DemoCommercialTerms implements CommercialTermsRepository {
   @override
   Future<PriceNegotiation> fetchPriceNegotiation(String memberId) async {
     _m.negotiationReads++;
-    return _m.negotiations[memberId] ?? _tariff;
+    final stored = _m.negotiations[memberId] ?? _tariff;
+    final today = _m.clock();
+    // As member_price_negotiation: the deal of this month, and the one that begins after it.
+    final now = demoDealIn(_m, memberId, today);
+    final next = demoNextDeal(_m, memberId, today);
+    return PriceNegotiation(
+      defaultFeeCents: stored.defaultFeeCents,
+      defaultOverageFeeCents: stored.defaultOverageFeeCents,
+      active: now ?? next,
+      next: now == null ? null : next,
+      pending: stored.pending,
+    );
   }
 
   @override
@@ -273,7 +285,7 @@ class DemoCommercialTerms implements CommercialTermsRepository {
                 overageFeeCents: overageFeeCents,
                 discountPercent: discountPercent,
                 note: note,
-                validFrom: validFrom ?? _m.clock(),
+                validFrom: validFrom ?? DateTime(_m.clock().year, _m.clock().month),
                 status: 'pending',
                 subscriptionPct: subscriptionPct,
                 items: items,
@@ -336,6 +348,7 @@ void endDemoDeal(WorkspaceEvent e, DemoMoney money, {required bool accepted}) {
   final held = e.type == EventType.priceNegotiation ? money.negotiations[e.subjectMemberId] : null;
   final deal = held?.pending;
   if (held == null || deal == null) return;
+  final before = demoDecidedDeals(money, e.subjectMemberId);
   money.negotiations[e.subjectMemberId] = PriceNegotiation(
     defaultFeeCents: held.defaultFeeCents,
     defaultOverageFeeCents: held.defaultOverageFeeCents,
@@ -353,4 +366,7 @@ void endDemoDeal(WorkspaceEvent e, DemoMoney money, {required bool accepted}) {
             items: deal.items,
           ),
   );
+  if (accepted) {
+    money.decidedDeals[e.subjectMemberId] = [...before, ?money.negotiations[e.subjectMemberId]?.active];
+  }
 }

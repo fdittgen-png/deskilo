@@ -59564,6 +59564,12 @@ abstract class AppLocalizations {
   /// **'New price'**
   String get negotiationNewPrice;
 
+  /// Shown as a text in negotiation card (money), below the deal that holds this month. Placeholders: {month} (String).
+  ///
+  /// In en, this message translates to:
+  /// **'A new deal is confirmed and begins in {month}.'**
+  String negotiationNextFrom(String month);
+
   /// Shown as a message when a proposed price could not be sent (money).
   ///
   /// In en, this message translates to:

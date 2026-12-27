@@ -6,11 +6,13 @@ import 'package:deskilo/features/money/domain/payment_claims.dart';
 import 'package:deskilo/features/money/domain/payment_method.dart';
 import 'package:deskilo/features/money/domain/payment_provider.dart';
 import 'package:deskilo/features/money/domain/usage_record.dart';
+import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
 import '../demo_money.dart';
 import '../workspace_repository.dart';
+import 'demo_member_deals.dart';
 
 /// #2591 — what is recorded against a member's account, in the demo: answered
 /// from one space's in-memory money store ([DemoMoney]); every other
@@ -209,10 +211,8 @@ class DemoMemberAccountCommands implements MemberAccountCommands {
       throw const PostgrestException(message: 'period must be a month YYYY-MM', code: DkCode.dkg11);
     }
     // The deal in force on the day, as negotiated_item_price reads it: only while the feature is on (#5248).
-    final deal = _dealsOn(workspaceId) ? _m.negotiations[subjectMemberId]?.active : null;
-    final unit = (deal != null && !deal.validFrom.isAfter(_m.clock())
-            ? deal.itemPrice('services', serviceId)
-            : null) ??
+    final deal = _dealsOn(workspaceId) ? demoDealIn(_m, subjectMemberId, _m.clock()) : null;
+    final unit = deal?.itemPrice('services', serviceId) ??
         service.priceCents;
     if (unit != charge.expectedUnitCents) {
       throw PostgrestException(
@@ -264,6 +264,26 @@ class DemoMemberAccountCommands implements MemberAccountCommands {
   @override
   Future<String> buyPackage(String workspaceId, String packageId) async {
     _m.boughtPackages.add((workspaceId, packageId));
+    final member = _m.accountQueries.statementSource?.caller();
+    final package = _m.packages.where((p) => p.id == packageId && p.workspaceId == workspaceId).firstOrNull;
+    if (member != null && package != null) {
+      // As buy_package: the month's paid half-days and the charge, at the agreed price when there is one.
+      final now = _m.clock();
+      final period = yearMonth(now.year, now.month);
+      final deal = _dealsOn(workspaceId) ? demoDealIn(_m, member.id, now) : null;
+      _m.useCatalogue.extensions
+          .add((memberId: member.id, period: period, halfDays: package.days * 2, lineId: null, paid: true));
+      _m.ledger.add(LedgerEntry(
+        id: 'package-${_m.boughtPackages.length}',
+        memberId: member.id,
+        kind: LedgerKind.charge,
+        category: LedgerCategory.package,
+        amountCents: deal?.itemPrice('packages', packageId) ?? package.priceCents,
+        description: '${package.name} (${package.days}d)',
+        period: period,
+        createdAt: now,
+      ));
+    }
     return 'ext-${_m.boughtPackages.length}';
   }
 

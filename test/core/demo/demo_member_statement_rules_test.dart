@@ -106,6 +106,8 @@ void main() {
       usedHalfDays: real.usedHalfDays,
       creditHalfDays: real.creditHalfDays,
       subscribes: real.subscribes,
+      accessoryCents: real.accessoryCents,
+      dealsOn: real.dealsOn,
     );
     final member = f.workspaces.otherMembers.firstWhere((m) => m.id == 'member-2');
     final pct = member.subscriptionPct;
