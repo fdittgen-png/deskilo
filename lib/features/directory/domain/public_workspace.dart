@@ -61,6 +61,13 @@ class PublicWorkspace {
   String text(String field) =>
       document[field] is String ? document[field] as String : '';
   String get name => text('name');
+
+  /// Whether its server says that it is a test business. False also where nothing is said, as by a server of before: the
+  /// absence of the word is never read as "a real business".
+  bool get isTest => document['test'] == true;
+
+  /// The same page, saying that it is a test: how the preview of one's own test business shows what a visitor will see.
+  PublicWorkspace asTest() => PublicWorkspace(id, source, key, {...document, 'test': true});
   List<String>? get amenities => PublicFacets.read('amenities', document['amenities']);
   List<String>? get accessibility => PublicFacets.read('accessibility', document['accessibility']);
   PublicOpeningHours? get openingHours => PublicOpeningHours.read(document['opening_hours']);
@@ -89,10 +96,10 @@ class PublicWorkspace {
 
   /// #3553 — whether the business takes inquiries; null where the
   /// installation does not say.
-  bool? get takesInquiries =>
-      document['takes_inquiries'] is bool
-      ? document['takes_inquiries'] as bool
-      : null;
+  bool? get takesInquiries => switch (document['takes_inquiries']) {
+    final bool said => said,
+    _ => null,
+  };
 }
 
 /// #4409 — one contact a public page lists.

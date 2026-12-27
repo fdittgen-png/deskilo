@@ -13,6 +13,7 @@ declare
   v_send public.purchase_order_sends;
 begin
   v_me := public.purchase_order_actor(p_workspace_id);
+  perform public.interworkspace_hold(s.workspace_id, null, s.order_id) from public.purchase_order_sends s where s.id = p_attempt_id and s.workspace_id = p_workspace_id;
   select * into v_send from public.purchase_order_sends
    where id = p_attempt_id and workspace_id = p_workspace_id for update;
   if v_send.id is null then raise exception 'unknown send attempt' using errcode = '22023'; end if;

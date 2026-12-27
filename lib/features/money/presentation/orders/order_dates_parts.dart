@@ -11,10 +11,12 @@ import '../../../../core/realtime/saved_to.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/kit/kit_card.dart';
+import '../../domain/counterpart.dart';
 import '../../domain/customer_order.dart';
 import '../../providers/customer_order_providers.dart';
 import '../quotes/quote_text.dart';
 import '../standalone/line_facts.dart';
+import 'order_shipment_reader.dart';
 import 'order_text.dart';
 
 /// The facts of a line's days, as the server gave them: the day it is wanted by unless [wanted] is false (the editor
@@ -118,7 +120,10 @@ abstract final class OrderShipDatesSheet {
             _ => l10n.orderUnreached,
           };
         },
-        builder: (context, refresh) => _shipFields(context, state, refresh),
+        builder: (context, refresh) => [
+          OrderShipmentReader(workspaceId: workspaceId, kind: CounterpartKind.salesOrder, documentId: order.id),
+          ..._shipFields(context, state, refresh),
+        ],
       ),
     );
   }

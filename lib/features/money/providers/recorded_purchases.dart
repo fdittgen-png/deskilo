@@ -39,6 +39,7 @@ PurchaseOrder recordingPurchaseOrder(PurchaseOrder order, Map<String, String> ke
     revision: order.revision,
     lines: order.lines,
     expectedOn: order.expectedOn,
+    sellerShipsOn: order.sellerShipsOn,
     note: recordingReference(order.note),
     recipientEmail: recordingContact(key, email: order.recipientEmail).email,
     sentAt: order.sentAt,

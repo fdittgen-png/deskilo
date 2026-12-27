@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import '../../../core/i18n/format_controller.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/ui/adaptive/window_class.dart';
+import '../../../core/ui/kit/test_mark.dart';
 import '../../../core/ui/me_kit/me_entry.dart';
 import '../../../core/ui/me_kit/me_tokens.dart';
 import '../domain/public_workspace.dart';
@@ -46,6 +47,7 @@ class DirectoryRow extends StatelessWidget {
       key: ValueKey('directory-row-$id'),
       title: place.name,
       hue: placeHueOf(context, place),
+      corner: place.isTest ? const TestMark() : null,
       open: selected,
       face: PlaceFace(
         place,

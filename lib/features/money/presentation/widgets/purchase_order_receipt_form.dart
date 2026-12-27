@@ -17,14 +17,16 @@ import '../../../../core/ids/request_id.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/text/text_limits.dart';
 import '../../../../core/trace/guarded.dart';
+import '../../../../core/trace/trace_logger.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../application/purchase_order_commands.dart';
+import '../../domain/counterpart.dart';
 import '../../domain/purchase_match.dart';
 import '../../domain/purchase_order.dart';
 import '../../domain/purchase_order_receipt.dart';
 import '../../providers/business_day_provider.dart';
-import '../../providers/purchase_order_providers.dart';
+import '../../providers/counterpart_providers.dart';
 import '../purchase_order_stock_seam.dart';
 import 'delivery_outcome_check.dart';
 import 'purchase_labels.dart';
@@ -36,13 +38,15 @@ final ExactQuantity _notAQuantity = -ExactQuantity.parse('1');
 /// The delivery being entered: its fields, what they come to, and how it is recorded.
 class PurchaseOrderReceiptForm {
   PurchaseOrderReceiptForm._({
+    required BuildContext context,
     required this.scope,
-    required this.l10n,
-    required this.format,
     required this.workspaceId,
     required this.order,
     required this.put,
-  }) : lines = [
+    required this.shipped,
+  }) : l10n = context.l10n,
+       format = appFormatOf(context),
+       lines = [
          for (final l in order.lines)
            if (l.remaining > ExactQuantity.zero) l,
        ] {
@@ -50,9 +54,34 @@ class PurchaseOrderReceiptForm {
     day = (date: today, problem: null);
     fields = FormControllers({
       // what is left, exactly, in the member's format; read back by the same exact seam
-      for (final l in lines) 'line-${l.lineNo}': format.quantity(l.remaining, grouped: false),
+      for (final l in lines) 'line-${l.lineNo}': format.quantity(_startOf(l), grouped: false),
     });
-    linesOpen = put?.opensLines ?? false;
+    // what the supplier says it shipped is checked line by line
+    linesOpen = shipped.isNotEmpty || (put?.opensLines ?? false);
+  }
+
+  /// What the field of [l] starts with: what the linked supplier shipped of it, never more than is left; without a
+  /// shipment all that is left.
+  ExactQuantity _startOf(PurchaseOrderLine l) {
+    if (shipped.isEmpty) return l.remaining;
+    final sent = shipped[l.lineNo] ?? ExactQuantity.zero;
+    return sent > l.remaining ? l.remaining : sent;
+  }
+
+  /// What a receipt of [order] starts with where its linked supplier shipped something: read again now, because nothing
+  /// tells the open page of a delivery. Empty for an order that is not shared, and where it cannot be read.
+  static Future<Map<int, ExactQuantity>> _shippedOf(ProviderContainer scope, String workspaceId, String orderId) async {
+    final shared = counterpartsProvider(workspaceId);
+    // the page reads the shared orders where the business has them; the form asks for nothing on its own
+    if (!scope.exists(shared)) return const {};
+    try {
+      if (counterpartOf(await scope.read(shared.future), CounterpartKind.purchaseOrder, orderId) == null) return const {};
+      final rows = await scope.refresh(shared.future);
+      return counterpartOf(rows, CounterpartKind.purchaseOrder, orderId)?.shipment?.proposed ?? const {};
+    } on Object catch (e, st) {
+      TraceLogger.instance.warn('money', 'what a linked supplier shipped was not read', error: e, stackTrace: st);
+      return const {}; // the form then opens with what is left, as for any order
+    }
   }
 
   /// Opens the form that records a delivery of [order]. The stock side is read first, so the form opens with the places,
@@ -67,14 +96,15 @@ class PurchaseOrderReceiptForm {
     final put = await ref
         .read(purchaseOrderStockSeamProvider)
         ?.receiptPutAway(context, ref, workspaceId: workspaceId, order: order);
+    final shipped = await _shippedOf(scope, workspaceId, order.id);
     if (!context.mounted) return;
     final form = PurchaseOrderReceiptForm._(
+      context: context,
       scope: scope,
-      l10n: context.l10n,
-      format: appFormatOf(context),
       workspaceId: workspaceId,
       order: order,
       put: put,
+      shipped: shipped,
     );
     await showAppFormSheet(
       context,
@@ -99,6 +129,9 @@ class PurchaseOrderReceiptForm {
 
   /// The stock's part of the form; null where nothing is put into stock.
   final ReceiptPutAway? put;
+
+  /// What the linked supplier shipped and nobody received yet, by the number of the line; empty for any other order.
+  final Map<int, ExactQuantity> shipped;
 
   /// The field of the note.
   static const _note = 'note';
@@ -229,9 +262,7 @@ class PurchaseOrderReceiptForm {
       ),
     );
     if (problem == null) {
-      scope
-        ..invalidate(purchaseOrdersProvider(workspaceId))
-        ..invalidate(purchaseOrderReceiptsProvider(workspaceId));
+      scope.read(purchaseOrderCommandsProvider).receiptRecorded(workspaceId);
       put.readAgain();
     }
     return problem;
@@ -244,6 +275,11 @@ class PurchaseOrderReceiptForm {
         put?.usual(l10n) ?? l10n.purchaseOrderReceiveUsual,
         key: const ValueKey('purchase-order-receive-usual'),
         style: Theme.of(context).textTheme.titleMedium,
+      ),
+    if (shipped.isNotEmpty)
+      Text(
+        l10n.purchaseOrderReceiveShipped(order.supplierName),
+        key: const ValueKey('purchase-order-receive-shipped'),
       ),
     AppDateField(
       key: const ValueKey('purchase-order-receive-day'),

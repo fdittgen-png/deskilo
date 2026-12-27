@@ -68,6 +68,9 @@ abstract final class MoneyHelpAnchor {
   static const moneyOrdersLinked = 'user.money.orders.linked';
   static const moneyOrdersReceived = 'user.money.orders.received';
 
+  /// What a linked supplier says of its shipments, on the purchase order.
+  static const moneyOrdersShipment = 'user.money.orders.shipment';
+
   /// An order two linked businesses both have: a change or a cancellation that waits, the form a buyer asks for a change
   /// with, the two documents that differ, and the switch that takes over by itself.
   static const moneyOrdersChanges = 'user.money.orders.changes';
@@ -175,4 +178,7 @@ abstract final class MoneyHelpAnchor {
 
   /// The statutory sentence a seller who charges no VAT prints.
   static const moneyVatExemptionReason = 'user.money.vat.exemption-reason';
+
+  /// The work list of a project: its filters, what the totals cover, the file, the sheet and the way to an invoice.
+  static const invoicingProjectReport = 'user.invoicing.project-report';
 }

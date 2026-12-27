@@ -153,6 +153,10 @@ class MemberTimeDraft {
   final DateTime? atTime;
 }
 
+/// The minutes of [times] that count: what waits for a decision or came back is in no total.
+int memberMinutesPosted(Iterable<MemberTime> times) =>
+    times.where((t) => t.state == MemberTimeState.posted).fold(0, (sum, t) => sum + t.minutes);
+
 /// What a member says of their time.
 enum MemberTimeField { project, day, atTime, minutes, label }
 

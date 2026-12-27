@@ -38,6 +38,7 @@ import '../application/project_refusal.dart';
 import '../domain/project.dart';
 import '../domain/project_dates.dart' show projectDay;
 import '../domain/project_overview.dart';
+import '../domain/project_work_filter.dart';
 import '../providers/project_name_reads.dart';
 import '../providers/project_providers.dart';
 import 'project_assign.dart';
@@ -53,6 +54,7 @@ import 'project_parts.dart';
 import 'project_people_shown.dart';
 import 'project_record_actions.dart';
 import 'project_words.dart';
+import 'project_work_list.dart';
 
 /// The project [projectId] of the current workspace.
 class ProjectRecordScreen extends ConsumerStatefulWidget {
@@ -278,7 +280,21 @@ class _ProjectRecordScreenState extends ConsumerState<ProjectRecordScreen>
             ProjectDocumentsPart(workspaceId: w, project: project.id, onOpen: (page) => unawaited(visitDocument(w, page))),
             ProjectTimelinePart(shown: shown, onAll: actions.openWork),
           ],
-          ProjectTab.work => [waits(ProjectWorkPart(shown: shown, actions: actions))],
+          ProjectTab.work => [
+            waits(
+              ProjectWorkPart(
+                shown: shown,
+                actions: actions,
+                list: ProjectWorkList(
+                  workspaceId: w,
+                  shown: shown,
+                  actions: actions,
+                  filter: ProjectWorkFilter.read((key) => recordQuery(context, key, beside: _beside)),
+                  onFilter: (filter) => setRecordQueries(context, filter.query, beside: _beside),
+                ),
+              ),
+            ),
+          ],
           ProjectTab.milestones => [
             waits(
               ProjectMilestonesPart(
@@ -315,6 +331,9 @@ class _ProjectRecordScreenState extends ConsumerState<ProjectRecordScreen>
           : null,
       edit: current && !busy ? () => openEditor(w, ProjectKind.project, scope, project, change: true) : null,
       openWork: () => _tabs.animateTo(_parts.indexOf(ProjectTab.work)),
+      invoiceSelected: project.closed || !book.knowsStates
+          ? null
+          : (ids) => unawaited(chooseWork(w, book, project, contacts, only: ids)),
       order: orderFor == null ? null : () => orderGoods(w, orderFor),
       entry: ProjectEntryActions(
         logTime: project.closed ? null : (e) => add(ProjectKind.time, event: e),

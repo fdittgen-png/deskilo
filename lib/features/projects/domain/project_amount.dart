@@ -43,6 +43,19 @@ ExactDecimal projectQuantityAmount(ExactDecimal price, ExactDecimal quantity, in
   return _decimal(_halfUp(projectAmountUnits(price, scale) * quantity.units, quantity.denominator), scale);
 }
 
+/// [price] times [count] whole [parts] of its unit, in the smallest unit of a currency with [digits] decimals, rounded half
+/// up once: what the server reckons the same entry at, also for a price from before with more decimals than the currency.
+int projectMinorOf(ExactDecimal price, int digits, {required BigInt count, required BigInt parts}) =>
+    _halfUp(price.units * count * BigInt.from(10).pow(digits), price.denominator * parts).toInt();
+
+/// What [minutes] come to at [hourly], in the smallest unit of a currency with [digits] decimals.
+int projectTimeMinor(ExactDecimal hourly, int minutes, int digits) => projectMinorOf(
+  hourly,
+  digits,
+  count: _halfUp(BigInt.from(minutes) * _hourParts, BigInt.from(60)),
+  parts: _hourParts,
+);
+
 /// [gross] without the VAT of [percent] it holds, rounded half up to [decimals].
 ExactDecimal projectNetOf(ExactDecimal gross, ExactDecimal percent, int decimals) {
   final parts = math.max(projectAmountDecimals(gross), projectAmountDecimals(percent));

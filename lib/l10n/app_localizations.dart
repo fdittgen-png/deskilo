@@ -60837,6 +60837,12 @@ abstract class AppLocalizations {
   /// **'Ship days'**
   String get orderShipDaysTitle;
 
+  /// on the forms for ship days and deliveries of an order shared with a linked customer: who reads them
+  ///
+  /// In en, this message translates to:
+  /// **'{business} reads the ship days and deliveries you enter here.'**
+  String orderShipmentReader(String business);
+
   /// #5077 sales orders: a line promised to ship after the day the customer wants it by (the server keeps it and says so)
   ///
   /// In en, this message translates to:
@@ -66192,6 +66198,18 @@ abstract class AppLocalizations {
   /// **'Send sign-in code'**
   String get portalSendCode;
 
+  /// Under the name of a published test business, on its public page (directory).
+  ///
+  /// In en, this message translates to:
+  /// **'A test business: nothing here is booked or invoiced for real.'**
+  String get portalTestBusiness;
+
+  /// Before the switch that makes a test business visible in the public directory (public page editor, setup).
+  ///
+  /// In en, this message translates to:
+  /// **'This is a test business. Everybody can see it once it is visible in the public directory.'**
+  String get portalTestPublish;
+
   /// Shown as the title in connection dialog (directory).
   ///
   /// In en, this message translates to:
@@ -68153,6 +68171,156 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This time counts in no total until it is accepted.'**
   String get projectWaitingHelp;
+
+  /// The period of a list of work that is not narrowed; a press chooses the days.
+  ///
+  /// In en, this message translates to:
+  /// **'All dates'**
+  String get projectWorkAllDates;
+
+  /// Names, in an exported file, what the days of the list are.
+  ///
+  /// In en, this message translates to:
+  /// **'Basis'**
+  String get projectWorkBasis;
+
+  /// A total over the work shown.
+  ///
+  /// In en, this message translates to:
+  /// **'Billable hours'**
+  String get projectWorkBillableHours;
+
+  /// What the totals of a list of work count by.
+  ///
+  /// In en, this message translates to:
+  /// **'By work day'**
+  String get projectWorkByDay;
+
+  /// A total and a column over the work shown.
+  ///
+  /// In en, this message translates to:
+  /// **'Cost before VAT'**
+  String get projectWorkCost;
+
+  /// A column of the exported work, for costs recorded with VAT.
+  ///
+  /// In en, this message translates to:
+  /// **'Cost with VAT'**
+  String get projectWorkCostWithVat;
+
+  /// Over a member's own time: the hours of the entries shown that count for their projects. time is formatted with its unit.
+  ///
+  /// In en, this message translates to:
+  /// **'{time} counted, by work day'**
+  String projectWorkCounted(String time);
+
+  /// Saves the work shown as a file.
+  ///
+  /// In en, this message translates to:
+  /// **'Export (CSV)'**
+  String get projectWorkExport;
+
+  /// The button that opens the filters of a project’s work on a phone; count is how many are set.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{Filter} one{Filter ({count})} other{Filter ({count})}}'**
+  String projectWorkFilters(int count);
+
+  /// The period of a list of work that has no last day.
+  ///
+  /// In en, this message translates to:
+  /// **'From {day}'**
+  String projectWorkFrom(String day);
+
+  /// Stands in a filter for a milestone or a person that is gone.
+  ///
+  /// In en, this message translates to:
+  /// **'No longer there'**
+  String get projectWorkGone;
+
+  /// Opens the choice of work for an invoice with the ticked rows; count is how many are ticked.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{Invoice selected} one{Invoice selected ({count})} other{Invoice selected ({count})}}'**
+  String projectWorkInvoiceSelected(int count);
+
+  /// Under the totals of the work shown: what has a day after today. time and amount are formatted with their units.
+  ///
+  /// In en, this message translates to:
+  /// **'Planned for later and not counted: {time}, {amount}'**
+  String projectWorkLater(String time, String amount);
+
+  /// Said above the work of a project when the filter names a milestone that is gone.
+  ///
+  /// In en, this message translates to:
+  /// **'This milestone is no longer there.'**
+  String get projectWorkMilestoneGone;
+
+  /// A column of the exported work.
+  ///
+  /// In en, this message translates to:
+  /// **'Time in minutes'**
+  String get projectWorkMinutes;
+
+  /// A total over the work shown, before VAT.
+  ///
+  /// In en, this message translates to:
+  /// **'Net sales'**
+  String get projectWorkNet;
+
+  /// Said under the totals of a project’s work to a person who may not see purchases.
+  ///
+  /// In en, this message translates to:
+  /// **'Work done by suppliers is not in this list. You need the right to purchases to see it.'**
+  String get projectWorkNoSuppliers;
+
+  /// Shown when work was recorded and the filters keep none of it.
+  ///
+  /// In en, this message translates to:
+  /// **'No work matches these filters.'**
+  String get projectWorkNoneFound;
+
+  /// Why a row of a project’s work cannot be ticked.
+  ///
+  /// In en, this message translates to:
+  /// **'Only time and sales go on an invoice.'**
+  String get projectWorkNotOnInvoice;
+
+  /// Said above the work of a project when the filter names a person who left.
+  ///
+  /// In en, this message translates to:
+  /// **'This person is no longer on the project.'**
+  String get projectWorkPersonGone;
+
+  /// A column of the exported work: for one hour or one piece.
+  ///
+  /// In en, this message translates to:
+  /// **'Price before VAT'**
+  String get projectWorkPrice;
+
+  /// Makes a PDF of the work shown, to print.
+  ///
+  /// In en, this message translates to:
+  /// **'Print (PDF)'**
+  String get projectWorkPrint;
+
+  /// The PDF of the work shown could not be made.
+  ///
+  /// In en, this message translates to:
+  /// **'The list could not be made ready to print. Try again.'**
+  String get projectWorkPrintFailed;
+
+  /// Narrows a list of work to the days of the present week.
+  ///
+  /// In en, this message translates to:
+  /// **'This week'**
+  String get projectWorkThisWeek;
+
+  /// The period of a list of work that has no first day.
+  ///
+  /// In en, this message translates to:
+  /// **'Until {day}'**
+  String projectWorkUntil(String day);
 
   /// Chip that adds an entry of a kind (time, sale, purchase, partner) to the open project.
   ///
@@ -70313,6 +70481,18 @@ abstract class AppLocalizations {
   /// **'Note to the supplier'**
   String get purchaseOrderNote;
 
+  /// heading over the deliveries a linked supplier sent that have not all arrived
+  ///
+  /// In en, this message translates to:
+  /// **'On its way'**
+  String get purchaseOrderOnItsWay;
+
+  /// under the deliveries of a linked supplier: they are no receipt
+  ///
+  /// In en, this message translates to:
+  /// **'This is what {business} says it sent, not what arrived. Once the goods are here, record the delivery.'**
+  String purchaseOrderOnItsWayHint(String business);
+
   /// #3307 purchase orders
   ///
   /// In en, this message translates to:
@@ -70421,6 +70601,12 @@ abstract class AppLocalizations {
   /// **'Say why these goods are rejected'**
   String get purchaseOrderReceiveRejectionReasonNeeded;
 
+  /// on the delivery form of an order whose linked supplier said what it shipped
+  ///
+  /// In en, this message translates to:
+  /// **'The quantities are what {business} shipped. Check them against what arrived.'**
+  String purchaseOrderReceiveShipped(String business);
+
   /// Button that records the delivery of an order as entered
   ///
   /// In en, this message translates to:
@@ -70499,6 +70685,18 @@ abstract class AppLocalizations {
   /// **'The draft is saved, but it was not marked as sent. {reason}'**
   String purchaseOrderSavedNotSent(String reason);
 
+  /// the day the linked supplier says it ships an order
+  ///
+  /// In en, this message translates to:
+  /// **'{business} says it ships on {date}'**
+  String purchaseOrderSellerShips(String business, String date);
+
+  /// the day the linked supplier says it ships one line of an order
+  ///
+  /// In en, this message translates to:
+  /// **'{line}: ships on {date}'**
+  String purchaseOrderSellerShipsLine(String line, String date);
+
   /// The reason after purchaseOrderSavedNotSent when none is known: what to press (purchaseOrderSendAgain)
   ///
   /// In en, this message translates to:
@@ -70546,6 +70744,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No confirmed answer came back. Check with the supplier before sending again.'**
   String get purchaseOrderSendUnconfirmed;
+
+  /// heading over the deliveries a linked supplier sent, none of which is on its way any more
+  ///
+  /// In en, this message translates to:
+  /// **'What was sent'**
+  String get purchaseOrderSent;
+
+  /// a delivery all of which went back to the supplier
+  ///
+  /// In en, this message translates to:
+  /// **'All of it was sent back'**
+  String get purchaseOrderSentAllBack;
+
+  /// how much of a line of a delivery went back to the supplier; the quantity arrives formatted, with its unit
+  ///
+  /// In en, this message translates to:
+  /// **'Sent back: {quantity}'**
+  String purchaseOrderSentBack(String quantity);
+
+  /// one delivery a linked supplier sent: its number for this order, a reference, and its day, which arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'Delivery {number}, sent on {date}'**
+  String purchaseOrderSentDelivery(String number, String date);
+
+  /// how many lines of a delivery of a linked supplier are not on the purchase order
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} line of it is not on this order} other{{count} lines of it are not on this order}}'**
+  String purchaseOrderSentLeftOut(int count);
 
   /// how a purchase order reached its supplier: by accepting what the linked business proposed
   ///
@@ -82506,7 +82734,7 @@ abstract class AppLocalizations {
   /// everyday words that lead the search to the function projectTime
   ///
   /// In en, this message translates to:
-  /// **'timesheet, hours, work time, record hours'**
+  /// **'timesheet, hours, work time, record hours, hours report'**
   String get searchWordsFunctionProjectTime;
 
   /// never shown: everyday words, separated by commas, that lead the search to the function "Promotional prices"; words a person would type, not a translation

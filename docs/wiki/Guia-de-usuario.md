@@ -1845,6 +1845,7 @@ Usted quiere encontrar negocios que se publican a sí mismos y escribir a sus an
 - Escribir a alguien o pedir unirse le conecta primero con el servidor de ese negocio, y se lo consulta antes de enviar nada.
 - Sus mensajes con personas de otros servidores aparecen en [Mensajes](#mensajes); gestione esos servidores en **Servidores conectados**, dentro de [Privacidad y cuenta](https://fdittgen-png.github.io/deskilo/#/me/account).
 - Los propietarios publican su página desde sus ajustes.
+- Un negocio de prueba lleva la marca **Prueba**: allí nada se reserva ni se factura de verdad. Un negocio publicado junto con su lado de prueba aparece una sola vez, como el real.
 
 **Véase también:** [Buscar un espacio](#buscar-un-espacio) · [Iniciar una conversación o un grupo](#iniciar-una-conversación-o-un-grupo)
 
@@ -4293,6 +4294,29 @@ Una empresa vinculada y usted tienen cada una su propio documento del mismo pedi
 - **En la demo,** con la mirada de **Propietario**, Kessler Conseil pide cambiar un pedido de compra del Atelier du Marché, el que termina en 0007: 16 cojines de meditación («Meditation cushion») en lugar de 20, y una semana más tarde.
 
 **Véase también:** [Cuando los dos documentos difieren](#cuando-los-dos-documentos-difieren) · [Incorporar automáticamente lo que envía una empresa vinculada](#incorporar-automáticamente-lo-que-envía-una-empresa-vinculada) · [Enviado por empresas vinculadas](#enviado-por-empresas-vinculadas)
+
+<!-- anchor: user.money.orders.shipment -->
+### Cuando un proveedor vinculado envía
+
+**Público:** Administrador/a · Propietario
+
+Un proveedor vinculado indica qué día envía su pedido y qué ha enviado ya. Usted lee ambas cosas en su pedido de compra. Solo cuenta como recibido lo que usted mismo registra.
+
+**Pasos**
+
+1. Abra el pedido en [Pedidos de compra](https://fdittgen-png.github.io/deskilo/#/money/purchase-orders). Encima de las líneas figuran el día para el que quiere la mercancía y el día en que el proveedor indica que envía. Una línea que se envía otro día tiene su propia frase.
+2. En **En camino** lee cada entrega: el día del envío, cuánto de qué línea, el transportista y el número de seguimiento. El símbolo junto al número lo copia.
+3. Cuando la mercancía esté aquí, elija **Registrar una entrega**. El formulario empieza con las cantidades que están en camino. Compruébelas con lo que ha llegado y corrija lo que no coincida.
+
+**Conviene saber**
+
+- **Nada ocurre por sí solo.** Lo que indica el proveedor no cambia ni su pedido ni sus existencias.
+- **Cuando todo ha llegado.** Las entregas siguen en el pedido, ahora en **Lo que se envió**.
+- **Mercancía devuelta.** La entrega con la que llegó dice cuánto se devolvió.
+- **Cuando el proveedor es usted.** Abra el pedido en [Pedidos de clientes](https://fdittgen-png.github.io/deskilo/#/money/orders), elija **Fijar las fechas de envío** e introduzca cada entrega con **Entregar**. **Transportista y número de seguimiento**, en la entrega, recoge el número cuando lo tenga. El cliente vinculado lee las tres cosas, y los formularios lo dicen con su nombre.
+- **En la demo,** con la mirada de **Propietario**, el pedido de compra cuyo número termina en 0009 tiene en camino tres de cinco rodillos de espuma («Foam roller»).
+
+**Véase también:** [Registrar una entrega](#registrar-una-entrega) · [Entregar mercancías aparte de la factura](#entregar-mercancías-aparte-de-la-factura) · [Cuando cambia un pedido compartido](#cuando-cambia-un-pedido-compartido)
 
 <!-- anchor: user.money.orders.wish -->
 ### Pedir a un proveedor que cambie un pedido
@@ -7015,6 +7039,7 @@ Seleccione **Equipamiento** y **Accesibilidad** solo para datos que pueda confir
 - Los campos marcados **De la información del espacio** siguen los datos propios del espacio. **Usar la información del espacio** los restablece después de cambiarlos.
 - **Restablecer todos los datos públicos con la información del espacio** sustituye cada campo que tiene un equivalente en el espacio.
 - Los administradores pueden elegir por sí mismos si se muestran como administradores públicos.
+- La página de un negocio de prueba lleva la marca **Prueba** para todos los visitantes. Mientras el lado real también está publicado, Descubrir muestra solo el real; la página del lado de prueba sigue abriéndose por su dirección.
 
 **Véase también:** [Descubrir y la red pública](#descubrir)
 
@@ -9431,6 +9456,34 @@ Usted acordó con un cliente qué entrega un proyecto y para cuándo, quizá cad
 - Un hito con día figura también en el calendario, para quien factura, y como marca en la **Planificación**. Los hitos que allí planifica como tareas son otra cosa: deciden cuándo termina el proyecto.
 
 **Véase también:** [Llevar un proyecto de cliente](#llevar-un-proyecto-de-cliente) · [Planificar un proyecto](#planificar-un-proyecto)
+
+<!-- anchor: user.invoicing.project-report -->
+### El trabajo de un proyecto como informe
+
+**Público:** Propietario · Administrador/a de facturación
+
+Usted quiere saber qué se hizo en un proyecto en una semana o un mes, quién lo hizo y para qué parte, o facturarlo. La lista del trabajo lo responde: acótela, lea lo que suma y después imprímala, expórtela o factúrela.
+
+**Pasos**
+
+1. Abra un proyecto y toque **Trabajo**.
+2. Acote la lista: toque **Esta semana**, o **Todas las fechas** para elegir los días. **Persona**, **Hito**, **Tipo** y **Estado** la acotan más. En un teléfono están detrás de **Filtrar**, que indica cuántos hay puestos.
+3. Lea los totales encima de las filas: **Horas**, **Horas facturables** y **Ventas netas**.
+4. Toque **Imprimir (PDF)** para una hoja con estas filas y sus totales, o **Exportar (CSV)** para un archivo que abre una hoja de cálculo.
+5. Para facturar, marque el trabajo y toque **Facturar la selección**. La elección de lo que va en la factura se abre con estas filas marcadas.
+6. **Borrar filtros** devuelve toda la lista.
+
+**Conviene saber**
+
+- **Los totales son de las filas mostradas**, no de todo el proyecto. Sin filtro son las cifras del resumen.
+- **Por día de trabajo.** El trabajo cuenta en el día en que se hizo, no en el día en que se registró o se facturó. Lo previsto para un día posterior no se cuenta; una línea debajo dice cuánto es.
+- **Solo se puede marcar el trabajo terminado**, es decir, el que está en el estado **Por facturar**. Una fila que no se puede marcar dice por qué.
+- **Hito** está mientras el negocio use hitos. Un filtro de un hito o de una persona que ya no existe lo dice y deja la lista vacía.
+- **Quién ve qué.** **Imprimir (PDF)** y **Exportar (CSV)** necesitan el permiso **Exportar contabilidad y datos**. **Coste sin IVA** y el trabajo de los proveedores están con el permiso **Registrar facturas de proveedor**, en la página, en el archivo y en papel. Mire las columnas antes de entregar una hoja a un cliente: muestra sus costes si usted puede leerlos.
+- La dirección de la página guarda los filtros: un enlace que comparta abre la misma lista para quien pueda verla.
+- **Para su propio tiempo**, la página **Tiempo** tiene la misma elección de días. Dice cuántas horas de los días mostrados cuentan; el tiempo que aún espera respuesta no cuenta.
+
+**Véase también:** [Llevar un proyecto de cliente](#llevar-un-proyecto-de-cliente) · [Hitos y precios fijos](#hitos-y-precios-fijos) · [Registrar su tiempo](#registrar-su-tiempo-en-un-proyecto)
 
 <!-- anchor: user.invoicing.open -->
 ### Seguir una factura

@@ -45,6 +45,7 @@ begin
     select number into v_number from public.invoices where id = v_id;
     return jsonb_build_object('invoice_id', v_id, 'number', v_number, 'replayed', true);
   end if;
+  perform public.interworkspace_hold_source(p_workspace_id, 'invoice', p_invoice_id);
   perform pg_advisory_xact_lock(hashtext(p_workspace_id::text));
   select * into v_inv from public.invoices i
    where i.id = p_invoice_id and i.workspace_id = p_workspace_id for update;

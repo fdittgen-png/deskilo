@@ -14,6 +14,8 @@
   "portalRegisterDirectory": "Relier un serveur à l’annuaire global",
   "portalPublication": "Page publique de l’espace",
   "portalPublished": "Visible dans l’annuaire public",
+  "portalTestBusiness": "Une entreprise de test : rien n’y est réservé ni facturé pour de vrai.",
+  "portalTestPublish": "C’est une entreprise de test. Tout le monde peut la voir dès qu’elle est visible dans l’annuaire public.",
   "portalPreview": "Vue externe",
   "portalSavePreview": "Enregistrer et voir la vue externe",
   "portalDescription": "Description",

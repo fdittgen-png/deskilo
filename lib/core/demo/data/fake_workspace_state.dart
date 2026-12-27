@@ -207,6 +207,9 @@ abstract class FakeWorkspaceState {
   /// that a toggle writes only what it changes).
   final List<Map<String, bool>> flagWrites = [];
 
+  /// Told when the functions of a business were switched, by its id: what its linked businesses missed is told then.
+  Future<void> Function(String workspaceId)? onFlags;
+
   /// #1294 — what each workspace says a new member starts with.
   final Map<String, NewMemberDefaults> newMemberDefaults = {};
 

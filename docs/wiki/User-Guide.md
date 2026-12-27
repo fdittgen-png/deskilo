@@ -1845,6 +1845,7 @@ You want to find businesses that publish themselves, and write to their hosts.
 - Writing to someone or asking to join connects you to that business's server first, and asks you before anything is sent.
 - Your messages with people on other servers appear in [Messages](#messages); manage those servers under **Connected servers** in [Privacy and account](https://fdittgen-png.github.io/deskilo/#/me/account).
 - Owners publish their page from their settings.
+- A test business carries the mark **Test**: nothing there is booked or invoiced for real. A business that is published together with its test side appears once, as the real one.
 
 **See also:** [Find a workspace](#find-a-workspace) · [Start a conversation or a group](#start-a-conversation-or-a-group)
 
@@ -4293,6 +4294,29 @@ A linked business and you each have your own document of the same order. When on
 - **In the demo,** looking through **The owner**, Kessler Conseil asks for a change of a purchase order of Atelier du Marché, the one whose number ends in 0007: 16 meditation cushions instead of 20, and a week later.
 
 **See also:** [When the two documents differ](#when-the-two-documents-differ) · [Take over by itself what a linked business sends](#take-over-by-itself-what-a-linked-business-sends) · [Sent by linked businesses](#sent-by-linked-businesses)
+
+<!-- anchor: user.money.orders.shipment -->
+### When a linked supplier ships
+
+**Audience:** Administrator · Owner
+
+A linked supplier says on which day it ships your order, and what it has sent already. You read both on your purchase order. An order counts as received only by what you record yourself.
+
+**Steps**
+
+1. Open the order in [Purchase orders](https://fdittgen-png.github.io/deskilo/#/money/purchase-orders). Above the lines stands the day you want the goods by and the day the supplier says it ships. A line that ships on another day has a sentence of its own.
+2. Under **On its way** you read each delivery: the day it was sent, how much of which line, the carrier and the tracking code. The symbol beside the code copies it.
+3. Once the goods are here, choose **Record a delivery**. The form starts with the quantities that are on their way. Check them against what arrived and correct them where they differ.
+
+**Good to know**
+
+- **Nothing happens by itself.** What the supplier says changes neither your order nor your stock.
+- **When all of it has arrived.** The deliveries stay on the order, now under **What was sent**.
+- **Goods that went back.** The delivery they came with says how much of it was sent back.
+- **When you are the supplier.** Open the order in [Sales orders](https://fdittgen-png.github.io/deskilo/#/money/orders), choose **Set ship days**, and enter each delivery with **Deliver**. **Carrier and tracking code** on the delivery takes the code once you have it. The linked customer reads all three, and the forms say so with its name.
+- **In the demo,** looking through **The owner**, the purchase order whose number ends in 0009 has three of five foam rollers on their way.
+
+**See also:** [Record a delivery](#record-a-delivery) · [Deliver goods apart from the invoice](#deliver-goods-apart-from-the-invoice) · [When a shared order changes](#when-a-shared-order-changes)
 
 <!-- anchor: user.money.orders.wish -->
 ### Ask a supplier to change an order
@@ -7015,6 +7039,7 @@ Choose **Facilities** and **Accessibility** only for facts you can confirm. Leav
 - Fields marked **From workspace information** follow the workspace's own details. **Use workspace information** puts them back after you changed them.
 - **Reset all public data to workspace information** replaces every field that has a workspace counterpart.
 - Administrators can choose for themselves whether they are shown as public administrators.
+- The page of a test business is marked **Test** for every visitor. While the real side is published too, Discover lists only the real one; the page of the test side still opens by its address.
 
 **See also:** [Discover and the public network](#discover)
 
@@ -9431,6 +9456,34 @@ You agreed with a customer what a project delivers and by when, perhaps each par
 - A milestone with a day also stands in the calendar for whoever invoices, and as a mark on the **Schedule**. The milestones you plan as tasks there are separate: they decide when the project ends.
 
 **See also:** [Run a customer project](#run-a-customer-project) · [Plan a project](#plan-a-project)
+
+<!-- anchor: user.invoicing.project-report -->
+### The work of a project as a report
+
+**Audience:** Owner · Billing administrator
+
+You want to know what was done on a project in a week or a month, by whom and for which part, or bill it. The list of the work answers it: narrow it, read what it comes to, then print it, export it or invoice it.
+
+**Steps**
+
+1. Open a project and tap **Work**.
+2. Narrow the list: tap **This week**, or **All dates** to choose the days. **Person**, **Milestone**, **Kind** and **State** narrow it further. On a phone these are behind **Filter**, which shows how many are set.
+3. Read the totals above the rows: **Hours**, **Billable hours** and **Net sales**.
+4. Tap **Print (PDF)** for a sheet with these rows and their totals, or **Export (CSV)** for a file a spreadsheet opens.
+5. To bill, tick the work and tap **Invoice selected**. The choice of what goes on the invoice opens with these rows ticked.
+6. **Clear filters** brings the whole list back.
+
+**Good to know**
+
+- **The totals are of the rows shown**, not of the whole project. Without a filter they are the figures of the overview.
+- **By work day.** Work counts on the day it was done, not on the day it was recorded or invoiced. What is planned for a later day is not counted; a line below says how much it is.
+- **Only finished work can be ticked**, that is work in the state **To invoice**. A row that cannot be ticked says why.
+- **Milestone** is there while the business uses milestones. A filter for a milestone or a person that is gone says so and leaves the list empty.
+- **Who sees what.** **Print (PDF)** and **Export (CSV)** need the right **Export accounting and data**. **Cost before VAT** and the work of suppliers are there with the right **Capture supplier bills**, on the page, in the file and on paper. Look at the columns before you give a sheet to a customer: it shows your costs if you may read them.
+- The address of the page keeps the filters: a link you share opens the same list for whoever may see it.
+- **For your own time**, the page **Time** has the same choice of days. It says how many hours of the days shown count; time that still waits for an answer does not.
+
+**See also:** [Run a customer project](#run-a-customer-project) · [Milestones and fixed prices](#milestones-and-fixed-prices) · [Record your time](#record-your-time-on-a-project)
 
 <!-- anchor: user.invoicing.open -->
 ### Follow one invoice

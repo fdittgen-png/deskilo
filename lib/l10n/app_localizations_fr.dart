@@ -39881,6 +39881,11 @@ class AppLocalizationsFr extends AppLocalizations {
   String get orderShipDaysTitle => 'Dates d\'expédition';
 
   @override
+  String orderShipmentReader(String business) {
+    return '$business lit les jours d’expédition et les livraisons saisis ici.';
+  }
+
+  @override
   String orderShipsAfterWanted(String date) {
     return 'Expédition le $date, après la date souhaitée';
   }
@@ -43462,6 +43467,14 @@ class AppLocalizationsFr extends AppLocalizations {
   String get portalSendCode => 'Envoyer le code de connexion';
 
   @override
+  String get portalTestBusiness =>
+      'Une entreprise de test : rien n’y est réservé ni facturé pour de vrai.';
+
+  @override
+  String get portalTestPublish =>
+      'C’est une entreprise de test. Tout le monde peut la voir dès qu’elle est visible dans l’annuaire public.';
+
+  @override
   String get portalUseCode => 'Utiliser un code par e-mail';
 
   @override
@@ -44789,6 +44802,112 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get projectWaitingHelp =>
       'Ce temps ne compte dans aucun total tant qu’il n’est pas accepté.';
+
+  @override
+  String get projectWorkAllDates => 'Toutes les dates';
+
+  @override
+  String get projectWorkBasis => 'Base';
+
+  @override
+  String get projectWorkBillableHours => 'Heures facturables';
+
+  @override
+  String get projectWorkByDay => 'Par jour de travail';
+
+  @override
+  String get projectWorkCost => 'Coût HT';
+
+  @override
+  String get projectWorkCostWithVat => 'Coût TTC';
+
+  @override
+  String projectWorkCounted(String time) {
+    return '$time comptées, par jour de travail';
+  }
+
+  @override
+  String get projectWorkExport => 'Exporter (CSV)';
+
+  @override
+  String projectWorkFilters(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Filtrer ($count)',
+      one: 'Filtrer ($count)',
+      zero: 'Filtrer',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String projectWorkFrom(String day) {
+    return 'À partir du $day';
+  }
+
+  @override
+  String get projectWorkGone => 'N’existe plus';
+
+  @override
+  String projectWorkInvoiceSelected(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Facturer la sélection ($count)',
+      one: 'Facturer la sélection ($count)',
+      zero: 'Facturer la sélection',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String projectWorkLater(String time, String amount) {
+    return 'Prévu pour plus tard et non compté : $time, $amount';
+  }
+
+  @override
+  String get projectWorkMilestoneGone => 'Ce jalon n’existe plus.';
+
+  @override
+  String get projectWorkMinutes => 'Durée en minutes';
+
+  @override
+  String get projectWorkNet => 'Ventes HT';
+
+  @override
+  String get projectWorkNoSuppliers =>
+      'Le travail des fournisseurs n’est pas dans cette liste. Il faut le droit aux achats pour le voir.';
+
+  @override
+  String get projectWorkNoneFound =>
+      'Aucun travail ne correspond à ces filtres.';
+
+  @override
+  String get projectWorkNotOnInvoice =>
+      'Seuls le temps et les ventes vont sur une facture.';
+
+  @override
+  String get projectWorkPersonGone =>
+      'Cette personne n’est plus sur le projet.';
+
+  @override
+  String get projectWorkPrice => 'Prix HT';
+
+  @override
+  String get projectWorkPrint => 'Imprimer (PDF)';
+
+  @override
+  String get projectWorkPrintFailed =>
+      'La liste n’a pas pu être préparée pour l’impression. Réessayez.';
+
+  @override
+  String get projectWorkThisWeek => 'Cette semaine';
+
+  @override
+  String projectWorkUntil(String day) {
+    return 'Jusqu’au $day';
+  }
 
   @override
   String projectsAddKind(String kind) {
@@ -46294,6 +46413,14 @@ class AppLocalizationsFr extends AppLocalizations {
   String get purchaseOrderNote => 'Note au fournisseur';
 
   @override
+  String get purchaseOrderOnItsWay => 'En route';
+
+  @override
+  String purchaseOrderOnItsWayHint(String business) {
+    return 'C’est ce que $business dit avoir expédié, non ce qui est arrivé. Enregistrez la livraison une fois la marchandise reçue.';
+  }
+
+  @override
   String get purchaseOrderPickDate => 'Choisir la date de livraison prévue';
 
   @override
@@ -46361,6 +46488,11 @@ class AppLocalizationsFr extends AppLocalizations {
       'Indiquez pourquoi ces marchandises sont refusées';
 
   @override
+  String purchaseOrderReceiveShipped(String business) {
+    return 'Les quantités sont celles que $business a expédiées. Vérifiez-les avec ce qui est arrivé.';
+  }
+
+  @override
   String get purchaseOrderReceiveSubmit => 'Enregistrer la livraison';
 
   @override
@@ -46410,6 +46542,16 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String purchaseOrderSellerShips(String business, String date) {
+    return '$business annonce l’expédition le $date';
+  }
+
+  @override
+  String purchaseOrderSellerShipsLine(String line, String date) {
+    return '$line : expédition le $date';
+  }
+
+  @override
   String get purchaseOrderSendAgain =>
       'Appuyez sur « Marquer comme envoyée » pour réessayer.';
 
@@ -46439,6 +46581,33 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get purchaseOrderSendUnconfirmed =>
       'Aucune réponse confirmée. Vérifiez auprès du fournisseur avant de renvoyer.';
+
+  @override
+  String get purchaseOrderSent => 'Ce qui a été expédié';
+
+  @override
+  String get purchaseOrderSentAllBack => 'Tout a été renvoyé';
+
+  @override
+  String purchaseOrderSentBack(String quantity) {
+    return 'Renvoyé : $quantity';
+  }
+
+  @override
+  String purchaseOrderSentDelivery(String number, String date) {
+    return 'Livraison $number, expédiée le $date';
+  }
+
+  @override
+  String purchaseOrderSentLeftOut(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count lignes ne figurent pas sur cette commande',
+      one: '$count ligne ne figure pas sur cette commande',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get purchaseOrderSentLinked =>
@@ -54598,7 +54767,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get searchWordsFunctionProjectTime =>
-      'feuille de temps, heures, temps de travail, saisie des heures';
+      'feuille de temps, heures, temps de travail, saisie des heures, rapport d’heures';
 
   @override
   String get searchWordsFunctionPromotions =>
