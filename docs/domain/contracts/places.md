@@ -132,7 +132,7 @@ and what is not placed are the business: per currency to the cent, and the hours
   one and one by one, a day ahead, a closed day, another default site, a deleted site, two leases, the floors taken over.
 - `test/features/workspace/floor_site_move_test.dart`: the question from when, the refusals in words, the earlier sites.
 
-- `supabase/tests/database/1463_site_figures.sql`: every figure against the figure of the business, three months one by one and in
+- `supabase/tests/database/1462_site_figures.sql`: every figure against the figure of the business, three months one by one and in
   one, two currencies, a deleted site, a class in a meeting room, a whole site rented, and every mix of the rights and functions.
 - `test/parity/site_figures_contract_test.dart`, `test/features/workspace/site_figures_page_test.dart`,
   `test/features/workspace/site_figures_way_test.dart`: the app reads the answer, shows each figure apart, and opens the page to

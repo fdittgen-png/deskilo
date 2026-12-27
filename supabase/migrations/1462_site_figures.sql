@@ -490,4 +490,4 @@ $fn$;
 revoke execute on function public.site_figures_v1(uuid, text, text) from public, anon;
 grant execute on function public.site_figures_v1(uuid, text, text) to authenticated;
 
-select public.set_deskilo_schema_version(1463);
+select public.set_deskilo_schema_version(1462);

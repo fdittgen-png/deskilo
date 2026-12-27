@@ -43,7 +43,7 @@ void main() {
   });
 
   test('every key the server writes is one the model reads, and every figure has a name here', () {
-    final sql = File('supabase/migrations/1463_site_figures.sql').readAsStringSync();
+    final sql = File('supabase/migrations/1462_site_figures.sql').readAsStringSync();
     final answer = sql.substring(sql.lastIndexOf('return jsonb_build_object('));
     for (final key in siteFiguresAnswer().keys) {
       expect(answer, contains("'$key'"));
