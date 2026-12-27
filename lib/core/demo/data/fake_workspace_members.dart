@@ -213,7 +213,13 @@ mixin FakeWorkspaceMembers on FakeWorkspaceState
     for (final MapEntry(key: id, value: into) in joinedInto.entries)
       if (!otherMembers.any((m) => m.id == id))
         Member(
-          id: id, workspaceId: workspaceId, userId: '', isAdmin: false, isOwner: false, status: MemberStatus.exited, joinedInto: into,
+          id: id,
+          workspaceId: workspaceId,
+          userId: '',
+          isAdmin: false,
+          isOwner: false,
+          status: MemberStatus.exited,
+          joinedInto: into,
         ),
   ];
 

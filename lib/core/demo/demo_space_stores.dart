@@ -71,7 +71,8 @@ import 'seed/demo_practice_seed.dart' show demoPracticeCountry;
 import 'seed/demo_purchase_order_seed.dart';
 import 'seed/demo_purchase_seed.dart';
 import 'seed/demo_room_seed.dart';
-import 'seed/demo_session_seed.dart' show demoStudioDaliaMemberId, demoStudioDaliaSupplier, demoStudioEmilMemberId, demoStudioEmilSupplier;
+import 'seed/demo_session_seed.dart'
+    show demoStudioDaliaMemberId, demoStudioDaliaSupplier, demoStudioEmilMemberId, demoStudioEmilSupplier;
 import 'seed/demo_shared_order_seed.dart';
 import 'seed/demo_shop_seed.dart' show seedShopBillingCustomers;
 import 'seed/demo_studio_activities.dart' show demoStudioTutorSupplier;
@@ -173,7 +174,12 @@ class DemoSpaceStores {
   }
 
   /// The records of this space that were joined.
-  late final DemoRecordJoinings recordJoinings = _spaceRecordJoinings(fixture, key, billingCustomers, demoCustomerOrders(fixture, key));
+  late final DemoRecordJoinings recordJoinings = _spaceRecordJoinings(
+    fixture,
+    key,
+    billingCustomers,
+    demoCustomerOrders(fixture, key),
+  );
 
   /// #4164 B2 — the account's billing-access grants, kept for the session.
   late final billingAccess = seedDemoBillingAccess(fixture);
@@ -601,8 +607,10 @@ _EmptySpaceStores _emptyBooks(
 /// The number of the customer [id], who has a billing record only: the server numbers customers and members in one row, so
 /// the Demo counts them on after its last member.
 String _customerNumber(FakeWorkspaceRepository workspaces, List<BillingParty> customers, String id) {
-  final numbers = [for (final m in [workspaces.myMember, ...workspaces.otherMembers]) int.tryParse(m.memberNumber) ?? 0];
-  return '${numbers.fold(0, max) + 1 + customers.indexWhere((p) => p.subjectId == id)}';
+  final last = [workspaces.myMember, ...workspaces.otherMembers]
+      .fold(0, (highest, m) => max(highest, int.tryParse(m.memberNumber) ?? 0));
+  final before = customers.takeWhile((p) => p.subjectId != id).length;
+  return '${last + 1 + before}';
 }
 
 /// The joinings of the space [key], over the same members, customers and invoices its pages show.

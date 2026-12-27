@@ -1237,8 +1237,8 @@ class DemoSessionBooking implements SessionBookingPort {
   /// classes everybody starts with count once somebody looked at them, else any two people would hold the same ones.
   List<String> bookingsAheadOf(String memberId) => [
     for (final b in _bookings)
-      if (b.memberId == memberId && _holdsPlace(b.booking.state) && (_sessions.byId(b.booking.sessionId)?.startsAt.isAfter(_now()) ?? false))
-        b.booking.id,
+      if (b.memberId == memberId && _holdsPlace(b.booking.state))
+        if (_sessions.byId(b.booking.sessionId)?.startsAt.isAfter(_now()) ?? false) b.booking.id,
   ];
 
   /// [memberId] starts with no classes any more: their record was joined, and only what was written for it is shown.
@@ -1266,8 +1266,9 @@ class DemoSessionBooking implements SessionBookingPort {
 
   /// Writes the booking [id] for [memberId], who holds it from now on.
   void moveBooking(String id, String memberId) {
-    final i = _bookings.indexWhere((b) => b.booking.id == id);
-    if (i >= 0) _bookings[i] = (memberId: memberId, booking: _bookings[i].booking);
+    for (final (i, b) in _bookings.indexed) {
+      if (b.booking.id == id) _bookings[i] = (memberId: memberId, booking: b.booking);
+    }
   }
 
   /// How the booking [id] stands: its state and its class.

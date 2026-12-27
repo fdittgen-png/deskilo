@@ -32,6 +32,7 @@ import '../time/clock.dart';
 import 'data/customer_kpi_repository.dart';
 import 'data/demo_document_charges.dart';
 import 'data/demo_orders_domain.dart'
+import 'data/demo_record_joinings.dart';
     show
         SalesPolicyScope,
         defaultDeliveryModeOf,
@@ -146,10 +147,7 @@ List<Override> demoCityCommerceOverrides(DemoFixture fixture) {
     ),
     ...demoPurchasingOverrides(buying.home, spaces: buying, fixture: fixture),
     recordJoiningsProvider
-        .overrideWith((ref) {
-          ref.watch(deskTasksPortProvider); // the passes of a business stand once its desk is read
-          return demoPickSpace(ref, demoMapSpaces(stores, (s) => s.recordJoinings));
-        }),
+        .overrideWith((ref) => _joiningsOf(ref, stores)),
     // #4164 — each space reads its own billing customers.
     billingCustomerRepositoryProvider.overrideWith(
       (ref) => demoPickSpace<FakeBillingCustomerRepository>(ref, demoMapSpaces(stores, (s) => s.billingCustomers))
@@ -457,4 +455,11 @@ class _DemoFeatureRecords implements FeatureRecordsReader {
     }
     return counted;
   }
+}
+
+/// The joinings of the business that is open. What the desk of a business sold stands once its desk is read, so that is read
+/// first: a joining moves the passes.
+DemoRecordJoinings _joiningsOf(Ref ref, DemoSpaces<DemoSpaceStores> stores) {
+  ref.watch(deskTasksPortProvider);
+  return demoPickSpace(ref, demoMapSpaces(stores, (s) => s.recordJoinings));
 }

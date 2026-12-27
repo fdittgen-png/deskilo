@@ -20,7 +20,13 @@ typedef DemoJoinRecord = ({
 /// that lie ahead, [move] writes one for another record, and [stands] says how a row is now, so that a separation sees
 /// whether it was used since.
 class DemoJoinPart {
-  const DemoJoinPart({required this.kind, required this.table, required this.ahead, required this.move, required this.stands});
+  const DemoJoinPart({
+    required this.kind,
+    required this.table,
+    required this.ahead,
+    required this.move,
+    required this.stands,
+  });
 
   final String kind;
   final String table;
@@ -161,28 +167,34 @@ class DemoRecordJoinings implements RecordJoinings {
   DemoJoinRecord _record(String workspaceId, String id) =>
       recordOf(workspaceId, id) ?? (throw StateError('unknown record'));
 
-  /// What joining [goes] into [stays] would do and every reason against it, sorted as the server sorts them.
-  RecordJoinWay _way(String workspaceId, {required String stays, required String goes}) {
+  /// Whether the two records say different things under [key]; an empty value differs from nothing.
+  bool _differ(DemoJoinRecord s, DemoJoinRecord g, String key) {
+    String plain(DemoJoinRecord r) => (r.fields[key] ?? '').toUpperCase().replaceAll(RegExp('[^A-Z0-9]'), '');
+    return plain(s).isNotEmpty && plain(g).isNotEmpty && plain(s) != plain(g);
+  }
+
+  /// Every reason against joining [goes] into [stays], sorted as the server sorts them.
+  List<String> _reasons(String workspaceId, {required String stays, required String goes}) {
+    if (stays == goes) return const ['same_record'];
     final (s, g) = (_record(workspaceId, stays), _record(workspaceId, goes));
     final joined = {for (final j in _open[workspaceId] ?? const <RecordJoining>[]) j.goes};
-    bool differ(String key) {
-      String plain(DemoJoinRecord r) => (r.fields[key] ?? '').toUpperCase().replaceAll(RegExp('[^A-Z0-9]'), '');
-      return plain(s).isNotEmpty && plain(g).isNotEmpty && plain(s) != plain(g);
-    }
+    return {
+      if (joined.contains(stays) || joined.contains(goes)) 'joined',
+      if (g.hasLogin)
+        if (s.hasLogin) 'both_login' else 'login_goes',
+      if (g.isMember) 'member_goes',
+      if (stays == me || goes == me) 'own_record',
+      for (final key in const ['vat_id', 'legal_id'])
+        if (_differ(s, g, key)) key,
+      if ((s.fields['company'] ?? '').isEmpty != (g.fields['company'] ?? '').isEmpty) 'person_and_company',
+      if (s.worksHere || g.worksHere) 'works_here',
+      ...?refusedBy?.call(workspaceId, stays: stays, goes: goes),
+    }.toList()..sort();
+  }
 
-    final refused = stays == goes
-        ? ['same_record']
-        : ({
-            if (joined.contains(stays) || joined.contains(goes)) 'joined',
-            if (s.hasLogin && g.hasLogin) 'both_login' else if (g.hasLogin) 'login_goes',
-            if (g.isMember) 'member_goes',
-            if (stays == me || goes == me) 'own_record',
-            for (final key in const ['vat_id', 'legal_id'])
-              if (differ(key)) key,
-            if ((s.fields['company'] ?? '').isEmpty != (g.fields['company'] ?? '').isEmpty) 'person_and_company',
-            if (s.worksHere || g.worksHere) 'works_here',
-            ...?refusedBy?.call(workspaceId, stays: stays, goes: goes),
-          }.toList()..sort());
+  /// What joining [goes] into [stays] would do, and what speaks against it.
+  RecordJoinWay _way(String workspaceId, {required String stays, required String goes}) {
+    final (s, g) = (_record(workspaceId, stays), _record(workspaceId, goes));
     final rows = {
       for (final part in parts)
         if (part.ahead(workspaceId, goes) case final ahead when ahead.isNotEmpty) part: ahead,
@@ -193,7 +205,7 @@ class DemoRecordJoinings implements RecordJoinings {
         for (final row in ahead) '$row ${part.stands(workspaceId, row)}',
     ];
     return RecordJoinWay(
-      refused: refused,
+      refused: _reasons(workspaceId, stays: stays, goes: goes),
       effect: RecordJoinEffect(moves: moves, invoices: g.invoices, pastClasses: g.pastClasses),
       open: null,
       revision: '$stays|$goes|${s.fields}|${g.fields}|$moves|$stand',
