@@ -10,6 +10,8 @@ import 'package:go_router/go_router.dart';
 
 import '../../core/i18n/app_format.dart';
 import '../../core/i18n/format_controller.dart';
+import '../../core/help/help_anchors.dart';
+import '../../core/help/help_dot.dart';
 import '../../core/l10n/context_l10n.dart';
 import '../../core/navigation/feature_sheets.dart';
 import '../../core/navigation/routes.dart';
@@ -49,7 +51,12 @@ class PersonRolesSection extends ConsumerWidget {
       key: const ValueKey('person-roles'),
       title: l10n.personRolesTitle,
       children: [
-        Text(l10n.personRolesNoAccess, style: Theme.of(context).textTheme.bodySmall),
+        Row(
+          children: [
+            Expanded(child: Text(l10n.personRolesNoAccess, style: Theme.of(context).textTheme.bodySmall)),
+            HelpDot(l10n.personRolesTitle, anchor: HelpAnchor.membersRolesHere),
+          ],
+        ),
         ..._lines(context, ref, roles),
         // several failed reads are one message, and one tap reads them all again
         if (roles.failed.firstOrNull case (_, final error)?)

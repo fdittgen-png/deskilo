@@ -3820,7 +3820,7 @@ A supplier has contacts, each with a role, and one of them is its preferred purc
 
 Choose **View supplier payables** to see that supplier's bills and their remaining amounts. Use **Load more** when offered. If the balance or list is unavailable, retry rather than treating it as zero. The workspace needs Purchases enabled and you need permission to view finances or manage purchases.
 
-A supplier who is also one of your members or billing customers (a teacher who sells you mats, a company you invoice that repairs your lamps) can be linked to them as the same person: on the supplier's record, choose **Link to a member or customer** and pick them; one of the supplier's name is offered first. The record then reads **Also a member** or **Also a billing customer**, and the member's or the customer's record reads **Also a supplier**. Linking moves no money: what you owe the supplier and what the person owes you stay two separate amounts. Linking and unlinking need the rights to manage purchases and billing customers; if someone changed the link meanwhile, you are told and the link is shown as it is now.
+A supplier who is also one of your members or billing customers (a teacher who sells you mats, a company you invoice that repairs your lamps) can be linked to them as the same person: on the supplier's record, choose **Link to a member or customer** and pick them; one of the supplier's name is offered first. The record then reads **Also a member** or **Also a billing customer**, and the member's or the customer's record reads **Also a supplier**. Linking moves no money: what you owe the supplier and what the person owes you stay two separate amounts. Linking and unlinking need the rights to manage purchases and billing customers; if someone changed the link meanwhile, you are told and the link is shown as it is now. Before a linked supplier is archived, the task names the other roles the person keeps; see [Roles here](#roles-here).
 
 A supplier or a teacher that runs its own business on DesKilo can also be linked to that business, with its consent. The record or the teacher's sheet then shows it under **Linked business**: see [Work with a linked business](#work-with-a-linked-business).
 
@@ -3835,7 +3835,7 @@ Open **Sales & collections** and then **Billing customers**. This is where you k
 
 Choose **Add a customer** and give a company or a name, the postal address, the country (any country, picked from a list in your language; where the country has a list of regions, the region is picked from it too), the VAT number and an e-mail address for the invoice. A new customer starts in your own country, and only the name is required: what an invoice needs besides is asked when you make it. With **VAT number check (VIES)** on, **Find by VAT number** asks the EU's register and fills in the name and the address it holds; you check them and can change them before saving. A number you type yourself is checked for its shape only. **Billed as** (business or person) decides the legal mentions and the tax treatment of what you invoice; only someone who may issue invoices can change it. Choose a customer to open its record, then **Edit** to change it. If someone else changed the customer since you opened it, nothing is saved and you are asked to open it again. If the list cannot be read, retry rather than treating it as empty. Changing a customer never rewrites an invoice already issued: each keeps the name and address it was issued with.
 
-A customer added by mistake is never deleted: open it and choose **Archive**. After a question, it is marked **Archived** and is no longer offered for a new quote, engagement or invoice; the documents already made keep naming it, and **Take back** offers it again. A member who chose a billing identity appears in the same list, marked **Member**; their billing identity is changed with the member, not archived here. Whoever may only read the customers opens each one and reads every field.
+A customer added by mistake is never deleted: open it and choose **Archive**. After a question, it is marked **Archived** and is no longer offered for a new quote, engagement or invoice; the documents already made keep naming it, and **Take back** offers it again. A member who chose a billing identity appears in the same list, marked **Member**; their billing identity is changed with the member, not archived here. Whoever may only read the customers opens each one and reads every field. Before that, the task names the other roles the person keeps; see [Roles here](#roles-here).
 
 **A customer becomes a member.** Open the customer and choose **Make a member** (you need the right to manage customers and the right to manage members): they appear among the members, and their number, invoices, passes and bookings stay. If somebody has access to their invoices, the page asks whether that access stays or ends; the step cannot be taken back there.
 
@@ -5867,7 +5867,7 @@ You keep who gives your sessions, the services each one gives, and when they wor
 
 - Only services offered as a session can be chosen: with none, the sheet says so.
 - The public page shows a practitioner only once they agreed to it themselves; changing the name or the lines asks again.
-- A practitioner is never deleted: retire them, and bring them back from the retired list.
+- A practitioner is never deleted: retire them, and bring them back from the retired list. Before that, the task names the other roles the person keeps; see [Roles here](#roles-here).
 - **Account** links the person to their membership: open them and tap **Change**, then choose an active member who is no practitioner yet. They then find the classes they give under their own, and are told; **Take the link back** ends it, and statements confirmed for them stay theirs. It is written at once, not with **Save**, and asks for the right to manage the services and the right to manage the members.
 - A teacher who runs their own business on the app can be linked to it, with its consent: open the teacher and use **Linked business** (see [Work with a linked business](#work-with-a-linked-business) for the code).
 
@@ -6281,7 +6281,7 @@ While the feature "Employees" is on, a member's record has the section **Employm
 
 - **Add terms** from a day. Terms that are still open end the day before; the form says so before you save.
 - **Correct these terms** when something was stated wrongly.
-- **End the employment** on its last day. Terms that would begin later are taken back; the form names them.
+- **End the employment** on its last day. Terms that would begin later are taken back; the form names them. Before that, the task names the other roles the person keeps; see [Roles here](#roles-here).
 - **State the bank account**, or say that there is none any more. An account that does not pass the check is kept and marked.
 
 The history keeps every version. An amount nobody gave reads "Amount not given" and is never counted as zero. If somebody else changed the employment while you were typing, the form says so, reads it again and keeps your entries.
@@ -7415,9 +7415,33 @@ You want everything about one person on a single page: who they are, what they b
 - Every setting row shows its current value, so you rarely need to open it to know the answer.
 - Your own page is shorter: nobody can grant themselves rights.
 - If the page is not switched on for your space, the same actions appear in a list when you tap the row.
-- The page also names the teacher and the supplier the person also is, when you may read the teachers or the suppliers; when a member leaves, those who manage members are told which roles stay without them.
+- **Roles here** shows what the person is to your business and lets you add a role; see [Roles here](#roles-here). When a member leaves, those who manage members are told which roles stay without them.
 
 **See also:** [The member's actions](#the-members-actions) · [Roles and co-owners](#the-role-matrix)
+
+<!-- anchor: user.members.roles-here -->
+### Roles here
+
+**Audience:** Administrator · Owner
+
+One person can be several things to your business: a member, a customer, a teacher, an employee, a supplier. You want to see them together, add one without typing the name again, and end one without touching the others.
+
+**Steps**
+
+1. Open the [member page](#the-member-page), or the record of a [billing customer](#billing-customers), and find **Roles here**. Each role has a line, with its dates where they are known; tap a line with an arrow to open the record.
+2. To give the person one more role, choose it under **Add a role**. The form you know opens, already filled in and linked to the person.
+3. To end a role, go where it always ended. Before it ends, the task lists the roles that stay, and for a teacher how many classes are still ahead.
+4. Tick a role in that list to end it today as well. The boxes start empty: what you do not tick stays as it is.
+
+**Good to know**
+
+- You see only the roles you have the right to read. **Add a role** offers only what is missing, switched on and yours to give.
+- A role gives no access to the space and no right in the app.
+- A teacher and an employee are members first: these two are offered on the page of an active member.
+- If a role you ticked cannot be ended, it is named and you can try again. What already ended stays ended.
+- When a member leaves, their teacher record stays, no longer linked to them.
+
+**See also:** [End a membership](#end-a-membership) · [Employment and employees](#employment-and-employees)
 
 <!-- anchor: user.members.actions -->
 ### The member's actions
@@ -7485,6 +7509,7 @@ Somebody leaves your space. You end their membership and decide whether you go o
 
 **Good to know**
 
+- Before that, the task names the other roles the person keeps; see [Roles here](#roles-here).
 - The question is asked when **Billing customers** is switched on and you may manage both the members and the billing customers. Whoever is a customer already stays one, and the task says so. A customer has no access to the space and can book nothing.
 - Where your space wants a validator to confirm it, the person stays a member until that is decided. The choice waits with the request; if the request is refused, it is dropped.
 - You can decide later: on the page of the person who left, choose **Keep as a customer**, or **Bring back as a customer** when their record was archived. The membership stays ended. This is not offered once the person's data were erased.

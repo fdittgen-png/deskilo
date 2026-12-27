@@ -104,9 +104,33 @@ Sie möchten alles über eine Person auf einer Seite haben: wer sie ist, was sie
 - Jede Einstellungszeile zeigt ihren aktuellen Wert, sodass Sie sie selten öffnen müssen, um die Antwort zu kennen.
 - Ihre eigene Seite ist kürzer: Niemand kann sich selbst Rechte geben.
 - Ist die Seite für Ihren Space nicht eingeschaltet, erscheinen dieselben Aktionen in einer Liste, wenn Sie auf die Zeile tippen.
-- Die Seite nennt auch die Lehrkraft und den Lieferanten, die die Person außerdem ist, wenn Sie die Lehrkräfte oder Lieferanten lesen dürfen; geht ein Mitglied, erfahren die Mitgliederverwalter, welche Rollen ohne es bleiben.
+- **Rollen hier** zeigt, was die Person für Ihren Betrieb ist, und lässt Sie eine Rolle hinzufügen; siehe [Rollen hier](help:user.members.roles-here). Geht ein Mitglied, erfahren die Mitgliederverwalter, welche Rollen ohne es bleiben.
 
 **Siehe auch:** [Die Aktionen des Mitglieds](help:user.members.actions) · [Rollen und Mit-Inhaber](help:user.roles.matrix)
+
+<!-- anchor: user.members.roles-here -->
+### Rollen hier
+
+**Zielgruppe:** Administrator:in · Inhaber
+
+Eine Person kann für Ihren Betrieb mehreres zugleich sein: Mitglied, Kundschaft, Lehrkraft, angestellt, Lieferant. Sie möchten alles zusammen sehen, eine Rolle hinzufügen, ohne den Namen erneut einzugeben, und eine beenden, ohne die anderen zu berühren.
+
+**Schritte**
+
+1. Öffnen Sie die [Mitgliederseite](help:user.members.page) oder den Datensatz eines [Rechnungskunden](help:user.money.customers.billing) und suchen Sie **Rollen hier**. Jede Rolle hat eine Zeile, mit ihren Daten, soweit bekannt; tippen Sie auf eine Zeile mit Pfeil, um den Datensatz zu öffnen.
+2. Um der Person eine weitere Rolle zu geben, wählen Sie sie unter **Rolle hinzufügen**. Das bekannte Formular öffnet sich, schon ausgefüllt und mit der Person verknüpft.
+3. Um eine Rolle zu beenden, gehen Sie dorthin, wo sie immer endete. Vorher nennt die Aufgabe die Rollen, die bleiben, und bei einer Lehrkraft, wie viele Kurse noch geplant sind.
+4. Kreuzen Sie in dieser Liste eine Rolle an, um sie ebenfalls heute zu beenden. Die Kästchen sind anfangs leer: Was Sie nicht ankreuzen, bleibt, wie es ist.
+
+**Gut zu wissen**
+
+- Sie sehen nur die Rollen, die Sie lesen dürfen. **Rolle hinzufügen** bietet nur an, was fehlt, eingeschaltet ist und von Ihnen vergeben werden darf.
+- Eine Rolle gibt keinen Zugang zum Space und kein Recht in der App.
+- Wer unterrichtet oder angestellt ist, ist zuerst Mitglied: Beides wird auf der Seite eines aktiven Mitglieds angeboten.
+- Lässt sich eine angekreuzte Rolle nicht beenden, wird sie genannt, und Sie können es erneut versuchen. Was schon beendet ist, bleibt beendet.
+- Verlässt ein Mitglied den Space, bleibt der Datensatz der Lehrkraft bestehen, ist aber nicht mehr verknüpft.
+
+**Siehe auch:** [Eine Mitgliedschaft beenden](help:user.members.leaving) · [Beschäftigung und Beschäftigte](help:user.members.employment)
 
 <!-- anchor: user.members.actions -->
 ### Die Aktionen des Mitglieds
@@ -174,6 +198,7 @@ Jemand verlässt Ihren Space. Sie beenden die Mitgliedschaft und entscheiden, ob
 
 **Gut zu wissen**
 
+- Vorher nennt die Aufgabe die anderen Rollen, die die Person behält; siehe [Rollen hier](help:user.members.roles-here).
 - Die Frage erscheint, wenn **Rechnungskunden** eingeschaltet ist und Sie sowohl die Mitglieder als auch die Rechnungskunden verwalten dürfen. Wer schon Kunde ist, bleibt es, und die Aufgabe sagt es. Ein Kunde hat keinen Zugang zum Space und kann nichts buchen.
 - Verlangt Ihr Space dafür eine Bestätigung, bleibt die Person bis zur Entscheidung Mitglied. Ihre Wahl wartet mit der Anfrage; wird die Anfrage abgelehnt, entfällt sie.
 - Sie können auch später entscheiden: Wählen Sie auf der Seite der ausgetretenen Person **Als Kunde behalten** oder, wenn ihr Datensatz archiviert wurde, **Als Kunde zurückholen**. Die Mitgliedschaft bleibt beendet. Wurden die Daten der Person gelöscht, wird das nicht angeboten.

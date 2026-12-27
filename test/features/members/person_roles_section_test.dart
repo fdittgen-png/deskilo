@@ -9,6 +9,8 @@ import 'package:deskilo/core/failure/app_failure.dart';
 import 'package:deskilo/features/members/domain/employment_overview.dart';
 import 'package:deskilo/features/members/presentation/screens/member_page.dart';
 import 'package:deskilo/features/members/providers/employment_providers.dart';
+import 'package:deskilo/features/money/domain/billing_customer.dart';
+import 'package:deskilo/features/money/presentation/screens/billing_customers_screen.dart';
 import 'package:deskilo/features/money/providers/billing_customer_providers.dart';
 import 'package:deskilo/features/money/providers/supplier_providers.dart';
 import 'package:deskilo/features/sessions/domain/session_resources.dart';
@@ -113,6 +115,7 @@ Future<_Stores> _pump(
   _Teachers? resources,
   FakeSupplierRepository? suppliers,
   void Function(_Stores stores)? before,
+  Widget? page,
   double width = 768,
 }) async {
   tester.view.physicalSize = Size(width, 3200);
@@ -131,7 +134,7 @@ Future<_Stores> _pump(
   before?.call(stores);
   await pumpApp(
     tester,
-    MemberPage(memberId: member.id),
+    page ?? MemberPage(memberId: member.id),
     overrides: [
       ...standardTestOverrides(workspace: space, sessionResources: stores.teachers),
       employmentRepositoryProvider.overrideWithValue(
@@ -271,6 +274,67 @@ void main() {
       });
     }
   });
+
+  group('employed is not offered', () {
+    testWidgets('without the right to it', (tester) async {
+      await _pump(tester, rights: {...WorkspacePermission.values}..remove(WorkspacePermission.managePay));
+      expect(_add('employed'), findsNothing);
+      expect(_add('teacher'), findsOneWidget);
+    });
+
+    testWidgets('while its function is off', (tester) async {
+      await _pump(tester, flags: {..._allOn, 'employees': false});
+      expect(_add('employed'), findsNothing);
+      expect(_add('teacher'), findsOneWidget);
+    });
+  });
+
+  group('somebody who left is not offered to stay a customer', () {
+    final keep = find.byKey(const ValueKey('former-member-keep'));
+    Future<void> left(WidgetTester tester, {Set<WorkspacePermission>? rights, Map<String, dynamic> flags = _allOn}) => _pump(
+      tester,
+      member: _anna.copyWith(status: MemberStatus.exited),
+      rights: rights,
+      flags: flags,
+      before: (s) => s.space.membersLeftOn['anna'] = DateTime(2026, 3, 31),
+    );
+
+    testWidgets('without the right to it', (tester) async {
+      await left(tester, rights: {...WorkspacePermission.values}..remove(WorkspacePermission.manageBillingCustomers));
+      expect(_section, findsOneWidget);
+      expect(keep, findsNothing);
+    });
+
+    testWidgets('while its function is off', (tester) async {
+      await left(tester, flags: {..._allOn, 'billingCustomers': false});
+      expect(_section, findsOneWidget);
+      expect(keep, findsNothing);
+    });
+  });
+
+  for (final width in [390.0, 768.0, 1440.0]) {
+    testWidgets('the record of a customer has the section at $width px, and makes them a supplier from there', (tester) async {
+      final stores = await _pump(
+        tester,
+        page: const BillingCustomersScreen(),
+        width: width,
+        before: (s) => s.customers.seed('ws-1', const BillingParty(
+          subjectId: 'lumi', revision: 1, draft: BillingPartyDraft(company: 'Atelier Lumi', countryCode: 'FR', city: 'Pézenas'),
+        )),
+      );
+      await _tap(tester, find.byKey(const ValueKey('billing-customer-row-lumi')));
+      expect(_section, findsOneWidget);
+      expect(find.byKey(const ValueKey('person-role-customer')), findsOneWidget);
+      expect(_add('teacher'), findsNothing, reason: 'a teacher is a member first');
+      expect(_add('employed'), findsNothing);
+      await _tap(tester, _add('supplier'));
+      await _tap(tester, find.byKey(const ValueKey('supplier-save')));
+      final made = stores.suppliers.suppliers.single;
+      expect((made.name, made.city), ('Atelier Lumi', 'Pézenas'));
+      expect(stores.suppliers.partyMembers, {made.id: 'lumi'});
+      expect(tester.takeException(), isNull);
+    });
+  }
 
   testWidgets('a teacher record is not hinted at to who may not read the teachers', (tester) async {
     const teacher = SessionPractitioner(id: 't-anna', displayName: 'Anna Berg', memberId: 'anna', linkedToMember: true);

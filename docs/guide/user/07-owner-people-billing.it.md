@@ -104,9 +104,33 @@ Vuole tutto su una persona in un'unica pagina: chi è, che cosa ha prenotato, co
 - Ogni riga di impostazione mostra il valore attuale, quindi raramente serve aprirla per conoscere la risposta.
 - La Sua pagina è più breve: nessuno può concedersi dei diritti da solo.
 - Se la pagina non è attivata per il Suo spazio, le stesse azioni compaiono in un elenco quando tocca la riga.
-- La pagina indica anche l'insegnante e il fornitore che la persona è inoltre, se può leggere gli insegnanti o i fornitori; quando un membro se ne va, chi gestisce i membri sa quali ruoli restano senza di lui.
+- **Ruoli qui** mostra che cosa è la persona per la Sua attività e permette di aggiungere un ruolo; veda [Ruoli qui](help:user.members.roles-here). Quando un membro se ne va, chi gestisce i membri sa quali ruoli restano senza di lui.
 
 **Vedi anche:** [Le azioni sul membro](help:user.members.actions) · [Ruoli e comproprietari](help:user.roles.matrix)
+
+<!-- anchor: user.members.roles-here -->
+### Ruoli qui
+
+**Destinatari:** Amministratore · Proprietario
+
+Una persona può essere più cose per la Sua attività: membro, cliente, insegnante, dipendente, fornitore. Lei vuole vederle insieme, aggiungerne una senza riscrivere il nome e terminarne una senza toccare le altre.
+
+**Passaggi**
+
+1. Apra la [pagina del membro](help:user.members.page) o la scheda di un [cliente fatturato](help:user.money.customers.billing) e cerchi **Ruoli qui**. Ogni ruolo ha una riga, con le date quando sono note; tocchi una riga con la freccia per aprire la scheda.
+2. Per dare alla persona un altro ruolo, lo scelga sotto **Aggiungi un ruolo**. Si apre il modulo che già conosce, compilato e collegato alla persona.
+3. Per terminare un ruolo, vada dove si è sempre terminato. Prima, l'attività nomina i ruoli che restano e, per chi insegna, quante lezioni sono ancora previste.
+4. Spunti un ruolo di quell'elenco per terminarlo oggi insieme. Le caselle partono vuote: ciò che non spunta resta com'è.
+
+**Buono a sapersi**
+
+- Vede solo i ruoli che ha il diritto di leggere. **Aggiungi un ruolo** offre solo ciò che manca, è attivo e può essere dato da Lei.
+- Un ruolo non dà accesso allo spazio né diritti nell'app.
+- Chi insegna o è dipendente è prima di tutto membro: i due ruoli sono offerti sulla pagina di un membro attivo.
+- Se un ruolo spuntato non si può terminare, viene nominato e può riprovare. Ciò che è già terminato resta terminato.
+- Quando un membro se ne va, la sua scheda di insegnante resta, senza più collegamento alla persona.
+
+**Vedi anche:** [Terminare un'iscrizione](help:user.members.leaving) · [Impiego e dipendenti](help:user.members.employment)
 
 <!-- anchor: user.members.actions -->
 ### Le azioni sul membro
@@ -174,6 +198,7 @@ Qualcuno lascia il Suo spazio. Lei termina la sua iscrizione e decide se continu
 
 **Da sapere**
 
+- Prima, l'attività nomina gli altri ruoli che la persona mantiene; veda [Ruoli qui](help:user.members.roles-here).
 - La domanda compare quando **Clienti fatturati** è attivo e Lei può gestire sia i membri sia i clienti fatturati. Chi è già cliente lo resta, e l'attività lo dice. Un cliente non ha accesso allo spazio e non può prenotare nulla.
 - Se il Suo spazio vuole la conferma di un validatore, la persona resta membro fino alla decisione. La Sua scelta attende con la richiesta; se la richiesta viene rifiutata, decade.
 - Può decidere più tardi: sulla pagina della persona uscita, scelga **Mantieni come cliente**, oppure **Riporta tra i clienti** quando la sua scheda è stata archiviata. L'iscrizione resta terminata. Non è proposto se i dati della persona sono stati cancellati.
