@@ -165,6 +165,7 @@ begin
      where id = p_place_id
     returning id, revision into v_id, v_rev;
   end if;
+  perform public.stock_location_stand_save(p_workspace_id, v_id, p_place);
   v_result := jsonb_build_object('place_id', v_id, 'revision', v_rev, 'replayed', false);
   perform public.request_finish(p_workspace_id, p_request_id, 'stock_location_save', v_digest, v_result);
   return v_result;

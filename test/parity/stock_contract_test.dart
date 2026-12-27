@@ -56,7 +56,6 @@ const _notYetProven = <String, String>{
   'name_length': 'item_group_save_core (0883), a name over 80 characters: the form holds 80',
   'one_subject': 'stock_trace_chain_v1 (0923, 0940), a request naming a piece and a movement at once',
   'parent_inactive': 'save_stock_location_v1 (0836), a child put under a deactivated place',
-  'place_unknown': 'item_group_check_value (0883), a group home zone that is no place of the business',
   'stock_on_hand': 'save_stock_item_v1 (0836), the stock setting turned off with goods on hand',
   'tag_owner_inactive': 'stock_tag_bind_v1 (0886), a tag bound to a deactivated item or place',
   'tag_owner_unknown': 'stock_tag_bind_v1 (0886), a tag bound to an owner of another business',

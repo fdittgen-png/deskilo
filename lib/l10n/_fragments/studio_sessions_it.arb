@@ -419,7 +419,7 @@
   "@sessionRoomPlaceNone": {
     "description": "#4690 the room sheet: the choice for a room that is no place of the floor plan"
   },
-  "sessionRoomPlaceNotice": "Una sala corsi è un ufficio, un tavolo o un piano intero, mai una singola postazione. Viene salvata anche se quello spazio è prenotato durante le sue lezioni: quelle prenotazioni sono elencate sotto la sala. Da allora, le sue lezioni e le prenotazioni di quello spazio, o di uno spazio sopra o al suo interno, non si sovrappongono mai.",
+  "sessionRoomPlaceNotice": "Una sala corsi è un ufficio, un tavolo, un piano intero o una sala riunioni, mai una singola postazione. Viene salvata anche se quello spazio è prenotato durante le sue lezioni: quelle prenotazioni sono elencate sotto la sala. Da allora, le sue lezioni e le prenotazioni di quello spazio, o di uno spazio sopra o al suo interno, non si sovrappongono mai.",
   "@sessionRoomPlaceNotice": {
     "description": "#4690 the room sheet, under a chosen place: the shared-room guard in words"
   },

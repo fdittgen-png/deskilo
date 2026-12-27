@@ -71,6 +71,7 @@ EInvoiceInput _input(String code, String unEce, {String base = '1'}) => EInvoice
     exemptionReasonCodes: {},
     ciusNotesCountries: {},
     legalIdSchemes: {},
+    reverseChargeWords: {},
   ),
 );
 

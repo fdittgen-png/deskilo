@@ -24,7 +24,14 @@ typedef PlaceRef = ({String kind, String id});
 /// One place of the plan.
 @immutable
 class PlanPlace {
-  const PlanPlace({required this.kind, required this.id, required this.name, required this.path, this.parent});
+  const PlanPlace({
+    required this.kind,
+    required this.id,
+    required this.name,
+    required this.path,
+    this.parent,
+    this.isMeetingRoom = false,
+  });
 
   final PlaceKind kind;
   final String id;
@@ -32,6 +39,9 @@ class PlanPlace {
 
   /// The name with what it stands on before it, from the floor on: "Ground floor › Studio". A site's is its name.
   final String path;
+
+  /// Whether this is a meeting room, which the plan keeps as a seat of its own kind; a chair and a parking space are none.
+  final bool isMeetingRoom;
 
   /// The place this one is part of; null for a site, and for a floor of a business without sites.
   final PlaceRef? parent;

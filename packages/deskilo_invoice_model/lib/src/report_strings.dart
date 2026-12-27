@@ -59,6 +59,11 @@ class ReportStrings {
     this.nameDashLabel = '{name} — {label}',
     this.cancelledLine = _cancelledLine,
     this.creditedLine = _creditedLine,
+    this.noVatGoodsExported = 'No VAT charged: goods exported outside the European Union.',
+    this.noVatServicesOutside = 'No VAT charged: services supplied outside the European Union.',
+    this.noVatGoodsAndServicesOutside =
+        'No VAT charged: goods exported and services supplied outside the European Union.',
+    this.noVatReverseCharge = 'Reverse charge: the customer owes the VAT.',
     this.daysOpen = _daysOpen,
     this.unitQuantity = _noUnitWords,
     this.onDate = _onDate,
@@ -163,6 +168,18 @@ class ReportStrings {
   final String Function(int line, String number) creditedLine;
   static String _creditedLine(int line, String number) =>
       'Credits line $line of invoice $number';
+
+  /// Why goods for a customer outside the Union bear no VAT.
+  final String noVatGoodsExported;
+
+  /// Why services for a customer outside the Union bear no VAT.
+  final String noVatServicesOutside;
+
+  /// Why an invoice of both for a customer outside the Union bears no VAT.
+  final String noVatGoodsAndServicesOutside;
+
+  /// Why a document bears no VAT where the customer owes it.
+  final String noVatReverseCharge;
 
   /// #3768 -- how long a reminded invoice has been open, with the plural of
   /// the day count in the document's language (`days_open_text`).

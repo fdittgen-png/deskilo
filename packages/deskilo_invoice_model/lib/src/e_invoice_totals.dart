@@ -120,10 +120,10 @@ EInvoiceTotals eInvoiceTotalsOf({
     exemptionText: exemptionMentionFor(
       category: category,
       sellerCountry: seller.country,
-      sellerReason: seller.taxExemptionReason,
-      buyerReason: buyer.taxExemptionReason,
+      reasons: (seller: seller.taxExemptionReason, buyer: buyer.taxExemptionReason),
       regime: regime,
       reference: reference,
+      rules: rules,
     ),
     charges: charges,
     chargesCents: charges.fold(0, (sum, l) => sum + l.amountCents),

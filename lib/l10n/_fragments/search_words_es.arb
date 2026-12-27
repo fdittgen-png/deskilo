@@ -47,7 +47,7 @@
   "searchWordsFunctionCustomerQuotes": "cotización, estimación, anticipo, señal, arras, pago a cuenta",
   "searchWordsFunctionSalesOrders": "confirmación, encargo, reservar mercancía",
   "searchWordsFunctionSupplyExpenses": "recibo, tique, reembolso",
-  "searchWordsFunctionStockManagement": "inventario, almacén, productos",
+  "searchWordsFunctionStockManagement": "inventario, almacén, productos, armario, trastero",
   "searchWordsFunctionStockReorder": "stock mínimo, agotado, reponer",
   "searchWordsFunctionCounterReceipts": "tienda, vender, caja registradora",
   "searchWordsFunctionCounterTillSessions": "cuadrar la caja, arqueo, cerrar la caja",

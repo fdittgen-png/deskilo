@@ -4298,6 +4298,7 @@ Le due aziende sono collegate in entrambe le direzioni: una è il cliente, l’a
 
 - **Quando è accettato.** L’altra azienda ha allora il proprio ordine. Da un preventivo accettato Lei crea il Suo ordine di vendita con **Creare l'ordine**, come sempre. Da quel momento la scheda dice se i due documenti concordano: veda [Quando cambia un ordine condiviso](#quando-cambia-un-ordine-condiviso).
 - **Quando torna indietro.** Modifichi prima il preventivo e invii la nuova versione. Un ordine può anche ripartire così com’è, con **Invia di nuovo**.
+- **Un articolo, più taglie.** Quando il fornitore ha un codice per ogni taglia e nessuno per l’articolo, il Suo ordine non indica alcun codice. La riga Le chiede allora di indicare la taglia nel testo; se Lei è il fornitore, una riga il cui articolo ha più taglie attende nella Sua bozza finché non ne ha scelta una.
 - **Importi netti.** Tutti gli importi sono netti; la Sua IVA compare nel Suo documento. Una riga il cui totale non deriva da un prezzo in centesimi interi non si può inviare: l’app indica la riga e non viene inviato nulla.
 - **Quando il collegamento termina,** i documenti delle due aziende restano come sono. Ciò che era ancora in attesa non si può più accettare.
 
@@ -4369,6 +4370,7 @@ Un fornitore collegato dichiara in quale giorno spedisce il Suo ordine e che cos
 - **Nulla avviene da solo.** Ciò che il fornitore dichiara non cambia né il Suo ordine né il Suo magazzino.
 - **Quando tutto è arrivato.** Le consegne restano sull’ordine, ora in **Quanto è stato spedito**.
 - **Merce rispedita.** La consegna con cui è arrivata dice quanto ne è stato rispedito.
+- **Merci rifiutate.** Ciò che Lei ha rifiutato e il fornitore ha ripreso conta una sola volta: quando ne invia altre, Lei le legge tutte come in arrivo.
 - **Quando il fornitore è Lei.** Apra l’ordine in [Ordini clienti](https://fdittgen-png.github.io/deskilo/#/money/orders), scelga **Fissa le date di spedizione** e inserisca ogni consegna con **Consegnare**. **Corriere e codice di tracciamento**, sulla consegna, accoglie il codice appena lo ha. Il cliente collegato legge tutte e tre le cose, e i moduli lo dicono con il suo nome.
 - **Nella demo,** con lo sguardo di **Proprietario**, l’ordine di acquisto il cui numero finisce con 0009 ha in viaggio tre rulli in schiuma su cinque («Foam roller»).
 
@@ -4571,6 +4573,8 @@ Lei vuole indicare dove si tiene ogni cosa, perché ricevimento, conteggio e pre
 Apra **Magazzino → Configurazione → Ubicazioni**. Un’ubicazione ha un livello: **Sede** (una filiale o un deposito centrale), **Zona** (area di vendita, retro, cortile), **Corsia**, **Campata** e **Scaffale** o **Cassetto**. Un’ubicazione sta solo sotto il livello immediatamente superiore: una zona sotto una sede, una corsia sotto una zona, una campata sotto una corsia, uno scaffale sotto una campata. Un banco, una cucina, un veicolo, una macchina o uno slot si colloca ovunque. Un magazzino creato prima dei livelli conta come sede.
 
 Ogni ubicazione ha un **indirizzo**, scritto con i codici dei suoi livelli superiori: `MAIN-SALES-A03-B02-S4` è il negozio principale, l’area di vendita, la corsia 3, la campata 2, lo scaffale 4. Il codice di un’ubicazione deve solo differire da quelli accanto sotto lo stesso livello superiore, quindi ogni campata può avere il proprio scaffale `S4`. Se rinomina un’ubicazione, gli indirizzi sotto di esso lo seguono. Digiti una parte di un indirizzo, un nome o un codice a barre nella ricerca per trovare un’ubicazione. Un’ubicazione si legge con il suo indirizzo ovunque compaia: nel magazzino, nei movimenti, nel percorso di un trasferimento e nelle ubicazioni che un movimento propone. **Stampa le etichette** crea un PDF delle ubicazioni mostrate, un’etichetta ciascuna: l’indirizzo in grande, il nome sotto e un codice a barre (quello dell’ubicazione, altrimenti il suo indirizzo) che una scansione ritrova.
+
+**Dove si trova** indica in quale parte dell’edificio è un’ubicazione: un piano, una sala o un tavolo della sua pianta, per esempio l’armadio dello studio. Un’ubicazione che non è dentro un’altra può trovarsi anche in una sede intera. Un’ubicazione dentro un’altra si trova dove si trova quella, finché non ne sceglie una per lei. Se un luogo della pianta ha lo stesso nome, il modulo lo propone e basta un tocco. L’elenco mostra dove si trova ogni ubicazione. Questo non sposta merce e non dà diritti a nessuno. A un’azienda senza pianta non viene chiesto.
 
 **Da sapere**
 - Una sede indica se **riceve dai fornitori**; disattivato, la merce vi arriva solo per trasferimento da un’altra sede.
@@ -6021,6 +6025,7 @@ Tiene le sale in cui si svolgono le sessioni: il loro tipo e quante persone acco
 - La scheda compare quando la funzione **Lezioni e appuntamenti** è attiva e può gestire i servizi.
 - Due sale in uso non hanno mai lo stesso nome. Una sala non si elimina mai: la ritiri e la ripristini dall'elenco delle ritirate.
 - Il **Tipo di sala** si confronta con il tipo di sala che un servizio richiede; lo lasci vuoto per qualsiasi tipo. Ne scelga uno dall’elenco o ne crei un altro con **Nuovo tipo**; due grafie della stessa parola sono un solo tipo.
+- **Questa sala è uno spazio** indica quale piano, sala, tavolo o **Sala riunioni** della sua pianta è; una lezione al suo interno e una prenotazione di quel luogo non si sovrappongono mai.
 
 **Vedi anche:** [Professionisti](#professionisti)
 

@@ -20742,6 +20742,10 @@
   "@demoNameSize": {
     "description": "#4819 a variant dimension of the Demo's items (clothing size) in the Demo's data, in the language the Demo was entered in"
   },
+  "demoNameStudioCupboard": "Studio cupboard",
+  "@demoNameStudioCupboard": {
+    "description": "The Demo: the name of a storage place, the cupboard in the yoga studio"
+  },
   "demoNameSyrup": "Syrup",
   "@demoNameSyrup": {
     "description": "#4819 an item the Demo sells or buys, in the language the Demo was entered in"
@@ -38766,6 +38770,22 @@
   "invoiceNoOpen": "No open invoices.",
   "@invoiceNoOpen": {
     "description": "Open tab empty state"
+  },
+  "invoiceNoVatGoodsAndServicesOutside": "No VAT charged: goods exported and services supplied outside the European Union.",
+  "@invoiceNoVatGoodsAndServicesOutside": {
+    "description": "Printed on an invoice without VAT: goods and services for a customer outside the European Union"
+  },
+  "invoiceNoVatGoodsExported": "No VAT charged: goods exported outside the European Union.",
+  "@invoiceNoVatGoodsExported": {
+    "description": "Printed on an invoice without VAT: goods for a customer outside the European Union"
+  },
+  "invoiceNoVatReverseCharge": "Reverse charge: the customer owes the VAT.",
+  "@invoiceNoVatReverseCharge": {
+    "description": "Printed on an invoice or a quote under a reverse charge, beside the words of the seller's country"
+  },
+  "invoiceNoVatServicesOutside": "No VAT charged: services supplied outside the European Union.",
+  "@invoiceNoVatServicesOutside": {
+    "description": "Printed on an invoice without VAT, beside the words of the seller's country: services for a customer outside the European Union"
   },
   "invoiceNothingToInvoice": "Nothing tracked for this month — nothing to invoice.",
   "@invoiceNothingToInvoice": {
@@ -61924,6 +61944,10 @@
       }
     }
   },
+  "purchaseOrderLineSayWhich": "Say in the text which size you want: the supplier has a code for each",
+  "@purchaseOrderLineSayWhich": {
+    "description": "at a line of a purchase order for a linked supplier that has a code for each size of the item: the order names none, so the text of the line has to"
+  },
   "purchaseOrderMailInvalid": "A sender address, a name without < > or quotes, and on the first save the API key",
   "@purchaseOrderMailInvalid": {
     "description": "#3307 purchase order e-mail"
@@ -72634,7 +72658,7 @@
   "@searchWordsFunctionStandaloneInvoicing": {
     "description": "Words a person may type to find the function of the customers' projects and invoices; never shown"
   },
-  "searchWordsFunctionStockManagement": "inventory, warehouse, products",
+  "searchWordsFunctionStockManagement": "inventory, warehouse, products, cupboard, storage room",
   "@searchWordsFunctionStockManagement": {
     "description": "never shown: everyday words, separated by commas, that lead the search to the function \"Stock: items, places, deliveries, moves\"; words a person would type, not a translation"
   },
@@ -76596,7 +76620,7 @@
   "@sessionRoomPlaceNone": {
     "description": "#4690 the room sheet: the choice for a room that is no place of the floor plan"
   },
-  "sessionRoomPlaceNotice": "A class room is a whole office, table or level, never a single seat. It is saved even when that place is booked during its classes: those bookings are listed under the room. From then on, its classes and the bookings of that place, or of a place above or in it, never overlap.",
+  "sessionRoomPlaceNotice": "A class room is a whole office, table, level or meeting room, never a single seat. It is saved even when that place is booked during its classes: those bookings are listed under the room. From then on, its classes and the bookings of that place, or of a place above or in it, never overlap.",
   "@sessionRoomPlaceNotice": {
     "description": "#4690 the room sheet, under a chosen place: what a class room may be (office, table, level; never a seat, owner 7 Dec), that it saves even when booked (#4719), and the shared-room guard in words"
   },
@@ -86951,6 +86975,36 @@
   "@stockPlaceRoleReserve": {
     "description": "#4293 the places of the stock: a label, a message or a setting"
   },
+  "stockPlaceStands": "Where it stands",
+  "@stockPlaceStands": {
+    "description": "The storage place editor and the list of storage places: the room, floor or site a storage place stands in"
+  },
+  "stockPlaceStandsHidden": "At a place that is not open to you",
+  "@stockPlaceStandsHidden": {
+    "description": "The storage place editor and the list of storage places: the storage place stands in a room or on a floor this member may not see"
+  },
+  "stockPlaceStandsNone": "Not said",
+  "@stockPlaceStandsNone": {
+    "description": "The storage place editor: no room, floor or site is chosen"
+  },
+  "stockPlaceStandsSuggest": "It stands here: {place}",
+  "@stockPlaceStandsSuggest": {
+    "description": "The storage place editor: a button that links the storage place to the place of the floor plan with the same name. place is a path such as Ground floor › Studio",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "stockPlaceStandsTaken": "Like the place it is inside: {place}",
+  "@stockPlaceStandsTaken": {
+    "description": "The storage place editor, under the field: the storage place says nothing itself and is where the storage place around it stands. place is a path such as Main site › Ground floor › Studio",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
   "stockPlaceVirtual": "Kept by the system",
   "@stockPlaceVirtual": {
     "description": "#4169 the stock editors: a label or message"
@@ -87585,6 +87639,18 @@
   "stockReasonSiteUnknown": "Choose a site of this business.",
   "@stockReasonSiteUnknown": {
     "description": "#4294 reorder points: a label or a message"
+  },
+  "stockReasonStandsAgain": "Choose again where it stands.",
+  "@stockReasonStandsAgain": {
+    "description": "Why a storage place was not saved: where it stands was sent incompletely"
+  },
+  "stockReasonStandsSiteInside": "Only a storage place that is inside no other stands at a whole site. Choose a floor, a room or a table.",
+  "@stockReasonStandsSiteInside": {
+    "description": "Why a storage place was not saved: only one that is inside no other may stand at a whole site"
+  },
+  "stockReasonStandsUnknown": "The place it stands at is not on the plan. Choose another.",
+  "@stockReasonStandsUnknown": {
+    "description": "Why a storage place was not saved: the room or floor it stands in is not on the plan"
   },
   "stockReasonStockOnHand": "There is stock on hand: take it out first.",
   "@stockReasonStockOnHand": {

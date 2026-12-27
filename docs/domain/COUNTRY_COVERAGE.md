@@ -95,7 +95,7 @@ installation's own and is shown only inside the application.
 | CZ | catalogue only | catalogue only | catalogue only | catalogue only | catalogue only | test only (`sepa`) | catalogue only | catalogue only | catalogue only | test only (`Nager.Date, national only`) | unknown | partly |
 | DK | catalogue only | catalogue only | catalogue only | catalogue only | catalogue only | test only (`sepa`) | catalogue only | catalogue only | catalogue only | test only (`Nager.Date, national only`) | unknown | partly |
 | HU | catalogue only | catalogue only | catalogue only | catalogue only | catalogue only | test only (`sepa`) | catalogue only | catalogue only | catalogue only | test only (`Nager.Date, national only`) | unknown | partly |
-| PL | unavailable | test only (`ksefFa3`) | test only (`pl_ksef`) | unknown | unknown | test only (`sepa`) | unknown (`postal layout only`) | unknown | unknown | test only (`Nager.Date, national only`) | unknown | partly |
+| PL | unavailable | test only (`ksefFa3`) | test only (`pl_ksef`) | unknown | unknown | test only (`sepa`) | test only (`pl.invoice_mentions reverse-charge`) | unknown | unknown | test only (`Nager.Date, national only`) | unknown | partly |
 | RO | unavailable | test only (`ciusRo`) | test only (`ro_efactura`) | unknown | unknown | test only (`sepa`) | unknown (`postal layout only`) | unknown | unknown | test only (`Nager.Date, national only`) | unknown | partly |
 | SE | catalogue only | catalogue only | catalogue only | catalogue only | catalogue only | test only (`sepa`) | catalogue only | catalogue only | catalogue only | test only (`Nager.Date, national only`) | unknown | partly |
 | CH | test only (`ch.vat_filing ech-0217-2`) | test only (`en16931Ubl`) | unknown | unknown | unknown | test only (`ch`) | test only (`ch.invoice_mentions clauses-no-mention`) | unknown | test only (`ch.archive gebuev-art-4`) | test only (`Nager.Date, regional`) | test only (`ch.payment_slip six-qr-bill-2.3`) | partly |
@@ -104,5 +104,5 @@ installation's own and is shown only inside the application.
 | US | not applicable (`sales_tax`) | test only (`en16931Ubl`) | unknown | unknown | unknown | test only (`us`) | test only (`us.invoice_mentions clauses-no-mention`) | not applicable (`readable-handover`) | test only (`us.archive readable-handover`) | test only (`Nager.Date, regional`) | unknown | none |
 | CA | test only (`ca.vat_filing gst34-fpz500-csv`) | test only (`en16931Ubl`) | unknown | unknown | unknown | test only (`ca`) | test only (`ca.invoice_mentions eta-169-4`) | not applicable (`readable-handover`) | test only (`ca.archive readable-handover`) | test only (`Nager.Date, regional`) | unknown | partly |
 
-32 countries, 11 with an installed module. Cells: 5 not applicable, 58 unknown, 6 unavailable, 115 test only, 168 catalogue only.
+32 countries, 11 with an installed module. Cells: 5 not applicable, 57 unknown, 6 unavailable, 116 test only, 168 catalogue only.
 <!-- END GENERATED COVERAGE -->
