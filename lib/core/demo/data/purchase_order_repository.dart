@@ -189,7 +189,6 @@ class FakePurchaseOrderRepository implements PurchaseOrderRepository {
     PurchaseOrder o, {
     PurchaseOrderState? state,
     ({DateTime at, String via})? sent,
-    DateTime? cancelledAt,
     String? reason,
     List<PurchaseOrderLine>? lines,
     DateTime? Function()? expectedOn,
@@ -207,7 +206,7 @@ class FakePurchaseOrderRepository implements PurchaseOrderRepository {
     recipientEmail: o.recipientEmail,
     sentAt: sent?.at ?? o.sentAt,
     sentVia: sent?.via ?? o.sentVia,
-    cancelledAt: cancelledAt ?? o.cancelledAt,
+    cancelledAt: state == PurchaseOrderState.cancelled ? now() : o.cancelledAt,
     // the reason belongs to the state it brings
     cancelReason: state == PurchaseOrderState.cancelled ? reason ?? '' : o.cancelReason,
     closeReason: state == PurchaseOrderState.closed ? reason ?? '' : o.closeReason,
@@ -409,7 +408,6 @@ class FakePurchaseOrderRepository implements PurchaseOrderRepository {
     final done = _requests[requestId] = orders[i] = _with(
       o,
       state: PurchaseOrderState.cancelled,
-      cancelledAt: now(),
       reason: reason.trim(),
     );
     await onEnded?.call(workspaceId, orderId, reason.trim());

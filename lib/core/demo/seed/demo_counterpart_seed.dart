@@ -3,7 +3,6 @@
 // What the Demo's linked businesses order from each other: Kessler Conseil's quote for the Atelier's mats was sent twice,
 // 3,500.00 net and then 3,114.00, and waits on top of the Atelier's purchase orders. What the visitor sends, accepts or
 // sends back in one business is there in the other in the same visit, by the server's rules.
-import '../../../features/workspace/domain/member.dart' show MemberStatus;
 import '../data/demo_workspace_domain.dart';
 import '../data/fake_business_links.dart' show BillingPartyLink, BillingPartyLinkState;
 import '../data/fake_counterparts.dart';
@@ -120,17 +119,11 @@ class _DemoCounterparts {
 
   /// Whether [memberId] still writes the orders of [side] at [workspaceId], and the shared orders are on there; who has the
   /// Demo open is not asked.
-  Future<bool> _mayTakeOver(String workspaceId, CounterpartSide side, String? memberId) async {
-    if (memberId == null) return false;
-    // the business's own people, also while the open person is none of them
-    final own = _fixture.listings.where((l) => l.id == workspaceId).firstOrNull;
-    final member = own == null
-        ? (await _fixture.workspaces.fetchMembers(workspaceId)).where((m) => m.id == memberId).firstOrNull
-        : own.memberOf(memberId);
+  bool _mayTakeOver(String workspaceId, CounterpartSide side, String? memberId) {
     final (features, right) = _needs(side);
-    return _runs(workspaceId, features) &&
-        member?.status == MemberStatus.active &&
-        effectivePermissions(member, demoBusiness(_fixture, workspaceId)).contains(right);
+    return memberId != null &&
+        _runs(workspaceId, features) &&
+        demoMemberHolds(_fixture, workspaceId, memberId, right);
   }
 
   /// The two documents of [row] say from now on when they change.
@@ -180,7 +173,12 @@ class _DemoCounterparts {
         return (
           partners: await _buyers(workspaceId, order.subjectId),
           revision: now.revision,
-          terms: demoSharedTerms(order.reference ?? '', _currency(workspaceId), demoSoldLines(now.lines), wantedOn: now.requestedOn),
+          terms: demoSharedTerms(
+            order.reference ?? '',
+            _currency(workspaceId),
+            demoSoldLines(now.lines),
+            wantedOn: now.requestedOn,
+          ),
           services: _services(now.lines),
         );
       case CounterpartKind.purchaseOrder:

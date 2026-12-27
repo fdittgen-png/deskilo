@@ -155,17 +155,19 @@ typedef PairedLines = ({CounterpartLine? sale, CounterpartLine? purchase});
 /// first, because a draft that was saved again has new lines.
 List<PairedLines> pairedLines(Map<String, String> matches, CounterpartTerms? sales, CounterpartTerms? purchase) {
   final left = [...?purchase?.lines], alone = <CounterpartLine>[];
+  CounterpartLine? take(bool Function(CounterpartLine line) test) {
+    final found = left.where(test).firstOrNull;
+    left.remove(found);
+    return found;
+  }
+
   final paired = <PairedLines>[];
   for (final sale in sales?.lines ?? const <CounterpartLine>[]) {
-    final at = switch (left.indexWhere((l) => l.id == matches[sale.id])) {
-      -1 => left.indexWhere((l) => l.id == sale.id),
-      final kept => kept,
-    };
-    at < 0 ? alone.add(sale) : paired.add((sale: sale, purchase: left.removeAt(at)));
+    final own = take((l) => l.id == matches[sale.id]) ?? take((l) => l.id == sale.id);
+    own == null ? alone.add(sale) : paired.add((sale: sale, purchase: own));
   }
   for (final sale in alone) {
-    final at = left.indexWhere((l) => sameWords(sale, l));
-    paired.add((sale: sale, purchase: at < 0 ? null : left.removeAt(at)));
+    paired.add((sale: sale, purchase: take((l) => sameWords(sale, l))));
   }
   return [...paired, for (final l in left) (sale: null, purchase: l)];
 }

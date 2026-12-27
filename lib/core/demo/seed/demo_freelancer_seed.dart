@@ -621,6 +621,20 @@ Future<Member?> _mine(DemoFixture fixture, String workspaceId) async => (await f
 /// The persona as an active member of [workspaceId]; null when they are none there.
 Future<Member?> demoMemberOf(DemoFixture fixture, String workspaceId) => _mine(fixture, workspaceId);
 
+/// Whether [memberId], whoever has the Demo open, is an active member of [workspaceId] who holds [right] there.
+bool demoMemberHolds(DemoFixture fixture, String workspaceId, String memberId, WorkspacePermission right) {
+  // the business's own people, also while the open person is none of them
+  final own = fixture.listings.where((l) => l.id == workspaceId).firstOrNull;
+  final member = own == null
+      ? [
+          fixture.workspaces.myMember,
+          ...fixture.workspaces.otherMembers,
+        ].where((m) => m.id == memberId).firstOrNull
+      : own.memberOf(memberId);
+  return member?.status == MemberStatus.active &&
+      effectivePermissions(member, demoBusiness(fixture, workspaceId)).contains(right);
+}
+
 /// Whether the persona holds the right named [right] in [workspaceId] (#4690: shared by the businesses' links).
 Future<bool> demoHoldsRight(DemoFixture fixture, String workspaceId, String right) async => effectivePermissions(
   await _mine(fixture, workspaceId),

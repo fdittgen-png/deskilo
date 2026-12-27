@@ -68,11 +68,11 @@ StandaloneLine demoLineToSell(CounterpartLine l) => StandaloneLine(
   unitCode: 'piece',
   unitLabel: l.unit,
   // a price nobody has stated is left to the seller, who writes it before confirming
-  unitPrice: l.priced ? demoDecimal(l.unitPriceCents) : '',
+  unitPrice: l.priced ? _decimal(l.unitPriceCents) : '',
 );
 
 /// [cents] as a price is entered: units and two decimals.
-String demoDecimal(int cents) => '${cents ~/ 100}.${(cents % 100).toString().padLeft(2, '0')}';
+String _decimal(int cents) => '${cents ~/ 100}.${(cents % 100).toString().padLeft(2, '0')}';
 
 /// [quantity] without its decimals where it has none.
 num _whole(double quantity) => quantity == quantity.roundToDouble() ? quantity.round() : quantity;
@@ -296,13 +296,13 @@ class DemoSharedDocuments implements SharedOrderDocuments {
                 final kept when sameWords(sold[l.id]!, l) => kept.copyWith(
                   quantity: '${l.quantity}',
                   unitPrice: l.priced && l.unitPriceCents != sold[l.id]!.unitPriceCents
-                      ? demoDecimal(l.unitPriceCents)
+                      ? _decimal(l.unitPriceCents)
                       : null,
                 ),
                 final kept => kept.copyWith(
                   description: l.description,
                   quantity: '${l.quantity}',
-                  unitPrice: l.priced ? demoDecimal(l.unitPriceCents) : null,
+                  unitPrice: l.priced ? _decimal(l.unitPriceCents) : null,
                 ),
               },
           ],

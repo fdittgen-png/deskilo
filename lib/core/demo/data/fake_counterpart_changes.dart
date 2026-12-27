@@ -7,6 +7,7 @@ import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
 import '../../codes/dk_code.dart';
 import '../../trace/trace_logger.dart';
+import '../seed/purchasing/demo_purchasing_domain.dart' show PurchaseOrderLimits;
 import 'demo_orders_domain.dart';
 import 'fake_counterpart_rows.dart';
 
@@ -171,15 +172,15 @@ class FakeCounterpartChanges {
     ],
   ].join('|');
 
-  /// Writes a change of [side] that waits for the other; the one of that side that waited gives way.
+  /// Writes a change of [side] that waits for the other; the one of that side that waited gives way. [from] names the
+  /// request that made it and the revision of the document it was said from.
   SharedOrderChange say(
     SharedOrderRow row,
     CounterpartSide side,
     CounterpartAskKind kind, {
     CounterpartTerms? terms,
     String reason = '',
-    String? requestId,
-    int? revision,
+    ({String? requestId, int? revision}) from = (requestId: null, revision: null),
   }) {
     row.waiting(side)?.close(SharedOrderChangeState.superseded, clock());
     final change = SharedOrderChange(
@@ -190,8 +191,8 @@ class FakeCounterpartChanges {
       terms: terms,
       reason: reason.trim(),
       madeAt: clock(),
-      requestId: requestId,
-      revision: revision,
+      requestId: from.requestId,
+      revision: from.revision,
     );
     row.changes.add(change);
     return change;
@@ -206,7 +207,8 @@ class FakeCounterpartChanges {
     if (own.state != CounterpartDocumentState.stands || own.revision != revision) return false;
     final sells = side == CounterpartSide.seller;
     if (termsAgree(row.matches, (sells ? own : other).terms, (sells ? other : own).terms)) return false;
-    final said = say(row, side, CounterpartAskKind.revise, terms: own.terms, revision: revision);
+    final from = (requestId: null, revision: revision);
+    final said = say(row, side, CounterpartAskKind.revise, terms: own.terms, from: from);
     await settle(row);
     await takeOver(row, said);
     return true;
@@ -239,7 +241,7 @@ class FakeCounterpartChanges {
           CounterpartAskKind.revise,
           terms: s.terms,
           reason: reason,
-          revision: s.revision,
+          from: (requestId: null, revision: s.revision),
         );
       }
     }
@@ -253,9 +255,13 @@ class FakeCounterpartChanges {
     final hold = same ? null : await documents.intoPurchaseOrder(row, s.terms!);
     wish
       ..agreedAt ??= clock()
-      ..close(hold == null ? SharedOrderChangeState.applied : SharedOrderChangeState.refused, clock(), because: hold?.reason);
+      ..close(_endOf(hold), clock(), because: hold?.reason);
     await settle(row, hold);
   }
+
+  /// How an agreed change ends that [hold] kept out of the document, or nothing did.
+  SharedOrderChangeState _endOf(SharedOrderHold? hold) =>
+      hold == null ? SharedOrderChangeState.applied : SharedOrderChangeState.refused;
 
   /// The buyer cancelled its order or closed its rest, with a [reason]: the seller is asked to follow, unless its order says
   /// so already.
@@ -283,7 +289,7 @@ class FakeCounterpartChanges {
           CounterpartAskKind.revise,
           terms: b.terms,
           reason: reason,
-          revision: b.revision,
+          from: (requestId: null, revision: b.revision),
         );
       }
     }
@@ -355,7 +361,8 @@ class FakeCounterpartChanges {
     if (_asksNothing(now, terms)) {
       row.waiting(CounterpartSide.buyer)?.close(SharedOrderChangeState.superseded, clock());
     } else {
-      said = say(row, CounterpartSide.buyer, CounterpartAskKind.revise, terms: terms, requestId: requestId);
+      final from = (requestId: requestId, revision: null);
+      said = say(row, CounterpartSide.buyer, CounterpartAskKind.revise, terms: terms, from: from);
     }
     await settle(row);
     await takeOver(row, said);
@@ -366,7 +373,9 @@ class FakeCounterpartChanges {
     final wished = <CounterpartLine>[];
     for (final (i, w) in lines.indexed) {
       final n = i + 1;
-      if (w.quantity <= 0 || w.quantity > 1000000) throw counterpartRefusal(DkCode.dkq06, 'line_${n}_quantity');
+      if (w.quantity <= 0 || w.quantity > PurchaseOrderLimits.maxQuantity) {
+        throw counterpartRefusal(DkCode.dkq06, 'line_${n}_quantity');
+      }
       if (w.id case final id?) {
         final was = now.lines.where((l) => l.id == id).firstOrNull;
         if (was == null || wished.any((l) => l.id == id)) throw counterpartRefusal(DkCode.dkq06, 'line_${n}_id');
@@ -436,14 +445,18 @@ class FakeCounterpartChanges {
     SharedStatement stated, {
     String? requestId,
   }) => switch (stated.state) {
-    CounterpartDocumentState.cancelled => say(row, side, CounterpartAskKind.cancel, requestId: requestId),
+    CounterpartDocumentState.cancelled => say(
+      row,
+      side,
+      CounterpartAskKind.cancel,
+      from: (requestId: requestId, revision: null),
+    ),
     CounterpartDocumentState.stands => say(
       row,
       side,
       CounterpartAskKind.revise,
       terms: stated.terms,
-      requestId: requestId,
-      revision: stated.revision,
+      from: (requestId: requestId, revision: stated.revision),
     ),
     CounterpartDocumentState.unstated => throw counterpartRefusal(DkCode.dkq19, 'document'),
     _ => throw counterpartRefusal(DkCode.dkq20, 'not_open'),
@@ -495,7 +508,7 @@ class FakeCounterpartChanges {
       ..agreedAt ??= clock()
       ..answeredRequest = requestId
       ..automatic = automatic
-      ..close(hold == null ? SharedOrderChangeState.applied : SharedOrderChangeState.refused, clock(), because: hold?.reason);
+      ..close(_endOf(hold), clock(), because: hold?.reason);
     await settle(row, hold);
   }
 
