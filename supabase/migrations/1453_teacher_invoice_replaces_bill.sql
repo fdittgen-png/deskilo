@@ -8,7 +8,7 @@
 --
 --   * purchase_documents.gives_way_to: set on a document the app writes to withdraw a bill of its own, and names the invoice the
 --     bill gives way to. It is of the kind of a credit note, so everything that adds up purchases already counts it with the sign
---     turned; what lists credit notes leaves it out, and the books name it by a kind of its own.
+--     turned; what lists credit notes leaves it out, and the books and the source of an export name it as what it is.
 --   * session_fee_statement_link_invoice_v1 withdraws an approved bill without a payment and without a credit; one that is paid
 --     or credited in part stays, as before. The withdrawal undoes a decision, so whoever links then also needs the right to
 --     approve expenses, and somebody else decides it where they captured or submitted the invoice.
@@ -173,7 +173,18 @@ begin
     ('public.kpi_vendor_quality(uuid, text, text)', $a$o.state <> 'cancelled' and d.state = 'approved'$a$,
      $b$o.state <> 'cancelled' and d.state = 'approved'
        -- a withdrawn bill was never to be paid
-       and public.purchase_withdrawal_json(d.id) is null$b$)
+       and public.purchase_withdrawal_json(d.id) is null$b$),
+    ('public.accounting_source_snapshot_v1(uuid, date, date)', $a$              order by d.id) from pur d), '[]'::jsonb),$a$,
+     $b$              || coalesce((
+                  -- both sides of a withdrawal say so, from the period of the withdrawal on: what an export of an earlier
+                  -- period was made from stays as it was
+                  select jsonb_build_object('withdrawal', jsonb_build_object('id', x.id, 'date', x.original_date, 'bill_id', x.original_document_id,
+                                            'invoice_id', x.gives_way_to, 'invoice_reference', x.original_reference))
+                    from ws, public.purchase_documents x
+                   where x.workspace_id = ws.id and x.gives_way_to is not null
+                     and x.original_document_id = case when d.gives_way_to is null then d.id else d.original_document_id end
+                     and public.purchase_day(x, ws.tz) <= p_to), '{}'::jsonb)
+              order by d.id) from pur d), '[]'::jsonb),$b$)
   ) x(fn, old_text, new_text)
   loop
     v := pg_temp.anchor_replace(pg_get_functiondef(k.fn::regprocedure), k.old_text, k.new_text);

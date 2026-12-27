@@ -6,7 +6,7 @@
 -- What a race would be: a payment while the invoice is linked. Both lock the payable before they read what is settled.
 begin;
 set local check_function_bodies = off;
-select plan(52);
+select plan(56);
 
 create function pg_temp.u(n int) returns uuid language sql immutable as $$
   select ('00000000-0000-4000-8000-00013661' || lpad(n::text, 4, '0'))::uuid;
@@ -131,6 +131,10 @@ create function pg_temp.taxed(p_supplier int, p_ref text) returns text language 
 create function pg_temp.kpi() returns text language sql as $f$
   select pg_temp.run_as(1, format('select public.kpi_vendor_quality(%L, %L, %L)::text', pg_temp.u(101), to_char(pg_temp.m(0), 'YYYY-MM'), to_char(pg_temp.m(0), 'YYYY-MM')))
 $f$;
+-- the documents the accounting source sends for the days [p_from] to [p_to]
+create function pg_temp.source(p_from date, p_to date) returns jsonb language sql as $f$
+  select (pg_temp.run_as(1, format('select public.accounting_source_snapshot_v1(%L, %L, %L)::text', pg_temp.u(101), p_from, p_to))::jsonb) -> 'purchases'
+$f$;
 create function pg_temp.k(p text) returns text language sql as $f$ select v from kept where k = p $f$;
 
 insert into auth.users (id, instance_id, aud, role, email, encrypted_password, email_confirmed_at, created_at, updated_at)
@@ -200,6 +204,9 @@ select is(pg_temp.f(pg_temp.k('d1'), 'withdrawal.invoice_reference') || ' ' || p
 select is(pg_temp.f(pg_temp.run_as(2, format('select public.qualify_purchase_tax_v1(%L, %L, %L, ''[{"line_no": 1}]'')::text', pg_temp.u(101), gen_random_uuid(), pg_temp.k('g1'))), 'x'), 'DKD01',
           'its tax is not stated any more');
 select throws_ok(format('update public.purchase_documents set category = ''x'' where id = %L', pg_temp.k('g1')), 'DKD01', null, 'an approved bill stays frozen');
+select is((select string_agg(p ->> 'kind' || ' ' || coalesce(p #>> '{withdrawal,invoice_reference}', '-') || ' ' || coalesce((p #>> '{withdrawal,id}' = p ->> 'id')::text, '-')
+             || ' ' || coalesce((p #>> '{withdrawal,bill_id}' = p ->> 'id')::text, '-'), ',' order by p ->> 'kind', p ->> 'original_reference') from jsonb_array_elements(pg_temp.source(pg_temp.m(0), pg_temp.m(0) + 40)) p),
+          'bill E-1 false true,bill - - -,credit_note E-1 true false', 'the source of an export marks the withdrawal and the bill, and nothing else');
 
 -- ── an invoice that is approved already ─────────────────────────────────────────────────────────────────────────────
 insert into kept values ('g2', pg_temp.approved(1200, 351, 7)), ('i2', pg_temp.taxed(351, 'E-2'));
@@ -227,9 +234,16 @@ alter table public.purchase_documents disable trigger user;
 update public.purchase_documents set original_date = pg_temp.m(1) + 4, received_on = pg_temp.m(1) + 4 where id = pg_temp.k('g5')::uuid;
 alter table public.purchase_documents enable trigger user;
 insert into kept values ('month', pg_temp.books(pg_temp.m(1), pg_temp.m(0) - 1)::text);
+insert into kept values ('source', pg_temp.source(pg_temp.m(1), pg_temp.m(0) - 1)::text);
 select ok(pg_temp.k('month') like '%' || pg_temp.k('g5') || '%', 'the bill is in the books of the last month');
+select is((select string_agg(k, ',' order by k) from jsonb_object_keys(pg_temp.k('source')::jsonb -> 0) k),
+          'booked_on,category,currency,due_on,id,kind,lines,original_date,original_document_id,original_reference,payer_kind,payer_member_id,received_on,supplier_id',
+          'and in the source of its export, with the keys it had before');
 select is(pg_temp.f(pg_temp.link(1, 1510, 351, 4, pg_temp.k('i5'), 2000), 'answer') || ' ' || pg_temp.withdrawal(pg_temp.k('g5')), 'done 1 true 10000 E-5', 'it gives way today');
 select is(pg_temp.books(pg_temp.m(1), pg_temp.m(0) - 1)::text, pg_temp.k('month'), 'and the books of that month are the same');
+select is(pg_temp.source(pg_temp.m(1), pg_temp.m(0) - 1)::text, pg_temp.k('source'), 'and so is what an export of that month is made from');
+select is((select p #>> '{withdrawal,invoice_reference}' from jsonb_array_elements(pg_temp.source(pg_temp.m(1), pg_temp.m(0) + 40)) p where p ->> 'id' = pg_temp.k('g5')), 'E-5',
+          'a source that holds both days marks the bill');
 
 -- ── an invoice that is rejected afterwards ──────────────────────────────────────────────────────────────────────────
 insert into kept values ('g6', pg_temp.approved(1600, 351, 3)), ('i6', pg_temp.bill(351, 'E-6', 10000));

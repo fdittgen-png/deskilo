@@ -144,8 +144,9 @@ select is(pg_temp.rule('c1', 'a1', false, 4999) || ', ' || pg_temp.rule('c1', 'a
 update public.members set status = 'paused' where id = pg_temp.u('d1');
 select is(pg_temp.rule('c1', 'a1'), 'sole', 'while nobody else holds the right, the owner is the only one who can');
 update public.members set status = 'active' where id = pg_temp.u('d1');
+-- the tenth is the link of a teacher's invoice, which withdraws the approved bill of the app
 select is((select count(*)::int from pg_proc p where p.pronamespace = 'public'::regnamespace and p.prosrc like '%record_sole_decision%'
-             and p.prosrc like '%may_decide_own%' and p.prosrc like '%if v_rule in (''sole'', ''test_side'') then%'), 9,
+             and p.prosrc like '%may_decide_own%' and p.prosrc like '%if v_rule in (''sole'', ''test_side'') then%'), 10,
   'every decision on one''s own purchases keeps the history for both reasons');
 select is_empty($q$select p.proname from pg_proc p where p.pronamespace = 'public'::regnamespace and p.prosrc like '%v_rule = ''sole''%'$q$,
   'and none looks for one reason only');

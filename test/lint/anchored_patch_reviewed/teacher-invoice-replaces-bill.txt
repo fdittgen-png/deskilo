@@ -9,3 +9,4 @@ purchase_detail_v1@1345
 purchase_obligation_json@1295
 qualify_purchase_tax_v1@1334
 kpi_vendor_quality@0673
+accounting_source_snapshot_v1@1334

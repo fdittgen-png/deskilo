@@ -17,10 +17,12 @@ import 'package:deskilo/core/jurisdiction/installed_invoice_rules.dart';
 import 'package:deskilo/core/jurisdiction/installed_payment_slips.dart';
 import 'package:deskilo/core/time/workspace_time.dart';
 import 'package:deskilo/core/vat/tax_reference_active.dart';
+import 'package:deskilo/features/money/domain/accounting_source_snapshot.dart';
 import 'package:deskilo/features/money/domain/audit_trail.dart';
 import 'package:deskilo/features/money/domain/gobd_dtd.dart';
 import 'package:deskilo/features/money/domain/gobd_package.dart';
 import 'package:deskilo/features/money/domain/invoice_line_text.dart';
+import 'package:deskilo/features/money/domain/purchase_withdrawal.dart';
 import 'package:deskilo/features/money/presentation/gobd_procedure_document.dart';
 import 'package:deskilo/features/money/presentation/report_strings_l10n.dart';
 import 'package:deskilo/l10n/app_localizations.dart';
@@ -55,7 +57,7 @@ String _procedure(AppLocalizations l10n) => buildGobdProcedureDocument(l10n, (
   sequences: _sequences,
 ));
 
-Map<String, List<int>> _package({Map<String, InvoiceMatch>? matches}) {
+Map<String, List<int>> _package({Map<String, InvoiceMatch>? matches, PurchaseWithdrawal? withdrawal}) {
   final invoices = SeededExportYear.acceptanceInvoices;
   final words = reportStringsOf(_de, formatLocale: null);
   return buildGobdPackage(
@@ -80,6 +82,7 @@ Map<String, List<int>> _package({Map<String, InvoiceMatch>? matches}) {
           kind: 'bill',
           currency: 'EUR',
           dated: DateTime(2026, 3, 10),
+          withdrawal: withdrawal,
           lines: const [
             (
               lineNo: 1,
@@ -90,6 +93,15 @@ Map<String, List<int>> _package({Map<String, InvoiceMatch>? matches}) {
             ),
           ],
         ),
+        if (withdrawal != null)
+          (
+            id: withdrawal.id,
+            kind: 'credit_note',
+            currency: 'EUR',
+            dated: withdrawal.date,
+            withdrawal: withdrawal,
+            lines: const <SourcePurchaseLine>[],
+          ),
       ],
       memberNames: const {'m1': 'Ana'},
       sequences: _sequences,
@@ -379,6 +391,16 @@ void main() {
       expect(index('BHD'), contains('<Accuracy>3</Accuracy>'));
       expect(index('EUR'), isNot(contains('<Accuracy>0</Accuracy>')));
     });
+  });
+
+  test('a withdrawn bill stays a bill, and what withdraws it is not listed as a credit note', () {
+    List<String> kinds(Map<String, List<int>> package) => [
+      for (final row in utf8.decode(package.entries.singleWhere((e) => e.key.endsWith('eingangsbelege.csv')).value).trim().split('\r\n'))
+        row.split(';')[1].replaceAll('"', ''),
+    ];
+    expect(kinds(_package()), ['bill']);
+    final withdrawal = PurchaseWithdrawal(id: 'B-2', billId: 'B-1', invoiceId: 'B-3', invoiceReference: 'RE-7', date: DateTime(2026, 3, 20));
+    expect(kinds(_package(withdrawal: withdrawal)), ['bill', 'supplier_bill_withdrawn']);
   });
 
   test('a credit note paid back in parts lists each part, one payout stays as it is', () {
