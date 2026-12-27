@@ -7735,6 +7735,10 @@
   "@demoNameSize": {
     "description": "#4819 a variant dimension of the Demo's items (clothing size) in the Demo's data, in the language the Demo was entered in"
   },
+  "demoNameStudioCupboard": "Placard du studio",
+  "@demoNameStudioCupboard": {
+    "description": "The Demo: the name of a storage place, the cupboard in the yoga studio"
+  },
   "demoNameSyrup": "Sirop",
   "@demoNameSyrup": {
     "description": "#4819 an item the Demo sells or buys, in the language the Demo was entered in"
@@ -34014,6 +34018,36 @@
   "stockPlaceRoleNone": "Non précisé",
   "stockPlaceRolePicking": "Prélèvement (en rayon)",
   "stockPlaceRoleReserve": "Réserve (surstock)",
+  "stockPlaceStands": "Où il se trouve",
+  "@stockPlaceStands": {
+    "description": "The storage place editor and the list of storage places: the room, floor or site a storage place stands in"
+  },
+  "stockPlaceStandsHidden": "Dans un lieu qui ne vous est pas ouvert",
+  "@stockPlaceStandsHidden": {
+    "description": "The storage place editor and the list of storage places: the storage place stands in a room or on a floor this member may not see"
+  },
+  "stockPlaceStandsNone": "Non précisé",
+  "@stockPlaceStandsNone": {
+    "description": "The storage place editor: no room, floor or site is chosen"
+  },
+  "stockPlaceStandsSuggest": "Il se trouve ici : {place}",
+  "@stockPlaceStandsSuggest": {
+    "description": "The storage place editor: a button that links the storage place to the place of the floor plan with the same name. place is a path such as Ground floor › Studio",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "stockPlaceStandsTaken": "Comme l’emplacement qui le contient : {place}",
+  "@stockPlaceStandsTaken": {
+    "description": "The storage place editor, under the field: the storage place says nothing itself and is where the storage place around it stands. place is a path such as Main site › Ground floor › Studio",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
   "stockPlaceVirtual": "Tenu par le système",
   "@stockPlaceVirtual": {
     "description": "#4169 the stock editors: a label or message"
@@ -34443,6 +34477,18 @@
     "description": "#4170 transfers and take-out: a label or message"
   },
   "stockReasonSiteUnknown": "Choisissez un site de cette entreprise.",
+  "stockReasonStandsAgain": "Choisissez à nouveau où il se trouve.",
+  "@stockReasonStandsAgain": {
+    "description": "Why a storage place was not saved: where it stands was sent incompletely"
+  },
+  "stockReasonStandsSiteInside": "Seul un emplacement qui n’est dans aucun autre se rattache à un site entier. Choisissez un étage, une salle ou une table.",
+  "@stockReasonStandsSiteInside": {
+    "description": "Why a storage place was not saved: only one that is inside no other may stand at a whole site"
+  },
+  "stockReasonStandsUnknown": "Le lieu où il se trouve n’est pas sur le plan. Choisissez-en un autre.",
+  "@stockReasonStandsUnknown": {
+    "description": "Why a storage place was not saved: the room or floor it stands in is not on the plan"
+  },
   "stockReasonStockOnHand": "Il y a du stock : sortez-le d’abord.",
   "@stockReasonStockOnHand": {
     "description": "#4169 the stock editors: a text under a field the server refused"

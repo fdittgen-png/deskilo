@@ -476,5 +476,47 @@
   "@stockEditUnitsNotSaved": {
     "description": "The settings of a stock item were saved, and the change of its units that follows was refused for a reason the app does not know. Followed by the sentence that the cause is not known."
   },
-  "stockPlaceKindOther": "Otro tipo de ubicación"
+  "stockPlaceKindOther": "Otro tipo de ubicación",
+  "stockPlaceStands": "Dónde está",
+  "@stockPlaceStands": {
+    "description": "The storage place editor and the list of storage places: the room, floor or site a storage place stands in"
+  },
+  "stockPlaceStandsNone": "Sin indicar",
+  "@stockPlaceStandsNone": {
+    "description": "The storage place editor: no room, floor or site is chosen"
+  },
+  "stockPlaceStandsHidden": "En un lugar al que usted no tiene acceso",
+  "@stockPlaceStandsHidden": {
+    "description": "The storage place editor and the list of storage places: the storage place stands in a room or on a floor this member may not see"
+  },
+  "stockPlaceStandsTaken": "Como la ubicación que lo contiene: {place}",
+  "@stockPlaceStandsTaken": {
+    "description": "The storage place editor, under the field: the storage place says nothing itself and is where the storage place around it stands. place is a path such as Main site › Ground floor › Studio",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "stockPlaceStandsSuggest": "Está aquí: {place}",
+  "@stockPlaceStandsSuggest": {
+    "description": "The storage place editor: a button that links the storage place to the place of the floor plan with the same name. place is a path such as Ground floor › Studio",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "stockReasonStandsAgain": "Vuelva a elegir dónde está.",
+  "@stockReasonStandsAgain": {
+    "description": "Why a storage place was not saved: where it stands was sent incompletely"
+  },
+  "stockReasonStandsUnknown": "El lugar donde está no figura en el plano. Elija otro.",
+  "@stockReasonStandsUnknown": {
+    "description": "Why a storage place was not saved: the room or floor it stands in is not on the plan"
+  },
+  "stockReasonStandsSiteInside": "Solo una ubicación que no está dentro de otra puede estar en una sede entera. Elija una planta, una sala o una mesa.",
+  "@stockReasonStandsSiteInside": {
+    "description": "Why a storage place was not saved: only one that is inside no other may stand at a whole site"
+  }
 }

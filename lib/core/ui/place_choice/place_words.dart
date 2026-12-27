@@ -14,6 +14,10 @@ String placeKindWord(AppLocalizations l10n, PlaceKind kind) => switch (kind) {
   PlaceKind.unknown => '',
 };
 
+/// The word for what [place] is: its kind, and a meeting room by its own word.
+String placeWord(AppLocalizations l10n, PlanPlace place) =>
+    place.isMeetingRoom ? l10n.reserveMeetingRoom : placeKindWord(l10n, place.kind);
+
 /// The place [ref] by its full path on [plan]. One that left the plan is said by [name], or by its kind where the record
 /// kept no name, with the words that it is gone.
 String placeText(AppLocalizations l10n, PlanPlaces plan, PlaceRef ref, {String? name}) {

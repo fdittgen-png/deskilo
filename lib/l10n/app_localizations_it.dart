@@ -15472,6 +15472,9 @@ class AppLocalizationsIt extends AppLocalizations {
   String get demoNameSize => 'Taglia';
 
   @override
+  String get demoNameStudioCupboard => 'Armadio dello studio';
+
+  @override
   String get demoNameSyrup => 'Sciroppo';
 
   @override
@@ -66726,6 +66729,25 @@ class AppLocalizationsIt extends AppLocalizations {
   String get stockPlaceRoleReserve => 'Riserva (scorta)';
 
   @override
+  String get stockPlaceStands => 'Dove si trova';
+
+  @override
+  String get stockPlaceStandsHidden => 'In un luogo a cui non ha accesso';
+
+  @override
+  String get stockPlaceStandsNone => 'Non indicato';
+
+  @override
+  String stockPlaceStandsSuggest(String place) {
+    return 'Si trova qui: $place';
+  }
+
+  @override
+  String stockPlaceStandsTaken(String place) {
+    return 'Come l’ubicazione che lo contiene: $place';
+  }
+
+  @override
   String get stockPlaceVirtual => 'Gestita dal sistema';
 
   @override
@@ -67270,6 +67292,17 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get stockReasonSiteUnknown => 'Scelga una sede di questa azienda.';
+
+  @override
+  String get stockReasonStandsAgain => 'Scelga di nuovo dove si trova.';
+
+  @override
+  String get stockReasonStandsSiteInside =>
+      'Solo un’ubicazione che non è dentro un’altra può stare in una sede intera. Scelga un piano, una sala o un tavolo.';
+
+  @override
+  String get stockReasonStandsUnknown =>
+      'Il luogo in cui si trova non è sulla planimetria. Ne scelga un altro.';
 
   @override
   String get stockReasonStockOnHand => 'C’è giacenza: prima scaricarla.';

@@ -79,6 +79,12 @@ final rentablePlacesProvider = FutureProvider.autoDispose<List<RentablePlace>>(
   name: 'rentablePlacesProvider',
 );
 
+/// The ids of the seats that are meeting rooms.
+final _meetingRoomsProvider = FutureProvider.autoDispose<Set<String>>(
+  (ref) async => meetingRoomsOf(await _floors(ref)),
+  name: 'meetingRoomsProvider',
+);
+
 /// The ids of the areas that are for parking.
 final parkingAreasProvider = FutureProvider.autoDispose<Set<String>>((ref) async => {
   for (final floor in await _floors(ref))
@@ -102,8 +108,12 @@ Future<({List<Site> sites, List<Level> levels, List<RentablePlace> places})> _pl
 
 /// Gives every field that chooses a place the plan of the business.
 final Override planPlacesFromApp = planPlacesProvider.overrideWith((ref) async {
-  final plan = await _planParts(ref);
-  return planPlacesOf(sites: plan.sites, levels: plan.levels, places: plan.places);
+  readAgainIfFailed(ref, _meetingRoomsProvider);
+  final meetingRooms = ref.watch(_meetingRoomsProvider.future);
+  final parts = _planParts(ref);
+  await Future.wait<Object?>([parts, meetingRooms]);
+  final plan = await parts;
+  return planPlacesOf(sites: plan.sites, levels: plan.levels, places: plan.places, meetingRooms: await meetingRooms);
 });
 
 /// Gives the form that rents a place out what the business can rent: its whole sites and its places, and what has a price.

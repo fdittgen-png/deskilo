@@ -15508,6 +15508,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get demoNameSize => 'Größe';
 
   @override
+  String get demoNameStudioCupboard => 'Studioschrank';
+
+  @override
   String get demoNameSyrup => 'Sirup';
 
   @override
@@ -66824,6 +66827,26 @@ class AppLocalizationsDe extends AppLocalizations {
   String get stockPlaceRoleReserve => 'Reserve (Lagerbestand)';
 
   @override
+  String get stockPlaceStands => 'Wo er steht';
+
+  @override
+  String get stockPlaceStandsHidden =>
+      'An einem Ort, der für Sie nicht freigegeben ist';
+
+  @override
+  String get stockPlaceStandsNone => 'Nicht angegeben';
+
+  @override
+  String stockPlaceStandsSuggest(String place) {
+    return 'Er steht hier: $place';
+  }
+
+  @override
+  String stockPlaceStandsTaken(String place) {
+    return 'Wie der Lagerort, in dem er liegt: $place';
+  }
+
+  @override
   String get stockPlaceVirtual => 'Vom System geführt';
 
   @override
@@ -67370,6 +67393,17 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get stockReasonSiteUnknown =>
       'Wählen Sie einen Standort dieses Unternehmens.';
+
+  @override
+  String get stockReasonStandsAgain => 'Wählen Sie noch einmal, wo er steht.';
+
+  @override
+  String get stockReasonStandsSiteInside =>
+      'Nur ein Lagerort, der in keinem anderen liegt, steht an einem ganzen Standort. Wählen Sie eine Etage, einen Raum oder einen Tisch.';
+
+  @override
+  String get stockReasonStandsUnknown =>
+      'Der Ort, an dem er steht, ist nicht auf dem Plan. Wählen Sie einen anderen.';
 
   @override
   String get stockReasonStockOnHand =>

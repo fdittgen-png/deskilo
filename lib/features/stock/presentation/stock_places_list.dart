@@ -34,6 +34,7 @@ import '../domain/stock_tags.dart';
 import '../providers/stock_providers.dart';
 import 'stock_config_text.dart';
 import 'stock_place_editor.dart';
+import 'stock_place_stands_field.dart';
 import 'stock_read_failed.dart';
 import 'stock_screen_scan.dart';
 import 'stock_tags_dialog.dart';
@@ -64,9 +65,16 @@ String _placeUse(AppLocalizations l10n, StockPlaceConfig p) {
   ].join(' · ');
 }
 
-/// One place on a phone: its address, then its kind, name and use on a second line.
+/// Where a place stands, itself or with the place around it; empty where nobody said it.
+String _placeStands(AppLocalizations l10n, StockPlaceConfig p) => switch (p.standing) {
+  final at? => stockStandingText(l10n, at),
+  null => '',
+};
+
+/// One place on a phone: its address, then its kind, name, where it stands and its use on a second line.
 Widget _placeCard(AppLocalizations l10n, StockPlaceConfig p, String separator, {VoidCallback? onTags}) {
   final use = _placeUse(l10n, p);
+  final stands = _placeStands(l10n, p);
   return ListTile(
     key: ValueKey('stock-place-${p.id}'),
     title: Text(_placeAddress(p, separator), style: _placeStyle(p)),
@@ -74,6 +82,7 @@ Widget _placeCard(AppLocalizations l10n, StockPlaceConfig p, String separator, {
       [
         stockPlaceKindShown(l10n, p),
         if (!p.virtual && p.name.isNotEmpty) p.name,
+        if (stands.isNotEmpty) stands,
         if (use.isNotEmpty) use,
       ].join(' · '),
     ),
@@ -83,7 +92,7 @@ Widget _placeCard(AppLocalizations l10n, StockPlaceConfig p, String separator, {
   );
 }
 
-/// The Places page of [workspaceId]: the places as a table at the desk (address, name, kind, use, barcode;
+/// The Places page of [workspaceId]: the places as a table at the desk (address, name, kind, where it stands, use, barcode;
 /// filtered, sorted, its columns chosen) and as two-line cards on a phone. A place opens its editor; one is
 /// added from the page's bar, where the labels of the places shown are printed too.
 class StockPlacesBody extends ConsumerStatefulWidget {
@@ -277,7 +286,7 @@ class _PlacesSheetState extends ConsumerState<StockPlacesBody> {
       keyOf: (p) => p.id,
       // found by its address (as the person reads it), name and barcode
       nameOf: (p) => p.name.isEmpty ? _placeAddress(p, separator) : p.name,
-      searchText: (p) => '${stockAddress(p, separator)} ${p.name} ${p.barcode ?? ''}',
+      searchText: (p) => '${stockAddress(p, separator)} ${p.name} ${p.barcode ?? ''} ${p.standing?.path ?? ''}',
       initialQuery: const RecordsQuery(sortColumn: 'address'),
       onShown: (keys) => _shown = keys,
       // the system's own places are shown, not edited; nor is any by a person who may only look
@@ -311,6 +320,15 @@ class _PlacesSheetState extends ConsumerState<StockPlacesBody> {
           flex: 2,
           sortKey: (p) => stockPlaceKindShown(l10n, p),
           cell: (_, p) => Text(stockPlaceKindShown(l10n, p)),
+        ),
+        RecordColumn(
+          id: 'stands',
+          label: l10n.stockPlaceStands,
+          flex: 3,
+          staysBeside: false,
+          shownFrom: WindowClass.medium,
+          sortKey: (p) => _placeStands(l10n, p),
+          cell: (_, p) => Text(_placeStands(l10n, p)),
         ),
         RecordColumn(
           id: 'use',
