@@ -92,8 +92,8 @@ SageAuditTrail sageRowsOfInvoices({
 List<InvoiceVatTotal> sageVatTotals(Invoice invoice) => [
   for (final t in invoice.vatTotals)
     if (_netAbroad(invoice, t) case final abroad when abroad != 0) ...[
-      if (t.netCents != abroad) _untaxedTotal(t.category, t.netCents - abroad),
-      _untaxedTotal('O', abroad),
+      if (t.netCents != abroad) _partOf(t, t.category, t.netCents - abroad),
+      _partOf(t, 'O', abroad),
     ] else
       t,
 ];
@@ -103,9 +103,14 @@ int _netAbroad(Invoice invoice, InvoiceVatTotal total) => invoice.lines
     .where((l) => l.isWorkAbroad && l.vatCategory == total.category && total.vatCents == 0)
     .fold(0, (sum, l) => sum + l.authoritativeNetCents);
 
-/// A part without VAT of [net] in [category].
-InvoiceVatTotal _untaxedTotal(String category, int net) =>
-    InvoiceVatTotal(percent: 0, category: category, grossCents: net, netCents: net, vatCents: 0);
+/// The part of [total], which carries no VAT, that comes to [net], in [category].
+InvoiceVatTotal _partOf(InvoiceVatTotal total, String category, int net) => InvoiceVatTotal(
+  percent: total.percent,
+  category: category,
+  grossCents: net,
+  netCents: net,
+  vatCents: total.vatCents,
+);
 
 /// One invoice's rows.
 class _Document {
