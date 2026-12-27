@@ -59,17 +59,20 @@ class OwnPrices {
   bool get subscribes => sharePct > 0 || (feeCents ?? 0) > 0;
 
   /// The price of one [service] for this member.
-  int serviceCents(ServiceItem service) => items['services']?[service.id] ?? service.priceCents;
+  int serviceCents(ServiceItem service) => _agreed('services', service.id) ?? service.priceCents;
 
   /// The price of one [package] for this member.
-  int packageCents(Package package) => items['packages']?[package.id] ?? package.priceCents;
+  int packageCents(Package package) => _agreed('packages', package.id) ?? package.priceCents;
+
+  /// The price the deal names for the item [id] of [kind]; null where it names none.
+  int? _agreed(String kind, String id) => items[kind]?[id];
 
   /// The price of a place or an accessory listed at [cents], less the discount of the deal.
   int supplement(int cents) => discountPercent == 0 ? cents : (cents * (100 - discountPercent) / 100).round();
 }
 
 /// The first day a deal valid from [validFrom] applies: a month belongs to one deal, the one that had begun by its first day.
-DateTime dealAppliesFrom(DateTime validFrom) =>
+DateTime _dealAppliesFrom(DateTime validFrom) =>
     DateTime(validFrom.year, validFrom.month + (validFrom.day == 1 ? 0 : 1));
 
 /// The terms of a member for the month of [month] from their [statement] of it, the fee [bands] and their [deals]; null
@@ -83,7 +86,7 @@ OwnPrices ownPricesOf({
   final first = DateTime(month.year, month.month);
   final active = deals?.active;
   // the reader names a first deal that has not begun as the active one
-  final holds = active != null && !dealAppliesFrom(active.validFrom).isAfter(first);
+  final holds = active != null && !_dealAppliesFrom(active.validFrom).isAfter(first);
   final deal = holds ? active : null;
   final next = holds ? deals?.next : active;
   // a band is what tells a price nobody set from one set to nothing
@@ -96,8 +99,8 @@ OwnPrices ownPricesOf({
     extraHalfDayCents: deal?.overageFeeCents ?? band?.overageFeeCents,
     discountPercent: deal?.discountPercent ?? 0,
     items: deal?.items ?? const {},
-    dealFrom: deal == null ? null : dealAppliesFrom(deal.validFrom),
+    dealFrom: deal == null ? null : _dealAppliesFrom(deal.validFrom),
     next: next,
-    nextFrom: next == null ? null : dealAppliesFrom(next.validFrom),
+    nextFrom: next == null ? null : _dealAppliesFrom(next.validFrom),
   );
 }

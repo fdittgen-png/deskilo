@@ -164,11 +164,11 @@
 
       "money -> events": 32,
 
-      "money -> plan": 12,
+      "money -> plan": 11,
 
       "money -> profile": 9,
 
-      "money -> workspace": 133,
+      "money -> workspace": 131,
 
       "plan -> money": 3,
 

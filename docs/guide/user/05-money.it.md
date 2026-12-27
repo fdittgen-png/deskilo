@@ -230,15 +230,15 @@ Vuole sapere se paga la tariffa dello spazio o un prezzo concordato solo per Lei
 **Passaggi**
 
 1. Apra [Le mie finanze](app:/money) e scelga **Documenti**.
-2. Legga **I miei prezzi negoziati**: per **Canone mensile**, **Eccedenza per mezza giornata** e **Sconto sui supplementi**, **Tariffa** mostra ciò che pagano tutti e **Le mie** ciò che paga Lei.
+2. Legga **I miei prezzi negoziati**. I Suoi prezzi sono in tre gruppi: **Ogni mese** è ciò che deve tutti i mesi, **Solo se usato** è ciò che costa una mezza giornata oltre la Sua quota, un servizio, un pacchetto o un posto, e quando, **Incluso** è ciò che ha senza pagare di più. **Le mie condizioni** stampa gli stessi gruppi; il suo titolo è **Panoramica dei prezzi** finché nessun accordo è confermato, poi **Accordo**.
 3. Tocchi **Chi può vedere questo** per sapere chi può leggere i Suoi prezzi.
 
 **Da sapere**
 
-- «Sei alla tariffa dello spazio» significa che non si applica nessun accordo; la Sua colonna mostra un trattino.
-- Quando si applica un accordo, la scheda indica da quale mese e la cifra della tariffa è barrata.
+- «Sei alla tariffa dello spazio» significa che non si applica nessun accordo; i prezzi sono quelli dello spazio. **Non fissato** significa che nessuno ha ancora fissato quel prezzo.
+- Quando si applica un accordo, la scheda indica da quale giorno, e i Suoi prezzi sostituiscono la tariffa.
 - Un accordo proposto per Lei resta «in attesa di convalida» e si applica solo dopo la convalida.
-- Un nuovo accordo confermato che inizia più tardi è annunciato sotto la tabella, con il suo mese. Fino ad allora vale l'accordo di questo mese.
+- Un nuovo accordo confermato che inizia più tardi è annunciato sotto i prezzi, con il suo giorno. Fino ad allora valgono i prezzi mostrati.
 - Qui non può modificare un accordo; lo propone un amministratore. Veda [Negoziazione dei prezzi](help:user.members.negotiation).
 
 **Vedi anche:** [Leggere il proprio estratto](help:user.money.statement)

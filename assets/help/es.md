@@ -2790,7 +2790,7 @@ Quiere saber si paga la tarifa del espacio o un precio acordado solo para usted.
 **Pasos**
 
 1. Abra [Mis finanzas](app:/money) y elija **Documentos**.
-2. Lea **Mis precios negociados**. Sus precios están en tres grupos: **Cada mes** es lo que debe todos los meses, **Solo si se usa** es lo que cuesta un medio día más allá de su parte, un servicio, un paquete o un puesto, y cuándo, **Incluido** es lo que tiene sin pagar más. **Acuerdo financiero** imprime los mismos grupos; su título es **Resumen de precios** hasta que se confirma un acuerdo, y después **Acuerdo**.
+2. Lea **Mis precios negociados**. Sus precios están en tres grupos: **Cada mes** es lo que debe todos los meses, **Solo si se usa** es lo que cuesta un medio día más allá de su parte, un servicio, un paquete o un puesto, y cuándo, **Incluido** es lo que tiene sin pagar más. **Mis condiciones** imprime los mismos grupos; su título es **Resumen de precios** hasta que se confirma un acuerdo, y después **Acuerdo**.
 3. Pulse **Quién puede ver esto** para saber quién puede leer sus precios.
 
 **Conviene saber**

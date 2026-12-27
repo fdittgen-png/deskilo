@@ -2790,7 +2790,7 @@ Sie möchten wissen, ob Sie den Tarif des Workspace zahlen oder einen eigens fü
 **Schritte**
 
 1. Öffnen Sie [Meine Finanzen](app:/money) und wählen Sie **Dokumente**.
-2. Lesen Sie **Meine verhandelten Preise**. Ihre Preise stehen in drei Gruppen: **Jeden Monat** ist, was Sie monatlich schulden, **Nur bei Nutzung** ist, was ein halber Tag über Ihren Anteil hinaus, eine Leistung, ein Paket oder ein Platz kostet und wann, **Enthalten** ist, was Sie ohne Aufpreis haben. **Finanzvereinbarung** druckt dieselben Gruppen; der Titel ist **Preisübersicht**, bis eine Vereinbarung bestätigt ist, danach **Vereinbarung**.
+2. Lesen Sie **Meine verhandelten Preise**. Ihre Preise stehen in drei Gruppen: **Jeden Monat** ist, was Sie monatlich schulden, **Nur bei Nutzung** ist, was ein halber Tag über Ihren Anteil hinaus, eine Leistung, ein Paket oder ein Platz kostet und wann, **Enthalten** ist, was Sie ohne Aufpreis haben. **Meine Konditionen** druckt dieselben Gruppen; der Titel ist **Preisübersicht**, bis eine Vereinbarung bestätigt ist, danach **Vereinbarung**.
 3. Tippen Sie auf **Wer das sehen kann**, um zu erfahren, wer Ihre Preise lesen darf.
 
 **Gut zu wissen**

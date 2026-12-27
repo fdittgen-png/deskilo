@@ -2790,7 +2790,7 @@ Vous voulez savoir si vous payez le tarif de l'espace ou un prix convenu rien qu
 **Étapes**
 
 1. Ouvrez [Mes finances](app:/money) et choisissez **Documents**.
-2. Lisez **Mes conditions négociées**. Vos prix se présentent en trois groupes : **Chaque mois** est ce que vous devez tous les mois, **Seulement à l’usage** est ce que coûte une demi-journée au-delà de votre part, un service, un forfait ou une place, et quand, **Compris** est ce que vous avez sans payer plus. **Accord financier** imprime les mêmes groupes ; son titre est **Aperçu des prix** tant qu'aucun accord n'est confirmé, puis **Accord**.
+2. Lisez **Mes conditions négociées**. Vos prix se présentent en trois groupes : **Chaque mois** est ce que vous devez tous les mois, **Seulement à l’usage** est ce que coûte une demi-journée au-delà de votre part, un service, un forfait ou une place, et quand, **Compris** est ce que vous avez sans payer plus. **Mes conditions** imprime les mêmes groupes ; son titre est **Aperçu des prix** tant qu'aucun accord n'est confirmé, puis **Accord**.
 3. Touchez **Qui peut voir ceci** pour savoir qui peut lire vos prix.
 
 **Bon à savoir**

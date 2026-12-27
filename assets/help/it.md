@@ -2790,7 +2790,7 @@ Vuole sapere se paga la tariffa dello spazio o un prezzo concordato solo per Lei
 **Passaggi**
 
 1. Apra [Le mie finanze](app:/money) e scelga **Documenti**.
-2. Legga **I miei prezzi negoziati**. I Suoi prezzi sono in tre gruppi: **Ogni mese** è ciò che deve tutti i mesi, **Solo se usato** è ciò che costa una mezza giornata oltre la Sua quota, un servizio, un pacchetto o un posto, e quando, **Incluso** è ciò che ha senza pagare di più. **Accordo finanziario** stampa gli stessi gruppi; il suo titolo è **Panoramica dei prezzi** finché nessun accordo è confermato, poi **Accordo**.
+2. Legga **I miei prezzi negoziati**. I Suoi prezzi sono in tre gruppi: **Ogni mese** è ciò che deve tutti i mesi, **Solo se usato** è ciò che costa una mezza giornata oltre la Sua quota, un servizio, un pacchetto o un posto, e quando, **Incluso** è ciò che ha senza pagare di più. **Le mie condizioni** stampa gli stessi gruppi; il suo titolo è **Panoramica dei prezzi** finché nessun accordo è confermato, poi **Accordo**.
 3. Tocchi **Chi può vedere questo** per sapere chi può leggere i Suoi prezzi.
 
 **Da sapere**

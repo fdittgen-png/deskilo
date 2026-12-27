@@ -91,8 +91,9 @@ Future<void> sendMemberAgreement(
       );
       final docL10n = await wordsForThisBusiness(ref, language, of: member.workspaceId);
       if (docL10n == null || !context.mounted) return;
+      final strings = reportStringsFor(context, l10n: docL10n, localeName: language);
       final data = agreementReportData(
-        reportStringsFor(context, l10n: docL10n, localeName: language),
+        strings,
         facts,
         memberName: sentName,
         subscriptionPct: member.subscriptionPct,
@@ -104,7 +105,7 @@ Future<void> sendMemberAgreement(
         ref,
         letter: PrintedLetter(
           kind: 'agreement',
-          title: '${data['document_title']} $sentName',
+          title: '${agreementTitleOf(strings, facts)} $sentName',
         ),
         data: data,
         language: language,

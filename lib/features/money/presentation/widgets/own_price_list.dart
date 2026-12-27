@@ -45,7 +45,7 @@ class _Group extends StatelessWidget {
     final theme = Theme.of(context);
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
       const SizedBox(height: AppSpacing.md),
-      Semantics(header: true, child: Text(heading, style: theme.textTheme.titleSmall)),
+      Semantics(header: true, child: Text(heading, style: theme.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w700))),
       for (final row in rows)
         Padding(
           key: ValueKey('own-price-${row.id}'),

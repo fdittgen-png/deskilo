@@ -134,6 +134,10 @@ List<Map<String, Object?>> _statementLines(
   ];
 }
 
+/// The name a member's agreement goes by: an agreement once a deal is confirmed, a price overview before. The title on
+/// the page and the name of the file are this one.
+String agreementTitleOf(ReportStrings strings, AgreementFacts facts) => ownPriceGroups(strings, facts).title;
+
 /// The FINANCIAL AGREEMENT data model (#494): the member's own prices in
 /// three groups ([ownPriceGroups]), and in `lines` and `total` the prices
 /// of the catalogue as a business's own design has always printed them. The

@@ -96,7 +96,8 @@ class MoneyMemberDocuments {
         agreement: agreement,
         payments: payments);
     final title = switch (document) {
-      ReportDocument.agreement => '${data['document_title']}',
+      ReportDocument.agreement =>
+        agreementTitleOf(reportStringsFor(_context, l10n: docL10n, localeName: language), agreement!),
       ReportDocument.usage => docL10n.reportDocUsage,
       _ => docL10n.reportDocPayments,
     };

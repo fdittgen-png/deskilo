@@ -2790,7 +2790,7 @@ You want to know whether you pay the workspace tariff or a price agreed just for
 **Steps**
 
 1. Open [My finances](app:/money) and choose **Documents**.
-2. Read **My negotiated prices**. Your prices stand in three groups: **Every month** is what you owe each month, **Only when used** is what a half-day beyond your share, a service, a package or a place costs and when, **Included** is what you have without paying more. **Financial agreement** prints the same groups; its title is **Price overview** until a deal is confirmed, then **Agreement**.
+2. Read **My negotiated prices**. Your prices stand in three groups: **Every month** is what you owe each month, **Only when used** is what a half-day beyond your share, a service, a package or a place costs and when, **Included** is what you have without paying more. **My conditions** prints the same groups; its title is **Price overview** until a deal is confirmed, then **Agreement**.
 3. Tap **Who can see this** to learn who can read your prices.
 
 **Good to know**

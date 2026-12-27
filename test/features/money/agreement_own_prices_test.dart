@@ -4,6 +4,7 @@
 // when used, and what is included.
 import 'package:deskilo/core/vat/tax_reference_active.dart';
 import 'package:deskilo/features/money/domain/fee_band.dart';
+import 'package:deskilo/features/money/domain/invoice_report.dart';
 import 'package:deskilo/features/money/domain/own_price_groups.dart';
 import 'package:deskilo/features/money/domain/own_prices.dart';
 import 'package:deskilo/features/money/domain/package.dart';
@@ -13,7 +14,6 @@ import 'package:deskilo/features/money/domain/report_facts.dart';
 import 'package:deskilo/features/money/domain/report_letter_layouts.dart';
 import 'package:deskilo/features/money/domain/service_item.dart';
 import 'package:deskilo/features/money/domain/statement.dart';
-import 'package:deskilo/features/money/domain/invoice_report.dart';
 import 'package:deskilo/features/money/presentation/report_defaults.dart';
 import 'package:deskilo/features/plan/domain/accessory.dart';
 import 'package:deskilo/features/plan/domain/desk.dart';
