@@ -38994,18 +38994,10 @@ class AppLocalizationsEs extends AppLocalizations {
   String get navigationTitle => 'Navegación';
 
   @override
-  String negotiationActiveSince(String month) {
-    return 'Sus condiciones se aplican desde $month.';
-  }
-
-  @override
   String get negotiationAddService => 'Añadir un servicio';
 
   @override
   String get negotiationCardTitle => 'Mis precios negociados';
-
-  @override
-  String get negotiationDefaultColumn => 'Tarifa';
 
   @override
   String get negotiationDiscount => 'Descuento en suplementos';
@@ -39017,18 +39009,10 @@ class AppLocalizationsEs extends AppLocalizations {
   String get negotiationKeepCurrent => 'Mantener la actual';
 
   @override
-  String get negotiationMineColumn => 'Las mías';
-
-  @override
   String get negotiationNewDiscount => 'Descuento nuevo';
 
   @override
   String get negotiationNewPrice => 'Precio nuevo';
-
-  @override
-  String negotiationNextFrom(String month) {
-    return 'Hay nuevas condiciones confirmadas que empiezan en $month.';
-  }
 
   @override
   String get negotiationNotProposed =>
@@ -41224,6 +41208,101 @@ class AppLocalizationsEs extends AppLocalizations {
   String overviewUnpinTile(String title) {
     return 'Desfijar $title';
   }
+
+  @override
+  String get ownPricesAgreement => 'Acuerdo';
+
+  @override
+  String ownPricesAsOf(String day) {
+    return 'Precios a $day.';
+  }
+
+  @override
+  String ownPricesDiscount(String rate) {
+    return 'Un descuento del $rate en puestos y accesorios ya está restado.';
+  }
+
+  @override
+  String get ownPricesEveryMonth => 'Cada mes';
+
+  @override
+  String get ownPricesFree => 'Gratis';
+
+  @override
+  String ownPricesHalfDays(int count, String month, String share) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count medios días en $month ($share de los días abiertos)',
+      one: '1 medio día en $month ($share de los días abiertos)',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get ownPricesIncluded => 'Incluido';
+
+  @override
+  String ownPricesNext(String day) {
+    return 'Un nuevo acuerdo está confirmado y se aplica a partir del $day.';
+  }
+
+  @override
+  String get ownPricesNotRead =>
+      'El documento no se ha creado: no se han podido leer los precios de este miembro.';
+
+  @override
+  String get ownPricesNotSet => 'Sin fijar';
+
+  @override
+  String get ownPricesOnUse => 'Solo si se usa';
+
+  @override
+  String get ownPricesOverview => 'Resumen de precios';
+
+  @override
+  String ownPricesPlaces(String names) {
+    return 'Reserva entera: $names';
+  }
+
+  @override
+  String ownPricesSince(String day) {
+    return 'Estos precios se aplican desde el $day.';
+  }
+
+  @override
+  String get ownPricesWhenAccessory =>
+      'por medio día en un puesto que lo tiene';
+
+  @override
+  String get ownPricesWhenExtra => 'por medio día más allá de los incluidos';
+
+  @override
+  String ownPricesWhenPackage(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'para $days días, al comprarlo',
+      one: 'para 1 día, al comprarlo',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get ownPricesWhenPlace => 'por medio día, reservado entero';
+
+  @override
+  String get ownPricesWhenService => 'cada vez que lo toma';
+
+  @override
+  String get ownPricesWithSalesTax =>
+      'Los precios incluyen el impuesto sobre las ventas.';
+
+  @override
+  String get ownPricesWithVat => 'Los precios incluyen el IVA.';
+
+  @override
+  String get ownPricesWithoutVat => 'No se cobra IVA.';
 
   @override
   String get partialDeliveryAllow => 'Permitida';
@@ -52667,6 +52746,10 @@ class AppLocalizationsEs extends AppLocalizations {
       'Verdadero en una factura de anticipo';
 
   @override
+  String get reportFieldMeaningDocumentTitle =>
+      'Título de los precios de un miembro: Acuerdo cuando hay uno confirmado, Resumen de precios antes';
+
+  @override
   String get reportFieldMeaningDueDate => 'La fecha de vencimiento';
 
   @override
@@ -52686,6 +52769,10 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get reportFieldMeaningIban => 'El IBAN de la cuenta';
+
+  @override
+  String get reportFieldMeaningIncludedItems =>
+      'Lo que está incluido para el miembro, una línea cada uno';
 
   @override
   String get reportFieldMeaningInsurance => 'La mención del seguro profesional';
@@ -52715,7 +52802,15 @@ class AppLocalizationsEs extends AppLocalizations {
   String get reportFieldMeaningMember => 'El nombre visible del miembro';
 
   @override
+  String get reportFieldMeaningMonthlyPrices =>
+      'Lo que el miembro debe cada mes, una línea cada uno';
+
+  @override
   String get reportFieldMeaningNetTotal => 'El total sin IVA';
+
+  @override
+  String get reportFieldMeaningNextTerms =>
+      'El acuerdo confirmado que aún no ha empezado';
 
   @override
   String get reportFieldMeaningNumber => 'El número del documento';
@@ -52767,6 +52862,10 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get reportFieldMeaningPeriodYear => 'El año del periodo';
+
+  @override
+  String get reportFieldMeaningPriceBasis =>
+      'Si los precios incluyen el impuesto';
 
   @override
   String get reportFieldMeaningProforma => 'Verdadero en una proforma';
@@ -52913,6 +53012,14 @@ class AppLocalizationsEs extends AppLocalizations {
       'Las reglas fiscales fechadas fijadas al emitir, una línea por regla';
 
   @override
+  String get reportFieldMeaningTermsDiscount =>
+      'El descuento del acuerdo del miembro, ya restado';
+
+  @override
+  String get reportFieldMeaningTermsFrom =>
+      'El día desde el que se aplican los precios de un miembro';
+
+  @override
   String get reportFieldMeaningTotal => 'El importe debido, todo incluido';
 
   @override
@@ -52946,6 +53053,10 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get reportFieldMeaningUsageUsedHalfDays => 'Medias jornadas usadas';
+
+  @override
+  String get reportFieldMeaningUsePrices =>
+      'Lo que el miembro paga solo si se usa, con unidad y ocasión, una línea cada uno';
 
   @override
   String get reportFieldMeaningVat => 'El IVA por tipo — un bucle';

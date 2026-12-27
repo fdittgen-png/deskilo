@@ -2790,15 +2790,15 @@ You want to know whether you pay the workspace tariff or a price agreed just for
 **Steps**
 
 1. Open [My finances](app:/money) and choose **Documents**.
-2. Read **My negotiated prices**: for **Monthly fee**, **Overage per half-day** and **Discount on supplements**, **Tariff** shows what everyone pays and **Mine** what you pay.
+2. Read **My negotiated prices**. Your prices stand in three groups: **Every month** is what you owe each month, **Only when used** is what a half-day beyond your share, a service, a package or a place costs and when, **Included** is what you have without paying more. **Financial agreement** prints the same groups; its title is **Price overview** until a deal is confirmed, then **Agreement**.
 3. Tap **Who can see this** to learn who can read your prices.
 
 **Good to know**
 
-- "You are on the workspace tariff" means no deal applies; your column shows a dash.
-- When a deal applies, the card says since which month, and the tariff figure is crossed out.
+- "You are on the workspace tariff" means no deal applies; the prices are those of the workspace. **Not set** means nobody has set that price yet.
+- When a deal applies, the card says since which day, and your own prices stand in place of the tariff.
 - A deal proposed for you waits as "awaiting validation" and applies only once validated.
-- A new deal that is confirmed and begins later is announced under the table, with its month. Until then the deal of this month holds.
+- A new deal that is confirmed and begins later is announced under the prices, with its day. Until then the prices shown hold.
 - You cannot change a deal here; an administrator proposes it. See [Price negotiation](help:user.members.negotiation).
 
 **See also:** [Read your statement](help:user.money.statement)

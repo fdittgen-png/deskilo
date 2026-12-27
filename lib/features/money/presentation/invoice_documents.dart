@@ -184,7 +184,8 @@ void refreshLetterDocSources(WidgetRef ref, String docId) {
     if (document == ReportDocument.agreement ||
         document == ReportDocument.workspace) ...[
       feeBandsProvider, servicesProvider, levelsProvider, floorPlanProvider],
-    if (document == ReportDocument.agreement) ...[packagesProvider, accessoriesProvider],
+    if (document == ReportDocument.agreement) ...[
+      packagesProvider, accessoriesProvider, memberStatementProvider, priceNegotiationProvider],
     if (document == ReportDocument.workspace) ...[workspaceMembersProvider, openWeekdaysProvider],
     if (document == ReportDocument.payments) ...[myLedgerProvider, eventsProvider],
     if (document == ReportDocument.usage) ...[memberStatementProvider, usageReadProvider],

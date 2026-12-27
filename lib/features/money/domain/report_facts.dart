@@ -18,6 +18,8 @@ import '../../workspace/domain/member.dart';
 import '../../workspace/domain/workspace.dart';
 import 'fee_band.dart';
 import 'invoice_balance.dart';
+import 'own_price_groups.dart' show PriceTax;
+import 'own_prices.dart';
 import 'package.dart';
 import 'service_item.dart';
 import 'statement.dart';
@@ -26,6 +28,7 @@ import 'statement.dart';
 class AgreementFacts {
   const AgreementFacts({
     required this.now,
+    required this.prices,
     this.workspace,
     this.bands = const [],
     this.services = const [],
@@ -34,10 +37,15 @@ class AgreementFacts {
     this.offices = const [],
     this.desks = const [],
     this.accessories = const [],
+    this.accessoriesCharged = true,
+    this.tax = PriceTax.none,
     this.association = false,
   });
 
   final DateTime now;
+
+  /// What the member the document is for pays.
+  final OwnPrices prices;
   final Workspace? workspace;
   final List<FeeBand> bands;
   final List<ServiceItem> services;
@@ -48,6 +56,12 @@ class AgreementFacts {
   final List<Office> offices;
   final List<Desk> desks;
   final List<Accessory> accessories;
+
+  /// Whether the business charges for its accessories at all.
+  final bool accessoriesCharged;
+
+  /// The tax the prices hold.
+  final PriceTax tax;
   final bool association;
 }
 

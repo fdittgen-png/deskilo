@@ -2912,15 +2912,15 @@ Vous voulez savoir si vous payez le tarif de l'espace ou un prix convenu rien qu
 **Étapes**
 
 1. Ouvrez [Mes finances](https://fdittgen-png.github.io/deskilo/#/money) et choisissez **Documents**.
-2. Lisez **Mes conditions négociées** : pour **Abonnement mensuel**, **Dépassement par demi-journée** et **Remise sur les suppléments**, **Tarif** indique ce que tout le monde paie et **La mienne** ce que vous payez.
+2. Lisez **Mes conditions négociées**. Vos prix se présentent en trois groupes : **Chaque mois** est ce que vous devez tous les mois, **Seulement à l’usage** est ce que coûte une demi-journée au-delà de votre part, un service, un forfait ou une place, et quand, **Compris** est ce que vous avez sans payer plus. **Accord financier** imprime les mêmes groupes ; son titre est **Aperçu des prix** tant qu'aucun accord n'est confirmé, puis **Accord**.
 3. Touchez **Qui peut voir ceci** pour savoir qui peut lire vos prix.
 
 **Bon à savoir**
 
-- « Vous êtes au tarif de l'espace » signifie qu'aucun accord ne s'applique ; votre colonne affiche un tiret.
-- Quand un accord s'applique, la carte indique depuis quel mois, et le tarif est barré.
+- « Vous êtes au tarif de l'espace » signifie qu'aucun accord ne s'applique ; les prix sont ceux de l'espace. **Non fixé** signifie que personne n'a encore fixé ce prix.
+- Quand un accord s'applique, la carte indique depuis quel jour, et vos propres prix remplacent le tarif.
 - Un accord proposé pour vous attend « en attente de validation » et ne s'applique qu'une fois validé.
-- Un nouvel accord confirmé qui commence plus tard est annoncé sous le tableau, avec son mois. Jusque-là, l'accord de ce mois s'applique.
+- Un nouvel accord confirmé qui commence plus tard est annoncé sous les prix, avec son jour. Jusque-là, les prix affichés s'appliquent.
 - Vous ne pouvez pas modifier un accord ici ; c'est un administrateur qui le propose. Voir [Négociation tarifaire](#négociation-tarifaire).
 
 **Voir aussi:** [Lire votre relevé](#lire-votre-relevé)

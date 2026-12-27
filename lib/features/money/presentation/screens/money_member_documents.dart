@@ -84,7 +84,7 @@ class MoneyMemberDocuments {
     }
     // #3680 — the facts are read (awaited) for the letter being printed.
     final agreement =
-        document == ReportDocument.agreement ? await readAgreementFacts(_ref) : null;
+        document == ReportDocument.agreement ? await readAgreementFacts(_ref, me.id) : null;
     final payments = document != ReportDocument.agreement &&
             document != ReportDocument.usage
         ? await readPaymentsFacts(_ref, period)
@@ -96,7 +96,7 @@ class MoneyMemberDocuments {
         agreement: agreement,
         payments: payments);
     final title = switch (document) {
-      ReportDocument.agreement => docL10n.reportDocAgreement,
+      ReportDocument.agreement => '${data['document_title']}',
       ReportDocument.usage => docL10n.reportDocUsage,
       _ => docL10n.reportDocPayments,
     };

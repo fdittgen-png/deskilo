@@ -8,17 +8,20 @@ import 'package:deskilo/core/l10n/context_l10n.dart';
 import 'package:deskilo/core/vat/tax_reference_active.dart';
 import 'package:deskilo/features/money/domain/invoice_pdf_template.dart';
 import 'package:deskilo/features/money/domain/report_data_letters.dart';
+import 'package:deskilo/features/money/domain/price_negotiation.dart';
 import 'package:deskilo/features/money/domain/service_item.dart';
 import 'package:deskilo/features/money/presentation/report_defaults.dart';
 import 'package:deskilo/features/money/presentation/report_facts_of.dart';
 import 'package:deskilo/features/money/presentation/report_strings_l10n.dart';
 import 'package:deskilo/features/money/providers/money_providers.dart';
+import 'package:deskilo/features/money/providers/own_prices_provider.dart';
 import 'package:deskilo/features/plan/providers/accessory_providers.dart';
 import 'package:deskilo/features/plan/providers/floor_plan_providers.dart';
 import 'package:deskilo/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../helpers/fake_floor_plan_repository.dart';
@@ -65,9 +68,11 @@ Future<List<Map<String, Object?>>> agreementLines(
                 !ref.watch(accessoriesProvider()).hasValue) {
               return const SizedBox.shrink();
             }
+            // and for the prices of the member the agreement is for
+            if (!ref.watch(agreementFactsProvider('member-1')).hasValue) return const SizedBox.shrink();
             lines = (agreementReportData(
               reportStringsFor(context, localeName: 'en'),
-              agreementFactsOf(ref),
+              agreementFactsOf(ref, 'member-1'),
               memberName: 'Flo',
               subscriptionPct: 100, reference: ActiveTaxReference.current,
             )['lines'] as List)
@@ -81,6 +86,36 @@ Future<List<Map<String, Object?>>> agreementLines(
   await tester.pumpAndSettle();
   expect(lines, isNotNull, reason: 'the agreement data never built');
   return lines!;
+}
+
+/// Asks for the agreement while [source] does not answer, then once it does: the message with Retry and no document
+/// first, the document after.
+Future<void> _failsThenPrints(WidgetTester tester, Override Function(bool Function() answers) source) async {
+  var answering = false;
+  await pumpInvoices(tester, money: await seededMoney(), overrides: [source(() => answering)]);
+  await tester.pageBack();
+  await tester.pumpAndSettle();
+  await tester.tap(find.byKey(const ValueKey('money-face-documents')));
+  await tester.pumpAndSettle();
+  final agreement = find.byKey(const ValueKey('agreement-report-button'));
+  await tester.ensureVisible(agreement);
+  await tester.tap(agreement);
+  await tester.pump();
+  await tester.pump(const Duration(seconds: 1));
+  expect(
+      find.descendant(
+          of: find.byType(SnackBar),
+          matching: find.text('This could not be loaded. Try again.')),
+      findsOneWidget);
+  expect(find.byKey(const ValueKey('member-doc-quick')), findsNothing);
+  expect(tester.takeException(), isNull);
+
+  answering = true;
+  await tester.tap(find.byKey(const ValueKey('print-read-retry')));
+  await tester.pump();
+  await tester.pump(const Duration(seconds: 1));
+  expect(find.byKey(const ValueKey('member-doc-quick')), findsOneWidget);
+  expect(tester.takeException(), isNull);
 }
 
 void main() {
@@ -170,7 +205,7 @@ void main() {
 
     final agreement = money.pdfTemplate.docBands('agreement');
     expect(agreement, isNotNull);
-    expect(agreement!.header, contains('Financial agreement'));
+    expect(agreement!.header, contains('{{ document_title }}'));
     // The invoice's own bands stayed untouched.
     expect(money.pdfTemplate.invoiceBands.hasBands, isFalse);
   });
@@ -180,36 +215,17 @@ void main() {
   // a document; Retry prints it once the source answers.
   testWidgets('a failed source ends in the message with Retry, not in a '
       'document', (tester) async {
-    var answering = false;
-    await pumpInvoices(tester, money: await seededMoney(), overrides: [
-      servicesProvider.overrideWith((ref) async {
-        if (!answering) throw StateError('offline');
-        return const <ServiceItem>[];
-      }),
-    ]);
-    await tester.pageBack();
-    await tester.pumpAndSettle();
-    await tester.tap(find.byKey(const ValueKey('money-face-documents')));
-    await tester.pumpAndSettle();
-    final agreement = find.byKey(const ValueKey('agreement-report-button'));
-    await tester.ensureVisible(agreement);
-    await tester.tap(agreement);
-    await tester.pump();
-    await tester.pump(const Duration(seconds: 1));
-    expect(
-        find.descendant(
-            of: find.byType(SnackBar),
-            matching: find.text('This could not be loaded. Try again.')),
-        findsOneWidget);
-    expect(find.byKey(const ValueKey('member-doc-quick')), findsNothing);
-    expect(tester.takeException(), isNull);
+    await _failsThenPrints(tester, (answers) => servicesProvider.overrideWith((ref) async {
+          if (!answers()) throw StateError('offline');
+          return const <ServiceItem>[];
+        }));
+  });
 
-    answering = true;
-    await tester.tap(find.byKey(const ValueKey('print-read-retry')));
-    await tester.pump();
-    await tester.pump(const Duration(seconds: 1));
-    expect(find.byKey(const ValueKey('member-doc-quick')), findsOneWidget);
-    expect(tester.takeException(), isNull);
+  testWidgets('a deal that cannot be read stops the document; no price of the catalogue stands in for it', (tester) async {
+    await _failsThenPrints(tester, (answers) => priceNegotiationProvider.overrideWith((ref, memberId) async {
+          if (!answers()) throw StateError('offline');
+          return const PriceNegotiation(defaultFeeCents: 0, defaultOverageFeeCents: 0);
+        }));
   });
 
   testWidgets('the Money tab offers the self-service documents with '
@@ -242,7 +258,7 @@ void main() {
     expect(find.byKey(const ValueKey('report-quick-preview')),
         findsOneWidget);
     // #496 — the DE fixture workspace resolves the document language to
-    // German: the member's self-service agreement is a Finanzvereinbarung.
-    expect(find.textContaining(RegExp('finanzvereinbarung', caseSensitive: false)), findsWidgets);
+    // German: nothing is agreed with this member, so the document is a Preisübersicht.
+    expect(find.textContaining(RegExp('preisübersicht', caseSensitive: false)), findsWidgets);
   });
 }
