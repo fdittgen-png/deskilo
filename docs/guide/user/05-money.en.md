@@ -764,6 +764,7 @@ The space rents its premises, and you want the rent and charges it owes recorded
 - After notice, the scheduled amounts stop at the day the lease ends. Occurrences already presented are kept.
 - A settlement deducts the advances paid in the period: a balance is owed on the day you chose, a surplus is recorded as a credit. A period is settled once.
 - Recording the lease needs **Record the premises lease**; the space must have **Premises lease** switched on.
+- **How the rent is spread** on a running lease says which rule divides the rent between your rooms, or that no rule does, that two rules claim it, or that the bill itself names the place. It is read from the newest approved bill linked to the rent. Tap it to open the rule, if you may change rules. You see the line if you may read the lease and the cost figures. More in the [Owner guide](help:user.invoicing.bi-costs).
 
 **See also:** [Rent commitments and the bills that meet them](help:user.money.purchases.commitments) · [Suppliers](help:user.money.suppliers.balance)
 

@@ -764,6 +764,7 @@ L'espace loue ses locaux, et vous voulez enregistrer une seule fois le loyer et 
 - Après le congé, les montants programmés s'arrêtent au jour de fin du bail. Les échéances déjà présentées sont conservées.
 - Une régularisation déduit les provisions payées sur la période : un solde est dû au jour choisi, un excédent est enregistré comme crédit. Une période n'est régularisée qu'une fois.
 - Enregistrer le bail demande **Enregistrer le bail des locaux** ; l'espace doit avoir activé **Bail des locaux**.
+- **Répartition du loyer**, sur un bail en cours, dit quelle règle partage le loyer entre vos salles, ou qu'aucune ne le fait, que deux règles le visent, ou que la facture nomme elle-même le lieu. C'est lu sur la dernière facture approuvée liée au loyer. Touchez la ligne pour ouvrir la règle, si vous pouvez modifier les règles. Vous voyez la ligne si vous pouvez lire le bail et les chiffres des coûts. Plus dans le [guide du propriétaire](help:user.invoicing.bi-costs).
 
 **Voir aussi:** [Les échéances de loyer et les factures qui les règlent](help:user.money.purchases.commitments) · [Soldes des fournisseurs](help:user.money.suppliers.balance)
 
