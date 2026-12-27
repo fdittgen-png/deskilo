@@ -175,7 +175,7 @@ void main() {
     'a practitioner\'s hours come back in the sheet and a removed exception is gone once saved',
     (tester) async {
       final resources = await _pump(tester);
-      final held = await resources.savePractitioner(
+      final saved = await resources.savePractitioner(
         'ws-1',
         PractitionerDraft(
           displayName: 'Tom',
@@ -195,7 +195,7 @@ void main() {
           .invalidate(sessionPractitionersProvider('ws-1'));
       await tester.pumpAndSettle();
 
-      await _tap(tester, _key('session-practitioner-open-${held.id}'));
+      await _tap(tester, _key('session-practitioner-open-$saved'));
       expect(_key('practitioner-hours-0'), findsOneWidget);
       expect(_key('practitioner-exception-0'), findsOneWidget);
       await _tap(tester, _key('practitioner-exception-0-remove'));

@@ -6,6 +6,7 @@ import '../../../core/i18n/format_controller.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/time/business_calendar.dart';
+import '../../../core/ui/form_choice_controls.dart';
 import '../../../core/ui/kit/status_chip.dart';
 import '../../../core/ui/open_modal.dart';
 import '../../../l10n/app_localizations.dart';
@@ -62,6 +63,9 @@ Future<bool> confirmEntryRemoval(
 /// What the person answers before an entry is taken out: to take it out, or to look at its booking first.
 enum _Removal { remove, booking }
 
+/// The tick that puts an entry on an invoice: whether it is [ticked], what a press does, and the [reason] it has none.
+typedef ProjectEntryTick = ({bool ticked, String? reason, ValueChanged<bool> onChanged});
+
 /// One entry of the open project: what it is, when, what it comes to and who does it (a person on the team: the name and
 /// the role), how far a time or a sale is, and what can be done with it: review the documents made from it, or, while none was made, log it as time,
 /// make its drafts or remove it; say that an event was done and who is to do it; order from a supplier on the team. An
@@ -73,7 +77,11 @@ class ProjectEntryCard extends ConsumerWidget {
     required this.actions,
     required this.people,
     this.supplier,
+    this.tick,
   });
+
+  /// The tick before the entry; null where no work is chosen.
+  final ProjectEntryTick? tick;
 
   final ProjectEntry entry;
   final ProjectEntryActions actions;
@@ -93,6 +101,7 @@ class ProjectEntryCard extends ConsumerWidget {
       child: Column(
         children: [
           ListTile(
+            leading: _tickBox(l10n),
             title: Text(
               e.kind == ProjectKind.partner
                   ? people.nameOf(e.worker) ?? supplier ?? projectKindName(l10n, e.kind)
@@ -175,6 +184,19 @@ class ProjectEntryCard extends ConsumerWidget {
         ],
       ),
     );
+  }
+
+  /// The box of the [tick]; one that cannot be ticked says why to who points at it, holds it or hears the page.
+  Widget? _tickBox(AppLocalizations l10n) {
+    final tick = this.tick;
+    if (tick == null) return null;
+    final box = AppCheckbox(
+      key: ValueKey('project-entry-tick-${entry.id}'),
+      semanticLabel: projectEntryName(l10n, entry),
+      value: tick.ticked && tick.reason == null,
+      onChanged: tick.reason == null ? tick.onChanged : null,
+    );
+    return tick.reason == null ? box : Tooltip(message: tick.reason, child: box);
   }
 
   /// The colour of the word that says how far a time or a sale is.

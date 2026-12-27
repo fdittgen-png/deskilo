@@ -1142,7 +1142,7 @@ Un fournisseur a des contacts, chacun avec un rôle, et l’un d’eux est son c
 
 Choisissez **Voir les dettes fournisseur** pour consulter ses factures et les montants restants. Utilisez **Charger plus** si proposé. Si le solde ou la liste est indisponible, réessayez au lieu de le considérer comme nul. La fonction Achats doit être activée et vous devez pouvoir voir les finances ou gérer les achats.
 
-Un fournisseur qui est aussi l'un de vos membres ou clients facturés (un enseignant qui vous vend des tapis, une entreprise que vous facturez et qui répare vos lampes) peut leur être lié comme la même personne : sur la fiche du fournisseur, choisissez **Lier à un membre ou un client** puis le membre ou le client ; celui qui porte le nom du fournisseur est proposé en premier. La fiche indique alors **Aussi membre** ou **Aussi client facturé**, et la fiche du membre ou du client **Aussi fournisseur**. Le lien ne déplace aucun argent : ce que vous devez au fournisseur et ce que la personne vous doit restent deux montants séparés. Lier et délier demandent les droits sur les achats et les clients facturés ; si quelqu'un a modifié le lien entre-temps, vous en êtes averti et le lien est affiché tel qu'il est maintenant.
+Un fournisseur qui est aussi l'un de vos membres ou clients facturés (un enseignant qui vous vend des tapis, une entreprise que vous facturez et qui répare vos lampes) peut leur être lié comme la même personne : sur la fiche du fournisseur, choisissez **Lier à un membre ou un client** puis le membre ou le client ; celui qui porte le nom du fournisseur est proposé en premier. La fiche indique alors **Aussi membre** ou **Aussi client facturé**, et la fiche du membre ou du client **Aussi fournisseur**. Le lien ne déplace aucun argent : ce que vous devez au fournisseur et ce que la personne vous doit restent deux montants séparés. Lier et délier demandent les droits sur les achats et les clients facturés ; si quelqu'un a modifié le lien entre-temps, vous en êtes averti et le lien est affiché tel qu'il est maintenant. Avant qu'un fournisseur lié soit archivé, la tâche nomme les autres rôles que garde la personne ; voir [Rôles ici](help:user.members.roles-here).
 
 Un fournisseur ou un enseignant qui a sa propre entreprise sur DesKilo peut aussi être lié à cette entreprise, avec son accord. Sa fiche l’affiche alors sous **Entreprise liée** : voir [Travailler avec une entreprise liée](help:user.money.customers.link).
 
@@ -1157,7 +1157,7 @@ Ouvrez **Ventes et encaissements** puis **Clients facturés**. C'est ici que vou
 
 Choisissez **Ajouter un client** et indiquez une société ou un nom, l'adresse postale, le pays (n'importe quel pays, choisi dans une liste dans votre langue ; si le pays a une liste de régions, la région y est choisie aussi), le numéro de TVA et une adresse e-mail pour la facture. Un nouveau client commence avec votre propre pays, et seul le nom est obligatoire : ce qu'il faut de plus à une facture est demandé quand vous la faites. Avec **Vérification du numéro de TVA (VIES)** activée, **Rechercher par numéro de TVA** interroge le registre de l'UE et remplit le nom et l'adresse qu'il détient ; vous les vérifiez et pouvez les modifier avant d'enregistrer. Un numéro saisi à la main n'est contrôlé que dans sa forme. **Facturé comme** (entreprise ou particulier) détermine les mentions légales et le traitement de la taxe ; seule une personne autorisée à émettre des factures peut le modifier. Choisissez un client pour ouvrir sa fiche, puis **Modifier** pour le changer. Si quelqu'un d'autre l'a modifié depuis votre ouverture, rien n'est enregistré et il vous est demandé de le rouvrir. Si la liste ne peut pas être lue, réessayez plutôt que de la croire vide. Modifier un client ne réécrit jamais une facture déjà émise : chacune garde le nom et l'adresse avec lesquels elle a été émise.
 
-Un client ajouté par erreur n'est jamais supprimé : ouvrez-le et choisissez **Archiver**. Après une question, il est marqué **Archivé** et n'est plus proposé pour un nouveau devis, une nouvelle prestation ou une nouvelle facture ; les documents déjà faits le nomment toujours, et **Reprendre** le propose de nouveau. Un membre qui a choisi une identité de facturation apparaît dans la même liste, marqué **Membre** ; son identité de facturation se modifie avec le membre, elle ne s'archive pas ici. Qui peut seulement lire les clients ouvre chacun et en lit tous les champs.
+Un client ajouté par erreur n'est jamais supprimé : ouvrez-le et choisissez **Archiver**. Après une question, il est marqué **Archivé** et n'est plus proposé pour un nouveau devis, une nouvelle prestation ou une nouvelle facture ; les documents déjà faits le nomment toujours, et **Reprendre** le propose de nouveau. Un membre qui a choisi une identité de facturation apparaît dans la même liste, marqué **Membre** ; son identité de facturation se modifie avec le membre, elle ne s'archive pas ici. Qui peut seulement lire les clients ouvre chacun et en lit tous les champs. Avant cela, la tâche nomme les autres rôles que garde la personne ; voir [Rôles ici](help:user.members.roles-here).
 
 **Un client devient membre.** Ouvrez le client et choisissez **En faire un membre** (il vous faut le droit de gérer les clients et celui de gérer les membres) : il apparaît parmi les membres, et son numéro, ses factures, ses cartes et ses réservations restent. Si quelqu’un a accès à ses factures, la page demande si cet accès reste ou prend fin ; il n’est pas possible d’y revenir en arrière.
 
@@ -1613,6 +1613,29 @@ Une entreprise liée et vous avez chacune votre propre document de la même comm
 - **Dans la démo,** avec le regard **Le propriétaire**, Kessler Conseil demande de modifier un bon de commande de l’Atelier du Marché, celui dont le numéro finit par 0007 : 16 coussins de méditation (« Meditation cushion ») au lieu de 20, et une semaine plus tard.
 
 **Voir aussi:** [Quand les deux documents diffèrent](help:user.money.orders.differ) · [Reprendre automatiquement ce qu’une entreprise liée envoie](help:user.money.orders.automatic) · [Envoyé par des entreprises liées](help:user.money.orders.received)
+
+<!-- anchor: user.money.orders.shipment -->
+### Quand un fournisseur lié expédie
+
+**Public:** Administrateur·rice · Propriétaire
+
+Un fournisseur lié indique quel jour il expédie votre commande et ce qu’il a déjà expédié. Vous lisez les deux sur votre bon de commande. Seul compte comme reçu ce que vous enregistrez vous-même.
+
+**Étapes**
+
+1. Ouvrez la commande dans [Bons de commande](app:/money/purchase-orders). Au-dessus des lignes figurent le jour pour lequel vous souhaitez la marchandise et celui où le fournisseur annonce l’expédition. Une ligne expédiée un autre jour a sa propre phrase.
+2. Sous **En route**, vous lisez chaque livraison : le jour de l’expédition, combien de quelle ligne, le transporteur et le numéro de suivi. Le symbole à côté du numéro le copie.
+3. Une fois la marchandise arrivée, choisissez **Enregistrer une réception**. Le formulaire commence par les quantités qui sont en route. Vérifiez-les avec ce qui est arrivé et corrigez ce qui diffère.
+
+**Bon à savoir**
+
+- **Rien ne se fait tout seul.** Ce que le fournisseur indique ne change ni votre commande ni votre stock.
+- **Quand tout est arrivé.** Les livraisons restent sur la commande, désormais sous **Ce qui a été expédié**.
+- **Marchandise renvoyée.** La livraison avec laquelle elle est venue dit combien en a été renvoyé.
+- **Quand le fournisseur, c’est vous.** Ouvrez la commande dans [Commandes clients](app:/money/orders), choisissez **Fixer les dates d'expédition** et saisissez chaque livraison avec **Livrer**. **Transporteur et numéro de suivi**, sur la livraison, reçoit le numéro dès que vous l’avez. Le client lié lit les trois, et les formulaires le disent avec son nom.
+- **Dans la démo,** avec le regard **Le propriétaire**, le bon de commande dont le numéro finit par 0009 a trois rouleaux de massage sur cinq (« Foam roller ») en route.
+
+**Voir aussi:** [Enregistrer une livraison](help:user.money.purchases.delivery) · [Livrer les marchandises à part de la facture](help:user.money.goods-delivery) · [Quand une commande commune change](help:user.money.orders.changes)
 
 <!-- anchor: user.money.orders.wish -->
 ### Demander à un fournisseur de modifier une commande

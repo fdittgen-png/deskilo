@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import 'package:flutter/foundation.dart' show kIsWeb;
+import 'package:http/http.dart' as http;
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../core/backend/auth_callback_dispatch.dart';
@@ -10,6 +11,7 @@ import '../core/backend/backend_settings.dart';
 import '../core/backend/callback_history.dart';
 import '../core/backend/installation_auth_storage.dart';
 import '../core/backend/native_federation_flow.dart';
+import '../core/backend/own_writes.dart';
 import '../core/cache/cache_scope.dart';
 
 /// One-time async bootstrap before runApp (Sparkilo pattern).
@@ -106,6 +108,7 @@ Future<void> _initializeSupabase({
     Supabase.initialize(
       url: url,
       publishableKey: key,
+      httpClient: OwnWritesClient(http.Client()),
       authOptions: FlutterAuthClientOptions(
         detectSessionInUriPredicate: dispatch.call,
         pkceAsyncStorage: InstallationPkceStorage(secrets, origin),

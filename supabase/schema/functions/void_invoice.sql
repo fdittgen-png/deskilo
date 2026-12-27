@@ -18,6 +18,8 @@ begin
     v_actor := public.issuing_member(null);
   end if;
   v_actor := public.issuing_member(v_invoice.workspace_id);
+  -- the pair of an order shared with a linked business comes before everything else that is held
+  perform public.interworkspace_hold_source(v_invoice.workspace_id, 'invoice', p_invoice_id);
   perform pg_advisory_xact_lock(hashtext(v_invoice.workspace_id::text));
   select * into v_invoice from public.invoices where id = p_invoice_id for update;
   if exists (select 1 from public.invoice_matches

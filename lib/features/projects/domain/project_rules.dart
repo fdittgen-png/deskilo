@@ -107,6 +107,13 @@ ExactDecimal projectEntryTotal(ProjectEntry entry, ExactDecimal price, int digit
       _ => price,
     };
 
+/// What [entry] comes to at [price] in the smallest unit of a currency with [digits] decimals, as the server adds it up.
+int projectEntryMinor(ProjectEntry entry, ExactDecimal price, int digits) => switch ((entry.kind, entry.quantity)) {
+  (ProjectKind.time, _) => projectTimeMinor(price, entry.minutes, digits),
+  (_, final quantity?) => projectMinorOf(price, digits, count: quantity.units, parts: quantity.denominator),
+  _ => projectMinorOf(price, digits, count: BigInt.one, parts: BigInt.one),
+};
+
 /// The hourly rates already used on [entries], one per kind of work (the
 /// newest entry's): offered again when time is logged.
 List<ProjectEntry> projectRates(List<ProjectEntry> entries) => {

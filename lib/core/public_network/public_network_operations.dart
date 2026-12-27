@@ -63,6 +63,7 @@ const Map<String, PublicSchema> publicNetworkSchemas = {
       'kinds': PublicField(PublicFieldType.stringList, maxItems: 10),
       'services': PublicField(PublicFieldType.array, schema: 'PublicService', maxItems: 12),
       'takes_inquiries': PublicField(PublicFieldType.boolean),
+      'test': PublicField(PublicFieldType.boolean),
       'amenities': PublicField(PublicFieldType.stringList, values: ['wifi', 'meeting_room', 'kitchen', 'printer', 'parking', 'bike_parking'], maxItems: 6),
       'accessibility': PublicField(PublicFieldType.stringList, values: ['step_free_entrance', 'accessible_toilet', 'lift'], maxItems: 3),
       'opening_hours': PublicField(PublicFieldType.object, schema: 'PublicOpeningHours'),
@@ -293,6 +294,26 @@ abstract final class PublicNetworkOperations {
     baseline: true,
   );
 
+  /// List the published workspace cards of one installation without the test side of a business whose real side is published; a test business that stands alone comes last. The filters are those of directory.workspaces.search.
+  static const directoryWorkspacesListed = PublicOperationSpec(
+    id: 'directory.workspaces.listed',
+    surface: PublicSurface.public,
+    principal: PublicPrincipal.anonymous,
+    authority: PublicAuthority.none,
+    mutation: PublicMutation.read,
+    features: ['publicListings'],
+    rpc: 'public_workspace_listing',
+    select: ['workspace_id', 'name', 'document', 'updated_at'],
+    order: ['document->test.asc.nullsfirst', 'name.asc', 'workspace_id.asc'],
+    pageSize: 25,
+    timeoutSeconds: 12,
+    params: {},
+    output: 'PublicWorkspaceCard',
+    cardinality: PublicCardinality.many,
+    versions: [1],
+    requires: [],
+  );
+
   /// Ask one published business whether a resource type is available for a party in an interval: one status, the host's own clock and time zone, and its offers. Reserves nothing.
   static const directoryAvailabilityRead = PublicOperationSpec(
     id: 'directory.availability.read',
@@ -405,6 +426,7 @@ const Map<String, PublicOperationSpec> publicNetworkOperations = {
   'directory.sources.list': PublicNetworkOperations.directorySourcesList,
   'directory.workspaces.search': PublicNetworkOperations.directoryWorkspacesSearch,
   'directory.workspaces.detail': PublicNetworkOperations.directoryWorkspacesDetail,
+  'directory.workspaces.listed': PublicNetworkOperations.directoryWorkspacesListed,
   'directory.availability.read': PublicNetworkOperations.directoryAvailabilityRead,
   'publication.page.read': PublicNetworkOperations.publicationPageRead,
   'publication.page.save': PublicNetworkOperations.publicationPageSave,

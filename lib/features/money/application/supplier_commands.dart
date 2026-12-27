@@ -7,7 +7,10 @@ import 'package:deskilo_accounting_interchange/deskilo_accounting_interchange.da
 
 import '../../../core/data/app_failure_from.dart';
 import '../../../core/failure/app_failure.dart';
+import '../../../core/trace/refusal_text.dart';
+import '../../../core/trace/trace_logger.dart';
 import '../domain/linked_details.dart';
+import '../domain/supplier_party_link.dart';
 
 /// Why the details of a linked business were not taken over in a supplier.
 enum TakeDetailsRefusalKind {
@@ -70,6 +73,18 @@ class SupplierCommands {
   /// #3855 -- links [supplierId] to the member [memberId] as the same person, over the link seen ([expectedPersonId]).
   Future<void> linkToMember(String supplierId, String memberId, {String? expectedPersonId}) =>
       _repository.linkToMember(supplierId, memberId, expectedPersonId: expectedPersonId);
+
+  /// Links the supplier just made, by the id its save answered, to its person: whether it went through and, where the
+  /// server refused it, why. Sent again, the same link changes nothing; one to somebody else is never written over.
+  Future<({bool linked, SupplierPartyLinkProblem? problem})> linkNew(String supplierId, String memberId) async {
+    try {
+      await linkToMember(supplierId, memberId);
+      return (linked: true, problem: null);
+    } on Object catch (e, st) {
+      TraceLogger.instance.log(TraceLevel.warn, 'money', 'new supplier not linked', error: e, stackTrace: st);
+      return (linked: false, problem: supplierPartyLinkProblemOf(refusalCodeOf(e).code));
+    }
+  }
 
   /// Unlinks [supplierId] from its person, over the link seen.
   Future<void> unlinkMember(String supplierId, String expectedPersonId) =>

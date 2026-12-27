@@ -8,6 +8,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/i18n/format_controller.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/time/clock.dart';
+import '../../../core/ui/kit/test_mark.dart';
 import '../../../core/ui/me_kit/me_entry.dart';
 import '../../../core/ui/me_kit/me_says.dart';
 import '../../../core/ui/me_kit/me_tokens.dart';
@@ -75,6 +76,7 @@ class AvailabilityAnswers extends ConsumerWidget {
       title: host?.name ?? offer.source,
       hue: host == null ? null : placeHueOf(context, host),
       face: host == null ? null : PlaceFace(host, keys: 'availability-offer-${host.id}', size: MeLayout.faceSize),
+      corner: (host?.isTest ?? false) ? const TestMark() : null,
       lines: [
         Text(price, style: text.labelLarge?.copyWith(color: MeTokens.of(context).text)),
         if (cheapest) MeSignLine(Icons.sell_outlined, child: Text(l.availabilitySearchCheapest)),
@@ -94,6 +96,7 @@ class AvailabilityAnswers extends ConsumerWidget {
   Widget _answer(BuildContext context, HostResult answer, PublicWorkspace? host) => MeEntry(
     key: ValueKey('availability-host-${answer.workspaceId}'),
     title: host?.name ?? answer.source,
+    corner: (host?.isTest ?? false) ? const TestMark() : null,
     hue: host == null ? null : placeHueOf(context, host),
     standing: switch (answer.outcome) {
       HostOutcome.available || HostOutcome.indicative => MeStanding.settled,

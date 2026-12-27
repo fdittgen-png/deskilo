@@ -487,7 +487,7 @@ Eine freie Lehrkraft liest hier, was ihre Stunden eines Monats eingebracht haben
 
 Ein Konto kann zu vielen Spaces gehören. Jeder Space gibt Ihnen dort ein Profil: Ihre Rolle und Ihre eigenen Daten. Die Profilliste zeigt alle und entscheidet, mit welchem die App sich öffnet.
 
-![](assets/help/images/user-profile-profiles--row.de.b8fa17aa9.jpg)
+![](assets/help/images/user-profile-profiles--row.de.b7202cc01.jpg)
 
 **Schritte**
 
@@ -499,7 +499,7 @@ Ein Konto kann zu vielen Spaces gehören. Jeder Space gibt Ihnen dort ein Profil
 
 **Gut zu wissen**
 
-- Ein Space mit Testzwilling zeigt eine Zeile, die sich in zwei Auswahlmöglichkeiten öffnet: **Test — zum Ausprobieren** und **Echt — die Rechnungen sind geschuldet**. Tippen Sie auf die gewünschte; das Häkchen folgt.
+- Ein Space mit Testzwilling zeigt eine Zeile, die sich in zwei Auswahlmöglichkeiten öffnet: **Testbetrieb** und **Echter Betrieb**. Tippen Sie auf die gewünschte; das Häkchen folgt.
 - Alles, was Sie in der App sehen, gehört zum aktiven Space.
 - Ihr Konto, Ihr Foto und Ihre Sprache gehören nicht zu einem Profil: Sie liegen in Ich und sind überall gleich.
 
@@ -583,7 +583,7 @@ Sie öffnen den Raum und möchten zuerst sehen, was auf Sie wartet, dann die Zah
 
 Sie öffnen einen Space und wissen nicht, was Sie zuerst tun sollen. Die Karte **Erste Schritte** nennt Ihnen einen nächsten Schritt, und kurze Tipps erklären jeden Bildschirm.
 
-![](assets/help/images/user-start-get-started--card.de.b8fa17aa9.jpg)
+![](assets/help/images/user-start-get-started--card.de.b7202cc01.jpg)
 
 **Schritte**
 
@@ -606,9 +606,9 @@ Sie öffnen einen Space und wissen nicht, was Sie zuerst tun sollen. Die Karte *
 
 Der Einrichtungsassistent führt Ihr Unternehmen zu seinem ersten Ziel, zum Beispiel der ersten Rechnung, der ersten Buchung oder dem ersten Angebot. Davor stehen höchstens zwei Schritte. Alles andere kann warten.
 
-![](assets/help/images/user-start-guide-goal.de.b52c27427.jpg)
+![](assets/help/images/user-start-guide-goal.de.b7202cc01.jpg)
 
-![](assets/help/images/user-start-guide-goal--wide.de.b52c27427.jpg)
+![](assets/help/images/user-start-guide-goal--wide.de.b7202cc01.jpg)
 
 **Schritte**
 
@@ -1768,6 +1768,7 @@ Sie möchten Betriebe finden, die sich selbst veröffentlichen, und deren Gastge
 - Wenn Sie jemandem schreiben oder um Aufnahme bitten, verbindet Sie die App zuerst mit dem Server dieses Betriebs und fragt Sie, bevor etwas gesendet wird.
 - Ihre Nachrichten mit Personen auf anderen Servern erscheinen in [Nachrichten](help:user.collaborate.messages); verwalten Sie diese Server in [Privatsphäre und Konto](app:/me/account) unter **Verbundene Server**.
 - Inhaber veröffentlichen ihre Seite in ihren Einstellungen.
+- Ein Testbetrieb trägt das Zeichen **Test**: Dort wird nichts wirklich gebucht oder berechnet. Ein Betrieb, der zusammen mit seiner Testseite veröffentlicht ist, erscheint einmal, als der echte.
 
 **Siehe auch:** [Einen Workspace finden](help:user.start.find) · [Eine Unterhaltung oder eine Gruppe beginnen](help:user.collaborate.messages-new)
 
@@ -2306,7 +2307,7 @@ Sie möchten wissen, wer was über Sie lesen kann und wer tatsächlich nachgeseh
 **Schritte**
 
 1. Öffnen Sie [Datenschutz & Daten](app:/privacy).
-2. Tippen Sie auf **Wer meine Daten sehen kann**.
+2. Tippen Sie auf **Wer meine Daten sehen kann**. Gehören Sie zu mehreren Betrieben, öffnen Sie **Datenschutz & Daten** aus Ich und wählen Sie dort zuerst den Betrieb: Die Übersicht nennt ihn und gilt für ihn, egal welcher geöffnet ist.
 3. Lesen Sie die Regel für jede Kategorie, die Personen, die sie heute nennt, und **Wer auf Ihre Daten zugegriffen hat**.
 
 **Gut zu wissen**
@@ -2428,6 +2429,8 @@ Sie möchten einen Workspace verlassen und Ihre Daten löschen lassen.
 **Gut zu wissen**
 
 - Es storniert Ihre offenen Buchungen und schwärzt Ihre Nachrichten in diesem Bereich. Ihr Profil wird geleert, wenn dies Ihr letzter Space ist; vergangene Buchungen bleiben als Belegungsnachweis des Bereichs.
+- Gehören Sie zu mehreren Betrieben und verlassen einen, der nicht geöffnet ist, bleiben Sie angemeldet und in dem Betrieb, den Sie geöffnet haben. Verlassen Sie den geöffneten oder Ihren einzigen, werden Sie abgemeldet.
+- Was dieses Gerät von dem verlassenen Betrieb behalten hat, geht mit, auch eine laufende Zeitmessung und noch nicht gespeicherte Zeiten. Speichern Sie sie vorher, wenn der Betrieb sie haben soll.
 - Buchhaltungsunterlagen bleiben für die gesetzliche Aufbewahrungsfrist erhalten, mit Kennung und nicht mit Namen.
 - Die Zeile ist immer da, ob der Datenexport an ist oder nicht. **Löschen** wird erst angeboten, wenn das Bestätigungswort genau eingegeben ist; ein falsches Wort sendet nichts. Bearbeitet Ihr Workspace Datenanfragen selbst, werden Sie gebeten, stattdessen eine Rechteanfrage zu stellen. Für einen Inhaber ist die Zeile ausgegraut; er muss den Workspace zuvor übergeben, unter Mitinhaberschaft.
 
@@ -3656,7 +3659,7 @@ Ein Lieferant hat Kontakte mit je einer Rolle, einer davon ist sein bevorzugter 
 
 Wählen Sie **Lieferantenverbindlichkeiten anzeigen**, um dessen Rechnungen und Restbeträge zu sehen. Nutzen Sie **Mehr laden**, wenn angeboten. Ist der Saldo oder die Liste nicht verfügbar, versuchen Sie es erneut, statt null anzunehmen. Einkäufe muss aktiviert sein; Sie brauchen die Berechtigung, Finanzen einzusehen oder Einkäufe zu verwalten.
 
-Ein Lieferant, der auch eines Ihrer Mitglieder oder einer Ihrer Rechnungskunden ist (eine Lehrkraft, die Ihnen Matten verkauft, ein Unternehmen, dem Sie Rechnungen stellen und das Ihre Lampen repariert), kann damit als dieselbe Person verknüpft werden: Wählen Sie im Lieferantendatensatz **Mit Mitglied oder Kunde verknüpfen** und dann das Mitglied oder den Kunden; wer den Namen des Lieferanten trägt, steht zuerst. Der Datensatz zeigt dann **Auch Mitglied** oder **Auch Rechnungskunde**, der Datensatz des Mitglieds oder Kunden **Auch Lieferant**. Die Verknüpfung bewegt kein Geld: Was Sie dem Lieferanten schulden und was die Person Ihnen schuldet, bleiben zwei getrennte Beträge. Verknüpfen und Trennen brauchen die Rechte für Einkauf und Rechnungskunden; hat jemand die Verknüpfung inzwischen geändert, erfahren Sie es und sehen sie so, wie sie jetzt ist.
+Ein Lieferant, der auch eines Ihrer Mitglieder oder einer Ihrer Rechnungskunden ist (eine Lehrkraft, die Ihnen Matten verkauft, ein Unternehmen, dem Sie Rechnungen stellen und das Ihre Lampen repariert), kann damit als dieselbe Person verknüpft werden: Wählen Sie im Lieferantendatensatz **Mit Mitglied oder Kunde verknüpfen** und dann das Mitglied oder den Kunden; wer den Namen des Lieferanten trägt, steht zuerst. Der Datensatz zeigt dann **Auch Mitglied** oder **Auch Rechnungskunde**, der Datensatz des Mitglieds oder Kunden **Auch Lieferant**. Die Verknüpfung bewegt kein Geld: Was Sie dem Lieferanten schulden und was die Person Ihnen schuldet, bleiben zwei getrennte Beträge. Verknüpfen und Trennen brauchen die Rechte für Einkauf und Rechnungskunden; hat jemand die Verknüpfung inzwischen geändert, erfahren Sie es und sehen sie so, wie sie jetzt ist. Bevor ein verknüpfter Lieferant archiviert wird, nennt die Aufgabe die anderen Rollen, die die Person behält; siehe [Rollen hier](help:user.members.roles-here).
 
 Ein Lieferant oder eine Lehrkraft mit eigenem Unternehmen bei DesKilo kann auch mit diesem Unternehmen verknüpft werden, mit dessen Zustimmung. Der Datensatz oder das Blatt der Lehrkraft zeigt es dann unter **Verknüpftes Unternehmen**: siehe [Mit einem verknüpften Unternehmen arbeiten](help:user.money.customers.link).
 
@@ -3670,7 +3673,7 @@ Ist die Verknüpfung einer Lehrkraft mit ihrem Unternehmen bestätigt, können S
 
 Wählen Sie **Kunden hinzufügen** und geben Sie eine Firma oder einen Namen, die Anschrift, das Land (jedes Land, aus einer Liste in Ihrer Sprache gewählt; hat das Land eine Liste von Regionen, wird auch die Region daraus gewählt), die USt-IdNr. und eine E-Mail-Adresse für die Rechnung an. Ein neuer Kunde beginnt mit Ihrem eigenen Land, und nur der Name ist Pflicht: Was eine Rechnung darüber hinaus braucht, wird beim Erstellen der Rechnung gefragt. Ist **USt-IdNr.-Prüfung (VIES)** eingeschaltet, fragt **Mit der USt-IdNr. suchen** das Register der EU und trägt Namen und Anschrift ein, die es hat; Sie prüfen sie und können sie vor dem Speichern ändern. Eine selbst eingetippte Nummer wird nur auf ihre Form geprüft. **Abgerechnet als** (Unternehmen oder Privatperson) bestimmt die Pflichtangaben und die steuerliche Behandlung; nur wer Rechnungen ausstellen darf, kann es ändern. Wählen Sie einen Kunden, um seinen Datensatz zu öffnen, und dann **Bearbeiten**, um ihn zu ändern. Hat jemand anderes den Kunden seit dem Öffnen geändert, wird nichts gespeichert und Sie öffnen ihn erneut. Lässt sich die Liste nicht lesen, versuchen Sie es erneut, statt sie für leer zu halten. Eine Änderung schreibt nie eine bereits ausgestellte Rechnung um: Jede behält Namen und Anschrift, mit denen sie ausgestellt wurde.
 
-Ein versehentlich angelegter Kunde wird nie gelöscht: Öffnen Sie ihn und wählen Sie **Archivieren**. Nach einer Rückfrage ist er als **Archiviert** markiert und wird für kein neues Angebot, keinen neuen Auftrag und keine neue Rechnung mehr angeboten; bereits erstellte Dokumente nennen ihn weiter, und **Zurückholen** bietet ihn wieder an. Ein Mitglied, das eine Rechnungsidentität gewählt hat, steht in derselben Liste, markiert als **Mitglied**; seine Rechnungsidentität wird beim Mitglied geändert, nicht hier archiviert. Wer die Kunden nur lesen darf, öffnet jeden und liest alle Felder.
+Ein versehentlich angelegter Kunde wird nie gelöscht: Öffnen Sie ihn und wählen Sie **Archivieren**. Nach einer Rückfrage ist er als **Archiviert** markiert und wird für kein neues Angebot, keinen neuen Auftrag und keine neue Rechnung mehr angeboten; bereits erstellte Dokumente nennen ihn weiter, und **Zurückholen** bietet ihn wieder an. Ein Mitglied, das eine Rechnungsidentität gewählt hat, steht in derselben Liste, markiert als **Mitglied**; seine Rechnungsidentität wird beim Mitglied geändert, nicht hier archiviert. Wer die Kunden nur lesen darf, öffnet jeden und liest alle Felder. Vorher nennt die Aufgabe die anderen Rollen, die die Person behält; siehe [Rollen hier](help:user.members.roles-here).
 
 **Ein Kunde wird Mitglied.** Öffnen Sie den Kunden und wählen Sie **Zum Mitglied machen** (dafür brauchen Sie das Recht, Kunden zu verwalten, und das Recht, Mitglieder zu verwalten): Er erscheint unter den Mitgliedern, und Nummer, Rechnungen, Karten und Buchungen bleiben. Hat jemand Zugang zu seinen Rechnungen, fragt die Seite, ob dieser Zugang bleibt oder endet; der Schritt lässt sich dort nicht zurücknehmen.
 
@@ -4110,6 +4113,28 @@ Ein verbundener Betrieb und Sie haben jeweils ein eigenes Dokument derselben Bes
 - **In der Demo** bittet, mit dem Blick von **Inhaber**, Kessler Conseil um die Änderung einer Bestellung des Atelier du Marché, deren Nummer auf 0007 endet: 16 Meditationskissen („Meditation cushion“) statt 20, und eine Woche später.
 
 **Siehe auch:** [Wenn die beiden Dokumente voneinander abweichen](help:user.money.orders.differ) · [Von selbst übernehmen, was ein verbundener Betrieb sendet](help:user.money.orders.automatic) · [Von verbundenen Betrieben gesendet](help:user.money.orders.received)
+
+### Wenn ein verbundener Lieferant versendet
+
+**Zielgruppe:** Administrator:in · Inhaber
+
+Ein verbundener Lieferant sagt, an welchem Tag er Ihre Bestellung versendet und was er schon versendet hat. Beides lesen Sie auf Ihrer Bestellung. Als erhalten gilt nur, was Sie selbst erfassen.
+
+**Schritte**
+
+1. Öffnen Sie die Bestellung unter [Bestellungen](app:/money/purchase-orders). Über den Positionen stehen der Tag, bis zu dem Sie die Ware wünschen, und der Tag, an dem der Lieferant nach eigener Angabe versendet. Eine Position, die an einem anderen Tag versendet wird, hat einen eigenen Satz.
+2. Unter **Unterwegs** lesen Sie jede Lieferung: den Tag des Versands, wie viel von welcher Position, den Transporteur und die Sendungsnummer. Das Symbol neben der Nummer kopiert sie.
+3. Ist die Ware da, wählen Sie **Wareneingang erfassen**. Das Formular beginnt mit den Mengen, die unterwegs sind. Prüfen Sie sie anhand der angekommenen Ware und berichtigen Sie, was abweicht.
+
+**Gut zu wissen**
+
+- **Nichts geschieht von selbst.** Was der Lieferant sagt, ändert weder Ihre Bestellung noch Ihren Bestand.
+- **Wenn alles angekommen ist.** Die Lieferungen bleiben auf der Bestellung, nun unter **Was versendet wurde**.
+- **Zurückgesendete Ware.** Die Lieferung, mit der sie kam, sagt, wie viel davon zurückgesendet wurde.
+- **Wenn Sie der Lieferant sind.** Öffnen Sie den Auftrag unter [Kundenaufträge](app:/money/orders), wählen Sie **Versandtermine festlegen** und tragen Sie jede Lieferung mit **Liefern** ein. **Transporteur und Sendungsnummer** an der Lieferung nimmt die Nummer auf, sobald Sie sie haben. Der verbundene Kunde liest alles drei, und die Formulare sagen es mit seinem Namen.
+- **In der Demo** sind, mit dem Blick von **Inhaber**, auf der Bestellung, deren Nummer auf 0009 endet, drei von fünf Schaumstoffrollen („Foam roller“) unterwegs.
+
+**Siehe auch:** [Eine Lieferung erfassen](help:user.money.purchases.delivery) · [Waren getrennt von der Rechnung liefern](help:user.money.goods-delivery) · [Wenn sich eine gemeinsame Bestellung ändert](help:user.money.orders.changes)
 
 ### Einen Lieferanten um eine Änderung bitten
 
@@ -5681,7 +5706,7 @@ Sie führen, wer Ihre Sitzungen gibt, welche Leistungen jede Person gibt und wan
 
 - Wählbar sind nur Leistungen, die als Sitzung angeboten werden: Gibt es keine, sagt es das Blatt.
 - Die öffentliche Seite zeigt eine Fachkraft erst, wenn sie selbst zugestimmt hat; ein geänderter Name oder Text fragt erneut.
-- Eine Fachkraft wird nie gelöscht: Nehmen Sie sie außer Betrieb und holen Sie sie aus der Liste zurück.
+- Eine Fachkraft wird nie gelöscht: Nehmen Sie sie außer Betrieb und holen Sie sie aus der Liste zurück. Vorher nennt die Aufgabe die anderen Rollen, die die Person behält; siehe [Rollen hier](help:user.members.roles-here).
 - **Konto** verknüpft die Person mit ihrer Mitgliedschaft: Öffnen Sie sie, tippen Sie auf **Ändern** und wählen Sie ein aktives Mitglied, das noch keine Fachkraft ist. Die Person findet dann die Stunden, die sie gibt, unter ihren eigenen und wird benachrichtigt; **Verknüpfung aufheben** beendet das, und für sie bestätigte Abrechnungen bleiben ihre. Es wird sofort geschrieben, nicht mit **Speichern**, und verlangt das Recht, die Leistungen zu verwalten, und das Recht, die Mitglieder zu verwalten.
 - Eine Lehrkraft mit eigenem Unternehmen in der App kann mit diesem verknüpft werden, mit dessen Zustimmung: Öffnen Sie die Lehrkraft und nutzen Sie **Verknüpftes Unternehmen** (zum Code siehe [Mit einem verknüpften Unternehmen arbeiten](help:user.money.customers.link)).
 
@@ -6076,7 +6101,7 @@ Ist die Funktion „Beschäftigte“ eingeschaltet, steht im Datensatz eines Mit
 
 - **Anstellungsbedingungen hinzufügen** ab einem Tag. Noch offene Bedingungen enden am Tag davor; das Formular sagt es, bevor du speicherst.
 - **Diese Bedingungen berichtigen**, wenn etwas falsch angegeben wurde.
-- **Beschäftigung beenden** mit ihrem letzten Tag. Bedingungen, die später beginnen würden, werden zurückgenommen; das Formular nennt sie.
+- **Beschäftigung beenden** mit ihrem letzten Tag. Bedingungen, die später beginnen würden, werden zurückgenommen; das Formular nennt sie. Vorher nennt die Aufgabe die anderen Rollen, die die Person behält; siehe [Rollen hier](help:user.members.roles-here).
 - **Bankkonto angeben** oder sagen, dass es keines mehr gibt. Ein Konto, das die Prüfung nicht besteht, bleibt und ist gekennzeichnet.
 
 Der Verlauf behält jede Fassung. Ein Betrag, den niemand angegeben hat, heißt „Betrag nicht angegeben“ und zählt nie als null. Hat jemand anderes die Beschäftigung geändert, während du geschrieben hast, sagt es das Formular, liest neu und behält deine Eingaben.
@@ -6693,6 +6718,7 @@ Wählen Sie **Ausstattung** und **Barrierefreiheit** nur für Angaben, die Sie b
 - Felder mit **Aus den Arbeitsbereichsangaben** folgen den eigenen Angaben des Workspace. **Arbeitsbereichsangaben verwenden** stellt sie wieder her, nachdem Sie sie geändert haben.
 - **Alle öffentlichen Daten auf die Arbeitsbereichsangaben zurücksetzen** ersetzt jedes Feld, das eine Entsprechung im Workspace hat.
 - Administratoren können selbst wählen, ob sie als öffentliche Administratoren angezeigt werden.
+- Die Seite eines Testbetriebs ist für alle Besucher mit **Test** gekennzeichnet. Solange auch die echte Seite veröffentlicht ist, führt Entdecken nur die echte auf; die Seite der Testseite öffnet sich weiter über ihre Adresse.
 
 **Siehe auch:** [Entdecken und das öffentliche Netzwerk](help:user.collaborate.discover)
 
@@ -7161,9 +7187,32 @@ Sie möchten alles über eine Person auf einer Seite haben: wer sie ist, was sie
 - Jede Einstellungszeile zeigt ihren aktuellen Wert, sodass Sie sie selten öffnen müssen, um die Antwort zu kennen.
 - Ihre eigene Seite ist kürzer: Niemand kann sich selbst Rechte geben.
 - Ist die Seite für Ihren Space nicht eingeschaltet, erscheinen dieselben Aktionen in einer Liste, wenn Sie auf die Zeile tippen.
-- Die Seite nennt auch die Lehrkraft und den Lieferanten, die die Person außerdem ist, wenn Sie die Lehrkräfte oder Lieferanten lesen dürfen; geht ein Mitglied, erfahren die Mitgliederverwalter, welche Rollen ohne es bleiben.
+- **Rollen hier** zeigt, was die Person für Ihren Betrieb ist, und lässt Sie eine Rolle hinzufügen; siehe [Rollen hier](help:user.members.roles-here). Geht ein Mitglied, erfahren die Mitgliederverwalter, welche Rollen ohne es bleiben.
 
 **Siehe auch:** [Die Aktionen des Mitglieds](help:user.members.actions) · [Rollen und Mit-Inhaber](help:user.roles.matrix)
+
+### Rollen hier
+
+**Zielgruppe:** Administrator:in · Inhaber
+
+Eine Person kann für Ihren Betrieb mehreres zugleich sein: Mitglied, Kundschaft, Lehrkraft, angestellt, Lieferant. Sie möchten alles zusammen sehen, eine Rolle hinzufügen, ohne den Namen erneut einzugeben, und eine beenden, ohne die anderen zu berühren.
+
+**Schritte**
+
+1. Öffnen Sie die [Mitgliederseite](help:user.members.page) oder den Datensatz eines [Rechnungskunden](help:user.money.customers.billing) und suchen Sie **Rollen hier**. Jede Rolle hat eine Zeile, mit ihren Daten, soweit bekannt; tippen Sie auf eine Zeile mit Pfeil, um den Datensatz zu öffnen.
+2. Um der Person eine weitere Rolle zu geben, wählen Sie sie unter **Rolle hinzufügen**. Das bekannte Formular öffnet sich, schon ausgefüllt und mit der Person verknüpft.
+3. Um eine Rolle zu beenden, gehen Sie dorthin, wo sie immer endete. Vorher nennt die Aufgabe die Rollen, die bleiben, und bei einer Lehrkraft, wie viele Kurse noch geplant sind.
+4. Kreuzen Sie in dieser Liste eine Rolle an, um sie ebenfalls heute zu beenden. Die Kästchen sind anfangs leer: Was Sie nicht ankreuzen, bleibt, wie es ist.
+
+**Gut zu wissen**
+
+- Sie sehen nur die Rollen, die Sie lesen dürfen. **Rolle hinzufügen** bietet nur an, was fehlt, eingeschaltet ist und von Ihnen vergeben werden darf.
+- Eine Rolle gibt keinen Zugang zum Space und kein Recht in der App.
+- Wer unterrichtet oder angestellt ist, ist zuerst Mitglied: Beides wird auf der Seite eines aktiven Mitglieds angeboten.
+- Lässt sich eine angekreuzte Rolle nicht beenden, wird sie genannt, und Sie können es erneut versuchen. Was schon beendet ist, bleibt beendet.
+- Verlässt ein Mitglied den Space, bleibt der Datensatz der Lehrkraft bestehen, ist aber nicht mehr verknüpft.
+
+**Siehe auch:** [Eine Mitgliedschaft beenden](help:user.members.leaving) · [Beschäftigung und Beschäftigte](help:user.members.employment)
 
 ### Die Aktionen des Mitglieds
 
@@ -7228,6 +7277,7 @@ Jemand verlässt Ihren Space. Sie beenden die Mitgliedschaft und entscheiden, ob
 
 **Gut zu wissen**
 
+- Vorher nennt die Aufgabe die anderen Rollen, die die Person behält; siehe [Rollen hier](help:user.members.roles-here).
 - Die Frage erscheint, wenn **Rechnungskunden** eingeschaltet ist und Sie sowohl die Mitglieder als auch die Rechnungskunden verwalten dürfen. Wer schon Kunde ist, bleibt es, und die Aufgabe sagt es. Ein Kunde hat keinen Zugang zum Space und kann nichts buchen.
 - Verlangt Ihr Space dafür eine Bestätigung, bleibt die Person bis zur Entscheidung Mitglied. Ihre Wahl wartet mit der Anfrage; wird die Anfrage abgelehnt, entfällt sie.
 - Sie können auch später entscheiden: Wählen Sie auf der Seite der ausgetretenen Person **Als Kunde behalten** oder, wenn ihr Datensatz archiviert wurde, **Als Kunde zurückholen**. Die Mitgliedschaft bleibt beendet. Wurden die Daten der Person gelöscht, wird das nicht angeboten.
@@ -8951,6 +9001,33 @@ Sie haben mit einem Kunden vereinbart, was ein Projekt bis wann liefert, viellei
 - Ein Meilenstein mit Tag steht auch im Kalender, für alle, die Rechnungen stellen, und als Marke im **Zeitplan**. Die Meilensteine, die Sie dort als Aufgaben planen, sind davon getrennt: Sie entscheiden, wann das Projekt endet.
 
 **Siehe auch:** [Ein Kundenprojekt führen](help:user.invoicing.projects) · [Ein Projekt planen](help:user.invoicing.project-schedule)
+
+### Die Arbeit eines Projekts als Bericht
+
+**Zielgruppe:** Inhaber · Abrechnungsadministrator:in
+
+Sie möchten wissen, was in einer Woche oder einem Monat an einem Projekt getan wurde, von wem und für welchen Teil, oder es abrechnen. Die Liste der Arbeit beantwortet das: Grenzen Sie sie ein, lesen Sie, was sie ergibt, und drucken, exportieren oder berechnen Sie sie.
+
+**Schritte**
+
+1. Öffnen Sie ein Projekt und tippen Sie auf **Arbeit**.
+2. Grenzen Sie die Liste ein: Tippen Sie auf **Diese Woche** oder auf **Alle Tage**, um die Tage zu wählen. **Person**, **Meilenstein**, **Art** und **Stand** grenzen weiter ein. Auf dem Telefon stehen sie hinter **Filter**; die Schaltfläche zeigt, wie viele gesetzt sind.
+3. Lesen Sie die Summen über den Zeilen: **Stunden**, **Abrechenbare Stunden** und **Umsatz netto**.
+4. Tippen Sie auf **Drucken (PDF)** für ein Blatt mit diesen Zeilen und ihren Summen oder auf **Exportieren (CSV)** für eine Datei, die eine Tabellenkalkulation öffnet.
+5. Zum Abrechnen haken Sie die Arbeit an und tippen auf **Auswahl abrechnen**. Die Auswahl für die Rechnung öffnet sich mit diesen Zeilen angehakt.
+6. **Filter löschen** bringt die ganze Liste zurück.
+
+**Gut zu wissen**
+
+- **Die Summen gelten für die gezeigten Zeilen**, nicht für das ganze Projekt. Ohne Filter sind es die Zahlen der Übersicht.
+- **Nach Arbeitstag.** Arbeit zählt an dem Tag, an dem sie getan wurde, nicht an dem, an dem sie erfasst oder berechnet wurde. Was für einen späteren Tag geplant ist, zählt nicht mit; eine Zeile darunter sagt, wie viel es ist.
+- **Nur fertige Arbeit lässt sich anhaken**, also Arbeit im Stand **Zu berechnen**. Eine Zeile, die sich nicht anhaken lässt, sagt warum.
+- **Meilenstein** gibt es, solange der Betrieb Meilensteine nutzt. Ein Filter für einen Meilenstein oder eine Person, die es nicht mehr gibt, sagt das und lässt die Liste leer.
+- **Wer was sieht.** **Drucken (PDF)** und **Exportieren (CSV)** brauchen das Recht **Buchhaltung und Daten exportieren**. **Kosten vor MwSt.** und die Arbeit von Lieferanten gibt es mit dem Recht **Lieferantenrechnungen erfassen**, auf der Seite, in der Datei und auf Papier. Sehen Sie sich die Spalten an, bevor Sie einem Kunden ein Blatt geben: Es zeigt Ihre Kosten, wenn Sie sie lesen dürfen.
+- Die Adresse der Seite behält die Filter: Ein Link, den Sie teilen, öffnet dieselbe Liste für alle, die sie sehen dürfen.
+- **Für Ihre eigene Zeit** hat die Seite **Zeit** dieselbe Auswahl der Tage. Sie sagt, wie viele Stunden der gezeigten Tage zählen; Zeit, die noch auf eine Antwort wartet, zählt nicht.
+
+**Siehe auch:** [Ein Kundenprojekt führen](help:user.invoicing.projects) · [Meilensteine und Festpreise](help:user.invoicing.project-milestones) · [Eigene Zeit erfassen](help:user.invoicing.project-time)
 
 ### Eine Rechnung verfolgen
 
@@ -10732,7 +10809,7 @@ Sie möchten, dass der Space an Feiertagen geschlossen ist, ohne dass jemand sie
 
 Sie möchten den Beweis, dass der Space bereit ist, bevor Sie jemanden einladen. Zwei Karten zeigen es.
 
-![](assets/help/images/setup-place-get-started--card.de.b8fa17aa9.jpg)
+![](assets/help/images/setup-place-get-started--card.de.b7202cc01.jpg)
 
 **Schritte**
 

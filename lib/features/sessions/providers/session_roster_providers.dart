@@ -57,6 +57,7 @@ final businessCancelCommandsProvider = Provider<BusinessCancelCommands>(
 final businessCancelOfferProvider = FutureProvider.autoDispose
     .family<BusinessCancelOffer, ({String workspaceId, String bookingId})>(
       (ref, key) => ref.watch(businessCancelPortProvider).offer(key.workspaceId, bookingId: key.bookingId),
+      name: 'businessCancelOfferProvider',
     );
 
 /// The commands of the roster pages: one per port, so a lost answer is recovered with the same request id.
@@ -96,7 +97,7 @@ final rosterOutboxEntriesProvider = FutureProvider.autoDispose
         for (final e in await outbox.entries(owner))
           if (e.sessionId == key.sessionId) e,
       ];
-    });
+    }, name: 'rosterOutboxEntriesProvider');
 
 /// #5254 -- sends the owner's queued commands before the roster is read, so the roster shows what the server made of them.
 Future<void> _deliverQueued(Ref ref, String workspaceId) async {
@@ -138,6 +139,7 @@ final rosterDayProvider = FutureProvider.autoDispose
           (day, keys) => [for (final s in day) recordingRosterDay(s, keys)],
         );
       },
+      name: 'rosterDayProvider',
     );
 
 /// #4691 -- whether the caller gives classes of their own: any of theirs from six days before [today] (a business date)
@@ -150,6 +152,7 @@ final rosterTeachesProvider = FutureProvider.autoDispose
         final sessions = await port.day(key.workspaceId, from: midnight(key.today, -6), to: midnight(key.today, 7));
         return sessions.isNotEmpty;
       },
+      name: 'rosterTeachesProvider',
     );
 
 /// The people of one session.
@@ -160,4 +163,5 @@ final sessionRosterProvider = FutureProvider.autoDispose
         final read = _deliverQueued(ref, key.workspaceId).then((_) => port.roster(key.workspaceId, key.sessionId));
         return shownWithPractitioners(ref, key.workspaceId, read, recordingRoster);
       },
+      name: 'sessionRosterProvider',
     );

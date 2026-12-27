@@ -75,8 +75,15 @@ void wireDemoPublicOffer(
   Workspace? Function(String id) workspaceOf,
   Future<List<ServiceItem>> Function(String id) servicesOf,
   Map<String, Object?> Function(String id) bookingRulesOf,
+  Iterable<Workspace> Function() businesses,
 ) {
   directory
+    ..isTest = ((id) => workspaceOf(id)?.isDevelopment ?? false)
+    ..realSideOf = (id) {
+      final side = workspaceOf(id);
+      if (side == null || !side.isDevelopment || side.pairId.isEmpty) return null;
+      return businesses().where((w) => w.pairId == side.pairId && !w.isDevelopment).firstOrNull?.id;
+    }
     ..placeBooking = ((id) {
     final workspace = workspaceOf(id);
     return workspace == null || effectiveFeatures(

@@ -17,4 +17,5 @@ final customerGroupCommandsProvider = Provider<CustomerGroupCommands>(
 final customerGroupsProvider = FutureProvider.autoDispose.family<List<CustomerGroup>, String>(
   (ref, workspaceId) => ref.watch(billingCustomerRepositoryProvider).groups.groups(workspaceId),
   retry: (_, _) => null,
+  name: 'customerGroupsProvider',
 );

@@ -70,5 +70,10 @@
   "billingCustomerMemberAlready": "Questo cliente è già un membro, o non è più tra i Suoi. La scheda è stata riletta.",
   "billingCustomerMemberIs": "Questo cliente è un membro. Le sue fatture mantengono l’indirizzo di questa scheda.",
   "billingCustomerMemberPage": "Apri la pagina del membro",
-  "billingCustomerMemberPageFailed": "Il cliente ora è un membro, ma la sua pagina non si è aperta. La apra da questa scheda."
+  "billingCustomerMemberPageFailed": "Il cliente ora è un membro, ma la sua pagina non si è aperta. La apra da questa scheda.",
+  "recordsJoinRefused": "Queste due schede non possono essere unite.",
+  "recordsJoinChanged": "Una delle due schede è cambiata nel frattempo. Riapra l’anteprima e la controlli.",
+  "recordsJoinUsed": "Questa unione non può più essere annullata: qualcosa che è stato spostato è stato usato o modificato da allora.",
+  "recordsJoinOwnRecord": "Deve farlo qualcun altro: una di queste schede è la Sua.",
+  "recordsJoinDetailsNotSeen": "Alcuni dati di queste schede non Le vengono mostrati. Deve confrontarli qualcuno che può leggerli."
 }

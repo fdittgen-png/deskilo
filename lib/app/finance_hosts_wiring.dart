@@ -13,6 +13,7 @@ import '../core/backend/connection_outcome.dart' show ConnectionFailure;
 import '../core/backend/context_client_providers.dart';
 import '../core/backend/context_clients.dart';
 import '../core/backend/operation_context.dart' show WorkspaceTarget;
+import '../core/data/read_to_end.dart';
 import '../core/session/session_source.dart';
 import '../core/trace/trace_logger.dart';
 import '../features/me/application/my_reservation_sources.dart';
@@ -193,9 +194,10 @@ bool _isUnreached(Object error) => error is Exception || error is ConnectionFail
 
 /// #4167 — the businesses My businesses reads: the person's own production
 /// workspaces on this installation. A development space is test data and is
-/// never read there, so production and development never share a figure.
+/// never read there, so production and development never share a figure. Which
+/// ones they are is known only with the list, so it is held until then.
 final Override businessWorkspacesFromApp = myBusinessWorkspacesProvider
-    .overrideWith((ref) async {
+    .overrideWith((ref) => readToEnd(ref, () async {
       final all = await ref.watch(myWorkspacesProvider.future);
       final development = ref.watch(myDevelopmentWorkspaceIdsProvider);
       return [
@@ -203,4 +205,4 @@ final Override businessWorkspacesFromApp = myBusinessWorkspacesProvider
           if (!development.contains(w.id))
             (networkId: w.networkId, id: w.id, name: w.name),
       ];
-    });
+    }));

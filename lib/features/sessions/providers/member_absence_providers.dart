@@ -4,6 +4,7 @@
 // While the feature is off nothing is asked of the server.
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/data/read_to_end.dart';
 import '../../../core/privacy/recording_privacy.dart';
 import '../../../core/state/settled_value.dart';
 import '../../../core/time/calendar_days.dart';
@@ -99,7 +100,7 @@ final absencesProvider = FutureProvider.autoDispose.family<List<MemberAbsence>, 
     ref.watch(memberAbsencePortProvider).absences(days.workspaceId, from: days.from, to: days.to),
     (absences) => [for (final a in absences) a.named(recordingName(a.memberId, a.person))],
   );
-});
+}, name: 'absencesProvider');
 
 /// One absence of a business.
 typedef _AbsenceKey = ({String workspaceId, String absenceId});
@@ -119,20 +120,22 @@ final absenceSessionsProvider = FutureProvider.autoDispose.family<List<TouchedSe
         ]),
     ],
   );
-});
+}, name: 'absenceSessionsProvider');
 
 /// The reason of one absence, null for a word this build does not know. Watched by the page of that absence alone, once somebody opened it.
 final absenceKindProvider = FutureProvider.autoDispose.family<AbsenceKind?, _AbsenceKey>(
   (ref, key) => ref.watch(memberAbsencePortProvider).kind(key.workspaceId, absenceId: key.absenceId),
   // a reader who does not decide is refused: asking again changes nothing
   retry: (_, _) => null,
+  name: 'absenceKindProvider',
 );
 
 /// A session without a teacher, with the absence that left it so.
 typedef OpenSession = ({MemberAbsence absence, TouchedSession session});
 
 /// The sessions to come that nobody is left to teach because of an absence, by start, each once. For whoever plans.
-final sessionsWithoutTeacherProvider = FutureProvider.autoDispose.family<List<OpenSession>, String>((ref, workspaceId) async {
+/// Held until what each absence touches is asked for.
+final sessionsWithoutTeacherProvider = FutureProvider.autoDispose.family<List<OpenSession>, String>((ref, workspaceId) => readToEnd(ref, () async {
   if (!ref.watch(absencesOnProvider) || !ref.watch(plansSessionsProvider)) return const [];
   final now = ref.watch(clockProvider).now();
   final absences = await ref.watch(absencesProvider(ref.watch(absenceDaysAroundProvider(workspaceId))).future);
@@ -153,7 +156,7 @@ final sessionsWithoutTeacherProvider = FutureProvider.autoDispose.family<List<Op
     }
   }
   return open.values.toList()..sort((a, b) => a.session.startsAt.compareTo(b.session.startsAt));
-});
+}), name: 'sessionsWithoutTeacherProvider');
 
 /// Reads every absence and what each touches again, after a change.
 void readAbsencesAgain(WidgetRef ref) {

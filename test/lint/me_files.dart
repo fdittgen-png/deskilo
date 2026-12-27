@@ -41,6 +41,7 @@ const List<String> meHanded = [
   'lib/features/directory/presentation/public_services_section.dart',
   'lib/features/directory/presentation/public_workspace_contacts.dart',
   'lib/features/directory/presentation/public_workspace_view.dart',
+  'lib/features/directory/presentation/test_place.dart',
   'lib/features/directory/presentation/space_offers.dart',
   'lib/features/sessions/presentation/class_directory_panel.dart',
   // my finances

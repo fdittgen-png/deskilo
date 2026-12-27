@@ -133,9 +133,7 @@ class _CounterpartCardState extends ConsumerState<CounterpartCard> {
     // shared orders that cannot be read are none here: the document is written as ever
     final rows = ref.watch(counterpartsProvider(widget.workspaceId)).settled;
     if (rows == null) return const SizedBox.shrink();
-    // one that stands comes before those that have ended
-    final own = rows.where((r) => r.documents[widget.kind] == widget.documentId);
-    final row = own.where((r) => r.state != CounterpartState.ended).firstOrNull ?? own.firstOrNull;
+    final row = counterpartOf(rows, widget.kind, widget.documentId);
     final reachable = _reachable(row);
     if (row == null && reachable.isEmpty) return const SizedBox.shrink();
     final l10n = context.l10n;

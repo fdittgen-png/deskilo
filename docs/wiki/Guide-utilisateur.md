@@ -513,7 +513,7 @@ Un intervenant indépendant lit ici ce que ses séances d'un mois lui ont rappor
 
 Un compte peut appartenir à de nombreux espaces. Chaque espace vous donne un profil : votre rôle et vos propres données. La liste des profils les affiche tous et décide avec lequel l'application s'ouvre.
 
-<p><img src="images/user-profile-profiles--row.fr.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-profile-profiles--row.fr.b7202cc01.jpg" width="280"></p>
 
 **Étapes**
 
@@ -525,7 +525,7 @@ Un compte peut appartenir à de nombreux espaces. Chaque espace vous donne un pr
 
 **Bon à savoir**
 
-- Un espace avec un jumeau de test affiche une seule ligne qui se déplie en deux choix, **Test — pour essayer** et **Réel — les factures sont dues**. Touchez celui que vous voulez ; la coche suit.
+- Un espace avec un jumeau de test affiche une seule ligne qui se déplie en deux choix, **Entreprise de test** et **Entreprise réelle**. Touchez celui que vous voulez ; la coche suit.
 - Tout ce que vous voyez dans l'application appartient à l'espace actif.
 - Votre compte, votre photo et votre langue ne font pas partie d'un profil : ils se trouvent dans Moi et sont les mêmes partout.
 
@@ -612,7 +612,7 @@ Vous ouvrez l'espace et voulez voir d'abord ce qui vous attend, puis les chiffre
 
 Vous ouvrez un espace et ne savez pas par où commencer. La carte **Premiers pas** vous indique une prochaine étape, et de courtes astuces expliquent chaque écran.
 
-<p><img src="images/user-start-get-started--card.fr.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-start-get-started--card.fr.b7202cc01.jpg" width="280"></p>
 
 **Étapes**
 
@@ -636,9 +636,9 @@ Vous ouvrez un espace et ne savez pas par où commencer. La carte **Premiers pas
 
 Le guide de mise en place mène votre entreprise à son premier objectif, par exemple la première facture, la première réservation ou le premier devis. Deux étapes au plus l’en séparent. Tout le reste peut attendre.
 
-<p><img src="images/user-start-guide-goal.fr.b13625c10.jpg" width="280"></p>
+<p><img src="images/user-start-guide-goal.fr.b7202cc01.jpg" width="280"></p>
 
-<p><img src="images/user-start-guide-goal--wide.fr.b13625c10.jpg" width="560"></p>
+<p><img src="images/user-start-guide-goal--wide.fr.b7202cc01.jpg" width="560"></p>
 
 **Étapes**
 
@@ -1845,6 +1845,7 @@ Vous voulez trouver des entreprises qui se publient, et écrire à leurs hôtes.
 - Écrire à quelqu'un ou demander à rejoindre vous connecte d'abord au serveur de cette entreprise, et vous demande votre accord avant que quoi que ce soit soit envoyé.
 - Vos messages avec des personnes d'autres serveurs apparaissent dans [Messages](#messages) ; gérez ces serveurs sous **Serveurs connectés** dans [Confidentialité et compte](https://fdittgen-png.github.io/deskilo/#/me/account).
 - Les propriétaires publient leur page depuis leurs réglages.
+- Une entreprise de test porte la marque **Test** : rien n'y est réservé ni facturé pour de vrai. Une entreprise publiée avec son côté de test apparaît une seule fois, comme la vraie.
 
 **Voir aussi:** [Trouver un espace](#trouver-un-espace) · [Démarrer une conversation ou un groupe](#démarrer-une-conversation-ou-un-groupe)
 
@@ -2407,7 +2408,7 @@ Vous voulez savoir qui peut lire quoi à votre sujet, et qui a réellement regar
 **Étapes**
 
 1. Ouvrez [Confidentialité et données](https://fdittgen-png.github.io/deskilo/#/privacy).
-2. Touchez **Qui peut voir mes données**.
+2. Touchez **Qui peut voir mes données**. Si vous appartenez à plusieurs entreprises, ouvrez **Confidentialité et données** depuis Moi et choisissez-y d'abord l'entreprise : le panneau la nomme et répond pour elle, quelle que soit celle qui est ouverte.
 3. Lisez la règle de chaque catégorie, les personnes qu'elle désigne aujourd'hui, et **Qui a consulté vos données**.
 
 **Bon à savoir**
@@ -2534,6 +2535,8 @@ Vous voulez quitter un espace et faire effacer vos données.
 **Bon à savoir**
 
 - Cela annule vos réservations en cours et vide vos messages dans cet espace. Votre profil est effacé si c'est votre dernier espace ; les réservations passées restent comme registre d'occupation de l'espace.
+- Si vous appartenez à plusieurs entreprises et en quittez une qui n'est pas ouverte, vous restez connecté et dans l'entreprise que vous avez ouverte. Si vous quittez celle qui est ouverte, ou la seule que vous ayez, vous êtes déconnecté.
+- Ce que cet appareil gardait de l'entreprise quittée disparaît avec elle, y compris un chronomètre en marche et des temps pas encore enregistrés. Enregistrez-les d'abord si l'entreprise doit les avoir.
 - Les pièces comptables sont conservées pendant la durée légale de conservation, par identifiant et non par nom.
 - La ligne est toujours là, que l'export des données soit activé ou non. **Effacer** n'est proposé qu'une fois le mot de confirmation tapé exactement ; un mot erroné n'envoie rien. Si votre espace traite lui-même les demandes sur les données, il vous est indiqué de déposer plutôt une demande d'exercice de droits. La ligne est grisée pour un propriétaire, qui doit d'abord transmettre l'espace, sous Copropriété.
 
@@ -3820,7 +3823,7 @@ Un fournisseur a des contacts, chacun avec un rôle, et l’un d’eux est son c
 
 Choisissez **Voir les dettes fournisseur** pour consulter ses factures et les montants restants. Utilisez **Charger plus** si proposé. Si le solde ou la liste est indisponible, réessayez au lieu de le considérer comme nul. La fonction Achats doit être activée et vous devez pouvoir voir les finances ou gérer les achats.
 
-Un fournisseur qui est aussi l'un de vos membres ou clients facturés (un enseignant qui vous vend des tapis, une entreprise que vous facturez et qui répare vos lampes) peut leur être lié comme la même personne : sur la fiche du fournisseur, choisissez **Lier à un membre ou un client** puis le membre ou le client ; celui qui porte le nom du fournisseur est proposé en premier. La fiche indique alors **Aussi membre** ou **Aussi client facturé**, et la fiche du membre ou du client **Aussi fournisseur**. Le lien ne déplace aucun argent : ce que vous devez au fournisseur et ce que la personne vous doit restent deux montants séparés. Lier et délier demandent les droits sur les achats et les clients facturés ; si quelqu'un a modifié le lien entre-temps, vous en êtes averti et le lien est affiché tel qu'il est maintenant.
+Un fournisseur qui est aussi l'un de vos membres ou clients facturés (un enseignant qui vous vend des tapis, une entreprise que vous facturez et qui répare vos lampes) peut leur être lié comme la même personne : sur la fiche du fournisseur, choisissez **Lier à un membre ou un client** puis le membre ou le client ; celui qui porte le nom du fournisseur est proposé en premier. La fiche indique alors **Aussi membre** ou **Aussi client facturé**, et la fiche du membre ou du client **Aussi fournisseur**. Le lien ne déplace aucun argent : ce que vous devez au fournisseur et ce que la personne vous doit restent deux montants séparés. Lier et délier demandent les droits sur les achats et les clients facturés ; si quelqu'un a modifié le lien entre-temps, vous en êtes averti et le lien est affiché tel qu'il est maintenant. Avant qu'un fournisseur lié soit archivé, la tâche nomme les autres rôles que garde la personne ; voir [Rôles ici](#rôles-ici).
 
 Un fournisseur ou un enseignant qui a sa propre entreprise sur DesKilo peut aussi être lié à cette entreprise, avec son accord. Sa fiche l’affiche alors sous **Entreprise liée** : voir [Travailler avec une entreprise liée](#travailler-avec-une-entreprise-liée).
 
@@ -3835,7 +3838,7 @@ Ouvrez **Ventes et encaissements** puis **Clients facturés**. C'est ici que vou
 
 Choisissez **Ajouter un client** et indiquez une société ou un nom, l'adresse postale, le pays (n'importe quel pays, choisi dans une liste dans votre langue ; si le pays a une liste de régions, la région y est choisie aussi), le numéro de TVA et une adresse e-mail pour la facture. Un nouveau client commence avec votre propre pays, et seul le nom est obligatoire : ce qu'il faut de plus à une facture est demandé quand vous la faites. Avec **Vérification du numéro de TVA (VIES)** activée, **Rechercher par numéro de TVA** interroge le registre de l'UE et remplit le nom et l'adresse qu'il détient ; vous les vérifiez et pouvez les modifier avant d'enregistrer. Un numéro saisi à la main n'est contrôlé que dans sa forme. **Facturé comme** (entreprise ou particulier) détermine les mentions légales et le traitement de la taxe ; seule une personne autorisée à émettre des factures peut le modifier. Choisissez un client pour ouvrir sa fiche, puis **Modifier** pour le changer. Si quelqu'un d'autre l'a modifié depuis votre ouverture, rien n'est enregistré et il vous est demandé de le rouvrir. Si la liste ne peut pas être lue, réessayez plutôt que de la croire vide. Modifier un client ne réécrit jamais une facture déjà émise : chacune garde le nom et l'adresse avec lesquels elle a été émise.
 
-Un client ajouté par erreur n'est jamais supprimé : ouvrez-le et choisissez **Archiver**. Après une question, il est marqué **Archivé** et n'est plus proposé pour un nouveau devis, une nouvelle prestation ou une nouvelle facture ; les documents déjà faits le nomment toujours, et **Reprendre** le propose de nouveau. Un membre qui a choisi une identité de facturation apparaît dans la même liste, marqué **Membre** ; son identité de facturation se modifie avec le membre, elle ne s'archive pas ici. Qui peut seulement lire les clients ouvre chacun et en lit tous les champs.
+Un client ajouté par erreur n'est jamais supprimé : ouvrez-le et choisissez **Archiver**. Après une question, il est marqué **Archivé** et n'est plus proposé pour un nouveau devis, une nouvelle prestation ou une nouvelle facture ; les documents déjà faits le nomment toujours, et **Reprendre** le propose de nouveau. Un membre qui a choisi une identité de facturation apparaît dans la même liste, marqué **Membre** ; son identité de facturation se modifie avec le membre, elle ne s'archive pas ici. Qui peut seulement lire les clients ouvre chacun et en lit tous les champs. Avant cela, la tâche nomme les autres rôles que garde la personne ; voir [Rôles ici](#rôles-ici).
 
 **Un client devient membre.** Ouvrez le client et choisissez **En faire un membre** (il vous faut le droit de gérer les clients et celui de gérer les membres) : il apparaît parmi les membres, et son numéro, ses factures, ses cartes et ses réservations restent. Si quelqu’un a accès à ses factures, la page demande si cet accès reste ou prend fin ; il n’est pas possible d’y revenir en arrière.
 
@@ -4291,6 +4294,29 @@ Une entreprise liée et vous avez chacune votre propre document de la même comm
 - **Dans la démo,** avec le regard **Le propriétaire**, Kessler Conseil demande de modifier un bon de commande de l’Atelier du Marché, celui dont le numéro finit par 0007 : 16 coussins de méditation (« Meditation cushion ») au lieu de 20, et une semaine plus tard.
 
 **Voir aussi:** [Quand les deux documents diffèrent](#quand-les-deux-documents-diffèrent) · [Reprendre automatiquement ce qu’une entreprise liée envoie](#reprendre-automatiquement-ce-quune-entreprise-liée-envoie) · [Envoyé par des entreprises liées](#envoyé-par-des-entreprises-liées)
+
+<!-- anchor: user.money.orders.shipment -->
+### Quand un fournisseur lié expédie
+
+**Public:** Administrateur·rice · Propriétaire
+
+Un fournisseur lié indique quel jour il expédie votre commande et ce qu’il a déjà expédié. Vous lisez les deux sur votre bon de commande. Seul compte comme reçu ce que vous enregistrez vous-même.
+
+**Étapes**
+
+1. Ouvrez la commande dans [Bons de commande](https://fdittgen-png.github.io/deskilo/#/money/purchase-orders). Au-dessus des lignes figurent le jour pour lequel vous souhaitez la marchandise et celui où le fournisseur annonce l’expédition. Une ligne expédiée un autre jour a sa propre phrase.
+2. Sous **En route**, vous lisez chaque livraison : le jour de l’expédition, combien de quelle ligne, le transporteur et le numéro de suivi. Le symbole à côté du numéro le copie.
+3. Une fois la marchandise arrivée, choisissez **Enregistrer une réception**. Le formulaire commence par les quantités qui sont en route. Vérifiez-les avec ce qui est arrivé et corrigez ce qui diffère.
+
+**Bon à savoir**
+
+- **Rien ne se fait tout seul.** Ce que le fournisseur indique ne change ni votre commande ni votre stock.
+- **Quand tout est arrivé.** Les livraisons restent sur la commande, désormais sous **Ce qui a été expédié**.
+- **Marchandise renvoyée.** La livraison avec laquelle elle est venue dit combien en a été renvoyé.
+- **Quand le fournisseur, c’est vous.** Ouvrez la commande dans [Commandes clients](https://fdittgen-png.github.io/deskilo/#/money/orders), choisissez **Fixer les dates d'expédition** et saisissez chaque livraison avec **Livrer**. **Transporteur et numéro de suivi**, sur la livraison, reçoit le numéro dès que vous l’avez. Le client lié lit les trois, et les formulaires le disent avec son nom.
+- **Dans la démo,** avec le regard **Le propriétaire**, le bon de commande dont le numéro finit par 0009 a trois rouleaux de massage sur cinq (« Foam roller ») en route.
+
+**Voir aussi:** [Enregistrer une livraison](#enregistrer-une-livraison) · [Livrer les marchandises à part de la facture](#livrer-les-marchandises-à-part-de-la-facture) · [Quand une commande commune change](#quand-une-commande-commune-change)
 
 <!-- anchor: user.money.orders.wish -->
 ### Demander à un fournisseur de modifier une commande
@@ -5957,7 +5983,7 @@ Vous tenez qui donne vos séances, les prestations de chacun et ses horaires.
 
 - Seules les prestations proposées en séance peuvent être choisies : s'il n'y en a aucune, la fiche le dit.
 - La page publique ne montre un intervenant qu'une fois qu'il y a consenti lui-même ; changer le nom ou les lignes redemande son accord.
-- Un intervenant n'est jamais supprimé : retirez-le, et rétablissez-le depuis la liste des retirés.
+- Un intervenant n'est jamais supprimé : retirez-le, et rétablissez-le depuis la liste des retirés. Avant cela, la tâche nomme les autres rôles que garde la personne ; voir [Rôles ici](#rôles-ici).
 - **Compte** relie la personne à son adhésion : ouvrez sa fiche, touchez **Modifier**, puis choisissez un membre actif qui n’est pas encore intervenant. Elle retrouve alors les cours qu’elle donne parmi les siens et en est avertie ; **Retirer le lien** y met fin, et les relevés confirmés pour elle restent les siens. C’est écrit aussitôt, sans **Enregistrer**, et demande le droit de gérer les services et le droit de gérer les membres.
 - Un enseignant qui a sa propre entreprise dans l'application peut y être lié, avec son accord : ouvrez l'enseignant et utilisez **Entreprise liée** (pour le code, voir [Travailler avec une entreprise liée](#travailler-avec-une-entreprise-liée)).
 
@@ -6371,7 +6397,7 @@ Quand la fonction « Salariés » est activée, la fiche d’un membre a la sect
 
 - **Ajouter des conditions** à partir d’un jour. Les conditions encore ouvertes se terminent la veille ; le formulaire le dit avant l’enregistrement.
 - **Corriger ces conditions** quand quelque chose a été mal indiqué.
-- **Mettre fin à l’emploi** à son dernier jour. Les conditions qui commenceraient plus tard sont annulées ; le formulaire les nomme.
+- **Mettre fin à l’emploi** à son dernier jour. Les conditions qui commenceraient plus tard sont annulées ; le formulaire les nomme. Avant cela, la tâche nomme les autres rôles que garde la personne ; voir [Rôles ici](#rôles-ici).
 - **Indiquer le compte bancaire**, ou dire qu’il n’y en a plus. Un compte qui ne passe pas le contrôle est conservé et marqué.
 
 L’historique garde chaque version. Un montant que personne n’a donné s’affiche « Montant non indiqué » et ne compte jamais pour zéro. Si quelqu’un d’autre a modifié l’emploi pendant votre saisie, le formulaire le dit, relit les données et garde votre saisie.
@@ -7013,6 +7039,7 @@ Choisissez **Équipements** et **Accessibilité** uniquement pour des faits que 
 - Les champs marqués **Repris des informations de l’espace** suivent les informations propres à l'espace. **Utiliser les informations de l’espace** les rétablit après modification.
 - **Rétablir toutes les données publiques depuis les informations de l’espace** remplace chaque champ qui a un équivalent dans l'espace.
 - Les administrateurs peuvent choisir eux-mêmes s'ils sont affichés comme administrateurs publics.
+- La page d'une entreprise de test porte la marque **Test** pour chaque visiteur. Tant que le côté réel est publié aussi, Découvrir ne montre que celui-ci ; la page du côté de test s'ouvre toujours par son adresse.
 
 **Voir aussi:** [Découvrir et le réseau public](#découvrir)
 
@@ -7505,9 +7532,33 @@ Vous voulez tout savoir d'une personne sur une seule page : qui elle est, ce qu'
 - Chaque ligne de réglage affiche sa valeur actuelle : il est rare qu'il faille l'ouvrir pour connaître la réponse.
 - Votre propre page est plus courte : personne ne peut s'accorder des droits à soi-même.
 - Si la page n'est pas activée pour votre espace, les mêmes actions apparaissent dans une liste quand vous touchez la ligne.
-- La page indique aussi l'enseignant et le fournisseur que la personne est aussi, si vous pouvez lire les enseignants ou les fournisseurs ; quand un membre part, ceux qui gèrent les membres sont informés des rôles qui restent sans lui.
+- **Rôles ici** montre ce que la personne est pour votre entreprise et permet d'ajouter un rôle ; voir [Rôles ici](#rôles-ici). Quand un membre part, ceux qui gèrent les membres sont informés des rôles qui restent sans lui.
 
 **Voir aussi:** [Les actions sur le membre](#les-actions-sur-le-membre) · [Rôles et copropriétaires](#la-matrice-des-rôles)
+
+<!-- anchor: user.members.roles-here -->
+### Rôles ici
+
+**Public:** Administrateur·rice · Propriétaire
+
+Une personne peut être plusieurs choses pour votre entreprise : membre, client, enseignante, salariée, fournisseur. Vous voulez tout voir ensemble, ajouter un rôle sans ressaisir le nom, et mettre fin à l'un sans toucher aux autres.
+
+**Étapes**
+
+1. Ouvrez la [page du membre](#la-page-du-membre) ou la fiche d'un [client facturé](#clients-facturés) et cherchez **Rôles ici**. Chaque rôle a une ligne, avec ses dates quand elles sont connues ; touchez une ligne qui porte une flèche pour ouvrir la fiche.
+2. Pour donner un rôle de plus à la personne, choisissez-le sous **Ajouter un rôle**. Le formulaire habituel s'ouvre, déjà rempli et lié à la personne.
+3. Pour mettre fin à un rôle, allez là où il a toujours pris fin. Avant cela, la tâche nomme les rôles qui restent et, pour l'enseignement, le nombre de cours encore prévus.
+4. Cochez un rôle de cette liste pour y mettre fin aujourd'hui aussi. Les cases sont vides au départ : ce que vous ne cochez pas reste tel quel.
+
+**Bon à savoir**
+
+- Vous ne voyez que les rôles que vous avez le droit de lire. **Ajouter un rôle** ne propose que ce qui manque, ce qui est activé et ce que vous pouvez donner.
+- Un rôle ne donne ni accès à l'espace ni droit dans l'application.
+- Qui enseigne ou est salarié est d'abord membre : ces deux rôles sont proposés sur la page d'un membre actif.
+- Si un rôle coché ne peut pas prendre fin, il est nommé et vous pouvez réessayer. Ce qui a déjà pris fin le reste.
+- Quand un membre part, sa fiche d'intervenant reste, sans lien avec la personne.
+
+**Voir aussi:** [Mettre fin à une adhésion](#mettre-fin-à-une-adhésion) · [Emploi et salariés](#emploi-et-salariés)
 
 <!-- anchor: user.members.actions -->
 ### Les actions sur le membre
@@ -7575,6 +7626,7 @@ Quelqu'un quitte votre espace. Vous mettez fin à son adhésion et décidez si v
 
 **Bon à savoir**
 
+- Avant cela, la tâche nomme les autres rôles que garde la personne ; voir [Rôles ici](#rôles-ici).
 - La question est posée quand **Clients facturés** est activé et que vous pouvez gérer à la fois les membres et les clients facturés. Qui est déjà client le reste, et la tâche le dit. Un client n'a pas accès à l'espace et ne peut rien réserver.
 - Si votre espace demande qu'un valideur confirme, la personne reste membre jusqu'à la décision. Votre choix attend avec la demande ; si elle est refusée, il est abandonné.
 - Vous pouvez décider plus tard : sur la page de la personne partie, choisissez **Garder comme client**, ou **Reprendre comme client** quand sa fiche a été archivée. L'adhésion reste terminée. Ce n'est pas proposé si les données de la personne ont été effacées.
@@ -9404,6 +9456,34 @@ Vous avez convenu avec un client de ce qu'un projet livre et pour quand, peut-ê
 - Un jalon daté figure aussi dans le calendrier, pour qui facture, et comme repère sur le **Planning**. Les jalons que vous y planifiez comme tâches sont distincts : ils décident de la fin du projet.
 
 **Voir aussi:** [Mener un projet client](#mener-un-projet-client) · [Planifier un projet](#planifier-un-projet)
+
+<!-- anchor: user.invoicing.project-report -->
+### Le travail d'un projet sous forme de rapport
+
+**Public:** Propriétaire · Administrateur·rice facturation
+
+Vous voulez savoir ce qui a été fait sur un projet en une semaine ou un mois, par qui et pour quelle partie, ou le facturer. La liste du travail y répond : restreignez-la, lisez ce qu'elle représente, puis imprimez-la, exportez-la ou facturez-la.
+
+**Étapes**
+
+1. Ouvrez un projet et touchez **Travail**.
+2. Restreignez la liste : touchez **Cette semaine**, ou **Toutes les dates** pour choisir les jours. **Personne**, **Jalon**, **Type** et **État** la restreignent davantage. Sur un téléphone, ils se trouvent derrière **Filtrer**, qui indique combien sont actifs.
+3. Lisez les totaux au-dessus des lignes : **Heures**, **Heures facturables** et **Ventes HT**.
+4. Touchez **Imprimer (PDF)** pour une feuille avec ces lignes et leurs totaux, ou **Exporter (CSV)** pour un fichier qu'un tableur ouvre.
+5. Pour facturer, cochez le travail et touchez **Facturer la sélection**. Le choix de ce qui va sur la facture s'ouvre avec ces lignes cochées.
+6. **Effacer les filtres** ramène toute la liste.
+
+**Bon à savoir**
+
+- **Les totaux sont ceux des lignes affichées**, pas de tout le projet. Sans filtre, ce sont les chiffres de l'aperçu.
+- **Par jour de travail.** Le travail compte au jour où il a été fait, pas au jour où il a été saisi ou facturé. Ce qui est prévu pour un jour ultérieur n'est pas compté ; une ligne en dessous dit combien c'est.
+- **Seul le travail terminé peut être coché**, c'est-à-dire celui dans l'état **À facturer**. Une ligne qui ne peut pas être cochée dit pourquoi.
+- **Jalon** est là tant que l'entreprise utilise les jalons. Un filtre sur un jalon ou une personne qui n'existe plus le dit et laisse la liste vide.
+- **Qui voit quoi.** **Imprimer (PDF)** et **Exporter (CSV)** demandent le droit **Exporter la comptabilité et les données**. **Coût HT** et le travail des fournisseurs sont là avec le droit **Saisir les factures fournisseur**, sur la page, dans le fichier et sur papier. Regardez les colonnes avant de remettre une feuille à un client : elle montre vos coûts si vous avez le droit de les lire.
+- L'adresse de la page garde les filtres : un lien que vous partagez ouvre la même liste pour qui a le droit de la voir.
+- **Pour votre propre temps**, la page **Temps** a le même choix de jours. Elle dit combien d'heures des jours affichés comptent ; le temps qui attend encore une réponse ne compte pas.
+
+**Voir aussi:** [Mener un projet client](#mener-un-projet-client) · [Jalons et prix fixes](#jalons-et-prix-fixes) · [Saisir votre temps](#saisir-votre-temps-sur-un-projet)
 
 <!-- anchor: user.invoicing.open -->
 ### Suivre une facture

@@ -124,7 +124,7 @@ begin
              'archived', coalesce((p.member).status = 'customer' and (p.party).archived_at is not null, false),
              'one_time', v_customers and (p.member).one_time,
              'invoices', case when public.may_view_member_finances(p.id)
-                              then (select count(*) from public.invoices i where i.member_id = p.id and i.workspace_id = p_workspace) end,
+                              then (select count(*) from public.invoices i where i.member_id = any (public.member_records(p.id)) and i.workspace_id = p_workspace) end,
              'roles', to_jsonb(array_remove(array[
                case when (p.member).status <> 'customer' and (p.party).member_id is not null and (p.party).archived_at is null
                     then 'customer' end,

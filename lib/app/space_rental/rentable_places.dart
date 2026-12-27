@@ -6,8 +6,11 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart' show Override;
 
+import '../../core/data/read_to_end.dart';
 import '../../features/money/domain/space_rental.dart';
 import '../../features/money/providers/space_rental_providers.dart';
+import '../../features/plan/domain/floor_plan.dart';
+import '../../features/plan/domain/level.dart';
 import '../../features/plan/domain/office.dart' show AreaKind;
 import '../../features/plan/providers/floor_plan_providers.dart';
 import '../../features/reservations/domain/rent_out_places.dart';
@@ -27,9 +30,12 @@ const HiredRooms _noRooms = (rooms: [], practitioners: []);
 /// rooms are not hired out.
 final hiredRoomsProvider = FutureProvider.autoDispose.family<HiredRooms, String>((ref, workspaceId) async {
   if (!pricesHiredRooms(ref.watch(enabledFeaturesSyncProvider).contains, ref.watch(myPermissionsProvider))) return _noRooms;
-  final rooms = await ref.watch(sessionRoomsProvider(workspaceId).future);
-  final practitioners = await ref.watch(sessionPractitionersProvider(workspaceId).future);
-  final places = {for (final p in await ref.watch(rentablePlacesProvider.future)) p.place.id: p};
+  final roomsRead = ref.watch(sessionRoomsProvider(workspaceId).future);
+  final practitionersRead = ref.watch(sessionPractitionersProvider(workspaceId).future);
+  final placesRead = ref.watch(rentablePlacesProvider.future);
+  final rooms = await roomsRead;
+  final practitioners = await practitionersRead;
+  final places = {for (final p in await placesRead) p.place.id: p};
   return (
     rooms: [
       for (final r in rooms)
@@ -49,14 +55,19 @@ final hiredRoomsProvider = FutureProvider.autoDispose.family<HiredRooms, String>
         if (!p.retired) (id: p.id, name: p.displayName),
     ],
   );
+}, name: 'hiredRoomsProvider');
+
+/// Each floor with its plan, in the order of the floors; held until the plans of the floors are asked for.
+Future<List<({Level level, FloorPlan plan})>> _floors(Ref ref) => readToEnd(ref, () async {
+  final levels = await ref.watch(levelsProvider.future);
+  final plans = await Future.wait([for (final level in levels) ref.watch(floorPlanProvider(level.id).future)]);
+  return [for (final (i, plan) in plans.indexed) (level: levels[i], plan: plan)];
 });
 
 /// Every level of the business, its offices, their tables and their seats, in the plan's order.
 final rentablePlacesProvider = FutureProvider.autoDispose<List<RentablePlace>>((ref) async {
-  final levels = await ref.watch(levelsProvider.future);
   final out = <RentablePlace>[];
-  for (final level in levels) {
-    final plan = await ref.watch(floorPlanProvider(level.id).future);
+  for (final (:level, :plan) in await _floors(ref)) {
     final levelPlace = (kind: RentalPlaceKind.level, id: level.id);
     out.add((place: levelPlace, name: level.name, path: level.name, parent: null));
     for (final office in plan.offices) {
@@ -79,14 +90,14 @@ final rentablePlacesProvider = FutureProvider.autoDispose<List<RentablePlace>>((
     }
   }
   return out;
-});
+}, name: 'rentablePlacesProvider');
 
 /// The ids of the areas that are for parking.
 final parkingAreasProvider = FutureProvider.autoDispose<Set<String>>((ref) async => {
-  for (final level in await ref.watch(levelsProvider.future))
-    for (final office in (await ref.watch(floorPlanProvider(level.id).future)).offices)
+  for (final floor in await _floors(ref))
+    for (final office in floor.plan.offices)
       if (office.areaKind == AreaKind.parking) office.id,
-});
+}, name: 'parkingAreasProvider');
 
 /// Gives the form that rents a place out what the business can rent: its whole sites and its places, and what has a price.
 final Override rentOutPlacesFromApp = rentOutPlacesProvider.overrideWith((ref, workspaceId) async {

@@ -70,5 +70,10 @@
   "billingCustomerMemberAlready": "Ce client est déjà membre, ou ne fait plus partie des vôtres. La fiche a été relue.",
   "billingCustomerMemberIs": "Ce client est membre. Ses factures gardent l’adresse de cette fiche.",
   "billingCustomerMemberPage": "Ouvrir la page du membre",
-  "billingCustomerMemberPageFailed": "Le client est maintenant membre, mais sa page n’a pas pu s’ouvrir. Ouvrez-la depuis cette fiche."
+  "billingCustomerMemberPageFailed": "Le client est maintenant membre, mais sa page n’a pas pu s’ouvrir. Ouvrez-la depuis cette fiche.",
+  "recordsJoinRefused": "Ces deux fiches ne peuvent pas être réunies.",
+  "recordsJoinChanged": "L’une des deux fiches a changé entre-temps. Rouvrez l’aperçu et vérifiez-le.",
+  "recordsJoinUsed": "Cette réunion ne peut plus être annulée : un élément déplacé a été utilisé ou modifié depuis.",
+  "recordsJoinOwnRecord": "Quelqu’un d’autre doit le faire : l’une de ces fiches est la vôtre.",
+  "recordsJoinDetailsNotSeen": "Certaines informations de ces fiches ne vous sont pas affichées. Elles doivent être comparées par une personne autorisée à les lire."
 }

@@ -25,6 +25,7 @@ final keptUnticksProvider = outstandingAttemptsProvider<Set<String>>();
 final linkedInvoiceDeliveriesProvider = FutureProvider.autoDispose.family<Map<String, DateTime>?, String>(
   (ref, workspaceId) => ref.watch(linkedInvoiceRepositoryProvider).deliveriesOf(workspaceId),
   retry: (_, _) => null,
+  name: 'linkedInvoiceDeliveriesProvider',
 );
 
 /// The customers an invoice can go straight to, each with its confirmed link. Empty on a server that delivers nothing; an
@@ -36,4 +37,5 @@ final linkedCustomersProvider = FutureProvider.autoDispose.family<Map<String, Bi
     return confirmedLinks(await links);
   },
   retry: (_, _) => null,
+  name: 'linkedCustomersProvider',
 );

@@ -79,6 +79,8 @@ final Set<String> _exported = {
 const Map<String, String> _notExported = {
   'interworkspace_changes': 'a change of an order of two linked businesses, with the terms of both: a row names the document of the other business, which neither side may read. '
       'What was agreed is in each side\'s own sales order and purchase order, which are exported whole with their tables',
+  'interworkspace_deliveries': 'what the seller of an order of two linked businesses says it delivered, kept with the buyer: a row names the seller\'s own delivery, which the buyer '
+      'may not read. What arrived is in the buyer\'s own purchase order and receipts, which are exported whole with their tables',
   'billing_runs': 'the day through which the run that issues invoices by itself has looked: a state of this installation; '
       'another space starts on its own first day and makes up nothing',
   'billing_refusals': 'what a run could not issue yet, written again by every run and gone when it is issued: the next '
@@ -766,6 +768,8 @@ const Map<String, Set<String>> _notExportedColumns = {
     // the group a billing customer is sorted into: this installation's own row, named by its id; the groups themselves
     // are exported whole
     'customer_group_id',
+    // which record this one was joined into: the joinings are exported whole, with both records
+    'joined_into',
   },
   'services': {
     // Who changed which value last and when, as account ids of this installation: a stamp like the row's own system

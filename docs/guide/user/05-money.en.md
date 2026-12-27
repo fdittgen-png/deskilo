@@ -1142,7 +1142,7 @@ A supplier has contacts, each with a role, and one of them is its preferred purc
 
 Choose **View supplier payables** to see that supplier's bills and their remaining amounts. Use **Load more** when offered. If the balance or list is unavailable, retry rather than treating it as zero. The workspace needs Purchases enabled and you need permission to view finances or manage purchases.
 
-A supplier who is also one of your members or billing customers (a teacher who sells you mats, a company you invoice that repairs your lamps) can be linked to them as the same person: on the supplier's record, choose **Link to a member or customer** and pick them; one of the supplier's name is offered first. The record then reads **Also a member** or **Also a billing customer**, and the member's or the customer's record reads **Also a supplier**. Linking moves no money: what you owe the supplier and what the person owes you stay two separate amounts. Linking and unlinking need the rights to manage purchases and billing customers; if someone changed the link meanwhile, you are told and the link is shown as it is now.
+A supplier who is also one of your members or billing customers (a teacher who sells you mats, a company you invoice that repairs your lamps) can be linked to them as the same person: on the supplier's record, choose **Link to a member or customer** and pick them; one of the supplier's name is offered first. The record then reads **Also a member** or **Also a billing customer**, and the member's or the customer's record reads **Also a supplier**. Linking moves no money: what you owe the supplier and what the person owes you stay two separate amounts. Linking and unlinking need the rights to manage purchases and billing customers; if someone changed the link meanwhile, you are told and the link is shown as it is now. Before a linked supplier is archived, the task names the other roles the person keeps; see [Roles here](help:user.members.roles-here).
 
 A supplier or a teacher that runs its own business on DesKilo can also be linked to that business, with its consent. The record or the teacher's sheet then shows it under **Linked business**: see [Work with a linked business](help:user.money.customers.link).
 
@@ -1157,7 +1157,7 @@ Open **Sales & collections** and then **Billing customers**. This is where you k
 
 Choose **Add a customer** and give a company or a name, the postal address, the country (any country, picked from a list in your language; where the country has a list of regions, the region is picked from it too), the VAT number and an e-mail address for the invoice. A new customer starts in your own country, and only the name is required: what an invoice needs besides is asked when you make it. With **VAT number check (VIES)** on, **Find by VAT number** asks the EU's register and fills in the name and the address it holds; you check them and can change them before saving. A number you type yourself is checked for its shape only. **Billed as** (business or person) decides the legal mentions and the tax treatment of what you invoice; only someone who may issue invoices can change it. Choose a customer to open its record, then **Edit** to change it. If someone else changed the customer since you opened it, nothing is saved and you are asked to open it again. If the list cannot be read, retry rather than treating it as empty. Changing a customer never rewrites an invoice already issued: each keeps the name and address it was issued with.
 
-A customer added by mistake is never deleted: open it and choose **Archive**. After a question, it is marked **Archived** and is no longer offered for a new quote, engagement or invoice; the documents already made keep naming it, and **Take back** offers it again. A member who chose a billing identity appears in the same list, marked **Member**; their billing identity is changed with the member, not archived here. Whoever may only read the customers opens each one and reads every field.
+A customer added by mistake is never deleted: open it and choose **Archive**. After a question, it is marked **Archived** and is no longer offered for a new quote, engagement or invoice; the documents already made keep naming it, and **Take back** offers it again. A member who chose a billing identity appears in the same list, marked **Member**; their billing identity is changed with the member, not archived here. Whoever may only read the customers opens each one and reads every field. Before that, the task names the other roles the person keeps; see [Roles here](help:user.members.roles-here).
 
 **A customer becomes a member.** Open the customer and choose **Make a member** (you need the right to manage customers and the right to manage members): they appear among the members, and their number, invoices, passes and bookings stay. If somebody has access to their invoices, the page asks whether that access stays or ends; the step cannot be taken back there.
 
@@ -1613,6 +1613,29 @@ A linked business and you each have your own document of the same order. When on
 - **In the demo,** looking through **The owner**, Kessler Conseil asks for a change of a purchase order of Atelier du Marché, the one whose number ends in 0007: 16 meditation cushions instead of 20, and a week later.
 
 **See also:** [When the two documents differ](help:user.money.orders.differ) · [Take over by itself what a linked business sends](help:user.money.orders.automatic) · [Sent by linked businesses](help:user.money.orders.received)
+
+<!-- anchor: user.money.orders.shipment -->
+### When a linked supplier ships
+
+**Audience:** Administrator · Owner
+
+A linked supplier says on which day it ships your order, and what it has sent already. You read both on your purchase order. An order counts as received only by what you record yourself.
+
+**Steps**
+
+1. Open the order in [Purchase orders](app:/money/purchase-orders). Above the lines stands the day you want the goods by and the day the supplier says it ships. A line that ships on another day has a sentence of its own.
+2. Under **On its way** you read each delivery: the day it was sent, how much of which line, the carrier and the tracking code. The symbol beside the code copies it.
+3. Once the goods are here, choose **Record a delivery**. The form starts with the quantities that are on their way. Check them against what arrived and correct them where they differ.
+
+**Good to know**
+
+- **Nothing happens by itself.** What the supplier says changes neither your order nor your stock.
+- **When all of it has arrived.** The deliveries stay on the order, now under **What was sent**.
+- **Goods that went back.** The delivery they came with says how much of it was sent back.
+- **When you are the supplier.** Open the order in [Sales orders](app:/money/orders), choose **Set ship days**, and enter each delivery with **Deliver**. **Carrier and tracking code** on the delivery takes the code once you have it. The linked customer reads all three, and the forms say so with its name.
+- **In the demo,** looking through **The owner**, the purchase order whose number ends in 0009 has three of five foam rollers on their way.
+
+**See also:** [Record a delivery](help:user.money.purchases.delivery) · [Deliver goods apart from the invoice](help:user.money.goods-delivery) · [When a shared order changes](help:user.money.orders.changes)
 
 <!-- anchor: user.money.orders.wish -->
 ### Ask a supplier to change an order

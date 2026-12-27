@@ -12,4 +12,4 @@ final businessNationalChannelsProvider = FutureProvider.autoDispose<List<Nationa
   final transmissions = ref.watch(eInvoiceTransmissionsProvider);
   final workspaceId = await currentWorkspaceId(ref);
   return workspaceId == null ? const [] : transmissions.fetchNationalChannels(workspaceId);
-});
+}, name: 'businessNationalChannelsProvider');

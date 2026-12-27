@@ -27,4 +27,4 @@ final myActionConfirmationsProvider =
         purpose: McpClientPurpose.confirmation,
       );
       return [for (final c in mine) c.withScope(scope)];
-    }, retry: (_, _) => null);
+    }, retry: (_, _) => null, name: 'myActionConfirmationsProvider');

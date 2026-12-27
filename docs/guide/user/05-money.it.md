@@ -1142,7 +1142,7 @@ Un fornitore ha contatti, ciascuno con un ruolo, e uno di essi è il suo contatt
 
 Scelga **Vedi debiti verso il fornitore** per consultare le sue fatture e gli importi residui. Usi **Carica altro** quando disponibile. Se il saldo o l'elenco non sono disponibili, riprovi invece di considerarli zero. Acquisti deve essere attivo e serve il permesso di vedere le finanze o gestire gli acquisti.
 
-Un fornitore che è anche uno dei suoi membri o clienti fatturati (un insegnante che le vende tappetini, un'azienda a cui emette fattura e che ripara le sue lampade) può essere collegato a loro come la stessa persona: nella scheda del fornitore scelga **Collega a un membro o cliente** e poi il membro o il cliente; chi porta il nome del fornitore compare per primo. La scheda indica allora **Anche membro** o **Anche cliente fatturato**, e la scheda del membro o del cliente **Anche fornitore**. Il collegamento non sposta denaro: ciò che deve al fornitore e ciò che la persona le deve restano due importi separati. Collegare e scollegare richiedono i permessi su acquisti e clienti fatturati; se qualcuno ha cambiato il collegamento nel frattempo, ne è avvisato e lo vede com'è ora.
+Un fornitore che è anche uno dei suoi membri o clienti fatturati (un insegnante che le vende tappetini, un'azienda a cui emette fattura e che ripara le sue lampade) può essere collegato a loro come la stessa persona: nella scheda del fornitore scelga **Collega a un membro o cliente** e poi il membro o il cliente; chi porta il nome del fornitore compare per primo. La scheda indica allora **Anche membro** o **Anche cliente fatturato**, e la scheda del membro o del cliente **Anche fornitore**. Il collegamento non sposta denaro: ciò che deve al fornitore e ciò che la persona le deve restano due importi separati. Collegare e scollegare richiedono i permessi su acquisti e clienti fatturati; se qualcuno ha cambiato il collegamento nel frattempo, ne è avvisato e lo vede com'è ora. Prima che un fornitore collegato sia archiviato, l'attività nomina gli altri ruoli che la persona mantiene; veda [Ruoli qui](help:user.members.roles-here).
 
 Un fornitore o un insegnante con una propria azienda su DesKilo può essere collegato anche a quell’azienda, con il suo consenso. La scheda la mostra allora in **Azienda collegata**: veda [Lavorare con un’azienda collegata](help:user.money.customers.link).
 
@@ -1157,7 +1157,7 @@ Aprire **Vendite e incassi** e poi **Clienti fatturati**. Qui si tengono le pers
 
 Scegliere **Aggiungere un cliente** e indicare un'azienda o un nome, l'indirizzo postale, il paese (qualsiasi paese, scelto da un elenco nella sua lingua; se il paese ha un elenco di regioni, anche la regione si sceglie da lì), la partita IVA e un indirizzo e-mail per la fattura. Un nuovo cliente inizia con il paese della propria azienda, e solo il nome è obbligatorio: ciò che serve in più a una fattura viene chiesto quando la si crea. Con **Verifica della partita IVA (VIES)** attiva, **Cerca con la partita IVA** interroga il registro dell'UE e compila il nome e l'indirizzo che possiede; li si controlla e si possono cambiare prima di salvare. Un numero scritto a mano è controllato solo nella forma. **Fatturato come** (azienda o privato) determina le diciture legali e il trattamento fiscale; solo chi può emettere fatture può modificarlo. Scegliere un cliente per aprirne la scheda, poi **Modifica** per cambiarlo. Se qualcun altro lo ha cambiato dopo l'apertura, non viene salvato nulla e si deve riaprirlo. Se l'elenco non può essere letto, riprovare invece di darlo per vuoto. Modificare un cliente non riscrive mai una fattura già emessa: ognuna conserva il nome e l'indirizzo con cui è stata emessa.
 
-Un cliente aggiunto per errore non viene mai cancellato: aprirlo e scegliere **Archivia**. Dopo una domanda è segnato come **Archiviato** e non viene più proposto per un nuovo preventivo, servizio o fattura; i documenti già fatti continuano a nominarlo, e **Ripristina** lo propone di nuovo. Un membro che ha scelto un'identità di fatturazione compare nello stesso elenco, segnato come **Membro**; la sua identità di fatturazione si modifica con il membro, non si archivia qui. Chi può solo leggere i clienti apre ognuno e ne legge tutti i campi.
+Un cliente aggiunto per errore non viene mai cancellato: aprirlo e scegliere **Archivia**. Dopo una domanda è segnato come **Archiviato** e non viene più proposto per un nuovo preventivo, servizio o fattura; i documenti già fatti continuano a nominarlo, e **Ripristina** lo propone di nuovo. Un membro che ha scelto un'identità di fatturazione compare nello stesso elenco, segnato come **Membro**; la sua identità di fatturazione si modifica con il membro, non si archivia qui. Chi può solo leggere i clienti apre ognuno e ne legge tutti i campi. Prima, l'attività nomina gli altri ruoli che la persona mantiene; veda [Ruoli qui](help:user.members.roles-here).
 
 **Un cliente diventa membro.** Apra il cliente e scelga **Rendi membro** (servono il diritto di gestire i clienti e quello di gestire i membri): compare tra i membri, e numero, fatture, carnet e prenotazioni restano. Se qualcuno ha accesso alle sue fatture, la pagina chiede se questo accesso resta o termina; il passo non si può annullare lì.
 
@@ -1613,6 +1613,29 @@ Un’azienda collegata e Lei avete ciascuno il proprio documento dello stesso or
 - **Nella demo,** con lo sguardo di **Proprietario**, Kessler Conseil chiede di modificare un ordine di acquisto dell’Atelier du Marché, quello il cui numero finisce con 0007: 16 cuscini da meditazione («Meditation cushion») invece di 20, e una settimana più tardi.
 
 **Vedi anche:** [Quando i due documenti sono diversi](help:user.money.orders.differ) · [Riprendere automaticamente ciò che invia un’azienda collegata](help:user.money.orders.automatic) · [Inviato da aziende collegate](help:user.money.orders.received)
+
+<!-- anchor: user.money.orders.shipment -->
+### Quando un fornitore collegato spedisce
+
+**Destinatari:** Amministratore · Proprietario
+
+Un fornitore collegato dichiara in quale giorno spedisce il Suo ordine e che cosa ha già spedito. Lei legge entrambe le cose sul Suo ordine di acquisto. Vale come ricevuto solo ciò che registra Lei.
+
+**Passaggi**
+
+1. Apra l’ordine in [Ordini di acquisto](app:/money/purchase-orders). Sopra le righe stanno il giorno entro cui desidera la merce e il giorno in cui il fornitore dichiara di spedire. Una riga spedita in un altro giorno ha una frase propria.
+2. In **In viaggio** legge ogni consegna: il giorno della spedizione, quanto di quale riga, il corriere e il codice di tracciamento. Il simbolo accanto al codice lo copia.
+3. Quando la merce è qui, scelga **Registra una consegna**. Il modulo parte dalle quantità in viaggio. Le confronti con quanto è arrivato e corregga ciò che non corrisponde.
+
+**Da sapere**
+
+- **Nulla avviene da solo.** Ciò che il fornitore dichiara non cambia né il Suo ordine né il Suo magazzino.
+- **Quando tutto è arrivato.** Le consegne restano sull’ordine, ora in **Quanto è stato spedito**.
+- **Merce rispedita.** La consegna con cui è arrivata dice quanto ne è stato rispedito.
+- **Quando il fornitore è Lei.** Apra l’ordine in [Ordini clienti](app:/money/orders), scelga **Fissa le date di spedizione** e inserisca ogni consegna con **Consegnare**. **Corriere e codice di tracciamento**, sulla consegna, accoglie il codice appena lo ha. Il cliente collegato legge tutte e tre le cose, e i moduli lo dicono con il suo nome.
+- **Nella demo,** con lo sguardo di **Proprietario**, l’ordine di acquisto il cui numero finisce con 0009 ha in viaggio tre rulli in schiuma su cinque («Foam roller»).
+
+**Vedi anche:** [Registrare una consegna](help:user.money.purchases.delivery) · [Consegnare le merci a parte dalla fattura](help:user.money.goods-delivery) · [Quando cambia un ordine condiviso](help:user.money.orders.changes)
 
 <!-- anchor: user.money.orders.wish -->
 ### Chiedere a un fornitore di modificare un ordine

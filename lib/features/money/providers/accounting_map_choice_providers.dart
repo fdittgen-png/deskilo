@@ -19,10 +19,13 @@ final accountingMapChoicesProvider = FutureProvider.autoDispose
       ref,
       scope,
     ) async {
-      final chart = await ref.watch(bookChartProvider.future);
-      final rates = await ref.watch(vatRatesProvider.future);
-      final suppliers = await ref.watch(suppliersProvider(scope.workspaceId).future);
+      final chartRead = ref.watch(bookChartProvider.future);
+      final ratesRead = ref.watch(vatRatesProvider.future);
+      final suppliersRead = ref.watch(suppliersProvider(scope.workspaceId).future);
       final space = ref.watch(accountingSystemsScopeProvider);
+      final chart = await chartRead;
+      final rates = await ratesRead;
+      final suppliers = await suppliersRead;
       List<AccountingMapChoice> byName(MapChoiceGroup g, Map<String, String> names) =>
           partyChoices(g, names)..sort((a, b) => compareNames(a.name, b.name));
       return AccountingMapChoices(
@@ -36,4 +39,4 @@ final accountingMapChoicesProvider = FutureProvider.autoDispose
         sites: byName(MapChoiceGroup.site, space.issuers),
         suppliers: byName(MapChoiceGroup.supplier, activeSupplierNames(suppliers)),
       );
-    });
+    }, name: 'accountingMapChoicesProvider');

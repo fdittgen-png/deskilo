@@ -19,4 +19,5 @@ final customerAddressCommandsProvider = Provider<CustomerAddressCommands>(
 final customerAddressesProvider = FutureProvider.autoDispose.family<List<CustomerAddress>, CustomerKey>(
   (ref, key) => ref.watch(billingCustomerRepositoryProvider).addresses.addresses(key.workspaceId, key.subjectId),
   retry: (_, _) => null,
+  name: 'customerAddressesProvider',
 );

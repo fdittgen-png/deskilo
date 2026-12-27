@@ -120,6 +120,16 @@ void main() {
       }
     });
 
+    test('two records that cannot be joined say who has to do it', () {
+      String? words(String code, [String? details]) =>
+          knownRefusalText(englishL10n, PostgrestException(message: 'x', code: code, details: details));
+      expect(words(DkCode.dku22, '{"reasons": ["own_record"]}'), englishL10n.recordsJoinOwnRecord);
+      expect(words(DkCode.dku22, '{"reasons": ["details_not_seen", "teaches"]}'), englishL10n.recordsJoinDetailsNotSeen);
+      expect(words(DkCode.dku22, '{"reasons": ["vat_id"]}'), englishL10n.recordsJoinRefused);
+      expect(words(DkCode.dku23), englishL10n.recordsJoinChanged);
+      expect(words(DkCode.dku24), englishL10n.recordsJoinUsed);
+    });
+
     test('records still under retention: nothing was deleted (#2571, DKE01)', () {
       final kept = _pg('retention: the books of this space are kept until 2036-12-31', code: DkCode.dke01);
       expect(knownRefusalOf(kept), KnownRefusal.retentionKept);

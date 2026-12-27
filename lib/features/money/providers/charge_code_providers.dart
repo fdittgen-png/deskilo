@@ -19,6 +19,7 @@ final chargeCodeRepositoryProvider = Provider<ChargeCodeRepository>(
 final chargeCodesProvider = FutureProvider.autoDispose.family<List<ChargeCode>, String>(
   (ref, workspaceId) => ref.watch(chargeCodeRepositoryProvider).list(workspaceId),
   retry: (_, _) => null,
+  name: 'chargeCodesProvider',
 );
 
 /// What a person does to the charge codes.

@@ -14,6 +14,8 @@
   "portalRegisterDirectory": "Vincular un servidor al directorio global",
   "portalPublication": "Página pública del espacio",
   "portalPublished": "Visible en el directorio público",
+  "portalTestBusiness": "Un negocio de prueba: aquí nada se reserva ni se factura de verdad.",
+  "portalTestPublish": "Este es un negocio de prueba. Todo el mundo puede verlo en cuanto es visible en el directorio público.",
   "portalPreview": "Vista externa",
   "portalSavePreview": "Guardar y ver la vista externa",
   "portalDescription": "Descripción",

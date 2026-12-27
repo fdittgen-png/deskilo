@@ -18,6 +18,7 @@ final myBusinessKindsReaderProvider = Provider<MyBusinessKindsReader>(
 final myBusinessKindsProvider = FutureProvider.autoDispose<Map<String, String>>(
   (ref) => ref.watch(myBusinessKindsReaderProvider).read(),
   retry: (_, _) => null,
+  name: 'myBusinessKindsProvider',
 );
 
 /// #3641 -- the way of offering a session the kind of business [workspaceId] proposes first

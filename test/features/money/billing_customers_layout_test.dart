@@ -27,6 +27,7 @@ import 'package:deskilo/core/ui/loading_view.dart';
 import 'package:deskilo/features/money/domain/billing_customer.dart';
 import 'package:deskilo/features/money/domain/billing_party_link.dart';
 import 'package:deskilo/features/money/presentation/screens/billing_customers_screen.dart';
+import 'package:deskilo/features/money/presentation/widgets/billing_customer_record.dart';
 import 'package:deskilo/features/money/providers/billing_customer_providers.dart';
 import 'package:deskilo/features/workspace/domain/workspace.dart';
 import 'package:deskilo/features/workspace/domain/workspace_permission.dart';
@@ -155,6 +156,28 @@ Future<void> _open(
   if (record != null) {
     await tester.tap(_key('billing-customer-row-$record'));
     await _settle(tester);
+  }
+}
+
+/// The list of the open record, which builds only what is near the visible part.
+Finder get _record => find
+    .descendant(
+      of: find.byType(BillingCustomerRecord),
+      matching: find.byType(Scrollable),
+    )
+    .first;
+
+/// Goes through the open record from its top to its end and calls [look] at
+/// every stop, so that what is further down is seen too.
+Future<void> _walkRecord(WidgetTester tester, void Function() look) async {
+  final position = tester.state<ScrollableState>(_record).position;
+  look();
+  while (position.pixels < position.maxScrollExtent) {
+    position.jumpTo(
+      (position.pixels + 300).clamp(0, position.maxScrollExtent).toDouble(),
+    );
+    await _settle(tester);
+    look();
   }
 }
 
@@ -339,15 +362,22 @@ void main() {
       record: 'c-1',
       permissions: const {WorkspacePermission.viewFinances},
     );
-    expect(find.text('1 rue du Port'), findsOneWidget);
-    expect(find.text('FR40303265045'), findsOneWidget);
-    expect(find.text('+33 4 67 00 00 00'), findsOneWidget);
-    expect(find.text(_en.linkedBusinessTitle), findsWidgets);
-    for (final door in ['edit', 'link-c-1', 'access-c-1', 'add']) {
-      expect(_key('billing-customer-$door'), findsNothing, reason: door);
-    }
-    // the accesses are read by who manages the customers only
-    expect(find.text(_en.billingAccessAction), findsNothing);
+    final fields = {
+      '1 rue du Port',
+      'FR40303265045',
+      '+33 4 67 00 00 00',
+      _en.linkedBusinessTitle,
+    };
+    final read = <String>{};
+    await _walkRecord(tester, () {
+      read.addAll(fields.where((f) => find.text(f).evaluate().isNotEmpty));
+      for (final door in ['edit', 'link-c-1', 'access-c-1', 'add']) {
+        expect(_key('billing-customer-$door'), findsNothing, reason: door);
+      }
+      // the accesses are read by who manages the customers only
+      expect(find.text(_en.billingAccessAction), findsNothing);
+    });
+    expect(read, fields);
   });
 
   testWidgets('on a phone a card opens the record as the page, and Back '
@@ -489,7 +519,11 @@ void main() {
   testWidgets('a code typed for the link is not dropped by a click beside '
       'the task', (tester) async {
     await _open(tester, const Size(1440, 900), record: 'c-3');
-    await tester.ensureVisible(_key('billing-customer-link-c-3'));
+    await tester.scrollUntilVisible(
+      _key('billing-customer-link-c-3'),
+      200,
+      scrollable: _record,
+    );
     await _settle(tester);
     await tester.tap(_key('billing-customer-link-c-3'));
     await _settle(tester);

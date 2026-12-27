@@ -65,7 +65,7 @@ select is_empty(
        from pg_proc p join pg_namespace n on n.oid = p.pronamespace
       where n.nspname = 'public' and p.prosecdef
         and has_function_privilege('anon', p.oid, 'EXECUTE')
-        and p.proname <> all (array['public_availability_read', 'public_network_descriptor']) $$,
+        and p.proname <> all (array['public_availability_read', 'public_network_descriptor', 'public_workspace_listing']) $$,
   'no SECURITY DEFINER function in public is executable by anon, other than the published anonymous reads'
 );
 

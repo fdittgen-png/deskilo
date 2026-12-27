@@ -65,7 +65,7 @@ begin
     -- #3671 order) before the check, so a second payment naming one of
     -- them waits for the first and then meets it (DKC06).
     perform 1 from public.invoices i
-     where i.id = any (v_claim) and i.workspace_id = p_workspace_id and i.member_id = p_member_id
+     where i.id = any (v_claim) and i.workspace_id = p_workspace_id and public.member_pays_for(p_member_id, i.member_id)
      order by i.id for update;
     perform public.check_payment_claim(p_workspace_id, p_member_id, v_claim, p_period, v_ws_currency);
     select sum(public.invoice_still_due_cents(x)) into v_due from unnest(v_claim) x;

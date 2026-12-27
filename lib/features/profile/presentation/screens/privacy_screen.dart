@@ -32,9 +32,6 @@ import '../widgets/rights_requests_tile.dart';
 /// The policy the store listings, the README and the help all point at.
 const _kPrivacyPolicyUrl = '${ExternalHosts.projectSite}privacy.html';
 
-/// A business as the page names it, and whether it is a test.
-typedef _Business = ({String id, String name, bool test});
-
 /// Where the privacy page stands, which decides whose matters it holds.
 enum PrivacyPlace {
   /// Among the person's own pages: what is about them and this device, then one business they choose.
@@ -90,7 +87,7 @@ class _PrivacyScreenState extends ConsumerState<PrivacyScreen> {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final now = ref.watch(currentWorkspaceProvider).value;
-    final businesses = <String, _Business>{
+    final businesses = <String, AccessBusiness>{
       for (final w in [...?ref.watch(myWorkspacesProvider).value, ?now])
         w.id: (id: w.id, name: w.name, test: w.env.isDevelopment),
     };
@@ -106,7 +103,7 @@ class _PrivacyScreenState extends ConsumerState<PrivacyScreen> {
   }
 
   /// What is about the person and this device, and after it the business chosen.
-  List<PageSection> _inMe(_Business? open, Map<String, _Business> businesses) {
+  List<PageSection> _inMe(AccessBusiness? open, Map<String, AccessBusiness> businesses) {
     final l10n = context.l10n;
     final list = ref.watch(myWorkspacesProvider);
     final names = {for (final w in businesses.values) w.id: w.name};
@@ -117,7 +114,7 @@ class _PrivacyScreenState extends ConsumerState<PrivacyScreen> {
         id: 'me',
         title: l10n.privacySectionMe,
         description: l10n.privacyIntro,
-        children: [_whoCanSee(), ?_takeWithMe(), const PushOptOutTile(), const ErrorReportsTile(), _consent(), _policy()],
+        children: [?_takeWithMe(), const PushOptOutTile(), const ErrorReportsTile(), _consent(), _policy()],
       ),
       if (chosen != null)
         PageSection(
@@ -134,6 +131,7 @@ class _PrivacyScreenState extends ConsumerState<PrivacyScreen> {
                 ),
           title: chosen.test ? '${chosen.name} · ${l10n.profilesPairDev}' : chosen.name,
           children: [
+            _whoCanSee(chosen),
             RightsRequestsTile(workspaceId: chosen.id, spaceNames: names),
             SpaceNoticeTile(workspaceId: chosen.id),
             PrivacyEraseTile(id: chosen.id, name: chosen.name),
@@ -156,7 +154,7 @@ class _PrivacyScreenState extends ConsumerState<PrivacyScreen> {
   }
 
   /// The page about the one business that is open.
-  List<PageSection> _ofTheOpen(_Business? open, Map<String, _Business> businesses) {
+  List<PageSection> _ofTheOpen(AccessBusiness? open, Map<String, AccessBusiness> businesses) {
     final l10n = context.l10n;
     final exportOn = ref.watch(enabledFeaturesSyncProvider).contains(WorkspaceFeature.memberDataExport);
     return [
@@ -165,7 +163,8 @@ class _PrivacyScreenState extends ConsumerState<PrivacyScreen> {
         title: l10n.privacySectionData,
         description: l10n.privacyIntro,
         children: [
-          _whoCanSee(),
+          // the page by itself says nothing of a business, so its panel keeps the plain title
+          _whoCanSee(widget.place == PrivacyPlace.business ? open : null),
           ?_takeWithMe(),
           // #4661 — erasure whatever the export feature says: the server asks only the self-service setting.
           if (open != null) PrivacyEraseTile(id: open.id, name: open.name),
@@ -209,8 +208,8 @@ class _PrivacyScreenState extends ConsumerState<PrivacyScreen> {
     ];
   }
 
-  /// Who can see my data, and who did.
-  Widget _whoCanSee() {
+  /// Who can see my data in [business], and who did; without one the panel answers for the open business.
+  Widget _whoCanSee(AccessBusiness? business) {
     final l10n = context.l10n;
     return HelpRow(
       key: const ValueKey('privacy-who-can-see'),
@@ -219,7 +218,7 @@ class _PrivacyScreenState extends ConsumerState<PrivacyScreen> {
       topic: l10n.helpHintPrivacyTopic,
       anchor: HelpAnchor.privacyVisibility,
       subtitle: Text(l10n.privacyWhoCanSeeHint),
-      onTap: () => showAccessSheet(context, ref),
+      onTap: () => showAccessSheet(context, ref, business: business),
     );
   }
 

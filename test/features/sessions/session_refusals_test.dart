@@ -25,7 +25,7 @@ class _Resources extends Fake implements SessionResourceRepository {
   final Object error;
 
   @override
-  Future<SessionPractitioner> savePractitioner(
+  Future<String> savePractitioner(
     String workspaceId,
     PractitionerDraft draft, {
     String? id,
@@ -67,7 +67,7 @@ PostgrestException _rule(String detail) => PostgrestException(
 );
 
 Future<String> _practitionerSays(Object error) async {
-  final refused = await SessionResourceCommands(
+  final (id: _, :refused) = await SessionResourceCommands(
     _Resources(error),
     FixedClock(DateTime.utc(2026, 5, 13)),
   ).savePractitioner('ws-1', const PractitionerDraft(displayName: 'Inès'));

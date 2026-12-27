@@ -108,7 +108,7 @@ final recordedSupplierPartiesProvider = FutureProvider.autoDispose.family<Map<St
     TraceLogger.instance.warn('money', 'suppliers not read for the bank movements while filming', error: e, stackTrace: st);
     return const {};
   }
-}, retry: (_, _) => null);
+}, retry: (_, _) => null, name: 'recordedSupplierPartiesProvider');
 
 /// [read] as a page of [workspaceId] shows it, for records that know a supplier by its name alone: the server's own words,
 /// and while the app is being filmed what [invent] makes of them. The function handed to [invent] gives each true name the
@@ -145,12 +145,14 @@ final bankAccountRepositoryProvider = Provider<BankAccountRepository>(
 final bankAccountsProvider = FutureProvider.autoDispose.family<List<BankAccount>, String>(
   (ref, workspaceId) => ref.watch(bankAccountRepositoryProvider).accounts(workspaceId),
   retry: (_, _) => null,
+  name: 'bankAccountsProvider',
 );
 
 /// The names earlier statements were imported under that no account carries yet.
 final unattachedBankNamesProvider = FutureProvider.autoDispose.family<List<UnattachedBankName>, String>(
   (ref, workspaceId) => ref.watch(bankAccountRepositoryProvider).unattached(workspaceId),
   retry: (_, _) => null,
+  name: 'unattachedBankNamesProvider',
 );
 
 /// #5201 -- the bank lines of a purchase: the debit it was recorded from and the lines that paid it.
@@ -163,6 +165,7 @@ final purchaseBankLinesProvider = FutureProvider.autoDispose
         return recording ? recordingPurchaseBankLines(lines, suppliers: await suppliers ?? const {}) : lines;
       },
       retry: (_, _) => null,
+      name: 'purchaseBankLinesProvider',
     );
 
 /// #4496 -- what is done to the bank accounts.

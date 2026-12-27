@@ -28,6 +28,7 @@ final workspaceAssetsProvider = FutureProvider.autoDispose
         ref.watch(workspaceAssetRepositoryProvider).fetchAssets(workspaceId),
         (assets, named) => [for (final a in assets) recordingAsset(a, named)],
       ),
+      name: 'workspaceAssetsProvider',
     );
 
 /// The equipment lines nobody has registered yet, with invented sellers while the app is filmed: a line is registered by
@@ -40,4 +41,5 @@ final assetCandidateLinesProvider = FutureProvider.autoDispose
         ref.watch(workspaceAssetRepositoryProvider).fetchCandidateLines(workspaceId),
         (lines, named) => [for (final l in lines) recordingCandidateLine(l, named)],
       ),
+      name: 'assetCandidateLinesProvider',
     );

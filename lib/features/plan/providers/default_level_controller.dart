@@ -15,8 +15,8 @@ abstract class DefaultLevelStore {
   /// The stored level id for [workspaceId], or null when never chosen.
   Future<String?> read(String workspaceId);
 
-  /// Persists [levelId] as the default for [workspaceId].
-  Future<void> write(String workspaceId, String levelId);
+  /// Persists [levelId] as the default for [workspaceId]; null clears it.
+  Future<void> write(String workspaceId, String? levelId);
 }
 
 class _PrefsDefaultLevelStore implements DefaultLevelStore {
@@ -27,9 +27,13 @@ class _PrefsDefaultLevelStore implements DefaultLevelStore {
       (await SharedPreferences.getInstance()).getString(_key(workspaceId));
 
   @override
-  Future<void> write(String workspaceId, String levelId) async {
+  Future<void> write(String workspaceId, String? levelId) async {
     final prefs = await SharedPreferences.getInstance();
-    await prefs.setString(_key(workspaceId), levelId);
+    if (levelId == null) {
+      await prefs.remove(_key(workspaceId));
+    } else {
+      await prefs.setString(_key(workspaceId), levelId);
+    }
   }
 }
 

@@ -2,6 +2,7 @@
 import 'package:flutter/material.dart';
 import 'package:schedule_board/schedule_board.dart' show BoardLook;
 
+import '../../../core/ui/kit/test_mark.dart';
 import '../../../core/ui/me_kit/me_entry.dart';
 import '../../../core/ui/me_kit/me_tokens.dart';
 import '../domain/public_workspace.dart';
@@ -102,7 +103,11 @@ class _DirectoryCarouselState extends State<DirectoryCarousel> {
                   titleLines: DirectoryCarousel._lines,
                   hue: placeHueOf(context, place),
                   face: PlaceFace(place, keys: 'directory-card-picture-$id', size: MeLayout.faceSize),
-                  corner: WorkspaceFeedback(workspace: place),
+                  corner: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    spacing: MeSpace.s1,
+                    children: [if (place.isTest) const TestMark(), WorkspaceFeedback(workspace: place)],
+                  ),
                   lines: [
                     if (address.isNotEmpty) Text(address, maxLines: DirectoryCarousel._lines, overflow: TextOverflow.ellipsis),
                   ],

@@ -35,7 +35,7 @@ begin
    where s.workspace_id = p_workspace_id and s.id = v_booking.session_id;
   -- what may pay, in the order it is taken; each locked, then judged again under its lock
   for v_id in
-    select p.entitlement_id from public.session_entitlement_payers(p_workspace_id, v_booking.member_id, v_booking.session_id) p
+    select p.entitlement_id from public.session_entitlement_payers(p_workspace_id, public.member_record_kept(v_booking.member_id), v_booking.session_id) p
      order by p.position
   loop
     select * into v_e from public.session_entitlements e where e.id = v_id and e.state = 'active' for update;

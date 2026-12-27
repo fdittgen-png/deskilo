@@ -38,7 +38,7 @@ final recordedPaymentsPageProvider = FutureProvider.autoDispose
                 ? null
                 : RecordedPaymentsCursor(matchedAt: at, id: id),
           );
-    });
+    }, name: 'recordedPaymentsPageProvider');
 
 /// #3587 — which window of match payments: the space and its days.
 typedef _ReceivedWindow = ({String workspaceId, DateTime from, DateTime to});
@@ -84,4 +84,5 @@ final receivedPaymentsProvider = FutureProvider.autoDispose
         // calendar.
         dayOf: (instant) => instant,
       ),
+      name: 'receivedPaymentsProvider',
     );

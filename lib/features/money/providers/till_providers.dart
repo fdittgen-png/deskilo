@@ -30,7 +30,7 @@ final tillPassesOfferedProvider = Provider<bool>((ref) => false);
 
 /// #4473 -- the places of the business a seat display may show (levels, rooms, desks and seats, each named by its path
 /// on the plan). The app composes it from the floor plan (tillBoardPlacesFromApp); none until it does.
-final tillBoardPlacesProvider = FutureProvider<List<TillBoardPlace>>((ref) async => const []);
+final tillBoardPlacesProvider = FutureProvider<List<TillBoardPlace>>((ref) async => const [], name: 'tillBoardPlacesProvider');
 
 /// #4476 -- the till's copies of a receipt: the till port itself where it prints them, null where it does not.
 final tillCopyPortProvider = Provider<TillCopyPort?>((ref) => switch (ref.watch(tillPortProvider)) {
@@ -68,6 +68,7 @@ final tillStockProvider = FutureProvider.autoDispose.family<Map<String, String>,
       ? await ref.watch(tillStockPortProvider)?.stockOnKeys(workspaceId) ?? const {}
       : const {},
   retry: (_, _) => null,
+  name: 'tillStockProvider',
 );
 
 /// #4366 -- the lots a till may sell an item from: the till port itself where it reads them, null where it does not.
@@ -82,12 +83,14 @@ final tillLotsPortProvider = Provider<TillLotsPort?>((ref) => switch (ref.watch(
 final tillReadinessProvider = FutureProvider.autoDispose.family<TillReadiness, String>(
   (ref, workspaceId) => ref.watch(tillPortProvider).readiness(workspaceId),
   retry: (_, _) => null,
+  name: 'tillReadinessProvider',
 );
 
 /// #4184 -- a finalized receipt as its frozen document, through the versioned reader.
 final counterReceiptProvider = FutureProvider.autoDispose.family<CounterReceiptDocument, ({String workspaceId, String receiptId})>(
   (ref, key) => ref.watch(tillPortProvider).receipt(key.workspaceId, key.receiptId),
   retry: (_, _) => null,
+  name: 'counterReceiptProvider',
 );
 
 /// #4366 -- one till session per business, kept for as long as the app runs: a sale whose answer was lost is still
@@ -108,6 +111,7 @@ final tillOfflinePortProvider = Provider<TillOfflinePort>((ref) => throw Unimple
 final tillOfflineReviewProvider = FutureProvider.autoDispose.family<OfflineList, ({String workspaceId, String sessionId})>(
   (ref, k) => ref.watch(tillOfflinePortProvider).list(k.workspaceId, sessionId: k.sessionId),
   retry: (_, _) => null,
+  name: 'tillOfflineReviewProvider',
 );
 
 /// #4373 -- where the offline state of a business's till is kept (#4938: one per till): the app wires the secure store (`tillOfflineStoreFromApp`); the

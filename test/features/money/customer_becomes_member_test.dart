@@ -136,7 +136,7 @@ void main() {
     expect(bench.customers.keepAnswers, [null]);
     expect(bench.opened, [_id], reason: 'the page of the member opens');
     expect(bench.customers.of(bench.workspaceId).single.status, 'active');
-    expect(_key('billing-customer-is-member'), findsOneWidget);
+    expect(_key('billing-customer-member-page'), findsOneWidget);
     expect(_key('billing-customer-make-member'), findsNothing);
     await bench.tap('billing-customer-member-page');
     expect(bench.opened, [_id, _id]);
@@ -215,7 +215,7 @@ void main() {
     await bench.tap('make-member-confirm');
     expect(find.text(_en.billingCustomerMemberAlready), findsOneWidget);
     expect(_key('make-member-confirm'), findsNothing);
-    expect(_key('billing-customer-is-member'), findsOneWidget);
+    expect(_key('billing-customer-member-page'), findsOneWidget);
     expect(bench.opened, isEmpty);
   });
 

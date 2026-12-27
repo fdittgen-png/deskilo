@@ -33,7 +33,7 @@ final _billPartnersProvider = FutureProvider.autoDispose<({String workspaceId, D
   if (workspace == null) return null;
   final others = (await repository.fetchDecisionOverview(workspace.id)).bills;
   return others == null ? null : (workspaceId: workspace.id, others: others);
-}, retry: (_, _) => null);
+}, retry: (_, _) => null, name: '_billPartnersProvider');
 
 /// Watched from the shell's build: the first person who approves bills beside the reader is named once.
 void watchSharedDecisions(WidgetRef ref, AppLocalizations l10n) {

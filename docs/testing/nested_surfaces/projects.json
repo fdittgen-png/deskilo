@@ -2,5 +2,7 @@
   "debt": {
     "lib/features/projects/presentation/project_editor_fields.dart::showAppTimePicker>inline": 1
   },
-  "excluded": {}
+  "excluded": {
+    "lib/features/projects/presentation/project_period_field.dart::showAppDateRangePicker>inline": "private to the period field and opened by its button: test/features/projects/project_work_list_test.dart opens it over the days of the address and leaves it without a change"
+  }
 }

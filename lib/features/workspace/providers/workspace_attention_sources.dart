@@ -17,6 +17,7 @@ import '../domain/business_profile.dart';
 import '../domain/member.dart';
 import '../domain/setup_guide_plan.dart';
 import '../domain/switched_off_by_kind.dart';
+import '../domain/waiting_figures.dart';
 import '../domain/workspace.dart';
 import '../domain/workspace_feature.dart';
 import '../domain/workspace_permission.dart';
@@ -24,6 +25,7 @@ import '../domain/workspace_process.dart';
 import '../domain/workspace_readiness.dart';
 import 'attention_sources.dart';
 import 'business_kind_providers.dart';
+import 'figured_attention_source.dart';
 import 'local_setup_providers.dart';
 import 'settings_providers.dart';
 import 'workspace_providers.dart';
@@ -40,37 +42,33 @@ final workspaceAttentionSources = [
 /// People asking to join: ONE line counting them, for whoever may admit
 /// them, the screen it opens asking the same right. Each person is named by
 /// identity, so the join request's own decision does not say them twice.
-final _pendingMembersAttention = AttentionSource(
+final _pendingMembersAttention = figuredAttentionSource(
   id: 'members',
   permissions: const {WorkspacePermission.manageMembers},
   reads: [workspaceMembersProvider],
-  lines: (ref) async {
-    final pending = [
-      for (final m in await ref.watch(workspaceMembersProvider.future))
-        if (m.status == MemberStatus.pending) m,
-    ];
-    if (pending.isEmpty) return const [];
+  single: (ref, _) async {
     // The row's creation is when the person asked; a member read without
     // its stamp has no known age rather than "today".
     final waits = {
-      for (final m in pending) 'member:${m.id}': m.system.createdAt,
+      for (final m in await ref.watch(workspaceMembersProvider.future))
+        if (m.status == MemberStatus.pending) m.id: m.system.createdAt,
     };
-    return [
+    return WaitingFigure(count: waits.length, since: oldestOf(waits.values), waits: waits);
+  },
+  lines: (_) => (figure) => [
+    if (figure.count > 0)
       Attention(
         kind: AttentionKind.person,
         subject: 'members',
         action: AttentionAction.admit,
-        waitingSince: oldestOf(waits.values),
-        count: pending.length,
+        waitingSince: figure.since,
+        count: figure.count,
         // #4840 -- one person waiting opens that person, Approve and Reject
         // in view; several open the list showing only those waiting.
-        route: pending.length == 1
-            ? '/members/${pending.single.id}'
-            : '/members?chip=pending',
-        waits: waits,
+        route: figure.waits.length == 1 ? '/members/${figure.waits.keys.single}' : '/members?chip=pending',
+        waits: {for (final MapEntry(key: id, value: since) in figure.waits.entries) 'member:$id': since},
       ),
-    ];
-  },
+  ],
 );
 
 /// #2332 — switched-on capabilities a switched-off prerequisite holds back,

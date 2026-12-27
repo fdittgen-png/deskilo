@@ -22,8 +22,7 @@ final classPricePortProvider = Provider<ClassPricePort>(
 /// shown on the classes of another.
 final classPricesProvider = FutureProvider.autoDispose.family<Map<String, ClassPrice>, String>((ref, workspaceId) async {
   final now = ref.watch(clockProvider).now();
+  final port = ref.watch(classPricePortProvider);
   final weeks = await ref.watch(sessionWeeksAheadProvider(workspaceId).future);
-  return ref
-      .watch(classPricePortProvider)
-      .prices(workspaceId, from: now, to: now.add(Duration(days: 7 * weeks)));
-});
+  return port.prices(workspaceId, from: now, to: now.add(Duration(days: 7 * weeks)));
+}, name: 'classPricesProvider');

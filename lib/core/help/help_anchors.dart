@@ -165,6 +165,9 @@ abstract final class HelpAnchor {
   /// Everything an administrator can do for one member.
   static const membersActions = 'user.members.actions';
 
+  /// What one person is to the business: the roles on their page, how one is added and what stays when one ends.
+  static const membersRolesHere = 'user.members.roles-here';
+
   /// What ends with a membership, what stays, and whether the person stays a customer.
   static const membersLeaving = 'user.members.leaving';
 

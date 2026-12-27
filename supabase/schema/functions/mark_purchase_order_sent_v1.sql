@@ -15,6 +15,7 @@ begin
   if p_request_id is null then raise exception 'a request id is required' using errcode = '22023'; end if;
   v_done := public.purchase_request_begin(p_workspace_id, p_request_id, 'order_sent', v_digest);
   if v_done is not null then return v_done; end if;
+  perform public.interworkspace_hold(p_workspace_id, null, p_order_id);
   select * into v_order from public.purchase_orders
    where id = p_order_id and workspace_id = p_workspace_id for update;
   if v_order.id is null then raise exception 'unknown purchase order' using errcode = '22023'; end if;

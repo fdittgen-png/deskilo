@@ -6,11 +6,17 @@
 // their features' reads, and
 // they are composed here, where the features are, so the workspace imports
 // none of them (as overview_today_wiring.dart does for the Today cards).
+import 'package:flutter/scheduler.dart' show SchedulerBinding;
 import 'package:flutter_riverpod/misc.dart' show Override;
 
+import '../core/privacy/recording_providers.dart' show recordingPrivacyProvider;
+import '../features/workspace/data/supabase_waiting_figures.dart';
 import '../features/workspace/providers/attention_changes.dart';
+import '../features/workspace/providers/attention_providers.dart' show pageDrawnProvider;
 import '../features/workspace/providers/attention_sources.dart';
+import '../features/workspace/providers/waiting_figures.dart';
 import '../features/workspace/providers/workspace_attention_sources.dart';
+import '../features/workspace/providers/workspace_providers.dart' show selectedWorkspaceClientProvider;
 import 'attention_sources/absence_attention_source.dart';
 import 'attention_sources/event_attention_source.dart';
 import 'attention_sources/installation_attention_sources.dart';
@@ -19,6 +25,7 @@ import 'attention_sources/money_review_attention_sources.dart';
 import 'attention_sources/people_attention_sources.dart';
 import 'attention_sources/stock_attention_sources.dart';
 import 'attention_sources/yours_attention_sources.dart';
+import 'attention_writes.dart';
 
 /// Puts the sources of What needs you in a scope's overrides (main.dart, the
 /// demo container, the test helpers). A decision on one event comes first,
@@ -36,7 +43,23 @@ final List<Override> attentionFromFeatures = [
     ...yoursAttentionSources,
   ]),
   attentionTablesProvider.overrideWithValue(_attentionTables),
+  attentionWritesProvider.overrideWithValue(attentionWrites),
+  // While the app is filmed a sender carries the invented name the pages give it, which only the list knows.
+  sourcesReadByListProvider.overrideWith((ref) => {if (ref.watch(recordingPrivacyProvider)) 'linkedInvoices'}),
 ];
+
+/// Has the figures of What needs you come from the server of the open business, in one read (main.dart). Not in the Demo, which
+/// has no server: there each source reads its own list.
+final Override waitingFiguresFromServer = waitingFiguresProvider.overrideWith(
+  (ref) => SupabaseWaitingFigures(ref.watch(selectedWorkspaceClientProvider)),
+);
+
+/// Has What needs you ask after the page that is being drawn (main.dart). An app that draws nothing, in the background, does not
+/// wait for a frame.
+final Override attentionAfterThePage = pageDrawnProvider.overrideWithValue(() async {
+  final binding = SchedulerBinding.instance;
+  if (binding.framesEnabled) await binding.endOfFrame;
+});
 
 /// The tables that touch a source beyond those its own reads are declared
 /// for, by the source's id: what the menu's count reads again after a change

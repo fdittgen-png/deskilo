@@ -34,6 +34,7 @@ final instanceTraceReportsProvider = FutureProvider.autoDispose
     .family<List<InstanceTraceReport>, DateTime?>(
       (ref, before) =>
           ref.watch(instanceRepositoryProvider).traceReports(before: before),
+      name: 'instanceTraceReportsProvider',
     );
 
 /// #4731 — the forms' timings of the last [hours] hours, for the installation's operator.
@@ -41,6 +42,7 @@ final instanceTimingOverviewProvider = FutureProvider.autoDispose.family<TimingO
   (ref, hours) => ref
       .watch(instanceRepositoryProvider)
       .timingOverview(since: ref.read(clockProvider).now().subtract(Duration(hours: hours))),
+  name: 'instanceTimingOverviewProvider',
 );
 
 /// #4731 — where the time of one form went in the last hours, by its route.
@@ -48,6 +50,7 @@ final instanceFormBreakdownProvider = FutureProvider.autoDispose.family<FormBrea
   (ref, q) => ref
       .watch(instanceRepositoryProvider)
       .formBreakdown(q.route, since: ref.read(clockProvider).now().subtract(Duration(hours: q.hours))),
+  name: 'instanceFormBreakdownProvider',
 );
 
 /// What the owner asks of the instance's roles (#1829).
@@ -75,6 +78,7 @@ final installationFeaturesProvider = FutureProvider<Map<String, bool>>(
     return ref.watch(installationFeaturesRepositoryProvider).read();
   },
   retry: (_, _) => null,
+  name: 'installationFeaturesProvider',
 );
 
 /// Whether [feature], one of [installationFeatures], is on for this installation.

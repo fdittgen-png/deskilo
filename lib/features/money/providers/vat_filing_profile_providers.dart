@@ -23,6 +23,7 @@ final vatFilingProfileRepositoryProvider = Provider<VatFilingProfileRepository>(
 final vatFilingProfilesProvider = FutureProvider.autoDispose.family<List<VatFilingProfile>, String>(
   (ref, workspaceId) => ref.watch(vatFilingProfileRepositoryProvider).profiles(workspaceId),
   retry: (_, _) => null,
+  name: 'vatFilingProfilesProvider',
 );
 
 /// What the owner does to the profiles.

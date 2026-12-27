@@ -14,6 +14,7 @@ typedef BiClassNamesKey = ({String workspaceId, SessionKpiDimension of});
 /// The names of what stands now, by id; the app overrides it with its own reads.
 final biClassNamesReaderProvider = FutureProvider.autoDispose.family<Map<String, String>, BiClassNamesKey>(
   (ref, key) async => const {},
+  name: 'biClassNamesReaderProvider',
 );
 
 /// The names a reader may see, by id. A teacher is asked for by nobody without the right to people.
@@ -21,4 +22,4 @@ final biClassNamesProvider = FutureProvider.autoDispose.family<Map<String, Strin
   final hidden = key.of == SessionKpiDimension.practitioner &&
       !ref.watch(myPermissionsProvider).contains(WorkspacePermission.viewPersonalData);
   return hidden ? const {} : ref.watch(biClassNamesReaderProvider(key).future);
-});
+}, name: 'biClassNamesProvider');

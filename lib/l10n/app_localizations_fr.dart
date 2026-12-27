@@ -343,6 +343,11 @@ class AppLocalizationsFr extends AppLocalizations {
       'Tous les membres de l\'espace — le plan montre l\'occupation à tout le monde.';
 
   @override
+  String accessWhoCanSeeIn(String business) {
+    return 'Qui peut voir mes données chez $business';
+  }
+
+  @override
   String get accessoriesActive => 'Actif';
 
   @override
@@ -39876,6 +39881,11 @@ class AppLocalizationsFr extends AppLocalizations {
   String get orderShipDaysTitle => 'Dates d\'expédition';
 
   @override
+  String orderShipmentReader(String business) {
+    return '$business lit les jours d’expédition et les livraisons saisis ici.';
+  }
+
+  @override
   String orderShipsAfterWanted(String date) {
     return 'Expédition le $date, après la date souhaitée';
   }
@@ -42503,6 +42513,57 @@ class AppLocalizationsFr extends AppLocalizations {
   String get permWriteClientRecords => 'Écrire dans les dossiers clients';
 
   @override
+  String get personRoleCustomer => 'Client';
+
+  @override
+  String get personRoleEmployed => 'Emploi ici';
+
+  @override
+  String get personRoleEnded => 'Terminé';
+
+  @override
+  String personRoleFromTo(String from, String until) {
+    return 'Du $from au $until';
+  }
+
+  @override
+  String get personRoleMember => 'Membre';
+
+  @override
+  String personRoleSince(String date) {
+    return 'Depuis le $date';
+  }
+
+  @override
+  String personRoleSupplierNotLinked(String name) {
+    return 'Le fournisseur est enregistré, mais pas encore lié à $name.';
+  }
+
+  @override
+  String get personRoleTeacher => 'Enseignement';
+
+  @override
+  String personRoleTeacherNotLinked(String name) {
+    return 'La fiche d’enseignement est enregistrée, mais pas encore liée à $name. Enregistrez à nouveau pour la lier.';
+  }
+
+  @override
+  String personRoleTeacherOfAnother(String name) {
+    return 'Cette fiche d’enseignement appartient à un autre membre. Elle n’a pas été liée à $name et rien n’a été modifié.';
+  }
+
+  @override
+  String personRoleUntil(String date) {
+    return 'Jusqu’au $date';
+  }
+
+  @override
+  String get personRolesNoAccess => 'Un rôle ne donne à lui seul aucun accès.';
+
+  @override
+  String get personRolesTitle => 'Rôles ici';
+
+  @override
   String get personalBirthday => 'Date de naissance';
 
   @override
@@ -43404,6 +43465,14 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get portalSendCode => 'Envoyer le code de connexion';
+
+  @override
+  String get portalTestBusiness =>
+      'Une entreprise de test : rien n’y est réservé ni facturé pour de vrai.';
+
+  @override
+  String get portalTestPublish =>
+      'C’est une entreprise de test. Tout le monde peut la voir dès qu’elle est visible dans l’annuaire public.';
 
   @override
   String get portalUseCode => 'Utiliser un code par e-mail';
@@ -44733,6 +44802,112 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get projectWaitingHelp =>
       'Ce temps ne compte dans aucun total tant qu’il n’est pas accepté.';
+
+  @override
+  String get projectWorkAllDates => 'Toutes les dates';
+
+  @override
+  String get projectWorkBasis => 'Base';
+
+  @override
+  String get projectWorkBillableHours => 'Heures facturables';
+
+  @override
+  String get projectWorkByDay => 'Par jour de travail';
+
+  @override
+  String get projectWorkCost => 'Coût HT';
+
+  @override
+  String get projectWorkCostWithVat => 'Coût TTC';
+
+  @override
+  String projectWorkCounted(String time) {
+    return '$time comptées, par jour de travail';
+  }
+
+  @override
+  String get projectWorkExport => 'Exporter (CSV)';
+
+  @override
+  String projectWorkFilters(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Filtrer ($count)',
+      one: 'Filtrer ($count)',
+      zero: 'Filtrer',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String projectWorkFrom(String day) {
+    return 'À partir du $day';
+  }
+
+  @override
+  String get projectWorkGone => 'N’existe plus';
+
+  @override
+  String projectWorkInvoiceSelected(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Facturer la sélection ($count)',
+      one: 'Facturer la sélection ($count)',
+      zero: 'Facturer la sélection',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String projectWorkLater(String time, String amount) {
+    return 'Prévu pour plus tard et non compté : $time, $amount';
+  }
+
+  @override
+  String get projectWorkMilestoneGone => 'Ce jalon n’existe plus.';
+
+  @override
+  String get projectWorkMinutes => 'Durée en minutes';
+
+  @override
+  String get projectWorkNet => 'Ventes HT';
+
+  @override
+  String get projectWorkNoSuppliers =>
+      'Le travail des fournisseurs n’est pas dans cette liste. Il faut le droit aux achats pour le voir.';
+
+  @override
+  String get projectWorkNoneFound =>
+      'Aucun travail ne correspond à ces filtres.';
+
+  @override
+  String get projectWorkNotOnInvoice =>
+      'Seuls le temps et les ventes vont sur une facture.';
+
+  @override
+  String get projectWorkPersonGone =>
+      'Cette personne n’est plus sur le projet.';
+
+  @override
+  String get projectWorkPrice => 'Prix HT';
+
+  @override
+  String get projectWorkPrint => 'Imprimer (PDF)';
+
+  @override
+  String get projectWorkPrintFailed =>
+      'La liste n’a pas pu être préparée pour l’impression. Réessayez.';
+
+  @override
+  String get projectWorkThisWeek => 'Cette semaine';
+
+  @override
+  String projectWorkUntil(String day) {
+    return 'Jusqu’au $day';
+  }
 
   @override
   String projectsAddKind(String kind) {
@@ -46238,6 +46413,14 @@ class AppLocalizationsFr extends AppLocalizations {
   String get purchaseOrderNote => 'Note au fournisseur';
 
   @override
+  String get purchaseOrderOnItsWay => 'En route';
+
+  @override
+  String purchaseOrderOnItsWayHint(String business) {
+    return 'C’est ce que $business dit avoir expédié, non ce qui est arrivé. Enregistrez la livraison une fois la marchandise reçue.';
+  }
+
+  @override
   String get purchaseOrderPickDate => 'Choisir la date de livraison prévue';
 
   @override
@@ -46305,6 +46488,11 @@ class AppLocalizationsFr extends AppLocalizations {
       'Indiquez pourquoi ces marchandises sont refusées';
 
   @override
+  String purchaseOrderReceiveShipped(String business) {
+    return 'Les quantités sont celles que $business a expédiées. Vérifiez-les avec ce qui est arrivé.';
+  }
+
+  @override
   String get purchaseOrderReceiveSubmit => 'Enregistrer la livraison';
 
   @override
@@ -46354,6 +46542,16 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String purchaseOrderSellerShips(String business, String date) {
+    return '$business annonce l’expédition le $date';
+  }
+
+  @override
+  String purchaseOrderSellerShipsLine(String line, String date) {
+    return '$line : expédition le $date';
+  }
+
+  @override
   String get purchaseOrderSendAgain =>
       'Appuyez sur « Marquer comme envoyée » pour réessayer.';
 
@@ -46383,6 +46581,33 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get purchaseOrderSendUnconfirmed =>
       'Aucune réponse confirmée. Vérifiez auprès du fournisseur avant de renvoyer.';
+
+  @override
+  String get purchaseOrderSent => 'Ce qui a été expédié';
+
+  @override
+  String get purchaseOrderSentAllBack => 'Tout a été renvoyé';
+
+  @override
+  String purchaseOrderSentBack(String quantity) {
+    return 'Renvoyé : $quantity';
+  }
+
+  @override
+  String purchaseOrderSentDelivery(String number, String date) {
+    return 'Livraison $number, expédiée le $date';
+  }
+
+  @override
+  String purchaseOrderSentLeftOut(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count lignes ne figurent pas sur cette commande',
+      one: '$count ligne ne figure pas sur cette commande',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get purchaseOrderSentLinked =>
@@ -48424,6 +48649,26 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get recordsFilter => 'Filtrer';
+
+  @override
+  String get recordsJoinChanged =>
+      'L’une des deux fiches a changé entre-temps. Rouvrez l’aperçu et vérifiez-le.';
+
+  @override
+  String get recordsJoinDetailsNotSeen =>
+      'Certaines informations de ces fiches ne vous sont pas affichées. Elles doivent être comparées par une personne autorisée à les lire.';
+
+  @override
+  String get recordsJoinOwnRecord =>
+      'Quelqu’un d’autre doit le faire : l’une de ces fiches est la vôtre.';
+
+  @override
+  String get recordsJoinRefused =>
+      'Ces deux fiches ne peuvent pas être réunies.';
+
+  @override
+  String get recordsJoinUsed =>
+      'Cette réunion ne peut plus être annulée : un élément déplacé a été utilisé ou modifié depuis.';
 
   @override
   String get recordsLocationAoNotice =>
@@ -52843,6 +53088,20 @@ class AppLocalizationsFr extends AppLocalizations {
   String get roleEditorSaveFailed => 'Le rôle n\'a pas été enregistré.';
 
   @override
+  String get roleEndConfirm => 'Mettre fin au rôle';
+
+  @override
+  String roleEndTitle(String name, String role) {
+    String _temp0 = intl.Intl.selectLogic(role, {
+      'customer': '$name ne fait plus partie des clients',
+      'teacher': '$name cesse d’enseigner',
+      'supplier': '$name ne fait plus partie des fournisseurs',
+      'other': 'Un rôle de $name prend fin',
+    });
+    return '$_temp0';
+  }
+
+  @override
   String get roleGiveFailed => 'Le rôle n\'a pas été attribué.';
 
   @override
@@ -52891,6 +53150,41 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get rolesIntroReadOnly =>
       'Lecture seule : voici les permissions de chaque rôle. Votre rôle est mis en évidence.';
+
+  @override
+  String rolesLeftClasses(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count cours prévus',
+      one: '$count cours prévu',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get rolesLeftClassesUnread =>
+      'Les cours prévus n’ont pas pu être lus.';
+
+  @override
+  String get rolesLeftHint =>
+      'Cochez un rôle pour y mettre fin aujourd’hui aussi.';
+
+  @override
+  String rolesLeftLead(String name) {
+    return '$name reste ici comme :';
+  }
+
+  @override
+  String get rolesLeftNotEnded => 'Pas encore terminé';
+
+  @override
+  String get rolesLeftRetry =>
+      'Tous les rôles n’ont pas pris fin. Ce qui a réussi reste acquis. Réessayez pour les autres.';
+
+  @override
+  String get rolesLeftUnread =>
+      'Tous les rôles n’ont pas pu être lus. Il peut en rester plus que ceux indiqués ici.';
 
   @override
   String get rolesOfSpaceAdd => 'Ajouter un rôle';
@@ -54137,7 +54431,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get searchWordsFunctionProjectTime =>
-      'feuille de temps, heures, temps de travail, saisie des heures';
+      'feuille de temps, heures, temps de travail, saisie des heures, rapport d’heures';
 
   @override
   String get searchWordsFunctionPromotions =>
