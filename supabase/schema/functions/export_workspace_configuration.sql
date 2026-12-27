@@ -43,9 +43,12 @@ begin
       'invoice_pdf_template', coalesce(w.invoice_pdf_template, '{}'::jsonb),
       'feature_flags', public.resolved_feature_flags(w.feature_flags),
       'payment_instructions', coalesce(w.payment_instructions, '{}'::jsonb),
+      'business_kind', coalesce(public.setting_value(p_workspace_id, 'business.kind') #>> '{}', ''),
+      'business_more_kinds', coalesce(public.setting_value(p_workspace_id, 'business.more_kinds') #>> '{}', ''),
       'lexicon', coalesce(w.lexicon, '{}'::jsonb),
       'branding', coalesce(w.branding, '{}'::jsonb)),
-    'tables', jsonb_build_object(
+    'tables', case when public.has_permission(p_workspace_id, 'manageConfiguration')
+        then jsonb_build_object('workspace_setup_journeys', public.configuration_setup_export(p_workspace_id)) else '{}'::jsonb end || jsonb_build_object(
       'vat_rates', coalesce((select jsonb_agg(jsonb_build_object(
           'label', r.label, 'percent', r.percent, 'category', r.category,
           'is_default', r.is_default, 'active', r.active, 'group_key', r.group_key,
@@ -61,11 +64,12 @@ begin
           'name', p.name, 'days', p.days, 'price_cents', p.price_cents, 'active', p.active,
           'vat_rate', (select r.label from public.vat_rates r where r.id = p.vat_rate_id))
           order by p.name) from public.packages p where p.workspace_id = p_workspace_id), '[]'::jsonb),
-      'services', coalesce((select jsonb_agg(jsonb_build_object(
-          'name', s.name, 'price_cents', s.price_cents, 'active', s.active, 'stock', s.stock,
-          'vat_rate', (select r.label from public.vat_rates r where r.id = s.vat_rate_id),
-          'supply_class', s.supply_class)
-          order by s.name) from public.services s where s.workspace_id = p_workspace_id), '[]'::jsonb),
+      'services', public.configuration_rows_export(p_workspace_id, 'services'),
+      'workspace_units', public.configuration_rows_export(p_workspace_id, 'workspace_units'),
+      'session_rooms', public.configuration_rows_export(p_workspace_id, 'session_rooms'),
+      'service_categories', public.configuration_rows_export(p_workspace_id, 'service_categories'),
+      'session_entitlement_products', public.configuration_rows_export(p_workspace_id, 'session_entitlement_products'),
+      'business_settings', public.configuration_settings_export(p_workspace_id),
       'workspace_field_definitions',
         public.field_definitions_export(p_workspace_id),
       'workspace_roles', public.workspace_roles_export(p_workspace_id),

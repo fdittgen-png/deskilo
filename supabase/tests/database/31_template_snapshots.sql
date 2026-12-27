@@ -112,7 +112,7 @@ select is(
 select is(
   (select entities from public.workspace_template_applications
     where workspace_id = current_setting('deskilo.tpl.dst')::uuid),
-  array['booking_rules'],
+  array['booking_rules', 'business_settings'],
   'the application is recorded with exactly what it applied');
 
 update public.workspace_templates set schema_version = 999
