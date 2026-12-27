@@ -12,10 +12,12 @@ import '../../core/time/clock.dart';
 import '../../features/events/providers/event_providers.dart';
 import '../../features/money/application/receivables.dart';
 import '../../features/money/application/receivables_answers.dart';
+import '../../features/money/domain/billing_run_overview.dart';
 import '../../features/money/presentation/invoicing/invoicing_home.dart'
     show InvoicingSource;
 import '../../features/money/presentation/invoicing/invoicing_home_data.dart';
 import '../../features/money/presentation/invoicing/invoicing_reads.dart';
+import '../../features/money/providers/billing_run_overview_providers.dart';
 import '../../features/money/providers/invoice_original_providers.dart';
 import '../../features/money/providers/money_providers.dart';
 import '../../features/workspace/domain/attention.dart';
@@ -43,6 +45,7 @@ final invoicingTodoAttention = AttentionSource(
     unassignedMoneyProvider,
     invoicingOverviewProvider,
     invoicesWithoutOriginalProvider,
+    billingRunOverviewProvider,
   ],
   lines: (ref) async {
     final wizard = ref
@@ -92,6 +95,10 @@ Future<InvoicingHomeData> _homeData(Ref ref) async {
     ref.watch(unassignedMoneyProvider.future),
   ).wait;
   final workspaceRead = ref.watch(currentWorkspaceProvider.future);
+  // unread, the home names the source and counts none: the same here
+  final runsRead = ref
+      .watch(billingRunOverviewProvider.future)
+      .then((o) => o, onError: (Object _) => BillingRunOverview.none);
   final overviewRead = ref.watch(invoicingOverviewProvider.future);
   final (workspace, overview, (invoices, rules, _, _, _, _, _, money)) = await (
     workspaceRead,
@@ -99,6 +106,7 @@ Future<InvoicingHomeData> _homeData(Ref ref) async {
     statuses,
   ).wait;
   final originals = await originalsRead;
+  final runs = await runsRead;
   await decidableRead;
   final receivables = reader.read(invoices);
   final currency = workspace?.currencyCode ?? '';
@@ -118,6 +126,12 @@ Future<InvoicingHomeData> _homeData(Ref ref) async {
     failed: {if (overview.unchecked.isNotEmpty) InvoicingSource.toInvoice},
     holdsUnassigned: money.holdersAmong(receivables),
     originalsToKeep: originals,
+    notThrough: runs.notThrough,
+    notIssued: notIssuedBesideMonth(
+      runs.notIssued,
+      monthPeriod: overview.period,
+      monthCustomers: {for (final e in overview.toInvoice) e.memberId},
+    ).length,
   );
 }
 
@@ -172,6 +186,8 @@ AttentionKind _rankOf(TodoKind kind) => switch (kind) {
   TodoKind.matchPayments ||
   TodoKind.payOutRefunds => AttentionKind.money,
   TodoKind.invoiceTheMonth ||
+  TodoKind.notIssued ||
+  TodoKind.notThrough ||
   TodoKind.rejectedEInvoices ||
   TodoKind.issueDrafts ||
   TodoKind.keepOriginals => AttentionKind.month,

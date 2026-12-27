@@ -4332,6 +4332,9 @@
   "billingCustomersTitle": "Rechnungskunden",
   "billingCustomersUnavailable": "Rechnungskunden sind auf dieser Installation noch nicht verfügbar. Es wurde nichts geändert.",
   "billingFeeBands": "Gebührenbänder",
+  "billingFirstOfMonth": "Am Ersten des Monats",
+  "billingLastRun": "Letzter Lauf am {day}: {issued, plural, =0{keine Rechnung ausgestellt} one{{issued} Rechnung ausgestellt} other{{issued} Rechnungen ausgestellt}}",
+  "billingLastRunMissed": "{count, plural, one{{count} nicht ausgestellt} other{{count} nicht ausgestellt}}",
   "billingLevelKind": "Art",
   "billingLevelListed": "Diese Stufe ist bereits aufgeführt.",
   "billingLevelNotOffered": "Nicht angeboten",
@@ -4349,6 +4352,7 @@
   "@billingNewPackage": {
     "description": "Title above the new-day-pack form on the billing screen (#537)"
   },
+  "billingNoRunYet": "Der Lauf hat noch nicht stattgefunden.",
   "billingOnColumn": "Im Verkauf",
   "billingOneFeeHint": "Was ein Mitglied jeden Monat zahlt.",
   "billingPackageDays": "Tage",
@@ -16168,6 +16172,8 @@
       }
     }
   },
+  "invoicingTodoNotIssued": "{count, plural, one{{count} Rechnung wurde nicht von selbst ausgestellt} other{{count} Rechnungen wurden nicht von selbst ausgestellt}}",
+  "invoicingTodoNotThrough": "{count, plural, one{{count} Lauf oder geplante Ausgabe ist nicht durchgelaufen} other{{count} Läufe oder geplante Ausgaben sind nicht durchgelaufen}}",
   "invoicingTodoRefunds": "Erstattungen auszahlen",
   "@invoicingTodoRefunds": {
     "description": "#3587 To do: credit notes owed"
@@ -20363,6 +20369,33 @@
   "@notFoundTitle": {
     "description": "#4695 the title of the page an unknown address leads to"
   },
+  "notIssuedAgain": "Erneut starten",
+  "notIssuedApproval": "Das Ausstellen braucht eine Freigabe.",
+  "notIssuedAsk": "Freigabe anfragen",
+  "notIssuedBusiness": "Angaben des Betriebs öffnen",
+  "notIssuedClosed": "Das Ausstellen von Rechnungen ist ausgeschaltet.",
+  "notIssuedConfirm": "Rechnung für {name}, {month}, ausstellen?",
+  "notIssuedCustomer": "Kunde öffnen",
+  "notIssuedEmpty": "Hier ist nichts mehr auszustellen.",
+  "notIssuedExpenses": "Nicht eingetragene geplante Ausgaben",
+  "notIssuedFault": "Auf dem Server ist ein Fehler aufgetreten ({code}).",
+  "notIssuedInMonth": "Kunden vom {month} stehen auch beim Monat, der abzurechnen ist; dort stellen Sie die Rechnungen gemeinsam aus.",
+  "notIssuedIssue": "Ausstellen",
+  "notIssuedKindExpense": "Geplante Ausgabe",
+  "notIssuedKindOther": "Andere Rechnung",
+  "notIssuedKindRoomHire": "Raummiete",
+  "notIssuedKindRun": "Lauf des Betriebs",
+  "notIssuedKindStudio": "Studio-Abonnement",
+  "notIssuedKindSubscription": "Abonnement",
+  "notIssuedKindUsage": "Nutzung des Monats",
+  "notIssuedMissing": "Es fehlt: {details}",
+  "notIssuedOther": "Diese Version der App kennt den Grund nicht.",
+  "notIssuedPlanned": "Geplante Ausgaben öffnen",
+  "notIssuedRefused": "Eine Regel des Betriebs hat es abgelehnt ({code}).",
+  "notIssuedRuns": "Nicht durchgelaufene Läufe",
+  "notIssuedShow": "Gründe anzeigen",
+  "notIssuedTitle": "Nicht von selbst ausgestellt",
+  "notIssuedVat": "Die USt-IdNr. des Kunden ist noch nicht geprüft.",
   "noteRefAlert": "Hinweis",
   "noteRefFilterCount": "{shown} von {total}",
   "noteRefFilterEmpty": "Keine Treffer.",

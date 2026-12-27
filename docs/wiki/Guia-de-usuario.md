@@ -7788,6 +7788,9 @@ Quiere elegir cuándo salen las dos facturas automáticas: la suscripción antes
 
 - Cada mitad necesita tener su función activada en [Funciones](#un-interruptor-de-función): «Facturas de suscripción» y «Facturas de fin de mes».
 - Por tanto, la factura de suscripción puede nombrar un mes que aún no ha empezado.
+- Las facturas salen de noche, por sí solas. Una noche en la que la ejecución no tuvo lugar se recupera mientras dure el mes. No se emite nada de los meses anteriores: facture esos usted mismo en [La pantalla de Facturación](#la-pantalla-de-facturación).
+- Debajo de los días lee cuándo fue la última ejecución, cuántas facturas emitió y cuántas no. Pulse ese número, o **Ver los motivos**, para ver para quién y por qué. La siguiente ejecución lo intenta de nuevo.
+- La misma lista nombra los gastos previstos que no se registraron y las ejecuciones que fallaron. Solo ve los gastos previstos si puede ver los gastos.
 
 **Véase también:** [Reglas de recordatorio](#reglas-de-recordatorio) · [Tramos de tarifas](#tramos-de-tarifas)
 
@@ -9071,6 +9074,7 @@ Abre la facturación y ve lo que le deben, lo que queda por hacer y las facturas
 **Conviene saber**
 
 - Un cliente con alquileres hasta hoy que no están en ninguna factura tiene su propia entrada en **Pendiente**: su nombre, el número de alquileres, el importe y **Facturar**. El botón abre una factura nueva con esos alquileres; la página del cliente muestra la misma línea. Las fechas posteriores de un alquiler repetido esperan hasta que llega su día.
+- Una factura que no se emitió por sí sola tiene una entrada en **Pendiente**; los gastos previstos y las ejecuciones que no se completaron tienen otra. **Ver los motivos** abre la lista: el cliente, el mes, el motivo y un botón. **Abrir cliente** lleva a la dirección que falta; de vuelta en la lista, pulse **Emitir**. La línea desaparece en cuanto existe la factura. Consulte [Calendario de facturación](#calendario-de-facturación).
 - Una nota de crédito que la empresa debe nunca cuenta como lo que le deben: espera en **Pagar reembolsos**.
 - Cada estado es una palabra además de un color: **Vence hoy**, **Pago recibido · por conciliar**, **Esperando la confirmación del cliente**, **En pausa**. Una factura está en retraso a partir del día siguiente a su vencimiento: solo entonces cuenta los días de retraso y se ofrece un recordatorio.
 - Sus propias facturas están en sus finanzas, en **Mis propias facturas**.
