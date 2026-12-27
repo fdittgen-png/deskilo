@@ -71,6 +71,7 @@ void main() {
       () {
     for (final name in const [
       'Policies equal the migrations',
+      'Read and write rights equal the migrations',
       'Effective contract',
       'Database disciplines',
     ]) {
@@ -89,6 +90,7 @@ void main() {
     expect((verdict['env'] as YamlMap).keys, [
       'REPLAY',
       'POLICIES',
+      'GRANTS',
       'CONTRACT',
       'PGTAP',
       'FILES',

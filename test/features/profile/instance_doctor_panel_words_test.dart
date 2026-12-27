@@ -76,6 +76,46 @@ void main() {
     });
   }
 
+  testWidgets('the two alarms about read and write rights are worded in every '
+      'locale, and name the right', (tester) async {
+    for (final locale in AppLocalizations.supportedLocales) {
+      final words = lookupAppLocalizations(locale);
+      // The panel shows the lines of a detail without their indentation.
+      String shown(String detail) =>
+          detail.replaceAll(RegExp(r'\n\s+'), '\n');
+      const lost = 'installation_identity.personal_home_url anon select';
+      const added = 'public_person_cards.bio anon update';
+      await _pump(tester, locale, const [
+        DoctorFinding.typed(
+          DoctorLevel.alarm,
+          DoctorWords.grants,
+          count: 1,
+          facts: [GrantCheck.missing, lost],
+        ),
+        DoctorFinding.typed(
+          DoctorLevel.alarm,
+          DoctorWords.grants,
+          count: 1,
+          facts: [GrantCheck.additional, added],
+        ),
+      ]);
+      expect(find.text(words.instanceDoctorGrantsMissingTitle), findsOneWidget);
+      expect(
+        find.text(shown(words.instanceDoctorGrantsMissingDetail(lost))),
+        findsOneWidget,
+      );
+      expect(
+        find.text(words.instanceDoctorGrantsAdditionalTitle),
+        findsOneWidget,
+      );
+      expect(
+        find.text(shown(words.instanceDoctorGrantsAdditionalDetail(added))),
+        findsOneWidget,
+      );
+      await tester.pumpWidget(const SizedBox());
+    }
+  });
+
   testWidgets('a typed finding is worded by the catalogue in every locale', (tester) async {
     for (final locale in AppLocalizations.supportedLocales) {
       final words = lookupAppLocalizations(locale);

@@ -10,6 +10,7 @@ import '../data/app_failure_from.dart';
 import '../data/server_error.dart';
 import '../failure/app_failure.dart';
 import 'feature_refusals.dart';
+import 'named_component.dart';
 import 'refusal_action.dart';
 
 /// #1305 S2 — the refusals every surface can meet, whatever it was doing.
@@ -275,6 +276,7 @@ KnownRefusal? knownRefusalOf(Object error) {
 /// While the app is filmed ([filming]) a refusal that names people names them as the pages do.
 String? knownRefusalText(AppLocalizations l10n, Object error, {bool filming = false}) =>
     _tooSlowText(l10n, error) ??
+    componentRefusalText(l10n, error) ??
     _featureText(l10n, error, filming: filming) ??
     switch (knownRefusalOf(error)) {
       KnownRefusal.permission => l10n.refusalPermission,

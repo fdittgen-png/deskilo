@@ -1681,6 +1681,16 @@ jobs:
           fi
           echo "policies: $(wc -l < replay-policies.txt | tr -d ' ') match"
 
+      # The same question for the rights: who may read or write a table or a
+      # column. The doctor compares a live installation with this file.
+      - name: Read and write rights equal the migrations
+        id: grants
+        if: steps.migrations.outcome == 'success'
+        continue-on-error: true
+        env:
+          DB_URL: ${{ steps.migrations.outputs.db-url }}
+        run: bash scripts/grants_check.sh "$DB_URL"
+
       # #1455 — the effective SQL contract, read from the replay: the
       # signatures, grants and body digests a reviewer would otherwise have
       # to reconstruct from fifty anchored patches. Committed, like the
@@ -1875,6 +1885,7 @@ jobs:
             "Database disciplines=${{ steps.pgtap.outcome }}" \
             "Database disciplines on another day=${{ steps.pgtap_day.outcome }}" \
             "Policies equal the migrations=${{ steps.policies.outcome }}" \
+            "Read and write rights equal the migrations=${{ steps.grants.outcome }}" \
             "Effective contract=${{ steps.contract.outcome }}" \
             "Restore drill=${{ steps.restore.outcome }}" \
             "A member can start a payment=${{ steps.payments.outcome }}" \

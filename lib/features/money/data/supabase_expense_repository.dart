@@ -201,7 +201,12 @@ class SupabaseExpenseRepository implements ExpenseRepository {
     final rows = await fetchAllPages(table: 'expense_occurrences', build: () => _client.from('expense_occurrences')
         // #2569 — a contract occurrence (a lease) is an expected obligation,
         // matched to the supplier invoice, so only outlays are confirmed here.
-        .select('*, expense_schedules!inner(title, amount_cents, origin)')
+        // Two foreign keys lead to the schedule, and the server refuses a read
+        // that leaves it the choice. The one named here carries the business
+        // too. The rows still come under the table's own name.
+        .select(
+          '*, expense_schedules!expense_occurrences_schedule_id_same_workspace!inner(title, amount_cents, origin)',
+        )
         .eq('workspace_id', workspaceId)
         .eq('expense_schedules.origin', 'member_outlay')
         .order('due_on', ascending: true)

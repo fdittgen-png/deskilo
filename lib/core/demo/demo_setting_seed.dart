@@ -8,13 +8,19 @@ import '../../features/workspace/domain/business_profile.dart';
 import '../settings/settings.dart';
 import 'demo_space_ids.dart';
 
-/// The code of the main kind the space [workspaceId] says it is in the seed; null for one that says none.
-String? demoSeedKind(String workspaceId) {
-  for (final v in demoSettingSeed) {
-    if (v.workspaceId == workspaceId && v.key == businessKindKey) return '${v.value}';
-  }
-  return null;
+/// What the space [workspaceId] stores in [settings] for the setting [key]; null while it stores nothing.
+Future<String?> demoStoredSetting(SettingsStore? settings, String workspaceId, String key) async {
+  // the history answers without the registry, which not every reader has loaded
+  final versions = await settings?.history(workspaceId, key) ?? const [];
+  return switch (versions.where((v) => v.validTo == null).firstOrNull) {
+    final current? => '${current.value}',
+    null => null,
+  };
 }
+
+/// The code of the main kind the space [workspaceId] says it is; null for one that says none.
+Future<String?> demoKindOf(SettingsStore? settings, String workspaceId) =>
+    demoStoredSetting(settings, workspaceId, businessKindKey);
 
 const List<SettingVersion> demoSettingSeed = [
   SettingVersion(

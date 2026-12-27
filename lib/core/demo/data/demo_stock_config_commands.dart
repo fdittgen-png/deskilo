@@ -205,6 +205,9 @@ class DemoStockConfigCommands implements StockConfigCommands, SupplierTermsReade
 
   bool _mine(String id) => id == workspaceId;
 
+  /// The settings of the item [itemId] as they stand; null for one that has none yet.
+  StockItemConfig? itemNow(String itemId) => _items[itemId];
+
   @override
   Future<StockItemConfig?> item(String workspaceId, String itemId) async {
     if (!_mine(workspaceId)) return null;

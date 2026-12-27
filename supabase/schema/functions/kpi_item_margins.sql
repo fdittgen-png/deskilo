@@ -13,6 +13,8 @@ declare
   v_start date; v_cut date;
   v_method text; v_mixed boolean;
   v_lines jsonb; v_sales jsonb; v_cost jsonb;
+  -- What one unit of the stock of an item costs, for what a composed item is made of.
+  v_part_cost jsonb;
   v_prices jsonb; v_products jsonb; v_vendors jsonb;
   v_unresolved int; v_ambiguous int; v_cost_unresolved int;
   v_quality text[] := '{}'; v_reasons text[] := '{}';
@@ -64,6 +66,8 @@ begin
                and lower(btrim(s.name)) = lower(btrim(l.supply ->> 'name'))) as namesakes,
            case when l.service_id is null and (l.supply ->> 'quantity') ~ '^[0-9]+(\.[0-9]+)?$'
                 then (l.supply ->> 'quantity')::numeric else l.quantity end as qty,
+           -- A supply is counted in the unit of the stock; a line says the unit it was bought in.
+           case when l.service_id is not null then nullif(btrim(l.unit), '') end as bought_in,
            case when l.net_cents is null then l.gross_cents
                 when l.nonrecoverable_tax_cents is null then l.net_cents + l.tax_cents
                 else l.net_cents + l.nonrecoverable_tax_cents end::bigint as cost
@@ -77,6 +81,11 @@ begin
   select coalesce(jsonb_agg(jsonb_build_object(
            'item', r.item, 'supplier_id', r.supplier_id, 'currency', r.currency,
            'dated', r.dated, 'created', r.created_datetime, 'qty', r.qty, 'cost', r.cost,
+           -- the same quantity in the unit of the stock; null when the unit does not convert to it
+           'stocked', (select r.qty * f.num / f.den
+                         from public.services s
+                        cross join lateral public.unit_factor(p_workspace_id, s.id, r.bought_in, s.inventory_unit) f
+                        where s.id = r.item),
            'in_range', r.dated >= v_start)) filter (where r.item is not null and r.qty > 0), '[]'::jsonb),
          count(*) filter (where r.item is null and r.dated >= v_start and r.namesakes <= 1),
          count(*) filter (where r.item is null and r.dated >= v_start and r.namesakes > 1),
@@ -87,19 +96,34 @@ begin
     from raw r;
 
   -- What each item sold in the months: the confirmed consumptions, by their
-  -- billing month, net of VAT.
-  select coalesce(jsonb_agg(jsonb_build_object(
-           'item', x.item, 'units', x.units, 'net', x.net)), '[]'::jsonb)
-    into v_sales
-    from (select (e.payload ->> 'service_id')::uuid as item,
-                 sum(coalesce((e.payload ->> 'quantity')::numeric, 1)) as units,
-                 sum(public.vat_split_net(le.amount_cents, coalesce(le.vat_percent, 0))) as net
+  -- billing month, net of VAT. A consumption that took the components of its
+  -- item says them in its movements; 'own' counts the units sold as themselves.
+  with sold as (
+          select e.id, (e.payload ->> 'service_id')::uuid as item,
+                 coalesce((e.payload ->> 'quantity')::numeric, 1) as units,
+                 public.vat_split_net(le.amount_cents, coalesce(le.vat_percent, 0)) as net
             from public.events e
             join public.ledger_entries le on le.event_id = e.id and le.kind = 'charge'
            where e.workspace_id = p_workspace_id and e.type = 'service_charge'
              and e.status = 'confirmed' and le.period between p_from and p_to
              and (e.payload ->> 'service_id') ~ '^[0-9a-f-]{36}$'
-           group by 1) x;
+  ), taken as (
+    select m.event_id, m.item_id as part, sum(m.quantity) as quantity
+      from public.stock_movements m
+     where m.workspace_id = p_workspace_id and m.reason = 'sale' and m.composition_id is not null
+       and m.event_id in (select s.id from sold s)
+     group by 1, 2
+  )
+  select coalesce(jsonb_agg(jsonb_build_object(
+           'item', x.item, 'units', x.units, 'net', x.net, 'own', x.own,
+           'parts', (select jsonb_object_agg(p.part, p.quantity)
+                       from (select t.part, sum(t.quantity) as quantity from taken t
+                              where t.event_id in (select s.id from sold s where s.item = x.item)
+                              group by 1) p))), '[]'::jsonb)
+    into v_sales
+    from (select s.item, sum(s.units) as units, sum(s.net) as net,
+                 coalesce(sum(s.units) filter (where not exists (select 1 from taken t where t.event_id = s.id)), 0) as own
+            from sold s group by 1) x;
 
   v_mixed := exists (select 1 from jsonb_array_elements(v_lines) e
                       where e ->> 'currency' <> v_currency);
@@ -116,6 +140,20 @@ begin
                  case when v_method = 'last'
                       then (array_agg(l.cost / l.qty order by l.dated desc, l.created desc))[1]
                       else sum(l.cost) / nullif(sum(l.qty), 0) end as unit_cost
+            from lines l group by 1) c;
+
+  -- The same per unit of the stock, in which the movements of a component count;
+  -- unknown when a bill it rests on names a unit that does not convert.
+  with lines as (
+    select * from jsonb_to_recordset(v_lines) x(
+      item uuid, dated date, created timestamptz, stocked numeric, cost bigint)
+  )
+  select coalesce(jsonb_object_agg(c.item, c.unit_cost), '{}'::jsonb)
+    into v_part_cost
+    from (select l.item,
+                 case when v_method = 'last'
+                      then (array_agg(l.cost / nullif(l.stocked, 0) order by l.dated desc, l.created desc))[1]
+                      when bool_and(l.stocked is not null) then sum(l.cost) / nullif(sum(l.stocked), 0) end as unit_cost
             from lines l group by 1) c;
 
   with lines as (
@@ -146,10 +184,18 @@ begin
     into v_prices;
 
   with sales as (
-    select * from jsonb_to_recordset(v_sales) x(item uuid, units numeric, net bigint)
+    select * from jsonb_to_recordset(v_sales) x(item uuid, units numeric, net bigint, own numeric, parts jsonb)
   ), costed as (
-    select s.item, s.units, s.net, (v_cost ->> s.item::text)::numeric as unit_cost
+    -- A composed item costs what its components cost, all of them or none; what was sold as itself, its own cost.
+    select s.item, s.units, s.net,
+           case when s.parts is null then (v_cost ->> s.item::text)::numeric
+                else (made.cost + case when s.own = 0 then 0 else s.own * (v_cost ->> s.item::text)::numeric end)
+                     / nullif(s.units, 0) end as unit_cost
       from sales s
+     cross join lateral (
+       select case when bool_and(v_part_cost ->> p.key is not null)
+                   then sum(p.value::numeric * (v_part_cost ->> p.key)::numeric) end as cost
+         from jsonb_each_text(coalesce(s.parts, '{}'::jsonb)) p) made
   ), rows as (
     select c.*, case when c.unit_cost is null then null else round(c.units * c.unit_cost)::bigint end as cogs,
            row_number() over (order by c.net desc, c.item) as rank

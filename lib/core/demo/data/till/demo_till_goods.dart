@@ -8,6 +8,7 @@ import 'package:deskilo_invoice_model/deskilo_invoice_model.dart'
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 
 import '../../../codes/dk_code.dart';
+import '../demo_sold_parts.dart';
 import '../demo_till_lots.dart' show demoTracedLots;
 import '../demo_till_parts.dart' show demoTillRefused;
 import 'demo_till_domain.dart';
@@ -28,8 +29,18 @@ abstract interface class DemoCounterGoods {
     ExactQuantity quantity,
   );
 
-  /// The index of the first line the selling place cannot serve, or null.
-  int? shortLine(List<({String itemId, ExactQuantity quantity})> lines);
+  /// The first line the selling place cannot serve, with the refusal that names a short component, or null.
+  DemoShortLine? shortLine(List<({String itemId, ExactQuantity quantity})> lines, {bool atTill = false});
+
+  /// The goods of the line numbered [line] of the receipt [receiptId] come back on the correction [correctionId]:
+  /// [quantity] of it in [unit].
+  void takeBackAtCounter(
+    String receiptId,
+    String correctionId, {
+    required int line,
+    required ExactQuantity quantity,
+    required String unit,
+  });
 
   /// Moves the goods of a finalized counter receipt [receiptId] out of the selling place, linked to it; answers the
   /// lots each line ([DemoCounterGoodsLine.n]) took.
@@ -63,11 +74,11 @@ List<DemoCounterGoodsLine> demoCounterGoodsLines(
               ExactQuantity.parse(l.quantity),
         ),
   ];
-  if (out.isNotEmpty &&
-      goods.shortLine([
-            for (final g in out) (itemId: g.itemId, quantity: g.quantity),
-          ]) !=
-          null) {
+  final short = out.isEmpty
+      ? null
+      : goods.shortLine([for (final g in out) (itemId: g.itemId, quantity: g.quantity)], atTill: true);
+  if (short != null) {
+    if (short.component case final refusal?) throw refusal;
     throw demoTillRefused(
       DkCode.dkl07,
       'not enough at the selling place',

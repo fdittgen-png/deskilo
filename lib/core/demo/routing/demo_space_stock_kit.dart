@@ -207,12 +207,12 @@ class DemoStock {
     units = DemoStockHandlingUnits(ledger);
     receiving = DemoStockReceivingCommands(id, orders, config, ledger, tags: tags);
     cycleCounts = DemoStockCycleCounts(id, ledger, reversals, registry, tags, () => viewer.permissions, orders.now);
-    expiry = DemoStockExpiry(
+    ledger.expiryOf = (expiry = DemoStockExpiry(
       now,
       tags,
       itemsOfGroup: (item, group) async =>
           (await itemGroups.effective(id, item)).groupId == group,
-    );
+    )).expiresOn;
     demoGoodsDeliveryOf(money, () => ledger, now).store = DemoDeliveryStore(ledger, tags, expiry, itemGroups.trackingOf);
     // #4558, #4561; #4623 SO5: the orders deliver too
     seeded =

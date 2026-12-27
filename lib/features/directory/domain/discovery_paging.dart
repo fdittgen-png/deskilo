@@ -10,6 +10,7 @@
 // repeats another's cards. The directory's own list of sources pages the
 // same way: more directories append new sources and keep every source
 // already listed as it stands.
+import '../../../core/failure/app_failure.dart' show TypedRefusal;
 import 'public_workspace.dart';
 
 /// #3554 — what one discovery listing asks of every source: the words typed,
@@ -88,13 +89,28 @@ class DirectorySource {
   int get hashCode => Object.hash(origin, key);
 }
 
+/// Which other installations there are could not be read
+/// ([DirectorySourcesPage.ownOnly]), so whether one of them still shows
+/// something is not known. Never the same as "no longer listed".
+class OtherSourcesUnread implements TypedRefusal {
+  const OtherSourcesUnread();
+  @override
+  String toString() => 'OtherSourcesUnread()';
+}
+
 /// One page of the directory's list of sources.
 class DirectorySourcesPage {
   const DirectorySourcesPage(
     this.sources, {
     this.refused = const [],
+    this.ownOnly = false,
     required this.more,
   });
+
+  /// The list of the other installations could not be read, because the
+  /// installation refuses to say where it is: this page names the
+  /// installation itself alone, and places of others are missing.
+  final bool ownOnly;
 
   /// The sources this page names that may be asked for cards, in the
   /// directory's order.
@@ -210,6 +226,7 @@ class DiscoveryResults {
   const DiscoveryResults({
     this.sources = const [],
     this.refused = const [],
+    this.ownOnly = false,
     this.sourcePages = 0,
     this.moreSources = false,
     this.sourcesFailed = false,
@@ -219,6 +236,10 @@ class DiscoveryResults {
 
   /// Sources a directory page named and that are never contacted.
   final List<String> refused;
+
+  /// Only the installation itself could be asked
+  /// ([DirectorySourcesPage.ownOnly]).
+  final bool ownOnly;
 
   /// How many pages of the directory's source list arrived.
   final int sourcePages;
@@ -236,6 +257,7 @@ class DiscoveryResults {
           if (known.add(s.origin)) SourceListing(s),
       ],
       refused: [...refused, ...page.refused],
+      ownOnly: ownOnly || page.ownOnly,
       sourcePages: sourcePages + 1,
       moreSources: page.more,
     );
@@ -247,6 +269,7 @@ class DiscoveryResults {
   }) => DiscoveryResults(
     sources: sources,
     refused: refused,
+    ownOnly: ownOnly,
     sourcePages: sourcePages,
     moreSources: moreSources,
     sourcesFailed: failed,
@@ -273,6 +296,7 @@ class DiscoveryResults {
         if (s.origin == origin) change(s) else s,
     ],
     refused: refused,
+    ownOnly: ownOnly,
     sourcePages: sourcePages,
     moreSources: moreSources,
     sourcesFailed: sourcesFailed,

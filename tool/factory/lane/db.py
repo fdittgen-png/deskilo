@@ -10,7 +10,7 @@ other two ask about locks), the three snapshots were byte for byte those of CI, 
 Usage, in the worktree, work committed or not:
   python3 ~/.claude/lane-tools/db.py 961 [341 ...]   the migrations, the snapshots and these pgTAP files: seconds. Use it while writing.
   python3 ~/.claude/lane-tools/db.py                 the same with the whole suite, two to three minutes (timeout 10): before a READY.
-It WRITES assets/instance/contract.txt, policies.txt and supabase/schema/functions/ of the worktree when they differ: commit
+It WRITES assets/instance/contract.txt, policies.txt, grants.txt and supabase/schema/functions/ of the worktree when they differ: commit
 them, then run regen.sh as always. --no-write only says so. --snapshots does only this part, without tests.
 The whole run repeats the pgTAP files the branch changes with every call the first of its connection, then at every hour of
 tomorrow, on the six days after, at the turn of the month and on both nights the clock changes (--hours with file numbers does
@@ -110,10 +110,12 @@ def snapshots(data, tmp, write):
     clone(data, tmp + '/snapdata')
     open(tmp + '/c.sql', 'w').write(run('bash', 'scripts/contract_check.sh', '--print-sql').stdout)
     open(tmp + '/f.sql', 'w').write(run('python3', 'scripts/function_snapshot.py', 'sql').stdout)
-    code, said = node('snap', tmp + '/snapdata', tmp + '/c.sql', tmp + '/f.sql', tmp)
+    # the list of read and write rights: a branch from before it has neither the question nor the file
+    rights = ['scripts/public_grants.sql'] if os.path.exists('scripts/public_grants.sql') else []
+    code, said = node('snap', tmp + '/snapdata', tmp + '/c.sql', tmp + '/f.sql', tmp, *rights)
     if code: raise SystemExit('db: the snapshots could not be read\n' + said)
     differ = []
-    for name in ('contract', 'policies'):
+    for name in ('contract', 'policies') + (('grants',) if rights else ()):
         path = f'assets/instance/{name}.txt'; old = open(path).read()
         head = ''.join(l for l in old.splitlines(True) if l.startswith('#')); new = open(f'{tmp}/{name}').read()
         body = ''.join(l for l in old.splitlines(True) if l.strip() and not l.lstrip().startswith('#'))

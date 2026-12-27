@@ -187,6 +187,14 @@ void main() {
     expect(find.text('page /money/quotes/new/edit'), findsOneWidget);
   });
 
+  testWidgets('a goal has one name: the question and the heading under it say the same', (tester) async {
+    for (final goal in ['class_booking', 'appointment', 'place_booking']) {
+      await _open(tester, _Server()..choice = goal);
+      expect(_heading(tester), tester.widget<Text>(_key('setup-goal-now')).data, reason: goal);
+      await tester.pumpWidget(const SizedBox());
+    }
+  });
+
   testWidgets('the usual goal of the kind is marked, and the list opens on the one that counts', (tester) async {
     final server = _Server()..choice = 'quote';
     await _open(tester, server);
