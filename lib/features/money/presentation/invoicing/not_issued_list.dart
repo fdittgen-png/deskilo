@@ -146,9 +146,8 @@ class _NotIssuedListState extends ConsumerState<NotIssuedList> {
           if (await _stillMissing(row)) {
             final workspace = ref.read(currentWorkspaceProvider).settled;
             if (!mounted || workspace == null) return;
-            await openCustomerDetails(
+            await CustomerDetailsOpener(ref).open(
               context,
-              ref,
               way: way,
               workspaceId: workspace.id,
               memberId: row.memberId!,

@@ -77,6 +77,13 @@ Future<void> showInvoiceIssueSheet(
   // #4949 -- the business's today (its calendar), for the preselected month and the picker's bounds
   final now = ref.read(businessDateOfProvider)(ref.read(clockProvider).now());
   final straight = LinkedDeliveryChoice.of(ref, workspace.id);
+  // Made once: the form is built again on a resize, and keeps who left as it was read.
+  final people = InvoiceMonthPeople(
+    members: [for (final member in members) (id: member.id, name: names[member.id] ?? '')],
+    read: (period) async =>
+        (await repo.previewMonth(workspaceId: workspace.id, period: period, memberIds: const [])).left,
+    openedFor: gone,
+  );
   // #4058 — a task: a sheet on a phone, a side task at the desk; what was
   // chosen survives a resize, and leaving with changes asks.
   final result = await showTask<
@@ -92,12 +99,7 @@ Future<void> showInvoiceIssueSheet(
       association: ref.read(sellerIsAssociationProvider),
       now: now,
       l10n: l10n,
-      people: InvoiceMonthPeople(
-        members: [for (final member in members) (id: member.id, name: names[member.id] ?? '')],
-        read: (period) async =>
-            (await repo.previewMonth(workspaceId: workspace.id, period: period, memberIds: const [])).left,
-        openedFor: gone,
-      ),
+      people: people,
       currency: appFormatOf(context).moneyIn(workspace.currencyCode),
       preview: (memberId, period) => repo.previewInvoice(
         workspaceId: workspace.id,
@@ -252,17 +254,14 @@ class _InvoiceFormState extends State<_InvoiceForm> {
     final people = widget.people;
     final left = people.load(period);
     if (chosen == null || people.isMember(chosen)) {
-      unawaited(left.then((_) {
-        if (mounted) setState(() {});
-      }));
+      unawaited(left);
     } else {
-      setState(() => _loading = true);
       await left;
       if (!mounted || _chosen != chosen || _period != period) return;
     }
     final memberId = _memberId;
-    setState(() => _loading = memberId != null);
     if (memberId == null) return;
+    setState(() => _loading = true);
     try {
       final result = await widget.preview(memberId, period);
       var judged = noJudgement;
@@ -366,7 +365,11 @@ class _InvoiceFormState extends State<_InvoiceForm> {
   void _changed() => TaskSession.maybeOf(context)?.markChanged();
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) =>
+      ListenableBuilder(listenable: widget.people, builder: (context, _) => _form(context));
+
+  /// The form for whoever is chosen and the month shown.
+  Widget _form(BuildContext context) {
     final l10n = widget.l10n;
     final replacesNumber = widget.replacesNumber;
     final replacesBanner = replacesNumber == null
@@ -379,8 +382,9 @@ class _InvoiceFormState extends State<_InvoiceForm> {
     final lines = preview?.lines ?? const <InvoiceLine>[];
     final memberId = _memberId;
     final gone = widget.people.goneBefore(_chosen, _period);
+    final waits = widget.people.waits(_chosen, _period);
     // Who left is not known, and nobody is chosen: said, so that nobody is taken for missing.
-    final leftUnread = memberId == null && !_loading && widget.people.unread(_period);
+    final leftUnread = memberId == null && widget.people.unread(_period);
 
     return SheetShell(
       title: l10n.invoiceCreate,
@@ -431,8 +435,8 @@ class _InvoiceFormState extends State<_InvoiceForm> {
           ),
         const SizedBox(height: AppSpacing.sm),
         InvoicePreviewBody(
-          memberPicked: memberId != null || _loading || leftUnread,
-          loading: _loading,
+          memberPicked: memberId != null || waits || leftUnread,
+          loading: memberId == null ? waits : _loading,
           failed: memberId == null ? leftUnread : _previewFailed,
           preview: preview,
           l10n: l10n,
@@ -454,6 +458,7 @@ class _InvoiceFormState extends State<_InvoiceForm> {
           ),
         ),
         InvoicePublicBuyerFields(
+          key: const ValueKey('invoice-form-public-buyer-fields'),
           on: _publicBuyer,
           onChanged: (value) => setState(() => _publicBuyer = value),
           purchaseOrder: _purchaseOrder,

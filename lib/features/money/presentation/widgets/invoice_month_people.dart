@@ -3,6 +3,7 @@
 // Whose month the month form can invoice: the members, and of who left whoever was there in the month shown.
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
+import 'package:flutter/foundation.dart';
 
 import '../../../../core/trace/trace_logger.dart';
 import '../../domain/invoice_queries.dart' show LeftMonth;
@@ -10,8 +11,9 @@ import '../../domain/invoice_queries.dart' show LeftMonth;
 /// Somebody the form offers; [wasMember] is set for who left.
 typedef MonthPerson = ({String id, String name, ({DateTime? until})? wasMember});
 
-/// The people of the month form. Who left is read for each month that is shown, once.
-class InvoiceMonthPeople {
+/// The people of the month form. Who left is read for each month that is shown, once; whoever shows the people hears when
+/// a read ends.
+class InvoiceMonthPeople extends ChangeNotifier {
   InvoiceMonthPeople({required this.members, required this._read, this.openedFor});
 
   /// The members of today, offered for every month.
@@ -25,10 +27,12 @@ class InvoiceMonthPeople {
 
   final Map<String, List<LeftMonth>> _months = {};
   final Set<String> _unread = {};
+  final Set<String> _reading = {};
 
   /// Reads who left for [period], unless it is known. Never throws: see [unread].
   Future<void> load(String period) async {
     if (_months.containsKey(period)) return;
+    _reading.add(period);
     try {
       _months[period] = await _read(period);
       _unread.remove(period);
@@ -36,7 +40,12 @@ class InvoiceMonthPeople {
       _unread.add(period);
       TraceLogger.instance.warn('money', 'month form: who left could not be read', error: e, stackTrace: st);
     }
+    _reading.remove(period);
+    notifyListeners();
   }
+
+  /// Whether the month of [id] waits for who left: they are no member, and [period] is being read.
+  bool waits(String? id, String period) => id != null && !isMember(id) && _reading.contains(period);
 
   /// Whether nobody could say who left and may be invoiced for [period].
   bool unread(String period) => _unread.contains(period);

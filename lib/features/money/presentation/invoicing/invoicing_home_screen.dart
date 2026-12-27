@@ -454,9 +454,8 @@ class _InvoicingHomeScreenState extends ConsumerState<InvoicingHomeScreen> {
             currency: workspace.currencyCode,
             workspaceId: workspace.id,
             iban: workspaceIban(workspace),
-            onFixCustomer: (memberId) => openCustomerDetails(
+            onFixCustomer: (memberId) => CustomerDetailsOpener(ref).open(
               context,
-              ref,
               way: customerDetailsWay(ref.read, workspace.id, memberId),
               workspaceId: workspace.id,
               memberId: memberId,

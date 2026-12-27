@@ -3376,6 +3376,7 @@ const Set<String> uiKeys = {
   'invoice-folded',
   'invoice-form-buyer-reference',
   'invoice-form-public-buyer',
+  'invoice-form-public-buyer-fields',
   'invoice-form-purchase-order',
   'invoice-group-create',
   'invoice-group-new-name',

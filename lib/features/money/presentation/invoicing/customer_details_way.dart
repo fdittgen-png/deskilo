@@ -47,25 +47,31 @@ CustomerDetailsWay customerDetailsWay(ReadOnce get, String workspaceId, String m
 String customerDetailsWayText(BuildContext context, CustomerDetailsWay way, {required String page}) =>
     way == CustomerDetailsWay.keep ? context.l10n.formerMemberKeep : page;
 
-/// Opens [way] to the details of [memberId], called [name]. Somebody who turns out to be a customer already, or who
-/// cannot be kept as one, has their page opened.
-Future<void> openCustomerDetails(
-  BuildContext context,
-  WidgetRef ref, {
-  required CustomerDetailsWay way,
-  required String workspaceId,
-  required String memberId,
-  required String name,
-}) async {
-  if (way == CustomerDetailsWay.none) return;
-  if (way == CustomerDetailsWay.keep) {
-    final facts = await ref.read(formerMemberFactsProvider((workspaceId: workspaceId, memberId: memberId)).future);
-    if (!context.mounted) return;
-    if (facts.possible && (facts.record == FormerMemberRecord.none || facts.record == FormerMemberRecord.archived)) {
-      await showKeepFormerMember(context, workspaceId: workspaceId, memberId: memberId, name: name, facts: facts);
-      if (context.mounted) readFormerMembersAgain(ref, workspaceId);
-      return;
+/// Opens the way to the details of a customer.
+class CustomerDetailsOpener {
+  const CustomerDetailsOpener(this._ref);
+
+  final WidgetRef _ref;
+
+  /// Opens [way] to the details of [memberId], called [name]. Somebody who turns out to be a customer already, or who
+  /// cannot be kept as one, has their page opened.
+  Future<void> open(
+    BuildContext context, {
+    required CustomerDetailsWay way,
+    required String workspaceId,
+    required String memberId,
+    required String name,
+  }) async {
+    if (way == CustomerDetailsWay.none) return;
+    if (way == CustomerDetailsWay.keep) {
+      final facts = await _ref.read(formerMemberFactsProvider((workspaceId: workspaceId, memberId: memberId)).future);
+      if (!context.mounted) return;
+      if (facts.possible && (facts.record == FormerMemberRecord.none || facts.record == FormerMemberRecord.archived)) {
+        await showKeepFormerMember(context, workspaceId: workspaceId, memberId: memberId, name: name, facts: facts);
+        if (context.mounted) readFormerMembersAgain(_ref, workspaceId);
+        return;
+      }
     }
+    await context.push<void>(Routes.member(memberId));
   }
-  await context.push<void>(Routes.member(memberId));
 }
