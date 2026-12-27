@@ -52,6 +52,7 @@ void main() {
             'documents',
           ],
           onSection: (_) => false,
+          comparesSites: true,
         ),
         ...entries.account(),
       ];

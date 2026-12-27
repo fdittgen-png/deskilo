@@ -15,6 +15,7 @@ import '../../features/money/presentation/screens/devices_screen.dart';
 import '../../features/plan/presentation/widgets/setup_places_step.dart';
 import '../../features/stock/presentation/units_of_measure_screen.dart';
 import '../../features/workspace/domain/bi_modules.dart';
+import '../../features/workspace/domain/site_figures.dart';
 import '../../features/workspace/domain/workspace_feature.dart';
 import '../../features/workspace/domain/workspace_permission.dart';
 import '../../features/workspace/presentation/report_editor/bi_report_editor_screen.dart';
@@ -38,6 +39,7 @@ import '../../features/workspace/presentation/screens/scan_join_screen.dart';
 import '../../features/workspace/presentation/screens/setup_launch_screen.dart';
 import '../../features/workspace/presentation/screens/setup_levels_screen.dart';
 import '../../features/workspace/presentation/screens/setup_step_screen.dart';
+import '../../features/workspace/presentation/screens/site_figures_page.dart';
 import '../../features/workspace/presentation/screens/sites_screen.dart';
 import '../../features/workspace/presentation/screens/what_you_can_do_screen.dart';
 import '../../features/workspace/presentation/screens/wording_screen.dart';
@@ -459,6 +461,12 @@ List<RouteBase> _peopleRoutes(RouteEnv env) {
               BiReportEditorScreen(viewId: state.pathParameters['id']!),
         ),
       ],
+    ),
+    // the figures of the sites side by side, for whoever may read one of them
+    GoRoute(
+      path: Routes.siteFigures,
+      redirect: env.guard(RouteAccess(when: (c) => openSiteFigures(c.enabledFeatures, c.permissions).isNotEmpty)),
+      builder: (context, state) => const SiteFiguresPage(),
     ),
     // #3618 — '/members' and its records are in members_routes.dart, after
     // '/members/managed' and '/members/privacy', so ':id' never takes them.

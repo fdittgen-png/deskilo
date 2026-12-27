@@ -37,6 +37,7 @@ const _keysBefore = <String>{
   'drawer-reports-finance',
   'drawer-reports-documents',
   'drawer-bi',
+  'drawer-site-figures', // the sites side by side
   'drawer-reports-templates',
   'drawer-members',
   'drawer-employees',
@@ -146,6 +147,7 @@ Future<_Menu> _menu(
         final reporting = entries.reporting(
           sections: const ['finance', 'documents', 'analytics', 'templates'],
           onSection: (_) => false,
+          comparesSites: true,
         );
         menu = (
           groups: navGroupsOf(

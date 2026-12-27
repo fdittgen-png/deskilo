@@ -413,6 +413,7 @@ class DrawerEntries {
   List<DrawerEntry> reporting({
     required List<String> sections,
     required bool Function(String id) onSection,
+    required bool comparesSites,
   }) {
     return <DrawerEntry>[
       if (sections.contains('finance'))
@@ -439,6 +440,16 @@ class DrawerEntries {
           labels.biTitle,
           () => go('/bi'),
           route: '/bi',
+        ),
+      // for whoever may read one of the figures, also without the analytics, while there is more than one site
+      if (comparesSites)
+        DrawerEntry(
+          'drawer-site-figures',
+          Icons.compare_arrows,
+          l10n.siteFiguresTitle,
+          () => go(Routes.siteFigures),
+          route: Routes.siteFigures,
+          words: l10n.siteFiguresSearchWords,
         ),
       if (sections.contains('templates'))
         DrawerEntry(

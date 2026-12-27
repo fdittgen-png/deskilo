@@ -64575,6 +64575,154 @@ class AppLocalizationsDe extends AppLocalizations {
   String get siteExemptionReason => 'Befreiungsvermerk (diese Einheit)';
 
   @override
+  String get siteFiguresBookings => 'Buchungen';
+
+  @override
+  String get siteFiguresBookingsHelp =>
+      'Für Buchungen berechnet, ohne Steuer, nach dem Monat der Rechnung.';
+
+  @override
+  String get siteFiguresClasses => 'Kurse';
+
+  @override
+  String get siteFiguresClassesHelp =>
+      'Was die gehaltenen Kurse wert waren, mit Steuer, nach dem Tag des Kurses.';
+
+  @override
+  String get siteFiguresCompare => 'Standorte vergleichen';
+
+  @override
+  String get siteFiguresCosts => 'Kosten';
+
+  @override
+  String get siteFiguresCostsHelp =>
+      'Was das Unternehmen zahlt, wie in den Kostenzahlen, nach dem Tag des Belegs.';
+
+  @override
+  String siteFiguresDeleted(String name) {
+    return '$name (gelöscht)';
+  }
+
+  @override
+  String get siteFiguresDeletedUnnamed => 'Ein gelöschter Standort';
+
+  @override
+  String get siteFiguresEmpty =>
+      'In diesem Zeitraum wurde an keinem Standort etwas berechnet, ausgegeben oder gebucht.';
+
+  @override
+  String get siteFiguresFixClasses => 'Kursräumen ihren Platz geben';
+
+  @override
+  String get siteFiguresFixCosts => 'Kostenregel hinzufügen';
+
+  @override
+  String get siteFiguresFixGoods => 'Sagen, wo die Lagerplätze stehen';
+
+  @override
+  String get siteFiguresGoods => 'Waren heute';
+
+  @override
+  String get siteFiguresGoodsHelp =>
+      'Was die Waren im Lager gekostet haben, Stand heute und nicht des Zeitraums.';
+
+  @override
+  String get siteFiguresHours => 'Genutzte Stunden';
+
+  @override
+  String siteFiguresHoursAmount(String hours) {
+    return '$hours Std.';
+  }
+
+  @override
+  String get siteFiguresHoursHelp =>
+      'Stunden, in denen Plätze während der Öffnungszeiten gebucht waren.';
+
+  @override
+  String get siteFiguresMeaning => 'Was die Zahlen zählen';
+
+  @override
+  String get siteFiguresNoSiteBookings =>
+      'Rechnungszeilen für einen Monat, in dem jemand an mehreren Standorten gebucht hat, oder eine Buchung ohne Platz. Niemand kann sagen, zu welchem Standort sie gehören.';
+
+  @override
+  String get siteFiguresNoSiteClasses =>
+      'Kurse in einem Kursraum, der keinen Platz im Plan nennt.';
+
+  @override
+  String get siteFiguresNoSiteCosts =>
+      'Kosten, die keinen Ort nennen und die keine Regel verteilt, oder die zwei Regeln beanspruchen.';
+
+  @override
+  String get siteFiguresNoSiteGoods =>
+      'Waren an einem Lagerplatz, der nirgends steht.';
+
+  @override
+  String get siteFiguresNoSiteHours =>
+      'Stunden auf einer Etage, die gelöscht wurde.';
+
+  @override
+  String get siteFiguresNoSiteRentals =>
+      'Vermietungen, deren Platz nicht mehr bekannt ist.';
+
+  @override
+  String get siteFiguresNoneOpen =>
+      'Keine Zahl der Standorte ist für Sie zugänglich.';
+
+  @override
+  String get siteFiguresNotOver =>
+      'Der Zeitraum läuft noch; die Zahlen können sich ändern.';
+
+  @override
+  String get siteFiguresNotPlaced => 'Nicht zugeordnet';
+
+  @override
+  String siteFiguresNotPlacedMeaning(String figure, String why) {
+    return '$figure: $why';
+  }
+
+  @override
+  String get siteFiguresOneSite =>
+      'Es gibt nur einen Standort, also nichts zu vergleichen.';
+
+  @override
+  String siteFiguresPartly(String figures) {
+    return 'Einige Beträge fehlen bei: $figures.';
+  }
+
+  @override
+  String get siteFiguresRentals => 'Vermietungen';
+
+  @override
+  String get siteFiguresRentalsHelp =>
+      'Vermietete Plätze und Räume, mit Steuer, nach dem ersten Tag der Miete.';
+
+  @override
+  String get siteFiguresRoomHours => 'Raumstunden';
+
+  @override
+  String get siteFiguresRoomHoursHelp =>
+      'Stunden, in denen Räume ohne Sitzplatz während der Öffnungszeiten gebucht waren.';
+
+  @override
+  String get siteFiguresSearchWords =>
+      'Standorte vergleichen, welcher Standort bringt mehr ein, Umsatz je Standort, Kosten je Standort, Filialen';
+
+  @override
+  String get siteFiguresSite => 'Standort';
+
+  @override
+  String get siteFiguresSum => 'Summe';
+
+  @override
+  String siteFiguresTakenOver(String day) {
+    return 'Die Standorte der Etagen sind seit dem $day Tag für Tag bekannt. Für die Zeit davor zählt jede Etage zu dem Standort, den sie an diesem Tag hatte.';
+  }
+
+  @override
+  String get siteFiguresTitle => 'Standorte nebeneinander';
+
+  @override
   String get siteLegalId => 'Registrierung der Betriebsstätte';
 
   @override

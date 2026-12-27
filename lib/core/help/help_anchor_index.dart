@@ -165,6 +165,7 @@ const helpAnchorIndex = <String>{
   HelpAnchor.masterDataOrganisation,
   HelpAnchor.sessionRooms,
   HelpAnchor.spacePlacePage,
+  HelpAnchor.spaceSiteFigures,
   HelpAnchor.sessionPractitioners,
   HelpAnchor.sessionBooking,
   HelpAnchor.businessesSummary,
