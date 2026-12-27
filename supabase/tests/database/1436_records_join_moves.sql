@@ -41,7 +41,7 @@ declare v jsonb := '{}'; a record; v_there boolean; begin
             where x.attrelid = ('public.' || p_table)::regclass and x.attnum > 0 and not x.attisdropped and x.attgenerated = ''
               and x.attnotnull and not x.atthasdef and x.attidentity = '' loop
     v := v || jsonb_build_object(a.n, case when a.n = 'workspace_id' then to_jsonb(pg_temp.u(101)) when a.n = 'currency' then to_jsonb('EUR'::text) when a.t = 'uuid' then to_jsonb(gen_random_uuid())
-           when a.t in ('integer', 'bigint', 'numeric', 'smallint', 'double precision') then to_jsonb(1) when a.t = 'date' then to_jsonb(current_date)
+           when a.t in ('integer', 'bigint', 'numeric', 'smallint', 'double precision') then to_jsonb(1) when a.t = 'date' then to_jsonb(public.workspace_today(pg_temp.u(101)))
            when a.t = 'timestamp with time zone' then to_jsonb(now()) when a.t = 'jsonb' then '{}'::jsonb when a.t = 'boolean' then to_jsonb(false) when a.t like '%range' then to_jsonb('empty'::text) else to_jsonb(coalesce(
            -- the first of the values the column allows
            (select (regexp_match(pg_get_constraintdef(k.oid), '''([^'']+)''::text'))[1] from pg_constraint k join pg_attribute y on y.attrelid = k.conrelid and y.attname = a.n
