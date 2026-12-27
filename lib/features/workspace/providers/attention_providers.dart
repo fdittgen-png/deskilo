@@ -49,7 +49,7 @@ final _afterThePageProvider = FutureProvider.autoDispose<void>((ref) async {
     TraceLogger.instance.log(TraceLevel.debug, 'workspace', 'attention: no business to wait for', error: e, stackTrace: st);
   }
   await drawn();
-}, retry: (_, _) => null);
+}, retry: (_, _) => null, name: '_afterThePageProvider');
 
 /// Everything waiting on this person, in the order they should meet it. The page's own reads go out before it asks.
 ///

@@ -44,7 +44,7 @@ final waitingFigureProvider = FutureProvider.autoDispose
         throw Refusal(message: 'the server read no figure of ${key.source}');
       }
       return answer.figures[key.source] ?? WaitingFigure.none;
-    }, retry: (_, _) => null);
+    }, retry: (_, _) => null, name: 'waitingFigureProvider');
 
 /// The figure of [key] for a source whose things lapse at their time: where the first of them has lapsed since the figure was
 /// asked for, it is asked for once more, because the server counts only what still stands. Called when the lines are made.
