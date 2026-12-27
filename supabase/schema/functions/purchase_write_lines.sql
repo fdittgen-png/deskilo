@@ -63,12 +63,15 @@ begin
       v_found := false;
       v_rsite := null;
       select r.found, r.site_id into v_found, v_rsite
-        from public.purchase_resource_site(p_workspace_id, v_rkind, v_rid) r;
+        -- the day of the bill, now while it has none
+        from public.purchase_resource_site(p_workspace_id, v_rkind, v_rid, (select coalesce(d.original_date, d.received_on)
+               from public.purchase_documents d where d.id = p_purchase_id and d.workspace_id = p_workspace_id)) r;
       if not coalesce(v_found, false) then raise exception 'unknown resource'; end if;
       if v_site is not null and v_rsite is not null and v_site <> v_rsite then
         raise exception 'the resource lies on another site';
       end if;
-      v_site := coalesce(v_site, v_rsite);
+      -- a site that was deleted since is not written on the line: the place still says it
+      v_site := coalesce(v_site, (select s.id from public.sites s where s.id = v_rsite));
     end if;
     -- #3294 step 4 -- the item the line bought: a catalogue entry of this
     -- space, with how many of it; an item without a quantity is refused.

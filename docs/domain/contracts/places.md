@@ -18,7 +18,8 @@
 | Storage place | Where goods lie: a store, a zone, a shelf, a bin, a counter | `stock_locations.id`, its tree in `parent_id` |
 | Machine | A storage place of the kind `machine` with its slots inside it; both may be put inside any storage place | `stock_locations.id` |
 | Where it stands | The link from a storage place to a site or to a place of the plan | `stock_locations.stands_kind` and `stands_id` |
-| Way up | The names and ids from the site down to a place | no row of its own: answered by `place_path` |
+| Way up | The names and ids from the site down to a place, now or on a day | no row of its own: answered by `place_path` |
+| Site of a floor on a day | The site a floor belongs to from a first day on; a floor that names none is at the default site of that day | `level_sites`, one row for each floor and first day; `levels.site_id` is the site of now |
 
 Why three trees and no central table:
 
@@ -65,6 +66,10 @@ Declared states: `not_said`, `own`, `from_around`.
 | a class in a meeting room and a booking of it refuse each other, as do the places it is in | the guards over `places_meet` |
 | the page of a place grants nothing: a use is said only while its function is on and to whoever may open the page behind it, and a use left out is not denied | `placeUsesFromApp`; `test/app/place_uses_wiring_test.dart` holds the functions and rights of each |
 | a place that is gone, one that is not open to the reader and one without a page are said in the same words, without a name | `PlacePage` |
+| a move of a floor counts from its day on and moves no booking, cost or figure of an earlier day | `level_sites`, written by the triggers on `levels` and `sites`; the costs of a period are placed line by line on the day of each line |
+| a closed period never changes: a floor moves on no day that lies in or before one, and the refusal names the first open day | `set_level_site` over `site_day_open_from`; today is always accepted, as for a payment |
+| a floor is under two leases on no day from its move on, by a lease that has ended since neither | `lease_floors_check` and `lease_places_check` with the day of the move |
+| the past of a deleted site stays its own, with the name it had | `level_sites.site_name` |
 | a link does not outlive its place | the trigger function `stock_locations_stand_gone` on the sites and the four tables of the plan |
 
 ## Processing
@@ -82,7 +87,26 @@ Declared states: `not_said`, `own`, `from_around`.
 - Its forms are those of the uses, with the place filled in. A class room that is this very place and a lease that covers it
   are opened instead of a second one.
 
+## The site of a floor and its days
+
+- A floor changes its site when it is moved (`set_level_site`), when its site is deleted, when another site becomes the
+  default one and the floor names none, and by a direct write. A plan that is imported, copied or set up as a sample makes
+  new floors, each with its site since always. Two triggers keep all of them, so no command has to.
+- A move dated back takes the place of what was recorded from its day on. Of two moves on one day the last one counts, and
+  the same move once more changes nothing. An app that sends no day means today, in the time zone of the business.
+- The first site of a business that had none counts for its past as well: there is no other site the past could belong to.
+- The floors that were there when the days began to be kept were taken over with the site they had on that day. That is what
+  is known, not what was, so their row says so and the page of the sites shows since when it is known. A guess would look
+  like a record.
+- Whose day counts: a cost line that of its document or its bank line, a line of a bill the day of the bill, a booking the
+  day it begins, the offices of a site the day of the line that is spread. Where goods stand and the plan are asked for now.
+- An issued invoice keeps the site it was issued with.
+
 ## Evidence
+
+- `supabase/tests/database/1458_site_figures.sql`: a floor that moves and comes back, the month asked again, three months in
+  one and one by one, a day ahead, a closed day, another default site, a deleted site, two leases, the floors taken over.
+- `test/features/workspace/floor_site_move_test.dart`: the question from when, the refusals in words, the earlier sites.
 
 - `supabase/tests/database/1450_one_place.sql`: the way up of every kind, the class in a meeting room, where a storage place
   stands, another business, a deleted place, a place that is not open to the reader, and each refusal.

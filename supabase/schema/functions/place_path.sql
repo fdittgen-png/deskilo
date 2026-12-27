@@ -7,7 +7,7 @@ CREATE OR REPLACE FUNCTION public.place_path(p_workspace_id uuid, p_kind text, p
  SET search_path TO ''
 AS $function$
   with named as (
-    select c.depth, c.kind, c.id, coalesce(l.name, o.name, d.name, s.name) as name, l.site_id
+    select c.depth, c.kind, c.id, coalesce(l.name, o.name, d.name, s.name) as name
       from public.place_chain(p_kind, p_id) c
       left join public.levels l on c.kind = 'level' and l.id = c.id and l.workspace_id = p_workspace_id
       left join public.offices o on c.kind = 'office' and o.id = c.id and o.workspace_id = p_workspace_id
@@ -16,10 +16,11 @@ AS $function$
   )
   select 0, 'site', t.id, t.name
     from public.sites t
-   where t.workspace_id = p_workspace_id
-     and t.id = case when p_kind = 'site' then p_id
-                     else (select coalesce(n.site_id, (public.default_site(p_workspace_id)).id) from named n
-                            where n.kind = 'level' and n.name is not null) end
+   where p_kind = 'site' and t.workspace_id = p_workspace_id and t.id = p_id
+  union all
+  select 0, 'site', f.site_id, f.name
+    from named n cross join lateral public.floor_site_on(p_workspace_id, n.id, p_day) f
+   where n.kind = 'level' and n.name is not null and f.site_id is not null
   union all
   select n.depth, n.kind, n.id, n.name from named n where n.name is not null
   order by 1

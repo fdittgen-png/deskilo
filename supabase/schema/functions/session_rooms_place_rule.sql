@@ -19,6 +19,7 @@ begin
     end if;
     v_ours := v_resource is not null;
   else
+    -- now: only whether the place is one of the business
     v_ours := exists (select 1 from public.place_path(new.workspace_id, new.place_kind, new.place_id, null) p where p.id = new.place_id);
   end if;
   if not v_ours then

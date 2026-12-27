@@ -185,8 +185,8 @@ select is(pg_temp.rule('{"category": "K7"}', 'Twice the site', 'site:31:1', 'sit
 
 -- a floor that moves
 update public.levels set site_id = pg_temp.u(32) where id = pg_temp.u(42);
-select is(pg_temp.spread('K1', '2026-01-05', '2026-01-05') || ' ' || pg_temp.spread('K3'), 'office:51:5000 office:53:5000 office:52:5000',
-  'after a floor moved to another site the plan as it is now decides, for earlier days too');
+select is(pg_temp.spread('K1', '2026-01-05', '2026-01-05') || ' ' || pg_temp.spread('K3'), 'office:51:3334 office:52:3333 office:53:3333 site:32:5000',
+  'after a floor moved to another site its offices keep their share of the days before');
 update public.levels set site_id = pg_temp.u(31) where id = pg_temp.u(42);
 
 -- ── what spreads the rent of a lease ───────────────────────────────────────────────────────────────────
