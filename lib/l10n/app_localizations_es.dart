@@ -10157,6 +10157,31 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String get buildingPlaceAskBuyer =>
+      'Solo se puede facturar a una empresa por un edificio en el extranjero. Si el cliente lo es, indíquelo en sus datos';
+
+  @override
+  String get buildingPlaceAskOwes =>
+      'Confirme que el cliente debe el IVA en el país del edificio, o cambie el país';
+
+  @override
+  String get buildingPlaceCountry => 'País del edificio';
+
+  @override
+  String get buildingPlaceNotExpected =>
+      'El país de un edificio solo corresponde a trabajos en un edificio o terreno.';
+
+  @override
+  String get buildingPlaceOwes => 'El cliente debe el IVA en este país';
+
+  @override
+  String get buildingPlaceOwesWhy =>
+      'Sin esto no se puede emitir ninguna factura. A un cliente particular no se le puede facturar así.';
+
+  @override
+  String get buildingPlaceUnknown => 'Elija el país del edificio en la lista.';
+
+  @override
   String get businessActivitiesHint =>
       'Marque todo lo que ofrece. Cada actividad se convierte en una categoría de servicios con palabras propias. Las salas, los profesores y las reglas de reserva se ajustan después en Categorías de servicios.';
 
@@ -38735,6 +38760,17 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get noPlacesSetupServicesHint =>
       'Lo que ofrece a sus clientes: cada servicio, su duración y su precio.';
+
+  @override
+  String noVatBuildingAbroad(String country) {
+    return 'el edificio está en este país: $country, el IVA se debe allí';
+  }
+
+  @override
+  String get noVatCustomerOwes => 'el cliente debe el IVA';
+
+  @override
+  String get noVatSetOnCustomer => 'establecido así para este cliente';
 
   @override
   String get notFoundBody =>

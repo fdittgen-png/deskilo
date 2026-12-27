@@ -10092,6 +10092,32 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get buildingPlaceAskBuyer =>
+      'Only a business can be invoiced for a building abroad. If the customer is one, say so in the customer’s details';
+
+  @override
+  String get buildingPlaceAskOwes =>
+      'Confirm that the customer owes the VAT in the country of the building, or change the country';
+
+  @override
+  String get buildingPlaceCountry => 'Country of the building';
+
+  @override
+  String get buildingPlaceNotExpected =>
+      'The country of a building is kept only for work on a building or land.';
+
+  @override
+  String get buildingPlaceOwes => 'The customer owes the VAT in this country';
+
+  @override
+  String get buildingPlaceOwesWhy =>
+      'Without this, no invoice can be issued. A private customer cannot be invoiced this way.';
+
+  @override
+  String get buildingPlaceUnknown =>
+      'Choose the country of the building from the list.';
+
+  @override
   String get businessActivitiesHint =>
       'Tick every one the business gives. Each becomes a category of services with words of its own. Its rooms, teachers and booking rules are set later under Service categories.';
 
@@ -38486,6 +38512,17 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get noPlacesSetupServicesHint =>
       'What you offer your customers: each service, how long it takes and what it costs.';
+
+  @override
+  String noVatBuildingAbroad(String country) {
+    return 'the building stands in $country, the VAT is owed there';
+  }
+
+  @override
+  String get noVatCustomerOwes => 'the customer owes the VAT';
+
+  @override
+  String get noVatSetOnCustomer => 'set this way for this customer';
 
   @override
   String get notFoundBody =>

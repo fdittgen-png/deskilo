@@ -78,7 +78,9 @@ enum ProjectFact {
   lead('lead'),
   supply('supply'),
   vatRate('vat_rate_id'),
-  costBudget('cost_budget');
+  costBudget('cost_budget'),
+  placeCountry('place_country'),
+  placeVatReviewed('place_vat_reviewed');
 
   const ProjectFact(this.wire);
 
@@ -105,6 +107,9 @@ class Project {
     this.revision,
     this.closedOn,
     this.knowsClosing = false,
+    this.placeCountry,
+    this.placeVatReviewed = false,
+    this.knowsPlace = false,
   });
 
   final String id, title, starts;
@@ -145,6 +150,15 @@ class Project {
 
   /// Whether the server says if the project is closed: one of before does not, and closes none.
   final bool knowsClosing;
+
+  /// The country the building stands in that is worked on; null for the business's own, and for another kind of service.
+  final String? placeCountry;
+
+  /// Whether the business said that the customer owes the VAT in that country.
+  final bool placeVatReviewed;
+
+  /// Whether the server keeps where a building stands: one of before does not.
+  final bool knowsPlace;
 
   /// It takes no new work and no invoice until it is opened again.
   bool get closed => closedOn != null;
@@ -317,6 +331,9 @@ class ProjectBook {
 
   /// Whether the server keeps the [ProjectFact]s: a project read without a revision says it does not.
   bool get keepsFacts => projects.every((p) => p.revision != null);
+
+  /// Whether the server keeps where a building stands.
+  bool get keepsPlace => projects.every((p) => p.knowsPlace);
 
   /// Whether the server says who does what: an entry read without a [ProjectEntry.doer] says it does not. A book without
   /// entries does not tell, and is taken as one that knows.

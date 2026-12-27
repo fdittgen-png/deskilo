@@ -5117,6 +5117,13 @@
       }
     }
   },
+  "buildingPlaceAskBuyer": "Seule une entreprise peut être facturée pour un bâtiment à l’étranger. Si le client en est une, indiquez-le dans sa fiche",
+  "buildingPlaceAskOwes": "Confirmez que le client doit la TVA dans le pays du bâtiment, ou changez de pays",
+  "buildingPlaceCountry": "Pays du bâtiment",
+  "buildingPlaceNotExpected": "Le pays d’un bâtiment ne concerne que les travaux sur un bâtiment ou un terrain.",
+  "buildingPlaceOwes": "Le client doit la TVA dans ce pays",
+  "buildingPlaceOwesWhy": "Sans cela, aucune facture ne peut être émise. Un client particulier ne peut pas être facturé ainsi.",
+  "buildingPlaceUnknown": "Choisissez le pays du bâtiment dans la liste.",
   "businessActivitiesHint": "Cochez tout ce que vous proposez. Chaque choix devient une catégorie de services avec ses propres mots. Les salles, les enseignants et les règles de réservation se règlent ensuite dans Catégories de services.",
   "businessActivitiesNotSaved": "Non enregistré : {names}. La raison est indiquée à côté.",
   "businessActivitiesTitle": "Quelles séances proposez-vous ?",
@@ -20473,6 +20480,9 @@
   "noPlacesSetupHoursHint": "Les jours d’ouverture de votre activité, et ses fermetures.",
   "noPlacesSetupPricingHint": "Ce que coûte votre offre : tarifs et formules.",
   "noPlacesSetupServicesHint": "Ce que vous proposez à vos clients : chaque prestation, sa durée et son prix.",
+  "noVatBuildingAbroad": "le bâtiment se trouve dans ce pays : {country}, la TVA y est due",
+  "noVatCustomerOwes": "le client doit la TVA",
+  "noVatSetOnCustomer": "réglé ainsi pour ce client",
   "notFoundBody": "Il n'y a pas de page à cette adresse. Le lien est peut-être mal saisi, ou la page a été déplacée.",
   "@notFoundBody": {
     "description": "#4695 says there is no page at the address shown under it"

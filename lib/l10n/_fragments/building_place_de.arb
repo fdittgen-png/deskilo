@@ -1,0 +1,13 @@
+{
+  "@@locale": "de",
+  "buildingPlaceCountry": "Land des Gebäudes",
+  "buildingPlaceNotExpected": "Das Land eines Gebäudes gehört nur zu Arbeiten an einem Gebäude oder Grundstück.",
+  "buildingPlaceUnknown": "Wählen Sie das Land des Gebäudes aus der Liste.",
+  "buildingPlaceOwes": "Der Kunde schuldet die Mehrwertsteuer in diesem Land",
+  "buildingPlaceOwesWhy": "Ohne diese Angabe kann keine Rechnung gestellt werden. Einem Privatkunden kann so keine Rechnung gestellt werden.",
+  "buildingPlaceAskOwes": "Bestätigen Sie, dass der Kunde die Mehrwertsteuer im Land des Gebäudes schuldet, oder ändern Sie das Land",
+  "buildingPlaceAskBuyer": "Für ein Gebäude im Ausland kann nur einem Unternehmen eine Rechnung gestellt werden. Ist der Kunde eines, geben Sie das in seinen Angaben an",
+  "noVatBuildingAbroad": "Das Gebäude steht in folgendem Land: {country}. Die Steuer fällt dort an",
+  "noVatCustomerOwes": "Der Kunde schuldet die Steuer",
+  "noVatSetOnCustomer": "So für diesen Kunden festgelegt"
+}

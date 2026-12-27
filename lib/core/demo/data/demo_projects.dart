@@ -27,6 +27,7 @@ import 'demo_project_kpi.dart';
 import 'demo_project_milestones.dart';
 import 'demo_project_overview.dart';
 import 'demo_project_parts.dart';
+import 'demo_project_place.dart';
 import 'demo_project_team.dart';
 import 'money/demo_standalone_invoice_commands.dart';
 import 'money/standalone/demo_standalone_domain.dart';
@@ -372,7 +373,7 @@ void _checkNoCosts(String op, _Row data) {
 }
 
 /// The facts of a project nobody chose yet.
-const _Row _noFacts = {'lead': null, 'supply': null, 'vat_rate_id': null, 'cost_budget': null, 'closed_on': null};
+const _Row _noFacts = {'lead': null, 'supply': null, 'vat_rate_id': null, 'cost_budget': null, 'closed_on': null, ...demoNoPlace};
 
 /// The project [data] is about; null for a new one.
 _Row? _projectOf(_Book book, _Row data) => book.projects.where((p) => p['id'] == data['id']).firstOrNull;
@@ -396,6 +397,7 @@ void _checkFacts(DemoFixture? visit, String w, _Row? kept, _Row data) {
     throw demoProjectRefused('lead', 'unknown');
   }
   if (!const [null, 'general', 'property'].contains(data['supply'])) throw demoProjectRefused('supply', 'unknown');
+  demoCheckProjectPlace(kept, data);
   final rate = data['vat_rate_id'];
   if (visit != null && rate != null && rate != kept?['vat_rate_id']) {
     final rates = visit.money.vatRatesOfCreated[w] ?? visit.money.vatRates;
@@ -571,7 +573,7 @@ _Row _change(_Book book, _Row data) {
   final current = _projectOf(book, data);
   if (current == null) throw StateError('Unknown project');
   final at = book.projects.indexOf(current);
-  final next = {...current, ..._kept(data)};
+  final next = {...current, ..._kept(data), ...demoPlaceJudgedAnew(current, data)};
   final seen = data['expected_revision'] as int?;
   final revision = current['revision']! as int;
   if (seen != null && seen != revision) {

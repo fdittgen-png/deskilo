@@ -31,6 +31,7 @@ enum RefusedField {
   category('category'),
   lead('lead'),
   supply('supply'),
+  placeCountry('place_country'),
   vatRate('vat_rate_id'),
   costBudget('cost_budget'),
 

@@ -5117,6 +5117,13 @@
       }
     }
   },
+  "buildingPlaceAskBuyer": "Solo se puede facturar a una empresa por un edificio en el extranjero. Si el cliente lo es, indíquelo en sus datos",
+  "buildingPlaceAskOwes": "Confirme que el cliente debe el IVA en el país del edificio, o cambie el país",
+  "buildingPlaceCountry": "País del edificio",
+  "buildingPlaceNotExpected": "El país de un edificio solo corresponde a trabajos en un edificio o terreno.",
+  "buildingPlaceOwes": "El cliente debe el IVA en este país",
+  "buildingPlaceOwesWhy": "Sin esto no se puede emitir ninguna factura. A un cliente particular no se le puede facturar así.",
+  "buildingPlaceUnknown": "Elija el país del edificio en la lista.",
   "businessActivitiesHint": "Marque todo lo que ofrece. Cada actividad se convierte en una categoría de servicios con palabras propias. Las salas, los profesores y las reglas de reserva se ajustan después en Categorías de servicios.",
   "businessActivitiesNotSaved": "No guardado: {names}. El motivo aparece junto a cada uno.",
   "businessActivitiesTitle": "¿Qué actividades ofrece?",
@@ -20473,6 +20480,9 @@
   "noPlacesSetupHoursHint": "Los días en que su negocio está abierto y sus cierres.",
   "noPlacesSetupPricingHint": "Lo que cuesta su oferta: precios y tarifas.",
   "noPlacesSetupServicesHint": "Lo que ofrece a sus clientes: cada servicio, su duración y su precio.",
+  "noVatBuildingAbroad": "el edificio está en este país: {country}, el IVA se debe allí",
+  "noVatCustomerOwes": "el cliente debe el IVA",
+  "noVatSetOnCustomer": "establecido así para este cliente",
   "notFoundBody": "No hay ninguna página en esta dirección. Puede que el enlace esté mal escrito o que la página se haya movido.",
   "@notFoundBody": {
     "description": "#4695 says there is no page at the address shown under it"

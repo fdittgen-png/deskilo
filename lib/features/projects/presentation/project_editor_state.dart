@@ -19,37 +19,13 @@ import '../domain/project_draft.dart';
 import '../domain/project_milestone_pick.dart';
 import '../domain/project_rules.dart';
 import '../domain/project_time.dart';
+import 'project_editor_names.dart';
 import 'project_editor_request.dart';
 import 'project_words.dart';
 import 'project_worker_choice.dart';
 
+export 'project_editor_names.dart';
 export 'project_editor_request.dart';
-
-/// The keys of the editor's fields, under which each one's problem is said.
-abstract final class ProjectField {
-  static const label = 'label', category = 'category', customer = 'customer';
-  static const start = 'start', end = 'end';
-  static const budget = 'budget', duration = 'duration', hours = 'hours', project = 'project';
-  static const minutes = 'minutes', at = 'at', sell = 'sell';
-  static const supplier = 'supplier', cost = 'cost', worker = 'worker';
-  static const quantity = 'quantity', saleUnit = 'sale-unit', item = 'item', variant = 'variant';
-  static const lead = 'lead', costBudget = 'cost-budget', supply = 'supply', vatRate = 'vat-rate';
-}
-
-/// What a sale is of: the chosen item of the stock with its variant, the unit it is counted in, and what the form filled
-/// in for it, which another choice may replace.
-class ProjectGoods {
-  String? item, variant, unit;
-
-  /// The name and the price the form itself put into their fields; empty for none.
-  String filledLabel = '', filledPrice = '';
-
-  /// Whether the configured price could not be read.
-  bool priceUnread = false;
-
-  /// The number of the last question for the price: only its answer counts.
-  int asked = 0;
-}
 
 /// What the editor holds while it is open: the typed fields and the choices.
 class ProjectEditorState {
@@ -129,6 +105,10 @@ class ProjectEditorState {
   /// The member who leads the project, null for nobody, and the VAT rate of its drafts, null for the usual one.
   String? lead, vatRateId;
   ProjectSupply supply = ProjectSupply.general;
+
+  /// The country a building abroad stands in, null for one at home, and whether the customer owes the VAT there.
+  String? placeCountry;
+  bool placeVatReviewed = false;
   ProjectDurationUnit unit = ProjectDurationUnit.days;
 
   /// The length was given last, not the end: a change of its unit then moves the end.
@@ -166,6 +146,8 @@ class ProjectEditorState {
     lead = p.lead;
     supply = p.supply;
     vatRateId = p.vatRateId;
+    placeCountry = p.placeCountry;
+    placeVatReviewed = p.placeVatReviewed;
   }
 
   /// [amount] as its field holds it; empty for none.
@@ -177,6 +159,9 @@ class ProjectEditorState {
 
   /// Whether the server keeps who leads a project, its kind of service, its VAT rate and its cost budget.
   bool get keepsFacts => book.keepsFacts;
+
+  /// Whether it is asked where a building stands: for work on one, by a server that keeps it.
+  bool get asksPlace => supply == ProjectSupply.property && book.keepsPlace;
 
   /// Whether the server says who does what: the form then asks it, and an event may have no hour.
   bool get knowsTeam => book.knowsTeam;
@@ -379,7 +364,9 @@ class ProjectEditorState {
   /// The field [refusal] is about and what to say under it; empty when the form shows no such field, as [worker] says it
   /// of who does the entry.
   FieldErrors refusalAt(AppLocalizations l10n, ProjectRefusal? refusal, {ProjectWorkerOffer? worker}) {
-    final key = _fieldOf[refusal?.field];
+    // a country beside another kind of service is said at the kind: the country has no field then
+    final misplaced = refusal?.field == RefusedField.placeCountry && !asksPlace;
+    final key = misplaced ? ProjectField.supply : _fieldOf[refusal?.field];
     if (refusal == null || key == null) return const {};
     if (key == ProjectField.worker && worker?.shown != true) return const {};
     final text = _refusalText(l10n, key, refusal);
@@ -404,6 +391,7 @@ class ProjectEditorState {
     RefusedField.category: ProjectField.category,
     RefusedField.lead: ProjectField.lead,
     RefusedField.supply: ProjectField.supply,
+    RefusedField.placeCountry: ProjectField.placeCountry,
     RefusedField.vatRate: ProjectField.vatRate,
     RefusedField.costBudget: ProjectField.costBudget,
     RefusedField.worker: ProjectField.worker,
@@ -422,6 +410,8 @@ class ProjectEditorState {
     (ProjectField.lead, _) => l10n.projectsLeadGone,
     (ProjectField.worker, 'missing') => l10n.projectsChooseMember,
     (ProjectField.worker, 'unknown') => l10n.projectsWorkerGone,
+    (ProjectField.supply, 'unexpected') || (ProjectField.placeCountry, 'unexpected') => l10n.buildingPlaceNotExpected,
+    (ProjectField.placeCountry, _) => l10n.buildingPlaceUnknown,
     (ProjectField.supply, _) => l10n.projectsSupplyUnknown,
     (ProjectField.vatRate, _) => l10n.projectsRateGone,
     (ProjectField.start, 'missing') => l10n.dateFieldRequired,
@@ -453,6 +443,8 @@ class ProjectEditorState {
 
   /// The project the fields describe.
   ProjectDraft projectDraft() {
+    // work of another kind stands nowhere: what was chosen before is filed as none
+    final placed = supply == ProjectSupply.property ? placeCountry : null;
     return ProjectDraft(
       id: request.id,
       title: fields.text(ProjectField.label),
@@ -467,6 +459,8 @@ class ProjectEditorState {
       supply: supply,
       vatRateId: vatRateId,
       costBudget: _amount(ProjectField.costBudget),
+      placeCountry: placed,
+      placeVatReviewed: placed != null && placeVatReviewed,
     );
   }
 

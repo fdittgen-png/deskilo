@@ -263,6 +263,10 @@ class ProjectRepository {
     vatRateId: r.stringOrNull(ProjectFact.vatRate.wire),
     costBudget: _amount(r, ProjectFact.costBudget.wire),
     revision: r.intOrNull('revision'),
+    placeCountry: r.stringOrNull(ProjectFact.placeCountry.wire),
+    placeVatReviewed: r.json[ProjectFact.placeVatReviewed.wire] == true,
+    // named on every project, as empty where there is none
+    knowsPlace: r.json.containsKey(ProjectFact.placeCountry.wire),
     closedOn: r.stringOrNull('closed_on'),
     // the server names the day of an open project too, as empty
     knowsClosing: r.json.containsKey('closed_on'),
