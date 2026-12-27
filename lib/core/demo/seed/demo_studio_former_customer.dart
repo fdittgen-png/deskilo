@@ -3,29 +3,36 @@
 // Studio Brighton's one former member who is still a customer: Callum Lindsay left the studio owing his last class, and
 // has bought a mat from it since. The invoices of before and after his leaving stand on the one record he always had.
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
+import 'package:meta/meta.dart' show visibleForTesting;
 
 import '../data/demo_customers_domain.dart';
 import '../data/demo_money.dart';
 import '../data/fake_billing_customers.dart';
 import '../demo_space_ids.dart';
+import 'demo_studio_seed.dart' show demoStudioSpace;
 
 /// Who left the studio and is still its customer: a customer of its history (demo_studio_history_seed.dart).
+@visibleForTesting
 const demoStudioFormerCustomerId = 'brighton-customer-lindsay';
 
 /// The number of what he bought after he left, in the studio's series for what is neither a class nor a pass.
+@visibleForTesting
 const demoStudioFormerCustomerInvoiceNumber = 'SB-2026-0003';
 
-/// What he bought, and its price in pence.
-const _bought = InvoiceLine(label: 'Yoga mat', amountCents: 3200);
+/// What he bought, in the studio's language.
+const _title = 'Yoga mat';
 
-/// Where he lives, as his billing record has it.
-const _record = BillingPartyDraft(
+/// The one line of his invoice, with its price in pence.
+const _bought = InvoiceLine(label: _title, amountCents: 3200);
+
+/// Where he lives, as his billing record has it: in the country of the studio.
+final _record = BillingPartyDraft(
   firstName: 'Callum',
   lastName: 'Lindsay',
   street: '7 Sydney Street',
   postalCode: 'BN1 4EN',
   city: 'Brighton',
-  countryCode: 'GB',
+  countryCode: demoStudioSpace().countryCode,
   email: 'callum.lindsay@example.test',
 );
 
@@ -34,7 +41,7 @@ const _record = BillingPartyDraft(
 FakeBillingCustomerRepository seedStudioBillingCustomers() => FakeBillingCustomerRepository()
   ..seed(
     demoStudioSpaceId,
-    const BillingParty(
+    BillingParty(
       subjectId: demoStudioFormerCustomerId,
       revision: 1,
       capacity: 'consumer',
@@ -52,7 +59,7 @@ void seedStudioFormerCustomerInvoice(DemoMoney money, DateTime today) => money.i
     memberId: demoStudioFormerCustomerId,
     number: demoStudioFormerCustomerInvoiceNumber,
     issuedAt: DateTime(today.year, today.month, today.day),
-    title: _bought.label,
+    title: _title,
     lines: const [_bought],
     totalCents: _bought.amountCents,
     currency: 'GBP',

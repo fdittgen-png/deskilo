@@ -6,6 +6,7 @@
 // never booked.
 import 'package:deskilo/app/router.dart';
 import 'package:deskilo/core/demo/data/demo_money.dart';
+import 'package:deskilo/core/demo/data/fixture_clock.dart';
 import 'package:deskilo/core/demo/data/money/demo_payment_apply.dart' show demoStillDue;
 import 'package:deskilo/core/demo/demo_fixture.dart';
 import 'package:deskilo/core/demo/demo_space_ids.dart';
@@ -37,7 +38,7 @@ Future<void> _tap(WidgetTester tester, String key) async {
 
 /// A yoga mat sold to [memberId].
 StandaloneDraft _matFor(String memberId) {
-  final today = DateTime.now();
+  final today = kTestNow;
   return StandaloneDraft(
     subjectMemberId: memberId,
     serviceDate: today,

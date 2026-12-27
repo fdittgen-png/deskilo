@@ -31,7 +31,7 @@ final _later = find.byKey(const ValueKey('former-member-keep'));
 class _NeverACustomer extends FakeBillingCustomerRepository {
   @override
   Future<FormerMemberFacts> formerMemberFacts(String workspaceId, String memberId) async =>
-      const FormerMemberFacts(record: FormerMemberRecord.none, revision: 0, possible: false, openInvoice: true, runningOrder: false);
+      const FormerMemberFacts(record: FormerMemberRecord.none, revision: 0, possible: false, openInvoice: true);
 }
 
 /// The two stores the page writes to.
