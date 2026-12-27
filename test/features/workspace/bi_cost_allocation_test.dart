@@ -394,6 +394,9 @@ class _Rules implements CostAllocationRepository {
   _Rules({this.existing = const []});
 
   final List<AllocationRule> existing;
+
+  @override
+  Future<LeaseRentSpread> rentSpread(String workspaceId, String leaseId) => throw UnimplementedError();
   final saved = <AllocationRuleDraft>[];
 
   @override

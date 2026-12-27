@@ -59,4 +59,4 @@ final class SaveAllocationRuleProvider
 }
 
 String _$saveAllocationRuleHash() =>
-    r'eed57c2a83ab6dd9f8bb0504a1a98c8432994cc2';
+    r'aafc18e74dbe2a3ef380b0c4d17cecb79024c390';

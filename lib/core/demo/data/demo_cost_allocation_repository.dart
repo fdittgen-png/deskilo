@@ -18,7 +18,9 @@
 //     category rule (a line rule naming it too is a conflict); what no rule
 //     spreads of a line naming its site alone is placed on the site; what is
 //     left is unallocated, so direct + shared + unallocated = the operating
-//     costs.
+//     costs;
+//   * the part of a site goes to its offices in equal parts and stays on the
+//     site while it has none (1449).
 //
 // A Demo purchase line has no id of its own: a line rule names it as
 // `<purchase id>#<line number>`.
@@ -60,6 +62,26 @@ typedef _Shared = ({
   bool conflict,
 });
 
+/// [shares] with the part of each site on its offices in equal parts, the units left one by one from the first office on.
+/// A site without an office keeps its part; an office that takes from two weights is one share with the sum.
+List<AllocationShare> _landed(
+  List<AllocationShare> shares,
+  List<String> Function(String siteId) officesOf,
+) {
+  final landed = <(String, String), int>{};
+  void add(String kind, String id, int minor) => landed[(kind, id)] = (landed[(kind, id)] ?? 0) + minor;
+  for (final s in shares) {
+    final offices = s.resourceKind == 'site' ? officesOf(s.resourceId) : const <String>[];
+    if (offices.isEmpty) add(s.resourceKind, s.resourceId, s.minor);
+    final part = s.minor.abs();
+    for (final (i, id) in offices.indexed) {
+      add('office', id, s.minor.sign * (part ~/ offices.length + (i < part % offices.length ? 1 : 0)));
+    }
+  }
+  final keys = landed.keys.toList()..sort((a, b) => a.$1 != b.$1 ? a.$1.compareTo(b.$1) : a.$2.compareTo(b.$2));
+  return [for (final k in keys) AllocationShare(resourceKind: k.$1, resourceId: k.$2, minor: landed[k]!)];
+}
+
 class DemoCostAllocationRepository implements CostAllocationRepository {
   DemoCostAllocationRepository({
     required this.purchases,
@@ -68,6 +90,8 @@ class DemoCostAllocationRepository implements CostAllocationRepository {
     required this.now,
     this.timezoneOf,
     this.siteNameOf,
+    this.defaultSiteId,
+    this.rentBillsOf,
     Iterable<AllocationRule> rules = const [],
   }) : _rules = [...rules];
 
@@ -86,11 +110,17 @@ class DemoCostAllocationRepository implements CostAllocationRepository {
 
   /// The name of a site of the space; null: no names (a test).
   final String Function(String siteId)? siteNameOf;
+
+  /// The site a floor without one belongs to; null: such a floor has none (a test).
+  final String? defaultSiteId;
+
+  /// The bills linked to the rent of a lease; null: the space links none (a test).
+  final Future<Set<String>> Function(String workspaceId, String leaseId)? rentBillsOf;
   final List<AllocationRule> _rules;
   final Map<String, AllocationRule> _answers = {};
   var _next = 1;
 
-  static const _kinds = {'level', 'office', 'desk', 'seat'};
+  static const _kinds = {'site', 'level', 'office', 'desk', 'seat'};
 
   /// The key a Demo line rule names a purchase line by.
   static String lineKey(String purchaseId, int lineNo) => '$purchaseId#$lineNo';
@@ -178,6 +208,10 @@ class DemoCostAllocationRepository implements CostAllocationRepository {
     'office' => plan.offices.where((x) => x.id == id).firstOrNull?.name,
     'desk' => plan.desks.where((x) => x.id == id).firstOrNull?.name,
     'seat' => plan.seats.where((x) => x.id == id).firstOrNull?.name,
+    'site' => switch (siteNameOf?.call(id)) {
+      '' => null,
+      final name => name,
+    },
     _ => null,
   };
 
@@ -212,7 +246,11 @@ class DemoCostAllocationRepository implements CostAllocationRepository {
         direct += minor;
         continue;
       }
-      final positive = x.rule!.weights.where((w) => w.weight > 0).length;
+      // the places that receive something in the end
+      final positive = _landed([
+        for (final w in x.rule!.weights)
+          if (w.weight > 0) AllocationShare(resourceKind: w.resourceKind, resourceId: w.resourceId, minor: 0),
+      ], _officesOf).length;
       if (positive == 1) direct += minor;
       if (positive > 1) spread += minor;
     }
@@ -408,7 +446,7 @@ class DemoCostAllocationRepository implements CostAllocationRepository {
         line: line,
         outcome: AllocationOutcome.rule,
         rule: rule,
-        shares: shares ?? const <AllocationShare>[],
+        shares: _landed(shares ?? const [], _officesOf),
         conflict: false,
       );
     }
@@ -426,10 +464,9 @@ class DemoCostAllocationRepository implements CostAllocationRepository {
     final placed = <(String, String), int>{};
     final revisions = <(String, String), Set<(String, int)>>{};
     for (final x in shared) {
-      if (x.outcome == AllocationOutcome.site) continue;
-      // A zero share is no share; shares that net to zero are (0531).
+      // What stands on a site is no resource; a zero share is no share; shares that net to zero are (0531).
       for (final s in x.shares) {
-        if (s.minor == 0) continue;
+        if (s.minor == 0 || s.resourceKind == 'site') continue;
         final key = (s.resourceKind, s.resourceId);
         minor[key] = (minor[key] ?? 0) + s.minor;
         revisions[key] ??= {};
@@ -458,7 +495,45 @@ class DemoCostAllocationRepository implements CostAllocationRepository {
   }
 
   String? _site(AllocationShare s) =>
-      demoResourceSite(plan, s.resourceKind, s.resourceId);
+      demoResourceSite(plan, s.resourceKind, s.resourceId) ?? defaultSiteId;
+
+  /// The offices that take the part of a site.
+  List<String> _officesOf(String siteId) => demoSiteOffices(plan, siteId, defaultSiteId: defaultSiteId);
+
+  @override
+  Future<LeaseRentSpread> rentSpread(String workspaceId, String leaseId) async {
+    final bills = await rentBillsOf?.call(workspaceId, leaseId) ?? const <String>{};
+    final documents = await demoPurchaseDocuments(purchases, workspaceId);
+    final (all, _) = _lines(documents, _currency(workspaceId), '0000-01', '9999-12');
+    final linked = [
+      for (final l in all)
+        if (bills.contains(l.purchaseId)) l,
+    ]..sort((a, b) => b.dated.compareTo(a.dated));
+    if (linked.isEmpty) return const LeaseRentSpread(state: RentSpreadState.noBill);
+    final newest = linked.first;
+    final ways = <(RentSpreadState, AllocationRule?)>{
+      for (final x in linked.where((l) => l.purchaseId == newest.purchaseId).map(_share))
+        if (x.conflict)
+          (RentSpreadState.conflict, null)
+        else if (x.outcome == AllocationOutcome.placed)
+          (RentSpreadState.placed, null)
+        else if (x.outcome == AllocationOutcome.site)
+          (RentSpreadState.site, null)
+        else if (x.rule != null && x.shares.isNotEmpty)
+          (RentSpreadState.rule, x.rule)
+        else
+          (RentSpreadState.none, null),
+    };
+    final (state, rule) = ways.length == 1 ? ways.single : (RentSpreadState.mixed, null);
+    return LeaseRentSpread(
+      state: state,
+      billedOn: newest.dated,
+      category: newest.category,
+      ruleId: rule?.ruleId,
+      revision: rule?.revision,
+      basis: rule?.basis ?? '',
+    );
+  }
 
   /// Per site, what was placed on it and what its resources received.
   List<SiteAllocation> _sites(List<_Shared> shared) {
@@ -467,7 +542,7 @@ class DemoCostAllocationRepository implements CostAllocationRepository {
     for (final x in shared) {
       for (final s in x.shares) {
         if (s.minor == 0) continue;
-        if (x.outcome == AllocationOutcome.site) {
+        if (s.resourceKind == 'site') {
           placed[s.resourceId] = (placed[s.resourceId] ?? 0) + s.minor;
         } else if (_site(s) case final site?) {
           received[site] = (received[site] ?? 0) + s.minor;

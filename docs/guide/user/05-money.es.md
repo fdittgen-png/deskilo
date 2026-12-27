@@ -764,6 +764,7 @@ El espacio alquila su local, y quiere registrar una sola vez la renta y los gast
 - Tras el preaviso, los importes programados se detienen el día en que termina el contrato. Los vencimientos ya presentados se conservan.
 - Una liquidación descuenta los anticipos pagados en el período: un saldo se debe el día elegido, un excedente se registra como crédito. Un período se liquida una sola vez.
 - Registrar el contrato requiere **Registrar el contrato de alquiler**; el espacio debe tener activado **Contrato de alquiler del local**.
+- **Reparto del alquiler**, en un contrato en curso, dice qué regla reparte el alquiler entre sus salas, o que ninguna lo hace, que dos reglas lo reclaman o que la propia factura nombra el lugar. Se lee en la última factura aprobada vinculada al alquiler. Toque la línea para abrir la regla, si puede cambiar reglas. Ve la línea si puede leer el contrato y las cifras de costes. Más en la [guía del propietario](help:user.invoicing.bi-costs).
 
 **Véase también:** [Los vencimientos de renta y las facturas que los cubren](help:user.money.purchases.commitments) · [Saldos de proveedores](help:user.money.suppliers.balance)
 

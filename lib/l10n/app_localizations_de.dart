@@ -1276,6 +1276,11 @@ class AppLocalizationsDe extends AppLocalizations {
   String get allocationLinePlaced => 'Die Zeile nennt diesen Ort';
 
   @override
+  String allocationLineRuleOnSite(String basis, String revision) {
+    return '$basis, Fassung $revision; bleibt beim Standort, der keinen Raum hat';
+  }
+
+  @override
   String get allocationLinesButton => 'Zeilen hinter den Beträgen';
 
   @override
@@ -1345,6 +1350,10 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get allocationRuleSaveFailed =>
       'Die Regel wurde nicht gespeichert. Vielleicht wurde sie inzwischen geändert: öffnen Sie sie erneut und versuchen Sie es noch einmal.';
+
+  @override
+  String get allocationRuleSiteShare =>
+      'Der Anteil geht zu gleichen Teilen an die Räume des Standorts. Solange der Standort keinen Raum hat, bleibt er beim Standort.';
 
   @override
   String allocationRuleSummary(String basis, String from, String revision) {
@@ -32767,6 +32776,46 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get leaseRefused =>
       'Nicht gespeichert. Prüfen Sie Vermieter und Daten und dass der Vertrag nicht schon beendet ist.';
+
+  @override
+  String get leaseRentSpreadConflict =>
+      'Zwei Regeln beanspruchen die Miete, daher verteilt sie keine';
+
+  @override
+  String get leaseRentSpreadMixed =>
+      'Die Zeilen der letzten Mietrechnung werden unterschiedlich verteilt';
+
+  @override
+  String get leaseRentSpreadNoBill =>
+      'Mit der Miete ist noch keine genehmigte Rechnung verknüpft';
+
+  @override
+  String get leaseRentSpreadNone =>
+      'Die Miete wird nicht verteilt: Keine Regel erfasst sie';
+
+  @override
+  String get leaseRentSpreadPlaced =>
+      'Sie steht auf dem Platz, den die Rechnung nennt';
+
+  @override
+  String leaseRentSpreadRule(String basis) {
+    return 'Nach der Regel „$basis“';
+  }
+
+  @override
+  String get leaseRentSpreadRuleUnread =>
+      'Die Regel konnte nicht gelesen werden. Versuchen Sie es erneut.';
+
+  @override
+  String get leaseRentSpreadSite =>
+      'Sie steht auf dem Standort, den die Rechnung nennt';
+
+  @override
+  String get leaseRentSpreadTitle => 'Verteilung der Miete';
+
+  @override
+  String get leaseRentSpreadUnknown =>
+      'Diese Version der App kann die Verteilung der Miete nicht zeigen';
 
   @override
   String get leaseRuns => 'Der Mietvertrag läuft.';

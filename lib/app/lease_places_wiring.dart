@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// Where a lease meets the places: the calendar of a place from the lease, the lease on the page of a place, and the words for a
+// Where a lease meets the places: the calendar of a place from the lease, the lease on the page of a place, what spreads its rent, and the words for a
 // floor that two leases would cover. Each only for whoever may see what it leads to.
 import 'dart:convert';
 
@@ -18,14 +18,17 @@ import '../core/places/plan_places.dart';
 import '../core/trace/trace_logger.dart';
 import '../features/money/application/lease_place_refused.dart';
 import '../features/money/presentation/widgets/premises_lease_places.dart' show leasePlaceRefusalText;
+import '../features/money/providers/lease_rent_seam.dart';
 import '../features/money/providers/place_calendar_seam.dart';
 import '../features/workspace/domain/workspace_feature.dart';
 import '../features/workspace/domain/workspace_permission.dart';
+import '../features/workspace/presentation/widgets/lease_rent_spread_line.dart';
+import '../features/workspace/providers/cost_allocation_providers.dart';
 import '../features/workspace/providers/workspace_providers.dart';
 import 'calendar/calendar_address.dart';
 import 'lease_of_place.dart';
 
-/// Gives the lease its way to the calendar, the page of a place its lease, and a refused move of a floor its words.
+/// Gives the lease its way to the calendar and the line of its rent, the page of a place its lease, and a refused move of a floor its words.
 final List<Override> leasePlacesFromApp = [
   // the calendar has its places for everybody while places are booked
   placeCalendarOpenerProvider.overrideWith(
@@ -36,6 +39,21 @@ final List<Override> leasePlacesFromApp = [
     final may = reads.contains(WorkspacePermission.viewFinances) || reads.contains(WorkspacePermission.manageLease);
     if (!may || !ref.watch(enabledFeaturesSyncProvider).contains(WorkspaceFeature.premisesLease)) return null;
     return (place) => LeaseOfPlace(place: place);
+  }),
+  // the same rights and functions the server asks for
+  leaseRentLineProvider.overrideWith((ref) {
+    final may = ref.watch(myPermissionsProvider);
+    final on = ref.watch(enabledFeaturesSyncProvider);
+    if (!may.contains(WorkspacePermission.viewFinances) ||
+        !may.contains(WorkspacePermission.viewAnalytics) ||
+        !on.contains(WorkspaceFeature.premisesLease) ||
+        !on.contains(WorkspaceFeature.purchaseAnalytics)) {
+      return null;
+    }
+    return LeaseRentLine(
+      line: (workspaceId, leaseId) => LeaseRentSpreadLine(workspaceId: workspaceId, leaseId: leaseId),
+      readAgain: (workspaceId, leaseId) => ref.invalidate(leaseRentSpreadProvider(workspaceId, leaseId)),
+    );
   }),
   floorMoveRefusalProvider.overrideWithValue(floorMoveRefusalText),
 ];

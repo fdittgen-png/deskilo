@@ -256,7 +256,7 @@ class _RuleFormState extends ConsumerState<CostAllocationRuleForm> {
                 key: const ValueKey('allocation-places'),
                 look: const PlaceLineLook(keyPrefix: 'allocation-place'),
                 label: l10n.allocationRuleWeights,
-                kinds: const {PlaceKind.level, PlaceKind.office, PlaceKind.desk, PlaceKind.seat},
+                kinds: const {PlaceKind.site, PlaceKind.level, PlaceKind.office, PlaceKind.desk, PlaceKind.seat},
                 chosen: _places,
                 insideChosen: true,
                 onChanged: (places) => setState(() => _places = places),
@@ -268,6 +268,7 @@ class _RuleFormState extends ConsumerState<CostAllocationRuleForm> {
                       AppTextField(
                         key: ValueKey('allocation-weight-${place.kind}-${place.id}'),
                         label: placeText(l10n, plan, place),
+                        helper: place.kind == PlaceKind.site.name ? l10n.allocationRuleSiteShare : null,
                         controller: _weight(place),
                         keyboardType: TextInputType.number,
                         onChanged: (_) => setState(() {}),
