@@ -199,13 +199,7 @@ final unassignedMoneyProvider = FutureProvider.autoDispose<UnassignedMoney>((
   final (id, currency) = ref.watch(
     invoicingBusinessProvider.select((b) => (b.id, b.currency)),
   );
-  if (id.isEmpty) {
-    // No business is known yet, so there is nothing to ask with. Once one is, the watch above starts this read anew: this
-    // run then waits for good rather than answer "no money" in between.
-    final open = await ref.watch(currentWorkspaceProvider.future);
-    if (open == null) return UnassignedMoney(currency: currency, paymentsOf: const {});
-    return Completer<UnassignedMoney>().future;
-  }
+  if (id.isEmpty) return _unassignedBeforeBusiness(ref, currency);
   final invoiceQueries = ref.watch(invoiceQueriesProvider);
   final moves = ref.watch(creditMoveCommandsProvider);
   final accounts = ref.watch(memberAccountQueriesProvider);
@@ -233,6 +227,15 @@ final unassignedMoneyProvider = FutureProvider.autoDispose<UnassignedMoney>((
     ),
   );
 }, name: 'unassignedMoneyProvider');
+
+/// The answer of [unassignedMoneyProvider] while no business is known, so there
+/// is nothing to ask with. Once one is known, that provider starts anew: this
+/// run then waits for good rather than answer "no money" in between.
+Future<UnassignedMoney> _unassignedBeforeBusiness(Ref ref, String currency) async {
+  final open = await ref.watch(currentWorkspaceProvider.future);
+  if (open == null) return UnassignedMoney(currency: currency, paymentsOf: const {});
+  return Completer<UnassignedMoney>().future;
+}
 
 /// #3913 — a ledger read of [workspaceId] that left rows out (a kind or a
 /// category this version cannot read) leaves the money not assigned
