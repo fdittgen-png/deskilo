@@ -69,15 +69,18 @@ begin
   end if;
   for v_w in select * from jsonb_array_elements(v_weights) loop
     if jsonb_typeof(v_w) <> 'object'
-       or coalesce(v_w ->> 'resource_kind', '') not in ('level', 'office', 'desk', 'seat')
+       or coalesce(v_w ->> 'resource_kind', '') not in ('site', 'level', 'office', 'desk', 'seat')
        or coalesce(v_w ->> 'weight', '') !~ '^[0-9]{1,7}$' then
-      raise exception 'a weight names a level, office, desk or seat and a whole number from 0'
+      raise exception 'a weight names a site, level, office, desk or seat and a whole number from 0'
         using errcode = '22023';
     end if;
     v_key := (v_w ->> 'resource_kind') || ':' || (v_w ->> 'resource_id');
     if v_key = any(v_seen) then raise exception 'a resource is named twice' using errcode = '22023'; end if;
     v_seen := v_seen || v_key;
     if not exists (
+         select 1 from public.sites x where v_w ->> 'resource_kind' = 'site'
+            and x.id::text = v_w ->> 'resource_id' and x.workspace_id = p_workspace_id
+         union all
          select 1 from public.levels x where v_w ->> 'resource_kind' = 'level'
             and x.id::text = v_w ->> 'resource_id' and x.workspace_id = p_workspace_id
          union all
