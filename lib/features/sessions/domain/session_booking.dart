@@ -134,6 +134,7 @@ class MySessionBooking {
     this.cancelDeadline,
     this.offeredUntil,
     this.cancelledLate = false,
+    this.bookedAt,
   });
 
   factory MySessionBooking.fromRow(Map<String, Object?> row) {
@@ -146,6 +147,7 @@ class MySessionBooking {
       cancelDeadline: r.dateTimeOrNull('cancel_deadline'),
       offeredUntil: r.dateTimeOrNull('offered_until'),
       cancelledLate: r.boolOr('cancelled_late', fallback: false),
+      bookedAt: r.dateTimeOrNull('created_datetime'),
     );
   }
 
@@ -160,6 +162,9 @@ class MySessionBooking {
   /// Until when a place held for the person waits for them.
   final DateTime? offeredUntil;
   final bool cancelledLate;
+
+  /// When it was booked; null where the source does not say.
+  final DateTime? bookedAt;
 
   /// A cancellation now is late: what paid stays spent where the rule says so.
   bool lateAt(DateTime now) => state == SessionBookingState.booked && cancelDeadline != null && now.isAfter(cancelDeadline!);

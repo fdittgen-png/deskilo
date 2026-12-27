@@ -109,7 +109,8 @@ final memberSessionBookingsProvider =
         final lists = await Future.wait([
           for (final id in joined.recordsOf(key.memberId)) port.bookingsOf(key.workspaceId, id),
         ]);
-        return [for (final list in lists) ...list];
+        if (lists.length == 1) return lists.single;
+        return [for (final list in lists) ...list]..sort(_lastBookedFirst);
       },
       name: 'memberSessionBookingsProvider',
     );
@@ -132,3 +133,11 @@ final appointmentSessionsProvider = FutureProvider.autoDispose
       for (final s in await ref.watch(sessionBookingPortProvider).upcoming(key.workspaceId, from: key.from, to: key.to))
         if (s.appointment) s,
     ], name: 'appointmentSessionsProvider');
+
+/// The order the server gives the bookings of one record: what was booked last comes first, a booking without a time last.
+int _lastBookedFirst(MySessionBooking a, MySessionBooking b) => switch ((a.bookedAt, b.bookedAt)) {
+  (final x?, final y?) => y.compareTo(x),
+  (null, null) => 0,
+  (null, _) => 1,
+  _ => -1,
+};

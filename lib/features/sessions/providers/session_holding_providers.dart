@@ -28,8 +28,9 @@ final memberSessionHoldingsProvider = FutureProvider.autoDispose
         ]);
         if (held.length == 1) return held.single;
         return SessionHoldings(
-          entitlements: [for (final one in held) ...one.entitlements],
-          subscriptions: [for (final one in held) ...one.subscriptions],
+          // the order the server gives those of one record: the latest start first
+          entitlements: [for (final one in held) ...one.entitlements]..sort((a, b) => b.validFrom.compareTo(a.validFrom)),
+          subscriptions: [for (final one in held) ...one.subscriptions]..sort((a, b) => b.startDate.compareTo(a.startDate)),
         );
       },
       name: 'memberSessionHoldingsProvider',

@@ -28,7 +28,7 @@ import 'session_desk_task_sheets.dart';
 import 'session_roster_words.dart' show rosterStateWords;
 
 /// The bookings of one customer and of the records joined into theirs, the latest first, for the pane's bookings tab.
-final _deskCustomerBookingsProvider = FutureProvider.autoDispose
+final deskCustomerBookingsProvider = FutureProvider.autoDispose
     .family<List<DeskCustomerBooking>, ({String workspaceId, String memberId})>(
       (ref, key) async {
         final port = ref.watch(deskCustomersPortProvider);
@@ -38,7 +38,7 @@ final _deskCustomerBookingsProvider = FutureProvider.autoDispose
         ]);
         return [for (final list in lists) ...list]..sort((a, b) => b.startsAt.compareTo(a.startsAt));
       },
-      name: '_deskCustomerBookingsProvider',
+      name: 'deskCustomerBookingsProvider',
     );
 
 /// The tasks the reader may run on a customer now: their rights, with the session passes on.
@@ -168,9 +168,9 @@ class _Bookings extends ConsumerWidget {
     final l = context.l10n;
     final format = businessClockFormatOf(context);
     return AsyncReadBody<List<DeskCustomerBooking>>(
-      value: ref.watch(_deskCustomerBookingsProvider(read)),
+      value: ref.watch(deskCustomerBookingsProvider(read)),
       isEmpty: (all) => all.isEmpty,
-      onRetry: () => ref.invalidate(_deskCustomerBookingsProvider(read)),
+      onRetry: () => ref.invalidate(deskCustomerBookingsProvider(read)),
       data: (all) => all.isEmpty
           ? Center(child: Text(l.deskCustomerBookingsNone, key: const ValueKey('desk-customer-bookings-none')))
           : ListView(
