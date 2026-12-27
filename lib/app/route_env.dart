@@ -13,6 +13,8 @@ import '../features/workspace/domain/workspace_feature.dart';
 import '../features/workspace/domain/workspace_permission.dart';
 import '../features/workspace/providers/workspace_providers.dart';
 import 'closed_page_notice.dart';
+import 'open_rights.dart';
+import 'page_waits.dart';
 import 'resume_places.dart';
 import 'route_access.dart';
 import 'route_classes.dart' show kDefaultHome;
@@ -137,13 +139,32 @@ class RouteEnv implements AccessContext {
   /// EXACTLY what the entry point's tile asks: `myPermissions` is the one
   /// client-side gate, and a route that reads a role flag instead drifts
   /// from its own menu entry the moment an owner delegates.
-  GoRouterRedirect guard(RouteAccess access) => (context, state) {
+  GoRouterRedirect guard(RouteAccess access) => (context, state) => _askedOf(access, state.uri.path);
+
+  /// Where [access] sends whoever asks for the page at [path], null to stay.
+  String? _askedOf(RouteAccess access, String path) => refusedOrWaits(
+    path,
+    () => access.refusalFor(this),
+    (refusal) => closed(refusal, feature: access.switchedOffFor(this), to: access.to),
+  );
+
+  /// Whether the open business, its functions and the person's membership are read (open_rights.dart).
+  bool get businessRead => !ref.mounted || ref.read(openRightsProvider).business;
+
+  /// The one place that turns a refusal into a way out: [refusal] says why the page at [path] is closed, null when it is
+  /// open, and [away] where the person goes. While the rights that decide are not known the page waits instead, and is
+  /// asked about again: a refusal waits for all of them, a page that opens only for the business itself, since the roles
+  /// can only add rights.
+  String? refusedOrWaits(String path, RouteRefusal? Function() refusal, String? Function(RouteRefusal) away) {
     if (!ref.mounted) return null;
-    final refusal = access.refusalFor(this);
-    return refusal == null
-        ? null
-        : closed(refusal, feature: access.switchedOffFor(this), to: access.to);
-  };
+    final rights = ref.read(openRightsProvider);
+    final refused = refusal();
+    if (refused == null ? rights.business : rights.whole) return refused == null ? null : away(refused);
+    // The page the app opens on says itself that the business or the membership could not be read, and offers the help.
+    if (path == kDefaultHome && !rights.business && rights.error != null) return null;
+    ref.read(pageWaitsProvider).hold(path, () => refusedOrWaits(path, refusal, away));
+    return null;
+  }
 
   /// #3926 — `/money/cash`: refused without the money tab; at the desk,
   /// where its doors are the Cash group's entries, the first one the person
@@ -155,10 +176,9 @@ class RouteEnv implements AccessContext {
   String? cashRedirect(BuildContext context, GoRouterState state) {
     if (!ref.mounted) return null;
     const access = RouteAccess(features: [WorkspaceFeature.moneyTab]);
-    final refused = access.refusalFor(this);
-    if (refused != null) {
-      return closed(refused, feature: access.switchedOffFor(this));
-    }
+    if (_askedOf(access, state.uri.path) case final away?) return away;
+    // Where the desk leads depends on the person's rights too.
+    if (!ref.read(openRightsProvider).whole) return null;
     if (_stands(context, state.matchedLocation)) return null;
     return deskShownAt(context, '/money/cash', inBusiness: true)
         ? cashDeskLanding(this)

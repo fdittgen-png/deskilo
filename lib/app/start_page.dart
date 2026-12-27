@@ -24,8 +24,10 @@ final startPageProvider = Provider<String?>((ref) {
   if (!read(member) || member.value?.status != MemberStatus.active) return null;
   if (!read(ref.watch(enabledFeaturesProvider))) return null;
   // A read of the roles that failed adds no rights and holds nobody up.
-  final roles = ref.watch(workspaceRoleAssignmentsProvider);
-  if (roles.isLoading && !read(roles)) return null;
+  // Who holds a role says nothing without what the role opens, so both are waited for.
+  final holders = ref.watch(workspaceRoleAssignmentsProvider);
+  final roles = ref.watch(workspaceRolesProvider);
+  if ((holders.isLoading && !read(holders)) || (roles.isLoading && !read(roles))) return null;
   final features = ref.watch(enabledFeaturesSyncProvider);
   if (features.contains(WorkspaceFeature.mainActivitiesOrder)) {
     // The order the business or this device chose decides the page, so it is waited for where it counts.
