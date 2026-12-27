@@ -4340,6 +4340,7 @@ const Set<String> uiKeys = {
   'milestone-reach-save',
   'milestone-reached-on',
   'milestone-read-again',
+  'milestone-read-again-problem',
   'milestone-reference',
   'milestone-remove-cancel',
   'milestone-remove-confirm',
