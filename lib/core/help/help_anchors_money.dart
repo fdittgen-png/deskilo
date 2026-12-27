@@ -156,6 +156,9 @@ abstract final class MoneyHelpAnchor {
   /// Whether a period adds up, asked on the accounting page and before the hand-over to the accountant.
   static const moneyPeriodCheck = 'user.money.accounting.period-check';
 
+  /// How the fee each payment provider keeps is taxed: the step of the books, and the choice for one provider.
+  static const moneyProviderFees = 'user.money.accounting.provider-fees';
+
   /// #3470 — the business's accounting journals, every export's codes.
   static const moneyAccountingJournals = 'user.money.accounting-journals';
 

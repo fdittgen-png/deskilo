@@ -1720,6 +1720,7 @@ Was Sie an der Kasse verkaufen, wird hier noch nicht mitgeprüft. Neben dem Erge
 - Fünf Teile werden geprüft: **Kundensalden**, **Buchungen**, **Zahlungen über Anbieter**, **Laufende Prüfungen** und **An die Buchhaltung gesendet**. Der Zeitraum geht nur auf, wenn alle fünf aufgehen.
 - **Nicht geprüft** heißt, dass ein Teil nicht gelesen werden konnte. Es heißt nie, dass der Teil stimmt. Führen Sie die Prüfung erneut aus oder wählen Sie einen kürzeren Zeitraum.
 - **Bekannt und richtig** zeigt, was ungewöhnlich aussieht und stimmt, etwa eine Steuer, die zu einem anderen Monat gehört.
+- **Zu klären** zeigt, was jemand wählen oder erfragen muss, etwa einen Zahlungsanbieter, für dessen Gebühren noch nichts gewählt ist. Es zählt nicht als Abweichung.
 - **Nicht festgehalten** neben **An die Buchhaltung gesendet** heißt, dass Buchungszeiträume und Buchhaltungssysteme ausgeschaltet sind. Das ist eine Einstellung, kein Fehler.
 - Die Prüfung nennt auch eine Rechnung, wenn in einem abgeschlossenen Zeitraum ein anderer Zahlungseingang steht, als die Zahlungen dieser Tage ergeben. Sie entscheiden: Öffnen Sie den Zeitraum mit einem Grund wieder und exportieren Sie ihn erneut, oder lassen Sie die Abweichung von Ihrer Buchhaltung in einem offenen Zeitraum buchen. Zu viel im abgeschlossenen Zeitraum: Kunden im Soll, Bank im Haben. Zu wenig: umgekehrt.
 - Eine Zahlung, die Sie erst nach dem Abschluss ihres Monats genehmigen, wird am Tag der Genehmigung gebucht. Ihr Text in den Büchern nennt den Tag, an dem das Geld eingegangen ist.
@@ -1781,7 +1782,7 @@ Sie führen die Bücher in DesKilo, oder Ihr Steuerberater führt sie, und Sie m
 
 **Schritte**
 
-1. Öffnen Sie [Buchhaltung](app:/money/accounting/chart) unter **Kasse und Buchhaltung** oder über die Karte auf der Seite **Stammdaten**. Die Seite zeigt drei Schritte mit ihrem Stand und öffnet beim ersten offenen. Bei mehreren Standorten wählen Sie den Standort in der Leiste.
+1. Öffnen Sie [Buchhaltung](app:/money/accounting/chart) unter **Kasse und Buchhaltung** oder über die Karte auf der Seite **Stammdaten**. Die Seite zeigt vier Schritte mit ihrem Stand und öffnet beim ersten offenen. Bei mehreren Standorten wählen Sie den Standort in der Leiste.
 2. Beantworten Sie **Wer führt Ihre Bücher?**: **Ich selbst, hier** oder **Mein Steuerberater**. Aussteller, Währung und Jahresbeginn sind ausgefüllt; **Ändern** zeigt sie. **Ich selbst, hier** legt auch die vorgeschlagenen Konten an.
 3. Unter **Konten** legen Sie ein Konto an oder tippen eines an, um es zu bearbeiten. Unter **Buchungsarten** tippen Sie neben einer Art auf **Ändern**, wählen das Konto und den Tag, ab dem es gilt, und speichern.
 4. Unter **Journale und Export** tippen Sie auf eine Datei. Kann eine Datei nicht erstellt werden, steht der Grund daneben, mit einer Schaltfläche zum passenden Schritt.
@@ -1793,6 +1794,31 @@ Sie führen die Bücher in DesKilo, oder Ihr Steuerberater führt sie, und Sie m
 - Es wird kein Journal geschrieben, solange die Bücher keinen Beleg des Jahres enthalten: Die Seite sagt, wie viele fehlen.
 - Sobald eine Buchungsart ein Konto benutzt, bleiben Nummer, Typ und Buchungen unverändert. Ein Konto ohne Buchungsart lässt sich entfernen.
 - Eine Änderung gilt ab ihrem Tag und schreibt nichts Früheres um.
+
+<!-- anchor: user.money.accounting.provider-fees -->
+### Gebühren der Zahlungsanbieter
+
+**Zielgruppe:** Inhaber · Abrechnungsadministrator:in
+
+Ein Zahlungsanbieter behält von jeder Zahlung eine Gebühr ein. Sie geben einmal je Anbieter an, wie diese Gebühr besteuert wird, und die Bücher folgen.
+
+**Schritte**
+
+1. Öffnen Sie [Buchhaltung](app:/money/accounting/chart) und wählen Sie **Gebühren der Zahlungsanbieter**. Ein Anbieter ohne Wahl zeigt **Offen**.
+2. Tippen Sie auf den Anbieter und wählen Sie eine der drei Arten. Welche gilt, steht im Vertrag oder auf der Rechnung des Anbieters.
+3. Prüfen Sie den Tag unter **Gilt ab** und speichern Sie. Die App schlägt den ersten Tag mit offenen Büchern vor.
+
+**Gut zu wissen**
+
+- **Leistung aus dem Ausland, Umsatzsteuer schulden wir**: Die Umsatzsteuer kommt zur Gebühr hinzu, wird geschuldet und abgezogen.
+- **Mit Umsatzsteuer auf der Rechnung des Anbieters**: Die Umsatzsteuer ist in der Gebühr enthalten. Aufwand ist die Gebühr ohne die Umsatzsteuer.
+- **Ohne Umsatzsteuer**: Die ganze Gebühr ist Aufwand.
+- Ein Geschäft, das keine Umsatzsteuer berechnet, bucht jede Gebühr ohne Umsatzsteuer als Aufwand, gleich was gewählt ist. Beginnt oder endet die Umsatzsteuerpflicht, folgt jede Gebühr dem Stand ihres eigenen Tages.
+- Bis Sie wählen, wird die Gebühr als Leistung aus dem Ausland gebucht, und die Prüfung eines Zeitraums nennt den Anbieter.
+- Eine spätere Wahl lässt die früheren Tage, wie sie sind. Ein Tag in oder vor einem abgeschlossenen Zeitraum wird abgelehnt. Monate, die abgeschlossen oder exportiert waren, bevor es diese Wahl gab, behalten ihre Zahlen.
+- Gebühren in einer anderen Währung als der Ihrer Bücher werden nicht gebucht. Die Prüfung eines Zeitraums nennt den Anbieter und den Betrag.
+
+**Siehe auch:** [Geht der Zeitraum auf?](help:user.money.accounting.period-check) · [Die Buchhaltung](help:user.invoicing.chart-of-accounts)
 
 <!-- anchor: user.invoicing.records-location -->
 ### Wo die Aufzeichnungen aufbewahrt werden

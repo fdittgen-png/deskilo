@@ -1,0 +1,154 @@
+{
+  "@@locale": "en",
+  "booksStepFees": "Fees of payment providers",
+  "@booksStepFees": {
+    "description": "Page of the books: the step about the fees payment providers keep"
+  },
+  "providerFeesIntro": "A payment provider keeps a fee from each payment. Say for each one how the fee is taxed. The contract or the provider's invoice tells you.",
+  "@providerFeesIntro": {
+    "description": "one line above the providers: what is asked, and where the answer stands"
+  },
+  "providerFeesNone": "No payment provider yet. Once you take payments with one, it is listed here.",
+  "@providerFeesNone": {
+    "description": "shown when the business has no payment provider"
+  },
+  "providerFeesNoVat": "This business charges no VAT, so each fee is posted as an expense without VAT, whatever you choose. The fees of services from abroad are named in the check of a period, for your accountant.",
+  "@providerFeesNoVat": {
+    "description": "note above the providers of a business that charges no VAT"
+  },
+  "providerFeeReverseCharge": "Service from abroad, VAT owed by us",
+  "@providerFeeReverseCharge": {
+    "description": "how a provider's fee is taxed: reverse charge"
+  },
+  "providerFeeReverseChargeEffect": "The VAT is added to the fee, owed and deducted.",
+  "@providerFeeReverseChargeEffect": {
+    "description": "what this choice does in the books"
+  },
+  "providerFeeVatOnInvoice": "With VAT on the provider's invoice",
+  "@providerFeeVatOnInvoice": {
+    "description": "how a provider's fee is taxed: the provider charges VAT"
+  },
+  "providerFeeVatOnInvoiceEffect": "The VAT is contained in the fee and deducted.",
+  "@providerFeeVatOnInvoiceEffect": {
+    "description": "what this choice does in the books"
+  },
+  "providerFeeVatFree": "Free of VAT",
+  "@providerFeeVatFree": {
+    "description": "how a provider's fee is taxed: no VAT"
+  },
+  "providerFeeVatFreeEffect": "The whole fee is an expense, without VAT.",
+  "@providerFeeVatFreeEffect": {
+    "description": "what this choice does in the books"
+  },
+  "providerFeeUnknownKind": "A choice this version of the app does not know",
+  "@providerFeeUnknownKind": {
+    "description": "a choice made in a newer version of the app"
+  },
+  "providerFeeNotChosen": "Not chosen yet. The fee is posted as a service from abroad.",
+  "@providerFeeNotChosen": {
+    "description": "under a provider without a choice"
+  },
+  "providerFeeChoice": "{kind}, from {day}",
+  "@providerFeeChoice": {
+    "description": "one choice and the day it holds from",
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      },
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "providerFeeTaskTitle": "Fee of {provider}",
+  "@providerFeeTaskTitle": {
+    "description": "title of the task that chooses how a provider's fee is taxed",
+    "placeholders": {
+      "provider": {
+        "type": "String"
+      }
+    }
+  },
+  "providerFeeQuestion": "How is the fee taxed?",
+  "@providerFeeQuestion": {
+    "description": "question above the three kinds"
+  },
+  "providerFeeKindMissing": "Choose how the fee is taxed.",
+  "@providerFeeKindMissing": {
+    "description": "shown when nothing was chosen"
+  },
+  "providerFeeFirstOpenDay": "The first day whose books are open is {day}. Earlier days stay as they are.",
+  "@providerFeeFirstOpenDay": {
+    "description": "under the day the choice holds from",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "providerFeeDayClosed": "The books of this day are closed. Choose a later day.",
+  "@providerFeeDayClosed": {
+    "description": "refusal of a day inside or before a closed period"
+  },
+  "providerFeeDayClosedTo": "The books are closed up to {day}. Choose a later day.",
+  "@providerFeeDayClosedTo": {
+    "description": "refusal of a day inside or before a closed period, with the last closed day",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "providerFeeSaved": "{provider}: {kind}, from {day}",
+  "@providerFeeSaved": {
+    "description": "said after a choice was saved",
+    "placeholders": {
+      "provider": {
+        "type": "String"
+      },
+      "kind": {
+        "type": "String"
+      },
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "periodCheckToClear": "To be clarified",
+  "@periodCheckToClear": {
+    "description": "heading of the lines a person has to clear up and that are no difference"
+  },
+  "periodCheckFeeOtherCurrency": "{provider} kept {amount} in fees. They are not in the books, because the books are kept in another currency.",
+  "@periodCheckFeeOtherCurrency": {
+    "description": "a line of the check: fees in another currency are not posted",
+    "placeholders": {
+      "provider": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "periodCheckFeeKindMissing": "{provider}: how its fees are taxed is not chosen yet. {amount} is posted as a service from abroad.",
+  "@periodCheckFeeKindMissing": {
+    "description": "a line of the check: a provider without a choice",
+    "placeholders": {
+      "provider": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "periodCheckFeeVatToCheck": "Fees for services from abroad on days without VAT: {amount}. To be checked with your accountant.",
+  "@periodCheckFeeVatToCheck": {
+    "description": "a line of the check: the app does not say whether VAT is owed",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  }
+}

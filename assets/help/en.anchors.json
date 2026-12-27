@@ -451,6 +451,7 @@
   "user.invoicing.transfers": "Transfers: the digital link to your accounting system",
   "user.invoicing.accounting-maps": "Mapping your records to the accounting system",
   "user.invoicing.chart-of-accounts": "The books",
+  "user.money.accounting.provider-fees": "Fees of payment providers",
   "user.invoicing.records-location": "Where the records are kept",
   "user.invoicing.accounting-state": "Stopping new accounting work",
   "user.invoicing.bi": "Business analytics",

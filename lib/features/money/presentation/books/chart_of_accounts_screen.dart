@@ -22,10 +22,12 @@ import '../../domain/book_chart.dart';
 import '../../domain/book_start.dart';
 import '../../providers/book_profile_providers.dart';
 import '../../providers/books_page_providers.dart';
+import '../../providers/provider_fee_providers.dart';
 import '../accounting_export_refusals.dart';
 import 'book_account_task.dart';
 import 'book_accounts_step.dart';
 import 'book_export_step.dart';
+import 'book_fees_step.dart';
 import 'book_keeper_step.dart';
 import 'book_steps.dart';
 import 'suggested_chart_task.dart';
@@ -202,6 +204,7 @@ class _Steps extends ConsumerWidget {
     ]..sort((a, b) => b.effectiveFrom.compareTo(a.effectiveFrom))).firstOrNull;
     final elsewhere = current != null && current.authority != BookAuthority.localBook;
     final check = ref.watch(bookYearCheckProvider(scope.workspaceId)).settled;
+    final fees = ref.watch(providerFeesProvider).settled;
     final states = {
       BookStep.keeper: current == null ? BookStepState.open : BookStepState.done,
       BookStep.accounts: elsewhere
@@ -209,10 +212,17 @@ class _Steps extends ConsumerWidget {
           : missingForLocalBook(mappings, scope.siteId, begin.start).isEmpty
           ? BookStepState.done
           : BookStepState.open,
+      if (fees != null)
+        BookStep.fees: fees.providers.isEmpty
+            ? BookStepState.notNeeded
+            : fees.allChosen
+            ? BookStepState.done
+            : BookStepState.open,
       BookStep.export: elsewhere || check is JournalPosted ? BookStepState.done : BookStepState.open,
     };
+    // the fees never open by themselves: their state is read after the page, and the step would jump
     final shown = step ??
-        BookStep.values.where((s) => states[s] == BookStepState.open).firstOrNull ??
+        BookStep.values.where((s) => s != BookStep.fees && states[s] == BookStepState.open).firstOrNull ??
         BookStep.export;
     return BookStepsLayout(
       key: const ValueKey('books-steps'),
@@ -257,6 +267,10 @@ class _Steps extends ConsumerWidget {
             documentDays: begin.documentDays,
           ),
         ),
+        BookStep.fees => _toRead(BookFeesStep(
+          workspaceId: scope.workspaceId,
+          chargesVat: vatRegimeFromWire(scope.vatRegime) == VatRegime.vatRegistered,
+        )),
         BookStep.export => _toRead(BookExportStep(
           workspaceId: scope.workspaceId,
           country: scope.homeCountry,

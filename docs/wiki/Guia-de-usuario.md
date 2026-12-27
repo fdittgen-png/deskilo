@@ -10028,6 +10028,7 @@ Lo que usted vende en caja todavía no se comprueba aquí. Junto al resultado, t
 - Se comprueban cinco partes: **Saldos de clientes**, **Asientos contables**, **Pagos de proveedores de pago**, **Controles permanentes** y **Enviado al contable**. El periodo solo cuadra cuando cuadran las cinco.
 - **No comprobado** significa que una parte no se pudo leer. Nunca significa que esté bien. Repita la comprobación o elija un periodo más corto.
 - **Conocido y correcto** muestra lo que parece raro y está bien, como un impuesto que pertenece a otro mes.
+- **Por aclarar** muestra lo que alguien debe elegir o preguntar, como un proveedor de pago cuyas comisiones aún no tienen elección. No cuenta como diferencia.
 - **No registrado** junto a **Enviado al contable** significa que los periodos contables y los sistemas contables están desactivados. Es un ajuste, no un error.
 - La comprobación también nombra una factura cuando un periodo cerrado contiene otro importe cobrado que los pagos de esos días. Usted decide: vuelva a abrir el periodo con un motivo y expórtelo de nuevo, o pida a su contable que registre la diferencia en un periodo abierto. De más en el periodo cerrado: clientes al debe, banco al haber. De menos: al revés.
 - Un pago que aprueba después del cierre de su mes se registra el día de la aprobación. Su texto en los libros nombra el día en que llegó el dinero.
@@ -10089,7 +10090,7 @@ Usted lleva las cuentas en DesKilo, o las lleva su asesor, y quiere los archivos
 
 **Pasos**
 
-1. Abra [Contabilidad](https://fdittgen-png.github.io/deskilo/#/money/accounting/chart) en **Caja y contabilidad**, o desde su tarjeta de la página **Datos maestros**. La página muestra tres pasos con su estado y se abre en el primero pendiente. Con varias sedes, elija la sede en la barra.
+1. Abra [Contabilidad](https://fdittgen-png.github.io/deskilo/#/money/accounting/chart) en **Caja y contabilidad**, o desde su tarjeta de la página **Datos maestros**. La página muestra cuatro pasos con su estado y se abre en el primero pendiente. Con varias sedes, elija la sede en la barra.
 2. Responda a **¿Quién lleva su contabilidad?**: **Yo, aquí** o **Mi asesor contable**. El emisor, la moneda y el inicio del año ya están rellenados; **Cambiar** los muestra. **Yo, aquí** añade también las cuentas propuestas.
 3. En **Cuentas**, añada una cuenta o toque una para editarla. En **Tipos de asiento**, toque **Cambiar** junto a un tipo, elija la cuenta y el día desde el que vale, y guarde.
 4. En **Diarios y exportación**, toque un archivo. Un archivo que no se puede crear dice por qué, con un botón al paso que lo resuelve.
@@ -10101,6 +10102,31 @@ Usted lleva las cuentas en DesKilo, o las lleva su asesor, y quiere los archivos
 - No se escribe ningún diario mientras las cuentas no contengan ningún documento del año: la página dice cuántos faltan.
 - Cuando un tipo de asiento usa una cuenta, su código, tipo y asientos no cambian. Una cuenta sin tipo de asiento se puede eliminar.
 - Un cambio vale desde su día y no reescribe nada anterior.
+
+<!-- anchor: user.money.accounting.provider-fees -->
+### Comisiones de los proveedores de pago
+
+**Público:** Propietario · Administrador/a de facturación
+
+Un proveedor de pago retiene una comisión de cada pago. Usted indica una vez por proveedor cómo tributa esa comisión, y los libros lo siguen.
+
+**Pasos**
+
+1. Abra [Contabilidad](https://fdittgen-png.github.io/deskilo/#/money/accounting/chart) y elija **Comisiones de los proveedores de pago**. Un proveedor sin elección muestra **Pendiente**.
+2. Toque el proveedor y elija una de las tres clases. El contrato o la factura del proveedor dice cuál.
+3. Compruebe el día en **Vale desde** y guarde. La app propone el primer día con los libros abiertos.
+
+**Conviene saber**
+
+- **Servicio del extranjero, el IVA lo debemos nosotros**: el IVA se suma a la comisión, se debe y se deduce.
+- **Con IVA en la factura del proveedor**: el IVA está incluido en la comisión. El gasto es la comisión sin el IVA.
+- **Sin IVA**: toda la comisión es gasto.
+- Un negocio que no cobra IVA contabiliza cada comisión como gasto sin IVA, elija lo que elija. Cuando el negocio empieza o deja de cobrar IVA, cada comisión sigue la situación de su propio día.
+- Hasta que elija, la comisión se contabiliza como servicio del extranjero, y la comprobación de un periodo indica el proveedor.
+- Una elección posterior deja los días anteriores como están. Se rechaza un día dentro o antes de un periodo cerrado. Los meses cerrados o exportados antes de que existiera esta elección conservan sus cifras.
+- Las comisiones en otra moneda que la de sus libros no se contabilizan. La comprobación de un periodo indica el proveedor y el importe.
+
+**Véase también:** [¿Cuadra el periodo?](#cuadra-el-periodo) · [La contabilidad](#la-contabilidad)
 
 <!-- anchor: user.invoicing.records-location -->
 ### Dónde se conservan los registros

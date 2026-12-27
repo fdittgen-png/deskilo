@@ -215,6 +215,15 @@ class _Part extends StatelessWidget {
           ),
           _Lines(id: '$id-known', lines: section.known, onOpen: onOpen),
         ],
+        if (section.toClear.isNotEmpty) ...[
+          const SizedBox(height: AppSpacing.sm),
+          Text(
+            l.periodCheckToClear,
+            key: ValueKey('period-check-to-clear-$id'),
+            style: theme.textTheme.labelLarge,
+          ),
+          _Lines(id: '$id-to-clear', lines: section.toClear, onOpen: onOpen),
+        ],
       ],
     );
   }

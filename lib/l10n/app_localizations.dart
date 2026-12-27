@@ -15031,6 +15031,12 @@ abstract class AppLocalizations {
   /// **'Journals and export'**
   String get booksStepExport;
 
+  /// Page of the books: the step about the fees payment providers keep
+  ///
+  /// In en, this message translates to:
+  /// **'Fees of payment providers'**
+  String get booksStepFees;
+
   /// Page of the books
   ///
   /// In en, this message translates to:
@@ -64451,6 +64457,24 @@ abstract class AppLocalizations {
   /// **'The check could not be read. Run it again, or choose a shorter period.'**
   String get periodCheckFailed;
 
+  /// a line of the check: a provider without a choice
+  ///
+  /// In en, this message translates to:
+  /// **'{provider}: how its fees are taxed is not chosen yet. {amount} is posted as a service from abroad.'**
+  String periodCheckFeeKindMissing(String provider, String amount);
+
+  /// a line of the check: fees in another currency are not posted
+  ///
+  /// In en, this message translates to:
+  /// **'{provider} kept {amount} in fees. They are not in the books, because the books are kept in another currency.'**
+  String periodCheckFeeOtherCurrency(String provider, String amount);
+
+  /// a line of the check: the app does not say whether VAT is owed
+  ///
+  /// In en, this message translates to:
+  /// **'Fees for services from abroad on days without VAT: {amount}. To be checked with your accountant.'**
+  String periodCheckFeeVatToCheck(String amount);
+
   /// one line under the heading: what the check compares, and that it changes nothing
   ///
   /// In en, this message translates to:
@@ -64726,6 +64750,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Does the period add up?'**
   String get periodCheckTitle;
+
+  /// heading of the lines a person has to clear up and that are no difference
+  ///
+  /// In en, this message translates to:
+  /// **'To be clarified'**
+  String get periodCheckToClear;
 
   /// after running the check again: the books say the same as before
   ///
@@ -70370,6 +70400,120 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Workspace setting'**
   String get provenanceWorkspaceSetting;
+
+  /// one choice and the day it holds from
+  ///
+  /// In en, this message translates to:
+  /// **'{kind}, from {day}'**
+  String providerFeeChoice(String kind, String day);
+
+  /// refusal of a day inside or before a closed period
+  ///
+  /// In en, this message translates to:
+  /// **'The books of this day are closed. Choose a later day.'**
+  String get providerFeeDayClosed;
+
+  /// refusal of a day inside or before a closed period, with the last closed day
+  ///
+  /// In en, this message translates to:
+  /// **'The books are closed up to {day}. Choose a later day.'**
+  String providerFeeDayClosedTo(String day);
+
+  /// under the day the choice holds from
+  ///
+  /// In en, this message translates to:
+  /// **'The first day whose books are open is {day}. Earlier days stay as they are.'**
+  String providerFeeFirstOpenDay(String day);
+
+  /// shown when nothing was chosen
+  ///
+  /// In en, this message translates to:
+  /// **'Choose how the fee is taxed.'**
+  String get providerFeeKindMissing;
+
+  /// under a provider without a choice
+  ///
+  /// In en, this message translates to:
+  /// **'Not chosen yet. The fee is posted as a service from abroad.'**
+  String get providerFeeNotChosen;
+
+  /// question above the three kinds
+  ///
+  /// In en, this message translates to:
+  /// **'How is the fee taxed?'**
+  String get providerFeeQuestion;
+
+  /// how a provider's fee is taxed: reverse charge
+  ///
+  /// In en, this message translates to:
+  /// **'Service from abroad, VAT owed by us'**
+  String get providerFeeReverseCharge;
+
+  /// what this choice does in the books
+  ///
+  /// In en, this message translates to:
+  /// **'The VAT is added to the fee, owed and deducted.'**
+  String get providerFeeReverseChargeEffect;
+
+  /// said after a choice was saved
+  ///
+  /// In en, this message translates to:
+  /// **'{provider}: {kind}, from {day}'**
+  String providerFeeSaved(String provider, String kind, String day);
+
+  /// title of the task that chooses how a provider's fee is taxed
+  ///
+  /// In en, this message translates to:
+  /// **'Fee of {provider}'**
+  String providerFeeTaskTitle(String provider);
+
+  /// a choice made in a newer version of the app
+  ///
+  /// In en, this message translates to:
+  /// **'A choice this version of the app does not know'**
+  String get providerFeeUnknownKind;
+
+  /// how a provider's fee is taxed: no VAT
+  ///
+  /// In en, this message translates to:
+  /// **'Free of VAT'**
+  String get providerFeeVatFree;
+
+  /// what this choice does in the books
+  ///
+  /// In en, this message translates to:
+  /// **'The whole fee is an expense, without VAT.'**
+  String get providerFeeVatFreeEffect;
+
+  /// how a provider's fee is taxed: the provider charges VAT
+  ///
+  /// In en, this message translates to:
+  /// **'With VAT on the provider\'s invoice'**
+  String get providerFeeVatOnInvoice;
+
+  /// what this choice does in the books
+  ///
+  /// In en, this message translates to:
+  /// **'The VAT is contained in the fee and deducted.'**
+  String get providerFeeVatOnInvoiceEffect;
+
+  /// one line above the providers: what is asked, and where the answer stands
+  ///
+  /// In en, this message translates to:
+  /// **'A payment provider keeps a fee from each payment. Say for each one how the fee is taxed. The contract or the provider\'s invoice tells you.'**
+  String get providerFeesIntro;
+
+  /// note above the providers of a business that charges no VAT
+  ///
+  /// In en, this message translates to:
+  /// **'This business charges no VAT, so each fee is posted as an expense without VAT, whatever you choose. The fees of services from abroad are named in the check of a period, for your accountant.'**
+  String get providerFeesNoVat;
+
+  /// shown when the business has no payment provider
+  ///
+  /// In en, this message translates to:
+  /// **'No payment provider yet. Once you take payments with one, it is listed here.'**
+  String get providerFeesNone;
 
   /// #1274 the action that opens the holiday preview
   ///
