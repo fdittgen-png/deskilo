@@ -42,7 +42,7 @@ const Map<String, String> _asksForBoth = {
   'standalone_invoice_issue_core': 'taxes and the check of a VAT number are parts of an invoice',
   'stock_return_v1': 'a taking out is asked for only when one is brought back',
   'submit_purchase_v1': 'the tax to claim back is one part of a purchase',
-  'sweep_billing_invoices': 'memberships and use are billed by two functions under the invoices',
+  'billing_business_run': 'memberships and use are billed by two functions under the invoices',
   'workspace_readiness': 'the assistants are one part of the list',
   // either of them is enough, or what is asked for decides which one
   'accept_commitment_variance_v1':

@@ -175,7 +175,7 @@ final class AccountMemberNameProvider
   }
 }
 
-String _$accountMemberNameHash() => r'fc213b87f9235c808b712137785fe0cc8166f3a1';
+String _$accountMemberNameHash() => r'07b72f1c06e1ea1b4f750eb236425829e80835ec';
 
 /// #3853 — the name of the member whose account is [userId] in the active
 /// workspace, as the names above print it; empty when no member has it.

@@ -357,7 +357,7 @@ Sie betreiben die Installation und möchten sehen, was in den angemeldeten Apps 
 
 **Gut zu wissen**
 
-- Ein Bericht nennt die Stelle in der App und die Art des Fehlers, seinen Code, die App-Version, die Plattform und die Zeit. Er enthält nie, was eine Person eingegeben hat, eine E-Mail-Adresse, einen Namen oder einen Schlüssel.
+- Über einem Bericht steht der Name, den das Programm dem fehlgeschlagenen Teil gibt; eine ältere App sendet keinen, dann steht dort die Art des Fehlers. Darunter stehen die Art des Fehlers und die Stelle in der App, die App-Version, die Plattform, die Zeit und sein Code. Er enthält nie, was eine Person eingegeben hat, eine E-Mail-Adresse, den Namen einer Person oder einen Schlüssel.
 - Nur der Betreiber der Installation liest sie; die Unternehmen der Installation sehen sie nie.
 - In den Einstellungen legen **Fehlerberichte pro Person und Stunde**, **Größter Fehlerbericht** und **Fehlerberichte aufbewahren für** fest, wie viele ankommen, wie groß und wie lange. Jede Person kann Berichte auf ihrem Gerät ausschalten.
 

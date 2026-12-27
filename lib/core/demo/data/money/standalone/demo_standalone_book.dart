@@ -143,7 +143,11 @@ class DemoStandaloneBook {
       final short = goods!.shortLine([
         for (final s in sold) (itemId: s.itemId, quantity: s.quantity),
       ]);
-      if (short != null) missing.add('line_${sold[short].n}_stock_not_enough');
+      if (short != null) {
+        // a short component is named behind the fact, as the server names it
+        final name = short.component?.hint;
+        missing.add('line_${sold[short.line].n}_stock_not_enough${name == null ? '' : ':$name'}');
+      }
     }
     // as the server: the paid deposit of the quote behind this invoice, below zero after the draft's own lines
     final off = deposits.deduction(workspaceId, draftId, missing.isEmpty ? lines : null);

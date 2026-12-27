@@ -2,9 +2,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/l10n/context_l10n.dart';
 import '../../../core/ui/async_read_body.dart';
 import '../domain/public_workspace.dart';
 import '../providers/directory_providers.dart';
+import 'public_read_refusal.dart';
 
 /// What was kept of a place is never shown as if it had been read afresh: that its source did not answer is said over it.
 class PublicProfileRefreshNotice extends ConsumerWidget {
@@ -21,6 +23,7 @@ class PublicProfileRefreshNotice extends ConsumerWidget {
     return ReadFailureBanner(
       key: const ValueKey('public-profile-refresh-notice'),
       error: current.error!,
+      refusal: publicReadRefusal(context.l10n, current.error!),
       retryKey: const ValueKey('public-profile-retry'),
       onRetry: () => ref.invalidate(
         publicWorkspaceDetailProvider(workspace.source, workspace.key, workspace.id),

@@ -3,5 +3,7 @@
   "discoveryStartBody": "Digiti una città, un servizio o un nome.",
   "discoveryNoMatchTitle": "Nessun risultato per «{query}»",
   "discoveryClearSearch": "Cancella la ricerca",
-  "discoveryDirectoriesDidNotAnswer": "{count, plural, one{Un elenco non ha risposto.} other{{count} elenchi non hanno risposto.}} Questi risultati potrebbero essere incompleti."
+  "discoveryDirectoriesDidNotAnswer": "{count, plural, one{Un elenco non ha risposto.} other{{count} elenchi non hanno risposto.}} Questi risultati potrebbero essere incompleti.",
+  "discoveryOwnOnly": "Al momento mancano i posti di altre installazioni.",
+  "publicReadRefused": "Questa installazione non risponde a questa domanda in questo momento."
 }

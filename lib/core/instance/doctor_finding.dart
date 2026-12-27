@@ -14,6 +14,7 @@ enum DoctorWords {
   schemaNoVersion,
   policyDriftSkipped,
   policiesMatch,
+  grants,
   storageScoped,
   guardRealtime,
   guardDefiner,
@@ -33,6 +34,26 @@ enum DoctorWords {
   factBacklog,
 }
 
+/// What the comparison of the read and write rights found: the first of the
+/// facts of a [DoctorWords.grants] finding. The second is the number of rights
+/// for [match], and their names for [missing] and [additional].
+enum GrantCheck {
+  /// There was no list to compare with.
+  skipped,
+
+  /// The server named no right at all.
+  unanswered,
+
+  /// The server has exactly the rights the migrations give.
+  match,
+
+  /// The migrations give a right and the server lacks it.
+  missing,
+
+  /// The server has a right and no migration gives it.
+  additional,
+}
+
 /// The questions the doctor asks, each named once: a failed one is worded in
 /// the reader's language, so its name is data, not a sentence.
 enum DoctorProbe {
@@ -41,6 +62,7 @@ enum DoctorProbe {
   schema,
   security,
   policies,
+  grants,
   storage,
   hardening,
   roles,

@@ -69,6 +69,12 @@ class DemoPaymentGateway implements PaymentGatewayRepository {
       List.of(_m.paymentIntents);
 
   @override
+  Future<List<PaymentIntent>> fetchReversalsAwaitingReview(String workspaceId) async => [
+    for (final p in _m.paymentIntents)
+      if (p.awaitsReview) p,
+  ];
+
+  @override
   Future<void> reviewPaymentReversal(String intentId) async {
     final i = _m.paymentIntents.indexWhere((p) => p.id == intentId);
     if (i < 0 || _m.paymentIntents[i].status != 'reversed') {

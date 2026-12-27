@@ -99,6 +99,10 @@ const Map<String, _Proof> _shapeChanges = {
     'a check of the members table lets one state more keep its customer group, so every row that exists passes it; no row is '
     'written, the writes of master tables in the file are those of commands it states again',
   ),
+  // a server that lost the read right of the personal home gets it back, and nothing else is opened
+  '1431_public_read_rights.sql': _Fixture(
+    'supabase/tests/database/1431_public_read_rights.sql',
+  ),
   '1422_item_saved_as_seen.sql': _NoOwnerRows(
     'a new column on the items that says when each of their values was last changed, empty for every row that exists; its '
     'one write is the save of an item',

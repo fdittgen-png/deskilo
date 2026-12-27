@@ -3,10 +3,6 @@
   "@setupFirstGoalInvoice": {
     "description": "Heading of the setup guide while a business has not issued an invoice yet."
   },
-  "setupFirstGoalBooking": "Take the first booking",
-  "@setupFirstGoalBooking": {
-    "description": "Heading of the setup guide while nobody has booked a place, a class or an appointment yet."
-  },
   "setupFirstGoalFee": "Charge the first membership fee",
   "@setupFirstGoalFee": {
     "description": "Heading of the setup guide of an association that has not charged a membership fee yet."

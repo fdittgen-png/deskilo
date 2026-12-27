@@ -96,6 +96,10 @@ public.billing_party_link_decisions.billing_party_link_decisions_select
 public.billing_party_link_decisions.mcp_delegated_deny
 public.billing_party_links.billing_party_links_select
 public.billing_party_links.mcp_delegated_deny
+public.billing_refusals.billing_refusals_select
+public.billing_refusals.mcp_delegated_deny
+public.billing_runs.billing_runs_select
+public.billing_runs.mcp_delegated_deny
 public.book_accounts.mcp_delegated_deny
 public.book_exports.book_exports_select
 public.book_exports.mcp_delegated_deny

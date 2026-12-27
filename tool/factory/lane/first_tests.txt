@@ -22,3 +22,4 @@ lib/*realtime_invalidations.dart  test/core/realtime/invalidation_registry_test.
 # 26 Dec: a server function that asks for a second function is entered in a list with its reason (#5471); twice found by hand.
 supabase/migrations/  test/lint/feature_needs_declared_test.dart
 lib/features/workspace/domain/*manifest*  test/lint/feature_needs_declared_test.dart
+supabase/migrations/  test/lint/feature_when_off_test.dart

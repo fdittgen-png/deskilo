@@ -185,6 +185,7 @@ class StockReversalBook {
     }
     if (_ledger.itemOf(draft.itemId) == null) throw const StockCodeRefused(DkCode.dkg04, 'not a stock item of this business');
     if (!_ledger.isReal(draft.locationId)) throw const StockCodeRefused(DkCode.dkg05, 'a count is taken at a real place of this business');
+    _ledger.refuseComposed(draft.itemId);
     // #4537 -- a coded reason is one of the business's reasons of a stock count's difference (1025): the built-in ones
     if (draft.reasonCode != null && !countReasonCodes.contains(draft.reasonCode)) {
       throw const StockCodeRefused(DkCode.dkl13, 'this reason is not on the business\'s list');

@@ -9,8 +9,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/i18n/app_format.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/state/settled_value.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/adaptive/window_class.dart';
+import '../../../../core/ui/async_read_body.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/expense_schedule.dart';
 import '../../domain/money_face.dart';
@@ -194,13 +196,29 @@ class MoneyFaceContent {
       );
 
   /// #767 — a due occurrence is PRESENTED, never silently booked: one card
-  /// per awaiting/rejected occurrence, on top of the Payments face.
+  /// per awaiting/rejected occurrence, on top of the Payments face. A list
+  /// that could not be read says so there and offers the same read again; the
+  /// rest of the page stays.
   List<Widget> occurrenceCards() {
     final workspace = data.workspace;
     if (!data.scheduledExpensesOn || workspace == null) return const <Widget>[];
     ref.watch(expenseScheduleSweepProvider(workspace.id));
-    final mine = ref.watch(expenseOccurrencesProvider(workspace.id)).value ??
-        const <ExpenseOccurrence>[];
+    final occurrences = expenseOccurrencesProvider(workspace.id);
+    final read = ref.watch(occurrences);
+    if (read.hasError) {
+      return <Widget>[
+        moneySectionLabel(context, _l10n.scheduledAwaitingTitle),
+        ReadFailureBanner(
+          error: read.error!,
+          onRetry: () => ref.invalidate(occurrences),
+          retryKey: const ValueKey('occurrences-retry'),
+        ),
+        const SizedBox(height: AppSpacing.sm),
+      ];
+    }
+    final mine = read.settled;
+    // Still reading: nothing is claimed yet.
+    if (mine == null) return const <Widget>[];
     // #4857 -- "awaiting you": the viewer's own occurrences only; the read answers a manager with everyone's.
     final me = data.member?.id;
     final awaiting = [

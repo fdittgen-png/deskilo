@@ -24,6 +24,7 @@ import 'dart:io';
 import 'package:deskilo/core/instance/instance_builder.dart';
 import 'package:deskilo/core/instance/instance_bundle.dart';
 import 'package:deskilo/core/instance/instance_doctor.dart';
+import 'package:deskilo/core/instance/instance_grants.dart';
 import 'package:deskilo/core/instance/instance_readiness.dart';
 import 'package:deskilo/core/instance/instance_security_checks.dart';
 
@@ -90,6 +91,9 @@ Future<int> _run(List<String> argv) async {
     for (final line in File('assets/instance/policies.txt').readAsLinesSync())
       if (line.trim().isNotEmpty && !line.trim().startsWith('#')) line.trim(),
   };
+  final expectedGrants = parseInstanceGrants(
+    File(instanceGrantsAssetPath).readAsStringSync(),
+  );
   PsqlSupabaseManagement api() =>
       PsqlSupabaseManagement(psql: psql, functionSlugs: slugs);
   // Fixtures — a foreign table, a dropped bookkeeping table — go through
@@ -121,6 +125,7 @@ Future<int> _run(List<String> argv) async {
         required: latest,
         bundleMigrations: [for (final m in bundle.schema) m.name],
         expectedPolicies: expectedPolicies,
+        expectedGrants: expectedGrants,
       );
 
   String problems(List<DoctorFinding> findings) => [
@@ -215,6 +220,37 @@ Future<int> _run(List<String> argv) async {
     _check(!hasProblem(findings), 'the doctor found: ${problems(findings)}');
     return '${a.mutations.length} migrations, marker ${state.marker}, '
         '${findings.length} doctor findings, none a problem';
+  });
+
+  // One column right is taken away and another one is added, on the
+  // installation of the scenario above: the doctor names both, the public
+  // report only their number. Both are put back for the scenarios after it.
+  await scenario('a read right lost and one added: the doctor names both', () async {
+    const lost = 'installation_identity.personal_home_url anon select';
+    const added = 'public_person_cards.bio anon update';
+    await fixture.runSql(installDb, 'begin;'
+        ' revoke select (personal_home_url) on public.installation_identity from anon;'
+        ' grant update (bio) on public.public_person_cards to anon; commit;');
+    final findings = [
+      for (final f in await doctor(api(), installDb))
+        if (f.isProblem) f,
+    ];
+    await fixture.runSql(installDb, 'begin;'
+        ' grant select (personal_home_url) on public.installation_identity to anon;'
+        ' revoke update (bio) on public.public_person_cards from anon; commit;');
+    _check(
+      findings.length == 2 &&
+          findings.first.facts.join(' ') == '${GrantCheck.missing} $lost' &&
+          findings.last.facts.join(' ') == '${GrantCheck.additional} $added',
+      'the doctor found: ${problems(findings)}',
+    );
+    final public = doctorReport(installDb, findings, redacted: true);
+    _check(
+      !public.contains('personal_home_url') &&
+          !public.contains('public_person_cards'),
+      'the public report names a right',
+    );
+    return '${findings.length} alarms, by name here and by number in public';
   });
 
   // ------------------------------------------------------ 2, 3 and 5

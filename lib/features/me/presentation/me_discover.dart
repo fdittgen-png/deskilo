@@ -13,6 +13,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../core/backend/personal_home_providers.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/ui/async_read_body.dart';
 import '../../../core/ui/board/board_tools.dart';
@@ -22,6 +23,7 @@ import '../../../core/ui/me_kit/me_says.dart';
 import '../../directory/application/place_at_address.dart';
 import '../../directory/domain/public_workspace.dart';
 import '../../directory/presentation/directory_screen.dart';
+import '../../directory/presentation/public_read_refusal.dart';
 import '../../directory/presentation/public_workspace_view.dart';
 import '../../directory/providers/directory_providers.dart';
 import '../../sessions/presentation/class_directory_panel.dart';
@@ -246,7 +248,11 @@ class _PlaceAtAddress extends ConsumerWidget {
           alignment: Alignment.topCenter,
           child: ReadFailureBanner(
             error: error,
-            onRetry: () => ref.invalidate(read),
+            refusal: publicReadRefusal(context.l10n, error),
+            // where the directory is, is asked again too
+            onRetry: () => ref
+              ..invalidate(directoryHomeProvider)
+              ..invalidate(read),
             retryKey: const ValueKey('me-peek-place-retry'),
           ),
         ),
