@@ -679,7 +679,8 @@ DemoRecordJoinings _spaceRecordJoinings(
       if (member == null && party == null) return null;
       final d = party?.draft;
       return (
-        number: member?.memberNumber ?? _customerNumber(space.workspaces, customers.of(workspaceId).map((p) => p.subjectId), id),
+        number: member?.memberNumber ??
+            _customerNumber(space.workspaces, customers.of(workspaceId).map((p) => p.subjectId), id),
         fields: {
           if (d != null) ...{
             'first_name': d.firstName, 'last_name': d.lastName, 'company': d.company, 'street': d.street,
