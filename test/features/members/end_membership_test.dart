@@ -27,6 +27,13 @@ final _why = find.byKey(const ValueKey('end-membership-why'));
 final _problem = find.byKey(const ValueKey('former-member-problem'));
 final _later = find.byKey(const ValueKey('former-member-keep'));
 
+/// The customers of a business whose server says that this member can be none.
+class _NeverACustomer extends FakeBillingCustomerRepository {
+  @override
+  Future<FormerMemberFacts> formerMemberFacts(String workspaceId, String memberId) async =>
+      const FormerMemberFacts(record: FormerMemberRecord.none, revision: 0, possible: false, openInvoice: true, runningOrder: false);
+}
+
 /// The two stores the page writes to.
 typedef _Stores = ({FakeWorkspaceRepository space, FakeBillingCustomerRepository customers});
 
@@ -59,6 +66,7 @@ Future<_Stores> _pump(
   Set<WorkspacePermission>? rights,
   Map<String, dynamic> flags = const {'billingCustomers': true},
   void Function(_Stores stores)? before,
+  FakeBillingCustomerRepository? repo,
   double width = 768,
 }) async {
   tester.view.physicalSize = Size(width, 2600);
@@ -69,7 +77,7 @@ Future<_Stores> _pump(
     ..myMember = _ben((m) => m.copyWith(id: 'me', userId: 'user-1', isOwner: true, isAdmin: true))
     ..otherMembers.add(shown)
     ..memberNames = {'me': 'Flo', 'ben': 'Ben Ott'};
-  final customers = FakeBillingCustomerRepository()..members = DemoCustomerToMember(space);
+  final customers = (repo ?? FakeBillingCustomerRepository())..members = DemoCustomerToMember(space);
   final stores = (space: space, customers: customers);
   before?.call(stores);
   await pumpApp(
@@ -254,6 +262,16 @@ void main() {
       expect(s.customers.calls, isNot(contains('formerMemberFacts')));
       await _tap(tester, _confirm);
       expect(_status(s), MemberStatus.exited);
+    });
+
+    testWidgets('is not asked of somebody who can be no customer, and they leave all the same', (tester) async {
+      final s = await _pump(tester, repo: _NeverACustomer());
+      await _open(tester);
+      expect(_question, findsNothing);
+      expect(find.byKey(const ValueKey('end-membership-already')), findsNothing);
+      await _tap(tester, _confirm);
+      expect(_status(s), MemberStatus.exited);
+      expect(s.customers.staysRequests, isEmpty);
     });
 
     testWidgets('is not asked while the customers are switched off', (tester) async {
