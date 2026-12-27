@@ -2508,7 +2508,7 @@ Sie möchten einen Workspace verlassen und Ihre Daten löschen lassen.
 **Schritte**
 
 1. Öffnen Sie [Datenschutz & Daten](https://fdittgen-png.github.io/deskilo/#/privacy).
-2. Tippen Sie auf **Diesen Bereich verlassen und meine Daten löschen**.
+2. Tippen Sie auf **… verlassen und meine Daten löschen**. Die Zeile nennt den Betrieb, um den es geht. Gehören Sie zu mehreren, öffnen Sie **Datenschutz & Daten** aus Ich und wählen Sie dort zuerst den Betrieb; der geöffnete bleibt geöffnet.
 3. Lesen Sie, was geschehen wird, geben Sie das Bestätigungswort ein und tippen Sie auf **Löschen**.
 
 **Gut zu wissen**
