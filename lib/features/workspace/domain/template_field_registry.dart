@@ -25,6 +25,8 @@ import 'package:meta/meta.dart';
 import 'workspace_feature.dart';
 import 'workspace_process.dart';
 
+part 'template_field_registry_lists.dart';
+
 /// What a template may do with a PRESENT value; [TemplateAbsent] says what
 /// an absent one means ("default with versioned origin" is the pair:
 /// literal when written, the product's or registry's default when not).
@@ -99,6 +101,10 @@ const Map<String, String> entityProcesses = {
   'invitations': 'workspaceAccess', 'lexicon': 'operations', 'branding': 'operations',
   'business_kinds': 'operations', 'setup_answers': 'operations', 'business_settings': 'operations', 'units': 'operations',
   'class_rooms': 'spaceManagement', 'activities': 'membershipCommerce', 'passes': 'membershipCommerce',
+  'item_groups': 'operations', 'item_variants': 'operations', 'expense_categories': 'billingPayments',
+  'customer_groups': 'membershipCommerce', 'payment_terms': 'billingPayments', 'charge_codes': 'billingPayments',
+  'guest_passes': 'membershipCommerce', 'session_settings': 'operations', 'price_rules': 'membershipCommerce',
+  'space_rental': 'membershipCommerce',
   'field_definitions': 'workspaceAccess', 'workspace': 'operations', 'template': 'operations',
 };
 
@@ -314,14 +320,15 @@ List<TemplateFieldSpec> _tables() => [
           c: 'retired: a business\'s tariffs are its fee bands (#4042)',
       }),
       ..._row('services', 'services', 'name', {
-        for (final c in ['row_key', 'name', 'currency', 'supply_class', 'description', 'vat_rate', 'activity', 'offered_as',
+        for (final c in ['row_key', 'name', 'currency', 'supply_class', 'description', 'vat_rate', 'activity', 'group', 'inventory_unit', 'offered_as',
           'level', 'room_kind', 'delivery', 'session_join', 'offer_unit', 'offer_resource', 'offer_eligibility']) c: _text,
         for (final c in ['price_cents', 'offer_fees_cents']) c: _cents,
         for (final c in ['active', 'stockable', 'purchasable', 'sellable']) c: _bool,
         for (final c in ['stock', 'duration_minutes', 'sort_order', 'min_age', 'usual_capacity', 'session_buffer_before_minutes',
           'session_buffer_after_minutes', 'session_step_minutes', 'session_deposit_percent', 'offer_party_size']) c: _int,
         ..._sessionRules,
-      }, refs: {'vat_rate': 'vat_rates.label', 'activity': 'service_categories.row_key'}),
+      }, refs: {'vat_rate': 'vat_rates.label', 'activity': 'service_categories.row_key', 'group': 'item_groups.row_key'}),
+      ..._listRows(),
       ..._row('business_settings', 'business_settings', 'key', {'key': _text, 'value': _text}),
       ..._row('workspace_units', 'units', 'code', {
         for (final c in ['row_key', 'code', 'label', 'dimension', 'un_ece_code']) c: _text,

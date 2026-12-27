@@ -48,6 +48,16 @@ class FakeDeploymentRepository implements DeploymentRepository {
     DeployableEntity(key: 'class_rooms', kind: 'master_data'),
     DeployableEntity(key: 'activities', kind: 'master_data', requires: ['class_rooms']),
     DeployableEntity(key: 'passes', kind: 'master_data', requires: ['vat', 'activities', 'services']),
+    DeployableEntity(key: 'item_groups', kind: 'master_data', requires: ['vat', 'units']),
+    DeployableEntity(key: 'item_variants', kind: 'master_data', requires: ['vat', 'services']),
+    DeployableEntity(key: 'expense_categories', kind: 'master_data'),
+    DeployableEntity(key: 'customer_groups', kind: 'master_data'),
+    DeployableEntity(key: 'payment_terms', kind: 'master_data'),
+    DeployableEntity(key: 'charge_codes', kind: 'master_data', requires: ['vat']),
+    DeployableEntity(key: 'guest_passes', kind: 'master_data', requires: ['vat']),
+    DeployableEntity(key: 'session_settings', kind: 'master_data'),
+    DeployableEntity(key: 'price_rules', kind: 'master_data', requires: ['vat', 'passes', 'class_rooms', 'floor_plan']),
+    DeployableEntity(key: 'space_rental', kind: 'master_data', requires: ['vat', 'floor_plan']),
     DeployableEntity(key: 'features', kind: 'configuration'),
   ];
 

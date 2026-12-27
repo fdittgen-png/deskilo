@@ -85,7 +85,8 @@ select is(public.inspect_workspace_template(pg_temp.id('tpl'))->>'status', 'ok',
 reset role;
 select is((select e->'names' from jsonb_array_elements(current_setting('deskilo.kind.needs')::jsonb) e where e->>'slot' = 'class_teacher'),
   '["First talk", "Morning flow"]'::jsonb, 'who teaches is a local need, and it names the offers');
-select is((select e->>'currency' from jsonb_array_elements(current_setting('deskilo.kind.needs')::jsonb) e where e->>'slot' = 'prices'), 'EUR', 'the prices are a local need with their currency');
+select is((select string_agg((e->>'currency') || ' ' || (e->>'route'), ', ' order by e->>'route') from jsonb_array_elements(current_setting('deskilo.kind.needs')::jsonb) e where e->>'slot' = 'prices'),
+  'EUR /services, EUR /sessions/products', 'the prices are a local need with their currency, those of the services and those of the passes each where they are set');
 select ok(current_setting('deskilo.kind.preview') like '%"clash"%', 'the preview names the room of the same name as a clash');
 select is(pg_temp.named(current_setting('deskilo.kind.first')::jsonb, 'clash'), 'activities:Pilates,class_rooms:Blue room', 'and so does the answer');
 select results_eq($q$select name, capacity from public.session_rooms where workspace_id = pg_temp.id('other') order by name collate "C"$q$,

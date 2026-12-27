@@ -91,7 +91,7 @@ begin
       jsonb_build_object('workspace', v_ws || coalesce(
         (select jsonb_build_object('currency_code', o.currency_code, 'country_code', o.country_code)
            from public.workspaces o where o.id = v_tpl.owner_workspace_id), '{}'::jsonb),
-        'tables', v_tables), 'merge');
+        'tables', v_tables, 'plan_follows', 'floor_plan' = any (v_selected)), 'merge');
     perform set_config('deskilo.choice_source', '', true);
   end if;
 
@@ -99,6 +99,9 @@ begin
     v_plan_result := public.merge_floor_plan(p_workspace_id,
         public.template_priced_plan(v_tpl, p_workspace_id, v_snapshot->'tables'->'floor_plan'))
       || public.template_price_outcome(v_tpl, p_workspace_id);
+    -- what names a place of the plan, now that the plan stands
+    v_imported := coalesce(v_imported, '{}'::jsonb) || jsonb_build_object('refused', coalesce(v_imported->'refused', '[]'::jsonb)
+      || public.configuration_lists_import(p_workspace_id, v_tables, 'merge', true));
   end if;
 
   insert into public.workspace_template_applications

@@ -16,11 +16,17 @@ const Map<String, ({List<String> tables, List<String> keys})> _priced = {
     tables: ['fee_bands'],
     keys: ['subscription_levels', 'billing_rules'],
   ),
-  'services': (tables: ['services'], keys: []),
+  'services': (tables: ['services', 'item_units'], keys: []),
   'packages': (tables: ['packages'], keys: []),
   'accessories': (tables: ['accessories'], keys: []),
   'credit_products': (tables: ['credit_products'], keys: []),
   'passes': (tables: ['session_entitlement_products'], keys: []),
+  'item_groups': (tables: ['item_groups'], keys: []),
+  'item_variants': (tables: ['item_dimensions', 'item_dimension_values', 'item_variants'], keys: []),
+  'charge_codes': (tables: ['charge_codes'], keys: []),
+  'guest_passes': (tables: ['guest_pass_offers'], keys: []),
+  'price_rules': (tables: ['price_rule_lines', 'price_rule_fallbacks'], keys: []),
+  'space_rental': (tables: ['space_rental_fees'], keys: []),
 };
 const _vat = (tables: ['vat_rates'], keys: ['subscription_vat_rate']);
 

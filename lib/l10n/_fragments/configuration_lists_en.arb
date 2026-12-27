@@ -1,0 +1,22 @@
+{
+  "deployEntityItemVariants": "Variants of goods",
+  "@deployEntityItemVariants": {
+    "description": "The name of a part of a saved configuration."
+  },
+  "deployEntityChargeCodes": "Extra charges",
+  "@deployEntityChargeCodes": {
+    "description": "The name of a part of a saved configuration."
+  },
+  "deployEntitySessionSettings": "How far ahead the timetable is made",
+  "@deployEntitySessionSettings": {
+    "description": "The name of a part of a saved configuration."
+  },
+  "deployEntityPriceRules": "Prices by place and quantity",
+  "@deployEntityPriceRules": {
+    "description": "The name of a part of a saved configuration."
+  },
+  "deployEntitySpaceRental": "Prices for hiring a whole room",
+  "@deployEntitySpaceRental": {
+    "description": "The name of a part of a saved configuration."
+  }
+}

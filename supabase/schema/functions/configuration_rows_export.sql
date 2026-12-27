@@ -9,6 +9,9 @@ AS $function$
 declare v_out jsonb; v_where text; v_name text;
 begin
   select e.value->>'name' into v_name from jsonb_array_elements(public.configuration_row_spec()) e where e.value->>'table' = p_table;
+  if (select e.value ? 'list' from jsonb_array_elements(public.configuration_row_spec()) e where e.value->>'table' = p_table) then
+    return public.configuration_list_export(p_workspace_id, (select e.value from jsonb_array_elements(public.configuration_row_spec()) e where e.value->>'table' = p_table));
+  end if;
   v_where := case p_table
     when 'workspace_units' then 'not t.built_in and not t.archived'
     when 'session_rooms' then 't.retired_at is null'

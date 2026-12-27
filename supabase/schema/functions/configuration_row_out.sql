@@ -12,12 +12,13 @@ declare
   v_currency text;
 begin
   select e.value into v_spec from jsonb_array_elements(public.configuration_row_spec()) e where e.value->>'table' = p_table;
-  select jsonb_object_agg(c, p_data->c) into v_out from jsonb_array_elements_text(v_spec->'columns') c;
+  select coalesce(jsonb_object_agg(c, p_data->c), '{}'::jsonb) into v_out from jsonb_array_elements_text(v_spec->'columns') c;
   v_out := v_out || jsonb_build_object('row_key', public.configuration_row_key(p_table, p_workspace_id, (p_data->>'id')::uuid));
   if v_spec ? 'price' then
     select currency_code into v_currency from public.workspaces where id = p_workspace_id;
     v_out := v_out || jsonb_build_object('currency', v_currency);
   end if;
+  if v_spec ? 'list' then return public.configuration_list_out(p_workspace_id, v_spec, p_data, v_out); end if;
   if p_table = 'service_categories' then
     v_out := v_out || jsonb_build_object('code', p_data->'code', 'built_in', p_data->'built_in', 'rooms',
       coalesce((select jsonb_agg(k order by k) from (
@@ -27,6 +28,7 @@ begin
   elsif p_table = 'services' then
     v_out := v_out || jsonb_build_object(
       'vat_rate', (select r.label from public.vat_rates r where r.id = (p_data->>'vat_rate_id')::uuid),
+      'group', case when p_data->>'group_id' is not null then public.configuration_row_key('item_groups', p_workspace_id, (p_data->>'group_id')::uuid) end,
       'activity', case when p_data->>'category_id' is not null
         then public.configuration_row_key('service_categories', p_workspace_id, (p_data->>'category_id')::uuid) end);
   elsif p_table = 'session_entitlement_products' then

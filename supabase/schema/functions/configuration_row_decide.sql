@@ -9,17 +9,20 @@ AS $function$
 declare
   v_spec jsonb; v_here jsonb; v_in jsonb; v_id uuid; v_named uuid; v_origin public.configuration_row_origins;
   v_local jsonb; v_set jsonb := '{}'::jsonb; v_kept text[] := '{}'; v_f text; v_equal boolean; v_brought boolean := true;
-  v_sql text; v_missing jsonb; v_unpriced boolean; v_unbound boolean; v_keyed boolean;
+  v_sql text; v_missing jsonb; v_unpriced boolean; v_unbound boolean; v_known jsonb; v_keyed boolean;
 begin
   select e.value into v_spec from jsonb_array_elements(public.configuration_row_spec()) e where e.value->>'table' = p_table;
   v_here := public.configuration_row_here(p_workspace_id, p_table, p_row);
   v_missing := v_here->'missing';
+  if v_spec ? 'must' and v_missing ?| array(select jsonb_array_elements_text(v_spec->'must')) then
+    return jsonb_build_object('op', 'refuse', 'id', null, 'brought', false, 'set', '{}'::jsonb, 'applied', '{}'::jsonb, 'missing', v_missing, 'kept', '[]'::jsonb);
+  end if;
   -- an offer without its price would be given away, and a pass that lost a restriction would cover more than it was
   -- sold for: neither is ever switched on by a configuration
   v_unpriced := v_spec ? 'price' and v_missing ?| array['price', 'no_price'];
   v_unbound := p_table = 'session_entitlement_products' and v_missing ?| array['activities', 'covers', 'service'];
   v_in := (v_here->'row') - 'code' - 'built_in';
-  if p_table = 'workspace_units' then v_in := v_here->'row'; end if;
+  if v_spec->'columns' ? 'code' then v_in := v_here->'row'; end if;
   v_id := public.configuration_row_find(p_workspace_id, p_table, p_row->>'row_key');
   v_keyed := v_id is not null;
   select * into v_origin from public.configuration_row_origins o
@@ -33,6 +36,18 @@ begin
               c.session_late_cost, c.session_no_show_cost, c.session_min_participants, c.session_max_places, c.session_waiting_list,
               c.session_promote_until_minutes) > 0 or exists (select 1 from public.service_category_rooms r where r.category_id = c.id))) then
       v_brought := false;
+    end if;
+  end if;
+  -- the goods here are counted in their unit, and what was counted stays true
+  if p_table = 'services' and v_id is not null then v_in := v_in - 'inventory_unit'; end if;
+  if v_id is null and v_spec ? 'list' then
+    v_known := public.configuration_list_known(p_workspace_id, v_spec, p_row, v_here->'row', p_taken);
+    v_id := (v_known->>'id')::uuid;
+    if v_id is not null and (v_known->>'given')::boolean then v_brought := p_mode = 'mirror' or not (v_known->>'own')::boolean;
+    elsif v_id is not null then v_named := v_id; v_brought := p_mode = 'mirror';
+    elsif p_table = 'price_rule_lines' and p_mode = 'merge' and coalesce((v_in->>'active')::boolean, true)
+          and public.configuration_band_taken(p_workspace_id, v_spec, v_here->'row', p_taken) then
+      return jsonb_build_object('op', 'clash', 'id', null, 'brought', false, 'set', '{}'::jsonb, 'applied', '{}'::jsonb, 'missing', v_missing, 'kept', '[]'::jsonb);
     end if;
   end if;
   if v_id is null and btrim(coalesce(p_row->>(v_spec->>'name'), '')) <> '' then
@@ -70,6 +85,10 @@ begin
     continue when v_unbound and v_missing ? v_f;
     continue when v_f = 'active' and v_in->>v_f = 'true' and (v_unbound or v_unpriced and coalesce((v_local->>(v_spec->>'price'))::bigint, 0) = 0);
     if p_mode = 'mirror' or v_origin.row_id is null or not v_origin.applied ? v_f or v_origin.applied->v_f = v_local->v_f then
+      -- two rows that say the same would be one row twice
+      if v_spec->'match' ? v_f and public.configuration_list_match(p_workspace_id, v_spec, v_local || jsonb_build_object(v_f, v_in->v_f), '{}', v_id) is not null then
+        v_kept := v_kept || v_f; continue;
+      end if;
       if v_f = v_spec->>'name' and (p_mode = 'merge' or v_spec ? 'gone') then
         execute format('select t.id from public.%I t where t.workspace_id = $1 and t.id <> $3 and lower(btrim(t.%I)) = lower(btrim($2)) %s limit 1', p_table, v_f,
           case v_spec->>'gone' when 'retired_at' then 'and t.retired_at is null' else '' end) into v_named using p_workspace_id, v_in->>v_f, v_id;

@@ -39,7 +39,7 @@ Map<String, Set<String>> entityTables() {
 /// The functions that write a configuration out: a table inside another entity (the places of a floor plan, the rooms
 /// of an activity) is read by one of them.
 String configurationExportSource() => [
-      for (final name in ['export_workspace_configuration', 'export_floor_plan', 'configuration_row_out',
+      for (final name in ['export_workspace_configuration', 'export_floor_plan', 'configuration_row_out', 'configuration_list_out',
           'configuration_settings_export', 'field_definitions_export', 'workspace_roles_export'])
         File('$_functions/$name.sql').readAsStringSync(),
     ].join('\n');

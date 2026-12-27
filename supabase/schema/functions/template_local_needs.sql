@@ -18,17 +18,17 @@ begin
   v_flags := coalesce(v_tpl.configuration->'workspace'->'feature_flags', '{}'::jsonb);
   return coalesce((select jsonb_agg(n.need) from (
            -- a class arrives without its teacher, and an amount never changes its currency: each is named, with what it is about
-           select jsonb_build_object('slot', 'class_teacher', 'required', true, 'route', '/services', 'fields', jsonb_build_array('tables.services[]'),
+           select jsonb_build_object('slot', 'class_teacher', 'required', true, 'route', '/sessions/timetable', 'fields', jsonb_build_array('tables.services[]'),
                     'names', jsonb_agg(e->'name' order by e->>'name')) as need
              from jsonb_array_elements(coalesce(v_tpl.configuration->'tables'->'services', '[]'::jsonb)) e
             where e->>'offered_as' is not null having count(*) > 0
            union all
-           select jsonb_build_object('slot', 'prices', 'required', true, 'route', '/services', 'currency', e->>'currency',
-                    'fields', jsonb_build_array('tables.services[].price_cents', 'tables.session_entitlement_products[].price_minor'),
-                    'names', jsonb_agg(e->'name' order by e->>'name'))
-             from jsonb_array_elements(coalesce(v_tpl.configuration->'tables'->'services', '[]'::jsonb)
-                    || coalesce(v_tpl.configuration->'tables'->'session_entitlement_products', '[]'::jsonb)) e
-            where e->>'currency' is not null group by e->>'currency') n), '[]'::jsonb)
+           select jsonb_build_object('slot', 'prices', 'required', true, 'route', p.route, 'currency', e->>'currency',
+                    'fields', jsonb_build_array(p.field), 'names', jsonb_agg(e->'name' order by e->>'name'))
+             from (values ('services', '/services', 'tables.services[].price_cents'),
+                          ('session_entitlement_products', '/sessions/products', 'tables.session_entitlement_products[].price_minor')) p(source, route, field),
+                  jsonb_array_elements(coalesce(v_tpl.configuration->'tables'->p.source, '[]'::jsonb)) e
+            where e->>'currency' is not null group by p.route, p.field, e->>'currency') n), '[]'::jsonb)
       || coalesce((select jsonb_agg(s order by ord)
                      from jsonb_array_elements(public.template_local_slot_catalogue()) with ordinality c(s, ord)
                     where coalesce((v_flags->>(s->>'feature'))::boolean, false)), '[]'::jsonb)

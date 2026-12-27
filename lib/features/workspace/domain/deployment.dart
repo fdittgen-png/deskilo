@@ -49,6 +49,16 @@ enum DeploymentEntity {
   classRooms('class_rooms'),
   activities('activities'),
   passes('passes'),
+  itemGroups('item_groups'),
+  itemVariants('item_variants'),
+  expenseCategories('expense_categories'),
+  customerGroups('customer_groups'),
+  paymentTerms('payment_terms'),
+  chargeCodes('charge_codes'),
+  guestPasses('guest_passes'),
+  sessionSettings('session_settings'),
+  priceRules('price_rules'),
+  spaceRental('space_rental'),
 
   /// An entity this app does not name.
   unknown('');
