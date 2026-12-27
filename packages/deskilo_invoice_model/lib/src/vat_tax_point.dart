@@ -55,8 +55,8 @@ typedef _Group = ({double percent, bool abroad});
 /// The dated amounts [invoice] declares under [basis], given the
 /// [payments] it received (or, for a credit note, the refunds paid): one per
 /// day and rate, the goods and the rest of [_taxPointPartsOf] added up. A
-/// [returnCountry] whose return asks for sales without VAT apart has them
-/// apart. The twin of `vat_return_amounts`.
+/// [basis] for a return that asks for sales without VAT apart has them apart.
+/// The twin of `vat_return_amounts`.
 @visibleForTesting
 List<VatTaxPointAmount> taxPointsOf(
   Invoice invoice,
@@ -64,9 +64,8 @@ List<VatTaxPointAmount> taxPointsOf(
   required VatTaxPointBasis basis,
   required TaxReferenceSet reference,
   required DateTime Function(DateTime instant) dayOf,
-  String returnCountry = '',
 }) => _summed(
-  _taxPointPartsOf(invoice, payments, basis: basis, reference: reference, dayOf: dayOf, returnCountry: returnCountry),
+  _taxPointPartsOf(invoice, payments, basis: basis, reference: reference, dayOf: dayOf),
 );
 
 /// [parts] of one invoice added up per day and rate, in the order in which
@@ -108,7 +107,6 @@ List<VatTaxPointAmount> _taxPointPartsOf(
   required VatTaxPointBasis basis,
   required TaxReferenceSet reference,
   required DateTime Function(DateTime instant) dayOf,
-  String returnCountry = '',
 }) {
   if (invoice.isVoided || invoice.kind == InvoiceKind.settlement) {
     return const [];
@@ -155,15 +153,7 @@ List<VatTaxPointAmount> _taxPointPartsOf(
       : _portions(invoice, payments, declared, issued, total.abs(), dayOf);
   return [
     ...delivered,
-    ..._slices(
-      invoice.id,
-      portions,
-      gross,
-      net,
-      rest: rest,
-      magnitude: total.abs(),
-      kindsOf: (group) => group.percent == 0 ? VatUntaxedKinds.of(invoice, returnCountry, abroad: group.abroad) : null,
-    ),
+    ..._slices(invoice, portions, gross, net, rest: rest, returnCountry: basis.returnCountry),
   ];
 }
 
@@ -284,24 +274,40 @@ DateTime? _backstop(
   ),
 };
 
+/// The share of each group of [gross] once [received] of [magnitude] has come in; what rounding leaves to [target] goes to the
+/// [widest] group.
+Map<_Group, int> _spread(
+  Map<_Group, int> gross,
+  int received,
+  int magnitude, {
+  required int target,
+  required _Group widest,
+}) {
+  final shares = {for (final MapEntry(key: r, value: cents) in gross.entries) r: (cents * received / magnitude).round()};
+  final placed = shares.values.fold(0, (sum, cents) => sum + cents);
+  shares[widest] = shares[widest]! + (target - placed);
+  return shares;
+}
+
 /// Spreads each portion over the rates in proportion to their weight in
 /// the document, CUMULATIVELY: the share of a rate after k portions is
 /// computed from everything received so far, so the parts of a fully
 /// settled document add up to its per-line arithmetic exactly — the
 /// declaration matches the issued document to the cent, however many
 /// instalments paid it. The rounding remainder of each step goes to the
-/// widest rate. [rest] is what [gross] adds up to, [magnitude] the whole
-/// document the portions are parts of; they differ by its goods. A group with
-/// [kindsOf] is then cut into them.
+/// widest rate. [rest] is what [gross] adds up to, which differs from the whole
+/// document by its goods. What is sold without VAT is then cut into the kinds
+/// the return of [returnCountry] asks for.
 List<VatTaxPointAmount> _slices(
-  String invoiceId,
+  Invoice invoice,
   List<({DateTime on, int cents})> portions,
   Map<_Group, int> gross,
   Map<_Group, int> net, {
   required int rest,
-  required int magnitude,
-  required VatUntaxedKinds? Function(_Group group) kindsOf,
+  required String returnCountry,
 }) {
+  // the whole document the portions are parts of
+  final magnitude = invoice.lines.fold(0, (sum, l) => sum + l.amountCents).abs();
   // the higher rate first, and at one rate the work abroad last, as the server orders them
   final rates = gross.keys.toList()
     ..sort((a, b) => a.percent == b.percent ? (a.abroad ? 1 : -1) : b.percent.compareTo(a.percent));
@@ -310,24 +316,15 @@ List<VatTaxPointAmount> _slices(
   );
   final prevGross = {for (final r in rates) r: 0};
   final prevNet = {for (final r in rates) r: 0};
-  final kinds = {for (final r in rates) r: kindsOf(r)};
+  final kinds = {
+    for (final r in rates) r: VatUntaxedKinds.of(invoice, returnCountry, percent: r.percent, abroad: r.abroad),
+  };
   final out = <VatTaxPointAmount>[];
   var received = 0;
   for (final portion in portions) {
     received += portion.cents;
     final complete = magnitude == 0 || received >= magnitude;
-    final cumGross = <_Group, int>{};
-    if (complete) {
-      cumGross.addAll(gross);
-    } else {
-      var placed = 0;
-      for (final r in rates) {
-        cumGross[r] = (gross[r]! * received / magnitude).round();
-        placed += cumGross[r]!;
-      }
-      final target = (rest * received / magnitude).round();
-      cumGross[widest] = cumGross[widest]! + (target - placed);
-    }
+    final cumGross = complete ? gross : _spread(gross, received, magnitude, target: (rest * received / magnitude).round(), widest: widest);
     for (final r in rates) {
       final cumNet = complete ? net[r]! : vatSplit(cumGross[r]!, r.percent).netCents;
       final g = cumGross[r]! - prevGross[r]!;
@@ -339,7 +336,7 @@ List<VatTaxPointAmount> _slices(
         if (part.gross == 0 && part.net == 0) continue;
         out.add(
           VatTaxPointAmount(
-            invoiceId: invoiceId,
+            invoiceId: invoice.id,
             on: portion.on,
             percent: r.percent,
             abroad: r.abroad && apart == null,
@@ -386,9 +383,9 @@ List<TaxPointPayment> paymentsOf(
 
 /// Every invoice's tax points — what the declaration, the VAT report and
 /// the exports all read. [invoices] and [matches] are the accounting
-/// view's (`accountingView`). A return names its own country as
-/// [returnCountry], for what its form asks apart; the books and the lists of
-/// documents name none.
+/// view's (`accountingView`). A return names its country
+/// ([VatTaxPointBasis.forReturnOf]), for what its form asks apart; the books and
+/// the lists of documents name none.
 List<VatTaxPointAmount> vatTaxPointLedger(
   Iterable<Invoice> invoices, {
   Map<String, InvoiceMatch> matches = const {},
@@ -396,7 +393,6 @@ List<VatTaxPointAmount> vatTaxPointLedger(
   VatTaxPointBasis basis = VatTaxPointBasis.invoiceDate,
   required TaxReferenceSet reference,
   required DateTime Function(DateTime instant) dayOf,
-  String returnCountry = '',
 }) => [
   for (final invoice in invoices)
     ...taxPointsOf(
@@ -405,7 +401,6 @@ List<VatTaxPointAmount> vatTaxPointLedger(
       basis: basis,
       reference: reference,
       dayOf: dayOf,
-      returnCountry: returnCountry,
     ),
 ];
 

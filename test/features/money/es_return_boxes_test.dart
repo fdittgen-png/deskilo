@@ -5,6 +5,7 @@
 import 'dart:io';
 
 import 'package:deskilo/core/vat/tax_reference_active.dart';
+import 'package:deskilo/features/money/domain/vat_return_documents.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:deskilo_vat_declaration/deskilo_vat_declaration.dart';
 import 'package:deskilo_xlsx/deskilo_xlsx.dart';
@@ -74,10 +75,9 @@ List<VatTaxPointAmount> _ledger(Iterable<Invoice> invoices, String country) => v
     'PARTS': InvoiceMatch(invoiceId: 'PARTS', paidCents: 30103, resolution: 'exact', matchedAt: DateTime(2026, 6, 25)),
   },
   instalments: {'PARTS': _paid},
-  basis: vatTaxPointBasis('ES', null, reference: ActiveTaxReference.current),
+  basis: vatTaxPointBasis('ES', null, reference: ActiveTaxReference.current).forReturnOf(country),
   reference: ActiveTaxReference.current,
   dayOf: (at) => DateTime(at.year, at.month, at.day),
-  returnCountry: country,
 );
 
 /// The parts of the document [number] in the words of the server's test.
@@ -187,6 +187,29 @@ void main() {
     }
 
     expect(sums('ES'), sums(''));
+  });
+
+  test('the documents behind each box are those of its kind', () {
+    final stored = VatDeclaration(
+      id: 'd',
+      workspaceId: 'ws',
+      periodStart: DateTime(2026),
+      periodEnd: DateTime(2026, 3, 31),
+      status: 'prepared',
+      lines: _spain(),
+      totalNetCents: 137700,
+      totalVatCents: 0,
+      currency: 'EUR',
+      invoiceCount: 16,
+      createdAt: DateTime.utc(2026, 4),
+    );
+    final behind = {
+      for (final b in vatBoxDocuments(stored, _ledger(_quarter, 'ES'), country: 'ES', reference: ActiveTaxReference.current))
+        b.box.code: {for (final a in b.documents) a.invoiceId},
+    };
+    expect(behind['60'], {'GOODS-OUT', 'GOODS-OUT-C', 'BOTH', 'BOTH-C'});
+    expect(behind['122'], {'HOME', 'HOME-C'});
+    expect(behind['59'], {'GOODS-UNION', 'GOODS-UNION-C', 'SERVICE-UNION', 'SERVICE-UNION-C'});
   });
 
   test('a return stored before the kinds were apart keeps its boxes', () {

@@ -9,7 +9,6 @@ import 'invoice.dart';
 import 'invoice_line_commercial.dart';
 import 'place_of_supply.dart' show uncl5305ReverseCharge;
 import 'vat_goods_tax_point.dart';
-import 'vat_rate.dart';
 
 /// Whether the return of [country] asks apart for what is sold without VAT: the Modelo 303 has a box for exported goods, one
 /// for what is sold inside the Union, one for what is not subject by the rules of location, and one for the reverse charge
@@ -43,10 +42,11 @@ class VatUntaxedKinds {
   /// What [take] has stated so far of each category.
   final Map<String, (int, int)> _stated;
 
-  /// The kinds of the untaxed lines of [invoice], those of work abroad or the others; null where the return of
-  /// [returnCountry] asks for nothing apart, or where the goods of the invoice fall due by themselves (a document frozen
+  /// The kinds of the untaxed lines of [invoice], those of work abroad or the others; null for a [percent] that is taxed, where
+  /// the return of [returnCountry] asks for nothing apart, or where the goods of the invoice fall due by themselves (a document frozen
   /// under the rule of another country).
-  static VatUntaxedKinds? of(Invoice invoice, String returnCountry, {required bool abroad}) {
+  static VatUntaxedKinds? of(Invoice invoice, String returnCountry, {required double percent, required bool abroad}) {
+    if (percent != 0) return null;
     if (!vatReturnStatesApart(returnCountry) || invoice.legalSnapshot?[goodsExigibilityKey] == 'delivery') return null;
     final frozen = invoice.vatTotals.where((t) => t.percent == 0).firstOrNull?.category ?? '';
     final sums = <String, (int, int)>{};
