@@ -123,6 +123,7 @@ List<Override> demoSessionOverrides(DemoMoney Function(Ref ref) money, String? F
   samePersonPortProvider.overrideWith(
     (ref) => DemoSamePerson(
       ref,
+      membersOf: (workspaceId) => demoMembersToCompare(ref, workspaceId),
       teachersOf: (workspaceId) async => [
         for (final t in await ref.read(sessionResourceRepositoryProvider).practitioners(workspaceId))
           (id: t.id, name: t.displayName, retired: t.retired),

@@ -104248,16 +104248,10 @@ abstract class AppLocalizations {
   /// **'Adding stopped at {done} of {shown} {kind, select, customers{{count, plural, one{customer} other{customers}}} suppliers{{count, plural, one{supplier} other{suppliers}}} items{{count, plural, one{item} other{items}}} stock{{count, plural, one{item} other{items}}} other{{count, plural, one{line} other{lines}}}}'**
   String takeOnAddingStopped(String kind, int count, String done, String shown);
 
-  /// note at a line of a file: a customer or supplier that is there already has the same name or e-mail address; who is its name
+  /// note at a line of a file while the name of the record that is there already is not known: the fact both have in common
   ///
   /// In en, this message translates to:
-  /// **'{alike, select, name{Same name as {who}} email{Same e-mail address as {who}} other{Similar to {who}}}'**
-  String takeOnAlike(String alike, String who);
-
-  /// the same note while the name of the other record is not known
-  ///
-  /// In en, this message translates to:
-  /// **'{alike, select, name{Same name as one that is there already} email{Same e-mail address as one that is there already} other{Similar to one that is there already}}'**
+  /// **'{alike, select, vat_id{Same VAT number as one that is there already} legal_id{Same registration number as one that is there already} phone{Same telephone number as one that is there already} name{Same name as one that is there already} email{Same e-mail address as one that is there already} other{Similar to one that is there already}}'**
   String takeOnAlikeUnnamed(String alike);
 
   /// part of a sentence about a checked file: the records that were brought before

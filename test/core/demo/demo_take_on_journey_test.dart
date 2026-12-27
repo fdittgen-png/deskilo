@@ -9,6 +9,7 @@ import 'package:deskilo/core/demo/demo_scope.dart';
 import 'package:deskilo/core/demo/demo_space_ids.dart';
 import 'package:deskilo/core/l10n/context_l10n.dart';
 import 'package:deskilo/core/navigation/routes.dart';
+import 'package:deskilo/core/people/same_person.dart';
 import 'package:deskilo/features/money/providers/billing_customer_providers.dart';
 import 'package:deskilo/features/money/providers/supplier_providers.dart';
 import 'package:deskilo/features/stock/providers/stock_providers.dart';
@@ -96,14 +97,20 @@ void main() {
     await tap(key('take-on-example-customers'));
     await tap(key('take-on-check'));
 
-    // the page of the file: eight lines, one without a name and one there twice
+    // the page of the file: nine lines, one without a name, one there twice, and one with the name of a member
     expect(find.text(en.takeOnReasonMissing(en.exportColumnNameCompany)), findsOneWidget);
     expect(find.text(en.takeOnReasonRepeated(en.takeOnColumnKey, '5')), findsOneWidget);
+    await tap(key('take-on-lines-remarked'));
+    // the practice has no customers yet; of its member only the name agrees, which is said without a question
+    expect(find.text(en.alreadyHereProbably), findsNothing);
+    expect(find.textContaining('Ada Lindqvist is here already: member'), findsOneWidget);
     expect(await customers(), before, reason: 'a check writes nothing');
     await tap(key('take-on-add'));
     expect((await customers()).toSet().difference(before.toSet()), {
       'Ashdown Joinery', 'Harbour Lane Bakery', 'Marlene Voss', 'Quillfeather Books', 'Tobias Renner', //
       'Pebble & Pine Studio',
+      // a line that is marked is added like every other
+      'Ada Lindqvist',
     });
 
     // the page behind a line
@@ -146,7 +153,7 @@ void main() {
     await tap(key('take-on-add'));
     final after = await customers();
     expect(after, contains('Millstone Pottery'));
-    expect(after.length, before.length + 7);
+    expect(after.length, before.length + 8);
     expect(after.where((name) => name == 'Harbour Lane Bakery'), hasLength(1));
   });
 
@@ -190,7 +197,22 @@ void main() {
       // these two were free when they were checked: the line before took what they bring
       expect(said(2), en.takeOnReasonTaken(en.suppliersFieldNumber));
       expect(said(3), en.takeOnReasonTaken(en.exportColumnNameVatId));
-      expect(rows[4].remarks.single.recordId, taken.id);
+      expect(rows[4].remarks.single.id, taken.id);
+    });
+
+    test('the example of customers has a customer, a member and new people, marked as the forms mark them', () async {
+      final rows = await _bring(container, ws, TakeOnKind.customers, await example(TakeOnKind.customers));
+      final marked = {
+        for (final row in rows)
+          if (row.remarks.isNotEmpty) row.key: row.remarks.first,
+      };
+      expect({for (final hit in marked.values) hit.kind}, {PersonHitKind.customer, PersonHitKind.member});
+      expect(marked, hasLength(2));
+      for (final MapEntry(:key, value: hit) in marked.entries) {
+        expect(hit.name, isNotEmpty);
+        expect(rows.where((row) => row.key == key).single.verdict, TakeOnVerdict.accepted, reason: 'a remark refuses nothing');
+      }
+      expect(rows.where((row) => row.remarks.isEmpty && row.verdict == TakeOnVerdict.accepted), isNotEmpty);
     });
 
     test('items are in their list, and their stock is worth what the file said', () async {

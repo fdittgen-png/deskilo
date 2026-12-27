@@ -11,6 +11,7 @@ import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 
 import '../../codes/dk_code.dart';
 import '../../failure/app_failure.dart';
+import '../../people/same_person.dart';
 import '../../trace/trace_logger.dart';
 import 'demo_orders_domain.dart';
 import 'demo_stock_candidates.dart';
@@ -47,13 +48,16 @@ typedef DemoTakeOnStores = ({
   DemoTakeOnGoods? goods,
 });
 
-/// Why the records refuse a line, or null, and the [others] of its kind: their names by their ids.
-typedef _Said = ({TakeOnLineRefusal? refusal, Map<String, String> others});
+/// Who is here already with some facts, as the forms of the Demo are told.
+typedef DemoPeopleAlike = Future<List<PersonHit>> Function(String workspaceId, PersonFacts facts);
 
 /// The records behind the files of the Demo.
 class DemoTakeOnRecords implements InMemoryTakeOnRecords {
-  /// The records, in the stores [storesOf] answers for a business.
-  DemoTakeOnRecords(this.storesOf);
+  /// The records, in the stores [storesOf] answers for a business; [alike] compares a line with the people of one.
+  DemoTakeOnRecords(this.storesOf, {required this.alike});
+
+  /// Who a line resembles.
+  final DemoPeopleAlike alike;
 
   /// The stores of a business by its id.
   final DemoTakeOnStores Function(String workspaceId) storesOf;
@@ -85,58 +89,71 @@ class DemoTakeOnRecords implements InMemoryTakeOnRecords {
   Future<TakeOnJudgement> judge(String workspaceId, TakeOnKind kind, TakeOnRow row, {String? former}) async {
     final stores = storesOf(workspaceId);
     await stores.goods?.seeded;
-    final (:refusal, :others) = switch (kind) {
+    final refusal = switch (kind) {
       TakeOnKind.customers => _judgeCustomer([
         for (final c in stores.customers.of(workspaceId))
           if (c.subjectId != former) c,
       ], row),
       TakeOnKind.suppliers => _judgeSupplier(stores.suppliers.suppliers.where((s) => s.id != former), row),
       TakeOnKind.items => await _judgeItem(workspaceId, stores.goods, row),
-      TakeOnKind.stock => (
-        refusal: await _openingRefusal(workspaceId, stores.goods, row),
-        others: const <String, String>{},
-      ),
+      TakeOnKind.stock => await _openingRefusal(workspaceId, stores.goods, row),
     };
-    final name = _alike(row.nameIn(kind));
+    final facts = refusal == null ? _factsOf(kind, row) : null;
     return (
       refusal: refusal,
       remarks: [
-        for (final MapEntry(key: id, value: other) in others.entries)
-          if (refusal == null && id != former && !_withdrawn.contains(id) && _alike(other) == name)
-            (alike: TakeOnAlike.name, recordId: id),
+        if (facts != null)
+          for (final hit in await alike(workspaceId, facts))
+            if (hit.id != former && !_withdrawn.contains(hit.id)) hit,
       ],
     );
   }
 
-  /// What the [customers] say about [row], and their names.
-  static _Said _judgeCustomer(List<BillingParty> customers, TakeOnRow row) => (
-    refusal: row.nameIn(TakeOnKind.customers).isEmpty
-        ? _refused('company', 'missing')
-        : _takenIn(row, 'vat_id', [for (final c in customers) c.draft.vatId]),
-    others: {for (final c in customers) c.subjectId: c.displayName},
-  );
+  /// What a line about a person or a company is compared by, as a form sends it; null for goods.
+  static PersonFacts? _factsOf(TakeOnKind kind, TakeOnRow row) {
+    String value(String column) => _value(row, column);
+    final contact = value('contact');
+    return switch (kind) {
+      TakeOnKind.customers => PersonFacts(
+        firstName: value('first_name'),
+        lastName: value('last_name'),
+        company: value('company'),
+        vatId: value('vat_id'),
+        legalId: value('legal_id'),
+        email: value('email'),
+        phone: value('phone'),
+        postalCode: value('postal_code'),
+        country: value('country_code'),
+      ),
+      TakeOnKind.suppliers => PersonFacts(
+        name: value('name'),
+        vatId: value('vat_id'),
+        email: contact.contains('@') ? contact : '',
+        phone: contact.contains('@') || !contact.contains(RegExp('[0-9]')) ? '' : contact,
+        postalCode: value('postal_code'),
+        country: value('country_code'),
+      ),
+      TakeOnKind.items || TakeOnKind.stock => null,
+    };
+  }
 
-  /// What the [suppliers] say about [row], and their names.
-  static _Said _judgeSupplier(Iterable<Supplier> suppliers, TakeOnRow row) => (
-    refusal: row.nameIn(TakeOnKind.suppliers).isEmpty
-        ? _refused('name', 'missing')
-        : _takenIn(row, 'vat_id', [for (final s in suppliers) s.taxIdEntered]) ??
-              _takenIn(row, 'number', [for (final s in suppliers) s.number]),
-    others: {for (final s in suppliers) s.id: s.name},
-  );
+  /// Why the [customers] refuse [row], or null.
+  static TakeOnLineRefusal? _judgeCustomer(List<BillingParty> customers, TakeOnRow row) =>
+      row.nameIn(TakeOnKind.customers).isEmpty
+      ? _refused('company', 'missing')
+      : _takenIn(row, 'vat_id', [for (final c in customers) c.draft.vatId]);
 
-  /// What the items and places of [goods] say about [row], and the names of the items.
-  Future<_Said> _judgeItem(String workspaceId, DemoTakeOnGoods? goods, TakeOnRow row) async {
-    TakeOnLineRefusal? refusal;
-    if (row.nameIn(TakeOnKind.items).isEmpty) {
-      refusal = _refused('name', 'missing');
-    } else if (_value(row, 'home_place').isNotEmpty) {
-      refusal = (await _placeOf(workspaceId, goods, row, 'home_place')).refusal;
-    }
-    return (
-      refusal: refusal,
-      others: {for (final item in goods?.ledger.itemList ?? const <StockItem>[]) item.id: item.name},
-    );
+  /// Why the [suppliers] refuse [row], or null.
+  static TakeOnLineRefusal? _judgeSupplier(Iterable<Supplier> suppliers, TakeOnRow row) =>
+      row.nameIn(TakeOnKind.suppliers).isEmpty
+      ? _refused('name', 'missing')
+      : _takenIn(row, 'vat_id', [for (final s in suppliers) s.taxIdEntered]) ??
+            _takenIn(row, 'number', [for (final s in suppliers) s.number]);
+
+  /// Why the places of [goods] refuse [row], or null.
+  Future<TakeOnLineRefusal?> _judgeItem(String workspaceId, DemoTakeOnGoods? goods, TakeOnRow row) async {
+    if (row.nameIn(TakeOnKind.items).isEmpty) return _refused('name', 'missing');
+    return _value(row, 'home_place').isEmpty ? null : (await _placeOf(workspaceId, goods, row, 'home_place')).refusal;
   }
 
   @override

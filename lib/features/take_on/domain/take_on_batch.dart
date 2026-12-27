@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import 'dart:convert';
 
+import '../../../core/people/same_person.dart';
 import 'take_on_kind.dart';
 
 /// How far the server is with a file.
@@ -201,20 +202,9 @@ class TakeOnLineRefusal {
   final String? message;
 }
 
-/// What a record that is there already has in common with a line.
-enum TakeOnAlike {
-  /// The same name.
-  name,
-
-  /// The same e-mail address.
-  email,
-
-  /// Something this build does not know.
-  unknown,
-}
-
-/// A record a line resembles. It is a remark: nothing is merged.
-typedef TakeOnRemark = ({TakeOnAlike alike, String recordId});
+/// A record a line resembles, said as the forms say it; its name is empty when the server gave none. It is a remark: nothing
+/// is joined, taken or refused by it.
+typedef TakeOnRemark = PersonHit;
 
 /// One line of a file as the server keeps it.
 class TakeOnRow {
