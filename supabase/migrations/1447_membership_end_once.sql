@@ -94,6 +94,7 @@ comment on function public.request_member_status_change(uuid, text, uuid) is
   'Changes the status of a member (active, paused, exited), or files the request where a validator decides. The same p_request_id gets the first answer again; another call for the same status names the event that waits. Holds manageMembers.';
 
 -- The assistant's operation: its request id goes along.
+-- restates 0412
 create or replace function public.mcp_op_request_member_status_change(c public.mcp_call_context, p_args jsonb)
 returns jsonb language plpgsql security definer set search_path = public as $fn$
 declare

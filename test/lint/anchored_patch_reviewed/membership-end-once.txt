@@ -1,0 +1,5 @@
+# restates request_member_status_change (0181, patched by 0766 and 0782) from its snapshot (supabase/schema/functions,
+# pg_get_functiondef of the replayed schema), which carries both patches: the money of a pause in the answer, and the way
+# back of somebody who left (member_return_as_new, DKM01 for a pause). Against it the change is the request id, the one
+# order of lock, row, replay and state, and the event that waits. pgTAP 425, 438 and 1447 run them.
+request_member_status_change@1447
