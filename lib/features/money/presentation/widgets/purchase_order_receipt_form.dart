@@ -17,6 +17,7 @@ import '../../../../core/ids/request_id.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/text/text_limits.dart';
 import '../../../../core/trace/guarded.dart';
+import '../../../../core/trace/trace_logger.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../application/purchase_order_commands.dart';
@@ -77,7 +78,8 @@ class PurchaseOrderReceiptForm {
       if (counterpartOf(await scope.read(shared.future), CounterpartKind.purchaseOrder, orderId) == null) return const {};
       final rows = await scope.refresh(shared.future);
       return counterpartOf(rows, CounterpartKind.purchaseOrder, orderId)?.shipment?.proposed ?? const {};
-    } on Object {
+    } on Object catch (e, st) {
+      TraceLogger.instance.warn('money', 'what a linked supplier shipped was not read', error: e, stackTrace: st);
       return const {}; // the form then opens with what is left, as for any order
     }
   }

@@ -7,7 +7,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/state/settled_value.dart';
-import '../../../workspace/providers/workspace_schema_providers.dart';
 import '../../domain/counterpart.dart';
 import '../../providers/counterpart_providers.dart';
 import '../screens/money_view_data.dart';
@@ -26,7 +25,7 @@ class OrderShipmentReader extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final tells = (ref.watch(currentWorkspaceSchemaProvider) ?? 0) >= _tellsSince;
+    final tells = (MoneyViewData.serverSchema(ref) ?? 0) >= _tellsSince;
     if (!tells || !MoneyViewData.gates(ref).linkedOrdersOn) return const SizedBox.shrink();
     // shared orders that cannot be read are none here: nothing is claimed of a customer
     final row = counterpartOf(ref.watch(counterpartsProvider(workspaceId)).settled, kind, documentId);

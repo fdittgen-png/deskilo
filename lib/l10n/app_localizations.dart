@@ -69911,13 +69911,13 @@ abstract class AppLocalizations {
   /// **'All of it was sent back'**
   String get purchaseOrderSentAllBack;
 
-  /// how much of a line of a delivery went back to the supplier
+  /// how much of a line of a delivery went back to the supplier; the quantity arrives formatted, with its unit
   ///
   /// In en, this message translates to:
   /// **'Sent back: {quantity}'**
   String purchaseOrderSentBack(String quantity);
 
-  /// one delivery a linked supplier sent: its number for this order and its day
+  /// one delivery a linked supplier sent: its number for this order, a reference, and its day, which arrives formatted
   ///
   /// In en, this message translates to:
   /// **'Delivery {number}, sent on {date}'**

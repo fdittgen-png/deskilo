@@ -111,6 +111,9 @@ class MoneyViewData {
   /// blank page.
   static Widget workspaceStandIn(WidgetRef ref) => readsStandIn(ref, [currentWorkspaceProvider]) ?? const LoadingView();
 
+  /// The number of the open business's server; null while it has not answered.
+  static int? serverSchema(WidgetRef ref) => ref.watch(currentWorkspaceSchemaProvider);
+
   /// #2577 — only the gates, for a page that shows doors and no statement:
   /// nothing of the month is read.
   factory MoneyViewData.gates(WidgetRef ref) => MoneyViewData._(

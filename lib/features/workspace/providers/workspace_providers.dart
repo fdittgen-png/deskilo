@@ -15,3 +15,4 @@ export 'workspace_brand_providers.dart';
 export 'workspace_core_providers.dart';
 export 'workspace_directory_providers.dart';
 export 'workspace_rules_providers.dart';
+export 'workspace_schema_providers.dart' show currentWorkspaceSchemaProvider;

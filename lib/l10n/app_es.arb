@@ -23573,7 +23573,7 @@
   },
   "purchaseOrderSentBack": "Devuelto: {quantity}",
   "@purchaseOrderSentBack": {
-    "description": "how much of a line of a delivery went back to the supplier",
+    "description": "how much of a line of a delivery went back to the supplier; the quantity arrives formatted, with its unit",
     "placeholders": {
       "quantity": {
         "type": "String"
@@ -23582,7 +23582,7 @@
   },
   "purchaseOrderSentDelivery": "Entrega {number}, enviada el {date}",
   "@purchaseOrderSentDelivery": {
-    "description": "one delivery a linked supplier sent: its number for this order and its day",
+    "description": "one delivery a linked supplier sent: its number for this order, a reference, and its day, which arrives formatted",
     "placeholders": {
       "number": {
         "type": "String"
