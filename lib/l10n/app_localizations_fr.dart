@@ -24039,9 +24039,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get gettingStartedEnvDev => 'Espace de test';
 
   @override
-  String get gettingStartedEnvProd => 'Espace réel';
-
-  @override
   String get gettingStartedMembershipUnknown =>
       'Votre adhésion n’a pas pu être chargée pour le moment. L’aide explique comment cet espace fonctionne.';
 
@@ -27597,9 +27594,6 @@ class AppLocalizationsFr extends AppLocalizations {
   ) {
     return 'Bonjour$firstName ! Vous êtes invité·e à rejoindre notre espace de coworking « $workspaceName » sur DesKilo.\n\n1. Téléchargez l\'application :\n$downloadUrl\n\n2. Ouvrez-la, créez votre compte (e-mail + mot de passe) et connectez-vous.\n\n3. Choisissez « Rejoindre un espace » et saisissez votre code d\'invitation personnel :\n$workspaceId\n(lien d\'invitation : $inviteLink)\n\nAstuce : copiez simplement ce message entier et collez-le dans l\'application — le code est détecté automatiquement. Votre code est personnel, à usage unique et valable 14 jours.\n\nÀ bientôt chez $workspaceName !';
   }
-
-  @override
-  String get invitationEnvironmentProduction => 'Espace réel';
 
   @override
   String get invitationEnvironmentTest => 'Espace de test';
@@ -35437,11 +35431,6 @@ class AppLocalizationsFr extends AppLocalizations {
       zero: 'Quitter $name',
     );
     return '$_temp0';
-  }
-
-  @override
-  String meLeaveSide(String side) {
-    return 'Quitter $side';
   }
 
   @override

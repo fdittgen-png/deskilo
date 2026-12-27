@@ -12632,7 +12632,6 @@
   "gettingStartedBooked": "Ihre Buchung ist {state}. Ihre Mitgliedschaft zeigt, was sonst noch enthalten ist.",
   "gettingStartedClosedToday": "Der Workspace ist am gewählten Tag geschlossen. Wählen Sie einen anderen Tag, um zu sehen, was frei ist.",
   "gettingStartedEnvDev": "Test-Workspace",
-  "gettingStartedEnvProd": "Echter Workspace",
   "gettingStartedMembershipUnknown": "Ihre Mitgliedschaft konnte gerade nicht geladen werden. Die Hilfe erklärt, wie dieser Workspace funktioniert.",
   "gettingStartedNoSpaces": "Hier kann noch nichts gebucht werden. Ihre Mitgliedschaft zeigt, was Ihr Zugang umfasst.",
   "gettingStartedNotNow": "Jetzt nicht",
@@ -14212,7 +14211,6 @@
   "invitationCheckFailed": "Die Einladung konnte nicht geprüft werden — Status nicht aktualisiert. Nichts wurde geändert; versuchen Sie es erneut.",
   "invitationContinue": "Weiter zu diesem Bereich",
   "invitationDefaultTemplate": "Hallo{firstName}! Sie sind eingeladen, unserem Coworking-Space „{workspaceName}“ auf DesKilo beizutreten.\n\n1. Laden Sie die App herunter:\n{downloadUrl}\n\n2. Öffnen Sie sie, legen Sie Ihr Konto an (E-Mail + Passwort) und melden Sie sich an.\n\n3. Wählen Sie „Workspace beitreten“ und geben Sie Ihren persönlichen Einladungscode ein:\n{workspaceId}\n(Einladungslink: {inviteLink})\n\nTipp: Kopieren Sie einfach diese ganze Nachricht und fügen Sie sie in der App ein — der Code wird automatisch erkannt. Ihr Code ist persönlich, einmalig nutzbar und 14 Tage gültig.\n\nBis bald bei {workspaceName}!",
-  "invitationEnvironmentProduction": "Echter Bereich",
   "invitationEnvironmentTest": "Testbereich",
   "invitationExpired": "Diese Einladung ist abgelaufen. Bitten Sie die Person, die sie geschickt hat, um eine neue.",
   "invitationInvalid": "Kein Bereich auf {host} kennt diese Einladung. Prüfen Sie sie oder bitten Sie die Organisation um ihren Server-Link.",
@@ -19053,14 +19051,6 @@
         "type": "int"
       },
       "name": {
-        "type": "String"
-      }
-    }
-  },
-  "meLeaveSide": "{side} verlassen",
-  "@meLeaveSide": {
-    "placeholders": {
-      "side": {
         "type": "String"
       }
     }

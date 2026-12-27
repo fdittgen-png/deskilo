@@ -31836,10 +31836,6 @@
   "@gettingStartedEnvDev": {
     "description": "#1654 getting started card: gettingStartedEnvDev"
   },
-  "gettingStartedEnvProd": "Real workspace",
-  "@gettingStartedEnvProd": {
-    "description": "#1654 getting started card: gettingStartedEnvProd"
-  },
   "gettingStartedMembershipUnknown": "Your membership could not be loaded right now. The help explains how this workspace works.",
   "@gettingStartedMembershipUnknown": {
     "description": "#1654 getting started card: gettingStartedMembershipUnknown"
@@ -36339,10 +36335,6 @@
         "type": "String"
       }
     }
-  },
-  "invitationEnvironmentProduction": "Real workspace",
-  "@invitationEnvironmentProduction": {
-    "description": "Shown as a text in invitation join panel (workspace)."
   },
   "invitationEnvironmentTest": "Test workspace",
   "@invitationEnvironmentTest": {
@@ -46794,15 +46786,6 @@
         "type": "int"
       },
       "name": {
-        "type": "String"
-      }
-    }
-  },
-  "meLeaveSide": "Leave {side}",
-  "@meLeaveSide": {
-    "description": "Shown as a text in me spaces list (me). Placeholders: {side} (String).",
-    "placeholders": {
-      "side": {
         "type": "String"
       }
     }

@@ -36806,12 +36806,6 @@ abstract class AppLocalizations {
   /// **'Test workspace'**
   String get gettingStartedEnvDev;
 
-  /// #1654 getting started card: gettingStartedEnvProd
-  ///
-  /// In en, this message translates to:
-  /// **'Real workspace'**
-  String get gettingStartedEnvProd;
-
   /// #1654 getting started card: gettingStartedMembershipUnknown
   ///
   /// In en, this message translates to:
@@ -41873,12 +41867,6 @@ abstract class AppLocalizations {
     String downloadUrl,
     String inviteLink,
   );
-
-  /// Shown as a text in invitation join panel (workspace).
-  ///
-  /// In en, this message translates to:
-  /// **'Real workspace'**
-  String get invitationEnvironmentProduction;
 
   /// Shown as a text in invitation join panel (workspace).
   ///
@@ -54074,12 +54062,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{sides, plural, one{Leave this place} other{Leave {name}}}'**
   String meLeavePlace(int sides, String name);
-
-  /// Shown as a text in me spaces list (me). Placeholders: {side} (String).
-  ///
-  /// In en, this message translates to:
-  /// **'Leave {side}'**
-  String meLeaveSide(String side);
 
   /// In the question before leaving a business: what becomes of the record of a person who teaches there
   ///

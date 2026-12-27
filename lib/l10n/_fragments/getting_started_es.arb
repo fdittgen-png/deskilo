@@ -10,7 +10,6 @@
   },
   "gettingStartedTitle": "Primeros pasos en {workspace}",
   "gettingStartedEnvDev": "Espacio de prueba",
-  "gettingStartedEnvProd": "Espacio real",
   "gettingStartedStandingMember": "Es miembro aquí.",
   "gettingStartedStandingAdmin": "Es administrador aquí.",
   "gettingStartedStandingOwner": "Es propietario de este espacio.",

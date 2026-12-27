@@ -10,7 +10,6 @@
   },
   "gettingStartedTitle": "Erste Schritte in {workspace}",
   "gettingStartedEnvDev": "Test-Workspace",
-  "gettingStartedEnvProd": "Echter Workspace",
   "gettingStartedStandingMember": "Sie sind hier Mitglied.",
   "gettingStartedStandingAdmin": "Sie sind hier Administrator:in.",
   "gettingStartedStandingOwner": "Sie sind Inhaber dieses Workspace.",

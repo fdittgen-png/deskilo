@@ -4,7 +4,6 @@
 // of the app calls either of them by a word of software makers: DEV, PROD, development or production. This holds the
 // texts of the five languages to it.
 import 'dart:convert';
-import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 

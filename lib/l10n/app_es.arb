@@ -12632,7 +12632,6 @@
   "gettingStartedBooked": "Su reserva está {state}. Su membresía muestra qué más está incluido.",
   "gettingStartedClosedToday": "El espacio está cerrado el día seleccionado. Elija otro día para ver qué está libre.",
   "gettingStartedEnvDev": "Espacio de prueba",
-  "gettingStartedEnvProd": "Espacio real",
   "gettingStartedMembershipUnknown": "No se pudo cargar su membresía ahora mismo. La ayuda explica cómo funciona este espacio.",
   "gettingStartedNoSpaces": "Aquí todavía no se puede reservar nada. Su membresía muestra lo que incluye su acceso.",
   "gettingStartedNotNow": "Ahora no",
@@ -14212,7 +14211,6 @@
   "invitationCheckFailed": "No se pudo comprobar la invitación — estado no actualizado. No se cambió nada; inténtelo de nuevo.",
   "invitationContinue": "Continuar a este espacio",
   "invitationDefaultTemplate": "¡Hola{firstName}! Le invitamos a unirse a nuestro espacio de coworking «{workspaceName}» en DesKilo.\n\n1. Descargue la aplicación:\n{downloadUrl}\n\n2. Ábrala, cree su cuenta (correo + contraseña) e inicie sesión.\n\n3. Elija «Unirse a un espacio» e introduzca su código de invitación personal:\n{workspaceId}\n(enlace de invitación: {inviteLink})\n\nConsejo: simplemente copie este mensaje completo y péguelo en la aplicación — el código se detecta automáticamente. Su código es personal, de un solo uso y válido durante 14 días.\n\n¡Hasta pronto en {workspaceName}!",
-  "invitationEnvironmentProduction": "Espacio real",
   "invitationEnvironmentTest": "Espacio de prueba",
   "invitationExpired": "Esta invitación ha caducado. Pida una nueva a quien se la envió.",
   "invitationInvalid": "Ningún espacio en {host} conoce esta invitación. Revísela o pida al organizador el enlace de su servidor.",
@@ -19053,14 +19051,6 @@
         "type": "int"
       },
       "name": {
-        "type": "String"
-      }
-    }
-  },
-  "meLeaveSide": "Salir de {side}",
-  "@meLeaveSide": {
-    "placeholders": {
-      "side": {
         "type": "String"
       }
     }

@@ -39,13 +39,13 @@ class WorkspaceEnvironmentTile extends ConsumerWidget {
       MergeSemantics(child: ListTile(
       key: const ValueKey('workspace-environment'),
       leading: Icon(workspace.isDevelopment
-          ? Icons.construction_outlined
+          ? Icons.science_outlined
           : Icons.verified_outlined),
       title: Text(l10n.environmentLabel),
       subtitle: Text(
         workspace.isDevelopment
-            ? (l10n.environmentDev)
-            : (l10n.environmentProd),
+            ? l10n.environmentDev
+            : l10n.environmentRealAlone,
       ),
       trailing: Switch(
         key: const ValueKey('workspace-environment-switch'),

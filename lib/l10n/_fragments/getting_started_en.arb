@@ -21,10 +21,6 @@
   "@gettingStartedEnvDev": {
     "description": "#1654 getting started card: gettingStartedEnvDev"
   },
-  "gettingStartedEnvProd": "Real workspace",
-  "@gettingStartedEnvProd": {
-    "description": "#1654 getting started card: gettingStartedEnvProd"
-  },
   "gettingStartedStandingMember": "You are a member here.",
   "@gettingStartedStandingMember": {
     "description": "#1654 getting started card: gettingStartedStandingMember"
