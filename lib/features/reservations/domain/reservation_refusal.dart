@@ -15,6 +15,7 @@
 // gate (`booking_gate.dart`), which foresees one before asking.
 import '../../../core/codes/dk_code.dart';
 import '../../../core/codes/pg_code.dart';
+import '../../../core/failure/app_failure.dart' show ReadRefusal;
 import 'refusal_detail_from_json.dart';
 
 /// A refusal's kind: a code the server issues, or one of the legacy readings.
@@ -159,13 +160,28 @@ class ReservationRefusal {
 /// transport's own error ([cause], never shown) so the trace keeps what
 /// happened. A timeout, a lost answer or a disconnect is NOT this: it stays an
 /// unknown outcome and recovers under its original request id.
-class ReservationRefused implements Exception {
+class ReservationRefused implements ReadRefusal {
   const ReservationRefused(this.refusal, {this.cause});
 
   final ReservationRefusal refusal;
 
   /// The error the transport raised, for diagnostics only.
+  @override
   final Object? cause;
+
+  /// The code of what the refusal means, also where the server still answers
+  /// without one: a place that is taken is raised by a constraint. A missing
+  /// right has none here, because a table's own refusal reads the same and is a
+  /// fault; its [cause] tells the two apart.
+  @override
+  String? get meaningCode => switch (refusal.kind) {
+    ReservationRefusalKind.coded => refusal.code,
+    ReservationRefusalKind.spaceChainTaken ||
+    ReservationRefusalKind.alreadyReserved => DkCode.dkk26,
+    ReservationRefusalKind.badgeRejected => DkCode.dkk47,
+    ReservationRefusalKind.notCheckedIn => DkCode.dkk25,
+    ReservationRefusalKind.notAllowed || ReservationRefusalKind.unknown => null,
+  };
 
   @override
   String toString() =>

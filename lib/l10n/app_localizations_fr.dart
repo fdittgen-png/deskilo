@@ -4181,6 +4181,21 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String bankLinesDone(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countString',
+      one: '$countString',
+    );
+    return 'Traités ($_temp0)';
+  }
+
+  @override
   String get bankMarkAmount => 'montant égal';
 
   @override
@@ -5117,6 +5132,32 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get bankUnmatchTitle => 'Annuler ce rapprochement avec la facture ?';
+
+  @override
+  String get bankWorkCompleted => 'Relevés terminés';
+
+  @override
+  String bankWorkNext(String statement, int open) {
+    final intl.NumberFormat openNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String openString = openNumberFormat.format(open);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      open,
+      locale: localeName,
+      other: '$openString à traiter',
+      one: '$openString à traiter',
+    );
+    return 'Suivant : $statement, $_temp0';
+  }
+
+  @override
+  String get bankWorkNone => 'Il ne reste rien à rapprocher.';
+
+  @override
+  String get bankWorkStatementDone =>
+      'Il ne reste rien à rapprocher dans ce relevé.';
 
   @override
   String get baseRoleNote =>
@@ -16645,6 +16686,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'Aucun lieu enregistré sur cet appareil pour l’instant.';
 
   @override
+  String get discoveryOwnOnly =>
+      'Les lieux d’autres installations manquent pour le moment.';
+
+  @override
   String get discoveryRemoveBookmark => 'Retirer l’enregistrement';
 
   @override
@@ -26768,6 +26813,55 @@ class AppLocalizationsFr extends AppLocalizations {
       'Des faits d\'adhésion attendent plus longtemps qu\'une période d\'actualisation';
 
   @override
+  String instanceDoctorGrantsAdditionalDetail(String names) {
+    return '$names\n        Aucune autre installation ne l\'a. Écrire la migration qui le donne, ou le retirer.';
+  }
+
+  @override
+  String get instanceDoctorGrantsAdditionalTitle =>
+      'Un droit de lecture ou d\'écriture qu\'aucune migration ne donne';
+
+  @override
+  String instanceDoctorGrantsMatchDetail(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count droits, exactement ceux que donnent les migrations',
+      one: '$count droit, exactement celui que donnent les migrations',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get instanceDoctorGrantsMatchTitle =>
+      'Les droits de lecture et d\'écriture correspondent aux migrations';
+
+  @override
+  String instanceDoctorGrantsMissingDetail(String names) {
+    return '$names\n        Les migrations le donnent et ce serveur ne l\'a pas : une page qui en a besoin est refusée. Une nouvelle migration le redonne.';
+  }
+
+  @override
+  String get instanceDoctorGrantsMissingTitle =>
+      'Un droit de lecture ou d\'écriture manque';
+
+  @override
+  String get instanceDoctorGrantsSkippedDetail =>
+      'la liste attendue est vide — assets/instance/grants.txt n\'a pas été lu, les droits ne peuvent donc pas être comparés';
+
+  @override
+  String get instanceDoctorGrantsSkippedTitle =>
+      'Droits de lecture et d\'écriture non vérifiés';
+
+  @override
+  String get instanceDoctorGrantsUnansweredDetail =>
+      'le serveur n\'a nommé aucun droit, on ne sait donc rien à leur sujet';
+
+  @override
+  String get instanceDoctorGrantsUnansweredTitle =>
+      'Aucune réponse sur les droits de lecture et d\'écriture';
+
+  @override
   String instanceDoctorGuardAnonViewDetail(String names) {
     return '$names\n        Sans security_invoker, la vue lit avec les droits du propriétaire et contourne les politiques des tables sous-jacentes.';
   }
@@ -26897,6 +26991,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String instanceDoctorProbeFailedTitle(String probe) {
     return 'La requête « $probe » a échoué';
   }
+
+  @override
+  String get instanceDoctorProbeGrants => 'Droits de lecture et d\'écriture';
 
   @override
   String get instanceDoctorProbeHardening => 'Durcissement';
@@ -44792,6 +44889,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get publicProfileTitle => 'Profil public';
 
   @override
+  String get publicReadRefused =>
+      'Cette installation ne répond pas à cette question pour le moment.';
+
+  @override
   String get purchaseApprovalApplied => 'Approuvé';
 
   @override
@@ -48055,6 +48156,31 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get refusalClassWeekdays =>
       'Choisissez chaque jour de la semaine une seule fois.';
+
+  @override
+  String refusalComponentExpired(String component) {
+    return 'Il reste trop peu de $component non périmé, et ce qui est périmé n’est jamais vendu. Rien n’a été vendu ni sorti du stock.';
+  }
+
+  @override
+  String refusalComponentPieces(String component) {
+    return '$component est suivi pièce par pièce, et ses exemplaires ne peuvent pas être nommés dans un article composé. Vendez $component sur une ligne à part. Rien n’a été vendu ni sorti du stock.';
+  }
+
+  @override
+  String refusalComponentShort(String component) {
+    return 'Il n’y a pas assez de $component pour cette vente. Rien n’a été vendu ni sorti du stock.';
+  }
+
+  @override
+  String refusalComponentShortBy(String component, String held, String asked) {
+    return 'Pas assez de $component : il y en a $held, il en faut $asked. Rien n’a été vendu ni sorti du stock.';
+  }
+
+  @override
+  String refusalComponentUnit(String component) {
+    return 'La quantité de $component ne peut plus être convertie dans son unité de stock. Ajoutez la conversion sur la page de $component, puis refaites la vente.';
+  }
 
   @override
   String get refusalCounterCashEntry =>
@@ -59773,9 +59899,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get setupEmployeesRoles => 'Ouvrir les rôles';
 
   @override
-  String get setupFirstGoalBooking => 'Prenez la première réservation';
-
-  @override
   String setupFirstGoalCount(int done, int total) {
     return '$done sur $total fait';
   }
@@ -62666,6 +62789,11 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get standaloneFieldLot => 'un lot de cet article';
+
+  @override
+  String standaloneFieldOfComponent(String component, String fact) {
+    return '$component (composant) : $fact';
+  }
 
   @override
   String get standaloneFieldPieces =>

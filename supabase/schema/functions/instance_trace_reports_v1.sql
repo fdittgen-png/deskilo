@@ -12,7 +12,8 @@ begin
     select jsonb_agg(jsonb_build_object(
              'id', r.id, 'reported_at', r.reported_at, 'device_id', r.device_id,
              'app_version', r.app_version, 'schema_version', r.schema_version, 'platform', r.platform,
-             'failure_type', r.failure_type, 'failure_code', r.failure_code, 'stack', r.stack)
+             'failure_type', r.failure_type, 'failure_code', r.failure_code, 'source', r.source,
+             'stack', r.stack)
            order by r.reported_at desc)
       from (select * from public.trace_reports
              where p_before is null or reported_at < p_before

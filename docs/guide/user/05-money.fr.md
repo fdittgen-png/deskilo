@@ -893,7 +893,7 @@ Chaque mouvement d'un relevé importé attend qu'une personne dise ce qu'il est.
 
 **Étapes**
 
-1. Ouvrez [Relevés bancaires](app:/money/bank) et touchez un relevé : ses mouvements sont listés sous **2 · Affecter les mouvements**.
+1. Ouvrez [Relevés bancaires](app:/money/bank) et touchez un relevé : ses mouvements sont listés sous **2 · Affecter les mouvements**. La tâche **Rapprocher 17 mouvements bancaires** sous **À traiter**, et **Lignes bancaires à rapprocher** dans la comptabilité, mènent droit à ce travail : si un seul relevé a des mouvements à traiter, il s'ouvre avec ceux-ci en haut et les mouvements traités en dessous. Si plusieurs en ont, ces relevés viennent en premier, chacun avec son nombre à traiter.
 2. Argent reçu : touchez le mouvement et choisissez la facture qu'il règle. Les plus probables viennent d'abord, chacune avec sa raison : *Montant égal, numéro dans le texte, 2 jours d'écart*. **Vérifier le paiement** s'ouvre et montre, pour chaque facture, ce qui est dû, ce que ce paiement couvre et ce qui reste dû. Vérifiez et touchez le bouton qui nomme le montant, par exemple **Confirmer 150,00 € pour 2 factures**. Si des factures font ensemble exactement le montant reçu, elles sont déjà choisies. Quand DesKilo est sûr de certains mouvements, un bouton les nomme avec leur total, par exemple **Confirmer les 3 rapprochements sûrs · 1 234,00 €**. Sûr veut dire : le texte de la banque nomme une seule facture ouverte, par son numéro ou sa référence, et le montant est exactement ce qu'elle doit encore. La liste s'ouvre avant que rien ne soit écrit ; décochez ce que vous ne voulez pas et confirmez. Un rapprochement qui échoue est nommé avec sa raison, les autres restent faits, et **Réessayer** n'envoie que ce qui reste.
 3. Argent reçu d'un client sans facture pour l'instant : touchez le mouvement, puis **Pas une facture** et **Pas encore de facture : paiement d'un client**, choisissez le **Client** et touchez **Enregistrer le paiement**. Le mouvement se lit alors comme le paiement de ce client, à affecter dans Factures.
 4. Un paiement de client en attente d'affectation : touchez-le, puis **Ouvrir Factures** pour l'affecter sous **À faire** à une ou plusieurs factures, **Rapprocher d'une facture** pour régler ici une facture, ou **Reprendre** si ce n'est pas l'argent de ce client.
@@ -1824,7 +1824,10 @@ Ouvrez l’article dans **Stock → Articles** (il faut la fonction *De quoi un 
 
 **Bon à savoir**
 
-- La vente d’un tel article ne sort pas encore ses composants du stock.
+- Quand vous vendez un tel article, ses composants sortent du stock : à la caisse, sur une facture, avec une livraison ou à la confirmation d’une consommation. Ce sont les composants du jour de la vente qui comptent. Ce qui périme en premier sort en premier.
+- S’il manque un composant, rien n’est vendu et rien ne sort du stock. Le message nomme ce composant.
+- Un retour remet en stock ce qui est sorti à la vente, même si vous avez changé les composants depuis.
+- L’article lui-même n’est jamais reçu, compté ni déplacé. Faites-le avec ses composants.
 - Des composants enregistrés ne sont jamais écrasés : chaque enregistrement est une nouvelle liste, qui vaut à partir de son jour.
 - Changer les composants demande le droit de gérer les prestations ou celui de gérer le stock. Qui peut seulement voir le stock lit la carte, sans le bouton.
 - Quand quelqu’un d’autre a enregistré les composants entre-temps, votre saisie reste dans le formulaire. **Relire les composants** montre les siens.

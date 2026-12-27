@@ -8,6 +8,7 @@ import 'package:deskilo/features/money/domain/bill_sections.dart';
 import 'package:deskilo/features/money/domain/money_face.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../demo_money.dart';
@@ -23,6 +24,10 @@ Future<DemoMoney> pumpFaces(
   // other caller keeps the tall one this file has always used, so
   // nothing existing changes.
   Size size = const Size(800, 1400),
+  List<Override> extraOverrides = const [],
+
+  /// The scope's retry policy for a failed read; null keeps Riverpod's own.
+  Duration? Function(int retryCount, Object error)? retry,
 }) async {
   // A desk table reads its saved columns from the device's preferences.
   SharedPreferences.setMockInitialValues({});
@@ -37,7 +42,8 @@ Future<DemoMoney> pumpFaces(
   }
   await tester.pumpWidget(
     ProviderScope(
-      overrides: standardTestOverrides(money: money, workspace: workspace),
+      retry: retry,
+      overrides: standardTestOverrides(money: money, workspace: workspace).followedBy(extraOverrides).toList(),
       child: const DeskiloApp(),
     ),
   );

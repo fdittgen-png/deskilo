@@ -64,7 +64,7 @@ const _exceptionClassCeiling = <String, int>{
   'features/me': 7,
   'features/money': 25,
   'features/profile': 1,
-  'features/reservations': 6,
+  'features/reservations': 5, // the booking refusal is a ReadRefusal now, which the error reports know
   'features/stock': 2,
   'features/task_recorder': 7,
   'features/workspace': 19,

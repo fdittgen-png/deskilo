@@ -55,6 +55,8 @@ String? serverErrorDetails(Object error) => switch (error) {
 /// The `hint` the database attached to its error, or null: #3631, the day a timetable clash falls on.
 String? serverErrorHint(Object error) => switch (error) {
       PostgrestException(:final hint) => hint?.toString(),
+      // a failure converted at the boundary keeps the server's answer as its cause
+      Refusal(:final cause?) => serverErrorHint(cause),
       _ => null,
     };
 

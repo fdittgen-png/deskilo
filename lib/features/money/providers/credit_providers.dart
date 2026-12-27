@@ -90,6 +90,13 @@ final purchaseApprovalAccessProvider = Provider.family<bool, String>((
       );
 });
 
+/// Whether it is still open if the person decides on purchases: the business or
+/// the membership has not answered yet. [purchaseApprovalAccessProvider] says no
+/// meanwhile; whoever would report that no as a refusal waits instead.
+final purchaseApprovalAccessPendingProvider = Provider<bool>(
+  (ref) => ref.watch(currentWorkspaceProvider).isLoading || ref.watch(myMemberProvider).isLoading,
+);
+
 /// #3587 — the open business as the invoicing screens need it: its id, its
 /// currency, its country, and its calendar day of an instant (the
 /// workspace's own context; the plain calendar day while it is not ready).

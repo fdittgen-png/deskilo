@@ -893,7 +893,7 @@ Each movement of an imported statement waits until a person says what it is. A s
 
 **Steps**
 
-1. Open [Bank statements](app:/money/bank) and tap a statement: its movements are listed under **2 · Map the movements**.
+1. Open [Bank statements](app:/money/bank) and tap a statement: its movements are listed under **2 · Map the movements**. The task **Match 17 bank movements** under **Needs attention**, and **Bank lines to match** in the books, take you straight to this work: when only one statement has movements to do, it opens with them on top and the done ones below. When several have some, those statements come first, each with its number to do.
 2. Money in: tap the movement and pick the invoice it pays. The likely ones come first, each with its reason: *Amount equal, number in the text, 2 days apart*. **Review the payment** opens and shows, for each invoice, what is open, what this payment covers and what is still due. Check it and tap the button that names the amount, such as **Confirm €150.00 for 2 invoices**. When some invoices add up to exactly the amount received, they are already chosen. When DesKilo is sure of some movements, one button names them with their total, such as **Confirm the 3 sure matches · €1,234.00**. Sure means: the bank's text names one open invoice, by its number or its reference, and the amount is exactly what it still owes. The list opens before anything is written; take the tick off what you do not want and confirm. A match that fails is named with its reason, the others stay done, and **Try again** sends only what is left.
 3. Money in from a customer with no invoice yet: tap the movement, then **Not an invoice** and **No invoice yet: a customer's payment**, choose the **Customer** and tap **Record the payment**. The movement then reads as that customer's payment, to assign in Invoices.
 4. A customer's payment waiting to be assigned: tap it, then **Open Invoices** to assign it under **To do** to one invoice or several, **Match to an invoice** to settle one invoice here, or **Take back** when it is not this customer's money.
@@ -1824,7 +1824,10 @@ Open the item in **Stock → Items** (this needs the *What an item is made of* f
 
 **Good to know**
 
-- Selling such an item does not take its components out of stock yet.
+- Selling such an item takes its components out of stock: at the till, on an invoice, with a delivery, or when a charge is confirmed. What the day of the sale says it is made of counts. Expiring first leaves first.
+- If one component runs short, nothing is sold and nothing leaves the stock. The message names the component.
+- A return brings back what left at the sale. If you changed the components since, that makes no difference: the old ones come back.
+- The item itself is never received, counted or moved. Do that with its components.
 - Saved components are never overwritten: each save is a new list that counts from its day.
 - Changing the components needs the right to manage services or the right to manage the stock. Whoever may only see the stock reads the card, without the button.
 - When somebody else saved the components meanwhile, what you typed stays in the form. **Read the components anew** shows theirs.

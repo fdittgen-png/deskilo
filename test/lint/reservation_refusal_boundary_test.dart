@@ -26,6 +26,7 @@ void main() {
     expect(_imports(value).toList(), [
       '../../../core/codes/dk_code.dart', // pure constants (#4417)
       '../../../core/codes/pg_code.dart', // pure constants (#4417)
+      '../../../core/failure/app_failure.dart', // plain Dart: the name every refusal a feature has read goes by
       'refusal_detail_from_json.dart', // the DETAIL reader (#4841)
     ]);
     final detail = File(

@@ -122,6 +122,9 @@ class DemoStockReceivingCommands implements StockReceivingCommands {
     for (var i = 0; i < allocations.length; i++) {
       planned.add(await _plan(receipt, order, running, i, allocations[i]));
     }
+    for (final p in planned) {
+      _ledger.core.refuseComposed(p.itemId);
+    }
     await _checkPieces(planned, allocations);
     // booked on the ledger the Stock screen reads: one movement per part, from the supplier
     final written = <ReceiptAllocation>[];

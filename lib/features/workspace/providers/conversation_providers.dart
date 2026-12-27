@@ -27,6 +27,7 @@ Future<List<Conversation>> conversations(Ref ref) async {
     () => repository.fetchConversations(
           workspaceId,
         ),
+    source: conversationsProvider.name,
   );
 }
 
@@ -77,6 +78,7 @@ Future<List<MemberNote>> conversationMessages(
       () => ref
           .watch(workspaceRepositoryProvider)
           .fetchConversationMessages(conversationId),
+      source: conversationMessagesProvider.name,
     );
 
 /// The roster of one conversation.
@@ -91,6 +93,7 @@ Future<List<ConversationParticipant>> conversationParticipants(
       () => ref
           .watch(workspaceRepositoryProvider)
           .fetchParticipants(conversationId),
+      source: conversationParticipantsProvider.name,
     );
 
 /// Full-text search over messages I can see (#687).
@@ -112,5 +115,6 @@ Future<List<MemberNote>> messageSearch(Ref ref, String query) async {
           workspaceId,
           query,
         ),
+    source: messageSearchProvider.name,
   );
 }

@@ -90,10 +90,10 @@ final sessionClientSearchProvider = FutureProvider.autoDispose.family<List<Sessi
 /// two weeks hid the classes made for the weeks after).
 final upcomingSessionsProvider = FutureProvider.autoDispose.family<List<BookableSession>, String>((ref, workspaceId) async {
   final now = ref.watch(clockProvider).now();
+  // Asked before the wait: the page may be left while the weeks are read.
+  final port = ref.watch(sessionBookingPortProvider);
   final weeks = await ref.watch(sessionWeeksAheadProvider(workspaceId).future);
-  return ref
-      .watch(sessionBookingPortProvider)
-      .upcoming(workspaceId, from: now, to: now.add(Duration(days: 7 * weeks)));
+  return port.upcoming(workspaceId, from: now, to: now.add(Duration(days: 7 * weeks)));
 });
 
 /// The bookings of a member of a business.

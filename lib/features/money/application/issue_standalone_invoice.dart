@@ -14,11 +14,13 @@ import '../../../core/codes/dk_code.dart';
 import '../../../core/data/app_failure_from.dart';
 import '../../../core/data/server_error.dart';
 import '../../../core/failure/app_failure.dart';
+import '../../../core/trace/named_component.dart';
 import '../../../core/trace/trace_logger.dart';
 import '../domain/command_receipt.dart';
 import '../domain/invoice_queries.dart';
 import '../domain/previewed_document.dart';
 import '../domain/standalone_invoice.dart';
+import '../domain/standalone_missing.dart' show standaloneLineMissing;
 
 /// What the person confirmed. Immutable, so a look concerns this attempt only.
 final class StandaloneIssueAttempt {
@@ -101,10 +103,14 @@ class StandaloneIssuance {
 
 /// The facts the server named when it refused a draft (`DKI01`, its detail:
 /// stable keys such as `line_1_quantity`, `due_on`, `draft_stale`); empty for
-/// any other failure.
+/// any other failure. A line refused for a component of its item names it behind the fact
+/// (`line_1_stock_not_enough:Milk`).
 List<String> standaloneRefusalKeys(Object error) {
   final details = serverErrorDetails(error);
-  return serverErrorCode(error) == DkCode.dki01 && details != null && details.isNotEmpty
-      ? details.split(',')
-      : const [];
+  if (serverErrorCode(error) != DkCode.dki01 || details == null || details.isEmpty) return const [];
+  final component = namedComponentOf(error);
+  return [
+    for (final key in details.split(','))
+      if (component != null && standaloneLineMissing(key) != null) '$key:$component' else key,
+  ];
 }

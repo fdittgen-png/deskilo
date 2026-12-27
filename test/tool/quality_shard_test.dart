@@ -116,9 +116,18 @@ void main() {
       // Groups of UX files run beside the lighter shards, by path prefix; a
       // new one follows its prefix and every other walk stays in UX.
       expect(shardOf('test/ux/desk_guard_money_pages_test.dart'), moneyShard);
-      expect(shardOf('test/ux/desk_guard_money_pages_99_test.dart'), moneyShard);
-      expect(shardOf('test/ux/desk_guard_rest_pages_7_test.dart'), reservationsShard);
-      expect(shardOf('test/ux/desk_guard_settings_pages_test.dart'), reservationsShard);
+      expect(
+        shardOf('test/ux/desk_guard_money_pages_99_test.dart'),
+        moneyShard,
+      );
+      expect(
+        shardOf('test/ux/desk_guard_rest_pages_7_test.dart'),
+        reservationsShard,
+      );
+      expect(
+        shardOf('test/ux/desk_guard_settings_pages_test.dart'),
+        reservationsShard,
+      );
       expect(shardOf('test/ux/desk_guard_more_pages_2_test.dart'), gate2Shard);
       expect(shardOf('test/ux/role_walk_new_test.dart'), moneyShard);
       expect(shardOf('test/ux/demo_new_walk_test.dart'), money2Shard);
@@ -131,7 +140,10 @@ void main() {
       expect(shardOf('test/features/money/m_test.dart'), moneyShard);
       expect(shardOf('test/features/money/n_test.dart'), money2Shard);
       expect(shardOf('test/features/money/sub/z_test.dart'), money2Shard);
-      expect(shardOf('test/features/reservations/a_test.dart'), reservationsShard);
+      expect(
+        shardOf('test/features/reservations/a_test.dart'),
+        reservationsShard,
+      );
       expect(
         shardOf('test/features/workspace/domain/a_test.dart'),
         workspaceShard,
@@ -145,7 +157,9 @@ void main() {
       expect(shardOf('test/core/demo/demo_l_test.dart'), gateShard);
       expect(shardOf('test/core/demo/demo_m_test.dart'), workspaceShard);
       expect(shardOf('test/core/demo/demo_r_test.dart'), workspaceShard);
-      expect(shardOf('test/core/demo/demo_s_test.dart'), coreShard);
+      expect(shardOf('test/core/demo/demo_s_test.dart'), reservationsShard);
+      expect(shardOf('test/core/demo/demo_stopped_test.dart'), reservationsShard);
+      expect(shardOf('test/core/demo/demo_studio_a_test.dart'), coreShard);
       expect(shardOf('test/core/demo/demo_z_test.dart'), coreShard);
       expect(shardOf('test/core/demo/task_walks_test.dart'), coreShard);
       expect(shardOf('test/core/demo_extra/a_test.dart'), coreShard);
@@ -153,8 +167,14 @@ void main() {
       // The heaviest core folders run where there was room, by measured
       // weight: a11y and the shell in reservations, the desk measures in UX.
       expect(shardOf('test/a11y/a_test.dart'), reservationsShard);
-      expect(shardOf('test/a11y/responsive_matrix_test.dart'), reservationsShard);
-      expect(shardOf('test/app/shell/desk_place_names_test.dart'), reservationsShard);
+      expect(
+        shardOf('test/a11y/responsive_matrix_test.dart'),
+        reservationsShard,
+      );
+      expect(
+        shardOf('test/app/shell/desk_place_names_test.dart'),
+        reservationsShard,
+      );
       expect(shardOf('test/app/shell/sub/a_test.dart'), reservationsShard);
       expect(shardOf('test/app/desk_measures_test.dart'), gate2Shard);
       expect(shardOf('test/app/shell_extra/a_test.dart'), coreShard);
@@ -443,8 +463,7 @@ void main() {
         // A skipped shard's job runs no tests: no stream, exit file missing.
         final r = runs
             ? envelope(id, lcovFile: false, scope: scope)
-            : envelope(id, exit: 1, lcovFile: false, scope: scope,
-                stream: '');
+            : envelope(id, exit: 1, lcovFile: false, scope: scope, stream: '');
         expect(r.exitCode, 0, reason: '${r.stdout}${r.stderr}');
       }
       final skipped = jsonDecode(
@@ -474,8 +493,10 @@ void main() {
       );
       expect(plan(scope: 'nonsense').exitCode, 1);
       expect(envelope(restShard, scope: 'nonsense').exitCode, 1);
-      expect(_dart(['in-scope', '--shard', 'nope', '--scope', 'full']).exitCode,
-          1);
+      expect(
+        _dart(['in-scope', '--shard', 'nope', '--scope', 'full']).exitCode,
+        1,
+      );
     });
 
     test('usage errors exit 2', () {

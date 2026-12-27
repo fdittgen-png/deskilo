@@ -893,7 +893,7 @@ Jede Bewegung eines importierten Kontoauszugs wartet, bis eine Person sagt, was 
 
 **Schritte**
 
-1. Öffnen Sie [Kontoauszüge](app:/money/bank) und tippen Sie auf einen Auszug: Seine Bewegungen stehen unter **2 · Bewegungen zuordnen**.
+1. Öffnen Sie [Kontoauszüge](app:/money/bank) und tippen Sie auf einen Auszug: Seine Bewegungen stehen unter **2 · Bewegungen zuordnen**. Die Aufgabe **17 Kontobewegungen zuordnen** unter **Zu erledigen** und **Zuzuordnende Bankbuchungen** in der Buchhaltung führen direkt zu dieser Arbeit: Hat nur ein Auszug offene Bewegungen, öffnet er sich mit ihnen zuoberst, die erledigten stehen darunter. Haben mehrere welche, stehen diese Auszüge zuerst, jeder mit der Zahl der offenen Bewegungen.
 2. Geldeingang: Tippen Sie auf die Bewegung und wählen Sie die Rechnung, die sie bezahlt. Die wahrscheinlichen stehen zuerst, jede mit ihrem Grund: *Betrag gleich, Nummer im Text, 2 Tage Abstand*. **Zahlung prüfen** öffnet sich und zeigt je Rechnung, was offen ist, was diese Zahlung deckt und was noch offen bleibt. Prüfen Sie es und tippen Sie auf die Schaltfläche, die den Betrag nennt, etwa **150,00 € für 2 Rechnungen bestätigen**. Ergeben Rechnungen zusammen genau den eingegangenen Betrag, sind sie schon gewählt. Ist sich DesKilo bei Bewegungen sicher, nennt eine Schaltfläche sie mit ihrer Summe, etwa **Die 3 sicheren Zuordnungen bestätigen · 1.234,00 €**. Sicher heißt: Der Text der Bank nennt eine offene Rechnung mit ihrer Nummer oder Referenz, und der Betrag ist genau das, was sie noch schuldet. Bevor etwas geschrieben wird, öffnet sich die Liste; nehmen Sie den Haken weg, wo Sie nicht zustimmen, und bestätigen Sie. Eine Zuordnung, die nicht gelingt, wird mit ihrem Grund genannt, die anderen bleiben erledigt, und **Erneut versuchen** sendet nur den Rest.
 3. Geldeingang eines Kunden ohne Rechnung: Tippen Sie auf die Bewegung, dann auf **Keine Rechnung** und **Noch keine Rechnung: Zahlung eines Kunden**, wählen Sie den **Kunden** und tippen Sie auf **Zahlung erfassen**. Die Bewegung gilt dann als Zahlung dieses Kunden, in Rechnungen zuzuordnen.
 4. Eine Zahlung eines Kunden, die auf ihre Zuordnung wartet: Tippen Sie darauf, dann auf **Rechnungen öffnen**, um sie unter **Zu tun** einer oder mehreren Rechnungen zuzuordnen, auf **Mit einer Rechnung abgleichen**, um hier eine Rechnung zu begleichen, oder auf **Zurücknehmen**, wenn es nicht das Geld dieses Kunden ist.
@@ -1824,7 +1824,10 @@ Sie verkaufen etwas, das Sie selbst zusammenstellen, ein Gericht oder ein Gesche
 
 **Gut zu wissen**
 
-- Der Verkauf eines solchen Artikels nimmt seine Bestandteile noch nicht aus dem Bestand.
+- Verkaufen Sie einen solchen Artikel, gehen seine Bestandteile aus dem Bestand: an der Kasse, auf einer Rechnung, bei einer Lieferung oder wenn eine Buchung bestätigt wird. Es gelten die Bestandteile vom Tag des Verkaufs. Was zuerst abläuft, geht zuerst.
+- Reicht ein Bestandteil nicht, wird nichts verkauft und nichts entnommen. Die Meldung nennt den Bestandteil.
+- Eine Rückgabe bringt zurück, was beim Verkauf entnommen wurde, auch wenn Sie die Bestandteile inzwischen geändert haben.
+- Der Artikel selbst wird nie angenommen, gezählt oder umgelagert. Das tun Sie mit seinen Bestandteilen.
 - Gespeicherte Bestandteile werden nie überschrieben: Jedes Speichern ergibt eine neue Liste, die ab ihrem Tag gilt.
 - Die Bestandteile zu ändern braucht das Recht, Leistungen zu verwalten, oder das Recht, das Lager zu verwalten. Wer das Lager nur sehen darf, liest die Karte ohne die Schaltfläche.
 - Hat jemand anderes die Bestandteile inzwischen gespeichert, bleiben Ihre Eingaben im Formular stehen. **Bestandteile neu lesen** zeigt die gespeicherten.

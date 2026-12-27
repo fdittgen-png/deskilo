@@ -6,26 +6,48 @@
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../trace/trace_report.dart';
+import 'released_call.dart';
 
+/// Sends error reports to one installation. An installation that has not taken
+/// the update knows no name of what failed: it gets the report without it.
 class SupabaseTraceReportSink implements TraceReportSink {
-  const SupabaseTraceReportSink(this._client);
+  SupabaseTraceReportSink(this._client);
+
+  static const _function = 'submit_trace_report_v1';
 
   final SupabaseClient _client;
 
+  /// Set once the installation refused the name, so it is asked only once.
+  bool _takesNoName = false;
+
   @override
-  Future<TraceReportAnswer> submit(TraceReport report) async =>
+  Future<TraceReportAnswer> submit(TraceReport report) async {
+    final released = {
+      'p_device_id': report.deviceId,
+      'p_app_version': report.appVersion,
+      'p_schema_version': report.schemaVersion,
+      'p_platform': report.platform,
+      'p_failure_type': report.failureType,
+      'p_failure_code': report.failureCode,
+      'p_stack': report.stack,
+    };
+    final source = report.source;
+    // A report without a name is the call every installation knows.
+    if (source == null || _takesNoName) return _send(released);
+    return callOrReleased(
+      _client,
+      function: _function,
+      call: () => _send({...released, 'p_source': source}),
+      released: () {
+        _takesNoName = true;
+        return _send(released);
+      },
+    );
+  }
+
+  /// One call, its answer read.
+  Future<TraceReportAnswer> _send(Map<String, Object?> params) async =>
       TraceReportAnswer.fromWire(
-        await _client.rpc<Object?>(
-          'submit_trace_report_v1',
-          params: {
-            'p_device_id': report.deviceId,
-            'p_app_version': report.appVersion,
-            'p_schema_version': report.schemaVersion,
-            'p_platform': report.platform,
-            'p_failure_type': report.failureType,
-            'p_failure_code': report.failureCode,
-            'p_stack': report.stack,
-          },
-        ),
+        await _client.rpc<Object?>(_function, params: params),
       );
 }

@@ -29,6 +29,7 @@ String _probeEnglish(DoctorProbe probe) => switch (probe) {
   DoctorProbe.schema => 'Schema',
   DoctorProbe.security => 'Security',
   DoctorProbe.policies => 'Policies',
+  DoctorProbe.grants => 'Read and write rights',
   DoctorProbe.storage => 'Storage scoping',
   DoctorProbe.hardening => 'Hardening',
   DoctorProbe.roles => 'Installation roles',
@@ -49,6 +50,53 @@ const String _appUrlFix =
 /// #3904 — a sign-in warning's detail: the value as reported, and the fix.
 String _authFix(List<Object> facts) =>
     'is  ${facts[0]}${_pad}Fix: ${facts[1]}';
+
+/// The title and detail of a finding about the app address of the functions:
+/// it is missing, or it names another app. [names] are the functions.
+({String title, String detail}) _appUrlEnglish(
+  DoctorWords words,
+  Object names,
+) => words == DoctorWords.appUrlMissing
+    ? (
+        title: 'The functions that link back to the app have no app address',
+        detail: '$names$_appUrlFix',
+      )
+    : (
+        title: "The app address of the functions is not this instance's web base",
+        detail: '$names$_appUrlFix',
+      );
+
+/// The title and detail of a finding about the read and write rights; [f] is
+/// a [GrantCheck] and what it found.
+({String title, String detail}) _grantsEnglish(List<Object> f) =>
+    switch (f[0] as GrantCheck) {
+      GrantCheck.skipped => (
+        title: 'Read and write rights not checked',
+        detail:
+            'the expected list is empty — assets/instance/grants.txt was not '
+            'read, so the rights cannot be compared',
+      ),
+      GrantCheck.unanswered => (
+        title: 'The read and write rights were not answered',
+        detail: 'the server named no right at all, so nothing is known about them',
+      ),
+      GrantCheck.match => (
+        title: 'Read and write rights match the migrations',
+        detail: '${f[1]} rights, exactly those the migrations give',
+      ),
+      GrantCheck.missing => (
+        title: 'A read or write right is missing',
+        detail:
+            '${f[1]}${_pad}The migrations give it and this server lacks it: a '
+            'page that needs it is refused. A new migration gives it again.',
+      ),
+      GrantCheck.additional => (
+        title: 'A read or write right no migration gives',
+        detail:
+            '${f[1]}${_pad}No other installation has it. Write the migration '
+            'that gives it, or take it back.',
+      ),
+    };
 
 /// The title and detail of a typed [finding].
 ({String title, String detail}) doctorEnglish(DoctorFinding finding) {
@@ -90,6 +138,7 @@ String _authFix(List<Object> facts) =>
       detail:
           '${n(0)} policies, exactly the set the migrations create',
     ),
+    DoctorWords.grants => _grantsEnglish(f),
     DoctorWords.storageScoped => (
       title: 'Storage reads are scoped',
       detail:
@@ -156,14 +205,8 @@ String _authFix(List<Object> facts) =>
           '${s(0)}${_pad}Fix: dart run tool/instance.dart push --ref <ref>, '
           'or set push_config to this project.',
     ),
-    DoctorWords.appUrlMissing => (
-      title: 'The functions that link back to the app have no app address',
-      detail: '${s(0)}$_appUrlFix',
-    ),
-    DoctorWords.appUrlForeign => (
-      title: "The app address of the functions is not this instance's web base",
-      detail: '${s(0)}$_appUrlFix',
-    ),
+    DoctorWords.appUrlMissing ||
+    DoctorWords.appUrlForeign => _appUrlEnglish(finding.words!, f[0]),
     DoctorWords.authBaseline => (
       title: 'Sign-in baseline',
       detail:

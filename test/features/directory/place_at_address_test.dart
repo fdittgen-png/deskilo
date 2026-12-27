@@ -47,7 +47,32 @@ class _Discovery implements PublicDiscoveryRepository {
   }
 }
 
+/// An installation that refuses to say where the list of the others is: only
+/// [own] can be asked.
+class _OwnOnly extends _Discovery {
+  _OwnOnly(this.own, Map<String, Set<String>> published)
+    : super(const [], published);
+  final DirectorySource own;
+
+  @override
+  Future<DirectorySourcesPage> sources({int page = 0}) async =>
+      DirectorySourcesPage([own], ownOnly: true, more: false);
+}
+
 void main() {
+  test('while only the own installation can be asked, its place opens and a '
+      'place of another one is not called gone', () async {
+    const own = DirectorySource('https://home.example', 'home-key');
+    final discovery = _OwnOnly(own, {
+      own.origin: {'w1'},
+    });
+    expect((await readPlaceAtAddress(discovery, own.origin, 'w1')).place, isNotNull);
+    await expectLater(
+      readPlaceAtAddress(discovery, 'https://far.example', 'w9'),
+      throwsA(isA<OtherSourcesUnread>()),
+    );
+  });
+
   const home = DirectorySource('https://home.example', 'home-key');
   const far = DirectorySource('https://far.example', 'far-key');
 

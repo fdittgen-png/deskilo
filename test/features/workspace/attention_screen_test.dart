@@ -428,7 +428,7 @@ void main() {
       AttentionAction.reviewSettlements: '/payment-config',
       AttentionAction.takeOverInvoices: '/money/purchases',
       AttentionAction.reviewEInvoices: '/einvoice-config',
-      AttentionAction.matchBankLines: '/money/bank',
+      AttentionAction.matchBankLines: '/money/bank?match=1',
       AttentionAction.fileVatReturns: '/vat-declarations',
       AttentionAction.reconnectAccounting: '/money/accounting',
       AttentionAction.reorderStock: '/stock/reorder',

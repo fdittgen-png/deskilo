@@ -633,7 +633,7 @@ You open a space and are not sure what to do first. The **Get started** card nam
 
 **Audience:** Owner
 
-The setup guide leads your business to its first goal: the first invoice, the first booking or the first membership fee. At most two steps stand before it. Everything else can wait.
+The setup guide leads your business to its first goal, for example the first invoice, the first booking or the first quote. At most two steps stand before it. Everything else can wait.
 
 <p><img src="images/user-start-guide-goal.en.b52c27427.jpg" width="280"></p>
 
@@ -642,21 +642,40 @@ The setup guide leads your business to its first goal: the first invoice, the fi
 **Steps**
 
 1. Create or open your business in the app.
-2. Open **Workspace setup** > **Configure workspace**. The heading names your first goal, and under it stands how far you are: "0 of 2 done".
+2. Open **Workspace setup** > **Configure workspace**. The heading names your first goal, and under it stands, for a goal with steps, how far you are: "0 of 2 done".
 3. The next step stands on a card. Tap **Continue**, fill in the page and save.
 4. Where the card shows **Usual values**, the app has chosen what most businesses of your kind take. Tap **Keep** to say yes, or **Change** to set your own.
 5. Do the other step of the goal. The line now says "1 of 2 done".
-6. When the card says **You can take your first booking.** or the same about your invoice or your fee, tap its button: it opens a new invoice, the calendar, the plan or the fees.
+6. When the card says **You can take your first booking.** or the same about another goal, tap its button. It opens the page where you do it: a new invoice, a new quote, the calendar, the plan, the fees or the page where time is recorded.
 
-The guide also says whether that first booking or invoice is really possible. A sentence such as **You can take your first booking.** means that DesKilo has just checked it. Otherwise the guide names the one thing that is missing, for example **Every class is full.**, with the button to the page where you put it right. **Could not be checked** means that nobody knows at the moment, so it is not a yes: tap **Try again**. The same line stands on the overview and under **Check and go live**.
+**Ready** means that the first thing can really be done now. A sentence such as **You can take your first booking.** stands there only when DesKilo has just checked it. Otherwise the guide names the one thing that is missing, for example **Every class is full.**, with the button to the page where you put it right. **Could not be checked** means that nobody knows at the moment, so it is not a yes: tap **Try again**. The same line stands on the overview and under **Check and go live**.
 
-*The first goal of each kind of business*
+**Choose another first goal**
 
-| Kind of business | First goal | Its steps |
+The kind of your business only suggests a goal. You decide.
+
+1. In the setup guide, go to the card **What do you want to do first?** and tap **Change**. The card is missing where there is no other goal to choose, and once the suggested goal is reached.
+2. Mark a goal. **Suggested** stands under the one that is usual for your kind of business.
+3. Tap **Start with this**. The guide now leads to this goal.
+
+The list holds the goals whose function is on. Choosing a goal switches no function on. Two goals need a function that not every business has:
+
+- **Send your first quote** needs **Customer quotes**. Its step is **Legal identity**, and there must be a customer.
+- **Record your first time** needs **Members' time**. It has no step; there must be a project that is open.
+
+A freelancer and a service business find these two directly after the invoice.
+
+Your choice is also a setting: **Settings values** > **Business** > **What to do first**. There you can go back to **What suits the kind of business** or take **No goal any more**.
+
+When your goal is reached, a card says so, for example **Your first quote is sent.**, and offers the next one. Tap **Next: Send your first invoice** to go on, or **Nothing more** for a guide without a goal. Nothing opens by itself.
+
+*The goal the app suggests for each kind of business*
+
+| Kind of business | Suggested goal | Its steps |
 |---|---|---|
-| **Coworking space** | Take the first booking | **Places on the plan** · **Prices and plans** |
-| **Studio** | Take the first booking | **Classes and appointments** · **Weekly timetable** |
-| **Practice** · **Salon** | Take the first booking | **Classes and appointments** · **Teachers and their hours** |
+| **Coworking space** | Take your first booking of a place | **Places on the plan** · **Prices and plans** |
+| **Studio** | Take your first class booking | **Classes and appointments** · **Weekly timetable** |
+| **Practice** · **Salon** | Take your first appointment | **Classes and appointments** · **Teachers and their hours** |
 | **Shop** · **Freelancer** · **Service business** | Send your first invoice | **Legal identity** · **How you get paid** |
 | **Association** | Charge the first membership fee | **Prices and plans** · **Invite members** |
 
@@ -665,7 +684,7 @@ The guide also says whether that first booking or invoice is really possible. A 
 - A step that waits for another one says which. If a function is off, its steps fall away and the next goal that fits your business takes its place.
 - **Later** holds the steps that can wait, **Done** the ones that are finished. Both are folded; the number behind the name says how many there are.
 - After **Keep**, **Undo** takes your yes back until you close the app.
-- Once the goal is reached, the heading goes. The steps under **Later** stay for whenever you need them.
+- Once the goal is reached, its heading goes. The steps under **Later** stay for whenever you need them.
 - Opening a step does not finish it. What you save does.
 - Below the list, **What your business does** changes the functions you use, and **Check and go live** shows what is ready, what is still open and what is public. **Advanced settings** is folded under them.
 - On a phone, a bar at the foot leads back to the guide and on to the next step. In a wide window, the list stays beside the page of the step.
@@ -2579,7 +2598,8 @@ You want to know what the app sends when something goes wrong, or to stop it.
 **Good to know**
 
 - A report goes only to the installation you are signed in to, never to another company. Its operator reads it; the businesses you belong to do not.
-- It says which app version, platform and kind of error, and where in the app it happened. It never carries what you typed, the error's own text, an e-mail address, a name or a key.
+- It says which app version, platform and kind of error, where in the app it happened, and the name the program itself gives the part that failed. It never carries what you typed, the error's own text, an e-mail address, a person's name or a key.
+- A refusal the app expects, such as a place that is already taken, is no error and is not sent.
 - Each person sends at most a set number of reports an hour, a report has a size limit, and the installation deletes reports after a set number of days. The operator sets all three.
 - Off, nothing leaves the device: the error stays in this device's own log. An assistant connected to your account never sends a report.
 - Where a business turns on **Form timings**, the same switch also lets the app send how long each form took to show and what it waited for: the form's address pattern, the names of what it loaded and how long each part took. Never an id, a typed value, an e-mail address or a name; the installation cleans them again before keeping them. Off, no timing leaves the device.
@@ -3550,7 +3570,7 @@ Each movement of an imported statement waits until a person says what it is. A s
 
 **Steps**
 
-1. Open [Bank statements](https://fdittgen-png.github.io/deskilo/#/money/bank) and tap a statement: its movements are listed under **2 · Map the movements**.
+1. Open [Bank statements](https://fdittgen-png.github.io/deskilo/#/money/bank) and tap a statement: its movements are listed under **2 · Map the movements**. The task **Match 17 bank movements** under **Needs attention**, and **Bank lines to match** in the books, take you straight to this work: when only one statement has movements to do, it opens with them on top and the done ones below. When several have some, those statements come first, each with its number to do.
 2. Money in: tap the movement and pick the invoice it pays. The likely ones come first, each with its reason: *Amount equal, number in the text, 2 days apart*. **Review the payment** opens and shows, for each invoice, what is open, what this payment covers and what is still due. Check it and tap the button that names the amount, such as **Confirm €150.00 for 2 invoices**. When some invoices add up to exactly the amount received, they are already chosen. When DesKilo is sure of some movements, one button names them with their total, such as **Confirm the 3 sure matches · €1,234.00**. Sure means: the bank's text names one open invoice, by its number or its reference, and the amount is exactly what it still owes. The list opens before anything is written; take the tick off what you do not want and confirm. A match that fails is named with its reason, the others stay done, and **Try again** sends only what is left.
 3. Money in from a customer with no invoice yet: tap the movement, then **Not an invoice** and **No invoice yet: a customer's payment**, choose the **Customer** and tap **Record the payment**. The movement then reads as that customer's payment, to assign in Invoices.
 4. A customer's payment waiting to be assigned: tap it, then **Open Invoices** to assign it under **To do** to one invoice or several, **Match to an invoice** to settle one invoice here, or **Take back** when it is not this customer's money.
@@ -4481,7 +4501,10 @@ Open the item in **Stock → Items** (this needs the *What an item is made of* f
 
 **Good to know**
 
-- Selling such an item does not take its components out of stock yet.
+- Selling such an item takes its components out of stock: at the till, on an invoice, with a delivery, or when a charge is confirmed. What the day of the sale says it is made of counts. Expiring first leaves first.
+- If one component runs short, nothing is sold and nothing leaves the stock. The message names the component.
+- A return brings back what left at the sale. If you changed the components since, that makes no difference: the old ones come back.
+- The item itself is never received, counted or moved. Do that with its components.
 - Saved components are never overwritten: each save is a new list that counts from its day.
 - Changing the components needs the right to manage services or the right to manage the stock. Whoever may only see the stock reads the card, without the button.
 - When somebody else saved the components meanwhile, what you typed stays in the form. **Read the components anew** shows theirs.
@@ -10189,7 +10212,7 @@ You run the installation and want to see what went wrong in the apps signed in t
 
 **Good to know**
 
-- A report says where in the app and what kind of error, its code, the app version, the platform and the time. It never carries what a person typed, an e-mail address, a name or a key.
+- A report is headed by the name the program gives the part that failed; an older app sends none, and then the kind of error stands there. Below are the kind of error and where in the app it happened, the app version, the platform, the time and its code. It never carries what a person typed, an e-mail address, a person's name or a key.
 - Only the installation's operator reads them; the businesses on the installation never see them.
 - In the settings, **Error reports per person and hour**, **Largest error report** and **Error reports kept for** set how many arrive, how large and for how long. Each person can switch reports off on their device.
 

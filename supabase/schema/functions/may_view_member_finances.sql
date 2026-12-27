@@ -11,6 +11,7 @@ AS $function$
      where m.id = p_member_id
        and (m.user_id = auth.uid()
             or public.has_permission(m.workspace_id, 'viewFinances')
-            or public.has_permission(m.workspace_id, 'issueInvoices'))
+            or public.has_permission(m.workspace_id, 'issueInvoices')
+            or (auth.uid() is null and current_setting('deskilo.billing_run', true) = m.workspace_id::text))
   );
 $function$

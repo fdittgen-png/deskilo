@@ -893,7 +893,7 @@ Cada movimiento de un extracto importado espera a que una persona diga qué es. 
 
 **Pasos**
 
-1. Abra [Extractos bancarios](app:/money/bank) y toque un extracto: sus movimientos aparecen bajo **2 · Asignar los movimientos**.
+1. Abra [Extractos bancarios](app:/money/bank) y toque un extracto: sus movimientos aparecen bajo **2 · Asignar los movimientos**. La tarea **Conciliar 17 movimientos bancarios** en **Pendiente**, y **Movimientos bancarios por conciliar** en la contabilidad, llevan directamente a este trabajo: si solo un extracto tiene movimientos pendientes, se abre con ellos arriba y los ya tratados debajo. Si varios los tienen, esos extractos aparecen primero, cada uno con su número de pendientes.
 2. Dinero recibido: toque el movimiento y elija la factura que paga. Las probables aparecen primero, cada una con su motivo: *Importe igual, número en el texto, 2 días de diferencia*. Se abre **Revisar el pago**, que muestra para cada factura lo que está pendiente, lo que cubre este pago y lo que queda. Compruébelo y toque el botón que nombra el importe, por ejemplo **Confirmar 150,00 € para 2 facturas**. Si varias facturas suman exactamente el importe recibido, ya están elegidas. Cuando DesKilo está seguro de algunos movimientos, un botón los nombra con su total, por ejemplo **Confirmar las 3 conciliaciones seguras · 1.234,00 €**. Seguro quiere decir: el texto del banco nombra una sola factura abierta, por su número o su referencia, y el importe es exactamente lo que aún debe. La lista se abre antes de escribir nada; quite la marca de lo que no quiera y confirme. Una conciliación que falla se nombra con su motivo, las demás quedan hechas y **Reintentar** envía solo lo que falta.
 3. Dinero recibido de un cliente aún sin factura: toque el movimiento, luego **No es una factura** y **Aún sin factura: pago de un cliente**, elija el **Cliente** y toque **Registrar el pago**. El movimiento se lee entonces como el pago de ese cliente, por asignar en Facturas.
 4. Un pago de cliente pendiente de asignar: tóquelo y luego **Abrir Facturas** para asignarlo en **Pendiente** a una o varias facturas, **Conciliar con una factura** para saldar aquí una factura, o **Retirar** si no es dinero de ese cliente.
@@ -1824,7 +1824,10 @@ Abra el artículo en **Stock → Artículos** (requiere la función *De qué se 
 
 **Conviene saber**
 
-- La venta de un artículo así todavía no retira sus componentes de las existencias.
+- Al vender un artículo así, sus componentes salen de las existencias: en la caja, en una factura, con una entrega o al confirmar un cargo. Valen los componentes del día de la venta. Lo que caduca antes sale antes.
+- Si falta un componente, no se vende ni se retira nada. El mensaje dice qué componente falta.
+- Una devolución repone lo que salió con la venta, aunque usted haya cambiado los componentes después.
+- El artículo en sí nunca se recibe, se cuenta ni se traslada. Hágalo con sus componentes.
 - Los componentes guardados nunca se sobrescriben: cada vez que guarda se crea una lista nueva, que rige desde su día.
 - Cambiar los componentes requiere el derecho de gestionar los servicios o el de gestionar el stock. Quien solo puede ver el stock lee la tarjeta, sin el botón.
 - Si otra persona ha guardado los componentes mientras tanto, lo que usted ha escrito sigue en el formulario. **Volver a leer los componentes** muestra los suyos.

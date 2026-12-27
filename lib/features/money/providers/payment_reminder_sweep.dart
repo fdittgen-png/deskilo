@@ -24,5 +24,6 @@ Future<int> paymentReminderSweep(Ref ref, String workspaceId) async {
     'money',
     'sweep payment reminders',
     () => ref.read(dunningRepositoryProvider).sweepPaymentReminders(workspaceId),
+    source: paymentReminderSweepProvider.name,
   );
 }
