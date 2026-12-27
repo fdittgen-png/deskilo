@@ -1,7 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'purchase.dart';
-import 'purchase_withdrawal.dart';
 
 /// Who is owed: a member who paid out of pocket, or a supplier.
 enum CreditorKind {

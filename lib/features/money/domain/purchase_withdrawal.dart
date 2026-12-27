@@ -56,6 +56,19 @@ class PurchaseWithdrawal {
   final DateTime? date;
 }
 
+/// What a document is around a withdrawal.
+extension PurchaseWithdrawalSides on PurchaseSummary {
+  /// The document the app wrote to withdraw a bill. It has the kind of a credit note, so that every sum counts it with the
+  /// sign turned, but nobody gave it and nobody can apply it.
+  bool get withdraws => withdrawal?.id == id;
+
+  /// A bill the app wrote that gave way to the supplier's invoice.
+  bool get withdrawn => withdrawal?.billId == id;
+
+  /// A credit note of a supplier: what has the kind of one and is not a withdrawal.
+  bool get isCreditNote => kind == PurchaseKind.creditNote && !withdraws;
+}
+
 /// [purchases] with every withdrawn bill marked: a table row knows only of the withdrawal it is itself, so the bill is told
 /// by the document in the same list that withdraws it.
 List<PurchaseSummary> purchasesWithWithdrawals(List<PurchaseSummary> purchases) {

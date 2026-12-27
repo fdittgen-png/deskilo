@@ -6,10 +6,10 @@ import 'package:flutter/material.dart';
 
 import '../../../core/i18n/format_controller.dart';
 import '../../../core/l10n/context_l10n.dart';
-import '../../../l10n/app_localizations.dart';
 import '../../../core/ui/form_kit.dart';
 import '../../../core/ui/inline_banner.dart';
 import '../../../core/ui/kit/status_chip.dart';
+import '../../../l10n/app_localizations.dart';
 import '../domain/session_fee_statements.dart';
 import 'session_fee_words.dart';
 
