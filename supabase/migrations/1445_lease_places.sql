@@ -418,4 +418,9 @@ end;
 $function$;
 revoke execute on function public.add_lease_term_v1(uuid, uuid, integer, text, text, integer, integer, date, uuid) from public, anon;
 
+-- Who named a place of a lease stays on it when two records of a person are joined.
+insert into public.member_column_decisions (table_name, column_name, decision, new_row_when, reason)
+values ('lease_places', 'created_by', 'stays', null, 'says who did it, not whose it is');
+select public.member_column_guards_set();
+
 select public.set_deskilo_schema_version(1445);
