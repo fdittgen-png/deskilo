@@ -1,26 +1,28 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// How the fees of the open business's payment providers are taxed.
+// How the fees of a business's payment providers are taxed.
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../workspace/providers/workspace_providers.dart';
+import '../application/provider_fee_commands.dart';
 import '../data/supabase_provider_fees.dart';
 import '../domain/provider_fees.dart';
 import 'credit_providers.dart';
 
-export '../domain/provider_fees.dart' show ProviderFeeRepository, ProviderFeeSetup;
+export '../domain/provider_fees.dart';
 
 /// Where the choices are read and written.
 final providerFeeRepositoryProvider = Provider<ProviderFeeRepository>(
   (ref) => SupabaseProviderFeeRepository(ref.watch(moneyClientProvider)),
 );
 
-/// The providers of the open business with what was chosen for them; null without an open business.
-final providerFeesProvider = FutureProvider.autoDispose<ProviderFeeSetup?>(
-  (ref) async {
-    final repository = ref.watch(providerFeeRepositoryProvider);
-    final workspaceId = await currentWorkspaceId(ref);
-    return workspaceId == null ? null : repository.fetch(workspaceId);
-  },
+/// Makes the commands of one form that opens: each form gets its own, so that a choice sent again is the same request.
+final providerFeeCommandsProvider = Provider<ProviderFeeCommands Function()>((ref) {
+  final repository = ref.watch(providerFeeRepositoryProvider);
+  return () => ProviderFeeCommands(repository);
+});
+
+/// The providers of one business with what was chosen for them.
+final providerFeesProvider = FutureProvider.autoDispose.family<ProviderFeeSetup, String>(
+  (ref, workspaceId) => ref.watch(providerFeeRepositoryProvider).fetch(workspaceId),
   name: 'providerFeesProvider',
 );

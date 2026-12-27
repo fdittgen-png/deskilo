@@ -11,8 +11,7 @@ declare
   v_kept_to date;
   v_first date;
 begin
-  if auth.uid() is null or public.mcp_is_delegated()
-     or not (public.has_permission(p_workspace_id, 'viewFinances') or public.has_permission(p_workspace_id, 'manageBilling')) then
+  if not public.accounting_reader(p_workspace_id) then
     raise exception 'you may not read the books' using errcode = 'DKN01';
   end if;
   -- a file made since the fees follow this rule counts once its days are over: one of a whole year is no reason to wait for the next

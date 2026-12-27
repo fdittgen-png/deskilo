@@ -1,8 +1,12 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
+import 'dart:convert';
+
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 
-import '../../../features/money/domain/payment_provider.dart';
-import '../../../features/money/domain/provider_fees.dart';
+import '../../codes/dk_code.dart';
+import '../../failure/app_failure.dart';
+import '../routing/demo_routing_features.dart'
+    show PaymentProvider, ProviderFeeChoice, ProviderFeeKind, ProviderFeeRepository, ProviderFeeSetup, ProviderFees;
 import 'book_period_repository.dart';
 
 /// How the fees of the providers are taxed, in memory, with the server's rules: a choice never reaches a closed period, the
@@ -61,7 +65,13 @@ class FakeProviderFeeRepository implements ProviderFeeRepository {
     if (_requests.contains(requestId)) return;
     final day = DateTime(from.year, from.month, from.day);
     final closed = _closedTo;
-    if (closed != null && !day.isAfter(closed)) throw ProviderFeeDayClosed(closed);
+    if (closed != null && !day.isAfter(closed)) {
+      throw Refusal(
+        code: DkCode.dkb08,
+        message: 'the choice reaches a closed period of the books',
+        details: jsonEncode({'day': isoDay(closed), 'what': 'fee_kind'}),
+      );
+    }
     _requests.add(requestId);
     _choices[provider.wireName] = [
       (kind: kind, from: day),

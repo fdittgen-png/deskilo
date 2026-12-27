@@ -17,7 +17,6 @@ import '../../features/money/providers/customer_quote_providers.dart';
 import '../../features/money/providers/einvoice_inbox_providers.dart';
 import '../../features/money/providers/line_price_provider.dart';
 import '../../features/money/providers/premises_lease_providers.dart';
-import '../../features/money/providers/provider_fee_providers.dart';
 import '../../features/money/providers/rental_charge_providers.dart';
 import '../../features/money/providers/room_rental_providers.dart';
 import '../../features/money/providers/sales_contribution_providers.dart';
@@ -76,7 +75,8 @@ import 'routing/demo_routing_features.dart'
         goodsOnDeliveryProvider,
         linkedInvoiceRepositoryProvider,
         partyLinkRepositoryProvider,
-        personalBillingAccessRepositoryProvider;
+        personalBillingAccessRepositoryProvider,
+        providerFeeRepositoryProvider;
 import 'routing/demo_space_stock_kit.dart' show DemoStocks;
 import 'routing/demo_space_stock_ports.dart' show demoContributionOf, demoStockSeeded, demoSupplyOf;
 import 'seed/demo_business_link_seed.dart';

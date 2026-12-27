@@ -6,6 +6,8 @@ import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 
 import 'payment_provider.dart';
 
+export 'payment_provider.dart' show PaymentProvider;
+
 /// How the fee of a provider is taxed.
 enum ProviderFeeKind {
   /// A service from abroad: the business owes the VAT and deducts it.
@@ -73,21 +75,13 @@ class ProviderFeeSetup {
   bool get allChosen => providers.every((p) => p.choices.isNotEmpty);
 }
 
-/// A choice was refused because its day lies in a closed period or before one.
-class ProviderFeeDayClosed implements Exception {
-  const ProviderFeeDayClosed(this.closedTo);
-
-  /// The last closed day; null when the server did not say it in a form this build reads.
-  final DateTime? closedTo;
-}
-
 /// Reads and writes how the fees of the providers are taxed.
 abstract interface class ProviderFeeRepository {
   /// The providers of [workspaceId] with their choices.
   Future<ProviderFeeSetup> fetch(String workspaceId);
 
-  /// Chooses [kind] for [provider] from the day [from] on. The same [requestId] is written once. Throws
-  /// [ProviderFeeDayClosed] for a day that would reach a closed period.
+  /// Chooses [kind] for [provider] from the day [from] on. The same [requestId] is written once. A day
+  /// that would reach a closed period is refused with DkCode.dkb08, whose details name the last closed day.
   Future<void> choose(
     String workspaceId, {
     required PaymentProvider provider,

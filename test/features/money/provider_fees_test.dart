@@ -6,11 +6,13 @@
 import 'dart:async';
 
 import 'package:deskilo/app/app.dart';
+import 'package:deskilo/core/codes/dk_code.dart';
+import 'package:deskilo/core/codes/pg_code.dart';
 import 'package:deskilo/core/demo/data/book_period_repository.dart';
 import 'package:deskilo/core/demo/data/book_profile_repository.dart';
 import 'package:deskilo/core/demo/data/provider_fee_repository.dart';
+import 'package:deskilo/core/failure/app_failure.dart';
 import 'package:deskilo/core/navigation/routes.dart';
-import 'package:deskilo/features/money/domain/payment_provider.dart';
 import 'package:deskilo/features/money/domain/provider_fees.dart';
 import 'package:deskilo/features/money/presentation/books/provider_fee_task.dart';
 import 'package:deskilo/features/money/providers/book_period_providers.dart';
@@ -22,7 +24,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
-import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
 import '../../helpers/mock_providers.dart';
 
@@ -39,7 +40,7 @@ class _Fees extends FakeProviderFeeRepository {
   bool loseAnswer = false;
 
   /// Thrown before anything is kept.
-  Object? refusal;
+  AppFailure? refusal;
   final requests = <String>[];
 
   @override
@@ -157,7 +158,7 @@ void main() {
   });
 
   testWidgets('without the right nothing is saved and the task stays with the reason', (tester) async {
-    final fees = _Fees()..refusal = const PostgrestException(message: 'not allowed', code: '42501');
+    final fees = _Fees()..refusal = const Refusal(message: 'not allowed', code: PgCode.insufficientPrivilege);
     await _open(tester, fees);
     await _tap(tester, 'provider-fees-stripe');
     await _tap(tester, 'provider-fee-vatFree');
@@ -204,7 +205,7 @@ void main() {
     expect((await fees.fetch('w')).firstOpenDay, DateTime(2026, 7));
     await expectLater(
       choose(ProviderFeeKind.vatFree, DateTime(2026, 6, 30), 'a'),
-      throwsA(isA<ProviderFeeDayClosed>().having((e) => e.closedTo, 'closedTo', DateTime(2026, 6, 30))),
+      throwsA(isA<Refusal>().having((e) => e.code, 'code', DkCode.dkb08).having((e) => e.details, 'day', contains('2026-06-30'))),
     );
     await choose(ProviderFeeKind.vatFree, DateTime(2026, 7), 'b');
     await choose(ProviderFeeKind.vatOnInvoice, DateTime(2026, 7), 'b');

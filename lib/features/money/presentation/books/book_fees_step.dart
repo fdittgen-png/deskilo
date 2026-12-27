@@ -6,14 +6,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/help/help_anchors_money.dart';
-import '../../../../core/help/help_dot.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/ui/adaptive/task_surface.dart';
 import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/form_kit.dart';
+import '../../../../core/ui/help_row.dart';
 import '../../../../core/ui/inline_banner.dart';
 import '../../../../core/ui/kit/status_chip.dart';
-import '../../domain/provider_fees.dart';
 import '../../providers/provider_fee_providers.dart';
 import '../payment_provider_labels.dart';
 import 'provider_fee_task.dart';
@@ -30,14 +30,19 @@ class BookFeesStep extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
-    return AsyncReadBody<ProviderFeeSetup?>(
-      value: ref.watch(providerFeesProvider),
-      onRetry: () => ref.invalidate(providerFeesProvider),
+    return AsyncReadBody<ProviderFeeSetup>(
+      value: ref.watch(providerFeesProvider(workspaceId)),
+      onRetry: () => ref.invalidate(providerFeesProvider(workspaceId)),
       retryKey: const ValueKey('provider-fees-retry'),
       data: (setup) => ListView(
         children: [
-          HelpDotTitle(l10n.booksStepFees, l10n.booksStepFees, anchor: MoneyHelpAnchor.moneyProviderFees),
-          if (setup == null || setup.providers.isEmpty)
+          HelpRow(
+            title: l10n.booksStepFees,
+            topic: l10n.booksStepFees,
+            anchor: MoneyHelpAnchor.moneyProviderFees,
+            contentPadding: EdgeInsets.zero,
+          ),
+          if (setup.providers.isEmpty)
             Text(l10n.providerFeesNone, key: const ValueKey('provider-fees-none'))
           else ...[
             Text(l10n.providerFeesIntro),
@@ -94,12 +99,16 @@ class _ProviderLine extends StatelessWidget {
       // a provider this build does not know is shown, and changed in a newer one
       onTap: provider == null
           ? null
-          : () => ProviderFeeTask(
-              workspaceId: workspaceId,
-              provider: provider,
-              choices: fees.choices,
-              firstOpenDay: setup.firstOpenDay,
-            ).open(context),
+          : () => showTask<bool>(
+              context,
+              size: TaskSize.standard,
+              builder: (_) => ProviderFeeTask(
+                workspaceId: workspaceId,
+                provider: provider,
+                choices: fees.choices,
+                firstOpenDay: setup.firstOpenDay,
+              ),
+            ),
     );
   }
 }

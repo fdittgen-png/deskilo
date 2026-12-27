@@ -120,7 +120,7 @@
   },
   "periodCheckFeeOtherCurrency": "{provider} kept {amount} in fees. They are not in the books, because the books are kept in another currency.",
   "@periodCheckFeeOtherCurrency": {
-    "description": "a line of the check: fees in another currency are not posted",
+    "description": "a line of the check: fees in another currency are not posted; the amount arrives formatted with its currency",
     "placeholders": {
       "provider": {
         "type": "String"
@@ -132,7 +132,7 @@
   },
   "periodCheckFeeKindMissing": "{provider}: how its fees are taxed is not chosen yet. {amount} is posted as a service from abroad.",
   "@periodCheckFeeKindMissing": {
-    "description": "a line of the check: a provider without a choice",
+    "description": "a line of the check: a provider without a choice; the amount arrives formatted with its currency",
     "placeholders": {
       "provider": {
         "type": "String"
@@ -144,7 +144,7 @@
   },
   "periodCheckFeeVatToCheck": "Fees for services from abroad on days without VAT: {amount}. To be checked with your accountant.",
   "@periodCheckFeeVatToCheck": {
-    "description": "a line of the check: the app does not say whether VAT is owed",
+    "description": "a line of the check: the app does not say whether VAT is owed; the amount arrives formatted with its currency",
     "placeholders": {
       "amount": {
         "type": "String"

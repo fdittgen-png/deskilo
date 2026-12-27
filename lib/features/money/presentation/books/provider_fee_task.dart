@@ -6,18 +6,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/help/help_anchors_money.dart';
-import '../../../../core/help/help_dot.dart';
 import '../../../../core/i18n/format_controller.dart';
-import '../../../../core/ids/request_id.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/realtime/saved_to.dart';
-import '../../../../core/ui/adaptive/task_surface.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/form_choice_controls.dart';
 import '../../../../core/ui/form_kit.dart';
+import '../../../../core/ui/help_row.dart';
 import '../../../../l10n/app_localizations.dart';
-import '../../domain/payment_provider.dart';
-import '../../domain/provider_fees.dart';
 import '../../providers/provider_fee_providers.dart';
 import '../payment_provider_labels.dart';
 
@@ -36,7 +32,7 @@ String _effectOf(AppLocalizations l10n, ProviderFeeKind kind) => switch (kind) {
   ProviderFeeKind.vatFree => l10n.providerFeeVatFreeEffect,
 };
 
-/// The choice for [provider] as a task; it answers true when it was saved.
+/// The choice for [provider] as a task, beside the page at the desk and a sheet on a phone; it closes with true when saved.
 class ProviderFeeTask extends ConsumerStatefulWidget {
   const ProviderFeeTask({
     super.key,
@@ -55,10 +51,6 @@ class ProviderFeeTask extends ConsumerStatefulWidget {
   /// The day the task proposes.
   final DateTime firstOpenDay;
 
-  /// Opens the task beside the page at the desk, as a sheet on a phone.
-  Future<bool> open(BuildContext context) async =>
-      await showTask<bool>(context, size: TaskSize.standard, builder: (_) => this) ?? false;
-
   @override
   ConsumerState<ProviderFeeTask> createState() => _ProviderFeeTaskState();
 }
@@ -67,7 +59,8 @@ class _ProviderFeeTaskState extends ConsumerState<ProviderFeeTask> {
   /// Nothing is chosen beforehand: the app does not know the provider's contract.
   late ProviderFeeKind? _kind = widget.choices.firstOrNull?.kind;
   late DateTime? _from = widget.firstOpenDay;
-  final _intent = SameIntent();
+  /// Kept for the life of the form: the same choice sent again is one request.
+  late final _commands = ref.read(providerFeeCommandsProvider)();
 
   /// Why the server refused the day; null while it did not.
   String? _dayRefused;
@@ -79,18 +72,12 @@ class _ProviderFeeTaskState extends ConsumerState<ProviderFeeTask> {
     final from = _from!;
     final saved = SavedTables(ref, const ['provider_fee_kinds']);
     _dayRefused = null;
-    try {
-      await ref.read(providerFeeRepositoryProvider).choose(
-        widget.workspaceId,
-        provider: widget.provider,
-        kind: kind,
-        from: from,
-        requestId: _intent.idFor('${kind.name} ${from.toIso8601String()}'),
-      );
-    } on ProviderFeeDayClosed catch (e) {
-      // trace-exempt: an answer about the day, told under its field
-      final closedTo = e.closedTo;
-      _dayRefused = closedTo == null ? l10n.providerFeeDayClosed : l10n.providerFeeDayClosedTo(format.date(closedTo));
+    final answer = await _commands.choose(widget.workspaceId, provider: widget.provider, kind: kind, from: from);
+    if (!answer.saved) {
+      _dayRefused = switch (answer.closedTo) {
+        null => l10n.providerFeeDayClosed,
+        final day => l10n.providerFeeDayClosedTo(format.date(day)),
+      };
       return '';
     }
     await saved.readAgain();
@@ -116,7 +103,12 @@ class _ProviderFeeTaskState extends ConsumerState<ProviderFeeTask> {
       refusedFields: () => {'from': ?_dayRefused},
       onSubmit: () => _save(name),
       builder: (context, refresh) => [
-        HelpDotTitle(l10n.providerFeeQuestion, l10n.booksStepFees, anchor: MoneyHelpAnchor.moneyProviderFees),
+        HelpRow(
+          title: l10n.providerFeeQuestion,
+          topic: l10n.booksStepFees,
+          anchor: MoneyHelpAnchor.moneyProviderFees,
+          contentPadding: EdgeInsets.zero,
+        ),
         AppRadioRows<ProviderFeeKind?>(
           key: const ValueKey('provider-fee-kinds'),
           selected: _kind,

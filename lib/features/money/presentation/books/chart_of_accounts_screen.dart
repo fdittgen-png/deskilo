@@ -204,7 +204,7 @@ class _Steps extends ConsumerWidget {
     ]..sort((a, b) => b.effectiveFrom.compareTo(a.effectiveFrom))).firstOrNull;
     final elsewhere = current != null && current.authority != BookAuthority.localBook;
     final check = ref.watch(bookYearCheckProvider(scope.workspaceId)).settled;
-    final fees = ref.watch(providerFeesProvider).settled;
+    final fees = ref.watch(providerFeesProvider(scope.workspaceId)).settled;
     final states = {
       BookStep.keeper: current == null ? BookStepState.open : BookStepState.done,
       BookStep.accounts: elsewhere

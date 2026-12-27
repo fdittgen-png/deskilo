@@ -7303,7 +7303,7 @@ routine public.provenance_modules() -> jsonb | function | invoker | immutable | 
 routine public.provider_clearing_lines(p_issuer_site_id uuid, p_day date, p_paid bigint, p_split jsonb) -> jsonb | function | definer | stable | exec:service_role | body:252017bdbe34
 routine public.provider_fee_days_kept(p_workspace_id uuid) -> datemultirange | function | definer | stable | exec:service_role | body:a8fbdb99b6f0
 routine public.provider_fee_kind_on(p_workspace_id uuid, p_provider text, p_day date) -> text | function | definer | stable | exec:service_role | body:d43d70e1d9e2
-routine public.provider_fee_kinds_v1(p_workspace_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:c30af7c7818b
+routine public.provider_fee_kinds_v1(p_workspace_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:f89866a0aa91
 routine public.provider_fees(p_workspace_id uuid, p_from date, p_to date) -> TABLE(id uuid, provider text, order_id text, currency text, fee_cents bigint, fee_currency text, day date) | function | definer | stable | exec:service_role | body:c79293ec42ce
 routine public.provider_receipt_split(p_invoice_id uuid, p_ledger_id uuid, p_paid bigint) -> jsonb | function | definer | stable | exec:service_role | body:967f7e0ed737
 routine public.provider_settlement_cost_set(p_workspace_id uuid, p_provider text, p_settlement_id text) -> jsonb | function | definer | stable | exec:service_role | body:88b65c6d46d1

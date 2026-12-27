@@ -64457,19 +64457,19 @@ abstract class AppLocalizations {
   /// **'The check could not be read. Run it again, or choose a shorter period.'**
   String get periodCheckFailed;
 
-  /// a line of the check: a provider without a choice
+  /// a line of the check: a provider without a choice; the amount arrives formatted with its currency
   ///
   /// In en, this message translates to:
   /// **'{provider}: how its fees are taxed is not chosen yet. {amount} is posted as a service from abroad.'**
   String periodCheckFeeKindMissing(String provider, String amount);
 
-  /// a line of the check: fees in another currency are not posted
+  /// a line of the check: fees in another currency are not posted; the amount arrives formatted with its currency
   ///
   /// In en, this message translates to:
   /// **'{provider} kept {amount} in fees. They are not in the books, because the books are kept in another currency.'**
   String periodCheckFeeOtherCurrency(String provider, String amount);
 
-  /// a line of the check: the app does not say whether VAT is owed
+  /// a line of the check: the app does not say whether VAT is owed; the amount arrives formatted with its currency
   ///
   /// In en, this message translates to:
   /// **'Fees for services from abroad on days without VAT: {amount}. To be checked with your accountant.'**
