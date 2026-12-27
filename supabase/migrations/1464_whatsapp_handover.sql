@@ -2,15 +2,28 @@
 -- risk: additive
 -- apps: additive
 -- (an app of the last release calls none of the new functions; the new line of a conversation it shows as the plain sentence
--- "Went on in WhatsApp", because it does not know the kind of the notice)
+-- "Went on in WhatsApp", because it does not know the kind of the notice, and the unread numbers it reads leave the line out)
 --
 -- Two people go on in WhatsApp from their conversation in DesKilo.
 --
 --   * whatsapp_handover_v1 says whether the two can, and gives the number of the other one only where "Who sees what" shows it
---     to the caller. No number, a hidden one and a blocked person are one answer.
+--     to the caller, or where the other one shared it with the caller alone. No number, a hidden one and a blocked person are
+--     one answer.
+--   * whatsapp_share_v1 shares the own number, and only it, with the other one of a conversation, and takes it back. A block
+--     ends it. my_whatsapp_shares_v1 lists with whom, whatsapp_share_end_v1 takes it back from one of them.
 --   * whatsapp_handover_note_v1 leaves one line in the conversation: who went on, and when. It rings nobody.
 --   * whatsapp_ask_v1 asks the other one for a number with one ordinary message, once a week for the two.
 -- Nothing is sent to WhatsApp by the server, and no table keeps a number or a text of it.
+
+-- The definition p_def with the one place that matches p_pattern written as p_new; null unless there is exactly one.
+create or replace function pg_temp.place_replace(p_def text, p_pattern text, p_new text)
+returns text language plpgsql as $f$
+begin
+  if (select count(*) from regexp_matches(p_def, p_pattern, 'gi')) is distinct from 1 then return null; end if;
+  return regexp_replace(p_def, p_pattern, p_new, 'i');
+end;
+$f$;
+revoke execute on function pg_temp.place_replace(text, text, text) from public, anon;
 
 -- The record that somebody asked, beside the other things that happen to a message. It is in the export of one's own data and
 -- loses its person with the account, like every row of this table.
@@ -58,23 +71,228 @@ end;
 $fn$;
 revoke execute on function public.whatsapp_handover_pair(text, uuid) from public, anon, authenticated;
 
+-- With whom a person shares their WhatsApp number beyond "Who sees what": one row for each person it is shared with. The number
+-- itself stands in the profile and is read from there. Read and written by the functions below only.
+create table public.account_whatsapp_shares (
+  owner_id uuid not null references auth.users(id) on delete cascade,
+  shared_with uuid not null references auth.users(id) on delete cascade,
+  since timestamptz not null default now(),
+  primary key (owner_id, shared_with),
+  check (owner_id <> shared_with)
+);
+create index account_whatsapp_shares_shared_with_idx on public.account_whatsapp_shares (shared_with);
+select public.ensure_system_columns('account_whatsapp_shares');
+select public.ensure_table_guards('public.account_whatsapp_shares');
+
+-- One share or one block of the same two people at a time: a share that comes while a block is written waits for it. Not for
+-- callers.
+create or replace function public.whatsapp_pair_lock(p_a uuid, p_b uuid)
+returns void language sql volatile security definer set search_path = public as $fn$
+  select pg_advisory_xact_lock(hashtextextended('whatsapp_share:' || least(p_a, p_b)::text || greatest(p_a, p_b)::text, 0));
+$fn$;
+revoke execute on function public.whatsapp_pair_lock(uuid, uuid) from public, anon, authenticated;
+
+-- A block, by whichever of the two, ends what they shared for good: taking the block back does not bring it back.
+create or replace function public.whatsapp_shares_end_on_block()
+returns trigger language plpgsql security definer set search_path = public as $fn$
+begin
+  perform public.whatsapp_pair_lock(new.blocker, new.blocked);
+  delete from public.account_whatsapp_shares s
+   where (s.owner_id = new.blocker and s.shared_with = new.blocked)
+      or (s.owner_id = new.blocked and s.shared_with = new.blocker);
+  return new;
+end;
+$fn$;
+revoke execute on function public.whatsapp_shares_end_on_block() from public, anon, authenticated;
+create trigger account_blocks_end_whatsapp_shares
+  after insert on public.account_blocks
+  for each row execute function public.whatsapp_shares_end_on_block();
+
+-- Whether p_owner chose an audience for p_field that p_viewer belongs to. It knows nothing of a block: who asks for somebody
+-- else asks account_field_visible_to. Not for callers.
+create or replace function public.account_field_reaches(p_owner uuid, p_field text, p_viewer uuid)
+returns boolean language plpgsql stable security definer set search_path = public as $fn$
+declare v_audience text := public.account_audience_of(p_owner, p_field);
+begin
+  if v_audience = 'signed_in' then return true; end if;
+  if v_audience = 'my_spaces' then
+    return exists (
+      select 1 from public.members a
+        join public.members b on b.workspace_id = a.workspace_id
+       where a.user_id = p_owner and b.user_id = p_viewer
+         and a.status in ('active', 'paused')
+         and b.status in ('active', 'paused'))
+      or exists (
+      select 1 from public.membership_facts f
+       where f.user_id = p_owner and f.status in ('active', 'paused')
+         and public.membership_fact_in_force(p_owner, f.network_id, array['active', 'paused'])
+         and public.membership_fact_in_force(p_viewer, f.network_id, array['active', 'paused']));
+  end if;
+  if v_audience = 'chosen_spaces' then
+    return exists (
+      select 1 from public.account_field_audience_spaces s
+        join public.members a on a.workspace_id = s.workspace_id
+         and a.user_id = p_owner and a.status in ('active', 'paused')
+        join public.members b on b.workspace_id = s.workspace_id
+         and b.user_id = p_viewer and b.status in ('active', 'paused')
+       where s.user_id = p_owner and s.field = p_field)
+      or exists (
+      select 1 from public.account_field_audience_spaces s
+       where s.user_id = p_owner and s.field = p_field and s.workspace_id is null
+         and public.membership_fact_in_force(p_owner, s.workspace_network_id, array['active', 'paused'])
+         and public.membership_fact_in_force(p_viewer, s.workspace_network_id, array['active', 'paused']));
+  end if;
+  return false;
+end;
+$fn$;
+revoke execute on function public.account_field_reaches(uuid, text, uuid) from public, anon, authenticated;
+
+-- restates 0569: the audiences are asked of account_field_reaches; the answer is the same
+create or replace function public.account_field_visible_to(p_owner uuid, p_field text, p_viewer uuid)
+returns boolean language plpgsql stable security definer set search_path = public as $fn$
+begin
+  if p_owner is null or p_viewer is null then return false; end if;
+  if p_owner = p_viewer then return true; end if;
+  -- a block, either way, removes every field and the reachability
+  if public.account_blocked_between(p_owner, p_viewer) then return false; end if;
+  return public.account_field_reaches(p_owner, p_field, p_viewer);
+end;
+$fn$;
+revoke execute on function public.account_field_visible_to(uuid, text, uuid) from public, anon, authenticated;
+
+-- Whether the WhatsApp number of p_owner is for p_viewer: by "Who sees what", or because the owner shared it with this one
+-- person; never across a block. Not for callers: it answers about two people it is told.
+create or replace function public.whatsapp_shown_to(p_owner uuid, p_viewer uuid)
+returns boolean language sql stable security definer set search_path = public as $fn$
+  select public.community_field_shown(p_owner, 'contact_channels', p_viewer)
+      or (exists (select 1 from public.account_whatsapp_shares s where s.owner_id = p_owner and s.shared_with = p_viewer)
+          and not public.account_blocked_between(p_owner, p_viewer));
+$fn$;
+revoke execute on function public.whatsapp_shown_to(uuid, uuid) from public, anon, authenticated;
+
+-- Shares the own WhatsApp number with the other one of an accepted conversation of two, or takes it back at once; answers
+-- whether it is shared now. Who has no account, has not accepted yet or blocked is refused with one and the same sentence.
+create or replace function public.whatsapp_share_v1(p_kind text, p_conversation uuid, p_on boolean)
+returns boolean language plpgsql security definer set search_path = public as $fn$
+declare
+  v_me uuid := auth.uid();
+  v_pair record;
+begin
+  select * into v_pair from public.whatsapp_handover_pair(p_kind, p_conversation);
+  if p_on is null then
+    raise exception 'on or off' using errcode = 'DKN02', detail = 'on';
+  end if;
+  if not p_on then
+    delete from public.account_whatsapp_shares where owner_id = v_me and shared_with = v_pair.other_user;
+    return false;
+  end if;
+  if not exists (select 1 from public.profiles p where p.id = v_me and btrim(coalesce(p.whatsapp, '')) <> '') then
+    raise exception 'whatsapp number missing' using errcode = 'DKN03', detail = 'whatsapp_number_missing';
+  end if;
+  perform public.whatsapp_pair_lock(v_me, v_pair.other_user);
+  if not v_pair.is_two or v_pair.other_user is null or v_pair.request_state <> 'accepted'
+     or (v_pair.workspace_id is not null and not public.feature_effective(v_pair.workspace_id, 'whatsappIntegration'))
+     or public.account_blocked_between(v_me, v_pair.other_user) then
+    raise exception 'whatsapp unavailable' using errcode = 'DKN03', detail = 'whatsapp_unavailable';
+  end if;
+  insert into public.account_whatsapp_shares (owner_id, shared_with) values (v_me, v_pair.other_user) on conflict do nothing;
+  return true;
+end;
+$fn$;
+revoke execute on function public.whatsapp_share_v1(text, uuid, boolean) from public, anon;
+grant execute on function public.whatsapp_share_v1(text, uuid, boolean) to authenticated;
+
+-- With whom the caller shares the own WhatsApp number, the newest first: the person, the name and since when.
+create or replace function public.my_whatsapp_shares_v1()
+returns jsonb language plpgsql stable security definer set search_path = public as $fn$
+begin
+  perform public.mcp_require_native();
+  return coalesce((select jsonb_agg(jsonb_build_object('user_id', s.shared_with,
+                                                       'name', public.account_display_name(s.shared_with),
+                                                       'since', s.since) order by s.since desc, s.shared_with)
+                     from public.account_whatsapp_shares s where s.owner_id = auth.uid()), '[]'::jsonb);
+end;
+$fn$;
+revoke execute on function public.my_whatsapp_shares_v1() from public, anon;
+grant execute on function public.my_whatsapp_shares_v1() to authenticated;
+
+-- Takes the own WhatsApp number back from one person, also where the conversation with them is gone.
+create or replace function public.whatsapp_share_end_v1(p_user uuid)
+returns void language plpgsql security definer set search_path = public as $fn$
+begin
+  perform public.mcp_require_native();
+  delete from public.account_whatsapp_shares where owner_id = auth.uid() and shared_with = p_user;
+end;
+$fn$;
+revoke execute on function public.whatsapp_share_end_v1(uuid) from public, anon;
+grant execute on function public.whatsapp_share_end_v1(uuid) to authenticated;
+
+-- A person's own export names with whom they share the number.
+-- BEGIN PERSONAL EXPORT ROWS (one row per table the personal export reads whole; a new table is appended)
+insert into public.personal_export_tables (export_key, table_name, person_column, scope) values
+('account_whatsapp_shares', 'account_whatsapp_shares', 'owner_id', 'account');
+-- END PERSONAL EXPORT ROWS
+do $patch$
+declare
+  v_def text := pg_temp.place_replace(pg_get_functiondef('public.export_my_personal_data_v1()'::regprocedure),
+    $p$\|\| jsonb_build_object\('meetings',$p$,
+    $n$|| jsonb_build_object('account_whatsapp_shares', (select coalesce(jsonb_agg(to_jsonb(s)), '[]'::jsonb)
+                                                        from public.account_whatsapp_shares s where s.owner_id = v_me))
+    || jsonb_build_object('meetings',$n$);
+begin
+  if v_def is null then
+    raise exception 'export_my_personal_data_v1: the place to change is not there once' using errcode = 'XX000';
+  end if;
+  execute v_def;
+end $patch$;
+
+-- Whether one of two people asked the other one for a number in the last seven days, in whichever conversation; with
+-- p_only_other, whether the other one asked. The record names the conversation and never the other person; who the two are is
+-- read from the conversation again. Not for callers.
+create or replace function public.whatsapp_asked_lately(p_me uuid, p_other uuid, p_other_member uuid, p_only_other boolean)
+returns boolean language sql stable security definer set search_path = public as $fn$
+  select exists (
+    select 1 from public.message_events e
+     where e.event = 'whatsapp_asked' and (e.actor_user_id = p_other or (not p_only_other and e.actor_user_id = p_me))
+       and e.created_at > now() - make_interval(days => 7)
+       and case e.detail ->> 'context_kind'
+             when 'account_conversation' then exists (
+               select 1 from public.account_conversations c
+                where c.id = (e.detail ->> 'context_id')::uuid
+                  and c.user_a = least(p_me, p_other) and c.user_b = greatest(p_me, p_other))
+             else 2 = (
+               select count(distinct p.member_id) from public.conversation_participants p
+                 join public.members m on m.id = p.member_id
+                where p.conversation_id = (e.detail ->> 'context_id')::uuid
+                  and (m.user_id in (p_me, p_other) or m.id = p_other_member)) end);
+$fn$;
+revoke execute on function public.whatsapp_asked_lately(uuid, uuid, uuid, boolean) from public, anon, authenticated;
+
 -- Whether the caller can go on in WhatsApp with the other one of a conversation, and with which number: state is ready,
--- mine_missing, theirs_missing, off or not_two, and number is empty for every state but ready.
-create or replace function public.whatsapp_handover_v1(p_kind text, p_conversation uuid)
+-- mine_missing, theirs_missing, off or not_two, and number is empty for every state but ready. Beside it, what is the caller's
+-- own: mine_shared (shared with this one person), mine_open (the other one may see the own number, by that or by "Who sees
+-- what") and asked (the other one asked for it in the last seven days and cannot see it yet). A block changes none of the
+-- three by itself, so they do not tell of one.
+-- With p_messages the answer also holds, for those of them that may go along, the words as they are now: what was locked,
+-- deleted or belongs elsewhere is missing there.
+create or replace function public.whatsapp_handover_v1(p_kind text, p_conversation uuid, p_messages uuid[] default null)
 returns jsonb language plpgsql stable security definer set search_path = public as $fn$
 declare
   v_pair record;
   v_mine text;
   v_theirs text;
   v_state text;
+  v_shared boolean;
+  v_open boolean;
+  v_answer jsonb;
 begin
   select * into v_pair from public.whatsapp_handover_pair(p_kind, p_conversation);
   select btrim(coalesce(p.whatsapp, '')) into v_mine from public.profiles p where p.id = auth.uid();
-  -- One question for all: the choice of the owner, which a block answers with no. A missing number, a hidden one and a blocked
-  -- person leave the same empty text here, and nothing after this line can tell them apart.
+  -- One question for all: what the owner chose or shared, which a block answers with no. A missing number, a hidden one and a
+  -- blocked person leave the same empty text here, and nothing after this line can tell them apart.
   v_theirs := coalesce((select btrim(p.whatsapp) from public.profiles p
                          where p.id = v_pair.other_user
-                           and public.community_field_shown(p.id, 'contact_channels', auth.uid())), '');
+                           and public.whatsapp_shown_to(p.id, auth.uid())), '');
   v_state := case
     when not v_pair.is_two then 'not_two'
     when v_pair.workspace_id is not null
@@ -82,11 +300,27 @@ begin
     when coalesce(v_mine, '') = '' then 'mine_missing'
     when v_theirs = '' then 'theirs_missing'
     else 'ready' end;
-  return jsonb_build_object('state', v_state, 'number', case when v_state = 'ready' then v_theirs else '' end);
+  v_shared := v_pair.other_user is not null and exists (
+    select 1 from public.account_whatsapp_shares s where s.owner_id = auth.uid() and s.shared_with = v_pair.other_user);
+  v_open := v_shared or (v_pair.other_user is not null
+                         and public.account_field_reaches(auth.uid(), 'contact_channels', v_pair.other_user));
+  v_answer := jsonb_build_object('state', v_state, 'number', case when v_state = 'ready' then v_theirs else '' end,
+    'mine_shared', v_shared, 'mine_open', v_open,
+    'asked', v_pair.other_user is not null and not v_open and v_state in ('ready', 'mine_missing', 'theirs_missing')
+             and public.whatsapp_asked_lately(auth.uid(), v_pair.other_user, v_pair.other_member, true));
+  if p_messages is null then return v_answer; end if;
+  return v_answer || jsonb_build_object('messages', (
+    select coalesce(jsonb_object_agg(x.id, x.src -> 'body'), '{}'::jsonb)
+      from (select i.id, public.message_source(case p_kind when 'conversation' then 'member_note' else 'account_message' end,
+                                               i.id) as src
+              from (select distinct u.id from unnest(p_messages) u(id) limit 5) i) x
+     where x.src ->> 'context_id' = p_conversation::text
+       and not (x.src ->> 'no_forward')::boolean and not (x.src ->> 'is_notice')::boolean
+       and (v_pair.workspace_id is null or public.feature_effective(v_pair.workspace_id, 'messageForwarding'))));
 end;
 $fn$;
-revoke execute on function public.whatsapp_handover_v1(text, uuid) from public, anon;
-grant execute on function public.whatsapp_handover_v1(text, uuid) to authenticated;
+revoke execute on function public.whatsapp_handover_v1(text, uuid, uuid[]) from public, anon;
+grant execute on function public.whatsapp_handover_v1(text, uuid, uuid[]) to authenticated;
 
 -- Leaves the line "went on in WhatsApp" in a conversation; false when the caller has one there from the last ten minutes, or
 -- when the conversation is still a request, which a line of the app must neither answer nor use up.
@@ -137,27 +371,6 @@ $fn$;
 revoke execute on function public.whatsapp_handover_note_v1(text, uuid) from public, anon;
 grant execute on function public.whatsapp_handover_note_v1(text, uuid) to authenticated;
 
--- Whether one of two people asked the other one for a number in the last seven days, in whichever conversation. The record
--- names the conversation and never the other person; who the two are is read from the conversation again. Not for callers.
-create or replace function public.whatsapp_asked_lately(p_me uuid, p_other uuid, p_other_member uuid)
-returns boolean language sql stable security definer set search_path = public as $fn$
-  select exists (
-    select 1 from public.message_events e
-     where e.event = 'whatsapp_asked' and e.actor_user_id in (p_me, p_other)
-       and e.created_at > now() - make_interval(days => 7)
-       and case e.detail ->> 'context_kind'
-             when 'account_conversation' then exists (
-               select 1 from public.account_conversations c
-                where c.id = (e.detail ->> 'context_id')::uuid
-                  and c.user_a = least(p_me, p_other) and c.user_b = greatest(p_me, p_other))
-             else 2 = (
-               select count(distinct p.member_id) from public.conversation_participants p
-                 join public.members m on m.id = p.member_id
-                where p.conversation_id = (e.detail ->> 'context_id')::uuid
-                  and (m.user_id in (p_me, p_other) or m.id = p_other_member)) end);
-$fn$;
-revoke execute on function public.whatsapp_asked_lately(uuid, uuid, uuid) from public, anon, authenticated;
-
 -- Asks the other one for a number with one ordinary message, whose words the app writes in the language of the person who asks.
 -- One question a week for the two, whoever asks and in whichever conversation. The same request again is the same message.
 create or replace function public.whatsapp_ask_v1(p_kind text, p_conversation uuid, p_body text, p_request_id uuid)
@@ -183,7 +396,7 @@ begin
   if public.whatsapp_handover_v1(p_kind, p_conversation) ->> 'state' <> 'theirs_missing' then
     raise exception 'whatsapp question not needed' using errcode = 'DKN03', detail = 'whatsapp_not_needed';
   end if;
-  if public.whatsapp_asked_lately(v_me, v_pair.other_user, v_pair.other_member) then
+  if public.whatsapp_asked_lately(v_me, v_pair.other_user, v_pair.other_member, false) then
     raise exception 'whatsapp already asked' using errcode = 'DKN03', detail = 'whatsapp_already_asked';
   end if;
   if v_pair.request_state <> 'accepted' and v_pair.requested_by = v_me then
@@ -202,6 +415,31 @@ end;
 $fn$;
 revoke execute on function public.whatsapp_ask_v1(text, uuid, text, uuid) from public, anon;
 grant execute on function public.whatsapp_ask_v1(text, uuid, text, uuid) to authenticated;
+
+-- The line "went on in WhatsApp" is nothing to read: it counts in no unread number, also beside messages that do, and marking a
+-- conversation as unread goes back to the last message and not to the line.
+do $patch$
+declare
+  v_fn regprocedure;
+  v_def text;
+begin
+  foreach v_fn in array array['public.my_workspace_inbox_v1(timestamptz, text)', 'public.my_inbox()',
+                              'public.my_conversations(uuid, boolean)', 'public.my_conversation_flags()']::regprocedure[] loop
+    v_def := pg_temp.place_replace(pg_get_functiondef(v_fn),
+      $p$and\s+(n\.created_at\s*>\s*coalesce\(\s*mine\.last_read_at\s*,\s*'-infinity'\s*\))$p$,
+      $n$and n.notice ->> 'kind' is distinct from 'whatsapp' and \1$n$);
+    if v_def is null then
+      raise exception '%: the place to change is not there once', v_fn using errcode = 'XX000';
+    end if;
+    execute v_def;
+  end loop;
+  v_def := pg_temp.place_replace(pg_get_functiondef('public.mark_conversation_unread(uuid)'::regprocedure),
+    $p$and\s+(n\.from_member_id\s*<>\s*v_me\s*;)$p$, $n$and n.notice ->> 'kind' is distinct from 'whatsapp' and \1$n$);
+  if v_def is null then
+    raise exception 'mark_conversation_unread: the place to change is not there once' using errcode = 'XX000';
+  end if;
+  execute v_def;
+end $patch$;
 
 -- The push of a message in a conversation of a business. The line "went on in WhatsApp" has none: the telephone of the other
 -- one rings when the message in WhatsApp arrives.

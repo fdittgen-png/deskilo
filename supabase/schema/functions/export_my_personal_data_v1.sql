@@ -84,6 +84,8 @@ begin
          order by g.name), '[]'::jsonb)
        from public.personal_invoice_groups g where g.user_id = v_me))
     -- #4735 M3: the meetings the person arranged, and the invitations they received with their answers
+    || jsonb_build_object('account_whatsapp_shares', (select coalesce(jsonb_agg(to_jsonb(s)), '[]'::jsonb)
+                                                        from public.account_whatsapp_shares s where s.owner_id = v_me))
     || jsonb_build_object('meetings', (select coalesce(jsonb_agg(to_jsonb(m) order by m.starts_at), '[]'::jsonb)
                                          from public.me_meetings m where m.organiser = v_me),
                           'meeting_invitations', (select coalesce(jsonb_agg(jsonb_build_object(

@@ -1,6 +1,6 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
 -- Written by scripts/function_snapshot.py from pg_get_functiondef: never edited by hand (#4397).
-CREATE OR REPLACE FUNCTION public.whatsapp_asked_lately(p_me uuid, p_other uuid, p_other_member uuid)
+CREATE OR REPLACE FUNCTION public.whatsapp_asked_lately(p_me uuid, p_other uuid, p_other_member uuid, p_only_other boolean)
  RETURNS boolean
  LANGUAGE sql
  STABLE SECURITY DEFINER
@@ -8,7 +8,7 @@ CREATE OR REPLACE FUNCTION public.whatsapp_asked_lately(p_me uuid, p_other uuid,
 AS $function$
   select exists (
     select 1 from public.message_events e
-     where e.event = 'whatsapp_asked' and e.actor_user_id in (p_me, p_other)
+     where e.event = 'whatsapp_asked' and (e.actor_user_id = p_other or (not p_only_other and e.actor_user_id = p_me))
        and e.created_at > now() - make_interval(days => 7)
        and case e.detail ->> 'context_kind'
              when 'account_conversation' then exists (

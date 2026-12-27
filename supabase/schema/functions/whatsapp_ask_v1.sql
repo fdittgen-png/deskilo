@@ -27,7 +27,7 @@ begin
   if public.whatsapp_handover_v1(p_kind, p_conversation) ->> 'state' <> 'theirs_missing' then
     raise exception 'whatsapp question not needed' using errcode = 'DKN03', detail = 'whatsapp_not_needed';
   end if;
-  if public.whatsapp_asked_lately(v_me, v_pair.other_user, v_pair.other_member) then
+  if public.whatsapp_asked_lately(v_me, v_pair.other_user, v_pair.other_member, false) then
     raise exception 'whatsapp already asked' using errcode = 'DKN03', detail = 'whatsapp_already_asked';
   end if;
   if v_pair.request_state <> 'accepted' and v_pair.requested_by = v_me then
