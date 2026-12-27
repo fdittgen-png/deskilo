@@ -386,7 +386,7 @@ class FakeEventRepository implements EventRepository {
       .where((p) => p.member.id == respondingMemberId && p.member.status == MemberStatus.active)
       .firstOrNull;
 
-  /// The payment the signed-in person records on an invoice of [customerId], not filed yet.
+  /// The payment the signed-in person records on an invoice or an order of [customerId], not filed yet.
   WorkspaceEvent invoicePayment({
     required String id,
     required String customerId,

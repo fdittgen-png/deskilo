@@ -6,7 +6,6 @@
 // issue_order_deposit_v1 on the server.
 import 'dart:math';
 
-import 'package:deskilo/features/events/domain/workspace_event.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:deskilo_tax_reference/deskilo_tax_reference.dart';
@@ -261,13 +260,9 @@ class DemoOrderDeposits implements QuoteDepositPort {
     o.advances.add(a);
     if (_money.eventRepository case final FakeEventRepository events) {
       await events.record(
-        WorkspaceEvent(
+        events.invoicePayment(
           id: id,
-          workspaceId: workspaceId,
-          type: EventType.payment,
-          action: EventAction.submitted,
-          actorMemberId: events.respondingMemberId,
-          subjectMemberId: o.subjectId,
+          customerId: o.subjectId,
           payload: {
             'amount_cents': input.amountMinor,
             'note': input.note,
@@ -276,8 +271,6 @@ class DemoOrderDeposits implements QuoteDepositPort {
             'period': yearMonth(input.paidOn.year, input.paidOn.month),
             'allocation_mode': 'explicit',
           },
-          status: EventStatus.pending,
-          createdAt: events.now(),
         ),
       );
     }
