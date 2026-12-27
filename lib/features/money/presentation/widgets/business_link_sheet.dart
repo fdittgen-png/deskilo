@@ -23,6 +23,7 @@ import '../../domain/party_link.dart';
 import '../../providers/billing_customer_providers.dart';
 import '../../providers/supplier_providers.dart';
 import '../screens/money_view_data.dart';
+import '../was_member_text.dart';
 import 'billing_party_link_texts.dart';
 
 /// Sends the decision with what it asks of the opposite direction.
@@ -49,7 +50,7 @@ Future<void> showBusinessLinkSheet(
 enum _Pick { match, fresh, other, none }
 
 /// A supplier or customer of this business as the search shows it.
-typedef _Record = ({String id, String name, bool linked});
+typedef _Record = ({String id, String name, bool linked, ({DateTime? until})? wasMember});
 
 /// The body of the question: the sentence, one choice, and after the decision what came of it.
 class _BusinessLinkSheet extends ConsumerStatefulWidget {
@@ -284,14 +285,15 @@ class _BusinessLinkSheetState extends ConsumerState<_BusinessLinkSheet> {
       bool linked(String record) => links?.any((l) => l.isLive && l.subjectId == record) ?? false;
       return ref.watch(suppliersProvider(id)).shownRead(keep: keep).whenData((all) => [
         for (final s in all)
-          if (s.status == SupplierStatus.active) (id: s.id, name: s.name, linked: linked(s.id)),
+          if (s.status == SupplierStatus.active) (id: s.id, name: s.name, linked: linked(s.id), wasMember: null),
       ]);
     }
     final links = ref.watch(billingPartyLinksProvider(id)).value;
     bool linked(String record) => links?.any((l) => l.isLive && l.subjectId == record) ?? false;
     return ref.watch(billingCustomersProvider(id)).shownRead(keep: keep).whenData((all) => [
       for (final c in all)
-        if (!c.archived && !c.oneTime) (id: c.subjectId, name: c.displayName, linked: linked(c.subjectId)),
+        if (!c.archived && !c.oneTime)
+          (id: c.subjectId, name: c.displayName, linked: linked(c.subjectId), wasMember: c.wasMember),
     ]);
   }
 
@@ -346,7 +348,10 @@ class _BusinessLinkSheetState extends ConsumerState<_BusinessLinkSheet> {
   Widget _hit(BuildContext context, _Record record) => ListTile(
     key: ValueKey('business-link-record-${record.id}'),
     title: Text(record.name),
-    subtitle: record.linked ? Text(context.l10n.linkedBusinessTaken) : null,
+    subtitle: switch ([?wasMemberText(context, record.wasMember), if (record.linked) context.l10n.linkedBusinessTaken]) {
+      [] => null,
+      final said => Text(said.join(' · ')),
+    },
     enabled: !record.linked && !_busy,
     selected: _found?.id == record.id,
     trailing: _found?.id == record.id ? const Icon(Icons.check) : null,

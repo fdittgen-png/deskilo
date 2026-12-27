@@ -6,6 +6,7 @@
 // appointments (demo_sessions.dart). The same clients are the desk's customers table, each with their late
 // cancellations and their no-shows.
 import '../demo_clock.dart' show demoAt, demoDateOf;
+import '../seed/demo_course_features.dart' show DeskCustomerBooking, DeskCustomers, DeskCustomersPort;
 
 /// The reference studio's returning clients: an id of today's rosters, a name, and how many days ago the practitioner
 /// last had them (null: never).
@@ -62,4 +63,32 @@ List<C> demoDeskCustomers<C>(
       noShows: missed[memberId]?.$2 ?? 0,
     ),
   );
+}
+
+/// The desk's customers as the server lists them: whoever may be booked. Somebody who left as a member is not among them,
+/// a customer of the invoices or not; what they were booked for before stays readable under their id.
+class DemoBookableCustomers implements DeskCustomersPort {
+  /// Over [everybody], leaving out whom [gone] names.
+  const DemoBookableCustomers(this.everybody, this.gone);
+
+  /// The same customers with those who left, for the figures of the years they were here.
+  final DeskCustomersPort everybody;
+
+  /// The ids of the members who may not be booked any more.
+  final Future<Set<String>> Function() gone;
+
+  @override
+  Future<DeskCustomers> read(String workspaceId) async {
+    final all = await everybody.read(workspaceId);
+    final left = await gone();
+    return DeskCustomers(
+      scope: all.scope,
+      complete: all.complete,
+      customers: [for (final c in all.customers) if (!left.contains(c.memberId)) c],
+    );
+  }
+
+  @override
+  Future<List<DeskCustomerBooking>> bookingsOf(String workspaceId, String memberId) =>
+      everybody.bookingsOf(workspaceId, memberId);
 }

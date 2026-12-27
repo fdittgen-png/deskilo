@@ -23,6 +23,7 @@ import '../../../../l10n/app_localizations.dart';
 import '../../domain/billing_customer.dart';
 import '../../domain/billing_party_link.dart';
 import '../customer_name_text.dart';
+import '../was_member_text.dart';
 import 'billing_party_link_texts.dart';
 
 /// How a customer is billed, in words; empty where it was not stated.
@@ -114,13 +115,14 @@ class BillingCustomersTable extends StatelessWidget {
         ),
       ),
       columns: _columns(l10n),
-      cardBuilder: (context, p) => _card(l10n, p),
+      cardBuilder: _card,
     );
   }
 
   /// The card says who, where, how it is billed and whether its business
   /// confirmed the link.
-  Widget _card(AppLocalizations l10n, BillingParty p) {
+  Widget _card(BuildContext context, BillingParty p) {
+    final l10n = context.l10n;
     final d = p.draft;
     final line = [
       [d.postalCode, d.city].where((s) => s.isNotEmpty).join(' '),
@@ -128,7 +130,7 @@ class BillingCustomersTable extends StatelessWidget {
       billingCapacityWord(l10n, p),
       ?p.group?.name,
       if (_verifiedKey(p) != null) l10n.linkedBusinessTitle,
-      ..._marks(l10n, p).map((m) => m.label),
+      ..._marks(context, p).map((m) => m.label),
     ].where((s) => s.isNotEmpty).join(' · ');
     return ListTile(
       key: ValueKey('billing-customer-row-${p.subjectId}'),
@@ -138,18 +140,20 @@ class BillingCustomersTable extends StatelessWidget {
     );
   }
 
-  /// #4642 -- a member who chose a billing identity, and an archived customer, are told apart from the rest.
-  List<StatusChip> _marks(AppLocalizations l10n, BillingParty p) => [
-    if (!p.isCustomerOnly)
+  /// #4642 -- a member who chose a billing identity, and an archived customer, are told apart from the rest, and so is who left.
+  List<StatusChip> _marks(BuildContext context, BillingParty p) => [
+    if (wasMemberText(context, p.wasMember) case final was?)
+      StatusChip(key: ValueKey('billing-customer-was-member-${p.subjectId}'), label: was, tone: StatusTone.neutral),
+    if (!p.isCustomer)
       StatusChip(
         key: ValueKey('billing-customer-member-${p.subjectId}'),
-        label: l10n.billingCustomerMemberMark,
+        label: context.l10n.billingCustomerMemberMark,
         tone: StatusTone.info,
       ),
     if (p.archived)
       StatusChip(
         key: ValueKey('billing-customer-archived-${p.subjectId}'),
-        label: l10n.billingCustomerArchivedMark,
+        label: context.l10n.billingCustomerArchivedMark,
         tone: StatusTone.neutral,
       ),
   ];
@@ -161,7 +165,7 @@ class BillingCustomersTable extends StatelessWidget {
       flex: 4,
       hideable: false,
       sortKey: (p) => p.displayName.toLowerCase(),
-      cell: (_, p) => Row(
+      cell: (context, p) => Row(
         children: [
           Flexible(
             flex: 2,
@@ -172,7 +176,7 @@ class BillingCustomersTable extends StatelessWidget {
             ),
           ),
           // a narrow column shortens the marks before it hides the name
-          for (final m in _marks(l10n, p)) ...[const SizedBox(width: AppSpacing.xs), Flexible(child: m)],
+          for (final m in _marks(context, p)) ...[const SizedBox(width: AppSpacing.xs), Flexible(child: m)],
         ],
       ),
     ),

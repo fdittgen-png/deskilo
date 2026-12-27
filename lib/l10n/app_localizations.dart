@@ -12211,6 +12211,18 @@ abstract class AppLocalizations {
   /// **'This does not look like a VAT number. It is only checked for its shape, not verified.'**
   String get billingCustomerVatInvalid;
 
+  /// Beside a customer who left as a member on a day that is not known, in lists, on the record and where a customer is chosen.
+  ///
+  /// In en, this message translates to:
+  /// **'Was a member'**
+  String get billingCustomerWasMember;
+
+  /// Beside a customer who left as a member, in lists, on the record and where a customer is chosen. month: the month and year they left, as March 2026.
+  ///
+  /// In en, this message translates to:
+  /// **'Was a member until {month}'**
+  String billingCustomerWasMemberUntil(String month);
+
   /// the billing customers screen and editor (#4164)
   ///
   /// In en, this message translates to:
@@ -28485,6 +28497,144 @@ abstract class AppLocalizations {
   /// **'Today'**
   String get employmentToday;
 
+  /// the row on a member's page and the button of its task: ends the membership of that person
+  ///
+  /// In en, this message translates to:
+  /// **'End membership'**
+  String get endMembership;
+
+  /// instead of the question, for somebody who has a billing record already
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is a customer as well, and stays one.'**
+  String endMembershipCustomerAlready(String name);
+
+  /// the question in the task that ends a membership
+  ///
+  /// In en, this message translates to:
+  /// **'Still a customer?'**
+  String get endMembershipCustomerAsk;
+
+  /// an answer: the person who leaves is no customer
+  ///
+  /// In en, this message translates to:
+  /// **'No, not a customer any more'**
+  String get endMembershipCustomerNo;
+
+  /// under the answer no
+  ///
+  /// In en, this message translates to:
+  /// **'You can still decide this later, on this page.'**
+  String get endMembershipCustomerNoNote;
+
+  /// instead of the question, when the facts could not be read
+  ///
+  /// In en, this message translates to:
+  /// **'Whether {name} can stay a customer could not be read. You can end the membership all the same and decide this later.'**
+  String endMembershipCustomerUnread(String name);
+
+  /// an answer: the person who leaves stays a customer
+  ///
+  /// In en, this message translates to:
+  /// **'Yes, keep as a customer'**
+  String get endMembershipCustomerYes;
+
+  /// under the answer yes, and in the task that keeps somebody who left as a customer
+  ///
+  /// In en, this message translates to:
+  /// **'Can still be invoiced, on the same record. This gives no access and no bookings.'**
+  String get endMembershipCustomerYesNote;
+
+  /// said after a membership was ended
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is no longer a member.'**
+  String endMembershipDone(String name);
+
+  /// said after a membership was ended and the person kept as a customer
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is no longer a member, and stays a customer.'**
+  String endMembershipDoneCustomer(String name);
+
+  /// what ends with the membership
+  ///
+  /// In en, this message translates to:
+  /// **'The membership ends today. From then on {name} can no longer open this space, use a badge here or make a booking. A change of plan or a pause that was planned is dropped.'**
+  String endMembershipEnds(String name);
+
+  /// the membership ended, the choice to stay a customer did not go through; the cause follows
+  ///
+  /// In en, this message translates to:
+  /// **'{name} has left, and is not a customer yet.'**
+  String endMembershipNotYetCustomer(String name);
+
+  /// the server refused the end of a membership; a sentence with the cause follows
+  ///
+  /// In en, this message translates to:
+  /// **'The membership was not ended.'**
+  String get endMembershipRefused;
+
+  /// under the row that ends a membership
+  ///
+  /// In en, this message translates to:
+  /// **'They leave the space. What is already invoiced stays.'**
+  String get endMembershipRow;
+
+  /// what stays after the membership ended
+  ///
+  /// In en, this message translates to:
+  /// **'Issued invoices and open amounts stay as they are. Bookings already made stay too, until somebody cancels them.'**
+  String get endMembershipStays;
+
+  /// the title of the task that ends a membership
+  ///
+  /// In en, this message translates to:
+  /// **'End the membership of {name}?'**
+  String endMembershipTitle(String name);
+
+  /// the end of a membership got no answer
+  ///
+  /// In en, this message translates to:
+  /// **'No answer came, so it is not known whether the membership ended. Check the connection and try again.'**
+  String get endMembershipUnknown;
+
+  /// the end of a membership waits for a decision
+  ///
+  /// In en, this message translates to:
+  /// **'A validator decides this first. Until then {name} stays a member.'**
+  String endMembershipWaits(String name);
+
+  /// under the line that a validator decides, when the person stays a customer
+  ///
+  /// In en, this message translates to:
+  /// **'The choice to stay a customer waits with it. If the request is refused, it is dropped.'**
+  String get endMembershipWaitsChoice;
+
+  /// a validator decides the leaving, and the choice to stay a customer did not go through; the cause follows
+  ///
+  /// In en, this message translates to:
+  /// **'The choice to stay a customer was not saved yet.'**
+  String get endMembershipWaitsNoChoice;
+
+  /// why yes is preset
+  ///
+  /// In en, this message translates to:
+  /// **'Yes is proposed because an invoice is still open and an order is still running.'**
+  String get endMembershipWhyBoth;
+
+  /// why yes is preset
+  ///
+  /// In en, this message translates to:
+  /// **'Yes is proposed because an invoice is still open.'**
+  String get endMembershipWhyInvoice;
+
+  /// why yes is preset
+  ///
+  /// In en, this message translates to:
+  /// **'Yes is proposed because an order is still running.'**
+  String get endMembershipWhyOrder;
+
   /// service engagements (#4178)
   ///
   /// In en, this message translates to:
@@ -36938,6 +37088,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count, plural, one{1 field needs your attention} other{{count} fields need your attention}}'**
   String formErrorSummaryTitle(int count);
+
+  /// on the page of somebody who left and whose billing record is archived: the row and the button
+  ///
+  /// In en, this message translates to:
+  /// **'Bring back as a customer'**
+  String get formerMemberBringBack;
+
+  /// on the page of somebody who left and is a customer
+  ///
+  /// In en, this message translates to:
+  /// **'Still a customer'**
+  String get formerMemberIsCustomer;
+
+  /// on the page of somebody who left: the row and the button that make them a customer
+  ///
+  /// In en, this message translates to:
+  /// **'Keep as a customer'**
+  String get formerMemberKeep;
+
+  /// the title of the task that makes somebody who left a customer
+  ///
+  /// In en, this message translates to:
+  /// **'Keep {name} as a customer?'**
+  String formerMemberKeepTitle(String name);
+
+  /// said after somebody who left was made a customer
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is a customer now.'**
+  String formerMemberKept(String name);
+
+  /// in the task that makes somebody who left a customer
+  ///
+  /// In en, this message translates to:
+  /// **'The membership stays ended.'**
+  String get formerMemberStaysEnded;
 
   /// #4163 France e-reporting refused: the documents it cannot sort from their frozen facts, each with its reasons.
   ///

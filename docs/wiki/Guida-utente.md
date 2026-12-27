@@ -3841,6 +3841,8 @@ Un cliente aggiunto per errore non viene mai cancellato: aprirlo e scegliere **A
 
 **Un cliente diventa membro.** Apra il cliente e scelga **Rendi membro** (servono il diritto di gestire i clienti e quello di gestire i membri): compare tra i membri, e numero, fatture, carnet e prenotazioni restano. Se qualcuno ha accesso alle sue fatture, la pagina chiede se questo accesso resta o termina; il passo non si può annullare lì.
 
+Chi è uscito come membro ed è ancora cliente compare nello stesso elenco, con la riga «Era membro fino a» e il mese. È proposto ovunque Lei scelga un cliente e riceve le fatture sulla scheda che aveva; non può prenotare nulla. Come ci si arriva: [Terminare un'iscrizione](#terminare-uniscrizione).
+
 **Gruppi di clienti.** Si possono ordinare i clienti in gruppi propri: aprire **Impostazioni**, poi **Dati anagrafici**, poi **Gruppi di clienti**, toccare **Nuovo gruppo** e indicare un **Codice** (al massimo 20 caratteri, mai due uguali) e un **Nome**. Appena esiste un gruppo, la scheda di un cliente propone **Gruppo di clienti**, e l’elenco ha un filtro per gruppo che mostra solo i suoi clienti. Un gruppo che non serve più si archivia: resta sui clienti che lo hanno e non viene dato a nessun altro, finché **Ripristina** non lo propone di nuovo. Creare e modificare i gruppi richiede il diritto di gestire i clienti fatturati.
 
 **Altri indirizzi.** La scheda di un cliente elenca, sotto **Altri indirizzi**, i luoghi tenuti oltre all’indirizzo di fatturazione, come un magazzino o un secondo negozio. Scegliere **Nuovo indirizzo** e indicare il **Nome dell’indirizzo**, il **Destinatario**, l’indirizzo postale, il paese e, se serve, un telefono e una nota. Attivare **Predefinito per la consegna** su quello dove vanno di solito le merci: un cliente ha al massimo un indirizzo predefinito, e uno nuovo lo sostituisce. **Archivia** tiene l’indirizzo nella scheda, segnato come **Archiviato**; un predefinito archiviato lascia il cliente senza alcuno, e **Ripristina** lo riporta senza renderlo di nuovo predefinito. Questi indirizzi non cambiano mai una fattura: essa nomina l’indirizzo di fatturazione del cliente. Aggiungerli e modificarli richiede il diritto di gestire i clienti fatturati.
@@ -7521,7 +7523,7 @@ Vuole sapere dove si trova ogni impostazione e chi può modificarla.
 **Passaggi**
 
 1. Apra una [pagina del membro](#la-pagina-del-membro) e vada a **Gestisci**.
-2. In **Iscrizione**, scelga **Sospendi l'iscrizione** o **Riattiva l'iscrizione**, imposti la [Comproprietà](#comproprietà), oppure **Trasforma in chiosco**.
+2. In **Iscrizione**, scelga **Sospendi l'iscrizione** o **Riattiva l'iscrizione**, imposti la [Comproprietà](#comproprietà), scelga **Trasforma in chiosco** oppure **Termina l’iscrizione** (vedi [Terminare un'iscrizione](#terminare-uniscrizione)).
 3. In **Regole di prenotazione**, imposti il [Limite di prenotazioni](#limite-di-prenotazioni), le [Prenotazioni simultanee](#prenotazioni-simultanee) e il [Trattamento IVA](#trattamento-iva); l'interruttore **Prenotazioni di uno spazio intero** compare quando la funzione è attiva.
 4. In **Fatturazione**, imposti l'[Abbonamento](#labbonamento-di-un-membro), [Quando i giorni finiscono](#quando-i-giorni-finiscono) e la [Negoziazione di prezzo](#negoziazione-di-prezzo).
 5. In **Badge e accesso**, apra **Badge** per emettere o revocare i badge della persona.
@@ -7558,6 +7560,29 @@ Un nuovo arrivato attende la Sua decisione, oppure un membro si prende una pausa
 - Una sospensione e una modifica della quota contano a mesi interi, dal primo mese il cui primo giorno cade alla loro data o dopo; nulla è calcolato pro rata. Un mese già fatturato mantiene quanto indica la sua fattura; una modifica conta dal primo mese non ancora fatturato. Un mese sospeso dal primo giorno non deve alcuna quota di abbonamento e non include mezze giornate; una sospensione che inizia il 15 lascia quel mese addebitato per intero e libera il successivo. La scheda **Piano** di un membro elenca le modifiche programmate, con i mesi addebitati e liberi, e il primo estratto in cui compare una modifica della quota. Per cambiare un piano, scegliete **Il prima possibile** o **Dal primo di un mese**; una sospensione prende il giorno in cui inizia e, se noto, il giorno **Di nuovo attivo il**. Prima di applicare, l'attività dice cosa significa il cambiamento in denaro e quante prenotazioni cadono nei mesi liberati; una data impossibile viene rifiutata con la più vicina possibile.
 
 **Vedi anche:** [Invitare un membro](#invitare-un-membro)
+
+<!-- anchor: user.members.leaving -->
+### Terminare un'iscrizione
+
+**Destinatari:** Amministratore · Proprietario
+
+Qualcuno lascia il Suo spazio. Lei termina la sua iscrizione e decide se continuare a fatturargli.
+
+**Passaggi**
+
+1. Apra la [pagina del membro](#la-pagina-del-membro), vada a **Gestisci** e scelga **Termina l’iscrizione**. Serve il diritto di gestire i membri.
+2. Legga che cosa termina e che cosa resta. L'iscrizione termina oggi: la persona non può più aprire lo spazio, usare qui un badge né prenotare, e un cambio di piano o una pausa previsti vengono annullati. Le fatture emesse e gli importi aperti restano come sono; le prenotazioni già fatte restano finché qualcuno non le annulla.
+3. Sotto **Ancora cliente?**, scelga **Sì, mantieni come cliente** per continuare a fatturare alla persona sulla stessa scheda, oppure **No, non più cliente**. Sì è proposto quando una fattura è ancora aperta o un ordine è ancora in corso, e il motivo sta sotto la domanda.
+4. Scelga **Termina l’iscrizione**.
+
+**Da sapere**
+
+- La domanda compare quando **Clienti fatturati** è attivo e Lei può gestire sia i membri sia i clienti fatturati. Chi è già cliente lo resta, e l'attività lo dice. Un cliente non ha accesso allo spazio e non può prenotare nulla.
+- Se il Suo spazio vuole la conferma di un validatore, la persona resta membro fino alla decisione. La Sua scelta attende con la richiesta; se la richiesta viene rifiutata, decade.
+- Può decidere più tardi: sulla pagina della persona uscita, scelga **Mantieni come cliente**, oppure **Riporta tra i clienti** quando la sua scheda è stata archiviata. L'iscrizione resta terminata. Non è proposto se i dati della persona sono stati cancellati.
+- Nessuno termina qui la propria iscrizione, e un proprietario cede prima lo spazio.
+
+**Vedi anche:** [Clienti fatturati](#clienti-fatturati) · [Membri in attesa e in pausa](#membri-in-attesa-e-in-pausa)
 
 <!-- anchor: user.members.subscription -->
 ### L'abbonamento di un membro

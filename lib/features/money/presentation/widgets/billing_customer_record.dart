@@ -26,6 +26,7 @@ import '../../providers/customer_item_code_providers.dart' show customerCodesRea
 import '../customer_codes/customer_codes_section.dart';
 import '../customer_name_text.dart';
 import '../screens/money_view_data.dart';
+import '../was_member_text.dart';
 import 'billing_access_dialog.dart';
 import 'billing_customer_sheet.dart' show billingCustomerProblemText;
 import 'billing_customers_table.dart';
@@ -141,7 +142,12 @@ class BillingCustomerRecord extends ConsumerWidget {
             padding: const EdgeInsets.symmetric(vertical: AppSpacing.xs),
             child: Text(l10n.billingCustomerArchivedNote, key: const ValueKey('billing-customer-archived-note')),
           ),
-        if (!customer.isCustomerOnly) CustomerIsMemberNote(memberId: id),
+        if (wasMemberText(context, customer.wasMember) case final was?)
+          Padding(
+            padding: const EdgeInsets.symmetric(vertical: AppSpacing.xs),
+            child: Text(was, key: const ValueKey('billing-customer-was-member')),
+          ),
+        if (!customer.isCustomer) CustomerIsMemberNote(memberId: id),
         if (canManage) _actions(context, ref, mayChange: mayChange),
         CustomerFiguresSection(workspaceId: workspaceId, customer: customer),
         _Section(
@@ -286,7 +292,7 @@ class BillingCustomerRecord extends ConsumerWidget {
         if (mayChange && customer.isCustomerOnly && !customer.archived && MoneyViewData.mayMakeMembers(ref))
           MakeMemberButton(workspaceId: workspaceId, customer: customer, onEdit: onEdit),
         // #4642 -- a customer added by mistake is archived, never deleted; a member's identity is not
-        if (customer.isCustomerOnly)
+        if (customer.isCustomerOnly || customer.formerMember)
           OutlinedButton.icon(
             key: const ValueKey('billing-customer-archive'),
             onPressed: () => _archive(context, ref, !customer.archived),
