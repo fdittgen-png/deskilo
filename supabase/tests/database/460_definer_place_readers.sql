@@ -104,6 +104,8 @@ insert into listed (sig, tables, reason) values
    'whether the plan lets anybody book a place a lease covers: yes or no and no place''s name; no client calls it, only the lease''s own functions'),
   ('lease_places_standing(uuid,text[],uuid[],timestamp with time zone,timestamp with time zone)', 'reservations',
    'the time and the place of the bookings on what a lease covers, without the person, for who reads or writes the lease under the finance or the lease right; no client calls it, only the lease''s own functions'),
+  ('site_offices_on(uuid,uuid,date)', 'levels,offices',
+   'the ids of the offices of a site, without a name, by which the share of a site is spread; no client calls it, only the cost allocation, for who reads it under the finance and the analysis right'),
   ('lease_place_spot(uuid,text,uuid)', 'desks,levels,offices,seats',
    'the names of the places a lease covers, for who reads or writes the lease under the finance or the lease right; no client calls it, only the lease''s own functions'),
   ('purchase_place_name(purchase_lines)', 'desks,levels,offices,seats',
@@ -241,7 +243,7 @@ select is((select coalesce(string_agg(l.sig, ', ' order by l.sig), '') from list
             where l.reason like 'callable by the service role only%'
               and has_function_privilege('authenticated', l.sig::regprocedure, 'execute')), '',
   'every entry listed as callable by the service role only is not executable by a signed-in client');
-select ok((select count(*) from listed) = 91, 'the list holds 91 reasoned exceptions');
+select ok((select count(*) from listed) = 92, 'the list holds 92 reasoned exceptions');
 
 select * from finish();
 rollback;

@@ -36,6 +36,8 @@ import 'einvoice_gaps_warning.dart';
 import 'invoice_correction_reason_field.dart';
 import 'invoice_issue_runner.dart';
 import 'invoice_missing_banner.dart';
+import 'invoice_month_left_member.dart';
+import 'invoice_period_row.dart';
 import 'invoice_preview_body.dart';
 import 'linked_delivery.dart';
 
@@ -57,7 +59,9 @@ Future<void> showInvoiceIssueSheet(
   final l10n = context.l10n;
   final workspace = ref.read(currentWorkspaceProvider).value;
   if (workspace == null) return;
-  final members = (await ref.read(workspaceMembersProvider.future))
+  final everybody = await ref.read(workspaceMembersProvider.future);
+  final wanted = memberId ?? replaces?.memberId;
+  final members = everybody
       .where((m) => m.status == MemberStatus.active && !m.isKiosk)
       .toList();
   final names = await ref.read(memberNamesProvider.future);
@@ -103,9 +107,8 @@ Future<void> showInvoiceIssueSheet(
       ), iban: workspaceIban(workspace)),
       // Only preselect a member the dropdown offers: the wrong invoice's member may have left.
       initialMemberId:
-          members.any((m) => m.id == (memberId ?? replaces?.memberId))
-              ? (memberId ?? replaces?.memberId)
-              : null,
+          members.any((m) => m.id == wanted) ? wanted : null,
+      leftMember: hasLeft(everybody, wanted),
       initialPeriod: period ?? replaces?.period ?? previousPeriodOf(now),
       initialDetailed: replaces?.detailed ?? false,
       replacesNumber: replaces?.number,
@@ -135,6 +138,7 @@ Future<void> showInvoiceIssueSheet(
       requestId: newRequestId(),
     ),
     onAnswered: () => straight.answered(result.memberId),
+    refusedText: (refusal) => leftMemberRefusalText(ref, l10n, refusal, memberId: result.memberId),
     // it goes to a linked customer, and its original is kept, in the same flow
     afterIssue: (id) => Future.wait([
       delivery.deliver({result.memberId: id}),
@@ -161,6 +165,7 @@ class _InvoiceForm extends StatefulWidget {
     required this.initialPeriod,
     required this.now,
     this.initialMemberId,
+    this.leftMember = false,
     this.initialDetailed = false,
     this.replacesNumber,
   });
@@ -187,6 +192,9 @@ class _InvoiceForm extends StatefulWidget {
   final Future<IssueJudgement> Function(
       String memberId, String period, String correctionReason) readiness;
   final String? initialMemberId;
+
+  /// Whether the form was opened for somebody who left, whom it cannot invoice.
+  final bool leftMember;
   final String initialPeriod;
 
   /// The running instant from `clockProvider` (never a wall-clock read).
@@ -290,30 +298,6 @@ class _InvoiceFormState extends State<_InvoiceForm> {
     unawaited(_load());
   }
 
-  Widget _periodRow(BuildContext context, String monthLabel, bool atCurrent) =>
-        Row(children: [
-      IconButton(
-        tooltip: MaterialLocalizations.of(context).previousMonthTooltip,
-        key: const ValueKey('invoice-period-prev'),
-        icon: const Icon(Icons.chevron_left),
-        onPressed: () => _shiftMonth(-1),
-      ),
-      Expanded(
-        child: Text(
-          monthLabel,
-          key: const ValueKey('invoice-period-label'),
-          textAlign: TextAlign.center,
-          style: Theme.of(context).textTheme.titleMedium,
-        ),
-      ),
-      IconButton(
-        tooltip: MaterialLocalizations.of(context).nextMonthTooltip,
-        key: const ValueKey('invoice-period-next'),
-        icon: const Icon(Icons.chevron_right),
-        onPressed: atCurrent ? null : () => _shiftMonth(1),
-      ),
-    ]);
-
   List<Widget> _publicBuyerFields() {
     final l10n = widget.l10n;
     return [
@@ -404,6 +388,7 @@ class _InvoiceFormState extends State<_InvoiceForm> {
             severity: InlineBannerSeverity.info,
           ),
         ],
+        if (widget.leftMember && _memberId == null) InvoiceLeftMemberLine(l10n: l10n),
         const SizedBox(height: AppSpacing.sm),
         AppDropdownField<String>(
           key: const ValueKey('invoice-member-dropdown'),
@@ -421,7 +406,11 @@ class _InvoiceFormState extends State<_InvoiceForm> {
           },
         ),
         const SizedBox(height: AppSpacing.sm),
-        _periodRow(context, monthLabel, atCurrent),
+        InvoicePeriodRow(
+          monthLabel: monthLabel,
+          onPrevious: () => _shiftMonth(-1),
+          onNext: atCurrent ? null : () => _shiftMonth(1),
+        ),
         // 0067 — a month can be invoiced ONCE; invoicing the running one
         // freezes numbers that are still moving.
         if (atCurrent)

@@ -17,6 +17,7 @@ import '../../../../l10n/app_localizations.dart';
 import '../../domain/lease_entries.dart';
 import '../../domain/lease_use.dart';
 import '../../domain/premises_lease.dart';
+import '../../providers/lease_rent_seam.dart';
 import '../../providers/premises_lease_providers.dart';
 import '../settlement_texts.dart';
 import 'lease_commitments_sheet.dart';
@@ -112,14 +113,21 @@ class PremisesLeaseView extends ConsumerWidget {
   Widget _card(BuildContext context, WidgetRef ref, PremisesLease lease) => _LeaseCard(
     lease: lease,
     currencyCode: currencyCode,
-    onCommitments: () => showLeaseCommitmentsSheet(
-      context,
-      workspaceId,
-      lease.id,
-      currencyCode: currencyCode,
-      canMatch: canMatch,
-      lessorSupplierId: lease.supplierId,
-    ),
+    rentLine: lease.status == LeaseStatus.active || lease.status == LeaseStatus.noticeGiven
+        ? ref.watch(leaseRentLineProvider)?.line(workspaceId, lease.id)
+        : null,
+    onCommitments: () async {
+      await showLeaseCommitmentsSheet(
+        context,
+        workspaceId,
+        lease.id,
+        currencyCode: currencyCode,
+        canMatch: canMatch,
+        lessorSupplierId: lease.supplierId,
+      );
+      // a bill may have been linked there, or taken back
+      if (context.mounted) ref.read(leaseRentLineProvider)?.readAgain(workspaceId, lease.id);
+    },
     onUse: lease.status == LeaseStatus.draft || lease.places.isEmpty
         ? null
         : () => showLeaseUseSheet(context, workspaceId, lease),
@@ -229,9 +237,12 @@ class _LeaseCard extends StatelessWidget {
     required this.onSettle,
     required this.onEdit,
     required this.onCommitments,
+    required this.rentLine,
     required this.onUse,
   });
 
+  /// What spreads the rent; null for a lease that does not run, and for whoever may not read it.
+  final Widget? rentLine;
   final PremisesLease lease;
   final String currencyCode;
   final VoidCallback? onTerm;
@@ -339,6 +350,7 @@ class _LeaseCard extends StatelessWidget {
                         ),
                 ),
               ),
+            ?rentLine,
             _SettlementLines(lease: lease, money: money),
             if (lease.terminated) ...[
               Text(

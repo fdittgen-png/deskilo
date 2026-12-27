@@ -413,5 +413,21 @@
         "type": "int"
       }
     }
+  },
+  "allocationRuleSiteShare": "Its share goes to the rooms of the site in equal parts. While the site has no room, it stays on the site.",
+  "@allocationRuleSiteShare": {
+    "description": "Under the weight of a site in a cost allocation rule"
+  },
+  "allocationLineRuleOnSite": "{basis}, revision {revision}; stays on the site, which has no room",
+  "@allocationLineRuleOnSite": {
+    "description": "A part a rule left on a site without rooms, in the lines behind the amounts",
+    "placeholders": {
+      "basis": {
+        "type": "String"
+      },
+      "revision": {
+        "type": "String"
+      }
+    }
   }
 }

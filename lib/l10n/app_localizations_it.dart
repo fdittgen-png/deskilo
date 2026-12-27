@@ -1273,6 +1273,11 @@ class AppLocalizationsIt extends AppLocalizations {
   String get allocationLinePlaced => 'La riga indica questo luogo';
 
   @override
+  String allocationLineRuleOnSite(String basis, String revision) {
+    return '$basis, revisione $revision; resta sulla sede, che non ha sale';
+  }
+
+  @override
   String get allocationLinesButton => 'Righe dietro gli importi';
 
   @override
@@ -1342,6 +1347,10 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get allocationRuleSaveFailed =>
       'La regola non è stata salvata. Potrebbe essere cambiata nel frattempo: la riapra e riprovi.';
+
+  @override
+  String get allocationRuleSiteShare =>
+      'La sua quota va alle sale della sede in parti uguali. Finché la sede non ha sale, resta sulla sede.';
 
   @override
   String allocationRuleSummary(String basis, String from, String revision) {
@@ -29264,6 +29273,10 @@ class AppLocalizationsIt extends AppLocalizations {
       'L\'emissione è in corso. Attenda che finisca.';
 
   @override
+  String get invoiceMonthLeftMember =>
+      'Questa persona non è più membro. Qui il mese si fattura solo ai membri. Se è ancora Suo cliente, le scriva una fattura per beni o servizi.';
+
+  @override
   String get invoiceMonthNeedsFix => 'Da completare';
 
   @override
@@ -32681,6 +32694,44 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get leaseRefused =>
       'Non salvato. Controlla il locatore, le date e che il contratto non sia già terminato.';
+
+  @override
+  String get leaseRentSpreadConflict =>
+      'Due regole reclamano l’affitto, quindi nessuna lo ripartisce';
+
+  @override
+  String get leaseRentSpreadMixed =>
+      'Le righe dell’ultima fattura dell’affitto sono ripartite in modi diversi';
+
+  @override
+  String get leaseRentSpreadNoBill =>
+      'Nessuna fattura approvata è ancora collegata all’affitto';
+
+  @override
+  String get leaseRentSpreadNone =>
+      'L’affitto non è ripartito: nessuna regola lo copre';
+
+  @override
+  String get leaseRentSpreadPlaced => 'È sul posto indicato dalla fattura';
+
+  @override
+  String leaseRentSpreadRule(String basis) {
+    return 'Secondo la regola «$basis»';
+  }
+
+  @override
+  String get leaseRentSpreadRuleUnread =>
+      'Non è stato possibile leggere la regola. Riprova.';
+
+  @override
+  String get leaseRentSpreadSite => 'È sulla sede indicata dalla fattura';
+
+  @override
+  String get leaseRentSpreadTitle => 'Ripartizione dell’affitto';
+
+  @override
+  String get leaseRentSpreadUnknown =>
+      'Questa versione dell’app non può mostrare la ripartizione dell’affitto';
 
   @override
   String get leaseRuns => 'Il contratto è in corso.';
@@ -51410,11 +51461,15 @@ class AppLocalizationsIt extends AppLocalizations {
       'Pagamento registrato: il membro lo conferma dalla sua parte.';
 
   @override
+  String get registerPaymentDoneLeft =>
+      'Pagamento registrato. La persona è uscita, quindi lo conferma la sua azienda.';
+
+  @override
   String get registerPaymentDoneNoAccount => 'Pagamento registrato.';
 
   @override
   String get registerPaymentHint =>
-      'Un pagamento arrivato allo spazio: lo conferma il membro; per una persona senza account è registrato subito, a meno che una delle sue regole chieda l\'approvazione di qualcun altro. Poi può essere abbinato a una fattura.';
+      'Un pagamento arrivato allo spazio: lo conferma il membro; per una persona uscita, lo conferma la sua azienda; per una persona senza account è registrato subito, a meno che una delle sue regole chieda l\'approvazione di qualcun altro. Poi può essere abbinato a una fattura.';
 
   @override
   String get registerPaymentMember => 'Membro';
@@ -53293,6 +53348,10 @@ class AppLocalizationsIt extends AppLocalizations {
   String requestSince(String when) {
     return 'In attesa da: $when';
   }
+
+  @override
+  String get requestSubjectLeft =>
+      'La persona interessata non è stata interpellata: era già uscita.';
 
   @override
   String get requestWithdraw => 'Ritira';

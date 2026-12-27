@@ -1909,6 +1909,8 @@ Sie möchten die Einkaufsseite der Analyse: was der Raum ausgegeben hat, noch sc
 
 **Gut zu wissen**
 
+- Eine Regel kann einen ganzen **Standort** nennen, nicht nur eine Etage, einen Raum, einen Tisch oder einen Platz. Der Anteil des Standorts geht zu gleichen Teilen an seine Räume, auf den Cent genau; ein Raum mit eigenem Gewicht bekommt beides. Eine Etage ohne Standort zählt zum Hauptstandort. Um die Miete eines Gebäudes anders aufzuteilen, etwa nach Fläche, nehmen Sie den Standort aus der Regel und geben Sie jedem Raum sein eigenes Gewicht.
+- Ein Standort ohne Raum behält seinen Anteil. In den Zeilen hinter den Beträgen steht er unter dem Standort, mit der Regel, die ihn dort gelassen hat. Die Räume eines Standorts sind die des heutigen Plans, auch für frühere Monate.
 - Die Zahlen sagen, was sie zählen. **Fakturiert abzüglich erfasstem Betriebsaufwand** ist kein Gewinn: Abschreibungen und Löhne fehlen, und von den Bankgebühren zählen nur die erfassten. **Ausgezahlt (erfasst)** sind erfasste Zahlungen, kein abgestimmter Kontostand. Darunter sagt die Karte, wie viel davon die Bank bestätigt hat: der Teil dieser Zahlungen, den importierte Kontoauszugszeilen tragen, gezählt im Monat, in dem die Zahlung gemeldet wurde, auch wenn die Bank sie später gebucht hat. Eine zurückgekommene Zahlung ist nicht bestätigt.
 - Abschreibungen sind nur bekannt, wenn bestätigte Buchwerte Ihrer Steuerberatung genau die gewählten Monate abdecken; sonst unbekannt, nie 0.
 - Kosten, die keine Regel verteilt, bleiben unverteilt, nie gleichmäßig geteilt. Die Verteilung ist eine Analyse: Kein Mitglied wird belastet und kein Beleg ändert sich.

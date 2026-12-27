@@ -301,6 +301,27 @@ void main() {
     expect(find.textContaining('it is not known whether the membership ended'), findsOneWidget);
   });
 
+  testWidgets('after a lost answer the second try carries the same request', (tester) async {
+    final s = await _pump(tester);
+    s.space.failNextStatus = const TransportFailure('offline');
+    await _open(tester);
+    await _tap(tester, _confirm);
+    await _tap(tester, _confirm);
+    expect(s.space.statusRequests, hasLength(2));
+    expect(s.space.statusRequests.first, isNotNull);
+    expect(s.space.statusRequests.toSet(), hasLength(1));
+    expect(_status(s), MemberStatus.exited);
+  });
+
+  testWidgets('after a refusal the next try is a request of its own', (tester) async {
+    final s = await _pump(tester);
+    s.space.failNextStatus = const Refusal();
+    await _open(tester);
+    await _tap(tester, _confirm);
+    await _tap(tester, _confirm);
+    expect(s.space.statusRequests.nonNulls.toSet(), hasLength(2));
+  });
+
   for (final width in [390.0, 768.0, 1440.0]) {
     testWidgets('the whole step at $width', (tester) async {
       final s = await _pump(tester, width: width, before: (s) => s.customers.hasRunningOrder = (_) => true);

@@ -1276,6 +1276,11 @@ class AppLocalizationsDe extends AppLocalizations {
   String get allocationLinePlaced => 'Die Zeile nennt diesen Ort';
 
   @override
+  String allocationLineRuleOnSite(String basis, String revision) {
+    return '$basis, Fassung $revision; bleibt beim Standort, der keinen Raum hat';
+  }
+
+  @override
   String get allocationLinesButton => 'Zeilen hinter den Beträgen';
 
   @override
@@ -1345,6 +1350,10 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get allocationRuleSaveFailed =>
       'Die Regel wurde nicht gespeichert. Vielleicht wurde sie inzwischen geändert: öffnen Sie sie erneut und versuchen Sie es noch einmal.';
+
+  @override
+  String get allocationRuleSiteShare =>
+      'Der Anteil geht zu gleichen Teilen an die Räume des Standorts. Solange der Standort keinen Raum hat, bleibt er beim Standort.';
 
   @override
   String allocationRuleSummary(String basis, String from, String revision) {
@@ -29330,6 +29339,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'Die Rechnungen werden gerade ausgestellt. Bitte warten Sie, bis es fertig ist.';
 
   @override
+  String get invoiceMonthLeftMember =>
+      'Diese Person ist kein Mitglied mehr. Ein Monat wird hier nur Mitgliedern berechnet. Ist sie weiterhin Ihr Kunde, schreiben Sie ihr eine Rechnung für Waren oder Leistungen.';
+
+  @override
   String get invoiceMonthNeedsFix => 'Muss ergänzt werden';
 
   @override
@@ -32747,6 +32760,46 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get leaseRefused =>
       'Nicht gespeichert. Prüfen Sie Vermieter und Daten und dass der Vertrag nicht schon beendet ist.';
+
+  @override
+  String get leaseRentSpreadConflict =>
+      'Zwei Regeln beanspruchen die Miete, daher verteilt sie keine';
+
+  @override
+  String get leaseRentSpreadMixed =>
+      'Die Zeilen der letzten Mietrechnung werden unterschiedlich verteilt';
+
+  @override
+  String get leaseRentSpreadNoBill =>
+      'Mit der Miete ist noch keine genehmigte Rechnung verknüpft';
+
+  @override
+  String get leaseRentSpreadNone =>
+      'Die Miete wird nicht verteilt: Keine Regel erfasst sie';
+
+  @override
+  String get leaseRentSpreadPlaced =>
+      'Sie steht auf dem Platz, den die Rechnung nennt';
+
+  @override
+  String leaseRentSpreadRule(String basis) {
+    return 'Nach der Regel „$basis“';
+  }
+
+  @override
+  String get leaseRentSpreadRuleUnread =>
+      'Die Regel konnte nicht gelesen werden. Versuchen Sie es erneut.';
+
+  @override
+  String get leaseRentSpreadSite =>
+      'Sie steht auf dem Standort, den die Rechnung nennt';
+
+  @override
+  String get leaseRentSpreadTitle => 'Verteilung der Miete';
+
+  @override
+  String get leaseRentSpreadUnknown =>
+      'Diese Version der App kann die Verteilung der Miete nicht zeigen';
 
   @override
   String get leaseRuns => 'Der Mietvertrag läuft.';
@@ -51489,11 +51542,15 @@ class AppLocalizationsDe extends AppLocalizations {
       'Zahlung erfasst — das Mitglied bestätigt sie von seiner Seite.';
 
   @override
+  String get registerPaymentDoneLeft =>
+      'Zahlung erfasst. Die Person ist ausgetreten, deshalb bestätigt Ihr Betrieb sie.';
+
+  @override
   String get registerPaymentDoneNoAccount => 'Zahlung erfasst.';
 
   @override
   String get registerPaymentHint =>
-      'Eine Zahlung, die beim Workspace eingegangen ist — das Mitglied bestätigt sie; für eine Person ohne Konto wird sie sofort gebucht, außer eine Ihrer Regeln verlangt die Zustimmung einer anderen Person. Dann kann sie einer Rechnung zugeordnet werden.';
+      'Eine Zahlung, die beim Workspace eingegangen ist — das Mitglied bestätigt sie; für eine ausgetretene Person bestätigt Ihr Betrieb sie; für eine Person ohne Konto wird sie sofort gebucht, außer eine Ihrer Regeln verlangt die Zustimmung einer anderen Person. Dann kann sie einer Rechnung zugeordnet werden.';
 
   @override
   String get registerPaymentMember => 'Mitglied';
@@ -53375,6 +53432,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String requestSince(String when) {
     return 'Wartet seit: $when';
   }
+
+  @override
+  String get requestSubjectLeft =>
+      'Die betroffene Person wurde nicht gefragt: Sie war bereits ausgetreten.';
 
   @override
   String get requestWithdraw => 'Zurückziehen';

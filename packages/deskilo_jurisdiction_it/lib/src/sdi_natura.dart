@@ -12,6 +12,8 @@
 // | not taxable in Italy for its place (art. 7-7-septies) | N2.1 |         | N2.1, whatever the country of the customer |
 // | the same, the customer owes the VAT in the Union   | N2.1   | INVCONT | N2.1, for art. 21, comma 6-bis, letter a   |
 // | a reverse charge at home                           | N6.9   |         | N6.9, never for a customer in the Union    |
+// | a service for a business outside the Union         | N2.1   |         | N2.1, for art. 21, comma 6-bis, letter b   |
+// | goods exported from the Union                      | N3.1   |         | N3.1, "esportazioni di beni" (art. 8)      |
 import 'package:deskilo_jurisdiction_api/deskilo_jurisdiction_api.dart' show SupplyNature;
 
 /// The Natura of a supply that is not taxable in Italy because of its place.
@@ -22,7 +24,7 @@ const sdiReverseChargeNote = 'INVCONT';
 
 /// Why a 0 % line carries no VAT, in SdI's codes (the FatturaPA and the
 /// registro IVA read the same one). Null for a taxed line. Work on a building abroad is not taxable in Italy, so neither
-/// its category nor the customer's country decides.
+/// its category nor the customer's country decides; a supply outside the Union is an export only where it is goods.
 String? fatturaPaNatura(String category, {required String buyerCountry, SupplyNature nature = SupplyNature.service}) =>
     nature == SupplyNature.workAbroad
     ? _elsewhere
@@ -31,7 +33,7 @@ String? fatturaPaNatura(String category, {required String buyerCountry, SupplyNa
         'E' => 'N4',
         'Z' => 'N3.5',
         'K' => 'N3.2',
-        'G' => 'N3.1',
+        'G' => nature == SupplyNature.goods ? 'N3.1' : _elsewhere,
         'AE' => buyerCountry.toUpperCase() == 'IT' ? 'N6.9' : 'N2.1',
         _ => null,
       };

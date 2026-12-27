@@ -27,6 +27,7 @@ import '../../features/money/presentation/widgets/billing_customer_sheet.dart' s
 import '../../features/money/presentation/widgets/former_member_customer_task.dart';
 import '../../features/money/providers/billing_customer_providers.dart';
 import '../../features/money/providers/former_member_providers.dart';
+import '../../features/workspace/application/member_admin_commands.dart';
 import '../../features/workspace/domain/member.dart';
 import '../../features/workspace/providers/member_admin_providers.dart';
 import '../../features/workspace/providers/workspace_providers.dart';
@@ -105,6 +106,9 @@ class _EndMembershipTaskState extends ConsumerState<_EndMembershipTask> {
   /// Whether the question is this person's to answer; settled when the task opens.
   late final bool _mayKeep = ref.read(mayKeepFormerMembersProvider);
 
+  /// Keeps the request of the leaving across its tries.
+  final _ending = EndMembershipAttempt();
+
   /// Keeps the request of the choice across its tries.
   final _attempt = BillingCustomerCreateAttempt();
 
@@ -164,9 +168,10 @@ class _EndMembershipTaskState extends ConsumerState<_EndMembershipTask> {
   Future<void> _send() async {
     _begin();
     final ended = await runCommand(
-      () => ref.read(memberAdminCommandsProvider).endMembership(widget.memberId),
+      () => ref.read(memberAdminCommandsProvider).endMembership(widget.memberId, _ending),
       what: 'membership not ended',
     );
+    _ending.settled(ended);
     if (!mounted) return;
     // an answer that got lost says nothing: the members do
     final left = ended is CommandDone || (ended is CommandUnreached && await _hasLeft());

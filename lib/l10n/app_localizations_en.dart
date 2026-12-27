@@ -1266,6 +1266,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get allocationLinePlaced => 'The line names this place';
 
   @override
+  String allocationLineRuleOnSite(String basis, String revision) {
+    return '$basis, revision $revision; stays on the site, which has no room';
+  }
+
+  @override
   String get allocationLinesButton => 'Lines behind the amounts';
 
   @override
@@ -1335,6 +1340,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get allocationRuleSaveFailed =>
       'The rule was not saved. It may have changed meanwhile: reopen it and try again.';
+
+  @override
+  String get allocationRuleSiteShare =>
+      'Its share goes to the rooms of the site in equal parts. While the site has no room, it stays on the site.';
 
   @override
   String allocationRuleSummary(String basis, String from, String revision) {
@@ -29024,6 +29033,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'Issuing is running. Wait for it to finish.';
 
   @override
+  String get invoiceMonthLeftMember =>
+      'This person is no longer a member. A month is invoiced here for members only. If they are still your customer, write them an invoice for goods or services.';
+
+  @override
   String get invoiceMonthNeedsFix => 'Needs a fix';
 
   @override
@@ -32416,6 +32429,43 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get leaseRefused =>
       'It was not saved. Check the lessor, the dates and that the lease is not already terminated.';
+
+  @override
+  String get leaseRentSpreadConflict =>
+      'Two rules claim the rent, so neither spreads it';
+
+  @override
+  String get leaseRentSpreadMixed =>
+      'The lines of the last rent bill are spread in different ways';
+
+  @override
+  String get leaseRentSpreadNoBill =>
+      'No approved bill is linked to the rent yet';
+
+  @override
+  String get leaseRentSpreadNone => 'The rent is not spread: no rule covers it';
+
+  @override
+  String get leaseRentSpreadPlaced => 'It stands on the place its bill names';
+
+  @override
+  String leaseRentSpreadRule(String basis) {
+    return 'By the rule “$basis”';
+  }
+
+  @override
+  String get leaseRentSpreadRuleUnread =>
+      'The rule could not be read. Try again.';
+
+  @override
+  String get leaseRentSpreadSite => 'It stands on the site its bill names';
+
+  @override
+  String get leaseRentSpreadTitle => 'How the rent is spread';
+
+  @override
+  String get leaseRentSpreadUnknown =>
+      'This version of the app cannot show how the rent is spread';
 
   @override
   String get leaseRuns => 'The lease is running.';
@@ -50999,11 +51049,15 @@ class AppLocalizationsEn extends AppLocalizations {
       'Payment registered — the member confirms it from their side.';
 
   @override
+  String get registerPaymentDoneLeft =>
+      'Payment registered. The person has left, so your business confirms it.';
+
+  @override
   String get registerPaymentDoneNoAccount => 'Payment registered.';
 
   @override
   String get registerPaymentHint =>
-      'A payment that reached the workspace — the member confirms it; for a person without an account it is booked at once, unless a rule of yours asks somebody else. Then it can be matched to an invoice.';
+      'A payment that reached the workspace — the member confirms it; for somebody who has left, your business confirms it; for a person without an account it is booked at once, unless a rule of yours asks somebody else. Then it can be matched to an invoice.';
 
   @override
   String get registerPaymentMember => 'Member';
@@ -52862,6 +52916,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String requestSince(String when) {
     return 'Waiting since $when';
   }
+
+  @override
+  String get requestSubjectLeft =>
+      'The person it is about was not asked: they had left.';
 
   @override
   String get requestWithdraw => 'Withdraw';

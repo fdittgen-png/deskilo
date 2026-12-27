@@ -764,6 +764,7 @@ Der Raum mietet seine Räumlichkeiten, und Sie möchten Miete und Nebenkosten ei
 - Nach der Kündigung enden die geplanten Beträge am Vertragsende. Bereits vorgelegte Fälligkeiten bleiben erhalten.
 - Eine Abrechnung zieht die im Zeitraum gezahlten Vorauszahlungen ab: Ein Saldo ist am gewählten Tag fällig, ein Überschuss wird als Gutschrift erfasst. Ein Zeitraum wird nur einmal abgerechnet.
 - Den Vertrag zu erfassen braucht **Mietvertrag der Räume erfassen**; der Raum muss **Mietvertrag der Räume** eingeschaltet haben.
+- **Verteilung der Miete** bei einem laufenden Mietvertrag sagt, welche Regel die Miete auf Ihre Räume aufteilt, oder dass es keine tut, dass zwei Regeln sie beanspruchen oder dass die Rechnung selbst den Platz nennt. Das wird aus der neuesten genehmigten Rechnung gelesen, die mit der Miete verknüpft ist. Tippen Sie darauf, um die Regel zu öffnen, wenn Sie Regeln ändern dürfen. Sie sehen die Zeile, wenn Sie den Mietvertrag und die Kostenzahlen lesen dürfen. Mehr im [Leitfaden für Inhaber](help:user.invoicing.bi-costs).
 
 **Siehe auch:** [Mietfälligkeiten und die Rechnungen, die sie decken](help:user.money.purchases.commitments) · [Lieferantensalden](help:user.money.suppliers.balance)
 

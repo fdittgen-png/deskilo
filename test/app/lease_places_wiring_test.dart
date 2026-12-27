@@ -11,6 +11,7 @@ import 'package:deskilo/core/demo/demo_session.dart';
 import 'package:deskilo/core/demo/seed/demo_space_seed.dart' show DemoSpace;
 import 'package:deskilo/core/navigation/place_seams.dart';
 import 'package:deskilo/features/money/domain/premises_lease.dart';
+import 'package:deskilo/features/money/providers/lease_rent_seam.dart';
 import 'package:deskilo/features/money/providers/place_calendar_seam.dart';
 import 'package:deskilo/features/reservations/domain/reservation.dart';
 import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
@@ -45,6 +46,19 @@ ProviderContainer _app(Set<WorkspacePermission> held, Set<WorkspaceFeature> on) 
 }
 
 void main() {
+  test('the line about the rent is there for whoever may read the lease and the cost allocation, while both are on', () {
+    const rights = {WorkspacePermission.viewFinances, WorkspacePermission.viewAnalytics};
+    const on = {WorkspaceFeature.premisesLease, WorkspaceFeature.purchaseAnalytics};
+    expect(_app(rights, on).read(leaseRentLineProvider), isNotNull);
+    for (final right in rights) {
+      expect(_app(rights.difference({right}), on).read(leaseRentLineProvider), isNull, reason: 'without $right');
+    }
+    for (final feature in on) {
+      expect(_app(rights, on.difference({feature})).read(leaseRentLineProvider), isNull, reason: 'without $feature');
+    }
+    expect(_app({WorkspacePermission.manageLease}, on).read(leaseRentLineProvider), isNull);
+  });
+
   testWidgets('the calendar on one place shows it, what lies in it and what takes it along; the filter comes off', (tester) async {
     await pumpDeskCalendar(tester, query: _week(''));
     final all = _board(tester).resources.length;

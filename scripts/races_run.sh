@@ -44,6 +44,7 @@ scripts/session_timetable_race.sh
 scripts/session_price_race.sh
 scripts/session_sale_share_race.sh
 scripts/records_join_race.sh
+scripts/membership_end_race.sh
 scripts/session_place_settle_race.sh
 scripts/session_course_race.sh
 scripts/session_fee_race.sh

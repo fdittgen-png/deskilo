@@ -706,5 +706,50 @@
   "purchasesPurposeReview": "À vérifier",
   "@purchasesPurposeReview": {
     "description": "#2576 equipment register: what a purchase line is for"
+  },
+  "leaseRentSpreadTitle": "Répartition du loyer",
+  "@leaseRentSpreadTitle": {
+    "description": "Title of the line on a lease that says what spreads its rent"
+  },
+  "leaseRentSpreadRule": "Selon la règle « {basis} »",
+  "@leaseRentSpreadRule": {
+    "description": "The rule that spreads the rent; basis is what the rule says it goes by",
+    "placeholders": {
+      "basis": {
+        "type": "String"
+      }
+    }
+  },
+  "leaseRentSpreadNone": "Le loyer n’est pas réparti : aucune règle ne le couvre",
+  "@leaseRentSpreadNone": {
+    "description": "What the line about the rent of a lease says"
+  },
+  "leaseRentSpreadPlaced": "Il est porté par le lieu que nomme sa facture",
+  "@leaseRentSpreadPlaced": {
+    "description": "What the line about the rent of a lease says"
+  },
+  "leaseRentSpreadSite": "Il est porté par le site que nomme sa facture",
+  "@leaseRentSpreadSite": {
+    "description": "What the line about the rent of a lease says"
+  },
+  "leaseRentSpreadConflict": "Deux règles visent le loyer, aucune ne le répartit donc",
+  "@leaseRentSpreadConflict": {
+    "description": "What the line about the rent of a lease says"
+  },
+  "leaseRentSpreadMixed": "Les lignes de la dernière facture de loyer sont réparties de façons différentes",
+  "@leaseRentSpreadMixed": {
+    "description": "What the line about the rent of a lease says"
+  },
+  "leaseRentSpreadNoBill": "Aucune facture approuvée n’est encore liée au loyer",
+  "@leaseRentSpreadNoBill": {
+    "description": "What the line about the rent of a lease says"
+  },
+  "leaseRentSpreadUnknown": "Cette version de l’application ne sait pas montrer la répartition du loyer",
+  "@leaseRentSpreadUnknown": {
+    "description": "What the line about the rent of a lease says"
+  },
+  "leaseRentSpreadRuleUnread": "La règle n’a pas pu être lue. Réessayez.",
+  "@leaseRentSpreadRuleUnread": {
+    "description": "What the line about the rent of a lease says"
   }
 }

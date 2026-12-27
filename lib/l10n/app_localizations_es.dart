@@ -1273,6 +1273,11 @@ class AppLocalizationsEs extends AppLocalizations {
   String get allocationLinePlaced => 'La línea nombra este lugar';
 
   @override
+  String allocationLineRuleOnSite(String basis, String revision) {
+    return '$basis, revisión $revision; se queda en la sede, que no tiene ninguna sala';
+  }
+
+  @override
   String get allocationLinesButton => 'Líneas detrás de los importes';
 
   @override
@@ -1343,6 +1348,10 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get allocationRuleSaveFailed =>
       'La regla no se guardó. Puede que haya cambiado entretanto: vuelva a abrirla e inténtelo de nuevo.';
+
+  @override
+  String get allocationRuleSiteShare =>
+      'Su parte va a las salas de la sede a partes iguales. Mientras la sede no tenga ninguna sala, se queda en la sede.';
 
   @override
   String allocationRuleSummary(String basis, String from, String revision) {
@@ -29218,6 +29227,10 @@ class AppLocalizationsEs extends AppLocalizations {
       'La emisión está en curso. Espere a que termine.';
 
   @override
+  String get invoiceMonthLeftMember =>
+      'Esta persona ya no es miembro. Aquí solo se factura el mes de los miembros. Si sigue siendo cliente suyo, hágale una factura de bienes o servicios.';
+
+  @override
   String get invoiceMonthNeedsFix => 'Hay que completarlo';
 
   @override
@@ -32626,6 +32639,44 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get leaseRefused =>
       'No se guardó. Compruebe el arrendador, las fechas y que el contrato no esté ya terminado.';
+
+  @override
+  String get leaseRentSpreadConflict =>
+      'Dos reglas reclaman el alquiler, así que ninguna lo reparte';
+
+  @override
+  String get leaseRentSpreadMixed =>
+      'Las líneas de la última factura del alquiler se reparten de formas distintas';
+
+  @override
+  String get leaseRentSpreadNoBill =>
+      'Todavía no hay ninguna factura aprobada vinculada al alquiler';
+
+  @override
+  String get leaseRentSpreadNone =>
+      'El alquiler no se reparte: ninguna regla lo cubre';
+
+  @override
+  String get leaseRentSpreadPlaced => 'Está en el lugar que nombra su factura';
+
+  @override
+  String leaseRentSpreadRule(String basis) {
+    return 'Según la regla «$basis»';
+  }
+
+  @override
+  String get leaseRentSpreadRuleUnread =>
+      'No se pudo leer la regla. Inténtelo de nuevo.';
+
+  @override
+  String get leaseRentSpreadSite => 'Está en la sede que nombra su factura';
+
+  @override
+  String get leaseRentSpreadTitle => 'Reparto del alquiler';
+
+  @override
+  String get leaseRentSpreadUnknown =>
+      'Esta versión de la aplicación no puede mostrar el reparto del alquiler';
 
   @override
   String get leaseRuns => 'El contrato está en vigor.';
@@ -51316,11 +51367,15 @@ class AppLocalizationsEs extends AppLocalizations {
       'Pago registrado: el socio lo confirma por su parte.';
 
   @override
+  String get registerPaymentDoneLeft =>
+      'Pago registrado. La persona se ha ido, así que lo confirma su empresa.';
+
+  @override
   String get registerPaymentDoneNoAccount => 'Pago registrado.';
 
   @override
   String get registerPaymentHint =>
-      'Un pago que llegó al espacio: lo confirma el socio; para una persona sin cuenta se contabiliza enseguida, salvo que una de sus reglas pida la aprobación de otra persona. Luego puede conciliarse con una factura.';
+      'Un pago que llegó al espacio: lo confirma el socio; para una persona que se ha ido, lo confirma su empresa; para una persona sin cuenta se contabiliza enseguida, salvo que una de sus reglas pida la aprobación de otra persona. Luego puede conciliarse con una factura.';
 
   @override
   String get registerPaymentMember => 'Socio';
@@ -53193,6 +53248,10 @@ class AppLocalizationsEs extends AppLocalizations {
   String requestSince(String when) {
     return 'En espera desde: $when';
   }
+
+  @override
+  String get requestSubjectLeft =>
+      'No se preguntó a la persona a la que se refiere: ya se había ido.';
 
   @override
   String get requestWithdraw => 'Retirar';

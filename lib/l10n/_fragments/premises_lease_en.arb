@@ -706,5 +706,50 @@
   "purchasesPurposeReview": "Needs review",
   "@purchasesPurposeReview": {
     "description": "#2576 equipment register: what a purchase line is for"
+  },
+  "leaseRentSpreadTitle": "How the rent is spread",
+  "@leaseRentSpreadTitle": {
+    "description": "Title of the line on a lease that says what spreads its rent"
+  },
+  "leaseRentSpreadRule": "By the rule “{basis}”",
+  "@leaseRentSpreadRule": {
+    "description": "The rule that spreads the rent; basis is what the rule says it goes by",
+    "placeholders": {
+      "basis": {
+        "type": "String"
+      }
+    }
+  },
+  "leaseRentSpreadNone": "The rent is not spread: no rule covers it",
+  "@leaseRentSpreadNone": {
+    "description": "What the line about the rent of a lease says"
+  },
+  "leaseRentSpreadPlaced": "It stands on the place its bill names",
+  "@leaseRentSpreadPlaced": {
+    "description": "What the line about the rent of a lease says"
+  },
+  "leaseRentSpreadSite": "It stands on the site its bill names",
+  "@leaseRentSpreadSite": {
+    "description": "What the line about the rent of a lease says"
+  },
+  "leaseRentSpreadConflict": "Two rules claim the rent, so neither spreads it",
+  "@leaseRentSpreadConflict": {
+    "description": "What the line about the rent of a lease says"
+  },
+  "leaseRentSpreadMixed": "The lines of the last rent bill are spread in different ways",
+  "@leaseRentSpreadMixed": {
+    "description": "What the line about the rent of a lease says"
+  },
+  "leaseRentSpreadNoBill": "No approved bill is linked to the rent yet",
+  "@leaseRentSpreadNoBill": {
+    "description": "What the line about the rent of a lease says"
+  },
+  "leaseRentSpreadUnknown": "This version of the app cannot show how the rent is spread",
+  "@leaseRentSpreadUnknown": {
+    "description": "What the line about the rent of a lease says"
+  },
+  "leaseRentSpreadRuleUnread": "The rule could not be read. Try again.",
+  "@leaseRentSpreadRuleUnread": {
+    "description": "What the line about the rent of a lease says"
   }
 }

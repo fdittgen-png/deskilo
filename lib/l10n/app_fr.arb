@@ -573,6 +573,7 @@
   "allocationLineByRule": "{basis}, révision {revision}",
   "allocationLineOnSite": "La ligne nomme le site et aucune règle ne la répartit",
   "allocationLinePlaced": "La ligne nomme ce lieu",
+  "allocationLineRuleOnSite": "{basis}, révision {revision} ; reste sur le site, qui n’a pas de salle",
   "allocationLinesButton": "Lignes derrière les montants",
   "allocationLinesEmpty": "Aucun montant ces mois-ci.",
   "allocationLinesTitle": "Les lignes de coût derrière chaque montant",
@@ -592,6 +593,7 @@
   "allocationRuleRetireBody": "À partir de ce mois, la règle ne répartit plus rien. Les mois précédents la gardent.",
   "allocationRuleRetired": "arrêtée",
   "allocationRuleSaveFailed": "La règle n'a pas été enregistrée. Elle a peut-être changé entre-temps : rouvrez-la et réessayez.",
+  "allocationRuleSiteShare": "Sa part va aux salles du site à parts égales. Tant que le site n’a pas de salle, elle reste sur le site.",
   "allocationRuleSummary": "{basis} · depuis le {from} · révision {revision}",
   "allocationRuleWeights": "Poids (nombres entiers ; vide ou 0 : aucune part)",
   "allocationRulesButton": "Règles de répartition",
@@ -15212,6 +15214,10 @@
   "invoiceMonthIssued": "Émise",
   "invoiceMonthIssuing": "Émission…",
   "invoiceMonthLeaveBlocked": "L'émission est en cours. Attendez qu'elle se termine.",
+  "invoiceMonthLeftMember": "Cette personne n’est plus membre. Ici, un mois n’est facturé qu’aux membres. Si elle est toujours votre client, faites-lui une facture de biens ou de services.",
+  "@invoiceMonthLeftMember": {
+    "description": "The bill of a member's month was opened for, or refused for, a person who left; names the other kind of invoice"
+  },
   "invoiceMonthNeedsFix": "À compléter",
   "invoiceMonthNeedsFixCount": "{count, plural, one{{count} à compléter} other{{count} à compléter}}",
   "invoiceMonthNeedsFixLine": "À compléter : {missing}",
@@ -17487,6 +17493,51 @@
   "leaseRefused": "Non enregistré. Vérifiez le bailleur, les dates et que le bail n’est pas déjà résilié.",
   "@leaseRefused": {
     "description": "#2569 premises lease"
+  },
+  "leaseRentSpreadConflict": "Deux règles visent le loyer, aucune ne le répartit donc",
+  "@leaseRentSpreadConflict": {
+    "description": "What the line about the rent of a lease says"
+  },
+  "leaseRentSpreadMixed": "Les lignes de la dernière facture de loyer sont réparties de façons différentes",
+  "@leaseRentSpreadMixed": {
+    "description": "What the line about the rent of a lease says"
+  },
+  "leaseRentSpreadNoBill": "Aucune facture approuvée n’est encore liée au loyer",
+  "@leaseRentSpreadNoBill": {
+    "description": "What the line about the rent of a lease says"
+  },
+  "leaseRentSpreadNone": "Le loyer n’est pas réparti : aucune règle ne le couvre",
+  "@leaseRentSpreadNone": {
+    "description": "What the line about the rent of a lease says"
+  },
+  "leaseRentSpreadPlaced": "Il est porté par le lieu que nomme sa facture",
+  "@leaseRentSpreadPlaced": {
+    "description": "What the line about the rent of a lease says"
+  },
+  "leaseRentSpreadRule": "Selon la règle « {basis} »",
+  "@leaseRentSpreadRule": {
+    "description": "The rule that spreads the rent; basis is what the rule says it goes by",
+    "placeholders": {
+      "basis": {
+        "type": "String"
+      }
+    }
+  },
+  "leaseRentSpreadRuleUnread": "La règle n’a pas pu être lue. Réessayez.",
+  "@leaseRentSpreadRuleUnread": {
+    "description": "What the line about the rent of a lease says"
+  },
+  "leaseRentSpreadSite": "Il est porté par le site que nomme sa facture",
+  "@leaseRentSpreadSite": {
+    "description": "What the line about the rent of a lease says"
+  },
+  "leaseRentSpreadTitle": "Répartition du loyer",
+  "@leaseRentSpreadTitle": {
+    "description": "Title of the line on a lease that says what spreads its rent"
+  },
+  "leaseRentSpreadUnknown": "Cette version de l’application ne sait pas montrer la répartition du loyer",
+  "@leaseRentSpreadUnknown": {
+    "description": "What the line about the rent of a lease says"
   },
   "leaseRuns": "Le bail est en cours.",
   "leaseSaved": "Enregistré",
@@ -25754,11 +25805,15 @@
   "registerPaymentAmount": "Montant",
   "registerPaymentDate": "Payé le",
   "registerPaymentDone": "Paiement enregistré — le membre le confirme de son côté.",
+  "registerPaymentDoneLeft": "Paiement enregistré. La personne est partie : votre entreprise le confirme.",
+  "@registerPaymentDoneLeft": {
+    "description": "After a payment was registered for somebody who left and has an account: a validator of the business confirms it"
+  },
   "registerPaymentDoneNoAccount": "Paiement enregistré.",
   "@registerPaymentDoneNoAccount": {
     "description": "after registering a payment for a person without an account"
   },
-  "registerPaymentHint": "Un paiement arrivé à l'espace — le membre le confirme ; pour une personne sans compte, il est comptabilisé aussitôt, sauf si une de vos règles demande l'accord de quelqu'un d'autre. Il peut ensuite être rapproché d'une facture.",
+  "registerPaymentHint": "Un paiement arrivé à l'espace — le membre le confirme ; pour une personne qui est partie, votre entreprise le confirme ; pour une personne sans compte, il est comptabilisé aussitôt, sauf si une de vos règles demande l'accord de quelqu'un d'autre. Il peut ensuite être rapproché d'une facture.",
   "registerPaymentMember": "Membre",
   "registerPaymentMethod": "Moyen",
   "registerPaymentSubmit": "Enregistrer",
@@ -27378,6 +27433,7 @@
   "requestPersonAway": "La personne concernée n'est pas active pour le moment. La demande attend son retour, ou d'être retirée par la personne qui l'a faite.",
   "requestRuleStuck": "Avec sa règle, personne ne peut la faire aboutir pour le moment.",
   "requestSince": "En attente depuis : {when}",
+  "requestSubjectLeft": "La personne concernée n'a pas été consultée : elle était déjà partie.",
   "requestWithdraw": "Retirer",
   "requestWithdrawBody": "Rien ne change, et plus personne n'est sollicité. Vous pourrez refaire la demande plus tard.",
   "requestWithdrawFailed": "La demande n'a pas pu être retirée. Réessayez.",

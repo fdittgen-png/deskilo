@@ -4,13 +4,13 @@
             "enums": 0,
             "views": 0,
             "tables": 489,
-            "columns": 7939,
+            "columns": 7942,
             "domains": 0,
             "partitions": 0,
             "foreignKeys": 1363
         },
         "source": "PostgreSQL catalogues (pg_class, pg_attribute, pg_constraint, pg_index, pg_inherits, pg_type) of the migration replay",
-        "checksum": "12851558cb4d24679cfdc77d97087988a79b5b5ec690e881375a1ca4e763b3b6",
+        "checksum": "31c2b1016742cdd6a9e2e92369ab315c9d139f1b9d7f2d7888c78e03ffaf29c2",
         "excluded": [
             "pg_catalog",
             "information_schema",
@@ -19,7 +19,7 @@
             "managed platform schemas (auth, storage, realtime, ...): version-qualified, not application migrations",
             "row values, function bodies, view definitions"
         ],
-        "schemaMarker": 1444,
+        "schemaMarker": 1445,
         "postgresMajor": 17,
         "applicationSchema": "public"
     },
@@ -42107,6 +42107,20 @@
                     "comment": "The day the project was closed; empty while it is open.",
                     "notNull": false,
                     "position": 22
+                },
+                {
+                    "name": "place_country",
+                    "type": "text",
+                    "comment": "The country the building stands in, for work on a building; empty means the country of the business.",
+                    "notNull": false,
+                    "position": 23
+                },
+                {
+                    "name": "place_vat_reviewed",
+                    "type": "boolean",
+                    "comment": "The business has said that the customer owes the VAT in the country of the building; empty means it has not.",
+                    "notNull": false,
+                    "position": 24
                 }
             ],
             "indexes": [
@@ -42222,6 +42236,17 @@
                     "validated": true,
                     "deferrable": false,
                     "definition": "PRIMARY KEY (id)"
+                },
+                {
+                    "name": "freelance_projects_place_country_check",
+                    "type": "check",
+                    "columns": [
+                        "place_country"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK (((place_country IS NULL) OR country_code_ok(place_country, false)))"
                 },
                 {
                     "name": "freelance_projects_supply_check",
@@ -78021,6 +78046,13 @@
                     "comment": "The milestone of the same project this work is for.",
                     "notNull": false,
                     "position": 32
+                },
+                {
+                    "name": "place",
+                    "type": "text",
+                    "comment": "Where an event takes place, as it was typed; empty where nobody said it, and on every other kind of entry.",
+                    "notNull": false,
+                    "position": 33
                 }
             ],
             "indexes": [
@@ -78109,6 +78141,18 @@
                     "validated": true,
                     "deferrable": false,
                     "definition": "CHECK ((billable OR (kind = ANY (ARRAY['Time'::text, 'Sale'::text]))))"
+                },
+                {
+                    "name": "project_entries_check",
+                    "type": "check",
+                    "columns": [
+                        "place",
+                        "kind"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK (((place IS NULL) OR ((kind = 'Event'::text) AND ((char_length(place) >= 1) AND (char_length(place) <= 120)))))"
                 },
                 {
                     "name": "project_entries_check1",

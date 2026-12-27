@@ -1279,6 +1279,11 @@ class AppLocalizationsFr extends AppLocalizations {
   String get allocationLinePlaced => 'La ligne nomme ce lieu';
 
   @override
+  String allocationLineRuleOnSite(String basis, String revision) {
+    return '$basis, révision $revision ; reste sur le site, qui n’a pas de salle';
+  }
+
+  @override
   String get allocationLinesButton => 'Lignes derrière les montants';
 
   @override
@@ -1349,6 +1354,10 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get allocationRuleSaveFailed =>
       'La règle n\'a pas été enregistrée. Elle a peut-être changé entre-temps : rouvrez-la et réessayez.';
+
+  @override
+  String get allocationRuleSiteShare =>
+      'Sa part va aux salles du site à parts égales. Tant que le site n’a pas de salle, elle reste sur le site.';
 
   @override
   String allocationRuleSummary(String basis, String from, String revision) {
@@ -29345,6 +29354,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'L\'émission est en cours. Attendez qu\'elle se termine.';
 
   @override
+  String get invoiceMonthLeftMember =>
+      'Cette personne n’est plus membre. Ici, un mois n’est facturé qu’aux membres. Si elle est toujours votre client, faites-lui une facture de biens ou de services.';
+
+  @override
   String get invoiceMonthNeedsFix => 'À compléter';
 
   @override
@@ -32767,6 +32780,46 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get leaseRefused =>
       'Non enregistré. Vérifiez le bailleur, les dates et que le bail n’est pas déjà résilié.';
+
+  @override
+  String get leaseRentSpreadConflict =>
+      'Deux règles visent le loyer, aucune ne le répartit donc';
+
+  @override
+  String get leaseRentSpreadMixed =>
+      'Les lignes de la dernière facture de loyer sont réparties de façons différentes';
+
+  @override
+  String get leaseRentSpreadNoBill =>
+      'Aucune facture approuvée n’est encore liée au loyer';
+
+  @override
+  String get leaseRentSpreadNone =>
+      'Le loyer n’est pas réparti : aucune règle ne le couvre';
+
+  @override
+  String get leaseRentSpreadPlaced =>
+      'Il est porté par le lieu que nomme sa facture';
+
+  @override
+  String leaseRentSpreadRule(String basis) {
+    return 'Selon la règle « $basis »';
+  }
+
+  @override
+  String get leaseRentSpreadRuleUnread =>
+      'La règle n’a pas pu être lue. Réessayez.';
+
+  @override
+  String get leaseRentSpreadSite =>
+      'Il est porté par le site que nomme sa facture';
+
+  @override
+  String get leaseRentSpreadTitle => 'Répartition du loyer';
+
+  @override
+  String get leaseRentSpreadUnknown =>
+      'Cette version de l’application ne sait pas montrer la répartition du loyer';
 
   @override
   String get leaseRuns => 'Le bail est en cours.';
@@ -51540,11 +51593,15 @@ class AppLocalizationsFr extends AppLocalizations {
       'Paiement enregistré — le membre le confirme de son côté.';
 
   @override
+  String get registerPaymentDoneLeft =>
+      'Paiement enregistré. La personne est partie : votre entreprise le confirme.';
+
+  @override
   String get registerPaymentDoneNoAccount => 'Paiement enregistré.';
 
   @override
   String get registerPaymentHint =>
-      'Un paiement arrivé à l\'espace — le membre le confirme ; pour une personne sans compte, il est comptabilisé aussitôt, sauf si une de vos règles demande l\'accord de quelqu\'un d\'autre. Il peut ensuite être rapproché d\'une facture.';
+      'Un paiement arrivé à l\'espace — le membre le confirme ; pour une personne qui est partie, votre entreprise le confirme ; pour une personne sans compte, il est comptabilisé aussitôt, sauf si une de vos règles demande l\'accord de quelqu\'un d\'autre. Il peut ensuite être rapproché d\'une facture.';
 
   @override
   String get registerPaymentMember => 'Membre';
@@ -53428,6 +53485,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String requestSince(String when) {
     return 'En attente depuis : $when';
   }
+
+  @override
+  String get requestSubjectLeft =>
+      'La personne concernée n\'a pas été consultée : elle était déjà partie.';
 
   @override
   String get requestWithdraw => 'Retirer';

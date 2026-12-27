@@ -2373,6 +2373,8 @@ public,freelance_projects,table,19,vat_rate_id,uuid,false,,,,false,public.vat_ra
 public,freelance_projects,table,20,cost_budget,"numeric(16,4)",false,,,,false,,"What the project may cost before VAT, for whoever manages purchases."
 public,freelance_projects,table,21,revision,integer,true,1,,,false,,Goes up with every save of the project; a save names the one it read.
 public,freelance_projects,table,22,closed_on,date,false,,,,false,,The day the project was closed; empty while it is open.
+public,freelance_projects,table,23,place_country,text,false,,,,false,,"The country the building stands in, for work on a building; empty means the country of the business."
+public,freelance_projects,table,24,place_vat_reviewed,boolean,false,,,,false,,The business has said that the customer owes the VAT in the country of the building; empty means it has not.
 public,goods_deliveries,table,1,id,uuid,true,gen_random_uuid(),,,true,,
 public,goods_deliveries,table,2,workspace_id,uuid,true,,,,false,public.workspaces.id,
 public,goods_deliveries,table,3,source_kind,text,true,,,,false,,
@@ -4530,6 +4532,7 @@ public,project_entries,table,29,review,text,false,,,,false,,"How far a member's 
 public,project_entries,table,30,event,uuid,false,,,,false,,The request of the last time the entry was sent for a decision.
 public,project_entries,table,31,reservation,uuid,false,,,,false,public.reservations.id,"The booking of a place this event was made of, or the time made of that event; the booking lives on without it."
 public,project_entries,table,32,milestone,uuid,false,,,,false,public.project_milestones.id,The milestone of the same project this work is for.
+public,project_entries,table,33,place,text,false,,,,false,,"Where an event takes place, as it was typed; empty where nobody said it, and on every other kind of entry."
 public,project_milestone_changes,table,1,workspace_id,uuid,true,,,,false,public.project_milestones.workspace_id,
 public,project_milestone_changes,table,2,milestone,uuid,true,,,,true,public.project_milestones.id,
 public,project_milestone_changes,table,3,revision,integer,true,,,,true,,

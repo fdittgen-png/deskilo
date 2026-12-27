@@ -13,7 +13,7 @@ begin
   if (select status from public.members where id = v_member) = p_args->>'status' then
     return public.mcp_member_outcome('completed', jsonb_build_object('unchanged', true), v_member);
   end if;
-  v_result := public.request_member_status_change(v_member, p_args->>'status');
+  v_result := public.request_member_status_change(v_member, p_args->>'status', c.request_id);
   return public.mcp_member_outcome(public.mcp_request_outcome(v_result),
     jsonb_strip_nulls(jsonb_build_object('event_id', v_result->'event_id')), v_member);
 end;
