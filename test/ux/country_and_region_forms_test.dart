@@ -22,18 +22,24 @@ import 'package:flutter_test/flutter_test.dart';
 import '../helpers/test_workspace_context.dart';
 
 /// Shows [body] on a phone's width, tall enough for a whole form.
-Future<void> _pump(WidgetTester tester, Widget body, {Locale locale = const Locale('en')}) async {
+/// Shows [body] on a phone; [around] puts what the forms read above the app, as main does, so that a form opened over the
+/// page finds it too.
+Future<void> _pump(
+  WidgetTester tester,
+  Widget body, {
+  Locale locale = const Locale('en'),
+  Widget Function(Widget app)? around,
+}) async {
   tester.view.physicalSize = const Size(390, 2400);
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.reset);
-  await tester.pumpWidget(
-    MaterialApp(
-      locale: locale,
-      localizationsDelegates: AppLocalizations.localizationsDelegates,
-      supportedLocales: AppLocalizations.supportedLocales,
-      home: Scaffold(body: body),
-    ),
+  final app = MaterialApp(
+    locale: locale,
+    localizationsDelegates: AppLocalizations.localizationsDelegates,
+    supportedLocales: AppLocalizations.supportedLocales,
+    home: Scaffold(body: body),
   );
+  await tester.pumpWidget(around?.call(app) ?? app);
   await tester.pumpAndSettle();
 }
 
@@ -149,12 +155,13 @@ void main() {
     await tester.pumpWidget(const SizedBox.shrink());
     await _pump(
       tester,
-      ProviderScope(
+      const SingleChildScrollView(child: SuppliersView(workspaceId: 'ws')),
+      around: (app) => ProviderScope(
         overrides: [
           supplierRepositoryProvider.overrideWithValue(FakeSupplierRepository()),
           testReadyWorkspaceContext(),
         ],
-        child: const SingleChildScrollView(child: SuppliersView(workspaceId: 'ws')),
+        child: app,
       ),
     );
     await tester.tap(_keyed('supplier-add'));
