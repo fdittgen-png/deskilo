@@ -96,7 +96,7 @@ select isnt(pg_temp.event_of(pg_temp.ask(205, 'paused', 303)), (select pg_temp.e
 select is(pg_temp.waiting(205), 2::bigint, 'and both wait');
 
 -- a pause from a day on is not the pause of today
-do $$ begin perform pg_temp.q(3, format('select public.schedule_member_pause(%L, current_date + 40, null, %L)::text', pg_temp.u(207), pg_temp.u(304))); end $$;
+do $$ begin perform pg_temp.q(3, format('select public.schedule_member_pause(%L, %L, null, %L)::text', pg_temp.u(207), public.workspace_today(pg_temp.u(101)) + 40, pg_temp.u(304))); end $$;
 select is(pg_temp.waiting(207), 1::bigint, 'a pause from a later day waits');
 do $$ begin perform pg_temp.ask(207, 'paused', 305); perform pg_temp.ask(207, 'paused', 306); end $$;
 select is(pg_temp.waiting(207), 2::bigint, 'a pause of today waits beside it, once');

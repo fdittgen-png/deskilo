@@ -14,22 +14,23 @@ declare
   v_payload jsonb;
   v_answer jsonb;
 begin
+  -- P0001 is the code these refusals always had: released apps and the assistant know them by their words
   select m.workspace_id into v_ws from public.members m where m.id = p_member_id;
-  if v_ws is null then raise exception 'unknown member'; end if;
-  if p_status not in ('active', 'paused', 'exited') then raise exception 'unknown status'; end if;
+  if v_ws is null then raise exception 'unknown member' using errcode = 'P0001'; end if;
+  if p_status not in ('active', 'paused', 'exited') then raise exception 'unknown status' using errcode = 'P0001'; end if;
   v_actor := public.my_active_member(v_ws);
-  if not public.has_permission(v_ws, 'manageMembers') then raise exception 'not allowed to change memberships'; end if;
+  if not public.has_permission(v_ws, 'manageMembers') then raise exception 'not allowed to change memberships' using errcode = 'P0001'; end if;
   -- the lock schedule_member_pause takes too: whoever asks at the same moment reads what the first one left
   perform pg_advisory_xact_lock(hashtext(v_ws::text));
   select * into v_m from public.members where id = p_member_id for update;
-  if v_m.id is null then raise exception 'unknown member'; end if;
+  if v_m.id is null then raise exception 'unknown member' using errcode = 'P0001'; end if;
   -- before the state is looked at: a retry after the change was made gets its answer, not a refusal
   if p_request_id is not null then
     v_answer := public.command_request_begin(v_ws, p_request_id, 'request_member_status_change',
       md5(jsonb_build_array(p_member_id, p_status)::text));
     if v_answer is not null then return v_answer; end if;
   end if;
-  if v_m.is_owner then raise exception 'an owner hands the workspace over first'; end if;
+  if v_m.is_owner then raise exception 'an owner hands the workspace over first' using errcode = 'P0001'; end if;
   -- a member who left comes back as a new member, never paused
   if v_m.status = 'exited' and p_status = 'paused' then
     raise exception 'a member who left comes back as a new member' using errcode = 'DKM01';
