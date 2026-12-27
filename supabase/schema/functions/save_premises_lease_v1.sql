@@ -88,6 +88,7 @@ begin
      where id = l.id
     returning * into l;
   end if;
+  l := public.lease_first_amount_save(l, p_payload);
   perform public.lease_places_save(l, p_payload, v_start, v_me);
   v_result := public.premises_lease_json(l);
   return public.purchase_request_end(p_workspace_id, p_request_id, 'lease_save', v_digest, v_result);

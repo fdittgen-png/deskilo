@@ -14,6 +14,7 @@ AS $function$
     'responsible_member_id', l.responsible_member_id,
     'premises', l.premises, 'site_id', l.site_id, 'area_m2', l.area_m2,
     'covered_levels', l.covered_levels, 'places', public.lease_places_json(l.id),
+    'first_amount_cents', l.first_amount_cents, 'first_every_months', l.first_every_months,
     'starts_on', l.starts_on, 'fixed_until', l.fixed_until,
     'notice_months', l.notice_months,
     'notice_deadline', case when l.fixed_until is null then null

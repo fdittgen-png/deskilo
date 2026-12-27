@@ -8,10 +8,11 @@
 -- Every lease starts in 2031 or later, so that a notice is never past on the day the test runs. Real roles; a refusal is
 -- followed by a readback.
 --   A the answer   B one lease   C two leases   D becoming active   E what stays   F rights   G a place that is gone
+--   H the first amount a draft keeps
 -- NOT RUN here: two sessions saving a lease at once (both functions wait for the lock of the business).
 -- Rolled back.
 begin;
-select plan(66);
+select plan(82);
 
 create function pg_temp.u(n int) returns uuid language sql immutable as $$
   select ('00000000-0000-4000-8000-00005403' || lpad(n::text, 4, '0'))::uuid;
@@ -244,6 +245,38 @@ select is(current_setting('t.g')::jsonb -> 'places' -> 0, jsonb_build_object('ki
   'from', '2031-02-01', 'to', null), 'G: the lease keeps it with its id and without a name');
 select is(pg_temp.save(1, current_setting('t.g')::jsonb ->> 'id', 7, jsonb_build_object('places', current_setting('t.g')::jsonb -> 'places'), 72) -> 'places',
   current_setting('t.g')::jsonb -> 'places', 'G: and the list may be saved again as it was read');
+
+-- ── H: the first amount of a draft ─────────────────────────────────────
+select set_config('t.h', pg_temp.save(1, null, 0, jsonb_build_object('supplier_id', pg_temp.u(91), 'premises', 'With an amount',
+  'starts_on', '2035-01-01', 'first_amount_cents', 125000, 'first_every_months', 3), 80)::text, true);
+select is(current_setting('t.h')::jsonb -> 'first_amount_cents', '125000'::jsonb, 'H: a draft keeps the first amount that was typed');
+select is(current_setting('t.h')::jsonb -> 'first_every_months', '3'::jsonb, 'H: and how often it is paid');
+select set_config('t.h', pg_temp.save(1, current_setting('t.h')::jsonb ->> 'id', 1, '{"notice_months": 2}', 81)::text, true);
+select is(current_setting('t.h')::jsonb -> 'first_amount_cents', '125000'::jsonb, 'H: a payload without the keys keeps the amount');
+select is(current_setting('t.h')::jsonb -> 'first_every_months', '3'::jsonb, 'H: and how often');
+select is(pg_temp.why(pg_temp.save(1, current_setting('t.h')::jsonb ->> 'id', 2, '{"first_amount_cents": 0}', 82)),
+  'DKG11 first_amount_cents out_of_range', 'H: an amount of nothing is refused');
+select is(pg_temp.why(pg_temp.save(1, current_setting('t.h')::jsonb ->> 'id', 2, '{"first_amount_cents": "a lot"}', 83)),
+  'DKG11 first_amount_cents out_of_range', 'H: so is a word');
+select is(pg_temp.why(pg_temp.save(1, current_setting('t.h')::jsonb ->> 'id', 2, '{"first_every_months": 2}', 84)),
+  'DKG11 first_every_months out_of_range', 'H: and every two months');
+select is((select first_amount_cents || ' ' || first_every_months || ' ' || revision from public.premises_leases
+  where id = (current_setting('t.h')::jsonb ->> 'id')::uuid), '125000 3 2', 'H: readback: the refusals changed nothing');
+select set_config('t.h', pg_temp.save(1, current_setting('t.h')::jsonb ->> 'id', 2, '{"first_amount_cents": "", "first_every_months": null}', 85)::text, true);
+select is(current_setting('t.h')::jsonb -> 'first_amount_cents', 'null'::jsonb, 'H: an empty amount clears it');
+select is(current_setting('t.h')::jsonb -> 'first_every_months', 'null'::jsonb, 'H: and null clears how often');
+select set_config('t.h', pg_temp.save(1, current_setting('t.h')::jsonb ->> 'id', 3, '{"first_amount_cents": 90000, "first_every_months": 1}', 86)::text, true);
+select is(pg_temp.run_as(1, format('select public.premises_leases_v1(%L)', pg_temp.a())) #> '{leases,0,first_amount_cents}', '90000'::jsonb,
+  'H: the list of the leases gives it too');
+select set_config('t.h', pg_temp.activate(current_setting('t.h')::jsonb, 87)::text, true);
+select is(current_setting('t.h')::jsonb ->> 'status', 'active', 'H: the first term makes the lease active');
+select is((select num_nonnulls(first_amount_cents, first_every_months) from public.premises_leases
+  where id = (current_setting('t.h')::jsonb ->> 'id')::uuid), 0, 'H: and clears both, for the term says them now');
+select is(pg_temp.why(pg_temp.save(1, current_setting('t.h')::jsonb ->> 'id', 5, '{"first_amount_cents": 1000}', 88)),
+  'DKG11 first_amount_cents not_draft', 'H: a running lease takes no first amount');
+select is(pg_temp.why(pg_temp.save(1, current_setting('t.h')::jsonb ->> 'id', 5, '{"first_every_months": 1}', 89)),
+  'DKG11 first_every_months not_draft', 'H: nor how often');
+select is(pg_temp.save(1, current_setting('t.h')::jsonb ->> 'id', 5, '{"notice_months": 4}', 90) ->> 'revision', '6', 'H: anything else is amended as before');
 
 select * from finish();
 rollback;

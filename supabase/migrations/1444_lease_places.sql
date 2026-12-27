@@ -12,11 +12,14 @@
 --   * No place is covered twice at the same time: not by one lease, and not by two running ones (active, or under notice until
 --     the day it ends). A place counts with all it is part of and all that is part of it. A draft blocks nobody; it is checked
 --     when it is saved and again when its first term makes it active.
+--   * A draft keeps the first amount that was typed and how often it is paid (first_amount_cents, first_every_months), so that
+--     nothing is lost before the lease runs. The first term says both from then on, and they are cleared.
 --   * Existing leases get no places here: a site and a written level do not say which rooms are meant.
 --
 -- Refusals, all DKG11 {field, reason, ...}: places malformed; places[n].kind unknown; places[n].id malformed or unknown (not of
 -- this business, or not there); places[n].from malformed or before_start; places[n].to malformed or before_from; places twice or
--- part_of {place, other}; places covered {place, other, lease, from, to}.
+-- part_of {place, other}; places covered {place, other, lease, from, to}; first_amount_cents and first_every_months out_of_range
+-- or not_draft.
 --
 -- The functions that write a lease hold the lock of the business before they read; no booking is locked. A place that is moved
 -- on the plan or deleted from it does not change a lease.
@@ -47,6 +50,11 @@ select public.ensure_table_guards('public.lease_places', array['viewFinances', '
 insert into public.export_tables (table_name, required_permission) values
 ('lease_places', null);
 -- END EXPORT TABLE ROWS
+
+-- what a draft was given as its first amount, until its first term says it
+alter table public.premises_leases
+  add column first_amount_cents int check (first_amount_cents > 0),
+  add column first_every_months int check (first_every_months in (1, 3, 6, 12));
 
 -- ── where a place is ────────────────────────────────────────────────────────────────────────────────────
 
@@ -233,7 +241,46 @@ end;
 $fn$;
 revoke execute on function public.lease_places_save(public.premises_leases, jsonb, date, uuid) from public, anon, authenticated;
 
--- a lease is saved with its places, and answers them
+-- Keeps the first amount of a draft and how often it is paid, as p_payload gives them, and answers the lease with them. A key
+-- that is not there leaves its value; null or an empty text clears it. A lease that runs has its terms and takes neither.
+create function public.lease_first_amount_save(p_lease public.premises_leases, p_payload jsonb)
+returns public.premises_leases language plpgsql security definer set search_path = '' as $fn$
+declare
+  l public.premises_leases := p_lease;
+  v_key text;
+  v_value int;
+begin
+  foreach v_key in array array['first_amount_cents', 'first_every_months'] loop
+    continue when not p_payload ? v_key;
+    if l.status <> 'draft' then
+      perform public.refuse('DKG11', jsonb_build_object('field', v_key, 'reason', 'not_draft'), 'a lease that runs has its amounts as terms');
+    end if;
+    if coalesce(p_payload ->> v_key, '') <> '' and not pg_input_is_valid(p_payload ->> v_key, 'integer') then
+      perform public.refuse('DKG11', jsonb_build_object('field', v_key, 'reason', 'out_of_range'), 'the first amount is a whole number of cents, paid every 1, 3, 6 or 12 months');
+    end if;
+    v_value := nullif(p_payload ->> v_key, '')::int;
+    if v_key = 'first_amount_cents' then
+      if v_value <= 0 then
+        perform public.refuse('DKG11', jsonb_build_object('field', v_key, 'reason', 'out_of_range'), 'the amount must be positive');
+      end if;
+      l.first_amount_cents := v_value;
+    else
+      if v_value not in (1, 3, 6, 12) then
+        perform public.refuse('DKG11', jsonb_build_object('field', v_key, 'reason', 'out_of_range'), 'a term is paid every 1, 3, 6 or 12 months');
+      end if;
+      l.first_every_months := v_value;
+    end if;
+  end loop;
+  if row(l.first_amount_cents, l.first_every_months) is distinct from row(p_lease.first_amount_cents, p_lease.first_every_months) then
+    update public.premises_leases x set first_amount_cents = l.first_amount_cents, first_every_months = l.first_every_months
+     where x.id = l.id returning x.* into l;
+  end if;
+  return l;
+end;
+$fn$;
+revoke execute on function public.lease_first_amount_save(public.premises_leases, jsonb) from public, anon, authenticated;
+
+-- a lease is saved with its places and its first amount, and answers them
 do $patch$
 declare
   v_def text;
@@ -244,13 +291,15 @@ begin
   v_def := pg_temp.anchor_replace(v_def, '    if l.status in (''notice_given'', ''ended'') then', '    v_start := l.starts_on;
     if l.status in (''notice_given'', ''ended'') then');
   v_def := pg_temp.anchor_replace(v_def, '  v_result := public.premises_lease_json(l);',
-    '  perform public.lease_places_save(l, p_payload, v_start, v_me);
+    '  l := public.lease_first_amount_save(l, p_payload);
+  perform public.lease_places_save(l, p_payload, v_start, v_me);
   v_result := public.premises_lease_json(l);');
   if v_def is null then raise exception '1444: save_premises_lease_v1 anchor missing' using errcode = 'P0001'; end if;
   execute v_def;
 
   v_def := pg_temp.anchor_replace(pg_get_functiondef('public.premises_lease_json(public.premises_leases)'::regprocedure),
-    '    ''covered_levels'', l.covered_levels,', '    ''covered_levels'', l.covered_levels, ''places'', public.lease_places_json(l.id),');
+    '    ''covered_levels'', l.covered_levels,', '    ''covered_levels'', l.covered_levels, ''places'', public.lease_places_json(l.id),
+    ''first_amount_cents'', l.first_amount_cents, ''first_every_months'', l.first_every_months,');
   if v_def is null then raise exception '1444: premises_lease_json anchor missing' using errcode = 'P0001'; end if;
   execute v_def;
 end;
@@ -258,7 +307,7 @@ $patch$;
 
 -- A new amount of a lease; the first one makes a draft active, so its places are checked again. The body is that of the database
 -- before this file, with the changes of 0506 and 1365; its refusals keep their words and carry a code now.
--- restates 0474: 12 of 105 lines change
+-- restates 0474: 15 of 107 lines change
 CREATE OR REPLACE FUNCTION public.add_lease_term_v1(p_workspace_id uuid, p_lease_id uuid, p_revision integer, p_kind text, p_label text, p_amount_cents integer, p_every_months integer, p_effective_from date, p_request_id uuid)
  RETURNS jsonb
  LANGUAGE plpgsql
@@ -356,7 +405,9 @@ begin
     perform public.expense_schedule_run(v_schedule, public.workspace_today(l.workspace_id));
   end if;
   update public.premises_leases
-     set status = case when status = 'draft' then 'active' else status end, revision = revision + 1
+     set status = case when status = 'draft' then 'active' else status end, revision = revision + 1,
+         -- the terms say from now on what the draft kept
+         first_amount_cents = null, first_every_months = null
    where id = l.id
   returning * into l;
 

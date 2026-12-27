@@ -97,7 +97,9 @@ begin
     perform public.expense_schedule_run(v_schedule, public.workspace_today(l.workspace_id));
   end if;
   update public.premises_leases
-     set status = case when status = 'draft' then 'active' else status end, revision = revision + 1
+     set status = case when status = 'draft' then 'active' else status end, revision = revision + 1,
+         -- the terms say from now on what the draft kept
+         first_amount_cents = null, first_every_months = null
    where id = l.id
   returning * into l;
 
