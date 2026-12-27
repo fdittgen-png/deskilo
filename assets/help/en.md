@@ -5248,6 +5248,27 @@ You want to know what a room, a hall, a table, a meeting room, a floor or a whol
 - The page has an address of its own: copy or bookmark it. Whoever opens it sees what they may see.
 - A single seat and a parking space have no page of their own; tap them on the plan.
 
+### The sites side by side
+
+**Audience:** Owner · Administrator
+
+Your business has more than one site, and you want to see what each one brought in, cost and was used.
+
+**Steps**
+
+1. Open **Reporting**, then **Sites side by side**. The page of a site leads there too, with **Compare the sites**.
+2. Choose **Month**, **Quarter** or **Year** and step back and forth with the arrows. The page starts with the current month.
+3. Each site has a row, or a card on a phone: **Bookings**, **Rentals**, **Classes**, **Costs**, **Hours used** and **Goods today**.
+4. Look at **Not placed**: these amounts name no site. Below, the page says why and, where you can do something, opens the form that places them.
+5. **Sum** is the figure of the whole business.
+
+**Good to know**
+
+- Bookings are without tax, rentals and classes with tax. So the page adds up no figures of different kinds and shows no profit. Two currencies stand apart.
+- Goods are those of today, whatever period you chose.
+- You see only the figures you may also open for the whole business. One that is missing is not named.
+- A floor that moved counts at each site for the days it was there. A deleted site stays, marked as deleted, in the periods in which it had something.
+
 ### Set up a seat
 
 **Audience:** Owner · Administrator

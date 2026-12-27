@@ -22,7 +22,7 @@ import 'walked_routes.dart';
 
 /// #3619 — how many workspace routes the guards above hold; it only rises
 /// (the follow-up guards the rest, the most used modules first).
-const _guardedWorkspaceRoutes = 130; // the page of a place
+const _guardedWorkspaceRoutes = 131; // the page that compares the sites
 
 void main() {
   test('the guarded workspace routes only rise', () {

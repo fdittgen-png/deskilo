@@ -98335,6 +98335,234 @@ abstract class AppLocalizations {
   /// **'VAT exemption mention (this entity)'**
   String get siteExemptionReason;
 
+  /// What a figure of the sites counts, under its column
+  ///
+  /// In en, this message translates to:
+  /// **'Invoiced for bookings, without tax, by the month of the invoice.'**
+  String get siteFiguresBookingsHelp;
+
+  /// Text on the page of the figures of the sites
+  ///
+  /// In en, this message translates to:
+  /// **'Classes'**
+  String get siteFiguresClasses;
+
+  /// What a figure of the sites counts, under its column
+  ///
+  /// In en, this message translates to:
+  /// **'What the classes held were worth, with tax, by the day of the class.'**
+  String get siteFiguresClassesHelp;
+
+  /// Line on the page of a site that opens the figures of all sites
+  ///
+  /// In en, this message translates to:
+  /// **'Compare the sites'**
+  String get siteFiguresCompare;
+
+  /// Text on the page of the figures of the sites
+  ///
+  /// In en, this message translates to:
+  /// **'Costs'**
+  String get siteFiguresCosts;
+
+  /// What a figure of the sites counts, under its column
+  ///
+  /// In en, this message translates to:
+  /// **'What the business pays, as in the cost figures, by the day of the document.'**
+  String get siteFiguresCostsHelp;
+
+  /// Text on the page of the figures of the sites
+  ///
+  /// In en, this message translates to:
+  /// **'{name} (deleted)'**
+  String siteFiguresDeleted(String name);
+
+  /// Text on the page of the figures of the sites
+  ///
+  /// In en, this message translates to:
+  /// **'A deleted site'**
+  String get siteFiguresDeletedUnnamed;
+
+  /// Text on the page of the figures of the sites
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing was invoiced, spent or booked at any site in this period.'**
+  String get siteFiguresEmpty;
+
+  /// Button to the form that places such an amount
+  ///
+  /// In en, this message translates to:
+  /// **'Give the class rooms their place'**
+  String get siteFiguresFixClasses;
+
+  /// Button to the form that places such an amount
+  ///
+  /// In en, this message translates to:
+  /// **'Add a cost rule'**
+  String get siteFiguresFixCosts;
+
+  /// Button to the form that places such an amount
+  ///
+  /// In en, this message translates to:
+  /// **'Say where the storage places stand'**
+  String get siteFiguresFixGoods;
+
+  /// Text on the page of the figures of the sites
+  ///
+  /// In en, this message translates to:
+  /// **'Goods today'**
+  String get siteFiguresGoods;
+
+  /// What a figure of the sites counts, under its column
+  ///
+  /// In en, this message translates to:
+  /// **'What the goods in stock cost, as of today and not of the period.'**
+  String get siteFiguresGoodsHelp;
+
+  /// Text on the page of the figures of the sites
+  ///
+  /// In en, this message translates to:
+  /// **'Hours used'**
+  String get siteFiguresHours;
+
+  /// Text on the page of the figures of the sites
+  ///
+  /// In en, this message translates to:
+  /// **'{hours} h'**
+  String siteFiguresHoursAmount(String hours);
+
+  /// What a figure of the sites counts, under its column
+  ///
+  /// In en, this message translates to:
+  /// **'Hours seats were booked within the opening hours.'**
+  String get siteFiguresHoursHelp;
+
+  /// Text on the page of the figures of the sites
+  ///
+  /// In en, this message translates to:
+  /// **'What the figures count'**
+  String get siteFiguresMeaning;
+
+  /// Why an amount of this figure stands at no site; follows the name of the figure
+  ///
+  /// In en, this message translates to:
+  /// **'invoice lines that sum up a month in which somebody booked at more than one site, or a booking without a place. Nobody can say which site they belong to.'**
+  String get siteFiguresNoSiteBookings;
+
+  /// Why an amount of this figure stands at no site; follows the name of the figure
+  ///
+  /// In en, this message translates to:
+  /// **'classes in a class room that names no place of the plan.'**
+  String get siteFiguresNoSiteClasses;
+
+  /// Why an amount of this figure stands at no site; follows the name of the figure
+  ///
+  /// In en, this message translates to:
+  /// **'costs that name no place and that no rule spreads, or that two rules claim.'**
+  String get siteFiguresNoSiteCosts;
+
+  /// Why an amount of this figure stands at no site; follows the name of the figure
+  ///
+  /// In en, this message translates to:
+  /// **'goods in a storage place that stands nowhere.'**
+  String get siteFiguresNoSiteGoods;
+
+  /// Why an amount of this figure stands at no site; follows the name of the figure
+  ///
+  /// In en, this message translates to:
+  /// **'hours on a floor that was deleted.'**
+  String get siteFiguresNoSiteHours;
+
+  /// Why an amount of this figure stands at no site; follows the name of the figure
+  ///
+  /// In en, this message translates to:
+  /// **'rentals whose place is no longer known.'**
+  String get siteFiguresNoSiteRentals;
+
+  /// Text on the page of the figures of the sites
+  ///
+  /// In en, this message translates to:
+  /// **'No figure of the sites is open to you.'**
+  String get siteFiguresNoneOpen;
+
+  /// Text on the page of the figures of the sites
+  ///
+  /// In en, this message translates to:
+  /// **'The period is still running; the figures can change.'**
+  String get siteFiguresNotOver;
+
+  /// Row of the amounts no site is named for
+  ///
+  /// In en, this message translates to:
+  /// **'Not placed'**
+  String get siteFiguresNotPlaced;
+
+  /// Text on the page of the figures of the sites
+  ///
+  /// In en, this message translates to:
+  /// **'{figure}: {why}'**
+  String siteFiguresNotPlacedMeaning(String figure, String why);
+
+  /// Text on the page of the figures of the sites
+  ///
+  /// In en, this message translates to:
+  /// **'There is only one site, so there is nothing to compare.'**
+  String get siteFiguresOneSite;
+
+  /// Text on the page of the figures of the sites
+  ///
+  /// In en, this message translates to:
+  /// **'Some amounts are missing in: {figures}.'**
+  String siteFiguresPartly(String figures);
+
+  /// Text on the page of the figures of the sites
+  ///
+  /// In en, this message translates to:
+  /// **'Rentals'**
+  String get siteFiguresRentals;
+
+  /// What a figure of the sites counts, under its column
+  ///
+  /// In en, this message translates to:
+  /// **'Places rented out, with tax, by the day the rental begins.'**
+  String get siteFiguresRentalsHelp;
+
+  /// Text on the page of the figures of the sites
+  ///
+  /// In en, this message translates to:
+  /// **'Room hours'**
+  String get siteFiguresRoomHours;
+
+  /// What a figure of the sites counts, under its column
+  ///
+  /// In en, this message translates to:
+  /// **'Hours rooms without a seat were booked within the opening hours.'**
+  String get siteFiguresRoomHoursHelp;
+
+  /// Everyday words, separated by commas, by which the search finds the page of the sites side by side.
+  ///
+  /// In en, this message translates to:
+  /// **'compare locations, which site earns more, revenue per site, costs per site, branches side by side'**
+  String get siteFiguresSearchWords;
+
+  /// Row with the figure of the whole business
+  ///
+  /// In en, this message translates to:
+  /// **'Sum'**
+  String get siteFiguresSum;
+
+  /// Text on the page of the figures of the sites
+  ///
+  /// In en, this message translates to:
+  /// **'The sites of the floors are known day by day since {day}. For the time before, each floor counts at the site it had on that day.'**
+  String siteFiguresTakenOver(String day);
+
+  /// Title of the page that puts the figures of the sites side by side, and its menu entry
+  ///
+  /// In en, this message translates to:
+  /// **'Sites side by side'**
+  String get siteFiguresTitle;
+
   /// #945 sites: siteLegalId
   ///
   /// In en, this message translates to:

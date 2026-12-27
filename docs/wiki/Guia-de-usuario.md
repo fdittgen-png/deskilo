@@ -5499,6 +5499,28 @@ Quiere saber para qué se usa una sala, un cuarto, un despacho, una mesa, una sa
 - La página tiene su propia dirección: puede copiarla o guardarla en favoritos. Quien la abre ve lo que puede ver.
 - Un asiento suelto y una plaza de aparcamiento no tienen página propia; tóquelos en el plano.
 
+<!-- anchor: user.space.site-figures -->
+### Las sedes una junto a otra
+
+**Público:** Propietario · Administrador/a
+
+Su negocio tiene más de una sede y quiere ver qué ingresó y costó cada una y cómo se usó.
+
+**Pasos**
+
+1. Abra **Informes** y luego **Sedes una junto a otra**. La página de una sede también lleva allí, con **Comparar las sedes**.
+2. Elija mes, trimestre o año y avance o retroceda con las flechas. La página empieza con el mes en curso.
+3. Cada sede tiene una fila, o una tarjeta en el teléfono: **Reservas**, **Alquileres**, **Clases**, **Costes**, **Horas usadas** y **Existencias hoy**.
+4. Mire **Sin sede**: estos importes no indican ninguna sede. Debajo, la página dice por qué y, donde usted puede hacer algo, abre el formulario que los sitúa.
+5. **Total** es la cifra de todo el negocio.
+
+**Conviene saber**
+
+- Las reservas van sin impuestos; los alquileres y las clases, con impuestos. Por eso la página no suma cifras de distinta clase ni muestra un beneficio. Dos monedas quedan separadas.
+- Las existencias son las de hoy, sea cual sea el periodo elegido.
+- Solo ve las cifras que también puede abrir para todo el negocio. Una que falta no se nombra.
+- Una planta que cambió de sede cuenta en cada sede los días que estuvo allí. Una sede eliminada sigue, marcada como eliminada, en los periodos en que tuvo algo.
+
 <!-- anchor: user.space.editor.seat -->
 ### Configurar un asiento
 

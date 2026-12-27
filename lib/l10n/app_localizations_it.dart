@@ -64809,6 +64809,146 @@ class AppLocalizationsIt extends AppLocalizations {
   String get siteExemptionReason => 'Dicitura di esenzione (questa entità)';
 
   @override
+  String get siteFiguresBookingsHelp =>
+      'Fatturato per le prenotazioni, senza imposte, nel mese della fattura.';
+
+  @override
+  String get siteFiguresClasses => 'Corsi';
+
+  @override
+  String get siteFiguresClassesHelp =>
+      'Quanto valevano i corsi tenuti, con imposte, nel giorno del corso.';
+
+  @override
+  String get siteFiguresCompare => 'Confronta le sedi';
+
+  @override
+  String get siteFiguresCosts => 'Costi';
+
+  @override
+  String get siteFiguresCostsHelp =>
+      'Quanto paga l’attività, come nelle cifre dei costi, nel giorno del documento.';
+
+  @override
+  String siteFiguresDeleted(String name) {
+    return '$name (eliminata)';
+  }
+
+  @override
+  String get siteFiguresDeletedUnnamed => 'Una sede eliminata';
+
+  @override
+  String get siteFiguresEmpty =>
+      'In questo periodo non è stato fatturato, speso o prenotato nulla in nessuna sede.';
+
+  @override
+  String get siteFiguresFixClasses => 'Collocare le sale dei corsi';
+
+  @override
+  String get siteFiguresFixCosts => 'Aggiungere una regola dei costi';
+
+  @override
+  String get siteFiguresFixGoods => 'Collocare i luoghi di stoccaggio';
+
+  @override
+  String get siteFiguresGoods => 'Merci oggi';
+
+  @override
+  String get siteFiguresGoodsHelp =>
+      'Quanto sono costate le merci in magazzino, a oggi e non nel periodo.';
+
+  @override
+  String get siteFiguresHours => 'Ore usate';
+
+  @override
+  String siteFiguresHoursAmount(String hours) {
+    return '$hours h';
+  }
+
+  @override
+  String get siteFiguresHoursHelp =>
+      'Ore in cui i posti erano prenotati durante l’orario di apertura.';
+
+  @override
+  String get siteFiguresMeaning => 'Che cosa contano le cifre';
+
+  @override
+  String get siteFiguresNoSiteBookings =>
+      'righe di fattura di un mese in cui qualcuno ha prenotato in più sedi, o una prenotazione senza posto. Nessuno può dire a quale sede appartengono.';
+
+  @override
+  String get siteFiguresNoSiteClasses =>
+      'corsi in una sala che non indica alcun luogo della pianta.';
+
+  @override
+  String get siteFiguresNoSiteCosts =>
+      'costi che non indicano un luogo e che nessuna regola ripartisce, o che due regole reclamano.';
+
+  @override
+  String get siteFiguresNoSiteGoods =>
+      'merci in un luogo di stoccaggio che non sta da nessuna parte.';
+
+  @override
+  String get siteFiguresNoSiteHours => 'ore su un piano che è stato eliminato.';
+
+  @override
+  String get siteFiguresNoSiteRentals => 'noleggi il cui posto non è più noto.';
+
+  @override
+  String get siteFiguresNoneOpen =>
+      'Nessuna cifra delle sedi è aperta per lei.';
+
+  @override
+  String get siteFiguresNotOver =>
+      'Il periodo è ancora in corso; le cifre possono cambiare.';
+
+  @override
+  String get siteFiguresNotPlaced => 'Senza sede';
+
+  @override
+  String siteFiguresNotPlacedMeaning(String figure, String why) {
+    return '$figure: $why';
+  }
+
+  @override
+  String get siteFiguresOneSite =>
+      'C’è una sola sede, quindi non c’è nulla da confrontare.';
+
+  @override
+  String siteFiguresPartly(String figures) {
+    return 'Mancano alcuni importi in: $figures.';
+  }
+
+  @override
+  String get siteFiguresRentals => 'Noleggi';
+
+  @override
+  String get siteFiguresRentalsHelp =>
+      'Posti e sale noleggiati, con imposte, dal primo giorno del noleggio.';
+
+  @override
+  String get siteFiguresRoomHours => 'Ore delle sale';
+
+  @override
+  String get siteFiguresRoomHoursHelp =>
+      'Ore in cui le sale senza posti erano prenotate durante l’orario di apertura.';
+
+  @override
+  String get siteFiguresSearchWords =>
+      'confrontare le sedi, quale sede incassa di più, ricavi per sede, costi per sede, filiali';
+
+  @override
+  String get siteFiguresSum => 'Totale';
+
+  @override
+  String siteFiguresTakenOver(String day) {
+    return 'Le sedi dei piani sono note giorno per giorno dal $day. Per il periodo precedente ogni piano conta nella sede che aveva quel giorno.';
+  }
+
+  @override
+  String get siteFiguresTitle => 'Sedi a confronto';
+
+  @override
   String get siteLegalId => 'Registrazione dell\'unità locale';
 
   @override
