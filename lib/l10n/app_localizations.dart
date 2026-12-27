@@ -2156,6 +2156,12 @@ abstract class AppLocalizations {
   /// **'The line names this place'**
   String get allocationLinePlaced;
 
+  /// A part a rule left on a site without rooms, in the lines behind the amounts
+  ///
+  /// In en, this message translates to:
+  /// **'{basis}, revision {revision}; stays on the site, which has no room'**
+  String allocationLineRuleOnSite(String basis, String revision);
+
   /// #5208 cost allocation lines
   ///
   /// In en, this message translates to:
@@ -2269,6 +2275,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The rule was not saved. It may have changed meanwhile: reopen it and try again.'**
   String get allocationRuleSaveFailed;
+
+  /// Under the weight of a site in a cost allocation rule
+  ///
+  /// In en, this message translates to:
+  /// **'Its share goes to the rooms of the site in equal parts. While the site has no room, it stays on the site.'**
+  String get allocationRuleSiteShare;
 
   /// #2582 cost allocation
   ///
@@ -49544,6 +49556,66 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'It was not saved. Check the lessor, the dates and that the lease is not already terminated.'**
   String get leaseRefused;
+
+  /// What the line about the rent of a lease says
+  ///
+  /// In en, this message translates to:
+  /// **'Two rules claim the rent, so neither spreads it'**
+  String get leaseRentSpreadConflict;
+
+  /// What the line about the rent of a lease says
+  ///
+  /// In en, this message translates to:
+  /// **'The lines of the last rent bill are spread in different ways'**
+  String get leaseRentSpreadMixed;
+
+  /// What the line about the rent of a lease says
+  ///
+  /// In en, this message translates to:
+  /// **'No approved bill is linked to the rent yet'**
+  String get leaseRentSpreadNoBill;
+
+  /// What the line about the rent of a lease says
+  ///
+  /// In en, this message translates to:
+  /// **'The rent is not spread: no rule covers it'**
+  String get leaseRentSpreadNone;
+
+  /// What the line about the rent of a lease says
+  ///
+  /// In en, this message translates to:
+  /// **'It stands on the place its bill names'**
+  String get leaseRentSpreadPlaced;
+
+  /// The rule that spreads the rent; basis is what the rule says it goes by
+  ///
+  /// In en, this message translates to:
+  /// **'By the rule “{basis}”'**
+  String leaseRentSpreadRule(String basis);
+
+  /// What the line about the rent of a lease says
+  ///
+  /// In en, this message translates to:
+  /// **'The rule could not be read. Try again.'**
+  String get leaseRentSpreadRuleUnread;
+
+  /// What the line about the rent of a lease says
+  ///
+  /// In en, this message translates to:
+  /// **'It stands on the site its bill names'**
+  String get leaseRentSpreadSite;
+
+  /// Title of the line on a lease that says what spreads its rent
+  ///
+  /// In en, this message translates to:
+  /// **'How the rent is spread'**
+  String get leaseRentSpreadTitle;
+
+  /// What the line about the rent of a lease says
+  ///
+  /// In en, this message translates to:
+  /// **'This version of the app cannot show how the rent is spread'**
+  String get leaseRentSpreadUnknown;
 
   /// Recording and showing a premises lease: "The lease is running."
   ///

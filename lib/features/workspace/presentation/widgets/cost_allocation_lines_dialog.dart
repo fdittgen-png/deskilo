@@ -152,6 +152,11 @@ class _Lines extends ConsumerWidget {
       resourceId,
     );
     String how(CostAllocationLine line) => switch (line.outcome) {
+      // no room of the site took it
+      AllocationOutcome.rule when line.resourceKind == 'site' => l10n.allocationLineRuleOnSite(
+        line.basis,
+        '${line.revision ?? ''}',
+      ),
       AllocationOutcome.rule => l10n.allocationLineByRule(
         line.basis,
         '${line.revision ?? ''}',

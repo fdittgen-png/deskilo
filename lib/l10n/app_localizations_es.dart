@@ -1273,6 +1273,11 @@ class AppLocalizationsEs extends AppLocalizations {
   String get allocationLinePlaced => 'La línea nombra este lugar';
 
   @override
+  String allocationLineRuleOnSite(String basis, String revision) {
+    return '$basis, revisión $revision; se queda en la sede, que no tiene ninguna sala';
+  }
+
+  @override
   String get allocationLinesButton => 'Líneas detrás de los importes';
 
   @override
@@ -1343,6 +1348,10 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get allocationRuleSaveFailed =>
       'La regla no se guardó. Puede que haya cambiado entretanto: vuelva a abrirla e inténtelo de nuevo.';
+
+  @override
+  String get allocationRuleSiteShare =>
+      'Su parte va a las salas de la sede a partes iguales. Mientras la sede no tenga ninguna sala, se queda en la sede.';
 
   @override
   String allocationRuleSummary(String basis, String from, String revision) {
@@ -32626,6 +32635,44 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get leaseRefused =>
       'No se guardó. Compruebe el arrendador, las fechas y que el contrato no esté ya terminado.';
+
+  @override
+  String get leaseRentSpreadConflict =>
+      'Dos reglas reclaman el alquiler, así que ninguna lo reparte';
+
+  @override
+  String get leaseRentSpreadMixed =>
+      'Las líneas de la última factura del alquiler se reparten de formas distintas';
+
+  @override
+  String get leaseRentSpreadNoBill =>
+      'Todavía no hay ninguna factura aprobada vinculada al alquiler';
+
+  @override
+  String get leaseRentSpreadNone =>
+      'El alquiler no se reparte: ninguna regla lo cubre';
+
+  @override
+  String get leaseRentSpreadPlaced => 'Está en el lugar que nombra su factura';
+
+  @override
+  String leaseRentSpreadRule(String basis) {
+    return 'Según la regla «$basis»';
+  }
+
+  @override
+  String get leaseRentSpreadRuleUnread =>
+      'No se pudo leer la regla. Inténtelo de nuevo.';
+
+  @override
+  String get leaseRentSpreadSite => 'Está en la sede que nombra su factura';
+
+  @override
+  String get leaseRentSpreadTitle => 'Reparto del alquiler';
+
+  @override
+  String get leaseRentSpreadUnknown =>
+      'Esta versión de la aplicación no puede mostrar el reparto del alquiler';
 
   @override
   String get leaseRuns => 'El contrato está en vigor.';

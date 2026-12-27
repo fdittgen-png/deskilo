@@ -349,3 +349,88 @@ final class AllocationRulesFamily extends $Family
   @override
   String toString() => r'allocationRulesProvider';
 }
+
+/// What spreads the rent of one lease; a saved rule and a linked bill make it stale.
+
+@ProviderFor(leaseRentSpread)
+final leaseRentSpreadProvider = LeaseRentSpreadFamily._();
+
+/// What spreads the rent of one lease; a saved rule and a linked bill make it stale.
+
+final class LeaseRentSpreadProvider
+    extends
+        $FunctionalProvider<
+          AsyncValue<LeaseRentSpread>,
+          LeaseRentSpread,
+          FutureOr<LeaseRentSpread>
+        >
+    with $FutureModifier<LeaseRentSpread>, $FutureProvider<LeaseRentSpread> {
+  /// What spreads the rent of one lease; a saved rule and a linked bill make it stale.
+  LeaseRentSpreadProvider._({
+    required LeaseRentSpreadFamily super.from,
+    required (String, String) super.argument,
+  }) : super(
+         retry: kpiRetry,
+         name: r'leaseRentSpreadProvider',
+         isAutoDispose: true,
+         dependencies: null,
+         $allTransitiveDependencies: null,
+       );
+
+  @override
+  String debugGetCreateSourceHash() => _$leaseRentSpreadHash();
+
+  @override
+  String toString() {
+    return r'leaseRentSpreadProvider'
+        ''
+        '$argument';
+  }
+
+  @$internal
+  @override
+  $FutureProviderElement<LeaseRentSpread> $createElement(
+    $ProviderPointer pointer,
+  ) => $FutureProviderElement(pointer);
+
+  @override
+  FutureOr<LeaseRentSpread> create(Ref ref) {
+    final argument = this.argument as (String, String);
+    return leaseRentSpread(ref, argument.$1, argument.$2);
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return other is LeaseRentSpreadProvider && other.argument == argument;
+  }
+
+  @override
+  int get hashCode {
+    return argument.hashCode;
+  }
+}
+
+String _$leaseRentSpreadHash() => r'6b532305225fee62185a101d723229a03efe3261';
+
+/// What spreads the rent of one lease; a saved rule and a linked bill make it stale.
+
+final class LeaseRentSpreadFamily extends $Family
+    with
+        $FunctionalFamilyOverride<FutureOr<LeaseRentSpread>, (String, String)> {
+  LeaseRentSpreadFamily._()
+    : super(
+        retry: kpiRetry,
+        name: r'leaseRentSpreadProvider',
+        dependencies: null,
+        $allTransitiveDependencies: null,
+        isAutoDispose: true,
+      );
+
+  /// What spreads the rent of one lease; a saved rule and a linked bill make it stale.
+
+  LeaseRentSpreadProvider call(String workspaceId, String leaseId) =>
+      LeaseRentSpreadProvider._(argument: (workspaceId, leaseId), from: this);
+
+  @override
+  String toString() => r'leaseRentSpreadProvider';
+}

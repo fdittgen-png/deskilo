@@ -10,6 +10,7 @@ import 'package:deskilo_invoice_model/deskilo_invoice_model.dart' show Invoice;
 import 'package:flutter_riverpod/flutter_riverpod.dart' show Ref;
 import 'package:flutter_riverpod/misc.dart' show Override;
 
+import '../../features/money/domain/premises_lease.dart';
 import '../../features/money/providers/asset_valuation_providers.dart';
 import '../../features/money/providers/premises_lease_providers.dart';
 import '../../features/workspace/domain/workspace.dart';
@@ -36,6 +37,7 @@ import 'data/workspace_asset_repository.dart';
 import 'demo_city_commerce_overrides.dart' show demoOpenPayables, demoOpenQuotes, demoOpenReceivables;
 import 'demo_fixture.dart';
 import 'demo_space_pick.dart';
+import 'demo_space_stores.dart';
 import 'routing/demo_space_stock_ports.dart' show demoGoodsToReorder;
 import 'routing/demo_space_till_ports.dart' show demoCounterSales;
 import 'seed/demo_course_features.dart'
@@ -68,8 +70,28 @@ DemoCostAllocationRepository demoCostAllocation(
   siteNameOf: (id) =>
       fixture.workspaces.sites.where((s) => s.id == id).firstOrNull?.name ??
       '',
+  defaultSiteId: fixture.workspaces.sites.where((s) => s.workspaceId == key.id && s.isDefault).firstOrNull?.id,
+  rentBillsOf: (workspaceId, leaseId) => _rentBills(fixture.stores.at(key), workspaceId, leaseId),
   now: fixture.seededAt,
 );
+
+/// The bills linked to a period of the rent of the lease [leaseId], without the links that were taken back.
+Future<Set<String>> _rentBills(DemoSpaceStores space, String workspaceId, String leaseId) async {
+  final leases = await space.figures.contracts.lease.fetchLeases(workspaceId);
+  final rents = {
+    for (final l in leases)
+      if (l.id == leaseId)
+        for (final t in l.terms)
+          if (t.kind == LeaseTermKind.rent) t.id,
+  };
+  final page = await space.figures.commitments.fetchCommitments(workspaceId, leaseId);
+  return {
+    for (final o in page.occurrences)
+      if (rents.contains(o.termId))
+        for (final m in o.matches)
+          if (!m.reversed) m.purchaseId,
+  };
+}
 
 /// The cost figures and the cost allocation of each space, from [costs],
 /// and the overview's own figures.

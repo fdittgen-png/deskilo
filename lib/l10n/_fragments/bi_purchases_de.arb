@@ -181,5 +181,7 @@
   "allocationLineByRule": "{basis}, Fassung {revision}",
   "allocationLinePlaced": "Die Zeile nennt diesen Ort",
   "allocationLineOnSite": "Die Zeile nennt den Standort und keine Regel verteilt sie",
-  "allocationLinesTruncated": "{count, plural, one{1 Zeile; die frühesten werden gezeigt.} other{{count} Zeilen; die frühesten werden gezeigt.}}"
+  "allocationLinesTruncated": "{count, plural, one{1 Zeile; die frühesten werden gezeigt.} other{{count} Zeilen; die frühesten werden gezeigt.}}",
+  "allocationRuleSiteShare": "Der Anteil geht zu gleichen Teilen an die Räume des Standorts. Solange der Standort keinen Raum hat, bleibt er beim Standort.",
+  "allocationLineRuleOnSite": "{basis}, Fassung {revision}; bleibt beim Standort, der keinen Raum hat"
 }

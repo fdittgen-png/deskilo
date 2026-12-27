@@ -15,7 +15,7 @@ class SaveAllocationRule {
   const SaveAllocationRule(this._repository, this._saved);
   final CostAllocationRepository _repository;
 
-  /// What a saved revision makes stale: the rules and every allocation.
+  /// What a saved revision makes stale: the rules, every allocation and what spreads a rent.
   final void Function(String workspaceId) _saved;
 
   /// Saves [draft] as the next revision of [rule], or as a new rule when
@@ -43,5 +43,6 @@ SaveAllocationRule saveAllocationRule(Ref ref) => SaveAllocationRule(
   ref.watch(costAllocationRepositoryProvider),
   (workspaceId) => ref
     ..invalidate(allocationRulesProvider(workspaceId))
-    ..invalidate(costAllocationProvider),
+    ..invalidate(costAllocationProvider)
+    ..invalidate(leaseRentSpreadProvider),
 );
