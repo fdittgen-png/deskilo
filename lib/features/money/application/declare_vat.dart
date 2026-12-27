@@ -72,13 +72,13 @@ VatDeclarationDraft vatDeclarationDraft({
   final lines = vatDeclarationLinesOf(amounts, periodStart, periodEnd);
   var net = 0;
   var vat = 0;
-  for (final line in lines) {
+  for (final line in lines.where((l) => !l.isAbroad)) {
     net += line.netCents;
     vat += line.vatCents;
   }
   final ids = {
     for (final a in amounts)
-      if (a.within(periodStart, periodEnd)) a.invoiceId,
+      if (!a.abroad && a.within(periodStart, periodEnd)) a.invoiceId,
   };
   return VatDeclarationDraft(
     lines: lines,

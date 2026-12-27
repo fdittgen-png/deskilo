@@ -297,6 +297,27 @@ void main() {
       expect(trail.rows.single.countryOfVat, 'DE');
     });
 
+    test('work on a building abroad is out of scope: T9 and no country of VAT', () {
+      final abroad = invoiceLineFromSnapshot(const {
+        'kind': 'service', 'quantity': 1, 'label': 'Roof', 'amount_cents': 10000, 'vat_percent': 0, 'vat_category': 'AE',
+        'commercial': {
+          'version': 1, 'line_id': '00000000-0000-4000-8000-000000000001', 'position': 1, 'description': 'Roof', 'quantity': '1',
+          'unit': {'code': 'hour', 'label': 'h', 'un_ece_code': 'HUR'},
+          'unit_price': {'amount': '100', 'currency': _gbp, 'basis': 'net', 'base_quantity': '1'},
+          'supply': 'property', 'tax_facts': <String, Object?>{}, 'place_country': 'DE',
+          'amounts': {'currency': _gbp, 'net_minor': '10000', 'tax_minor': '0', 'gross_minor': '10000', 'rule': 'half_up_per_line'},
+        },
+      });
+      final sale = _posting(PostingKind.invoice, [
+        _line(BookRole.customers, '1100', 10000, debit: true),
+        _line(BookRole.revenue, '4000', 10000, debit: false),
+      ]);
+      final document = _invoice('d1', vat: [_untaxed('AE', 10000)], buyerCountry: 'DE').copyWith(lines: [abroad]);
+      final row = _posted([sale], documents: {'d1': document}).rows.single;
+      expect(row.taxCode, SageAccounts(reference: ActiveTaxReference.current).noTax);
+      expect(row.countryOfVat, '');
+    });
+
     test('untaxed lines of several categories cannot be told apart', () {
       final mixed = _invoice(
         'd1',

@@ -573,6 +573,7 @@
   "allocationLineByRule": "{basis}, revisión {revision}",
   "allocationLineOnSite": "La línea nombra la sede y ninguna regla la reparte",
   "allocationLinePlaced": "La línea nombra este lugar",
+  "allocationLineRuleOnSite": "{basis}, revisión {revision}; se queda en la sede, que no tiene ninguna sala",
   "allocationLinesButton": "Líneas detrás de los importes",
   "allocationLinesEmpty": "Ningún importe en estos meses.",
   "allocationLinesTitle": "Las líneas de coste detrás de cada importe",
@@ -592,6 +593,7 @@
   "allocationRuleRetireBody": "Desde este mes la regla no reparte nada. Los meses anteriores la conservan.",
   "allocationRuleRetired": "detenida",
   "allocationRuleSaveFailed": "La regla no se guardó. Puede que haya cambiado entretanto: vuelva a abrirla e inténtelo de nuevo.",
+  "allocationRuleSiteShare": "Su parte va a las salas de la sede a partes iguales. Mientras la sede no tenga ninguna sala, se queda en la sede.",
   "allocationRuleSummary": "{basis} · desde el {from} · revisión {revision}",
   "allocationRuleWeights": "Pesos (números enteros; vacío o 0: sin parte)",
   "allocationRulesButton": "Reglas de reparto",
@@ -5134,6 +5136,13 @@
       }
     }
   },
+  "buildingPlaceAskBuyer": "Solo se puede facturar a una empresa por un edificio en el extranjero. Si el cliente lo es, indíquelo en sus datos",
+  "buildingPlaceAskOwes": "Confirme que el cliente debe el IVA en el país del edificio, o cambie el país",
+  "buildingPlaceCountry": "País del edificio",
+  "buildingPlaceNotExpected": "El país de un edificio solo corresponde a trabajos en un edificio o terreno.",
+  "buildingPlaceOwes": "El cliente debe el IVA en este país",
+  "buildingPlaceOwesWhy": "Sin esto no se puede emitir ninguna factura. A un cliente particular no se le puede facturar así.",
+  "buildingPlaceUnknown": "Elija el país del edificio en la lista.",
   "businessActivitiesHint": "Marque todo lo que ofrece. Cada actividad se convierte en una categoría de servicios con palabras propias. Las salas, los profesores y las reglas de reserva se ajustan después en Categorías de servicios.",
   "businessActivitiesNotSaved": "No guardado: {names}. El motivo aparece junto a cada uno.",
   "businessActivitiesTitle": "¿Qué actividades ofrece?",
@@ -5473,6 +5482,7 @@
       }
     }
   },
+  "calendarFilterPlace": "Lugar",
   "calendarFilters": "Filtros",
   "calendarGroupActivity": "Avisos y mensajes",
   "calendarGroupBookings": "Reservas y presencia",
@@ -5550,6 +5560,7 @@
   "@calendarNothingHere": {
     "description": "#718/#719 - calendar hub"
   },
+  "calendarPlaceGone": "El lugar de este enlace ya no está en el plano. Se muestran todos los lugares.",
   "calendarPrevious": "Anterior",
   "@calendarPrevious": {
     "description": "#718/#719 - calendar hub"
@@ -17088,6 +17099,13 @@
   "@leaseAddTerm": {
     "description": "#2569 premises lease"
   },
+  "leaseAfterHeld": "La rescisión espera una decisión. La lista vale para el fin solicitado.",
+  "leaseAfterIntro": "Esto sigue previsto en los lugares después de su último día. No se ha cancelado nada ni se ha avisado a nadie. Usted decide qué hacer.",
+  "leaseAfterNothing": "Guardado. No afecta a ninguna clase ni reserva.",
+  "leaseAfterNothingHeld": "La rescisión espera una decisión. No afectaría a ninguna clase ni reserva.",
+  "leaseAfterTitle": "Lo que termina con él",
+  "leaseAfterWeekly": "{count, plural, one{{count} clase semanal} other{{count} clases semanales}}",
+  "leaseAfterWeeklyWhen": "cada {weekday}, {time}, desde el {from}",
   "leaseAmountNotAdded": "El primer importe no se ha añadido. Inténtelo de nuevo en un momento.",
   "leaseCommitmentExpected": "Esperado",
   "@leaseCommitmentExpected": {
@@ -17433,6 +17451,8 @@
       }
     }
   },
+  "leaseOfPlace": "Cubierto por el contrato «{lease}»",
+  "leaseOfPlaceUntil": "Cubierto por el contrato «{lease}» hasta el {day}",
   "leaseOldLevels": "Anotado antes: {text}",
   "leasePeriodLine": "Del {from} al {to}: {amount}",
   "leasePlaceBeforeFrom": "El último día de {name} es anterior al primero, el {date}.",
@@ -17482,6 +17502,51 @@
   "leaseRefused": "No se guardó. Compruebe el arrendador, las fechas y que el contrato no esté ya terminado.",
   "@leaseRefused": {
     "description": "#2569 premises lease"
+  },
+  "leaseRentSpreadConflict": "Dos reglas reclaman el alquiler, así que ninguna lo reparte",
+  "@leaseRentSpreadConflict": {
+    "description": "What the line about the rent of a lease says"
+  },
+  "leaseRentSpreadMixed": "Las líneas de la última factura del alquiler se reparten de formas distintas",
+  "@leaseRentSpreadMixed": {
+    "description": "What the line about the rent of a lease says"
+  },
+  "leaseRentSpreadNoBill": "Todavía no hay ninguna factura aprobada vinculada al alquiler",
+  "@leaseRentSpreadNoBill": {
+    "description": "What the line about the rent of a lease says"
+  },
+  "leaseRentSpreadNone": "El alquiler no se reparte: ninguna regla lo cubre",
+  "@leaseRentSpreadNone": {
+    "description": "What the line about the rent of a lease says"
+  },
+  "leaseRentSpreadPlaced": "Está en el lugar que nombra su factura",
+  "@leaseRentSpreadPlaced": {
+    "description": "What the line about the rent of a lease says"
+  },
+  "leaseRentSpreadRule": "Según la regla «{basis}»",
+  "@leaseRentSpreadRule": {
+    "description": "The rule that spreads the rent; basis is what the rule says it goes by",
+    "placeholders": {
+      "basis": {
+        "type": "String"
+      }
+    }
+  },
+  "leaseRentSpreadRuleUnread": "No se pudo leer la regla. Inténtelo de nuevo.",
+  "@leaseRentSpreadRuleUnread": {
+    "description": "What the line about the rent of a lease says"
+  },
+  "leaseRentSpreadSite": "Está en la sede que nombra su factura",
+  "@leaseRentSpreadSite": {
+    "description": "What the line about the rent of a lease says"
+  },
+  "leaseRentSpreadTitle": "Reparto del alquiler",
+  "@leaseRentSpreadTitle": {
+    "description": "Title of the line on a lease that says what spreads its rent"
+  },
+  "leaseRentSpreadUnknown": "Esta versión de la aplicación no puede mostrar el reparto del alquiler",
+  "@leaseRentSpreadUnknown": {
+    "description": "What the line about the rent of a lease says"
   },
   "leaseRuns": "El contrato está en vigor.",
   "leaseSaved": "Guardado",
@@ -17679,6 +17744,21 @@
   "@leaseTitle": {
     "description": "#2569 premises lease"
   },
+  "leaseUseBookable": "Se puede reservar",
+  "leaseUseBookings": "{count, plural, one{{count} reserva} other{{count} reservas}}",
+  "leaseUseCalendar": "Ver en el calendario",
+  "leaseUseClassUnnamed": "Clase",
+  "leaseUseClasses": "{count, plural, one{{count} clase} other{{count} clases}}",
+  "leaseUseDay": "Elegir un día",
+  "leaseUseMore": "{count, plural, one{Hay {count} más que no se muestra.} other{Hay {count} más que no se muestran.}}",
+  "leaseUseNext": "Semana siguiente",
+  "leaseUseNoPlaces": "El contrato no cubre ningún lugar esta semana.",
+  "leaseUseNotBookable": "No se puede reservar",
+  "leaseUsePrevious": "Semana anterior",
+  "leaseUseRooms": "{count, plural, one{{count} sala de clases: {names}} other{{count} salas de clases: {names}}}",
+  "leaseUseTitle": "Cómo se usa",
+  "leaseUseUnused": "Sin uso esta semana",
+  "leaseUseWeek": "Del {from} al {to}",
   "leaseVarianceAccept": "Aceptar la diferencia",
   "leaseVarianceDone": "La diferencia está aceptada",
   "leaseVarianceLineText": "{reference}: diferencia aceptada {amount}",
@@ -20543,6 +20623,9 @@
   "noPlacesSetupHoursHint": "Los días en que su negocio está abierto y sus cierres.",
   "noPlacesSetupPricingHint": "Lo que cuesta su oferta: precios y tarifas.",
   "noPlacesSetupServicesHint": "Lo que ofrece a sus clientes: cada servicio, su duración y su precio.",
+  "noVatBuildingAbroad": "el edificio está en este país: {country}, el IVA se debe allí",
+  "noVatCustomerOwes": "el cliente debe el IVA",
+  "noVatSetOnCustomer": "establecido así para este cliente",
   "notFoundBody": "No hay ninguna página en esta dirección. Puede que el enlace esté mal escrito o que la página se haya movido.",
   "@notFoundBody": {
     "description": "#4695 says there is no page at the address shown under it"
@@ -23294,6 +23377,7 @@
   "projectsFieldHours": "Horas previstas",
   "projectsFieldLead": "Responsable",
   "projectsFieldName": "Nombre",
+  "projectsFieldPlace": "Lugar (opcional)",
   "projectsFieldRole": "Función",
   "projectsFieldSell": "Precio sin IVA",
   "projectsFieldSellHourly": "Precio sin IVA / h",
@@ -28558,7 +28642,7 @@
   "searchWordsFunctionOnlinePayments": "tarjeta, stripe, mollie",
   "searchWordsFunctionParking": "coche, garaje, estacionar",
   "searchWordsFunctionPaymentReminders": "vencido, impagado, moroso",
-  "searchWordsFunctionPremisesLease": "salas que alquilamos, casero, arrendador, inquilino",
+  "searchWordsFunctionPremisesLease": "salas que alquilamos, casero, arrendador, inquilino, qué salas usamos, qué pasa cuando termina el contrato",
   "searchWordsFunctionProjectMilestones": "hitos, avance, precio cerrado, aceptación, entregables",
   "searchWordsFunctionProjectSchedule": "gantt, cronograma, plazo, calendario",
   "searchWordsFunctionProjectTime": "hoja de horas, horas, tiempo de trabajo, anotar horas, informe de horas",
@@ -32326,6 +32410,8 @@
   "@siteLegalId": {
     "description": "#945 sites: siteLegalId"
   },
+  "siteMoveCovered": "Dos contratos en curso cubrirían entonces el mismo lugar. Pregunte a alguien que pueda leer los contratos.",
+  "siteMoveRefused": "No se ha cambiado nada. {reason}",
   "siteName": "Nombre de la sede",
   "@siteName": {
     "description": "#945 sites: siteName"
@@ -38966,6 +39052,7 @@
   "@vatChangeNeedsSave": {
     "description": "#985 VAT versions and counterparty: vatChangeNeedsSave"
   },
+  "vatDeclAbroad": "Trabajos en inmuebles en el extranjero: {amount} sin IVA. Tributan donde está el inmueble y no figuran en ninguna casilla de esta declaración. Indique el importe donde su oficina tributaria lo pida.",
   "vatDeclAcquisitionTax": "Impuesto por adquisición",
   "vatDeclAeat303": "Fichero AEAT (Modelo 303)",
   "@vatDeclAeat303": {

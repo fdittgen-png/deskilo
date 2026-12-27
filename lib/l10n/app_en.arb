@@ -1694,6 +1694,18 @@
   "@allocationLinePlaced": {
     "description": "#5208 cost allocation lines"
   },
+  "allocationLineRuleOnSite": "{basis}, revision {revision}; stays on the site, which has no room",
+  "@allocationLineRuleOnSite": {
+    "description": "A part a rule left on a site without rooms, in the lines behind the amounts",
+    "placeholders": {
+      "basis": {
+        "type": "String"
+      },
+      "revision": {
+        "type": "String"
+      }
+    }
+  },
   "allocationLinesButton": "Lines behind the amounts",
   "@allocationLinesButton": {
     "description": "#5208 cost allocation lines"
@@ -1782,6 +1794,10 @@
   "allocationRuleSaveFailed": "The rule was not saved. It may have changed meanwhile: reopen it and try again.",
   "@allocationRuleSaveFailed": {
     "description": "#2582 cost allocation"
+  },
+  "allocationRuleSiteShare": "Its share goes to the rooms of the site in equal parts. While the site has no room, it stays on the site.",
+  "@allocationRuleSiteShare": {
+    "description": "Under the weight of a site in a cost allocation rule"
   },
   "allocationRuleSummary": "{basis} · from {from} · revision {revision}",
   "@allocationRuleSummary": {
@@ -13446,6 +13462,34 @@
       }
     }
   },
+  "buildingPlaceAskBuyer": "Only a business can be invoiced for a building abroad. If the customer is one, say so in the customer’s details",
+  "@buildingPlaceAskBuyer": {
+    "description": "What to do about an invoice line on a building abroad for a customer who is no business; follows the number of the line"
+  },
+  "buildingPlaceAskOwes": "Confirm that the customer owes the VAT in the country of the building, or change the country",
+  "@buildingPlaceAskOwes": {
+    "description": "What to do about an invoice line on a building abroad while the switch is off; follows the number of the line"
+  },
+  "buildingPlaceCountry": "Country of the building",
+  "@buildingPlaceCountry": {
+    "description": "Under the country field of work on a building, and the name of that fact in a list of changes"
+  },
+  "buildingPlaceNotExpected": "The country of a building is kept only for work on a building or land.",
+  "@buildingPlaceNotExpected": {
+    "description": "Refusal at the kind of service: a country of a building came with another kind"
+  },
+  "buildingPlaceOwes": "The customer owes the VAT in this country",
+  "@buildingPlaceOwes": {
+    "description": "Switch below the country of a building abroad"
+  },
+  "buildingPlaceOwesWhy": "Without this, no invoice can be issued. A private customer cannot be invoiced this way.",
+  "@buildingPlaceOwesWhy": {
+    "description": "Under that switch: what happens without it, and for whom it cannot be used"
+  },
+  "buildingPlaceUnknown": "Choose the country of the building from the list.",
+  "@buildingPlaceUnknown": {
+    "description": "Under the country field: the text in it is no country"
+  },
   "businessActivitiesHint": "Tick every one the business gives. Each becomes a category of services with words of its own. Its rooms, teachers and booking rules are set later under Service categories.",
   "@businessActivitiesHint": {
     "description": "the kinds of activity ticked beside the kind of business"
@@ -14360,6 +14404,10 @@
       }
     }
   },
+  "calendarFilterPlace": "Place",
+  "@calendarFilterPlace": {
+    "description": "The filter of the calendar that shows one place"
+  },
   "calendarFilters": "Filters",
   "@calendarFilters": {
     "description": "#4021 — the calendar's control that holds its secondary filters (the kinds) on a phone, and the title of their sheet."
@@ -14476,6 +14524,10 @@
   "calendarNothingHere": "Nothing on these dates.",
   "@calendarNothingHere": {
     "description": "#718/#719 - calendar hub"
+  },
+  "calendarPlaceGone": "The place of this link is no longer on the plan. All places are shown.",
+  "@calendarPlaceGone": {
+    "description": "The address names a place that is not on the plan any more"
   },
   "calendarPrevious": "Previous",
   "@calendarPrevious": {
@@ -42645,6 +42697,50 @@
   "@leaseAddTerm": {
     "description": "#2569 premises lease"
   },
+  "leaseAfterHeld": "The notice waits for a decision. The list is for the end you asked for.",
+  "@leaseAfterHeld": {
+    "description": "The notice is held until somebody decides"
+  },
+  "leaseAfterIntro": "These still stand on the places after their last day. Nothing was cancelled and nobody was told. You decide what happens with them.",
+  "@leaseAfterIntro": {
+    "description": "Nothing was done with the classes and bookings listed below"
+  },
+  "leaseAfterNothing": "Saved. No class and no booking is affected.",
+  "@leaseAfterNothing": {
+    "description": "Said after a lease was saved or notice was given"
+  },
+  "leaseAfterNothingHeld": "The notice waits for a decision. No class and no booking would be affected.",
+  "@leaseAfterNothingHeld": {
+    "description": "Said after a notice that is held for a decision"
+  },
+  "leaseAfterTitle": "What ends with it",
+  "@leaseAfterTitle": {
+    "description": "The classes and bookings that stand on places after the lease has ended there"
+  },
+  "leaseAfterWeekly": "{count, plural, one{{count} weekly class} other{{count} weekly classes}}",
+  "@leaseAfterWeekly": {
+    "description": "How many weekly classes go on after the end",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "leaseAfterWeeklyWhen": "every {weekday}, {time}, from {from}",
+  "@leaseAfterWeeklyWhen": {
+    "description": "When a weekly class is given; all parts arrive formatted",
+    "placeholders": {
+      "weekday": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      },
+      "from": {
+        "type": "String"
+      }
+    }
+  },
   "leaseAmountNotAdded": "The first amount was not added. Try again in a moment.",
   "@leaseAmountNotAdded": {
     "description": "Said after \"The lease is saved as a draft\" when its first amount could not be added"
@@ -43011,6 +43107,27 @@
       }
     }
   },
+  "leaseOfPlace": "Covered by the lease “{lease}”",
+  "@leaseOfPlace": {
+    "description": "On the page of a place: the lease that covers it",
+    "placeholders": {
+      "lease": {
+        "type": "String"
+      }
+    }
+  },
+  "leaseOfPlaceUntil": "Covered by the lease “{lease}” until {day}",
+  "@leaseOfPlaceUntil": {
+    "description": "On the page of a place: the lease that covers it and the last day",
+    "placeholders": {
+      "lease": {
+        "type": "String"
+      },
+      "day": {
+        "type": "String"
+      }
+    }
+  },
   "leaseOldLevels": "Written earlier: {text}",
   "@leaseOldLevels": {
     "description": "Recording and showing a premises lease: \"Written earlier: {text}\"",
@@ -43234,6 +43351,51 @@
   "@leaseRefused": {
     "description": "#2569 premises lease"
   },
+  "leaseRentSpreadConflict": "Two rules claim the rent, so neither spreads it",
+  "@leaseRentSpreadConflict": {
+    "description": "What the line about the rent of a lease says"
+  },
+  "leaseRentSpreadMixed": "The lines of the last rent bill are spread in different ways",
+  "@leaseRentSpreadMixed": {
+    "description": "What the line about the rent of a lease says"
+  },
+  "leaseRentSpreadNoBill": "No approved bill is linked to the rent yet",
+  "@leaseRentSpreadNoBill": {
+    "description": "What the line about the rent of a lease says"
+  },
+  "leaseRentSpreadNone": "The rent is not spread: no rule covers it",
+  "@leaseRentSpreadNone": {
+    "description": "What the line about the rent of a lease says"
+  },
+  "leaseRentSpreadPlaced": "It stands on the place its bill names",
+  "@leaseRentSpreadPlaced": {
+    "description": "What the line about the rent of a lease says"
+  },
+  "leaseRentSpreadRule": "By the rule “{basis}”",
+  "@leaseRentSpreadRule": {
+    "description": "The rule that spreads the rent; basis is what the rule says it goes by",
+    "placeholders": {
+      "basis": {
+        "type": "String"
+      }
+    }
+  },
+  "leaseRentSpreadRuleUnread": "The rule could not be read. Try again.",
+  "@leaseRentSpreadRuleUnread": {
+    "description": "What the line about the rent of a lease says"
+  },
+  "leaseRentSpreadSite": "It stands on the site its bill names",
+  "@leaseRentSpreadSite": {
+    "description": "What the line about the rent of a lease says"
+  },
+  "leaseRentSpreadTitle": "How the rent is spread",
+  "@leaseRentSpreadTitle": {
+    "description": "Title of the line on a lease that says what spreads its rent"
+  },
+  "leaseRentSpreadUnknown": "This version of the app cannot show how the rent is spread",
+  "@leaseRentSpreadUnknown": {
+    "description": "What the line about the rent of a lease says"
+  },
   "leaseRuns": "The lease is running.",
   "@leaseRuns": {
     "description": "Recording and showing a premises lease: \"The lease is running.\""
@@ -43444,6 +43606,97 @@
   "leaseTitle": "Premises lease",
   "@leaseTitle": {
     "description": "#2569 premises lease"
+  },
+  "leaseUseBookable": "Can be booked",
+  "@leaseUseBookable": {
+    "description": "The place, or something in it, can be booked"
+  },
+  "leaseUseBookings": "{count, plural, one{{count} booking} other{{count} bookings}}",
+  "@leaseUseBookings": {
+    "description": "How many bookings stand on the place",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "leaseUseCalendar": "Show in the calendar",
+  "@leaseUseCalendar": {
+    "description": "Opens the calendar on this place and week"
+  },
+  "leaseUseClassUnnamed": "Class",
+  "@leaseUseClassUnnamed": {
+    "description": "A class whose service has no name"
+  },
+  "leaseUseClasses": "{count, plural, one{{count} class} other{{count} classes}}",
+  "@leaseUseClasses": {
+    "description": "How many classes stand on the place",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "leaseUseDay": "Choose a day",
+  "@leaseUseDay": {
+    "description": "Opens the week of a chosen day"
+  },
+  "leaseUseMore": "{count, plural, one{{count} more is not listed.} other{{count} more are not listed.}}",
+  "@leaseUseMore": {
+    "description": "How many the list does not hold",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "leaseUseNext": "Next week",
+  "@leaseUseNext": {
+    "description": "One week ahead"
+  },
+  "leaseUseNoPlaces": "The lease covers no place in this week.",
+  "@leaseUseNoPlaces": {
+    "description": "No place of the lease is covered in the week shown"
+  },
+  "leaseUseNotBookable": "Cannot be booked",
+  "@leaseUseNotBookable": {
+    "description": "Nothing in the place can be booked"
+  },
+  "leaseUsePrevious": "Previous week",
+  "@leaseUsePrevious": {
+    "description": "One week back"
+  },
+  "leaseUseRooms": "{count, plural, one{{count} class room: {names}} other{{count} class rooms: {names}}}",
+  "@leaseUseRooms": {
+    "description": "The class rooms on a place, by name",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "leaseUseTitle": "How it is used",
+  "@leaseUseTitle": {
+    "description": "The button and the page that show how the places of a lease are used in a week"
+  },
+  "leaseUseUnused": "Unused this week",
+  "@leaseUseUnused": {
+    "description": "No class and no booking stands on the place in the week shown"
+  },
+  "leaseUseWeek": "{from} to {to}",
+  "@leaseUseWeek": {
+    "description": "The week shown; both days arrive formatted",
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
   },
   "leaseVarianceAccept": "Accept the difference",
   "@leaseVarianceAccept": {
@@ -51779,6 +52032,23 @@
   "noPlacesSetupServicesHint": "What you offer your customers: each service, how long it takes and what it costs.",
   "@noPlacesSetupServicesHint": {
     "description": "#3547 setupStepHint: the label for case 'services' of a business without bookable places."
+  },
+  "noVatBuildingAbroad": "the building stands in {country}, the VAT is owed there",
+  "@noVatBuildingAbroad": {
+    "description": "Reason in documentNoVatLine: the line is work on a building abroad",
+    "placeholders": {
+      "country": {
+        "type": "String"
+      }
+    }
+  },
+  "noVatCustomerOwes": "the customer owes the VAT",
+  "@noVatCustomerOwes": {
+    "description": "Reason in documentNoVatLine: reverse charge"
+  },
+  "noVatSetOnCustomer": "set this way for this customer",
+  "@noVatSetOnCustomer": {
+    "description": "Reason in documentNoVatLine: the VAT treatment was set on the customer by hand"
   },
   "notFoundBody": "There is no page at this address. The link may be mistyped, or the page has moved.",
   "@notFoundBody": {
@@ -60305,6 +60575,10 @@
   "projectsFieldName": "Name",
   "@projectsFieldName": {
     "description": "Label of the field naming a project or a project entry."
+  },
+  "projectsFieldPlace": "Place (optional)",
+  "@projectsFieldPlace": {
+    "description": "Label of the field for where an event of a project takes place."
   },
   "projectsFieldRole": "Role",
   "@projectsFieldRole": {
@@ -72277,7 +72551,7 @@
   "@searchWordsFunctionPaymentReminders": {
     "description": "never shown: everyday words, separated by commas, that lead the search to the function \"Automatic payment reminders\"; words a person would type, not a translation"
   },
-  "searchWordsFunctionPremisesLease": "rooms we rent, landlord, tenant",
+  "searchWordsFunctionPremisesLease": "rooms we rent, landlord, tenant, which rooms do we use, what happens when the lease ends",
   "@searchWordsFunctionPremisesLease": {
     "description": "never shown: everyday words, separated by commas, that lead the search to the function \"Premises lease\"; words a person would type, not a translation"
   },
@@ -83155,6 +83429,19 @@
   "siteLegalId": "Establishment registration (SIRET)",
   "@siteLegalId": {
     "description": "#945 sites: siteLegalId"
+  },
+  "siteMoveCovered": "Two running leases would then cover the same place. Ask somebody who can read the leases.",
+  "@siteMoveCovered": {
+    "description": "Said to somebody who may not read the leases"
+  },
+  "siteMoveRefused": "Nothing was changed. {reason}",
+  "@siteMoveRefused": {
+    "description": "A floor was not moved, a site not deleted or not made the default one",
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
   },
   "siteName": "Site name",
   "@siteName": {
@@ -98965,6 +99252,15 @@
   "vatChangeNeedsSave": "Save the rate first; then change it by law.",
   "@vatChangeNeedsSave": {
     "description": "#985 VAT versions and counterparty: vatChangeNeedsSave"
+  },
+  "vatDeclAbroad": "Work on buildings abroad: {amount} before VAT. It is taxed where the building stands and is in no box of this return. Enter it where your tax office asks for it.",
+  "@vatDeclAbroad": {
+    "description": "VAT return, on its page and in its print: the net amount of work on buildings abroad, which no box of the form contains. The amount arrives formatted.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
   },
   "vatDeclAcquisitionTax": "Acquisition tax",
   "@vatDeclAcquisitionTax": {

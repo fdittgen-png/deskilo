@@ -755,7 +755,7 @@ Der Raum mietet seine Räumlichkeiten, und Sie möchten Miete und Nebenkosten ei
 3. In **Was dazugehört** haken Sie die Stockwerke oder Räume an, die Sie mieten: siehe [Die Orte, die zu einem Mietvertrag gehören](help:user.money.purchases.lease.places).
 4. In **Beginn und Miete** geben Sie den **Beginn**, den **Erster Betrag** und den Rhythmus (**Zahlung**) an. **Die ersten Zeiträume** zeigen, was für welche Tage fällig wird. Tippen Sie auf **Mietvertrag aktivieren**, und der Vertrag läuft. Oder tippen Sie auf **Entwurf speichern** und machen Sie ihn an einem anderen Tag mit **Entwurf fortsetzen** fertig.
 5. Für die Nebenkosten, oder wenn sich die Miete ändert, tippen Sie unter **Miete und Nebenkosten** auf **Neuer Betrag**. Wählen Sie die **Kostenart** (**Miete**, **Nebenkostenvorauszahlung** oder **Andere Kosten**), den **Betrag**, den Rhythmus (**Zahlung**) und den Starttag (**Ab**). Er ersetzt den geltenden Betrag derselben Kostenart; der frühere bleibt im Verlauf.
-6. Um den Vertrag zu beenden, tippen Sie auf **Kündigen**. Geben Sie **Gekündigt am**, **Der Vertrag endet am** und **Warum endet er?** ein.
+6. Um den Vertrag zu beenden, tippen Sie auf **Kündigen**. Geben Sie **Gekündigt am**, **Der Vertrag endet am** und **Warum endet er?** ein. Was dann noch auf den Orten steht, wird aufgeführt: siehe [Wie die Orte eines Mietvertrags genutzt werden](help:user.money.purchases.lease.use).
 7. Rechnet der Vermieter die Nebenkosten des Jahres ab, tippen Sie auf **Nebenkosten abrechnen**. Geben Sie den Zeitraum, den **Abgerechneter Betrag** und den Zahltag (**Fällig am**) ein.
 
 **Gut zu wissen**
@@ -764,6 +764,7 @@ Der Raum mietet seine Räumlichkeiten, und Sie möchten Miete und Nebenkosten ei
 - Nach der Kündigung enden die geplanten Beträge am Vertragsende. Bereits vorgelegte Fälligkeiten bleiben erhalten.
 - Eine Abrechnung zieht die im Zeitraum gezahlten Vorauszahlungen ab: Ein Saldo ist am gewählten Tag fällig, ein Überschuss wird als Gutschrift erfasst. Ein Zeitraum wird nur einmal abgerechnet.
 - Den Vertrag zu erfassen braucht **Mietvertrag der Räume erfassen**; der Raum muss **Mietvertrag der Räume** eingeschaltet haben.
+- **Verteilung der Miete** bei einem laufenden Mietvertrag sagt, welche Regel die Miete auf Ihre Räume aufteilt, oder dass es keine tut, dass zwei Regeln sie beanspruchen oder dass die Rechnung selbst den Platz nennt. Das wird aus der neuesten genehmigten Rechnung gelesen, die mit der Miete verknüpft ist. Tippen Sie darauf, um die Regel zu öffnen, wenn Sie Regeln ändern dürfen. Sie sehen die Zeile, wenn Sie den Mietvertrag und die Kostenzahlen lesen dürfen. Mehr im [Leitfaden für Inhaber](help:user.invoicing.bi-costs).
 
 **Siehe auch:** [Mietfälligkeiten und die Rechnungen, die sie decken](help:user.money.purchases.commitments) · [Lieferantensalden](help:user.money.suppliers.balance)
 
@@ -788,7 +789,33 @@ Sie möchten wissen, welcher Raum zu welchem Mietvertrag gehört, und keinen Rau
 - Orte zu nennen teilt die Miete nicht unter ihnen auf. Die Miete bleibt ein einziger Kostenbetrag des Vertrags.
 - Ein Ort, den Sie einem laufenden Vertrag hinzufügen, gehört ab heute dazu. Tritt er an die Stelle eines Ortes, der den Vertrag verlässt, beginnt er am Tag danach.
 
-**Siehe auch:** [Der Mietvertrag der Räume](help:user.money.purchases.lease) · [Gemietete Räume](help:user.money.purchases.rented-rooms)
+**Siehe auch:** [Der Mietvertrag der Räume](help:user.money.purchases.lease) · [Wie die Orte eines Mietvertrags genutzt werden](help:user.money.purchases.lease.use) · [Gemietete Räume](help:user.money.purchases.rented-rooms)
+
+<!-- anchor: user.money.purchases.lease.use -->
+### Wie die Orte eines Mietvertrags genutzt werden
+
+**Zielgruppe:** Inhaber · Administrator:in mit Berechtigung
+
+Sie möchten wissen, wofür ein gemieteter Raum genutzt wird und was dort noch steht, wenn der Vertrag endet.
+
+**Schritte**
+
+1. Öffnen Sie [Einkauf](app:/money/purchases) und tippen Sie auf **Mietvertrag**. Tippen Sie bei einem laufenden Vertrag, der seine Orte nennt, auf **Wie er genutzt wird**. Es öffnet sich die Woche von heute.
+2. Zu einer anderen Woche kommen Sie mit den Pfeilen **Vorige Woche** und **Nächste Woche** oder mit **Tag wählen**.
+3. Lesen Sie, was unter jedem Ort steht: ob er gebucht werden kann, seine Kursräume und die Kurse und Buchungen der Woche mit Tag und Uhrzeit. **Diese Woche ungenutzt** heißt, dass dort nichts steht.
+4. Tippen Sie auf **Im Kalender zeigen**, um einen Ort im Kalender zu öffnen, in derselben Woche. Sie sehen diesen Ort, was zu ihm gehört und die Buchungen, die ihn mitnehmen. Über den Tagen steht **Ort** mit seinem Namen; tippen Sie auf das Kreuz daran, um wieder alle Orte zu sehen.
+5. Nachdem Sie gekündigt oder einem laufenden Vertrag einen Ort genommen haben, öffnet sich **Was damit endet**. Dort stehen die Kurse, die wöchentlichen Kurse und die Buchungen, die nach dem letzten Tag noch auf den Orten stehen.
+
+**Gut zu wissen**
+
+- Nichts wird abgesagt und niemand wird benachrichtigt. Sie entscheiden, was mit den Kursen und Buchungen geschieht.
+- Was ein anderer laufender Vertrag oder ein anderer Ort dieses Vertrags noch umfasst, steht nicht in der Liste. Ein Entwurf umfasst nichts.
+- Sie können die Liste unter **Wie er genutzt wird** wieder lesen, unterhalb der Orte.
+- Wartet die Kündigung auf eine Entscheidung, sehen Sie die Liste für das gewünschte Ende. Der Vertrag läuft weiter, bis die Kündigung angenommen ist.
+- Wer gebucht hat, sehen Sie hier nicht, nur den Ort und die Zeit.
+- Die Seite eines Ortes nennt den Mietvertrag, zu dem er gehört, und den letzten Tag, wenn es einen gibt. Das sehen nur Personen, die den Mietvertrag lesen dürfen.
+
+**Siehe auch:** [Der Mietvertrag der Räume](help:user.money.purchases.lease) · [Die Orte, die zu einem Mietvertrag gehören](help:user.money.purchases.lease.places) · [Den Kalender filtern](help:user.reserve.calendar-filters)
 
 <!-- anchor: user.money.purchases.commitments -->
 ### Mietfälligkeiten und die Rechnungen, die sie decken
@@ -1282,6 +1309,11 @@ Sie haben heute eine Leistung für einen benannten Kunden erbracht (eine Beratun
 
 - Ein anderer Kunde oder ein anderes Leistungsdatum bringt den Preis, der dafür gilt. Ein eingetippter Preis bleibt, ebenso der Preis eines gespeicherten Entwurfs. Konnte ein Preis nicht gelesen werden, steht das unter dem Preis.
 - Der MwSt.-Satz zeigt immer seine Zahl und woher er kommt: vom Artikel, von der Leistung oder als üblicher Satz des Betriebs. Ein Betrieb ohne MwSt. sieht keinen Satz, nur den geltenden Grund.
+- **Arbeiten an einem Gebäude oder Grundstück im Ausland.** Sie werden dort besteuert, wo das Gebäude steht. Eine Position aus einem Projekt mit dieser Art der Leistung oder mit einer Leistung, deren **Leistungsort** **Mit den Räumlichkeiten verbunden** ist, fragt unter **Mehr zu dieser Position** nach dem **Land des Gebäudes**. Es beginnt mit Ihrem eigenen Land; im Inland ändert sich nichts. Bei einem anderen Land schalten Sie **Der Kunde schuldet die Mehrwertsteuer in diesem Land** ein, sobald Sie wissen, dass es so ist.
+- **Solange das nicht bestätigt ist, wird die Rechnung nicht ausgestellt.** Die Position sagt, was zu tun ist, und **Zum Feld** führt dorthin. Nur einem Unternehmen kann so eine Rechnung gestellt werden: Ist der Kunde eines, setzen Sie in seinen Angaben **Abgerechnet als** auf **Unternehmer**. Bei einem Privatkunden müssen Sie sich vielleicht in diesem Land für die Mehrwertsteuer registrieren. Die App meldet Sie nirgends an und nennt keinen Steuersatz eines anderen Landes: Fragen Sie im Zweifel eine Steuerberatung.
+- **Wann neu gefragt wird.** Ein anderer Kunde, ein anderes Land oder eine andere Art der Leistung nimmt die Bestätigung zurück. Auch bei einem Kunden, dessen **USt-Behandlung** Sie auf **Inlands-USt** gesetzt haben, wird nach einem Gebäude im Ausland gefragt.
+- **Warum eine Position keine MwSt. hat**, steht auf der geprüften Rechnung daneben. Ein Betrieb in Köln, der für ein französisches Unternehmen ein Büro in Straßburg streicht, liest: „Keine MwSt.: Das Gebäude steht in folgendem Land: Frankreich. Die Steuer fällt dort an“.
+- **Ein Angebot fragt noch nicht nach dem Land**, ein Kundenauftrag auch nicht. Machen Sie daraus die Rechnung, prüfen Sie an der Position das Land des Gebäudes, bevor Sie sie ausstellen.
 - Ein französischer Betrieb, der Mehrwertsteuer berechnet, sieht bei einer in Worten geschriebenen Zeile **Ware oder Dienstleistung?**. Seine Rechnung nennt dann, ob sie Waren, Dienstleistungen oder beides berechnet; solange eine Zeile ohne Antwort ist, nennt sie nichts. Ein Artikel oder eine Leistung aus dem Katalog und eine Vermietung sagen es von selbst.
 - Die Liste **Einheit** enthält die Einheiten Ihres Betriebs und dazu Stunde, Tag, Woche, Monat, Jahr und Pauschale. Eine neue Zeile beginnt mit Stück.
 - Der mit einem Kunden vereinbarte Preis gilt auch auf einer Rechnung, auch wenn der Betrieb weder Angebote noch Aufträge nutzt. Kann der Preis nicht gelesen werden, bleibt ein von Ihnen eingegebener Preis stehen, und die Position sagt **Der hinterlegte Preis konnte nicht gelesen werden. Versuchen Sie es erneut.**; kein anderer Preis tritt an seine Stelle.

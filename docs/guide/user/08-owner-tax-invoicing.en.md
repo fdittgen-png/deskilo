@@ -26,6 +26,7 @@ You want to know, before you rely on it, which invoices DesKilo issues itself an
 |---|---|---|
 | A space in the European Union, the United Kingdom, Switzerland or Canada, whether it charges VAT or not | Invoices issued, numbered, sent and followed up | — |
 | A desk, an office or a room, whoever the customer is, also abroad | Issued with your VAT: the place of supply is the building | — |
+| Work on a building or land abroad, for a business | Issued without VAT, once you have confirmed that the customer owes it there | Private customers, and a VAT registration abroad, with your tax adviser |
 | A space in another country | Bookings, statements and payments | The invoices, with your accountant |
 | Reverse charge, export, exempt buyer | Recorded on the member | The invoices, with your accountant |
 | E-invoicing | The EN 16931 file, posted to the platform you configure | The choice of platform and what the national scheme asks of you |
@@ -658,6 +659,7 @@ What you sell at the till is not in the figures of the return yet. The page says
 - **Bills can be missing from a return.** The return names each one, and filing asks you first: see [Bills missing from the VAT return](help:user.money.vat.left-out).
 - It exists only under the VAT-registered regime. The note at the top says when the period's VAT falls due.
 - The server computes the figures, from the invoices, the payments recorded one by one and each invoice's tax point. Each rate is split by category: standard, reverse charge, exempt and zero-rated stay apart. Settlements are left out; their payment counts for the invoices they regroup.
+- **Work on buildings abroad** stands on a line of its own, with its amount before VAT. It is taxed where the building stands and is in no box of the return. Enter the amount where your tax office asks for it; when in doubt, ask your tax adviser.
 - A return goes **Draft** → **Prepared** → **Filed**. Preparing again replaces the figures; once filed, nothing changes it. If an invoice or a payment of the period changed since you prepared it, the app refuses to mark it filed until you prepare it again.
 - The **Period** list offers only periods of the length chosen under **VAT return period** in [Legal identity & e-invoicing](app:/legal-identity) — monthly, quarterly or annual; quarterly until you choose. A period that overlaps a filed return cannot be prepared.
 - **PDF** and **XML export** list the boxes of your country's form — the French CA3, the German UStVA, the UK VAT return, the Swiss MWST return, the Canadian GST/HST return, the Spanish Modelo 303, the Italian periodic settlement — with each amount rounded the way that form wants it: whole euros on the CA3, whole euros with the cents dropped on the UStVA bases, whole pounds on UK boxes 6 to 9. Sales are split by category (exports, intra-EU services, exempt), deductible VAT on fixed assets apart from the rest. Any other country gets one box per rate.
@@ -1172,6 +1174,7 @@ You make a project for a customer, record the work done on it, and see what it s
 - On the tab **Work**, tap **+ Time**, **+ Sale**, **+ Purchase**, **+ Person** or **+ Event**. The project is already chosen. In the middle of your day, tap a piece of work in the [Calendar](app:/calendar): its project opens on this tab, where that work stands.
 - **Who does what.** Once the business has several active members, an event and a time say who does it. An open event without anyone says **nobody yet**. In the form the field is called **Who does it**; with **Assign** you give an event to somebody else.
 - **Done** on an event keeps the day it was done; **Reopen** takes that back.
+- **Where an event takes place.** An event has a field **Place (optional)**, for example "Site, 12 Mill Lane". The place then stands on the line of the event, in the calendar and with the member who does it. When the event becomes time, the note of that time names the place.
 - **Reserve space.** On the tab **Work**, **Reserve space** opens the [booking page](help:user.reserve.book) for the project. Choose the place and the time as always. Once the booking stands, the project shows an event with its day and its times. **Book without the project** makes a booking alone. The button is there while bookings are on and you may make them.
 - **One booking, one event.** An event with a reserved place takes its day and its times from the booking: change them there, with **Open the booking**. If the booking is cancelled, the event stays and says so. If you remove the event, the booking stays. Whoever may not see the booking reads only **A place is reserved**.
 - **A booking without a project.** If a booking waited for a decision, or could not be put on the project, it is listed under **Bookings without a project**. **Link this booking to the project** makes its event, once however often you ask.
@@ -1196,6 +1199,10 @@ You make a project for a customer, record the work done on it, and see what it s
 
 <p><img src="images/user-invoicing-project-more.en.jpg" width="280"></p>
 
+- **Work on a building abroad.** Such work is taxed where the building stands, not where the customer lives. Choose **Work on a building or land** as the **Kind of service**, and a country field appears: **Country of the building**. It starts with your own country; at home nothing changes. For another country, switch on **The customer owes the VAT in this country** once you know that this is so. The invoice drafts of the project take both over.
+- **An example.** A painter in Cologne paints an office in Strasbourg for a French company, for 1,200.00 before VAT. The painter chooses France and switches on **The customer owes the VAT in this country**. The invoice comes to 1,200.00, without VAT.
+- **Not confirmed, or a private customer.** The project can be saved, but its invoice is not issued. Confirm it on the line, or correct the country. A private customer cannot be invoiced this way: you may have to register for VAT in that country. The app registers you nowhere and gives no VAT rate of another country. When in doubt, ask a tax adviser before you invoice.
+- **Another customer, country or kind of service** takes the confirmation back. Look at it again and switch it on anew.
 - **New category** under **More** makes one, for whoever may change the settings of the business. To add or rename one later, open **Settings**, then **Master data**, then **Service categories**. A project from before keeps its own words until you pick a category.
 - To change a project, tap **Edit project** on the overview. If the change is refused, for example because a new period would leave recorded work outside it, the form says why and keeps what you typed.
 - **When somebody else changed the project meanwhile.** Changes to different fields both stand. If you both changed the same field, the form names it and saves nothing. Tap **Save** again to file what you typed, or **Load the project again** to see what stands now; what you typed is then gone.
@@ -1252,6 +1259,7 @@ You want to know when a project can end, and which task decides it. The schedule
 **Good to know**
 
 - Work is planned on the days your business is open. **Not before** keeps a task from starting too early.
+- The schedule holds tasks and milestones. An event with its day and its **Place (optional)**, such as a site meeting, stands on the tab **Work** and in the [Calendar](app:/calendar).
 - A milestone can carry the day you **Promised for**; when it moves later, the chart keeps showing that day. The **End** of the project is its **Deadline** in the chart.
 - When a task is done, enter **Really began on** and **Really ended on**: what waits for it is planned from these days.
 - The schedule is there once **Project schedule** is on, under [Features](app:/features). **Save as calendar file** hands its days to Outlook, Apple Calendar or Google Calendar.
@@ -1903,10 +1911,12 @@ You want the purchase side of the analytics: what the space spent, still owes an
 
 **Good to know**
 
+- A rule can name a whole **site**, not only a floor, a room, a table or a seat. The site's share goes to its rooms in equal parts, to the cent; a room that also has its own weight gets both. A floor that names no site counts for the default site. To share out the rent of a building differently, for example by size, take the site off the rule and give each room its own weight.
+- A site without any room keeps its share. In **The cost lines behind each amount** it stands under the site, with the rule that left it there. The rooms of a site are those on the plan today, also for earlier months.
 - Figures say what they count. **Invoiced less recorded operating costs** is not a profit: no depreciation or payroll is in it, and only the bank charges you recorded are. **Paid out (recorded)** is recorded payments, not a reconciled bank balance. Beneath it the card says how much of it the bank confirmed: the part of those payments that imported bank lines carry, counted in the month each payment was reported, even when the bank booked it later. A payment that came back is not confirmed.
 - Depreciation is known only when your accountant's confirmed book values cover exactly the chosen months; otherwise it is unknown, never 0.
 - A cost no rule spreads stays unallocated, never split evenly. The allocation is an analysis: no member is billed and no document changes.
-- Each cost line is spread once, so a quarter is the sum of its months, to the cent. A purchase line that names its desk, office or level is counted there before any category rule; one that names only its site and that no rule spreads is counted on the site. **Lines behind the amounts** opens, for each resource and site, the cost lines that make its amount, with the rule and revision that spread each one.
+- Each cost line is spread once, so a quarter is the sum of its months, to the cent. A purchase line that names its desk, office or level is counted there before any category rule; one that names only its site and that no rule spreads is counted on the site. **The cost lines behind each amount** opens, for each resource and site, the cost lines that make its amount, with the rule and revision that spread each one.
 - Allocation rules need **Manage tariffs and billing rules**.
 
 **See also:** [Business analytics](help:user.invoicing.bi) · [The equipment register](help:user.money.purchases.equipment)

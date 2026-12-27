@@ -145,6 +145,11 @@ for of in deposit deposit-final deposit-credit-note deposit-credit-note-zero; do
   kosit "en16931-ubl-$of.xml" "KoSIT 1.6.3, EN 16931 1.3.16 ($of)" -s "$work/xr/scenarios.xml" -r "$work/xr"
   kosit "en16931-cii-$of.xml" "KoSIT 1.6.3, EN 16931 1.3.16 ($of)" -s "$work/xr/scenarios.xml" -r "$work/xr"
 done
+# A credit note without VAT for each reason the VAT is missing, and one beside taxed lines.
+for why in small exempt outside reverse world mixed; do
+  kosit "en16931-ubl-no-vat-credit-$why.xml" "KoSIT 1.6.3, EN 16931 1.3.16 (a credit note without VAT, $why)" -s "$work/xr/scenarios.xml" -r "$work/xr"
+  kosit "en16931-cii-no-vat-credit-$why.xml" "KoSIT 1.6.3, EN 16931 1.3.16 (a credit note without VAT, $why)" -s "$work/xr/scenarios.xml" -r "$work/xr"
+done
 kosit xrechnung.xml "KoSIT 1.6.3, XRechnung 3.0.2" -s "$work/xr/scenarios.xml" -r "$work/xr"
 kosit peppol-bis.xml "KoSIT 1.6.3, Peppol BIS 3.0.21" -s "$work/bis/scenarios.xml" -r "$work/bis"
 kosit cius-ro.xml "KoSIT 1.6.3, UBL 2.1 + EN 16931 1.3.16" -s "$work/xr/cius-ro-scenarios.xml" -r "$work/xr"
@@ -197,7 +202,7 @@ mustang() {
   [ "$(grep -oE '<summary status="[a-z]+"' "$work/reports/${1%.pdf}.xml" | tail -1)" = '<summary status="valid"' ]
 }
 
-for sample in factur-x factur-x-credit-note; do
+for sample in factur-x factur-x-credit-note factur-x-no-vat-credit; do
   if mustang "$sample.pdf"; then
     report "| $sample.pdf | Mustang 2.26.0 (PDF/A-3, Factur-X EN 16931) | valid |"
     # The French CIUS (XP Z12-012, BR-FR) is reported as warnings by
@@ -249,6 +254,18 @@ for paid in card cash; do
 done
 for paid in card cash wallet; do
   xsd "ksef-fa3-$paid.xml" "KSeF schema FA(3) 1-0E (paid by $paid)" "$work/xsd/fa3.xsd"
+done
+
+# Work on buildings abroad for a customer at home, one in the Union and one outside it.
+for buyer in home eu world; do
+  xsd "fatturapa-abroad-$buyer.xml" "SdI schema FPR12 1.2.3 (a building abroad, customer: $buyer)" "$work/xsd/fpr12.xsd"
+  xsd "ksef-fa3-abroad-$buyer.xml" "KSeF schema FA(3) 1-0E (a building abroad, customer: $buyer)" "$work/xsd/fa3.xsd"
+done
+
+# A credit note without VAT; outside the scope a business has no VAT number, which both formats ask for.
+for why in small exempt reverse world mixed; do
+  xsd "fatturapa-no-vat-credit-$why.xml" "SdI schema FPR12 1.2.3 (a TD04 without VAT, $why)" "$work/xsd/fpr12.xsd"
+  xsd "ksef-fa3-no-vat-credit-$why.xml" "KSeF schema FA(3) 1-0E (a KOR without VAT, $why)" "$work/xsd/fa3.xsd"
 done
 
 xsd_refuses() { # xsd_refuses <sample> <label> <element> <schema>

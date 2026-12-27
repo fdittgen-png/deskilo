@@ -1273,6 +1273,11 @@ class AppLocalizationsIt extends AppLocalizations {
   String get allocationLinePlaced => 'La riga indica questo luogo';
 
   @override
+  String allocationLineRuleOnSite(String basis, String revision) {
+    return '$basis, revisione $revision; resta sulla sede, che non ha sale';
+  }
+
+  @override
   String get allocationLinesButton => 'Righe dietro gli importi';
 
   @override
@@ -1342,6 +1347,10 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get allocationRuleSaveFailed =>
       'La regola non è stata salvata. Potrebbe essere cambiata nel frattempo: la riapra e riprovi.';
+
+  @override
+  String get allocationRuleSiteShare =>
+      'La sua quota va alle sale della sede in parti uguali. Finché la sede non ha sale, resta sulla sede.';
 
   @override
   String allocationRuleSummary(String basis, String from, String revision) {
@@ -10236,6 +10245,32 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String get buildingPlaceAskBuyer =>
+      'Per un edificio all’estero si può fatturare solo a un’impresa. Se il cliente lo è, lo indichi nei suoi dati';
+
+  @override
+  String get buildingPlaceAskOwes =>
+      'Confermi che il cliente deve l’IVA nel paese dell’edificio, oppure cambi il paese';
+
+  @override
+  String get buildingPlaceCountry => 'Paese dell’edificio';
+
+  @override
+  String get buildingPlaceNotExpected =>
+      'Il paese di un edificio riguarda solo i lavori su un edificio o un terreno.';
+
+  @override
+  String get buildingPlaceOwes => 'Il cliente deve l’IVA in questo paese';
+
+  @override
+  String get buildingPlaceOwesWhy =>
+      'Senza questa indicazione non si può emettere alcuna fattura. A un cliente privato non si può fatturare così.';
+
+  @override
+  String get buildingPlaceUnknown =>
+      'Scelga il paese dell’edificio dall’elenco.';
+
+  @override
   String get businessActivitiesHint =>
       'Selezioni tutto ciò che offre. Ogni scelta diventa una categoria di servizi con parole proprie. Sale, insegnanti e regole di prenotazione si impostano dopo in Categorie di servizi.';
 
@@ -10970,6 +11005,9 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String get calendarFilterPlace => 'Luogo';
+
+  @override
   String get calendarFilters => 'Filtri';
 
   @override
@@ -11047,6 +11085,10 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get calendarNothingHere => 'Niente in queste date.';
+
+  @override
+  String get calendarPlaceGone =>
+      'Il luogo di questo link non è più sulla pianta. Sono mostrati tutti i luoghi.';
 
   @override
   String get calendarPrevious => 'Precedente';
@@ -32225,6 +32267,41 @@ class AppLocalizationsIt extends AppLocalizations {
   String get leaseAddTerm => 'Nuovo importo';
 
   @override
+  String get leaseAfterHeld =>
+      'La disdetta attende una decisione. L’elenco vale per la fine richiesta.';
+
+  @override
+  String get leaseAfterIntro =>
+      'Questo resta previsto nei luoghi dopo il loro ultimo giorno. Nulla è stato annullato e nessuno è stato avvisato. Decide Lei cosa farne.';
+
+  @override
+  String get leaseAfterNothing =>
+      'Salvato. Nessuna lezione e nessuna prenotazione è interessata.';
+
+  @override
+  String get leaseAfterNothingHeld =>
+      'La disdetta attende una decisione. Nessuna lezione e nessuna prenotazione sarebbe interessata.';
+
+  @override
+  String get leaseAfterTitle => 'Cosa finisce con esso';
+
+  @override
+  String leaseAfterWeekly(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count lezioni settimanali',
+      one: '$count lezione settimanale',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String leaseAfterWeeklyWhen(String weekday, String time, String from) {
+    return 'ogni $weekday, $time, dal $from';
+  }
+
+  @override
   String get leaseAmountNotAdded =>
       'Il primo importo non è stato aggiunto. Riprovi tra un momento.';
 
@@ -32488,6 +32565,16 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String leaseOfPlace(String lease) {
+    return 'Coperto dal contratto «$lease»';
+  }
+
+  @override
+  String leaseOfPlaceUntil(String lease, String day) {
+    return 'Coperto dal contratto «$lease» fino al $day';
+  }
+
+  @override
   String leaseOldLevels(String text) {
     return 'Annotato in precedenza: $text';
   }
@@ -32612,6 +32699,44 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get leaseRefused =>
       'Non salvato. Controlla il locatore, le date e che il contratto non sia già terminato.';
+
+  @override
+  String get leaseRentSpreadConflict =>
+      'Due regole reclamano l’affitto, quindi nessuna lo ripartisce';
+
+  @override
+  String get leaseRentSpreadMixed =>
+      'Le righe dell’ultima fattura dell’affitto sono ripartite in modi diversi';
+
+  @override
+  String get leaseRentSpreadNoBill =>
+      'Nessuna fattura approvata è ancora collegata all’affitto';
+
+  @override
+  String get leaseRentSpreadNone =>
+      'L’affitto non è ripartito: nessuna regola lo copre';
+
+  @override
+  String get leaseRentSpreadPlaced => 'È sul posto indicato dalla fattura';
+
+  @override
+  String leaseRentSpreadRule(String basis) {
+    return 'Secondo la regola «$basis»';
+  }
+
+  @override
+  String get leaseRentSpreadRuleUnread =>
+      'Non è stato possibile leggere la regola. Riprova.';
+
+  @override
+  String get leaseRentSpreadSite => 'È sulla sede indicata dalla fattura';
+
+  @override
+  String get leaseRentSpreadTitle => 'Ripartizione dell’affitto';
+
+  @override
+  String get leaseRentSpreadUnknown =>
+      'Questa versione dell’app non può mostrare la ripartizione dell’affitto';
 
   @override
   String get leaseRuns => 'Il contratto è in corso.';
@@ -32752,6 +32877,86 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get leaseTitle => 'Contratto di locazione';
+
+  @override
+  String get leaseUseBookable => 'Si può prenotare';
+
+  @override
+  String leaseUseBookings(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count prenotazioni',
+      one: '$count prenotazione',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get leaseUseCalendar => 'Mostra nel calendario';
+
+  @override
+  String get leaseUseClassUnnamed => 'Lezione';
+
+  @override
+  String leaseUseClasses(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count lezioni',
+      one: '$count lezione',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get leaseUseDay => 'Scegli un giorno';
+
+  @override
+  String leaseUseMore(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count altri elementi non sono elencati.',
+      one: '$count altro elemento non è elencato.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get leaseUseNext => 'Settimana successiva';
+
+  @override
+  String get leaseUseNoPlaces =>
+      'Il contratto non copre alcun luogo in questa settimana.';
+
+  @override
+  String get leaseUseNotBookable => 'Non si può prenotare';
+
+  @override
+  String get leaseUsePrevious => 'Settimana precedente';
+
+  @override
+  String leaseUseRooms(int count, String names) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count sale dei corsi: $names',
+      one: '$count sala dei corsi: $names',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get leaseUseTitle => 'Come viene usato';
+
+  @override
+  String get leaseUseUnused => 'Non usato questa settimana';
+
+  @override
+  String leaseUseWeek(String from, String to) {
+    return 'Dal $from al $to';
+  }
 
   @override
   String get leaseVarianceAccept => 'Accetta la differenza';
@@ -39046,6 +39251,17 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get noPlacesSetupServicesHint =>
       'Ciò che si offre ai clienti: ogni servizio, la sua durata e il suo prezzo.';
+
+  @override
+  String noVatBuildingAbroad(String country) {
+    return 'l’edificio si trova in questo paese: $country, l’IVA è dovuta lì';
+  }
+
+  @override
+  String get noVatCustomerOwes => 'il cliente deve l’IVA';
+
+  @override
+  String get noVatSetOnCustomer => 'impostato così per questo cliente';
 
   @override
   String get notFoundBody =>
@@ -45589,6 +45805,9 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get projectsFieldName => 'Nome';
+
+  @override
+  String get projectsFieldPlace => 'Luogo (facoltativo)';
 
   @override
   String get projectsFieldRole => 'Ruolo';
@@ -55092,7 +55311,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get searchWordsFunctionPremisesLease =>
-      'sale che affittiamo, padrone di casa, locatore, affitto';
+      'sale che affittiamo, padrone di casa, locatore, affitto, quali sale usiamo, cosa succede quando finisce il contratto';
 
   @override
   String get searchWordsFunctionProjectMilestones =>
@@ -63834,6 +64053,15 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get siteLegalId => 'Registrazione dell\'unità locale';
+
+  @override
+  String get siteMoveCovered =>
+      'Due contratti in corso coprirebbero allora lo stesso luogo. Chieda a chi può leggere i contratti.';
+
+  @override
+  String siteMoveRefused(String reason) {
+    return 'Nulla è stato modificato. $reason';
+  }
 
   @override
   String get siteName => 'Nome della sede';
@@ -76380,6 +76608,11 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get vatChangeNeedsSave =>
       'Salvi prima l\'aliquota; poi la modifichi per legge.';
+
+  @override
+  String vatDeclAbroad(String amount) {
+    return 'Lavori su immobili all\'estero: $amount IVA esclusa. Sono tassati dove si trova l\'immobile e non sono in nessun rigo di questa dichiarazione. Indichi l\'importo dove il Suo ufficio fiscale lo richiede.';
+  }
 
   @override
   String get vatDeclAcquisitionTax => 'Imposta sull\'acquisto';

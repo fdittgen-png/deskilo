@@ -129,13 +129,22 @@ void main() {
 
   testWidgets('a place and one inside it both have a weight; a place taken off has none', (tester) async {
     final saved = await _pump(tester, planPlacesOfTest(oneSite), _rule([_w('level', 'l-first', 2), _w('desk', 'd-big', 3)]));
-    expect(_key('allocation-place-site-s-harbour'), findsNothing, reason: 'a rule names no site');
     await _tap(tester, 'allocation-place-office-o-studio');
     await tester.enterText(_key('allocation-weight-office-o-studio'), '5');
     await _tap(tester, 'allocation-place-level-l-first');
     expect(_key('allocation-weight-level-l-first'), findsNothing);
     await _tap(tester, 'allocation-save');
     expect(_sent(saved.single), {'desk d-big 3', 'office o-studio 5'});
+  });
+
+  testWidgets('a site is chosen like any place, with where its share goes under it, and is saved', (tester) async {
+    final saved = await _pump(tester, planPlacesOfTest(oneSite), _rule([_w('desk', 'd-big', 3)]));
+    expect(find.text(_en.allocationRuleSiteShare), findsNothing);
+    await _tap(tester, 'allocation-place-site-s-harbour');
+    expect(find.text(_en.allocationRuleSiteShare), findsOneWidget);
+    await tester.enterText(_key('allocation-weight-site-s-harbour'), '2');
+    await _tap(tester, 'allocation-save');
+    expect(_sent(saved.single), {'desk d-big 3', 'site s-harbour 2'});
   });
 
   testWidgets('a place that left the plan keeps its weight until it is taken off', (tester) async {

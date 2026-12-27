@@ -2,8 +2,11 @@
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 
 import 'lease_places.dart';
+import 'lease_use.dart';
 
 export 'lease_places.dart' show LeasePlace;
+// the answers of the repository below, for whoever implements it
+export 'lease_use.dart' show LeaseAfter, LeasePlaceUse, LeaseStanding, LeaseUse, LeaseWeekly;
 
 /// #2569 — the premises lease the space holds as tenant (`premises_leases`,
 /// 0474). The server owns every rule; these are the shapes it answers with
@@ -155,6 +158,7 @@ class PremisesLease {
     this.occurrencesAfterEnd = 0,
     this.terms = const [],
     this.settlements = const [],
+    this.after,
   });
 
   factory PremisesLease.fromJson(Object? raw) {
@@ -189,6 +193,7 @@ class PremisesLease {
       settlements: [
         for (final x in r.list('settlements')) LeaseSettlement.fromJson(x),
       ],
+      after: LeaseAfter.inAnswer(r.json),
     );
   }
 
@@ -233,6 +238,9 @@ class PremisesLease {
   final int occurrencesAfterEnd;
   final List<LeaseTerm> terms;
   final List<LeaseSettlement> settlements;
+
+  /// What ends with the change this lease is the answer to; null in every other answer and from an older server.
+  final LeaseAfter? after;
 
   bool get terminated =>
       status == LeaseStatus.noticeGiven || status == LeaseStatus.ended;
@@ -381,6 +389,9 @@ class LeaseSettlementCommand {
 /// The leases of one space; every write goes through an RPC.
 abstract class PremisesLeaseRepository {
   Future<List<PremisesLease>> fetchLeases(String workspaceId);
+
+  /// How the places of the lease [leaseId] are used in the week of [on], and what ends with it.
+  Future<LeaseUse> placesUse(String workspaceId, String leaseId, {required DateTime on});
 
   /// Creates or amends a lease; returns it as the server now has it.
   Future<PremisesLease> saveLease(String workspaceId, LeaseDraft draft);

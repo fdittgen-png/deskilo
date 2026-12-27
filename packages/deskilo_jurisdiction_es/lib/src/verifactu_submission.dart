@@ -8,6 +8,7 @@ import 'package:deskilo_jurisdiction_api/deskilo_jurisdiction_api.dart';
 import 'package:xml/xml.dart';
 
 import 'verifactu.dart';
+import 'verifactu_xml.dart';
 
 /// The SOAP envelope and the AEAT's submission schema (SuministroLR), which
 /// wraps the records of one submission.

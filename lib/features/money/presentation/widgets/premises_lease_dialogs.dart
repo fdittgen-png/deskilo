@@ -14,6 +14,7 @@ import '../../../../core/ui/form_kit.dart';
 import '../../application/lease_place_refused.dart';
 import '../../application/lease_sending.dart';
 import '../../domain/lease_places.dart';
+import '../../domain/lease_use.dart';
 import '../../domain/premises_lease.dart';
 import '../../providers/premises_lease_providers.dart';
 import 'premises_lease_fields.dart';
@@ -21,9 +22,13 @@ import 'premises_lease_places.dart';
 
 export 'lease_date_button.dart';
 
-/// Amends the running [lease]. True once the server has it; a refusal keeps the dialog and every entry, and a retry of the
+/// Amends the running [lease]. Answers what ends with it once the server has it; a refusal keeps the dialog and every entry, and a retry of the
 /// same entries sends the same request id.
-Future<bool?> showLeaseDialog(BuildContext context, String workspaceId, {required PremisesLease lease}) => showTask<bool>(
+Future<LeaseEnding?> showLeaseDialog(
+  BuildContext context,
+  String workspaceId, {
+  required PremisesLease lease,
+}) => showTask<LeaseEnding>(
   context,
   size: TaskSize.standard,
   builder: (_) => _LeaseDialog(workspaceId: workspaceId, lease: lease),
@@ -58,6 +63,7 @@ class _LeaseDialogState extends ConsumerState<_LeaseDialog> {
     setState(() => _errors = {for (final p in problems) p.field: leaseProblemText(context.l10n, p)});
     if (problems.isNotEmpty) return;
     LeasePlaceRefusal? refused;
+    LeaseAfter? after;
     final ok = await runGuarded(
       context,
       domain: 'money',
@@ -65,7 +71,7 @@ class _LeaseDialogState extends ConsumerState<_LeaseDialog> {
       errorText: context.l10n.leaseRefused,
       action: () => writeNeeding(ref, NeededFunction.expenses, () async {
         try {
-          await _sending.save(entries.draft(_sending.lease));
+          after = (await _sending.save(entries.draft(_sending.lease))).after;
         } on Object catch (e, st) {
           refused = leasePlaceRefused(e);
           Error.throwWithStackTrace(e, st);
@@ -73,7 +79,7 @@ class _LeaseDialogState extends ConsumerState<_LeaseDialog> {
       }),
     );
     if (!mounted) return;
-    if (ok) return Navigator.of(context).pop(true);
+    if (ok) return Navigator.of(context).pop((after: after, held: false));
     if (refused case final place?) setState(() => _errors = {leasePlacesField: leasePlaceRefusalText(context, place)});
   }
 
@@ -97,7 +103,7 @@ class _LeaseDialogState extends ConsumerState<_LeaseDialog> {
         actions: [
           TextButton(
             key: const ValueKey('lease-cancel'),
-            onPressed: () => Navigator.of(context).maybePop(false),
+            onPressed: () => Navigator.of(context).maybePop(),
             child: Text(MaterialLocalizations.of(context).cancelButtonLabel),
           ),
           NeedsFunction(

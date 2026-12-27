@@ -40,8 +40,10 @@ StatefulShellRoute shellRoute(RouteEnv env) => StatefulShellRoute.indexedStack(
           path: '/messages',
           // The calendar hub holds the alerts and events: this path
           // (a fallback target all over the router) opens it.
+          // Before the business is read its functions are not known: the page waits.
           redirect: (context, state) =>
-              env.featureEnabled(WorkspaceFeature.calendarTab) &&
+              env.businessRead &&
+                  env.featureEnabled(WorkspaceFeature.calendarTab) &&
                   env.featureEnabled(WorkspaceFeature.calendarHub) &&
                   env.featureEnabled(WorkspaceFeature.eventsTab)
               ? '/calendar'

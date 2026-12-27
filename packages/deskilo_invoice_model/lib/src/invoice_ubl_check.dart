@@ -3,10 +3,12 @@ import 'package:deskilo_tax_reference/deskilo_tax_reference.dart';
 
 import 'e_invoice_totals.dart' show sellerTaxRegistrationOf;
 import 'invoice.dart';
+import 'invoice_line_cash.dart';
 import 'national_invoice_rules.dart';
 import 'payment_reference_rules.dart';
 import 'swiss_qr_bill.dart';
 import 'vat_compliance.dart';
+import 'vat_rate.dart';
 import 'vat_regime.dart';
 /// One thing standing between this invoice and a VALID EN 16931 file.
 ///
@@ -15,7 +17,7 @@ import 'vat_regime.dart';
 /// — in its own words, before the file leaves the phone. Exporting an XML
 /// that a platform silently rejects is worse than not exporting at all.
 enum EInvoiceGap {
-  /// The workspace charges VAT but the invoice carries NO breakdown —
+  /// The workspace charges VAT but the invoice shows none and does not say why —
   /// either it was issued before VAT management (0072) or no rate was
   /// configured when it was. Declaring a zero tax the seller does owe is
   /// worse than refusing, so this blocks; adding the rates and issuing a
@@ -44,11 +46,12 @@ enum EInvoiceGap {
   /// BR-16 — an invoice has at least one line. A month whose payments
   /// cover everything has only credits, which the norm carries as a
   /// prepaid amount, not as lines: there is no invoice to send. (#1919 —
-  /// a rated reversal IS a line: a pure avoir is a credit note to send.)
+  /// a reversal IS a line: a pure avoir is a credit note to send, with VAT
+  /// or without.)
   noChargeLines,
 
-  /// #1919 — a credit note that also nets payments (lines with no rate):
-  /// an EN 16931 credit note has no truthful place for money already
+  /// #1919 — a credit note that also nets payments (lines that are money,
+  /// or that its issued breakdown leaves out, [InvoiceStatedLines]): an EN 16931 credit note has no truthful place for money already
   /// moved, so the document is refused rather than mis-stated.
   creditNoteWithPayments,
 
@@ -184,10 +187,26 @@ List<EInvoiceGap> _sellerIdentityGaps(
 }
 
 /// Whether [invoice] shows no VAT where it should. A credit note of a total of
-/// zero lacks none: it gives as much VAT back as it takes.
-bool _lacksVat(Invoice invoice) =>
-    invoice.vatCents == 0 && !(invoice.isCreditNote && invoice.totalCents == 0);
+/// zero lacks none: it gives as much VAT back as it takes. Neither does a
+/// document each of whose amounts says why it bears no VAT.
+bool _lacksVat(Invoice invoice, InvoiceParty buyer) =>
+    invoice.vatCents == 0 &&
+    !(invoice.isCreditNote && invoice.totalCents == 0) &&
+    (invoice.vatTotals.isEmpty || !invoice.vatTotals.every((t) => _saysWhyNoVat(t, buyer)));
 
+/// Whether [total] states why it bears no VAT: the customer owes it, the supply
+/// is outside the Union, or it is exempt with a reason, its own or the one
+/// [buyer] gave. An exempt total without a reason is what the server also
+/// writes when no rate was set up, so it says nothing.
+bool _saysWhyNoVat(InvoiceVatTotal total, InvoiceParty buyer) {
+  final category = total.category;
+  if (category == 'E') {
+    return total.exemptionReason.trim().isNotEmpty || buyer.taxExemptionReason.trim().isNotEmpty;
+  }
+  return category == uncl5305ReverseCharge || category == 'G';
+}
+
+/// What keeps [invoice] from leaving as a structured document, between [seller] and [buyer] as it names them.
 EInvoiceReadiness checkEInvoiceReadiness({
   required Invoice invoice,
   required InvoiceParty seller,
@@ -200,10 +219,10 @@ EInvoiceReadiness checkEInvoiceReadiness({
   required TaxReferenceSet reference,
 }) {
   final regime = vatRegimeFromWire(seller.vatRegime);
+  final stated = invoice.statedLines;
   return EInvoiceReadiness([
-    // A VAT-charging seller must show tax. With the breakdown present the
-    // document is as valid as any other — that is the whole point of 0072.
-    if (regime == VatRegime.vatRegistered && _lacksVat(invoice))
+    // A VAT-charging seller must show tax, or say why there is none.
+    if (regime == VatRegime.vatRegistered && _lacksVat(invoice, buyer))
       EInvoiceGap.vatNotSupported,
     ..._sellerIdentityGaps(seller, regime, account.national),
     if (seller.country.isEmpty) EInvoiceGap.missingSellerCountry,
@@ -212,11 +231,8 @@ EInvoiceReadiness checkEInvoiceReadiness({
       EInvoiceGap.buyerVatIdFormat,
     if (invoice.isReverseCharged && buyer.vatId.trim().isEmpty)
       EInvoiceGap.missingBuyerVatId,
-    if (!invoice.lines
-        .any((l) => l.amountCents > 0 || (l.amountCents < 0 && l.vatPercent > 0)))
-      EInvoiceGap.noChargeLines,
-    if (invoice.isCreditNote &&
-        invoice.lines.any((l) => l.amountCents < 0 && l.vatPercent == 0))
+    if (stated.supplies.isEmpty) EInvoiceGap.noChargeLines,
+    if (invoice.isCreditNote && stated.money.isNotEmpty)
       EInvoiceGap.creditNoteWithPayments,
     if (_qrIbanGap(account.payment, invoice))
       EInvoiceGap.qrIbanWithoutReference,

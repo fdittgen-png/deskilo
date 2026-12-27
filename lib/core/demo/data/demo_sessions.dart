@@ -80,7 +80,8 @@ import 'money/demo_use_catalogue.dart' show demoUseCatalogueOverride;
 typedef DemoRoomRates = RoomRates;
 
 /// The rooms, their kinds and the practitioners of the Demo's businesses, held against its services and its members.
-InMemorySessionResources _demoSessionResources(Ref ref, DemoMoney money) => InMemorySessionResources(
+InMemorySessionResources _demoSessionResources(Ref ref, DemoMoney money) {
+  final kept = InMemorySessionResources(
     rooms: demoSessionRooms,
     practitioners: demoSessionPractitioners,
     engagements: switch (ref.watch(practitionerEngagementReaderProvider)) {
@@ -100,6 +101,10 @@ InMemorySessionResources _demoSessionResources(Ref ref, DemoMoney money) => InMe
         if (m.status == MemberStatus.active) m.id,
     },
   );
+  // where a room stands now is read by the lease of the premises too
+  demoClassesOf(money).roomsKept = () => kept.rooms(demoClassesOf(money).workspaceId);
+  return kept;
+}
 
 /// The overrides of the sessions in the business whose money is [money] and whose time zone is named by [zone]; a kept
 /// appointment deposit is treated as [keptTreatment] reads the business's setting ('' : not chosen), and its rooms are
@@ -428,7 +433,7 @@ List<Override> _demoRoomOverrides(
     now: money(ref).clock,
     wall: (at) => tz.TZDateTime.from(at, workspaceLocationOf(zone(ref) ?? 'UTC')),
     classes: (ws, from, to) => _demoRoomClasses(ref.read(sessionPlanReaderProvider), ws, from, to),
-    store: _roomsReserved[money(ref)] ??= RoomReservationStore(),
+    store: demoRoomsReservedOf(money(ref)),
     hiredOut: (
       terms: (_) => ref.read(roomsHiredOutProvider)
           ? demoHireRules(ref.read(currentWorkspaceProvider).value?.currencyCode ?? 'EUR', zone(ref) ?? 'UTC')
@@ -602,6 +607,20 @@ List<KeptRoomReservation> _studioRoomsHeld(DateTime now) {
 
 /// The rooms reserved in one Demo business, by its money: kept while a visitor changes whom they look through.
 final _roomsReserved = Expando<RoomReservationStore>('demo rooms reserved');
+
+/// The rooms reserved in the business whose money is [money], as its pages write them.
+@visibleForTesting
+RoomReservationStore demoRoomsReservedOf(DemoMoney money) => _roomsReserved[money] ??= RoomReservationStore();
+
+/// A room of a business and the time it is held for.
+typedef DemoRoomHold = ({String roomId, DateTime startsAt, DateTime endsAt});
+
+/// When the rooms of [workspaceId] are held by a reservation, asked for or made; a cancelled one holds nothing.
+Iterable<DemoRoomHold> demoRoomHoldsOf(DemoMoney money, String workspaceId) => [
+  for (final r in demoRoomsReservedOf(money).kept)
+    if (r.workspaceId == workspaceId && r.details.state != RoomReservationState.cancelled)
+      (roomId: r.roomId, startsAt: r.details.startsAt, endsAt: r.details.endsAt),
+];
 
 /// What those rooms cost and who is invoiced, kept beside them.
 final _roomsHired = Expando<RoomHireStore>('demo rooms hired');

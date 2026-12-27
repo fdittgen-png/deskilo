@@ -755,7 +755,7 @@ L'espace loue ses locaux, et vous voulez enregistrer une seule fois le loyer et 
 3. Dans **Ce qu’il couvre**, cochez les étages ou les salles que vous louez : voir [Les lieux couverts par un bail](help:user.money.purchases.lease.places).
 4. Dans **Début et loyer**, indiquez le **Début**, le **Premier montant** et la fréquence (**Payé**). **Les premières périodes** montrent ce qui sera dû et pour quels jours. Touchez **Activer le bail**, et le bail est en cours. Ou touchez **Enregistrer le brouillon** et terminez un autre jour avec **Continuer le brouillon**.
 5. Pour les charges, ou quand le loyer change, touchez **Nouveau montant** sous **Loyer et charges**. Choisissez la **Charge** (**Loyer**, **Provision sur charges** ou **Autre charge**), le **Montant**, la fréquence (**Payé**) et la date de départ (**À partir du**). Il remplace le montant en vigueur de la même charge ; l'ancien reste dans l'historique.
-6. Pour mettre fin au bail, touchez **Donner congé**. Saisissez **Congé donné le**, **Le bail se termine le** et **Pourquoi se termine-t-il ?**.
+6. Pour mettre fin au bail, touchez **Donner congé**. Saisissez **Congé donné le**, **Le bail se termine le** et **Pourquoi se termine-t-il ?**. Ce qui est encore prévu dans les lieux est alors affiché : voir [Comment les lieux d'un bail sont utilisés](help:user.money.purchases.lease.use).
 7. Quand le bailleur facture les charges de l'année, touchez **Régulariser les charges**. Saisissez la période, le **Montant facturé** et le jour de paiement (**Échéance le**).
 
 **Bon à savoir**
@@ -764,6 +764,7 @@ L'espace loue ses locaux, et vous voulez enregistrer une seule fois le loyer et 
 - Après le congé, les montants programmés s'arrêtent au jour de fin du bail. Les échéances déjà présentées sont conservées.
 - Une régularisation déduit les provisions payées sur la période : un solde est dû au jour choisi, un excédent est enregistré comme crédit. Une période n'est régularisée qu'une fois.
 - Enregistrer le bail demande **Enregistrer le bail des locaux** ; l'espace doit avoir activé **Bail des locaux**.
+- **Répartition du loyer**, sur un bail en cours, dit quelle règle partage le loyer entre vos salles, ou qu'aucune ne le fait, que deux règles le visent, ou que la facture nomme elle-même le lieu. C'est lu sur la dernière facture approuvée liée au loyer. Touchez la ligne pour ouvrir la règle, si vous pouvez modifier les règles. Vous voyez la ligne si vous pouvez lire le bail et les chiffres des coûts. Plus dans le [guide du propriétaire](help:user.invoicing.bi-costs).
 
 **Voir aussi:** [Les échéances de loyer et les factures qui les règlent](help:user.money.purchases.commitments) · [Soldes des fournisseurs](help:user.money.suppliers.balance)
 
@@ -788,7 +789,33 @@ Vous voulez savoir quelle salle relève de quel bail, et ne jamais louer deux fo
 - Indiquer des lieux ne répartit pas le loyer entre eux. Le loyer reste un seul coût du bail.
 - Un lieu ajouté à un bail en cours en fait partie à partir d'aujourd'hui. S'il prend la suite d'un lieu qui s'en va, il commence le lendemain.
 
-**Voir aussi:** [Le bail des locaux](help:user.money.purchases.lease) · [Salles louées](help:user.money.purchases.rented-rooms)
+**Voir aussi:** [Le bail des locaux](help:user.money.purchases.lease) · [Comment les lieux d'un bail sont utilisés](help:user.money.purchases.lease.use) · [Salles louées](help:user.money.purchases.rented-rooms)
+
+<!-- anchor: user.money.purchases.lease.use -->
+### Comment les lieux d'un bail sont utilisés
+
+**Public:** Propriétaire · Administrateur·rice avec l'autorisation
+
+Vous voulez savoir à quoi sert une salle louée, et ce qui y est encore prévu quand le bail se termine.
+
+**Étapes**
+
+1. Ouvrez [Achats](app:/money/purchases) et touchez **Bail des locaux**. Sur un bail en cours qui indique ses lieux, touchez **Comment il est utilisé**. La semaine d'aujourd'hui s'ouvre.
+2. Passez à une autre semaine avec les flèches **Semaine précédente** et **Semaine suivante**, ou touchez **Choisir un jour**.
+3. Lisez ce qui figure sous chaque lieu : s'il peut être réservé, ses salles de cours, puis les cours et les réservations de la semaine avec le jour et l'heure. **Inutilisé cette semaine** indique que rien n'y est prévu.
+4. Touchez **Voir dans le calendrier** pour ouvrir un lieu dans le calendrier, à la même semaine. Vous voyez ce lieu, ce qui en fait partie et les réservations qui le prennent avec elles. Au-dessus des jours figure **Lieu** avec son nom ; touchez sa croix pour revoir tous les lieux.
+5. Quand vous avez donné congé, ou retiré un lieu d'un bail en cours, **Ce qui se termine avec lui** s'ouvre. Vous y trouvez les cours, les cours hebdomadaires et les réservations encore prévus dans les lieux après leur dernier jour.
+
+**Bon à savoir**
+
+- Rien n'est annulé et personne n'est prévenu. Vous décidez de la suite pour les cours et les réservations.
+- Ce qu'un autre bail en cours, ou un autre lieu de ce bail, couvre encore ne figure pas dans la liste. Un brouillon ne couvre rien.
+- Vous pouvez relire la liste sous **Comment il est utilisé**, en dessous des lieux.
+- Si le congé attend une décision, vous voyez la liste pour la fin demandée. Le bail continue tant que le congé n'est pas accepté.
+- Vous ne voyez pas ici qui a réservé, seulement le lieu et l'heure.
+- La page d'un lieu indique le bail qui le couvre, et son dernier jour s'il y en a un. Seules les personnes qui peuvent lire le bail le voient.
+
+**Voir aussi:** [Le bail des locaux](help:user.money.purchases.lease) · [Les lieux couverts par un bail](help:user.money.purchases.lease.places) · [Filtrer le Calendrier](help:user.reserve.calendar-filters)
 
 <!-- anchor: user.money.purchases.commitments -->
 ### Les échéances de loyer et les factures qui les règlent
@@ -1282,6 +1309,11 @@ Vous avez rendu un service à un client désigné aujourd'hui (une consultation,
 
 - Un autre client ou une autre date de prestation apporte le prix qui vaut pour eux. Un prix que vous avez saisi reste, tout comme le prix d’un brouillon enregistré. Un prix qui n’a pas pu être lu est signalé sous le prix.
 - Le taux de TVA montre toujours son chiffre et son origine : l’article, le service ou le taux habituel de l’entreprise. Une entreprise qui ne facture pas de TVA ne voit aucun taux, seulement le motif en vigueur.
+- **Travaux sur un bâtiment ou un terrain à l'étranger.** Ils sont taxés là où se trouve le bâtiment. Une ligne issue d'un projet de ce type de prestation, ou d'un service dont le **Lieu de prestation** est **Rattaché aux locaux**, demande le **Pays du bâtiment** sous **Plus sur cette ligne**. Il commence par votre propre pays ; chez vous, rien ne change. Pour un autre pays, activez **Le client doit la TVA dans ce pays** une fois que vous savez que c'est le cas.
+- **Tant que ce n'est pas confirmé, la facture n'est pas émise.** La ligne dit ce qu'il faut faire, et **Aller au champ** y mène. Seule une entreprise peut être facturée ainsi : si le client en est une, réglez **Facturé comme** sur **Professionnel** dans sa fiche. Pour un client particulier, vous devrez peut-être vous immatriculer à la TVA dans ce pays. L'application ne vous immatricule nulle part et ne donne aucun taux de TVA d'un autre pays : en cas de doute, demandez à un conseiller fiscal.
+- **Quand la question revient.** Un autre client, un autre pays ou un autre type de prestation annule la confirmation. Un client dont vous avez réglé le **Traitement TVA** sur **TVA nationale** est aussi concerné par la question pour un bâtiment à l'étranger.
+- **La raison d'une ligne sans TVA** figure à côté d'elle sur la facture vérifiée. Une entreprise de Cologne qui repeint un bureau à Strasbourg pour une entreprise française lit : « Sans TVA : le bâtiment se trouve dans ce pays : France, la TVA y est due ».
+- **Un devis ne demande pas encore le pays**, une commande client non plus. Quand vous en faites la facture, vérifiez sur la ligne le pays du bâtiment avant de l'émettre.
 - Une entreprise française qui facture la TVA voit **Bien ou service ?** sur une ligne écrite en toutes lettres. Sa facture indique alors si elle porte sur des biens, des services ou les deux ; tant qu’une ligne reste sans réponse, elle n’indique rien. Un article ou un service du catalogue et une location le disent d’eux-mêmes.
 - La liste **Unité** contient les unités de votre entreprise et, avec elles, heure, jour, semaine, mois, année et forfait. Une nouvelle ligne commence à la pièce.
 - Le prix convenu avec un client vaut aussi sur une facture, même si l’entreprise n’utilise ni devis ni commandes. Si le prix ne peut pas être lu, un prix que vous avez saisi reste, et la ligne indique **Le prix configuré n'a pas pu être lu. Réessayez.** ; aucun autre prix ne prend sa place.

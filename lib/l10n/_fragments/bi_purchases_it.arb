@@ -181,5 +181,7 @@
   "allocationLineByRule": "{basis}, revisione {revision}",
   "allocationLinePlaced": "La riga indica questo luogo",
   "allocationLineOnSite": "La riga indica la sede e nessuna regola la ripartisce",
-  "allocationLinesTruncated": "{count, plural, one{1 riga; sono mostrate le prime.} other{{count} righe; sono mostrate le prime.}}"
+  "allocationLinesTruncated": "{count, plural, one{1 riga; sono mostrate le prime.} other{{count} righe; sono mostrate le prime.}}",
+  "allocationRuleSiteShare": "La sua quota va alle sale della sede in parti uguali. Finché la sede non ha sale, resta sulla sede.",
+  "allocationLineRuleOnSite": "{basis}, revisione {revision}; resta sulla sede, che non ha sale"
 }

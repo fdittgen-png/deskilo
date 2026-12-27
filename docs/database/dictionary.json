@@ -3,14 +3,14 @@
         "counts": {
             "enums": 0,
             "views": 0,
-            "tables": 488,
-            "columns": 7923,
+            "tables": 489,
+            "columns": 7942,
             "domains": 0,
             "partitions": 0,
-            "foreignKeys": 1361
+            "foreignKeys": 1363
         },
         "source": "PostgreSQL catalogues (pg_class, pg_attribute, pg_constraint, pg_index, pg_inherits, pg_type) of the migration replay",
-        "checksum": "9f8ae6c0cb6d7db278613b29f3735cc2dd1f18d2f294d0fbf353549380d38026",
+        "checksum": "31c2b1016742cdd6a9e2e92369ab315c9d139f1b9d7f2d7888c78e03ffaf29c2",
         "excluded": [
             "pg_catalog",
             "information_schema",
@@ -19,7 +19,7 @@
             "managed platform schemas (auth, storage, realtime, ...): version-qualified, not application migrations",
             "row values, function bodies, view definitions"
         ],
-        "schemaMarker": 1442,
+        "schemaMarker": 1445,
         "postgresMajor": 17,
         "applicationSchema": "public"
     },
@@ -42107,6 +42107,20 @@
                     "comment": "The day the project was closed; empty while it is open.",
                     "notNull": false,
                     "position": 22
+                },
+                {
+                    "name": "place_country",
+                    "type": "text",
+                    "comment": "The country the building stands in, for work on a building; empty means the country of the business.",
+                    "notNull": false,
+                    "position": 23
+                },
+                {
+                    "name": "place_vat_reviewed",
+                    "type": "boolean",
+                    "comment": "The business has said that the customer owes the VAT in the country of the building; empty means it has not.",
+                    "notNull": false,
+                    "position": 24
                 }
             ],
             "indexes": [
@@ -42222,6 +42236,17 @@
                     "validated": true,
                     "deferrable": false,
                     "definition": "PRIMARY KEY (id)"
+                },
+                {
+                    "name": "freelance_projects_place_country_check",
+                    "type": "check",
+                    "columns": [
+                        "place_country"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK (((place_country IS NULL) OR country_code_ok(place_country, false)))"
                 },
                 {
                     "name": "freelance_projects_supply_check",
@@ -56327,6 +56352,223 @@
                     "validated": true,
                     "deferrable": false,
                     "definition": "CHECK ((modified_datetime >= created_datetime))"
+                }
+            ]
+        },
+        {
+            "kind": "table",
+            "name": "lease_places",
+            "schema": "public",
+            "columns": [
+                {
+                    "name": "id",
+                    "type": "uuid",
+                    "default": "gen_random_uuid()",
+                    "notNull": true,
+                    "position": 1
+                },
+                {
+                    "name": "workspace_id",
+                    "type": "uuid",
+                    "notNull": true,
+                    "position": 2
+                },
+                {
+                    "name": "lease_id",
+                    "type": "uuid",
+                    "notNull": true,
+                    "position": 3
+                },
+                {
+                    "name": "kind",
+                    "type": "text",
+                    "notNull": true,
+                    "position": 4
+                },
+                {
+                    "name": "place_id",
+                    "type": "uuid",
+                    "notNull": true,
+                    "position": 5
+                },
+                {
+                    "name": "covered_from",
+                    "type": "date",
+                    "notNull": true,
+                    "position": 6
+                },
+                {
+                    "name": "covered_to",
+                    "type": "date",
+                    "notNull": false,
+                    "position": 7
+                },
+                {
+                    "name": "created_by",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 8
+                },
+                {
+                    "name": "created_datetime",
+                    "type": "timestamp with time zone",
+                    "default": "now()",
+                    "notNull": true,
+                    "position": 9
+                },
+                {
+                    "name": "modified_datetime",
+                    "type": "timestamp with time zone",
+                    "default": "now()",
+                    "notNull": true,
+                    "position": 10
+                },
+                {
+                    "name": "company_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 11
+                },
+                {
+                    "name": "site_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 12
+                },
+                {
+                    "name": "created_by_user",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 13
+                },
+                {
+                    "name": "modified_by_user",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 14
+                }
+            ],
+            "indexes": [
+                {
+                    "name": "lease_places_lease",
+                    "valid": true,
+                    "unique": false,
+                    "primary": false,
+                    "definition": "CREATE INDEX lease_places_lease ON public.lease_places USING btree (lease_id)"
+                },
+                {
+                    "name": "lease_places_pkey",
+                    "valid": true,
+                    "unique": true,
+                    "primary": true,
+                    "definition": "CREATE UNIQUE INDEX lease_places_pkey ON public.lease_places USING btree (id)"
+                }
+            ],
+            "constraints": [
+                {
+                    "name": "lease_places_check",
+                    "type": "check",
+                    "columns": [
+                        "covered_to",
+                        "covered_from"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK (((covered_to IS NULL) OR (covered_to >= covered_from)))"
+                },
+                {
+                    "name": "lease_places_created_by_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "created_by"
+                    ],
+                    "onDelete": "NO ACTION",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (created_by) REFERENCES members(id)",
+                    "references": {
+                        "table": "members",
+                        "schema": "public",
+                        "columns": [
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
+                },
+                {
+                    "name": "lease_places_kind_check",
+                    "type": "check",
+                    "columns": [
+                        "kind"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((kind = ANY (ARRAY['site'::text, 'level'::text, 'office'::text, 'desk'::text, 'seat'::text])))"
+                },
+                {
+                    "name": "lease_places_pkey",
+                    "type": "primary key",
+                    "columns": [
+                        "id"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "PRIMARY KEY (id)"
+                },
+                {
+                    "name": "lease_places_workspace_id_lease_id_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "workspace_id",
+                        "lease_id"
+                    ],
+                    "onDelete": "CASCADE",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (workspace_id, lease_id) REFERENCES premises_leases(workspace_id, id) ON DELETE CASCADE",
+                    "references": {
+                        "table": "premises_leases",
+                        "schema": "public",
+                        "columns": [
+                            "workspace_id",
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
+                },
+                {
+                    "name": "system_columns_order",
+                    "type": "check",
+                    "columns": [
+                        "modified_datetime",
+                        "created_datetime"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((modified_datetime >= created_datetime))"
+                },
+                {
+                    "name": "system_company_present",
+                    "type": "check",
+                    "columns": [
+                        "company_id"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((company_id IS NOT NULL))"
                 }
             ]
         },
@@ -74475,6 +74717,18 @@
                     "type": "uuid",
                     "notNull": false,
                     "position": 26
+                },
+                {
+                    "name": "first_amount_cents",
+                    "type": "integer",
+                    "notNull": false,
+                    "position": 27
+                },
+                {
+                    "name": "first_every_months",
+                    "type": "integer",
+                    "notNull": false,
+                    "position": 28
                 }
             ],
             "indexes": [
@@ -74627,6 +74881,28 @@
                     "validated": true,
                     "deferrable": false,
                     "definition": "CHECK ((deposit_cents >= 0))"
+                },
+                {
+                    "name": "premises_leases_first_amount_cents_check",
+                    "type": "check",
+                    "columns": [
+                        "first_amount_cents"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((first_amount_cents > 0))"
+                },
+                {
+                    "name": "premises_leases_first_every_months_check",
+                    "type": "check",
+                    "columns": [
+                        "first_every_months"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((first_every_months = ANY (ARRAY[1, 3, 6, 12])))"
                 },
                 {
                     "name": "premises_leases_indexation_note_check",
@@ -77770,6 +78046,13 @@
                     "comment": "The milestone of the same project this work is for.",
                     "notNull": false,
                     "position": 32
+                },
+                {
+                    "name": "place",
+                    "type": "text",
+                    "comment": "Where an event takes place, as it was typed; empty where nobody said it, and on every other kind of entry.",
+                    "notNull": false,
+                    "position": 33
                 }
             ],
             "indexes": [
@@ -77858,6 +78141,18 @@
                     "validated": true,
                     "deferrable": false,
                     "definition": "CHECK ((billable OR (kind = ANY (ARRAY['Time'::text, 'Sale'::text]))))"
+                },
+                {
+                    "name": "project_entries_check",
+                    "type": "check",
+                    "columns": [
+                        "place",
+                        "kind"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK (((place IS NULL) OR ((kind = 'Event'::text) AND ((char_length(place) >= 1) AND (char_length(place) <= 120)))))"
                 },
                 {
                     "name": "project_entries_check1",

@@ -2166,5 +2166,6 @@ You run more than one address, and want each level and member to belong to the r
 
 - **Sites** needs no places: a studio or a shop with a second address switches it on as well. Only a business with places has levels to choose.
 - The default site carries the workspace's address. A member's home site is the address on their documents.
+- A level stays at its site when two running leases would then cover the same place. First give the place a last day in one of the leases: see [The places a lease covers](help:user.money.purchases.lease.places).
 - **Delete this site** sends its levels and members back to the default site.
 - A site that is its own legal entity can carry its own registration and VAT number.

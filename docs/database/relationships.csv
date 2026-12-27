@@ -539,6 +539,8 @@ defined,public.item_variants,workspace_id item_id,public.services,workspace_id i
 defined,public.kiosk_devices,enrolled_by,public.members,id,kiosk_devices_enrolled_by_fkey,SET NULL,NO ACTION,true
 defined,public.kiosk_devices,revoked_by,public.members,id,kiosk_devices_revoked_by_fkey,SET NULL,NO ACTION,true
 defined,public.kiosk_devices,workspace_id,public.workspaces,id,kiosk_devices_workspace_id_fkey,CASCADE,NO ACTION,true
+defined,public.lease_places,created_by,public.members,id,lease_places_created_by_fkey,NO ACTION,NO ACTION,true
+defined,public.lease_places,workspace_id lease_id,public.premises_leases,workspace_id id,lease_places_workspace_id_lease_id_fkey,CASCADE,NO ACTION,true
 defined,public.lease_settlements,created_by,public.members,id,lease_settlements_created_by_fkey,NO ACTION,NO ACTION,true
 defined,public.lease_settlements,term_id,public.lease_terms,id,lease_settlements_term_id_fkey,NO ACTION,NO ACTION,true
 defined,public.lease_settlements,workspace_id lease_id,public.premises_leases,workspace_id id,lease_settlements_workspace_id_lease_id_fkey,NO ACTION,NO ACTION,true

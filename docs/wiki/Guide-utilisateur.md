@@ -1320,7 +1320,7 @@ Vous ne cherchez que des réservations, ou une seule salle. **Filtres** montre c
 
 1. Ouvrez **Mon calendrier**, **Emplacements** ou **Cours** et touchez **Filtres**.
 2. Dans **Mon calendrier**, choisissez un ou plusieurs types, comme **Réservations**, **Cours** ou **Échéances** ; **Tous** montre tous les types. Dans **Emplacements**, choisissez le niveau, le type de place, le membre ou l'état ; dans **Cours**, le cours, l'intervenant ou la salle.
-3. Ce que vous avez choisi figure au-dessus des jours. Touchez sa croix pour l'enlever.
+3. Ce que vous avez choisi figure au-dessus des jours. Touchez sa croix pour l'enlever. Si vous venez d'un lieu précis, par exemple depuis le bail, **Lieu** y figure avec son nom.
 
 **Bon à savoir**
 
@@ -3436,7 +3436,7 @@ L'espace loue ses locaux, et vous voulez enregistrer une seule fois le loyer et 
 3. Dans **Ce qu’il couvre**, cochez les étages ou les salles que vous louez : voir [Les lieux couverts par un bail](#les-lieux-couverts-par-un-bail).
 4. Dans **Début et loyer**, indiquez le **Début**, le **Premier montant** et la fréquence (**Payé**). **Les premières périodes** montrent ce qui sera dû et pour quels jours. Touchez **Activer le bail**, et le bail est en cours. Ou touchez **Enregistrer le brouillon** et terminez un autre jour avec **Continuer le brouillon**.
 5. Pour les charges, ou quand le loyer change, touchez **Nouveau montant** sous **Loyer et charges**. Choisissez la **Charge** (**Loyer**, **Provision sur charges** ou **Autre charge**), le **Montant**, la fréquence (**Payé**) et la date de départ (**À partir du**). Il remplace le montant en vigueur de la même charge ; l'ancien reste dans l'historique.
-6. Pour mettre fin au bail, touchez **Donner congé**. Saisissez **Congé donné le**, **Le bail se termine le** et **Pourquoi se termine-t-il ?**.
+6. Pour mettre fin au bail, touchez **Donner congé**. Saisissez **Congé donné le**, **Le bail se termine le** et **Pourquoi se termine-t-il ?**. Ce qui est encore prévu dans les lieux est alors affiché : voir [Comment les lieux d'un bail sont utilisés](#comment-les-lieux-dun-bail-sont-utilisés).
 7. Quand le bailleur facture les charges de l'année, touchez **Régulariser les charges**. Saisissez la période, le **Montant facturé** et le jour de paiement (**Échéance le**).
 
 **Bon à savoir**
@@ -3445,6 +3445,7 @@ L'espace loue ses locaux, et vous voulez enregistrer une seule fois le loyer et 
 - Après le congé, les montants programmés s'arrêtent au jour de fin du bail. Les échéances déjà présentées sont conservées.
 - Une régularisation déduit les provisions payées sur la période : un solde est dû au jour choisi, un excédent est enregistré comme crédit. Une période n'est régularisée qu'une fois.
 - Enregistrer le bail demande **Enregistrer le bail des locaux** ; l'espace doit avoir activé **Bail des locaux**.
+- **Répartition du loyer**, sur un bail en cours, dit quelle règle partage le loyer entre vos salles, ou qu'aucune ne le fait, que deux règles le visent, ou que la facture nomme elle-même le lieu. C'est lu sur la dernière facture approuvée liée au loyer. Touchez la ligne pour ouvrir la règle, si vous pouvez modifier les règles. Vous voyez la ligne si vous pouvez lire le bail et les chiffres des coûts. Plus dans le [guide du propriétaire](#charges-échéances-et-charges-partagées-dans-lanalyse).
 
 **Voir aussi:** [Les échéances de loyer et les factures qui les règlent](#les-échéances-de-loyer-et-les-factures-qui-les-règlent) · [Soldes des fournisseurs](#soldes-des-fournisseurs)
 
@@ -3469,7 +3470,33 @@ Vous voulez savoir quelle salle relève de quel bail, et ne jamais louer deux fo
 - Indiquer des lieux ne répartit pas le loyer entre eux. Le loyer reste un seul coût du bail.
 - Un lieu ajouté à un bail en cours en fait partie à partir d'aujourd'hui. S'il prend la suite d'un lieu qui s'en va, il commence le lendemain.
 
-**Voir aussi:** [Le bail des locaux](#le-bail-des-locaux) · [Salles louées](#salles-louées)
+**Voir aussi:** [Le bail des locaux](#le-bail-des-locaux) · [Comment les lieux d'un bail sont utilisés](#comment-les-lieux-dun-bail-sont-utilisés) · [Salles louées](#salles-louées)
+
+<!-- anchor: user.money.purchases.lease.use -->
+### Comment les lieux d'un bail sont utilisés
+
+**Public:** Propriétaire · Administrateur·rice avec l'autorisation
+
+Vous voulez savoir à quoi sert une salle louée, et ce qui y est encore prévu quand le bail se termine.
+
+**Étapes**
+
+1. Ouvrez [Achats](https://fdittgen-png.github.io/deskilo/#/money/purchases) et touchez **Bail des locaux**. Sur un bail en cours qui indique ses lieux, touchez **Comment il est utilisé**. La semaine d'aujourd'hui s'ouvre.
+2. Passez à une autre semaine avec les flèches **Semaine précédente** et **Semaine suivante**, ou touchez **Choisir un jour**.
+3. Lisez ce qui figure sous chaque lieu : s'il peut être réservé, ses salles de cours, puis les cours et les réservations de la semaine avec le jour et l'heure. **Inutilisé cette semaine** indique que rien n'y est prévu.
+4. Touchez **Voir dans le calendrier** pour ouvrir un lieu dans le calendrier, à la même semaine. Vous voyez ce lieu, ce qui en fait partie et les réservations qui le prennent avec elles. Au-dessus des jours figure **Lieu** avec son nom ; touchez sa croix pour revoir tous les lieux.
+5. Quand vous avez donné congé, ou retiré un lieu d'un bail en cours, **Ce qui se termine avec lui** s'ouvre. Vous y trouvez les cours, les cours hebdomadaires et les réservations encore prévus dans les lieux après leur dernier jour.
+
+**Bon à savoir**
+
+- Rien n'est annulé et personne n'est prévenu. Vous décidez de la suite pour les cours et les réservations.
+- Ce qu'un autre bail en cours, ou un autre lieu de ce bail, couvre encore ne figure pas dans la liste. Un brouillon ne couvre rien.
+- Vous pouvez relire la liste sous **Comment il est utilisé**, en dessous des lieux.
+- Si le congé attend une décision, vous voyez la liste pour la fin demandée. Le bail continue tant que le congé n'est pas accepté.
+- Vous ne voyez pas ici qui a réservé, seulement le lieu et l'heure.
+- La page d'un lieu indique le bail qui le couvre, et son dernier jour s'il y en a un. Seules les personnes qui peuvent lire le bail le voient.
+
+**Voir aussi:** [Le bail des locaux](#le-bail-des-locaux) · [Les lieux couverts par un bail](#les-lieux-couverts-par-un-bail) · [Filtrer le Calendrier](#filtrer-le-calendrier)
 
 <!-- anchor: user.money.purchases.commitments -->
 ### Les échéances de loyer et les factures qui les règlent
@@ -3963,6 +3990,11 @@ Vous avez rendu un service à un client désigné aujourd'hui (une consultation,
 
 - Un autre client ou une autre date de prestation apporte le prix qui vaut pour eux. Un prix que vous avez saisi reste, tout comme le prix d’un brouillon enregistré. Un prix qui n’a pas pu être lu est signalé sous le prix.
 - Le taux de TVA montre toujours son chiffre et son origine : l’article, le service ou le taux habituel de l’entreprise. Une entreprise qui ne facture pas de TVA ne voit aucun taux, seulement le motif en vigueur.
+- **Travaux sur un bâtiment ou un terrain à l'étranger.** Ils sont taxés là où se trouve le bâtiment. Une ligne issue d'un projet de ce type de prestation, ou d'un service dont le **Lieu de prestation** est **Rattaché aux locaux**, demande le **Pays du bâtiment** sous **Plus sur cette ligne**. Il commence par votre propre pays ; chez vous, rien ne change. Pour un autre pays, activez **Le client doit la TVA dans ce pays** une fois que vous savez que c'est le cas.
+- **Tant que ce n'est pas confirmé, la facture n'est pas émise.** La ligne dit ce qu'il faut faire, et **Aller au champ** y mène. Seule une entreprise peut être facturée ainsi : si le client en est une, réglez **Facturé comme** sur **Professionnel** dans sa fiche. Pour un client particulier, vous devrez peut-être vous immatriculer à la TVA dans ce pays. L'application ne vous immatricule nulle part et ne donne aucun taux de TVA d'un autre pays : en cas de doute, demandez à un conseiller fiscal.
+- **Quand la question revient.** Un autre client, un autre pays ou un autre type de prestation annule la confirmation. Un client dont vous avez réglé le **Traitement TVA** sur **TVA nationale** est aussi concerné par la question pour un bâtiment à l'étranger.
+- **La raison d'une ligne sans TVA** figure à côté d'elle sur la facture vérifiée. Une entreprise de Cologne qui repeint un bureau à Strasbourg pour une entreprise française lit : « Sans TVA : le bâtiment se trouve dans ce pays : France, la TVA y est due ».
+- **Un devis ne demande pas encore le pays**, une commande client non plus. Quand vous en faites la facture, vérifiez sur la ligne le pays du bâtiment avant de l'émettre.
 - Une entreprise française qui facture la TVA voit **Bien ou service ?** sur une ligne écrite en toutes lettres. Sa facture indique alors si elle porte sur des biens, des services ou les deux ; tant qu’une ligne reste sans réponse, elle n’indique rien. Un article ou un service du catalogue et une location le disent d’eux-mêmes.
 - La liste **Unité** contient les unités de votre entreprise et, avec elles, heure, jour, semaine, mois, année et forfait. Une nouvelle ligne commence à la pièce.
 - Le prix convenu avec un client vaut aussi sur une facture, même si l’entreprise n’utilise ni devis ni commandes. Si le prix ne peut pas être lu, un prix que vous avez saisi reste, et la ligne indique **Le prix configuré n'a pas pu être lu. Réessayez.** ; aucun autre prix ne prend sa place.
@@ -7449,6 +7481,7 @@ Vous gérez plus d'une adresse et voulez que chaque étage et chaque membre appa
 
 - **Sites** n’a pas besoin de places : un studio ou un commerce qui a une deuxième adresse l’active aussi. Seule une activité avec des places a des niveaux à choisir.
 - Le site par défaut porte l'adresse de l'espace. Le site d'attache d'un membre est l'adresse figurant sur ses documents.
+- Un étage reste sur son site si deux baux en cours devaient alors couvrir le même lieu. Donnez d'abord au lieu un dernier jour dans l'un des baux : voir [Les lieux couverts par un bail](#les-lieux-couverts-par-un-bail).
 - **Supprimer ce site** renvoie ses étages et ses membres au site par défaut.
 - Un site qui est sa propre entité juridique peut porter son propre numéro d'immatriculation et de TVA.
 
@@ -8296,6 +8329,7 @@ Vous voulez savoir, avant de vous y fier, quelles factures DesKilo émet lui-mê
 |---|---|---|
 | Un espace dans l'Union européenne, au Royaume-Uni, en Suisse ou au Canada, qu'il facture la TVA ou non | Factures émises, numérotées, envoyées et suivies | — |
 | Un poste, un bureau ou une salle, quel que soit le client, même à l'étranger | Émis avec votre TVA : le lieu de la prestation est le bâtiment | — |
+| Des travaux sur un bâtiment ou un terrain à l'étranger, pour une entreprise | Émis sans TVA, une fois que vous avez confirmé que le client la doit là-bas | Les clients particuliers et une immatriculation à la TVA à l'étranger, avec votre conseiller fiscal |
 | Un espace dans un autre pays | Réservations, relevés et paiements | Les factures, avec votre comptable |
 | Autoliquidation, export, acheteur exonéré | Enregistré sur le membre | Les factures, avec votre comptable |
 | Facturation électronique | Le fichier EN 16931, déposé sur la plateforme que vous configurez | Le choix de la plateforme et ce que le dispositif national vous demande |
@@ -8928,6 +8962,7 @@ Ce que vous vendez à la caisse n’est pas encore dans les chiffres de la décl
 - **Des factures peuvent manquer dans une déclaration.** Elle nomme chacune d'elles, et l'application vous interroge avant le dépôt : voir [Les factures absentes de la déclaration de TVA](#les-factures-absentes-de-la-déclaration-de-tva).
 - Elle n'existe que sous le régime des assujettis à la TVA. La note en haut indique quand la TVA de la période devient exigible.
 - Le serveur calcule les montants, à partir des factures, des encaissements enregistrés un à un et de l'exigibilité de chaque facture. Chaque taux est ventilé par catégorie : taux normal, autoliquidation, exonération et taux zéro restent séparés. Les factures de regroupement sont écartées ; leur paiement compte pour les factures qu'elles regroupent.
+- **Les travaux sur des immeubles à l'étranger** figurent sur une ligne à part, avec leur montant hors TVA. Ils sont taxés là où se trouve l'immeuble et ne figurent dans aucune case de la déclaration. Inscrivez ce montant là où votre administration fiscale le demande ; en cas de doute, demandez à votre conseiller fiscal.
 - Une déclaration passe de **Brouillon** à **Préparée** puis **Déposée**. La préparer à nouveau remplace les montants ; une fois déposée, plus rien ne la modifie. Si une facture ou un encaissement de la période a changé depuis la préparation, l'application refuse de la marquer déposée tant qu'elle n'a pas été préparée à nouveau.
 - La liste **Période** ne propose que des périodes de la durée choisie sous **Périodicité de la déclaration de TVA** dans [Identité légale et facturation électronique](https://fdittgen-png.github.io/deskilo/#/legal-identity) — mensuelle, trimestrielle ou annuelle ; trimestrielle tant que vous n'avez pas choisi. Une période qui chevauche une déclaration déposée ne peut pas être préparée.
 - **PDF** et **Export XML** listent les cases du formulaire de votre pays — la CA3, l'UStVA allemande, la déclaration britannique, le décompte TVA suisse, la déclaration TPS/TVH canadienne, le Modelo 303 espagnol, la liquidation périodique italienne — chaque montant arrondi comme ce formulaire le veut : à l'euro sur la CA3, à l'euro sans les centimes pour les bases de l'UStVA, à la livre pour les cases 6 à 9 britanniques. Les ventes sont ventilées par catégorie (exportations, services intracommunautaires, exonérations), la TVA déductible sur immobilisations à part du reste. Les autres pays reçoivent une case par taux.
@@ -9442,6 +9477,7 @@ Vous créez un projet pour un client, vous saisissez le travail effectué et vou
 - Dans l'onglet **Travail**, touchez **+ Temps**, **+ Vente**, **+ Achat**, **+ Personne** ou **+ Événement**. Le projet est déjà choisi. Au milieu de votre journée, touchez un travail dans le [Calendrier](https://fdittgen-png.github.io/deskilo/#/calendar) : son projet s'ouvre sur cet onglet, là où se trouve ce travail.
 - **Qui fait quoi.** Dès que l'entreprise a plusieurs membres actifs, un événement et un temps disent qui s'en charge. Un événement ouvert dont personne ne s'occupe indique **encore personne**. Dans le formulaire, le champ s'appelle **Qui s’en charge** ; avec **Attribuer**, vous confiez un événement à quelqu'un d'autre.
 - **Terminé** garde, sur un événement, le jour où il a été fait ; **Rouvrir** l'annule.
+- **Où un événement a lieu.** Un événement a un champ **Lieu (facultatif)**, par exemple « Chantier, 12 rue du Moulin ». Le lieu figure alors sur la ligne de l'événement, dans le calendrier et chez le membre qui s'en charge. Quand l'événement devient un temps, la note de ce temps nomme le lieu.
 - **Réserver un espace.** Dans l'onglet **Travail**, **Réserver un espace** ouvre la [page de réservation](#réserver-une-place) pour le projet. Choisissez l'espace et l'horaire comme d'habitude. Dès que la réservation est confirmée, le projet montre un événement avec son jour et ses horaires. **Réserver sans le projet** ne fait qu'une réservation. Le bouton est là tant que les réservations sont activées et que vous pouvez en faire.
 - **Une réservation, un événement.** Un événement avec un espace réservé prend son jour et ses horaires de la réservation : modifiez-les là, avec **Ouvrir la réservation**. Si la réservation est annulée, l'événement reste et le dit. Si vous retirez l'événement, la réservation reste. Qui ne peut pas voir la réservation lit seulement **Un espace est réservé**.
 - **Une réservation sans projet.** Une réservation qui attendait une décision, ou qui n'a pas pu entrer dans le projet, figure sous **Réservations sans projet**. **Lier cette réservation au projet** crée son événement, une seule fois même si vous insistez.
@@ -9466,6 +9502,10 @@ Vous créez un projet pour un client, vous saisissez le travail effectué et vou
 
 <p><img src="images/user-invoicing-project-more.fr.b74cb7135.jpg" width="280"></p>
 
+- **Travaux sur un bâtiment à l'étranger.** Ces travaux sont taxés là où se trouve le bâtiment, et non là où est établi le client. Choisissez **Travaux sur un bâtiment ou un terrain** comme **Type de prestation** : un champ de pays apparaît, **Pays du bâtiment**. Il commence par votre propre pays ; chez vous, rien ne change. Pour un autre pays, activez **Le client doit la TVA dans ce pays** une fois que vous savez que c'est le cas. Les brouillons de facture du projet reprennent les deux.
+- **Un exemple.** Un peintre de Cologne repeint un bureau à Strasbourg pour une entreprise française, pour 1 200,00 hors TVA. Il choisit la France et active **Le client doit la TVA dans ce pays**. La facture s'élève à 1 200,00, sans TVA.
+- **Pas confirmé, ou un client particulier.** Le projet peut être enregistré, mais sa facture n'est pas émise. Confirmez-le sur la ligne, ou corrigez le pays. Un client particulier ne peut pas être facturé ainsi : vous devrez peut-être vous immatriculer à la TVA dans ce pays. L'application ne vous immatricule nulle part et ne donne aucun taux de TVA d'un autre pays. En cas de doute, demandez à un conseiller fiscal avant de facturer.
+- **Un autre client, un autre pays ou un autre type de prestation** annule la confirmation. Vérifiez alors et activez-la de nouveau.
 - **Nouvelle catégorie**, sous **Plus**, crée une catégorie, pour qui peut modifier les paramètres de l'entreprise. Pour en ajouter ou en renommer une plus tard, ouvrez **Paramètres**, puis **Données de base**, puis **Catégories de services**. Un projet plus ancien garde ses propres mots jusqu'à ce que vous choisissiez une catégorie.
 - Pour modifier un projet, touchez **Modifier le projet** dans l'aperçu. Si la modification est refusée, par exemple parce qu'une nouvelle période laisserait du travail enregistré en dehors, le formulaire dit pourquoi et garde votre saisie.
 - **Quand quelqu'un d'autre a modifié le projet entre-temps.** Des modifications de champs différents restent toutes les deux. Si vous avez modifié le même champ, le formulaire le nomme et n'enregistre rien. Touchez de nouveau **Enregistrer** pour garder votre saisie, ou **Recharger le projet** pour voir l'état actuel ; votre saisie est alors perdue.
@@ -9522,6 +9562,7 @@ Vous voulez savoir quand un projet peut se terminer, et quelle tâche en décide
 **Bon à savoir**
 
 - Le travail est prévu les jours où votre entreprise est ouverte. **Pas avant** empêche une tâche de commencer trop tôt.
+- Le planning contient les tâches et les jalons. Un événement avec son jour et son **Lieu (facultatif)**, par exemple une réunion de chantier, se trouve dans l'onglet **Travail** et dans le [Calendrier](https://fdittgen-png.github.io/deskilo/#/calendar).
 - Un jalon peut porter le jour que vous avez **Promis pour le** ; s'il recule, le diagramme continue de montrer ce jour. La **Fin** du projet est son **Échéance** dans le diagramme.
 - Quand une tâche est faite, saisissez **Réellement commencé le** et **Réellement terminé le** : ce qui l'attend est planifié à partir de ces jours.
 - Le planning existe dès que **Planning de projet** est activé, sous [Fonctionnalités](https://fdittgen-png.github.io/deskilo/#/features). **Enregistrer comme fichier d'agenda** transmet ses jours à Outlook, Calendrier Apple ou Google Agenda.
@@ -10173,6 +10214,8 @@ Vous voulez le côté achats de l'analyse : ce que l'espace a dépensé, doit en
 
 **Bon à savoir**
 
+- Une règle peut nommer un **site** entier, pas seulement un étage, une salle, une table ou une place. La part du site va à ses salles à parts égales, au centime près ; une salle qui a aussi son propre poids reçoit les deux. Un étage qui ne nomme aucun site compte pour le site par défaut. Pour partager autrement le loyer d'un bâtiment, par exemple selon la surface, retirez le site de la règle et donnez un poids à chaque salle.
+- Un site sans aucune salle garde sa part. Dans les lignes derrière les montants, elle figure sous le site, avec la règle qui l'y a laissée. Les salles d'un site sont celles du plan d'aujourd'hui, aussi pour les mois passés.
 - Les chiffres disent ce qu'ils comptent. **Facturé moins charges d'exploitation enregistrées** n'est pas un bénéfice : ni amortissements, ni salaires, et seulement les frais bancaires que vous avez enregistrés. **Payé (enregistré)** reprend les paiements enregistrés, pas un solde bancaire rapproché. En dessous, la carte dit combien en a confirmé la banque : la part de ces paiements que portent les lignes bancaires importées, comptée dans le mois où chaque paiement a été déclaré, même si la banque l'a comptabilisé plus tard. Un paiement revenu n'est pas confirmé.
 - Les amortissements ne sont connus que si les valeurs comptables confirmées par votre expert-comptable couvrent exactement les mois choisis ; sinon ils sont inconnus, jamais 0.
 - Une charge qu'aucune règle ne répartit reste non affectée, jamais partagée à parts égales. La répartition est une analyse : aucun membre n'est facturé et aucun document ne change.

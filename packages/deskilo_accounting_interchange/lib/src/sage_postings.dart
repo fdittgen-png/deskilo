@@ -246,7 +246,7 @@ class _Entry {
   /// of several categories, which one Sage row per line cannot tell apart.
   String? _untaxedCategory(Invoice? document) {
     final categories = {
-      for (final t in document?.vatTotals ?? const <InvoiceVatTotal>[])
+      for (final t in document == null ? const <InvoiceVatTotal>[] : sageVatTotals(document))
         if (t.vatCents == 0) t.category,
     };
     return switch (categories.length) {

@@ -19,9 +19,17 @@ import 'package:meta/meta.dart';
 /// categories (`es.dart`: AE in [59], Z in [60], G and O in [120]).
 typedef EsOperation = ({String qualification, String exemption, String key});
 
-/// The keys of an EN 16931 [category] for a buyer in [buyerCountry].
-EsOperation esOperationOf(String category, String buyerCountry) =>
+/// The keys of an EN 16931 [category] for a buyer in [buyerCountry]. Work on a building abroad is not subject by the rules of
+/// location (art. 70 LIVA) for every buyer, so there [nature] decides before the category. The record of Verifactu asks here
+/// too, whether a service is subject at all.
+///
+/// Source: AEAT, answers for developers of invoicing systems, version 1.4, chapter 23, cases three and four: a service
+/// located outside the territory is N2 with ClaveRegimen 01, for a customer in the Union and for one outside it. Chapter 22 calls
+/// an export exempt; E2 is the exemption of art. 21 in the schema of the SII, and key 02 is that of
+/// exports in its validations of 2019, which let key 02 stand with an exempt operation only.
+EsOperation esOperationOf(String category, String buyerCountry, {SupplyNature nature = SupplyNature.service}) =>
     switch (category) {
+      _ when nature == SupplyNature.workAbroad => (qualification: 'N2', exemption: '', key: '01'),
       // a reverse charge: inside Spain the buyer owes it (art. 84), across
       // a border the service is not subject here (art. 69)
       'AE' => (
@@ -35,6 +43,8 @@ EsOperation esOperationOf(String category, String buyerCountry) =>
       'Z' => (qualification: '', exemption: 'E2', key: '02'),
       // an intra-EU supply of goods, exempt under art. 25
       'K' => (qualification: '', exemption: 'E5', key: '01'),
+      // the same for goods that leave the Union
+      'G' when nature == SupplyNature.goods => (qualification: '', exemption: 'E2', key: '02'),
       // not subject by the place-of-supply rules
       'G' || 'O' => (qualification: 'N2', exemption: '', key: '01'),
       _ => (qualification: 'S1', exemption: '', key: '01'),
@@ -207,7 +217,7 @@ List<Object?> _line(
 }) {
   final day = invoice.issuedAt;
   final buyer = esBuyerIdOf(invoice, context: context);
-  final op = esOperationOf(total.category, invoice.buyerParty?.country ?? '');
+  final op = esOperationOf(total.category, invoice.buyerParty?.country ?? '', nature: total.nature);
   final perMajor = Currencies.minorPerMajor(invoice.currency);
   XlsxAmount amount(int cents) => XlsxAmount(cents / perMajor);
   final taxed = op.qualification == 'S1';

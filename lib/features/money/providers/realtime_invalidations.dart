@@ -98,6 +98,8 @@ final moneyInvalidations = [
   InvalidationContribution(const ['suppliers'], [suppliersProvider, supplierReviewsProvider, supplierBankHistoryProvider]),
   // A contract of the business shows its price, its state and its periods with the bills matched to them.
   InvalidationContribution(const ['expense_schedules'], [expenseSchedulesProvider, leaseCommitmentsProvider]),
+  // The week of a lease lists the bookings on its places; its classes are read again with everything else.
+  InvalidationContribution(const ['reservations', kResyncSignal], [leaseUseProvider]),
   // What a supplier asks for an item and the units it is bought in stand in its articles.
   InvalidationContribution(const ['supplier_item_mappings'], [supplierItemTermsProvider, itemOrderUnitsProvider]),
   // A bill changes what is owed, what waits for a decision and what an order has been billed.

@@ -42,6 +42,10 @@ class _Premises implements PremisesLeaseRepository, RoomRentalRepository {
 
   final String supplier;
 
+  /// Not asked for here.
+  @override
+  Future<LeaseUse> placesUse(String workspaceId, String leaseId, {required DateTime on}) => throw UnimplementedError();
+
   /// Holds the next reads back until it completes; completed with an error, they fail with it.
   Completer<void>? gate;
 

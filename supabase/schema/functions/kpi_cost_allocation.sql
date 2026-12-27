@@ -60,7 +60,7 @@ begin
                          coalesce(sum(ls.minor) filter (where ls.outcome = 'placed'), 0) as placed,
                          coalesce(jsonb_agg(distinct jsonb_build_object('rule_id', ls.rule_id, 'revision', ls.revision))
                                     filter (where ls.rule_id is not null), '[]'::jsonb) as rules
-                    from ls where ls.minor <> 0 and ls.outcome in ('rule', 'placed')
+                    from ls where ls.minor <> 0 and ls.outcome in ('rule', 'placed') and ls.resource_kind <> 'site'
                    group by ls.resource_kind, ls.resource_id) x), '[]'::jsonb),
          coalesce((select jsonb_agg(jsonb_build_object(
              'rule_id', y.rule_id, 'revision', y.revision, 'basis', y.basis,
@@ -77,10 +77,11 @@ begin
             from (select q.site_id,
                          coalesce(sum(q.minor) filter (where q.on_site), 0) as placed,
                          coalesce(sum(q.minor) filter (where not q.on_site), 0) as received
-                    from (select case when ls.outcome = 'site' then ls.resource_id::uuid
-                                      else (select rs.site_id from public.purchase_resource_site(
+                    from (select case when ls.resource_kind = 'site' then ls.resource_id::uuid
+                                      else (select coalesce(rs.site_id, (public.default_site(p_workspace_id)).id)
+                                              from public.purchase_resource_site(
                                               p_workspace_id, ls.resource_kind, ls.resource_id::uuid) rs) end as site_id,
-                                 ls.outcome = 'site' as on_site, ls.minor
+                                 ls.resource_kind = 'site' as on_site, ls.minor
                             from ls where ls.minor <> 0 and ls.outcome in ('rule', 'placed', 'site')) q
                    where q.site_id is not null
                    group by q.site_id) z

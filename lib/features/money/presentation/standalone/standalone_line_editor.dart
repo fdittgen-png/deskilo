@@ -6,7 +6,6 @@ import 'dart:async';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import '../../../../core/format/decimal_input.dart' show parseDecimalInput;
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
@@ -26,6 +25,7 @@ import 'goods_unit_field.dart' show startGoodsLine;
 import 'line_asks.dart';
 import 'line_facts.dart';
 import 'line_goods_field.dart';
+import 'line_place_field.dart';
 import 'line_pricing.dart';
 import 'line_rate_field.dart';
 import 'line_sells_field.dart';
@@ -50,6 +50,7 @@ class StandaloneLineEditor extends ConsumerWidget {
     this.goods = const [],
     this.services = const [],
     this.pieces = false,
+    this.asksPlace = false,
     this.units = const [],
     this.workspaceId = '',
     this.pricing,
@@ -80,6 +81,9 @@ class StandaloneLineEditor extends ConsumerWidget {
 
   /// Whether a line may name the pieces it sells (a standalone invoice; a quote names none).
   final bool pieces;
+
+  /// Whether a line on a building says where that stands: on an invoice; a quote and an order keep no such place.
+  final bool asksPlace;
 
   /// #4442 -- the business's own units a free line may also be sold in; none while the feature is off.
   final List<LineUnit> units;
@@ -127,19 +131,16 @@ class StandaloneLineEditor extends ConsumerWidget {
   bool _needsMore(AppLocalizations l, WidgetRef ref, {required bool byPiece}) {
     final item = form.itemId;
     if (form.ask(l, StandaloneLineFact.item) != null || form.ask(l, StandaloneLineFact.variant) != null) return true;
+    // an open question about the place of a building stands in the opened part
+    if (_asksPlace && form.placeCountry != null && (!form.placeVatReviewed || placeAsks.any((fact) => form.ask(l, fact) != null))) return true;
     if (item == null) return false;
     if (byPiece && form.tags.text.trim().isEmpty) return true;
     return form.variantId == null &&
         (ref.watch(itemVariantsProvider((workspaceId: workspaceId, itemId: item))).value ?? const []).isNotEmpty; // empty-ok: an unread list asks for nothing
   }
 
-  /// How many units the price is for, in words; null for the usual one.
-  String? _priceBase(BuildContext context, AppLocalizations l) => form.baseQuantity == '1'
-      ? null
-      : l.lineBaseQuantity(switch (parseDecimalInput(form.baseQuantity, locale: 'en', grouping: false)) {
-          final units? => appFormatOf(context).number(units),
-          null => form.baseQuantity,
-        });
+  /// Whether this line says where its building stands, which matters to a business that charges VAT.
+  bool get _asksPlace => asksPlace && noVat == null && form.onProperty;
 
   /// The names of what is set in the opened part, for the mark and the words of its button.
   List<String> _set(BuildContext context, AppLocalizations l) => [
@@ -149,8 +150,9 @@ class StandaloneLineEditor extends ConsumerWidget {
     if (form.deliveryAddress != null) l.lineAddressField,
     if (form.policies.partialDelivery != null) l.lineMoreParts,
     if (form.policies.deliveryCharges != null) l.documentChargesTitle,
+    if (_asksPlace && form.placeCountry != null) l.buildingPlaceCountry,
     if (form.gross) l.standaloneInvoiceLineGross,
-    ?_priceBase(context, l),
+    ?linePriceBase(context, form.baseQuantity),
     if (form.priced?.percent != null) for (final fact in priceFacts) fact.text,
   ];
 
@@ -463,6 +465,7 @@ class StandaloneLineEditor extends ConsumerWidget {
     return [
       if (choices) ..._choices(context, l, sold),
       if (form.itemId != null) LineVariantField(key: ValueKey('standalone-line-$index-variant-field'), index: index, workspaceId: workspaceId, form: form, enabled: enabled, onChanged: changed, pricing: pricing),
+      if (_asksPlace) LinePlaceField(key: ValueKey('standalone-line-$index-place-field'), index: index, form: form, enabled: enabled, onChanged: changed),
       if (!dated) ?day,
       ?more,
       if (byPiece)
@@ -488,7 +491,7 @@ class StandaloneLineEditor extends ConsumerWidget {
               }
             : null,
       ),
-      if (_priceBase(context, l) case final said?) Text(said),
+      if (linePriceBase(context, form.baseQuantity) case final said?) Text(said),
       if (priceFacts.isNotEmpty) LineFactsArea(key: factsKey == null ? null : ValueKey(factsKey!), facts: priceFacts),
       if (form.priceProblem == null) _priceNote(),
     ];

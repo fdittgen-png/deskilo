@@ -624,7 +624,7 @@ Vous ne cherchez que des réservations, ou une seule salle. **Filtres** montre c
 
 1. Ouvrez **Mon calendrier**, **Emplacements** ou **Cours** et touchez **Filtres**.
 2. Dans **Mon calendrier**, choisissez un ou plusieurs types, comme **Réservations**, **Cours** ou **Échéances** ; **Tous** montre tous les types. Dans **Emplacements**, choisissez le niveau, le type de place, le membre ou l'état ; dans **Cours**, le cours, l'intervenant ou la salle.
-3. Ce que vous avez choisi figure au-dessus des jours. Touchez sa croix pour l'enlever.
+3. Ce que vous avez choisi figure au-dessus des jours. Touchez sa croix pour l'enlever. Si vous venez d'un lieu précis, par exemple depuis le bail, **Lieu** y figure avec son nom.
 
 **Bon à savoir**
 

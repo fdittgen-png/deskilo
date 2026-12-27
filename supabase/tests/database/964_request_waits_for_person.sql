@@ -1,6 +1,6 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
 -- A request about a person with an account waits for that person, also while they are paused or wait to be let in (who left is
--- not waited for: 1447_membership_end_once.sql): the
+-- not waited for: 1448_membership_end_once.sql): the
 -- owner who asked does not decide it alone, reads for whom it waits, and can take it back. A person without an account
 -- cannot answer, so the owner alone decides.
 begin;

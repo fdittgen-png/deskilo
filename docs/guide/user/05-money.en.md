@@ -755,7 +755,7 @@ The space rents its premises, and you want the rent and charges it owes recorded
 3. In **What it covers**, tick the floors or rooms you rent: see [The places a lease covers](help:user.money.purchases.lease.places).
 4. In **Start and rent**, give **Starts on**, the **First amount** and how often it is **Paid**. **The first periods** show what is due and for which days. Tap **Activate lease**, and the lease runs. Or tap **Save draft** and finish it another day with **Continue the draft**.
 5. For the service charges, or when the rent changes, tap **New amount** under **Rent and charges**. Choose the **Charge** (**Rent**, **Service charge advance** or **Other charge**), the **Amount**, how often it is **Paid** and **From** which day. It replaces the amount in force for the same charge; the earlier one stays in the history.
-6. To end the lease, tap **Give notice**. Enter **Notice given on**, **The lease ends on** and **Why does it end?**.
+6. To end the lease, tap **Give notice**. Enter **Notice given on**, **The lease ends on** and **Why does it end?**. What still stands on the places then is listed: see [How the places of a lease are used](help:user.money.purchases.lease.use).
 7. Once the lessor bills the year's service charges, tap **Settle charges**. Enter the period, the **Amount billed** and the day it is **Due on**.
 
 **Good to know**
@@ -764,6 +764,7 @@ The space rents its premises, and you want the rent and charges it owes recorded
 - After notice, the scheduled amounts stop at the day the lease ends. Occurrences already presented are kept.
 - A settlement deducts the advances paid in the period: a balance is owed on the day you chose, a surplus is recorded as a credit. A period is settled once.
 - Recording the lease needs **Record the premises lease**; the space must have **Premises lease** switched on.
+- **How the rent is spread** on a running lease says which rule divides the rent between your rooms, or that no rule does, that two rules claim it, or that the bill itself names the place. It is read from the newest approved bill linked to the rent. Tap it to open the rule, if you may change rules. You see the line if you may read the lease and the cost figures. More in the [Owner guide](help:user.invoicing.bi-costs).
 
 **See also:** [Rent commitments and the bills that meet them](help:user.money.purchases.commitments) · [Suppliers](help:user.money.suppliers.balance)
 
@@ -788,7 +789,33 @@ You want to know which rooms belong to which lease, and never to rent the same r
 - Naming places does not divide the rent among them. The rent stays one cost of the lease.
 - A place you add to a running lease belongs to it from today. If it takes the turn of one that leaves, it begins the day after.
 
-**See also:** [The premises lease](help:user.money.purchases.lease) · [Rented rooms](help:user.money.purchases.rented-rooms)
+**See also:** [The premises lease](help:user.money.purchases.lease) · [How the places of a lease are used](help:user.money.purchases.lease.use) · [Rented rooms](help:user.money.purchases.rented-rooms)
+
+<!-- anchor: user.money.purchases.lease.use -->
+### How the places of a lease are used
+
+**Audience:** Owner · Administrator with the permission
+
+You want to know what a rented room is used for, and what still stands there when the lease ends.
+
+**Steps**
+
+1. Open [Purchases](app:/money/purchases) and tap **Premises lease**. On a lease that runs and names its places, tap **How it is used**. It opens on the week of today.
+2. Go to another week with the arrows **Previous week** and **Next week**, or tap **Choose a day**.
+3. Read what stands under each place: whether it can be booked, its class rooms, and the classes and bookings of the week with their day and time. **Unused this week** says that nothing stands there.
+4. Tap **Show in the calendar** to open one place in the Calendar, in the same week. You see this place, what is part of it and the bookings that take it with them. Above the days stands **Place** with its name; tap its cross to see all places again.
+5. After you give notice, or take a place off a lease that runs, **What ends with it** opens. It lists the classes, the weekly classes and the bookings that still stand on the places after their last day.
+
+**Good to know**
+
+- Nothing is cancelled and nobody is told. You decide what happens with the classes and the bookings.
+- What another running lease, or another place of this lease, still covers is not listed. A draft covers nothing.
+- You can read the list again under **How it is used**, below the places.
+- If the notice waits for a decision, you see the list for the end you asked for. The lease runs on until the notice is accepted.
+- You do not see here who booked, only the place and the time.
+- The page of a place names the lease that covers it, and its last day if there is one. Only people who may read the lease see this.
+
+**See also:** [The premises lease](help:user.money.purchases.lease) · [The places a lease covers](help:user.money.purchases.lease.places) · [Filter the Calendar](help:user.reserve.calendar-filters)
 
 <!-- anchor: user.money.purchases.commitments -->
 ### Rent commitments and the bills that meet them
@@ -1282,6 +1309,11 @@ You have done a job for a named customer today (a consultation, a lesson, an agr
 
 - Another customer or another service date brings the price that holds for them. A price you typed stays, and so does the price of a saved draft. A price that could not be read is said under the price.
 - The VAT rate always shows its figure and where it comes from: the item, the service or the business's usual rate. A business that charges no VAT sees no rate, only the reason in force.
+- **Work on a building or land abroad.** It is taxed where the building stands. A line from a project with that kind of service, or with a service whose **Place of supply** is **Connected with the premises**, asks for the **Country of the building** under **More about this line**. It starts with your own country; at home nothing changes. For another country, switch on **The customer owes the VAT in this country** once you know that this is so.
+- **While that is not confirmed, the invoice is not issued.** The line says what to do, and **Go to the field** leads there. Only a business can be invoiced this way: if the customer is one, set **Billed as** to **Business** in their record. For a private customer you may have to register for VAT in that country. The app registers you nowhere and gives no VAT rate of another country: ask a tax adviser when in doubt.
+- **When it is asked again.** Another customer, another country or another kind of service takes the confirmation back. A customer whose **VAT treatment** you set to **Domestic VAT** is asked about a building abroad too.
+- **Why a line has no VAT** stands beside it on the checked invoice. A business in Cologne that paints an office in Strasbourg for a French company reads: "No VAT: the building stands in France, the VAT is owed there".
+- **A quote does not ask for the country yet**, and neither does a sales order. When you make the invoice from one, check the country of the building on the line before you issue it.
 - A French business that charges VAT sees **Goods or service?** on a line written in words. Its invoice then states whether it bills goods, services or both; as long as one line has no answer, it states nothing. An item of the catalogue, a service of it and a rental say it themselves.
 - The **Unit** list holds the units of your business and, with them, hour, day, week, month, year and flat rate. A new line starts as a piece.
 - The price agreed with a customer holds on an invoice too, also when the business uses neither quotes nor orders. When the price cannot be read, a price you typed stays, and the line says **The configured price could not be read. Try again.**; no other price takes its place.

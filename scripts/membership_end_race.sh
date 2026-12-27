@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # SPDX-License-Identifier: AGPL-3.0-or-later
 # The end of one membership asked for from two connections at the same moment, in a business where a validator decides it. The
-# pgTAP file 1447_membership_end_once runs in one transaction and cannot show it; here each side is its own psql process on
+# pgTAP file 1448_membership_end_once runs in one transaction and cannot show it; here each side is its own psql process on
 # CI's disposable database.
 #   (A) two new requests: the second one WAITS and names the event of the first;
 #   (B) one request sent twice: the second one WAITS and gets the first answer again;

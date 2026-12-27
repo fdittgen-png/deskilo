@@ -1265,7 +1265,7 @@ Usted solo busca reservas, o una sola sala. **Filtros** muestra lo que necesita 
 
 1. Abra **Mi calendario**, **Plazas** o **Clases** y toque **Filtros**.
 2. En **Mi calendario**, elija uno o varios tipos, como **Reservas**, **Clases** o **Pagos por vencer**; **Todos** muestra todos los tipos. En **Plazas**, elija el nivel, el tipo de plaza, el miembro o el estado; en **Clases**, la clase, el profesional o la sala.
-3. Lo que ha elegido aparece encima de los días. Toque su cruz para quitarlo.
+3. Lo que ha elegido aparece encima de los días. Toque su cruz para quitarlo. Si viene de un lugar concreto, por ejemplo desde el contrato de alquiler, ahí aparece **Lugar** con su nombre.
 
 **Conviene saber**
 
@@ -3287,7 +3287,7 @@ El espacio alquila su local, y quiere registrar una sola vez la renta y los gast
 3. En **Qué incluye**, marque las plantas o salas que alquila: vea [Los lugares que incluye un contrato de alquiler](help:user.money.purchases.lease.places).
 4. En **Inicio y alquiler**, indique el **Inicio**, el **Primer importe** y la periodicidad (**Pago**). **Los primeros periodos** muestran qué se deberá y por qué días. Toque **Activar el contrato** y el contrato queda en vigor. O toque **Guardar borrador** y termínelo otro día con **Continuar el borrador**.
 5. Para los gastos, o cuando la renta cambie, toque **Nuevo importe** en **Renta y gastos**. Elija el **Concepto** (**Renta**, **Anticipo de gastos** u **Otro concepto**), el **Importe**, la periodicidad (**Pago**) y el día de inicio (**Desde**). Sustituye al importe vigente del mismo concepto; el anterior queda en el historial.
-6. Para terminar el contrato, toque **Dar preaviso**. Introduzca **Preaviso dado el**, **El contrato termina el** y **¿Por qué termina?**.
+6. Para terminar el contrato, toque **Dar preaviso**. Introduzca **Preaviso dado el**, **El contrato termina el** y **¿Por qué termina?**. Se muestra entonces lo que sigue previsto en los lugares: véase [Cómo se usan los lugares de un contrato de alquiler](help:user.money.purchases.lease.use).
 7. Cuando el arrendador facture los gastos del año, toque **Liquidar gastos**. Introduzca el período, el **Importe facturado** y el día de pago (**Vence el**).
 
 **Conviene saber**
@@ -3296,6 +3296,7 @@ El espacio alquila su local, y quiere registrar una sola vez la renta y los gast
 - Tras el preaviso, los importes programados se detienen el día en que termina el contrato. Los vencimientos ya presentados se conservan.
 - Una liquidación descuenta los anticipos pagados en el período: un saldo se debe el día elegido, un excedente se registra como crédito. Un período se liquida una sola vez.
 - Registrar el contrato requiere **Registrar el contrato de alquiler**; el espacio debe tener activado **Contrato de alquiler del local**.
+- **Reparto del alquiler**, en un contrato en curso, dice qué regla reparte el alquiler entre sus salas, o que ninguna lo hace, que dos reglas lo reclaman o que la propia factura nombra el lugar. Se lee en la última factura aprobada vinculada al alquiler. Toque la línea para abrir la regla, si puede cambiar reglas. Ve la línea si puede leer el contrato y las cifras de costes. Más en la [guía del propietario](help:user.invoicing.bi-costs).
 
 **Véase también:** [Los vencimientos de renta y las facturas que los cubren](help:user.money.purchases.commitments) · [Saldos de proveedores](help:user.money.suppliers.balance)
 
@@ -3319,7 +3320,32 @@ Quiere saber qué sala pertenece a qué contrato y no alquilar nunca dos veces l
 - Indicar lugares no reparte la renta entre ellos. La renta sigue siendo un solo coste del contrato.
 - Un lugar que añade a un contrato en vigor pertenece a él desde hoy. Si toma el relevo de otro que se va, empieza al día siguiente.
 
-**Véase también:** [El contrato de alquiler del local](help:user.money.purchases.lease) · [Salas alquiladas](help:user.money.purchases.rented-rooms)
+**Véase también:** [El contrato de alquiler del local](help:user.money.purchases.lease) · [Cómo se usan los lugares de un contrato de alquiler](help:user.money.purchases.lease.use) · [Salas alquiladas](help:user.money.purchases.rented-rooms)
+
+### Cómo se usan los lugares de un contrato de alquiler
+
+**Público:** Propietario · Administrador/a con el permiso
+
+Quiere saber para qué se usa una sala alquilada y qué sigue previsto en ella cuando termina el contrato.
+
+**Pasos**
+
+1. Abra [Compras](app:/money/purchases) y toque **Contrato de alquiler**. En un contrato en vigor que indica sus lugares, toque **Cómo se usa**. Se abre la semana de hoy.
+2. Pase a otra semana con las flechas **Semana anterior** y **Semana siguiente**, o toque **Elegir un día**.
+3. Lea lo que figura debajo de cada lugar: si se puede reservar, sus salas de clases, y las clases y reservas de la semana con su día y hora. **Sin uso esta semana** indica que no hay nada previsto.
+4. Toque **Ver en el calendario** para abrir un lugar en el calendario, en la misma semana. Verá ese lugar, lo que forma parte de él y las reservas que lo ocupan también. Encima de los días aparece **Lugar** con su nombre; toque su cruz para volver a ver todos los lugares.
+5. Después de dar el preaviso, o de quitar un lugar de un contrato en vigor, se abre **Lo que termina con él**. Ahí figuran las clases, las clases semanales y las reservas que siguen previstas en los lugares después de su último día.
+
+**Conviene saber**
+
+- No se cancela nada ni se avisa a nadie. Usted decide qué hacer con las clases y las reservas.
+- Lo que otro contrato en vigor, u otro lugar de este contrato, sigue cubriendo no aparece en la lista. Un borrador no cubre nada.
+- Puede volver a leer la lista en **Cómo se usa**, debajo de los lugares.
+- Si el preaviso espera una decisión, verá la lista para el fin solicitado. El contrato sigue en vigor hasta que se acepte el preaviso.
+- Aquí no se ve quién ha reservado, solo el lugar y la hora.
+- La página de un lugar indica el contrato que lo cubre, y su último día si lo hay. Solo lo ven las personas que pueden leer el contrato.
+
+**Véase también:** [El contrato de alquiler del local](help:user.money.purchases.lease) · [Los lugares que incluye un contrato de alquiler](help:user.money.purchases.lease.places) · [Filtrar el Calendario](help:user.reserve.calendar-filters)
 
 ### Los vencimientos de renta y las facturas que los cubren
 
@@ -3793,6 +3819,11 @@ Hoy ha prestado un servicio a un cliente concreto (una consulta, una clase, un e
 
 - Otro cliente u otra fecha de prestación trae el precio que vale para ellos. Un precio que usted escribió se mantiene, igual que el precio de un borrador guardado. Si un precio no se pudo leer, se dice bajo el precio.
 - El tipo de IVA muestra siempre su cifra y su origen: el artículo, el servicio o el tipo habitual de la empresa. Una empresa que no cobra IVA no ve ningún tipo, solo el motivo vigente.
+- **Trabajos en un edificio o terreno en el extranjero.** Tributan donde está el edificio. Una línea de un proyecto con ese tipo de servicio, o de un servicio cuyo **Lugar de prestación** es **Vinculado a los locales**, pide el **País del edificio** en **Más sobre esta línea**. Empieza con su propio país; en su país nada cambia. Para otro país, active **El cliente debe el IVA en este país** cuando sepa que es así.
+- **Mientras no esté confirmado, la factura no se emite.** La línea dice qué hacer, e **Ir al campo** lleva hasta allí. Solo se puede facturar así a una empresa: si el cliente lo es, ponga **Facturado como** en **Empresa** en sus datos. Con un cliente particular, quizá tenga usted que registrarse a efectos de IVA en ese país. La aplicación no le registra en ningún sitio y no da ningún tipo de IVA de otro país: en caso de duda, pregunte a un gestor.
+- **Cuándo se pregunta de nuevo.** Otro cliente, otro país u otro tipo de servicio anula la confirmación. También se pregunta por un edificio en el extranjero cuando usted ha puesto el **Tratamiento del IVA** del cliente en **IVA nacional**.
+- **Por qué una línea no lleva IVA** se lee junto a ella en la factura revisada. Una empresa de Colonia que pinta una oficina en Estrasburgo para una empresa francesa lee: «Sin IVA: el edificio está en este país: Francia, el IVA se debe allí».
+- **Un presupuesto todavía no pregunta el país**, y un pedido de cliente tampoco. Cuando haga la factura a partir de uno, compruebe en la línea el país del edificio antes de emitirla.
 - Una empresa francesa que cobra IVA ve **¿Bien o servicio?** en una línea escrita con palabras. Su factura indica entonces si factura bienes, servicios o ambos; mientras una línea quede sin respuesta, no indica nada. Un artículo o un servicio del catálogo y un alquiler lo dicen por sí mismos.
 - La lista **Unidad** contiene las unidades de su empresa y, con ellas, hora, día, semana, mes, año y tarifa fija. Una línea nueva empieza por pieza.
 - El precio acordado con un cliente vale también en una factura, aunque la empresa no use ni presupuestos ni pedidos. Si el precio no se puede leer, un precio que usted escribió se queda, y la línea dice **No se pudo leer el precio configurado. Inténtelo de nuevo.**; ningún otro precio ocupa su lugar.
@@ -7108,6 +7139,7 @@ Usted dirige más de una dirección y quiere que cada planta y cada miembro pert
 
 - **Sedes** no necesita plazas: un estudio o una tienda con una segunda dirección también la activa. Solo un negocio con plazas tiene niveles que elegir.
 - La sede predeterminada lleva la dirección del espacio. La sede de origen de un miembro es la dirección que figura en sus documentos.
+- Una planta se queda en su sede si dos contratos de alquiler en vigor fueran a cubrir entonces el mismo lugar. Dé primero al lugar un último día en uno de los contratos: véase [Los lugares que incluye un contrato de alquiler](help:user.money.purchases.lease.places).
 - **Eliminar esta sede** devuelve sus plantas y miembros a la sede predeterminada.
 - Una sede que es su propia entidad legal puede llevar su propio registro y número de IVA.
 
@@ -7902,6 +7934,7 @@ Quiere saber, antes de confiar en ella, qué facturas emite DesKilo por sí mism
 |---|---|---|
 | Un espacio en la Unión Europea, el Reino Unido, Suiza o Canadá, cobre IVA o no | Facturas emitidas, numeradas, enviadas y seguidas | — |
 | Un puesto, una oficina o una sala, sea quien sea el cliente, también en el extranjero | Emitidas con su IVA: el lugar de la prestación es el edificio | — |
+| Trabajos en un edificio o terreno en el extranjero, para una empresa | Emitidas sin IVA, una vez que usted ha confirmado que el cliente lo debe allí | Los clientes particulares y un registro de IVA en el extranjero, con su gestor |
 | Un espacio en otro país | Reservas, extractos y pagos | Las facturas, con su gestor |
 | Inversión del sujeto pasivo, exportación, comprador exento | Registrado en el miembro | Las facturas, con su gestor |
 | Factura electrónica | El archivo EN 16931, enviado a la plataforma que usted configura | La elección de la plataforma y lo que le exige el sistema nacional |
@@ -8507,6 +8540,7 @@ Lo que usted vende en caja todavía no está en las cifras de la declaración. L
 - **En una declaración pueden faltar facturas.** La declaración nombra cada una, y antes de presentar la aplicación le pregunta: consulte [Facturas que faltan en la declaración de IVA](help:user.money.vat.left-out).
 - Solo existe con el régimen de sujeto a IVA. La nota de arriba indica cuándo se devenga el IVA del periodo.
 - El servidor calcula los importes a partir de las facturas, de los cobros registrados uno a uno y del devengo de cada factura. Cada tipo se desglosa por categoría: tipo general, inversión del sujeto pasivo, exenta y tipo cero quedan separadas. Las facturas de agrupación se excluyen; su cobro cuenta para las facturas que agrupan.
+- **Los trabajos en inmuebles en el extranjero** figuran en una línea aparte, con su importe sin IVA. Tributan donde está el inmueble y no figuran en ninguna casilla de la declaración. Indique el importe donde su oficina tributaria lo pida; en caso de duda, pregunte a su gestor.
 - Una declaración pasa de **Borrador** a **Preparada** y luego a **Presentada**. Prepararla de nuevo sustituye los importes; una vez presentada, nada la modifica. Si una factura o un cobro del periodo ha cambiado desde la preparación, la aplicación se niega a marcarla como presentada hasta que la prepare de nuevo.
 - La lista **Periodo** solo ofrece periodos de la duración elegida en **Periodo de declaración del IVA** en [Identidad legal y facturación electrónica](app:/legal-identity) — mensual, trimestral o anual; trimestral mientras usted no elija. Un periodo que se solapa con una declaración presentada no puede prepararse.
 - **PDF** y **Exportar XML** listan las casillas del formulario de su país — el Modelo 303 español, la CA3 francesa, la UStVA alemana, la declaración británica, la declaración suiza del IVA, la declaración GST/HST canadiense, la liquidación periódica italiana — con cada importe redondeado como lo pide ese formulario: euros enteros en la CA3, euros sin céntimos en las bases de la UStVA, libras enteras en las casillas 6 a 9 británicas. Las ventas se desglosan por categoría (exportaciones, servicios intracomunitarios, exentas), el IVA deducible de bienes de inversión aparte del resto. Los demás países reciben una casilla por tipo.
@@ -8987,6 +9021,7 @@ Usted crea un proyecto para un cliente, registra el trabajo hecho y ve lo que ap
 - En la pestaña **Trabajo**, toque **+ Tiempo**, **+ Venta**, **+ Compra**, **+ Persona** o **+ Evento**. El proyecto ya está elegido. En mitad de su jornada, toque un trabajo en el [Calendario](app:/calendar): su proyecto se abre en esta pestaña, donde está ese trabajo.
 - **Quién hace qué.** En cuanto la empresa tiene varios miembros activos, un evento y un tiempo dicen quién lo hace. Un evento abierto que no hace nadie dice **nadie todavía**. En el formulario, el campo se llama **Quién lo hace**; con **Asignar** usted da un evento a otra persona.
 - **Hecho** guarda en un evento el día en que se hizo; **Reabrir** lo deshace.
+- **Dónde tiene lugar un evento.** Un evento tiene el campo **Lugar (opcional)**, por ejemplo «Obra, calle del Molino 12». El lugar aparece entonces en la línea del evento, en el calendario y en la página del miembro que lo hace. Cuando el evento se convierte en tiempo, la nota de ese tiempo nombra el lugar.
 - **Reservar un espacio.** En la pestaña **Trabajo**, **Reservar un espacio** abre la [página de reserva](help:user.reserve.book) para el proyecto. Elija el espacio y el horario como siempre. Cuando la reserva es firme, el proyecto muestra un evento con su día y su horario. **Reservar sin el proyecto** hace solo una reserva. El botón está mientras las reservas estén activadas y usted pueda hacerlas.
 - **Una reserva, un evento.** Un evento con un espacio reservado toma el día y el horario de la reserva: cámbielos allí, con **Abrir la reserva**. Si la reserva se cancela, el evento se queda y lo indica. Si quita el evento, la reserva se mantiene. Quien no puede ver la reserva solo lee **Hay un espacio reservado**.
 - **Una reserva sin proyecto.** Una reserva que esperaba una decisión, o que no pudo entrar en el proyecto, figura en **Reservas sin proyecto**. **Vincular esta reserva al proyecto** crea su evento, una sola vez aunque lo pida varias.
@@ -9011,6 +9046,10 @@ Usted crea un proyecto para un cliente, registra el trabajo hecho y ve lo que ap
 
 ![](assets/help/images/user-invoicing-project-more.es.b74cb7135.jpg)
 
+- **Trabajos en un edificio en el extranjero.** Estos trabajos tributan donde está el edificio, no donde está el cliente. Elija **Trabajos en un edificio o terreno** como **Tipo de servicio** y aparece un campo de país: **País del edificio**. Empieza con su propio país; en su país nada cambia. Para otro país, active **El cliente debe el IVA en este país** cuando sepa que es así. Los borradores de factura del proyecto toman ambos datos.
+- **Un ejemplo.** Un pintor de Colonia pinta una oficina en Estrasburgo para una empresa francesa, por 1.200,00 sin IVA. Elige Francia y activa **El cliente debe el IVA en este país**. La factura es de 1.200,00, sin IVA.
+- **Sin confirmar, o un cliente particular.** El proyecto se puede guardar, pero su factura no se emite. Confírmelo en la línea o corrija el país. A un cliente particular no se le puede facturar así: quizá tenga usted que registrarse a efectos de IVA en ese país. La aplicación no le registra en ningún sitio y no da ningún tipo de IVA de otro país. En caso de duda, pregunte a un gestor antes de facturar.
+- **Otro cliente, otro país u otro tipo de servicio** anula la confirmación. Compruébelo entonces y actívela de nuevo.
 - **Nueva categoría**, en **Más**, crea una categoría, para quien puede cambiar los ajustes de la empresa. Para añadir o renombrar una más tarde, abra **Ajustes**, luego **Datos maestros**, luego **Categorías de servicios**. Un proyecto anterior conserva sus propias palabras hasta que elija una categoría.
 - Para cambiar un proyecto, toque **Editar proyecto** en el resumen. Si el cambio se rechaza, por ejemplo porque un nuevo periodo dejaría trabajo registrado fuera, el formulario dice por qué y conserva lo que escribió.
 - **Cuando otra persona ha cambiado el proyecto entretanto.** Los cambios en campos distintos se conservan ambos. Si los dos cambiaron el mismo campo, el formulario lo nombra y no guarda nada. Toque otra vez **Guardar** para que valga lo que escribió, o **Volver a cargar el proyecto** para ver cómo está ahora; lo que escribió se pierde entonces.
@@ -9065,6 +9104,7 @@ Usted quiere saber cuándo puede terminar un proyecto y qué tarea lo decide. La
 **Conviene saber**
 
 - El trabajo se planifica en los días en que su empresa está abierta. **No antes del** evita que una tarea empiece demasiado pronto.
+- La planificación contiene tareas e hitos. Un evento con su día y su **Lugar (opcional)**, como una reunión de obra, está en la pestaña **Trabajo** y en el [Calendario](app:/calendar).
 - Un hito puede llevar el día que usted prometió: **Prometido para el**. Si se retrasa, el diagrama sigue mostrando ese día. El **Fin** del proyecto es su **Fecha límite** en el diagrama.
 - Cuando una tarea está hecha, introduzca **Empezó realmente el** y **Terminó realmente el**: lo que la espera se planifica desde esos días.
 - La planificación existe en cuanto **Planificación de proyectos** está activada, en [Funciones](app:/features). **Guardar como archivo de calendario** entrega sus días a Outlook, Calendario de Apple o Google Calendar.
@@ -9657,6 +9697,8 @@ Quiere el lado de compras del análisis: lo que el espacio gastó, todavía debe
 
 **Conviene saber**
 
+- Una regla puede nombrar una **sede** entera, no solo una planta, una sala, una mesa o un puesto. La parte de la sede va a sus salas a partes iguales, al céntimo; una sala que además tiene su propio peso recibe las dos. Una planta que no nombra ninguna sede cuenta para la sede predeterminada. Para repartir de otro modo el alquiler de un edificio, por ejemplo por superficie, quite la sede de la regla y dé un peso a cada sala.
+- Una sede sin ninguna sala conserva su parte. En las líneas detrás de los importes figura bajo la sede, con la regla que la dejó ahí. Las salas de una sede son las del plano de hoy, también para los meses anteriores.
 - Las cifras dicen lo que cuentan. **Facturado menos gastos de explotación registrados** no es un beneficio: no incluye amortizaciones ni nóminas, y de las comisiones bancarias solo las que registró. **Pagado (registrado)** son pagos registrados, no un saldo bancario conciliado. Debajo, la tarjeta dice cuánto confirmó el banco: la parte de esos pagos que llevan las líneas bancarias importadas, contada en el mes en que se declaró cada pago, aunque el banco lo haya contabilizado después. Un pago devuelto no está confirmado.
 - La amortización solo se conoce si los valores contables confirmados por su asesor cubren exactamente los meses elegidos; si no, es desconocida, nunca 0.
 - Un coste que ninguna regla reparte queda sin asignar, nunca dividido a partes iguales. El reparto es un análisis: no se factura a ningún miembro ni cambia ningún documento.

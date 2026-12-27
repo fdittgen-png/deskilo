@@ -96,8 +96,9 @@ insert into public.members (id, workspace_id, user_id, is_owner, is_admin, statu
 select pg_temp.u(w * 10 + n), pg_temp.u(w), pg_temp.u(n), n = 1, n = 1, 'active', '2026-01-01'
   from generate_series(101, 105) w, generate_series(1, 3) n;
 insert into public.members (id, workspace_id, user_id, status, joined_at) values (pg_temp.u(1014), pg_temp.u(101), pg_temp.u(4), 'active', '2026-01-01');
-insert into public.services (id, workspace_id, name, price_cents, duration_minutes, offered_as, usual_capacity, delivery, session_step_minutes)
-select pg_temp.u(s.id), pg_temp.u(s.w), 'Secret ' || s.id, 0, 60, s.kind, case s.kind when 'class' then 12 else 1 end, 'online', 60
+-- Booked up to 60 days ahead: the days below lie 8 to 17 days off, by the weekday this runs on, and the usual window is shorter.
+insert into public.services (id, workspace_id, name, price_cents, duration_minutes, offered_as, usual_capacity, delivery, session_step_minutes, session_opens_days)
+select pg_temp.u(s.id), pg_temp.u(s.w), 'Secret ' || s.id, 0, 60, s.kind, case s.kind when 'class' then 12 else 1 end, 'online', 60, 60
   from (values (301, 101, 'class'), (302, 101, 'appointment'), (303, 102, 'class'), (304, 102, 'appointment'), (305, 103, 'class'),
                (306, 104, 'class'), (307, 105, 'class')) s(id, w, kind);
 -- 501 to 505 Dalia in each studio, 511 and 512 Eva, 520 a practitioner without an account

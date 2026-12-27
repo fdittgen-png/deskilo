@@ -1,11 +1,11 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
--- The end of a membership, and every other change of its status, is asked for once (1447): a repeated request gets the first
+-- The end of a membership, and every other change of its status, is asked for once (1448): a repeated request gets the first
 -- answer whatever became of it, a second one finds the one that waits, and only a new request after the decision opens another.
 begin;
 select plan(78);
 
 create function pg_temp.u(n int) returns uuid language sql as $$
-  select ('00000000-0000-4000-8000-00001447' || lpad(n::text, 4, '0'))::uuid;
+  select ('00000000-0000-4000-8000-00001448' || lpad(n::text, 4, '0'))::uuid;
 $$;
 insert into auth.users (id, instance_id, aud, role, email, encrypted_password, email_confirmed_at, created_at, updated_at)
 select pg_temp.u(n), '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated',

@@ -16,7 +16,7 @@ declare
   v_apply boolean := v_applier is not null;
   v_event uuid;
 begin
-  if auth.uid() is null then raise exception 'not signed in'; end if;
+  if auth.uid() is null then perform public.refuse('DKN01', null, 'not signed in'); end if;
   if v_apply then
     v_me := v_applier;
   else
@@ -31,18 +31,18 @@ begin
 
   select * into l from public.premises_leases
    where id = p_lease_id and workspace_id = p_workspace_id for update;
-  if l.id is null then raise exception 'unknown lease'; end if;
-  if l.revision <> coalesce(p_revision, 0) then raise exception 'stale revision'; end if;
-  if l.status <> 'active' then raise exception 'only an active lease is terminated'; end if;
+  if l.id is null then perform public.refuse('DKG11', '{"field": "lease", "reason": "unknown"}'::jsonb, 'unknown lease'); end if;
+  if l.revision <> coalesce(p_revision, 0) then raise exception 'stale revision' using errcode = 'DK409', detail = jsonb_build_object('revision', l.revision)::text; end if;
+  if l.status <> 'active' then perform public.refuse('DKG11', '{"field": "lease", "reason": "not_active"}'::jsonb, 'only an active lease is terminated'); end if;
   if p_notice_given_on is null or p_effective_end is null then
-    raise exception 'state the day notice was given and the day the lease ends';
+    perform public.refuse('DKG11', '{"field": "effective_end", "reason": "missing"}'::jsonb, 'state the day notice was given and the day the lease ends');
   end if;
   if p_effective_end < p_notice_given_on or p_effective_end < l.starts_on then
-    raise exception 'the lease cannot end before notice is given';
+    perform public.refuse('DKG11', '{"field": "effective_end", "reason": "before_start"}'::jsonb, 'the lease cannot end before notice is given');
   end if;
-  if btrim(coalesce(p_reason, '')) = '' then raise exception 'state why the lease ends'; end if;
+  if btrim(coalesce(p_reason, '')) = '' then perform public.refuse('DKG11', '{"field": "reason", "reason": "missing"}'::jsonb, 'state why the lease ends'); end if;
   if exists (select 1 from public.lease_terms t where t.lease_id = l.id and t.effective_from > p_effective_end) then
-    raise exception 'a term starts after that end; the lease cannot end before its last term begins';
+    perform public.refuse('DKG11', '{"field": "effective_end", "reason": "before_term"}'::jsonb, 'a term starts after that end; the lease cannot end before its last term begins');
   end if;
 
   if not v_apply and public.lease_notice_held(p_workspace_id) then
@@ -53,7 +53,9 @@ begin
                                'reason', left(btrim(p_reason), 500), 'amount_cents', 0),
             'pending')
     returning id into v_event;
-    v_result := jsonb_build_object('pending', true, 'event_id', v_event);
+    -- the end is only asked for: what would end with it is worked out on the lease as it would then be, and nothing is written
+    l.effective_end := p_effective_end;
+    v_result := jsonb_build_object('pending', true, 'event_id', v_event, 'after', public.lease_after_json(l));
     return public.purchase_request_end(p_workspace_id, p_request_id, 'lease_notice', v_digest, v_result);
   end if;
   update public.expense_schedules es
@@ -71,7 +73,7 @@ begin
    where id = l.id
   returning * into l;
 
-  v_result := public.premises_lease_json(l);
+  v_result := public.premises_lease_json(l) || jsonb_build_object('after', public.lease_after_json(l));
   return public.purchase_request_end(p_workspace_id, p_request_id, 'lease_notice', v_digest, v_result);
 end;
 $function$

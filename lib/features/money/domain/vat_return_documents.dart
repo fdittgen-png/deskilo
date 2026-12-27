@@ -93,7 +93,7 @@ List<VatBoxDocuments> vatBoxDocuments(
           box: box,
           documents: [
             for (final a in inPeriod)
-              if (rates.contains(a.percent)) a,
+              if (!a.abroad && rates.contains(a.percent)) a,
           ],
           today: compared ? today[box.code] ?? _empty(box) : null,
         );

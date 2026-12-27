@@ -61,6 +61,7 @@ String projectPartName(AppLocalizations l10n, ProjectPart part) => switch (part)
   ProjectPart.costBudget => l10n.projectsFieldCostBudget,
   ProjectPart.supply => l10n.projectsFieldSupply,
   ProjectPart.vatRate => l10n.standaloneInvoiceLineRate,
+  ProjectPart.place => l10n.buildingPlaceCountry,
 };
 
 /// The sentence under a field with [problem]; its amount may have [decimals].

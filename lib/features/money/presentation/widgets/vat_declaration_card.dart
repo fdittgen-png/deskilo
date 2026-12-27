@@ -68,7 +68,7 @@ class VatDeclarationCard extends StatelessWidget {
           ],
         ),
         const SizedBox(height: AppSpacing.xs),
-        for (final line in declaration.lines)
+        for (final line in declaration.boxLines)
           Text(
             key: line.isCorrection
                 ? ValueKey(
@@ -103,6 +103,12 @@ class VatDeclarationCard extends StatelessWidget {
                   fontWeight:
                       FontWeight.w600),
         ),
+        if (declaration.abroadNetCents != 0)
+          Text(
+            key: ValueKey('vat-decl-abroad-${declaration.id}'),
+            vatAbroadNote(l10n, appFormatOf(context), declaration),
+            style: theme.textTheme.bodySmall,
+          ),
         // #2357 — with deductible VAT, what is
         // left to pay, or to claim back.
         if (row.hasInputVat)

@@ -5,6 +5,7 @@
 // whoever sees the figure reaches the list.
 import 'dart:io';
 
+import 'package:deskilo/app/open_rights.dart';
 import 'package:deskilo/app/route_env.dart';
 import 'package:deskilo/app/routes/analysis_list_routes.dart';
 import 'package:deskilo/core/codes/pg_code.dart';
@@ -119,6 +120,7 @@ Future<String> _land(
     overrides: [
       enabledFeaturesSyncProvider.overrideWithValue(features),
       myPermissionsProvider.overrideWithValue(permissions),
+      openRightsProvider.overrideWithValue((business: true, whole: true, error: null)),
     ],
   );
   addTearDown(container.dispose);

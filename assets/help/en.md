@@ -1265,7 +1265,7 @@ You only look for bookings, or for one room. **Filters** shows what you need and
 
 1. Open **My calendar**, **Places** or **Classes** and tap **Filters**.
 2. In **My calendar**, choose one or more kinds, such as **Bookings**, **Classes** or **Payments due**; **All** shows every kind. In **Places**, choose the level, the kind of place, the member or the state; in **Classes**, the class, the practitioner or the room.
-3. What you chose stands above the days. Tap its cross to take it off again.
+3. What you chose stands above the days. Tap its cross to take it off again. If you come from one place, for example from the lease, **Place** stands there with its name.
 
 **Good to know**
 
@@ -3287,7 +3287,7 @@ The space rents its premises, and you want the rent and charges it owes recorded
 3. In **What it covers**, tick the floors or rooms you rent: see [The places a lease covers](help:user.money.purchases.lease.places).
 4. In **Start and rent**, give **Starts on**, the **First amount** and how often it is **Paid**. **The first periods** show what is due and for which days. Tap **Activate lease**, and the lease runs. Or tap **Save draft** and finish it another day with **Continue the draft**.
 5. For the service charges, or when the rent changes, tap **New amount** under **Rent and charges**. Choose the **Charge** (**Rent**, **Service charge advance** or **Other charge**), the **Amount**, how often it is **Paid** and **From** which day. It replaces the amount in force for the same charge; the earlier one stays in the history.
-6. To end the lease, tap **Give notice**. Enter **Notice given on**, **The lease ends on** and **Why does it end?**.
+6. To end the lease, tap **Give notice**. Enter **Notice given on**, **The lease ends on** and **Why does it end?**. What still stands on the places then is listed: see [How the places of a lease are used](help:user.money.purchases.lease.use).
 7. Once the lessor bills the year's service charges, tap **Settle charges**. Enter the period, the **Amount billed** and the day it is **Due on**.
 
 **Good to know**
@@ -3296,6 +3296,7 @@ The space rents its premises, and you want the rent and charges it owes recorded
 - After notice, the scheduled amounts stop at the day the lease ends. Occurrences already presented are kept.
 - A settlement deducts the advances paid in the period: a balance is owed on the day you chose, a surplus is recorded as a credit. A period is settled once.
 - Recording the lease needs **Record the premises lease**; the space must have **Premises lease** switched on.
+- **How the rent is spread** on a running lease says which rule divides the rent between your rooms, or that no rule does, that two rules claim it, or that the bill itself names the place. It is read from the newest approved bill linked to the rent. Tap it to open the rule, if you may change rules. You see the line if you may read the lease and the cost figures. More in the [Owner guide](help:user.invoicing.bi-costs).
 
 **See also:** [Rent commitments and the bills that meet them](help:user.money.purchases.commitments) · [Suppliers](help:user.money.suppliers.balance)
 
@@ -3319,7 +3320,32 @@ You want to know which rooms belong to which lease, and never to rent the same r
 - Naming places does not divide the rent among them. The rent stays one cost of the lease.
 - A place you add to a running lease belongs to it from today. If it takes the turn of one that leaves, it begins the day after.
 
-**See also:** [The premises lease](help:user.money.purchases.lease) · [Rented rooms](help:user.money.purchases.rented-rooms)
+**See also:** [The premises lease](help:user.money.purchases.lease) · [How the places of a lease are used](help:user.money.purchases.lease.use) · [Rented rooms](help:user.money.purchases.rented-rooms)
+
+### How the places of a lease are used
+
+**Audience:** Owner · Administrator with the permission
+
+You want to know what a rented room is used for, and what still stands there when the lease ends.
+
+**Steps**
+
+1. Open [Purchases](app:/money/purchases) and tap **Premises lease**. On a lease that runs and names its places, tap **How it is used**. It opens on the week of today.
+2. Go to another week with the arrows **Previous week** and **Next week**, or tap **Choose a day**.
+3. Read what stands under each place: whether it can be booked, its class rooms, and the classes and bookings of the week with their day and time. **Unused this week** says that nothing stands there.
+4. Tap **Show in the calendar** to open one place in the Calendar, in the same week. You see this place, what is part of it and the bookings that take it with them. Above the days stands **Place** with its name; tap its cross to see all places again.
+5. After you give notice, or take a place off a lease that runs, **What ends with it** opens. It lists the classes, the weekly classes and the bookings that still stand on the places after their last day.
+
+**Good to know**
+
+- Nothing is cancelled and nobody is told. You decide what happens with the classes and the bookings.
+- What another running lease, or another place of this lease, still covers is not listed. A draft covers nothing.
+- You can read the list again under **How it is used**, below the places.
+- If the notice waits for a decision, you see the list for the end you asked for. The lease runs on until the notice is accepted.
+- You do not see here who booked, only the place and the time.
+- The page of a place names the lease that covers it, and its last day if there is one. Only people who may read the lease see this.
+
+**See also:** [The premises lease](help:user.money.purchases.lease) · [The places a lease covers](help:user.money.purchases.lease.places) · [Filter the Calendar](help:user.reserve.calendar-filters)
 
 ### Rent commitments and the bills that meet them
 
@@ -3793,6 +3819,11 @@ You have done a job for a named customer today (a consultation, a lesson, an agr
 
 - Another customer or another service date brings the price that holds for them. A price you typed stays, and so does the price of a saved draft. A price that could not be read is said under the price.
 - The VAT rate always shows its figure and where it comes from: the item, the service or the business's usual rate. A business that charges no VAT sees no rate, only the reason in force.
+- **Work on a building or land abroad.** It is taxed where the building stands. A line from a project with that kind of service, or with a service whose **Place of supply** is **Connected with the premises**, asks for the **Country of the building** under **More about this line**. It starts with your own country; at home nothing changes. For another country, switch on **The customer owes the VAT in this country** once you know that this is so.
+- **While that is not confirmed, the invoice is not issued.** The line says what to do, and **Go to the field** leads there. Only a business can be invoiced this way: if the customer is one, set **Billed as** to **Business** in their record. For a private customer you may have to register for VAT in that country. The app registers you nowhere and gives no VAT rate of another country: ask a tax adviser when in doubt.
+- **When it is asked again.** Another customer, another country or another kind of service takes the confirmation back. A customer whose **VAT treatment** you set to **Domestic VAT** is asked about a building abroad too.
+- **Why a line has no VAT** stands beside it on the checked invoice. A business in Cologne that paints an office in Strasbourg for a French company reads: "No VAT: the building stands in France, the VAT is owed there".
+- **A quote does not ask for the country yet**, and neither does a sales order. When you make the invoice from one, check the country of the building on the line before you issue it.
 - A French business that charges VAT sees **Goods or service?** on a line written in words. Its invoice then states whether it bills goods, services or both; as long as one line has no answer, it states nothing. An item of the catalogue, a service of it and a rental say it themselves.
 - The **Unit** list holds the units of your business and, with them, hour, day, week, month, year and flat rate. A new line starts as a piece.
 - The price agreed with a customer holds on an invoice too, also when the business uses neither quotes nor orders. When the price cannot be read, a price you typed stays, and the line says **The configured price could not be read. Try again.**; no other price takes its place.
@@ -7108,6 +7139,7 @@ You run more than one address, and want each level and member to belong to the r
 
 - **Sites** needs no places: a studio or a shop with a second address switches it on as well. Only a business with places has levels to choose.
 - The default site carries the workspace's address. A member's home site is the address on their documents.
+- A level stays at its site when two running leases would then cover the same place. First give the place a last day in one of the leases: see [The places a lease covers](help:user.money.purchases.lease.places).
 - **Delete this site** sends its levels and members back to the default site.
 - A site that is its own legal entity can carry its own registration and VAT number.
 
@@ -7902,6 +7934,7 @@ You want to know, before you rely on it, which invoices DesKilo issues itself an
 |---|---|---|
 | A space in the European Union, the United Kingdom, Switzerland or Canada, whether it charges VAT or not | Invoices issued, numbered, sent and followed up | — |
 | A desk, an office or a room, whoever the customer is, also abroad | Issued with your VAT: the place of supply is the building | — |
+| Work on a building or land abroad, for a business | Issued without VAT, once you have confirmed that the customer owes it there | Private customers, and a VAT registration abroad, with your tax adviser |
 | A space in another country | Bookings, statements and payments | The invoices, with your accountant |
 | Reverse charge, export, exempt buyer | Recorded on the member | The invoices, with your accountant |
 | E-invoicing | The EN 16931 file, posted to the platform you configure | The choice of platform and what the national scheme asks of you |
@@ -8507,6 +8540,7 @@ What you sell at the till is not in the figures of the return yet. The page says
 - **Bills can be missing from a return.** The return names each one, and filing asks you first: see [Bills missing from the VAT return](help:user.money.vat.left-out).
 - It exists only under the VAT-registered regime. The note at the top says when the period's VAT falls due.
 - The server computes the figures, from the invoices, the payments recorded one by one and each invoice's tax point. Each rate is split by category: standard, reverse charge, exempt and zero-rated stay apart. Settlements are left out; their payment counts for the invoices they regroup.
+- **Work on buildings abroad** stands on a line of its own, with its amount before VAT. It is taxed where the building stands and is in no box of the return. Enter the amount where your tax office asks for it; when in doubt, ask your tax adviser.
 - A return goes **Draft** → **Prepared** → **Filed**. Preparing again replaces the figures; once filed, nothing changes it. If an invoice or a payment of the period changed since you prepared it, the app refuses to mark it filed until you prepare it again.
 - The **Period** list offers only periods of the length chosen under **VAT return period** in [Legal identity & e-invoicing](app:/legal-identity) — monthly, quarterly or annual; quarterly until you choose. A period that overlaps a filed return cannot be prepared.
 - **PDF** and **XML export** list the boxes of your country's form — the French CA3, the German UStVA, the UK VAT return, the Swiss MWST return, the Canadian GST/HST return, the Spanish Modelo 303, the Italian periodic settlement — with each amount rounded the way that form wants it: whole euros on the CA3, whole euros with the cents dropped on the UStVA bases, whole pounds on UK boxes 6 to 9. Sales are split by category (exports, intra-EU services, exempt), deductible VAT on fixed assets apart from the rest. Any other country gets one box per rate.
@@ -8987,6 +9021,7 @@ You make a project for a customer, record the work done on it, and see what it s
 - On the tab **Work**, tap **+ Time**, **+ Sale**, **+ Purchase**, **+ Person** or **+ Event**. The project is already chosen. In the middle of your day, tap a piece of work in the [Calendar](app:/calendar): its project opens on this tab, where that work stands.
 - **Who does what.** Once the business has several active members, an event and a time say who does it. An open event without anyone says **nobody yet**. In the form the field is called **Who does it**; with **Assign** you give an event to somebody else.
 - **Done** on an event keeps the day it was done; **Reopen** takes that back.
+- **Where an event takes place.** An event has a field **Place (optional)**, for example "Site, 12 Mill Lane". The place then stands on the line of the event, in the calendar and with the member who does it. When the event becomes time, the note of that time names the place.
 - **Reserve space.** On the tab **Work**, **Reserve space** opens the [booking page](help:user.reserve.book) for the project. Choose the place and the time as always. Once the booking stands, the project shows an event with its day and its times. **Book without the project** makes a booking alone. The button is there while bookings are on and you may make them.
 - **One booking, one event.** An event with a reserved place takes its day and its times from the booking: change them there, with **Open the booking**. If the booking is cancelled, the event stays and says so. If you remove the event, the booking stays. Whoever may not see the booking reads only **A place is reserved**.
 - **A booking without a project.** If a booking waited for a decision, or could not be put on the project, it is listed under **Bookings without a project**. **Link this booking to the project** makes its event, once however often you ask.
@@ -9011,6 +9046,10 @@ You make a project for a customer, record the work done on it, and see what it s
 
 ![](assets/help/images/user-invoicing-project-more.en.b74cb7135.jpg)
 
+- **Work on a building abroad.** Such work is taxed where the building stands, not where the customer lives. Choose **Work on a building or land** as the **Kind of service**, and a country field appears: **Country of the building**. It starts with your own country; at home nothing changes. For another country, switch on **The customer owes the VAT in this country** once you know that this is so. The invoice drafts of the project take both over.
+- **An example.** A painter in Cologne paints an office in Strasbourg for a French company, for 1,200.00 before VAT. The painter chooses France and switches on **The customer owes the VAT in this country**. The invoice comes to 1,200.00, without VAT.
+- **Not confirmed, or a private customer.** The project can be saved, but its invoice is not issued. Confirm it on the line, or correct the country. A private customer cannot be invoiced this way: you may have to register for VAT in that country. The app registers you nowhere and gives no VAT rate of another country. When in doubt, ask a tax adviser before you invoice.
+- **Another customer, country or kind of service** takes the confirmation back. Look at it again and switch it on anew.
 - **New category** under **More** makes one, for whoever may change the settings of the business. To add or rename one later, open **Settings**, then **Master data**, then **Service categories**. A project from before keeps its own words until you pick a category.
 - To change a project, tap **Edit project** on the overview. If the change is refused, for example because a new period would leave recorded work outside it, the form says why and keeps what you typed.
 - **When somebody else changed the project meanwhile.** Changes to different fields both stand. If you both changed the same field, the form names it and saves nothing. Tap **Save** again to file what you typed, or **Load the project again** to see what stands now; what you typed is then gone.
@@ -9065,6 +9104,7 @@ You want to know when a project can end, and which task decides it. The schedule
 **Good to know**
 
 - Work is planned on the days your business is open. **Not before** keeps a task from starting too early.
+- The schedule holds tasks and milestones. An event with its day and its **Place (optional)**, such as a site meeting, stands on the tab **Work** and in the [Calendar](app:/calendar).
 - A milestone can carry the day you **Promised for**; when it moves later, the chart keeps showing that day. The **End** of the project is its **Deadline** in the chart.
 - When a task is done, enter **Really began on** and **Really ended on**: what waits for it is planned from these days.
 - The schedule is there once **Project schedule** is on, under [Features](app:/features). **Save as calendar file** hands its days to Outlook, Apple Calendar or Google Calendar.
@@ -9657,10 +9697,12 @@ You want the purchase side of the analytics: what the space spent, still owes an
 
 **Good to know**
 
+- A rule can name a whole **site**, not only a floor, a room, a table or a seat. The site's share goes to its rooms in equal parts, to the cent; a room that also has its own weight gets both. A floor that names no site counts for the default site. To share out the rent of a building differently, for example by size, take the site off the rule and give each room its own weight.
+- A site without any room keeps its share. In **The cost lines behind each amount** it stands under the site, with the rule that left it there. The rooms of a site are those on the plan today, also for earlier months.
 - Figures say what they count. **Invoiced less recorded operating costs** is not a profit: no depreciation or payroll is in it, and only the bank charges you recorded are. **Paid out (recorded)** is recorded payments, not a reconciled bank balance. Beneath it the card says how much of it the bank confirmed: the part of those payments that imported bank lines carry, counted in the month each payment was reported, even when the bank booked it later. A payment that came back is not confirmed.
 - Depreciation is known only when your accountant's confirmed book values cover exactly the chosen months; otherwise it is unknown, never 0.
 - A cost no rule spreads stays unallocated, never split evenly. The allocation is an analysis: no member is billed and no document changes.
-- Each cost line is spread once, so a quarter is the sum of its months, to the cent. A purchase line that names its desk, office or level is counted there before any category rule; one that names only its site and that no rule spreads is counted on the site. **Lines behind the amounts** opens, for each resource and site, the cost lines that make its amount, with the rule and revision that spread each one.
+- Each cost line is spread once, so a quarter is the sum of its months, to the cent. A purchase line that names its desk, office or level is counted there before any category rule; one that names only its site and that no rule spreads is counted on the site. **The cost lines behind each amount** opens, for each resource and site, the cost lines that make its amount, with the rule and revision that spread each one.
 - Allocation rules need **Manage tariffs and billing rules**.
 
 **See also:** [Business analytics](help:user.invoicing.bi) · [The equipment register](help:user.money.purchases.equipment)

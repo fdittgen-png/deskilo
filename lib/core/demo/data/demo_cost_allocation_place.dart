@@ -24,3 +24,15 @@ String? demoResourceSite(FakeFloorPlanRepository plan, String kind, String id) {
     _ => null,
   };
 }
+
+/// The offices of the site [siteId] by their id; a floor without a site belongs to [defaultSiteId], as on the server.
+List<String> demoSiteOffices(FakeFloorPlanRepository plan, String siteId, {String? defaultSiteId}) {
+  final levels = {
+    for (final l in plan.levels)
+      if ((l.siteId ?? defaultSiteId) == siteId) l.id,
+  };
+  return [
+    for (final o in plan.offices)
+      if (levels.contains(o.levelId)) o.id,
+  ]..sort();
+}

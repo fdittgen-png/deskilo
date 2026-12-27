@@ -50,7 +50,7 @@ Declared states: `open`, `told_apart`.
 | every column that refers to a member stays, moves or stops a joining | `member_column_decisions`, followed by `records_join_plan`; pgTAP 1441 is red for a column without a decision |
 | what was issued, booked or paid keeps its record; whoever adds up a person's documents asks for all their records | `member_records` |
 | a joined record takes no new row of its own; what belongs to something it has already is let through | the trigger `member_not_joined` on every column whose `new_row_when` in `member_column_decisions` is set; `scripts/records_join_race.sh` for two connections |
-| a change of a member's status is asked for once: the same request gets its first answer, another one for the same status names the event that waits | `request_member_status_change` under the lock of the business; pgTAP `1447_membership_end_once`, `scripts/membership_end_race.sh` for two connections |
+| a change of a member's status is asked for once: the same request gets its first answer, another one for the same status names the event that waits | `request_member_status_change` under the lock of the business; pgTAP `1448_membership_end_once`, `scripts/membership_end_race.sh` for two connections |
 | what is still owed for something of before goes to the record that stays | `member_record_kept`, asked by whoever writes a new document for an old visit |
 | nobody joins or separates their own record: somebody else decides | the reason `own_record` of `records_join_plan`, and `records_separate_v1` |
 | a reason against a joining comes from details the reader reads; where one that decides is not read, the one reason is that somebody who reads it has to compare | the reason `details_not_seen` of `records_join_plan` |

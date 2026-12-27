@@ -52,6 +52,7 @@ List<Widget> projectEditorFields(
     if (kind == ProjectKind.time) _rates(l10n, appFormatOf(context), editor),
     if (kind == ProjectKind.event)
       ProjectDoerFields(editor: editor, onChosen: refresh, above: _projectPicker(l10n, editor, refresh)),
+    if (kind == ProjectKind.event) projectTextField(editor, ProjectField.place, l10n.projectsFieldPlace),
     if (editor.request.event case final event? when event.booking != null)
       ProjectBookedTimes(key: const ValueKey('project-booked-times'), event: event, booking: event.booking!)
     else ...[

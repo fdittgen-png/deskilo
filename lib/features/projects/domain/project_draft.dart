@@ -21,15 +21,18 @@ enum ProjectPart {
 
   /// The service category: its id and its label, changed together.
   category,
-  lead(ProjectFact.lead),
-  costBudget(ProjectFact.costBudget),
-  supply(ProjectFact.supply),
-  vatRate(ProjectFact.vatRate);
+  lead([ProjectFact.lead]),
+  costBudget([ProjectFact.costBudget]),
+  supply([ProjectFact.supply]),
+  vatRate([ProjectFact.vatRate]),
 
-  const ProjectPart([this.fact]);
+  /// Where a building stands and who owes the VAT there, changed together: the word about the VAT is for that country.
+  place([ProjectFact.placeCountry, ProjectFact.placeVatReviewed]);
 
-  /// The later fact it is, sent only when it is changed; null for what every save sends.
-  final ProjectFact? fact;
+  const ProjectPart([this.facts = const []]);
+
+  /// The later facts it is, sent only when it is changed; none for what every save sends.
+  final List<ProjectFact> facts;
 }
 
 /// A project as the form files it: a new one, or the change of one.
@@ -48,6 +51,8 @@ class ProjectDraft {
     this.supply = ProjectSupply.general,
     this.vatRateId,
     this.costBudget,
+    this.placeCountry,
+    this.placeVatReviewed = false,
     this.sent = const {},
   });
 
@@ -76,15 +81,24 @@ class ProjectDraft {
   /// What it may cost before VAT, as typed; null for no limit.
   final String? costBudget;
 
+  /// The country the building stands in; null for the business's own, and for another kind of service.
+  final String? placeCountry;
+
+  /// Whether the customer owes the VAT there.
+  final bool placeVatReviewed;
+
   /// The facts filed with it; the server leaves the others as they are.
   final Set<ProjectFact> sent;
 
   /// What it holds of [fact], as the server takes it.
-  String? fact(ProjectFact fact) => switch (fact) {
+  Object? fact(ProjectFact fact) => switch (fact) {
     ProjectFact.lead => lead,
     ProjectFact.supply => supply.name,
     ProjectFact.vatRate => vatRateId,
     ProjectFact.costBudget => costBudget,
+    ProjectFact.placeCountry => placeCountry,
+    // without a building abroad there is nothing to say about its VAT
+    ProjectFact.placeVatReviewed => placeCountry == null ? null : placeVatReviewed,
   };
 
   /// The facts a person chose for a new project.
@@ -106,6 +120,7 @@ class ProjectDraft {
     ProjectPart.costBudget => _plain(costBudget),
     ProjectPart.supply => supply,
     ProjectPart.vatRate => vatRateId,
+    ProjectPart.place => (placeCountry, placeCountry != null && placeVatReviewed),
   };
 
   /// Whether [other] holds the same of [part].
@@ -135,6 +150,8 @@ class ProjectDraft {
     supply: supply,
     vatRateId: vatRateId,
     costBudget: costBudget,
+    placeCountry: placeCountry,
+    placeVatReviewed: placeVatReviewed,
     sent: facts,
   );
 
@@ -156,6 +173,8 @@ class ProjectDraft {
     supply: p.supply,
     vatRateId: p.vatRateId,
     costBudget: _amountText(p.costBudget),
+    placeCountry: p.placeCountry,
+    placeVatReviewed: p.placeVatReviewed,
   );
 
   /// [amount] as a field holds it; null for none.
@@ -180,7 +199,9 @@ class ProjectDraft {
       supply: by(ProjectPart.supply).supply,
       vatRateId: by(ProjectPart.vatRate).vatRateId,
       costBudget: by(ProjectPart.costBudget).costBudget,
-      sent: {for (final part in own) ?part.fact},
+      placeCountry: by(ProjectPart.place).placeCountry,
+      placeVatReviewed: by(ProjectPart.place).placeVatReviewed,
+      sent: {for (final part in own) ...part.facts},
     );
   }
 
@@ -190,6 +211,9 @@ class ProjectDraft {
   /// [amount] without decimals that say nothing, to compare two amounts by.
   static String? _plain(String? amount) => amount == null ? null : withoutEmptyDecimals(amount);
 }
+
+/// The most characters the place of an event may have.
+const longestProjectPlace = 120;
 
 /// A new entry on a project, or the time a scheduled event becomes (its
 /// [id] then is the event's).
@@ -211,6 +235,7 @@ class ProjectEntryDraft {
     this.item,
     this.variant,
     this.milestone,
+    this.place,
   });
 
   final String id, label;
@@ -239,6 +264,9 @@ class ProjectEntryDraft {
   /// The milestone picked for it; null where nobody picked, and an event that becomes time then keeps its own.
   final ProjectMilestonePick? milestone;
 
+  /// Where an event takes place; null where nobody said it, and for every other kind.
+  final String? place;
+
   /// The same entry filed under [id].
   ProjectEntryDraft under(String id) => ProjectEntryDraft(
     id: id,
@@ -257,6 +285,7 @@ class ProjectEntryDraft {
     item: item,
     variant: variant,
     milestone: milestone,
+    place: place,
   );
 }
 

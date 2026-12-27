@@ -6,6 +6,7 @@
 // built. The fixture delegates to one of these (`DemoFixture.london` ...).
 import 'data/demo_class_week.dart' show demoClassesAt;
 import 'data/demo_feature_gate.dart';
+import 'data/demo_workspace_domain.dart' show WorkspacePermission, effectivePermissions;
 import 'data/money/demo_document_numbering.dart' show demoBeforeSeries;
 import 'data/money/demo_issuing.dart';
 import 'demo_dataset.dart';
@@ -232,7 +233,23 @@ class DemoLazySpaces {
         closedDays: () => space.workspaces.closureDays.map((c) => c.day));
     // a draft bills the space's own rentals
     space.money.standaloneInvoiceCommands.rentals ??= () => demoRentalChargesMade(_home, key);
+    _keepLeasedFloors(key, space);
     return _issuingBusiness(space);
+  }
+
+  /// A floor of [space] stays at its site while two running leases would cover it at another one.
+  void _keepLeasedFloors(DemoSpaceKey key, DemoSpaceParts space) {
+    space.floorPlan.floorsMoved ??= () {
+      final me = space.workspaces.myMember, business = space.workspaces.target(key.id);
+      final rights = business == null ? const <WorkspacePermission>{} : effectivePermissions(me, business);
+      stores.at(key).figures.contracts.lease.checkFloors(
+        reads: rights.contains(WorkspacePermission.viewFinances) || rights.contains(WorkspacePermission.manageLease),
+      );
+    };
+    space.workspaces.leaveSite ??= (siteId) => space.floorPlan.moveFloors([
+      for (final level in space.floorPlan.levels)
+        if (level.siteId == siteId) level.id,
+    ], null);
   }
 
   final Set<DemoSpaceKey> _realizing = {};

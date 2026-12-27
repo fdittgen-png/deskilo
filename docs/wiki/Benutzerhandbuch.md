@@ -1320,7 +1320,7 @@ Sie suchen nur Buchungen oder nur einen Raum. **Filter** zeigt, was Sie brauchen
 
 1. Öffnen Sie **Mein Kalender**, **Plätze** oder **Kurse** und tippen Sie auf **Filter**.
 2. Wählen Sie in **Mein Kalender** eine oder mehrere Arten, etwa **Buchungen**, **Kurse** oder **Fällige Zahlungen**; **Alle** zeigt jede Art. In **Plätze** wählen Sie die Ebene, die Art des Platzes, das Mitglied oder den Status, in **Kurse** den Kurs, die Fachkraft oder den Raum.
-3. Was Sie gewählt haben, steht über den Tagen. Tippen Sie auf das Kreuz daran, um es wieder wegzunehmen.
+3. Was Sie gewählt haben, steht über den Tagen. Tippen Sie auf das Kreuz daran, um es wieder wegzunehmen. Kommen Sie von einem einzelnen Ort, etwa aus dem Mietvertrag, steht dort **Ort** mit seinem Namen.
 
 **Gut zu wissen**
 
@@ -3436,7 +3436,7 @@ Der Raum mietet seine Räumlichkeiten, und Sie möchten Miete und Nebenkosten ei
 3. In **Was dazugehört** haken Sie die Stockwerke oder Räume an, die Sie mieten: siehe [Die Orte, die zu einem Mietvertrag gehören](#die-orte-die-zu-einem-mietvertrag-gehören).
 4. In **Beginn und Miete** geben Sie den **Beginn**, den **Erster Betrag** und den Rhythmus (**Zahlung**) an. **Die ersten Zeiträume** zeigen, was für welche Tage fällig wird. Tippen Sie auf **Mietvertrag aktivieren**, und der Vertrag läuft. Oder tippen Sie auf **Entwurf speichern** und machen Sie ihn an einem anderen Tag mit **Entwurf fortsetzen** fertig.
 5. Für die Nebenkosten, oder wenn sich die Miete ändert, tippen Sie unter **Miete und Nebenkosten** auf **Neuer Betrag**. Wählen Sie die **Kostenart** (**Miete**, **Nebenkostenvorauszahlung** oder **Andere Kosten**), den **Betrag**, den Rhythmus (**Zahlung**) und den Starttag (**Ab**). Er ersetzt den geltenden Betrag derselben Kostenart; der frühere bleibt im Verlauf.
-6. Um den Vertrag zu beenden, tippen Sie auf **Kündigen**. Geben Sie **Gekündigt am**, **Der Vertrag endet am** und **Warum endet er?** ein.
+6. Um den Vertrag zu beenden, tippen Sie auf **Kündigen**. Geben Sie **Gekündigt am**, **Der Vertrag endet am** und **Warum endet er?** ein. Was dann noch auf den Orten steht, wird aufgeführt: siehe [Wie die Orte eines Mietvertrags genutzt werden](#wie-die-orte-eines-mietvertrags-genutzt-werden).
 7. Rechnet der Vermieter die Nebenkosten des Jahres ab, tippen Sie auf **Nebenkosten abrechnen**. Geben Sie den Zeitraum, den **Abgerechneter Betrag** und den Zahltag (**Fällig am**) ein.
 
 **Gut zu wissen**
@@ -3445,6 +3445,7 @@ Der Raum mietet seine Räumlichkeiten, und Sie möchten Miete und Nebenkosten ei
 - Nach der Kündigung enden die geplanten Beträge am Vertragsende. Bereits vorgelegte Fälligkeiten bleiben erhalten.
 - Eine Abrechnung zieht die im Zeitraum gezahlten Vorauszahlungen ab: Ein Saldo ist am gewählten Tag fällig, ein Überschuss wird als Gutschrift erfasst. Ein Zeitraum wird nur einmal abgerechnet.
 - Den Vertrag zu erfassen braucht **Mietvertrag der Räume erfassen**; der Raum muss **Mietvertrag der Räume** eingeschaltet haben.
+- **Verteilung der Miete** bei einem laufenden Mietvertrag sagt, welche Regel die Miete auf Ihre Räume aufteilt, oder dass es keine tut, dass zwei Regeln sie beanspruchen oder dass die Rechnung selbst den Platz nennt. Das wird aus der neuesten genehmigten Rechnung gelesen, die mit der Miete verknüpft ist. Tippen Sie darauf, um die Regel zu öffnen, wenn Sie Regeln ändern dürfen. Sie sehen die Zeile, wenn Sie den Mietvertrag und die Kostenzahlen lesen dürfen. Mehr im [Leitfaden für Inhaber](#kosten-fälligkeiten-und-geteilte-kosten-in-der-analyse).
 
 **Siehe auch:** [Mietfälligkeiten und die Rechnungen, die sie decken](#mietfälligkeiten-und-die-rechnungen-die-sie-decken) · [Lieferantensalden](#lieferantensalden)
 
@@ -3469,7 +3470,33 @@ Sie möchten wissen, welcher Raum zu welchem Mietvertrag gehört, und keinen Rau
 - Orte zu nennen teilt die Miete nicht unter ihnen auf. Die Miete bleibt ein einziger Kostenbetrag des Vertrags.
 - Ein Ort, den Sie einem laufenden Vertrag hinzufügen, gehört ab heute dazu. Tritt er an die Stelle eines Ortes, der den Vertrag verlässt, beginnt er am Tag danach.
 
-**Siehe auch:** [Der Mietvertrag der Räume](#der-mietvertrag-der-räume) · [Gemietete Räume](#gemietete-räume)
+**Siehe auch:** [Der Mietvertrag der Räume](#der-mietvertrag-der-räume) · [Wie die Orte eines Mietvertrags genutzt werden](#wie-die-orte-eines-mietvertrags-genutzt-werden) · [Gemietete Räume](#gemietete-räume)
+
+<!-- anchor: user.money.purchases.lease.use -->
+### Wie die Orte eines Mietvertrags genutzt werden
+
+**Zielgruppe:** Inhaber · Administrator:in mit Berechtigung
+
+Sie möchten wissen, wofür ein gemieteter Raum genutzt wird und was dort noch steht, wenn der Vertrag endet.
+
+**Schritte**
+
+1. Öffnen Sie [Einkauf](https://fdittgen-png.github.io/deskilo/#/money/purchases) und tippen Sie auf **Mietvertrag**. Tippen Sie bei einem laufenden Vertrag, der seine Orte nennt, auf **Wie er genutzt wird**. Es öffnet sich die Woche von heute.
+2. Zu einer anderen Woche kommen Sie mit den Pfeilen **Vorige Woche** und **Nächste Woche** oder mit **Tag wählen**.
+3. Lesen Sie, was unter jedem Ort steht: ob er gebucht werden kann, seine Kursräume und die Kurse und Buchungen der Woche mit Tag und Uhrzeit. **Diese Woche ungenutzt** heißt, dass dort nichts steht.
+4. Tippen Sie auf **Im Kalender zeigen**, um einen Ort im Kalender zu öffnen, in derselben Woche. Sie sehen diesen Ort, was zu ihm gehört und die Buchungen, die ihn mitnehmen. Über den Tagen steht **Ort** mit seinem Namen; tippen Sie auf das Kreuz daran, um wieder alle Orte zu sehen.
+5. Nachdem Sie gekündigt oder einem laufenden Vertrag einen Ort genommen haben, öffnet sich **Was damit endet**. Dort stehen die Kurse, die wöchentlichen Kurse und die Buchungen, die nach dem letzten Tag noch auf den Orten stehen.
+
+**Gut zu wissen**
+
+- Nichts wird abgesagt und niemand wird benachrichtigt. Sie entscheiden, was mit den Kursen und Buchungen geschieht.
+- Was ein anderer laufender Vertrag oder ein anderer Ort dieses Vertrags noch umfasst, steht nicht in der Liste. Ein Entwurf umfasst nichts.
+- Sie können die Liste unter **Wie er genutzt wird** wieder lesen, unterhalb der Orte.
+- Wartet die Kündigung auf eine Entscheidung, sehen Sie die Liste für das gewünschte Ende. Der Vertrag läuft weiter, bis die Kündigung angenommen ist.
+- Wer gebucht hat, sehen Sie hier nicht, nur den Ort und die Zeit.
+- Die Seite eines Ortes nennt den Mietvertrag, zu dem er gehört, und den letzten Tag, wenn es einen gibt. Das sehen nur Personen, die den Mietvertrag lesen dürfen.
+
+**Siehe auch:** [Der Mietvertrag der Räume](#der-mietvertrag-der-räume) · [Die Orte, die zu einem Mietvertrag gehören](#die-orte-die-zu-einem-mietvertrag-gehören) · [Den Kalender filtern](#den-kalender-filtern)
 
 <!-- anchor: user.money.purchases.commitments -->
 ### Mietfälligkeiten und die Rechnungen, die sie decken
@@ -3963,6 +3990,11 @@ Sie haben heute eine Leistung für einen benannten Kunden erbracht (eine Beratun
 
 - Ein anderer Kunde oder ein anderes Leistungsdatum bringt den Preis, der dafür gilt. Ein eingetippter Preis bleibt, ebenso der Preis eines gespeicherten Entwurfs. Konnte ein Preis nicht gelesen werden, steht das unter dem Preis.
 - Der MwSt.-Satz zeigt immer seine Zahl und woher er kommt: vom Artikel, von der Leistung oder als üblicher Satz des Betriebs. Ein Betrieb ohne MwSt. sieht keinen Satz, nur den geltenden Grund.
+- **Arbeiten an einem Gebäude oder Grundstück im Ausland.** Sie werden dort besteuert, wo das Gebäude steht. Eine Position aus einem Projekt mit dieser Art der Leistung oder mit einer Leistung, deren **Leistungsort** **Mit den Räumlichkeiten verbunden** ist, fragt unter **Mehr zu dieser Position** nach dem **Land des Gebäudes**. Es beginnt mit Ihrem eigenen Land; im Inland ändert sich nichts. Bei einem anderen Land schalten Sie **Der Kunde schuldet die Mehrwertsteuer in diesem Land** ein, sobald Sie wissen, dass es so ist.
+- **Solange das nicht bestätigt ist, wird die Rechnung nicht ausgestellt.** Die Position sagt, was zu tun ist, und **Zum Feld** führt dorthin. Nur einem Unternehmen kann so eine Rechnung gestellt werden: Ist der Kunde eines, setzen Sie in seinen Angaben **Abgerechnet als** auf **Unternehmer**. Bei einem Privatkunden müssen Sie sich vielleicht in diesem Land für die Mehrwertsteuer registrieren. Die App meldet Sie nirgends an und nennt keinen Steuersatz eines anderen Landes: Fragen Sie im Zweifel eine Steuerberatung.
+- **Wann neu gefragt wird.** Ein anderer Kunde, ein anderes Land oder eine andere Art der Leistung nimmt die Bestätigung zurück. Auch bei einem Kunden, dessen **USt-Behandlung** Sie auf **Inlands-USt** gesetzt haben, wird nach einem Gebäude im Ausland gefragt.
+- **Warum eine Position keine MwSt. hat**, steht auf der geprüften Rechnung daneben. Ein Betrieb in Köln, der für ein französisches Unternehmen ein Büro in Straßburg streicht, liest: „Keine MwSt.: Das Gebäude steht in folgendem Land: Frankreich. Die Steuer fällt dort an“.
+- **Ein Angebot fragt noch nicht nach dem Land**, ein Kundenauftrag auch nicht. Machen Sie daraus die Rechnung, prüfen Sie an der Position das Land des Gebäudes, bevor Sie sie ausstellen.
 - Ein französischer Betrieb, der Mehrwertsteuer berechnet, sieht bei einer in Worten geschriebenen Zeile **Ware oder Dienstleistung?**. Seine Rechnung nennt dann, ob sie Waren, Dienstleistungen oder beides berechnet; solange eine Zeile ohne Antwort ist, nennt sie nichts. Ein Artikel oder eine Leistung aus dem Katalog und eine Vermietung sagen es von selbst.
 - Die Liste **Einheit** enthält die Einheiten Ihres Betriebs und dazu Stunde, Tag, Woche, Monat, Jahr und Pauschale. Eine neue Zeile beginnt mit Stück.
 - Der mit einem Kunden vereinbarte Preis gilt auch auf einer Rechnung, auch wenn der Betrieb weder Angebote noch Aufträge nutzt. Kann der Preis nicht gelesen werden, bleibt ein von Ihnen eingegebener Preis stehen, und die Position sagt **Der hinterlegte Preis konnte nicht gelesen werden. Versuchen Sie es erneut.**; kein anderer Preis tritt an seine Stelle.
@@ -7449,6 +7481,7 @@ Sie betreiben mehr als eine Adresse und möchten, dass jede Etage und jedes Mitg
 
 - **Standorte** braucht keine Plätze: Auch ein Studio oder ein Laden mit einer zweiten Adresse schaltet die Funktion ein. Nur ein Unternehmen mit Plätzen hat Ebenen zu wählen.
 - Der Standardstandort trägt die Adresse des Workspace. Der Heimatstandort eines Mitglieds ist die Adresse auf seinen Dokumenten.
+- Eine Etage bleibt an ihrem Standort, wenn sonst zwei laufende Mietverträge denselben Ort umfassen würden. Geben Sie dem Ort zuerst in einem der Verträge einen letzten Tag: siehe [Die Orte, die zu einem Mietvertrag gehören](#die-orte-die-zu-einem-mietvertrag-gehören).
 - **Diesen Standort löschen** schickt seine Etagen und Mitglieder zurück an den Standardstandort.
 - Ein Standort, der eine eigene juristische Person ist, kann seine eigene Registrierung und Umsatzsteuernummer tragen.
 
@@ -8296,6 +8329,7 @@ Sie möchten wissen, bevor Sie sich darauf verlassen, welche Rechnungen DesKilo 
 |---|---|---|
 | Ein Space in der Europäischen Union, im Vereinigten Königreich, in der Schweiz oder in Kanada, ob er Umsatzsteuer berechnet oder nicht | Rechnungen ausgestellt, nummeriert, versendet und verfolgt | — |
 | Ein Platz, ein Büro oder ein Raum, für jeden Kunden, auch im Ausland | Mit Ihrer Umsatzsteuer ausgestellt: Ort der Leistung ist das Gebäude | — |
+| Arbeiten an einem Gebäude oder Grundstück im Ausland, für ein Unternehmen | Ohne Umsatzsteuer ausgestellt, sobald Sie bestätigt haben, dass der Kunde sie dort schuldet | Privatkunden und eine Registrierung für die Mehrwertsteuer im Ausland, mit Ihrer Steuerberatung |
 | Ein Space in einem anderen Land | Buchungen, Abrechnungen und Zahlungen | Die Rechnungen, mit Ihrer Steuerberatung |
 | Reverse-Charge, Ausfuhr, befreiter Käufer | Beim Mitglied erfasst | Die Rechnungen, mit Ihrer Steuerberatung |
 | E-Rechnung | Die Datei nach EN 16931, an die von Ihnen eingerichtete Plattform übermittelt | Die Wahl der Plattform und was das nationale Verfahren von Ihnen verlangt |
@@ -8928,6 +8962,7 @@ Was Sie an der Kasse verkaufen, steht noch nicht in den Zahlen der Meldung. Die 
 - **In einer Voranmeldung können Rechnungen fehlen.** Sie nennt jede einzelne, und vor der Abgabe fragt die App nach: siehe [Rechnungen, die in der Voranmeldung fehlen](#rechnungen-die-in-der-voranmeldung-fehlen).
 - Es gibt sie nur beim Regime „umsatzsteuerpflichtig“. Der Hinweis oben sagt, wann die Umsatzsteuer des Zeitraums entsteht.
 - Der Server berechnet die Beträge aus den Rechnungen, den einzeln erfassten Zahlungseingängen und dem Steuerzeitpunkt jeder Rechnung. Jeder Steuersatz wird nach Kategorie aufgeteilt: Regelsatz, Reverse Charge, steuerfrei und Nullsatz bleiben getrennt. Sammelrechnungen bleiben außen vor; ihre Zahlung zählt für die zusammengefassten Rechnungen.
+- **Arbeiten an Gebäuden im Ausland** stehen in einer eigenen Zeile, mit ihrem Betrag ohne MwSt. Sie werden dort besteuert, wo das Gebäude steht, und stehen in keinem Feld der Voranmeldung. Tragen Sie den Betrag dort ein, wo Ihr Finanzamt danach fragt; fragen Sie im Zweifel Ihre Steuerberatung.
 - Eine Voranmeldung geht von **Entwurf** über **Vorbereitet** zu **Abgegeben**. Erneutes Vorbereiten ersetzt die Beträge; abgegeben ändert sie nichts mehr. Hat sich seit der Vorbereitung eine Rechnung oder Zahlung des Zeitraums geändert, verweigert die App das Markieren als abgegeben, bis Sie sie erneut vorbereiten.
 - Die Liste **Zeitraum** bietet nur Zeiträume der Länge an, die unter **Voranmeldungszeitraum** in [Rechtliche Identität & E-Rechnung](https://fdittgen-png.github.io/deskilo/#/legal-identity) gewählt ist — monatlich, vierteljährlich oder jährlich; vierteljährlich, solange Sie nichts gewählt haben. Ein Zeitraum, der sich mit einer abgegebenen Voranmeldung überschneidet, kann nicht vorbereitet werden.
 - **PDF** und **XML-Export** führen die Felder des Formulars Ihres Landes auf — die deutsche UStVA, die französische CA3, die britische VAT-Erklärung, die Schweizer MWST-Abrechnung, die kanadische GST/HST-Erklärung, das spanische Modelo 303, die italienische periodische Abrechnung —, jeder Betrag so gerundet, wie das Formular es verlangt: Bemessungsgrundlagen der UStVA in vollen Euro ohne Cent, die CA3 in ganzen Euro, die britischen Felder 6 bis 9 in ganzen Pfund. Die Umsätze werden nach Kategorie getrennt (Ausfuhren, innergemeinschaftliche Leistungen, steuerfreie Umsätze), die Vorsteuer auf Anlagegüter getrennt vom Rest. Andere Länder erhalten ein Feld je Steuersatz.
@@ -9442,6 +9477,7 @@ Sie legen ein Projekt für einen Kunden an, erfassen die Arbeit daran und sehen,
 - Tippen Sie im Tab **Arbeit** auf **+ Zeit**, **+ Verkauf**, **+ Einkauf**, **+ Person** oder **+ Termin**. Das Projekt ist schon gewählt. Mitten am Tag tippen Sie im [Kalender](https://fdittgen-png.github.io/deskilo/#/calendar) auf eine Arbeit: Das Projekt dazu öffnet sich in diesem Tab, dort, wo diese Arbeit steht.
 - **Wer was macht.** Sobald das Unternehmen mehrere aktive Mitglieder hat, steht bei einem Termin und bei einer Zeit, wer sie macht. Bei einem offenen Termin, den niemand macht, steht **noch niemand**. Im Formular heißt das Feld **Wer macht es**; mit **Zuweisen** geben Sie einen Termin jemand anderem.
 - **Erledigt** hält bei einem Termin den Tag fest, an dem er erledigt wurde; **Wieder öffnen** nimmt das zurück.
+- **Wo ein Termin stattfindet.** Ein Termin hat das Feld **Ort (optional)**, zum Beispiel „Baustelle, Mühlweg 12“. Der Ort steht dann in der Zeile des Termins, im Kalender und bei dem Mitglied, das ihn wahrnimmt. Wird aus dem Termin eine Zeit, nennt deren Notiz den Ort.
 - **Platz reservieren.** Im Tab **Arbeit** öffnet **Platz reservieren** die [Buchungsseite](#einen-platz-buchen) für das Projekt. Wählen Sie Platz und Zeit wie immer. Sobald die Buchung gilt, zeigt das Projekt einen Termin mit ihrem Tag und ihren Zeiten. **Ohne das Projekt buchen** macht nur eine Buchung. Die Schaltfläche ist da, solange Buchungen eingeschaltet sind und Sie buchen dürfen.
 - **Eine Buchung, ein Termin.** Ein Termin mit reserviertem Platz nimmt Tag und Zeiten aus der Buchung: Ändern Sie sie dort, mit **Buchung öffnen**. Wird die Buchung storniert, bleibt der Termin und sagt es. Entfernen Sie den Termin, bleibt die Buchung. Wer die Buchung nicht sehen darf, liest nur **Ein Platz ist reserviert**.
 - **Eine Buchung ohne Projekt.** Hat eine Buchung auf eine Entscheidung gewartet oder kam sie nicht ins Projekt, steht sie unter **Buchungen ohne Projekt**. **Diese Buchung mit dem Projekt verknüpfen** macht daraus den Termin, einmal, auch wenn Sie öfter tippen.
@@ -9466,6 +9502,10 @@ Sie legen ein Projekt für einen Kunden an, erfassen die Arbeit daran und sehen,
 
 <p><img src="images/user-invoicing-project-more.de.b74cb7135.jpg" width="280"></p>
 
+- **Arbeiten an einem Gebäude im Ausland.** Solche Arbeiten werden dort besteuert, wo das Gebäude steht, nicht dort, wo der Kunde sitzt. Wählen Sie als **Art der Leistung** **Arbeiten an einem Gebäude oder Grundstück**, dann erscheint ein Länderfeld: **Land des Gebäudes**. Es beginnt mit Ihrem eigenen Land; im Inland ändert sich nichts. Bei einem anderen Land schalten Sie **Der Kunde schuldet die Mehrwertsteuer in diesem Land** ein, sobald Sie wissen, dass es so ist. Die Rechnungsentwürfe des Projekts übernehmen beides.
+- **Ein Beispiel.** Ein Malerbetrieb in Köln streicht für ein französisches Unternehmen ein Büro in Straßburg, für 1.200,00 ohne Umsatzsteuer. Er wählt Frankreich und schaltet **Der Kunde schuldet die Mehrwertsteuer in diesem Land** ein. Die Rechnung lautet auf 1.200,00, ohne Umsatzsteuer.
+- **Nicht bestätigt oder ein Privatkunde.** Das Projekt lässt sich speichern, seine Rechnung wird aber nicht ausgestellt. Bestätigen Sie es an der Position oder berichtigen Sie das Land. Einem Privatkunden kann so keine Rechnung gestellt werden: Vielleicht müssen Sie sich in diesem Land für die Mehrwertsteuer registrieren. Die App meldet Sie nirgends an und nennt keinen Steuersatz eines anderen Landes. Fragen Sie im Zweifel eine Steuerberatung, bevor Sie abrechnen.
+- **Ein anderer Kunde, ein anderes Land oder eine andere Art der Leistung** nimmt die Bestätigung zurück. Prüfen Sie es dann noch einmal und schalten Sie sie neu ein.
 - **Neue Kategorie** unter **Mehr** legt eine Kategorie an, für alle, die die Einstellungen des Unternehmens ändern dürfen. Um später eine hinzuzufügen oder umzubenennen, öffnen Sie **Einstellungen**, dann **Stammdaten**, dann **Leistungskategorien**. Ein früheres Projekt behält seine eigenen Worte, bis Sie eine Kategorie wählen.
 - Um ein Projekt zu ändern, tippen Sie in der Übersicht auf **Projekt bearbeiten**. Wird die Änderung abgelehnt, etwa weil ein neuer Zeitraum erfasste Arbeit außerhalb ließe, nennt das Formular den Grund und behält Ihre Eingaben.
 - **Wenn inzwischen jemand anderes das Projekt geändert hat.** Änderungen an verschiedenen Feldern gelten beide. Haben Sie beide dasselbe Feld geändert, nennt das Formular es und speichert nichts. Tippen Sie noch einmal auf **Speichern**, damit Ihre Eingaben gelten, oder auf **Projekt neu laden**, um den jetzigen Stand zu sehen; Ihre Eingaben sind dann weg.
@@ -9522,6 +9562,7 @@ Sie möchten wissen, wann ein Projekt enden kann und welche Aufgabe das bestimmt
 **Gut zu wissen**
 
 - Gearbeitet wird an den Tagen, an denen Ihr Unternehmen geöffnet ist. **Nicht vor** verhindert, dass eine Aufgabe zu früh beginnt.
+- Der Zeitplan enthält Aufgaben und Meilensteine. Ein Termin mit seinem Tag und seinem **Ort (optional)**, etwa eine Baubesprechung, steht auf dem Tab **Arbeit** und im [Kalender](https://fdittgen-png.github.io/deskilo/#/calendar).
 - Ein Meilenstein kann den Tag tragen, den Sie zugesagt haben: **Zugesagt für**. Rückt er nach hinten, zeigt das Diagramm diesen Tag weiter. Das **Ende** des Projekts ist im Diagramm sein **Termin**.
 - Ist eine Aufgabe erledigt, geben Sie **Wirklich begonnen am** und **Wirklich beendet am** ein: Was auf sie wartet, wird von diesen Tagen an geplant.
 - Den Zeitplan gibt es, sobald **Projektzeitplan** unter [Funktionen](https://fdittgen-png.github.io/deskilo/#/features) eingeschaltet ist. **Als Kalenderdatei speichern** gibt seine Tage an Outlook, Apple Kalender oder Google Kalender weiter.
@@ -10173,6 +10214,8 @@ Sie möchten die Einkaufsseite der Analyse: was der Raum ausgegeben hat, noch sc
 
 **Gut zu wissen**
 
+- Eine Regel kann einen ganzen **Standort** nennen, nicht nur eine Etage, einen Raum, einen Tisch oder einen Platz. Der Anteil des Standorts geht zu gleichen Teilen an seine Räume, auf den Cent genau; ein Raum mit eigenem Gewicht bekommt beides. Eine Etage ohne Standort zählt zum Hauptstandort. Um die Miete eines Gebäudes anders aufzuteilen, etwa nach Fläche, nehmen Sie den Standort aus der Regel und geben Sie jedem Raum sein eigenes Gewicht.
+- Ein Standort ohne Raum behält seinen Anteil. In den Zeilen hinter den Beträgen steht er unter dem Standort, mit der Regel, die ihn dort gelassen hat. Die Räume eines Standorts sind die des heutigen Plans, auch für frühere Monate.
 - Die Zahlen sagen, was sie zählen. **Fakturiert abzüglich erfasstem Betriebsaufwand** ist kein Gewinn: Abschreibungen und Löhne fehlen, und von den Bankgebühren zählen nur die erfassten. **Ausgezahlt (erfasst)** sind erfasste Zahlungen, kein abgestimmter Kontostand. Darunter sagt die Karte, wie viel davon die Bank bestätigt hat: der Teil dieser Zahlungen, den importierte Kontoauszugszeilen tragen, gezählt im Monat, in dem die Zahlung gemeldet wurde, auch wenn die Bank sie später gebucht hat. Eine zurückgekommene Zahlung ist nicht bestätigt.
 - Abschreibungen sind nur bekannt, wenn bestätigte Buchwerte Ihrer Steuerberatung genau die gewählten Monate abdecken; sonst unbekannt, nie 0.
 - Kosten, die keine Regel verteilt, bleiben unverteilt, nie gleichmäßig geteilt. Die Verteilung ist eine Analyse: Kein Mitglied wird belastet und kein Beleg ändert sich.

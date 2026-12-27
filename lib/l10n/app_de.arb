@@ -573,6 +573,7 @@
   "allocationLineByRule": "{basis}, Fassung {revision}",
   "allocationLineOnSite": "Die Zeile nennt den Standort und keine Regel verteilt sie",
   "allocationLinePlaced": "Die Zeile nennt diesen Ort",
+  "allocationLineRuleOnSite": "{basis}, Fassung {revision}; bleibt beim Standort, der keinen Raum hat",
   "allocationLinesButton": "Zeilen hinter den Beträgen",
   "allocationLinesEmpty": "Kein Betrag in diesen Monaten.",
   "allocationLinesTitle": "Die Kostenzeilen hinter jedem Betrag",
@@ -592,6 +593,7 @@
   "allocationRuleRetireBody": "Ab diesem Monat verteilt die Regel nichts mehr. Frühere Monate behalten sie.",
   "allocationRuleRetired": "beendet",
   "allocationRuleSaveFailed": "Die Regel wurde nicht gespeichert. Vielleicht wurde sie inzwischen geändert: öffnen Sie sie erneut und versuchen Sie es noch einmal.",
+  "allocationRuleSiteShare": "Der Anteil geht zu gleichen Teilen an die Räume des Standorts. Solange der Standort keinen Raum hat, bleibt er beim Standort.",
   "allocationRuleSummary": "{basis} · ab {from} · Fassung {revision}",
   "allocationRuleWeights": "Gewichte (ganze Zahlen; leer oder 0: kein Anteil)",
   "allocationRulesButton": "Verteilungsregeln",
@@ -5134,6 +5136,13 @@
       }
     }
   },
+  "buildingPlaceAskBuyer": "Für ein Gebäude im Ausland kann nur einem Unternehmen eine Rechnung gestellt werden. Ist der Kunde eines, geben Sie das in seinen Angaben an",
+  "buildingPlaceAskOwes": "Bestätigen Sie, dass der Kunde die Mehrwertsteuer im Land des Gebäudes schuldet, oder ändern Sie das Land",
+  "buildingPlaceCountry": "Land des Gebäudes",
+  "buildingPlaceNotExpected": "Das Land eines Gebäudes gehört nur zu Arbeiten an einem Gebäude oder Grundstück.",
+  "buildingPlaceOwes": "Der Kunde schuldet die Mehrwertsteuer in diesem Land",
+  "buildingPlaceOwesWhy": "Ohne diese Angabe kann keine Rechnung gestellt werden. Einem Privatkunden kann so keine Rechnung gestellt werden.",
+  "buildingPlaceUnknown": "Wählen Sie das Land des Gebäudes aus der Liste.",
   "businessActivitiesHint": "Kreuzen Sie alles an, was Ihr Unternehmen gibt. Jede Aktivität wird eine Leistungskategorie mit eigenen Wörtern. Räume, Lehrkräfte und Buchungsregeln legen Sie später unter Leistungskategorien fest.",
   "businessActivitiesNotSaved": "Nicht gespeichert: {names}. Der Grund steht jeweils daneben.",
   "businessActivitiesTitle": "Welche Aktivitäten bieten Sie an?",
@@ -5473,6 +5482,7 @@
       }
     }
   },
+  "calendarFilterPlace": "Ort",
   "calendarFilters": "Filter",
   "calendarGroupActivity": "Hinweise & Nachrichten",
   "calendarGroupBookings": "Buchungen & Anwesenheit",
@@ -5550,6 +5560,7 @@
   "@calendarNothingHere": {
     "description": "#718/#719 - calendar hub"
   },
+  "calendarPlaceGone": "Der Ort dieses Links ist nicht mehr im Plan. Alle Orte werden gezeigt.",
   "calendarPrevious": "Zurück",
   "@calendarPrevious": {
     "description": "#718/#719 - calendar hub"
@@ -17088,6 +17099,13 @@
   "@leaseAddTerm": {
     "description": "#2569 premises lease"
   },
+  "leaseAfterHeld": "Die Kündigung wartet auf eine Entscheidung. Die Liste gilt für das gewünschte Ende.",
+  "leaseAfterIntro": "Das steht nach dem letzten Tag noch auf den Orten. Nichts wurde abgesagt und niemand wurde benachrichtigt. Sie entscheiden, was damit geschieht.",
+  "leaseAfterNothing": "Gespeichert. Kein Kurs und keine Buchung ist betroffen.",
+  "leaseAfterNothingHeld": "Die Kündigung wartet auf eine Entscheidung. Kein Kurs und keine Buchung wäre betroffen.",
+  "leaseAfterTitle": "Was damit endet",
+  "leaseAfterWeekly": "{count, plural, one{{count} wöchentlicher Kurs} other{{count} wöchentliche Kurse}}",
+  "leaseAfterWeeklyWhen": "jeden {weekday}, {time}, ab {from}",
   "leaseAmountNotAdded": "Der erste Betrag wurde nicht hinzugefügt. Versuchen Sie es gleich noch einmal.",
   "leaseCommitmentExpected": "Erwartet",
   "@leaseCommitmentExpected": {
@@ -17433,6 +17451,8 @@
       }
     }
   },
+  "leaseOfPlace": "Gehört zum Mietvertrag „{lease}“",
+  "leaseOfPlaceUntil": "Gehört bis {day} zum Mietvertrag „{lease}“",
   "leaseOldLevels": "Früher notiert: {text}",
   "leasePeriodLine": "{from} bis {to}: {amount}",
   "leasePlaceBeforeFrom": "Der letzte Tag von {name} liegt vor dem ersten Tag, dem {date}.",
@@ -17482,6 +17502,51 @@
   "leaseRefused": "Nicht gespeichert. Prüfen Sie Vermieter und Daten und dass der Vertrag nicht schon beendet ist.",
   "@leaseRefused": {
     "description": "#2569 premises lease"
+  },
+  "leaseRentSpreadConflict": "Zwei Regeln beanspruchen die Miete, daher verteilt sie keine",
+  "@leaseRentSpreadConflict": {
+    "description": "What the line about the rent of a lease says"
+  },
+  "leaseRentSpreadMixed": "Die Zeilen der letzten Mietrechnung werden unterschiedlich verteilt",
+  "@leaseRentSpreadMixed": {
+    "description": "What the line about the rent of a lease says"
+  },
+  "leaseRentSpreadNoBill": "Mit der Miete ist noch keine genehmigte Rechnung verknüpft",
+  "@leaseRentSpreadNoBill": {
+    "description": "What the line about the rent of a lease says"
+  },
+  "leaseRentSpreadNone": "Die Miete wird nicht verteilt: Keine Regel erfasst sie",
+  "@leaseRentSpreadNone": {
+    "description": "What the line about the rent of a lease says"
+  },
+  "leaseRentSpreadPlaced": "Sie steht auf dem Platz, den die Rechnung nennt",
+  "@leaseRentSpreadPlaced": {
+    "description": "What the line about the rent of a lease says"
+  },
+  "leaseRentSpreadRule": "Nach der Regel „{basis}“",
+  "@leaseRentSpreadRule": {
+    "description": "The rule that spreads the rent; basis is what the rule says it goes by",
+    "placeholders": {
+      "basis": {
+        "type": "String"
+      }
+    }
+  },
+  "leaseRentSpreadRuleUnread": "Die Regel konnte nicht gelesen werden. Versuchen Sie es erneut.",
+  "@leaseRentSpreadRuleUnread": {
+    "description": "What the line about the rent of a lease says"
+  },
+  "leaseRentSpreadSite": "Sie steht auf dem Standort, den die Rechnung nennt",
+  "@leaseRentSpreadSite": {
+    "description": "What the line about the rent of a lease says"
+  },
+  "leaseRentSpreadTitle": "Verteilung der Miete",
+  "@leaseRentSpreadTitle": {
+    "description": "Title of the line on a lease that says what spreads its rent"
+  },
+  "leaseRentSpreadUnknown": "Diese Version der App kann die Verteilung der Miete nicht zeigen",
+  "@leaseRentSpreadUnknown": {
+    "description": "What the line about the rent of a lease says"
   },
   "leaseRuns": "Der Mietvertrag läuft.",
   "leaseSaved": "Gespeichert",
@@ -17679,6 +17744,21 @@
   "@leaseTitle": {
     "description": "#2569 premises lease"
   },
+  "leaseUseBookable": "Kann gebucht werden",
+  "leaseUseBookings": "{count, plural, one{{count} Buchung} other{{count} Buchungen}}",
+  "leaseUseCalendar": "Im Kalender zeigen",
+  "leaseUseClassUnnamed": "Kurs",
+  "leaseUseClasses": "{count, plural, one{{count} Kurs} other{{count} Kurse}}",
+  "leaseUseDay": "Tag wählen",
+  "leaseUseMore": "{count, plural, one{{count} weitere ist nicht aufgeführt.} other{{count} weitere sind nicht aufgeführt.}}",
+  "leaseUseNext": "Nächste Woche",
+  "leaseUseNoPlaces": "Der Mietvertrag umfasst in dieser Woche keinen Ort.",
+  "leaseUseNotBookable": "Kann nicht gebucht werden",
+  "leaseUsePrevious": "Vorige Woche",
+  "leaseUseRooms": "{count, plural, one{{count} Kursraum: {names}} other{{count} Kursräume: {names}}}",
+  "leaseUseTitle": "Wie er genutzt wird",
+  "leaseUseUnused": "Diese Woche ungenutzt",
+  "leaseUseWeek": "{from} bis {to}",
   "leaseVarianceAccept": "Abweichung akzeptieren",
   "leaseVarianceDone": "Die Abweichung ist akzeptiert",
   "leaseVarianceLineText": "{reference}: akzeptierte Abweichung {amount}",
@@ -20543,6 +20623,9 @@
   "noPlacesSetupHoursHint": "Die Tage, an denen Ihr Unternehmen geöffnet ist, und seine Schließtage.",
   "noPlacesSetupPricingHint": "Was Ihr Angebot kostet: Preise und Tarife.",
   "noPlacesSetupServicesHint": "Was Sie Ihren Kundinnen und Kunden anbieten: jede Leistung, ihre Dauer und ihr Preis.",
+  "noVatBuildingAbroad": "Das Gebäude steht in folgendem Land: {country}. Die Steuer fällt dort an",
+  "noVatCustomerOwes": "Der Kunde schuldet die Steuer",
+  "noVatSetOnCustomer": "So für diesen Kunden festgelegt",
   "notFoundBody": "Unter dieser Adresse gibt es keine Seite. Der Link ist vielleicht falsch geschrieben, oder die Seite wurde verschoben.",
   "@notFoundBody": {
     "description": "#4695 says there is no page at the address shown under it"
@@ -23294,6 +23377,7 @@
   "projectsFieldHours": "Geplante Stunden",
   "projectsFieldLead": "Leitung",
   "projectsFieldName": "Bezeichnung",
+  "projectsFieldPlace": "Ort (optional)",
   "projectsFieldRole": "Rolle",
   "projectsFieldSell": "Preis ohne MwSt.",
   "projectsFieldSellHourly": "Preis ohne MwSt. / h",
@@ -28558,7 +28642,7 @@
   "searchWordsFunctionOnlinePayments": "kreditkarte, stripe, mollie",
   "searchWordsFunctionParking": "auto, stellplatz, garage",
   "searchWordsFunctionPaymentReminders": "überfällig, unbezahlt, mahnung",
-  "searchWordsFunctionPremisesLease": "gemietete räume, vermieter, mieter, pacht",
+  "searchWordsFunctionPremisesLease": "gemietete räume, vermieter, mieter, pacht, welche räume nutzen wir, was passiert am ende des mietvertrags",
   "searchWordsFunctionProjectMilestones": "Meilensteine, Fortschritt, Festpreis, Abnahme, Lieferung",
   "searchWordsFunctionProjectSchedule": "gantt, balkenplan, termine, abgabe",
   "searchWordsFunctionProjectTime": "Stundenzettel, Stunden, Arbeitszeit, Zeiterfassung, Stundenbericht",
@@ -32326,6 +32410,8 @@
   "@siteLegalId": {
     "description": "#945 sites: siteLegalId"
   },
+  "siteMoveCovered": "Zwei laufende Mietverträge würden dann denselben Ort umfassen. Fragen Sie jemanden, der die Mietverträge lesen darf.",
+  "siteMoveRefused": "Nichts wurde geändert. {reason}",
   "siteName": "Name des Standorts",
   "@siteName": {
     "description": "#945 sites: siteName"
@@ -38966,6 +39052,7 @@
   "@vatChangeNeedsSave": {
     "description": "#985 VAT versions and counterparty: vatChangeNeedsSave"
   },
+  "vatDeclAbroad": "Arbeiten an Gebäuden im Ausland: {amount} ohne MwSt. Sie werden dort besteuert, wo das Gebäude steht, und stehen in keinem Feld dieser Erklärung. Tragen Sie den Betrag dort ein, wo Ihr Finanzamt danach fragt.",
   "vatDeclAcquisitionTax": "Bezugsteuer",
   "vatDeclAeat303": "AEAT-Datei (Modelo 303)",
   "@vatDeclAeat303": {

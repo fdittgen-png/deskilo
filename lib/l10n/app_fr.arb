@@ -573,6 +573,7 @@
   "allocationLineByRule": "{basis}, révision {revision}",
   "allocationLineOnSite": "La ligne nomme le site et aucune règle ne la répartit",
   "allocationLinePlaced": "La ligne nomme ce lieu",
+  "allocationLineRuleOnSite": "{basis}, révision {revision} ; reste sur le site, qui n’a pas de salle",
   "allocationLinesButton": "Lignes derrière les montants",
   "allocationLinesEmpty": "Aucun montant ces mois-ci.",
   "allocationLinesTitle": "Les lignes de coût derrière chaque montant",
@@ -592,6 +593,7 @@
   "allocationRuleRetireBody": "À partir de ce mois, la règle ne répartit plus rien. Les mois précédents la gardent.",
   "allocationRuleRetired": "arrêtée",
   "allocationRuleSaveFailed": "La règle n'a pas été enregistrée. Elle a peut-être changé entre-temps : rouvrez-la et réessayez.",
+  "allocationRuleSiteShare": "Sa part va aux salles du site à parts égales. Tant que le site n’a pas de salle, elle reste sur le site.",
   "allocationRuleSummary": "{basis} · depuis le {from} · révision {revision}",
   "allocationRuleWeights": "Poids (nombres entiers ; vide ou 0 : aucune part)",
   "allocationRulesButton": "Règles de répartition",
@@ -5134,6 +5136,13 @@
       }
     }
   },
+  "buildingPlaceAskBuyer": "Seule une entreprise peut être facturée pour un bâtiment à l’étranger. Si le client en est une, indiquez-le dans sa fiche",
+  "buildingPlaceAskOwes": "Confirmez que le client doit la TVA dans le pays du bâtiment, ou changez de pays",
+  "buildingPlaceCountry": "Pays du bâtiment",
+  "buildingPlaceNotExpected": "Le pays d’un bâtiment ne concerne que les travaux sur un bâtiment ou un terrain.",
+  "buildingPlaceOwes": "Le client doit la TVA dans ce pays",
+  "buildingPlaceOwesWhy": "Sans cela, aucune facture ne peut être émise. Un client particulier ne peut pas être facturé ainsi.",
+  "buildingPlaceUnknown": "Choisissez le pays du bâtiment dans la liste.",
   "businessActivitiesHint": "Cochez tout ce que vous proposez. Chaque choix devient une catégorie de services avec ses propres mots. Les salles, les enseignants et les règles de réservation se règlent ensuite dans Catégories de services.",
   "businessActivitiesNotSaved": "Non enregistré : {names}. La raison est indiquée à côté.",
   "businessActivitiesTitle": "Quelles séances proposez-vous ?",
@@ -5473,6 +5482,7 @@
       }
     }
   },
+  "calendarFilterPlace": "Lieu",
   "calendarFilters": "Filtres",
   "calendarGroupActivity": "Alertes et messages",
   "calendarGroupBookings": "Réservations et présence",
@@ -5550,6 +5560,7 @@
   "@calendarNothingHere": {
     "description": "#718/#719 - calendar hub"
   },
+  "calendarPlaceGone": "Le lieu de ce lien n’est plus sur le plan. Tous les lieux sont affichés.",
   "calendarPrevious": "Précédent",
   "@calendarPrevious": {
     "description": "#718/#719 - calendar hub"
@@ -17088,6 +17099,13 @@
   "@leaseAddTerm": {
     "description": "#2569 premises lease"
   },
+  "leaseAfterHeld": "La résiliation attend une décision. La liste vaut pour la fin demandée.",
+  "leaseAfterIntro": "Ceci reste prévu dans les lieux après leur dernier jour. Rien n’a été annulé et personne n’a été prévenu. Vous décidez de la suite.",
+  "leaseAfterNothing": "Enregistré. Aucun cours et aucune réservation ne sont concernés.",
+  "leaseAfterNothingHeld": "La résiliation attend une décision. Aucun cours et aucune réservation ne seraient concernés.",
+  "leaseAfterTitle": "Ce qui se termine avec lui",
+  "leaseAfterWeekly": "{count, plural, one{{count} cours hebdomadaire} other{{count} cours hebdomadaires}}",
+  "leaseAfterWeeklyWhen": "chaque {weekday}, {time}, à partir du {from}",
   "leaseAmountNotAdded": "Le premier montant n’a pas été ajouté. Réessayez dans un instant.",
   "leaseCommitmentExpected": "Attendu",
   "@leaseCommitmentExpected": {
@@ -17433,6 +17451,8 @@
       }
     }
   },
+  "leaseOfPlace": "Couvert par le bail « {lease} »",
+  "leaseOfPlaceUntil": "Couvert par le bail « {lease} » jusqu’au {day}",
   "leaseOldLevels": "Noté auparavant : {text}",
   "leasePeriodLine": "Du {from} au {to} : {amount}",
   "leasePlaceBeforeFrom": "Le dernier jour de {name} précède son premier jour, le {date}.",
@@ -17482,6 +17502,51 @@
   "leaseRefused": "Non enregistré. Vérifiez le bailleur, les dates et que le bail n’est pas déjà résilié.",
   "@leaseRefused": {
     "description": "#2569 premises lease"
+  },
+  "leaseRentSpreadConflict": "Deux règles visent le loyer, aucune ne le répartit donc",
+  "@leaseRentSpreadConflict": {
+    "description": "What the line about the rent of a lease says"
+  },
+  "leaseRentSpreadMixed": "Les lignes de la dernière facture de loyer sont réparties de façons différentes",
+  "@leaseRentSpreadMixed": {
+    "description": "What the line about the rent of a lease says"
+  },
+  "leaseRentSpreadNoBill": "Aucune facture approuvée n’est encore liée au loyer",
+  "@leaseRentSpreadNoBill": {
+    "description": "What the line about the rent of a lease says"
+  },
+  "leaseRentSpreadNone": "Le loyer n’est pas réparti : aucune règle ne le couvre",
+  "@leaseRentSpreadNone": {
+    "description": "What the line about the rent of a lease says"
+  },
+  "leaseRentSpreadPlaced": "Il est porté par le lieu que nomme sa facture",
+  "@leaseRentSpreadPlaced": {
+    "description": "What the line about the rent of a lease says"
+  },
+  "leaseRentSpreadRule": "Selon la règle « {basis} »",
+  "@leaseRentSpreadRule": {
+    "description": "The rule that spreads the rent; basis is what the rule says it goes by",
+    "placeholders": {
+      "basis": {
+        "type": "String"
+      }
+    }
+  },
+  "leaseRentSpreadRuleUnread": "La règle n’a pas pu être lue. Réessayez.",
+  "@leaseRentSpreadRuleUnread": {
+    "description": "What the line about the rent of a lease says"
+  },
+  "leaseRentSpreadSite": "Il est porté par le site que nomme sa facture",
+  "@leaseRentSpreadSite": {
+    "description": "What the line about the rent of a lease says"
+  },
+  "leaseRentSpreadTitle": "Répartition du loyer",
+  "@leaseRentSpreadTitle": {
+    "description": "Title of the line on a lease that says what spreads its rent"
+  },
+  "leaseRentSpreadUnknown": "Cette version de l’application ne sait pas montrer la répartition du loyer",
+  "@leaseRentSpreadUnknown": {
+    "description": "What the line about the rent of a lease says"
   },
   "leaseRuns": "Le bail est en cours.",
   "leaseSaved": "Enregistré",
@@ -17679,6 +17744,21 @@
   "@leaseTitle": {
     "description": "#2569 premises lease"
   },
+  "leaseUseBookable": "Peut être réservé",
+  "leaseUseBookings": "{count, plural, one{{count} réservation} other{{count} réservations}}",
+  "leaseUseCalendar": "Voir dans le calendrier",
+  "leaseUseClassUnnamed": "Cours",
+  "leaseUseClasses": "{count, plural, one{{count} cours} other{{count} cours}}",
+  "leaseUseDay": "Choisir un jour",
+  "leaseUseMore": "{count, plural, one{{count} autre élément n’est pas affiché.} other{{count} autres éléments ne sont pas affichés.}}",
+  "leaseUseNext": "Semaine suivante",
+  "leaseUseNoPlaces": "Le bail ne couvre aucun lieu cette semaine.",
+  "leaseUseNotBookable": "Ne peut pas être réservé",
+  "leaseUsePrevious": "Semaine précédente",
+  "leaseUseRooms": "{count, plural, one{{count} salle de cours : {names}} other{{count} salles de cours : {names}}}",
+  "leaseUseTitle": "Comment il est utilisé",
+  "leaseUseUnused": "Inutilisé cette semaine",
+  "leaseUseWeek": "Du {from} au {to}",
   "leaseVarianceAccept": "Accepter l'écart",
   "leaseVarianceDone": "L'écart est accepté",
   "leaseVarianceLineText": "{reference} : écart accepté {amount}",
@@ -20543,6 +20623,9 @@
   "noPlacesSetupHoursHint": "Les jours d’ouverture de votre activité, et ses fermetures.",
   "noPlacesSetupPricingHint": "Ce que coûte votre offre : tarifs et formules.",
   "noPlacesSetupServicesHint": "Ce que vous proposez à vos clients : chaque prestation, sa durée et son prix.",
+  "noVatBuildingAbroad": "le bâtiment se trouve dans ce pays : {country}, la TVA y est due",
+  "noVatCustomerOwes": "le client doit la TVA",
+  "noVatSetOnCustomer": "réglé ainsi pour ce client",
   "notFoundBody": "Il n'y a pas de page à cette adresse. Le lien est peut-être mal saisi, ou la page a été déplacée.",
   "@notFoundBody": {
     "description": "#4695 says there is no page at the address shown under it"
@@ -23294,6 +23377,7 @@
   "projectsFieldHours": "Heures prévues",
   "projectsFieldLead": "Responsable",
   "projectsFieldName": "Nom",
+  "projectsFieldPlace": "Lieu (facultatif)",
   "projectsFieldRole": "Rôle",
   "projectsFieldSell": "Prix HT",
   "projectsFieldSellHourly": "Prix HT / h",
@@ -28558,7 +28642,7 @@
   "searchWordsFunctionOnlinePayments": "carte bancaire, stripe, mollie",
   "searchWordsFunctionParking": "voiture, garage, stationnement",
   "searchWordsFunctionPaymentReminders": "impayé, en retard, relancer",
-  "searchWordsFunctionPremisesLease": "salles que nous louons, propriétaire, bailleur, locataire",
+  "searchWordsFunctionPremisesLease": "salles que nous louons, propriétaire, bailleur, locataire, quelles salles utilisons-nous, que se passe-t-il à la fin du bail",
   "searchWordsFunctionProjectMilestones": "jalons, avancement, forfait, prix fixe, recette, livrables",
   "searchWordsFunctionProjectSchedule": "gantt, échéance, calendrier, rétroplanning",
   "searchWordsFunctionProjectTime": "feuille de temps, heures, temps de travail, saisie des heures, rapport d’heures",
@@ -32326,6 +32410,8 @@
   "@siteLegalId": {
     "description": "#945 sites: siteLegalId"
   },
+  "siteMoveCovered": "Deux baux en cours couvriraient alors le même lieu. Demandez à une personne qui peut lire les baux.",
+  "siteMoveRefused": "Rien n’a été modifié. {reason}",
   "siteName": "Nom du site",
   "@siteName": {
     "description": "#945 sites: siteName"
@@ -38966,6 +39052,7 @@
   "@vatChangeNeedsSave": {
     "description": "#985 VAT versions and counterparty: vatChangeNeedsSave"
   },
+  "vatDeclAbroad": "Travaux sur des immeubles à l'étranger : {amount} hors TVA. Ils sont taxés là où se trouve l'immeuble et ne figurent dans aucune case de cette déclaration. Inscrivez ce montant là où votre administration fiscale le demande.",
   "vatDeclAcquisitionTax": "Impôt sur les acquisitions",
   "vatDeclAeat303": "Fichier AEAT (Modelo 303)",
   "@vatDeclAeat303": {

@@ -1,5 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+import 'supply_nature.dart';
+
 /// One party of an invoice document, as frozen on the document at issue.
 class DocumentParty {
   const DocumentParty({
@@ -44,6 +46,8 @@ class DocumentLine {
     required this.netMinor,
     required this.vatPercent,
     this.vatCategory = '',
+    this.nature = SupplyNature.service,
+    this.placeCountry = '',
     this.exact,
   });
 
@@ -62,6 +66,12 @@ class DocumentLine {
 
   /// The UNCL5305 category frozen on the line; '' when none.
   final String vatCategory;
+
+  /// What the line sells: beside [vatCategory] it says why a line has no VAT.
+  final SupplyNature nature;
+
+  /// The country of the building of work abroad, ISO 3166-1 alpha-2; '' on every other line.
+  final String placeCountry;
 
   /// #4162 -- a commercial line's exact statement; null on a legacy line,
   /// which states its integer [quantity] as before. When set, [netMinor] is
@@ -92,19 +102,23 @@ class DocumentLineExact {
   final String unitPrice;
 }
 
-/// The VAT of one rate and category, in minor units.
+/// The VAT of one rate, category and [nature], in minor units.
 class DocumentVatTotal {
   const DocumentVatTotal({
     required this.percent,
     required this.category,
     required this.netMinor,
     required this.vatMinor,
+    this.nature = SupplyNature.service,
   });
 
   final double percent;
   final String category;
   final int netMinor;
   final int vatMinor;
+
+  /// What this part of the category sells; a reverse charge at home and one abroad are two entries.
+  final SupplyNature nature;
 }
 
 /// How a document is paid, by the method its order agreed on. A profile states it

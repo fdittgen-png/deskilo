@@ -23,7 +23,7 @@ import 'package:xml/xml.dart';
 import 'sdi_natura.dart';
 
 /// Bumped in the same commit as any change of the bytes this profile writes.
-const itFatturaPaImplementationVersion = '2';
+const itFatturaPaImplementationVersion = '4';
 
 /// The FatturaPA schema version the profile follows.
 const itFatturaPaFormatVersion = '1.2.3';
@@ -293,7 +293,11 @@ class _FatturaPaWriter {
         for (final (i, line) in c.lines.indexed) {
           detailLine(i, line);
         }
-        for (final total in supplyBreakdown) {
+        final parts = [
+          for (final t in supplyBreakdown)
+            (percent: t.percent, category: t.category, nature: t.nature, net: t.netMinor, vat: t.vatMinor),
+        ];
+        for (final total in sdiVatTotals(parts, buyerCountry: buyer.country)) {
           vatSummary(total);
         }
       },
@@ -336,23 +340,37 @@ class _FatturaPaWriter {
         el('PrezzoTotale', amount(lineNet));
         el('AliquotaIVA', _rate(line.vatPercent));
         if (line.vatPercent == 0) {
-          el('Natura', fatturaPaNatura(lineCategory, buyerCountry: buyer.country) ?? 'N2.2');
+          final natura = fatturaPaNatura(lineCategory, buyerCountry: buyer.country, nature: line.nature);
+          el('Natura', natura ?? 'N2.2');
+          if (sdiReverseChargeAbroad(
+            lineCategory,
+            natura,
+            taxedIn: line.placeCountry.isEmpty ? buyer.country : line.placeCountry,
+            isMemberState: isMemberState,
+          )) {
+            builder.element('AltriDatiGestionali', nest: () => el('TipoDato', sdiReverseChargeNote));
+          }
         }
       },
     );
   }
 
-  void vatSummary(DocumentVatTotal total) {
-    final natura = total.percent == 0
-        ? fatturaPaNatura(total.category, buyerCountry: buyer.country) ?? 'N2.2'
-        : null;
+  /// Whether [country] is a state of the Union by the tax reference of the document.
+  bool isMemberState(String country) {
+    final code = country.toUpperCase();
+    return c.euMemberStates.contains(c.euCodeAliases[code] ?? code);
+  }
+
+  /// One VAT total: the sum of the lines of its rate and Natura.
+  void vatSummary(SdiVatTotal total) {
+    final natura = total.percent == 0 ? total.natura ?? 'N2.2' : null;
     builder.element(
       'DatiRiepilogo',
       nest: () {
         el('AliquotaIVA', _rate(total.percent));
         if (natura != null) el('Natura', natura);
-        el('ImponibileImporto', amount(sign * total.netMinor));
-        el('Imposta', amount(sign * total.vatMinor));
+        el('ImponibileImporto', amount(sign * total.net));
+        el('Imposta', amount(sign * total.vat));
         if (natura == null) el('EsigibilitaIVA', 'I');
         if (natura != null && c.exemptionText.isNotEmpty) {
           el('RiferimentoNormativo', _latin(c.exemptionText, 100, '-'));

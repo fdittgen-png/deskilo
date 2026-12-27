@@ -755,7 +755,7 @@ El espacio alquila su local, y quiere registrar una sola vez la renta y los gast
 3. En **Qué incluye**, marque las plantas o salas que alquila: vea [Los lugares que incluye un contrato de alquiler](help:user.money.purchases.lease.places).
 4. En **Inicio y alquiler**, indique el **Inicio**, el **Primer importe** y la periodicidad (**Pago**). **Los primeros periodos** muestran qué se deberá y por qué días. Toque **Activar el contrato** y el contrato queda en vigor. O toque **Guardar borrador** y termínelo otro día con **Continuar el borrador**.
 5. Para los gastos, o cuando la renta cambie, toque **Nuevo importe** en **Renta y gastos**. Elija el **Concepto** (**Renta**, **Anticipo de gastos** u **Otro concepto**), el **Importe**, la periodicidad (**Pago**) y el día de inicio (**Desde**). Sustituye al importe vigente del mismo concepto; el anterior queda en el historial.
-6. Para terminar el contrato, toque **Dar preaviso**. Introduzca **Preaviso dado el**, **El contrato termina el** y **¿Por qué termina?**.
+6. Para terminar el contrato, toque **Dar preaviso**. Introduzca **Preaviso dado el**, **El contrato termina el** y **¿Por qué termina?**. Se muestra entonces lo que sigue previsto en los lugares: véase [Cómo se usan los lugares de un contrato de alquiler](help:user.money.purchases.lease.use).
 7. Cuando el arrendador facture los gastos del año, toque **Liquidar gastos**. Introduzca el período, el **Importe facturado** y el día de pago (**Vence el**).
 
 **Conviene saber**
@@ -764,6 +764,7 @@ El espacio alquila su local, y quiere registrar una sola vez la renta y los gast
 - Tras el preaviso, los importes programados se detienen el día en que termina el contrato. Los vencimientos ya presentados se conservan.
 - Una liquidación descuenta los anticipos pagados en el período: un saldo se debe el día elegido, un excedente se registra como crédito. Un período se liquida una sola vez.
 - Registrar el contrato requiere **Registrar el contrato de alquiler**; el espacio debe tener activado **Contrato de alquiler del local**.
+- **Reparto del alquiler**, en un contrato en curso, dice qué regla reparte el alquiler entre sus salas, o que ninguna lo hace, que dos reglas lo reclaman o que la propia factura nombra el lugar. Se lee en la última factura aprobada vinculada al alquiler. Toque la línea para abrir la regla, si puede cambiar reglas. Ve la línea si puede leer el contrato y las cifras de costes. Más en la [guía del propietario](help:user.invoicing.bi-costs).
 
 **Véase también:** [Los vencimientos de renta y las facturas que los cubren](help:user.money.purchases.commitments) · [Saldos de proveedores](help:user.money.suppliers.balance)
 
@@ -788,7 +789,33 @@ Quiere saber qué sala pertenece a qué contrato y no alquilar nunca dos veces l
 - Indicar lugares no reparte la renta entre ellos. La renta sigue siendo un solo coste del contrato.
 - Un lugar que añade a un contrato en vigor pertenece a él desde hoy. Si toma el relevo de otro que se va, empieza al día siguiente.
 
-**Véase también:** [El contrato de alquiler del local](help:user.money.purchases.lease) · [Salas alquiladas](help:user.money.purchases.rented-rooms)
+**Véase también:** [El contrato de alquiler del local](help:user.money.purchases.lease) · [Cómo se usan los lugares de un contrato de alquiler](help:user.money.purchases.lease.use) · [Salas alquiladas](help:user.money.purchases.rented-rooms)
+
+<!-- anchor: user.money.purchases.lease.use -->
+### Cómo se usan los lugares de un contrato de alquiler
+
+**Público:** Propietario · Administrador/a con el permiso
+
+Quiere saber para qué se usa una sala alquilada y qué sigue previsto en ella cuando termina el contrato.
+
+**Pasos**
+
+1. Abra [Compras](app:/money/purchases) y toque **Contrato de alquiler**. En un contrato en vigor que indica sus lugares, toque **Cómo se usa**. Se abre la semana de hoy.
+2. Pase a otra semana con las flechas **Semana anterior** y **Semana siguiente**, o toque **Elegir un día**.
+3. Lea lo que figura debajo de cada lugar: si se puede reservar, sus salas de clases, y las clases y reservas de la semana con su día y hora. **Sin uso esta semana** indica que no hay nada previsto.
+4. Toque **Ver en el calendario** para abrir un lugar en el calendario, en la misma semana. Verá ese lugar, lo que forma parte de él y las reservas que lo ocupan también. Encima de los días aparece **Lugar** con su nombre; toque su cruz para volver a ver todos los lugares.
+5. Después de dar el preaviso, o de quitar un lugar de un contrato en vigor, se abre **Lo que termina con él**. Ahí figuran las clases, las clases semanales y las reservas que siguen previstas en los lugares después de su último día.
+
+**Conviene saber**
+
+- No se cancela nada ni se avisa a nadie. Usted decide qué hacer con las clases y las reservas.
+- Lo que otro contrato en vigor, u otro lugar de este contrato, sigue cubriendo no aparece en la lista. Un borrador no cubre nada.
+- Puede volver a leer la lista en **Cómo se usa**, debajo de los lugares.
+- Si el preaviso espera una decisión, verá la lista para el fin solicitado. El contrato sigue en vigor hasta que se acepte el preaviso.
+- Aquí no se ve quién ha reservado, solo el lugar y la hora.
+- La página de un lugar indica el contrato que lo cubre, y su último día si lo hay. Solo lo ven las personas que pueden leer el contrato.
+
+**Véase también:** [El contrato de alquiler del local](help:user.money.purchases.lease) · [Los lugares que incluye un contrato de alquiler](help:user.money.purchases.lease.places) · [Filtrar el Calendario](help:user.reserve.calendar-filters)
 
 <!-- anchor: user.money.purchases.commitments -->
 ### Los vencimientos de renta y las facturas que los cubren
@@ -1282,6 +1309,11 @@ Hoy ha prestado un servicio a un cliente concreto (una consulta, una clase, un e
 
 - Otro cliente u otra fecha de prestación trae el precio que vale para ellos. Un precio que usted escribió se mantiene, igual que el precio de un borrador guardado. Si un precio no se pudo leer, se dice bajo el precio.
 - El tipo de IVA muestra siempre su cifra y su origen: el artículo, el servicio o el tipo habitual de la empresa. Una empresa que no cobra IVA no ve ningún tipo, solo el motivo vigente.
+- **Trabajos en un edificio o terreno en el extranjero.** Tributan donde está el edificio. Una línea de un proyecto con ese tipo de servicio, o de un servicio cuyo **Lugar de prestación** es **Vinculado a los locales**, pide el **País del edificio** en **Más sobre esta línea**. Empieza con su propio país; en su país nada cambia. Para otro país, active **El cliente debe el IVA en este país** cuando sepa que es así.
+- **Mientras no esté confirmado, la factura no se emite.** La línea dice qué hacer, e **Ir al campo** lleva hasta allí. Solo se puede facturar así a una empresa: si el cliente lo es, ponga **Facturado como** en **Empresa** en sus datos. Con un cliente particular, quizá tenga usted que registrarse a efectos de IVA en ese país. La aplicación no le registra en ningún sitio y no da ningún tipo de IVA de otro país: en caso de duda, pregunte a un gestor.
+- **Cuándo se pregunta de nuevo.** Otro cliente, otro país u otro tipo de servicio anula la confirmación. También se pregunta por un edificio en el extranjero cuando usted ha puesto el **Tratamiento del IVA** del cliente en **IVA nacional**.
+- **Por qué una línea no lleva IVA** se lee junto a ella en la factura revisada. Una empresa de Colonia que pinta una oficina en Estrasburgo para una empresa francesa lee: «Sin IVA: el edificio está en este país: Francia, el IVA se debe allí».
+- **Un presupuesto todavía no pregunta el país**, y un pedido de cliente tampoco. Cuando haga la factura a partir de uno, compruebe en la línea el país del edificio antes de emitirla.
 - Una empresa francesa que cobra IVA ve **¿Bien o servicio?** en una línea escrita con palabras. Su factura indica entonces si factura bienes, servicios o ambos; mientras una línea quede sin respuesta, no indica nada. Un artículo o un servicio del catálogo y un alquiler lo dicen por sí mismos.
 - La lista **Unidad** contiene las unidades de su empresa y, con ellas, hora, día, semana, mes, año y tarifa fija. Una línea nueva empieza por pieza.
 - El precio acordado con un cliente vale también en una factura, aunque la empresa no use ni presupuestos ni pedidos. Si el precio no se puede leer, un precio que usted escribió se queda, y la línea dice **No se pudo leer el precio configurado. Inténtelo de nuevo.**; ningún otro precio ocupa su lugar.
