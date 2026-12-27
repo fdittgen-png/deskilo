@@ -4,7 +4,7 @@
 // installation the person is signed in to, never to a third party. Only what
 // the trace already holds, scrubbed as the support bundle and the exported log
 // are: the app and schema versions, the platform, the failure's kind and code,
-// and the stack. Never the error's own sentence, which can quote a person's
+// the program's own name for what failed, and the stack. Never the error's own sentence, which can quote a person's
 // data, never a typed value, a token, an address or a name.
 import 'dart:convert';
 
@@ -21,6 +21,7 @@ class TraceReport {
     required this.failureType,
     required this.failureCode,
     required this.stack,
+    this.source,
   });
 
   /// A random id this device keeps; data only, the budget is the person's.
@@ -32,6 +33,10 @@ class TraceReport {
   /// Where it was recorded and what kind of error it was (`money/StateError`).
   final String failureType;
   final String? failureCode;
+
+  /// The provider or the server function that failed, or null where the
+  /// program has no name for it.
+  final String? source;
 
   /// The redacted stack, cut to the installation's size cap.
   final String stack;
@@ -64,8 +69,13 @@ abstract interface class TraceReportSink {
 const _typeLimit = 120;
 const _codeLimit = 80;
 
+/// What a name of the program looks like. The installation checks the same: a
+/// sentence, an address or an id with its dashes is none.
+final _sourceName = RegExp(r'^[A-Za-z0-9_.]{1,80}$');
+
 /// [entry] as a report, or null when it is no error. The stack is scrubbed by
-/// the trace's redactor and cut so the whole report fits [maxBytes].
+/// the trace's redactor and cut so the whole report fits [maxBytes]. A source
+/// that does not look like a name is left out.
 TraceReport? traceReportOf(
   TraceEntry entry, {
   required String deviceId,
@@ -79,7 +89,11 @@ TraceReport? traceReportOf(
   final code = entry.errorCode == null
       ? null
       : _clip(entry.errorCode!, _codeLimit);
-  final fixed = utf8.encode('$appVersion$platform$type${code ?? ''}').length;
+  final source = switch (entry.source) {
+    final name? when _sourceName.hasMatch(name) => name,
+    _ => null,
+  };
+  final fixed = utf8.encode('$appVersion$platform$type${code ?? ''}${source ?? ''}').length;
   final stack = _fitBytes(redactTraceLine(entry.stack ?? ''), maxBytes - fixed);
   return TraceReport(
     deviceId: deviceId,
@@ -88,6 +102,7 @@ TraceReport? traceReportOf(
     platform: platform,
     failureType: type,
     failureCode: code,
+    source: source,
     stack: stack,
   );
 }

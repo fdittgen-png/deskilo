@@ -1,6 +1,6 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
 -- Written by scripts/function_snapshot.py from pg_get_functiondef: never edited by hand (#4397).
-CREATE OR REPLACE FUNCTION public.submit_trace_report_v1(p_device_id text, p_app_version text, p_schema_version integer, p_platform text, p_failure_type text, p_failure_code text, p_stack text)
+CREATE OR REPLACE FUNCTION public.submit_trace_report_v1(p_device_id text, p_app_version text, p_schema_version integer, p_platform text, p_failure_type text, p_failure_code text, p_stack text, p_source text DEFAULT NULL::text)
  RETURNS text
  LANGUAGE plpgsql
  SECURITY DEFINER
@@ -11,6 +11,8 @@ declare
   v_max_bytes integer := (public.setting_value(null, 'trace.report_max_bytes') #>> '{}')::integer;
   v_keep_days integer := (public.setting_value(null, 'trace.report_retention_days') #>> '{}')::integer;
   v_recent integer;
+  -- A name of the program or nothing: whatever else was sent is left out, and the report is still taken.
+  v_source text := case when p_source ~ '^[A-Za-z0-9_.]{1,80}$' then p_source end;
 begin
   if auth.uid() is null then
     raise exception 'sign in to send an error report' using errcode = 'DKN01';
@@ -22,7 +24,7 @@ begin
     return 'malformed';
   end if;
   if octet_length(coalesce(p_app_version, '') || coalesce(p_platform, '') || coalesce(p_failure_type, '')
-       || coalesce(p_failure_code, '') || coalesce(p_stack, '')) > v_max_bytes then
+       || coalesce(p_failure_code, '') || coalesce(v_source, '') || coalesce(p_stack, '')) > v_max_bytes then
     return 'too_large';
   end if;
   -- One person's reports are counted one at a time: two at once never both slip under the budget.
@@ -33,9 +35,9 @@ begin
     return 'rate_limited';
   end if;
   delete from public.trace_reports where reported_at < now() - make_interval(days => v_keep_days);
-  insert into public.trace_reports (device_id, app_version, schema_version, platform, failure_type, failure_code, stack)
+  insert into public.trace_reports (device_id, app_version, schema_version, platform, failure_type, failure_code, source, stack)
   values (p_device_id, p_app_version, p_schema_version, p_platform, p_failure_type, nullif(p_failure_code, ''),
-          coalesce(p_stack, ''));
+          v_source, coalesce(p_stack, ''));
   return 'stored';
 end;
 $function$

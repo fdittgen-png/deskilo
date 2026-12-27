@@ -341,7 +341,7 @@ final class MyPendingEventsProvider
   }
 }
 
-String _$myPendingEventsHash() => r'c8e4cb5880724d22a0469f85a7fa1165affe7ff3';
+String _$myPendingEventsHash() => r'77ec435bd2f66149ec19344818f9a1c76754d429';
 
 /// For whom each waiting request of the feed waits, and which ones only whoever asked can decide. The server is asked
 /// only while something waits.
@@ -388,7 +388,7 @@ final class DecisionOverviewProvider
   }
 }
 
-String _$decisionOverviewHash() => r'5304a12baf03e3d21a1aa82a3af5229900a3d50a';
+String _$decisionOverviewHash() => r'b41708dbf58c5ef85e6d5d511490542bbb409bce';
 
 /// How many pending events await MY decision — drives the Events tab
 /// badge.

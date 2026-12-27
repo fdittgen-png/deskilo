@@ -154,4 +154,61 @@ void main() {
       isTrue,
     );
   });
+
+  // Every width the page is laid out for, with larger letters, in German too.
+  for (final width in [390.0, 768.0, 1440.0]) {
+    for (final locale in const [Locale('en'), Locale('de')]) {
+      testWidgets(
+        'at ${width.toInt()} px in ${locale.languageCode} a report is headed by the name of what failed',
+        (tester) async {
+          final repo = FakeInstanceRepository()
+            ..traceReportRows.addAll([
+              InstanceTraceReport(
+                id: 'named',
+                reportedAt: DateTime.utc(2026, 12, 26, 9),
+                appVersion: '3.5.0',
+                platform: 'web',
+                failureType: 'provider/minified:ci',
+                source: 'conversationParticipantsProvider',
+                stack: 'at main',
+              ),
+              InstanceTraceReport(
+                id: 'nameless',
+                reportedAt: DateTime.utc(2026, 12, 26, 8),
+                appVersion: '3.4.0',
+                platform: 'web',
+                failureType: 'money/StateError',
+                stack: 'at main',
+              ),
+            ]);
+          await pumpApp(
+            tester,
+            const DiagnosticsScreen(),
+            size: Size(width, 900),
+            locale: locale,
+            textScale: 1.3,
+            overrides: standardTestOverrides(instance: repo),
+          );
+          await tester.pumpAndSettle();
+          expect(tester.takeException(), isNull);
+
+          Finder inTile(String id, String text) => find.descendant(
+            of: find.byKey(ValueKey('instance-error-report-$id')),
+            matching: find.text(text),
+          );
+          final name = inTile('named', 'conversationParticipantsProvider');
+          final kind = inTile('named', 'provider/minified:ci');
+          expect(name, findsOneWidget);
+          expect(
+            tester.getTopLeft(name).dy,
+            lessThan(tester.getTopLeft(kind).dy),
+            reason: 'the kind of the error is the line below',
+          );
+          expect(tester.getBottomRight(name).dx, lessThanOrEqualTo(width));
+          // Without a name the kind stays the title, and is said once.
+          expect(inTile('nameless', 'money/StateError'), findsOneWidget);
+        },
+      );
+    }
+  }
 }
