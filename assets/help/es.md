@@ -2429,7 +2429,9 @@ Usted quiere dejar un espacio y que se borren sus datos.
 
 **Conviene saber**
 
-- Cancela sus reservas abiertas y deja en blanco sus mensajes en este espacio. Su perfil se borra cuando es su último espacio; las reservas pasadas se conservan como registro de ocupación del espacio.
+- Cancela sus reservas abiertas y borra los mensajes que envió en este negocio. Los mensajes de persona a persona, fuera de cualquier negocio, se conservan hasta que usted los borre. Las reservas pasadas se conservan como registro de ocupación del negocio.
+- Su perfil se borra cuando nada más lo necesita. Se conserva mientras usted sea miembro de otro negocio, también si la membresía está en pausa, mientras una solicitud para unirse espere respuesta o mientras tenga acceso a facturas. Antes de borrar, la pregunta indica para qué se conserva.
+- Para desaparecer de todas partes, borre sus datos en cada negocio, también donde su membresía esté en pausa. El último borra el perfil.
 - Si pertenece a varios negocios y abandona uno que no está abierto, su sesión sigue iniciada y usted sigue en el negocio que tiene abierto. Si abandona el que está abierto, o el único que tiene, se cierra su sesión.
 - Lo que este dispositivo guardaba del negocio que abandona desaparece con él, también un cronómetro en marcha y los tiempos aún sin guardar. Guárdelos antes si el negocio debe tenerlos.
 - Los registros contables se conservan durante el plazo legal de conservación, por identificador y no por nombre.
@@ -7349,7 +7351,7 @@ La misma persona o empresa está dos veces en sus listas, por ejemplo como miemb
 1. Abra una de las dos: su [ficha del miembro](help:user.members.page) o su ficha entre los [clientes facturados](help:user.money.customers.billing). En **¿Está dos veces?**, elija **Unir con otra ficha**.
 2. Elija la segunda ficha. Puede buscar entre los miembros, los antiguos miembros y los clientes facturados; quienes comparten una palabra del nombre aparecen primero.
 3. Lea **En qué se diferencian**. Se comparan el nombre, la empresa, la dirección, el país, el número de IVA, el número de registro, el correo electrónico, el teléfono y la forma de pago. Lo que usted no tiene derecho a leer se nombra, pero no se muestra.
-4. Elija en **¿Qué ficha se queda?**. Esa ficha conserva sus propios datos. La otra pasa a ella y conserva también los suyos: no se borra nada.
+4. Elija en **¿Qué ficha se queda?**. Esa ficha conserva sus propios datos. La otra pasa a ella y conserva también los suyos: no se borra nada. Un número de IVA o de registro que la ficha que se queda no tiene se toma de la otra. Si la ficha que se queda tiene acceso propio y ningún dato de facturación, el número sigue donde está: solo esa persona rellena su perfil. Al separar las fichas se retira, salvo que se haya cambiado desde entonces.
 5. Lea **Qué ocurre** y elija **Unir**. Se abre la ficha que se queda, con una línea para la que se ha unido a ella.
 
 **Lo que se traspasa.** Lo que está por venir pasa a la ficha que se queda: próximas clases, cursos con clases pendientes, bonos con sesiones restantes, suscripciones en curso, plazas reservadas, borradores de facturas, presupuestos y pedidos, y también las personas de contacto, direcciones adicionales y los códigos de artículo.

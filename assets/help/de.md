@@ -2429,7 +2429,9 @@ Sie möchten einen Workspace verlassen und Ihre Daten löschen lassen.
 
 **Gut zu wissen**
 
-- Es storniert Ihre offenen Buchungen und schwärzt Ihre Nachrichten in diesem Bereich. Ihr Profil wird geleert, wenn dies Ihr letzter Space ist; vergangene Buchungen bleiben als Belegungsnachweis des Bereichs.
+- Es storniert Ihre offenen Buchungen und löscht die Nachrichten, die Sie in diesem Betrieb gesendet haben. Nachrichten von Person zu Person außerhalb eines Betriebs bleiben, bis Sie sie löschen. Vergangene Buchungen bleiben als Belegungsnachweis des Betriebs.
+- Ihr Profil wird geleert, wenn nichts anderes von Ihnen es braucht. Es bleibt, solange Sie Mitglied in einem anderen Betrieb sind, auch wenn die Mitgliedschaft pausiert, solange eine Beitrittsanfrage auf die Antwort wartet oder solange Sie Zugang zu Rechnungen haben. Vor dem Löschen nennt die Frage, wofür es bleibt.
+- Um überall zu verschwinden, löschen Sie Ihre Daten in jedem Betrieb, auch wo Ihre Mitgliedschaft pausiert. Der letzte leert das Profil.
 - Gehören Sie zu mehreren Betrieben und verlassen einen, der nicht geöffnet ist, bleiben Sie angemeldet und in dem Betrieb, den Sie geöffnet haben. Verlassen Sie den geöffneten oder Ihren einzigen, werden Sie abgemeldet.
 - Was dieses Gerät von dem verlassenen Betrieb behalten hat, geht mit, auch eine laufende Zeitmessung und noch nicht gespeicherte Zeiten. Speichern Sie sie vorher, wenn der Betrieb sie haben soll.
 - Buchhaltungsunterlagen bleiben für die gesetzliche Aufbewahrungsfrist erhalten, mit Kennung und nicht mit Namen.
@@ -7349,7 +7351,7 @@ Dieselbe Person oder Firma steht zweimal in Ihren Listen, zum Beispiel als Mitgl
 1. Öffnen Sie einen der beiden: seine [Mitgliederseite](help:user.members.page) oder seinen Eintrag unter den [Rechnungskunden](help:user.money.customers.billing). Wählen Sie unter **Doppelt vorhanden?** die Schaltfläche **Mit einem anderen Eintrag zusammenführen**.
 2. Wählen Sie den zweiten Eintrag. Suchen können Sie unter Mitgliedern, ehemaligen Mitgliedern und Rechnungskunden; wer ein Wort des Namens teilt, steht oben.
 3. Lesen Sie **Worin sich die beiden unterscheiden**. Verglichen werden Name, Firma, Anschrift, Land, USt-IdNr., Registernummer, E-Mail-Adresse, Telefonnummer und Zahlungsart. Was Sie nicht lesen dürfen, wird genannt, aber nicht gezeigt.
-4. Wählen Sie unter **Welcher Eintrag bleibt?**. Dieser Eintrag behält seine eigenen Angaben. Der andere geht in ihm auf und behält seine Angaben ebenfalls: Nichts darin wird gelöscht.
+4. Wählen Sie unter **Welcher Eintrag bleibt?**. Dieser Eintrag behält seine eigenen Angaben. Der andere geht in ihm auf und behält seine Angaben ebenfalls: Nichts darin wird gelöscht. Eine USt-IdNr. oder Registernummer, die dem bleibenden Eintrag fehlt, wird vom anderen übernommen. Hat der bleibende eine Anmeldung und keine Rechnungsangaben, bleibt die Nummer, wo sie ist: Nur diese Person füllt ihr Profil aus. Das Trennen nimmt sie wieder heraus, außer sie wurde seitdem geändert.
 5. Lesen Sie **Was geschieht** und wählen Sie dann **Zusammenführen**. Der Eintrag, der bleibt, öffnet sich, mit einer Zeile für den, der in ihm aufgegangen ist.
 
 **Was wechselt.** Was noch bevorsteht, geht an den Eintrag, der bleibt: kommende Stunden, Kurse mit kommenden Stunden, Karten mit übrigen Stunden, laufende Abos, gebuchte Plätze, Entwürfe von Rechnungen, Angeboten und Aufträgen, dazu Kontaktpersonen, weitere Adressen und Artikelnummern.

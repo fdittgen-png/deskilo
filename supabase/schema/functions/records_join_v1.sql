@@ -15,6 +15,7 @@ declare
   v_id uuid;
   v_moved jsonb := '[]'::jsonb;
   v_new jsonb;
+  v_taken jsonb;
 begin
   perform public.records_join_guard(p_workspace);
   v_done := public.request_begin(p_workspace, p_request_id, 'records_join', v_digest);
@@ -43,14 +44,17 @@ begin
     v_moved := v_moved || jsonb_build_array(jsonb_build_object('table', v_row -> 'table', 'id', v_row -> 'id',
       'preferred', coalesce(v_row -> 'row' -> 'preferred', v_row -> 'row' -> 'default_for_delivery'), 'after', md5(v_new::text)));
   end loop;
+  -- the record that stays keeps its numbers, and takes those it has none of
+  v_taken := public.record_numbers_take(p_workspace, p_stays, p_goes, v_plan -> 'takes');
   -- an access somebody was given to the invoices of the record that goes ends with it
   perform public.billing_access_end_all(p_goes, 'the record was joined with another');
   perform set_config('deskilo.records_joining', 'on', true);
   update public.members set joined_into = p_stays where id = p_goes;
   perform set_config('deskilo.records_joining', '', true);
-  insert into public.record_joinings (workspace_id, stays_id, goes_id, joined_by, moved)
-  values (p_workspace, p_stays, p_goes, public.session_caller_member(p_workspace), v_moved) returning id into v_id;
+  insert into public.record_joinings (workspace_id, stays_id, goes_id, joined_by, moved, taken)
+  values (p_workspace, p_stays, p_goes, public.session_caller_member(p_workspace), v_moved, v_taken) returning id into v_id;
   return public.request_finish(p_workspace, p_request_id, 'records_join', v_digest,
-           jsonb_build_object('id', v_id, 'stays', p_stays, 'goes', p_goes, 'moves', v_plan -> 'moves', 'stay', v_plan -> 'stay'));
+           jsonb_build_object('id', v_id, 'stays', p_stays, 'goes', p_goes, 'moves', v_plan -> 'moves', 'stay', v_plan -> 'stay',
+                              'takes', v_plan -> 'takes', 'apart', v_plan -> 'apart'));
 end;
 $function$

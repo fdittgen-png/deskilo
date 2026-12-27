@@ -87,6 +87,20 @@ mixin FakeManagedIdentity on FakeWorkspaceState, FakeMemberTerms
     managedIdentities[id] = identity.normalized();
   }
 
+  /// What a joining compares of the profile kept for the record [id], by the server's names; empty where none is kept.
+  Map<String, String> keptFields(String id) => switch (managedIdentities[id]) {
+    null => const {},
+    final kept => {
+      'first_name': kept.firstName, 'last_name': kept.lastName, 'company': kept.company, 'street': kept.street,
+      'postal_code': kept.postalCode, 'city': kept.city, 'country_code': kept.countryCode, 'email': kept.email,
+      'phone': kept.phone, 'vat_id': kept.vatId, 'legal_id': kept.legalId,
+    },
+  };
+
+  /// Writes the numbers a joining brings to, or takes from, the profile kept for the record [id]; null keeps the one there.
+  void enterKeptNumbers(String id, {String? vatId, String? legalId}) =>
+      managedIdentities[id] = (managedIdentities[id] ?? PersonalInfo.empty).copyWith(vatId: vatId, legalId: legalId);
+
   @override
   Future<PersonalInfo> managedIdentityOf(String memberId) async =>
       managedIdentities[memberId] ?? PersonalInfo.empty;

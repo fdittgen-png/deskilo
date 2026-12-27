@@ -2535,7 +2535,9 @@ Vous voulez quitter un espace et faire effacer vos données.
 
 **Bon à savoir**
 
-- Cela annule vos réservations en cours et vide vos messages dans cet espace. Votre profil est effacé si c'est votre dernier espace ; les réservations passées restent comme registre d'occupation de l'espace.
+- Cela annule vos réservations en cours et supprime les messages que vous avez envoyés dans cette entreprise. Les messages de personne à personne, hors de toute entreprise, restent jusqu'à ce que vous les supprimiez. Les réservations passées restent comme registre d'occupation de l'entreprise.
+- Votre profil est effacé quand rien d'autre n'en a besoin. Il reste tant que vous êtes membre d'une autre entreprise, même en pause, tant qu'une demande d'adhésion attend sa réponse ou tant que vous avez accès à des factures. Avant d'effacer, la question indique pourquoi il reste.
+- Pour disparaître partout, effacez vos données dans chaque entreprise, même là où votre adhésion est en pause. La dernière efface le profil.
 - Si vous appartenez à plusieurs entreprises et en quittez une qui n'est pas ouverte, vous restez connecté et dans l'entreprise que vous avez ouverte. Si vous quittez celle qui est ouverte, ou la seule que vous ayez, vous êtes déconnecté.
 - Ce que cet appareil gardait de l'entreprise quittée disparaît avec elle, y compris un chronomètre en marche et des temps pas encore enregistrés. Enregistrez-les d'abord si l'entreprise doit les avoir.
 - Les pièces comptables sont conservées pendant la durée légale de conservation, par identifiant et non par nom.
@@ -7700,7 +7702,7 @@ La même personne ou société figure deux fois dans vos listes, par exemple com
 1. Ouvrez l'une des deux : sa [page de membre](#la-page-du-membre), ou sa fiche parmi les [clients facturés](#clients-facturés). Sous **En double ?**, choisissez **Réunir avec une autre fiche**.
 2. Choisissez la seconde fiche. Vous pouvez chercher parmi les membres, les anciens membres et les clients facturés ; ceux qui partagent un mot du nom viennent en premier.
 3. Lisez **Ce qui diffère entre les deux**. Le nom, la société, l'adresse, le pays, le numéro de TVA, le numéro d'immatriculation, l'adresse e-mail, le téléphone et le moyen de paiement sont comparés. Ce que vous n'avez pas le droit de lire est nommé, mais pas montré.
-4. Choisissez sous **Quelle fiche reste ?**. Cette fiche garde ses propres données. L'autre y est intégrée et garde aussi les siennes : rien n'y est supprimé.
+4. Choisissez sous **Quelle fiche reste ?**. Cette fiche garde ses propres données. L'autre y est intégrée et garde aussi les siennes : rien n'y est supprimé. Un numéro de TVA ou d'immatriculation que la fiche qui reste n'a pas est repris de l'autre. Si la fiche qui reste a sa propre connexion et aucune donnée de facturation, le numéro reste où il est : seule cette personne remplit son profil. La séparation le retire, sauf s'il a été modifié depuis.
 5. Lisez **Ce qui se passe**, puis choisissez **Réunir**. La fiche qui reste s'ouvre, avec une ligne pour celle qui y a été intégrée.
 
 **Ce qui est transféré.** Ce qui est à venir passe à la fiche qui reste : cours à venir, cycles qui ont encore des cours, cartes avec des séances restantes, abonnements en cours, places réservées, brouillons de factures, de devis et de commandes, ainsi que les contacts, les autres adresses et les codes d'article.

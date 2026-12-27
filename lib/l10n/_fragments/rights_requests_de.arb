@@ -102,7 +102,7 @@
   "@erasurePreviewOutside": {
     "description": "#1915 rights requests: erasurePreviewOutside"
   },
-  "erasureStoreMessages": "Von Ihnen gesendete Nachrichten",
+  "erasureStoreMessages": "In diesem Betrieb von Ihnen gesendete Nachrichten",
   "@erasureStoreMessages": {
     "description": "#1915 rights requests: erasureStoreMessages"
   },
@@ -110,7 +110,7 @@
   "@erasureStoreAnswers": {
     "description": "#1915 rights requests: erasureStoreAnswers"
   },
-  "erasureStoreProfile": "Ihr Profil (wenn dies Ihr letzter Betrieb ist)",
+  "erasureStoreProfile": "Ihr Profil: Name, Kontaktdaten, Adresse, Geburtstag, Nummern und Foto",
   "@erasureStoreProfile": {
     "description": "#1915 rights requests: erasureStoreProfile"
   },
@@ -206,5 +206,11 @@
         "type": "String"
       }
     }
-  }
+  },
+  "erasureProfileMember": "Sie sind Mitglied bei {business}.",
+  "erasureProfilePaused": "Ihre Mitgliedschaft bei {business} pausiert.",
+  "erasureProfileRequest": "Eine Ihrer Beitrittsanfragen an einen Betrieb wartet auf die Antwort.",
+  "erasureProfileInvoices": "Sie haben einen Zugang zu Rechnungen erhalten.",
+  "erasureProfileOther": "Etwas anderes von Ihnen braucht es.",
+  "erasureProfileCleared": "Das Profil wird geleert, wenn Sie Ihre Daten in Ihrem letzten Betrieb löschen und nichts anderes es braucht."
 }
