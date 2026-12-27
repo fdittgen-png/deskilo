@@ -313,6 +313,10 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
   /// The customers of the orders of [workspaceId], one for each order.
   Iterable<String> customersOf(String workspaceId) => _of(workspaceId).map((order) => order.subjectId);
 
+  /// Whether an order of [subjectId] is confirmed and not finished; a draft is not running yet.
+  bool running(String workspaceId, String subjectId) =>
+      _of(workspaceId).any((o) => o.subjectId == subjectId && o.status == OrderStatus.confirmed);
+
   /// Whom the order [id] of [workspaceId] is for; null for an order it does not hold.
   String? customerOf(String workspaceId, String id) => _of(workspaceId).byId(id)?.subjectId;
 
