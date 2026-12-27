@@ -18,6 +18,7 @@ declare
   v_difference bigint;
   v_credited bigint := 0;
   v_paid bigint := 0;
+  v_gives_way boolean;
 begin
   v_done := public.purchase_request_begin(p_workspace_id, p_request_id, 'fee_invoice', v_digest);
   if v_done is not null then return v_done; end if;
@@ -59,7 +60,9 @@ begin
     select coalesce(sum(a.amount_cents) filter (where a.kind = 'credit'), 0), coalesce(sum(a.amount_cents) filter (where a.kind <> 'credit'), 0)
       into v_credited, v_paid from public.purchase_settlement_allocations a where a.obligation_id = o.id;
   end if;
-  if o.id is not null and (v_credited < o.amount_cents or v_paid <> 0) then
+  -- a bill the app wrote that nobody paid or credited is withdrawn below, whatever the invoice states
+  v_gives_way := coalesce(o.state in ('open', 'held') and v_credited = 0 and v_paid = 0, false);
+  if o.id is not null and not v_gives_way and (v_credited < o.amount_cents or v_paid <> 0) then
     -- the generated bill stays the one that is owed
     if i.state = 'approved' then
       perform public.refuse('DKO18', '{"reason": "two_payables"}'::jsonb,
@@ -84,6 +87,9 @@ begin
     if v_difference <> 0 and v_difference is distinct from p_accept_difference_minor then
       return public.session_fee_answer(t.id, 'difference')
              || jsonb_build_object('invoice', public.session_fee_bill(i.id), 'difference_minor', v_difference);
+    end if;
+    if v_gives_way then
+      perform public.purchase_bill_withdraw(d.id, i.id, v_me, p_request_id);
     end if;
     if t.document_origin = 'generated' and d.state in ('draft', 'pending') then
       update public.purchase_documents x set state = 'cancelled' where x.id = d.id;

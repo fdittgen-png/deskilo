@@ -1,0 +1,11 @@
+# Patches at asserted anchors: the link of an invoice withdraws the app's own bill, the choice per supplier, the kind of the entry in
+# the books, and the readers that list credit notes. pgTAP 1366 runs each branch, 975 those that stay as before.
+session_fee_statement_link_invoice_v1@1327
+session_fee_statement_confirm_v1@1327
+session_fee_statement_json@1373
+session_fee_rule_save_v1@1373
+compute_postings@1412
+purchase_detail_v1@1345
+purchase_obligation_json@1295
+qualify_purchase_tax_v1@1334
+kpi_vendor_quality@0673
