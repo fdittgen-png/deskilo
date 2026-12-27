@@ -2,6 +2,8 @@
 //
 // Joining two records of one person: choosing the other record, both side by side, the reasons against it with what can be
 // done, and a retry that joins once.
+import 'package:deskilo/app/record_joining/record_join_compare.dart';
+import '../../helpers/pump_app.dart';
 import 'package:deskilo/core/failure/app_failure.dart';
 import 'package:deskilo/core/help/help_dot.dart';
 import 'package:deskilo/core/parties/record_joining.dart';
@@ -74,6 +76,35 @@ void main() {
     expect(_mayJoin(tester), isFalse);
     await tapAndSettle(tester, find.byKey(const ValueKey('record-join-stays-anna')));
     expect(_mayJoin(tester), isTrue);
+  });
+
+  testWidgets('the record that can stay is chosen first, and it is said why the other cannot', (tester) async {
+    await JoinKit().pump(tester);
+    await _compare(tester);
+    expect(_mayJoin(tester), isTrue);
+    final why = find.byKey(const ValueKey('record-join-not-this-way'));
+    expect(find.descendant(of: why, matching: find.text(_en.recordJoinReason('member_goes'))), findsOneWidget);
+  });
+
+  testWidgets('with both ways free nothing is said against either', (tester) async {
+    const free = RecordJoinWay(refused: [], effect: RecordJoinEffect(moves: {}, invoices: 0, pastClasses: 0), open: {}, revision: 'r');
+    await pumpApp(
+      tester,
+      Scaffold(
+        body: SingleChildScrollView(
+          child: RecordJoinCompare(
+            preview: const RecordJoinPreview(
+              one: 'a', other: 'b', numbers: {}, differs: {}, notShown: [], oneStays: free, otherStays: free,
+            ),
+            tags: const {'a': 'Anna Berg, No. 7', 'b': 'Anna Berg, No. 12'},
+            stays: 'a',
+            onStays: (_) {},
+          ),
+        ),
+      ),
+    );
+    expect(find.text(_en.recordJoinWhatHappens), findsOneWidget);
+    expect(find.byKey(const ValueKey('record-join-not-this-way')), findsNothing);
   });
 
   testWidgets('a record changed since it was read is read again before anything is joined', (tester) async {
