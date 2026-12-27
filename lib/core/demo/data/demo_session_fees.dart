@@ -110,6 +110,10 @@ final _feesKept = Expando<SessionFeeStore>('demo fees');
       _ => null,
     };
 
+/// Whether the supplier [id] of [kept] has a VAT number, checked or as somebody typed it.
+bool _hasVatNumber(FakeSupplierRepository kept, String id) =>
+    kept.suppliers.any((s) => s.id == id && (s.taxIdentifier.isNotEmpty || s.taxIdEntered.isNotEmpty));
+
 /// The fees of the open Demo business whose money is [money].
 Override demoSessionFeesOverride(DemoMoney Function(Ref ref) money) => sessionFeePortProvider.overrideWith((ref) {
   final owner = money(ref);
@@ -137,9 +141,7 @@ Override demoSessionFeesOverride(DemoMoney Function(Ref ref) money) => sessionFe
     serviceNames: {for (final s in owner.services) s.id: s.name},
     bills: _DemoFeeBills(purchases, workspaceId),
     generates: () => generates,
-    hasVatNumber: (id) => suppliers.suppliers.any(
-      (s) => s.id == id && (s.taxIdentifier.isNotEmpty || s.taxIdEntered.isNotEmpty),
-    ),
+    hasVatNumber: (id) => _hasVatNumber(suppliers, id),
     approvesExpenses: () => held.contains(WorkspacePermission.approveExpenses),
     myPractitionerIds: () => {
       for (final p in practitioners)

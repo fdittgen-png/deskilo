@@ -170,7 +170,7 @@ void main() {
       await _link(tester, width, fees);
       expect(find.textContaining('Another person has to do this'), findsOneWidget);
       expect(find.textContaining('Bea'), findsOneWidget);
-      expect(find.textContaining('DKX11'), findsNothing);
+      expect(find.textContaining(DkCode.dkx11), findsNothing);
       expect(bills.gaveWay, isEmpty);
       expect((await fees.statements('ws-1', supplierId: 'sup-emil')).statements.single.generated, isTrue);
       expect(tester.takeException(), isNull);

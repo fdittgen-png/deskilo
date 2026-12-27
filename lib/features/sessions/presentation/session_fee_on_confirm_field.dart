@@ -57,6 +57,7 @@ class FeeOnConfirmField extends ConsumerWidget {
           Text(l10n.sessionFeeOnConfirmTitle, style: Theme.of(context).textTheme.labelLarge),
           const FormGap.small(),
           AppChoiceChips<FeeOnConfirm>(
+            key: const ValueKey('fee-on-confirm-choice'),
             choices: [
               for (final c in FeeOnConfirm.values)
                 AppChoice(

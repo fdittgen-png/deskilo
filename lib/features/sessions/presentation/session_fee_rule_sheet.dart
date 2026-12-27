@@ -90,6 +90,7 @@ Future<bool> showSessionFeeRuleSheet(BuildContext context, FeeRuleTarget target,
         if (target.supplierId case final supplier?) ...[
           const FormGap(),
           FeeOnConfirmField(
+            key: const ValueKey('fee-rule-on-confirm'),
             workspaceId: target.workspaceId,
             supplierId: supplier,
             edit: edit.onConfirm,
