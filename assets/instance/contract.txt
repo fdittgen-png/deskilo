@@ -712,7 +712,7 @@ constraint closure_days.closure_days_workspace_id_day_key UNIQUE (workspace_id, 
 constraint closure_days.closure_days_workspace_id_fkey FOREIGN KEY (workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE
 constraint closure_days.system_columns_order CHECK ((modified_datetime >= created_datetime))
 constraint closure_days.system_company_present CHECK ((company_id IS NOT NULL))
-constraint command_request.command_request_command_check CHECK ((command = ANY (ARRAY['sell_credit'::text, 'buy_package'::text, 'submit_expense'::text, 'distribute_expense'::text, 'billing_customer_create'::text, 'former_member_stays_customer'::text, 'billing_customer_becomes_member'::text, 'space_rental_book'::text, 'service_charge'::text, 'move_reservation'::text, 'withdraw_event'::text, 'stuck_decisions'::text, 'absence_request'::text, 'absence_withdraw'::text, 'absence_report'::text, 'absence_extend'::text, 'absence_return'::text, 'take_on_stage'::text, 'project_create'::text, 'project_milestone'::text, 'project_add'::text, 'project_convert'::text, 'project_invoice'::text])))
+constraint command_request.command_request_command_check CHECK ((command = ANY (ARRAY['sell_credit'::text, 'buy_package'::text, 'submit_expense'::text, 'distribute_expense'::text, 'billing_customer_create'::text, 'former_member_stays_customer'::text, 'billing_customer_becomes_member'::text, 'space_rental_book'::text, 'service_charge'::text, 'move_reservation'::text, 'withdraw_event'::text, 'stuck_decisions'::text, 'absence_request'::text, 'absence_withdraw'::text, 'absence_report'::text, 'absence_extend'::text, 'absence_return'::text, 'take_on_stage'::text, 'project_create'::text, 'request_member_status_change'::text, 'project_milestone'::text, 'project_add'::text, 'project_convert'::text, 'project_invoice'::text])))
 constraint command_request.command_request_pkey PRIMARY KEY (workspace_id, request_id)
 constraint command_request.command_request_workspace_id_fkey FOREIGN KEY (workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE
 constraint command_request.system_columns_order CHECK ((modified_datetime >= created_datetime))
@@ -6732,7 +6732,7 @@ routine public.mcp_op_preview_setup_levels(c mcp_call_context, p_args jsonb) -> 
 routine public.mcp_op_rate_place(c mcp_call_context, p_args jsonb) -> jsonb | function | definer | volatile | exec:service_role | body:08cc81c40eb4
 routine public.mcp_op_request_invoice_issue(c mcp_call_context, p_args jsonb) -> jsonb | function | definer | volatile | exec:service_role | body:6a36e6f379d8
 routine public.mcp_op_request_invoice_void(c mcp_call_context, p_args jsonb) -> jsonb | function | definer | volatile | exec:service_role | body:833a1cbda4d3
-routine public.mcp_op_request_member_status_change(c mcp_call_context, p_args jsonb) -> jsonb | function | definer | volatile | exec:service_role | body:c35f353b4365
+routine public.mcp_op_request_member_status_change(c mcp_call_context, p_args jsonb) -> jsonb | function | definer | volatile | exec:service_role | body:f129a764db5e
 routine public.mcp_op_request_refund(c mcp_call_context, p_args jsonb) -> jsonb | function | definer | volatile | exec:service_role | body:41996ec105cf
 routine public.mcp_op_request_reservation_deletion(c mcp_call_context, p_args jsonb) -> jsonb | function | definer | volatile | exec:service_role | body:91f33a871cd9
 routine public.mcp_op_request_subscription_change(c mcp_call_context, p_args jsonb) -> jsonb | function | definer | volatile | exec:service_role | body:ac638c874781
@@ -7495,7 +7495,7 @@ routine public.request_invoice_writeoff(p_invoice_id uuid, p_reason text) -> uui
 routine public.request_matrix_change(p_workspace_id uuid, p_role text, p_permissions text[]) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:fc1a0b536b7c
 routine public.request_matrix_permission(p_workspace_id uuid, p_role text, p_permission text, p_enabled boolean) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:bac4426e1241
 routine public.request_mcp_eligibility() -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:5499a8467624
-routine public.request_member_status_change(p_member_id uuid, p_status text) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:35f706b8c0f1
+routine public.request_member_status_change(p_member_id uuid, p_status text, p_request_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:4f792045601e
 routine public.request_party_link_v1(p_workspace_id uuid, p_kind text, p_subject_id uuid, p_code text, p_request_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:8c7718e2203d
 routine public.request_payment_term_profile_change(p_member_id uuid, p_profile_id uuid, p_reason text) -> uuid | function | definer | volatile | exec:authenticated,service_role | body:de847b125f8e
 routine public.request_payment_terms_change(p_member_id uuid, p_terms jsonb, p_reason text) -> uuid | function | definer | volatile | exec:authenticated,service_role | body:249183678dba
@@ -8502,7 +8502,7 @@ routine public.take_on_hold(p_kind text, p_ids uuid[]) -> void | function | defi
 routine public.take_on_in_use(p_batch take_on_batches, p_rows uuid[]) -> jsonb | function | definer | stable | exec:service_role | body:d2cdf3b5fec7
 routine public.take_on_item(p_workspace uuid, p_text text, OUT item_id uuid, OUT variant_id uuid) -> record | function | definer | stable | exec:service_role | body:f8170cd03f15
 routine public.take_on_known(p_batch take_on_batches, p_rows uuid[]) -> void | function | definer | volatile | exec:service_role | body:44a95a234e36
-routine public.take_on_lines_v1(p_workspace uuid, p_batch uuid, p_filter text, p_after integer, p_limit integer) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:d14685635a23
+routine public.take_on_lines_v1(p_workspace uuid, p_batch uuid, p_filter text, p_after integer, p_limit integer) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:d895a3693e7a
 routine public.take_on_marked_lines(p_batch uuid) -> SETOF integer | function | definer | stable | exec:service_role | body:bd8187389c18
 routine public.take_on_may(p_workspace uuid, p_kind text) -> boolean | function | definer | stable | exec:authenticated,service_role | body:a8367255d542
 routine public.take_on_money_digits(p_workspace uuid) -> integer | function | definer | stable | exec:service_role | body:f55f3507480d
