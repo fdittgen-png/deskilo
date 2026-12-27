@@ -3,7 +3,7 @@
 -- was achieved or, where the customer accepts it, when they did. Hours under such a price are not invoiced beside it. Every refusal
 -- stands beside the call that is answered. Rolled back.
 begin;
-select plan(0);
+select plan(154);
 
 create function pg_temp.u(n int) returns uuid language sql immutable as $$
   select ('00000000-0000-4000-8000-1437' || lpad(n::text, 8, '0'))::uuid;
@@ -155,9 +155,8 @@ select is(pg_temp.does(1, 'reopen', 511), 'DKG11 {"field": "id", "state": "in_re
 select is(pg_temp.does(1, 'save', 511, '{"amount": 5}'), 'DKG11 {"field": "amount", "reason": "line_in_review"}', 'nor its price changed');
 select is(pg_temp.does(1, 'save', 511, '{"needs_acceptance": true}'), 'DKG11 {"field": "amount", "reason": "line_in_review"}', 'nor whether it is accepted');
 select is(pg_temp.does(1, 'save', 511, '{"title": "Workshop B", "weight": 3, "due": "2026-05-01"}'), '{"revision": 6}', 'title, weight and day may');
-do $$ begin alter table public.standalone_invoice_drafts disable trigger user;
-  update public.standalone_invoice_drafts set status = 'issued' where id = (select (a ->> 'draft_id')::uuid from made);
-  alter table public.standalone_invoice_drafts enable trigger user; end $$;
+do $$ begin perform pg_temp.act_as(1); perform public.issue_standalone_invoice_v1(d.workspace_id, d.id, d.revision, gen_random_uuid())
+  from public.standalone_invoice_drafts d where d.id = (select (a ->> 'draft_id')::uuid from made); end $$;
 select is(pg_temp.does(1, 'reopen', 511), 'DKG11 {"field": "id", "state": "invoiced", "reason": "not_ready"}', 'after the issue it stays achieved');
 select is(pg_temp.does(1, 'save', 511, '{"amount": null}'), 'DKG11 {"field": "amount", "reason": "line_invoiced"}', 'and its price stays');
 
@@ -231,7 +230,7 @@ select is(pg_temp.fresh(541, 406, 1, more), 'DKG11 ' || wants, who) from (values
   (9, '{"amount": 99999999999}', '{"field": "amount", "reason": "too_large"}', 'that a line can hold'),
   (10, '{"due": "2026-01-04"}', '{"field": "day", "reason": "outside_project"}', 'a day inside the project'),
   (11, jsonb_build_object('project', pg_temp.u(499)), '{"field": "project", "reason": "unknown"}', 'a project that exists')) x(o, more, wants, who) order by o;
-select is(pg_temp.fresh(541, 406, 1, '{"amount": 10}') || pg_temp.fresh(541, 406, 1, '{"amount": 10, "expected_revision": null}'), '{"revision": 1}{"replayed": true}', 'saved twice is one milestone');
+select is(pg_temp.fresh(541, 406, 1, '{"amount": 10, "expected_revision": null}') || pg_temp.fresh(541, 406, 1, '{"amount": 10, "expected_revision": null}'), '{"revision": 1}{"replayed": true}', 'saved twice is one milestone');
 select is(pg_temp.fresh(541, 406, 2, '{"expected_revision": null}'), 'DKG30 this request id already holds another request', 'its id with other content');
 select is(pg_temp.does(1, 'save', 541, '{"title": "Mine"}') || pg_temp.does(2, 'save', 541, '{"title": "Theirs", "expected_revision": 1}'), '{"revision": 2}DK409 {"reason": "milestone_changed"}', 'two people edit one: the second is told');
 select is((select title || ' ' || revision from public.project_milestones where id = pg_temp.u(541)), 'Mine 2', 'and nothing is merged');

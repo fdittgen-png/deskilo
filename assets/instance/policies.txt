@@ -608,6 +608,10 @@ public.profiles.profiles_select
 public.profiles.profiles_update
 public.project_entries.mcp_delegated_deny
 public.project_entries.project_entries_select
+public.project_milestone_changes.mcp_delegated_deny
+public.project_milestone_changes.project_milestone_changes_select
+public.project_milestones.mcp_delegated_deny
+public.project_milestones.project_milestones_select
 public.project_task_links.mcp_delegated_deny
 public.project_task_links.project_task_links_select
 public.project_tasks.mcp_delegated_deny

@@ -710,7 +710,7 @@ constraint closure_days.closure_days_workspace_id_day_key UNIQUE (workspace_id, 
 constraint closure_days.closure_days_workspace_id_fkey FOREIGN KEY (workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE
 constraint closure_days.system_columns_order CHECK ((modified_datetime >= created_datetime))
 constraint closure_days.system_company_present CHECK ((company_id IS NOT NULL))
-constraint command_request.command_request_command_check CHECK ((command = ANY (ARRAY['sell_credit'::text, 'buy_package'::text, 'submit_expense'::text, 'distribute_expense'::text, 'billing_customer_create'::text, 'billing_customer_becomes_member'::text, 'space_rental_book'::text, 'service_charge'::text, 'move_reservation'::text, 'withdraw_event'::text, 'stuck_decisions'::text, 'absence_request'::text, 'absence_withdraw'::text, 'absence_report'::text, 'absence_extend'::text, 'absence_return'::text, 'take_on_stage'::text, 'project_create'::text, 'project_add'::text, 'project_convert'::text, 'project_invoice'::text])))
+constraint command_request.command_request_command_check CHECK ((command = ANY (ARRAY['sell_credit'::text, 'buy_package'::text, 'submit_expense'::text, 'distribute_expense'::text, 'billing_customer_create'::text, 'billing_customer_becomes_member'::text, 'space_rental_book'::text, 'service_charge'::text, 'move_reservation'::text, 'withdraw_event'::text, 'stuck_decisions'::text, 'absence_request'::text, 'absence_withdraw'::text, 'absence_report'::text, 'absence_extend'::text, 'absence_return'::text, 'take_on_stage'::text, 'project_create'::text, 'project_milestone'::text, 'project_add'::text, 'project_convert'::text, 'project_invoice'::text])))
 constraint command_request.command_request_pkey PRIMARY KEY (workspace_id, request_id)
 constraint command_request.command_request_workspace_id_fkey FOREIGN KEY (workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE
 constraint command_request.system_columns_order CHECK ((modified_datetime >= created_datetime))
@@ -2745,6 +2745,7 @@ constraint project_entries.project_entries_invoice_fkey FOREIGN KEY (invoice) RE
 constraint project_entries.project_entries_item_variant_fkey FOREIGN KEY (item, variant) REFERENCES item_variants(item_id, id)
 constraint project_entries.project_entries_kind_check CHECK ((kind = ANY (ARRAY['Time'::text, 'Sale'::text, 'Purchase'::text, 'Event'::text, 'Partner'::text])))
 constraint project_entries.project_entries_label_check CHECK (((length(TRIM(BOTH FROM label)) >= 1) AND (length(TRIM(BOTH FROM label)) <= 180)))
+constraint project_entries.project_entries_milestone FOREIGN KEY (workspace_id, project, milestone) REFERENCES project_milestones(workspace_id, project, id)
 constraint project_entries.project_entries_minutes_check CHECK (((minutes >= 1) AND (minutes <= 525600)))
 constraint project_entries.project_entries_no_cost CHECK (((kind <> ALL (ARRAY['Partner'::text, 'Event'::text])) OR (cost_net IS NULL)))
 constraint project_entries.project_entries_no_worker CHECK (((kind <> ALL (ARRAY['Sale'::text, 'Purchase'::text])) OR (worker IS NULL)))
@@ -2770,6 +2771,24 @@ constraint project_entries.project_entries_workspace_id_project_fkey FOREIGN KEY
 constraint project_entries.project_entries_workspace_id_worker_fkey FOREIGN KEY (workspace_id, worker) REFERENCES members(workspace_id, id)
 constraint project_entries.system_columns_order CHECK ((modified_datetime >= created_datetime))
 constraint project_entries.system_company_present CHECK ((company_id IS NOT NULL))
+constraint project_milestone_changes.project_milestone_changes_pkey PRIMARY KEY (milestone, revision)
+constraint project_milestone_changes.project_milestone_changes_workspace_id_milestone_fkey FOREIGN KEY (workspace_id, milestone) REFERENCES project_milestones(workspace_id, id) ON DELETE CASCADE
+constraint project_milestone_changes.system_columns_order CHECK ((modified_datetime >= created_datetime))
+constraint project_milestone_changes.system_company_present CHECK ((company_id IS NOT NULL))
+constraint project_milestones.project_milestones_accepted_by_check CHECK (((length(TRIM(BOTH FROM accepted_by)) >= 1) AND (length(TRIM(BOTH FROM accepted_by)) <= 180)))
+constraint project_milestones.project_milestones_accepted_reference_check CHECK (((length(TRIM(BOTH FROM accepted_reference)) >= 1) AND (length(TRIM(BOTH FROM accepted_reference)) <= 180)))
+constraint project_milestones.project_milestones_amount_check CHECK ((amount > (0)::numeric))
+constraint project_milestones.project_milestones_check CHECK ((accepted_on >= achieved_on))
+constraint project_milestones.project_milestones_check1 CHECK (((accepted_on IS NULL) OR (achieved_on IS NOT NULL)))
+constraint project_milestones.project_milestones_check2 CHECK (((accepted_on IS NOT NULL) OR ((accepted_by IS NULL) AND (accepted_reference IS NULL))))
+constraint project_milestones.project_milestones_pkey PRIMARY KEY (id)
+constraint project_milestones.project_milestones_title_check CHECK (((length(TRIM(BOTH FROM title)) >= 1) AND (length(TRIM(BOTH FROM title)) <= 180)))
+constraint project_milestones.project_milestones_weight_check CHECK (((weight >= 1) AND (weight <= 1000)))
+constraint project_milestones.project_milestones_workspace_id_id_key UNIQUE (workspace_id, id)
+constraint project_milestones.project_milestones_workspace_id_project_fkey FOREIGN KEY (workspace_id, project) REFERENCES freelance_projects(workspace_id, id) ON DELETE CASCADE
+constraint project_milestones.project_milestones_workspace_id_project_id_key UNIQUE (workspace_id, project, id)
+constraint project_milestones.system_columns_order CHECK ((modified_datetime >= created_datetime))
+constraint project_milestones.system_company_present CHECK ((company_id IS NOT NULL))
 constraint project_task_links.project_task_links_check CHECK ((from_task <> to_task))
 constraint project_task_links.project_task_links_kind_check CHECK ((kind = ANY (ARRAY['finish_start'::text, 'start_start'::text, 'finish_finish'::text, 'start_finish'::text])))
 constraint project_task_links.project_task_links_lag_check CHECK (((lag >= '-2000'::integer) AND (lag <= 2000)))
@@ -6045,7 +6064,7 @@ routine public.feature_flags_without_marks(p_flags jsonb) -> jsonb | function | 
 routine public.feature_flags_write(p_workspace uuid, p_flags jsonb, p_expected jsonb, p_source jsonb, p_request uuid, p_replace boolean) -> jsonb | function | definer | volatile | exec:service_role | body:bcc32e888e5b
 routine public.feature_operation_allowed(p_workspace uuid, p_feature text, p_operation text) -> boolean | function | definer | stable | exec:service_role | body:084f4cf0e3a0
 routine public.feature_raw(p_flags jsonb, p_key text) -> boolean | function | invoker | stable | exec:authenticated,service_role | body:28ff5ae0b4f0
-routine public.feature_record_sources() -> TABLE(feature_key text, table_name text, only_rows text) | function | invoker | immutable | exec:service_role | body:3d7615586c65
+routine public.feature_record_sources() -> TABLE(feature_key text, table_name text, only_rows text) | function | invoker | immutable | exec:service_role | body:81697cf76c78
 routine public.feature_records_v1(p_workspace uuid, p_keys text[]) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:2954ad77697c
 routine public.feature_registry() -> jsonb | function | invoker | stable | exec:authenticated,service_role | body:a2ebf4ded95e
 routine public.feature_registry_countries_repair() -> integer | function | invoker | volatile | exec:service_role | body:f7111a2ee3bd
@@ -7027,7 +7046,7 @@ routine public.profile_row_readable(p_subject uuid) -> boolean | function | defi
 routine public.profiles_auth_locale() -> trigger | function | definer | volatile | exec:service_role | body:7875a9bd8362
 routine public.profiles_default_workspace_ref() -> trigger | function | definer | volatile | exec:service_role | body:8ca04a9d8556
 routine public.project_bill_line(title text, e project_entries) -> jsonb | function | invoker | stable | exec:service_role | body:907daaee8bc7
-routine public.project_book_part(w uuid, op text, data jsonb) -> jsonb | function | invoker | stable | exec:service_role | body:b7e085de58b3
+routine public.project_book_part(w uuid, op text, data jsonb) -> jsonb | function | invoker | stable | exec:service_role | body:83d7462ded90
 routine public.project_book_readable_by(p_member_id uuid) -> boolean | function | definer | stable | exec:service_role | body:710349739b5f
 routine public.project_booking_times(w uuid, data jsonb) -> jsonb | function | invoker | stable | exec:service_role | body:d1374ff52ba4
 routine public.project_documents(w uuid, project uuid) -> jsonb | function | invoker | stable | exec:service_role | body:b728acf7fa2a
@@ -7035,11 +7054,24 @@ routine public.project_draft_answer(w uuid, draft uuid) -> jsonb | function | in
 routine public.project_entry_booking(w uuid, booking uuid, at_time timestamp with time zone, minutes integer) -> jsonb | function | invoker | stable | exec:service_role | body:bad4cd730a64
 routine public.project_entry_state(w uuid, only_project uuid) -> TABLE(entry uuid, state text) | function | invoker | stable | exec:service_role | body:aa81f20bc54d
 routine public.project_fields_check(w uuid, op text, data jsonb) -> void | function | invoker | stable | exec:service_role | body:cb42a683e660
-routine public.project_invoice_entries(w uuid, op text, data jsonb, p freelance_projects, buys boolean) -> jsonb | function | invoker | volatile | exec:service_role | body:a4eea78c4972
+routine public.project_invoice_entries(w uuid, op text, data jsonb, p freelance_projects, buys boolean) -> jsonb | function | invoker | volatile | exec:service_role | body:370a6237987c
 routine public.project_member_time(w uuid, op text, data jsonb) -> jsonb | function | invoker | volatile | exec:service_role | body:35f674e8bb58
-routine public.project_overview(w uuid, project uuid) -> jsonb | function | invoker | stable | exec:service_role | body:b471d77c57ac
-routine public.project_schedule_v1(w uuid, op text, data jsonb) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:44957ec638fa
-routine public.project_work_v1(w uuid, op text, data jsonb) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:52228dbf1ec6
+routine public.project_milestone_bills(m project_milestones, kind text, extra boolean) -> boolean | function | invoker | immutable | exec:service_role | body:dce4c5d6789e
+routine public.project_milestone_changes_kept() -> trigger | function | invoker | volatile | exec:service_role | body:d2c1e5b0e524
+routine public.project_milestone_check(w uuid, data jsonb) -> void | function | invoker | stable | exec:service_role | body:ce23c32caaee
+routine public.project_milestone_figures(w uuid, only_project uuid) -> jsonb | function | invoker | stable | exec:service_role | body:0ffbcd4a8047
+routine public.project_milestone_line(m project_milestones, p freelance_projects) -> void | function | invoker | volatile | exec:service_role | body:fdc4594324a1
+routine public.project_milestone_line_id(milestone uuid) -> uuid | function | invoker | immutable | exec:service_role | body:be39a09b236d
+routine public.project_milestone_line_kept(e project_entries) -> void | function | invoker | immutable | exec:service_role | body:776ed9c853ef
+routine public.project_milestone_list(w uuid, only_project uuid) -> jsonb | function | invoker | stable | exec:service_role | body:3dbd10ee44d9
+routine public.project_milestone_named(w uuid, only_project uuid, named uuid) -> project_milestones | function | invoker | stable | exec:service_role | body:ad0afe0b30b1
+routine public.project_milestone_state(m project_milestones) -> text | function | invoker | immutable | exec:service_role | body:9305ace5c2bc
+routine public.project_milestone_v1(w uuid, op text, data jsonb) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:6d58bb21d8cf
+routine public.project_milestones_on(w uuid) -> void | function | invoker | stable | exec:service_role | body:90a9e901ed34
+routine public.project_overview(w uuid, project uuid) -> jsonb | function | invoker | stable | exec:service_role | body:d5885c7fd7cb
+routine public.project_schedule_v1(w uuid, op text, data jsonb) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:52c0ea5daab5
+routine public.project_set_milestone(w uuid, data jsonb, buys boolean) -> jsonb | function | invoker | volatile | exec:service_role | body:39532c415177
+routine public.project_work_v1(w uuid, op text, data jsonb) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:82e859e04221
 routine public.propose_counterpart_v1(p_workspace_id uuid, p_kind text, p_document_id uuid, p_partner_id uuid, p_revision integer, p_request_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:c0d6fab8a29a
 routine public.propose_price_negotiation(p_member_id uuid, p_fee_cents integer, p_overage_fee_cents integer, p_discount_percent numeric, p_note text, p_valid_from date, p_subscription_pct integer, p_items jsonb) -> uuid | function | definer | volatile | exec:authenticated,service_role | body:a0edc643602e
 routine public.protect_enrolled_installation() -> trigger | function | invoker | volatile | exec: | body:1bfa66ade934
@@ -9142,6 +9174,9 @@ trigger profiles.public_person_card_on_name CREATE TRIGGER public_person_card_on
 trigger profiles.refresh_public_profile CREATE TRIGGER refresh_public_profile AFTER UPDATE OF display_name ON public.profiles FOR EACH ROW EXECUTE FUNCTION refresh_public_profile_cards()
 trigger profiles.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.profiles FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger project_entries.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.project_entries FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
+trigger project_milestone_changes.project_milestone_changes_kept CREATE TRIGGER project_milestone_changes_kept BEFORE DELETE OR UPDATE ON public.project_milestone_changes FOR EACH ROW EXECUTE FUNCTION project_milestone_changes_kept()
+trigger project_milestone_changes.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.project_milestone_changes FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
+trigger project_milestones.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.project_milestones FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger project_task_links.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.project_task_links FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger project_tasks.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.project_tasks FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger provenance_envelopes.provenance_envelopes_immutable CREATE TRIGGER provenance_envelopes_immutable BEFORE DELETE OR UPDATE ON public.provenance_envelopes FOR EACH ROW EXECUTE FUNCTION provenance_envelopes_immutable()
