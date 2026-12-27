@@ -796,7 +796,7 @@ begin
       || coalesce((select jsonb_agg(s order by ord)$n$)
     ) v(fn, pattern, new) loop
     v_def := pg_temp.place_replace(pg_get_functiondef(('public.' || v_p.fn)::regprocedure), v_p.pattern, v_p.new);
-    if v_def is null then raise exception '1464: the place in % is not there exactly once', v_p.fn using errcode = 'DKG11'; end if;
+    if v_def is null then raise exception '1462: the place in % is not there exactly once', v_p.fn using errcode = 'DKG11'; end if;
     execute v_def;
   end loop;
 end
@@ -907,4 +907,4 @@ insert into public.template_field_entries (field_id, entry) values
 on conflict (field_id) do update set entry = excluded.entry;
 -- END TEMPLATE FIELD ROWS
 
-select public.set_deskilo_schema_version(1464);
+select public.set_deskilo_schema_version(1462);
