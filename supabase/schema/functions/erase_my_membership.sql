@@ -21,12 +21,7 @@ begin
   end if;
   update public.reservations set status = 'cancelled'
    where member_id = v_me.id and status in ('reserved', 'checked_in');
-  delete from public.member_notes where from_member_id = v_me.id;
-  perform public.customer_addresses_erase(p_workspace_id, v_me.id);
-  perform public.take_on_values_erase(p_workspace_id, v_me.id);
-  perform public.member_absences_erase(p_workspace_id, v_me.id);
-  perform public.client_records_erase(p_workspace_id, v_me.id);
-  perform public.employee_bank_erase(p_workspace_id, v_me.id);
+  perform public.member_records_erase(p_workspace_id, v_me.id);
   -- #1912 — the answers this member gave to the workspace's own
   -- questions. Every one is personal (`field_answer_is_personal`); only
   -- a documented retention hold keeps one, stamped with its basis and
@@ -38,15 +33,15 @@ begin
     from public.workspace_field_retention_holds h
    where h.definition_id = v.definition_id
      and h.workspace_id = v.workspace_id
-     and v.member_id = v_me.id
+     and v.member_id = any (public.member_records(v_me.id))
      and v.held_until is null;
   delete from public.workspace_field_value_options vo
    using public.workspace_field_values v
-   where vo.value_id = v.id and v.member_id = v_me.id
+   where vo.value_id = v.id and v.member_id = any (public.member_records(v_me.id))
      and public.field_answer_is_personal(v.member_id)
      and v.held_until is null;
   delete from public.workspace_field_values v
-   where v.member_id = v_me.id
+   where v.member_id = any (public.member_records(v_me.id))
      and public.field_answer_is_personal(v.member_id)
      and v.held_until is null;
   -- #3858: nothing scheduled for an erased membership fires

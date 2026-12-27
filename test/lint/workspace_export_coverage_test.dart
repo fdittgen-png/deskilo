@@ -766,6 +766,8 @@ const Map<String, Set<String>> _notExportedColumns = {
     // the group a billing customer is sorted into: this installation's own row, named by its id; the groups themselves
     // are exported whole
     'customer_group_id',
+    // which record this one was joined into: the joinings are exported whole, with both records
+    'joined_into',
   },
   'services': {
     // Who changed which value last and when, as account ids of this installation: a stamp like the row's own system

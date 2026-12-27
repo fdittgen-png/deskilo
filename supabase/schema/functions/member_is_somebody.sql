@@ -6,5 +6,6 @@ CREATE OR REPLACE FUNCTION public.member_is_somebody(p_member members)
  STABLE SECURITY DEFINER
  SET search_path TO 'public'
 AS $function$
-  select not p_member.is_kiosk and not (p_member.status in ('exited', 'pending') and public.member_erased(p_member.id))
+  select not p_member.is_kiosk and p_member.joined_into is null
+         and not (p_member.status in ('exited', 'pending') and public.member_erased(p_member.id))
 $function$

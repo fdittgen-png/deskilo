@@ -60,7 +60,7 @@ begin
     -- only this member's invoices of this business: nobody waits on, or
     -- holds, another's rows.
     perform 1 from public.invoices i
-     where i.id = any (v_claim) and i.workspace_id = p_workspace_id and i.member_id = p_member_id
+     where i.id = any (v_claim) and i.workspace_id = p_workspace_id and public.member_pays_for(p_member_id, i.member_id)
      order by i.id for update;
     -- #3556 — the payment's currency, as it stands at declaration: the
     -- approval applies by this one.

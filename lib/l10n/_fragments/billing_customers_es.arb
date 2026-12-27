@@ -70,5 +70,10 @@
   "billingCustomerMemberAlready": "Este cliente ya es miembro o ya no es uno de los suyos. La ficha se ha leído de nuevo.",
   "billingCustomerMemberIs": "Este cliente es miembro. Sus facturas conservan la dirección de esta ficha.",
   "billingCustomerMemberPage": "Abrir la página del miembro",
-  "billingCustomerMemberPageFailed": "El cliente ya es miembro, pero no se pudo abrir su página. Ábrala desde esta ficha."
+  "billingCustomerMemberPageFailed": "El cliente ya es miembro, pero no se pudo abrir su página. Ábrala desde esta ficha.",
+  "recordsJoinRefused": "Estas dos fichas no se pueden unir.",
+  "recordsJoinChanged": "Una de las dos fichas ha cambiado entretanto. Vuelva a abrir la vista previa y compruébela.",
+  "recordsJoinUsed": "Esta unión ya no se puede deshacer: algo que se trasladó se ha usado o modificado desde entonces.",
+  "recordsJoinOwnRecord": "Tiene que hacerlo otra persona: una de estas fichas es la suya.",
+  "recordsJoinDetailsNotSeen": "Algunos datos de estas fichas no se le muestran. Tiene que compararlos alguien que pueda leerlos."
 }

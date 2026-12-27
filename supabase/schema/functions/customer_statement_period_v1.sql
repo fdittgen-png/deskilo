@@ -44,21 +44,21 @@ begin
   select array_agg(x order by x) into v_instants from (
     select distinct x from (
       select i.issued_at from public.invoices i
-       where i.workspace_id = p_workspace_id and i.member_id = p_member_id
+       where i.workspace_id = p_workspace_id and i.member_id = any (public.member_records(p_member_id))
       union all
       select i.voided_at from public.invoices i
-       where i.workspace_id = p_workspace_id and i.member_id = p_member_id
+       where i.workspace_id = p_workspace_id and i.member_id = any (public.member_records(p_member_id))
       union all
       select le.created_at from public.ledger_entries le
-       where le.workspace_id = p_workspace_id and le.member_id = p_member_id and le.kind = 'credit'
+       where le.workspace_id = p_workspace_id and le.member_id = any (public.member_records(p_member_id)) and le.kind = 'credit'
       union all
       select cm.created_datetime from public.ledger_credit_moves cm
-       where cm.workspace_id = p_workspace_id and cm.from_member_id = p_member_id
+       where cm.workspace_id = p_workspace_id and cm.from_member_id = any (public.member_records(p_member_id))
       union all
       select h.at from public.invoice_match_history h
        where h.workspace_id = p_workspace_id
          and h.invoice_id in (select i.id from public.invoices i
-                               where i.workspace_id = p_workspace_id and i.member_id = p_member_id)
+                               where i.workspace_id = p_workspace_id and i.member_id = any (public.member_records(p_member_id)))
     ) s(x)
     where x >= v_a and x < v_b
     order by 1

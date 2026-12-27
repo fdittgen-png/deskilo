@@ -18,7 +18,7 @@ begin
   if exists (select 1 from unnest(p_ids) x
               where not exists (select 1 from public.invoices i
                                  where i.id = x and i.workspace_id = p_workspace
-                                   and i.member_id = p_member)) then
+                                   and public.member_pays_for(p_member, i.member_id))) then
     raise exception 'an invoice of this payment is not one of yours to pay' using errcode = 'DKC02';
   end if;
   if exists (select 1 from public.invoices i
