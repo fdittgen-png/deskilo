@@ -134,6 +134,7 @@ class _WhatsappHandoverSheetState extends ConsumerState<WhatsappHandoverSheet> {
           const SizedBox(height: AppSpacing.md),
           if (most > 0)
             AppChoiceChips<int>(
+              key: const ValueKey('whatsapp-handover-count'),
               choices: [
                 for (final n in {0, 1, most})
                   AppChoice(value: n, label: l10n.whatsappHandoverCount(n), key: ValueKey('whatsapp-handover-count-$n')),

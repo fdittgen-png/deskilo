@@ -7951,6 +7951,7 @@ const Set<String> uiKeys = {
   'whatsapp-handover',
   'whatsapp-handover-copy-number',
   'whatsapp-handover-copy-text',
+  'whatsapp-handover-count',
   'whatsapp-handover-failed',
   'whatsapp-handover-filmed',
   'whatsapp-handover-left',
