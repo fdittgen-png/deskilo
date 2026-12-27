@@ -32,8 +32,13 @@ void main() {
   test('a member is linked to one practitioner, over the revision read, and the link is taken back', () async {
     final demo = await _open();
     final repo = demo.container.read(sessionResourceRepositoryProvider);
-    final one = await repo.savePractitioner(demo.workspaceId, const PractitionerDraft(displayName: 'Rosa Lind'));
-    final other = await repo.savePractitioner(demo.workspaceId, const PractitionerDraft(displayName: 'Jon Eck'));
+    Future<SessionPractitioner> added(String name) async {
+      final id = await repo.savePractitioner(demo.workspaceId, PractitionerDraft(displayName: name));
+      return (await repo.practitioners(demo.workspaceId)).singleWhere((p) => p.id == id);
+    }
+
+    final one = await added('Rosa Lind');
+    final other = await added('Jon Eck');
     Future<PractitionerAccount> link(SessionPractitioner p, String? member, int revision) =>
         repo.setPractitionerAccount(demo.workspaceId, p.id, memberId: member, expectedRevision: revision);
 

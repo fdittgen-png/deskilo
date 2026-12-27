@@ -8,10 +8,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/navigation/list_detail_route.dart';
+import '../../../../core/navigation/routes.dart';
 import '../../../../core/parties/party_values.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../domain/billing_customer.dart';
 import '../../domain/business_link.dart' show NewLinkedRecordKind;
+import '../../domain/supplier_party_link.dart';
 import '../../providers/supplier_providers.dart';
 import '../invoice_actions.dart' show workspaceTaxReference;
 import '../screens/money_view_data.dart';
@@ -39,7 +42,11 @@ class NewSupplierFlow {
 
   /// Opens the form and gives the id of the supplier that was made, or of the one already there that the form met; null
   /// when the form was left.
-  Future<String?> add(BuildContext context, {SupplierStart? start}) async {
+  Future<String?> add(BuildContext context) async => (await _ask(context, null))?.id;
+
+  /// Opens the form filled in with [start] and gives the id of the supplier, and whether it was made now or was here
+  /// already; null when the form was left.
+  Future<({String id, bool made})?> _ask(BuildContext context, SupplierStart? start) async {
     final reference = workspaceTaxReference(_ref);
     if (reference == null) {
       AppSnack.error(context, context.l10n.workspaceTaxContextNotReady);
@@ -63,17 +70,18 @@ class NewSupplierFlow {
       case null:
         return null;
       case SupplierDialogOpenExisting(:final supplier):
-        return supplier.id;
+        return (id: supplier.id, made: false);
       case SupplierDialogLinked(:final record):
         byCode.tell(context, record);
-        return _read(record.recordId);
+        return (id: await _read(record.recordId), made: true);
       case SupplierDialogSaved(:final id):
-        return _read(id);
+        return (id: await _read(id), made: true);
     }
   }
 
   /// Opens the form for the person [personId], called [name], filled in with their billing [details] where the reader has
-  /// them, and links the supplier to the person. A link that failed is said and can be tried again; the supplier stays.
+  /// them, and links the supplier it made to the person. A link that failed is said and can be tried again; the supplier
+  /// stays. One that was here already is opened instead.
   Future<void> addForPerson(
     BuildContext context, {
     required String personId,
@@ -81,9 +89,9 @@ class NewSupplierFlow {
     BillingPartyDraft? details,
   }) async {
     final d = details;
-    final id = await add(
+    final asked = await _ask(
       context,
-      start: (
+      (
         party: d == null
             ? PartyValues(name: name, address: PartyValues.startingIn(MoneyViewData.homeCountry(_ref)).address)
             : PartyValues(
@@ -100,16 +108,19 @@ class NewSupplierFlow {
         contact: d == null ? '' : [d.email, d.phone].where((v) => v.trim().isNotEmpty).firstOrNull ?? '',
       ),
     );
-    if (id == null || !context.mounted) return;
-    await _link(context, id, personId: personId, name: name);
+    if (asked == null || !context.mounted) return;
+    if (asked.made) return _link(context, asked.id, personId: personId, name: name);
+    // one that was here may be somebody else: its record says who it is, and lets the reader link it there
+    openRecordOver(context, '${Routes.moneySuppliers}/${Uri.encodeComponent(asked.id)}');
   }
 
   /// Links the supplier [id] to the person; when it does not go through, says so with the way to try again.
   Future<void> _link(BuildContext context, String id, {required String personId, required String name}) async {
-    final linked = await _ref.read(supplierCommandProvider).linkedToMember(id, personId);
+    final (:linked, :problem) = await _ref.read(supplierCommandProvider).linkNew(id, personId);
     if (!context.mounted) return;
     _ref.invalidate(supplierPartyMembersProvider(workspaceId));
     if (linked) return;
+    if (problem == SupplierPartyLinkProblem.changed) return AppSnack.error(context, context.l10n.supplierPartyChanged);
     AppSnack.error(
       context,
       context.l10n.personRoleSupplierNotLinked(name),

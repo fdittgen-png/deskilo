@@ -75,5 +75,14 @@
         "type": "String"
       }
     }
+  },
+  "personRoleTeacherOfAnother": "This teacher record belongs to another member. It was not linked to {name}, and nothing was changed.",
+  "@personRoleTeacherOfAnother": {
+    "description": "the form of a new teacher: the saved record was linked to another member meanwhile, so it is not linked to the person",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
   }
 }

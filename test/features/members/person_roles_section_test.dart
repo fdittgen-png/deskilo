@@ -5,15 +5,19 @@
 import 'package:deskilo/core/demo/data/demo_customer_to_member.dart';
 import 'package:deskilo/core/demo/data/fake_billing_customers.dart';
 import 'package:deskilo/core/demo/data/supplier_repository.dart';
+import 'package:deskilo/core/failure/app_failure.dart';
 import 'package:deskilo/features/members/domain/employment_overview.dart';
 import 'package:deskilo/features/members/presentation/screens/member_page.dart';
 import 'package:deskilo/features/members/providers/employment_providers.dart';
 import 'package:deskilo/features/money/providers/billing_customer_providers.dart';
 import 'package:deskilo/features/money/providers/supplier_providers.dart';
-import 'package:deskilo/features/sessions/providers/session_providers.dart';
+import 'package:deskilo/features/sessions/domain/session_resources.dart';
+import 'package:deskilo/features/sessions/providers/session_providers.dart' hide SessionPractitioner;
 import 'package:deskilo/features/workspace/domain/member.dart';
 import 'package:deskilo/features/workspace/domain/workspace_permission.dart';
 import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
+import 'package:deskilo/l10n/app_localizations_en.dart';
+import 'package:deskilo_accounting_interchange/deskilo_accounting_interchange.dart' show Supplier, SupplierDraft;
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -21,6 +25,7 @@ import '../../helpers/mock_providers.dart';
 import '../../helpers/pump_app.dart';
 import 'employment_kit.dart';
 
+final _en = AppLocalizationsEn();
 final _section = find.byKey(const ValueKey('person-roles'));
 
 /// The button that adds the role [name].
@@ -33,6 +38,50 @@ typedef _Stores = ({
   FakeSupplierRepository suppliers,
   FakeBillingCustomerRepository customers,
 });
+
+/// The teachers of a business where the link fails [failLinks] times, and where another manager links a new record to
+/// [takenBy] right after it was saved.
+class _Teachers extends InMemorySessionResources {
+  _Teachers({this.failLinks = 0, this.takenBy, List<SessionPractitioner> held = const []})
+    : super(offered: ((_, _) async => true), practitioners: {'ws-1': [...held]});
+
+  int failLinks;
+  final String? takenBy;
+
+  /// The records a link was asked for, in order.
+  final linked = <String>[];
+
+  @override
+  Future<String> savePractitioner(String workspaceId, PractitionerDraft draft, {String? id, int? expectedRevision}) async {
+    final saved = await super.savePractitioner(workspaceId, draft, id: id, expectedRevision: expectedRevision);
+    if (takenBy case final other?) {
+      await super.setPractitionerAccount(workspaceId, saved, memberId: other, expectedRevision: 1);
+    }
+    return saved;
+  }
+
+  @override
+  Future<PractitionerAccount> setPractitionerAccount(
+    String workspaceId,
+    String id, {
+    required String? memberId,
+    required int expectedRevision,
+  }) {
+    linked.add(id);
+    if (failLinks-- > 0) throw const TransportFailure('offline');
+    return super.setPractitionerAccount(workspaceId, id, memberId: memberId, expectedRevision: expectedRevision);
+  }
+}
+
+/// The suppliers of a business where another manager links a new one to Ben right after it was saved.
+class _TakenSuppliers extends FakeSupplierRepository {
+  @override
+  Future<String> save(String workspaceId, SupplierDraft draft) async {
+    final id = await super.save(workspaceId, draft);
+    partyMembers[id] = 'ben';
+    return id;
+  }
+}
 
 /// Anna, a member of the space.
 const _anna = Member(
@@ -61,6 +110,8 @@ Future<_Stores> _pump(
   Set<WorkspacePermission>? rights,
   Map<String, dynamic> flags = _allOn,
   List<SessionPractitioner> teachers = const [],
+  _Teachers? resources,
+  FakeSupplierRepository? suppliers,
   void Function(_Stores stores)? before,
   double width = 768,
 }) async {
@@ -73,8 +124,8 @@ Future<_Stores> _pump(
     ..memberNames = {'me': 'Flo', 'anna': 'Anna Berg'};
   final stores = (
     space: space,
-    teachers: InMemorySessionResources(offered: (_, _) async => true, practitioners: {'ws-1': [...teachers]}),
-    suppliers: FakeSupplierRepository(),
+    teachers: resources ?? _Teachers(held: teachers),
+    suppliers: suppliers ?? FakeSupplierRepository(),
     customers: FakeBillingCustomerRepository()..members = DemoCustomerToMember(space),
   );
   before?.call(stores);
@@ -114,6 +165,62 @@ void main() {
     expect((teacher.displayName, teacher.memberId), ('Anna Berg', 'anna'));
     expect(find.byKey(ValueKey('member-role-teacher-${teacher.id}')), findsOneWidget);
     expect(_add('teacher'), findsNothing, reason: 'a role that is there is not offered again');
+  });
+
+  group('the teacher just saved is the one that is linked', () {
+    final save = find.byKey(const ValueKey('session-practitioner-save'));
+
+    testWidgets('a teacher of the same name who is here already stays as they were', (tester) async {
+      const old = SessionPractitioner(id: 't-old', displayName: 'Anna Berg');
+      final stores = await _pump(tester, teachers: const [old]);
+      await _tap(tester, _add('teacher'));
+      await _tap(tester, save);
+      final all = await stores.teachers.practitioners('ws-1');
+      expect(all, hasLength(2));
+      expect(all.singleWhere((t) => t.id == 't-old').memberId, isNull);
+      expect(all.singleWhere((t) => t.id != 't-old').memberId, 'anna');
+    });
+
+    testWidgets('a link that failed is tried again for the same teacher, and no second one is made', (tester) async {
+      final teachers = _Teachers(failLinks: 1);
+      await _pump(tester, resources: teachers);
+      await _tap(tester, _add('teacher'));
+      await _tap(tester, save);
+      expect(find.text(_en.personRoleTeacherNotLinked('Anna Berg')), findsOneWidget);
+      await _tap(tester, save);
+      final made = (await teachers.practitioners('ws-1')).single;
+      expect(made.memberId, 'anna');
+      expect(teachers.linked, [made.id, made.id]);
+      expect(save, findsNothing);
+    });
+
+    testWidgets('a record that belongs to another member meanwhile stays theirs, and that is said', (tester) async {
+      final teachers = _Teachers(takenBy: 'ben');
+      await _pump(tester, resources: teachers);
+      await _tap(tester, _add('teacher'));
+      await _tap(tester, save);
+      expect((await teachers.practitioners('ws-1')).single.memberId, 'ben');
+      expect(teachers.linked, isEmpty);
+      expect(find.text(_en.personRoleTeacherOfAnother('Anna Berg')), findsOneWidget);
+    });
+  });
+
+  testWidgets('a supplier of the same name who is here already is not the one that is linked', (tester) async {
+    const mats = Supplier(id: 's-old', number: '8', name: 'Anna Berg');
+    final stores = await _pump(tester, before: (s) => s.suppliers.suppliers.add(mats));
+    await _tap(tester, _add('supplier'));
+    await _tap(tester, find.byKey(const ValueKey('supplier-save')));
+    final made = stores.suppliers.suppliers.singleWhere((s) => s.id != 's-old');
+    expect(stores.suppliers.partyMembers, {made.id: 'anna'});
+  });
+
+  testWidgets('a supplier who belongs to somebody else meanwhile stays theirs, and that is said', (tester) async {
+    final suppliers = _TakenSuppliers();
+    await _pump(tester, suppliers: suppliers);
+    await _tap(tester, _add('supplier'));
+    await _tap(tester, find.byKey(const ValueKey('supplier-save')));
+    expect(suppliers.partyMembers.values, ['ben']);
+    expect(find.text(_en.supplierPartyChanged), findsOneWidget);
   });
 
   // the form of a new supplier for somebody known (showSupplierDialogFor)

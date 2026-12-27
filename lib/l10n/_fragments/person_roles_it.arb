@@ -11,5 +11,6 @@
   "personRoleFromTo": "Dal {from} al {until}",
   "personRoleEnded": "Terminato",
   "personRoleTeacherNotLinked": "La scheda di insegnamento è salvata, ma non ancora collegata a {name}. Salvi di nuovo per collegarla.",
-  "personRoleSupplierNotLinked": "Il fornitore è salvato, ma non ancora collegato a {name}."
+  "personRoleSupplierNotLinked": "Il fornitore è salvato, ma non ancora collegato a {name}.",
+  "personRoleTeacherOfAnother": "Questa scheda di insegnamento appartiene a un altro membro. Non è stata collegata a {name} e nulla è stato modificato."
 }

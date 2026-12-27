@@ -42166,6 +42166,11 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String personRoleTeacherOfAnother(String name) {
+    return 'Questa scheda di insegnamento appartiene a un altro membro. Non è stata collegata a $name e nulla è stato modificato.';
+  }
+
+  @override
   String personRoleUntil(String date) {
     return 'Fino al $date';
   }

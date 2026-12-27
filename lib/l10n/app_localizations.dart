@@ -64350,6 +64350,12 @@ abstract class AppLocalizations {
   /// **'The teacher is saved, but not yet linked to {name}. Save again to link them.'**
   String personRoleTeacherNotLinked(String name);
 
+  /// the form of a new teacher: the saved record was linked to another member meanwhile, so it is not linked to the person
+  ///
+  /// In en, this message translates to:
+  /// **'This teacher record belongs to another member. It was not linked to {name}, and nothing was changed.'**
+  String personRoleTeacherOfAnother(String name);
+
   /// the last day of a role that ended or will end
   ///
   /// In en, this message translates to:

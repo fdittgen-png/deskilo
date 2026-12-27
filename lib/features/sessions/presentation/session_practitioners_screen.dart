@@ -93,8 +93,8 @@ List<ServiceItem> _givable(List<ServiceItem> services, Set<String> held) =>
       ..sort((a, b) => compareNames(a.name, b.name));
 
 /// What the page does: the sheet of a practitioner, and the changes the cards make.
-/// Saves a new teacher for a member and links the two: two commands behind one button. When only the save went through,
-/// the next try sends the link alone.
+/// What the button of the sheet does: it saves the practitioner and, for a new one opened for a member, links the two. When
+/// only the save went through, the next try sends the link alone, for the same id.
 class _LinkAfterSave {
   _LinkAfterSave(this.workspaceId, this.member, this.commands, this.l10n);
 
@@ -105,26 +105,34 @@ class _LinkAfterSave {
   final SessionResourceCommands commands;
   final AppLocalizations l10n;
 
-  /// The name the teacher was saved under, while only the link is still to go through.
-  String? _savedAs;
+  /// The id the save answered, while only the link is still to go through.
+  String? _saved;
 
   /// Runs [save] unless it went through before, then the link; null once both did, else what the sheet says.
-  Future<String?> run(ProviderContainer scope, Future<String?> Function() save, String Function() name) async {
-    final member = this.member;
-    if (member == null) return save();
-    if (_savedAs == null) {
-      final typed = name();
-      if (await save() case final problem?) return problem;
-      _savedAs = typed;
+  Future<String?> run(
+    ProviderContainer scope,
+    Future<({String? id, SessionRefused<SessionResourceProblem>? refused})> Function() save,
+  ) async {
+    if (_saved == null) {
+      final (:id, :refused) = await save();
+      scope.invalidate(sessionPractitionersProvider(workspaceId));
+      if (refused != null) return sessionResourceRefusalText(l10n, refused, nameTaken: l10n.sessionPractitionerNameTaken);
+      _saved = id;
     }
-    final linked = await commands.linkNewPractitioner(
+    final (member, saved) = (this.member, _saved);
+    if (member == null || saved == null) return null;
+    final link = await commands.linkNewPractitioner(
       workspaceId,
+      saved,
       among: scope.refresh(sessionPractitionersProvider(workspaceId).future),
-      name: _savedAs!,
       memberId: member.id,
     );
     scope.invalidate(sessionPractitionersProvider(workspaceId));
-    return linked ? null : l10n.personRoleTeacherNotLinked(member.name);
+    return switch (link) {
+      NewPractitionerLink.linked => null,
+      NewPractitionerLink.ofAnother => l10n.personRoleTeacherOfAnother(member.name),
+      NewPractitionerLink.open => l10n.personRoleTeacherNotLinked(member.name),
+    };
   }
 }
 
@@ -196,31 +204,23 @@ abstract final class _Editor {
           hours.dispose();
         },
         validate: () => _problems(l10n, fields, hours),
-        onSubmit: () {
-          Future<String?> save() async {
-            final travel = _travelOf(fields);
-            final problem = await commands.savePractitioner(
-              workspaceId,
-              PractitionerDraft(
-                displayName: fields.text('practitionerName').trim(),
-                publicLines: fields.text('practitionerLines').trim(),
-                serviceIds: given,
-                hours: hours.weekly,
-                exceptions: hours.exceptions,
-                travelMinutes: travel == (held?.travelMinutes ?? 0) ? null : travel,
-                engagements: engagements.changes,
-              ),
-              id: held?.id,
-              expectedRevision: revision,
-            );
-            scope.invalidate(sessionPractitionersProvider(workspaceId));
-            return problem == null
-                ? null
-                : sessionResourceRefusalText(l10n, problem, nameTaken: l10n.sessionPractitionerNameTaken);
-          }
-
-          return linking.run(scope, save, () => fields.text('practitionerName').trim());
-        },
+        onSubmit: () => linking.run(scope, () {
+          final travel = _travelOf(fields);
+          return commands.savePractitioner(
+            workspaceId,
+            PractitionerDraft(
+              displayName: fields.text('practitionerName').trim(),
+              publicLines: fields.text('practitionerLines').trim(),
+              serviceIds: given,
+              hours: hours.weekly,
+              exceptions: hours.exceptions,
+              travelMinutes: travel == (held?.travelMinutes ?? 0) ? null : travel,
+              engagements: engagements.changes,
+            ),
+            id: held?.id,
+            expectedRevision: revision,
+          );
+        }),
         builder: (context, refresh) => [
           AppTextField(
             key: const ValueKey('session-practitioner-name'),

@@ -11,5 +11,6 @@
   "personRoleFromTo": "Del {from} al {until}",
   "personRoleEnded": "Terminado",
   "personRoleTeacherNotLinked": "La ficha de docente está guardada, pero aún no está vinculada a {name}. Guarde de nuevo para vincularla.",
-  "personRoleSupplierNotLinked": "El proveedor está guardado, pero aún no está vinculado a {name}."
+  "personRoleSupplierNotLinked": "El proveedor está guardado, pero aún no está vinculado a {name}.",
+  "personRoleTeacherOfAnother": "Esta ficha de docente pertenece a otro miembro. No se ha vinculado a {name} y no se ha cambiado nada."
 }

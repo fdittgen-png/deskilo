@@ -42226,6 +42226,11 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String personRoleTeacherOfAnother(String name) {
+    return 'Dieser Eintrag für den Unterricht gehört zu einem anderen Mitglied. Er wurde nicht mit $name verbunden, und nichts wurde geändert.';
+  }
+
+  @override
   String personRoleUntil(String date) {
     return 'Bis $date';
   }

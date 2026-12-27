@@ -21961,6 +21961,7 @@
   "personRoleSupplierNotLinked": "Le fournisseur est enregistré, mais pas encore lié à {name}.",
   "personRoleTeacher": "Enseignement",
   "personRoleTeacherNotLinked": "La fiche d’enseignement est enregistrée, mais pas encore liée à {name}. Enregistrez à nouveau pour la lier.",
+  "personRoleTeacherOfAnother": "Cette fiche d’enseignement appartient à un autre membre. Elle n’a pas été liée à {name} et rien n’a été modifié.",
   "personRoleUntil": "Jusqu’au {date}",
   "personRolesNoAccess": "Un rôle ne donne à lui seul aucun accès.",
   "personRolesTitle": "Rôles ici",

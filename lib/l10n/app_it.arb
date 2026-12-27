@@ -21961,6 +21961,7 @@
   "personRoleSupplierNotLinked": "Il fornitore è salvato, ma non ancora collegato a {name}.",
   "personRoleTeacher": "Insegnamento",
   "personRoleTeacherNotLinked": "La scheda di insegnamento è salvata, ma non ancora collegata a {name}. Salvi di nuovo per collegarla.",
+  "personRoleTeacherOfAnother": "Questa scheda di insegnamento appartiene a un altro membro. Non è stata collegata a {name} e nulla è stato modificato.",
   "personRoleUntil": "Fino al {date}",
   "personRolesNoAccess": "Un ruolo da solo non dà alcun accesso.",
   "personRolesTitle": "Ruoli qui",

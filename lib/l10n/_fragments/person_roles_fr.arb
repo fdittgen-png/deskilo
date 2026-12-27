@@ -11,5 +11,6 @@
   "personRoleFromTo": "Du {from} au {until}",
   "personRoleEnded": "Terminé",
   "personRoleTeacherNotLinked": "La fiche d’enseignement est enregistrée, mais pas encore liée à {name}. Enregistrez à nouveau pour la lier.",
-  "personRoleSupplierNotLinked": "Le fournisseur est enregistré, mais pas encore lié à {name}."
+  "personRoleSupplierNotLinked": "Le fournisseur est enregistré, mais pas encore lié à {name}.",
+  "personRoleTeacherOfAnother": "Cette fiche d’enseignement appartient à un autre membre. Elle n’a pas été liée à {name} et rien n’a été modifié."
 }

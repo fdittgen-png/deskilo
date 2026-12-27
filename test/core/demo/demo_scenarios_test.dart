@@ -1773,7 +1773,7 @@ final Map<WorkspaceFeature, _Scenario> _scenarios = {
       }
       var coffeeRefused = false;
       try {
-        await repo.savePractitioner(demoFirstSpaceId, const PractitionerDraft(displayName: 'Ana', serviceIds: {'demo-coffee'}), id: ana.id);
+        await repo.savePractitioner(demoFirstSpaceId, const PractitionerDraft(displayName: 'Ana', serviceIds: {'demo-coffee'}), id: ana);
       } on PostgrestException catch (e) {
         coffeeRefused = e.details == 'service_not_offered';
       }
@@ -1788,7 +1788,7 @@ final Map<WorkspaceFeature, _Scenario> _scenarios = {
             EngagementDraft(kind: EngagementKind.contractor, validFrom: DateTime(2026), supplierId: 'demo-supplier-mats'),
           ]),
         ),
-        id: ana.id,
+        id: ana,
       );
       var elsewhereRefused = false;
       try {
@@ -1801,19 +1801,19 @@ final Map<WorkspaceFeature, _Scenario> _scenarios = {
               EngagementDraft(kind: EngagementKind.employee, validFrom: DateTime(2026), memberId: 'brighton-teacher-dalia'),
             ]),
           ),
-          id: ana.id,
+          id: ana,
         );
       } on PostgrestException catch (e) {
         elsewhereRefused = e.details == 'member_not_employee';
       }
-      final engaged = await engagements.engagements(demoFirstSpaceId, ana.id);
+      final engaged = await engagements.engagements(demoFirstSpaceId, ana);
       // her class takes the one engagement in force by itself; a choice must name one in force for it
       final sessions = InMemorySessionEngagements(
         engagements: engagements,
         now: () => DateTime(2026, 12, 2),
         sessions: {
           demoFirstSpaceId: [
-            HeldSession(id: 'ana-yoga', practitionerId: ana.id, practitionerName: 'Ana', serviceId: 'demo-yoga',
+            HeldSession(id: 'ana-yoga', practitionerId: ana, practitionerName: 'Ana', serviceId: 'demo-yoga',
                 serviceName: 'Yoga', startsAt: DateTime(2026, 12, 7, 9)),
           ],
         },

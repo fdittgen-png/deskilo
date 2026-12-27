@@ -21961,6 +21961,7 @@
   "personRoleSupplierNotLinked": "Der Lieferant ist gespeichert, aber noch nicht mit {name} verbunden.",
   "personRoleTeacher": "Unterricht",
   "personRoleTeacherNotLinked": "Die Lehrkraft ist gespeichert, aber noch nicht mit {name} verbunden. Speichern Sie erneut, um beide zu verbinden.",
+  "personRoleTeacherOfAnother": "Dieser Eintrag für den Unterricht gehört zu einem anderen Mitglied. Er wurde nicht mit {name} verbunden, und nichts wurde geändert.",
   "personRoleUntil": "Bis {date}",
   "personRolesNoAccess": "Eine Rolle allein gibt keinen Zugriff.",
   "personRolesTitle": "Rollen hier",

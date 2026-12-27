@@ -21961,6 +21961,7 @@
   "personRoleSupplierNotLinked": "El proveedor está guardado, pero aún no está vinculado a {name}.",
   "personRoleTeacher": "Docente",
   "personRoleTeacherNotLinked": "La ficha de docente está guardada, pero aún no está vinculada a {name}. Guarde de nuevo para vincularla.",
+  "personRoleTeacherOfAnother": "Esta ficha de docente pertenece a otro miembro. No se ha vinculado a {name} y no se ha cambiado nada.",
   "personRoleUntil": "Hasta el {date}",
   "personRolesNoAccess": "Un rol por sí solo no da acceso a nada.",
   "personRolesTitle": "Roles aquí",
