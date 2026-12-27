@@ -901,7 +901,7 @@
       "binding": {
         "kind": "rpc",
         "method": "GET",
-        "rpc": "public_workspace_listing_v1",
+        "rpc": "public_workspace_listing",
         "params": {},
         "select": [
           "workspace_id",

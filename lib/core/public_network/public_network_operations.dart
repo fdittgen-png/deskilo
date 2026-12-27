@@ -302,7 +302,7 @@ abstract final class PublicNetworkOperations {
     authority: PublicAuthority.none,
     mutation: PublicMutation.read,
     features: ['publicListings'],
-    rpc: 'public_workspace_listing_v1',
+    rpc: 'public_workspace_listing',
     select: ['workspace_id', 'name', 'document', 'updated_at'],
     order: ['document->test.asc.nullsfirst', 'name.asc', 'workspace_id.asc'],
     pageSize: 25,

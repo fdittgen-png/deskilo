@@ -272,7 +272,7 @@
         }
       }
     },
-    "/rest/v1/rpc/public_workspace_listing_v1": {
+    "/rest/v1/rpc/public_workspace_listing": {
       "get": {
         "operationId": "directoryWorkspacesListed",
         "summary": "List the published workspace cards of one installation without the test side of a business whose real side is published; a test business that stands alone comes last. The filters are those of directory.workspaces.search.",

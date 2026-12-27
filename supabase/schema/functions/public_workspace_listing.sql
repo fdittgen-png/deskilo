@@ -1,6 +1,6 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
 -- Written by scripts/function_snapshot.py from pg_get_functiondef: never edited by hand (#4397).
-CREATE OR REPLACE FUNCTION public.public_workspace_listing_v1()
+CREATE OR REPLACE FUNCTION public.public_workspace_listing()
  RETURNS TABLE(workspace_id uuid, name text, search_text text, document jsonb, updated_at timestamp with time zone)
  LANGUAGE sql
  STABLE SECURITY DEFINER

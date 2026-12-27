@@ -26,24 +26,24 @@ end $setup$;
 
 -- The pair and the test business that stands alone.
 set local role anon;
-select is((select array_agg(workspace_id::text) from public.public_workspace_listing_v1() where name='Mill 1445'),
+select is((select array_agg(workspace_id::text) from public.public_workspace_listing() where name='Mill 1445'),
  array['00000000-0000-4000-8000-0000001445b1'],'a published pair is one entry, the real side');
-select is((select count(*) from public.public_workspace_listing_v1() where name='Attic 1445'),1::bigint,'a test business that stands alone is one entry');
-select is((select document->'test' from public.public_workspace_listing_v1() where name='Attic 1445'),'true'::jsonb,'its entry says that it is a test');
-select ok((select not document ? 'test' from public.public_workspace_listing_v1() where name='Mill 1445'),'a real business says nothing of a test');
-select is((select count(*) from public.public_workspace_listing_v1() where search_text ilike '%Rehearsal Lane%'),0::bigint,
+select is((select count(*) from public.public_workspace_listing() where name='Attic 1445'),1::bigint,'a test business that stands alone is one entry');
+select is((select document->'test' from public.public_workspace_listing() where name='Attic 1445'),'true'::jsonb,'its entry says that it is a test');
+select ok((select not document ? 'test' from public.public_workspace_listing() where name='Mill 1445'),'a real business says nothing of a test');
+select is((select count(*) from public.public_workspace_listing() where search_text ilike '%Rehearsal Lane%'),0::bigint,
  'a filter that only the test side meets does not bring it back');
 select is((select document->'test' from public.public_workspace_cards where workspace_id='00000000-0000-4000-8000-0000001445b2'),'true'::jsonb,
  'the page of the test side, opened by its address, is there and says that it is a test');
 
 -- The order and the pages the app asks for.
-select is((select array_agg(name order by document->'test' nulls first,name,workspace_id) from public.public_workspace_listing_v1() where name like '% 1445'),
+select is((select array_agg(name order by document->'test' nulls first,name,workspace_id) from public.public_workspace_listing() where name like '% 1445'),
  array['Mill 1445','Yard 1445','Attic 1445'],'the real businesses come first, the test that stands alone after them');
-select is((select count(*) from (select 1 from public.public_workspace_listing_v1() where name like '% 1445'
+select is((select count(*) from (select 1 from public.public_workspace_listing() where name like '% 1445'
   order by document->'test' nulls first,name,workspace_id limit 2 offset 0) page),2::bigint,'a hidden entry does not make a page shorter than asked for');
 
 -- Nothing more is said than the one field.
-select is((select array(select jsonb_object_keys(to_jsonb(l)) order by 1) from public.public_workspace_listing_v1() l where name='Attic 1445'),
+select is((select array(select jsonb_object_keys(to_jsonb(l)) order by 1) from public.public_workspace_listing() l where name='Attic 1445'),
  array['document','name','search_text','updated_at','workspace_id'],'the list answers the columns of a card and no other');
 select is((select count(*) from public.public_workspace_cards where (document::text||search_text) ~ '(1445f1|pair_id|environment)' and name like '% 1445'),0::bigint,
  'no card names the pair, the other side or the environment');
@@ -53,7 +53,7 @@ reset role;
 -- An assistant that acts for a person reads no cards, here as on the table.
 select set_config('request.jwt.claims','{"sub":"00000000-0000-4000-8000-0000001445a1","role":"authenticated","client_id":"delegate"}',true);
 set local role authenticated;
-select is((select count(*) from public.public_workspace_listing_v1()),0::bigint,'a delegated assistant reads nothing of the list');
+select is((select count(*) from public.public_workspace_listing()),0::bigint,'a delegated assistant reads nothing of the list');
 reset role;
 
 -- The real side is withdrawn: the test side stands alone from then on, and the draft of the real one stays unread.
@@ -63,15 +63,15 @@ select lives_ok($$select public.save_workspace_public_page('00000000-0000-4000-8
 reset role;
 select set_config('request.jwt.claims','{}',true);
 set local role anon;
-select is((select array_agg(workspace_id::text) from public.public_workspace_listing_v1() where name='Mill 1445'),
+select is((select array_agg(workspace_id::text) from public.public_workspace_listing() where name='Mill 1445'),
  array['00000000-0000-4000-8000-0000001445b2'],'the test side of a business that is not published is listed');
-select is((select count(*) from public.public_workspace_listing_v1() where document::text like '%DRAFT-1445%'),0::bigint,'the withdrawn side is not readable through it');
+select is((select count(*) from public.public_workspace_listing() where document::text like '%DRAFT-1445%'),0::bigint,'the withdrawn side is not readable through it');
 reset role;
 select set_config('request.jwt.claims','{"sub":"00000000-0000-4000-8000-0000001445a1","role":"authenticated"}',true);
 set local role authenticated;
 select lives_ok($$select public.save_workspace_public_page('00000000-0000-4000-8000-0000001445b1','{"host_type":"company"}',true)$$,'the owner publishes the real side again');
 reset role;
-select is((select array_agg(workspace_id::text) from public.public_workspace_listing_v1() where name='Mill 1445'),
+select is((select array_agg(workspace_id::text) from public.public_workspace_listing() where name='Mill 1445'),
  array['00000000-0000-4000-8000-0000001445b1'],'the pair is one entry again');
 
 -- The short card of a business that shows only its name says it too, and a business that becomes real loses the mark at once.

@@ -7161,7 +7161,7 @@ routine public.public_page_service_limit() -> integer | function | invoker | imm
 routine public.public_person_card_sync() -> trigger | function | definer | volatile | exec:service_role | body:542c705cbafa
 routine public.public_profile_facets_catalogue() -> jsonb | function | invoker | immutable | exec:service_role | body:89ecba154ea4
 routine public.public_workspace_document(p_workspace uuid) -> jsonb | function | definer | stable | exec:service_role | body:74f2586dfd0b
-routine public.public_workspace_listing_v1() -> TABLE(workspace_id uuid, name text, search_text text, document jsonb, updated_at timestamp with time zone) | function | definer | stable | exec:anon,authenticated,service_role | body:888c2fa71d58
+routine public.public_workspace_listing() -> TABLE(workspace_id uuid, name text, search_text text, document jsonb, updated_at timestamp with time zone) | function | definer | stable | exec:anon,authenticated,service_role | body:aee91273feeb
 routine public.public_workspace_offer(p_workspace uuid) -> jsonb | function | definer | stable | exec:service_role | body:9052291f2b62
 routine public.public_workspace_setting_text(p_workspace uuid, p_key text) -> text | function | definer | stable | exec:service_role | body:e429ee221f9d
 routine public.public_workspace_tax_treatment(p_workspace uuid) -> text | function | definer | stable | exec:service_role | body:abbcb49cec6a

@@ -96,10 +96,10 @@ class PublicWorkspace {
 
   /// #3553 — whether the business takes inquiries; null where the
   /// installation does not say.
-  bool? get takesInquiries =>
-      document['takes_inquiries'] is bool
-      ? document['takes_inquiries'] as bool
-      : null;
+  bool? get takesInquiries => switch (document['takes_inquiries']) {
+    final bool said => said,
+    _ => null,
+  };
 }
 
 /// #4409 — one contact a public page lists.

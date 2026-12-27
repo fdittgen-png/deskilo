@@ -29,7 +29,7 @@ import 'public_facets_editor.dart';
 import 'public_offer_preview.dart';
 import 'public_page_place.dart';
 import 'public_workspace_view.dart';
-import 'test_place.dart';
+import 'publish_test_line.dart';
 
 class PublicPageEditor extends ConsumerStatefulWidget {
   const PublicPageEditor({super.key});

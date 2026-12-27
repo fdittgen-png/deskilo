@@ -6,7 +6,7 @@
 --
 --   * The published card of a test business carries `"test": true`. A real one carries nothing, so an answer without the
 --     field means "not said". The card names neither the other side of a pair nor that there is one.
---   * public_workspace_listing_v1 answers the published cards without the test side of a business whose real side is published.
+--   * public_workspace_listing answers the published cards without the test side of a business whose real side is published.
 --     The table stays as it is: an app of before reads it, and a page opened by its address reads its card there.
 --   * The descriptor names that list (directory.workspaces.listed), so an app asks only a server that has it.
 
@@ -45,7 +45,7 @@ end $do$;
 -- applied: a filter that hides the real side does not bring the test side back, and a page is never shorter than asked for.
 -- It reads the pair with the rights of its owner, because a visitor may not, and answers only what a card says anyway; an
 -- assistant that acts for a person is answered nothing, as on the table.
-create or replace function public.public_workspace_listing_v1()
+create or replace function public.public_workspace_listing()
 returns table (workspace_id uuid, name text, search_text text, document jsonb, updated_at timestamptz)
 language sql stable security definer set search_path = '' as $fn$
   select c.workspace_id, c.name, c.search_text, c.document, c.updated_at
@@ -57,8 +57,8 @@ language sql stable security definer set search_path = '' as $fn$
              join public.public_workspace_cards rc on rc.workspace_id = r.id
             where r.pair_id = w.pair_id and r.id <> w.id and r.environment <> 'dev'))
 $fn$;
-revoke execute on function public.public_workspace_listing_v1() from public, anon;
-grant execute on function public.public_workspace_listing_v1() to anon, authenticated;
+revoke execute on function public.public_workspace_listing() from public, anon;
+grant execute on function public.public_workspace_listing() to anon, authenticated;
 
 -- The descriptor (renderPublicNetworkDescriptorSql), now with the list
 -- restates 1151

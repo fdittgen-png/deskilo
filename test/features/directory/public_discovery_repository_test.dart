@@ -44,7 +44,7 @@ const idB = '00000000-0000-4000-8000-0000000018b1';
 const idC = '00000000-0000-4000-8000-0000000018c1';
 /// Whether [path] is one of the two reads of a source's cards: the table, or the list a newer source offers.
 bool _listsCards(String path) =>
-    path.endsWith('/public_workspace_cards') || path.endsWith('/rpc/public_workspace_listing_v1');
+    path.endsWith('/public_workspace_cards') || path.endsWith('/rpc/public_workspace_listing');
 
 const homeSource = DirectorySource(home, homeKey);
 const remoteSource = DirectorySource(remote, remoteKey);

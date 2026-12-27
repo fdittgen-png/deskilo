@@ -7,6 +7,7 @@ import 'dart:io';
 
 import 'package:deskilo/core/demo/data/public_directory_repository.dart';
 import 'package:deskilo/core/backend/backend_endpoint.dart';
+import 'package:deskilo/core/codes/pg_code.dart';
 import 'package:deskilo/core/ui/kit/test_mark.dart';
 import 'package:deskilo/features/directory/data/supabase_public_discovery_repository.dart';
 import 'package:deskilo/features/directory/domain/discovery_paging.dart';
@@ -73,7 +74,7 @@ void main() {
     final (repository, asked) = _server(() => _json(_descriptor()));
     final page = await repository.workspaces(_source, 'attic', page: 1, kind: 'studio');
     final list = asked.last;
-    expect(list.path, '/rest/v1/rpc/public_workspace_listing_v1');
+    expect(list.path, '/rest/v1/rpc/public_workspace_listing');
     expect(list.queryParameters['order'], 'document->test.asc.nullsfirst,name.asc.nullslast,workspace_id.asc.nullslast');
     expect(list.queryParameters['search_text'], 'ilike.%attic%');
     expect(list.queryParameters['document->kinds'], 'cs.["studio"]');
@@ -83,7 +84,7 @@ void main() {
   });
 
   test('a server of before is asked its cards as they are, and the next pages stay with the read that began', () async {
-    var descriptor = _json({'code': 'PGRST202', 'message': 'no function'}, status: 404);
+    var descriptor = _json({'code': PgCode.pgrstFunctionNotFound, 'message': 'no function'}, status: 404);
     final (repository, asked) = _server(() => descriptor);
     await repository.workspaces(_source, '');
     expect(asked.last.path, '/rest/v1/public_workspace_cards');
@@ -93,7 +94,7 @@ void main() {
     await repository.workspaces(_source, '', page: 1);
     expect(asked.last.path, '/rest/v1/public_workspace_cards', reason: 'one listing never changes its order between pages');
     await repository.workspaces(_source, '');
-    expect(asked.last.path, '/rest/v1/rpc/public_workspace_listing_v1', reason: 'read again from its beginning');
+    expect(asked.last.path, '/rest/v1/rpc/public_workspace_listing', reason: 'read again from its beginning');
   });
 
   test('only the word of the server makes a test: nothing said, or something else said, is no mark', () {
