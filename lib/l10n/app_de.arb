@@ -20514,17 +20514,14 @@
   "@navigationTitle": {
     "description": "#969 navigation style: navigationTitle"
   },
-  "negotiationActiveSince": "Ihre Konditionen gelten seit {month}.",
   "negotiationAddService": "Leistung hinzufügen",
   "@negotiationAddService": {
     "description": "price table of a proposal: brings a row for a service or a package"
   },
   "negotiationCardTitle": "Meine verhandelten Preise",
-  "negotiationDefaultColumn": "Tarif",
   "negotiationDiscount": "Rabatt auf Zuschläge",
   "negotiationFee": "Monatsbeitrag",
   "negotiationKeepCurrent": "Aktuelle behalten",
-  "negotiationMineColumn": "Meine",
   "negotiationNewDiscount": "Neuer Rabatt",
   "@negotiationNewDiscount": {
     "description": "price table of a proposal: the field with the proposed discount in percent"
@@ -20533,7 +20530,6 @@
   "@negotiationNewPrice": {
     "description": "price table of a proposal: the field with the proposed price; the word on VAT follows it"
   },
-  "negotiationNextFrom": "Neue Konditionen sind bestätigt und beginnen im {month}.",
   "negotiationNotProposed": "Der Vorschlag wurde nicht gesendet. Es gilt weiter, was vereinbart war.",
   "negotiationNothingDiffers": "Noch weicht nichts vom Tarif ab.",
   "@negotiationNothingDiffers": {
@@ -21477,6 +21473,28 @@
       }
     }
   },
+  "ownPricesAgreement": "Vereinbarung",
+  "ownPricesAsOf": "Preise vom {day}.",
+  "ownPricesDiscount": "Ein Rabatt von {rate} auf Plätze und Zubehör ist schon abgezogen.",
+  "ownPricesEveryMonth": "Jeden Monat",
+  "ownPricesFree": "Kostenlos",
+  "ownPricesHalfDays": "{count, plural, one{1 halber Tag im {month} ({share} der offenen Tage)} other{{count} halbe Tage im {month} ({share} der offenen Tage)}}",
+  "ownPricesIncluded": "Enthalten",
+  "ownPricesNext": "Eine neue Vereinbarung ist bestätigt und gilt ab dem {day}.",
+  "ownPricesNotRead": "Das Dokument wurde nicht erstellt: Die Preise dieses Mitglieds konnten nicht gelesen werden.",
+  "ownPricesNotSet": "Nicht festgelegt",
+  "ownPricesOnUse": "Nur bei Nutzung",
+  "ownPricesOverview": "Preisübersicht",
+  "ownPricesPlaces": "Buchung im Ganzen: {names}",
+  "ownPricesSince": "Diese Preise gelten seit dem {day}.",
+  "ownPricesWhenAccessory": "je halber Tag an einem Platz, der es hat",
+  "ownPricesWhenExtra": "je halber Tag über die enthaltenen hinaus",
+  "ownPricesWhenPackage": "{days, plural, one{für 1 Tag, beim Kauf} other{für {days} Tage, beim Kauf}}",
+  "ownPricesWhenPlace": "je halber Tag, im Ganzen gebucht",
+  "ownPricesWhenService": "jedes Mal, wenn Sie es nehmen",
+  "ownPricesWithSalesTax": "Die Preise enthalten die Verkaufssteuer.",
+  "ownPricesWithVat": "Die Preise enthalten die Mehrwertsteuer.",
+  "ownPricesWithoutVat": "Es wird keine Mehrwertsteuer berechnet.",
   "partialDeliveryAllow": "Erlaubt",
   "partialDeliveryField": "Teillieferung",
   "partialDeliveryInherit": "Übernommen",
@@ -26751,6 +26769,7 @@
   "@reportFieldMeaningDepositInvoice": {
     "description": "report guide: meaning of deposit_invoice"
   },
+  "reportFieldMeaningDocumentTitle": "Titel der Preise eines Mitglieds: Vereinbarung, sobald eine bestätigt ist, davor Preisübersicht",
   "reportFieldMeaningDueDate": "Das Fälligkeitsdatum",
   "@reportFieldMeaningDueDate": {
     "description": "#966 report guide: meaning of due_date"
@@ -26775,6 +26794,7 @@
   "@reportFieldMeaningIban": {
     "description": "#966 report guide: meaning of iban"
   },
+  "reportFieldMeaningIncludedItems": "Was für das Mitglied enthalten ist, je eine Zeile",
   "reportFieldMeaningInsurance": "Der Hinweis zur Berufshaftpflicht",
   "@reportFieldMeaningInsurance": {
     "description": "#966 report guide: meaning of insurance"
@@ -26804,10 +26824,12 @@
   "@reportFieldMeaningMember": {
     "description": "#966 report guide: meaning of member"
   },
+  "reportFieldMeaningMonthlyPrices": "Was das Mitglied jeden Monat schuldet, je eine Zeile",
   "reportFieldMeaningNetTotal": "Die Summe ohne MwSt.",
   "@reportFieldMeaningNetTotal": {
     "description": "#966 report guide: meaning of net_total"
   },
+  "reportFieldMeaningNextTerms": "Die bestätigte Vereinbarung, die noch nicht begonnen hat",
   "reportFieldMeaningNumber": "Die Nummer des Dokuments",
   "@reportFieldMeaningNumber": {
     "description": "#966 report guide: meaning of number"
@@ -26864,6 +26886,7 @@
   "@reportFieldMeaningPeriodYear": {
     "description": "#1002 report placeholders: reportFieldMeaningPeriodYear"
   },
+  "reportFieldMeaningPriceBasis": "Ob die Preise Steuer enthalten",
   "reportFieldMeaningProforma": "Wahr auf einer Proforma",
   "@reportFieldMeaningProforma": {
     "description": "#966 report guide: meaning of proforma"
@@ -27008,6 +27031,8 @@
   "@reportFieldMeaningTaxRules": {
     "description": "Report guide: meaning of tax_rules"
   },
+  "reportFieldMeaningTermsDiscount": "Der Rabatt der Vereinbarung, schon abgezogen",
+  "reportFieldMeaningTermsFrom": "Der Tag, ab dem die Preise eines Mitglieds gelten",
   "reportFieldMeaningTotal": "Der fällige Betrag, alles inklusive",
   "@reportFieldMeaningTotal": {
     "description": "#966 report guide: meaning of total"
@@ -27048,6 +27073,7 @@
   "@reportFieldMeaningUsageUsedHalfDays": {
     "description": "#966 report guide: meaning of usage_used_half_days"
   },
+  "reportFieldMeaningUsePrices": "Was das Mitglied nur bei Nutzung zahlt, mit Einheit und Anlass, je eine Zeile",
   "reportFieldMeaningVat": "MwSt. je Satz — eine Schleife",
   "@reportFieldMeaningVat": {
     "description": "#966 report guide: meaning of vat"

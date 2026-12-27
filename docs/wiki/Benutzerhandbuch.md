@@ -2914,15 +2914,15 @@ Sie möchten wissen, ob Sie den Tarif des Workspace zahlen oder einen eigens fü
 **Schritte**
 
 1. Öffnen Sie [Meine Finanzen](https://fdittgen-png.github.io/deskilo/#/money) und wählen Sie **Dokumente**.
-2. Lesen Sie **Meine verhandelten Preise**: Bei **Monatsbeitrag**, **Überschreitung je halben Tag** und **Rabatt auf Zuschläge** zeigt **Tarif**, was alle zahlen, und **Meine**, was Sie zahlen.
+2. Lesen Sie **Meine verhandelten Preise**. Ihre Preise stehen in drei Gruppen: **Jeden Monat** ist, was Sie monatlich schulden, **Nur bei Nutzung** ist, was ein halber Tag über Ihren Anteil hinaus, eine Leistung, ein Paket oder ein Platz kostet und wann, **Enthalten** ist, was Sie ohne Aufpreis haben. **Meine Konditionen** druckt dieselben Gruppen; der Titel ist **Preisübersicht**, bis eine Vereinbarung bestätigt ist, danach **Vereinbarung**.
 3. Tippen Sie auf **Wer das sehen kann**, um zu erfahren, wer Ihre Preise lesen darf.
 
 **Gut zu wissen**
 
-- „Sie sind im Tarif des Workspace“ bedeutet, dass keine Vereinbarung gilt; Ihre Spalte zeigt einen Strich.
-- Gilt eine Vereinbarung, nennt die Karte den Monat, seit dem sie gilt, und der Tarifwert ist durchgestrichen.
+- „Sie sind im Tarif des Workspace“ bedeutet, dass keine Vereinbarung gilt; die Preise sind die des Workspace. **Nicht festgelegt** bedeutet, dass noch niemand diesen Preis festgelegt hat.
+- Gilt eine Vereinbarung, nennt die Karte den Tag, seit dem sie gilt, und Ihre eigenen Preise stehen anstelle des Tarifs.
 - Eine für Sie vorgeschlagene Vereinbarung wartet als „wartet auf Bestätigung“ und gilt erst nach der Bestätigung.
-- Eine neue Vereinbarung, die bestätigt ist und später beginnt, wird unter der Tabelle mit ihrem Monat angekündigt. Bis dahin gilt die Vereinbarung dieses Monats.
+- Eine neue Vereinbarung, die bestätigt ist und später beginnt, wird unter den Preisen mit ihrem Tag angekündigt. Bis dahin gelten die gezeigten Preise.
 - Eine Vereinbarung können Sie hier nicht ändern; eine Administrator:in schlägt sie vor. Siehe [Preisverhandlung](#preisverhandlung).
 
 **Siehe auch:** [Ihre Abrechnung lesen](#ihre-abrechnung-lesen)

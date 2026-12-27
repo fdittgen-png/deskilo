@@ -2792,15 +2792,15 @@ Quiere saber si paga la tarifa del espacio o un precio acordado solo para usted.
 **Pasos**
 
 1. Abra [Mis finanzas](app:/money) y elija **Documentos**.
-2. Lea **Mis precios negociados**: para **Cuota mensual**, **Exceso por medio día** y **Descuento en suplementos**, **Tarifa** muestra lo que paga todo el mundo y **Mía** lo que paga usted.
+2. Lea **Mis precios negociados**. Sus precios están en tres grupos: **Cada mes** es lo que debe todos los meses, **Solo si se usa** es lo que cuesta un medio día más allá de su parte, un servicio, un paquete o un puesto, y cuándo, **Incluido** es lo que tiene sin pagar más. **Mis condiciones** imprime los mismos grupos; su título es **Resumen de precios** hasta que se confirma un acuerdo, y después **Acuerdo**.
 3. Pulse **Quién puede ver esto** para saber quién puede leer sus precios.
 
 **Conviene saber**
 
-- «Está con la tarifa del espacio» significa que no se aplica ningún acuerdo; su columna muestra un guion.
-- Cuando se aplica un acuerdo, la tarjeta indica desde qué mes, y la cifra de la tarifa aparece tachada.
+- «Está con la tarifa del espacio» significa que no se aplica ningún acuerdo; los precios son los del espacio. **Sin fijar** significa que nadie ha fijado aún ese precio.
+- Cuando se aplica un acuerdo, la tarjeta indica desde qué día, y sus propios precios sustituyen a la tarifa.
 - Un acuerdo propuesto para usted espera como «pendiente de validación» y solo se aplica una vez validado.
-- Un acuerdo nuevo que está confirmado y empieza más tarde se anuncia debajo de la tabla, con su mes. Hasta entonces vale el acuerdo de este mes.
+- Un acuerdo nuevo que está confirmado y empieza más tarde se anuncia debajo de los precios, con su día. Hasta entonces valen los precios mostrados.
 - No puede cambiar un acuerdo aquí; lo propone un administrador. Véase [Negociación de precios](help:user.members.negotiation).
 
 **Véase también:** [Consulte su extracto](help:user.money.statement)

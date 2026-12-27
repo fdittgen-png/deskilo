@@ -20,6 +20,7 @@ import 'invoice_balance.dart';
 import 'invoice_client_block.dart';
 import 'invoice_issuer_country.dart';
 import 'invoice_line_text.dart';
+import 'own_price_groups.dart';
 import 'period_label.dart';
 import 'report_data.dart';
 import 'report_data_balance.dart';
@@ -133,11 +134,15 @@ List<Map<String, Object?>> _statementLines(
   ];
 }
 
-/// The FINANCIAL AGREEMENT data model (#494): every standing price that
-/// applies to a member — the subscription fee for their percentage, the
-/// extra half-day, the service and package catalogue, whole-space and
-/// accessory supplements. The owner/admin SENDS it; the member reads,
-/// shares or downloads it self-service.
+/// The name a member's agreement goes by: an agreement once a deal is confirmed, a price overview before. The title on
+/// the page and the name of the file are this one.
+String agreementTitleOf(ReportStrings strings, AgreementFacts facts) => ownPriceGroups(strings, facts).title;
+
+/// The FINANCIAL AGREEMENT data model (#494): the member's own prices in
+/// three groups ([ownPriceGroups]), and in `lines` and `total` the prices
+/// of the catalogue as a business's own design has always printed them. The
+/// owner/admin SENDS it; the member reads, shares or downloads it
+/// self-service.
 Map<String, Object?> agreementReportData(
   ReportStrings strings,
   AgreementFacts facts, {
@@ -214,6 +219,7 @@ Map<String, Object?> agreementReportData(
     'has_vat': false,
     'lines': lines,
     'vat': const <Map<String, Object?>>[],
+    ...ownPriceGroups(strings, facts).data,
     ...legalMentionData(strings, workspace, reference: reference, memberTerms: memberTerms),
   };
 }

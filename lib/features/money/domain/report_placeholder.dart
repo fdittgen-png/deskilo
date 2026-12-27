@@ -183,7 +183,16 @@ enum ReportPlaceholder {
   balanceAmount('balance_amount', ReportFieldGroup.money),
   balanceNote('balance_note', ReportFieldGroup.money),
   // yes on an invoice that asks for a deposit, for a design of the business's own
-  depositInvoice('deposit_invoice', ReportFieldGroup.document, fill: ReportPlaceholderFill.flag);
+  depositInvoice('deposit_invoice', ReportFieldGroup.document, fill: ReportPlaceholderFill.flag),
+  // a member's own prices in three groups, each row a `label`, an `amount` and, for a price paid on use, a `when`
+  documentTitle('document_title', ReportFieldGroup.document),
+  termsFrom('terms_from', ReportFieldGroup.document),
+  priceBasis('price_basis', ReportFieldGroup.money),
+  termsDiscount('terms_discount', ReportFieldGroup.money),
+  nextTerms('next_terms', ReportFieldGroup.document),
+  monthlyPrices('monthly_prices', ReportFieldGroup.loops, fill: ReportPlaceholderFill.list),
+  usePrices('use_prices', ReportFieldGroup.loops, fill: ReportPlaceholderFill.list),
+  includedItems('included_items', ReportFieldGroup.loops, fill: ReportPlaceholderFill.list);
 
   const ReportPlaceholder(this.key, this.group, {this.fill = ReportPlaceholderFill.text, this.till = false});
 
