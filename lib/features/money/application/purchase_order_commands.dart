@@ -122,12 +122,15 @@ class PurchaseOrderCommands {
     PurchaseOrderReceiptDraft draft,
   ) async {
     final order = await _repo.recordReceipt(workspaceId, requestId, draft);
-    _ref
-      ..invalidate(purchaseOrdersProvider(workspaceId))
-      ..invalidate(purchaseOrderReceiptsProvider(workspaceId))
-      ..invalidate(counterpartsProvider(workspaceId));
+    receiptRecorded(workspaceId);
     return order;
   }
+
+  /// Reads again what a recorded delivery changed, also one that was recorded together with its put-away.
+  void receiptRecorded(String workspaceId) => _ref
+    ..invalidate(purchaseOrdersProvider(workspaceId))
+    ..invalidate(purchaseOrderReceiptsProvider(workspaceId))
+    ..invalidate(counterpartsProvider(workspaceId));
 
   /// Names [orderId] as the order the draft bill [purchaseId] charges.
   Future<void> linkBill(

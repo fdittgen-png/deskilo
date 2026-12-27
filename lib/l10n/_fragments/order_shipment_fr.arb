@@ -1,0 +1,95 @@
+{
+  "purchaseOrderSellerShips": "{business} annonce l’expédition le {date}",
+  "@purchaseOrderSellerShips": {
+    "description": "the day the linked supplier says it ships an order",
+    "placeholders": {
+      "business": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "purchaseOrderSellerShipsLine": "{line} : expédition le {date}",
+  "@purchaseOrderSellerShipsLine": {
+    "description": "the day the linked supplier says it ships one line of an order",
+    "placeholders": {
+      "line": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "purchaseOrderOnItsWay": "En route",
+  "@purchaseOrderOnItsWay": {
+    "description": "heading over the deliveries a linked supplier sent that have not all arrived"
+  },
+  "purchaseOrderSent": "Ce qui a été expédié",
+  "@purchaseOrderSent": {
+    "description": "heading over the deliveries a linked supplier sent, none of which is on its way any more"
+  },
+  "purchaseOrderOnItsWayHint": "C’est ce que {business} dit avoir expédié, non ce qui est arrivé. Enregistrez la livraison une fois la marchandise reçue.",
+  "@purchaseOrderOnItsWayHint": {
+    "description": "under the deliveries of a linked supplier: they are no receipt",
+    "placeholders": {
+      "business": {
+        "type": "String"
+      }
+    }
+  },
+  "purchaseOrderSentDelivery": "Livraison {number}, expédiée le {date}",
+  "@purchaseOrderSentDelivery": {
+    "description": "one delivery a linked supplier sent: its number for this order and its day",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "purchaseOrderSentBack": "Renvoyé : {quantity}",
+  "@purchaseOrderSentBack": {
+    "description": "how much of a line of a delivery went back to the supplier",
+    "placeholders": {
+      "quantity": {
+        "type": "String"
+      }
+    }
+  },
+  "purchaseOrderSentAllBack": "Tout a été renvoyé",
+  "@purchaseOrderSentAllBack": {
+    "description": "a delivery all of which went back to the supplier"
+  },
+  "purchaseOrderSentLeftOut": "{count, plural, one{{count} ligne ne figure pas sur cette commande} other{{count} lignes ne figurent pas sur cette commande}}",
+  "@purchaseOrderSentLeftOut": {
+    "description": "how many lines of a delivery of a linked supplier are not on the purchase order",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "purchaseOrderReceiveShipped": "Les quantités sont celles que {business} a expédiées. Vérifiez-les avec ce qui est arrivé.",
+  "@purchaseOrderReceiveShipped": {
+    "description": "on the delivery form of an order whose linked supplier said what it shipped",
+    "placeholders": {
+      "business": {
+        "type": "String"
+      }
+    }
+  },
+  "orderShipmentReader": "{business} lit les jours d’expédition et les livraisons saisis ici.",
+  "@orderShipmentReader": {
+    "description": "on the forms for ship days and deliveries of an order shared with a linked customer: who reads them",
+    "placeholders": {
+      "business": {
+        "type": "String"
+      }
+    }
+  }
+}

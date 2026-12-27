@@ -25,6 +25,7 @@ import '../../../core/ui/app_snack.dart';
 import '../../../core/ui/form_choice_controls.dart';
 import '../../../core/ui/form_kit.dart';
 import '../../../l10n/app_localizations.dart';
+import '../domain/counterpart.dart' show CounterpartKind;
 import '../domain/delivery_destination.dart';
 import '../domain/document_handover.dart' show HandoverAddress;
 import '../domain/order_delivery.dart';
@@ -32,6 +33,7 @@ import '../providers/goods_delivery_providers.dart';
 import 'goods_delivery_picks.dart';
 import 'goods_delivery_unit_codes.dart';
 import 'goods_delivery_when_where.dart';
+import 'orders/order_shipment_reader.dart';
 import 'orders/partial_delivery_field.dart' show partialDeliverySourceText;
 import 'widgets/document_handover_lines.dart' show handoverAddressText, shownHandoverAddress;
 
@@ -57,6 +59,12 @@ Future<bool> showGoodsDeliverySheet(
       validate: () => {..._deliveryFieldErrors(l10n, open, form.outcome), ...form.goodsErrors(ref, l10n, format)},
       onSubmit: () => form.submit(ref, l10n),
       builder: (context, refresh) => [
+        if (document.source != GoodsDeliverySource.invoice)
+          OrderShipmentReader(
+            workspaceId: document.workspaceId,
+            kind: document.source == GoodsDeliverySource.quote ? CounterpartKind.quote : CounterpartKind.salesOrder,
+            documentId: document.sourceId,
+          ),
         // the days, the places and the tracked lines are read while the sheet is open already
         Consumer(
           builder: (context, ref, _) => Column(

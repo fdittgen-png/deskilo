@@ -331,6 +331,20 @@ class Counterpart {
   final CounterpartShipment? shipment;
 }
 
+/// Whether the other business reads what the seller of [order] ships now: the order is joined, both businesses share
+/// orders (else the server sends no `theirs`), and neither document is a draft or cancelled, nor the buyer's closed.
+bool sellerShipmentTold(Counterpart order) {
+  /// Whether a document that stands as [state] takes part.
+  bool stands(CounterpartDocumentState? state) =>
+      state == CounterpartDocumentState.stands || state == CounterpartDocumentState.unstated;
+  final sync = order.sync;
+  return order.side == CounterpartSide.seller &&
+      order.state == CounterpartState.linked &&
+      stands(sync?.mine.state) &&
+      stands(sync?.theirs?.state) &&
+      sync?.reason != CounterpartSyncReason.closed;
+}
+
 /// The shared order of the document [documentId] of [kind] among [rows]: one that stands before one that has ended; null
 /// when it is not shared, or [rows] could not be read.
 Counterpart? counterpartOf(List<Counterpart>? rows, CounterpartKind kind, String documentId) {
