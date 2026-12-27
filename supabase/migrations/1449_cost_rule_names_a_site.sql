@@ -241,4 +241,4 @@ $fn$;
 revoke execute on function public.lease_rent_spread_v1(uuid, uuid) from public, anon;
 grant execute on function public.lease_rent_spread_v1(uuid, uuid) to authenticated;
 
-select public.set_deskilo_schema_version(1448);
+select public.set_deskilo_schema_version(1449);

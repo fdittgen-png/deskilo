@@ -20,7 +20,7 @@
 //     left is unallocated, so direct + shared + unallocated = the operating
 //     costs;
 //   * the part of a site goes to its offices in equal parts and stays on the
-//     site while it has none (1448).
+//     site while it has none (1449).
 //
 // A Demo purchase line has no id of its own: a line rule names it as
 // `<purchase id>#<line number>`.
