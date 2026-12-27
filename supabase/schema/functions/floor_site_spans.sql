@@ -12,8 +12,8 @@ AS $function$
          case when h.taken_over then public.business_day(p_workspace_id, h.created_datetime) end
     from public.levels l
     left join public.sites d on d.workspace_id = l.workspace_id and d.is_default
-    left join public.level_sites h on h.floor_id = l.id
+    left join public.level_sites h on h.floor_id = l.id and h.workspace_id = l.workspace_id
     cross join lateral (select coalesce(h.belongs_to, l.site_id, d.id) as site_id) x
-    left join public.sites s on s.id = x.site_id
+    left join public.sites s on s.id = x.site_id and s.workspace_id = l.workspace_id
    where l.workspace_id = p_workspace_id
 $function$

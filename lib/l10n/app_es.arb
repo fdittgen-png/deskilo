@@ -12724,6 +12724,7 @@
   "floorSiteFrom": "¿Desde cuándo?",
   "floorSiteFromHelp": "Lo anterior a ese día se queda en la sede antigua: sus costes y sus reservas.",
   "floorSiteKnownFrom": "Conocido desde el {day}. La sede anterior a ese día no se registró.",
+  "floorSiteMoveFailed": "La planta no se ha movido. Inténtelo de nuevo.",
   "floorSiteMoveTitle": "{floor} pasa a {site}",
   "floorSiteUntil": "{site}, hasta el {to}",
   "foreignSiteInvoicesEmpty": "No se emitió ninguna factura desde una sede así.",

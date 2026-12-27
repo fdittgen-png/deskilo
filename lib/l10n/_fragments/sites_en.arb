@@ -140,5 +140,9 @@
         "type": "String"
       }
     }
+  },
+  "floorSiteMoveFailed": "The floor was not moved. Try again.",
+  "@floorSiteMoveFailed": {
+    "description": "said in the form when the move of a floor failed for no reason the server names"
   }
 }

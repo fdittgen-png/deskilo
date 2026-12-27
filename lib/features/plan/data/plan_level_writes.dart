@@ -7,8 +7,8 @@ import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show isoDay;
 
 import '../../../core/data/server_names.dart';
 import '../domain/floor_plan_repository.dart';
-import '../domain/floor_sites.dart';
 import '../domain/level.dart';
+import 'floor_site_rows.dart';
 import 'plan_rows.dart';
 import 'plan_write_seam.dart';
 
@@ -41,8 +41,8 @@ mixin PlanLevelWrites on PlanWriteSeam {
   }
 
   /// Reads the sites the floors had. Not kept on the device: the days a move may count from change with the books.
-  Future<FloorSites> fetchFloorSites(String workspaceId) async => FloorSites.fromJson(
-    await planClient.rpc<Map<String, dynamic>>('level_sites_v1', params: {'p_workspace_id': workspaceId}),
+  Future<FloorSites> fetchFloorSites(String workspaceId) async => floorSitesFromRow(
+    await planClient.rpc<Object?>('level_sites_v1', params: {'p_workspace_id': workspaceId}),
   );
 
   Future<void> renameLevel(String levelId, String name) async {

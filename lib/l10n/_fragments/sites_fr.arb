@@ -73,5 +73,6 @@
   "floorSiteEarlier": "Sites précédents",
   "floorSiteUntil": "{site}, jusqu’au {to}",
   "floorSiteBetween": "{site}, du {from} au {to}",
-  "floorSiteKnownFrom": "Connu depuis le {day}. Le site d’avant ce jour n’a pas été enregistré."
+  "floorSiteKnownFrom": "Connu depuis le {day}. Le site d’avant ce jour n’a pas été enregistré.",
+  "floorSiteMoveFailed": "L’étage n’a pas changé de site. Réessayez."
 }

@@ -12724,6 +12724,7 @@
   "floorSiteFrom": "À partir de quand ?",
   "floorSiteFromHelp": "Ce qui précède ce jour reste à l’ancien site : ses coûts et ses réservations.",
   "floorSiteKnownFrom": "Connu depuis le {day}. Le site d’avant ce jour n’a pas été enregistré.",
+  "floorSiteMoveFailed": "L’étage n’a pas changé de site. Réessayez.",
   "floorSiteMoveTitle": "{floor} passe à {site}",
   "floorSiteUntil": "{site}, jusqu’au {to}",
   "foreignSiteInvoicesEmpty": "Aucune facture n’a été émise depuis un tel site.",

@@ -4,7 +4,6 @@ import 'dart:typed_data';
 import 'package:deskilo/features/plan/domain/desk.dart';
 import 'package:deskilo/features/plan/domain/floor_plan.dart';
 import 'package:deskilo/features/plan/domain/floor_plan_repository.dart';
-import 'package:deskilo/features/plan/domain/floor_sites.dart';
 import 'package:deskilo/features/plan/domain/grid_geometry.dart';
 import 'package:deskilo/features/plan/domain/level.dart';
 import 'package:deskilo/features/plan/domain/office.dart';
@@ -13,6 +12,7 @@ import 'package:deskilo/features/plan/domain/seat_context.dart';
 import 'package:supabase_flutter/supabase_flutter.dart'
     show PostgrestException;
 
+import '../../codes/dk_code.dart';
 import '../../places/plan_places.dart';
 import '../demo_names.dart';
 import 'demo_workspace_domain.dart';
@@ -143,7 +143,9 @@ class FakeFloorPlanRepository implements FloorPlanRepository {
         : open != null && day.isBefore(open) && day.isBefore(today)
         ? '{"field": "day", "reason": "closed", "open_from": "${open.toIso8601String().substring(0, 10)}"}'
         : null;
-    if (refused != null) throw PostgrestException(message: 'a floor does not move on this day', code: 'DKG11', details: refused);
+    if (refused != null) {
+      throw PostgrestException(message: 'a floor does not move on this day', code: DkCode.dkg11, details: refused);
+    }
   }
 
   @override

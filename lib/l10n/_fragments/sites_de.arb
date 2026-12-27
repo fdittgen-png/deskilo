@@ -73,5 +73,6 @@
   "floorSiteEarlier": "Frühere Standorte",
   "floorSiteUntil": "{site}, bis {to}",
   "floorSiteBetween": "{site}, {from} bis {to}",
-  "floorSiteKnownFrom": "Bekannt seit {day}. Der Standort vor diesem Tag wurde nicht festgehalten."
+  "floorSiteKnownFrom": "Bekannt seit {day}. Der Standort vor diesem Tag wurde nicht festgehalten.",
+  "floorSiteMoveFailed": "Die Etage wurde nicht verschoben. Versuchen Sie es erneut."
 }

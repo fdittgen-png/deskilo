@@ -2,7 +2,7 @@
 -- The site of a floor has a first day: a move counts from its day on and what was before stays. The costs of a month, the
 -- offices of a site, a booking and the leases read the site of their own day.
 begin;
-select plan(75);
+select plan(88);
 
 
 create function pg_temp.u(n int) returns uuid language sql immutable as $$
@@ -272,8 +272,72 @@ select is((select count(*)::int from public.place_path(pg_temp.u(11), 'level', p
 insert into public.sites (id, workspace_id, name, is_default) values (pg_temp.u(38), pg_temp.u(11), 'First', true);
 select is(pg_temp.days(49), 'ever>38', 'the first site has the floor since always');
 
+-- ----- a floor belongs to a site of its own business, however it is written
+-- 39 is the site of the other business until here, 38 its only one now
+create function pg_temp.wrote(p_who int, p_sql text) returns text language plpgsql as $$
+begin
+  if p_who is not null then
+    perform set_config('request.jwt.claims', jsonb_build_object('sub', pg_temp.u(p_who), 'role', 'authenticated')::text, true);
+    set local role authenticated;
+  end if;
+  execute p_sql;
+  reset role;
+  return 'written';
+exception when others then
+  reset role;
+  return 'refused ' || sqlstate;
+end $$;
+select is(pg_temp.wrote(1, format('insert into public.levels (workspace_id, name, site_id) values (%L, ''Far'', %L)', pg_temp.u(10), pg_temp.u(38))), 'refused 23503', 'a new floor with the site of another business is refused to its owner');
+select is(pg_temp.wrote(1, format('update public.levels set site_id = %L where id = %L', pg_temp.u(38), pg_temp.u(41))), 'refused 23503', 'and so is a floor that is changed');
+select is(pg_temp.wrote(null, format('insert into public.levels (workspace_id, name, site_id) values (%L, ''Far'', %L)', pg_temp.u(10), pg_temp.u(38))), 'refused 23503', 'also when the server itself writes it');
+select is(pg_temp.wrote(null, format('update public.levels set site_id = %L where id = %L', pg_temp.u(38), pg_temp.u(41))), 'refused 23503', 'or changes it');
+select is(pg_temp.move(41, 38), 'refused {"reason": "site_unknown"}', 'a move there is refused');
+select is(pg_temp.wrote(null, format('insert into public.level_sites (workspace_id, floor_id, starts_on, belongs_to, named) values (%L, %L, ''2025-12-01'', %L, true)', pg_temp.u(10), pg_temp.u(41), pg_temp.u(38))), 'refused DKN04', 'and no day of a floor names it');
+select is(pg_temp.wrote(null, format('update public.level_sites set belongs_to = %L where floor_id = %L', pg_temp.u(38), pg_temp.u(41))), 'refused DKN04', 'nor is changed to it');
+select is(pg_temp.wrote(null, format('insert into public.level_sites (workspace_id, floor_id, starts_on, belongs_to, named) values (%L, %L, ''2025-12-01'', %L, true)', pg_temp.u(11), pg_temp.u(41), pg_temp.u(38))), 'refused 23503', 'nor does a day of one business name the floor of another');
+insert into public.members (workspace_id, user_id, is_owner, is_admin, status)
+select pg_temp.u(11), pg_temp.u(1), true, true, 'active' where not exists (select 1 from public.members where workspace_id = pg_temp.u(11) and user_id = pg_temp.u(1));
+do $$ begin
+  perform set_config('request.jwt.claims', jsonb_build_object('sub', pg_temp.u(1), 'role', 'authenticated')::text, true);
+  perform public.import_floor_plan_v3(pg_temp.u(11), '[{"name": "Only", "sort_order": 0, "site": "Vide", "offices": []}]', '[]');
+end $$;
+select is((select string_agg(l.name || '>' || pg_temp.no(h.belongs_to), ' ') from public.levels l join public.level_sites h on h.floor_id = l.id where l.workspace_id = pg_temp.u(11)),
+  'Only>38', 'an imported plan that says the name of a site elsewhere puts its floor to the default site of its own business');
+select is((select count(*)::int
+             from public.workspaces w join public.levels l on l.workspace_id = w.id
+             cross join (values (null::date), ('2025-05-01'), ('2025-06-20'), ('2025-09-01'), ('2090-01-01')) d(day)
+             left join lateral public.floor_site_on(w.id, l.id, d.day) f on true
+             left join lateral public.place_path(w.id, 'level', l.id, d.day) p on p.depth = 0
+             left join lateral public.purchase_resource_site(w.id, 'level', l.id, d.day) r on true
+             left join lateral (select (public.reservation_site(jsonb_populate_record(null::public.reservations,
+               jsonb_build_object('level_id', l.id, 'starts_at', coalesce(d.day, '2026-01-01'))))).*) b on true
+             join public.sites other on other.workspace_id <> w.id and (other.id in (f.site_id, p.id, r.site_id, b.id) or other.name in (f.name, p.name, b.name))
+            where w.id in (pg_temp.u(10), pg_temp.u(11))), 0, 'no floor answers with a site of another business on any day');
+select is((select count(*)::int from public.sites other join (values (10), (11)) w(n) on other.workspace_id <> pg_temp.u(w.n)
+            where other.workspace_id in (pg_temp.u(10), pg_temp.u(11))
+              and (exists (select 1 from public.floor_site_spans(pg_temp.u(w.n)) s where s.site_id = other.id or s.name = other.name)
+                or exists (select 1 from public.site_offices_on(pg_temp.u(w.n), other.id, '2025-06-20'))
+                or position(other.id::text in pg_temp.ask(1, format('select public.level_sites_v1(%L)', pg_temp.u(w.n)))) > 0
+                or position(other.id::text in pg_temp.ask(1, format('select public.kpi_cost_allocation(%L, ''2025-05'', ''2025-12'')', pg_temp.u(w.n)))) > 0)),
+  0, 'nor do the days, the offices, the reader and the costs');
+
 -- ----- the floors that were there before the days were kept
+alter table public.levels drop constraint levels_site_id_fkey;
+set local session_replication_role = replica;
+update public.levels set site_id = pg_temp.u(38) where id = pg_temp.u(43);
+set local session_replication_role = origin;
 delete from public.level_sites;
+-- BEGIN UPGRADE 1458_site_figures.sql
+-- A floor belongs to a site of its own business, or names none and is at the default site. Without the triggers, so that the
+-- upgrade asks no lease.
+alter table public.levels disable trigger user;
+update public.levels l set site_id = null
+ where l.site_id is not null and not exists (select 1 from public.sites s where s.id = l.site_id and s.workspace_id = l.workspace_id);
+alter table public.levels enable trigger user;
+alter table public.levels drop constraint if exists levels_site_id_fkey;
+alter table public.levels add constraint levels_site_id_fkey
+  foreign key (workspace_id, site_id) references public.sites (workspace_id, id) on delete set null (site_id);
+-- END UPGRADE
 -- BEGIN UPGRADE 1458_site_figures.sql
 insert into public.level_sites (workspace_id, floor_id, belongs_to, named, taken_over)
 select l.workspace_id, l.id, coalesce(l.site_id, d.id), l.site_id is not null, true
@@ -283,11 +347,15 @@ select l.workspace_id, l.id, coalesce(l.site_id, d.id), l.site_id is not null, t
 select is((select count(*)::int from public.levels l where not exists (select 1 from public.level_sites h where h.floor_id = l.id and h.starts_on is null and h.taken_over)),
   0, 'every floor is taken over with its present site');
 select is(pg_temp.days(41) || ', ' || pg_temp.days(42), 'ever>32, ever>31', 'one that names a site at it, one that names none at the default site');
+select is((select site_id from public.levels where id = pg_temp.u(43)), null, 'a floor that names no site of its own business names none');
+select is(pg_temp.days(43), 'ever>31', 'and is taken over at the default site of its own');
 select is(pg_temp.ask(1, format('select public.level_sites_v1(%L) -> ''floors'' -> 0 -> ''spans'' -> 0 ->> ''taken_over_on''', pg_temp.u(10))),
   public.workspace_today(pg_temp.u(10))::text, 'and the reader says from which day on it is known');
 
-do $$ begin delete from public.workspaces where id = pg_temp.u(11); end $$;
-select is((select count(*)::int from public.level_sites where workspace_id = pg_temp.u(11)), 0, 'the days leave with the business');
+insert into public.workspaces (id, name, country_code, currency_code, timezone, created_by, environment) values (pg_temp.u(12), 'Leaves', 'FR', 'EUR', 'Europe/Paris', pg_temp.u(1), 'dev');
+insert into public.levels (workspace_id, name) values (pg_temp.u(12), 'Its floor');
+delete from public.workspaces where id = pg_temp.u(12);
+select is((select count(*)::int from public.level_sites where workspace_id = pg_temp.u(12)), 0, 'the days leave with the business');
 
 select * from finish();
 rollback;

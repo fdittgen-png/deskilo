@@ -24424,6 +24424,10 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get floorSiteMoveFailed =>
+      'Die Etage wurde nicht verschoben. Versuchen Sie es erneut.';
+
+  @override
   String floorSiteMoveTitle(String floor, String site) {
     return '$floor zieht um zu $site';
   }

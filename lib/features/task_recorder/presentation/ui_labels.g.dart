@@ -9749,6 +9749,7 @@ Map<String, _Getter> _part14() => {
   'financesPeriodAll': (l) => l.financesPeriodAll,
   'financesStateCreditOpen': (l) => l.financesStateCreditOpen,
   'financesTakeBack': (l) => l.financesTakeBack,
+  'floorSiteMoveFailed': (l) => l.floorSiteMoveFailed,
   'gettingStartedActionChooseTime': (l) => l.gettingStartedActionChooseTime,
   'gettingStartedStateCompleted': (l) => l.gettingStartedStateCompleted,
   'goodsDeliverChange': (l) => l.goodsDeliverChange,

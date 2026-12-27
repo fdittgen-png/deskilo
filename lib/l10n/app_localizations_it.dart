@@ -24378,6 +24378,9 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String get floorSiteMoveFailed => 'Il piano non è stato spostato. Riprovi.';
+
+  @override
   String floorSiteMoveTitle(String floor, String site) {
     return '$floor passa a $site';
   }

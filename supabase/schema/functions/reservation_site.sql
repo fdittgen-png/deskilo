@@ -13,6 +13,6 @@ AS $function$
                             coalesce(r.level_id, r.office_id, r.desk_id, r.seat_id)) c
     join public.levels l on l.id = c.id
     cross join lateral public.floor_site_on(l.workspace_id, l.id, public.business_day(l.workspace_id, r.starts_at)) f
-    left join public.sites st on st.id = f.site_id
+    left join public.sites st on st.id = f.site_id and st.workspace_id = l.workspace_id
    where c.kind = 'level' and f.named
 $function$

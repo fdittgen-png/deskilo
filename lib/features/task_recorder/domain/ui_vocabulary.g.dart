@@ -16472,6 +16472,7 @@ const Set<String> uiLabelKeys = {
   'floorSiteEarlier',
   'floorSiteFrom',
   'floorSiteFromHelp',
+  'floorSiteMoveFailed',
   'foreignSiteInvoicesEmpty',
   'foreignSiteInvoicesIntro',
   'foreignSiteInvoicesTitle',

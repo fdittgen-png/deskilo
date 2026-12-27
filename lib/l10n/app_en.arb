@@ -32411,6 +32411,10 @@
       }
     }
   },
+  "floorSiteMoveFailed": "The floor was not moved. Try again.",
+  "@floorSiteMoveFailed": {
+    "description": "said in the form when the move of a floor failed for no reason the server names"
+  },
   "floorSiteMoveTitle": "{floor} moves to {site}",
   "@floorSiteMoveTitle": {
     "description": "title of the form that moves a floor to another site",

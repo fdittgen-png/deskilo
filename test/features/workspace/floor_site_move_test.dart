@@ -1,11 +1,13 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // The site of a floor changes from a day on: the form asks for the day, says what stays, and the earlier sites stand below.
+import 'package:deskilo/core/codes/dk_code.dart';
 import 'package:deskilo/core/demo/data/floor_plan_repository.dart';
 import 'package:deskilo/core/ui/date_field.dart';
 import 'package:deskilo/core/ui/dropdown_field.dart';
 import 'package:deskilo/features/plan/domain/floor_sites.dart';
 import 'package:deskilo/features/plan/domain/level.dart';
+import 'package:deskilo/features/plan/presentation/widgets/floor_site_move.dart';
 import 'package:deskilo/features/plan/providers/floor_plan_providers.dart';
 import 'package:deskilo/features/workspace/domain/site.dart';
 import 'package:deskilo/features/workspace/presentation/screens/sites_screen.dart';
@@ -117,7 +119,7 @@ void main() {
       ('{"field": "day", "reason": "closed", "open_from": "2026-07-01"}', 'The first open day is Jul 1, 2026.'),
       ('{"field": "day", "reason": "ahead"}', 'A floor moves today or on a day that is over.'),
     ]) {
-      floors.refusal = PostgrestException(message: 'no', code: 'DKG11', details: details);
+      floors.refusal = PostgrestException(message: 'no', code: DkCode.dkg11, details: details);
       await tester.tap(_key('floor-site-save'));
       await tester.pumpAndSettle();
       expect(find.textContaining(words), findsOneWidget);
@@ -169,4 +171,26 @@ void main() {
       ('d', DateTime(2026, 7, 10), null),
     ]);
   });
+
+  testWidgets('a move that fails without a reason says so and stays open, and leaving it moves nothing', (tester) async {
+    await _pump(tester, _Floors());
+    final moved = showFloorSiteMove(
+      tester.element(find.byType(SitesScreen)),
+      level: const Level(id: 'level-1', workspaceId: 'ws-1', name: 'Ground', sortOrder: 0),
+      siteName: 'Annex',
+      days: FloorSites(today: DateTime(2026, 9, 14)),
+      wordsOf: (_, _) => null,
+      move: (_) async => throw const PostgrestException(message: 'down'),
+    );
+    await tester.pump();
+    await tester.pump(const Duration(seconds: 1));
+    await tester.tap(_key('floor-site-save'));
+    await tester.pump();
+    await tester.pump(const Duration(seconds: 1));
+    expect(find.text('The floor was not moved. Try again.'), findsOneWidget);
+    Navigator.of(tester.element(_key('floor-site-save'))).pop();
+    await tester.pump(const Duration(seconds: 1));
+    expect(await moved, isFalse);
+  });
+
 }

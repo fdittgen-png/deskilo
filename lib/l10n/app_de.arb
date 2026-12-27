@@ -12724,6 +12724,7 @@
   "floorSiteFrom": "Ab wann?",
   "floorSiteFromHelp": "Was vor diesem Tag war, bleibt beim alten Standort: seine Kosten und seine Buchungen.",
   "floorSiteKnownFrom": "Bekannt seit {day}. Der Standort vor diesem Tag wurde nicht festgehalten.",
+  "floorSiteMoveFailed": "Die Etage wurde nicht verschoben. Versuchen Sie es erneut.",
   "floorSiteMoveTitle": "{floor} zieht um zu {site}",
   "floorSiteUntil": "{site}, bis {to}",
   "foreignSiteInvoicesEmpty": "Von einem solchen Standort wurde keine Rechnung ausgestellt.",

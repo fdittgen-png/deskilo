@@ -8,27 +8,6 @@ typedef FloorSiteSpan = ({String? siteId, String name, DateTime? from, DateTime?
 class FloorSites {
   const FloorSites({required this.today, this.openFrom, this.spans = const {}});
 
-  /// Reads the answer of the server.
-  factory FloorSites.fromJson(Map<String, dynamic> json) => FloorSites(
-    today: DateTime.parse(json['today'] as String),
-    openFrom: _day(json['open_from']),
-    spans: {
-      for (final floor in (json['floors'] as List).cast<Map<String, dynamic>>())
-        floor['level_id'] as String: [
-          for (final span in (floor['spans'] as List).cast<Map<String, dynamic>>())
-            (
-              siteId: span['site_id'] as String?,
-              name: span['name'] as String,
-              from: _day(span['from']),
-              to: _day(span['to']),
-              takenOver: _day(span['taken_over_on']),
-            ),
-        ],
-    },
-  );
-
-  static DateTime? _day(Object? value) => value is String ? DateTime.parse(value) : null;
-
   /// The day of the business, the latest a move may count from.
   final DateTime today;
 
@@ -44,3 +23,6 @@ class FloorSites {
     return all.isEmpty ? const [] : all.sublist(0, all.length - 1).reversed.toList();
   }
 }
+
+/// A site a floor can be put to: what the choice needs of it.
+typedef FloorSiteChoice = ({String id, String name, bool isDefault});

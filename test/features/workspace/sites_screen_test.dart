@@ -118,7 +118,8 @@ void main() {
     // the form stays open and says it there
     expect(why, findsOneWidget);
     Navigator.of(tester.element(_key('floor-site-save'))).pop();
-    await tester.pumpAndSettle();
+    await tester.pump();
+    await tester.pump(const Duration(seconds: 1));
 
     for (final button in ['site-save', 'site-delete']) {
       await tester.tap(_key('site-site-2'));

@@ -7,10 +7,7 @@ CREATE OR REPLACE FUNCTION public.level_sites_v1(p_workspace_id uuid)
  SET search_path TO 'public'
 AS $function$
 begin
-  if auth.uid() is null or public.mcp_is_delegated() or public.has_permission(p_workspace_id, 'manageSites') is not true then
-    perform public.refuse('DKN01', null, 'the sites of the floors are shown to whoever sets them');
-  end if;
-  perform public.require_feature(p_workspace_id, 'multiSite');
+  perform public.command_actor(p_workspace_id, 'manageSites', 'multiSite');
   return (
     with marked as (
       select s.*, s.site_id is distinct from lag(s.site_id) over (partition by s.floor_id order by s.from_day) as first

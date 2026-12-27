@@ -10,6 +10,9 @@ import 'office.dart';
 import 'seat.dart';
 import 'seat_context.dart';
 
+// what the repository answers with, for those who stand in for it
+export 'floor_sites.dart' show FloorSiteSpan, FloorSites;
+
 /// Pure-Dart floor-plan boundary. Writes are owner-only (enforced by RLS;
 /// the UI additionally hides editor affordances from non-owners).
 abstract class FloorPlanRepository {

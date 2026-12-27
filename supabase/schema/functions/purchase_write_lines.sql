@@ -24,24 +24,24 @@ declare
 begin
   if p_lines is null or jsonb_typeof(p_lines) <> 'array'
      or jsonb_array_length(p_lines) not between 1 and 200 then
-    raise exception 'a purchase has between 1 and 200 lines';
+    perform public.refuse('DKG11', '{"field": "lines", "reason": "count"}'::jsonb, 'a purchase has between 1 and 200 lines');
   end if;
   delete from public.purchase_lines where purchase_id = p_purchase_id;
   for e in select value from jsonb_array_elements(p_lines) loop
     n := n + 1;
     v_gross := (e ->> 'gross_cents')::bigint;
-    if v_gross is null or v_gross < 0 then raise exception 'a line needs a gross amount'; end if;
+    if v_gross is null or v_gross < 0 then perform public.refuse('DKG11', '{"field": "gross", "reason": "missing"}'::jsonb, 'a line needs a gross amount'); end if;
     v_net := nullif(e ->> 'net_cents', '')::bigint;
     v_tax := nullif(e ->> 'tax_cents', '')::bigint;
     if (v_net is null) <> (v_tax is null) then
-      raise exception 'net and tax are given together or not at all';
+      perform public.refuse('DKG11', '{"field": "net", "reason": "incomplete"}'::jsonb, 'net and tax are given together or not at all');
     end if;
     if v_net is not null and v_net + v_tax <> v_gross then
-      raise exception 'net plus tax is not the gross amount';
+      perform public.refuse('DKG11', '{"field": "gross", "reason": "sum"}'::jsonb, 'net plus tax is not the gross amount');
     end if;
     v_rec := nullif(e ->> 'recoverable_tax_cents', '')::bigint;
     if v_rec is not null and (v_tax is null or v_rec < 0 or v_rec > v_tax) then
-      raise exception 'the recoverable tax lies between 0 and the tax';
+      perform public.refuse('DKG11', '{"field": "recoverable_tax", "reason": "range"}'::jsonb, 'the recoverable tax lies between 0 and the tax');
     end if;
     v_kind := coalesce(nullif(e ->> 'recognition_kind', ''), 'unresolved');
     if coalesce((e ->> 'is_service')::boolean, false) and v_kind <> 'operating' then
@@ -54,11 +54,11 @@ begin
     v_rkind := nullif(e ->> 'resource_kind', '');
     v_rid := nullif(e ->> 'resource_id', '')::uuid;
     if (v_rkind is null) <> (v_rid is null) then
-      raise exception 'a resource is named by its kind and its id';
+      perform public.refuse('DKG11', '{"field": "resource", "reason": "incomplete"}'::jsonb, 'a resource is named by its kind and its id');
     end if;
     if v_rkind is not null then
       if v_rkind not in ('level', 'office', 'desk', 'seat') then
-        raise exception 'unknown resource kind';
+        perform public.refuse('DKN04', '{"field": "resource_kind", "reason": "unknown"}'::jsonb, 'unknown resource kind');
       end if;
       v_found := false;
       v_rsite := null;
@@ -66,12 +66,12 @@ begin
         -- the day of the bill, now while it has none
         from public.purchase_resource_site(p_workspace_id, v_rkind, v_rid, (select coalesce(d.original_date, d.received_on)
                from public.purchase_documents d where d.id = p_purchase_id and d.workspace_id = p_workspace_id)) r;
-      if not coalesce(v_found, false) then raise exception 'unknown resource'; end if;
+      if not coalesce(v_found, false) then perform public.refuse('DKN04', '{"field": "resource", "reason": "unknown"}'::jsonb, 'unknown resource'); end if;
       if v_site is not null and v_rsite is not null and v_site <> v_rsite then
-        raise exception 'the resource lies on another site';
+        perform public.refuse('DKG11', '{"field": "site", "reason": "other_site"}'::jsonb, 'the resource lies on another site');
       end if;
       -- a site that was deleted since is not written on the line: the place still says it
-      v_site := coalesce(v_site, (select s.id from public.sites s where s.id = v_rsite));
+      v_site := coalesce(v_site, (select s.id from public.sites s where s.id = v_rsite and s.workspace_id = p_workspace_id));
     end if;
     -- #3294 step 4 -- the item the line bought: a catalogue entry of this
     -- space, with how many of it; an item without a quantity is refused.
@@ -80,10 +80,10 @@ begin
     if v_item is not null then
       if not exists (select 1 from public.services s
                       where s.id = v_item and s.workspace_id = p_workspace_id) then
-        raise exception 'unknown item';
+        perform public.refuse('DKN04', '{"field": "item", "reason": "unknown"}'::jsonb, 'unknown item');
       end if;
       if nullif(e ->> 'quantity', '') is null or v_qty <= 0 then
-        raise exception 'an item is bought in a quantity above zero';
+        perform public.refuse('DKG11', '{"field": "quantity", "reason": "not_positive"}'::jsonb, 'an item is bought in a quantity above zero');
       end if;
     end if;
     if v_item is not null and not public.unit_is_pickable(p_workspace_id, e ->> 'unit', v_item) then
@@ -91,7 +91,7 @@ begin
     end if;
     if v_site is not null and not exists (
          select 1 from public.sites s where s.id = v_site and s.workspace_id = p_workspace_id) then
-      raise exception 'unknown site';
+      perform public.refuse('DKN04', '{"field": "site", "reason": "unknown"}'::jsonb, 'unknown site');
     end if;
     insert into public.purchase_lines
       (workspace_id, purchase_id, line_no, description, quantity, unit, gross_cents,

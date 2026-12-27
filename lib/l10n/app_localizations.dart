@@ -37389,6 +37389,12 @@ abstract class AppLocalizations {
   /// **'Known since {day}. The site before that day was not recorded.'**
   String floorSiteKnownFrom(String day);
 
+  /// said in the form when the move of a floor failed for no reason the server names
+  ///
+  /// In en, this message translates to:
+  /// **'The floor was not moved. Try again.'**
+  String get floorSiteMoveFailed;
+
   /// title of the form that moves a floor to another site
   ///
   /// In en, this message translates to:

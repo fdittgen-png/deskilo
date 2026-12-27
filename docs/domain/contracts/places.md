@@ -66,6 +66,7 @@ Declared states: `not_said`, `own`, `from_around`.
 | a class in a meeting room and a booking of it refuse each other, as do the places it is in | the guards over `places_meet` |
 | the page of a place grants nothing: a use is said only while its function is on and to whoever may open the page behind it, and a use left out is not denied | `placeUsesFromApp`; `test/app/place_uses_wiring_test.dart` holds the functions and rights of each |
 | a place that is gone, one that is not open to the reader and one without a page are said in the same words, without a name | `PlacePage` |
+| a floor belongs to a site of its own business, now and on every day | `levels (workspace_id, site_id)` refers to `sites (workspace_id, id)`; a day of a floor is checked by `level_site_own` when it is written, and keeps the name of a site that was deleted |
 | a move of a floor counts from its day on and moves no booking, cost or figure of an earlier day | `level_sites`, written by the triggers on `levels` and `sites`; the costs of a period are placed line by line on the day of each line |
 | a closed period never changes: a floor moves on no day that lies in or before one, and the refusal names the first open day | `set_level_site` over `site_day_open_from`; today is always accepted, as for a payment |
 | a floor is under two leases on no day from its move on, by a lease that has ended since neither | `lease_floors_check` and `lease_places_check` with the day of the move |

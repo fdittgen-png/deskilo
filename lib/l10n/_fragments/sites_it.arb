@@ -73,5 +73,6 @@
   "floorSiteEarlier": "Sedi precedenti",
   "floorSiteUntil": "{site}, fino al {to}",
   "floorSiteBetween": "{site}, dal {from} al {to}",
-  "floorSiteKnownFrom": "Noto dal {day}. La sede prima di quel giorno non è stata registrata."
+  "floorSiteKnownFrom": "Noto dal {day}. La sede prima di quel giorno non è stata registrata.",
+  "floorSiteMoveFailed": "Il piano non è stato spostato. Riprovi."
 }

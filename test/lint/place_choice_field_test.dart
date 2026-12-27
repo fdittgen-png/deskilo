@@ -51,9 +51,9 @@ const _noPlaceChosen = {
   'lib/features/money/presentation/widgets/premises_lease_fields.dart': 'the lessor; the places have the shared part',
   'lib/features/money/presentation/widgets/purchase_receipt_sheet.dart':
       'the category and the VAT rate; its place is PurchasePlaceField',
+  'lib/features/plan/presentation/widgets/floor_site_list.dart': 'the site of each floor, among the sites alone',
   'lib/features/stock/presentation/stock_place_editor.dart':
       'the kind, the use and the storage place around it; where it stands has the shared part',
-  'lib/features/workspace/presentation/screens/sites_screen.dart': 'the site of each floor, among the sites alone',
   'lib/features/workspace/presentation/widgets/setting_place_sheet.dart': 'a place of the stock, a shelf',
 };
 

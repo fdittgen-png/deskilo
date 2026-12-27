@@ -24447,6 +24447,10 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get floorSiteMoveFailed =>
+      'L’étage n’a pas changé de site. Réessayez.';
+
+  @override
   String floorSiteMoveTitle(String floor, String site) {
     return '$floor passe à $site';
   }

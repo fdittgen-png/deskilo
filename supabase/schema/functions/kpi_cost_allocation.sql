@@ -86,7 +86,7 @@ begin
                             from ls where ls.minor <> 0 and ls.outcome in ('rule', 'placed', 'site')) q
                    where q.site_id is not null
                    group by q.site_id) z
-            left join public.sites si on si.id = z.site_id), '[]'::jsonb)
+            left join public.sites si on si.id = z.site_id and si.workspace_id = p_workspace_id), '[]'::jsonb)
     into v_total, v_direct, v_shared, v_placed, v_conflicts, v_mixed, v_resources, v_rules, v_sites;
 
   if v_mixed then
