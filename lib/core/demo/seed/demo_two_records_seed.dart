@@ -27,6 +27,9 @@ const demoTwiceInvoiceId = 'demo-invoice-delorme-pass';
 /// How many days ago she bought the pass: long enough for the classes she used of it.
 const demoTwiceBoughtDaysAgo = 35;
 
+/// The country of the reference business, where she lives.
+const _country = 'FR';
+
 /// Her two records, the one for her invoices first.
 const demoTwiceRecords = <BillingParty>[
   BillingParty(
@@ -39,7 +42,7 @@ const demoTwiceRecords = <BillingParty>[
       street: '5 rue de la Foire',
       postalCode: '34120',
       city: 'Pézenas',
-      countryCode: 'FR',
+      countryCode: _country,
       email: 'margaux.delorme@example.test',
     ),
   ),
@@ -50,7 +53,7 @@ const demoTwiceRecords = <BillingParty>[
     draft: BillingPartyDraft(
       firstName: 'Margaux',
       lastName: 'Delorme',
-      countryCode: 'FR',
+      countryCode: _country,
       email: 'Margaux.Delorme@example.test',
       phone: '+33 6 12 34 56 78',
     ),
@@ -80,7 +83,7 @@ void seedDemoTwoRecordsInvoice(DemoMoney money, DateTime today) {
       workspaceAddress: demoSpaceAddress,
       issuerName: 'Ada Lindqvist',
       signature: 'demo',
-      buyerParty: const InvoiceParty(name: buyer, country: 'FR'),
+      buyerParty: const InvoiceParty(name: buyer, country: _country),
       legalSnapshot: demoFrozenCapacity('consumer'),
       dueOn: bought,
     ),
