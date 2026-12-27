@@ -1,7 +1,7 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
 -- Written by scripts/function_snapshot.py from pg_get_functiondef: never edited by hand (#4397).
-CREATE OR REPLACE FUNCTION public.stock_place_stands(p_location_id uuid, OUT kind text, OUT id uuid, OUT given_by uuid)
- RETURNS SETOF record
+CREATE OR REPLACE FUNCTION public.stock_place_stands(p_location_id uuid)
+ RETURNS TABLE(kind text, id uuid, given_by uuid)
  LANGUAGE sql
  STABLE SECURITY DEFINER
  SET search_path TO ''

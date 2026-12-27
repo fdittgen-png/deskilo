@@ -8385,7 +8385,7 @@ routine public.stock_pieces_difference(p_workspace_id uuid, p_item_id uuid, p_pl
 routine public.stock_pieces_move(p_workspace_id uuid, p_item_id uuid, p_variant uuid, p_lot uuid, p_line jsonb, p_from uuid, p_to uuid, p_reason text, p_qty numeric) -> uuid[] | function | definer | volatile | exec:service_role | body:be42353e49b9
 routine public.stock_place(p_workspace_id uuid, p_kind text) -> uuid | function | definer | stable | exec:service_role | body:d8a6625b10f4
 routine public.stock_place_is_virtual(p_location_id uuid) -> boolean | function | definer | stable | exec:service_role | body:51374325b462
-routine public.stock_place_stands(p_location_id uuid, OUT kind text, OUT id uuid, OUT given_by uuid) -> SETOF record | function | definer | stable | exec:service_role | body:cd410d38cf43
+routine public.stock_place_stands(p_location_id uuid) -> TABLE(kind text, id uuid, given_by uuid) | function | definer | stable | exec:service_role | body:29ea93df5b84
 routine public.stock_place_tree(p_workspace_id uuid, p_root uuid) -> TABLE(id uuid, depth integer) | function | definer | stable | exec:service_role | body:5b3743876319
 routine public.stock_places_standing_v1(p_workspace_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:9c01c27c0ced
 routine public.stock_put_away_apply(p_workspace_id uuid, p_actor uuid, p_command uuid, p_receipt_id uuid, p_allocations jsonb) -> jsonb | function | definer | volatile | exec:service_role | body:2f36000689cd

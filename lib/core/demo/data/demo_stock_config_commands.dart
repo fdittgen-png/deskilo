@@ -24,7 +24,7 @@ import 'supplier_repository.dart';
 
 /// The in-memory configuration of the reference business.
 class DemoStockConfigCommands implements StockConfigCommands, SupplierTermsReader {
-  DemoStockConfigCommands(this.workspaceId, {this.candidates});
+  DemoStockConfigCommands(this.workspaceId, {this.candidates, this.plan});
 
   /// The suppliers the business buys from, as its purchases keep them: an article may be of any of them.
   FakeSupplierRepository? purchasing;

@@ -61,8 +61,10 @@ language sql stable security definer set search_path = '' as $fn$
       else (select case when s.is_default then '0' else '1' end || lpad((s.sort_order + 2147483648)::text, 10, '0') || s.name
               from public.sites s where s.id = p.id) end as rank) r
 $fn$;
+revoke execute on function public.lease_place_spot(uuid, text, uuid) from public, anon, authenticated;
 
 -- The site the floor of a place names, null where it names none: whoever asks decides what a floor without a site means.
+-- restates 0587
 create or replace function public.purchase_resource_site(p_workspace_id uuid, p_kind text, p_id uuid)
 returns table (found boolean, site_id uuid) language sql stable security definer set search_path = public as $fn$
   select true, l.site_id
@@ -70,8 +72,10 @@ returns table (found boolean, site_id uuid) language sql stable security definer
     join public.levels l on l.id = c.id and l.workspace_id = p_workspace_id
    where c.kind = 'level'
 $fn$;
+revoke execute on function public.purchase_resource_site(uuid, text, uuid) from public, anon, authenticated;
 
 -- The site the floor of a booking names; no row's worth for a floor that names none.
+-- restates 0169
 create or replace function public.reservation_site(r public.reservations)
 returns public.sites language sql stable security definer set search_path = public as $fn$
   select st
@@ -82,6 +86,7 @@ returns public.sites language sql stable security definer set search_path = publ
     join public.sites st on st.id = l.site_id
    where c.kind = 'level'
 $fn$;
+revoke execute on function public.reservation_site(public.reservations) from public, anon, authenticated;
 
 -- ── a class room that is a meeting room ─────────────────────────────────────────────────────────────────
 
@@ -91,6 +96,7 @@ alter table public.session_rooms add constraint session_rooms_place_shape
 
 -- A class room is a meeting room, a table, a room or a floor of its own business. Whether meeting rooms can be booked is not
 -- asked: the class room is only a place.
+-- restates 1117
 create or replace function public.session_rooms_place_rule()
 returns trigger language plpgsql security definer set search_path = public as $fn$
 declare
@@ -115,6 +121,7 @@ begin
   return new;
 end;
 $fn$;
+revoke execute on function public.session_rooms_place_rule() from public, anon, authenticated;
 
 -- A place of place_path in one row: its names from the site down, and whether this member sees it. The plan shows a room and its
 -- floor to whoever they are open to, and a site to everybody of the business. No row for a place the business does not have.
@@ -191,15 +198,15 @@ begin
     $a$  v_result := jsonb_build_object('place_id', v_id, 'revision', v_rev, 'replayed', false);$a$,
     $b$  perform public.stock_location_stand_save(p_workspace_id, v_id, p_place);
   v_result := jsonb_build_object('place_id', v_id, 'revision', v_rev, 'replayed', false);$b$);
-  if v is null then raise exception 'save_stock_location_v1 is not as expected'; end if;
+  if v is null then raise exception 'save_stock_location_v1 is not as expected' using errcode = 'DKQ05'; end if;
   execute v;
 end;
 $patch$;
 
 -- Where a storage place stands: its own link, else that of the nearest one around it that has one (given_by). The nearest counts,
 -- also when it lies elsewhere than one further out: a floor may move. No row where nobody says it.
-create function public.stock_place_stands(p_location_id uuid, out kind text, out id uuid, out given_by uuid)
-returns setof record language sql stable security definer set search_path = '' as $fn$
+create function public.stock_place_stands(p_location_id uuid)
+returns table (kind text, id uuid, given_by uuid) language sql stable security definer set search_path = '' as $fn$
   with recursive up as (
     select l.id, l.parent_id, l.stands_kind, l.stands_id, 0 as hops from public.stock_locations l where l.id = p_location_id
     union all

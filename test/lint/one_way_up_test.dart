@@ -10,9 +10,9 @@
 // room; and a floor's own site, which takes no way.
 //
 // The list names every function that still goes by hand, each with why. It only gets shorter.
-import 'dart:io';
-
 import 'package:flutter_test/flutter_test.dart';
+
+import 'lint_sources.dart';
 
 /// The one way itself.
 const _theWay = 'place_chain';
@@ -63,8 +63,8 @@ bool goesByHand(String sql) {
 void main() {
   test('no other function goes from a place up to its floor by hand, and the list only gets shorter', () {
     final found = {
-      for (final f in Directory('supabase/schema/functions').listSync().whereType<File>())
-        if (f.path.endsWith('.sql') && goesByHand(f.readAsStringSync())) f.uri.pathSegments.last.replaceFirst('.sql', ''),
+      for (final f in sqlFiles('supabase/schema/functions'))
+        if (goesByHand(f.readAsStringSync())) f.uri.pathSegments.last.replaceFirst('.sql', ''),
     }..remove(_theWay);
     expect(
       found.difference(_byHand.keys.toSet()),

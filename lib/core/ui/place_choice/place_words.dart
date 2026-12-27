@@ -5,7 +5,7 @@ import '../../../l10n/app_localizations.dart';
 import '../../places/plan_places.dart';
 
 /// The word for [kind]; empty for a kind this app does not know.
-String placeKindWord(AppLocalizations l10n, PlaceKind kind) => switch (kind) {
+String _placeKindWord(AppLocalizations l10n, PlaceKind kind) => switch (kind) {
   PlaceKind.site => l10n.stockPlaceKindSite,
   PlaceKind.level => l10n.placeKindFloor,
   PlaceKind.office => l10n.placeKindRoom,
@@ -16,7 +16,7 @@ String placeKindWord(AppLocalizations l10n, PlaceKind kind) => switch (kind) {
 
 /// The word for what [place] is: its kind, and a meeting room by its own word.
 String placeWord(AppLocalizations l10n, PlanPlace place) =>
-    place.isMeetingRoom ? l10n.reserveMeetingRoom : placeKindWord(l10n, place.kind);
+    place.isMeetingRoom ? l10n.reserveMeetingRoom : _placeKindWord(l10n, place.kind);
 
 /// The place [ref] by its full path on [plan]. One that left the plan is said by [name], or by its kind where the record
 /// kept no name, with the words that it is gone.
@@ -28,4 +28,4 @@ String placeText(AppLocalizations l10n, PlanPlaces plan, PlaceRef ref, {String? 
 
 /// What a place that left the plan is called: its [name] in the record, or its kind.
 String goneName(AppLocalizations l10n, PlaceRef ref, {String? name}) =>
-    name != null && name.isNotEmpty ? name : placeKindWord(l10n, PlaceKind.of(ref.kind));
+    name != null && name.isNotEmpty ? name : _placeKindWord(l10n, PlaceKind.of(ref.kind));

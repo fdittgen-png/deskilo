@@ -87,7 +87,7 @@ insert into public.offices (id, workspace_id, level_id, name, x, y, w, h) values
 insert into public.desks (id, workspace_id, office_id, name, x, y, w, h) values (pg_temp.u(65), pg_temp.u(10), pg_temp.u(55), 'Hired table', 1, 1, 4, 2);
 insert into public.suppliers (id, workspace_id, supplier_number, name, status) values (pg_temp.u(95), pg_temp.u(10), '1', 'Lessor', 'active');
 insert into public.room_rentals (id, workspace_id, office_id, supplier_id, available_from, currency, status)
-values (pg_temp.u(96), pg_temp.u(10), pg_temp.u(55), pg_temp.u(95), current_date - 30, 'EUR', 'active');
+values (pg_temp.u(96), pg_temp.u(10), pg_temp.u(55), pg_temp.u(95), public.workspace_today(pg_temp.u(10)) - 30, 'EUR', 'active');
 insert into public.room_rental_audience (workspace_id, rental_id, member_id) values (pg_temp.u(10), pg_temp.u(96), pg_temp.u(24));
 
 -- ── a class room that is a meeting room ─────────────────────────────────────────────────────────────────
@@ -171,7 +171,7 @@ select is(pg_temp.path(10, 'seat', pg_temp.u(79)), null, 'a seat of another busi
 select is(pg_temp.path(10, 'site', pg_temp.u(39)), null, 'nor does its site');
 select is(pg_temp.path(10, 'office', pg_temp.u(99)), null, 'nor a place that is gone');
 select is(pg_temp.path(10, 'shelf', pg_temp.u(51)), null, 'nor a kind the plan does not have');
-select is((select array_agg(id order by depth) from public.place_path(pg_temp.u(10), 'office', pg_temp.u(51), current_date + 400)),
+select is((select array_agg(id order by depth) from public.place_path(pg_temp.u(10), 'office', pg_temp.u(51), public.workspace_today(pg_temp.u(10)) + 400)),
           array[pg_temp.u(31), pg_temp.u(41), pg_temp.u(51)], 'every day gives the plan as it is');
 select ok(not has_function_privilege('authenticated', 'public.place_path(uuid, text, uuid, date)', 'execute'), 'the app does not call it');
 

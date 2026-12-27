@@ -82,7 +82,7 @@ final rentablePlacesProvider = FutureProvider.autoDispose<List<RentablePlace>>(
 /// The ids of the seats that are meeting rooms.
 final _meetingRoomsProvider = FutureProvider.autoDispose<Set<String>>(
   (ref) async => meetingRoomsOf(await _floors(ref)),
-  name: 'meetingRoomsProvider',
+  name: '_meetingRoomsProvider',
 );
 
 /// The ids of the areas that are for parking.

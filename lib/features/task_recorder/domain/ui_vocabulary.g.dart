@@ -7007,6 +7007,7 @@ const Set<String> uiKeys = {
   'stock-place-role',
   'stock-place-save',
   'stock-place-stands',
+  'stock-place-stands-field',
   'stock-place-stands-retry',
   'stock-place-stands-suggest',
   'stock-place-stands-taken',

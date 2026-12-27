@@ -84,6 +84,9 @@ class _PlaceDraft {
 
   final StockPlaceConfig? place;
   final FormControllers fields;
+
+  /// The name as it is typed, which the place of the plan with the same name is looked up by.
+  TextEditingController get nameField => fields['name'];
   final List<StockPlaceConfig> all;
 
   /// One per editor: a retry of the same save answers once.
@@ -181,7 +184,7 @@ class _PlaceDraft {
       const FormGap(),
       AppTextField(
         key: const ValueKey('stock-place-name'),
-        controller: fields['name'],
+        controller: nameField,
         fieldKey: 'name',
         label: l10n.stockPlaceName,
       ),
@@ -206,7 +209,8 @@ class _PlaceDraft {
         },
       ),
       StockPlaceStandsField(
-        name: fields['name'],
+        key: const ValueKey('stock-place-stands-field'),
+        name: nameField,
         chosen: stands,
         hidden: standsHidden,
         root: isRoot,
