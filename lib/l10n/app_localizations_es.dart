@@ -29353,6 +29353,22 @@ class AppLocalizationsEs extends AppLocalizations {
   String get invoiceNoOpen => 'No hay facturas abiertas.';
 
   @override
+  String get invoiceNoVatGoodsAndServicesOutside =>
+      'Sin IVA: bienes exportados y servicios prestados fuera de la Unión Europea.';
+
+  @override
+  String get invoiceNoVatGoodsExported =>
+      'Sin IVA: bienes exportados fuera de la Unión Europea.';
+
+  @override
+  String get invoiceNoVatReverseCharge =>
+      'Inversión del sujeto pasivo: el cliente debe el IVA.';
+
+  @override
+  String get invoiceNoVatServicesOutside =>
+      'Sin IVA: servicios prestados fuera de la Unión Europea.';
+
+  @override
   String get invoiceNothingToInvoice =>
       'Nada registrado este mes — nada que facturar.';
 

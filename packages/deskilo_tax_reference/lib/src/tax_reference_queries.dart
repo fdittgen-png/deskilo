@@ -92,6 +92,12 @@ extension TaxReferenceQueries on TaxReferenceSet {
     return (row?.value as ExemptionTextValue?)?.text;
   }
 
+  /// The statutory text of [regime] in the words of [country] itself; null where only the shared text answers.
+  String? ownMentionFor(String regime, String country, {String? asOf}) {
+    final row = resolved(asOf).lookup(TaxDomain.mention, country, regime);
+    return row == null || row.country == taxReferenceAnyCountry ? null : (row.value as ExemptionTextValue).text;
+  }
+
   /// The identifier body a VAT number of [prefix] must have, if one is known.
   String? vatIdBody(String prefix, {String? asOf}) {
     final row = resolved(asOf).lookup(TaxDomain.vatIdPattern, prefix, 'vat_id');

@@ -135,6 +135,10 @@ abstract class InvoiceMentionsContribution {
   /// Additive: the contract stays at version 1.
   String get exemptionReasonCode => '';
 
+  /// The words the country's law prescribes on an invoice whose customer owes the VAT, exactly as an official text gives them;
+  /// empty when no such text is at hand, and then the tax reference answers. Additive: the contract stays at version 1.
+  String get reverseChargeWords => '';
+
   /// The seller's second registration number (the Quebec sales tax number)
   /// as the country prints it; [id] unchanged when it is not one. Additive.
   String formatSellerLegalId(String id) => id;

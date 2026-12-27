@@ -11,6 +11,7 @@
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:deskilo/core/jurisdiction/installed_invoice_rules.dart';
 import 'package:deskilo/core/vat/tax_reference_active.dart';
 import 'package:deskilo/features/money/domain/report_data.dart';
 import 'package:deskilo/features/money/domain/vat_catalogue.dart';
@@ -77,7 +78,7 @@ void main() {
         'exempt_ex': defaultExemptionMention(c, VatRegime.exempt, vatId: 'FR12345678901EX', reference: ActiveTaxReference.current),
         'not_subject': defaultExemptionMention(c, VatRegime.notSubject, reference: ActiveTaxReference.current),
         'registered': defaultExemptionMention(c, VatRegime.vatRegistered, reference: ActiveTaxReference.current),
-        'reverse_charge': reverseChargeMention(c, reference: ActiveTaxReference.current),
+        'reverse_charge': reverseChargeMention(c, reference: ActiveTaxReference.current, rules: installedNationalInvoiceRules),
         'export': exportMention(c, reference: ActiveTaxReference.current),
         'receipts': exigibilityMention(
             regime: VatRegime.vatRegistered, sellerCountry: c, onPaymentBasis: true, reference: ActiveTaxReference.current),

@@ -29482,6 +29482,22 @@ class AppLocalizationsFr extends AppLocalizations {
   String get invoiceNoOpen => 'Aucune facture en cours.';
 
   @override
+  String get invoiceNoVatGoodsAndServicesOutside =>
+      'Sans TVA : biens exportés et services fournis hors de l\'Union européenne.';
+
+  @override
+  String get invoiceNoVatGoodsExported =>
+      'Sans TVA : biens exportés hors de l\'Union européenne.';
+
+  @override
+  String get invoiceNoVatReverseCharge =>
+      'Autoliquidation : la TVA est due par le client.';
+
+  @override
+  String get invoiceNoVatServicesOutside =>
+      'Sans TVA : services fournis hors de l\'Union européenne.';
+
+  @override
   String get invoiceNothingToInvoice =>
       'Rien de suivi pour ce mois — rien à facturer.';
 

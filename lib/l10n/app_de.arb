@@ -15246,6 +15246,10 @@
     "description": "Second choice of New invoice: the bill of one month of a member"
   },
   "invoiceNoOpen": "Keine offenen Rechnungen.",
+  "invoiceNoVatGoodsAndServicesOutside": "Keine Umsatzsteuer: Die Waren werden aus der Europäischen Union ausgeführt, die Dienstleistungen außerhalb der Europäischen Union erbracht.",
+  "invoiceNoVatGoodsExported": "Keine Umsatzsteuer: Die Waren werden aus der Europäischen Union ausgeführt.",
+  "invoiceNoVatReverseCharge": "Umkehrung der Steuerschuld: Der Kunde schuldet die Umsatzsteuer.",
+  "invoiceNoVatServicesOutside": "Keine Umsatzsteuer: Die Dienstleistung wird außerhalb der Europäischen Union erbracht.",
   "invoiceNothingToInvoice": "Für diesen Monat wurde nichts erfasst — nichts zu berechnen.",
   "invoiceOpenAge": "{days, plural, one{{days} Tag} other{{days} Tage}}",
   "@invoiceOpenAge": {

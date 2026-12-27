@@ -20,16 +20,24 @@ import 'package:meta/meta.dart';
 typedef EsOperation = ({String qualification, String exemption, String key});
 
 /// The keys of an EN 16931 [category] for a buyer in [buyerCountry]. Work on a building abroad is not subject by the rules of
-/// location (art. 70 LIVA) for every buyer, so there [nature] decides before the category. The record of Verifactu asks here
-/// too, whether a service is subject at all.
+/// location (art. 70 LIVA) for every buyer, so there [nature] decides before the category. This is the one table of the libro,
+/// the SII, the 347 and Verifactu: a line has the same cause in all of them.
 ///
 /// Source: AEAT, answers for developers of invoicing systems, version 1.4, chapter 23, cases three and four: a service
 /// located outside the territory is N2 with ClaveRegimen 01, for a customer in the Union and for one outside it. Chapter 22 calls
 /// an export exempt; E2 is the exemption of art. 21 in the schema of the SII, and key 02 is that of
-/// exports in its validations of 2019, which let key 02 stand with an exempt operation only.
+/// exports in its validations of 2019, which let key 02 stand with an exempt operation only. Chapter 22 calls a delivery inside
+/// the Union exempt too, and E5 is the exemption of art. 25 in the same schema; chapter 24 names L10 as the list of these causes in
+/// Verifactu, with E6 for the same thing as in the SII.
 EsOperation esOperationOf(String category, String buyerCountry, {SupplyNature nature = SupplyNature.service}) =>
     switch (category) {
       _ when nature == SupplyNature.workAbroad => (qualification: 'N2', exemption: '', key: '01'),
+      // goods across a border under this category go to another member state (the app gives a buyer outside the Union G):
+      // exempt under art. 25. Without a country of the buyer nothing says that they left.
+      'AE' when nature == SupplyNature.goods =>
+        buyerCountry.trim().isEmpty || buyerCountry.toUpperCase() == 'ES'
+            ? (qualification: 'S2', exemption: '', key: '01')
+            : (qualification: '', exemption: 'E5', key: '01'),
       // a reverse charge: inside Spain the buyer owes it (art. 84), across
       // a border the service is not subject here (art. 69)
       'AE' => (

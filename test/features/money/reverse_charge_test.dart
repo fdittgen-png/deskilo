@@ -119,11 +119,11 @@ void main() {
     });
 
     test('the mention speaks the seller\'s language and cites art. 196', () {
-      expect(reverseChargeMention('FR', reference: ActiveTaxReference.current), contains('Autoliquidation'));
-      expect(reverseChargeMention('DE', reference: ActiveTaxReference.current), contains('Steuerschuldnerschaft'));
-      expect(reverseChargeMention('PL', reference: ActiveTaxReference.current), contains('Reverse charge'));
-      for (final country in ['FR', 'DE', 'ES', 'IT', 'NL', 'PT', 'PL']) {
-        expect(reverseChargeMention(country, reference: ActiveTaxReference.current), contains('196'), reason: country);
+      expect(reverseChargeMention('FR', reference: ActiveTaxReference.current, rules: installedNationalInvoiceRules), contains('Autoliquidation'));
+      expect(reverseChargeMention('DE', reference: ActiveTaxReference.current, rules: installedNationalInvoiceRules), contains('Steuerschuldnerschaft'));
+      expect(reverseChargeMention('PL', reference: ActiveTaxReference.current, rules: installedNationalInvoiceRules), 'odwrotne obciążenie');
+      for (final country in ['FR', 'DE', 'ES', 'IT', 'NL', 'PT', 'BE']) {
+        expect(reverseChargeMention(country, reference: ActiveTaxReference.current, rules: installedNationalInvoiceRules), contains('196'), reason: country);
       }
     });
 

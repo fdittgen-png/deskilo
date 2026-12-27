@@ -28,6 +28,10 @@ NationalInvoiceRules get installedNationalInvoiceRules => NationalInvoiceRules(
     for (final c in installedInvoiceMentions)
       c.descriptor.country: c.legalIdScheme,
   },
+  reverseChargeWords: {
+    for (final c in installedInvoiceMentions)
+      if (c.reverseChargeWords.isNotEmpty) c.descriptor.country: c.reverseChargeWords,
+  },
 );
 
 /// Whether an invoice of a seller in [country] states if it bills goods, services or both.
