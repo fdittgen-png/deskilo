@@ -3,7 +3,7 @@
 // Somebody who is here already, as the server answers it to a form and at the lines of a file.
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show JsonReader;
 
-import 'same_person.dart';
+import '../same_person.dart';
 
 /// The hit in [json], read for [context]; null for a kind this app does not know yet.
 PersonHit? personHitOf(Object? json, {required String context}) {

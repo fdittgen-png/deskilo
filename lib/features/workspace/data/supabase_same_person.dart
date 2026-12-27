@@ -4,7 +4,7 @@
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show JsonReader;
 import 'package:supabase_flutter/supabase_flutter.dart';
 
-import '../../../core/people/person_hit_wire.dart';
+import '../../../core/people/data/person_hit_wire.dart';
 import '../../../core/people/same_person.dart';
 
 /// Asks the server of a business.

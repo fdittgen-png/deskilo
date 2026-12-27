@@ -1,12 +1,12 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// The Demo's answer to "who is here already": its own customers, teachers and suppliers, compared by the same facts.
+// The Demo's answer to "who is here already": its own customers, members, teachers and suppliers, compared by the same facts.
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../features/workspace/domain/member.dart' show MemberStatus;
 import '../../people/same_person.dart';
 import '../routing/demo_routing_features.dart'
     show
+        MemberStatus,
         billingCustomerRepositoryProvider,
         profileRepositoryProvider,
         supplierRepositoryProvider,
@@ -18,8 +18,9 @@ Future<List<({String id, PersonFacts facts, bool left})>> demoMembersToCompare(R
     for (final m in await ref.read(workspaceRepositoryProvider).fetchMembers(workspaceId))
       if (m.workspaceId == workspaceId) m,
   ];
+  final users = [for (final m in members) m.userId];
   final profiles = {
-    for (final p in await ref.read(profileRepositoryProvider).fetchProfiles(workspaceId, [for (final m in members) m.userId])) p.id: p,
+    for (final p in await ref.read(profileRepositoryProvider).fetchProfiles(workspaceId, users)) p.id: p,
   };
   return [
     for (final m in members)

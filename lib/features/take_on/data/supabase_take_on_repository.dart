@@ -6,7 +6,7 @@ import '../../../core/data/app_failure_from.dart';
 import '../../../core/data/enum_wire.dart';
 import '../../../core/data/paged_fetch.dart';
 import '../../../core/failure/app_failure.dart' show isReportableFailure;
-import '../../../core/people/person_hit_wire.dart';
+import '../../../core/people/data/person_hit_wire.dart';
 import '../../../core/trace/trace_logger.dart';
 import '../domain/take_on_batch.dart';
 import '../domain/take_on_file.dart';
