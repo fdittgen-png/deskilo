@@ -2797,6 +2797,7 @@ You want to know whether you pay the workspace tariff or a price agreed just for
 - "You are on the workspace tariff" means no deal applies; your column shows a dash.
 - When a deal applies, the card says since which month, and the tariff figure is crossed out.
 - A deal proposed for you waits as "awaiting validation" and applies only once validated.
+- A new deal that is confirmed and begins later is announced under the table, with its month. Until then the deal of this month holds.
 - You cannot change a deal here; an administrator proposes it. See [Price negotiation](help:user.members.negotiation).
 
 **See also:** [Read your statement](help:user.money.statement)
@@ -3784,7 +3785,7 @@ When your customer is a linked business, you want your invoice to arrive there w
 **Steps**
 
 1. Prepare the invoice or the credit note as always, up to the last step before you issue it.
-2. Look at the ticked line **Goes straight to** with the name of the business. Leave it ticked to deliver the invoice; take the tick away to send it yourself.
+2. Look at the ticked line **Goes straight to** with the name of the business. Leave it ticked to deliver the invoice; take the tick away to send it yourself. If the customer is linked with several businesses, the app asks **Which business does it go to?** instead and names each of them: choose one, or **To none of them**.
 3. Issue. The invoice is delivered right after it was issued, and the app says **Delivered to** with the name of the business.
 4. Open the invoice later to see where it stands: **Delivered to** with the name and the day, or **Not delivered** with **Send again**.
 
@@ -3793,9 +3794,12 @@ When your customer is a linked business, you want your invoice to arrive there w
 - **Not delivered.** The invoice is issued and stays as it is; only the way to the other business did not work out, or the tick was taken away. **Send again** delivers it; however often you send it, the other business has it once.
 - **No invoices taken there.** If the other business does not keep its purchases in DesKilo, the app says that it does not take invoices here. Send the PDF as before.
 - **An older invoice.** An invoice issued before the link was confirmed is not sent by itself. Open it, choose **More** and then **Send to** with the name of the business.
+- **Several linked businesses.** The app chooses none for you. Without an answer the invoice is issued, goes nowhere, and the app says **Not delivered: choose on the invoice which business it goes to**. Open the invoice and choose **Send to** with the name of the business; there is one button for each. You can also do this after **To none of them**. Once one business has the invoice, it goes to no other.
+- **The credit note follows its invoice.** It goes to the business that has the invoice, and the app does not ask again.
+- **When the link has ended.** The business keeps the invoice it has. A credit note for it says **Does not go to …: the link has ended**, with the name of the business, and goes to no other business. Send it as a PDF.
 - **Several invoices at once.** Each customer has a line of its own, and the invoices are delivered one after the other. Those that were not delivered are named.
 - You see that the invoice was delivered and nothing else: whether the other business has read, approved or paid it, it tells you itself.
-- The line is missing while the link waits for its answer, and for a customer linked to more than one business. A cancelled invoice cannot be sent.
+- The line is missing while the link waits for its answer. A cancelled invoice cannot be sent.
 
 **See also:** [Work with a linked business](help:user.money.customers.link) · [A customer invoice without a month](help:user.money.invoices.standalone) · [An invoice of a linked business](help:user.money.purchases.linked)
 
@@ -4119,6 +4123,7 @@ The two businesses are linked both ways: one is the customer, the other the supp
 - **When it is sent back.** Change a quote and send its new revision first. An order can also go again as it is, with **Send again**.
 - **One item, several sizes.** When the supplier has a code for each size and none for the item, your order names no code. The line then asks you to say in the text which size you want; if you are the supplier, a line whose item has several sizes waits in your draft until you have chosen one.
 - **Net amounts.** All amounts are net; your own VAT is in your own document. A line whose total does not come from a price in whole cents cannot be sent: the app names the line, and nothing is sent.
+- **A real business and a test business** exchange nothing, in neither direction: no quote and no order. The app says **A real business and a test business exchange no orders.**
 - **When the link ends,** the documents of both businesses stay as they are. What was still waiting can no longer be accepted.
 
 **See also:** [Sent by linked businesses](help:user.money.orders.received) · [Work with a linked business](help:user.money.customers.link) · [Quotes](help:user.money.quotes)
@@ -5215,6 +5220,27 @@ You rent a level, an office, a table or a seat of your business to a company tha
 - Only dates that are taken are left out. When a date is refused for another reason, such as a missing price, no date is booked and the form names it. A whole site does not repeat.
 - With **Rent out and invoice**, the invoice of a repeated rental takes the dates in the month of the first one. Later dates wait: once their day has come, the customer is under **To do** in [Invoicing](app:/invoices).
 - **Rentals to come** lists the places rented out from now on; tap one to cancel it. For another time or place, cancel it and rent the place out again. **We rent**, on the same page, holds what you rent from others: the premises lease and the rented floors.
+
+### Everything about one place
+
+**Audience:** Everyone
+
+You want to know what a room, a hall, a table, a meeting room, a floor or a whole site is used for, and what happens in it next.
+
+**Steps**
+
+1. On the plan, tap the place, then **Everything about this place**. The same way stands beside a class room, a storage place, a place of a lease and a site.
+2. The top shows the site, the floor and the room it lies in; tap one to open its page.
+3. **What it is used for** has one line for each use, in a few words: **Bookings**, **Classes**, **Rented out**, **Goods kept here**, **Till**, **Lease** and **Share of the costs**. Tap a line to open the page behind it.
+4. **What is next here** names the next bookings and classes of the coming two weeks.
+5. Under **Use it for something else too**, choose for example **Give classes here** or **Keep goods here**. The form opens with this place filled in.
+
+**Good to know**
+
+- You see only the lines whose page you may open yourself. A line that is missing does not mean that the place is not used for it.
+- What is inside the place counts too. What holds for the whole floor or the whole site is named with it, for example a lease “(for Ground floor)”.
+- The page has an address of its own: copy or bookmark it. Whoever opens it sees what they may see.
+- A single seat and a parking space have no page of their own; tap them on the plan.
 
 ### Set up a seat
 
@@ -6348,7 +6374,10 @@ A fee is what a freelance teacher earns for a session or an hour. One statement 
 
 - When a payment is refunded or an invoice corrected after the confirmation, the confirmed statement stays as it is. The next open one lists the class under **Classes whose worth changed**, with the worth and the fee then and now. **Take the difference over** opens the correction filled in; nothing is corrected before you save it.
 - What confirming does is set in **Teachers’ fees: when a statement is confirmed**: a bill is made at once, or none is made and the supplier's invoice is awaited. A bill made here is your own record, not the teacher's invoice; it states no tax, and is owed only once a second person approved it.
-- An invoice linked before the bill is approved takes its place. One linked after the approval is filed with it, and must be of the same amount and state no tax. Either way the fees are owed once.
+- **One supplier, another choice**: where you set the fee, **When a statement of this supplier is confirmed** says it for this supplier alone: **Make the bill to approve** or **Wait for the teacher’s invoice**. It holds for everybody who teaches through them. For a supplier with a VAT number, waiting is proposed, because their invoice states the VAT and a bill made here does not.
+- The supplier's invoice takes the place of the bill made here, also when that bill is approved already, as long as nothing is paid or credited on it. The approved bill is then withdrawn: **Purchases** shows it as replaced by the invoice, a **Withdrawal of a bill** dated today takes it back in the books, and no earlier month changes. The invoice still has to be approved before it is owed. Either way the fees are owed once.
+- Withdrawing an approved bill needs the permission **Approve expenses**. If you entered the invoice yourself, somebody else with that permission links it, unless your business lets you decide on your own.
+- A bill on which something is paid or credited stays. An invoice of the amount still owed that states no tax is filed with it; any other is refused. If a payment was recorded by mistake, reverse it on the bill and link the invoice again. Otherwise a credit note of the supplier takes back what is too much, and a further bill adds what is missing.
 - **The amounts differ**: if the invoice is of another amount, you see both and the difference. Accept it, and the invoice is what is owed; go back, and nothing changes. If a linked invoice is changed later, the statement shows the difference: correct the bill while it is not approved, or bring the difference onto the next statement as an adjustment.
 - If the bill was rejected, nothing is owed by it: tap **Make the bill again**, or link another invoice.
 - A confirmed month stays as it is. On the next statement, tap **Correct an earlier session**, choose the session and enter the right fee: only the amount missing, or paid too much, is added there.
@@ -7545,6 +7574,7 @@ You agreed a price with a member that differs from your tariff, and you want it 
 
 - A row equal to the tariff proposes nothing. What a deal holds today comes back as rows, with the tariff beside it. The new monthly fee stands above the button.
 - The deal waits for validation before it applies, as described in [Validation rules](help:user.validation.overview).
+- One deal holds for a whole month: the one confirmed last among those that had begun by the first of that month. A later deal takes over from its own first month, with its occupation; the months before keep theirs. The statement and the invoice of a month charge the same.
 - While a proposed price waits, the member's prices say what was proposed, since when and **Waiting for:** with the names. **Withdraw** takes your own proposal back. If you are the owner and nobody else can decide, **Decide it yourself** settles it, and it is recorded.
 - Once active, the member sees it on their money page, with **Who can see this**. People who may only view negotiations see it as **Read only**.
 

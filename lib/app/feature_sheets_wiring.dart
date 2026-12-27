@@ -90,6 +90,7 @@ import 'item_customer_codes.dart';
 import 'lease_places_wiring.dart';
 import 'member_time_deciders.dart';
 import 'needed_functions.dart';
+import 'place_page/place_uses_wiring.dart';
 import 'project_places/project_places_wiring.dart';
 import 'received_invoices_wiring.dart';
 import 'setup_time_page.dart';
@@ -356,6 +357,7 @@ final List<Override> featureSheetsFromApp = [
   ]),
   // what a lease and a place say of each other
   ...leasePlacesFromApp,
+  ...placeUsesFromApp,
   // #4498 — the names of the sites, for a lease form (the money feature reads no more of the workspace than it has to).
   leaseSiteNamesProvider.overrideWith((ref) => {for (final s in ref.watch(sitesProvider).value ?? const <Site>[]) s.id: s.name}), // empty-ok: no sites read yet means no names to show
   // #4294 — the names the low-stock notice of the inbox reads (events never import the stock).

@@ -60,7 +60,7 @@ final practitionerWalks = [
   ),
   SurfaceWalk(
     'a new room',
-    row: 'lib/features/sessions/presentation/session_rooms_screen.dart::_Editor.open::showAppFormSheet>SessionRoomKindField',
+    row: 'lib/features/sessions/presentation/session_rooms_screen.dart::SessionRoomEditor.open::showAppFormSheet>SessionRoomKindField',
     page: '/sessions/rooms',
     taps: const ['session-room-add'],
     facts: (app) async => ['line:${SessionResourceLimits.minCapacity}'],
@@ -71,7 +71,7 @@ final practitionerWalks = [
   ),
   SurfaceWalk(
     'a room with its capacity',
-    row: 'lib/features/sessions/presentation/session_rooms_screen.dart::_Editor.open::showAppFormSheet>SessionRoomKindField',
+    row: 'lib/features/sessions/presentation/session_rooms_screen.dart::SessionRoomEditor.open::showAppFormSheet>SessionRoomKindField',
     page: '/sessions/rooms',
     taps: const ['session-room-open-demo-room-studio'],
     facts: (app) async {

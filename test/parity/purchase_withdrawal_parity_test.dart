@@ -104,7 +104,35 @@ PurchaseDetail _doc(String id, String kind, String day, String reference, {int t
       ],
     });
 
+/// A document as accounting_source_snapshot_v1 sends it: the approved ones only, so it says neither the state nor the payable.
+Map<String, Object?> _sourceRow(String id, String kind) => {
+  'id': id,
+  'kind': kind,
+  'original_reference': kind == 'bill' ? 'FEE-1' : 'RE-7',
+  'original_date': '2026-10-20',
+  'booked_on': '2026-10-20',
+  'currency': 'EUR',
+  'category': 'fees',
+  'original_document_id': kind == 'bill' ? null : 'bill',
+  'withdrawal': _withdrawal,
+  'lines': const [
+    {'line_no': 1, 'description': 'Lessons', 'net_cents': 10000, 'tax_cents': 0, 'gross_cents': 10000, 'recognition_kind': 'operating'},
+  ],
+};
+
 void main() {
+  test('the entry built from what the accounting source sends has the kind of compute_postings', () {
+    final withdrawing = PurchaseDetail.fromJson({
+      ..._sourceRow('withdrawal', 'credit_note'),
+      'state': 'approved',
+      'revision': 1,
+      'sources': const <Object>[],
+      'obligations': const <Object>[],
+    });
+    final postings = purchasePostingsOf(purchases: [withdrawing], book: _book(), groupOf: (p) => 'standard');
+    expect(postings.single.kind, PostingKind.supplierBillWithdrawn);
+  });
+
   test('a bill that gave way, its withdrawal and the invoice are booked as compute_postings books them', () {
     final postings = purchasePostingsOf(
       purchases: [

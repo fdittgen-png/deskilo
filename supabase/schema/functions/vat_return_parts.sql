@@ -55,6 +55,16 @@ declare
   due record;
   i int;
   k int;
+  v_apart boolean; -- whether the return asks for the kinds of sales without VAT apart
+  v_kinds text[]; -- those kinds in the document, the group each is cut out of (its place in v_rates), and their amounts
+  v_kind_at int[];
+  v_kind_gross bigint[];
+  v_kind_net bigint[];
+  v_kind_cum bigint[];
+  v_kind_prev_g bigint[];
+  v_kind_prev_n bigint[];
+  v_wide int;
+  j int;
 begin
   select coalesce(nullif(w.timezone, ''), 'UTC'),
          upper(btrim(coalesce(w.country_code, ''))),
@@ -64,6 +74,7 @@ begin
     into v_tz, v_country, v_legal, v_zero
     from public.workspaces w where w.id = p_workspace_id;
   if not found then return; end if;
+  v_apart := public.vat_return_states_apart(v_country);
   -- InvoiceLegal.fromJson: the stored option, else the #896 key.
   v_option := case
     when v_legal ->> 'vat_tax_point' in ('standard', 'invoice', 'cash')
@@ -111,7 +122,7 @@ begin
     select i.id, i.issued_at, i.period, i.lines, i.total_cents,
            case when jsonb_typeof(i.vat_totals) = 'array' then i.vat_totals
                 else '[]'::jsonb end as vat_totals,
-           i.legal_snapshot, i.credit_of_invoice_id,
+           i.legal_snapshot, i.credit_of_invoice_id, coalesce(i.parties #>> '{buyer,country}', '') as buyer_country,
            coalesce(al.take, m.paid_cents) as paid,
            coalesce(al.matched_at, m.matched_at) as matched_at,
            shares.pay_at, shares.pay_cents,
@@ -150,6 +161,23 @@ begin
                      and not public.invoice_line_abroad(l))) limit 1),
         case when v_rates[k] > 0 then 'S' else v_zero end) end);
     end loop;
+    -- The kinds of what is sold without VAT. They are cut out of a group after the money is spread over the groups, so a
+    -- group comes to the same amount with them and without them. A document with the goods of another country's rule keeps its groups.
+    v_kinds := '{}';
+    if v_apart and coalesce(inv.legal_snapshot ->> 'vat_exigibility_goods', '') <> 'delivery' then
+      select coalesce(array_agg(x.c order by x.g, x.c collate "C"), '{}'), array_agg(x.g order by x.g, x.c collate "C"),
+             array_agg(x.gross order by x.g, x.c collate "C"), array_agg(x.net order by x.g, x.c collate "C")
+        into v_kinds, v_kind_at, v_kind_gross, v_kind_net
+        from (select r.g, coalesce(nullif(public.vat_return_untaxed_category(l, inv.buyer_country), ''), v_cats[r.g]) as c,
+                     sum((l ->> 'amount_cents')::numeric::bigint)::bigint as gross, sum(public.invoice_line_net_cents(l))::bigint as net
+                from generate_subscripts(v_rates, 1) r(g)
+                join lateral jsonb_array_elements(inv.lines) l
+                  on coalesce((l ->> 'vat_percent')::numeric, 0) = v_rates[r.g] and public.invoice_line_abroad(l) = v_abroad[r.g]
+               where v_rates[r.g] = 0
+               group by 1, 2) x;
+      v_kind_prev_g := array_fill(0::bigint, array[cardinality(v_kinds)]);
+      v_kind_prev_n := v_kind_prev_g;
+    end if;
 
     v_total := 0;
     for k in 1 .. array_length(v_rates, 1) loop v_total := v_total + v_gross[k]; end loop;
@@ -348,6 +376,38 @@ begin
         v_n := v_cnet - v_prev_n[k];
         v_prev_g[k] := v_cum[k];
         v_prev_n[k] := v_cnet;
+        if cardinality(v_kinds) > 0 and v_rates[k] = 0 then
+          v_kind_cum := v_kind_gross;
+          v_placed := 0;
+          v_wide := null;
+          for j in 1 .. cardinality(v_kinds) loop
+            continue when v_kind_at[j] <> k;
+            if not v_complete then v_kind_cum[j] := round(v_kind_gross[j]::numeric * v_received / v_mag)::bigint; end if;
+            v_placed := v_placed + v_kind_cum[j];
+            if v_wide is null or abs(v_kind_gross[j]) > abs(v_kind_gross[v_wide]) then v_wide := j; end if;
+          end loop;
+          -- the rounding goes to the widest kind
+          if not v_complete then v_kind_cum[v_wide] := v_kind_cum[v_wide] + v_cum[k] - v_placed; end if;
+          for j in 1 .. cardinality(v_kinds) loop
+            continue when v_kind_at[j] <> k;
+            v_cnet := case when v_complete then v_kind_net[j] else v_kind_cum[j] end;
+            v_g := v_kind_cum[j] - v_kind_prev_g[j];
+            v_n := v_cnet - v_kind_prev_n[j];
+            v_kind_prev_g[j] := v_kind_cum[j];
+            v_kind_prev_n[j] := v_cnet;
+            continue when (v_g = 0 and v_n = 0) or v_on[i] < p_start or v_on[i] > p_end;
+            invoice_id := inv.id;
+            tax_point := v_on[i];
+            percent := 0;
+            category := v_kinds[j];
+            credit_note := inv.total_cents < 0;
+            gross_cents := v_g;
+            net_cents := v_n;
+            at_delivery := false;
+            return next;
+          end loop;
+          continue;
+        end if;
         continue when v_g = 0 and v_n = 0;
         continue when v_on[i] < p_start or v_on[i] > p_end;
         invoice_id := inv.id;

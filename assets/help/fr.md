@@ -2797,6 +2797,7 @@ Vous voulez savoir si vous payez le tarif de l'espace ou un prix convenu rien qu
 - « Vous êtes au tarif de l'espace » signifie qu'aucun accord ne s'applique ; votre colonne affiche un tiret.
 - Quand un accord s'applique, la carte indique depuis quel mois, et le tarif est barré.
 - Un accord proposé pour vous attend « en attente de validation » et ne s'applique qu'une fois validé.
+- Un nouvel accord confirmé qui commence plus tard est annoncé sous le tableau, avec son mois. Jusque-là, l'accord de ce mois s'applique.
 - Vous ne pouvez pas modifier un accord ici ; c'est un administrateur qui le propose. Voir [Négociation tarifaire](help:user.members.negotiation).
 
 **Voir aussi:** [Lire votre relevé](help:user.money.statement)
@@ -3784,7 +3785,7 @@ Votre client est une entreprise liée, et votre facture doit y arriver sans pass
 **Étapes**
 
 1. Préparez la facture ou l'avoir comme d'habitude, jusqu'à la dernière étape avant l'émission.
-2. Regardez la ligne cochée **Va directement à** avec le nom de l'entreprise. Laissez-la cochée pour remettre la facture ; décochez-la pour l'envoyer vous-même.
+2. Regardez la ligne cochée **Va directement à** avec le nom de l'entreprise. Laissez-la cochée pour remettre la facture ; décochez-la pour l'envoyer vous-même. Si le client est lié à plusieurs entreprises, l'application demande à la place **À quelle entreprise va-t-elle ?** et nomme chacune d'elles : choisissez-en une, ou **À aucune d’elles**.
 3. Émettez la facture. Elle est remise aussitôt après, et l'application affiche **Remise à** avec le nom de l'entreprise.
 4. Ouvrez la facture plus tard pour savoir où elle en est : **Remise à** avec le nom et le jour, ou **Non remise** avec **Renvoyer**.
 
@@ -3793,9 +3794,12 @@ Votre client est une entreprise liée, et votre facture doit y arriver sans pass
 - **Non remise.** La facture est émise et reste telle quelle ; seul le chemin vers l'autre entreprise n'a pas abouti, ou la ligne a été décochée. **Renvoyer** la remet ; quel que soit le nombre d'envois, l'autre entreprise ne l'a qu'une fois.
 - **Pas de factures reçues là-bas.** Si l'autre entreprise ne tient pas ses achats dans DesKilo, l'application dit qu'elle ne reçoit pas de factures ici. Envoyez le PDF comme avant.
 - **Une facture plus ancienne.** Une facture émise avant la confirmation du lien ne part pas d'elle-même. Ouvrez-la, choisissez **Plus**, puis **Envoyer à** avec le nom de l'entreprise.
+- **Plusieurs entreprises liées.** L'application n'en choisit aucune pour vous. Sans réponse, la facture est émise, ne va nulle part, et l'application affiche **Non remise : choisissez sur la facture à quelle entreprise elle va**. Ouvrez la facture et choisissez **Envoyer à** avec le nom de l'entreprise ; il y a un bouton pour chacune. C'est aussi possible après **À aucune d’elles**. Dès qu'une entreprise a la facture, celle-ci ne va à aucune autre.
+- **L'avoir suit sa facture.** Il va à l'entreprise qui a la facture, et l'application ne pose pas la question une seconde fois.
+- **Quand le lien a pris fin.** L'entreprise garde la facture qu'elle a. Un avoir sur cette facture affiche **Ne va pas à … : la liaison a pris fin**, avec le nom de l'entreprise, et ne va à aucune autre. Envoyez-le en PDF.
 - **Plusieurs factures à la fois.** Chaque client a sa propre ligne, et les factures sont remises l'une après l'autre. Celles qui n'ont pas été remises sont nommées.
 - Vous voyez que la facture a été remise, et rien d'autre : si l'autre entreprise l'a lue, approuvée ou payée, c'est elle qui vous le dit.
-- La ligne manque tant que le lien attend sa réponse, et pour un client lié à plus d'une entreprise. Une facture annulée ne peut pas être envoyée.
+- La ligne manque tant que le lien attend sa réponse. Une facture annulée ne peut pas être envoyée.
 
 **Voir aussi:** [Travailler avec une entreprise liée](help:user.money.customers.link) · [Une facture client sans mois](help:user.money.invoices.standalone) · [Une facture d’une entreprise liée](help:user.money.purchases.linked)
 
@@ -4119,6 +4123,7 @@ Les deux entreprises sont liées dans les deux sens : l’une est le client, l�
 - **S’il est renvoyé.** Modifiez d’abord le devis et envoyez sa nouvelle version. Une commande peut aussi repartir telle quelle, avec **Envoyer à nouveau**.
 - **Un article, plusieurs tailles.** Quand le fournisseur a un code pour chaque taille et aucun pour l’article, votre commande n’indique aucun code. La ligne vous demande alors de préciser la taille dans le texte ; si vous êtes le fournisseur, une ligne dont l’article a plusieurs tailles attend dans votre brouillon que vous en ayez choisi une.
 - **Montants hors taxes.** Tous les montants sont hors taxes ; votre propre TVA figure dans votre propre document. Une ligne dont le total ne vient pas d’un prix en centimes entiers ne peut pas être envoyée : l’app nomme la ligne, et rien n’est envoyé.
+- **Une entreprise réelle et une entreprise de test** n’échangent rien, dans aucun sens : ni devis ni commande. L’application affiche **Une entreprise réelle et une entreprise de test n’échangent pas de commandes.**
 - **Quand le lien prend fin,** les documents des deux entreprises restent tels quels. Ce qui attendait encore ne peut plus être accepté.
 
 **Voir aussi:** [Envoyé par des entreprises liées](help:user.money.orders.received) · [Travailler avec une entreprise liée](help:user.money.customers.link) · [Devis](help:user.money.quotes)
@@ -5215,6 +5220,27 @@ Vous louez un niveau, un bureau, une table ou une place de votre entreprise à u
 - Seules les dates déjà prises sont laissées de côté. Si une date est refusée pour une autre raison, par exemple un tarif manquant, aucune date n’est réservée et le formulaire la nomme. Un site entier ne se répète pas.
 - Avec **Louer et facturer**, la facture d’une location répétée prend les dates du mois de la première. Les dates suivantes attendent : une fois leur jour venu, le client figure sous **À faire** dans la [Facturation](app:/invoices).
 - **Locations à venir** montre les espaces loués à partir de maintenant ; touchez-en une pour l’annuler. Pour une autre heure ou un autre espace, annulez-la et louez de nouveau l’espace. **Nous prenons en location**, sur la même page, réunit ce que vous louez à d’autres : le bail des locaux et les étages loués.
+
+### Tout sur un lieu
+
+**Public:** Tout le monde
+
+Vous voulez savoir à quoi sert une salle, une pièce, un bureau, une table, une salle de réunion, un étage ou un site entier, et ce qui s’y passe ensuite.
+
+**Étapes**
+
+1. Sur le plan, touchez le lieu, puis **Tout sur ce lieu**. Le même chemin se trouve à côté d’une salle de cours, d’un emplacement de stock, d’un lieu d’un bail et d’un site.
+2. En haut figurent le site, l’étage et la salle où il se trouve ; touchez l’un d’eux pour ouvrir sa page.
+3. **À quoi il sert** a une ligne par usage, en quelques mots : **Réservations**, **Cours**, **Donné en location**, **Marchandises rangées ici**, **Caisse**, **Bail** et **Part des frais**. Touchez une ligne pour ouvrir la page correspondante.
+4. **La suite dans ce lieu** nomme les prochaines réservations et les prochains cours des deux semaines à venir.
+5. Sous **L’utiliser aussi pour autre chose**, choisissez par exemple **Y donner des cours** ou **Y ranger des marchandises**. Le formulaire s’ouvre avec ce lieu déjà rempli.
+
+**Bon à savoir**
+
+- Vous ne voyez que les lignes dont vous pouvez ouvrir la page. Une ligne absente ne veut pas dire que le lieu ne sert pas à cela.
+- Ce qui se trouve dans le lieu compte aussi. Ce qui vaut pour tout l’étage ou tout le site est dit avec son nom, par exemple un bail « (pour Rez-de-chaussée) ».
+- La page a sa propre adresse : vous pouvez la copier ou l’ajouter à vos favoris. Qui l’ouvre voit ce qu’il a le droit de voir.
+- Une place seule et une place de parking n’ont pas de page à elles ; touchez-les sur le plan.
 
 ### Configurer une place
 
@@ -6348,7 +6374,10 @@ Les honoraires sont ce qu'un intervenant indépendant gagne pour une séance ou 
 
 - Si un paiement est remboursé ou une facture corrigée après la confirmation, le relevé confirmé reste tel quel. Le prochain relevé ouvert indique la séance sous **Séances dont la valeur a changé**, avec la valeur et les honoraires d’alors et de maintenant. **Reprendre la différence** ouvre la correction déjà remplie ; rien n’est corrigé avant que vous l’enregistriez.
 - L'effet de la confirmation se règle dans **Honoraires : à la confirmation d’un relevé** : une facture est créée aussitôt, ou aucune ne l'est et celle du fournisseur est attendue. La pièce créée ici est votre propre document, pas la facture de l'intervenant ; elle ne mentionne aucune taxe et n'est due qu'une fois approuvée par une seconde personne.
-- Une facture liée avant l'approbation prend la place de cette pièce. Une facture liée après y est jointe ; elle doit être du même montant et ne mentionner aucune taxe. Dans les deux cas, les honoraires sont dus une seule fois.
+- **Un fournisseur, un autre choix** : là où vous fixez les honoraires, **À la confirmation d’un relevé de ce fournisseur** le règle pour ce fournisseur seul : **Créer la pièce à approuver** ou **Attendre la facture du professeur**. Cela vaut pour toutes les personnes qui enseignent par lui. Pour un fournisseur qui a un numéro de TVA, l'attente est proposée, car sa facture indique la TVA et une pièce créée ici non.
+- La facture du fournisseur prend la place de la pièce créée ici, même si celle-ci est déjà approuvée, tant que rien n'a été payé ni crédité dessus. La pièce approuvée est alors retirée : **Achats** la montre remplacée par la facture, un **Retrait d'une facture** daté d'aujourd'hui l'annule dans les livres, et aucun mois antérieur ne change. La facture doit encore être approuvée avant d'être due. Dans les deux cas, les honoraires sont dus une seule fois.
+- Retirer une pièce approuvée demande l'autorisation **Approuver les dépenses**. Si vous avez saisi la facture vous-même, une autre personne qui a cette autorisation la lie, sauf si votre entreprise vous laisse décider seul.
+- Une pièce sur laquelle quelque chose a été payé ou crédité reste. Une facture du montant encore dû qui ne mentionne aucune taxe y est jointe ; toute autre est refusée. Si un paiement a été enregistré par erreur, annulez-le sur la pièce et liez la facture à nouveau. Sinon, un avoir du fournisseur reprend ce qui est en trop, et une facture de plus ajoute ce qui manque.
 - **Les montants diffèrent** : si la facture porte un autre montant, vous voyez les deux et la différence. Si vous l'acceptez, c'est la facture qui est due ; si vous revenez en arrière, rien ne change. Si une facture liée est modifiée plus tard, le relevé montre la différence : corrigez la facture tant qu'elle n'est pas approuvée, ou reportez la différence sur le prochain relevé, comme ajustement.
 - Si la facture a été refusée, rien n'est dû par elle : touchez **Créer la facture à nouveau**, ou liez une autre facture.
 - Un mois confirmé reste tel quel. Sur le relevé suivant, touchez **Corriger une séance antérieure**, choisissez la séance et indiquez les honoraires justes : seul le montant manquant, ou versé en trop, s'y ajoute.
@@ -7545,6 +7574,7 @@ Vous avez convenu avec un membre d'un prix différent de votre tarif, et vous vo
 
 - Une ligne égale au tarif ne propose rien. Ce qui est convenu aujourd'hui revient sous forme de lignes, avec le tarif à côté. Le nouvel abonnement mensuel figure au-dessus du bouton.
 - L'accord attend sa validation avant de s'appliquer, comme décrit dans [Règles de validation](help:user.validation.overview).
+- Un seul accord vaut pour un mois entier : le dernier confirmé parmi ceux qui avaient commencé au premier jour du mois. Un accord ultérieur prend le relais à partir de son propre premier mois, avec son taux d'occupation ; les mois précédents gardent le leur. Le relevé et la facture d'un mois comptent la même chose.
 - Tant qu'un prix proposé attend, les prix du membre indiquent ce qui a été proposé, depuis quand et **En attente de :** avec les noms. **Retirer** reprend votre propre proposition. Si vous êtes le propriétaire et que personne d'autre ne peut décider, **Décider vous-même** la règle, et c'est enregistré.
 - Une fois actif, le membre le voit sur sa page financière, avec **Qui peut voir ceci**. Les personnes qui peuvent seulement consulter les négociations le voient en **Lecture seule**.
 

@@ -147,6 +147,28 @@ You rent a level, an office, a table or a seat of your business to a company tha
 - With **Rent out and invoice**, the invoice of a repeated rental takes the dates in the month of the first one. Later dates wait: once their day has come, the customer is under **To do** in [Invoicing](app:/invoices).
 - **Rentals to come** lists the places rented out from now on; tap one to cancel it. For another time or place, cancel it and rent the place out again. **We rent**, on the same page, holds what you rent from others: the premises lease and the rented floors.
 
+<!-- anchor: user.space.place-page -->
+### Everything about one place
+
+**Audience:** Everyone
+
+You want to know what a room, a hall, a table, a meeting room, a floor or a whole site is used for, and what happens in it next.
+
+**Steps**
+
+1. On the plan, tap the place, then **Everything about this place**. The same way stands beside a class room, a storage place, a place of a lease and a site.
+2. The top shows the site, the floor and the room it lies in; tap one to open its page.
+3. **What it is used for** has one line for each use, in a few words: **Bookings**, **Classes**, **Rented out**, **Goods kept here**, **Till**, **Lease** and **Share of the costs**. Tap a line to open the page behind it.
+4. **What is next here** names the next bookings and classes of the coming two weeks.
+5. Under **Use it for something else too**, choose for example **Give classes here** or **Keep goods here**. The form opens with this place filled in.
+
+**Good to know**
+
+- You see only the lines whose page you may open yourself. A line that is missing does not mean that the place is not used for it.
+- What is inside the place counts too. What holds for the whole floor or the whole site is named with it, for example a lease “(for Ground floor)”.
+- The page has an address of its own: copy or bookmark it. Whoever opens it sees what they may see.
+- A single seat and a parking space have no page of their own; tap them on the plan.
+
 <!-- anchor: user.space.editor.seat -->
 ### Set up a seat
 
@@ -1334,7 +1356,10 @@ A fee is what a freelance teacher earns for a session or an hour. One statement 
 
 - When a payment is refunded or an invoice corrected after the confirmation, the confirmed statement stays as it is. The next open one lists the class under **Classes whose worth changed**, with the worth and the fee then and now. **Take the difference over** opens the correction filled in; nothing is corrected before you save it.
 - What confirming does is set in **Teachers’ fees: when a statement is confirmed**: a bill is made at once, or none is made and the supplier's invoice is awaited. A bill made here is your own record, not the teacher's invoice; it states no tax, and is owed only once a second person approved it.
-- An invoice linked before the bill is approved takes its place. One linked after the approval is filed with it, and must be of the same amount and state no tax. Either way the fees are owed once.
+- **One supplier, another choice**: where you set the fee, **When a statement of this supplier is confirmed** says it for this supplier alone: **Make the bill to approve** or **Wait for the teacher’s invoice**. It holds for everybody who teaches through them. For a supplier with a VAT number, waiting is proposed, because their invoice states the VAT and a bill made here does not.
+- The supplier's invoice takes the place of the bill made here, also when that bill is approved already, as long as nothing is paid or credited on it. The approved bill is then withdrawn: **Purchases** shows it as replaced by the invoice, a **Withdrawal of a bill** dated today takes it back in the books, and no earlier month changes. The invoice still has to be approved before it is owed. Either way the fees are owed once.
+- Withdrawing an approved bill needs the permission **Approve expenses**. If you entered the invoice yourself, somebody else with that permission links it, unless your business lets you decide on your own.
+- A bill on which something is paid or credited stays. An invoice of the amount still owed that states no tax is filed with it; any other is refused. If a payment was recorded by mistake, reverse it on the bill and link the invoice again. Otherwise a credit note of the supplier takes back what is too much, and a further bill adds what is missing.
 - **The amounts differ**: if the invoice is of another amount, you see both and the difference. Accept it, and the invoice is what is owed; go back, and nothing changes. If a linked invoice is changed later, the statement shows the difference: correct the bill while it is not approved, or bring the difference onto the next statement as an adjustment.
 - If the bill was rejected, nothing is owed by it: tap **Make the bill again**, or link another invoice.
 - A confirmed month stays as it is. On the next statement, tap **Correct an earlier session**, choose the session and enter the right fee: only the amount missing, or paid too much, is added there.

@@ -45158,7 +45158,11 @@
       }
     }
   },
-  "linkedDeliveryCopy": "Not delivered: a copy of a business delivers nothing",
+  "linkedDeliveryChoose": "Not delivered: choose on the invoice which business it goes to",
+  "@linkedDeliveryChoose": {
+    "description": "Why an invoice was not delivered: its customer is linked with several businesses and none was chosen."
+  },
+  "linkedDeliveryCopy": "Not delivered: a real business and a test business exchange no invoices",
   "@linkedDeliveryCopy": {
     "description": "Why an invoice was not delivered."
   },
@@ -45168,6 +45172,15 @@
     "placeholders": {
       "done": {
         "type": "int"
+      }
+    }
+  },
+  "linkedDeliveryEnded": "Does not go to {business}: the link has ended",
+  "@linkedDeliveryEnded": {
+    "description": "Of a credit note: its invoice is at this business, and the two are linked no more.",
+    "placeholders": {
+      "business": {
+        "type": "String"
       }
     }
   },
@@ -45188,6 +45201,15 @@
   "@linkedDeliveryNotDelivered": {
     "description": "No answer, or an error; Send again stands beside it."
   },
+  "linkedDeliveryOther": "Not delivered: the invoice belongs to {business} and goes to no other business",
+  "@linkedDeliveryOther": {
+    "description": "Why an invoice was not delivered: it, or the invoice a credit note lowers, was delivered to this business first.",
+    "placeholders": {
+      "business": {
+        "type": "String"
+      }
+    }
+  },
   "linkedDeliverySendAgain": "Send again",
   "@linkedDeliverySendAgain": {
     "description": "Sends the invoice to the linked business once more."
@@ -45200,6 +45222,14 @@
         "type": "String"
       }
     }
+  },
+  "linkedDeliveryToNone": "To none of them",
+  "@linkedDeliveryToNone": {
+    "description": "The last answer of the question which linked business an invoice goes to: it is sent as a PDF as ever."
+  },
+  "linkedDeliveryWhich": "Which business does it go to?",
+  "@linkedDeliveryWhich": {
+    "description": "Over the names of the businesses a customer is linked with, before the invoice or its credit note is issued."
   },
   "linkedDetailsChanged": "This supplier was changed in the meantime. Compare the details again.",
   "@linkedDetailsChanged": {
@@ -45399,7 +45429,7 @@
   "@linkedOrderRefusedAnswered": {
     "description": "why a proposal to a linked business, or the answer to one, was refused"
   },
-  "linkedOrderRefusedCopy": "A copy of a business exchanges no orders with a live one.",
+  "linkedOrderRefusedCopy": "A real business and a test business exchange no orders.",
   "@linkedOrderRefusedCopy": {
     "description": "why a proposal to a linked business, or the answer to one, was refused"
   },
@@ -51829,6 +51859,15 @@
   "@negotiationNewPrice": {
     "description": "price table of a proposal: the field with the proposed price; the word on VAT follows it"
   },
+  "negotiationNextFrom": "A new deal is confirmed and begins in {month}.",
+  "@negotiationNextFrom": {
+    "description": "Shown as a text in negotiation card (money), below the deal that holds this month. Placeholders: {month} (String).",
+    "placeholders": {
+      "month": {
+        "type": "String"
+      }
+    }
+  },
   "negotiationNotProposed": "The proposal was not sent. What was agreed before still applies.",
   "@negotiationNotProposed": {
     "description": "Shown as a message when a proposed price could not be sent (money)."
@@ -57165,6 +57204,65 @@
   "@phoneNotValidForCountry": {
     "description": "(#3650)"
   },
+  "placeAddClasses": "Give classes here",
+  "@placeAddClasses": {
+    "description": "Button that opens the form of a class room with this place"
+  },
+  "placeAddCosts": "Give it a share of the costs",
+  "@placeAddCosts": {
+    "description": "Button that opens the form of a cost rule with this place"
+  },
+  "placeAddGoods": "Keep goods here",
+  "@placeAddGoods": {
+    "description": "Button that opens the form of a storage place that stands here"
+  },
+  "placeAddLease": "Record its lease",
+  "@placeAddLease": {
+    "description": "Button that opens the form of a lease with this place"
+  },
+  "placeAddRental": "Rent it out",
+  "@placeAddRental": {
+    "description": "Button that opens the form that rents this place out"
+  },
+  "placeBookingsWeek": "{count, plural, =0{No bookings this week} one{{count} booking this week} other{{count} bookings this week}}",
+  "@placeBookingsWeek": {
+    "description": "How often a place is booked in the running week",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "placeClassRoom": "{room}, {count, plural, one{{count} place} other{{count} places}}",
+  "@placeClassRoom": {
+    "description": "The one class room of a place, and how many people it holds",
+    "placeholders": {
+      "room": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "placeClassRooms": "{count, plural, one{{count} class room} other{{count} class rooms}}",
+  "@placeClassRooms": {
+    "description": "How many class rooms a place has in it",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "placeCostRules": "{count, plural, one{{count} cost rule} other{{count} cost rules}}",
+  "@placeCostRules": {
+    "description": "How many rules spread costs over a place",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "placeFeedbackAverage": "{average} · {count, plural, one{1 rating} other{{count} ratings}}",
   "@placeFeedbackAverage": {
     "description": "#2185 place feedback",
@@ -57270,6 +57368,15 @@
   "@placeKindSeat": {
     "description": "Kind of a place in the choice of places: a seat"
   },
+  "placeLeases": "{count, plural, one{{count} lease} other{{count} leases}}",
+  "@placeLeases": {
+    "description": "How many running leases cover places inside a place",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "placeNoMatch": "No place with this name.",
   "@placeNoMatch": {
     "description": "Shown when the search finds no place of the plan"
@@ -57282,9 +57389,59 @@
   "@placeOffPlan": {
     "description": "Beside a chosen place that was taken off the floor plan since"
   },
+  "placePageMore": "Use it for something else too",
+  "@placePageMore": {
+    "description": "Heading over the forms that give a place one more use"
+  },
+  "placePageNext": "What is next here",
+  "@placePageNext": {
+    "description": "Heading over the next bookings and classes of a place"
+  },
+  "placePageNextNone": "Nothing is planned here in the next two weeks.",
+  "@placePageNextNone": {
+    "description": "Under the heading of what is next, where nothing is planned"
+  },
+  "placePageNone": "This place is not on the plan, or it is not open to you.",
+  "@placePageNone": {
+    "description": "The page of a place that is gone or that this person may not see: the same words for both"
+  },
+  "placePageNothing": "There is nothing to show here yet.",
+  "@placePageNothing": {
+    "description": "Under the heading of the uses, where this person sees none"
+  },
+  "placePageOpen": "Everything about this place",
+  "@placePageOpen": {
+    "description": "Button and tooltip that open the page of a place"
+  },
+  "placePageTitle": "Place",
+  "@placePageTitle": {
+    "description": "Title of the page of a place before its name is known, and the name of its help"
+  },
+  "placePageUses": "What it is used for",
+  "@placePageUses": {
+    "description": "Heading over the uses of a place"
+  },
   "placePreviewContact": "Get in touch",
   "@placePreviewContact": {
     "description": "#3554 A business's page: the button that opens an inquiry to a business that is not a coworking space"
+  },
+  "placeRentalsToCome": "{count, plural, one{{count} rental to come} other{{count} rentals to come}}",
+  "@placeRentalsToCome": {
+    "description": "How many rentals of a place are still to come",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "placeRentedUntil": "Rented out until {date}",
+  "@placeRentedUntil": {
+    "description": "A place that a customer rents now, with the last day",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
   },
   "placeSearch": "Search for a place",
   "@placeSearch": {
@@ -57311,9 +57468,59 @@
   "@placeServicesTitle": {
     "description": "#3554 A business's page: heading of the services it published"
   },
+  "placeStores": "{count, plural, one{{count} storage place} other{{count} storage places}}",
+  "@placeStores": {
+    "description": "How many storage places stand at a place",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "placeTakeOff": "Take off",
   "@placeTakeOff": {
     "description": "Button beside a chosen place that is no longer on the plan: the record names it no more"
+  },
+  "placeTills": "{count, plural, one{{count} till} other{{count} tills}}",
+  "@placeTills": {
+    "description": "How many tills sell at a place",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "placeUseAround": "{use} (for {place})",
+  "@placeUseAround": {
+    "description": "A use that covers a place from above, with the name of the place it is made for",
+    "placeholders": {
+      "use": {
+        "type": "String"
+      },
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "placeUseClasses": "Classes",
+  "@placeUseClasses": {
+    "description": "One use of a place: classes are held in it"
+  },
+  "placeUseCosts": "Share of the costs",
+  "@placeUseCosts": {
+    "description": "One use of a place: rules spread costs over it"
+  },
+  "placeUseGoods": "Goods kept here",
+  "@placeUseGoods": {
+    "description": "One use of a place: storage places stand here"
+  },
+  "placeUseLease": "Lease",
+  "@placeUseLease": {
+    "description": "One use of a place: a lease of the business covers it"
+  },
+  "placeUseRentedOut": "Rented out",
+  "@placeUseRentedOut": {
+    "description": "One use of a place: it is rented out to customers"
   },
   "planAccessorySupplementHint": "Supplements are per half-day.",
   "@planAccessorySupplementHint": {
@@ -74848,6 +75055,18 @@
         "type": "String"
       }
     }
+  },
+  "sessionFeeOnConfirmScope": "This holds for everybody who teaches through this supplier",
+  "@sessionFeeOnConfirmScope": {
+    "description": "whom the choice about the bills of a supplier is for"
+  },
+  "sessionFeeOnConfirmTitle": "When a statement of this supplier is confirmed",
+  "@sessionFeeOnConfirmTitle": {
+    "description": "above the choice, on the sheet of a fee, of whether a confirmed statement of the supplier writes a bill or waits for the invoice"
+  },
+  "sessionFeeOnConfirmVat": "Waiting is proposed because this supplier has a VAT number: their invoice states the VAT, a bill the app writes does not",
+  "@sessionFeeOnConfirmVat": {
+    "description": "why waiting for the invoice is chosen before anybody chose"
   },
   "sessionFeeOpenRoster": "Open the attendance",
   "@sessionFeeOpenRoster": {

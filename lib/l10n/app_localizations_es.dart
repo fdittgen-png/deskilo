@@ -33944,8 +33944,12 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String get linkedDeliveryChoose =>
+      'No entregada: elija en la factura a qué empresa va';
+
+  @override
   String get linkedDeliveryCopy =>
-      'No entregada: la copia de una empresa no entrega nada';
+      'No entregada: una empresa real y una empresa de prueba no intercambian facturas';
 
   @override
   String linkedDeliveryCount(int done) {
@@ -33957,6 +33961,11 @@ class AppLocalizationsEs extends AppLocalizations {
       zero: 'Ninguna factura entregada',
     );
     return '$_temp0';
+  }
+
+  @override
+  String linkedDeliveryEnded(String business) {
+    return 'No va a $business: el vínculo ha terminado';
   }
 
   @override
@@ -33972,12 +33981,23 @@ class AppLocalizationsEs extends AppLocalizations {
   String get linkedDeliveryNotDelivered => 'No entregada';
 
   @override
+  String linkedDeliveryOther(String business) {
+    return 'No entregada: la factura pertenece a $business y no va a ninguna otra empresa';
+  }
+
+  @override
   String get linkedDeliverySendAgain => 'Enviar de nuevo';
 
   @override
   String linkedDeliveryTo(String business) {
     return 'Va directamente a $business';
   }
+
+  @override
+  String get linkedDeliveryToNone => 'A ninguna de ellas';
+
+  @override
+  String get linkedDeliveryWhich => '¿A qué empresa va?';
 
   @override
   String get linkedDetailsChanged =>
@@ -34115,7 +34135,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get linkedOrderRefusedCopy =>
-      'La copia de una empresa no intercambia pedidos con una empresa real.';
+      'Una empresa real y una empresa de prueba no intercambian pedidos.';
 
   @override
   String get linkedOrderRefusedCurrency =>
@@ -39014,6 +39034,11 @@ class AppLocalizationsEs extends AppLocalizations {
   String get negotiationNewPrice => 'Precio nuevo';
 
   @override
+  String negotiationNextFrom(String month) {
+    return 'Hay nuevas condiciones confirmadas que empiezan en $month.';
+  }
+
+  @override
   String get negotiationNotProposed =>
       'La propuesta no se ha enviado. Sigue valiendo lo acordado.';
 
@@ -43040,6 +43065,66 @@ class AppLocalizationsEs extends AppLocalizations {
       'Esto no puede ser un número de teléfono del país elegido.';
 
   @override
+  String get placeAddClasses => 'Dar clases aquí';
+
+  @override
+  String get placeAddCosts => 'Asignarle parte de los gastos';
+
+  @override
+  String get placeAddGoods => 'Guardar mercancías aquí';
+
+  @override
+  String get placeAddLease => 'Registrar su contrato';
+
+  @override
+  String get placeAddRental => 'Alquilarlo';
+
+  @override
+  String placeBookingsWeek(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count reservas esta semana',
+      one: '$count reserva esta semana',
+      zero: 'Ninguna reserva esta semana',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String placeClassRoom(String room, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count plazas',
+      one: '$count plaza',
+    );
+    return '$room, $_temp0';
+  }
+
+  @override
+  String placeClassRooms(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count salas de clases',
+      one: '$count sala de clases',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String placeCostRules(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count reglas de gastos',
+      one: '$count regla de gastos',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String placeFeedbackAverage(String average, int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -43125,6 +43210,17 @@ class AppLocalizationsEs extends AppLocalizations {
   String get placeKindSeat => 'Puesto';
 
   @override
+  String placeLeases(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count contratos',
+      one: '$count contrato',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get placeNoMatch => 'Ningún lugar con este nombre.';
 
   @override
@@ -43135,7 +43231,49 @@ class AppLocalizationsEs extends AppLocalizations {
   String get placeOffPlan => 'Ya no está en el plano';
 
   @override
+  String get placePageMore => 'Usarlo también para otra cosa';
+
+  @override
+  String get placePageNext => 'Lo próximo aquí';
+
+  @override
+  String get placePageNextNone =>
+      'No hay nada previsto aquí en las próximas dos semanas.';
+
+  @override
+  String get placePageNone =>
+      'Este lugar no está en el plano o no está disponible para usted.';
+
+  @override
+  String get placePageNothing => 'Todavía no hay nada que mostrar aquí.';
+
+  @override
+  String get placePageOpen => 'Todo sobre este lugar';
+
+  @override
+  String get placePageTitle => 'Lugar';
+
+  @override
+  String get placePageUses => 'Para qué se usa';
+
+  @override
   String get placePreviewContact => 'Contactar';
+
+  @override
+  String placeRentalsToCome(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count alquileres próximos',
+      one: '$count alquiler próximo',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String placeRentedUntil(String date) {
+    return 'Alquilado hasta el $date';
+  }
 
   @override
   String get placeSearch => 'Buscar un lugar';
@@ -43155,7 +43293,49 @@ class AppLocalizationsEs extends AppLocalizations {
   String get placeServicesTitle => 'Servicios';
 
   @override
+  String placeStores(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ubicaciones de existencias',
+      one: '$count ubicación de existencias',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get placeTakeOff => 'Quitar';
+
+  @override
+  String placeTills(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count cajas',
+      one: '$count caja',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String placeUseAround(String use, String place) {
+    return '$use (para $place)';
+  }
+
+  @override
+  String get placeUseClasses => 'Clases';
+
+  @override
+  String get placeUseCosts => 'Parte de los gastos';
+
+  @override
+  String get placeUseGoods => 'Mercancías guardadas aquí';
+
+  @override
+  String get placeUseLease => 'Contrato de arrendamiento';
+
+  @override
+  String get placeUseRentedOut => 'Alquilado a clientes';
 
   @override
   String get planAccessorySupplementHint =>
@@ -57001,6 +57181,18 @@ class AppLocalizationsEs extends AppLocalizations {
   String sessionFeeNoneYet(String month) {
     return 'Aún no hay liquidación de $month. Recoge cada sesión impartida por los profesores, con sus honorarios.';
   }
+
+  @override
+  String get sessionFeeOnConfirmScope =>
+      'Vale para todas las personas que enseñan a través de este proveedor';
+
+  @override
+  String get sessionFeeOnConfirmTitle =>
+      'Al confirmar una liquidación de este proveedor';
+
+  @override
+  String get sessionFeeOnConfirmVat =>
+      'Se propone esperar porque este proveedor tiene un número de IVA: su factura indica el IVA, un documento creado por la aplicación no';
 
   @override
   String get sessionFeeOpenRoster => 'Abrir la asistencia';

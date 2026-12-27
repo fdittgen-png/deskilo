@@ -2919,6 +2919,7 @@ Sie möchten wissen, ob Sie den Tarif des Workspace zahlen oder einen eigens fü
 - „Sie sind im Tarif des Workspace“ bedeutet, dass keine Vereinbarung gilt; Ihre Spalte zeigt einen Strich.
 - Gilt eine Vereinbarung, nennt die Karte den Monat, seit dem sie gilt, und der Tarifwert ist durchgestrichen.
 - Eine für Sie vorgeschlagene Vereinbarung wartet als „wartet auf Bestätigung“ und gilt erst nach der Bestätigung.
+- Eine neue Vereinbarung, die bestätigt ist und später beginnt, wird unter der Tabelle mit ihrem Monat angekündigt. Bis dahin gilt die Vereinbarung dieses Monats.
 - Eine Vereinbarung können Sie hier nicht ändern; eine Administrator:in schlägt sie vor. Siehe [Preisverhandlung](#preisverhandlung).
 
 **Siehe auch:** [Ihre Abrechnung lesen](#ihre-abrechnung-lesen)
@@ -3954,7 +3955,7 @@ Ihr Kunde ist ein verknüpftes Unternehmen, und Ihre Rechnung soll dort ohne Umw
 **Schritte**
 
 1. Bereiten Sie die Rechnung oder die Gutschrift wie immer vor, bis zum letzten Schritt vor dem Ausstellen.
-2. Sehen Sie sich die angekreuzte Zeile **Geht direkt an** mit dem Namen des Unternehmens an. Lassen Sie das Kreuz stehen, um die Rechnung zuzustellen; nehmen Sie es weg, um sie selbst zu senden.
+2. Sehen Sie sich die angekreuzte Zeile **Geht direkt an** mit dem Namen des Unternehmens an. Lassen Sie das Kreuz stehen, um die Rechnung zuzustellen; nehmen Sie es weg, um sie selbst zu senden. Ist der Kunde mit mehreren Unternehmen verknüpft, fragt die App stattdessen **An welchen Betrieb geht sie?** und nennt jedes: Wählen Sie eines oder **An keinen davon**.
 3. Stellen Sie die Rechnung aus. Sie wird gleich danach zugestellt, und die App sagt **Zugestellt an** mit dem Namen des Unternehmens.
 4. Öffnen Sie die Rechnung später, um zu sehen, wo sie steht: **Zugestellt an** mit Namen und Tag, oder **Nicht zugestellt** mit **Erneut senden**.
 
@@ -3963,9 +3964,12 @@ Ihr Kunde ist ein verknüpftes Unternehmen, und Ihre Rechnung soll dort ohne Umw
 - **Nicht zugestellt.** Die Rechnung ist ausgestellt und bleibt, wie sie ist; nur der Weg zum anderen Unternehmen hat nicht geklappt, oder das Kreuz wurde weggenommen. **Erneut senden** stellt sie zu; so oft Sie auch senden, das andere Unternehmen hat sie einmal.
 - **Dort werden keine Rechnungen angenommen.** Führt das andere Unternehmen seine Einkäufe nicht in DesKilo, sagt die App, dass es hier keine Rechnungen annimmt. Senden Sie das PDF wie bisher.
 - **Eine ältere Rechnung.** Eine Rechnung, die vor der Bestätigung der Verknüpfung ausgestellt wurde, wird nicht von selbst gesendet. Öffnen Sie sie, wählen Sie **Mehr** und dann den Eintrag, der sie an das Unternehmen sendet.
+- **Mehrere verknüpfte Unternehmen.** Die App wählt keines für Sie. Ohne Antwort wird die Rechnung ausgestellt, geht nirgendwohin, und die App sagt **Nicht zugestellt: Auf der Rechnung wählen, an welchen Betrieb sie geht**. Öffnen Sie die Rechnung und wählen Sie **An … senden** mit dem Namen des Unternehmens; für jedes gibt es eine Schaltfläche. Das geht auch nach **An keinen davon**. Hat ein Unternehmen die Rechnung, geht sie an kein anderes.
+- **Die Gutschrift folgt ihrer Rechnung.** Sie geht an das Unternehmen, das die Rechnung hat, und die App fragt nicht noch einmal.
+- **Wenn die Verknüpfung beendet ist.** Das Unternehmen behält die Rechnung, die es hat. Eine Gutschrift dazu sagt **Geht nicht an …: Die Verknüpfung ist beendet**, mit dem Namen des Unternehmens, und geht an kein anderes. Senden Sie sie als PDF.
 - **Mehrere Rechnungen auf einmal.** Jeder Kunde hat seine eigene Zeile, und die Rechnungen werden nacheinander zugestellt. Nicht zugestellte werden genannt.
 - Sie sehen, dass die Rechnung zugestellt wurde, und sonst nichts: Ob das andere Unternehmen sie gelesen, genehmigt oder bezahlt hat, sagt es Ihnen selbst.
-- Die Zeile fehlt, solange die Verknüpfung auf ihre Antwort wartet, und bei einem Kunden, der mit mehr als einem Unternehmen verknüpft ist. Eine stornierte Rechnung kann nicht gesendet werden.
+- Die Zeile fehlt, solange die Verknüpfung auf ihre Antwort wartet. Eine stornierte Rechnung kann nicht gesendet werden.
 
 **Siehe auch:** [Mit einem verknüpften Unternehmen arbeiten](#mit-einem-verknüpften-unternehmen-arbeiten) · [Eine Kundenrechnung ohne Monat](#eine-kundenrechnung-ohne-monat) · [Eine Rechnung eines verknüpften Unternehmens](#eine-rechnung-eines-verknüpften-unternehmens)
 
@@ -4300,6 +4304,7 @@ Die beiden Betriebe sind gegenseitig verknüpft: Einer ist der Kunde, der andere
 - **Wenn es zurückkommt.** Ein Angebot ändern Sie und senden zuerst seine neue Fassung. Ein Auftrag oder eine Bestellung kann mit **Erneut senden** auch unverändert noch einmal gehen.
 - **Ein Artikel, mehrere Größen.** Hat der Lieferant für jede Größe einen Code und keinen für den Artikel, nennt Ihre Bestellung keinen Code. Die Position bittet Sie dann, im Text die gewünschte Größe anzugeben; sind Sie der Lieferant, wartet eine Position, deren Artikel mehrere Größen hat, in Ihrem Entwurf, bis Sie eine gewählt haben.
 - **Nettobeträge.** Alle Beträge sind netto; Ihre eigene Umsatzsteuer steht in Ihrem eigenen Dokument. Eine Position, deren Summe sich nicht aus einem Preis in ganzen Cent ergibt, lässt sich nicht senden: Die App nennt die Position, und nichts wird gesendet.
+- **Ein echter Betrieb und ein Testbetrieb** tauschen nichts aus, in keiner Richtung: kein Angebot und keine Bestellung. Die App sagt **Ein echter Betrieb und ein Testbetrieb tauschen keine Bestellungen aus.**
 - **Endet die Verknüpfung,** bleiben die Dokumente beider Betriebe, wie sie sind. Was noch wartete, kann nicht mehr angenommen werden.
 
 **Siehe auch:** [Von verbundenen Betrieben gesendet](#von-verbundenen-betrieben-gesendet) · [Mit einem verknüpften Unternehmen arbeiten](#mit-einem-verknüpften-unternehmen-arbeiten) · [Angebote](#angebote)
@@ -5465,6 +5470,28 @@ Sie vermieten eine Etage, ein Büro, einen Tisch oder einen Platz Ihres Unterneh
 - Nur belegte Termine werden ausgelassen. Wird ein Termin aus einem anderen Grund abgelehnt, zum Beispiel weil ein Preis fehlt, wird kein Termin gebucht und das Formular nennt ihn. Ein ganzer Standort wiederholt sich nicht.
 - Mit **Vermieten und abrechnen** kommen bei einer wiederholten Vermietung die Termine im Monat des ersten Termins auf die Rechnung. Spätere Termine warten: Sobald ihr Tag gekommen ist, steht der Kunde in der [Rechnungsstellung](https://fdittgen-png.github.io/deskilo/#/invoices) unter **Zu tun**.
 - **Kommende Vermietungen** zeigt die ab jetzt vermieteten Plätze; tippen Sie auf eine, um sie zu stornieren. Für eine andere Zeit oder einen anderen Platz stornieren Sie sie und vermieten den Platz neu. **Wir mieten** auf derselben Seite enthält, was Sie von anderen mieten: den Mietvertrag der Räumlichkeiten und die gemieteten Etagen.
+
+<!-- anchor: user.space.place-page -->
+### Alles zu einem Ort
+
+**Zielgruppe:** Alle
+
+Sie möchten wissen, wofür ein Raum, ein Saal, ein Zimmer, ein Tisch, ein Besprechungsraum, eine Etage oder ein ganzer Standort genutzt wird und was dort als Nächstes ist.
+
+**Schritte**
+
+1. Tippen Sie auf dem Plan auf den Ort und dann auf **Alles zu diesem Ort**. Derselbe Weg steht neben einem Kursraum, einem Lagerplatz, einem Ort eines Mietvertrags und einem Standort.
+2. Oben stehen der Standort, die Etage und der Raum, in dem der Ort liegt; tippen Sie darauf, um deren Seite zu öffnen.
+3. **Wofür er genutzt wird** hat eine Zeile je Nutzung, in wenigen Worten: **Buchungen**, **Kurse**, **Vermietet**, **Waren an diesem Ort**, **Kasse**, **Mietvertrag** und **Anteil an den Kosten**. Tippen Sie auf eine Zeile, um die Seite dahinter zu öffnen.
+4. **Was hier als Nächstes ist** nennt die nächsten Buchungen und Kurse der kommenden zwei Wochen.
+5. Wählen Sie unter **Auch für etwas anderes nutzen** zum Beispiel **Hier Kurse geben** oder **Hier Waren lagern**. Das Formular öffnet sich mit diesem Ort.
+
+**Gut zu wissen**
+
+- Sie sehen nur die Zeilen, deren Seite Sie selbst öffnen dürfen. Fehlt eine Zeile, heißt das nicht, dass der Ort nicht dafür genutzt wird.
+- Was im Ort liegt, zählt mit. Was für die ganze Etage oder den ganzen Standort gilt, wird mit deren Namen genannt, zum Beispiel ein Mietvertrag „(für Erdgeschoss)“.
+- Die Seite hat eine eigene Adresse: Sie können sie kopieren oder als Lesezeichen speichern. Wer sie öffnet, sieht, was er sehen darf.
+- Ein einzelner Platz und ein Parkplatz haben keine eigene Seite; tippen Sie auf dem Plan darauf.
 
 <!-- anchor: user.space.editor.seat -->
 ### Einen Platz einrichten
@@ -6653,7 +6680,10 @@ Ein Honorar ist, was eine freie Lehrkraft für einen Termin oder eine Stunde ver
 
 - Wird nach der Bestätigung eine Zahlung erstattet oder eine Rechnung korrigiert, bleibt die bestätigte Abrechnung, wie sie ist. Die nächste offene nennt die Stunde unter **Stunden mit geändertem Wert**, mit Wert und Honorar damals und jetzt. **Differenz übernehmen** öffnet die ausgefüllte Korrektur; nichts wird korrigiert, bevor Sie sie speichern.
 - Was das Bestätigen bewirkt, legt die Einstellung **Honorare: beim Bestätigen einer Abrechnung** fest: Es entsteht sofort ein Beleg, oder es entsteht keiner und die Rechnung des Lieferanten wird erwartet. Ein hier erstellter Beleg ist Ihre eigene Aufzeichnung und keine Rechnung der Lehrkraft; er weist keine Steuer aus und wird erst geschuldet, wenn eine zweite Person ihn genehmigt hat.
-- Eine Rechnung, die vor der Genehmigung verknüpft wird, tritt an die Stelle des Belegs. Eine, die danach verknüpft wird, wird dazu abgelegt und muss denselben Betrag haben und keine Steuer ausweisen. In beiden Fällen werden die Honorare einmal geschuldet.
+- **Ein Lieferant, eine andere Wahl**: Dort, wo Sie das Honorar festlegen, bestimmt **Beim Bestätigen einer Abrechnung dieses Lieferanten** es für diesen Lieferanten allein: **Beleg zur Genehmigung anlegen** oder **Auf die Rechnung der Lehrkraft warten**. Das gilt für alle, die über ihn unterrichten. Hat der Lieferant eine Umsatzsteuer-Identifikationsnummer, ist das Warten vorgeschlagen, weil seine Rechnung die Umsatzsteuer ausweist und ein hier erstellter Beleg nicht.
+- Die Rechnung des Lieferanten tritt an die Stelle des hier erstellten Belegs, auch wenn dieser schon genehmigt ist, solange nichts darauf gezahlt oder gutgeschrieben wurde. Der genehmigte Beleg wird dann zurückgezogen: **Einkäufe** zeigt ihn als durch die Rechnung ersetzt, eine **Rücknahme einer Rechnung** mit dem Datum von heute nimmt ihn in den Büchern zurück, und kein früherer Monat ändert sich. Die Rechnung muss noch genehmigt werden, bevor sie geschuldet wird. In beiden Fällen werden die Honorare einmal geschuldet.
+- Einen genehmigten Beleg zurückzuziehen erfordert die Berechtigung **Ausgaben genehmigen**. Haben Sie die Rechnung selbst erfasst, verknüpft sie eine andere Person mit dieser Berechtigung, es sei denn, Ihr Betrieb lässt Sie allein entscheiden.
+- Ein Beleg, auf den etwas gezahlt oder gutgeschrieben wurde, bleibt bestehen. Eine Rechnung über den noch geschuldeten Betrag, die keine Steuer ausweist, wird dazu abgelegt; jede andere wird abgelehnt. Wurde eine Zahlung versehentlich erfasst, buchen Sie sie am Beleg zurück und verknüpfen Sie die Rechnung noch einmal. Sonst nimmt eine Gutschrift des Lieferanten zurück, was zu viel ist, und eine weitere Rechnung ergänzt, was fehlt.
 - **Die Beträge weichen ab**: Lautet die Rechnung auf einen anderen Betrag, sehen Sie beide und die Differenz. Nehmen Sie sie an, wird die Rechnung geschuldet; gehen Sie zurück, ändert sich nichts. Wird eine verknüpfte Rechnung später geändert, zeigt die Abrechnung die Differenz: Korrigieren Sie den Beleg, solange er nicht genehmigt ist, oder übernehmen Sie die Differenz als Anpassung in die nächste Abrechnung.
 - Wurde der Beleg abgelehnt, wird durch ihn nichts geschuldet: Tippen Sie auf **Beleg neu erstellen**, oder verknüpfen Sie eine andere Rechnung.
 - Ein bestätigter Monat bleibt, wie er ist. Tippen Sie in der nächsten Abrechnung auf **Frühere Stunde korrigieren**, wählen Sie die Stunde und geben Sie das richtige Honorar ein: Nur der fehlende oder zu viel gezahlte Betrag kommt dort hinzu.
@@ -7904,6 +7934,7 @@ Sie haben mit einem Mitglied einen Preis vereinbart, der von Ihrem Tarif abweich
 
 - Eine Zeile, die dem Tarif gleicht, schlägt nichts vor. Was heute vereinbart ist, erscheint wieder als Zeilen, mit dem Tarif daneben. Der neue Monatsbeitrag steht über der Schaltfläche.
 - Die Vereinbarung wartet auf die Validierung, bevor sie gilt, wie unter [Validierungsregeln](#validierungsregeln-bereich-für-bereich) beschrieben.
+- Für einen ganzen Monat gilt eine Vereinbarung: die zuletzt bestätigte unter denen, die am Ersten des Monats schon begonnen hatten. Eine spätere Vereinbarung gilt ab ihrem eigenen ersten Monat, mit ihrem Belegungsanteil; die Monate davor behalten ihre. Abrechnung und Rechnung eines Monats berechnen dasselbe.
 - Solange ein vorgeschlagener Preis wartet, nennen die Preise des Mitglieds, was vorgeschlagen wurde, seit wann und **Wartet auf:** mit den Namen. **Zurückziehen** nimmt Ihren eigenen Vorschlag zurück. Sind Sie Inhaber und kann sonst niemand entscheiden, erledigt ihn **Selbst entscheiden**, und das wird festgehalten.
 - Sobald sie aktiv ist, sieht das Mitglied sie auf seiner Finanzseite, mit **Wer das sehen kann**. Personen, die Verhandlungen nur ansehen dürfen, sehen sie als **Nur lesen**.
 

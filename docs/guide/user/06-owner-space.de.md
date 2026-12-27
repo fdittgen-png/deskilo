@@ -147,6 +147,28 @@ Sie vermieten eine Etage, ein Büro, einen Tisch oder einen Platz Ihres Unterneh
 - Mit **Vermieten und abrechnen** kommen bei einer wiederholten Vermietung die Termine im Monat des ersten Termins auf die Rechnung. Spätere Termine warten: Sobald ihr Tag gekommen ist, steht der Kunde in der [Rechnungsstellung](app:/invoices) unter **Zu tun**.
 - **Kommende Vermietungen** zeigt die ab jetzt vermieteten Plätze; tippen Sie auf eine, um sie zu stornieren. Für eine andere Zeit oder einen anderen Platz stornieren Sie sie und vermieten den Platz neu. **Wir mieten** auf derselben Seite enthält, was Sie von anderen mieten: den Mietvertrag der Räumlichkeiten und die gemieteten Etagen.
 
+<!-- anchor: user.space.place-page -->
+### Alles zu einem Ort
+
+**Zielgruppe:** Alle
+
+Sie möchten wissen, wofür ein Raum, ein Saal, ein Zimmer, ein Tisch, ein Besprechungsraum, eine Etage oder ein ganzer Standort genutzt wird und was dort als Nächstes ist.
+
+**Schritte**
+
+1. Tippen Sie auf dem Plan auf den Ort und dann auf **Alles zu diesem Ort**. Derselbe Weg steht neben einem Kursraum, einem Lagerplatz, einem Ort eines Mietvertrags und einem Standort.
+2. Oben stehen der Standort, die Etage und der Raum, in dem der Ort liegt; tippen Sie darauf, um deren Seite zu öffnen.
+3. **Wofür er genutzt wird** hat eine Zeile je Nutzung, in wenigen Worten: **Buchungen**, **Kurse**, **Vermietet**, **Waren an diesem Ort**, **Kasse**, **Mietvertrag** und **Anteil an den Kosten**. Tippen Sie auf eine Zeile, um die Seite dahinter zu öffnen.
+4. **Was hier als Nächstes ist** nennt die nächsten Buchungen und Kurse der kommenden zwei Wochen.
+5. Wählen Sie unter **Auch für etwas anderes nutzen** zum Beispiel **Hier Kurse geben** oder **Hier Waren lagern**. Das Formular öffnet sich mit diesem Ort.
+
+**Gut zu wissen**
+
+- Sie sehen nur die Zeilen, deren Seite Sie selbst öffnen dürfen. Fehlt eine Zeile, heißt das nicht, dass der Ort nicht dafür genutzt wird.
+- Was im Ort liegt, zählt mit. Was für die ganze Etage oder den ganzen Standort gilt, wird mit deren Namen genannt, zum Beispiel ein Mietvertrag „(für Erdgeschoss)“.
+- Die Seite hat eine eigene Adresse: Sie können sie kopieren oder als Lesezeichen speichern. Wer sie öffnet, sieht, was er sehen darf.
+- Ein einzelner Platz und ein Parkplatz haben keine eigene Seite; tippen Sie auf dem Plan darauf.
+
 <!-- anchor: user.space.editor.seat -->
 ### Einen Platz einrichten
 
@@ -1334,7 +1356,10 @@ Ein Honorar ist, was eine freie Lehrkraft für einen Termin oder eine Stunde ver
 
 - Wird nach der Bestätigung eine Zahlung erstattet oder eine Rechnung korrigiert, bleibt die bestätigte Abrechnung, wie sie ist. Die nächste offene nennt die Stunde unter **Stunden mit geändertem Wert**, mit Wert und Honorar damals und jetzt. **Differenz übernehmen** öffnet die ausgefüllte Korrektur; nichts wird korrigiert, bevor Sie sie speichern.
 - Was das Bestätigen bewirkt, legt die Einstellung **Honorare: beim Bestätigen einer Abrechnung** fest: Es entsteht sofort ein Beleg, oder es entsteht keiner und die Rechnung des Lieferanten wird erwartet. Ein hier erstellter Beleg ist Ihre eigene Aufzeichnung und keine Rechnung der Lehrkraft; er weist keine Steuer aus und wird erst geschuldet, wenn eine zweite Person ihn genehmigt hat.
-- Eine Rechnung, die vor der Genehmigung verknüpft wird, tritt an die Stelle des Belegs. Eine, die danach verknüpft wird, wird dazu abgelegt und muss denselben Betrag haben und keine Steuer ausweisen. In beiden Fällen werden die Honorare einmal geschuldet.
+- **Ein Lieferant, eine andere Wahl**: Dort, wo Sie das Honorar festlegen, bestimmt **Beim Bestätigen einer Abrechnung dieses Lieferanten** es für diesen Lieferanten allein: **Beleg zur Genehmigung anlegen** oder **Auf die Rechnung der Lehrkraft warten**. Das gilt für alle, die über ihn unterrichten. Hat der Lieferant eine Umsatzsteuer-Identifikationsnummer, ist das Warten vorgeschlagen, weil seine Rechnung die Umsatzsteuer ausweist und ein hier erstellter Beleg nicht.
+- Die Rechnung des Lieferanten tritt an die Stelle des hier erstellten Belegs, auch wenn dieser schon genehmigt ist, solange nichts darauf gezahlt oder gutgeschrieben wurde. Der genehmigte Beleg wird dann zurückgezogen: **Einkäufe** zeigt ihn als durch die Rechnung ersetzt, eine **Rücknahme einer Rechnung** mit dem Datum von heute nimmt ihn in den Büchern zurück, und kein früherer Monat ändert sich. Die Rechnung muss noch genehmigt werden, bevor sie geschuldet wird. In beiden Fällen werden die Honorare einmal geschuldet.
+- Einen genehmigten Beleg zurückzuziehen erfordert die Berechtigung **Ausgaben genehmigen**. Haben Sie die Rechnung selbst erfasst, verknüpft sie eine andere Person mit dieser Berechtigung, es sei denn, Ihr Betrieb lässt Sie allein entscheiden.
+- Ein Beleg, auf den etwas gezahlt oder gutgeschrieben wurde, bleibt bestehen. Eine Rechnung über den noch geschuldeten Betrag, die keine Steuer ausweist, wird dazu abgelegt; jede andere wird abgelehnt. Wurde eine Zahlung versehentlich erfasst, buchen Sie sie am Beleg zurück und verknüpfen Sie die Rechnung noch einmal. Sonst nimmt eine Gutschrift des Lieferanten zurück, was zu viel ist, und eine weitere Rechnung ergänzt, was fehlt.
 - **Die Beträge weichen ab**: Lautet die Rechnung auf einen anderen Betrag, sehen Sie beide und die Differenz. Nehmen Sie sie an, wird die Rechnung geschuldet; gehen Sie zurück, ändert sich nichts. Wird eine verknüpfte Rechnung später geändert, zeigt die Abrechnung die Differenz: Korrigieren Sie den Beleg, solange er nicht genehmigt ist, oder übernehmen Sie die Differenz als Anpassung in die nächste Abrechnung.
 - Wurde der Beleg abgelehnt, wird durch ihn nichts geschuldet: Tippen Sie auf **Beleg neu erstellen**, oder verknüpfen Sie eine andere Rechnung.
 - Ein bestätigter Monat bleibt, wie er ist. Tippen Sie in der nächsten Abrechnung auf **Frühere Stunde korrigieren**, wählen Sie die Stunde und geben Sie das richtige Honorar ein: Nur der fehlende oder zu viel gezahlte Betrag kommt dort hinzu.

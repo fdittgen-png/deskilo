@@ -2797,6 +2797,7 @@ Quiere saber si paga la tarifa del espacio o un precio acordado solo para usted.
 - «Está con la tarifa del espacio» significa que no se aplica ningún acuerdo; su columna muestra un guion.
 - Cuando se aplica un acuerdo, la tarjeta indica desde qué mes, y la cifra de la tarifa aparece tachada.
 - Un acuerdo propuesto para usted espera como «pendiente de validación» y solo se aplica una vez validado.
+- Un acuerdo nuevo que está confirmado y empieza más tarde se anuncia debajo de la tabla, con su mes. Hasta entonces vale el acuerdo de este mes.
 - No puede cambiar un acuerdo aquí; lo propone un administrador. Véase [Negociación de precios](help:user.members.negotiation).
 
 **Véase también:** [Consulte su extracto](help:user.money.statement)
@@ -3784,7 +3785,7 @@ Su cliente es una empresa vinculada y quiere que su factura llegue allí sin pas
 **Pasos**
 
 1. Prepare la factura o el abono como siempre, hasta el último paso antes de emitir.
-2. Mire la línea marcada **Va directamente a** con el nombre de la empresa. Déjela marcada para entregar la factura; desmárquela para enviarla usted.
+2. Mire la línea marcada **Va directamente a** con el nombre de la empresa. Déjela marcada para entregar la factura; desmárquela para enviarla usted. Si el cliente está vinculado con varias empresas, la aplicación pregunta en su lugar **¿A qué empresa va?** y nombra cada una: elija una, o **A ninguna de ellas**.
 3. Emita la factura. Se entrega justo después, y la aplicación dice **Entregada a** con el nombre de la empresa.
 4. Abra la factura más tarde para ver cómo está: **Entregada a** con el nombre y el día, o **No entregada** con **Enviar de nuevo**.
 
@@ -3793,9 +3794,12 @@ Su cliente es una empresa vinculada y quiere que su factura llegue allí sin pas
 - **No entregada.** La factura está emitida y queda como está; solo falló el camino hacia la otra empresa, o se quitó la marca. **Enviar de nuevo** la entrega; por muchas veces que la envíe, la otra empresa la tiene una sola vez.
 - **Allí no se reciben facturas.** Si la otra empresa no lleva sus compras en DesKilo, la aplicación dice que no recibe facturas aquí. Envíe el PDF como antes.
 - **Una factura anterior.** Una factura emitida antes de confirmarse el vínculo no se envía sola. Ábrala, elija **Más** y luego **Enviar a** con el nombre de la empresa.
+- **Varias empresas vinculadas.** La aplicación no elige ninguna por usted. Sin respuesta, la factura se emite, no va a ninguna parte, y la aplicación dice **No entregada: elija en la factura a qué empresa va**. Abra la factura y elija **Enviar a** con el nombre de la empresa; hay un botón para cada una. También puede hacerlo después de **A ninguna de ellas**. Cuando una empresa tiene la factura, no va a ninguna otra.
+- **El abono sigue a su factura.** Va a la empresa que tiene la factura, y la aplicación no vuelve a preguntar.
+- **Cuando el vínculo ha terminado.** La empresa conserva la factura que tiene. Un abono de esa factura dice **No va a …: el vínculo ha terminado**, con el nombre de la empresa, y no va a ninguna otra. Envíelo en PDF.
 - **Varias facturas a la vez.** Cada cliente tiene su propia línea, y las facturas se entregan una tras otra. Las que no se entregaron se nombran.
 - Usted ve que la factura se entregó y nada más: si la otra empresa la ha leído, aprobado o pagado, se lo dice ella misma.
-- La línea falta mientras el vínculo espera su respuesta, y para un cliente vinculado a más de una empresa. Una factura anulada no se puede enviar.
+- La línea falta mientras el vínculo espera su respuesta. Una factura anulada no se puede enviar.
 
 **Véase también:** [Trabajar con una empresa vinculada](help:user.money.customers.link) · [Una factura de cliente sin mes](help:user.money.invoices.standalone) · [Una factura de una empresa vinculada](help:user.money.purchases.linked)
 
@@ -4119,6 +4123,7 @@ Las dos empresas están vinculadas en ambos sentidos: una es el cliente, la otra
 - **Cuando se devuelve.** Cambie primero el presupuesto y envíe su nueva versión. Un pedido también puede volver a salir tal como está, con **Enviar de nuevo**.
 - **Un artículo, varias tallas.** Cuando el proveedor tiene un código para cada talla y ninguno para el artículo, su pedido no indica ningún código. La línea le pide entonces que diga la talla en el texto; si usted es el proveedor, una línea cuyo artículo tiene varias tallas espera en su borrador hasta que haya elegido una.
 - **Importes netos.** Todos los importes son netos; su propio IVA figura en su propio documento. Una línea cuyo total no sale de un precio en céntimos enteros no se puede enviar: la aplicación nombra la línea y no se envía nada.
+- **Una empresa real y una empresa de prueba** no intercambian nada, en ningún sentido: ni presupuestos ni pedidos. La aplicación dice **Una empresa real y una empresa de prueba no intercambian pedidos.**
 - **Cuando termina el vínculo,** los documentos de las dos empresas quedan como están. Lo que aún esperaba ya no se puede aceptar.
 
 **Véase también:** [Enviado por empresas vinculadas](help:user.money.orders.received) · [Trabajar con una empresa vinculada](help:user.money.customers.link) · [Presupuestos](help:user.money.quotes)
@@ -5215,6 +5220,27 @@ Alquila una planta, una oficina, una mesa o un puesto de su empresa a una socied
 - Solo se omiten las fechas ocupadas. Si una fecha se rechaza por otro motivo, por ejemplo porque falta una tarifa, no se reserva ninguna y el formulario la nombra. Una sede completa no se repite.
 - Con **Alquilar y facturar**, la factura de un alquiler repetido toma las fechas del mes de la primera. Las fechas posteriores esperan: cuando llega su día, el cliente está en **Pendiente**, en [Facturación](app:/invoices).
 - **Próximos alquileres** muestra los espacios alquilados a partir de ahora; toque uno para cancelarlo. Para otra hora u otro espacio, cancélelo y alquile de nuevo el espacio. **Tomamos en alquiler**, en la misma página, reúne lo que usted alquila a otros: el contrato del local y las plantas alquiladas.
+
+### Todo sobre un lugar
+
+**Público:** Todos
+
+Quiere saber para qué se usa una sala, un cuarto, un despacho, una mesa, una sala de reuniones, una planta o una sede entera, y qué es lo próximo que ocurre allí.
+
+**Pasos**
+
+1. En el plano, toque el lugar y después **Todo sobre este lugar**. El mismo camino está junto a una sala de clases, una ubicación de existencias, un lugar de un contrato de arrendamiento y una sede.
+2. Arriba aparecen la sede, la planta y la sala donde está; toque una para abrir su página.
+3. **Para qué se usa** tiene una línea por cada uso, en pocas palabras: **Reservas**, **Clases**, **Alquilado a clientes**, **Mercancías guardadas aquí**, **Caja**, **Contrato de arrendamiento** y **Parte de los gastos**. Toque una línea para abrir la página correspondiente.
+4. **Lo próximo aquí** nombra las próximas reservas y clases de las dos semanas siguientes.
+5. En **Usarlo también para otra cosa**, elija por ejemplo **Dar clases aquí** o **Guardar mercancías aquí**. El formulario se abre con este lugar ya puesto.
+
+**Conviene saber**
+
+- Solo ve las líneas cuya página puede abrir usted. Que falte una línea no significa que el lugar no se use para eso.
+- Lo que está dentro del lugar también cuenta. Lo que vale para toda la planta o toda la sede se dice con su nombre, por ejemplo un contrato «(para Planta baja)».
+- La página tiene su propia dirección: puede copiarla o guardarla en favoritos. Quien la abre ve lo que puede ver.
+- Un asiento suelto y una plaza de aparcamiento no tienen página propia; tóquelos en el plano.
 
 ### Configurar un asiento
 
@@ -6348,7 +6374,10 @@ Los honorarios son lo que un profesional independiente gana por una sesión o po
 
 - Si después de la confirmación se devuelve un pago o se corrige una factura, la liquidación confirmada queda como está. La siguiente abierta nombra la sesión en **Sesiones cuyo valor ha cambiado**, con el valor y los honorarios de entonces y de ahora. **Incorporar la diferencia** abre la corrección ya rellenada; no se corrige nada hasta que usted la guarde.
 - Lo que hace la confirmación se elige en **Honorarios: al confirmar una liquidación**: se crea un cargo enseguida, o no se crea ninguno y se espera la factura del proveedor. El cargo creado aquí es su propio registro, no la factura del profesional; no indica ningún impuesto y solo se debe cuando una segunda persona lo ha aprobado.
-- Una factura vinculada antes de la aprobación ocupa el lugar del cargo. Una vinculada después queda adjunta a él, y debe tener el mismo importe y no indicar ningún impuesto. En ambos casos los honorarios se deben una sola vez.
+- **Un proveedor, otra elección**: donde fija los honorarios, **Al confirmar una liquidación de este proveedor** lo decide solo para este proveedor: **Crear el documento por aprobar** o **Esperar la factura del profesor**. Vale para todas las personas que enseñan a través de él. Para un proveedor con número de IVA se propone esperar, porque su factura indica el IVA y un cargo creado aquí no.
+- La factura del proveedor ocupa el lugar del cargo creado aquí, también cuando este ya está aprobado, siempre que no se haya pagado ni abonado nada de él. El cargo aprobado se anula entonces: **Compras** lo muestra sustituido por la factura, una **Anulación de una factura** con fecha de hoy lo retira de los libros, y ningún mes anterior cambia. La factura aún debe aprobarse antes de que se deba. En ambos casos los honorarios se deben una sola vez.
+- Anular un cargo aprobado requiere el permiso **Aprobar gastos**. Si usted mismo introdujo la factura, la vincula otra persona con ese permiso, salvo que su negocio le deje decidir a solas.
+- Un cargo del que se pagó o abonó algo se queda. Una factura del importe que aún se debe y que no indica ningún impuesto queda adjunta a él; cualquier otra se rechaza. Si un pago se registró por error, anúlelo en el cargo y vincule la factura de nuevo. Si no, un abono del proveedor retira lo que sobra y otra factura añade lo que falta.
 - **Los importes difieren**: si la factura tiene otro importe, usted ve los dos y la diferencia. Si la acepta, se debe la factura; si vuelve atrás, nada cambia. Si una factura vinculada se modifica más tarde, la liquidación muestra la diferencia: corrija el cargo mientras no esté aprobado o lleve la diferencia a la siguiente liquidación como ajuste.
 - Si el cargo se rechazó, no se debe nada por él: toque **Crear el cargo de nuevo** o vincule otra factura.
 - Un mes confirmado queda como está. En la siguiente liquidación, toque **Corregir una sesión anterior**, elija la sesión e indique los honorarios correctos: allí solo se añade el importe que falta o que se pagó de más.
@@ -7545,6 +7574,7 @@ Ha acordado con un miembro un precio distinto de su tarifa y quiere registrarlo 
 
 - Una fila igual a la tarifa no propone nada. Lo acordado hoy vuelve en forma de filas, con la tarifa al lado. La nueva cuota mensual figura encima del botón.
 - El acuerdo espera su validación antes de aplicarse, como se explica en las [Reglas de validación](help:user.validation.overview).
+- Para un mes entero vale un solo acuerdo: el último confirmado entre los que ya habían empezado el primer día del mes. Un acuerdo posterior vale desde su propio primer mes, con su ocupación; los meses anteriores conservan el suyo. El extracto y la factura de un mes cobran lo mismo.
 - Mientras un precio propuesto espera, los precios del miembro dicen qué se propuso, desde cuándo y **A la espera de:** con los nombres. **Retirar** recupera su propia propuesta. Si usted es el propietario y nadie más puede decidir, **Decidirlo usted mismo** la resuelve, y queda registrado.
 - Una vez activo, el miembro lo ve en su página de finanzas, con **Quién puede ver esto**. Quienes solo pueden consultar las negociaciones lo ven como **Solo lectura**.
 

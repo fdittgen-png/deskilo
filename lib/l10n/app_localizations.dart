@@ -51638,10 +51638,16 @@ abstract class AppLocalizations {
   /// **'Delivered to {business} · {day}'**
   String linkedDeliveredOn(String business, String day);
 
+  /// Why an invoice was not delivered: its customer is linked with several businesses and none was chosen.
+  ///
+  /// In en, this message translates to:
+  /// **'Not delivered: choose on the invoice which business it goes to'**
+  String get linkedDeliveryChoose;
+
   /// Why an invoice was not delivered.
   ///
   /// In en, this message translates to:
-  /// **'Not delivered: a copy of a business delivers nothing'**
+  /// **'Not delivered: a real business and a test business exchange no invoices'**
   String get linkedDeliveryCopy;
 
   /// The result of several invoices issued in one go; those not delivered are named below it.
@@ -51649,6 +51655,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{done, plural, =0{No invoice delivered} one{{done} invoice delivered} other{{done} invoices delivered}}'**
   String linkedDeliveryCount(int done);
+
+  /// Of a credit note: its invoice is at this business, and the two are linked no more.
+  ///
+  /// In en, this message translates to:
+  /// **'Does not go to {business}: the link has ended'**
+  String linkedDeliveryEnded(String business);
 
   /// Why an invoice was not delivered.
   ///
@@ -51668,6 +51680,12 @@ abstract class AppLocalizations {
   /// **'Not delivered'**
   String get linkedDeliveryNotDelivered;
 
+  /// Why an invoice was not delivered: it, or the invoice a credit note lowers, was delivered to this business first.
+  ///
+  /// In en, this message translates to:
+  /// **'Not delivered: the invoice belongs to {business} and goes to no other business'**
+  String linkedDeliveryOther(String business);
+
   /// Sends the invoice to the linked business once more.
   ///
   /// In en, this message translates to:
@@ -51679,6 +51697,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Goes straight to {business}'**
   String linkedDeliveryTo(String business);
+
+  /// The last answer of the question which linked business an invoice goes to: it is sent as a PDF as ever.
+  ///
+  /// In en, this message translates to:
+  /// **'To none of them'**
+  String get linkedDeliveryToNone;
+
+  /// Over the names of the businesses a customer is linked with, before the invoice or its credit note is issued.
+  ///
+  /// In en, this message translates to:
+  /// **'Which business does it go to?'**
+  String get linkedDeliveryWhich;
 
   /// Use theirs was refused: somebody changed the supplier since it was read.
   ///
@@ -51887,7 +51917,7 @@ abstract class AppLocalizations {
   /// why a proposal to a linked business, or the answer to one, was refused
   ///
   /// In en, this message translates to:
-  /// **'A copy of a business exchanges no orders with a live one.'**
+  /// **'A real business and a test business exchange no orders.'**
   String get linkedOrderRefusedCopy;
 
   /// why a proposal to a linked business, or the answer to one, was refused
@@ -59624,6 +59654,12 @@ abstract class AppLocalizations {
   /// **'New price'**
   String get negotiationNewPrice;
 
+  /// Shown as a text in negotiation card (money), below the deal that holds this month. Placeholders: {month} (String).
+  ///
+  /// In en, this message translates to:
+  /// **'A new deal is confirmed and begins in {month}.'**
+  String negotiationNextFrom(String month);
+
   /// Shown as a message when a proposed price could not be sent (money).
   ///
   /// In en, this message translates to:
@@ -65747,6 +65783,60 @@ abstract class AppLocalizations {
   /// **'This cannot be a phone number of the chosen country.'**
   String get phoneNotValidForCountry;
 
+  /// Button that opens the form of a class room with this place
+  ///
+  /// In en, this message translates to:
+  /// **'Give classes here'**
+  String get placeAddClasses;
+
+  /// Button that opens the form of a cost rule with this place
+  ///
+  /// In en, this message translates to:
+  /// **'Give it a share of the costs'**
+  String get placeAddCosts;
+
+  /// Button that opens the form of a storage place that stands here
+  ///
+  /// In en, this message translates to:
+  /// **'Keep goods here'**
+  String get placeAddGoods;
+
+  /// Button that opens the form of a lease with this place
+  ///
+  /// In en, this message translates to:
+  /// **'Record its lease'**
+  String get placeAddLease;
+
+  /// Button that opens the form that rents this place out
+  ///
+  /// In en, this message translates to:
+  /// **'Rent it out'**
+  String get placeAddRental;
+
+  /// How often a place is booked in the running week
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No bookings this week} one{{count} booking this week} other{{count} bookings this week}}'**
+  String placeBookingsWeek(int count);
+
+  /// The one class room of a place, and how many people it holds
+  ///
+  /// In en, this message translates to:
+  /// **'{room}, {count, plural, one{{count} place} other{{count} places}}'**
+  String placeClassRoom(String room, int count);
+
+  /// How many class rooms a place has in it
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} class room} other{{count} class rooms}}'**
+  String placeClassRooms(int count);
+
+  /// How many rules spread costs over a place
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} cost rule} other{{count} cost rules}}'**
+  String placeCostRules(int count);
+
   /// #2185 place feedback
   ///
   /// In en, this message translates to:
@@ -65855,6 +65945,12 @@ abstract class AppLocalizations {
   /// **'Seat'**
   String get placeKindSeat;
 
+  /// How many running leases cover places inside a place
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} lease} other{{count} leases}}'**
+  String placeLeases(int count);
+
   /// Shown when the search finds no place of the plan
   ///
   /// In en, this message translates to:
@@ -65873,11 +65969,71 @@ abstract class AppLocalizations {
   /// **'No longer on the plan'**
   String get placeOffPlan;
 
+  /// Heading over the forms that give a place one more use
+  ///
+  /// In en, this message translates to:
+  /// **'Use it for something else too'**
+  String get placePageMore;
+
+  /// Heading over the next bookings and classes of a place
+  ///
+  /// In en, this message translates to:
+  /// **'What is next here'**
+  String get placePageNext;
+
+  /// Under the heading of what is next, where nothing is planned
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing is planned here in the next two weeks.'**
+  String get placePageNextNone;
+
+  /// The page of a place that is gone or that this person may not see: the same words for both
+  ///
+  /// In en, this message translates to:
+  /// **'This place is not on the plan, or it is not open to you.'**
+  String get placePageNone;
+
+  /// Under the heading of the uses, where this person sees none
+  ///
+  /// In en, this message translates to:
+  /// **'There is nothing to show here yet.'**
+  String get placePageNothing;
+
+  /// Button and tooltip that open the page of a place
+  ///
+  /// In en, this message translates to:
+  /// **'Everything about this place'**
+  String get placePageOpen;
+
+  /// Title of the page of a place before its name is known, and the name of its help
+  ///
+  /// In en, this message translates to:
+  /// **'Place'**
+  String get placePageTitle;
+
+  /// Heading over the uses of a place
+  ///
+  /// In en, this message translates to:
+  /// **'What it is used for'**
+  String get placePageUses;
+
   /// #3554 A business's page: the button that opens an inquiry to a business that is not a coworking space
   ///
   /// In en, this message translates to:
   /// **'Get in touch'**
   String get placePreviewContact;
+
+  /// How many rentals of a place are still to come
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} rental to come} other{{count} rentals to come}}'**
+  String placeRentalsToCome(int count);
+
+  /// A place that a customer rents now, with the last day
+  ///
+  /// In en, this message translates to:
+  /// **'Rented out until {date}'**
+  String placeRentedUntil(String date);
 
   /// Label of the search box over the places of the plan
   ///
@@ -65909,11 +66065,59 @@ abstract class AppLocalizations {
   /// **'Services'**
   String get placeServicesTitle;
 
+  /// How many storage places stand at a place
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} storage place} other{{count} storage places}}'**
+  String placeStores(int count);
+
   /// Button beside a chosen place that is no longer on the plan: the record names it no more
   ///
   /// In en, this message translates to:
   /// **'Take off'**
   String get placeTakeOff;
+
+  /// How many tills sell at a place
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} till} other{{count} tills}}'**
+  String placeTills(int count);
+
+  /// A use that covers a place from above, with the name of the place it is made for
+  ///
+  /// In en, this message translates to:
+  /// **'{use} (for {place})'**
+  String placeUseAround(String use, String place);
+
+  /// One use of a place: classes are held in it
+  ///
+  /// In en, this message translates to:
+  /// **'Classes'**
+  String get placeUseClasses;
+
+  /// One use of a place: rules spread costs over it
+  ///
+  /// In en, this message translates to:
+  /// **'Share of the costs'**
+  String get placeUseCosts;
+
+  /// One use of a place: storage places stand here
+  ///
+  /// In en, this message translates to:
+  /// **'Goods kept here'**
+  String get placeUseGoods;
+
+  /// One use of a place: a lease of the business covers it
+  ///
+  /// In en, this message translates to:
+  /// **'Lease'**
+  String get placeUseLease;
+
+  /// One use of a place: it is rented out to customers
+  ///
+  /// In en, this message translates to:
+  /// **'Rented out'**
+  String get placeUseRentedOut;
 
   /// Unit hint under the booking sheet's accessory chips when the accessorySupplements toggle shows (+price) suffixes (#169)
   ///
@@ -86481,6 +86685,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No statement was made for {month} yet. It lists every session the teachers gave, with its fee.'**
   String sessionFeeNoneYet(String month);
+
+  /// whom the choice about the bills of a supplier is for
+  ///
+  /// In en, this message translates to:
+  /// **'This holds for everybody who teaches through this supplier'**
+  String get sessionFeeOnConfirmScope;
+
+  /// above the choice, on the sheet of a fee, of whether a confirmed statement of the supplier writes a bill or waits for the invoice
+  ///
+  /// In en, this message translates to:
+  /// **'When a statement of this supplier is confirmed'**
+  String get sessionFeeOnConfirmTitle;
+
+  /// why waiting for the invoice is chosen before anybody chose
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting is proposed because this supplier has a VAT number: their invoice states the VAT, a bill the app writes does not'**
+  String get sessionFeeOnConfirmVat;
 
   /// button: opens the attendance of the session
   ///

@@ -15,12 +15,18 @@ import '../../domain/billing_party_link.dart';
 import '../../providers/credit_providers.dart' show invoicingBusinessProvider;
 import '../../providers/linked_invoice_providers.dart';
 import '../screens/money_view_data.dart';
-import 'billing_party_link_texts.dart';
 import 'linked_delivery.dart';
 
-/// Where [invoice] stands with the business its customer is, that business's name, and the moment it was delivered. Null
-/// without the right to issue invoices, for a customer without a link, and on a server that delivers nothing.
-({LinkedStanding standing, String business, DateTime? deliveredAt})? _watchStanding(WidgetRef ref, Invoice invoice) {
+/// One business an invoice can be sent to, and whether the customer is linked with others too.
+typedef _Target = ({String id, String name, bool ofSeveral});
+
+/// Where an invoice stands: the businesses it can be sent [to], and when it was delivered to the [business] that has it, or
+/// whose link has ended.
+typedef _Stand = ({LinkedStanding standing, List<_Target> to, String business, DateTime? deliveredAt});
+
+/// Where [invoice] stands with the businesses its customer is linked with. Null without the right to issue invoices, for a
+/// customer without a link, and on a server that delivers nothing.
+_Stand? _watchStanding(WidgetRef ref, Invoice invoice) {
   if (!MoneyViewData.mayIssueInvoices(ref)) return null;
   // links or deliveries that cannot be read say nothing here: the page never claims "not delivered" on a guess
   final links = ref.watch(linkedCustomersProvider(invoice.workspaceId)).settled;
@@ -33,35 +39,59 @@ import 'linked_delivery.dart';
     dayOf: ref.watch(invoicingBusinessProvider).dayOf,
   );
   if (standing == null) return null;
+  final customer = invoice.memberId;
+  final credits = invoice.creditOfInvoiceId;
+  final linked = links[customer] ?? const <BillingPartyLink>[];
+  final to = linkedWaysOf(customer, links: links, deliveries: deliveries, credits: credits).to;
+  final own = deliveries[invoice.id];
+  final first = own ?? deliveries[credits];
+  // a server that does not say where it went knows one link alone
+  final has = first == null || first.business.isEmpty ? linked.firstOrNull?.business ?? '' : first.business;
   return (
     standing: standing,
-    business: filmedName(ref, invoice.memberId, links[invoice.memberId]!.business),
-    deliveredAt: deliveries[invoice.id],
+    to: [
+      for (final l in to)
+        (
+          id: l.targetWorkspaceId,
+          name: linkedBusinessName(ref, customer, linked, businessId: l.targetWorkspaceId, business: l.business),
+          ofSeveral: linked.length > 1,
+        ),
+    ],
+    business: linkedBusinessName(ref, customer, linked, businessId: first?.businessId, business: has),
+    deliveredAt: own?.at,
   );
 }
 
-/// Sends the invoice [invoiceId] to [business] and says what became of it; again under the same request while no answer
+/// Sends the invoice [invoiceId] to [target] and says what became of it; again under the same request while no answer
 /// came.
-Future<void> _sendInvoice(BuildContext context, String invoiceId, String business) {
+Future<void> _sendInvoice(BuildContext context, String invoiceId, _Target target) {
   final sending = LinkedSending(context);
-  return sending.send([sending.commands.parcelOf(invoiceId, business)]);
+  return sending.send([
+    sending.commands.parcelOf(invoiceId, target.name, businessId: target.id, ofSeveral: target.ofSeveral),
+  ]);
 }
 
-/// "Send to ..." for the More menu of [invoice], when it was issued before the link; nothing for any other.
+/// "Send to ..." for the More menu of [invoice], when it was issued before the link: one for each business its customer is
+/// linked with; nothing for any other.
 List<(String, String?, VoidCallback?)> linkedSendEntries(BuildContext context, WidgetRef ref, Invoice invoice) =>
     switch (_watchStanding(ref, invoice)) {
-      (standing: LinkedStanding.older, :final business, deliveredAt: _) => [
-        (
-          'invoice-more-linked-send',
-          context.l10n.linkedInvoiceSendTo(business),
-          () => _sendInvoice(context, invoice.id, business),
-        ),
+      (standing: LinkedStanding.older, :final to, business: _, deliveredAt: _) => [
+        for (final target in to)
+          (
+            _keyOf('invoice-more-linked-send', to, target),
+            context.l10n.linkedInvoiceSendTo(target.name),
+            () => _sendInvoice(context, invoice.id, target),
+          ),
       ],
       _ => const [],
     };
 
-/// "Delivered to ... · day", or "Not delivered" with "Send again"; nothing for an invoice that is not of a linked
-/// customer or was issued before the link.
+/// The key of the control that sends to [target]: [key] itself where it is the only one of [to].
+String _keyOf(String key, List<_Target> to, _Target target) => to.length == 1 ? key : '$key-${target.id}';
+
+/// "Delivered to ... · day", or "Not delivered" with "Send again", or with "Send to ..." for each business of a customer who
+/// is linked with several; of a credit note that the link has ended. Nothing for an invoice that is not of a linked customer
+/// or was issued before the link.
 class LinkedInvoiceStanding extends ConsumerStatefulWidget {
   /// The line of [invoice]; a sheet names what closes it in [onSend], as its result is said on the page below.
   const LinkedInvoiceStanding({super.key, required this.invoice, this.onSend, this.offersOlder = false});
@@ -80,26 +110,31 @@ class _LinkedInvoiceStandingState extends ConsumerState<LinkedInvoiceStanding> {
   /// Whether the invoice is on its way: it is not sent twice meanwhile.
   bool _busy = false;
 
-  /// Sends the invoice to [business].
-  Future<void> _send(String business) async {
+  /// Sends the invoice to [target].
+  Future<void> _send(_Target target) async {
     if (_busy) return;
     setState(() => _busy = true);
-    final sending = _sendInvoice(context, widget.invoice.id, business);
+    final sending = _sendInvoice(context, widget.invoice.id, target);
     widget.onSend?.call();
     await sending;
     if (mounted) setState(() => _busy = false);
   }
 
-  /// The button that sends the invoice to [business] under [label].
-  Widget _button(String key, String label, String business) =>
-      TextButton(key: ValueKey(key), onPressed: _busy ? null : () => _send(business), child: Text(label));
+  /// The button that sends the invoice to [target] under [label].
+  Widget _button(String key, String label, _Target target) =>
+      TextButton(key: ValueKey(key), onPressed: _busy ? null : () => _send(target), child: Text(label));
+
+  /// "Send to ..." for each business of [to].
+  List<Widget> _sendTo(List<_Target> to) => [
+    for (final t in to) _button(_keyOf('linked-invoice-send', to, t), context.l10n.linkedInvoiceSendTo(t.name), t),
+  ];
 
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final now = _watchStanding(ref, widget.invoice);
     if (now == null) return const SizedBox.shrink();
-    final (:standing, :business, :deliveredAt) = now;
+    final (:standing, :to, :business, :deliveredAt) = now;
     final dayOf = ref.watch(invoicingBusinessProvider).dayOf;
     return switch (standing) {
       LinkedStanding.delivered => Text(
@@ -112,14 +147,18 @@ class _LinkedInvoiceStandingState extends ConsumerState<LinkedInvoiceStanding> {
         spacing: AppSpacing.sm,
         children: [
           Text(l10n.linkedDeliveryNotDelivered),
-          _button('linked-invoice-again', l10n.linkedDeliverySendAgain, business),
+          if (to.length == 1)
+            _button('linked-invoice-again', l10n.linkedDeliverySendAgain, to.single)
+          else
+            ..._sendTo(to),
         ],
       ),
       LinkedStanding.older when widget.offersOlder => Align(
         alignment: AlignmentDirectional.centerStart,
-        child: _button('linked-invoice-send', l10n.linkedInvoiceSendTo(business), business),
+        child: Wrap(spacing: AppSpacing.sm, children: _sendTo(to)),
       ),
       LinkedStanding.older => const SizedBox.shrink(),
+      LinkedStanding.ended => Text(l10n.linkedDeliveryEnded(business), key: const ValueKey('linked-invoice-ended')),
     };
   }
 }

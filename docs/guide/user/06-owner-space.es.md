@@ -147,6 +147,28 @@ Alquila una planta, una oficina, una mesa o un puesto de su empresa a una socied
 - Con **Alquilar y facturar**, la factura de un alquiler repetido toma las fechas del mes de la primera. Las fechas posteriores esperan: cuando llega su día, el cliente está en **Pendiente**, en [Facturación](app:/invoices).
 - **Próximos alquileres** muestra los espacios alquilados a partir de ahora; toque uno para cancelarlo. Para otra hora u otro espacio, cancélelo y alquile de nuevo el espacio. **Tomamos en alquiler**, en la misma página, reúne lo que usted alquila a otros: el contrato del local y las plantas alquiladas.
 
+<!-- anchor: user.space.place-page -->
+### Todo sobre un lugar
+
+**Público:** Todos
+
+Quiere saber para qué se usa una sala, un cuarto, un despacho, una mesa, una sala de reuniones, una planta o una sede entera, y qué es lo próximo que ocurre allí.
+
+**Pasos**
+
+1. En el plano, toque el lugar y después **Todo sobre este lugar**. El mismo camino está junto a una sala de clases, una ubicación de existencias, un lugar de un contrato de arrendamiento y una sede.
+2. Arriba aparecen la sede, la planta y la sala donde está; toque una para abrir su página.
+3. **Para qué se usa** tiene una línea por cada uso, en pocas palabras: **Reservas**, **Clases**, **Alquilado a clientes**, **Mercancías guardadas aquí**, **Caja**, **Contrato de arrendamiento** y **Parte de los gastos**. Toque una línea para abrir la página correspondiente.
+4. **Lo próximo aquí** nombra las próximas reservas y clases de las dos semanas siguientes.
+5. En **Usarlo también para otra cosa**, elija por ejemplo **Dar clases aquí** o **Guardar mercancías aquí**. El formulario se abre con este lugar ya puesto.
+
+**Conviene saber**
+
+- Solo ve las líneas cuya página puede abrir usted. Que falte una línea no significa que el lugar no se use para eso.
+- Lo que está dentro del lugar también cuenta. Lo que vale para toda la planta o toda la sede se dice con su nombre, por ejemplo un contrato «(para Planta baja)».
+- La página tiene su propia dirección: puede copiarla o guardarla en favoritos. Quien la abre ve lo que puede ver.
+- Un asiento suelto y una plaza de aparcamiento no tienen página propia; tóquelos en el plano.
+
 <!-- anchor: user.space.editor.seat -->
 ### Configurar un asiento
 
@@ -1334,7 +1356,10 @@ Los honorarios son lo que un profesional independiente gana por una sesión o po
 
 - Si después de la confirmación se devuelve un pago o se corrige una factura, la liquidación confirmada queda como está. La siguiente abierta nombra la sesión en **Sesiones cuyo valor ha cambiado**, con el valor y los honorarios de entonces y de ahora. **Incorporar la diferencia** abre la corrección ya rellenada; no se corrige nada hasta que usted la guarde.
 - Lo que hace la confirmación se elige en **Honorarios: al confirmar una liquidación**: se crea un cargo enseguida, o no se crea ninguno y se espera la factura del proveedor. El cargo creado aquí es su propio registro, no la factura del profesional; no indica ningún impuesto y solo se debe cuando una segunda persona lo ha aprobado.
-- Una factura vinculada antes de la aprobación ocupa el lugar del cargo. Una vinculada después queda adjunta a él, y debe tener el mismo importe y no indicar ningún impuesto. En ambos casos los honorarios se deben una sola vez.
+- **Un proveedor, otra elección**: donde fija los honorarios, **Al confirmar una liquidación de este proveedor** lo decide solo para este proveedor: **Crear el documento por aprobar** o **Esperar la factura del profesor**. Vale para todas las personas que enseñan a través de él. Para un proveedor con número de IVA se propone esperar, porque su factura indica el IVA y un cargo creado aquí no.
+- La factura del proveedor ocupa el lugar del cargo creado aquí, también cuando este ya está aprobado, siempre que no se haya pagado ni abonado nada de él. El cargo aprobado se anula entonces: **Compras** lo muestra sustituido por la factura, una **Anulación de una factura** con fecha de hoy lo retira de los libros, y ningún mes anterior cambia. La factura aún debe aprobarse antes de que se deba. En ambos casos los honorarios se deben una sola vez.
+- Anular un cargo aprobado requiere el permiso **Aprobar gastos**. Si usted mismo introdujo la factura, la vincula otra persona con ese permiso, salvo que su negocio le deje decidir a solas.
+- Un cargo del que se pagó o abonó algo se queda. Una factura del importe que aún se debe y que no indica ningún impuesto queda adjunta a él; cualquier otra se rechaza. Si un pago se registró por error, anúlelo en el cargo y vincule la factura de nuevo. Si no, un abono del proveedor retira lo que sobra y otra factura añade lo que falta.
 - **Los importes difieren**: si la factura tiene otro importe, usted ve los dos y la diferencia. Si la acepta, se debe la factura; si vuelve atrás, nada cambia. Si una factura vinculada se modifica más tarde, la liquidación muestra la diferencia: corrija el cargo mientras no esté aprobado o lleve la diferencia a la siguiente liquidación como ajuste.
 - Si el cargo se rechazó, no se debe nada por él: toque **Crear el cargo de nuevo** o vincule otra factura.
 - Un mes confirmado queda como está. En la siguiente liquidación, toque **Corregir una sesión anterior**, elija la sesión e indique los honorarios correctos: allí solo se añade el importe que falta o que se pagó de más.

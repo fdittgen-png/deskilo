@@ -477,7 +477,7 @@ class FakeLinkedInvoices implements LinkedInvoiceRepository {
     required this.linksOf,
     required this.now,
     this.arrive,
-    Map<String, Map<String, DateTime>>? delivered,
+    Map<String, Map<String, LinkedInvoiceDelivery>>? delivered,
   }) : _delivered = delivered ?? {};
 
   final String? Function() workspaceId;
@@ -488,27 +488,46 @@ class FakeLinkedInvoices implements LinkedInvoiceRepository {
   /// Puts an invoice into the inbox of the business behind its link, and answers what the server would; null: it always gets there.
   final Future<LinkedDeliveryState> Function(Invoice invoice, BillingPartyLink link)? arrive;
 
-  /// When each invoice was sent, by the business that sent it.
-  final Map<String, Map<String, DateTime>> _delivered;
+  /// When and where each invoice was sent first, by the business that sent it.
+  final Map<String, Map<String, LinkedInvoiceDelivery>> _delivered;
 
-  /// Notes that the invoice [invoiceId] of [workspaceId] was delivered [at] that moment, before the visitor came.
-  void seedDelivered(String workspaceId, String invoiceId, DateTime at) =>
-      (_delivered[workspaceId] ??= {})[invoiceId] = at;
+  /// Notes the [delivery] of the invoice [invoiceId] of [workspaceId], made before the visitor came.
+  void seedDelivered(String workspaceId, String invoiceId, LinkedInvoiceDelivery delivery) =>
+      (_delivered[workspaceId] ??= {})[invoiceId] = delivery;
 
   @override
-  Future<LinkedDeliveryState> deliver(String invoiceId, String requestId) async {
+  Future<LinkedAnswer> deliver(String invoiceId, String requestId, {String? businessId, bool ofSeveral = false}) async {
     final space = workspaceId();
-    final invoice = space == null ? null : (await invoicesOf(space)).where((i) => i.id == invoiceId).firstOrNull;
+    final invoices = space == null ? const <Invoice>[] : await invoicesOf(space);
+    final invoice = invoices.where((i) => i.id == invoiceId).firstOrNull;
     if (space == null || invoice == null || invoice.isVoided) throw StateError('unknown invoice');
-    final link = confirmedLinks(await linksOf(space))[invoice.memberId];
-    if (link == null) return LinkedDeliveryState.noLink;
+    final sent = _delivered[space] ??= {};
+    LinkedAnswer said(LinkedDeliveryState state, [String business = '']) => (state: state, business: business);
+    // the first delivery of the invoice or of a credit note of it decides for all
+    final root = invoice.creditOfInvoiceId ?? invoice.id;
+    final first = [
+      for (final i in invoices)
+        if (i.id == root || i.creditOfInvoiceId == root) ?sent[i.id],
+    ].firstOrNull;
+    if (first != null && businessId != null && businessId != first.businessId) {
+      return said(LinkedDeliveryState.otherBusiness, first.business);
+    }
     // said once, it stays said, and arrives once
-    if (_delivered[space]?.containsKey(invoiceId) ?? false) return LinkedDeliveryState.delivered;
-    final answer = await arrive?.call(invoice, link) ?? LinkedDeliveryState.delivered;
-    if (answer == LinkedDeliveryState.delivered) (_delivered[space] ??= {})[invoiceId] = now();
-    return answer;
+    if (sent.containsKey(invoiceId)) return said(LinkedDeliveryState.delivered);
+    final linked = confirmedLinks(await linksOf(space))[invoice.memberId] ?? const [];
+    final to = first?.businessId ?? businessId;
+    if (to == null && linked.length > 1) return said(LinkedDeliveryState.choose);
+    final link = linked.where((l) => to == null || l.targetWorkspaceId == to).firstOrNull;
+    final state = link == null
+        ? LinkedDeliveryState.noLink
+        : await arrive?.call(invoice, link) ?? LinkedDeliveryState.delivered;
+    if (state == LinkedDeliveryState.noLink && first != null) return said(LinkedDeliveryState.ended, first.business);
+    if (link != null && state == LinkedDeliveryState.delivered) {
+      sent[invoiceId] = LinkedInvoiceDelivery(now(), businessId: link.targetWorkspaceId, business: link.business);
+    }
+    return said(state);
   }
 
   @override
-  Future<Map<String, DateTime>?> deliveriesOf(String workspaceId) async => {...?_delivered[workspaceId]};
+  Future<Map<String, LinkedInvoiceDelivery>?> deliveriesOf(String workspaceId) async => {...?_delivered[workspaceId]};
 }

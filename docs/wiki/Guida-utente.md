@@ -2919,6 +2919,7 @@ Vuole sapere se paga la tariffa dello spazio o un prezzo concordato solo per Lei
 - «Sei alla tariffa dello spazio» significa che non si applica nessun accordo; la Sua colonna mostra un trattino.
 - Quando si applica un accordo, la scheda indica da quale mese e la cifra della tariffa è barrata.
 - Un accordo proposto per Lei resta «in attesa di convalida» e si applica solo dopo la convalida.
+- Un nuovo accordo confermato che inizia più tardi è annunciato sotto la tabella, con il suo mese. Fino ad allora vale l'accordo di questo mese.
 - Qui non può modificare un accordo; lo propone un amministratore. Veda [Negoziazione dei prezzi](#negoziazione-di-prezzo).
 
 **Vedi anche:** [Leggere il proprio estratto](#leggere-il-proprio-estratto)
@@ -3954,7 +3955,7 @@ Il suo cliente è un’azienda collegata e la sua fattura deve arrivarci senza p
 **Passaggi**
 
 1. Prepari la fattura o la nota di credito come sempre, fino all’ultimo passaggio prima dell’emissione.
-2. Guardi la riga spuntata **Va direttamente a** con il nome dell’azienda. La lasci spuntata per consegnare la fattura; tolga la spunta per inviarla da sé.
+2. Guardi la riga spuntata **Va direttamente a** con il nome dell’azienda. La lasci spuntata per consegnare la fattura; tolga la spunta per inviarla da sé. Se il cliente è collegato a più aziende, l’app chiede invece **A quale azienda va?** e le nomina una per una: ne scelga una, oppure **A nessuna di queste**.
 3. Emetta la fattura. Viene consegnata subito dopo, e l’app dice **Consegnata a** con il nome dell’azienda.
 4. Apra la fattura più tardi per vedere a che punto è: **Consegnata a** con il nome e il giorno, oppure **Non consegnata** con **Invia di nuovo**.
 
@@ -3963,9 +3964,12 @@ Il suo cliente è un’azienda collegata e la sua fattura deve arrivarci senza p
 - **Non consegnata.** La fattura è emessa e resta com’è; solo la strada verso l’altra azienda non ha funzionato, oppure la spunta è stata tolta. **Invia di nuovo** la consegna; per quante volte la invii, l’altra azienda la ha una volta sola.
 - **Lì non si ricevono fatture.** Se l’altra azienda non tiene i suoi acquisti in DesKilo, l’app dice che non riceve fatture qui. Invii il PDF come prima.
 - **Una fattura precedente.** Una fattura emessa prima della conferma del collegamento non parte da sola. La apra, scelga **Altro** e poi **Invia a** con il nome dell’azienda.
+- **Più aziende collegate.** L’app non ne sceglie nessuna per Lei. Senza risposta la fattura viene emessa, non va da nessuna parte, e l’app dice **Non consegnata: scelga nella fattura a quale azienda va**. Apra la fattura e scelga **Invia a** con il nome dell’azienda; c’è un pulsante per ciascuna. Può farlo anche dopo **A nessuna di queste**. Quando un’azienda ha la fattura, questa non va a nessun’altra.
+- **La nota di credito segue la sua fattura.** Va all’azienda che ha la fattura, e l’app non lo chiede di nuovo.
+- **Quando il collegamento è terminato.** L’azienda conserva la fattura che ha. Una nota di credito su quella fattura dice **Non va a …: il collegamento è terminato**, con il nome dell’azienda, e non va a nessun’altra. La invii in PDF.
 - **Più fatture insieme.** Ogni cliente ha la sua riga, e le fatture vengono consegnate una dopo l’altra. Quelle non consegnate vengono nominate.
 - Lei vede che la fattura è stata consegnata e nient’altro: se l’altra azienda l’ha letta, approvata o pagata, glielo dice lei stessa.
-- La riga manca finché il collegamento attende la sua risposta, e per un cliente collegato a più di un’azienda. Una fattura annullata non si può inviare.
+- La riga manca finché il collegamento attende la sua risposta. Una fattura annullata non si può inviare.
 
 **Vedere anche:** [Lavorare con un’azienda collegata](#lavorare-con-unazienda-collegata) · [Una fattura cliente senza mese](#una-fattura-cliente-senza-mese) · [Una fattura di un’azienda collegata](#una-fattura-di-unazienda-collegata)
 
@@ -4300,6 +4304,7 @@ Le due aziende sono collegate in entrambe le direzioni: una è il cliente, l’a
 - **Quando torna indietro.** Modifichi prima il preventivo e invii la nuova versione. Un ordine può anche ripartire così com’è, con **Invia di nuovo**.
 - **Un articolo, più taglie.** Quando il fornitore ha un codice per ogni taglia e nessuno per l’articolo, il Suo ordine non indica alcun codice. La riga Le chiede allora di indicare la taglia nel testo; se Lei è il fornitore, una riga il cui articolo ha più taglie attende nella Sua bozza finché non ne ha scelta una.
 - **Importi netti.** Tutti gli importi sono netti; la Sua IVA compare nel Suo documento. Una riga il cui totale non deriva da un prezzo in centesimi interi non si può inviare: l’app indica la riga e non viene inviato nulla.
+- **Un’azienda reale e un’azienda di prova** non si scambiano nulla, in nessuna direzione: né preventivi né ordini. L’app dice **Un’azienda reale e un’azienda di prova non si scambiano ordini.**
 - **Quando il collegamento termina,** i documenti delle due aziende restano come sono. Ciò che era ancora in attesa non si può più accettare.
 
 **Vedi anche:** [Inviato da aziende collegate](#inviato-da-aziende-collegate) · [Lavorare con un’azienda collegata](#lavorare-con-unazienda-collegata) · [Preventivi](#preventivi)
@@ -5465,6 +5470,28 @@ Affitta un piano, un ufficio, un tavolo o un posto della sua attività a una soc
 - Sono escluse solo le date occupate. Se una data è rifiutata per un altro motivo, per esempio una tariffa mancante, non viene prenotata alcuna data e il modulo la nomina. Una sede intera non si ripete.
 - Con **Affitta e fattura**, la fattura di un affitto ripetuto prende le date del mese della prima. Le date successive aspettano: quando arriva il loro giorno, il cliente è sotto **Da fare** in [Fatturazione](https://fdittgen-png.github.io/deskilo/#/invoices).
 - **Affitti in arrivo** mostra gli spazi affittati da ora in poi; ne tocchi uno per annullarlo. Per un altro orario o un altro spazio, lo annulli e affitti di nuovo lo spazio. **Prendiamo in affitto**, nella stessa pagina, riunisce ciò che Lei affitta da altri: il contratto dei locali e i piani in affitto.
+
+<!-- anchor: user.space.place-page -->
+### Tutto su un luogo
+
+**Destinatari:** Tutti
+
+Vuole sapere a cosa serve una sala, una stanza, un ufficio, un tavolo, una sala riunioni, un piano o una sede intera, e che cosa vi succede dopo.
+
+**Passaggi**
+
+1. Sulla pianta, tocchi il luogo e poi **Tutto su questo luogo**. La stessa via si trova accanto a una sala corsi, a un posto di magazzino, a un luogo di un contratto di locazione e a una sede.
+2. In alto ci sono la sede, il piano e la sala in cui si trova; ne tocchi uno per aprire la sua pagina.
+3. **A cosa serve** ha una riga per ogni uso, in poche parole: **Prenotazioni**, **Corsi**, **Dato in affitto**, **Merci conservate qui**, **Cassa**, **Contratto di locazione** e **Quota dei costi**. Tocchi una riga per aprire la pagina relativa.
+4. **I prossimi appuntamenti qui** nomina le prossime prenotazioni e i prossimi corsi delle due settimane a venire.
+5. In **Usarlo anche per altro**, scelga per esempio **Tenere corsi qui** o **Conservare merci qui**. Il modulo si apre con questo luogo già inserito.
+
+**Da sapere**
+
+- Vede solo le righe di cui può aprire la pagina. Una riga che manca non significa che il luogo non serva a quello.
+- Conta anche ciò che si trova nel luogo. Ciò che vale per tutto il piano o tutta la sede è detto con il suo nome, per esempio un contratto «(per Piano terra)».
+- La pagina ha un indirizzo proprio: può copiarlo o salvarlo tra i preferiti. Chi la apre vede ciò che può vedere.
+- Un posto singolo e un posto auto non hanno una pagina propria; li tocchi sulla pianta.
 
 <!-- anchor: user.space.editor.seat -->
 ### Configurare un posto
@@ -6653,7 +6680,10 @@ Un compenso è ciò che un professionista esterno guadagna per una sessione o pe
 
 - Se dopo la conferma un pagamento viene rimborsato o una fattura corretta, il rendiconto confermato resta com’è. Il successivo aperto indica la sessione sotto **Sessioni con valore cambiato**, con il valore e il compenso di allora e di ora. **Riporta la differenza** apre la rettifica già compilata; nulla viene corretto finché Lei non la salva.
 - L'effetto della conferma si sceglie in **Compensi: alla conferma di un rendiconto**: viene creato subito un documento, oppure non se ne crea nessuno e si attende la fattura del fornitore. Il documento creato qui è una Sua registrazione, non la fattura del professionista; non indica imposte ed è dovuto solo quando una seconda persona lo ha approvato.
-- Una fattura collegata prima dell'approvazione prende il posto del documento. Una collegata dopo vi viene allegata, e deve essere dello stesso importo e non indicare imposte. In entrambi i casi i compensi sono dovuti una volta sola.
+- **Un fornitore, un'altra scelta**: dove imposta il compenso, **Alla conferma di un rendiconto di questo fornitore** lo decide solo per questo fornitore: **Creare il documento da approvare** o **Attendere la fattura dell’insegnante**. Vale per tutti coloro che insegnano tramite lui. Per un fornitore con partita IVA l'attesa è proposta, perché la sua fattura indica l'IVA e un documento creato qui no.
+- La fattura del fornitore prende il posto del documento creato qui, anche quando è già approvato, purché non sia stato pagato o accreditato nulla. Il documento approvato viene allora ritirato: **Acquisti** lo mostra sostituito dalla fattura, un **Ritiro di una fattura** con la data di oggi lo toglie dai libri, e nessun mese precedente cambia. La fattura deve ancora essere approvata prima di essere dovuta. In entrambi i casi i compensi sono dovuti una volta sola.
+- Per ritirare un documento approvato serve l'autorizzazione **Approvare le spese**. Se ha registrato Lei stesso la fattura, la collega un'altra persona con questa autorizzazione, a meno che la Sua attività non Le permetta di decidere da solo.
+- Un documento su cui è stato pagato o accreditato qualcosa resta. Una fattura dell'importo ancora dovuto che non indica imposte vi viene allegata; ogni altra è rifiutata. Se un pagamento è stato registrato per errore, lo storni sul documento e colleghi di nuovo la fattura. Altrimenti una nota di credito del fornitore riprende ciò che è di troppo e un'altra fattura aggiunge ciò che manca.
 - **Gli importi differiscono**: se la fattura ha un altro importo, Lei vede entrambi e la differenza. Se la accetta, è dovuta la fattura; se torna indietro, non cambia nulla. Se una fattura collegata viene modificata in seguito, il rendiconto mostra la differenza: corregga il documento finché non è approvato, oppure riporti la differenza nel prossimo rendiconto come rettifica.
 - Se il documento è stato respinto, non è dovuto nulla: tocchi **Crea di nuovo il documento**, oppure colleghi un'altra fattura.
 - Un mese confermato resta com'è. Sul rendiconto successivo, tocchi **Correggi una sessione precedente**, scelga la sessione e indichi il compenso giusto: vi si aggiunge solo l'importo che manca, o pagato in più.
@@ -7904,6 +7934,7 @@ Ha concordato con un membro un prezzo diverso dalla Sua tariffa e vuole registra
 
 - Una riga uguale alla tariffa non propone nulla. Quanto è concordato oggi torna come righe, con la tariffa accanto. Il nuovo canone mensile sta sopra il pulsante.
 - L'accordo attende la convalida prima di applicarsi, come descritto in [Regole di convalida](#regole-di-convalida-ambito-per-ambito).
+- Per un mese intero vale un solo accordo: l'ultimo confermato tra quelli già iniziati il primo giorno del mese. Un accordo successivo vale dal suo primo mese, con la sua occupazione; i mesi precedenti mantengono il loro. L'estratto e la fattura di un mese addebitano lo stesso.
 - Finché un prezzo proposto attende, i prezzi del membro dicono che cosa è stato proposto, da quando e **In attesa di:** con i nomi. **Ritira** riprende la Sua proposta. Se Lei è il proprietario e nessun altro può decidere, **Decidere da sé** la risolve, e viene registrato.
 - Una volta attivo, il membro lo vede nella sua pagina Finanze, con **Chi può vedere questo**. Chi può solo consultare le negoziazioni lo vede come **Sola lettura**.
 

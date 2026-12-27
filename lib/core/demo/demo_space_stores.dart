@@ -65,7 +65,7 @@ import 'seed/demo_lease_seed.dart';
 import 'seed/demo_linked_invoice_seed.dart';
 import 'seed/demo_london_seed.dart';
 import 'seed/demo_main_books_seed.dart';
-import 'seed/demo_party_link_seed.dart' show demoPracticeKesslerSupplier;
+import 'seed/demo_party_link_seed.dart' show demoPracticeKesslerSupplier, demoShopKesslerSupplier;
 import 'seed/demo_pilates_seed.dart';
 import 'seed/demo_practice_seed.dart' show demoPracticeCountry;
 import 'seed/demo_purchase_order_seed.dart';
@@ -332,6 +332,7 @@ DemoSpaceStores _withPurchases(DemoFixture fixture, DemoSpaceKey key, {void Func
 DemoSpaceStores _shop(DemoFixture fixture) {
   final stores = _withPurchases(fixture, DemoSpaceKey.shop);
   seedDemoShopOrder(stores.buying.suppliers, stores.orders, fixture.seededAt);
+  stores.buying.suppliers.suppliers.add(demoShopKesslerSupplier());
   return stores;
 }
 
