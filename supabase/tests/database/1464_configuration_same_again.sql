@@ -2,7 +2,7 @@
 -- A configuration that is brought in twice, by hand, empty or from the test side of a business: every arriving row has
 -- its own local row, the preview says what the import does, and nothing is switched on, written or named that must not be.
 begin;
-select plan(52);
+select plan(58);
 
 create or replace function pg_temp.id(p text) returns uuid language sql as $$ select current_setting('deskilo.same.' || p)::uuid $$;
 -- the caller from here on, without a change of the database role
@@ -175,6 +175,26 @@ end $$;
 select is(current_setting('deskilo.same.setup') || coalesce(pg_temp.journey('c'), ''), 'permission:setup_answers', 'who may not configure the business does not answer for it');
 select is((public.template_publication_rules()->'setup_answers'->>'allowed'), 'true', 'they may be shared');
 
+-- ── the answers of the setup are given to whoever may read them ──
+do $$
+declare v_rows jsonb := '[{"answers": {"sells": false}, "levels": {}}]'; v_same jsonb := pg_temp.setup_of('b');
+begin
+  update public.workspaces set role_permissions = coalesce(role_permissions, '{}'::jsonb) || '{"member": ["exportData"]}' where id in (pg_temp.id('a'), pg_temp.id('b'));
+  perform set_config('deskilo.same.owner', (public.export_workspace_configuration(pg_temp.id('a'))->'tables' ? 'workspace_setup_journeys')::text, false);
+  perform pg_temp.as_user(7);
+  perform set_config('deskilo.same.rights', public.has_permission(pg_temp.id('a'), 'exportData') || ' ' || public.has_permission(pg_temp.id('a'), 'manageConfiguration'), false);
+  perform set_config('deskilo.same.shown', (public.export_workspace_configuration(pg_temp.id('a'))->'tables')::text, false);
+  perform set_config('deskilo.same.compared', public.configuration_change_set(pg_temp.id('b'), jsonb_build_object('tables', jsonb_build_object('workspace_setup_journeys', v_rows)), array['setup_answers'], 'merge')::text, false);
+  perform set_config('deskilo.same.told', pg_temp.bring('b', 'workspace_setup_journeys', v_rows, 'merge') || ' ' || pg_temp.bring('b', 'workspace_setup_journeys', v_same, 'merge'), false);
+  perform pg_temp.as_user(6);
+end $$;
+select is(current_setting('deskilo.same.rights'), 'true false', 'somebody who may export and may not configure');
+select ok(current_setting('deskilo.same.shown')::jsonb ? 'services' and not current_setting('deskilo.same.shown')::jsonb ? 'workspace_setup_journeys', 'is given the export without the part of the setup, not with an empty one');
+select is(current_setting('deskilo.same.owner'), 'true', 'which who configures the business is given');
+select is((select e->'items' from jsonb_array_elements(current_setting('deskilo.same.compared')::jsonb->'entities') e),
+  '[{"scope": "row", "op": "change", "key": "setup_answers", "before": null, "after": null, "attention": true, "reason": "kept_here"}]'::jsonb, 'the comparison says that the answers of here stay, and shows none of them');
+select is(current_setting('deskilo.same.told'), 'kept_here:setup_answers kept_here:setup_answers', 'and answers alike whether the arriving ones are the same or not');
+
 -- ── a file and back ──
 -- a configuration in words: every key by the name of its row, the lists of names sorted, what another business has of its own left out
 create or replace function pg_temp.told(p_config jsonb) returns jsonb language plpgsql as $$
@@ -243,6 +263,8 @@ select results_eq($q$select s.offered_as, s.price_cents, s.category, p.name, p.p
   $q$values ('class'::text, 1800, 'Aerial yoga'::text, 'Ten classes'::text, 15000::bigint, true)$q$, 'the class and the pass for its activity are there, priced and open');
 select is((select coalesce(string_agg((e->>'key') || ' ' || (i->>'op') || ' ' || (i->>'key'), ','), '') from jsonb_array_elements(current_setting('deskilo.same.again')::jsonb->'entities') e, jsonb_array_elements(e->'items') i), '',
   'and a second deployment has nothing left to do');
+select is((select string_agg((snapshot->'tables' ? 'workspace_setup_journeys')::text || (before->'tables' ? 'workspace_setup_journeys')::text, ',') from public.deployments where to_workspace_id = pg_temp.id('real')), 'falsefalse',
+  'the record of a deployment, which more people read, keeps no answer of the setup');
 
 select * from finish();
 rollback;

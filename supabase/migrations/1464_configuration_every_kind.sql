@@ -440,12 +440,14 @@ returns jsonb language sql stable security definer set search_path to 'public' a
 $function$;
 
 -- What the arriving answers would do here, as the one item of the preview, or an empty list. A business that answered
--- for itself, or changed what a configuration brought, keeps its answers: the item says kept_here. Refuses a value that
--- is no yes or no and no level, so no text can stand in an answer.
+-- for itself, or changed what a configuration brought, keeps its answers: the item says kept_here. Whether it did is
+-- read here for every caller; the answers themselves are in the item only for a caller who may read them. Refuses a
+-- value that is no yes or no and no level, so no text can stand in an answer.
 create or replace function public.configuration_setup_items(p_workspace_id uuid, p_rows jsonb)
 returns jsonb language plpgsql stable security definer set search_path to 'public' as $function$
 declare
   v_in jsonb; v_local jsonb := public.configuration_setup_export(p_workspace_id)->0; j public.workspace_setup_journeys; v_own boolean;
+  v_reads boolean := public.has_permission(p_workspace_id, 'manageConfiguration');
 begin
   if jsonb_typeof(p_rows) is distinct from 'array' or jsonb_array_length(p_rows) = 0 then return '[]'::jsonb; end if;
   v_in := jsonb_build_object('answers', coalesce(p_rows->0->'answers', '{}'::jsonb), 'levels', coalesce(p_rows->0->'levels', '{}'::jsonb));
@@ -457,13 +459,14 @@ begin
      or exists (select 1 from jsonb_each(v_in->'levels') l where jsonb_typeof(l.value) <> 'string' or l.key !~ '^[a-z][a-z_]{0,62}$' or (l.value #>> '{}') !~ '^[a-z][a-z_]{0,62}$') then
     perform public.refuse('DKG11', '{"field": "workspace_setup_journeys"}'::jsonb, 'an answer of the setup is yes or no, and a level is its name');
   end if;
-  if v_in = '{"answers": {}, "levels": {}}'::jsonb or v_in = v_local - 'catalogue_version' then return '[]'::jsonb; end if;
+  -- without the right to read them, not even that the arriving answers are the ones of here is said
+  if v_in = '{"answers": {}, "levels": {}}'::jsonb or v_reads and v_in = v_local - 'catalogue_version' then return '[]'::jsonb; end if;
   select * into j from public.workspace_setup_journeys where workspace_id = p_workspace_id;
   v_own := found and (j.answers <> '{}'::jsonb or j.levels <> '{}'::jsonb) and not exists (
     select 1 from public.configuration_row_origins o where o.workspace_id = p_workspace_id and o.row_table = 'workspace_setup_journeys' and o.row_id = j.id
        and o.applied = jsonb_build_object('answers', j.answers, 'levels', j.levels, 'answer_sources', j.answer_sources, 'level_sources', j.level_sources));
   return jsonb_build_array(jsonb_build_object('scope', 'row', 'op', case when v_local is null and not v_own then 'add' else 'change' end, 'key', 'setup_answers',
-    'before', v_local, 'after', case when v_own then v_local else p_rows->0 end, 'attention', v_own)
+    'before', case when v_reads then v_local end, 'after', case when not v_own then p_rows->0 when v_reads then v_local end, 'attention', v_own)
     || case when v_own then '{"reason": "kept_here"}'::jsonb else '{}'::jsonb end);
 end;
 $function$;
@@ -711,8 +714,14 @@ begin
       'session_rooms', public.configuration_rows_export(p_workspace_id, 'session_rooms'),
       'service_categories', public.configuration_rows_export(p_workspace_id, 'service_categories'),
       'session_entitlement_products', public.configuration_rows_export(p_workspace_id, 'session_entitlement_products'),
-      'business_settings', public.configuration_settings_export(p_workspace_id),
-      'workspace_setup_journeys', public.configuration_setup_export(p_workspace_id),$n$),
+      'business_settings', public.configuration_settings_export(p_workspace_id),$n$),
+    -- the answers of the setup only for whoever may read them; otherwise the part is absent, which an import leaves alone
+    ('export_workspace_configuration(uuid)', $p$'tables',\s*jsonb_build_object\($p$,
+      $n$'tables', case when public.has_permission(p_workspace_id, 'manageConfiguration')
+        then jsonb_build_object('workspace_setup_journeys', public.configuration_setup_export(p_workspace_id)) else '{}'::jsonb end || jsonb_build_object($n$),
+    -- the record of a deployment has more readers than the answers of the setup, so it keeps none of them
+    ('deploy_entities(uuid,uuid,text[])', $p$p_entities, v_snapshot, v_before,$p$,
+      $n$p_entities, v_snapshot #- '{tables,workspace_setup_journeys}', v_before #- '{tables,workspace_setup_journeys}',$n$),
     ('export_workspace_configuration(uuid)', $p$'lexicon',\s*coalesce\(w\.lexicon$p$,
       $n$'business_kind', coalesce(public.setting_value(p_workspace_id, 'business.kind') #>> '{}', ''),
       'business_more_kinds', coalesce(public.setting_value(p_workspace_id, 'business.more_kinds') #>> '{}', ''),

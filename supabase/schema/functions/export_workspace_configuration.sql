@@ -47,7 +47,8 @@ begin
       'business_more_kinds', coalesce(public.setting_value(p_workspace_id, 'business.more_kinds') #>> '{}', ''),
       'lexicon', coalesce(w.lexicon, '{}'::jsonb),
       'branding', coalesce(w.branding, '{}'::jsonb)),
-    'tables', jsonb_build_object(
+    'tables', case when public.has_permission(p_workspace_id, 'manageConfiguration')
+        then jsonb_build_object('workspace_setup_journeys', public.configuration_setup_export(p_workspace_id)) else '{}'::jsonb end || jsonb_build_object(
       'vat_rates', coalesce((select jsonb_agg(jsonb_build_object(
           'label', r.label, 'percent', r.percent, 'category', r.category,
           'is_default', r.is_default, 'active', r.active, 'group_key', r.group_key,
@@ -69,7 +70,6 @@ begin
       'service_categories', public.configuration_rows_export(p_workspace_id, 'service_categories'),
       'session_entitlement_products', public.configuration_rows_export(p_workspace_id, 'session_entitlement_products'),
       'business_settings', public.configuration_settings_export(p_workspace_id),
-      'workspace_setup_journeys', public.configuration_setup_export(p_workspace_id),
       'workspace_field_definitions',
         public.field_definitions_export(p_workspace_id),
       'workspace_roles', public.workspace_roles_export(p_workspace_id),
