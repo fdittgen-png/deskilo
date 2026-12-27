@@ -3,7 +3,7 @@
 CREATE OR REPLACE FUNCTION public.records_join_preview_v1(p_workspace uuid, p_one uuid, p_other uuid)
  RETURNS jsonb
  LANGUAGE plpgsql
- STABLE SECURITY DEFINER
+ SECURITY DEFINER
  SET search_path TO 'public'
 AS $function$
 declare

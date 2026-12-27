@@ -5282,7 +5282,9 @@ routine public.archive_customer_group_v1(p_workspace_id uuid, p_request_id uuid,
 routine public.arrhes_compensation_line_label(p_service text, p_lang text) -> text | function | invoker | immutable | exec:service_role | body:73a54f73ab7a
 routine public.assert_fee_bands_contiguous() -> trigger | function | definer | volatile | exec:service_role | body:a67aff42d6fc
 routine public.assert_member_quota(p_member_id uuid, p_at timestamp with time zone) -> void | function | definer | stable | exec:service_role | body:7b69b770f954
+routine public.assert_one_place(p_booking reservations) -> void | function | definer | stable | exec:service_role | body:a525ec14f720
 routine public.assert_place_free(p_seat_id uuid, p_desk_id uuid, p_office_id uuid, p_starts_at timestamp with time zone, p_ends_at timestamp with time zone, p_except_id uuid) -> void | function | definer | stable | exec:service_role | body:e5966c094b2f
+routine public.assert_reservation_limit(p_member uuid) -> void | function | definer | stable | exec:service_role | body:0a6abf2675bb
 routine public.assert_seat_not_blocked(p_seat_id uuid, p_starts_at timestamp with time zone, p_ends_at timestamp with time zone) -> void | function | definer | stable | exec:service_role | body:fd173225d286
 routine public.assert_workspace_open(p_workspace_id uuid, p_starts_at timestamp with time zone, p_ends_at timestamp with time zone) -> void | function | definer | stable | exec:service_role | body:f170996f18c6
 routine public.asset_actor(p_workspace_id uuid, p_review boolean) -> uuid | function | definer | stable | exec:service_role | body:c3bc8ec2cc4d
@@ -6025,8 +6027,8 @@ routine public.end_business_contract_v1(p_workspace_id uuid, p_schedule_id uuid,
 routine public.end_tax_exemption_certificate(p_id uuid, p_on date) -> void | function | definer | volatile | exec:authenticated,service_role | body:533f28dfbbc5
 routine public.enforce_booking_rules(p_workspace_id uuid, p_starts_at timestamp with time zone, p_ends_at timestamp with time zone, p_walk_up boolean) -> void | function | definer | stable | exec:service_role | body:7e6d1de2b0ae
 routine public.enforce_booking_rules(p_workspace_id uuid, p_starts_at timestamp with time zone, p_ends_at timestamp with time zone, p_walk_up boolean, p_seat_id uuid) -> void | function | definer | stable | exec:service_role | body:1fec2279936b
-routine public.enforce_one_place() -> trigger | function | definer | volatile | exec:service_role | body:f38a7380004b
-routine public.enforce_reservation_limit() -> trigger | function | definer | volatile | exec:service_role | body:f66ada944ac5
+routine public.enforce_one_place() -> trigger | function | definer | volatile | exec:service_role | body:5d3e091cca73
+routine public.enforce_reservation_limit() -> trigger | function | definer | volatile | exec:service_role | body:8c03ade462ec
 routine public.enrol_kiosk_device_v1(p_workspace_id uuid, p_name text) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:577c92aa4630
 routine public.ensure_administrator_role(p_workspace_id uuid) -> uuid | function | definer | volatile | exec:service_role | body:73409c9aaa89
 routine public.ensure_default_site(p_workspace_id uuid) -> uuid | function | definer | volatile | exec:service_role | body:e72b5104031e
@@ -7244,6 +7246,7 @@ routine public.record_member_reimbursement_v1(p_workspace_id uuid, p_obligation_
 routine public.record_national_channel_acceptance_v1(p_workspace_id uuid, p_country text, p_channel text, p_environment text, p_receipt jsonb, p_accepted_at timestamp with time zone) -> jsonb | function | definer | volatile | exec:service_role | body:6148c5f781af
 routine public.record_order_payment_v1(p_workspace_id uuid, p_order_id uuid, p_amount_cents integer, p_method text, p_paid_on date, p_note text, p_request_id uuid) -> uuid | function | definer | volatile | exec:authenticated,service_role | body:f1a8ee2a1a99
 routine public.record_payment(p_workspace_id uuid, p_member_id uuid, p_amount_cents integer, p_note text, p_method text, p_paid_on date, p_period text, p_invoice_ids uuid[], p_request_id uuid) -> uuid | function | definer | volatile | exec:authenticated,service_role | body:8b80dab17257
+routine public.record_places_fit(p_member uuid, p_ids uuid[]) -> boolean | function | definer | volatile | exec:service_role | body:c1c5f29477fb
 routine public.record_privacy_incident(p_workspace_id uuid, p_kind text, p_note text) -> integer | function | definer | volatile | exec:authenticated,service_role | body:9601cdaa88e2
 routine public.record_provenance(p_workspace_id uuid, p_kind text, p_result_id uuid, p_issuer jsonb, p_declared jsonb, p_artifacts jsonb, p_rule_revision jsonb) -> void | function | definer | volatile | exec:service_role | body:82d54feb6444
 routine public.record_provider_fee_v1(p_provider text, p_order_id text, p_fee_cents bigint, p_net_cents bigint, p_currency text, p_transaction_id text) -> payment_intents | function | definer | volatile | exec:service_role | body:b9431b4bc2d6
@@ -7266,10 +7269,10 @@ routine public.record_workspace_application_decision() -> trigger | function | d
 routine public.record_workspace_export(p_workspace_id uuid, p_sha256 text, p_row_count integer) -> workspace_recovery_evidence | function | definer | volatile | exec:authenticated,service_role | body:32f4d263514d
 routine public.recorded_event_settles(p_event events) -> boolean | function | definer | stable | exec:service_role | body:fd73d95ef437
 routine public.records_join_guard(p_workspace uuid) -> void | function | definer | stable | exec:service_role | body:94528bb75417
-routine public.records_join_plan(p_workspace uuid, p_stays uuid, p_goes uuid) -> jsonb | function | definer | stable | exec:service_role | body:e407d6aecb07
-routine public.records_join_preview_v1(p_workspace uuid, p_one uuid, p_other uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:cd9131ecad69
+routine public.records_join_plan(p_workspace uuid, p_stays uuid, p_goes uuid) -> jsonb | function | definer | volatile | exec:service_role | body:aa79e190f1e1
+routine public.records_join_preview_v1(p_workspace uuid, p_one uuid, p_other uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:5650f64aa9fc
 routine public.records_join_v1(p_workspace uuid, p_stays uuid, p_goes uuid, p_revision text, p_request_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:113e461c6370
-routine public.records_separate_v1(p_workspace uuid, p_joining uuid, p_request_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:cddeff15e43b
+routine public.records_separate_v1(p_workspace uuid, p_joining uuid, p_request_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:1a4dd947bd8a
 routine public.refresh_public_person_card(p_user uuid) -> void | function | definer | volatile | exec:service_role | body:3b616907ba06
 routine public.refresh_public_profile_cards() -> trigger | function | definer | volatile | exec:service_role | body:7f06cc08be01
 routine public.refresh_public_workspace_card(p_workspace uuid) -> void | function | definer | volatile | exec:service_role | body:892cbaf73476
@@ -7359,6 +7362,7 @@ routine public.require_overview_functions(p_workspace_id uuid, p_functions text[
 routine public.require_session_figures(p_workspace_id uuid, p_from timestamp with time zone, p_to timestamp with time zone, p_cut text, p_filter_by text, p_filter_value text) -> void | function | definer | stable | exec:service_role | body:0f77d92919a8
 routine public.require_session_sales(p_workspace_id uuid, p_from timestamp with time zone, p_to timestamp with time zone, p_cut text, p_filter_by text, p_filter_value text) -> void | function | definer | stable | exec:service_role | body:9fcc187cd309
 routine public.reschedule_appointment_once(p_workspace_id uuid, p_request_id uuid, p_booking_id uuid, p_practitioner_id uuid, p_starts_at timestamp with time zone) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:1a56b6f16418
+routine public.reservation_agreed(p_reservation uuid) -> boolean | function | definer | stable | exec:service_role | body:6d9d5fb3cfdd
 routine public.reservation_charge_by_itself(p_charge reservation_charges) -> boolean | function | definer | stable | exec:service_role | body:d3b3ee034746
 routine public.reservation_charge_counts(p_charge reservation_charges) -> boolean | function | definer | stable | exec:service_role | body:1b1e718d4276
 routine public.reservation_charge_had_own_invoice(p_charge reservation_charges) -> boolean | function | definer | stable | exec:service_role | body:9bfba974d2c6

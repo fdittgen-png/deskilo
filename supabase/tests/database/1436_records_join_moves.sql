@@ -2,7 +2,7 @@
 -- Joining two records (1436), case by case: what lies ahead moves and returns, what was agreed on stops the joining. Every case
 -- has two customers of its own, so that no case reads what another left.
 begin;
-select plan(51);
+select plan(60);
 
 create function pg_temp.u(n int) returns uuid language sql immutable as $$
   select ('00000000-0000-4000-8000-00001437' || lpad(n::text, 4, '0'))::uuid;
@@ -23,9 +23,13 @@ insert into public.session_entitlement_products (id, workspace_id, kind, name, s
 values (pg_temp.u(601), pg_temp.u(101), 'session_pass', 'Ten classes', 10, 180, 12000, 'EUR');
 -- case n: 1000 + n stays, 2000 + n goes
 insert into public.members (id, workspace_id, status) select pg_temp.u(k + n), pg_temp.u(101), 'customer' from generate_series(1, 40) n, (values (1000), (2000)) x(k)
- where k + n not in (1007, 2007, 2023);
+ where k + n not in (1007, 2007, 2023, 1024, 1025, 1026, 1027, 2024, 2025, 2026, 2027);
 -- 7 and 23: somebody who left with a place still booked; a member stays in 7, and a customer, who books no places, in 23
 insert into public.members (id, workspace_id, status) values (pg_temp.u(1007), pg_temp.u(101), 'active'), (pg_temp.u(2007), pg_temp.u(101), 'exited'), (pg_temp.u(2023), pg_temp.u(101), 'exited');
+-- 24 to 27: what the one that stays has room for
+insert into public.members (id, workspace_id, status, max_active_reservations, subscription_pct)
+select pg_temp.u(k + n), pg_temp.u(101), case k when 1000 then 'active' else 'exited' end, case n when 25 then 1 when 26 then 2 end, case n when 27 then 0 else 100 end
+  from generate_series(24, 27) n, (values (1000), (2000)) x(k);
 insert into public.billing_parties (member_id, workspace_id, first_name, last_name, country_code)
 select pg_temp.u(k + n), pg_temp.u(101), 'Ines', 'Case ' || n, 'FR' from generate_series(1, 40) n, (values (1000), (2000)) x(k);
 
@@ -73,7 +77,9 @@ end $$;
 create function pg_temp.look(n int, p_as int default 1) returns jsonb language sql as $$
   select coalesce(j -> 'one_stays', j) from pg_temp.q(p_as, format('select public.records_join_preview_v1(%L, %L, %L)', pg_temp.u(101), pg_temp.u(1000 + n), pg_temp.u(2000 + n))) j;
 $$;
-create function pg_temp.why(n int, p_as int default 1) returns text language sql as $$ select coalesce(string_agg(x, ','), '') from jsonb_array_elements_text(pg_temp.look(n, p_as) -> 'refused') x; $$;
+create function pg_temp.why(n int, p_as int default 1) returns text language sql as $$
+  select coalesce(j ->> 'said', (select string_agg(x, ',') from jsonb_array_elements_text(j -> 'refused') x), '') from pg_temp.look(n, p_as) j;
+$$;
 create function pg_temp.joins(n int) returns jsonb language sql as $$
   select pg_temp.q(1, format('select public.records_join_v1(%L, %L, %L, %L, %L)', pg_temp.u(101), pg_temp.u(1000 + n), pg_temp.u(2000 + n), pg_temp.look(n) ->> 'revision', gen_random_uuid()));
 $$;
@@ -153,5 +159,27 @@ insert into stops values (11, 'both_booked', 'a class both have booked'), (12, '
 select is(pg_temp.why(s.n), s.reason, s.said || ' stops it, and nothing else does') from stops s order by s.n;
 select is(pg_temp.why(13, 2), 'client_record', 'a client record the one who joins does not read');
 select is(pg_temp.joins(11) ->> 'code', 'DKU22', 'the joining refuses what the preview refuses');
+-- ── what the one that stays has room for ──
+-- 24 has a booking at the same time, 25 as many as they may, 26 one less than that, 27 no half-days
+create temp table room (n int, id uuid);
+do $$ declare d timestamptz := date_trunc('week', now()) + interval '8 days 9 hours'; k int; begin
+  for k in 24..27 loop
+    insert into room values (k, pg_temp.fill('reservations', jsonb_build_object('member_id', pg_temp.u(2000 + k), 'status', 'reserved', 'seat_id', gen_random_uuid(), 'starts_at', d, 'ends_at', d + interval '3 hours'), true));
+    if k < 27 then
+      perform pg_temp.fill('reservations', jsonb_build_object('member_id', pg_temp.u(1000 + k), 'status', 'reserved', 'seat_id', gen_random_uuid(),
+        'starts_at', d + case when k = 24 then interval '1 hour' else interval '1 day' end, 'ends_at', d + case when k = 24 then interval '2 hours' else interval '27 hours' end), true);
+    end if;
+  end loop;
+end $$;
+select is(pg_temp.why(24), 'place_booked', 'a booking at the same time as one of the member who stays');
+select is(pg_temp.why(25), 'place_booked', 'one booking more than they may have');
+select is(pg_temp.why(27), 'place_booked', 'more half-days than they have');
+select is(pg_temp.why(26), '', 'the last booking they may have fits');
+select is(pg_temp.whose('reservations', 'member_id', (select id from room where n = 26)), 'goes', 'and the preview leaves it where it is');
+select is(pg_temp.joins(25) ->> 'code', 'DKU22', 'the joining refuses what does not fit');
+select is(pg_temp.joins(26) ->> 'said', null, 'and does what fits');
+select is(pg_temp.whose('reservations', 'member_id', (select id from room where n = 26)), 'stays', 'the booking moved');
+do $$ begin perform pg_temp.fill('session_entitlement_uses', jsonb_build_object('entitlement_id', gen_random_uuid(), 'reservation_id', (select id from room where n = 26))); end $$;
+select is(pg_temp.back(26) ->> 'code', 'DKU24', 'a booking paid with a half-day pass since is not taken back');
 select * from finish();
 rollback;

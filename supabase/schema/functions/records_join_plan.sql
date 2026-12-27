@@ -3,7 +3,7 @@
 CREATE OR REPLACE FUNCTION public.records_join_plan(p_workspace uuid, p_stays uuid, p_goes uuid)
  RETURNS jsonb
  LANGUAGE plpgsql
- STABLE SECURITY DEFINER
+ SECURITY DEFINER
  SET search_path TO 'public'
 AS $function$
 declare
@@ -72,6 +72,10 @@ begin
       end if;
     end if;
   end loop;
+  if v_moves ? 'places' and not public.record_places_fit(s.id, (select array_agg((x ->> 'id')::uuid) from jsonb_array_elements(v_moved) x
+                                                                  where x ->> 'table' = 'reservations')) then
+    v_no := v_no || 'place_booked'::text;
+  end if;
   select coalesce(array_agg(distinct x order by x), '{}') into v_no from unnest(v_no) x;
   return jsonb_build_object(
     'stays', s.id, 'goes', g.id, 'refused', to_jsonb(v_no), 'moves', v_moves, 'moved', v_moved,
