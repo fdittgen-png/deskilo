@@ -54127,6 +54127,10 @@ class AppLocalizationsEs extends AppLocalizations {
   String get searchWordsFunctionPaymentReminders => 'vencido, impagado, moroso';
 
   @override
+  String get searchWordsFunctionPremisesLease =>
+      'salas que alquilamos, casero, arrendador, inquilino';
+
+  @override
   String get searchWordsFunctionProjectMilestones =>
       'hitos, avance, precio cerrado, aceptación, entregables';
 

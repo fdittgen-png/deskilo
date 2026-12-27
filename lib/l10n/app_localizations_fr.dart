@@ -54370,6 +54370,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'impayé, en retard, relancer';
 
   @override
+  String get searchWordsFunctionPremisesLease =>
+      'salles que nous louons, propriétaire, bailleur, locataire';
+
+  @override
   String get searchWordsFunctionProjectMilestones =>
       'jalons, avancement, forfait, prix fixe, recette, livrables';
 

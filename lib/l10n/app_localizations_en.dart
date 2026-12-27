@@ -53779,6 +53779,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get searchWordsFunctionPaymentReminders => 'unpaid, overdue, chase';
 
   @override
+  String get searchWordsFunctionPremisesLease =>
+      'rooms we rent, landlord, tenant';
+
+  @override
   String get searchWordsFunctionProjectMilestones =>
       'milestones, percent complete, fixed price, acceptance, deliverables';
 

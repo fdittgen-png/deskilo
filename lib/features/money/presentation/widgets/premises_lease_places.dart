@@ -4,6 +4,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../../core/help/help_anchors.dart';
 import '../../../../core/i18n/app_format.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
@@ -132,6 +133,7 @@ class LeasePlacesFields extends ConsumerWidget {
           chosen: [for (final p in fields.places) if (p.to == null) p.ref],
           insideChosen: false,
           problemKey: leasePlacesField,
+          helpAnchor: MoneyHelpAnchor.moneyPurchasesLeasePlaces,
           onChanged: (chosen) {
             final plan = ProviderScope.containerOf(context, listen: false).read(planPlacesProvider).value;
             if (plan != null) _ticked(context, today, plan, chosen);

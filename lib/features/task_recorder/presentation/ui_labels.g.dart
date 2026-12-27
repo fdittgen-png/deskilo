@@ -3151,6 +3151,7 @@ Map<String, _Getter> _part4() => {
   'salesGoOnEditing': (l) => l.salesGoOnEditing,
   'scheduleStatusRejected': (l) => l.scheduleStatusRejected,
   'scheduleUnitYears': (l) => l.scheduleUnitYears,
+  'searchWordsFunctionPremisesLease': (l) => l.searchWordsFunctionPremisesLease,
   'searchWordsSettingCounterMaxDiscountPercent': (l) => l.searchWordsSettingCounterMaxDiscountPercent,
   'searchWordsSettingProjectMemberTimeReview': (l) => l.searchWordsSettingProjectMemberTimeReview,
   'searchWordsSettingSalesDefaultDeliveryMode': (l) => l.searchWordsSettingSalesDefaultDeliveryMode,

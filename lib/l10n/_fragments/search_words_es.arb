@@ -42,6 +42,7 @@
   "searchWordsFunctionPublicHolidays": "feriado, puente, navidad, cerrado",
   "searchWordsFunctionOnlinePayments": "tarjeta, stripe, mollie",
   "searchWordsFunctionInvoiceCreditNotes": "devolución, reembolso, anular una factura, abono",
+  "searchWordsFunctionPremisesLease": "salas que alquilamos, casero, arrendador, inquilino",
   "searchWordsFunctionPurchaseOrders": "comprar, compra, reponer",
   "searchWordsFunctionCustomerQuotes": "cotización, estimación, anticipo, señal, arras, pago a cuenta",
   "searchWordsFunctionSalesOrders": "confirmación, encargo, reservar mercancía",

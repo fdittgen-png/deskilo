@@ -54312,6 +54312,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'überfällig, unbezahlt, mahnung';
 
   @override
+  String get searchWordsFunctionPremisesLease =>
+      'gemietete räume, vermieter, mieter, pacht';
+
+  @override
   String get searchWordsFunctionProjectMilestones =>
       'Meilensteine, Fortschritt, Festpreis, Abnahme, Lieferung';
 

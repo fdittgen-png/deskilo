@@ -48,25 +48,25 @@ class FakePremisesLeaseRepository implements PremisesLeaseRepository {
     return _answers[requestId] = next;
   }
 
+  /// [l] after a change, one revision on; with [readPlaces] only its places are called anew for a reader and nothing changed.
+  /// Its first amount is kept only while it is a draft: the first term says it from then on.
   PremisesLease _copy(
     PremisesLease l, {
     LeaseStatus? status,
     List<LeaseTerm>? terms,
-    bool keepsFirst = true,
     ({DateTime given, DateTime end, String reason})? notice,
     List<LeaseSettlement>? settlements,
-    List<LeasePlace>? places,
-    int? revision,
+    List<LeasePlace>? readPlaces,
   }) => PremisesLease(
     id: l.id,
-    revision: revision ?? l.revision + 1,
+    revision: readPlaces == null ? l.revision + 1 : l.revision,
     supplierId: l.supplierId,
     supplierName: l.supplierName,
     premises: l.premises,
     coveredLevels: l.coveredLevels,
-    places: places ?? l.places,
-    firstAmountCents: keepsFirst ? l.firstAmountCents : null,
-    firstEveryMonths: keepsFirst ? l.firstEveryMonths : null,
+    places: readPlaces ?? l.places,
+    firstAmountCents: (status ?? l.status) == LeaseStatus.draft ? l.firstAmountCents : null,
+    firstEveryMonths: (status ?? l.status) == LeaseStatus.draft ? l.firstEveryMonths : null,
     areaM2: l.areaM2,
     siteId: l.siteId,
     responsibleMemberId: l.responsibleMemberId,
@@ -95,7 +95,7 @@ class FakePremisesLeaseRepository implements PremisesLeaseRepository {
       if (plan == null || l.places.isEmpty)
         l
       else
-        _copy(l, revision: l.revision, places: [for (final p in l.places) _named(p, p.from ?? l.startsOn)]),
+        _copy(l, readPlaces: [for (final p in l.places) _named(p, p.from ?? l.startsOn)]),
   ];
 
   @override
@@ -333,7 +333,7 @@ class FakePremisesLeaseRepository implements PremisesLeaseRepository {
       ),
     );
     return _put(
-      _copy(l, status: LeaseStatus.active, terms: terms, keepsFirst: false),
+      _copy(l, status: LeaseStatus.active, terms: terms),
       command.requestId,
     );
   }

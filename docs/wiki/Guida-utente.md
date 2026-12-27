@@ -3431,11 +3431,12 @@ Lo spazio prende in affitto i suoi locali, e vuole registrare una sola volta il 
 **Passaggi**
 
 1. Apra [Acquisti](https://fdittgen-png.github.io/deskilo/#/money/purchases) e tocchi **Contratto di locazione**.
-2. Tocchi **Aggiungi un contratto**. Scelga il **Locatore (un fornitore)**, scriva i **Locali (indirizzo)** e la data di **Inizio**. Aggiunga **Fisso fino al**, **Preavviso in mesi**, il **Deposito** e una **Indicizzazione (nota)** se il contratto li prevede.
-3. In **Canone e spese**, tocchi **Nuovo importo**. Scelga la **Voce** (**Canone**, **Anticipo spese** o **Altra voce**), l'**Importo**, la frequenza (**Pagamento**) e il giorno di inizio (**Dal**).
-4. Quando il canone cambia, aggiunga un **Nuovo importo** dalla sua data. Sostituisce l'importo in vigore; il precedente resta nella storia.
-5. Per terminare il contratto, tocchi **Dare disdetta**. Inserisca **Disdetta data il**, **Il contratto termina il** e **Perché termina?**.
-6. Quando il locatore fattura le spese dell'anno, tocchi **Conguagliare le spese**. Inserisca il periodo, l'**Importo fatturato** e il giorno di pagamento (**Scadenza il**).
+2. Tocchi **Aggiungi un contratto**. Un contratto si registra in tre passaggi. In **I locali**, scelga il **Locatore (un fornitore)** e scriva i **Locali (indirizzo)**. Aggiunga **Fisso fino al**, **Preavviso in mesi** e il **Deposito** se il contratto li prevede; il resto è ripiegato sotto **Superficie e indicizzazione**.
+3. In **Che cosa comprende**, selezioni i piani o le sale che prende in affitto: veda [I luoghi compresi in un contratto di locazione](#i-luoghi-compresi-in-un-contratto-di-locazione).
+4. In **Inizio e affitto**, indichi l'**Inizio**, il **Primo importo** e la frequenza (**Pagamento**). **I primi periodi** mostrano che cosa sarà dovuto e per quali giorni. Tocchi **Attiva il contratto** e il contratto è in corso. Oppure tocchi **Salva bozza** e lo finisca un altro giorno con **Continua la bozza**.
+5. Per le spese, o quando il canone cambia, tocchi **Nuovo importo** in **Canone e spese**. Scelga la **Voce** (**Canone**, **Anticipo spese** o **Altra voce**), l'**Importo**, la frequenza (**Pagamento**) e il giorno di inizio (**Dal**). Sostituisce l'importo in vigore della stessa voce; il precedente resta nella storia.
+6. Per terminare il contratto, tocchi **Dare disdetta**. Inserisca **Disdetta data il**, **Il contratto termina il** e **Perché termina?**.
+7. Quando il locatore fattura le spese dell'anno, tocchi **Conguagliare le spese**. Inserisca il periodo, l'**Importo fatturato** e il giorno di pagamento (**Scadenza il**).
 
 **Da sapere**
 
@@ -3445,6 +3446,29 @@ Lo spazio prende in affitto i suoi locali, e vuole registrare una sola volta il 
 - Registrare il contratto richiede **Registrare il contratto di locazione**; lo spazio deve avere attivato **Contratto di locazione dei locali**.
 
 **Vedi anche:** [Le scadenze del canone e le fatture che le coprono](#le-scadenze-del-canone-e-le-fatture-che-le-coprono) · [Saldi dei fornitori](#saldi-dei-fornitori)
+
+<!-- anchor: user.money.purchases.lease.places -->
+### I luoghi compresi in un contratto di locazione
+
+**Destinatari:** Proprietario · Amministratore con il permesso
+
+Vuole sapere quale sala fa parte di quale contratto e non prendere mai in affitto due volte la stessa sala.
+
+**Passaggi**
+
+1. Apra [Acquisti](https://fdittgen-png.github.io/deskilo/#/money/purchases) e tocchi **Contratto di locazione**. Registri un nuovo contratto, oppure tocchi **Modifica** su uno in corso.
+2. In **Luoghi compresi**, selezioni che cosa prende in affitto: un piano, una sala, un tavolo o un posto, oppure un'intera sede se ne ha più di una. Un piano comprende tutte le sue sale. Se ne affitta solo alcune, selezioni quelle e non il piano.
+3. Quando un luogo è rifiutato, il motivo compare sotto la scelta. Se il luogo fa parte di un altro contratto in corso, tolga qui la selezione, oppure gli dia prima un ultimo giorno nell'altro contratto.
+4. Quando un luogo lascia un contratto in corso, tocchi **Modifica** sul contratto, tolga la selezione e scelga l'ultimo giorno del luogo. Fa parte del contratto fino a quel giorno compreso.
+
+**Da sapere**
+
+- Può tralasciare i luoghi e indicarli più tardi. Il contratto è in corso lo stesso.
+- Una bozza non blocca nessuno: due bozze possono indicare la stessa sala. Un contratto in corso conserva i suoi luoghi fino al suo ultimo giorno, e nessun altro contratto può prenderli per gli stessi giorni, nemmeno come bozza.
+- Indicare i luoghi non ripartisce il canone tra loro. Il canone resta un solo costo del contratto.
+- Un luogo aggiunto a un contratto in corso ne fa parte da oggi. Se subentra a uno che se ne va, comincia il giorno dopo.
+
+**Vedi anche:** [Il contratto di locazione dei locali](#il-contratto-di-locazione-dei-locali) · [Sale in affitto](#sale-in-affitto)
 
 <!-- anchor: user.money.purchases.commitments -->
 ### Le scadenze del canone e le fatture che le coprono

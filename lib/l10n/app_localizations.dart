@@ -82418,6 +82418,12 @@ abstract class AppLocalizations {
   /// **'unpaid, overdue, chase'**
   String get searchWordsFunctionPaymentReminders;
 
+  /// never shown: everyday words, separated by commas, that lead the search to the function "Premises lease"; words a person would type, not a translation
+  ///
+  /// In en, this message translates to:
+  /// **'rooms we rent, landlord, tenant'**
+  String get searchWordsFunctionPremisesLease;
+
   /// other words people type to find the function projectMilestones, separated by commas
   ///
   /// In en, this message translates to:

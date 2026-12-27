@@ -28366,6 +28366,7 @@
   "searchWordsFunctionOnlinePayments": "kreditkarte, stripe, mollie",
   "searchWordsFunctionParking": "auto, stellplatz, garage",
   "searchWordsFunctionPaymentReminders": "überfällig, unbezahlt, mahnung",
+  "searchWordsFunctionPremisesLease": "gemietete räume, vermieter, mieter, pacht",
   "searchWordsFunctionProjectMilestones": "Meilensteine, Fortschritt, Festpreis, Abnahme, Lieferung",
   "searchWordsFunctionProjectSchedule": "gantt, balkenplan, termine, abgabe",
   "searchWordsFunctionProjectTime": "Stundenzettel, Stunden, Arbeitszeit, Zeiterfassung",

@@ -54232,6 +54232,10 @@ class AppLocalizationsIt extends AppLocalizations {
       'scaduto, non pagato, insoluto';
 
   @override
+  String get searchWordsFunctionPremisesLease =>
+      'sale che affittiamo, padrone di casa, locatore, affitto';
+
+  @override
   String get searchWordsFunctionProjectMilestones =>
       'traguardi, milestone, avanzamento, prezzo fisso, accettazione, consegne';
 

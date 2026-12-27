@@ -4,6 +4,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../help/help_dot.dart';
 import '../../l10n/context_l10n.dart';
 import '../../places/place_choice.dart';
 import '../../places/plan_places.dart';
@@ -131,6 +132,7 @@ class PlacesChoiceField extends StatelessWidget {
     required this.insideChosen,
     required this.onChanged,
     this.problemKey,
+    this.helpAnchor,
     this.below,
     super.key,
   });
@@ -150,6 +152,9 @@ class PlacesChoiceField extends StatelessWidget {
   /// The key the form reports this field's problem under.
   final String? problemKey;
 
+  /// The section of the guide the help symbol beside the label opens; without one there is no symbol.
+  final String? helpAnchor;
+
   /// What the form asks of the chosen places, under the tree.
   final Widget Function(PlanPlaces plan)? below;
 
@@ -157,7 +162,12 @@ class PlacesChoiceField extends StatelessWidget {
   Widget build(BuildContext context) => Column(
     crossAxisAlignment: CrossAxisAlignment.stretch,
     children: [
-      Text(label, style: Theme.of(context).textTheme.titleSmall),
+      Row(
+        children: [
+          Expanded(child: Text(label, style: Theme.of(context).textTheme.titleSmall)),
+          if (helpAnchor case final anchor?) HelpDot(label, anchor: anchor),
+        ],
+      ),
       PlanPlacesRead(
         retryKey: ValueKey('${look.keyPrefix}-retry'),
         builder: (plan) {
