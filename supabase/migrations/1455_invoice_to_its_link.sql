@@ -94,7 +94,7 @@ begin
     raise exception 'a delivery needs a request of its own' using errcode = 'DK409';
   end if;
   -- an invoice and its credit notes go one after the other: two sent at once would both be the first
-  perform pg_advisory_xact_lock(hashtextextended('linked-invoice:' || coalesce(v_inv.credit_of_invoice_id, v_inv.id), 1454));
+  perform pg_advisory_xact_lock(hashtextextended('linked-invoice:' || coalesce(v_inv.credit_of_invoice_id, v_inv.id), 1455));
   select d.* into v_first from public.invoice_link_deliveries d join public.invoices i on i.id = d.invoice_id
    where i.workspace_id = v_inv.workspace_id
      and coalesce(v_inv.credit_of_invoice_id, v_inv.id) in (i.id, i.credit_of_invoice_id)
@@ -167,4 +167,4 @@ $fn$;
 revoke execute on function public.invoice_link_deliveries_v1(uuid) from public, anon;
 grant execute on function public.invoice_link_deliveries_v1(uuid) to authenticated;
 
-select public.set_deskilo_schema_version(1454);
+select public.set_deskilo_schema_version(1455);
