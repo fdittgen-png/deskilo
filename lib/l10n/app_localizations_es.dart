@@ -43583,6 +43583,253 @@ class AppLocalizationsEs extends AppLocalizations {
   String get profilesTitle => 'Perfiles';
 
   @override
+  String get projectMilestoneAccept => 'Registrar la aceptación';
+
+  @override
+  String get projectMilestoneAccepted => 'Aceptado';
+
+  @override
+  String get projectMilestoneAcceptedBy => 'Aceptado por';
+
+  @override
+  String get projectMilestoneAcceptedOn => 'Aceptado el';
+
+  @override
+  String get projectMilestoneAccepts => 'El cliente lo acepta';
+
+  @override
+  String get projectMilestoneAcceptsHelp =>
+      'Su precio está listo para facturar cuando registre la aceptación';
+
+  @override
+  String get projectMilestoneAchieve => 'Marcar como alcanzado';
+
+  @override
+  String get projectMilestoneAchieved => 'Alcanzado';
+
+  @override
+  String get projectMilestoneAchievedOn => 'Alcanzado el';
+
+  @override
+  String get projectMilestoneAdd => 'Añadir hito';
+
+  @override
+  String get projectMilestoneAddFirst => 'Añadir el primer hito';
+
+  @override
+  String projectMilestoneAmountProblem(int digits) {
+    return 'Un importe mayor que 0 con un máximo de $digits decimales';
+  }
+
+  @override
+  String get projectMilestoneArchive => 'Archivar';
+
+  @override
+  String get projectMilestoneArchived => 'Archivado';
+
+  @override
+  String get projectMilestoneAwaiting => 'Pendiente de aceptación';
+
+  @override
+  String get projectMilestoneChanged =>
+      'Otra persona ha cambiado este hito entretanto. Lo que ha escrito sigue aquí.';
+
+  @override
+  String get projectMilestoneChoose => 'Elegir hito';
+
+  @override
+  String get projectMilestoneColumn => 'Hito';
+
+  @override
+  String get projectMilestoneColumnInvoice => 'Factura';
+
+  @override
+  String get projectMilestoneColumnPrice => 'Precio sin IVA';
+
+  @override
+  String get projectMilestoneColumnState => 'Estado';
+
+  @override
+  String get projectMilestoneDayBefore => 'Es antes de que se alcanzara.';
+
+  @override
+  String get projectMilestoneDayOutside =>
+      'El día está fuera de las fechas del proyecto.';
+
+  @override
+  String get projectMilestoneDayToCome => 'Ese día aún no ha llegado.';
+
+  @override
+  String projectMilestoneDelivered(int percent) {
+    return '$percent % entregado';
+  }
+
+  @override
+  String get projectMilestoneEdit => 'Cambiar hito';
+
+  @override
+  String get projectMilestoneExtra => 'Facturarlo además del precio';
+
+  @override
+  String get projectMilestoneExtraHelp =>
+      'Si no, el precio del hito lo incluye';
+
+  @override
+  String get projectMilestoneFieldDue => 'Fecha prevista';
+
+  @override
+  String get projectMilestoneFieldPrice => 'Precio fijo sin IVA';
+
+  @override
+  String get projectMilestoneFieldTitle => 'Qué se entrega';
+
+  @override
+  String get projectMilestoneFieldWeight => 'Peso';
+
+  @override
+  String get projectMilestoneGone => 'Ya no existe.';
+
+  @override
+  String projectMilestoneHeld(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count tiempos abiertos forman ahora parte del precio y ya no son facturables.',
+      one: '1 tiempo abierto forma ahora parte del precio y ya no es facturable.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get projectMilestoneInReview => 'En un borrador';
+
+  @override
+  String get projectMilestoneInvoiced => 'Facturado';
+
+  @override
+  String get projectMilestoneIsLine =>
+      'Esta línea pertenece a su hito. Reabra el hito para quitarla.';
+
+  @override
+  String projectMilestoneNext(String title) {
+    return 'Próximo hito: $title';
+  }
+
+  @override
+  String get projectMilestoneNone => 'Sin hito';
+
+  @override
+  String get projectMilestoneNotBillable => 'No facturable';
+
+  @override
+  String get projectMilestoneNotToAccept =>
+      'Ya no hay nada que aceptar: se reabrió o no necesita aceptación.';
+
+  @override
+  String projectMilestoneOf(String title) {
+    return 'Hito: $title';
+  }
+
+  @override
+  String get projectMilestoneOnDocument => 'Está en un borrador o una factura.';
+
+  @override
+  String get projectMilestoneOpenDocument => 'Abrir';
+
+  @override
+  String projectMilestonePercent(int percent) {
+    return '$percent %';
+  }
+
+  @override
+  String get projectMilestonePlanned => 'Previsto';
+
+  @override
+  String get projectMilestonePriceHelp =>
+      'Déjelo vacío para facturar el trabajo por horas';
+
+  @override
+  String get projectMilestonePriceInvoiced =>
+      'Está facturado: el precio y la aceptación se mantienen.';
+
+  @override
+  String get projectMilestonePriceOnDraft =>
+      'Su línea está en un borrador: el precio y la aceptación se mantienen hasta que se quite.';
+
+  @override
+  String get projectMilestoneReadAgain => 'Mostrar el estado nuevo';
+
+  @override
+  String get projectMilestoneReady => 'Listo para facturar';
+
+  @override
+  String get projectMilestoneReference => 'Referencia';
+
+  @override
+  String get projectMilestoneRemove => 'Quitar';
+
+  @override
+  String projectMilestoneRemoveTitle(String title) {
+    return '¿Quitar «$title»?';
+  }
+
+  @override
+  String get projectMilestoneReopen => 'Reabrir';
+
+  @override
+  String get projectMilestoneRestore => 'Restaurar';
+
+  @override
+  String get projectMilestoneReview => 'Revisar';
+
+  @override
+  String projectMilestoneShare(int percent) {
+    return '$percent % del proyecto';
+  }
+
+  @override
+  String get projectMilestoneTakesNoWork =>
+      'Este hito está archivado o ya no existe. Restáurelo o elija otro.';
+
+  @override
+  String get projectMilestoneUsed =>
+      'Ya se alcanzó alguna vez, o hay trabajo en él. Archívelo en su lugar.';
+
+  @override
+  String get projectMilestoneWeightHelp =>
+      'Qué parte del proyecto representa, frente a los otros hitos';
+
+  @override
+  String get projectMilestoneWeightProblem => 'Número entero de 1 a 1000';
+
+  @override
+  String projectMilestonesArchived(int count) {
+    return 'Archivados ($count)';
+  }
+
+  @override
+  String get projectMilestonesEmpty => 'Aún no hay hitos';
+
+  @override
+  String get projectMilestonesEmptyHelp =>
+      'Un hito es algo que el proyecto entrega para un día. Su peso dice qué parte del total representa, y así el proyecto muestra cuánto lleva. Uno con precio se convierte en una línea por facturar.';
+
+  @override
+  String get projectMilestonesTab => 'Hitos';
+
+  @override
+  String projectMilestonesWait(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count hitos con precio esperan la aceptación del cliente.',
+      one: '1 hito con precio espera la aceptación del cliente.',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String projectOpenTime(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,

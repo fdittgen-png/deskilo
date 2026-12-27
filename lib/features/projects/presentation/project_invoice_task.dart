@@ -32,7 +32,9 @@ import '../application/project_refusal.dart';
 import '../domain/project.dart';
 import '../domain/project_dates.dart' show projectDay;
 import '../domain/project_invoice_choice.dart';
+import '../domain/project_milestone.dart';
 import '../domain/project_rules.dart';
+import '../providers/project_milestone_providers.dart';
 import '../providers/project_providers.dart';
 import 'project_contacts.dart';
 import 'project_entry_line.dart';
@@ -120,7 +122,11 @@ class _InvoiceForm extends ConsumerStatefulWidget {
 
 class _InvoiceFormState extends ConsumerState<_InvoiceForm> {
   late ProjectBook _book = widget.book;
-  late ProjectInvoiceChoice _choice = ProjectInvoiceChoice.of(_book.entriesOf(widget.project), today: _today);
+  late ProjectInvoiceChoice _choice = ProjectInvoiceChoice.of(
+    _book.entriesOf(widget.project),
+    today: _today,
+    milestone: widget.request.milestone,
+  );
 
   /// Whether the bills of the suppliers are made with the draft.
   bool _bills = true;
@@ -325,6 +331,12 @@ class _InvoiceFormState extends ConsumerState<_InvoiceForm> {
     final digits = Currencies.minorDigits(format.currencyCode);
     final people = project == null ? const ProjectPeopleShown() : watchProjectPeople(ref, l10n, _book, project);
     final choice = _choice;
+    final key = (workspaceId: widget.workspaceId, project: widget.project);
+    // #4414 kept: without the names the work stands in one group, as it does without milestones
+    final milestones = {
+      for (final m in ref.watch(projectMilestonesProvider(key)).value ?? const <ProjectMilestone>[]) m.id: m.title,
+    };
+    final groups = choice.nowBy(milestones.keys);
     String line(ProjectEntry e) =>
         projectEntryLine(l10n, format, calendar, e, contacts.suppliers[e.supplier], who: people.whoDoes(l10n, e));
     Widget offered(ProjectEntry e) => ProjectChoiceLine(
@@ -348,7 +360,10 @@ class _InvoiceFormState extends ConsumerState<_InvoiceForm> {
             title: l10n.projectsChoiceAll,
             onChanged: (on) => _tick(_choice.withAll(ticked: on)),
           ),
-        for (final e in choice.now) offered(e),
+        for (final (:milestone, :work) in groups) ...[
+          if (groups.length > 1 || milestone != null) heading(milestones[milestone] ?? l10n.projectMilestoneNone),
+          for (final e in work) offered(e),
+        ],
         if (choice.later.isNotEmpty) heading(l10n.projectsSalesPlanned),
         for (final e in choice.later) offered(e),
         if (choice.withheld.isNotEmpty || choice.invoiced > 0) heading(l10n.projectsChoiceRest),

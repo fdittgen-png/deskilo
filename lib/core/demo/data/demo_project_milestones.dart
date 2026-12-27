@@ -63,6 +63,16 @@ class DemoProjectMilestones {
   final DemoProjectRequests asked;
   final DemoMilestoneBusiness business;
 
+  /// Answers [op] with [data] where it is one of the milestones: of the projects' door, or of their own, whose operations
+  /// stand behind [prefix]. Null for any other.
+  DemoProjectRow? answer(String op, DemoProjectRow data, {required String prefix, required String marks}) => switch (op) {
+    'milestones' => list(data),
+    'set_milestone' => put(data) ? const {'replayed': true} : const {},
+    _ when op == '$prefix$marks' => this.marks(data['project']),
+    _ when op.startsWith(prefix) => run(op.substring(prefix.length), data),
+    _ => null,
+  };
+
   /// Refuses everything while the function is off; the rows stay.
   void _checkOn() {
     if (business.on) return;
@@ -103,6 +113,11 @@ class DemoProjectMilestones {
       ],
     };
   }
+
+  /// What the answer to the question [op] with [data] holds beside the work: with the first part of the dated work and its
+  /// whole days, the milestones [due] on them.
+  DemoProjectRow beside(String op, DemoProjectRow data, String Function(DateTime at) dayOf) =>
+      op == 'dated' && data['whole_days'] == true && data['after'] == null ? due(data, dayOf) : const {};
 
   /// The milestones due on a day the moments of [data] touch, as the calendar is told them; [dayOf] answers the day of a
   /// moment in the business. Nothing while the function is off.
@@ -157,9 +172,10 @@ class DemoProjectMilestones {
           .where((m) => m['project'] == project && m['amount'] != null && demoMilestoneState(m) == 'awaiting')
           .length;
 
-  /// The new entry [data] as it is kept: under a milestone with a price, time is not billed unless it is an extra.
-  /// [event] is the event that becomes time, which keeps its milestone when none is named.
-  DemoProjectRow marked(DemoProjectRow data, {DemoProjectRow? event}) {
+  /// The new entry [data] as it is kept: under a milestone with a price, time is not billed unless it is an extra. An event
+  /// that becomes time keeps its milestone when none is named.
+  DemoProjectRow marked(DemoProjectRow data) {
+    final event = entries.where((e) => e['id'] == data['id']).firstOrNull;
     final named = data['milestone'] ?? (data.containsKey('milestone') ? null : event?['milestone']);
     final kept = {...data}..remove('extra');
     if (named == null) return kept..remove('milestone');
@@ -234,50 +250,53 @@ class DemoProjectMilestones {
   /// The refusal of an id that holds another milestone already.
   static Refusal _taken() => const Refusal(code: DkCode.dkg30, message: 'this id already holds another milestone');
 
+  /// What only tidies up: a closed project takes it too, and the line stays as it is.
+  static bool _isAside(String op) => op == 'archive' || op == 'restore';
+
+  /// The project the change [op] of [m], or of a new milestone, is about. Refused where there is none, or no such milestone.
+  DemoProjectRow _projectFor(String op, DemoProjectRow? m, DemoProjectRow data, int? seen) {
+    final project = projects.where((p) => p['id'] == (m?['project'] ?? data['project'])).firstOrNull;
+    final fresh = op == 'save' && seen == null;
+    if (project == null && fresh) throw demoProjectRefused('project', 'unknown');
+    final elsewhere = m != null && data['project'] != null && data['project'] != m['project'];
+    if (project == null || m == null && !fresh || elsewhere) throw demoProjectRefused('id', 'unknown');
+    return project;
+  }
+
+  /// Refuses a change of [m] that names no revision, or another one than it is at.
+  static void _checkRevision(String op, DemoProjectRow m, int? seen) {
+    if (seen == null) throw op == 'save' ? _taken() : demoProjectRefused('expected_revision', 'missing');
+    if (seen == m['revision']) return;
+    throw Refusal(
+      code: DkCode.dk409,
+      message: 'the milestone changed',
+      details: jsonEncode({'reason': 'milestone_changed'}),
+    );
+  }
+
+  /// Takes [m] out, which nobody achieved and no work names.
+  DemoProjectRow _remove(DemoProjectRow m) {
+    if (m['was_achieved'] == true || entries.any((e) => e['milestone'] == m['id'])) {
+      throw demoProjectRefused('id', 'in_use', more: {'way': 'archive'});
+    }
+    rows.remove(m);
+    return const {};
+  }
+
   /// Checks and makes the change [op] of [data], made on the revision [seen].
   DemoProjectRow _change(String op, DemoProjectRow data, int? seen) {
     final m = rows.where((m) => m['id'] == data['id']).firstOrNull;
     if (m == null && op == 'remove') return const {'replayed': true};
-    final named = m?['project'] ?? data['project'];
-    final project = projects.where((p) => p['id'] == named).firstOrNull;
-    if (project == null && op == 'save' && seen == null) throw demoProjectRefused('project', 'unknown');
-    final elsewhere = m != null && data['project'] != null && data['project'] != m['project'];
-    if (m == null && (op != 'save' || seen != null) || elsewhere) throw demoProjectRefused('id', 'unknown');
-    final aside = op == 'archive' || op == 'restore';
-    if (project!['closed_on'] != null && !aside) throw demoProjectRefused('project', 'closed');
+    final project = _projectFor(op, m, data, seen), aside = _isAside(op);
+    if (project['closed_on'] != null && !aside) throw demoProjectRefused('project', 'closed');
     if (m?['archived_on'] != null && !aside && op != 'remove') throw demoProjectRefused('id', 'archived');
-    if (m != null && _stands(op, m)) return const {'replayed': true};
-    if (m != null && seen == null) {
-      if (op == 'save') throw _taken();
-      throw demoProjectRefused('expected_revision', 'missing');
-    }
-    if (m != null && seen != m['revision']) {
-      throw Refusal(
-        code: DkCode.dk409,
-        message: 'the milestone changed',
-        details: jsonEncode({'reason': 'milestone_changed'}),
-      );
-    }
-    if (op == 'remove') {
-      if (m!['was_achieved'] == true || entries.any((e) => e['milestone'] == m['id'])) {
-        throw demoProjectRefused('id', 'in_use', more: {'way': 'archive'});
-      }
-      rows.remove(m);
-      return const {};
+    if (m != null) {
+      if (_stands(op, m)) return const {'replayed': true};
+      _checkRevision(op, m, seen);
+      if (op == 'remove') return _remove(m);
     }
     final line = m == null ? null : _line(m), state = line == null ? null : business.stateOf(line);
-    final next = switch (op) {
-      'save' => _saved(m, data, project, state),
-      'achieve' => {...m!, 'achieved_on': _reachedOn(op, m, data, project), 'was_achieved': true},
-      'accept' => {
-        ...m!,
-        'accepted_on': _reachedOn(op, m, data, project),
-        for (final key in const ['accepted_by', 'accepted_reference']) key: _text(data, key),
-      },
-      'reopen' => _reopened(m!, state),
-      'archive' => {...m!, 'archived_on': business.today},
-      _ => {...m!, 'archived_on': null},
-    };
+    final next = op == 'save' ? _saved(m, data, project, state) : _moved(op, m!, data, project, state);
     if (m != null && next.keys.every((key) => next[key] == m[key])) return const {'replayed': true};
     final revision = next['revision'] = ((m?['revision'] ?? 0) as int) + 1;
     final held = op == 'save' && m != null && m['amount'] == null && next['amount'] != null ? _hold(m) : null;
@@ -289,6 +308,20 @@ class DemoProjectMilestones {
     if (!aside) _keepLine(next, line, state);
     return {'revision': revision, 'not_billable': ?held};
   }
+
+  /// [m] as [op] leaves it, any change but one of its values; its line is [state].
+  DemoProjectRow _moved(String op, DemoProjectRow m, DemoProjectRow data, DemoProjectRow project, String? state) =>
+      switch (op) {
+        'achieve' => {...m, 'achieved_on': _reachedOn(op, m, data, project), 'was_achieved': true},
+        'accept' => {
+          ...m,
+          'accepted_on': _reachedOn(op, m, data, project),
+          for (final key in const ['accepted_by', 'accepted_reference']) key: _text(data, key),
+        },
+        'reopen' => _reopened(m, state),
+        'archive' => {...m, 'archived_on': business.today},
+        _ => {...m, 'archived_on': null},
+      };
 
   /// Whether what [op] asks of [m] stands already.
   static bool _stands(String op, DemoProjectRow m) => switch (op) {

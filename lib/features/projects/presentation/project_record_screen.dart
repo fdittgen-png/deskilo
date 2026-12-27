@@ -10,6 +10,7 @@
 // shown as done.
 import 'dart:async';
 
+import 'package:flutter/foundation.dart' show listEquals;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -44,6 +45,7 @@ import 'project_contacts.dart';
 import 'project_documents.dart';
 import 'project_editor.dart';
 import 'project_figures.dart';
+import 'project_milestones_part.dart';
 import 'project_orders.dart';
 import 'project_overview_head.dart';
 import 'project_parts.dart';
@@ -65,12 +67,15 @@ class ProjectRecordScreen extends ConsumerStatefulWidget {
 }
 
 class _ProjectRecordScreenState extends ConsumerState<ProjectRecordScreen>
-    with SingleTickerProviderStateMixin, ProjectRecordActions<ProjectRecordScreen> {
+    with TickerProviderStateMixin, ProjectRecordActions<ProjectRecordScreen> {
   @override
   String get projectId => widget.projectId;
 
   /// The open part; it follows the address, and the address follows a tab the person opens.
-  late final TabController _tabs;
+  late TabController _tabs;
+
+  /// The parts the page has, in the order of their tabs.
+  List<ProjectTab> _parts = const [];
 
   /// The part the address named last; null until it was read.
   ProjectTab? _named;
@@ -79,14 +84,33 @@ class _ProjectRecordScreenState extends ConsumerState<ProjectRecordScreen>
   bool get _beside => widget.onClose != null;
 
   /// The part the address names now.
-  ProjectTab get _asked => ProjectTab.of(recordQuery(context, ProjectTab.key, beside: _beside));
+  ProjectTab get _asked {
+    final asked = ProjectTab.of(recordQuery(context, ProjectTab.key, beside: _beside));
+    return _parts.contains(asked) ? asked : ProjectTab.overview;
+  }
+
+  /// The parts of a page whose business has the functions [on].
+  static List<ProjectTab> _partsWith(Set<WorkspaceFeature> on) => [
+    for (final tab in ProjectTab.values)
+      if (tab != ProjectTab.milestones || on.contains(WorkspaceFeature.projectMilestones)) tab,
+  ];
+
+  /// Gives the tabs the [parts] when a function was switched meanwhile; the open part stays open where it is still there.
+  void _offer(List<ProjectTab> parts) {
+    if (listEquals(parts, _parts)) return;
+    final before = _tabs, open = parts.indexOf(_parts[_tabs.index]);
+    _parts = parts;
+    _tabs = TabController(length: parts.length, initialIndex: open < 0 ? 0 : open, vsync: this)..addListener(_nameOpenPart);
+    WidgetsBinding.instance.addPostFrameCallback((_) => before.dispose());
+  }
 
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
     if (_named != null) return;
+    _parts = _partsWith(ref.read(enabledFeaturesSyncProvider));
     final asked = _named = _asked;
-    _tabs = TabController(length: ProjectTab.values.length, initialIndex: asked.index, vsync: this)
+    _tabs = TabController(length: _parts.length, initialIndex: _parts.indexOf(asked), vsync: this)
       ..addListener(_nameOpenPart);
   }
 
@@ -98,7 +122,7 @@ class _ProjectRecordScreenState extends ConsumerState<ProjectRecordScreen>
 
   /// Writes the part the person opened into the address.
   void _nameOpenPart() {
-    final open = ProjectTab.values[_tabs.index];
+    final open = _parts[_tabs.index];
     if (open != _asked) setRecordQuery(context, ProjectTab.key, open.word, beside: _beside);
   }
 
@@ -109,12 +133,14 @@ class _ProjectRecordScreenState extends ConsumerState<ProjectRecordScreen>
     if (asked == _named) return;
     _named = asked;
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (mounted && _tabs.index != asked.index) _tabs.index = asked.index;
+      final at = _parts.indexOf(asked);
+      if (mounted && at >= 0 && _tabs.index != at) _tabs.index = at;
     });
   }
 
   @override
   Widget build(BuildContext context) {
+    _offer(_partsWith(ref.watch(enabledFeaturesSyncProvider)));
     _followAddress();
     final l10n = context.l10n;
     final w = ref.watch(currentWorkspaceProvider).value?.id;
@@ -127,10 +153,11 @@ class _ProjectRecordScreenState extends ConsumerState<ProjectRecordScreen>
       controller: _tabs,
       barKey: const ValueKey('project-tabs'),
       tabs: [
-        for (final tab in ProjectTab.values)
+        for (final tab in _parts)
           AppTab(switch (tab) {
             ProjectTab.overview => l10n.stockItemSectionOverview,
             ProjectTab.work => l10n.projectsTabWork,
+            ProjectTab.milestones => l10n.projectMilestonesTab,
             ProjectTab.team => l10n.projectsTabTeam,
           }),
       ],
@@ -154,7 +181,7 @@ class _ProjectRecordScreenState extends ConsumerState<ProjectRecordScreen>
               ? const SizedBox.shrink()
               : TabBarView(
                   controller: _tabs,
-                  children: [for (final tab in ProjectTab.values) _part(w, read, tab)],
+                  children: [for (final tab in _parts) _part(w, read, tab)],
                 ),
         ),
       ),
@@ -251,6 +278,16 @@ class _ProjectRecordScreenState extends ConsumerState<ProjectRecordScreen>
             ProjectTimelinePart(shown: shown, onAll: actions.openWork),
           ],
           ProjectTab.work => [waits(ProjectWorkPart(shown: shown, actions: actions))],
+          ProjectTab.milestones => [
+            waits(
+              ProjectMilestonesPart(
+                workspaceId: w,
+                shown: shown,
+                onReview: (m) => unawaited(chooseWork(w, book, project, contacts, milestone: m.id)),
+                onOpenLine: (line) => unawaited(openEntryDraft(w, line)),
+              ),
+            ),
+          ],
           ProjectTab.team => [waits(ProjectTeamPart(shown: shown, actions: actions))],
         },
       ],
@@ -276,7 +313,7 @@ class _ProjectRecordScreenState extends ConsumerState<ProjectRecordScreen>
           ? () => unawaited(context.push(Routes.projectSchedule(project.id)))
           : null,
       edit: current && !busy ? () => openEditor(w, ProjectKind.project, scope, project, change: true) : null,
-      openWork: () => _tabs.animateTo(ProjectTab.work.index),
+      openWork: () => _tabs.animateTo(_parts.indexOf(ProjectTab.work)),
       order: orderFor == null ? null : () => orderGoods(w, orderFor),
       entry: ProjectEntryActions(
         logTime: project.closed ? null : (e) => add(ProjectKind.time, event: e),

@@ -24,10 +24,11 @@ class ProjectInvoiceChoice {
   });
 
   /// The choice a person starts with over [entries] on the day [today]: what is ready up to today is ticked, the oldest
-  /// first, as far as an invoice has lines.
-  factory ProjectInvoiceChoice.of(List<ProjectEntry> entries, {required String today}) {
+  /// first, as far as an invoice has lines. With [milestone] only the work of that one is.
+  factory ProjectInvoiceChoice.of(List<ProjectEntry> entries, {required String today, String? milestone}) {
     final choice = ProjectInvoiceChoice._over(entries, today: today, ticks: const {});
-    return choice._ticking({for (final e in choice.now.take(most)) e.id});
+    final asked = milestone == null ? choice.now : choice.now.where((e) => e.milestone == milestone);
+    return choice._ticking({for (final e in asked.take(most)) e.id});
   }
 
   /// [entries] in the groups the choice shows, with those of [ticks] ticked that are ready.
@@ -67,6 +68,18 @@ class ProjectInvoiceChoice {
 
   /// Everything a person may tick, in the order it is shown.
   List<ProjectEntry> get offered => [...now, ...later];
+
+  /// What is ready up to today by the milestone it is for, in the order of [milestones], the ids known; what is for none of
+  /// them comes last, under null. One group under null when no work names a milestone.
+  List<({String? milestone, List<ProjectEntry> work})> nowBy(Iterable<String> milestones) {
+    final known = milestones.toSet();
+    String? groupOf(ProjectEntry e) => known.contains(e.milestone) ? e.milestone : null;
+    return [
+      for (final id in [...known, null])
+        if ([for (final e in now) if (groupOf(e) == id) e] case final work when work.isNotEmpty)
+          (milestone: id, work: work),
+    ];
+  }
 
   /// The entries that go on the invoice, in the order they are shown.
   List<ProjectEntry> get chosen => [for (final e in offered) if (ticked.contains(e.id)) e];
@@ -150,6 +163,9 @@ class ProjectInvoiceChoice {
 /// one draft however often it is sent; another choice is another request.
 class ProjectInvoiceRequest {
   ({String choice, String id})? _asked;
+
+  /// The milestone whose work alone is ticked when the choice opens; null for all that is ready.
+  String? milestone;
 
   /// Whether a request was sent and nobody knows what came of it.
   bool get open => _asked != null;

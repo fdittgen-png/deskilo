@@ -164,38 +164,25 @@ demoProjects(
     final book = _bookOf(books, w);
     if (demoAsksAsMember(op, data, viewer)) return _memberTimeOf(book, visit, w, viewer).run(op, data, viewer);
     final milestones = _milestonesOf(book, visit, w, sales);
-    if (op == '$_milestonesDoor$_marks') return milestones.marks(data['project']);
-    if (op.startsWith(_milestonesDoor)) return milestones.run(op.substring(_milestonesDoor.length), data);
-    if (op == 'milestones') return milestones.list(data);
-    if (op == 'set_milestone') return milestones.put(data) ? _replayed : {};
+    if (milestones.answer(op, data, prefix: _milestonesDoor, marks: _marks) case final answer?) return answer;
     if (op == 'list' || demoProjectParts.contains(op)) {
-      final bookings = _bookingsOf(visit, w, viewer), zone = visit?.workspaces.target(w)?.timezone;
-      final part = _read(book, sales, op, data, bookings, (buys: buys, zone: zone));
-      if (op != 'dated' || data['whole_days'] != true || data['after'] != null) return part;
-      return {...part, ...milestones.due(data, (at) => _dayOf(visit, w, at))};
+      final bookings = _bookingsOf(visit, w, viewer);
+      final part = _read(book, sales, op, data, bookings, (buys: buys, zone: visit?.workspaces.target(w)?.timezone));
+      return {...part, ...milestones.beside(op, data, (at) => _dayOf(visit, w, at))};
     }
     if (op == 'overview' || op == 'documents') {
       final kept = _booksOn(book, visit, w, data['project'], sales, await records?.call(w) ?? demoNoProjectRecords);
       if (op == 'documents') return kept.documents();
       return {..._overview(kept, visit, w, buys: buys), ...milestones.figures(data['project'])};
     }
-    if (!buys) _checkNoCosts(op, data);
-    if (const {'create', 'add', 'convert', 'remove'}.contains(op) && data['id'] == null) {
-      throw demoProjectRefused('id', 'missing');
-    }
+    _checkAsked(op, data, buys: buys);
     final fresh = _fresh(book, op, data, _bookingsOf(visit, w, viewer));
     if (fresh == null) return _replayed;
     data = fresh;
     if (const {'create', 'update', 'add', 'convert', 'rate'}.contains(op)) _checkDecimals(data, _decimalsOf(visit, w));
     if (op == 'create' || op == 'update') _checkFacts(visit, w, _projectOf(book, data), data);
-    if (op == 'create') {
-      book.projects.add({..._noFacts, ..._kept(data), 'revision': 1});
-      _keep(book, op, data);
-      return {};
-    }
-    if (op == 'update') {
-      return _change(book, data);
-    }
+    if (op == 'create') return _create(book, data);
+    if (op == 'update') return _change(book, data);
     final documents = (
       sales: sales,
       purchases: purchases,
@@ -203,8 +190,23 @@ demoProjects(
       buys: buys,
       currency: _currencyOf(visit, w),
     );
-    return _onProject(book, w, op, data, documents, _teamOf(visit, w, viewer), milestones);
+    return _onProject(book, w, op, data, documents, (team: _teamOf(visit, w, viewer), milestones: milestones));
   };
+}
+
+/// Refuses a change that names no record, or costs to a person who may not see them ([buys] is false).
+void _checkAsked(String op, _Row data, {required bool buys}) {
+  if (!buys) _checkNoCosts(op, data);
+  if (const {'create', 'add', 'convert', 'remove'}.contains(op) && data['id'] == null) {
+    throw demoProjectRefused('id', 'missing');
+  }
+}
+
+/// Adds the project [data] to [book].
+_Row _create(_Book book, _Row data) {
+  book.projects.add({..._noFacts, ..._kept(data), 'revision': 1});
+  _keep(book, 'create', data);
+  return {};
 }
 
 /// What [data] asks of [book] with [op], an entry of a booking with the times [bookings] know; null when it was asked before.
@@ -390,9 +392,9 @@ Future<_Row> _onProject(
   String op,
   _Row data,
   DemoProjectDocuments documents,
-  DemoProjectTeam team,
-  DemoProjectMilestones milestones,
+  ({DemoProjectTeam team, DemoProjectMilestones milestones}) within,
 ) async {
+  final (:team, :milestones) = within;
   final project = book.projects.where((p) => p['id'] == data['project']).firstOrNull;
   if (project == null) throw const Refusal(code: PgCode.noDataFound, message: 'unknown project');
   final id = data[op == 'invoice' ? 'request_id' : 'id'];
@@ -420,9 +422,7 @@ Future<_Row> _onProject(
       _ => null,
     };
     demoCheckGoods(data, goods);
-    final event = op == 'convert' ? all.where((e) => e['id'] == id).firstOrNull : null;
-    final marked = milestones.marked(data, event: event);
-    _file(book, project, {...marked, ...demoGoodsKept(data, goods)}, team, converting: op == 'convert');
+    _file(book, project, {...milestones.marked(data), ...demoGoodsKept(data, goods)}, team, converting: op == 'convert');
     _keep(book, op, data);
     return {};
   }

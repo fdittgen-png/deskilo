@@ -43780,6 +43780,254 @@ class AppLocalizationsFr extends AppLocalizations {
   String get profilesTitle => 'Profils';
 
   @override
+  String get projectMilestoneAccept => 'Enregistrer l\'acceptation';
+
+  @override
+  String get projectMilestoneAccepted => 'Accepté';
+
+  @override
+  String get projectMilestoneAcceptedBy => 'Accepté par';
+
+  @override
+  String get projectMilestoneAcceptedOn => 'Accepté le';
+
+  @override
+  String get projectMilestoneAccepts => 'Le client l\'accepte';
+
+  @override
+  String get projectMilestoneAcceptsHelp =>
+      'Son prix est prêt à facturer une fois l\'acceptation enregistrée';
+
+  @override
+  String get projectMilestoneAchieve => 'Marquer comme atteint';
+
+  @override
+  String get projectMilestoneAchieved => 'Atteint';
+
+  @override
+  String get projectMilestoneAchievedOn => 'Atteint le';
+
+  @override
+  String get projectMilestoneAdd => 'Ajouter un jalon';
+
+  @override
+  String get projectMilestoneAddFirst => 'Ajouter le premier jalon';
+
+  @override
+  String projectMilestoneAmountProblem(int digits) {
+    return 'Un montant supérieur à 0 avec au plus $digits décimales';
+  }
+
+  @override
+  String get projectMilestoneArchive => 'Archiver';
+
+  @override
+  String get projectMilestoneArchived => 'Archivé';
+
+  @override
+  String get projectMilestoneAwaiting => 'En attente d\'acceptation';
+
+  @override
+  String get projectMilestoneChanged =>
+      'Quelqu\'un d\'autre a modifié ce jalon entre-temps. Votre saisie est toujours là.';
+
+  @override
+  String get projectMilestoneChoose => 'Choisir le jalon';
+
+  @override
+  String get projectMilestoneColumn => 'Jalon';
+
+  @override
+  String get projectMilestoneColumnInvoice => 'Facture';
+
+  @override
+  String get projectMilestoneColumnPrice => 'Prix HT';
+
+  @override
+  String get projectMilestoneColumnState => 'État';
+
+  @override
+  String get projectMilestoneDayBefore =>
+      'C\'est avant qu\'il ait été atteint.';
+
+  @override
+  String get projectMilestoneDayOutside =>
+      'Le jour est en dehors des dates du projet.';
+
+  @override
+  String get projectMilestoneDayToCome => 'Ce jour n\'est pas encore arrivé.';
+
+  @override
+  String projectMilestoneDelivered(int percent) {
+    return '$percent % livré';
+  }
+
+  @override
+  String get projectMilestoneEdit => 'Modifier le jalon';
+
+  @override
+  String get projectMilestoneExtra => 'Le facturer en plus du prix';
+
+  @override
+  String get projectMilestoneExtraHelp => 'Sinon, le prix du jalon le comprend';
+
+  @override
+  String get projectMilestoneFieldDue => 'Échéance';
+
+  @override
+  String get projectMilestoneFieldPrice => 'Prix fixe HT';
+
+  @override
+  String get projectMilestoneFieldTitle => 'Ce qui est livré';
+
+  @override
+  String get projectMilestoneFieldWeight => 'Poids';
+
+  @override
+  String get projectMilestoneGone => 'Il n\'existe plus.';
+
+  @override
+  String projectMilestoneHeld(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count temps ouverts font maintenant partie du prix et ne sont plus facturables.',
+      one: '1 temps ouvert fait maintenant partie du prix et n\'est plus facturable.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get projectMilestoneInReview => 'Sur un brouillon';
+
+  @override
+  String get projectMilestoneInvoiced => 'Facturé';
+
+  @override
+  String get projectMilestoneIsLine =>
+      'Cette ligne appartient à son jalon. Rouvrez le jalon pour la retirer.';
+
+  @override
+  String projectMilestoneNext(String title) {
+    return 'Prochain jalon : $title';
+  }
+
+  @override
+  String get projectMilestoneNone => 'Sans jalon';
+
+  @override
+  String get projectMilestoneNotBillable => 'Non facturable';
+
+  @override
+  String get projectMilestoneNotToAccept =>
+      'Il n\'y a plus rien à accepter : il a été rouvert ou n\'a pas besoin d\'acceptation.';
+
+  @override
+  String projectMilestoneOf(String title) {
+    return 'Jalon : $title';
+  }
+
+  @override
+  String get projectMilestoneOnDocument =>
+      'Il est sur un brouillon ou une facture.';
+
+  @override
+  String get projectMilestoneOpenDocument => 'Ouvrir';
+
+  @override
+  String projectMilestonePercent(int percent) {
+    return '$percent %';
+  }
+
+  @override
+  String get projectMilestonePlanned => 'Prévu';
+
+  @override
+  String get projectMilestonePriceHelp =>
+      'Laissez vide pour facturer le travail à l\'heure';
+
+  @override
+  String get projectMilestonePriceInvoiced =>
+      'Il est facturé : le prix et l\'acceptation restent.';
+
+  @override
+  String get projectMilestonePriceOnDraft =>
+      'Sa ligne est sur un brouillon : le prix et l\'acceptation restent tant qu\'elle n\'en est pas retirée.';
+
+  @override
+  String get projectMilestoneReadAgain => 'Afficher le nouvel état';
+
+  @override
+  String get projectMilestoneReady => 'Prêt à facturer';
+
+  @override
+  String get projectMilestoneReference => 'Référence';
+
+  @override
+  String get projectMilestoneRemove => 'Retirer';
+
+  @override
+  String projectMilestoneRemoveTitle(String title) {
+    return 'Retirer « $title » ?';
+  }
+
+  @override
+  String get projectMilestoneReopen => 'Rouvrir';
+
+  @override
+  String get projectMilestoneRestore => 'Restaurer';
+
+  @override
+  String get projectMilestoneReview => 'Vérifier';
+
+  @override
+  String projectMilestoneShare(int percent) {
+    return '$percent % du projet';
+  }
+
+  @override
+  String get projectMilestoneTakesNoWork =>
+      'Ce jalon est archivé ou n\'existe plus. Restaurez-le ou choisissez-en un autre.';
+
+  @override
+  String get projectMilestoneUsed =>
+      'Il a déjà été atteint, ou du travail y est rattaché. Archivez-le plutôt.';
+
+  @override
+  String get projectMilestoneWeightHelp =>
+      'La part du projet qu\'il représente, par rapport aux autres jalons';
+
+  @override
+  String get projectMilestoneWeightProblem => 'Nombre entier de 1 à 1000';
+
+  @override
+  String projectMilestonesArchived(int count) {
+    return 'Archivés ($count)';
+  }
+
+  @override
+  String get projectMilestonesEmpty => 'Aucun jalon pour le moment';
+
+  @override
+  String get projectMilestonesEmptyHelp =>
+      'Un jalon est quelque chose que le projet livre pour un jour donné. Son poids dit quelle part de l\'ensemble il représente ; le projet montre ainsi où il en est. Un jalon avec un prix devient une ligne à facturer.';
+
+  @override
+  String get projectMilestonesTab => 'Jalons';
+
+  @override
+  String projectMilestonesWait(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count jalons avec un prix attendent l\'acceptation du client.',
+      one: '1 jalon avec un prix attend l\'acceptation du client.',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String projectOpenTime(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
