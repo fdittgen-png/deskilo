@@ -46862,6 +46862,10 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get purchaseOrderLineSayWhich =>
+      'Geben Sie im Text an, welche Größe Sie möchten: Der Lieferant hat für jede einen eigenen Code';
+
+  @override
   String get purchaseOrderMailInvalid =>
       'Eine Absenderadresse, ein Name ohne < > oder Anführungszeichen und beim ersten Speichern der API-Schlüssel';
 

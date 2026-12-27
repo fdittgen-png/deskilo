@@ -205,6 +205,7 @@ class FakePurchaseOrderRepository implements PurchaseOrderRepository {
     vatRatePercent: l.vatRatePercent,
     vatRateId: l.vatRateId,
     sellerShipsOn: ships == null ? l.sellerShipsOn : ships.on,
+    severalCodes: l.severalCodes,
     // #4963: exactly what was checked, added as the server's numeric adds it
     receivedQuantity: l.receivedQuantity + (arrived ?? ExactQuantity.zero),
     rejectedQuantity: l.rejectedQuantity + (rejected ?? ExactQuantity.zero),

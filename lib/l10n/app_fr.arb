@@ -23718,6 +23718,7 @@
   },
   "purchaseOrderLine": "Ligne {n}",
   "purchaseOrderLineReceived": "{description} : {received} reçus sur {ordered}",
+  "purchaseOrderLineSayWhich": "Précisez dans le texte la taille souhaitée : le fournisseur a un code pour chacune",
   "purchaseOrderMailInvalid": "Une adresse d’expédition, un nom sans < > ni guillemets, et au premier enregistrement la clé d’API",
   "purchaseOrderMailKey": "Clé d’API Resend",
   "purchaseOrderMailKeyKept": "Une clé est enregistrée. Laissez vide pour la garder ; elle n’est plus jamais affichée.",

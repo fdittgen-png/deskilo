@@ -46406,6 +46406,10 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get purchaseOrderLineSayWhich =>
+      'Say in the text which size you want: the supplier has a code for each';
+
+  @override
   String get purchaseOrderMailInvalid =>
       'A sender address, a name without < > or quotes, and on the first save the API key';
 

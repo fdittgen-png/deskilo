@@ -4117,6 +4117,7 @@ Las dos empresas están vinculadas en ambos sentidos: una es el cliente, la otra
 
 - **Cuando se acepta.** La otra empresa tiene entonces su propio pedido. De un presupuesto aceptado usted hace su pedido de venta con **Crear el pedido**, como siempre. Desde entonces la tarjeta dice si los dos documentos coinciden: vea [Cuando cambia un pedido compartido](help:user.money.orders.changes).
 - **Cuando se devuelve.** Cambie primero el presupuesto y envíe su nueva versión. Un pedido también puede volver a salir tal como está, con **Enviar de nuevo**.
+- **Un artículo, varias tallas.** Cuando el proveedor tiene un código para cada talla y ninguno para el artículo, su pedido no indica ningún código. La línea le pide entonces que diga la talla en el texto; si usted es el proveedor, una línea cuyo artículo tiene varias tallas espera en su borrador hasta que haya elegido una.
 - **Importes netos.** Todos los importes son netos; su propio IVA figura en su propio documento. Una línea cuyo total no sale de un precio en céntimos enteros no se puede enviar: la aplicación nombra la línea y no se envía nada.
 - **Cuando termina el vínculo,** los documentos de las dos empresas quedan como están. Lo que aún esperaba ya no se puede aceptar.
 
@@ -4185,6 +4186,7 @@ Un proveedor vinculado indica qué día envía su pedido y qué ha enviado ya. U
 - **Nada ocurre por sí solo.** Lo que indica el proveedor no cambia ni su pedido ni sus existencias.
 - **Cuando todo ha llegado.** Las entregas siguen en el pedido, ahora en **Lo que se envió**.
 - **Mercancía devuelta.** La entrega con la que llegó dice cuánto se devolvió.
+- **Mercancías rechazadas.** Lo que usted rechazó y el proveedor recogió cuenta una sola vez: cuando envía más, usted lo lee todo como en camino.
 - **Cuando el proveedor es usted.** Abra el pedido en [Pedidos de clientes](app:/money/orders), elija **Fijar las fechas de envío** e introduzca cada entrega con **Entregar**. **Transportista y número de seguimiento**, en la entrega, recoge el número cuando lo tenga. El cliente vinculado lee las tres cosas, y los formularios lo dicen con su nombre.
 - **En la demo,** con la mirada de **Propietario**, el pedido de compra cuyo número termina en 0009 tiene en camino tres de cinco rodillos de espuma («Foam roller»).
 

@@ -4298,6 +4298,7 @@ Die beiden Betriebe sind gegenseitig verknüpft: Einer ist der Kunde, der andere
 
 - **Wenn es angenommen ist.** Der andere Betrieb hat dann seinen eigenen Beleg. Aus einem angenommenen Angebot machen Sie Ihren Auftrag wie immer mit **Auftrag anlegen**. Von da an sagt die Karte, ob die beiden Dokumente übereinstimmen: siehe [Wenn sich eine gemeinsame Bestellung ändert](#wenn-sich-eine-gemeinsame-bestellung-ändert).
 - **Wenn es zurückkommt.** Ein Angebot ändern Sie und senden zuerst seine neue Fassung. Ein Auftrag oder eine Bestellung kann mit **Erneut senden** auch unverändert noch einmal gehen.
+- **Ein Artikel, mehrere Größen.** Hat der Lieferant für jede Größe einen Code und keinen für den Artikel, nennt Ihre Bestellung keinen Code. Die Position bittet Sie dann, im Text die gewünschte Größe anzugeben; sind Sie der Lieferant, wartet eine Position, deren Artikel mehrere Größen hat, in Ihrem Entwurf, bis Sie eine gewählt haben.
 - **Nettobeträge.** Alle Beträge sind netto; Ihre eigene Umsatzsteuer steht in Ihrem eigenen Dokument. Eine Position, deren Summe sich nicht aus einem Preis in ganzen Cent ergibt, lässt sich nicht senden: Die App nennt die Position, und nichts wird gesendet.
 - **Endet die Verknüpfung,** bleiben die Dokumente beider Betriebe, wie sie sind. Was noch wartete, kann nicht mehr angenommen werden.
 
@@ -4369,6 +4370,7 @@ Ein verbundener Lieferant sagt, an welchem Tag er Ihre Bestellung versendet und 
 - **Nichts geschieht von selbst.** Was der Lieferant sagt, ändert weder Ihre Bestellung noch Ihren Bestand.
 - **Wenn alles angekommen ist.** Die Lieferungen bleiben auf der Bestellung, nun unter **Was versendet wurde**.
 - **Zurückgesendete Ware.** Die Lieferung, mit der sie kam, sagt, wie viel davon zurückgesendet wurde.
+- **Abgelehnte Waren.** Was Sie abgelehnt haben und der Lieferant zurückgenommen hat, zählt einmal: Sendet er weitere Waren, lesen Sie alle davon als unterwegs.
 - **Wenn Sie der Lieferant sind.** Öffnen Sie den Auftrag unter [Kundenaufträge](https://fdittgen-png.github.io/deskilo/#/money/orders), wählen Sie **Versandtermine festlegen** und tragen Sie jede Lieferung mit **Liefern** ein. **Transporteur und Sendungsnummer** an der Lieferung nimmt die Nummer auf, sobald Sie sie haben. Der verbundene Kunde liest alles drei, und die Formulare sagen es mit seinem Namen.
 - **In der Demo** sind, mit dem Blick von **Inhaber**, auf der Bestellung, deren Nummer auf 0009 endet, drei von fünf Schaumstoffrollen („Foam roller“) unterwegs.
 

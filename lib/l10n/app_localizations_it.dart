@@ -46793,6 +46793,10 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String get purchaseOrderLineSayWhich =>
+      'Indichi nel testo quale taglia desidera: il fornitore ha un codice per ognuna';
+
+  @override
   String get purchaseOrderMailInvalid =>
       'Un indirizzo del mittente, un nome senza < > o virgolette e, al primo salvataggio, la chiave API';
 
