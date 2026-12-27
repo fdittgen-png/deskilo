@@ -20,7 +20,7 @@ begin
       from public.suppliers s
       -- the statuses supplier_party_link_v1 accepts
       left join public.members m on m.workspace_id = s.workspace_id
-        and (m.status in ('active', 'paused', 'pending', 'customer') or public.former_member_is_customer(m))
+        and m.joined_into is null and (m.status in ('active', 'paused', 'pending', 'customer') or public.former_member_is_customer(m))
         and public.directory_person_canonical(m.person_id) = public.directory_person_canonical(s.person_id)
      where s.workspace_id = p_workspace_id and s.person_id is not null
        -- after the join, so that a customer the reader may not read drops its row instead of emptying it

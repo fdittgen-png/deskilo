@@ -5374,7 +5374,7 @@ routine public.bi_views_team_writer(p_workspace_id uuid) -> boolean | function |
 routine public.billing_access_accept_v1(p_code text) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:b8a62f798142
 routine public.billing_access_end_all(p_member uuid, p_reason text) -> void | function | definer | volatile | exec:service_role | body:e807318b3936
 routine public.billing_access_grants_v1(p_workspace_id uuid, p_subject_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:97b7f4ffb056
-routine public.billing_access_invite_v1(p_workspace uuid, p_subject uuid, p_request_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:8a6c44492b33
+routine public.billing_access_invite_v1(p_workspace uuid, p_subject uuid, p_request_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:6edda94e06ff
 routine public.billing_access_preview_v1(p_code text) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:bbee23010629
 routine public.billing_access_revoke_v1(p_grant_id uuid, p_reason text) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:424033b9b914
 routine public.billing_advance_days(p_rules jsonb) -> integer | function | invoker | immutable | exec:service_role | body:7b097330bd38
@@ -5450,7 +5450,7 @@ routine public.business_kinds_profile_check() -> trigger | function | invoker | 
 routine public.business_kinds_profile_version() -> trigger | function | invoker | volatile | exec:service_role | body:884d0ef1c153
 routine public.business_link_asker_agrees(p_asked_by uuid, p_business uuid) -> boolean | function | definer | stable | exec:service_role | body:2d997c2080cf
 routine public.business_link_in_use(p_link_id uuid) -> TABLE(workspace_id uuid, target_workspace_id uuid, decided_by uuid) | function | definer | stable | exec:service_role | body:524b3744d398
-routine public.business_link_match(p_kind text, p_mine uuid, p_other uuid) -> jsonb | function | definer | stable | exec:service_role | body:88a1b56e8859
+routine public.business_link_match(p_kind text, p_mine uuid, p_other uuid) -> jsonb | function | definer | stable | exec:service_role | body:f3be0f741183
 routine public.business_link_mirror(p_kind text, p_link_id uuid, p_mine uuid, p_other uuid, p_me uuid, p_asked_by uuid, p_asked_at timestamp with time zone, p_mirror text, p_again boolean) -> jsonb | function | definer | volatile | exec:service_role | body:44101654dfa9
 routine public.business_link_mirror_asked(p_accept boolean, p_mirror text) -> text | function | invoker | immutable | exec:service_role | body:70f7af051317
 routine public.business_link_mirror_put(p_kind text, p_mine uuid, p_other uuid, p_record uuid, p_me uuid, p_asked_by uuid, p_request uuid, p_confirm boolean) -> uuid | function | definer | volatile | exec:service_role | body:02bb9267e9a2
@@ -8288,7 +8288,7 @@ routine public.supplier_mapping_unit(p_workspace_id uuid, p_item_id uuid, p_mapp
 routine public.supplier_next_number(p_workspace_id uuid) -> text | function | definer | volatile | exec:service_role | body:bab10c3c4364
 routine public.supplier_party_link_allowed(p_workspace_id uuid) -> void | function | definer | stable | exec:service_role | body:758ed6d33c0e
 routine public.supplier_party_link_v1(p_supplier_id uuid, p_financial_subject_id uuid, p_expected_person_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:d80323a5a2b2
-routine public.supplier_party_members_v1(p_workspace_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:e840454be411
+routine public.supplier_party_members_v1(p_workspace_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:070939f27ec3
 routine public.supplier_party_unlink_v1(p_supplier_id uuid, p_expected_person_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:8b0890db6ec4
 routine public.supplier_payables_page_v1(p_workspace_id uuid, p_supplier_id uuid, p_after_created timestamp with time zone, p_after_id uuid, p_limit integer) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:7ad940b7a493
 routine public.supplier_payment_term_days(p_supplier_id uuid) -> integer | function | definer | stable | exec:authenticated,service_role | body:e9bbbb168b70
@@ -8331,7 +8331,7 @@ routine public.take_on_guard(p_workspace uuid, p_kind text) -> void | function |
 routine public.take_on_hold(p_kind text, p_ids uuid[]) -> void | function | definer | volatile | exec:service_role | body:bd0a2b3cb3d4
 routine public.take_on_in_use(p_batch take_on_batches, p_rows uuid[]) -> jsonb | function | definer | stable | exec:service_role | body:d2cdf3b5fec7
 routine public.take_on_item(p_workspace uuid, p_text text, OUT item_id uuid, OUT variant_id uuid) -> record | function | definer | stable | exec:service_role | body:f8170cd03f15
-routine public.take_on_known(p_batch take_on_batches, p_rows uuid[]) -> void | function | definer | volatile | exec:service_role | body:7852dc38257f
+routine public.take_on_known(p_batch take_on_batches, p_rows uuid[]) -> void | function | definer | volatile | exec:service_role | body:44a95a234e36
 routine public.take_on_may(p_workspace uuid, p_kind text) -> boolean | function | definer | stable | exec:authenticated,service_role | body:a8367255d542
 routine public.take_on_money_digits(p_workspace uuid) -> integer | function | definer | stable | exec:service_role | body:f55f3507480d
 routine public.take_on_place(p_workspace uuid, p_text text, p_field text) -> uuid | function | definer | stable | exec:service_role | body:61e3541a22c9

@@ -2,7 +2,7 @@
 -- Two records of one person or company are joined (1436): the invoices of before stay as they are, the statement adds up over
 -- both, what lies ahead moves, every reason against it is said at once, and the joining is taken back until something is used.
 begin;
-select plan(91);
+select plan(93);
 
 create function pg_temp.u(n int) returns uuid language sql as $$
   select ('00000000-0000-4000-8000-00001436' || lpad(n::text, 4, '0'))::uuid;
@@ -76,12 +76,22 @@ create function pg_temp.undecided() returns text language sql as $$
     union all
     select c.relname || '.' || a.attname from pg_attribute a join pg_class c on c.oid = a.attrelid
      where c.relnamespace = 'public'::regnamespace and c.relkind in ('r', 'p') and a.attnum > 0 and not a.attisdropped
-       and a.atttypid = 'uuid'::regtype and a.attname ~ 'member(_id)?$') x
+       and a.atttypid = 'uuid'::regtype and a.attname ~ 'member(_id)?$'
+    union all
+    -- a name that a decided column without a key has already; the four named here hold another kind of record or an account
+    select c.relname || '.' || a.attname from pg_attribute a join pg_class c on c.oid = a.attrelid
+     where c.relnamespace = 'public'::regnamespace and c.relkind in ('r', 'p') and a.attnum > 0 and not a.attisdropped and a.atttypid = 'uuid'::regtype
+       and not exists (select 1 from pg_constraint k where k.contype = 'f' and k.conrelid = c.oid and a.attnum = any (k.conkey))
+       and a.attname in (select d.column_name from public.member_column_decisions d
+                          where not exists (select 1 from pg_constraint k join pg_attribute b on b.attrelid = k.conrelid and b.attnum = any (k.conkey)
+                                             where k.contype = 'f' and k.confrelid = 'public.members'::regclass and b.attname = d.column_name
+                                               and k.conrelid = to_regclass('public.' || d.table_name)))
+       and c.relname || '.' || a.attname not in ('sample_data_records.record_id', 'client_record_reads.record_id', 'client_record_disposals.record_id', 'setting_values.changed_by')) x
    where not exists (select 1 from public.member_column_decisions d where d.table_name || '.' || d.column_name = x.c);
 $$;
 select is(pg_temp.undecided(), null, 'every column that refers to a member has its decision');
-create table public.made_here (id uuid primary key, guest uuid references public.members (id), helper_member_id uuid);
-select is(pg_temp.undecided(), 'made_here.guest made_here.helper_member_id', 'a new column without one is named, with a key or without');
+create table public.made_here (id uuid primary key, guest uuid references public.members (id), helper_member_id uuid, sold_by uuid);
+select is(pg_temp.undecided(), 'made_here.guest made_here.helper_member_id made_here.sold_by', 'a new column without one is named: by its key, by its ending, by a name that is used for it elsewhere');
 drop table public.made_here;
 select is((select string_agg(d.table_name || '.' || d.column_name, ' ') from public.member_column_decisions d
             where not exists (select 1 from pg_attribute a where a.attrelid = to_regclass('public.' || d.table_name)
@@ -146,6 +156,16 @@ select is((select status from public.members where id = pg_temp.u(302)), 'custom
 select ok(not public.billing_customer_ok(pg_temp.u(101), pg_temp.u(302)), 'it is not invoiced any more');
 select ok(not public.session_bookable(pg_temp.u(101), pg_temp.u(302)), 'nor booked for');
 select ok(not pg_temp.q(1, format('select public.billing_customers_v1(%L)', pg_temp.u(101))) @> jsonb_build_array(jsonb_build_object('member_id', pg_temp.u(302))), 'nor offered as a customer');
+select is(pg_temp.q(1, format('select to_jsonb(public.billing_access_invite_v1(%L, %L, %L)::text)', pg_temp.u(101), pg_temp.u(302), pg_temp.u(631))) ->> 'code', 'DKH02', 'nor given an access to its invoices');
+insert into public.take_on_batches (id, workspace_id, kind, file_name, sha256)
+select pg_temp.u(n), pg_temp.u(101), 'customers', 'x', repeat((n - 640)::text, 64) from generate_series(641, 642) n;
+insert into public.take_on_rows (id, workspace_id, batch_id, line, key, data, verdict, record_id)
+values (pg_temp.u(643), pg_temp.u(101), pg_temp.u(641), 1, 'K-1', '{}', 'accepted', pg_temp.u(302)), (pg_temp.u(644), pg_temp.u(101), pg_temp.u(642), 1, 'K-1', '{}', null, null);
+do $$ declare b public.take_on_batches; begin
+  select * into b from public.take_on_batches where id = pg_temp.u(642);
+  perform public.take_on_known(b, array[pg_temp.u(644)]);
+end $$;
+select is((select verdict || ' ' || record_id from public.take_on_rows where id = pg_temp.u(644)), 'known ' || pg_temp.u(301), 'a file that names it again means the one that stays');
 select is(pg_temp.reasons(303, 302), 'joined', 'nor joined again');
 select set_config('deskilo.customer_handover', 'on', true);
 select throws_ok(format('update public.members set status = ''active'' where id = %L', pg_temp.u(302)), 'DKU22', null, 'nor made a member');

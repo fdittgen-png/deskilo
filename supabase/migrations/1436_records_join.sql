@@ -36,7 +36,10 @@ create table public.member_column_decisions (
 select public.ensure_system_columns('member_column_decisions');
 select public.ensure_table_guards('public.member_column_decisions');
 comment on table public.member_column_decisions is
-  'Every column that refers to a member, and what joining two records does with it: it stays, moves or stops the joining.';
+  'Every column that refers to a member, and what joining two records does with it: it stays, moves or stops the joining. '
+  'Those with a foreign key to members were read from the catalog. Those without one were found by their name, a uuid that ends '
+  'in member or member_id, and by reading the functions that compare a column or a json key with members.id. The database test '
+  'looks for all three: the key, that ending, and any name a decided column without a key has already.';
 
 -- BEGIN MEMBER COLUMN ROWS (a new column that refers to a member is appended by its migration)
 insert into public.member_column_decisions (table_name, column_name, decision, reason)
@@ -247,6 +250,12 @@ $fn$;
 select pg_temp.patch('public.house_member_return_columns()', '"kept": ["id"', '"kept": ["id", "joined_into"');
 select pg_temp.patch('public.billing_customer_ok(uuid,uuid)', 'and not m.is_kiosk', 'and not m.is_kiosk and m.joined_into is null');
 select pg_temp.patch('public.session_bookable(uuid,uuid)', 'and m.id = p_member_id', 'and m.id = p_member_id and m.joined_into is null');
+-- the other house of a pair is linked with the record that stays, though both hold the same VAT number
+select pg_temp.patch('public.business_link_match(text,uuid,uuid)', 'and b.archived_at is null',
+  'and b.archived_at is null and not exists (select 1 from public.members m where m.id = b.member_id and m.joined_into is not null)');
+select pg_temp.patch('public.supplier_party_members_v1(uuid)', 'and (m.status in (', 'and m.joined_into is null and (m.status in (');
+-- an access to invoices is offered for the record that stays
+select pg_temp.patch('public.billing_access_invite_v1(uuid,uuid,uuid)', 'and m.workspace_id = p_workspace and (m.status', 'and m.workspace_id = p_workspace and m.joined_into is null and (m.status');
 -- Whether a record of a person is one that is answered at all: no terminal, nobody whose data were erased, and none that was joined.
 -- restates 1435 (member_is_somebody): 2 of 5 lines change
 create or replace function public.member_is_somebody(p_member public.members)
@@ -515,6 +524,13 @@ begin
   execute replace(v_def, p_old, p_new);
 end;
 $fn$;
+-- A file taken over again that names a joined record means the one that stays.
+select pg_temp.patch('public.take_on_known(public.take_on_batches,uuid[])', 'select distinct on (o.key) o.key, o.record_id,',
+  $a$select distinct on (o.key) o.key, case when p_batch.kind = 'customers' then coalesce(public.member_record_kept(o.record_id), o.record_id) else o.record_id end as record_id,$a$);
+select pg_temp.patch('public.take_on_known(public.take_on_batches,uuid[])', 'where m.id = o.record_id', 'where m.id = public.member_record_kept(o.record_id)');
+select pg_temp.patch('public.take_on_known(public.take_on_batches,uuid[])', 'select f.key, f.record_id, false',
+  $a$select f.key, case when p_batch.kind = 'customers' then coalesce(public.member_record_kept(f.record_id), f.record_id) else f.record_id end, false$a$);
+
 -- Readers of money answer for the person: each amount is read from its own document once, whichever record it was written with.
 -- What is worked out for one month of one membership stays with one row (member_statement, invoice_lines_for, create_invoice,
 -- preview_invoices_v1): the invoice of that month is written from it.
