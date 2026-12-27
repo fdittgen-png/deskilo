@@ -19,6 +19,7 @@ import '../../../core/time/clock.dart';
 import '../../../core/ui/adaptive/task_surface.dart';
 import '../../../core/ui/async_read_body.dart';
 import '../../../core/ui/scoped_messenger.dart';
+import '../../workspace/presentation/widgets/workspace_avatar.dart';
 import '../domain/class_offer.dart';
 import 'class_desk.dart';
 import 'class_offer_item.dart';
@@ -230,8 +231,11 @@ class _ClassOfferDetailsState extends ConsumerState<ClassOfferDetails> {
         _Fact(Icons.public, there, key: const ValueKey('class-offer-there')),
       _Fact(Icons.person_outline, classLeadersText(l10n, offer, activity: widget.desk.activityOf(ref, offer))),
       if (session.roomName.isNotEmpty) _Fact(Icons.place_outlined, session.roomName),
-      if (offer.business?.name case final business? when business.isNotEmpty)
-        _Fact(Icons.storefront_outlined, business),
+      if (offer.business case final business? when business.name.isNotEmpty)
+        _Fact.faced(
+          BusinessFace(id: business.id, name: business.name, here: false, size: _Fact.signSize),
+          business.name,
+        ),
       if (offer.course case final course?)
         _Fact(Icons.event_repeat_outlined, course.title, key: const ValueKey('class-offer-course')),
       if (session.level.isNotEmpty) _Fact(Icons.stairs_outlined, session.level),
@@ -275,9 +279,16 @@ class _ClassOfferDetailsState extends ConsumerState<ClassOfferDetails> {
 }
 
 class _Fact extends StatelessWidget {
-  const _Fact(this.icon, this.text, {super.key});
+  const _Fact(IconData this.icon, this.text, {super.key}) : face = null;
 
-  final IconData icon;
+  /// Which business it is, told by its [face] in the place of a sign.
+  const _Fact.faced(Widget this.face, this.text) : icon = null;
+
+  /// How large a sign is, and a face in its place.
+  static const double signSize = 20;
+
+  final IconData? icon;
+  final Widget? face;
   final String text;
 
   @override
@@ -287,7 +298,7 @@ class _Fact extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       spacing: AppSpacing.md,
       children: [
-        Icon(icon, size: 20, color: Theme.of(context).colorScheme.onSurfaceVariant),
+        face ?? Icon(icon, size: signSize, color: Theme.of(context).colorScheme.onSurfaceVariant),
         Expanded(child: Text(text)),
       ],
     ),

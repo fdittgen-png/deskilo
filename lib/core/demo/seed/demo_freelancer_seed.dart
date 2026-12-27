@@ -562,6 +562,10 @@ const demoLindnerInvoiceDaysAgo = 9;
 const demoLindnerAskedDaysAgo = 20;
 const demoLindnerAnsweredAfterDays = 1;
 
+/// The two links of the Domaine des Aires, which runs the Épicerie du Marché and the Kontorhaus: an invoice made out to it
+/// asks which of the two it goes to. The Kontorhaus does not hold Kessler Conseil as its supplier.
+const _airesShopLinkId = 'demo-link-aires-shop', _airesHouseLinkId = 'demo-link-aires-house';
+
 /// The links of the reference business and Kessler Conseil, which hold each other as customer.
 const _atelierLinkId = 'demo-link-atelier', _kesslerLinkId = 'demo-link-kessler';
 
@@ -665,14 +669,20 @@ FakeBillingPartyLinkRepository _seedLinks(DemoFixture fixture) {
     }
   }
   final asked = fixture.seededAt.subtract(const Duration(days: demoLindnerAskedDaysAgo));
-  repository.seedConfirmed(
-    linkId: demoLindnerLinkId,
-    seller: demoFreelancerSpaceId,
-    subjectId: demoKesslerLindnerId,
-    targetWorkspaceId: demoPracticeSpaceId,
-    requestedAt: asked,
-    decidedAt: asked.add(const Duration(days: demoLindnerAnsweredAfterDays)),
-  );
+  for (final (id, customer, target) in const [
+    (demoLindnerLinkId, demoKesslerLindnerId, demoPracticeSpaceId),
+    (_airesShopLinkId, _airesId, demoShopSpaceId),
+    (_airesHouseLinkId, _airesId, demoSecondSpaceId),
+  ]) {
+    repository.seedConfirmed(
+      linkId: id,
+      seller: demoFreelancerSpaceId,
+      subjectId: customer,
+      targetWorkspaceId: target,
+      requestedAt: asked,
+      decidedAt: asked.add(const Duration(days: demoLindnerAnsweredAfterDays)),
+    );
+  }
   final paired = fixture.seededAt.subtract(const Duration(days: demoPairAskedDaysAgo));
   for (final (id, seller, customer, target) in const [
     (_atelierLinkId, demoFreelancerSpaceId, _atelierCustomerId, demoFirstSpaceId),

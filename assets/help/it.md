@@ -375,6 +375,7 @@ In Io trova cinque pagine: **Oggi**, **Calendario**, **I miei posti**, **Messagg
 - Se fa parte di più attività, **La aspetta** nomina anche ciascuna di quelle in cui qualcosa La aspetta: quante cose ci sono da decidere e da quando. **Apri** porta all'elenco di quell'attività. Un'attività di prova è indicata come tale e viene per ultima.
 - Il numero accanto a un posto conta ciò che La aspetta lì. Un posto in cui la sua richiesta è ancora aperta mostra **Richiesta inviata · in attesa di risposta** invece del suo ruolo.
 - Un posto che si trova su un altro server sta sotto il nome di quel server e si apre lì, con l'account che ha su quel server.
+- Un’azienda sta in un quadrato con gli angoli arrotondati, una persona in un cerchio. Un’azienda su un altro server mostra solo le prime lettere del suo nome, mai la sua immagine (veda [Icona dell’azienda](help:user.workspace.settings.branding)).
 
 **Vedi anche:** [Tenere in ordine i propri posti](help:user.me.organise) · [Profili: un account, più spazi](help:user.profile.profiles)
 
@@ -2797,6 +2798,7 @@ Vuole sapere se paga la tariffa dello spazio o un prezzo concordato solo per Lei
 - «Sei alla tariffa dello spazio» significa che non si applica nessun accordo; la Sua colonna mostra un trattino.
 - Quando si applica un accordo, la scheda indica da quale mese e la cifra della tariffa è barrata.
 - Un accordo proposto per Lei resta «in attesa di convalida» e si applica solo dopo la convalida.
+- Un nuovo accordo confermato che inizia più tardi è annunciato sotto la tabella, con il suo mese. Fino ad allora vale l'accordo di questo mese.
 - Qui non può modificare un accordo; lo propone un amministratore. Veda [Negoziazione dei prezzi](help:user.members.negotiation).
 
 **Vedi anche:** [Leggere il proprio estratto](help:user.money.statement)
@@ -3784,7 +3786,7 @@ Il suo cliente è un’azienda collegata e la sua fattura deve arrivarci senza p
 **Passaggi**
 
 1. Prepari la fattura o la nota di credito come sempre, fino all’ultimo passaggio prima dell’emissione.
-2. Guardi la riga spuntata **Va direttamente a** con il nome dell’azienda. La lasci spuntata per consegnare la fattura; tolga la spunta per inviarla da sé.
+2. Guardi la riga spuntata **Va direttamente a** con il nome dell’azienda. La lasci spuntata per consegnare la fattura; tolga la spunta per inviarla da sé. Se il cliente è collegato a più aziende, l’app chiede invece **A quale azienda va?** e le nomina una per una: ne scelga una, oppure **A nessuna di queste**.
 3. Emetta la fattura. Viene consegnata subito dopo, e l’app dice **Consegnata a** con il nome dell’azienda.
 4. Apra la fattura più tardi per vedere a che punto è: **Consegnata a** con il nome e il giorno, oppure **Non consegnata** con **Invia di nuovo**.
 
@@ -3793,9 +3795,12 @@ Il suo cliente è un’azienda collegata e la sua fattura deve arrivarci senza p
 - **Non consegnata.** La fattura è emessa e resta com’è; solo la strada verso l’altra azienda non ha funzionato, oppure la spunta è stata tolta. **Invia di nuovo** la consegna; per quante volte la invii, l’altra azienda la ha una volta sola.
 - **Lì non si ricevono fatture.** Se l’altra azienda non tiene i suoi acquisti in DesKilo, l’app dice che non riceve fatture qui. Invii il PDF come prima.
 - **Una fattura precedente.** Una fattura emessa prima della conferma del collegamento non parte da sola. La apra, scelga **Altro** e poi **Invia a** con il nome dell’azienda.
+- **Più aziende collegate.** L’app non ne sceglie nessuna per Lei. Senza risposta la fattura viene emessa, non va da nessuna parte, e l’app dice **Non consegnata: scelga nella fattura a quale azienda va**. Apra la fattura e scelga **Invia a** con il nome dell’azienda; c’è un pulsante per ciascuna. Può farlo anche dopo **A nessuna di queste**. Quando un’azienda ha la fattura, questa non va a nessun’altra.
+- **La nota di credito segue la sua fattura.** Va all’azienda che ha la fattura, e l’app non lo chiede di nuovo.
+- **Quando il collegamento è terminato.** L’azienda conserva la fattura che ha. Una nota di credito su quella fattura dice **Non va a …: il collegamento è terminato**, con il nome dell’azienda, e non va a nessun’altra. La invii in PDF.
 - **Più fatture insieme.** Ogni cliente ha la sua riga, e le fatture vengono consegnate una dopo l’altra. Quelle non consegnate vengono nominate.
 - Lei vede che la fattura è stata consegnata e nient’altro: se l’altra azienda l’ha letta, approvata o pagata, glielo dice lei stessa.
-- La riga manca finché il collegamento attende la sua risposta, e per un cliente collegato a più di un’azienda. Una fattura annullata non si può inviare.
+- La riga manca finché il collegamento attende la sua risposta. Una fattura annullata non si può inviare.
 
 **Vedere anche:** [Lavorare con un’azienda collegata](help:user.money.customers.link) · [Una fattura cliente senza mese](help:user.money.invoices.standalone) · [Una fattura di un’azienda collegata](help:user.money.purchases.linked)
 
@@ -4119,6 +4124,7 @@ Le due aziende sono collegate in entrambe le direzioni: una è il cliente, l’a
 - **Quando torna indietro.** Modifichi prima il preventivo e invii la nuova versione. Un ordine può anche ripartire così com’è, con **Invia di nuovo**.
 - **Un articolo, più taglie.** Quando il fornitore ha un codice per ogni taglia e nessuno per l’articolo, il Suo ordine non indica alcun codice. La riga Le chiede allora di indicare la taglia nel testo; se Lei è il fornitore, una riga il cui articolo ha più taglie attende nella Sua bozza finché non ne ha scelta una.
 - **Importi netti.** Tutti gli importi sono netti; la Sua IVA compare nel Suo documento. Una riga il cui totale non deriva da un prezzo in centesimi interi non si può inviare: l’app indica la riga e non viene inviato nulla.
+- **Un’azienda reale e un’azienda di prova** non si scambiano nulla, in nessuna direzione: né preventivi né ordini. L’app dice **Un’azienda reale e un’azienda di prova non si scambiano ordini.**
 - **Quando il collegamento termina,** i documenti delle due aziende restano come sono. Ciò che era ancora in attesa non si può più accettare.
 
 **Vedi anche:** [Inviato da aziende collegate](help:user.money.orders.received) · [Lavorare con un’azienda collegata](help:user.money.customers.link) · [Preventivi](help:user.money.quotes)
@@ -5613,6 +5619,7 @@ Gestisce uno studio, un ambulatorio o un salone invece di uno spazio di coworkin
 - **Negozio** è per un’attività che acquista, tiene a magazzino e vende merce. Tiene disattivati i luoghi e propone il magazzino (ricezione, prelievo, lotti per data, punti di riordino), i servizi come catalogo, gli acquisti e gli ordini. Sceglie anche il **tipo di negozio** — alimentari, panificio, macelleria, fiorista, negozio di quartiere, ingrosso o altro negozio: cambia le parole e gli esempi, mai ciò che fa l’app. Se vende a peso, attivi **La merce si vende a peso** nelle impostazioni del magazzino: un nuovo articolo viene allora proposto in chilogrammi. La cassa (**Scontrini di cassa**, **Sessioni di cassa e chiusura della giornata**) è proposta a ogni negozio e attivata in Francia, Germania e Spagna, i paesi in cui l’app ha una cassa; i tag RFID sono offerti, mai proposti.
 - **Associazione** è per un club, un’associazione o una cooperativa. Tiene disattivati i luoghi e propone una quota per membro, le fatture, gli acquisti, i messaggi, i documenti e gli eventi. Una spesa o un pagamento attende una decisione; chi è solo decide da solo.
 - Me indica il tipo che ciascuna delle sue attività ha scelto, accanto al paese e alla valuta.
+- La stessa sezione ha la riga **Icona dell’azienda**, un’immagine o lettere che accompagnano il suo nome: veda [Icona dell’azienda](help:user.workspace.settings.branding).
 
 **Vedi anche:** [Funzioni](help:user.features.processes)
 
@@ -6713,7 +6720,7 @@ Vuole che l'app porti il suo colore. Ne scelga uno e l'app ne ricava i temi chia
 - Sotto **Colori delle sale** può aggiungere fino a otto colori suoi per le sale sulla piantina.
 - Il marchio DesKilo, i colori degli stati dei posti e la striscia che dice se uno spazio è reale o di prova non vengono mai ridisegnati.
 
-**Vedi anche:** [Motivo](help:user.workspace.settings.pattern) · [Simbolo ed emblema](help:user.workspace.settings.branding)
+**Vedi anche:** [Motivo](help:user.workspace.settings.pattern) · [Icona dell’azienda](help:user.workspace.settings.branding)
 
 ### Motivo
 
@@ -6735,27 +6742,32 @@ Vuole che il suo spazio si distingua facilmente dagli altri a cui una persona ap
 
 **Vedi anche:** [Colori](help:user.workspace.settings.colours)
 
-### Simbolo ed emblema
+### Icona dell’azienda
 
 **Destinatari:** Proprietario · Amministratore con il permesso
 
-Vuole un piccolo segno che rappresenti lo spazio: lettere su un colore, oppure il suo logo.
+Vuole che si veda a colpo d’occhio di quale azienda si tratta. Ogni azienda ha una sola icona: la sua immagine, oppure una o due lettere su un colore, oppure, finché non si sceglie nulla, le prime lettere del suo nome.
 
-![](assets/help/images/user-workspace-settings-colours--branding.it.b254ff59b.jpg)
+![](assets/help/images/user-workspace-settings-branding.it.bc048e278.jpg)
 
 **Passaggi**
 
-1. Apra [Colori](app:/settings/colours) e vada a **Simbolo**.
-2. Digiti una o due **Lettere**, scelga un colore e tocchi **Salva**.
-3. Sotto **Emblema**, tocchi **Scegli un’immagine** per aggiungere il suo logo. **Rimuovi** lo toglie.
+1. Apra [Spazio di lavoro](app:/workspace-settings?section=business), sezione **Attività**, e tocchi **Icona dell’azienda**. Il passo **Nome, paese e fuso orario** della [guida di configurazione](help:user.start.questionnaire) ha la stessa riga, e [Colori](app:/settings/colours) offre la stessa scelta più in basso.
+2. Per un’immagine, vada a **Immagine**, tocchi **Scegli un’immagine** e prenda un logo o una foto.
+3. Si apre **Scegliere il quadrato**. Trascini l’immagine o la sposti con le frecce, e cambi la **Dimensione dell’immagine**, finché il quadrato contiene ciò che conta. Per un logo largo, attivi **Mostrare l’immagine intera, con spazio intorno**. Sotto vede l’icona in tre dimensioni, in **Chiaro** e in **Scuro**. Tocchi **Usare questa immagine**.
+4. Per le lettere, ne digiti una o due sotto **Lettere**, tocchi un colore e poi **Salva**.
+5. **Rimuovi** toglie l’immagine o le lettere. **Fatto** chiude il modulo.
+
+![](assets/help/images/user-workspace-settings-branding-square.it.bc048e278.jpg)
 
 **Da sapere**
 
-- Le lettere su un colore sono uniche per ogni spazio di lavoro. Se un altro spazio ha già le stesse, l'app le chiede di cambiare il colore o le lettere.
-- L'emblema è mostrato sotto il nome dell'app nel menu e mentre qualcuno apre questo spazio. Viene ridisegnato con una larghezza massima di 512 pixel, e i dettagli propri della foto, come il luogo in cui è stata scattata, non vengono conservati.
-- L'emblema non sostituisce mai il logo DesKilo.
+- L’immagine viene prima delle lettere, e le lettere vengono prima delle prime lettere del nome. Può scegliere entrambe: tolta l’immagine, tornano le sue lettere.
+- L’icona accompagna il nome in [I miei posti](app:/me/spaces), dove passa da un’azienda all’altra, nei messaggi, e accanto a prenotazioni, date e lezioni. Il menu mostra l’immagine anche sotto il nome dell’azienda. Non sostituisce mai il logo DesKilo.
+- Un’azienda è sempre un quadrato con gli angoli arrotondati, una persona è un cerchio. L’icona aiuta a distinguere le aziende; non prova nulla su chi sia un’azienda.
+- Due aziende non hanno mai le stesse lettere sullo stesso colore: l’app ne chiede allora altre. Chi non fa parte dell’azienda vede solo le prime lettere del suo nome. I dettagli propri di una foto, come il luogo in cui è stata scattata, non vengono conservati.
 
-**Vedi anche:** [Colori](help:user.workspace.settings.colours)
+**Vedi anche:** [Colori](help:user.workspace.settings.colours) · [I miei posti](help:user.me.home)
 
 ### Trasparenza dei tavoli
 
@@ -7569,6 +7581,7 @@ Ha concordato con un membro un prezzo diverso dalla Sua tariffa e vuole registra
 
 - Una riga uguale alla tariffa non propone nulla. Quanto è concordato oggi torna come righe, con la tariffa accanto. Il nuovo canone mensile sta sopra il pulsante.
 - L'accordo attende la convalida prima di applicarsi, come descritto in [Regole di convalida](help:user.validation.overview).
+- Per un mese intero vale un solo accordo: l'ultimo confermato tra quelli già iniziati il primo giorno del mese. Un accordo successivo vale dal suo primo mese, con la sua occupazione; i mesi precedenti mantengono il loro. L'estratto e la fattura di un mese addebitano lo stesso.
 - Finché un prezzo proposto attende, i prezzi del membro dicono che cosa è stato proposto, da quando e **In attesa di:** con i nomi. **Ritira** riprende la Sua proposta. Se Lei è il proprietario e nessun altro può decidere, **Decidere da sé** la risolve, e viene registrato.
 - Una volta attivo, il membro lo vede nella sua pagina Finanze, con **Chi può vedere questo**. Chi può solo consultare le negoziazioni lo vede come **Sola lettura**.
 
@@ -10888,6 +10901,7 @@ Vuole che lo spazio sappia dove si trova. Queste quattro scelte determinano più
 - L’app elenca molti paesi, ma l’emissione di fatture dentro DesKilo funziona per gli Stati membri dell’Unione europea, il Regno Unito, la Svizzera e il Canada. In Spagna, Italia, Polonia e Romania la piattaforma nazionale di fatturazione deve prima essere aperta per la Sua impresa. Altrove conserva qui gli estratti conto ed emette le fatture fuori dall’app.
 - Ciò che ogni paese consente in questa versione, operazione per operazione (dichiarazione IVA, fatture elettroniche, la cassa), è nella [tabella di copertura per paese](https://github.com/fdittgen-png/deskilo/blob/master/docs/domain/COUNTRY_COVERAGE.md). Una sede in un altro paese con la valuta dello spazio resta una sede di questo spazio; un’altra valuta la rende una casa, un’impresa a sé con le regole del suo paese: usi **Aggiungere una casa all’estero** (vedi [Organizzazione](help:user.workspace.settings.organisation)).
 - La lingua dello spazio non è la lingua della sua app, che si trova nelle sue impostazioni personali.
+- Il passo **Nome, paese e fuso orario** della guida di configurazione offre anche l’**Icona dell’azienda**. Può lasciarla per dopo: fino ad allora si vedono le prime lettere del nome. Veda [Icona dell’azienda](help:user.workspace.settings.branding).
 
 **Vedi anche:** [Paese](help:user.workspace.settings.country) · [Valuta e fuso orario](help:user.workspace.settings.currency-timezone) · [Lingua dello spazio](help:user.workspace.settings.language)
 

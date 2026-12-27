@@ -10,13 +10,13 @@
 import 'dart:typed_data';
 
 import '../../../core/images/emblem_refusal.dart';
+import '../../../core/images/square_section.dart';
 import '../../../core/trace/trace_logger.dart';
-import '../domain/workspace_branding.dart';
 import '../domain/workspace_repository.dart';
 
-/// Redraws [bytes] into the PNG that may be stored, or throws the
+/// Redraws the square section of the bytes into the PNG that may be stored, or throws the
 /// refusal. `emblemPngOf` is the implementation.
-typedef EmblemReEncoder = Future<Uint8List> Function(Uint8List bytes);
+typedef EmblemReEncoder = Future<Uint8List> Function(Uint8List bytes, {SquareSection? section});
 
 /// Why an emblem was not stored, or that it was.
 enum EmblemOutcome {
@@ -35,7 +35,8 @@ class Emblems {
   final WorkspaceRepository _workspaces;
   final EmblemReEncoder _reEncode;
 
-  /// Stores [bytes] as the workspace's emblem, redrawn.
+  /// Stores the [section] of [bytes] as the workspace's emblem, redrawn. The letters stay as they are: the picture goes
+  /// first, and removing it brings them back.
   ///
   /// The re-encoder's refusals are the two a member can act on — a file
   /// that is not an image, and an image too heavy once redrawn — so they
@@ -44,10 +45,11 @@ class Emblems {
   Future<EmblemOutcome> choose({
     required String workspaceId,
     required Uint8List bytes,
+    SquareSection? section,
   }) async {
     final Uint8List png;
     try {
-      png = await _reEncode(bytes);
+      png = await _reEncode(bytes, section: section);
     } on EmblemException catch (e, st) {
       // A stated refusal, turned into the sentence the member reads.
       TraceLogger.instance.warn(
@@ -62,11 +64,6 @@ class Emblems {
       };
     }
     await _workspaces.setWorkspaceEmblem(workspaceId, png);
-    // One mark at a time: a photo replaces the letters (0378).
-    await _workspaces.setWorkspaceBranding(workspaceId, {
-      BrandingKeys.symbolText: null,
-      BrandingKeys.symbolColor: null,
-    });
     return EmblemOutcome.stored;
   }
 

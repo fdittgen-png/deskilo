@@ -12,6 +12,7 @@ import 'app/attention_wiring.dart';
 import 'app/board_install_wiring.dart';
 import 'app/bootstrap.dart';
 import 'app/business_day_wiring.dart';
+import 'app/business_icon_wiring.dart';
 import 'app/client_record_disposal_wiring.dart';
 import 'app/country_coverage_wiring.dart';
 import 'app/employment_wiring.dart';
@@ -178,6 +179,7 @@ Future<void> main() async {
         counterBookPortFromApp, tillInvoicePaymentFromApp, tillSecondPersonFromApp, // #4185, #4970
         tillLayoutPortFromApp, tillBoardPortFromApp, deviceScopeFromApp, tillLayoutsOnFromApp, mayLayOutTillsFromApp, tillPrinterOnFromApp, tillBusinessFromApp, usbLinkHostFromApp, boardInstallTargetFromApp, boardInstallerFromApp, // #4448, #4368, #4906, #4466
         businessDayFromApp, // #4426
+        businessIconFromApp,
         privateValuesFromAccount, // #2552
         eventSourceOpenersFromMoney, // #2573
         ...realtimeWiringFromApp, // #2495

@@ -32,13 +32,13 @@ import '../../../core/ui/app_sheet.dart';
 import '../../../core/ui/app_snack.dart';
 import '../../../core/ui/me_kit/me_columns.dart';
 import '../../../core/ui/me_kit/me_entry.dart';
-import '../../../core/ui/me_kit/me_face.dart';
 import '../../../core/ui/me_kit/me_peek.dart';
 import '../../../core/ui/me_kit/me_says.dart';
 import '../../../core/ui/me_kit/me_tokens.dart';
 import '../../../core/ui/server_label.dart';
 import '../../directory/presentation/connect_with_identity_sheet.dart';
 import '../../directory/presentation/connection_outcome_text.dart';
+import '../../workspace/presentation/widgets/workspace_avatar.dart';
 import '../../workspace/providers/connected_space_providers.dart';
 import '../domain/my_spaces.dart';
 import '../domain/space_pairs.dart';
@@ -199,7 +199,7 @@ class _LinkedPlace extends StatelessWidget {
       key: ValueKey('linked-place-$host-${main.id}'),
       title: main.name,
       hue: hue,
-      face: MeFace.business(main.name, hue: hue),
+      face: BusinessFace(id: '$host:${main.id}', name: main.name, here: false),
       standing: switch (main.standing) {
         MySpaceStanding.member => MeStanding.settled,
         MySpaceStanding.pending => MeStanding.waiting,

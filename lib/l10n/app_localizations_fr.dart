@@ -10417,6 +10417,13 @@ class AppLocalizationsFr extends AppLocalizations {
       'Par exemple : vos factures portent la TVA et vous déposez des déclarations de TVA.';
 
   @override
+  String get businessIconHint =>
+      'Une image, ou une ou deux lettres sur une couleur. Elle accompagne le nom partout.';
+
+  @override
+  String get businessIconTitle => 'Icône de l’entreprise';
+
+  @override
   String get businessKindBetaOnce =>
       'Ces fonctions sont en bêta : dites-nous quand quelque chose ne va pas.';
 
@@ -18718,11 +18725,11 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get emblemFailed =>
-      'L’emblème n’a pas pu être enregistré. Rien n’a changé.';
+      'L’image n’a pas pu être enregistrée. Rien n’a changé.';
 
   @override
   String get emblemHint =>
-      'Une petite image affichée sous le nom de l’application dans le menu. Elle est redessinée à 512 pixels au plus et enregistrée sans les métadonnées du fichier.';
+      'Un logo ou une photo. L’image est montrée dans un carré aux coins arrondis et passe avant les lettres.';
 
   @override
   String get emblemNotAnImage => 'Ce fichier n’est pas une image.';
@@ -18731,17 +18738,17 @@ class AppLocalizationsFr extends AppLocalizations {
   String get emblemRemove => 'Retirer';
 
   @override
-  String get emblemRemoved => 'Emblème retiré.';
+  String get emblemRemoved => 'Image retirée.';
 
   @override
-  String get emblemSaved => 'Emblème enregistré.';
+  String get emblemSaved => 'Image enregistrée.';
 
   @override
-  String get emblemTitle => 'Emblème';
+  String get emblemTitle => 'Image';
 
   @override
   String get emblemTooHeavy =>
-      'Cette image est trop lourde pour une marque affichée à 28 pixels.';
+      'Cette image est trop lourde pour une icône. Choisissez-en une plus simple.';
 
   @override
   String get employeesAdd => 'Ajouter une personne';
@@ -34119,8 +34126,12 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get linkedDeliveryChoose =>
+      'Non remise : choisissez sur la facture à quelle entreprise elle va';
+
+  @override
   String get linkedDeliveryCopy =>
-      'Non remise : la copie d’une entreprise ne remet rien';
+      'Non remise : une entreprise réelle et une entreprise de test n’échangent pas de factures';
 
   @override
   String linkedDeliveryCount(int done) {
@@ -34132,6 +34143,11 @@ class AppLocalizationsFr extends AppLocalizations {
       zero: 'Aucune facture remise',
     );
     return '$_temp0';
+  }
+
+  @override
+  String linkedDeliveryEnded(String business) {
+    return 'Ne va pas à $business : la liaison a pris fin';
   }
 
   @override
@@ -34147,12 +34163,23 @@ class AppLocalizationsFr extends AppLocalizations {
   String get linkedDeliveryNotDelivered => 'Non remise';
 
   @override
+  String linkedDeliveryOther(String business) {
+    return 'Non remise : la facture appartient à $business et ne va à aucune autre entreprise';
+  }
+
+  @override
   String get linkedDeliverySendAgain => 'Renvoyer';
 
   @override
   String linkedDeliveryTo(String business) {
     return 'Va directement à $business';
   }
+
+  @override
+  String get linkedDeliveryToNone => 'À aucune d’elles';
+
+  @override
+  String get linkedDeliveryWhich => 'À quelle entreprise va-t-elle ?';
 
   @override
   String get linkedDetailsChanged =>
@@ -34292,7 +34319,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get linkedOrderRefusedCopy =>
-      'La copie d’une entreprise n’échange pas de commandes avec une entreprise réelle.';
+      'Une entreprise réelle et une entreprise de test n’échangent pas de commandes.';
 
   @override
   String get linkedOrderRefusedCurrency =>
@@ -39220,6 +39247,11 @@ class AppLocalizationsFr extends AppLocalizations {
   String get negotiationNewPrice => 'Nouveau prix';
 
   @override
+  String negotiationNextFrom(String month) {
+    return 'De nouvelles conditions sont confirmées et commencent en $month.';
+  }
+
+  @override
   String get negotiationNotProposed =>
       'La proposition n\'a pas été envoyée. Ce qui était convenu reste valable.';
 
@@ -43247,6 +43279,23 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get phoneNotValidForCountry =>
       'Ce ne peut pas être un numéro de téléphone du pays choisi.';
+
+  @override
+  String get pictureSectionHint =>
+      'Faites glisser l’image ou déplacez-la avec les flèches. Plus et moins changent la taille.';
+
+  @override
+  String get pictureSectionSize => 'Taille de l’image';
+
+  @override
+  String get pictureSectionTitle => 'Choisir le carré';
+
+  @override
+  String get pictureSectionUse => 'Utiliser cette image';
+
+  @override
+  String get pictureSectionWhole =>
+      'Montrer l’image entière, avec de l’espace autour';
 
   @override
   String get placeAddClasses => 'Y donner des cours';
@@ -69820,28 +69869,28 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get symbolHint =>
-      'Une pastille ronde d’une ou deux lettres sur une couleur, unique à cet espace — ou utilisez plutôt une photo ci-dessous.';
+      'Une ou deux lettres sur une couleur qu’aucune autre entreprise n’a. Elles sont montrées tant qu’il n’y a pas d’image.';
 
   @override
   String get symbolLetters => 'Lettres';
 
   @override
   String get symbolLettersRule =>
-      'Utilisez une ou deux lettres ou chiffres pour le symbole.';
+      'Utilisez une ou deux lettres ou chiffres pour l’icône.';
 
   @override
   String get symbolSaveFailed =>
-      'Le symbole n’a pas pu être enregistré. Rien n’a changé.';
+      'Les lettres n’ont pas pu être enregistrées. Rien n’a changé.';
 
   @override
-  String get symbolSaved => 'Symbole enregistré.';
+  String get symbolSaved => 'Lettres enregistrées.';
 
   @override
   String get symbolTaken =>
-      'Un autre espace utilise déjà ces lettres dans cette couleur. Choisissez une autre couleur ou d’autres lettres — ou utilisez une photo.';
+      'Une autre entreprise utilise déjà ces lettres dans cette couleur. Choisissez une autre couleur ou d’autres lettres — ou utilisez une image.';
 
   @override
-  String get symbolTitle => 'Symbole';
+  String get symbolTitle => 'Lettres';
 
   @override
   String get tabCalendar => 'Calendrier';

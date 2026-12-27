@@ -238,6 +238,7 @@ Quiere saber si paga la tarifa del espacio o un precio acordado solo para usted.
 - «Está con la tarifa del espacio» significa que no se aplica ningún acuerdo; su columna muestra un guion.
 - Cuando se aplica un acuerdo, la tarjeta indica desde qué mes, y la cifra de la tarifa aparece tachada.
 - Un acuerdo propuesto para usted espera como «pendiente de validación» y solo se aplica una vez validado.
+- Un acuerdo nuevo que está confirmado y empieza más tarde se anuncia debajo de la tabla, con su mes. Hasta entonces vale el acuerdo de este mes.
 - No puede cambiar un acuerdo aquí; lo propone un administrador. Véase [Negociación de precios](help:user.members.negotiation).
 
 **Véase también:** [Consulte su extracto](help:user.money.statement)
@@ -1273,7 +1274,7 @@ Su cliente es una empresa vinculada y quiere que su factura llegue allí sin pas
 **Pasos**
 
 1. Prepare la factura o el abono como siempre, hasta el último paso antes de emitir.
-2. Mire la línea marcada **Va directamente a** con el nombre de la empresa. Déjela marcada para entregar la factura; desmárquela para enviarla usted.
+2. Mire la línea marcada **Va directamente a** con el nombre de la empresa. Déjela marcada para entregar la factura; desmárquela para enviarla usted. Si el cliente está vinculado con varias empresas, la aplicación pregunta en su lugar **¿A qué empresa va?** y nombra cada una: elija una, o **A ninguna de ellas**.
 3. Emita la factura. Se entrega justo después, y la aplicación dice **Entregada a** con el nombre de la empresa.
 4. Abra la factura más tarde para ver cómo está: **Entregada a** con el nombre y el día, o **No entregada** con **Enviar de nuevo**.
 
@@ -1282,9 +1283,12 @@ Su cliente es una empresa vinculada y quiere que su factura llegue allí sin pas
 - **No entregada.** La factura está emitida y queda como está; solo falló el camino hacia la otra empresa, o se quitó la marca. **Enviar de nuevo** la entrega; por muchas veces que la envíe, la otra empresa la tiene una sola vez.
 - **Allí no se reciben facturas.** Si la otra empresa no lleva sus compras en DesKilo, la aplicación dice que no recibe facturas aquí. Envíe el PDF como antes.
 - **Una factura anterior.** Una factura emitida antes de confirmarse el vínculo no se envía sola. Ábrala, elija **Más** y luego **Enviar a** con el nombre de la empresa.
+- **Varias empresas vinculadas.** La aplicación no elige ninguna por usted. Sin respuesta, la factura se emite, no va a ninguna parte, y la aplicación dice **No entregada: elija en la factura a qué empresa va**. Abra la factura y elija **Enviar a** con el nombre de la empresa; hay un botón para cada una. También puede hacerlo después de **A ninguna de ellas**. Cuando una empresa tiene la factura, no va a ninguna otra.
+- **El abono sigue a su factura.** Va a la empresa que tiene la factura, y la aplicación no vuelve a preguntar.
+- **Cuando el vínculo ha terminado.** La empresa conserva la factura que tiene. Un abono de esa factura dice **No va a …: el vínculo ha terminado**, con el nombre de la empresa, y no va a ninguna otra. Envíelo en PDF.
 - **Varias facturas a la vez.** Cada cliente tiene su propia línea, y las facturas se entregan una tras otra. Las que no se entregaron se nombran.
 - Usted ve que la factura se entregó y nada más: si la otra empresa la ha leído, aprobado o pagado, se lo dice ella misma.
-- La línea falta mientras el vínculo espera su respuesta, y para un cliente vinculado a más de una empresa. Una factura anulada no se puede enviar.
+- La línea falta mientras el vínculo espera su respuesta. Una factura anulada no se puede enviar.
 
 **Véase también:** [Trabajar con una empresa vinculada](help:user.money.customers.link) · [Una factura de cliente sin mes](help:user.money.invoices.standalone) · [Una factura de una empresa vinculada](help:user.money.purchases.linked)
 
@@ -1619,6 +1623,7 @@ Las dos empresas están vinculadas en ambos sentidos: una es el cliente, la otra
 - **Cuando se devuelve.** Cambie primero el presupuesto y envíe su nueva versión. Un pedido también puede volver a salir tal como está, con **Enviar de nuevo**.
 - **Un artículo, varias tallas.** Cuando el proveedor tiene un código para cada talla y ninguno para el artículo, su pedido no indica ningún código. La línea le pide entonces que diga la talla en el texto; si usted es el proveedor, una línea cuyo artículo tiene varias tallas espera en su borrador hasta que haya elegido una.
 - **Importes netos.** Todos los importes son netos; su propio IVA figura en su propio documento. Una línea cuyo total no sale de un precio en céntimos enteros no se puede enviar: la aplicación nombra la línea y no se envía nada.
+- **Una empresa real y una empresa de prueba** no intercambian nada, en ningún sentido: ni presupuestos ni pedidos. La aplicación dice **Una empresa real y una empresa de prueba no intercambian pedidos.**
 - **Cuando termina el vínculo,** los documentos de las dos empresas quedan como están. Lo que aún esperaba ya no se puede aceptar.
 
 **Véase también:** [Enviado por empresas vinculadas](help:user.money.orders.received) · [Trabajar con una empresa vinculada](help:user.money.customers.link) · [Presupuestos](help:user.money.quotes)

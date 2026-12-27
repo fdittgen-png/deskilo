@@ -327,7 +327,7 @@ set local session_replication_role = replica;
 update public.levels set site_id = pg_temp.u(38) where id = pg_temp.u(43);
 set local session_replication_role = origin;
 delete from public.level_sites;
--- BEGIN UPGRADE 1458_site_figures.sql
+-- BEGIN UPGRADE 1460_floor_site_history.sql
 -- A floor belongs to a site of its own business, or names none and is at the default site. Without the triggers, so that the
 -- upgrade asks no lease.
 alter table public.levels disable trigger user;
@@ -338,7 +338,7 @@ alter table public.levels drop constraint if exists levels_site_id_fkey;
 alter table public.levels add constraint levels_site_id_fkey
   foreign key (workspace_id, site_id) references public.sites (workspace_id, id) on delete set null (site_id);
 -- END UPGRADE
--- BEGIN UPGRADE 1458_site_figures.sql
+-- BEGIN UPGRADE 1460_floor_site_history.sql
 insert into public.level_sites (workspace_id, floor_id, belongs_to, named, taken_over)
 select l.workspace_id, l.id, coalesce(l.site_id, d.id), l.site_id is not null, true
   from public.levels l

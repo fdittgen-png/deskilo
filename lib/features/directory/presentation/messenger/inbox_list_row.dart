@@ -53,7 +53,7 @@ class InboxListRow extends ConsumerWidget {
         hue: business == null ? null : t.sourceHueOf(business),
         open: selected,
         strong: entry.unread > 0,
-        face: ConversationFace(kind: entry.kind, title: entry.title, business: entry.workspaceId),
+        face: ConversationFace(kind: entry.kind, title: entry.title, business: entry.workspaceId, here: entry.source.isEmpty),
         title: entry.title,
         corner: _Corner(entry: entry, pinned: pinned),
         lines: [

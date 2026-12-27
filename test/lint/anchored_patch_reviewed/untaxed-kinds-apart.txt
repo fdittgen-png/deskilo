@@ -1,0 +1,5 @@
+# restates two functions from their snapshots (supabase/schema/functions, pg_get_functiondef of the replayed schema), which carry the
+# earlier patches. Against them vat_return_parts cuts the untaxed groups of a Spanish return into the kinds its form asks for, and
+# vat_return_lines leaves the new names of amounts already filed out of the corrections. pgTAP 1453 runs both, 166, 903 and 1445 what stood.
+vat_return_parts@1453
+vat_return_lines@1453

@@ -36,6 +36,7 @@ import '../../domain/workspace.dart';
 import '../../providers/country_choice_notice.dart';
 import '../../providers/workspace_providers.dart';
 import '../country_change_confirm.dart';
+import 'business_icon_tile.dart';
 import 'business_kind_sheet.dart';
 import 'invite_sheet.dart';
 import 'setup_basics_preview.dart';
@@ -313,6 +314,7 @@ class _BasicsForm extends StatelessWidget {
         const SizedBox(height: AppSpacing.lg),
         // #3549 — the first question: what kind of business it is.
         const BusinessKindTile(),
+        const BusinessIconTile(),
         Text(
           name,
           key: const ValueKey('setup-basics-name'),

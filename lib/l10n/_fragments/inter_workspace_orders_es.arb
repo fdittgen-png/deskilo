@@ -4,7 +4,7 @@
   "featureInterWorkspaceOrdersDesc": "Envíe un presupuesto o un pedido a una empresa vinculada. Lo acepta y su propio pedido se crea a partir del suyo: nada se escribe dos veces. Ambas empresas activan esta función.",
   "searchWordsFunctionInterWorkspaceOrders": "empresa vinculada, pedido de socio, proveedor, cliente, presupuesto aceptado, pedido compartido",
   "linkedOrderRefusedNoLink": "Las dos empresas ya no están vinculadas en ambos sentidos. Vincúlelas de nuevo y vuelva a enviar la propuesta.",
-  "linkedOrderRefusedCopy": "La copia de una empresa no intercambia pedidos con una empresa real.",
+  "linkedOrderRefusedCopy": "Una empresa real y una empresa de prueba no intercambian pedidos.",
   "linkedOrderRefusedFeature": "Los pedidos con empresas vinculadas no están activados en ambas empresas con los pedidos necesarios.",
   "linkedOrderRefusedLinePrice": "La línea {line} no tiene un precio en céntimos enteros que dé su total. Cambie el precio o la cantidad y propóngalo de nuevo.",
   "linkedOrderRefusedCurrency": "Las dos empresas no usan la misma moneda.",

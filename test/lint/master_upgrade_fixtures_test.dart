@@ -96,8 +96,8 @@ final class _Owed extends _Proof {
 /// Every migration from [_floor] on that changes a master's shape and writes its rows, and what proves it.
 const Map<String, _Proof> _shapeChanges = {
   // every floor that exists gets its first row, with its present site, marked as taken over
-  '1458_site_figures.sql': _Fixture(
-    'supabase/tests/database/1458_site_figures.sql',
+  '1460_floor_site_history.sql': _Fixture(
+    'supabase/tests/database/1460_floor_site_history.sql',
   ),
   '1450_one_place.sql': _NoOwnerRows(
     'two empty columns on the storage places, where one stands, and a check of the class rooms that lets a meeting room pass '

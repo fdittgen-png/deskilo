@@ -18,8 +18,10 @@ import 'dart:ui' as ui;
 import 'package:meta/meta.dart';
 
 import 'emblem_refusal.dart';
+import 'square_section.dart';
 
 export 'emblem_refusal.dart';
+export 'square_section.dart';
 
 /// The longest edge an emblem is stored at. It is shown beside the app
 /// logo — a drawer header, a switcher row — so anything larger is bytes
@@ -32,22 +34,60 @@ const int maxEmblemEdge = 512;
 /// a photographic one and still a refusal for the pathological.
 const int _maxEmblemBytes = 256 * 1024;
 
-/// The PNG to store for [bytes]: at most [maxEmblemEdge] on its longest
-/// side, aspect kept, metadata gone.
-///
-/// Throws [EmblemException] rather than returning null, because the two
-/// refusals need different words on screen.
-Future<Uint8List> emblemPngOf(Uint8List bytes) async {
-  final ui.Image source;
+/// The smaller edges a square section is tried at while it weighs too much: a photograph is a good icon at 256.
+const List<int> _sectionEdges = [maxEmblemEdge, 384, 256];
+
+/// The first picture in [bytes]; refused where the platform cannot read it.
+Future<ui.Image> pictureOf(Uint8List bytes) async {
   try {
-    final codec = await ui.instantiateImageCodec(
-      bytes,
-    );
-    source = (await codec.getNextFrame()).image;
+    final codec = await ui.instantiateImageCodec(bytes);
+    return (await codec.getNextFrame()).image;
   } on Object {
     // trace-exempt: a file the platform cannot decode is a refusal with
     // its own sentence, not a fault to report.
     throw const EmblemException(EmblemRefusal.notAnImage);
+  }
+}
+
+/// Draws the [section] of [picture] into the square of [edge] at the origin; what lies beyond the picture stays clear.
+void drawSection(ui.Canvas canvas, ui.Image picture, SquareSection section, double edge) {
+  final at = section.of(picture.width.toDouble(), picture.height.toDouble());
+  canvas
+    ..save()
+    ..clipRect(ui.Rect.fromLTWH(0, 0, edge, edge))
+    ..scale(edge / at.side)
+    ..drawImage(picture, ui.Offset(-at.left, -at.top), ui.Paint()..filterQuality = ui.FilterQuality.medium)
+    ..restore();
+}
+
+/// The PNG of the [section] of [picture], a square no larger than what it shows; smaller while it is too heavy.
+Future<Uint8List> _sectionPngOf(ui.Image picture, SquareSection section) async {
+  final side = section.of(picture.width.toDouble(), picture.height.toDouble()).side.round();
+  for (final edge in _sectionEdges) {
+    final drawnAt = side < edge ? side : edge, recorder = ui.PictureRecorder();
+    drawSection(ui.Canvas(recorder), picture, section, drawnAt.toDouble());
+    final drawn = await recorder.endRecording().toImage(drawnAt, drawnAt);
+    final png = await drawn.toByteData(format: ui.ImageByteFormat.png);
+    drawn.dispose();
+    if (png == null) throw const EmblemException(EmblemRefusal.notAnImage);
+    if (png.lengthInBytes <= _maxEmblemBytes) return png.buffer.asUint8List();
+  }
+  throw const EmblemException(EmblemRefusal.tooHeavy);
+}
+
+/// The PNG to store for [bytes]: the square [section] of it, or without one the whole at most [maxEmblemEdge] on its
+/// longest side with its aspect kept. The metadata is gone either way.
+///
+/// Throws [EmblemException] rather than returning null, because the two
+/// refusals need different words on screen.
+Future<Uint8List> emblemPngOf(Uint8List bytes, {SquareSection? section}) async {
+  final source = await pictureOf(bytes);
+  if (section != null) {
+    try {
+      return await _sectionPngOf(source, section);
+    } finally {
+      source.dispose();
+    }
   }
 
   final scale = maxEmblemEdge /

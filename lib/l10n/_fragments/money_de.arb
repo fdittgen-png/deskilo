@@ -297,6 +297,7 @@
   "negotiationOnTariff": "Sie sind auf dem Tarif des Workspace.",
   "negotiationPending": "Konditionen warten auf Prüfung.",
   "negotiationActiveSince": "Ihre Konditionen gelten seit {month}.",
+  "negotiationNextFrom": "Neue Konditionen sind bestätigt und beginnen im {month}.",
   "negotiationFee": "Monatsbeitrag",
   "negotiationOverage": "Überschreitung je halben Tag",
   "negotiationDiscount": "Rabatt auf Zuschläge",

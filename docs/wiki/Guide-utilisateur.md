@@ -396,6 +396,7 @@ Moi compte cinq pages : **Aujourd'hui**, **Agenda**, **Mes lieux**, **Messages**
 - Si vous faites partie de plusieurs entreprises, **Vous attend** nomme aussi chacune de celles où quelque chose vous attend : combien de choses à décider et depuis quand. **Ouvrir** mène à la liste de cette entreprise. Une entreprise de test est signalée comme telle et vient en dernier.
 - Le nombre à côté d'un lieu compte ce qui vous y attend. Un lieu où votre demande est encore ouverte affiche **Demande envoyée · en attente de réponse** à la place de votre rôle.
 - Un lieu hébergé sur un autre serveur figure sous le nom de ce serveur et s'ouvre là-bas, avec le compte que vous y avez.
+- Une entreprise figure dans un carré aux coins arrondis, une personne dans un cercle. Une entreprise d’un autre serveur ne montre que les premières lettres de son nom, jamais son image (voir [Icône de l’entreprise](#icône-de-lentreprise)).
 
 **Voir aussi:** [Mettre de l'ordre dans vos lieux](#mettre-de-lordre-dans-vos-lieux) · [Profils : un compte, plusieurs espaces](#profils--un-compte-plusieurs-espaces)
 
@@ -2919,6 +2920,7 @@ Vous voulez savoir si vous payez le tarif de l'espace ou un prix convenu rien qu
 - « Vous êtes au tarif de l'espace » signifie qu'aucun accord ne s'applique ; votre colonne affiche un tiret.
 - Quand un accord s'applique, la carte indique depuis quel mois, et le tarif est barré.
 - Un accord proposé pour vous attend « en attente de validation » et ne s'applique qu'une fois validé.
+- Un nouvel accord confirmé qui commence plus tard est annoncé sous le tableau, avec son mois. Jusque-là, l'accord de ce mois s'applique.
 - Vous ne pouvez pas modifier un accord ici ; c'est un administrateur qui le propose. Voir [Négociation tarifaire](#négociation-tarifaire).
 
 **Voir aussi:** [Lire votre relevé](#lire-votre-relevé)
@@ -3954,7 +3956,7 @@ Votre client est une entreprise liée, et votre facture doit y arriver sans pass
 **Étapes**
 
 1. Préparez la facture ou l'avoir comme d'habitude, jusqu'à la dernière étape avant l'émission.
-2. Regardez la ligne cochée **Va directement à** avec le nom de l'entreprise. Laissez-la cochée pour remettre la facture ; décochez-la pour l'envoyer vous-même.
+2. Regardez la ligne cochée **Va directement à** avec le nom de l'entreprise. Laissez-la cochée pour remettre la facture ; décochez-la pour l'envoyer vous-même. Si le client est lié à plusieurs entreprises, l'application demande à la place **À quelle entreprise va-t-elle ?** et nomme chacune d'elles : choisissez-en une, ou **À aucune d’elles**.
 3. Émettez la facture. Elle est remise aussitôt après, et l'application affiche **Remise à** avec le nom de l'entreprise.
 4. Ouvrez la facture plus tard pour savoir où elle en est : **Remise à** avec le nom et le jour, ou **Non remise** avec **Renvoyer**.
 
@@ -3963,9 +3965,12 @@ Votre client est une entreprise liée, et votre facture doit y arriver sans pass
 - **Non remise.** La facture est émise et reste telle quelle ; seul le chemin vers l'autre entreprise n'a pas abouti, ou la ligne a été décochée. **Renvoyer** la remet ; quel que soit le nombre d'envois, l'autre entreprise ne l'a qu'une fois.
 - **Pas de factures reçues là-bas.** Si l'autre entreprise ne tient pas ses achats dans DesKilo, l'application dit qu'elle ne reçoit pas de factures ici. Envoyez le PDF comme avant.
 - **Une facture plus ancienne.** Une facture émise avant la confirmation du lien ne part pas d'elle-même. Ouvrez-la, choisissez **Plus**, puis **Envoyer à** avec le nom de l'entreprise.
+- **Plusieurs entreprises liées.** L'application n'en choisit aucune pour vous. Sans réponse, la facture est émise, ne va nulle part, et l'application affiche **Non remise : choisissez sur la facture à quelle entreprise elle va**. Ouvrez la facture et choisissez **Envoyer à** avec le nom de l'entreprise ; il y a un bouton pour chacune. C'est aussi possible après **À aucune d’elles**. Dès qu'une entreprise a la facture, celle-ci ne va à aucune autre.
+- **L'avoir suit sa facture.** Il va à l'entreprise qui a la facture, et l'application ne pose pas la question une seconde fois.
+- **Quand le lien a pris fin.** L'entreprise garde la facture qu'elle a. Un avoir sur cette facture affiche **Ne va pas à … : la liaison a pris fin**, avec le nom de l'entreprise, et ne va à aucune autre. Envoyez-le en PDF.
 - **Plusieurs factures à la fois.** Chaque client a sa propre ligne, et les factures sont remises l'une après l'autre. Celles qui n'ont pas été remises sont nommées.
 - Vous voyez que la facture a été remise, et rien d'autre : si l'autre entreprise l'a lue, approuvée ou payée, c'est elle qui vous le dit.
-- La ligne manque tant que le lien attend sa réponse, et pour un client lié à plus d'une entreprise. Une facture annulée ne peut pas être envoyée.
+- La ligne manque tant que le lien attend sa réponse. Une facture annulée ne peut pas être envoyée.
 
 **Voir aussi:** [Travailler avec une entreprise liée](#travailler-avec-une-entreprise-liée) · [Une facture client sans mois](#une-facture-client-sans-mois) · [Une facture d’une entreprise liée](#une-facture-dune-entreprise-liée)
 
@@ -4300,6 +4305,7 @@ Les deux entreprises sont liées dans les deux sens : l’une est le client, l�
 - **S’il est renvoyé.** Modifiez d’abord le devis et envoyez sa nouvelle version. Une commande peut aussi repartir telle quelle, avec **Envoyer à nouveau**.
 - **Un article, plusieurs tailles.** Quand le fournisseur a un code pour chaque taille et aucun pour l’article, votre commande n’indique aucun code. La ligne vous demande alors de préciser la taille dans le texte ; si vous êtes le fournisseur, une ligne dont l’article a plusieurs tailles attend dans votre brouillon que vous en ayez choisi une.
 - **Montants hors taxes.** Tous les montants sont hors taxes ; votre propre TVA figure dans votre propre document. Une ligne dont le total ne vient pas d’un prix en centimes entiers ne peut pas être envoyée : l’app nomme la ligne, et rien n’est envoyé.
+- **Une entreprise réelle et une entreprise de test** n’échangent rien, dans aucun sens : ni devis ni commande. L’application affiche **Une entreprise réelle et une entreprise de test n’échangent pas de commandes.**
 - **Quand le lien prend fin,** les documents des deux entreprises restent tels quels. Ce qui attendait encore ne peut plus être accepté.
 
 **Voir aussi:** [Envoyé par des entreprises liées](#envoyé-par-des-entreprises-liées) · [Travailler avec une entreprise liée](#travailler-avec-une-entreprise-liée) · [Devis](#devis)
@@ -5881,6 +5887,7 @@ Vous tenez un studio, un cabinet ou un salon plutôt qu’un espace de coworking
 - **Commerce** est pour une entreprise qui achète, tient en stock et vend des marchandises. Il garde les lieux désactivés et propose le stock (réception, sortie, lots par date, seuils de réapprovisionnement), les prestations comme catalogue, les achats et les commandes. Vous choisissez aussi le **type de commerce** — épicerie, boulangerie, boucherie, fleuriste, supérette, commerce de gros ou autre commerce : il change les mots et les exemples, jamais ce que fait l’application. Si vous vendez au poids, activez **Les marchandises se vendent au poids** dans les réglages du stock : un nouvel article est alors proposé en kilogrammes. La caisse (**Tickets de caisse**, **Sessions de caisse et clôture de journée**) est proposée à chaque commerce et activée en France, en Allemagne et en Espagne, les pays où l’application a une caisse ; les puces RFID sont offertes, jamais proposées.
 - **Association** est pour un club, une association ou une coopérative. Elle garde les lieux désactivés et propose une cotisation par membre, les factures, les achats, les messages, les documents et les événements. Une dépense ou un paiement attend une décision ; qui est seul décide seul.
 - Me nomme le type que chacune de vos activités a choisi, à côté de son pays et de sa devise.
+- La même rubrique a la ligne **Icône de l’entreprise**, une image ou des lettres qui accompagnent son nom : voir [Icône de l’entreprise](#icône-de-lentreprise).
 
 **Voir aussi:** [Fonctions](#activer-ou-désactiver-des-processus-entiers)
 
@@ -7033,7 +7040,7 @@ Vous voulez que l'application porte votre couleur. Choisissez-en une et l'applic
 - Sous **Couleurs des salles**, vous pouvez ajouter jusqu'à huit couleurs à vous pour les pièces du plan.
 - Le logo DesKilo, les couleurs des états des places et le bandeau qui dit si un espace est réel ou de test ne sont jamais modifiés.
 
-**Voir aussi:** [Motif](#motif) · [Symbole et emblème](#symbole-et-emblème)
+**Voir aussi:** [Motif](#motif) · [Icône de l’entreprise](#icône-de-lentreprise)
 
 <!-- anchor: user.workspace.settings.pattern -->
 ### Motif
@@ -7057,27 +7064,32 @@ Vous voulez que votre espace se distingue facilement des autres auxquels une per
 **Voir aussi:** [Couleurs](#couleurs)
 
 <!-- anchor: user.workspace.settings.branding -->
-### Symbole et emblème
+### Icône de l’entreprise
 
 **Public:** Propriétaire · Administrateur·rice avec l'autorisation
 
-Vous voulez une petite marque qui représente l'espace : des lettres sur une couleur, ou votre propre logo.
+Vous voulez que l’on voie d’un coup d’œil de quelle entreprise il s’agit. Chaque entreprise a une seule icône : son image, ou une ou deux lettres sur une couleur, ou, tant que rien n’est choisi, les premières lettres de son nom.
 
-<p><img src="images/user-workspace-settings-colours--branding.fr.b254ff59b.jpg" width="280"></p>
+<p><img src="images/user-workspace-settings-branding.fr.bc048e278.jpg" width="280"></p>
 
 **Étapes**
 
-1. Ouvrez [Couleurs](https://fdittgen-png.github.io/deskilo/#/settings/colours) et allez à **Symbole**.
-2. Saisissez une ou deux **Lettres**, choisissez une couleur et touchez **Enregistrer**.
-3. Sous **Emblème**, touchez **Choisir une image** pour ajouter votre logo. **Retirer** l'enlève.
+1. Ouvrez [Espace](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=business), rubrique **Activité**, et touchez **Icône de l’entreprise**. L’étape **Nom, pays et fuseau horaire** du [guide de mise en place](#configurer-une-entreprise-avec-le-guide-de-configuration-de-lapplication) a la même ligne, et [Couleurs](https://fdittgen-png.github.io/deskilo/#/settings/colours) propose le même choix plus bas.
+2. Pour une image, allez à **Image**, touchez **Choisir une image** et prenez un logo ou une photo.
+3. **Choisir le carré** s’ouvre. Faites glisser l’image ou déplacez-la avec les flèches, et changez la **Taille de l’image**, jusqu’à ce que le carré contienne l’essentiel. Pour un logo large, activez **Montrer l’image entière, avec de l’espace autour**. En dessous, vous voyez l’icône en trois tailles, en **Clair** et en **Sombre**. Touchez **Utiliser cette image**.
+4. Pour des lettres, saisissez-en une ou deux sous **Lettres**, touchez une couleur, puis **Enregistrer**.
+5. **Retirer** enlève l’image ou les lettres. **Terminé** ferme le formulaire.
+
+<p><img src="images/user-workspace-settings-branding-square.fr.bc048e278.jpg" width="280"></p>
 
 **Bon à savoir**
 
-- Les lettres sur une couleur sont uniques pour un espace. Si un autre espace a déjà les mêmes, l'application vous demande de changer la couleur ou les lettres.
-- L'emblème s'affiche sous le nom de l'application dans le menu, et pendant que l'on ouvre cet espace. Il est redessiné à 512 pixels de large au plus, et les détails propres à la photo, comme le lieu de la prise de vue, ne sont pas conservés.
-- L'emblème ne remplace jamais le logo DesKilo.
+- L’image passe avant les lettres, et les lettres passent avant les premières lettres du nom. Vous pouvez choisir les deux : une fois l’image retirée, vos lettres reviennent.
+- L’icône accompagne le nom dans [Mes lieux](https://fdittgen-png.github.io/deskilo/#/me/spaces), là où vous passez d’une entreprise à l’autre, dans les messages, et à côté des réservations, des dates et des cours. Le menu montre aussi l’image sous le nom de l’entreprise. Elle ne remplace jamais le logo DesKilo.
+- Une entreprise est toujours un carré aux coins arrondis, une personne un cercle. L’icône aide à distinguer les entreprises ; elle ne prouve rien sur l’identité d’une entreprise.
+- Deux entreprises n’ont jamais les mêmes lettres sur la même couleur : l’application en demande alors d’autres. Qui ne fait pas partie de l’entreprise ne voit que les premières lettres de son nom. Les détails propres à une photo, comme le lieu de la prise de vue, ne sont pas conservés.
 
-**Voir aussi:** [Couleurs](#couleurs)
+**Voir aussi:** [Couleurs](#couleurs) · [Mes lieux](#moi--votre-journée-et-vos-lieux)
 
 <!-- anchor: user.workspace.settings.desk-transparency -->
 ### Transparence des tables
@@ -7929,6 +7941,7 @@ Vous avez convenu avec un membre d'un prix différent de votre tarif, et vous vo
 
 - Une ligne égale au tarif ne propose rien. Ce qui est convenu aujourd'hui revient sous forme de lignes, avec le tarif à côté. Le nouvel abonnement mensuel figure au-dessus du bouton.
 - L'accord attend sa validation avant de s'appliquer, comme décrit dans [Règles de validation](#règles-de-validation-domaine-par-domaine).
+- Un seul accord vaut pour un mois entier : le dernier confirmé parmi ceux qui avaient commencé au premier jour du mois. Un accord ultérieur prend le relais à partir de son propre premier mois, avec son taux d'occupation ; les mois précédents gardent le leur. Le relevé et la facture d'un mois comptent la même chose.
 - Tant qu'un prix proposé attend, les prix du membre indiquent ce qui a été proposé, depuis quand et **En attente de :** avec les noms. **Retirer** reprend votre propre proposition. Si vous êtes le propriétaire et que personne d'autre ne peut décider, **Décider vous-même** la règle, et c'est enregistré.
 - Une fois actif, le membre le voit sur sa page financière, avec **Qui peut voir ceci**. Les personnes qui peuvent seulement consulter les négociations le voient en **Lecture seule**.
 

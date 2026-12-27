@@ -396,6 +396,7 @@ Sie möchten an einer Stelle sehen, was als Nächstes kommt, was auf Sie wartet 
 - Gehören Sie zu mehreren Betrieben, nennt **Wartet auf Sie** auch jeden Betrieb, in dem etwas auf Sie wartet: wie viel zu entscheiden ist und seit wann. **Öffnen** führt zur Liste dieses Betriebs. Ein Testbetrieb ist so benannt und steht zuletzt.
 - Die Zahl bei einem Ort zählt, was dort auf Sie wartet. Ein Ort, an dem Ihre Anfrage noch offen ist, zeigt **Anfrage gesendet · wartet auf eine Antwort** statt Ihrer Rolle.
 - Ein Ort auf einem anderen Server steht unter dem Namen dieses Servers und öffnet sich auf ihm, mit Ihrem dortigen Konto.
+- Ein Betrieb steht in einem Quadrat mit runden Ecken, eine Person in einem Kreis. Ein Betrieb auf einem anderen Server zeigt nur die ersten Buchstaben seines Namens, nie sein Bild (siehe [Symbol des Betriebs](#symbol-des-betriebs)).
 
 **Siehe auch:** [Ihre Orte ordnen](#ihre-orte-ordnen) · [Profile: ein Konto, mehrere Spaces](#profile-ein-konto-mehrere-spaces)
 
@@ -2919,6 +2920,7 @@ Sie möchten wissen, ob Sie den Tarif des Workspace zahlen oder einen eigens fü
 - „Sie sind im Tarif des Workspace“ bedeutet, dass keine Vereinbarung gilt; Ihre Spalte zeigt einen Strich.
 - Gilt eine Vereinbarung, nennt die Karte den Monat, seit dem sie gilt, und der Tarifwert ist durchgestrichen.
 - Eine für Sie vorgeschlagene Vereinbarung wartet als „wartet auf Bestätigung“ und gilt erst nach der Bestätigung.
+- Eine neue Vereinbarung, die bestätigt ist und später beginnt, wird unter der Tabelle mit ihrem Monat angekündigt. Bis dahin gilt die Vereinbarung dieses Monats.
 - Eine Vereinbarung können Sie hier nicht ändern; eine Administrator:in schlägt sie vor. Siehe [Preisverhandlung](#preisverhandlung).
 
 **Siehe auch:** [Ihre Abrechnung lesen](#ihre-abrechnung-lesen)
@@ -3954,7 +3956,7 @@ Ihr Kunde ist ein verknüpftes Unternehmen, und Ihre Rechnung soll dort ohne Umw
 **Schritte**
 
 1. Bereiten Sie die Rechnung oder die Gutschrift wie immer vor, bis zum letzten Schritt vor dem Ausstellen.
-2. Sehen Sie sich die angekreuzte Zeile **Geht direkt an** mit dem Namen des Unternehmens an. Lassen Sie das Kreuz stehen, um die Rechnung zuzustellen; nehmen Sie es weg, um sie selbst zu senden.
+2. Sehen Sie sich die angekreuzte Zeile **Geht direkt an** mit dem Namen des Unternehmens an. Lassen Sie das Kreuz stehen, um die Rechnung zuzustellen; nehmen Sie es weg, um sie selbst zu senden. Ist der Kunde mit mehreren Unternehmen verknüpft, fragt die App stattdessen **An welchen Betrieb geht sie?** und nennt jedes: Wählen Sie eines oder **An keinen davon**.
 3. Stellen Sie die Rechnung aus. Sie wird gleich danach zugestellt, und die App sagt **Zugestellt an** mit dem Namen des Unternehmens.
 4. Öffnen Sie die Rechnung später, um zu sehen, wo sie steht: **Zugestellt an** mit Namen und Tag, oder **Nicht zugestellt** mit **Erneut senden**.
 
@@ -3963,9 +3965,12 @@ Ihr Kunde ist ein verknüpftes Unternehmen, und Ihre Rechnung soll dort ohne Umw
 - **Nicht zugestellt.** Die Rechnung ist ausgestellt und bleibt, wie sie ist; nur der Weg zum anderen Unternehmen hat nicht geklappt, oder das Kreuz wurde weggenommen. **Erneut senden** stellt sie zu; so oft Sie auch senden, das andere Unternehmen hat sie einmal.
 - **Dort werden keine Rechnungen angenommen.** Führt das andere Unternehmen seine Einkäufe nicht in DesKilo, sagt die App, dass es hier keine Rechnungen annimmt. Senden Sie das PDF wie bisher.
 - **Eine ältere Rechnung.** Eine Rechnung, die vor der Bestätigung der Verknüpfung ausgestellt wurde, wird nicht von selbst gesendet. Öffnen Sie sie, wählen Sie **Mehr** und dann den Eintrag, der sie an das Unternehmen sendet.
+- **Mehrere verknüpfte Unternehmen.** Die App wählt keines für Sie. Ohne Antwort wird die Rechnung ausgestellt, geht nirgendwohin, und die App sagt **Nicht zugestellt: Auf der Rechnung wählen, an welchen Betrieb sie geht**. Öffnen Sie die Rechnung und wählen Sie **An … senden** mit dem Namen des Unternehmens; für jedes gibt es eine Schaltfläche. Das geht auch nach **An keinen davon**. Hat ein Unternehmen die Rechnung, geht sie an kein anderes.
+- **Die Gutschrift folgt ihrer Rechnung.** Sie geht an das Unternehmen, das die Rechnung hat, und die App fragt nicht noch einmal.
+- **Wenn die Verknüpfung beendet ist.** Das Unternehmen behält die Rechnung, die es hat. Eine Gutschrift dazu sagt **Geht nicht an …: Die Verknüpfung ist beendet**, mit dem Namen des Unternehmens, und geht an kein anderes. Senden Sie sie als PDF.
 - **Mehrere Rechnungen auf einmal.** Jeder Kunde hat seine eigene Zeile, und die Rechnungen werden nacheinander zugestellt. Nicht zugestellte werden genannt.
 - Sie sehen, dass die Rechnung zugestellt wurde, und sonst nichts: Ob das andere Unternehmen sie gelesen, genehmigt oder bezahlt hat, sagt es Ihnen selbst.
-- Die Zeile fehlt, solange die Verknüpfung auf ihre Antwort wartet, und bei einem Kunden, der mit mehr als einem Unternehmen verknüpft ist. Eine stornierte Rechnung kann nicht gesendet werden.
+- Die Zeile fehlt, solange die Verknüpfung auf ihre Antwort wartet. Eine stornierte Rechnung kann nicht gesendet werden.
 
 **Siehe auch:** [Mit einem verknüpften Unternehmen arbeiten](#mit-einem-verknüpften-unternehmen-arbeiten) · [Eine Kundenrechnung ohne Monat](#eine-kundenrechnung-ohne-monat) · [Eine Rechnung eines verknüpften Unternehmens](#eine-rechnung-eines-verknüpften-unternehmens)
 
@@ -4300,6 +4305,7 @@ Die beiden Betriebe sind gegenseitig verknüpft: Einer ist der Kunde, der andere
 - **Wenn es zurückkommt.** Ein Angebot ändern Sie und senden zuerst seine neue Fassung. Ein Auftrag oder eine Bestellung kann mit **Erneut senden** auch unverändert noch einmal gehen.
 - **Ein Artikel, mehrere Größen.** Hat der Lieferant für jede Größe einen Code und keinen für den Artikel, nennt Ihre Bestellung keinen Code. Die Position bittet Sie dann, im Text die gewünschte Größe anzugeben; sind Sie der Lieferant, wartet eine Position, deren Artikel mehrere Größen hat, in Ihrem Entwurf, bis Sie eine gewählt haben.
 - **Nettobeträge.** Alle Beträge sind netto; Ihre eigene Umsatzsteuer steht in Ihrem eigenen Dokument. Eine Position, deren Summe sich nicht aus einem Preis in ganzen Cent ergibt, lässt sich nicht senden: Die App nennt die Position, und nichts wird gesendet.
+- **Ein echter Betrieb und ein Testbetrieb** tauschen nichts aus, in keiner Richtung: kein Angebot und keine Bestellung. Die App sagt **Ein echter Betrieb und ein Testbetrieb tauschen keine Bestellungen aus.**
 - **Endet die Verknüpfung,** bleiben die Dokumente beider Betriebe, wie sie sind. Was noch wartete, kann nicht mehr angenommen werden.
 
 **Siehe auch:** [Von verbundenen Betrieben gesendet](#von-verbundenen-betrieben-gesendet) · [Mit einem verknüpften Unternehmen arbeiten](#mit-einem-verknüpften-unternehmen-arbeiten) · [Angebote](#angebote)
@@ -5881,6 +5887,7 @@ Sie führen ein Studio, eine Praxis oder einen Salon statt eines Coworking-Space
 - **Laden** ist für einen Betrieb, der Ware einkauft, lagert und verkauft. Er lässt die Platzbuchung aus und schlägt das Lager vor (Wareneingang, Ausbuchen, Chargen nach Datum, Meldebestände), Leistungen als Katalog, Einkäufe und Bestellungen. Außerdem wählen Sie die **Art des Ladens** – Lebensmittelgeschäft, Bäckerei, Metzgerei, Blumenladen, Späti, Großhandel oder anderer Laden: Sie ändert Wörter und Beispiele, nie das Verhalten der App. Wenn Sie nach Gewicht verkaufen, schalten Sie in den Lagereinstellungen **Ware wird nach Gewicht verkauft** ein; ein neuer Artikel wird dann in Kilogramm vorgeschlagen. Die Kasse (**Kassenbelege**, **Kassensitzungen und Tagesabschluss**) wird jedem Laden vorgeschlagen und in Frankreich, Deutschland und Spanien eingeschaltet, den Ländern, für die die App eine Kasse hat; RFID-Tags werden angeboten, nie vorgeschlagen.
 - **Verein** ist für einen Klub, einen Verein oder eine Genossenschaft. Orte bleiben ausgeschaltet; vorgeschlagen werden ein Beitrag je Mitglied, Rechnungen, Einkäufe, Nachrichten, Dokumente und Ereignisse. Eine Ausgabe oder eine Zahlung wartet auf eine Entscheidung; wer allein ist, entscheidet allein.
 - Me nennt die Art, die jedes Ihrer Geschäfte gewählt hat, neben Land und Währung.
+- Derselbe Abschnitt hat die Zeile **Symbol des Betriebs**, ein Bild oder Buchstaben neben seinem Namen: siehe [Symbol des Betriebs](#symbol-des-betriebs).
 
 **Siehe auch:** [Funktionen](#ganze-prozesse-ein--oder-ausschalten)
 
@@ -7033,7 +7040,7 @@ Sie möchten, dass die App Ihre Farbe trägt. Wählen Sie eine, und die App leit
 - Unter **Raumfarben** können Sie bis zu acht eigene Farben für die Räume auf dem Plan hinzufügen.
 - Das DesKilo-Zeichen, die Farben der Platzzustände und das Band, das sagt, ob ein Space echt oder ein Test ist, werden nie umgestaltet.
 
-**Siehe auch:** [Muster](#muster) · [Symbol und Emblem](#symbol-und-emblem)
+**Siehe auch:** [Muster](#muster) · [Symbol des Betriebs](#symbol-des-betriebs)
 
 <!-- anchor: user.workspace.settings.pattern -->
 ### Muster
@@ -7057,27 +7064,32 @@ Sie möchten, dass sich Ihr Space leicht von den anderen unterscheiden lässt, d
 **Siehe auch:** [Farben](#farben)
 
 <!-- anchor: user.workspace.settings.branding -->
-### Symbol und Emblem
+### Symbol des Betriebs
 
 **Zielgruppe:** Inhaber · Administrator:in mit Berechtigung
 
-Sie möchten ein kleines Zeichen, das für den Space steht: Buchstaben auf einer Farbe oder Ihr eigenes Logo.
+Sie möchten, dass man auf einen Blick sieht, welcher Betrieb gemeint ist. Jeder Betrieb hat ein einziges Symbol: sein Bild, oder ein bis zwei Buchstaben auf einer Farbe, oder, solange nichts gewählt ist, die ersten Buchstaben seines Namens.
 
-<p><img src="images/user-workspace-settings-colours--branding.de.b254ff59b.jpg" width="280"></p>
+<p><img src="images/user-workspace-settings-branding.de.bc048e278.jpg" width="280"></p>
 
 **Schritte**
 
-1. Öffnen Sie [Farben](https://fdittgen-png.github.io/deskilo/#/settings/colours) und gehen Sie zu **Symbol**.
-2. Geben Sie ein oder zwei **Buchstaben** ein, wählen Sie eine Farbe und tippen Sie auf **Speichern**.
-3. Tippen Sie unter **Emblem** auf **Bild auswählen**, um Ihr Logo hinzuzufügen. **Entfernen** nimmt es weg.
+1. Öffnen Sie [Workspace](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=business), Abschnitt **Betrieb**, und tippen Sie auf **Symbol des Betriebs**. Der Schritt **Name, Land und Zeitzone** des [Einrichtungsleitfadens](#ein-unternehmen-mit-der-einrichtungsführung-der-app-einrichten) hat dieselbe Zeile, und [Farben](https://fdittgen-png.github.io/deskilo/#/settings/colours) hat dieselbe Auswahl weiter unten.
+2. Für ein Bild gehen Sie zu **Bild**, tippen auf **Bild auswählen** und nehmen ein Logo oder ein Foto.
+3. **Quadrat festlegen** öffnet sich. Ziehen Sie das Bild oder bewegen Sie es mit den Pfeiltasten und ändern Sie die **Größe des Bildes**, bis das Quadrat das Wichtige zeigt. Für ein breites Logo schalten Sie **Ganzes Bild zeigen, mit Rand daneben** ein. Darunter sehen Sie das Symbol in drei Größen, **Hell** und **Dunkel**. Tippen Sie auf **Dieses Bild verwenden**.
+4. Für Buchstaben geben Sie unter **Buchstaben** einen oder zwei ein, tippen auf eine Farbe und dann auf **Speichern**.
+5. **Entfernen** nimmt das Bild oder die Buchstaben wieder weg. **Fertig** schließt das Formular.
+
+<p><img src="images/user-workspace-settings-branding-square.de.bc048e278.jpg" width="280"></p>
 
 **Gut zu wissen**
 
-- Buchstaben auf einer Farbe sind in einem Workspace einmalig. Hat ein anderer Space schon dieselben, bittet die App Sie, die Farbe oder die Buchstaben zu ändern.
-- Das Emblem steht im Menü unter dem Namen der App und während jemand diesen Space öffnet. Es wird höchstens 512 Pixel breit neu gezeichnet, und die eigenen Angaben des Fotos, etwa wo es aufgenommen wurde, werden nicht behalten.
-- Das Emblem ersetzt nie das DesKilo-Logo.
+- Das Bild geht den Buchstaben vor, und die Buchstaben gehen den ersten Buchstaben des Namens vor. Sie können beides wählen: Ist das Bild entfernt, sind Ihre Buchstaben wieder da.
+- Das Symbol steht neben dem Namen in [Meine Orte](https://fdittgen-png.github.io/deskilo/#/me/spaces), dort, wo Sie von einem Betrieb zum anderen wechseln, in Nachrichten und bei Buchungen, Terminen und Kursen. Das Menü zeigt das Bild auch unter dem Namen des Betriebs. Es ersetzt nie das DesKilo-Logo.
+- Ein Betrieb ist immer ein Quadrat mit runden Ecken, eine Person ein Kreis. Das Symbol hilft, Betriebe auseinanderzuhalten; es beweist nichts darüber, wer ein Betrieb ist.
+- Zwei Betriebe haben nie dieselben Buchstaben auf derselben Farbe: Die App bittet dann um andere. Wer nicht zum Betrieb gehört, sieht nur die ersten Buchstaben seines Namens. Die eigenen Angaben eines Fotos, etwa wo es aufgenommen wurde, werden nicht behalten.
 
-**Siehe auch:** [Farben](#farben)
+**Siehe auch:** [Farben](#farben) · [Meine Orte](#ich-ihr-tag-und-ihre-orte)
 
 <!-- anchor: user.workspace.settings.desk-transparency -->
 ### Tisch-Transparenz
@@ -7929,6 +7941,7 @@ Sie haben mit einem Mitglied einen Preis vereinbart, der von Ihrem Tarif abweich
 
 - Eine Zeile, die dem Tarif gleicht, schlägt nichts vor. Was heute vereinbart ist, erscheint wieder als Zeilen, mit dem Tarif daneben. Der neue Monatsbeitrag steht über der Schaltfläche.
 - Die Vereinbarung wartet auf die Validierung, bevor sie gilt, wie unter [Validierungsregeln](#validierungsregeln-bereich-für-bereich) beschrieben.
+- Für einen ganzen Monat gilt eine Vereinbarung: die zuletzt bestätigte unter denen, die am Ersten des Monats schon begonnen hatten. Eine spätere Vereinbarung gilt ab ihrem eigenen ersten Monat, mit ihrem Belegungsanteil; die Monate davor behalten ihre. Abrechnung und Rechnung eines Monats berechnen dasselbe.
 - Solange ein vorgeschlagener Preis wartet, nennen die Preise des Mitglieds, was vorgeschlagen wurde, seit wann und **Wartet auf:** mit den Namen. **Zurückziehen** nimmt Ihren eigenen Vorschlag zurück. Sind Sie Inhaber und kann sonst niemand entscheiden, erledigt ihn **Selbst entscheiden**, und das wird festgehalten.
 - Sobald sie aktiv ist, sieht das Mitglied sie auf seiner Finanzseite, mit **Wer das sehen kann**. Personen, die Verhandlungen nur ansehen dürfen, sehen sie als **Nur lesen**.
 

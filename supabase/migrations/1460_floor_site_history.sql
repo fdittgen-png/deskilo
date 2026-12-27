@@ -620,4 +620,4 @@ revoke execute on function public.lease_floor_moved() from public, anon, authent
 
 notify pgrst, 'reload schema';
 
-select public.set_deskilo_schema_version(1458);
+select public.set_deskilo_schema_version(1460);

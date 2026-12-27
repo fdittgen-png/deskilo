@@ -162,7 +162,14 @@ if [ "${PREVIEW_AGAIN:-0}" != 1 ] && since=$(python3 "$T/since_green.py" "$INT" 
 fi
 br="lane/pv-$(git branch --show-current 2>/dev/null | tr '/' '-' | cut -c1-40)-${sha:0:7}"
 git push -q -f origin "HEAD:refs/heads/$br" || { echo "preview: push to $br failed" >&2; exit 2; }
-gh workflow run lint-preview.yml --ref "$br" -f picks="$(echo $areas)" -f parts="$parts" -f crosscut="$cross" >/dev/null \
+# 27 Dec: GitHub refuses an input of over 65,535 characters, which an app-wide item reaches with 2,400 names (HTTP 422). Then
+# folders go instead of the files in them: everything picked still runs. Files of test/tool stay names (one is left out above).
+picks=$(echo $areas)
+for depth in 3 2; do
+  [ ${#picks} -gt 60000 ] || break
+  picks=$(tr ' ' '\n' <<< "$picks" | awk -F/ -v d=$depth '/^test\/tool\// || NF <= d {print; next} {p=$1; for (i=2; i<=d; i++) p=p "/" $i; print p}' | sort -u | tr '\n' ' ')
+done
+gh workflow run lint-preview.yml --ref "$br" -f picks="$picks" -f parts="$parts" -f crosscut="$cross" >/dev/null \
   || { echo "preview: the dispatch failed" >&2; exit 2; }
 # 24 Dec: one item stopped four journeys, and only the walk of the batch said so, hours after the merge.
 walk=$(python3 "$T/walk_picks.py" "$mb" "$sha" 2>/dev/null | cut -f1 | tr '\n' ' '); walk=${walk% }; walked=""

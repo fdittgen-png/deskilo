@@ -7,6 +7,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../core/l10n/context_l10n.dart';
 import '../../core/theme/app_spacing.dart';
+import '../../core/ui/business_icon.dart';
 import '../../features/profile/presentation/widgets/personal_avatar.dart';
 import '../../features/workspace/domain/workspace.dart';
 import '../../features/workspace/presentation/widgets/brand_swatch.dart';
@@ -104,7 +105,8 @@ class SpaceChip extends ConsumerWidget {
                 SizedBox.square(
                   key: const ValueKey('space-chip-brand'),
                   dimension: _ringSide,
-                  child: ClipOval(
+                  child: ClipRRect(
+                    borderRadius: BusinessIcon.cornersOf(_ringSide),
                     child: BrandSwatch(
                       color: brand.color,
                       pattern: brand.pattern,
