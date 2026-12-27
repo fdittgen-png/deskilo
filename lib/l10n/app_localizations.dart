@@ -18583,7 +18583,7 @@ abstract class AppLocalizations {
   /// Reason over rows left out with a code this app does not know
   ///
   /// In en, this message translates to:
-  /// **'This did not arrive:'**
+  /// **'This did not arrive.'**
   String get configurationLeftOther;
 
   /// Reason over the rows left out

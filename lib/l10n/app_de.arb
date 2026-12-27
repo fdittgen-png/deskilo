@@ -6252,7 +6252,7 @@
   "configurationLeftFeature": "Dieses Unternehmen nutzt nicht, wozu das gehört, deshalb ist es nicht angekommen:",
   "configurationLeftKeptHere": "Das hat dieses Unternehmen selbst angegeben, und es behält es:",
   "configurationLeftNotCarried": "Eine Konfiguration trägt das nicht, deshalb bleibt es, wie es ist:",
-  "configurationLeftOther": "Das ist nicht angekommen:",
+  "configurationLeftOther": "Das ist nicht angekommen.",
   "configurationLeftPermission": "Das dürfen Sie nicht ändern, deshalb bleibt es, wie es ist:",
   "configurationLeftPrice": "Die Konfiguration nennt keinen Preis; geben Sie hier einen an:",
   "configurationLeftUnknownHere": "Hier nicht bekannt, deshalb nicht angekommen:",

@@ -7067,7 +7067,7 @@ Sie möchten eine Datei mit Etagenplan und Einstellungen, als Sicherung, zur Wie
 **Gut zu wissen**
 
 - Sie enthält Einstellungen und den Etagenplan. Nie enthält sie Mitglieder, Buchungen oder Geldangaben, auch nicht den Einladungscode oder Zahlungszugangsdaten.
-- Ist **Konfiguration in der Raumdatei** an, enthält die Datei auch Tarife, Umsatzsteuersätze, Regeln, Rollen und mehr.
+- Ist **Konfiguration in der Raumdatei** an, enthält die Datei auch Tarife, Umsatzsteuersätze, Regeln, Rollen, Ihre eigenen Einheiten, Ihre Aktivitäten, Leistungen und Mehrfachkarten und die Kursräume. Eine Lehrkraft, ein Kunde, eine verkaufte Karte und ein Zähler reisen nie mit, und ein Preis behält seine Währung: Ein Raum, der in einer anderen rechnet, gibt eigene an.
 - Die Datei wird auf Ihrem Gerät gespeichert.
 
 **Siehe auch:** [Den Space importieren (XML)](help:user.workspace.export.space-import)
@@ -7087,6 +7087,7 @@ Sie möchten eine exportierte Datei auf einen Space anwenden.
 **Gut zu wissen**
 
 - Sie ersetzt den aktuellen Etagenplan und überschreibt die Einstellungen. Das lässt sich nicht rückgängig machen.
+- Was dieser Raum unter demselben Namen hat, bleibt, wie es ist, ebenso was hier geändert wurde. Danach nennt **Nicht übernommen** jede Zeile, die nicht angekommen ist, und den Grund, mit **Einrichten** neben dem, was Sie hier ergänzen. Eine Vorlage, die auf einen Raum angewendet wird, antwortet genauso und nennt unter **Hier noch zu tun** die Kurse, denen noch eine Lehrkraft fehlt.
 - Sobald ein Space Buchungen hat, wird nur die Konfiguration angewendet. Der Etagenplan bleibt erhalten, und die App sagt es.
 - Eine Datei, die nicht lesbar oder nicht von DesKilo ist, wird mit einer klaren Meldung abgelehnt.
 - Enthält die Datei eine Konfiguration und ist **Konfiguration in der Raumdatei** in diesem Space ausgeschaltet, fragt die App zuerst: **Aktivieren und übernehmen** wendet sie an, **Ohne Konfiguration importieren** importiert den Rest, und die Vorschau zeigt dann „Konfiguration: nicht übernommen.“ Nur wer die Konfiguration ändern darf, bekommt das Einschalten angeboten.

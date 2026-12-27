@@ -21,7 +21,7 @@
   "configurationLeftPermission": "No puede cambiar esto, por eso queda como está:",
   "configurationLeftValue": "El valor no se admite aquí, por eso queda como está:",
   "configurationLeftNotCarried": "Una configuración no lleva esto, por eso queda como está:",
-  "configurationLeftOther": "Esto no llegó:",
+  "configurationLeftOther": "Esto no llegó.",
   "configurationNamesAPerson": "{part}, {field}: un texto nombra a una persona o contiene una dirección, un número o una cuenta. Quítelo allí y guarde de nuevo.",
   "configurationNamesAPersonHere": "{field}: este texto nombra a una persona o contiene una dirección, un número o una cuenta. Quítelo arriba y guarde de nuevo.",
   "localSlotClassTeacher": "Quién enseña: {names}",

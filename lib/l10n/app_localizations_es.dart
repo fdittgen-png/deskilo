@@ -12542,7 +12542,7 @@ class AppLocalizationsEs extends AppLocalizations {
       'Una configuración no lleva esto, por eso queda como está:';
 
   @override
-  String get configurationLeftOther => 'Esto no llegó:';
+  String get configurationLeftOther => 'Esto no llegó.';
 
   @override
   String get configurationLeftPermission =>

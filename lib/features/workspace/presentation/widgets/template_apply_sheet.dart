@@ -199,7 +199,7 @@ class _TemplateApplySheetState extends ConsumerState<TemplateApplySheet> {
       reason: whole ? l10n.libraryReasonFeeSchedule : (g.notes.isEmpty ? reasonText(l10n, g.reason) : null),
       notes: [
         for (final n in g.notes)
-          if (!whole || n.reason != TemplateRowReason.other) configurationRowSentence(l10n, n),
+          if (!whole || n.reason != TemplateRowReason.unknown) configurationRowSentence(l10n, n),
       ],
       enabled: g.selectable && !_busy,
       value: g.selectable ? selected.contains(g.wire) : null,

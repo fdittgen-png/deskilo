@@ -12465,7 +12465,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'A configuration does not carry this, so it stays as it is:';
 
   @override
-  String get configurationLeftOther => 'This did not arrive:';
+  String get configurationLeftOther => 'This did not arrive.';
 
   @override
   String get configurationLeftPermission =>

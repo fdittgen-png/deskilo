@@ -92,16 +92,16 @@ enum TemplateRowReason {
   keptHere('kept_here'),
 
   /// A reason a newer server gives, or one that is about more than the row.
-  other('');
+  unknown('');
 
   const TemplateRowReason(this.wire);
 
   /// The reason the server sends.
   final String wire;
 
-  /// [raw] as this app reads it; one it does not know is [other].
+  /// [raw] as this app reads it; one it does not know is [unknown].
   static TemplateRowReason fromWire(String? raw) =>
-      values.firstWhere((r) => r != other && r.wire == raw, orElse: () => other);
+      values.firstWhere((r) => r != unknown && r.wire == raw, orElse: () => unknown);
 }
 
 /// One row that does not simply arrive: its part and name, why, and for a change made here the fields that stay.
@@ -147,7 +147,7 @@ class TemplateGroupPreview {
   final Map<String, bool> featureChanges;
 
   /// Whether all that needs a look is rows that stay as they are here: applying the rest harms none of them.
-  bool get _onlyStays => notes.isNotEmpty && notes.every((n) => n.reason != TemplateRowReason.other);
+  bool get _onlyStays => notes.isNotEmpty && notes.every((n) => n.reason != TemplateRowReason.unknown);
 
   /// Offered for selection at all.
   bool get selectable =>
@@ -218,16 +218,7 @@ class TemplatePreview {
       wire: g.stringOr('group'),
       state: TemplateGroupState.fromWire(g.stringOrNull('state')),
       itemCount: g.list('items').where((i) => !_staysWhole(i)).length,
-      notes: [
-        for (final i in g.list('items'))
-          if (i is Map && i['attention'] == true)
-            (
-              entity: '${i['entity'] ?? ''}',
-              name: '${i['key'] ?? ''}',
-              reason: TemplateRowReason.fromWire(i['reason'] is String ? i['reason'] as String : null),
-              fields: [if (i['fields'] is List) for (final f in i['fields'] as List) '$f'],
-            ),
-      ],
+      notes: [for (final i in g.list('items')) ?_noteOf(i)],
       reason: g.stringOrNull('reason'),
       customized: g.boolOr('customized', fallback: false),
       featureChanges: featureChangesOf(items is List ? items : null),
@@ -235,12 +226,26 @@ class TemplatePreview {
   }
 }
 
+/// What [item] says about a row that asks for a look; null for one that simply arrives.
+TemplateRowNote? _noteOf(Object? item) {
+  if (item is! Map) return null;
+  final r = JsonReader.of(item, context: 'template_preview_item');
+  if (!r.boolOr('attention', fallback: false)) return null;
+  return (
+    entity: r.stringOr('entity'),
+    name: r.stringOr('key'),
+    reason: TemplateRowReason.fromWire(r.stringOrNull('reason')),
+    fields: [for (final f in r.list('fields')) '$f'],
+  );
+}
+
 /// Whether [item] only says that a row stays: its reason is one of a row that is kept, and nothing of it changes.
-bool _staysWhole(Object? item) =>
-    item is Map &&
-    item['attention'] == true &&
-    TemplateRowReason.fromWire(item['reason'] is String ? item['reason'] as String : null) != TemplateRowReason.other &&
-    jsonEncode(item['before']) == jsonEncode(item['after']);
+bool _staysWhole(Object? item) {
+  final note = _noteOf(item);
+  if (item is! Map || note == null || note.reason == TemplateRowReason.unknown) return false;
+  final json = JsonReader.of(item, context: 'template_preview_item').json;
+  return jsonEncode(json['before']) == jsonEncode(json['after']);
+}
 
 /// The flips a group's items announce for `feature_flags`, or nothing.
 ///

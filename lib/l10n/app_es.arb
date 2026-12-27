@@ -6252,7 +6252,7 @@
   "configurationLeftFeature": "Este negocio no usa la función a la que pertenece, por eso no llegó:",
   "configurationLeftKeptHere": "Este negocio lo indicó y lo conserva:",
   "configurationLeftNotCarried": "Una configuración no lleva esto, por eso queda como está:",
-  "configurationLeftOther": "Esto no llegó:",
+  "configurationLeftOther": "Esto no llegó.",
   "configurationLeftPermission": "No puede cambiar esto, por eso queda como está:",
   "configurationLeftPrice": "La configuración no indica precio; ponga uno aquí:",
   "configurationLeftUnknownHere": "No se conoce aquí, por eso no llegó:",

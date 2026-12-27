@@ -12564,7 +12564,7 @@ class AppLocalizationsIt extends AppLocalizations {
       'Una configurazione non porta questo, quindi resta com\'è:';
 
   @override
-  String get configurationLeftOther => 'Questo non è arrivato:';
+  String get configurationLeftOther => 'Questo non è arrivato.';
 
   @override
   String get configurationLeftPermission =>

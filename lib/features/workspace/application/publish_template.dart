@@ -41,7 +41,7 @@ bool isInvitationTextRefusal(Object error) =>
     if (r.stringOrNull('reason') != 'names_a_person' || where.length != 2) return null;
     return (table: where.first, field: where.last);
   } on FormatException {
-    // a detail that is not our JSON is no hint: the general words stand
+    // trace-exempt: a detail that is not our JSON is no hint, and the failure itself is told by the caller
     return null;
   }
 }

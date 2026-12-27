@@ -2,6 +2,7 @@
 //
 // The words for the rows of a saved configuration: what a part, a row and a field are called, and why a row did not
 // arrive or stays as it is. Read by the preview, by the answer after it and by the save.
+import '../../../core/failure/problem_report.dart';
 import '../../../core/navigation/routes.dart';
 import '../../../l10n/app_localizations.dart';
 import '../domain/configuration_refusal.dart';
@@ -48,7 +49,7 @@ String configurationRowSentence(AppLocalizations l10n, TemplateRowNote note) {
       {for (final f in note.fields) configurationFieldName(l10n, f)}.join(', '),
     ),
     TemplateRowReason.keptHere => l10n.configurationRowKeptHere(part),
-    TemplateRowReason.other => l10n.configurationRowOther(part, name),
+    TemplateRowReason.unknown => l10n.configurationRowOther(part, name),
   };
 }
 
@@ -66,7 +67,7 @@ String configurationReasonTitle(AppLocalizations l10n, ConfigurationRefusalCode 
   ConfigurationRefusalCode.permission => l10n.configurationLeftPermission,
   ConfigurationRefusalCode.value => l10n.configurationLeftValue,
   ConfigurationRefusalCode.notCarried => l10n.configurationLeftNotCarried,
-  ConfigurationRefusalCode.other => l10n.configurationLeftOther,
+  ConfigurationRefusalCode.unknown => causeUnknown(l10n, l10n.configurationLeftOther),
 };
 
 /// Where the rows of the part [entity] left out for [code] are completed; null where nothing is to be done.

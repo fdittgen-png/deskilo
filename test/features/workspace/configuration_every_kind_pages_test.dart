@@ -2,6 +2,7 @@
 //
 // The pages of a saved configuration say, row by row, what arrives and what does not: before it is applied, after it,
 // and when a save is refused because a text names a person.
+import 'package:deskilo/core/codes/dk_code.dart';
 import 'package:deskilo/core/demo/data/demo_configuration_fence.dart';
 import 'package:deskilo/core/demo/data/local_setup_repository.dart';
 import 'package:deskilo/core/navigation/routes.dart';
@@ -111,7 +112,7 @@ class _RefusingSave extends FakeWorkspaceRepository {
     String? requestId,
   }) async => throw PostgrestException(
     message: 'a text of services names a person',
-    code: 'DKG11',
+    code: DkCode.dkg11,
     details: '{"field": "$field", "reason": "names_a_person"}',
   );
 }

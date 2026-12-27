@@ -3,6 +3,7 @@
 // What a configuration applied to this business left out, and why. The server names each part or row it left out
 // (`refused`: entity, code, and the name, the field or the two currencies); a person reads one group per reason, with
 // the names.
+import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show JsonReader;
 
 /// Why a part or a row was left out.
 enum ConfigurationRefusalCode {
@@ -46,16 +47,16 @@ enum ConfigurationRefusalCode {
   notCarried('not_carried'),
 
   /// A code of a newer server: told in one general sentence.
-  other('');
+  unknown('');
 
   const ConfigurationRefusalCode(this.wire);
 
   /// The code the server sends.
   final String wire;
 
-  /// [wire] as this app reads it; one it does not know is [other], so nothing the server left out is lost.
-  static ConfigurationRefusalCode parse(Object? wire) =>
-      values.firstWhere((c) => c != other && c.wire == wire, orElse: () => other);
+  /// [wire] as this app reads it; one it does not know is [unknown], so nothing the server left out is lost.
+  static ConfigurationRefusalCode parse(String? wire) =>
+      values.firstWhere((c) => c != unknown && c.wire == wire, orElse: () => unknown);
 }
 
 /// One part or row the import left out: [source] is the configuration's currency or country and [target] this
@@ -80,19 +81,24 @@ class ConfigurationRefusal {
   /// Whether it says which two currencies or countries differ, which has a sentence of its own.
   bool get statesBothSides => source.isNotEmpty && target.isNotEmpty;
 
+  /// One entry of the server's list.
+  factory ConfigurationRefusal._fromJson(Map<Object?, Object?> json) {
+    final r = JsonReader.of(json, context: 'configuration_refusal');
+    return ConfigurationRefusal(
+      entity: r.stringOr('entity'),
+      code: ConfigurationRefusalCode.parse(r.stringOrNull('code')),
+      source: r.stringOr('source'),
+      target: r.stringOr('target'),
+      name: r.stringOr('name'),
+      field: r.stringOr('field'),
+    );
+  }
+
   /// The `refused` list of an import's or a template apply's answer; an answer without one refused nothing.
   static List<ConfigurationRefusal> listFrom(Object? result) => [
-    if (result is Map && result['refused'] is List)
-      for (final e in result['refused'] as List)
-        if (e is Map)
-          ConfigurationRefusal(
-            entity: '${e['entity'] ?? ''}',
-            code: ConfigurationRefusalCode.parse(e['code']),
-            source: '${e['source'] ?? ''}',
-            target: '${e['target'] ?? ''}',
-            name: '${e['name'] ?? ''}',
-            field: '${e['field'] ?? ''}',
-          ),
+    if (result is Map)
+      for (final e in JsonReader.of(result, context: 'configuration_refusals').list('refused'))
+        if (e is Map) ConfigurationRefusal._fromJson(e),
   ];
 
   /// [all] by reason, in the order the reasons first appear.

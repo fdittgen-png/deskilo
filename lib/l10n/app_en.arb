@@ -16490,7 +16490,7 @@
   "@configurationLeftNotCarried": {
     "description": "Reason over the rows left out"
   },
-  "configurationLeftOther": "This did not arrive:",
+  "configurationLeftOther": "This did not arrive.",
   "@configurationLeftOther": {
     "description": "Reason over rows left out with a code this app does not know"
   },

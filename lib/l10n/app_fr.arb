@@ -6252,7 +6252,7 @@
   "configurationLeftFeature": "Cette entreprise n'utilise pas la fonction concernée, donc ce n'est pas arrivé :",
   "configurationLeftKeptHere": "Cette entreprise l'a indiqué elle-même, et le garde :",
   "configurationLeftNotCarried": "Une configuration ne transporte pas ceci, donc cela reste tel quel :",
-  "configurationLeftOther": "Ceci n'est pas arrivé :",
+  "configurationLeftOther": "Ceci n'est pas arrivé.",
   "configurationLeftPermission": "Vous ne pouvez pas modifier ceci, donc cela reste tel quel :",
   "configurationLeftPrice": "La configuration n'indique pas de prix ; donnez-en un ici :",
   "configurationLeftUnknownHere": "Inconnu ici, donc pas arrivé :",

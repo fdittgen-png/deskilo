@@ -6252,7 +6252,7 @@
   "configurationLeftFeature": "Questa attività non usa la funzione a cui appartiene, quindi non è arrivato:",
   "configurationLeftKeptHere": "Questa attività lo ha indicato e lo mantiene:",
   "configurationLeftNotCarried": "Una configurazione non porta questo, quindi resta com'è:",
-  "configurationLeftOther": "Questo non è arrivato:",
+  "configurationLeftOther": "Questo non è arrivato.",
   "configurationLeftPermission": "Non può modificare questo, quindi resta com'è:",
   "configurationLeftPrice": "La configurazione non indica un prezzo; ne indichi uno qui:",
   "configurationLeftUnknownHere": "Non conosciuto qui, quindi non è arrivato:",

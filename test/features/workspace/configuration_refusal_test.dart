@@ -32,7 +32,7 @@ void main() {
       expect(ConfigurationRefusal.byReason(all).keys, [
         ConfigurationRefusalCode.currency,
         ConfigurationRefusalCode.country,
-        ConfigurationRefusalCode.other,
+        ConfigurationRefusalCode.unknown,
       ]);
       expect(
         ConfigurationRefusal.listFrom({'workspace': <String, Object?>{}}),
