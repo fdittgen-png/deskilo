@@ -43,9 +43,37 @@ Override employmentFromDemo({required String currency, required String longEmplo
   );
 });
 
+/// The employment of the Demo, which also tells the Demo itself who is employed: a rule asks that whoever looks, as the
+/// server's rules do, while a person reads no more than they may.
+class DemoEmployment extends InMemoryEmploymentRepository {
+  DemoEmployment({
+    required super.now,
+    required super.today,
+    required super.currencyOf,
+    required super.author,
+    required super.ibanProblem,
+    required super.reach,
+  });
+
+  /// Whether a rule asks at this moment and not a person.
+  bool _ruleAsks = false;
+
+  @override
+  EmploymentReach Function(String memberId) get reach => _ruleAsks ? (_) => EmploymentReach.whole : super.reach;
+
+  /// Everybody who has or had terms or an account in the business, by id.
+  Future<Set<String>> employees(String workspaceId) async {
+    _ruleAsks = true;
+    // the list is whole when the call returns, before its answer is waited for: no person's read comes in between
+    final read = all(workspaceId);
+    _ruleAsks = false;
+    return {for (final employment in await read) employment.memberId};
+  }
+}
+
 /// The seeded employment, its days counted from [today].
 @visibleForTesting
-InMemoryEmploymentRepository demoEmployment({
+DemoEmployment demoEmployment({
   required DateTime Function() now,
   required DateTime Function() today,
   required String Function(String workspaceId) currencyOf,
@@ -54,7 +82,7 @@ InMemoryEmploymentRepository demoEmployment({
   required String longEmployed,
 }) {
   var seeding = true;
-  final store = InMemoryEmploymentRepository(
+  final store = DemoEmployment(
     now: now,
     today: today,
     currencyOf: currencyOf,

@@ -2,17 +2,20 @@
 //
 // What speaks against joining two records in the Demo, by the reasons the server names, and what the lists count of a record
 // that was joined.
+import 'package:deskilo/app/desk_members/demo_employment.dart';
 import 'package:deskilo/app/record_joining/record_joining_providers.dart';
 import 'package:deskilo/core/demo/data/demo_record_joinings.dart';
 import 'package:deskilo/core/demo/data/demo_sessions.dart';
 import 'package:deskilo/core/demo/data/fake_customer_orders.dart';
 import 'package:deskilo/core/demo/data/workspace_repository.dart';
+import 'package:deskilo/core/demo/data/workspace_roles_repository.dart';
 import 'package:deskilo/core/demo/demo_persona.dart';
 import 'package:deskilo/core/demo/demo_space_ids.dart';
 import 'package:deskilo/core/demo/seed/demo_session_facts.dart';
 import 'package:deskilo/core/demo/seed/demo_studio_course.dart';
 import 'package:deskilo/core/demo/seed/demo_two_records_seed.dart';
 import 'package:deskilo/core/time/clock.dart';
+import 'package:deskilo/features/members/providers/employment_providers.dart';
 import 'package:deskilo/features/money/domain/customer_order.dart';
 import 'package:deskilo/features/money/providers/billing_customer_providers.dart';
 import 'package:deskilo/features/money/providers/customer_order_providers.dart';
@@ -20,6 +23,7 @@ import 'package:deskilo/features/sessions/providers/session_booking_providers.da
 import 'package:deskilo/features/workspace/domain/kpi_overview.dart';
 import 'package:deskilo/features/workspace/providers/overview_kpi_providers.dart';
 import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
+import 'package:deskilo/features/workspace/providers/workspace_roles_providers.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -94,6 +98,28 @@ void main() {
       expect(await against(stays: one, goes: teacher), contains('teaches'));
       expect(await against(stays: teacher, goes: one), contains('teaches'));
     }
+  });
+
+  test('an employee is joined with nobody, whichever of the two stays', () async {
+    for (final employee in [demoEmployee, demoEmployeeWithoutAccount]) {
+      expect(await against(stays: employee), contains('works_here'));
+      expect(await against(goes: employee), contains('works_here'));
+    }
+  });
+
+  test('an employee stops a joining for a reader who sees no pay', () async {
+    look = await visit.lookAs(DemoPersona.admin);
+    joinings = look.read(recordJoiningsProvider) as DemoRecordJoinings;
+    expect(look.read(employmentReachProvider(demoEmployeeWithoutAccount)).seesTerms, isFalse);
+    expect(await against(stays: demoEmployeeWithoutAccount), contains('works_here'));
+  });
+
+  test('a role stops the record that goes, and not the one that stays', () async {
+    expect(await against(), isEmpty);
+    final roles = look.read(workspaceRolesRepositoryProvider) as FakeWorkspaceRoles;
+    roles.assignments['demo-role-accountant']!.add(_goes);
+    expect(await against(), ['works_here']);
+    expect(await against(stays: _goes, goes: _stays), isNot(contains('works_here')));
   });
 
   test('the numbers of the customers follow the number of the last member', () async {

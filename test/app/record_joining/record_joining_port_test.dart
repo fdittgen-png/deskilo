@@ -20,7 +20,6 @@ DemoJoinRecord record({String number = '1', Map<String, String> fields = const {
   pastClasses: 3,
   hasLogin: false,
   isMember: isMember,
-  worksHere: false,
 );
 
 /// Matches a call the server refused, where [says] holds for what it answered.

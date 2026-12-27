@@ -701,6 +701,8 @@ DemoRecordJoinings _spaceRecordJoinings(
       if (quotes.offered(workspaceId, goes)) 'quote_open',
       // whoever teaches here has engagements and fees written for that record
       if (const {demoStudioDaliaMemberId, demoStudioEmilMemberId}.any({stays, goes}.contains)) 'teaches',
+      // a role is never handed on by joining; whoever stays keeps theirs
+      if (space.roles.assignments.values.any((members) => members.contains(goes))) 'works_here',
     ],
     mark: (workspaceId, goes, stays) {
       if (stays == null) {
@@ -740,7 +742,6 @@ DemoRecordJoinings _spaceRecordJoinings(
         invoices: space.money.invoices.where((i) => i.memberId == id).length,
         hasLogin: member?.userId.isNotEmpty ?? false,
         isMember: member != null && !space.workspaces.hasLeft(id),
-        worksHere: false,
       );
     },
   );

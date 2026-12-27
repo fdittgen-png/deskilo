@@ -13,7 +13,6 @@ typedef DemoJoinRecord = ({
   int pastClasses,
   bool hasLogin,
   bool isMember,
-  bool worksHere,
 });
 
 /// One kind of rows that a joining moves in the Demo, by the server's [kind] and [table]. [ahead] names the rows of a record
@@ -64,6 +63,10 @@ class DemoRecordJoinings implements RecordJoinings {
   /// The reasons the stores of the Demo add against a joining, by the names of the server.
   final List<String> Function(String workspaceId, {required String stays, required String goes})? refusedBy;
 
+  /// Whoever the business employs or employed, by id; null where nobody is employed. The employment belongs to the scope that
+  /// is open, so each scope hands its own in.
+  Future<Set<String>> Function(String workspaceId)? employees;
+
   /// Writes on the record [goes] that it went into [stays], or that it stands for itself again (null).
   final void Function(String workspaceId, String goes, String? stays)? mark;
 
@@ -92,6 +95,7 @@ class DemoRecordJoinings implements RecordJoinings {
   @override
   Future<RecordJoinPreview> preview(String workspaceId, {required String one, required String other}) async {
     guard?.call(workspaceId);
+    final employed = await _employed(workspaceId);
     final (a, b) = (_record(workspaceId, one), _record(workspaceId, other));
     return RecordJoinPreview(
       one: one,
@@ -103,8 +107,8 @@ class DemoRecordJoinings implements RecordJoinings {
             key: pair,
       },
       notShown: const [],
-      oneStays: _way(workspaceId, stays: one, goes: other),
-      otherStays: _way(workspaceId, stays: other, goes: one),
+      oneStays: _way(workspaceId, stays: one, goes: other, employed: employed),
+      otherStays: _way(workspaceId, stays: other, goes: one, employed: employed),
     );
   }
 
@@ -118,9 +122,10 @@ class DemoRecordJoinings implements RecordJoinings {
   }) async {
     guard?.call(workspaceId);
     asked.add((stays: stays, goes: goes, revision: revision, requestId: requestId));
+    final employed = await _employed(workspaceId);
     // the same request asked twice is answered once
     if (_answers[requestId] case final done?) return done;
-    final way = _way(workspaceId, stays: stays, goes: goes);
+    final way = _way(workspaceId, stays: stays, goes: goes, employed: employed);
     if (way.refused.isNotEmpty) throw recordJoinRefused(way.refused);
     if (way.revision != revision) throw recordJoinStale();
     final id = 'joining-$requestId';
@@ -171,6 +176,9 @@ class DemoRecordJoinings implements RecordJoinings {
     return (part: part, row: row, after: part.stands(workspaceId, row));
   }
 
+  /// Whoever is or was employed by the business.
+  Future<Set<String>> _employed(String workspaceId) async => await employees?.call(workspaceId) ?? const {};
+
   /// The record [id], or the server's answer to one it does not know.
   DemoJoinRecord _record(String workspaceId, String id) =>
       recordOf(workspaceId, id) ?? (throw StateError('unknown record'));
@@ -181,8 +189,13 @@ class DemoRecordJoinings implements RecordJoinings {
     return plain(s).isNotEmpty && plain(g).isNotEmpty && plain(s) != plain(g);
   }
 
-  /// Every reason against joining [goes] into [stays], sorted as the server sorts them.
-  List<String> _reasons(String workspaceId, {required String stays, required String goes}) {
+  /// Every reason against joining [goes] into [stays], sorted as the server sorts them; none of the [employed] is joined.
+  List<String> _reasons(
+    String workspaceId, {
+    required String stays,
+    required String goes,
+    required Set<String> employed,
+  }) {
     if (stays == goes) return const ['same_record'];
     final (s, g) = (_record(workspaceId, stays), _record(workspaceId, goes));
     final joined = {for (final j in _open[workspaceId] ?? const <RecordJoining>[]) j.goes};
@@ -195,13 +208,18 @@ class DemoRecordJoinings implements RecordJoinings {
       for (final key in const ['vat_id', 'legal_id'])
         if (_differ(s, g, key)) key,
       if ((s.fields['company'] ?? '').isEmpty != (g.fields['company'] ?? '').isEmpty) 'person_and_company',
-      if (s.worksHere || g.worksHere) 'works_here',
+      if (employed.contains(stays) || employed.contains(goes)) 'works_here',
       ...?refusedBy?.call(workspaceId, stays: stays, goes: goes),
     }.toList()..sort();
   }
 
-  /// What joining [goes] into [stays] would do, and what speaks against it.
-  RecordJoinWay _way(String workspaceId, {required String stays, required String goes}) {
+  /// What joining [goes] into [stays] would do, and what speaks against it, with the [employed] of the business.
+  RecordJoinWay _way(
+    String workspaceId, {
+    required String stays,
+    required String goes,
+    required Set<String> employed,
+  }) {
     final (s, g) = (_record(workspaceId, stays), _record(workspaceId, goes));
     final rows = {
       for (final part in parts)
@@ -213,7 +231,7 @@ class DemoRecordJoinings implements RecordJoinings {
         for (final row in ahead) '$row ${part.stands(workspaceId, row)}',
     ];
     return RecordJoinWay(
-      refused: _reasons(workspaceId, stays: stays, goes: goes),
+      refused: _reasons(workspaceId, stays: stays, goes: goes, employed: employed),
       effect: RecordJoinEffect(moves: moves, invoices: g.invoices, pastClasses: g.pastClasses),
       open: null,
       revision: '$stays|$goes|${s.fields}|${g.fields}|$moves|$stand',

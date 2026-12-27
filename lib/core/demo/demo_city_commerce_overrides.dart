@@ -3,7 +3,9 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart' show Ref;
 import 'package:flutter_riverpod/misc.dart' show Override;
 
+import '../../app/desk_members/demo_employment.dart' show DemoEmployment;
 import '../../app/record_joining/record_joining_providers.dart';
+import '../../features/members/providers/employment_providers.dart' show employmentRepositoryProvider;
 import '../../features/money/providers/accounting_connection_providers.dart';
 import '../../features/money/providers/asset_providers.dart';
 import '../../features/money/providers/book_period_providers.dart';
@@ -458,8 +460,10 @@ class _DemoFeatureRecords implements FeatureRecordsReader {
 }
 
 /// The joinings of the business that is open. What the desk of a business sold stands once its desk is read, so that is read
-/// first: a joining moves the passes.
+/// first: a joining moves the passes. Whoever is employed there is joined with nobody.
 DemoRecordJoinings _joiningsOf(Ref ref, DemoSpaces<DemoSpaceStores> stores) {
   demoReadDesk(ref);
-  return demoPickSpace(ref, demoMapSpaces(stores, (s) => s.recordJoinings));
+  final employment = ref.watch(employmentRepositoryProvider);
+  return demoPickSpace(ref, demoMapSpaces(stores, (s) => s.recordJoinings))
+    ..employees = employment is DemoEmployment ? employment.employees : null;
 }
