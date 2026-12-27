@@ -9,6 +9,7 @@ import 'dart:async';
 
 import 'package:deskilo/app/theme.dart';
 import 'package:deskilo/core/codes/dk_code.dart';
+import 'package:deskilo/core/parties/joined_records.dart';
 import 'package:deskilo/core/time/clock.dart';
 import 'package:deskilo/features/events/providers/decidable_requests_provider.dart';
 import 'package:deskilo/features/money/application/unassigned_money.dart';
@@ -21,6 +22,7 @@ import 'package:deskilo/features/money/presentation/invoicing/invoicing_reads.da
 import 'package:deskilo/features/money/presentation/widgets/invoice_journey_view.dart';
 import 'package:deskilo/features/money/providers/money_providers.dart';
 import 'package:deskilo/features/money/providers/reminder_evidence_providers.dart';
+import 'package:deskilo/features/workspace/providers/workspace_providers.dart' show joinedRecordsProvider;
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -112,6 +114,7 @@ Future<void> _pump(
       ),
     ),
     overrides: [
+      joinedRecordsProvider.overrideWith((ref) async => JoinedRecords.none),
       clockProvider.overrideWithValue(FixedClock(_now)),
       invoicesProvider.overrideWith(
         (ref) async => [_late, _declared, _paid, _cancelled, _replacement],
@@ -484,7 +487,7 @@ class _CountingLedger implements MemberAccountQueries {
   int reads = 0;
 
   @override
-  Future<List<LedgerEntry>> fetchLedger(String memberId) async {
+  Future<List<LedgerEntry>> fetchLedger(String memberId, {Set<String> joined = const {}}) async {
     reads++;
     return const [];
   }

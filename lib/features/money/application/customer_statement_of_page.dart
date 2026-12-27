@@ -6,6 +6,7 @@
 // reads the server's snapshot (customerStatementProvider), the Demo answers
 // the same snapshot from here. Allocation detail is the server's; this side
 // names the documents and the credits, not the parts.
+import '../../../core/parties/joined_records.dart';
 import '../domain/customer_statement.dart';
 import 'payment_candidates.dart';
 import 'receivables.dart';
@@ -28,12 +29,14 @@ CustomerStatement customerStatementOfPage({
   required Iterable<PaymentLeft> unassigned,
   required String ledgerCurrency,
   Map<String, StatementLeft> left = const {},
+  JoinedRecords joined = JoinedRecords.none,
 }) {
+  final records = joined.recordsOf(customerId);
   final lines = <String, List<StatementLine>>{};
   for (final r in receivables) {
     final kept = left[r.invoiceId];
     final openMinor = kept?.cents.abs() ?? r.openMinor;
-    if (r.customerId != customerId || openMinor == 0) continue;
+    if (!records.contains(r.customerId) || openMinor == 0) continue;
     final state = switch (r.stage) {
       ReceivableStage.refundOwed ||
       ReceivableStage.takenOff ||
@@ -66,7 +69,7 @@ CustomerStatement customerStatementOfPage({
   }
   final credits = [
     for (final p in unassigned)
-      if (p.entry.memberId == customerId && p.leftCents > 0)
+      if (records.contains(p.entry.memberId) && p.leftCents > 0)
         StatementCredit(
           ledgerId: p.entry.id,
           leftCents: p.leftCents,

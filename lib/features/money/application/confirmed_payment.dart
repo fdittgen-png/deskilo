@@ -11,6 +11,7 @@
 // currency: an invoice in another currency is never settled this way.
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 
+import '../../../core/parties/joined_records.dart';
 import 'payment_candidates.dart';
 
 /// The id of [customerId]'s payment in [ledger] to match after a
@@ -23,11 +24,14 @@ String? confirmedPaymentFor(
   required String invoiceCurrency,
   required String accountCurrency,
   required PaymentUse use,
+  JoinedRecords joined = JoinedRecords.none,
 }) {
   if (invoiceCurrency != accountCurrency) return null;
+  // the server takes a payment of one record for an invoice of the other
+  final records = joined.recordsOf(joined.keptOf(customerId));
   LedgerEntry? newest;
   for (final entry in ledger) {
-    if (entry.memberId == customerId &&
+    if (records.contains(entry.memberId) &&
         entry.kind == LedgerKind.credit &&
         entry.category == LedgerCategory.payment &&
         use.remainingOf(entry) > 0 &&

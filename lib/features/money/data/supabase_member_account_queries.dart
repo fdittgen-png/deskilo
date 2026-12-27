@@ -71,30 +71,31 @@ class SupabaseMemberAccountQueries implements MemberAccountQueries {
   }
 
   @override
-  Future<List<LedgerEntry>> fetchLedger(String memberId) async {
+  Future<List<LedgerEntry>> fetchLedger(String memberId, {Set<String> joined = const {}}) async {
+    final records = {memberId, ...joined}.toList();
     final rows = await fetchAllPages(table: 'ledger_entries', build: () => _client.from('ledger_entries')
         .select()
-        .eq('member_id', memberId)
+        .inFilter('member_id', records)
         .order('created_at', ascending: false)
         .order('id', ascending: true));
     // When this read fails, the ledger's fails with it: a rental would else be
     // shown as still owed, beside a balance that leaves it out.
-    final invoiceOf = await _ownInvoices(memberId);
+    final invoiceOf = await _ownInvoices(records);
     return [
       for (final e in _counted(rows, ledgerArea(memberId), memberId))
         if (invoiceOf[e.id] case final number?) e.copyWith(ownInvoiceNumber: number) else e,
     ];
   }
 
-  /// The number of the invoice each charge of [memberId] is on by itself, by
+  /// The number of the invoice each charge of [records] is on by itself, by
   /// the charge's ledger entry. A voided invoice has let its charges go.
-  Future<Map<String, String>> _ownInvoices(String memberId) async {
+  Future<Map<String, String>> _ownInvoices(List<String> records) async {
     final rows = await fetchAllPages(
       table: 'reservation_charges',
       build: () => _client
           .from('reservation_charges')
           .select('id, ledger_charge_id, invoices(number)')
-          .eq('member_id', memberId)
+          .inFilter('member_id', records)
           .not('invoice_id', 'is', null)
           .order('id', ascending: true),
     );

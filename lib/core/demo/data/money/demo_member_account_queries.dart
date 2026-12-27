@@ -130,10 +130,10 @@ class DemoMemberAccountQueries implements MemberAccountQueries {
   }
 
   @override
-  Future<List<LedgerEntry>> fetchLedger(String memberId) async => [
+  Future<List<LedgerEntry>> fetchLedger(String memberId, {Set<String> joined = const {}}) async => [
     // #3292 — one member's entries, as the server's `member_id` filter reads.
     for (final e in _m.ledger)
-      if (e.memberId == memberId) e,
+      if (e.memberId == memberId || joined.contains(e.memberId)) e,
     ...demoRentalLedger(_m, memberId),
   ];
 

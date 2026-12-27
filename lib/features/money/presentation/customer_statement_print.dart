@@ -50,6 +50,7 @@ class CustomerStatementPrint {
         .read(customerStatementReaderProvider)
         .read(workspaceId, customerId, now);
     final invoices = await ref.read(invoicesProvider.future);
+    final records = (await ref.read(joinedRecordsProvider.future)).recordsOf(customerId);
     if (!context.mounted) return;
     if (statement.currencies.isEmpty) {
       AppSnack.info(context, context.l10n.customerStatementNothingOpen);
@@ -60,7 +61,7 @@ class CustomerStatementPrint {
         : await _pick(statement.currencies);
     if (one == null || !context.mounted) return;
     // The customer as last invoiced, under the space as it last printed.
-    final theirs = invoices.where((i) => i.memberId == customerId).toList()
+    final theirs = invoices.where((i) => records.contains(i.memberId)).toList()
       ..sort((a, b) => b.issuedAt.compareTo(a.issuedAt));
     final latest = theirs.firstOrNull;
     final space = ([

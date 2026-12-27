@@ -6,12 +6,15 @@
 // lines, as the bill's "Payments & credits" card lists them for one month.
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/i18n/app_format.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/parties/joined_records.dart';
 import '../../../../core/ui/kit/records_table.dart';
 import '../../../../l10n/app_localizations.dart';
+import '../../providers/money_workspace_seam.dart' show joinedRecordsProvider;
 
 /// What a credit line is, as the bill names it when it has no description.
 String _creditLabel(AppLocalizations l, LedgerEntry e) =>
@@ -23,7 +26,7 @@ String _creditLabel(AppLocalizations l, LedgerEntry e) =>
         _ => l.eventTypePayment,
       };
 
-class MyCreditsTable extends StatelessWidget {
+class MyCreditsTable extends ConsumerWidget {
   const MyCreditsTable({
     super.key,
     required this.ledger,
@@ -36,14 +39,16 @@ class MyCreditsTable extends StatelessWidget {
   final String currencyCode;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l = context.l10n;
+    // the ledger was read for the joined records too, so their answer is here
+    final records = (ref.watch(joinedRecordsProvider).value ?? JoinedRecords.none).recordsOf(memberId);
     final format = appFormatOf(context);
     final dates = format.dates(DateShape.date);
     final money = format.moneyIn(currencyCode);
     final credits = [
       for (final e in ledger)
-        if (e.memberId == memberId && e.kind == LedgerKind.credit) e,
+        if (records.contains(e.memberId) && e.kind == LedgerKind.credit) e,
     ];
     return RecordsTable<LedgerEntry>(
       tableId: 'my-credits',
