@@ -2,7 +2,7 @@
 -- A file that is taken over marks the lines of people and companies who are here already, by the rules of the forms (1444): what is
 -- marked, what one reader alone is told, and that a line says nothing at all of a record its reader does not see.
 begin;
-select plan(52);
+select plan(56);
 
 create function pg_temp.run_as(p_user int, p_sql text, p_delegated boolean default false) returns text language plpgsql as $f$
 declare v text; d text; j jsonb;
@@ -182,6 +182,26 @@ update public.members set joined_into = null where id = pg_temp.u(311);
 set local session_replication_role = origin;
 select is(pg_temp.joined(4), '', 'once the records are separated again it says nothing any more');
 select ok(not has_function_privilege('anon', 'public.my_joined_records_v1(uuid)', 'execute'), 'nobody asks without an account');
+
+-- ── where a letter about an invoice of before goes ──
+-- the invoice is older than the joining: nothing new is written for a joined record
+set local session_replication_role = replica;
+update public.members set joined_into = null where id = pg_temp.u(305);
+set local session_replication_role = origin;
+insert into public.invoices (id, workspace_id, member_id, issuer_member_id, number, title, lines, total_cents, currency, member_name, workspace_name, issuer_name, signature, issued_at)
+select pg_temp.u(n), pg_temp.u(101), pg_temp.u(n - 600), pg_temp.u(201), 'MA-' || n, 'T', '[]'::jsonb, 12000, 'EUR', 'A', 'Marks', 'Owner', 'sig', now()
+  from unnest(array[902, 905]) n;
+set local session_replication_role = replica;
+update public.members set joined_into = pg_temp.u(302) where id = pg_temp.u(305);
+update public.billing_parties set email = 'new@martin.test' where member_id = pg_temp.u(302);
+create function pg_temp.letter_to(p_invoice int) returns text language sql as $f$ select public.invoice_customer_address(pg_temp.u(p_invoice))::text $f$;
+select is(pg_temp.letter_to(905), '{"address": "new@martin.test", "problem": null}', 'a letter about an invoice of a joined record goes to the address of the record that stays');
+select is(pg_temp.letter_to(902), '{"address": "new@martin.test", "problem": null}', 'as one about its own invoices does');
+update public.billing_parties set email = '' where member_id = pg_temp.u(302);
+select is(pg_temp.letter_to(905), '{"address": "joined@example.test", "problem": null}', 'where that one has none, to the address of the record the invoice was written for');
+update public.billing_parties set email = '' where member_id = pg_temp.u(305);
+select is(pg_temp.letter_to(905), '{"address": null, "problem": null}', 'and nowhere when neither has one');
+set local session_replication_role = origin;
 
 -- ── right after a file was loaded ──
 -- Nobody has analyzed the tables yet: the comparison must ask the index of the compared keys, not read every record of the business.

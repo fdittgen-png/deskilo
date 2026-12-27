@@ -11,6 +11,8 @@
 --     stands in take_on_row_remarks and is answered to that person alone, as long as they read the record.
 --   * take_on_lines_v1 answers the lines with their remarks and the name of each record as it is now: no name is kept with a remark.
 --   * A remark joins, takes and refuses nothing.
+-- And two things for whoever has a joined record: their own page learns which records are theirs (my_joined_records_v1), and a letter
+-- about an invoice of before goes to the address of the record that stays.
 
 -- ── 1. the comparison, for forms and files ──────────────────────────────────────────────────────────────────────────
 
@@ -547,6 +549,40 @@ revoke execute on function public.my_joined_records_v1(uuid) from public, anon;
 grant execute on function public.my_joined_records_v1(uuid) to authenticated;
 comment on function public.my_joined_records_v1(uuid) is
   'The records of a business that were joined into the caller''s own membership, each with the record it was joined into. An empty list for anybody else.';
+
+-- ── 7. where a letter about an invoice goes ─────────────────────────────────────────────────────────────────────────
+
+-- The address of a person or company is kept on the record that stays. An invoice of a joined record keeps the record it was written
+-- for, so its reminder and its e-mail ask the one that stays first, and its own record only where that one has no address.
+-- restates 1423
+create or replace function public.invoice_customer_address(p_invoice_id uuid)
+returns jsonb language sql stable security definer set search_path = public as $fn$
+  with typed as (
+    select a.email
+      from public.invoices i
+      left join lateral (
+        select e.email
+          from (values (1, public.member_record_kept(i.member_id)), (2, i.member_id)) r(n, id)
+          join public.members m on m.id = r.id
+          left join public.billing_parties b on b.member_id = m.id and b.workspace_id = i.workspace_id
+          left join public.profiles p on p.id = m.user_id
+          left join public.managed_identities mi on mi.member_id = m.id and mi.workspace_id = i.workspace_id
+          cross join lateral (select coalesce(nullif(btrim(b.email), ''),
+                    case when m.user_id is not null then nullif(btrim(p.email), '')
+                         else nullif(btrim(mi.identity ->> 'email'), '') end) as email) e
+         where e.email is not null
+         order by r.n limit 1) a on true
+     where i.id = p_invoice_id
+  ), judged as (
+    select t.email, t.email ~ '^[^\s@<>",;()\[\]\\]+@[^\s@<>",;()\[\]\\]+\.[^\s@<>",;()\[\]\\]+$'
+                    and t.email !~ '[\r\n]' as fits
+      from typed t
+  )
+  select jsonb_build_object('address', case when j.fits then j.email end,
+                            'problem', case when not j.fits then j.email end)
+    from judged j
+$fn$;
+revoke execute on function public.invoice_customer_address(uuid) from public, anon, authenticated;
 
 notify pgrst, 'reload schema';
 
