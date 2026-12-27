@@ -48686,94 +48686,135 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String recordJoinKind(String kind, int n) {
+  String recordJoinKindAddresses(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n weitere Adressen',
+      one: '1 weitere Adresse',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String recordJoinKindBookings(int n) {
     String _temp0 = intl.Intl.pluralLogic(
       n,
       locale: localeName,
       other: '$n kommende Stunden',
       one: '1 kommende Stunde',
     );
-    String _temp1 = intl.Intl.pluralLogic(
-      n,
-      locale: localeName,
-      other: '$n Kurse',
-      one: '1 Kurs',
-    );
-    String _temp2 = intl.Intl.pluralLogic(
-      n,
-      locale: localeName,
-      other: '$n Karten',
-      one: '1 Karte',
-    );
-    String _temp3 = intl.Intl.pluralLogic(
-      n,
-      locale: localeName,
-      other: '$n Abos',
-      one: '1 Abo',
-    );
-    String _temp4 = intl.Intl.pluralLogic(
-      n,
-      locale: localeName,
-      other: '$n gebuchte Plätze',
-      one: '1 gebuchter Platz',
-    );
-    String _temp5 = intl.Intl.pluralLogic(
-      n,
-      locale: localeName,
-      other: '$n Rechnungsentwürfe',
-      one: '1 Rechnungsentwurf',
-    );
-    String _temp6 = intl.Intl.pluralLogic(
-      n,
-      locale: localeName,
-      other: '$n Angebotsentwürfe',
-      one: '1 Angebotsentwurf',
-    );
-    String _temp7 = intl.Intl.pluralLogic(
-      n,
-      locale: localeName,
-      other: '$n Auftragsentwürfe',
-      one: '1 Auftragsentwurf',
-    );
-    String _temp8 = intl.Intl.pluralLogic(
+    return '$_temp0';
+  }
+
+  @override
+  String recordJoinKindContacts(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
       n,
       locale: localeName,
       other: '$n Kontaktpersonen',
       one: '1 Kontaktperson',
     );
-    String _temp9 = intl.Intl.pluralLogic(
+    return '$_temp0';
+  }
+
+  @override
+  String recordJoinKindCourses(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
       n,
       locale: localeName,
-      other: '$n weitere Adressen',
-      one: '1 weitere Adresse',
+      other: '$n Kurse',
+      one: '1 Kurs',
     );
-    String _temp10 = intl.Intl.pluralLogic(
+    return '$_temp0';
+  }
+
+  @override
+  String recordJoinKindDrafts(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n Rechnungsentwürfe',
+      one: '1 Rechnungsentwurf',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String recordJoinKindItemCodes(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
       n,
       locale: localeName,
       other: '$n Artikelnummern',
       one: '1 Artikelnummer',
     );
-    String _temp11 = intl.Intl.pluralLogic(
+    return '$_temp0';
+  }
+
+  @override
+  String recordJoinKindOrderDrafts(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n Auftragsentwürfe',
+      one: '1 Auftragsentwurf',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String recordJoinKindOther(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
       n,
       locale: localeName,
       other: '$n weitere Angaben',
       one: '1 weitere Angabe',
     );
-    String _temp12 = intl.Intl.selectLogic(kind, {
-      'bookings': '$_temp0',
-      'courses': '$_temp1',
-      'passes': '$_temp2',
-      'subscriptions': '$_temp3',
-      'places': '$_temp4',
-      'drafts': '$_temp5',
-      'quote_drafts': '$_temp6',
-      'order_drafts': '$_temp7',
-      'contacts': '$_temp8',
-      'addresses': '$_temp9',
-      'item_codes': '$_temp10',
-      'other': '$_temp11',
-    });
-    return '$_temp12';
+    return '$_temp0';
+  }
+
+  @override
+  String recordJoinKindPasses(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n Karten',
+      one: '1 Karte',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String recordJoinKindPlaces(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n gebuchte Plätze',
+      one: '1 gebuchter Platz',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String recordJoinKindQuoteDrafts(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n Angebotsentwürfe',
+      one: '1 Angebotsentwurf',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String recordJoinKindSubscriptions(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n Abos',
+      one: '1 Abo',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -48846,37 +48887,104 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String recordJoinReason(String reason) {
-    String _temp0 = intl.Intl.selectLogic(reason, {
-      'same_record':
-          'Das ist zweimal derselbe Eintrag. Wählen Sie einen anderen.',
-      'joined': 'Einer der beiden ist schon mit einem anderen Eintrag zusammengeführt. Wählen Sie den Eintrag, in dem er aufging, oder trennen Sie ihn zuerst.',
-      'nobody': 'Einer der beiden steht für keine Person oder Firma. Wählen Sie einen anderen Eintrag.',
-      'both_login': 'Beide haben eine eigene Anmeldung. Zwei Anmeldungen lassen sich nicht zu einer machen, die beiden bleiben getrennt.',
-      'login_goes': 'Der Eintrag, der aufgeht, hat die Anmeldung. Lassen Sie diesen Eintrag bleiben.',
-      'member_goes': 'Der Eintrag, der aufgeht, ist Mitglied. Lassen Sie ihn bleiben oder beenden Sie zuerst die Mitgliedschaft.',
-      'own_record': 'Einer der beiden ist Ihr eigener Eintrag. Bitten Sie jemand anderen, der Mitglieder und Kundschaft verwaltet.',
-      'details_not_seen': 'Sie sehen nicht alle Angaben, die verglichen werden müssen. Bitten Sie jemanden, der beide Einträge ganz sieht.',
-      'vat_id': 'Die USt-IdNr. sind verschieden. Ist eine falsch, berichtigen Sie sie in ihrem Eintrag.',
-      'legal_id': 'Die Registernummern sind verschieden. Ist eine falsch, berichtigen Sie sie in ihrem Eintrag.',
-      'person_and_company': 'Das eine ist eine Person, das andere eine Firma. Sind sie dasselbe, tragen Sie die Firma in beiden Einträgen ein oder in keinem.',
-      'both_linked': 'Beide sind mit einem Betrieb in DesKilo verbunden. Beenden Sie zuerst eine der beiden Verbindungen.',
-      'client_record': 'Einer der beiden hat Klientenakten, die Sie nicht lesen dürfen. Bitten Sie jemanden, der es darf.',
-      'place_booked': 'Ein gebuchter Platz passt nicht zu den Buchungen des Eintrags, der bleibt. Verlegen oder stornieren Sie eine davon.',
-      'both_booked': 'Beide sind in derselben Stunde gebucht. Stornieren Sie eine der beiden Buchungen.',
-      'order_open': 'Der Eintrag, der aufgeht, hat einen offenen Auftrag. Schließen Sie ihn zuerst ab oder stornieren Sie ihn.',
-      'quote_open': 'Der Eintrag, der aufgeht, hat ein gesendetes oder angenommenes Angebot. Erledigen Sie es zuerst.',
-      'teaches': 'Einer der beiden unterrichtet hier, mit Vereinbarungen und Honoraren auf diesen Namen. Die beiden bleiben getrennt.',
-      'works_here': 'Einer der beiden ist hier angestellt, oder der Eintrag, der aufgeht, hat eine Rolle mit Rechten. Nehmen Sie zuerst die Rolle weg; eine Anstellung kann nicht wechseln.',
-      'unbilled': 'Der Eintrag, der aufgeht, hat Kosten, die noch auf keiner Rechnung stehen. Stellen Sie sie zuerst in Rechnung.',
-      'decision_open': 'Eine Anfrage des Eintrags, der aufgeht, wartet auf eine Entscheidung. Entscheiden Sie zuerst.',
-      'legal_hold': 'Etwas in einem der Einträge muss von Gesetzes wegen unverändert bleiben. Diese Sperre muss zuerst enden.',
-      'payment_open': 'Eine Zahlung des Eintrags, der aufgeht, läuft noch. Warten Sie, bis sie abgeschlossen ist.',
-      'hire_open': 'Der Eintrag, der aufgeht, hat einen Raum für einen kommenden Tag gemietet. Warten Sie, bis er vorbei ist, oder stornieren Sie die Miete.',
-      'other': 'Etwas spricht dagegen, wofür diese App keine Worte hat. Aktualisieren Sie die App und sehen Sie noch einmal nach.',
-    });
-    return '$_temp0';
-  }
+  String get recordJoinReasonBothBooked =>
+      'Beide sind in derselben Stunde gebucht. Stornieren Sie eine der beiden Buchungen.';
+
+  @override
+  String get recordJoinReasonBothLinked =>
+      'Beide sind mit einem Betrieb in DesKilo verbunden. Beenden Sie zuerst eine der beiden Verbindungen.';
+
+  @override
+  String get recordJoinReasonBothLogin =>
+      'Beide haben eine eigene Anmeldung. Zwei Anmeldungen lassen sich nicht zu einer machen, die beiden bleiben getrennt.';
+
+  @override
+  String get recordJoinReasonClientRecord =>
+      'Einer der beiden hat Klientenakten, die Sie nicht lesen dürfen. Bitten Sie jemanden, der es darf.';
+
+  @override
+  String get recordJoinReasonDecisionOpen =>
+      'Eine Anfrage des Eintrags, der aufgeht, wartet auf eine Entscheidung. Entscheiden Sie zuerst.';
+
+  @override
+  String get recordJoinReasonDetailsNotSeen =>
+      'Sie sehen nicht alle Angaben, die verglichen werden müssen. Bitten Sie jemanden, der beide Einträge ganz sieht.';
+
+  @override
+  String get recordJoinReasonHireOpen =>
+      'Der Eintrag, der aufgeht, hat einen Raum für einen kommenden Tag gemietet. Warten Sie, bis er vorbei ist, oder stornieren Sie die Miete.';
+
+  @override
+  String get recordJoinReasonJoined =>
+      'Einer der beiden ist schon mit einem anderen Eintrag zusammengeführt. Wählen Sie den Eintrag, in dem er aufging, oder trennen Sie ihn zuerst.';
+
+  @override
+  String get recordJoinReasonLegalHold =>
+      'Etwas in einem der Einträge muss von Gesetzes wegen unverändert bleiben. Diese Sperre muss zuerst enden.';
+
+  @override
+  String get recordJoinReasonLegalId =>
+      'Die Registernummern sind verschieden. Ist eine falsch, berichtigen Sie sie in ihrem Eintrag.';
+
+  @override
+  String get recordJoinReasonLoginGoes =>
+      'Der Eintrag, der aufgeht, hat die Anmeldung. Lassen Sie diesen Eintrag bleiben.';
+
+  @override
+  String get recordJoinReasonMemberGoes =>
+      'Der Eintrag, der aufgeht, ist Mitglied. Lassen Sie ihn bleiben oder beenden Sie zuerst die Mitgliedschaft.';
+
+  @override
+  String get recordJoinReasonNobody =>
+      'Einer der beiden steht für keine Person oder Firma. Wählen Sie einen anderen Eintrag.';
+
+  @override
+  String get recordJoinReasonOrderOpen =>
+      'Der Eintrag, der aufgeht, hat einen offenen Auftrag. Schließen Sie ihn zuerst ab oder stornieren Sie ihn.';
+
+  @override
+  String get recordJoinReasonOther =>
+      'Etwas spricht dagegen, wofür diese App keine Worte hat. Aktualisieren Sie die App und sehen Sie noch einmal nach.';
+
+  @override
+  String get recordJoinReasonOwnRecord =>
+      'Einer der beiden ist Ihr eigener Eintrag. Bitten Sie jemand anderen, der Mitglieder und Kundschaft verwaltet.';
+
+  @override
+  String get recordJoinReasonPaymentOpen =>
+      'Eine Zahlung des Eintrags, der aufgeht, läuft noch. Warten Sie, bis sie abgeschlossen ist.';
+
+  @override
+  String get recordJoinReasonPersonAndCompany =>
+      'Das eine ist eine Person, das andere eine Firma. Sind sie dasselbe, tragen Sie die Firma in beiden Einträgen ein oder in keinem.';
+
+  @override
+  String get recordJoinReasonPlaceBooked =>
+      'Ein gebuchter Platz passt nicht zu den Buchungen des Eintrags, der bleibt. Verlegen oder stornieren Sie eine davon.';
+
+  @override
+  String get recordJoinReasonQuoteOpen =>
+      'Der Eintrag, der aufgeht, hat ein gesendetes oder angenommenes Angebot. Erledigen Sie es zuerst.';
+
+  @override
+  String get recordJoinReasonSameRecord =>
+      'Das ist zweimal derselbe Eintrag. Wählen Sie einen anderen.';
+
+  @override
+  String get recordJoinReasonTeaches =>
+      'Einer der beiden unterrichtet hier, mit Vereinbarungen und Honoraren auf diesen Namen. Die beiden bleiben getrennt.';
+
+  @override
+  String get recordJoinReasonUnbilled =>
+      'Der Eintrag, der aufgeht, hat Kosten, die noch auf keiner Rechnung stehen. Stellen Sie sie zuerst in Rechnung.';
+
+  @override
+  String get recordJoinReasonVatId =>
+      'Die USt-IdNr. sind verschieden. Ist eine falsch, berichtigen Sie sie in ihrem Eintrag.';
+
+  @override
+  String get recordJoinReasonWorksHere =>
+      'Einer der beiden ist hier angestellt, oder der Eintrag, der aufgeht, hat eine Rolle mit Rechten. Nehmen Sie zuerst die Rolle weg; eine Anstellung kann nicht wechseln.';
 
   @override
   String recordJoinRefused(String name) {

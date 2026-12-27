@@ -16,6 +16,22 @@ String recordTag(AppLocalizations l10n, String name, String? number) => [
   if (number != null && number.isNotEmpty) l10n.recordJoinNumber(number),
 ].join(', ');
 
+/// How many things of one [kind], as the server names it, move with a joining: a part of [recordJoinMovesText].
+String recordJoinKindText(AppLocalizations l10n, String kind, int n) => switch (kind) {
+  'bookings' => l10n.recordJoinKindBookings(n),
+  'courses' => l10n.recordJoinKindCourses(n),
+  'passes' => l10n.recordJoinKindPasses(n),
+  'subscriptions' => l10n.recordJoinKindSubscriptions(n),
+  'places' => l10n.recordJoinKindPlaces(n),
+  'drafts' => l10n.recordJoinKindDrafts(n),
+  'quote_drafts' => l10n.recordJoinKindQuoteDrafts(n),
+  'order_drafts' => l10n.recordJoinKindOrderDrafts(n),
+  'contacts' => l10n.recordJoinKindContacts(n),
+  'addresses' => l10n.recordJoinKindAddresses(n),
+  'item_codes' => l10n.recordJoinKindItemCodes(n),
+  _ => l10n.recordJoinKindOther(n),
+};
+
 /// What moves with a joining, as one sentence. Kinds this app does not know are counted together.
 String recordJoinMovesText(AppLocalizations l10n, Map<String, int> moves) {
   final parts = <String>[];
@@ -24,9 +40,9 @@ String recordJoinMovesText(AppLocalizations l10n, Map<String, int> moves) {
   for (final MapEntry(key: kind, value: n) in (moves.entries.toList()..sort((a, b) => a.key.compareTo(b.key)))) {
     if (n <= 0) continue;
     all += n;
-    recordJoinKinds.contains(kind) ? parts.add(l10n.recordJoinKind(kind, n)) : others += n;
+    recordJoinKinds.contains(kind) ? parts.add(recordJoinKindText(l10n, kind, n)) : others += n;
   }
-  if (others > 0) parts.add(l10n.recordJoinKind('other', others));
+  if (others > 0) parts.add(recordJoinKindText(l10n, 'other', others));
   return parts.isEmpty ? l10n.recordJoinMovesNothing : l10n.recordJoinMoves(namesJoined(l10n, parts), all);
 }
 
@@ -49,8 +65,40 @@ List<String> recordJoinStayTexts(AppLocalizations l10n, AppFormat format, Record
 
 /// The [reasons] against a joining, each with what can be done; those this app does not know are one general sentence.
 List<String> recordJoinReasonTexts(AppLocalizations l10n, List<String> reasons) => {
-  for (final reason in reasons) l10n.recordJoinReason(recordJoinReasons.contains(reason) ? reason : 'other'),
+  for (final reason in reasons) recordJoinReasonText(l10n, reason),
 }.toList();
+
+/// The sentence for each reason against a joining, by the server's name of it.
+final _reasonTexts = <String, String Function(AppLocalizations)>{
+  'same_record': (l10n) => l10n.recordJoinReasonSameRecord,
+  'joined': (l10n) => l10n.recordJoinReasonJoined,
+  'nobody': (l10n) => l10n.recordJoinReasonNobody,
+  'both_login': (l10n) => l10n.recordJoinReasonBothLogin,
+  'login_goes': (l10n) => l10n.recordJoinReasonLoginGoes,
+  'member_goes': (l10n) => l10n.recordJoinReasonMemberGoes,
+  'own_record': (l10n) => l10n.recordJoinReasonOwnRecord,
+  'details_not_seen': (l10n) => l10n.recordJoinReasonDetailsNotSeen,
+  'vat_id': (l10n) => l10n.recordJoinReasonVatId,
+  'legal_id': (l10n) => l10n.recordJoinReasonLegalId,
+  'person_and_company': (l10n) => l10n.recordJoinReasonPersonAndCompany,
+  'both_linked': (l10n) => l10n.recordJoinReasonBothLinked,
+  'client_record': (l10n) => l10n.recordJoinReasonClientRecord,
+  'place_booked': (l10n) => l10n.recordJoinReasonPlaceBooked,
+  'both_booked': (l10n) => l10n.recordJoinReasonBothBooked,
+  'order_open': (l10n) => l10n.recordJoinReasonOrderOpen,
+  'quote_open': (l10n) => l10n.recordJoinReasonQuoteOpen,
+  'teaches': (l10n) => l10n.recordJoinReasonTeaches,
+  'works_here': (l10n) => l10n.recordJoinReasonWorksHere,
+  'unbilled': (l10n) => l10n.recordJoinReasonUnbilled,
+  'decision_open': (l10n) => l10n.recordJoinReasonDecisionOpen,
+  'legal_hold': (l10n) => l10n.recordJoinReasonLegalHold,
+  'payment_open': (l10n) => l10n.recordJoinReasonPaymentOpen,
+  'hire_open': (l10n) => l10n.recordJoinReasonHireOpen,
+};
+
+/// The [reason] against a joining, as the server names it, with what can be done; one general sentence for a reason this app
+/// does not know.
+String recordJoinReasonText(AppLocalizations l10n, String reason) => _reasonTexts[reason]?.call(l10n) ?? l10n.recordJoinReasonOther;
 
 /// What keeps two joined records together: the [tables] something of which was used or changed since.
 String recordJoinUsedText(AppLocalizations l10n, List<String> tables) => tables.contains('separated')

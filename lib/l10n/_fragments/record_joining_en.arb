@@ -79,13 +79,109 @@
   "@recordJoinWhatHappens": {
     "description": "heading over what moves to the record that stays and what does not"
   },
-  "recordJoinKind": "{kind, select, bookings{{n, plural, one{1 coming class} other{{n} coming classes}}} courses{{n, plural, one{1 course} other{{n} courses}}} passes{{n, plural, one{1 pass} other{{n} passes}}} subscriptions{{n, plural, one{1 subscription} other{{n} subscriptions}}} places{{n, plural, one{1 booked place} other{{n} booked places}}} drafts{{n, plural, one{1 invoice draft} other{{n} invoice drafts}}} quote_drafts{{n, plural, one{1 quote draft} other{{n} quote drafts}}} order_drafts{{n, plural, one{1 order draft} other{{n} order drafts}}} contacts{{n, plural, one{1 contact person} other{{n} contact persons}}} addresses{{n, plural, one{1 further address} other{{n} further addresses}}} item_codes{{n, plural, one{1 item code} other{{n} item codes}}} other{{n, plural, one{1 other entry} other{{n} other entries}}}}",
-  "@recordJoinKind": {
-    "description": "a number of things of one kind that move to the record that stays, as part of a list; kind is the server's name of it",
+  "recordJoinKindBookings": "{n, plural, one{1 coming class} other{{n} coming classes}}",
+  "@recordJoinKindBookings": {
+    "description": "how many of the kind bookings move with a joining, a part of the sentence recordJoinMoves",
     "placeholders": {
-      "kind": {
-        "type": "String"
-      },
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "recordJoinKindCourses": "{n, plural, one{1 course} other{{n} courses}}",
+  "@recordJoinKindCourses": {
+    "description": "how many of the kind courses move with a joining, a part of the sentence recordJoinMoves",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "recordJoinKindPasses": "{n, plural, one{1 pass} other{{n} passes}}",
+  "@recordJoinKindPasses": {
+    "description": "how many of the kind passes move with a joining, a part of the sentence recordJoinMoves",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "recordJoinKindSubscriptions": "{n, plural, one{1 subscription} other{{n} subscriptions}}",
+  "@recordJoinKindSubscriptions": {
+    "description": "how many of the kind subscriptions move with a joining, a part of the sentence recordJoinMoves",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "recordJoinKindPlaces": "{n, plural, one{1 booked place} other{{n} booked places}}",
+  "@recordJoinKindPlaces": {
+    "description": "how many of the kind places move with a joining, a part of the sentence recordJoinMoves",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "recordJoinKindDrafts": "{n, plural, one{1 invoice draft} other{{n} invoice drafts}}",
+  "@recordJoinKindDrafts": {
+    "description": "how many of the kind drafts move with a joining, a part of the sentence recordJoinMoves",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "recordJoinKindQuoteDrafts": "{n, plural, one{1 quote draft} other{{n} quote drafts}}",
+  "@recordJoinKindQuoteDrafts": {
+    "description": "how many of the kind quote_drafts move with a joining, a part of the sentence recordJoinMoves",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "recordJoinKindOrderDrafts": "{n, plural, one{1 order draft} other{{n} order drafts}}",
+  "@recordJoinKindOrderDrafts": {
+    "description": "how many of the kind order_drafts move with a joining, a part of the sentence recordJoinMoves",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "recordJoinKindContacts": "{n, plural, one{1 contact person} other{{n} contact persons}}",
+  "@recordJoinKindContacts": {
+    "description": "how many of the kind contacts move with a joining, a part of the sentence recordJoinMoves",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "recordJoinKindAddresses": "{n, plural, one{1 further address} other{{n} further addresses}}",
+  "@recordJoinKindAddresses": {
+    "description": "how many of the kind addresses move with a joining, a part of the sentence recordJoinMoves",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "recordJoinKindItemCodes": "{n, plural, one{1 item code} other{{n} item codes}}",
+  "@recordJoinKindItemCodes": {
+    "description": "how many of the kind item_codes move with a joining, a part of the sentence recordJoinMoves",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "recordJoinKindOther": "{n, plural, one{1 other entry} other{{n} other entries}}",
+  "@recordJoinKindOther": {
+    "description": "how many things of a kind this app does not know move with a joining, a part of the sentence recordJoinMoves",
+    "placeholders": {
       "n": {
         "type": "int"
       }
@@ -165,14 +261,105 @@
       }
     }
   },
-  "recordJoinReason": "{reason, select, same_record{This is the same record twice. Choose another one.} joined{One of the two is already joined with another record. Choose the record it went into, or separate it first.} nobody{One of the two stands for no person or company. Choose another record.} both_login{Both have a sign-in of their own. Two sign-ins cannot become one, so the two stay apart.} login_goes{The record that goes has the sign-in. Let that record stay.} member_goes{The record that goes is a member. Let it stay, or end its membership first.} own_record{One of the two is your own record. Ask somebody else who manages members and customers.} details_not_seen{You do not see all the details that must be compared. Ask somebody who sees both records in full.} vat_id{The VAT numbers differ. If one is wrong, correct it on its record.} legal_id{The company registration numbers differ. If one is wrong, correct it on its record.} person_and_company{One is a person, the other a company. If they are the same, enter the company on both records or on neither.} both_linked{Both are linked to a business in DesKilo. End one of the two links first.} client_record{One of the two has client records you may not read. Ask somebody who may.} place_booked{A booked place does not fit with the bookings of the record that stays. Move or cancel one of them.} both_booked{Both are booked in the same class. Cancel one of the two bookings.} order_open{The record that goes has an open order. Finish or cancel it first.} quote_open{The record that goes has a quote that was sent or accepted. Settle it first.} teaches{One of the two teaches here, with engagements and fees in that name. The two stay apart.} works_here{One of the two is employed here, or the one that goes holds a role with rights. Take away the role first; an employment cannot move.} unbilled{The record that goes has charges that are on no invoice yet. Invoice them first.} decision_open{A request of the record that goes waits for a decision. Decide it first.} legal_hold{Something in one of the records must be kept unchanged by law. That hold has to end first.} payment_open{A payment of the record that goes is under way. Wait until it is finished.} hire_open{The record that goes has hired a room for a day ahead. Wait until it is over, or cancel it.} other{Something speaks against it that this app has no words for. Update the app and look again.}}",
-  "@recordJoinReason": {
-    "description": "why two records cannot be joined and what can be done; reason is the server's name of it",
-    "placeholders": {
-      "reason": {
-        "type": "String"
-      }
-    }
+  "recordJoinReasonSameRecord": "This is the same record twice. Choose another one.",
+  "@recordJoinReasonSameRecord": {
+    "description": "why two records cannot be joined and what can be done: the reason the server names same_record"
+  },
+  "recordJoinReasonJoined": "One of the two is already joined with another record. Choose the record it went into, or separate it first.",
+  "@recordJoinReasonJoined": {
+    "description": "why two records cannot be joined and what can be done: the reason the server names joined"
+  },
+  "recordJoinReasonNobody": "One of the two stands for no person or company. Choose another record.",
+  "@recordJoinReasonNobody": {
+    "description": "why two records cannot be joined and what can be done: the reason the server names nobody"
+  },
+  "recordJoinReasonBothLogin": "Both have a sign-in of their own. Two sign-ins cannot become one, so the two stay apart.",
+  "@recordJoinReasonBothLogin": {
+    "description": "why two records cannot be joined and what can be done: the reason the server names both_login"
+  },
+  "recordJoinReasonLoginGoes": "The record that goes has the sign-in. Let that record stay.",
+  "@recordJoinReasonLoginGoes": {
+    "description": "why two records cannot be joined and what can be done: the reason the server names login_goes"
+  },
+  "recordJoinReasonMemberGoes": "The record that goes is a member. Let it stay, or end its membership first.",
+  "@recordJoinReasonMemberGoes": {
+    "description": "why two records cannot be joined and what can be done: the reason the server names member_goes"
+  },
+  "recordJoinReasonOwnRecord": "One of the two is your own record. Ask somebody else who manages members and customers.",
+  "@recordJoinReasonOwnRecord": {
+    "description": "why two records cannot be joined and what can be done: the reason the server names own_record"
+  },
+  "recordJoinReasonDetailsNotSeen": "You do not see all the details that must be compared. Ask somebody who sees both records in full.",
+  "@recordJoinReasonDetailsNotSeen": {
+    "description": "why two records cannot be joined and what can be done: the reason the server names details_not_seen"
+  },
+  "recordJoinReasonVatId": "The VAT numbers differ. If one is wrong, correct it on its record.",
+  "@recordJoinReasonVatId": {
+    "description": "why two records cannot be joined and what can be done: the reason the server names vat_id"
+  },
+  "recordJoinReasonLegalId": "The company registration numbers differ. If one is wrong, correct it on its record.",
+  "@recordJoinReasonLegalId": {
+    "description": "why two records cannot be joined and what can be done: the reason the server names legal_id"
+  },
+  "recordJoinReasonPersonAndCompany": "One is a person, the other a company. If they are the same, enter the company on both records or on neither.",
+  "@recordJoinReasonPersonAndCompany": {
+    "description": "why two records cannot be joined and what can be done: the reason the server names person_and_company"
+  },
+  "recordJoinReasonBothLinked": "Both are linked to a business in DesKilo. End one of the two links first.",
+  "@recordJoinReasonBothLinked": {
+    "description": "why two records cannot be joined and what can be done: the reason the server names both_linked"
+  },
+  "recordJoinReasonClientRecord": "One of the two has client records you may not read. Ask somebody who may.",
+  "@recordJoinReasonClientRecord": {
+    "description": "why two records cannot be joined and what can be done: the reason the server names client_record"
+  },
+  "recordJoinReasonPlaceBooked": "A booked place does not fit with the bookings of the record that stays. Move or cancel one of them.",
+  "@recordJoinReasonPlaceBooked": {
+    "description": "why two records cannot be joined and what can be done: the reason the server names place_booked"
+  },
+  "recordJoinReasonBothBooked": "Both are booked in the same class. Cancel one of the two bookings.",
+  "@recordJoinReasonBothBooked": {
+    "description": "why two records cannot be joined and what can be done: the reason the server names both_booked"
+  },
+  "recordJoinReasonOrderOpen": "The record that goes has an open order. Finish or cancel it first.",
+  "@recordJoinReasonOrderOpen": {
+    "description": "why two records cannot be joined and what can be done: the reason the server names order_open"
+  },
+  "recordJoinReasonQuoteOpen": "The record that goes has a quote that was sent or accepted. Settle it first.",
+  "@recordJoinReasonQuoteOpen": {
+    "description": "why two records cannot be joined and what can be done: the reason the server names quote_open"
+  },
+  "recordJoinReasonTeaches": "One of the two teaches here, with engagements and fees in that name. The two stay apart.",
+  "@recordJoinReasonTeaches": {
+    "description": "why two records cannot be joined and what can be done: the reason the server names teaches"
+  },
+  "recordJoinReasonWorksHere": "One of the two is employed here, or the one that goes holds a role with rights. Take away the role first; an employment cannot move.",
+  "@recordJoinReasonWorksHere": {
+    "description": "why two records cannot be joined and what can be done: the reason the server names works_here"
+  },
+  "recordJoinReasonUnbilled": "The record that goes has charges that are on no invoice yet. Invoice them first.",
+  "@recordJoinReasonUnbilled": {
+    "description": "why two records cannot be joined and what can be done: the reason the server names unbilled"
+  },
+  "recordJoinReasonDecisionOpen": "A request of the record that goes waits for a decision. Decide it first.",
+  "@recordJoinReasonDecisionOpen": {
+    "description": "why two records cannot be joined and what can be done: the reason the server names decision_open"
+  },
+  "recordJoinReasonLegalHold": "Something in one of the records must be kept unchanged by law. That hold has to end first.",
+  "@recordJoinReasonLegalHold": {
+    "description": "why two records cannot be joined and what can be done: the reason the server names legal_hold"
+  },
+  "recordJoinReasonPaymentOpen": "A payment of the record that goes is under way. Wait until it is finished.",
+  "@recordJoinReasonPaymentOpen": {
+    "description": "why two records cannot be joined and what can be done: the reason the server names payment_open"
+  },
+  "recordJoinReasonHireOpen": "The record that goes has hired a room for a day ahead. Wait until it is over, or cancel it.",
+  "@recordJoinReasonHireOpen": {
+    "description": "why two records cannot be joined and what can be done: the reason the server names hire_open"
+  },
+  "recordJoinReasonOther": "Something speaks against it that this app has no words for. Update the app and look again.",
+  "@recordJoinReasonOther": {
+    "description": "why two records cannot be joined: a reason this app does not know"
   },
   "recordJoinDo": "Join",
   "@recordJoinDo": {

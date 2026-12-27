@@ -48741,94 +48741,135 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String recordJoinKind(String kind, int n) {
+  String recordJoinKindAddresses(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n autres adresses',
+      one: '$n autre adresse',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String recordJoinKindBookings(int n) {
     String _temp0 = intl.Intl.pluralLogic(
       n,
       locale: localeName,
       other: '$n cours à venir',
       one: '$n cours à venir',
     );
-    String _temp1 = intl.Intl.pluralLogic(
-      n,
-      locale: localeName,
-      other: '$n cycles de cours',
-      one: '$n cycle de cours',
-    );
-    String _temp2 = intl.Intl.pluralLogic(
-      n,
-      locale: localeName,
-      other: '$n cartes',
-      one: '$n carte',
-    );
-    String _temp3 = intl.Intl.pluralLogic(
-      n,
-      locale: localeName,
-      other: '$n abonnements',
-      one: '$n abonnement',
-    );
-    String _temp4 = intl.Intl.pluralLogic(
-      n,
-      locale: localeName,
-      other: '$n places réservées',
-      one: '$n place réservée',
-    );
-    String _temp5 = intl.Intl.pluralLogic(
-      n,
-      locale: localeName,
-      other: '$n brouillons de facture',
-      one: '$n brouillon de facture',
-    );
-    String _temp6 = intl.Intl.pluralLogic(
-      n,
-      locale: localeName,
-      other: '$n brouillons de devis',
-      one: '$n brouillon de devis',
-    );
-    String _temp7 = intl.Intl.pluralLogic(
-      n,
-      locale: localeName,
-      other: '$n brouillons de commande',
-      one: '$n brouillon de commande',
-    );
-    String _temp8 = intl.Intl.pluralLogic(
+    return '$_temp0';
+  }
+
+  @override
+  String recordJoinKindContacts(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
       n,
       locale: localeName,
       other: '$n contacts',
       one: '$n contact',
     );
-    String _temp9 = intl.Intl.pluralLogic(
+    return '$_temp0';
+  }
+
+  @override
+  String recordJoinKindCourses(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
       n,
       locale: localeName,
-      other: '$n autres adresses',
-      one: '$n autre adresse',
+      other: '$n cycles de cours',
+      one: '$n cycle de cours',
     );
-    String _temp10 = intl.Intl.pluralLogic(
+    return '$_temp0';
+  }
+
+  @override
+  String recordJoinKindDrafts(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n brouillons de facture',
+      one: '$n brouillon de facture',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String recordJoinKindItemCodes(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
       n,
       locale: localeName,
       other: '$n codes article',
       one: '$n code article',
     );
-    String _temp11 = intl.Intl.pluralLogic(
+    return '$_temp0';
+  }
+
+  @override
+  String recordJoinKindOrderDrafts(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n brouillons de commande',
+      one: '$n brouillon de commande',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String recordJoinKindOther(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
       n,
       locale: localeName,
       other: '$n autres éléments',
       one: '$n autre élément',
     );
-    String _temp12 = intl.Intl.selectLogic(kind, {
-      'bookings': '$_temp0',
-      'courses': '$_temp1',
-      'passes': '$_temp2',
-      'subscriptions': '$_temp3',
-      'places': '$_temp4',
-      'drafts': '$_temp5',
-      'quote_drafts': '$_temp6',
-      'order_drafts': '$_temp7',
-      'contacts': '$_temp8',
-      'addresses': '$_temp9',
-      'item_codes': '$_temp10',
-      'other': '$_temp11',
-    });
-    return '$_temp12';
+    return '$_temp0';
+  }
+
+  @override
+  String recordJoinKindPasses(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n cartes',
+      one: '$n carte',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String recordJoinKindPlaces(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n places réservées',
+      one: '$n place réservée',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String recordJoinKindQuoteDrafts(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n brouillons de devis',
+      one: '$n brouillon de devis',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String recordJoinKindSubscriptions(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n abonnements',
+      one: '$n abonnement',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -48902,38 +48943,104 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String recordJoinReason(String reason) {
-    String _temp0 = intl.Intl.selectLogic(reason, {
-      'same_record': 'C’est deux fois la même fiche. Choisissez-en une autre.',
-      'joined': 'L’une des deux est déjà réunie avec une autre fiche. Choisissez la fiche qui l’a intégrée, ou séparez-la d’abord.',
-      'nobody': 'L’une des deux ne représente ni personne ni société. Choisissez une autre fiche.',
-      'both_login': 'Les deux ont leur propre connexion. Deux connexions ne peuvent pas devenir une seule : les fiches restent séparées.',
-      'login_goes':
-          'La fiche intégrée possède la connexion. Faites rester cette fiche.',
-      'member_goes': 'La fiche intégrée est celle d’un membre. Faites-la rester, ou mettez d’abord fin à l’adhésion.',
-      'own_record': 'L’une des deux est votre propre fiche. Demandez à une autre personne qui gère les membres et les clients.',
-      'details_not_seen': 'Vous ne voyez pas toutes les données à comparer. Demandez à une personne qui voit les deux fiches en entier.',
-      'vat_id': 'Les numéros de TVA diffèrent. Si l’un est faux, corrigez-le sur sa fiche.',
-      'legal_id': 'Les numéros d’immatriculation diffèrent. Si l’un est faux, corrigez-le sur sa fiche.',
-      'person_and_company': 'L’une est une personne, l’autre une société. Si c’est la même, indiquez la société sur les deux fiches ou sur aucune.',
-      'both_linked': 'Les deux sont liées à une entreprise dans DesKilo. Mettez d’abord fin à l’une des deux liaisons.',
-      'client_record': 'L’une des deux a des dossiers que vous ne pouvez pas lire. Demandez à une personne qui y a droit.',
-      'place_booked': 'Une place réservée ne va pas avec les réservations de la fiche qui reste. Déplacez ou annulez l’une d’elles.',
-      'both_booked': 'Les deux sont inscrites au même cours. Annulez l’une des deux réservations.',
-      'order_open': 'La fiche intégrée a une commande en cours. Terminez-la ou annulez-la d’abord.',
-      'quote_open':
-          'La fiche intégrée a un devis envoyé ou accepté. Réglez-le d’abord.',
-      'teaches': 'L’une des deux enseigne ici, avec des accords et des honoraires à ce nom. Les fiches restent séparées.',
-      'works_here': 'L’une des deux est salariée ici, ou la fiche intégrée a un rôle avec des droits. Retirez d’abord le rôle ; un emploi ne peut pas être transféré.',
-      'unbilled': 'La fiche intégrée a des frais qui ne figurent encore sur aucune facture. Facturez-les d’abord.',
-      'decision_open': 'Une demande de la fiche intégrée attend une décision. Décidez-la d’abord.',
-      'legal_hold': 'Un élément de l’une des fiches doit légalement rester inchangé. Cette obligation doit d’abord prendre fin.',
-      'payment_open': 'Un paiement de la fiche intégrée est en cours. Attendez qu’il soit terminé.',
-      'hire_open': 'La fiche intégrée a loué une salle pour un jour à venir. Attendez que ce soit passé, ou annulez la location.',
-      'other': 'Quelque chose s’y oppose que cette application ne sait pas nommer. Mettez-la à jour et regardez à nouveau.',
-    });
-    return '$_temp0';
-  }
+  String get recordJoinReasonBothBooked =>
+      'Les deux sont inscrites au même cours. Annulez l’une des deux réservations.';
+
+  @override
+  String get recordJoinReasonBothLinked =>
+      'Les deux sont liées à une entreprise dans DesKilo. Mettez d’abord fin à l’une des deux liaisons.';
+
+  @override
+  String get recordJoinReasonBothLogin =>
+      'Les deux ont leur propre connexion. Deux connexions ne peuvent pas devenir une seule : les fiches restent séparées.';
+
+  @override
+  String get recordJoinReasonClientRecord =>
+      'L’une des deux a des dossiers que vous ne pouvez pas lire. Demandez à une personne qui y a droit.';
+
+  @override
+  String get recordJoinReasonDecisionOpen =>
+      'Une demande de la fiche intégrée attend une décision. Décidez-la d’abord.';
+
+  @override
+  String get recordJoinReasonDetailsNotSeen =>
+      'Vous ne voyez pas toutes les données à comparer. Demandez à une personne qui voit les deux fiches en entier.';
+
+  @override
+  String get recordJoinReasonHireOpen =>
+      'La fiche intégrée a loué une salle pour un jour à venir. Attendez que ce soit passé, ou annulez la location.';
+
+  @override
+  String get recordJoinReasonJoined =>
+      'L’une des deux est déjà réunie avec une autre fiche. Choisissez la fiche qui l’a intégrée, ou séparez-la d’abord.';
+
+  @override
+  String get recordJoinReasonLegalHold =>
+      'Un élément de l’une des fiches doit légalement rester inchangé. Cette obligation doit d’abord prendre fin.';
+
+  @override
+  String get recordJoinReasonLegalId =>
+      'Les numéros d’immatriculation diffèrent. Si l’un est faux, corrigez-le sur sa fiche.';
+
+  @override
+  String get recordJoinReasonLoginGoes =>
+      'La fiche intégrée possède la connexion. Faites rester cette fiche.';
+
+  @override
+  String get recordJoinReasonMemberGoes =>
+      'La fiche intégrée est celle d’un membre. Faites-la rester, ou mettez d’abord fin à l’adhésion.';
+
+  @override
+  String get recordJoinReasonNobody =>
+      'L’une des deux ne représente ni personne ni société. Choisissez une autre fiche.';
+
+  @override
+  String get recordJoinReasonOrderOpen =>
+      'La fiche intégrée a une commande en cours. Terminez-la ou annulez-la d’abord.';
+
+  @override
+  String get recordJoinReasonOther =>
+      'Quelque chose s’y oppose que cette application ne sait pas nommer. Mettez-la à jour et regardez à nouveau.';
+
+  @override
+  String get recordJoinReasonOwnRecord =>
+      'L’une des deux est votre propre fiche. Demandez à une autre personne qui gère les membres et les clients.';
+
+  @override
+  String get recordJoinReasonPaymentOpen =>
+      'Un paiement de la fiche intégrée est en cours. Attendez qu’il soit terminé.';
+
+  @override
+  String get recordJoinReasonPersonAndCompany =>
+      'L’une est une personne, l’autre une société. Si c’est la même, indiquez la société sur les deux fiches ou sur aucune.';
+
+  @override
+  String get recordJoinReasonPlaceBooked =>
+      'Une place réservée ne va pas avec les réservations de la fiche qui reste. Déplacez ou annulez l’une d’elles.';
+
+  @override
+  String get recordJoinReasonQuoteOpen =>
+      'La fiche intégrée a un devis envoyé ou accepté. Réglez-le d’abord.';
+
+  @override
+  String get recordJoinReasonSameRecord =>
+      'C’est deux fois la même fiche. Choisissez-en une autre.';
+
+  @override
+  String get recordJoinReasonTeaches =>
+      'L’une des deux enseigne ici, avec des accords et des honoraires à ce nom. Les fiches restent séparées.';
+
+  @override
+  String get recordJoinReasonUnbilled =>
+      'La fiche intégrée a des frais qui ne figurent encore sur aucune facture. Facturez-les d’abord.';
+
+  @override
+  String get recordJoinReasonVatId =>
+      'Les numéros de TVA diffèrent. Si l’un est faux, corrigez-le sur sa fiche.';
+
+  @override
+  String get recordJoinReasonWorksHere =>
+      'L’une des deux est salariée ici, ou la fiche intégrée a un rôle avec des droits. Retirez d’abord le rôle ; un emploi ne peut pas être transféré.';
 
   @override
   String recordJoinRefused(String name) {

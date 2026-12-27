@@ -3,7 +3,7 @@
 // Joining two records of one person: choosing the other record, both side by side, the reasons against it with what can be
 // done, and a retry that joins once.
 import 'package:deskilo/app/record_joining/record_join_compare.dart';
-import '../../helpers/pump_app.dart';
+import 'package:deskilo/app/record_joining/record_join_words.dart';
 import 'package:deskilo/core/failure/app_failure.dart';
 import 'package:deskilo/core/help/help_dot.dart';
 import 'package:deskilo/core/parties/record_joining.dart';
@@ -12,6 +12,7 @@ import 'package:deskilo/l10n/app_localizations_en.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import '../../helpers/pump_app.dart';
 import 'record_join_kit.dart';
 
 final _en = AppLocalizationsEn();
@@ -63,7 +64,7 @@ void main() {
   testWidgets('a reason against it is said with what can be done, and nothing can be joined', (tester) async {
     await JoinKit(annaFields: const {'vat_id': 'FR 1'}, customerFields: const {'vat_id': 'FR 2'}).pump(tester);
     await _compare(tester);
-    expect(find.text(_en.recordJoinReason('vat_id')), findsOneWidget);
+    expect(find.text(recordJoinReasonText(_en, 'vat_id')), findsOneWidget);
     expect(_mayJoin(tester), isFalse);
   });
 
@@ -71,7 +72,7 @@ void main() {
     await JoinKit().pump(tester);
     await _compare(tester);
     await tapAndSettle(tester, find.byKey(const ValueKey('record-join-stays-c-1')));
-    expect(find.text(_en.recordJoinReason('member_goes')), findsOneWidget);
+    expect(find.text(recordJoinReasonText(_en, 'member_goes')), findsOneWidget);
     expect(find.byKey(const ValueKey('record-join-other-way')), findsOneWidget);
     expect(_mayJoin(tester), isFalse);
     await tapAndSettle(tester, find.byKey(const ValueKey('record-join-stays-anna')));
@@ -83,7 +84,7 @@ void main() {
     await _compare(tester);
     expect(_mayJoin(tester), isTrue);
     final why = find.byKey(const ValueKey('record-join-not-this-way'));
-    expect(find.descendant(of: why, matching: find.text(_en.recordJoinReason('member_goes'))), findsOneWidget);
+    expect(find.descendant(of: why, matching: find.text(recordJoinReasonText(_en, 'member_goes'))), findsOneWidget);
   });
 
   testWidgets('with both ways free nothing is said against either', (tester) async {
@@ -154,10 +155,10 @@ void main() {
 
   test('every reason and every kind the server knows has words of its own', () {
     for (final reason in recordJoinReasons) {
-      expect(_en.recordJoinReason(reason), isNot(_en.recordJoinReason('new')), reason: reason);
+      expect(recordJoinReasonText(_en, reason), isNot(recordJoinReasonText(_en, 'new')), reason: reason);
     }
     for (final kind in recordJoinKinds) {
-      expect(_en.recordJoinKind(kind, 2), isNot(_en.recordJoinKind('new', 2)), reason: kind);
+      expect(recordJoinKindText(_en, kind, 2), isNot(recordJoinKindText(_en, 'new', 2)), reason: kind);
     }
   });
 }

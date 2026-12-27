@@ -74117,11 +74117,77 @@ abstract class AppLocalizations {
   /// **'{n, plural, one{1 invoice stays as issued and is shown with the record that stays.} other{{n} invoices stay as issued and are shown with the record that stays.}}'**
   String recordJoinInvoicesStay(int n);
 
-  /// a number of things of one kind that move to the record that stays, as part of a list; kind is the server's name of it
+  /// how many of the kind addresses move with a joining, a part of the sentence recordJoinMoves
   ///
   /// In en, this message translates to:
-  /// **'{kind, select, bookings{{n, plural, one{1 coming class} other{{n} coming classes}}} courses{{n, plural, one{1 course} other{{n} courses}}} passes{{n, plural, one{1 pass} other{{n} passes}}} subscriptions{{n, plural, one{1 subscription} other{{n} subscriptions}}} places{{n, plural, one{1 booked place} other{{n} booked places}}} drafts{{n, plural, one{1 invoice draft} other{{n} invoice drafts}}} quote_drafts{{n, plural, one{1 quote draft} other{{n} quote drafts}}} order_drafts{{n, plural, one{1 order draft} other{{n} order drafts}}} contacts{{n, plural, one{1 contact person} other{{n} contact persons}}} addresses{{n, plural, one{1 further address} other{{n} further addresses}}} item_codes{{n, plural, one{1 item code} other{{n} item codes}}} other{{n, plural, one{1 other entry} other{{n} other entries}}}}'**
-  String recordJoinKind(String kind, int n);
+  /// **'{n, plural, one{1 further address} other{{n} further addresses}}'**
+  String recordJoinKindAddresses(int n);
+
+  /// how many of the kind bookings move with a joining, a part of the sentence recordJoinMoves
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, one{1 coming class} other{{n} coming classes}}'**
+  String recordJoinKindBookings(int n);
+
+  /// how many of the kind contacts move with a joining, a part of the sentence recordJoinMoves
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, one{1 contact person} other{{n} contact persons}}'**
+  String recordJoinKindContacts(int n);
+
+  /// how many of the kind courses move with a joining, a part of the sentence recordJoinMoves
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, one{1 course} other{{n} courses}}'**
+  String recordJoinKindCourses(int n);
+
+  /// how many of the kind drafts move with a joining, a part of the sentence recordJoinMoves
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, one{1 invoice draft} other{{n} invoice drafts}}'**
+  String recordJoinKindDrafts(int n);
+
+  /// how many of the kind item_codes move with a joining, a part of the sentence recordJoinMoves
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, one{1 item code} other{{n} item codes}}'**
+  String recordJoinKindItemCodes(int n);
+
+  /// how many of the kind order_drafts move with a joining, a part of the sentence recordJoinMoves
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, one{1 order draft} other{{n} order drafts}}'**
+  String recordJoinKindOrderDrafts(int n);
+
+  /// how many things of a kind this app does not know move with a joining, a part of the sentence recordJoinMoves
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, one{1 other entry} other{{n} other entries}}'**
+  String recordJoinKindOther(int n);
+
+  /// how many of the kind passes move with a joining, a part of the sentence recordJoinMoves
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, one{1 pass} other{{n} passes}}'**
+  String recordJoinKindPasses(int n);
+
+  /// how many of the kind places move with a joining, a part of the sentence recordJoinMoves
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, one{1 booked place} other{{n} booked places}}'**
+  String recordJoinKindPlaces(int n);
+
+  /// how many of the kind quote_drafts move with a joining, a part of the sentence recordJoinMoves
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, one{1 quote draft} other{{n} quote drafts}}'**
+  String recordJoinKindQuoteDrafts(int n);
+
+  /// how many of the kind subscriptions move with a joining, a part of the sentence recordJoinMoves
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, one{1 subscription} other{{n} subscriptions}}'**
+  String recordJoinKindSubscriptions(int n);
 
   /// more records match than are listed; n is how many
   ///
@@ -74195,11 +74261,155 @@ abstract class AppLocalizations {
   /// **'{n, plural, one{1 past class stays with the record that goes.} other{{n} past classes stay with the record that goes.}}'**
   String recordJoinPastClasses(int n);
 
-  /// why two records cannot be joined and what can be done; reason is the server's name of it
+  /// why two records cannot be joined and what can be done: the reason the server names both_booked
   ///
   /// In en, this message translates to:
-  /// **'{reason, select, same_record{This is the same record twice. Choose another one.} joined{One of the two is already joined with another record. Choose the record it went into, or separate it first.} nobody{One of the two stands for no person or company. Choose another record.} both_login{Both have a sign-in of their own. Two sign-ins cannot become one, so the two stay apart.} login_goes{The record that goes has the sign-in. Let that record stay.} member_goes{The record that goes is a member. Let it stay, or end its membership first.} own_record{One of the two is your own record. Ask somebody else who manages members and customers.} details_not_seen{You do not see all the details that must be compared. Ask somebody who sees both records in full.} vat_id{The VAT numbers differ. If one is wrong, correct it on its record.} legal_id{The company registration numbers differ. If one is wrong, correct it on its record.} person_and_company{One is a person, the other a company. If they are the same, enter the company on both records or on neither.} both_linked{Both are linked to a business in DesKilo. End one of the two links first.} client_record{One of the two has client records you may not read. Ask somebody who may.} place_booked{A booked place does not fit with the bookings of the record that stays. Move or cancel one of them.} both_booked{Both are booked in the same class. Cancel one of the two bookings.} order_open{The record that goes has an open order. Finish or cancel it first.} quote_open{The record that goes has a quote that was sent or accepted. Settle it first.} teaches{One of the two teaches here, with engagements and fees in that name. The two stay apart.} works_here{One of the two is employed here, or the one that goes holds a role with rights. Take away the role first; an employment cannot move.} unbilled{The record that goes has charges that are on no invoice yet. Invoice them first.} decision_open{A request of the record that goes waits for a decision. Decide it first.} legal_hold{Something in one of the records must be kept unchanged by law. That hold has to end first.} payment_open{A payment of the record that goes is under way. Wait until it is finished.} hire_open{The record that goes has hired a room for a day ahead. Wait until it is over, or cancel it.} other{Something speaks against it that this app has no words for. Update the app and look again.}}'**
-  String recordJoinReason(String reason);
+  /// **'Both are booked in the same class. Cancel one of the two bookings.'**
+  String get recordJoinReasonBothBooked;
+
+  /// why two records cannot be joined and what can be done: the reason the server names both_linked
+  ///
+  /// In en, this message translates to:
+  /// **'Both are linked to a business in DesKilo. End one of the two links first.'**
+  String get recordJoinReasonBothLinked;
+
+  /// why two records cannot be joined and what can be done: the reason the server names both_login
+  ///
+  /// In en, this message translates to:
+  /// **'Both have a sign-in of their own. Two sign-ins cannot become one, so the two stay apart.'**
+  String get recordJoinReasonBothLogin;
+
+  /// why two records cannot be joined and what can be done: the reason the server names client_record
+  ///
+  /// In en, this message translates to:
+  /// **'One of the two has client records you may not read. Ask somebody who may.'**
+  String get recordJoinReasonClientRecord;
+
+  /// why two records cannot be joined and what can be done: the reason the server names decision_open
+  ///
+  /// In en, this message translates to:
+  /// **'A request of the record that goes waits for a decision. Decide it first.'**
+  String get recordJoinReasonDecisionOpen;
+
+  /// why two records cannot be joined and what can be done: the reason the server names details_not_seen
+  ///
+  /// In en, this message translates to:
+  /// **'You do not see all the details that must be compared. Ask somebody who sees both records in full.'**
+  String get recordJoinReasonDetailsNotSeen;
+
+  /// why two records cannot be joined and what can be done: the reason the server names hire_open
+  ///
+  /// In en, this message translates to:
+  /// **'The record that goes has hired a room for a day ahead. Wait until it is over, or cancel it.'**
+  String get recordJoinReasonHireOpen;
+
+  /// why two records cannot be joined and what can be done: the reason the server names joined
+  ///
+  /// In en, this message translates to:
+  /// **'One of the two is already joined with another record. Choose the record it went into, or separate it first.'**
+  String get recordJoinReasonJoined;
+
+  /// why two records cannot be joined and what can be done: the reason the server names legal_hold
+  ///
+  /// In en, this message translates to:
+  /// **'Something in one of the records must be kept unchanged by law. That hold has to end first.'**
+  String get recordJoinReasonLegalHold;
+
+  /// why two records cannot be joined and what can be done: the reason the server names legal_id
+  ///
+  /// In en, this message translates to:
+  /// **'The company registration numbers differ. If one is wrong, correct it on its record.'**
+  String get recordJoinReasonLegalId;
+
+  /// why two records cannot be joined and what can be done: the reason the server names login_goes
+  ///
+  /// In en, this message translates to:
+  /// **'The record that goes has the sign-in. Let that record stay.'**
+  String get recordJoinReasonLoginGoes;
+
+  /// why two records cannot be joined and what can be done: the reason the server names member_goes
+  ///
+  /// In en, this message translates to:
+  /// **'The record that goes is a member. Let it stay, or end its membership first.'**
+  String get recordJoinReasonMemberGoes;
+
+  /// why two records cannot be joined and what can be done: the reason the server names nobody
+  ///
+  /// In en, this message translates to:
+  /// **'One of the two stands for no person or company. Choose another record.'**
+  String get recordJoinReasonNobody;
+
+  /// why two records cannot be joined and what can be done: the reason the server names order_open
+  ///
+  /// In en, this message translates to:
+  /// **'The record that goes has an open order. Finish or cancel it first.'**
+  String get recordJoinReasonOrderOpen;
+
+  /// why two records cannot be joined: a reason this app does not know
+  ///
+  /// In en, this message translates to:
+  /// **'Something speaks against it that this app has no words for. Update the app and look again.'**
+  String get recordJoinReasonOther;
+
+  /// why two records cannot be joined and what can be done: the reason the server names own_record
+  ///
+  /// In en, this message translates to:
+  /// **'One of the two is your own record. Ask somebody else who manages members and customers.'**
+  String get recordJoinReasonOwnRecord;
+
+  /// why two records cannot be joined and what can be done: the reason the server names payment_open
+  ///
+  /// In en, this message translates to:
+  /// **'A payment of the record that goes is under way. Wait until it is finished.'**
+  String get recordJoinReasonPaymentOpen;
+
+  /// why two records cannot be joined and what can be done: the reason the server names person_and_company
+  ///
+  /// In en, this message translates to:
+  /// **'One is a person, the other a company. If they are the same, enter the company on both records or on neither.'**
+  String get recordJoinReasonPersonAndCompany;
+
+  /// why two records cannot be joined and what can be done: the reason the server names place_booked
+  ///
+  /// In en, this message translates to:
+  /// **'A booked place does not fit with the bookings of the record that stays. Move or cancel one of them.'**
+  String get recordJoinReasonPlaceBooked;
+
+  /// why two records cannot be joined and what can be done: the reason the server names quote_open
+  ///
+  /// In en, this message translates to:
+  /// **'The record that goes has a quote that was sent or accepted. Settle it first.'**
+  String get recordJoinReasonQuoteOpen;
+
+  /// why two records cannot be joined and what can be done: the reason the server names same_record
+  ///
+  /// In en, this message translates to:
+  /// **'This is the same record twice. Choose another one.'**
+  String get recordJoinReasonSameRecord;
+
+  /// why two records cannot be joined and what can be done: the reason the server names teaches
+  ///
+  /// In en, this message translates to:
+  /// **'One of the two teaches here, with engagements and fees in that name. The two stay apart.'**
+  String get recordJoinReasonTeaches;
+
+  /// why two records cannot be joined and what can be done: the reason the server names unbilled
+  ///
+  /// In en, this message translates to:
+  /// **'The record that goes has charges that are on no invoice yet. Invoice them first.'**
+  String get recordJoinReasonUnbilled;
+
+  /// why two records cannot be joined and what can be done: the reason the server names vat_id
+  ///
+  /// In en, this message translates to:
+  /// **'The VAT numbers differ. If one is wrong, correct it on its record.'**
+  String get recordJoinReasonVatId;
+
+  /// why two records cannot be joined and what can be done: the reason the server names works_here
+  ///
+  /// In en, this message translates to:
+  /// **'One of the two is employed here, or the one that goes holds a role with rights. Take away the role first; an employment cannot move.'**
+  String get recordJoinReasonWorksHere;
 
   /// heading over the reasons why the two cannot be joined while name stays
   ///

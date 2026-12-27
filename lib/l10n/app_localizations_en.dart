@@ -48211,94 +48211,135 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String recordJoinKind(String kind, int n) {
+  String recordJoinKindAddresses(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n further addresses',
+      one: '1 further address',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String recordJoinKindBookings(int n) {
     String _temp0 = intl.Intl.pluralLogic(
       n,
       locale: localeName,
       other: '$n coming classes',
       one: '1 coming class',
     );
-    String _temp1 = intl.Intl.pluralLogic(
-      n,
-      locale: localeName,
-      other: '$n courses',
-      one: '1 course',
-    );
-    String _temp2 = intl.Intl.pluralLogic(
-      n,
-      locale: localeName,
-      other: '$n passes',
-      one: '1 pass',
-    );
-    String _temp3 = intl.Intl.pluralLogic(
-      n,
-      locale: localeName,
-      other: '$n subscriptions',
-      one: '1 subscription',
-    );
-    String _temp4 = intl.Intl.pluralLogic(
-      n,
-      locale: localeName,
-      other: '$n booked places',
-      one: '1 booked place',
-    );
-    String _temp5 = intl.Intl.pluralLogic(
-      n,
-      locale: localeName,
-      other: '$n invoice drafts',
-      one: '1 invoice draft',
-    );
-    String _temp6 = intl.Intl.pluralLogic(
-      n,
-      locale: localeName,
-      other: '$n quote drafts',
-      one: '1 quote draft',
-    );
-    String _temp7 = intl.Intl.pluralLogic(
-      n,
-      locale: localeName,
-      other: '$n order drafts',
-      one: '1 order draft',
-    );
-    String _temp8 = intl.Intl.pluralLogic(
+    return '$_temp0';
+  }
+
+  @override
+  String recordJoinKindContacts(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
       n,
       locale: localeName,
       other: '$n contact persons',
       one: '1 contact person',
     );
-    String _temp9 = intl.Intl.pluralLogic(
+    return '$_temp0';
+  }
+
+  @override
+  String recordJoinKindCourses(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
       n,
       locale: localeName,
-      other: '$n further addresses',
-      one: '1 further address',
+      other: '$n courses',
+      one: '1 course',
     );
-    String _temp10 = intl.Intl.pluralLogic(
+    return '$_temp0';
+  }
+
+  @override
+  String recordJoinKindDrafts(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n invoice drafts',
+      one: '1 invoice draft',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String recordJoinKindItemCodes(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
       n,
       locale: localeName,
       other: '$n item codes',
       one: '1 item code',
     );
-    String _temp11 = intl.Intl.pluralLogic(
+    return '$_temp0';
+  }
+
+  @override
+  String recordJoinKindOrderDrafts(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n order drafts',
+      one: '1 order draft',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String recordJoinKindOther(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
       n,
       locale: localeName,
       other: '$n other entries',
       one: '1 other entry',
     );
-    String _temp12 = intl.Intl.selectLogic(kind, {
-      'bookings': '$_temp0',
-      'courses': '$_temp1',
-      'passes': '$_temp2',
-      'subscriptions': '$_temp3',
-      'places': '$_temp4',
-      'drafts': '$_temp5',
-      'quote_drafts': '$_temp6',
-      'order_drafts': '$_temp7',
-      'contacts': '$_temp8',
-      'addresses': '$_temp9',
-      'item_codes': '$_temp10',
-      'other': '$_temp11',
-    });
-    return '$_temp12';
+    return '$_temp0';
+  }
+
+  @override
+  String recordJoinKindPasses(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n passes',
+      one: '1 pass',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String recordJoinKindPlaces(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n booked places',
+      one: '1 booked place',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String recordJoinKindQuoteDrafts(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n quote drafts',
+      one: '1 quote draft',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String recordJoinKindSubscriptions(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n subscriptions',
+      one: '1 subscription',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -48371,40 +48412,104 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String recordJoinReason(String reason) {
-    String _temp0 = intl.Intl.selectLogic(reason, {
-      'same_record': 'This is the same record twice. Choose another one.',
-      'joined': 'One of the two is already joined with another record. Choose the record it went into, or separate it first.',
-      'nobody': 'One of the two stands for no person or company. Choose another record.',
-      'both_login': 'Both have a sign-in of their own. Two sign-ins cannot become one, so the two stay apart.',
-      'login_goes':
-          'The record that goes has the sign-in. Let that record stay.',
-      'member_goes': 'The record that goes is a member. Let it stay, or end its membership first.',
-      'own_record': 'One of the two is your own record. Ask somebody else who manages members and customers.',
-      'details_not_seen': 'You do not see all the details that must be compared. Ask somebody who sees both records in full.',
-      'vat_id':
-          'The VAT numbers differ. If one is wrong, correct it on its record.',
-      'legal_id': 'The company registration numbers differ. If one is wrong, correct it on its record.',
-      'person_and_company': 'One is a person, the other a company. If they are the same, enter the company on both records or on neither.',
-      'both_linked': 'Both are linked to a business in DesKilo. End one of the two links first.',
-      'client_record': 'One of the two has client records you may not read. Ask somebody who may.',
-      'place_booked': 'A booked place does not fit with the bookings of the record that stays. Move or cancel one of them.',
-      'both_booked':
-          'Both are booked in the same class. Cancel one of the two bookings.',
-      'order_open':
-          'The record that goes has an open order. Finish or cancel it first.',
-      'quote_open': 'The record that goes has a quote that was sent or accepted. Settle it first.',
-      'teaches': 'One of the two teaches here, with engagements and fees in that name. The two stay apart.',
-      'works_here': 'One of the two is employed here, or the one that goes holds a role with rights. Take away the role first; an employment cannot move.',
-      'unbilled': 'The record that goes has charges that are on no invoice yet. Invoice them first.',
-      'decision_open': 'A request of the record that goes waits for a decision. Decide it first.',
-      'legal_hold': 'Something in one of the records must be kept unchanged by law. That hold has to end first.',
-      'payment_open': 'A payment of the record that goes is under way. Wait until it is finished.',
-      'hire_open': 'The record that goes has hired a room for a day ahead. Wait until it is over, or cancel it.',
-      'other': 'Something speaks against it that this app has no words for. Update the app and look again.',
-    });
-    return '$_temp0';
-  }
+  String get recordJoinReasonBothBooked =>
+      'Both are booked in the same class. Cancel one of the two bookings.';
+
+  @override
+  String get recordJoinReasonBothLinked =>
+      'Both are linked to a business in DesKilo. End one of the two links first.';
+
+  @override
+  String get recordJoinReasonBothLogin =>
+      'Both have a sign-in of their own. Two sign-ins cannot become one, so the two stay apart.';
+
+  @override
+  String get recordJoinReasonClientRecord =>
+      'One of the two has client records you may not read. Ask somebody who may.';
+
+  @override
+  String get recordJoinReasonDecisionOpen =>
+      'A request of the record that goes waits for a decision. Decide it first.';
+
+  @override
+  String get recordJoinReasonDetailsNotSeen =>
+      'You do not see all the details that must be compared. Ask somebody who sees both records in full.';
+
+  @override
+  String get recordJoinReasonHireOpen =>
+      'The record that goes has hired a room for a day ahead. Wait until it is over, or cancel it.';
+
+  @override
+  String get recordJoinReasonJoined =>
+      'One of the two is already joined with another record. Choose the record it went into, or separate it first.';
+
+  @override
+  String get recordJoinReasonLegalHold =>
+      'Something in one of the records must be kept unchanged by law. That hold has to end first.';
+
+  @override
+  String get recordJoinReasonLegalId =>
+      'The company registration numbers differ. If one is wrong, correct it on its record.';
+
+  @override
+  String get recordJoinReasonLoginGoes =>
+      'The record that goes has the sign-in. Let that record stay.';
+
+  @override
+  String get recordJoinReasonMemberGoes =>
+      'The record that goes is a member. Let it stay, or end its membership first.';
+
+  @override
+  String get recordJoinReasonNobody =>
+      'One of the two stands for no person or company. Choose another record.';
+
+  @override
+  String get recordJoinReasonOrderOpen =>
+      'The record that goes has an open order. Finish or cancel it first.';
+
+  @override
+  String get recordJoinReasonOther =>
+      'Something speaks against it that this app has no words for. Update the app and look again.';
+
+  @override
+  String get recordJoinReasonOwnRecord =>
+      'One of the two is your own record. Ask somebody else who manages members and customers.';
+
+  @override
+  String get recordJoinReasonPaymentOpen =>
+      'A payment of the record that goes is under way. Wait until it is finished.';
+
+  @override
+  String get recordJoinReasonPersonAndCompany =>
+      'One is a person, the other a company. If they are the same, enter the company on both records or on neither.';
+
+  @override
+  String get recordJoinReasonPlaceBooked =>
+      'A booked place does not fit with the bookings of the record that stays. Move or cancel one of them.';
+
+  @override
+  String get recordJoinReasonQuoteOpen =>
+      'The record that goes has a quote that was sent or accepted. Settle it first.';
+
+  @override
+  String get recordJoinReasonSameRecord =>
+      'This is the same record twice. Choose another one.';
+
+  @override
+  String get recordJoinReasonTeaches =>
+      'One of the two teaches here, with engagements and fees in that name. The two stay apart.';
+
+  @override
+  String get recordJoinReasonUnbilled =>
+      'The record that goes has charges that are on no invoice yet. Invoice them first.';
+
+  @override
+  String get recordJoinReasonVatId =>
+      'The VAT numbers differ. If one is wrong, correct it on its record.';
+
+  @override
+  String get recordJoinReasonWorksHere =>
+      'One of the two is employed here, or the one that goes holds a role with rights. Take away the role first; an employment cannot move.';
 
   @override
   String recordJoinRefused(String name) {

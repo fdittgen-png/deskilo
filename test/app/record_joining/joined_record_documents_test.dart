@@ -103,7 +103,7 @@ class _Statements implements CustomerStatementReader {
         memberId: memberId,
         from: from,
         to: to,
-        currencies: const [PeriodCurrency(currency: 'EUR', openingCents: 0, closingCents: 1000, movements: [])],
+        currencies: const [PeriodCurrency(currency: 'EUR', openingCents: 0, closingCents: 1000)],
       );
 }
 
