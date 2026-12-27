@@ -44315,6 +44315,110 @@ class AppLocalizationsEn extends AppLocalizations {
       'This time counts in no total until it is accepted.';
 
   @override
+  String get projectWorkAllDates => 'All dates';
+
+  @override
+  String get projectWorkBasis => 'Basis';
+
+  @override
+  String get projectWorkBillableHours => 'Billable hours';
+
+  @override
+  String get projectWorkByDay => 'By work day';
+
+  @override
+  String get projectWorkCost => 'Cost before VAT';
+
+  @override
+  String get projectWorkCostWithVat => 'Cost with VAT';
+
+  @override
+  String projectWorkCounted(String time) {
+    return '$time counted, by work day';
+  }
+
+  @override
+  String get projectWorkExport => 'Export (CSV)';
+
+  @override
+  String projectWorkFilters(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Filter ($count)',
+      one: 'Filter ($count)',
+      zero: 'Filter',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String projectWorkFrom(String day) {
+    return 'From $day';
+  }
+
+  @override
+  String get projectWorkGone => 'No longer there';
+
+  @override
+  String projectWorkInvoiceSelected(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Invoice selected ($count)',
+      one: 'Invoice selected ($count)',
+      zero: 'Invoice selected',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String projectWorkLater(String time, String amount) {
+    return 'Planned for later and not counted: $time, $amount';
+  }
+
+  @override
+  String get projectWorkMilestoneGone => 'This milestone is no longer there.';
+
+  @override
+  String get projectWorkMinutes => 'Time in minutes';
+
+  @override
+  String get projectWorkNet => 'Net sales';
+
+  @override
+  String get projectWorkNoSuppliers =>
+      'Work done by suppliers is not in this list. You need the right to purchases to see it.';
+
+  @override
+  String get projectWorkNoneFound => 'No work matches these filters.';
+
+  @override
+  String get projectWorkNotOnInvoice => 'Only time and sales go on an invoice.';
+
+  @override
+  String get projectWorkPersonGone =>
+      'This person is no longer on the project.';
+
+  @override
+  String get projectWorkPrice => 'Price before VAT';
+
+  @override
+  String get projectWorkPrint => 'Print (PDF)';
+
+  @override
+  String get projectWorkPrintFailed =>
+      'The list could not be made ready to print. Try again.';
+
+  @override
+  String get projectWorkThisWeek => 'This week';
+
+  @override
+  String projectWorkUntil(String day) {
+    return 'Until $day';
+  }
+
+  @override
   String projectsAddKind(String kind) {
     return '+ $kind';
   }
@@ -53677,7 +53781,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get searchWordsFunctionProjectTime =>
-      'timesheet, hours, work time, record hours';
+      'timesheet, hours, work time, record hours, hours report';
 
   @override
   String get searchWordsFunctionPromotions => 'sale, special offer';

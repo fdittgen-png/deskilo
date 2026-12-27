@@ -6,7 +6,6 @@ import 'package:flutter/material.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../domain/project.dart';
-import '../domain/project_rules.dart';
 import 'project_contacts.dart';
 import 'project_entry_card.dart';
 import 'project_people_shown.dart';
@@ -54,7 +53,12 @@ class ProjectPageActions {
     required this.openWork,
     required this.order,
     required this.entry,
+    this.invoiceSelected,
   });
+
+  /// Opens the choice of work for an invoice with the entries of these ids ticked; null on a closed project, and where the
+  /// server does not say which work is ready.
+  final ValueChanged<Set<String>>? invoiceSelected;
 
   /// Opens the editor of a new entry of a kind.
   final ValueChanged<ProjectKind> add;
@@ -79,8 +83,10 @@ class ProjectPageActions {
 
 /// The work of a project: the kinds of entry to add while it is open, and every entry with what can be done with it.
 class ProjectWorkPart extends StatelessWidget {
-  const ProjectWorkPart({super.key, required this.shown, required this.actions});
+  const ProjectWorkPart({super.key, required this.shown, required this.actions, required this.list});
 
+  /// The recorded work, narrowed as the page's address says.
+  final Widget list;
   final ProjectShown shown;
   final ProjectPageActions actions;
 
@@ -108,8 +114,7 @@ class ProjectWorkPart extends StatelessWidget {
           nameOf: (e) => shown.people.nameOf(e.doer?.member),
           onRemove: shown.project.closed ? null : actions.entry.remove,
         ),
-        for (final e in projectWork(shown.entries))
-          ProjectEntryCard(entry: e, supplier: shown.supplierOf(e), people: shown.people, actions: actions.entry),
+        list,
       ],
     );
   }
