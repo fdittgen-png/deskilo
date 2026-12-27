@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 
 import '../../../core/i18n/format_controller.dart';
 import '../../../core/l10n/context_l10n.dart';
+import '../../../l10n/app_localizations.dart';
 import '../../../core/ui/form_kit.dart';
 import '../../../core/ui/inline_banner.dart';
 import '../../../core/ui/kit/status_chip.dart';
@@ -23,6 +24,7 @@ class SessionFeeDocument extends StatelessWidget {
     required this.onLink,
     required this.onOpenBill,
     required this.onMakeAgain,
+    this.mayWithdraw,
   });
 
   final SessionFeeStatement statement;
@@ -30,6 +32,20 @@ class SessionFeeDocument extends StatelessWidget {
   final VoidCallback? onLink;
   final ValueChanged<String> onOpenBill;
   final VoidCallback? onMakeAgain;
+
+  /// Whether the reader may withdraw an approved bill, which linking an invoice does; null while it is not known.
+  final bool? mayWithdraw;
+
+  /// What linking an invoice does to an approved bill and who may do it; after the exchange, that the invoice still waits.
+  List<Widget> _exchange(AppLocalizations l10n, FeeStanding standing) => [
+    if (statement.exchangeWithdraws) ...[
+      const FormGap.small(),
+      Text(l10n.sessionFeeExchangeAhead, key: const ValueKey('fee-exchange-ahead')),
+      if (mayWithdraw == false) Text(l10n.sessionFeeExchangeRight, key: const ValueKey('fee-exchange-right')),
+    ],
+    if (!statement.generated && standing == FeeStanding.toApprove)
+      Text(l10n.sessionFeeExchangeWaits, key: const ValueKey('fee-exchange-waits')),
+  ];
 
   @override
   Widget build(BuildContext context) {
@@ -67,6 +83,7 @@ class SessionFeeDocument extends StatelessWidget {
             key: const ValueKey('fee-document'),
           ),
           if (statement.generated && invoice != null) Text(l10n.sessionFeeBillEvidence(number(invoice))),
+          ..._exchange(l10n, standing),
         ],
         if (open != null && invoice != null) ...[
           const FormGap.small(),

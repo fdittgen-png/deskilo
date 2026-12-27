@@ -24,7 +24,8 @@ import '../../../core/ui/form_kit.dart';
 import '../../../core/ui/kit/page_bar.dart';
 import '../../money/domain/purchase.dart' show PurchaseSummary;
 import '../../money/providers/business_day_provider.dart' show businessDayProvider;
-import '../../workspace/providers/workspace_providers.dart' show currentWorkspaceProvider;
+import '../../workspace/domain/workspace_permission.dart';
+import '../../workspace/providers/workspace_providers.dart' show currentWorkspaceProvider, myPermissionsProvider;
 import '../application/session_fee_commands.dart';
 import '../domain/session_fee_changes.dart';
 import '../domain/session_fee_worth.dart';
@@ -248,6 +249,7 @@ class _FeeStatementBodyState extends ConsumerState<_FeeStatementBody> {
       );
     }
     final makes = ref.watch(feeMakesBillProvider(widget.workspaceId));
+    final rights = ref.watch(myPermissionsProvider);
     final key = (workspaceId: widget.workspaceId, supplierId: widget.supplierId, from: widget.month);
     final bills = ref.watch(unlinkedFeeBillsProvider(key));
     final free = bills.value;
@@ -280,6 +282,7 @@ class _FeeStatementBodyState extends ConsumerState<_FeeStatementBody> {
           unlinked: free?.length ?? 0,
           onLink: _busy || free == null ? null : () => _link(s, free),
           onOpenBill: _openBill,
+          mayWithdraw: rights.isEmpty ? null : rights.contains(WorkspacePermission.approveExpenses), // empty while it is read
           onMakeAgain: makesBill != true || _busy
               ? null
               : () => _act((_) => _commands.confirm(widget.workspaceId, s, replaceRejected: true)),

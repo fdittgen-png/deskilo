@@ -356,6 +356,9 @@ class SessionFeeStatement {
   /// A difference nobody accepted: the invoice was edited since, or differs before the statement is confirmed.
   int? get openDifferenceMinor => (differenceMinor ?? 0) == (acceptedDifferenceMinor ?? 0) ? null : differenceMinor;
 
+  /// The app's own bill is approved, so an invoice linked now makes the app withdraw it (where nothing was paid on it).
+  bool get exchangeWithdraws => generated && invoice == null && FeeStanding.of(this) == FeeStanding.approved;
+
   /// The bill was rejected or withdrawn, so the fees are owed by nothing.
   bool get billRejected => confirmed && (document?.dead ?? false);
 }
