@@ -4,6 +4,8 @@
 // invoice page read an invoice the same way, from the same matches,
 // reminders, rules, holds, transmissions and payment events, so the page
 // and the line it was opened from cannot say two different things.
+import 'dart:async';
+
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:flutter/foundation.dart' show visibleForTesting;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -22,6 +24,7 @@ import '../../providers/billing_run_overview_providers.dart';
 import '../../providers/credit_move_providers.dart';
 import '../../providers/customer_statement_providers.dart';
 import '../../providers/money_providers.dart';
+import '../../providers/money_workspace_seam.dart' show currentWorkspaceProvider;
 import '../../providers/pay_back_providers.dart';
 import '../../providers/rental_charge_providers.dart';
 import '../widgets/invoice_journey_view.dart';
@@ -196,6 +199,13 @@ final unassignedMoneyProvider = FutureProvider.autoDispose<UnassignedMoney>((
   final (id, currency) = ref.watch(
     invoicingBusinessProvider.select((b) => (b.id, b.currency)),
   );
+  if (id.isEmpty) {
+    // No business is known yet, so there is nothing to ask with. Once one is, the watch above starts this read anew: this
+    // run then waits for good rather than answer "no money" in between.
+    final open = await ref.watch(currentWorkspaceProvider.future);
+    if (open == null) return UnassignedMoney(currency: currency, paymentsOf: const {});
+    return Completer<UnassignedMoney>().future;
+  }
   final invoiceQueries = ref.watch(invoiceQueriesProvider);
   final moves = ref.watch(creditMoveCommandsProvider);
   final accounts = ref.watch(memberAccountQueriesProvider);
