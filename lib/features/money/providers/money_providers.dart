@@ -42,6 +42,7 @@ Future<PriceNegotiation> priceNegotiation(Ref ref, String memberId) =>
       'money',
       'price negotiation',
       () => ref.read(commercialTermsProvider).fetchPriceNegotiation(memberId),
+      source: priceNegotiationProvider.name,
     );
 
 /// #870 — is the seller a non-profit association? It decides what the

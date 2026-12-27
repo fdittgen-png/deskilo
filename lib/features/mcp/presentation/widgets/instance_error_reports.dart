@@ -2,7 +2,7 @@
 //
 // #4416 — the error reports the apps sent to this installation, for its
 // operator (the server refuses anyone else, 0956): newest first, each with its
-// kind, code, app version, platform and time, and its stack as the app
+// name, kind, code, app version, platform and time, and its stack as the app
 // redacted it. Read only; a business member never reaches it.
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -110,7 +110,8 @@ class _ErrorReportsListState extends ConsumerState<InstanceErrorReportsList> {
   }
 }
 
-/// One report: what kind, which app, when; opened, its redacted stack.
+/// One report: what failed, which kind of error, which app, when; opened, its redacted stack. A report without a name
+/// of what failed has the kind of the error as its title.
 class _ReportTile extends StatelessWidget {
   const _ReportTile({required this.report});
 
@@ -128,11 +129,12 @@ class _ReportTile extends StatelessWidget {
     return ExpansionTile(
       key: ValueKey('instance-error-report-${r.id}'),
       tilePadding: EdgeInsets.zero,
-      title: Text(r.failureType),
+      title: Text(r.source ?? r.failureType),
       subtitle: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         mainAxisSize: MainAxisSize.min,
         children: [
+          if (r.source != null) Text(r.failureType),
           Text(facts),
           if (r.failureCode case final code?)
             Text(l10n.instanceErrorReportCode(code)),

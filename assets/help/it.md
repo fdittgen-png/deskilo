@@ -2489,7 +2489,8 @@ Vuole sapere che cosa invia l'app quando qualcosa va storto, oppure impedirlo.
 **Da sapere**
 
 - Una segnalazione va solo all'installazione a cui ha effettuato l'accesso, mai a un'altra società. Il suo operatore la legge; le aziende di cui è membro non la vedono.
-- Indica la versione dell'app, la piattaforma, il tipo di errore e il punto dell'app in cui è avvenuto. Non contiene mai ciò che ha digitato, il testo dell'errore, un indirizzo e-mail, un nome o una chiave.
+- Indica la versione dell'app, la piattaforma, il tipo di errore, il punto dell'app in cui è avvenuto e il nome che il programma stesso dà alla parte che non ha funzionato. Non contiene mai ciò che ha digitato, il testo dell'errore, un indirizzo e-mail, il nome di una persona o una chiave.
+- Un rifiuto che l'app prevede, per esempio un posto già occupato, non è un errore e non viene inviato.
 - Ogni persona invia al massimo un numero stabilito di segnalazioni all'ora, una segnalazione ha una dimensione massima e l'installazione elimina le segnalazioni dopo un numero stabilito di giorni. L'operatore stabilisce tutti e tre.
 - Disattivato, nulla lascia il dispositivo: l'errore resta nel registro di questo dispositivo. Un assistente collegato al Suo account non invia mai una segnalazione.
 - Dove un'azienda attiva **Tempi dei moduli**, lo stesso interruttore consente anche all'app di inviare quanto ha impiegato ogni modulo a comparire e cosa ha atteso: lo schema di indirizzo del modulo, i nomi di ciò che ha caricato e la durata di ogni parte. Mai un identificativo, un valore digitato, un indirizzo e-mail o un nome; l'installazione li ripulisce di nuovo prima di conservarli. Disattivato, nessun tempo lascia il dispositivo.
@@ -9691,7 +9692,7 @@ Gestisce l'installazione e vuole vedere che cosa è andato storto nelle app coll
 
 **Da sapere**
 
-- Una segnalazione indica il punto dell'app e il tipo di errore, il suo codice, la versione dell'app, la piattaforma e l'ora. Non contiene mai ciò che una persona ha digitato, un indirizzo e-mail, un nome o una chiave.
+- Una segnalazione ha come titolo il nome che il programma dà alla parte che non ha funzionato; un'app precedente non ne invia, e allora al suo posto c'è il tipo di errore. Sotto ci sono il tipo di errore e il punto dell'app, la versione dell'app, la piattaforma, l'ora e il suo codice. Non contiene mai ciò che una persona ha digitato, un indirizzo e-mail, il nome di una persona o una chiave.
 - Solo l'operatore dell'installazione le legge; le aziende dell'installazione non le vedono mai.
 - Nelle impostazioni, **Segnalazioni di errore per persona e ora**, **Dimensione massima di una segnalazione di errore** e **Conservare le segnalazioni di errore per** stabiliscono quante ne arrivano, quanto grandi e per quanto tempo. Ogni persona può disattivare le segnalazioni sul proprio dispositivo.
 

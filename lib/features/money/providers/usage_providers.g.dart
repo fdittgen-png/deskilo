@@ -76,7 +76,7 @@ final class UsageReadProvider
   }
 }
 
-String _$usageReadHash() => r'b956fda39160e8e1b59c480467a7987c060b1025';
+String _$usageReadHash() => r'38a67be7b78a90383094a1de63167ecc067ca3cb';
 
 /// #2590 — one month of usage as a PURE read, with how complete it is: it
 /// records nothing, and a month nobody has recorded reads as incomplete.

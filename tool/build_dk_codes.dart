@@ -38,7 +38,18 @@ String dkCodeSource(List<String> codes) {
   for (final c in codes) {
     b.writeln("  static const ${c.toLowerCase()} = '$c';");
   }
-  b.writeln('}');
+  b
+    ..writeln()
+    ..writeln('  /// Every code above: a refusal with one of them is an answer this version of the app knows.')
+    ..writeln('  static const Set<String> known = {');
+  const perLine = 12; // so that the list stays far below the limit of a file
+  for (var i = 0; i < codes.length; i += perLine) {
+    final end = i + perLine < codes.length ? i + perLine : codes.length;
+    b.writeln('    ${codes.sublist(i, end).map((c) => c.toLowerCase()).join(', ')},');
+  }
+  b
+    ..writeln('  };')
+    ..writeln('}');
   return b.toString();
 }
 

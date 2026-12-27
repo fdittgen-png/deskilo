@@ -18,7 +18,7 @@
 | edit | what the person changed in the editor's own controls | the field it belongs to; a child (a choice, a label) by its key, never by its position or its text |
 | answer | a refusal the server worded, a lost connection, a request held for approval | a `Refusal` with its code, a `TransportFailure` |
 | fault | an answer that could not be read, or a defect of the app | `Unreadable`, `Defect`, with the stack of the first catch |
-| error report | a fault as it may leave the device | where it was recorded, its kind, its code and its redacted stack; never its sentence |
+| error report | a fault as it may leave the device | where it was recorded, its kind, its code, the program's own name for what failed and its redacted stack; never its sentence |
 
 ## Relationships and cardinalities
 

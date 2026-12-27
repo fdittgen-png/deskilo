@@ -11,6 +11,7 @@
 import 'dart:async';
 import 'dart:collection';
 
+import '../codes/dk_code.dart';
 import 'trace_logger.dart';
 import 'trace_report.dart';
 
@@ -38,6 +39,15 @@ enum _Drop {
   notStored,
 }
 
+/// Whether [entry] is a refusal the app expects: the server said no with a
+/// refusal code this version knows (a place that is taken, a period that is
+/// closed). An answer, not a fault, so it stays in the trace of the device. A
+/// code this version does not know, a refusal without a code of its own and a
+/// table that refused the right are faults and are reported.
+bool _isExpectedRefusal(TraceEntry entry) =>
+    DkCode.known.contains(entry.errorCode);
+
+/// Sends the errors of the trace to the installation, within its limits.
 class TraceReporter {
   TraceReporter({
     required Stream<TraceEntry> entries,
@@ -80,11 +90,14 @@ class TraceReporter {
   Future<void> get idle => _inFlight ?? Future.value();
   Future<void>? _inFlight;
 
+  /// Puts [entry] into the waiting line, or leaves it out: no fault, already
+  /// reported, or more than may go.
   void _onEntry(TraceEntry entry) {
     // Only an error is sent, and never one of this reporter's own lines: a
     // failing door must not report its own failure through the same door.
     if (_disposed ||
         entry.level != TraceLevel.error ||
+        _isExpectedRefusal(entry) ||
         entry.area == traceReportArea) {
       return;
     }

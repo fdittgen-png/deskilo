@@ -80,6 +80,7 @@ class TraceEntry {
     this.stack,
     this.errorType,
     this.errorCode,
+    this.source,
   });
 
   final DateTime ts;
@@ -94,6 +95,10 @@ class TraceEntry {
   /// where [error] is its text and may quote a person's data.
   final String? errorType;
   final String? errorCode;
+
+  /// The name the program gives what failed: a provider's or a server function's. Never a class (a release build
+  /// shortens those), a key or a value; null where the program has no name for it.
+  final String? source;
 }
 
 
@@ -152,12 +157,14 @@ class TraceLogger {
   Future<void> flush() => _io;
 
   /// Records an entry. Never throws; file persistence is fire-and-forget.
+  /// [source] is the program's own name for what failed ([TraceEntry.source]).
   void log(
     TraceLevel level,
     String area,
     String message, {
     Object? error,
     StackTrace? stackTrace,
+    String? source,
   }) {
     final entry = TraceEntry(
       ts: DateTime.now().toUtc(),
@@ -168,6 +175,7 @@ class TraceLogger {
       stack: stackTrace?.toString(),
       errorType: error?.runtimeType.toString(),
       errorCode: error == null ? null : errorCodeOf(error),
+      source: source,
     );
     _buffer.add(entry);
     if (_buffer.length > capacity) {
@@ -203,8 +211,9 @@ class TraceLogger {
     return count >= _escalateAfter ? TraceLevel.error : TraceLevel.warn;
   }
 
+  /// Records a failure, a single lost connection one level down; [source] as in [log].
   void error(String area, String message,
-          {Object? error, StackTrace? stackTrace}) =>
+          {Object? error, StackTrace? stackTrace, String? source}) =>
       log(
         // #1135 — a lost connection is not a defect, and filing it as one
         // makes the Errors filter useless. In a field trace of 67
@@ -221,6 +230,7 @@ class TraceLogger {
         message,
         error: error,
         stackTrace: stackTrace,
+        source: source,
       );
 
   /// One line per entry:
