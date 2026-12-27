@@ -6,10 +6,11 @@
 // "Reverse charge for EU businesses" switch) and the buyer (a billing customer of the space, else a member).
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 
-import '../../../../../features/money/domain/standalone_line.dart';
 import '../../../../country/postal_geography.dart';
 import '../../../demo_workspace_context.dart' show demoTaxReference;
 import '../../workspace_repository.dart';
+import 'demo_standalone_domain.dart';
+import 'demo_standalone_rules.dart' show DemoLineVat;
 
 /// Who buys, for tax: the country, the stated capacity (`business`, `consumer`, `unknown`) and the treatment.
 typedef DemoBuyerTax = ({String country, String capacity, VatTreatment treatment});
@@ -25,15 +26,16 @@ class DemoLineTax {
 
   /// What the VAT of [line] is when [workspaceId] sells it to [subjectId]: its category, the country of a building abroad
   /// (empty for none), and what is still to be said about that building, as the server's issuer judges it.
-  ({String category, String place, BuildingVatAsk? ask}) taxOf(String workspaceId, String subjectId, StandaloneLine line) {
+  ({DemoLineVat vat, BuildingVatAsk? ask}) taxOf(String workspaceId, String subjectId, StandaloneLine line) {
     final business = _business();
     final seller = business?.workspaces.where((w) => w.id == workspaceId).firstOrNull;
     final said = line.onProperty ? line.placeCountry ?? '' : '';
     final before = categoryOf(workspaceId, subjectId, line.supply);
-    if (business == null || seller == null || said.isEmpty) return (category: before, place: '', ask: null);
+    final atHome = (vat: (category: before, place: ''), ask: null);
+    if (business == null || seller == null || said.isEmpty) return atHome;
     final reference = demoTaxReference();
     final country = euCountryCode(said, reference: reference);
-    if (country == euCountryCode(seller.countryCode, reference: reference)) return (category: before, place: '', ask: null);
+    if (country == euCountryCode(seller.countryCode, reference: reference)) return atHome;
     final known = PostalGeography.countries.any((c) => c.code == country);
     final buyer = _buyer(business, workspaceId, subjectId);
     final judged = buildingVat(
@@ -44,7 +46,10 @@ class DemoLineTax {
       buyerCapacity: buyer.capacity,
       reference: reference,
     );
-    return (category: judged.category.isEmpty ? before : judged.category, place: known ? country : '', ask: judged.ask);
+    return (
+      vat: (category: judged.category.isEmpty ? before : judged.category, place: known ? country : ''),
+      ask: judged.ask,
+    );
   }
 
   /// The category a [supply] line [workspaceId] sells to [subjectId] takes: '' when the seller's regime decides

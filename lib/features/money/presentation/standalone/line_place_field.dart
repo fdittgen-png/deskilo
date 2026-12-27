@@ -25,6 +25,7 @@ class LinePlaceField extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l = context.l10n;
     return BuildingPlaceFields(
+      key: ValueKey('standalone-line-$index-place'),
       keyPrefix: 'standalone-line-$index-place',
       home: ref.watch(currentWorkspaceProvider).value?.countryCode ?? '',
       country: form.placeCountry,

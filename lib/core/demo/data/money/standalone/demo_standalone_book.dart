@@ -136,8 +136,7 @@ class DemoStandaloneBook {
         rental.rates[l.reservationChargeId] ?? rate?.percent ?? money.defaultVatPercent,
         currency: currency,
         goods: goods,
-        category: judged.category,
-        place: judged.place,
+        vat: judged.vat,
       );
       missing.addAll(built.missing);
       if (built.line case final line?) lines.add(line);

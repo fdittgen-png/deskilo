@@ -122,7 +122,7 @@ class StandaloneLineForm {
   /// Every field stays editable and is what the line saves: the catalogue is read to fill the line in, never to compute it.
   /// With [keepTyped] (a service made from this line) a price and a unit the person gave the line stay.
   void pick(InvoiceService? service, {required String priceText, bool keepTyped = false}) {
-    final onBuilding = (service?.supply ?? (_from ?? _newLine).supply) == 'property';
+    final onBuilding = StandaloneLine.isOnProperty(service?.supply ?? (_from ?? _newLine).supply);
     if (onBuilding != onProperty) askPlaceAnew();
     final typed = description.text.trim();
     final priceOfTheirs = keepTyped && price.text.trim().isNotEmpty && price.text.trim() != autoPrice;
@@ -230,7 +230,7 @@ class StandaloneLineForm {
   bool get onProperty =>
       rental == null &&
       itemId == null &&
-      (serviceId == null ? (_from ?? _newLine).onProperty : (serviceSupply ?? _from?.supply) == 'property');
+      (serviceId == null ? (_from ?? _newLine).onProperty : StandaloneLine.isOnProperty(serviceSupply ?? _from?.supply));
 
   /// Whether the line sells something of the catalogue, which may have a configured price.
   bool get sells => itemId != null || serviceId != null;

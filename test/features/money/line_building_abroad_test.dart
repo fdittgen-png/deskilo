@@ -79,7 +79,7 @@ Future<StandaloneLine Function()> _pump(WidgetTester tester, StandaloneLineForm 
 
 /// A frozen line with [category], for [supply], on a building in [place], as the Demo freezes it.
 InvoiceLine _frozen(String category, {String supply = 'general', String place = ''}) => invoiceLineFromSnapshot(
-  demoStandaloneLine(1, _line({'supply': supply}), 20, currency: 'EUR', goods: null, category: category, place: place).line!,
+  demoStandaloneLine(1, _line({'supply': supply}), 20, currency: 'EUR', goods: null, vat: (category: category, place: place)).line!,
 );
 
 void main() {

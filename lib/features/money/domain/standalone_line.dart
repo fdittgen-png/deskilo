@@ -104,7 +104,10 @@ class StandaloneLine {
   final Map<String, Object?>? textFacts;
 
   /// Whether the line is work connected with a property, taxed where the property lies.
-  bool get onProperty => supply == 'property';
+  bool get onProperty => isOnProperty(supply);
+
+  /// Whether a line or a service that supplies [supply] is work connected with a property.
+  static bool isOnProperty(String? supply) => supply == 'property';
 
   /// The country the building of the line stands in; null for one in the business's own country and for any other line.
   final String? placeCountry;
@@ -277,7 +280,7 @@ class StandaloneLine {
       supply: r.stringOr('supply', 'general'),
       vatRateId: r.stringOrNull('vat_rate_id'),
       placeCountry: r.stringOrNull('place_country'),
-      placeVatReviewed: r.json['place_vat_reviewed'] == true,
+      placeVatReviewed: r.raw('place_vat_reviewed') == true,
       itemId: r.stringOrNull('item_id'),
       variantId: r.stringOrNull('variant_id'),
       serviceId: r.stringOrNull('service_id'),

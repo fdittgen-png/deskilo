@@ -10156,6 +10156,8 @@ const List<String> uiKeyPatterns = [
   'standalone-line-{}-more-mark',
   'standalone-line-{}-no-vat',
   'standalone-line-{}-pieces',
+  'standalone-line-{}-place',
+  'standalone-line-{}-place-field',
   'standalone-line-{}-price',
   'standalone-line-{}-price-problem',
   'standalone-line-{}-price-reset',

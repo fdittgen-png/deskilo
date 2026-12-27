@@ -373,7 +373,14 @@ void _checkNoCosts(String op, _Row data) {
 }
 
 /// The facts of a project nobody chose yet.
-const _Row _noFacts = {'lead': null, 'supply': null, 'vat_rate_id': null, 'cost_budget': null, 'closed_on': null, ...demoNoPlace};
+const _Row _noFacts = {
+  'lead': null,
+  'supply': null,
+  'vat_rate_id': null,
+  'cost_budget': null,
+  'closed_on': null,
+  ...demoNoPlace,
+};
 
 /// The project [data] is about; null for a new one.
 _Row? _projectOf(_Book book, _Row data) => book.projects.where((p) => p['id'] == data['id']).firstOrNull;
