@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// A delivery charge falls due with the goods it goes with: the app answers what 1462_charge_due_with_goods.sql answers.
+// A delivery charge falls due with the goods it goes with: the app answers what 1461_charge_due_with_goods.sql answers.
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:flutter_test/flutter_test.dart';
 

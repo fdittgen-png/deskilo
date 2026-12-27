@@ -403,4 +403,4 @@ $$;
 revoke execute on function public.customer_order_rest_preview_v1(uuid, uuid, integer) from public, anon;
 grant execute on function public.customer_order_rest_preview_v1(uuid, uuid, integer) to authenticated;
 
-select public.set_deskilo_schema_version(1462);
+select public.set_deskilo_schema_version(1461);

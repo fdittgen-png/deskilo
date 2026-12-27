@@ -2,7 +2,7 @@
 //
 // One sale of a French business: goods of 100.00 and their freight of 10.00, delivered in December with a deposit of 30 % paid in
 // November, and the rest paid in January. The return, the books and the French sales report date its tax alike;
-// 1462_charge_due_with_goods.sql compares the return and the books on the server.
+// 1461_charge_due_with_goods.sql compares the return and the books on the server.
 import 'package:deskilo/core/vat/tax_reference_active.dart';
 import 'package:deskilo/features/money/domain/book_chart.dart';
 import 'package:deskilo/features/money/domain/fr_ereporting.dart';
