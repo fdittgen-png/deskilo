@@ -26,4 +26,4 @@ final supplierBilledProvider = FutureProvider.autoDispose.family<SupplierBilled,
   return SupplierBilled([
     for (final (i, d) in details.indexed) (day: bills[i].day, currency: d.summary.currency, lines: d.lines),
   ]);
-}));
+}), name: 'supplierBilledProvider');

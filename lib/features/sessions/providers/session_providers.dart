@@ -112,16 +112,18 @@ export 'session_roster_providers.dart' show sessionRosterPortProvider; // #3635
 
 /// #4690 -- the places a class room may be (each level, then its rooms, desks and seats, named by their path); none
 /// until the app wires the business's floor plan (app/session_wiring.dart), and then the room's sheet offers them.
-final sessionRoomPlacesProvider = FutureProvider<List<TillBoardPlace>>((ref) async => const []);
+final sessionRoomPlacesProvider = FutureProvider<List<TillBoardPlace>>((ref) async => const [], name: 'sessionRoomPlacesProvider');
 
 /// The rooms of [workspaceId], retired ones included, by name.
 final sessionRoomsProvider = FutureProvider.family<List<SessionRoom>, String>(
   (ref, workspaceId) => ref.watch(sessionResourceRepositoryProvider).rooms(workspaceId),
+  name: 'sessionRoomsProvider',
 );
 
 /// The kinds of rooms of [workspaceId] by name, read again whenever a form that offers them opens.
 final sessionRoomKindsProvider = FutureProvider.autoDispose.family<List<String>, String>(
   (ref, workspaceId) => ref.watch(sessionResourceRepositoryProvider).roomKinds(workspaceId),
+  name: 'sessionRoomKindsProvider',
 );
 
 /// #4719 -- the bookings that meet the planned classes of a room, read again whenever the rooms are (a save reads both).
@@ -132,7 +134,7 @@ final sessionRoomClashesProvider =
       .watch(sessionRoomsProvider(key.workspaceId).future)
       .then((_) => repository.roomPlaceClashes(key.workspaceId, key.roomId));
   return shownWithClients(ref, read, (clashes) => [for (final c in clashes) recordingRoomClash(c)]);
-});
+}, name: 'sessionRoomClashesProvider');
 
 /// #4352 -- where a practitioner's engagements are read. The Demo overrides it.
 final practitionerEngagementReaderProvider = Provider<PractitionerEngagementReader>(
@@ -152,7 +154,7 @@ final practitionerEngagementsProvider = FutureProvider.autoDispose
     read,
     (engagements, suppliers) => [for (final e in engagements) recordingEngagement(e, suppliers)],
   );
-});
+}, name: 'practitionerEngagementsProvider');
 
 /// Where the sessions waiting for their engagement are read, and one is chosen. The Demo overrides it.
 final sessionEngagementPortProvider = Provider<SessionEngagementPort>(
@@ -171,7 +173,7 @@ final sessionEngagementsWaitingProvider =
     read,
     (waiting, keys) => [for (final s in waiting) recordingEngagementWaiting(s, keys)],
   );
-});
+}, name: 'sessionEngagementsWaitingProvider');
 
 /// What the list of waiting sessions does: chooses an engagement.
 final sessionEngagementCommandsProvider = Provider<SessionEngagementCommands>(
@@ -186,6 +188,7 @@ final sessionResourceCommandsProvider = Provider<SessionResourceCommands>(
 /// The timetable's entries of [workspaceId], retired ones included, by weekday and time.
 final sessionTimetableProvider = FutureProvider.family<List<TimetableEntry>, String>(
   (ref, workspaceId) => ref.watch(sessionTimetableRepositoryProvider).entries(workspaceId),
+  name: 'sessionTimetableProvider',
 );
 
 /// The timetable of a business with the names of its services, teachers and rooms as they were read last, null until all of
@@ -229,13 +232,14 @@ final sessionEntryLeadersProvider = FutureProvider.autoDispose
       .watch(sessionTimetableProvider(key.workspaceId).future)
       .then((_) => repository.leadersOf(key.workspaceId, key.entryId, on: key.on));
   return shownWithPractitioners(ref, key.workspaceId, read, recordingEntryLeaders);
-});
+}, name: 'sessionEntryLeadersProvider');
 
 /// #3631 -- how many sessions of an entry ahead somebody booked, by business and entry.
 final sessionTimetableBookedAheadProvider = FutureProvider.family<int, ({String workspaceId, String entryId})>(
   (ref, key) => ref
       .watch(sessionTimetableRepositoryProvider)
       .bookedAhead(key.workspaceId, key.entryId, ref.read(clockProvider).now()),
+  name: 'sessionTimetableBookedAheadProvider',
 );
 
 /// What the timetable's editor does.
@@ -252,6 +256,7 @@ final sessionPlanReaderProvider = Provider<SessionPlanReader>(
 final sessionPlanWeekProvider = FutureProvider.autoDispose
     .family<List<PlannedSession>, ({String workspaceId, DateTime from, DateTime to})>(
   (ref, key) => ref.watch(sessionPlanReaderProvider).sessions(key.workspaceId, from: key.from, to: key.to),
+  name: 'sessionPlanWeekProvider',
 );
 
 /// #4690 1b -- where the planner reads when the placed rooms are booked (the Demo overrides the week's read).
@@ -265,4 +270,5 @@ final roomBookedSpansProvider = FutureProvider.autoDispose
     .family<List<RoomBookedSpan>, ({String workspaceId, DateTime from, DateTime to})>(
       (ref, key) => ref.watch(_roomBookedSpansReaderProvider).spans(key.workspaceId, from: key.from, to: key.to),
       retry: (_, _) => null,
+      name: 'roomBookedSpansProvider',
     );

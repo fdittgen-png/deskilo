@@ -22,6 +22,7 @@ final businessesSummaryPortProvider = Provider<BusinessesSummaryPort>(
 /// The businesses the person runs, with their figures.
 final businessesSummaryProvider = FutureProvider.autoDispose<List<BusinessSummary>>(
   (ref) => ref.watch(businessesSummaryPortProvider).read(),
+  name: 'businessesSummaryProvider',
 );
 
 /// Where a person who runs several businesses opens on this device. The Demo keeps it in memory.
@@ -32,7 +33,7 @@ final startPageProvider = FutureProvider<StartPage>((ref) async {
   final account = ref.watch(currentAccountIdProvider);
   if (account == null) return StartPage.summary;
   return ref.watch(startPageStoreProvider).read(account);
-});
+}, name: 'startPageProvider');
 
 /// Keeps the person's choice of where to open.
 Future<void> chooseStartPage(WidgetRef ref, StartPage page) async {

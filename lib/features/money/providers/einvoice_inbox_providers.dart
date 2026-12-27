@@ -69,7 +69,7 @@ final eInvoiceInboxAsSentProvider = FutureProvider.autoDispose.family<List<Inbox
   if (!ref.watch(recordingPrivacyProvider)) return read;
   read.ignore();
   return ref.watch(eInvoiceInboxRepositoryProvider).fetchInbox(workspaceId);
-});
+}, name: 'eInvoiceInboxAsSentProvider');
 
 /// [entry] as the pages of [workspaceId] name it: the seller and the numbers are invented while the app is filmed.
 Future<LinkedInvoiceEntry> _shownEntry(Ref ref, String workspaceId, LinkedInvoiceEntry entry) async =>
@@ -124,7 +124,7 @@ final purchaseNewAccountsProvider = FutureProvider.autoDispose
               entry.accountsToAsk.isNotEmpty)
             await _shownEntry(ref, key.workspaceId, entry),
       ];
-    }));
+    }), name: 'purchaseNewAccountsProvider');
 
 /// Whether a purchase in [state] is still to be decided.
 bool _isOpen(PurchaseState state) => state == PurchaseState.draft || state == PurchaseState.pending;
@@ -164,7 +164,7 @@ final waitingLinkedInvoicesProvider = FutureProvider.autoDispose.family<List<Inb
     for (final d in delivered)
       if (linkedInvoiceWaits(d, purchaseState: states[d.purchaseId])) d,
   ];
-}));
+}), name: 'waitingLinkedInvoicesProvider');
 
 /// Reads the filed expenses a document may be the invoice of, as the pages offer them: their notes are references while
 /// the app is filmed.

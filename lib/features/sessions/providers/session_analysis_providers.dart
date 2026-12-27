@@ -17,6 +17,7 @@ final sessionAnalysisPortProvider = Provider<SessionAnalysisPort>(
 /// The classes of the coming days of a business; they name nobody.
 final classesAheadProvider = FutureProvider.autoDispose.family<ClassesAhead, String>(
   (ref, workspaceId) => ref.watch(sessionAnalysisPortProvider).classesAhead(workspaceId),
+  name: 'classesAheadProvider',
 );
 
 /// The passes of a business that end soon, each person named as a recording may show them.
@@ -26,4 +27,5 @@ final passesEndingProvider = FutureProvider.autoDispose.family<PassesEnding, Str
     ref.watch(sessionAnalysisPortProvider).passesEnding(workspaceId),
     recordingPassesEnding,
   ),
+  name: 'passesEndingProvider',
 );

@@ -6,4 +6,4 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../domain/setting_place.dart';
 
-final settingPlacesProvider = FutureProvider.autoDispose.family<List<SettingPlace>, String>((ref, workspaceId) async => const <SettingPlace>[]);
+final settingPlacesProvider = FutureProvider.autoDispose.family<List<SettingPlace>, String>((ref, workspaceId) async => const <SettingPlace>[], name: 'settingPlacesProvider');

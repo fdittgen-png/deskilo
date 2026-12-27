@@ -803,12 +803,14 @@ final class McpPolicyFamily extends $Family
   String toString() => r'mcpPolicyProvider';
 }
 
-/// #1625 — the six separate facts for one person on one workspace.
+/// #1625 — the six separate facts for one person on one workspace. Whether it
+/// shares a read depends on the active target, so it is held until that is known.
 
 @ProviderFor(mcpAccessStatus)
 final mcpAccessStatusProvider = McpAccessStatusFamily._();
 
-/// #1625 — the six separate facts for one person on one workspace.
+/// #1625 — the six separate facts for one person on one workspace. Whether it
+/// shares a read depends on the active target, so it is held until that is known.
 
 final class McpAccessStatusProvider
     extends
@@ -818,7 +820,8 @@ final class McpAccessStatusProvider
           FutureOr<McpAccessStatus>
         >
     with $FutureModifier<McpAccessStatus>, $FutureProvider<McpAccessStatus> {
-  /// #1625 — the six separate facts for one person on one workspace.
+  /// #1625 — the six separate facts for one person on one workspace. Whether it
+  /// shares a read depends on the active target, so it is held until that is known.
   McpAccessStatusProvider._({
     required McpAccessStatusFamily super.from,
     required McpContextRef super.argument,
@@ -863,9 +866,10 @@ final class McpAccessStatusProvider
   }
 }
 
-String _$mcpAccessStatusHash() => r'567631c2914da7c9d0b994046f2481e04bb71972';
+String _$mcpAccessStatusHash() => r'541e3e6a4ce3a003000e0663affa3777e049247b';
 
-/// #1625 — the six separate facts for one person on one workspace.
+/// #1625 — the six separate facts for one person on one workspace. Whether it
+/// shares a read depends on the active target, so it is held until that is known.
 
 final class McpAccessStatusFamily extends $Family
     with $FunctionalFamilyOverride<FutureOr<McpAccessStatus>, McpContextRef> {
@@ -878,7 +882,8 @@ final class McpAccessStatusFamily extends $Family
         isAutoDispose: true,
       );
 
-  /// #1625 — the six separate facts for one person on one workspace.
+  /// #1625 — the six separate facts for one person on one workspace. Whether it
+  /// shares a read depends on the active target, so it is held until that is known.
 
   McpAccessStatusProvider call(McpContextRef context) =>
       McpAccessStatusProvider._(argument: context, from: this);

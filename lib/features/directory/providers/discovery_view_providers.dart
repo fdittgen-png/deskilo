@@ -28,9 +28,10 @@ MapServices mapServices(Ref ref) =>
 class DiscoveryView extends _$DiscoveryView {
   @override
   Future<DiscoveryViewPreference> build() async {
+    final store = ref.watch(discoveryViewStoreProvider);
     final namespace = await ref.watch(savedPlacesNamespaceProvider.future);
     if (namespace == null) return const DiscoveryViewPreference();
-    return await ref.watch(discoveryViewStoreProvider).read(namespace) ??
+    return await store.read(namespace) ??
         const DiscoveryViewPreference();
   }
 

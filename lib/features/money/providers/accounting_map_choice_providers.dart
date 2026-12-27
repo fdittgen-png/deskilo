@@ -39,4 +39,4 @@ final accountingMapChoicesProvider = FutureProvider.autoDispose
         sites: byName(MapChoiceGroup.site, space.issuers),
         suppliers: byName(MapChoiceGroup.supplier, activeSupplierNames(suppliers)),
       );
-    });
+    }, name: 'accountingMapChoicesProvider');

@@ -25,4 +25,4 @@ final billingRunOverviewProvider = FutureProvider.autoDispose<BillingRunOverview
   await ref.watch(invoicesProvider.future).then<void>((_) {}, onError: (Object _) {});
   final workspaceId = await business;
   return workspaceId == null ? BillingRunOverview.none : repository.fetchRunOverview(workspaceId);
-}, retry: (_, _) => null);
+}, retry: (_, _) => null, name: 'billingRunOverviewProvider');

@@ -164,7 +164,7 @@ final paymentCapacityProvider = FutureProvider.autoDispose
       await ref.watch(invoiceMatchesProvider.future);
       final rows = await commands.paymentInvoiceCapacity(workspaceId: id, paymentLedgerId: paymentId);
       return {for (final c in rows) c.invoiceId: c};
-    }, retry: (_, _) => null);
+    }, retry: (_, _) => null, name: 'paymentCapacityProvider');
 
 /// The day the payment behind an account credit was received; null when no
 /// match made the credit. One attempt, so a failure is said at once.
@@ -179,6 +179,7 @@ final creditReceiptDayProvider = FutureProvider.autoDispose
             creditLedgerId: creditId,
           ),
       retry: (_, _) => null,
+      name: 'creditReceiptDayProvider',
     );
 
 /// Money received and not assigned, in ONE read: the workspace's ledger
@@ -221,7 +222,7 @@ final unassignedMoneyProvider = FutureProvider.autoDispose<UnassignedMoney>((
       invoices: invoices,
     ),
   );
-});
+}, name: 'unassignedMoneyProvider');
 
 /// #3913 — a ledger read of [workspaceId] that left rows out (a kind or a
 /// category this version cannot read) leaves the money not assigned
@@ -256,7 +257,7 @@ final customerStatementProvider = FutureProvider.autoDispose
       await ref.watch(shownInvoicesReadProvider);
       await matches;
       return reader.read(business.id, customerId, today);
-    });
+    }, name: 'customerStatementProvider');
 
 /// The ways of paying the payment form of an invoice looks at for its proposal, the newest first.
 final paymentFormWaysProvider = Provider.autoDispose<List<String?>>((ref) => ref.watch(usedPaymentWaysProvider));

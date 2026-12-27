@@ -8,6 +8,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart' show ProviderOrFamily;
 
+import '../../../core/data/read_to_end.dart';
 import '../../../core/trace/trace_logger.dart';
 import '../domain/attention.dart';
 import '../domain/workspace_feature.dart';
@@ -77,7 +78,8 @@ Future<List<Attention>> readAttentionSource(
   if (!source.opensFor(features, held)) return const [];
   try {
     return [
-      for (final line in await source.lines(ref)) _stamped(line, source.id),
+      // held to its end: a source left halfway would be told as one that could not be read
+      for (final line in await readToEnd(ref, () => source.lines(ref))) _stamped(line, source.id),
     ];
   } on Object catch (e, st) {
     TraceLogger.instance.warn(

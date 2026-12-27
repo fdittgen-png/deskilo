@@ -22,4 +22,5 @@ final tillPeriodClosesProvider = FutureProvider.autoDispose
       (ref, workspaceId) =>
           ref.watch(tillJournalPortProvider).closes(workspaceId),
       retry: (_, _) => null,
+      name: 'tillPeriodClosesProvider',
     );

@@ -275,6 +275,7 @@ final meHiddenFunctionsProvider = FutureProvider<Set<MeFunction>>(
     return ref.watch(meFunctionsRepositoryProvider).hidden();
   },
   retry: (_, _) => null,
+  name: 'meHiddenFunctionsProvider',
 );
 
 /// #4758 -- whether [MeFunction] shows for the person: always, unless they hid it (or the function it lives in).

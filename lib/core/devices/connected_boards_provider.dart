@@ -11,6 +11,7 @@ final tillBoardPortProvider = Provider<TillBoardPort>((ref) => throw Unimplement
 final connectedTillBoardsProvider = FutureProvider.autoDispose.family<List<TillBoard>, String>(
   (ref, workspaceId) => ref.watch(tillBoardPortProvider).boards(workspaceId),
   retry: (_, _) => null,
+  name: 'connectedTillBoardsProvider',
 );
 
 /// #4517 -- the paired boards as whom may sell reads them: which asks for a cashier and who sells on which. The till
@@ -18,6 +19,7 @@ final connectedTillBoardsProvider = FutureProvider.autoDispose.family<List<TillB
 final cashierTillBoardsProvider = FutureProvider.autoDispose.family<List<TillBoard>, String>(
   (ref, workspaceId) => ref.watch(tillBoardPortProvider).cashierBoards(workspaceId),
   retry: (_, _) => null,
+  name: 'cashierTillBoardsProvider',
 );
 
 /// #4454 -- the business Settings › Devices acts for and whether the person is its owner (who alone connects, approves

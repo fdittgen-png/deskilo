@@ -67,7 +67,7 @@ final openAtBusinessProvider = FutureProvider.autoDispose
         until: window?.lastDay,
         invoices: owed,
       );
-    });
+    }, name: 'openAtBusinessProvider');
 
 /// What [read] answers, or null, traced, when it fails: the question then says that [what] is not known.
 Future<T?> _known<T>(String what, Future<T?> Function() read) async {

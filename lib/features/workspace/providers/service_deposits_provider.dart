@@ -5,4 +5,4 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 /// Whether an active service of the business asks a deposit of its own; false until the app wires the services.
-final serviceDepositsProvider = FutureProvider.autoDispose<bool>((ref) async => false);
+final serviceDepositsProvider = FutureProvider.autoDispose<bool>((ref) async => false, name: 'serviceDepositsProvider');

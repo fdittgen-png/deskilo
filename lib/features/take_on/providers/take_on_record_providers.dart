@@ -22,6 +22,7 @@ final takeOnRecordsProvider = FutureProvider.autoDispose.family<Map<String, Take
   (ref, key) => const {},
   // a line stands without the name, and whoever saves a file tries again
   retry: (_, _) => null,
+  name: 'takeOnRecordsProvider',
 );
 
 /// The tables whose reads show the records of [kind], as the features that own them name them.

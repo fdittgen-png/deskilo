@@ -20,4 +20,4 @@ final businessDecisionsProvider = FutureProvider.autoDispose.family<int, String>
       ? (await repository.fetchDecisionOverview(workspaceId)).alone
       : const <String>{};
   return eventsAwaitingDecisionBy(member, events, policies: policies, decisions: decisions, alone: alone).length;
-});
+}, name: 'businessDecisionsProvider');

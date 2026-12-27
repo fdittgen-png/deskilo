@@ -15,6 +15,7 @@ import '../domain/session_kpi_rows.dart';
 /// How a page of the business names its teachers; null while nothing is filmed, when each keeps the name the server sent.
 final biTeacherNamesShownProvider = FutureProvider.autoDispose.family<BiTeacherName?, String>(
   (ref, workspaceId) async => ref.watch(recordingPrivacyProvider) ? recordingName : null,
+  name: 'biTeacherNamesShownProvider',
 );
 
 /// [biTeacherNamesShownProvider] asked once, outside of a build: held until it answered.

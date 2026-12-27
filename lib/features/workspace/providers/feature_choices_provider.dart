@@ -25,4 +25,4 @@ final featureChoicesProvider = FutureProvider.autoDispose<Map<WorkspaceFeature, 
     TraceLogger.instance.warn('workspace', 'reading who chose the functions failed', error: e, stackTrace: st);
     return const {};
   }
-});
+}, name: 'featureChoicesProvider');

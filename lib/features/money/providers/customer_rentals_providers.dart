@@ -34,4 +34,4 @@ final customersWithRentalsDueProvider = FutureProvider.autoDispose<List<Customer
   if (workspaceId == null) return const [];
   final open = await ref.watch(rentalsToInvoiceProvider(workspaceId).future);
   return rentalsByCustomer(rentalsDue(open, today: today, dayOf: dayOf));
-}), retry: (_, _) => null);
+}), retry: (_, _) => null, name: 'customersWithRentalsDueProvider');

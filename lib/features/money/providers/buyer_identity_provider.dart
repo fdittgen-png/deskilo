@@ -33,4 +33,4 @@ final buyerIdentityProvider = FutureProvider.autoDispose.family<({String address
     ),
     vatId: identity.vatId.trim(),
   );
-}), retry: (_, _) => null);
+}), retry: (_, _) => null, name: 'buyerIdentityProvider');

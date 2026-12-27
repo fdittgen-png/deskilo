@@ -37,4 +37,5 @@ final sessionNoteProvider = FutureProvider.autoDispose
       (ref, key) => ref
           .watch(sessionNotePortProvider)
           .read(key.workspaceId, sessionId: key.sessionId),
+      name: 'sessionNoteProvider',
     );

@@ -56,6 +56,7 @@ Future<({List<BookAccount> accounts, List<BookMapping> mappings})> bookChart(
 /// #4645 — every site's accounts: what the Master data page counts.
 final bookAccountsProvider = FutureProvider.autoDispose<List<BookAccount>>(
   (ref) async => (await ref.watch(bookChartProvider.future)).accounts,
+  name: 'bookAccountsProvider',
 );
 
 /// #2571 — where retention holds are read, placed and released.
@@ -109,4 +110,5 @@ final accountingExportSourceProvider = Provider<AccountingExportSource>(
 /// wires the business's own records (the money feature never imports the profile feature).
 final holdRetentionPoliciesProvider = FutureProvider.autoDispose.family<List<({String id, String name})>, String>(
   (ref, workspaceId) async => const [],
+  name: 'holdRetentionPoliciesProvider',
 );

@@ -34,6 +34,7 @@ final paymentTermProfilesProvider = FutureProvider.autoDispose
       (ref, workspaceId) =>
           ref.watch(paymentTermProfileRepositoryProvider).profiles(workspaceId),
       retry: (_, _) => null,
+      name: 'paymentTermProfilesProvider',
     );
 
 /// #4522 -- the profiles a document not yet issued prints under, kept while the business is open: none while the business keeps no
@@ -43,7 +44,7 @@ final documentPaymentTermProfilesProvider = FutureProvider<List<PaymentTermProfi
   final workspaceId = await currentWorkspaceId(ref);
   if (!on || workspaceId == null) return const <PaymentTermProfile>[];
   return ref.watch(paymentTermProfilesProvider(workspaceId).future);
-});
+}, name: 'documentPaymentTermProfilesProvider');
 
 /// The profile a member names of its own; null when it follows the business's default.
 final memberPaymentTermProfileProvider = FutureProvider.autoDispose
@@ -52,6 +53,7 @@ final memberPaymentTermProfileProvider = FutureProvider.autoDispose
           .watch(paymentTermProfileRepositoryProvider)
           .memberProfileId(key.workspaceId, key.memberId),
       retry: (_, _) => null,
+      name: 'memberPaymentTermProfileProvider',
     );
 
 /// #4862 -- what a new invoice is due under: the profile the document names, else the customer's own, else the business's

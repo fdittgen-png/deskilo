@@ -6,4 +6,4 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 /// The sale and purchase rate of each item that has one, by item id.
-final itemRatesInForceProvider = FutureProvider.autoDispose.family<Map<String, ({String? sale, String? purchase})>, String>((ref, workspaceId) async => const {});
+final itemRatesInForceProvider = FutureProvider.autoDispose.family<Map<String, ({String? sale, String? purchase})>, String>((ref, workspaceId) async => const {}, name: 'itemRatesInForceProvider');

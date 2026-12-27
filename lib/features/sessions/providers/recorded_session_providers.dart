@@ -25,7 +25,7 @@ final _recordedPractitionerKeysProvider = FutureProvider.autoDispose.family<Prac
     const <String, SessionTeacher>{},
   );
   return recordingPractitionerKeys(await practitioners, await teachers);
-});
+}, name: '_recordedPractitionerKeysProvider');
 
 /// What [read] answers, or [none] when it fails, which is traced.
 Future<T> _orNone<T>(Future<T> Function() read, T none) async {

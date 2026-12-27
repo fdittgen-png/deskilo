@@ -107,7 +107,7 @@ final vatTaxPointsTodayProvider =
         reference: reference,
         dayOf: context.calendar.dateOf,
       );
-    }));
+    }), name: 'vatTaxPointsTodayProvider');
 
 /// #3616 — the return [declarationId] with the documents behind each of its
 /// boxes; null while it is not found among the space's returns. Its documents

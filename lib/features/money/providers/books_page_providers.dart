@@ -38,7 +38,7 @@ final bookStartProvider = FutureProvider.autoDispose
       periods: closed,
     ),
   );
-}));
+}), name: 'bookStartProvider');
 
 /// The journal of the year of the latest document, or why there is none;
 /// null while the business has no document. Only a business with a document is
@@ -54,4 +54,4 @@ final bookYearCheckProvider = FutureProvider.autoDispose.family<GenericJournal?,
   return ref
       .watch(accountingExportSourceProvider)
       .check(workspaceId: workspaceId, year: year, invoices: invoices, profiles: profiles);
-}));
+}), name: 'bookYearCheckProvider');

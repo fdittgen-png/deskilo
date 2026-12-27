@@ -46,6 +46,7 @@ class BareKeysSwitch extends AsyncNotifier<bool> {
 
 final bareKeysSwitchProvider = AsyncNotifierProvider<BareKeysSwitch, bool>(
   BareKeysSwitch.new,
+  name: 'bareKeysSwitchProvider',
 );
 
 /// The switch as a host reads it: on until this device's choice is read, and when it cannot be.

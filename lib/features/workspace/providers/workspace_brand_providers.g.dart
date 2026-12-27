@@ -137,6 +137,8 @@ String _$workspaceColoursHash() => r'46fc158f4b53c1b99d72050628f81618ae6f4361';
 /// nothing. The FLAG is checked here rather than at the 33 call sites —
 /// a gate threaded through every legend label and tab title would be a
 /// gate nobody could see.
+///
+/// The words are asked for only where the function is on, so it is held until that is known.
 
 @ProviderFor(lexicon)
 final lexiconProvider = LexiconProvider._();
@@ -149,6 +151,8 @@ final lexiconProvider = LexiconProvider._();
 /// nothing. The FLAG is checked here rather than at the 33 call sites —
 /// a gate threaded through every legend label and tab title would be a
 /// gate nobody could see.
+///
+/// The words are asked for only where the function is on, so it is held until that is known.
 
 final class LexiconProvider
     extends
@@ -168,6 +172,8 @@ final class LexiconProvider
   /// nothing. The FLAG is checked here rather than at the 33 call sites —
   /// a gate threaded through every legend label and tab title would be a
   /// gate nobody could see.
+  ///
+  /// The words are asked for only where the function is on, so it is held until that is known.
   LexiconProvider._()
     : super(
         from: null,
@@ -194,7 +200,7 @@ final class LexiconProvider
   }
 }
 
-String _$lexiconHash() => r'9f929d6fb217cad8c2be94e42d52d85a65587825';
+String _$lexiconHash() => r'fb165f670bbaadc293caa05544de3eea4ea4b098';
 
 /// #1289 — the active workspace's brand seed (opaque ARGB), or null for
 /// the product's own palette: null while the flag is off, while nothing

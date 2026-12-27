@@ -27,6 +27,7 @@ final myBusinessWorkspacesProvider =
     FutureProvider.autoDispose<List<({String networkId, String id, String name})>>(
       (ref) async => const [],
       retry: (_, _) => null,
+      name: 'myBusinessWorkspacesProvider',
     );
 
 /// The server read of a business's receivables, through the verified client of
@@ -45,6 +46,7 @@ final businessInstallationIdProvider = FutureProvider<String>(
     ref.watch(personalClientProvider),
   ),
   retry: (_, _) => null,
+  name: 'businessInstallationIdProvider',
 );
 
 /// One source per production business of the person; none is read for a
@@ -67,7 +69,7 @@ final myBusinessReceivablesProvider =
             w.name,
           ),
       ]);
-    }, retry: (_, _) => null);
+    }, retry: (_, _) => null, name: 'myBusinessReceivablesProvider');
 
 Future<BusinessReceivablesSource> _read(
   BusinessReceivablesRepository repository,
@@ -123,7 +125,7 @@ final myBusinessPayablesProvider =
             w.name,
           ),
       ]);
-    }, retry: (_, _) => null);
+    }, retry: (_, _) => null, name: 'myBusinessPayablesProvider');
 
 Future<BusinessPayables> _readPayables(
   BusinessPayablesRepository repository,

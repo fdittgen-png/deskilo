@@ -20,9 +20,11 @@ final withdrawalPortProvider = Provider.family<WithdrawalPort, String?>(
 /// The passes the signed-in person bought online in one business, or (null) in all of them.
 final boughtPassesProvider = FutureProvider.autoDispose.family<List<BoughtPass>, String?>(
   (ref, workspace) => ref.watch(withdrawalPortProvider(workspace)).passes(workspace),
+  name: 'boughtPassesProvider',
 );
 
 /// The notices a business received, the open ones first.
 final withdrawalNoticesProvider = FutureProvider.autoDispose.family<List<WithdrawalNotice>, String>(
   (ref, workspace) => ref.watch(withdrawalPortProvider(workspace)).notices(workspace),
+  name: 'withdrawalNoticesProvider',
 );

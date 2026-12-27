@@ -80,7 +80,7 @@ final deskCalendarDataProvider = FutureProvider.autoDispose
         names: await names,
         levelOf: await levelOf,
       );
-    }));
+    }), name: 'deskCalendarDataProvider');
 
 /// The booking [id] as it stands now, for the pane beside the grid; null when
 /// there is none. Read by id, so a booking an address names is shown whatever
@@ -88,4 +88,5 @@ final deskCalendarDataProvider = FutureProvider.autoDispose
 final deskBookingByIdProvider = FutureProvider.autoDispose
     .family<Reservation?, String>(
       (ref, id) => ref.watch(reservationRepositoryProvider).fetchById(id),
+      name: 'deskBookingByIdProvider',
     );

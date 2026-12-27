@@ -60,7 +60,7 @@ final sessionRoomHoldsProvider = FutureProvider.autoDispose.family<List<RoomHold
     read,
     (holds, keys) => [for (final h in holds) recordingRoomHold(h, keys)],
   );
-});
+}, name: 'sessionRoomHoldsProvider');
 
 /// The rooms [port] says are held on [days], cut at the midnights of [business], or of the device where it has none.
 Future<List<RoomHold>> _holds(SessionRoomReservationPort port, Future<WorkspaceCalendar?> business, RoomHoldDays days) async {
@@ -73,11 +73,13 @@ Future<List<RoomHold>> _holds(SessionRoomReservationPort port, Future<WorkspaceC
 /// Whom the caller may reserve for in the business.
 final roomReserveOptionsProvider = FutureProvider.autoDispose.family<RoomReserveOptions, String>(
   (ref, workspaceId) => ref.watch(sessionRoomReservationPortProvider).options(workspaceId),
+  name: 'roomReserveOptionsProvider',
 );
 
 /// Every room at the time asked about: free, or why not.
 final roomAvailabilityProvider = FutureProvider.autoDispose.family<List<RoomAvailability>, RoomCheck>(
   (ref, check) => ref.watch(sessionRoomReservationPortProvider).rooms(check),
+  name: 'roomAvailabilityProvider',
 );
 
 /// Opens the class form with the room, the day, the time and the teacher of a reservation filled in.

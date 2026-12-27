@@ -14,6 +14,7 @@ import 'package:deskilo/features/money/domain/finance_hosts.dart';
 import 'package:deskilo/features/money/domain/invoice_commands.dart';
 import 'package:deskilo/features/money/domain/invoice_queries.dart';
 import 'package:deskilo/features/money/domain/purchase.dart';
+import 'package:deskilo/features/money/domain/purchase_approval_reads.dart';
 import 'package:deskilo/features/money/domain/workspace_status.dart';
 import 'package:deskilo/features/money/presentation/invoicing/invoicing_reads.dart';
 import 'package:deskilo/features/money/providers/accounting_map_choice_providers.dart';
@@ -30,6 +31,7 @@ import 'package:deskilo/features/money/providers/customer_statement_providers.da
 import 'package:deskilo/features/money/providers/einvoice_inbox_providers.dart';
 import 'package:deskilo/features/money/providers/finance_host_providers.dart';
 import 'package:deskilo/features/money/providers/money_providers.dart';
+import 'package:deskilo/features/money/providers/purchase_approval_provider.dart';
 import 'package:deskilo/features/money/providers/purchase_providers.dart';
 import 'package:deskilo/features/money/providers/rental_charge_providers.dart';
 import 'package:deskilo/features/money/providers/supplier_billed_provider.dart';
@@ -98,6 +100,16 @@ class _TakenOver implements EInvoiceInboxRepository {
     account: LinkedAccount.first,
     accounts: [(account: 'FR76', bankCode: '')],
   );
+
+  @override
+  Object? noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
+}
+
+/// The document p-1, as whoever decides about it sees it.
+class _Approvals implements PurchaseApprovalReads {
+  @override
+  Future<PurchaseApprovalDetail> detail(String workspaceId, String purchaseId) async =>
+      PurchaseApprovalDetail(detail: _billDetail(PurchaseState.pending), canApprove: true, canReject: true);
 
   @override
   Object? noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
@@ -313,5 +325,17 @@ void main() {
       await answer;
       return const FinanceReadLimits(concurrency: 2, timeout: Duration(seconds: 5));
     }),
+  ]);
+
+  final approval = purchaseApprovalDetailProvider((workspaceId: _ws, purchaseId: 'p-1'));
+  leftEarly('a document that waits for a decision', approval, approval.future, (answer) => [
+    ..._seesPurchases,
+    recordingPrivacyProvider.overrideWithValue(false),
+    purchaseApprovalPageProvider.overrideWith((ref, key) async {
+      await answer;
+      return const PurchaseApprovalPage(rows: [], count: 0, version: '');
+    }),
+    purchaseApprovalAccessProvider.overrideWith((ref, workspace) => true),
+    purchaseApprovalReadsProvider.overrideWithValue(_Approvals()),
   ]);
 }

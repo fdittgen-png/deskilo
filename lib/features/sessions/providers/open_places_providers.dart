@@ -27,4 +27,5 @@ final openPlacesPortProvider = Provider<OpenPlacesPort>(
 final openPlacesProvider = FutureProvider.autoDispose
     .family<List<OpenPlaces>, String>(
       (ref, workspaceId) => ref.watch(openPlacesPortProvider).open(workspaceId),
+      name: 'openPlacesProvider',
     );

@@ -55,7 +55,7 @@ final hiredRoomsProvider = FutureProvider.autoDispose.family<HiredRooms, String>
         if (!p.retired) (id: p.id, name: p.displayName),
     ],
   );
-});
+}, name: 'hiredRoomsProvider');
 
 /// Each floor with its plan, in the order of the floors; held until the plans of the floors are asked for.
 Future<List<({Level level, FloorPlan plan})>> _floors(Ref ref) => readToEnd(ref, () async {
@@ -90,14 +90,14 @@ final rentablePlacesProvider = FutureProvider.autoDispose<List<RentablePlace>>((
     }
   }
   return out;
-});
+}, name: 'rentablePlacesProvider');
 
 /// The ids of the areas that are for parking.
 final parkingAreasProvider = FutureProvider.autoDispose<Set<String>>((ref) async => {
   for (final floor in await _floors(ref))
     for (final office in floor.plan.offices)
       if (office.areaKind == AreaKind.parking) office.id,
-});
+}, name: 'parkingAreasProvider');
 
 /// Gives the form that rents a place out what the business can rent: its whole sites and its places, and what has a price.
 final Override rentOutPlacesFromApp = rentOutPlacesProvider.overrideWith((ref, workspaceId) async {
