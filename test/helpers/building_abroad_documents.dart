@@ -4,7 +4,7 @@
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 
 /// A line without VAT of [cents] in [category]: work on a building in [place] when one is named, else a service, or what
-/// [supply] says. A negative amount is a line of a credit note.
+/// [supply] says. A negative amount is a line of a credit note, naming the line it credits as the server always does.
 InvoiceLine abroadLine(int cents, {String category = 'AE', String? place, String? supply}) => invoiceLineFromSnapshot({
   'kind': 'service',
   'quantity': 1,
@@ -15,6 +15,7 @@ InvoiceLine abroadLine(int cents, {String category = 'AE', String? place, String
   'commercial': {
     'version': 1,
     'line_id': '00000000-0000-4000-8000-000000000001',
+    if (cents < 0) 'credits_line_id': '00000000-0000-4000-8000-000000000001',
     'position': 1,
     'description': 'Work',
     'quantity': '1',

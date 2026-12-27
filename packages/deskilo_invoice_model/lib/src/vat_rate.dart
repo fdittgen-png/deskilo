@@ -334,11 +334,14 @@ class InvoiceVatTotal {
 /// Builds the breakdown from lines the same way the server does — used for
 /// the issue PREVIEW, where no invoice exists yet. One entry per rate,
 /// highest first, charges only: a credit is money moving, not a supply.
+/// [unratedReversals]: the lines are the supplies of a credit note, so a
+/// negative one without a rate counts as well.
 List<InvoiceVatTotal> vatTotalsOf(
   Iterable<({int amountCents, double vatPercent})> lines, {
   required String zeroCategory,
   required TaxReferenceSet reference,
   String sellerCountry = '',
+  bool unratedReversals = false,
 }) {
   final gross = <double, int>{};
   final net = <double, int>{};
@@ -347,7 +350,7 @@ List<InvoiceVatTotal> vatTotalsOf(
     // when it is negative: an avoir reverses the tax it gives back
     // (art. 219). A payment carries no rate and stays out — money
     // moving is not a supply.
-    if (line.amountCents <= 0 && line.vatPercent <= 0) continue;
+    if (!unratedReversals && line.amountCents <= 0 && line.vatPercent <= 0) continue;
     final split = vatSplit(line.amountCents, line.vatPercent);
     gross[line.vatPercent] = (gross[line.vatPercent] ?? 0) + line.amountCents;
     net[line.vatPercent] = (net[line.vatPercent] ?? 0) + split.netCents;

@@ -3,6 +3,7 @@ import 'package:deskilo_tax_reference/deskilo_tax_reference.dart';
 
 import 'e_invoice_totals.dart' show sellerTaxRegistrationOf;
 import 'invoice.dart';
+import 'invoice_line_cash.dart';
 import 'national_invoice_rules.dart';
 import 'payment_reference_rules.dart';
 import 'swiss_qr_bill.dart';
@@ -44,11 +45,12 @@ enum EInvoiceGap {
   /// BR-16 — an invoice has at least one line. A month whose payments
   /// cover everything has only credits, which the norm carries as a
   /// prepaid amount, not as lines: there is no invoice to send. (#1919 —
-  /// a rated reversal IS a line: a pure avoir is a credit note to send.)
+  /// a reversal IS a line: a pure avoir is a credit note to send, with VAT
+  /// or without.)
   noChargeLines,
 
-  /// #1919 — a credit note that also nets payments (lines with no rate):
-  /// an EN 16931 credit note has no truthful place for money already
+  /// #1919 — a credit note that also nets payments (lines that are money,
+  /// or that its issued breakdown leaves out, [InvoiceStatedLines]): an EN 16931 credit note has no truthful place for money already
   /// moved, so the document is refused rather than mis-stated.
   creditNoteWithPayments,
 
@@ -188,6 +190,7 @@ List<EInvoiceGap> _sellerIdentityGaps(
 bool _lacksVat(Invoice invoice) =>
     invoice.vatCents == 0 && !(invoice.isCreditNote && invoice.totalCents == 0);
 
+/// What keeps [invoice] from leaving as a structured document, between [seller] and [buyer] as it names them.
 EInvoiceReadiness checkEInvoiceReadiness({
   required Invoice invoice,
   required InvoiceParty seller,
@@ -200,6 +203,7 @@ EInvoiceReadiness checkEInvoiceReadiness({
   required TaxReferenceSet reference,
 }) {
   final regime = vatRegimeFromWire(seller.vatRegime);
+  final stated = invoice.statedLines;
   return EInvoiceReadiness([
     // A VAT-charging seller must show tax. With the breakdown present the
     // document is as valid as any other — that is the whole point of 0072.
@@ -212,11 +216,8 @@ EInvoiceReadiness checkEInvoiceReadiness({
       EInvoiceGap.buyerVatIdFormat,
     if (invoice.isReverseCharged && buyer.vatId.trim().isEmpty)
       EInvoiceGap.missingBuyerVatId,
-    if (!invoice.lines
-        .any((l) => l.amountCents > 0 || (l.amountCents < 0 && l.vatPercent > 0)))
-      EInvoiceGap.noChargeLines,
-    if (invoice.isCreditNote &&
-        invoice.lines.any((l) => l.amountCents < 0 && l.vatPercent == 0))
+    if (stated.supplies.isEmpty) EInvoiceGap.noChargeLines,
+    if (invoice.isCreditNote && stated.money.isNotEmpty)
       EInvoiceGap.creditNoteWithPayments,
     if (_qrIbanGap(account.payment, invoice))
       EInvoiceGap.qrIbanWithoutReference,

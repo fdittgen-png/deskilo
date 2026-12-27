@@ -33,6 +33,7 @@ XmlDocument _channel(EInvoiceFormat format, Invoice invoice) => XmlDocument.pars
       preceding: invoice.creditOfInvoiceId == null
           ? null
           : PrecedingInvoice.of(abroadInvoice('IT', 'IT', [abroadLine(14000)], number: 'F-0')),
+      creditedLineNote: const ReportStrings().creditedLine,
     ),
   ),
 );
