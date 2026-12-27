@@ -48,7 +48,8 @@ begin
       coalesce((select jsonb_agg(e) from jsonb_array_elements_text(v_config->'entities') e
                  where e <> 'floor_plan'), '[]'::jsonb));
   end if;
-  perform public.configuration_text_check(p_workspace_id, v_config);
+  perform public.configuration_text_check(p_workspace_id, v_config || jsonb_build_object('template',
+    jsonb_build_object('name', p_name, 'description', coalesce(p_description, ''), 'tags', array_to_string(coalesce(p_tags, '{}'), ' '))));
   if 'invitations' = any (v_publishable) then
     perform public.template_wording_check(p_workspace_id, v_config);
   end if;

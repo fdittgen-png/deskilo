@@ -58,10 +58,10 @@ returns text language sql immutable set search_path to 'public' as $function$
   select 'r' || left(encode(sha256(convert_to('configuration-row:' || p_table || ':' || p_workspace_id || ':' || p_id, 'UTF8')), 'hex'), 32);
 $function$;
 
--- Whether these rows carry keys; a file written before they did is read the way it always was.
+-- Whether these rows carry keys, an empty list included; a file written before they did is read the way it always was.
 create or replace function public.configuration_rows_keyed(p_rows jsonb)
 returns boolean language sql immutable set search_path to 'public' as $function$
-  select case when jsonb_typeof(p_rows) = 'array' and jsonb_array_length(p_rows) > 0
+  select case when jsonb_typeof(p_rows) = 'array'
     then not exists (select 1 from jsonb_array_elements(p_rows) e where coalesce(e.value->>'row_key', '') !~ '^r[0-9a-f]{32}$')
     else false end;
 $function$;
@@ -166,8 +166,13 @@ declare
 begin
   if p_table in ('services', 'session_entitlement_products') then
     if upper(coalesce(v_row->>'currency', '')) is distinct from (select upper(currency_code) from public.workspaces where id = p_workspace_id) then
-      if v_row ? 'price_cents' or v_row ? 'price_minor' or v_row ? 'currency' then v_missing := v_missing || 'price'::text; end if;
+      if num_nonnulls(v_row->>'price_cents', v_row->>'price_minor', v_row->>'currency') > 0 then v_missing := v_missing || 'price'::text; end if;
       v_row := v_row - 'price_cents' - 'price_minor' - 'offer_fees_cents';
+    end if;
+    -- a price nobody stated is not a price of nothing
+    if num_nonnulls(v_row->>'price_cents', v_row->>'price_minor') = 0 then
+      v_row := v_row - 'price_cents' - 'price_minor';
+      if not 'price' = any (v_missing) then v_missing := v_missing || 'no_price'::text; end if;
     end if;
     v_row := v_row - 'currency';
   end if;
@@ -207,24 +212,26 @@ end;
 $function$;
 
 -- What happens to one arriving row, for the preview and for the import alike. op: add, change, same or clash. A value
--- changed here stays; when the newer version changes it too, it is named in kept and stays as it is here.
-create or replace function public.configuration_row_decide(p_workspace_id uuid, p_table text, p_row jsonb, p_mode text)
+-- changed here stays; when the newer version changes it too, it is named in kept and stays as it is here. p_taken: the
+-- local rows that other rows of the same arrival already stand for; none of them is taken a second time.
+create or replace function public.configuration_row_decide(p_workspace_id uuid, p_table text, p_row jsonb, p_mode text, p_taken uuid[] default '{}')
 returns jsonb language plpgsql stable security definer set search_path to 'public' as $function$
 declare
   v_spec jsonb; v_here jsonb; v_in jsonb; v_id uuid; v_named uuid; v_origin public.configuration_row_origins;
   v_local jsonb; v_set jsonb := '{}'::jsonb; v_kept text[] := '{}'; v_f text; v_equal boolean; v_brought boolean := true;
-  v_sql text; v_missing jsonb; v_unpriced boolean; v_unbound boolean;
+  v_sql text; v_missing jsonb; v_unpriced boolean; v_unbound boolean; v_keyed boolean;
 begin
   select e.value into v_spec from jsonb_array_elements(public.configuration_row_spec()) e where e.value->>'table' = p_table;
   v_here := public.configuration_row_here(p_workspace_id, p_table, p_row);
   v_missing := v_here->'missing';
   -- an offer without its price would be given away, and a pass that lost a restriction would cover more than it was
   -- sold for: neither is ever switched on by a configuration
-  v_unpriced := v_spec ? 'price' and v_missing ? 'price';
+  v_unpriced := v_spec ? 'price' and v_missing ?| array['price', 'no_price'];
   v_unbound := p_table = 'session_entitlement_products' and v_missing ?| array['activities', 'covers', 'service'];
   v_in := (v_here->'row') - 'code' - 'built_in';
   if p_table = 'workspace_units' then v_in := v_here->'row'; end if;
   v_id := public.configuration_row_find(p_workspace_id, p_table, p_row->>'row_key');
+  v_keyed := v_id is not null;
   select * into v_origin from public.configuration_row_origins o
    where o.workspace_id = p_workspace_id and o.row_table = p_table and o.row_key = p_row->>'row_key';
   -- an activity every business is given is the same one everywhere
@@ -239,12 +246,20 @@ begin
     end if;
   end if;
   if v_id is null and btrim(coalesce(p_row->>(v_spec->>'name'), '')) <> '' then
-    v_sql := format('select t.id from public.%I t where t.workspace_id = $1 and lower(btrim(t.%I)) = lower(btrim($2)) %s order by t.created_datetime limit 1',
+    v_sql := format('select t.id from public.%I t where t.workspace_id = $1 and lower(btrim(t.%I)) = lower(btrim($2)) %s order by t.id = any ($3), t.created_datetime, t.id limit 1',
       p_table, v_spec->>'name', case v_spec->>'gone' when 'retired_at' then 'and t.retired_at is null' else '' end);
-    execute v_sql into v_named using p_workspace_id, p_row->>(v_spec->>'name');
+    execute v_sql into v_named using p_workspace_id, p_row->>(v_spec->>'name'), p_taken;
     v_id := v_named;
     -- a deployment makes the other side equal, so the name is enough there; anywhere else a row of the business is its own
     v_brought := p_mode = 'mirror';
+  end if;
+  if not v_keyed and v_id = any (p_taken) then
+    -- a room, an activity and a unit have a name nobody else has, so the second of a name cannot arrive
+    if v_spec ? 'gone' then
+      return jsonb_build_object('op', 'clash', 'id', null, 'brought', false, 'set', '{}'::jsonb, 'applied', '{}'::jsonb,
+        'missing', v_missing, 'kept', '[]'::jsonb, 'local', public.configuration_row_local(p_workspace_id, p_table, v_id));
+    end if;
+    v_id := null;
   end if;
   if v_id is null then
     if v_unpriced then v_set := jsonb_build_object('active', false, v_spec->>'price', 0); end if;
@@ -265,7 +280,7 @@ begin
     continue when v_unbound and v_missing ? v_f;
     continue when v_f = 'active' and v_in->>v_f = 'true' and (v_unbound or v_unpriced and coalesce((v_local->>(v_spec->>'price'))::bigint, 0) = 0);
     if p_mode = 'mirror' or v_origin.row_id is null or not v_origin.applied ? v_f or v_origin.applied->v_f = v_local->v_f then
-      if v_f = v_spec->>'name' and p_mode = 'merge' then
+      if v_f = v_spec->>'name' and (p_mode = 'merge' or v_spec ? 'gone') then
         execute format('select t.id from public.%I t where t.workspace_id = $1 and t.id <> $3 and lower(btrim(t.%I)) = lower(btrim($2)) %s limit 1', p_table, v_f,
           case v_spec->>'gone' when 'retired_at' then 'and t.retired_at is null' else '' end) into v_named using p_workspace_id, v_in->>v_f, v_id;
         if v_named is not null then v_kept := v_kept || v_f; continue; end if;
@@ -367,6 +382,8 @@ begin
   if v_kind is not null then
     if not exists (select 1 from public.business_kinds k where k.code = v_kind and k.active) then v_code := 'unknown_here';
     elsif p_mode = 'merge' and coalesce(v_own, '') not in ('', v_kind) then v_code := 'kept_here';
+    elsif exists (select 1 from public.setting_definitions f where f.key in ('business.kind', 'business.more_kinds')
+                    and not public.has_permission(p_workspace_id, f.edit_permission)) then v_code := 'permission';
     else
       perform public.store_setting(p_workspace_id, 'business.kind', to_jsonb(v_kind), '', auth.uid());
       if p_ws->>'business_more_kinds' is not null and (p_mode = 'mirror' or coalesce(public.setting_value(p_workspace_id, 'business.more_kinds') #>> '{}', '') = '') then
@@ -375,7 +392,8 @@ begin
     end if;
     if v_code is not null then
       v_out := v_out || jsonb_build_object('entity', 'business_kinds', 'code', v_code, 'name', v_kind, 'reason',
-        case v_code when 'kept_here' then 'this business already says what kind it is, and keeps it' else 'this installation has no such kind of business' end);
+        case v_code when 'kept_here' then 'this business already says what kind it is, and keeps it'
+          when 'permission' then 'the setting stays as it is here' else 'this installation has no such kind of business' end);
     end if;
   end if;
   for v_row in select value from jsonb_array_elements(case when jsonb_typeof(p_rows) = 'array' then p_rows else '[]'::jsonb end) loop
@@ -407,11 +425,18 @@ end;
 $function$;
 
 -- ── import and preview of the rows ───────────────────────────────────────────────────────────────────────────────
+-- The local rows that the keys of an arriving list already stand for.
+create or replace function public.configuration_rows_taken(p_workspace_id uuid, p_table text, p_rows jsonb)
+returns uuid[] language sql stable security definer set search_path to 'public' as $function$
+  select coalesce(array_agg(x.id) filter (where x.id is not null), '{}')
+    from (select public.configuration_row_find(p_workspace_id, p_table, e.value->>'row_key') as id from jsonb_array_elements(p_rows) e) x;
+$function$;
+
 -- Writes every keyed table of a configuration, the kinds and the settings; returns what was left out, each with its code.
 create or replace function public.configuration_rows_import(p_workspace_id uuid, p_ws jsonb, p_tables jsonb, p_mode text)
 returns jsonb language plpgsql security definer set search_path to 'public' as $function$
 declare
-  v_out jsonb; v_spec jsonb; v_table text; v_row jsonb; v_d jsonb; v_id uuid; v_name text; v_m text; v_seen uuid[];
+  v_out jsonb; v_spec jsonb; v_table text; v_row jsonb; v_d jsonb; v_id uuid; v_name text; v_m text; v_seen uuid[]; v_taken uuid[];
 begin
   v_out := public.configuration_settings_import(p_workspace_id, p_ws, p_tables->'business_settings', p_mode);
   for v_spec in select value from jsonb_array_elements(public.configuration_row_spec()) loop
@@ -422,12 +447,13 @@ begin
       end if;
       continue;
     end if;
-    if v_table = 'session_rooms' and not public.feature_effective(p_workspace_id, 'sessions') then
+    if v_table = 'session_rooms' and jsonb_array_length(p_tables->v_table) > 0 and not public.feature_effective(p_workspace_id, 'sessions') then
       v_out := v_out || jsonb_build_object('entity', 'class_rooms', 'code', 'feature', 'reason', 'this business does not offer sessions, so it takes no rooms for classes');
       continue;
     end if;
+    v_taken := public.configuration_rows_taken(p_workspace_id, v_table, p_tables->v_table);
     for v_row in select value from jsonb_array_elements(p_tables->v_table) loop
-      v_d := public.configuration_row_decide(p_workspace_id, v_table, v_row, p_mode);
+      v_d := public.configuration_row_decide(p_workspace_id, v_table, v_row, p_mode, v_taken);
       v_name := v_row->>(v_spec->>'name'); v_id := (v_d->>'id')::uuid;
       if v_d->>'op' in ('add', 'change') then
         v_id := public.configuration_row_write(p_workspace_id, v_table, v_id, v_d->'set', v_row);
@@ -435,7 +461,7 @@ begin
         v_out := v_out || jsonb_build_object('entity', v_spec->>'entity', 'code', 'clash', 'name', v_name, 'reason', 'this business has its own row of this name, and it stays as it is');
       end if;
       if v_id is not null then
-        v_seen := v_seen || v_id;
+        v_seen := v_seen || v_id; v_taken := v_taken || v_id;
         insert into public.configuration_row_origins (workspace_id, row_table, row_key, row_id, brought, applied)
         values (p_workspace_id, v_table, v_row->>'row_key', v_id, (v_d->>'brought')::boolean, v_d->'applied')
         on conflict (workspace_id, row_table, row_key) do update set row_id = excluded.row_id, brought = excluded.brought, applied = excluded.applied
@@ -447,10 +473,11 @@ begin
       end loop;
       for v_m in select jsonb_array_elements_text(v_d->'missing') loop
         -- what keeps an offer switched off is named every time; any other missing reference once, when the row arrives
-        continue when v_d->>'op' = 'clash' or v_d->>'op' <> 'add' and v_m not in ('price', 'activities', 'covers', 'service');
-        v_out := v_out || jsonb_build_object('entity', v_spec->>'entity', 'code', case v_m when 'price' then 'currency' when 'vat_rate' then 'vat_rate' else 'unlinked' end,
-          'name', v_name, 'field', v_m, 'reason', case v_m when 'price' then format('the configuration is priced in %s and this business in %s; give it a price here', v_row->>'currency',
+        continue when v_d->>'op' = 'clash' or v_d->>'op' <> 'add' and v_m not in ('price', 'no_price', 'activities', 'covers', 'service');
+        v_out := v_out || jsonb_build_object('entity', v_spec->>'entity', 'code', case v_m when 'price' then 'currency' when 'no_price' then 'price' when 'vat_rate' then 'vat_rate' else 'unlinked' end,
+          'name', v_name, 'field', case v_m when 'no_price' then 'price' else v_m end, 'reason', case v_m when 'price' then format('the configuration is priced in %s and this business in %s; give it a price here', v_row->>'currency',
               (select currency_code from public.workspaces where id = p_workspace_id))
+            when 'no_price' then 'the configuration states no price; give it one here'
             when 'vat_rate' then 'this business has no such tax rate' else 'what it refers to did not arrive; choose it here' end);
       end loop;
     end loop;
@@ -471,11 +498,12 @@ create or replace function public.configuration_rows_items(p_workspace_id uuid, 
 returns jsonb language plpgsql stable security definer set search_path to 'public' as $function$
 declare
   v_out jsonb := '[]'::jsonb; v_row jsonb; v_d jsonb; v_name text; v_seen uuid[] := '{}'; v_r record;
+  v_taken uuid[] := public.configuration_rows_taken(p_workspace_id, p_table, p_rows);
 begin
   select e.value->>'name' into v_name from jsonb_array_elements(public.configuration_row_spec()) e where e.value->>'table' = p_table;
   for v_row in select value from jsonb_array_elements(p_rows) loop
-    v_d := public.configuration_row_decide(p_workspace_id, p_table, v_row, p_mode);
-    if v_d->>'id' is not null then v_seen := v_seen || (v_d->>'id')::uuid; end if;
+    v_d := public.configuration_row_decide(p_workspace_id, p_table, v_row, p_mode, v_taken);
+    if v_d->>'id' is not null then v_seen := v_seen || (v_d->>'id')::uuid; v_taken := v_taken || (v_d->>'id')::uuid; end if;
     if v_d->>'op' <> 'same' or jsonb_array_length(v_d->'kept') > 0 then
       v_out := v_out || (jsonb_build_object('scope', 'row', 'op', case when v_d->>'op' = 'add' then 'add' else 'change' end,
         'key', coalesce(nullif(v_row->>v_name, ''), v_row->>'code'), 'before', v_d->'local', 'after', coalesce(v_d->'local', '{}'::jsonb) || (v_d->'set'),
@@ -486,8 +514,8 @@ begin
   end loop;
   if p_mode = 'mirror' and p_table in ('services', 'session_entitlement_products')
      and not exists (select 1 from jsonb_array_elements(p_rows) e where public.configuration_row_here(p_workspace_id, p_table, e.value)->'missing' ? 'price') then
-    for v_r in execute format('select t.name, public.configuration_row_out($1, %L, to_jsonb(t)) as data from public.%I t where t.workspace_id = $1 and t.active and t.id <> all ($2) order by t.name',
-        p_table, p_table) using p_workspace_id, v_seen loop
+    for v_r in execute format('select t.name, public.configuration_row_out($1, %L, to_jsonb(t)) as data from public.%I t where t.workspace_id = $1 and t.active and t.id <> all ($2)%s order by t.name',
+        p_table, p_table, case p_table when 'services' then '' else ' and t.legacy is null' end) using p_workspace_id, v_seen loop
       v_out := v_out || jsonb_build_object('scope', 'row', 'op', 'remove', 'key', v_r.name, 'before', v_r.data, 'after', null, 'attention', false);
     end loop;
   end if;
@@ -495,16 +523,18 @@ begin
 end;
 $function$;
 
--- What stays of a table the currency fence takes out: keyed rows without their amounts; nothing of the others.
+-- What stays of a table the currency fence takes out: keyed rows without their amounts; nothing of the others, and an
+-- empty list says nothing about offers priced otherwise.
 create or replace function public.configuration_rows_fence(p_tables jsonb, p_table text)
 returns jsonb language sql immutable set search_path to 'public' as $function$
-  select case when public.configuration_rows_keyed(p_tables->p_table)
+  select case when public.configuration_rows_keyed(p_tables->p_table) and p_tables->p_table <> '[]'::jsonb
     then jsonb_set(p_tables, array[p_table], (select jsonb_agg(e.value - 'price_cents' - 'price_minor' - 'offer_fees_cents' order by e.ordinality)
                                                 from jsonb_array_elements(p_tables->p_table) with ordinality e))
     else p_tables - p_table end;
 $function$;
 
--- Refuses to save a configuration whose rows name a person or carry an address, a number or an account of the source.
+-- Refuses to save a configuration whose rows, name or description name a person (a member or a teacher, as a word of its
+-- own) or carry an address, a number or an account of the source.
 create or replace function public.configuration_text_check(p_workspace_id uuid, p_config jsonb)
 returns void language plpgsql stable security definer set search_path to 'public' as $function$
 declare v_r record; v_needles text[]; v_low text;
@@ -513,16 +543,22 @@ begin
     select distinct lower(btrim(n)) from public.workspaces w, unnest(array[w.street, w.address, w.legal_id, w.vat_id, w.whatsapp_group, w.invite_code,
         w.payment_instructions->>'iban']) n where w.id = p_workspace_id and char_length(btrim(coalesce(n, ''))) >= 4
     union
+    select distinct lower(btrim(t.display_name)) from public.session_practitioners t where t.workspace_id = p_workspace_id and char_length(btrim(t.display_name)) >= 4
+    union
     select distinct lower(btrim(v)) from public.members m left join public.profiles p on p.id = m.user_id left join auth.users u on u.id = m.user_id,
       lateral unnest(array[m.managed_name, p.display_name, u.email::text]) v
      where m.workspace_id = p_workspace_id and char_length(btrim(coalesce(v, ''))) >= 4) into v_needles;
+  -- as patterns: the letters around it end the word; the accented ones are named, because not every database knows them
+  v_needles := array(select '(^|[^[:alnum:]À-ɏ])' || regexp_replace(n, '([^[:alnum:]\sÀ-ɏ])', '\\\1', 'g') || '($|[^[:alnum:]À-ɏ])' from unnest(v_needles) n);
   for v_r in select s.value->>'entity' as entity, s.value->>'table' as tab, f.key as field, f.value #>> '{}' as txt
                from jsonb_array_elements(public.configuration_row_spec()) s,
                     jsonb_array_elements(coalesce(p_config->'tables'->(s.value->>'table'), '[]'::jsonb)) r, jsonb_each(r.value) f
-              where jsonb_typeof(f.value) in ('string', 'object') and f.key not in ('row_key', 'activity', 'service') loop
+              where jsonb_typeof(f.value) in ('string', 'object') and f.key not in ('row_key', 'activity', 'service')
+             union all
+             select 'the configuration', 'template', t.key, t.value from jsonb_each_text(coalesce(p_config->'template', '{}'::jsonb)) t loop
     v_low := lower(v_r.txt);
     if v_low ~ '[^\s@]+@[^\s@]+\.[a-z]{2,}' or v_low ~ '(\+|\m00|\m0)[0-9]([ ./()-]*[0-9]){7,}' or v_low ~ '\m[a-z]{2}[0-9]{2}( ?[a-z0-9]{4}){3,}'
-       or exists (select 1 from unnest(v_needles) n where position(n in v_low) > 0) then
+       or exists (select 1 from unnest(v_needles) n where v_low ~ n) then
       perform public.refuse('DKG11', jsonb_build_object('field', v_r.tab || '.' || v_r.field, 'reason', 'names_a_person'),
         format('a text of %s names a person or holds an address, a telephone number or an account; take it out before sharing', v_r.entity));
     end if;
@@ -538,11 +574,12 @@ revoke execute on function public.configuration_row_local(uuid,text,uuid) from p
 revoke execute on function public.configuration_rows_export(uuid,text) from public, anon, authenticated;
 revoke execute on function public.configuration_row_find(uuid,text,text) from public, anon, authenticated;
 revoke execute on function public.configuration_row_here(uuid,text,jsonb) from public, anon, authenticated;
-revoke execute on function public.configuration_row_decide(uuid,text,jsonb,text) from public, anon, authenticated;
+revoke execute on function public.configuration_row_decide(uuid,text,jsonb,text,uuid[]) from public, anon, authenticated;
 revoke execute on function public.configuration_row_write(uuid,text,uuid,jsonb,jsonb) from public, anon, authenticated;
 revoke execute on function public.configuration_setting_travels(text) from public, anon, authenticated;
 revoke execute on function public.configuration_settings_export(uuid) from public, anon, authenticated;
 revoke execute on function public.configuration_settings_import(uuid,jsonb,jsonb,text) from public, anon, authenticated;
+revoke execute on function public.configuration_rows_taken(uuid,text,jsonb) from public, anon, authenticated;
 revoke execute on function public.configuration_rows_import(uuid,jsonb,jsonb,text) from public, anon, authenticated;
 revoke execute on function public.configuration_rows_items(uuid,text,jsonb,text) from public, anon, authenticated;
 revoke execute on function public.configuration_rows_fence(jsonb,text) from public, anon, authenticated;
@@ -604,14 +641,17 @@ begin
     ('configuration_source_fence(uuid,jsonb)', $p$v_t := v_t - v_key;$p$, $n$v_t := public.configuration_rows_fence(v_t, v_key);$n$),
     ('configuration_change_set(uuid,jsonb,text[],text)', $p$if p_mode = 'merge' and not v_src_t \? v_k then continue; end if;$p$,
       $n$if p_mode = 'merge' and not v_src_t ? v_k then continue; end if;
+        -- the import leaves alone what the source does not carry at all
+        if not v_src_t ? v_k and (v_k = 'business_settings' or exists (
+             select 1 from jsonb_array_elements(public.configuration_row_spec()) s where s.value->>'table' = v_k)) then continue; end if;
         if public.configuration_rows_keyed(v_src_t->v_k) then
           v_items := v_items || public.configuration_rows_items(p_to, v_k, v_src_t->v_k, p_mode);
           continue;
         end if;$n$),
     ('configuration_change_set(uuid,jsonb,text[],text)', $p$if v_k = 'lexicon' then$p$,
       $n$-- what the business said it is stays: the import keeps it, so the preview says so
-      if p_mode = 'merge' and v_k like 'business\\_%' and (coalesce(v_src_ws->>'business_kind', '') = ''
-           or coalesce(v_dst->'workspace'->>'business_kind', '') <> '') then
+      if v_k like 'business\\_%' and (coalesce(v_src_ws->>'business_kind', '') = ''
+           or p_mode = 'merge' and coalesce(v_dst->'workspace'->>'business_kind', '') <> '') then
         if v_k = 'business_kind' and coalesce(v_after #>> '{}', '') not in ('', v_dst->'workspace'->>'business_kind') then
           v_items := v_items || jsonb_build_object('scope', 'workspace', 'op', 'change', 'key', v_k,
             'before', v_dst->'workspace'->v_k, 'after', v_dst->'workspace'->v_k, 'attention', true, 'reason', 'kept_here');
@@ -634,7 +674,8 @@ begin
       'reason', 'the catalogue only; what a member bought stays with that member'),
     'features', jsonb_build_object('allowed', true)$n$),
     ('save_workspace_as_template(uuid,text,text,text,text,text[],text[])', $p$if 'invitations' = any \(v_publishable\) then$p$,
-      $n$perform public.configuration_text_check(p_workspace_id, v_config);
+      $n$perform public.configuration_text_check(p_workspace_id, v_config || jsonb_build_object('template',
+    jsonb_build_object('name', p_name, 'description', coalesce(p_description, ''), 'tags', array_to_string(coalesce(p_tags, '{}'), ' '))));
   if 'invitations' = any (v_publishable) then$n$),
     ('template_local_needs(uuid)', $p$return coalesce\(\(select jsonb_agg\(s order by ord\)$p$,
       $n$return coalesce((select jsonb_agg(n.need) from (

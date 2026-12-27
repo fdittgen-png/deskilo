@@ -13,6 +13,8 @@ begin
   if v_kind is not null then
     if not exists (select 1 from public.business_kinds k where k.code = v_kind and k.active) then v_code := 'unknown_here';
     elsif p_mode = 'merge' and coalesce(v_own, '') not in ('', v_kind) then v_code := 'kept_here';
+    elsif exists (select 1 from public.setting_definitions f where f.key in ('business.kind', 'business.more_kinds')
+                    and not public.has_permission(p_workspace_id, f.edit_permission)) then v_code := 'permission';
     else
       perform public.store_setting(p_workspace_id, 'business.kind', to_jsonb(v_kind), '', auth.uid());
       if p_ws->>'business_more_kinds' is not null and (p_mode = 'mirror' or coalesce(public.setting_value(p_workspace_id, 'business.more_kinds') #>> '{}', '') = '') then
@@ -21,7 +23,8 @@ begin
     end if;
     if v_code is not null then
       v_out := v_out || jsonb_build_object('entity', 'business_kinds', 'code', v_code, 'name', v_kind, 'reason',
-        case v_code when 'kept_here' then 'this business already says what kind it is, and keeps it' else 'this installation has no such kind of business' end);
+        case v_code when 'kept_here' then 'this business already says what kind it is, and keeps it'
+          when 'permission' then 'the setting stays as it is here' else 'this installation has no such kind of business' end);
     end if;
   end if;
   for v_row in select value from jsonb_array_elements(case when jsonb_typeof(p_rows) = 'array' then p_rows else '[]'::jsonb end) loop

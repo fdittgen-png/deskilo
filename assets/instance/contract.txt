@@ -5676,27 +5676,28 @@ routine public.complete_check_out(p_reservation_id uuid) -> void | function | de
 routine public.complete_rights_request(p_request_id uuid, p_outcome jsonb, p_refusal_reason text) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:c774bc970470
 routine public.compute_postings(p_workspace_id uuid, p_issuer_site_id uuid, p_from date, p_to date) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:30a070c15655
 routine public.compute_vat_return(p_workspace uuid, p_start date, p_end date) -> TABLE(direction text, percent numeric, category text, tax_point date, credit_note boolean, correction boolean, corrects uuid, gross_cents bigint, net_cents bigint, vat_cents bigint, invoice_count integer) | function | definer | stable | exec:authenticated,service_role | body:aa24ffac9871
-routine public.configuration_change_set(p_to uuid, p_snapshot jsonb, p_entities text[], p_mode text) -> jsonb | function | definer | stable | exec:service_role | body:0ce7db9b636c
+routine public.configuration_change_set(p_to uuid, p_snapshot jsonb, p_entities text[], p_mode text) -> jsonb | function | definer | stable | exec:service_role | body:7ad7e075b496
 routine public.configuration_choice_events_append_only() -> trigger | function | invoker | volatile | exec:service_role | body:e2335e838288
 routine public.configuration_group_states(p_set jsonb) -> jsonb | function | invoker | immutable | exec:authenticated,service_role | body:f26d382ab7a3
-routine public.configuration_row_decide(p_workspace_id uuid, p_table text, p_row jsonb, p_mode text) -> jsonb | function | definer | stable | exec:service_role | body:5da9f54e2b78
+routine public.configuration_row_decide(p_workspace_id uuid, p_table text, p_row jsonb, p_mode text, p_taken uuid[]) -> jsonb | function | definer | stable | exec:service_role | body:378b435b4c9e
 routine public.configuration_row_find(p_workspace_id uuid, p_table text, p_key text) -> uuid | function | definer | stable | exec:service_role | body:feded6bff8a7
-routine public.configuration_row_here(p_workspace_id uuid, p_table text, p_row jsonb) -> jsonb | function | definer | stable | exec:service_role | body:b8019019cbe2
+routine public.configuration_row_here(p_workspace_id uuid, p_table text, p_row jsonb) -> jsonb | function | definer | stable | exec:service_role | body:04df329e23a9
 routine public.configuration_row_key(p_table text, p_workspace_id uuid, p_id uuid) -> text | function | invoker | immutable | exec:service_role | body:e9a9ef89916b
 routine public.configuration_row_local(p_workspace_id uuid, p_table text, p_id uuid) -> jsonb | function | definer | stable | exec:service_role | body:ffca72edfb8f
 routine public.configuration_row_out(p_workspace_id uuid, p_table text, p_data jsonb) -> jsonb | function | definer | stable | exec:service_role | body:0205b4b972a9
 routine public.configuration_row_spec() -> jsonb | function | invoker | immutable | exec:service_role | body:14a04154b875
 routine public.configuration_row_write(p_workspace_id uuid, p_table text, p_id uuid, p_set jsonb, p_row jsonb) -> uuid | function | definer | volatile | exec:service_role | body:5392bbda0240
 routine public.configuration_rows_export(p_workspace_id uuid, p_table text) -> jsonb | function | definer | stable | exec:service_role | body:2a31b3b7f2a3
-routine public.configuration_rows_fence(p_tables jsonb, p_table text) -> jsonb | function | invoker | immutable | exec:service_role | body:f004fa494be6
-routine public.configuration_rows_import(p_workspace_id uuid, p_ws jsonb, p_tables jsonb, p_mode text) -> jsonb | function | definer | volatile | exec:service_role | body:f7e75f34a223
-routine public.configuration_rows_items(p_workspace_id uuid, p_table text, p_rows jsonb, p_mode text) -> jsonb | function | definer | stable | exec:service_role | body:a664b9b3f1e8
-routine public.configuration_rows_keyed(p_rows jsonb) -> boolean | function | invoker | immutable | exec:service_role | body:281a757fd7cc
+routine public.configuration_rows_fence(p_tables jsonb, p_table text) -> jsonb | function | invoker | immutable | exec:service_role | body:cea83cd93c77
+routine public.configuration_rows_import(p_workspace_id uuid, p_ws jsonb, p_tables jsonb, p_mode text) -> jsonb | function | definer | volatile | exec:service_role | body:862a72704720
+routine public.configuration_rows_items(p_workspace_id uuid, p_table text, p_rows jsonb, p_mode text) -> jsonb | function | definer | stable | exec:service_role | body:e547a842e6a0
+routine public.configuration_rows_keyed(p_rows jsonb) -> boolean | function | invoker | immutable | exec:service_role | body:84f3ad5bf32a
+routine public.configuration_rows_taken(p_workspace_id uuid, p_table text, p_rows jsonb) -> uuid[] | function | definer | stable | exec:service_role | body:15977a806c37
 routine public.configuration_setting_travels(p_key text) -> boolean | function | invoker | stable | exec:service_role | body:9f1563b3c5af
 routine public.configuration_settings_export(p_workspace_id uuid) -> jsonb | function | definer | stable | exec:service_role | body:b8c91bf9f0f1
-routine public.configuration_settings_import(p_workspace_id uuid, p_ws jsonb, p_rows jsonb, p_mode text) -> jsonb | function | definer | volatile | exec:service_role | body:71ab24158201
+routine public.configuration_settings_import(p_workspace_id uuid, p_ws jsonb, p_rows jsonb, p_mode text) -> jsonb | function | definer | volatile | exec:service_role | body:a7e261ae99a0
 routine public.configuration_source_fence(p_workspace_id uuid, p_configuration jsonb) -> jsonb | function | invoker | stable | exec:service_role | body:65b546145f87
-routine public.configuration_text_check(p_workspace_id uuid, p_config jsonb) -> void | function | definer | stable | exec:service_role | body:96cee41b29d3
+routine public.configuration_text_check(p_workspace_id uuid, p_config jsonb) -> void | function | definer | stable | exec:service_role | body:968577e71d7f
 routine public.confirm_asset_valuations_v1(p_workspace_id uuid, p_batch_id uuid, p_revision integer, p_supersedes uuid, p_reason text, p_request_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:49cf3011d081
 routine public.confirm_customer_order_v1(p_workspace_id uuid, p_order_id uuid, p_revision integer, p_expected_version integer) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:0550fe5344d8
 routine public.confirm_expense_occurrence(p_occurrence_id uuid, p_amount_cents integer, p_reason text, p_note text) -> void | function | definer | volatile | exec:authenticated,service_role | body:b46d31268d4e
@@ -7752,7 +7753,7 @@ routine public.save_supplier(p_workspace_id uuid, p_supplier_id uuid, p_name tex
 routine public.save_supplier_item_mapping_v1(p_workspace_id uuid, p_mapping_id uuid, p_expected_revision integer, p_request_id uuid, p_mapping jsonb) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:243f9b044ffd
 routine public.save_supplier_terms_v1(p_workspace_id uuid, p_request_id uuid, p_supplier_id uuid, p_terms jsonb) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:27ac853d6309
 routine public.save_vat_declaration(p_workspace_id uuid, p_period_start date, p_period_end date, p_lines jsonb, p_total_net_cents integer, p_total_vat_cents integer, p_currency text, p_invoice_count integer) -> uuid | function | definer | volatile | exec:authenticated,service_role | body:bd66b20da90a
-routine public.save_workspace_as_template(p_workspace_id uuid, p_key text, p_name text, p_description text, p_visibility text, p_tags text[], p_groups text[]) -> uuid | function | definer | volatile | exec:authenticated,service_role | body:2cce41d9b6ed
+routine public.save_workspace_as_template(p_workspace_id uuid, p_key text, p_name text, p_description text, p_visibility text, p_tags text[], p_groups text[]) -> uuid | function | definer | volatile | exec:authenticated,service_role | body:c628de7a4b31
 routine public.save_workspace_as_template_once(p_workspace_id uuid, p_key text, p_name text, p_description text, p_visibility text, p_tags text[], p_groups text[], p_request_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:2800511d785e
 routine public.save_workspace_field(p_workspace_id uuid, p_key text, p_type text, p_labels jsonb, p_required boolean, p_personal_data boolean, p_visibility text, p_contexts text[], p_group_key text, p_sort_order integer, p_validation jsonb, p_active boolean, p_options jsonb) -> uuid | function | definer | volatile | exec:authenticated,service_role | body:3c19a7eaf973
 routine public.save_workspace_public_page(p_workspace uuid, p_document jsonb, p_published boolean, p_mode text) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:b9a24b0e8df1

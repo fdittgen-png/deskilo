@@ -1,6 +1,6 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
 -- Written by scripts/function_snapshot.py from pg_get_functiondef: never edited by hand (#4397).
-CREATE OR REPLACE FUNCTION public.configuration_row_decide(p_workspace_id uuid, p_table text, p_row jsonb, p_mode text)
+CREATE OR REPLACE FUNCTION public.configuration_row_decide(p_workspace_id uuid, p_table text, p_row jsonb, p_mode text, p_taken uuid[] DEFAULT '{}'::uuid[])
  RETURNS jsonb
  LANGUAGE plpgsql
  STABLE SECURITY DEFINER
@@ -9,18 +9,19 @@ AS $function$
 declare
   v_spec jsonb; v_here jsonb; v_in jsonb; v_id uuid; v_named uuid; v_origin public.configuration_row_origins;
   v_local jsonb; v_set jsonb := '{}'::jsonb; v_kept text[] := '{}'; v_f text; v_equal boolean; v_brought boolean := true;
-  v_sql text; v_missing jsonb; v_unpriced boolean; v_unbound boolean;
+  v_sql text; v_missing jsonb; v_unpriced boolean; v_unbound boolean; v_keyed boolean;
 begin
   select e.value into v_spec from jsonb_array_elements(public.configuration_row_spec()) e where e.value->>'table' = p_table;
   v_here := public.configuration_row_here(p_workspace_id, p_table, p_row);
   v_missing := v_here->'missing';
   -- an offer without its price would be given away, and a pass that lost a restriction would cover more than it was
   -- sold for: neither is ever switched on by a configuration
-  v_unpriced := v_spec ? 'price' and v_missing ? 'price';
+  v_unpriced := v_spec ? 'price' and v_missing ?| array['price', 'no_price'];
   v_unbound := p_table = 'session_entitlement_products' and v_missing ?| array['activities', 'covers', 'service'];
   v_in := (v_here->'row') - 'code' - 'built_in';
   if p_table = 'workspace_units' then v_in := v_here->'row'; end if;
   v_id := public.configuration_row_find(p_workspace_id, p_table, p_row->>'row_key');
+  v_keyed := v_id is not null;
   select * into v_origin from public.configuration_row_origins o
    where o.workspace_id = p_workspace_id and o.row_table = p_table and o.row_key = p_row->>'row_key';
   -- an activity every business is given is the same one everywhere
@@ -35,12 +36,20 @@ begin
     end if;
   end if;
   if v_id is null and btrim(coalesce(p_row->>(v_spec->>'name'), '')) <> '' then
-    v_sql := format('select t.id from public.%I t where t.workspace_id = $1 and lower(btrim(t.%I)) = lower(btrim($2)) %s order by t.created_datetime limit 1',
+    v_sql := format('select t.id from public.%I t where t.workspace_id = $1 and lower(btrim(t.%I)) = lower(btrim($2)) %s order by t.id = any ($3), t.created_datetime, t.id limit 1',
       p_table, v_spec->>'name', case v_spec->>'gone' when 'retired_at' then 'and t.retired_at is null' else '' end);
-    execute v_sql into v_named using p_workspace_id, p_row->>(v_spec->>'name');
+    execute v_sql into v_named using p_workspace_id, p_row->>(v_spec->>'name'), p_taken;
     v_id := v_named;
     -- a deployment makes the other side equal, so the name is enough there; anywhere else a row of the business is its own
     v_brought := p_mode = 'mirror';
+  end if;
+  if not v_keyed and v_id = any (p_taken) then
+    -- a room, an activity and a unit have a name nobody else has, so the second of a name cannot arrive
+    if v_spec ? 'gone' then
+      return jsonb_build_object('op', 'clash', 'id', null, 'brought', false, 'set', '{}'::jsonb, 'applied', '{}'::jsonb,
+        'missing', v_missing, 'kept', '[]'::jsonb, 'local', public.configuration_row_local(p_workspace_id, p_table, v_id));
+    end if;
+    v_id := null;
   end if;
   if v_id is null then
     if v_unpriced then v_set := jsonb_build_object('active', false, v_spec->>'price', 0); end if;
@@ -61,7 +70,7 @@ begin
     continue when v_unbound and v_missing ? v_f;
     continue when v_f = 'active' and v_in->>v_f = 'true' and (v_unbound or v_unpriced and coalesce((v_local->>(v_spec->>'price'))::bigint, 0) = 0);
     if p_mode = 'mirror' or v_origin.row_id is null or not v_origin.applied ? v_f or v_origin.applied->v_f = v_local->v_f then
-      if v_f = v_spec->>'name' and p_mode = 'merge' then
+      if v_f = v_spec->>'name' and (p_mode = 'merge' or v_spec ? 'gone') then
         execute format('select t.id from public.%I t where t.workspace_id = $1 and t.id <> $3 and lower(btrim(t.%I)) = lower(btrim($2)) %s limit 1', p_table, v_f,
           case v_spec->>'gone' when 'retired_at' then 'and t.retired_at is null' else '' end) into v_named using p_workspace_id, v_in->>v_f, v_id;
         if v_named is not null then v_kept := v_kept || v_f; continue; end if;

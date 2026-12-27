@@ -14,8 +14,13 @@ declare
 begin
   if p_table in ('services', 'session_entitlement_products') then
     if upper(coalesce(v_row->>'currency', '')) is distinct from (select upper(currency_code) from public.workspaces where id = p_workspace_id) then
-      if v_row ? 'price_cents' or v_row ? 'price_minor' or v_row ? 'currency' then v_missing := v_missing || 'price'::text; end if;
+      if num_nonnulls(v_row->>'price_cents', v_row->>'price_minor', v_row->>'currency') > 0 then v_missing := v_missing || 'price'::text; end if;
       v_row := v_row - 'price_cents' - 'price_minor' - 'offer_fees_cents';
+    end if;
+    -- a price nobody stated is not a price of nothing
+    if num_nonnulls(v_row->>'price_cents', v_row->>'price_minor') = 0 then
+      v_row := v_row - 'price_cents' - 'price_minor';
+      if not 'price' = any (v_missing) then v_missing := v_missing || 'no_price'::text; end if;
     end if;
     v_row := v_row - 'currency';
   end if;
