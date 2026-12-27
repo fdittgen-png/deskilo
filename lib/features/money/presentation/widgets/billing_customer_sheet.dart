@@ -54,9 +54,7 @@ Future<bool> showBillingCustomerSheet(
     Set<SalesPolicy> policies,
     OfferedCustomerGroups groups,
   }) may,
-  ({ValueChanged<WidgetRef> onStale, ValueChanged<String> onSaved, ValueChanged<NewLinkedRecord> onLinked})? heard,
-  // how the opener goes on with somebody who is here already; without it they are only said
-  VoidCallback? Function(PersonHit hit, VoidCallback close)? take,
+  ({ValueChanged<WidgetRef> onStale, ValueChanged<String> onSaved, ValueChanged<NewLinkedRecord> onLinked, TakesHit take})? heard,
 }) async {
   final l10n = context.l10n;
   final workspaceId = business.id;
@@ -85,7 +83,7 @@ Future<bool> showBillingCustomerSheet(
       ProviderScope.containerOf(context, listen: false),
       workspaceId: workspaceId,
       facts: form.facts,
-      take: (hit) => take?.call(hit, () => form.close()),
+      take: (hit) => heard?.take(hit, () => form.close()),
     );
   }
   final submitLabel = readOnly ? MaterialLocalizations.of(context).closeButtonLabel : l10n.commonSave;
@@ -115,6 +113,9 @@ Future<bool> showBillingCustomerSheet(
   );
   return done && !readOnly;
 }
+
+/// How the opener goes on with somebody who is here already, once `close` left the form; null when it cannot.
+typedef TakesHit = VoidCallback? Function(PersonHit hit, VoidCallback close);
 
 /// The state of one open editor: its fields, the capacity and the usual payment method being chosen.
 class _BillingCustomerForm {

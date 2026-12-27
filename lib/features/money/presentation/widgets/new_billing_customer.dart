@@ -54,8 +54,7 @@ class WithNewBillingCustomer extends ConsumerWidget {
         policies: gates.salesPolicies,
         groups: groups,
       ),
-      heard: (onStale: (_) {}, onSaved: (_) {}, onLinked: (record) => linked = record),
-      take: here.take,
+      heard: (onStale: (_) {}, onSaved: (_) {}, onLinked: (record) => linked = record, take: here.take),
     );
     if (!context.mounted) return;
     final taken = saved ? null : await here.settled(context);

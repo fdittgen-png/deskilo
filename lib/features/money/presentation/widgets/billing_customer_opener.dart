@@ -66,8 +66,8 @@ class BillingCustomerFlow {
         onStale: (sheet) => sheet.invalidate(billingCustomersProvider(workspaceId)),
         onSaved: (subjectId) => saved = subjectId,
         onLinked: (record) => linked = record,
+        take: here.take,
       ),
-      take: here.take,
     );
     // somebody who is here is opened like one just made
     if (saved == null && context.mounted) saved = await here.settled(context);
