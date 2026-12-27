@@ -93,6 +93,14 @@ Future<void> _open(WidgetTester tester) async {
   await tester.pumpAndSettle();
 }
 
+/// Enters [day] as the first shared day and saves it.
+Future<void> _enterDay(WidgetTester tester, String day) async {
+  await tester.enterText(find.descendant(of: _key('party-link-hours-day'), matching: find.byType(EditableText)), day);
+  await tester.pump();
+  await tester.tap(_key('party-link-hours-day-save'));
+  await tester.pumpAndSettle();
+}
+
 /// The switch inside the kit's committing row.
 final _shareSwitch = find.descendant(of: _key('party-link-share-hours'), matching: find.byType(SwitchListTile));
 
@@ -144,11 +152,7 @@ void main() {
     await tester.pump();
     expect(find.text(l10n.partyLinkHoursSince('Nov 20, 2026')), findsOneWidget);
 
-    await tester.tap(_key('party-link-hours-day'));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('10'));
-    await tester.tap(find.text('OK'));
-    await tester.pumpAndSettle();
+    await _enterDay(tester, '11/10/2026');
 
     expect(find.text(l10n.partyLinkHoursSince('Nov 10, 2026')), findsOneWidget);
     final read = await links.hoursOf('ws-ines', 'ws-1', DateTime(2026, 11), DateTime(2026, 11, 30));
@@ -160,14 +164,18 @@ void main() {
     final links = await _links(shared: true, now: DateTime(2026, 11, 19, 12));
     await _pump(tester, links, _card);
     await _open(tester);
-    await tester.tap(_key('party-link-hours-day'));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('20'));
-    await tester.tap(find.text('OK'));
-    await tester.pumpAndSettle();
+    await _enterDay(tester, '11/20/2026');
 
     expect(tester.widget<Text>(_key('party-link-hours-problem')).data, l10n.partyLinkHoursDayAhead);
     expect(find.text(l10n.partyLinkHoursSince('Nov 19, 2026')), findsOneWidget);
+  });
+
+  testWidgets('a day after today is said in the field and offers nothing to save', (tester) async {
+    await _pump(tester, await _links(shared: true), _card);
+    await _open(tester);
+    await tester.enterText(find.descendant(of: _key('party-link-hours-day'), matching: find.byType(EditableText)), '11/21/2026');
+    await tester.pump();
+    expect(_key('party-link-hours-day-save'), findsNothing);
   });
 
   testWidgets('a link that ended meanwhile takes no other day', (tester) async {
@@ -176,11 +184,7 @@ void main() {
     await _open(tester);
     // the link is ended from the other side while the page is open
     await links.revoke((await links.linksOf('ws-1', PartyLinkKind.teacher)).single.id);
-    await tester.tap(_key('party-link-hours-day'));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('10'));
-    await tester.tap(find.text('OK'));
-    await tester.pumpAndSettle();
+    await _enterDay(tester, '11/10/2026');
 
     expect(links.calls.last, 'shareHours');
     expect((await links.linksOf('ws-1', PartyLinkKind.teacher)).single.hoursShared, isFalse);

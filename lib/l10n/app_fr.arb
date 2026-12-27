@@ -21488,7 +21488,7 @@
   "partyLinkAskedSupplier": "{host} demande de lier son fournisseur {name} à cette entreprise",
   "partyLinkAskedTeacher": "{host} demande de lier son enseignant {name} à cette entreprise",
   "partyLinkEndAsk": "Mettre fin au lien de {name} avec son entreprise ?",
-  "partyLinkHoursDay": "Changer le premier jour",
+  "partyLinkHoursDay": "Premier jour partagé",
   "partyLinkHoursDayAhead": "Ce jour n’est pas encore arrivé. Rien n’a été enregistré.",
   "partyLinkHoursNoEngagement": "{business} ne lit encore aucune heure : aucun engagement de cet enseignant ne passe par cette entreprise. Ajoutez un engagement avec cette entreprise comme fournisseur.",
   "partyLinkHoursNoSupplierLink": "{business} ne lit encore aucune heure : le fournisseur de l’engagement de cet enseignant n’est pas lié à cette entreprise. Liez ce fournisseur à l’entreprise.",

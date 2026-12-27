@@ -21488,7 +21488,7 @@
   "partyLinkAskedSupplier": "{host} pide vincular a su proveedor {name} con esta empresa",
   "partyLinkAskedTeacher": "{host} pide vincular a su profesor {name} con esta empresa",
   "partyLinkEndAsk": "¿Terminar el vínculo de {name} con su empresa?",
-  "partyLinkHoursDay": "Cambiar el primer día",
+  "partyLinkHoursDay": "Primer día compartido",
   "partyLinkHoursDayAhead": "Ese día aún no ha llegado. No se guardó nada.",
   "partyLinkHoursNoEngagement": "{business} aún no lee ninguna hora: ningún vínculo de trabajo de este profesor pasa por esa empresa. Añada uno con esa empresa como proveedor.",
   "partyLinkHoursNoSupplierLink": "{business} aún no lee ninguna hora: el proveedor del vínculo de trabajo de este profesor no está vinculado con esa empresa. Vincule ese proveedor con la empresa.",

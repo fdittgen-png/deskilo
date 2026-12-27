@@ -21488,7 +21488,7 @@
   "partyLinkAskedSupplier": "{host} möchte den Lieferanten {name} mit diesem Unternehmen verknüpfen",
   "partyLinkAskedTeacher": "{host} möchte die Lehrkraft {name} mit diesem Unternehmen verknüpfen",
   "partyLinkEndAsk": "Verknüpfung von {name} mit dem Unternehmen beenden?",
-  "partyLinkHoursDay": "Ersten Tag ändern",
+  "partyLinkHoursDay": "Erster geteilter Tag",
   "partyLinkHoursDayAhead": "Dieser Tag ist noch nicht gekommen. Es wurde nichts gespeichert.",
   "partyLinkHoursNoEngagement": "{business} liest noch keine Stunden: Kein Tätigkeitsverhältnis dieser Lehrkraft läuft über das Unternehmen. Fügen Sie ein Tätigkeitsverhältnis mit diesem Unternehmen als Lieferant hinzu.",
   "partyLinkHoursNoSupplierLink": "{business} liest noch keine Stunden: Der Lieferant im Tätigkeitsverhältnis dieser Lehrkraft ist nicht mit dem Unternehmen verknüpft. Verknüpfen Sie diesen Lieferanten mit dem Unternehmen.",

@@ -11,7 +11,7 @@ import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/navigation/routes.dart';
 import '../../../../core/theme/app_spacing.dart';
-import '../../../../core/ui/app_date_picker.dart';
+import '../../../../core/ui/date_field.dart';
 import '../../../../core/ui/form_commit_controls.dart';
 import '../../domain/party_link.dart';
 import '../../providers/billing_customer_providers.dart';
@@ -19,7 +19,7 @@ import '../../providers/business_day_provider.dart';
 import '../screens/money_view_data.dart';
 import 'billing_party_link_texts.dart';
 
-/// The switch and the first day. Both are saved the moment they change; a refusal is said under them.
+/// The switch, saved the moment it changes, and the first day, saved by its button; a refusal is said under them.
 class SharedHoursRow extends ConsumerStatefulWidget {
   const SharedHoursRow({
     super.key,
@@ -48,6 +48,9 @@ class _SharedHoursRowState extends ConsumerState<SharedHoursRow> {
   bool _saving = false;
   String? _problem;
 
+  /// The first day as it was typed or picked last; null while it is the one saved.
+  DateTime? _typed;
+
   /// Shares the hours [from] a day on, or withdraws them: null when saved, else why not.
   Future<String?> _save({required bool share, DateTime? from}) async {
     final l10n = context.l10n;
@@ -63,23 +66,15 @@ class _SharedHoursRowState extends ConsumerState<SharedHoursRow> {
     return billingPartyLinkProblemText<void>(l10n, outcome);
   }
 
-  /// Asks for another first day, up to today, and saves it.
-  Future<void> _pickDay(DateTime since) async {
-    final today = ref.read(businessDayProvider);
-    final picked = await showAppDatePicker(
-      context: context,
-      initialDate: since.isAfter(today) ? today : since,
-      firstDate: DateTime(since.year - 10),
-      lastDate: today,
-      helpText: context.l10n.partyLinkHoursDay,
-    );
-    if (picked == null || picked == since || !mounted) return;
+  /// Saves [from] as the first day; a refusal is said and leaves what was typed.
+  Future<void> _saveDay(DateTime from) async {
     setState(() => _saving = true);
-    final problem = await _save(share: true, from: picked);
+    final problem = await _save(share: true, from: from);
     if (!mounted) return;
     setState(() {
       _saving = false;
       _problem = problem;
+      if (problem == null) _typed = null;
     });
   }
 
@@ -99,12 +94,22 @@ class _SharedHoursRowState extends ConsumerState<SharedHoursRow> {
           value: link.hoursShared,
           onCommit: free ? (share) => _save(share: share) : null,
         ),
-        if (since != null)
-          TextButton(
+        if (since != null) ...[
+          AppDateField(
             key: const ValueKey('party-link-hours-day'),
-            onPressed: free ? () => _pickDay(since) : null,
-            child: Text(l10n.partyLinkHoursDay),
+            label: l10n.partyLinkHoursDay,
+            value: since,
+            last: ref.watch(businessDayProvider),
+            enabled: free,
+            onChanged: (read) => setState(() => _typed = read.date),
           ),
+          if (_typed case final day? when day != since)
+            TextButton(
+              key: const ValueKey('party-link-hours-day-save'),
+              onPressed: free ? () => _saveDay(day) : null,
+              child: Text(l10n.commonSave),
+            ),
+        ],
         if (_problem case final problem?)
           Text(
             problem,

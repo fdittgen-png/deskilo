@@ -41370,7 +41370,7 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
-  String get partyLinkHoursDay => 'Cambiare il primo giorno';
+  String get partyLinkHoursDay => 'Primo giorno condiviso';
 
   @override
   String get partyLinkHoursDayAhead =>

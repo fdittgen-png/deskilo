@@ -57,7 +57,7 @@
   "heldClassesNone": "Ninguna clase impartida este mes.",
   "heldClassesTotal": "{hours, plural, one{{hours} hora} other{{hours} horas}} {minutes, plural, one{{minutes} minuto} other{{minutes} minutos}} en total",
   "partyLinkHoursSince": "Compartidas desde el {date}",
-  "partyLinkHoursDay": "Cambiar el primer día",
+  "partyLinkHoursDay": "Primer día compartido",
   "partyLinkHoursDayAhead": "Ese día aún no ha llegado. No se guardó nada.",
   "partyLinkHoursNoEngagement": "{business} aún no lee ninguna hora: ningún vínculo de trabajo de este profesor pasa por esa empresa. Añada uno con esa empresa como proveedor.",
   "partyLinkHoursNoSupplierLink": "{business} aún no lee ninguna hora: el proveedor del vínculo de trabajo de este profesor no está vinculado con esa empresa. Vincule ese proveedor con la empresa.",

@@ -330,13 +330,13 @@
       }
     }
   },
-  "partyLinkHoursDay": "Change the first day",
+  "partyLinkHoursDay": "First shared day",
   "@partyLinkHoursDay": {
-    "description": "The button that picks another first day for the shared hours."
+    "description": "The field for the first day whose hours are shared."
   },
   "partyLinkHoursDayAhead": "That day has not come yet. Nothing was saved.",
   "@partyLinkHoursDayAhead": {
-    "description": "Under the switch that shares a teacher's hours: the first day picked is later than today at the business."
+    "description": "Under the switch that shares a teacher's hours: the first day entered is later than today at the business."
   },
   "partyLinkHoursNoEngagement": "{business} reads no hours yet: no engagement of this teacher runs through it. Add an engagement with this business as the supplier.",
   "@partyLinkHoursNoEngagement": {

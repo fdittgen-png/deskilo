@@ -105,7 +105,7 @@ $fn$;
 revoke execute on function public.share_party_link_hours_v1(uuid, boolean, date) from public, anon;
 grant execute on function public.share_party_link_hours_v1(uuid, boolean, date) to authenticated;
 
--- restates 1437: a teacher's link says from which day its hours are shared and what is missing for them
+-- restates 1111 as 1437 patched it: a teacher's link says from which day its hours are shared and what is missing for them
 create or replace function public.party_links_v1(p_workspace_id uuid, p_kind text)
 returns jsonb language plpgsql stable security definer set search_path = public as $fn$
 begin

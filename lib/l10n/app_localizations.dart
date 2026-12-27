@@ -63001,13 +63001,13 @@ abstract class AppLocalizations {
   /// **'End the link of {name} to its business?'**
   String partyLinkEndAsk(String name);
 
-  /// The button that picks another first day for the shared hours.
+  /// The field for the first day whose hours are shared.
   ///
   /// In en, this message translates to:
-  /// **'Change the first day'**
+  /// **'First shared day'**
   String get partyLinkHoursDay;
 
-  /// Under the switch that shares a teacher's hours: the first day picked is later than today at the business.
+  /// Under the switch that shares a teacher's hours: the first day entered is later than today at the business.
   ///
   /// In en, this message translates to:
   /// **'That day has not come yet. Nothing was saved.'**

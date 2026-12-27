@@ -4845,6 +4845,7 @@ const Set<String> uiKeys = {
   'party-link-end-cancel',
   'party-link-end-confirm',
   'party-link-hours-day',
+  'party-link-hours-day-save',
   'party-link-hours-problem',
   'party-link-hours-way',
   'party-link-live-title',

@@ -41025,7 +41025,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get partyLinkHoursDay => 'Change the first day';
+  String get partyLinkHoursDay => 'First shared day';
 
   @override
   String get partyLinkHoursDayAhead =>
