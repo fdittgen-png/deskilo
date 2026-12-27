@@ -103,11 +103,37 @@ Declared states: `not_said`, `own`, `from_around`.
   day it begins, the offices of a site the day of the line that is spread. Where goods stand and the plan are asked for now.
 - An issued invoice keeps the site it was issued with.
 
+## The figures of the sites
+
+`site_figures_v1` answers them for whole months, and each figure is taken from the rows of the figure of the business. The sites
+and what is not placed are the business: per currency to the cent, and the hours to the minute. Two currencies are two figures.
+
+| figure | source | its day | amount | functions and rights | not placed |
+|---|---|---|---|---|---|
+| `bookings` | `kpi_sales_lines`, the lines `kpi_sales_quality` reads: usage, supplements and booked rooms; no membership fee and no other service | the month of the invoice; the site of the day the booking begins | without VAT | `workspaceStatus`; `viewAnalytics`, `viewFinances` | a line that sums up a month of a person who booked at more than one site in it, or whose booking has no place |
+| `rentals` | `reservation_charges` of rentals that are not undone; the rental of a whole site is one of each of its floors | the month and the day the rental begins | with VAT | `spaceRental`, `moneyTab`; `manageBilling` | a rental whose place is no longer known |
+| `classes` | `session_sale_facts`, the value `kpi_session_sales` shows | the day of the class | with VAT | `workspaceOverview`, `sessions`; `viewAnalytics`, `viewFinances` | a class in a room that names no place of the plan |
+| `costs` | `cost_allocation_line_shares`, as `kpi_cost_allocation` | the day of the document or of the bank line | the cost of the business, with the VAT it does not get back | `purchaseAnalytics`; `viewAnalytics`, `viewFinances` | a line that names no place and that no rule spreads, or that two rules claim |
+| `hours`, `room_hours` | `kpi_capacity_seats` within the offered hours and `kpi_capacity_rooms` for offices without a seat, as `kpi_seat_capacity` | the day of each hour | seconds | `capacityKpi`; `viewAnalytics` | the hours of a floor that was deleted |
+| `goods` | the movements at the known cost of their lots, as `stock_valuation_v1` | today, whatever the period | the cost of the lot | `stockManagement`; `viewStock` or `manageStock`, and `viewFinances` or `managePurchases` | goods in a storage place that stands nowhere |
+
+- A figure the reader may not see is left out of the answer, and nothing in it says so. Without any figure the read is refused, and
+  an assistant is refused as by the other figures of money.
+- A line of an invoice that sums up a month names no booking. It stands at a site only when every booking of that person in that
+  month, also a cancelled one and also at an earlier place, was at that one site: then nothing else can be meant.
+- A booking over several days gives its income to the site of its first day, and each of its hours to the site of that hour.
+- The parts of a lot are rounded one after the other, so that together they are the rounded value of the lot.
+- A figure says `partly` when something in it has no amount: a line without a net, a class whose value is open, goods without a cost.
+- A period that begins before the sites of the floors were kept names the day since when they are (`taken_over_on`).
+
 ## Evidence
 
 - `supabase/tests/database/1460_floor_site_history.sql`: a floor that moves and comes back, the month asked again, three months in
   one and one by one, a day ahead, a closed day, another default site, a deleted site, two leases, the floors taken over.
 - `test/features/workspace/floor_site_move_test.dart`: the question from when, the refusals in words, the earlier sites.
+
+- `supabase/tests/database/1463_site_figures.sql`: every figure against the figure of the business, three months one by one and in
+  one, two currencies, a deleted site, a class in a meeting room, a whole site rented, and every mix of the rights and functions.
 
 - `supabase/tests/database/1450_one_place.sql`: the way up of every kind, the class in a meeting room, where a storage place
   stands, another business, a deleted place, a place that is not open to the reader, and each refusal.
