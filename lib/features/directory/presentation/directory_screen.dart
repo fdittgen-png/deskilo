@@ -182,12 +182,23 @@ class _DirectoryState extends ConsumerState<DirectoryScreen> {
       _narrow(_filter.copyWith(amenities: amenities, accessibility: accessibility));
 
   void _narrow(DiscoveryFilter filter) {
+    _show(filter);
     ref.read(discoverySearchProvider.notifier).filtered(filter);
-    setState(() {
-      _filter = filter;
-      _selected = null;
-      _mapKey = GlobalKey(debugLabel: 'discovery-map');
-    });
+  }
+
+  /// Lists what [filter] asks for, from the first page on.
+  void _show(DiscoveryFilter filter) => setState(() {
+    _filter = filter;
+    _selected = null;
+    _mapKey = GlobalKey(debugLabel: 'discovery-map');
+  });
+
+  /// The search was changed from another page while this one stood open behind it: the words that found nothing in My
+  /// places, or another account's empty search. What this screen asked for itself it shows already.
+  void _follow(DiscoverySearchState? before, DiscoverySearchState now) {
+    if (now.filter == before?.filter || now.filter == _filter) return;
+    _search.text = now.filter.query;
+    _show(now.filter);
   }
 
   Widget _map(List<PublicWorkspace> places) => DirectoryMap(
@@ -318,6 +329,7 @@ class _DirectoryState extends ConsumerState<DirectoryScreen> {
 
   @override
   Widget build(BuildContext context) {
+    ref.listen(discoverySearchProvider, _follow);
     final l10n = context.l10n, rows = ref.watch(_provider), services = ref.watch(mapServicesProvider);
     final map = ref.watch(discoveryViewProvider).value?.opensMap(services.identity) ?? false;
     // #4414 kept: _failure words the typed home refusal, else ReadFailureBanner

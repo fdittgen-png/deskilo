@@ -1,10 +1,10 @@
 {
   "@@locale": "de",
-  "deploymentConfirmTitleDev": "In diese DEV ausrollen?",
+  "deploymentConfirmTitleDev": "In diesen Testbetrieb ausrollen?",
   "@deploymentConfirmTitleDev": {
     "description": "#1006 deployment confirmation: deploymentConfirmTitleDev"
   },
-  "deploymentConfirmTitleProd": "In diese PROD ausrollen?",
+  "deploymentConfirmTitleProd": "In diesen echten Betrieb ausrollen?",
   "@deploymentConfirmTitleProd": {
     "description": "#1006 deployment confirmation: deploymentConfirmTitleProd"
   },

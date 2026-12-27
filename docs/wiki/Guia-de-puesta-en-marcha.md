@@ -352,7 +352,7 @@ Usted quiere saber en qué decisiones conviene ir despacio. La mayoría de los a
 | País, moneda, zona horaria | Los importes se guardan como números, sin conversión. En cuanto el espacio ha emitido un documento o registrado dinero, el servidor rechaza cualquier cambio de moneda o de país. La zona horaria nunca se bloquea, pero cada día se cuenta en ella. | Elíjalos bien desde el primer día; véase [Construir el lugar](#construir-el-lugar). |
 | Sustitución del plano | Se rechaza importar un plano cuando ya hay reservas. | Edite las plantas y las salas una por una en el editor. |
 | ID del espacio | Es lo que escriben los miembros y lo que señalan los códigos QR impresos. Puede cambiarlo (de 4 a 20 letras o cifras) con **Cambiar el ID del espacio**, pero el ID antiguo deja de funcionar de inmediato. | Elija un ID corto y fácil de recordar antes de imprimir nada; cámbielo pronto si debe hacerlo. |
-| Prueba o real | Un espacio real emite facturas exigibles; los documentos de desarrollo llevan marca de agua. | Empiece en un espacio de prueba y despliegue cuando esté listo. |
+| Prueba o real | Un espacio real emite facturas exigibles; los documentos de prueba llevan marca de agua. | Empiece en un espacio de prueba y despliegue cuando esté listo. |
 | Una regla que exige más validadores de los que tiene | Las solicitudes esperan para siempre. | Cuente sus validadores antes de exigir dos. |
 
 **Conviene saber**
@@ -381,7 +381,7 @@ Usted quiere saber a quién acudir para cada cosa. Pueden intervenir tres person
 - Los administradores actúan dentro de los permisos que les dio el propietario en la [matriz de roles](Guia-de-usuario#la-matriz-de-roles).
 - Si una sección dice **El operador del servidor**, la aplicación no puede hacerlo desde su pantalla.
 
-**Véase también:** [Decida quién puede hacer qué](Guia-de-usuario#la-matriz-de-roles) · [Permisos de despliegue](Guia-de-usuario#quién-puede-desplegar-y-entrar-en-producción)
+**Véase también:** [Decida quién puede hacer qué](Guia-de-usuario#la-matriz-de-roles) · [Permisos de despliegue](Guia-de-usuario#quién-puede-desplegar-y-entrar-en-la-cara-real)
 
 <!-- anchor: setup.place.overview -->
 ## Construir el lugar
@@ -519,7 +519,7 @@ Usted quiere que el espacio cierre los días festivos sin que nadie los reserve 
 
 Usted quiere una prueba de que el espacio está listo antes de invitar a nadie. Lo dicen dos tarjetas.
 
-<p><img src="images/setup-place-get-started--card.es.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/setup-place-get-started--card.es.b7202cc01.jpg" width="280"></p>
 
 **Pasos**
 
@@ -878,7 +878,7 @@ Después reciba una entrega, mueva mercancías a una estantería y saque una: la
 - Una empresa que ha activado las existencias pero aún no tiene ubicación ni artículo ve **Añadir su primera ubicación** y **Añadir su primer artículo** en la página Existencias.
 - Desactivar una función no borra nada: lo registrado se conserva y se puede leer de nuevo.
 - Pruébelo primero en la demostración, donde la tienda ya lleva existencias. Vea [Desactivar no borra nada](#desactivar-no-borra-nada).
-- **Pedidos con empresas vinculadas.** Cuando un cliente o proveedor suyo es una empresa vinculada, los presupuestos y pedidos van y vienen sin escribirse dos veces. Las dos empresas activan **Pedidos con empresas vinculadas**. El vendedor necesita además **Pedidos de clientes**, y **Presupuestos de clientes** para los presupuestos; el comprador, **Compras** y **Pedir a los proveedores**. Puede contestar quien puede escribir el pedido. Vea [Pedidos con empresas vinculadas](Guia-de-usuario#pedidos-con-empresas-vinculadas).
+- **Pedidos con empresas vinculadas.** Cuando un cliente o proveedor suyo es una empresa vinculada, los presupuestos y pedidos van y vienen sin escribirse dos veces. Las dos empresas activan **Pedidos con empresas vinculadas**. El vendedor necesita además **Pedidos de clientes**, y **Presupuestos de clientes** para los presupuestos; el comprador, **Compras** y **Pedir a los proveedores**. Puede contestar quien puede escribir el pedido. Vea [Pedidos con empresas vinculadas](Guia-de-usuario#pedidos-con-empresas-vinculadas). Lo que una parte cambia o anula después llega a la otra, que contesta: vea [Cuando cambia un pedido compartido](Guia-de-usuario#cuando-cambia-un-pedido-compartido).
 
 **Véase también:** [El orden para activar las funciones](#el-orden-para-activar-las-cosas) · [Funciones que necesitan otras](#funciones-que-necesitan-otras-funciones)
 
@@ -1212,9 +1212,9 @@ Usted quiere que cada rol tenga lo que necesita y nada más. Es el principio del
 | La caja | **Organizar las cajas**, **Cambiar un precio en la caja**, **Aprobar un descuento por encima del límite en la caja** |
 | Clases | **Ver las listas de asistencia de las clases**, **Registrar la asistencia a las clases** |
 | Documentos y cifras | **Gestionar la biblioteca de documentos**, **Consultar las cifras del espacio** |
-| Las dos caras de un espacio | **Desplegar en desarrollo**, **Entrar en el espacio de producción** |
+| Las dos caras de un espacio | **Desplegar en el lado de prueba**, **Entrar en el espacio real** |
 
-Un administrador no tiene **Gestionar roles y permisos**, **Configurar reglas de validación**, **Editar la configuración del espacio**, **Gestionar tarifas y reglas de facturación**, **Diseñar los documentos**, **Gestionar integraciones**, **Gestionar la configuración** ni **Desplegar en producción**. Un copropietario los tiene todos hasta que usted desmarque alguno. El propietario siempre los tiene todos.
+Un administrador no tiene **Gestionar roles y permisos**, **Configurar reglas de validación**, **Editar la configuración del espacio**, **Gestionar tarifas y reglas de facturación**, **Diseñar los documentos**, **Gestionar integraciones**, **Gestionar la configuración** ni **Desplegar en el lado real**. Un copropietario los tiene todos hasta que usted desmarque alguno. El propietario siempre los tiene todos.
 
 > **Atención** En un espacio nuevo, la tarjeta **Usuario** está vacía. Los seis permisos cotidianos (**Usar la mensajería**, **Reservar y usar las reservas**, **Ver el calendario**, **Ver el directorio de miembros**, **Ver su propia cuenta y sus facturas**, **Ver los documentos compartidos**) solo se tienen a través de la matriz o de un rol. Mientras no los marque, un miembro que se une no puede abrir el plano. La demostración los muestra ya marcados, lo que lo oculta. **Configuración de este espacio** muestra **Lo que pueden hacer los miembros** como **Necesario para una primera reserva** hasta que la tarjeta **Usuario** tenga **Reservar y usar las reservas**; no comprueba los otros cinco. Márquelos en la tarjeta **Usuario**, y en la tarjeta **Administrador** si los administradores también reservan, y pruebe después con una segunda cuenta.
 
@@ -1879,7 +1879,7 @@ Quiere saber, antes de la primera factura, qué no podrá cambiar después.
 
 - Un presupuesto y un pedido de cliente toman su número de su propia serie (QUO-, ORD- por defecto) en el momento en que se crean: un borrador ya lo muestra, y enviarlo o confirmarlo lo conserva. Las dos series aparecen mientras **Presupuestos de clientes** y **Pedidos de clientes** están activados.
 - Los números no se desperdician: un documento que no llega a emitirse no consume ninguno.
-- Los dos estados de un espacio, prueba y producción, existen para que nada de esto se ensaye de verdad; véase [un ensayo seguro](#un-ensayo-seguro-en-un-espacio-de-prueba).
+- Los dos estados de un espacio, prueba y real, existen para que nada de esto se ensaye de verdad; véase [un ensayo seguro](#un-ensayo-seguro-en-un-espacio-de-prueba).
 - La referencia de pago de una factura se forma con las letras y cifras de su número, 21 como máximo, y se fija al emitirla: se imprime en la factura, el miembro la ve en Mis finanzas y la lee la conciliación bancaria. Cuando el prefijo y el sufijo no le dejan sitio, la serie de facturas lo dice bajo su vista previa.
 
 **Véase también:** [El registro de facturas](Guia-de-usuario#el-registro-de-facturas) · [Moneda y zona horaria](Guia-de-usuario#moneda-y-zona-horaria)
@@ -1893,7 +1893,7 @@ Ensaya una vez toda la rutina del dinero, sin nada real en juego.
 
 **Pasos**
 
-1. Cree o abra un espacio de prueba (**Un espacio de prueba**, o el lado DEV de un par vinculado); véase [Espacio de prueba](Guia-de-usuario#para-qué-sirve-un-espacio-de-prueba) y [Entornos](Guia-de-usuario#un-espacio-tiene-dos-caras).
+1. Cree o abra un espacio de prueba (**Un espacio de prueba**, o el lado de prueba de un par vinculado); véase [Espacio de prueba](Guia-de-usuario#para-qué-sirve-un-espacio-de-prueba) y [Entornos](Guia-de-usuario#un-espacio-tiene-dos-caras).
 2. Introduzca la identidad legal, los tipos, la tarifa y las instrucciones de pago tal como piensa usarlos.
 3. Invite a dos o tres personas a reservar unos días; añada un servicio para una de ellas.
 4. Ejecute el [asistente de cierre mensual](Guia-de-usuario#el-asistente-de-cierre-mensual) de principio a fin y lea el PDF de la factura.
@@ -1903,7 +1903,7 @@ Ensaya una vez toda la rutina del dinero, sin nada real en juego.
 **Conviene saber**
 
 - Un espacio de prueba pone una marca de agua en cada documento y dice que es una prueba; no se debe nada.
-- Declarar un espacio como producción quita la marca de agua; las facturas ya emitidas conservan la suya.
+- Declarar real un espacio quita la marca de agua; las facturas ya emitidas conservan la suya.
 - El par puede traer la configuración de un lado al otro, pero las credenciales no viajan.
 
 **Resultado**
@@ -2756,7 +2756,7 @@ Pasa del ensayo al espacio real, y no lo hace solo: invita a cinco personas a qu
 1. Decida si conserva su espacio de prueba como lado de ensayo o crea el espacio real. Si el espacio tiene dos lados, despliegue del lado de prueba al real. Véase [Desplegar entre los dos lados](Guia-de-usuario#despliegue-entre-las-dos-caras).
 2. Si en cambio crea el espacio real, repita lo que funcionó: el mismo país, moneda y zona horaria, el mismo plano, las mismas reglas, tarifas y roles. Una plantilla, una transferencia de configuración o un despliegue entre los dos lados incluye la mayor parte. Véase [Exportar, importar y configuración](Guia-de-usuario#exportar-el-espacio-xml).
 3. Introduzca de nuevo su identidad legal en el espacio real. Una plantilla nunca la incluye; un despliegue entre los dos lados sí, pero nunca las credenciales. Compruébela en cualquier caso.
-4. Declare el espacio como producción solo cuando las facturas que salgan de él se deban de verdad. Véase [Entrar en el lado real o en el de prueba](Guia-de-usuario#entre-en-la-cara-real-o-en-la-de-pruebas).
+4. Declare real el espacio solo cuando las facturas que salgan de él se deban de verdad. Véase [Entrar en el lado real o en el de prueba](Guia-de-usuario#entre-en-la-cara-real-o-en-la-de-pruebas).
 5. Invite a cinco personas, no a cincuenta. Véase [El mensaje de invitación](Guia-de-usuario#mensaje-de-invitación).
 6. Observe sus primeras reservas. Abra [Reservar](https://fdittgen-png.github.io/deskilo/#/reserve) y lea qué sigue pidiendo la tarjeta **Primeros pasos**.
 7. Pasada una semana, haga un balance: qué pregunta hicieron, qué regla les sorprendió, qué ajuste quiere cambiar ahora.
@@ -2848,7 +2848,7 @@ Toda la configuración en una página. *Reversible* indica si puede cambiar de o
 | 10. Mensaje de invitación | Ajustes del espacio | 10 minutos | Sí |
 | 11. Prueba de notificaciones | Mensajes, solicitudes | 20 minutos | Sí |
 | 12. Factura de prueba en el lado de prueba | Facturación | 1 hora | Solo el lado de prueba |
-| 13. Espacio real o despliegue | [Yo](https://fdittgen-png.github.io/deskilo/#/me) | 1 hora | Atención: producción significa que las facturas se deben |
+| 13. Espacio real o despliegue | [Yo](https://fdittgen-png.github.io/deskilo/#/me) | 1 hora | Atención: real significa que las facturas se deben |
 | 14. Invitar a los cinco primeros | Ajustes del espacio | 10 minutos | Sí |
 
 **Véase también:** [La secuencia que debe seguir](#la-secuencia-que-debe-seguir)

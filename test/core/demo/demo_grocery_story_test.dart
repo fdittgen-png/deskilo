@@ -87,7 +87,8 @@ void main() {
 
     // 1. order: an order awaited and one partly received, for goods the business keeps, with a unit and a price
     final orders = await c.read(purchaseOrderRepositoryProvider).fetchOrders(ws);
-    final awaited = orders.firstWhere((o) => o.state == PurchaseOrderState.sent);
+    // the orders shared with a linked business name goods the business keeps none of
+    final awaited = orders.firstWhere((o) => o.state == PurchaseOrderState.sent && o.lines.first.serviceId != null);
     final partly = orders.firstWhere((o) => o.state == PurchaseOrderState.partlyReceived);
     expect(awaited.lines.first.serviceId, _mugs);
     expect((awaited.lines.first.unit, awaited.lines.first.unitPriceCents > 0), ('box', true));

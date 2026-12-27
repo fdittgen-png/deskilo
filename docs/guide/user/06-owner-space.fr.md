@@ -1689,7 +1689,7 @@ Vous voulez que l'application porte votre couleur. Choisissez-en une et l'applic
 
 - L'application garde son propre contraste. Si une couleur était illisible quelque part, elle est refusée et l'écran nomme la paire concernée.
 - Sous **Couleurs des salles**, vous pouvez ajouter jusqu'à huit couleurs à vous pour les pièces du plan.
-- Le logo DesKilo, les couleurs des états des places et la bannière de production ne sont jamais modifiés.
+- Le logo DesKilo, les couleurs des états des places et le bandeau qui dit si un espace est réel ou de test ne sont jamais modifiés.
 
 **Voir aussi:** [Motif](help:user.workspace.settings.pattern) · [Symbole et emblème](help:user.workspace.settings.branding)
 

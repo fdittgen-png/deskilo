@@ -9,4 +9,5 @@ import '../domain/service_room_kinds.dart';
 /// The kinds of rooms of a business, by its id; none until the app wires the sessions.
 final serviceRoomKindsProvider = FutureProvider.autoDispose.family<ServiceRoomKinds, String>(
   (ref, workspaceId) async => (listed: const <String>[], inUse: const <String>{}),
+  name: 'serviceRoomKindsProvider',
 );

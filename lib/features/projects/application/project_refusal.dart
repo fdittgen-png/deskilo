@@ -64,6 +64,10 @@ enum RefusedField {
   /// The action itself, which the entry does not take.
   action('op'),
 
+  /// The price of a milestone, and the milestone work is for.
+  amount('amount'),
+  milestone('milestone'),
+
   /// The booking an event is made of.
   reservation('reservation'),
 
@@ -177,10 +181,21 @@ typedef ProjectOpenWork = ({int ready, int inReview, int awaiting});
 /// How many entries are ready, on a draft and waiting for a decision (none on an older server), when [error] refused to close a project because of them; else null.
 ProjectOpenWork? projectOpenWork(Object error) => switch (projectRefusalOf(error)) {
   (field: RefusedField.project, reason: 'open_work', digits: _, entries: _) => switch (_detailOf(error)!) {
-    final r => (ready: r.intOrNull('ready') ?? 0, inReview: r.intOrNull('in_review') ?? 0, awaiting: r.intOrNull('awaiting') ?? 0),
+    final r => (
+      ready: r.intOrNull('ready') ?? 0,
+      inReview: r.intOrNull('in_review') ?? 0,
+      awaiting: r.intOrNull('awaiting') ?? 0,
+    ),
   },
   _ => null,
 };
+
+/// Why a project stays open: its [work], and how many [milestones] with a price wait for the customer.
+typedef ProjectStaysOpen = ({ProjectOpenWork work, int milestones});
+
+/// How many milestones with a price wait for the customer, when [error] refused to close a project; none otherwise.
+int projectWaitingMilestones(Object error) =>
+    projectOpenWork(error) == null ? 0 : _detailOf(error)?.intOrNull('milestones') ?? 0;
 
 /// Whether [error] says that the project is closed and takes no work and no invoice.
 bool projectClosed(Object error) => switch (projectRefusalOf(error)) {
@@ -197,7 +212,8 @@ bool projectDraftGone(Object error) => projectRefusalOf(error)?.field == Refused
 /// What somebody else changed before a save arrived, by the server's name of it.
 enum _Overtaken {
   project('project_changed'),
-  event('event_changed');
+  event('event_changed'),
+  milestone('milestone_changed');
 
   const _Overtaken(this.wire);
 
@@ -290,6 +306,53 @@ enum ProjectBookingRefusal {
     return values.where((v) => v.field == (person ? null : refused!.field) && v.wires.contains(reason)).firstOrNull;
   }
 }
+
+/// Why a change of a milestone, or of what stands under it, was refused.
+enum ProjectMilestoneRefusal {
+  /// Its line is on a draft, or on an issued invoice: the price and the acceptance stand.
+  priceOnDraft(RefusedField.amount, {'line_in_review'}),
+  priceInvoiced(RefusedField.amount, {'line_invoiced'}),
+
+  /// The day lies outside the project, is still to come, or comes before the milestone was achieved.
+  dayOutside(RefusedField.day, {'outside_project'}),
+  dayToCome(RefusedField.day, {'in_future'}),
+  dayBefore(RefusedField.day, {'before_achieved'}),
+
+  /// It was put aside, by its own door and where work names it.
+  archived(RefusedField.id, {'archived'}),
+  takesNoWork(RefusedField.milestone, {'archived', 'unknown'}),
+
+  /// It was achieved once, or work names it: it is put aside instead of removed.
+  used(RefusedField.id, {'in_use'}),
+
+  /// Somebody opened it again, or it needs no acceptance any more.
+  notToAccept(RefusedField.id, {'not_achieved', 'no_acceptance_needed'}),
+
+  /// Its line, or the work, is on a draft or an invoice.
+  onDocument(RefusedField.id, {'not_ready'}),
+
+  /// It is no longer there.
+  gone(RefusedField.id, {'unknown'}),
+
+  /// The entry is the line of a milestone: the milestone is opened again instead.
+  isLine(RefusedField.id, {'milestone_line'});
+
+  const ProjectMilestoneRefusal(this.field, this.wires);
+
+  final RefusedField field;
+
+  /// The server's names of the reason.
+  final Set<String> wires;
+
+  /// What [error] refused; null for any other failure.
+  static ProjectMilestoneRefusal? of(Object error) => switch (projectRefusalOf(error)) {
+    final refused? => values.where((v) => v.field == refused.field && v.wires.contains(refused.reason)).firstOrNull,
+    null => null,
+  };
+}
+
+/// Whether [error] refused a change of a milestone because somebody else changed it since it was read.
+bool projectMilestoneChanged(Object error) => _Overtaken.by(error) == _Overtaken.milestone;
 
 /// Whether [error] says that the project is no longer there.
 bool projectGone(Object error) => switch (projectRefusalOf(error)) {

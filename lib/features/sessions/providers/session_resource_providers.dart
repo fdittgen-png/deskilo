@@ -24,6 +24,7 @@ final sessionPractitionersProvider = FutureProvider.autoDispose.family<List<Sess
     ref.watch(sessionResourceRepositoryProvider).practitioners(workspaceId),
     (all) => [for (final p in all) recordingPractitioner(p)],
   ),
+  name: 'sessionPractitionersProvider',
 );
 
 /// #3631 -- the repository of the timetable. The Demo overrides it.
@@ -34,4 +35,5 @@ final sessionTimetableRepositoryProvider = Provider<SessionTimetableRepository>(
 /// How many weeks ahead [workspaceId]'s sessions are made.
 final sessionWeeksAheadProvider = FutureProvider.family<int, String>(
   (ref, workspaceId) => ref.watch(sessionTimetableRepositoryProvider).weeksAhead(workspaceId),
+  name: 'sessionWeeksAheadProvider',
 );

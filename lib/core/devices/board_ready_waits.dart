@@ -142,6 +142,7 @@ final readyWaitsStoreProvider = Provider<ReadyWaitsStore>((ref) => const _Shared
 final readyWaitsProvider = AsyncNotifierProvider<_ReadyWaitsController, ReadyWaits>(
   _ReadyWaitsController.new,
   retry: (_, _) => null,
+  name: 'readyWaitsProvider',
 );
 
 class _ReadyWaitsController extends AsyncNotifier<ReadyWaits> {

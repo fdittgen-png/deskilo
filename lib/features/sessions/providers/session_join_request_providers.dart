@@ -47,7 +47,7 @@ final myJoinRequestsProvider = FutureProvider.autoDispose
         ref.watch(sessionJoinRequestPortProvider).mine(workspaceId),
         (mine) => [for (final r in mine) recordingJoinRequest(r)],
       );
-    });
+    }, name: 'myJoinRequestsProvider');
 
 /// The waiting requests the caller may decide, of one session or (null) of every session; none while the feature is
 /// off.
@@ -64,7 +64,7 @@ final waitingJoinRequestsProvider = FutureProvider.autoDispose
             .waiting(key.workspaceId, sessionId: key.sessionId),
         (waiting) => [for (final r in waiting) recordingJoinRequest(r)],
       );
-    });
+    }, name: 'waitingJoinRequestsProvider');
 
 /// A session's own way to join and its service's.
 final sessionJoinChoiceProvider = FutureProvider.autoDispose
@@ -72,6 +72,7 @@ final sessionJoinChoiceProvider = FutureProvider.autoDispose
       (ref, key) => ref
           .watch(sessionJoinRequestPortProvider)
           .joinModeOf(key.workspaceId, key.sessionId),
+      name: 'sessionJoinChoiceProvider',
     );
 
 /// What the screens show of the business's request settings: its own way to join and the longest message a request

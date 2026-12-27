@@ -67,6 +67,7 @@ const _page = 50;
 final _directoryPageProvider = FutureProvider.autoDispose.family<ClassFeed, ({int offset, String? booking})>(
   (ref, page) => ref.watch(classFeedReaderProvider(null))(page.offset, booking: page.booking),
   retry: (_, _) => null,
+  name: '_directoryPageProvider',
 );
 
 /// The classes of the directory of Me as far as they are read, null while nothing is; how their reads stand together.

@@ -24,7 +24,7 @@ final realtimeWorkspaceClientProvider = Provider<SupabaseClient>(
 );
 
 /// The active workspace's id (null: none); the channel follows it.
-final realtimeWorkspaceIdProvider = FutureProvider<String?>((ref) => null);
+final realtimeWorkspaceIdProvider = FutureProvider<String?>((ref) => null, name: 'realtimeWorkspaceIdProvider');
 
 /// Clears the floor plan's disk cache.
 final planCacheBusterProvider =

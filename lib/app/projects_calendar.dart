@@ -62,7 +62,9 @@ AsyncValue<List<CalendarItem>> _items(WidgetRef ref, DateTime from, DateTime to,
     ref.watch(projectListProvider(workspace)),
     ref.watch(projectDatedWorkProvider((workspaceId: workspace, from: from, to: to))),
   );
-  if (memberId == null) return book.whenData((book) => projectCalendarItems(book, days));
+  if (memberId == null) {
+    return book.whenData((book) => [...projectCalendarItems(book, days), ...milestoneCalendarItems(book, days)]);
+  }
   if (book.value?.knowsTeam ?? true) {
     return book.whenData((book) => projectCalendarItems(book, days, worker: memberId));
   }
@@ -124,6 +126,22 @@ List<CalendarItem> projectCalendarItems(ProjectBook book, CalendarDays days, {St
       when: (day: entry.day, at: entry.atTime, minutes: entry.minutes),
       link: ProjectLink(entry.project),
     ),
+];
+
+/// The milestones of [book] due on [days], each for the whole of its day. They lead to the milestones of their project.
+@visibleForTesting
+List<CalendarItem> milestoneCalendarItems(ProjectBook book, CalendarDays days) => [
+  for (final m in book.milestones)
+    if (m.due case final due? when days.touches(DateTime.parse(due)))
+      if (m.project case final project?)
+        _itemOf(
+          days,
+          id: 'milestone-${m.id}',
+          label: m.title,
+          project: book.project(project)?.title ?? '',
+          when: (day: due, at: null, minutes: 0),
+          link: ProjectLink(project, milestones: true),
+        ),
 ];
 
 /// What a member does themselves on [days]: the events given to them and the time they recorded with its hour, also while

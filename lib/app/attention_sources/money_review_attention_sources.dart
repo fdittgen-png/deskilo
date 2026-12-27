@@ -20,9 +20,10 @@ import '../../features/money/providers/purchase_approval_provider.dart';
 import '../../features/money/providers/settlement_review_providers.dart';
 import '../../features/money/providers/vat_declaration_providers.dart';
 import '../../features/workspace/domain/attention.dart';
+import '../../features/workspace/domain/waiting_figures.dart';
 import '../../features/workspace/domain/workspace_feature.dart';
 import '../../features/workspace/domain/workspace_permission.dart';
-import '../../features/workspace/providers/attention_sources.dart';
+import '../../features/workspace/providers/figured_attention_source.dart';
 import '../../features/workspace/providers/workspace_providers.dart';
 
 /// The review sources, in the order lib/app registers them.
@@ -60,70 +61,79 @@ List<Attention> _one(
 /// badge counts them: the first page's total. The page names no day a
 /// document began to wait, so the line prints no age. A bill waiting for
 /// approval is a document, not an event, so no decision line says it too.
-final _purchaseApprovalsAttention = AttentionSource(
+final _purchaseApprovalsAttention = figuredAttentionSource(
   id: 'purchaseApprovals',
-  feature: WorkspaceFeature.purchases,
+  features: const [WorkspaceFeature.purchases],
   permissions: const {WorkspacePermission.approveExpenses},
   reads: [purchaseApprovalPageProvider],
-  lines: (ref) async {
-    final id = await currentWorkspaceId(ref);
-    if (id == null) return const [];
-    final page = await ref.watch(
-      purchaseApprovalPageProvider((workspaceId: id, after: null)).future,
-    );
-    return _one(
-      page.count,
-      kind: AttentionKind.money,
-      subject: 'purchaseApprovals',
-      action: AttentionAction.approvePurchases,
-      route: '/money/purchases/approvals',
-    );
-  },
+  single: (ref, workspaceId) async => WaitingFigure(
+    count: (await ref.watch(purchaseApprovalPageProvider((workspaceId: workspaceId, after: null)).future)).count,
+  ),
+  lines: (_) => (figure) => _one(
+    figure.count,
+    kind: AttentionKind.money,
+    subject: 'purchaseApprovals',
+    action: AttentionAction.approvePurchases,
+    route: '/money/purchases/approvals',
+  ),
 );
 
 /// The settlement reports a provider sent that were kept for review and that
 /// nobody has handled yet, as the payment settings list them.
-final _settlementReviewsAttention = AttentionSource(
+final _settlementReviewsAttention = figuredAttentionSource(
   id: 'settlementReviews',
-  feature: WorkspaceFeature.onlinePayments,
+  features: const [WorkspaceFeature.onlinePayments],
   permissions: const {WorkspacePermission.manageIntegrations},
   reads: [settlementReviewListProvider],
-  lines: (ref) async {
-    final id = await currentWorkspaceId(ref);
-    if (id == null) return const [];
-    final reviews = await ref.watch(settlementReviewListProvider(id).future);
-    return _one(
-      reviews.where((r) => !r.handled).length,
-      kind: AttentionKind.money,
-      subject: 'settlementReviews',
-      action: AttentionAction.reviewSettlements,
-      route: '/payment-config',
-    );
+  // The list is read up to 100 reports: above that the server's figure is the right one.
+  single: (ref, workspaceId) async {
+    final reviews = await ref.watch(settlementReviewListProvider(workspaceId).future);
+    return WaitingFigure(count: reviews.where((r) => !r.handled).length);
   },
+  lines: (_) => (figure) => _one(
+    figure.count,
+    kind: AttentionKind.money,
+    subject: 'settlementReviews',
+    action: AttentionAction.reviewSettlements,
+    route: '/payment-config',
+  ),
 );
 
 /// The invoices linked businesses sent that nobody took over: the one by its name, several by their number. An entry in a draft
 /// or in a purchase that waits for its decision is not among them. It needs the purchases, and nothing of the e-invoicing.
-final _linkedInvoicesAttention = AttentionSource(
+final _linkedInvoicesAttention = figuredAttentionSource(
   id: 'linkedInvoices',
-  feature: WorkspaceFeature.purchases,
+  features: const [WorkspaceFeature.purchases],
   permissions: const {WorkspacePermission.approveExpenses, WorkspacePermission.viewFinances},
   reads: [waitingLinkedInvoicesProvider],
-  lines: (ref) async {
-    final id = await currentWorkspaceId(ref);
-    if (id == null) return const [];
-    final waiting = await ref.watch(waitingLinkedInvoicesProvider(id).future);
-    if (waiting.length != 1) {
-      return _one(
-        waiting.length,
-        kind: AttentionKind.money,
-        subject: 'linkedInvoices',
-        action: AttentionAction.takeOverInvoices,
-        route: Routes.moneyPurchases,
-      );
-    }
-    final only = waiting.single;
-    return [
+  // The inbox is read up to 100 entries: above that the server's figure is the right one.
+  single: (ref, workspaceId) async {
+    final waiting = await ref.watch(waitingLinkedInvoicesProvider(workspaceId).future);
+    return WaitingFigure(
+      count: waiting.length,
+      document: switch (waiting) {
+        [final only] => (
+          id: only.id,
+          number: only.number,
+          sender: only.supplierName,
+          grossMinor: only.grossCents,
+          currency: only.currency,
+          dueOn: only.dueDate,
+          type: only.documentType,
+        ),
+        _ => null,
+      },
+    );
+  },
+  lines: (_) => (figure) => switch (figure.document) {
+    null => _one(
+      figure.count,
+      kind: AttentionKind.money,
+      subject: 'linkedInvoices',
+      action: AttentionAction.takeOverInvoices,
+      route: Routes.moneyPurchases,
+    ),
+    final only => [
       Attention(
         kind: AttentionKind.money,
         subject: 'linkedInvoices',
@@ -131,122 +141,108 @@ final _linkedInvoicesAttention = AttentionSource(
         route: Routes.deliveredInvoice(only.id),
         document: (
           number: only.number,
-          sender: only.supplierName,
-          total: (minor: only.grossCents, currency: only.currency),
-          dueOn: DateTime.tryParse(only.dueDate ?? ''),
-          isCredit: only.isCreditNote,
+          sender: only.sender,
+          total: (minor: only.grossMinor, currency: only.currency),
+          dueOn: DateTime.tryParse(only.dueOn ?? ''),
+          isCredit: isCreditNoteType(only.type),
         ),
       ),
-    ];
+    ],
   },
 );
 
 /// The supplier e-invoices received and not yet matched or rejected, and those that arrived and are not in the inbox yet:
 /// waiting, or set aside. Counted for whoever can act on them, who approves expenses and sees the finances. The page
 /// sits behind invoicing as well, so without it the line is not offered.
-final _eInvoiceInboxAttention = AttentionSource(
+final _eInvoiceInboxAttention = figuredAttentionSource(
   id: 'eInvoiceInbox',
-  feature: WorkspaceFeature.einvoiceCustomerDelivery,
+  features: const [WorkspaceFeature.einvoiceCustomerDelivery, WorkspaceFeature.invoicing],
   permissions: const {WorkspacePermission.approveExpenses, WorkspacePermission.viewFinances},
   reads: [eInvoiceInboxProvider, eInvoiceDeliveriesProvider, waitingLinkedInvoicesProvider],
-  lines: (ref) async {
-    if (!ref
-        .watch(enabledFeaturesSyncProvider)
-        .contains(WorkspaceFeature.invoicing)) {
-      return const [];
-    }
-    final id = await currentWorkspaceId(ref);
-    if (id == null) return const [];
-    final inbox = await ref.watch(eInvoiceInboxProvider(id).future);
-    final arrived = await ref.watch(eInvoiceDeliveriesProvider(id).future);
+  // The inbox is read up to 100 entries: above that the server's figure is the right one.
+  single: (ref, workspaceId) async {
+    final inbox = await ref.watch(eInvoiceInboxProvider(workspaceId).future);
+    final arrived = await ref.watch(eInvoiceDeliveriesProvider(workspaceId).future);
     // one that a linked business sent too is said by its own line
-    final said = {for (final d in await ref.watch(waitingLinkedInvoicesProvider(id).future)) d.id};
-    return _one(
-      inbox.where((d) => d.isFile && d.status == InboxStatus.received && !said.contains(d.id)).length +
+    final said = {for (final d in await ref.watch(waitingLinkedInvoicesProvider(workspaceId).future)) d.id};
+    return WaitingFigure(
+      count:
+          inbox.where((d) => d.isFile && d.status == InboxStatus.received && !said.contains(d.id)).length +
           arrived.where((d) => d.state == DeliveryState.waiting || d.state == DeliveryState.setAside).length,
-      kind: AttentionKind.money,
-      subject: 'eInvoiceInbox',
-      action: AttentionAction.reviewEInvoices,
-      route: '/einvoice-config',
     );
   },
+  lines: (_) => (figure) => _one(
+    figure.count,
+    kind: AttentionKind.money,
+    subject: 'eInvoiceInbox',
+    action: AttentionAction.reviewEInvoices,
+    route: '/einvoice-config',
+  ),
 );
 
 /// The bank movements still waiting for a person, summed over the statements
 /// as the accounting status counts them. A statement names its period, not
 /// when its movements began to wait, so the line prints no age.
-final _bankLinesAttention = AttentionSource(
+final _bankLinesAttention = figuredAttentionSource(
   id: 'bankLines',
-  feature: WorkspaceFeature.bankImport,
+  features: const [WorkspaceFeature.bankImport],
   permissions: const {WorkspacePermission.viewFinances},
   reads: [bankStatementsProvider],
-  lines: (ref) async {
-    final id = await currentWorkspaceId(ref);
-    if (id == null) return const [];
-    final statements = await ref.watch(bankStatementsProvider(id).future);
-    return _one(
-      statements.toDoCount,
-      kind: AttentionKind.money,
-      subject: 'bankLines',
-      action: AttentionAction.matchBankLines,
-      route: Routes.moneyBankToMatch,
-    );
-  },
+  single: (ref, workspaceId) async =>
+      WaitingFigure(count: (await ref.watch(bankStatementsProvider(workspaceId).future)).toDoCount),
+  lines: (_) => (figure) => _one(
+    figure.count,
+    kind: AttentionKind.money,
+    subject: 'bankLines',
+    action: AttentionAction.matchBankLines,
+    route: Routes.moneyBankToMatch,
+  ),
 );
 
 /// The VAT returns saved and not filed, the oldest first in age. Only the
 /// owner prepares and files a return (the page shows its buttons to them
 /// alone), so the line is the owner's; the page itself sits behind invoicing.
-final _vatReturnsAttention = AttentionSource(
+final _vatReturnsAttention = figuredAttentionSource(
   id: 'vatReturns',
-  feature: WorkspaceFeature.vatDeclarations,
+  features: const [WorkspaceFeature.vatDeclarations, WorkspaceFeature.invoicing],
   permissions: const {WorkspacePermission.viewFinances},
   reads: [vatDeclarationsProvider, myMemberProvider],
-  lines: (ref) async {
-    final features = ref.watch(enabledFeaturesSyncProvider);
-    if (!features.contains(WorkspaceFeature.invoicing)) return const [];
+  single: (ref, workspaceId) async {
     final me = await ref.watch(myMemberProvider.future);
-    if (me == null || !me.isOwner) return const [];
+    if (me == null || !me.isOwner) return WaitingFigure.none;
     final open = [
       for (final d in await ref.watch(vatDeclarationsProvider.future))
         if (!d.isFiled) d,
     ];
-    return _one(
-      open.length,
-      kind: AttentionKind.month,
-      subject: 'vatReturns',
-      action: AttentionAction.fileVatReturns,
-      route: '/vat-declarations',
-      since: oldestOf([for (final d in open) d.createdAt]),
-    );
+    return WaitingFigure(count: open.length, since: oldestOf([for (final d in open) d.createdAt]));
   },
+  lines: (_) => (figure) => _one(
+    figure.count,
+    kind: AttentionKind.month,
+    subject: 'vatReturns',
+    action: AttentionAction.fileVatReturns,
+    route: '/vat-declarations',
+    since: figure.since,
+  ),
 );
 
 /// The accounting connections that need a person before anything can be
 /// delivered (signed out at the target, never finished, or refused), for
 /// whoever may connect one; the accounting page sits behind the money tab.
-final _accountingConnectionsAttention = AttentionSource(
+final _accountingConnectionsAttention = figuredAttentionSource(
   id: 'accountingConnections',
-  feature: WorkspaceFeature.accountingConnectors,
+  features: const [WorkspaceFeature.accountingConnectors, WorkspaceFeature.moneyTab],
   permissions: const {WorkspacePermission.manageBilling},
   reads: [accountingConnectionsProvider],
-  lines: (ref) async {
-    if (!ref
-        .watch(enabledFeaturesSyncProvider)
-        .contains(WorkspaceFeature.moneyTab)) {
-      return const [];
-    }
-    final id = await currentWorkspaceId(ref);
-    if (id == null) return const [];
-    final connections = await ref.watch(
-      accountingConnectionsProvider(id).future,
-    );
-    return _one(
-      connections.where((c) => c.needsAttention).length,
-      kind: AttentionKind.configuration,
-      subject: 'accountingConnections',
-      action: AttentionAction.reconnectAccounting,
-      route: '/money/accounting',
-    );
+  single: (ref, workspaceId) async {
+    final connections = await ref.watch(accountingConnectionsProvider(workspaceId).future);
+    return WaitingFigure(count: connections.where((c) => c.needsAttention).length);
   },
+  lines: (_) => (figure) => _one(
+    figure.count,
+    kind: AttentionKind.configuration,
+    subject: 'accountingConnections',
+    action: AttentionAction.reconnectAccounting,
+    route: '/money/accounting',
+  ),
 );

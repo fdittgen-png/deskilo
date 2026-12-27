@@ -395,7 +395,7 @@ Sie möchten jemandem Neuen schreiben oder mehreren Personen auf einmal.
 - Sie finden Personen, die sich dafür entschieden haben, erreichbar zu sein: Jede Person entscheidet unter **Wer kann mir schreiben?**.
 - Tippen Sie in einer Gruppe auf ihren Namen, um die Mitglieder zu sehen; ein Administrator kann Personen hinzufügen oder entfernen, die Gruppe umbenennen oder erlauben, dass nur Administratoren schreiben (**Nur Admins dürfen schreiben**). Jeder kann **Gruppe verlassen**.
 - Eine lange Nachricht ist auf 4000 Zeichen begrenzt.
-- Ein Space steht nur einmal in der Liste. Teilen Sie nur seine Testseite, trägt sein Name das Zeichen **DEV**, ebenso jedes Gespräch darin.
+- Ein Space steht nur einmal in der Liste. Teilen Sie nur seine Testseite, trägt sein Name das Zeichen **Test**, ebenso jedes Gespräch darin.
 - Wer die Mitglieder verwaltet, liest auch, wie viele Personen des Space kein Konto haben: Sie erhalten keine Nachrichten. **Einladen** listet sie auf, **E-Mail schreiben** öffnet Ihr eigenes Mailprogramm mit ihren Adressen als Blindkopien.
 
 **Siehe auch:** [Nachrichtenanfragen](help:user.collaborate.message-requests)

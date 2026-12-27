@@ -22,6 +22,7 @@ final salesPolicyCommandsProvider = Provider<SalesPolicyCommands>(
 final _partialDeliveryProvider = FutureProvider.autoDispose.family<PartialDelivery, SalesPolicyKey>(
   (ref, key) => ref.watch(billingCustomerRepositoryProvider).policies.partialDelivery(key.workspaceId, key.scope, key.id),
   retry: (_, _) => null,
+  name: '_partialDeliveryProvider',
 );
 
 /// What holds for [policy] at the level [key] names.
@@ -40,4 +41,5 @@ void salesPoliciesChanged(void Function(ProviderOrFamily provider) invalidate) {
 final deliveryChargesPolicyProvider = FutureProvider.autoDispose.family<PartialDelivery, SalesPolicyKey>(
   (ref, key) => ref.watch(billingCustomerRepositoryProvider).policies.deliveryCharges(key.workspaceId, key.scope, key.id),
   retry: (_, _) => null,
+  name: 'deliveryChargesPolicyProvider',
 );

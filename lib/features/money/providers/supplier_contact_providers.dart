@@ -27,6 +27,7 @@ final supplierContactCommandsProvider = Provider<SupplierContactCommands>(
 final supplierContactRolesProvider = FutureProvider.autoDispose.family<List<SupplierContactRole>, String>(
   (ref, workspaceId) => ref.watch(supplierContactCommandsProvider).roles(workspaceId),
   retry: (_, _) => null,
+  name: 'supplierContactRolesProvider',
 );
 
 typedef SupplierKey = ({String workspaceId, String supplierId});
@@ -40,6 +41,7 @@ final supplierContactsProvider = FutureProvider.autoDispose.family<List<Supplier
     (contacts, keys) => [for (final c in contacts) recordingSupplierContact(c, keys)],
   ),
   retry: (_, _) => null,
+  name: 'supplierContactsProvider',
 );
 
 /// The contacts of one supplier as the server sent them, for what is no page: the address a new order is saved with, a
@@ -54,10 +56,12 @@ final supplierContactsAsSentProvider = FutureProvider.autoDispose.family<List<Su
     return ref.watch(supplierContactCommandsProvider).contacts(key.workspaceId, key.supplierId);
   },
   retry: (_, _) => null,
+  name: 'supplierContactsAsSentProvider',
 );
 
 /// What one supplier agreed once.
 final supplierTermsProvider = FutureProvider.autoDispose.family<SupplierTerms, SupplierKey>(
   (ref, key) => ref.watch(supplierContactCommandsProvider).terms(key.workspaceId, key.supplierId),
   retry: (_, _) => null,
+  name: 'supplierTermsProvider',
 );

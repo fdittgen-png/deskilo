@@ -20,4 +20,5 @@ final audienceSpacesProvider = FutureProvider.autoDispose<List<AudienceSpace>>(
     final refs = await ref.watch(meRepositoryProvider).myWorkspaceRefs();
     return [for (final item in refs.refs) AudienceSpace.fromRef(item)];
   },
+  name: 'audienceSpacesProvider',
 );

@@ -45,4 +45,4 @@ final directoryHomeProvider = FutureProvider<BackendEndpoint>((ref) async {
     await client.dispose();
   }
   return directoryHomeOf(declaration, self: self);
-}, retry: (_, _) => null);
+}, retry: (_, _) => null, name: 'directoryHomeProvider');

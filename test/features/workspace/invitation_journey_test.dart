@@ -240,6 +240,23 @@ void main() {
     });
   }
 
+  for (final (side, mark) in [('dev', findsOneWidget), ('prod', findsNothing)]) {
+    testWidgets('an invitation marks a test business and leaves a real one without a mark ($side)', (tester) async {
+      final repo = _Repo()
+        ..invitationAnswers['GOODCODE22'] = InvitationAnswer(
+          InvitationState.valid,
+          workspaceName: 'Joined Space',
+          environment: side,
+        );
+      final router = await _pump(tester, repo);
+      await _openJoin(tester, router);
+      await _review(tester, 'GOODCODE22');
+      expect(find.byKey(const ValueKey('invitation-review')), findsOneWidget);
+      expect(find.text('Test workspace'), mark);
+      expect(find.textContaining('Real'), findsNothing);
+    });
+  }
+
   testWidgets(
     'already a member: Continue opens that workspace, never a second join',
     (tester) async {

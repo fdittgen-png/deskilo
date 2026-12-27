@@ -94,14 +94,16 @@ void main() {
     addTearDown(tester.view.reset);
     addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
     await pumpProfiles(tester);
-    expect(find.text('Production — the invoices are owed'), findsWidgets);
+    // One of the two is a test and says so; the real one alone has no mark.
+    expect(find.text('Test — for trying things out'), findsOneWidget);
+    expect(find.textContaining('the invoices are owed'), findsNothing);
     expect(find.text('BEACHHUB1'), findsNothing);
     final button = find.byKey(const ValueKey('profile-default-ws-2'));
     await tester.ensureVisible(button);
     await tester.pumpAndSettle();
     await tester.tap(button);
     await tester.pumpAndSettle();
-    expect(find.descendant(of: button, matching: find.byIcon(Icons.star)), findsOneWidget);
+    expect(find.descendant(of: button, matching: find.byIcon(Icons.home_rounded)), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 

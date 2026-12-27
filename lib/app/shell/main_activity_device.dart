@@ -41,6 +41,7 @@ final mainActivityFirstStoreProvider = Provider<MainActivityFirstStore>(
 final deviceFirstActivityProvider =
     AsyncNotifierProvider<DeviceFirstActivity, MainActivity?>(
       DeviceFirstActivity.new,
+      name: 'deviceFirstActivityProvider',
     );
 
 /// Reads and changes this device's first activity.

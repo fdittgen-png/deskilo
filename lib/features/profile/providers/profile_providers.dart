@@ -87,6 +87,15 @@ final ownsBusinessProvider = Provider.autoDispose.family<AsyncValue<bool>, Strin
   name: 'ownsBusinessProvider',
 );
 
+/// Whether whoever leaves the business of an id goes on in the app: it is not the open one, and they have another. As long as
+/// it is not known which one is open, the session ends, as it does for the open one.
+final goesOnAfterLeavingProvider = Provider.autoDispose.family<bool, String>((ref, id) {
+  final now = ref.watch(currentWorkspaceProvider);
+  if (!now.hasValue) return false;
+  if (now.value case final open?) return open.id != id;
+  return ref.watch(myWorkspacesProvider).value?.any((w) => w.id != id) ?? false;
+}, name: 'goesOnAfterLeavingProvider');
+
 /// #1915 — my rights requests, newest first.
 @riverpod
 Future<List<RightsRequest>> myRightsRequests(Ref ref) async {
@@ -217,12 +226,14 @@ final privacyRecordRepositoryProvider = Provider<PrivacyRecordRepository>(
 final retentionPoliciesProvider = FutureProvider.autoDispose.family<List<RetentionPolicy>, String>(
   (ref, workspaceId) => ref.watch(privacyRecordRepositoryProvider).policies(workspaceId),
   retry: (_, _) => null,
+  name: 'retentionPoliciesProvider',
 );
 
 /// #4534 -- every data store of [workspaceId], active and retired.
 final privacyDataStoresProvider = FutureProvider.autoDispose.family<List<PrivacyDataStore>, String>(
   (ref, workspaceId) => ref.watch(privacyRecordRepositoryProvider).stores(workspaceId),
   retry: (_, _) => null,
+  name: 'privacyDataStoresProvider',
 );
 
 /// #4534 -- what the owner does to the records.

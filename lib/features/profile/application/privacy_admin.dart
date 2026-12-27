@@ -31,7 +31,7 @@ final workspaceRightsRequestsProvider = FutureProvider.autoDispose
   return ref
       .watch(memberProfileRepositoryProvider)
       .fetchWorkspaceRightsRequests(workspaceId);
-});
+}, name: 'workspaceRightsRequestsProvider');
 
 /// The commands of the privacy admin's screen.
 class PrivacyAdminCommands {

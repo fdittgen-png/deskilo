@@ -361,8 +361,8 @@ Vous voulez un endroit unique qui montre ce qui vient ensuite, ce qui vous atten
 **Étapes**
 
 1. Ouvrez [Moi](app:/me). Vous arrivez sur **Aujourd'hui**. **À venir** montre la réservation ou le cours qui vient en premier, avec la couleur de l'entreprise, et en dessous les cours pour lesquels vous êtes sur liste d'attente.
-2. Lisez **Vous attend** : les factures à payer, les demandes en attente et les messages non lus, chacun avec le bouton pour s'en occuper. **Argent** additionne ce que vous avez à payer, une somme par devise ; la liste se trouve dans **Mes finances**.
-3. Ouvrez [Mes lieux](app:/me/spaces) pour entrer dans une entreprise. Touchez **Ouvrir**, ou **Ouvrir l'entreprise de test** pour le côté où s'entraîner. L'écran se remplit de la couleur, du motif et du logo de l'entreprise, puis l'entreprise s'ouvre.
+2. Lisez **Vous attend** : les factures à payer, les demandes en attente et les messages non lus, chacun avec le bouton pour s'en occuper. **Argent** additionne ce que vous avez à payer, une somme par devise ; la liste se trouve dans **Mes finances**. Touchez l'œil pour montrer les sommes ; elles sont de nouveau masquées dès que vous quittez l'application.
+3. Ouvrez [Mes lieux](app:/me/spaces) pour entrer dans une entreprise. Touchez **Ouvrir**, ou **Ouvrir l'entreprise de test** pour le côté où s'entraîner. L'écran se remplit de la couleur, du motif et du logo de l'entreprise, puis l'entreprise s'ouvre. La recherche restreint vos lieux par leur nom et dit combien elle en montre ; si elle n'en trouve aucun, **Chercher dans Découvrir** y demande les mêmes mots.
 4. Pour ajouter un lieu, choisissez **Rejoindre avec un code** en haut, ou **Créer une entreprise** dans le menu à trois points.
 
 ![](assets/help/images/user-me-home--card.fr.bee5c9eb1.jpg)
@@ -431,7 +431,7 @@ Un cours que vous animez y figure une fois, comme **Cours que vous donnez** ou *
 
 **Réunions.** Pour rencontrer des personnes hors de toute entreprise, touchez **Nouvelle réunion** en haut : indiquez **Quoi**, le **Jour**, le **Début** et la **Fin**, **Où** ou un **Lien pour rejoindre** (une adresse commençant par https://), une **Remarque**, puis **Inviter des personnes**. Vous pouvez inviter les personnes avec qui vous partagez une entreprise et qui l'acceptent. La réunion entre dans l'agenda de chaque invité, qui l'ouvre pour l'**Accepter** ou la **Refuser** ; une réunion refusée quitte son agenda. Ouvrez une réunion que vous organisez pour voir la réponse de chaque invité, pour **Modifier la réunion** (un nouvel horaire redemande à chaque invité) ou pour l'**Annuler** : elle reste dans l'agenda de chaque invité, marquée **Annulée**, jusqu'à ce que l'invité la refuse. Un invité voit les autres invités dont il peut voir le nom, et seulement le nombre des autres. Votre adresse d'abonnement porte les réunions que vous organisez ou avez acceptées. Une réunion qui passe minuit ou dure plusieurs jours se termine le jour choisi dans **Se termine le**, une semaine au plus.
 
-**Cours.** Dans Moi › **Découvrir**, **Cours** montre les cours que vous pouvez réserver, une semaine à la fois, en **Liste** ou en **Calendrier**. **Filtres** les réduit à un cours, un intervenant ou un niveau, quand il y a un choix. **Réserver** réserve votre place aussitôt ; la confirmation nomme l’établissement, l’heure dans le fuseau horaire de cet établissement et jusqu’à quand l’annulation est sans frais, et **Ajouter à mon agenda** enregistre le cours comme fichier d’agenda. Touchez un cours pour tout lire à son sujet et pour l’enregistrer de nouveau. **Annuler la réservation** dit d’abord quel cours, dans quel établissement et quand.
+**Cours.** Dans Moi › **Découvrir**, **Cours** montre les cours que vous pouvez réserver, une semaine à la fois, en **Liste** ou en **Calendrier**. **Filtres** les réduit à un cours, un intervenant ou un niveau, quand il y a un choix. **Réserver** réserve votre place aussitôt ; la confirmation nomme l’établissement, l’heure dans le fuseau horaire de cet établissement et jusqu’à quand l’annulation est sans frais, et **Ajouter à l'agenda de cet appareil** enregistre le cours comme fichier d’agenda. Touchez un cours pour tout lire à son sujet et pour l’enregistrer de nouveau. **Annuler la réservation** dit d’abord quel cours, dans quel établissement et quand.
 
 **Vos cours dans votre liste.** Dans [Mes données](app:/me/data?view=reservations) › **Réservations**, vos cours figurent sous vos réservations de places, dans **Cours**. **À venir**, **Passées** et **Annulées**, la période et l’établissement affinent les deux listes. Chaque cours indique son jour et ses heures dans le fuseau horaire de son établissement, qui le donne, où, et où vous en êtes : réservé (avec jusqu’à quand l’annulation est sans frais), votre rang sur la liste d’attente, une place gardée pour vous jusqu’à une heure, **Suivi** ou **Manqué**. Touchez un cours pour le lire et pour utiliser **Annuler la réservation** ou **Renoncer** ; **Prendre la place** figure sur le cours lui-même. Les trois agissent dans l’établissement où le cours a été lu, après avoir dit quel cours, dans quel établissement et quand ; **Garder ma place** ne change rien. Si l’établissement refuse, le cours dit pourquoi avec **Réessayer** ; si la réponse n’est pas arrivée, **Renvoyer** renvoie la même demande, jamais une seconde réservation. Un établissement dont les cours n’ont pas pu être lus le dit avec **Réessayer**. Avec un lecteur d’écran, chaque bouton nomme son cours, son jour, son heure et son établissement.
 
@@ -487,19 +487,19 @@ Un intervenant indépendant lit ici ce que ses séances d'un mois lui ont rappor
 
 Un compte peut appartenir à de nombreux espaces. Chaque espace vous donne un profil : votre rôle et vos propres données. La liste des profils les affiche tous et décide avec lequel l'application s'ouvre.
 
-![](assets/help/images/user-profile-profiles--row.fr.b8fa17aa9.jpg)
+![](assets/help/images/user-profile-profiles--row.fr.b7202cc01.jpg)
 
 **Étapes**
 
 1. Ouvrez [Profils](app:/profiles), ou choisissez **Gérer les entreprises de ce serveur** dans le menu à trois points de [Mes lieux](app:/me/spaces).
 2. Lisez chaque ligne : le nom de l'espace, votre rôle et l'environnement concerné.
 3. Touchez une ligne pour basculer sur ce profil. La coche indique le **Profil actif**. L'application s'ouvrira avec lui la prochaine fois, sur tous vos appareils.
-4. Pour faire d'un profil le profil par défaut sans y passer, touchez l'étoile (**Utiliser par défaut au démarrage**) ; touchez-la encore pour l'annuler.
+4. Pour que l'application ouvre d'abord un profil sans y passer maintenant, touchez la maison (**Ouvrir en premier**) ; elle se remplit et dit **S'ouvre en premier**. Touchez-la encore pour l'annuler.
 5. Pour rejoindre ou créer un espace de plus, passez par [Mes lieux](app:/me/spaces).
 
 **Bon à savoir**
 
-- Un espace avec un jumeau de test affiche une seule ligne qui se déplie en deux choix, **Développement — pour essayer** et **Production — les factures sont dues**. Touchez celui que vous voulez ; la coche suit.
+- Un espace avec un jumeau de test affiche une seule ligne qui se déplie en deux choix, **Entreprise de test** et **Entreprise réelle**. Touchez celui que vous voulez ; la coche suit.
 - Tout ce que vous voyez dans l'application appartient à l'espace actif.
 - Votre compte, votre photo et votre langue ne font pas partie d'un profil : ils se trouvent dans Moi et sont les mêmes partout.
 
@@ -583,7 +583,7 @@ Vous ouvrez l'espace et voulez voir d'abord ce qui vous attend, puis les chiffre
 
 Vous ouvrez un espace et ne savez pas par où commencer. La carte **Premiers pas** vous indique une prochaine étape, et de courtes astuces expliquent chaque écran.
 
-![](assets/help/images/user-start-get-started--card.fr.b8fa17aa9.jpg)
+![](assets/help/images/user-start-get-started--card.fr.b7202cc01.jpg)
 
 **Étapes**
 
@@ -606,9 +606,9 @@ Vous ouvrez un espace et ne savez pas par où commencer. La carte **Premiers pas
 
 Le guide de mise en place mène votre entreprise à son premier objectif, par exemple la première facture, la première réservation ou le premier devis. Deux étapes au plus l’en séparent. Tout le reste peut attendre.
 
-![](assets/help/images/user-start-guide-goal.fr.b13625c10.jpg)
+![](assets/help/images/user-start-guide-goal.fr.b7202cc01.jpg)
 
-![](assets/help/images/user-start-guide-goal--wide.fr.b13625c10.jpg)
+![](assets/help/images/user-start-guide-goal--wide.fr.b7202cc01.jpg)
 
 **Étapes**
 
@@ -1678,7 +1678,7 @@ Vous voulez écrire à quelqu'un de nouveau, ou à plusieurs personnes à la foi
 - Vous trouvez les personnes qui ont choisi d'être joignables : chacune décide sous **Qui peut m’écrire ?**.
 - Dans un groupe, touchez son nom pour voir les membres ; un administrateur peut ajouter ou retirer des personnes, le renommer ou n'autoriser que les administrateurs à écrire (**Seuls les admins peuvent écrire**). Chacun peut **Quitter le groupe**.
 - Un long message est limité à 4 000 caractères.
-- Un espace n'est listé qu'une fois. Si vous ne partagez que son côté test, son nom porte la marque **DEV**, comme chaque conversation qui s'y tient.
+- Un espace n'est listé qu'une fois. Si vous ne partagez que son côté test, son nom porte la marque **Test**, comme chaque conversation qui s'y tient.
 - La personne qui gère les membres lit aussi combien de personnes de l'espace n'ont pas de compte : elles ne reçoivent aucun message. **Les inviter** en donne la liste, **Écrire un e-mail** ouvre votre propre messagerie avec leurs adresses en copie cachée.
 
 **Voir aussi:** [Demandes de message](help:user.collaborate.message-requests)
@@ -2306,7 +2306,7 @@ Vous voulez savoir qui peut lire quoi à votre sujet, et qui a réellement regar
 **Étapes**
 
 1. Ouvrez [Confidentialité et données](app:/privacy).
-2. Touchez **Qui peut voir mes données**.
+2. Touchez **Qui peut voir mes données**. Si vous appartenez à plusieurs entreprises, ouvrez **Confidentialité et données** depuis Moi et choisissez-y d'abord l'entreprise : le panneau la nomme et répond pour elle, quelle que soit celle qui est ouverte.
 3. Lisez la règle de chaque catégorie, les personnes qu'elle désigne aujourd'hui, et **Qui a consulté vos données**.
 
 **Bon à savoir**
@@ -2336,7 +2336,7 @@ Vous voulez décider, élément par élément, qui voit votre nom, votre présen
 - Rien n'est public tant que vous ne le choisissez pas.
 - Élargir un public vous demande d'abord de confirmer.
 - **Personnes bloquées**, plus bas, liste les personnes que vous avez bloquées ; elles ne peuvent ni vous voir ni vous joindre, et vous ne pouvez pas les joindre. Touchez **Débloquer** pour annuler.
-- **Toute personne connectée** n'est proposé que pour certains éléments, comme **Nom et photo** et **Métier et présentation**. **Qui peut voir mes coordonnées ?** et **Présent sur place aujourd'hui** ne vont jamais au-delà de vos propres lieux.
+- **Toute personne connectée** n'est proposé que pour certains éléments, comme **Nom et photo** et **Métier et présentation**. **Qui peut voir mes coordonnées ?** et **Présent sur place aujourd'hui** ne vont jamais au-delà de vos propres lieux. Même avec **Personne**, les administrateurs de vos entreprises voient ce dont votre adhésion a besoin ; **Voir quelles entreprises me connaissent**, sous la réponse, mène à la liste.
 
 **Voir aussi:** [Profil public](help:user.privacy.public-profile) · [Qui peut voir mes données](help:user.privacy.visibility)
 
@@ -2428,6 +2428,8 @@ Vous voulez quitter un espace et faire effacer vos données.
 **Bon à savoir**
 
 - Cela annule vos réservations en cours et vide vos messages dans cet espace. Votre profil est effacé si c'est votre dernier espace ; les réservations passées restent comme registre d'occupation de l'espace.
+- Si vous appartenez à plusieurs entreprises et en quittez une qui n'est pas ouverte, vous restez connecté et dans l'entreprise que vous avez ouverte. Si vous quittez celle qui est ouverte, ou la seule que vous ayez, vous êtes déconnecté.
+- Ce que cet appareil gardait de l'entreprise quittée disparaît avec elle, y compris un chronomètre en marche et des temps pas encore enregistrés. Enregistrez-les d'abord si l'entreprise doit les avoir.
 - Les pièces comptables sont conservées pendant la durée légale de conservation, par identifiant et non par nom.
 - La ligne est toujours là, que l'export des données soit activé ou non. **Effacer** n'est proposé qu'une fois le mot de confirmation tapé exactement ; un mot erroné n'envoie rien. Si votre espace traite lui-même les demandes sur les données, il vous est indiqué de déposer plutôt une demande d'exercice de droits. La ligne est grisée pour un propriétaire, qui doit d'abord transmettre l'espace, sous Copropriété.
 
@@ -3715,6 +3717,7 @@ Lorsqu’un client, un fournisseur ou un enseignant est une entreprise qui utili
 - **Ses données.** Si la fiche dit autre chose que ce que l’entreprise déclare d’elle-même, elle affiche **Ses propres données sont différentes**, les deux côte à côte. **Utiliser les siennes** les enregistre dans votre fiche ; rien ne change tout seul. Une facture déjà émise garde ce qu’elle disait. Les coordonnées bancaires ne passent jamais par un lien : prenez-les sur la facture. Une nouvelle fiche créée en confirmant un lien porte ses données aussitôt si l’administrateur de l’autre entreprise a demandé le lien ; sinon, elle ne porte que le nom jusqu’à l’accord de cet administrateur.
 - **Écrire.** **Écrire** sur la fiche envoie un message à la personne qui a accepté le lien. Le menu d’une facture, d’une commande ou d’une facture fournisseur le propose aussi ; le message commence alors par le numéro du document.
 - **Affaires avec ce client.** La fiche d’un client affiche **Doit** (ce qui reste dû, avant les paiements pas encore rapprochés), **Commandes en cours** (brouillons et confirmées) et **Nouveau**, qui commence un devis, une commande ou une facture pour ce client.
+- **Commandes d’une entreprise liée.** Au lien d’un client ou d’un fournisseur, un interrupteur reprend automatiquement ce que cette entreprise envoie sur les commandes. Il est désactivé au départ : voir [Reprendre automatiquement ce qu’une entreprise liée envoie](help:user.money.orders.automatic).
 - **Ce que vous louez.** Si une entreprise vous a comme client lié, **Entreprises liées** affiche sous **Ce que vous louez aux entreprises liées** chaque place, l’horaire et le montant facturé. Il faut le droit de gérer les achats.
 - Demander requiert le droit de gérer les clients facturés pour un client, les achats pour un fournisseur et les prestations pour un enseignant.
 - Un code mal saisi, utilisé, expiré ou révoqué est refusé avec les mêmes mots. Redemander après une réponse perdue ne demande qu’une fois ; après un refus, utilisez un nouveau code.
@@ -4057,7 +4060,7 @@ Les deux entreprises sont liées dans les deux sens : l’une est le client, l�
 
 **Bon à savoir**
 
-- **Une fois accepté.** L’autre entreprise a alors sa propre commande. À partir d’un devis accepté, vous créez votre commande client avec **Créer la commande**, comme toujours.
+- **Une fois accepté.** L’autre entreprise a alors sa propre commande. À partir d’un devis accepté, vous créez votre commande client avec **Créer la commande**, comme toujours. Dès lors, la carte dit si les deux documents concordent : voir [Quand une commande commune change](help:user.money.orders.changes).
 - **S’il est renvoyé.** Modifiez d’abord le devis et envoyez sa nouvelle version. Une commande peut aussi repartir telle quelle, avec **Envoyer à nouveau**.
 - **Montants hors taxes.** Tous les montants sont hors taxes ; votre propre TVA figure dans votre propre document. Une ligne dont le total ne vient pas d’un prix en centimes entiers ne peut pas être envoyée : l’app nomme la ligne, et rien n’est envoyé.
 - **Quand le lien prend fin,** les documents des deux entreprises restent tels quels. Ce qui attendait encore ne peut plus être accepté.
@@ -4068,7 +4071,7 @@ Les deux entreprises sont liées dans les deux sens : l’une est le client, l�
 
 **Public:** Administrateur·rice · Propriétaire
 
-Un fournisseur lié vous a envoyé un devis ou une commande, ou un client lié a commandé chez vous. Vous lisez, vous répondez, et votre propre commande est créée à partir de là.
+Un fournisseur lié vous a envoyé un devis ou une commande, ou un client lié a commandé chez vous. Vous lisez, vous répondez, et votre propre commande est créée à partir de là. Ce que l’une d’elles demande de modifier dans une commande que vous avez toutes les deux attend au même endroit : voir [Quand une commande commune change](help:user.money.orders.changes).
 
 <!-- image: user-money-orders-received -->
 
@@ -4087,6 +4090,91 @@ Un fournisseur lié vous a envoyé un devis ou une commande, ou un client lié a
 - **Dans la démo,** avec le regard **Le propriétaire**, un devis de Kessler Conseil envoyé deux fois attend dans les bons de commande de l’Atelier du Marché.
 
 **Voir aussi:** [Commandes avec des entreprises liées](help:user.money.orders.linked) · [Enregistrer une livraison](help:user.money.purchases.delivery) · [Une facture d’une entreprise liée](help:user.money.purchases.linked)
+
+### Quand une commande commune change
+
+**Public:** Administrateur·rice · Propriétaire
+
+Une entreprise liée et vous avez chacune votre propre document de la même commande. Quand un côté modifie ou annule le sien, l’autre est consulté et répond.
+
+**Étapes**
+
+1. Ouvrez [Bons de commande](app:/money/purchase-orders) ou [Commandes clients](app:/money/orders). Ce qui attend votre réponse figure au-dessus de la liste, sous **Envoyé par des entreprises liées**. Si vous faites partie de plusieurs entreprises, **Vous attend** dans Moi le compte parmi ce qui est à décider dans celle-ci.
+2. Touchez-le. Votre commande s’ouvre, et la carte au nom de l’entreprise dit ce qui doit changer et pourquoi. Sur un bon de commande, la carte se trouve au-dessus des lignes.
+3. Choisissez **Accepter**. Un bon de commande est modifié aussitôt. Pour une commande client, un brouillon modifié est créé ; il compte dès que quelqu’un choisit **Confirmer la commande**.
+4. Ou choisissez **Renvoyer** et écrivez pourquoi sous **Votre motif**. L’autre entreprise le lit, et votre commande reste telle quelle.
+
+**Bon à savoir**
+
+- **Ce que dit la carte.** Les deux documents disent la même chose, un côté attend la réponse de l’autre, ou les deux diffèrent et pourquoi.
+- **Quand vous modifiez la vôtre.** Confirmez la commande client modifiée comme toujours : l’acheteur est consulté. Pour un bon de commande envoyé, voir [Demander à un fournisseur de modifier une commande](help:user.money.orders.wish).
+- **Annuler et solder le reste.** Choisissez **Annuler la commande** ou **Solder le reste** comme toujours. L’autre entreprise est invitée à suivre et lit le motif que vous avez écrit. Si l’on vous demande d’annuler, choisissez **Annuler aussi ma commande**. Cela n’est possible que tant que rien n’est arrivé, n’a été livré ni ne figure sur une facture ; sinon, la commande reste.
+- **Dans la démo,** avec le regard **Le propriétaire**, Kessler Conseil demande de modifier un bon de commande de l’Atelier du Marché, celui dont le numéro finit par 0007 : 16 coussins de méditation (« Meditation cushion ») au lieu de 20, et une semaine plus tard.
+
+**Voir aussi:** [Quand les deux documents diffèrent](help:user.money.orders.differ) · [Reprendre automatiquement ce qu’une entreprise liée envoie](help:user.money.orders.automatic) · [Envoyé par des entreprises liées](help:user.money.orders.received)
+
+### Demander à un fournisseur de modifier une commande
+
+**Public:** Administrateur·rice · Propriétaire
+
+Vous avez envoyé un bon de commande à un fournisseur lié et il vous faut plus, moins ou une autre date. Votre commande reste telle quelle jusqu’à ce que le fournisseur confirme la modification.
+
+**Étapes**
+
+1. Ouvrez la commande dans [Bons de commande](app:/money/purchase-orders) et choisissez **Demander une modification** sur la carte au nom du fournisseur.
+2. Changez une **Quantité** ou la date sous **Souhaité pour le**, enlevez une ligne avec **Retirer la ligne** ou ajoutez-en une avec **Ajouter une ligne**. Vous n’indiquez pas de prix : les prix viennent du fournisseur.
+3. Choisissez **Envoyer à …**. La carte dit alors que votre modification attend la réponse.
+
+**Bon à savoir**
+
+- **Une fois acceptée.** Le fournisseur a un brouillon modifié de sa commande client. Dès qu’il le confirme comme vous l’avez demandé, votre commande est modifiée. S’il confirme autre chose, cela attend votre réponse.
+- **Si elle est refusée.** La carte affiche le motif du fournisseur, et votre commande reste telle quelle.
+- **Ce qui n’est plus possible.** Une quantité inférieure à ce qui est arrivé ou figure sur une facture. Une ligne dont quelque chose est arrivé reste dans la commande.
+- **Une autre modification.** Tant qu’une modification attend, le formulaire part d’elle, et ce que vous envoyez alors prend sa place.
+
+**Voir aussi:** [Quand une commande commune change](help:user.money.orders.changes) · [Enregistrer une livraison](help:user.money.purchases.delivery)
+
+### Quand les deux documents diffèrent
+
+**Public:** Administrateur·rice · Propriétaire
+
+Une modification a été refusée, ou l’une des deux commandes n’a pas pu la recevoir. La carte affiche alors les deux documents et dit ce qui s’y oppose, par exemple des marchandises arrivées ou une facture.
+
+**Étapes**
+
+1. Ouvrez la commande et comparez **Mon document** avec celui de l’autre entreprise.
+2. Si le leur est juste, choisissez **Reprendre leur version**. Un bon de commande est modifié aussitôt ; pour une commande client, un brouillon modifié est créé, que quelqu’un confirme.
+3. Si le vôtre est juste, choisissez **Envoyer la mienne**. L’autre entreprise est consultée et répond.
+4. Si l’un des deux est annulé, choisissez **Annuler aussi ma commande**, ou **Demander à … d’annuler aussi** quand c’est la vôtre qui est annulée.
+
+**Bon à savoir**
+
+- **Si vous ne faites rien,** les deux documents restent tels quels, et la carte continue de dire qu’ils diffèrent.
+- **Un bouton manque.** Il n’est là que tant que l’étape est possible. Réglez le reste avec l’autre entreprise.
+- **Dans la démo,** avec le regard **Le propriétaire**, c’est le bon de commande de l’Atelier du Marché dont le numéro finit par 0008 : 30 bandes d’exercice (« Exercise band »), commandées à 6,50 et confirmées par Kessler Conseil à 7,20. Chaque côté lit le motif que l’autre a donné.
+
+**Voir aussi:** [Quand une commande commune change](help:user.money.orders.changes) · [Commandes avec des entreprises liées](help:user.money.orders.linked)
+
+### Reprendre automatiquement ce qu’une entreprise liée envoie
+
+**Public:** Administrateur·rice · Propriétaire
+
+Vous acceptez de toute façon chaque commande et chaque modification d’une entreprise liée. Un interrupteur au lien le fait sans que personne n’appuie sur un bouton.
+
+**Étapes**
+
+1. Ouvrez le client ou le fournisseur et choisissez **Gérer** sous **Entreprise liée**.
+2. Activez **Reprendre automatiquement ce que … envoie sur les commandes**. En dessous figure depuis quand c’est activé et par qui.
+3. Désactivez-le au même endroit quand vous le souhaitez.
+
+**Bon à savoir**
+
+- **Qui peut l’activer.** C’est désactivé au départ. Pour un client, il vous faut le droit **Émettre les factures et rapprocher les paiements** ; pour un fournisseur, le droit **Saisir les factures fournisseur**.
+- **Ce qui est repris.** Une commande qui arrive devient votre brouillon. La modification d’un fournisseur entre dans votre bon de commande ; celle d’un client donne un brouillon modifié de votre commande client. Une annulation est suivie. La carte dit alors **Repris automatiquement.**
+- **Ce qui vous attend.** Un devis, toujours ; et rien n’est confirmé automatiquement. Ce qui ne peut pas être repris attend aussi, par exemple une modification de marchandises qui figurent sur une facture, et tout attend dès que la personne qui l’a activé est partie ou a perdu le droit.
+- **Quand cela prend fin.** Avec le lien.
+
+**Voir aussi:** [Travailler avec une entreprise liée](help:user.money.customers.link) · [Quand une commande commune change](help:user.money.orders.changes)
 
 ### Choisir une ligne parmi vos services
 
@@ -6518,7 +6606,7 @@ Vous voulez que l'application porte votre couleur. Choisissez-en une et l'applic
 
 - L'application garde son propre contraste. Si une couleur était illisible quelque part, elle est refusée et l'écran nomme la paire concernée.
 - Sous **Couleurs des salles**, vous pouvez ajouter jusqu'à huit couleurs à vous pour les pièces du plan.
-- Le logo DesKilo, les couleurs des états des places et la bannière de production ne sont jamais modifiés.
+- Le logo DesKilo, les couleurs des états des places et le bandeau qui dit si un espace est réel ou de test ne sont jamais modifiés.
 
 **Voir aussi:** [Motif](help:user.workspace.settings.pattern) · [Symbole et emblème](help:user.workspace.settings.branding)
 
@@ -7609,7 +7697,7 @@ Vous voulez que les membres règlent une facture en cours en ligne, sur votre pr
 
 Les clés viennent du tableau de bord du prestataire : **Client ID**, **Secret**, **Environnement**, **ID du webhook** et **URL de retour** pour PayPal ; **Clé secrète**, **Secret de signature du webhook** et **URL de retour** pour Stripe ; **Clé API** et **URL de retour** pour Mollie et Wero. Gardez les clés de test et de production séparées : toutes les clés que vous saisissez doivent appartenir au même mode.
 
-Un espace de production n'encaisse qu'avec des clés de production : avec des clés de test, le paiement en ligne d'un membre est refusé. Pour Stripe, le point de terminaison du webhook écoute aussi **charge.dispute.created** et **charge.refunded** : un paiement que le prestataire annule (un remboursement ou une contestation) est alors marqué annulé, et vous corrigez le solde du membre. Tant qu'une personne qui voit les finances ne l'a pas marqué **Examiné** sous **Annulés par le prestataire** sur l'écran des paiements, l'aperçu indique combien d'annulations attendent.
+Un espace réel n'encaisse qu'avec des clés de production : avec des clés de test, le paiement en ligne d'un membre est refusé. Pour Stripe, le point de terminaison du webhook écoute aussi **charge.dispute.created** et **charge.refunded** : un paiement que le prestataire annule (un remboursement ou une contestation) est alors marqué annulé, et vous corrigez le solde du membre. Tant qu'une personne qui voit les finances ne l'a pas marqué **Examiné** sous **Annulés par le prestataire** sur l'écran des paiements, l'aperçu indique combien d'annulations attendent.
 
 Une installation qui ne fait que répéter les paiements peut définir `DESKILO_ALLOW_TEST_PAYMENTS=true` dans l'environnement de ses fonctions : les commandes s'ouvrent alors avec des clés de test et les événements en mode test sont traités ; ce réglage ne doit jamais être défini sur une installation qui encaisse de vrais paiements.
 
@@ -8765,7 +8853,7 @@ Vous créez un projet pour un client, vous saisissez le travail effectué et vou
 
 **Bon à savoir**
 
-- **La page d'un projet a trois onglets.** **Aperçu** : où en est le projet. **Travail** : tout ce qui a été saisi, avec les boutons pour en ajouter. **Équipe** : le client, qui dirige le projet, les membres et les fournisseurs. Sur un grand écran, la page s'ouvre à côté de la liste.
+- **La page d'un projet a trois onglets.** **Aperçu** : où en est le projet. **Travail** : tout ce qui a été saisi, avec les boutons pour en ajouter. **Équipe** : le client, qui dirige le projet, les membres et les fournisseurs. Sur un grand écran, la page s'ouvre à côté de la liste. Tant que **Jalons de projet** est activé, il y en a un quatrième : [Jalons](help:user.invoicing.project-milestones).
 
 ![](assets/help/images/user-invoicing-project-overview.fr.b6547715b.jpg)
 
@@ -8862,6 +8950,33 @@ Vous voulez savoir quand un projet peut se terminer, et quelle tâche en décide
 - Le planning existe dès que **Planning de projet** est activé, sous [Fonctionnalités](app:/features). **Enregistrer comme fichier d'agenda** transmet ses jours à Outlook, Calendrier Apple ou Google Agenda.
 
 **Voir aussi:** [Mener un projet client](help:user.invoicing.projects) · [Jour, semaine, mois et liste dans le Calendrier](help:user.reserve.calendar-views)
+
+### Jalons et prix fixes
+
+**Public:** Propriétaire · Administrateur·rice facturation
+
+Vous avez convenu avec un client de ce qu'un projet livre et pour quand, peut-être chaque partie à un prix fixe. Les jalons disent combien est livré et mettent le prix sur une facture une fois la partie terminée.
+
+**Étapes**
+
+1. Activez **Jalons de projet** sous [Fonctions](app:/features). La page d'un projet a alors l'onglet **Jalons**.
+2. Ouvrez un projet, touchez **Jalons**, puis **Ajouter le premier jalon**.
+3. Dites sous **Ce qui est livré** de quoi il s'agit. Le jour sous **Échéance** est compris dans les dates du projet ; vous pouvez l'omettre.
+4. Donnez-lui un **Poids**, un nombre entier. La ligne en dessous dit combien de pour cent du projet cela fait aujourd'hui.
+5. Si vous avez convenu d'un prix, saisissez le **Prix fixe HT**. Activez **Le client l'accepte** si rien n'est facturé avant l'accord du client.
+6. Quand c'est fait, touchez **Marquer comme atteint**, puis **Enregistrer l'acceptation** si le client l'accepte. Touchez ensuite **Vérifier** pour mettre le prix sur une facture.
+
+**Bon à savoir**
+
+- **Ce qui est livré.** L'aperçu montre le poids des jalons atteints par rapport au poids de tous, et lequel vient ensuite. Un jalon trois fois plus lourd compte trois fois plus.
+- **Ce que le prix comprend.** Le temps saisi pour un jalon qui a un prix fait partie de ce prix et n'est pas facturé. Activez **Le facturer en plus du prix** pour une heure qui s'y ajoute. Si vous fixez un prix plus tard, l'application dit combien d'heures ouvertes en font désormais partie.
+- **Pour quel jalon est un travail.** Le formulaire d'un temps, d'un événement ou d'une vente le demande. Pour un travail déjà saisi, touchez **Choisir le jalon** sur sa carte. Le choix de ce qui va sur une facture présente le travail par jalon.
+- **Une fois sur un brouillon ou une facture**, le prix et l'acceptation restent tels quels. Retirez la ligne du brouillon pour les changer.
+- **Rouvrir** annule le fait qu'il est atteint. **Archiver** met un jalon de côté, **Restaurer** le ramène. **Retirer** n'existe que s'il n'a jamais été atteint et qu'aucun travail ne le nomme.
+- **Clôturer le projet.** Tant qu'un jalon avec un prix attend le client, le projet reste ouvert et le dit.
+- Un jalon daté figure aussi dans le calendrier, pour qui facture, et comme repère sur le **Planning**. Les jalons que vous y planifiez comme tâches sont distincts : ils décident de la fin du projet.
+
+**Voir aussi:** [Mener un projet client](help:user.invoicing.projects) · [Planifier un projet](help:user.invoicing.project-schedule)
 
 ### Suivre une facture
 
@@ -9427,14 +9542,14 @@ Vous voulez un endroit pour essayer des choses sans toucher aux vraies réservat
 
 **Étapes**
 
-1. Quand vous créez un espace, laissez coché **Créer la paire développement et production**. Les deux côtés vous appartiennent dès la première seconde.
+1. Quand vous créez un espace, laissez coché **Créer la paire test et réel**. Les deux côtés vous appartiennent dès la première seconde.
 2. Vous avez déjà un espace seul ? Ouvrez [Réglages](app:/settings), allez à **Gouvernance** et touchez **Créer son jumeau**. La configuration est copiée une fois.
 3. À partir de là, les deux côtés sont indépendants. Seul un déploiement fait passer quelque chose de l'un à l'autre.
 
 **Bon à savoir**
 
-- Le côté développement s'appelle **Développement — pour essayer**. Le côté production s'appelle **Production — les factures sont dues**.
-- Tout document imprimé du côté développement porte un filigrane, pour qu'on ne le prenne pas pour un vrai.
+- Le côté test s'appelle **Test — pour essayer**. Le côté réel s'appelle **Réel — les factures sont dues**.
+- Tout document imprimé du côté test porte un filigrane, pour qu'on ne le prenne pas pour un vrai.
 - **Créer son jumeau** n'apparaît que lorsque la fonctionnalité **Paires d'environnements** est activée, et seulement pour le propriétaire. Le déploiement entre les côtés revient aux titulaires des droits de déploiement.
 - Les membres, les réservations, les factures et les paiements ne sont jamais copiés d'un côté à l'autre.
 
@@ -9450,7 +9565,7 @@ Vous voulez ouvrir un espace du côté dont vous avez besoin. Votre compte voit 
 
 1. Ouvrez [Mes lieux](app:/me/spaces) et repérez l'entreprise.
 2. Touchez **Ouvrir** pour le côté réel, ou **Ouvrir l'entreprise de test** pour le côté où s'entraîner.
-3. Ou ouvrez [Profils](app:/profiles) : la paire forme une seule carte. Touchez-la, puis **Choisir un environnement** entre **DEV** et **PROD**.
+3. Ou ouvrez [Profils](app:/profiles) : la paire forme une seule carte. Touchez-la, puis **Choisir un environnement** entre **Test** et **Réel**.
 
 **Bon à savoir**
 
@@ -9475,16 +9590,16 @@ Vous allez changer des prix, des règles ou le plan et vous voulez d'abord voir 
 **Bon à savoir**
 
 - L'interrupteur **Type d’espace** dans [Réglages](app:/settings) (sous **Gouvernance**) indique de quel type est un espace. Seuls les propriétaires le voient.
-- Déclarer un espace en production demande **Déclarer cet espace en production ?** — la bannière disparaît et les documents perdent leur filigrane. Les factures déjà émises gardent le filigrane qu'elles avaient.
-- Ne déclarez la production que lorsque les factures qui quittent l'espace sont vraiment dues.
+- Déclarer un espace réel demande **Déclarer cet espace réel ?** — la bannière disparaît et les documents perdent leur filigrane. Les factures déjà émises gardent le filigrane qu'elles avaient.
+- Ne déclarez l'espace réel que lorsque les factures qui quittent l'espace sont vraiment dues.
 - **Décider comme deuxième personne (côté test)** : sur un côté test qui n'a jamais été réel, son propriétaire prend les décisions qui attendent une deuxième personne : une demande, une facture de fournisseur, un paiement, une créance, un avoir. La page nomme qui déciderait du côté réel, et l'historique indique que la décision a été prise seul du côté test. Un espace qui a été réel continue de demander à sa deuxième personne, même après son passage en test.
 - Une facture, une relance ou une commande que vous envoyez par e-mail depuis le côté test vous parvient à vous, jamais au client ni au fournisseur. Son objet commence par [Test], et la page le dit avant l'envoi. Une notification du côté test dit dès le début qu'il s'agit d'un test.
 - Sous l'interrupteur **Type d’espace**, le côté test d'une paire dit ce qu'il contient. **Afficher ici des noms inventés** remplace à l'écran les noms, les adresses et les photos par des inventés, de ce côté seulement ; rien de ce qui est enregistré ne change.
-- Quand vous invitez quelqu'un, vous pouvez choisir s'il accède aussi à l'espace de production : **Espace de test** ou **Espace de production**. Dans les deux cas, il rejoint l'espace de test.
+- Quand vous invitez quelqu'un, vous pouvez choisir s'il accède aussi à l'espace réel : **Donner aussi accès à l'espace réel**. Dans les deux cas, il rejoint l'espace de test.
 
 **Voir aussi:** [Un espace a deux côtés](help:user.advanced.environments)
 
-### Qui peut déployer et entrer en production
+### Qui peut déployer et entrer du côté réel
 
 **Public:** Propriétaire · Copropriétaire
 
@@ -9493,14 +9608,14 @@ Vous décidez qui peut toucher au côté réel. Trois permissions de la matrice 
 **Étapes**
 
 1. Ouvrez [Rôles](app:/roles).
-2. Repérez **Entrer dans l'espace de production**, **Déployer en développement** et **Déployer en production**.
+2. Repérez **Entrer dans l'espace réel**, **Déployer vers le côté test** et **Déployer vers le côté réel**.
 3. Activez chacune pour les rôles qui en ont besoin.
 
 **Bon à savoir**
 
-- Les propriétaires et les copropriétaires détiennent les trois. Les administrateurs détiennent **Déployer en développement** et **Entrer dans l'espace de production**. Les membres n'en ont aucune tant que vous ne la leur donnez pas.
-- Qui peut déployer en production peut toujours déployer en développement.
-- Un rôle n'entre côté production que tant qu'il détient **Entrer dans l'espace de production** : une invitation ou une adhésion en production est refusée sinon, et l'app dit pourquoi.
+- Les propriétaires et les copropriétaires détiennent les trois. Les administrateurs détiennent **Déployer vers le côté test** et **Entrer dans l'espace réel**. Les membres n'en ont aucune tant que vous ne la leur donnez pas.
+- Qui peut déployer vers le côté réel peut toujours déployer vers le côté test.
+- Un rôle n'entre du côté réel que tant qu'il détient **Entrer dans l'espace réel** : une invitation ou une adhésion du côté réel est refusée sinon, et l'app dit pourquoi.
 
 **Voir aussi:** [La matrice des rôles](help:user.roles.matrix) · [Déployer entre les côtés](help:user.advanced.deploy)
 
@@ -9514,9 +9629,9 @@ Vous avez stabilisé la configuration d'un côté et vous voulez que l'autre l'a
 
 1. Placez-vous du côté que vous voulez écrire, et ouvrez [Réglages](app:/settings) → **Gouvernance** → [Déploiement](app:/deployment).
 2. Cochez ce qui doit voyager. Les entités sont regroupées en **Configuration**, **Données de base** et **Rapports** ; ce dont une entité a **besoin** est coché avec elle.
-3. Touchez **Tirer depuis la PROD…** (depuis le côté développement) ou **Tirer depuis la DEV…** (depuis le côté production).
-4. Lisez l'aperçu : **Ce qui change côté production**, ou côté développement. Quand les deux côtés concordent, il indique **Aucun changement**.
-5. Confirmez. La question nomme le côté qui est écrit : **Déployer dans cette DEV ?** ou **Déployer dans cette PROD ?**
+3. Touchez **Tirer depuis le réel…** (depuis le côté test) ou **Tirer depuis le test…** (depuis le côté réel).
+4. Lisez l'aperçu : **Ce qui change côté réel**, ou côté test. Quand les deux côtés concordent, il indique **Aucun changement**.
+5. Confirmez. La question nomme le côté qui est écrit : **Déployer dans cette entreprise de test ?** ou **Déployer dans cette entreprise réelle ?**
 
 **Bon à savoir**
 
@@ -9544,7 +9659,7 @@ Vous voulez un coup d'œil sur ce que l'espace a facturé et encaissé, et un fi
 
 - **Net** n'est ni un bénéfice ni un solde bancaire. Les paiements lettrés et les paiements reçus se recoupent : ne les additionnez pas.
 - La situation apparaît lorsque la fonctionnalité **Situation de l'espace** est activée.
-- Un espace de développement produit des fichiers marqués DEV : ce ne sont pas les vrais livres.
+- Un espace de test produit des fichiers marqués DEV : ce ne sont pas les vrais livres.
 
 **Voir aussi:** [Rapport de l'espace](help:user.workspace.export.workspace-report)
 
@@ -10089,7 +10204,7 @@ Les mots que vous rencontrez le plus, et ce qu'ils signifient ici.
 | **Borne** | Une tablette partagée à la porte où les personnes s'enregistrent avec un badge. |
 | Fonctionnalité | Une fonction que le propriétaire active ou désactive pour tout l'espace. |
 | **Rôle** | Ce qu'une personne peut faire dans un espace. Les permissions se règlent par rôle. |
-| **Environnement** | Le côté développement (test) ou le côté production (réel) d'un espace. |
+| **Environnement** | Le côté test ou le côté réel d'un espace. |
 | Jumeau | L'autre côté d'une paire. |
 | **Déploiement** | Faire passer la configuration d'un côté d'une paire à l'autre. |
 | **Assistant** | Un outil d'IA connecté à votre compte, qui n'agit que comme vous l'autorisez. |
@@ -10483,7 +10598,7 @@ Vous voulez savoir sur quels choix prendre votre temps. La plupart des réglages
 | Pays, devise, fuseau horaire | Les montants sont enregistrés comme des nombres, sans conversion. Dès que l’espace a émis un document ou enregistré de l’argent, le serveur refuse tout changement de devise ou de pays. Le fuseau horaire n’est jamais verrouillé, mais chaque jour y est compté. | Les choisir correctement dès le premier jour ; voir [Construire le lieu](help:setup.place.overview). |
 | Remplacement du plan | L’import d’un plan est refusé dès que des réservations existent. | Modifier les étages et les salles un par un dans l’éditeur. |
 | ID de l’espace | C’est ce que les membres saisissent et ce vers quoi pointent les QR codes imprimés. Vous pouvez le changer (4 à 20 lettres ou chiffres) avec **Changer l'ID de l'espace**, mais l’ancien ID cesse de fonctionner aussitôt. | Choisir un ID court et facile à retenir avant d’imprimer quoi que ce soit ; le changer tôt si nécessaire. |
-| Test ou réel | Un espace réel émet des factures dues ; les documents de développement portent un filigrane. | Commencer dans un espace de test, déployer quand tout est prêt. |
+| Test ou réel | Un espace réel émet des factures dues ; les documents de test portent un filigrane. | Commencer dans un espace de test, déployer quand tout est prêt. |
 | Une règle qui exige plus de validateurs que vous n’en avez | Les demandes attendent pour toujours. | Compter vos validateurs avant d’en exiger deux. |
 
 **Bon à savoir**
@@ -10643,7 +10758,7 @@ Vous voulez que l’espace soit fermé les jours fériés, sans que personne les
 
 Vous voulez la preuve que l’espace est prêt, avant d’inviter qui que ce soit. Deux cartes la donnent.
 
-![](assets/help/images/setup-place-get-started--card.fr.b8fa17aa9.jpg)
+![](assets/help/images/setup-place-get-started--card.fr.b7202cc01.jpg)
 
 **Étapes**
 
@@ -10990,7 +11105,7 @@ Recevez ensuite une livraison, déplacez des marchandises vers une étagère et 
 - Une entreprise qui a activé le stock mais n’a encore ni emplacement ni article voit **Ajouter votre premier emplacement** et **Ajouter votre premier article** sur la page Stock.
 - Désactiver une fonction ne supprime rien : ce qui a été enregistré reste et peut être relu.
 - Essayez d’abord dans la démo, où la boutique tient déjà un stock. Voir [Désactiver ne supprime rien](help:setup.features.off).
-- **Commandes avec des entreprises liées.** Quand un de vos clients ou fournisseurs est une entreprise liée, devis et commandes vont et viennent sans être saisis deux fois. Les deux entreprises activent **Commandes avec des entreprises liées**. Il faut en plus au vendeur **Commandes clients**, et **Devis clients** pour les devis ; à l’acheteur **Achats** et **Commander auprès des fournisseurs**. Peut répondre qui peut écrire la commande. Voir [Commandes avec des entreprises liées](help:user.money.orders.linked).
+- **Commandes avec des entreprises liées.** Quand un de vos clients ou fournisseurs est une entreprise liée, devis et commandes vont et viennent sans être saisis deux fois. Les deux entreprises activent **Commandes avec des entreprises liées**. Il faut en plus au vendeur **Commandes clients**, et **Devis clients** pour les devis ; à l’acheteur **Achats** et **Commander auprès des fournisseurs**. Peut répondre qui peut écrire la commande. Voir [Commandes avec des entreprises liées](help:user.money.orders.linked). Ce qu’un côté modifie ou annule ensuite est soumis à l’autre, qui répond : voir [Quand une commande commune change](help:user.money.orders.changes).
 
 **Voir aussi :** [L’ordre pour activer les fonctions](help:setup.features.order) · [Des fonctions qui en demandent d’autres](help:setup.features.dependencies)
 
@@ -11317,9 +11432,9 @@ Vous voulez que chaque rôle détienne ce dont il a besoin, et rien d’autre. C
 | La caisse | **Disposer les caisses**, **Modifier un prix à la caisse**, **Accorder une remise au-delà de la limite à la caisse** |
 | Cours | **Voir les listes de présence des cours**, **Pointer les présences aux cours** |
 | Documents et chiffres | **Gérer la bibliothèque de documents**, **Consulter les chiffres de l'espace** |
-| Les deux côtés d’un espace | **Déployer en développement**, **Entrer dans l'espace de production** |
+| Les deux côtés d’un espace | **Déployer vers le côté test**, **Entrer dans l'espace réel** |
 
-Un administrateur ne détient pas **Gérer les rôles et permissions**, **Configurer les règles de validation**, **Modifier les réglages de l'espace**, **Gérer les tarifs et règles de facturation**, **Concevoir les documents**, **Gérer les intégrations**, **Gérer la configuration** ni **Déployer en production**. Un copropriétaire les détient toutes, jusqu’à ce que vous en décochiez. Le propriétaire les détient toujours toutes.
+Un administrateur ne détient pas **Gérer les rôles et permissions**, **Configurer les règles de validation**, **Modifier les réglages de l'espace**, **Gérer les tarifs et règles de facturation**, **Concevoir les documents**, **Gérer les intégrations**, **Gérer la configuration** ni **Déployer vers le côté réel**. Un copropriétaire les détient toutes, jusqu’à ce que vous en décochiez. Le propriétaire les détient toujours toutes.
 
 > **Attention** Dans un nouvel espace, la carte **Utilisateur** est vide. Les six permissions de tous les jours (**Utiliser la messagerie**, **Réserver et utiliser les réservations**, **Voir le calendrier**, **Voir l'annuaire des membres**, **Voir son propre compte et ses factures**, **Voir les documents partagés**) ne sont détenues que par la matrice ou par un rôle. Tant que vous ne les cochez pas, un membre qui arrive ne peut pas ouvrir le plan. La démonstration les montre déjà cochées, ce qui masque ce point. **Mise en place de cet espace** affiche **Ce que les membres peuvent faire** comme **Nécessaire pour une première réservation** tant que la carte **Utilisateur** ne détient pas **Réserver et utiliser les réservations** ; elle ne vérifie pas les cinq autres. Cochez-les pour la carte **Utilisateur**, et pour la carte **Administrateur·rice** si les administrateurs réservent aussi, puis testez avec un second compte.
 
@@ -11962,7 +12077,7 @@ Vous voulez savoir, avant la première facture, ce que vous ne pourrez plus chan
 
 - Un devis et une commande client prennent leur numéro dans leur propre série (QUO-, ORD- par défaut) dès leur création : un brouillon l'affiche déjà, et l'envoi ou la confirmation le garde. Les deux séries sont listées tant que **Devis clients** et **Commandes clients** sont activées.
 - Les numéros ne sont pas gaspillés : un document dont l'émission échoue n'en prend aucun.
-- Les deux états d'un espace, test et production, existent pour que rien de tout cela ne soit essayé pour de vrai ; voir [une répétition sans risque](help:setup.money.dry-run).
+- Les deux états d'un espace, test et réel, existent pour que rien de tout cela ne soit essayé pour de vrai ; voir [une répétition sans risque](help:setup.money.dry-run).
 - La référence de paiement d'une facture est faite des lettres et chiffres de son numéro, 21 au plus, et fixée à l'émission : elle est imprimée sur la facture, montrée au membre dans Mes finances et lue par le rapprochement bancaire. Quand le préfixe et le suffixe ne lui laissent pas de place, la série des factures le dit sous son aperçu.
 
 **Voir aussi:** [Le registre des factures](help:user.invoicing.register) · [Devise et fuseau horaire](help:user.workspace.settings.currency-timezone)
@@ -11975,7 +12090,7 @@ Vous répétez une fois toute la routine financière, sans rien risquer de réel
 
 **Étapes**
 
-1. Créez ou ouvrez un espace de test (**Un espace de test**, ou le côté DEV d'une paire liée) ; voir [Espace de test](help:user.advanced.test-space) et [Environnements](help:user.advanced.environments).
+1. Créez ou ouvrez un espace de test (**Un espace de test**, ou le côté test d'une paire liée) ; voir [Espace de test](help:user.advanced.test-space) et [Environnements](help:user.advanced.environments).
 2. Saisissez l'identité légale, les taux, le tarif et les instructions de paiement tels que vous comptez les utiliser.
 3. Invitez deux ou trois personnes à réserver quelques jours ; ajoutez un service pour l'une d'elles.
 4. Parcourez l'[assistant de clôture du mois](help:user.invoicing.wizard) du début à la fin et lisez le PDF de la facture.
@@ -11985,7 +12100,7 @@ Vous répétez une fois toute la routine financière, sans rien risquer de réel
 **Bon à savoir**
 
 - Un espace de test met un filigrane sur chaque document et indique qu'il s'agit d'un test ; rien n'est dû.
-- Déclarer un espace en production retire le filigrane ; les factures déjà émises gardent le leur.
+- Déclarer un espace réel retire le filigrane ; les factures déjà émises gardent le leur.
 - La paire peut tirer la configuration d'un côté vers l'autre, mais les identifiants ne voyagent pas.
 
 **Résultat**
@@ -12809,7 +12924,7 @@ Vous passez de la répétition à l'espace réel, et vous ne le faites pas seul�
 1. Décidez si vous gardez votre espace de test comme côté de répétition ou si vous créez l'espace réel. Si l'espace a deux côtés, déployez du côté test vers le côté réel. Voir [Déployer entre les deux côtés](help:user.advanced.deploy).
 2. Si vous créez plutôt l'espace réel, refaites ce qui a marché : même pays, même devise et même fuseau horaire, même plan, mêmes règles, mêmes tarifs et mêmes rôles. Un modèle, un transfert de configuration ou un déploiement entre les deux côtés en reprend l'essentiel. Voir [Export, import et configuration](help:user.workspace.export.space-xml).
 3. Saisissez de nouveau votre identité légale dans l'espace réel. Un modèle ne la reprend jamais ; un déploiement entre les deux côtés, si, mais jamais les identifiants. Vérifiez-la dans tous les cas.
-4. Déclarez l'espace en production seulement quand les factures qui en sortent sont réellement dues. Voir [Entrer du côté réel ou du côté test](help:user.advanced.enter-environment).
+4. Déclarez l'espace réel seulement quand les factures qui en sortent sont réellement dues. Voir [Entrer du côté réel ou du côté test](help:user.advanced.enter-environment).
 5. Invitez cinq personnes, pas cinquante. Voir [Le message d'invitation](help:user.workspace.settings.invitation-message).
 6. Regardez leurs premières réservations. Ouvrez [Réserver](app:/reserve) et lisez ce que la carte **Premiers pas** demande encore.
 7. Après une semaine, faites le bilan : quelle question ont-elles posée, quelle règle les a surprises, quel réglage voulez-vous maintenant changer.
@@ -12898,7 +13013,7 @@ Toute la mise en place sur une page. *Réversible* vous dit si vous pouvez chang
 | 10. Message d'invitation | Réglages de l'espace | 10 minutes | Oui |
 | 11. Test des notifications | Messages, demandes | 20 minutes | Oui |
 | 12. Facture d'essai du côté test | Facturation | 1 heure | Du côté test uniquement |
-| 13. Espace réel ou déploiement | [Moi](app:/me) | 1 heure | Attention : la production signifie que les factures sont dues |
+| 13. Espace réel ou déploiement | [Moi](app:/me) | 1 heure | Attention : réel signifie que les factures sont dues |
 | 14. Inviter les cinq premières personnes | Réglages de l'espace | 10 minutes | Oui |
 
 **Voir aussi:** [L'ordre à suivre](help:setup.reports.sequence)

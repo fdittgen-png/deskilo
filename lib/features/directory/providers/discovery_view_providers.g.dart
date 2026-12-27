@@ -147,7 +147,7 @@ final class DiscoveryViewProvider
   DiscoveryView create() => DiscoveryView();
 }
 
-String _$discoveryViewHash() => r'0ea79f046dce1659a5d33ae7249aa2715be52f15';
+String _$discoveryViewHash() => r'9cbbc3e37d2a951adad201e4378b1eb70cb9c49e';
 
 /// List or map, and the map provider accepted, for the signed-in person
 /// at their personal home on this device. Signed out, the choice is held

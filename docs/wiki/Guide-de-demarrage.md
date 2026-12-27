@@ -352,7 +352,7 @@ Vous voulez savoir sur quels choix prendre votre temps. La plupart des réglages
 | Pays, devise, fuseau horaire | Les montants sont enregistrés comme des nombres, sans conversion. Dès que l’espace a émis un document ou enregistré de l’argent, le serveur refuse tout changement de devise ou de pays. Le fuseau horaire n’est jamais verrouillé, mais chaque jour y est compté. | Les choisir correctement dès le premier jour ; voir [Construire le lieu](#construire-le-lieu). |
 | Remplacement du plan | L’import d’un plan est refusé dès que des réservations existent. | Modifier les étages et les salles un par un dans l’éditeur. |
 | ID de l’espace | C’est ce que les membres saisissent et ce vers quoi pointent les QR codes imprimés. Vous pouvez le changer (4 à 20 lettres ou chiffres) avec **Changer l'ID de l'espace**, mais l’ancien ID cesse de fonctionner aussitôt. | Choisir un ID court et facile à retenir avant d’imprimer quoi que ce soit ; le changer tôt si nécessaire. |
-| Test ou réel | Un espace réel émet des factures dues ; les documents de développement portent un filigrane. | Commencer dans un espace de test, déployer quand tout est prêt. |
+| Test ou réel | Un espace réel émet des factures dues ; les documents de test portent un filigrane. | Commencer dans un espace de test, déployer quand tout est prêt. |
 | Une règle qui exige plus de validateurs que vous n’en avez | Les demandes attendent pour toujours. | Compter vos validateurs avant d’en exiger deux. |
 
 **Bon à savoir**
@@ -381,7 +381,7 @@ Vous voulez savoir qui appeler pour quoi. Trois personnes peuvent intervenir, et
 - Les administrateurs agissent dans les limites des permissions que le propriétaire leur a données dans la [matrice des rôles](Guide-utilisateur#la-matrice-des-rôles).
 - Quand une section parle de **L’opérateur du serveur**, l’application ne peut pas le faire depuis votre écran.
 
-**Voir aussi :** [Décider qui peut faire quoi](Guide-utilisateur#la-matrice-des-rôles) · [Permissions de déploiement](Guide-utilisateur#qui-peut-déployer-et-entrer-en-production)
+**Voir aussi :** [Décider qui peut faire quoi](Guide-utilisateur#la-matrice-des-rôles) · [Permissions de déploiement](Guide-utilisateur#qui-peut-déployer-et-entrer-du-côté-réel)
 
 <!-- anchor: setup.place.overview -->
 ## Construire le lieu
@@ -519,7 +519,7 @@ Vous voulez que l’espace soit fermé les jours fériés, sans que personne les
 
 Vous voulez la preuve que l’espace est prêt, avant d’inviter qui que ce soit. Deux cartes la donnent.
 
-<p><img src="images/setup-place-get-started--card.fr.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/setup-place-get-started--card.fr.b7202cc01.jpg" width="280"></p>
 
 **Étapes**
 
@@ -878,7 +878,7 @@ Recevez ensuite une livraison, déplacez des marchandises vers une étagère et 
 - Une entreprise qui a activé le stock mais n’a encore ni emplacement ni article voit **Ajouter votre premier emplacement** et **Ajouter votre premier article** sur la page Stock.
 - Désactiver une fonction ne supprime rien : ce qui a été enregistré reste et peut être relu.
 - Essayez d’abord dans la démo, où la boutique tient déjà un stock. Voir [Désactiver ne supprime rien](#désactiver-ne-supprime-rien).
-- **Commandes avec des entreprises liées.** Quand un de vos clients ou fournisseurs est une entreprise liée, devis et commandes vont et viennent sans être saisis deux fois. Les deux entreprises activent **Commandes avec des entreprises liées**. Il faut en plus au vendeur **Commandes clients**, et **Devis clients** pour les devis ; à l’acheteur **Achats** et **Commander auprès des fournisseurs**. Peut répondre qui peut écrire la commande. Voir [Commandes avec des entreprises liées](Guide-utilisateur#commandes-avec-des-entreprises-liées).
+- **Commandes avec des entreprises liées.** Quand un de vos clients ou fournisseurs est une entreprise liée, devis et commandes vont et viennent sans être saisis deux fois. Les deux entreprises activent **Commandes avec des entreprises liées**. Il faut en plus au vendeur **Commandes clients**, et **Devis clients** pour les devis ; à l’acheteur **Achats** et **Commander auprès des fournisseurs**. Peut répondre qui peut écrire la commande. Voir [Commandes avec des entreprises liées](Guide-utilisateur#commandes-avec-des-entreprises-liées). Ce qu’un côté modifie ou annule ensuite est soumis à l’autre, qui répond : voir [Quand une commande commune change](Guide-utilisateur#quand-une-commande-commune-change).
 
 **Voir aussi :** [L’ordre pour activer les fonctions](#lordre-dactivation) · [Des fonctions qui en demandent d’autres](#les-fonctionnalités-qui-en-nécessitent-dautres)
 
@@ -1212,9 +1212,9 @@ Vous voulez que chaque rôle détienne ce dont il a besoin, et rien d’autre. C
 | La caisse | **Disposer les caisses**, **Modifier un prix à la caisse**, **Accorder une remise au-delà de la limite à la caisse** |
 | Cours | **Voir les listes de présence des cours**, **Pointer les présences aux cours** |
 | Documents et chiffres | **Gérer la bibliothèque de documents**, **Consulter les chiffres de l'espace** |
-| Les deux côtés d’un espace | **Déployer en développement**, **Entrer dans l'espace de production** |
+| Les deux côtés d’un espace | **Déployer vers le côté test**, **Entrer dans l'espace réel** |
 
-Un administrateur ne détient pas **Gérer les rôles et permissions**, **Configurer les règles de validation**, **Modifier les réglages de l'espace**, **Gérer les tarifs et règles de facturation**, **Concevoir les documents**, **Gérer les intégrations**, **Gérer la configuration** ni **Déployer en production**. Un copropriétaire les détient toutes, jusqu’à ce que vous en décochiez. Le propriétaire les détient toujours toutes.
+Un administrateur ne détient pas **Gérer les rôles et permissions**, **Configurer les règles de validation**, **Modifier les réglages de l'espace**, **Gérer les tarifs et règles de facturation**, **Concevoir les documents**, **Gérer les intégrations**, **Gérer la configuration** ni **Déployer vers le côté réel**. Un copropriétaire les détient toutes, jusqu’à ce que vous en décochiez. Le propriétaire les détient toujours toutes.
 
 > **Attention** Dans un nouvel espace, la carte **Utilisateur** est vide. Les six permissions de tous les jours (**Utiliser la messagerie**, **Réserver et utiliser les réservations**, **Voir le calendrier**, **Voir l'annuaire des membres**, **Voir son propre compte et ses factures**, **Voir les documents partagés**) ne sont détenues que par la matrice ou par un rôle. Tant que vous ne les cochez pas, un membre qui arrive ne peut pas ouvrir le plan. La démonstration les montre déjà cochées, ce qui masque ce point. **Mise en place de cet espace** affiche **Ce que les membres peuvent faire** comme **Nécessaire pour une première réservation** tant que la carte **Utilisateur** ne détient pas **Réserver et utiliser les réservations** ; elle ne vérifie pas les cinq autres. Cochez-les pour la carte **Utilisateur**, et pour la carte **Administrateur·rice** si les administrateurs réservent aussi, puis testez avec un second compte.
 
@@ -1879,7 +1879,7 @@ Vous voulez savoir, avant la première facture, ce que vous ne pourrez plus chan
 
 - Un devis et une commande client prennent leur numéro dans leur propre série (QUO-, ORD- par défaut) dès leur création : un brouillon l'affiche déjà, et l'envoi ou la confirmation le garde. Les deux séries sont listées tant que **Devis clients** et **Commandes clients** sont activées.
 - Les numéros ne sont pas gaspillés : un document dont l'émission échoue n'en prend aucun.
-- Les deux états d'un espace, test et production, existent pour que rien de tout cela ne soit essayé pour de vrai ; voir [une répétition sans risque](#une-répétition-sans-risque-dans-un-espace-de-test).
+- Les deux états d'un espace, test et réel, existent pour que rien de tout cela ne soit essayé pour de vrai ; voir [une répétition sans risque](#une-répétition-sans-risque-dans-un-espace-de-test).
 - La référence de paiement d'une facture est faite des lettres et chiffres de son numéro, 21 au plus, et fixée à l'émission : elle est imprimée sur la facture, montrée au membre dans Mes finances et lue par le rapprochement bancaire. Quand le préfixe et le suffixe ne lui laissent pas de place, la série des factures le dit sous son aperçu.
 
 **Voir aussi:** [Le registre des factures](Guide-utilisateur#le-registre-des-factures) · [Devise et fuseau horaire](Guide-utilisateur#devise-et-fuseau-horaire)
@@ -1893,7 +1893,7 @@ Vous répétez une fois toute la routine financière, sans rien risquer de réel
 
 **Étapes**
 
-1. Créez ou ouvrez un espace de test (**Un espace de test**, ou le côté DEV d'une paire liée) ; voir [Espace de test](Guide-utilisateur#à-quoi-sert-un-espace-de-test) et [Environnements](Guide-utilisateur#un-espace-a-deux-côtés).
+1. Créez ou ouvrez un espace de test (**Un espace de test**, ou le côté test d'une paire liée) ; voir [Espace de test](Guide-utilisateur#à-quoi-sert-un-espace-de-test) et [Environnements](Guide-utilisateur#un-espace-a-deux-côtés).
 2. Saisissez l'identité légale, les taux, le tarif et les instructions de paiement tels que vous comptez les utiliser.
 3. Invitez deux ou trois personnes à réserver quelques jours ; ajoutez un service pour l'une d'elles.
 4. Parcourez l'[assistant de clôture du mois](Guide-utilisateur#lassistant-de-clôture) du début à la fin et lisez le PDF de la facture.
@@ -1903,7 +1903,7 @@ Vous répétez une fois toute la routine financière, sans rien risquer de réel
 **Bon à savoir**
 
 - Un espace de test met un filigrane sur chaque document et indique qu'il s'agit d'un test ; rien n'est dû.
-- Déclarer un espace en production retire le filigrane ; les factures déjà émises gardent le leur.
+- Déclarer un espace réel retire le filigrane ; les factures déjà émises gardent le leur.
 - La paire peut tirer la configuration d'un côté vers l'autre, mais les identifiants ne voyagent pas.
 
 **Résultat**
@@ -2756,7 +2756,7 @@ Vous passez de la répétition à l'espace réel, et vous ne le faites pas seul�
 1. Décidez si vous gardez votre espace de test comme côté de répétition ou si vous créez l'espace réel. Si l'espace a deux côtés, déployez du côté test vers le côté réel. Voir [Déployer entre les deux côtés](Guide-utilisateur#déployer-entre-les-deux-côtés).
 2. Si vous créez plutôt l'espace réel, refaites ce qui a marché : même pays, même devise et même fuseau horaire, même plan, mêmes règles, mêmes tarifs et mêmes rôles. Un modèle, un transfert de configuration ou un déploiement entre les deux côtés en reprend l'essentiel. Voir [Export, import et configuration](Guide-utilisateur#exporter-lespace-xml).
 3. Saisissez de nouveau votre identité légale dans l'espace réel. Un modèle ne la reprend jamais ; un déploiement entre les deux côtés, si, mais jamais les identifiants. Vérifiez-la dans tous les cas.
-4. Déclarez l'espace en production seulement quand les factures qui en sortent sont réellement dues. Voir [Entrer du côté réel ou du côté test](Guide-utilisateur#entrer-côté-réel-ou-côté-test).
+4. Déclarez l'espace réel seulement quand les factures qui en sortent sont réellement dues. Voir [Entrer du côté réel ou du côté test](Guide-utilisateur#entrer-côté-réel-ou-côté-test).
 5. Invitez cinq personnes, pas cinquante. Voir [Le message d'invitation](Guide-utilisateur#message-dinvitation).
 6. Regardez leurs premières réservations. Ouvrez [Réserver](https://fdittgen-png.github.io/deskilo/#/reserve) et lisez ce que la carte **Premiers pas** demande encore.
 7. Après une semaine, faites le bilan : quelle question ont-elles posée, quelle règle les a surprises, quel réglage voulez-vous maintenant changer.
@@ -2848,7 +2848,7 @@ Toute la mise en place sur une page. *Réversible* vous dit si vous pouvez chang
 | 10. Message d'invitation | Réglages de l'espace | 10 minutes | Oui |
 | 11. Test des notifications | Messages, demandes | 20 minutes | Oui |
 | 12. Facture d'essai du côté test | Facturation | 1 heure | Du côté test uniquement |
-| 13. Espace réel ou déploiement | [Moi](https://fdittgen-png.github.io/deskilo/#/me) | 1 heure | Attention : la production signifie que les factures sont dues |
+| 13. Espace réel ou déploiement | [Moi](https://fdittgen-png.github.io/deskilo/#/me) | 1 heure | Attention : réel signifie que les factures sont dues |
 | 14. Inviter les cinq premières personnes | Réglages de l'espace | 10 minutes | Oui |
 
 **Voir aussi:** [L'ordre à suivre](#lordre-à-suivre)

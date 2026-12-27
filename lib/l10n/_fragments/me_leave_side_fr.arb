@@ -1,12 +1,4 @@
 {
-  "meLeaveSide": "Quitter {side}",
-  "@meLeaveSide": {
-    "placeholders": {
-      "side": {
-        "type": "String"
-      }
-    }
-  },
   "meLeavePlace": "{sides, plural, =0{Quitter {name}} one{Quitter ce lieu} other{Quitter {name}}}",
   "@meLeavePlace": {
     "placeholders": {

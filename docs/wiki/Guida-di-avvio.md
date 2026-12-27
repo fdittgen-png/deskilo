@@ -352,7 +352,7 @@ Vuole sapere su quali scelte rallentare. La maggior parte delle impostazioni si 
 | Paese, valuta, fuso orario | Gli importi sono memorizzati come numeri, senza conversione. Quando lo spazio ha emesso un documento o registrato denaro, il server rifiuta qualsiasi cambio di valuta o paese. Il fuso orario non è mai bloccato, ma ogni giorno si conta in esso. | Li scelga bene il primo giorno; veda [Costruire il luogo](#costruire-il-luogo). |
 | Sostituzione della planimetria | L’importazione di una pianta viene rifiutata quando esistono prenotazioni. | Modifichi piani e sale uno per uno nell’editor. |
 | ID dello spazio | È ciò che i membri digitano e ciò a cui puntano i codici QR stampati. Può cambiarlo (da 4 a 20 lettere o cifre) con **Cambia l'ID dello spazio**, ma il vecchio ID smette subito di funzionare. | Scelga un ID breve e facile da ricordare prima di stampare qualsiasi cosa; se deve, lo cambi presto. |
-| Prova o reale | Uno spazio reale emette fatture dovute; i documenti di sviluppo portano una filigrana. | Cominci in uno spazio di prova, poi rilasci quando è pronto. |
+| Prova o reale | Uno spazio reale emette fatture dovute; i documenti di prova portano una filigrana. | Cominci in uno spazio di prova, poi rilasci quando è pronto. |
 | Una regola che richiede più validatori di quanti ne abbia | Le richieste restano in attesa per sempre. | Conti i suoi validatori prima di richiederne due. |
 
 **Da sapere**
@@ -381,7 +381,7 @@ Vuole sapere a chi rivolgersi per che cosa. Possono essere coinvolte tre persone
 - Gli amministratori agiscono nei limiti dei permessi che il proprietario ha dato loro nella [matrice dei ruoli](Guida-utente#la-matrice-dei-ruoli).
 - Se una sezione dice **L’operatore del server**, l’app non può farlo dalla sua schermata.
 
-**Vedi anche:** [Decidere chi può fare che cosa](Guida-utente#la-matrice-dei-ruoli) · [Permessi di rilascio](Guida-utente#chi-può-distribuire-ed-entrare-in-produzione)
+**Vedi anche:** [Decidere chi può fare che cosa](Guida-utente#la-matrice-dei-ruoli) · [Permessi di rilascio](Guida-utente#chi-può-distribuire-ed-entrare-nel-lato-reale)
 
 <!-- anchor: setup.place.overview -->
 ## Costruire il luogo
@@ -519,7 +519,7 @@ Vuole che lo spazio sia chiuso nei giorni festivi, senza che nessuno li prenoti 
 
 Vuole una prova che lo spazio sia pronto, prima di invitare qualcuno. Lo dicono due schede.
 
-<p><img src="images/setup-place-get-started--card.it.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/setup-place-get-started--card.it.b7202cc01.jpg" width="280"></p>
 
 **Passaggi**
 
@@ -878,7 +878,7 @@ Poi riceva una consegna, sposti merce su uno scaffale e ne faccia uscire una: la
 - Un’azienda che ha attivato il magazzino ma non ha ancora né posizione né articolo vede **Aggiungi la sua prima posizione** e **Aggiungi il suo primo articolo** nella pagina Magazzino.
 - Disattivare una funzione non cancella nulla: ciò che è stato registrato resta e si può rileggere.
 - Provi prima nella demo, dove il negozio tiene già un magazzino. Veda [Disattivare non cancella nulla](#disattivare-non-cancella-nulla).
-- **Ordini con aziende collegate.** Quando un Suo cliente o fornitore è un’azienda collegata, preventivi e ordini vanno e vengono senza essere scritti due volte. Entrambe le aziende attivano **Ordini con aziende collegate**. Al venditore serve anche **Ordini clienti**, e **Preventivi ai clienti** per i preventivi; all’acquirente **Acquisti** e **Ordinare ai fornitori**. Può rispondere chi può scrivere l’ordine. Veda [Ordini con aziende collegate](Guida-utente#ordini-con-aziende-collegate).
+- **Ordini con aziende collegate.** Quando un Suo cliente o fornitore è un’azienda collegata, preventivi e ordini vanno e vengono senza essere scritti due volte. Entrambe le aziende attivano **Ordini con aziende collegate**. Al venditore serve anche **Ordini clienti**, e **Preventivi ai clienti** per i preventivi; all’acquirente **Acquisti** e **Ordinare ai fornitori**. Può rispondere chi può scrivere l’ordine. Veda [Ordini con aziende collegate](Guida-utente#ordini-con-aziende-collegate). Ciò che una parte modifica o annulla in seguito arriva all’altra, che risponde: veda [Quando cambia un ordine condiviso](Guida-utente#quando-cambia-un-ordine-condiviso).
 
 **Vedi anche:** [L’ordine in cui attivare le funzioni](#lordine-in-cui-attivare-le-cose) · [Funzioni che ne richiedono altre](#funzionalità-che-ne-richiedono-altre)
 
@@ -1212,9 +1212,9 @@ Vuole che ogni ruolo detenga ciò che gli serve e nient’altro. È il principio
 | La cassa | **Organizzare le casse**, **Modificare un prezzo alla cassa**, **Approvare uno sconto oltre il limite alla cassa** |
 | Lezioni | **Vedere gli elenchi dei partecipanti delle lezioni**, **Registrare le presenze alle lezioni** |
 | Documenti e dati | **Gestire la libreria dei documenti**, **Consultare i dati dello spazio** |
-| I due lati di uno spazio | **Distribuire in sviluppo**, **Entrare nello spazio di produzione** |
+| I due lati di uno spazio | **Distribuire nel lato di prova**, **Entrare nello spazio reale** |
 
-Un amministratore non detiene **Gestire ruoli e permessi**, **Configurare le regole di convalida**, **Modificare le impostazioni dello spazio**, **Gestire tariffe e regole di fatturazione**, **Progettare i documenti**, **Gestire le integrazioni**, **Gestire la configurazione** né **Distribuire in produzione**. Un comproprietario li detiene tutti finché Lei non ne toglie qualcuno. Il proprietario li detiene sempre tutti.
+Un amministratore non detiene **Gestire ruoli e permessi**, **Configurare le regole di convalida**, **Modificare le impostazioni dello spazio**, **Gestire tariffe e regole di fatturazione**, **Progettare i documenti**, **Gestire le integrazioni**, **Gestire la configurazione** né **Distribuire nel lato reale**. Un comproprietario li detiene tutti finché Lei non ne toglie qualcuno. Il proprietario li detiene sempre tutti.
 
 > **Attenzione** In un nuovo spazio la scheda **Utente** è vuota. I sei permessi quotidiani (**Usare la messaggistica**, **Prenotare e usare le prenotazioni**, **Vedere il calendario**, **Vedere l'elenco dei membri**, **Vedere il proprio conto e le proprie fatture**, **Vedere i documenti condivisi**) si detengono solo tramite la matrice o un ruolo. Finché non li spunta, un membro che entra non può aprire la planimetria. La demo li mostra già spuntati, e questo lo nasconde. **Configurazione di questo spazio** mostra **Cosa possono fare i membri** come **Necessario per una prima prenotazione** finché la scheda **Utente** non possiede **Prenotare e usare le prenotazioni**; gli altri cinque non li controlla. Li spunti per la scheda **Utente** e, se anche gli amministratori prenotano, per la scheda **Amministratore**, poi provi con un secondo account.
 
@@ -1879,7 +1879,7 @@ Vuole sapere, prima della prima fattura, che cosa non potrà più cambiare in se
 
 - Un preventivo e un ordine cliente prendono il numero dalla propria serie (QUO-, ORD- per impostazione) al momento della creazione: una bozza lo mostra già, e l'invio o la conferma lo mantengono. Le due serie compaiono finché **Preventivi ai clienti** e **Ordini clienti** sono attivi.
 - I numeri non si sprecano: un documento la cui emissione fallisce non ne consuma alcuno.
-- I due stati di uno spazio, prova e produzione, esistono perché nulla di tutto questo venga provato per davvero; vedi [una prova sicura](#una-prova-sicura-in-uno-spazio-di-prova).
+- I due stati di uno spazio, prova e reale, esistono perché nulla di tutto questo venga provato per davvero; vedi [una prova sicura](#una-prova-sicura-in-uno-spazio-di-prova).
 - Il riferimento di pagamento di una fattura è formato dalle lettere e cifre del suo numero, al massimo 21, ed è fissato all'emissione: è stampato sulla fattura, il membro lo vede in Le mie finanze e la riconciliazione bancaria lo legge. Quando prefisso e suffisso non gli lasciano spazio, la serie delle fatture lo dice sotto la sua anteprima.
 
 **Vedi anche:** [Il registro fatture](Guida-utente#il-registro-fatture) · [Valuta e fuso orario](Guida-utente#valuta-e-fuso-orario)
@@ -1893,7 +1893,7 @@ Prova una volta l'intera routine economica, senza nulla di reale in gioco.
 
 **Passaggi**
 
-1. Crei o apra uno spazio di prova (**Uno spazio di prova**, oppure il lato DEV di una coppia collegata); vedi [Spazio di prova](Guida-utente#a-che-cosa-serve-uno-spazio-di-prova) e [Ambienti](Guida-utente#uno-spazio-ha-due-lati).
+1. Crei o apra uno spazio di prova (**Uno spazio di prova**, oppure il lato di prova di una coppia collegata); vedi [Spazio di prova](Guida-utente#a-che-cosa-serve-uno-spazio-di-prova) e [Ambienti](Guida-utente#uno-spazio-ha-due-lati).
 2. Inserisca l'identità legale, le aliquote, la tariffa e le istruzioni di pagamento come intende gestirle.
 3. Inviti due o tre persone a prenotare qualche giorno; aggiunga un servizio per una di loro.
 4. Esegua l'[assistente di chiusura mensile](Guida-utente#lassistente-di-chiusura-mensile) dall'inizio alla fine e legga il PDF della fattura.
@@ -1903,7 +1903,7 @@ Prova una volta l'intera routine economica, senza nulla di reale in gioco.
 **Da sapere**
 
 - Uno spazio di prova mette una filigrana su ogni documento e dichiara di essere una prova; nulla è dovuto.
-- Dichiarare uno spazio in produzione toglie la filigrana; le fatture già emesse conservano la propria.
+- Dichiarare reale uno spazio toglie la filigrana; le fatture già emesse conservano la propria.
 - La coppia può trasferire la configurazione da un lato all'altro, ma le credenziali non viaggiano.
 
 **Risultato**
@@ -2756,7 +2756,7 @@ Passa dalla prova allo spazio reale e non lo fa da solo: cinque persone Lei invi
 1. Decida se mantenere il Suo spazio di prova come lato di prova oppure creare lo spazio reale. Se lo spazio ha due lati, distribuisca dal lato di prova a quello reale. Vedi [Distribuire tra i due lati](Guida-utente#distribuire-tra-i-due-lati).
 2. Se crea invece lo spazio reale, ripeta ciò che ha funzionato: stesso paese, stessa valuta e stesso fuso orario, stessa planimetria, stesse regole, tariffe e ruoli. Un modello, un trasferimento di configurazione o una distribuzione tra i due lati porta con sé la maggior parte di tutto ciò. Vedi [Esportazione, importazione e configurazione](Guida-utente#esportare-lo-spazio-xml).
 3. Inserisca di nuovo la Sua identità legale nello spazio reale. Un modello non la porta mai con sé; una distribuzione tra i due lati sì, ma mai le credenziali. La controlli in ogni caso.
-4. Dichiari lo spazio in produzione solo quando le fatture che ne escono sono davvero dovute. Vedi [Entrare nel lato reale o nel lato di prova](Guida-utente#entrare-nel-lato-reale-o-in-quello-di-prova).
+4. Dichiari reale lo spazio solo quando le fatture che ne escono sono davvero dovute. Vedi [Entrare nel lato reale o nel lato di prova](Guida-utente#entrare-nel-lato-reale-o-in-quello-di-prova).
 5. Inviti cinque persone, non cinquanta. Vedi [Il messaggio di invito](Guida-utente#messaggio-dinvito).
 6. Osservi le loro prime prenotazioni. Apra [Prenota](https://fdittgen-png.github.io/deskilo/#/reserve) e legga che cosa la scheda **Primi passi** chiede ancora.
 7. Dopo una settimana, faccia il bilancio: quale domanda hanno posto, quale regola li ha sorpresi, quale impostazione vuole ora cambiare.
@@ -2848,7 +2848,7 @@ L'intera configurazione su una pagina. *Reversibile* Le dice se può cambiare id
 | 10. Messaggio di invito | Impostazioni dello spazio | 10 minuti | Sì |
 | 11. Prova delle notifiche | Messaggi, richieste | 20 minuti | Sì |
 | 12. Fattura di prova sul lato di prova | Fatturazione | 1 ora | Solo il lato di prova |
-| 13. Spazio reale o distribuzione | [Io](https://fdittgen-png.github.io/deskilo/#/me) | 1 ora | Attenzione: la produzione significa che le fatture sono dovute |
+| 13. Spazio reale o distribuzione | [Io](https://fdittgen-png.github.io/deskilo/#/me) | 1 ora | Attenzione: reale significa che le fatture sono dovute |
 | 14. Invitare i primi cinque | Impostazioni dello spazio | 10 minuti | Sì |
 
 **Vedi anche:** [La sequenza da seguire](#la-sequenza-da-seguire)

@@ -1689,7 +1689,7 @@ Sie möchten, dass die App Ihre Farbe trägt. Wählen Sie eine, und die App leit
 
 - Die App wahrt ihren eigenen Kontrast. Wäre eine Farbe irgendwo unlesbar, wird sie abgelehnt, und der Bildschirm nennt das Paar.
 - Unter **Raumfarben** können Sie bis zu acht eigene Farben für die Räume auf dem Plan hinzufügen.
-- Das DesKilo-Zeichen, die Farben der Platzzustände und das Banner der Produktivumgebung werden nie umgestaltet.
+- Das DesKilo-Zeichen, die Farben der Platzzustände und das Band, das sagt, ob ein Space echt oder ein Test ist, werden nie umgestaltet.
 
 **Siehe auch:** [Muster](help:user.workspace.settings.pattern) · [Symbol und Emblem](help:user.workspace.settings.branding)
 

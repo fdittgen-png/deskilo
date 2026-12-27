@@ -23,15 +23,35 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../../../core/time/clock.dart';
+import '../../../core/trace/trace_logger.dart';
 import '../domain/attention.dart';
 import '../domain/workspace_feature.dart';
 import 'attention_changes.dart';
 import 'attention_sources.dart';
+import 'waiting_figures.dart';
 import 'workspace_providers.dart';
 
 part 'attention_providers.g.dart';
 
-/// Everything waiting on this person, in the order they should meet it.
+/// The end of the frame that is being drawn, so that what the page on it reads is on its way first. lib/app gives the app's
+/// frames; without them there is nothing to wait for.
+final pageDrawnProvider = Provider<Future<void> Function()>((ref) => () async {});
+
+/// Ends once the page of the open business has sent its own reads: they start while it is drawn, so one frame after the
+/// business is known. It waits for no answer, so a slow read of the page holds nothing back. Kept while the list is held: only
+/// an opening and a change of business wait, a list made again does not.
+final _afterThePageProvider = FutureProvider.autoDispose<void>((ref) async {
+  final drawn = ref.watch(pageDrawnProvider);
+  try {
+    await ref.watch(currentWorkspaceProvider.selectAsync((w) => w?.id));
+  } on Object catch (e, st) {
+    // the sources say themselves that they could not be read
+    TraceLogger.instance.log(TraceLevel.debug, 'workspace', 'attention: no business to wait for', error: e, stackTrace: st);
+  }
+  await drawn();
+}, retry: (_, _) => null, name: '_afterThePageProvider');
+
+/// Everything waiting on this person, in the order they should meet it. The page's own reads go out before it asks.
 ///
 /// Read by the attention screen and the Overview. Every source the person
 /// may see is asked at once; a source that fails gives one row naming it
@@ -43,6 +63,8 @@ Future<List<Attention>> attention(Ref ref) async {
   // Who sees what, read before the first await.
   final features = ref.watch(enabledFeaturesSyncProvider);
   final held = ref.watch(myPermissionsProvider);
+  await ref.watch(_afterThePageProvider.future);
+  if (!ref.mounted) return const [];
   final answers = await Future.wait([
     for (final source in sources)
       readAttentionSource(ref, source, features, held),
@@ -58,22 +80,27 @@ Future<List<Attention>> attention(Ref ref) async {
 }
 
 /// What a page shows of [attentionProvider]: its answer, except while another
-/// business has just been opened.
+/// business has just been opened or another account has signed in.
 ///
 /// The list keeps its last lines while it is read again, which is right for
 /// the same business and wrong for another one: the names and the amounts of
-/// the business before would stand under the new one's name. So from a change
-/// of business until the list answers, the pages have no line to show.
+/// the business before would stand under the new one's name, and what one person
+/// may see before the next. So from a change of business or of account until the
+/// list answers, the pages have no line to show.
 @riverpod
 class ShownAttention extends _$ShownAttention {
   /// The business the shown lines are of.
   String? _business;
 
-  /// Whether the new business's own answer is still awaited.
+  /// Whether the own answer of the new business or account is still awaited.
   bool _waits = false;
 
   @override
   AsyncValue<List<Attention>> build() {
+    onAccountChange(ref, () {
+      _waits = true;
+      ref.invalidateSelf();
+    });
     final business = ref.watch(
       currentWorkspaceProvider.select((w) => w.value?.id),
     );
@@ -99,7 +126,7 @@ final _answersOf = FutureProvider.autoDispose
         for (final source in sources)
           readAttentionSource(ref, source, features, held),
       ]);
-    });
+    }, name: '_answersOf');
 
 /// The number on the menu entry of What needs you: the lines of work the
 /// list has, the number its page's summary says.
@@ -116,8 +143,8 @@ final _answersOf = FutureProvider.autoDispose
 ///   [menuCountQuiet] has passed without another and never twice within
 ///   [menuCountRest]; every [menuCountUnheard] such a reading takes along the
 ///   sources that no change reports on;
-/// - starts over, at once, when the business, the features or the
-///   permissions that decide which sources open change.
+/// - starts over, at once, when the business, the account, the features or
+///   the permissions that decide which sources open change.
 /// Between those, it keeps its last value.
 @Riverpod(keepAlive: true)
 class AttentionMenuCount extends _$AttentionMenuCount {
@@ -171,6 +198,10 @@ class AttentionMenuCount extends _$AttentionMenuCount {
       currentWorkspaceProvider.select((w) => w.value?.id),
     );
     ref.onDispose(_startOver);
+    onAccountChange(ref, () {
+      _countedFor = null;
+      ref.invalidateSelf();
+    });
     final shown = business == _countedFor ? stateOrNull ?? 0 : 0;
     if (business != _countedFor || !surfaceOn) _lines = const [];
     _countedFor = business;
@@ -346,8 +377,13 @@ class AttentionMenuCount extends _$AttentionMenuCount {
 }
 
 /// Reads again the part a [line] of [AttentionAction.retryRead] names: the
-/// providers its source reads, then the list. What the retry row's tap does.
+/// figure of its source and the providers it reads, then the list. What the retry
+/// row's tap does; the other sources keep what they answered.
 void retryAttention(WidgetRef ref, Attention line) {
+  final workspaceId = ref.read(currentWorkspaceProvider).value?.id;
+  if (workspaceId != null) {
+    ref.invalidate(waitingFigureProvider((workspaceId: workspaceId, source: line.subject)));
+  }
   for (final source in ref.read(attentionSourcesProvider)) {
     if (source.id != line.subject) continue;
     for (final read in source.reads) {

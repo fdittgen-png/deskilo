@@ -191,6 +191,15 @@ class _PlanHead extends StatelessWidget {
                     ),
                   ),
                 ),
+            for (final mark in sight.marks)
+              PositionedDirectional(
+                start: x(mark.day) + (extent - line) / 2,
+                bottom: 0,
+                child: Tooltip(
+                  message: mark.title,
+                  child: CustomPaint(size: Size.square(line), painter: Diamond(color: scheme.tertiary)),
+                ),
+              ),
             if (sight.deadline case final deadline?)
               PositionedDirectional(
                 start: x(deadline + 1) - 2,

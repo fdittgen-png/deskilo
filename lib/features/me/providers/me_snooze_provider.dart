@@ -43,7 +43,7 @@ class _PrefsMeSnoozeStore implements MeSnoozeStore {
 final meSnoozeStoreProvider = Provider<MeSnoozeStore>((ref) => const _PrefsMeSnoozeStore());
 
 /// The item keys hidden from Today right now, each with the instant it shows again.
-final meSnoozeProvider = AsyncNotifierProvider<_MeSnoozeNotifier, Map<String, String>>(_MeSnoozeNotifier.new);
+final meSnoozeProvider = AsyncNotifierProvider<_MeSnoozeNotifier, Map<String, String>>(_MeSnoozeNotifier.new, name: 'meSnoozeProvider');
 
 class _MeSnoozeNotifier extends AsyncNotifier<Map<String, String>> {
   @override

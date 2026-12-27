@@ -1,0 +1,6 @@
+# restates project_work_v1 from its snapshot (supabase/schema/functions, pg_get_functiondef of the replayed schema), which
+# carries every patch and 1420's body; against that body the change is the milestone that add and convert name, whether hours
+# under a price are billable, the operations milestones and set_milestone, the line of a milestone that remove leaves alone, and
+# the milestones that wait for acceptance when a project is closed. Every pgTAP file that calls it ran on this body; 1438
+# reads every branch that changed.
+project_work_v1@1438

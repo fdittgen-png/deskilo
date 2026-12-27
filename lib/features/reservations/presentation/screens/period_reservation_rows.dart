@@ -21,12 +21,17 @@ typedef PeriodAsk = ({String from, String to, String? level});
 /// The bookings of [PeriodAsk] with the names and places their rows show, read as one.
 final periodRowsProvider = FutureProvider.autoDispose.family<List<PeriodRow>, PeriodAsk>((ref, ask) async {
   final level = ask.level;
-  final bookings = level == null
-      ? await ref.watch(periodReservationsProvider(ask.from, ask.to).future)
-      : await ref.watch(levelPeriodReservationsProvider(ask.from, ask.to, level).future);
-  final names = await ref.watch(memberNamesProvider.future);
-  final places = await ref.watch(bookingTargetNamesProvider.future);
-  final seats = await ref.watch(periodPlaceSeatsProvider.future);
+  final namesRead = ref.watch(memberNamesProvider.future);
+  final placesRead = ref.watch(bookingTargetNamesProvider.future);
+  final seatsRead = ref.watch(periodPlaceSeatsProvider.future);
+  final bookings = await ref.watch(
+    level == null
+        ? periodReservationsProvider(ask.from, ask.to).future
+        : levelPeriodReservationsProvider(ask.from, ask.to, level).future,
+  );
+  final names = await namesRead;
+  final places = await placesRead;
+  final seats = await seatsRead;
   return [
     for (final r in bookings)
       (
@@ -36,4 +41,4 @@ final periodRowsProvider = FutureProvider.autoDispose.family<List<PeriodRow>, Pe
         seat: seats[r.seatId],
       ),
   ];
-});
+}, name: 'periodRowsProvider');

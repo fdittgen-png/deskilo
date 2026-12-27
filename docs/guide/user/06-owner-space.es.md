@@ -1689,7 +1689,7 @@ Usted quiere que la app vista su color. Elija uno y la app deriva de él sus tem
 
 - La app mantiene su propio contraste. Si un color fuera ilegible en algún sitio, se rechaza y la pantalla nombra la pareja de colores.
 - En **Colores de las salas** puede añadir hasta ocho colores propios para las salas del plano.
-- La marca DesKilo, los colores de los estados de los asientos y el banner de producción nunca se modifican.
+- La marca DesKilo, los colores de los estados de los asientos y la franja que dice si un espacio es real o de prueba nunca se modifican.
 
 **Véase también:** [Motivo](help:user.workspace.settings.pattern) · [Símbolo y emblema](help:user.workspace.settings.branding)
 

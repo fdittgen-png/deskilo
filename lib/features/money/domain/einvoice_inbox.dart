@@ -52,6 +52,9 @@ enum InboxCheck {
   static InboxCheck of(String word) => values.firstWhere((v) => v.wire == word, orElse: () => unknown);
 }
 
+/// Whether [documentType] is a credit note's (UNTDID 381 or 384), not an invoice's.
+bool isCreditNoteType(String documentType) => documentType == '381' || documentType == '384';
+
 /// One supplier invoice in the inbox (`einvoice_inbox`, 0415), without the
 /// XML — the bytes stay on the server.
 class InboxDocument {
@@ -147,7 +150,7 @@ class InboxDocument {
   final Set<InboxOrigin> origins;
 
   /// A credit note (UNTDID 381 or 384), not an invoice.
-  bool get isCreditNote => documentType == '381' || documentType == '384';
+  bool get isCreditNote => isCreditNoteType(documentType);
 
   /// This document with what changed; every other fact kept.
   InboxDocument copyWith({

@@ -24,6 +24,7 @@ class SupabasePartyLinkRepository implements PartyLinkRepository {
     revokedAt: r.dateTimeOrNull('revoked_at'),
     business: r.stringOr('business'),
     hoursShared: r.boolOr('hours_shared', fallback: false),
+    autoAccept: LinkAutoAccept.of(r),
   );
 
   static AskedPartyLink _askedOf(JsonReader r) => AskedPartyLink(

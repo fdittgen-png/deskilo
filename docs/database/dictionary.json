@@ -3,14 +3,14 @@
         "counts": {
             "enums": 0,
             "views": 0,
-            "tables": 479,
-            "columns": 7757,
+            "tables": 482,
+            "columns": 7799,
             "domains": 0,
             "partitions": 0,
-            "foreignKeys": 1339
+            "foreignKeys": 1343
         },
         "source": "PostgreSQL catalogues (pg_class, pg_attribute, pg_constraint, pg_index, pg_inherits, pg_type) of the migration replay",
-        "checksum": "8cfd8d3f6918719b61865756ab3fd19c9bba7b249947bd213e7a4ce746130db3",
+        "checksum": "679843a216da9a62bfd6a6cf54788c966d467a7f449e9b33444d8d7079a13823",
         "excluded": [
             "pg_catalog",
             "information_schema",
@@ -19,7 +19,7 @@
             "managed platform schemas (auth, storage, realtime, ...): version-qualified, not application migrations",
             "row values, function bodies, view definitions"
         ],
-        "schemaMarker": 1428,
+        "schemaMarker": 1435,
         "postgresMajor": 17,
         "applicationSchema": "public"
     },
@@ -12133,6 +12133,13 @@
             ],
             "indexes": [
                 {
+                    "name": "billing_parties_compared_idx",
+                    "valid": true,
+                    "unique": false,
+                    "primary": false,
+                    "definition": "CREATE INDEX billing_parties_compared_idx ON public.billing_parties USING gin (person_compared_keys(first_name, last_name, company, vat_id, legal_id, email, phone, postal_code, country_code))"
+                },
+                {
                     "name": "billing_parties_pkey",
                     "valid": true,
                     "unique": true,
@@ -13309,6 +13316,459 @@
                     "validated": true,
                     "deferrable": false,
                     "definition": "UNIQUE (workspace_id, request_id)"
+                },
+                {
+                    "name": "system_columns_order",
+                    "type": "check",
+                    "columns": [
+                        "modified_datetime",
+                        "created_datetime"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((modified_datetime >= created_datetime))"
+                },
+                {
+                    "name": "system_company_present",
+                    "type": "check",
+                    "columns": [
+                        "company_id"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((company_id IS NOT NULL))"
+                }
+            ]
+        },
+        {
+            "kind": "table",
+            "name": "billing_refusals",
+            "schema": "public",
+            "columns": [
+                {
+                    "name": "id",
+                    "type": "uuid",
+                    "default": "gen_random_uuid()",
+                    "notNull": true,
+                    "position": 1
+                },
+                {
+                    "name": "workspace_id",
+                    "type": "uuid",
+                    "notNull": true,
+                    "position": 2
+                },
+                {
+                    "name": "member_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 3
+                },
+                {
+                    "name": "kind",
+                    "type": "text",
+                    "notNull": true,
+                    "position": 4
+                },
+                {
+                    "name": "subject_id",
+                    "type": "uuid",
+                    "notNull": true,
+                    "position": 5
+                },
+                {
+                    "name": "period",
+                    "type": "text",
+                    "notNull": true,
+                    "position": 6
+                },
+                {
+                    "name": "code",
+                    "type": "text",
+                    "notNull": true,
+                    "position": 7
+                },
+                {
+                    "name": "detail",
+                    "type": "text",
+                    "default": "''::text",
+                    "notNull": true,
+                    "position": 8
+                },
+                {
+                    "name": "first_at",
+                    "type": "timestamp with time zone",
+                    "default": "clock_timestamp()",
+                    "notNull": true,
+                    "position": 9
+                },
+                {
+                    "name": "last_at",
+                    "type": "timestamp with time zone",
+                    "default": "clock_timestamp()",
+                    "notNull": true,
+                    "position": 10
+                },
+                {
+                    "name": "created_datetime",
+                    "type": "timestamp with time zone",
+                    "default": "now()",
+                    "notNull": true,
+                    "position": 11
+                },
+                {
+                    "name": "modified_datetime",
+                    "type": "timestamp with time zone",
+                    "default": "now()",
+                    "notNull": true,
+                    "position": 12
+                },
+                {
+                    "name": "company_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 13
+                },
+                {
+                    "name": "site_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 14
+                },
+                {
+                    "name": "created_by_user",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 15
+                },
+                {
+                    "name": "modified_by_user",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 16
+                }
+            ],
+            "comment": "What a run could not make by itself, one row per customer, month and kind, with the code of the reason and the first and last time it was tried. The row goes when it is made, when its time is over, and with the person it is about.",
+            "indexes": [
+                {
+                    "name": "billing_refusals_member",
+                    "valid": true,
+                    "unique": false,
+                    "primary": false,
+                    "definition": "CREATE INDEX billing_refusals_member ON public.billing_refusals USING btree (member_id)"
+                },
+                {
+                    "name": "billing_refusals_once",
+                    "valid": true,
+                    "unique": true,
+                    "primary": false,
+                    "definition": "CREATE UNIQUE INDEX billing_refusals_once ON public.billing_refusals USING btree (workspace_id, kind, subject_id, period)"
+                },
+                {
+                    "name": "billing_refusals_pkey",
+                    "valid": true,
+                    "unique": true,
+                    "primary": true,
+                    "definition": "CREATE UNIQUE INDEX billing_refusals_pkey ON public.billing_refusals USING btree (id)"
+                }
+            ],
+            "constraints": [
+                {
+                    "name": "billing_refusals_detail_check",
+                    "type": "check",
+                    "columns": [
+                        "detail"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((char_length(detail) <= 500))"
+                },
+                {
+                    "name": "billing_refusals_kind_check",
+                    "type": "check",
+                    "columns": [
+                        "kind"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((kind = ANY (ARRAY['invoice_run'::text, 'subscription'::text, 'usage'::text, 'studio_subscription'::text, 'room_hire'::text, 'expense_schedule'::text])))"
+                },
+                {
+                    "name": "billing_refusals_member_id_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "member_id"
+                    ],
+                    "onDelete": "CASCADE",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (member_id) REFERENCES members(id) ON DELETE CASCADE",
+                    "references": {
+                        "table": "members",
+                        "schema": "public",
+                        "columns": [
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
+                },
+                {
+                    "name": "billing_refusals_once",
+                    "type": "unique",
+                    "columns": [
+                        "workspace_id",
+                        "kind",
+                        "subject_id",
+                        "period"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "UNIQUE (workspace_id, kind, subject_id, period)"
+                },
+                {
+                    "name": "billing_refusals_period_check",
+                    "type": "check",
+                    "columns": [
+                        "period"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((period ~ '^[0-9]{4}-[0-9]{2}$'::text))"
+                },
+                {
+                    "name": "billing_refusals_pkey",
+                    "type": "primary key",
+                    "columns": [
+                        "id"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "PRIMARY KEY (id)"
+                },
+                {
+                    "name": "billing_refusals_workspace_id_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "workspace_id"
+                    ],
+                    "onDelete": "CASCADE",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE",
+                    "references": {
+                        "table": "workspaces",
+                        "schema": "public",
+                        "columns": [
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
+                },
+                {
+                    "name": "system_columns_order",
+                    "type": "check",
+                    "columns": [
+                        "modified_datetime",
+                        "created_datetime"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((modified_datetime >= created_datetime))"
+                },
+                {
+                    "name": "system_company_present",
+                    "type": "check",
+                    "columns": [
+                        "company_id"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((company_id IS NOT NULL))"
+                }
+            ]
+        },
+        {
+            "kind": "table",
+            "name": "billing_runs",
+            "schema": "public",
+            "columns": [
+                {
+                    "name": "workspace_id",
+                    "type": "uuid",
+                    "notNull": true,
+                    "position": 1
+                },
+                {
+                    "name": "looked_through",
+                    "type": "date",
+                    "notNull": true,
+                    "position": 2
+                },
+                {
+                    "name": "started_on",
+                    "type": "date",
+                    "notNull": true,
+                    "position": 3
+                },
+                {
+                    "name": "advance_days",
+                    "type": "integer",
+                    "notNull": true,
+                    "position": 4
+                },
+                {
+                    "name": "ran_at",
+                    "type": "timestamp with time zone",
+                    "notNull": false,
+                    "position": 5
+                },
+                {
+                    "name": "issued",
+                    "type": "integer",
+                    "default": "0",
+                    "notNull": true,
+                    "position": 6
+                },
+                {
+                    "name": "not_issued",
+                    "type": "integer",
+                    "default": "0",
+                    "notNull": true,
+                    "position": 7
+                },
+                {
+                    "name": "created_datetime",
+                    "type": "timestamp with time zone",
+                    "default": "now()",
+                    "notNull": true,
+                    "position": 8
+                },
+                {
+                    "name": "modified_datetime",
+                    "type": "timestamp with time zone",
+                    "default": "now()",
+                    "notNull": true,
+                    "position": 9
+                },
+                {
+                    "name": "company_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 10
+                },
+                {
+                    "name": "site_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 11
+                },
+                {
+                    "name": "created_by_user",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 12
+                },
+                {
+                    "name": "modified_by_user",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 13
+                }
+            ],
+            "comment": "One row per business: the day through which the run that issues invoices by itself has looked, when it ran last, and how many invoices it issued and could not issue that day.",
+            "indexes": [
+                {
+                    "name": "billing_runs_pkey",
+                    "valid": true,
+                    "unique": true,
+                    "primary": true,
+                    "definition": "CREATE UNIQUE INDEX billing_runs_pkey ON public.billing_runs USING btree (workspace_id)"
+                }
+            ],
+            "constraints": [
+                {
+                    "name": "billing_runs_advance_days_check",
+                    "type": "check",
+                    "columns": [
+                        "advance_days"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK (((advance_days >= 0) AND (advance_days <= 28)))"
+                },
+                {
+                    "name": "billing_runs_issued_check",
+                    "type": "check",
+                    "columns": [
+                        "issued"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((issued >= 0))"
+                },
+                {
+                    "name": "billing_runs_not_issued_check",
+                    "type": "check",
+                    "columns": [
+                        "not_issued"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((not_issued >= 0))"
+                },
+                {
+                    "name": "billing_runs_pkey",
+                    "type": "primary key",
+                    "columns": [
+                        "workspace_id"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "PRIMARY KEY (workspace_id)"
+                },
+                {
+                    "name": "billing_runs_workspace_id_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "workspace_id"
+                    ],
+                    "onDelete": "CASCADE",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE",
+                    "references": {
+                        "table": "workspaces",
+                        "schema": "public",
+                        "columns": [
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
                 },
                 {
                     "name": "system_columns_order",
@@ -18981,7 +19441,7 @@
                     "inherited": false,
                     "validated": true,
                     "deferrable": false,
-                    "definition": "CHECK ((command = ANY (ARRAY['sell_credit'::text, 'buy_package'::text, 'submit_expense'::text, 'distribute_expense'::text, 'billing_customer_create'::text, 'billing_customer_becomes_member'::text, 'space_rental_book'::text, 'service_charge'::text, 'move_reservation'::text, 'withdraw_event'::text, 'stuck_decisions'::text, 'absence_request'::text, 'absence_withdraw'::text, 'absence_report'::text, 'absence_extend'::text, 'absence_return'::text, 'take_on_stage'::text, 'project_create'::text, 'project_add'::text, 'project_convert'::text, 'project_invoice'::text])))"
+                    "definition": "CHECK ((command = ANY (ARRAY['sell_credit'::text, 'buy_package'::text, 'submit_expense'::text, 'distribute_expense'::text, 'billing_customer_create'::text, 'former_member_stays_customer'::text, 'billing_customer_becomes_member'::text, 'space_rental_book'::text, 'service_charge'::text, 'move_reservation'::text, 'withdraw_event'::text, 'stuck_decisions'::text, 'absence_request'::text, 'absence_withdraw'::text, 'absence_report'::text, 'absence_extend'::text, 'absence_return'::text, 'take_on_stage'::text, 'project_create'::text, 'project_add'::text, 'project_convert'::text, 'project_invoice'::text])))"
                 },
                 {
                     "name": "command_request_pkey",
@@ -29879,6 +30339,13 @@
                 }
             ],
             "indexes": [
+                {
+                    "name": "customer_contacts_compared_idx",
+                    "valid": true,
+                    "unique": false,
+                    "primary": false,
+                    "definition": "CREATE INDEX customer_contacts_compared_idx ON public.customer_contacts USING gin (person_compared_keys(name, ''::text, ''::text, ''::text, ''::text, email, phone, ''::text, ''::text))"
+                },
                 {
                     "name": "customer_contacts_customer",
                     "valid": true,
@@ -57238,6 +57705,13 @@
             ],
             "indexes": [
                 {
+                    "name": "managed_identities_compared_idx",
+                    "valid": true,
+                    "unique": false,
+                    "primary": false,
+                    "definition": "CREATE INDEX managed_identities_compared_idx ON public.managed_identities USING gin (person_compared_keys((identity ->> 'first_name'::text), (identity ->> 'last_name'::text), (identity ->> 'company'::text), (identity ->> 'vat_id'::text), (identity ->> 'legal_id'::text), (identity ->> 'email'::text), (identity ->> 'phone'::text), (identity ->> 'postal_code'::text), (identity ->> 'country_code'::text)))"
+                },
+                {
                     "name": "managed_identities_pkey",
                     "valid": true,
                     "unique": true,
@@ -63982,6 +64456,13 @@
                     "definition": "CREATE UNIQUE INDEX members_pkey ON public.members USING btree (id)"
                 },
                 {
+                    "name": "members_shown_name_idx",
+                    "valid": true,
+                    "unique": false,
+                    "primary": false,
+                    "definition": "CREATE INDEX members_shown_name_idx ON public.members USING gin (person_compared_keys(managed_name, ''::text, ''::text, ''::text, ''::text, ''::text, ''::text, ''::text, ''::text))"
+                },
+                {
                     "name": "members_user_idx",
                     "valid": true,
                     "unique": false,
@@ -64091,7 +64572,7 @@
                     "inherited": false,
                     "validated": true,
                     "deferrable": false,
-                    "definition": "CHECK (((customer_group_id IS NULL) OR (status = ANY (ARRAY['customer'::text, 'active'::text, 'paused'::text]))))"
+                    "definition": "CHECK (((customer_group_id IS NULL) OR (status = ANY (ARRAY['customer'::text, 'active'::text, 'paused'::text, 'exited'::text]))))"
                 },
                 {
                     "name": "members_home_site_id_fkey",
@@ -71116,6 +71597,225 @@
         },
         {
             "kind": "table",
+            "name": "people_told_apart",
+            "schema": "public",
+            "columns": [
+                {
+                    "name": "id",
+                    "type": "uuid",
+                    "default": "gen_random_uuid()",
+                    "notNull": true,
+                    "position": 1
+                },
+                {
+                    "name": "workspace_id",
+                    "type": "uuid",
+                    "notNull": true,
+                    "position": 2
+                },
+                {
+                    "name": "one_kind",
+                    "type": "text",
+                    "notNull": true,
+                    "position": 3
+                },
+                {
+                    "name": "one_id",
+                    "type": "uuid",
+                    "notNull": true,
+                    "position": 4
+                },
+                {
+                    "name": "other_kind",
+                    "type": "text",
+                    "notNull": true,
+                    "position": 5
+                },
+                {
+                    "name": "other_id",
+                    "type": "uuid",
+                    "notNull": true,
+                    "position": 6
+                },
+                {
+                    "name": "created_datetime",
+                    "type": "timestamp with time zone",
+                    "default": "now()",
+                    "notNull": true,
+                    "position": 7
+                },
+                {
+                    "name": "modified_datetime",
+                    "type": "timestamp with time zone",
+                    "default": "now()",
+                    "notNull": true,
+                    "position": 8
+                },
+                {
+                    "name": "company_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 9
+                },
+                {
+                    "name": "site_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 10
+                },
+                {
+                    "name": "created_by_user",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 11
+                },
+                {
+                    "name": "modified_by_user",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 12
+                }
+            ],
+            "comment": "Two records of a business somebody said are not the same person or company, so that the question does not come again.",
+            "indexes": [
+                {
+                    "name": "people_told_apart_one_idx",
+                    "valid": true,
+                    "unique": false,
+                    "primary": false,
+                    "definition": "CREATE INDEX people_told_apart_one_idx ON public.people_told_apart USING btree (one_id)"
+                },
+                {
+                    "name": "people_told_apart_other_idx",
+                    "valid": true,
+                    "unique": false,
+                    "primary": false,
+                    "definition": "CREATE INDEX people_told_apart_other_idx ON public.people_told_apart USING btree (other_id)"
+                },
+                {
+                    "name": "people_told_apart_pkey",
+                    "valid": true,
+                    "unique": true,
+                    "primary": true,
+                    "definition": "CREATE UNIQUE INDEX people_told_apart_pkey ON public.people_told_apart USING btree (id)"
+                },
+                {
+                    "name": "people_told_apart_workspace_id_one_id_other_id_key",
+                    "valid": true,
+                    "unique": true,
+                    "primary": false,
+                    "definition": "CREATE UNIQUE INDEX people_told_apart_workspace_id_one_id_other_id_key ON public.people_told_apart USING btree (workspace_id, one_id, other_id)"
+                }
+            ],
+            "constraints": [
+                {
+                    "name": "people_told_apart_check",
+                    "type": "check",
+                    "columns": [
+                        "one_id",
+                        "other_id"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((one_id < other_id))"
+                },
+                {
+                    "name": "people_told_apart_one_kind_check",
+                    "type": "check",
+                    "columns": [
+                        "one_kind"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((one_kind = ANY (ARRAY['member'::text, 'teacher'::text, 'supplier'::text, 'customer_contact'::text, 'supplier_contact'::text])))"
+                },
+                {
+                    "name": "people_told_apart_other_kind_check",
+                    "type": "check",
+                    "columns": [
+                        "other_kind"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((other_kind = ANY (ARRAY['member'::text, 'teacher'::text, 'supplier'::text, 'customer_contact'::text, 'supplier_contact'::text])))"
+                },
+                {
+                    "name": "people_told_apart_pkey",
+                    "type": "primary key",
+                    "columns": [
+                        "id"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "PRIMARY KEY (id)"
+                },
+                {
+                    "name": "people_told_apart_workspace_id_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "workspace_id"
+                    ],
+                    "onDelete": "CASCADE",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE",
+                    "references": {
+                        "table": "workspaces",
+                        "schema": "public",
+                        "columns": [
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
+                },
+                {
+                    "name": "people_told_apart_workspace_id_one_id_other_id_key",
+                    "type": "unique",
+                    "columns": [
+                        "workspace_id",
+                        "one_id",
+                        "other_id"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "UNIQUE (workspace_id, one_id, other_id)"
+                },
+                {
+                    "name": "system_columns_order",
+                    "type": "check",
+                    "columns": [
+                        "modified_datetime",
+                        "created_datetime"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((modified_datetime >= created_datetime))"
+                },
+                {
+                    "name": "system_company_present",
+                    "type": "check",
+                    "columns": [
+                        "company_id"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((company_id IS NOT NULL))"
+                }
+            ]
+        },
+        {
+            "kind": "table",
             "name": "personal_export_tables",
             "schema": "public",
             "columns": [
@@ -75224,6 +75924,13 @@
             ],
             "indexes": [
                 {
+                    "name": "profiles_compared_idx",
+                    "valid": true,
+                    "unique": false,
+                    "primary": false,
+                    "definition": "CREATE INDEX profiles_compared_idx ON public.profiles USING gin (person_compared_keys(\nCASE\n    WHEN (btrim((COALESCE(first_name, ''::text) || COALESCE(last_name, ''::text))) = ''::text) THEN display_name\n    ELSE first_name\nEND, last_name, company, vat_id, legal_id, email, phone, postal_code, country_code))"
+                },
+                {
                     "name": "profiles_person_idx",
                     "valid": true,
                     "unique": true,
@@ -75236,6 +75943,13 @@
                     "unique": true,
                     "primary": true,
                     "definition": "CREATE UNIQUE INDEX profiles_pkey ON public.profiles USING btree (id)"
+                },
+                {
+                    "name": "profiles_shown_name_idx",
+                    "valid": true,
+                    "unique": false,
+                    "primary": false,
+                    "definition": "CREATE INDEX profiles_shown_name_idx ON public.profiles USING gin (person_compared_keys(display_name, ''::text, ''::text, ''::text, ''::text, ''::text, ''::text, ''::text, ''::text))"
                 }
             ],
             "constraints": [
@@ -106049,6 +106763,13 @@
             ],
             "indexes": [
                 {
+                    "name": "session_practitioners_compared_idx",
+                    "valid": true,
+                    "unique": false,
+                    "primary": false,
+                    "definition": "CREATE INDEX session_practitioners_compared_idx ON public.session_practitioners USING gin (person_compared_keys(display_name, ''::text, ''::text, ''::text, ''::text, ''::text, ''::text, ''::text, ''::text))"
+                },
+                {
                     "name": "session_practitioners_one_member",
                     "valid": true,
                     "unique": true,
@@ -124072,6 +124793,13 @@
             ],
             "indexes": [
                 {
+                    "name": "supplier_contacts_compared_idx",
+                    "valid": true,
+                    "unique": false,
+                    "primary": false,
+                    "definition": "CREATE INDEX supplier_contacts_compared_idx ON public.supplier_contacts USING gin (person_compared_keys(name, ''::text, ''::text, ''::text, ''::text, email, phone, ''::text, ''::text))"
+                },
+                {
                     "name": "supplier_contacts_one_preferred",
                     "valid": true,
                     "unique": true,
@@ -125241,6 +125969,13 @@
                 }
             ],
             "indexes": [
+                {
+                    "name": "suppliers_compared_idx",
+                    "valid": true,
+                    "unique": false,
+                    "primary": false,
+                    "definition": "CREATE INDEX suppliers_compared_idx ON public.suppliers USING gin (person_compared_keys(name, ''::text, name, tax_id_entered, ''::text, ''::text, ''::text, postal_code, country_code))"
+                },
                 {
                     "name": "suppliers_one_per_tax_identifier",
                     "valid": true,
@@ -128739,6 +129474,12 @@
                     "type": "uuid",
                     "notNull": false,
                     "position": 15
+                },
+                {
+                    "name": "source",
+                    "type": "text",
+                    "notNull": false,
+                    "position": 16
                 }
             ],
             "indexes": [
@@ -128853,6 +129594,17 @@
                     "validated": true,
                     "deferrable": false,
                     "definition": "CHECK ((schema_version >= 0))"
+                },
+                {
+                    "name": "trace_reports_source_check",
+                    "type": "check",
+                    "columns": [
+                        "source"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((source ~ '^[A-Za-z0-9_.]{1,80}$'::text))"
                 }
             ]
         },

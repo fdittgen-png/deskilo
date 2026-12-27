@@ -7,4 +7,5 @@ import 'money_providers.dart';
 /// How receiving suppliers' invoices stands for one business.
 final eInvoiceReceivingProvider = FutureProvider.autoDispose.family<EInvoiceReceiving, String>(
   (ref, workspaceId) => ref.watch(eInvoiceTransmissionsProvider).fetchEInvoiceReceiving(workspaceId),
+  name: 'eInvoiceReceivingProvider',
 );

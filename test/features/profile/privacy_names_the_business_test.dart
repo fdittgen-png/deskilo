@@ -166,7 +166,7 @@ void main() {
 
     await _tap(tester, 'privacy-business-ws-2');
     expect(_onRow('Leave Atelier Nord and erase my data'), findsOneWidget);
-    expect(find.text('Atelier Nord · DEV'), findsNWidgets(2), reason: 'its chip and the heading say that it is a test');
+    expect(find.text('Atelier Nord · Test'), findsNWidgets(2), reason: 'its chip and the heading say that it is a test');
     expect(fakes.app.read(currentWorkspaceProvider).value?.id, 'ws-1', reason: 'choosing changes this page alone');
 
     await _tap(tester, 'privacy-erase');
@@ -258,7 +258,7 @@ void main() {
 
   testWidgets('a person in no business sees what is about them and this device only', (tester) async {
     await _pump(tester, businesses: false);
-    expect(_key('privacy-who-can-see'), findsOneWidget);
+    expect(_key('privacy-who-can-see'), findsNothing, reason: 'there is no business to answer for');
     expect(_key('privacy-policy'), findsOneWidget);
     expect(_key('privacy-erase'), findsNothing);
     expect(_key('privacy-rights-requests'), findsNothing);

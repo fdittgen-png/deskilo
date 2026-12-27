@@ -13,7 +13,7 @@
   "classFilterNone": "Ninguna clase coincide con estos filtros.",
   "classBookedTitle": "Su plaza está reservada",
   "classBookedZone": "Horas en la zona horaria del negocio ({zone})",
-  "classAddToCalendar": "Añadir a mi calendario",
+  "classAddToCalendar": "Añadir al calendario de este dispositivo",
   "classBuyAction": "Comprar para esta clase",
   "classBuyTitle": "Comprar una plaza en esta clase",
   "classBuySeller": "Vendedor: {seller}",

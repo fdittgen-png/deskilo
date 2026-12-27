@@ -14,7 +14,8 @@ import 'package:deskilo/core/time/workspace_calendar.dart';
 import 'package:deskilo/core/ui/board/app_board.dart';
 import 'package:deskilo/features/projects/data/project_repository.dart';
 import 'package:deskilo/features/projects/domain/member_time.dart';
-import 'package:deskilo/features/projects/domain/project.dart' show ProjectDoer;
+import 'package:deskilo/features/projects/domain/project.dart';
+import 'package:deskilo/features/projects/domain/project_milestone_day.dart';
 import 'package:deskilo/features/projects/providers/project_providers.dart';
 import 'package:deskilo/features/workspace/domain/member.dart';
 import 'package:deskilo/features/workspace/domain/workspace_permission.dart';
@@ -342,6 +343,22 @@ void main() {
       expect(from.isAfter(kTestNow) || to.isBefore(kTestNow), isFalse, reason: 'today is among the days shown');
       expect(to.difference(from), lessThan(const Duration(days: 62)));
     }
+  });
+
+  test('a milestone with a day is an item of the whole day that leads to the milestones of its project', () async {
+    final day = DateTime.utc(kTestNow.year, kTestNow.month, kTestNow.day), due = day.toIso8601String().substring(0, 10);
+    final projects = await ProjectRepository(_door().call).projects(ws);
+    ProjectMilestoneDay on(String? due) =>
+        (id: 'm-1', project: 'p-1', title: 'First draft agreed', due: due, state: ProjectMilestoneState.planned);
+    List<CalendarItem> items(String? due) => milestoneCalendarItems(
+      projects.withWork(ProjectBook(milestones: [on(due)])),
+      CalendarDays(day, day.add(const Duration(days: 1)), null),
+    );
+    final item = items(due).single;
+    expect((item.title, item.body, item.allDay), ('First draft agreed', 'Website', true));
+    expect(item.link, isA<ProjectLink>().having((l) => l.id, 'id', 'p-1').having((l) => l.milestones, 'milestones', isTrue));
+    expect(items(null), isEmpty);
+    expect(items('2020-01-01'), isEmpty);
   });
 
   test('the dated entries become calendar items of the projects kind: label, project, span and record', () async {

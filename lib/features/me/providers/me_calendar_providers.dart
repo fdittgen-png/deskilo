@@ -41,12 +41,14 @@ typedef MeCalendarPeriod = ({DateTime from, DateTime to});
 final meCalendarProvider = FutureProvider.autoDispose.family<List<MeCalendarItem>, MeCalendarPeriod>(
   (ref, period) => readMeCalendar(ref.watch(meCalendarRepositoryProvider), period.from, period.to),
   retry: (_, _) => null,
+  name: 'meCalendarProvider',
 );
 
 /// #4735 M2 -- the person's calendar address, as the server tells it.
 final meCalendarFeedProvider = FutureProvider.autoDispose<MeCalendarFeed>(
   (ref) => ref.watch(meCalendarFeedRepositoryProvider).read(),
   retry: (_, _) => null,
+  name: 'meCalendarFeedProvider',
 );
 
 /// #4735 M2 -- the backend the address is served from (empty in the Demo and in tests: no address to copy).
@@ -62,12 +64,14 @@ final meCalendarFeedCommandsProvider = Provider<MeCalendarFeedCommands>(
 final meCalendarFeedFollowsProvider = FutureProvider.family<bool, String>(
   (ref, busyWord) => ref.read(meCalendarFeedCommandsProvider).follow(busyWord: busyWord),
   retry: (_, _) => null,
+  name: 'meCalendarFeedFollowsProvider',
 );
 
 /// #4735 M3 -- a meeting as the person may see it.
 final meMeetingProvider = FutureProvider.autoDispose.family<MeMeeting, String>(
   (ref, id) => ref.watch(meMeetingRepositoryProvider).read(id),
   retry: (_, _) => null,
+  name: 'meMeetingProvider',
 );
 
 /// #4735 M3 -- what the person does with a meeting.

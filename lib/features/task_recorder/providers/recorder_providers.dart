@@ -147,7 +147,7 @@ final expiredRecordingsGoneProvider = FutureProvider<int>((ref) async {
     );
     return 0;
   }
-});
+}, name: 'expiredRecordingsGoneProvider');
 
 /// This account's recordings on this device, newest first. It only reads.
 @riverpod

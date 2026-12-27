@@ -27,7 +27,7 @@ final _stuckDecisionsProvider = FutureProvider.autoDispose<List<StuckDecision>>(
   final workspace = await ref.watch(currentWorkspaceProvider.future);
   if (workspace == null) return const [];
   return repository.fetchStuckDecisions(workspace.id);
-});
+}, name: '_stuckDecisionsProvider');
 
 /// One card per person with something that was never booked.
 class StuckDecisionsNotice extends ConsumerWidget {
