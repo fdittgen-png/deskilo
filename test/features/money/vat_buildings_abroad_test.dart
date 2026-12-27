@@ -106,7 +106,26 @@ void main() {
     expect(exported([_zero('AE', 1500)]), isNot(contains('abroad')));
   });
 
-  test('no box of any country reads it', () {
+  test('Spain reads it in box 120, as not subject by the rules of location', () {
+    final lines = vatDeclarationLinesOf(
+      vatTaxPointLedger(
+        [
+          _invoice('inside the Union', DateTime(2026, 9, 3), [_line(1500), _line(1000, place: 'DE')]),
+          _invoice('outside the Union', DateTime(2026, 9, 4), [_line(4000, category: 'G', place: 'CH')]),
+          _invoice('credit', DateTime(2026, 9, 5), [_line(-300, place: 'DE')]),
+        ],
+        reference: ActiveTaxReference.current,
+        dayOf: (at) => DateTime(at.year, at.month, at.day),
+        returnCountry: 'ES',
+      ),
+      DateTime(2026, 9),
+      DateTime(2026, 9, 30),
+    );
+    final boxes = vatFormBoxes('ES', lines, periodEnd: DateTime(2026, 9, 30), reference: ActiveTaxReference.current);
+    expect({for (final b in boxes) if (b.netCents != 0) b.code: b.netCents}, {'59': 1500, '120': 4700});
+  });
+
+  test('no box of any country reads the word the server has for it, nor does a Spanish return stored with it', () {
     for (final country in ['AT', 'BE', 'CA', 'CH', 'DE', 'ES', 'FR', 'GB', 'IT', 'LU', 'NL', 'PL', 'PT', 'US']) {
       List<String> filled(List<VatDeclarationLine> lines) => [
         for (final b in vatFormBoxes(country, lines, periodEnd: DateTime(2026, 9, 30), reference: ActiveTaxReference.current))

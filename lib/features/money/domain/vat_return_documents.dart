@@ -88,12 +88,14 @@ List<VatBoxDocuments> vatBoxDocuments(
       () {
         final lines = feeding[box.code] ?? const <VatDeclarationLine>[];
         final rates = {for (final l in lines) l.percent};
+        // sales without VAT stated apart belong to the box that reads their category, the others to that of their rate
+        final kinds = {for (final l in lines) (l.percent, l.category)};
         final compared = lines.isNotEmpty && lines.every(_plainSale);
         return VatBoxDocuments(
           box: box,
           documents: [
             for (final a in inPeriod)
-              if (!a.abroad && rates.contains(a.percent)) a,
+              if (!a.abroad && (a.category.isEmpty ? rates.contains(a.percent) : kinds.contains((a.percent, a.category)))) a,
           ],
           today: compared ? today[box.code] ?? _empty(box) : null,
         );

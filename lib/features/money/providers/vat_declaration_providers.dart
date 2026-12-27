@@ -106,6 +106,7 @@ final vatTaxPointsTodayProvider =
         ),
         reference: reference,
         dayOf: context.calendar.dateOf,
+        returnCountry: workspace.countryCode,
       );
     }), name: 'vatTaxPointsTodayProvider');
 
