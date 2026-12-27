@@ -11760,6 +11760,7 @@ Map<String, _Getter> _part17() => {
   'invoiceIssueKeptEmail': (l) => l.invoiceIssueKeptEmail,
   'invoiceMissingSellerAddress': (l) => l.invoiceMissingSellerAddress,
   'invoiceMonthFix': (l) => l.invoiceMonthFix,
+  'invoiceMonthLeftMember': (l) => l.invoiceMonthLeftMember,
   'invoiceNewGoodsOrServices': (l) => l.invoiceNewGoodsOrServices,
   'invoicePageApprovals': (l) => l.invoicePageApprovals,
   'invoicePdfPaymentReference': (l) => l.invoicePdfPaymentReference,

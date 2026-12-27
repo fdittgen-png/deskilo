@@ -29186,6 +29186,10 @@ class AppLocalizationsEs extends AppLocalizations {
       'La emisión está en curso. Espere a que termine.';
 
   @override
+  String get invoiceMonthLeftMember =>
+      'Esta persona ya no es miembro. Aquí solo se factura el mes de los miembros. Si sigue siendo cliente suyo, hágale una factura de bienes o servicios.';
+
+  @override
   String get invoiceMonthNeedsFix => 'Hay que completarlo';
 
   @override

@@ -15203,6 +15203,10 @@
   "invoiceMonthIssued": "Ausgestellt",
   "invoiceMonthIssuing": "Wird ausgestellt…",
   "invoiceMonthLeaveBlocked": "Die Rechnungen werden gerade ausgestellt. Bitte warten Sie, bis es fertig ist.",
+  "invoiceMonthLeftMember": "Diese Person ist kein Mitglied mehr. Ein Monat wird hier nur Mitgliedern berechnet. Ist sie weiterhin Ihr Kunde, schreiben Sie ihr eine Rechnung für Waren oder Leistungen.",
+  "@invoiceMonthLeftMember": {
+    "description": "The bill of a member's month was opened for, or refused for, a person who left; names the other kind of invoice"
+  },
   "invoiceMonthNeedsFix": "Muss ergänzt werden",
   "invoiceMonthNeedsFixCount": "{count, plural, one{1 muss ergänzt werden} other{{count} müssen ergänzt werden}}",
   "invoiceMonthNeedsFixLine": "Muss ergänzt werden: {missing}",

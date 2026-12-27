@@ -29296,6 +29296,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'Die Rechnungen werden gerade ausgestellt. Bitte warten Sie, bis es fertig ist.';
 
   @override
+  String get invoiceMonthLeftMember =>
+      'Diese Person ist kein Mitglied mehr. Ein Monat wird hier nur Mitgliedern berechnet. Ist sie weiterhin Ihr Kunde, schreiben Sie ihr eine Rechnung für Waren oder Leistungen.';
+
+  @override
   String get invoiceMonthNeedsFix => 'Muss ergänzt werden';
 
   @override

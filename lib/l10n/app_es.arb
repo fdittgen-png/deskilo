@@ -15203,6 +15203,10 @@
   "invoiceMonthIssued": "Emitida",
   "invoiceMonthIssuing": "Emitiendo…",
   "invoiceMonthLeaveBlocked": "La emisión está en curso. Espere a que termine.",
+  "invoiceMonthLeftMember": "Esta persona ya no es miembro. Aquí solo se factura el mes de los miembros. Si sigue siendo cliente suyo, hágale una factura de bienes o servicios.",
+  "@invoiceMonthLeftMember": {
+    "description": "The bill of a member's month was opened for, or refused for, a person who left; names the other kind of invoice"
+  },
   "invoiceMonthNeedsFix": "Hay que completarlo",
   "invoiceMonthNeedsFixCount": "{count, plural, one{1 por completar} other{{count} por completar}}",
   "invoiceMonthNeedsFixLine": "Hay que completarlo: {missing}",

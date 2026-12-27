@@ -28991,6 +28991,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'Issuing is running. Wait for it to finish.';
 
   @override
+  String get invoiceMonthLeftMember =>
+      'This person is no longer a member. A month is invoiced here for members only. If they are still your customer, write them an invoice for goods or services.';
+
+  @override
   String get invoiceMonthNeedsFix => 'Needs a fix';
 
   @override
