@@ -155,7 +155,7 @@ Future<void> main() async {
         audienceMembersFromReservations, // #2575
         myReservationsSourcesFromMe, ...mySessionsFromMe, // #2553, #3634
         pendingAdmissionsFromMe, // #3696
-        financeHostsFromMe, ...memberRolesFromFeatures, ...overviewTodayFromFeatures, ...attentionFromFeatures, waitingFiguresFromServer, countryChoiceNoticeFromMoney, usualVatRatesFromMoney, setupStepValuesFromFeatures, // #2557, #4690, #4935; the coverage beside a country choice
+        financeHostsFromMe, ...memberRolesFromFeatures, ...overviewTodayFromFeatures, ...attentionFromFeatures, waitingFiguresFromServer, attentionAfterThePage, countryChoiceNoticeFromMoney, usualVatRatesFromMoney, setupStepValuesFromFeatures, // #2557, #4690, #4935; the coverage beside a country choice
         ...takeOnFromApp, // what of a file a person may bring, and its records
         financeHomeFromMe, ...meMoneyFromApp, // #3556; the open invoices of a business and ending an access, for Me
         financeWorkspaceEntryFromApp, // #3556 1b

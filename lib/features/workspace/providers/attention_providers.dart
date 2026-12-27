@@ -23,6 +23,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../../../core/time/clock.dart';
+import '../../../core/trace/trace_logger.dart';
 import '../domain/attention.dart';
 import '../domain/workspace_feature.dart';
 import 'attention_changes.dart';
@@ -32,7 +33,25 @@ import 'workspace_providers.dart';
 
 part 'attention_providers.g.dart';
 
-/// Everything waiting on this person, in the order they should meet it.
+/// The end of the frame that is being drawn, so that what the page on it reads is on its way first. lib/app gives the app's
+/// frames; without them there is nothing to wait for.
+final pageDrawnProvider = Provider<Future<void> Function()>((ref) => () async {});
+
+/// Ends once the page of the open business has sent its own reads: they start while it is drawn, so one frame after the
+/// business is known. It waits for no answer, so a slow read of the page holds nothing back. Kept while the list is held: only
+/// an opening and a change of business wait, a list made again does not.
+final _afterThePageProvider = FutureProvider.autoDispose<void>((ref) async {
+  final drawn = ref.watch(pageDrawnProvider);
+  try {
+    await ref.watch(currentWorkspaceProvider.selectAsync((w) => w?.id));
+  } on Object catch (e, st) {
+    // the sources say themselves that they could not be read
+    TraceLogger.instance.log(TraceLevel.debug, 'workspace', 'attention: no business to wait for', error: e, stackTrace: st);
+  }
+  await drawn();
+}, retry: (_, _) => null);
+
+/// Everything waiting on this person, in the order they should meet it. The page's own reads go out before it asks.
 ///
 /// Read by the attention screen and the Overview. Every source the person
 /// may see is asked at once; a source that fails gives one row naming it
@@ -44,6 +63,8 @@ Future<List<Attention>> attention(Ref ref) async {
   // Who sees what, read before the first await.
   final features = ref.watch(enabledFeaturesSyncProvider);
   final held = ref.watch(myPermissionsProvider);
+  await ref.watch(_afterThePageProvider.future);
+  if (!ref.mounted) return const [];
   final answers = await Future.wait([
     for (final source in sources)
       readAttentionSource(ref, source, features, held),

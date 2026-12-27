@@ -8,7 +8,7 @@ part of 'attention_providers.dart';
 
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
-/// Everything waiting on this person, in the order they should meet it.
+/// Everything waiting on this person, in the order they should meet it. The page's own reads go out before it asks.
 ///
 /// Read by the attention screen and the Overview. Every source the person
 /// may see is asked at once; a source that fails gives one row naming it
@@ -18,7 +18,7 @@ part of 'attention_providers.dart';
 @ProviderFor(attention)
 final attentionProvider = AttentionProvider._();
 
-/// Everything waiting on this person, in the order they should meet it.
+/// Everything waiting on this person, in the order they should meet it. The page's own reads go out before it asks.
 ///
 /// Read by the attention screen and the Overview. Every source the person
 /// may see is asked at once; a source that fails gives one row naming it
@@ -33,7 +33,7 @@ final class AttentionProvider
           FutureOr<List<Attention>>
         >
     with $FutureModifier<List<Attention>>, $FutureProvider<List<Attention>> {
-  /// Everything waiting on this person, in the order they should meet it.
+  /// Everything waiting on this person, in the order they should meet it. The page's own reads go out before it asks.
   ///
   /// Read by the attention screen and the Overview. Every source the person
   /// may see is asked at once; a source that fails gives one row naming it
@@ -65,7 +65,7 @@ final class AttentionProvider
   }
 }
 
-String _$attentionHash() => r'e3a061c363aa52fa38ed413fe36c669df8624fc1';
+String _$attentionHash() => r'd3d6d86eb9393dacbd8d60fca41c77d10c29d24c';
 
 /// What a page shows of [attentionProvider]: its answer, except while another
 /// business has just been opened.
