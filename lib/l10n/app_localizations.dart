@@ -668,6 +668,12 @@ abstract class AppLocalizations {
   /// **'Every member of the workspace — the floor plan shows occupancy to everyone.'**
   String get accessRuleReservations;
 
+  /// The title of the panel that says who can see the reader's data in one business, which it names.
+  ///
+  /// In en, this message translates to:
+  /// **'Who can see my data in {business}'**
+  String accessWhoCanSeeIn(String business);
+
   /// Label of the activate/deactivate switch in the edit sheet
   ///
   /// In en, this message translates to:

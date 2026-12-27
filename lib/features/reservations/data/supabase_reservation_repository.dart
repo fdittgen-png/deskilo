@@ -35,6 +35,9 @@ class SupabaseReservationRepository implements ReservationRepository {
     interval: () => Duration.zero,
   );
 
+  /// Drops the copies [cache] has of the bookings of the business [workspaceId], and of no other.
+  static Future<void> forgetCopies(CacheStore cache, String workspaceId) => cache.invalidatePrefix('resv:$workspaceId:');
+
   /// Every mutation drops the cached windows: an offline fallback must
   /// never resurrect a pre-mutation view.
   Future<void> _bust() => _cache.invalidatePrefix('resv:');
