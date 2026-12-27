@@ -1,6 +1,6 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
 --
--- 1456 -- the fee of a payment provider follows the VAT of the business: its status on the day of the fee, and what the
+-- 1457 -- the fee of a payment provider follows the VAT of the business: its status on the day of the fee, and what the
 -- business said about the provider. One business with fees of three providers in March, a fee in dollars, and a January
 -- file and a closed February from before the migration. Rolled back.
 begin;
@@ -155,7 +155,7 @@ insert into public.book_exports (workspace_id, format_id, period_from, period_to
 values (pg_temp.u(10), 'fr_fec', '2026-01-01', '2026-01-31', repeat('a', 64), 1, 1, 1, false);
 insert into public.book_periods (workspace_id, period_from, period_to, reason) values (pg_temp.u(10), '2026-02-01', '2026-02-28', 'owner');
 -- the marks as the migration sets them, in its own words
--- BEGIN UPGRADE 1456_provider_fee_vat.sql
+-- BEGIN UPGRADE 1457_provider_fee_vat.sql
     update public.book_periods set fee_vat_always = true where reopened_at is null;
     update public.book_exports set fee_vat_always = true;
 -- END UPGRADE

@@ -10,7 +10,7 @@
 -- the online half, bank for the rest), INV-5 paid with no online payment (its
 -- receipt is the bank leg it always was), a fee whose payout is not yet paid,
 -- a payout without a fee, and the reverse charge absent where the country has
--- no standard rate. The business charges VAT; one that does not is in 1456. Rolled back.
+-- no standard rate. The business charges VAT; one that does not is in 1457. Rolled back.
 begin;
 select plan(16);
 
