@@ -9,7 +9,9 @@ import 'package:deskilo_invoice_model/deskilo_invoice_model.dart' show InvoiceLe
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../../core/failure/action_stopped.dart';
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/navigation/place_seams.dart';
 import '../../../../core/parties/party_values.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/guarded.dart';
@@ -111,11 +113,10 @@ class SitesScreen extends ConsumerWidget {
     );
     if (result == null || !context.mounted) return;
     final repo = ref.read(workspaceRepositoryProvider);
-    final ok = await runGuarded(
+    final ok = await _movingFloors(
       context,
-      domain: 'workspace',
+      ref,
       message: 'site save failed',
-      errorText: l10n.workspaceGenericError,
       action: () async {
         if (result.delete) {
           await repo.deleteSite(result.draft.id);
@@ -132,6 +133,35 @@ class SitesScreen extends ConsumerWidget {
       AppSnack.success(context, l10n.siteSaved);
     }
   }
+}
+
+/// Runs an [action] that may bring a floor to another site and answers whether it was done. When a lease keeps the floor where
+/// it is, the page says so in words instead of the general failure.
+Future<bool> _movingFloors(
+  BuildContext context,
+  WidgetRef ref, {
+  required String message,
+  required Future<void> Function() action,
+}) async {
+  final wordsOf = ref.read(floorMoveRefusalProvider);
+  String? refused;
+  final ok = await runGuarded(
+    context,
+    domain: 'workspace',
+    message: message,
+    errorText: context.l10n.workspaceGenericError,
+    action: () async {
+      try {
+        await action();
+      } on Object catch (e, st) {
+        if (context.mounted) refused = wordsOf(context, e);
+        if (refused != null) Error.throwWithStackTrace(const ActionStopped('a lease covers the floor already'), st);
+        rethrow;
+      }
+    },
+  );
+  if (refused case final why? when context.mounted) AppSnack.error(context, why);
+  return ok;
 }
 
 /// The levels, each with the site it stands at: picked here, a level with no site of its own is at the default one.
@@ -175,11 +205,10 @@ class _Levels extends ConsumerWidget {
                   : '',
               items: [for (final s in rows) (s.isDefault ? '' : s.id, s.name)],
               onChanged: (v) async {
-                final ok = await runGuarded(
+                final ok = await _movingFloors(
                   context,
-                  domain: 'workspace',
+                  ref,
                   message: 'level site change failed',
-                  errorText: l10n.workspaceGenericError,
                   action: () => ref
                       .read(floorPlanRepositoryProvider)
                       .setLevelSite(level.id, v.isEmpty ? null : v),

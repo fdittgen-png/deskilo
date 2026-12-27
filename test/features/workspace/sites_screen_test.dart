@@ -4,11 +4,15 @@
 // table as failed with Try again, never as "no site"; a levels read that
 // failed says so below the table, never as "no level to place"; Try again
 // reads each again.
+import 'package:deskilo/core/demo/data/floor_plan_repository.dart';
+import 'package:deskilo/core/ui/dropdown_field.dart';
+import 'package:deskilo/features/plan/domain/floor_plan_repository.dart';
 import 'package:deskilo/features/plan/domain/level.dart';
 import 'package:deskilo/features/plan/providers/floor_plan_providers.dart';
 import 'package:deskilo/features/workspace/domain/site.dart';
+import 'package:deskilo/features/workspace/domain/workspace_repository.dart';
 import 'package:deskilo/features/workspace/presentation/screens/sites_screen.dart';
-import 'package:deskilo/features/workspace/providers/workspace_directory_providers.dart';
+import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
 import 'package:deskilo/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -32,6 +36,8 @@ Future<void> _pump(
   WidgetTester tester, {
   int failSites = 0,
   int failLevels = 0,
+  WorkspaceRepository? workspace,
+  FloorPlanRepository? floors,
 }) async {
   var sitesLeft = failSites;
   var levelsLeft = failLevels;
@@ -44,7 +50,7 @@ Future<void> _pump(
     ProviderScope(
       retry: (_, _) => null,
       overrides: [
-        ...standardTestOverrides(),
+        ...standardTestOverrides(workspace: workspace, floorPlan: floors),
         sitesProvider.overrideWith((ref) async {
           if (sitesLeft > 0) {
             sitesLeft--;
@@ -70,7 +76,54 @@ Future<void> _pump(
   await tester.pumpAndSettle();
 }
 
+/// The refusal of the server for whoever may not read the leases.
+const _covered = PostgrestException(message: 'no', code: 'DKG11', details: '{"field": "site_id", "reason": "covered"}');
+
+/// A plan whose floors stay where they are.
+class _HeldFloors extends FakeFloorPlanRepository {
+  @override
+  Future<void> setLevelSite(String levelId, String? siteId) async => throw _covered;
+}
+
+/// A business whose sites cannot be deleted, and none made the default one.
+class _HeldSites extends FakeWorkspaceRepository {
+  _HeldSites() : super(workspaces: FakeWorkspaceRepository.withWorkspace().workspaces);
+
+  @override
+  Future<void> deleteSite(String siteId) async => throw _covered;
+
+  @override
+  Future<String> upsertSite(String workspaceId, Site site, {bool isNew = false}) async => throw _covered;
+}
+
 void main() {
+  testWidgets('a floor, a site to delete and a new default site that a lease holds back say why in words', (tester) async {
+    await _pump(tester, workspace: _HeldSites(), floors: _HeldFloors());
+    // the shell reads the business before any page of it opens
+    final app = ProviderScope.containerOf(tester.element(find.byType(SitesScreen)));
+    addTearDown(app.listen(currentWorkspaceProvider, (_, _) {}).close);
+    await tester.pumpAndSettle();
+    final why = find.textContaining('Two running leases would then cover the same place');
+    Future<void> said() async {
+      expect(why, findsOneWidget);
+      ScaffoldMessenger.of(tester.element(find.byType(SitesScreen))).clearSnackBars();
+      await tester.pumpAndSettle();
+    }
+
+    tester.widget<AppCompactDropdown<String>>(_key('site-level-pick-level-1')).onChanged!('site-2');
+    await tester.pumpAndSettle();
+    await said();
+
+    for (final button in ['site-save', 'site-delete']) {
+      await tester.tap(_key('site-site-2'));
+      await tester.pumpAndSettle();
+      await tester.ensureVisible(_key(button));
+      await tester.tap(_key(button));
+      await tester.pumpAndSettle();
+      await said();
+    }
+  });
+
   testWidgets('a sites read that failed is failed, not empty; Try again '
       'reads it', (tester) async {
     await _pump(tester, failSites: 1);

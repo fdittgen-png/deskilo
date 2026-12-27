@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/format/cents.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/navigation/place_seams.dart';
 import '../../../../core/nfc/nfc_uid_reader.dart';
 import '../../../../core/scan/qr_scan_widget.dart';
 import '../../../../core/settings/booking_windows.dart';
@@ -392,6 +393,8 @@ class _SpaceSheetState extends ConsumerState<_SpaceSheet> {
           priceLine: priceLine,
           officeId: widget.kind == SpaceKind.office ? office?.id : null,
         ),
+        if ((ref.watch(placeNoteProvider), _rentalPlace()) case (final note?, final place?))
+          note((kind: place.kind.name, id: place.id)),
         if (wholeTarget != null)
           ...SpaceWholeSection(
             bookability: space,

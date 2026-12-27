@@ -5473,6 +5473,7 @@
       }
     }
   },
+  "calendarFilterPlace": "Lugar",
   "calendarFilters": "Filtros",
   "calendarGroupActivity": "Avisos y mensajes",
   "calendarGroupBookings": "Reservas y presencia",
@@ -5550,6 +5551,7 @@
   "@calendarNothingHere": {
     "description": "#718/#719 - calendar hub"
   },
+  "calendarPlaceGone": "El lugar de este enlace ya no está en el plano. Se muestran todos los lugares.",
   "calendarPrevious": "Anterior",
   "@calendarPrevious": {
     "description": "#718/#719 - calendar hub"
@@ -17074,6 +17076,13 @@
   "@leaseAddTerm": {
     "description": "#2569 premises lease"
   },
+  "leaseAfterHeld": "La rescisión espera una decisión. La lista vale para el fin solicitado.",
+  "leaseAfterIntro": "Esto sigue previsto en los lugares después de su último día. No se ha cancelado nada ni se ha avisado a nadie. Usted decide qué hacer.",
+  "leaseAfterNothing": "Guardado. No afecta a ninguna clase ni reserva.",
+  "leaseAfterNothingHeld": "La rescisión espera una decisión. No afectaría a ninguna clase ni reserva.",
+  "leaseAfterTitle": "Lo que termina con él",
+  "leaseAfterWeekly": "{count, plural, =1{1 clase semanal} other{{count} clases semanales}}",
+  "leaseAfterWeeklyWhen": "cada {weekday}, {time}, desde el {from}",
   "leaseAmountNotAdded": "El primer importe no se ha añadido. Inténtelo de nuevo en un momento.",
   "leaseCommitmentExpected": "Esperado",
   "@leaseCommitmentExpected": {
@@ -17419,6 +17428,8 @@
       }
     }
   },
+  "leaseOfPlace": "Cubierto por el contrato «{lease}»",
+  "leaseOfPlaceUntil": "Cubierto por el contrato «{lease}» hasta el {day}",
   "leaseOldLevels": "Anotado antes: {text}",
   "leasePeriodLine": "Del {from} al {to}: {amount}",
   "leasePlaceBeforeFrom": "El último día de {name} es anterior al primero, el {date}.",
@@ -17665,6 +17676,21 @@
   "@leaseTitle": {
     "description": "#2569 premises lease"
   },
+  "leaseUseBookable": "Se puede reservar",
+  "leaseUseBookings": "{count, plural, =1{1 reserva} other{{count} reservas}}",
+  "leaseUseCalendar": "Ver en el calendario",
+  "leaseUseClassUnnamed": "Clase",
+  "leaseUseClasses": "{count, plural, =1{1 clase} other{{count} clases}}",
+  "leaseUseDay": "Elegir un día",
+  "leaseUseFirstShown": "Se muestran los primeros {shown} de {total}.",
+  "leaseUseNext": "Semana siguiente",
+  "leaseUseNoPlaces": "El contrato no cubre ningún lugar esta semana.",
+  "leaseUseNotBookable": "No se puede reservar",
+  "leaseUsePrevious": "Semana anterior",
+  "leaseUseRooms": "{count, plural, =1{Sala de clases: {names}} other{Salas de clases: {names}}}",
+  "leaseUseTitle": "Cómo se usa",
+  "leaseUseUnused": "Sin uso esta semana",
+  "leaseUseWeek": "Del {from} al {to}",
   "leaseVarianceAccept": "Aceptar la diferencia",
   "leaseVarianceDone": "La diferencia está aceptada",
   "leaseVarianceLineText": "{reference}: diferencia aceptada {amount}",
@@ -32224,6 +32250,8 @@
   "@siteLegalId": {
     "description": "#945 sites: siteLegalId"
   },
+  "siteMoveCovered": "Dos contratos en curso cubrirían entonces el mismo lugar. Pregunte a alguien que pueda leer los contratos.",
+  "siteMoveRefused": "No se ha cambiado nada. {reason}",
   "siteName": "Nombre de la sede",
   "@siteName": {
     "description": "#945 sites: siteName"

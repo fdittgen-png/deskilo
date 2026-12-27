@@ -43,10 +43,15 @@ String leasePlaceRefusalText(BuildContext context, LeasePlaceRefusal refusal) {
 
 /// The days of [place] in words, or null where they are those of the lease that starts on [startsOn].
 String? _placeDays(BuildContext context, LeasePlace place, DateTime? startsOn) {
+  return leaseDaysText(context, place.from == startsOn ? null : place.from, place.to);
+}
+
+/// The days [first] to [last] in words, either left out where it says nothing; null without both.
+String? leaseDaysText(BuildContext context, DateTime? first, DateTime? last) {
   final l10n = context.l10n;
   final days = appFormatOf(context).dates(DateShape.date);
-  final from = place.from == null || place.from == startsOn ? null : days.format(place.from!);
-  final to = place.to == null ? null : days.format(place.to!);
+  final from = first == null ? null : days.format(first);
+  final to = last == null ? null : days.format(last);
   return switch ((from, to)) {
     (null, null) => null,
     (final from?, null) => l10n.leasePlaceFrom(from),

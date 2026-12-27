@@ -16109,6 +16109,12 @@ abstract class AppLocalizations {
   /// **'Alert: {label}'**
   String calendarEventTitle(String label);
 
+  /// The filter of the calendar that shows one place
+  ///
+  /// In en, this message translates to:
+  /// **'Place'**
+  String get calendarFilterPlace;
+
   /// #4021 — the calendar's control that holds its secondary filters (the kinds) on a phone, and the title of their sheet.
   ///
   /// In en, this message translates to:
@@ -16246,6 +16252,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Nothing on these dates.'**
   String get calendarNothingHere;
+
+  /// The address names a place that is not on the plan any more
+  ///
+  /// In en, this message translates to:
+  /// **'The place of this link is no longer on the plan. All places are shown.'**
+  String get calendarPlaceGone;
 
   /// #718/#719 - calendar hub
   ///
@@ -48820,6 +48832,48 @@ abstract class AppLocalizations {
   /// **'New amount'**
   String get leaseAddTerm;
 
+  /// The notice is held until somebody decides
+  ///
+  /// In en, this message translates to:
+  /// **'The notice waits for a decision. The list is for the end you asked for.'**
+  String get leaseAfterHeld;
+
+  /// Nothing was done with the classes and bookings listed below
+  ///
+  /// In en, this message translates to:
+  /// **'These still stand on the places after their last day. Nothing was cancelled and nobody was told. You decide what happens with them.'**
+  String get leaseAfterIntro;
+
+  /// Said after a lease was saved or notice was given
+  ///
+  /// In en, this message translates to:
+  /// **'Saved. No class and no booking is affected.'**
+  String get leaseAfterNothing;
+
+  /// Said after a notice that is held for a decision
+  ///
+  /// In en, this message translates to:
+  /// **'The notice waits for a decision. No class and no booking would be affected.'**
+  String get leaseAfterNothingHeld;
+
+  /// The classes and bookings that stand on places after the lease has ended there
+  ///
+  /// In en, this message translates to:
+  /// **'What ends with it'**
+  String get leaseAfterTitle;
+
+  /// How many weekly classes go on after the end
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 weekly class} other{{count} weekly classes}}'**
+  String leaseAfterWeekly(int count);
+
+  /// When a weekly class is given; all parts arrive formatted
+  ///
+  /// In en, this message translates to:
+  /// **'every {weekday}, {time}, from {from}'**
+  String leaseAfterWeeklyWhen(String weekday, String time, String from);
+
   /// Said after "The lease is saved as a draft" when its first amount could not be added
   ///
   /// In en, this message translates to:
@@ -49258,6 +49312,18 @@ abstract class AppLocalizations {
   /// **'{count, plural, one{1 occurrence was already presented for a date after the end.} other{{count} occurrences were already presented for a date after the end.}}'**
   String leaseOccurrencesAfter(int count);
 
+  /// On the page of a place: the lease that covers it
+  ///
+  /// In en, this message translates to:
+  /// **'Covered by the lease “{lease}”'**
+  String leaseOfPlace(String lease);
+
+  /// On the page of a place: the lease that covers it and the last day
+  ///
+  /// In en, this message translates to:
+  /// **'Covered by the lease “{lease}” until {day}'**
+  String leaseOfPlaceUntil(String lease, String day);
+
   /// Recording and showing a premises lease: "Written earlier: {text}"
   ///
   /// In en, this message translates to:
@@ -49657,6 +49723,96 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Premises lease'**
   String get leaseTitle;
+
+  /// The place, or something in it, can be booked
+  ///
+  /// In en, this message translates to:
+  /// **'Can be booked'**
+  String get leaseUseBookable;
+
+  /// How many bookings stand on the place
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 booking} other{{count} bookings}}'**
+  String leaseUseBookings(int count);
+
+  /// Opens the calendar on this place and week
+  ///
+  /// In en, this message translates to:
+  /// **'Show in the calendar'**
+  String get leaseUseCalendar;
+
+  /// A class whose service has no name
+  ///
+  /// In en, this message translates to:
+  /// **'Class'**
+  String get leaseUseClassUnnamed;
+
+  /// How many classes stand on the place
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 class} other{{count} classes}}'**
+  String leaseUseClasses(int count);
+
+  /// Opens the week of a chosen day
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a day'**
+  String get leaseUseDay;
+
+  /// The list holds fewer than there are
+  ///
+  /// In en, this message translates to:
+  /// **'The first {shown} of {total} are listed.'**
+  String leaseUseFirstShown(int shown, int total);
+
+  /// One week ahead
+  ///
+  /// In en, this message translates to:
+  /// **'Next week'**
+  String get leaseUseNext;
+
+  /// No place of the lease is covered in the week shown
+  ///
+  /// In en, this message translates to:
+  /// **'The lease covers no place in this week.'**
+  String get leaseUseNoPlaces;
+
+  /// Nothing in the place can be booked
+  ///
+  /// In en, this message translates to:
+  /// **'Cannot be booked'**
+  String get leaseUseNotBookable;
+
+  /// One week back
+  ///
+  /// In en, this message translates to:
+  /// **'Previous week'**
+  String get leaseUsePrevious;
+
+  /// The class rooms on a place, by name
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Class room: {names}} other{Class rooms: {names}}}'**
+  String leaseUseRooms(int count, String names);
+
+  /// The button and the page that show how the places of a lease are used in a week
+  ///
+  /// In en, this message translates to:
+  /// **'How it is used'**
+  String get leaseUseTitle;
+
+  /// No class and no booking stands on the place in the week shown
+  ///
+  /// In en, this message translates to:
+  /// **'Unused this week'**
+  String get leaseUseUnused;
+
+  /// The week shown; both days arrive formatted
+  ///
+  /// In en, this message translates to:
+  /// **'{from} to {to}'**
+  String leaseUseWeek(String from, String to);
 
   /// Shown as a text in lease commitments sheet (money), and 1 other place.
   ///
@@ -96462,6 +96618,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Establishment registration (SIRET)'**
   String get siteLegalId;
+
+  /// Said to somebody who may not read the leases
+  ///
+  /// In en, this message translates to:
+  /// **'Two running leases would then cover the same place. Ask somebody who can read the leases.'**
+  String get siteMoveCovered;
+
+  /// A floor was not moved, a site not deleted or not made the default one
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing was changed. {reason}'**
+  String siteMoveRefused(String reason);
 
   /// #945 sites: siteName
   ///

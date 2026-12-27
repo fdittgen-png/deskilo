@@ -8,6 +8,7 @@ import '../application/lease_commands.dart';
 import '../data/supabase_lease_commitment_repository.dart';
 import '../data/supabase_premises_lease_repository.dart';
 import '../domain/lease_commitment.dart';
+import '../domain/lease_use.dart';
 import '../domain/premises_lease.dart';
 import 'credit_providers.dart';
 import 'recorded_suppliers.dart';
@@ -32,6 +33,13 @@ final premisesLeasesProvider = FutureProvider.autoDispose
         (leases, keys) => [for (final l in leases) recordingLease(l, keys)],
       ),
       name: 'premisesLeasesProvider',
+    );
+
+/// How the places of one lease are used in the week that begins on [monday], and what ends with it.
+final leaseUseProvider = FutureProvider.autoDispose
+    .family<LeaseUse, ({String workspaceId, String leaseId, DateTime monday})>(
+      (ref, key) => ref.watch(premisesLeaseRepositoryProvider).placesUse(key.workspaceId, key.leaseId, on: key.monday),
+      name: 'leaseUseProvider',
     );
 
 final leaseCommitmentRepositoryProvider = Provider<LeaseCommitmentRepository>(

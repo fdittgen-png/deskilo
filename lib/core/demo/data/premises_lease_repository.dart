@@ -1,7 +1,9 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 
+import '../../../features/money/domain/lease_use.dart';
 import '../../../features/money/domain/premises_lease.dart';
+import '../../../features/reservations/domain/reservation.dart';
 import '../../codes/dk_code.dart';
 import '../../places/plan_places.dart';
 import '../../time/calendar_days.dart';
@@ -24,6 +26,9 @@ class FakePremisesLeaseRepository implements PremisesLeaseRepository {
 
   /// The plan the places of a lease are on; null (a lease alone, in a test) takes every place as it is sent.
   PlanPlaces Function()? plan;
+
+  /// The bookings of the space, for what stands on the places of a lease; null (a lease alone, in a test) has none.
+  Iterable<Reservation> Function()? bookings;
 
   /// [term] of the lease [leaseId] with its periods settled, or as it is where none are written.
   LeaseTerm _settled(String leaseId, LeaseTerm term) => periods?.settle(leaseId, term) ?? term;
@@ -57,6 +62,7 @@ class FakePremisesLeaseRepository implements PremisesLeaseRepository {
     ({DateTime given, DateTime end, String reason})? notice,
     List<LeaseSettlement>? settlements,
     List<LeasePlace>? readPlaces,
+    LeaseAfter? after,
   }) => PremisesLease(
     id: l.id,
     revision: readPlaces == null ? l.revision + 1 : l.revision,
@@ -86,7 +92,74 @@ class FakePremisesLeaseRepository implements PremisesLeaseRepository {
         : l.depositDueBackCents,
     terms: terms ?? l.terms,
     settlements: settlements ?? l.settlements,
+    after: after,
   );
+
+  /// The bookings on, in or around [places] between two moments, earliest first. Classes are kept by no store the leases know.
+  List<LeaseStanding> _standing(Iterable<PlaceRef> places, DateTime from, DateTime? to) {
+    final on = plan?.call();
+    if (on == null) return const [];
+    bool meets(PlaceRef a, PlaceRef b) => a == b || (on[a] != null && on.above(on[a]!).any((up) => up.ref == b));
+    final found = <LeaseStanding>[];
+    for (final b in bookings?.call() ?? const <Reservation>[]) {
+      if (!b.isActive || !b.endsAt.isAfter(from) || (to != null && !b.startsAt.isBefore(to))) continue;
+      final at = [
+        (PlaceKind.seat, b.seatId),
+        (PlaceKind.desk, b.deskId),
+        (PlaceKind.office, b.officeId),
+        (PlaceKind.level, b.levelId),
+      ].where((t) => t.$2 != null).firstOrNull;
+      final target = at == null ? null : on[(kind: at.$1.name, id: at.$2!)];
+      if (target == null || !places.any((p) => meets(target.ref, p) || meets(p, target.ref))) continue;
+      found.add(LeaseStanding(place: target.name, startsAt: b.startsAt, endsAt: b.endsAt));
+    }
+    return found..sort((a, b) => a.startsAt.compareTo(b.startsAt));
+  }
+
+  /// The day after [day], from which on a place is no longer covered.
+  static DateTime _dayAfter(DateTime day) => DateTime.utc(day.year, day.month, day.day + 1);
+
+  /// What stands on the places of [l] after their last day, where they have one.
+  LeaseAfter _afterOf(PremisesLease l) {
+    final seen = <LeaseStanding>{};
+    for (final p in l.places) {
+      final ends = [?p.to, ?l.effectiveEnd]..sort();
+      if (ends.isEmpty) continue;
+      final stays = l.places.any((other) => other.ref == p.ref && other.to == null && l.effectiveEnd == null);
+      if (!stays) seen.addAll(_standing([p.ref], _dayAfter(ends.first), null));
+    }
+    return LeaseAfter(bookings: seen.toList()..sort((a, b) => a.startsAt.compareTo(b.startsAt)));
+  }
+
+  /// [l] as the answer to a change that may end a place's time.
+  PremisesLease _answered(PremisesLease l, String requestId) => _answers[requestId] = _copy(l, readPlaces: l.places, after: _afterOf(l));
+
+  @override
+  Future<LeaseUse> placesUse(String workspaceId, String leaseId, {required DateTime on}) async {
+    final l = leases[_find(leaseId)], known = plan?.call();
+    final monday = DateTime.utc(on.year, on.month, on.day - on.weekday + 1), sunday = monday.add(const Duration(days: 6));
+    bool covered(LeasePlace p) =>
+        !(p.from ?? l.startsOn).isAfter(sunday) && ![?p.to, ?l.effectiveEnd].any((last) => _dayAfter(last).isBefore(_dayAfter(monday)));
+    return LeaseUse(
+      from: monday,
+      to: sunday,
+      places: [
+        for (final p in l.places)
+          if (covered(p))
+            LeasePlaceUse(
+              kind: p.kind,
+              id: p.id,
+              path: _named(p, p.from ?? l.startsOn).path,
+              from: p.from,
+              to: p.to,
+              // a seat is what is booked in the Demo
+              bookable: known?.all.any((s) => s.kind == PlaceKind.seat && (s.ref == p.ref || known.above(s).any((up) => up.ref == p.ref))) ?? false,
+              bookings: _standing([p.ref], monday, _dayAfter(sunday)),
+            ),
+      ],
+      after: l.status == LeaseStatus.draft ? const LeaseAfter() : _afterOf(l),
+    );
+  }
 
   @override
   Future<List<PremisesLease>> fetchLeases(String workspaceId) async => [
@@ -149,7 +222,7 @@ class FakePremisesLeaseRepository implements PremisesLeaseRepository {
     _checkCovered(places, id: l.id);
     // an amend changes what the draft carries and keeps the rest, as the server does
     final amended = _copy(l);
-    return _put(
+    final saved = _put(
       PremisesLease(
         id: amended.id,
         revision: amended.revision,
@@ -176,6 +249,8 @@ class FakePremisesLeaseRepository implements PremisesLeaseRepository {
       ),
       draft.requestId,
     );
+    final gaveBack = l.status != LeaseStatus.draft && l.places.any((p) => p.to == null && !places.any((q) => q.ref == p.ref && q.to == null));
+    return gaveBack ? _answered(saved, draft.requestId) : saved;
   }
 
   /// The places of [draft] as the lease [had] will hold them, each with its first day and its name on the plan. One from before
@@ -353,7 +428,7 @@ class FakePremisesLeaseRepository implements PremisesLeaseRepository {
       for (final t in l.terms)
         _settled(l.id, _termWith(t, effectiveTo: t.effectiveTo ?? command.effectiveEnd)),
     ];
-    return _put(
+    final ended = _put(
       _copy(
         l,
         status: LeaseStatus.noticeGiven,
@@ -366,6 +441,7 @@ class FakePremisesLeaseRepository implements PremisesLeaseRepository {
       ),
       command.requestId,
     );
+    return _answered(ended, command.requestId);
   }
 
   @override

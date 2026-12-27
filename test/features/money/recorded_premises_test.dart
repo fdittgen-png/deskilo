@@ -10,6 +10,7 @@ import 'package:deskilo/core/demo/data/supplier_repository.dart';
 import 'package:deskilo/core/privacy/recording_privacy.dart';
 import 'package:deskilo/core/ui/async_read_body.dart' show ReadFailureBanner;
 import 'package:deskilo/features/money/domain/lease_commitment.dart';
+import 'package:deskilo/features/money/domain/lease_use.dart';
 import 'package:deskilo/features/money/domain/premises_lease.dart';
 import 'package:deskilo/features/money/domain/purchase.dart';
 import 'package:deskilo/features/money/domain/room_rental.dart';
@@ -41,6 +42,10 @@ class _Premises implements PremisesLeaseRepository, RoomRentalRepository {
   _Premises(this.supplier);
 
   final String supplier;
+
+  /// Not asked for here.
+  @override
+  Future<LeaseUse> placesUse(String workspaceId, String leaseId, {required DateTime on}) => throw UnimplementedError();
 
   /// Holds the next reads back until it completes; completed with an error, they fail with it.
   Completer<void>? gate;

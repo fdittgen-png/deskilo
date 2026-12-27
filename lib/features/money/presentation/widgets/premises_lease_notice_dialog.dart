@@ -11,16 +11,18 @@ import '../../../../core/time/clock.dart';
 import '../../../../core/trace/guarded.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/open_modal.dart';
+import '../../domain/lease_use.dart';
 import '../../domain/premises_lease.dart';
 import '../../providers/premises_lease_providers.dart';
 import 'premises_lease_dialogs.dart';
 
-/// Records notice on [lease]: who gave it, when, why, and the day it ends.
-Future<bool?> showLeaseNoticeDialog(
+/// Records notice on [lease]: who gave it, when, why, and the day it ends. Answers what ends with it once the server has the
+/// notice, also when it waits for a decision; null when none was given.
+Future<LeaseEnding?> showLeaseNoticeDialog(
   BuildContext context,
   String workspaceId,
   PremisesLease lease,
-) => showAppDialog<bool>(
+) => showAppDialog<LeaseEnding>(
   context: context,
   builder: (_) => _NoticeDialog(workspaceId: workspaceId, lease: lease),
 );
@@ -70,6 +72,7 @@ class _NoticeDialogState extends ConsumerState<_NoticeDialog> {
       requestId: _requestId,
     );
     final navigator = Navigator.of(context);
+    LeaseEnding? ending;
     final ok = await runGuarded(
       context,
       domain: 'money',
@@ -77,12 +80,17 @@ class _NoticeDialogState extends ConsumerState<_NoticeDialog> {
       requestId: _requestId,
       errorText: context.l10n.leaseNoticeRefused,
       action: () => writeNeeding(ref, NeededFunction.expenses, () async {
-        await ref
-            .read(leaseCommandProvider)
-            .giveNotice(widget.workspaceId, widget.lease, sent);
+        try {
+          final ended = await ref.read(leaseCommandProvider).giveNotice(widget.workspaceId, widget.lease, sent);
+          ending = (after: ended?.after, held: false);
+        } on LeaseChangeHeld catch (e, st) {
+          ending = (after: e.after, held: true);
+          Error.throwWithStackTrace(e, st);
+        }
       }),
     );
-    if (ok && mounted) navigator.pop(true);
+    // a held notice is given too: sending it once more would only ask twice
+    if ((ok || (ending?.held ?? false)) && mounted) navigator.pop(ending);
   }
 
   @override
@@ -139,7 +147,7 @@ class _NoticeDialogState extends ConsumerState<_NoticeDialog> {
       actions: [
         TextButton(
           key: const ValueKey('notice-cancel'),
-          onPressed: () => Navigator.of(context).pop(false),
+          onPressed: () => Navigator.of(context).pop(),
           child: Text(material.cancelButtonLabel),
         ),
         NeedsFunction(

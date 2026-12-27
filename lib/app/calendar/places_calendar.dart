@@ -12,6 +12,7 @@ import 'package:schedule_board/schedule_board.dart';
 
 import '../../core/l10n/context_l10n.dart';
 import '../../core/l10n/customer_name_text.dart';
+import '../../core/places/plan_places_provider.dart';
 import '../../core/state/keeps_shown_people.dart';
 import '../../core/state/kept_unless_refused.dart';
 import '../../core/state/settled_value.dart';
@@ -85,6 +86,9 @@ class _PlacesCalendarState extends ConsumerState<PlacesCalendar> {
   List<BoardItem<Reservation>> _held = const [];
   bool _exporting = false;
 
+  /// The place the filter names, on the plan; null without one, and while the plan is not read or no longer has it.
+  PlaceScope? _scope;
+
   /// What had the keyboard when a booking opened; it is given back when the booking closes.
   FocusNode? _before;
 
@@ -111,13 +115,20 @@ class _PlacesCalendarState extends ConsumerState<PlacesCalendar> {
         const <String, String>{}; // empty-ok: a name not read is not invented
     final span = (from: _board.weeks.first.date, to: (_board.weeks.last + 1).date);
     final read = keptUnlessRefused(ref.watch(deskCalendarDataProvider(span)));
+    // a place asked for is known by the plan: until that is read nothing is shown, or all places would pass for the one
+    final wanted = widget.filter.place;
+    final plan = wanted == null ? null : keptUnlessRefused(ref.watch(planPlacesProvider));
+    final at = plan?.value?[wanted];
+    _scope = at == null ? null : PlaceScope(plan!.value!, at);
+    final waits = wanted != null && plan?.value == null;
     if (read.value case final data?) _take(data, names);
-    final data = _data;
+    final data = waits ? null : _data;
     List<BoardFilterChoice<DeskFilter>> choices(DeskFilter filter) =>
-        placeChoices(l10n, filter, levels: data?.levels ?? const [], members: names);
+        placeChoices(l10n, filter, levels: data?.levels ?? const [], members: names, placeName: at == null ? null : plan!.value!.fullPath(at));
     final mayBook =
         ref.watch(myPermissionsProvider).contains(WorkspacePermission.makeReservations) && _seats.isNotEmpty;
     final entries = switch (read.value) {
+      _ when waits => null,
       null => null,
       final known => _entries(known, names),
     };
@@ -126,9 +137,11 @@ class _PlacesCalendarState extends ConsumerState<PlacesCalendar> {
     final board = AppBoard<Reservation>(
       key: const ValueKey('places-calendar'),
       controller: _board,
-      read: read,
+      read: waits ? plan! : read,
       items: entries,
-      onRetry: () => ref.invalidate(deskCalendarDataProvider),
+      onRetry: () => ref
+        ..invalidate(deskCalendarDataProvider)
+        ..invalidate(planPlacesProvider),
       zone: _zone,
       compact: widget.board.compact,
       options: widget.board.options.copyWith(creates: mayBook),
@@ -165,6 +178,15 @@ class _PlacesCalendarState extends ConsumerState<PlacesCalendar> {
       child: Column(
         children: [
           const UnreadableRowsNotice(areas: [reservationsArea]),
+          if (wanted != null && !waits && at == null)
+            InlineBanner(
+              key: const ValueKey('calendar-place-gone'),
+              icon: Icons.info_outline,
+              severity: InlineBannerSeverity.info,
+              text: l10n.calendarPlaceGone,
+              actionLabel: MaterialLocalizations.of(context).okButtonLabel,
+              onAction: () => widget.onFilter(widget.filter.withPlace(null)),
+            ),
           Expanded(
             child: DeskBookingStage(
               listMin: _board.period == BoardPeriod.week && _board.form != BoardForm.list
@@ -246,6 +268,7 @@ class _PlacesCalendarState extends ConsumerState<PlacesCalendar> {
       bookings: _kept(data),
       names: data.names,
       levelOf: data.levelOf,
+      scope: _scope,
     );
   }
 
@@ -255,6 +278,7 @@ class _PlacesCalendarState extends ConsumerState<PlacesCalendar> {
     from: _zone.instantOf(_board.weeks.first, 0),
     to: _zone.instantOf(_board.weeks.last + 1, 0),
     facts: data.facts,
+    scope: _scope,
   );
 
   List<BoardItem<Reservation>> _entries(DeskCalendarData data, Map<String, String> names) => [
