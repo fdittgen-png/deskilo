@@ -15,6 +15,7 @@ const helpAnchorIndex = <String>{
   HelpAnchor.workspaceBusinessKind,
   HelpAnchor.collaborateAttention,
   MoneyHelpAnchor.moneySales,
+  MoneyHelpAnchor.invoicingProjectReport,
   MoneyHelpAnchor.moneyPurchases,
   MoneyHelpAnchor.moneyPurchasesDelivery,
   MoneyHelpAnchor.moneyPurchasesLinked,

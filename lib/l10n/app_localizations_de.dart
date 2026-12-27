@@ -43479,6 +43479,14 @@ class AppLocalizationsDe extends AppLocalizations {
   String get portalSendCode => 'Anmeldecode senden';
 
   @override
+  String get portalTestBusiness =>
+      'Ein Testbetrieb: Hier wird nichts wirklich gebucht oder berechnet.';
+
+  @override
+  String get portalTestPublish =>
+      'Das ist ein Testbetrieb. Alle können ihn sehen, sobald er im öffentlichen Verzeichnis sichtbar ist.';
+
+  @override
   String get portalUseCode => 'E-Mail-Code verwenden';
 
   @override
@@ -44803,6 +44811,111 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get projectWaitingHelp =>
       'Diese Zeit zählt in keiner Summe, bis sie angenommen ist.';
+
+  @override
+  String get projectWorkAllDates => 'Alle Tage';
+
+  @override
+  String get projectWorkBasis => 'Grundlage';
+
+  @override
+  String get projectWorkBillableHours => 'Abrechenbare Stunden';
+
+  @override
+  String get projectWorkByDay => 'Nach Arbeitstag';
+
+  @override
+  String get projectWorkCost => 'Kosten vor MwSt.';
+
+  @override
+  String get projectWorkCostWithVat => 'Kosten mit MwSt.';
+
+  @override
+  String projectWorkCounted(String time) {
+    return '$time gezählt, nach Arbeitstag';
+  }
+
+  @override
+  String get projectWorkExport => 'Exportieren (CSV)';
+
+  @override
+  String projectWorkFilters(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Filter ($count)',
+      one: 'Filter ($count)',
+      zero: 'Filter',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String projectWorkFrom(String day) {
+    return 'Ab $day';
+  }
+
+  @override
+  String get projectWorkGone => 'Nicht mehr vorhanden';
+
+  @override
+  String projectWorkInvoiceSelected(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Auswahl abrechnen ($count)',
+      one: 'Auswahl abrechnen ($count)',
+      zero: 'Auswahl abrechnen',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String projectWorkLater(String time, String amount) {
+    return 'Für später geplant und nicht mitgezählt: $time, $amount';
+  }
+
+  @override
+  String get projectWorkMilestoneGone =>
+      'Diesen Meilenstein gibt es nicht mehr.';
+
+  @override
+  String get projectWorkMinutes => 'Zeit in Minuten';
+
+  @override
+  String get projectWorkNet => 'Umsatz netto';
+
+  @override
+  String get projectWorkNoSuppliers =>
+      'Arbeit von Lieferanten steht nicht in dieser Liste. Dafür brauchen Sie das Recht für Einkäufe.';
+
+  @override
+  String get projectWorkNoneFound => 'Keine Arbeit passt zu diesen Filtern.';
+
+  @override
+  String get projectWorkNotOnInvoice =>
+      'Nur Zeiten und Verkäufe kommen auf eine Rechnung.';
+
+  @override
+  String get projectWorkPersonGone => 'Diese Person ist nicht mehr im Projekt.';
+
+  @override
+  String get projectWorkPrice => 'Preis vor MwSt.';
+
+  @override
+  String get projectWorkPrint => 'Drucken (PDF)';
+
+  @override
+  String get projectWorkPrintFailed =>
+      'Die Liste konnte nicht für den Druck vorbereitet werden. Versuchen Sie es erneut.';
+
+  @override
+  String get projectWorkThisWeek => 'Diese Woche';
+
+  @override
+  String projectWorkUntil(String day) {
+    return 'Bis $day';
+  }
 
   @override
   String projectsAddKind(String kind) {
@@ -48497,6 +48610,26 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get recordsFilter => 'Filtern';
+
+  @override
+  String get recordsJoinChanged =>
+      'Einer der beiden Datensätze wurde inzwischen geändert. Öffnen Sie die Vorschau noch einmal und prüfen Sie sie.';
+
+  @override
+  String get recordsJoinDetailsNotSeen =>
+      'Einige Angaben dieser Datensätze werden Ihnen nicht angezeigt. Jemand, der sie lesen darf, muss sie vergleichen.';
+
+  @override
+  String get recordsJoinOwnRecord =>
+      'Das muss jemand anderes tun: Einer dieser Datensätze ist Ihr eigener.';
+
+  @override
+  String get recordsJoinRefused =>
+      'Diese beiden Datensätze können nicht zusammengeführt werden.';
+
+  @override
+  String get recordsJoinUsed =>
+      'Diese Zusammenführung kann nicht mehr rückgängig gemacht werden: Etwas, das übertragen wurde, wurde seither benutzt oder geändert.';
 
   @override
   String get recordsLocationAoNotice =>
@@ -54251,7 +54384,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get searchWordsFunctionProjectTime =>
-      'Stundenzettel, Stunden, Arbeitszeit, Zeiterfassung';
+      'Stundenzettel, Stunden, Arbeitszeit, Zeiterfassung, Stundenbericht';
 
   @override
   String get searchWordsFunctionPromotions =>

@@ -1782,6 +1782,7 @@ Seleziona **Dotazioni** e **Accessibilità** solo per informazioni che puoi conf
 - I campi contrassegnati **Dalle informazioni dello spazio** seguono i dati propri dello spazio. **Usa le informazioni dello spazio** li ripristina dopo che li ha modificati.
 - **Ripristina tutti i dati pubblici dalle informazioni dello spazio** sostituisce ogni campo che ha un corrispondente nello spazio.
 - Gli amministratori possono scegliere da sé se essere mostrati come amministratori pubblici.
+- La pagina di un'attività di prova porta il segno **Prova** per ogni visitatore. Finché è pubblicato anche il lato reale, Scoprire mostra solo quello; la pagina del lato di prova si apre comunque dal suo indirizzo.
 
 **Vedi anche:** [Scoprire e la rete pubblica](help:user.collaborate.discover)
 

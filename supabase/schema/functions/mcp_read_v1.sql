@@ -139,7 +139,7 @@ begin
                  'kind', i.kind, 'total_cents', i.total_cents, 'currency', i.currency,
                  'issued_at', i.issued_at, 'voided', i.voided_at is not null) as r
           from public.invoices i
-         where i.workspace_id = p_workspace_id and i.member_id = p_member.id
+         where i.workspace_id = p_workspace_id and i.member_id = any (public.member_records(p_member.id))
            and (v_after_at is null or (i.issued_at, i.id) < (v_after_at, v_after_id))
          order by i.issued_at desc, i.id desc
          limit v_limit + 1) q;

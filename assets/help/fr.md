@@ -1768,6 +1768,7 @@ Vous voulez trouver des entreprises qui se publient, et écrire à leurs hôtes.
 - Écrire à quelqu'un ou demander à rejoindre vous connecte d'abord au serveur de cette entreprise, et vous demande votre accord avant que quoi que ce soit soit envoyé.
 - Vos messages avec des personnes d'autres serveurs apparaissent dans [Messages](help:user.collaborate.messages) ; gérez ces serveurs sous **Serveurs connectés** dans [Confidentialité et compte](app:/me/account).
 - Les propriétaires publient leur page depuis leurs réglages.
+- Une entreprise de test porte la marque **Test** : rien n'y est réservé ni facturé pour de vrai. Une entreprise publiée avec son côté de test apparaît une seule fois, comme la vraie.
 
 **Voir aussi:** [Trouver un espace](help:user.start.find) · [Démarrer une conversation ou un groupe](help:user.collaborate.messages-new)
 
@@ -6695,6 +6696,7 @@ Choisissez **Équipements** et **Accessibilité** uniquement pour des faits que 
 - Les champs marqués **Repris des informations de l’espace** suivent les informations propres à l'espace. **Utiliser les informations de l’espace** les rétablit après modification.
 - **Rétablir toutes les données publiques depuis les informations de l’espace** remplace chaque champ qui a un équivalent dans l'espace.
 - Les administrateurs peuvent choisir eux-mêmes s'ils sont affichés comme administrateurs publics.
+- La page d'une entreprise de test porte la marque **Test** pour chaque visiteur. Tant que le côté réel est publié aussi, Découvrir ne montre que celui-ci ; la page du côté de test s'ouvre toujours par son adresse.
 
 **Voir aussi:** [Découvrir et le réseau public](help:user.collaborate.discover)
 
@@ -8999,6 +9001,33 @@ Vous avez convenu avec un client de ce qu'un projet livre et pour quand, peut-ê
 - Un jalon daté figure aussi dans le calendrier, pour qui facture, et comme repère sur le **Planning**. Les jalons que vous y planifiez comme tâches sont distincts : ils décident de la fin du projet.
 
 **Voir aussi:** [Mener un projet client](help:user.invoicing.projects) · [Planifier un projet](help:user.invoicing.project-schedule)
+
+### Le travail d'un projet sous forme de rapport
+
+**Public:** Propriétaire · Administrateur·rice facturation
+
+Vous voulez savoir ce qui a été fait sur un projet en une semaine ou un mois, par qui et pour quelle partie, ou le facturer. La liste du travail y répond : restreignez-la, lisez ce qu'elle représente, puis imprimez-la, exportez-la ou facturez-la.
+
+**Étapes**
+
+1. Ouvrez un projet et touchez **Travail**.
+2. Restreignez la liste : touchez **Cette semaine**, ou **Toutes les dates** pour choisir les jours. **Personne**, **Jalon**, **Type** et **État** la restreignent davantage. Sur un téléphone, ils se trouvent derrière **Filtrer**, qui indique combien sont actifs.
+3. Lisez les totaux au-dessus des lignes : **Heures**, **Heures facturables** et **Ventes HT**.
+4. Touchez **Imprimer (PDF)** pour une feuille avec ces lignes et leurs totaux, ou **Exporter (CSV)** pour un fichier qu'un tableur ouvre.
+5. Pour facturer, cochez le travail et touchez **Facturer la sélection**. Le choix de ce qui va sur la facture s'ouvre avec ces lignes cochées.
+6. **Effacer les filtres** ramène toute la liste.
+
+**Bon à savoir**
+
+- **Les totaux sont ceux des lignes affichées**, pas de tout le projet. Sans filtre, ce sont les chiffres de l'aperçu.
+- **Par jour de travail.** Le travail compte au jour où il a été fait, pas au jour où il a été saisi ou facturé. Ce qui est prévu pour un jour ultérieur n'est pas compté ; une ligne en dessous dit combien c'est.
+- **Seul le travail terminé peut être coché**, c'est-à-dire celui dans l'état **À facturer**. Une ligne qui ne peut pas être cochée dit pourquoi.
+- **Jalon** est là tant que l'entreprise utilise les jalons. Un filtre sur un jalon ou une personne qui n'existe plus le dit et laisse la liste vide.
+- **Qui voit quoi.** **Imprimer (PDF)** et **Exporter (CSV)** demandent le droit **Exporter la comptabilité et les données**. **Coût HT** et le travail des fournisseurs sont là avec le droit **Saisir les factures fournisseur**, sur la page, dans le fichier et sur papier. Regardez les colonnes avant de remettre une feuille à un client : elle montre vos coûts si vous avez le droit de les lire.
+- L'adresse de la page garde les filtres : un lien que vous partagez ouvre la même liste pour qui a le droit de la voir.
+- **Pour votre propre temps**, la page **Temps** a le même choix de jours. Elle dit combien d'heures des jours affichés comptent ; le temps qui attend encore une réponse ne compte pas.
+
+**Voir aussi:** [Mener un projet client](help:user.invoicing.projects) · [Jalons et prix fixes](help:user.invoicing.project-milestones) · [Saisir votre temps](help:user.invoicing.project-time)
 
 ### Suivre une facture
 

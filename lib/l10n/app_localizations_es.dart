@@ -43335,6 +43335,14 @@ class AppLocalizationsEs extends AppLocalizations {
   String get portalSendCode => 'Enviar código de acceso';
 
   @override
+  String get portalTestBusiness =>
+      'Un negocio de prueba: aquí nada se reserva ni se factura de verdad.';
+
+  @override
+  String get portalTestPublish =>
+      'Este es un negocio de prueba. Todo el mundo puede verlo en cuanto es visible en el directorio público.';
+
+  @override
   String get portalUseCode => 'Usar un código por correo';
 
   @override
@@ -44655,6 +44663,111 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get projectWaitingHelp =>
       'Este tiempo no cuenta en ningún total hasta que se acepte.';
+
+  @override
+  String get projectWorkAllDates => 'Todas las fechas';
+
+  @override
+  String get projectWorkBasis => 'Base';
+
+  @override
+  String get projectWorkBillableHours => 'Horas facturables';
+
+  @override
+  String get projectWorkByDay => 'Por día de trabajo';
+
+  @override
+  String get projectWorkCost => 'Coste sin IVA';
+
+  @override
+  String get projectWorkCostWithVat => 'Coste con IVA';
+
+  @override
+  String projectWorkCounted(String time) {
+    return '$time contadas, por día de trabajo';
+  }
+
+  @override
+  String get projectWorkExport => 'Exportar (CSV)';
+
+  @override
+  String projectWorkFilters(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Filtrar ($count)',
+      one: 'Filtrar ($count)',
+      zero: 'Filtrar',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String projectWorkFrom(String day) {
+    return 'Desde el $day';
+  }
+
+  @override
+  String get projectWorkGone => 'Ya no existe';
+
+  @override
+  String projectWorkInvoiceSelected(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Facturar la selección ($count)',
+      one: 'Facturar la selección ($count)',
+      zero: 'Facturar la selección',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String projectWorkLater(String time, String amount) {
+    return 'Previsto para más tarde y no contado: $time, $amount';
+  }
+
+  @override
+  String get projectWorkMilestoneGone => 'Este hito ya no existe.';
+
+  @override
+  String get projectWorkMinutes => 'Tiempo en minutos';
+
+  @override
+  String get projectWorkNet => 'Ventas netas';
+
+  @override
+  String get projectWorkNoSuppliers =>
+      'El trabajo de los proveedores no está en esta lista. Para verlo hace falta el derecho a las compras.';
+
+  @override
+  String get projectWorkNoneFound =>
+      'Ningún trabajo coincide con estos filtros.';
+
+  @override
+  String get projectWorkNotOnInvoice =>
+      'Solo el tiempo y las ventas van en una factura.';
+
+  @override
+  String get projectWorkPersonGone => 'Esta persona ya no está en el proyecto.';
+
+  @override
+  String get projectWorkPrice => 'Precio sin IVA';
+
+  @override
+  String get projectWorkPrint => 'Imprimir (PDF)';
+
+  @override
+  String get projectWorkPrintFailed =>
+      'No se pudo preparar la lista para imprimir. Inténtelo de nuevo.';
+
+  @override
+  String get projectWorkThisWeek => 'Esta semana';
+
+  @override
+  String projectWorkUntil(String day) {
+    return 'Hasta el $day';
+  }
 
   @override
   String projectsAddKind(String kind) {
@@ -48336,6 +48449,25 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get recordsFilter => 'Filtrar';
+
+  @override
+  String get recordsJoinChanged =>
+      'Una de las dos fichas ha cambiado entretanto. Vuelva a abrir la vista previa y compruébela.';
+
+  @override
+  String get recordsJoinDetailsNotSeen =>
+      'Algunos datos de estas fichas no se le muestran. Tiene que compararlos alguien que pueda leerlos.';
+
+  @override
+  String get recordsJoinOwnRecord =>
+      'Tiene que hacerlo otra persona: una de estas fichas es la suya.';
+
+  @override
+  String get recordsJoinRefused => 'Estas dos fichas no se pueden unir.';
+
+  @override
+  String get recordsJoinUsed =>
+      'Esta unión ya no se puede deshacer: algo que se trasladó se ha usado o modificado desde entonces.';
 
   @override
   String get recordsLocationAoNotice =>
@@ -54066,7 +54198,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get searchWordsFunctionProjectTime =>
-      'hoja de horas, horas, tiempo de trabajo, anotar horas';
+      'hoja de horas, horas, tiempo de trabajo, anotar horas, informe de horas';
 
   @override
   String get searchWordsFunctionPromotions => 'rebajas, oferta, descuento';

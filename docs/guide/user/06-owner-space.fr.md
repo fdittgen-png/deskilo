@@ -1782,6 +1782,7 @@ Choisissez **Équipements** et **Accessibilité** uniquement pour des faits que 
 - Les champs marqués **Repris des informations de l’espace** suivent les informations propres à l'espace. **Utiliser les informations de l’espace** les rétablit après modification.
 - **Rétablir toutes les données publiques depuis les informations de l’espace** remplace chaque champ qui a un équivalent dans l'espace.
 - Les administrateurs peuvent choisir eux-mêmes s'ils sont affichés comme administrateurs publics.
+- La page d'une entreprise de test porte la marque **Test** pour chaque visiteur. Tant que le côté réel est publié aussi, Découvrir ne montre que celui-ci ; la page du côté de test s'ouvre toujours par son adresse.
 
 **Voir aussi:** [Découvrir et le réseau public](help:user.collaborate.discover)
 

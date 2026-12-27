@@ -43058,6 +43058,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String get portalSendCode => 'Send sign-in code';
 
   @override
+  String get portalTestBusiness =>
+      'A test business: nothing here is booked or invoiced for real.';
+
+  @override
+  String get portalTestPublish =>
+      'This is a test business. Everybody can see it once it is visible in the public directory.';
+
+  @override
   String get portalUseCode => 'Use an email code';
 
   @override
@@ -44373,6 +44381,110 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get projectWaitingHelp =>
       'This time counts in no total until it is accepted.';
+
+  @override
+  String get projectWorkAllDates => 'All dates';
+
+  @override
+  String get projectWorkBasis => 'Basis';
+
+  @override
+  String get projectWorkBillableHours => 'Billable hours';
+
+  @override
+  String get projectWorkByDay => 'By work day';
+
+  @override
+  String get projectWorkCost => 'Cost before VAT';
+
+  @override
+  String get projectWorkCostWithVat => 'Cost with VAT';
+
+  @override
+  String projectWorkCounted(String time) {
+    return '$time counted, by work day';
+  }
+
+  @override
+  String get projectWorkExport => 'Export (CSV)';
+
+  @override
+  String projectWorkFilters(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Filter ($count)',
+      one: 'Filter ($count)',
+      zero: 'Filter',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String projectWorkFrom(String day) {
+    return 'From $day';
+  }
+
+  @override
+  String get projectWorkGone => 'No longer there';
+
+  @override
+  String projectWorkInvoiceSelected(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Invoice selected ($count)',
+      one: 'Invoice selected ($count)',
+      zero: 'Invoice selected',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String projectWorkLater(String time, String amount) {
+    return 'Planned for later and not counted: $time, $amount';
+  }
+
+  @override
+  String get projectWorkMilestoneGone => 'This milestone is no longer there.';
+
+  @override
+  String get projectWorkMinutes => 'Time in minutes';
+
+  @override
+  String get projectWorkNet => 'Net sales';
+
+  @override
+  String get projectWorkNoSuppliers =>
+      'Work done by suppliers is not in this list. You need the right to purchases to see it.';
+
+  @override
+  String get projectWorkNoneFound => 'No work matches these filters.';
+
+  @override
+  String get projectWorkNotOnInvoice => 'Only time and sales go on an invoice.';
+
+  @override
+  String get projectWorkPersonGone =>
+      'This person is no longer on the project.';
+
+  @override
+  String get projectWorkPrice => 'Price before VAT';
+
+  @override
+  String get projectWorkPrint => 'Print (PDF)';
+
+  @override
+  String get projectWorkPrintFailed =>
+      'The list could not be made ready to print. Try again.';
+
+  @override
+  String get projectWorkThisWeek => 'This week';
+
+  @override
+  String projectWorkUntil(String day) {
+    return 'Until $day';
+  }
 
   @override
   String projectsAddKind(String kind) {
@@ -48021,6 +48133,25 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get recordsFilter => 'Filter';
+
+  @override
+  String get recordsJoinChanged =>
+      'One of the two records changed in the meantime. Open the preview again and check it.';
+
+  @override
+  String get recordsJoinDetailsNotSeen =>
+      'Some details of these records are not shown to you. They have to be compared by somebody who may read them.';
+
+  @override
+  String get recordsJoinOwnRecord =>
+      'Somebody else has to do this: one of these records is your own.';
+
+  @override
+  String get recordsJoinRefused => 'These two records cannot be joined.';
+
+  @override
+  String get recordsJoinUsed =>
+      'This joining cannot be taken back any more: something that moved was used or changed since.';
 
   @override
   String get recordsLocationAoNotice =>
@@ -53718,7 +53849,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get searchWordsFunctionProjectTime =>
-      'timesheet, hours, work time, record hours';
+      'timesheet, hours, work time, record hours, hours report';
 
   @override
   String get searchWordsFunctionPromotions => 'sale, special offer';

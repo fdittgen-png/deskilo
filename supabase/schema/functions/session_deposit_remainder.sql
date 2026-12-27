@@ -29,7 +29,7 @@ begin
     select nullif(w.default_locale, '') into v_lang from public.workspaces w where w.id = v_s.workspace_id;
     begin
       insert into public.standalone_invoice_drafts (workspace_id, subject_member_id, service_date, due_on, lines)
-      select v_s.workspace_id, b.member_id,
+      select v_s.workspace_id, public.member_record_kept(b.member_id),
              least((v_s.starts_at at time zone w.timezone)::date, public.workspace_today(v_s.workspace_id)),
              public.workspace_today(v_s.workspace_id),
              jsonb_build_array(jsonb_strip_nulls(jsonb_build_object(

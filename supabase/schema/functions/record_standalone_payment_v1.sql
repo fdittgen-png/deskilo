@@ -75,7 +75,7 @@ begin
   select upper(w.currency_code) into v_currency from public.workspaces w where w.id = p_workspace_id;
   if v_claim is not null then
     perform 1 from public.invoices i
-     where i.id = any (v_claim) and i.workspace_id = p_workspace_id and i.member_id = p_financial_subject_id
+     where i.id = any (v_claim) and i.workspace_id = p_workspace_id and public.member_pays_for(p_financial_subject_id, i.member_id)
      order by i.id for update;
     perform public.check_standalone_payment_claim(p_workspace_id, p_financial_subject_id, v_claim, v_currency);
     select sum(public.invoice_still_due_cents(x)) into v_due from unnest(v_claim) x;

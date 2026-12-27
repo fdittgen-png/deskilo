@@ -1845,6 +1845,7 @@ Vuole trovare le attività che si pubblicano e scrivere ai loro gestori.
 - Scrivere a qualcuno o chiedere di aderire la collega prima al server di quell'attività e le chiede conferma prima di inviare qualsiasi cosa.
 - I suoi messaggi con persone su altri server compaiono in [Messaggi](#messaggi); gestisca quei server sotto **Server collegati** in [Privacy e account](https://fdittgen-png.github.io/deskilo/#/me/account).
 - I proprietari pubblicano la propria pagina dalle proprie impostazioni.
+- Un'attività di prova porta il segno **Prova**: lì nulla è prenotato o fatturato davvero. Un'attività pubblicata insieme al suo lato di prova appare una sola volta, come quella reale.
 
 **Vedi anche:** [Trovare uno spazio](#trovare-uno-spazio) · [Avviare una conversazione o un gruppo](#avviare-una-conversazione-o-un-gruppo)
 
@@ -7015,6 +7016,7 @@ Seleziona **Dotazioni** e **Accessibilità** solo per informazioni che puoi conf
 - I campi contrassegnati **Dalle informazioni dello spazio** seguono i dati propri dello spazio. **Usa le informazioni dello spazio** li ripristina dopo che li ha modificati.
 - **Ripristina tutti i dati pubblici dalle informazioni dello spazio** sostituisce ogni campo che ha un corrispondente nello spazio.
 - Gli amministratori possono scegliere da sé se essere mostrati come amministratori pubblici.
+- La pagina di un'attività di prova porta il segno **Prova** per ogni visitatore. Finché è pubblicato anche il lato reale, Scoprire mostra solo quello; la pagina del lato di prova si apre comunque dal suo indirizzo.
 
 **Vedi anche:** [Scoprire e la rete pubblica](#scopri)
 
@@ -9454,6 +9456,34 @@ Ha concordato con un cliente che cosa consegna un progetto ed entro quando, fors
 - Un traguardo con un giorno compare anche nel calendario, per chi fattura, e come segno nella **Pianificazione**. Le tappe che lì pianifica come attività sono cosa a parte: decidono quando finisce il progetto.
 
 **Vedi anche:** [Seguire un progetto cliente](#seguire-un-progetto-cliente) · [Pianificare un progetto](#pianificare-un-progetto)
+
+<!-- anchor: user.invoicing.project-report -->
+### Il lavoro di un progetto come rapporto
+
+**Destinatari:** Proprietario · Amministratore fatturazione
+
+Vuole sapere che cosa è stato fatto su un progetto in una settimana o in un mese, da chi e per quale parte, o fatturarlo. L'elenco del lavoro risponde: lo restringa, legga quanto fa in tutto, poi lo stampi, lo esporti o lo fatturi.
+
+**Passaggi**
+
+1. Apra un progetto e tocchi **Lavoro**.
+2. Restringa l'elenco: tocchi **Questa settimana**, o **Tutte le date** per scegliere i giorni. **Persona**, **Traguardo**, **Tipo** e **Stato** lo restringono ancora. Su un telefono si trovano dietro **Filtra**, che indica quanti sono attivi.
+3. Legga i totali sopra le righe: **Ore**, **Ore fatturabili** e **Vendite nette**.
+4. Tocchi **Stampa (PDF)** per un foglio con queste righe e i loro totali, o **Esporta (CSV)** per un file che un foglio di calcolo apre.
+5. Per fatturare, spunti il lavoro e tocchi **Fattura la selezione**. La scelta di ciò che va in fattura si apre con queste righe spuntate.
+6. **Cancella i filtri** riporta tutto l'elenco.
+
+**Da sapere**
+
+- **I totali sono delle righe mostrate**, non di tutto il progetto. Senza filtro sono le cifre della panoramica.
+- **Per giorno di lavoro.** Il lavoro conta nel giorno in cui è stato fatto, non in quello in cui è stato registrato o fatturato. Ciò che è previsto per un giorno successivo non è contato; una riga sotto dice quanto è.
+- **Si può spuntare solo il lavoro finito**, cioè quello nello stato **Da fatturare**. Una riga che non si può spuntare dice perché.
+- **Traguardo** c'è finché l'attività usa i traguardi. Un filtro su un traguardo o una persona che non c'è più lo dice e lascia l'elenco vuoto.
+- **Chi vede che cosa.** **Stampa (PDF)** ed **Esporta (CSV)** richiedono il permesso **Esportare contabilità e dati**. **Costo IVA esclusa** e il lavoro dei fornitori ci sono con il permesso **Registrare le fatture dei fornitori**, sulla pagina, nel file e su carta. Guardi le colonne prima di dare un foglio a un cliente: mostra i costi della sua attività se lei può leggerli.
+- L'indirizzo della pagina conserva i filtri: un link che condivide apre lo stesso elenco per chi può vederlo.
+- **Per il Suo tempo**, la pagina **Tempo** ha la stessa scelta dei giorni. Dice quante ore dei giorni mostrati contano; il tempo che aspetta ancora una risposta non conta.
+
+**Vedi anche:** [Seguire un progetto cliente](#seguire-un-progetto-cliente) · [Traguardi e prezzi fissi](#traguardi-e-prezzi-fissi) · [Registrare il proprio tempo](#registrare-il-suo-tempo-su-un-progetto)
 
 <!-- anchor: user.invoicing.open -->
 ### Seguire una fattura

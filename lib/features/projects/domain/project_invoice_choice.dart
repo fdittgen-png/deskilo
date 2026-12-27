@@ -24,9 +24,18 @@ class ProjectInvoiceChoice {
   });
 
   /// The choice a person starts with over [entries] on the day [today]: what is ready up to today is ticked, the oldest
-  /// first, as far as an invoice has lines. With [milestone] only the work of that one is.
-  factory ProjectInvoiceChoice.of(List<ProjectEntry> entries, {required String today, String? milestone}) {
+  /// first, as far as an invoice has lines. With [milestone] only the work of that one is; with [only] the entries of these
+  /// ids that are ready, also with a later day.
+  factory ProjectInvoiceChoice.of(
+    List<ProjectEntry> entries, {
+    required String today,
+    String? milestone,
+    Set<String>? only,
+  }) {
     final choice = ProjectInvoiceChoice._over(entries, today: today, ticks: const {});
+    if (only != null) {
+      return choice._ticking({for (final e in choice.offered.where((e) => only.contains(e.id)).take(most)) e.id});
+    }
     final asked = milestone == null ? choice.now : choice.now.where((e) => e.milestone == milestone);
     return choice._ticking({for (final e in asked.take(most)) e.id});
   }
@@ -166,6 +175,9 @@ class ProjectInvoiceRequest {
 
   /// The milestone whose work alone is ticked when the choice opens; null for all that is ready.
   String? milestone;
+
+  /// The ids of the work that alone is ticked when the choice opens; null where the person chose none before.
+  Set<String>? only;
 
   /// Whether a request was sent and nobody knows what came of it.
   bool get open => _asked != null;

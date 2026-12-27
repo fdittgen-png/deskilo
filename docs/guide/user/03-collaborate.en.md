@@ -489,6 +489,7 @@ You want to find businesses that publish themselves, and write to their hosts.
 - Writing to someone or asking to join connects you to that business's server first, and asks you before anything is sent.
 - Your messages with people on other servers appear in [Messages](help:user.collaborate.messages); manage those servers under **Connected servers** in [Privacy and account](app:/me/account).
 - Owners publish their page from their settings.
+- A test business carries the mark **Test**: nothing there is booked or invoiced for real. A business that is published together with its test side appears once, as the real one.
 
 **See also:** [Find a workspace](help:user.start.find) · [Start a conversation or a group](help:user.collaborate.messages-new)
 

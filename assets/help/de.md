@@ -1768,6 +1768,7 @@ Sie möchten Betriebe finden, die sich selbst veröffentlichen, und deren Gastge
 - Wenn Sie jemandem schreiben oder um Aufnahme bitten, verbindet Sie die App zuerst mit dem Server dieses Betriebs und fragt Sie, bevor etwas gesendet wird.
 - Ihre Nachrichten mit Personen auf anderen Servern erscheinen in [Nachrichten](help:user.collaborate.messages); verwalten Sie diese Server in [Privatsphäre und Konto](app:/me/account) unter **Verbundene Server**.
 - Inhaber veröffentlichen ihre Seite in ihren Einstellungen.
+- Ein Testbetrieb trägt das Zeichen **Test**: Dort wird nichts wirklich gebucht oder berechnet. Ein Betrieb, der zusammen mit seiner Testseite veröffentlicht ist, erscheint einmal, als der echte.
 
 **Siehe auch:** [Einen Workspace finden](help:user.start.find) · [Eine Unterhaltung oder eine Gruppe beginnen](help:user.collaborate.messages-new)
 
@@ -6695,6 +6696,7 @@ Wählen Sie **Ausstattung** und **Barrierefreiheit** nur für Angaben, die Sie b
 - Felder mit **Aus den Arbeitsbereichsangaben** folgen den eigenen Angaben des Workspace. **Arbeitsbereichsangaben verwenden** stellt sie wieder her, nachdem Sie sie geändert haben.
 - **Alle öffentlichen Daten auf die Arbeitsbereichsangaben zurücksetzen** ersetzt jedes Feld, das eine Entsprechung im Workspace hat.
 - Administratoren können selbst wählen, ob sie als öffentliche Administratoren angezeigt werden.
+- Die Seite eines Testbetriebs ist für alle Besucher mit **Test** gekennzeichnet. Solange auch die echte Seite veröffentlicht ist, führt Entdecken nur die echte auf; die Seite der Testseite öffnet sich weiter über ihre Adresse.
 
 **Siehe auch:** [Entdecken und das öffentliche Netzwerk](help:user.collaborate.discover)
 
@@ -8999,6 +9001,33 @@ Sie haben mit einem Kunden vereinbart, was ein Projekt bis wann liefert, viellei
 - Ein Meilenstein mit Tag steht auch im Kalender, für alle, die Rechnungen stellen, und als Marke im **Zeitplan**. Die Meilensteine, die Sie dort als Aufgaben planen, sind davon getrennt: Sie entscheiden, wann das Projekt endet.
 
 **Siehe auch:** [Ein Kundenprojekt führen](help:user.invoicing.projects) · [Ein Projekt planen](help:user.invoicing.project-schedule)
+
+### Die Arbeit eines Projekts als Bericht
+
+**Zielgruppe:** Inhaber · Abrechnungsadministrator:in
+
+Sie möchten wissen, was in einer Woche oder einem Monat an einem Projekt getan wurde, von wem und für welchen Teil, oder es abrechnen. Die Liste der Arbeit beantwortet das: Grenzen Sie sie ein, lesen Sie, was sie ergibt, und drucken, exportieren oder berechnen Sie sie.
+
+**Schritte**
+
+1. Öffnen Sie ein Projekt und tippen Sie auf **Arbeit**.
+2. Grenzen Sie die Liste ein: Tippen Sie auf **Diese Woche** oder auf **Alle Tage**, um die Tage zu wählen. **Person**, **Meilenstein**, **Art** und **Stand** grenzen weiter ein. Auf dem Telefon stehen sie hinter **Filter**; die Schaltfläche zeigt, wie viele gesetzt sind.
+3. Lesen Sie die Summen über den Zeilen: **Stunden**, **Abrechenbare Stunden** und **Umsatz netto**.
+4. Tippen Sie auf **Drucken (PDF)** für ein Blatt mit diesen Zeilen und ihren Summen oder auf **Exportieren (CSV)** für eine Datei, die eine Tabellenkalkulation öffnet.
+5. Zum Abrechnen haken Sie die Arbeit an und tippen auf **Auswahl abrechnen**. Die Auswahl für die Rechnung öffnet sich mit diesen Zeilen angehakt.
+6. **Filter löschen** bringt die ganze Liste zurück.
+
+**Gut zu wissen**
+
+- **Die Summen gelten für die gezeigten Zeilen**, nicht für das ganze Projekt. Ohne Filter sind es die Zahlen der Übersicht.
+- **Nach Arbeitstag.** Arbeit zählt an dem Tag, an dem sie getan wurde, nicht an dem, an dem sie erfasst oder berechnet wurde. Was für einen späteren Tag geplant ist, zählt nicht mit; eine Zeile darunter sagt, wie viel es ist.
+- **Nur fertige Arbeit lässt sich anhaken**, also Arbeit im Stand **Zu berechnen**. Eine Zeile, die sich nicht anhaken lässt, sagt warum.
+- **Meilenstein** gibt es, solange der Betrieb Meilensteine nutzt. Ein Filter für einen Meilenstein oder eine Person, die es nicht mehr gibt, sagt das und lässt die Liste leer.
+- **Wer was sieht.** **Drucken (PDF)** und **Exportieren (CSV)** brauchen das Recht **Buchhaltung und Daten exportieren**. **Kosten vor MwSt.** und die Arbeit von Lieferanten gibt es mit dem Recht **Lieferantenrechnungen erfassen**, auf der Seite, in der Datei und auf Papier. Sehen Sie sich die Spalten an, bevor Sie einem Kunden ein Blatt geben: Es zeigt Ihre Kosten, wenn Sie sie lesen dürfen.
+- Die Adresse der Seite behält die Filter: Ein Link, den Sie teilen, öffnet dieselbe Liste für alle, die sie sehen dürfen.
+- **Für Ihre eigene Zeit** hat die Seite **Zeit** dieselbe Auswahl der Tage. Sie sagt, wie viele Stunden der gezeigten Tage zählen; Zeit, die noch auf eine Antwort wartet, zählt nicht.
+
+**Siehe auch:** [Ein Kundenprojekt führen](help:user.invoicing.projects) · [Meilensteine und Festpreise](help:user.invoicing.project-milestones) · [Eigene Zeit erfassen](help:user.invoicing.project-time)
 
 ### Eine Rechnung verfolgen
 

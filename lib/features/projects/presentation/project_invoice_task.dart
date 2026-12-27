@@ -125,6 +125,7 @@ class _InvoiceFormState extends ConsumerState<_InvoiceForm> {
     _book.entriesOf(widget.project),
     today: _today,
     milestone: widget.request.milestone,
+    only: widget.request.only,
   );
 
   /// The titles of the project's milestones by their id, in their order.

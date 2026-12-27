@@ -146,14 +146,18 @@ String? recordQuery(BuildContext context, String key, {required bool beside}) =>
 
 /// Writes [value] for [key] into the address of the open record without a new history entry, null removing it; [beside]
 /// as in [recordQuery].
-void setRecordQuery(BuildContext context, String key, String? value, {required bool beside}) {
+void setRecordQuery(BuildContext context, String key, String? value, {required bool beside}) =>
+    setRecordQueries(context, {key: value}, beside: beside);
+
+/// Writes several [values] into the address of the open record at once, as [setRecordQuery] writes one.
+void setRecordQueries(BuildContext context, Map<String, String?> values, {required bool beside}) {
   if (!beside) {
-    setAddressQuery(context, {key: value});
+    setAddressQuery(context, values);
     return;
   }
   final state = GoRouter.maybeOf(context)?.state;
   if (state == null) return;
-  final next = addressWith(state.uri, {key: value});
+  final next = addressWith(state.uri, values);
   if (next != state.uri) context.replace(next.toString(), extra: state.extra);
 }
 

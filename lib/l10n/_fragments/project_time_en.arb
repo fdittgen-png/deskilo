@@ -8,7 +8,7 @@
   "@featureProjectTimeDesc": {
     "description": "what the feature switch projectTime does, on the features page"
   },
-  "searchWordsFunctionProjectTime": "timesheet, hours, work time, record hours",
+  "searchWordsFunctionProjectTime": "timesheet, hours, work time, record hours, hours report",
   "@searchWordsFunctionProjectTime": {
     "description": "everyday words that lead the search to the function projectTime"
   },

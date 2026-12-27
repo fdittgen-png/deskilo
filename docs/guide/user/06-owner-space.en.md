@@ -1782,6 +1782,7 @@ Choose **Facilities** and **Accessibility** only for facts you can confirm. Leav
 - Fields marked **From workspace information** follow the workspace's own details. **Use workspace information** puts them back after you changed them.
 - **Reset all public data to workspace information** replaces every field that has a workspace counterpart.
 - Administrators can choose for themselves whether they are shown as public administrators.
+- The page of a test business is marked **Test** for every visitor. While the real side is published too, Discover lists only the real one; the page of the test side still opens by its address.
 
 **See also:** [Discover and the public network](help:user.collaborate.discover)
 

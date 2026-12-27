@@ -23,11 +23,13 @@ import '../domain/public_workspace.dart';
 import '../domain/publication_draft.dart';
 import '../providers/directory_providers.dart';
 import '../providers/discovery_listing_providers.dart';
+import '../providers/test_side_providers.dart';
 import 'directory_pages.dart';
 import 'public_facets_editor.dart';
 import 'public_offer_preview.dart';
 import 'public_page_place.dart';
 import 'public_workspace_view.dart';
+import 'publish_test_line.dart';
 
 class PublicPageEditor extends ConsumerStatefulWidget {
   const PublicPageEditor({super.key});
@@ -152,7 +154,11 @@ class _EditorState extends ConsumerState<PublicPageEditor> {
       ref.invalidate(discoveryListingProvider);
       await publicWorkspacePage.open<void>(
         context,
-        PublicWorkspaceView(workspace: saved, preview: true),
+        PublicWorkspaceView(
+          // the preview shows the mark a visitor will see
+          workspace: ref.read(testSideIdsProvider).contains(workspace) ? saved.asTest() : saved,
+          preview: true,
+        ),
       );
       // Refresh the publication flag after the routed preview returns, so a
       // workspace redirect cannot replace the push while it carries its page.
@@ -401,6 +407,7 @@ class _EditorState extends ConsumerState<PublicPageEditor> {
           : FormScroll(
               padding: AppSpacing.mdAll,
               children: [
+                PublishTestLine(_workspace),
                 SwitchListTile(
                   key: const ValueKey('public-page-editor-portal-published'),
                   value: _published,

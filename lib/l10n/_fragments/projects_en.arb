@@ -1105,5 +1105,138 @@
   "projectsBookingOutside": "The booking lies outside the dates of the project.",
   "@projectsBookingOutside": {
     "description": "Why a booking was not linked to a project."
+  },
+  "projectWorkThisWeek": "This week",
+  "@projectWorkThisWeek": {
+    "description": "Narrows a list of work to the days of the present week."
+  },
+  "projectWorkAllDates": "All dates",
+  "@projectWorkAllDates": {
+    "description": "The period of a list of work that is not narrowed; a press chooses the days."
+  },
+  "projectWorkFrom": "From {day}",
+  "@projectWorkFrom": {
+    "description": "The period of a list of work that has no last day.",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "projectWorkUntil": "Until {day}",
+  "@projectWorkUntil": {
+    "description": "The period of a list of work that has no first day.",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "projectWorkFilters": "{count, plural, =0{Filter} one{Filter ({count})} other{Filter ({count})}}",
+  "@projectWorkFilters": {
+    "description": "The button that opens the filters of a project’s work on a phone; count is how many are set.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "projectWorkGone": "No longer there",
+  "@projectWorkGone": {
+    "description": "Stands in a filter for a milestone or a person that is gone."
+  },
+  "projectWorkMilestoneGone": "This milestone is no longer there.",
+  "@projectWorkMilestoneGone": {
+    "description": "Said above the work of a project when the filter names a milestone that is gone."
+  },
+  "projectWorkPersonGone": "This person is no longer on the project.",
+  "@projectWorkPersonGone": {
+    "description": "Said above the work of a project when the filter names a person who left."
+  },
+  "projectWorkNoneFound": "No work matches these filters.",
+  "@projectWorkNoneFound": {
+    "description": "Shown when work was recorded and the filters keep none of it."
+  },
+  "projectWorkNoSuppliers": "Work done by suppliers is not in this list. You need the right to purchases to see it.",
+  "@projectWorkNoSuppliers": {
+    "description": "Said under the totals of a project’s work to a person who may not see purchases."
+  },
+  "projectWorkByDay": "By work day",
+  "@projectWorkByDay": {
+    "description": "What the totals of a list of work count by."
+  },
+  "projectWorkBasis": "Basis",
+  "@projectWorkBasis": {
+    "description": "Names, in an exported file, what the days of the list are."
+  },
+  "projectWorkBillableHours": "Billable hours",
+  "@projectWorkBillableHours": {
+    "description": "A total over the work shown."
+  },
+  "projectWorkNet": "Net sales",
+  "@projectWorkNet": {
+    "description": "A total over the work shown, before VAT."
+  },
+  "projectWorkCost": "Cost before VAT",
+  "@projectWorkCost": {
+    "description": "A total and a column over the work shown."
+  },
+  "projectWorkCostWithVat": "Cost with VAT",
+  "@projectWorkCostWithVat": {
+    "description": "A column of the exported work, for costs recorded with VAT."
+  },
+  "projectWorkMinutes": "Time in minutes",
+  "@projectWorkMinutes": {
+    "description": "A column of the exported work."
+  },
+  "projectWorkPrice": "Price before VAT",
+  "@projectWorkPrice": {
+    "description": "A column of the exported work: for one hour or one piece."
+  },
+  "projectWorkLater": "Planned for later and not counted: {time}, {amount}",
+  "@projectWorkLater": {
+    "description": "Under the totals of the work shown: what has a day after today. time and amount are formatted with their units.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "projectWorkInvoiceSelected": "{count, plural, =0{Invoice selected} one{Invoice selected ({count})} other{Invoice selected ({count})}}",
+  "@projectWorkInvoiceSelected": {
+    "description": "Opens the choice of work for an invoice with the ticked rows; count is how many are ticked.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "projectWorkNotOnInvoice": "Only time and sales go on an invoice.",
+  "@projectWorkNotOnInvoice": {
+    "description": "Why a row of a project’s work cannot be ticked."
+  },
+  "projectWorkExport": "Export (CSV)",
+  "@projectWorkExport": {
+    "description": "Saves the work shown as a file."
+  },
+  "projectWorkPrint": "Print (PDF)",
+  "@projectWorkPrint": {
+    "description": "Makes a PDF of the work shown, to print."
+  },
+  "projectWorkPrintFailed": "The list could not be made ready to print. Try again.",
+  "@projectWorkPrintFailed": {
+    "description": "The PDF of the work shown could not be made."
+  },
+  "projectWorkCounted": "{time} counted, by work day",
+  "@projectWorkCounted": {
+    "description": "Over a member's own time: the hours of the entries shown that count for their projects. time is formatted with its unit.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
   }
 }

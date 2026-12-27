@@ -10,7 +10,7 @@ AS $function$
     select 1
       from public.invoices i
       join public.payment_intents pi
-        on pi.workspace_id = i.workspace_id and pi.member_id = i.member_id
+        on pi.workspace_id = i.workspace_id and pi.member_id = any (public.member_records(public.member_record_kept(i.member_id)))
       join public.ledger_entries l on l.id = pi.ledger_entry_id
      where i.id = p_invoice
        and pi.status = 'captured'

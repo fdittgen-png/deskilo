@@ -66,19 +66,19 @@ begin
                                        where vo.value_id = v.id))), '[]')
                         from public.workspace_field_values v
                         join public.workspace_field_definitions d on d.id = v.definition_id
-                       where v.member_id = v_me.id),
+                       where v.member_id = any (public.member_records(v_me.id))),
     'custom_roles', (select coalesce(jsonb_agg(jsonb_build_object(
                          'key', r.key, 'names', r.names,
                          'permissions', r.permissions,
                          'granted_at', rm.created_at)), '[]')
                        from public.workspace_role_members rm
                        join public.workspace_roles r on r.id = rm.role_id
-                      where rm.member_id = v_me.id),
+                      where rm.member_id = any (public.member_records(v_me.id))),
     'member', to_jsonb(v_me) - 'user_id',
     'profile', (select (to_jsonb(p) - 'pin_hash') || jsonb_build_object('presence', (select to_jsonb(pr) from public.presence pr where pr.user_id = v_me.user_id))
       || jsonb_build_object('birthday', (select b.birthday from public.profile_birthdays b where b.user_id = v_me.user_id)) from public.profiles p where p.id = v_me.user_id),
     'events', (select coalesce(jsonb_agg(to_jsonb(e)), '[]') from public.events e
-                where (e.actor_member_id = v_me.id or e.subject_member_id = v_me.id)
+                where (e.actor_member_id = any (public.member_records(v_me.id)) or e.subject_member_id = any (public.member_records(v_me.id)))
                   and e.type not in ('payment_attempt_unreadable', 'stock_low', 'stock_count_overdue', 'einvoice_outcome_unknown')
                   and public.event_type_restriction_holds(e.workspace_id, e.type)
                   and public.booking_event_visible(e.workspace_id, e.reservation_id)),
@@ -89,28 +89,28 @@ begin
                         'created_at', b.created_at,
                         'revoked_at', b.revoked_at)), '[]')
                 from public.member_badges b
-                where b.member_id = v_me.id),
+                where b.member_id = any (public.member_records(v_me.id))),
     'member_credit_uses', (select coalesce(jsonb_agg(to_jsonb(u)), '[]')
                             from public.member_credit_uses u
                             join public.member_credits c on c.id = u.credit_id
-                            where c.member_id = v_me.id),
+                            where c.member_id = any (public.member_records(v_me.id))),
     -- #3633 -- the uses and freezes of what they hold, and the months and changes of their subscriptions
     'session_entitlement_uses', (select coalesce(jsonb_agg(to_jsonb(u)), '[]'::jsonb)
                                    from public.session_entitlement_uses u
                                    join public.session_entitlements e on e.workspace_id = u.workspace_id and e.id = u.entitlement_id
-                                  where u.workspace_id = p_workspace_id and e.member_id = v_me.id),
+                                  where u.workspace_id = p_workspace_id and e.member_id = any (public.member_records(v_me.id))),
     'session_entitlement_freezes', (select coalesce(jsonb_agg(to_jsonb(f)), '[]'::jsonb)
                                       from public.session_entitlement_freezes f
                                       join public.session_entitlements e on e.workspace_id = f.workspace_id and e.id = f.entitlement_id
-                                     where f.workspace_id = p_workspace_id and e.member_id = v_me.id),
+                                     where f.workspace_id = p_workspace_id and e.member_id = any (public.member_records(v_me.id))),
     'session_subscription_periods', (select coalesce(jsonb_agg(to_jsonb(p)), '[]'::jsonb)
                                        from public.session_subscription_periods p
                                        join public.session_subscriptions s on s.workspace_id = p.workspace_id and s.id = p.subscription_id
-                                      where p.workspace_id = p_workspace_id and s.member_id = v_me.id),
+                                      where p.workspace_id = p_workspace_id and s.member_id = any (public.member_records(v_me.id))),
     'session_subscription_changes', (select coalesce(jsonb_agg(to_jsonb(c)), '[]'::jsonb)
                                        from public.session_subscription_changes c
                                        join public.session_subscriptions s on s.workspace_id = c.workspace_id and s.id = c.subscription_id
-                                      where c.workspace_id = p_workspace_id and s.member_id = v_me.id),
+                                      where c.workspace_id = p_workspace_id and s.member_id = any (public.member_records(v_me.id))),
     -- #4997 -- their consent to be listed as a teacher in the class directory, without the account id
     'class_teacher_opt_ins', (select coalesce(jsonb_agg(jsonb_build_object(
                                  'workspace_id', t.workspace_id, 'practitioner_id', t.practitioner_id,
@@ -131,10 +131,10 @@ begin
         when 'account' then format('t.%I = $2', v_entry.person_column)
         when 'account_in_workspace' then format('t.workspace_id = $3 and t.%I = $2', v_entry.person_column)
         when 'account_members' then format('t.%I in (select m.id from public.members m where m.user_id = auth.uid())', v_entry.person_column)
-        when 'member' then format('t.%I = $1', v_entry.person_column)
-        else format('t.workspace_id = $3 and t.%I = $1', v_entry.person_column)
+        when 'member' then format('t.%I = any ($1)', v_entry.person_column)
+        else format('t.workspace_id = $3 and t.%I = any ($1)', v_entry.person_column)
       end)
-      into v_rows using v_me.id, auth.uid(), p_workspace_id;
+      into v_rows using public.member_records(v_me.id), auth.uid(), p_workspace_id;
     v_out := v_out || jsonb_build_object(v_entry.export_key, v_rows);
   end loop;
   return v_out;
