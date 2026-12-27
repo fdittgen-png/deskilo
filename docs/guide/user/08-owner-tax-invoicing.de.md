@@ -412,6 +412,7 @@ Die Umsatzsteuer jeder Rechnung entsteht an dem Tag, den das Gesetz Ihres Landes
 Sie verkaufen in Frankreich Waren und Dienstleistungen und möchten wissen, in welchem Monat die Umsatzsteuer jeweils entsteht. Es sind zwei verschiedene Tage, auch wenn eine Rechnung beides enthält:
 
 - Waren: mit der Lieferung, auch wenn die Rechnung noch nicht bezahlt ist.
+- Lieferkosten: mit der Ware, zu der sie gehören, außer sie sind **Eine eigene Leistung**: siehe [Lieferkosten](help:user.money.delivery-charges).
 - Dienstleistungen: mit der Zahlung. Ist ein Teil der Rechnung bezahlt, zählt er für die Dienstleistungen nach ihrem Anteil daran.
 - Eine Anzahlung: mit ihrer Zahlung, auch bei Waren.
 

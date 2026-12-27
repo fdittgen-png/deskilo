@@ -257,7 +257,7 @@ and which day counts when the goods of one invoice were delivered on several day
   `deposit.charges = goods`. An invoice that takes off a deposit without that mark, one split under the older rule, issues its
   charges as services, so that what was asked and what is taken off stay of one kind.
 - Materials of work on a building abroad are stored as goods and are part of that work. A charge beside nothing but such materials
-  is a service (`invoice_charges_settled`; `InvoiceChargeOfGoods` in the app).
+  is a service (`invoice_charges_settled`; `InvoiceChargesOfGoods` in the app).
 - The accounts do not move: the revenue of a charge is still that of a service. Only the day of its VAT is another one.
 
 The VAT category is the one of a general supply for that customer, as the issuer finds it for goods too: a charge and goods

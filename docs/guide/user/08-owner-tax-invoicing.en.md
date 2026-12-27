@@ -412,6 +412,7 @@ Each invoice's VAT falls due on the day the law of your country sets — when yo
 You sell goods and services in France and want to know in which month the VAT of each falls due. They follow two different days, also when one invoice holds both:
 
 - Goods: with their delivery, even while the invoice is unpaid.
+- Delivery charges: with the goods they go with, unless the charge is **A service of its own**: see [Delivery charges](help:user.money.delivery-charges).
 - Services: when they are paid. A payment of part of the invoice counts for the services by their share of it.
 - A deposit: when it is paid, also for goods.
 
