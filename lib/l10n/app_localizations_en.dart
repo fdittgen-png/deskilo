@@ -42008,7 +42008,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String periodCheckFeeKindMissing(String provider, String amount) {
-    return '$provider: how its fees are taxed is not chosen yet. $amount is posted as a service from abroad.';
+    return '$provider: how its fees are taxed is not chosen yet. Until then $amount counts as a service from abroad.';
   }
 
   @override
@@ -46082,7 +46082,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get providerFeeNotChosen =>
-      'Not chosen yet. The fee is posted as a service from abroad.';
+      'Not chosen yet. Until then the fee counts as a service from abroad.';
 
   @override
   String get providerFeeQuestion => 'How is the fee taxed?';

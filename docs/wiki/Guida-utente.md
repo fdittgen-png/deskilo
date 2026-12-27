@@ -10153,7 +10153,7 @@ Un fornitore di pagamento trattiene una commissione su ogni pagamento. Lei indic
 - **Con IVA sulla fattura del fornitore**: l'IVA è compresa nella commissione. Il costo è la commissione senza l'IVA.
 - **Senza IVA**: l'intera commissione è un costo.
 - Un'attività che non addebita IVA registra ogni commissione come costo senza IVA, qualunque sia la scelta. Quando l'attività inizia o smette di addebitare l'IVA, ogni commissione segue la situazione del proprio giorno.
-- Finché non sceglie, la commissione è registrata come servizio dall'estero, e il controllo di un periodo indica il fornitore.
+- Finché non sceglie, la commissione vale come servizio dall'estero, e il controllo di un periodo indica il fornitore.
 - Una scelta successiva lascia i giorni precedenti come sono. Un giorno dentro o prima di un periodo chiuso è rifiutato. I mesi chiusi o esportati prima che questa scelta esistesse conservano le loro cifre.
 - Le commissioni in una valuta diversa da quella dei suoi libri non sono registrate. Il controllo di un periodo indica il fornitore e l'importo.
 

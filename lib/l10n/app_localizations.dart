@@ -64496,7 +64496,7 @@ abstract class AppLocalizations {
   /// a line of the check: a provider without a choice; the amount arrives formatted with its currency
   ///
   /// In en, this message translates to:
-  /// **'{provider}: how its fees are taxed is not chosen yet. {amount} is posted as a service from abroad.'**
+  /// **'{provider}: how its fees are taxed is not chosen yet. Until then {amount} counts as a service from abroad.'**
   String periodCheckFeeKindMissing(String provider, String amount);
 
   /// a line of the check: fees in another currency are not posted; the amount arrives formatted with its currency
@@ -70638,7 +70638,7 @@ abstract class AppLocalizations {
   /// under a provider without a choice
   ///
   /// In en, this message translates to:
-  /// **'Not chosen yet. The fee is posted as a service from abroad.'**
+  /// **'Not chosen yet. Until then the fee counts as a service from abroad.'**
   String get providerFeeNotChosen;
 
   /// question above the three kinds

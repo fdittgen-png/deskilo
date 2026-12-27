@@ -42421,7 +42421,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String periodCheckFeeKindMissing(String provider, String amount) {
-    return '$provider: Wie die Gebühren besteuert werden, ist noch nicht gewählt. $amount sind als Leistung aus dem Ausland gebucht.';
+    return '$provider: Wie die Gebühren besteuert werden, ist noch nicht gewählt. Bis dahin gelten $amount als Leistung aus dem Ausland.';
   }
 
   @override
@@ -46531,7 +46531,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get providerFeeNotChosen =>
-      'Noch nicht gewählt. Die Gebühr wird als Leistung aus dem Ausland gebucht.';
+      'Noch nicht gewählt. Bis dahin gilt die Gebühr als Leistung aus dem Ausland.';
 
   @override
   String get providerFeeQuestion => 'Wie wird die Gebühr besteuert?';

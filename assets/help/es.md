@@ -9639,7 +9639,7 @@ Un proveedor de pago retiene una comisión de cada pago. Usted indica una vez po
 - **Con IVA en la factura del proveedor**: el IVA está incluido en la comisión. El gasto es la comisión sin el IVA.
 - **Sin IVA**: toda la comisión es gasto.
 - Un negocio que no cobra IVA contabiliza cada comisión como gasto sin IVA, elija lo que elija. Cuando el negocio empieza o deja de cobrar IVA, cada comisión sigue la situación de su propio día.
-- Hasta que elija, la comisión se contabiliza como servicio del extranjero, y la comprobación de un periodo indica el proveedor.
+- Hasta que elija, la comisión cuenta como servicio del extranjero, y la comprobación de un periodo indica el proveedor.
 - Una elección posterior deja los días anteriores como están. Se rechaza un día dentro o antes de un periodo cerrado. Los meses cerrados o exportados antes de que existiera esta elección conservan sus cifras.
 - Las comisiones en otra moneda que la de sus libros no se contabilizan. La comprobación de un periodo indica el proveedor y el importe.
 

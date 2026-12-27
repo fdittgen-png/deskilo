@@ -10153,7 +10153,7 @@ A payment provider keeps a fee from each payment. You say once for each provider
 - **With VAT on the provider's invoice**: the VAT is contained in the fee. The expense is the fee without the VAT.
 - **Free of VAT**: the whole fee is an expense.
 - A business that charges no VAT posts every fee as an expense without VAT, whatever is chosen. When the business starts or stops charging VAT, each fee follows the status of its own day.
-- Until you choose, the fee is posted as a service from abroad, and the check of a period names the provider.
+- Until you choose, the fee counts as a service from abroad, and the check of a period names the provider.
 - A later choice leaves the earlier days as they are. A day in or before a closed period is refused. Months that were closed or exported before this choice existed keep their figures.
 - Fees in another currency than your books are not posted. The check of a period names the provider and the amount.
 

@@ -9639,7 +9639,7 @@ Un prestataire de paiement retient des frais sur chaque paiement. Vous indiquez 
 - **Avec TVA sur la facture du prestataire** : la TVA est comprise dans les frais. La charge est le montant des frais sans la TVA.
 - **Sans TVA** : la totalité des frais est une charge.
 - Une entreprise qui ne facture pas de TVA comptabilise chaque frais en charge sans TVA, quel que soit le choix. Quand l'entreprise commence ou cesse de facturer la TVA, chaque frais suit la situation de son propre jour.
-- Tant que vous n'avez pas choisi, les frais sont comptabilisés comme un service de l'étranger, et la vérification d'une période nomme le prestataire.
+- Tant que vous n'avez pas choisi, les frais comptent comme un service de l'étranger, et la vérification d'une période nomme le prestataire.
 - Un choix ultérieur laisse les jours précédents tels quels. Un jour dans ou avant une période clôturée est refusé. Les mois clôturés ou exportés avant l'existence de ce choix gardent leurs chiffres.
 - Les frais dans une autre monnaie que celle de vos livres ne sont pas comptabilisés. La vérification d'une période nomme le prestataire et le montant.
 

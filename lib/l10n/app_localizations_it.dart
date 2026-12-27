@@ -42361,7 +42361,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String periodCheckFeeKindMissing(String provider, String amount) {
-    return '$provider: non è ancora scelto come sono tassate le commissioni. $amount sono registrati come servizio dall\'estero.';
+    return '$provider: non è ancora scelto come sono tassate le commissioni. Fino ad allora $amount valgono come servizio dall\'estero.';
   }
 
   @override
@@ -46463,7 +46463,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get providerFeeNotChosen =>
-      'Non ancora scelto. La commissione è registrata come servizio dall\'estero.';
+      'Non ancora scelto. Fino ad allora la commissione vale come servizio dall\'estero.';
 
   @override
   String get providerFeeQuestion => 'Come è tassata la commissione?';

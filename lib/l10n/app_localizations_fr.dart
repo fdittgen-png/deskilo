@@ -42468,7 +42468,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String periodCheckFeeKindMissing(String provider, String amount) {
-    return '$provider : la taxation de ses frais n\'est pas encore choisie. $amount sont comptabilisés comme un service de l\'étranger.';
+    return '$provider : la taxation de ses frais n\'est pas encore choisie. D\'ici là, $amount comptent comme un service de l\'étranger.';
   }
 
   @override
@@ -46585,7 +46585,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get providerFeeNotChosen =>
-      'Pas encore choisi. Les frais sont comptabilisés comme un service de l\'étranger.';
+      'Pas encore choisi. D\'ici là, les frais comptent comme un service de l\'étranger.';
 
   @override
   String get providerFeeQuestion => 'Comment ces frais sont-ils taxés ?';
