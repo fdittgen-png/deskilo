@@ -519,7 +519,7 @@ Vous voulez que l’espace soit fermé les jours fériés, sans que personne les
 
 Vous voulez la preuve que l’espace est prêt, avant d’inviter qui que ce soit. Deux cartes la donnent.
 
-<p><img src="images/setup-place-get-started--card.fr.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/setup-place-get-started--card.fr.b7202cc01.jpg" width="280"></p>
 
 **Étapes**
 

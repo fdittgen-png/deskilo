@@ -513,7 +513,7 @@ Un professionista esterno legge qui quanto gli hanno reso le sessioni di un mese
 
 Un account può appartenere a molti spazi. Ogni spazio le dà un profilo: il suo ruolo e i suoi dati. L'elenco dei profili li mostra tutti e decide con quale si apre l'app.
 
-<p><img src="images/user-profile-profiles--row.it.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-profile-profiles--row.it.b7202cc01.jpg" width="280"></p>
 
 **Passaggi**
 
@@ -525,7 +525,7 @@ Un account può appartenere a molti spazi. Ogni spazio le dà un profilo: il suo
 
 **Da sapere**
 
-- Uno spazio con un gemello di prova mostra una sola riga che si apre in due scelte, **Prova — per esercitarsi** e **Reale — le fatture sono dovute**. Tocchi quella che vuole; il segno di spunta la segue.
+- Uno spazio con un gemello di prova mostra una sola riga che si apre in due scelte, **Attività di prova** e **Attività reale**. Tocchi quella che vuole; il segno di spunta la segue.
 - Tutto ciò che vede nell'app appartiene allo spazio attivo.
 - Il suo account, la sua foto e la sua lingua non fanno parte di un profilo: sono in Io e sono uguali ovunque.
 
@@ -612,7 +612,7 @@ Apre lo spazio e vuole vedere prima ciò che La aspetta, poi le cifre che può l
 
 Apre uno spazio e non sa da dove cominciare. La scheda **Primi passi** le indica un passo successivo e brevi suggerimenti spiegano ogni schermata.
 
-<p><img src="images/user-start-get-started--card.it.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-start-get-started--card.it.b7202cc01.jpg" width="280"></p>
 
 **Passaggi**
 
@@ -636,9 +636,9 @@ Apre uno spazio e non sa da dove cominciare. La scheda **Primi passi** le indica
 
 La guida alla configurazione porta la Sua attività al suo primo obiettivo, per esempio la prima fattura, la prima prenotazione o il primo preventivo. Prima ci sono al massimo due passi. Tutto il resto può aspettare.
 
-<p><img src="images/user-start-guide-goal.it.b52c27427.jpg" width="280"></p>
+<p><img src="images/user-start-guide-goal.it.b7202cc01.jpg" width="280"></p>
 
-<p><img src="images/user-start-guide-goal--wide.it.b52c27427.jpg" width="560"></p>
+<p><img src="images/user-start-guide-goal--wide.it.b7202cc01.jpg" width="560"></p>
 
 **Passaggi**
 

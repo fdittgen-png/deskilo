@@ -487,7 +487,7 @@ Un intervenant indépendant lit ici ce que ses séances d'un mois lui ont rappor
 
 Un compte peut appartenir à de nombreux espaces. Chaque espace vous donne un profil : votre rôle et vos propres données. La liste des profils les affiche tous et décide avec lequel l'application s'ouvre.
 
-![](assets/help/images/user-profile-profiles--row.fr.b8fa17aa9.jpg)
+![](assets/help/images/user-profile-profiles--row.fr.b7202cc01.jpg)
 
 **Étapes**
 
@@ -499,7 +499,7 @@ Un compte peut appartenir à de nombreux espaces. Chaque espace vous donne un pr
 
 **Bon à savoir**
 
-- Un espace avec un jumeau de test affiche une seule ligne qui se déplie en deux choix, **Test — pour essayer** et **Réel — les factures sont dues**. Touchez celui que vous voulez ; la coche suit.
+- Un espace avec un jumeau de test affiche une seule ligne qui se déplie en deux choix, **Entreprise de test** et **Entreprise réelle**. Touchez celui que vous voulez ; la coche suit.
 - Tout ce que vous voyez dans l'application appartient à l'espace actif.
 - Votre compte, votre photo et votre langue ne font pas partie d'un profil : ils se trouvent dans Moi et sont les mêmes partout.
 
@@ -583,7 +583,7 @@ Vous ouvrez l'espace et voulez voir d'abord ce qui vous attend, puis les chiffre
 
 Vous ouvrez un espace et ne savez pas par où commencer. La carte **Premiers pas** vous indique une prochaine étape, et de courtes astuces expliquent chaque écran.
 
-![](assets/help/images/user-start-get-started--card.fr.b8fa17aa9.jpg)
+![](assets/help/images/user-start-get-started--card.fr.b7202cc01.jpg)
 
 **Étapes**
 
@@ -606,9 +606,9 @@ Vous ouvrez un espace et ne savez pas par où commencer. La carte **Premiers pas
 
 Le guide de mise en place mène votre entreprise à son premier objectif, par exemple la première facture, la première réservation ou le premier devis. Deux étapes au plus l’en séparent. Tout le reste peut attendre.
 
-![](assets/help/images/user-start-guide-goal.fr.b13625c10.jpg)
+![](assets/help/images/user-start-guide-goal.fr.b7202cc01.jpg)
 
-![](assets/help/images/user-start-guide-goal--wide.fr.b13625c10.jpg)
+![](assets/help/images/user-start-guide-goal--wide.fr.b7202cc01.jpg)
 
 **Étapes**
 
@@ -10734,7 +10734,7 @@ Vous voulez que l’espace soit fermé les jours fériés, sans que personne les
 
 Vous voulez la preuve que l’espace est prêt, avant d’inviter qui que ce soit. Deux cartes la donnent.
 
-![](assets/help/images/setup-place-get-started--card.fr.b8fa17aa9.jpg)
+![](assets/help/images/setup-place-get-started--card.fr.b7202cc01.jpg)
 
 **Étapes**
 
