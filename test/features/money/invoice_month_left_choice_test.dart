@@ -9,6 +9,7 @@ import 'package:deskilo/core/time/clock.dart';
 import 'package:deskilo/features/money/domain/command_receipt.dart';
 import 'package:deskilo/features/money/domain/invoice_queries.dart';
 import 'package:deskilo/features/money/presentation/widgets/invoice_form_sheet.dart';
+import 'package:deskilo/features/money/providers/invoicing_overview_providers.dart';
 import 'package:deskilo/features/workspace/domain/member.dart';
 import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
@@ -197,13 +198,66 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
+  group('from the list to invoice of the page', () {
+    final period = previousPeriodOf(kTestNow);
+
+    /// Opens the month to invoice from the page, with Anna owing it.
+    Future<void> openMonth(WidgetTester tester) async {
+      money.months[period] = [_gone('m-anna')];
+      await pumpInvoices(
+        tester,
+        money: money,
+        overrides: [workspaceMembersProvider.overrideWith((ref) async => [_member('member-1', MemberStatus.active), _member('m-anna', MemberStatus.exited)])],
+      );
+      await openInvoicingTodo(tester);
+      await _tap(tester, find.byKey(const ValueKey('invoicing-todo-invoiceTheMonth')));
+      expect(find.textContaining('Anna Berg · Was a member until'), findsOneWidget);
+    }
+
+    final issue = find.byKey(const ValueKey('invoice-month-issue'));
+    List<Invoice> hers() => money.invoices.where((i) => i.memberId == 'm-anna').toList();
+
+    testWidgets('who left is issued, and is gone from it afterwards', (tester) async {
+      await openMonth(tester);
+      final container = ProviderScope.containerOf(tester.element(issue));
+      await _tap(tester, issue);
+      expect([for (final i in hers()) (i.period, i.kind)], [(period, InvoiceKind.full)]);
+      expect((await container.read(invoicingOverviewProvider.future)).toInvoice, isEmpty);
+    });
+
+    testWidgets('a charge of theirs entered since is seen at Issue: nothing is issued', (tester) async {
+      await openMonth(tester);
+      final now = _gone('m-anna');
+      money.months[period] = [
+        (
+          memberId: now.memberId,
+          name: now.name,
+          until: now.until,
+          kind: now.kind,
+          bill: (lines: const [InvoiceLine(kind: 'subscription', label: '100', amountCents: 5500)], totalCents: 5500),
+        ),
+      ];
+      await _tap(tester, issue);
+      expect(hers(), isEmpty);
+      expect(find.textContaining('This month changed since you opened it'), findsOneWidget);
+    });
+
+    testWidgets('their month issued meanwhile by somebody else is not issued again', (tester) async {
+      await openMonth(tester);
+      await money.invoiceCommands.createInvoice(workspaceId: 'ws-1', memberId: 'm-anna', period: period);
+      await _tap(tester, issue);
+      expect(hers(), hasLength(1));
+      expect(money.issued, isEmpty);
+    });
+  });
+
   testWidgets('a wrong month of theirs is replaced from the page of the invoice', (tester) async {
     final period = currentTestPeriod();
     await money.invoiceCommands.createInvoice(workspaceId: 'ws-1', memberId: 'm-anna', period: period);
     final wrong = money.invoices.single;
     money
       ..statement = money.statement.copyWith(feeCents: 20000)
-      ..months[period] = [_gone('m-anna', until: DateTime.now())];
+      ..months[period] = [_gone('m-anna', until: kTestNow)];
     await pumpInvoices(
       tester,
       money: money,
