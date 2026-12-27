@@ -421,6 +421,7 @@
   "user.invoicing.projects": "Run a customer project",
   "user.invoicing.project-time": "Record your time on a project",
   "user.invoicing.project-schedule": "Plan a project",
+  "user.invoicing.project-milestones": "Milestones and fixed prices",
   "user.invoicing.open": "Follow one invoice",
   "user.invoicing.reminders": "Share the reminders",
   "user.invoicing.payments": "Match a payment received",

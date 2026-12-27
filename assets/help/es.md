@@ -8693,7 +8693,7 @@ Usted crea un proyecto para un cliente, registra el trabajo hecho y ve lo que ap
 
 **Conviene saber**
 
-- **La página de un proyecto tiene tres pestañas.** **Resumen**: cómo va el proyecto. **Trabajo**: todo lo registrado, con los botones para añadir. **Equipo**: el cliente, quién dirige el proyecto, los miembros y los proveedores. En una pantalla ancha, la página se abre junto a la lista.
+- **La página de un proyecto tiene tres pestañas.** **Resumen**: cómo va el proyecto. **Trabajo**: todo lo registrado, con los botones para añadir. **Equipo**: el cliente, quién dirige el proyecto, los miembros y los proveedores. En una pantalla ancha, la página se abre junto a la lista. Mientras **Hitos del proyecto** esté activado, hay una cuarta: [Hitos](help:user.invoicing.project-milestones).
 
 ![](assets/help/images/user-invoicing-project-overview.es.b6547715b.jpg)
 
@@ -8790,6 +8790,33 @@ Usted quiere saber cuándo puede terminar un proyecto y qué tarea lo decide. La
 - La planificación existe en cuanto **Planificación de proyectos** está activada, en [Funciones](app:/features). **Guardar como archivo de calendario** entrega sus días a Outlook, Calendario de Apple o Google Calendar.
 
 **Véase también:** [Llevar un proyecto de cliente](help:user.invoicing.projects) · [Día, semana, mes y lista en el Calendario](help:user.reserve.calendar-views)
+
+### Hitos y precios fijos
+
+**Público:** Propietario · Administrador/a de facturación
+
+Usted acordó con un cliente qué entrega un proyecto y para cuándo, quizá cada parte a un precio fijo. Los hitos dicen cuánto está entregado y llevan el precio a una factura cuando la parte está lista.
+
+**Pasos**
+
+1. Active **Hitos del proyecto** en [Funciones](app:/features). La página de un proyecto tiene entonces la pestaña **Hitos**.
+2. Abra un proyecto, toque **Hitos** y después **Añadir el primer hito**.
+3. Diga en **Qué se entrega** de qué se trata. El día en **Fecha prevista** está dentro de las fechas del proyecto; puede omitirlo.
+4. Dele un **Peso**, un número entero. La línea de debajo dice qué porcentaje del proyecto es hoy.
+5. Si acordó un precio, introduzca el **Precio fijo sin IVA**. Active **El cliente lo acepta** si no se factura nada antes del sí del cliente.
+6. Cuando esté listo, toque **Marcar como alcanzado** y después, si el cliente lo acepta, **Registrar la aceptación**. Toque entonces **Revisar** para llevar el precio a una factura.
+
+**Conviene saber**
+
+- **Cuánto está entregado.** El resumen muestra el peso de los hitos alcanzados frente al peso de todos, y cuál viene después. Un hito con el triple de peso cuenta el triple.
+- **Qué incluye el precio.** El tiempo registrado para un hito con precio forma parte de ese precio y no se factura. Active **Facturarlo además del precio** para una hora que se añade. Si fija un precio más tarde, la aplicación dice cuántas horas abiertas forman ahora parte de él.
+- **Para qué hito es un trabajo.** Lo pregunta el formulario de un tiempo, un evento o una venta. Para un trabajo ya registrado, toque **Elegir hito** en su tarjeta. La elección de lo que va en una factura presenta el trabajo por hito.
+- **Una vez en un borrador o una factura**, el precio y la aceptación quedan como están. Quite la línea del borrador para cambiarlos.
+- **Reabrir** deshace que esté alcanzado. **Archivar** aparta un hito, **Restaurar** lo devuelve. **Quitar** solo aparece mientras nunca se alcanzó y ningún trabajo lo nombra.
+- **Cerrar el proyecto.** Mientras un hito con precio espera al cliente, el proyecto sigue abierto y lo dice.
+- Un hito con día figura también en el calendario, para quien factura, y como marca en la **Planificación**. Los hitos que allí planifica como tareas son otra cosa: deciden cuándo termina el proyecto.
+
+**Véase también:** [Llevar un proyecto de cliente](help:user.invoicing.projects) · [Planificar un proyecto](help:user.invoicing.project-schedule)
 
 ### Seguir una factura
 

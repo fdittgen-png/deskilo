@@ -8693,7 +8693,7 @@ Sie legen ein Projekt für einen Kunden an, erfassen die Arbeit daran und sehen,
 
 **Gut zu wissen**
 
-- **Die Seite eines Projekts hat drei Tabs.** **Übersicht**: wo das Projekt steht. **Arbeit**: alles Erfasste, mit den Schaltflächen zum Hinzufügen. **Team**: der Kunde, wer das Projekt leitet, die Mitglieder und die Lieferanten. Auf einem breiten Bildschirm öffnet sich die Seite neben der Liste.
+- **Die Seite eines Projekts hat drei Tabs.** **Übersicht**: wo das Projekt steht. **Arbeit**: alles Erfasste, mit den Schaltflächen zum Hinzufügen. **Team**: der Kunde, wer das Projekt leitet, die Mitglieder und die Lieferanten. Auf einem breiten Bildschirm öffnet sich die Seite neben der Liste. Solange **Projekt-Meilensteine** eingeschaltet ist, gibt es einen vierten: [Meilensteine](help:user.invoicing.project-milestones).
 
 ![](assets/help/images/user-invoicing-project-overview.de.b6547715b.jpg)
 
@@ -8790,6 +8790,33 @@ Sie möchten wissen, wann ein Projekt enden kann und welche Aufgabe das bestimmt
 - Den Zeitplan gibt es, sobald **Projektzeitplan** unter [Funktionen](app:/features) eingeschaltet ist. **Als Kalenderdatei speichern** gibt seine Tage an Outlook, Apple Kalender oder Google Kalender weiter.
 
 **Siehe auch:** [Ein Kundenprojekt führen](help:user.invoicing.projects) · [Tag, Woche, Monat und Liste im Kalender](help:user.reserve.calendar-views)
+
+### Meilensteine und Festpreise
+
+**Zielgruppe:** Inhaber · Abrechnungsadministrator:in
+
+Sie haben mit einem Kunden vereinbart, was ein Projekt bis wann liefert, vielleicht jeden Teil zu einem Festpreis. Meilensteine sagen, wie viel geliefert ist, und bringen den Preis auf eine Rechnung, sobald der Teil fertig ist.
+
+**Schritte**
+
+1. Schalten Sie **Projekt-Meilensteine** unter [Funktionen](app:/features) ein. Die Seite eines Projekts hat dann den Tab **Meilensteine**.
+2. Öffnen Sie ein Projekt, tippen Sie auf **Meilensteine** und dann auf **Ersten Meilenstein anlegen**.
+3. Sagen Sie unter **Was geliefert wird**, was es ist. Der Tag unter **Fällig am** liegt innerhalb der Projektdaten; Sie können ihn weglassen.
+4. Geben Sie ein **Gewicht** an, eine ganze Zahl. Die Zeile darunter sagt, wie viel Prozent des Projekts das heute sind.
+5. Haben Sie einen Preis vereinbart, tragen Sie den **Festpreis ohne USt** ein. Schalten Sie **Der Kunde nimmt ihn ab** ein, wenn vor dem Ja des Kunden nichts berechnet wird.
+6. Ist er fertig, tippen Sie auf **Als erreicht eintragen** und, wenn der Kunde ihn abnimmt, später auf **Abnahme eintragen**. Mit **Prüfen** kommt der Preis dann auf eine Rechnung.
+
+**Gut zu wissen**
+
+- **Wie viel geliefert ist.** Die Übersicht zeigt das Gewicht der erreichten Meilensteine gegen das Gewicht aller und welcher als nächster kommt. Ein Meilenstein mit dreifachem Gewicht zählt dreimal so viel.
+- **Was der Preis enthält.** Zeit, die für einen Meilenstein mit Preis erfasst ist, gehört zu diesem Preis und wird nicht berechnet. Schalten Sie **Neben dem Preis abrechnen** ein, wenn eine Stunde dazukommt. Setzen Sie einen Preis erst später, sagt die App, wie viele offene Stunden nun dazugehören.
+- **Für welchen Meilenstein eine Arbeit ist.** Das Formular für neue Zeit, Termine und Verkäufe fragt danach. Bei Arbeit, die schon steht, tippen Sie auf ihrer Karte auf **Meilenstein wählen**. Die Auswahl für eine Rechnung listet die Arbeit nach Meilenstein.
+- **Auf einem Entwurf oder einer Rechnung** bleiben Preis und Abnahme, wie sie sind. Nehmen Sie die Zeile vom Entwurf, um sie zu ändern.
+- **Wieder öffnen** nimmt das Erreichen zurück. **Archivieren** legt einen Meilenstein beiseite, **Wiederherstellen** holt ihn zurück. **Entfernen** gibt es nur, solange er nie erreicht war und keine Arbeit ihn nennt.
+- **Das Projekt abschließen.** Solange ein Meilenstein mit Preis auf den Kunden wartet, bleibt das Projekt offen und sagt es.
+- Ein Meilenstein mit Tag steht auch im Kalender, für alle, die Rechnungen stellen, und als Marke im **Zeitplan**. Die Meilensteine, die Sie dort als Aufgaben planen, sind davon getrennt: Sie entscheiden, wann das Projekt endet.
+
+**Siehe auch:** [Ein Kundenprojekt führen](help:user.invoicing.projects) · [Ein Projekt planen](help:user.invoicing.project-schedule)
 
 ### Eine Rechnung verfolgen
 

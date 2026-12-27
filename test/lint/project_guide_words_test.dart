@@ -97,6 +97,29 @@ void main() {
         l10n.quoteStatusAccepted,
       ];
       expect(_missing(own, _section(language, anchor: '<!-- anchor: user.invoicing.project-time -->')), isEmpty);
+      final milestones = [
+        l10n.featureProjectMilestonesTitle,
+        l10n.projectMilestonesTab,
+        l10n.projectMilestoneAddFirst,
+        l10n.projectMilestoneFieldTitle,
+        l10n.projectMilestoneFieldDue,
+        l10n.projectMilestoneFieldWeight,
+        l10n.projectMilestoneFieldPrice,
+        l10n.projectMilestoneAccepts,
+        l10n.projectMilestoneAchieve,
+        l10n.projectMilestoneAccept,
+        l10n.projectMilestoneReview,
+        l10n.projectMilestoneExtra,
+        l10n.projectMilestoneChoose,
+        l10n.projectMilestoneReopen,
+        l10n.projectMilestoneArchive,
+        l10n.projectMilestoneRestore,
+        l10n.projectMilestoneRemove,
+      ];
+      expect(
+        _missing(milestones, _section(language, anchor: '<!-- anchor: user.invoicing.project-milestones -->')),
+        isEmpty,
+      );
       final project = [l10n.featureProjectTimeTitle, l10n.projectTeamRateSet, l10n.eventOutcomePending];
       expect(_missing(project, _section(language)), isEmpty);
       final request = _section(language, anchor: '<!-- anchor: user.collaborate.accept -->', file: 'user/03-collaborate');
