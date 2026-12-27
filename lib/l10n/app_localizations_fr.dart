@@ -926,6 +926,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get acctKindSupplierBill => 'Facture fournisseur';
 
   @override
+  String get acctKindSupplierBillWithdrawn =>
+      'Pièce retirée, remplacée par la facture';
+
+  @override
   String get acctKindSupplierCreditNote => 'Avoir fournisseur';
 
   @override
@@ -50782,7 +50786,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get refusalSessionFeeBillApproved =>
-      'La pièce de ce relevé est déjà approuvée. Enregistrez d’abord un avoir du fournisseur, puis liez la facture';
+      'La pièce de ce relevé est en partie payée ou créditée : elle reste donc en place. Enregistrez d’abord un avoir du fournisseur, puis liez la facture';
 
   @override
   String get refusalSessionFeeConfirmed =>
@@ -50846,6 +50850,10 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get refusalSessionFeeUnknown =>
       'Cet élément n’est plus ici. Rouvrez les honoraires et choisissez à nouveau';
+
+  @override
+  String get refusalSessionFeeWithdrawalRight =>
+      'La pièce de ce relevé est approuvée. Seule une personne autorisée à approuver les dépenses peut la retirer au profit de la facture. Rien n’a été modifié';
 
   @override
   String get refusalSessionFreezeOverlap =>
@@ -64343,6 +64351,7 @@ class AppLocalizationsFr extends AppLocalizations {
       'billRejected': 'Facture refusée',
       'holdReleased': 'Facture débloquée',
       'creditApplied': 'Avoir appliqué',
+      'billWithdrawn': 'Pièce retirée au profit de la facture',
       'claimOffset': 'Propre remboursement compensé',
       'claimPaid': 'Propre remboursement payé',
       'paymentReversed': 'Paiement de son propre remboursement annulé',

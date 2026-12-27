@@ -96,7 +96,11 @@
   "@refusalSessionFeeInvoiceApproved": {
     "description": "refusal DKO18 document_approved"
   },
-  "refusalSessionFeeBillApproved": "The bill of this statement is already approved. Record a credit note of the supplier for it first, then link the invoice",
+  "refusalSessionFeeWithdrawalRight": "The bill of this statement is approved. Only somebody who may approve expenses can withdraw it for the invoice. Nothing was changed",
+  "@refusalSessionFeeWithdrawalRight": {
+    "description": "refusal DKO18 withdrawal_right: linking the invoice would withdraw an approved bill"
+  },
+  "refusalSessionFeeBillApproved": "A part of the bill of this statement is paid or credited, so it stays. Record a credit note of the supplier for it first, then link the invoice",
   "@refusalSessionFeeBillApproved": {
     "description": "refusal DKO18 approved_without_tax, approved_other_amount, two_payables"
   },

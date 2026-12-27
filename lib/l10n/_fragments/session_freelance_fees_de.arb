@@ -24,6 +24,7 @@
  "refusalSessionFeeNothingToCorrect": "Dieser Termin wurde bereits mit diesem Honorar abgerechnet",
  "refusalSessionFeeInvoice": "Wählen Sie eine offene, unbezahlte Rechnung dieses Lieferanten in derselben Währung, die keine andere Abrechnung verwendet",
  "refusalSessionFeeInvoiceApproved": "Die genehmigte Rechnung dieser Abrechnung kann nicht ausgetauscht werden",
- "refusalSessionFeeBillApproved": "Der Beleg dieser Abrechnung ist bereits genehmigt. Erfassen Sie zuerst eine Gutschrift des Lieferanten dafür, dann verknüpfen Sie die Rechnung",
+ "refusalSessionFeeWithdrawalRight": "Der Beleg dieser Abrechnung ist genehmigt. Nur wer Ausgaben genehmigen darf, kann ihn für die Rechnung zurückziehen. Es wurde nichts geändert",
+ "refusalSessionFeeBillApproved": "Der Beleg dieser Abrechnung ist teilweise bezahlt oder gutgeschrieben und bleibt deshalb bestehen. Erfassen Sie zuerst eine Gutschrift des Lieferanten dafür, dann verknüpfen Sie die Rechnung",
  "refusalSessionFeeOther": "Das Honorar wurde abgelehnt"
 }

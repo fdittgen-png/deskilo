@@ -924,6 +924,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String get acctKindSupplierBill => 'Lieferantenrechnung';
 
   @override
+  String get acctKindSupplierBillWithdrawn =>
+      'Beleg zurückgezogen, ersetzt durch Rechnung';
+
+  @override
   String get acctKindSupplierCreditNote => 'Lieferantengutschrift';
 
   @override
@@ -50729,7 +50733,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get refusalSessionFeeBillApproved =>
-      'Der Beleg dieser Abrechnung ist bereits genehmigt. Erfassen Sie zuerst eine Gutschrift des Lieferanten dafür, dann verknüpfen Sie die Rechnung';
+      'Der Beleg dieser Abrechnung ist teilweise bezahlt oder gutgeschrieben und bleibt deshalb bestehen. Erfassen Sie zuerst eine Gutschrift des Lieferanten dafür, dann verknüpfen Sie die Rechnung';
 
   @override
   String get refusalSessionFeeConfirmed =>
@@ -50792,6 +50796,10 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get refusalSessionFeeUnknown =>
       'Das gibt es hier nicht mehr. Öffnen Sie die Honorare erneut und wählen Sie noch einmal';
+
+  @override
+  String get refusalSessionFeeWithdrawalRight =>
+      'Der Beleg dieser Abrechnung ist genehmigt. Nur wer Ausgaben genehmigen darf, kann ihn für die Rechnung zurückziehen. Es wurde nichts geändert';
 
   @override
   String get refusalSessionFreezeOverlap =>
@@ -64227,6 +64235,7 @@ class AppLocalizationsDe extends AppLocalizations {
       'billRejected': 'Rechnung abgelehnt',
       'holdReleased': 'Gesperrte Rechnung freigegeben',
       'creditApplied': 'Gutschrift angewendet',
+      'billWithdrawn': 'Beleg für die Rechnung zurückgezogen',
       'claimOffset': 'Eigene Erstattung verrechnet',
       'claimPaid': 'Eigene Erstattung bezahlt',
       'paymentReversed': 'Zahlung der eigenen Erstattung storniert',

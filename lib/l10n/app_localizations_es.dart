@@ -924,6 +924,10 @@ class AppLocalizationsEs extends AppLocalizations {
   String get acctKindSupplierBill => 'Factura de proveedor';
 
   @override
+  String get acctKindSupplierBillWithdrawn =>
+      'Documento retirado, sustituido por la factura';
+
+  @override
   String get acctKindSupplierCreditNote => 'Abono de proveedor';
 
   @override
@@ -50561,7 +50565,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get refusalSessionFeeBillApproved =>
-      'El documento de esta liquidación ya está aprobado. Registre primero una nota de abono del proveedor y después vincule la factura';
+      'El documento de esta liquidación está pagado o abonado en parte y por eso se mantiene. Registre primero una nota de abono del proveedor y después vincule la factura';
 
   @override
   String get refusalSessionFeeConfirmed =>
@@ -50624,6 +50628,10 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get refusalSessionFeeUnknown =>
       'Esto ya no está aquí. Abra de nuevo los honorarios y elija otra vez';
+
+  @override
+  String get refusalSessionFeeWithdrawalRight =>
+      'El documento de esta liquidación está aprobado. Solo quien puede aprobar gastos puede retirarlo en favor de la factura. No se ha cambiado nada';
 
   @override
   String get refusalSessionFreezeOverlap =>
@@ -64038,6 +64046,7 @@ class AppLocalizationsEs extends AppLocalizations {
       'billRejected': 'Factura rechazada',
       'holdReleased': 'Factura retenida liberada',
       'creditApplied': 'Nota de crédito aplicada',
+      'billWithdrawn': 'Documento retirado en favor de la factura',
       'claimOffset': 'Reembolso propio compensado',
       'claimPaid': 'Reembolso propio pagado',
       'paymentReversed': 'Pago del reembolso propio anulado',

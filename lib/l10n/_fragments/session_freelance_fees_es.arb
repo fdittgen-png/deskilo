@@ -24,6 +24,7 @@
  "refusalSessionFeeNothingToCorrect": "Esta sesión ya se liquidó con ese importe",
  "refusalSessionFeeInvoice": "Elija una factura abierta y sin pagar de este proveedor, en la misma moneda, que ninguna otra liquidación use",
  "refusalSessionFeeInvoiceApproved": "La factura aprobada de esta liquidación no se puede cambiar",
- "refusalSessionFeeBillApproved": "El documento de esta liquidación ya está aprobado. Registre primero una nota de abono del proveedor y después vincule la factura",
+ "refusalSessionFeeWithdrawalRight": "El documento de esta liquidación está aprobado. Solo quien puede aprobar gastos puede retirarlo en favor de la factura. No se ha cambiado nada",
+ "refusalSessionFeeBillApproved": "El documento de esta liquidación está pagado o abonado en parte y por eso se mantiene. Registre primero una nota de abono del proveedor y después vincule la factura",
  "refusalSessionFeeOther": "Los honorarios fueron rechazados"
 }

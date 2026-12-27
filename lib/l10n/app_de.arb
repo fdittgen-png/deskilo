@@ -434,6 +434,7 @@
   "acctKindReceipt": "Zahlungseingang",
   "acctKindReimbursement": "Erstattung an ein Mitglied",
   "acctKindSupplierBill": "Lieferantenrechnung",
+  "acctKindSupplierBillWithdrawn": "Beleg zurückgezogen, ersetzt durch Rechnung",
   "acctKindSupplierCreditNote": "Lieferantengutschrift",
   "acctKindSupplierPayment": "Zahlung an einen Lieferanten",
   "acctKindVatRelease": "Fällig gewordene Umsatzsteuer",
@@ -25514,7 +25515,7 @@
   "refusalSessionEngagementOverlap": "Diese Person hat zu diesen Daten schon ein Tätigkeitsverhältnis dieser Art",
   "refusalSessionEngagementRooms": "Ein Raum dieses Tätigkeitsverhältnisses wird hier nicht mehr genutzt. Wählen Sie die Räume neu.",
   "refusalSessionEntryChanged": "Dieser Eintrag des Stundenplans wurde inzwischen geändert: Öffnen Sie ihn erneut.",
-  "refusalSessionFeeBillApproved": "Der Beleg dieser Abrechnung ist bereits genehmigt. Erfassen Sie zuerst eine Gutschrift des Lieferanten dafür, dann verknüpfen Sie die Rechnung",
+  "refusalSessionFeeBillApproved": "Der Beleg dieser Abrechnung ist teilweise bezahlt oder gutgeschrieben und bleibt deshalb bestehen. Erfassen Sie zuerst eine Gutschrift des Lieferanten dafür, dann verknüpfen Sie die Rechnung",
   "refusalSessionFeeConfirmed": "Diese Abrechnung ist bestätigt. Berichtigen Sie sie auf der nächsten",
   "refusalSessionFeeCorrectedElsewhere": "Eine andere offene Abrechnung berichtigt diesen Termin bereits",
   "refusalSessionFeeEntry": "Prüfen Sie den Betrag, die Daten und den Text",
@@ -25531,6 +25532,7 @@
   "refusalSessionFeeSupplierArchived": "Dieser Lieferant ist archiviert. Stellen Sie ihn zuerst wieder her",
   "refusalSessionFeeToSettle": "Einige Termine dieses Zeitraums sind noch nicht abgeschlossen oder haben keinen Vertrag oder kein Honorar. Klären Sie sie, oder lassen Sie sie für eine spätere Abrechnung",
   "refusalSessionFeeUnknown": "Das gibt es hier nicht mehr. Öffnen Sie die Honorare erneut und wählen Sie noch einmal",
+  "refusalSessionFeeWithdrawalRight": "Der Beleg dieser Abrechnung ist genehmigt. Nur wer Ausgaben genehmigen darf, kann ihn für die Rechnung zurückziehen. Es wurde nichts geändert",
   "refusalSessionFreezeOverlap": "Diese Daten überschneiden sich mit einer Pause derselben Karte.",
   "refusalSessionFreezePast": "Eine Pause beginnt heute oder später.",
   "refusalSessionFreezeRefused": "Diese Karte kann für diese Daten nicht pausiert werden.",
@@ -32497,7 +32499,7 @@
       }
     }
   },
-  "soleDecisionWhat": "{what, select, billApproved{Rechnung genehmigt} billRejected{Rechnung abgelehnt} holdReleased{Gesperrte Rechnung freigegeben} creditApplied{Gutschrift angewendet} claimOffset{Eigene Erstattung verrechnet} claimPaid{Eigene Erstattung bezahlt} paymentReversed{Zahlung der eigenen Erstattung storniert} billPaid{Rechnung bezahlt} billTaxStated{Umsatzsteuer einer Rechnung angegeben} requestAccepted{Eigene Anfrage angenommen} requestDeclined{Eigene Anfrage abgelehnt} tillRefund{Geld an der Kasse zurückgezahlt} cashDifference{Kasse mit Differenz geschlossen} other{Entschieden}}",
+  "soleDecisionWhat": "{what, select, billApproved{Rechnung genehmigt} billRejected{Rechnung abgelehnt} holdReleased{Gesperrte Rechnung freigegeben} creditApplied{Gutschrift angewendet} billWithdrawn{Beleg für die Rechnung zurückgezogen} claimOffset{Eigene Erstattung verrechnet} claimPaid{Eigene Erstattung bezahlt} paymentReversed{Zahlung der eigenen Erstattung storniert} billPaid{Rechnung bezahlt} billTaxStated{Umsatzsteuer einer Rechnung angegeben} requestAccepted{Eigene Anfrage angenommen} requestDeclined{Eigene Anfrage abgelehnt} tillRefund{Geld an der Kasse zurückgezahlt} cashDifference{Kasse mit Differenz geschlossen} other{Entschieden}}",
   "spaceAlreadyCheckedInHere": "Sie sind hier bereits eingecheckt. Wählen Sie « Auschecken », um den Platz freizugeben.",
   "spaceBackToMe": "Zurück zu Ich",
   "spaceBlockedByYou": "Sie halten diesen Bereich für diesen Zeitraum bereits.",

@@ -1592,6 +1592,12 @@ abstract class AppLocalizations {
   /// **'Supplier bill'**
   String get acctKindSupplierBill;
 
+  /// Transfers list and exports: the app withdrew a bill it had written, because the supplier's invoice took its place; the invoice number stands beside it
+  ///
+  /// In en, this message translates to:
+  /// **'Bill withdrawn, replaced by invoice'**
+  String get acctKindSupplierBillWithdrawn;
+
   /// #2370 Transfers list: the kind of document event a line carried.
   ///
   /// In en, this message translates to:
@@ -76879,7 +76885,7 @@ abstract class AppLocalizations {
   /// refusal DKO18 approved_without_tax, approved_other_amount, two_payables
   ///
   /// In en, this message translates to:
-  /// **'The bill of this statement is already approved. Record a credit note of the supplier for it first, then link the invoice'**
+  /// **'A part of the bill of this statement is paid or credited, so it stays. Record a credit note of the supplier for it first, then link the invoice'**
   String get refusalSessionFeeBillApproved;
 
   /// refusal DKO18 statement_confirmed
@@ -76977,6 +76983,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This is no longer here. Open the fees again and choose once more'**
   String get refusalSessionFeeUnknown;
+
+  /// refusal DKO18 withdrawal_right: linking the invoice would withdraw an approved bill
+  ///
+  /// In en, this message translates to:
+  /// **'The bill of this statement is approved. Only somebody who may approve expenses can withdraw it for the invoice. Nothing was changed'**
+  String get refusalSessionFeeWithdrawalRight;
 
   /// #3633 the words of a session entitlement's refusal (1074)
   ///
@@ -97414,7 +97426,7 @@ abstract class AppLocalizations {
   /// What was decided alone
   ///
   /// In en, this message translates to:
-  /// **'{what, select, billApproved{Bill approved} billRejected{Bill rejected} holdReleased{Held bill released} creditApplied{Credit note applied} claimOffset{Own reimbursement offset} claimPaid{Own reimbursement paid} paymentReversed{Payment of own reimbursement reversed} billPaid{Bill paid} billTaxStated{VAT of a bill stated} requestAccepted{Own request accepted} requestDeclined{Own request declined} tillRefund{Money given back at the till} cashDifference{Till closed with a difference} other{Decided}}'**
+  /// **'{what, select, billApproved{Bill approved} billRejected{Bill rejected} holdReleased{Held bill released} creditApplied{Credit note applied} billWithdrawn{Bill withdrawn for the invoice} claimOffset{Own reimbursement offset} claimPaid{Own reimbursement paid} paymentReversed{Payment of own reimbursement reversed} billPaid{Bill paid} billTaxStated{VAT of a bill stated} requestAccepted{Own request accepted} requestDeclined{Own request declined} tillRefund{Money given back at the till} cashDifference{Till closed with a difference} other{Decided}}'**
   String soleDecisionWhat(String what);
 
   /// Shown as the text in space act sheet (reservations), and 1 other place.

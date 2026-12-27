@@ -917,6 +917,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get acctKindSupplierBill => 'Supplier bill';
 
   @override
+  String get acctKindSupplierBillWithdrawn =>
+      'Bill withdrawn, replaced by invoice';
+
+  @override
   String get acctKindSupplierCreditNote => 'Supplier credit note';
 
   @override
@@ -50242,7 +50246,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get refusalSessionFeeBillApproved =>
-      'The bill of this statement is already approved. Record a credit note of the supplier for it first, then link the invoice';
+      'A part of the bill of this statement is paid or credited, so it stays. Record a credit note of the supplier for it first, then link the invoice';
 
   @override
   String get refusalSessionFeeConfirmed =>
@@ -50305,6 +50309,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get refusalSessionFeeUnknown =>
       'This is no longer here. Open the fees again and choose once more';
+
+  @override
+  String get refusalSessionFeeWithdrawalRight =>
+      'The bill of this statement is approved. Only somebody who may approve expenses can withdraw it for the invoice. Nothing was changed';
 
   @override
   String get refusalSessionFreezeOverlap =>
@@ -63579,6 +63587,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'billRejected': 'Bill rejected',
       'holdReleased': 'Held bill released',
       'creditApplied': 'Credit note applied',
+      'billWithdrawn': 'Bill withdrawn for the invoice',
       'claimOffset': 'Own reimbursement offset',
       'claimPaid': 'Own reimbursement paid',
       'paymentReversed': 'Payment of own reimbursement reversed',

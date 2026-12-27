@@ -924,6 +924,10 @@ class AppLocalizationsIt extends AppLocalizations {
   String get acctKindSupplierBill => 'Fattura fornitore';
 
   @override
+  String get acctKindSupplierBillWithdrawn =>
+      'Documento ritirato, sostituito dalla fattura';
+
+  @override
   String get acctKindSupplierCreditNote => 'Nota di credito fornitore';
 
   @override
@@ -50651,7 +50655,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get refusalSessionFeeBillApproved =>
-      'Il documento di questo rendiconto è già approvato. Registri prima una nota di credito del fornitore, poi colleghi la fattura';
+      'Il documento di questo rendiconto è in parte pagato o accreditato e quindi resta valido. Registri prima una nota di credito del fornitore, poi colleghi la fattura';
 
   @override
   String get refusalSessionFeeConfirmed =>
@@ -50714,6 +50718,10 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get refusalSessionFeeUnknown =>
       'Questo elemento non è più qui. Riapra i compensi e scelga di nuovo';
+
+  @override
+  String get refusalSessionFeeWithdrawalRight =>
+      'Il documento di questo rendiconto è approvato. Solo chi può approvare le spese può ritirarlo a favore della fattura. Non è stato modificato nulla';
 
   @override
   String get refusalSessionFreezeOverlap =>
@@ -64143,6 +64151,7 @@ class AppLocalizationsIt extends AppLocalizations {
       'billRejected': 'Fattura respinta',
       'holdReleased': 'Fattura bloccata sbloccata',
       'creditApplied': 'Nota di credito applicata',
+      'billWithdrawn': 'Documento ritirato a favore della fattura',
       'claimOffset': 'Proprio rimborso compensato',
       'claimPaid': 'Proprio rimborso pagato',
       'paymentReversed': 'Pagamento del proprio rimborso annullato',

@@ -434,6 +434,7 @@
   "acctKindReceipt": "Encaissement",
   "acctKindReimbursement": "Remboursement à un membre",
   "acctKindSupplierBill": "Facture fournisseur",
+  "acctKindSupplierBillWithdrawn": "Pièce retirée, remplacée par la facture",
   "acctKindSupplierCreditNote": "Avoir fournisseur",
   "acctKindSupplierPayment": "Paiement fournisseur",
   "acctKindVatRelease": "TVA devenue exigible",
@@ -25514,7 +25515,7 @@
   "refusalSessionEngagementOverlap": "Cette personne a déjà un engagement de ce type à ces dates",
   "refusalSessionEngagementRooms": "Une salle de cet engagement n’est plus utilisée ici. Choisissez à nouveau ses salles.",
   "refusalSessionEntryChanged": "Cette ligne de l'emploi du temps a été modifiée entre-temps : rouvrez-la pour voir ce qu'elle contient.",
-  "refusalSessionFeeBillApproved": "La pièce de ce relevé est déjà approuvée. Enregistrez d’abord un avoir du fournisseur, puis liez la facture",
+  "refusalSessionFeeBillApproved": "La pièce de ce relevé est en partie payée ou créditée : elle reste donc en place. Enregistrez d’abord un avoir du fournisseur, puis liez la facture",
   "refusalSessionFeeConfirmed": "Ce relevé est confirmé. Corrigez-le sur le suivant",
   "refusalSessionFeeCorrectedElsewhere": "Un autre relevé ouvert corrige déjà cette séance",
   "refusalSessionFeeEntry": "Vérifiez le montant, les dates et le texte",
@@ -25531,6 +25532,7 @@
   "refusalSessionFeeSupplierArchived": "Ce fournisseur est archivé. Rétablissez-le d’abord",
   "refusalSessionFeeToSettle": "Des séances de cette période ne sont pas encore clôturées, ou n’ont ni contrat ni honoraires. Réglez-les, ou laissez-les pour un relevé ultérieur",
   "refusalSessionFeeUnknown": "Cet élément n’est plus ici. Rouvrez les honoraires et choisissez à nouveau",
+  "refusalSessionFeeWithdrawalRight": "La pièce de ce relevé est approuvée. Seule une personne autorisée à approuver les dépenses peut la retirer au profit de la facture. Rien n’a été modifié",
   "refusalSessionFreezeOverlap": "Ces dates chevauchent un gel de la même carte.",
   "refusalSessionFreezePast": "Un gel commence aujourd'hui ou plus tard.",
   "refusalSessionFreezeRefused": "Cette carte ne peut pas être gelée pour ces dates.",
@@ -32497,7 +32499,7 @@
       }
     }
   },
-  "soleDecisionWhat": "{what, select, billApproved{Facture approuvée} billRejected{Facture refusée} holdReleased{Facture débloquée} creditApplied{Avoir appliqué} claimOffset{Propre remboursement compensé} claimPaid{Propre remboursement payé} paymentReversed{Paiement de son propre remboursement annulé} billPaid{Facture payée} billTaxStated{TVA de la facture indiquée} requestAccepted{Propre demande acceptée} requestDeclined{Propre demande refusée} tillRefund{Argent rendu à la caisse} cashDifference{Caisse clôturée avec un écart} other{Décidé}}",
+  "soleDecisionWhat": "{what, select, billApproved{Facture approuvée} billRejected{Facture refusée} holdReleased{Facture débloquée} creditApplied{Avoir appliqué} billWithdrawn{Pièce retirée au profit de la facture} claimOffset{Propre remboursement compensé} claimPaid{Propre remboursement payé} paymentReversed{Paiement de son propre remboursement annulé} billPaid{Facture payée} billTaxStated{TVA de la facture indiquée} requestAccepted{Propre demande acceptée} requestDeclined{Propre demande refusée} tillRefund{Argent rendu à la caisse} cashDifference{Caisse clôturée avec un écart} other{Décidé}}",
   "spaceAlreadyCheckedInHere": "Vous êtes déjà pointé ici. Choisissez « Pointer la sortie » pour libérer la place.",
   "spaceBackToMe": "Retour à Moi",
   "spaceBlockedByYou": "Vous détenez déjà cet espace pour cette période.",

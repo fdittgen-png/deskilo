@@ -1229,6 +1229,10 @@
   "@acctKindSupplierBill": {
     "description": "#2370 Transfers list: the kind of document event a line carried."
   },
+  "acctKindSupplierBillWithdrawn": "Bill withdrawn, replaced by invoice",
+  "@acctKindSupplierBillWithdrawn": {
+    "description": "Transfers list and exports: the app withdrew a bill it had written, because the supplier's invoice took its place; the invoice number stands beside it"
+  },
   "acctKindSupplierCreditNote": "Supplier credit note",
   "@acctKindSupplierCreditNote": {
     "description": "#2370 Transfers list: the kind of document event a line carried."
@@ -66741,7 +66745,7 @@
   "@refusalSessionEntryChanged": {
     "description": "#3631 a refusal of the timetable: refusalSessionEntryChanged"
   },
-  "refusalSessionFeeBillApproved": "The bill of this statement is already approved. Record a credit note of the supplier for it first, then link the invoice",
+  "refusalSessionFeeBillApproved": "A part of the bill of this statement is paid or credited, so it stays. Record a credit note of the supplier for it first, then link the invoice",
   "@refusalSessionFeeBillApproved": {
     "description": "refusal DKO18 approved_without_tax, approved_other_amount, two_payables"
   },
@@ -66808,6 +66812,10 @@
   "refusalSessionFeeUnknown": "This is no longer here. Open the fees again and choose once more",
   "@refusalSessionFeeUnknown": {
     "description": "refusal DKO18 a rule, engagement, service, supplier, teacher, statement, line or invoice that is not of this business"
+  },
+  "refusalSessionFeeWithdrawalRight": "The bill of this statement is approved. Only somebody who may approve expenses can withdraw it for the invoice. Nothing was changed",
+  "@refusalSessionFeeWithdrawalRight": {
+    "description": "refusal DKO18 withdrawal_right: linking the invoice would withdraw an approved bill"
   },
   "refusalSessionFreezeOverlap": "These dates overlap a freeze of the same pass.",
   "@refusalSessionFreezeOverlap": {
@@ -83551,7 +83559,7 @@
       }
     }
   },
-  "soleDecisionWhat": "{what, select, billApproved{Bill approved} billRejected{Bill rejected} holdReleased{Held bill released} creditApplied{Credit note applied} claimOffset{Own reimbursement offset} claimPaid{Own reimbursement paid} paymentReversed{Payment of own reimbursement reversed} billPaid{Bill paid} billTaxStated{VAT of a bill stated} requestAccepted{Own request accepted} requestDeclined{Own request declined} tillRefund{Money given back at the till} cashDifference{Till closed with a difference} other{Decided}}",
+  "soleDecisionWhat": "{what, select, billApproved{Bill approved} billRejected{Bill rejected} holdReleased{Held bill released} creditApplied{Credit note applied} billWithdrawn{Bill withdrawn for the invoice} claimOffset{Own reimbursement offset} claimPaid{Own reimbursement paid} paymentReversed{Payment of own reimbursement reversed} billPaid{Bill paid} billTaxStated{VAT of a bill stated} requestAccepted{Own request accepted} requestDeclined{Own request declined} tillRefund{Money given back at the till} cashDifference{Till closed with a difference} other{Decided}}",
   "@soleDecisionWhat": {
     "description": "What was decided alone",
     "placeholders": {

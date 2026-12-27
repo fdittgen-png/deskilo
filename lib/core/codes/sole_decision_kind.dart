@@ -9,6 +9,7 @@ enum SoleDecisionKind {
   billRejected('bill_rejected'),
   holdReleased('hold_released'),
   creditApplied('credit_applied'),
+  billWithdrawn('bill_withdrawn'),
   claimOffset('claim_offset'),
   claimPaid('claim_paid'),
   paymentReversed('payment_reversed'),

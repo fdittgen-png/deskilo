@@ -24,6 +24,7 @@
  "refusalSessionFeeNothingToCorrect": "Questa sessione è già stata conteggiata con quel compenso",
  "refusalSessionFeeInvoice": "Scelga una fattura aperta e non pagata di questo fornitore, nella stessa valuta, che nessun altro rendiconto usa",
  "refusalSessionFeeInvoiceApproved": "La fattura approvata di questo rendiconto non può essere sostituita",
- "refusalSessionFeeBillApproved": "Il documento di questo rendiconto è già approvato. Registri prima una nota di credito del fornitore, poi colleghi la fattura",
+ "refusalSessionFeeWithdrawalRight": "Il documento di questo rendiconto è approvato. Solo chi può approvare le spese può ritirarlo a favore della fattura. Non è stato modificato nulla",
+ "refusalSessionFeeBillApproved": "Il documento di questo rendiconto è in parte pagato o accreditato e quindi resta valido. Registri prima una nota di credito del fornitore, poi colleghi la fattura",
  "refusalSessionFeeOther": "Il compenso è stato rifiutato"
 }
