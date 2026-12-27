@@ -341,7 +341,8 @@ class DemoOrderDeposits implements QuoteDepositPort {
       requestId: requestId,
     );
     _commands.deposits.asked.add((
-      quoteId: null,
+      // a deposit asked on the order of a quote is the quote's too; one that a payment made is the order's alone
+      quoteId: by.paymentId == null ? o.quoteId : null,
       orderId: o.id,
       paymentId: by.paymentId,
       invoiceId: issued.invoiceId,

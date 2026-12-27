@@ -1,8 +1,9 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // The deposit from the order's own page, over the Demo's own money, on a phone and at the desk with larger text: an
-// order made from a quote asks for it, from More and from the hint of the payment form, shows it and invoices the
-// rest; an order without a quote and a person without the right are not offered it.
+// order made from a quote and one without a quote ask for it, from More and from the hint of the payment form, show it
+// and invoice the rest; while it is unpaid its money is recorded on its own invoice; a person without the right and a
+// business without itemised invoices are not offered it.
 import 'package:deskilo/core/demo/data/fake_customer_orders.dart';
 import 'package:deskilo/core/demo/demo_fixture.dart';
 import 'package:deskilo/core/demo/demo_scope.dart';
@@ -99,9 +100,18 @@ class _Business {
         await commands.confirm(_home, made.orderId, revision: draft.revision, version: draft.draftVersion);
       }
       business = _Business._(fixture, container, made.orderId);
+      // the order and its given-back deposit are from before the switch
+      if (without != null) business.switchOff(without);
     });
     addTearDown(business.container.dispose);
     return business;
+  }
+
+  /// Switches [feature] off in the business itself, which the Demo's money asks as the server does.
+  void switchOff(WorkspaceFeature feature) {
+    final spaces = fixture.space(DemoSpaceKey.home).workspaces.workspaces;
+    final at = spaces.indexWhere((w) => w.id == _home);
+    spaces[at] = spaces[at].copyWith(featureFlags: {...spaces[at].featureFlags, feature.dbKey: false});
   }
 
   /// Shows the order [id], the one made from the quote unless another is named, at [width] with text a third larger.
@@ -146,12 +156,22 @@ Future<Set<String>> _idsOf(WidgetTester tester, FakeCustomerOrderRepository orde
 Future<void> _expectNotOffered(WidgetTester tester) async {
   if (find.byKey(const ValueKey('order-record-payment')).evaluate().isNotEmpty) {
     await _tap(tester, 'order-record-payment');
-    expect(find.text(_en.orderAdvanceHint), findsOneWidget, reason: 'the hint stays as it is');
+    expect(find.text(_en.orderAdvanceHint), findsOneWidget, reason: 'the payment stays a credit, as before');
     expect(find.byKey(const ValueKey('register-payment-instead')), findsNothing);
     await _close(tester, 'register-payment-hint');
   }
   if (find.byKey(const ValueKey('order-more')).evaluate().isNotEmpty) await _tap(tester, 'order-more');
   expect(find.byKey(const ValueKey('order-ask-deposit')), findsNothing);
+}
+
+/// Looks at the payment form and behind More: both offer a deposit, and the form says that the payment makes one.
+Future<void> _expectOffered(WidgetTester tester) async {
+  await _tap(tester, 'order-record-payment');
+  expect(find.text(_en.orderDepositPaymentHint), findsOneWidget);
+  expect(find.byKey(const ValueKey('register-payment-instead')), findsOneWidget);
+  await _close(tester, 'register-payment-hint');
+  await _tap(tester, 'order-more');
+  expect(find.byKey(const ValueKey('order-ask-deposit')), findsOneWidget);
 }
 
 void main() {
@@ -162,20 +182,20 @@ void main() {
       final business = await _Business.open(tester);
       await business.show(tester, width);
       await _tap(tester, 'order-record-payment');
-      expect(find.text(_en.orderAdvanceHint), findsOneWidget);
+      expect(find.text(_en.orderDepositPaymentHint), findsOneWidget);
       await _tap(tester, 'register-payment-instead');
       expect(find.byKey(const ValueKey('register-payment-submit')), findsNothing, reason: 'the payment form is left');
       await _tap(tester, 'quote-deposit-check');
       expect(_in('quote-deposit-document', '1,121.04'), findsWidgets);
       await _tap(tester, 'quote-deposit-issue');
       await _close(tester, 'quote-deposit-done');
-      expect(_in('order-deposit', '1,121.04'), findsWidgets);
-      expect(_in('order-deposit', 'Not paid yet'), findsOneWidget);
+      expect(_in('order-deposits', '1,121.04'), findsWidgets);
+      expect(_in('order-deposits', 'Not paid yet'), findsOneWidget);
       expect(find.text('Invoice the rest'), findsOneWidget);
 
       await business.pay(tester);
       await _settle(tester);
-      expect(_in('order-deposit', 'Paid on'), findsOneWidget);
+      expect(_in('order-deposits', 'Paid on'), findsOneWidget);
       await _tap(tester, 'order-invoice');
       await _tap(tester, 'order-invoice-check');
       expect(_in('order-invoice-document', 'Less deposit invoice no.'), findsOneWidget);
@@ -188,7 +208,7 @@ void main() {
       expect(tester.takeException(), isNull);
     });
 
-    testWidgets('More asks the deposit too; while one stands the hint is as it was ($width)', (tester) async {
+    testWidgets('More asks the deposit too; while it is unpaid nothing more is asked and its money goes on its invoice ($width)', (tester) async {
       final business = await _Business.open(tester);
       await business.show(tester, width);
       await _tap(tester, 'order-more');
@@ -198,12 +218,44 @@ void main() {
       await _tap(tester, 'quote-deposit-check');
       await _tap(tester, 'quote-deposit-issue');
       await _close(tester, 'quote-deposit-done');
-      expect(_in('order-deposit', 'Not paid yet'), findsOneWidget);
-      await _expectNotOffered(tester);
+      expect(_in('order-deposits', 'Not paid yet'), findsOneWidget);
+      await _tap(tester, 'order-more');
+      expect(find.byKey(const ValueKey('order-ask-deposit')), findsNothing);
+      await tester.tapAt(const Offset(5, 5));
+      await _settle(tester);
+      expect(find.byKey(const ValueKey('order-deposit-unpaid')), findsOneWidget);
       expect(tester.takeException(), isNull);
     });
 
-    testWidgets('an order without a quote offers no deposit ($width)', (tester) async {
+    testWidgets('a payment on an order with an unpaid deposit is recorded on that invoice, and the order is read again ($width)', (
+      tester,
+    ) async {
+      final business = await _Business.open(tester);
+      await business.show(tester, width);
+      await _tap(tester, 'order-record-payment');
+      await _tap(tester, 'register-payment-instead');
+      await _tap(tester, 'quote-deposit-check');
+      await _tap(tester, 'quote-deposit-issue');
+      await _close(tester, 'quote-deposit-done');
+      final money = business.fixture.space(DemoSpaceKey.home).money;
+      final deposit = (await tester.runAsync(() async =>
+          (await business.container.read(customerOrderCommandProvider).read(_home, business.orderId))!.deposit!))!;
+      final documents = money.invoices.length;
+      expect(find.textContaining('The deposit invoice ${deposit.number} of this order is not paid'), findsOneWidget);
+
+      await _tap(tester, 'order-record-payment');
+      expect(find.byKey(const ValueKey('register-payment-submit')), findsNothing, reason: 'not the payment of the order');
+      expect(find.byKey(const ValueKey('invoice-payment-save')), findsOneWidget);
+      await _tap(tester, 'invoice-payment-save');
+      expect(find.byKey(const ValueKey('invoice-payment-save')), findsNothing);
+      expect(money.invoiceMatchesStore[deposit.invoiceId]?.paidCents, 112104, reason: 'recorded on the invoice');
+      expect(money.invoices, hasLength(documents), reason: 'no second document for the same money');
+      expect(find.byKey(const ValueKey('order-deposit-unpaid')), findsNothing, reason: 'the order was read again');
+      expect(_in('order-deposits', 'Paid on'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    });
+
+    testWidgets('an order without a quote offers a deposit too, from the hint and from More ($width)', (tester) async {
       final business = await _Business.open(tester);
       final orders = business.container.read(customerOrderRepositoryProvider) as FakeCustomerOrderRepository;
       final before = await _idsOf(tester, orders);
@@ -224,8 +276,7 @@ void main() {
       );
       final own = (await _idsOf(tester, orders)).difference(before).single;
       await business.show(tester, width, id: own);
-      expect(find.byKey(const ValueKey('order-record-payment')), findsOneWidget);
-      await _expectNotOffered(tester);
+      await _expectOffered(tester);
       expect(tester.takeException(), isNull);
     });
 
@@ -244,23 +295,23 @@ void main() {
     await business.show(tester, 390);
     await _tap(tester, 'order-record-payment');
     await _tap(tester, 'register-payment-instead');
-    final spaces = business.fixture.space(DemoSpaceKey.home).workspaces.workspaces;
-    final at = spaces.indexWhere((w) => w.id == _home);
-    spaces[at] = spaces[at].copyWith(
-      featureFlags: {...spaces[at].featureFlags, WorkspaceFeature.standaloneInvoicing.dbKey: false},
-    );
+    business.switchOff(WorkspaceFeature.standaloneInvoicing);
     await _tap(tester, 'quote-deposit-check');
     final said = tester.widget<Text>(find.byKey(const ValueKey('quote-deposit-said'))).data;
     expect(said, _en.quoteFeatureOff, reason: 'quotes are off with them, and the server says that');
     expect(find.byKey(const ValueKey('quote-deposit-issue')), findsNothing);
   });
 
-  for (final off in [WorkspaceFeature.standaloneInvoicing, WorkspaceFeature.customerQuotes]) {
-    testWidgets('while ${off.name} is off neither the hint nor More offers a deposit', (tester) async {
-      final business = await _Business.open(tester, without: off);
-      await business.show(tester, 1440);
-      expect(find.byKey(const ValueKey('order-record-payment')), findsOneWidget);
-      await _expectNotOffered(tester);
-    });
-  }
+  testWidgets('while itemised invoices are off neither the hint nor More offers a deposit', (tester) async {
+    final business = await _Business.open(tester, without: WorkspaceFeature.standaloneInvoicing);
+    await business.show(tester, 1440);
+    expect(find.byKey(const ValueKey('order-record-payment')), findsOneWidget);
+    await _expectNotOffered(tester);
+  });
+
+  testWidgets('while quotes are off a payment still makes a deposit, and one is still offered', (tester) async {
+    final business = await _Business.open(tester, without: WorkspaceFeature.customerQuotes);
+    await business.show(tester, 1440);
+    await _expectOffered(tester);
+  });
 }
