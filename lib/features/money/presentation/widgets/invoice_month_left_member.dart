@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// What the month form says about somebody who left: the server bills a month to members only, so the way for them is the
-// invoice for goods or services. Said when the form is opened for them, and when the server refuses because they left
-// while it was open.
+// What the month form says about somebody who left: a month is billed to them as long as they were there in it, and the way
+// for anything later is the invoice for goods or services. Said when the form shows a later month for them, and when the
+// server refuses a month of somebody who left while it was open.
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -13,17 +13,46 @@ import '../../../../core/trace/refusal_text.dart';
 import '../../../../core/trace/trace_logger.dart';
 import '../../../../core/ui/inline_banner.dart';
 import '../../../../l10n/app_localizations.dart';
+import '../../domain/billing_customer.dart';
+import '../../providers/billing_customer_names.dart';
+import '../../providers/billing_customer_providers.dart';
 import '../../providers/money_workspace_seam.dart';
+import '../was_member_text.dart';
+import 'invoice_month_people.dart';
 
 /// Whether [memberId] is somebody of [members] who left.
 bool hasLeft(Iterable<Member> members, String? memberId) =>
     members.any((m) => m.id == memberId && m.status == MemberStatus.exited);
 
-/// The line of the form that was opened for somebody who left.
+/// [memberId] as the month form offers them, when they are somebody of [members] who left; null for anybody else. Their
+/// last day is the one their record as a customer keeps, for whoever may read it.
+Future<MonthPerson?> leftPersonOf(
+  WidgetRef ref,
+  String workspaceId,
+  Iterable<Member> members,
+  String? memberId,
+  Map<String, String> names,
+) async {
+  if (memberId == null || !hasLeft(members, memberId)) return null;
+  var known = const <BillingParty>[];
+  if (ref.read(billingCustomersReadableProvider)) {
+    try {
+      known = await ref.read(billingCustomersProvider(workspaceId).future);
+    } on Object catch (e, st) {
+      // the month still names them; only the sentence for a later month goes without their last day
+      TraceLogger.instance.warn('money', 'month form: the customers were not read', error: e, stackTrace: st);
+    }
+  }
+  final record = known.where((p) => p.subjectId == memberId).firstOrNull;
+  return (id: memberId, name: names[memberId] ?? record?.displayName ?? '', wasMember: record?.wasMember ?? (until: null));
+}
+
+/// The line of the form for a month that began after somebody left; [until] is their last day, null when it is not known.
 class InvoiceLeftMemberLine extends StatelessWidget {
-  const InvoiceLeftMemberLine({super.key, required this.l10n});
+  const InvoiceLeftMemberLine({super.key, required this.l10n, required this.until});
 
   final AppLocalizations l10n;
+  final DateTime? until;
 
   @override
   Widget build(BuildContext context) => Padding(
@@ -31,7 +60,7 @@ class InvoiceLeftMemberLine extends StatelessWidget {
     child: InlineBanner(
       key: const ValueKey('invoice-month-left-member'),
       icon: Icons.person_off_outlined,
-      text: l10n.invoiceMonthLeftMember,
+      text: until == null ? l10n.invoiceMonthLeftMember : l10n.invoiceMonthLeftMemberUntil(lastMonthText(context, until!)),
       severity: InlineBannerSeverity.info,
     ),
   );

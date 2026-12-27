@@ -268,6 +268,7 @@ Alguien deja su espacio. Usted termina su membresía y decide si le sigue factur
 
 **Conviene saber**
 
+- **El último mes todavía se factura.** A quien se va se le factura el mes de su último día: la tarifa que tenía el primer día de ese mes, por el mes entero, y el uso tal como se reservó. Quien se va el día uno de un mes debe ese mes; quien estaba en pausa el día uno debe solo el uso. Los meses posteriores no se facturan. Terminado el mes, la persona aparece en [Facturar el mes](help:user.invoicing.month) hasta que se factura; si faltan datos, la lista lo dice.
 - Antes, la tarea nombra los demás roles que conserva la persona; consulte [Roles aquí](help:user.members.roles-here).
 - La pregunta aparece cuando **Clientes facturados** está activado y usted puede gestionar tanto los miembros como los clientes facturados. Quien ya es cliente lo sigue siendo, y la tarea lo dice. Un cliente no tiene acceso al espacio y no puede reservar nada.
 - Si su espacio pide que un validador lo confirme, la persona sigue siendo miembro hasta que se decida. Su elección espera con la solicitud; si la solicitud se rechaza, se descarta.

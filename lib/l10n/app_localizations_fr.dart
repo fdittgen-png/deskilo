@@ -29365,7 +29365,12 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get invoiceMonthLeftMember =>
-      'Cette personne n’est plus membre. Ici, un mois n’est facturé qu’aux membres. Si elle est toujours votre client, faites-lui une facture de biens ou de services.';
+      'Cette personne n’est plus membre. Ici, un mois n’est facturé que jusqu’au dernier où elle était membre : pour la suite, faites-lui une facture de biens ou de services.';
+
+  @override
+  String invoiceMonthLeftMemberUntil(String month) {
+    return 'Cette personne était membre jusqu’en $month. Les mois suivants ne sont pas facturés ici : pour la suite, faites-lui une facture de biens ou de services.';
+  }
 
   @override
   String get invoiceMonthNeedsFix => 'À compléter';

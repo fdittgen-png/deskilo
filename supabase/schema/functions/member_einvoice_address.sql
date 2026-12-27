@@ -10,7 +10,7 @@ AS $function$
     select jsonb_build_object(
              'endpoint_id', m.einvoice_endpoint_id,
              'endpoint_scheme', m.einvoice_endpoint_scheme,
-             'subdivision', coalesce(nullif(case
+             'subdivision', coalesce(nullif(case when public.member_profile_closed(m.id) then null
                  when exists (select 1 from public.profiles p where p.id = m.user_id)
                    then (select p.subdivision from public.profiles p where p.id = m.user_id)
                  else (select mi.identity->>'subdivision' from public.managed_identities mi

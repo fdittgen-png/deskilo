@@ -88,7 +88,7 @@ begin
 
   v_to_name := coalesce(nullif(v_to.managed_name, ''),
                         (select nullif(btrim(concat_ws(' ', p.first_name, p.last_name)), '')
-                           from public.profiles p where p.id = v_to.user_id), '');
+                           from public.profiles p where p.id = v_to.user_id and not public.member_profile_closed(v_to.id)), '');
   insert into public.ledger_entries
     (workspace_id, member_id, kind, category, amount_cents, description, period, occurred_on, allocation_mode)
   values (v_ws, v_credit.member_id, 'charge', 'adjustment', v_credit.amount_cents,

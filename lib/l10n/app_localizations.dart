@@ -44508,11 +44508,17 @@ abstract class AppLocalizations {
   /// **'Issuing is running. Wait for it to finish.'**
   String get invoiceMonthLeaveBlocked;
 
-  /// The bill of a member's month was opened for, or refused for, a person who left; names the other kind of invoice
+  /// The bill of a month that began after a person left as a member, when their last day is not known; names the other kind of invoice
   ///
   /// In en, this message translates to:
-  /// **'This person is no longer a member. A month is invoiced here for members only. If they are still your customer, write them an invoice for goods or services.'**
+  /// **'This person is no longer a member. A month is invoiced here only up to the last one they were a member in: for anything after that, write them an invoice for goods or services.'**
   String get invoiceMonthLeftMember;
+
+  /// The bill of a month that began after a person left as a member; names the other kind of invoice. month: the month and year they left, as March 2026.
+  ///
+  /// In en, this message translates to:
+  /// **'This person was a member until {month}. Later months are not invoiced here: for anything after that, write them an invoice for goods or services.'**
+  String invoiceMonthLeftMemberUntil(String month);
 
   /// #3587 R1-e: status of a customer whose details block the invoice
   ///

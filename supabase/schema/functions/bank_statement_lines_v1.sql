@@ -58,7 +58,7 @@ begin
             where c.line_id = l.id and c.payment_ledger_id = l.payment_ledger_id) end,
       'payment_member_name', case when l.invoice_id is null and l.payment_ledger_id is not null then
           (select coalesce(nullif(m.managed_name, ''),
-                           (select public.profile_full_name(pr) from public.profiles pr where pr.id = m.user_id), '')
+                           (select public.profile_full_name(pr) from public.profiles pr where pr.id = m.user_id and not public.member_profile_closed(m.id)), '')
              from public.bank_line_customer_payments c join public.members m on m.id = c.member_id
             where c.line_id = l.id and c.payment_ledger_id = l.payment_ledger_id) end,
       -- #5136 L5: whether the payment a movement out reconciles pays a supplier's bill.
@@ -88,7 +88,7 @@ begin
           (select jsonb_build_object(
                     'id', le.id, 'member_id', le.member_id, 'amount_cents', le.amount_cents,
                     'payer', coalesce(nullif(m.managed_name, ''),
-                                      (select public.profile_full_name(pr) from public.profiles pr where pr.id = m.user_id), ''),
+                                      (select public.profile_full_name(pr) from public.profiles pr where pr.id = m.user_id and not public.member_profile_closed(m.id)), ''),
                     'paid_on', coalesce(le.occurred_on, public.book_local_day(le.workspace_id, le.created_at)),
                     'invoice_numbers', coalesce((select jsonb_agg(i.number order by i.issued_at nulls last, i.number)
                                                    from public.invoice_match_payments imp
@@ -123,7 +123,7 @@ begin
                      'id', p.id, 'amount_cents', p.amount_cents, 'reference', p.reference,
                      'payee', coalesce(
                         (select public.profile_full_name(pr) from public.members m
-                           join public.profiles pr on pr.id = m.user_id
+                           join public.profiles pr on pr.id = m.user_id and not public.member_profile_closed(m.id)
                           where m.id = p.payee_member_id),
                         (select su.name from public.suppliers su where su.id = p.payee_supplier_id), ''),
                      'bill_payment', exists (
@@ -178,7 +178,7 @@ begin
                      'reference', p.reference,
                      'payee', coalesce(
                         (select public.profile_full_name(pr) from public.members m
-                           join public.profiles pr on pr.id = m.user_id
+                           join public.profiles pr on pr.id = m.user_id and not public.member_profile_closed(m.id)
                           where m.id = p.payee_member_id),
                         (select su.name from public.suppliers su where su.id = p.payee_supplier_id), ''))
                      order by p.amount_cents = public.bank_line_left_cents(l) desc, p.reported_paid_on desc)
