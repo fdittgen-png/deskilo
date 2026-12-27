@@ -10,6 +10,7 @@ AS $function$
     (select c.to_status from public.member_term_changes c
       where c.member_id = p_member_id and c.kind = 'status'
         and c.state in ('applied', 'scheduled') and c.due_on <= p_day
+        and not (p_current not in ('active', 'paused') and c.due_on = p_day and c.to_status in ('exited', 'pending'))
       order by c.due_on desc, c.released_at desc, c.seq desc limit 1),
     case when p_day < date_trunc('month', public.workspace_today(
                 (select m.workspace_id from public.members m where m.id = p_member_id)))::date
