@@ -389,7 +389,7 @@ $patch$;
 -- ── 3. nothing of the membership ─────────────────────────────────────────────────────────────────────────────────────
 
 -- A customer holds no booking, badge or role; one who was a member is given no booking, badge, pass or login again.
--- restates 1408
+-- restates 1110
 CREATE OR REPLACE FUNCTION public.reject_customer_subject()
  RETURNS trigger
  LANGUAGE plpgsql
