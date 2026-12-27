@@ -10264,6 +10264,32 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get buildingPlaceAskBuyer =>
+      'Seule une entreprise peut être facturée pour un bâtiment à l’étranger. Si le client en est une, indiquez-le dans sa fiche';
+
+  @override
+  String get buildingPlaceAskOwes =>
+      'Confirmez que le client doit la TVA dans le pays du bâtiment, ou changez de pays';
+
+  @override
+  String get buildingPlaceCountry => 'Pays du bâtiment';
+
+  @override
+  String get buildingPlaceNotExpected =>
+      'Le pays d’un bâtiment ne concerne que les travaux sur un bâtiment ou un terrain.';
+
+  @override
+  String get buildingPlaceOwes => 'Le client doit la TVA dans ce pays';
+
+  @override
+  String get buildingPlaceOwesWhy =>
+      'Sans cela, aucune facture ne peut être émise. Un client particulier ne peut pas être facturé ainsi.';
+
+  @override
+  String get buildingPlaceUnknown =>
+      'Choisissez le pays du bâtiment dans la liste.';
+
+  @override
   String get businessActivitiesHint =>
       'Cochez tout ce que vous proposez. Chaque choix devient une catégorie de services avec ses propres mots. Les salles, les enseignants et les règles de réservation se règlent ensuite dans Catégories de services.';
 
@@ -39134,6 +39160,17 @@ class AppLocalizationsFr extends AppLocalizations {
       'Ce que vous proposez à vos clients : chaque prestation, sa durée et son prix.';
 
   @override
+  String noVatBuildingAbroad(String country) {
+    return 'le bâtiment se trouve dans ce pays : $country, la TVA y est due';
+  }
+
+  @override
+  String get noVatCustomerOwes => 'le client doit la TVA';
+
+  @override
+  String get noVatSetOnCustomer => 'réglé ainsi pour ce client';
+
+  @override
   String get notFoundBody =>
       'Il n\'y a pas de page à cette adresse. Le lien est peut-être mal saisi, ou la page a été déplacée.';
 
@@ -45693,6 +45730,9 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get projectsFieldName => 'Nom';
+
+  @override
+  String get projectsFieldPlace => 'Lieu (facultatif)';
 
   @override
   String get projectsFieldRole => 'Rôle';
@@ -76673,6 +76713,11 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get vatChangeNeedsSave =>
       'Enregistrez d\'abord le taux ; puis changez-le par la loi.';
+
+  @override
+  String vatDeclAbroad(String amount) {
+    return 'Travaux sur des immeubles à l\'étranger : $amount hors TVA. Ils sont taxés là où se trouve l\'immeuble et ne figurent dans aucune case de cette déclaration. Inscrivez ce montant là où votre administration fiscale le demande.';
+  }
 
   @override
   String get vatDeclAcquisitionTax => 'Impôt sur les acquisitions';

@@ -92,7 +92,11 @@ class RentalTakeOver {
     opening = false;
     switch (read) {
       case AsyncData(value: (:final found, :final known)):
-        if (known) _customer = _draft.subject = request.customerId;
+        if (known) {
+          // a line typed while the rentals were read was confirmed for nobody yet
+          _draft.customerChosen(request.customerId);
+          _customer = _draft.subject = request.customerId;
+        }
         _take(found);
         gone = request.reservationIds.isEmpty ? (found.isEmpty ? null : 0) : request.reservationIds.length - found.length;
         repaint();

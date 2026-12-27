@@ -17,6 +17,10 @@ export 'vat_forms.dart' show VatFormBox;
 /// MWSTG), on the expense's amount as base (0413's `vat.acquisition`).
 const vatAcquisitionCategory = 'acquisition';
 
+/// The category of the work on buildings abroad in a return. It is taxed where the building stands, so no box of any country's form
+/// reads it; the server writes it (`vat_return_parts`).
+const vatAbroadCategory = 'abroad';
+
 /// One per-rate line of a VAT declaration (#534): everything the period's
 /// issued invoices taxed at [percent].
 class VatDeclarationLine {
@@ -45,6 +49,9 @@ class VatDeclarationLine {
 
   /// The acquisition tax owed on purchases from abroad, not a sale.
   bool get isAcquisition => category == vatAcquisitionCategory;
+
+  /// Work on buildings abroad: stated apart, in no box.
+  bool get isAbroad => category == vatAbroadCategory;
 
   /// Whether the line names what it is beside its rate (deductible VAT, the
   /// acquisition tax, a correction): the screen and the printed return
@@ -197,6 +204,12 @@ class VatDeclaration implements SystemStamped {
   /// #4533 — who files it, as recorded when it was prepared; null on a return prepared before 1038 (its facts were not recorded).
   final VatReturnFiler? filer;
 
+  /// The net amount of the work on buildings abroad, the corrections of earlier returns with it; 0 where there is none.
+  int get abroadNetCents => lines.where((l) => l.isAbroad).fold(0, (sum, l) => sum + l.netCents);
+
+  /// The lines the boxes of a form and the totals are made of: all but the work on buildings abroad.
+  Iterable<VatDeclarationLine> get boxLines => lines.where((l) => !l.isAbroad);
+
   /// Filed with the tax authority: immutable from then on.
   bool get isFiled => status == 'filed' || status == 'submitted';
 
@@ -302,7 +315,7 @@ String vatDeclarationXml({
     });
     builder.element('currency', nest: declaration.currency);
     builder.element('rates', nest: () {
-      for (final line in declaration.lines) {
+      for (final line in declaration.boxLines) {
         _rateXml(builder, line);
       }
     });
@@ -312,6 +325,14 @@ String vatDeclarationXml({
         _boxXml(builder, box);
       }
     });
+    if (declaration.abroadNetCents != 0) {
+      builder.element('work-on-buildings-abroad', nest: () {
+        builder
+          ..attribute('taxed', 'where the building stands')
+          ..attribute('box', 'none')
+          ..element('net-cents', nest: declaration.abroadNetCents.toString());
+      });
+    }
     builder.element('totals', nest: () {
       builder
         ..element('net-cents',

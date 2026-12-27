@@ -15,6 +15,7 @@ Invoice _invoice(
   String vatId = 'DE 123 456 789',
   String country = 'DE',
   bool voided = false,
+  List<InvoiceLine> lines = const [],
 }) => Invoice(
   id: id,
   workspaceId: 'ws-1',
@@ -23,7 +24,7 @@ Invoice _invoice(
   issuedAt: issued,
   period: '2026-09',
   title: 'INV-$id',
-  lines: const [],
+  lines: lines,
   totalCents: 0,
   currency: 'EUR',
   memberName: 'Kunde',
@@ -57,7 +58,61 @@ const _s3500 = InvoiceVatTotal(
   vatCents: 583,
 );
 
+/// A reverse-charged line of [cents], as the server freezes it: work on a building in [place], or a general service without one.
+InvoiceLine _reverseCharged(int cents, {String? place}) => invoiceLineFromSnapshot({
+  'kind': 'service',
+  'label': 'Work',
+  'quantity': 1,
+  'amount_cents': cents,
+  'vat_percent': 0,
+  'vat_category': 'AE',
+  'supply': place == null ? 'general' : 'property',
+  'commercial': {
+    'version': 1,
+    'line_id': '00000000-0000-4000-8000-000000000001',
+    'quantity': '1',
+    'unit': {'code': 'hour', 'label': 'h', 'un_ece_code': 'HUR'},
+    'unit_price': {'amount': '10', 'currency': 'EUR', 'basis': 'net', 'base_quantity': '1'},
+    'supply': place == null ? 'general' : 'property',
+    'tax_facts': <String, Object?>{},
+    'amounts': {
+      'currency': 'EUR',
+      'net_minor': '$cents',
+      'tax_minor': '0',
+      'gross_minor': '$cents',
+      'rule': 'half_up_per_line',
+    },
+    'place_country': ?place,
+  },
+});
+
+/// The total of reverse-charged lines that come to [cents].
+InvoiceVatTotal _reverseTotal(int cents) =>
+    InvoiceVatTotal(percent: 0, category: 'AE', grossCents: cents, netCents: cents, vatCents: 0);
+
 void main() {
+  test('work on a building abroad is not on the list, the general service beside it is', () {
+    final lines = recapitulativeStatement(
+      [
+        _invoice('mixed', DateTime(2026, 9, 3), vat: [_reverseTotal(2500)], lines: [_reverseCharged(1500), _reverseCharged(1000, place: 'DE')]),
+        _invoice('building', DateTime(2026, 9, 4), vat: [_reverseTotal(4000)], lines: [_reverseCharged(4000, place: 'AT')]),
+      ],
+      from: DateTime(2026, 9),
+      to: DateTime(2026, 10),
+      reference: ActiveTaxReference.current,
+    );
+    expect(lines.single.netCents, 1500);
+    expect(lines.single.invoices, 1);
+  });
+
+  test('the country of the building survives the reading and the writing of a line', () {
+    final line = _reverseCharged(1000, place: 'DE').commercial! as CommercialLineV1;
+    expect(line.placeCountry, 'DE');
+    expect(line.toJson()['place_country'], 'DE');
+    final without = _reverseCharged(1000).commercial! as CommercialLineV1;
+    expect(without.toJson(), isNot(contains('place_country')));
+  });
+
   final from = DateTime(2026, 9);
   final to = DateTime(2026, 10);
 

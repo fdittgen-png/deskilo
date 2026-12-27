@@ -6,7 +6,9 @@
 // period holds.
 
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
+import 'package:deskilo_vat_declaration/deskilo_vat_declaration.dart';
 
+import '../../../core/i18n/app_format.dart';
 import '../../../l10n/app_localizations.dart';
 
 /// [l10n], or English when there is no localization in scope.
@@ -46,3 +48,14 @@ String vatTaxPointBasisNote(AppLocalizations l10n, VatTaxPointBasis basis, {bool
     VatTaxPointRule.earlierOf => words.vatDeclarationBasisEarlierOf,
   };
 }
+
+/// What a return says of the work on buildings abroad, on its pages and in its print: the amount, that it is taxed where the building
+/// stands and that it is in no box; empty where there is none.
+String vatAbroadNote(AppLocalizations l10n, AppFormat format, VatDeclaration declaration) => declaration.abroadNetCents == 0
+    ? ''
+    : vatWords(l10n).vatDeclAbroad(format.moneyIn(declaration.currency).formatMinor(declaration.abroadNetCents));
+
+/// The note under a printed return: the work on buildings abroad, where there is some, before the [disclaimer]. Every template
+/// prints this note, also one a business has made its own, so the work abroad is said in it.
+String vatPrintNote(AppLocalizations l10n, AppFormat format, VatDeclaration declaration, String disclaimer) =>
+    [vatAbroadNote(l10n, format, declaration), disclaimer].where((s) => s.isNotEmpty).join(' ');

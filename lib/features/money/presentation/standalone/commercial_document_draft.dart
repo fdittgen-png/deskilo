@@ -25,6 +25,15 @@ class CommercialDocumentDraft {
   /// The customer the document is made out to.
   String? subject;
 
+  /// Tells the lines that the document goes to [customer]: another one than before is asked anew who owes the VAT of a
+  /// building abroad.
+  void customerChosen(String? customer) {
+    if (customer == subject) return;
+    for (final line in lines) {
+      line.askPlaceAnew();
+    }
+  }
+
   /// The first date (the service date of an invoice, the issue date of a quote) and the last (the due date, the validity), as set.
   DateTime? startDate;
   DateTime? endDate;

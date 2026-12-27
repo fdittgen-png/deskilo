@@ -5134,6 +5134,13 @@
       }
     }
   },
+  "buildingPlaceAskBuyer": "Für ein Gebäude im Ausland kann nur einem Unternehmen eine Rechnung gestellt werden. Ist der Kunde eines, geben Sie das in seinen Angaben an",
+  "buildingPlaceAskOwes": "Bestätigen Sie, dass der Kunde die Mehrwertsteuer im Land des Gebäudes schuldet, oder ändern Sie das Land",
+  "buildingPlaceCountry": "Land des Gebäudes",
+  "buildingPlaceNotExpected": "Das Land eines Gebäudes gehört nur zu Arbeiten an einem Gebäude oder Grundstück.",
+  "buildingPlaceOwes": "Der Kunde schuldet die Mehrwertsteuer in diesem Land",
+  "buildingPlaceOwesWhy": "Ohne diese Angabe kann keine Rechnung gestellt werden. Einem Privatkunden kann so keine Rechnung gestellt werden.",
+  "buildingPlaceUnknown": "Wählen Sie das Land des Gebäudes aus der Liste.",
   "businessActivitiesHint": "Kreuzen Sie alles an, was Ihr Unternehmen gibt. Jede Aktivität wird eine Leistungskategorie mit eigenen Wörtern. Räume, Lehrkräfte und Buchungsregeln legen Sie später unter Leistungskategorien fest.",
   "businessActivitiesNotSaved": "Nicht gespeichert: {names}. Der Grund steht jeweils daneben.",
   "businessActivitiesTitle": "Welche Aktivitäten bieten Sie an?",
@@ -20530,6 +20537,9 @@
   "noPlacesSetupHoursHint": "Die Tage, an denen Ihr Unternehmen geöffnet ist, und seine Schließtage.",
   "noPlacesSetupPricingHint": "Was Ihr Angebot kostet: Preise und Tarife.",
   "noPlacesSetupServicesHint": "Was Sie Ihren Kundinnen und Kunden anbieten: jede Leistung, ihre Dauer und ihr Preis.",
+  "noVatBuildingAbroad": "Das Gebäude steht in folgendem Land: {country}. Die Steuer fällt dort an",
+  "noVatCustomerOwes": "Der Kunde schuldet die Steuer",
+  "noVatSetOnCustomer": "So für diesen Kunden festgelegt",
   "notFoundBody": "Unter dieser Adresse gibt es keine Seite. Der Link ist vielleicht falsch geschrieben, oder die Seite wurde verschoben.",
   "@notFoundBody": {
     "description": "#4695 says there is no page at the address shown under it"
@@ -23281,6 +23291,7 @@
   "projectsFieldHours": "Geplante Stunden",
   "projectsFieldLead": "Leitung",
   "projectsFieldName": "Bezeichnung",
+  "projectsFieldPlace": "Ort (optional)",
   "projectsFieldRole": "Rolle",
   "projectsFieldSell": "Preis ohne MwSt.",
   "projectsFieldSellHourly": "Preis ohne MwSt. / h",
@@ -38949,6 +38960,7 @@
   "@vatChangeNeedsSave": {
     "description": "#985 VAT versions and counterparty: vatChangeNeedsSave"
   },
+  "vatDeclAbroad": "Arbeiten an Gebäuden im Ausland: {amount} ohne MwSt. Sie werden dort besteuert, wo das Gebäude steht, und stehen in keinem Feld dieser Erklärung. Tragen Sie den Betrag dort ein, wo Ihr Finanzamt danach fragt.",
   "vatDeclAcquisitionTax": "Bezugsteuer",
   "vatDeclAeat303": "AEAT-Datei (Modelo 303)",
   "@vatDeclAeat303": {

@@ -13,7 +13,7 @@ import '../widgets/invoice_missing_sales_tax.dart';
 String _text(AppLocalizations l, String key) {
   final line = standaloneLineMissing(key);
   if (line == null) return _draftText(l, key);
-  final fact = _lineFact(l, line.fact) ?? _goodsFact(l, line.fact) ?? line.raw;
+  final fact = _lineFact(l, line.fact) ?? _goodsFact(l, line.fact) ?? _placeFact(l, line.fact) ?? line.raw;
   return l.standaloneInvoiceMissingLine(line.position, switch (line.component) {
     final component? => l.standaloneFieldOfComponent(component, fact),
     null => fact,
@@ -43,6 +43,14 @@ String? _lineFact(AppLocalizations l, StandaloneLineFact fact) => switch (fact) 
   StandaloneLineFact.requestedOn => l.orderFieldRequestedOn,
   StandaloneLineFact.deliveryAddress => l.handoverAddressField,
   StandaloneLineFact.shipConfirmedOn => l.orderFieldShipsOn,
+  _ => null,
+};
+
+/// What to do about the building abroad a line is work on.
+String? _placeFact(AppLocalizations l, StandaloneLineFact fact) => switch (fact) {
+  StandaloneLineFact.placeVat => l.buildingPlaceAskOwes,
+  StandaloneLineFact.placeVatBuyer => l.buildingPlaceAskBuyer,
+  StandaloneLineFact.placeCountry => l.buildingPlaceUnknown,
   _ => null,
 };
 

@@ -1,0 +1,13 @@
+{
+  "@@locale": "es",
+  "buildingPlaceCountry": "País del edificio",
+  "buildingPlaceNotExpected": "El país de un edificio solo corresponde a trabajos en un edificio o terreno.",
+  "buildingPlaceUnknown": "Elija el país del edificio en la lista.",
+  "buildingPlaceOwes": "El cliente debe el IVA en este país",
+  "buildingPlaceOwesWhy": "Sin esto no se puede emitir ninguna factura. A un cliente particular no se le puede facturar así.",
+  "buildingPlaceAskOwes": "Confirme que el cliente debe el IVA en el país del edificio, o cambie el país",
+  "buildingPlaceAskBuyer": "Solo se puede facturar a una empresa por un edificio en el extranjero. Si el cliente lo es, indíquelo en sus datos",
+  "noVatBuildingAbroad": "el edificio está en este país: {country}, el IVA se debe allí",
+  "noVatCustomerOwes": "el cliente debe el IVA",
+  "noVatSetOnCustomer": "establecido así para este cliente"
+}

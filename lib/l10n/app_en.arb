@@ -13446,6 +13446,34 @@
       }
     }
   },
+  "buildingPlaceAskBuyer": "Only a business can be invoiced for a building abroad. If the customer is one, say so in the customer’s details",
+  "@buildingPlaceAskBuyer": {
+    "description": "What to do about an invoice line on a building abroad for a customer who is no business; follows the number of the line"
+  },
+  "buildingPlaceAskOwes": "Confirm that the customer owes the VAT in the country of the building, or change the country",
+  "@buildingPlaceAskOwes": {
+    "description": "What to do about an invoice line on a building abroad while the switch is off; follows the number of the line"
+  },
+  "buildingPlaceCountry": "Country of the building",
+  "@buildingPlaceCountry": {
+    "description": "Under the country field of work on a building, and the name of that fact in a list of changes"
+  },
+  "buildingPlaceNotExpected": "The country of a building is kept only for work on a building or land.",
+  "@buildingPlaceNotExpected": {
+    "description": "Refusal at the kind of service: a country of a building came with another kind"
+  },
+  "buildingPlaceOwes": "The customer owes the VAT in this country",
+  "@buildingPlaceOwes": {
+    "description": "Switch below the country of a building abroad"
+  },
+  "buildingPlaceOwesWhy": "Without this, no invoice can be issued. A private customer cannot be invoiced this way.",
+  "@buildingPlaceOwesWhy": {
+    "description": "Under that switch: what happens without it, and for whom it cannot be used"
+  },
+  "buildingPlaceUnknown": "Choose the country of the building from the list.",
+  "@buildingPlaceUnknown": {
+    "description": "Under the country field: the text in it is no country"
+  },
   "businessActivitiesHint": "Tick every one the business gives. Each becomes a category of services with words of its own. Its rooms, teachers and booking rules are set later under Service categories.",
   "@businessActivitiesHint": {
     "description": "the kinds of activity ticked beside the kind of business"
@@ -51767,6 +51795,23 @@
   "@noPlacesSetupServicesHint": {
     "description": "#3547 setupStepHint: the label for case 'services' of a business without bookable places."
   },
+  "noVatBuildingAbroad": "the building stands in {country}, the VAT is owed there",
+  "@noVatBuildingAbroad": {
+    "description": "Reason in documentNoVatLine: the line is work on a building abroad",
+    "placeholders": {
+      "country": {
+        "type": "String"
+      }
+    }
+  },
+  "noVatCustomerOwes": "the customer owes the VAT",
+  "@noVatCustomerOwes": {
+    "description": "Reason in documentNoVatLine: reverse charge"
+  },
+  "noVatSetOnCustomer": "set this way for this customer",
+  "@noVatSetOnCustomer": {
+    "description": "Reason in documentNoVatLine: the VAT treatment was set on the customer by hand"
+  },
   "notFoundBody": "There is no page at this address. The link may be mistyped, or the page has moved.",
   "@notFoundBody": {
     "description": "#4695 says there is no page at the address shown under it"
@@ -60292,6 +60337,10 @@
   "projectsFieldName": "Name",
   "@projectsFieldName": {
     "description": "Label of the field naming a project or a project entry."
+  },
+  "projectsFieldPlace": "Place (optional)",
+  "@projectsFieldPlace": {
+    "description": "Label of the field for where an event of a project takes place."
   },
   "projectsFieldRole": "Role",
   "@projectsFieldRole": {
@@ -98956,6 +99005,15 @@
   "vatChangeNeedsSave": "Save the rate first; then change it by law.",
   "@vatChangeNeedsSave": {
     "description": "#985 VAT versions and counterparty: vatChangeNeedsSave"
+  },
+  "vatDeclAbroad": "Work on buildings abroad: {amount} before VAT. It is taxed where the building stands and is in no box of this return. Enter it where your tax office asks for it.",
+  "@vatDeclAbroad": {
+    "description": "VAT return, on its page and in its print: the net amount of work on buildings abroad, which no box of the form contains. The amount arrives formatted.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
   },
   "vatDeclAcquisitionTax": "Acquisition tax",
   "@vatDeclAcquisitionTax": {

@@ -2973,6 +2973,11 @@ A seat booking also offers <strong>Change place</strong>: tap a free seat on the
 <ul>
 <li>Another customer or another service date brings the price that holds for them. A price you typed stays, and so does the price of a saved draft. A price that could not be read is said under the price.</li>
 <li>The VAT rate always shows its figure and where it comes from: the item, the service or the business's usual rate. A business that charges no VAT sees no rate, only the reason in force.</li>
+<li><strong>Work on a building or land abroad.</strong> It is taxed where the building stands. A line from a project with that kind of service, or with a service whose <strong>Place of supply</strong> is <strong>Connected with the premises</strong>, asks for the <strong>Country of the building</strong> under <strong>More about this line</strong>. It starts with your own country; at home nothing changes. For another country, switch on <strong>The customer owes the VAT in this country</strong> once you know that this is so.</li>
+<li><strong>While that is not confirmed, the invoice is not issued.</strong> The line says what to do, and <strong>Go to the field</strong> leads there. Only a business can be invoiced this way: if the customer is one, set <strong>Billed as</strong> to <strong>Business</strong> in their record. For a private customer you may have to register for VAT in that country. The app registers you nowhere and gives no VAT rate of another country: ask a tax adviser when in doubt.</li>
+<li><strong>When it is asked again.</strong> Another customer, another country or another kind of service takes the confirmation back. A customer whose <strong>VAT treatment</strong> you set to <strong>Domestic VAT</strong> is asked about a building abroad too.</li>
+<li><strong>Why a line has no VAT</strong> stands beside it on the checked invoice. A business in Cologne that paints an office in Strasbourg for a French company reads: &quot;No VAT: the building stands in France, the VAT is owed there&quot;.</li>
+<li><strong>A quote does not ask for the country yet</strong>, and neither does a sales order. When you make the invoice from one, check the country of the building on the line before you issue it.</li>
 <li>A French business that charges VAT sees <strong>Goods or service?</strong> on a line written in words. Its invoice then states whether it bills goods, services or both; as long as one line has no answer, it states nothing. An item of the catalogue, a service of it and a rental say it themselves.</li>
 <li>The <strong>Unit</strong> list holds the units of your business and, with them, hour, day, week, month, year and flat rate. A new line starts as a piece.</li>
 <li>The price agreed with a customer holds on an invoice too, also when the business uses neither quotes nor orders. When the price cannot be read, a price you typed stays, and the line says <strong>The configured price could not be read. Try again.</strong>; no other price takes its place.</li>
@@ -5864,6 +5869,11 @@ A seat booking also offers <strong>Change place</strong>: tap a free seat on the
 <td>—</td>
 </tr>
 <tr>
+<td>Work on a building or land abroad, for a business</td>
+<td>Issued without VAT, once you have confirmed that the customer owes it there</td>
+<td>Private customers, and a VAT registration abroad, with your tax adviser</td>
+</tr>
+<tr>
 <td>A space in another country</td>
 <td>Bookings, statements and payments</td>
 <td>The invoices, with your accountant</td>
@@ -6304,6 +6314,7 @@ A seat booking also offers <strong>Change place</strong>: tap a free seat on the
 <li><strong>Bills can be missing from a return.</strong> The return names each one, and filing asks you first: see <a href="#user.money.vat.left-out">Bills missing from the VAT return</a>.</li>
 <li>It exists only under the VAT-registered regime. The note at the top says when the period's VAT falls due.</li>
 <li>The server computes the figures, from the invoices, the payments recorded one by one and each invoice's tax point. Each rate is split by category: standard, reverse charge, exempt and zero-rated stay apart. Settlements are left out; their payment counts for the invoices they regroup.</li>
+<li><strong>Work on buildings abroad</strong> stands on a line of its own, with its amount before VAT. It is taxed where the building stands and is in no box of the return. Enter the amount where your tax office asks for it; when in doubt, ask your tax adviser.</li>
 <li>A return goes <strong>Draft</strong> → <strong>Prepared</strong> → <strong>Filed</strong>. Preparing again replaces the figures; once filed, nothing changes it. If an invoice or a payment of the period changed since you prepared it, the app refuses to mark it filed until you prepare it again.</li>
 <li>The <strong>Period</strong> list offers only periods of the length chosen under <strong>VAT return period</strong> in <a class="app-link" target="_blank" rel="noopener" href="https://fdittgen-png.github.io/deskilo/#/legal-identity">Legal identity &amp; e-invoicing</a> — monthly, quarterly or annual; quarterly until you choose. A period that overlaps a filed return cannot be prepared.</li>
 <li><strong>PDF</strong> and <strong>XML export</strong> list the boxes of your country's form — the French CA3, the German UStVA, the UK VAT return, the Swiss MWST return, the Canadian GST/HST return, the Spanish Modelo 303, the Italian periodic settlement — with each amount rounded the way that form wants it: whole euros on the CA3, whole euros with the cents dropped on the UStVA bases, whole pounds on UK boxes 6 to 9. Sales are split by category (exports, intra-EU services, exempt), deductible VAT on fixed assets apart from the rest. Any other country gets one box per rate.</li>
@@ -6642,6 +6653,7 @@ A seat booking also offers <strong>Change place</strong>: tap a free seat on the
 <li>On the tab <strong>Work</strong>, tap <strong>+ Time</strong>, <strong>+ Sale</strong>, <strong>+ Purchase</strong>, <strong>+ Person</strong> or <strong>+ Event</strong>. The project is already chosen. In the middle of your day, tap a piece of work in the <a class="app-link" target="_blank" rel="noopener" href="https://fdittgen-png.github.io/deskilo/#/calendar">Calendar</a>: its project opens on this tab, where that work stands.</li>
 <li><strong>Who does what.</strong> Once the business has several active members, an event and a time say who does it. An open event without anyone says <strong>nobody yet</strong>. In the form the field is called <strong>Who does it</strong>; with <strong>Assign</strong> you give an event to somebody else.</li>
 <li><strong>Done</strong> on an event keeps the day it was done; <strong>Reopen</strong> takes that back.</li>
+<li><strong>Where an event takes place.</strong> An event has a field <strong>Place (optional)</strong>, for example &quot;Site, 12 Mill Lane&quot;. The place then stands on the line of the event, in the calendar and with the member who does it. When the event becomes time, the note of that time names the place.</li>
 <li><strong>Reserve space.</strong> On the tab <strong>Work</strong>, <strong>Reserve space</strong> opens the <a href="#user.reserve.book">booking page</a> for the project. Choose the place and the time as always. Once the booking stands, the project shows an event with its day and its times. <strong>Book without the project</strong> makes a booking alone. The button is there while bookings are on and you may make them.</li>
 <li><strong>One booking, one event.</strong> An event with a reserved place takes its day and its times from the booking: change them there, with <strong>Open the booking</strong>. If the booking is cancelled, the event stays and says so. If you remove the event, the booking stays. Whoever may not see the booking reads only <strong>A place is reserved</strong>.</li>
 <li><strong>A booking without a project.</strong> If a booking waited for a decision, or could not be put on the project, it is listed under <strong>Bookings without a project</strong>. <strong>Link this booking to the project</strong> makes its event, once however often you ask.</li>
@@ -6666,6 +6678,10 @@ A seat booking also offers <strong>Change place</strong>: tap a free seat on the
 </ul>
 
 <ul>
+<li><strong>Work on a building abroad.</strong> Such work is taxed where the building stands, not where the customer lives. Choose <strong>Work on a building or land</strong> as the <strong>Kind of service</strong>, and a country field appears: <strong>Country of the building</strong>. It starts with your own country; at home nothing changes. For another country, switch on <strong>The customer owes the VAT in this country</strong> once you know that this is so. The invoice drafts of the project take both over.</li>
+<li><strong>An example.</strong> A painter in Cologne paints an office in Strasbourg for a French company, for 1,200.00 before VAT. The painter chooses France and switches on <strong>The customer owes the VAT in this country</strong>. The invoice comes to 1,200.00, without VAT.</li>
+<li><strong>Not confirmed, or a private customer.</strong> The project can be saved, but its invoice is not issued. Confirm it on the line, or correct the country. A private customer cannot be invoiced this way: you may have to register for VAT in that country. The app registers you nowhere and gives no VAT rate of another country. When in doubt, ask a tax adviser before you invoice.</li>
+<li><strong>Another customer, country or kind of service</strong> takes the confirmation back. Look at it again and switch it on anew.</li>
 <li><strong>New category</strong> under <strong>More</strong> makes one, for whoever may change the settings of the business. To add or rename one later, open <strong>Settings</strong>, then <strong>Master data</strong>, then <strong>Service categories</strong>. A project from before keeps its own words until you pick a category.</li>
 <li>To change a project, tap <strong>Edit project</strong> on the overview. If the change is refused, for example because a new period would leave recorded work outside it, the form says why and keeps what you typed.</li>
 <li><strong>When somebody else changed the project meanwhile.</strong> Changes to different fields both stand. If you both changed the same field, the form names it and saves nothing. Tap <strong>Save</strong> again to file what you typed, or <strong>Load the project again</strong> to see what stands now; what you typed is then gone.</li>
@@ -6706,6 +6722,7 @@ A seat booking also offers <strong>Change place</strong>: tap a free seat on the
 <h4 class="lbl lbl-know">Good to know</h4>
 <ul>
 <li>Work is planned on the days your business is open. <strong>Not before</strong> keeps a task from starting too early.</li>
+<li>The schedule holds tasks and milestones. An event with its day and its <strong>Place (optional)</strong>, such as a site meeting, stands on the tab <strong>Work</strong> and in the <a class="app-link" target="_blank" rel="noopener" href="https://fdittgen-png.github.io/deskilo/#/calendar">Calendar</a>.</li>
 <li>A milestone can carry the day you <strong>Promised for</strong>; when it moves later, the chart keeps showing that day. The <strong>End</strong> of the project is its <strong>Deadline</strong> in the chart.</li>
 <li>When a task is done, enter <strong>Really began on</strong> and <strong>Really ended on</strong>: what waits for it is planned from these days.</li>
 <li>The schedule is there once <strong>Project schedule</strong> is on, under <a class="app-link" target="_blank" rel="noopener" href="https://fdittgen-png.github.io/deskilo/#/features">Features</a>. <strong>Save as calendar file</strong> hands its days to Outlook, Apple Calendar or Google Calendar.</li>
