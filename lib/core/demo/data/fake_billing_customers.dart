@@ -188,8 +188,8 @@ class FakeBillingCustomerRepository implements BillingCustomerRepository, DemoOn
   /// the one that stands there. False where the record has no billing details.
   bool enterNumbers(String workspaceId, String subjectId, {String? vatId, String? legalId}) {
     final rows = of(workspaceId);
-    final at = rows.indexWhere((p) => p.subjectId == subjectId);
-    if (at < 0) return false;
+    if (!rows.any((p) => p.subjectId == subjectId)) return false;
+    final at = _at(rows, subjectId, null);
     final current = rows[at];
     final d = current.draft;
     rows[at] = BillingParty(

@@ -78,8 +78,8 @@ class DemoRecordJoinings implements RecordJoinings {
   /// Writes the numbers of a record by the server's names; an empty one is taken out. Null writes nothing.
   final void Function(String workspaceId, String id, Map<String, String> numbers)? enter;
 
-  /// The numbers the record that stays took over, by joining.
-  final Map<String, Map<String, String>> _taken = {};
+  /// Which numbers the record that stays took over, by joining.
+  final Map<String, List<String>> _taken = {};
 
   /// What moved, by joining.
   final Map<String, List<_Moved>> _moved = {};
@@ -147,7 +147,7 @@ class DemoRecordJoinings implements RecordJoinings {
     final from = _record(workspaceId, goes).fields;
     final taken = {for (final key in way.effect.takes) key: from[key]!};
     if (taken.isNotEmpty) enter?.call(workspaceId, stays, taken);
-    _taken[id] = taken;
+    _taken[id] = way.effect.takes;
     mark?.call(workspaceId, goes, stays);
     final number = _record(workspaceId, goes).number;
     (_open[workspaceId] ??= []).insert(0, (id: id, stays: stays, goes: goes, number: number, by: me, at: _now()));
@@ -172,11 +172,12 @@ class DemoRecordJoinings implements RecordJoinings {
       m.part.move(workspaceId, m.row, held.goes);
     }
     _moved.remove(joiningId);
-    // a number that was changed since is somebody's own entry
+    // a number that is no longer that of the record it came from is somebody's own entry
     final now = _record(workspaceId, held.stays).fields;
+    final source = _record(workspaceId, held.goes).fields;
     final back = {
-      for (final MapEntry(:key, :value) in (_taken.remove(joiningId) ?? const <String, String>{}).entries)
-        if (now[key] == value) key: '',
+      for (final key in _taken.remove(joiningId) ?? const <String>[])
+        if (now[key] == source[key]) key: '',
     };
     if (back.isNotEmpty) enter?.call(workspaceId, held.stays, back);
     mark?.call(workspaceId, held.goes, null);

@@ -7,6 +7,7 @@ import 'package:deskilo/core/demo/data/demo_record_joinings.dart';
 import 'package:deskilo/core/i18n/format_controller.dart';
 import 'package:deskilo/core/parties/record_joining.dart';
 import 'package:deskilo/l10n/app_localizations_en.dart';
+import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show JsonReader;
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -74,6 +75,13 @@ void main() {
     expect([now.takes, now.apart], [['vat_id'], ['legal_id']]);
     final before = RecordJoined.fromJson(done(const {})).effect;
     expect([...before.takes, ...before.apart], isEmpty);
+  });
+
+  test('two records whose details are not all shown come without a revision, and with the reason', () {
+    final way = RecordJoinWay.fromJson(
+      JsonReader.of(const {'refused': ['details_not_seen'], 'moves': <String, Object?>{}, 'stay': {'invoices': null}, 'open': null, 'revision': null}, context: 'test'),
+    );
+    expect((way.revision, way.refused.single), ('', 'details_not_seen'));
   });
 
   testWidgets('what is taken over is said in words', (tester) async {

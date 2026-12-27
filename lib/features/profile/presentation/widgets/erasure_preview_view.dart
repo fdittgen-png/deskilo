@@ -35,7 +35,7 @@ String erasureStoreLabel(AppLocalizations l10n, String store) =>
     };
 
 /// What a profile that stays is needed for, as one line.
-String profileNeedText(AppLocalizations l10n, ProfileNeed need) => switch (need) {
+String _needText(AppLocalizations l10n, ProfileNeed need) => switch (need) {
   ProfileNeed(why: ProfileNeedKind.member, :final business?) => l10n.erasureProfileMember(business),
   ProfileNeed(why: ProfileNeedKind.paused, :final business?) => l10n.erasureProfilePaused(business),
   ProfileNeed(why: ProfileNeedKind.request) => l10n.erasureProfileRequest,
@@ -58,7 +58,7 @@ class _ProfileNeeds extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          for (final text in [for (final need in needs) profileNeedText(l10n, need), l10n.erasureProfileCleared])
+          for (final text in [for (final need in needs) _needText(l10n, need), l10n.erasureProfileCleared])
             Text(text, style: Theme.of(context).textTheme.bodySmall),
         ],
       ),

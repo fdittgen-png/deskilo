@@ -11,8 +11,6 @@
 // #3302, #3797, #3866 — the two spaces that start empty, the development
 // twin and Leipzig, have stores of their own: a record made in one is never
 // read, or written, in another.
-import '../../features/money/domain/billing_customer.dart' show BillingPartyDraft;
-import '../../features/profile/domain/personal_info.dart';
 import 'data/accounting_connection_repository.dart';
 import 'data/asset_valuation_repository.dart';
 import 'data/bank_statement_demo_seed.dart';
@@ -25,6 +23,7 @@ import 'data/demo_customer_to_member.dart';
 import 'data/demo_feature_gate.dart';
 import 'data/demo_money.dart';
 import 'data/demo_record_joinings.dart';
+import 'data/demo_record_numbers.dart';
 import 'data/demo_sessions.dart' show demoDeskHoldingsOf;
 import 'data/demo_workspace_domain.dart';
 import 'data/einvoice_inbox_repository.dart';
@@ -629,38 +628,6 @@ String _customerNumber(FakeWorkspaceRepository workspaces, Iterable<String> cust
   return '$prefix${'${last + 1 + before}'.padLeft(width, '0')}';
 }
 
-/// What a joining compares of one record: its billing details [d]; a profile the business keeps for it, [kept], is read where
-/// there are none, and for the numbers those lack.
-Map<String, String> _joinFields(BillingPartyDraft? d, PersonalInfo? kept) => {
-  if (d != null) ...{
-    'first_name': d.firstName, 'last_name': d.lastName, 'company': d.company, 'street': d.street,
-    'postal_code': d.postalCode, 'city': d.city, 'country_code': d.countryCode, 'vat_id': d.vatId,
-    'legal_id': d.legalId, 'email': d.email, 'phone': d.phone,
-  } else if (kept != null) ...{
-    'first_name': kept.firstName, 'last_name': kept.lastName, 'company': kept.company, 'street': kept.street,
-    'postal_code': kept.postalCode, 'city': kept.city, 'country_code': kept.countryCode, 'email': kept.email,
-    'phone': kept.phone,
-  },
-  if (kept != null) ...{
-    if (d == null || d.vatId.isEmpty) 'vat_id': kept.vatId,
-    if (d == null || d.legalId.isEmpty) 'legal_id': kept.legalId,
-  },
-};
-
-/// Writes the [numbers] a joining brings or takes back into the billing details of the record [id], else into the profile the
-/// business keeps for it.
-void _enterNumbers(
-  FakeWorkspaceRepository workspaces,
-  FakeBillingCustomerRepository customers,
-  String workspaceId,
-  String id,
-  Map<String, String> numbers,
-) {
-  if (customers.enterNumbers(workspaceId, id, vatId: numbers['vat_id'], legalId: numbers['legal_id'])) return;
-  final kept = workspaces.managedIdentities[id] ?? PersonalInfo.empty;
-  workspaces.managedIdentities[id] = kept.copyWith(vatId: numbers['vat_id'], legalId: numbers['legal_id']);
-}
-
 /// The joinings of the space [key], over the same members, customers and invoices its pages show.
 /// Its classes, courses, passes, drafts of orders, quotes and invoices, its codes and its other addresses go to the record that stays;
 /// all else keeps the record it was written with.
@@ -766,7 +733,7 @@ DemoRecordJoinings _spaceRecordJoinings(
       if (party != null) space.workspaces.memberNames = {...space.workspaces.memberNames, goes: party.displayName};
     },
     billed: (workspaceId, id) => customers.of(workspaceId).any((p) => p.subjectId == id),
-    enter: (workspaceId, id, numbers) => _enterNumbers(space.workspaces, customers, workspaceId, id, numbers),
+    enter: (workspaceId, id, numbers) => demoEnterNumbers(space.workspaces, customers, workspaceId, id, numbers),
     me: space.workspaces.myMember.id,
     // both rights are needed, so each is asked for by itself
     guard: (id) {
@@ -781,7 +748,7 @@ DemoRecordJoinings _spaceRecordJoinings(
       return (
         number: member?.memberNumber ??
             _customerNumber(space.workspaces, customers.of(workspaceId).map((p) => p.subjectId), id),
-        fields: _joinFields(party?.draft, space.workspaces.managedIdentities[id]),
+        fields: demoJoinFields(party?.draft, space.workspaces.keptFields(id)),
         moves: const {},
         pastClasses: book.pastClassesOf(id),
         invoices: space.money.invoices.where((i) => i.memberId == id).length,

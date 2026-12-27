@@ -14,7 +14,6 @@
 //   * **it is a production-looking workspace**, because a visitor should
 //     see what the product looks like in use, not a development strip.
 import '../../features/profile/domain/profile.dart';
-import '../../features/profile/domain/rights_request.dart' show ProfileNeed, ProfileNeedKind;
 import '../../features/workspace/domain/bi_saved_view.dart';
 import 'data/accessory_repository.dart';
 import 'data/auth_repository.dart';
@@ -518,5 +517,5 @@ FakeProfileRepository _profilesForSpaces(DemoListings spaces, DateTime today, Fa
     ])
     ..neededElsewhere = (left) => [
       for (final other in mine.workspaces)
-        if (other.id != left) ProfileNeed(ProfileNeedKind.member, business: other.name),
+        if (other.id != left) other.name,
     ];

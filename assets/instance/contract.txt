@@ -7431,8 +7431,8 @@ routine public.record_join_details(p_member uuid, p_shown boolean) -> jsonb | fu
 routine public.record_join_row(p_row jsonb) -> jsonb | function | invoker | immutable | exec:service_role | body:4898bfb1ce46
 routine public.record_member_reimbursement_v1(p_workspace_id uuid, p_obligation_id uuid, p_amount_cents bigint, p_revision integer, p_request_id uuid, p_paid_on date, p_method text, p_reference text) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:241d962aebf1
 routine public.record_national_channel_acceptance_v1(p_workspace_id uuid, p_country text, p_channel text, p_environment text, p_receipt jsonb, p_accepted_at timestamp with time zone) -> jsonb | function | definer | volatile | exec:service_role | body:6148c5f781af
-routine public.record_numbers_return(p_stays uuid, p_taken jsonb) -> void | function | definer | volatile | exec:service_role | body:03b3bd4360c8
-routine public.record_numbers_take(p_workspace uuid, p_stays uuid, p_goes uuid, p_keys jsonb) -> jsonb | function | definer | volatile | exec:service_role | body:0813d6b7f9c8
+routine public.record_numbers_return(p_stays uuid, p_goes uuid, p_taken jsonb) -> void | function | definer | volatile | exec:service_role | body:94dd6cbc7718
+routine public.record_numbers_take(p_workspace uuid, p_stays uuid, p_goes uuid, p_keys jsonb) -> jsonb | function | definer | volatile | exec:service_role | body:6df846ba1e16
 routine public.record_order_payment_v1(p_workspace_id uuid, p_order_id uuid, p_amount_cents integer, p_method text, p_paid_on date, p_note text, p_request_id uuid) -> uuid | function | definer | volatile | exec:authenticated,service_role | body:f1a8ee2a1a99
 routine public.record_payment(p_workspace_id uuid, p_member_id uuid, p_amount_cents integer, p_note text, p_method text, p_paid_on date, p_period text, p_invoice_ids uuid[], p_request_id uuid) -> uuid | function | definer | volatile | exec:authenticated,service_role | body:8b80dab17257
 routine public.record_places_fit(p_member uuid, p_ids uuid[]) -> boolean | function | definer | volatile | exec:service_role | body:c1c5f29477fb
@@ -7459,10 +7459,10 @@ routine public.record_workspace_application_decision() -> trigger | function | d
 routine public.record_workspace_export(p_workspace_id uuid, p_sha256 text, p_row_count integer) -> workspace_recovery_evidence | function | definer | volatile | exec:authenticated,service_role | body:32f4d263514d
 routine public.recorded_event_settles(p_event events) -> boolean | function | definer | stable | exec:service_role | body:fd73d95ef437
 routine public.records_join_guard(p_workspace uuid) -> void | function | definer | stable | exec:service_role | body:94528bb75417
-routine public.records_join_plan(p_workspace uuid, p_stays uuid, p_goes uuid) -> jsonb | function | definer | volatile | exec:service_role | body:384335acec0e
+routine public.records_join_plan(p_workspace uuid, p_stays uuid, p_goes uuid) -> jsonb | function | definer | volatile | exec:service_role | body:0b440f2ee8fa
 routine public.records_join_preview_v1(p_workspace uuid, p_one uuid, p_other uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:9fe99c1e406b
 routine public.records_join_v1(p_workspace uuid, p_stays uuid, p_goes uuid, p_revision text, p_request_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:ea1b40178d3b
-routine public.records_separate_v1(p_workspace uuid, p_joining uuid, p_request_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:52ef26b43e42
+routine public.records_separate_v1(p_workspace uuid, p_joining uuid, p_request_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:c549d20c3b4d
 routine public.refresh_public_person_card(p_user uuid) -> void | function | definer | volatile | exec:service_role | body:3b616907ba06
 routine public.refresh_public_profile_cards() -> trigger | function | definer | volatile | exec:service_role | body:7f06cc08be01
 routine public.refresh_public_workspace_card(p_workspace uuid) -> void | function | definer | volatile | exec:service_role | body:a2f1e832d6e2

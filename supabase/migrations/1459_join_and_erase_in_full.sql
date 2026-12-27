@@ -9,24 +9,28 @@
 --     by the rule by which it is opened: can_manage_managed_profile. Three answers stay apart: a value, '' for none entered, null
 --     for not shown. Whoever may not open it gets null for every such record, with or without a number in it.
 --   * records_join_v1 writes the VAT and registration number of the record that goes into the one that stays, where that one has
---     none, and records_separate_v1 takes it out again unless it was changed. record_joinings.taken says where it was written; it
---     holds a digest and not the number.
+--     none, and records_separate_v1 takes it out again while it is still the one the joined record holds. record_joinings.taken
+--     says where it was written, and nothing of the number.
+--   * the revision of a joining is made of what the caller is shown, and null where a detail that decides is not shown: such a
+--     joining is refused for that reason, whatever is hidden.
 --   * erase_my_membership clears the profile when nothing else needs it: profile_needs. It also ends a paused membership, so
 --     that the last one can clear the profile. preview_my_erasure says before what the profile stays for.
 --   * member_records_erase deletes the kept profile of a joined record too, and empties its name: the column takes no null, so
 --     the erasure of a person with such a record did not go through.
 --
 -- An app of the last release reads the answers in the shape it knows: the new keys takes, apart and kept_for are left out by it,
--- and it lists the profile under what is kept. No existing row is changed; record_joinings gets a column, empty for every row.
+-- it lists the profile under what is kept, and it reads a revision of null as an empty one. No existing row is changed; record_joinings gets a column, empty for every row.
 
 alter table public.record_joinings add column if not exists taken jsonb not null default '{}'::jsonb check (jsonb_typeof(taken) = 'object');
+-- audience: all row readers
 comment on column public.record_joinings.taken is
-  'The numbers the record that stays took from the other: by field, where it was written (party or identity) and the digest of what was written.';
+  'Which numbers the record that stays took from the other, by field, and where they were written: party or identity. The numbers themselves stand in the two records only.';
 
 -- ── 1. the comparison ────────────────────────────────────────────────────────────────────────────────────────────────
 
 -- The details of one record that a joining compares. The billing details come first, since invoices are written from them; only a
 -- number they lack is looked for in the kept profile. With p_shown a detail the caller may not read is null.
+-- restates 1441
 create or replace function public.record_join_details(p_member uuid, p_shown boolean)
 returns jsonb language sql stable security definer set search_path to 'public' as $function$
   select coalesce(jsonb_object_agg(k, case
@@ -53,7 +57,7 @@ revoke execute on function public.record_join_details(uuid, boolean) from public
 
 -- What a joining would do and what stands against it, with the numbers that are taken over (takes) and those that stay with the
 -- record that goes, because an account fills its own profile (apart).
--- restates 1441: 7 of 98 lines change
+-- restates 1441: 13 of 101 lines change
 CREATE OR REPLACE FUNCTION public.records_join_plan(p_workspace uuid, p_stays uuid, p_goes uuid)
  RETURNS jsonb
  LANGUAGE plpgsql
@@ -63,8 +67,6 @@ AS $function$
 declare
   s public.members;
   g public.members;
-  v_s jsonb := public.record_join_details(p_stays, false);
-  v_g jsonb := public.record_join_details(p_goes, false);
   v_ss jsonb := public.record_join_details(p_stays, true);
   v_gs jsonb := public.record_join_details(p_goes, true);
   v_rule public.member_column_decisions;
@@ -77,6 +79,8 @@ declare
   v_key text;
   v_lacks text[];
   v_takes boolean;
+  -- held by the row of a record too, and answered by record_join_details where the caller reads them
+  v_hidden constant text[] := array['managed_identity', 'managed_name', 'default_payment_method'];
 begin
   select * into s from public.members where id = p_stays and workspace_id = p_workspace;
   select * into g from public.members where id = p_goes and workspace_id = p_workspace;
@@ -149,12 +153,16 @@ begin
     'open', case when public.may_view_member_finances(g.id) then (select coalesce(jsonb_object_agg(o.currency, o.cents), '{}'::jsonb)
                from (select i.currency, sum(i.amount_cents) as cents
                        from public.customer_statement_items(p_workspace, g.id, 'infinity'::timestamptz) i group by i.currency) o) end,
-    'revision', md5(public.record_join_row(to_jsonb(s))::text || public.record_join_row(to_jsonb(g))::text || v_s::text || v_g::text || v_moved::text));
+    -- made of what the caller is shown: a value that is hidden would show through a digest that changes with it
+    'revision', case when not 'details_not_seen' = any (v_no) then md5(
+      (public.record_join_row(to_jsonb(s)) - v_hidden)::text || (public.record_join_row(to_jsonb(g)) - v_hidden)::text
+      || v_ss::text || v_gs::text || v_moved::text) end);
 end;
 $function$;
 revoke execute on function public.records_join_plan(uuid, uuid, uuid) from public, anon, authenticated;
 
 -- Both records side by side and the two ways round.
+-- restates 1441
 CREATE OR REPLACE FUNCTION public.records_join_preview_v1(p_workspace uuid, p_one uuid, p_other uuid)
  RETURNS jsonb
  LANGUAGE plpgsql
@@ -195,8 +203,8 @@ grant execute on function public.records_join_preview_v1(uuid, uuid, uuid) to au
 
 -- ── 2. the numbers of the record that stays ──────────────────────────────────────────────────────────────────────────
 
--- Writes the numbers p_keys of p_goes into p_stays: into its billing details, else into its kept profile. Answers where, with the
--- digest of each, for the way back.
+-- Writes the numbers p_keys of p_goes into p_stays: into its billing details, else into its kept profile. Answers where each
+-- was written, for the way back.
 create function public.record_numbers_take(p_workspace uuid, p_stays uuid, p_goes uuid, p_keys jsonb)
 returns jsonb language plpgsql security definer set search_path to 'public' as $function$
 declare
@@ -215,34 +223,37 @@ begin
     select m.id, p_workspace, m.managed_identity || v_numbers from public.members m where m.id = p_stays
     on conflict (member_id) do update set identity = managed_identities.identity || v_numbers;
   end if;
-  return (select jsonb_object_agg(key, jsonb_build_object('into', v_into, 'after', md5(value))) from jsonb_each_text(v_numbers));
+  return (select jsonb_object_agg(key, v_into) from jsonb_each_text(v_numbers));
 end;
 $function$;
 revoke execute on function public.record_numbers_take(uuid, uuid, uuid, jsonb) from public, anon, authenticated;
 
--- Takes the numbers p_taken out of p_stays again; one that was changed since is somebody's own entry and stays.
-create function public.record_numbers_return(p_stays uuid, p_taken jsonb)
+-- Takes the numbers p_taken out of p_stays again while they are still those of p_goes, the record they came from. Another one is
+-- somebody's own entry and stays, and so does one whose origin was erased meanwhile.
+create function public.record_numbers_return(p_stays uuid, p_goes uuid, p_taken jsonb)
 returns void language plpgsql security definer set search_path to 'public' as $function$
 declare
+  v_held jsonb := public.record_join_details(p_goes, false);
   v_key text;
-  v_one jsonb;
+  v_into text;
 begin
-  for v_key, v_one in select key, value from jsonb_each(p_taken) loop
-    if v_one ->> 'into' = 'party' then
+  for v_key, v_into in select key, value from jsonb_each_text(p_taken) where v_held ->> key <> '' loop
+    if v_into = 'party' then
       update public.billing_parties b
          set vat_id = case v_key when 'vat_id' then '' else b.vat_id end, legal_id = case v_key when 'legal_id' then '' else b.legal_id end,
              revision = b.revision + 1
-       where b.member_id = p_stays and md5(to_jsonb(b) ->> v_key) = v_one ->> 'after';
+       where b.member_id = p_stays and btrim(to_jsonb(b) ->> v_key) = v_held ->> v_key;
     else
       update public.managed_identities i set identity = i.identity - v_key
-       where i.member_id = p_stays and md5(i.identity ->> v_key) = v_one ->> 'after';
+       where i.member_id = p_stays and btrim(i.identity ->> v_key) = v_held ->> v_key;
     end if;
   end loop;
 end;
 $function$;
-revoke execute on function public.record_numbers_return(uuid, jsonb) from public, anon, authenticated;
+revoke execute on function public.record_numbers_return(uuid, uuid, jsonb) from public, anon, authenticated;
 
 -- Joins p_goes into p_stays as the preview with p_revision said it.
+-- restates 1441
 CREATE OR REPLACE FUNCTION public.records_join_v1(p_workspace uuid, p_stays uuid, p_goes uuid, p_revision text, p_request_id uuid)
  RETURNS jsonb
  LANGUAGE plpgsql
@@ -305,6 +316,7 @@ revoke execute on function public.records_join_v1(uuid, uuid, uuid, text, uuid) 
 grant execute on function public.records_join_v1(uuid, uuid, uuid, text, uuid) to authenticated;
 
 -- Takes a joining back as long as nothing that moved was used.
+-- restates 1441
 CREATE OR REPLACE FUNCTION public.records_separate_v1(p_workspace uuid, p_joining uuid, p_request_id uuid)
  RETURNS jsonb
  LANGUAGE plpgsql
@@ -368,7 +380,7 @@ begin
                      else ', id = case when $3 is null then t.id else t.id end' end)
       using (v_row ->> 'id')::uuid, j.goes_id, coalesce((v_row ->> 'preferred')::boolean, false);
   end loop;
-  perform public.record_numbers_return(j.stays_id, j.taken);
+  perform public.record_numbers_return(j.stays_id, j.goes_id, j.taken);
   update public.members set joined_into = null where id = j.goes_id;
   perform set_config('deskilo.records_joining', '', true);
   update public.record_joinings set separated_at = now(), separated_by = public.session_caller_member(p_workspace) where id = j.id;
@@ -424,6 +436,7 @@ $function$;
 revoke execute on function public.my_erasable_member(uuid) from public, anon, authenticated;
 
 -- Erases what a business holds of the record p_member and of those joined into it.
+-- restates 1441
 CREATE OR REPLACE FUNCTION public.member_records_erase(p_workspace uuid, p_member uuid)
  RETURNS void
  LANGUAGE plpgsql
@@ -457,6 +470,7 @@ $function$;
 revoke execute on function public.member_records_erase(uuid, uuid) from public, anon, authenticated;
 
 -- Ends the caller's membership in one business and erases their data there; the profile goes when nothing else needs it.
+-- restates 1350
 CREATE OR REPLACE FUNCTION public.erase_my_membership(p_workspace_id uuid)
  RETURNS void
  LANGUAGE plpgsql

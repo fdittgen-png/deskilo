@@ -9,8 +9,6 @@ AS $function$
 declare
   s public.members;
   g public.members;
-  v_s jsonb := public.record_join_details(p_stays, false);
-  v_g jsonb := public.record_join_details(p_goes, false);
   v_ss jsonb := public.record_join_details(p_stays, true);
   v_gs jsonb := public.record_join_details(p_goes, true);
   v_rule public.member_column_decisions;
@@ -23,6 +21,8 @@ declare
   v_key text;
   v_lacks text[];
   v_takes boolean;
+  -- held by the row of a record too, and answered by record_join_details where the caller reads them
+  v_hidden constant text[] := array['managed_identity', 'managed_name', 'default_payment_method'];
 begin
   select * into s from public.members where id = p_stays and workspace_id = p_workspace;
   select * into g from public.members where id = p_goes and workspace_id = p_workspace;
@@ -95,6 +95,9 @@ begin
     'open', case when public.may_view_member_finances(g.id) then (select coalesce(jsonb_object_agg(o.currency, o.cents), '{}'::jsonb)
                from (select i.currency, sum(i.amount_cents) as cents
                        from public.customer_statement_items(p_workspace, g.id, 'infinity'::timestamptz) i group by i.currency) o) end,
-    'revision', md5(public.record_join_row(to_jsonb(s))::text || public.record_join_row(to_jsonb(g))::text || v_s::text || v_g::text || v_moved::text));
+    -- made of what the caller is shown: a value that is hidden would show through a digest that changes with it
+    'revision', case when not 'details_not_seen' = any (v_no) then md5(
+      (public.record_join_row(to_jsonb(s)) - v_hidden)::text || (public.record_join_row(to_jsonb(g)) - v_hidden)::text
+      || v_ss::text || v_gs::text || v_moved::text) end);
 end;
 $function$

@@ -22,6 +22,6 @@ begin
     select m.id, p_workspace, m.managed_identity || v_numbers from public.members m where m.id = p_stays
     on conflict (member_id) do update set identity = managed_identities.identity || v_numbers;
   end if;
-  return (select jsonb_object_agg(key, jsonb_build_object('into', v_into, 'after', md5(value))) from jsonb_each_text(v_numbers));
+  return (select jsonb_object_agg(key, v_into) from jsonb_each_text(v_numbers));
 end;
 $function$
