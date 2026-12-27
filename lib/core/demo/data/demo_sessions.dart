@@ -1246,7 +1246,6 @@ class DemoSessionBooking implements SessionBookingPort {
     return (late: late, missed: missed);
   }
 
-  /// The classes [memberId] booked, as the desk's page of a customer lists them; one they wait for is not a visit yet.
   /// The bookings of [memberId] in classes that lie ahead, by id: what goes with them when two records are joined. The
   /// classes everybody starts with count once somebody looked at them, else any two people would hold the same ones.
   List<String> bookingsAheadOf(String memberId) => [
@@ -1291,6 +1290,7 @@ class DemoSessionBooking implements SessionBookingPort {
     return b == null ? '' : '${b.state.name} ${b.sessionId}';
   }
 
+  /// The classes [memberId] booked, as the desk's page of a customer lists them; one they wait for is not a visit yet.
   List<DeskCustomerBooking> deskBookingsOf(String memberId) => [
     for (final b in _bookings)
       if (b.memberId == memberId && b.booking.state != SessionBookingState.waiting)

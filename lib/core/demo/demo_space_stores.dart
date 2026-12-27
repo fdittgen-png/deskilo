@@ -655,7 +655,7 @@ DemoRecordJoinings _spaceRecordJoinings(
       // whoever teaches here has engagements and fees written for that record
       if (const {demoStudioDaliaMemberId, demoStudioEmilMemberId}.any({stays, goes}.contains)) 'teaches',
     ],
-    mark: (_, goes, stays) {
+    mark: (workspaceId, goes, stays) {
       if (stays == null) {
         into.remove(goes);
         return;
@@ -663,7 +663,7 @@ DemoRecordJoinings _spaceRecordJoinings(
       into[goes] = stays;
       book.keepAsItIs(goes);
       // a customer is named by their billing record, which no list shows any more: what was written before keeps the name
-      final party = customers.of(space.workspaces.workspaces.first.id).where((p) => p.subjectId == goes).firstOrNull;
+      final party = customers.of(workspaceId).where((p) => p.subjectId == goes).firstOrNull;
       if (party != null) space.workspaces.memberNames = {...space.workspaces.memberNames, goes: party.displayName};
     },
     me: space.workspaces.myMember.id,
