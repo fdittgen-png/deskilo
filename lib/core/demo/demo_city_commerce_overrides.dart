@@ -20,6 +20,7 @@ import '../../features/money/providers/rental_charge_providers.dart';
 import '../../features/money/providers/room_rental_providers.dart';
 import '../../features/money/providers/sales_contribution_providers.dart';
 import '../../features/money/providers/service_fulfilment_providers.dart';
+import '../../features/sessions/providers/session_desk_customer_providers.dart' show deskTasksPortProvider;
 import '../../features/workspace/providers/customer_kpi_providers.dart';
 import '../../features/workspace/providers/item_kpi_providers.dart';
 import '../../features/workspace/providers/kpi_providers.dart';
@@ -145,7 +146,10 @@ List<Override> demoCityCommerceOverrides(DemoFixture fixture) {
     ),
     ...demoPurchasingOverrides(buying.home, spaces: buying, fixture: fixture),
     recordJoiningsProvider
-        .overrideWith((ref) => demoPickSpace(ref, demoMapSpaces(stores, (s) => s.recordJoinings))),
+        .overrideWith((ref) {
+          ref.watch(deskTasksPortProvider); // the passes of a business stand once its desk is read
+          return demoPickSpace(ref, demoMapSpaces(stores, (s) => s.recordJoinings));
+        }),
     // #4164 — each space reads its own billing customers.
     billingCustomerRepositoryProvider.overrideWith(
       (ref) => demoPickSpace<FakeBillingCustomerRepository>(ref, demoMapSpaces(stores, (s) => s.billingCustomers))

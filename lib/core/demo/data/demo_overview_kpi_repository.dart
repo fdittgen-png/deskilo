@@ -26,6 +26,7 @@ import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import '../../../features/events/domain/workspace_event.dart';
 import '../../../features/money/domain/invoice_due.dart';
 import '../../../features/workspace/domain/member.dart';
+import '../../../features/workspace/domain/own_records.dart';
 import '../demo_clock.dart';
 import '../seed/demo_course_features.dart' show ClassAhead;
 import 'demo_kpi_domain.dart';
@@ -171,7 +172,7 @@ class DemoOverviewKpiRepository implements OverviewKpiRepository {
     final current =
         month.compareTo(fromMonth) >= 0 && month.compareTo(toMonth) <= 0;
     final members = [
-      for (final m in await workspaces.fetchMembers(workspaceId))
+      for (final m in ownRecordsOf(await workspaces.fetchMembers(workspaceId)))
         if (m.workspaceId == workspaceId) m,
     ];
     int count(bool Function(Member) where) => members.where(where).length;

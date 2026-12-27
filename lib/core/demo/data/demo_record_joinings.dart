@@ -16,10 +16,45 @@ typedef DemoJoinRecord = ({
   bool worksHere,
 });
 
+/// One kind of rows that a joining moves in the Demo, by the server's [kind] and [table]. [ahead] names the rows of a record
+/// that lie ahead, [move] writes one for another record, and [stands] says how a row is now, so that a separation sees
+/// whether it was used since.
+class DemoJoinPart {
+  const DemoJoinPart({required this.kind, required this.table, required this.ahead, required this.move, required this.stands});
+
+  final String kind;
+  final String table;
+  final List<String> Function(String workspaceId, String id) ahead;
+  final void Function(String workspaceId, String row, String to) move;
+  final String Function(String workspaceId, String row) stands;
+}
+
+/// A row that moved with a joining and how it stood right after it.
+typedef _Moved = ({DemoJoinPart part, String row, String after});
+
 /// The joinings of the Demo, kept in memory. [recordOf] reads a record as it is now, null for none.
 class DemoRecordJoinings implements RecordJoinings {
-  DemoRecordJoinings({required this.recordOf, this.me = 'member-1', this.guard, DateTime Function()? now})
-    : _now = now ?? DateTime.now;
+  DemoRecordJoinings({
+    required this.recordOf,
+    this.me = 'member-1',
+    this.guard,
+    this.parts = const [],
+    this.refusedBy,
+    this.mark,
+    DateTime Function()? now,
+  }) : _now = now ?? DateTime.now;
+
+  /// The kinds of rows that move; none in a test that only counts.
+  final List<DemoJoinPart> parts;
+
+  /// The reasons the stores of the Demo add against a joining, by the names of the server.
+  final List<String> Function(String workspaceId, {required String stays, required String goes})? refusedBy;
+
+  /// Writes on the record [goes] that it went into [stays], or that it stands for itself again (null).
+  final void Function(String workspaceId, String goes, String? stays)? mark;
+
+  /// What moved, by joining.
+  final Map<String, List<_Moved>> _moved = {};
 
   final DemoJoinRecord? Function(String workspaceId, String id) recordOf;
 
@@ -75,6 +110,11 @@ class DemoRecordJoinings implements RecordJoinings {
     if (way.refused.isNotEmpty) throw recordJoinRefused(way.refused);
     if (way.revision != revision) throw recordJoinStale();
     final id = 'joining-$requestId';
+    _moved[id] = [
+      for (final part in parts)
+        for (final row in part.ahead(workspaceId, goes)) _moveTo(workspaceId, part, row, stays),
+    ];
+    mark?.call(workspaceId, goes, stays);
     final number = _record(workspaceId, goes).number;
     (_open[workspaceId] ??= []).insert(0, (id: id, stays: stays, goes: goes, number: number, by: me, at: _now()));
     return _answers[requestId] = RecordJoined(id: id, stays: stays, goes: goes, effect: way.effect);
@@ -87,7 +127,18 @@ class DemoRecordJoinings implements RecordJoinings {
     final held = _open[workspaceId]?.where((j) => j.id == joiningId).firstOrNull;
     if (held == null) throw recordJoinUsed(const ['separated']);
     if (held.stays == me || held.goes == me) throw recordJoinRefused(const ['own_record']);
-    if (usedSince[joiningId] case final used? when used.isNotEmpty) throw recordJoinUsed(used);
+    final moved = _moved[joiningId] ?? const <_Moved>[];
+    final used = {
+      ...?usedSince[joiningId],
+      for (final m in moved)
+        if (m.part.stands(workspaceId, m.row) != m.after) m.part.table,
+    }.toList();
+    if (used.isNotEmpty) throw recordJoinUsed(used);
+    for (final m in moved) {
+      m.part.move(workspaceId, m.row, held.goes);
+    }
+    _moved.remove(joiningId);
+    mark?.call(workspaceId, held.goes, null);
     _open[workspaceId]!.remove(held);
     _separations.add(requestId);
   }
@@ -99,6 +150,12 @@ class DemoRecordJoinings implements RecordJoinings {
   Future<Map<String, String>> joinedInto(String workspaceId) async => {
     for (final j in _open[workspaceId] ?? const <RecordJoining>[]) j.goes: j.stays,
   };
+
+  /// Writes [row] for the record [to] and remembers how it stands after it.
+  _Moved _moveTo(String workspaceId, DemoJoinPart part, String row, String to) {
+    part.move(workspaceId, row, to);
+    return (part: part, row: row, after: part.stands(workspaceId, row));
+  }
 
   /// The record [id], or the server's answer to one it does not know.
   DemoJoinRecord _record(String workspaceId, String id) =>
@@ -115,7 +172,7 @@ class DemoRecordJoinings implements RecordJoinings {
 
     final refused = stays == goes
         ? ['same_record']
-        : ([
+        : ({
             if (joined.contains(stays) || joined.contains(goes)) 'joined',
             if (s.hasLogin && g.hasLogin) 'both_login' else if (g.hasLogin) 'login_goes',
             if (g.isMember) 'member_goes',
@@ -124,12 +181,22 @@ class DemoRecordJoinings implements RecordJoinings {
               if (differ(key)) key,
             if ((s.fields['company'] ?? '').isEmpty != (g.fields['company'] ?? '').isEmpty) 'person_and_company',
             if (s.worksHere || g.worksHere) 'works_here',
-          ]..sort());
+            ...?refusedBy?.call(workspaceId, stays: stays, goes: goes),
+          }.toList()..sort());
+    final rows = {
+      for (final part in parts)
+        if (part.ahead(workspaceId, goes) case final ahead when ahead.isNotEmpty) part: ahead,
+    };
+    final moves = {...g.moves, for (final MapEntry(key: part, value: ahead) in rows.entries) part.kind: ahead.length};
+    final stand = [
+      for (final MapEntry(key: part, value: ahead) in rows.entries)
+        for (final row in ahead) '$row ${part.stands(workspaceId, row)}',
+    ];
     return RecordJoinWay(
       refused: refused,
-      effect: RecordJoinEffect(moves: g.moves, invoices: g.invoices, pastClasses: g.pastClasses),
+      effect: RecordJoinEffect(moves: moves, invoices: g.invoices, pastClasses: g.pastClasses),
       open: null,
-      revision: '$stays|$goes|${s.fields}|${g.fields}|${g.moves}',
+      revision: '$stays|$goes|${s.fields}|${g.fields}|$moves|$stand',
     );
   }
 }

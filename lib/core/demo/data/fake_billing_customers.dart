@@ -122,6 +122,9 @@ class FakeBillingCustomerRepository implements BillingCustomerRepository, DemoOn
   List<BillingParty> of(String workspaceId) =>
       _byWorkspace.putIfAbsent(workspaceId, () => []);
 
+  /// The records joined into another: the list of customers leaves them out.
+  bool Function(String subjectId) isJoined = (_) => false;
+
   void seed(String workspaceId, BillingParty party) =>
       of(workspaceId).add(party);
 
@@ -143,7 +146,7 @@ class FakeBillingCustomerRepository implements BillingCustomerRepository, DemoOn
     // as the server: a customer met once is listed only when asked for
     return [
       for (final p in of(workspaceId))
-        if (includeOneTime || !p.oneTime)
+        if ((includeOneTime || !p.oneTime) && !isJoined(p.subjectId))
           // whether they are a member is said by the business, not by the billing record
           _copy(
             p,

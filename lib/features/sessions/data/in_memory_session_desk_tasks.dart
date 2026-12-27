@@ -87,6 +87,33 @@ class InMemorySessionDeskTasks implements DeskTasksPort, HeldPasses {
     return List.unmodifiable(held);
   }
 
+  /// The passes of [memberId] that can still be used, by id: what goes with them when two records are joined.
+  List<String> usablePassesOf(String memberId) {
+    final day = today();
+    return [
+      for (final e in heldBy(memberId))
+        if (e.state != HeldState.revoked && (e.sessionsLeft ?? 1) > 0 && !e.endedOn(day)) e.id,
+    ];
+  }
+
+  /// Gives the pass [id] to [memberId], who holds it from now on with what was used of it.
+  void movePass(String id, String memberId) {
+    heldBy(memberId); // whoever was not read yet starts with what they have
+    for (final held in _held.values) {
+      final i = held.indexWhere((e) => e.id == id);
+      if (i < 0) continue;
+      final pass = held.removeAt(i);
+      _held[memberId]!.add(pass);
+      return;
+    }
+  }
+
+  /// How the pass [id] stands: what is left of it and how often it was used.
+  String passStands(String id) {
+    final e = _find((e) => e.id == id)?.$2;
+    return e == null ? '' : '${e.state.name} ${e.sessionsLeft} ${e.uses.length}';
+  }
+
   /// The same, as the desk's table says it: what is held or waits for its payment, the one that ends first first.
   List<DeskHolding> holdingsOf(String memberId) {
     final day = today();
