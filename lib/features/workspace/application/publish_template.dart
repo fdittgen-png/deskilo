@@ -10,6 +10,7 @@ import 'package:meta/meta.dart';
 
 import '../../../core/codes/dk_code.dart';
 import '../../../core/data/server_error.dart';
+import '../../../core/trace/trace_logger.dart';
 
 import '../domain/configuration_field.dart';
 import '../domain/template_publication.dart';
@@ -42,8 +43,9 @@ ConfigurationTextPlace? namesAPersonRefusal(Object error) {
       ConfigurationSaveRefusal.namesAPerson => configurationTextPlace(r.stringOr('field')),
       ConfigurationSaveRefusal.unknown => null,
     };
-  } on FormatException {
-    // trace-exempt: a detail that is not our JSON is no hint, and the failure itself is told by the caller
+  } on FormatException catch (e, st) {
+    // a detail that is not our JSON is no hint: the general words stand
+    TraceLogger.instance.warn('workspace', 'refusal of a save without a readable detail', error: e, stackTrace: st);
     return null;
   }
 }

@@ -81,7 +81,8 @@ class LocalSlot {
       kind: kind,
       required: r.boolOr('required', fallback: true),
       route: _routeOf(kind, r.stringOrNull('route')),
-      filled: json['filled'] is bool ? json['filled'] as bool : null,
+      // absent for a configuration nobody has applied yet: there is nothing to check
+      filled: r.json.containsKey('filled') ? r.boolOr('filled', fallback: false) : null,
       eventType: r.stringOrNull('event_type'),
       names: [for (final n in r.list('names')) ?n?.toString()],
       currency: r.stringOr('currency'),
