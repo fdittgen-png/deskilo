@@ -6,7 +6,6 @@ import 'invoice.dart';
 import 'invoice_line_cash.dart';
 import 'national_invoice_rules.dart';
 import 'payment_reference_rules.dart';
-import 'place_of_supply.dart';
 import 'swiss_qr_bill.dart';
 import 'vat_compliance.dart';
 import 'vat_rate.dart';
