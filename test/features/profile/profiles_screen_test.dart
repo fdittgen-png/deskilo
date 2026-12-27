@@ -101,7 +101,7 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(button);
     await tester.pumpAndSettle();
-    expect(find.descendant(of: button, matching: find.byIcon(Icons.star)), findsOneWidget);
+    expect(find.descendant(of: button, matching: find.byIcon(Icons.home_rounded)), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 

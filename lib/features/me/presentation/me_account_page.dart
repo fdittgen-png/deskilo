@@ -55,6 +55,9 @@ class _MeAccountPageState extends ConsumerState<MeAccountPage> {
   final _heads = {for (final part in _Part.values) part: GlobalKey()};
   final _focus = {for (final part in _Part.values) part: FocusNode(skipTraversal: true)};
 
+  /// Where the list of the businesses that know the person stands.
+  final _known = GlobalKey();
+
   /// The part whose things are in sight.
   _Part _at = _Part.profile;
 
@@ -79,6 +82,15 @@ class _MeAccountPageState extends ConsumerState<MeAccountPage> {
     _focus[part]!.requestFocus();
     await Scrollable.ensureVisible(head, duration: MeMotion.standardOf(context), curve: MeMotion.standardCurve);
     _going = false;
+  }
+
+  /// Brings the businesses that know the person into sight.
+  void _goToKnown() {
+    final list = _known.currentContext;
+    if (list == null) return;
+    unawaited(
+      Scrollable.ensureVisible(list, duration: MeMotion.standardOf(context), curve: MeMotion.standardCurve),
+    );
   }
 
   /// Marks the part whose heading was the last to pass the top; the last one where the page has come to its end.
@@ -114,9 +126,9 @@ class _MeAccountPageState extends ConsumerState<MeAccountPage> {
     return switch (part) {
       _Part.profile => [...rows(AccountTileGroup.profile), ...rows(AccountTileGroup.identity)],
       _Part.seen => [
-        MeWhoSeesMe(card: !beside),
+        MeWhoSeesMe(card: !beside, toKnown: _goToKnown),
         const LinkedVisibilityCard(),
-        const KnownBusinessesList(),
+        KnownBusinessesList(key: _known),
         const SizedBox(height: MeSpace.s2),
         const BlockedPeopleCard(),
         _Door(

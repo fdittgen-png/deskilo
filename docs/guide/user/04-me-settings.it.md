@@ -522,7 +522,7 @@ Vuole decidere, voce per voce, chi vede il suo nome, la sua biografia, i suoi re
 - Nulla è pubblico se non lo sceglie Lei.
 - Allargare un pubblico Le chiede prima una conferma.
 - **Persone bloccate**, più in basso, elenca chi ha bloccato; queste persone non possono vederla né raggiungerla e Lei non può raggiungerle. Tocchi **Sblocca** per annullare.
-- **Chiunque abbia effettuato l'accesso** è offerto solo per alcune voci, come **Nome e foto** e **Professione e biografia**. **Chi può vedere i miei recapiti?** e **Oggi sul posto** non vanno mai oltre i suoi posti.
+- **Chiunque abbia effettuato l'accesso** è offerto solo per alcune voci, come **Nome e foto** e **Professione e biografia**. **Chi può vedere i miei recapiti?** e **Oggi sul posto** non vanno mai oltre i suoi posti. Anche con **Nessuno**, gli amministratori delle sue attività vedono ciò che serve alla sua iscrizione; **Vedere quali attività mi conoscono**, sotto la risposta, porta alla lista.
 
 **Vedi anche:** [Profilo pubblico](help:user.privacy.public-profile) · [Chi può vedere i miei dati](help:user.privacy.visibility)
 

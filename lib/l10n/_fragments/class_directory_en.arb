@@ -68,7 +68,7 @@
       }
     }
   },
-  "classAddToCalendar": "Add to my calendar",
+  "classAddToCalendar": "Add to this device's calendar",
   "@classAddToCalendar": {
     "description": "#3634 the action saving a booked class as a calendar file for the person's own calendar."
   },

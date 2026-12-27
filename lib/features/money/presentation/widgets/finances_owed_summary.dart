@@ -95,7 +95,9 @@ class _OwedState extends ConsumerState<FinancesOwedSummary> with HidesAgain {
                   Text(
                     [
                       l10n.financesOverdueCount(overdue),
-                      for (final e in late.entries) amount(e.key, e.value),
+                      // where a business does not say what is left to pay, the count stands alone
+                      for (final e in late.entries)
+                        if (e.value > 0) amount(e.key, e.value),
                     ].join(' · '),
                     key: const ValueKey('finances-overdue'),
                     semanticsLabel: shown ? null : '${l10n.financesOverdueCount(overdue)}, ${l10n.financesAmountHidden}',

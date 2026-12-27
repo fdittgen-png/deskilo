@@ -6,7 +6,6 @@
 // list does not take the name of the page it stands in.
 import 'dart:async';
 
-import 'package:deskilo/app/app.dart';
 import 'package:deskilo/app/route_classes.dart';
 import 'package:deskilo/app/route_ownership.dart';
 import 'package:deskilo/core/ui/kit/page_title.dart';

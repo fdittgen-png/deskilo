@@ -5810,7 +5810,7 @@
   "claimRefusedRequestChanged": "Ce paiement a déjà été envoyé sous une autre forme. Vérifiez les paiements déclarés, puis réessayez.",
   "claimRefusedStandaloneInMonthly": "Une facture sans mois se règle seule, séparément des factures mensuelles. Rien n'a été débité.",
   "claimRefusedWithdrawn": "Vous avez retiré ce paiement. Sélectionnez à nouveau les factures pour les payer.",
-  "classAddToCalendar": "Ajouter à mon agenda",
+  "classAddToCalendar": "Ajouter à l'agenda de cet appareil",
   "classAudienceLabel": "Visible pour",
   "classAudienceMembers": "Adhérents uniquement",
   "classAudienceOff": "Masqué",
@@ -11508,7 +11508,7 @@
   "@featurePersonalInfoDesc": {
     "description": "#886 personal-information form / feature: featurePersonalInfoDesc"
   },
-  "featurePersonalShellDesc": "Moi en cinq destinations : Vue d’ensemble, Mes espaces, Découvrir, Messages et Mes données, avec une barre latérale sur une fenêtre large, un rail sur une fenêtre moyenne et une barre sur un téléphone. Désactivée, Moi garde ses quatre onglets.",
+  "featurePersonalShellDesc": "Moi en cinq destinations : Aujourd'hui, Agenda, Lieux, Messages et Découvrir, avec une barre latérale sur une fenêtre large, un rail sur une fenêtre moyenne et une barre sur un téléphone. Mes données et le compte sont derrière votre photo. Désactivée, Moi garde ses quatre onglets.",
   "featurePersonalShellTitle": "Interface personnelle (cinq destinations)",
   "featurePlaceBookingDesc": "L'activité a des places que l'on réserve : sièges, bureaux, salles et un plan. Désactivé : le plan, les réservations et toutes les fonctions liées aux places sont masqués, pour un studio, un cabinet ou un salon qui vend des prestations, pas des places. Les réservations passées restent.",
   "featurePlaceBookingTitle": "Places à réserver",
@@ -22751,12 +22751,12 @@
   "@profilesCopyEmail": {
     "description": "#937 platform owner: profilesCopyEmail"
   },
-  "profilesDefault": "Profil par défaut au démarrage",
+  "profilesDefault": "S'ouvre en premier",
   "profilesEmailCopied": "E-mail copié.",
   "@profilesEmailCopied": {
     "description": "#937 platform owner: profilesEmailCopied"
   },
-  "profilesMakeDefault": "Utiliser par défaut au démarrage",
+  "profilesMakeDefault": "Ouvrir en premier",
   "profilesNotMember": "Non membre · {count, plural, one{{count} membre} other{{count} membres}}",
   "@profilesNotMember": {
     "description": "#937 platform owner: profilesNotMember",
@@ -39105,6 +39105,8 @@
   "visibilityConflictUnread": "Le réglage enregistré ne peut pas être lu pour le moment. Votre modification n’a pas été enregistrée.",
   "visibilityConflictYours": "Votre modification : {audience}",
   "visibilityContact": "WhatsApp et e-mail",
+  "visibilityContactMembership": "Les administrateurs de vos entreprises voient toujours ce dont votre adhésion a besoin.",
+  "visibilityContactWho": "Voir quelles entreprises me connaissent",
   "visibilityElsewhereIntro": "Sur un serveur connecté, vous avez le compte de ce serveur. Les personnes qui n'y partagent aucun lieu avec vous voient ce que vous autorisez à toute personne connectée ; vos coordonnées et votre présence ne sortent jamais de vos lieux.",
   "visibilityElsewhereTitle": "Sur mes autres serveurs",
   "visibilityHomeDetails": "Détails du domicile personnel",

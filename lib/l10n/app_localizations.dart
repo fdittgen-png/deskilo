@@ -16784,7 +16784,7 @@ abstract class AppLocalizations {
   /// #3634 the action saving a booked class as a calendar file for the person's own calendar.
   ///
   /// In en, this message translates to:
-  /// **'Add to my calendar'**
+  /// **'Add to this device\'s calendar'**
   String get classAddToCalendar;
 
   /// #5000 Label of the row of choices that sets who sees a published class (hidden, members only, all accounts).
@@ -33804,7 +33804,7 @@ abstract class AppLocalizations {
   /// #2552 Features screen: what the personal shell changes and what off means.
   ///
   /// In en, this message translates to:
-  /// **'Me as five destinations: Overview, My spaces, Discover, Messages and My data, with a sidebar on a wide window, a rail on a medium one and a bar on a phone. Off, Me keeps its four tabs.'**
+  /// **'Me as five destinations: Today, Calendar, Places, Messages and Discover, with a sidebar on a wide window, a rail on a medium one and a bar on a phone. My data and the account are behind your picture. Off, Me keeps its four tabs.'**
   String get featurePersonalShellDesc;
 
   /// #2552 Features screen: the five-destination Me shell, a platform flag.
@@ -66651,7 +66651,7 @@ abstract class AppLocalizations {
   /// Shown as the text in profiles screen (profile).
   ///
   /// In en, this message translates to:
-  /// **'Default at startup'**
+  /// **'Opens first'**
   String get profilesDefault;
 
   /// #937 platform owner: profilesEmailCopied
@@ -66663,7 +66663,7 @@ abstract class AppLocalizations {
   /// Shown as the text in profiles screen (profile).
   ///
   /// In en, this message translates to:
-  /// **'Use as default at startup'**
+  /// **'Open first'**
   String get profilesMakeDefault;
 
   /// #937 platform owner: profilesNotMember
@@ -114199,6 +114199,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'WhatsApp and e-mail'**
   String get visibilityContact;
+
+  /// Who can see my contact details, under the answer Nobody: a business still reads what it needs of its members
+  ///
+  /// In en, this message translates to:
+  /// **'Administrators of your businesses still see what your membership needs.'**
+  String get visibilityContactMembership;
+
+  /// The button under it, to the list of the businesses that know the person
+  ///
+  /// In en, this message translates to:
+  /// **'See which businesses know me'**
+  String get visibilityContactWho;
 
   /// #2211 who sees me on a connected server: visibilityElsewhereIntro
   ///

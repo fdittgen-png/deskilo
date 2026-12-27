@@ -5810,7 +5810,7 @@
   "claimRefusedRequestChanged": "Este pago ya se envió con otros datos. Compruebe los pagos declarados y vuelva a intentarlo.",
   "claimRefusedStandaloneInMonthly": "Una factura sin mes se paga por separado, aparte de las facturas mensuales. No se ha cobrado nada.",
   "claimRefusedWithdrawn": "Retiró este pago. Vuelva a seleccionar las facturas para pagarlas.",
-  "classAddToCalendar": "Añadir a mi calendario",
+  "classAddToCalendar": "Añadir al calendario de este dispositivo",
   "classAudienceLabel": "Visible para",
   "classAudienceMembers": "Solo miembros",
   "classAudienceOff": "Oculta",
@@ -11508,7 +11508,7 @@
   "@featurePersonalInfoDesc": {
     "description": "#886 personal-information form / feature: featurePersonalInfoDesc"
   },
-  "featurePersonalShellDesc": "Yo en cinco destinos: Resumen, Mis espacios, Descubrir, Mensajes y Mis datos, con una barra lateral en una ventana ancha, un riel en una mediana y una barra en el teléfono. Desactivada, Yo conserva sus cuatro pestañas.",
+  "featurePersonalShellDesc": "Yo en cinco destinos: Hoy, Calendario, Lugares, Mensajes y Descubrir, con una barra lateral en una ventana ancha, un riel en una mediana y una barra en el teléfono. Mis datos y la cuenta están detrás de su foto. Desactivada, Yo conserva sus cuatro pestañas.",
   "featurePersonalShellTitle": "Interfaz personal (cinco destinos)",
   "featurePlaceBookingDesc": "El negocio tiene plazas que se reservan: asientos, mesas, salas y un plano. Desactivado: el plano, las reservas y todas las funciones de plazas se ocultan, para un estudio, consulta o salón que vende servicios, no plazas. Las reservas anteriores se conservan.",
   "featurePlaceBookingTitle": "Plazas reservables",
@@ -22751,12 +22751,12 @@
   "@profilesCopyEmail": {
     "description": "#937 platform owner: profilesCopyEmail"
   },
-  "profilesDefault": "Predeterminado al iniciar",
+  "profilesDefault": "Se abre primero",
   "profilesEmailCopied": "Correo copiado.",
   "@profilesEmailCopied": {
     "description": "#937 platform owner: profilesEmailCopied"
   },
-  "profilesMakeDefault": "Usar como predeterminado al iniciar",
+  "profilesMakeDefault": "Abrir primero",
   "profilesNotMember": "No miembro · {count, plural, one{1 miembro} other{{count} miembros}}",
   "@profilesNotMember": {
     "description": "#937 platform owner: profilesNotMember",
@@ -39105,6 +39105,8 @@
   "visibilityConflictUnread": "No se puede leer el ajuste guardado en este momento. Su cambio no se ha guardado.",
   "visibilityConflictYours": "Su cambio: {audience}",
   "visibilityContact": "WhatsApp y correo",
+  "visibilityContactMembership": "Los administradores de sus negocios siguen viendo lo que su membresía necesita.",
+  "visibilityContactWho": "Ver qué negocios me conocen",
   "visibilityElsewhereIntro": "En un servidor conectado tiene la cuenta de ese servidor. Quienes allí no comparten ningún lugar con usted ven lo que permite a cualquier persona con sesión iniciada; sus datos de contacto y su presencia nunca salen de sus lugares.",
   "visibilityElsewhereTitle": "En mis otros servidores",
   "visibilityHomeDetails": "Detalles del hogar personal",

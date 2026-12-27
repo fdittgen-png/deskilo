@@ -14850,7 +14850,7 @@
   "@claimRefusedWithdrawn": {
     "description": "#3556 Refusal: retrying a payment whose invoices were withdrawn"
   },
-  "classAddToCalendar": "Add to my calendar",
+  "classAddToCalendar": "Add to this device's calendar",
   "@classAddToCalendar": {
     "description": "#3634 the action saving a booked class as a calendar file for the person's own calendar."
   },
@@ -29369,7 +29369,7 @@
   "@featurePersonalInfoDesc": {
     "description": "#886 personal-information form / feature: featurePersonalInfoDesc"
   },
-  "featurePersonalShellDesc": "Me as five destinations: Overview, My spaces, Discover, Messages and My data, with a sidebar on a wide window, a rail on a medium one and a bar on a phone. Off, Me keeps its four tabs.",
+  "featurePersonalShellDesc": "Me as five destinations: Today, Calendar, Places, Messages and Discover, with a sidebar on a wide window, a rail on a medium one and a bar on a phone. My data and the account are behind your picture. Off, Me keeps its four tabs.",
   "@featurePersonalShellDesc": {
     "description": "#2552 Features screen: what the personal shell changes and what off means."
   },
@@ -57642,7 +57642,7 @@
   "@profilesCopyEmail": {
     "description": "#937 platform owner: profilesCopyEmail"
   },
-  "profilesDefault": "Default at startup",
+  "profilesDefault": "Opens first",
   "@profilesDefault": {
     "description": "Shown as the text in profiles screen (profile)."
   },
@@ -57650,7 +57650,7 @@
   "@profilesEmailCopied": {
     "description": "#937 platform owner: profilesEmailCopied"
   },
-  "profilesMakeDefault": "Use as default at startup",
+  "profilesMakeDefault": "Open first",
   "@profilesMakeDefault": {
     "description": "Shown as the text in profiles screen (profile)."
   },
@@ -97457,6 +97457,14 @@
   "visibilityContact": "WhatsApp and e-mail",
   "@visibilityContact": {
     "description": "Visibility field: contact channels."
+  },
+  "visibilityContactMembership": "Administrators of your businesses still see what your membership needs.",
+  "@visibilityContactMembership": {
+    "description": "Who can see my contact details, under the answer Nobody: a business still reads what it needs of its members"
+  },
+  "visibilityContactWho": "See which businesses know me",
+  "@visibilityContactWho": {
+    "description": "The button under it, to the list of the businesses that know the person"
   },
   "visibilityElsewhereIntro": "On a connected server you have that server's own account. People there who share no place with you see what you allow every signed-in person; contact details and presence never leave your places.",
   "@visibilityElsewhereIntro": {

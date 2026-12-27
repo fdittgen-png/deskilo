@@ -11366,7 +11366,7 @@ class AppLocalizationsFr extends AppLocalizations {
       'Vous avez retiré ce paiement. Sélectionnez à nouveau les factures pour les payer.';
 
   @override
-  String get classAddToCalendar => 'Ajouter à mon agenda';
+  String get classAddToCalendar => 'Ajouter à l\'agenda de cet appareil';
 
   @override
   String get classAudienceLabel => 'Visible pour';
@@ -22070,7 +22070,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get featurePersonalShellDesc =>
-      'Moi en cinq destinations : Vue d’ensemble, Mes espaces, Découvrir, Messages et Mes données, avec une barre latérale sur une fenêtre large, un rail sur une fenêtre moyenne et une barre sur un téléphone. Désactivée, Moi garde ses quatre onglets.';
+      'Moi en cinq destinations : Aujourd\'hui, Agenda, Lieux, Messages et Découvrir, avec une barre latérale sur une fenêtre large, un rail sur une fenêtre moyenne et une barre sur un téléphone. Mes données et le compte sont derrière votre photo. Désactivée, Moi garde ses quatre onglets.';
 
   @override
   String get featurePersonalShellTitle =>
@@ -43764,13 +43764,13 @@ class AppLocalizationsFr extends AppLocalizations {
   String get profilesCopyEmail => 'Copier l\'e-mail';
 
   @override
-  String get profilesDefault => 'Profil par défaut au démarrage';
+  String get profilesDefault => 'S\'ouvre en premier';
 
   @override
   String get profilesEmailCopied => 'E-mail copié.';
 
   @override
-  String get profilesMakeDefault => 'Utiliser par défaut au démarrage';
+  String get profilesMakeDefault => 'Ouvrir en premier';
 
   @override
   String profilesNotMember(int count) {
@@ -75574,6 +75574,13 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get visibilityContact => 'WhatsApp et e-mail';
+
+  @override
+  String get visibilityContactMembership =>
+      'Les administrateurs de vos entreprises voient toujours ce dont votre adhésion a besoin.';
+
+  @override
+  String get visibilityContactWho => 'Voir quelles entreprises me connaissent';
 
   @override
   String get visibilityElsewhereIntro =>

@@ -11314,7 +11314,7 @@ class AppLocalizationsEs extends AppLocalizations {
       'Retiró este pago. Vuelva a seleccionar las facturas para pagarlas.';
 
   @override
-  String get classAddToCalendar => 'Añadir a mi calendario';
+  String get classAddToCalendar => 'Añadir al calendario de este dispositivo';
 
   @override
   String get classAudienceLabel => 'Visible para';
@@ -21970,7 +21970,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get featurePersonalShellDesc =>
-      'Yo en cinco destinos: Resumen, Mis espacios, Descubrir, Mensajes y Mis datos, con una barra lateral en una ventana ancha, un riel en una mediana y una barra en el teléfono. Desactivada, Yo conserva sus cuatro pestañas.';
+      'Yo en cinco destinos: Hoy, Calendario, Lugares, Mensajes y Descubrir, con una barra lateral en una ventana ancha, un riel en una mediana y una barra en el teléfono. Mis datos y la cuenta están detrás de su foto. Desactivada, Yo conserva sus cuatro pestañas.';
 
   @override
   String get featurePersonalShellTitle => 'Interfaz personal (cinco destinos)';
@@ -43567,13 +43567,13 @@ class AppLocalizationsEs extends AppLocalizations {
   String get profilesCopyEmail => 'Copiar correo';
 
   @override
-  String get profilesDefault => 'Predeterminado al iniciar';
+  String get profilesDefault => 'Se abre primero';
 
   @override
   String get profilesEmailCopied => 'Correo copiado.';
 
   @override
-  String get profilesMakeDefault => 'Usar como predeterminado al iniciar';
+  String get profilesMakeDefault => 'Abrir primero';
 
   @override
   String profilesNotMember(int count) {
@@ -75151,6 +75151,13 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get visibilityContact => 'WhatsApp y correo';
+
+  @override
+  String get visibilityContactMembership =>
+      'Los administradores de sus negocios siguen viendo lo que su membresía necesita.';
+
+  @override
+  String get visibilityContactWho => 'Ver qué negocios me conocen';
 
   @override
   String get visibilityElsewhereIntro =>

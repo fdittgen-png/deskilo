@@ -11329,7 +11329,8 @@ class AppLocalizationsIt extends AppLocalizations {
       'Ha ritirato questo pagamento. Selezioni di nuovo le fatture per pagarle.';
 
   @override
-  String get classAddToCalendar => 'Aggiungi al mio calendario';
+  String get classAddToCalendar =>
+      'Aggiungi al calendario di questo dispositivo';
 
   @override
   String get classAudienceLabel => 'Visibile a';
@@ -22004,7 +22005,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get featurePersonalShellDesc =>
-      'Io in cinque destinazioni: Panoramica, I miei spazi, Scopri, Messaggi e I miei dati, con una barra laterale in una finestra ampia, una barra verticale in una media e una barra in basso sul telefono. Disattivata, Io mantiene le sue quattro schede.';
+      'Io in cinque destinazioni: Oggi, Calendario, Posti, Messaggi e Scopri, con una barra laterale in una finestra ampia, una barra verticale in una media e una barra in basso sul telefono. I miei dati e l’account sono dietro la sua foto. Disattivata, Io mantiene le sue quattro schede.';
 
   @override
   String get featurePersonalShellTitle =>
@@ -43651,13 +43652,13 @@ class AppLocalizationsIt extends AppLocalizations {
   String get profilesCopyEmail => 'Copia e-mail';
 
   @override
-  String get profilesDefault => 'Predefinito all\'avvio';
+  String get profilesDefault => 'Si apre per prima';
 
   @override
   String get profilesEmailCopied => 'E-mail copiata.';
 
   @override
-  String get profilesMakeDefault => 'Usa come predefinito all\'avvio';
+  String get profilesMakeDefault => 'Apri per prima';
 
   @override
   String profilesNotMember(int count) {
@@ -75278,6 +75279,13 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get visibilityContact => 'WhatsApp ed e-mail';
+
+  @override
+  String get visibilityContactMembership =>
+      'Gli amministratori delle sue attività vedono comunque ciò che serve alla sua iscrizione.';
+
+  @override
+  String get visibilityContactWho => 'Vedere quali attività mi conoscono';
 
   @override
   String get visibilityElsewhereIntro =>
