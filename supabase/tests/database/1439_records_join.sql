@@ -2,7 +2,7 @@
 -- Two records of one person or company are joined (1439): the invoices of before stay as they are, the statement adds up over
 -- both, what lies ahead moves, every reason against it is said at once, and the joining is taken back until something is used.
 begin;
-select plan(93);
+select plan(94);
 
 create function pg_temp.u(n int) returns uuid language sql as $$
   select ('00000000-0000-4000-8000-00001436' || lpad(n::text, 4, '0'))::uuid;
@@ -252,6 +252,7 @@ select is((select count(*)::int from public.billing_access_grants where financia
 select is(public.member_record_kept(pg_temp.u(308)), pg_temp.u(203), 'the chain leads to the member');
 select is((select string_agg(concat_ws(' ', x ->> 'number', x ->> 'access', x ->> 'financial_subject_id'), ',') from jsonb_array_elements(pg_temp.q(3, 'select public.my_finance_overview_v2()') -> 'invoices') x),
           'J-2 member ' || pg_temp.u(203), 'the person finds the invoice of the joined record among their own');
+select is((select string_agg(x ->> 'number', ',') from public.members m, jsonb_array_elements(public.mcp_read_v1(pg_temp.u(101), m, 'list_my_invoices', '{}') -> 'items') x where m.id = pg_temp.u(203)), 'J-2', 'and so does an assistant asked for them');
 select ok(pg_temp.q(3, format('select to_jsonb(public.may_view_invoice(%L))', pg_temp.inv('J-2'))) = 'true', 'and may open it');
 select is(pg_temp.q(3, format('select to_jsonb(public.check_payment_claim(%L, %L, array[%L::uuid], null, ''EUR'')::text)', pg_temp.u(101), pg_temp.u(203), pg_temp.inv('J-2'))) ->> 'code', null, 'and may pay it');
 create temp table mine as select pg_temp.q(3, format('select public.export_my_data(%L)', pg_temp.u(101))) as j;

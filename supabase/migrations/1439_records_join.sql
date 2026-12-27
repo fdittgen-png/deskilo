@@ -338,7 +338,12 @@ select pg_temp.patch('public.session_bookable(uuid,uuid)', 'and m.id = p_member_
 -- the other house of a pair is linked with the record that stays, though both hold the same VAT number
 select pg_temp.patch('public.business_link_match(text,uuid,uuid)', 'and b.archived_at is null',
   'and b.archived_at is null and not exists (select 1 from public.members m where m.id = b.member_id and m.joined_into is not null)');
-select pg_temp.patch('public.supplier_party_members_v1(uuid)', 'and (m.status in (', 'and m.joined_into is null and (m.status in (');
+-- a supplier who is the person of a joined record is named with the one that stays, once
+select pg_temp.patch('public.supplier_party_members_v1(uuid)', '''member'', m.id)', '''member'', public.member_record_kept(m.id))');
+select pg_temp.patch('public.supplier_party_members_v1(uuid)', 'and (m.status in (',
+  'and (m.joined_into is null or not exists (select 1 from public.members k where k.id = public.member_record_kept(m.id)
+                                                       and public.directory_person_canonical(k.person_id) = public.directory_person_canonical(s.person_id)))
+        and (m.status in (');
 -- an access to invoices is offered for the record that stays
 select pg_temp.patch('public.billing_access_invite_v1(uuid,uuid,uuid)', 'and m.workspace_id = p_workspace and (m.status', 'and m.workspace_id = p_workspace and m.joined_into is null and (m.status');
 -- Whether a record of a person is one that is answered at all: no terminal, nobody whose data were erased, and none that was joined.
@@ -761,6 +766,8 @@ select pg_temp.patch_all('public.kpi_customer_quality(uuid,text,text)', 'select 
 select pg_temp.patch('public.kpi_customer_quality(uuid,text,text)', 'select distinct on (i.member_id) i.member_id, i.member_name as name', 'select distinct on (public.member_record_kept(i.member_id)) public.member_record_kept(i.member_id) as member_id, i.member_name as name');
 select pg_temp.patch('public.kpi_customer_quality(uuid,text,text)', 'order by i.member_id, i.issued_at desc', 'order by 1, i.issued_at desc');
 -- a person's own overview: an invoice of the joined record is paid by the one that stays
+-- the invoices of a person are the same for the assistant they ask; whom it finds among the clients is who may be booked
+select pg_temp.patch('public.mcp_read_v1(uuid,members,text,jsonb)', 'i.member_id = p_member.id', 'i.member_id = any (public.member_records(p_member.id))');
 select pg_temp.patch('public.my_finance_overview_v2()', 'i.member_id as financial_subject_id', 'mem.id as financial_subject_id');
 select pg_temp.patch('public.my_finance_overview_v2()', 'join public.members mem on mem.id = i.member_id
       join public.workspaces w on w.id = i.workspace_id
