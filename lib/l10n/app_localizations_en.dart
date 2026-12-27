@@ -33724,8 +33724,12 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get linkedDeliveryChoose =>
+      'Not delivered: choose on the invoice which business it goes to';
+
+  @override
   String get linkedDeliveryCopy =>
-      'Not delivered: a copy of a business delivers nothing';
+      'Not delivered: a real business and a test business exchange no invoices';
 
   @override
   String linkedDeliveryCount(int done) {
@@ -33737,6 +33741,11 @@ class AppLocalizationsEn extends AppLocalizations {
       zero: 'No invoice delivered',
     );
     return '$_temp0';
+  }
+
+  @override
+  String linkedDeliveryEnded(String business) {
+    return 'Does not go to $business: the link has ended';
   }
 
   @override
@@ -33752,12 +33761,23 @@ class AppLocalizationsEn extends AppLocalizations {
   String get linkedDeliveryNotDelivered => 'Not delivered';
 
   @override
+  String linkedDeliveryOther(String business) {
+    return 'Not delivered: the invoice belongs to $business and goes to no other business';
+  }
+
+  @override
   String get linkedDeliverySendAgain => 'Send again';
 
   @override
   String linkedDeliveryTo(String business) {
     return 'Goes straight to $business';
   }
+
+  @override
+  String get linkedDeliveryToNone => 'To none of them';
+
+  @override
+  String get linkedDeliveryWhich => 'Which business does it go to?';
 
   @override
   String get linkedDetailsChanged =>
@@ -33896,7 +33916,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get linkedOrderRefusedCopy =>
-      'A copy of a business exchanges no orders with a live one.';
+      'A real business and a test business exchange no orders.';
 
   @override
   String get linkedOrderRefusedCurrency =>

@@ -369,7 +369,7 @@ class InvoiceCreditNoteSheet {
   }
 
   /// Whether the credit note goes straight to a linked customer, and the delivery of the last press of Issue.
-  LinkedDeliveryChoice _straight = LinkedDeliveryChoice();
+  late LinkedDeliveryChoice _straight = LinkedDeliveryChoice(credits: invoice.id);
   LinkedDeliveryRun? _delivery;
 
   /// Fills every line with what is left of it.

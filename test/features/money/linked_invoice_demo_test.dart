@@ -90,7 +90,7 @@ void main() {
         final issued = money.invoices.firstWhere((i) => i.number == 'KC-2026-0003');
         money.invoices.add(issued.copyWith(id: 'kessler-new', number: 'KC-2026-0009', memberId: customer));
         expect(
-          await seller.read(linkedInvoiceRepositoryProvider).deliver('kessler-new', 'request'),
+          (await seller.read(linkedInvoiceRepositoryProvider).deliver('kessler-new', 'request')).state,
           LinkedDeliveryState.delivered,
         );
 

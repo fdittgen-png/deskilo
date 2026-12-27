@@ -2966,7 +2966,7 @@ Une réservation de place propose aussi <strong>Changer de place</strong> : touc
 <h4 class="lbl lbl-steps">Étapes</h4>
 <ol>
 <li>Préparez la facture ou l'avoir comme d'habitude, jusqu'à la dernière étape avant l'émission.</li>
-<li>Regardez la ligne cochée <strong>Va directement à</strong> avec le nom de l'entreprise. Laissez-la cochée pour remettre la facture ; décochez-la pour l'envoyer vous-même.</li>
+<li>Regardez la ligne cochée <strong>Va directement à</strong> avec le nom de l'entreprise. Laissez-la cochée pour remettre la facture ; décochez-la pour l'envoyer vous-même. Si le client est lié à plusieurs entreprises, l'application demande à la place <strong>À quelle entreprise va-t-elle ?</strong> et nomme chacune d'elles : choisissez-en une, ou <strong>À aucune d’elles</strong>.</li>
 <li>Émettez la facture. Elle est remise aussitôt après, et l'application affiche <strong>Remise à</strong> avec le nom de l'entreprise.</li>
 <li>Ouvrez la facture plus tard pour savoir où elle en est : <strong>Remise à</strong> avec le nom et le jour, ou <strong>Non remise</strong> avec <strong>Renvoyer</strong>.</li>
 </ol>
@@ -2975,9 +2975,12 @@ Une réservation de place propose aussi <strong>Changer de place</strong> : touc
 <li><strong>Non remise.</strong> La facture est émise et reste telle quelle ; seul le chemin vers l'autre entreprise n'a pas abouti, ou la ligne a été décochée. <strong>Renvoyer</strong> la remet ; quel que soit le nombre d'envois, l'autre entreprise ne l'a qu'une fois.</li>
 <li><strong>Pas de factures reçues là-bas.</strong> Si l'autre entreprise ne tient pas ses achats dans DesKilo, l'application dit qu'elle ne reçoit pas de factures ici. Envoyez le PDF comme avant.</li>
 <li><strong>Une facture plus ancienne.</strong> Une facture émise avant la confirmation du lien ne part pas d'elle-même. Ouvrez-la, choisissez <strong>Plus</strong>, puis <strong>Envoyer à</strong> avec le nom de l'entreprise.</li>
+<li><strong>Plusieurs entreprises liées.</strong> L'application n'en choisit aucune pour vous. Sans réponse, la facture est émise, ne va nulle part, et l'application affiche <strong>Non remise : choisissez sur la facture à quelle entreprise elle va</strong>. Ouvrez la facture et choisissez <strong>Envoyer à</strong> avec le nom de l'entreprise ; il y a un bouton pour chacune. C'est aussi possible après <strong>À aucune d’elles</strong>. Dès qu'une entreprise a la facture, celle-ci ne va à aucune autre.</li>
+<li><strong>L'avoir suit sa facture.</strong> Il va à l'entreprise qui a la facture, et l'application ne pose pas la question une seconde fois.</li>
+<li><strong>Quand le lien a pris fin.</strong> L'entreprise garde la facture qu'elle a. Un avoir sur cette facture affiche <strong>Ne va pas à … : la liaison a pris fin</strong>, avec le nom de l'entreprise, et ne va à aucune autre. Envoyez-le en PDF.</li>
 <li><strong>Plusieurs factures à la fois.</strong> Chaque client a sa propre ligne, et les factures sont remises l'une après l'autre. Celles qui n'ont pas été remises sont nommées.</li>
 <li>Vous voyez que la facture a été remise, et rien d'autre : si l'autre entreprise l'a lue, approuvée ou payée, c'est elle qui vous le dit.</li>
-<li>La ligne manque tant que le lien attend sa réponse, et pour un client lié à plus d'une entreprise. Une facture annulée ne peut pas être envoyée.</li>
+<li>La ligne manque tant que le lien attend sa réponse. Une facture annulée ne peut pas être envoyée.</li>
 </ul>
 <p class="see-also"><strong>Voir aussi:</strong> <a href="#travailler-avec-une-entreprise-li%C3%A9e">Travailler avec une entreprise liée</a> · <a href="#user.money.invoices.standalone">Une facture client sans mois</a> · <a href="#une-facture-dune-entreprise-li%C3%A9e">Une facture d’une entreprise liée</a></p>
 </div></article><article class="section no-media" id="user.money.invoices.standalone" data-roles="admin owner"><header><h3>Une facture client sans mois <a class="permalink" href="#user.money.invoices.standalone" aria-label="link">#</a></h3><div class="roles"><span class="role role-admin">Administrateur·rice</span><span class="role role-owner">Propriétaire</span></div></header><div class="body"><p>Vous avez rendu un service à un client désigné aujourd'hui (une consultation, un cours, un livrable convenu) et vous voulez le facturer tout de suite, sans réservation, sans abonnement ni mois derrière. Il faut le droit d'émettre des factures et la fonction <strong>Factures ponctuelles</strong>.</p>
@@ -3189,6 +3192,7 @@ Une réservation de place propose aussi <strong>Changer de place</strong> : touc
 <li><strong>S’il est renvoyé.</strong> Modifiez d’abord le devis et envoyez sa nouvelle version. Une commande peut aussi repartir telle quelle, avec <strong>Envoyer à nouveau</strong>.</li>
 <li><strong>Un article, plusieurs tailles.</strong> Quand le fournisseur a un code pour chaque taille et aucun pour l’article, votre commande n’indique aucun code. La ligne vous demande alors de préciser la taille dans le texte ; si vous êtes le fournisseur, une ligne dont l’article a plusieurs tailles attend dans votre brouillon que vous en ayez choisi une.</li>
 <li><strong>Montants hors taxes.</strong> Tous les montants sont hors taxes ; votre propre TVA figure dans votre propre document. Une ligne dont le total ne vient pas d’un prix en centimes entiers ne peut pas être envoyée : l’app nomme la ligne, et rien n’est envoyé.</li>
+<li><strong>Une entreprise réelle et une entreprise de test</strong> n’échangent rien, dans aucun sens : ni devis ni commande. L’application affiche <strong>Une entreprise réelle et une entreprise de test n’échangent pas de commandes.</strong></li>
 <li><strong>Quand le lien prend fin,</strong> les documents des deux entreprises restent tels quels. Ce qui attendait encore ne peut plus être accepté.</li>
 </ul>
 <p class="see-also"><strong>Voir aussi:</strong> <a href="#envoy%C3%A9-par-des-entreprises-li%C3%A9es">Envoyé par des entreprises liées</a> · <a href="#travailler-avec-une-entreprise-li%C3%A9e">Travailler avec une entreprise liée</a> · <a href="#user.money.quotes">Devis</a></p>

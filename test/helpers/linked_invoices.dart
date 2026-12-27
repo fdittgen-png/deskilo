@@ -9,27 +9,36 @@ export 'package:deskilo/features/money/providers/linked_invoice_providers.dart';
 
 /// The server: what it answers for each invoice, what it was asked, and what it delivered.
 class LinkedServer implements LinkedInvoiceRepository {
-  /// The answers to come for each invoice, a state or an error; without one it is delivered.
+  /// The answers to come for each invoice, a state, a whole answer or an error; without one it is delivered.
   final Map<String, List<Object>> answers = {};
   final List<(String, String)> asked = [];
-  final Map<String, DateTime> delivered = {};
+
+  /// The business each delivery was asked for, and whether the customer is linked with others too.
+  final List<({String? to, bool ofSeveral})> sentTo = [];
+  final Map<String, LinkedInvoiceDelivery> delivered = {};
 
   /// Whether it is one that knows no deliveries.
   bool older = false;
 
   @override
-  Future<LinkedDeliveryState> deliver(String invoiceId, String requestId) async {
+  Future<LinkedAnswer> deliver(String invoiceId, String requestId, {String? businessId, bool ofSeveral = false}) async {
     asked.add((invoiceId, requestId));
+    sentTo.add((to: businessId, ofSeveral: ofSeveral));
     final next = answers[invoiceId];
     final answer = next == null || next.isEmpty ? LinkedDeliveryState.delivered : next.removeAt(0);
+    if (answer is LinkedAnswer) return answer;
     if (answer is! LinkedDeliveryState) throw answer as StateError;
-    if (answer == LinkedDeliveryState.delivered) delivered[invoiceId] = DateTime.utc(2026, 12, 20, 12);
-    return answer;
+    if (answer == LinkedDeliveryState.delivered) delivered[invoiceId] = deliveredTo((businessId ?? '').replaceFirst('w-', ''));
+    return (state: answer, business: '');
   }
 
   @override
-  Future<Map<String, DateTime>?> deliveriesOf(String workspaceId) async => older ? null : {...delivered};
+  Future<Map<String, LinkedInvoiceDelivery>?> deliveriesOf(String workspaceId) async => older ? null : {...delivered};
 }
+
+/// The delivery of an invoice to [business] on the twentieth of December, as the link of [linkTo] names it.
+LinkedInvoiceDelivery deliveredTo(String business) =>
+    LinkedInvoiceDelivery(DateTime.utc(2026, 12, 20, 12), businessId: 'w-$business', business: business);
 
 /// A link of the customer [memberId] to [business], confirmed on the tenth of December unless it stands otherwise.
 BillingPartyLink linkTo(
@@ -47,8 +56,16 @@ BillingPartyLink linkTo(
 );
 
 /// An invoice of 12.00 to [memberId] with one line that can be credited, issued on [issuedAt].
-Invoice soldTo(String memberId, {String id = 'inv-1', String? number, DateTime? issuedAt, DateTime? voidedAt}) => Invoice(
+Invoice soldTo(
+  String memberId, {
+  String id = 'inv-1',
+  String? number,
+  DateTime? issuedAt,
+  DateTime? voidedAt,
+  String? credits,
+}) => Invoice(
   id: id,
+  creditOfInvoiceId: credits,
   workspaceId: 'ws-1',
   memberId: memberId,
   number: number ?? 'F-$id',

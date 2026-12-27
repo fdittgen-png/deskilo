@@ -34085,8 +34085,12 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get linkedDeliveryChoose =>
+      'Non remise : choisissez sur la facture à quelle entreprise elle va';
+
+  @override
   String get linkedDeliveryCopy =>
-      'Non remise : la copie d’une entreprise ne remet rien';
+      'Non remise : une entreprise réelle et une entreprise de test n’échangent pas de factures';
 
   @override
   String linkedDeliveryCount(int done) {
@@ -34098,6 +34102,11 @@ class AppLocalizationsFr extends AppLocalizations {
       zero: 'Aucune facture remise',
     );
     return '$_temp0';
+  }
+
+  @override
+  String linkedDeliveryEnded(String business) {
+    return 'Ne va pas à $business : la liaison a pris fin';
   }
 
   @override
@@ -34113,12 +34122,23 @@ class AppLocalizationsFr extends AppLocalizations {
   String get linkedDeliveryNotDelivered => 'Non remise';
 
   @override
+  String linkedDeliveryOther(String business) {
+    return 'Non remise : la facture appartient à $business et ne va à aucune autre entreprise';
+  }
+
+  @override
   String get linkedDeliverySendAgain => 'Renvoyer';
 
   @override
   String linkedDeliveryTo(String business) {
     return 'Va directement à $business';
   }
+
+  @override
+  String get linkedDeliveryToNone => 'À aucune d’elles';
+
+  @override
+  String get linkedDeliveryWhich => 'À quelle entreprise va-t-elle ?';
 
   @override
   String get linkedDetailsChanged =>
@@ -34258,7 +34278,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get linkedOrderRefusedCopy =>
-      'La copie d’une entreprise n’échange pas de commandes avec une entreprise réelle.';
+      'Une entreprise réelle et une entreprise de test n’échangent pas de commandes.';
 
   @override
   String get linkedOrderRefusedCurrency =>
