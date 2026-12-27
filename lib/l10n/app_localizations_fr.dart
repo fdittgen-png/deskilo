@@ -55502,7 +55502,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get searchWordsFunctionStockManagement =>
-      'inventaire, entrepôt, produits';
+      'inventaire, entrepôt, produits, placard, réserve';
 
   @override
   String get searchWordsFunctionStockRecipes =>
@@ -58485,7 +58485,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get sessionRoomPlaceNotice =>
-      'Une salle de cours est un bureau, une table ou un étage entier, jamais un seul poste. Elle est enregistrée même si cet espace est réservé pendant ses cours : ces réservations sont listées sous la salle. Ensuite, ses cours et les réservations de cet espace, ou d\'un espace au-dessus ou à l\'intérieur, ne se chevauchent jamais.';
+      'Une salle de cours est un bureau, une table, un étage entier ou une salle de réunion, jamais un seul poste. Elle est enregistrée même si cet espace est réservé pendant ses cours : ces réservations sont listées sous la salle. Ensuite, ses cours et les réservations de cet espace, ou d\'un espace au-dessus ou à l\'intérieur, ne se chevauchent jamais.';
 
   @override
   String get sessionRoomPlanClass => 'Planifier un cours ici';

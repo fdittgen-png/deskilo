@@ -83861,7 +83861,7 @@ abstract class AppLocalizations {
   /// never shown: everyday words, separated by commas, that lead the search to the function "Stock: items, places, deliveries, moves"; words a person would type, not a translation
   ///
   /// In en, this message translates to:
-  /// **'inventory, warehouse, products'**
+  /// **'inventory, warehouse, products, cupboard, storage room'**
   String get searchWordsFunctionStockManagement;
 
   /// never shown: everyday words, separated by commas, that lead the search to the function "What an item is made of"; words a person would type, not a translation
@@ -88235,7 +88235,7 @@ abstract class AppLocalizations {
   /// #4690 the room sheet, under a chosen place: what a class room may be (office, table, level; never a seat, owner 7 Dec), that it saves even when booked (#4719), and the shared-room guard in words
   ///
   /// In en, this message translates to:
-  /// **'A class room is a whole office, table or level, never a single seat. It is saved even when that place is booked during its classes: those bookings are listed under the room. From then on, its classes and the bookings of that place, or of a place above or in it, never overlap.'**
+  /// **'A class room is a whole office, table, level or meeting room, never a single seat. It is saved even when that place is booked during its classes: those bookings are listed under the room. From then on, its classes and the bookings of that place, or of a place above or in it, never overlap.'**
   String get sessionRoomPlaceNotice;
 
   /// the button on a reservation for the sessions of the business: opens the class form inside it

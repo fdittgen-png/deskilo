@@ -1891,6 +1891,8 @@ Open **Stock → Setup → Places**. A place has a level: **Site** (a branch or 
 
 Each place has an **address**, written from its parents' codes: `MAIN-SALES-A03-B02-S4` is the main store, the sales floor, aisle 3, bay 2, shelf 4. The code of a place only has to differ from its neighbours under the same parent, so every bay can have its shelf `S4`. Rename a place and the addresses below it follow. Type any part of an address, a name or a barcode in the search to find a place. A place is read by its address wherever it appears: in the stock, the movements, a transfer's route and the places a move offers. **Print labels** makes a PDF of the places shown, one label each: the address in large type, the name beneath and a barcode (the place's own barcode, else its address) that a scan finds again.
 
+**Where it stands** says in which part of the building a storage place is: a floor, a room or a table of your plan, for example the cupboard in the studio. A place inside no other may also stand at a whole site. A place inside another stands where that one stands until you choose one for it. If a place of the plan has the same name, the form offers it and one tap takes it. The list shows where each place stands. This moves no goods and gives nobody a right. A business without a plan is not asked.
+
 **Good to know**
 - A site says whether it **receives from suppliers**; switch it off and goods arrive there only by transfer from another site.
 - A place below a site is **picking** (front of house) or **reserve** (overstock); it is advice, never a quantity.

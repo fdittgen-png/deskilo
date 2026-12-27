@@ -55358,7 +55358,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get searchWordsFunctionStockManagement =>
-      'inventario, giacenza, prodotti';
+      'inventario, giacenza, prodotti, armadio, ripostiglio';
 
   @override
   String get searchWordsFunctionStockRecipes =>
@@ -58328,7 +58328,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get sessionRoomPlaceNotice =>
-      'Una sala corsi è un ufficio, un tavolo o un piano intero, mai una singola postazione. Viene salvata anche se quello spazio è prenotato durante le sue lezioni: quelle prenotazioni sono elencate sotto la sala. Da allora, le sue lezioni e le prenotazioni di quello spazio, o di uno spazio sopra o al suo interno, non si sovrappongono mai.';
+      'Una sala corsi è un ufficio, un tavolo, un piano intero o una sala riunioni, mai una singola postazione. Viene salvata anche se quello spazio è prenotato durante le sue lezioni: quelle prenotazioni sono elencate sotto la sala. Da allora, le sue lezioni e le prenotazioni di quello spazio, o di uno spazio sopra o al suo interno, non si sovrappongono mai.';
 
   @override
   String get sessionRoomPlanClass => 'Pianifica una lezione qui';

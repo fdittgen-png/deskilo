@@ -706,6 +706,7 @@ Tiene le sale in cui si svolgono le sessioni: il loro tipo e quante persone acco
 - La scheda compare quando la funzione **Lezioni e appuntamenti** è attiva e può gestire i servizi.
 - Due sale in uso non hanno mai lo stesso nome. Una sala non si elimina mai: la ritiri e la ripristini dall'elenco delle ritirate.
 - Il **Tipo di sala** si confronta con il tipo di sala che un servizio richiede; lo lasci vuoto per qualsiasi tipo. Ne scelga uno dall’elenco o ne crei un altro con **Nuovo tipo**; due grafie della stessa parola sono un solo tipo.
+- **Questa sala è uno spazio** indica quale piano, sala, tavolo o **Sala riunioni** della sua pianta è; una lezione al suo interno e una prenotazione di quel luogo non si sovrappongono mai.
 
 **Vedi anche:** [Professionisti](help:user.sessions.practitioners)
 

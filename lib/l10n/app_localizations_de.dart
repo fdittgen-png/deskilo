@@ -55444,7 +55444,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get searchWordsFunctionStockManagement =>
-      'inventar, inventur, produkte';
+      'inventar, inventur, produkte, schrank, lagerraum';
 
   @override
   String get searchWordsFunctionStockRecipes =>
@@ -58421,7 +58421,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get sessionRoomPlaceNotice =>
-      'Ein Kursraum ist ein ganzes Büro, ein Tisch oder eine Etage, nie ein einzelner Platz. Er wird auch gespeichert, wenn dieser Ort während seiner Kurse gebucht ist: Diese Buchungen stehen unter dem Raum. Danach überschneiden sich seine Kurse und die Buchungen dieses Ortes oder eines Ortes darüber oder darin nie.';
+      'Ein Kursraum ist ein ganzes Büro, ein Tisch, eine Etage oder ein Besprechungsraum, nie ein einzelner Platz. Er wird auch gespeichert, wenn dieser Ort während seiner Kurse gebucht ist: Diese Buchungen stehen unter dem Raum. Danach überschneiden sich seine Kurse und die Buchungen dieses Ortes oder eines Ortes darüber oder darin nie.';
 
   @override
   String get sessionRoomPlanClass => 'Hier einen Kurs planen';

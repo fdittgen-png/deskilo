@@ -55252,7 +55252,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get searchWordsFunctionStockManagement =>
-      'inventario, almacén, productos';
+      'inventario, almacén, productos, armario, trastero';
 
   @override
   String get searchWordsFunctionStockRecipes =>
@@ -58218,7 +58218,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get sessionRoomPlaceNotice =>
-      'Una sala de clases es una oficina, una mesa o una planta entera, nunca un solo puesto. Se guarda aunque ese espacio esté reservado durante sus clases: esas reservas se listan bajo la sala. A partir de entonces, sus clases y las reservas de ese espacio, o de un espacio por encima o dentro, nunca se solapan.';
+      'Una sala de clases es una oficina, una mesa, una planta entera o una sala de reuniones, nunca un solo puesto. Se guarda aunque ese espacio esté reservado durante sus clases: esas reservas se listan bajo la sala. A partir de entonces, sus clases y las reservas de ese espacio, o de un espacio por encima o dentro, nunca se solapan.';
 
   @override
   String get sessionRoomPlanClass => 'Planificar una clase aquí';
