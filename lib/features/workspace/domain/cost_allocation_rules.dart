@@ -15,8 +15,10 @@ import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'cost_allocation.dart';
 import 'cost_allocation_lines.dart';
 import 'kpi_contract.dart';
+import 'lease_rent_spread.dart';
 
 export 'cost_allocation_lines.dart';
+export 'lease_rent_spread.dart';
 
 /// One revision of an allocation rule.
 class AllocationRule {
@@ -287,6 +289,9 @@ abstract interface class CostAllocationRepository {
 
   /// Every revision of every rule.
   Future<List<AllocationRule>> rules(String workspaceId);
+
+  /// What spreads the rent of the lease [leaseId]; refused for whoever may not read both the lease and the allocation.
+  Future<LeaseRentSpread> rentSpread(String workspaceId, String leaseId);
 
   /// Appends a revision; [ruleId] null starts a rule. A stale
   /// [expectedRevision] is refused.

@@ -83,4 +83,9 @@ class SupabaseCostAllocationRepository implements CostAllocationRepository {
     });
     return allocationRuleFromJson(row);
   }
+
+  @override
+  Future<LeaseRentSpread> rentSpread(String workspaceId, String leaseId) async => LeaseRentSpread.fromJson(
+    await _call('lease_rent_spread_v1', {'p_workspace_id': workspaceId, 'p_lease_id': leaseId}),
+  );
 }

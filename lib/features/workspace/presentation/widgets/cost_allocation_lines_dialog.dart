@@ -11,6 +11,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/i18n/app_format.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/places/plan_places.dart';
 import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/open_modal.dart';
 import '../../domain/cost_allocation_rules.dart';
@@ -152,6 +153,11 @@ class _Lines extends ConsumerWidget {
       resourceId,
     );
     String how(CostAllocationLine line) => switch (line.outcome) {
+      // no room of the site took it
+      AllocationOutcome.rule when line.resourceKind == PlaceKind.site.name => l10n.allocationLineRuleOnSite(
+        line.basis,
+        '${line.revision ?? ''}',
+      ),
       AllocationOutcome.rule => l10n.allocationLineByRule(
         line.basis,
         '${line.revision ?? ''}',

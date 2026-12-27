@@ -181,5 +181,7 @@
   "allocationLineByRule": "{basis}, révision {revision}",
   "allocationLinePlaced": "La ligne nomme ce lieu",
   "allocationLineOnSite": "La ligne nomme le site et aucune règle ne la répartit",
-  "allocationLinesTruncated": "{count, plural, one{{count} ligne ; les premières sont affichées.} other{{count} lignes ; les premières sont affichées.}}"
+  "allocationLinesTruncated": "{count, plural, one{{count} ligne ; les premières sont affichées.} other{{count} lignes ; les premières sont affichées.}}",
+  "allocationRuleSiteShare": "Sa part va aux salles du site à parts égales. Tant que le site n’a pas de salle, elle reste sur le site.",
+  "allocationLineRuleOnSite": "{basis}, révision {revision} ; reste sur le site, qui n’a pas de salle"
 }

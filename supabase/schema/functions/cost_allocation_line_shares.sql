@@ -72,16 +72,37 @@ AS $function$
     select p.*, row_number() over (partition by p.line_id order by p.remainder desc, p.kind, p.rid) as rank,
            abs(p.cost) - (sum(p.floor_part) over (partition by p.line_id))::bigint as units_left
       from parts p
-  ), shares as (
-    select rk.line_id, rk.kind, rk.rid,
-           (case when rk.cost < 0 then -1 else 1 end)
-             * (rk.floor_part + case when rk.rank <= rk.units_left then 1 else 0 end) as minor
+  ), weighed as (
+    select rk.line_id, rk.kind, rk.rid, rk.weight, rk.cost < 0 as negative,
+           (rk.floor_part + case when rk.rank <= rk.units_left then 1 else 0 end)::bigint as part
       from ranked rk
+  ), site_offices as materialized (
+    -- The offices of each weighed site on each day of a line, numbered by their id.
+    select x.rid, x.dated, o.id as office_id, row_number() over (partition by x.rid, x.dated order by o.id) as n,
+           count(*) over (partition by x.rid, x.dated) as offices
+      from (select distinct wd.rid, ln.dated from weighed wd join lines ln on ln.id = wd.line_id where wd.kind = 'site') x
+     cross join lateral public.site_offices_on(p_workspace_id, x.rid::uuid, x.dated) as o(id)
+  ), landed as (
+    -- The part of a site goes to its offices in equal parts, the units left one by one from the first office on. A site
+    -- without an office keeps its part.
+    select wd.line_id, wd.weight, wd.negative,
+           case when so.office_id is null then wd.kind else 'office' end as kind, coalesce(so.office_id::text, wd.rid) as rid,
+           case when so.office_id is null then wd.part
+                else wd.part / so.offices + case when so.n <= wd.part % so.offices then 1 else 0 end end as part
+      from weighed wd
+      join lines ln on ln.id = wd.line_id
+      left join site_offices so on wd.kind = 'site' and so.rid = wd.rid and so.dated = ln.dated
+  ), shares as (
+    -- An office weighed by itself and by its site is one place with the sum.
+    select ld.line_id, ld.kind, ld.rid, bool_or(ld.weight > 0) as receives,
+           sum(case when ld.negative then -ld.part else ld.part end)::bigint as minor
+      from landed ld
+     group by ld.line_id, ld.kind, ld.rid
   )
   select dc.id, dc.purchase_id, dc.dated, dc.currency, dc.cost,
          row_number() over (partition by dc.id order by s.kind, s.rid) = 1,
          dc.outcome, r.id, r.rule_id, r.revision, r.basis,
-         (select count(*) from jsonb_array_elements(r.weights) w where (w ->> 'weight')::bigint > 0)::integer,
+         (count(*) filter (where s.receives) over (partition by dc.id))::integer,
          (select coalesce(sum((w ->> 'weight')::bigint), 0) from jsonb_array_elements(r.weights) w)::bigint,
          coalesce(s.kind, case dc.outcome when 'placed' then dc.place_kind when 'site' then 'site' end),
          coalesce(s.rid, case dc.outcome when 'placed' then dc.place_id::text

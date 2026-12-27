@@ -1694,6 +1694,18 @@
   "@allocationLinePlaced": {
     "description": "#5208 cost allocation lines"
   },
+  "allocationLineRuleOnSite": "{basis}, revision {revision}; stays on the site, which has no room",
+  "@allocationLineRuleOnSite": {
+    "description": "A part a rule left on a site without rooms, in the lines behind the amounts",
+    "placeholders": {
+      "basis": {
+        "type": "String"
+      },
+      "revision": {
+        "type": "String"
+      }
+    }
+  },
   "allocationLinesButton": "Lines behind the amounts",
   "@allocationLinesButton": {
     "description": "#5208 cost allocation lines"
@@ -1782,6 +1794,10 @@
   "allocationRuleSaveFailed": "The rule was not saved. It may have changed meanwhile: reopen it and try again.",
   "@allocationRuleSaveFailed": {
     "description": "#2582 cost allocation"
+  },
+  "allocationRuleSiteShare": "Its share goes to the rooms of the site in equal parts. While the site has no room, it stays on the site.",
+  "@allocationRuleSiteShare": {
+    "description": "Under the weight of a site in a cost allocation rule"
   },
   "allocationRuleSummary": "{basis} · from {from} · revision {revision}",
   "@allocationRuleSummary": {
@@ -43325,6 +43341,51 @@
   "leaseRefused": "It was not saved. Check the lessor, the dates and that the lease is not already terminated.",
   "@leaseRefused": {
     "description": "#2569 premises lease"
+  },
+  "leaseRentSpreadConflict": "Two rules claim the rent, so neither spreads it",
+  "@leaseRentSpreadConflict": {
+    "description": "What the line about the rent of a lease says"
+  },
+  "leaseRentSpreadMixed": "The lines of the last rent bill are spread in different ways",
+  "@leaseRentSpreadMixed": {
+    "description": "What the line about the rent of a lease says"
+  },
+  "leaseRentSpreadNoBill": "No approved bill is linked to the rent yet",
+  "@leaseRentSpreadNoBill": {
+    "description": "What the line about the rent of a lease says"
+  },
+  "leaseRentSpreadNone": "The rent is not spread: no rule covers it",
+  "@leaseRentSpreadNone": {
+    "description": "What the line about the rent of a lease says"
+  },
+  "leaseRentSpreadPlaced": "It stands on the place its bill names",
+  "@leaseRentSpreadPlaced": {
+    "description": "What the line about the rent of a lease says"
+  },
+  "leaseRentSpreadRule": "By the rule “{basis}”",
+  "@leaseRentSpreadRule": {
+    "description": "The rule that spreads the rent; basis is what the rule says it goes by",
+    "placeholders": {
+      "basis": {
+        "type": "String"
+      }
+    }
+  },
+  "leaseRentSpreadRuleUnread": "The rule could not be read. Try again.",
+  "@leaseRentSpreadRuleUnread": {
+    "description": "What the line about the rent of a lease says"
+  },
+  "leaseRentSpreadSite": "It stands on the site its bill names",
+  "@leaseRentSpreadSite": {
+    "description": "What the line about the rent of a lease says"
+  },
+  "leaseRentSpreadTitle": "How the rent is spread",
+  "@leaseRentSpreadTitle": {
+    "description": "Title of the line on a lease that says what spreads its rent"
+  },
+  "leaseRentSpreadUnknown": "This version of the app cannot show how the rent is spread",
+  "@leaseRentSpreadUnknown": {
+    "description": "What the line about the rent of a lease says"
   },
   "leaseRuns": "The lease is running.",
   "@leaseRuns": {

@@ -573,6 +573,7 @@
   "allocationLineByRule": "{basis}, révision {revision}",
   "allocationLineOnSite": "La ligne nomme le site et aucune règle ne la répartit",
   "allocationLinePlaced": "La ligne nomme ce lieu",
+  "allocationLineRuleOnSite": "{basis}, révision {revision} ; reste sur le site, qui n’a pas de salle",
   "allocationLinesButton": "Lignes derrière les montants",
   "allocationLinesEmpty": "Aucun montant ces mois-ci.",
   "allocationLinesTitle": "Les lignes de coût derrière chaque montant",
@@ -592,6 +593,7 @@
   "allocationRuleRetireBody": "À partir de ce mois, la règle ne répartit plus rien. Les mois précédents la gardent.",
   "allocationRuleRetired": "arrêtée",
   "allocationRuleSaveFailed": "La règle n'a pas été enregistrée. Elle a peut-être changé entre-temps : rouvrez-la et réessayez.",
+  "allocationRuleSiteShare": "Sa part va aux salles du site à parts égales. Tant que le site n’a pas de salle, elle reste sur le site.",
   "allocationRuleSummary": "{basis} · depuis le {from} · révision {revision}",
   "allocationRuleWeights": "Poids (nombres entiers ; vide ou 0 : aucune part)",
   "allocationRulesButton": "Règles de répartition",
@@ -17491,6 +17493,51 @@
   "leaseRefused": "Non enregistré. Vérifiez le bailleur, les dates et que le bail n’est pas déjà résilié.",
   "@leaseRefused": {
     "description": "#2569 premises lease"
+  },
+  "leaseRentSpreadConflict": "Deux règles visent le loyer, aucune ne le répartit donc",
+  "@leaseRentSpreadConflict": {
+    "description": "What the line about the rent of a lease says"
+  },
+  "leaseRentSpreadMixed": "Les lignes de la dernière facture de loyer sont réparties de façons différentes",
+  "@leaseRentSpreadMixed": {
+    "description": "What the line about the rent of a lease says"
+  },
+  "leaseRentSpreadNoBill": "Aucune facture approuvée n’est encore liée au loyer",
+  "@leaseRentSpreadNoBill": {
+    "description": "What the line about the rent of a lease says"
+  },
+  "leaseRentSpreadNone": "Le loyer n’est pas réparti : aucune règle ne le couvre",
+  "@leaseRentSpreadNone": {
+    "description": "What the line about the rent of a lease says"
+  },
+  "leaseRentSpreadPlaced": "Il est porté par le lieu que nomme sa facture",
+  "@leaseRentSpreadPlaced": {
+    "description": "What the line about the rent of a lease says"
+  },
+  "leaseRentSpreadRule": "Selon la règle « {basis} »",
+  "@leaseRentSpreadRule": {
+    "description": "The rule that spreads the rent; basis is what the rule says it goes by",
+    "placeholders": {
+      "basis": {
+        "type": "String"
+      }
+    }
+  },
+  "leaseRentSpreadRuleUnread": "La règle n’a pas pu être lue. Réessayez.",
+  "@leaseRentSpreadRuleUnread": {
+    "description": "What the line about the rent of a lease says"
+  },
+  "leaseRentSpreadSite": "Il est porté par le site que nomme sa facture",
+  "@leaseRentSpreadSite": {
+    "description": "What the line about the rent of a lease says"
+  },
+  "leaseRentSpreadTitle": "Répartition du loyer",
+  "@leaseRentSpreadTitle": {
+    "description": "Title of the line on a lease that says what spreads its rent"
+  },
+  "leaseRentSpreadUnknown": "Cette version de l’application ne sait pas montrer la répartition du loyer",
+  "@leaseRentSpreadUnknown": {
+    "description": "What the line about the rent of a lease says"
   },
   "leaseRuns": "Le bail est en cours.",
   "leaseSaved": "Enregistré",

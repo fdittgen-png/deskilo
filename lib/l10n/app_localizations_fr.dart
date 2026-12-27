@@ -1279,6 +1279,11 @@ class AppLocalizationsFr extends AppLocalizations {
   String get allocationLinePlaced => 'La ligne nomme ce lieu';
 
   @override
+  String allocationLineRuleOnSite(String basis, String revision) {
+    return '$basis, révision $revision ; reste sur le site, qui n’a pas de salle';
+  }
+
+  @override
   String get allocationLinesButton => 'Lignes derrière les montants';
 
   @override
@@ -1349,6 +1354,10 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get allocationRuleSaveFailed =>
       'La règle n\'a pas été enregistrée. Elle a peut-être changé entre-temps : rouvrez-la et réessayez.';
+
+  @override
+  String get allocationRuleSiteShare =>
+      'Sa part va aux salles du site à parts égales. Tant que le site n’a pas de salle, elle reste sur le site.';
 
   @override
   String allocationRuleSummary(String basis, String from, String revision) {
@@ -32771,6 +32780,46 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get leaseRefused =>
       'Non enregistré. Vérifiez le bailleur, les dates et que le bail n’est pas déjà résilié.';
+
+  @override
+  String get leaseRentSpreadConflict =>
+      'Deux règles visent le loyer, aucune ne le répartit donc';
+
+  @override
+  String get leaseRentSpreadMixed =>
+      'Les lignes de la dernière facture de loyer sont réparties de façons différentes';
+
+  @override
+  String get leaseRentSpreadNoBill =>
+      'Aucune facture approuvée n’est encore liée au loyer';
+
+  @override
+  String get leaseRentSpreadNone =>
+      'Le loyer n’est pas réparti : aucune règle ne le couvre';
+
+  @override
+  String get leaseRentSpreadPlaced =>
+      'Il est porté par le lieu que nomme sa facture';
+
+  @override
+  String leaseRentSpreadRule(String basis) {
+    return 'Selon la règle « $basis »';
+  }
+
+  @override
+  String get leaseRentSpreadRuleUnread =>
+      'La règle n’a pas pu être lue. Réessayez.';
+
+  @override
+  String get leaseRentSpreadSite =>
+      'Il est porté par le site que nomme sa facture';
+
+  @override
+  String get leaseRentSpreadTitle => 'Répartition du loyer';
+
+  @override
+  String get leaseRentSpreadUnknown =>
+      'Cette version de l’application ne sait pas montrer la répartition du loyer';
 
   @override
   String get leaseRuns => 'Le bail est en cours.';

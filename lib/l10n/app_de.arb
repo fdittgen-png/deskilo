@@ -573,6 +573,7 @@
   "allocationLineByRule": "{basis}, Fassung {revision}",
   "allocationLineOnSite": "Die Zeile nennt den Standort und keine Regel verteilt sie",
   "allocationLinePlaced": "Die Zeile nennt diesen Ort",
+  "allocationLineRuleOnSite": "{basis}, Fassung {revision}; bleibt beim Standort, der keinen Raum hat",
   "allocationLinesButton": "Zeilen hinter den Beträgen",
   "allocationLinesEmpty": "Kein Betrag in diesen Monaten.",
   "allocationLinesTitle": "Die Kostenzeilen hinter jedem Betrag",
@@ -592,6 +593,7 @@
   "allocationRuleRetireBody": "Ab diesem Monat verteilt die Regel nichts mehr. Frühere Monate behalten sie.",
   "allocationRuleRetired": "beendet",
   "allocationRuleSaveFailed": "Die Regel wurde nicht gespeichert. Vielleicht wurde sie inzwischen geändert: öffnen Sie sie erneut und versuchen Sie es noch einmal.",
+  "allocationRuleSiteShare": "Der Anteil geht zu gleichen Teilen an die Räume des Standorts. Solange der Standort keinen Raum hat, bleibt er beim Standort.",
   "allocationRuleSummary": "{basis} · ab {from} · Fassung {revision}",
   "allocationRuleWeights": "Gewichte (ganze Zahlen; leer oder 0: kein Anteil)",
   "allocationRulesButton": "Verteilungsregeln",
@@ -17491,6 +17493,51 @@
   "leaseRefused": "Nicht gespeichert. Prüfen Sie Vermieter und Daten und dass der Vertrag nicht schon beendet ist.",
   "@leaseRefused": {
     "description": "#2569 premises lease"
+  },
+  "leaseRentSpreadConflict": "Zwei Regeln beanspruchen die Miete, daher verteilt sie keine",
+  "@leaseRentSpreadConflict": {
+    "description": "What the line about the rent of a lease says"
+  },
+  "leaseRentSpreadMixed": "Die Zeilen der letzten Mietrechnung werden unterschiedlich verteilt",
+  "@leaseRentSpreadMixed": {
+    "description": "What the line about the rent of a lease says"
+  },
+  "leaseRentSpreadNoBill": "Mit der Miete ist noch keine genehmigte Rechnung verknüpft",
+  "@leaseRentSpreadNoBill": {
+    "description": "What the line about the rent of a lease says"
+  },
+  "leaseRentSpreadNone": "Die Miete wird nicht verteilt: Keine Regel erfasst sie",
+  "@leaseRentSpreadNone": {
+    "description": "What the line about the rent of a lease says"
+  },
+  "leaseRentSpreadPlaced": "Sie steht auf dem Platz, den die Rechnung nennt",
+  "@leaseRentSpreadPlaced": {
+    "description": "What the line about the rent of a lease says"
+  },
+  "leaseRentSpreadRule": "Nach der Regel „{basis}“",
+  "@leaseRentSpreadRule": {
+    "description": "The rule that spreads the rent; basis is what the rule says it goes by",
+    "placeholders": {
+      "basis": {
+        "type": "String"
+      }
+    }
+  },
+  "leaseRentSpreadRuleUnread": "Die Regel konnte nicht gelesen werden. Versuchen Sie es erneut.",
+  "@leaseRentSpreadRuleUnread": {
+    "description": "What the line about the rent of a lease says"
+  },
+  "leaseRentSpreadSite": "Sie steht auf dem Standort, den die Rechnung nennt",
+  "@leaseRentSpreadSite": {
+    "description": "What the line about the rent of a lease says"
+  },
+  "leaseRentSpreadTitle": "Verteilung der Miete",
+  "@leaseRentSpreadTitle": {
+    "description": "Title of the line on a lease that says what spreads its rent"
+  },
+  "leaseRentSpreadUnknown": "Diese Version der App kann die Verteilung der Miete nicht zeigen",
+  "@leaseRentSpreadUnknown": {
+    "description": "What the line about the rent of a lease says"
   },
   "leaseRuns": "Der Mietvertrag läuft.",
   "leaseSaved": "Gespeichert",

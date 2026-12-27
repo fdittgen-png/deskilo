@@ -573,6 +573,7 @@
   "allocationLineByRule": "{basis}, revisión {revision}",
   "allocationLineOnSite": "La línea nombra la sede y ninguna regla la reparte",
   "allocationLinePlaced": "La línea nombra este lugar",
+  "allocationLineRuleOnSite": "{basis}, revisión {revision}; se queda en la sede, que no tiene ninguna sala",
   "allocationLinesButton": "Líneas detrás de los importes",
   "allocationLinesEmpty": "Ningún importe en estos meses.",
   "allocationLinesTitle": "Las líneas de coste detrás de cada importe",
@@ -592,6 +593,7 @@
   "allocationRuleRetireBody": "Desde este mes la regla no reparte nada. Los meses anteriores la conservan.",
   "allocationRuleRetired": "detenida",
   "allocationRuleSaveFailed": "La regla no se guardó. Puede que haya cambiado entretanto: vuelva a abrirla e inténtelo de nuevo.",
+  "allocationRuleSiteShare": "Su parte va a las salas de la sede a partes iguales. Mientras la sede no tenga ninguna sala, se queda en la sede.",
   "allocationRuleSummary": "{basis} · desde el {from} · revisión {revision}",
   "allocationRuleWeights": "Pesos (números enteros; vacío o 0: sin parte)",
   "allocationRulesButton": "Reglas de reparto",
@@ -17491,6 +17493,51 @@
   "leaseRefused": "No se guardó. Compruebe el arrendador, las fechas y que el contrato no esté ya terminado.",
   "@leaseRefused": {
     "description": "#2569 premises lease"
+  },
+  "leaseRentSpreadConflict": "Dos reglas reclaman el alquiler, así que ninguna lo reparte",
+  "@leaseRentSpreadConflict": {
+    "description": "What the line about the rent of a lease says"
+  },
+  "leaseRentSpreadMixed": "Las líneas de la última factura del alquiler se reparten de formas distintas",
+  "@leaseRentSpreadMixed": {
+    "description": "What the line about the rent of a lease says"
+  },
+  "leaseRentSpreadNoBill": "Todavía no hay ninguna factura aprobada vinculada al alquiler",
+  "@leaseRentSpreadNoBill": {
+    "description": "What the line about the rent of a lease says"
+  },
+  "leaseRentSpreadNone": "El alquiler no se reparte: ninguna regla lo cubre",
+  "@leaseRentSpreadNone": {
+    "description": "What the line about the rent of a lease says"
+  },
+  "leaseRentSpreadPlaced": "Está en el lugar que nombra su factura",
+  "@leaseRentSpreadPlaced": {
+    "description": "What the line about the rent of a lease says"
+  },
+  "leaseRentSpreadRule": "Según la regla «{basis}»",
+  "@leaseRentSpreadRule": {
+    "description": "The rule that spreads the rent; basis is what the rule says it goes by",
+    "placeholders": {
+      "basis": {
+        "type": "String"
+      }
+    }
+  },
+  "leaseRentSpreadRuleUnread": "No se pudo leer la regla. Inténtelo de nuevo.",
+  "@leaseRentSpreadRuleUnread": {
+    "description": "What the line about the rent of a lease says"
+  },
+  "leaseRentSpreadSite": "Está en la sede que nombra su factura",
+  "@leaseRentSpreadSite": {
+    "description": "What the line about the rent of a lease says"
+  },
+  "leaseRentSpreadTitle": "Reparto del alquiler",
+  "@leaseRentSpreadTitle": {
+    "description": "Title of the line on a lease that says what spreads its rent"
+  },
+  "leaseRentSpreadUnknown": "Esta versión de la aplicación no puede mostrar el reparto del alquiler",
+  "@leaseRentSpreadUnknown": {
+    "description": "What the line about the rent of a lease says"
   },
   "leaseRuns": "El contrato está en vigor.",
   "leaseSaved": "Guardado",

@@ -300,6 +300,14 @@ class FakePremisesLeaseRepository implements PremisesLeaseRepository {
     );
   }
 
+  /// The amounts of the lease [leaseId] that are its rent, by their id.
+  Future<Set<String>> rentTerms(String workspaceId, String leaseId) async => {
+    for (final l in await fetchLeases(workspaceId))
+      if (l.id == leaseId)
+        for (final t in l.terms)
+          if (t.kind == LeaseTermKind.rent) t.id,
+  };
+
   @override
   Future<List<PremisesLease>> fetchLeases(String workspaceId) async => [
     for (final l in leases)
