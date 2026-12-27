@@ -550,10 +550,15 @@ begin
      where m.workspace_id = p_workspace_id and char_length(btrim(coalesce(v, ''))) >= 4) into v_needles;
   -- as patterns: the letters around it end the word; the accented ones are named, because not every database knows them
   v_needles := array(select '(^|[^[:alnum:]À-ɏ])' || regexp_replace(n, '([^[:alnum:]\sÀ-ɏ])', '\\\1', 'g') || '($|[^[:alnum:]À-ɏ])' from unnest(v_needles) n);
-  for v_r in select s.value->>'entity' as entity, s.value->>'table' as tab, f.key as field, f.value #>> '{}' as txt
+  -- each text as it is written, never the JSON around it: there a line break is a letter, and hides the word after it
+  for v_r in select s.value->>'entity' as entity, s.value->>'table' as tab, f.key as field, x.txt
                from jsonb_array_elements(public.configuration_row_spec()) s,
-                    jsonb_array_elements(coalesce(p_config->'tables'->(s.value->>'table'), '[]'::jsonb)) r, jsonb_each(r.value) f
-              where jsonb_typeof(f.value) in ('string', 'object') and f.key not in ('row_key', 'activity', 'service')
+                    jsonb_array_elements(coalesce(p_config->'tables'->(s.value->>'table'), '[]'::jsonb)) r, jsonb_each(r.value) f,
+                    lateral (select v.value #>> '{}' from jsonb_path_query(f.value, 'strict $.**') v(value) where jsonb_typeof(v.value) = 'string'
+                             union all
+                             select k from jsonb_path_query(f.value, 'strict $.**') o(value),
+                                    jsonb_object_keys(case when jsonb_typeof(o.value) = 'object' then o.value else '{}'::jsonb end) k) x(txt)
+              where f.key not in ('row_key', 'activity', 'service', 'activities', 'rooms')
              union all
              select 'the configuration', 'template', t.key, t.value from jsonb_each_text(coalesce(p_config->'template', '{}'::jsonb)) t loop
     v_low := lower(v_r.txt);

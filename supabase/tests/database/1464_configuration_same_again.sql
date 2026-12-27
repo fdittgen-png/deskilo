@@ -2,7 +2,7 @@
 -- A configuration that is brought in twice, by hand, empty or from the test side of a business: every arriving row has
 -- its own local row, the preview says what the import does, and nothing is switched on, written or named that must not be.
 begin;
-select plan(24);
+select plan(32);
 
 create or replace function pg_temp.id(p text) returns uuid language sql as $$ select current_setting('deskilo.same.' || p)::uuid $$;
 -- the caller from here on, without a change of the database role
@@ -118,6 +118,22 @@ select throws_ok($q$select pg_temp.save('A plain one', '')$q$, 'DKG11', null, 'a
 do $$ begin perform pg_temp.says(''); end $$;
 select throws_ok($q$select pg_temp.save('Classes of Odile Vann', '')$q$, 'DKG11', null, 'in the name of the configuration');
 select throws_ok($q$select pg_temp.save('A plain one', 'write to hello@example.org')$q$, 'DKG11', null, 'and an address in its description');
+
+-- every text is read as it is written, also inside an object, a list and the name of a field
+do $$ begin
+  insert into public.session_practitioners (workspace_id, display_name) values (pg_temp.id('a'), 'J. (Jo) Berg'), (pg_temp.id('a'), 'Kim [K');
+end $$;
+create or replace function pg_temp.check_text(p_table text, p_field text, p_value jsonb) returns void language sql as $$
+  select public.configuration_text_check(pg_temp.id('a'), jsonb_build_object('tables', jsonb_build_object(p_table, jsonb_build_array(jsonb_build_object(p_field, p_value))))) $$;
+select throws_ok(format('select pg_temp.check_text(%L, %L, %L)', x.tab, x.field, x.val), 'DKG11', null, format('a name is found %s', x.says))
+  from (values ('service_categories', 'words', '{"class": "Our evening\nAnna"}', 'after a line break in the words of an activity'),
+               ('session_entitlement_products', 'covers', '{"notes": ["one", "two\nAnna"]}', 'after a line break in a list'),
+               ('session_entitlement_products', 'covers', '["with Anna"]', 'in a list of its own'),
+               ('service_categories', 'words', '{"\tAnna": "x"}', 'in the name of a field'),
+               ('services', 'description', '"by J. (Jo) Berg."', 'with a dot and brackets in it'),
+               ('services', 'description', '"ask Kim [K"', 'with an open bracket in it')) x(tab, field, val, says);
+select lives_ok($q$select pg_temp.check_text('services', 'description', '"by JX Jo Berg"')$q$, 'a dot and a bracket of a name stand for themselves');
+select lives_ok($q$select pg_temp.check_text('service_categories', 'rooms', '["r0123456789012345678901234567890a"]')$q$, 'the key of a row is no telephone number');
 
 select * from finish();
 rollback;
