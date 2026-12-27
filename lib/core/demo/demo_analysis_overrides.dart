@@ -18,7 +18,9 @@ import '../../features/workspace/providers/kpi_providers.dart';
 import '../../features/workspace/providers/overview_kpi_providers.dart';
 import '../../features/workspace/providers/session_rows_providers.dart';
 import '../../features/workspace/providers/workspace_providers.dart';
+import '../time/workspace_calendar.dart' show workspaceLocationOf;
 import 'data/asset_valuation_repository.dart';
+import 'data/demo_class_week.dart' show demoClassesOf;
 import 'data/demo_cost_allocation_repository.dart';
 import 'data/demo_cost_kpi_repository.dart';
 import 'data/demo_overview_kpi_repository.dart';
@@ -28,16 +30,20 @@ import 'data/demo_session_fees.dart' show demoClassFeesOf;
 import 'data/demo_session_kpi.dart';
 import 'data/demo_session_sales.dart';
 import 'data/demo_sessions.dart' show demoCountedClassesOf, demoSightOf;
+import 'data/demo_site_figures.dart';
+import 'data/kpi_repositories.dart' show DemoCapacityKpiRepository;
 import 'data/lease_commitment_repository.dart';
 import 'data/premises_lease_repository.dart';
 import 'data/purchase_repository.dart';
 import 'data/room_rental_repository.dart';
 import 'data/workspace_asset_repository.dart';
-import 'demo_city_commerce_overrides.dart' show demoOpenPayables, demoOpenQuotes, demoOpenReceivables;
+import 'demo_city_commerce_overrides.dart'
+    show demoOpenPayables, demoOpenQuotes, demoOpenReceivables, demoSalesFiguresOf;
 import 'demo_fixture.dart';
 import 'demo_space_pick.dart';
+import 'demo_space_rentals.dart' show demoRentalCharges;
 import 'demo_space_stores.dart';
-import 'routing/demo_space_stock_ports.dart' show demoGoodsToReorder;
+import 'routing/demo_space_stock_ports.dart' show demoGoodsToReorder, demoStockWorthOf;
 import 'routing/demo_space_till_ports.dart' show demoCounterSales;
 import 'seed/demo_course_features.dart'
     show deskCustomersPortProvider, sessionAnalysisPortProvider, sessionBookingPortProvider;
@@ -125,12 +131,56 @@ List<Override> _analysisOverrides(
     // what the classes brought in, from the business's own invoices and payments, and the rows behind every figure
     sessionSalesReaderProvider.overrideWith((ref) => _moneyOf(ref, fixture, timezoneOf).sales),
     sessionRowsRepositoryProvider.overrideWith((ref) => _moneyOf(ref, fixture, timezoneOf)),
+    _siteFiguresOverride(fixture, timezoneOf),
     // the lists behind the figures on classes, over the same stores as the figures
     sessionAnalysisPortProvider.overrideWith(
       (ref) => _analysisOf(ref, fixture.spaceMoney.at(demoOpenSpace(ref)).clock, timezoneOf),
     ),
   ];
 }
+
+/// The figures of the sites side by side of the Demo's open space, over the stores the figures of the business are read from,
+/// for whoever looks at that moment.
+Override _siteFiguresOverride(
+  DemoFixture fixture,
+  String Function(String) timezoneOf,
+) => demoSiteFiguresOverride((ref) {
+  final key = demoOpenSpace(ref);
+  final space = fixture.space(key);
+  final keepsStock = key == DemoSpaceKey.home || key == DemoSpaceKey.shop;
+  final stock = demoStockWorthOf(ref, reads: keepsStock);
+  return (
+    plan: space.floorPlan,
+    sites: () => [
+      for (final s in space.workspaces.sitesOf(key.id)) (id: s.id, name: s.name, isDefault: s.isDefault),
+    ],
+    sales: demoSalesFiguresOf(ref),
+    bookings: () => [
+      for (final b in fixture.spaceReservations.at(key).reservations)
+        (
+          memberId: b.memberId,
+          startsAt: b.startsAt,
+          place: _placeOf({'seat': b.seatId, 'desk': b.deskId, 'office': b.officeId, 'level': b.levelId}),
+        ),
+    ],
+    rentals: demoRentalCharges(fixture, key),
+    classes: _moneyOf(ref, fixture, timezoneOf),
+    rooms: () async => {
+      for (final r in await demoClassesOf(space.money).rooms())
+        r.name: r.place == null ? null : (kind: r.place!.kind, id: r.place!.id),
+    },
+    costs: ref.watch(costAllocationRepositoryProvider) as DemoCostAllocationRepository,
+    hours: ref.watch(kpiRepositoryProvider) as DemoCapacityKpiRepository,
+    stock: stock.worth,
+    stores: () => stock.stands(key.id),
+    zone: workspaceLocationOf(timezoneOf(key.id)),
+    now: fixture.spaceMoney.at(key).clock,
+  );
+});
+
+/// The first place of [ids], a place's id by its kind, that is named; null when none is.
+DemoPlaceAt? _placeOf(Map<String, String?> ids) =>
+    [for (final MapEntry(key: kind, value: id) in ids.entries) if (id != null) (kind: kind, id: id)].firstOrNull;
 
 /// The classes and the money of the Demo's open space, asked with the rights the person has at that moment.
 DemoSessionMoney _moneyOf(Ref ref, DemoFixture fixture, String Function(String) timezoneOf) {

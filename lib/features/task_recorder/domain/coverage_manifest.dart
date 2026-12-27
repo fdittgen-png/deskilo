@@ -336,6 +336,7 @@ const List<RouteCoverage> routeCoverage = [
   RouteCoverage('/validation', CoverageStatus.recorded, title: 'validationTitle'),
   RouteCoverage('/availability', CoverageStatus.planned, owner: '#1884', title: 'availabilityTitle'), RouteCoverage('/opening-days', CoverageStatus.planned, owner: '#1884', title: 'availabilityClosureDays'),
   RouteCoverage('/bi', CoverageStatus.planned, owner: '#1884', title: 'biTitle'),
+  RouteCoverage('/site-figures', CoverageStatus.planned, owner: '#1884', title: 'siteFiguresTitle'),
   RouteCoverage('/bi/classes', CoverageStatus.planned, owner: '#1884', title: 'classesAheadTitle'),
   RouteCoverage('/bi/passes', CoverageStatus.planned, owner: '#1884', title: 'overviewPassesEnding'),
   RouteCoverage('/bi/report/:id', CoverageStatus.planned, owner: '#1884', record: RecordKind.report),

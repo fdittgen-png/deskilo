@@ -171,6 +171,23 @@ List<Override> demoStockTraceOverrides(
   ),
 ];
 
+/// What the goods of the open business are worth by storage place, null unless it [reads] a stock of its own, and where each
+/// of its storage places stands, by its id.
+({DemoStockTrace? worth, Future<Map<String, ({String kind, String id})?>> Function(String workspaceId) stands})
+demoStockWorthOf(Ref ref, {required bool reads}) {
+  final config = ref.watch(stockConfigCommandsProvider);
+  return (
+    worth: reads ? ref.watch(stockTraceReaderProvider) as DemoStockTrace : null,
+    stands: (workspaceId) async => {
+      for (final s in await config.places(workspaceId))
+        s.id: switch (s.standing?.place) {
+          final at? => (kind: at.kind, id: at.id),
+          null => null,
+        },
+    },
+  );
+}
+
 /// How many goods of [workspaceId] stand on its page of what to order again.
 Future<int> demoGoodsToReorder(Ref ref, String workspaceId) async =>
     (await ref.read(stockReorderProvider).low(workspaceId)).length;

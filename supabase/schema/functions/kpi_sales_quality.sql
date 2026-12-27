@@ -46,24 +46,10 @@ begin
 
   -- Every sales line of the invoices of the months, net and gross.
   select coalesce(jsonb_agg(jsonb_build_object(
-           'invoice_id', i.id, 'period', i.period,
-           'currency', upper(coalesce(i.currency, v_currency)),
-           'kind', coalesce(nullif(l ->> 'kind', ''), 'other'),
-           'label', btrim(coalesce(l ->> 'label', '')),
-           'gross', (l ->> 'amount_cents')::bigint,
-           -- A line without its net is split by its own rate; an explicit 0
-           -- is a rate, a missing or unreadable one leaves the net unknown.
-           'net', coalesce((l ->> 'net_cents')::bigint,
-                           case when (l ->> 'vat_percent') ~ '^[0-9]+(\.[0-9]+)?$'
-                                then public.vat_split_net((l ->> 'amount_cents')::bigint,
-                                                          (l ->> 'vat_percent')::numeric) end))), '[]'::jsonb)
+           'invoice_id', s.invoice_id, 'period', s.period, 'currency', s.currency, 'kind', s.kind,
+           'label', s.label, 'gross', s.gross, 'net', s.net)), '[]'::jsonb)
     into v_lines
-    from public.invoices i
-    cross join lateral jsonb_array_elements(case when jsonb_typeof(i.lines) = 'array'
-                                                 then i.lines else '[]'::jsonb end) l
-   where i.workspace_id = p_workspace_id and i.voided_at is null
-     and i.kind <> 'settlement' and i.period between p_from and p_to
-     and coalesce(l ->> 'kind', '') not in ('payment', 'expense', 'settled_invoice');
+    from public.kpi_sales_lines(p_workspace_id, p_from, p_to) s;
 
   v_mixed := exists (
     select 1 from public.invoices i

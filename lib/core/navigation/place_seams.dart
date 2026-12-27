@@ -88,5 +88,8 @@ final placeUseAddsProvider = Provider<List<PlaceUseAdd>>((ref) => const []);
 /// What this person may read of what comes next in a place.
 final placeNextSourcesProvider = Provider<List<PlaceNextSource>>((ref) => const []);
 
+/// Whether the page of the figures of the sites is open to this person now; the page of a site leads there.
+final siteFiguresWayProvider = Provider<bool>((ref) => false, name: 'siteFiguresWayProvider');
+
 /// Why a floor could not come to another site, in words, from the error of the server; null when that was not the reason.
 final floorMoveRefusalProvider = Provider<String? Function(BuildContext context, Object error)>((ref) => (_, _) => null);

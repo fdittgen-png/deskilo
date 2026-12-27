@@ -12,6 +12,7 @@ import 'package:deskilo/app/shell/desk_breadcrumb.dart';
 import 'package:deskilo/app/shell/desk_rail.dart';
 import 'package:deskilo/app/shell/shell_drawer.dart';
 import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
+import 'package:deskilo/features/workspace/providers/site_figures_providers.dart';
 import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
 import 'package:deskilo/l10n/app_localizations_en.dart';
 import 'package:flutter/material.dart';
@@ -58,6 +59,8 @@ Future<GoRouter> _pump(WidgetTester tester, Size size) async {
           ),
         ),
         enabledFeaturesSyncProvider.overrideWithValue(features),
+        // the business has more than one site, so the menu lists the page that compares them
+        siteFiguresShownProvider.overrideWithValue(true),
         webShellProvider.overrideWithValue(true),
       ],
       child: const DeskiloApp(),

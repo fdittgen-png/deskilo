@@ -64129,6 +64129,146 @@ class AppLocalizationsEn extends AppLocalizations {
   String get siteExemptionReason => 'VAT exemption mention (this entity)';
 
   @override
+  String get siteFiguresBookingsHelp =>
+      'Invoiced for bookings, without tax, by the month of the invoice.';
+
+  @override
+  String get siteFiguresClasses => 'Classes';
+
+  @override
+  String get siteFiguresClassesHelp =>
+      'What the classes held were worth, with tax, by the day of the class.';
+
+  @override
+  String get siteFiguresCompare => 'Compare the sites';
+
+  @override
+  String get siteFiguresCosts => 'Costs';
+
+  @override
+  String get siteFiguresCostsHelp =>
+      'What the business pays, as in the cost figures, by the day of the document.';
+
+  @override
+  String siteFiguresDeleted(String name) {
+    return '$name (deleted)';
+  }
+
+  @override
+  String get siteFiguresDeletedUnnamed => 'A deleted site';
+
+  @override
+  String get siteFiguresEmpty =>
+      'Nothing was invoiced, spent or booked at any site in this period.';
+
+  @override
+  String get siteFiguresFixClasses => 'Give the class rooms their place';
+
+  @override
+  String get siteFiguresFixCosts => 'Add a cost rule';
+
+  @override
+  String get siteFiguresFixGoods => 'Say where the storage places stand';
+
+  @override
+  String get siteFiguresGoods => 'Goods today';
+
+  @override
+  String get siteFiguresGoodsHelp =>
+      'What the goods in stock cost, as of today and not of the period.';
+
+  @override
+  String get siteFiguresHours => 'Hours used';
+
+  @override
+  String siteFiguresHoursAmount(String hours) {
+    return '$hours h';
+  }
+
+  @override
+  String get siteFiguresHoursHelp =>
+      'Hours seats were booked within the opening hours.';
+
+  @override
+  String get siteFiguresMeaning => 'What the figures count';
+
+  @override
+  String get siteFiguresNoSiteBookings =>
+      'invoice lines that sum up a month in which somebody booked at more than one site, or a booking without a place. Nobody can say which site they belong to.';
+
+  @override
+  String get siteFiguresNoSiteClasses =>
+      'classes in a class room that names no place of the plan.';
+
+  @override
+  String get siteFiguresNoSiteCosts =>
+      'costs that name no place and that no rule spreads, or that two rules claim.';
+
+  @override
+  String get siteFiguresNoSiteGoods =>
+      'goods in a storage place that stands nowhere.';
+
+  @override
+  String get siteFiguresNoSiteHours => 'hours on a floor that was deleted.';
+
+  @override
+  String get siteFiguresNoSiteRentals =>
+      'rentals whose place is no longer known.';
+
+  @override
+  String get siteFiguresNoneOpen => 'No figure of the sites is open to you.';
+
+  @override
+  String get siteFiguresNotOver =>
+      'The period is still running; the figures can change.';
+
+  @override
+  String get siteFiguresNotPlaced => 'Not placed';
+
+  @override
+  String siteFiguresNotPlacedMeaning(String figure, String why) {
+    return '$figure: $why';
+  }
+
+  @override
+  String get siteFiguresOneSite =>
+      'There is only one site, so there is nothing to compare.';
+
+  @override
+  String siteFiguresPartly(String figures) {
+    return 'Some amounts are missing in: $figures.';
+  }
+
+  @override
+  String get siteFiguresRentals => 'Rentals';
+
+  @override
+  String get siteFiguresRentalsHelp =>
+      'Places rented out, with tax, by the day the rental begins.';
+
+  @override
+  String get siteFiguresRoomHours => 'Room hours';
+
+  @override
+  String get siteFiguresRoomHoursHelp =>
+      'Hours rooms without a seat were booked within the opening hours.';
+
+  @override
+  String get siteFiguresSearchWords =>
+      'compare locations, which site earns more, revenue per site, costs per site, branches side by side';
+
+  @override
+  String get siteFiguresSum => 'Sum';
+
+  @override
+  String siteFiguresTakenOver(String day) {
+    return 'The sites of the floors are known day by day since $day. For the time before, each floor counts at the site it had on that day.';
+  }
+
+  @override
+  String get siteFiguresTitle => 'Sites side by side';
+
+  @override
   String get siteLegalId => 'Establishment registration (SIRET)';
 
   @override
