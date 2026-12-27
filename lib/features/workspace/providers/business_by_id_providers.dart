@@ -15,7 +15,7 @@ import 'workspace_schema_providers.dart';
 
 /// Where the members of the business of an id are read: on its own host while it is the open one, else on the installation
 /// the person is signed in to.
-final workspaceRepositoryOfProvider = Provider.autoDispose.family<WorkspaceRepository, String>((ref, id) {
+final _workspaceRepositoryOfProvider = Provider.autoDispose.family<WorkspaceRepository, String>((ref, id) {
   final host = ref.watch(selectedWorkspaceHostProvider);
   return ref.watch(host == null || host.workspaceId == id ? workspaceRepositoryProvider : workspaceListRepositoryProvider);
 }, name: 'workspaceRepositoryOfProvider');
@@ -42,7 +42,7 @@ final memberNamesOfProvider = FutureProvider.autoDispose.family<Map<String, Stri
   final open = ref.watch(currentWorkspaceProvider.select((read) => read.value?.id));
   if (open == id) return ref.watch(memberNamesProvider.future);
   final recording = ref.watch(recordingPrivacyProvider);
-  final repository = ref.watch(workspaceRepositoryOfProvider(id));
+  final repository = ref.watch(_workspaceRepositoryOfProvider(id));
   final features = ref.watch(enabledFeaturesOfProvider(id).future);
   final names = await repository.fetchMemberNames(id);
   if (!recording && !(await features).contains(WorkspaceFeature.recordingPrivacy)) return names;

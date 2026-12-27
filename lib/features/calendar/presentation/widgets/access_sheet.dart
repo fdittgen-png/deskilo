@@ -78,10 +78,9 @@ class _AccessSheet extends ConsumerWidget {
             // a rule without its people would read as if nobody could see anything: the names come first
             AsyncReadBody.part(
               value: names,
-              onRetry: () {
-                ref.invalidate(memberNamesProvider);
-                if (id != null) ref.invalidate(memberNamesOfProvider(id));
-              },
+              onRetry: () => ref
+                ..invalidate(memberNamesProvider)
+                ..invalidate(memberNamesOfProvider),
               data: (names) => AsyncReadBody.part(
                 value: features,
                 onRetry: () => ref
