@@ -12818,12 +12818,52 @@ class AppLocalizationsEn extends AppLocalizations {
   String get counterpartAddItem => 'Add to my items';
 
   @override
+  String get counterpartAgreedDraft =>
+      'You accepted this change. It stands in the draft of your sales order and counts once somebody confirms it.';
+
+  @override
+  String counterpartAgreedThere(String business) {
+    return '$business accepted your change and has still to confirm its order.';
+  }
+
+  @override
   String get counterpartAskChange => 'Ask for a change';
+
+  @override
+  String counterpartAskReason(String business, String reason) {
+    return '$business writes: $reason';
+  }
+
+  @override
+  String counterpartAskReasonOurs(String reason) {
+    return 'Your reason: $reason';
+  }
+
+  @override
+  String counterpartAskThemToCancel(String business) {
+    return 'Ask $business to cancel too';
+  }
+
+  @override
+  String counterpartAskedCancel(String business) {
+    return 'You cancelled yours and asked $business to do the same.';
+  }
+
+  @override
+  String counterpartAsksCancel(String business) {
+    return '$business cancelled its order and asks you to cancel yours.';
+  }
 
   @override
   String counterpartBeingChanged(String business) {
     return '$business is changing this. It comes again as a new version.';
   }
+
+  @override
+  String get counterpartCancelMine => 'Cancel my order too';
+
+  @override
+  String get counterpartCancelledDocument => 'Cancelled';
 
   @override
   String counterpartChangeOrder(String business) {
@@ -12836,8 +12876,62 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get counterpartDiffersBilled =>
+      'The two documents differ: a bill already charges the purchase order, so it did not take the change.';
+
+  @override
+  String get counterpartDiffersCancelled =>
+      'One of the two documents is cancelled, the other is not.';
+
+  @override
+  String get counterpartDiffersClosed =>
+      'The two documents differ: the purchase order is closed and takes no change any more.';
+
+  @override
+  String counterpartDiffersCurrency(String business) {
+    return 'The two documents are in different currencies. Settle this with $business.';
+  }
+
+  @override
+  String get counterpartDiffersDelivered =>
+      'The two documents differ: goods of the sales order have been delivered, so it stays.';
+
+  @override
+  String get counterpartDiffersInvoiced =>
+      'The two documents differ: the sales order is invoiced, so it stays.';
+
+  @override
+  String get counterpartDiffersPrice =>
+      'The two documents differ: a line of the sales order has no price in whole cents.';
+
+  @override
+  String get counterpartDiffersReceived =>
+      'The two documents differ: goods of the purchase order have arrived, so it did not take the change.';
+
+  @override
+  String get counterpartDiffersSending =>
+      'The two documents differ: an e-mail of the purchase order was on its way, so it did not take the change.';
+
+  @override
+  String get counterpartDiffersTerms => 'The two documents differ.';
+
+  @override
+  String get counterpartEmailUnderWay =>
+      'An e-mail of this order is still on its way. Wait until it has arrived or failed, then press again.';
+
+  @override
   String counterpartEnded(String business) {
     return 'The link with $business has ended. This document stays as it is.';
+  }
+
+  @override
+  String counterpartHeldBill(String line, String bill) {
+    return 'It is about line $line, on the bill $bill.';
+  }
+
+  @override
+  String counterpartHeldLine(String line) {
+    return 'It is about line $line.';
   }
 
   @override
@@ -12880,6 +12974,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String counterpartMadeFrom(String reference, String business) {
     return 'Made from $reference of $business.';
   }
+
+  @override
+  String get counterpartMine => 'My document';
 
   @override
   String counterpartNet(String amount) {
@@ -12927,6 +13024,9 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get counterpartPriceOpen => 'Price not stated yet';
+
+  @override
   String get counterpartProposalsTitle => 'Sent by linked businesses';
 
   @override
@@ -12946,7 +13046,28 @@ class AppLocalizationsEn extends AppLocalizations {
   String get counterpartReasonMissing => 'Write what should change.';
 
   @override
+  String counterpartReasonShown(String business) {
+    return '$business reads the reason you type here.';
+  }
+
+  @override
+  String get counterpartReasonWhy => 'Your reason';
+
+  @override
+  String counterpartReasonWhyHint(String business) {
+    return '$business reads your reason. Your order stays as it is.';
+  }
+
+  @override
+  String get counterpartReasonWhyMissing => 'Write a reason.';
+
+  @override
   String get counterpartRefused => 'This was not done. Nothing changed.';
+
+  @override
+  String counterpartRefusedOurs(String business, String reason) {
+    return '$business refused your last change: $reason';
+  }
 
   @override
   String counterpartReturned(String business) {
@@ -12984,6 +13105,9 @@ class AppLocalizationsEn extends AppLocalizations {
       'Choose the business this goes to. It reads the terms and answers in its own DesKilo. Nothing is typed twice.';
 
   @override
+  String get counterpartSendMine => 'Send mine';
+
+  @override
   String get counterpartSendNew => 'Send the new version';
 
   @override
@@ -12995,6 +13119,32 @@ class AppLocalizationsEn extends AppLocalizations {
   String counterpartSentBackByUs(String reason) {
     return 'Sent back: $reason';
   }
+
+  @override
+  String get counterpartSyncAgreed => 'Both documents say the same.';
+
+  @override
+  String counterpartSyncAsksUs(String business) {
+    return '$business asks for a change and waits for your answer.';
+  }
+
+  @override
+  String counterpartSyncWaits(String business) {
+    return 'Your change waits for the answer of $business.';
+  }
+
+  @override
+  String get counterpartTakeBuys => 'Your purchase order is changed at once.';
+
+  @override
+  String get counterpartTakeSells =>
+      'This makes a changed draft of your sales order. It counts once somebody confirms the draft.';
+
+  @override
+  String get counterpartTakeTheirs => 'Take theirs';
+
+  @override
+  String get counterpartTakenByItself => 'Taken over by itself.';
 
   @override
   String counterpartTitle(String business) {
@@ -13040,6 +13190,50 @@ class AppLocalizationsEn extends AppLocalizations {
   String counterpartWantedChanged(String now, String before) {
     return 'Wanted on $now, was $before';
   }
+
+  @override
+  String get counterpartWish => 'Ask for a change';
+
+  @override
+  String counterpartWishArrivedMore(String arrived) {
+    return 'Not less than what has arrived: $arrived.';
+  }
+
+  @override
+  String get counterpartWishDay => 'Wanted by';
+
+  @override
+  String counterpartWishHint(String business) {
+    return 'Your order stays as it is until $business confirms the change. The prices come from $business.';
+  }
+
+  @override
+  String get counterpartWishKeep => 'Keep the line';
+
+  @override
+  String get counterpartWishNoLines =>
+      'At least one line stays. To give up the whole order, cancel it.';
+
+  @override
+  String get counterpartWishNothing =>
+      'Change a quantity, a line or the day first.';
+
+  @override
+  String counterpartWishOrdered(String quantity) {
+    return 'Ordered: $quantity';
+  }
+
+  @override
+  String counterpartWishOrderedArrived(String quantity, String arrived) {
+    return 'Ordered: $quantity · Arrived: $arrived';
+  }
+
+  @override
+  String get counterpartWishReplaces =>
+      'Your earlier change still waits for an answer. What you send now takes its place.';
+
+  @override
+  String get counterpartWishTakenOut => 'You ask to take this line out.';
 
   @override
   String counterpartWordsChanged(String now, String before) {
@@ -32655,6 +32849,30 @@ class AppLocalizationsEn extends AppLocalizations {
   String get lineUnitAddConversionTitle => 'Which unit?';
 
   @override
+  String linkAutoAccept(String business) {
+    return 'Take over by itself what $business sends about orders';
+  }
+
+  @override
+  String linkAutoAcceptHint(String business) {
+    return 'Off at first. When it is on, an order from $business or a change to one is accepted without anyone pressing a button. A quote always waits for a person. Nothing is confirmed by itself. What cannot be taken over waits for you.';
+  }
+
+  @override
+  String get linkAutoAcceptResting =>
+      'Linked orders are switched off here, so nothing is taken over now. You can still switch this off.';
+
+  @override
+  String linkAutoAcceptSince(String date) {
+    return 'On since $date.';
+  }
+
+  @override
+  String linkAutoAcceptSinceBy(String date, String person) {
+    return 'On since $date, switched on by $person.';
+  }
+
+  @override
   String get linkedAccountsIntro =>
       'Sign into this account with any linked identity. The available providers depend on your server.';
 
@@ -33009,8 +33227,17 @@ class AppLocalizationsEn extends AppLocalizations {
       'The lines of this document cannot be handed over as they are.';
 
   @override
+  String get linkedOrderRefusedDraftOpen =>
+      'A change of this order is already open as a draft. Confirm or discard it first.';
+
+  @override
   String get linkedOrderRefusedFeature =>
       'Orders with linked businesses are not switched on at both businesses, with the orders they need.';
+
+  @override
+  String linkedOrderRefusedLineBilled(String line, String bill) {
+    return 'Line $line is charged on the bill $bill. Add a new line for the difference, or cancel that bill first.';
+  }
 
   @override
   String linkedOrderRefusedLinePrice(String line) {
@@ -33018,8 +33245,21 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String linkedOrderRefusedLineReceived(String line) {
+    return 'Line $line was already received. Its quantity cannot go below what arrived, and it cannot be removed.';
+  }
+
+  @override
   String get linkedOrderRefusedNoLink =>
       'The two businesses are no longer linked both ways. Link them again, then send the proposal once more.';
+
+  @override
+  String get linkedOrderRefusedNoOrder =>
+      'There is no sales order for this proposal yet. Make it first, then answer the change.';
+
+  @override
+  String get linkedOrderRefusedNotOpen =>
+      'This order takes no change any more: it is complete, closed, invoiced or cancelled.';
 
   @override
   String get linkedOrderRefusedService =>

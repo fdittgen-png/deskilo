@@ -316,6 +316,12 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
   /// Whom the order [id] of [workspaceId] is for; null for an order it does not hold.
   String? customerOf(String workspaceId, String id) => _of(workspaceId).byId(id)?.subjectId;
 
+  /// The order of [workspaceId] that has the line [lineId], by its id and its number: how a seed finds one it laid down.
+  ({String id, String number}) seededWithLine(String workspaceId, String lineId) {
+    final o = _of(workspaceId).firstWhere((o) => o.revisions.any((r) => r.lines.any((l) => l.lineId == lineId)));
+    return (id: o.id, number: o.reference ?? '');
+  }
+
   DemoTable<DemoOrderRow> _of(String workspaceId) =>
       _byWorkspace.putIfAbsent(workspaceId, () => DemoTable<DemoOrderRow>((o) => o.id));
 
@@ -392,6 +398,29 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
       ..kind = kind;
     _of(workspaceId).add(o);
     _story..note(o.id, OrderEventKind.created, revision: 1)..note(o.id, OrderEventKind.confirmed, revision: 1);
+  }
+
+  /// The last order of [workspaceId], seeded confirmed and then changed: its next revision, confirmed at [confirmedAt], has
+  /// [lines] and is wanted by [requestedOn].
+  void seedAmendedLast(
+    String workspaceId, {
+    required List<StandaloneLine> lines,
+    required DateTime? requestedOn,
+    required DateTime confirmedAt,
+  }) {
+    final o = _of(workspaceId).last;
+    final before = o.revisions.last..superseded = true;
+    final rev = DemoOrderRevision(before.revision + 1, before.orderedOn, _withIds(lines))
+      ..requestedOn = requestedOn
+      ..buyerReference = before.buyerReference
+      ..notes = before.notes
+      ..header = {...before.header}
+      ..confirmedAt = confirmedAt;
+    _freeze(rev..customerCodes = customerCodes?.call(o.subjectId, rev.lines));
+    o.revisions.add(rev);
+    _story
+      ..note(o.id, OrderEventKind.amended, revision: rev.revision)
+      ..note(o.id, OrderEventKind.confirmed, revision: rev.revision);
   }
 
   /// The last order of [workspaceId], seeded and then delivered to the customer's default delivery address: its revision
@@ -683,6 +712,9 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
     await port.editOneTime(workspaceId, o.subjectId, party);
   }
 
+  /// Told when an order was confirmed, closed or cancelled, with the reason: the business it is shared with hears of it.
+  Future<void> Function(String workspaceId, String orderId, String reason)? onChanged;
+
   @override
   Future<OrderConfirmed> confirm(
     String workspaceId,
@@ -729,6 +761,7 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
       ..reference ??= _newReference(rev.orderedOn)
       ..status = OrderStatus.confirmed;
     _story.note(o.id, OrderEventKind.confirmed, revision: revision);
+    await onChanged?.call(workspaceId, orderId, '');
     return OrderConfirmed(orderId: o.id, reference: o.reference!, revision: revision, replayed: false);
   }
 
@@ -774,6 +807,7 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
       reason: why,
       by: actor?.call(),
     );
+    await onChanged?.call(workspaceId, orderId, why);
   }
 
   @override
@@ -781,6 +815,7 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
     _check('cancel', write: true);
     final o = _find(workspaceId, orderId);
     _cancel(o, reason);
+    await onChanged?.call(workspaceId, orderId, reason);
   }
 
   void _cancel(DemoOrderRow o, String reason) {

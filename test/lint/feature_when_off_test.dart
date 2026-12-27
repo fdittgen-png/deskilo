@@ -31,7 +31,7 @@ const _helpers = <({String reason, Set<String> names})>[
   }),
   (reason: 'does the whole work for a newer version or a sibling, and refuses in its place', names: {
     'admin_create_reservation_for', 'counter_receipt_draft_v1', 'counter_receipt_finalize_v1', 'create_series',
-    'issue_standalone_invoice_v1', 'preview_standalone_invoice_v1', 'save_stock_item_v1',
+    'issue_standalone_invoice_v1', 'preview_standalone_invoice_v1', 'save_customer_order_draft_core', 'save_stock_item_v1',
     'session_entitlement_product_for_sale', 'session_entitlement_sell_core', 'session_room_reserve_core',
     'set_workspace_field', 'space_rental_book_v2', 'standalone_invoice_goods_post', 'stock_count_record_core',
     'stock_cycle_count_line_v1', 'stock_take_out',

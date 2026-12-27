@@ -22,28 +22,51 @@ class CounterpartTermsView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final (l10n, format, terms) = (context.l10n, appFormatOf(context), proposal.terms);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      spacing: AppSpacing.sm,
+      children: [
+        CounterpartTermsLines(terms: proposal.terms, under: under, netKey: const ValueKey('counterpart-net')),
+        Text(context.l10n.counterpartOwnVat, style: Theme.of(context).textTheme.bodySmall),
+        if (proposal.versions.length > 1) CounterpartVersionsView(proposal: proposal),
+      ],
+    );
+  }
+}
+
+/// The net total, the days and the lines of [terms].
+class CounterpartTermsLines extends StatelessWidget {
+  /// The terms, with what [under] puts below each line; [netKey] marks the total.
+  const CounterpartTermsLines({required this.terms, this.under, this.netKey, super.key});
+
+  final CounterpartTerms terms;
+  final Widget Function(CounterpartLine line)? under;
+  final Key? netKey;
+
+  @override
+  Widget build(BuildContext context) {
+    final (l10n, format) = (context.l10n, appFormatOf(context));
     final money = format.moneyIn(terms.currency);
     final dates = format.dates(DateShape.date);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       spacing: AppSpacing.sm,
       children: [
-        Text(
-          l10n.counterpartNetTotal(money.formatMinor(terms.netCents)),
-          key: const ValueKey('counterpart-net'),
-          style: Theme.of(context).textTheme.titleMedium,
-        ),
+        // without the price of every line there is no total to say
+        if (terms.priced)
+          Text(
+            l10n.counterpartNetTotal(money.formatMinor(terms.netCents)),
+            key: netKey,
+            style: Theme.of(context).textTheme.titleMedium,
+          ),
         if (terms.wantedOn case final day?) Text(l10n.orderWantedBy(dates.format(day))),
         if (terms.validUntil case final day?) Text(l10n.counterpartValidUntil(dates.format(day))),
         for (final l in terms.lines)
           Column(
             key: ValueKey('counterpart-line-${l.id}'),
             crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [_Line(line: l, format: format, money: money), under(l)],
+            children: [_Line(line: l, format: format, money: money), ?under?.call(l)],
           ),
-        Text(l10n.counterpartOwnVat, style: Theme.of(context).textTheme.bodySmall),
-        if (proposal.versions.length > 1) CounterpartVersionsView(proposal: proposal),
       ],
     );
   }
@@ -70,14 +93,14 @@ class _Line extends StatelessWidget {
             Text(
               context.l10n.counterpartLineTimes(
                 format.quantityText('${line.quantity}', unit: line.unit),
-                money.formatMinor(line.unitPriceCents),
+                line.priced ? money.formatMinor(line.unitPriceCents) : context.l10n.counterpartPriceOpen,
               ),
               style: Theme.of(context).textTheme.bodySmall,
             ),
           ],
         ),
       ),
-      Text(money.formatMinor(line.netCents)),
+      if (line.priced) Text(money.formatMinor(line.netCents)),
     ],
   );
 }

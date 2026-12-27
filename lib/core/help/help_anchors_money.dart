@@ -68,6 +68,13 @@ abstract final class MoneyHelpAnchor {
   static const moneyOrdersLinked = 'user.money.orders.linked';
   static const moneyOrdersReceived = 'user.money.orders.received';
 
+  /// An order two linked businesses both have: a change or a cancellation that waits, the form a buyer asks for a change
+  /// with, the two documents that differ, and the switch that takes over by itself.
+  static const moneyOrdersChanges = 'user.money.orders.changes';
+  static const moneyOrdersWish = 'user.money.orders.wish';
+  static const moneyOrdersDiffer = 'user.money.orders.differ';
+  static const moneyOrdersAutomatic = 'user.money.orders.automatic';
+
   /// #4510 — a line of a quote or an invoice picked from the service catalogue.
   static const moneyLineService = 'user.money.lines.service';
   static const moneyEngagements = 'user.money.engagements';

@@ -21,6 +21,7 @@ declare
   v_frozen jsonb;
 begin
   v_actor := public.customer_order_actor(p_workspace_id);
+  perform public.interworkspace_hold(p_workspace_id, p_order_id, null);
   if p_request_id is null then
     raise exception 'a request identity is needed' using errcode = 'DKQ06', detail = 'request_id';
   end if;
