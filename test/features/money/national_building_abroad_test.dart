@@ -205,6 +205,21 @@ void main() {
       }
     });
 
+    test('every service to a business abroad is N2, one at home stays S2', () {
+      expect(_verifactu(abroadInvoice('ES', 'DE', [abroadLine(10000)])), ['01 N2 100.00']);
+      expect(_verifactu(abroadInvoice('ES', 'US', [abroadLine(10000, category: 'G')])), ['01 N2 100.00']);
+      expect(_verifactu(abroadInvoice('ES', 'ES', [abroadLine(10000)])), ['01 S2 0.00 0.00 100.00']);
+    });
+
+    test('goods are no service: they keep the entry they had', () {
+      final goods = abroadLine(10000, category: 'G', supply: 'goods');
+      expect(_verifactu(abroadInvoice('ES', 'US', [goods])), ['01 S1 0.00 0.00 100.00']);
+      expect(
+        _verifactu(abroadInvoice('ES', 'US', [goods, abroadLine(4000, category: 'G')])),
+        ['01 N2 40.00', '01 S1 0.00 0.00 100.00'],
+      );
+    });
+
     test('the SII message holds to its schema for a customer at home, in the Union and outside it', () {
       for (final buyer in ['ES', 'DE', 'US']) {
         final invoice = abroadInvoice('ES', buyer, [abroadLine(4000), abroadLine(10000, place: 'FR'), abroadLine(500, category: 'G', place: 'CH')]);

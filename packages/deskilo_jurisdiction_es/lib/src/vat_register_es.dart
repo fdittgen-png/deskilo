@@ -20,7 +20,8 @@ import 'package:meta/meta.dart';
 typedef EsOperation = ({String qualification, String exemption, String key});
 
 /// The keys of an EN 16931 [category] for a buyer in [buyerCountry]. Work on a building abroad is not subject by the rules of
-/// location (art. 70 LIVA) for every buyer, so there [nature] decides before the category.
+/// location (art. 70 LIVA) for every buyer, so there [nature] decides before the category. The record of Verifactu asks here
+/// too, whether a service is subject at all.
 ///
 /// Source: AEAT, answers for developers of invoicing systems, version 1.4, chapter 23, cases three and four: a service
 /// located outside the territory is N2 with ClaveRegimen 01, for a customer in the Union and for one outside it.

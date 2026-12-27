@@ -22,6 +22,8 @@ import 'package:deskilo_jurisdiction_api/deskilo_jurisdiction_api.dart';
 import 'package:meta/meta.dart';
 import 'package:xml/xml.dart';
 
+import 'vat_register_es.dart' show esOperationOf;
+
 /// The legend a Verifactu invoice prints. It is fixed by the Order, in
 /// Spanish, whatever language the reader uses, so it is not an l10n string.
 const verifactuLegend = 'VERI*FACTU';
@@ -54,6 +56,7 @@ class VerifactuRecord {
     this.buyerName = '',
     this.buyerNif = '',
     this.breakdown = const [],
+    this.buyerCountry = '',
     this.rectifiedNumber = '',
     this.rectifiedIssueDate = '',
   });
@@ -95,6 +98,9 @@ class VerifactuRecord {
 
   /// One entry per VAT rate of the invoice.
   final List<RegisterVatLine> breakdown;
+
+  /// The country of the customer, which says whether a reverse charge is one at home.
+  final String buyerCountry;
 
   /// #4560 -- the invoice an R1 rectifies (FacturasRectificadas): its number
   /// and its issue date, dd-MM-yyyy; '' when the record names none. Not a
@@ -156,6 +162,7 @@ class VerifactuRecord {
         buyerName: buyerName,
         buyerNif: buyerNif,
         breakdown: breakdown,
+        buyerCountry: buyerCountry,
         rectifiedNumber: rectifiedNumber,
         rectifiedIssueDate: rectifiedIssueDate,
       );
@@ -300,12 +307,17 @@ VerifactuRecord verifactuRecordFor({
     buyerName: spanishBuyer ? buyer.name : '',
     buyerNif: spanishBuyer ? _nif(buyerId) : '',
     breakdown: invoice.vatTotals,
+    buyerCountry: buyer.country,
   );
 }
 
-/// Whether [total] is not subject to Spanish VAT: outside the scope, or work on a building abroad, which is located where
-/// the building stands whoever the customer is (the source stands at `esOperationOf`).
-bool _notSubject(RegisterVatLine total) => total.category == 'O' || total.nature == SupplyNature.workAbroad;
+/// Whether [total] is not subject to Spanish VAT for a buyer in [buyerCountry]: outside the scope, or a service or work on a
+/// building located outside the territory, by the table the SII reads ([esOperationOf]). Goods sent abroad are no service
+/// and keep their entry.
+bool _notSubject(RegisterVatLine total, String buyerCountry) =>
+    total.category == 'O' ||
+    (total.nature != SupplyNature.goods &&
+        esOperationOf(total.category, buyerCountry, nature: total.nature).qualification == 'N2');
 
 /// Whether every record's huella still matches its fields and names its
 /// predecessor's huella — the check an inspector runs on the stored chain.
@@ -433,7 +445,7 @@ String verifactuRecordXml(
                       'BaseImponibleOimporteNoSujeto',
                       _verifactuAmount(t.netCents),
                     );
-                  case _ when _notSubject(t):
+                  case _ when _notSubject(t, r.buyerCountry):
                     // Outside the scope: the amount is "no sujeto", with no rate and no tax.
                     el('CalificacionOperacion', 'N2');
                     el(
