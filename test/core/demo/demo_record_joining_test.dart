@@ -8,6 +8,7 @@ import 'package:deskilo/core/demo/data/demo_sessions.dart';
 import 'package:deskilo/core/demo/data/workspace_repository.dart';
 import 'package:deskilo/core/failure/app_failure.dart';
 import 'package:deskilo/core/parties/record_joining.dart';
+import 'package:deskilo/core/time/clock.dart';
 import 'package:deskilo/features/money/domain/billing_customer.dart';
 import 'package:deskilo/features/money/providers/billing_customer_providers.dart';
 import 'package:deskilo/features/money/providers/customer_statement_providers.dart';
@@ -26,7 +27,10 @@ void main() {
 
   /// How many open documents the statement of the record [id] lists.
   Future<int> lines(String id) async =>
-      [for (final c in (await look.read(customerStatementReaderProvider).read(ws, id, DateTime.now())).currencies) ...c.lines].length;
+      [
+        for (final c in (await look.read(customerStatementReaderProvider).read(ws, id, look.read(clockProvider).now())).currencies)
+          ...c.lines,
+      ].length;
 
   /// Opens the Demo's reference business and names two of its customers that can be joined.
   Future<(String, String, RecordJoinPreview)> pair() async {

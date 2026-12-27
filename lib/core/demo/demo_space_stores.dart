@@ -13,7 +13,6 @@
 // read, or written, in another.
 import 'dart:math' show max;
 
-import '../../features/money/domain/billing_customer.dart' show BillingParty;
 import 'data/accounting_connection_repository.dart';
 import 'data/asset_valuation_repository.dart';
 import 'data/bank_statement_demo_seed.dart';
@@ -606,10 +605,10 @@ _EmptySpaceStores _emptyBooks(
 
 /// The number of the customer [id], who has a billing record only: the server numbers customers and members in one row, so
 /// the Demo counts them on after its last member.
-String _customerNumber(FakeWorkspaceRepository workspaces, List<BillingParty> customers, String id) {
+String _customerNumber(FakeWorkspaceRepository workspaces, Iterable<String> customers, String id) {
   final last = [workspaces.myMember, ...workspaces.otherMembers]
       .fold(0, (highest, m) => max(highest, int.tryParse(m.memberNumber) ?? 0));
-  final before = customers.takeWhile((p) => p.subjectId != id).length;
+  final before = customers.takeWhile((c) => c != id).length;
   return '${last + 1 + before}';
 }
 
@@ -680,7 +679,7 @@ DemoRecordJoinings _spaceRecordJoinings(
       if (member == null && party == null) return null;
       final d = party?.draft;
       return (
-        number: member?.memberNumber ?? _customerNumber(space.workspaces, customers.of(workspaceId), id),
+        number: member?.memberNumber ?? _customerNumber(space.workspaces, customers.of(workspaceId).map((p) => p.subjectId), id),
         fields: {
           if (d != null) ...{
             'first_name': d.firstName, 'last_name': d.lastName, 'company': d.company, 'street': d.street,

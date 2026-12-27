@@ -20,7 +20,6 @@ import '../../features/money/providers/rental_charge_providers.dart';
 import '../../features/money/providers/room_rental_providers.dart';
 import '../../features/money/providers/sales_contribution_providers.dart';
 import '../../features/money/providers/service_fulfilment_providers.dart';
-import '../../features/sessions/providers/session_desk_customer_providers.dart' show deskTasksPortProvider;
 import '../../features/workspace/providers/customer_kpi_providers.dart';
 import '../../features/workspace/providers/item_kpi_providers.dart';
 import '../../features/workspace/providers/kpi_providers.dart';
@@ -32,13 +31,14 @@ import '../time/clock.dart';
 import 'data/customer_kpi_repository.dart';
 import 'data/demo_document_charges.dart';
 import 'data/demo_orders_domain.dart'
-import 'data/demo_record_joinings.dart';
     show
         SalesPolicyScope,
         defaultDeliveryModeOf,
         deliveryChargesOfBusiness,
         orderDiscountMost,
         partialDeliveryOfBusiness;
+import 'data/demo_record_joinings.dart';
+import 'data/demo_sessions.dart' show demoReadDesk;
 import 'data/demo_workspace_domain.dart';
 import 'data/fake_billing_customers.dart' show FakeBillingCustomerRepository;
 import 'data/fake_business_payables.dart';
@@ -460,6 +460,6 @@ class _DemoFeatureRecords implements FeatureRecordsReader {
 /// The joinings of the business that is open. What the desk of a business sold stands once its desk is read, so that is read
 /// first: a joining moves the passes.
 DemoRecordJoinings _joiningsOf(Ref ref, DemoSpaces<DemoSpaceStores> stores) {
-  ref.watch(deskTasksPortProvider);
+  demoReadDesk(ref);
   return demoPickSpace(ref, demoMapSpaces(stores, (s) => s.recordJoinings));
 }

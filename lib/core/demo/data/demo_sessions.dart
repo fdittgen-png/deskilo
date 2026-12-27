@@ -654,6 +654,9 @@ InMemoryPlacePayments _demoPlacePayments(
 /// What the people of one Demo business hold, by its money: kept while a visitor changes whom they look through.
 final _deskStores = Expando<DemoDeskStore>('demo desk holdings');
 
+/// Reads the desk of the business that is open, so that [demoDeskHoldingsOf] knows what it sold.
+void demoReadDesk(Ref ref) => ref.watch(deskTasksPortProvider);
+
 /// What the people of the Demo business of [money] hold, for whoever joins two of their records; null before the desk was
 /// read.
 InMemorySessionDeskTasks? demoDeskHoldingsOf(DemoMoney money) => _deskStores[money];
