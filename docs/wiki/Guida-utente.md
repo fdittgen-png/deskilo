@@ -9479,9 +9479,10 @@ Vuole sapere che cosa è stato fatto su un progetto in una settimana o in un mes
 - **Per giorno di lavoro.** Il lavoro conta nel giorno in cui è stato fatto, non in quello in cui è stato registrato o fatturato. Ciò che è previsto per un giorno successivo non è contato; una riga sotto dice quanto è.
 - **Si può spuntare solo il lavoro finito**, cioè quello nello stato **Da fatturare**. Una riga che non si può spuntare dice perché.
 - **Traguardo** c'è finché l'attività usa i traguardi. Un filtro su un traguardo o una persona che non c'è più lo dice e lascia l'elenco vuoto.
-- **Chi vede che cosa.** **Stampa (PDF)** ed **Esporta (CSV)** richiedono il permesso **Esportare contabilità e dati**. **Costo IVA esclusa** e il lavoro dei fornitori ci sono con il permesso **Registrare le fatture dei fornitori**, sulla pagina, nel file e su carta. Guardi le colonne prima di dare un foglio a un cliente: mostra i costi della sua attività se lei può leggerli.
+- **Chi vede che cosa.** **Stampa (PDF)** ed **Esporta (CSV)** richiedono il permesso **Esportare contabilità e dati**. **Costo IVA esclusa** e il lavoro dei fornitori ci sono con il permesso **Registrare le fatture dei fornitori**, sulla pagina, nel file e su carta. Guardi le colonne prima di dare un foglio a un cliente: mostra i costi della Sua attività se Lei può leggerli.
 - L'indirizzo della pagina conserva i filtri: un link che condivide apre lo stesso elenco per chi può vederlo.
 - **Per il Suo tempo**, la pagina **Tempo** ha la stessa scelta dei giorni. Dice quante ore dei giorni mostrati contano; il tempo che aspetta ancora una risposta non conta.
+- **Su tutti i progetti**, l'[Analisi aziendale](https://fdittgen-png.github.io/deskilo/#/bi) mostra **Ore sui progetti** e **Margine dei progetti** per il periodo scelto; una riga porta al suo progetto. Il margine richiede i permessi di vedere le finanze e di registrare le fatture dei fornitori. Lì una fattura conta per intero, anche le sue righe scritte a mano: il margine può quindi differire da quello della pagina del progetto.
 
 **Vedi anche:** [Seguire un progetto cliente](#seguire-un-progetto-cliente) · [Traguardi e prezzi fissi](#traguardi-e-prezzi-fissi) · [Registrare il proprio tempo](#registrare-il-suo-tempo-su-un-progetto)
 

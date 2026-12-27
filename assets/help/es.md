@@ -9026,6 +9026,7 @@ Usted quiere saber qué se hizo en un proyecto en una semana o un mes, quién lo
 - **Quién ve qué.** **Imprimir (PDF)** y **Exportar (CSV)** necesitan el permiso **Exportar contabilidad y datos**. **Coste sin IVA** y el trabajo de los proveedores están con el permiso **Registrar facturas de proveedor**, en la página, en el archivo y en papel. Mire las columnas antes de entregar una hoja a un cliente: muestra sus costes si usted puede leerlos.
 - La dirección de la página guarda los filtros: un enlace que comparta abre la misma lista para quien pueda verla.
 - **Para su propio tiempo**, la página **Tiempo** tiene la misma elección de días. Dice cuántas horas de los días mostrados cuentan; el tiempo que aún espera respuesta no cuenta.
+- **En todos los proyectos**, el [Análisis de negocio](app:/bi) muestra **Horas en proyectos** y **Margen de los proyectos** del periodo elegido; una línea lleva a su proyecto. El margen necesita los permisos de ver las finanzas y de registrar facturas de proveedor. Allí una factura cuenta entera, también sus líneas escritas a mano, por lo que el margen puede diferir del de la página del proyecto.
 
 **Véase también:** [Llevar un proyecto de cliente](help:user.invoicing.projects) · [Hitos y precios fijos](help:user.invoicing.project-milestones) · [Registrar su tiempo](help:user.invoicing.project-time)
 
