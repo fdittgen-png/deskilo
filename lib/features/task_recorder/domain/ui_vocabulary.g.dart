@@ -5583,6 +5583,7 @@ const Set<String> uiKeys = {
   'record-join-compare',
   'record-join-confirm',
   'record-join-not-shown',
+  'record-join-not-this-way',
   'record-join-open',
   'record-join-other-way',
   'record-join-problem',
