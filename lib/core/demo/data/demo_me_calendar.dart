@@ -75,7 +75,8 @@ class DemoMeCalendarRepository implements MeCalendarRepository {
       final space = fixture.space(key), mine = space.workspaces.myMember;
       for (final e in space.events.events) {
         final at = e.isPending ? e.createdAt : e.decidedAt;
-        if (e.actorMemberId != mine.id || e.workspaceId != key.id || at == null || at.isBefore(from) || !at.isBefore(to)) continue;
+        if (e.actorMemberId != mine.id || e.workspaceId != key.id) continue;
+        if (at == null || at.isBefore(from) || !at.isBefore(to)) continue;
         final kind = e.isPending ? MeCalendarKind.request : MeCalendarKind.decision;
         yield MeCalendarItem(
           kind: kind,
