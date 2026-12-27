@@ -63,6 +63,7 @@ begin
                      else ', id = case when $3 is null then t.id else t.id end' end)
       using (v_row ->> 'id')::uuid, j.goes_id, coalesce((v_row ->> 'preferred')::boolean, false);
   end loop;
+  perform public.record_numbers_return(j.stays_id, j.taken);
   update public.members set joined_into = null where id = j.goes_id;
   perform set_config('deskilo.records_joining', '', true);
   update public.record_joinings set separated_at = now(), separated_by = public.session_caller_member(p_workspace) where id = j.id;

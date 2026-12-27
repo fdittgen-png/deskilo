@@ -21,6 +21,8 @@ declare
   v_hit boolean;
   v_member uuid;
   v_key text;
+  v_lacks text[];
+  v_takes boolean;
 begin
   select * into s from public.members where id = p_stays and workspace_id = p_workspace;
   select * into g from public.members where id = p_goes and workspace_id = p_workspace;
@@ -77,8 +79,13 @@ begin
     v_no := v_no || 'place_booked'::text;
   end if;
   select coalesce(array_agg(distinct x order by x), '{}') into v_no from unnest(v_no) x;
+  -- The numbers the record that stays has none of. Only where both sides are read: else the list would say what is hidden.
+  select coalesce(array_agg(k order by k), '{}') into v_lacks from unnest(array['vat_id', 'legal_id']) k where v_ss ->> k = '' and v_gs ->> k <> '';
+  -- a login without billing details has the profile of its account, which nobody else fills
+  v_takes := s.user_id is null or exists (select 1 from public.billing_parties b where b.member_id = s.id);
   return jsonb_build_object(
     'stays', s.id, 'goes', g.id, 'refused', to_jsonb(v_no), 'moves', v_moves, 'moved', v_moved,
+    'takes', to_jsonb(case when v_takes then v_lacks else '{}' end), 'apart', to_jsonb(case when v_takes then '{}' else v_lacks end),
     'stay', jsonb_build_object(
       -- numbers and amounts of invoices are for who sees the finances of this record; null says they are not shown
       'invoices', case when public.may_view_member_finances(g.id)
