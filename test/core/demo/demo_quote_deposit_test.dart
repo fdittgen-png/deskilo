@@ -108,7 +108,7 @@ void main() {
       expect([for (final v in invoice.vatTotals) (v.netCents, v.vatCents)], deposit);
       expect(invoice.isDepositInvoice, isTrue);
       book
-        ..asked.add((quoteId: 'q-$amount', invoiceId: issued.invoiceId, percent: null, amountCents: amount, askedOn: service, lines: lines))
+        ..asked.add((quoteId: 'q-$amount', orderId: null, paymentId: null, invoiceId: issued.invoiceId, percent: null, amountCents: amount, askedOn: service, lines: lines))
         ..finalOf[full.draftId] = 'q-$amount';
       await money.invoiceCommands.matchInvoice(
         invoiceId: issued.invoiceId,

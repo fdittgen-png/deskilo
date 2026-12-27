@@ -1,0 +1,482 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+//
+// Money for a confirmed order in the Demo, through the space's own ledger and invoices: a payment recorded on an order,
+// the deposit invoice its confirmation makes, a deposit asked before the money, and what taking a payment back does. The
+// same checks in the same order as record_order_payment_v1, order_deposit_make, prepare_order_deposit_v1 and
+// issue_order_deposit_v1 on the server.
+import 'dart:math';
+
+import 'package:deskilo/features/events/domain/workspace_event.dart';
+import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
+import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
+import 'package:deskilo_tax_reference/deskilo_tax_reference.dart';
+
+import '../../codes/dk_code.dart';
+import '../../documents/deposit_wording.dart';
+import '../../failure/app_failure.dart';
+import '../demo_workspace_context.dart';
+import 'demo_line_prices.dart';
+import 'demo_money.dart';
+import 'demo_orders_domain.dart';
+import 'demo_workspace_domain.dart';
+import 'event_repository.dart';
+import 'fake_customer_order_rows.dart';
+import 'money/demo_payment_apply.dart';
+import 'money/demo_standalone_invoice_commands.dart';
+import 'quotes/demo_invoice_through_money.dart';
+import 'quotes/demo_quote_deposits.dart';
+import 'quotes/demo_quotes_domain.dart';
+
+/// What the deposits need of the repository that holds the orders.
+typedef DemoOrderAccess = ({
+  DemoOrderRow Function(String workspaceId, String orderId) find,
+  Iterable<(String, DemoOrderRow)> Function() all,
+  void Function(String call) check,
+  String currency,
+});
+
+/// The draft a deposit was asked with, until it is issued.
+typedef _Asked = ({String draftId, int revision, DepositAsk ask, String said, String digest});
+
+/// The payments and the deposits of the orders of one Demo space.
+class DemoOrderDeposits implements QuoteDepositPort {
+  DemoOrderDeposits(this._orders, this._commands) {
+    _money
+      ..onPaymentCredited = _credited
+      ..onPaymentBack = _takenBack;
+  }
+
+  final DemoOrderAccess _orders;
+  final DemoStandaloneInvoiceCommands _commands;
+  final Map<String, _Asked> _open = {};
+
+  DemoMoney get _money => _commands.money;
+
+  /// The revision of [o] in force, also while an amendment is open: money came in for what was confirmed.
+  static DemoOrderRevision _inForce(DemoOrderRow o) => o.revisions.lastWhere((r) => r.confirmed && !r.superseded);
+
+  /// The ledger credit of the payment [a]; null while it waits.
+  String? _creditOf(DemoOrderAdvance a) => a.creditId ?? (a.confirmed ? a.paymentId : null);
+
+  /// Whether [a] counts no more: refused, withdrawn, taken back at the bank or moved to another customer.
+  bool _ended(DemoOrderAdvance a) {
+    if (a.creditId case final credit?) {
+      return _money.movedCredits.containsKey(credit) || !_money.ledger.any((e) => e.id == credit);
+    }
+    final event = _money.eventRepository?.events.where((e) => e.id == a.paymentId).firstOrNull;
+    return !a.confirmed && event != null && !event.isPending;
+  }
+
+  /// What of the confirmed payment [a] no invoice used.
+  int _left(DemoOrderAdvance a) {
+    final credit = _creditOf(a);
+    return credit == null || _ended(a) ? 0 : max(0, a.amountMinor - (_money.usedPaymentCents[credit] ?? 0));
+  }
+
+  /// What the deposits of [o] that stand come to, less what credit notes gave back.
+  int standingMinor(DemoOrderRow o) =>
+      _commands.deposits.takenOf(o.id, o.quoteId).values.fold(0, (sum, cents) => sum + cents);
+
+  /// What was paid or asked in advance on [o]: every deposit that stands, and of its payments what no deposit took. A
+  /// payment whose assignment was undone is the same money as what is open on the deposit made from it.
+  int prepaidMinor(DemoOrderRow o) {
+    final book = _commands.deposits;
+    var sum = standingMinor(o);
+    for (final a in o.advances.where((a) => !_ended(a))) {
+      final credit = _creditOf(a);
+      final used = credit == null ? 0 : book.paidWith(credit, orderId: o.id, quoteId: o.quoteId);
+      final open = book
+          .standingOf(orderId: o.id, quoteId: o.quoteId)
+          .where((d) => credit != null && d.paymentId == credit)
+          .fold(0, (sum, d) => sum + demoStillDue(_money, book.invoiceOf(d)));
+      sum += max(0, a.amountMinor - used - open);
+    }
+    return sum;
+  }
+
+  /// Whether a payment on [o] gets a deposit invoice: a confirmed sale without a final invoice, where the country of the
+  /// business knows one and it issues invoices of its own.
+  bool _applies(String workspaceId, DemoOrderRow o) =>
+      o.kind.type != OrderType.returnOrder &&
+      o.status == OrderStatus.confirmed &&
+      o.invoice == null &&
+      _supported(workspaceId) &&
+      _invoices(workspaceId);
+
+  bool _supported(String workspaceId) =>
+      demoTaxReference().quoteDepositSupported(_commands.deposits.countryOf(workspaceId));
+
+  bool _invoices(String workspaceId) =>
+      _money.functions?.isOn(WorkspaceFeature.standaloneInvoicing, workspaceId) ?? true;
+
+  /// What the order's payment says of its payments and deposits, by the server's names.
+  Map<String, Object?> json(String workspaceId, DemoOrderRow o) {
+    final left = [
+      for (final a in o.advances)
+        if (_left(a) > 0) (id: _creditOf(a)!, minor: _left(a), missing: a.depositMissing),
+    ];
+    final book = _commands.deposits;
+    return {
+      'advance_minor': left.fold<int>(0, (sum, a) => sum + a.minor),
+      'advance_pending_minor': o.advances
+          .where((a) => _creditOf(a) == null && !_ended(a))
+          .fold<int>(0, (sum, a) => sum + a.amountMinor),
+      'advances': [for (final a in left) {'payment_id': a.id, 'left_minor': a.minor}],
+      'deposits': [
+        for (final d in book.standingOf(orderId: o.id, quoteId: o.quoteId)) book.sayOfOrder(d),
+      ],
+      'deposits_apply': _applies(workspaceId, o),
+      'deposits_missing': [
+        for (final a in left)
+          if (a.missing case final missing?) {'payment_id': a.id, 'amount_minor': a.minor, 'missing': missing},
+      ],
+    };
+  }
+
+  /// Refuses while a deposit of [o] is unpaid: its money is recorded on that invoice, never on a second document.
+  void _refuseUnpaid(DemoOrderRow o) {
+    for (final d in _commands.deposits.standingOf(orderId: o.id, quoteId: o.quoteId)) {
+      final invoice = _commands.deposits.invoiceOf(d);
+      final due = demoStillDue(_money, invoice);
+      if (demoSettledCents(_money, invoice) < invoice.totalCents && due > 0) {
+        throw OrderRefusal(OrderRefusalKind.depositUnpaid, missing: [invoice.number, '$due']);
+      }
+    }
+  }
+
+  /// Refuses a payment of [amount] that [o] does not take, for the page and for the command alike.
+  void _refusePayment(DemoOrderRow o, int amount) {
+    if (o.kind.type == OrderType.returnOrder) throw const OrderRefusal(OrderRefusalKind.returnNotMoved);
+    if (o.status != OrderStatus.confirmed || o.invoice != null) throw const OrderRefusal(OrderRefusalKind.state);
+    if (_inForce(o).currencyOr(_orders.currency) != _orders.currency) {
+      throw const OrderRefusal(OrderRefusalKind.incomplete, missing: ['currency']);
+    }
+    _refuseUnpaid(o);
+    final left = max(0, _inForce(o).totalCents - prepaidMinor(o));
+    if (amount > left) throw OrderRefusal(OrderRefusalKind.advanceTooHigh, missing: ['$left']);
+  }
+
+  /// The lines of a deposit of [amount] on [o], split over what each rate of the order in force still has.
+  ({List<StandaloneLine> lines, List<String> kinds}) _made(
+    String workspaceId,
+    DemoOrderRow o,
+    int amount, {
+    num? percent,
+  }) {
+    final book = _commands.deposits;
+    final rev = _inForce(o);
+    final language = book.languageOf(workspaceId);
+    final label = depositLineLabel(
+      orderDepositSubject(o.reference ?? '', percent: percent, language: language),
+      language: language,
+      arrhes: book.isArrhes(workspaceId, o.subjectId),
+    );
+    final parts = demoDepositSplit(rev.frozen, rev.lines, amount, taken: book.takenOf(o.id, o.quoteId));
+    return (
+      kinds: [for (final p in parts) p.kind],
+      lines: demoDepositLines(parts, label, 'deposit-${o.id}-${book.asked.length + 1}', currency: _orders.currency),
+    );
+  }
+
+  /// Works out the deposit invoice of [amount] on [o] with the real issuer's checks: its draft, its VAT and what is
+  /// missing for it. Whoever only asks takes the draft away again.
+  Future<({String draftId, int revision, int vat, List<String> missing})> _draft(
+    String workspaceId,
+    DemoOrderRow o,
+    int amount,
+  ) async {
+    if (amount > _inForce(o).totalCents - standingMinor(o)) {
+      return (draftId: '', revision: 0, vat: 0, missing: const ['deposit_exceeds']);
+    }
+    final made = _made(workspaceId, o, amount);
+    final saved = await _commands.saveDraft(
+      workspaceId: workspaceId,
+      draft: StandaloneDraft(
+        subjectMemberId: o.subjectId,
+        serviceDate: _commands.today,
+        dueOn: _commands.today,
+        buyerReference: _inForce(o).buyerReference,
+        lines: made.lines,
+      ),
+    );
+    _commands.deposits.askedFor[saved.draftId] = made.kinds;
+    final built = _commands.build(workspaceId, saved.draftId);
+    final lines = (built.preview?['lines'] as List?)?.cast<Map<String, Object?>>() ?? const [];
+    return (
+      draftId: saved.draftId,
+      revision: saved.revision,
+      vat: _commands.deposits.vatOf(lines),
+      missing: built.missing,
+    );
+  }
+
+  /// Takes the draft [id] of a deposit away, as the server rolls its dry run back.
+  void _drop(String id) {
+    _commands.drafts.remove(id);
+    _commands.deposits.askedFor.remove(id);
+  }
+
+  Future<PaymentDeposit> _worked(String workspaceId, DemoOrderRow o, int amount) async {
+    if (!_applies(workspaceId, o)) return const PaymentDeposit(PaymentDepositState.none);
+    final draft = await _draft(workspaceId, o, amount);
+    _drop(draft.draftId);
+    return draft.missing.isEmpty
+        ? PaymentDeposit(PaymentDepositState.made, vatMinor: draft.vat)
+        : PaymentDeposit(PaymentDepositState.missing, missing: draft.missing);
+  }
+
+  /// What a payment of [amount] on the order [orderId] would make; nothing is recorded.
+  Future<PaymentDeposit> paymentDeposit(String workspaceId, String orderId, int amount) async {
+    final o = _orders.find(workspaceId, orderId);
+    if (amount <= 0) throw const OrderRefusal(OrderRefusalKind.incomplete, missing: ['amount']);
+    _refusePayment(o, amount);
+    return _worked(workspaceId, o, amount);
+  }
+
+  /// Makes the deposit invoice that the payment [paymentId] of the order [orderId] is still missing, once.
+  Future<PaymentDeposit> makeDeposit(String workspaceId, String orderId, String paymentId) async {
+    final o = _orders.find(workspaceId, orderId);
+    final a = o.advances.where((a) => _creditOf(a) == paymentId && !_ended(a)).firstOrNull;
+    if (a == null) throw const OrderRefusal(OrderRefusalKind.state);
+    return _make(workspaceId, o, a);
+  }
+
+  /// Records a payment on the order [orderId] as a request of the space, once under [requestId]. Where nobody has to
+  /// confirm it, its deposit invoice is made at once.
+  Future<String> record(String workspaceId, String orderId, OrderPaymentInput input, String requestId) async {
+    final o = _orders.find(workspaceId, orderId);
+    for (final (_, other) in _orders.all()) {
+      final had = other.advances.where((a) => a.requestId == requestId).firstOrNull;
+      if (had == null) continue;
+      if (other.id != o.id || !had.says(input)) throw const Refusal(code: DkCode.dkc15);
+      return had.paymentId;
+    }
+    _refusePayment(o, input.amountMinor);
+    if (input.depositVatMinor case final shown?) {
+      final now = await _worked(workspaceId, o, input.amountMinor);
+      if (now.state != PaymentDepositState.made || now.vatMinor != shown) {
+        throw const OrderRefusal(OrderRefusalKind.depositVatChanged);
+      }
+    }
+    final id = 'evt-order-payment-$requestId';
+    final a = DemoOrderAdvance(paymentId: id, requestId: requestId, input: input);
+    o.advances.add(a);
+    if (_money.eventRepository case final FakeEventRepository events) {
+      await events.record(
+        WorkspaceEvent(
+          id: id,
+          workspaceId: workspaceId,
+          type: EventType.payment,
+          action: EventAction.submitted,
+          actorMemberId: events.respondingMemberId,
+          subjectMemberId: o.subjectId,
+          payload: {
+            'amount_cents': input.amountMinor,
+            'note': input.note,
+            'method': input.method.wireName,
+            'paid_on': isoDay(input.paidOn),
+            'period': yearMonth(input.paidOn.year, input.paidOn.month),
+            'allocation_mode': 'explicit',
+          },
+          status: EventStatus.pending,
+          createdAt: events.now(),
+        ),
+      );
+    }
+    return id;
+  }
+
+  /// The payment asked for by the event [eventId] was confirmed as the credit [creditId]: when it is one of an order, its
+  /// deposit invoice is made.
+  Future<void> _credited(String eventId, String creditId) async {
+    for (final (workspaceId, o) in _orders.all()) {
+      final a = o.advances.where((a) => a.paymentId == eventId).firstOrNull;
+      if (a == null) continue;
+      a.creditId = creditId;
+      await _make(workspaceId, o, a);
+      return;
+    }
+  }
+
+  /// Makes the deposit invoice of the confirmed payment [a] of [o] and pays it with that payment, once. What the issuer
+  /// misses is kept on the payment, which stays a credit.
+  Future<PaymentDeposit> _make(String workspaceId, DemoOrderRow o, DemoOrderAdvance a) async {
+    final book = _commands.deposits;
+    final credit = _creditOf(a)!;
+    if (book.asked.where((d) => d.paymentId == credit).firstOrNull case final had?) {
+      return PaymentDeposit(PaymentDepositState.made, vatMinor: book.vatOf(had.lines));
+    }
+    if (!_applies(workspaceId, o) || _left(a) != a.amountMinor) return const PaymentDeposit(PaymentDepositState.none);
+    final draft = await _draft(workspaceId, o, a.amountMinor);
+    if (draft.missing.isNotEmpty) {
+      _drop(draft.draftId);
+      a.depositMissing = draft.missing;
+      return PaymentDeposit(PaymentDepositState.missing, missing: draft.missing);
+    }
+    final invoice = await _issue(workspaceId, o, draft, 'order-deposit-$credit', a.amountMinor, paymentId: credit);
+    a.depositMissing = null;
+    final now = _money.clock();
+    final paid = a.input.paidOn;
+    _money
+      ..usePayment(credit, a.amountMinor)
+      // the money was confirmed already: assigning it to its own deposit invoice asks nobody a second time
+      ..invoiceMatchesStore[invoice.invoiceId] = InvoiceMatch(
+        invoiceId: invoice.invoiceId,
+        paidCents: a.amountMinor,
+        resolution: MatchResolution.exact.wire,
+        note: '',
+        paymentLedgerId: credit,
+        // the VAT falls due on the day the money came in
+        matchedAt: paid.isBefore(_commands.today) ? DateTime(paid.year, paid.month, paid.day, 12) : now,
+      );
+    return PaymentDeposit(PaymentDepositState.made, vatMinor: draft.vat);
+  }
+
+  /// Issues the deposit [draft] of [o] and keeps it among the deposits of the space.
+  Future<StandaloneIssued> _issue(
+    String workspaceId,
+    DemoOrderRow o,
+    ({String draftId, int revision, int vat, List<String> missing}) draft,
+    String requestId,
+    int amount, {
+    String? paymentId,
+    num? percent,
+  }) async {
+    final lines = _commands.build(workspaceId, draft.draftId).preview?['lines'] as List<Map<String, Object?>>?;
+    final issued = await _commands.issue(
+      workspaceId: workspaceId,
+      draftId: draft.draftId,
+      revision: draft.revision,
+      requestId: requestId,
+    );
+    _commands.deposits.asked.add((
+      quoteId: null,
+      orderId: o.id,
+      paymentId: paymentId,
+      invoiceId: issued.invoiceId,
+      percent: percent,
+      amountCents: amount,
+      askedOn: _commands.today,
+      lines: lines ?? const [],
+    ));
+    return issued;
+  }
+
+  /// The payment [creditId] is taken back: the deposit made from it is credited in full, or, once a final invoice took it
+  /// off or a credit note gave a part of it back, it is unpaid again.
+  Future<void> _takenBack(String creditId) async {
+    final book = _commands.deposits;
+    final d = book.asked.where((d) => d.paymentId == creditId).firstOrNull;
+    if (d == null) return;
+    book.unpay(d.invoiceId, creditId);
+    final invoice = book.invoiceOf(d);
+    if (invoice.isVoided || book.deductedBy(d.invoiceId) != null) return;
+    if (_money.invoices.any((c) => c.creditOfInvoiceId == d.invoiceId && !c.isVoided)) return;
+    await _commands.issueCreditNote(
+      workspaceId: invoice.workspaceId,
+      invoiceId: d.invoiceId,
+      requestId: 'order-deposit-back-$creditId',
+      lines: [
+        for (final l in creditableLines(invoice, _money.invoices)) (lineId: l.lineId, quantity: l.left.toString()),
+      ],
+    );
+  }
+
+  /// The order a deposit is asked on, refused in the server's order where none can be asked.
+  DemoOrderRow _askable(String workspaceId, String orderId) {
+    if (!_invoices(workspaceId)) throw const QuoteRefusal(QuoteRefusalKind.featureOff);
+    final o = _orders.find(workspaceId, orderId);
+    if (!_supported(workspaceId)) throw const QuoteDepositRefusal(QuoteDepositRefusalKind.country);
+    if (!_applies(workspaceId, o)) throw const QuoteRefusal(QuoteRefusalKind.state);
+    _refuseUnpaid(o);
+    return o;
+  }
+
+  /// The amount of [ask] on [o], refused above what neither a deposit nor a payment holds of its total yet.
+  int _amountOf(DemoOrderRow o, DepositAsk ask) {
+    final total = _inForce(o).totalCents;
+    final amount = switch (ask) {
+      DepositShare(:final percent) => demoDepositShare(total, percent),
+      DepositAmount(:final cents) => cents,
+    };
+    final left = max(0, total - prepaidMinor(o));
+    if (amount <= 0 || amount > left) {
+      throw QuoteDepositRefusal(QuoteDepositRefusalKind.amount, belowCents: left + 1);
+    }
+    return amount;
+  }
+
+  static num? _percentOf(DepositAsk ask) => switch (ask) {
+    DepositShare(:final percent) => percent,
+    DepositAmount() => null,
+  };
+
+  @override
+  Future<QuoteConversionPrep> prepare(
+    String workspaceId,
+    String quoteId, {
+    required DepositAsk ask,
+    required DateTime dueOn,
+  }) async {
+    _orders.check('prepareDeposit');
+    final o = _askable(workspaceId, quoteId);
+    final amount = _amountOf(o, ask);
+    final made = _made(workspaceId, o, amount, percent: _percentOf(ask));
+    final before = _open[o.id];
+    final prepared = await demoPrepareInvoice(
+      _commands,
+      workspaceId,
+      StandaloneDraft(
+        draftId: before?.draftId,
+        revision: before?.revision,
+        subjectMemberId: o.subjectId,
+        serviceDate: _commands.today,
+        dueOn: dueOn,
+        buyerReference: _inForce(o).buyerReference,
+        lines: made.lines,
+      ),
+      (totalCents: amount, currency: _orders.currency, digestKey: 'deposit-${o.id}'),
+      askedFor: made.kinds,
+    );
+    _open[o.id] = (
+      draftId: prepared.draftId,
+      revision: prepared.prep.draftRevision,
+      ask: ask,
+      said: demoDepositSaying(made.lines),
+      digest: prepared.digest,
+    );
+    return prepared.prep;
+  }
+
+  @override
+  Future<QuoteConverted> issue(
+    String workspaceId,
+    String quoteId, {
+    required int draftRevision,
+    required String requestId,
+    String? reviewedDigest,
+  }) async {
+    _orders.check('issueDeposit');
+    // a request answered before gives the same answer, also after the deposit was given back
+    if (_money.invoiceReceipts['$workspaceId|$requestId'] case final known?) {
+      final number = _money.invoices.firstWhere((i) => i.id == known).number;
+      return QuoteConverted(invoiceId: known, number: number, replayed: true);
+    }
+    final o = _askable(workspaceId, quoteId);
+    final open = _open[o.id] ?? (throw const QuoteRefusal(QuoteRefusalKind.state));
+    if (open.revision != draftRevision) throw const QuoteRefusal(QuoteRefusalKind.stale);
+    final amount = _amountOf(o, open.ask);
+    final percent = _percentOf(open.ask);
+    // an order amended or paid since the preview makes another deposit
+    if (demoDepositSaying(_made(workspaceId, o, amount, percent: percent).lines) != open.said) {
+      throw const QuoteRefusal(QuoteRefusalKind.stale);
+    }
+    if (open.digest.isNotEmpty && reviewedDigest != open.digest) {
+      throw QuoteRefusal(QuoteRefusalKind.needsReview, detail: open.digest);
+    }
+    final draft = (draftId: open.draftId, revision: draftRevision, vat: 0, missing: const <String>[]);
+    final issued = await _issue(workspaceId, o, draft, requestId, amount, percent: percent);
+    _open.remove(o.id);
+    return QuoteConverted(invoiceId: issued.invoiceId, number: issued.number, replayed: false);
+  }
+}

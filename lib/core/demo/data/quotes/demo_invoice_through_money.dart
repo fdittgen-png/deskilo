@@ -17,18 +17,20 @@ typedef DemoAccepted = ({int totalCents, String currency, String digestKey});
 typedef DemoPrepared = ({QuoteConversionPrep prep, String draftId, String digest});
 
 /// Saves [draft] in [commands]' money and previews it against [accepted]. [quoteId] names the quote whose final invoice
-/// it is, so that a paid deposit is taken off; [askedFor] says for what each line asks a deposit.
+/// it is and [orderId] the order, so that their paid deposits are taken off; [askedFor] says for what each line asks a deposit.
 Future<DemoPrepared> demoPrepareInvoice(
   StandaloneInvoiceCommands commands,
   String workspaceId,
   StandaloneDraft draft,
   DemoAccepted accepted, {
   String? quoteId,
+  String? orderId,
   List<String>? askedFor,
 }) async {
   final saved = await commands.saveDraft(workspaceId: workspaceId, draft: draft);
   final deposits = commands is DemoStandaloneInvoiceCommands ? commands.deposits : null;
   if (quoteId != null) deposits?.finalOf[saved.draftId] = quoteId;
+  if (orderId != null) deposits?.finalOfOrder[saved.draftId] = orderId;
   if (askedFor != null) deposits?.askedFor[saved.draftId] = askedFor;
   final preview = await commands.preview(
     workspaceId: workspaceId,

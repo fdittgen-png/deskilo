@@ -1,0 +1,242 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+//
+// Money for a confirmed order in the Demo: a payment enters the ledger and gets its deposit invoice with its confirmation,
+// and the final invoice takes every deposit off -- the figures and the refusals of supabase/tests/database/927.
+import 'package:deskilo/core/demo/data/demo_money.dart';
+import 'package:deskilo/core/demo/data/fake_customer_orders.dart';
+import 'package:deskilo/core/demo/data/money/demo_credit_moves.dart';
+import 'package:deskilo/core/demo/demo_fixture.dart';
+import 'package:deskilo/core/demo/demo_scope.dart';
+import 'package:deskilo/core/demo/demo_space_ids.dart';
+import 'package:deskilo/core/demo/demo_spaces.dart';
+import 'package:deskilo/features/events/domain/validation_policy.dart';
+import 'package:deskilo/features/events/domain/workspace_event.dart';
+import 'package:deskilo/features/money/domain/customer_order.dart';
+import 'package:deskilo/features/money/domain/customer_order_payment.dart';
+import 'package:deskilo/features/money/domain/order_deposit.dart';
+import 'package:deskilo/features/money/domain/payment_method.dart';
+import 'package:deskilo/features/money/domain/quote_deposit.dart';
+import 'package:deskilo/features/money/providers/customer_order_providers.dart';
+import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
+import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
+import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+/// Matches the refusal [kind] of an order that names [missing].
+Matcher _refused(OrderRefusalKind kind, [Object? missing]) => throwsA(
+  isA<OrderRefusal>()
+      .having((r) => r.kind, 'kind', kind)
+      .having((r) => r.missing, 'missing', missing ?? anything),
+);
+
+void main() {
+  const home = demoFirstSpaceId;
+  late ProviderContainer container;
+  late FakeCustomerOrderRepository orders;
+  late DemoMoney money;
+  late String customer;
+  var request = 0;
+
+  setUp(() async {
+    final fixture = DemoFixture.build();
+    container = ProviderContainer(overrides: demoOverrides(fixture))..listen(currentWorkspaceProvider, (_, _) {});
+    await container.read(currentWorkspaceProvider.future);
+    orders = container.read(customerOrderRepositoryProvider) as FakeCustomerOrderRepository;
+    money = fixture.space(DemoSpaceKey.home).money;
+    // the owner who records a payment may confirm it too
+    money.eventRepository!.policies
+      ..removeWhere((p) => p.eventType == 'payment')
+      ..add(ValidationPolicy.defaults(home, 'payment').copyWith(ownerMaySelfValidate: true));
+    customer = (await orders.orders(home)).orders.first.subjectId;
+  });
+  tearDown(() => container.dispose());
+
+  /// One service line at [price] before its VAT of 20 %.
+  StandaloneLine line(String price) => StandaloneLine(
+    description: 'Work',
+    quantity: '1',
+    unitCode: 'unit',
+    unitLabel: 'unit',
+    unEceCode: 'C62',
+    unitPrice: price,
+  );
+
+  /// A confirmed order over [price] before VAT; 83.33 is 100.00 with it.
+  Future<String> order([String price = '83.33']) async {
+    final saved = await orders.saveDraft(home, input: OrderDraftInput(subjectId: customer, lines: [line(price)]));
+    await orders.confirm(home, saved.orderId, revision: saved.revision, version: saved.version);
+    return saved.orderId;
+  }
+
+  Future<CustomerOrder> read(String id) async => orders.orderById(home, id);
+  Future<OrderDeposits> deposits(String id) async => (await read(id)).payment.deposits!;
+
+  /// Records [cents] on the order [id]; the event it answers.
+  Future<String> record(String id, int cents, {int? vat, String? requestId}) => orders.recordPayment(
+    home,
+    id,
+    input: OrderPaymentInput(
+      amountMinor: cents,
+      method: PaymentMethod.bankTransfer,
+      paidOn: money.standaloneInvoiceCommands.today,
+      note: 'advance',
+      depositVatMinor: vat,
+    ),
+    requestId: requestId ?? 'request-${++request}',
+  );
+
+  Future<void> decide(String event, {bool accept = true}) => money.eventRepository!.respond(event, accept: accept);
+
+  /// Records [cents] on the order [id] and confirms it.
+  Future<void> pay(String id, int cents) async => decide(await record(id, cents));
+
+  Invoice invoiceOf(String id) => money.invoices.firstWhere((i) => i.id == id);
+  int vatOf(Invoice i) => i.vatTotals.fold(0, (sum, v) => sum + v.vatCents);
+
+  /// The final invoice of the order [id].
+  Future<Invoice> finalInvoice(String id) async {
+    final today = money.standaloneInvoiceCommands.today;
+    final prep = await orders.prepareInvoice(home, id, serviceDate: today, dueOn: today);
+    expect(prep.missing, isEmpty);
+    final made = await orders.invoice(home, id, draftRevision: prep.draftRevision, requestId: 'final-$id');
+    return invoiceOf(made.invoiceId);
+  }
+
+  test('a payment waits in the requests; confirmed it is in the ledger and makes a paid deposit invoice', () async {
+    final id = await order();
+    final shown = await orders.paymentDeposit(home, id, amountMinor: 4000);
+    expect((shown.state, shown.vatMinor), (PaymentDepositState.made, 667));
+    final event = await record(id, 4000, vat: 667);
+    expect(money.eventRepository!.events.firstWhere((e) => e.id == event).status, EventStatus.pending);
+    expect((await deposits(id)).standing, isEmpty);
+    expect((await read(id)).payment.advancePendingMinor, 4000);
+    final before = money.ledger.length;
+
+    await decide(event);
+
+    expect(money.ledger.length, before + 1);
+    final made = (await deposits(id)).standing.single;
+    expect((made.amountMinor, made.vatMinor, made.dueMinor, made.fromPayment), (4000, 667, 0, true));
+    final payment = (await read(id)).payment;
+    expect((payment.advanceMinor, payment.advancePendingMinor), (0, 0));
+  });
+
+  test('a refused payment makes nothing and gives its amount free', () async {
+    final id = await order();
+    final event = await record(id, 10000);
+    await expectLater(record(id, 1), _refused(OrderRefusalKind.advanceTooHigh, ['0']));
+    await decide(event, accept: false);
+    expect((await deposits(id)).standing, isEmpty);
+    await pay(id, 10000);
+    expect((await deposits(id)).totalMinor, 10000);
+  });
+
+  test('a payment moved to another customer takes its deposit back, credited in full', () async {
+    final id = await order();
+    await pay(id, 4000);
+    final made = (await deposits(id)).standing.single;
+    final other = (await orders.orders(home)).orders.firstWhere((o) => o.subjectId != customer).subjectId;
+    await DemoCreditMoves(money).moveCredit(
+      creditId: money.ledger.last.id,
+      toMemberId: other,
+      reason: 'wrong customer',
+      requestId: 'move',
+    );
+    expect(money.invoices.where((i) => i.creditOfInvoiceId == made.invoiceId).single.totalCents, -4000);
+    expect((await deposits(id)).standing, isEmpty);
+    await pay(id, 10000);
+  });
+
+  test('three payments use the order up: the final invoice is 0.00 and the VAT together is the one of the order', () async {
+    final id = await order();
+    for (final cents in [3333, 3333, 3334]) {
+      await pay(id, cents);
+    }
+    final made = (await deposits(id)).standing;
+    expect(made.map((d) => d.amountMinor), [3333, 3333, 3334]);
+    final last = await finalInvoice(id);
+    expect(last.totalCents, 0);
+    expect(last.lines.where((l) => l.deductsDeposit), hasLength(3));
+    expect(made.fold(vatOf(last), (sum, d) => sum + d.vatMinor), 1667);
+    expect((await deposits(id)).applies, isFalse);
+  });
+
+  test('a deposit asked before the money holds payments and the final invoice until it is paid', () async {
+    final id = await order();
+    final port = container.read(orderDepositPortProvider);
+    final today = money.standaloneInvoiceCommands.today;
+    final prep = await port.prepare(home, id, ask: const DepositShare(30), dueOn: today);
+    expect(prep.missing, isEmpty);
+    final made = await port.issue(home, id, draftRevision: prep.draftRevision, requestId: 'ask');
+    final again = await port.issue(home, id, draftRevision: prep.draftRevision, requestId: 'ask');
+    expect((again.invoiceId, again.replayed), (made.invoiceId, true));
+
+    await expectLater(record(id, 100), _refused(OrderRefusalKind.depositUnpaid, [made.number, '3000']));
+    await expectLater(
+      port.prepare(home, id, ask: const DepositShare(10), dueOn: today),
+      _refused(OrderRefusalKind.depositUnpaid, [made.number, '3000']),
+    );
+    final held = await orders.prepareInvoice(home, id, serviceDate: today, dueOn: today);
+    expect(held.missing, ['deposit_unpaid']);
+
+    await money.invoiceCommands.matchInvoice(
+      invoiceId: made.invoiceId,
+      paymentLedgerId: money.seedPayment(customer, 3000),
+      resolution: MatchResolution.exact,
+    );
+    await expectLater(
+      port.prepare(home, id, ask: const DepositAmount(7001), dueOn: today),
+      throwsA(isA<QuoteDepositRefusal>().having((r) => r.belowCents, 'below', 7001)),
+    );
+    await pay(id, 2000);
+    final last = await finalInvoice(id);
+    expect((last.totalCents, vatOf(last)), (5000, 1667 - 500 - 333));
+  });
+
+  test('what is missing for the invoice is named, and the payment gets it later, once', () async {
+    final id = await order();
+    money.invoiceMissing = ['seller_address'];
+    expect((await orders.paymentDeposit(home, id, amountMinor: 4000)).missing, ['seller_address']);
+    await pay(id, 4000);
+    final gap = (await deposits(id)).missing.single;
+    expect(gap.amountMinor, 4000);
+    expect(gap.missing, ['seller_address']);
+    expect((await read(id)).payment.advanceMinor, 4000);
+
+    money.invoiceMissing = [];
+    for (var i = 0; i < 2; i++) {
+      expect((await orders.makeDeposit(home, id, paymentId: gap.paymentId)).state, PaymentDepositState.made);
+    }
+    final all = await deposits(id);
+    expect((all.standing.length, all.missing.length), (1, 0));
+  });
+
+  test('the same request is one payment, and a VAT that changed since it was shown refuses it', () async {
+    final id = await order();
+    final first = await record(id, 4000, requestId: 'same');
+    expect(await record(id, 4000, requestId: 'same'), first);
+    await expectLater(record(id, 1000, vat: 1), _refused(OrderRefusalKind.depositVatChanged));
+    expect((await read(id)).payment.advancePendingMinor, 4000);
+  });
+
+  test('an amendment is not confirmed below the deposits, and a cancelled order still says them', () async {
+    final id = await order();
+    await pay(id, 4000);
+    final next = await orders.amend(home, id);
+    final saved = await orders.saveDraft(
+      home,
+      orderId: id,
+      expectedVersion: next.version,
+      input: OrderDraftInput(subjectId: customer, lines: [line('25.00')]),
+    );
+    await expectLater(
+      orders.confirm(home, id, revision: saved.revision, version: saved.version),
+      _refused(OrderRefusalKind.belowDeposits, ['1000']),
+    );
+    await orders.discardDraft(home, id);
+    await orders.cancel(home, id, reason: 'no longer needed');
+    final said = await deposits(id);
+    expect((said.standing.single.amountMinor, said.applies), (4000, false));
+  });
+}

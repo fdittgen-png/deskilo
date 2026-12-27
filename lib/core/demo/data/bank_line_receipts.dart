@@ -5,6 +5,8 @@
 // bank_line_take_back_idle). A movement recorded whole for one customer is one credit of its whole amount. Spread over
 // several customers it is one credit per customer, each of exactly their parts, and what they leave over is nobody's:
 // it is free on the movement. The Demo keeps no correcting entries: a payment taken back leaves the ledger.
+import 'dart:async';
+
 import 'dart:convert';
 
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
@@ -288,6 +290,8 @@ mixin DemoBankLineReceipts implements BankStatementRepository {
   /// Takes the payment [paymentId] of the movement [lineId] back for [reason]: its amount is free on the movement. When
   /// it was the first, the next one takes its place; without another the movement is open.
   BankLineStatus takeBack(String lineId, String paymentId, String reason, String requestId) {
+    // the deposit invoice made from this payment goes with it; an invoice somebody assigned it to still refuses
+    unawaited(money.onPaymentBack?.call(paymentId));
     _requireIdle(paymentId);
     _forget(lineId, paymentId, reason, requestId);
     return lineOf(lineId).status;

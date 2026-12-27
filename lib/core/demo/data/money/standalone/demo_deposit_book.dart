@@ -16,9 +16,12 @@ import '../../demo_line_prices.dart';
 import '../demo_payment_apply.dart';
 import 'demo_standalone_book.dart';
 
-/// One deposit asked on a quote, with the lines of its invoice as they were frozen.
+/// One deposit of a quote or of an order, with the lines of its invoice as they were frozen; paymentId is the ledger
+/// credit it was made from, null when it was asked before the money.
 typedef DemoAskedDeposit = ({
-  String quoteId,
+  String? quoteId,
+  String? orderId,
+  String? paymentId,
   String invoiceId,
   num? percent,
   int amountCents,
@@ -36,7 +39,7 @@ _Sums _sumsOf(Map<String, Object?> line) {
   return (net: of('net_minor'), tax: of('tax_minor'), gross: of('gross_minor'));
 }
 
-/// The deposits of one space's quotes.
+/// The deposits of one space's quotes and orders.
 class DemoDepositBook {
   DemoDepositBook(this._b);
 
@@ -47,6 +50,9 @@ class DemoDepositBook {
 
   /// The quote whose final invoice a draft is, directly or through its order.
   final Map<String, String> finalOf = {};
+
+  /// The order whose final invoice a draft is.
+  final Map<String, String> finalOfOrder = {};
 
   /// What each line of a deposit's draft was asked for, 'goods' or 'service'.
   final Map<String, List<String>> askedFor = {};
@@ -60,11 +66,91 @@ class DemoDepositBook {
   /// What credit notes left of [invoice].
   int _left(Invoice invoice) => _credits(invoice.id).fold(invoice.totalCents, (sum, c) => sum + c.totalCents);
 
-  /// The deposit that stands on [quoteId]: its invoice is neither void nor credited in full. Null without one.
-  DemoAskedDeposit? standing(String? quoteId) => asked.reversed.where((d) {
-    final invoice = d.quoteId == quoteId ? _invoice(d.invoiceId) : null;
-    return invoice != null && !invoice.isVoided && _left(invoice) > 0;
-  }).firstOrNull;
+  /// The deposit asked on [quoteId] that stands; null without one.
+  DemoAskedDeposit? standing(String? quoteId) =>
+      quoteId == null ? null : standingOf(quoteId: quoteId).lastOrNull;
+
+  /// Whether [d] is a deposit of the order [orderId] or of the quote [quoteId] it was made from.
+  static bool _belongs(DemoAskedDeposit d, String? orderId, String? quoteId) =>
+      (orderId != null && d.orderId == orderId) || (quoteId != null && d.quoteId == quoteId);
+
+  /// Every deposit of the order [orderId] and of the quote [quoteId] it was made from whose invoice is neither void nor
+  /// credited in full, the oldest first.
+  List<DemoAskedDeposit> standingOf({String? orderId, String? quoteId}) => [
+    for (final d in asked)
+      if (_belongs(d, orderId, quoteId))
+        if (_invoice(d.invoiceId) case final invoice? when !invoice.isVoided && _left(invoice) > 0) d,
+  ];
+
+  /// The invoice of the deposit [d].
+  Invoice invoiceOf(DemoAskedDeposit d) => _invoice(d.invoiceId)!;
+
+  /// The VAT within the line snapshots [lines].
+  int vatOf(List<Map<String, Object?>> lines) => lines.fold(0, (sum, l) => sum + _sumsOf(l).tax);
+
+  /// What the standing deposits of an order and its quote took of each rate, category and kind, less what their credit
+  /// notes gave back: the key demoDepositSplit reads a rate by.
+  Map<(num, String, String), int> takenOf(String? orderId, String? quoteId) {
+    final taken = <(num, String, String), int>{};
+    for (final d in standingOf(orderId: orderId, quoteId: quoteId)) {
+      for (final l in d.lines) {
+        final commercial = l['commercial']! as Map;
+        final kind = (commercial['deposit'] as Map?)?['for'] as String? ?? 'service';
+        final key = (l['vat_percent']! as num, '${l['vat_category'] ?? ''}', kind);
+        final left = _sumsOf(l).gross + _creditedOf(d.invoiceId, '${commercial['line_id']}').gross;
+        taken[key] = (taken[key] ?? 0) + left;
+      }
+    }
+    return taken;
+  }
+
+  /// The payments of the invoice [invoiceId], one by one.
+  List<InvoiceMatch> _paymentsOf(String invoiceId) =>
+      _b.money.invoiceMatchPaymentsStore[invoiceId] ?? [?_b.money.invoiceMatchesStore[invoiceId]];
+
+  /// What the payment [creditId] paid on the deposits of an order and its quote, those given back among them.
+  int paidWith(String creditId, {String? orderId, String? quoteId}) => asked
+      .where((d) => _belongs(d, orderId, quoteId))
+      .expand((d) => _paymentsOf(d.invoiceId))
+      .where((p) => p.paymentLedgerId == creditId)
+      .fold(0, (sum, p) => sum + p.paidCents);
+
+  /// Takes the payment [creditId] off the invoice [invoiceId]: what it paid there is owed again.
+  void unpay(String invoiceId, String creditId) {
+    final money = _b.money;
+    final gone = _paymentsOf(invoiceId).where((p) => p.paymentLedgerId == creditId).toList();
+    if (gone.isEmpty) return;
+    final cents = gone.fold(0, (sum, p) => sum + p.paidCents);
+    final kept = _paymentsOf(invoiceId).where((p) => p.paymentLedgerId != creditId).toList();
+    money.usePayment(creditId, -cents);
+    money.invoiceMatchPaymentsStore.remove(invoiceId);
+    money.invoiceMatchesStore.remove(invoiceId);
+    if (kept.isEmpty) return;
+    money.invoiceMatchPaymentsStore[invoiceId] = kept;
+    money.invoiceMatchesStore[invoiceId] = InvoiceMatch(
+      invoiceId: invoiceId,
+      paidCents: kept.fold(0, (sum, p) => sum + p.paidCents),
+      resolution: MatchResolution.underAccepted.wire,
+      note: kept.last.note,
+      paymentLedgerId: kept.last.paymentLedgerId,
+      matchedAt: kept.last.matchedAt,
+      byName: kept.last.byName,
+    );
+  }
+
+  /// What the order says of its deposit [d], by the names of order_deposits_json on the server.
+  Map<String, Object?> sayOfOrder(DemoAskedDeposit d) {
+    final invoice = invoiceOf(d);
+    return {
+      'invoice_id': invoice.id,
+      'number': invoice.number,
+      'amount_minor': invoice.totalCents,
+      'vat_minor': vatOf(d.lines),
+      'due_minor': max(0, invoice.totalCents - demoSettledCents(_b.money, invoice)),
+      'from_payment': d.paymentId != null,
+      'asked_on': isoDay(d.askedOn),
+    };
+  }
 
   /// What the quote [quoteId] and its order say about the deposit that stands, by the server's names.
   Map<String, Object?>? say(String? quoteId) {
@@ -141,32 +227,32 @@ class DemoDepositBook {
     ];
   }
 
-  /// The lines that take the standing deposit off the final invoice of [draftId], whose own lines are [lines] (null
-  /// while one is incomplete), and what stops it: an unpaid deposit is never taken off, nor one larger than what a rate has.
+  /// The lines that take every standing deposit off the final invoice of [draftId], whose own lines are [lines] (null
+  /// while one is incomplete), and what stops it: an unpaid deposit is never taken off, nor more than what a rate has.
   ({List<Map<String, Object?>> lines, List<String> missing}) deduction(
     String workspaceId,
     String draftId,
     List<Map<String, Object?>>? lines,
   ) {
-    final d = standing(finalOf[draftId]);
-    if (d == null) return (lines: const [], missing: const []);
-    final invoice = _invoice(d.invoiceId)!;
-    if (demoSettledCents(_b.money, invoice) < invoice.totalCents) {
+    final deposits = standingOf(orderId: finalOfOrder[draftId], quoteId: finalOf[draftId]);
+    if (deposits.any((d) => demoSettledCents(_b.money, invoiceOf(d)) < invoiceOf(d).totalCents)) {
       return (lines: const [], missing: const ['deposit_unpaid']);
     }
-    final label = depositDeductionLabel(
-      invoice.number,
-      language: languageOf(workspaceId),
-      arrhes: isArrhes(workspaceId, invoice.memberId),
-    );
-    final off = [
-      for (final l in d.lines)
-        ?_taken(d, l, label),
-    ];
+    final off = <Map<String, Object?>>[];
+    for (final d in deposits) {
+      final invoice = invoiceOf(d);
+      final label = depositDeductionLabel(
+        invoice.number,
+        language: languageOf(workspaceId),
+        arrhes: isArrhes(workspaceId, invoice.memberId),
+      );
+      off.addAll(d.lines.map((l) => _taken(d, l, label)).nonNulls);
+    }
     final all = [
       for (final l in [...?lines, ...off]) (l['vat_percent']! as num, '${l['vat_category']}', _sumsOf(l)),
     ];
-    if (lines != null && _belowZero(all)) {
+    // net and tax are rounded for each deposit: together they may pass the order's by a cent for each
+    if (lines != null && _belowZero(all, netCents: deposits.length)) {
       return (lines: const [], missing: const ['deposit_exceeds']);
     }
     return (lines: off, missing: const []);
@@ -206,14 +292,15 @@ class DemoDepositBook {
     };
   }
 
-  /// Whether the [lines], given as rate, category and amounts, come below zero in one rate and category.
-  bool _belowZero(Iterable<(num, String, _Sums)> lines) {
+  /// Whether the [lines], given as rate, category and amounts, come below zero in one rate and category, their net by
+  /// more than [netCents].
+  bool _belowZero(Iterable<(num, String, _Sums)> lines, {int netCents = 0}) {
     final sums = <(num, String), ({int net, int gross})>{};
     for (final (percent, category, s) in lines) {
       final before = sums[(percent, category)] ?? (net: 0, gross: 0);
       sums[(percent, category)] = (net: before.net + s.net, gross: before.gross + s.gross);
     }
-    return sums.values.any((s) => s.net < 0 || s.gross < 0);
+    return sums.values.any((s) => s.net < -netCents || s.gross < 0);
   }
 
   /// The [lines] of issued documents as [_belowZero] reads them.

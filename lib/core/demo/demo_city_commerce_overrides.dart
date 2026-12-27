@@ -44,6 +44,7 @@ import 'data/demo_workspace_domain.dart';
 import 'data/fake_billing_customers.dart' show FakeBillingCustomerRepository;
 import 'data/fake_business_payables.dart';
 import 'data/fake_business_receivables.dart';
+import 'data/fake_customer_orders.dart';
 import 'data/fake_customer_quotes.dart';
 import 'data/item_kpi_repository.dart';
 import 'data/kpi_repositories.dart';
@@ -189,6 +190,10 @@ List<Override> demoCityCommerceOverrides(DemoFixture fixture) {
       demoBusinessLinks(fixture);
       return demoPartyLinkEngagements(fixture, demoPartyLinks(fixture, buying.home.suppliers), demoEngagementsNow(ref));
     }),
+    // the deposits asked of the space's orders, through the same money
+    orderDepositPortProvider.overrideWith(
+      (ref) => (ref.watch(customerOrderRepositoryProvider) as FakeCustomerOrderRepository).deposits!,
+    ),
     // the deposits of those quotes, through the same space's money
     quoteDepositPortProvider.overrideWith(
       (ref) => (ref.watch(customerQuoteRepositoryProvider) as FakeCustomerQuoteRepository).deposits,
