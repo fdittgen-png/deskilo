@@ -62,7 +62,7 @@ void main() {
     // were the literals of the closure it replaced (#1650 C3).
     final closure = source.substring(
       source.indexOf('String? appRedirect('),
-      source.indexOf('bool _refusedByPermissions('),
+      source.indexOf('String? _refusedByPermissions('),
     );
     for (final literal in [
       "'/auth'",
