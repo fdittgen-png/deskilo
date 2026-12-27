@@ -16,11 +16,9 @@
   "projectMilestoneColumnInvoice": "Rechnung",
   "projectMilestoneFieldTitle": "Was geliefert wird",
   "projectMilestoneFieldDue": "Fällig am",
-  "projectMilestoneFieldWeight": "Gewicht",
   "projectMilestoneWeightHelp": "Wie viel des Projekts er ist, gemessen an den anderen Meilensteinen",
   "projectMilestoneWeightProblem": "Ganze Zahl von 1 bis 1000",
-  "projectMilestoneShare": "{percent} % des Projekts",
-  "projectMilestonePercent": "{percent} %",
+  "projectMilestoneShare": "{percent} des Projekts",
   "projectMilestoneFieldPrice": "Festpreis ohne USt",
   "projectMilestonePriceHelp": "Leer lassen, um die Arbeit nach Stunden abzurechnen",
   "projectMilestoneAmountProblem": "Ein Betrag über 0 mit höchstens {digits} Nachkommastellen",
@@ -48,7 +46,7 @@
   "projectMilestoneRestore": "Wiederherstellen",
   "projectMilestoneRemove": "Entfernen",
   "projectMilestoneRemoveTitle": "„{title}“ entfernen?",
-  "projectMilestoneHeld": "{count, plural, =1{1 offener Zeiteintrag gehört jetzt zum Preis und ist nicht mehr abrechenbar.} other{{count} offene Zeiteinträge gehören jetzt zum Preis und sind nicht mehr abrechenbar.}}",
+  "projectMilestoneHeld": "{count, plural, one{1 offener Zeiteintrag gehört jetzt zum Preis und ist nicht mehr abrechenbar.} other{{count} offene Zeiteinträge gehören jetzt zum Preis und sind nicht mehr abrechenbar.}}",
   "projectMilestoneChanged": "Jemand anderes hat diesen Meilenstein inzwischen geändert. Ihre Eingaben stehen noch hier.",
   "projectMilestoneReadAgain": "Neuen Stand zeigen",
   "projectMilestonePriceOnDraft": "Die Zeile steht auf einem Entwurf: Preis und Abnahme bleiben, bis sie dort entfernt ist.",
@@ -67,7 +65,7 @@
   "projectMilestoneExtraHelp": "Sonst ist es im Preis des Meilensteins enthalten",
   "projectMilestoneOf": "Meilenstein: {title}",
   "projectMilestoneChoose": "Meilenstein wählen",
-  "projectMilestoneDelivered": "{percent} % geliefert",
+  "projectMilestoneDelivered": "{percent} geliefert",
   "projectMilestoneNext": "Nächster Meilenstein: {title}",
-  "projectMilestonesWait": "{count, plural, =1{1 Meilenstein mit Preis wartet auf die Abnahme des Kunden.} other{{count} Meilensteine mit Preis warten auf die Abnahme des Kunden.}}"
+  "projectMilestonesWait": "{count, plural, one{1 Meilenstein mit Preis wartet auf die Abnahme des Kunden.} other{{count} Meilensteine mit Preis warten auf die Abnahme des Kunden.}}"
 }

@@ -7,6 +7,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/realtime/saved_to.dart';
+import '../../../core/state/settled_value.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/trace/guarded.dart';
 import '../../../core/ui/dropdown_field.dart';
@@ -17,6 +18,7 @@ import '../domain/project.dart';
 import '../domain/project_milestone.dart';
 import '../domain/project_milestone_pick.dart';
 import '../providers/project_milestone_providers.dart';
+import 'project_contacts.dart' show ProjectMilestoneAsk;
 import 'project_editor_state.dart';
 import 'project_milestone_form.dart';
 import 'project_milestone_words.dart';
@@ -35,8 +37,7 @@ class ProjectMilestoneField extends ConsumerWidget {
     final project = editor.project;
     if (project == null) return const SizedBox.shrink();
     final key = (workspaceId: editor.request.workspaceId, project: project);
-    // #4414 kept: an entry is filed without a milestone too, so a failed read only leaves the choice out
-    final all = ref.watch(projectMilestonesProvider(key)).value ?? const [];
+    final all = ref.watch(projectMilestonesProvider(key)).settled ?? const []; // empty-ok: an entry is filed without one too
     if (all.every((m) => m.archived)) return const SizedBox.shrink();
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -101,14 +102,14 @@ class ProjectEntryMilestone extends ConsumerWidget {
   final ProjectEntry entry;
 
   /// Asks for another milestone; null on a closed project, and without the function.
-  final ValueChanged<ProjectEntry>? onChoose;
+  final ProjectMilestoneAsk? onChoose;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final workspace = ref.watch(currentWorkspaceProvider.select((w) => w.value?.id));
     if (workspace == null) return const SizedBox.shrink();
-    // #4414 kept: the work is told without the name of its milestone when that could not be read
-    final all = ref.watch(projectMilestonesProvider((workspaceId: workspace, project: entry.project))).value ?? const [];
+    final read = ref.watch(projectMilestonesProvider((workspaceId: workspace, project: entry.project)));
+    final all = read.settled ?? const []; // empty-ok: the work is told without the name of its milestone
     final own = all.where((m) => m.id == entry.milestone).firstOrNull;
     final open = const {ProjectEntryState.ready, ProjectEntryState.notBillable}.contains(entry.state);
     final choose = open && all.any((m) => !m.archived) && all.every((m) => m.line?.id != entry.id) ? onChoose : null;
@@ -128,7 +129,7 @@ class ProjectEntryMilestone extends ConsumerWidget {
             if (choose != null)
               TextButton(
                 key: ValueKey('project-entry-milestone-${entry.id}'),
-                onPressed: () => choose(entry),
+                onPressed: () => choose(entry, all),
                 child: Text(context.l10n.projectMilestoneChoose),
               ),
           ],
@@ -138,31 +139,35 @@ class ProjectEntryMilestone extends ConsumerWidget {
   }
 }
 
-/// Asks which milestone [entry], which stands already, is for, and files the answer.
-Future<void> openProjectEntryMilestone(BuildContext context, String workspaceId, ProjectEntry entry) {
-  final l10n = context.l10n;
+/// Asks which of the milestones [known] the [entry], which stands already, is for, and files the answer.
+Future<void> openProjectEntryMilestone(
+  BuildContext context,
+  String workspaceId,
+  ProjectEntry entry,
+  List<ProjectMilestone> known,
+) {
+  final l10n = context.l10n, save = MaterialLocalizations.of(context).saveButtonLabel;
   final pick = ProjectMilestonePick(entry.milestone, extra: entry.state != ProjectEntryState.notBillable);
   return showScopedFormSheet(
     context,
     (ref) => AppFormSheet(
       title: l10n.projectMilestoneChoose,
-      submitLabel: MaterialLocalizations.of(context).saveButtonLabel,
+      submitLabel: save,
       submitKey: const ValueKey('entry-milestone-save'),
       onSubmit: () => guardSave(
         domain: 'projects',
         message: 'the milestone of an entry was not filed',
         action: () async {
           await ref
-              .read(projectMilestoneRepositoryProvider)
-              .put(workspaceId, entry, pick.id, extra: entry.kind == ProjectKind.time ? pick.extra : null);
+              .read(projectMilestoneActionsProvider)
+              .put(workspaceId, entry, pick);
           await savedTo(ref, projectMilestoneTables);
         },
         problem: (e) => projectMilestoneFailureText(l10n, e),
       ),
       builder: (context, refresh) => _milestoneFields(
         context,
-        // #4414 kept: the way here stands only once the milestones were read
-        ref.read(projectMilestonesProvider((workspaceId: workspaceId, project: entry.project))).value ?? const [],
+        known,
         pick,
         isHour: entry.kind == ProjectKind.time,
         onChosen: refresh,

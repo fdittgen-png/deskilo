@@ -4,6 +4,7 @@
 // before it is sent; when somebody else was faster, what was typed stays until the person reads the new state.
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show Currencies;
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart' show FilteringTextInputFormatter;
 import 'package:flutter_riverpod/flutter_riverpod.dart' show WidgetRef;
 
 import '../../../core/i18n/format_controller.dart';
@@ -13,9 +14,9 @@ import '../../../core/realtime/saved_to.dart';
 import '../../../core/trace/guarded.dart';
 import '../../../core/ui/form_choice_controls.dart';
 import '../../../core/ui/form_kit.dart';
+import '../../../core/ui/open_modal.dart';
 import '../../../l10n/app_localizations.dart';
 import '../application/project_refusal.dart';
-import '../data/project_milestone_repository.dart';
 import '../domain/project.dart';
 import '../domain/project_amount.dart';
 import '../domain/project_dates.dart' show projectDay;
@@ -55,7 +56,7 @@ Future<int?> openProjectMilestone(
         domain: 'projects',
         message: 'milestone save failed',
         action: () async {
-          held = await ref.read(projectMilestoneRepositoryProvider).save(workspaceId, editor.draft);
+          held = await ref.read(projectMilestoneActionsProvider).save(workspaceId, editor.draft);
           await savedTo(ref, projectMilestoneTables);
         },
         problem: (e) {
@@ -87,7 +88,7 @@ Future<void> _readAgain(WidgetRef ref, String workspaceId, _MilestoneEditor edit
     domain: 'projects',
     message: 'milestone read failed',
     action: () async {
-      final now = await ref.read(projectMilestoneRepositoryProvider).of(workspaceId, editor.project.id);
+      final now = await ref.read(projectMilestoneActionsProvider).of(workspaceId, editor.project.id);
       editor.adopt(now);
       refresh();
     },
@@ -199,12 +200,13 @@ List<Widget> _fields(BuildContext context, _MilestoneEditor editor, VoidCallback
       key: const ValueKey('milestone-weight'),
       controller: editor.fields[_weight],
       fieldKey: _weight,
-      label: l10n.projectMilestoneFieldWeight,
+      label: l10n.repartitionWizardWeight,
       helper: switch (editor.share) {
-        final share? => l10n.projectMilestoneShare(share),
+        final share? => l10n.projectMilestoneShare(appFormatOf(context).ratePercent(share)),
         null => l10n.projectMilestoneWeightHelp,
       },
       keyboardType: TextInputType.number,
+      inputFormatters: [FilteringTextInputFormatter.digitsOnly],
       onChanged: (_) => refresh(),
     ),
     const FormGap(),
@@ -222,8 +224,10 @@ List<Widget> _fields(BuildContext context, _MilestoneEditor editor, VoidCallback
         label: l10n.projectMilestoneFieldPrice,
         helper: l10n.projectMilestonePriceHelp,
         keyboardType: const TextInputType.numberWithOptions(decimal: true),
+        inputFormatters: [FilteringTextInputFormatter.allow(RegExp('[0-9.,]'))],
       ),
       AppSwitchRow(
+        key: const ValueKey('milestone-accepts'),
         title: l10n.projectMilestoneAccepts,
         subtitle: l10n.projectMilestoneAcceptsHelp,
         value: editor.accepts,
@@ -246,7 +250,8 @@ Future<bool> openProjectMilestoneReached(
   required ProjectMilestone milestone,
   required String today,
 }) async {
-  final l10n = context.l10n, accepts = act == ProjectMilestoneAct.accept;
+  final l10n = context.l10n, save = MaterialLocalizations.of(context).saveButtonLabel;
+  final accepts = act == ProjectMilestoneAct.accept;
   final fields = FormControllers({_by: '', _reference: ''});
   DateTime? day = DateTime.parse(today);
   var saved = false;
@@ -262,7 +267,7 @@ Future<bool> openProjectMilestoneReached(
     context,
     (ref) => AppFormSheet(
       title: accepts ? l10n.projectMilestoneAccept : l10n.projectMilestoneAchieve,
-      submitLabel: MaterialLocalizations.of(context).saveButtonLabel,
+      submitLabel: save,
       submitKey: const ValueKey('milestone-reach-save'),
       onDispose: fields.dispose,
       validate: () => {_due: ?problem()},
@@ -271,7 +276,7 @@ Future<bool> openProjectMilestoneReached(
         message: 'milestone ${act.name} failed',
         action: () async {
           await ref
-              .read(projectMilestoneRepositoryProvider)
+              .read(projectMilestoneActionsProvider)
               .change(
                 workspaceId,
                 act,
@@ -323,3 +328,25 @@ String? _typed(FormControllers fields, String key) => switch (fields.text(key).t
   '' => null,
   final text => text,
 };
+
+/// Whether the person wants [milestone] gone for good.
+Future<bool> confirmProjectMilestoneRemoval(BuildContext context, ProjectMilestone milestone) async =>
+    await showAppDialog<bool>(
+      context: context,
+      builder: (c) => AlertDialog(
+        title: Text(c.l10n.projectMilestoneRemoveTitle(milestone.title)),
+        actions: [
+          TextButton(
+            key: const ValueKey('milestone-remove-cancel'),
+            onPressed: () => Navigator.pop(c, false),
+            child: Text(MaterialLocalizations.of(c).cancelButtonLabel),
+          ),
+          TextButton(
+            key: const ValueKey('milestone-remove-confirm'),
+            onPressed: () => Navigator.pop(c, true),
+            child: Text(c.l10n.projectMilestoneRemove),
+          ),
+        ],
+      ),
+    ) ??
+    false;

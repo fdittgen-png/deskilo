@@ -38,7 +38,7 @@
   },
   "projectMilestonesArchived": "Archived ({count})",
   "@projectMilestonesArchived": {
-    "description": "filter that shows the archived milestones too",
+    "description": "filter that shows the archived milestones too [not a count: count]",
     "placeholders": {
       "count": {
         "type": "int"
@@ -69,10 +69,6 @@
   "@projectMilestoneFieldDue": {
     "description": "field and column: the day a milestone is due"
   },
-  "projectMilestoneFieldWeight": "Weight",
-  "@projectMilestoneFieldWeight": {
-    "description": "field and column: how much of the project a milestone is"
-  },
   "projectMilestoneWeightHelp": "How much of the project it is, against the other milestones",
   "@projectMilestoneWeightHelp": {
     "description": "helper under the weight while none is typed"
@@ -81,21 +77,12 @@
   "@projectMilestoneWeightProblem": {
     "description": "the typed weight is not one the server takes"
   },
-  "projectMilestoneShare": "{percent} % of the project",
+  "projectMilestoneShare": "{percent} of the project",
   "@projectMilestoneShare": {
     "description": "helper under the weight: the share it is today",
     "placeholders": {
       "percent": {
-        "type": "int"
-      }
-    }
-  },
-  "projectMilestonePercent": "{percent} %",
-  "@projectMilestonePercent": {
-    "description": "the share of a milestone beside its weight",
-    "placeholders": {
-      "percent": {
-        "type": "int"
+        "type": "String"
       }
     }
   },
@@ -109,7 +96,7 @@
   },
   "projectMilestoneAmountProblem": "An amount above 0 with at most {digits} decimals",
   "@projectMilestoneAmountProblem": {
-    "description": "the typed price is not one the server takes",
+    "description": "the typed price is not one the server takes [not a count: digits]",
     "placeholders": {
       "digits": {
         "type": "int"
@@ -217,7 +204,7 @@
       }
     }
   },
-  "projectMilestoneHeld": "{count, plural, =1{1 open time entry is now part of the price and no longer billable.} other{{count} open time entries are now part of the price and no longer billable.}}",
+  "projectMilestoneHeld": "{count, plural, one{1 open time entry is now part of the price and no longer billable.} other{{count} open time entries are now part of the price and no longer billable.}}",
   "@projectMilestoneHeld": {
     "description": "after a price was set: how many time entries it includes now",
     "placeholders": {
@@ -303,12 +290,12 @@
   "@projectMilestoneChoose": {
     "description": "menu entry and form title: which milestone an entry is for"
   },
-  "projectMilestoneDelivered": "{percent} % delivered",
+  "projectMilestoneDelivered": "{percent} delivered",
   "@projectMilestoneDelivered": {
     "description": "overview: the percentage delivered",
     "placeholders": {
       "percent": {
-        "type": "int"
+        "type": "String"
       }
     }
   },
@@ -321,7 +308,7 @@
       }
     }
   },
-  "projectMilestonesWait": "{count, plural, =1{1 milestone with a price waits for the customer's acceptance.} other{{count} milestones with a price wait for the customer's acceptance.}}",
+  "projectMilestonesWait": "{count, plural, one{1 milestone with a price waits for the customer's acceptance.} other{{count} milestones with a price wait for the customer's acceptance.}}",
   "@projectMilestonesWait": {
     "description": "why a project cannot be closed",
     "placeholders": {

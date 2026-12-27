@@ -1,5 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
+// Reaches openProjectMilestone, openProjectMilestoneReached, confirmProjectMilestoneRemoval and openProjectEntryMilestone.
+//
 // The milestones of a project on its page: read, made, achieved, accepted, invoiced and put aside, on a wide page and on a
 // phone, with larger letters and in German, and what is said when somebody else was faster.
 import 'package:deskilo/core/demo/data/demo_projects.dart';
@@ -92,7 +94,7 @@ void main() {
       await _open(tester, size: size);
       expect(find.text('Rooms planned'), findsOneWidget);
       expect(find.text('First workshop'), findsOneWidget);
-      expect(find.textContaining('30 %'), findsOneWidget);
+      expect(find.textContaining('30%'), findsOneWidget);
       expect(find.textContaining('€2,160'), findsOneWidget);
       expect(find.text('Achieved'), findsOneWidget);
       expect(find.text('Planned'), findsNWidgets(2));
@@ -135,7 +137,7 @@ void main() {
     expect(find.text('Whole number from 1 to 1000'), findsOneWidget);
     await _type(tester, 'milestone-title', 'Photos');
     await _type(tester, 'milestone-weight', '100');
-    expect(find.text('50 % of the project'), findsOneWidget);
+    expect(find.text('50% of the project'), findsOneWidget);
     await _press(tester, 'milestone-save');
     expect(find.text('Photos'), findsOneWidget);
     expect(await door.server(ws, 'overview', {'project': _p}), containsPair('percent', 10));
@@ -224,7 +226,7 @@ void main() {
 
   testWidgets('the overview says how much is delivered and what comes next', (tester) async {
     await _open(tester, part: 'overview', size: _phone);
-    expect(find.text('20 % delivered'), findsOneWidget);
+    expect(find.text('20% delivered'), findsOneWidget);
     expect(tester.widget<LinearProgressIndicator>(_key('project-delivered')).value, 0.2);
     expect(find.textContaining('Next milestone: First workshop'), findsOneWidget);
   });

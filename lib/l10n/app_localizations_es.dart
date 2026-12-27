@@ -43660,8 +43660,8 @@ class AppLocalizationsEs extends AppLocalizations {
   String get projectMilestoneDayToCome => 'Ese día aún no ha llegado.';
 
   @override
-  String projectMilestoneDelivered(int percent) {
-    return '$percent % entregado';
+  String projectMilestoneDelivered(String percent) {
+    return '$percent entregado';
   }
 
   @override
@@ -43682,9 +43682,6 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get projectMilestoneFieldTitle => 'Qué se entrega';
-
-  @override
-  String get projectMilestoneFieldWeight => 'Peso';
 
   @override
   String get projectMilestoneGone => 'Ya no existe.';
@@ -43738,11 +43735,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String get projectMilestoneOpenDocument => 'Abrir';
 
   @override
-  String projectMilestonePercent(int percent) {
-    return '$percent %';
-  }
-
-  @override
   String get projectMilestonePlanned => 'Previsto';
 
   @override
@@ -43784,8 +43776,8 @@ class AppLocalizationsEs extends AppLocalizations {
   String get projectMilestoneReview => 'Revisar';
 
   @override
-  String projectMilestoneShare(int percent) {
-    return '$percent % del proyecto';
+  String projectMilestoneShare(String percent) {
+    return '$percent del proyecto';
   }
 
   @override

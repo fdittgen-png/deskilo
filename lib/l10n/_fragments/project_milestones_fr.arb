@@ -16,11 +16,9 @@
   "projectMilestoneColumnInvoice": "Facture",
   "projectMilestoneFieldTitle": "Ce qui est livré",
   "projectMilestoneFieldDue": "Échéance",
-  "projectMilestoneFieldWeight": "Poids",
   "projectMilestoneWeightHelp": "La part du projet qu'il représente, par rapport aux autres jalons",
   "projectMilestoneWeightProblem": "Nombre entier de 1 à 1000",
-  "projectMilestoneShare": "{percent} % du projet",
-  "projectMilestonePercent": "{percent} %",
+  "projectMilestoneShare": "{percent} du projet",
   "projectMilestoneFieldPrice": "Prix fixe HT",
   "projectMilestonePriceHelp": "Laissez vide pour facturer le travail à l'heure",
   "projectMilestoneAmountProblem": "Un montant supérieur à 0 avec au plus {digits} décimales",
@@ -48,7 +46,7 @@
   "projectMilestoneRestore": "Restaurer",
   "projectMilestoneRemove": "Retirer",
   "projectMilestoneRemoveTitle": "Retirer « {title} » ?",
-  "projectMilestoneHeld": "{count, plural, =1{1 temps ouvert fait maintenant partie du prix et n'est plus facturable.} other{{count} temps ouverts font maintenant partie du prix et ne sont plus facturables.}}",
+  "projectMilestoneHeld": "{count, plural, one{{count} temps ouvert fait maintenant partie du prix et n'est plus facturable.} other{{count} temps ouverts font maintenant partie du prix et ne sont plus facturables.}}",
   "projectMilestoneChanged": "Quelqu'un d'autre a modifié ce jalon entre-temps. Votre saisie est toujours là.",
   "projectMilestoneReadAgain": "Afficher le nouvel état",
   "projectMilestonePriceOnDraft": "Sa ligne est sur un brouillon : le prix et l'acceptation restent tant qu'elle n'en est pas retirée.",
@@ -67,7 +65,7 @@
   "projectMilestoneExtraHelp": "Sinon, le prix du jalon le comprend",
   "projectMilestoneOf": "Jalon : {title}",
   "projectMilestoneChoose": "Choisir le jalon",
-  "projectMilestoneDelivered": "{percent} % livré",
+  "projectMilestoneDelivered": "{percent} livré",
   "projectMilestoneNext": "Prochain jalon : {title}",
-  "projectMilestonesWait": "{count, plural, =1{1 jalon avec un prix attend l'acceptation du client.} other{{count} jalons avec un prix attendent l'acceptation du client.}}"
+  "projectMilestonesWait": "{count, plural, one{{count} jalon avec un prix attend l'acceptation du client.} other{{count} jalons avec un prix attendent l'acceptation du client.}}"
 }

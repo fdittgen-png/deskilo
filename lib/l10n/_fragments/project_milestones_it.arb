@@ -16,11 +16,9 @@
   "projectMilestoneColumnInvoice": "Fattura",
   "projectMilestoneFieldTitle": "Cosa si consegna",
   "projectMilestoneFieldDue": "Scadenza",
-  "projectMilestoneFieldWeight": "Peso",
   "projectMilestoneWeightHelp": "Quanta parte del progetto rappresenta, rispetto agli altri traguardi",
   "projectMilestoneWeightProblem": "Numero intero da 1 a 1000",
-  "projectMilestoneShare": "{percent} % del progetto",
-  "projectMilestonePercent": "{percent} %",
+  "projectMilestoneShare": "{percent} del progetto",
   "projectMilestoneFieldPrice": "Prezzo fisso IVA esclusa",
   "projectMilestonePriceHelp": "Lascia vuoto per fatturare il lavoro a ore",
   "projectMilestoneAmountProblem": "Un importo maggiore di 0 con al massimo {digits} decimali",
@@ -48,8 +46,8 @@
   "projectMilestoneRestore": "Ripristina",
   "projectMilestoneRemove": "Rimuovi",
   "projectMilestoneRemoveTitle": "Rimuovere “{title}”?",
-  "projectMilestoneHeld": "{count, plural, =1{1 tempo aperto fa ora parte del prezzo e non è più fatturabile.} other{{count} tempi aperti fanno ora parte del prezzo e non sono più fatturabili.}}",
-  "projectMilestoneChanged": "Qualcun altro ha modificato questo traguardo nel frattempo. Quello che hai scritto è ancora qui.",
+  "projectMilestoneHeld": "{count, plural, one{1 tempo aperto fa ora parte del prezzo e non è più fatturabile.} other{{count} tempi aperti fanno ora parte del prezzo e non sono più fatturabili.}}",
+  "projectMilestoneChanged": "Qualcun altro ha modificato questo traguardo nel frattempo. Quello che ha scritto è ancora qui.",
   "projectMilestoneReadAgain": "Mostra il nuovo stato",
   "projectMilestonePriceOnDraft": "La sua riga è su una bozza: prezzo e accettazione restano finché non viene tolta.",
   "projectMilestonePriceInvoiced": "È fatturato: prezzo e accettazione restano.",
@@ -67,7 +65,7 @@
   "projectMilestoneExtraHelp": "Altrimenti è compreso nel prezzo del traguardo",
   "projectMilestoneOf": "Traguardo: {title}",
   "projectMilestoneChoose": "Scegli traguardo",
-  "projectMilestoneDelivered": "{percent} % consegnato",
+  "projectMilestoneDelivered": "{percent} consegnato",
   "projectMilestoneNext": "Prossimo traguardo: {title}",
-  "projectMilestonesWait": "{count, plural, =1{1 traguardo con un prezzo attende l'accettazione del cliente.} other{{count} traguardi con un prezzo attendono l'accettazione del cliente.}}"
+  "projectMilestonesWait": "{count, plural, one{1 traguardo con un prezzo attende l'accettazione del cliente.} other{{count} traguardi con un prezzo attendono l'accettazione del cliente.}}"
 }

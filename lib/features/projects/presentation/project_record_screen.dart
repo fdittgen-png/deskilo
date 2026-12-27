@@ -332,7 +332,7 @@ class _ProjectRecordScreenState extends ConsumerState<ProjectRecordScreen>
             : (e, {required billable}) => onEntry(w, 'billable', (acts) => acts.setBillable(w, e, billable: billable)),
         milestone: project.closed || !_parts.contains(ProjectTab.milestones)
             ? null
-            : (e) => unawaited(openProjectEntryMilestone(context, w, e)),
+            : (e, known) => unawaited(openProjectEntryMilestone(context, w, e, known)),
         order: mayOrderFromProject(ref) ? (e) => orderGoods(w, orderFor, supplier: e.supplier) : null,
       ),
     );

@@ -26,19 +26,19 @@ typedef DemoMilestoneBusiness = ({
 const _changes = {'save', 'achieve', 'accept', 'reopen', 'archive', 'restore', 'remove'};
 
 /// The id of the line the price of the milestone [id] puts among the work.
-String demoMilestoneLineId(Object? id) => 'milestone-line-$id';
+String _lineId(Object? id) => 'milestone-line-$id';
 
 /// Whether the entry [e] is the line of its milestone.
-bool demoIsMilestoneLine(DemoProjectRow e) => e['milestone'] != null && e['id'] == demoMilestoneLineId(e['milestone']);
+bool _isLine(DemoProjectRow e) => e['milestone'] != null && e['id'] == _lineId(e['milestone']);
 
 /// Refuses to take the line [e] of a milestone out of the work by itself: the milestone is opened again instead.
 void demoKeepMilestoneLine(DemoProjectRow e) {
-  if (!demoIsMilestoneLine(e)) return;
+  if (!_isLine(e)) return;
   throw demoProjectRefused('id', 'milestone_line', more: {'way': 'reopen', 'milestone': e['milestone']});
 }
 
 /// How far the milestone [m] is, by the server's word.
-String demoMilestoneState(DemoProjectRow m) => switch (m) {
+String _stateOf(DemoProjectRow m) => switch (m) {
   _ when m['archived_on'] != null => 'archived',
   _ when m['achieved_on'] == null => 'planned',
   _ when m['needs_acceptance'] != true => 'achieved',
@@ -65,7 +65,12 @@ class DemoProjectMilestones {
 
   /// Answers [op] with [data] where it is one of the milestones: of the projects' door, or of their own, whose operations
   /// stand behind [prefix]. Null for any other.
-  DemoProjectRow? answer(String op, DemoProjectRow data, {required String prefix, required String marks}) => switch (op) {
+  DemoProjectRow? answer(
+    String op,
+    DemoProjectRow data, {
+    required String prefix,
+    required String marks,
+  }) => switch (op) {
     'milestones' => list(data),
     'set_milestone' => put(data) ? const {'replayed': true} : const {},
     _ when op == '$prefix$marks' => this.marks(data['project']),
@@ -82,7 +87,8 @@ class DemoProjectMilestones {
   /// The milestones of [project], the first due first and those without a day last.
   List<DemoProjectRow> _of(Object? project) {
     final own = [...rows.where((m) => m['project'] == project)], made = {for (final (i, m) in own.indexed) m['id']: i};
-    int order(DemoProjectRow a, DemoProjectRow b) => switch ('${a['due'] ?? '9999'}'.compareTo('${b['due'] ?? '9999'}')) {
+    String day(DemoProjectRow m) => '${m['due'] ?? '9999'}';
+    int order(DemoProjectRow a, DemoProjectRow b) => switch (day(a).compareTo(day(b))) {
       0 => made[a['id']]!.compareTo(made[b['id']]!),
       final days => days,
     };
@@ -91,7 +97,7 @@ class DemoProjectMilestones {
 
   /// The line of the milestone [m] among the work; null while it has none.
   DemoProjectRow? _line(DemoProjectRow m) =>
-      entries.where((e) => e['id'] == demoMilestoneLineId(m['id'])).firstOrNull;
+      entries.where((e) => e['id'] == _lineId(m['id'])).firstOrNull;
 
   /// The answer to `milestones`: those of the project [data] names, each with its state and its line.
   DemoProjectRow list(DemoProjectRow data) {
@@ -102,7 +108,7 @@ class DemoProjectMilestones {
         for (final m in _of(data['project']))
           {
             ...m,
-            'state': demoMilestoneState(m),
+            'state': _stateOf(m),
             if (_line(m) case final line?)
               'line': {
                 'id': line['id'],
@@ -148,7 +154,7 @@ class DemoProjectMilestones {
   static DemoProjectRow _shown(DemoProjectRow m) => {
     for (final key in const ['id', 'project', 'title', 'due'])
       if (m[key] != null) key: m[key],
-    'state': demoMilestoneState(m),
+    'state': _stateOf(m),
   };
 
   /// What the overview of [project] says of its milestones: nothing without any, and while the function is off.
@@ -157,7 +163,7 @@ class DemoProjectMilestones {
     final own = _of(project);
     final counted = own.where((m) => m['archived_on'] == null || m['achieved_on'] != null);
     int weigh(Iterable<DemoProjectRow> of) => of.fold(0, (sum, m) => sum + (m['weight']! as int));
-    final next = own.where((m) => demoMilestoneState(m) == 'planned').firstOrNull;
+    final next = own.where((m) => _stateOf(m) == 'planned').firstOrNull;
     return {
       if (counted.isNotEmpty)
         'percent': weigh(counted.where((m) => m['achieved_on'] != null)) * 100 ~/ weigh(counted),
@@ -169,7 +175,7 @@ class DemoProjectMilestones {
   int awaiting(Object? project) => !business.on
       ? 0
       : rows
-          .where((m) => m['project'] == project && m['amount'] != null && demoMilestoneState(m) == 'awaiting')
+          .where((m) => m['project'] == project && m['amount'] != null && _stateOf(m) == 'awaiting')
           .length;
 
   /// The new entry [data] as it is kept: under a milestone with a price, time is not billed unless it is an extra. An event
@@ -340,7 +346,13 @@ class DemoProjectMilestones {
     if (weight is! int || weight < 1) throw demoProjectRefused('weight', 'not_positive');
     if (weight > 1000) throw demoProjectRefused('weight', 'too_large');
     final next = <String, Object?>{
-      if (m == null) ...{'id': data['id'], 'project': project['id'], 'needs_acceptance': false, 'revision': 0} else ...m,
+      if (m == null) ...{
+        'id': data['id'],
+        'project': project['id'],
+        'needs_acceptance': false,
+        'revision': 0,
+      } else
+        ...m,
       'title': ?title,
       'weight': weight,
       for (final key in const ['due', 'needs_acceptance'])
@@ -400,7 +412,10 @@ class DemoProjectMilestones {
     if (const [demoEntryInReview, demoEntryInvoiced].contains(state)) {
       throw demoProjectRefused('id', 'not_ready', more: {'state': state});
     }
-    return {...m, for (final key in const ['achieved_on', 'accepted_on', 'accepted_by', 'accepted_reference']) key: null};
+    return {
+      ...m,
+      for (final key in const ['achieved_on', 'accepted_on', 'accepted_by', 'accepted_reference']) key: null,
+    };
   }
 
   /// Takes the open hours under [m] off the invoices, whose price holds them now; how many there were.
@@ -430,7 +445,7 @@ class DemoProjectMilestones {
       return;
     }
     entries.insert(0, {
-      'id': demoMilestoneLineId(m['id']),
+      'id': _lineId(m['id']),
       'project': m['project'],
       'kind': 'Sale',
       'minutes': 1,

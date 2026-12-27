@@ -268,8 +268,8 @@ class _InvoiceFormState extends ConsumerState<_InvoiceForm> {
     final format = appFormatOf(context);
     final key = (workspaceId: widget.workspaceId, project: widget.project);
     final read = ref.watch(openProjectBookProvider(key));
-    // #4414 kept: without the names the work stands in one group, as it does without milestones
-    final milestones = ref.watch(projectMilestonesProvider(key)).value ?? const [];
+    final titles = ref.watch(projectMilestonesProvider(key));
+    final milestones = titles.settled ?? const []; // empty-ok: without the names the work stands in one group
     _milestones = {for (final m in milestones) m.id: m.title};
     // a choice that was sent and got no answer stays as it was, so that it can be sent again as the same request
     if (read.value case final book? when read.isCurrent && !identical(book, _book) && !_busy && !_unanswered) {

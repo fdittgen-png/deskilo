@@ -6,6 +6,7 @@ import '../../money/domain/billing_customer.dart';
 import '../../money/providers/billing_customer_providers.dart';
 import '../../money/providers/supplier_providers.dart';
 import '../domain/project.dart';
+import '../domain/project_milestone.dart';
 
 /// A customer or a supplier as the projects know them: an [active] one is offered for new work, any other is only named
 /// where a project or an entry holds it.
@@ -68,6 +69,9 @@ ProjectContacts watchProjectContacts(WidgetRef ref, String workspaceId) {
   );
 }
 
+/// Asks which of the milestones [known] an [entry] is for.
+typedef ProjectMilestoneAsk = void Function(ProjectEntry entry, List<ProjectMilestone> known);
+
 /// What a person can do with an entry of the open project.
 class ProjectEntryActions {
   const ProjectEntryActions({
@@ -85,7 +89,7 @@ class ProjectEntryActions {
   });
 
   /// Asks which milestone an entry is for; null on a closed project, and while the business has no milestones.
-  final ValueChanged<ProjectEntry>? milestone;
+  final ProjectMilestoneAsk? milestone;
 
   /// Turns a scheduled event into billable time; null on a closed project, which takes no new work.
   final ValueChanged<ProjectEntry>? logTime;

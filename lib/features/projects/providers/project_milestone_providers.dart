@@ -2,8 +2,8 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../workspace/domain/workspace_feature.dart';
-import '../../workspace/providers/operation_context_providers.dart';
 import '../../workspace/providers/workspace_providers.dart';
+import '../application/project_milestone_actions.dart';
 import '../data/project_command.dart';
 import '../data/project_milestone_repository.dart';
 import '../domain/project_milestone.dart';
@@ -17,7 +17,7 @@ final projectMilestoneCommandProvider = Provider<ProjectCommand>((ref) {
 });
 
 /// The milestones of the selected workspace, read and changed through its doors.
-final projectMilestoneRepositoryProvider = Provider<ProjectMilestoneRepository>(
+final _projectMilestoneRepositoryProvider = Provider<ProjectMilestoneRepository>(
   (ref) => ProjectMilestoneRepository(ref.watch(projectCommandProvider), ref.watch(projectMilestoneCommandProvider)),
 );
 
@@ -27,5 +27,10 @@ final projectMilestonesProvider = FutureProvider.autoDispose
       final on = ref.watch(
         enabledFeaturesSyncProvider.select((features) => features.contains(WorkspaceFeature.projectMilestones)),
       );
-      return on ? ref.watch(projectMilestoneRepositoryProvider).of(key.workspaceId, key.project) : const [];
+      return on ? ref.watch(_projectMilestoneRepositoryProvider).of(key.workspaceId, key.project) : const [];
     }, name: 'projectMilestonesProvider');
+
+/// What a person does with the milestones of a project.
+final projectMilestoneActionsProvider = Provider<ProjectMilestoneActions>(
+  (ref) => ProjectMilestoneActions(ref.watch(_projectMilestoneRepositoryProvider)),
+);

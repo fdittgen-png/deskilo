@@ -7,7 +7,6 @@ import 'dart:convert';
 
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show Currencies, ExactDecimal, isoDay;
 
-import '../../../features/workspace/domain/workspace_feature.dart';
 import '../../codes/dk_code.dart';
 import '../../codes/pg_code.dart';
 import '../../failure/app_failure.dart';
@@ -136,8 +135,7 @@ DemoProjectMilestones _milestonesOf(
   rows: book.milestones,
   asked: book.asked,
   business: (
-    on: visit == null ||
-        demoFeatureRefusal(visit.workspaces, WorkspaceFeature.projectMilestones, workspaceId: w) == null,
+    on: visit == null || demoMilestonesOn(visit.workspaces, w),
     today: _todayOf(visit, w),
     decimals: _decimalsOf(visit, w),
     stateOf: (e) => demoProjectEntryState(e, sales),
@@ -287,7 +285,9 @@ _Row _listed(
           if (e['review'] case final review?) 'state': review else ...demoProjectStateShown(e, sales),
         }..removeWhere(
           (key, value) =>
-              _unsaid.contains(key) || !buys && _bought.contains(key) || key == 'milestone' && (!states || value == null),
+              _unsaid.contains(key) ||
+              !buys && _bought.contains(key) ||
+              key == 'milestone' && (!states || value == null),
         ),
   ],
 };
@@ -422,7 +422,8 @@ Future<_Row> _onProject(
       _ => null,
     };
     demoCheckGoods(data, goods);
-    _file(book, project, {...milestones.marked(data), ...demoGoodsKept(data, goods)}, team, converting: op == 'convert');
+    final kept = {...milestones.marked(data), ...demoGoodsKept(data, goods)};
+    _file(book, project, kept, team, converting: op == 'convert');
     _keep(book, op, data);
     return {};
   }

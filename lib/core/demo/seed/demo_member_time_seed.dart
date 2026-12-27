@@ -44,7 +44,12 @@ List<Map<String, Object?>> demoOpenHouseMilestones(DateTime now) {
     'revision': 1,
   };
   return [
-    {...row('milestone-plan', 'Rooms planned', 20, -3), 'achieved_on': _day(now, -3), 'was_achieved': true, 'revision': 2},
+    {
+      ...row('milestone-plan', 'Rooms planned', 20, -3),
+      'achieved_on': _day(now, -3),
+      'was_achieved': true,
+      'revision': 2,
+    },
     {...row('milestone-workshop', 'First workshop', 30, 3), 'amount': 2160},
     {...row('milestone-day', 'The day itself', 50, 28), 'needs_acceptance': true},
   ];

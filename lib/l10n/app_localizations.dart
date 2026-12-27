@@ -66750,7 +66750,7 @@ abstract class AppLocalizations {
   /// **'Add the first milestone'**
   String get projectMilestoneAddFirst;
 
-  /// the typed price is not one the server takes
+  /// the typed price is not one the server takes [not a count: digits]
   ///
   /// In en, this message translates to:
   /// **'An amount above 0 with at most {digits} decimals'**
@@ -66831,8 +66831,8 @@ abstract class AppLocalizations {
   /// overview: the percentage delivered
   ///
   /// In en, this message translates to:
-  /// **'{percent} % delivered'**
-  String projectMilestoneDelivered(int percent);
+  /// **'{percent} delivered'**
+  String projectMilestoneDelivered(String percent);
 
   /// menu entry and form title for a milestone that stands
   ///
@@ -66870,12 +66870,6 @@ abstract class AppLocalizations {
   /// **'What is delivered'**
   String get projectMilestoneFieldTitle;
 
-  /// field and column: how much of the project a milestone is
-  ///
-  /// In en, this message translates to:
-  /// **'Weight'**
-  String get projectMilestoneFieldWeight;
-
   /// refusal: somebody removed the milestone or the entry
   ///
   /// In en, this message translates to:
@@ -66885,7 +66879,7 @@ abstract class AppLocalizations {
   /// after a price was set: how many time entries it includes now
   ///
   /// In en, this message translates to:
-  /// **'{count, plural, =1{1 open time entry is now part of the price and no longer billable.} other{{count} open time entries are now part of the price and no longer billable.}}'**
+  /// **'{count, plural, one{1 open time entry is now part of the price and no longer billable.} other{{count} open time entries are now part of the price and no longer billable.}}'**
   String projectMilestoneHeld(int count);
 
   /// state of the invoice line of a milestone
@@ -66947,12 +66941,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Open'**
   String get projectMilestoneOpenDocument;
-
-  /// the share of a milestone beside its weight
-  ///
-  /// In en, this message translates to:
-  /// **'{percent} %'**
-  String projectMilestonePercent(int percent);
 
   /// state of a milestone
   ///
@@ -67029,8 +67017,8 @@ abstract class AppLocalizations {
   /// helper under the weight: the share it is today
   ///
   /// In en, this message translates to:
-  /// **'{percent} % of the project'**
-  String projectMilestoneShare(int percent);
+  /// **'{percent} of the project'**
+  String projectMilestoneShare(String percent);
 
   /// refusal: an archived milestone takes no work and no change
   ///
@@ -67056,7 +67044,7 @@ abstract class AppLocalizations {
   /// **'Whole number from 1 to 1000'**
   String get projectMilestoneWeightProblem;
 
-  /// filter that shows the archived milestones too
+  /// filter that shows the archived milestones too [not a count: count]
   ///
   /// In en, this message translates to:
   /// **'Archived ({count})'**
@@ -67083,7 +67071,7 @@ abstract class AppLocalizations {
   /// why a project cannot be closed
   ///
   /// In en, this message translates to:
-  /// **'{count, plural, =1{1 milestone with a price waits for the customer\'s acceptance.} other{{count} milestones with a price wait for the customer\'s acceptance.}}'**
+  /// **'{count, plural, one{1 milestone with a price waits for the customer\'s acceptance.} other{{count} milestones with a price wait for the customer\'s acceptance.}}'**
   String projectMilestonesWait(int count);
 
   /// Why a project is not closed: time of members waits for a decision

@@ -57689,7 +57689,7 @@
   },
   "projectMilestoneAmountProblem": "An amount above 0 with at most {digits} decimals",
   "@projectMilestoneAmountProblem": {
-    "description": "the typed price is not one the server takes",
+    "description": "the typed price is not one the server takes [not a count: digits]",
     "placeholders": {
       "digits": {
         "type": "int"
@@ -57744,12 +57744,12 @@
   "@projectMilestoneDayToCome": {
     "description": "refusal of a day"
   },
-  "projectMilestoneDelivered": "{percent} % delivered",
+  "projectMilestoneDelivered": "{percent} delivered",
   "@projectMilestoneDelivered": {
     "description": "overview: the percentage delivered",
     "placeholders": {
       "percent": {
-        "type": "int"
+        "type": "String"
       }
     }
   },
@@ -57777,15 +57777,11 @@
   "@projectMilestoneFieldTitle": {
     "description": "field: the title of a milestone"
   },
-  "projectMilestoneFieldWeight": "Weight",
-  "@projectMilestoneFieldWeight": {
-    "description": "field and column: how much of the project a milestone is"
-  },
   "projectMilestoneGone": "It is no longer there.",
   "@projectMilestoneGone": {
     "description": "refusal: somebody removed the milestone or the entry"
   },
-  "projectMilestoneHeld": "{count, plural, =1{1 open time entry is now part of the price and no longer billable.} other{{count} open time entries are now part of the price and no longer billable.}}",
+  "projectMilestoneHeld": "{count, plural, one{1 open time entry is now part of the price and no longer billable.} other{{count} open time entries are now part of the price and no longer billable.}}",
   "@projectMilestoneHeld": {
     "description": "after a price was set: how many time entries it includes now",
     "placeholders": {
@@ -57844,15 +57840,6 @@
   "@projectMilestoneOpenDocument": {
     "description": "button: opens the draft or the invoice the milestone stands on"
   },
-  "projectMilestonePercent": "{percent} %",
-  "@projectMilestonePercent": {
-    "description": "the share of a milestone beside its weight",
-    "placeholders": {
-      "percent": {
-        "type": "int"
-      }
-    }
-  },
   "projectMilestonePlanned": "Planned",
   "@projectMilestonePlanned": {
     "description": "state of a milestone"
@@ -57906,12 +57893,12 @@
   "@projectMilestoneReview": {
     "description": "button: opens the choice of the work for an invoice with the lines of this milestone ticked"
   },
-  "projectMilestoneShare": "{percent} % of the project",
+  "projectMilestoneShare": "{percent} of the project",
   "@projectMilestoneShare": {
     "description": "helper under the weight: the share it is today",
     "placeholders": {
       "percent": {
-        "type": "int"
+        "type": "String"
       }
     }
   },
@@ -57933,7 +57920,7 @@
   },
   "projectMilestonesArchived": "Archived ({count})",
   "@projectMilestonesArchived": {
-    "description": "filter that shows the archived milestones too",
+    "description": "filter that shows the archived milestones too [not a count: count]",
     "placeholders": {
       "count": {
         "type": "int"
@@ -57952,7 +57939,7 @@
   "@projectMilestonesTab": {
     "description": "the part of a project's page with its milestones"
   },
-  "projectMilestonesWait": "{count, plural, =1{1 milestone with a price waits for the customer's acceptance.} other{{count} milestones with a price wait for the customer's acceptance.}}",
+  "projectMilestonesWait": "{count, plural, one{1 milestone with a price waits for the customer's acceptance.} other{{count} milestones with a price wait for the customer's acceptance.}}",
   "@projectMilestonesWait": {
     "description": "why a project cannot be closed",
     "placeholders": {

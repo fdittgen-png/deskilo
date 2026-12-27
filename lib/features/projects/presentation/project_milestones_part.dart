@@ -17,8 +17,6 @@ import '../../../core/ui/async_read_body.dart';
 import '../../../core/ui/empty_state.dart';
 import '../../../core/ui/kit/kit_card.dart';
 import '../../../core/ui/kit/row_menu.dart';
-import '../../../core/ui/open_modal.dart';
-import '../data/project_milestone_repository.dart';
 import '../domain/project.dart';
 import '../domain/project_milestone.dart';
 import '../providers/project_milestone_providers.dart';
@@ -86,13 +84,13 @@ class _ProjectMilestonesPartState extends ConsumerState<ProjectMilestonesPart> {
   /// have been faster.
   Future<void> _do(ProjectMilestoneAct act, ProjectMilestone milestone) async {
     if (_busy) return;
-    if (act == ProjectMilestoneAct.remove && !await _confirmRemoval(milestone) || !mounted) return;
+    if (act == ProjectMilestoneAct.remove && !await confirmProjectMilestoneRemoval(context, milestone) || !mounted) return;
     final l10n = context.l10n;
     setState(() => _busy = true);
     final problem = await guardSave(
       domain: 'projects',
       message: 'milestone ${act.name} failed',
-      action: () => ref.read(projectMilestoneRepositoryProvider).change(widget.workspaceId, act, milestone),
+      action: () => ref.read(projectMilestoneActionsProvider).change(widget.workspaceId, act, milestone),
       problem: (e) => projectMilestoneFailureText(l10n, e),
     );
     if (!mounted) return;
@@ -100,27 +98,6 @@ class _ProjectMilestonesPartState extends ConsumerState<ProjectMilestonesPart> {
     if (problem != null) AppSnack.error(context, problem);
     await savedTo(ref, projectMilestoneTables);
   }
-
-  /// Whether the person wants [milestone] gone for good.
-  Future<bool> _confirmRemoval(ProjectMilestone milestone) async =>
-      await showAppDialog<bool>(
-        context: context,
-        builder: (c) => AlertDialog(
-          title: Text(c.l10n.projectMilestoneRemoveTitle(milestone.title)),
-          actions: [
-            TextButton(
-              onPressed: () => Navigator.pop(c, false),
-              child: Text(MaterialLocalizations.of(c).cancelButtonLabel),
-            ),
-            TextButton(
-              key: const ValueKey('milestone-remove-confirm'),
-              onPressed: () => Navigator.pop(c, true),
-              child: Text(c.l10n.projectMilestoneRemove),
-            ),
-          ],
-        ),
-      ) ??
-      false;
 
   /// What the menu of [m] among [all] offers; a closed project is only tidied up.
   List<RowAction> _menu(List<ProjectMilestone> all, ProjectMilestone m) {
@@ -130,6 +107,7 @@ class _ProjectMilestonesPartState extends ConsumerState<ProjectMilestonesPart> {
       label: label,
       icon: icon,
       destructive: destructive,
+      // recorder-key-exempt: the menu keys its rows by their id
       onSelected: () => _do(act, m),
     );
     if (m.archived) return [act(ProjectMilestoneAct.restore, l10n.projectMilestoneRestore, Icons.unarchive_outlined)];
@@ -139,6 +117,7 @@ class _ProjectMilestonesPartState extends ConsumerState<ProjectMilestonesPart> {
           id: 'edit',
           label: l10n.projectMilestoneEdit,
           icon: Icons.edit_outlined,
+          // recorder-key-exempt: the menu keys its rows by their id
           onSelected: () => _edit(all, m),
         ),
       if (open && m.achieved)
@@ -147,6 +126,7 @@ class _ProjectMilestonesPartState extends ConsumerState<ProjectMilestonesPart> {
           label: l10n.projectMilestoneReopen,
           icon: Icons.undo,
           disabledReason: m.priceStands ? l10n.projectMilestoneOnDocument : null,
+          // recorder-key-exempt: the menu keys its rows by their id
           onSelected: () => _do(ProjectMilestoneAct.reopen, m),
         ),
       act(ProjectMilestoneAct.archive, l10n.projectMilestoneArchive, Icons.archive_outlined),
@@ -195,6 +175,7 @@ class _ProjectMilestonesPartState extends ConsumerState<ProjectMilestonesPart> {
         children: [
           if (rows.isEmpty)
             EmptyState(
+              key: const ValueKey('milestones-none'),
               icon: Icons.flag_outlined,
               title: l10n.projectMilestonesEmpty,
               subtitle: l10n.projectMilestonesEmptyHelp,
@@ -234,7 +215,7 @@ class _ProjectMilestonesPartState extends ConsumerState<ProjectMilestonesPart> {
 
   /// The weight of [m] with its share of the whole; an archived one that was never achieved has none.
   String _weight(List<ProjectMilestone> all, ProjectMilestone m) => m.counts
-      ? '${m.weight} · ${context.l10n.projectMilestonePercent(projectMilestoneShare(m.weight, all, except: m.id))}'
+      ? '${m.weight} · ${appFormatOf(context).ratePercent(projectMilestoneShare(m.weight, all, except: m.id))}'
       : '${m.weight}';
 
   /// The price of [m] in the business's currency; empty for none.
@@ -283,7 +264,7 @@ class _ProjectMilestonesPartState extends ConsumerState<ProjectMilestonesPart> {
             for (final heading in [
               l10n.projectMilestoneColumn,
               l10n.projectMilestoneFieldDue,
-              l10n.projectMilestoneFieldWeight,
+              l10n.repartitionWizardWeight,
               l10n.projectMilestoneColumnPrice,
               l10n.projectMilestoneColumnState,
               l10n.projectMilestoneColumnInvoice,

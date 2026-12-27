@@ -3071,7 +3071,6 @@ Map<String, _Getter> _part4() => {
   'processCoordinationDesc': (l) => l.processCoordinationDesc,
   'processSectionKeptWaiting': (l) => l.processSectionKeptWaiting,
   'projectMilestoneEdit': (l) => l.projectMilestoneEdit,
-  'projectMilestoneFieldWeight': (l) => l.projectMilestoneFieldWeight,
   'projectTimeReturned': (l) => l.projectTimeReturned,
   'projectsCreateBothDrafts': (l) => l.projectsCreateBothDrafts,
   'projectsFieldBudget': (l) => l.projectsFieldBudget,

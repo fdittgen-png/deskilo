@@ -29,7 +29,7 @@ class ProjectDelivered extends ConsumerWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Text(l10n.projectMilestoneDelivered(percent), style: Theme.of(context).textTheme.titleSmall),
+          Text(l10n.projectMilestoneDelivered(appFormatOf(context).ratePercent(percent)), style: Theme.of(context).textTheme.titleSmall),
           const SizedBox(height: AppSpacing.xs),
           // the line above says the number
           ExcludeSemantics(

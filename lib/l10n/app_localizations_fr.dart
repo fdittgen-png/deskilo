@@ -43858,8 +43858,8 @@ class AppLocalizationsFr extends AppLocalizations {
   String get projectMilestoneDayToCome => 'Ce jour n\'est pas encore arrivé.';
 
   @override
-  String projectMilestoneDelivered(int percent) {
-    return '$percent % livré';
+  String projectMilestoneDelivered(String percent) {
+    return '$percent livré';
   }
 
   @override
@@ -43881,9 +43881,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get projectMilestoneFieldTitle => 'Ce qui est livré';
 
   @override
-  String get projectMilestoneFieldWeight => 'Poids';
-
-  @override
   String get projectMilestoneGone => 'Il n\'existe plus.';
 
   @override
@@ -43893,7 +43890,8 @@ class AppLocalizationsFr extends AppLocalizations {
       locale: localeName,
       other:
           '$count temps ouverts font maintenant partie du prix et ne sont plus facturables.',
-      one: '1 temps ouvert fait maintenant partie du prix et n\'est plus facturable.',
+      one:
+          '$count temps ouvert fait maintenant partie du prix et n\'est plus facturable.',
     );
     return '$_temp0';
   }
@@ -43934,11 +43932,6 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get projectMilestoneOpenDocument => 'Ouvrir';
-
-  @override
-  String projectMilestonePercent(int percent) {
-    return '$percent %';
-  }
 
   @override
   String get projectMilestonePlanned => 'Prévu';
@@ -43982,8 +43975,8 @@ class AppLocalizationsFr extends AppLocalizations {
   String get projectMilestoneReview => 'Vérifier';
 
   @override
-  String projectMilestoneShare(int percent) {
-    return '$percent % du projet';
+  String projectMilestoneShare(String percent) {
+    return '$percent du projet';
   }
 
   @override
@@ -44022,7 +44015,7 @@ class AppLocalizationsFr extends AppLocalizations {
       count,
       locale: localeName,
       other: '$count jalons avec un prix attendent l\'acceptation du client.',
-      one: '1 jalon avec un prix attend l\'acceptation du client.',
+      one: '$count jalon avec un prix attend l\'acceptation du client.',
     );
     return '$_temp0';
   }

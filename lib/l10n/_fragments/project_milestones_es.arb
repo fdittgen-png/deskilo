@@ -16,11 +16,9 @@
   "projectMilestoneColumnInvoice": "Factura",
   "projectMilestoneFieldTitle": "Qué se entrega",
   "projectMilestoneFieldDue": "Fecha prevista",
-  "projectMilestoneFieldWeight": "Peso",
   "projectMilestoneWeightHelp": "Qué parte del proyecto representa, frente a los otros hitos",
   "projectMilestoneWeightProblem": "Número entero de 1 a 1000",
-  "projectMilestoneShare": "{percent} % del proyecto",
-  "projectMilestonePercent": "{percent} %",
+  "projectMilestoneShare": "{percent} del proyecto",
   "projectMilestoneFieldPrice": "Precio fijo sin IVA",
   "projectMilestonePriceHelp": "Déjelo vacío para facturar el trabajo por horas",
   "projectMilestoneAmountProblem": "Un importe mayor que 0 con un máximo de {digits} decimales",
@@ -48,7 +46,7 @@
   "projectMilestoneRestore": "Restaurar",
   "projectMilestoneRemove": "Quitar",
   "projectMilestoneRemoveTitle": "¿Quitar «{title}»?",
-  "projectMilestoneHeld": "{count, plural, =1{1 tiempo abierto forma ahora parte del precio y ya no es facturable.} other{{count} tiempos abiertos forman ahora parte del precio y ya no son facturables.}}",
+  "projectMilestoneHeld": "{count, plural, one{1 tiempo abierto forma ahora parte del precio y ya no es facturable.} other{{count} tiempos abiertos forman ahora parte del precio y ya no son facturables.}}",
   "projectMilestoneChanged": "Otra persona ha cambiado este hito entretanto. Lo que ha escrito sigue aquí.",
   "projectMilestoneReadAgain": "Mostrar el estado nuevo",
   "projectMilestonePriceOnDraft": "Su línea está en un borrador: el precio y la aceptación se mantienen hasta que se quite.",
@@ -67,7 +65,7 @@
   "projectMilestoneExtraHelp": "Si no, el precio del hito lo incluye",
   "projectMilestoneOf": "Hito: {title}",
   "projectMilestoneChoose": "Elegir hito",
-  "projectMilestoneDelivered": "{percent} % entregado",
+  "projectMilestoneDelivered": "{percent} entregado",
   "projectMilestoneNext": "Próximo hito: {title}",
-  "projectMilestonesWait": "{count, plural, =1{1 hito con precio espera la aceptación del cliente.} other{{count} hitos con precio esperan la aceptación del cliente.}}"
+  "projectMilestonesWait": "{count, plural, one{1 hito con precio espera la aceptación del cliente.} other{{count} hitos con precio esperan la aceptación del cliente.}}"
 }

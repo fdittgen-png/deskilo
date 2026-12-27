@@ -13,6 +13,9 @@ export 'project_milestone_day.dart';
 /// stands on.
 typedef ProjectMilestoneLine = ({String id, ProjectEntryState? state, String? draft});
 
+/// What a person does with a milestone that stands, beside changing its values.
+enum ProjectMilestoneAct { achieve, accept, reopen, archive, restore, remove }
+
 /// One milestone of a project.
 class ProjectMilestone {
   const ProjectMilestone({

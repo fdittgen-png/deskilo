@@ -27,6 +27,7 @@ import '../../../core/ui/board/app_board_scope.dart';
 import '../../../core/ui/board/board_file.dart';
 import '../../../core/ui/board/board_tools.dart';
 import '../../../core/ui/board/board_zones.dart' show BoardDay;
+import '../../../core/ui/edge_fade_scroll.dart';
 import '../../../core/ui/empty_state.dart';
 import '../../../core/ui/kit/page_bar.dart';
 import '../../../core/ui/loading_view.dart';
@@ -197,9 +198,8 @@ class _ProjectScheduleScreenState extends ConsumerState<ProjectScheduleScreen> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        SingleChildScrollView(
+        EdgeFadeScroll(
           key: const ValueKey('project-schedule-milestones'),
-          scrollDirection: Axis.horizontal,
           padding: const EdgeInsets.only(left: AppSpacing.md, right: AppSpacing.md, top: AppSpacing.sm),
           child: Row(
             children: [

@@ -12,9 +12,6 @@ import 'project_command.dart';
 
 const _context = 'project_milestone_v1';
 
-/// What a person does with a milestone that stands, beside changing its values.
-enum ProjectMilestoneAct { achieve, accept, reopen, archive, restore, remove }
-
 /// Reads the milestones of one workspace through [_work] and changes them through [_run].
 class ProjectMilestoneRepository {
   const ProjectMilestoneRepository(this._work, this._run);

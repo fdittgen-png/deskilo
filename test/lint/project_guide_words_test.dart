@@ -103,7 +103,7 @@ void main() {
         l10n.projectMilestoneAddFirst,
         l10n.projectMilestoneFieldTitle,
         l10n.projectMilestoneFieldDue,
-        l10n.projectMilestoneFieldWeight,
+        l10n.repartitionWizardWeight,
         l10n.projectMilestoneFieldPrice,
         l10n.projectMilestoneAccepts,
         l10n.projectMilestoneAchieve,

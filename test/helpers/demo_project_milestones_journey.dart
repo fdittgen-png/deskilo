@@ -3,7 +3,6 @@
 // The journey of a project's milestones in the reference business, through the app's providers on a Demo scope of its own:
 // shared by the scenario checklist.
 import 'package:deskilo/features/projects/application/project_refusal.dart';
-import 'package:deskilo/features/projects/data/project_milestone_repository.dart';
 import 'package:deskilo/features/projects/domain/project_milestone.dart';
 import 'package:deskilo/features/projects/providers/project_milestone_providers.dart';
 import 'package:deskilo/features/projects/providers/project_providers.dart';
@@ -16,7 +15,7 @@ const _ws = 'ws-1', _project = 'studio-project-open-house';
 /// price is ready to invoice, and the day itself comes next. The same step on what was read before is answered again, a
 /// change made on it is refused.
 Future<bool> projectMilestonesJourney() => withDemoSession((fixture, outbox, c) async {
-  final milestones = c.read(projectMilestoneRepositoryProvider);
+  final milestones = c.read(projectMilestoneActionsProvider);
   Future<ProjectMilestone> workshop() async =>
       (await milestones.of(_ws, _project)).singleWhere((m) => m.title == 'First workshop');
   Future<(int?, String?)> stands() async {
