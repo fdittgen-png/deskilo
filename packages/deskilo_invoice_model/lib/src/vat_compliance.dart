@@ -7,6 +7,7 @@
 // is #895). Reviewed against Council Directive 2006/112/EC (art. 226,
 // 289 CGI for France, § 19 UStG for Germany) and EN 16931 BR-E-10.
 import 'package:deskilo_tax_reference/deskilo_tax_reference.dart';
+import 'package:meta/meta.dart';
 
 import 'invoice.dart';
 import 'national_invoice_rules.dart';
@@ -120,6 +121,7 @@ StatutoryNote reverseChargeNote(
 );
 
 /// The text of [reverseChargeNote].
+@visibleForTesting
 String reverseChargeMention(
   String sellerCountry, {
   String? asOf,
@@ -144,32 +146,31 @@ String exemptionCodeForCategory(
 /// #985 — the mention a supply outside the EU prints. #2354: only a
 /// general service to a business established outside the EU is one
 /// (art. 44) — never a desk, which is supplied where the building stands.
+@visibleForTesting
 String exportMention(String sellerCountry,
         {String? asOf, required TaxReferenceSet reference}) =>
     reference
         .mentionFor('export', sellerCountry, asOf: asOf) ??
     '';
 
-/// #985 — the exemption text a document prints for [category]: the
+/// #985 — the exemption text a document prints for [category], [reasons] being what the seller and the buyer state themselves: the
 /// statutory mention for AE and G, the buyer's own reason for an exempt
 /// buyer of a VAT-charging seller, the seller's text otherwise.
 String exemptionMentionFor({
   required String category,
   required String sellerCountry,
-  required String sellerReason,
-  required String buyerReason,
+  required ({String seller, String buyer}) reasons,
   required VatRegime regime,
   required TaxReferenceSet reference,
   required NationalInvoiceRules rules,
-  String? asOf,
 }) =>
     switch (category) {
-      uncl5305ReverseCharge => reverseChargeMention(sellerCountry, asOf: asOf, reference: reference, rules: rules),
-      'G' => exportMention(sellerCountry, asOf: asOf, reference: reference),
+      uncl5305ReverseCharge => reverseChargeMention(sellerCountry, reference: reference, rules: rules),
+      'G' => exportMention(sellerCountry, reference: reference),
       'E' when regime == VatRegime.vatRegistered &&
-              buyerReason.trim().isNotEmpty =>
-        buyerReason.trim(),
-      _ => sellerReason,
+              reasons.buyer.trim().isNotEmpty =>
+        reasons.buyer.trim(),
+      _ => reasons.seller,
     };
 
 /// #896 — the mention a seller must print about WHEN its tax falls due.

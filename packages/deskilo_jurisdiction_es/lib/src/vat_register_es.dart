@@ -34,10 +34,10 @@ EsOperation esOperationOf(String category, String buyerCountry, {SupplyNature na
       _ when nature == SupplyNature.workAbroad => (qualification: 'N2', exemption: '', key: '01'),
       // goods across a border under this category go to another member state (the app gives a buyer outside the Union G):
       // exempt under art. 25. Without a country of the buyer nothing says that they left.
-      'AE' when nature == SupplyNature.goods => switch (buyerCountry.trim().toUpperCase()) {
-        '' || 'ES' => (qualification: 'S2', exemption: '', key: '01'),
-        _ => (qualification: '', exemption: 'E5', key: '01'),
-      },
+      'AE' when nature == SupplyNature.goods =>
+        buyerCountry.trim().isEmpty || buyerCountry.toUpperCase() == 'ES'
+            ? (qualification: 'S2', exemption: '', key: '01')
+            : (qualification: '', exemption: 'E5', key: '01'),
       // a reverse charge: inside Spain the buyer owes it (art. 84), across
       // a border the service is not subject here (art. 69)
       'AE' => (

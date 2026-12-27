@@ -180,8 +180,7 @@ void main() {
           exemptionMentionFor(
               category: 'S',
               sellerCountry: 'FR',
-              sellerReason: 'x',
-              buyerReason: 'y',
+              reasons: (seller: 'x', buyer: 'y'),
               regime: VatRegime.vatRegistered, reference: ActiveTaxReference.current, rules: installedNationalInvoiceRules),
           'x');
     });
