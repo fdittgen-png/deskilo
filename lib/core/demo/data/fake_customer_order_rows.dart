@@ -23,7 +23,9 @@ class DemoOrderRow {
   DemoOrderRow(this.id, this.subjectId);
 
   final String id;
-  final String subjectId;
+
+  /// The customer; a draft goes with them when their record is joined into another.
+  String subjectId;
   String? reference;
   OrderStatus status = OrderStatus.draft;
   String cancelReason = '';

@@ -3862,7 +3862,7 @@ Open **Sales & collections** and then **Billing customers**. This is where you k
 
 Choose **Add a customer** and give a company or a name, the postal address, the country (any country, picked from a list in your language; where the country has a list of regions, the region is picked from it too), the VAT number and an e-mail address for the invoice. A new customer starts in your own country, and only the name is required: what an invoice needs besides is asked when you make it. With **VAT number check (VIES)** on, **Find by VAT number** asks the EU's register and fills in the name and the address it holds; you check them and can change them before saving. A number you type yourself is checked for its shape only. **Billed as** (business or person) decides the legal mentions and the tax treatment of what you invoice; only someone who may issue invoices can change it. Choose a customer to open its record, then **Edit** to change it. If someone else changed the customer since you opened it, nothing is saved and you are asked to open it again. If the list cannot be read, retry rather than treating it as empty. Changing a customer never rewrites an invoice already issued: each keeps the name and address it was issued with. If the customer may be here already, the form says so: [Who is here already](#who-is-here-already).
 
-A customer added by mistake is never deleted: open it and choose **Archive**. After a question, it is marked **Archived** and is no longer offered for a new quote, engagement or invoice; the documents already made keep naming it, and **Take back** offers it again. A member who chose a billing identity appears in the same list, marked **Member**; their billing identity is changed with the member, not archived here. Whoever may only read the customers opens each one and reads every field. Before that, the task names the other roles the person keeps; see [Roles here](#roles-here).
+A customer added by mistake is never deleted: open it and choose **Archive**. After a question, it is marked **Archived** and is no longer offered for a new quote, engagement or invoice; the documents already made keep naming it, and **Take back** offers it again. A member who chose a billing identity appears in the same list, marked **Member**; their billing identity is changed with the member, not archived here. Whoever may only read the customers opens each one and reads every field. Before that, the task names the other roles the person keeps; see [Roles here](#roles-here). If a customer is here twice, you can join the two records: see [Two records of one person](#two-records-of-one-person).
 
 **A customer becomes a member.** Open the customer and choose **Make a member** (you need the right to manage customers and the right to manage members): they appear among the members, and their number, invoices, passes and bookings stay. If somebody has access to their invoices, the page asks whether that access stays or ends; the step cannot be taken back there.
 
@@ -7551,7 +7551,7 @@ You add a person or a company your business may know already. The form says so b
 
 **Good to know**
 
-- Nothing is joined: neither button puts two records together.
+- Nothing is joined: neither button puts two records together. To join two records that exist already, see [Two records of one person](#two-records-of-one-person).
 - When only the name agrees, the line is small and asks nothing, because many people share a name. Take the record if it is the right one, or simply go on.
 - The line never stops you: you can save without an answer.
 - A company the person may work for, or a person who may be a contact of the company, is only named.
@@ -7580,6 +7580,7 @@ You want everything about one person on a single page: who they are, what they b
 - Your own page is shorter: nobody can grant themselves rights.
 - If the page is not switched on for your space, the same actions appear in a list when you tap the row.
 - **Roles here** shows what the person is to your business and lets you add a role; see [Roles here](#roles-here). When a member leaves, those who manage members are told which roles stay without them.
+- **Here twice?** joins two records of the same person or company; see [Two records of one person](#two-records-of-one-person).
 
 **See also:** [The member's actions](#the-members-actions) · [Roles and co-owners](#the-role-matrix)
 
@@ -7606,6 +7607,50 @@ One person can be several things to your business: a member, a customer, a teach
 - When a member leaves, their teacher record stays, no longer linked to them.
 
 **See also:** [End a membership](#end-a-membership) · [Employment and employees](#employment-and-employees)
+
+<!-- anchor: user.members.two-records -->
+### Two records of one person
+
+**Audience:** Administrator · Owner
+
+The same person or company stands in your lists twice, for instance as a member and as a billing customer. You want one record that shows everything, without changing any document.
+
+**Steps**
+
+1. Open one of the two: its [member page](#the-member-page), or its record among the [billing customers](#billing-customers). Under **Here twice?**, choose **Join with another record**.
+2. Choose the second record. You can search members, former members and billing customers; those who share a word of the name come first.
+3. Read **Where the two differ**. Name, company, address, country, VAT number, registration number, e-mail address, phone number and payment method are compared. What you have no right to read is named, but not shown.
+4. Choose under **Which record stays?**. That record keeps its own details. The other one goes into it and keeps its details too: nothing in it is deleted.
+5. Read **What happens**, then choose **Join**. The record that stays opens, with a line for the one that was joined into it.
+
+**What moves.** What lies ahead goes to the record that stays: coming classes, courses with classes ahead, passes with sessions left, running subscriptions, booked places, drafts of invoices, quotes and orders, and also contact persons, further addresses and item codes.
+
+**What stays with its old record.** Issued invoices, payments, passes that are used up and past classes stay where they were written. You see them together with those of the record that stays, and its open amount counts both. An issued invoice is never rewritten: it keeps its number, its name and its address. A payment can settle an invoice of either record, but [Regroup invoices into one](#regroup-invoices-into-one) takes the invoices of one record at a time.
+
+**When it is refused.** The page gives every reason. If it works the other way round, it says so.
+
+- You chose the same record twice, or one that stands for no person or company: choose another. If one is already joined, choose the record it went into, or separate it first.
+- Both have a sign-in of their own, one of the two teaches here, or one is employed here: the two stay apart.
+- The record that goes has the sign-in or is a member: let that record stay. A membership can also be ended first.
+- The record that goes holds a role with rights: take away the role first.
+- One is your own record, has client records you may not read, or has details you do not see: ask somebody who may do it.
+- The VAT numbers or the registration numbers differ: correct the wrong one on its record.
+- One is a person and the other a company: if they are the same, enter the company on both records or on neither.
+- Both are linked to a business in DesKilo: end one of the two links first.
+- Both are booked in the same class, or a booked place does not fit with the bookings of the record that stays: cancel one of the two; a place can also be moved.
+- Something of the record that goes is still open: an order, a quote that was sent or accepted, charges on no invoice, a request that waits for a decision, a payment under way or a room hired for a day ahead. Finish it first.
+- Something must be kept unchanged by law: that hold has to end first.
+- The app has no words for the reason: update it and look again.
+
+**Separating again.** On the record that stays, choose **Separate again** in the line of the joining. The other one becomes a record of its own again, and what moved goes back to it. What you added to the record that stays since then remains there. If something that moved was used or changed, for instance a pass, the two stay joined and the page names it.
+
+**Good to know**
+
+- You need **Billing customers** switched on and the rights **Manage members** and **Manage billing customers**. Whoever only manages members sees the joinings, but cannot change them.
+- No sign-in, role or access passes to the other record. If somebody had [access to the invoices](#account-access-for-a-billing-customer) of the record that goes, that access ends, and separating does not bring it back.
+- The joined record is no longer offered in lists and searches. An old link to it says that it was joined, and **Go to that record** opens the one that stays.
+
+**See also:** [Roles here](#roles-here) · [Billing customers](#billing-customers) · [End a membership](#end-a-membership)
 
 <!-- anchor: user.members.actions -->
 ### The member's actions

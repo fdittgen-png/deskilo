@@ -13,12 +13,13 @@ import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 
 import 'payment_candidates.dart';
 
-/// The id of [customerId]'s payment in [ledger] to match after a
+/// The id of the payment in [ledger] on one of the customer's [records]
+/// (theirs and those joined with it) to match after a
 /// confirmation of [amountCents] on an invoice in [invoiceCurrency], or null
 /// when none is free or the account's [accountCurrency] is another.
 String? confirmedPaymentFor(
   Iterable<LedgerEntry> ledger, {
-  required String customerId,
+  required Set<String> records,
   required int amountCents,
   required String invoiceCurrency,
   required String accountCurrency,
@@ -27,7 +28,7 @@ String? confirmedPaymentFor(
   if (invoiceCurrency != accountCurrency) return null;
   LedgerEntry? newest;
   for (final entry in ledger) {
-    if (entry.memberId == customerId &&
+    if (records.contains(entry.memberId) &&
         entry.kind == LedgerKind.credit &&
         entry.category == LedgerCategory.payment &&
         use.remainingOf(entry) > 0 &&

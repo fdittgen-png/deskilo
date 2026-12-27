@@ -13,6 +13,7 @@ import '../../../../features/money/domain/dunning.dart';
 import '../../../../features/money/domain/invoice_queries.dart';
 import '../../../../features/money/presentation/invoicing/receivables_adapter.dart';
 import '../../../../features/money/providers/customer_statement_providers.dart';
+import '../../../parties/joined_records.dart';
 import '../../demo_fixture.dart';
 import '../../demo_space_pick.dart';
 import 'demo_payment_apply.dart' show demoAccountLeft, demoCreditUsedUp, demoKeptCredit;
@@ -23,7 +24,14 @@ class _DemoCustomerStatementReader implements CustomerStatementReader {
     required this.ledgerOf,
     required this.currencyOf,
     required this.keptOf,
+    required this.joinedInto,
   });
+
+  /// The records joined into another, each with the one it went into: a statement holds those of both.
+  final Map<String, String> joinedInto;
+
+  /// The records whose documents and payments the statement of [memberId] holds.
+  Set<String> _recordsOf(String memberId) => JoinedRecords(joinedInto).recordsOf(memberId);
 
   final InvoiceQueries invoices;
 
@@ -73,6 +81,7 @@ class _DemoCustomerStatementReader implements CustomerStatementReader {
       rules: const DunningRules(),
       now: asOf,
       dayOf: (instant) => instant,
+      joined: JoinedRecords(joinedInto),
     ).read(all);
     final unassigned = unassignedPaymentsByCustomer(
       ledger: [
@@ -86,6 +95,7 @@ class _DemoCustomerStatementReader implements CustomerStatementReader {
         waiting: const {},
       ),
       invoices: all,
+      joined: JoinedRecords(joinedInto),
     );
     return customerStatementOfPage(
       customerId: memberId,
@@ -93,7 +103,7 @@ class _DemoCustomerStatementReader implements CustomerStatementReader {
       receivables: receivables,
       unassigned: unassigned[memberId] ?? const [],
       ledgerCurrency: currencyOf(workspaceId),
-      left: _left(all.where((i) => i.memberId == memberId), matches, before),
+      left: _left(all.where((i) => _recordsOf(memberId).contains(i.memberId)), matches, before),
     );
   }
 
@@ -143,7 +153,7 @@ class _DemoCustomerStatementReader implements CustomerStatementReader {
     final end = DateTime(to.year, to.month, to.day + 1);
     final theirs = [
       for (final i in await invoices.fetchInvoices(workspaceId))
-        if (i.memberId == memberId) i,
+        if (_recordsOf(memberId).contains(i.memberId)) i,
     ];
     final matches = await invoices.fetchInvoiceMatches(workspaceId);
     final instants = <DateTime>{
@@ -151,7 +161,7 @@ class _DemoCustomerStatementReader implements CustomerStatementReader {
       for (final m in matches.values)
         if (theirs.any((i) => i.id == m.invoiceId)) ...[m.matchedAt, ?m.writeoffAt],
       for (final e in await ledgerOf(workspaceId))
-        if (e.memberId == memberId) e.createdAt,
+        if (_recordsOf(memberId).contains(e.memberId)) e.createdAt,
     }.where((t) => !t.isBefore(start) && t.isBefore(end)).toList()..sort();
     const micro = Duration(microseconds: 1);
     return statementPeriodOf(
@@ -187,6 +197,7 @@ class _DemoCustomerStatementReader implements CustomerStatementReader {
 CustomerStatementReader demoCustomerStatementReader(DemoSpaceParts space) =>
     _DemoCustomerStatementReader(
       invoices: space.money.invoiceQueries,
+      joinedInto: space.workspaces.joinedInto,
       ledgerOf: space.money.accountQueries.fetchWorkspaceLedger,
       keptOf: (id, before) => demoKeptCredit(space.money, id, before: before),
       currencyOf: (id) =>

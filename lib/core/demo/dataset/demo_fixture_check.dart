@@ -18,6 +18,8 @@ List<String> validateDemoFixture({
   required FakeFloorPlanRepository plan,
   required FakeReservationRepository reservations,
   required DemoMoney money,
+  // the customers who are no members: an invoice may be theirs, a booked place never is
+  Set<String> customerIds = const {},
 }) {
   final problems = <String>[];
   final memberIds = {
@@ -60,7 +62,7 @@ List<String> validateDemoFixture({
     }
   }
   for (final invoice in money.invoices) {
-    if (!memberIds.contains(invoice.memberId)) {
+    if (!memberIds.contains(invoice.memberId) && !customerIds.contains(invoice.memberId)) {
       problems.add('invoice ${invoice.number}: no member ${invoice.memberId}');
     }
     problems.addAll(invoiceNameProblems(invoice, workspaces.memberNames));

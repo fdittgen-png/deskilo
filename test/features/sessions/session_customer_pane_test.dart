@@ -6,6 +6,7 @@
 // never that money was refunded; a right taken away before confirming is refused in the server's words and the task
 // stays open. At a phone's width and at the desk's.
 import 'package:deskilo/core/codes/dk_code.dart';
+import 'package:deskilo/core/parties/joined_records.dart';
 import 'package:deskilo/core/time/clock.dart';
 import 'package:deskilo/features/sessions/data/in_memory_session_desk_customers.dart';
 import 'package:deskilo/features/sessions/domain/session_desk_customers.dart';
@@ -66,6 +67,7 @@ Future<void> _pump(
     child ?? DeskCustomerPane(workspaceId: 'ws-1', customer: _clara, invoicesOf: (id) => Text('The invoices of $id')),
     size: size,
     overrides: [
+      joinedRecordsProvider.overrideWith((ref) async => JoinedRecords.none),
       myPermissionsProvider.overrideWithValue(held),
       enabledFeaturesSyncProvider.overrideWithValue(WorkspaceFeature.values.toSet()),
       clockProvider.overrideWithValue(FixedClock(_today.add(const Duration(hours: 10)))),

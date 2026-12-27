@@ -342,6 +342,21 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
   /// The customers of the orders of [workspaceId], one for each order.
   Iterable<String> customersOf(String workspaceId) => _of(workspaceId).map((order) => order.subjectId);
 
+  /// The drafts of [subjectId], by id: what goes with them when two records are joined.
+  List<String> draftsOf(String workspaceId, String subjectId) => [
+    for (final o in _of(workspaceId))
+      if (o.subjectId == subjectId && o.status == OrderStatus.draft) o.id,
+  ];
+
+  /// Writes the draft [id] for the customer [subjectId].
+  void moveDraft(String workspaceId, String id, String subjectId) => _of(workspaceId).byId(id)?.subjectId = subjectId;
+
+  /// How the order [id] stands: its state and what it says.
+  String draftStands(String workspaceId, String id) {
+    final o = _of(workspaceId).byId(id);
+    return o == null ? '' : '${o.status.name} ${o.reference} ${o.revisions.length}';
+  }
+
   /// Whether an order of [subjectId] is confirmed and not finished; a draft is not running yet.
   bool running(String workspaceId, String subjectId) =>
       _of(workspaceId).any((o) => o.subjectId == subjectId && o.status == OrderStatus.confirmed);

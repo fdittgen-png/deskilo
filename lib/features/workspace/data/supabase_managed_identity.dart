@@ -123,6 +123,7 @@ mixin SupabaseManagedIdentity implements ManagedIdentityRepository {
         ? PaymentTerms.fromJson(row['payment_terms'] as Map)
         : null,
     paymentTermProfileId: JsonReader.of(row).stringOrNull('payment_term_profile_id'),
+    joinedInto: row['joined_into'] as String?,
     claimedAt: row['claimed_at'] == null
         ? null
         : DateTime.parse(row['claimed_at'] as String),

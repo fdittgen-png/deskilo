@@ -9,6 +9,7 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 import '../../../core/backend/connected_installation_providers.dart';
 import '../../../core/backend/context_client_providers.dart';
 import '../../../core/features/enabled_feature_keys.dart';
+import '../../../core/parties/joined_records.dart';
 import '../../../core/privacy/recording_privacy.dart';
 import '../../../core/state/set_by_content.dart';
 import '../../../core/storage/active_workspace_store.dart';
@@ -20,6 +21,7 @@ import '../data/connected_space_reader.dart';
 import '../data/supabase_workspace_repository.dart';
 import '../domain/managed_identity_read.dart';
 import '../domain/member.dart';
+import '../domain/own_records.dart';
 import '../domain/workspace.dart';
 import '../domain/workspace_feature.dart';
 import '../domain/workspace_overview.dart';
@@ -235,7 +237,8 @@ WorkspaceStart workspaceStart(Ref ref) => switch (ref.watch(creationHostProvider
     };
 
 /// All memberships of the active workspace (owner management + event
-/// decider computation, #107).
+/// decider computation, #107). A record joined into another is not among
+/// them; a document of before finds it with `withJoined`.
 // Shared by the persistent invoicing overview; workspace changes invalidate it.
 @Riverpod(keepAlive: true)
 Future<List<Member>> workspaceMembers(Ref ref) async {
@@ -250,9 +253,19 @@ Future<List<Member>> workspaceMembers(Ref ref) async {
   final members = await repository.fetchMembers(workspaceId);
   // #1514 — the seam: the members list, the member page and every sheet
   // built from a Member show an invented person while filming mode is on.
-  if (!recording) return members;
-  return [for (final member in members) recordingMember(member)];
+  if (!recording) return ownRecordsOf(members);
+  return ownRecordsOf([for (final member in members) recordingMember(member)]);
 }
+
+/// Which records of the open business were joined into which, from the members the reader has. A read of the members that
+/// brings the same joinings reads nothing again.
+final joinedRecordsProvider = FutureProvider<JoinedRecords>((ref) {
+  // A change of business is said at once: the joinings of the one before are nobody's answer while the members are read.
+  currentWorkspaceId(ref).ignore();
+  // As [currentWorkspacePart]: watched for a change, answered by the members' own read.
+  ref.watch(workspaceMembersProvider.selectAsync((members) => members.joinedRecords)).ignore();
+  return ref.read(workspaceMembersProvider.future).then((members) => members.joinedRecords)..ignore();
+}, name: 'joinedRecordsProvider');
 
 /// #1514 — whether the active workspace is showing invented people, read
 /// inline rather than through `recordingPrivacyProvider`: that provider is

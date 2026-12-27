@@ -120,7 +120,7 @@ final _membersWithoutLoginProvider = Provider.autoDispose<Set<String>>((ref) {
   final members = ref.watch(workspaceMembersProvider).value;
   return {
     if (members != null)
-      for (final m in members)
+      for (final m in members.withJoined)
         if (m.isManaged) m.id,
   };
 });

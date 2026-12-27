@@ -198,6 +198,10 @@ sealed class Member with _$Member implements SystemStamped {
     /// and for members who joined by themselves.
     DateTime? claimedAt,
 
+    /// The record this one was joined into; null for a record of its own. A joined record keeps its number and its
+    /// documents and is offered nowhere.
+    String? joinedInto,
+
     /// #1110 — how this membership began. Defaults to [MemberOrigin.unknown]
     /// rather than a guess: a row from a server that predates 0200 has
     /// no answer, and inventing one would put a wrong chip on a real
