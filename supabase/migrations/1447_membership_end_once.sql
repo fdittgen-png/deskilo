@@ -9,6 +9,13 @@
 --   * Another request for the same status, or a call without an id, finds the one that waits for a validator and names it.
 --   * Every call takes the lock of the business, then the member's row, and reads the member only then.
 --   * The assistant passes its request id on.
+--
+-- Whoever left is not asked for their yes any more.
+--   * What the business records for somebody with an account (a payment, a charge, a booking, a usage taken back) waits for that
+--     person's yes, and somebody who left can give none: the validators then decide it by the rule of the business. Somebody
+--     active, pending or paused is asked as before, and so is somebody who came back.
+--   * A request that waits when the person leaves is confirmed there and then when it already has every yes the rule asks for.
+--   * A request decided without the person because they had left says so (`subject_left` in its payload).
 
 -- the kept commands learn this one, whatever else they list by now
 do $commands$
@@ -110,6 +117,75 @@ begin
 end;
 $fn$;
 revoke execute on function public.mcp_op_request_member_status_change(public.mcp_call_context, jsonb) from public, anon, authenticated;
+
+-- Whether the person a request is about has a say of their own on it: with a login, and until they leave.
+-- restates 1310
+create or replace function public.request_subject_decides(p_event public.events)
+returns boolean language sql stable security definer set search_path = public as $fn$
+  select p_event.type in ('reservation', 'payment', 'service_charge', 'usage_record_delete')
+     and p_event.actor_member_id <> p_event.subject_member_id
+     and exists (select 1 from public.members m
+                  where m.id = p_event.subject_member_id and m.user_id is not null and m.status <> 'exited');
+$fn$;
+revoke execute on function public.request_subject_decides(public.events) from public, anon, authenticated;
+
+-- What waited for the yes of somebody who leaves goes on without it. A validator who had said yes cannot say it again, so a
+-- request that has all the yeses of its rule is confirmed and booked here, as respond_to_event does it; the others wait for the
+-- validators.
+create or replace function public.member_left_requests_go_on()
+returns trigger language plpgsql security definer set search_path = public as $fn$
+declare
+  v_event public.events;
+begin
+  -- locked before it is judged: a decision given at this moment is either counted here or finds that the person has left
+  for v_event in
+    select e.* from public.events e
+     where e.workspace_id = new.workspace_id and e.subject_member_id = new.id and e.status = 'pending'
+       and e.type in ('reservation', 'payment', 'service_charge', 'usage_record_delete')
+       and e.actor_member_id <> e.subject_member_id
+     order by e.id for update
+  loop
+    if public.request_has_its_yeses(v_event) then
+      begin
+        update public.events set status = 'confirmed', decided_at = now() where id = v_event.id;
+        perform public.event_ledger_entry(v_event);
+      exception when sqlstate 'DKB08' then
+        -- its day lies in a closed period of the books: that keeps nobody from leaving. It stays as it was, and whoever
+        -- recorded it takes it back and records it in the open period
+        null;
+      end;
+    end if;
+  end loop;
+  return null;
+end;
+$fn$;
+revoke execute on function public.member_left_requests_go_on() from public, anon, authenticated;
+drop trigger if exists members_left_requests_go_on on public.members;
+create trigger members_left_requests_go_on after update of status on public.members
+  for each row when (new.status = 'exited' and old.status <> 'exited' and old.user_id is not null)
+  execute function public.member_left_requests_go_on();
+
+-- A request decided without the person it is about, because they had left, keeps that with it: they may come back later, and
+-- the request then still says why they were not asked.
+create or replace function public.request_marks_subject_left()
+returns trigger language plpgsql security definer set search_path = public as $fn$
+begin
+  if exists (select 1 from public.members m
+              where m.id = new.subject_member_id and m.user_id is not null and m.status = 'exited')
+     and not exists (select 1 from public.event_decisions d
+                      where d.event_id = new.id and d.member_id = new.subject_member_id) then
+    new.payload := coalesce(new.payload, '{}'::jsonb) || '{"subject_left": true}'::jsonb;
+  end if;
+  return new;
+end;
+$fn$;
+revoke execute on function public.request_marks_subject_left() from public, anon, authenticated;
+drop trigger if exists events_subject_left on public.events;
+create trigger events_subject_left before update of status on public.events
+  for each row when (old.status = 'pending' and new.status in ('confirmed', 'rejected')
+    and new.type in ('reservation', 'payment', 'service_charge', 'usage_record_delete')
+    and new.actor_member_id <> new.subject_member_id)
+  execute function public.request_marks_subject_left();
 
 notify pgrst, 'reload schema';
 
