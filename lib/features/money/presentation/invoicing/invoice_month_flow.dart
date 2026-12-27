@@ -25,7 +25,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/cache/read_failure.dart';
 import '../../../../core/i18n/format_controller.dart';
-import '../../../../core/i18n/money_format.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/trace_logger.dart';
@@ -34,9 +33,7 @@ import '../../../../core/ui/kit/bottom_action_bar.dart';
 import '../../../../core/ui/kit/kit_action_button.dart';
 import '../../../../core/ui/kit/kit_card.dart';
 import '../../../../core/ui/kit/page_bar.dart';
-import '../../../../core/ui/kit/select_row.dart';
 import '../../../../core/ui/kit/two_line_row.dart';
-import '../../../../l10n/app_localizations.dart';
 import '../../application/issue_invoice.dart';
 import '../../application/issue_month.dart';
 import '../../application/issue_month_readiness.dart';
@@ -50,10 +47,10 @@ import '../issue_judgement.dart';
 import '../period_label.dart';
 import '../screens/money_view_data.dart';
 import '../was_member_text.dart';
-import '../widgets/e_invoice_sheet.dart';
 import '../widgets/einvoice_gaps_warning.dart';
 import '../widgets/linked_delivery.dart';
 import '../widgets/seller_facts_sheet.dart';
+import 'invoice_month_line.dart';
 import 'invoice_month_parts.dart';
 import 'invoice_month_result.dart';
 import 'invoice_month_state.dart';
@@ -173,25 +170,6 @@ class _InvoiceMonthFlowState extends ConsumerState<InvoiceMonthFlow> {
     if (mounted) await _readNames();
     if (mounted) await _read([memberId]);
   }
-
-  /// #4105 -- what this customer's e-invoice will still need; a warning.
-  Widget _gapsCaption(AppLocalizations l10n, String memberId) {
-    final gaps = _state.readiness.customerGaps(memberId);
-    if (gaps.isEmpty) return const SizedBox.shrink();
-    return Text(
-      l10n.invoiceMonthEInvoiceGapsLine(
-        [for (final g in gaps) channelGapText(l10n, g)].join(', '),
-      ),
-      key: ValueKey('invoice-month-gaps-$memberId'),
-    );
-  }
-
-  /// #4948 -- a check still running or failed says so: that customer is not in the run.
-  Widget _checkCaption(AppLocalizations l10n, String memberId) => _state.isChecking(memberId)
-      ? Text(l10n.invoiceMonthChecking, key: ValueKey('invoice-month-checking-$memberId'))
-      : _state.isUnchecked(memberId)
-      ? Text(l10n.invoiceMonthNotChecked, key: ValueKey('invoice-month-unchecked-$memberId'))
-      : _gapsCaption(l10n, memberId);
 
   /// The facts the short sheet can ask are entered here, over the flow; the others on their own page.
   Future<void> _fixBusiness(List<String> missing) async {
@@ -399,7 +377,18 @@ class _InvoiceMonthFlowState extends ConsumerState<InvoiceMonthFlow> {
                 rows: [
                   for (final e in widget.entries)
                     Column(children: [
-                      _line(context, e, money),
+                      InvoiceMonthLine(
+                        entry: e,
+                        title: _nameOf(e).isEmpty
+                            ? l10n.invoiceMissingBuyerName
+                            : nameWithWasMember(context, _shown[e.memberId]!, e.wasMember), // #4945 never blank, never twice
+                        amount: money.formatMinor(e.totalCents),
+                        state: _state,
+                        workspaceId: widget.workspaceId,
+                        onFix: () => _fixCustomer(e.memberId),
+                        onCheckAgain: () => _read([e.memberId]),
+                        onProforma: () => _proforma(e.memberId),
+                      ),
                       if (_state.isSelected(e.memberId))
                         LinkedDeliveryLine(workspaceId: widget.workspaceId, memberId: e.memberId, choice: _straight, enabled: !_state.busy),
                     ]),
@@ -424,64 +413,6 @@ class _InvoiceMonthFlowState extends ConsumerState<InvoiceMonthFlow> {
     );
   }
 
-  Widget _line(BuildContext context, ToInvoiceEntry e, MoneyFormat money) {
-    final l10n = context.l10n;
-    final fix = _state.needsFix(e.memberId);
-    final issuing = _state.progressOf(e.memberId) == MonthLineProgress.issuing;
-    return Row(
-      key: ValueKey('invoice-month-line-${e.memberId}'),
-      children: [
-        Expanded(
-          child: SelectRow(
-            key: ValueKey('invoice-month-select-${e.memberId}'),
-            selected: _state.isSelected(e.memberId),
-            enabled: _state.isEligible(e.memberId), // #4948 only a verified customer can be ticked
-            onChanged: _state.busy || !_state.isEligible(e.memberId)
-                ? (_) {}
-                : (on) => _state.toggle(e.memberId, on: on),
-            title: _nameOf(e).isEmpty ? l10n.invoiceMissingBuyerName : nameWithWasMember(context, _shown[e.memberId]!, e.wasMember), // #4945 never blank, never twice
-            caption: fix
-                ? Text(
-                    l10n.invoiceMonthNeedsFixLine(
-                      monthMissingWords(l10n, _state.customerMissing(e.memberId)),
-                    ),
-                    key: ValueKey('invoice-month-status-${e.memberId}'),
-                    style: TextStyle(
-                      color: Theme.of(context).colorScheme.error,
-                    ),
-                  )
-                : issuing
-                ? Text(l10n.invoiceMonthIssuing)
-                : _checkCaption(l10n, e.memberId),
-            amount: money.formatMinor(e.totalCents),
-          ),
-        ),
-        if (fix)
-          TextButton(
-            key: ValueKey('invoice-month-fix-${e.memberId}'),
-            style: TextButton.styleFrom(minimumSize: const Size(48, 48)),
-            onPressed: _state.busy ? null : () => _fixCustomer(e.memberId),
-            child: Text(l10n.invoiceMonthFix),
-          )
-        else if (_state.isUnchecked(e.memberId))
-          TextButton(
-            key: ValueKey('invoice-month-check-again-${e.memberId}'),
-            style: TextButton.styleFrom(minimumSize: const Size(48, 48)),
-            onPressed: _state.busy ? null : () => _read([e.memberId]),
-            child: Text(l10n.invoiceMonthCheckAgain),
-          )
-        else
-          IconButton(
-            key: ValueKey('invoice-month-proforma-${e.memberId}'),
-            tooltip: l10n.invoiceMonthProforma,
-            constraints: const BoxConstraints.tightFor(width: 48, height: 48),
-            icon: const Icon(Icons.visibility_outlined),
-            onPressed: _state.busy ? null : () => _proforma(e.memberId),
-          ),
-      ],
-    );
-  }
-
   /// Which linked customers get their invoice straight away, and the deliveries of the last press of Issue.
   final _straight = LinkedDeliveryChoice();
   LinkedDeliveryRun? _delivery;
@@ -491,6 +422,7 @@ class _InvoiceMonthFlowState extends ConsumerState<InvoiceMonthFlow> {
         report: report,
         entries: widget.entries,
         currency: widget.currency,
+        workspaceId: widget.workspaceId,
         busy: _state.busy,
         onRetry: _retry,
         onFixCustomer: _fixCustomer,

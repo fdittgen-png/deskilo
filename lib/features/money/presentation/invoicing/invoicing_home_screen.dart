@@ -52,6 +52,7 @@ import '../e_invoice_identity.dart';
 import '../invoice_actions.dart';
 import '../invoice_original_document.dart';
 import '../widgets/new_invoice_choice.dart';
+import 'customer_details_way.dart';
 import 'customer_rentals_entry.dart';
 import 'invoice_month_flow.dart';
 import 'invoice_page.dart';
@@ -453,9 +454,14 @@ class _InvoicingHomeScreenState extends ConsumerState<InvoicingHomeScreen> {
             currency: workspace.currencyCode,
             workspaceId: workspace.id,
             iban: workspaceIban(workspace),
-            onFixCustomer: (memberId) async {
-              await context.push(Routes.member(memberId));
-            },
+            onFixCustomer: (memberId) => openCustomerDetails(
+              context,
+              ref,
+              way: customerDetailsWay(ref.read, workspace.id, memberId),
+              workspaceId: workspace.id,
+              memberId: memberId,
+              name: overview.toInvoice.where((e) => e.memberId == memberId).firstOrNull?.name ?? '',
+            ),
             onFixBusiness: () async {
               await context.push(Routes.legalIdentity);
             },

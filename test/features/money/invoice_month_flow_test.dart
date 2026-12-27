@@ -524,6 +524,7 @@ void main() {
         currency: 'EUR',
         busy: false,
         onRetry: () {},
+        workspaceId: 'ws-1',
         onFixCustomer: (_) async {},
         onFixBusiness: (_) async {},
       ),

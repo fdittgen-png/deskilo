@@ -31,6 +31,7 @@ import '../../providers/money_providers.dart';
 import '../../providers/money_workspace_seam.dart';
 import '../issue_judgement.dart';
 import '../widgets/invoice_issue_runner.dart';
+import 'customer_details_way.dart';
 import 'invoice_month_parts.dart';
 import 'invoicing_home.dart';
 import 'invoicing_home_parts.dart';
@@ -136,14 +137,23 @@ class _NotIssuedListState extends ConsumerState<NotIssuedList> {
     return appFormatOf(context).dates(DateShape.month).format(DateTime(parts[0]!, parts[1]!));
   }
 
-  /// Runs the step of [row] and reads the list again, whatever came of it.
-  Future<void> _run(NotIssued row, NotIssuedStep step) async {
+  /// Runs the step of [row] and reads the list again, whatever came of it. [way] leads to the details of the customer.
+  Future<void> _run(NotIssued row, NotIssuedStep step, CustomerDetailsWay way) async {
     setState(() => _busy = true);
     try {
       switch (step) {
         case NotIssuedStep.openCustomer:
           if (await _stillMissing(row)) {
-            if (mounted) await context.push<void>(Routes.member(row.memberId!));
+            final workspace = ref.read(currentWorkspaceProvider).settled;
+            if (!mounted || workspace == null) return;
+            await openCustomerDetails(
+              context,
+              ref,
+              way: way,
+              workspaceId: workspace.id,
+              memberId: row.memberId!,
+              name: row.name,
+            );
             await _stillMissing(row);
           }
         case NotIssuedStep.openBusiness:
@@ -270,11 +280,16 @@ class _NotIssuedListState extends ConsumerState<NotIssuedList> {
     );
   }
 
-  /// One row: who, what and which month, why, and its one button.
+  /// One row: who, what and which month, why, and its one button. Where nobody here can enter what is missing, the
+  /// reason stands without one.
   Widget _row(AppLocalizations l, NotIssued row) {
     final mayFix = ref.watch(mayChangeLegalIdentityProvider);
     final step = _ready.contains(row.id) ? NotIssuedStep.issue : notIssuedStepOf(row, mayFixBusiness: mayFix);
     final what = l.dotPair(_kindWords(l, row), _month(row));
+    final workspaceId = ref.watch(currentWorkspaceProvider).settled?.id;
+    final way = step == NotIssuedStep.openCustomer && workspaceId != null
+        ? customerDetailsWay(ref.watch, workspaceId, row.memberId!)
+        : CustomerDetailsWay.page;
     final askOwner = row.reason == NotIssuedReason.businessDetailsMissing && !mayFix;
     return Padding(
       key: ValueKey('not-issued-${row.id}'),
@@ -286,11 +301,11 @@ class _NotIssuedListState extends ConsumerState<NotIssuedList> {
           if (row.name.isNotEmpty) Text(what),
           Text(_reasonWords(l, row)),
           if (askOwner) Text(l.sellerFactsOwner),
-          FilledButton.tonal(
+          if (way != CustomerDetailsWay.none) FilledButton.tonal(
             key: ValueKey('not-issued-step-${row.id}'),
-            onPressed: _busy ? null : () => unawaited(_run(row, step)),
+            onPressed: _busy ? null : () => unawaited(_run(row, step, way)),
             child: Text(switch (step) {
-              NotIssuedStep.openCustomer => l.notIssuedCustomer,
+              NotIssuedStep.openCustomer => customerDetailsWayText(context, way, page: l.notIssuedCustomer),
               NotIssuedStep.openBusiness => l.notIssuedBusiness,
               NotIssuedStep.issue => l.notIssuedIssue,
               NotIssuedStep.askApproval => l.notIssuedAsk,
