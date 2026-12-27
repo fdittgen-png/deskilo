@@ -5,6 +5,7 @@
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show BookPeriod;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/data/read_to_end.dart';
 import '../application/generic_journal_export.dart';
 import '../domain/book_start.dart';
 import 'book_period_providers.dart';
@@ -14,12 +15,13 @@ import 'money_workspace_seam.dart' show WorkspaceFeature, enabledFeaturesProvide
 
 /// The days the business's documents carry and the day its accounts apply
 /// from, worked out for the business and its day. A failed read of the closed periods fails this too: a start is
-/// never guessed over a closed period.
+/// never guessed over a closed period. Whether they are asked for depends on the functions, so it is held until then.
 final bookStartProvider = FutureProvider.autoDispose
-    .family<({DateTime start, List<DateTime> documentDays}), ({String workspaceId, DateTime today})>((ref, scope) async {
+    .family<({DateTime start, List<DateTime> documentDays}), ({String workspaceId, DateTime today})>((ref, scope) => readToEnd(ref, () async {
+  final invoicesRead = ref.watch(invoicesProvider.future), profilesRead = ref.watch(bookProfilesProvider.future);
   final features = await ref.watch(enabledFeaturesProvider.future);
-  final invoices = await ref.watch(invoicesProvider.future);
-  final profiles = await ref.watch(bookProfilesProvider.future);
+  final invoices = await invoicesRead;
+  final profiles = await profilesRead;
   final days = [for (final i in invoices) i.issuedAt];
   // Without the feature nothing is closed: the server refuses to list periods then.
   final closed = features.contains(WorkspaceFeature.accountingPeriods)
@@ -36,17 +38,20 @@ final bookStartProvider = FutureProvider.autoDispose
       periods: closed,
     ),
   );
-});
+}));
 
 /// The journal of the year of the latest document, or why there is none;
-/// null while the business has no document.
-final bookYearCheckProvider = FutureProvider.autoDispose.family<GenericJournal?, String>((ref, workspaceId) async {
+/// null while the business has no document. Only a business with a document is
+/// asked for its books, so it is held until the documents are there.
+final bookYearCheckProvider = FutureProvider.autoDispose.family<GenericJournal?, String>((ref, workspaceId) => readToEnd(ref, () async {
+  final profilesRead = ref.watch(bookProfilesProvider.future);
+  final chart = ref.watch(bookChartProvider.future); // a changed account asks again
   final invoices = await ref.watch(invoicesProvider.future);
-  final profiles = await ref.watch(bookProfilesProvider.future);
-  await ref.watch(bookChartProvider.future); // a changed account asks again
+  final profiles = await profilesRead;
+  await chart;
   if (invoices.isEmpty) return null;
   final year = invoices.map((i) => i.issuedAt.year).reduce((a, b) => a > b ? a : b);
   return ref
       .watch(accountingExportSourceProvider)
       .check(workspaceId: workspaceId, year: year, invoices: invoices, profiles: profiles);
-});
+}));

@@ -154,9 +154,11 @@ final invoicingBusinessProvider = Provider.autoDispose<InvoicingBusiness>((
 @riverpod
 Future<int> monthOpenDays(Ref ref) async {
   final now = ref.watch(clockProvider).now();
+  final weekdays = ref.watch(openWeekdaysProvider.future);
+  final closures = ref.watch(closureDaysProvider.future);
   return openDaysIn(
     DateTime(now.year, now.month),
-    await ref.watch(openWeekdaysProvider.future),
-    [for (final c in await ref.watch(closureDaysProvider.future)) c.day],
+    await weekdays,
+    [for (final c in await closures) c.day],
   );
 }

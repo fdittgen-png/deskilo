@@ -52,8 +52,9 @@ final businessInstallationIdProvider = FutureProvider<String>(
 final myBusinessReceivablesProvider =
     FutureProvider.autoDispose<List<BusinessReceivablesSource>>((ref) async {
       final repository = ref.watch(businessReceivablesRepositoryProvider);
+      final allRead = ref.watch(myBusinessWorkspacesProvider.future);
       final installation = await ref.watch(businessInstallationIdProvider.future);
-      final all = await ref.watch(myBusinessWorkspacesProvider.future);
+      final all = await allRead;
       return Future.wait([
         for (final w in all)
           _read(
@@ -107,8 +108,9 @@ final businessPayablesRepositoryProvider =
 final myBusinessPayablesProvider =
     FutureProvider.autoDispose<List<BusinessPayables>>((ref) async {
       final repository = ref.watch(businessPayablesRepositoryProvider);
+      final allRead = ref.watch(myBusinessWorkspacesProvider.future);
       final installation = await ref.watch(businessInstallationIdProvider.future);
-      final all = await ref.watch(myBusinessWorkspacesProvider.future);
+      final all = await allRead;
       return Future.wait([
         for (final w in all)
           _readPayables(

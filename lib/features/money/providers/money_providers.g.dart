@@ -201,12 +201,14 @@ final class NumberSequencesProvider
 
 String _$numberSequencesHash() => r'2fc93dc8bec8f279c91a147c91b2b2c97d652971';
 
-/// #934 — the workspace's status over a range of months.
+/// #934 — the workspace's status over a range of months. The names are asked
+/// for only where the status leaves one out, so it is held until it is there.
 
 @ProviderFor(workspaceStatus)
 final workspaceStatusProvider = WorkspaceStatusFamily._();
 
-/// #934 — the workspace's status over a range of months.
+/// #934 — the workspace's status over a range of months. The names are asked
+/// for only where the status leaves one out, so it is held until it is there.
 
 final class WorkspaceStatusProvider
     extends
@@ -216,7 +218,8 @@ final class WorkspaceStatusProvider
           FutureOr<WorkspaceStatus>
         >
     with $FutureModifier<WorkspaceStatus>, $FutureProvider<WorkspaceStatus> {
-  /// #934 — the workspace's status over a range of months.
+  /// #934 — the workspace's status over a range of months. The names are asked
+  /// for only where the status leaves one out, so it is held until it is there.
   WorkspaceStatusProvider._({
     required WorkspaceStatusFamily super.from,
     required (String, String) super.argument,
@@ -261,9 +264,10 @@ final class WorkspaceStatusProvider
   }
 }
 
-String _$workspaceStatusHash() => r'2701bdc79948177cb7cc7e76e7109df8f519ec5e';
+String _$workspaceStatusHash() => r'647281b779f5c57060889c458c8a87933b6d5874';
 
-/// #934 — the workspace's status over a range of months.
+/// #934 — the workspace's status over a range of months. The names are asked
+/// for only where the status leaves one out, so it is held until it is there.
 
 final class WorkspaceStatusFamily extends $Family
     with
@@ -277,7 +281,8 @@ final class WorkspaceStatusFamily extends $Family
         isAutoDispose: true,
       );
 
-  /// #934 — the workspace's status over a range of months.
+  /// #934 — the workspace's status over a range of months. The names are asked
+  /// for only where the status leaves one out, so it is held until it is there.
 
   WorkspaceStatusProvider call(String from, String to) =>
       WorkspaceStatusProvider._(argument: (from, to), from: this);

@@ -4,6 +4,7 @@
 // the few that count. An order form reads them for "Last paid" and for the VAT rate of a line.
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/data/read_to_end.dart';
 import '../domain/purchase.dart';
 import '../domain/supplier_billed.dart';
 import 'purchase_providers.dart';
@@ -11,8 +12,8 @@ import 'purchase_providers.dart';
 /// How many bills of a supplier are opened: each is a read of its own, and an older price is no longer a guide.
 const int _billsRead = 5;
 
-/// The latest approved bills of one supplier of one business.
-final supplierBilledProvider = FutureProvider.autoDispose.family<SupplierBilled, ({String workspaceId, String supplierId})>((ref, key) async {
+/// The latest approved bills of one supplier of one business; held until each bill the list names is asked for.
+final supplierBilledProvider = FutureProvider.autoDispose.family<SupplierBilled, ({String workspaceId, String supplierId})>((ref, key) => readToEnd(ref, () async {
   final documents = await ref.watch(purchasesProvider(key.workspaceId).future);
   final bills = [
     for (final d in documents)
@@ -25,4 +26,4 @@ final supplierBilledProvider = FutureProvider.autoDispose.family<SupplierBilled,
   return SupplierBilled([
     for (final (i, d) in details.indexed) (day: bills[i].day, currency: d.summary.currency, lines: d.lines),
   ]);
-});
+}));

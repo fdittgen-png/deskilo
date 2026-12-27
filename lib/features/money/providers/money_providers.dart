@@ -5,6 +5,7 @@ import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart' show Provider;
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
+import '../../../core/data/read_to_end.dart';
 import '../../../core/i18n/money_format.dart';
 import '../../../core/privacy/recording_privacy.dart';
 import '../../../core/privacy/recording_providers.dart';
@@ -62,9 +63,10 @@ Future<List<NumberSequence>> numberSequences(Ref ref) async {
   return numbering.fetchNumberSequences(workspaceId);
 }
 
-/// #934 — the workspace's status over a range of months.
+/// #934 — the workspace's status over a range of months. The names are asked
+/// for only where the status leaves one out, so it is held until it is there.
 @riverpod
-Future<WorkspaceStatus> workspaceStatus(Ref ref, String from, String to) async {
+Future<WorkspaceStatus> workspaceStatus(Ref ref, String from, String to) => readToEnd(ref, () async {
   final rules = ref.watch(billingRulesRepositoryProvider);
   final workspaceId = await currentWorkspaceId(ref);
   if (workspaceId == null) {
@@ -74,7 +76,7 @@ Future<WorkspaceStatus> workspaceStatus(Ref ref, String from, String to) async {
   if (!status.hasUnnamedMember) return status;
   // #4864 -- a member the status leaves unnamed is named as the member lists name them.
   return status.namedFrom(await ref.read(memberNamesProvider.future));
-}
+});
 
 /// #934 — the remembered repartition rule.
 @Riverpod(retry: noPolicyRetry)

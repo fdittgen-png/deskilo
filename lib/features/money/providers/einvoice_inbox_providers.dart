@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/codes/dk_code.dart';
 import '../../../core/codes/pg_code.dart';
+import '../../../core/data/read_to_end.dart';
 import '../../../core/data/server_error.dart';
 import '../../../core/features/enabled_feature_keys.dart';
 import '../../../core/privacy/recording_privacy.dart';
@@ -99,9 +100,9 @@ final linkedInvoiceTakeOverProvider = Provider<Future<LinkedInvoiceTakeOver> Fun
 
 /// The invoices of linked businesses a purchase rests on whose account is to be asked about, in the order of its sources: for
 /// whoever sees the finances, while the purchase is a draft or waits for its decision. Empty for every other purchase, and on a
-/// server that does not know such invoices.
+/// server that does not know such invoices. The purchase names the invoices, so it is held until each is read.
 final purchaseNewAccountsProvider = FutureProvider.autoDispose
-    .family<List<LinkedInvoiceEntry>, ({String workspaceId, String purchaseId})>((ref, key) async {
+    .family<List<LinkedInvoiceEntry>, ({String workspaceId, String purchaseId})>((ref, key) => readToEnd(ref, () async {
       final sees =
           ref.watch(enabledFeaturesSyncProvider).contains(WorkspaceFeature.purchases) &&
           ref.watch(myPermissionsProvider).contains(WorkspacePermission.viewFinances);
@@ -123,7 +124,7 @@ final purchaseNewAccountsProvider = FutureProvider.autoDispose
               entry.accountsToAsk.isNotEmpty)
             await _shownEntry(ref, key.workspaceId, entry),
       ];
-    });
+    }));
 
 /// Whether a purchase in [state] is still to be decided.
 bool _isOpen(PurchaseState state) => state == PurchaseState.draft || state == PurchaseState.pending;
@@ -146,8 +147,9 @@ Future<LinkedInvoiceEntry?> _entryOrNone(EInvoiceInboxRepository inbox, String i
 }
 
 /// The delivered invoices that wait for a person of the business; none while it records no purchases. Whoever may not see the
-/// finances is asked nothing: the server keeps them from them.
-final waitingLinkedInvoicesProvider = FutureProvider.autoDispose.family<List<InboxDocument>, String>((ref, workspaceId) async {
+/// finances is asked nothing: the server keeps them from them. The purchases are asked for only where an invoice was taken
+/// over into one, so it is held until the invoices are there.
+final waitingLinkedInvoicesProvider = FutureProvider.autoDispose.family<List<InboxDocument>, String>((ref, workspaceId) => readToEnd(ref, () async {
   final sees =
       ref.watch(enabledFeaturesSyncProvider).contains(WorkspaceFeature.purchases) &&
       ref.watch(myPermissionsProvider).contains(WorkspacePermission.viewFinances);
@@ -162,7 +164,7 @@ final waitingLinkedInvoicesProvider = FutureProvider.autoDispose.family<List<Inb
     for (final d in delivered)
       if (linkedInvoiceWaits(d, purchaseState: states[d.purchaseId])) d,
   ];
-});
+}));
 
 /// Reads the filed expenses a document may be the invoice of, as the pages offer them: their notes are references while
 /// the app is filmed.
