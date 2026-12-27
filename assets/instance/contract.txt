@@ -2438,7 +2438,7 @@ constraint membership_snapshot_watermarks.membership_snapshot_watermarks_removed
 constraint membership_snapshot_watermarks.membership_snapshot_watermarks_watermark_check CHECK ((watermark >= 0))
 constraint membership_snapshot_watermarks.system_columns_order CHECK ((modified_datetime >= created_datetime))
 constraint message_events.message_events_actor_user_id_fkey FOREIGN KEY (actor_user_id) REFERENCES auth.users(id) ON DELETE SET NULL
-constraint message_events.message_events_event_check CHECK ((event = ANY (ARRAY['sent'::text, 'read'::text, 'forwarded'::text, 'deleted'::text, 'captured'::text])))
+constraint message_events.message_events_event_check CHECK ((event = ANY (ARRAY['sent'::text, 'read'::text, 'forwarded'::text, 'deleted'::text, 'captured'::text, 'whatsapp_asked'::text])))
 constraint message_events.message_events_message_kind_check CHECK ((message_kind = ANY (ARRAY['member_note'::text, 'account_message'::text, 'inquiry_message'::text, 'group_message'::text])))
 constraint message_events.message_events_pkey PRIMARY KEY (id)
 constraint message_events.system_columns_order CHECK ((modified_datetime >= created_datetime))
@@ -7079,7 +7079,7 @@ routine public.new_member_share(p_workspace_id uuid) -> integer | function | def
 routine public.next_document_number(p_workspace_id uuid, p_journal text) -> text | function | definer | volatile | exec:service_role | body:fd6010808751
 routine public.normalized_country_codes(p_codes text[]) -> text[] | function | invoker | stable | exec:service_role | body:cc902bbc03c7
 routine public.note_push_mentions(p_note uuid) -> uuid[] | function | definer | stable | exec:service_role | body:323630271acb
-routine public.notify_member_note() -> trigger | function | definer | volatile | exec:service_role | body:c29f35cbeacb
+routine public.notify_member_note() -> trigger | function | definer | volatile | exec:service_role | body:944b7fa27265
 routine public.notify_pending_event() -> trigger | function | definer | volatile | exec:service_role | body:b182ee6c02a1
 routine public.number_sequence_date_rank(p_date_part text) -> integer | function | invoker | immutable | exec:authenticated,service_role | body:4bd74f2dbf51
 routine public.number_sequence_defaults(p_journal text) -> TABLE(prefix text, date_part text, reset text) | function | invoker | immutable | exec:authenticated,service_role | body:654f71c7bf78
@@ -8820,6 +8820,10 @@ routine public.vies_check_subject(p_workspace_id uuid, p_member_id uuid) -> json
 routine public.vies_vat_parts(p_vat_id text, p_country text) -> jsonb | function | invoker | immutable | exec:authenticated,service_role | body:fe4c5a47ee99
 routine public.visible_account(p_user_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:5f4b79b2c75b
 routine public.void_invoice(p_invoice_id uuid) -> void | function | definer | volatile | exec:authenticated,service_role | body:72b8788feeff
+routine public.whatsapp_ask_v1(p_kind text, p_conversation uuid, p_body text, p_request_id uuid) -> uuid | function | definer | volatile | exec:authenticated,service_role | body:beb1bc078999
+routine public.whatsapp_handover_note_v1(p_kind text, p_conversation uuid) -> boolean | function | definer | volatile | exec:authenticated,service_role | body:c65a31190db7
+routine public.whatsapp_handover_pair(p_kind text, p_conversation uuid, OUT workspace_id uuid, OUT other_user uuid, OUT my_member uuid, OUT other_member uuid, OUT is_two boolean, OUT request_state text, OUT requested_by uuid) -> record | function | definer | stable | exec:service_role | body:e8cf004c0352
+routine public.whatsapp_handover_v1(p_kind text, p_conversation uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:cc04e6471351
 routine public.who_can_access_me(p_workspace_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:4ccee3dd3413
 routine public.window_outside_working_hours(p_local_start timestamp without time zone, p_local_end timestamp without time zone, p_ws_start integer, p_ws_end integer) -> boolean | function | invoker | immutable | exec:service_role | body:1f792252b736
 routine public.withdraw_event_v1(p_workspace_id uuid, p_request_id uuid, p_event_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:52a6da5e9b84
