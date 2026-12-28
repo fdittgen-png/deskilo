@@ -134,9 +134,10 @@ Sie möchten einen Vorsprung, ohne an fremde Entscheidungen gebunden zu sein. Wo
 - Wenden Sie eine Vorlage auf einen Space an, der schon Tarife hat, ersetzt sie dessen Gebührenstufen: Nutzen Sie sie für einen neuen Space.
 - Die sechs Konfigurationen für eine Art von Unternehmen werden in der Sprache geschrieben, in der Sie den Arbeitsbereich erstellen. Sie können danach alles umbenennen.
 - Sie enthalten keinen Preis und keine Person. Was keinen Preis hat, bleibt ausgeschaltet, bis Sie einen festlegen, und am Ende des Erstellens lesen Sie, was noch zu tun ist: Ihre Preise, und wer unterrichtet oder die Termine übernimmt.
-- Sie können eine auch später nehmen, in der Bibliothek Ihres Arbeitsbereichs. Was Sie unter demselben Namen schon haben, bleibt, wie es ist, mit seinem Preis.
+- Sie können eine auch später nehmen, in der [Bibliothek Ihres Arbeitsbereichs](help:user.workspace.export.library). Was Sie unter demselben Namen schon haben, bleibt, wie es ist, mit seinem Preis.
+- Ist eine neuere Version von dem da, was Sie genommen haben, sagt es die Bibliothek. Nichts wird von selbst aktualisiert.
 
-**Siehe auch:** [Arbeitsbereich erstellen](help:user.start.create)
+**Siehe auch:** [Arbeitsbereich erstellen](help:user.start.create) · [Raumbibliothek](help:user.workspace.export.library)
 
 <!-- anchor: setup.before.prepare -->
 ### Was Sie vorbereiten sollten

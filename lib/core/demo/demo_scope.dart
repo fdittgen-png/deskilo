@@ -162,14 +162,13 @@ import 'data/demo_time_drafts.dart';
 import 'data/demo_workspace_domain.dart';
 import 'data/device_prefs.dart' show DemoDevicePrefs;
 import 'data/fake_organisation_repository.dart';
-import 'data/fake_workspace_templates.dart' show ReadyMadeInDemo;
+import 'data/fake_workspace_templates.dart' show ReadyMadeInDemo, demoTemplateSearch, demoTemplateSharing;
 import 'data/instance_repository.dart';
 import 'data/mcp_admin_repository.dart';
 import 'data/me/demo_me_account.dart';
 import 'data/oauth_consent_repository.dart';
 import 'data/personal_preferences_repository.dart';
 import 'data/place_feedback_repository.dart';
-import 'data/template_search_repository.dart';
 import 'data/usage_preparation.dart';
 import 'data/workbook_origin_repository.dart';
 import 'demo_city_commerce_overrides.dart';
@@ -334,8 +333,8 @@ List<Override> demoOverrides(DemoFixture fixture) {
       // each space's own fixture.
       localSetupRepositoryProvider.overrideWith((ref) => _setupGuide(fixture, ref)),
       // #1659 — Demo searches only its own fixture templates.
-      templateSearchRepositoryProvider
-          .overrideWithValue(FakeTemplateSearchRepository(source: () => fixture.workspaces.templates)),
+      templateSearchRepositoryProvider.overrideWithValue(demoTemplateSearch(fixture.workspaces)),
+      templateSharingRepositoryProvider.overrideWithValue(demoTemplateSharing(fixture.workspaces)),
       secondFactorRepositoryProvider
           .overrideWithValue(FakeSecondFactorRepository()),
       // The list of spaces is the installation's; everything one space

@@ -5,6 +5,9 @@ import 'template_preview.dart';
 import 'template_publication.dart';
 import 'workspace_template.dart';
 
+// Whoever keeps configurations also says whom they are shared with.
+export 'template_sharing.dart';
+
 /// Workspace templates: browse, apply, publish, share.
 ///
 /// A part of [WorkspaceRepository] (#2597): that interface is the sum of

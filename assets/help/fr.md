@@ -7152,6 +7152,94 @@ Vous voulez appliquer un fichier exporté à un espace.
 
 **Voir aussi:** [Exporter l'espace (XML)](help:user.workspace.export.space-xml)
 
+### Bibliothèque d'espaces
+
+**Public:** Propriétaire · Copropriétaire · Administrateur·rice avec l'autorisation
+
+Vous voulez partir d'une configuration que quelqu'un a préparée, ou garder la vôtre sous un nom. La bibliothèque montre les deux, et vous pouvez regarder dans chacune avant de prendre quoi que ce soit.
+
+**Étapes**
+
+1. Activez **Bibliothèque d'espaces** dans [Fonctionnalités](app:/features).
+2. Ouvrez [Espace](app:/workspace-settings?section=tools), allez à **Modèles et données** et touchez **Bibliothèque d'espaces**.
+3. Sous **Partir de la bibliothèque**, vous trouvez ce que l'application apporte et ce que d'autres vous proposent. Sous **Vos modèles**, vous trouvez ce que vous avez enregistré.
+4. Touchez **Voir le contenu** sur une carte. Vous lisez ce que la configuration apporte, et **Tous les réglages** les cite un par un.
+
+**Bon à savoir**
+
+- Une carte dit combien d'étages, de tables et de places viennent avec elle, ou **Sans plan**. En dessous, vous lisez une description et qui peut la voir.
+- Regarder ne change rien dans votre espace.
+- Toute personne qui peut ouvrir les réglages de l'espace voit la bibliothèque. Seul un propriétaire ou un copropriétaire actif enregistre, prend et partage.
+
+**Voir aussi:** [Enregistrer cet espace comme modèle](help:user.workspace.export.library-save) · [Prendre une configuration dans la bibliothèque](help:user.workspace.export.library-take) · [Partager une configuration](help:user.workspace.export.library-share)
+
+### Enregistrer cet espace comme modèle
+
+**Public:** Propriétaire · Copropriétaire
+
+Vous voulez garder la façon dont votre espace est configuré, pour une deuxième maison ou pour quelqu'un qui commence.
+
+**Étapes**
+
+1. Dans la [bibliothèque](app:/library), touchez **Créer un modèle**.
+2. Saisissez un **Nom du modèle**.
+3. Sous **Ce qui voyage**, décochez les parties qui doivent rester chez vous.
+4. Lisez ce qui figure sous **Jamais publié**, et les noms qui partent avec le plan.
+5. Choisissez sous **Qui peut le voir**, puis touchez **Enregistrer**.
+
+**Bon à savoir**
+
+- Vos prix voyagent. Un espace qui compte dans une autre devise ne les prend pas.
+- Les personnes ne voyagent jamais, ni ce qu'elles ont réservé ou acheté, ni qui donne un cours. Votre adresse, vos numéros fiscaux et légaux, vos coordonnées bancaires, vos sites, la mise en page de vos documents et les liens vers vos documents restent aussi chez vous. Les **Textes d'invitation** ne voyagent que si vous les cochez.
+- Quand un texte nomme une personne ou contient une adresse, un numéro ou un compte, rien n'est enregistré. L'application dit où il se trouve : retirez-le là, puis enregistrez de nouveau.
+- Enregistrer de nouveau sous le même nom crée la version suivante, à la place de la précédente. Qui peut le voir ne change pas, sauf si vous le modifiez sous **Qui peut le voir**.
+
+**Voir aussi:** [Partager une configuration](help:user.workspace.export.library-share) · [Exporter l'espace (XML)](help:user.workspace.export.space-xml)
+
+### Prendre une configuration dans la bibliothèque
+
+**Public:** Propriétaire · Copropriétaire
+
+Vous voulez utiliser une configuration préparée sans perdre ce que vous avez. Un aperçu montre d'abord chaque partie, et vous décidez.
+
+**Étapes**
+
+1. Dans la [bibliothèque](app:/library), touchez **Voir les changements** sur la carte.
+2. Lisez l'état de chaque partie : **Nouveau**, **Modifie l'existant**, **Déjà identique** ou **À examiner**.
+3. Cochez ce que vous voulez. Ce qui est nouveau est déjà coché. Ce qui modifierait l'existant ne l'est pas, ni une partie que vous avez changée ici : elle porte **Personnalisé ici**.
+4. Touchez le bouton qui compte vos changements. Pour les prix et les rôles, l'application demande encore une fois.
+
+**Bon à savoir**
+
+- Ce que vous avez créé vous-même sous le même nom reste tel quel, et l'aperçu le cite.
+- Quand vous avez renommé ou retiré quelque chose qu'une version précédente avait apporté, l'aperçu le cite sous « Renommé ou retiré ici ». Cochez cette partie et cela arrive à nouveau, à côté de ce que vous avez.
+- Ce qui arrive sans prix reste désactivé jusqu'à ce que vous en fixiez un. Ensuite, **Non appliqué** cite ce qui n'est pas arrivé, et **Encore à faire ici** ce qui reste à faire.
+- Quand une version plus récente est là, la carte le dit et cite la version que vous utilisez. **Voir les nouveautés** ouvre le même aperçu : rien n'est mis à jour tout seul. Une place qui porte un autre nom dans la nouvelle version arrive à côté de l'ancienne.
+
+**Voir aussi:** [Bibliothèque d'espaces](help:user.workspace.export.library) · [Importer l'espace (XML)](help:user.workspace.export.space-import)
+
+### Partager une configuration
+
+**Public:** Propriétaire · Copropriétaire
+
+Vous voulez que quelqu'un d'autre travaille comme vous : une personne, une entreprise à laquelle vous êtes lié, ou toutes les maisons de votre organisation.
+
+**Étapes**
+
+1. Dans la [bibliothèque](app:/library), ouvrez le menu de la configuration sous **Vos modèles** et choisissez **Les personnes que j'invite**. L'application montre ce qu'elle contient et vous demande de confirmer.
+2. Ouvrez de nouveau le menu et touchez **Partager…**.
+3. Saisissez une **Adresse e-mail** et touchez **Inviter**, touchez une entreprise sous **Entreprises liées**, ou activez « Toutes les maisons de » suivi du nom de votre organisation.
+4. Pour la reprendre, touchez la croix à côté du nom, ou désactivez les maisons.
+
+**Bon à savoir**
+
+- Avec **Moi seulement**, personne d'autre ne la lit, même si des noms figurent dans la liste. La fenêtre le dit et propose de l'ouvrir. Avec **Tout le monde (la bibliothèque)**, toute personne qui se connecte ici peut la lire.
+- Une personne invitée la lit dès qu'elle se connecte avec cette adresse. Dans une entreprise liée et dans les maisons, ceux qui les configurent la lisent. Un propriétaire ou un copropriétaire actif peut l'y prendre.
+- Quand le lien prend fin ou qu'une maison quitte l'organisation, l'accès s'arrête aussitôt. Ce qui a été pris avant reste.
+- Ce que d'autres ont pris leur appartient. Quand vous enregistrez une nouvelle version, leur bibliothèque le leur dit, et ils décident.
+
+**Voir aussi:** [Enregistrer cet espace comme modèle](help:user.workspace.export.library-save) · [Organisation](help:user.workspace.settings.organisation)
+
 ### Exporter la configuration (PDF)
 
 **Public:** Propriétaire · Administrateur·rice avec l'autorisation
@@ -10924,9 +11012,10 @@ Vous voulez prendre de l’avance sans être enfermé dans les choix de quelqu�
 - Appliquer un modèle à un espace qui a déjà des tarifs remplace ses tranches de tarification : utilisez-le sur un nouvel espace.
 - Les six configurations faites pour une activité sont écrites dans la langue dans laquelle vous créez l’espace. Vous pouvez tout renommer ensuite.
 - Elles ne contiennent ni prix ni personne. Ce qui n’a pas de prix reste désactivé jusqu’à ce que vous en fixiez un, et à la fin de la création vous lisez ce qu’il reste à faire : vos prix, et qui donne les cours ou assure les rendez-vous.
-- Vous pouvez aussi en prendre une plus tard, dans la bibliothèque de votre espace. Ce que vous avez déjà sous le même nom reste tel quel, avec son prix.
+- Vous pouvez aussi en prendre une plus tard, dans la [bibliothèque de votre espace](help:user.workspace.export.library). Ce que vous avez déjà sous le même nom reste tel quel, avec son prix.
+- Quand une version plus récente de ce que vous avez pris est là, la bibliothèque le dit. Rien n’est mis à jour tout seul.
 
-**Voir aussi :** [Créer un espace](help:user.start.create)
+**Voir aussi :** [Créer un espace](help:user.start.create) · [Bibliothèque d'espaces](help:user.workspace.export.library)
 
 ### Ce qu’il faut préparer
 
@@ -12119,7 +12208,9 @@ Répondez à deux questions : les membres vous paient-ils pour l'espace, et voul
 **Bon à savoir**
 
 - L'app émet des factures pour un espace situé dans un État membre de l'**Union européenne**, au **Royaume-Uni**, en **Suisse** ou au **Canada**. En Espagne, en Italie, en Pologne et en Roumanie, la plateforme nationale de facturation doit d'abord être ouverte pour votre entreprise. Dans tout autre pays, prenez la voie 2 : les relevés restent disponibles, et vous émettez les factures en dehors de l'app.
-- Le serveur refuse d'émettre, et la liste **Complétez ces informations avant d'émettre** vous dit pourquoi, quand une information manque ou quand le traitement n'est pas géré par DesKilo : ventes transfrontalières, autoliquidation et exportations doivent être examinées et émises hors de l'app, avec votre expert-comptable.
+- Le serveur refuse d'émettre, et la liste **Complétez ces informations avant d'émettre** vous dit pourquoi, quand une information manque ou quand DesKilo ne gère pas le cas de TVA.
+- **Clients d'un autre pays.** Un poste, un bureau ou une salle porte votre TVA où que vive le client, et l'app émet la facture. Si votre entreprise est dans l'UE et facture la TVA, une prestation générale à une entreprise d'un autre pays de l'UE est facturée sans TVA : le client la doit (autoliquidation). Pour cela, activez les fonctionnalités **Lieu de prestation par service** et **Vérification du numéro de TVA (VIES)**, laissez **Autoliquidation pour les entreprises de l'UE** activée, indiquez le client comme **Professionnel** et faites vérifier que son numéro de TVA est valide dans VIES.
+- À émettre hors de l'app, avec votre expert-comptable : une prestation générale à une entreprise hors de l'UE, et toute facture à un client dont vous avez vous-même réglé le traitement de la TVA sur **Autoliquidation**, **Hors UE** ou **Acheteur exonéré**.
 - Une petite entreprise qui ne facture pas la TVA (franchise en base ; Kleinunternehmer en Allemagne) émet aussi ses factures ici : elles portent la mention prévue par la loi à la place de la TVA.
 - Désactiver une fonction arrête les nouvelles opérations de ce type ; rien n'est supprimé.
 - Vous pouvez rester sur la voie 2 pour toujours. Beaucoup d'associations le font.
@@ -12934,7 +13025,7 @@ Vous voulez savoir lesquelles de vos erreurs l'app vous signalera, et où, pour 
 | La ligne qui empêche une première réservation | Les domaines que la liste marque **Nécessaire pour une première réservation** : un fuseau horaire, une devise, un jour d'ouverture, une place, des membres qui détiennent **Réserver et utiliser les réservations** (un nouvel espace ne leur accorde rien) et, quand une règle de validation, de quelque nature qu'elle soit, demande plus de validateurs qu'il n'en existe, ces validateurs. Le reste est facultatif et peut être mis de côté avec **Plus tard**. | **Avant que quiconque puisse réserver ici**, sur la carte de démarrage de [Réserver](app:/reserve) |
 | La ligne qui empêche une première facture | Quand **Factures** est activé, l'identité légale et l'adresse de l'espace. Aucune facture ne peut être émise sans elles, si bien que le domaine ne peut pas être mis de côté. | **Mise en place de cet espace** : le domaine **L'identité légale et l'adresse de l'espace**, marqué **Nécessaire avant de facturer** ; tant qu'il est la prochaine étape, le titre de la carte indique « Avant de facturer : … » |
 | Ce dont vos fonctions ont encore besoin en local | Les coordonnées bancaires, un prestataire de paiement en ligne, un compte de facturation électronique, un site. L'identité légale n'est pas listée ici : quand **Factures** est activé, elle forme un domaine à part (ci-dessus). | La même carte, domaine **Informations requises par vos fonctionnalités (identité, banque, plateformes)**, avec **Configurer** et **Recommandé** |
-| Le garde-fou des factures | Une facture est refusée tant qu'elle n'est pas complète : l'adresse de l'espace, son numéro de TVA, un pays pour lequel l'app émet des factures, un fondement légal pour une exonération, le nom, l'adresse et le numéro de TVA du membre en cas d'autoliquidation, un taux de TVA en vigueur, une explication pour chaque ligne facturée à 0 %. Les factures transfrontalières, en autoliquidation, à l'export et exonérées sont refusées : émettez-les en dehors de l'app. | **Complétez ces informations avant d'émettre**, avec la liste des éléments manquants |
+| Le garde-fou des factures | Une facture est refusée tant qu'elle n'est pas complète : l'adresse de l'espace, son numéro de TVA, un pays pour lequel l'app émet des factures, un fondement légal pour une exonération, le nom, l'adresse et le numéro de TVA du membre en cas d'autoliquidation, un taux de TVA en vigueur, une explication pour chaque ligne facturée à 0 %. Une prestation générale à une entreprise d'un autre pays de l'UE est émise en autoliquidation une fois le numéro de TVA du client trouvé valide dans VIES. Sont refusées, à émettre en dehors de l'app : une prestation générale à une entreprise hors de l'UE, et les factures d'un client dont le traitement de la TVA a été réglé à la main sur **Autoliquidation**, **Hors UE** ou **Acheteur exonéré**. | **Complétez ces informations avant d'émettre**, avec la liste des éléments manquants |
 | Le garde-fou du paiement en ligne | Quand **Paiements en ligne** est désactivé, le serveur refuse un nouveau paiement en ligne. Un paiement déjà ouvert se règle encore. | Les écrans de paiement (la ligne de la fonction n'en dit rien) |
 | Le garde-fou de validation | **Validations requises** au-delà du nombre de personnes disponibles, pour tout type de demande. | **Pas assez de validateurs éligibles.** dans l'éditeur de règle ; « Une règle demande plus de validateurs que cet espace n'en compte » dans la liste de préparation, où **Rôles et validation des demandes** devient alors obligatoire |
 | Le verrou de la devise et du pays | Dès que l'espace a émis un document ou enregistré de l'argent, le serveur refuse tout changement de **Devise** ou de **Pays**, depuis le formulaire des réglages, un import ou ailleurs. Le fuseau horaire n'est pas verrouillé. | « La devise et le pays sont figés dès que l'espace a émis un document ou enregistré de l'argent. Rien n'a été enregistré. » quand vous enregistrez [Espace](app:/workspace-settings?section=general) |

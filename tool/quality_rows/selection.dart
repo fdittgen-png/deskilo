@@ -12,8 +12,9 @@
 //
 //   gate       everything outside test/features/ except test/core/, test/app/,
 //              test/a11y/ and test/ux/ (lint, tool, i18n, perf and anything a new
-//              root folder adds), and the nested pages and the invoicing walks of
-//              test/ux/ (nested_*, invoic*, billing_*)
+//              root folder adds), and the demo walks, the nested pages and the
+//              invoicing walks of test/ux/ (demo_*, nested_*, invoic*,
+//              billing_*)
 //   gate2      test/ux/ (#4252: the gate shard reached its 30-minute limit) and
 //              test/app/desk_measures_test.dart (moved from core), except the
 //              files the other shards name here
@@ -25,8 +26,7 @@
 //              test/app/shell/ (moved from core by measured weight), and the desk
 //              guards of the other feature pages and the settings pages
 //              (test/ux/desk_guard_rest_pages*, desk_guard_settings_pages*)
-//   money2     test/features/money/ files named n..z, me/ and auth/, and the
-//              demo walks (test/ux/demo_*)
+//   money2     test/features/money/ files named n..z, me/ and auth/
 //   workspace  test/features/workspace/
 //   rest       the other feature folders (a new one lands here), and the
 //              calendar board (test/app/calendar/, test/core/ui/board/),

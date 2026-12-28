@@ -7491,6 +7491,98 @@ Usted quiere aplicar a un espacio un archivo exportado.
 
 **Véase también:** [Exportar el espacio (XML)](#exportar-el-espacio-xml)
 
+<!-- anchor: user.workspace.export.library -->
+### Biblioteca de espacios
+
+**Público:** Propietario · Copropietario · Administrador/a con el permiso
+
+Usted quiere partir de una configuración que alguien ha preparado, o guardar la suya con un nombre. La biblioteca muestra las dos cosas, y puede mirar dentro de cada una antes de tomar nada.
+
+**Pasos**
+
+1. Active **Biblioteca de espacios** en [Funciones](https://fdittgen-png.github.io/deskilo/#/features).
+2. Abra [Espacio](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=tools), vaya a **Plantillas y datos** y toque **Biblioteca de espacios**.
+3. En **Partir de la biblioteca** encuentra lo que trae la app y lo que otros le ofrecen. En **Sus plantillas** encuentra lo que usted guardó.
+4. Toque **Ver el contenido** en una tarjeta. Lee lo que trae la configuración, y **Todos los ajustes** los nombra uno por uno.
+
+**Conviene saber**
+
+- Una tarjeta dice cuántas plantas, mesas y asientos vienen con ella, o **Sin plano**. Debajo lee una descripción y quién puede verla.
+- Mirar no cambia nada en su espacio.
+- Quien puede abrir los ajustes del espacio ve la biblioteca. Solo un propietario o un copropietario activo guarda, toma y comparte.
+
+**Véase también:** [Guardar este espacio como plantilla](#guardar-este-espacio-como-plantilla) · [Tomar una configuración de la biblioteca](#tomar-una-configuración-de-la-biblioteca) · [Compartir una configuración](#compartir-una-configuración)
+
+<!-- anchor: user.workspace.export.library-save -->
+### Guardar este espacio como plantilla
+
+**Público:** Propietario · Copropietario
+
+Usted quiere conservar la forma en que está configurado su espacio, para una segunda casa o para alguien que empieza.
+
+**Pasos**
+
+1. En la [biblioteca](https://fdittgen-png.github.io/deskilo/#/library), toque **Crear plantilla**.
+2. Escriba un **Nombre de la plantilla**.
+3. En **Lo que viaja**, desmarque las partes que deben quedarse con usted.
+4. Lea lo que figura en **Nunca se publica**, y los nombres que viajan con el plano.
+5. Elija en **Quién puede verla** y toque **Guardar**.
+
+**Conviene saber**
+
+- Sus precios viajan. Un espacio que cuenta en otra moneda no los toma.
+- Las personas no viajan nunca, ni lo que reservaron o compraron, ni quién da una clase. Su dirección, sus números fiscales y legales, sus datos bancarios, sus sedes, sus diseños de documentos y los enlaces a sus documentos también se quedan con usted. Los **Textos de invitación** solo viajan si usted los marca.
+- Cuando un texto nombra a una persona o contiene una dirección, un número o una cuenta, no se guarda nada. La app dice dónde está: quítelo allí y guarde de nuevo.
+- Guardar de nuevo con el mismo nombre crea la versión siguiente, en lugar de la anterior. Quién puede verla no cambia, salvo que lo modifique en **Quién puede verla**.
+
+**Véase también:** [Compartir una configuración](#compartir-una-configuración) · [Exportar el espacio (XML)](#exportar-el-espacio-xml)
+
+<!-- anchor: user.workspace.export.library-take -->
+### Tomar una configuración de la biblioteca
+
+**Público:** Propietario · Copropietario
+
+Usted quiere usar una configuración preparada sin perder lo que tiene. Una vista previa muestra primero cada parte, y usted decide.
+
+**Pasos**
+
+1. En la [biblioteca](https://fdittgen-png.github.io/deskilo/#/library), toque **Ver los cambios** en la tarjeta.
+2. Lea el estado de cada parte: **Nuevo**, **Cambia lo que tiene**, **Ya es igual** o **Requiere atención**.
+3. Marque lo que quiera. Lo nuevo ya está marcado. Lo que cambiaría algo que tiene no lo está, ni tampoco una parte que usted cambió aquí: indica **Personalizado aquí**.
+4. Toque el botón que cuenta sus cambios. Para los precios y los roles, la app pregunta una vez más.
+
+**Conviene saber**
+
+- Lo que usted creó con el mismo nombre queda como está, y la vista previa lo nombra.
+- Cuando cambió el nombre o quitó algo que trajo una versión anterior, la vista previa lo nombra en «Renombrado o quitado aquí». Marque esa parte y llega de nuevo, junto a lo que ya tiene.
+- Lo que llega sin precio queda desactivado hasta que usted fije uno. Después, **No aplicado** nombra lo que no llegó, y **Aún por hacer aquí** lo que queda por hacer.
+- Cuando hay una versión más nueva, la tarjeta lo dice y nombra la versión que usted usa. **Ver las novedades** abre la misma vista previa: nada se actualiza solo. Un lugar que tiene otro nombre en la versión nueva llega junto al antiguo.
+
+**Véase también:** [Biblioteca de espacios](#biblioteca-de-espacios) · [Importar el espacio (XML)](#importar-el-espacio-xml)
+
+<!-- anchor: user.workspace.export.library-share -->
+### Compartir una configuración
+
+**Público:** Propietario · Copropietario
+
+Usted quiere que otros trabajen como usted: una persona, una empresa con la que está vinculado o todas las casas de su organización.
+
+**Pasos**
+
+1. En la [biblioteca](https://fdittgen-png.github.io/deskilo/#/library), abra el menú de la configuración en **Sus plantillas** y elija **Personas que invito**. La app muestra lo que contiene y le pide que confirme.
+2. Abra otra vez el menú y toque **Compartir…**.
+3. Escriba una **Dirección de e-mail** y toque **Invitar**, toque una empresa en **Empresas vinculadas**, o active «Todas las casas de» con el nombre de su organización.
+4. Para retirarla, toque la cruz junto al nombre, o desactive las casas.
+
+**Conviene saber**
+
+- Con **Solo yo** nadie más la lee, aunque haya nombres en la lista. La ventana lo dice y ofrece abrirla. Con **Todos (la biblioteca)** puede leerla cualquiera que inicie sesión aquí.
+- Una persona invitada la lee en cuanto inicia sesión con esa dirección. En una empresa vinculada y en las casas la lee quien las configura. Un propietario o un copropietario activo puede tomarla allí.
+- Cuando termina el vínculo o una casa deja la organización, el acceso termina enseguida. Lo que se tomó antes se queda.
+- Lo que otros tomaron es suyo. Cuando usted guarda una versión nueva, su biblioteca se lo dice, y ellos deciden.
+
+**Véase también:** [Guardar este espacio como plantilla](#guardar-este-espacio-como-plantilla) · [Organización](#organización-1)
+
 <!-- anchor: user.workspace.export.config-pdf -->
 ### Exportar la configuración (PDF)
 

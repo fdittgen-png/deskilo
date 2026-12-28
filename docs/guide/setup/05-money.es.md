@@ -41,7 +41,9 @@ Responda a dos preguntas: ¿le pagan los miembros por el espacio?, ¿quiere que 
 **Conviene saber**
 
 - La aplicación emite facturas para un espacio en un Estado miembro de la **Unión Europea**, el **Reino Unido**, **Suiza** o **Canadá**. En España, Italia, Polonia y Rumanía, la plataforma nacional de facturación debe estar antes abierta para su empresa. En cualquier otro país, use la vía 2: los extractos siguen disponibles y usted emite las facturas fuera de la aplicación.
-- El servidor se niega a emitir, y la lista **Complete estos datos antes de emitir** explica por qué, cuando falta un dato o cuando el tratamiento es uno que DesKilo no gestiona: las ventas transfronterizas, la inversión del sujeto pasivo y las exportaciones deben revisarse y emitirse fuera de la aplicación con su gestor.
+- El servidor se niega a emitir, y la lista **Complete estos datos antes de emitir** explica por qué, cuando falta un dato o cuando DesKilo no gestiona ese caso de IVA.
+- **Clientes de otro país.** Un puesto, una oficina o una sala lleva su IVA viva donde viva el cliente, y la aplicación emite la factura. Si su empresa está en la UE y cobra IVA, un servicio general a una empresa de otro país de la UE se factura sin IVA: lo debe el cliente (inversión del sujeto pasivo). Para ello, active las funciones **Lugar de prestación por servicio** y **Comprobación del número de IVA (VIES)**, deje activada **Inversión del sujeto pasivo para empresas de la UE**, indique el cliente como **Empresa** y compruebe que su número de IVA es válido en VIES.
+- Se emiten fuera de la aplicación, con su gestor: un servicio general a una empresa de fuera de la UE, y toda factura a un cliente cuyo tratamiento del IVA haya fijado usted en **Inversión del sujeto pasivo**, **Fuera de la UE** o **Comprador exento**.
 - Una pequeña empresa que no cobra IVA (franchise en base, Kleinunternehmer) también emite aquí sus facturas: en lugar del IVA llevan el texto que pide la ley.
 - Desactivar una función detiene la actividad nueva de ese tipo; no borra nada.
 - Puede quedarse en la vía 2 para siempre. Muchas asociaciones lo hacen.

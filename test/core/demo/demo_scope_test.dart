@@ -326,6 +326,7 @@ const Set<String> demoOverriddenProviders = {
   'activeMcpTargetProvider',
   'localSetupRepositoryProvider',
   'templateSearchRepositoryProvider',
+  'templateSharingRepositoryProvider',
   'secondFactorRepositoryProvider',
   'workspaceRepositoryProvider',
   'workspaceListRepositoryProvider', // #2564
