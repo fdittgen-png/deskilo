@@ -1,5 +1,5 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
--- The proofs of goods invoiced without VAT (1487): which papers are enough, who records and withdraws one, what stays as it was,
+-- The proofs of goods invoiced without VAT (1489): which papers are enough, who records and withdraws one, what stays as it was,
 -- and what stands in "What needs you". Rolled back.
 begin;
 select plan(67);

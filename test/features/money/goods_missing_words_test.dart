@@ -9,7 +9,7 @@ import 'package:deskilo/l10n/app_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
-  final sql = File('supabase/migrations/1487_goods_free_of_vat.sql').readAsStringSync();
+  final sql = File('supabase/migrations/1489_goods_free_of_vat.sql').readAsStringSync();
 
   /// The body of the function [name] in the migration.
   String body(String name) {
