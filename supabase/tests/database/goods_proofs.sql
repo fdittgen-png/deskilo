@@ -192,5 +192,7 @@ select is((select count(*)::int from public.goods_proof_records r where r.invoic
 alter table public.members disable trigger members_protect_last_owner;
 delete from public.workspaces where id = pg_temp.u(101);
 select is((select count(*)::int from public.goods_proof_records r where r.workspace_id = pg_temp.u(101)), 0, 'and so does a business');
+alter table public.members enable trigger members_protect_last_owner;
+alter table public.invoices enable trigger user;
 select * from finish();
 rollback;

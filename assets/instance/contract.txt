@@ -1648,7 +1648,6 @@ constraint goods_home_vat_records.system_columns_order CHECK ((modified_datetime
 constraint goods_home_vat_records.system_company_present CHECK ((company_id IS NOT NULL))
 constraint goods_proof_records.goods_proof_records_check CHECK ((num_nulls(withdrawn_by_member_id, withdrawn_on, withdrawn_reason) = ANY (ARRAY[0, 3])))
 constraint goods_proof_records.goods_proof_records_country_to_check CHECK ((country_to ~ '^[A-Z]{2}$'::text))
-constraint goods_proof_records.goods_proof_records_invoice_id_fkey FOREIGN KEY (invoice_id) REFERENCES invoices(id) ON DELETE CASCADE
 constraint goods_proof_records.goods_proof_records_issuer_check CHECK (((char_length(btrim(issuer)) >= 2) AND (char_length(btrim(issuer)) <= 200)))
 constraint goods_proof_records.goods_proof_records_kind_check CHECK ((kind = ANY (ARRAY['transport'::text, 'carrier_invoice'::text, 'insurance'::text, 'payment'::text, 'authority'::text, 'warehouse'::text, 'customer_statement'::text, 'arrival_confirmation'::text, 'exit_certificate'::text, 'other_accepted'::text])))
 constraint goods_proof_records.goods_proof_records_note_check CHECK ((char_length(note) <= 500))
@@ -1656,6 +1655,7 @@ constraint goods_proof_records.goods_proof_records_pkey PRIMARY KEY (id)
 constraint goods_proof_records.goods_proof_records_reference_check CHECK ((char_length(reference) <= 100))
 constraint goods_proof_records.goods_proof_records_withdrawn_reason_check CHECK (((char_length(btrim(withdrawn_reason)) >= 3) AND (char_length(btrim(withdrawn_reason)) <= 500)))
 constraint goods_proof_records.goods_proof_records_workspace_id_fkey FOREIGN KEY (workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE
+constraint goods_proof_records.goods_proof_records_workspace_id_invoice_id_fkey FOREIGN KEY (workspace_id, invoice_id) REFERENCES invoices(workspace_id, id) ON DELETE CASCADE
 constraint goods_proof_records.system_columns_order CHECK ((modified_datetime >= created_datetime))
 constraint goods_proof_records.system_company_present CHECK ((company_id IS NOT NULL))
 constraint guest_participation_audit.guest_participation_audit_action_check CHECK ((action = ANY (ARRAY['requested'::text, 'confirmed'::text, 'declined'::text, 'cancelled'::text])))
