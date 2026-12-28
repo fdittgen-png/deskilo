@@ -12903,7 +12903,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get consentWhoBody =>
-      'L\'accesso segue i ruoli ed è applicato sul server: le prenotazioni le vede lo spazio (la pianta mostra l\'occupazione); le sue finanze e il suo accordo commerciale solo Lei, i proprietari e gli admin con il permesso corrispondente. Ogni dato del suo profilo lo vede solo il pubblico che sceglie in Chi mi vede; nulla è pubblico se non lo sceglie Lei.';
+      'L\'accesso segue i ruoli ed è applicato sul server: le prenotazioni le vede lo spazio (la pianta mostra l\'occupazione); le sue finanze e il suo accordo commerciale solo Lei, i proprietari e gli admin con il permesso corrispondente. Ogni dato del suo profilo lo vede solo il pubblico che sceglie in Chi mi vede; nulla è pubblico se non lo sceglie Lei. Se un\'azienda di qui si collega a una su un altro server, quel server riceve il nome, il paese e il codice fiscale dell\'azienda, l\'indirizzo del suo server e se è un\'azienda di prova, e più avanti gli ordini scambiati tra le due. Prima che entrambe abbiano acconsentito escono solo questi dati: chi ha un invito dell\'azienda può leggerli, e aprire un invito li invia al server da cui viene.';
 
   @override
   String get consentWhoBodyPublic =>

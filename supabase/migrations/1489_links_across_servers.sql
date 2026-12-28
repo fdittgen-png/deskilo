@@ -1627,5 +1627,21 @@ $fn$;
 revoke execute on function public.my_waiting_v1() from public, anon;
 grant execute on function public.my_waiting_v1() to authenticated;
 
+-- ── the shipped privacy notice ───────────────────────────────────────────────
+-- The app asks for the version the server publishes. The text now says what a server receives when a business connects with one
+-- there, so the shipped notice is published under the version of the new text, and everybody is asked once more. A notice an
+-- operator has published is their own and stays: publish_privacy_notice takes the mark "seeded" off.
+do $notice$
+declare v_manifest jsonb;
+begin
+  update public.privacy_notices set status = 'superseded'
+   where space_id is null and status = 'published' and manifest ->> 'seeded' = 'true'
+  returning manifest into v_manifest;
+  if v_manifest is not null then
+    insert into public.privacy_notices (space_id, version, manifest, status, published_at)
+    values (null, '2026-12-29', v_manifest, 'published', now());
+  end if;
+end $notice$;
+
 notify pgrst, 'reload schema';
 select public.set_deskilo_schema_version(1489);

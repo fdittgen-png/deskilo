@@ -12934,7 +12934,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get consentWhoBody =>
-      'Der Zugriff folgt den Rollen und wird serverseitig durchgesetzt: Buchungen sieht der Space (der Plan zeigt die Belegung); Ihre Finanzen und Ihre Geschäftsvereinbarung nur Sie, die Inhaber und die Admins mit der passenden Berechtigung. Jede Angabe Ihres Profils sieht nur das Publikum, das Sie unter Wer mich sieht wählen; nichts ist öffentlich, wenn Sie es nicht wählen.';
+      'Der Zugriff folgt den Rollen und wird serverseitig durchgesetzt: Buchungen sieht der Space (der Plan zeigt die Belegung); Ihre Finanzen und Ihre Geschäftsvereinbarung nur Sie, die Inhaber und die Admins mit der passenden Berechtigung. Jede Angabe Ihres Profils sieht nur das Publikum, das Sie unter Wer mich sieht wählen; nichts ist öffentlich, wenn Sie es nicht wählen. Verbindet sich ein Unternehmen hier mit einem auf einem anderen Server, erhält dieser Server den Namen, das Land und die Steuernummer des Unternehmens, die Adresse seines Servers und ob es ein Test-Unternehmen ist, später auch die Bestellungen zwischen den beiden. Bevor beide zugestimmt haben, gehen nur diese Angaben hinaus: Wer eine Einladung des Unternehmens hat, kann sie lesen, und wer eine Einladung öffnet, sendet sie an den Server, von dem sie kommt.';
 
   @override
   String get consentWhoBodyPublic =>
@@ -42069,7 +42069,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get otherServerNoList =>
-      'Es ist noch kein anderer Server genannt. Nennen Sie ihn in der Diagnose unter Unternehmen.';
+      'Es ist noch kein anderer Server genannt. Nennen Sie ihn in der Diagnose unter Betriebe.';
 
   @override
   String get otherServerNotArrived => 'Eine Nachricht kam nicht an';

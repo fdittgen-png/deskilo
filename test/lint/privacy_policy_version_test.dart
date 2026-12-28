@@ -45,6 +45,9 @@ const _pins = <String, int>{
   // 2026-12-27 (#5665) -- how long the profile stays: it goes with the last business only when nothing else of the
   // person needs it, for example a request that waits or access to invoices. Everybody is asked again.
   '2026-12-27': 3296302241,
+  // 2026-12-29 -- a business can connect with one on another server: that server receives the name, country and tax
+  // number of the business and its server address, before both agreed too, and later the orders. Everybody is asked again.
+  '2026-12-29': 98271933,
 };
 
 void main() {

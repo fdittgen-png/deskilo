@@ -12881,7 +12881,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get consentWhoBody =>
-      'El acceso sigue los roles y se aplica en el servidor: las reservas las ve el espacio (el plano muestra la ocupación); sus finanzas y su acuerdo comercial solo usted, los propietarios y los admins con el permiso correspondiente. Cada dato de su perfil solo lo ve el público que elige en Quién me ve; nada es público si usted no lo elige.';
+      'El acceso sigue los roles y se aplica en el servidor: las reservas las ve el espacio (el plano muestra la ocupación); sus finanzas y su acuerdo comercial solo usted, los propietarios y los admins con el permiso correspondiente. Cada dato de su perfil solo lo ve el público que elige en Quién me ve; nada es público si usted no lo elige. Si una empresa de aquí se conecta con una en otro servidor, ese servidor recibe el nombre, el país y el número fiscal de la empresa, la dirección de su servidor y si es una empresa de prueba, y más adelante los pedidos que intercambien las dos. Antes de que ambas acepten, solo salen estos datos: quien tenga una invitación de la empresa puede leerlos, y abrir una invitación los envía al servidor del que viene.';
 
   @override
   String get consentWhoBodyPublic =>

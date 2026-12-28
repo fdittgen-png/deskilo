@@ -19063,7 +19063,7 @@ abstract class AppLocalizations {
   /// Shown as the text in privacy policy (core).
   ///
   /// In en, this message translates to:
-  /// **'Access follows roles and is enforced on the server: bookings are visible to the space (the floor plan shows occupancy); your finances and your commercial agreement only to you, the owners and the admins holding the matching permission. Each item of your profile is shown only to the audience you pick under Who sees me; nothing is public unless you choose it.'**
+  /// **'Access follows roles and is enforced on the server: bookings are visible to the space (the floor plan shows occupancy); your finances and your commercial agreement only to you, the owners and the admins holding the matching permission. Each item of your profile is shown only to the audience you pick under Who sees me; nothing is public unless you choose it. If a business here connects with one on another server, that server receives the name, country and tax number of the business, the address of its server and whether it is a test business, and later the orders the two exchange. Before both have agreed, only these details go out: whoever holds an invitation of the business can read them, and opening an invitation sends them to the server it came from.'**
   String get consentWhoBody;
 
   /// #3485 The second half of the consent text on who sees what: the public profile (kept apart so no message passes 600 characters).

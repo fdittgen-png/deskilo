@@ -1,7 +1,7 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
 -- #1914: a privacy notice is a published, versioned record, and an
 -- acknowledgment names the notice it acknowledges. The notice shipped on
--- 2026-12-27 took the place of the first one and is seeded with what the software cannot know marked
+-- 2026-12-29 took the place of the first one and is seeded with what the software cannot know marked
 -- `unknown`. An arbitrary version cannot be acknowledged through the
 -- RPC; another space's version cannot be acknowledged through this
 -- space; a non-member acknowledges nothing; only the installation's
@@ -12,7 +12,7 @@
 -- history and opts nobody in. Nobody reads another person's
 -- acknowledgments or a space they are not in.
 begin;
-select plan(29);
+select plan(30);
 
 -- a1 operator · a2 owner of b1 · a3 member A of b1 · a4 owner of b2 ·
 -- a5 member of b2 only.
@@ -46,26 +46,28 @@ insert into manifests values
  ('no_controller', '{"rights_contact":"x@x.test","retention":"r","recipients":[]}');
 
 -- ── the seeded notice ───────────────────────────────────────────────
-select ok(exists(select 1 from public.privacy_notices where space_id is null and version = '2026-12-27' and status = 'published'),
-  'the notice shipped on 2026-12-27 is the current installation notice');
-select ok((select manifest::text from public.privacy_notices where space_id is null and version = '2026-12-27') like '%"transfer_mechanism": "unknown"%',
+select ok(exists(select 1 from public.privacy_notices where space_id is null and version = '2026-12-29' and status = 'published'),
+  'the notice shipped on 2026-12-29 is the current installation notice');
+select ok((select manifest::text from public.privacy_notices where space_id is null and version = '2026-12-29') like '%"transfer_mechanism": "unknown"%',
   'and what the software cannot know is marked unknown, not invented');
 select is((select status from public.privacy_notices where space_id is null and version = '2026-09-20'), 'superseded',
   'the first one is kept as superseded history');
+select is((select status from public.privacy_notices where space_id is null and version = '2026-12-27'), 'superseded',
+  'and so is the one before, whose text did not name the servers of other businesses');
 
 -- ── acknowledging the installation notice ───────────────────────────
 select set_config('request.jwt.claims','{"sub":"00000000-0000-4000-8000-0000001914a3","role":"authenticated"}',true);
 set local role authenticated;
 select throws_ok($$select public.accept_privacy_policy('2099-01-01')$$,
   'that is not the current privacy notice of this installation', 'an arbitrary version cannot be acknowledged');
-select lives_ok($$select public.accept_privacy_policy('2026-12-27')$$, 'the current version can');
+select lives_ok($$select public.accept_privacy_policy('2026-12-29')$$, 'the current version can');
 select throws_ok($$select public.publish_privacy_notice(null, '2026-10-01', (select v from manifests where k = 'fcm'))$$,
   'only the operator of this installation publishes its privacy notice', 'a member cannot publish the installation notice');
 reset role;
 select is((select n.version from public.privacy_notice_acknowledgments a join public.privacy_notices n on n.id = a.notice_id
-            where a.user_id = '00000000-0000-4000-8000-0000001914a3' and not a.legacy), '2026-12-27',
+            where a.user_id = '00000000-0000-4000-8000-0000001914a3' and not a.legacy), '2026-12-29',
   'the acknowledgment is stored against the notice row');
-select is((select privacy_accepted_version from public.profiles where id = '00000000-0000-4000-8000-0000001914a3'), '2026-12-27',
+select is((select privacy_accepted_version from public.profiles where id = '00000000-0000-4000-8000-0000001914a3'), '2026-12-29',
   'and the profile the shipped client reads agrees');
 
 -- ── space supplements ───────────────────────────────────────────────
@@ -104,7 +106,7 @@ select is((select v->'workspace'->'manifest'->'recipients'->0->>'region' from se
 select is((select v->'workspace'->'manifest'->'recipients'->0->>'region' from seen where k = 'b_us'), 'us-east-1',
   'the space with its own US endpoint shows that region and its transfer mechanism');
 select ok((select v->'workspace' = 'null'::jsonb from seen where k = 'a_us'), 'a non-member is not shown another space''s notice');
-select ok((select v from seen where k = 'a_export') @> '[{"version":"2026-12-27"},{"version":"eu-1"}]', 'the person''s acknowledgments travel in their access export');
+select ok((select v from seen where k = 'a_export') @> '[{"version":"2026-12-29"},{"version":"eu-1"}]', 'the person''s acknowledgments travel in their access export');
 select is((select v from seen where k = 'b_reads_acks'), '0'::jsonb, 'nobody reads another person''s acknowledgments');
 select is((select v from seen where k = 'b_reads_eu'), '0'::jsonb, 'nor the notice rows of a space they are not in');
 
@@ -114,12 +116,12 @@ set local role authenticated;
 select lives_ok($$select public.publish_privacy_notice(null, '2026-10-01', (select v from manifests where k = 'fcm'))$$,
   'the operator publishes a new installation notice');
 select set_config('request.jwt.claims','{"sub":"00000000-0000-4000-8000-0000001914a3","role":"authenticated"}',true);
-select throws_ok($$select public.accept_privacy_policy('2026-12-27')$$,
+select throws_ok($$select public.accept_privacy_policy('2026-12-29')$$,
   'that is not the current privacy notice of this installation', 'the superseded version can no longer be acknowledged');
 reset role;
-select is((select status from public.privacy_notices where space_id is null and version = '2026-12-27'), 'superseded',
+select is((select status from public.privacy_notices where space_id is null and version = '2026-12-29'), 'superseded',
   'the old notice is kept as superseded history');
-select is((select privacy_accepted_version from public.profiles where id = '00000000-0000-4000-8000-0000001914a3'), '2026-12-27',
+select is((select privacy_accepted_version from public.profiles where id = '00000000-0000-4000-8000-0000001914a3'), '2026-12-29',
   'nobody is opted in to the new version');
 select is((select count(*)::int from public.privacy_notice_acknowledgments where user_id = '00000000-0000-4000-8000-0000001914a3'), 2,
   'and the earlier acknowledgments stay');

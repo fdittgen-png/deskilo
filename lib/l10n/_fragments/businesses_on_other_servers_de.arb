@@ -30,7 +30,7 @@
   "otherServerHereHint": "Das andere Unternehmen gibt Ihnen seinen Code.",
   "otherServerThere": "Auf einem anderen Server",
   "otherServerThereHint": "Sie senden eine Einladung oder öffnen eine erhaltene. Das wird gerade erprobt.",
-  "otherServerNoList": "Es ist noch kein anderer Server genannt. Nennen Sie ihn in der Diagnose unter Unternehmen.",
+  "otherServerNoList": "Es ist noch kein anderer Server genannt. Nennen Sie ihn in der Diagnose unter Betriebe.",
   "otherServerNoAddress": "Dieser Server kennt seine eigene Adresse nicht. Die Einrichtung des Servers schreibt sie mit der Adresse seiner Funktionen (Push-Einrichtung); führen Sie diesen Schritt noch einmal aus.",
   "otherServersEmpty": "Es ist kein anderer Server genannt. Unternehmen hier verbinden sich nur mit Unternehmen auf diesem Server.",
   "otherServersAdd": "Server hinzufügen",
