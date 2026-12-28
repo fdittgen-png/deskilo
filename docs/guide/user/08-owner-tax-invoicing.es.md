@@ -725,7 +725,7 @@ Quiere que cada factura de proveedor aprobada cuente en la declaración de IVA. 
 - **Una factura de un periodo ya presentado** sigue en la lista de las declaraciones posteriores hasta que se indique su IVA. La siguiente declaración que prepare la recoge entonces como corrección.
 - Una empresa que no cobra IVA no lo deduce: sus facturas no piden nada.
 - **Los pagos de pedidos sin documento** tienen su propia lista, en la página de la declaración y en la comprobación de un periodo: dinero confirmado de un pedido que no tiene ni su factura ni una factura de anticipo, con el pedido, el cliente, el día y el importe. La lista no cambia las cifras de la declaración. Una empresa sin IVA no tiene ninguno. Cada pago dice por qué está ahí:
-  - La aplicación no emite facturas de anticipo en su país (hoy lo hace en Francia, el Reino Unido, Alemania y Austria, en España todavía no): pregunte a un asesor fiscal cómo se declara el IVA de ese pago.
+  - La aplicación no emite facturas de anticipo en su país (hoy lo hace en Francia, el Reino Unido, Alemania, Austria y España): pregunte a un asesor fiscal cómo se declara el IVA de ese pago.
   - Las facturas independientes están desactivadas: active **Facturas independientes** y se podrá emitir la factura de anticipo.
   - Falta algo para la factura: la lista lo nombra. Complételo en la página del pedido y elija después **Emitir la factura de anticipo**.
   - No se ha emitido ninguna factura de anticipo, por ejemplo porque el dinero se recibió antes de que la aplicación las emitiera: elija **Emitir la factura de anticipo**. El pago sale de la lista, y la comprobación y la declaración se leen de nuevo.

@@ -191,20 +191,46 @@ void main() {
     expect(await _libro(files, 2), ['D-1 2027-02 02/02/2027 31/01/2027 100 21']);
   });
 
-  test('a deposit credited after its month was filed: January stays as it was, the credit note stands by its own day', () async {
-    final documents = [
-      _document('D-1', DateTime(2027, 2, 2, 12), [_asked(12100, received: '2027-01-31')]),
-      _document('R-1', DateTime(2027, 3, 5, 12), [_asked(-12100, received: '2027-01-31')]),
-    ];
+  /// A deposit of 31 January and its credit note of 5 March.
+  List<Invoice> credited() => [
+    _document('D-1', DateTime(2027, 2, 2, 12), [_asked(12100, received: '2027-01-31')]),
+    _document('R-1', DateTime(2027, 3, 5, 12), [_asked(-12100, received: '2027-01-31')]).copyWith(creditOfInvoiceId: 'D-1'),
+  ];
+  final paid = {
+    'D-1': [TaxPointPayment(DateTime(2027, 1, 31, 12), 12100)],
+  };
+
+  test('a credited deposit: return, SII and libro take it off in the month the money went back, with the day of the first operation', () async {
+    final documents = credited();
     final payments = {
-      'D-1': [TaxPointPayment(DateTime(2027, 1, 31, 12), 12100)],
-      'R-1': [TaxPointPayment(DateTime(2027, 3, 5, 12), 12100)],
+      ...paid,
+      'R-1': [TaxPointPayment(DateTime(2027, 4, 7, 12), 12100)],
     };
     final files = _files(documents, payments);
     expect(_return(documents, payments, 1), ['10000 2100']);
     expect(await _sii(files, 1), ['D-1 2027-01 02-02-2027 31-01-2027 100.00 21.00']);
-    expect(_return(documents, payments, 3), ['-10000 -2100']);
-    expect(await _sii(files, 3), ['R-1 2027-03 05-03-2027  -100.00 -21.00']);
+    expect(_return(documents, payments, 3), isEmpty);
+    expect(await _sii(files, 3), isEmpty);
+    expect(_return(documents, payments, 4), ['-10000 -2100']);
+    expect(await _sii(files, 4), ['R-1 2027-04 05-03-2027 31-01-2027 -100.00 -21.00']);
+    expect(await _libro(files, 4), contains('R-1 2027-04 05/03/2027 31/01/2027 -100 -21'));
+  });
+
+  test('a credited deposit whose money has not gone back is in neither the return nor the registers yet', () async {
+    final documents = credited();
+    final files = _files(documents, paid);
+    for (final month in [3, 4]) {
+      expect(_return(documents, paid, month), isEmpty);
+      expect(await _sii(files, month), isEmpty);
+    }
+    expect(await _libro(files, 4), ['D-1 2027-01 02/02/2027 31/01/2027 100 21']);
+  });
+
+  test('a deposit whose payment was taken back and its credit note both stay in the registers and come to nothing', () async {
+    final documents = credited();
+    final files = _files(documents, const {});
+    expect(await _sii(files, 1), ['D-1 2027-01 02-02-2027 31-01-2027 100.00 21.00']);
+    expect(await _sii(files, 3), ['R-1 2027-03 05-03-2027 31-01-2027 -100.00 -21.00']);
   });
 
   test('the modelo 347 counts a deposit in the year and the quarter of the libro', () async {
