@@ -14,7 +14,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart' show Consumer;
 
 import '../../../core/help/help_anchors_money.dart';
-import '../../../core/help/help_dot.dart';
 import '../../../core/i18n/app_format.dart';
 import '../../../core/i18n/format_controller.dart';
 import '../../../core/ids/request_id.dart';
@@ -22,6 +21,7 @@ import '../../../core/l10n/context_l10n.dart';
 import '../../../core/trace/guarded.dart';
 import '../../../core/ui/form_choice_controls.dart';
 import '../../../core/ui/form_kit.dart';
+import '../../../core/ui/help_row.dart';
 import '../../../l10n/app_localizations.dart';
 import '../application/goods_again_refusal.dart';
 import '../domain/stock_config.dart';
@@ -88,6 +88,9 @@ class _ReversalDraft {
     required this.format,
   }) : fields = FormControllers({'quantity': format.quantity(allows.remaining, grouped: false), 'note': ''});
 
+  /// The question whether the goods are sent again, as the form's problems name it.
+  static const _answer = 'again';
+
   final StockMovementRow source;
   final StockReversible allows;
   final StockReturnKind kind;
@@ -143,8 +146,8 @@ class _ReversalDraft {
       if (needsPlace && place == null) 'place': l10n.stockRequiredPlace,
       if (q == null || q <= ExactQuantity.zero) 'quantity': stockRefusalText(l10n, StockRefusal.quantityInvalid),
       if (q != null && q > allows.remaining) 'quantity': l10n.stockReversalMoreThanRemains(format.shownQuantity(allows.remaining), _unit(l10n)),
-      if (asksAgain && again == null) 'again': l10n.stockReversalAgainMissing,
-      if (tooMuchAgain) 'again': _acceptedText(l10n, allows.againMost!),
+      if (asksAgain && again == null) _answer: l10n.stockReversalAgainMissing,
+      if (tooMuchAgain) _answer: _acceptedText(l10n, allows.againMost!),
     };
   }
 
@@ -190,11 +193,11 @@ class _ReversalDraft {
   List<Widget> _askAgain(BuildContext context, VoidCallback onAnswered) {
     final l10n = context.l10n;
     return [
-      HelpDotTitle(
-        l10n.stockReversalAgainQuestion,
-        l10n.stockReversalAgainQuestion,
+      HelpRow(
+        title: l10n.stockReversalAgainQuestion,
+        topic: l10n.stockReversalAgainQuestion,
         anchor: MoneyHelpAnchor.moneyStockReversals,
-        style: Theme.of(context).textTheme.titleSmall,
+        contentPadding: EdgeInsets.zero,
       ),
       AppRadioRows<bool?>(
         key: const ValueKey('stock-reversal-again'),
@@ -219,7 +222,7 @@ class _ReversalDraft {
         ],
       ),
       // the problem of the answer says the same: then it stands there alone
-      if (someAccepted && FormErrorsScope.maybeOf(context)?.errors['again'] != _acceptedText(l10n, allows.againMost!))
+      if (someAccepted && FormErrorsScope.maybeOf(context)?.errors[_answer] != _acceptedText(l10n, allows.againMost!))
         Text(_acceptedText(l10n, allows.againMost!), key: const ValueKey('stock-reversal-again-accepted')),
       // the quantity is typed above: what it means for the answer follows it
       ListenableBuilder(
@@ -228,7 +231,7 @@ class _ReversalDraft {
             ? Text(l10n.stockReversalAgainWhole, key: const ValueKey('stock-reversal-again-whole'))
             : const SizedBox.shrink(),
       ),
-      const FieldProblem(fieldKey: 'again'),
+      const FieldProblem(fieldKey: _answer),
       const FormGap(),
     ];
   }
@@ -288,7 +291,7 @@ class _ReversalDraft {
           builder: (context) => Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: _askAgain(context, () {
-              FormErrorsScope.maybeOf(context)?.onEdit('again');
+              FormErrorsScope.maybeOf(context)?.onEdit(_answer);
               refresh();
             }),
           ),
