@@ -96,7 +96,7 @@ void main() {
     final december = _report([_final], DateTime(2026, 12));
     expect(december.isComplete, isTrue);
     expect(december.b2cTransactions.map((t) => t.category).toSet(), {'TLB1'});
-    expect(december.b2cTransactions.map((t) => (t.on.day, t.netCents)), [(28, 11000)]);
+    expect(december.b2cTransactions.map((t) => (t.on.day, t.netCents)), [(28, 7700)], reason: 'what the invoice states after the 33.00 of the deposit');
     expect(_report([_final], DateTime(2027)).b2cTransactions, isEmpty);
   });
 }

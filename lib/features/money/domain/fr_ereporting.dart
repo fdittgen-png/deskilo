@@ -15,15 +15,15 @@
 //
 // A legacy line is a service: the transaction category is TPS1 (taxable
 // services) or TNT1 (not taxable in France: a zero rate). A commercial line
-// (#4162) states its supply, and #4163 reports goods as TLB1 from the frozen
+// states its supply, and goods are reported as TLB1 from the frozen
 // amounts, apart from services at the same rate (fr_ereporting_supply.dart).
 //
-// Both flows are read from [vatTaxPointLedger], so the e-reporting, the
-// VAT return and the FEC cannot disagree about one cent: the
-// transactions from the ledger on the INVOICE date (the day the sale is
-// made), the payments from the ledger on RECEIPTS (the day the money
-// arrives). A domestic B2B sale (a buyer with a French VAT id) is
-// reported by its e-invoice and is left out here.
+// Both flows are read from [vatTaxPointLedger] and from the lines it reads,
+// so the e-reporting, the VAT return and the FEC cannot disagree about one
+// cent: the sales on the day of the invoice or of the delivery, the payments
+// on the day the money arrives (fr_ereporting_events.dart). A domestic B2B
+// sale (a buyer with a French VAT id) is reported by its e-invoice and is
+// left out here.
 //
 // Pure Dart. [FrEReport.toXml] writes the report in the structure of
 // the DGFiP external specification's flows 10.1-10.4; the field names a
@@ -35,7 +35,9 @@ import 'package:deskilo_tax_reference/deskilo_tax_reference.dart' show TaxRefere
 import 'package:xml/xml.dart';
 
 import 'fr_ereporting_capacity.dart';
-import 'fr_ereporting_supply.dart';
+import 'fr_ereporting_events.dart';
+
+export 'fr_ereporting_events.dart' show EReportingBasis;
 
 /// One transaction line: a day, a category and a rate — and, for the
 /// international B2B flow, the invoice behind it.
@@ -50,9 +52,12 @@ class FrTransaction {
     this.invoiceNumber = '',
     this.buyerCountry = '',
     this.buyerVatId = '',
+    this.typeCode = '',
   });
 
   final DateTime on;
+
+  /// The kind of sale; empty for a deposit, which is none of the four kinds.
   final String category;
   final double percent;
   final int netCents;
@@ -63,9 +68,13 @@ class FrTransaction {
   final String invoiceNumber;
   final String buyerCountry;
   final String buyerVatId;
+
+  /// The type of the document of a deposit (386, or 381 for its credit note);
+  /// empty for a sale, whose [category] says what it is.
+  final String typeCode;
 }
 
-/// Money received on a service, per day and rate.
+/// Money received on a service or a deposit, per day and rate.
 class FrPayment {
   const FrPayment({
     required this.on,
@@ -84,16 +93,6 @@ class FrPayment {
   final String invoiceNumber;
   final String buyerCountry;
   final String buyerVatId;
-}
-
-/// What the reporting is judged by: the country whose businesses an
-/// e-invoice already reports (from the installed VAT filing add-on) and
-/// whether the seller's VAT on services falls due on receipts.
-class EReportingBasis {
-  const EReportingBasis({required this.homeCountry, this.onReceipts = true});
-
-  final String homeCountry;
-  final bool onReceipts;
 }
 
 /// The e-reporting of one period.
@@ -170,7 +169,7 @@ class FrEReport {
                   'Transaction',
                   nest: () {
                     builder.element('Date', nest: isoDay(t.on));
-                    leaf('Category', t.category);
+                    if (t.category.isNotEmpty) leaf('Category', t.category);
                     leaf('VatRate', percentText(t.percent));
                     leaf('TaxableAmount', amount(t.netCents));
                     leaf('TaxAmount', amount(t.vatCents));
@@ -178,6 +177,7 @@ class FrEReport {
                       leaf('Count', '${t.count}');
                     } else {
                       leaf('InvoiceNumber', t.invoiceNumber);
+                      if (t.typeCode.isNotEmpty) leaf('InvoiceTypeCode', t.typeCode);
                       leaf('BuyerCountry', t.buyerCountry);
                       leaf('BuyerVatId', t.buyerVatId);
                     }
@@ -229,10 +229,8 @@ class FrEReport {
 ///
 /// [basis].onReceipts is whether the seller's VAT on services falls due on
 /// receipt (the French default; false after the option for the débits),
-/// which is what makes the payment data owed.
-///
-/// Every invoice is read by its one rule, without the day it froze for its
-/// goods ([_byOneRule]).
+/// which is what makes the payment data of services owed; that of a deposit
+/// always is. What stands on which day is said in `fr_ereporting_events.dart`.
 FrEReport frEReport(
   Iterable<Invoice> invoices, {
   required DateTime start,
@@ -244,32 +242,21 @@ FrEReport frEReport(
   required EReportingBasis basis,
   String currency = 'EUR',
 }) {
-  final issued = invoices.map(_byOneRule).toList();
-  final byId = {for (final i in issued) i.id: i};
-  final sorted = sortFrInvoices(
-    issued,
-    basis.homeCountry,
-    _PeriodReach(
-      start: start,
-      end: end,
-      reference: reference,
-      dayOf: dayOf,
-      matches: matches,
-      instalments: instalments,
-    ),
-    onReceipts: basis.onReceipts,
+  final byId = {for (final i in invoices) i.id: i};
+  final events = FrReportEvents.of(
+    byId.values,
+    matches: matches,
+    instalments: instalments,
+    basis: basis,
+    reference: reference,
+    dayOf: dayOf,
   );
-  FrBuyerKind? kindOf(String id) => sorted.classes[id];
-  // #4163 -- goods-bearing documents report their frozen lines; the others
-  // keep the tax-point ledger (and, on receipts, are the only ones owed
-  // payment data: goods fall due on delivery).
-  final plain = sorted.plain;
-  final sales = frSales(sorted, byId, reference: reference, dayOf: dayOf, start: start, end: end);
+  final (:sales, :money, :unresolved) = events.within(start, end);
   final b2cSales = <(DateTime, String, double), FrTransaction>{};
   final intlSales = <FrTransaction>[];
   for (final a in sales) {
     final category = a.category;
-    if (kindOf(a.invoiceId) == FrBuyerKind.b2c) {
+    if (events.buyerOf(a.invoiceId) == FrBuyerKind.b2c) {
       final key = (a.on, category, a.percent);
       final seen = b2cSales[key];
       b2cSales[key] = FrTransaction(
@@ -292,28 +279,16 @@ FrEReport frEReport(
           invoiceNumber: invoice.number,
           buyerCountry: invoice.buyerParty?.country ?? '',
           buyerVatId: invoice.buyerParty?.vatId ?? '',
+          typeCode: category.isNotEmpty ? '' : (invoice.isCreditNote ? '381' : '386'),
         ),
       );
     }
   }
 
-  final money = basis.onReceipts
-      ? _receipts(
-          byId,
-          kindOf,
-          vatTaxPointLedger(
-            plain,
-            matches: matches,
-            instalments: instalments,
-            basis: VatTaxPointBasis.receipt,
-            reference: reference,
-            dayOf: dayOf,
-          ).where((a) => a.within(start, end)),
-        )
-      : (b2c: <FrPayment>[], international: <FrPayment>[]);
+  final received = _receipts(byId, events.buyerOf, money);
 
   return FrEReport(
-    unresolved: sorted.unresolved,
+    unresolved: unresolved,
     start: start,
     end: end,
     currency: currency,
@@ -321,19 +296,12 @@ FrEReport frEReport(
       ..sort((a, b) => _byDayThenRate(a.on, b.on, a.percent, b.percent)),
     internationalTransactions: intlSales
       ..sort((a, b) => _byDayThenNumber(a.on, b.on, a.invoiceNumber, b.invoiceNumber)),
-    b2cPayments: money.b2c
+    b2cPayments: received.b2c
       ..sort((a, b) => _byDayThenRate(a.on, b.on, a.percent, b.percent)),
-    internationalPayments: money.international
+    internationalPayments: received.international
       ..sort((a, b) => _byDayThenNumber(a.on, b.on, a.invoiceNumber, b.invoiceNumber)),
   );
 }
-
-/// [invoice] without the day it froze for its goods. The report dates goods by
-/// the day on their line and asks the ledger about services and money only; with
-/// that day the ledger would answer with a delivery where money is asked for.
-Invoice _byOneRule(Invoice invoice) => !invoice.datesGoodsApart
-    ? invoice
-    : invoice.copyWith(legalSnapshot: {...?invoice.legalSnapshot}..remove(goodsExigibilityKey));
 
 /// Day first, then the higher rate first.
 int _byDayThenRate(DateTime a, DateTime b, double ratea, double rateb) {
@@ -347,46 +315,12 @@ int _byDayThenNumber(DateTime a, DateTime b, String numa, String numb) {
   return d != 0 ? d : numa.compareTo(numb);
 }
 
-/// Whether a document's sale, or the money for it, falls in the period.
-class _PeriodReach implements FrPeriodReach {
-  const _PeriodReach({
-    required this.start,
-    required this.end,
-    required this.reference,
-    required this.dayOf,
-    required this.matches,
-    required this.instalments,
-  });
-
-  final DateTime start;
-  final DateTime end;
-  final TaxReferenceSet reference;
-  final DateTime Function(DateTime instant) dayOf;
-  final Map<String, InvoiceMatch> matches;
-  final Map<String, List<TaxPointPayment>> instalments;
-
-  @override
-  bool sale(Invoice invoice) =>
-      vatTaxPointLedger([invoice], reference: reference, dayOf: dayOf)
-          .any((a) => a.within(start, end));
-
-  @override
-  bool receipt(Invoice invoice) => vatTaxPointLedger(
-    [invoice],
-    reference: reference,
-    dayOf: dayOf,
-    matches: matches,
-    instalments: instalments,
-    basis: VatTaxPointBasis.receipt,
-  ).any((a) => a.within(start, end));
-}
-
-/// The money received, from the tax-point [receipts] of the plain invoices:
+/// The money received, from the tax-point [receipts] of services and deposits:
 /// private customers aggregated per day and rate, businesses abroad per
 /// invoice.
 ({List<FrPayment> b2c, List<FrPayment> international}) _receipts(
   Map<String, Invoice> byId,
-  FrBuyerKind? Function(String id) kindOf,
+  FrBuyerKind Function(String id) kindOf,
   Iterable<VatTaxPointAmount> receipts,
 ) {
   final b2c = <(DateTime, double), FrPayment>{};
