@@ -39,13 +39,13 @@ const Map<String, String> _scopedByParent = {
   'lib/features/plan/data/supabase_accessory_repository.dart:seat_accessories':
       'by seat id: a seat belongs to one workspace, and the trigger rejects '
           'cross-workspace links',
-  'lib/features/plan/data/supabase_floor_plan_repository.dart:offices':
+  'lib/features/plan/data/plan_rows_together.dart:offices':
       'by level id: a level is one workspace\'s plan',
-  'lib/features/plan/data/supabase_floor_plan_repository.dart:desks':
+  'lib/features/plan/data/plan_rows_together.dart:desks':
       'by the offices of one level',
-  'lib/features/plan/data/supabase_floor_plan_repository.dart:seats':
+  'lib/features/plan/data/plan_rows_together.dart:seats':
       'by the desks of one level',
-  'lib/features/plan/data/supabase_floor_plan_repository.dart:plan_images':
+  'lib/features/plan/data/plan_rows_together.dart:plan_images':
       'by level id',
   'lib/features/workspace/data/supabase_workspace_roles.dart:workspace_role_members':
       'by role id: a role is one workspace\'s',
