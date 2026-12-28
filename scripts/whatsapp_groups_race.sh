@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # SPDX-License-Identifier: AGPL-3.0-or-later
-# Two people act on one WhatsApp group at the same moment. pgTAP 1466 runs in one transaction and cannot show it; here each side is
+# Two people act on one WhatsApp group at the same moment. pgTAP 1467 runs in one transaction and cannot show it; here each side is
 # its own psql process on CI's disposable database.
 #   (A) the second and the third report that the link does not work: the third WAITS, counts both, and there is one notice;
 #   (B) a report of the link of now and a new link, in both orders: the second WAITS, and no notice is open for the new link;
