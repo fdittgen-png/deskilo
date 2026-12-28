@@ -9,7 +9,6 @@ import 'package:deskilo/core/demo/demo_space_orders.dart';
 import 'package:deskilo/core/demo/demo_spaces.dart';
 import 'package:deskilo/features/money/domain/billing_customer.dart';
 import 'package:deskilo/features/money/domain/customer_order.dart';
-import 'package:deskilo/features/money/domain/goods_abroad.dart';
 import 'package:deskilo/features/money/presentation/screens/customer_order_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';

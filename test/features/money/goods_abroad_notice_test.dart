@@ -74,27 +74,28 @@ Future<_Repository> _pump(WidgetTester tester, GoodsAbroad answer) async {
 
 Finder _key(String key) => find.byKey(ValueKey(key));
 
+/// Taps [target] and waits until the sheet it opens or closes stands still.
+Future<void> _tap(WidgetTester tester, Finder target) async {
+  await tester.tap(target);
+  await tester.pumpAndSettle();
+}
+
 void main() {
   testWidgets('the home VAT is confirmed with a sender and a reason; a refusal keeps what was typed', (tester) async {
     final repository = await _pump(tester, _answer('home_vat'));
-    await tester.tap(_key('goods-abroad-home-vat-FR-DE'));
-    await tester.pumpAndSettle();
+    await _tap(tester, _key('goods-abroad-home-vat-FR-DE'));
     expect(_key('goods-abroad-confirming'), findsOneWidget);
     await tester.enterText(
       find.descendant(of: _key('goods-abroad-reason'), matching: find.byType(EditableText)),
       'The tax office said so',
     );
     repository.refusal = const Refusal(code: DkCode.dkq24, details: 'sender');
-    await tester.tap(_key('goods-abroad-home-vat-submit'));
-    await tester.pumpAndSettle();
+    await _tap(tester, _key('goods-abroad-home-vat-submit'));
     expect(find.text('Choose who sends the goods.'), findsOneWidget);
     expect(find.text('The tax office said so'), findsOneWidget);
-    await tester.tap(_key('goods-abroad-sender'));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('A carrier we ordered').last);
-    await tester.pumpAndSettle();
-    await tester.tap(_key('goods-abroad-home-vat-submit'));
-    await tester.pumpAndSettle();
+    await _tap(tester, _key('goods-abroad-sender'));
+    await _tap(tester, find.text('A carrier we ordered').last);
+    await _tap(tester, _key('goods-abroad-home-vat-submit'));
     expect(repository.sent, ['FR DE carrier_business The tax office said so']);
     expect(_key('goods-abroad-confirming'), findsNothing);
   });
@@ -148,11 +149,9 @@ void main() {
     await tester.pumpAndSettle();
     final label = await pickInCountryLookup(tester, const ValueKey('goods-abroad-country'), 'Italy', 'IT');
     repository.refusal = const TransportFailure('offline');
-    await tester.tap(_key('goods-abroad-country-submit'));
-    await tester.pumpAndSettle();
+    await _tap(tester, _key('goods-abroad-country-submit'));
     expect(countryLookupShown(tester, const ValueKey('goods-abroad-country')), label);
-    await tester.tap(_key('goods-abroad-country-submit'));
-    await tester.pumpAndSettle();
+    await _tap(tester, _key('goods-abroad-country-submit'));
     expect(await country, isTrue);
     expect(repository.sent, ['IT a1']);
 
@@ -160,11 +159,9 @@ void main() {
     await tester.pumpAndSettle();
     await tester.enterText(find.descendant(of: _key('goods-abroad-reason'), matching: find.byType(EditableText)), 'Fair');
     repository.refusal = const TransportFailure('offline');
-    await tester.tap(_key('goods-abroad-home-vat-submit'));
-    await tester.pumpAndSettle();
+    await _tap(tester, _key('goods-abroad-home-vat-submit'));
     expect(find.text('Fair'), findsOneWidget);
-    await tester.tap(_key('goods-abroad-home-vat-submit'));
-    await tester.pumpAndSettle();
+    await _tap(tester, _key('goods-abroad-home-vat-submit'));
     expect(await said, isTrue);
     expect(repository.sent.last, 'FR DE null Fair');
   });

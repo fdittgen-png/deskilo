@@ -40,6 +40,7 @@ export 'customer_order_type.dart';
 export 'delivery_destination.dart' show lineDestinations;
 export 'document_handover.dart';
 // the goods lines an order delivers
+export 'goods_abroad.dart';
 export 'goods_delivery.dart' show DeliverableLine, goodsLinesOfQuote;
 // the quote line each order line came from, and the days of an order and its lines
 export 'order_closed_rest.dart';

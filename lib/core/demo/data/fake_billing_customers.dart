@@ -249,9 +249,11 @@ class FakeBillingCustomerRepository implements BillingCustomerRepository, DemoOn
   /// Gives the customer [subjectId] the country [code] its record lacks, at the record's next revision.
   void giveCountry(String workspaceId, String subjectId, String code) {
     final rows = of(workspaceId);
-    final at = rows.indexWhere((p) => p.subjectId == subjectId);
-    if (at < 0 || rows[at].draft.countryCode.isNotEmpty) return;
-    rows[at] = _copy(rows[at], oneTime: rows[at].oneTime, group: rows[at].group, country: code);
+    for (final (at, p) in rows.indexed) {
+      if (p.subjectId != subjectId || p.draft.countryCode.isNotEmpty) continue;
+      rows[at] = _copy(p, oneTime: p.oneTime, group: p.group, country: code);
+      return;
+    }
   }
 
   /// Removes the one-time customer [subjectId] whose draft order was discarded; a regular customer stays.

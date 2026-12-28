@@ -6,13 +6,11 @@
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart' show VatTreatment, euCountryCode;
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
-import '../../../../../features/money/domain/goods_abroad.dart';
-import '../../../../../features/workspace/domain/member.dart';
 import '../../../../codes/dk_code.dart';
 import '../../../../country/postal_geography.dart';
 import '../../../demo_workspace_context.dart' show demoTaxReference;
 import '../../demo_feature_gate.dart' show demoFeatureRefusal;
-import '../../demo_orders_domain.dart' show DocumentHandover, HandoverAddress, StandaloneLine, lineDestinations;
+import '../../demo_orders_domain.dart';
 import '../../demo_workspace_domain.dart' show WorkspaceFeature, WorkspacePermission;
 import '../../fake_billing_customers.dart';
 import '../../profile_repository.dart';
@@ -69,23 +67,21 @@ class DemoGoodsAbroad implements GoodsAbroadRepository {
 
   static String _code(String code) => euCountryCode(code.trim().toUpperCase(), reference: demoTaxReference());
 
-  Member? _member(String workspaceId, String subjectId) => switch (_business()) {
-    final b? => [b.myMember, ...b.otherMembers]
-        .where((m) => m.id == subjectId && m.workspaceId == workspaceId)
-        .firstOrNull,
-    null => null,
-  };
-
   /// Where the country of [subjectId] stands and which one it is, '' for none: the order of the server's sources.
   ({_Owner owner, String country, String treatment}) _customer(String workspaceId, String subjectId) {
     final party = customers?.call().of(workspaceId).where((p) => p.subjectId == subjectId).firstOrNull;
-    final member = _member(workspaceId, subjectId);
+    final business = _business();
+    final member = business == null
+        ? null
+        : [business.myMember, ...business.otherMembers]
+              .where((m) => m.id == subjectId && m.workspaceId == workspaceId)
+              .firstOrNull;
     final treatment = VatTreatment.fromWire(member?.vatTreatment).wire;
     if (party != null) {
       return (owner: _Owner.billing, country: _code(party.draft.countryCode), treatment: treatment);
     }
     if (member != null && member.isManaged) {
-      final kept = _business()?.managedIdentities[subjectId] ?? member.managedIdentity;
+      final kept = business?.managedIdentities[subjectId] ?? member.managedIdentity;
       return (owner: _Owner.identity, country: _code(kept.countryCode), treatment: treatment);
     }
     final profile = profiles?.call().profiles.where((p) => p.id == member?.userId).firstOrNull;
@@ -297,7 +293,8 @@ class DemoGoodsAbroad implements GoodsAbroadRepository {
         customers!().giveCountry(workspaceId, subjectId, code);
       case _Owner.identity:
         final business = _business()!;
-        final kept = business.managedIdentities[subjectId] ?? _member(workspaceId, subjectId)!.managedIdentity;
+        final kept = business.managedIdentities[subjectId] ??
+            business.otherMembers.firstWhere((m) => m.id == subjectId).managedIdentity;
         business.managedIdentities[subjectId] = kept.copyWith(countryCode: code);
       case _Owner.person:
         _refuse('own_profile');
