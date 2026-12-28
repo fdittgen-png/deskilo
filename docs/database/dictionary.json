@@ -3,14 +3,14 @@
         "counts": {
             "enums": 0,
             "views": 0,
-            "tables": 494,
-            "columns": 8010,
+            "tables": 499,
+            "columns": 8078,
             "domains": 0,
             "partitions": 0,
-            "foreignKeys": 1372
+            "foreignKeys": 1389
         },
         "source": "PostgreSQL catalogues (pg_class, pg_attribute, pg_constraint, pg_index, pg_inherits, pg_type) of the migration replay",
-        "checksum": "e4731a4cd9ff8dd3da010f96ac5f25ded7897debce91f11e46ac8dd4b681b2a8",
+        "checksum": "db278621e4deb98569591cec821e4e71fcd16f3b4424d2a16df4f5e630963696",
         "excluded": [
             "pg_catalog",
             "information_schema",
@@ -19,7 +19,7 @@
             "managed platform schemas (auth, storage, realtime, ...): version-qualified, not application migrations",
             "row values, function bodies, view definitions"
         ],
-        "schemaMarker": 1464,
+        "schemaMarker": 1471,
         "postgresMajor": 17,
         "applicationSchema": "public"
     },
@@ -2327,6 +2327,176 @@
                     "validated": true,
                     "deferrable": false,
                     "definition": "FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE",
+                    "references": {
+                        "table": "users",
+                        "schema": "auth",
+                        "columns": [
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
+                },
+                {
+                    "name": "system_columns_order",
+                    "type": "check",
+                    "columns": [
+                        "modified_datetime",
+                        "created_datetime"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((modified_datetime >= created_datetime))"
+                }
+            ]
+        },
+        {
+            "kind": "table",
+            "name": "account_whatsapp_shares",
+            "schema": "public",
+            "columns": [
+                {
+                    "name": "owner_id",
+                    "type": "uuid",
+                    "notNull": true,
+                    "position": 1
+                },
+                {
+                    "name": "shared_with",
+                    "type": "uuid",
+                    "notNull": true,
+                    "position": 2
+                },
+                {
+                    "name": "since",
+                    "type": "timestamp with time zone",
+                    "default": "now()",
+                    "notNull": true,
+                    "position": 3
+                },
+                {
+                    "name": "ended_at",
+                    "type": "timestamp with time zone",
+                    "notNull": false,
+                    "position": 4
+                },
+                {
+                    "name": "created_datetime",
+                    "type": "timestamp with time zone",
+                    "default": "now()",
+                    "notNull": true,
+                    "position": 5
+                },
+                {
+                    "name": "modified_datetime",
+                    "type": "timestamp with time zone",
+                    "default": "now()",
+                    "notNull": true,
+                    "position": 6
+                },
+                {
+                    "name": "company_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 7
+                },
+                {
+                    "name": "site_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 8
+                },
+                {
+                    "name": "created_by_user",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 9
+                },
+                {
+                    "name": "modified_by_user",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 10
+                }
+            ],
+            "indexes": [
+                {
+                    "name": "account_whatsapp_shares_pkey",
+                    "valid": true,
+                    "unique": true,
+                    "primary": true,
+                    "definition": "CREATE UNIQUE INDEX account_whatsapp_shares_pkey ON public.account_whatsapp_shares USING btree (owner_id, shared_with)"
+                },
+                {
+                    "name": "account_whatsapp_shares_shared_with_idx",
+                    "valid": true,
+                    "unique": false,
+                    "primary": false,
+                    "definition": "CREATE INDEX account_whatsapp_shares_shared_with_idx ON public.account_whatsapp_shares USING btree (shared_with)"
+                }
+            ],
+            "constraints": [
+                {
+                    "name": "account_whatsapp_shares_check",
+                    "type": "check",
+                    "columns": [
+                        "owner_id",
+                        "shared_with"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((owner_id <> shared_with))"
+                },
+                {
+                    "name": "account_whatsapp_shares_owner_id_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "owner_id"
+                    ],
+                    "onDelete": "CASCADE",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (owner_id) REFERENCES auth.users(id) ON DELETE CASCADE",
+                    "references": {
+                        "table": "users",
+                        "schema": "auth",
+                        "columns": [
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
+                },
+                {
+                    "name": "account_whatsapp_shares_pkey",
+                    "type": "primary key",
+                    "columns": [
+                        "owner_id",
+                        "shared_with"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "PRIMARY KEY (owner_id, shared_with)"
+                },
+                {
+                    "name": "account_whatsapp_shares_shared_with_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "shared_with"
+                    ],
+                    "onDelete": "CASCADE",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (shared_with) REFERENCES auth.users(id) ON DELETE CASCADE",
                     "references": {
                         "table": "users",
                         "schema": "auth",
@@ -31717,6 +31887,13 @@
                     "type": "uuid",
                     "notNull": false,
                     "position": 10
+                },
+                {
+                    "name": "deposit_missing",
+                    "type": "text",
+                    "comment": "What the issuer missed when the deposit invoice of this payment was to be made; null when nothing is missing.",
+                    "notNull": false,
+                    "position": 11
                 }
             ],
             "indexes": [
@@ -33504,7 +33681,7 @@
                 {
                     "name": "quote_id",
                     "type": "uuid",
-                    "notNull": true,
+                    "notNull": false,
                     "position": 3
                 },
                 {
@@ -33582,6 +33759,20 @@
                     "type": "uuid",
                     "notNull": false,
                     "position": 15
+                },
+                {
+                    "name": "order_id",
+                    "type": "uuid",
+                    "comment": "The confirmed order the deposit belongs to; null for one asked on its quote.",
+                    "notNull": false,
+                    "position": 16
+                },
+                {
+                    "name": "payment_ledger_id",
+                    "type": "uuid",
+                    "comment": "The payment this deposit was made from; null for a deposit that was asked before the money.",
+                    "notNull": false,
+                    "position": 17
                 }
             ],
             "comment": "The deposits asked on accepted quotes, each with its invoice. One stands while its invoice is neither void nor credited in full.",
@@ -33592,6 +33783,20 @@
                     "unique": true,
                     "primary": false,
                     "definition": "CREATE UNIQUE INDEX customer_quote_deposits_invoice_id_key ON public.customer_quote_deposits USING btree (invoice_id)"
+                },
+                {
+                    "name": "customer_quote_deposits_order",
+                    "valid": true,
+                    "unique": false,
+                    "primary": false,
+                    "definition": "CREATE INDEX customer_quote_deposits_order ON public.customer_quote_deposits USING btree (order_id) WHERE (order_id IS NOT NULL)"
+                },
+                {
+                    "name": "customer_quote_deposits_payment_ledger_id_key",
+                    "valid": true,
+                    "unique": true,
+                    "primary": false,
+                    "definition": "CREATE UNIQUE INDEX customer_quote_deposits_payment_ledger_id_key ON public.customer_quote_deposits USING btree (payment_ledger_id)"
                 },
                 {
                     "name": "customer_quote_deposits_pkey",
@@ -33621,6 +33826,18 @@
                     "definition": "CHECK ((amount_minor > 0))"
                 },
                 {
+                    "name": "customer_quote_deposits_has_source",
+                    "type": "check",
+                    "columns": [
+                        "quote_id",
+                        "order_id"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK (((quote_id IS NOT NULL) OR (order_id IS NOT NULL)))"
+                },
+                {
                     "name": "customer_quote_deposits_invoice_id_key",
                     "type": "unique",
                     "columns": [
@@ -33630,6 +33847,63 @@
                     "validated": true,
                     "deferrable": false,
                     "definition": "UNIQUE (invoice_id)"
+                },
+                {
+                    "name": "customer_quote_deposits_order_id_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "order_id"
+                    ],
+                    "onDelete": "RESTRICT",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (order_id) REFERENCES customer_orders(id) ON DELETE RESTRICT",
+                    "references": {
+                        "table": "customer_orders",
+                        "schema": "public",
+                        "columns": [
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
+                },
+                {
+                    "name": "customer_quote_deposits_payment_ledger_id_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "payment_ledger_id"
+                    ],
+                    "onDelete": "RESTRICT",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (payment_ledger_id) REFERENCES ledger_entries(id) ON DELETE RESTRICT",
+                    "references": {
+                        "table": "ledger_entries",
+                        "schema": "public",
+                        "columns": [
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
+                },
+                {
+                    "name": "customer_quote_deposits_payment_ledger_id_key",
+                    "type": "unique",
+                    "columns": [
+                        "payment_ledger_id"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "UNIQUE (payment_ledger_id)"
                 },
                 {
                     "name": "customer_quote_deposits_percent_check",
@@ -39254,6 +39528,13 @@
                     "unique": false,
                     "primary": false,
                     "definition": "CREATE INDEX events_workspace_created_idx ON public.events USING btree (workspace_id, created_at DESC)"
+                },
+                {
+                    "name": "whatsapp_link_broken_once",
+                    "valid": true,
+                    "unique": true,
+                    "primary": false,
+                    "definition": "CREATE UNIQUE INDEX whatsapp_link_broken_once ON public.events USING btree (((payload ->> 'group'::text))) WHERE ((type = 'whatsapp_link_broken'::text) AND (NOT (payload ? 'ended'::text)))"
                 }
             ],
             "constraints": [
@@ -39418,7 +39699,7 @@
                     "inherited": false,
                     "validated": true,
                     "deferrable": false,
-                    "definition": "CHECK (((type = 'project_time'::text) OR ((type = 'session_teacher_account'::text) OR ((type = 'member_absence'::text) OR ((type = 'purchase_hold_ended'::text) OR ((type = 'purchase_tax_qualified'::text) OR ((type = 'sole_decision'::text) OR ((type = 'session_room_moved'::text) OR ((type = 'session_room_reserved'::text) OR ((type = 'session_room_reservation'::text) OR ((type = 'session_join_request'::text) OR ((type = 'session_request_declined'::text) OR ((type = 'session_request_accepted'::text) OR ((type = 'session_pass_ending'::text) OR ((type = 'session_below_minimum'::text) OR ((type = 'session_cancelled_late'::text) OR ((type = 'session_booked_late'::text) OR ((type = 'session_substitute'::text) OR ((type = 'session_late_check_in'::text) OR ((type = 'session_moved'::text) OR ((type = 'session_called_off'::text) OR ((type = 'session_place_offered'::text) OR ((type = 'session_reminder'::text) OR ((type = 'session_booked'::text) OR ((type = 'party_link_requested'::text) OR ((type = 'member_roles_left'::text) OR ((type = 'supplier_party_link'::text) OR ((type = 'billing_party_link_requested'::text) OR ((type = 'stock_count_overdue'::text) OR ((type = 'einvoice_outcome_unknown'::text) OR ((type = 'stock_low'::text) OR ((type = 'payment_attempt_unreadable'::text) OR ((type = 'credential_change'::text) OR ((type = 'kiosk_device'::text) OR ((type = 'invoice_issued'::text) OR ((type = 'settlement_review'::text) OR ((type = 'privacy_incident'::text) OR ((type = 'invoice_payment_reversed'::text) OR ((type = 'payment_instructions_change'::text) OR ((type = 'badge_security_alert'::text) OR (type = ANY (ARRAY['reservation'::text, 'payment'::text, 'expense'::text, 'adjustment'::text, 'service_charge'::text, 'quota'::text, 'role_change'::text, 'member_join'::text, 'space_reservation'::text, 'invoice_payment'::text, 'reservation_delete'::text, 'invoice_writeoff'::text, 'invoice_reminder'::text, 'price_negotiation'::text, 'expense_schedule'::text, 'expense_repartition'::text, 'usage_correction'::text, 'usage_record_delete'::text, 'payment_terms_change'::text, 'invoice_issue'::text, 'invoice_void'::text, 'refund'::text, 'member_status_change'::text, 'subscription_change'::text, 'matrix_change'::text, 'lease_change'::text, 'commitment_variance'::text]))))))))))))))))))))))))))))))))))))))))))"
+                    "definition": "CHECK (((type = 'whatsapp_link_broken'::text) OR ((type = 'project_time'::text) OR ((type = 'session_teacher_account'::text) OR ((type = 'member_absence'::text) OR ((type = 'purchase_hold_ended'::text) OR ((type = 'purchase_tax_qualified'::text) OR ((type = 'sole_decision'::text) OR ((type = 'session_room_moved'::text) OR ((type = 'session_room_reserved'::text) OR ((type = 'session_room_reservation'::text) OR ((type = 'session_join_request'::text) OR ((type = 'session_request_declined'::text) OR ((type = 'session_request_accepted'::text) OR ((type = 'session_pass_ending'::text) OR ((type = 'session_below_minimum'::text) OR ((type = 'session_cancelled_late'::text) OR ((type = 'session_booked_late'::text) OR ((type = 'session_substitute'::text) OR ((type = 'session_late_check_in'::text) OR ((type = 'session_moved'::text) OR ((type = 'session_called_off'::text) OR ((type = 'session_place_offered'::text) OR ((type = 'session_reminder'::text) OR ((type = 'session_booked'::text) OR ((type = 'party_link_requested'::text) OR ((type = 'member_roles_left'::text) OR ((type = 'supplier_party_link'::text) OR ((type = 'billing_party_link_requested'::text) OR ((type = 'stock_count_overdue'::text) OR ((type = 'einvoice_outcome_unknown'::text) OR ((type = 'stock_low'::text) OR ((type = 'payment_attempt_unreadable'::text) OR ((type = 'credential_change'::text) OR ((type = 'kiosk_device'::text) OR ((type = 'invoice_issued'::text) OR ((type = 'settlement_review'::text) OR ((type = 'privacy_incident'::text) OR ((type = 'invoice_payment_reversed'::text) OR ((type = 'payment_instructions_change'::text) OR ((type = 'badge_security_alert'::text) OR (type = ANY (ARRAY['reservation'::text, 'payment'::text, 'expense'::text, 'adjustment'::text, 'service_charge'::text, 'quota'::text, 'role_change'::text, 'member_join'::text, 'space_reservation'::text, 'invoice_payment'::text, 'reservation_delete'::text, 'invoice_writeoff'::text, 'invoice_reminder'::text, 'price_negotiation'::text, 'expense_schedule'::text, 'expense_repartition'::text, 'usage_correction'::text, 'usage_record_delete'::text, 'payment_terms_change'::text, 'invoice_issue'::text, 'invoice_void'::text, 'refund'::text, 'member_status_change'::text, 'subscription_change'::text, 'matrix_change'::text, 'lease_change'::text, 'commitment_variance'::text])))))))))))))))))))))))))))))))))))))))))))"
                 },
                 {
                     "name": "events_workspace_id_fkey",
@@ -68326,7 +68607,7 @@
                     "inherited": false,
                     "validated": true,
                     "deferrable": false,
-                    "definition": "CHECK ((event = ANY (ARRAY['sent'::text, 'read'::text, 'forwarded'::text, 'deleted'::text, 'captured'::text])))"
+                    "definition": "CHECK ((event = ANY (ARRAY['sent'::text, 'read'::text, 'forwarded'::text, 'deleted'::text, 'captured'::text, 'whatsapp_asked'::text])))"
                 },
                 {
                     "name": "message_events_message_kind_check",
@@ -119069,6 +119350,13 @@
                     "comment": "The quote this draft asks a deposit on. The quote's own invoice draft is the one with origin_quote_id.",
                     "notNull": false,
                     "position": 22
+                },
+                {
+                    "name": "deposit_order_id",
+                    "type": "uuid",
+                    "comment": "The order this draft asks a deposit of.",
+                    "notNull": false,
+                    "position": 23
                 }
             ],
             "indexes": [
@@ -119085,6 +119373,13 @@
                     "unique": true,
                     "primary": false,
                     "definition": "CREATE UNIQUE INDEX standalone_invoice_drafts_one_open_deposit ON public.standalone_invoice_drafts USING btree (deposit_quote_id) WHERE ((deposit_quote_id IS NOT NULL) AND (status = 'draft'::text))"
+                },
+                {
+                    "name": "standalone_invoice_drafts_one_open_order_deposit",
+                    "valid": true,
+                    "unique": true,
+                    "primary": false,
+                    "definition": "CREATE UNIQUE INDEX standalone_invoice_drafts_one_open_order_deposit ON public.standalone_invoice_drafts USING btree (deposit_order_id) WHERE ((deposit_order_id IS NOT NULL) AND (status = 'draft'::text))"
                 },
                 {
                     "name": "standalone_invoice_drafts_one_per_order",
@@ -119138,6 +119433,29 @@
                     "validated": true,
                     "deferrable": false,
                     "definition": "CHECK (((status = 'issued'::text) = (issued_invoice_id IS NOT NULL)))"
+                },
+                {
+                    "name": "standalone_invoice_drafts_deposit_order_id_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "deposit_order_id"
+                    ],
+                    "onDelete": "RESTRICT",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (deposit_order_id) REFERENCES customer_orders(id) ON DELETE RESTRICT",
+                    "references": {
+                        "table": "customer_orders",
+                        "schema": "public",
+                        "columns": [
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
                 },
                 {
                     "name": "standalone_invoice_drafts_deposit_quote_id_fkey",
@@ -127951,6 +128269,14 @@
                     "type": "uuid",
                     "notNull": false,
                     "position": 16
+                },
+                {
+                    "name": "value_changes",
+                    "type": "jsonb",
+                    "comment": "For each value a contact is saved with: when it was changed last (at) and by which account (by). Written by the database alone.",
+                    "default": "'{}'::jsonb",
+                    "notNull": true,
+                    "position": 17
                 }
             ],
             "indexes": [
@@ -129134,6 +129460,14 @@
                     "type": "text",
                     "notNull": false,
                     "position": 28
+                },
+                {
+                    "name": "value_changes",
+                    "type": "jsonb",
+                    "comment": "For each value a supplier is saved with: when it was changed last (at) and by which account (by). Written by the database alone.",
+                    "default": "'{}'::jsonb",
+                    "notNull": true,
+                    "position": 29
                 }
             ],
             "indexes": [
@@ -134114,7 +134448,7 @@
                     "inherited": false,
                     "validated": true,
                     "deferrable": false,
-                    "definition": "CHECK (((event_type = 'project_time'::text) OR ((event_type = 'session_teacher_account'::text) OR ((event_type = 'member_absence'::text) OR ((event_type = 'purchase_hold_ended'::text) OR ((event_type = 'purchase_tax_qualified'::text) OR ((event_type = 'sole_decision'::text) OR ((event_type = 'session_room_moved'::text) OR ((event_type = 'session_room_reserved'::text) OR ((event_type = 'session_room_reservation'::text) OR ((event_type = 'session_join_request'::text) OR ((event_type = 'session_request_declined'::text) OR ((event_type = 'session_request_accepted'::text) OR ((event_type = 'session_pass_ending'::text) OR ((event_type = 'session_below_minimum'::text) OR ((event_type = 'session_cancelled_late'::text) OR ((event_type = 'session_booked_late'::text) OR ((event_type = 'session_substitute'::text) OR ((event_type = 'session_late_check_in'::text) OR ((event_type = 'session_moved'::text) OR ((event_type = 'session_called_off'::text) OR ((event_type = 'session_place_offered'::text) OR ((event_type = 'session_reminder'::text) OR ((event_type = 'session_booked'::text) OR ((event_type = 'party_link_requested'::text) OR ((event_type = 'member_roles_left'::text) OR ((event_type = 'supplier_party_link'::text) OR ((event_type = 'billing_party_link_requested'::text) OR ((event_type = 'stock_count_overdue'::text) OR ((event_type = 'einvoice_outcome_unknown'::text) OR ((event_type = 'stock_low'::text) OR ((event_type = 'payment_attempt_unreadable'::text) OR ((event_type = 'credential_change'::text) OR ((event_type = 'kiosk_device'::text) OR ((event_type = 'invoice_issued'::text) OR ((event_type = 'settlement_review'::text) OR ((event_type = 'privacy_incident'::text) OR ((event_type = 'payment_instructions_change'::text) OR ((event_type = 'badge_security_alert'::text) OR ((event_type IS NULL) OR (event_type = ANY (ARRAY['reservation'::text, 'payment'::text, 'expense'::text, 'adjustment'::text, 'service_charge'::text, 'quota'::text, 'role_change'::text, 'member_join'::text, 'space_reservation'::text, 'invoice_payment'::text, 'reservation_delete'::text, 'invoice_writeoff'::text, 'invoice_reminder'::text, 'price_negotiation'::text, 'expense_schedule'::text, 'expense_repartition'::text, 'usage_correction'::text, 'usage_record_delete'::text, 'payment_terms_change'::text, 'invoice_issue'::text, 'invoice_void'::text, 'refund'::text, 'member_status_change'::text, 'subscription_change'::text, 'matrix_change'::text, 'lease_change'::text, 'commitment_variance'::text]))))))))))))))))))))))))))))))))))))))))))"
+                    "definition": "CHECK (((event_type = 'whatsapp_link_broken'::text) OR ((event_type = 'project_time'::text) OR ((event_type = 'session_teacher_account'::text) OR ((event_type = 'member_absence'::text) OR ((event_type = 'purchase_hold_ended'::text) OR ((event_type = 'purchase_tax_qualified'::text) OR ((event_type = 'sole_decision'::text) OR ((event_type = 'session_room_moved'::text) OR ((event_type = 'session_room_reserved'::text) OR ((event_type = 'session_room_reservation'::text) OR ((event_type = 'session_join_request'::text) OR ((event_type = 'session_request_declined'::text) OR ((event_type = 'session_request_accepted'::text) OR ((event_type = 'session_pass_ending'::text) OR ((event_type = 'session_below_minimum'::text) OR ((event_type = 'session_cancelled_late'::text) OR ((event_type = 'session_booked_late'::text) OR ((event_type = 'session_substitute'::text) OR ((event_type = 'session_late_check_in'::text) OR ((event_type = 'session_moved'::text) OR ((event_type = 'session_called_off'::text) OR ((event_type = 'session_place_offered'::text) OR ((event_type = 'session_reminder'::text) OR ((event_type = 'session_booked'::text) OR ((event_type = 'party_link_requested'::text) OR ((event_type = 'member_roles_left'::text) OR ((event_type = 'supplier_party_link'::text) OR ((event_type = 'billing_party_link_requested'::text) OR ((event_type = 'stock_count_overdue'::text) OR ((event_type = 'einvoice_outcome_unknown'::text) OR ((event_type = 'stock_low'::text) OR ((event_type = 'payment_attempt_unreadable'::text) OR ((event_type = 'credential_change'::text) OR ((event_type = 'kiosk_device'::text) OR ((event_type = 'invoice_issued'::text) OR ((event_type = 'settlement_review'::text) OR ((event_type = 'privacy_incident'::text) OR ((event_type = 'payment_instructions_change'::text) OR ((event_type = 'badge_security_alert'::text) OR ((event_type IS NULL) OR (event_type = ANY (ARRAY['reservation'::text, 'payment'::text, 'expense'::text, 'adjustment'::text, 'service_charge'::text, 'quota'::text, 'role_change'::text, 'member_join'::text, 'space_reservation'::text, 'invoice_payment'::text, 'reservation_delete'::text, 'invoice_writeoff'::text, 'invoice_reminder'::text, 'price_negotiation'::text, 'expense_schedule'::text, 'expense_repartition'::text, 'usage_correction'::text, 'usage_record_delete'::text, 'payment_terms_change'::text, 'invoice_issue'::text, 'invoice_void'::text, 'refund'::text, 'member_status_change'::text, 'subscription_change'::text, 'matrix_change'::text, 'lease_change'::text, 'commitment_variance'::text])))))))))))))))))))))))))))))))))))))))))))"
                 },
                 {
                     "name": "validation_policies_min_amount_check",
@@ -140114,6 +140448,13 @@
                     "unique": true,
                     "primary": true,
                     "definition": "CREATE UNIQUE INDEX workspace_roles_pkey ON public.workspace_roles USING btree (id)"
+                },
+                {
+                    "name": "workspace_roles_workspace_id_id_key",
+                    "valid": true,
+                    "unique": true,
+                    "primary": false,
+                    "definition": "CREATE UNIQUE INDEX workspace_roles_workspace_id_id_key ON public.workspace_roles USING btree (workspace_id, id)"
                 }
             ],
             "constraints": [
@@ -140184,6 +140525,18 @@
                     },
                     "onDeleteColumns": [
                     ]
+                },
+                {
+                    "name": "workspace_roles_workspace_id_id_key",
+                    "type": "unique",
+                    "columns": [
+                        "workspace_id",
+                        "id"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "UNIQUE (workspace_id, id)"
                 }
             ]
         },
@@ -141649,6 +142002,1113 @@
         },
         {
             "kind": "table",
+            "name": "workspace_whatsapp_group_marks",
+            "schema": "public",
+            "columns": [
+                {
+                    "name": "id",
+                    "type": "uuid",
+                    "default": "gen_random_uuid()",
+                    "notNull": true,
+                    "position": 1
+                },
+                {
+                    "name": "workspace_id",
+                    "type": "uuid",
+                    "notNull": true,
+                    "position": 2
+                },
+                {
+                    "name": "group_id",
+                    "type": "uuid",
+                    "notNull": true,
+                    "position": 3
+                },
+                {
+                    "name": "member_id",
+                    "type": "uuid",
+                    "notNull": true,
+                    "position": 4
+                },
+                {
+                    "name": "joined_at",
+                    "type": "timestamp with time zone",
+                    "notNull": false,
+                    "position": 5
+                },
+                {
+                    "name": "broken_version",
+                    "type": "integer",
+                    "notNull": false,
+                    "position": 6
+                },
+                {
+                    "name": "created_datetime",
+                    "type": "timestamp with time zone",
+                    "default": "now()",
+                    "notNull": true,
+                    "position": 7
+                },
+                {
+                    "name": "modified_datetime",
+                    "type": "timestamp with time zone",
+                    "default": "now()",
+                    "notNull": true,
+                    "position": 8
+                },
+                {
+                    "name": "company_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 9
+                },
+                {
+                    "name": "site_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 10
+                },
+                {
+                    "name": "created_by_user",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 11
+                },
+                {
+                    "name": "modified_by_user",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 12
+                }
+            ],
+            "comment": "What a person said of a WhatsApp group for themselves: that they are in it, and that its link does not work.",
+            "indexes": [
+                {
+                    "name": "workspace_whatsapp_group_marks_group_id_member_id_key",
+                    "valid": true,
+                    "unique": true,
+                    "primary": false,
+                    "definition": "CREATE UNIQUE INDEX workspace_whatsapp_group_marks_group_id_member_id_key ON public.workspace_whatsapp_group_marks USING btree (group_id, member_id)"
+                },
+                {
+                    "name": "workspace_whatsapp_group_marks_pkey",
+                    "valid": true,
+                    "unique": true,
+                    "primary": true,
+                    "definition": "CREATE UNIQUE INDEX workspace_whatsapp_group_marks_pkey ON public.workspace_whatsapp_group_marks USING btree (id)"
+                },
+                {
+                    "name": "workspace_whatsapp_group_marks_workspace_id_id_key",
+                    "valid": true,
+                    "unique": true,
+                    "primary": false,
+                    "definition": "CREATE UNIQUE INDEX workspace_whatsapp_group_marks_workspace_id_id_key ON public.workspace_whatsapp_group_marks USING btree (workspace_id, id)"
+                }
+            ],
+            "constraints": [
+                {
+                    "name": "system_columns_order",
+                    "type": "check",
+                    "columns": [
+                        "modified_datetime",
+                        "created_datetime"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((modified_datetime >= created_datetime))"
+                },
+                {
+                    "name": "system_company_present",
+                    "type": "check",
+                    "columns": [
+                        "company_id"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((company_id IS NOT NULL))"
+                },
+                {
+                    "name": "workspace_whatsapp_group_marks_group_id_member_id_key",
+                    "type": "unique",
+                    "columns": [
+                        "group_id",
+                        "member_id"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "UNIQUE (group_id, member_id)"
+                },
+                {
+                    "name": "workspace_whatsapp_group_marks_pkey",
+                    "type": "primary key",
+                    "columns": [
+                        "id"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "PRIMARY KEY (id)"
+                },
+                {
+                    "name": "workspace_whatsapp_group_marks_workspace_id_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "workspace_id"
+                    ],
+                    "onDelete": "CASCADE",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE",
+                    "references": {
+                        "table": "workspaces",
+                        "schema": "public",
+                        "columns": [
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
+                },
+                {
+                    "name": "workspace_whatsapp_group_marks_workspace_id_group_id_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "workspace_id",
+                        "group_id"
+                    ],
+                    "onDelete": "CASCADE",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (workspace_id, group_id) REFERENCES workspace_whatsapp_groups(workspace_id, id) ON DELETE CASCADE",
+                    "references": {
+                        "table": "workspace_whatsapp_groups",
+                        "schema": "public",
+                        "columns": [
+                            "workspace_id",
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
+                },
+                {
+                    "name": "workspace_whatsapp_group_marks_workspace_id_id_key",
+                    "type": "unique",
+                    "columns": [
+                        "workspace_id",
+                        "id"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "UNIQUE (workspace_id, id)"
+                },
+                {
+                    "name": "workspace_whatsapp_group_marks_workspace_id_member_id_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "workspace_id",
+                        "member_id"
+                    ],
+                    "onDelete": "CASCADE",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (workspace_id, member_id) REFERENCES members(workspace_id, id) ON DELETE CASCADE",
+                    "references": {
+                        "table": "members",
+                        "schema": "public",
+                        "columns": [
+                            "workspace_id",
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
+                }
+            ]
+        },
+        {
+            "kind": "table",
+            "name": "workspace_whatsapp_group_roles",
+            "schema": "public",
+            "columns": [
+                {
+                    "name": "id",
+                    "type": "uuid",
+                    "default": "gen_random_uuid()",
+                    "notNull": true,
+                    "position": 1
+                },
+                {
+                    "name": "workspace_id",
+                    "type": "uuid",
+                    "notNull": true,
+                    "position": 2
+                },
+                {
+                    "name": "group_id",
+                    "type": "uuid",
+                    "notNull": true,
+                    "position": 3
+                },
+                {
+                    "name": "role_id",
+                    "type": "uuid",
+                    "notNull": true,
+                    "position": 4
+                },
+                {
+                    "name": "created_datetime",
+                    "type": "timestamp with time zone",
+                    "default": "now()",
+                    "notNull": true,
+                    "position": 5
+                },
+                {
+                    "name": "modified_datetime",
+                    "type": "timestamp with time zone",
+                    "default": "now()",
+                    "notNull": true,
+                    "position": 6
+                },
+                {
+                    "name": "company_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 7
+                },
+                {
+                    "name": "site_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 8
+                },
+                {
+                    "name": "created_by_user",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 9
+                },
+                {
+                    "name": "modified_by_user",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 10
+                }
+            ],
+            "comment": "The roles of the business's own a WhatsApp group is for.",
+            "indexes": [
+                {
+                    "name": "workspace_whatsapp_group_roles_group_id_role_id_key",
+                    "valid": true,
+                    "unique": true,
+                    "primary": false,
+                    "definition": "CREATE UNIQUE INDEX workspace_whatsapp_group_roles_group_id_role_id_key ON public.workspace_whatsapp_group_roles USING btree (group_id, role_id)"
+                },
+                {
+                    "name": "workspace_whatsapp_group_roles_pkey",
+                    "valid": true,
+                    "unique": true,
+                    "primary": true,
+                    "definition": "CREATE UNIQUE INDEX workspace_whatsapp_group_roles_pkey ON public.workspace_whatsapp_group_roles USING btree (id)"
+                },
+                {
+                    "name": "workspace_whatsapp_group_roles_workspace_id_id_key",
+                    "valid": true,
+                    "unique": true,
+                    "primary": false,
+                    "definition": "CREATE UNIQUE INDEX workspace_whatsapp_group_roles_workspace_id_id_key ON public.workspace_whatsapp_group_roles USING btree (workspace_id, id)"
+                }
+            ],
+            "constraints": [
+                {
+                    "name": "system_columns_order",
+                    "type": "check",
+                    "columns": [
+                        "modified_datetime",
+                        "created_datetime"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((modified_datetime >= created_datetime))"
+                },
+                {
+                    "name": "system_company_present",
+                    "type": "check",
+                    "columns": [
+                        "company_id"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((company_id IS NOT NULL))"
+                },
+                {
+                    "name": "workspace_whatsapp_group_roles_group_id_role_id_key",
+                    "type": "unique",
+                    "columns": [
+                        "group_id",
+                        "role_id"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "UNIQUE (group_id, role_id)"
+                },
+                {
+                    "name": "workspace_whatsapp_group_roles_pkey",
+                    "type": "primary key",
+                    "columns": [
+                        "id"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "PRIMARY KEY (id)"
+                },
+                {
+                    "name": "workspace_whatsapp_group_roles_workspace_id_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "workspace_id"
+                    ],
+                    "onDelete": "CASCADE",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE",
+                    "references": {
+                        "table": "workspaces",
+                        "schema": "public",
+                        "columns": [
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
+                },
+                {
+                    "name": "workspace_whatsapp_group_roles_workspace_id_group_id_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "workspace_id",
+                        "group_id"
+                    ],
+                    "onDelete": "CASCADE",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (workspace_id, group_id) REFERENCES workspace_whatsapp_groups(workspace_id, id) ON DELETE CASCADE",
+                    "references": {
+                        "table": "workspace_whatsapp_groups",
+                        "schema": "public",
+                        "columns": [
+                            "workspace_id",
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
+                },
+                {
+                    "name": "workspace_whatsapp_group_roles_workspace_id_id_key",
+                    "type": "unique",
+                    "columns": [
+                        "workspace_id",
+                        "id"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "UNIQUE (workspace_id, id)"
+                },
+                {
+                    "name": "workspace_whatsapp_group_roles_workspace_id_role_id_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "workspace_id",
+                        "role_id"
+                    ],
+                    "onDelete": "CASCADE",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (workspace_id, role_id) REFERENCES workspace_roles(workspace_id, id) ON DELETE CASCADE",
+                    "references": {
+                        "table": "workspace_roles",
+                        "schema": "public",
+                        "columns": [
+                            "workspace_id",
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
+                }
+            ]
+        },
+        {
+            "kind": "table",
+            "name": "workspace_whatsapp_groups",
+            "schema": "public",
+            "columns": [
+                {
+                    "name": "id",
+                    "type": "uuid",
+                    "default": "gen_random_uuid()",
+                    "notNull": true,
+                    "position": 1
+                },
+                {
+                    "name": "workspace_id",
+                    "type": "uuid",
+                    "notNull": true,
+                    "position": 2
+                },
+                {
+                    "name": "name",
+                    "type": "text",
+                    "notNull": true,
+                    "position": 3
+                },
+                {
+                    "name": "purpose",
+                    "type": "text",
+                    "default": "''::text",
+                    "notNull": true,
+                    "position": 4
+                },
+                {
+                    "name": "link",
+                    "type": "text",
+                    "default": "''::text",
+                    "notNull": true,
+                    "position": 5
+                },
+                {
+                    "name": "link_version",
+                    "type": "integer",
+                    "default": "1",
+                    "notNull": true,
+                    "position": 6
+                },
+                {
+                    "name": "audience",
+                    "type": "text",
+                    "default": "'everybody'::text",
+                    "notNull": true,
+                    "position": 7
+                },
+                {
+                    "name": "base_roles",
+                    "type": "text[]",
+                    "default": "'{}'::text[]",
+                    "notNull": true,
+                    "position": 8
+                },
+                {
+                    "name": "category_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 9
+                },
+                {
+                    "name": "service_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 10
+                },
+                {
+                    "name": "course_series_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 11
+                },
+                {
+                    "name": "site_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 12
+                },
+                {
+                    "name": "sort_order",
+                    "type": "integer",
+                    "default": "0",
+                    "notNull": true,
+                    "position": 13
+                },
+                {
+                    "name": "in_use",
+                    "type": "boolean",
+                    "default": "true",
+                    "notNull": true,
+                    "position": 14
+                },
+                {
+                    "name": "older_apps",
+                    "type": "boolean",
+                    "default": "false",
+                    "notNull": true,
+                    "position": 15
+                },
+                {
+                    "name": "value_changes",
+                    "type": "jsonb",
+                    "default": "'{}'::jsonb",
+                    "notNull": true,
+                    "position": 16
+                },
+                {
+                    "name": "created_datetime",
+                    "type": "timestamp with time zone",
+                    "default": "now()",
+                    "notNull": true,
+                    "position": 17
+                },
+                {
+                    "name": "modified_datetime",
+                    "type": "timestamp with time zone",
+                    "default": "now()",
+                    "notNull": true,
+                    "position": 18
+                },
+                {
+                    "name": "company_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 19
+                },
+                {
+                    "name": "created_by_user",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 20
+                },
+                {
+                    "name": "modified_by_user",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 21
+                }
+            ],
+            "comment": "The WhatsApp groups of a business, each with its link and the people it is for. Read through functions only.",
+            "indexes": [
+                {
+                    "name": "workspace_whatsapp_groups_older",
+                    "valid": true,
+                    "unique": true,
+                    "primary": false,
+                    "definition": "CREATE UNIQUE INDEX workspace_whatsapp_groups_older ON public.workspace_whatsapp_groups USING btree (workspace_id) WHERE older_apps"
+                },
+                {
+                    "name": "workspace_whatsapp_groups_pkey",
+                    "valid": true,
+                    "unique": true,
+                    "primary": true,
+                    "definition": "CREATE UNIQUE INDEX workspace_whatsapp_groups_pkey ON public.workspace_whatsapp_groups USING btree (id)"
+                },
+                {
+                    "name": "workspace_whatsapp_groups_workspace_id_id_key",
+                    "valid": true,
+                    "unique": true,
+                    "primary": false,
+                    "definition": "CREATE UNIQUE INDEX workspace_whatsapp_groups_workspace_id_id_key ON public.workspace_whatsapp_groups USING btree (workspace_id, id)"
+                }
+            ],
+            "constraints": [
+                {
+                    "name": "system_columns_order",
+                    "type": "check",
+                    "columns": [
+                        "modified_datetime",
+                        "created_datetime"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((modified_datetime >= created_datetime))"
+                },
+                {
+                    "name": "system_company_present",
+                    "type": "check",
+                    "columns": [
+                        "company_id"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((company_id IS NOT NULL))"
+                },
+                {
+                    "name": "workspace_whatsapp_groups_audience_check",
+                    "type": "check",
+                    "columns": [
+                        "audience"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((audience = ANY (ARRAY['everybody'::text, 'roles'::text, 'activity'::text, 'class'::text, 'course'::text, 'site'::text])))"
+                },
+                {
+                    "name": "workspace_whatsapp_groups_base_roles_check",
+                    "type": "check",
+                    "columns": [
+                        "base_roles"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((base_roles <@ ARRAY['owner'::text, 'co_owner'::text, 'admin'::text, 'member'::text]))"
+                },
+                {
+                    "name": "workspace_whatsapp_groups_check",
+                    "type": "check",
+                    "columns": [
+                        "audience",
+                        "base_roles"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK (((audience = 'roles'::text) OR (base_roles = '{}'::text[])))"
+                },
+                {
+                    "name": "workspace_whatsapp_groups_check1",
+                    "type": "check",
+                    "columns": [
+                        "audience",
+                        "category_id"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK (((audience = 'activity'::text) OR (category_id IS NULL)))"
+                },
+                {
+                    "name": "workspace_whatsapp_groups_check2",
+                    "type": "check",
+                    "columns": [
+                        "audience",
+                        "service_id"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK (((audience = 'class'::text) OR (service_id IS NULL)))"
+                },
+                {
+                    "name": "workspace_whatsapp_groups_check3",
+                    "type": "check",
+                    "columns": [
+                        "audience",
+                        "course_series_id"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK (((audience = 'course'::text) OR (course_series_id IS NULL)))"
+                },
+                {
+                    "name": "workspace_whatsapp_groups_check4",
+                    "type": "check",
+                    "columns": [
+                        "audience",
+                        "site_id"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK (((audience = 'site'::text) OR (site_id IS NULL)))"
+                },
+                {
+                    "name": "workspace_whatsapp_groups_link_check",
+                    "type": "check",
+                    "columns": [
+                        "link"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK (((link = ''::text) OR (link ~ '^https://chat\\.whatsapp\\.com/'::text)))"
+                },
+                {
+                    "name": "workspace_whatsapp_groups_link_version_check",
+                    "type": "check",
+                    "columns": [
+                        "link_version"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((link_version >= 1))"
+                },
+                {
+                    "name": "workspace_whatsapp_groups_name_check",
+                    "type": "check",
+                    "columns": [
+                        "name"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK (((char_length(btrim(name)) >= 1) AND (char_length(btrim(name)) <= 80)))"
+                },
+                {
+                    "name": "workspace_whatsapp_groups_pkey",
+                    "type": "primary key",
+                    "columns": [
+                        "id"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "PRIMARY KEY (id)"
+                },
+                {
+                    "name": "workspace_whatsapp_groups_purpose_check",
+                    "type": "check",
+                    "columns": [
+                        "purpose"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((char_length(purpose) <= 300))"
+                },
+                {
+                    "name": "workspace_whatsapp_groups_workspace_id_category_id_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "workspace_id",
+                        "category_id"
+                    ],
+                    "onDelete": "SET NULL",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (workspace_id, category_id) REFERENCES service_categories(workspace_id, id) ON DELETE SET NULL (category_id)",
+                    "references": {
+                        "table": "service_categories",
+                        "schema": "public",
+                        "columns": [
+                            "workspace_id",
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                        "category_id"
+                    ]
+                },
+                {
+                    "name": "workspace_whatsapp_groups_workspace_id_course_series_id_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "workspace_id",
+                        "course_series_id"
+                    ],
+                    "onDelete": "SET NULL",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (workspace_id, course_series_id) REFERENCES session_course_series(workspace_id, id) ON DELETE SET NULL (course_series_id)",
+                    "references": {
+                        "table": "session_course_series",
+                        "schema": "public",
+                        "columns": [
+                            "workspace_id",
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                        "course_series_id"
+                    ]
+                },
+                {
+                    "name": "workspace_whatsapp_groups_workspace_id_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "workspace_id"
+                    ],
+                    "onDelete": "CASCADE",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE",
+                    "references": {
+                        "table": "workspaces",
+                        "schema": "public",
+                        "columns": [
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
+                },
+                {
+                    "name": "workspace_whatsapp_groups_workspace_id_id_key",
+                    "type": "unique",
+                    "columns": [
+                        "workspace_id",
+                        "id"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "UNIQUE (workspace_id, id)"
+                },
+                {
+                    "name": "workspace_whatsapp_groups_workspace_id_service_id_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "workspace_id",
+                        "service_id"
+                    ],
+                    "onDelete": "SET NULL",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (workspace_id, service_id) REFERENCES services(workspace_id, id) ON DELETE SET NULL (service_id)",
+                    "references": {
+                        "table": "services",
+                        "schema": "public",
+                        "columns": [
+                            "workspace_id",
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                        "service_id"
+                    ]
+                },
+                {
+                    "name": "workspace_whatsapp_groups_workspace_id_site_id_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "workspace_id",
+                        "site_id"
+                    ],
+                    "onDelete": "SET NULL",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (workspace_id, site_id) REFERENCES sites(workspace_id, id) ON DELETE SET NULL (site_id)",
+                    "references": {
+                        "table": "sites",
+                        "schema": "public",
+                        "columns": [
+                            "workspace_id",
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                        "site_id"
+                    ]
+                }
+            ]
+        },
+        {
+            "kind": "table",
+            "name": "workspace_whatsapp_links_replaced",
+            "schema": "public",
+            "columns": [
+                {
+                    "name": "id",
+                    "type": "uuid",
+                    "default": "gen_random_uuid()",
+                    "notNull": true,
+                    "position": 1
+                },
+                {
+                    "name": "workspace_id",
+                    "type": "uuid",
+                    "notNull": true,
+                    "position": 2
+                },
+                {
+                    "name": "code",
+                    "type": "text",
+                    "notNull": true,
+                    "position": 3
+                },
+                {
+                    "name": "created_datetime",
+                    "type": "timestamp with time zone",
+                    "default": "now()",
+                    "notNull": true,
+                    "position": 4
+                },
+                {
+                    "name": "modified_datetime",
+                    "type": "timestamp with time zone",
+                    "default": "now()",
+                    "notNull": true,
+                    "position": 5
+                },
+                {
+                    "name": "company_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 6
+                },
+                {
+                    "name": "site_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 7
+                },
+                {
+                    "name": "created_by_user",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 8
+                },
+                {
+                    "name": "modified_by_user",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 9
+                }
+            ],
+            "comment": "The invitations older apps were shown and that are no longer the ones to show: a page that still holds one does not bring it back.",
+            "indexes": [
+                {
+                    "name": "workspace_whatsapp_links_replaced_pkey",
+                    "valid": true,
+                    "unique": true,
+                    "primary": true,
+                    "definition": "CREATE UNIQUE INDEX workspace_whatsapp_links_replaced_pkey ON public.workspace_whatsapp_links_replaced USING btree (id)"
+                },
+                {
+                    "name": "workspace_whatsapp_links_replaced_workspace_id_code_key",
+                    "valid": true,
+                    "unique": true,
+                    "primary": false,
+                    "definition": "CREATE UNIQUE INDEX workspace_whatsapp_links_replaced_workspace_id_code_key ON public.workspace_whatsapp_links_replaced USING btree (workspace_id, code)"
+                },
+                {
+                    "name": "workspace_whatsapp_links_replaced_workspace_id_id_key",
+                    "valid": true,
+                    "unique": true,
+                    "primary": false,
+                    "definition": "CREATE UNIQUE INDEX workspace_whatsapp_links_replaced_workspace_id_id_key ON public.workspace_whatsapp_links_replaced USING btree (workspace_id, id)"
+                }
+            ],
+            "constraints": [
+                {
+                    "name": "system_columns_order",
+                    "type": "check",
+                    "columns": [
+                        "modified_datetime",
+                        "created_datetime"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((modified_datetime >= created_datetime))"
+                },
+                {
+                    "name": "system_company_present",
+                    "type": "check",
+                    "columns": [
+                        "company_id"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((company_id IS NOT NULL))"
+                },
+                {
+                    "name": "workspace_whatsapp_links_replaced_pkey",
+                    "type": "primary key",
+                    "columns": [
+                        "id"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "PRIMARY KEY (id)"
+                },
+                {
+                    "name": "workspace_whatsapp_links_replaced_workspace_id_code_key",
+                    "type": "unique",
+                    "columns": [
+                        "workspace_id",
+                        "code"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "UNIQUE (workspace_id, code)"
+                },
+                {
+                    "name": "workspace_whatsapp_links_replaced_workspace_id_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "workspace_id"
+                    ],
+                    "onDelete": "CASCADE",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE",
+                    "references": {
+                        "table": "workspaces",
+                        "schema": "public",
+                        "columns": [
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
+                },
+                {
+                    "name": "workspace_whatsapp_links_replaced_workspace_id_id_key",
+                    "type": "unique",
+                    "columns": [
+                        "workspace_id",
+                        "id"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "UNIQUE (workspace_id, id)"
+                }
+            ]
+        },
+        {
+            "kind": "table",
             "name": "workspaces",
             "schema": "public",
             "columns": [
@@ -142200,6 +143660,17 @@
                     "validated": true,
                     "deferrable": false,
                     "definition": "CHECK ((environment = ANY (ARRAY['dev'::text, 'prod'::text])))"
+                },
+                {
+                    "name": "workspaces_flat_rate_regime_known",
+                    "type": "check",
+                    "columns": [
+                        "invoice_legal"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((COALESCE((invoice_legal ->> 'flat_rate_regime'::text), 'associations'::text) = 'associations'::text))"
                 },
                 {
                     "name": "workspaces_invitation_template_check",

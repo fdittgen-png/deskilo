@@ -1,0 +1,5 @@
+# 1470 restates apply_workspace_template (0282, patched since) from its snapshot (supabase/schema/functions,
+# pg_get_functiondef of the replayed schema), which carries every patch up to 1469. Against it the change is that what
+# names a place waits for the plan, that the answer is kept with the application, and that its four refusals carry DKN01
+# and DKN02 beside the sentences they had. pgTAP 1470, 45 and 31 run it.
+apply_workspace_template@1470
