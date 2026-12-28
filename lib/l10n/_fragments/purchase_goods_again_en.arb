@@ -1,7 +1,7 @@
 {
   "purchaseGoodsAgainCount": "{quantity} come again",
   "@purchaseGoodsAgainCount": {
-    "description": "A line of a purchase order, below the rejected quantity: how much of it the supplier sends again. {quantity} has its unit: 3 pieces.",
+    "description": "A line of a purchase order, below the rejected quantity: how much of it the supplier sends again. {quantity} arrives formatted with its unit: 3 pieces.",
     "placeholders": {
       "quantity": {
         "type": "String",
@@ -48,7 +48,7 @@
   },
   "purchaseGoodsAgainClosedLine": "Rejected and closed: {quantity} of {item}",
   "@purchaseGoodsAgainClosedLine": {
-    "description": "On a purchase order: rejected goods that do not come again. {quantity} has its unit: 3 pieces.",
+    "description": "On a purchase order: rejected goods that do not come again. {quantity} arrives formatted with its unit: 3 pieces.",
     "placeholders": {
       "quantity": {
         "type": "String",
@@ -61,7 +61,7 @@
   },
   "purchaseGoodsAgainOpenLine": "Rejected and sent again: {quantity} of {item}",
   "@purchaseGoodsAgainOpenLine": {
-    "description": "On a purchase order: rejected goods that come again. {quantity} has its unit: 3 pieces.",
+    "description": "On a purchase order: rejected goods that come again. {quantity} arrives formatted with its unit: 3 pieces.",
     "placeholders": {
       "quantity": {
         "type": "String",
@@ -78,7 +78,7 @@
   },
   "purchaseGoodsAgainStopText": "{quantity} of {item} are then no longer open on the order. If they were billed, the supplier owes you a credit note.",
   "@purchaseGoodsAgainStopText": {
-    "description": "The question before rejected goods are closed. {quantity} has its unit: 3 pieces.",
+    "description": "The question before rejected goods are closed. {quantity} arrives formatted with its unit: 3 pieces.",
     "placeholders": {
       "quantity": {
         "type": "String",

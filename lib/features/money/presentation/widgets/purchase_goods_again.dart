@@ -136,26 +136,9 @@ class _PurchaseGoodsAgainActionsState extends ConsumerState<PurchaseGoodsAgainAc
 
   /// Asks whether the goods [quantity] of [line] are really not expected any more; true when the person says so.
   Future<bool> _sure(PurchaseOrderLine line, String quantity) async {
-    final l10n = context.l10n;
     final answer = await showAppDialog<bool>(
       context: context,
-      builder: (dialog) => AlertDialog(
-        scrollable: true,
-        title: Text(l10n.purchaseGoodsAgainStopTitle),
-        content: Text(l10n.purchaseGoodsAgainStopText(quantity, line.description)),
-        actions: [
-          TextButton(
-            key: const ValueKey('purchase-order-again-stop-keep'),
-            onPressed: () => Navigator.of(dialog).pop(false),
-            child: Text(l10n.commonCancel),
-          ),
-          FilledButton(
-            key: const ValueKey('purchase-order-again-stop-confirm'),
-            onPressed: () => Navigator.of(dialog).pop(true),
-            child: Text(l10n.purchaseGoodsAgainStop),
-          ),
-        ],
-      ),
+      builder: (_) => StopGoodsAgainDialog(quantity: quantity, item: line.description),
     );
     return answer ?? false;
   }
@@ -236,6 +219,38 @@ class _PurchaseGoodsAgainActionsState extends ConsumerState<PurchaseGoodsAgainAc
             key: const ValueKey('purchase-order-again-refused'),
             style: theme.textTheme.bodyMedium?.copyWith(color: theme.colorScheme.error),
           ),
+      ],
+    );
+  }
+}
+
+/// Asks whether [quantity] of [item] does not come any more; answers true or false.
+@visibleForTesting
+class StopGoodsAgainDialog extends StatelessWidget {
+  const StopGoodsAgainDialog({required this.quantity, required this.item, super.key});
+
+  /// How much is closed, formatted with its unit.
+  final String quantity;
+  final String item;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    return AlertDialog(
+      scrollable: true,
+      title: Text(l10n.purchaseGoodsAgainStopTitle),
+      content: Text(l10n.purchaseGoodsAgainStopText(quantity, item)),
+      actions: [
+        TextButton(
+          key: const ValueKey('purchase-order-again-stop-keep'),
+          onPressed: () => Navigator.of(context).pop(false),
+          child: Text(l10n.commonCancel),
+        ),
+        FilledButton(
+          key: const ValueKey('purchase-order-again-stop-confirm'),
+          onPressed: () => Navigator.of(context).pop(true),
+          child: Text(l10n.purchaseGoodsAgainStop),
+        ),
       ],
     );
   }

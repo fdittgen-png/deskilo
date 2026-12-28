@@ -72273,13 +72273,13 @@ abstract class AppLocalizations {
   /// **'Others already arrived in their place, so this can no longer be taken back.'**
   String get purchaseGoodsAgainCame;
 
-  /// On a purchase order: rejected goods that do not come again. {quantity} has its unit: 3 pieces.
+  /// On a purchase order: rejected goods that do not come again. {quantity} arrives formatted with its unit: 3 pieces.
   ///
   /// In en, this message translates to:
   /// **'Rejected and closed: {quantity} of {item}'**
   String purchaseGoodsAgainClosedLine(String quantity, String item);
 
-  /// A line of a purchase order, below the rejected quantity: how much of it the supplier sends again. {quantity} has its unit: 3 pieces.
+  /// A line of a purchase order, below the rejected quantity: how much of it the supplier sends again. {quantity} arrives formatted with its unit: 3 pieces.
   ///
   /// In en, this message translates to:
   /// **'{quantity} come again'**
@@ -72309,7 +72309,7 @@ abstract class AppLocalizations {
   /// **'They are sent again after all'**
   String get purchaseGoodsAgainOpen;
 
-  /// On a purchase order: rejected goods that come again. {quantity} has its unit: 3 pieces.
+  /// On a purchase order: rejected goods that come again. {quantity} arrives formatted with its unit: 3 pieces.
   ///
   /// In en, this message translates to:
   /// **'Rejected and sent again: {quantity} of {item}'**
@@ -72327,7 +72327,7 @@ abstract class AppLocalizations {
   /// **'They do not come any more'**
   String get purchaseGoodsAgainStop;
 
-  /// The question before rejected goods are closed. {quantity} has its unit: 3 pieces.
+  /// The question before rejected goods are closed. {quantity} arrives formatted with its unit: 3 pieces.
   ///
   /// In en, this message translates to:
   /// **'{quantity} of {item} are then no longer open on the order. If they were billed, the supplier owes you a credit note.'**
