@@ -74,4 +74,5 @@ Not delivered, and stated so: the server side of the custom-question save still 
 - `supabase/tests/database/1366_teacher_invoice_replaces_bill.sql`, `test/parity/purchase_withdrawal_parity_test.dart` and `test/core/demo/demo_fee_bill_withdrawn_test.dart`: a withdrawn bill owes nothing, both sides name the withdrawal, the rights and the bills that stay, in the database and in the Demo.
 - `test/core/trace/guard_save_test.dart`: the guarded save and read trace a fault as an error and a coded refusal as a warning.
 - `test/core/trace/trace_reporter_test.dart`: the budget, the waiting line, one report per fault and hour, the answer read, the reporter's own lines never sent, nothing sent after it stops.
+- `supabase/tests/database/three_businesses.sql`: after each of three closed months the statement, the papers, the journal, the VAT return, the export, the stock and the books of the partner state the same figures ([what it shows](../../testing/THREE_BUSINESSES.md)).
 - Not tested yet: a required read denied or revoked while a form is open; the same rules through the setup questionnaire, an import and a direct call to the server.
