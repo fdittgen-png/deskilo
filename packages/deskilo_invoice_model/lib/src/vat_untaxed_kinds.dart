@@ -10,52 +10,22 @@ import 'invoice_line_commercial.dart';
 import 'place_of_supply.dart' show uncl5305ReverseCharge;
 import 'vat_goods_tax_point.dart';
 
-/// The names one country's return has for the kinds of sales without VAT.
-typedef _KindNames = ({
-  /// Goods that leave the Union, for Switzerland the country.
-  String goodsOut,
-
-  /// A service for a customer there.
-  String serviceOut,
-
-  /// Goods to a business in another country with a reverse charge.
-  String goodsUnion,
-
-  /// A sale for which a customer at home owes the VAT.
-  String atHome,
-
-  /// A line that is itself taxed at 0 %.
-  String zero,
-});
-
-/// The names by country, those of `vat_return_untaxed_category` on the server. They are chosen so that every row a return already
-/// stores keeps its box; the boxes and what they were read from stand beside each form (`vat_form_catalogue`).
-const Map<String, _KindNames> _namesOf = {
-  'ES': (goodsOut: vatExportCategory, serviceOut: 'G', goodsUnion: 'AE', atHome: vatDomesticReverseCategory, zero: 'Z'),
-  'DE': (goodsOut: vatExportCategory, serviceOut: 'G', goodsUnion: vatUnionGoodsCategory, atHome: vatDomesticReverseCategory, zero: vatDomesticZeroCategory),
-  'FR': (goodsOut: 'G', serviceOut: 'O', goodsUnion: vatUnionGoodsCategory, atHome: vatDomesticReverseCategory, zero: 'Z'),
-  'CH': (goodsOut: 'G', serviceOut: 'O', goodsUnion: 'AE', atHome: 'AE', zero: 'Z'),
-  'GB': (goodsOut: 'G', serviceOut: 'G', goodsUnion: 'AE', atHome: 'AE', zero: 'Z'),
-  'IT': (goodsOut: 'G', serviceOut: 'G', goodsUnion: 'AE', atHome: 'AE', zero: 'Z'),
-};
-
-/// The category in which the return of a business in [seller] states [line], sold without VAT to a customer in [buyer], both ISO codes in
-/// capitals; '' for a line that has none of its own:
+/// The category in which a return with [names] of its own states [line], sold without VAT by a business in [seller] to a customer in
+/// [buyer], both ISO codes in capitals; '' for a line that has none of its own:
 ///   * work on a building abroad is not subject by the rules of location, in every country.
 ///   * a reverse charge to a customer at home is owed by that customer, one across a border is a sale inside the Union. Goods
 ///     without a country of the customer count as sold at home: nothing says that they left.
-///   * the other kinds have the names of the country ([_namesOf]). In Spain they are the causes of the libro and the SII (`esOperationOf`).
-String _untaxedCategory(InvoiceLine line, {required String seller, required String buyer}) {
+///   * in Spain the names are the causes of the libro and the SII (`esOperationOf`).
+String _untaxedCategory(InvoiceLine line, VatUntaxedKindNames names, {required String seller, required String buyer}) {
   if (line.isWorkAbroad) return 'O';
-  final names = _namesOf[seller];
-  if (names == null) return line.vatCategory;
-  return switch (line.vatCategory) {
+  final own = switch (line.vatCategory) {
     'G' => line.sellsGoods ? names.goodsOut : names.serviceOut,
     uncl5305ReverseCharge when buyer == seller || (buyer.isEmpty && line.sellsGoods) => names.atHome,
     uncl5305ReverseCharge when line.sellsGoods => names.goodsUnion,
     'Z' => names.zero,
-    final category => category,
+    _ => null,
   };
+  return own ?? line.vatCategory;
 }
 
 /// The untaxed part of one group of a document, cut into the categories of [_untaxedCategory] while the money comes in.
@@ -71,12 +41,13 @@ class VatUntaxedKinds {
   /// What the return of [returnCountry] calls an untaxed line of [invoice], '' for a taxed one; null where it asks for nothing apart.
   static String Function(InvoiceLine line)? categoryOf(Invoice invoice, String returnCountry) {
     final seller = returnCountry.trim().toUpperCase();
-    if (!vatFormStatesUntaxedKinds(seller)) return null;
+    final names = vatUntaxedKindNamesOf(seller);
+    if (names == null) return null;
     final frozen = invoice.vatTotals.where((t) => t.percent == 0).firstOrNull?.category ?? '';
     final buyer = (invoice.buyerParty?.country ?? '').trim().toUpperCase();
     return (line) {
       if (line.vatPercent != 0) return '';
-      final own = _untaxedCategory(line, seller: seller, buyer: buyer);
+      final own = _untaxedCategory(line, names, seller: seller, buyer: buyer);
       return own.isEmpty ? frozen : own;
     };
   }

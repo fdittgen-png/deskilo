@@ -199,6 +199,7 @@ select is(to_regprocedure('public.vat_return_untaxed_category(jsonb,text)'), nul
 select ok(not has_function_privilege('authenticated', 'public.vat_return_untaxed_category(jsonb,text,text)', 'execute')
   and not has_function_privilege('anon', 'public.vat_return_untaxed_category(jsonb,text,text)', 'execute')
   and not has_function_privilege('authenticated', 'public.vat_return_states_apart(text)', 'execute')
+  and not has_function_privilege('authenticated', 'public.vat_untaxed_kind_names(text)', 'execute')
   and not has_function_privilege('authenticated', 'public.vat_return_parts(uuid,date,date)', 'execute'), 'nobody calls them from outside');
 
 select * from finish();

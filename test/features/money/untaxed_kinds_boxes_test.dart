@@ -307,7 +307,7 @@ void main() {
   });
 
   test('the forms of the other countries tell nothing apart, Canada with them', () {
-    expect([for (final c in ['AT', 'BE', 'CA', 'CH', 'DE', 'ES', 'FR', 'GB', 'IE', 'IT', 'PL', 'RO', 'US']) if (vatFormStatesUntaxedKinds(c)) c], [
+    expect([for (final c in ['AT', 'BE', 'CA', 'CH', 'DE', 'ES', 'FR', 'GB', 'IE', 'IT', 'PL', 'RO', 'US']) if (vatUntaxedKindNamesOf(c) != null) c], [
       'CH',
       'DE',
       'ES',

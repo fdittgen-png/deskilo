@@ -16,7 +16,12 @@ final deUstvaSpec = VatFormSpec(
   country: 'DE',
   name: 'UStVA',
   validFrom: DateTime(2024),
-  untaxedKindsApart: true,
+  untaxedKinds: const VatUntaxedKindNames(
+    goodsOut: vatExportCategory,
+    goodsUnion: vatUnionGoodsCategory,
+    atHome: vatDomesticReverseCategory,
+    zero: vatDomesticZeroCategory,
+  ),
   boxes: [
     VatBoxSpec(
       'Kz 81',

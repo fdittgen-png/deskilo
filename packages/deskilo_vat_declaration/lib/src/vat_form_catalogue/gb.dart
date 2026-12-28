@@ -6,7 +6,7 @@ final gbVat100Spec = VatFormSpec(
   country: 'GB',
   name: 'VAT100 (MTD)',
   validFrom: DateTime(2024),
-  untaxedKindsApart: true,
+  untaxedKinds: const VatUntaxedKindNames(),
   boxes: [
     VatBoxSpec(
       'Box 1',

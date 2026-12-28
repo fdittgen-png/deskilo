@@ -9,7 +9,7 @@ final itLipeSpec = VatFormSpec(
   country: 'IT',
   name: 'Liquidazione periodica IVA (quadro VP)',
   validFrom: DateTime(2024),
-  untaxedKindsApart: true,
+  untaxedKinds: const VatUntaxedKindNames(),
   boxes: [
     // the sales outside the territory that need an invoice (articles 7 to 7-septies) count too, work on buildings abroad with them:
     // instructions of the Comunicazione liquidazioni periodiche IVA, Agenzia delle Entrate

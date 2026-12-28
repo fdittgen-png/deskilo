@@ -60,9 +60,9 @@ final List<VatFormSpec> _vatFormTemplates = [
   itLipeSpec,
 ];
 
-/// Whether the form of [country] has boxes of their own for the kinds of sales without VAT ([VatFormSpec.untaxedKindsApart]).
-bool vatFormStatesUntaxedKinds(String country) =>
-    _vatFormTemplates.any((f) => f.untaxedKindsApart && f.country == country);
+/// What the form of [country] calls the kinds of sales without VAT; null where it does not tell them apart.
+VatUntaxedKindNames? vatUntaxedKindNamesOf(String country) =>
+    _vatFormTemplates.where((f) => f.country == country).map((f) => f.untaxedKinds).nonNulls.firstOrNull;
 
 /// Every form the app fills, oldest layout first per country, as the
 /// installed reference data words and groups them today.

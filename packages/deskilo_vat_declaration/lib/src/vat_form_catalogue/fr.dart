@@ -21,7 +21,7 @@ final frCa3Spec = VatFormSpec(
   country: 'FR',
   name: 'CA3 (3310-CA3-SD)',
   validFrom: DateTime(2024),
-  untaxedKindsApart: true,
+  untaxedKinds: const VatUntaxedKindNames(serviceOut: 'O', goodsUnion: vatUnionGoodsCategory, atHome: vatDomesticReverseCategory),
   boxes: [
     VatBoxSpec(
       'A1',

@@ -29,7 +29,7 @@ final chMwstSpec = VatFormSpec(
   country: 'CH',
   name: 'MWST-Abrechnung (effektive Methode)',
   validFrom: DateTime(2024),
-  untaxedKindsApart: true,
+  untaxedKinds: const VatUntaxedKindNames(serviceOut: 'O'),
   boxes: [
     VatBoxSpec(
       '200',

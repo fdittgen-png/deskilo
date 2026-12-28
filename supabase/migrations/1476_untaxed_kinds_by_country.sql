@@ -26,25 +26,42 @@
 -- Canada stays as it is: its guide RC4022 says two things about line 101 for sales outside Canada.
 -- A return already filed stays as it is, and the next one does not correct it for the new names alone (vat_return_lines).
 
--- Whether the return of a country asks apart for the kinds of sales without VAT; the twin of vatFormStatesUntaxedKinds in the app.
+-- What the return of a country calls the kinds of sales without VAT, no row where it does not tell them apart; the twin of
+-- VatUntaxedKindNames in the app, where the form stands. The names of exported goods, of a service outside the Union, of goods to a business
+-- in another country, of a sale at home the customer owes the VAT for, and of a line that is itself at 0 %.
+create function public.vat_untaxed_kind_names(p_country text)
+returns table (goods_out text, service_out text, goods_union text, at_home text, zero text)
+language sql immutable set search_path = public
+as $fn$
+  select k.goods_out, k.service_out, k.goods_union, k.at_home, k.zero
+    from (values ('ES', 'Z', 'G', 'AE', 'domestic_reverse', 'Z'),
+                 ('DE', 'Z', 'G', 'K',  'domestic_reverse', 'domestic_zero'),
+                 ('FR', 'G', 'O', 'K',  'domestic_reverse', 'Z'),
+                 ('CH', 'G', 'O', 'AE', 'AE',               'Z'),
+                 ('GB', 'G', 'G', 'AE', 'AE',               'Z'),
+                 ('IT', 'G', 'G', 'AE', 'AE',               'Z')) k(country, goods_out, service_out, goods_union, at_home, zero)
+   where k.country = upper(btrim(coalesce(p_country, '')))
+$fn$;
+revoke execute on function public.vat_untaxed_kind_names(text) from public, anon, authenticated;
+
+-- Whether the return of a country tells the kinds of sales without VAT apart; by the same table.
 create or replace function public.vat_return_states_apart(p_country text) returns boolean language sql immutable set search_path = public
 as $fn$
-  select upper(btrim(coalesce(p_country, ''))) in ('CH', 'DE', 'ES', 'FR', 'GB', 'IT')
+  select exists (select 1 from public.vat_untaxed_kind_names(p_country))
 $fn$;
 revoke execute on function public.vat_return_states_apart(text) from public, anon, authenticated;
 
 -- The category in which the return of a business in p_seller_country states a line sold without VAT, '' for a line without one; the twin of
--- VatUntaxedKinds in the app. One row for each country: the names of exported goods, of a service outside the Union, of goods to a business
--- in another country, of a sale at home the customer owes the VAT for, and of a line that is itself at 0 %. Work on a building abroad is O
--- everywhere. Goods without a country of the customer count as sold at home: nothing says that they left. A country without a row, or none,
--- keeps the category of the line. It takes the place of the function that knew the Spanish names alone.
+-- VatUntaxedKinds in the app. Work on a building abroad is O everywhere. Goods without a country of the customer count as sold at home:
+-- nothing says that they left. A country that tells nothing apart, or none, keeps the category of the line. It takes the place of the
+-- function that knew the Spanish names alone.
 drop function public.vat_return_untaxed_category(jsonb, text);
 create function public.vat_return_untaxed_category(p_line jsonb, p_buyer_country text, p_seller_country text default '')
 returns text language sql immutable set search_path = public
 as $fn$
   select case
            when public.invoice_line_abroad(p_line) then 'O'
-           when k.seller is null then x.category
+           when k.zero is null then x.category
            when x.category = 'G' and x.goods then k.goods_out
            when x.category = 'G' then k.service_out
            when x.category = 'AE' and (x.buyer = x.seller or (x.buyer = '' and x.goods)) then k.at_home
@@ -56,13 +73,7 @@ as $fn$
                  upper(btrim(coalesce(p_seller_country, ''))) as seller,
                  coalesce(p_line #>> '{commercial,supply}' = 'goods', false)
                    or coalesce(p_line #>> '{commercial,deposit,for}' = 'goods', false) as goods) x
-    left join (values ('ES', 'Z', 'G', 'AE', 'domestic_reverse', 'Z'),
-                      ('DE', 'Z', 'G', 'K',  'domestic_reverse', 'domestic_zero'),
-                      ('FR', 'G', 'O', 'K',  'domestic_reverse', 'Z'),
-                      ('CH', 'G', 'O', 'AE', 'AE',               'Z'),
-                      ('GB', 'G', 'G', 'AE', 'AE',               'Z'),
-                      ('IT', 'G', 'G', 'AE', 'AE',               'Z')) k(seller, goods_out, service_out, goods_union, at_home, zero)
-      on k.seller = x.seller
+    left join public.vat_untaxed_kind_names(p_seller_country) k on true
 $fn$;
 revoke execute on function public.vat_return_untaxed_category(jsonb, text, text) from public, anon, authenticated;
 
