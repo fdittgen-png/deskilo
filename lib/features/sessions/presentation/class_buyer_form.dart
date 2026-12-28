@@ -67,6 +67,7 @@ class _ClassBuyerFormState extends State<_ClassBuyerForm> {
                 initial: widget.initial,
                 intro: l.classBuyDetailsIntro,
                 saveLabel: l.classBuyConfirm,
+                layout: PersonalInfoLayout.paired,
                 onSave: confirm,
                 extraSection: missing.isEmpty
                     ? null
