@@ -204,6 +204,7 @@ defined,public.client_records,workspace_id member_id,public.members,workspace_id
 defined,public.closure_days,workspace_id,public.workspaces,id,closure_days_workspace_id_fkey,CASCADE,NO ACTION,true
 defined,public.command_request,workspace_id,public.workspaces,id,command_request_workspace_id_fkey,CASCADE,NO ACTION,true
 defined,public.configuration_choice_events,workspace_id,public.workspaces,id,configuration_choice_events_workspace_id_fkey,CASCADE,NO ACTION,true
+defined,public.configuration_row_origins,workspace_id,public.workspaces,id,configuration_row_origins_workspace_id_fkey,CASCADE,NO ACTION,true
 defined,public.conversation_participants,conversation_id,public.conversations,id,conversation_participants_conversation_id_fkey,CASCADE,NO ACTION,true
 defined,public.conversation_participants,member_id,public.members,id,conversation_participants_member_id_fkey,CASCADE,NO ACTION,true
 defined,public.conversations,created_by,public.members,id,conversations_created_by_fkey,CASCADE,NO ACTION,true
