@@ -160,8 +160,7 @@ void main() {
       await tester.tap(way);
       await _settled(tester);
       expect(back.asked, [['mv-1']]);
-      expect(find.textContaining(_en.goodsLineLeft('3', '5')), findsOneWidget);
-      expect(find.textContaining(_en.goodsLineAgain('3')), findsOneWidget);
+      expect(find.text('${_en.goodsLineLeft('3', '5')}\n${_en.goodsLineAgain('3')}'), findsOneWidget, reason: 'each on a line of its own');
       expect(find.byKey(const ValueKey('goods-deliver')), findsOneWidget, reason: 'the 3 can be delivered');
     });
   }

@@ -238,16 +238,17 @@ class GoodsDeliverySection extends ConsumerWidget {
   /// Whether the server says a state of the delivery that this app does not know.
   bool get _stateUnknown => delivery?.state == OrderDeliveryState.unknown;
 
-  /// What is left of [line], and, while something is, that no part of it leaves and which level says so.
+  /// What is left of [line], and, while something is, that no part of it leaves and which level says so; on a line of its
+  /// own how much came back and is sent again.
   String _standing(AppLocalizations l10n, DeliverableLine line) {
     if (line.done) return l10n.goodsLineDone;
-    final open = l10n.goodsLineLeft(line.left.text, line.ordered.text);
-    final left = line.openAgain > ExactQuantity.zero ? '$open · ${l10n.goodsLineAgain(line.openAgain.text)}' : open;
-    return switch (delivery?.line(line.lineId)?.partial) {
+    final left = l10n.goodsLineLeft(line.left.text, line.ordered.text);
+    final standing = switch (delivery?.line(line.lineId)?.partial) {
       final partial? when !partial.allowed =>
         '$left · ${l10n.goodsLineWhole(partialDeliverySourceText(l10n, partial))}',
       _ => left,
     };
+    return line.openAgain > ExactQuantity.zero ? '$standing\n${l10n.goodsLineAgain(line.openAgain.text)}' : standing;
   }
 
   /// Opens the delivery sheet over the lines still to deliver.
