@@ -105,7 +105,9 @@ class _OrderDepositsCardState extends ConsumerState<OrderDepositsCard> {
             if (cancelled && deposits.standing.isNotEmpty)
               Text(l10n.orderDepositsStand, key: const ValueKey('order-deposits-stand')),
             for (final deposit in deposits.standing) _standing(context, format, deposit, credits: cancelled && widget.canIssue),
-            for (final gap in deposits.missing) _gap(context, format, gap),
+            // a payment without its invoice is no part of the invoice above it
+            for (final gap in deposits.missing)
+              Padding(padding: const EdgeInsets.only(top: AppSpacing.md), child: _gap(context, format, gap)),
             if (_refused case final words?)
               Text(
                 words,

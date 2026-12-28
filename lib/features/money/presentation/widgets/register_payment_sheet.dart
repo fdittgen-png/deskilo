@@ -29,6 +29,7 @@ import '../../providers/billing_customer_names.dart' show billingCustomersReadab
 import '../../providers/billing_customer_providers.dart';
 import '../../providers/money_providers.dart';
 import '../customer_name_text.dart';
+import '../payment_method_labels.dart';
 import '../was_member_text.dart';
 
 /// What the sheet holds when Register is pressed; two alike are one payment.
@@ -373,7 +374,7 @@ class _RegisterPaymentSheetState extends ConsumerState<_RegisterPaymentSheet> {
                     key: const ValueKey('register-payment-method'),
                     value: _method,
                     label: l10n.registerPaymentMethod,
-                    items: [for (final m in PaymentMethod.values) (m, m.name)],
+                    items: [for (final m in PaymentMethod.values) (m, paymentMethodLabel(l10n, m))],
                     onChanged: (v) =>
                         setState(() => _method = v ?? PaymentMethod.other),
                   ),

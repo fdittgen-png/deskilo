@@ -165,6 +165,13 @@ void main() {
       expect(_key('register-payment-submit'), findsNothing, reason: 'the form is done');
     });
 
+    testWidgets('names the method of the payment in words', (tester) async {
+      await _open(tester, server);
+      await _openForm(tester);
+      expect(find.text(_en.paymentMethodBankTransfer), findsOneWidget);
+      expect(find.text('bankTransfer'), findsNothing);
+    });
+
     testWidgets('sends no VAT where no deposit invoice is made', (tester) async {
       server.answers['order_payment_deposit_v1'] = (_) => (200, {'state': 'none'});
       await _open(tester, server);
