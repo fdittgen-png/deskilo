@@ -32,14 +32,17 @@ class DemoStockReversals implements StockReversals {
   final DemoStockLedger _ledger;
   final StockReversalBook _book;
 
-  /// Says which movements left on a delivery whose order still takes goods.
-  set mayGoAgain(bool Function(String movementId) says) => _book.mayGoAgain = says;
+  /// Takes from whoever keeps the deliveries what may be sent again: whether the goods of a movement [may], how much [room]
+  /// its buyer left by what it accepted, and which movements go only [together]. What is not given stays as it was.
+  void goodsGoAgain({
+    bool Function(String movementId)? may,
+    ExactQuantity? Function(String movementId)? room,
+    Set<String> Function(String movementId)? together,
+  }) => _book
+    ..mayGoAgain = may ?? _book.mayGoAgain
+    ..againRoom = room ?? _book.againRoom
+    ..againTogether = together ?? _book.againTogether;
 
-  /// Says how much more of a movement may be sent again, where its buyer told what it accepted.
-  set againRoom(ExactQuantity? Function(String movementId) says) => _book.againRoom = says;
-
-  /// Says which movements are sent again only together, because their document names the pieces.
-  set againTogether(Set<String> Function(String movementId) says) => _book.againTogether = says;
   final _answers = Replay<StockReturnResult>();
 
   T _run<T>(String workspaceId, String code, String message, T Function(StockReversalBook book) run) {

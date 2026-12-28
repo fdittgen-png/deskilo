@@ -56,10 +56,7 @@ class DemoGoodsDelivery implements GoodsDeliveryPort {
   void follow(DemoDeliveryStore stock, DemoStockReversals returns) {
     store = stock;
     final going = DemoGoodsGoingAgain(this, stock);
-    returns
-      ..mayGoAgain = going.may
-      ..againRoom = going.room
-      ..againTogether = going.together;
+    returns.goodsGoAgain(may: going.may, room: going.room, together: going.together);
   }
 
   /// Whether an order still takes goods, or why not: its rest is closed, or it is cancelled. Unset, every one does.

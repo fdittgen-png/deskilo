@@ -202,7 +202,7 @@ void main() {
 
       testWidgets('goods of an order are taken back only once it is said whether they are sent again', (tester) async {
         final w = _World();
-        w.reversals.mayGoAgain = (_) => true;
+        w.reversals.goodsGoAgain(may: (_) => true);
         await _open(tester, w, size, movement: 'demo-stock-movement-9');
         await _tapOpen(tester);
         expect(find.text(_en.stockReversalAgainQuestion), findsOneWidget);
@@ -226,8 +226,8 @@ void main() {
 
       testWidgets('what the buyer accepted is not sent again: the form says how much may be, and refuses more', (tester) async {
         final w = _World();
-        w.reversals.mayGoAgain = (_) => true;
-        w.reversals.againRoom = (_) => ExactQuantity.parse('1');
+        w.reversals.goodsGoAgain(may: (_) => true);
+        w.reversals.goodsGoAgain(room: (_) => ExactQuantity.parse('1'));
         await _open(tester, w, size, movement: 'demo-stock-movement-9');
         await _tapOpen(tester);
         final accepted = _en.stockReversalAgainAccepted('1', 'piece');
@@ -244,14 +244,14 @@ void main() {
 
       testWidgets('goods the buyer accepted meanwhile are refused in words, with the number', (tester) async {
         final w = _World();
-        w.reversals.mayGoAgain = (_) => true;
+        w.reversals.goodsGoAgain(may: (_) => true);
         await _open(tester, w, size, movement: 'demo-stock-movement-9');
         await _tapOpen(tester);
         await _choose(tester, 'stock-move-place', 'SHELF-A · Shelf A');
         await tester.ensureVisible(find.byKey(const ValueKey('stock-reversal-again-yes')));
         await _settle(tester);
         await tester.tap(find.byKey(const ValueKey('stock-reversal-again-yes')));
-        w.reversals.againRoom = (_) => ExactQuantity.parse('1');
+        w.reversals.goodsGoAgain(room: (_) => ExactQuantity.parse('1'));
         await tester.tap(find.byKey(const ValueKey('stock-reversal-submit')));
         await _settle(tester);
         expect(find.text(_en.stockReversalAgainAccepted('1', 'piece')), findsOneWidget);
@@ -260,8 +260,8 @@ void main() {
 
       testWidgets('goods the buyer accepted in full are not asked about: the matter is closed', (tester) async {
         final w = _World();
-        w.reversals.mayGoAgain = (_) => true;
-        w.reversals.againRoom = (_) => ExactQuantity.zero;
+        w.reversals.goodsGoAgain(may: (_) => true);
+        w.reversals.goodsGoAgain(room: (_) => ExactQuantity.zero);
         await _open(tester, w, size, movement: 'demo-stock-movement-9');
         await _tapOpen(tester);
         expect(find.text(_en.stockReversalAgainQuestion), findsNothing);
@@ -270,8 +270,8 @@ void main() {
 
       testWidgets('a line with named pieces, accepted in part, is not said to be accepted in full', (tester) async {
         final w = _World(namedPieces: true);
-        w.reversals.mayGoAgain = (_) => true;
-        w.reversals.againRoom = (_) => ExactQuantity.zero;
+        w.reversals.goodsGoAgain(may: (_) => true);
+        w.reversals.goodsGoAgain(room: (_) => ExactQuantity.zero);
         await _open(tester, w, size, movement: 'demo-stock-movement-9');
         await _tapOpen(tester);
         expect(find.text(_en.stockReversalAgainQuestion), findsNothing);
@@ -281,14 +281,14 @@ void main() {
 
       testWidgets('an order closed meanwhile refuses in words, and the goods stay where they are', (tester) async {
         final w = _World();
-        w.reversals.mayGoAgain = (_) => true;
+        w.reversals.goodsGoAgain(may: (_) => true);
         await _open(tester, w, size, movement: 'demo-stock-movement-9');
         await _tapOpen(tester);
         await _choose(tester, 'stock-move-place', 'SHELF-A · Shelf A');
         await tester.ensureVisible(find.byKey(const ValueKey('stock-reversal-again-yes')));
         await _settle(tester);
         await tester.tap(find.byKey(const ValueKey('stock-reversal-again-yes')));
-        w.reversals.mayGoAgain = (_) => false;
+        w.reversals.goodsGoAgain(may: (_) => false);
         await tester.tap(find.byKey(const ValueKey('stock-reversal-submit')));
         await _settle(tester);
         expect(find.text(_en.stockReversalAgainClosed), findsOneWidget);
@@ -297,11 +297,11 @@ void main() {
 
       testWidgets('a return whose goods are sent again is corrected no more once the order is cancelled', (tester) async {
         final w = _World();
-        w.reversals.mayGoAgain = (_) => true;
+        w.reversals.goodsGoAgain(may: (_) => true);
         final back = await w.reversals.makeReturn('ws-1', 'ret-1', StockReturnKind.customer, const [
           (lineId: 'line-1', sourceMovementId: 'demo-stock-movement-9', quantity: '1', locationId: 'demo-place-shelf', note: '', again: true),
         ], 'req-1');
-        w.reversals.mayGoAgain = (_) => false;
+        w.reversals.goodsGoAgain(may: (_) => false);
         await _open(tester, w, size, movement: back.movementIds.single);
         await _tapOpen(tester);
         expect(find.text(_en.stockReversalAgainQuestion), findsNothing, reason: 'a correction is not asked');

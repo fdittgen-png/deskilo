@@ -145,7 +145,7 @@ void main() {
     final first = await a.moved();
     await a.order.delivers({'Desk': 1});
     final second = await a.moved();
-    a.reversals.againTogether = (_) => {first, second};
+    a.reversals.goodsGoAgain(together: (_) => {first, second});
     await expectLater(
       a.back(first, 1, again: true),
       throwsA(isA<PostgrestException>().having((e) => e.code, 'code', DkCode.dkj04)),
