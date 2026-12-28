@@ -21,7 +21,7 @@ begin
     return false;
   end if;
   if p_op = 'INSERT' then return true; end if;
-  if v_arrived > 0 and (v_other_thing or p_new.quantity < v_arrived) then
+  if v_arrived > 0 and (v_other_thing or p_new.quantity < v_arrived - p_old.replaced_quantity) then
     raise exception 'line % was received', p_old.line_no using errcode = 'DKQ19',
       detail = jsonb_build_object('reason', 'received', 'line', p_old.line_no)::text;
   end if;

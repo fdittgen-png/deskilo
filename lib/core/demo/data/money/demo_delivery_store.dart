@@ -8,7 +8,7 @@ import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show ExactQuanti
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
 import '../../../codes/dk_code.dart';
-import '../demo_sold_parts.dart' show DemoSoldGoods;
+import '../demo_sold_parts.dart' show DemoSoldGoods, DemoSoldMovement;
 import '../demo_stock_expiry.dart';
 import '../demo_stock_ids.dart';
 import '../demo_stock_ledger.dart';
@@ -37,19 +37,47 @@ class DemoDeliveryStore {
   /// What left the stock on each line of a delivery, by the delivery.
   final Map<String, Map<String, DemoSoldGoods>> _gone = {};
 
+  /// The delivery and the line the goods of [movementId] left on; null for goods that left otherwise.
+  ({String deliveryId, String lineId, DemoSoldGoods goods})? saleOf(String movementId) {
+    for (final MapEntry(key: delivery, value: lines) in _gone.entries) {
+      for (final MapEntry(key: line, value: goods) in lines.entries) {
+        if (goods.movements.any((m) => m.movementId == movementId)) {
+          return (deliveryId: delivery, lineId: line, goods: goods);
+        }
+      }
+    }
+    return null;
+  }
+
+  /// The movements the goods of [deliveryId] left with.
+  List<String> movementsOf(String deliveryId) => [
+    for (final goods in (_gone[deliveryId] ?? const <String, DemoSoldGoods>{}).values)
+      for (final m in goods.movements) m.movementId,
+  ];
+
+  /// How much of the movement [id] is back to be sent again.
+  ExactQuantity againOfMovement(String id) => _ledger.againOf(id);
+
+  /// How much of each of the [lines] of the delivery [deliveryId] came back to be sent again, in the line's unit.
+  Map<String, ExactQuantity> againOf(String deliveryId, Map<String, ExactQuantity> lines) => {
+    for (final MapEntry(key: line, value: goods) in (_gone[deliveryId] ?? const <String, DemoSoldGoods>{}).entries)
+      if (lines[line] case final left?)
+        if (_partOf(goods, left, (m) => _ledger.againOf(m.movementId)) case final again when !again.isZero) line: again,
+  };
+
   /// How much of each of the [lines] of the delivery [deliveryId] came back since, in the line's unit: a line made of
   /// several items came back as far as each of them did. A line that moved nothing has nothing to bring back.
   Map<String, ExactQuantity> backOf(String deliveryId, Map<String, ExactQuantity> lines) => {
     for (final MapEntry(key: line, value: goods) in (_gone[deliveryId] ?? const <String, DemoSoldGoods>{}).entries)
-      if (lines[line] case final left?) line: _backOf(goods, left),
+      if (lines[line] case final left?) line: _partOf(goods, left, (m) => m.back + _ledger.reversedOf(m.movementId)),
   };
 
-  /// The part of [left], the quantity of one line, that came back of its [goods].
-  ExactQuantity _backOf(DemoSoldGoods goods, ExactQuantity left) {
+  /// The part of [left], the quantity of one line, that is back of its [goods], as [backOf] says of each movement.
+  ExactQuantity _partOf(DemoSoldGoods goods, ExactQuantity left, ExactQuantity Function(DemoSoldMovement m) backOf) {
     final items = <(String, String?), (ExactQuantity, ExactQuantity)>{};
     for (final m in goods.movements) {
       final (gone, back) = items[(m.itemId, m.variantId)] ?? (ExactQuantity.zero, ExactQuantity.zero);
-      items[(m.itemId, m.variantId)] = (gone + m.quantity, back + m.back + _ledger.reversedOf(m.movementId));
+      items[(m.itemId, m.variantId)] = (gone + m.quantity, back + backOf(m));
     }
     ExactQuantity? least;
     for (final (gone, back) in items.values) {

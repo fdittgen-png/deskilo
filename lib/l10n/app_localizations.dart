@@ -38509,6 +38509,24 @@ abstract class AppLocalizations {
   /// **'DesKilo could not check whether these goods can be invoiced.'**
   String get goodsAbroadUnread;
 
+  /// The button beside a delivery of an order that takes goods of it back.
+  ///
+  /// In en, this message translates to:
+  /// **'Take goods back'**
+  String get goodsBackAction;
+
+  /// Said when nothing of the delivery is with the customer any more.
+  ///
+  /// In en, this message translates to:
+  /// **'Everything of this delivery is already back.'**
+  String get goodsBackNothing;
+
+  /// Asked when a delivery held several items and one of them comes back.
+  ///
+  /// In en, this message translates to:
+  /// **'Which goods come back?'**
+  String get goodsBackWhich;
+
   /// #4561 the goods delivery of an invoice or a quote
   ///
   /// In en, this message translates to:
@@ -38988,6 +39006,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{date}: {count, plural, one{1 line} other{{count} lines}}'**
   String goodsDeliveryRow(String date, int count);
+
+  /// After what is left to deliver of a line: how much of it came back from the customer and is sent again. {quantity} arrives formatted.
+  ///
+  /// In en, this message translates to:
+  /// **'{quantity} came back and are sent again'**
+  String goodsLineAgain(String quantity);
 
   /// #4561 the goods delivery of an invoice or a quote
   ///
@@ -61899,6 +61923,12 @@ abstract class AppLocalizations {
   /// **'Cancel the order'**
   String get orderCancelAction;
 
+  /// Said when a sales order is cancelled whose linked customer has its own order complete or closed.
+  ///
+  /// In en, this message translates to:
+  /// **'Your customer\'s own order is already complete or closed, so this order can no longer be cancelled.'**
+  String get orderCancelBuyerDone;
+
   /// sales orders: the orders list, editor and page (#4623)
   ///
   /// In en, this message translates to:
@@ -72561,6 +72591,96 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Who paid?'**
   String get purchaseEntryWhoPaid;
+
+  /// Refusal: the goods sent in place of the rejected ones already arrived.
+  ///
+  /// In en, this message translates to:
+  /// **'Others already arrived in their place, so this can no longer be taken back.'**
+  String get purchaseGoodsAgainCame;
+
+  /// On a purchase order: rejected goods that do not come again. {quantity} arrives formatted with its unit: 3 pieces.
+  ///
+  /// In en, this message translates to:
+  /// **'Rejected and closed: {quantity} of {item}'**
+  String purchaseGoodsAgainClosedLine(String quantity, String item);
+
+  /// A line of a purchase order, below the rejected quantity: how much of it the supplier sends again. {quantity} arrives formatted with its unit: 3 pieces.
+  ///
+  /// In en, this message translates to:
+  /// **'{quantity} come again'**
+  String purchaseGoodsAgainCount(String quantity);
+
+  /// Recording a delivery of an order shared with a linked supplier, below a rejected quantity. {supplier} is the supplier's name.
+  ///
+  /// In en, this message translates to:
+  /// **'{supplier} says whether these goods are sent again.'**
+  String purchaseGoodsAgainLinked(String supplier);
+
+  /// Said when a delivery with rejected goods is sent off without an answer.
+  ///
+  /// In en, this message translates to:
+  /// **'Please say what happens with the rejected goods.'**
+  String get purchaseGoodsAgainMissing;
+
+  /// Below the second answer.
+  ///
+  /// In en, this message translates to:
+  /// **'They are not open on the order. If they were billed, the supplier owes you a credit note.'**
+  String get purchaseGoodsAgainNoHint;
+
+  /// Button on a purchase order: rejected goods that counted as closed are sent again.
+  ///
+  /// In en, this message translates to:
+  /// **'They are sent again after all'**
+  String get purchaseGoodsAgainOpen;
+
+  /// On a purchase order: rejected goods that come again. {quantity} arrives formatted with its unit: 3 pieces.
+  ///
+  /// In en, this message translates to:
+  /// **'Rejected and sent again: {quantity} of {item}'**
+  String purchaseGoodsAgainOpenLine(String quantity, String item);
+
+  /// Recording a delivery, below a rejected quantity: heads the two answers.
+  ///
+  /// In en, this message translates to:
+  /// **'What happens with the rejected goods?'**
+  String get purchaseGoodsAgainQuestion;
+
+  /// Button on a purchase order: rejected goods that were to be sent again are closed.
+  ///
+  /// In en, this message translates to:
+  /// **'They do not come any more'**
+  String get purchaseGoodsAgainStop;
+
+  /// Button that closes the rejected goods, beside Cancel on one line of a phone: keep it short.
+  ///
+  /// In en, this message translates to:
+  /// **'Close the matter'**
+  String get purchaseGoodsAgainStopConfirm;
+
+  /// The question before rejected goods are closed. {quantity} arrives formatted with its unit: 3 pieces.
+  ///
+  /// In en, this message translates to:
+  /// **'{quantity} of {item} are then no longer open on the order. If they were billed, the supplier owes you a credit note.'**
+  String purchaseGoodsAgainStopText(String quantity, String item);
+
+  /// Title of the question before rejected goods are closed.
+  ///
+  /// In en, this message translates to:
+  /// **'Do these goods not come any more?'**
+  String get purchaseGoodsAgainStopTitle;
+
+  /// First answer to what happens with rejected goods.
+  ///
+  /// In en, this message translates to:
+  /// **'The supplier sends them again'**
+  String get purchaseGoodsAgainYes;
+
+  /// Below the first answer.
+  ///
+  /// In en, this message translates to:
+  /// **'The quantity is open again on the order.'**
+  String get purchaseGoodsAgainYesHint;
 
   /// #2573 link a received e-invoice to a purchase document
   ///
@@ -104806,6 +104926,90 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Choose a supplier.'**
   String get stockRequiredSupplier;
+
+  /// The form in which goods a customer returned are taken back: the buyer told how much it accepted, and only what it refused can be sent again. quantity arrives formatted.
+  ///
+  /// In en, this message translates to:
+  /// **'Your customer accepted the rest: at most {quantity} {unit} can be sent again. If you take more back, do it in a return of its own with “The matter is closed”.'**
+  String stockReversalAgainAccepted(String quantity, String unit);
+
+  /// The form in which goods a customer returned are taken back: the buyer accepted all that is left, so nobody is asked whether the goods are sent again.
+  ///
+  /// In en, this message translates to:
+  /// **'Your customer accepted these goods. They are not sent again: the matter is closed. Credit them if they were invoiced.'**
+  String get stockReversalAgainAllAccepted;
+
+  /// The form in which goods a customer returned are taken back: refused, because the order was closed or cancelled meanwhile.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing more is delivered on this order: its rest is closed, or it was cancelled. Choose “The matter is closed”.'**
+  String get stockReversalAgainClosed;
+
+  /// The form in which goods a customer returned are taken back: what was answered, beside a return in the list of returns.
+  ///
+  /// In en, this message translates to:
+  /// **'Sent again'**
+  String get stockReversalAgainEntryYes;
+
+  /// The form in which goods a customer returned are taken back: said when it is sent off without an answer.
+  ///
+  /// In en, this message translates to:
+  /// **'Please say what happens with these goods.'**
+  String get stockReversalAgainMissing;
+
+  /// The form in which goods a customer returned are taken back: the second answer, nothing more comes for these goods.
+  ///
+  /// In en, this message translates to:
+  /// **'The matter is closed'**
+  String get stockReversalAgainNo;
+
+  /// The form in which goods a customer returned are taken back: refused, because the goods left without a delivery.
+  ///
+  /// In en, this message translates to:
+  /// **'These goods did not leave on a delivery of an order, so they cannot be sent again. Choose “The matter is closed”.'**
+  String get stockReversalAgainNoDelivery;
+
+  /// The form in which goods a customer returned are taken back: below the second answer.
+  ///
+  /// In en, this message translates to:
+  /// **'They are not open again on the order. Credit them with a credit note if they were invoiced.'**
+  String get stockReversalAgainNoHint;
+
+  /// The form in which goods a customer returned are taken back: refused, when a return whose goods are sent again is corrected after its order was closed or cancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'The order of these goods is closed or cancelled, so this return can no longer be corrected.'**
+  String get stockReversalAgainNotCorrected;
+
+  /// The form in which goods a customer returned are taken back: the question over the two answers.
+  ///
+  /// In en, this message translates to:
+  /// **'What happens with these goods?'**
+  String get stockReversalAgainQuestion;
+
+  /// The form in which goods a customer returned are taken back: said at the answers when only a part of a line comes back whose pieces the order names.
+  ///
+  /// In en, this message translates to:
+  /// **'The order names the pieces of this line: only the whole line can be sent again, not a part of it.'**
+  String get stockReversalAgainWhole;
+
+  /// The form in which goods a customer returned are taken back: a line whose pieces the order names, of which the customer accepted some.
+  ///
+  /// In en, this message translates to:
+  /// **'This line is delivered whole only, and at least a part of it was accepted: it cannot be sent again.'**
+  String get stockReversalAgainWholeAccepted;
+
+  /// The form in which goods a customer returned are taken back: the first answer, the supplier sends such goods again on the same order.
+  ///
+  /// In en, this message translates to:
+  /// **'They are sent again'**
+  String get stockReversalAgainYes;
+
+  /// The form in which goods a customer returned are taken back: below the first answer.
+  ///
+  /// In en, this message translates to:
+  /// **'The quantity is open again on the order. No credit note is needed.'**
+  String get stockReversalAgainYesHint;
 
   /// #4172 stock returns and counts screens
   ///

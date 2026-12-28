@@ -4,6 +4,9 @@
 // left of it, the deliveries made so far, and Deliver, which opens the sheet (goods_delivery_sheet.dart).
 // What is left is the domain's rule (goods_delivery.dart); whether a line of an order may leave in parts is the server's
 // word (order_delivery.dart).
+import 'dart:async' show unawaited;
+
+import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show ExactQuantity;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -12,6 +15,7 @@ import '../../../core/help/help_dot.dart';
 import '../../../core/i18n/app_format.dart';
 import '../../../core/i18n/format_controller.dart';
 import '../../../core/l10n/context_l10n.dart';
+import '../../../core/realtime/saved_to.dart';
 import '../../../core/state/settled_value.dart';
 import '../../../core/trace/refusal_text.dart';
 import '../../../core/ui/async_read_body.dart' show ReadFailureBanner;
@@ -24,6 +28,7 @@ import 'delivered_goods_words.dart';
 import 'delivered_unit_codes.dart';
 import 'delivery_note_print.dart';
 import 'delivery_tracking_sheet.dart';
+import 'goods_back_seam.dart';
 import 'goods_delivery_row.dart';
 import 'goods_delivery_sheet.dart';
 import 'orders/partial_delivery_field.dart' show partialDeliverySourceText;
@@ -178,7 +183,20 @@ class GoodsDeliverySection extends ConsumerWidget {
           key: ValueKey('goods-delivery-${d.id}'),
           delivery: d,
           tracked: _trackedOf(context, l10n, facts.value, d.id),
-          below: deliveredUnitCodes(facts.value, d.id, lines),
+          below: [
+            ...deliveredUnitCodes(facts.value, d.id, lines),
+            if (d.movements.isNotEmpty)
+              if (ref.watch(goodsBackSeamProvider) case final seam? when seam.offered(ref))
+                Align(
+                  alignment: AlignmentDirectional.centerStart,
+                  child: TextButton.icon(
+                    key: ValueKey('goods-delivery-back-${d.id}'),
+                    icon: const Icon(Icons.assignment_return_outlined),
+                    label: Text(l10n.goodsBackAction),
+                    onPressed: () => _takeBack(context, ref, seam, d),
+                  ),
+                ),
+          ],
           focusNode: rows?.nodeOf(d.id),
           onTrack: canTrack ? () => _track(context, d) : null,
           // #4561 C3 — the note that goes with these goods
@@ -220,15 +238,17 @@ class GoodsDeliverySection extends ConsumerWidget {
   /// Whether the server says a state of the delivery that this app does not know.
   bool get _stateUnknown => delivery?.state == OrderDeliveryState.unknown;
 
-  /// What is left of [line], and, while something is, that no part of it leaves and which level says so.
+  /// What is left of [line], and, while something is, that no part of it leaves and which level says so; on a line of its
+  /// own how much came back and is sent again.
   String _standing(AppLocalizations l10n, DeliverableLine line) {
     if (line.done) return l10n.goodsLineDone;
     final left = l10n.goodsLineLeft(line.left.text, line.ordered.text);
-    return switch (delivery?.line(line.lineId)?.partial) {
+    final standing = switch (delivery?.line(line.lineId)?.partial) {
       final partial? when !partial.allowed =>
         '$left · ${l10n.goodsLineWhole(partialDeliverySourceText(l10n, partial))}',
       _ => left,
     };
+    return line.openAgain > ExactQuantity.zero ? '$standing\n${l10n.goodsLineAgain(line.openAgain.text)}' : standing;
   }
 
   /// Opens the delivery sheet over the lines still to deliver.
@@ -243,6 +263,12 @@ class GoodsDeliverySection extends ConsumerWidget {
       delivery: delivery,
       destinations: destinations,
     );
+  }
+
+  /// Takes goods of [made] back; what is open is read again once some came back.
+  Future<void> _takeBack(BuildContext context, WidgetRef ref, GoodsBackSeam seam, GoodsDelivery made) async {
+    if (!await seam.takeBack(context, ref, workspaceId: workspaceId, movementIds: made.movements) || !context.mounted) return;
+    unawaited(savedTo(ref, const ['goods_deliveries', 'stock_movements']));
   }
 
   /// Opens the sheet that says who carries [made] and its code.

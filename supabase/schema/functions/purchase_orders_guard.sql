@@ -10,13 +10,15 @@ begin
      or new.year is distinct from old.year or new.number is distinct from old.number then
     raise exception 'a purchase order keeps its space and its number';
   end if;
-  if old.state in ('received', 'cancelled') then
+  if old.state = 'cancelled' or old.state = 'received' and not (new.state = 'partly_received'
+       and exists (select 1 from public.purchase_order_lines l where l.order_id = old.id and l.replaced_quantity > 0)) then
     raise exception 'a % purchase order is final', old.state;
   end if;
   if new.state is distinct from old.state and not (
        (old.state = 'draft' and new.state in ('sent', 'cancelled'))
     or (old.state = 'sent' and new.state in ('partly_received', 'received', 'cancelled'))
-    or (old.state = 'partly_received' and new.state in ('received', 'cancelled'))) then
+    or (old.state = 'partly_received' and new.state in ('received', 'cancelled'))
+    or (old.state = 'received' and new.state = 'partly_received')) then
     raise exception 'a purchase order does not go from % to %', old.state, new.state;
   end if;
   if old.state <> 'draft' and (

@@ -187,7 +187,7 @@ class StockScenarioWorld {
       case 'return':
         final [kind, source] = s.arg.split(':');
         book.makeReturn('return-${s.id}', StockReturnKind.values.byName(kind), [
-          (lineId: 'line-${s.id}', sourceMovementId: _first[source]!, quantity: t[0], locationId: t.length > 1 ? t[1] : null, note: ''),
+          (lineId: 'line-${s.id}', sourceMovementId: _first[source]!, quantity: t[0], locationId: t.length > 1 ? t[1] : null, note: '', again: null),
         ]);
       case 'count':
         book.recordCount((countId: 'count-${s.id}', itemId: t[0], locationId: t[1], observed: t[2], requestId: s.id, variantId: null, lotId: null, reason: '', reasonCode: null),

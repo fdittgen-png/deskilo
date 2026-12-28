@@ -105,6 +105,26 @@ class SupabasePurchaseOrderRepository implements PurchaseOrderRepository {
   );
 
   @override
+  Future<PurchaseOrder> goodsAgain(
+    String workspaceId,
+    String orderId,
+    int lineNo,
+    ExactQuantity quantity,
+    String requestId,
+  ) async => _order(
+    await _client.rpc<Object?>(
+      'purchase_order_goods_again_v1',
+      params: {
+        'p_workspace_id': workspaceId,
+        'p_order_id': orderId,
+        'p_line_no': lineNo,
+        'p_quantity': quantity.text,
+        'p_request_id': requestId,
+      },
+    ),
+  );
+
+  @override
   Future<List<PurchaseOrderSend>> fetchSends(String workspaceId) async {
     final rows = await fetchAllPages(table: 'purchase_order_sends', build: () => _client.from('purchase_order_sends')
         .select()

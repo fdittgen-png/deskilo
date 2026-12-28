@@ -11,6 +11,7 @@ import '../../../../core/state/keeps_shown_people.dart';
 import '../../../../core/state/settled_value.dart';
 import '../../domain/purchase.dart';
 import '../../domain/purchase_order.dart';
+import '../../domain/purchase_order_receipt.dart';
 import '../../providers/purchase_order_providers.dart';
 import '../../providers/purchase_providers.dart';
 import 'purchases_sheet.dart' show showPurchaseDetail;
@@ -32,15 +33,15 @@ class PurchaseOrderCreditAction extends ConsumerWidget {
   final PurchaseOrder order;
   final String workspaceId;
 
-  /// Whether goods of [order] were rejected at all.
-  static bool rejected(PurchaseOrder order) => order.lines.any((l) => l.rejectedQuantity > ExactQuantity.zero);
+  /// Whether goods of [order] were refused and do not come again: only those are credited.
+  static bool rejected(PurchaseOrder order) => order.lines.any((l) => l.refusedForGood > ExactQuantity.zero);
 
   /// The first approved bill of [of] that charges more of a rejected line than was accepted, credit notes taken off.
   static ({String billId, BillComparison match})? _overcharged(OrderBills of, UnitStep? step) {
     for (final b in of.bills) {
       if (!b.approved || b.credit || b.withdrawn) continue;
       final match = compareBill(of: of, billCurrency: of.order.currency, proposed: b.lines, billId: b.id, unitStep: step);
-      if (match.lines.any((l) => l.line.rejectedQuantity > ExactQuantity.zero && !l.unmatched.isZero)) {
+      if (match.lines.any((l) => l.line.refusedForGood > ExactQuantity.zero && l.unmatched > l.line.stillComesAgain)) {
         return (billId: b.id, match: match);
       }
     }

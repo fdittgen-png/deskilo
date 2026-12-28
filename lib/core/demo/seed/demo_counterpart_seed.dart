@@ -221,11 +221,15 @@ class _DemoCounterparts {
       ..onChanged = (workspaceId, id, reason) {
         return _shared.changed(workspaceId, CounterpartKind.salesOrder, id, reason);
       }
+      ..buyerDone = _shared.buyerDone
+      ..buyerTold = _shared.buyerAccepted
       ..onShipped = _shared.shipped;
     _fixture.stores.at(_key(row.buyer)).orders
       ..onEnded = (workspaceId, id, reason) {
         return _shared.changed(workspaceId, CounterpartKind.purchaseOrder, id, reason);
       }
+      ..supplierSays = _shared.supplierSays
+      ..onBooked = _shared.arrived
       ..onSent = _shared.shipped;
     for (final id in [row.seller, row.buyer]) {
       _fixture.space(_key(id)).workspaces.onFlags = _shared.shipped;

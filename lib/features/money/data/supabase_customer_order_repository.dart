@@ -17,6 +17,12 @@ import 'order_refusals.dart';
 import 'refusal_facts.dart';
 import 'supabase_standalone_invoice_commands.dart' show setDocumentPaymentTermsRpc;
 
+/// The detail of the refusal to cancel an order whose linked buyer has its own complete or closed.
+const _buyerDone = 'buyer_done';
+
+/// What a refusal for the state of an order says, by its [details].
+OrderRefusalKind _stateRefusal(String? details) => details == _buyerDone ? OrderRefusalKind.buyerDone : OrderRefusalKind.state;
+
 class SupabaseCustomerOrderRepository implements CustomerOrderRepository {
   const SupabaseCustomerOrderRepository(this._client);
 
@@ -375,7 +381,7 @@ class SupabaseCustomerOrderRepository implements CustomerOrderRepository {
       final kind = switch (failure.code) {
         DkCode.dkq02 => OrderRefusalKind.stale,
         DkCode.dkq08 => OrderRefusalKind.needsReview,
-        DkCode.dkq01 || DkCode.dkq03 || DkCode.dkq05 => OrderRefusalKind.state,
+        DkCode.dkq01 || DkCode.dkq03 || DkCode.dkq05 => _stateRefusal(failure.details),
         DkCode.dkq06 || DkCode.dki01 || DkCode.dkq17 => OrderRefusalKind.incomplete,
         // the customer met once that the order makes needs a name or a company, as every customer does
         DkCode.dku03 => OrderRefusalKind.incomplete,

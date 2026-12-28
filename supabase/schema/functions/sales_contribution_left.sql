@@ -14,12 +14,18 @@ AS $function$
     union select 'invoice', i.invoice_id from public.customer_order_invoicings i
      where i.workspace_id = p_workspace_id and i.order_id = p_order_id
   ), moved as (
-    select gl.line_id::text as line_id, m.quantity, m.lot_id, m.composition_id, c.kind, c.id, gl.id as part, gl.quantity as sold
+    select gl.line_id::text as line_id,
+           case when a.again = 0 then m.quantity
+                when m.composition_id is not null then m.quantity * (1 - a.again / gl.quantity)
+                else round(m.quantity - public.goods_movement_again(m.workspace_id, m.id) * a.again * sum(m.quantity) over (partition by gl.id)
+                       / (gl.quantity * nullif(sum(public.goods_movement_again(m.workspace_id, m.id)) over (partition by gl.id), 0)), 6) end as quantity,
+           m.lot_id, m.composition_id, c.kind, c.id, gl.id as part, gl.quantity - a.again as sold
       from chain c
       join public.goods_deliveries d on d.workspace_id = p_workspace_id and d.source_kind = c.kind and d.source_id = c.id
       join public.goods_delivery_lines gl on gl.workspace_id = d.workspace_id and gl.delivery_id = d.id
       join public.goods_delivery_movements gm on gm.workspace_id = gl.workspace_id and gm.delivery_line_id = gl.id
       join public.stock_movements m on m.id = gm.movement_id
+     cross join lateral (select public.goods_delivery_line_again(gl) as again) a
     union all
     select m.invoice_line_id::text, m.quantity, m.lot_id, m.composition_id, c.kind, c.id, null::uuid, null::numeric
       from chain c

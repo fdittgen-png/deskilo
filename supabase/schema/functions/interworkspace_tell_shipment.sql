@@ -51,7 +51,8 @@ begin
       join public.workspaces w on w.id = g.workspace_id
      order by g.delivered_at, g.id loop
     select coalesce(jsonb_agg(jsonb_strip_nulls(jsonb_build_object('line', v_pairs ->> gl.line_id::text, 'quantity', trim_scale(gl.quantity)::text,
-             'taken_back', trim_scale(nullif(public.goods_delivery_line_back(gl), 0))::text)) order by gl.line_id) filter (where v_pairs ? gl.line_id::text), '[]'),
+             'taken_back', trim_scale(nullif(public.goods_delivery_line_back(gl), 0))::text,
+             'again', trim_scale(nullif(public.goods_delivery_line_again(gl), 0))::text)) order by gl.line_id) filter (where v_pairs ? gl.line_id::text), '[]'),
            count(*) filter (where not v_pairs ? gl.line_id::text) into v_lines, v_left
       from public.goods_delivery_lines gl where gl.workspace_id = d.workspace_id and gl.delivery_id = d.id;
     insert into public.interworkspace_deliveries as t (workspace_id, order_id, delivery_id, number, delivered_on, lines, left_out, carrier_name, tracking_code)
@@ -62,5 +63,6 @@ begin
      where (t.delivered_on, t.lines, t.left_out, t.carrier_name, t.tracking_code)
        is distinct from (excluded.delivered_on, excluded.lines, excluded.left_out, excluded.carrier_name, excluded.tracking_code);
   end loop;
+  perform public.interworkspace_replaced_settle(o);
 end;
 $function$

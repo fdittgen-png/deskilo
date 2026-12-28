@@ -35,6 +35,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../helpers/screens/purchase_orders_app.dart';
+import '../../ux/experience_guards.dart' show loadRealFonts;
 
 final _en = AppLocalizationsEn();
 final _today = DateTime(2026, 11, 4);
@@ -177,6 +178,7 @@ void main() {
 
   for (final (name, size) in [('phone', const Size(390, 844)), ('tablet', const Size(768, 1024))]) {
     testWidgets('on a $name, 20 arrived and 5 rejected sends 15 accepted and 5 rejected, once the reason is said', (tester) async {
+      await loadRealFonts(); // the two fields stand side by side where their names are whole
       final w = await _world(twenty);
       await _openForm(tester, w, size: size);
       expect(find.text(_en.stockPutAwayUsual('one', 'MAIN', 'order')), findsOneWidget);
@@ -201,10 +203,14 @@ void main() {
       expect(w.repo.receipts, isEmpty, reason: 'nothing is recorded without the reason');
       await tester.enterText(find.byKey(const ValueKey('purchase-order-receive-reason-1')), 'Torn bags');
       await _tap(tester, 'purchase-order-receive-confirm');
+      expect(w.repo.receipts, isEmpty, reason: 'nor before it is said whether others come for them');
+      await _tap(tester, 'purchase-order-receive-again-yes-1');
+      await _tap(tester, 'purchase-order-receive-confirm');
 
       final receipt = w.repo.receipts.single;
       expect(receipt.lines, {1: ExactQuantity.parse('15')});
-      expect(receipt.rejected, {1: ReceiptRejection(quantity: ExactQuantity.parse('5'), reason: 'Torn bags')});
+      expect(receipt.rejected, {1: ReceiptRejection(quantity: ExactQuantity.parse('5'), reason: 'Torn bags', again: true)});
+      expect(w.repo.orders.single.lines.single.replacedQuantity, ExactQuantity.parse('5'), reason: 'with the put-away in one act');
       expect(tester.takeException(), isNull, reason: 'nothing overflows');
     });
   }

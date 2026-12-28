@@ -23,13 +23,17 @@ begin
       'movement_id', m.id, 'item_id', m.item_id, 'variant_id', m.variant_id, 'lot_id', m.lot_id,
       'reason', m.reason, 'quantity', m.quantity::text,
       'reversed', coalesce(r.total, 0)::text, 'remaining', (m.quantity - coalesce(r.total, 0))::text,
+      'may_go_again', coalesce(g.most > 0, g.may), 'again_most', trim_scale(g.most)::text,
+      'again_whole', public.goods_again_whole(p_workspace_id, m.id),
       'reversals', coalesce(r.list, '[]'::jsonb)) order by m.id)
       from public.stock_movements m
       left join lateral (
         select sum(x.quantity) as total,
                jsonb_agg(jsonb_build_object('return_id', x.return_id, 'return_line_id', x.return_line_id,
-                 'kind', x.kind, 'quantity', x.quantity::text, 'movement_id', x.movement_id) order by x.created_datetime, x.id) as list
+                 'kind', x.kind, 'quantity', x.quantity::text, 'movement_id', x.movement_id, 'again', x.goods_again) order by x.created_datetime, x.id) as list
           from public.stock_reversals x where x.workspace_id = m.workspace_id and x.source_movement_id = m.id) r on true
+      left join lateral (select y.may, case when y.may then greatest(least(m.quantity - coalesce(r.total, 0), public.goods_again_room(p_workspace_id, m.id)), 0) end as most
+        from (select m.quantity > coalesce(r.total, 0) and public.goods_may_go_again(p_workspace_id, m.id) as may) y) g on true
      where m.workspace_id = p_workspace_id and m.id = any (p_movement_ids)
   ), '[]'::jsonb);
 end;

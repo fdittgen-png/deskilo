@@ -3261,6 +3261,8 @@ La mercancía de un pedido ha llegado y quiere anotar lo que llegó y tenerlo en
 - Cuando se ha aceptado mercancía y ninguna factura nombra el pedido, **Registrar la factura del proveedor** abre la factura con el proveedor y el pedido elegidos.
 - Una factura registrada para el pedido figura en su página con su número, su estado y su importe, igual que un abono. Tóquela para abrirla; **Atrás** vuelve al pedido. Una factura retirada no se nombra.
 - ¿El proveedor facturó mercancía rechazada? Una vez aprobada esa factura, el pedido muestra **Registrar el abono**: véase [Registrar el abono de un proveedor](#registrar-el-abono-de-un-proveedor).
+- **Qué ocurre con los artículos que rechaza.** Si el pedido no está vinculado, el formulario pregunta **¿Qué ocurre con los artículos rechazados?** Elija **El proveedor los envía de nuevo**: esa cantidad vuelve a estar abierta en el pedido y la recibe más tarde como cualquier otra entrega. O elija **El asunto queda cerrado**. Puede cambiar su respuesta en la página del pedido: **Al final se envían de nuevo** o **Ya no llegan**. Si el pedido está vinculado, el formulario no pregunta nada: su proveedor dice si los artículos se envían de nuevo y su pedido lo muestra.
+- Por los artículos que se envían de nuevo no hay una segunda factura ni una factura rectificativa. Por los que ya no llegan, el proveedor le debe una factura rectificativa si se facturaron.
 
 **Véase también:** [Una factura de proveedor, del registro a la aprobación](#una-factura-de-proveedor-del-registro-a-la-aprobación)
 
@@ -4227,6 +4229,18 @@ Un pedido confirmado nunca cambia. En **Correcciones**, **Modificar** abre otra 
 
 **Otro día, otro lugar, lotes y piezas.** Toque **Cambiar el día o el lugar** para registrar en **Entregado el** una entrega de un día anterior, nunca antes de confirmarse el pedido, o para elegir otro lugar en **Desde**. Si todo está en un solo lugar, el botón dice **Cambiar el día**. Si los bienes están en un solo lugar distinto, el formulario lo propone; si están en varios y no en el habitual, se lo pregunta. Para los bienes que se llevan por lote o pieza por pieza, use **Escanee o escriba un lote o una pieza**: cada código va a su línea. Un lote puede quedar sin indicar, entonces sale primero el que caduca antes; cada pieza debe indicarse. Si se rechaza un código, el formulario dice por qué y conserva lo que usted escaneó. Para indicarlos hace falta el derecho a ver las existencias. **Entregar todo y facturar** se detiene en esas piezas, abre este formulario y sigue después con la factura. Cuando todo está entregado, la factura propone el día de la última entrega como **Fecha de la prestación**; puede cambiarlo.
 
+**Recoger artículos devueltos.** ¿Su cliente rechazó una parte? Toque **Recoger artículos devueltos** junto a la entrega, escriba cuánto ha vuelto y responda a **¿Qué ocurre con estos artículos?** No hay nada elegido de antemano.
+
+- **Se envían de nuevo:** la cantidad vuelve a estar abierta en el pedido, y también en el de su cliente si los dos están vinculados. La entrega como siempre. La factura queda como está: ni factura rectificativa ni segunda factura.
+- **El asunto queda cerrado:** los artículos no vuelven a estar abiertos. Si se facturaron, abónelos con una factura rectificativa.
+
+*Ejemplo:* entrega 8 bolsas, su cliente acepta 5 y rechaza 3. Recoja las 3 y elija **Se envían de nuevo**: los dos pedidos muestran 3 abiertas. Entregue las 3 bolsas buenas. Al final hay 8 entregadas, 8 aceptadas y 8 facturadas.
+
+- Lo que un cliente vinculado aceptó no se envía de nuevo. Si lo recoge, cierre el asunto y abónelo.
+- Si el pedido nombra las piezas de una línea, solo se puede enviar de nuevo la línea entera.
+- Si todo lo que entregó ha vuelto para enviarse de nuevo, todavía puede anular el pedido. Si el pedido vinculado de su cliente ya está completo o cerrado, no es posible.
+- Una vez cerrado o anulado el pedido, la devolución ya no se puede corregir.
+
 **Todo de una vez.** Cuando todos los artículos de un presupuesto aceptado o de un pedido confirmado están en el lugar desde el que usted vende, el botón relleno es **Entregar todo y facturar**, con los pasos sueltos al lado o en **Más**. Su hoja dice lo que se hará, por ejemplo **Pedido, entrega de 3 líneas hoy desde MAIN, factura 3.736,80 € IVA incl.**; pulse allí el botón, o elija **Algo es distinto** para volver a los pasos sueltos. El pedido, la entrega y la factura conservan cada uno su número y su lugar en el historial, y enviar la factura sigue siendo un paso aparte. Si un paso no sale adelante, los anteriores se mantienen: la hoja dice qué falta y por qué, y su botón hace el resto, nunca nada dos veces. Si la factura diera otro importe que el indicado, no se factura nada y se abre su revisión. El botón no se ofrece cuando hay poca existencia, cuando hay artículos solicitados para un día posterior o van a varias direcciones, cuando el pedido tiene un anticipo, en un pedido de devolución, cuando una línea de artículos no nombra ninguno o está en otra unidad que la de su almacén, ni cuando usted no puede ver las existencias.
 
 **Modificar lo enviado o confirmado.** En **Más**, **Modificar** abre el editor en la revisión siguiente, una copia de la última. Hasta que esa revisión salga, la página dice que es un borrador y qué revisión tiene el cliente o está vigente, y conserva el total de esta, por ejemplo **Revisión 1: 240,00 € IVA incluido** (sin las últimas palabras cuando no lleva IVA). El botón relleno es **Seguir editando**; al lado están **Enviar la revisión 2** en un presupuesto y **Confirmar la revisión 2** en un pedido. La lista muestra **Revisión 2 en borrador**.
@@ -4423,7 +4437,7 @@ Un proveedor vinculado indica qué día envía su pedido y qué ha enviado ya. U
 - **Nada ocurre por sí solo.** Lo que indica el proveedor no cambia ni su pedido ni sus existencias.
 - **Cuando todo ha llegado.** Las entregas siguen en el pedido, ahora en **Lo que se envió**.
 - **Mercancía devuelta.** La entrega con la que llegó dice cuánto se devolvió.
-- **Mercancías rechazadas.** Lo que usted rechazó y el proveedor recogió cuenta una sola vez: cuando envía más, usted lo lee todo como en camino.
+- **Artículos que rechazó.** Lo que rechazó y el proveedor recogió cuenta una sola vez. Si lo envía de nuevo, vuelve a estar abierto en su pedido y, en cuanto sale, lo lee como en camino.
 - **Cuando el proveedor es usted.** Abra el pedido en [Pedidos de clientes](https://fdittgen-png.github.io/deskilo/#/money/orders), elija **Fijar las fechas de envío** e introduzca cada entrega con **Entregar**. **Transportista y número de seguimiento**, en la entrega, recoge el número cuando lo tenga. El cliente vinculado lee las tres cosas, y los formularios lo dicen con su nombre.
 - **En la demo,** con la mirada de **Propietario**, el pedido de compra cuyo número termina en 0009 tiene en camino tres de cinco rodillos de espuma («Foam roller»).
 
@@ -5212,6 +5226,8 @@ Abra un movimiento (**Existencias → Movimientos**) y lea **De dónde viene**: 
 Quiere recuperar mercancías, deshacer un movimiento o corregir una cifra errónea en la estantería, sin reescribir la historia.
 
 Abra un movimiento en **Existencias → Movimientos**. Donde la función *Devoluciones y correcciones* esté activa y su rol pueda mover existencias, la página dice cuánto de ese movimiento se puede aún revertir y ofrece: **Devolución del cliente** (para una venta), **Devolución al proveedor** (para una entrega) o **Corregir este movimiento** (para los demás). El formulario muestra lo que se movió y lo que queda antes de confirmar. Una devolución al proveedor sale del lugar donde están ahora las mercancías; las que vuelven de un cliente regresan al lugar que elija. Una corrección es un movimiento inverso, y una corrección puede corregirse a su vez.
+
+Si los artículos salieron con una entrega de un pedido que todavía admite entregas, una devolución del cliente también pregunta **¿Qué ocurre con estos artículos?** Con **Se envían de nuevo**, la cantidad vuelve a estar abierta en el pedido; con **El asunto queda cerrado**, no. El movimiento muestra cada devolución y dice qué artículos se envían de nuevo. El mismo formulario se abre desde el pedido: consulte [Pedidos de clientes](#pedidos-de-clientes).
 
 **Recuentos.** Donde la función *Recuentos de stock* esté activa, **Existencias → Recuentos de stock** lista lo contado frente a lo que el registro tenía. **Contar** registra un artículo en un lugar y no mueve nada: el recuento espera a alguien que pueda aprobar ajustes, y lo dice. La aprobación aplica exactamente la diferencia, y solo si el stock no se ha movido desde el recuento; si no, dice que hay que volver a contar. Quien contó no aprueba su propio recuento mientras otra persona pueda; el propietario de un negocio de una sola persona hace ambas cosas.
 

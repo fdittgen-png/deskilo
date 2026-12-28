@@ -11,14 +11,19 @@
 // answer once. The quantity is read exactly, as it was typed.
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show ExactQuantity;
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart' show Consumer;
 
+import '../../../core/help/help_anchors_money.dart';
 import '../../../core/i18n/app_format.dart';
 import '../../../core/i18n/format_controller.dart';
 import '../../../core/ids/request_id.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/trace/guarded.dart';
+import '../../../core/ui/form_choice_controls.dart';
 import '../../../core/ui/form_kit.dart';
+import '../../../core/ui/help_row.dart';
 import '../../../l10n/app_localizations.dart';
+import '../application/goods_again_refusal.dart';
 import '../domain/stock_config.dart';
 import '../domain/stock_page.dart';
 import '../domain/stock_reversals.dart';
@@ -26,6 +31,7 @@ import '../domain/stock_sites.dart';
 import '../domain/stock_vocabularies.dart';
 import 'stock_config_text.dart';
 import 'stock_move_sheets.dart' show StockPickField;
+import 'stock_place_text.dart';
 import 'stock_quantity_field.dart';
 
 /// What a person can do with [source]: a sale comes back from a customer, a
@@ -82,6 +88,9 @@ class _ReversalDraft {
     required this.format,
   }) : fields = FormControllers({'quantity': format.quantity(allows.remaining, grouped: false), 'note': ''});
 
+  /// The question whether the goods are sent again, as the form's problems name it.
+  static const _answer = 'again';
+
   final StockMovementRow source;
   final StockReversible allows;
   final StockReturnKind kind;
@@ -91,12 +100,41 @@ class _ReversalDraft {
   String get locale => format.locale;
   final FormControllers fields;
 
+  /// The unit of the goods in the reader's language.
+  String _unit(AppLocalizations l10n) => stockUnitWord(l10n, source.unit);
+
+  /// The quantity as it is typed.
+  TextEditingController get _typed => fields['quantity'];
+
   /// One identity of each per form: the return, its line and the request, so a
   /// retry of the same submit answers once.
   final String returnId = newRequestId();
   final String lineId = newRequestId();
   final String requestId = newRequestId();
   String? place;
+
+  /// The answer to whether the goods are sent again; null until one is chosen, for nothing is chosen in advance.
+  bool? again;
+
+  /// Whether the form asks what happens with the goods: their order still takes a delivery.
+  bool get asksAgain => kind == StockReturnKind.customer && allows.mayGoAgain;
+
+  /// Whether only a part of a line comes back whose pieces the order names, so that it cannot be sent again.
+  bool get partOfWhole => allows.againWhole && (quantity ?? ExactQuantity.zero) < allows.quantity;
+
+  /// Whether the buyer accepted some of what is left: only the others are sent again.
+  bool get someAccepted => allows.againMost != null && allows.againMost! < allows.remaining;
+
+  /// Whether more is to be sent again than the buyer left open.
+  bool get tooMuchAgain => asksAgain && (again ?? false) && someAccepted && (quantity ?? ExactQuantity.zero) > allows.againMost!;
+
+  /// How much of the goods may be sent again, because the buyer accepted the others. Of a line that is delivered whole only
+  /// nothing goes again once the buyer accepted any of it.
+  String _acceptedText(AppLocalizations l10n, ExactQuantity most) => switch (most > ExactQuantity.zero) {
+    true => l10n.stockReversalAgainAccepted(format.shownQuantity(most), _unit(l10n)),
+    false when allows.againWhole => l10n.stockReversalAgainWholeAccepted,
+    false => l10n.stockReversalAgainAllAccepted,
+  };
 
   bool get needsPlace => kind != StockReturnKind.correction;
 
@@ -107,7 +145,9 @@ class _ReversalDraft {
     return {
       if (needsPlace && place == null) 'place': l10n.stockRequiredPlace,
       if (q == null || q <= ExactQuantity.zero) 'quantity': stockRefusalText(l10n, StockRefusal.quantityInvalid),
-      if (q != null && q > allows.remaining) 'quantity': l10n.stockReversalMoreThanRemains(format.shownQuantity(allows.remaining), source.unit),
+      if (q != null && q > allows.remaining) 'quantity': l10n.stockReversalMoreThanRemains(format.shownQuantity(allows.remaining), _unit(l10n)),
+      if (asksAgain && again == null) _answer: l10n.stockReversalAgainMissing,
+      if (tooMuchAgain) _answer: _acceptedText(l10n, allows.againMost!),
     };
   }
 
@@ -128,13 +168,72 @@ class _ReversalDraft {
               quantity: quantity!.text,
               locationId: needsPlace ? place : null,
               note: fields.text('note').trim(),
+              again: again,
             ),
           ],
           requestId,
         );
       },
-      problem: (e) => stockProblemText(l10n, e),
+      problem: (e) => _againRefusal(l10n, e) ?? stockProblemText(l10n, e),
     );
+  }
+
+  /// The words for a refusal that concerns sending the goods again; null for any other.
+  String? _againRefusal(AppLocalizations l10n, Object error) => switch (GoodsAgainRefusal.of(error)) {
+    GoodsAgainRefusal.closed when kind == StockReturnKind.correction => l10n.stockReversalAgainNotCorrected,
+    GoodsAgainRefusal.closed => l10n.stockReversalAgainClosed,
+    GoodsAgainRefusal.accepted => _acceptedText(l10n, GoodsAgainRefusal.mostOf(error)!),
+    GoodsAgainRefusal.whole => l10n.stockReversalAgainWhole,
+    GoodsAgainRefusal.noDelivery when again ?? false => l10n.stockReversalAgainNoDelivery,
+    GoodsAgainRefusal.noDelivery || null => null,
+  };
+
+  /// The question whether the goods are sent again, with its two answers and what each means for the order.
+  /// [onAnswered] follows each choice.
+  List<Widget> _askAgain(BuildContext context, VoidCallback onAnswered) {
+    final l10n = context.l10n;
+    return [
+      HelpRow(
+        title: l10n.stockReversalAgainQuestion,
+        topic: l10n.stockReversalAgainQuestion,
+        anchor: MoneyHelpAnchor.moneyStockReversals,
+        contentPadding: EdgeInsets.zero,
+      ),
+      AppRadioRows<bool?>(
+        key: const ValueKey('stock-reversal-again'),
+        selected: again,
+        onSelected: (answer) {
+          again = answer;
+          onAnswered();
+        },
+        rows: [
+          AppRadioRow(
+            value: true,
+            key: const ValueKey('stock-reversal-again-yes'),
+            title: Text(l10n.stockReversalAgainYes),
+            subtitle: Text(l10n.stockReversalAgainYesHint),
+          ),
+          AppRadioRow(
+            value: false,
+            key: const ValueKey('stock-reversal-again-no'),
+            title: Text(l10n.stockReversalAgainNo),
+            subtitle: Text(l10n.stockReversalAgainNoHint),
+          ),
+        ],
+      ),
+      // the problem of the answer says the same: then it stands there alone
+      if (someAccepted && FormErrorsScope.maybeOf(context)?.errors[_answer] != _acceptedText(l10n, allows.againMost!))
+        Text(_acceptedText(l10n, allows.againMost!), key: const ValueKey('stock-reversal-again-accepted')),
+      // the quantity is typed above: what it means for the answer follows it
+      ListenableBuilder(
+        listenable: _typed,
+        builder: (context, _) => partOfWhole
+            ? Text(l10n.stockReversalAgainWhole, key: const ValueKey('stock-reversal-again-whole'))
+            : const SizedBox.shrink(),
+      ),
+      const FieldProblem(fieldKey: _answer),
+      const FormGap(),
+    ];
   }
 
   List<Widget> build(BuildContext context, VoidCallback refresh) {
@@ -142,17 +241,28 @@ class _ReversalDraft {
     final theme = Theme.of(context).textTheme.bodyMedium;
     final options = [for (final p in places) (p.id, stockPlaceCodeTitle(p))];
     return [
-      Text(
-        key: const ValueKey('stock-reversal-source'),
-        l10n.stockReversalSource(source.itemLabel, source.fromLocationCode, source.toLocationCode, appFormatOf(context).shownQuantity(source.quantity), source.unit),
-        style: theme,
+      Consumer(
+        builder: (context, ref, _) {
+          final words = stockPlaceWords(ref, l10n, source.workspaceId);
+          return Text(
+            key: const ValueKey('stock-reversal-source'),
+            l10n.stockReversalSource(
+              source.itemLabel,
+              format.shownQuantity(source.quantity),
+              _unit(l10n),
+              words[source.fromLocationId] ?? source.fromLocationCode,
+              stockMovementTo(l10n, source, words),
+            ),
+            style: theme,
+          );
+        },
       ),
       const FormGap(),
       Text(
         key: const ValueKey('stock-reversal-remaining'),
         allows.fullyReversed
             ? l10n.stockReversalFully
-            : l10n.stockReversalRemaining(appFormatOf(context).shownQuantity(allows.remaining), source.unit, appFormatOf(context).shownQuantity(allows.reversed)),
+            : l10n.stockReversalRemaining(appFormatOf(context).shownQuantity(allows.remaining), _unit(l10n), appFormatOf(context).shownQuantity(allows.reversed)),
         style: theme,
       ),
       const FormGap(),
@@ -171,11 +281,25 @@ class _ReversalDraft {
       ],
       StockQuantityField(
         key: const ValueKey('stock-reversal-quantity'),
-        controller: fields['quantity'],
+        controller: _typed,
         fieldKey: 'quantity',
-        label: l10n.stockMoveQuantity(source.unit),
+        label: l10n.stockMoveQuantity(_unit(l10n)),
       ),
       const FormGap(),
+      if (asksAgain)
+        Builder(
+          builder: (context) => Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: _askAgain(context, () {
+              FormErrorsScope.maybeOf(context)?.onEdit(_answer);
+              refresh();
+            }),
+          ),
+        ),
+      if (kind == StockReturnKind.customer && allows.acceptedByBuyer) ...[
+        Text(_acceptedText(l10n, ExactQuantity.zero), key: const ValueKey('stock-reversal-again-accepted'), style: theme),
+        const FormGap(),
+      ],
       AppTextField(
         key: const ValueKey('stock-reversal-note'),
         controller: fields['note'],

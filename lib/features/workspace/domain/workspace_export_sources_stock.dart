@@ -14,6 +14,8 @@ const List<ExportSource> workspaceStockExportSources = [
   // #4172 — the returns, and what each line reversed.
   ExportSource.everyColumn('stock_returns'),
   ExportSource.everyColumn('stock_reversals'),
+  // Goods that were to be sent again and were credited instead.
+  ExportSource.everyColumn('goods_again_credited'),
   // #4172 — the counts of stock and their decisions.
   ExportSource.everyColumn('stock_counts'),
   // #4295 — the cycle count plans, their tasks and the lines of each.

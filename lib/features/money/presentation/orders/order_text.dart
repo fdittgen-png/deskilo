@@ -232,6 +232,7 @@ String orderRefusalText(AppLocalizations l10n, OrderRefusal refusal, {AppFormat 
   OrderRefusalKind.stale => l10n.orderStale,
   OrderRefusalKind.needsReview => l10n.orderInvoiceNeedsReview,
   OrderRefusalKind.state => l10n.orderStateRefused,
+  OrderRefusalKind.buyerDone => l10n.orderCancelBuyerDone,
   OrderRefusalKind.incomplete => l10n.orderIncomplete(refusal.missing.isEmpty ? '-' : _missingText(l10n, refusal.missing)),
   OrderRefusalKind.pricesChanged => linePricesRefusalText(l10n, refusal.missing, format),
   OrderRefusalKind.discountTooHigh => switch (orderDiscountMostRefused(refusal.missing)) {

@@ -37,5 +37,19 @@
   "stockCountsStale": "El stock se movió desde este recuento: cuente de nuevo.",
   "stockCountsApply": "Aplicar",
   "stockCountsReject": "Rechazar",
-  "stockCountsCancel": "Cancelar el recuento"
+  "stockCountsCancel": "Cancelar el recuento",
+  "stockReversalAgainQuestion": "¿Qué ocurre con estos artículos?",
+  "stockReversalAgainYes": "Se envían de nuevo",
+  "stockReversalAgainYesHint": "La cantidad vuelve a estar abierta en el pedido. No hace falta ninguna factura rectificativa.",
+  "stockReversalAgainNo": "El asunto queda cerrado",
+  "stockReversalAgainNoHint": "No vuelven a estar abiertos en el pedido. Abónelos con una factura rectificativa si se facturaron.",
+  "stockReversalAgainMissing": "Indique qué ocurre con estos artículos.",
+  "stockReversalAgainWhole": "El pedido nombra las piezas de esta línea: solo se puede enviar de nuevo la línea entera, no una parte.",
+  "stockReversalAgainEntryYes": "Se envían de nuevo",
+  "stockReversalAgainClosed": "Ya no se entrega nada en este pedido: su resto está cerrado o se anuló. Elija «El asunto queda cerrado».",
+  "stockReversalAgainNoDelivery": "Estos artículos no salieron con una entrega de un pedido, así que no se pueden enviar de nuevo. Elija «El asunto queda cerrado».",
+  "stockReversalAgainNotCorrected": "El pedido de estos artículos está cerrado o anulado: esta devolución ya no se puede corregir.",
+  "stockReversalAgainAccepted": "Su cliente aceptó el resto: como máximo se vuelven a enviar {quantity} {unit}. Si recoge más, hágalo en una devolución aparte con «El asunto queda cerrado».",
+  "stockReversalAgainAllAccepted": "Su cliente aceptó estos artículos. No se envían de nuevo: el asunto queda cerrado. Abónelos con una factura rectificativa si se facturaron.",
+  "stockReversalAgainWholeAccepted": "Esta línea solo se entrega entera y al menos una parte se aceptó: no se puede enviar de nuevo."
 }
