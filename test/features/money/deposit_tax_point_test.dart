@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// The day of the VAT of a deposit invoice in Germany, Austria and Spain: nothing while it is unpaid, and each part on the
-// day of its money. The server's figures for the same walks are in pgTAP 933.
+// The day of the VAT of a deposit invoice in Germany and Austria, and by the rule recorded for Spain, where the app makes no
+// such invoice yet: nothing while it is unpaid, and each part on the day of its money. The server's figures for the same walks are in pgTAP 933.
 import 'package:deskilo/core/vat/tax_reference_active.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:flutter_test/flutter_test.dart';

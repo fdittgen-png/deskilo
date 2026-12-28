@@ -290,9 +290,9 @@ begin
 end $f$;
 select is(pg_temp.asked_in('DE', 'DE136695976', 441), 'nothing', 'Germany: an unpaid deposit stands in no return');
 select is(pg_temp.asked_in('AT', 'ATU13585627', 442), 'nothing', 'Austria: the same');
-select is(public.deposit_vat_on_receipt('ES'), true, 'Spain dates a deposit as Germany does');
+select is(public.deposit_vat_on_receipt('ES'), true, 'Spain has the rule of the day, and no document yet');
 select is(pg_temp.asked_in('FR', 'FR40303265045', 443), 'nothing', 'France: nothing is stated until it is paid');
-select is((select string_agg(country, ' ' order by country) from public.tax_reference where domain = 'issuing_gate' and key = 'quote_deposit' and country in ('DE', 'AT', 'ES', 'IT', 'BE')), 'AT DE ES',
-  'Italy and Belgium have no row, and the form says that no document is made');
+select is((select string_agg(country, ' ' order by country) from public.tax_reference where domain = 'issuing_gate' and key = 'quote_deposit' and country in ('DE', 'AT', 'ES', 'IT', 'BE')), 'AT DE',
+  'Spain, Italy and Belgium have no row, and the form says that no document is made');
 select * from finish();
 rollback;

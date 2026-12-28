@@ -1,8 +1,9 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
--- Deposit invoices in Germany, Austria and Spain (1473): which document a payment in advance gets, on which day its VAT is
--- stated in the return, and what the final invoice takes off. Rolled back.
+-- Deposit invoices in Germany and Austria (1473): which document a payment in advance gets, on which day its VAT is stated in
+-- the return, and what the final invoice takes off. Spain has the rule of the day alone and is refused as the product stands;
+-- its other proofs run with the missing row inserted here. Rolled back.
 begin;
-select plan(36);
+select plan(39);
 
 create function pg_temp.u(n int) returns uuid language sql immutable as $$
   select ('00000000-0000-4000-8000-00570020' || lpad(n::text, 4, '0'))::uuid;
@@ -127,7 +128,15 @@ begin
          v ->> 'draft_revision', pg_temp.u(p_r), v ->> 'review_digest'))::jsonb;
   return v ->> 'invoice_id';
 end $f$;
--- why a payment on order [p_o] makes no deposit invoice, as its page reads it
+-- why a payment on order [p_o] makes no deposit invoice, as its page reads it before the payment is recorded
+create function pg_temp.told(p_o text) returns text language sql as $$
+  select coalesce(pg_temp.payment(p_o) ->> 'deposits_none_reason', 'none') || ' ' || (pg_temp.payment(p_o) ->> 'deposits_apply')
+$$;
+-- the payments of this month without a document, as they stand beside the VAT return: amount and reason
+create function pg_temp.listed() returns text language sql as $$
+  select pg_temp.run_as(1, format('select coalesce(string_agg(amount_cents || '' '' || reason, '', '' order by day, amount_cents), ''nothing'')
+    from public.order_payments_left_out_v1(%L, %L, %L)', pg_temp.u(101), pg_temp.today() - 30, pg_temp.today()))
+$$;
 
 -- the business moves to [p_country], with a customer of that country; what follows is made there
 create function pg_temp.move_to(p_country text, p_vat_id text) returns void language plpgsql as $f$
@@ -139,9 +148,6 @@ begin
     jsonb_build_object('company', 'Kunde ' || p_country, 'street', 'Weg 1', 'postal_code', '1010', 'city', 'Ort', 'country_code', p_country)
       || case when p_country = 'ES' then '{"vat_id": "ESA58818501"}'::jsonb else '{}'::jsonb end)), true);
 end $f$;
--- Spain issues only through its national channel: here the connection stands as tested, by its own rule (472, 955)
-update public.tax_reference set value = value || '{"national_channel_required": false}'
- where domain = 'issuing_gate' and key = 'gate' and country = 'ES';
 -- a quote over [p_lines] the customer accepted; answers its id
 create function pg_temp.accepted_quote(p_lines jsonb) returns text language plpgsql as $f$
 declare v_q text;
@@ -305,12 +311,28 @@ select is(pg_temp.walk('paid', 'AT', 'ATU13585627'), 'asked nothing | part -9: 2
   'Austria: nothing while it is unpaid, and each part on the day of its money');
 select is(pg_temp.walk('final', 'AT', 'ATU13585627'), '-4: 20% 30000/5000 | final 0: 20% 90000/15000', 'Austria: the final invoice states what is left, in its own period');
 select is(pg_temp.walk('final', 'AT', 'ATU13585627', 'cash'), '-4: 20% 30000/5000 | final nothing | paid 0: 20% 90000/15000', 'Austria, cash accounting: the deposit counts once');
-select is(pg_temp.answered_in('ES', 'ESB12345674') like '{%, {%, false', true, 'Spain: a deposit is asked on a quote and on an order, not for an appointment');
+-- Spain as the product stands: no document on a quote or an order, said before the money is recorded, and listed after it.
+-- Spain issues only through its national channel, and without it no quote is sent: here the connection stands as tested, by its
+-- own rule (472, 955), so what refuses is the missing row and not the connection.
+update public.tax_reference set value = value || '{"national_channel_required": false}'
+ where domain = 'issuing_gate' and key = 'gate' and country = 'ES';
+select is((select count(*) from public.tax_reference where domain = 'issuing_gate' and key = 'quote_deposit' and country in ('ES', 'IT', 'BE')), 0::bigint, 'Spain, Italy and Belgium keep their sentence');
+select is(pg_temp.answered_in('ES', 'ESB12345674'), 'ERR DKQ18, ERR DKQ18, false', 'Spain: a deposit is refused on a quote and on an order');
+savepoint walk;
+do $$ begin perform pg_temp.move_to('ES', 'ESB12345674'); perform set_config('dc.o', pg_temp.new_order(jsonb_build_array(pg_temp.line('1200'))), true); end $$;
+select is(pg_temp.told(current_setting('dc.o')), 'country false', 'Spain: an order says before a payment that no document is made in this country');
+do $$ begin perform pg_temp.paid(current_setting('dc.o'), 12000, 561); end $$;
+select is(pg_temp.listed() || ' | invoices ' || (select count(*) from public.invoices where workspace_id = pg_temp.u(101)), '12000 country | invoices 0', 'Spain: the payment is listed beside the return, and nothing was issued');
+rollback to savepoint walk;
+
+-- The proofs for Spain that follow hold what is built for the day it gets its row: until then the row stands only here.
+insert into public.tax_reference (domain, country, key, valid_from, value, source, confirmed) values ('issuing_gate', 'ES', 'quote_deposit', '1900-01-01',
+  '{"supported": true, "requires_tax_number": false, "national_channel_required": false}', 'only in this test', false);
+select is(pg_temp.answered_in('ES', 'ESB12345674') like '{%, {%, false', true, 'Spain with a row: a deposit is asked on a quote and on an order, not for an appointment');
 select is(pg_temp.walk('paid', 'ES', 'ESB12345674'), 'asked nothing | part -9: 20% 12000/2000 | full -9: 20% 12000/2000, -4: 20% 18000/3000',
   'Spain: nothing while it is unpaid, and each part on the day of its money');
 select is(pg_temp.walk('final', 'ES', 'ESB12345674'), '-4: 20% 30000/5000 | final 0: 20% 90000/15000', 'Spain: the final invoice states what is left, in its own period');
 select is(pg_temp.walk('final', 'ES', 'ESB12345674', 'cash'), '-4: 20% 30000/5000 | final ' || (make_date(extract(year from pg_temp.today())::int + 1, 12, 31) - pg_temp.today()) || ': 20% 90000/15000 | paid 0: 20% 90000/15000', 'Spain, cash accounting: the deposit counts once');
-select is((select count(*) from public.tax_reference where domain = 'issuing_gate' and key = 'quote_deposit' and country in ('IT', 'BE')), 0::bigint, 'Italy and Belgium keep their sentence');
 select is(pg_temp.walk('rate 12 10', 'DE', 'DE136695976'), '101000 | 0: 12% 112000/12000, 0: 10% -11000/-1000', 'Germany: the new rate for the whole sale, and the deposit off with its own tax');
 select is(pg_temp.walk('rate 12 99', 'DE', 'DE136695976'), '3100 | 0: 12% 112000/12000, 0: 10% -108900/-9900', 'Germany: also when nearly all of it was paid before');
 select is(pg_temp.walk('rate 5 99', 'DE', 'DE136695976'), 'missing ["deposit_exceeds"]', 'Germany: a deposit above the whole sale stays refused');

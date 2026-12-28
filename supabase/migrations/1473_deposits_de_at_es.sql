@@ -1,15 +1,17 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
 -- risk: additive
 -- apps: additive
--- (three countries that refused a deposit invoice make one; an app of the last release reads the same documents)
+-- (two countries that refused a deposit invoice make one; an app of the last release reads the same documents)
 --
--- Deposit invoices in Germany, Austria and Spain.
+-- Deposit invoices in Germany and Austria.
 --
 --   * The VAT of a deposit invoice stands in the return on the day its money came in: nothing while it is unpaid, a part on
 --     the day of that part. An invoice that is no deposit keeps its day.
 --   * After a change of the VAT rate Germany takes the new rate for the whole sale. The sold lines stand whole at it, and the
 --     deposit is taken off with its own amount and tax at the old rate, so the group of the old rate comes out below zero.
---   * Austria and Spain have no rule recorded for that: their final invoice is refused, as before.
+--   * Austria has no rule recorded for that: its final invoice is refused, as before.
+--   * Spain gets the rule of the VAT day alone and still makes no deposit invoice: the registers of issued invoices there name
+--     the period of the invoice, not of the money.
 
 -- ── 1. the rows ──
 -- BEGIN GENERATED SEED (dart run tool/build_tax_reference_seed.dart)
@@ -21,7 +23,6 @@ values
 ('issuing_gate', 'DE', 'quote_deposit', '1900-01-01', '{"supported":true,"requires_tax_number":false,"national_channel_required":false}'::jsonb, 'A deposit invoice before the supply, taken off in the final invoice with its tax: UStG par. 14 (4) no. 6 and (5), https://www.gesetze-im-internet.de/ustg_1980/__14.html, read 28 Dec 2026', false),
 ('issuing_gate', 'DE', 'quote_deposit_new_rate_whole', '1900-01-01', '{"supported":true,"requires_tax_number":false,"national_channel_required":false}'::jsonb, 'After a change of the VAT rate the new rate applies to the whole sale, also to the part paid in advance, and the tax on the advance is corrected in the period of the supply: UStG par. 27 (1), https://www.gesetze-im-internet.de/ustg_1980/__27.html, read 28 Dec 2026', false),
 ('issuing_gate', 'DE', 'quote_deposit_vat_on_receipt', '1900-01-01', '{"supported":true,"requires_tax_number":false,"national_channel_required":false}'::jsonb, 'VAT on money received before the supply arises in the period in which it came in, goods and services: UStG par. 13 (1) no. 1 a sentence 4, https://www.gesetze-im-internet.de/ustg_1980/__13.html, read 28 Dec 2026', false),
-('issuing_gate', 'ES', 'quote_deposit', '1900-01-01', '{"supported":true,"requires_tax_number":false,"national_channel_required":false}'::jsonb, 'An invoice for an advance, issued through the national channel (F1, or F2 without a tax number): RD 1619/2012 art. 2 (1), 6 (1) i, 7 (1) c and 11, https://www.boe.es/buscar/act.php?id=BOE-A-2012-14696, read 28 Dec 2026', false),
 ('issuing_gate', 'ES', 'quote_deposit_vat_on_receipt', '1900-01-01', '{"supported":true,"requires_tax_number":false,"national_channel_required":false}'::jsonb, 'VAT on an advance falls due when it is collected, for the amounts received: Ley 37/1992 art. 75.Dos, https://www.boe.es/buscar/act.php?id=BOE-A-1992-28740, read 28 Dec 2026', false)
 on conflict (domain, country, key, valid_from) do nothing;
 -- END GENERATED SEED
