@@ -55610,6 +55610,16 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get salesReportMonth => 'Month of the report';
+
+  @override
+  String get salesReportMonthHelp =>
+      'The months with a sale or a payment to report. The latest one is chosen.';
+
+  @override
+  String get salesReportMonthsReading => 'Looking for the months to report…';
+
+  @override
   String salesRevisionInDraft(String revision) {
     return 'Revision $revision in draft';
   }

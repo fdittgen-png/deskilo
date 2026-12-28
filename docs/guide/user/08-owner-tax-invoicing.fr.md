@@ -1734,6 +1734,12 @@ Ce que vous vendez à la caisse n’est pas encore dans ces fichiers. Avant que 
 - Un fichier est bloqué tant que les problèmes de la source ne sont pas corrigés. Le message nomme ce qui manque, et son bouton ouvre la page où vous le saisissez. Sans bouton, le message dit pourquoi, par exemple que la page vous est fermée.
 - Certains formats précisent que DesKilo n'est pas un logiciel certifié dans votre pays.
 - Les documents de l'archive de l'exercice sont imprimés avec votre propre modèle de facture. Si le modèle ne peut pas être lu, aucune archive n'est enregistrée, et **Réessayer** recommence.
+- **E-reporting (ventes aux particuliers, international, encaissements)** se fait pour un mois. S'il y en a plusieurs, choisissez-le dans **Mois du rapport** : la liste montre les mois avec une vente ou un paiement à déclarer, et le dernier est déjà choisi. DesKilo écrit le fichier et n'envoie rien.
+  - Les biens figurent au mois de leur livraison et les services au mois de leur facture, même quand une facture contient les deux. L'argent des services figure au mois où il est arrivé : un mois avec un seul paiement a donc aussi son rapport.
+  - Si de l'argent est arrivé pour une facture avec des biens et des services, le mois de cet argent n'a pas encore de rapport : le message nomme la facture.
+  - L'acompte d'un particulier figure parmi les paiements du mois où il est arrivé, et la vente qui suit n'indique que le reste. L'acompte d'une entreprise à l'étranger figure parmi les ventes, au jour de sa facture.
+  - Si vous avez choisi **Sur les débits (à la facture)**, le rapport n'indique aucun argent pour les services, et un acompte compte au jour de sa facture.
+  - Le rapport d'un mois passé, refait, montre maintenant aussi des services qui manquaient. Comparez-le avec le fichier que vous avez remis.
 
 **Voir aussi:** [Compte de TVA](help:user.money.vat.account) · [Le registre des factures](help:user.invoicing.register)
 

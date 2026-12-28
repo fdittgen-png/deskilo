@@ -12,6 +12,8 @@ import 'package:deskilo/features/money/domain/fr_ereporting_capacity.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import '../../helpers/fr_ereport.dart';
+
 InvoiceLine _line(
   String supply,
   int net,

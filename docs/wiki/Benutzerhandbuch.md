@@ -10263,6 +10263,12 @@ Was Sie an der Kasse verkaufen, steht noch nicht in diesen Dateien. Bevor Sie ei
 - Eine Datei ist gesperrt, bis Probleme in der Quelle behoben sind. Die Meldung nennt, was fehlt, und ihre Schaltfläche öffnet die Seite, auf der Sie es eingeben. Gibt es keine Schaltfläche, sagt die Meldung, warum, zum Beispiel, dass die Seite für Sie geschlossen ist.
 - Bei einigen Formaten steht der Hinweis, dass DesKilo in Ihrem Land keine zertifizierte Software ist.
 - Die Dokumente im Jahresarchiv werden mit Ihrer eigenen Rechnungsvorlage gedruckt. Lässt sich die Vorlage nicht lesen, wird kein Archiv gespeichert, und **Erneut versuchen** beginnt noch einmal.
+- **E-Reporting Frankreich (B2C, International, Zahlungen)** entsteht für einen Monat. Gibt es mehrere, wählen Sie ihn unter **Monat des Berichts**: Dort stehen die Monate mit einem Verkauf oder einer Zahlung, die zu melden sind, und der letzte ist schon gewählt. DesKilo schreibt die Datei und sendet nichts.
+  - Waren stehen im Monat ihrer Lieferung und Dienstleistungen im Monat ihrer Rechnung, auch wenn eine Rechnung beides enthält. Geld für Dienstleistungen steht in dem Monat, in dem es einging; auch ein Monat mit nur einer Zahlung hat also einen Bericht.
+  - Ging Geld für eine Rechnung mit Waren und Dienstleistungen ein, gibt es für den Monat dieses Geldes noch keinen Bericht: Die Meldung nennt die Rechnung.
+  - Die Anzahlung einer Privatperson steht bei den Zahlungen des Monats, in dem sie einging, und der spätere Verkauf nennt nur noch den Rest. Die Anzahlung eines Unternehmens im Ausland steht bei den Verkäufen, am Tag ihrer Rechnung.
+  - Haben Sie **Nach vereinbarten Entgelten (Soll)** gewählt, führt der Bericht kein Geld für Dienstleistungen auf, und eine Anzahlung zählt am Tag ihrer Rechnung.
+  - Der Bericht eines früheren Monats zeigt, neu erstellt, jetzt auch Dienstleistungen, die vorher fehlten. Vergleichen Sie ihn mit der Datei, die Sie weitergegeben haben.
 
 **Siehe auch:** [Steuerkonto](#steuerkonto) · [Das Rechnungsregister](#das-rechnungsregister)
 

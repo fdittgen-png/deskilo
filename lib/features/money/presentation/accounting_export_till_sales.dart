@@ -8,15 +8,19 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/features/enabled_feature_keys.dart';
+import '../../../core/i18n/app_format.dart' show DateShape;
 import '../../../core/i18n/format_controller.dart';
 import '../../../core/i18n/money_format.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/state/settled_value.dart';
 import '../../../core/time/workspace_time.dart';
 import '../../../core/trace/trace_logger.dart';
+import '../../../core/ui/async_read_body.dart';
+import '../../../core/ui/dropdown_field.dart';
 import '../../../l10n/app_localizations.dart';
 import '../application/generic_journal_export.dart' show localBookOf;
 import '../providers/book_profile_providers.dart';
+import '../providers/fr_report_providers.dart';
 import '../providers/money_workspace_seam.dart';
 import '../providers/till_sales_left_out_providers.dart';
 import 'widgets/till_sales_left_out_section.dart';
@@ -69,27 +73,80 @@ class ExportTillSales extends ConsumerWidget {
   }
 }
 
-/// The line for the month the French sales report covers: that of the latest of [invoices].
-class SalesReportTillSales extends StatelessWidget {
-  const SalesReportTillSales({required this.workspaceId, required this.invoices, super.key});
+/// Beside the French sales report: the month it is made for, to choose where more than one has a sale or a payment, and the
+/// sales at the till which that month leaves out.
+class SalesReportMonth extends ConsumerStatefulWidget {
+  /// Chooses for the business [workspaceId], whose documents are [invoices].
+  const SalesReportMonth({required this.workspaceId, required this.invoices, required this.onMonth, super.key});
 
   final String workspaceId;
   final List<Invoice> invoices;
 
+  /// Told the first day of the month the person chose.
+  final ValueChanged<DateTime> onMonth;
+
+  @override
+  ConsumerState<SalesReportMonth> createState() => _SalesReportMonthState();
+}
+
+/// Holds the month chosen; none is the latest.
+class _SalesReportMonthState extends ConsumerState<SalesReportMonth> {
+  DateTime? _month;
+
+  /// Shows [month] and tells the page.
+  void _choose(DateTime? month) {
+    if (month == null) return;
+    setState(() => _month = month);
+    widget.onMonth(month);
+  }
+
   @override
   Widget build(BuildContext context) {
-    final month = salesReportMonth(invoices);
-    return TillSalesLeftOutSection(
-      period: (workspaceId: workspaceId, from: month.from, to: month.to, issuerSiteId: null),
-      heading: _periodName(context, month.from, month.to),
+    final l10n = context.l10n;
+    final provider = frReportMonthsProvider(widget.workspaceId);
+    final read = ref.watch(provider);
+    if (read.hasError) {
+      return ReadFailureBanner(
+        error: read.error!,
+        retryKey: const ValueKey('sales-report-months-retry'),
+        onRetry: () => ref.invalidate(provider),
+      );
+    }
+    final answer = read.settled;
+    if (answer == null) return Text(l10n.salesReportMonthsReading, key: const ValueKey('sales-report-months-reading'));
+    final months = answer.months;
+    if (months == null) return Text(l10n.accountingSourceRefused, key: const ValueKey('sales-report-months-refused'));
+    final chosen = months.contains(_month) ? _month : months.firstOrNull;
+    final month = salesReportMonth(chosen, widget.invoices);
+    final names = appFormatOf(context).dates(DateShape.monthYear);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        if (months.length > 1)
+          AppDropdownField<DateTime>(
+            key: const ValueKey('sales-report-month'),
+            label: l10n.salesReportMonth,
+            helper: l10n.salesReportMonthHelp,
+            value: chosen,
+            items: [for (final m in months) (m, names.format(m))],
+            itemKey: (m) => ValueKey('sales-report-month-${yearMonth(m.year, m.month)}'),
+            onChanged: _choose,
+          ),
+        TillSalesLeftOutSection(
+          period: (workspaceId: widget.workspaceId, from: month.from, to: month.to, issuerSiteId: null),
+          heading: _periodName(context, month.from, month.to),
+        ),
+      ],
     );
   }
 }
 
-/// The month the French sales report covers: the one of the latest of [invoices].
-({DateTime from, DateTime to}) salesReportMonth(List<Invoice> invoices) {
-  final last = WorkspaceTime.dateOf(invoices.map((i) => i.issuedAt).reduce((a, b) => a.isAfter(b) ? a : b));
-  return (from: DateTime(last.year, last.month), to: DateTime(last.year, last.month + 1, 0));
+/// The days of the month [chosen] for the French sales report; where the business has nothing to report yet, the month of
+/// the latest of [invoices].
+({DateTime from, DateTime to}) salesReportMonth(DateTime? chosen, List<Invoice> invoices) {
+  final day = chosen ?? WorkspaceTime.dateOf(invoices.map((i) => i.issuedAt).reduce((a, b) => a.isAfter(b) ? a : b));
+  return (from: DateTime(day.year, day.month), to: DateTime(day.year, day.month + 1, 0));
 }
 
 /// [from] to [to] as the person reads dates.

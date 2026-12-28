@@ -10,6 +10,7 @@ import 'package:deskilo/features/money/domain/posting_rules.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import '../../helpers/fr_ereport.dart';
 import 'goods_due_fixture.dart';
 
 /// What the server freezes for a French seller and a person in France.
@@ -96,7 +97,7 @@ void main() {
     final december = _report([_final], DateTime(2026, 12));
     expect(december.isComplete, isTrue);
     expect(december.b2cTransactions.map((t) => t.category).toSet(), {'TLB1'});
-    expect(december.b2cTransactions.map((t) => (t.on.day, t.netCents)), [(28, 11000)]);
+    expect(december.b2cTransactions.map((t) => (t.on.day, t.netCents)), [(28, 7700)], reason: 'what the invoice states after the 33.00 of the deposit');
     expect(_report([_final], DateTime(2027)).b2cTransactions, isEmpty);
   });
 }

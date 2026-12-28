@@ -7277,6 +7277,15 @@ Une réservation de place propose aussi <strong>Changer de place</strong> : touc
 <li>Un fichier est bloqué tant que les problèmes de la source ne sont pas corrigés. Le message nomme ce qui manque, et son bouton ouvre la page où vous le saisissez. Sans bouton, le message dit pourquoi, par exemple que la page vous est fermée.</li>
 <li>Certains formats précisent que DesKilo n'est pas un logiciel certifié dans votre pays.</li>
 <li>Les documents de l'archive de l'exercice sont imprimés avec votre propre modèle de facture. Si le modèle ne peut pas être lu, aucune archive n'est enregistrée, et <strong>Réessayer</strong> recommence.</li>
+<li><strong>E-reporting (ventes aux particuliers, international, encaissements)</strong> se fait pour un mois. S'il y en a plusieurs, choisissez-le dans <strong>Mois du rapport</strong> : la liste montre les mois avec une vente ou un paiement à déclarer, et le dernier est déjà choisi. DesKilo écrit le fichier et n'envoie rien.
+<ul>
+<li>Les biens figurent au mois de leur livraison et les services au mois de leur facture, même quand une facture contient les deux. L'argent des services figure au mois où il est arrivé : un mois avec un seul paiement a donc aussi son rapport.</li>
+<li>Si de l'argent est arrivé pour une facture avec des biens et des services, le mois de cet argent n'a pas encore de rapport : le message nomme la facture.</li>
+<li>L'acompte d'un particulier figure parmi les paiements du mois où il est arrivé, et la vente qui suit n'indique que le reste. L'acompte d'une entreprise à l'étranger figure parmi les ventes, au jour de sa facture.</li>
+<li>Si vous avez choisi <strong>Sur les débits (à la facture)</strong>, le rapport n'indique aucun argent pour les services, et un acompte compte au jour de sa facture.</li>
+<li>Le rapport d'un mois passé, refait, montre maintenant aussi des services qui manquaient. Comparez-le avec le fichier que vous avez remis.</li>
+</ul>
+</li>
 </ul>
 <p class="see-also"><strong>Voir aussi:</strong> <a href="#user.money.vat.account">Compte de TVA</a> · <a href="#user.invoicing.register">Le registre des factures</a></p>
 </div><div class="media"><figure class="shot"><div class="screen" tabindex="0"><img loading="lazy" src="../assets/assets/help/images/user-invoicing-accounting-export.fr.b8fa17aa9.jpg" alt="Exports comptables"></div><button class="zoom" type="button" aria-label="Agrandir la capture: Exports comptables">⤢</button></figure></div></article><article class="section no-media" id="user.money.accounting.period-check" data-roles="owner billing"><header><h3>La période est-elle juste ? <a class="permalink" href="#user.money.accounting.period-check" aria-label="link">#</a></h3><div class="roles"><span class="role role-owner">Propriétaire</span><span class="role role-billing">Administrateur·rice facturation</span></div></header><div class="body"><p>Avant que les chiffres partent chez votre comptable, vous voyez si une période est juste : ce que les clients devaient au début, ce qui a changé et ce qu'ils doivent à la fin.</p>

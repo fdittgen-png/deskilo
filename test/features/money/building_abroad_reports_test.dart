@@ -9,6 +9,7 @@ import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../helpers/building_abroad_documents.dart';
+import '../../helpers/fr_ereport.dart';
 
 /// The calendar day of an instant, for documents dated in local time.
 DateTime _day(DateTime at) => DateTime(at.year, at.month, at.day);
