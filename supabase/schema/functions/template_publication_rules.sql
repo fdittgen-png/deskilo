@@ -46,6 +46,18 @@ AS $function$
       'reason', 'the definitions only; a role that arrives holds nobody until an owner gives it to somebody (#1505)'),
     'credit_products', jsonb_build_object('allowed', true,
       'reason', 'the catalogue only; what a member bought and what they spent stay with that member (#1271)'),
+    'business_kinds', jsonb_build_object('allowed', true),
+    'business_settings', jsonb_build_object('allowed', true,
+      'reason', 'choices and numbers only; no text, no amount and nothing of a till, the law or the installation'),
+    'setup_answers', jsonb_build_object('allowed', true,
+      'reason', 'yes, no and levels only; who answered and when stays'),
+    'units', jsonb_build_object('allowed', true),
+    'class_rooms', jsonb_build_object('allowed', true,
+      'reason', 'the rooms and their rules; the place on the plan and who hires them stay'),
+    'activities', jsonb_build_object('allowed', true,
+      'reason', 'without the people who teach them'),
+    'passes', jsonb_build_object('allowed', true,
+      'reason', 'the catalogue only; what a member bought stays with that member'),
     'features', jsonb_build_object('allowed', true)
   );
 $function$

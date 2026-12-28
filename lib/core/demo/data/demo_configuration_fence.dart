@@ -20,6 +20,7 @@ const Map<String, ({List<String> tables, List<String> keys})> _priced = {
   'packages': (tables: ['packages'], keys: []),
   'accessories': (tables: ['accessories'], keys: []),
   'credit_products': (tables: ['credit_products'], keys: []),
+  'passes': (tables: ['session_entitlement_products'], keys: []),
 };
 const _vat = (tables: ['vat_rates'], keys: ['subscription_vat_rate']);
 
@@ -28,6 +29,32 @@ bool _holds(Object? v) =>
     v != '' &&
     !(v is List && v.isEmpty) &&
     !(v is Map && v.isEmpty);
+
+/// Whether [rows] carry the key of a configuration row: such rows arrive without their amounts, one by one, where the
+/// others are left out with their table.
+bool _keyed(Object? rows) =>
+    rows is List && rows.isNotEmpty && rows.every((r) => r is Map && '${r['row_key'] ?? ''}'.isNotEmpty);
+
+/// The keyed [rows] of [entity] without their amounts, and one refusal for each, as the server names them.
+({List<Object?> rows, List<ConfigurationRefusal> refused}) _withoutAmounts(String entity, List<Object?> rows) => (
+  rows: [
+    for (final r in rows.whereType<Map<Object?, Object?>>())
+      <String, Object?>{
+        for (final MapEntry(:key, :value) in r.entries)
+          if (!const {'price_cents', 'price_minor', 'offer_fees_cents', 'currency'}.contains(key)) '$key': value,
+        'active': false,
+      },
+  ],
+  refused: [
+    for (final r in rows.whereType<Map<Object?, Object?>>())
+      ConfigurationRefusal(
+        entity: entity,
+        code: ConfigurationRefusalCode.currency,
+        name: '${r['name'] ?? ''}',
+        field: 'price',
+      ),
+  ],
+);
 
 /// [configuration] as a business counting in [currency] in [country]
 /// takes it, and what it left out. A configuration that states neither
@@ -56,6 +83,7 @@ fenceDemoConfiguration(
   final otherCountry =
       sourceCountry != null && sourceCountry != country.toUpperCase();
   final refused = <ConfigurationRefusal>[];
+  final rowsRefused = <ConfigurationRefusal>[];
 
   bool leaveOut(({List<String> tables, List<String> keys}) entity) {
     var held = false;
@@ -70,6 +98,13 @@ fenceDemoConfiguration(
 
   if (otherCurrency) {
     for (final MapEntry(:key, :value) in _priced.entries) {
+      final table = value.tables.first;
+      if (tables[table] case final List<Object?> rows when _keyed(rows)) {
+        final kept = _withoutAmounts(key, rows);
+        tables[table] = kept.rows;
+        rowsRefused.addAll(kept.refused);
+        continue;
+      }
       if (leaveOut(value)) {
         refused.add(
           ConfigurationRefusal(
@@ -118,6 +153,6 @@ fenceDemoConfiguration(
     ..remove('country_code');
   return (
     configuration: {...configuration, 'workspace': ws, 'tables': tables},
-    refused: refused,
+    refused: [...refused, ...rowsRefused],
   );
 }

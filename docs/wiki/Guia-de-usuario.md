@@ -3867,6 +3867,7 @@ Un proveedor tiene contactos, cada uno con un rol, y uno de ellos es su contacto
 
 - El contacto de compras preferido tiene correo electrónico. Un pedido nuevo al proveedor empieza con esa dirección como destinatario y con el plazo como día esperado; lo que escriba encima se mantiene.
 - Un contacto retirado deja de ser preferido y se puede recuperar. Un contacto nunca se elimina.
+- Si otra persona cambió un valor del proveedor, de sus condiciones o de un contacto mientras su formulario estaba abierto, no se sobrescribe nada: el formulario sigue abierto con lo que escribió y muestra el valor guardado ahora, quién lo cambió y cuándo. Toque **Tomar** o **Conservar lo mío** y guarde. Los cambios de valores distintos se conservan todos.
 - El texto de contacto antiguo de un proveedor puede ser su primer contacto con **Hacer un contacto del texto de contacto antiguo**.
 - Los roles son Pedidos, Facturas y pagos, Entrega, Contabilidad y Otro hasta que lleve una lista propia.
 - Una factura nueva del proveedor propone su vencimiento: la fecha de la factura (o hoy) más los días de vencimiento. El pedido y su correo nombran al contacto de compras preferido.
@@ -5501,6 +5502,28 @@ Quiere saber para qué se usa una sala, un cuarto, un despacho, una mesa, una sa
 - Lo que está dentro del lugar también cuenta. Lo que vale para toda la planta o toda la sede se dice con su nombre, por ejemplo un contrato «(para Planta baja)».
 - La página tiene su propia dirección: puede copiarla o guardarla en favoritos. Quien la abre ve lo que puede ver.
 - Un asiento suelto y una plaza de aparcamiento no tienen página propia; tóquelos en el plano.
+
+<!-- anchor: user.space.site-figures -->
+### Las sedes una junto a otra
+
+**Público:** Propietario · Administrador/a
+
+Su negocio tiene más de una sede y quiere ver qué ingresó y costó cada una y cómo se usó.
+
+**Pasos**
+
+1. Abra **Informes** y luego **Sedes una junto a otra**. La página de una sede también lleva allí, con **Comparar las sedes**.
+2. Elija mes, trimestre o año y avance o retroceda con las flechas. La página empieza con el mes en curso.
+3. Cada sede tiene una fila, o una tarjeta en el teléfono: **Reservas**, **Alquileres**, **Clases**, **Costes**, **Horas usadas** y **Existencias hoy**.
+4. Mire **Sin sede**: estos importes no indican ninguna sede. Debajo, la página dice por qué y, donde usted puede hacer algo, abre el formulario que los sitúa.
+5. **Total** es la cifra de todo el negocio.
+
+**Conviene saber**
+
+- Las reservas van sin impuestos; los alquileres y las clases, con impuestos. Por eso la página no suma cifras de distinta clase ni muestra un beneficio. Dos monedas quedan separadas.
+- Las existencias son las de hoy, sea cual sea el periodo elegido.
+- Solo ve las cifras que también puede abrir para todo el negocio. Una que falta no se nombra.
+- Una planta que cambió de sede cuenta en cada sede los días que estuvo allí. Una sede eliminada sigue, marcada como eliminada, en los periodos en que tuvo algo.
 
 <!-- anchor: user.space.editor.seat -->
 ### Configurar un asiento
@@ -7407,7 +7430,7 @@ Usted quiere un archivo con el plano y los ajustes, para guardarlo como copia de
 **Conviene saber**
 
 - Contiene los ajustes y el plano. Nunca incluye miembros, reservas ni datos de dinero, ni el código de invitación ni las credenciales de pago.
-- Con **Configuración en el archivo del espacio** activada, el archivo incluye también tarifas, tipos de IVA, reglas, roles y más.
+- Con **Configuración en el archivo del espacio** activada, el archivo incluye también tarifas, tipos de IVA, reglas, roles, sus propias unidades, sus actividades, servicios y bonos, y las salas de clases. Un profesor, un cliente, un bono vendido y un contador no viajan nunca, y un precio conserva su moneda: un espacio que cuenta en otra pone los suyos.
 - El archivo se guarda en su dispositivo.
 
 **Véase también:** [Importar el espacio (XML)](#importar-el-espacio-xml)
@@ -7428,6 +7451,7 @@ Usted quiere aplicar a un espacio un archivo exportado.
 **Conviene saber**
 
 - Sustituye el plano actual y sobrescribe los ajustes. No se puede deshacer.
+- Lo que este espacio tiene con el mismo nombre queda como está, igual que lo que se cambió aquí. Después, **No aplicado** nombra cada fila que no llegó y por qué, con **Configurar** junto a lo que usted completa aquí. Una plantilla aplicada a un espacio responde igual y cita en **Aún por hacer aquí** las clases a las que aún les falta un profesor.
 - Cuando un espacio ya tiene reservas, solo se aplica la configuración. El plano se conserva, y la app lo dice.
 - Un archivo ilegible, o que no es de DesKilo, se rechaza con un mensaje claro.
 - Cuando el archivo incluye una configuración y **Configuración en el archivo del espacio** está desactivada en este espacio, la app pregunta antes: **Activar y aplicar** la aplica, **Importar sin la configuración** importa el resto, y la vista previa indica entonces «Configuración: no aplicada.» Solo a quien puede cambiar la configuración se le ofrece activarla.

@@ -12,6 +12,7 @@ import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 import '../../../../codes/dk_code.dart';
 import '../../demo_money.dart';
 import '../../demo_stock_ids.dart';
+import '../demo_frozen_terms.dart' show demoCreditedFacts;
 import '../demo_payment_apply.dart';
 import 'demo_standalone_book.dart';
 import 'demo_standalone_domain.dart';
@@ -121,6 +122,7 @@ class DemoStandaloneCredit {
         formatLocale: credit?.formatLocale,
         creditOfInvoiceId: invoiceId,
         settledByInvoiceId: null,
+        legalSnapshot: demoCreditedFacts(invoice),
       ),
     );
     if (goods?.to != CreditGoodsTo.customer) {

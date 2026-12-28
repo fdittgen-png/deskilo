@@ -41,6 +41,13 @@ class FakeDeploymentRepository implements DeploymentRepository {
     DeployableEntity(key: 'document_links', kind: 'configuration'),
     DeployableEntity(key: 'closure_days', kind: 'configuration'),
     DeployableEntity(key: 'invitations', kind: 'configuration'),
+    DeployableEntity(key: 'business_kinds', kind: 'configuration'),
+    DeployableEntity(key: 'setup_answers', kind: 'configuration'),
+    DeployableEntity(key: 'business_settings', kind: 'configuration'),
+    DeployableEntity(key: 'units', kind: 'master_data'),
+    DeployableEntity(key: 'class_rooms', kind: 'master_data'),
+    DeployableEntity(key: 'activities', kind: 'master_data', requires: ['class_rooms']),
+    DeployableEntity(key: 'passes', kind: 'master_data', requires: ['vat', 'activities', 'services']),
     DeployableEntity(key: 'features', kind: 'configuration'),
   ];
 

@@ -12435,6 +12435,77 @@ class AppLocalizationsEn extends AppLocalizations {
   String get composerMention => 'Mention someone';
 
   @override
+  String get configurationFieldCovers => 'What it covers';
+
+  @override
+  String get configurationFieldOther => 'another detail';
+
+  @override
+  String get configurationLeftChangedHere =>
+      'Changed here and in the configuration; what stands here stays:';
+
+  @override
+  String get configurationLeftClash =>
+      'This business has its own of this name, and it stays:';
+
+  @override
+  String get configurationLeftCurrency =>
+      'Priced in another currency; give a price here:';
+
+  @override
+  String get configurationLeftFeature =>
+      'This business does not use what this belongs to, so it did not arrive:';
+
+  @override
+  String get configurationLeftKeptHere =>
+      'This business said this itself, and keeps it:';
+
+  @override
+  String get configurationLeftNotCarried =>
+      'A configuration does not carry this, so it stays as it is:';
+
+  @override
+  String get configurationLeftOther => 'This did not arrive.';
+
+  @override
+  String get configurationLeftPermission =>
+      'You may not change this, so it stays as it is:';
+
+  @override
+  String get configurationLeftPrice =>
+      'The configuration states no price; give one here:';
+
+  @override
+  String get configurationLeftUnknownHere =>
+      'Not known here, so it did not arrive:';
+
+  @override
+  String get configurationLeftUnlinked =>
+      'What it refers to did not arrive; choose it here:';
+
+  @override
+  String get configurationLeftValue =>
+      'The value is not allowed here, so it stays as it is:';
+
+  @override
+  String get configurationLeftVatRate =>
+      'This business has no such tax rate; choose one here:';
+
+  @override
+  String configurationNamesAPerson(String part, String field) {
+    return '$part, $field: a text names a person or holds an address, a number or an account. Take it out there, then save again.';
+  }
+
+  @override
+  String configurationNamesAPersonHere(String field) {
+    return '$field: this text names a person or holds an address, a number or an account. Take it out above, then save again.';
+  }
+
+  @override
+  String get configurationPreviewStays =>
+      'What this business has under the same name stays as it is. Afterwards you read what did not arrive.';
+
+  @override
   String configurationRefusedPricesFile(String source, String target) {
     return 'Prices were not applied: this file is in $source and this business counts in $target.';
   }
@@ -12456,6 +12527,29 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get configurationRefusedTitle => 'Not applied';
+
+  @override
+  String configurationRowChangedHere(String part, String name, String fields) {
+    return '$part: “$name” was changed here. These stay as they are: $fields.';
+  }
+
+  @override
+  String configurationRowClash(String part, String name) {
+    return '$part: “$name” stays as it is. This business has its own of this name.';
+  }
+
+  @override
+  String configurationRowKeptHere(String part) {
+    return '$part: what this business said itself stays as it is.';
+  }
+
+  @override
+  String configurationRowOther(String part, String name) {
+    return '$part: “$name” needs a look.';
+  }
+
+  @override
+  String get configurationStillToDo => 'Still to be done here';
 
   @override
   String get configureWorkspaceTitle => 'Configure workspace';
@@ -15553,6 +15647,9 @@ class AppLocalizationsEn extends AppLocalizations {
       '501;Willowbrook Paper;Ines Hartwell;12 Quarry Lane;BN8 5AA;Lewes;GB\n502;Fennimore Coffee Roasters;Piet Fennimore;5 Dock Road;TN34 1AB;Hastings;GB\n503;;Lena Marsh;40 Field End;BN1 9QA;Brighton;GB\n504;Oakhurst Office Furniture;Karl Oakhurst;27 Station Yard;BN21 3XE;Eastbourne;GB\n505;Brightwell Cleaning;Rosa Brightwell;8 Priory Close;BN25 4AA;Seaford;GB';
 
   @override
+  String get deployEntityActivities => 'Activities';
+
+  @override
   String get deployEntityBookingRules => 'Booking rules';
 
   @override
@@ -15590,6 +15687,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get deployEntityServices => 'Services';
+
+  @override
+  String get deployEntitySetupAnswers => 'Answers of the setup';
 
   @override
   String get deployEntityTariffs => 'Tariffs';
@@ -34172,6 +34272,11 @@ class AppLocalizationsEn extends AppLocalizations {
       'You will add these yourself; a template never carries them:';
 
   @override
+  String localSlotClassTeacher(String names) {
+    return 'Who teaches: $names';
+  }
+
+  @override
   String get localSlotEinvoicePlatform => 'Your e-invoicing platform account';
 
   @override
@@ -34191,6 +34296,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get localSlotPaymentProvider => 'An online payment provider';
+
+  @override
+  String localSlotPrices(String currency, String names) {
+    return 'Your prices, if you do not count in $currency: $names';
+  }
 
   @override
   String get localSlotRecommended => 'Recommended';
@@ -64138,6 +64248,146 @@ class AppLocalizationsEn extends AppLocalizations {
   String get siteExemptionReason => 'VAT exemption mention (this entity)';
 
   @override
+  String get siteFiguresBookingsHelp =>
+      'Invoiced for bookings, without tax, by the month of the invoice.';
+
+  @override
+  String get siteFiguresClasses => 'Classes';
+
+  @override
+  String get siteFiguresClassesHelp =>
+      'What the classes held were worth, with tax, by the day of the class.';
+
+  @override
+  String get siteFiguresCompare => 'Compare the sites';
+
+  @override
+  String get siteFiguresCosts => 'Costs';
+
+  @override
+  String get siteFiguresCostsHelp =>
+      'What the business pays, as in the cost figures, by the day of the document.';
+
+  @override
+  String siteFiguresDeleted(String name) {
+    return '$name (deleted)';
+  }
+
+  @override
+  String get siteFiguresDeletedUnnamed => 'A deleted site';
+
+  @override
+  String get siteFiguresEmpty =>
+      'Nothing was invoiced, spent or booked at any site in this period.';
+
+  @override
+  String get siteFiguresFixClasses => 'Give the class rooms their place';
+
+  @override
+  String get siteFiguresFixCosts => 'Add a cost rule';
+
+  @override
+  String get siteFiguresFixGoods => 'Say where the storage places stand';
+
+  @override
+  String get siteFiguresGoods => 'Goods today';
+
+  @override
+  String get siteFiguresGoodsHelp =>
+      'What the goods in stock cost, as of today and not of the period.';
+
+  @override
+  String get siteFiguresHours => 'Hours used';
+
+  @override
+  String siteFiguresHoursAmount(String hours) {
+    return '$hours h';
+  }
+
+  @override
+  String get siteFiguresHoursHelp =>
+      'Hours seats were booked within the opening hours.';
+
+  @override
+  String get siteFiguresMeaning => 'What the figures count';
+
+  @override
+  String get siteFiguresNoSiteBookings =>
+      'invoice lines that sum up a month in which somebody booked at more than one site, or a booking without a place. Nobody can say which site they belong to.';
+
+  @override
+  String get siteFiguresNoSiteClasses =>
+      'classes in a class room that names no place of the plan.';
+
+  @override
+  String get siteFiguresNoSiteCosts =>
+      'costs that name no place and that no rule spreads, or that two rules claim.';
+
+  @override
+  String get siteFiguresNoSiteGoods =>
+      'goods in a storage place that stands nowhere.';
+
+  @override
+  String get siteFiguresNoSiteHours => 'hours on a floor that was deleted.';
+
+  @override
+  String get siteFiguresNoSiteRentals =>
+      'rentals whose place is no longer known.';
+
+  @override
+  String get siteFiguresNoneOpen => 'No figure of the sites is open to you.';
+
+  @override
+  String get siteFiguresNotOver =>
+      'The period is still running; the figures can change.';
+
+  @override
+  String get siteFiguresNotPlaced => 'Not placed';
+
+  @override
+  String siteFiguresNotPlacedMeaning(String figure, String why) {
+    return '$figure: $why';
+  }
+
+  @override
+  String get siteFiguresOneSite =>
+      'There is only one site, so there is nothing to compare.';
+
+  @override
+  String siteFiguresPartly(String figures) {
+    return 'Some amounts are missing in: $figures.';
+  }
+
+  @override
+  String get siteFiguresRentals => 'Rentals';
+
+  @override
+  String get siteFiguresRentalsHelp =>
+      'Places rented out, with tax, by the day the rental begins.';
+
+  @override
+  String get siteFiguresRoomHours => 'Room hours';
+
+  @override
+  String get siteFiguresRoomHoursHelp =>
+      'Hours rooms without a seat were booked within the opening hours.';
+
+  @override
+  String get siteFiguresSearchWords =>
+      'compare locations, which site earns more, revenue per site, costs per site, branches side by side';
+
+  @override
+  String get siteFiguresSum => 'Sum';
+
+  @override
+  String siteFiguresTakenOver(String day) {
+    return 'The sites of the floors are known day by day since $day. For the time before, each floor counts at the site it had on that day.';
+  }
+
+  @override
+  String get siteFiguresTitle => 'Sites side by side';
+
+  @override
   String get siteLegalId => 'Establishment registration (SIRET)';
 
   @override
@@ -69267,6 +69517,11 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get suppliersFieldNumberHelp =>
       'Leave blank for the next free number.';
+
+  @override
+  String suppliersGroupNumber(String number) {
+    return '$number (VAT group)';
+  }
 
   @override
   String suppliersHeld(String amount) {

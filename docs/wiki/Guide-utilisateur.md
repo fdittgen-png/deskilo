@@ -3867,6 +3867,7 @@ Un fournisseur a des contacts, chacun avec un rôle, et l’un d’eux est son c
 
 - Le contact d’achat préféré a une adresse e-mail. Une nouvelle commande au fournisseur démarre avec cette adresse comme destinataire et avec le délai comme jour attendu ; ce que vous saisissez par-dessus reste.
 - Un contact retiré n’est plus préféré et peut être rétabli. Un contact n’est jamais supprimé.
+- Si quelqu’un d’autre a modifié une valeur du fournisseur, de ses conditions ou d’un contact pendant que votre formulaire était ouvert, rien n’est écrasé : le formulaire reste ouvert avec votre saisie et montre la valeur enregistrée maintenant, qui l’a modifiée et quand. Touchez **Prendre** ou **Garder ma saisie**, puis enregistrez. Les modifications de valeurs différentes sont toutes conservées.
 - L’ancien texte de contact d’un fournisseur peut devenir son premier contact avec **Faire un contact de l’ancien texte de contact**.
 - Les rôles sont Commandes, Factures et paiements, Livraison, Comptabilité et Autre jusqu’à ce que vous teniez votre propre liste.
 - Une nouvelle facture du fournisseur propose son échéance : la date de la facture (ou aujourd’hui) plus les jours d’échéance. Le bon de commande et son e-mail nomment le contact d’achat préféré.
@@ -5501,6 +5502,28 @@ Vous voulez savoir à quoi sert une salle, une pièce, un bureau, une table, une
 - Ce qui se trouve dans le lieu compte aussi. Ce qui vaut pour tout l’étage ou tout le site est dit avec son nom, par exemple un bail « (pour Rez-de-chaussée) ».
 - La page a sa propre adresse : vous pouvez la copier ou l’ajouter à vos favoris. Qui l’ouvre voit ce qu’il a le droit de voir.
 - Une place seule et une place de parking n’ont pas de page à elles ; touchez-les sur le plan.
+
+<!-- anchor: user.space.site-figures -->
+### Les sites côte à côte
+
+**Public:** Propriétaire · Administrateur·rice
+
+Votre entreprise a plusieurs sites, et vous voulez voir ce que chacun a rapporté et coûté, et comment il a été utilisé.
+
+**Étapes**
+
+1. Ouvrez **Reporting**, puis **Sites côte à côte**. La page d’un site y mène aussi, avec **Comparer les sites**.
+2. Choisissez le mois, le trimestre ou l’année et avancez ou reculez avec les flèches. La page commence par le mois en cours.
+3. Chaque site a une ligne, ou une carte sur un téléphone : **Réservations**, **Locations**, **Cours**, **Coûts**, **Heures utilisées** et **Stock du jour**.
+4. Regardez **Sans site** : ces montants ne nomment aucun site. En dessous, la page dit pourquoi et, là où vous pouvez agir, ouvre le formulaire qui les situe.
+5. **Total** est le chiffre de toute l’entreprise.
+
+**Bon à savoir**
+
+- Les réservations sont hors taxe, les locations et les cours taxe comprise. La page n’additionne donc pas des chiffres de nature différente et n’affiche aucun bénéfice. Deux devises restent séparées.
+- Le stock est celui d’aujourd’hui, quelle que soit la période choisie.
+- Vous ne voyez que les chiffres que vous pouvez aussi ouvrir pour toute l’entreprise. Un chiffre absent n’est pas nommé.
+- Un étage qui a changé de site compte à chaque site pour les jours où il y était. Un site supprimé reste, marqué comme supprimé, dans les périodes où il avait quelque chose.
 
 <!-- anchor: user.space.editor.seat -->
 ### Configurer une place
@@ -7407,7 +7430,7 @@ Vous voulez un fichier contenant le plan et les réglages, pour le garder en sau
 **Bon à savoir**
 
 - Il contient les réglages et le plan. Il ne contient jamais de membres, de réservations ni de données financières, ni le code d'invitation ou les identifiants de paiement.
-- Avec **Configuration dans le fichier de l'espace** activée, le fichier contient aussi les tarifs, les taux de TVA, les règles, les rôles et plus encore.
+- Avec **Configuration dans le fichier de l'espace** activée, le fichier contient aussi les tarifs, les taux de TVA, les règles, les rôles, vos propres unités, vos activités, services et carnets, et les salles des cours. Un professeur, un client, un carnet vendu et un compteur ne voyagent jamais, et un prix garde sa devise : un espace qui compte dans une autre indique les siens.
 - Le fichier est enregistré sur votre appareil.
 
 **Voir aussi:** [Importer l'espace (XML)](#importer-lespace-xml)
@@ -7428,6 +7451,7 @@ Vous voulez appliquer un fichier exporté à un espace.
 **Bon à savoir**
 
 - Cela remplace le plan actuel et écrase les réglages. Impossible de revenir en arrière.
+- Ce que cet espace a sous le même nom reste tel quel, comme ce qui a été modifié ici. Ensuite, **Non appliqué** nomme chaque ligne qui n'est pas arrivée et pourquoi, avec **Configurer** à côté de ce que vous complétez ici. Un modèle appliqué à un espace répond de la même façon et cite sous **Encore à faire ici** les cours qui attendent encore un professeur.
 - Dès qu'un espace a des réservations, seule la configuration est appliquée. Le plan est conservé, et l'application le dit.
 - Un fichier illisible, ou qui ne vient pas de DesKilo, est refusé avec un message clair.
 - Quand le fichier contient une configuration et que **Configuration dans le fichier de l'espace** est désactivée dans cet espace, l'application demande d'abord : **Activer et appliquer** l'applique, **Importer sans la configuration** importe le reste, et l'aperçu indique alors « Configuration : non appliquée. » Seule une personne qui peut modifier la configuration se voit proposer de l'activer.

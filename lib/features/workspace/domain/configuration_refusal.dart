@@ -1,64 +1,113 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// #4028 — what a configuration applied to this business left out, and
-// why: its prices when the configuration counts in another currency, its
-// tax rates when it comes from another country. The server names each
-// refused entity (`refused`: entity, code, source, target); a person reads
-// one line per reason.
+// What a configuration applied to this business left out, and why. The server names each part or row it left out
+// (`refused`: entity, code, and the name, the field or the two currencies); a person reads one group per reason, with
+// the names.
+import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show JsonReader;
 
-/// Why an entity was left out.
+/// Why a part or a row was left out.
 enum ConfigurationRefusalCode {
+  /// This business has its own row of this name, and it stays.
+  clash('clash'),
+
+  /// A value was changed here and in the configuration; what stands here stays.
+  changedHere('changed_here'),
+
+  /// This business said it itself, and keeps it.
+  keptHere('kept_here'),
+
+  /// This installation does not know it.
+  unknownHere('unknown_here'),
+
   /// The configuration counts in another currency: its amounts stay out.
-  currency,
+  currency('currency'),
 
   /// The configuration comes from another country: its tax rates stay out.
-  country;
+  country('country'),
 
-  static ConfigurationRefusalCode? parse(Object? wire) => switch (wire) {
-    'currency' => ConfigurationRefusalCode.currency,
-    'country' => ConfigurationRefusalCode.country,
-    _ => null,
-  };
+  /// The configuration states no price.
+  price('price'),
+
+  /// This business has no such tax rate.
+  vatRate('vat_rate'),
+
+  /// What the row refers to did not arrive.
+  unlinked('unlinked'),
+
+  /// This business does not use the function the part belongs to.
+  feature('feature'),
+
+  /// The person may not change it.
+  permission('permission'),
+
+  /// The value does not fit here.
+  value('value'),
+
+  /// A configuration does not carry it.
+  notCarried('not_carried'),
+
+  /// A code of a newer server: told in one general sentence.
+  unknown('');
+
+  const ConfigurationRefusalCode(this.wire);
+
+  /// The code the server sends.
+  final String wire;
+
+  /// [wire] as this app reads it; one it does not know is [unknown], so nothing the server left out is lost.
+  static ConfigurationRefusalCode parse(String? wire) =>
+      values.firstWhere((c) => c != unknown && c.wire == wire, orElse: () => unknown);
 }
 
-/// One entity the import left out: [source] is the configuration's
-/// currency or country, [target] this business's.
+/// One part or row the import left out: [source] is the configuration's currency or country and [target] this
+/// business's, both empty where the server names a row; [name] is the row and [field] the detail of it.
 class ConfigurationRefusal {
   const ConfigurationRefusal({
     required this.entity,
     required this.code,
-    required this.source,
-    required this.target,
+    this.source = '',
+    this.target = '',
+    this.name = '',
+    this.field = '',
   });
 
   final String entity;
   final ConfigurationRefusalCode code;
   final String source;
   final String target;
+  final String name;
+  final String field;
 
-  /// The `refused` list of an import's or a template apply's answer; an
-  /// answer without one refused nothing.
+  /// Whether it says which two currencies or countries differ, which has a sentence of its own.
+  bool get statesBothSides => source.isNotEmpty && target.isNotEmpty;
+
+  /// One entry of the server's list.
+  factory ConfigurationRefusal._fromJson(Map<Object?, Object?> json) {
+    final r = JsonReader.of(json, context: 'configuration_refusal');
+    return ConfigurationRefusal(
+      entity: r.stringOr('entity'),
+      code: ConfigurationRefusalCode.parse(r.stringOrNull('code')),
+      source: r.stringOr('source'),
+      target: r.stringOr('target'),
+      name: r.stringOr('name'),
+      field: r.stringOr('field'),
+    );
+  }
+
+  /// The `refused` list of an import's or a template apply's answer; an answer without one refused nothing.
   static List<ConfigurationRefusal> listFrom(Object? result) => [
-    if (result is Map && result['refused'] is List)
-      for (final e in result['refused'] as List)
-        if (e is Map)
-          if (ConfigurationRefusalCode.parse(e['code']) case final code?)
-            ConfigurationRefusal(
-              entity: '${e['entity'] ?? ''}',
-              code: code,
-              source: '${e['source'] ?? ''}',
-              target: '${e['target'] ?? ''}',
-            ),
+    if (result is Map)
+      for (final e in JsonReader.of(result, context: 'configuration_refusals').list('refused'))
+        if (e is Map) ConfigurationRefusal._fromJson(e),
   ];
 
-  /// One refusal per reason, in the order the reasons first appear: every
-  /// priced entity left out for the same two currencies is one sentence.
-  static List<ConfigurationRefusal> perReason(List<ConfigurationRefusal> all) {
-    final seen = <ConfigurationRefusalCode>{};
-    return [
-      for (final r in all)
-        if (seen.add(r.code)) r,
-    ];
+  /// [all] by reason, in the order the reasons first appear.
+  static Map<ConfigurationRefusalCode, List<ConfigurationRefusal>> byReason(List<ConfigurationRefusal> all) {
+    final out = <ConfigurationRefusalCode, List<ConfigurationRefusal>>{};
+    for (final r in all) {
+      (out[r.code] ??= []).add(r);
+    }
+    return out;
   }
 
   @override
@@ -67,12 +116,13 @@ class ConfigurationRefusal {
       other.entity == entity &&
       other.code == code &&
       other.source == source &&
-      other.target == target;
+      other.target == target &&
+      other.name == name &&
+      other.field == field;
 
   @override
-  int get hashCode => Object.hash(entity, code, source, target);
+  int get hashCode => Object.hash(entity, code, source, target, name, field);
 
   @override
-  String toString() =>
-      'ConfigurationRefusal($entity, ${code.name}, $source → $target)';
+  String toString() => 'ConfigurationRefusal($entity, ${code.name}, $source → $target, $name, $field)';
 }

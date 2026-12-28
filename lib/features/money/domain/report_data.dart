@@ -10,7 +10,7 @@
 // facts from the providers are presentation/report_facts_of.dart; the
 // widget boundary for the words is presentation/report_strings_l10n.dart.
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
-import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
+import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show isoDay;
 import 'package:deskilo_tax_reference/deskilo_tax_reference.dart';
 import 'package:deskilo_vat_declaration/deskilo_vat_declaration.dart';
 import 'package:intl/intl.dart';
@@ -153,9 +153,24 @@ Map<String, Object?> legalMentionData(
   };
 }
 
+/// [legalMentionData] of a letter that is no invoice: its statutory notes name the law in force on the day [on] it is
+/// dated; without a day, the last confirmed one.
+Map<String, Object?> letterMentionData(
+  ReportStrings strings,
+  Workspace? workspace, {
+  required TaxReferenceSet reference,
+  required DateTime? on,
+  PaymentTerms? memberTerms,
+}) => {
+  ...legalMentionData(strings, workspace, reference: reference, memberTerms: memberTerms),
+  ...statutoryMentionData((workspace: workspace, seller: null, buyer: null, reverseCharged: false, counterpartyCategory: '',
+    rateExemptionReasons: const [], frozen: null), reference: reference, asOf: on == null ? null : isoDay(on), strings: strings),
+};
+
 /// [legalMentionData] of an invoice: its frozen parties and clauses, and the
 /// statutory texts in force on the day it was issued (#2478), so a text
-/// changed later never reaches a document issued before.
+/// changed later never reaches a document issued before. A credit note has
+/// those of the invoice it credits ([notesDayOf]).
 Map<String, Object?> _invoiceLegalMentionData(
   ReportStrings strings,
   Invoice invoice,
@@ -181,7 +196,7 @@ Map<String, Object?> _invoiceLegalMentionData(
     counterpartyCategory: invoice.counterpartyCategory,
     rateExemptionReasons: rateReasons,
     frozen: invoice.legalClauses,
-  ), lines: isLegacyInvoice(invoice) ? const [] : invoice.lines, asOf: isoDay(invoice.issuedAt), strings: strings, sold: suppliesOutsideUnion(invoice));
+  ), lines: isLegacyInvoice(invoice) ? const [] : invoice.lines, asOf: notesDayOf(invoice), strings: strings, sold: suppliesOutsideUnion(invoice));
   // The stamp duty is due because no VAT is: it is said under the reason.
   final stamp = stampDutyMention(invoice);
   return {
@@ -425,7 +440,6 @@ typedef StatutoryMentionInput = ({
 /// invoice would freeze one on [asOf]. A document without [lines] has one
 /// sentence for everything. [strings] are the words of the document's language,
 /// and [sold] is what a customer outside the Union buys.
-@visibleForTesting
 Map<String, Object?> statutoryMentionData(
   StatutoryMentionInput c, {
   Iterable<InvoiceLine> lines = const [],

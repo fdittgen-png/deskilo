@@ -20,16 +20,19 @@ import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/currency_field.dart';
 import '../../../../core/ui/dropdown_field.dart';
-import '../../../../core/ui/form_choice_controls.dart';
 import '../../../../core/ui/form_kit.dart';
+import '../../../../core/ui/moved_values.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../application/supplier_contact_commands.dart';
 import '../../domain/payment_term_profile.dart';
 import '../../domain/supplier_contact.dart';
+import '../../domain/supplier_saved_values.dart';
 import '../../providers/payment_term_profile_providers.dart';
 import '../../providers/supplier_contact_providers.dart';
 import '../payment_term_profile_names.dart';
 import '../supplier_contact_names.dart';
+import 'supplier_contact_form.dart';
+import 'supplier_moved_words.dart';
 
 /// What a refusal says.
 String _problemText(AppLocalizations l10n, SupplierContactProblem problem) => switch (problem) {
@@ -38,6 +41,7 @@ String _problemText(AppLocalizations l10n, SupplierContactProblem problem) => sw
   SupplierContactProblem.emailInvalid => l10n.supplierContactEmailInvalid,
   SupplierContactProblem.preferredNeedsEmail => l10n.supplierContactPreferredNeedsEmail,
   SupplierContactProblem.termsInvalid => l10n.supplierTermsInvalid,
+  SupplierContactProblem.changedMeanwhile => l10n.movedValuesTitle,
   SupplierContactProblem.failed => l10n.supplierContactSaveFailed,
 };
 
@@ -63,100 +67,27 @@ class _SupplierContactsDialog extends ConsumerWidget {
     if (problem != null && context.mounted) AppSnack.error(context, _problemText(context.l10n, problem));
   }
 
+  /// Opens the form of [contact], or of a new one.
   Future<void> _edit(BuildContext context, WidgetRef ref, SupplierContact? contact, List<SupplierContactRole> roles) async {
     final l10n = context.l10n;
     final commands = ref.read(supplierContactCommandsProvider);
-    final active = activeSupplierContactRoles(roles);
-    final fields = FormControllers({
-      'contactName': contact?.name ?? '',
-      'contactEmail': contact?.email ?? '',
-      'contactPhone': contact?.phone ?? '',
-      'contactNote': contact?.note ?? '',
-    });
-    var roleId = contact?.roleId ?? active.firstOrNull?.id;
-    var preferred = contact?.preferred ?? false;
+    final form = SupplierContactForm(contact, supplierId: supplier.id, roles: roles);
     await showScopedFormSheet(
       context,
       (ref) => AppFormSheet(
         title: contact == null ? l10n.supplierContactAdd : l10n.supplierContactEditTitle,
         submitLabel: MaterialLocalizations.of(ref.context).saveButtonLabel,
         submitKey: const ValueKey('supplier-contact-save'),
-        onDispose: fields.dispose,
-        validate: () => {
-          if (fields.text('contactName').trim().isEmpty) 'contactName': l10n.supplierContactNameRequired,
-        },
+        onDispose: form.dispose,
+        validate: () => {if (!form.named) 'contactName': l10n.supplierContactNameRequired},
         onSubmit: () async {
-          final role = roleId;
-          if (role == null) return l10n.supplierContactSaveFailed;
-          final problem = await commands.saveContact(
-            workspaceId,
-            SupplierContactDraft(
-              id: contact?.id,
-              supplierId: supplier.id,
-              name: fields.text('contactName'),
-              roleId: role,
-              email: fields.text('contactEmail'),
-              phone: fields.text('contactPhone'),
-              note: fields.text('contactNote'),
-              preferred: preferred,
-            ),
-          );
+          final draft = form.draft();
+          if (draft == null) return l10n.supplierContactSaveFailed;
+          final problem = await commands.saveContact(workspaceId, draft, onMoved: form.moved.refused);
           ref.invalidate(supplierContactsProvider(_key));
           return problem == null ? null : _problemText(l10n, problem);
         },
-        builder: (context, refresh) => [
-          AppTextField(
-            key: const ValueKey('supplier-contact-name'),
-            controller: fields['contactName'],
-            fieldKey: 'contactName',
-            label: l10n.supplierContactName,
-            autofocus: true,
-          ),
-          const FormGap(),
-          AppDropdownField<String>(
-            key: const ValueKey('supplier-contact-role'),
-            label: l10n.supplierContactRole,
-            value: roleId,
-            items: [
-              for (final r in roles)
-                if (!r.retired || r.id == contact?.roleId) (r.id, supplierContactRoleName(l10n, r)),
-            ],
-            onChanged: (v) {
-              roleId = v ?? roleId;
-              refresh();
-            },
-          ),
-          const FormGap(),
-          AppTextField(
-            key: const ValueKey('supplier-contact-email'),
-            controller: fields['contactEmail'],
-            fieldKey: 'contactEmail',
-            label: l10n.supplierContactEmail,
-            keyboardType: TextInputType.emailAddress,
-            autofillHints: const [AutofillHints.email],
-          ),
-          const FormGap(),
-          AppTextField(
-            key: const ValueKey('supplier-contact-phone'),
-            controller: fields['contactPhone'],
-            fieldKey: 'contactPhone',
-            label: l10n.billingCustomerPhone,
-            keyboardType: TextInputType.phone,
-            autofillHints: const [AutofillHints.telephoneNumber],
-          ),
-          const FormGap(),
-          AppTextField(key: const ValueKey('supplier-contact-note'), controller: fields['contactNote'], fieldKey: 'contactNote', label: l10n.supplierContactNote),
-          if (!(contact?.retired ?? false))
-            AppSwitchRow(
-              key: const ValueKey('supplier-contact-preferred'),
-              title: l10n.supplierContactPreferred,
-              value: preferred,
-              onChanged: (v) {
-                preferred = v;
-                refresh();
-              },
-            ),
-        ],
+        builder: (context, refresh) => [SupplierContactFields(form: form, refresh: refresh)],
       ),
     );
   }
@@ -254,11 +185,12 @@ class _SupplierContactsDialog extends ConsumerWidget {
               AsyncReadBody<SupplierTerms>.part(
                 value: ref.watch(supplierTermsProvider(_key)),
                 onRetry: () => ref.invalidate(supplierTermsProvider(_key)),
-                data: (terms) => _Terms(key: ValueKey('supplier-terms-${supplier.id}'), terms: terms, profiles: profiles, onSave: (t) async {
-                  final problem = await commands.saveTerms(workspaceId, supplier.id, t);
+                data: (terms) => _Terms(key: ValueKey('supplier-terms-${supplier.id}'), terms: terms, profiles: profiles, onSave: (t, seen, onMoved) async {
+                  final problem = await commands.saveTerms(workspaceId, supplier.id, t, seen: seen, onMoved: onMoved);
                   // the saved terms are no typed work to lose: the task closes without asking
                   if (problem == null && context.mounted) TaskSession.maybeOf(context)?.completed();
-                  if (context.mounted) await _done(context, ref, problem);
+                  // the notes under the fields say it where somebody else changed a term
+                  if (context.mounted) await _done(context, ref, problem == SupplierContactProblem.changedMeanwhile ? null : problem);
                 }),
               ),
             ],
@@ -276,7 +208,9 @@ class _Terms extends StatefulWidget {
 
   /// The active profiles the supplier may name; none: the picker is not shown.
   final List<PaymentTermProfile> profiles;
-  final Future<void> Function(SupplierTerms terms) onSave;
+
+  /// Saves the terms of a form that showed the second; the third hears the values somebody else changed since.
+  final Future<void> Function(SupplierTerms terms, Map<String, Object?> seen, OnMoved onMoved) onSave;
 
   @override
   State<_Terms> createState() => _TermsState();
@@ -288,8 +222,55 @@ class _TermsState extends State<_Terms> {
   late final _lead = TextEditingController(text: widget.terms.orderLeadDays?.toString() ?? '');
   late String? _profile = widget.terms.paymentTermProfileId;
 
+  /// What the form showed of each term, and of one somebody else changed what the person was told.
+  late final Map<String, Object?> _seen = supplierTermValues(widget.terms);
+
+  /// The terms somebody else changed meanwhile. A decision about them is saved with the next press of Save.
+  late final MovedValues _moved = MovedValues(put: (value) => setState(() => _put(value.column, value.now)), again: () {});
+
+  /// Puts what is stored in [column] into its field.
+  void _put(String column, Object? stored) {
+    switch (column) {
+      case SupplierColumn.orderCurrency:
+        _currency.text = '${stored ?? ''}';
+      case SupplierColumn.termDays:
+        _term.text = '${stored ?? ''}';
+      case SupplierColumn.leadDays:
+        _lead.text = '${stored ?? ''}';
+      case SupplierColumn.termProfile:
+        _profile = stored as String?;
+    }
+  }
+
+  /// The terms were read again: a field nobody touched shows what is stored now, one that was typed in keeps its text.
+  @override
+  void didUpdateWidget(_Terms old) {
+    super.didUpdateWidget(old);
+    final typed = supplierTermValues(_entered());
+    for (final MapEntry(key: column, value: now) in supplierTermValues(widget.terms).entries) {
+      final untouched = typed[column] == _seen[column];
+      if (untouched && typed[column] != now) _put(column, now);
+      if (untouched || typed[column] == now) _seen[column] = now;
+    }
+  }
+
+  /// The terms as entered.
+  SupplierTerms _entered() => SupplierTerms(
+    orderCurrency: _currency.text.trim().isEmpty ? null : _currency.text.trim().toUpperCase(),
+    paymentTermDays: _days(_term),
+    orderLeadDays: _days(_lead),
+    paymentTermProfileId: _profile,
+  );
+
+  /// Saves what is entered over what was seen.
+  Future<void> _save() {
+    _seen.addAll(_moved.handOver());
+    return widget.onSave(_entered(), Map.of(_seen), _moved.refused);
+  }
+
   @override
   void dispose() {
+    _moved.dispose();
     _currency.dispose();
     _term.dispose();
     _lead.dispose();
@@ -302,53 +283,50 @@ class _TermsState extends State<_Terms> {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final digits = [FilteringTextInputFormatter.digitsOnly];
-    return Column(
+    final names = {for (final p in widget.profiles) p.id: paymentTermProfileName(l10n, p)};
+    return MovedValuesScope(values: _moved, words: (value) => supplierMovedWords(context, value, seen: _seen, names: names), child: Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        CurrencyField(textKey: const ValueKey('supplier-terms-currency'), controller: _currency, label: l10n.supplierTermsCurrency),
+        MovedValuePlace(
+          columns: const {SupplierColumn.orderCurrency},
+          child: CurrencyField(textKey: const ValueKey('supplier-terms-currency'), controller: _currency, label: l10n.supplierTermsCurrency),
+        ),
         if (widget.profiles.isNotEmpty) ...[
           const FormGap(),
-          AppDropdownField<String?>(
+          MovedValuePlace(columns: const {SupplierColumn.termProfile}, child: AppDropdownField<String?>(
             key: const ValueKey('supplier-terms-profile'),
             label: l10n.paymentTermProfileField,
             value: widget.profiles.any((p) => p.id == _profile) ? _profile : null,
             items: [(null, l10n.paymentTermProfileNone), for (final p in widget.profiles) (p.id, paymentTermProfileName(l10n, p))],
             onChanged: (v) => setState(() => _profile = v),
-          ),
+          )),
         ],
         const FormGap(),
-        AppTextField(
+        MovedValuePlace(columns: const {SupplierColumn.termDays}, child: AppTextField(
           key: const ValueKey('supplier-terms-payment-days'),
           controller: _term,
           label: l10n.supplierTermsPaymentDays,
           keyboardType: TextInputType.number,
           inputFormatters: digits,
-        ),
+        )),
         const FormGap(),
-        AppTextField(
+        MovedValuePlace(columns: const {SupplierColumn.leadDays}, child: AppTextField(
           key: const ValueKey('supplier-terms-lead-days'),
           controller: _lead,
           label: l10n.supplierTermsLeadDays,
           keyboardType: TextInputType.number,
           inputFormatters: digits,
-        ),
+        )),
         const FormGap(),
         Align(
           alignment: AlignmentDirectional.centerEnd,
           child: FilledButton(
             key: const ValueKey('supplier-terms-save'),
-            onPressed: () => widget.onSave(
-              SupplierTerms(
-                orderCurrency: _currency.text.trim().isEmpty ? null : _currency.text.trim().toUpperCase(),
-                paymentTermDays: _days(_term),
-                orderLeadDays: _days(_lead),
-                paymentTermProfileId: _profile,
-              ),
-            ),
+            onPressed: _save,
             child: Text(MaterialLocalizations.of(context).saveButtonLabel),
           ),
         ),
       ],
-    );
+    ));
   }
 }

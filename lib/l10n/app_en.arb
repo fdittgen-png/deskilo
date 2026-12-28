@@ -16458,6 +16458,91 @@
   "@composerMention": {
     "description": "workspace groups: rename, description, admins, info"
   },
+  "configurationFieldCovers": "What it covers",
+  "@configurationFieldCovers": {
+    "description": "Name of a field: what a pass covers"
+  },
+  "configurationFieldOther": "another detail",
+  "@configurationFieldOther": {
+    "description": "A field of a configuration without a name of its own"
+  },
+  "configurationLeftChangedHere": "Changed here and in the configuration; what stands here stays:",
+  "@configurationLeftChangedHere": {
+    "description": "Reason over the rows left out"
+  },
+  "configurationLeftClash": "This business has its own of this name, and it stays:",
+  "@configurationLeftClash": {
+    "description": "Reason over the rows left out"
+  },
+  "configurationLeftCurrency": "Priced in another currency; give a price here:",
+  "@configurationLeftCurrency": {
+    "description": "Reason over the rows left out"
+  },
+  "configurationLeftFeature": "This business does not use what this belongs to, so it did not arrive:",
+  "@configurationLeftFeature": {
+    "description": "Reason over the rows left out"
+  },
+  "configurationLeftKeptHere": "This business said this itself, and keeps it:",
+  "@configurationLeftKeptHere": {
+    "description": "Reason over the rows left out"
+  },
+  "configurationLeftNotCarried": "A configuration does not carry this, so it stays as it is:",
+  "@configurationLeftNotCarried": {
+    "description": "Reason over the rows left out"
+  },
+  "configurationLeftOther": "This did not arrive.",
+  "@configurationLeftOther": {
+    "description": "Reason over rows left out with a code this app does not know"
+  },
+  "configurationLeftPermission": "You may not change this, so it stays as it is:",
+  "@configurationLeftPermission": {
+    "description": "Reason over the rows left out"
+  },
+  "configurationLeftPrice": "The configuration states no price; give one here:",
+  "@configurationLeftPrice": {
+    "description": "Reason over the rows left out"
+  },
+  "configurationLeftUnknownHere": "Not known here, so it did not arrive:",
+  "@configurationLeftUnknownHere": {
+    "description": "Reason over the rows left out"
+  },
+  "configurationLeftUnlinked": "What it refers to did not arrive; choose it here:",
+  "@configurationLeftUnlinked": {
+    "description": "Reason over the rows left out"
+  },
+  "configurationLeftValue": "The value is not allowed here, so it stays as it is:",
+  "@configurationLeftValue": {
+    "description": "Reason over the rows left out"
+  },
+  "configurationLeftVatRate": "This business has no such tax rate; choose one here:",
+  "@configurationLeftVatRate": {
+    "description": "Reason over the rows left out"
+  },
+  "configurationNamesAPerson": "{part}, {field}: a text names a person or holds an address, a number or an account. Take it out there, then save again.",
+  "@configurationNamesAPerson": {
+    "description": "A save is refused because a text of a part names a person",
+    "placeholders": {
+      "part": {
+        "type": "String"
+      },
+      "field": {
+        "type": "String"
+      }
+    }
+  },
+  "configurationNamesAPersonHere": "{field}: this text names a person or holds an address, a number or an account. Take it out above, then save again.",
+  "@configurationNamesAPersonHere": {
+    "description": "A save is refused because a text typed in the sheet names a person",
+    "placeholders": {
+      "field": {
+        "type": "String"
+      }
+    }
+  },
+  "configurationPreviewStays": "What this business has under the same name stays as it is. Afterwards you read what did not arrive.",
+  "@configurationPreviewStays": {
+    "description": "Restore preview: rows of the same name stay, and the answer tells what stayed out"
+  },
   "configurationRefusedPricesFile": "Prices were not applied: this file is in {source} and this business counts in {target}.",
   "@configurationRefusedPricesFile": {
     "description": "#4028 A restored file counts in another currency; source and target are currency codes (EUR, GBP)",
@@ -16509,6 +16594,58 @@
   "configurationRefusedTitle": "Not applied",
   "@configurationRefusedTitle": {
     "description": "#4028 Title of the dialog that lists what a restored file or an applied template left out"
+  },
+  "configurationRowChangedHere": "{part}: “{name}” was changed here. These stay as they are: {fields}.",
+  "@configurationRowChangedHere": {
+    "description": "Preview: the fields of a row that were changed here stay",
+    "placeholders": {
+      "part": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      },
+      "fields": {
+        "type": "String"
+      }
+    }
+  },
+  "configurationRowClash": "{part}: “{name}” stays as it is. This business has its own of this name.",
+  "@configurationRowClash": {
+    "description": "Preview: a row stays because the business has its own of the name",
+    "placeholders": {
+      "part": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "configurationRowKeptHere": "{part}: what this business said itself stays as it is.",
+  "@configurationRowKeptHere": {
+    "description": "Preview: what the business said itself stays",
+    "placeholders": {
+      "part": {
+        "type": "String"
+      }
+    }
+  },
+  "configurationRowOther": "{part}: “{name}” needs a look.",
+  "@configurationRowOther": {
+    "description": "Preview: a row needs a look for a reason this app does not know",
+    "placeholders": {
+      "part": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "configurationStillToDo": "Still to be done here",
+  "@configurationStillToDo": {
+    "description": "Title over what a person still does after a configuration arrived"
   },
   "configureWorkspaceTitle": "Configure workspace",
   "@configureWorkspaceTitle": {
@@ -20980,6 +21117,10 @@
   "@demoTakeOnSuppliers": {
     "description": "a table of the example, never shown as it is: one record per line, its cells separated by semicolons. Number; firm; person to ask; street; postal code; city; country code. Invented firms. The line 503 has no name, on purpose."
   },
+  "deployEntityActivities": "Activities",
+  "@deployEntityActivities": {
+    "description": "Part of a configuration: the activities services are sorted under"
+  },
   "deployEntityBookingRules": "Booking rules",
   "@deployEntityBookingRules": {
     "description": "#988/#990 deployments: deployEntityBookingRules"
@@ -21031,6 +21172,10 @@
   "deployEntityServices": "Services",
   "@deployEntityServices": {
     "description": "#988/#990 deployments: deployEntityServices"
+  },
+  "deployEntitySetupAnswers": "Answers of the setup",
+  "@deployEntitySetupAnswers": {
+    "description": "Part of a configuration: what was answered in the setup"
   },
   "deployEntityTariffs": "Tariffs",
   "@deployEntityTariffs": {
@@ -45775,6 +45920,15 @@
   "@localNeedsTitle": {
     "description": "#1656 local_setup"
   },
+  "localSlotClassTeacher": "Who teaches: {names}",
+  "@localSlotClassTeacher": {
+    "description": "Still to be done: the classes that need a teacher",
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
   "localSlotEinvoicePlatform": "Your e-invoicing platform account",
   "@localSlotEinvoicePlatform": {
     "description": "#1656 local_setup"
@@ -45803,6 +45957,18 @@
   "localSlotPaymentProvider": "An online payment provider",
   "@localSlotPaymentProvider": {
     "description": "#1656 local_setup"
+  },
+  "localSlotPrices": "Your prices, if you do not count in {currency}: {names}",
+  "@localSlotPrices": {
+    "description": "Still to be done: prices stated in another currency",
+    "placeholders": {
+      "currency": {
+        "type": "String"
+      },
+      "names": {
+        "type": "String"
+      }
+    }
   },
   "localSlotRecommended": "Recommended",
   "@localSlotRecommended": {
@@ -84294,6 +84460,186 @@
   "@siteExemptionReason": {
     "description": "#948 site registrations: siteExemptionReason"
   },
+  "siteFiguresBookingsHelp": "Invoiced for bookings, without tax, by the month of the invoice.",
+  "@siteFiguresBookingsHelp": {
+    "description": "What a figure of the sites counts, under its column"
+  },
+  "siteFiguresClasses": "Classes",
+  "@siteFiguresClasses": {
+    "description": "Text on the page of the figures of the sites"
+  },
+  "siteFiguresClassesHelp": "What the classes held were worth, with tax, by the day of the class.",
+  "@siteFiguresClassesHelp": {
+    "description": "What a figure of the sites counts, under its column"
+  },
+  "siteFiguresCompare": "Compare the sites",
+  "@siteFiguresCompare": {
+    "description": "Line on the page of a site that opens the figures of all sites"
+  },
+  "siteFiguresCosts": "Costs",
+  "@siteFiguresCosts": {
+    "description": "Text on the page of the figures of the sites"
+  },
+  "siteFiguresCostsHelp": "What the business pays, as in the cost figures, by the day of the document.",
+  "@siteFiguresCostsHelp": {
+    "description": "What a figure of the sites counts, under its column"
+  },
+  "siteFiguresDeleted": "{name} (deleted)",
+  "@siteFiguresDeleted": {
+    "description": "Text on the page of the figures of the sites",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "siteFiguresDeletedUnnamed": "A deleted site",
+  "@siteFiguresDeletedUnnamed": {
+    "description": "Text on the page of the figures of the sites"
+  },
+  "siteFiguresEmpty": "Nothing was invoiced, spent or booked at any site in this period.",
+  "@siteFiguresEmpty": {
+    "description": "Text on the page of the figures of the sites"
+  },
+  "siteFiguresFixClasses": "Give the class rooms their place",
+  "@siteFiguresFixClasses": {
+    "description": "Button to the form that places such an amount"
+  },
+  "siteFiguresFixCosts": "Add a cost rule",
+  "@siteFiguresFixCosts": {
+    "description": "Button to the form that places such an amount"
+  },
+  "siteFiguresFixGoods": "Say where the storage places stand",
+  "@siteFiguresFixGoods": {
+    "description": "Button to the form that places such an amount"
+  },
+  "siteFiguresGoods": "Goods today",
+  "@siteFiguresGoods": {
+    "description": "Text on the page of the figures of the sites"
+  },
+  "siteFiguresGoodsHelp": "What the goods in stock cost, as of today and not of the period.",
+  "@siteFiguresGoodsHelp": {
+    "description": "What a figure of the sites counts, under its column"
+  },
+  "siteFiguresHours": "Hours used",
+  "@siteFiguresHours": {
+    "description": "Text on the page of the figures of the sites"
+  },
+  "siteFiguresHoursAmount": "{hours} h",
+  "@siteFiguresHoursAmount": {
+    "description": "Text on the page of the figures of the sites",
+    "placeholders": {
+      "hours": {
+        "type": "String"
+      }
+    }
+  },
+  "siteFiguresHoursHelp": "Hours seats were booked within the opening hours.",
+  "@siteFiguresHoursHelp": {
+    "description": "What a figure of the sites counts, under its column"
+  },
+  "siteFiguresMeaning": "What the figures count",
+  "@siteFiguresMeaning": {
+    "description": "Text on the page of the figures of the sites"
+  },
+  "siteFiguresNoSiteBookings": "invoice lines that sum up a month in which somebody booked at more than one site, or a booking without a place. Nobody can say which site they belong to.",
+  "@siteFiguresNoSiteBookings": {
+    "description": "Why an amount of this figure stands at no site; follows the name of the figure"
+  },
+  "siteFiguresNoSiteClasses": "classes in a class room that names no place of the plan.",
+  "@siteFiguresNoSiteClasses": {
+    "description": "Why an amount of this figure stands at no site; follows the name of the figure"
+  },
+  "siteFiguresNoSiteCosts": "costs that name no place and that no rule spreads, or that two rules claim.",
+  "@siteFiguresNoSiteCosts": {
+    "description": "Why an amount of this figure stands at no site; follows the name of the figure"
+  },
+  "siteFiguresNoSiteGoods": "goods in a storage place that stands nowhere.",
+  "@siteFiguresNoSiteGoods": {
+    "description": "Why an amount of this figure stands at no site; follows the name of the figure"
+  },
+  "siteFiguresNoSiteHours": "hours on a floor that was deleted.",
+  "@siteFiguresNoSiteHours": {
+    "description": "Why an amount of this figure stands at no site; follows the name of the figure"
+  },
+  "siteFiguresNoSiteRentals": "rentals whose place is no longer known.",
+  "@siteFiguresNoSiteRentals": {
+    "description": "Why an amount of this figure stands at no site; follows the name of the figure"
+  },
+  "siteFiguresNoneOpen": "No figure of the sites is open to you.",
+  "@siteFiguresNoneOpen": {
+    "description": "Text on the page of the figures of the sites"
+  },
+  "siteFiguresNotOver": "The period is still running; the figures can change.",
+  "@siteFiguresNotOver": {
+    "description": "Text on the page of the figures of the sites"
+  },
+  "siteFiguresNotPlaced": "Not placed",
+  "@siteFiguresNotPlaced": {
+    "description": "Row of the amounts no site is named for"
+  },
+  "siteFiguresNotPlacedMeaning": "{figure}: {why}",
+  "@siteFiguresNotPlacedMeaning": {
+    "description": "Text on the page of the figures of the sites",
+    "placeholders": {
+      "figure": {
+        "type": "String"
+      },
+      "why": {
+        "type": "String"
+      }
+    }
+  },
+  "siteFiguresOneSite": "There is only one site, so there is nothing to compare.",
+  "@siteFiguresOneSite": {
+    "description": "Text on the page of the figures of the sites"
+  },
+  "siteFiguresPartly": "Some amounts are missing in: {figures}.",
+  "@siteFiguresPartly": {
+    "description": "Text on the page of the figures of the sites",
+    "placeholders": {
+      "figures": {
+        "type": "String"
+      }
+    }
+  },
+  "siteFiguresRentals": "Rentals",
+  "@siteFiguresRentals": {
+    "description": "Text on the page of the figures of the sites"
+  },
+  "siteFiguresRentalsHelp": "Places rented out, with tax, by the day the rental begins.",
+  "@siteFiguresRentalsHelp": {
+    "description": "What a figure of the sites counts, under its column"
+  },
+  "siteFiguresRoomHours": "Room hours",
+  "@siteFiguresRoomHours": {
+    "description": "Text on the page of the figures of the sites"
+  },
+  "siteFiguresRoomHoursHelp": "Hours rooms without a seat were booked within the opening hours.",
+  "@siteFiguresRoomHoursHelp": {
+    "description": "What a figure of the sites counts, under its column"
+  },
+  "siteFiguresSearchWords": "compare locations, which site earns more, revenue per site, costs per site, branches side by side",
+  "@siteFiguresSearchWords": {
+    "description": "Everyday words, separated by commas, by which the search finds the page of the sites side by side."
+  },
+  "siteFiguresSum": "Sum",
+  "@siteFiguresSum": {
+    "description": "Row with the figure of the whole business"
+  },
+  "siteFiguresTakenOver": "The sites of the floors are known day by day since {day}. For the time before, each floor counts at the site it had on that day.",
+  "@siteFiguresTakenOver": {
+    "description": "Text on the page of the figures of the sites",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "siteFiguresTitle": "Sites side by side",
+  "@siteFiguresTitle": {
+    "description": "Title of the page that puts the figures of the sites side by side, and its menu entry"
+  },
   "siteLegalId": "Establishment registration (SIRET)",
   "@siteLegalId": {
     "description": "#945 sites: siteLegalId"
@@ -91083,6 +91429,15 @@
   "suppliersFieldNumberHelp": "Leave blank for the next free number.",
   "@suppliersFieldNumberHelp": {
     "description": "#2567 suppliers"
+  },
+  "suppliersGroupNumber": "{number} (VAT group)",
+  "@suppliersGroupNumber": {
+    "description": "A VAT number that belongs to a VAT group, in the note about a value somebody else changed. The number is a reference.",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
   },
   "suppliersHeld": "On hold: {amount}",
   "@suppliersHeld": {

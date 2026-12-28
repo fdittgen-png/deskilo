@@ -3867,6 +3867,7 @@ Un fornitore ha contatti, ciascuno con un ruolo, e uno di essi è il suo contatt
 
 - Il contatto di acquisto preferito ha un indirizzo e-mail. Un nuovo ordine al fornitore parte con quell’indirizzo come destinatario e con il tempo di consegna come giorno atteso; ciò che si scrive sopra resta.
 - Un contatto ritirato non è più preferito e si può ripristinare. Un contatto non viene mai eliminato.
+- Se qualcun altro ha cambiato un valore del fornitore, delle sue condizioni o di un contatto mentre il modulo era aperto, nulla viene sovrascritto: il modulo resta aperto con ciò che ha scritto e mostra il valore salvato ora, chi l’ha cambiato e quando. Tocchi **Prendi** o **Tieni il mio**, poi salvi. Le modifiche di valori diversi restano tutte.
 - Il vecchio testo di contatto di un fornitore può diventare il suo primo contatto con **Fare un contatto dal vecchio testo di contatto**.
 - I ruoli sono Ordini, Fatture e pagamenti, Consegna, Contabilità e Altro finché non si tiene un elenco proprio.
 - Una nuova fattura del fornitore propone la sua scadenza: la data della fattura (o oggi) più i giorni di scadenza. L’ordine e la sua e-mail nominano il contatto di acquisto preferito.
@@ -5501,6 +5502,28 @@ Vuole sapere a cosa serve una sala, una stanza, un ufficio, un tavolo, una sala 
 - Conta anche ciò che si trova nel luogo. Ciò che vale per tutto il piano o tutta la sede è detto con il suo nome, per esempio un contratto «(per Piano terra)».
 - La pagina ha un indirizzo proprio: può copiarlo o salvarlo tra i preferiti. Chi la apre vede ciò che può vedere.
 - Un posto singolo e un posto auto non hanno una pagina propria; li tocchi sulla pianta.
+
+<!-- anchor: user.space.site-figures -->
+### Le sedi a confronto
+
+**Destinatari:** Proprietario · Amministratore
+
+La sua attività ha più di una sede e vuole vedere quanto ciascuna ha incassato e speso e come è stata usata.
+
+**Passaggi**
+
+1. Apra **Reportistica**, poi **Sedi a confronto**. Anche la pagina di una sede porta lì, con **Confronta le sedi**.
+2. Scelga mese, trimestre o anno e si sposti con le frecce. La pagina inizia con il mese in corso.
+3. Ogni sede ha una riga, o una scheda sul telefono: **Prenotazioni**, **Noleggi**, **Corsi**, **Costi**, **Ore usate** e **Merci oggi**.
+4. Guardi **Senza sede**: questi importi non indicano alcuna sede. Sotto, la pagina dice perché e, dove può fare qualcosa, apre il modulo che li colloca.
+5. **Totale** è la cifra di tutta l’attività.
+
+**Da sapere**
+
+- Le prenotazioni sono senza imposte, i noleggi e i corsi con imposte. Perciò la pagina non somma cifre di tipo diverso e non mostra alcun utile. Due valute restano separate.
+- Le merci sono quelle di oggi, qualunque periodo abbia scelto.
+- Vede solo le cifre che può aprire anche per tutta l’attività. Una che manca non viene nominata.
+- Un piano che ha cambiato sede conta in ciascuna sede per i giorni in cui era lì. Una sede eliminata resta, segnata come eliminata, nei periodi in cui aveva qualcosa.
 
 <!-- anchor: user.space.editor.seat -->
 ### Configurare un posto
@@ -7407,7 +7430,7 @@ Vuole un file con la piantina e le impostazioni, da conservare come copia di sic
 **Da sapere**
 
 - Contiene le impostazioni e la piantina. Non contiene mai membri, prenotazioni o dati finanziari, né il codice d'invito o le credenziali di pagamento.
-- Con **Configurazione nel file dello spazio** attiva, il file contiene anche tariffe, aliquote IVA, regole, ruoli e altro.
+- Con **Configurazione nel file dello spazio** attiva, il file contiene anche tariffe, aliquote IVA, regole, ruoli, le sue unità, le sue attività, i servizi e i carnet, e le sale dei corsi. Un insegnante, un cliente, un carnet venduto e un contatore non viaggiano mai, e un prezzo mantiene la sua valuta: uno spazio che conta in un'altra indica i propri.
 - Il file viene salvato sul suo dispositivo.
 
 **Vedi anche:** [Importare lo spazio (XML)](#importare-lo-spazio-xml)
@@ -7428,6 +7451,7 @@ Vuole applicare a uno spazio un file esportato.
 **Da sapere**
 
 - Sostituisce la piantina attuale e sovrascrive le impostazioni. Non si può annullare.
+- Ciò che questo spazio ha con lo stesso nome resta com'è, come ciò che è stato modificato qui. Dopo, **Non applicato** nomina ogni riga che non è arrivata e perché, con **Configura** accanto a ciò che si completa qui. Un modello applicato a uno spazio risponde allo stesso modo e cita sotto **Ancora da fare qui** i corsi a cui manca ancora un insegnante.
 - Quando uno spazio ha già delle prenotazioni, viene applicata solo la configurazione. La piantina viene mantenuta, e l'app lo dice.
 - Un file illeggibile, o che non proviene da DesKilo, viene rifiutato con un messaggio chiaro.
 - Quando il file contiene una configurazione e **Configurazione nel file dello spazio** è disattivata in questo spazio, l'app chiede prima: **Attiva e applica** la applica, **Importa senza la configurazione** importa il resto, e l'anteprima indica allora «Configurazione: non applicata.» Solo chi può modificare la configurazione si vede proporre di attivarla.

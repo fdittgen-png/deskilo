@@ -15,6 +15,7 @@ import '../../features/workspace/domain/workspace_permission.dart'
 import '../../features/workspace/presentation/widgets/setup_resume_banner.dart'
     show setupGuideOpenFor;
 import '../../features/workspace/presentation/widgets/workspace_reports.dart';
+import '../../features/workspace/providers/site_figures_providers.dart';
 import '../../features/workspace/providers/workspace_providers.dart';
 import '../route_classes.dart' show placeOf;
 import '../route_ownership.dart' show currentRouteOf;
@@ -130,6 +131,7 @@ class ShellMenu {
     final reporting = entries.reporting(
       sections: sections,
       onSection: onSection,
+      comparesSites: ref.watch(siteFiguresShownProvider),
     );
     final navigation = entries.navigation(
       lead: ref.watch(mainActivityLeadProvider),

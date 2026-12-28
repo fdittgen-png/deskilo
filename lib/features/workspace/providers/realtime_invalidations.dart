@@ -11,6 +11,7 @@ import 'attention_providers.dart';
 import 'conversation_providers.dart';
 import 'local_setup_providers.dart';
 import 'overview_kpi_providers.dart';
+import 'site_figures_providers.dart';
 import 'workspace_providers.dart';
 
 final workspaceInvalidations = [
@@ -88,6 +89,11 @@ final workspaceInvalidations = [
   InvalidationContribution(
     const ['members', 'fee_bands', 'vat_rates', 'number_sequences', 'validation_policies'],
     [workspaceSetupStatusProvider],
+  ),
+  // The figures of the sites follow a floor that moved, an invoice, a booking, a purchase and goods that moved.
+  InvalidationContribution(
+    const ['levels', 'invoices', 'reservations', 'purchase_documents', 'stock_movements'],
+    [siteFiguresProvider],
   ),
   InvalidationContribution(const ['member_notes'], [myNotesProvider]),
   // #702 — a MESSAGE lands live or not at all. The family, so whichever

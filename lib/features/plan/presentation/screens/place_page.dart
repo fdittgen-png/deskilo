@@ -82,7 +82,19 @@ class _Parts extends ConsumerWidget {
     return SectionedPage(
       key: ValueKey('place-page-${place.id}'),
       id: 'place',
-      header: [_WayDown(plan: plan, place: place)],
+      header: [
+        _WayDown(plan: plan, place: place),
+        if (place.kind == PlaceKind.site && ref.watch(siteFiguresWayProvider))
+          Align(
+            alignment: AlignmentDirectional.centerStart,
+            child: TextButton.icon(
+              key: const ValueKey('place-site-figures'),
+              icon: const Icon(Icons.compare_arrows),
+              label: Text(l10n.siteFiguresCompare),
+              onPressed: () => unawaited(context.push(Routes.siteFigures)),
+            ),
+          ),
+      ],
       sections: [
         PageSection(id: 'uses', title: l10n.placePageUses, padded: true, children: [_Uses(uses: uses, place: place.ref)]),
         if (sources.isNotEmpty)

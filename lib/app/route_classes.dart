@@ -442,6 +442,7 @@ const List<RouteRule> routeRules = [
     place: 'drawer-bi',
     measure: PageMeasure.work,
   ), // #1923
+  RouteRule('/site-figures', RouteClass.workspace, place: 'drawer-site-figures', measure: PageMeasure.work), // a column for each figure
   RouteRule('/bi/classes', RouteClass.workspace, place: 'drawer-bi', measure: PageMeasure.work),
   RouteRule('/bi/passes', RouteClass.workspace, namesRole: true, place: 'drawer-bi', measure: PageMeasure.work),
   RouteRule('/bi/report/:id', RouteClass.workspace, place: 'drawer-bi', measure: PageMeasure.work), // #2580
