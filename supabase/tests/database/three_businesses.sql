@@ -83,6 +83,75 @@
 -- takes the invoice over, 16 pays a part. 15 and 22 C has the room, 24 A4, 25 paid. 15 and 17 the classes. 30 fee statements proposed, C1
 -- issued and paid. 1 July, when the month is over: the statements confirmed, which makes G1, dated and paid that day. 3 to 5 July: checks,
 -- A's return, the three months closed.
+--
+-- THE FIGURES OF JULY 2027, worked out by hand and written down before the first run of July and August. The rules of June hold.
+--
+-- A sells                                                         net     VAT   gross   rate
+--   A6 membership of Ana for July, at the old price             200.00   40.00  240.00   20 %   (paid on 4 August)
+--   A7 deposit of C, 30 % of a rent of 5 days at 149.50         224.25   44.85  269.10   20 %   (747.50 + 149.50 = 897.00 in all)
+--   A8 credit note: Ana brings one of the bags of A3 back        -7.49   -0.41   -7.90  5.5 %   (7.488)
+--   A9 membership of Ben for July                               108.33   21.67  130.00   20 %
+--   A10 coffee to B, 8 bags at 6.35 without VAT (VAT 2.794)      50.80    2.79   53.59  5.5 %
+--   A11 what Ana pays ahead for 5 bags she orders                18.96    1.04   20.00  5.5 %   (18.957)
+--   A12 75 pages printed for Ana at 0.30 with VAT: wrong         18.75    3.75   22.50   20 %   (it was 57; put right in August)
+--      in all                                                   613.60  113.69  727.29
+--   Ben leaves on 15 July. The month somebody leaves in is invoiced whole, at the plan of its first day, and no later month is (guide,
+--     "The last month is still invoiced"; contract people.md): so 130.00 and not a half, and an invoice for August is refused.
+-- A's turnover of July: 20 %: 551.33 net, 110.27 VAT. 5.5 %: 62.27 net, 3.42 VAT.
+-- A's return for July: 20 %: 332.58 net, 66.52 VAT. 5.5 %: 62.27 net, 3.42 VAT. Output 69.94, input 6.24, to pay 63.70.
+--   Why the two differ. Services fall due when they are paid (CGI art. 269-2 c): A7 on 12 July and A9 on 20 July are in; A6 is paid in
+--   August and belongs there; A12 is never paid. A deposit falls due when it is received, for services and since 2023 for goods too
+--   (CGI art. 269-2 a bis): A7 and A11. Goods fall due when they are delivered, paid or not: A10. A credit note for goods counts when
+--   it is issued: A8 takes from July, and June stays as it was filed.
+-- A buys: 24 bags at 4.35 = 104.40 and their freight 9.10, both 5.5 % (freight follows the goods it brings, CGI art. 267 I 2°):
+--   113.50 + 5.74 (5.742) + 0.50 (0.5005) = 119.74. Delivered and billed on 22 July, paid on 12 August. The VAT is deductible when it
+--   falls due at the supplier, that is with the delivery of the goods, freight included: 6.24 in July, nothing in August.
+-- A's money: in 269.10 (C) + 7.90 (Ana, the bag she kept) + 130.00 (Ben) + 20.00 (Ana, ahead) + 83.98 (B: 30.39 of June + 53.59) = 510.98.
+--   Out nothing.
+-- A is owed: Ana 262.50 (A6, A12) = 46.19 + 727.29 - 510.98. A owes the roaster 119.74.
+-- A's stock: the opening lot 8 + 1 back = 9 at 4.10 = 36.90; the lot of June 28 - 8 + 3 back - 3 again = 20 at 4.25 = 85.00; the new lot 24,
+--   113.50 with its freight (PCG art. 213-31), 4.73 each = 113.50. In all 235.40.
+--
+-- B sells: B4 Fay, a pass of 4 places, 62.00.
+-- B's money: in 40.00 (Emil, his rest of June, on 14 July) and 62.00 (Fay, on 30 July, found only after the close) = 102.00; out 41.50 (G1,
+--   on 1 July) + 83.98 (A, one transfer) + 170.00 (C) = 295.48.
+-- B is owed: when July is closed Fay 62.00, after the correction nothing. B owes nothing: Gil's bill for July is made in August.
+-- B's new coffee: 5 bags and 3 bags of the 53.59 with VAT: 33.49 (33.494) and 20.10 (20.096), 6.70 each.
+-- Fee statements of B for July: C two classes 170.00, answered by its invoice C2; Gil one class 41.50, his bill G2 is made on 2 August.
+-- Classes: 6 July with C: Dora. 13 July with Gil: Dora and Emil. 20 July with C: Emil.
+--   Left on the passes: Dora 0 of 4 (another place is refused), Emil 6 of 10, Fay 4 of 4.
+-- C sells: C2, 170.00, no VAT, reverse charge. C buys: A7, 269.10, all of it cost. C's money: in 170.00, out 269.10. Nothing is open.
+--
+-- THE FIGURES OF AUGUST 2027
+--
+-- A sells                                                         net     VAT   gross   rate
+--   A13 membership of Ana for August, at the new price          210.42   42.08  252.50   20 %   (210.417)
+--   A14 credit note for the whole of A12                        -18.75   -3.75  -22.50   20 %
+--   A15 57 pages at 0.30 with VAT, instead of A12                14.25    2.85   17.10   20 %
+--   A16 the rent of C, 897.00 less the deposit A7               523.25  104.65  627.90   20 %
+--   A17 the 5 bags of Ana, 39.50 less A11                        18.48    1.02   19.50  5.5 %   (37.44 + 2.06 in all)
+--      in all                                                   747.65  146.85  894.50
+-- A's turnover of August: 20 %: 729.17 net, 145.83 VAT. 5.5 %: 18.48 net, 1.02 VAT.
+-- A's return for August: 20 %: 947.92 net, 189.58 VAT. 5.5 %: 18.48 net, 1.02 VAT. Output 190.60, input nothing, to pay 190.60.
+--   Services paid in August: A6 (4 August), A13, A15 and A16. A12 and A14 were never paid, so neither is in a return, though both stand in the
+--   turnover. A17 is due with the delivery of the bags, though Ana still owes it.
+--   Over the three months the two ways come to the same: 20 % 1726.33, 5.5 % 171.93 net.
+-- A's money: in 240.00 (A6) + 252.50 (A13) + 17.10 (A15) + 627.90 (A16) = 1137.50; out 119.74 (roaster).
+-- A is owed: Ana 19.50 (A17) = 262.50 + 894.50 - 1137.50. A owes nothing.
+-- A's stock: 9 - 5 = 4 at 4.10 = 16.40, 20 at 4.25 = 85.00, 24 at 4.73 = 113.50. In all 214.90.
+--
+-- B sells: B5 Dora, one place, 18.00. B's money: in 18.00; out 41.50 (G2) + 85.00 (C3) = 126.50. Nothing is open. Its stock does not move.
+-- Fee statements of B for August: C one class 85.00, answered by C3; Gil two classes 83.00 and his fares 7.35 = 90.35, his bill of 1 September.
+-- Classes: 10 August with Gil: Emil and Fay. 17 August with C: Emil and Fay. 24 August with Gil: Dora and Fay.
+--   Left on the passes: Dora 0, Emil 4 of 10, Fay 1 of 4.
+-- C sells: C3, 85.00. C buys: A16, 627.90. C's money: in 85.00, out 627.90. Nothing is open.
+--
+-- THE DAYS OF JULY AND AUGUST: 5 July, after the close of June: A6. 7 C orders the rent, A7 asks the deposit, 12 paid. 8 A8. 13 B orders 8 bags,
+-- 14 A sends them, 15 B takes 5 and refuses 3, 16 they are back at A, 19 sent again, 20 at B, A10. 14 Emil pays. 15 Ben leaves, 16 A9, 20 paid.
+-- 19 Ana pays the bag she kept. 21 she orders and pays ahead, A11. 22 the coffee with its freight and its bill. 22 B4. 28 B pays A5 and A10 in one
+-- transfer. 29 A12. 30 C2, paid. 1 August the price changes, 2 A13 and G2, 4 A6 paid. 3 to 5 checks, return, July closed. 6 A14 and A15: the
+-- correction of July that is dated in August. 6 B opens July again for the 62.00 of Fay and closes it. 10 the bags to Ana, A17. 12 A15 and the
+-- roaster paid. 14 A16, 16 paid. 20 A13 paid. 23 B5. 31 C3, paid. 1 September G3. 3 to 5 September checks, return, August closed.
 begin;
 select plan(36);
 
