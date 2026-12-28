@@ -106,9 +106,11 @@ with its receipt and bill, a delivery and a closed till day — dumps the
 database, restores it into a fresh one, and then makes the copy prove
 itself: equal row counts per table, `reconcile_workspace()` clean for both
 workspaces, every stock balance equal to the sum of its movements, and no
-member holding another tenant's booking. Then it damages the copy on
-purpose — deletes a row, breaks a match, changes a movement — and requires
-all three to be caught, because a drill that has only ever passed cannot be
+record that belongs to a record of the other workspace
+(`scripts/links_of_a_business.py`). Then it damages the copy on
+purpose — deletes a row, breaks a match, changes a movement, gives a
+reservation a seat of the other workspace — and requires
+all four to be caught, because a drill that has only ever passed cannot be
 told apart from one that does not look. Its last line states the seconds
 and bytes of the dump, the load and the check: they are those of the small
 seed on a CI machine, not of your database. What CI cannot rehearse is the part above that
