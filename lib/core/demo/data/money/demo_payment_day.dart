@@ -9,7 +9,7 @@ import '../demo_money.dart';
 
 /// Whether nothing more may be dated on [day], as the server's `payment_day_closed`: its books are closed, or its VAT return
 /// is filed.
-bool demoPaymentDayClosed(DemoMoney m, DateTime day) =>
+bool _paymentDayClosed(DemoMoney m, DateTime day) =>
     (m.booksClosedOn?.call(day) ?? false) ||
     m.filedPeriods.any((p) => !_dayOf(day).isBefore(_dayOf(p.start)) && !_dayOf(day).isAfter(_dayOf(p.end)));
 
@@ -24,7 +24,7 @@ DateTime demoPaymentDay(DemoMoney m, Invoice invoice, LedgerEntry payment, {bool
   final deposit = ofOrder || _isAskedDeposit(invoice);
   final issued = _dayOf(invoice.issuedAt);
   final day = !deposit && _dayOf(came).isBefore(issued) ? issued : _dayOf(came);
-  if (!day.isBefore(_dayOf(now)) || demoPaymentDayClosed(m, day)) return now;
+  if (!day.isBefore(_dayOf(now)) || _paymentDayClosed(m, day)) return now;
   final noon = DateTime(day.year, day.month, day.day, 12);
   // on the day of the invoice itself, but after it: a statement shows the invoice first
   return !deposit && day == issued && !noon.isAfter(invoice.issuedAt)
@@ -47,7 +47,8 @@ DateTime demoLastPaymentDay(DateTime matched, DateTime further) => DateTime.from
 /// Whether [invoice] asks for a deposit in a country that dates the VAT of one by its money.
 bool _isAskedDeposit(Invoice invoice) {
   final country = invoice.legalSnapshot?['seller_country'];
-  return invoice.lines.any((l) => l.asksDeposit) && country is String && demoTaxReference().depositVatOnReceipt(country);
+  if (country is! String || !invoice.lines.any((l) => l.asksDeposit)) return false;
+  return demoTaxReference().depositVatOnReceipt(country);
 }
 
 /// The calendar day of [at], without its time of day and its time zone.

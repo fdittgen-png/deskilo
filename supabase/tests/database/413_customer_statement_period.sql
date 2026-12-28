@@ -109,7 +109,8 @@ update public.invoice_match_payments set booked_at = null where workspace_id = c
 set local session_replication_role = replica;
 update public.invoices set issued_at = now() - interval '20 days' where id = pg_temp.id('inv', 'PE-A');
 update public.invoices set issued_at = now() - interval '10 days' where id = pg_temp.id('inv', 'PE-Y');
-update public.ledger_entries set created_at = now() - interval '15 days', occurred_on = current_date - 15
+-- entered in the evening of its day: the payment counts from noon, so one movement tells it at whatever hour this runs
+update public.ledger_entries set created_at = current_date - 15 + time '18:00', occurred_on = current_date - 15
  where id = pg_temp.id('pay', 'PA');
 update public.invoice_match_history set at = now() - interval '12 days' where workspace_id = current_setting('pe.ws')::uuid;
 set local session_replication_role = origin;

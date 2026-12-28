@@ -288,15 +288,13 @@ select pg_temp.patch('public.counter_invoice_payment_reverse_v1(uuid, uuid, uuid
 -- The guard of the closed books lets the match of an invoice fall back into a closed period only so: a payment of an open day goes, and
 -- the match takes the day of a dated part that stays. Nothing of the closed period moves, because that part counted there already.
 select pg_temp.patch('public.book_period_match_guard()', array[
-  $old$     and public.book_period_closed(new.workspace_id, public.book_local_day(new.workspace_id, v_at)) then
-    raise exception 'this payment is dated inside a closed period of the books: it is booked in the open period';$old$,
+  $old$     and public.book_period_closed(new.workspace_id, public.book_local_day(new.workspace_id, v_at)) then$old$,
   $new$     and public.book_period_closed(new.workspace_id, public.book_local_day(new.workspace_id, v_at))
      and not (tg_op = 'UPDATE' and new.writeoff_at is null and old.writeoff_at is null and new.paid_cents < old.paid_cents
               and not public.book_period_closed(old.workspace_id, public.book_local_day(old.workspace_id, old.matched_at))
               and exists (select 1 from public.invoice_match_payments p
                            where p.invoice_id = new.invoice_id and p.payment_ledger_id = new.payment_ledger_id
-                             and p.booked_at is not null and p.matched_at = new.matched_at)) then
-    raise exception 'this payment is dated inside a closed period of the books: it is booked in the open period';$new$]);
+                             and p.booked_at is not null and p.matched_at = new.matched_at)) then$new$]);
 select pg_temp.patch('public.unallocate_bank_line_v1(uuid, uuid, text, uuid)', array[
   $old$     order by p.matched_at desc, p.id desc
 $old$,
