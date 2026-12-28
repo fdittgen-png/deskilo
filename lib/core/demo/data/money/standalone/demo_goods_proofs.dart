@@ -7,6 +7,7 @@ import 'package:deskilo_tax_reference/deskilo_tax_reference.dart' show IssuingGa
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
 import '../../../../codes/dk_code.dart';
+import '../../../demo_table.dart';
 import '../../../demo_workspace_context.dart' show demoTaxReference;
 import '../../demo_feature_gate.dart' show demoFeatureRefusal;
 import '../../demo_orders_domain.dart';
@@ -22,7 +23,7 @@ class DemoGoodsProofs implements GoodsProofsRepository {
   final Iterable<Invoice> Function() _invoices;
 
   /// The recorded papers with the invoice each belongs to, the oldest first.
-  final List<({String invoiceId, GoodsProofRecord paper})> _kept = [];
+  final _kept = DemoTable<({String invoiceId, GoodsProofRecord paper})>((k) => k.paper.id);
 
   Never _refuse(String detail) =>
       throw PostgrestException(message: 'goods proof: $detail', code: DkCode.dkq25, details: detail);
@@ -37,7 +38,9 @@ class DemoGoodsProofs implements GoodsProofsRepository {
 
   /// Refuses somebody who has none of the [rights], and with [writes] a business that does not invoice.
   void _require(String workspaceId, List<WorkspacePermission> rights, {bool writes = false}) {
-    if (!_holds(workspaceId, rights)) throw const PostgrestException(message: 'you may not do this', code: DkCode.dkn01);
+    if (!_holds(workspaceId, rights)) {
+      throw const PostgrestException(message: 'you may not do this', code: DkCode.dkn01);
+    }
     final business = _business();
     final off = writes && business != null
         ? demoFeatureRefusal(business, WorkspaceFeature.invoicing, workspaceId: workspaceId)
@@ -145,13 +148,13 @@ class DemoGoodsProofs implements GoodsProofsRepository {
     if (reference.length > 100 || (reference.isEmpty && !entry.kind.fromCustomer)) _refuse('reference');
     if (entry.paperOn.isAfter(today)) _refuse('day');
     if (note.length > 500) _refuse('note');
-    final twin = _kept.any((k) => k.invoiceId == invoiceId && !k.paper.withdrawn && k.paper.to == way.to && k.paper.kind == entry.kind
-        && k.paper.issuer == issuer && k.paper.reference == reference && k.paper.paperOn == entry.paperOn && k.paper.note == note);
-    if (!twin) {
+    final said = (way.to, entry.kind, issuer, reference, entry.paperOn, note);
+    final papers = [for (final k in _kept) if (k.invoiceId == invoiceId && !k.paper.withdrawn) k.paper];
+    if (!papers.any((p) => (p.to, p.kind, p.issuer, p.reference, p.paperOn, p.note) == said)) {
       _kept.add((
         invoiceId: invoiceId,
         paper: GoodsProofRecord(
-          id: 'demo-proof-${_kept.length + 1}', to: way.to, kind: entry.kind, issuer: issuer, reference: reference,
+          id: _kept.nextId('proof'), to: way.to, kind: entry.kind, issuer: issuer, reference: reference,
           paperOn: entry.paperOn, note: note, by: by, on: today,
         ),
       ));
@@ -164,20 +167,20 @@ class DemoGoodsProofs implements GoodsProofsRepository {
     _require(workspaceId, const [WorkspacePermission.issueInvoices], writes: true);
     final why = reason.trim();
     if (why.length < 3 || why.length > 500) _refuse('reason');
-    final at = _kept.indexWhere((k) => k.paper.id == proofId);
-    if (at < 0) _refuse('unknown');
-    final (:invoiceId, :paper) = _kept[at];
+    final kept = _kept.byId(proofId);
+    if (kept == null) _refuse('unknown');
+    final (:invoiceId, :paper) = kept;
     if (!paper.withdrawn) {
       final (by, today) = _who();
-      _kept[at] = (
-        invoiceId: invoiceId,
-        paper: GoodsProofRecord(
-          id: paper.id, to: paper.to, kind: paper.kind, issuer: paper.issuer, reference: paper.reference, paperOn: paper.paperOn,
-          note: paper.note, by: paper.by, on: paper.on, withdrawnBy: by, withdrawnOn: today, withdrawnReason: why,
-        ),
-      );
+      _kept.upsert((invoiceId: invoiceId, paper: paper.withdrawnFor(why, by: by, on: today)));
     }
     return _answer(_invoice(workspaceId, invoiceId));
+  }
+
+  /// The way of [invoice] that lacks something and has the earliest day; null when its papers are complete.
+  GoodsProofWay? _earliestOpen(Invoice invoice) {
+    final open = _ways(invoice).where((w) => w.missing.isNotEmpty).toList()..sort((a, b) => a.day!.compareTo(b.day!));
+    return open.firstOrNull;
   }
 
   @override
@@ -186,9 +189,12 @@ class DemoGoodsProofs implements GoodsProofsRepository {
     final waiting = <InvoiceProofsWaiting>[
       for (final i in _invoices())
         if (i.workspaceId == workspaceId && _asks(i))
-          if ((_ways(i).where((w) => w.missing.isNotEmpty).toList()..sort((a, b) => a.day!.compareTo(b.day!))).firstOrNull case final w?)
+          if (_earliestOpen(i) case final w?)
             (invoiceId: i.id, number: i.number, customer: i.memberName, day: w.day, due: w.due),
     ];
-    return waiting..sort((a, b) => switch (a.day!.compareTo(b.day!)) { 0 => a.number.compareTo(b.number), final c => c });
+    return waiting..sort((a, b) {
+      final byDay = a.day!.compareTo(b.day!);
+      return byDay != 0 ? byDay : a.number.compareTo(b.number);
+    });
   }
 }

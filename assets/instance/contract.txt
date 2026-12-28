@@ -6454,7 +6454,7 @@ routine public.goods_proof_kinds(p_way text, p_alone boolean) -> text[] | functi
 routine public.goods_proof_member_name(p_member_id uuid) -> text | function | definer | stable | exec:service_role | body:254c98afbc02
 routine public.goods_proof_missing(p_way text, p_sender text, p_alone boolean, p_papers jsonb) -> text[] | function | invoker | immutable | exec:service_role | body:d3dd7837aa45
 routine public.goods_proof_records_append_only() -> trigger | function | invoker | volatile | exec:service_role | body:a00a71bee230
-routine public.goods_proof_ways(p_invoice invoices) -> jsonb | function | definer | stable | exec:service_role | body:54916043f209
+routine public.goods_proof_ways(p_invoice invoices) -> jsonb | function | definer | stable | exec:service_role | body:52f0c007ff13
 routine public.goods_proofs_asked(p_invoice invoices) -> boolean | function | definer | stable | exec:service_role | body:ecd0f5500b52
 routine public.goods_proofs_missing_v1(p_workspace_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:cc0b1d77a01a
 routine public.goods_proofs_told(p_invoice invoices) -> jsonb | function | definer | stable | exec:service_role | body:078139058172

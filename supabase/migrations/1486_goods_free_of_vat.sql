@@ -1060,7 +1060,7 @@ revoke execute on function public.goods_proofs_asked(public.invoices) from publi
 create function public.goods_proof_ways(p_invoice public.invoices) returns jsonb
 language sql stable security definer set search_path = public as $fn$
   select coalesce(jsonb_agg(jsonb_build_object('kind', w.kind, 'from', w.goes_from, 'to', w.goes_to, 'sender', w.sender, 'delivered_on', w.delivered,
-           'day', case when w.kind = 'union' then (date_trunc('month', w.delivered::timestamp) + interval '1 month 9 days')::date else w.delivered end,
+           'day', case when w.kind = 'union' then (date_trunc('month', w.delivered::timestamp) + make_interval(months => 1, days => 9))::date else w.delivered end,
            'due', w.kind = 'union', 'kinds', to_jsonb(public.goods_proof_kinds(w.kind, a.alone)),
            'missing', to_jsonb(public.goods_proof_missing(w.kind, w.sender, a.alone, (
              select coalesce(jsonb_agg(jsonb_build_object('kind', r.kind, 'issuer', r.issuer)), '[]'::jsonb) from public.goods_proof_records r

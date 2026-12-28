@@ -7,6 +7,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/data/read_to_end.dart';
 import '../application/goods_abroad_commands.dart';
 import '../data/supabase_goods_abroad_repository.dart';
+import '../data/supabase_goods_proofs_repository.dart';
 import '../domain/customer_address.dart';
 import '../domain/goods_abroad.dart';
 import 'billing_customer_providers.dart' show billingCustomersWithOneTimeProvider;
@@ -18,6 +19,11 @@ import 'vat_declaration_providers.dart' show businessTaxesProvider, vatRegimeOfB
 /// Where a confirmed home VAT and a missing country are written.
 final goodsAbroadRepositoryProvider = Provider<GoodsAbroadRepository>(
   (ref) => SupabaseGoodsAbroadRepository(ref.watch(moneyClientProvider)),
+);
+
+/// Where the papers that prove goods without VAT are kept.
+final goodsProofsRepositoryProvider = Provider<GoodsProofsRepository>(
+  (ref) => SupabaseGoodsProofsRepository(ref.watch(moneyClientProvider)),
 );
 
 /// What is known of a customer for goods on a document being written. No silent retry: the form offers its own.

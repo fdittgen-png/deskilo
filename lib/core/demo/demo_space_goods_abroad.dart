@@ -6,6 +6,7 @@ import 'data/fake_customer_orders.dart';
 import 'data/fake_customer_quotes.dart';
 import 'data/money/demo_vies_repository.dart';
 import 'data/money/standalone/demo_goods_abroad.dart';
+import 'data/money/standalone/demo_goods_proofs.dart';
 import 'demo_fixture.dart';
 import 'demo_spaces.dart';
 import 'seed/demo_vat_numbers_seed.dart' show demoVatIdOf;
@@ -13,6 +14,10 @@ import 'seed/demo_vat_numbers_seed.dart' show demoVatIdOf;
 /// What the space [key] of [fixture] says of goods abroad.
 DemoGoodsAbroad demoGoodsAbroadOf(DemoFixture fixture, DemoSpaceKey key) =>
     fixture.space(key).money.standaloneInvoiceCommands.abroad;
+
+/// The papers the space [key] of [fixture] holds for goods it invoiced without VAT.
+DemoGoodsProofs demoGoodsProofsOf(DemoFixture fixture, DemoSpaceKey key) =>
+    fixture.space(key).money.standaloneInvoiceCommands.proofs;
 
 /// Has [abroad] read the customers of the space [key] of [fixture] and the profiles of its people. It is wired with the space
 /// itself, so an invoice is asked about its goods whatever page was opened before.

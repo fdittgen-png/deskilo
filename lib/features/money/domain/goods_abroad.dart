@@ -11,6 +11,7 @@ import 'delivery_term.dart';
 import 'goods_abroad_answer.dart';
 
 export 'goods_abroad_answer.dart';
+export 'goods_proof.dart';
 
 /// One goods line of the answer: its number, where it goes, what can be said of it and, for a customer abroad, all that it lacks.
 typedef GoodsAbroadLine = ({

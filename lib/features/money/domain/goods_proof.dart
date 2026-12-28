@@ -167,6 +167,12 @@ class GoodsProofRecord {
   final DateTime? paperOn, on, withdrawnOn;
 
   bool get withdrawn => withdrawnOn != null;
+
+  /// This paper, withdrawn by [by] on [on] because of [reason].
+  GoodsProofRecord withdrawnFor(String reason, {required String by, required DateTime on}) => GoodsProofRecord(
+    id: id, to: to, kind: kind, issuer: issuer, reference: reference, paperOn: paperOn, note: note, by: this.by, on: this.on,
+    withdrawnBy: by, withdrawnOn: on, withdrawnReason: reason,
+  );
 }
 
 /// The proofs of one invoice: whether it still asks for them, each way its goods went and each paper.

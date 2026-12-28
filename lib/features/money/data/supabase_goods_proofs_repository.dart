@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // The proofs of goods invoiced without VAT, over the server's functions. Every rule is the server's.
-import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show JsonReader;
+import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show JsonReader, isoDay;
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../domain/goods_proof.dart';
@@ -11,10 +11,6 @@ class SupabaseGoodsProofsRepository implements GoodsProofsRepository {
   const SupabaseGoodsProofsRepository(this._client);
 
   final SupabaseClient _client;
-
-  /// [day] as the server takes a day.
-  static String _day(DateTime day) =>
-      '${day.year.toString().padLeft(4, '0')}-${day.month.toString().padLeft(2, '0')}-${day.day.toString().padLeft(2, '0')}';
 
   @override
   Future<InvoiceGoodsProofs> ofInvoice(String workspaceId, String invoiceId) async => InvoiceGoodsProofs.of(
@@ -30,7 +26,7 @@ class SupabaseGoodsProofsRepository implements GoodsProofsRepository {
       'p_kind': entry.kind.wire,
       'p_issuer': entry.issuer,
       'p_reference': entry.reference,
-      'p_paper_on': _day(entry.paperOn),
+      'p_paper_on': isoDay(entry.paperOn),
       'p_note': entry.note,
     }),
   );
