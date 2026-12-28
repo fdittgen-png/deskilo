@@ -285,8 +285,9 @@ xsd_refuses() { # xsd_refuses <sample> <label> <element> <schema>
   refused "$1" "$2" "$3" "$accepted" "$work/reports/$1.xsd.log"
 }
 
-xsd_refuses refused-fatturapa.xml "SdI schema FPR12 1.2.3" Imposta "$work/xsd/fpr12.xsd"
-xsd_refuses refused-fatturapa.xml "SdI schema FPR12 1.2.4" Imposta "$work/xsd/fpr12-2027.xsd"
+for schema in fpr12 fpr12-2027; do
+  xsd_refuses refused-fatturapa.xml "SdI schema $schema" Imposta "$work/xsd/$schema.xsd"
+done
 xsd_refuses refused-ksef-fa3.xml "KSeF schema FA(3) 1-0E" P_14_1 "$work/xsd/fa3.xsd"
 
 exit $failed

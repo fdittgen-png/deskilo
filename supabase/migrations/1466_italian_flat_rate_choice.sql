@@ -9,6 +9,7 @@
 -- goods, or the absence of either rule, because a credit note takes back tax that fell due by them; and notes_on, the day
 -- whose notes that invoice printed. An invoice that froze nothing has no rule to hand on, so its credit note keeps its own.
 -- Any other invoice keeps its snapshot as it is.
+-- restates 1464
 create or replace function public.invoice_legal_snapshot_credited(p_invoice public.invoices)
 returns jsonb language plpgsql stable security definer set search_path = public as $fn$
 declare
