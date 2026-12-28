@@ -659,7 +659,7 @@ Un'aliquota cambia a partire da una data. Le operazioni passate conservano il ve
 
 - La vecchia aliquota si chiude a quella data e se ne apre una nuova, con la stella spostata se era quella predefinita.
 - Nulla di già emesso viene riassegnato.
-- Ciò che un cliente ha pagato in anticipo conserva l'aliquota con cui è stato pagato, in Francia e nel Regno Unito: veda [Un acconto su un preventivo](help:user.money.quotes.deposit).
+- Dopo un cambio dell'aliquota, ciò che un cliente ha pagato in anticipo conserva l'aliquota con cui è stato pagato in Francia e nel Regno Unito; in Germania l'aliquota nuova vale per tutta la vendita: veda [Un acconto su un preventivo](help:user.money.quotes.deposit).
 
 **Vedi anche:** [Impostare le aliquote](help:user.money.vat.rates)
 

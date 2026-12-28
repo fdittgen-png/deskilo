@@ -659,7 +659,7 @@ Ein Satz ändert sich ab einem bestimmten Datum. Frühere Leistungen behalten de
 
 - Der alte Satz endet an diesem Datum und ein neuer beginnt; der Stern wandert mit, wenn es der Standard war.
 - Bereits Ausgestelltes wird nicht umgehängt.
-- Was ein Kunde vorausbezahlt hat, behält in Frankreich und im Vereinigten Königreich den Satz, zu dem es bezahlt wurde: siehe [Eine Anzahlung auf ein Angebot](help:user.money.quotes.deposit).
+- Was ein Kunde vorausbezahlt hat, behält nach einer Änderung des Satzes in Frankreich und im Vereinigten Königreich den Satz, zu dem es bezahlt wurde; in Deutschland gilt der neue Satz für den ganzen Verkauf: siehe [Eine Anzahlung auf ein Angebot](help:user.money.quotes.deposit).
 
 **Siehe auch:** [Die Sätze festlegen](help:user.money.vat.rates)
 

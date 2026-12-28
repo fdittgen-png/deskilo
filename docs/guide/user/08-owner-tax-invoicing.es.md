@@ -659,7 +659,7 @@ Un tipo cambia a partir de una fecha determinada. Las operaciones antiguas conse
 
 - El tipo antiguo se cierra en esa fecha y se abre uno nuevo, con la estrella trasladada si era el tipo por defecto.
 - Nada de lo ya emitido se reasigna.
-- Lo que un cliente pagó por anticipado conserva el tipo con el que se pagó, en Francia y en el Reino Unido: véase [Un anticipo sobre un presupuesto](help:user.money.quotes.deposit).
+- Después de un cambio del tipo, lo que un cliente pagó por anticipado conserva el tipo con el que se pagó en Francia y en el Reino Unido; en Alemania el tipo nuevo se aplica a toda la venta: véase [Un anticipo sobre un presupuesto](help:user.money.quotes.deposit).
 
 **Véase también:** [Fijar los tipos](help:user.money.vat.rates)
 
