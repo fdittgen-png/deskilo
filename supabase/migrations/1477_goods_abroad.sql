@@ -100,6 +100,66 @@ select pg_temp.patch('public.document_addresses_set(uuid,uuid,jsonb)', array[
 select pg_temp.patch('public.document_address_place(jsonb)', array[array[
   $o$- 'label',$o$, $n$- 'label' - 'country_assumed',$n$]]);
 
+-- ── the delivery term ──────────────────────────────────────────────────────────────────────────────────────────────────
+-- The delivery terms a quote or an order can name, each with who sends the goods by it: one sender is proposed to whoever
+-- says that the home VAT is right, of two none is. A term says nothing about the VAT.
+create function public.delivery_terms() returns jsonb
+language sql immutable set search_path = public as $fn$
+  select '{"EXW": ["customer"], "FCA": ["carrier_customer"], "FAS": ["carrier_customer"], "FOB": ["carrier_customer"],
+           "CPT": ["business", "carrier_business"], "CIP": ["business", "carrier_business"], "DAP": ["business", "carrier_business"],
+           "DPU": ["business", "carrier_business"], "DDP": ["business", "carrier_business"], "CFR": ["business", "carrier_business"],
+           "CIF": ["business", "carrier_business"]}'::jsonb;
+$fn$;
+revoke execute on function public.delivery_terms() from public, anon, authenticated;
+
+-- The header [p_header] of a quote or an order with its delivery term checked: a code of the list and its place, both or none.
+-- A header that does not name the key comes back as it is, so a save of an app that knows no term keeps the stored one.
+create function public.delivery_term_clean(p_header jsonb) returns jsonb
+language plpgsql immutable set search_path = public as $fn$
+declare
+  v_term jsonb := nullif(p_header -> 'delivery_term', 'null'::jsonb);
+  v_place text := btrim(coalesce(v_term ->> 'place', ''));
+begin
+  if v_term is null then return p_header; end if;
+  if jsonb_typeof(v_term) <> 'object' or v_term - 'code' - 'place' <> '{}'::jsonb then
+    raise exception 'a delivery term is a code and its place' using errcode = 'DKQ06', detail = 'delivery_term';
+  end if;
+  if not public.delivery_terms() ? coalesce(v_term ->> 'code', '') then
+    raise exception 'a delivery term has a code of the list' using errcode = 'DKQ06', detail = 'delivery_term_code';
+  end if;
+  if jsonb_typeof(v_term -> 'place') is distinct from 'string' or char_length(v_place) not between 1 and 80 or v_place ~ '[[:cntrl:]]' then
+    raise exception 'a delivery term names its place, on one line' using errcode = 'DKQ06', detail = 'delivery_term_place';
+  end if;
+  return p_header || jsonb_build_object('delivery_term', jsonb_build_object('code', v_term ->> 'code', 'place', v_place));
+end
+$fn$;
+revoke execute on function public.delivery_term_clean(jsonb) from public, anon, authenticated;
+
+select pg_temp.patch('public.document_handover_clean(jsonb)', array[array[
+  $o$  if v_sent is null then return p_header; end if;$o$,
+  $n$  p_header := public.delivery_term_clean(p_header);
+  if v_sent is null then return p_header; end if;$n$]]);
+select pg_temp.patch('public.customer_quote_header_clean(uuid,jsonb)', array[array[
+  $o$ - 'requested_on' - 'delivery_mode'$o$, $n$ - 'requested_on' - 'delivery_mode' - 'delivery_term'$n$]]);
+select pg_temp.patch('public.customer_order_header_clean(uuid,jsonb)', array[array[
+  $o$- 'delivery_mode' - 'addresses'$o$, $n$- 'delivery_mode' - 'delivery_term' - 'addresses'$n$]]);
+-- the order takes the term its quote was accepted with
+select pg_temp.patch('public.create_order_from_quote_v1(uuid,uuid)', array[array[
+  $o$            || case when v_rev.header ? 'addresses'$o$,
+  $n$            || case when v_rev.header ? 'delivery_term'
+                    then jsonb_build_object('delivery_term', v_rev.header -> 'delivery_term') else '{}'::jsonb end
+            || case when v_rev.header ? 'addresses'$n$]]);
+
+-- a credit note names no term: it sends nothing
+select pg_temp.patch('public.invoice_credit_note_whole_core(uuid,uuid,public.members,uuid)', array[array[
+  $o$  select * into v_inv from public.invoices i where i.id = p_invoice_id;$o$,
+  $n$  select * into v_inv from public.invoices i where i.id = p_invoice_id;
+  v_inv.parties := v_inv.parties - 'delivery_term';$n$]]);
+select pg_temp.patch('public.invoice_credit_note_lines_core(uuid,uuid,uuid,jsonb,public.members,text,jsonb)', array[array[
+  $o$  p_reason := nullif(btrim(p_reason), '');$o$,
+  $n$  v_inv.parties := v_inv.parties - 'delivery_term';
+  p_reason := nullif(btrim(p_reason), '');$n$]]);
+
 -- ── the one answer ──────────────────────────────────────────────────────────────────────────────────────────────────────
 -- The country the goods of the business [p_workspace_id] leave from: that of the site its sale place stands on, else ''.
 create function public.goods_sale_country(p_workspace_id uuid) returns text
@@ -202,7 +262,7 @@ $fn$;
 revoke execute on function public.goods_home_vat_said(uuid, uuid) from public, anon, authenticated;
 
 -- The answer for the goods of a document: its state (ok, open, refused), what is missing, each goods line with its way, and
--- the records in force. Null without goods. A null [p_header] is an invoice that knows no address: only its customer is asked
+-- the records in force; with a delivery term also who sends the goods by it, which changes nothing of the rest. Null without goods. A null [p_header] is an invoice that knows no address: only its customer is asked
 -- about. Goods that are not delivered change hands where they are.
 create function public.document_goods_abroad(p_workspace_id uuid, p_subject uuid, p_header jsonb, p_lines jsonb, p_quote_id uuid, p_order_id uuid)
 returns jsonb language plpgsql stable security definer set search_path = public as $fn$
@@ -237,7 +297,10 @@ begin
     'needs', (select coalesce(jsonb_agg(distinct (l ->> 'answer') collate "C" order by (l ->> 'answer') collate "C"), '[]'::jsonb) from jsonb_array_elements(v_lines) l
                where l ->> 'answer' not in ('ok', 'customer_abroad')),
     'state', case when v_lines @> '[{"answer": "customer_abroad"}]' then 'refused'
-                  when exists (select 1 from jsonb_array_elements(v_lines) l where l ->> 'answer' <> 'ok') then 'open' else 'ok' end);
+                  when exists (select 1 from jsonb_array_elements(v_lines) l where l ->> 'answer' <> 'ok') then 'open' else 'ok' end)
+    || case when p_header #>> '{delivery_term,code}' is not null and public.feature_effective(p_workspace_id, 'goodsDelivery') is true
+            then jsonb_build_object('term', p_header -> 'delivery_term'
+                   || jsonb_build_object('senders', public.delivery_terms() -> (p_header #>> '{delivery_term,code}'))) else '{}'::jsonb end;
 end
 $fn$;
 revoke execute on function public.document_goods_abroad(uuid, uuid, jsonb, jsonb, uuid, uuid) from public, anon, authenticated;
@@ -359,7 +422,15 @@ begin$n$],
          where l -> 'line_id' = v_in -> 'line_id'
            and (l ->> 'from' <> v_abroad ->> 'seller_country' or l ->> 'to' <> v_abroad ->> 'seller_country') limit 1;
         if found then v_out := jsonb_set(v_out, '{line,commercial,home_vat}', v_said); end if;
-      end if;$n$]]);
+      end if;$n$],
+  -- a copy of its own, which the signature covers: what the order says later changes nothing here
+  array[$o$  v_essentials := public.invoice_essentials_missing(p_workspace_id, v_subject.id, v_parties, v_vat_totals);$o$,
+        $n$  -- the delivery term of the order or the quote whose goods are invoiced
+  if v_abroad ? 'term' and coalesce(p_draft.origin_order_id, p_draft.origin_quote_id) is not null
+     and exists (select 1 from jsonb_array_elements(p_draft.lines) e where e ->> 'supply' = 'goods') then
+    v_parties := v_parties || jsonb_build_object('delivery_term', (v_abroad -> 'term') - 'senders');
+  end if;
+  v_essentials := public.invoice_essentials_missing(p_workspace_id, v_subject.id, v_parties, v_vat_totals);$n$]]);
 
 -- ── what a person supplies ──────────────────────────────────────────────────────────────────────────────────────────────
 -- The facts a form of a quote or an order starts from, for the customer [p_subject]: goods_abroad_facts for who issues invoices.

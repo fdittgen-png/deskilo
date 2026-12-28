@@ -263,6 +263,11 @@ begin
       'order', left(btrim(coalesce(p_draft.purchase_order, '')), 120)))
       || public.member_einvoice_address(v_subject.id));
 
+  -- the delivery term of the order or the quote whose goods are invoiced
+  if v_abroad ? 'term' and coalesce(p_draft.origin_order_id, p_draft.origin_quote_id) is not null
+     and exists (select 1 from jsonb_array_elements(p_draft.lines) e where e ->> 'supply' = 'goods') then
+    v_parties := v_parties || jsonb_build_object('delivery_term', (v_abroad -> 'term') - 'senders');
+  end if;
   v_essentials := public.invoice_essentials_missing(p_workspace_id, v_subject.id, v_parties, v_vat_totals);
   if v_capacity_unknown then v_essentials := array_append(v_essentials, 'buyer_capacity_unknown'::text); end if;
   -- the business has judged the VAT of its buildings abroad line by line, and their reason is the law's own: what the totals ask about

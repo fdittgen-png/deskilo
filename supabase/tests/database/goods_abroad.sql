@@ -3,7 +3,7 @@
 -- goods take and who sends them; an order of a customer at home that is delivered abroad waits for a person who says that the
 -- home VAT is right; a customer without a country is asked for one; the invoice keeps who said so. Rolled back.
 begin;
-select plan(74);
+select plan(98);
 
 create function pg_temp.u(n int) returns uuid language sql immutable as $$
   select ('00000000-0000-4000-8000-0000a1b0' || lpad(n::text, 4, '0'))::uuid;
@@ -43,7 +43,7 @@ insert into public.workspaces (id, name, country_code, currency_code, timezone, 
 values (pg_temp.u(101), 'Abroad', 'FR', 'EUR', 'Europe/Paris', pg_temp.u(1),
        '{"invoicing": true, "standaloneInvoicing": true, "customerQuotes": true, "locations": true, "services": true, "stockManagement": true,
          "goodsDelivery": true, "billingCustomers": true, "salesOrders": true, "configurableSettings": true,
-         "oneTimeCustomers": true}', '{}',
+         "oneTimeCustomers": true, "invoiceCreditNotes": true}', '{}',
        'vat_registered', 'FR40303265045', '30326504500014', '4 avenue de Castelnau', 'Pézenas', '34120',
        '4 avenue de Castelnau, 34120 Pézenas');
 -- its first invoice waits for no answer about VAT
@@ -338,6 +338,103 @@ do $$ begin
 end $$;
 select is((pg_temp.newest('order', current_setting('o.quoted')) #>> '{goods_abroad,said,0,reason}') || ' / ' || pg_temp.confirm(current_setting('o.quoted')),
   'Said on the quote / ok', 'its order counts it');
+
+-- ── the delivery term ──
+-- the header of goods delivered to Berlin under the term [p_term]
+create function pg_temp.term(p_term jsonb) returns jsonb language sql as $$
+  select pg_temp.saved('a.berlin') || jsonb_build_object('delivery_term', p_term)
+$$;
+-- the term of the newest revision, and who sends the goods by it
+create function pg_temp.term_of(p_kind text, p_id text) returns text language sql as $$
+  select concat_ws(' ', r #>> '{header,delivery_term,code}', r #>> '{header,delivery_term,place}', '/', r #>> '{goods_abroad,term,code}',
+                   r #>> '{goods_abroad,term,place}', r #>> '{goods_abroad,term,senders}') from (select pg_temp.newest(p_kind, p_id) r) x
+$$;
+-- saves the draft of the quote [p_quote] (null: a new one) for Depot with the header [p_header]; its id, or the refusal
+create function pg_temp.quote(p_quote text, p_header jsonb) returns text language sql as $$
+  select case when v like '{%' then v::jsonb ->> 'quote_id' else v end from (select pg_temp.run_as(1, format(
+    'select public.save_customer_quote_draft_v1(%L, %L, %L, %L, pg_temp.today(), pg_temp.today() + 30, '''', '''', '''', %L::jsonb, %L::jsonb)::text',
+    pg_temp.u(101), p_quote, (select r.draft_version from public.customer_quote_revisions r where r.quote_id = p_quote::uuid and r.status = 'draft'),
+    current_setting('c.depot'), pg_temp.goods(), p_header)) v) x
+$$;
+grant execute on all functions in schema pg_temp to authenticated, anon;
+
+select set_config('q.dap', pg_temp.quote(null, pg_temp.term('{"code": "DAP", "place": " Lyon "}')), false);
+select is(pg_temp.term_of('quote', current_setting('q.dap')) || ' / ' || pg_temp.says('quote', current_setting('q.dap')) || ' / ' || pg_temp.send(current_setting('q.dap')),
+  'DAP Lyon / DAP Lyon ["business", "carrier_business"] / open home_vat FR>DE / ERR DKQ06 line_1_goods_home_vat',
+  'a term proposes who sends the goods and confirms nothing');
+select is((select string_agg(t.code || ' ' || (pg_temp.newest('order', pg_temp.order_of('c.depot', pg_temp.term(jsonb_build_object('code', t.code, 'place', 'Lyon')))) #>> '{goods_abroad,term,senders}'), ', ' order by t.i)
+             from unnest(array['EXW', 'FCA', 'FAS', 'FOB', 'CPT', 'CIP', 'DAP', 'DPU', 'DDP', 'CFR', 'CIF']) with ordinality t (code, i)),
+  'EXW ["customer"], FCA ["carrier_customer"], FAS ["carrier_customer"], FOB ["carrier_customer"], '
+  || 'CPT ["business", "carrier_business"], CIP ["business", "carrier_business"], DAP ["business", "carrier_business"], '
+  || 'DPU ["business", "carrier_business"], DDP ["business", "carrier_business"], CFR ["business", "carrier_business"], CIF ["business", "carrier_business"]',
+  'each of the eleven terms says who sends');
+select is(pg_temp.quote(null, pg_temp.term(c.sent)), 'ERR DKQ06 ' || c.field, c.label)
+  from (values (1, '{"code": "DAP"}'::jsonb, 'delivery_term_place', 'a code without its place is refused'),
+               (2, '{"code": "DAP", "place": "  "}', 'delivery_term_place', 'blanks are no place'),
+               (3, '{"place": "Lyon"}', 'delivery_term_code', 'a place without its code is refused'),
+               (4, '{"code": "DAT", "place": "Lyon"}', 'delivery_term_code', 'a code that is none of the list is refused'),
+               (5, '{"code": "dap", "place": "Lyon"}', 'delivery_term_code', 'nor one in other letters'),
+               (6, jsonb_build_object('code', 'DAP', 'place', repeat('x', 81)), 'delivery_term_place', 'a place has at most 80 characters'),
+               (7, jsonb_build_object('code', 'DAP', 'place', E'Lyon\nParis'), 'delivery_term_place', 'and stands on one line'),
+               (8, '"DAP Lyon"', 'delivery_term', 'a term is its two parts'),
+               (9, '{"code": "DAP", "place": "Lyon", "vat": "0"}', 'delivery_term', 'and says nothing else')) c (no, sent, field, label) order by c.no;
+select is(pg_temp.newest('quote', current_setting('q.berlin')) -> 'goods_abroad' ? 'term', false, 'a document without a term answers as before');
+
+-- an older app sends no header, or one without the term it does not know
+do $$ begin perform pg_temp.quote(current_setting('q.dap'), null); end $$;
+select is(pg_temp.newest('quote', current_setting('q.dap')) #>> '{header,delivery_term,place}', 'Lyon', 'a save without a header keeps the term');
+do $$ begin perform pg_temp.quote(current_setting('q.dap'), pg_temp.saved('a.berlin')); end $$;
+select is(pg_temp.newest('quote', current_setting('q.dap')) #>> '{header,delivery_term,place}', 'Lyon', 'so does one whose header does not name it');
+select is(pg_temp.newest('quote', pg_temp.quote(pg_temp.quote(null, pg_temp.term('{"code": "DAP", "place": "Lyon"}')), pg_temp.term(null))) -> 'header' ? 'delivery_term', false,
+  'a person takes it away again');
+select is(pg_temp.newest('order', pg_temp.save(pg_temp.order_of('c.depot', pg_temp.term('{"code": "EXW", "place": "Hamburg"}')), 'c.depot', pg_temp.saved('a.berlin'))::jsonb ->> 'order_id')
+  #>> '{header,delivery_term,place}', 'Hamburg', 'an order keeps it the same way');
+
+-- from the quote to its order, a change of it, and the invoice
+do $$ begin
+  perform pg_temp.said('quote', current_setting('q.dap'), 'DE', 'carrier_customer', 'The buyer ordered the lorry');
+  perform pg_temp.send(current_setting('q.dap'));
+  perform pg_temp.must(1, format('select public.record_customer_quote_decision_v1(%L, %L, 1, ''accepted'', pg_temp.today(), ''verbal'', '''')::text', pg_temp.u(101), current_setting('q.dap')));
+  perform set_config('o.dap', pg_temp.must(1, format('select public.create_order_from_quote_v1(%L, %L)::text', pg_temp.u(101), current_setting('q.dap')))::jsonb ->> 'order_id', false);
+end $$;
+select is(pg_temp.term_of('order', current_setting('o.dap')) || ' ' || (pg_temp.newest('order', current_setting('o.dap')) #>> '{goods_abroad,said,0,sender}'),
+  'DAP Lyon / DAP Lyon ["business", "carrier_business"] carrier_customer', 'the order takes the term of its quote, and the record keeps the sender the person chose');
+do $$ begin
+  perform pg_temp.confirm(current_setting('o.dap'));
+  perform pg_temp.must(1, format('select public.deliver_goods_v1(%L, ''order'', %L, %L::jsonb, %L)::text', pg_temp.u(101), current_setting('o.dap'),
+    jsonb_build_array(jsonb_build_object('line_id', pg_temp.newest('order', current_setting('o.dap')) #>> '{goods_abroad,lines,0,line_id}', 'quantity', '1')), gen_random_uuid()));
+  perform pg_temp.must(1, format('select public.invoice_customer_order_v1(%L, %L, %s, %L)::text', pg_temp.u(101), current_setting('o.dap'),
+    pg_temp.must(1, format('select public.prepare_order_invoice_v1(%L, %L, pg_temp.today(), pg_temp.today() + 30)::text',
+      pg_temp.u(101), current_setting('o.dap')))::jsonb ->> 'draft_revision', gen_random_uuid()));
+  perform set_config('i.dap', (select x.invoice_id::text from public.customer_order_invoicings x where x.order_id = current_setting('o.dap')::uuid), false);
+end $$;
+select is((select i.parties ->> 'delivery_term' from public.invoices i where i.id = current_setting('i.dap')::uuid), '{"code": "DAP", "place": "Lyon"}',
+  'the invoice keeps a copy of the term');
+select is((select count(*)::int from public.invoices i where i.parties ? 'delivery_term' and i.id <> current_setting('i.dap')::uuid), 0, 'an invoice of an order without one has none');
+-- an invoiced order is not changed any more; were its row, the invoice stays
+set local session_replication_role = replica;
+update public.customer_order_revisions set header = jsonb_set(header, '{delivery_term}', '{"code": "CIP", "place": "Paris"}') where order_id = current_setting('o.dap')::uuid;
+set local session_replication_role = origin;
+select is(pg_temp.term_of('order', current_setting('o.dap')) || ' ' || (select i.parties #>> '{delivery_term,place}' from public.invoices i where i.id = current_setting('i.dap')::uuid),
+  'CIP Paris / CIP Paris ["business", "carrier_business"] Lyon', 'what an order says later leaves its invoice as it was');
+select set_config('o.changed', pg_temp.order_of('c.depot', '{"delivery_mode": "pickup", "delivery_term": {"code": "EXW", "place": "Hamburg"}}'), false);
+do $$ begin
+  if pg_temp.confirm(current_setting('o.changed')) <> 'ok' then raise exception 'the order is not confirmed'; end if;
+  perform pg_temp.must(1, format('select public.amend_customer_order_v1(%L, %L)::text', pg_temp.u(101), current_setting('o.changed')));
+end $$;
+select is(pg_temp.newest('order', current_setting('o.changed')) #>> '{header,delivery_term,place}', 'Hamburg', 'a change of a confirmed order starts from its term');
+select ok((select x::text like '%"delivery_term": {"code": "DAP", "place": "Lyon"}%' from public.export_workspace_records(pg_temp.u(101)) x), 'the records of the business carry it');
+do $$ begin
+  perform pg_temp.must(1, format('select public.issue_invoice_credit_note_v1(%L, %L, %L, %L::jsonb, ''One was broken'', ''{"to": "customer"}'')::text', pg_temp.u(101), current_setting('i.dap'), gen_random_uuid(),
+    (select jsonb_agg(jsonb_build_object('line_id', l #>> '{commercial,line_id}', 'quantity', '1')) from public.invoices i cross join lateral jsonb_array_elements(i.lines) l where i.id = current_setting('i.dap')::uuid)));
+end $$;
+select is((select (i.parties ? 'delivery_term')::text || ' ' || (i.parties ? 'seller')::text from public.invoices i where i.credit_of_invoice_id = current_setting('i.dap')::uuid), 'false true',
+  'a credit note names no term');
+
+-- where the business does not deliver goods the term counts for nothing, as the way of handing over
+update public.workspaces set feature_flags = feature_flags || '{"goodsDelivery": false}' where id = pg_temp.u(101);
+select is(pg_temp.newest('quote', current_setting('q.dap')) -> 'goods_abroad' ? 'term', false, 'without the delivery of goods a term says nothing');
+update public.workspaces set feature_flags = feature_flags || '{"goodsDelivery": true}' where id = pg_temp.u(101);
 
 -- ── the sale place stands on a site abroad ──
 insert into public.sites (id, workspace_id, name, country_code) values (pg_temp.u(901), pg_temp.u(101), 'Berlin', 'DE');

@@ -37,6 +37,9 @@ begin
     'needs', (select coalesce(jsonb_agg(distinct (l ->> 'answer') collate "C" order by (l ->> 'answer') collate "C"), '[]'::jsonb) from jsonb_array_elements(v_lines) l
                where l ->> 'answer' not in ('ok', 'customer_abroad')),
     'state', case when v_lines @> '[{"answer": "customer_abroad"}]' then 'refused'
-                  when exists (select 1 from jsonb_array_elements(v_lines) l where l ->> 'answer' <> 'ok') then 'open' else 'ok' end);
+                  when exists (select 1 from jsonb_array_elements(v_lines) l where l ->> 'answer' <> 'ok') then 'open' else 'ok' end)
+    || case when p_header #>> '{delivery_term,code}' is not null and public.feature_effective(p_workspace_id, 'goodsDelivery') is true
+            then jsonb_build_object('term', p_header -> 'delivery_term'
+                   || jsonb_build_object('senders', public.delivery_terms() -> (p_header #>> '{delivery_term,code}'))) else '{}'::jsonb end;
 end
 $function$
