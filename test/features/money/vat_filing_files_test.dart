@@ -420,7 +420,7 @@ void main() {
       ProviderScope(
         overrides: [
           ...standardTestOverrides(money: money, workspace: workspace),
-          noBillLeftOut(),
+          ...nothingLeftOut(),
           fileSaverProvider.overrideWithValue(({
             required List<int> bytes,
             required String fileName,
@@ -470,7 +470,7 @@ void main() {
       ProviderScope(
         overrides: [
           ...standardTestOverrides(money: money, workspace: workspace),
-          noBillLeftOut(),
+          ...nothingLeftOut(),
           fileSaverProvider.overrideWithValue(({
             required List<int> bytes,
             required String fileName,

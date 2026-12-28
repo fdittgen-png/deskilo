@@ -1,0 +1,9 @@
+{
+  "@@locale": "fr",
+  "orderPaymentsLeftOutTitle": "Paiements sur commandes sans document",
+  "orderPaymentsLeftOutIntro": "La TVA sur cet argent peut être exigible dès qu'il est reçu. Aucun document ne le mentionne : les chiffres de la déclaration ne le contiennent donc pas.",
+  "orderPaymentsLeftOutCount": "{count, plural, one{{count} paiement sur une commande n'a pas de document : {amount}. La TVA peut être exigible sur ce montant.} other{{count} paiements sur des commandes n'ont pas de document : {amount}. La TVA peut être exigible sur ce montant.}}",
+  "orderPaymentsLeftOutReason": "{reason, select, country{L'application n'établit pas de facture d'acompte dans votre pays. Un conseiller fiscal peut dire comment déclarer la TVA correspondante.} switched_off{Les factures ponctuelles sont désactivées : aucune facture d'acompte ne peut être établie.} part_used{Une partie de ce paiement a servi à une autre facture : aucune facture d'acompte ne peut être établie pour le reste.} not_made{Aucune facture d'acompte n'a été établie pour ce paiement.} other{Aucun document ne le mentionne.}}",
+  "orderPaymentsLeftOutEarlier": "Cet argent a été reçu avant cette période. Il peut déjà figurer dans une déclaration précédente.",
+  "orderPaymentsLeftOutUnread": "Impossible de lire si des paiements sur commandes n'ont pas de document."
+}

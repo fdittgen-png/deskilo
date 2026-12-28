@@ -21,6 +21,7 @@ import '../../../../core/ui/kit/kit_card.dart';
 import '../../providers/business_day_provider.dart';
 import '../../providers/money_workspace_seam.dart';
 import '../../providers/period_check_providers.dart';
+import 'order_payments_left_out_section.dart';
 import 'period_check_again.dart';
 import 'period_check_result.dart';
 import 'till_sales_left_out_section.dart';
@@ -296,6 +297,11 @@ class _PeriodCheckPanelState extends ConsumerState<PeriodCheckPanel> {
         ),
         // the bills without entry for want of their VAT, each with the way to state it
         VatLeftOutSection(workspaceId: widget.workspaceId, start: _period.start, end: _period.end),
+        // the payments on orders without a document; the check is run again after a deposit invoice was made for one
+        OrderPaymentsLeftOutSection(
+          period: (workspaceId: widget.workspaceId, from: _period.start, to: _period.end),
+          onMade: () => _run(siteId),
+        ),
         PeriodCheckResult(
           check: check,
           siteName: siteName,
