@@ -15119,6 +15119,40 @@ class AppLocalizationsDe extends AppLocalizations {
   String get customerSupplierSuggested => 'Gleicher Name wie der Kunde';
 
   @override
+  String get customerVatNumberAdd => 'Neue USt-IdNr.';
+
+  @override
+  String get customerVatNumberHint =>
+      'Sie beginnt mit den zwei Buchstaben ihres Landes, zum Beispiel DE123456789. Sie ersetzt die Nummer, die der Kunde aus diesem Land schon hat.';
+
+  @override
+  String get customerVatNumberRemove => 'Entfernen';
+
+  @override
+  String get customerVatNumberRemoveFailed =>
+      'Die USt-IdNr. wurde nicht entfernt. Versuchen Sie es noch einmal.';
+
+  @override
+  String get customerVatNumberRemoveText =>
+      'Bereits ausgestellte Rechnungen behalten diese Nummer. Offene Angebote und Aufträge nehmen eine andere Nummer des Kunden.';
+
+  @override
+  String customerVatNumberRemoveTitle(String number) {
+    return '$number entfernen?';
+  }
+
+  @override
+  String get customerVatNumberSaveFailed =>
+      'Die USt-IdNr. wurde nicht gespeichert. Versuchen Sie es noch einmal.';
+
+  @override
+  String get customerVatNumbersNone =>
+      'Noch keine USt-IdNr. eines anderen Landes.';
+
+  @override
+  String get customerVatNumbersTitle => 'USt-IdNrn. in anderen Ländern';
+
+  @override
   String get customerWithoutName => 'Kunde ohne Namen';
 
   @override
@@ -17498,6 +17532,23 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get documentTermsLabel => 'Zahlungsbedingungen';
+
+  @override
+  String documentVatIdByItself(String number) {
+    return 'Von selbst: $number';
+  }
+
+  @override
+  String get documentVatIdField => 'USt-IdNr. des Kunden';
+
+  @override
+  String documentVatIdGone(String number) {
+    return 'Der Kunde hat die USt-IdNr. $number nicht mehr. Wählen Sie eine andere.';
+  }
+
+  @override
+  String get documentVatIdHelper =>
+      'Von selbst ist es die Nummer des Landes, in das die Ware geht, sonst die erste des Kunden.';
 
   @override
   String documentVatRateLine(String rate, String amount) {
@@ -25356,6 +25407,11 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String goodsAbroadSenderTermOpen(String term) {
     return 'Nach der Lieferbedingung $term verschickt der Betrieb die Ware, selbst oder mit einem Spediteur, den er beauftragt. Wählen Sie, was zutrifft.';
+  }
+
+  @override
+  String goodsAbroadSoldWith(String number) {
+    return 'Verkauft mit der USt-IdNr. $number des Kunden.';
   }
 
   @override

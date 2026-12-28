@@ -89,6 +89,7 @@ FakeCustomerOrderRepository demoCustomerOrders(DemoFixture fixture, DemoSpaceKey
         goodsDelivered: () => money.standaloneInvoiceCommands.goodsOnDelivery(),
         businessMode: () => customers.handoverMode(),
         addressesOf: customers.documentAddresses,
+        vatIdsOf: customers.vatNumbers.all,
       );
       quotes.handover = handover;
       orders.handoverOfQuote = quotes.handoverOf;

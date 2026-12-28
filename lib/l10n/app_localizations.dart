@@ -22468,6 +22468,60 @@ abstract class AppLocalizations {
   /// **'Same name as the customer'**
   String get customerSupplierSuggested;
 
+  /// the VAT numbers a customer has in other countries, and the one a quote or an order is sold with
+  ///
+  /// In en, this message translates to:
+  /// **'New VAT number'**
+  String get customerVatNumberAdd;
+
+  /// the VAT numbers a customer has in other countries, and the one a quote or an order is sold with
+  ///
+  /// In en, this message translates to:
+  /// **'It begins with the two letters of its country, for example DE123456789. It replaces the number this customer has from that country.'**
+  String get customerVatNumberHint;
+
+  /// the VAT numbers a customer has in other countries, and the one a quote or an order is sold with
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get customerVatNumberRemove;
+
+  /// the VAT numbers a customer has in other countries, and the one a quote or an order is sold with
+  ///
+  /// In en, this message translates to:
+  /// **'The VAT number was not removed. Try again.'**
+  String get customerVatNumberRemoveFailed;
+
+  /// the VAT numbers a customer has in other countries, and the one a quote or an order is sold with
+  ///
+  /// In en, this message translates to:
+  /// **'Invoices already issued keep this number. Open quotes and orders take another number of the customer.'**
+  String get customerVatNumberRemoveText;
+
+  /// the VAT numbers a customer has in other countries, and the one a quote or an order is sold with
+  ///
+  /// In en, this message translates to:
+  /// **'Remove {number}?'**
+  String customerVatNumberRemoveTitle(String number);
+
+  /// the VAT numbers a customer has in other countries, and the one a quote or an order is sold with
+  ///
+  /// In en, this message translates to:
+  /// **'The VAT number was not saved. Try again.'**
+  String get customerVatNumberSaveFailed;
+
+  /// the VAT numbers a customer has in other countries, and the one a quote or an order is sold with
+  ///
+  /// In en, this message translates to:
+  /// **'No VAT number of another country yet.'**
+  String get customerVatNumbersNone;
+
+  /// the VAT numbers a customer has in other countries, and the one a quote or an order is sold with
+  ///
+  /// In en, this message translates to:
+  /// **'VAT numbers in other countries'**
+  String get customerVatNumbersTitle;
+
   /// Stands in lists, fields and notices where a customer has no name yet; choosing it opens the record.
   ///
   /// In en, this message translates to:
@@ -26156,6 +26210,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Payment terms'**
   String get documentTermsLabel;
+
+  /// the VAT numbers a customer has in other countries, and the one a quote or an order is sold with
+  ///
+  /// In en, this message translates to:
+  /// **'By itself: {number}'**
+  String documentVatIdByItself(String number);
+
+  /// the VAT numbers a customer has in other countries, and the one a quote or an order is sold with
+  ///
+  /// In en, this message translates to:
+  /// **'VAT number of the customer'**
+  String get documentVatIdField;
+
+  /// the VAT numbers a customer has in other countries, and the one a quote or an order is sold with
+  ///
+  /// In en, this message translates to:
+  /// **'The customer no longer has the VAT number {number}. Choose another one.'**
+  String documentVatIdGone(String number);
+
+  /// the VAT numbers a customer has in other countries, and the one a quote or an order is sold with
+  ///
+  /// In en, this message translates to:
+  /// **'By itself it is the number of the country the goods go to, otherwise the customer’s first one.'**
+  String get documentVatIdHelper;
 
   /// under the total of a quote or an order: the VAT of one rate and its amount, both arrive formatted
   ///
@@ -38736,6 +38814,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'By the delivery term {term} the business sends the goods, itself or with a carrier it ordered. Choose which.'**
   String goodsAbroadSenderTermOpen(String term);
+
+  /// the VAT numbers a customer has in other countries, and the one a quote or an order is sold with
+  ///
+  /// In en, this message translates to:
+  /// **'Sold with the customer’s VAT number {number}.'**
+  String goodsAbroadSoldWith(String number);
 
   /// Heading of the notice: goods abroad, everything is said
   ///

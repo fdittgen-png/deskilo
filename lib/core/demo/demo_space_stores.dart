@@ -11,6 +11,7 @@
 // #3302, #3797, #3866 — the two spaces that start empty, the development
 // twin and Leipzig, have stores of their own: a record made in one is never
 // read, or written, in another.
+import '../../features/money/domain/customer_vat_number.dart' show CustomerVatId;
 import 'data/accounting_connection_repository.dart';
 import 'data/asset_valuation_repository.dart';
 import 'data/bank_statement_demo_seed.dart';
@@ -178,8 +179,20 @@ class DemoSpaceStores {
     ..members = DemoCustomerToMember(fixture.space(key).workspaces)
     ..hasOpenInvoice = _hasOpenInvoice
     ..hasRunningOrder = ((id) => demoCustomerOrders(fixture, key).running(key.id, id))
-    ..requireCustomers = (id) => DemoMoneyFunctions(fixture.space(key).workspaces)
-      .require(WorkspaceFeature.billingCustomers, id, oneOf: const [WorkspacePermission.manageBillingCustomers]);
+    ..requireCustomers = ((id) => DemoMoneyFunctions(fixture.space(key).workspaces)
+      .require(WorkspaceFeature.billingCustomers, id, oneOf: const [WorkspacePermission.manageBillingCustomers]))
+    ..personOf = _personOf
+    ..vatNumbers.checks = fixture.viesChecks
+    ..vatNumbers.requireInvoices = ((id) => DemoMoneyFunctions(fixture.space(key).workspaces)
+      .require(WorkspaceFeature.standaloneInvoicing, id, oneOf: const [WorkspacePermission.manageBillingCustomers]));
+
+  /// The VAT number and the country in the profile of the member [memberId], '' for what it does not say.
+  CustomerVatId _personOf(String _, String memberId) {
+    final space = fixture.space(key).workspaces;
+    final member = [space.myMember, ...space.otherMembers].where((m) => m.id == memberId).firstOrNull;
+    final profile = fixture.profiles.profiles.where((p) => p.id == member?.userId).firstOrNull;
+    return (vatId: profile?.vatId ?? '', country: profile?.countryCode ?? '');
+  }
 
   /// Whether an invoice of [memberId] is still to be paid, as the server reads it: one that was voided, and a credit note,
   /// is no invoice to pay.
@@ -720,6 +733,14 @@ DemoRecordJoinings _spaceRecordJoinings(
         move: addresses.move,
         stands: addresses.stands,
         twin: addresses.hasTwin,
+      ),
+      DemoJoinPart(
+        kind: 'vat_numbers',
+        table: 'customer_vat_numbers',
+        ahead: customers.vatNumbers.idsOf,
+        move: customers.vatNumbers.move,
+        stands: customers.vatNumbers.stands,
+        twin: customers.vatNumbers.hasTwin,
       ),
     ],
     refusedBy: (workspaceId, {required stays, required goes}) => [

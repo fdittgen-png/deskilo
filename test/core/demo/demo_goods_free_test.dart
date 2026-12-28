@@ -107,8 +107,8 @@ void main() {
       ..goods ??= DemoStockLedger(_ws, DemoStockConfigCommands(_ws), null, null, DemoUnitConversions());
     final day = bench.fixture.seededAt;
     // the check is lost: the invoice waits for one of its own day
-    final check = bench.fixture.viesChecks.of(_customer);
-    bench.fixture.viesChecks.keep(_customer, ViesCheck.none);
+    final check = bench.fixture.viesChecks.of(_customer, 'DE100000017');
+    bench.fixture.viesChecks.keep(_customer, const ViesCheck(vatId: 'DE100000017', status: ViesStatus.none));
     final waits = await bench.orders.prepareInvoice(_ws, saved.orderId, serviceDate: day, dueOn: day);
     expect(waits.missing, ['line_1_goods_vat_check']);
     bench.fixture.viesChecks.keep(_customer, check);
@@ -131,7 +131,7 @@ void main() {
     // no mugs: the Demo delivers a part of every confirmed order of those
     final saved = await bench.order(line: _cable);
     await bench.orders.confirm(_ws, saved.orderId, revision: saved.revision, version: saved.version);
-    final checked = bench.fixture.viesChecks.of(_customer);
+    final checked = bench.fixture.viesChecks.of(_customer, 'DE100000017');
     bench.fixture.viesChecks.keep(_customer, ViesCheck(
       vatId: checked.vatId, status: checked.status, checkedAt: checked.checkedAt!.subtract(const Duration(days: 2)),
     ));

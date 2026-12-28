@@ -15081,6 +15081,40 @@ class AppLocalizationsIt extends AppLocalizations {
   String get customerSupplierSuggested => 'Stesso nome del cliente';
 
   @override
+  String get customerVatNumberAdd => 'Nuova partita IVA';
+
+  @override
+  String get customerVatNumberHint =>
+      'Inizia con le due lettere del suo Paese, per esempio DE123456789. Sostituisce il numero che il cliente ha già in quel Paese.';
+
+  @override
+  String get customerVatNumberRemove => 'Rimuovi';
+
+  @override
+  String get customerVatNumberRemoveFailed =>
+      'La partita IVA non è stata rimossa. Riprovi.';
+
+  @override
+  String get customerVatNumberRemoveText =>
+      'Le fatture già emesse mantengono questo numero. I preventivi e gli ordini aperti prendono un altro numero del cliente.';
+
+  @override
+  String customerVatNumberRemoveTitle(String number) {
+    return 'Rimuovere $number?';
+  }
+
+  @override
+  String get customerVatNumberSaveFailed =>
+      'La partita IVA non è stata salvata. Riprovi.';
+
+  @override
+  String get customerVatNumbersNone =>
+      'Ancora nessuna partita IVA di un altro Paese.';
+
+  @override
+  String get customerVatNumbersTitle => 'Partite IVA di altri Paesi';
+
+  @override
   String get customerWithoutName => 'Cliente senza nome';
 
   @override
@@ -17463,6 +17497,23 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get documentTermsLabel => 'Condizioni di pagamento';
+
+  @override
+  String documentVatIdByItself(String number) {
+    return 'Automatico: $number';
+  }
+
+  @override
+  String get documentVatIdField => 'Partita IVA del cliente';
+
+  @override
+  String documentVatIdGone(String number) {
+    return 'Il cliente non ha più la partita IVA $number. Ne scelga un’altra.';
+  }
+
+  @override
+  String get documentVatIdHelper =>
+      'In automatico è il numero del Paese in cui va la merce, altrimenti il primo del cliente.';
 
   @override
   String documentVatRateLine(String rate, String amount) {
@@ -25307,6 +25358,11 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String goodsAbroadSenderTermOpen(String term) {
     return 'Secondo la condizione di consegna $term è l’azienda a spedire la merce, da sola o con un corriere che incarica. Scelga il caso giusto.';
+  }
+
+  @override
+  String goodsAbroadSoldWith(String number) {
+    return 'Venduto con la partita IVA $number del cliente.';
   }
 
   @override

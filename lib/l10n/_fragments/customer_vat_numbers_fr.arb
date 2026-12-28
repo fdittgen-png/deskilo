@@ -1,0 +1,83 @@
+{
+  "@@locale": "fr",
+  "customerVatNumbersTitle": "Numéros de TVA dans d’autres pays",
+  "@customerVatNumbersTitle": {
+    "description": "the VAT numbers a customer has in other countries, and the one a quote or an order is sold with"
+  },
+  "customerVatNumbersNone": "Pas encore de numéro de TVA d’un autre pays.",
+  "@customerVatNumbersNone": {
+    "description": "the VAT numbers a customer has in other countries, and the one a quote or an order is sold with"
+  },
+  "customerVatNumberAdd": "Nouveau numéro de TVA",
+  "@customerVatNumberAdd": {
+    "description": "the VAT numbers a customer has in other countries, and the one a quote or an order is sold with"
+  },
+  "customerVatNumberHint": "Il commence par les deux lettres de son pays, par exemple DE123456789. Il remplace le numéro que ce client a déjà dans ce pays.",
+  "@customerVatNumberHint": {
+    "description": "the VAT numbers a customer has in other countries, and the one a quote or an order is sold with"
+  },
+  "customerVatNumberRemove": "Retirer",
+  "@customerVatNumberRemove": {
+    "description": "the VAT numbers a customer has in other countries, and the one a quote or an order is sold with"
+  },
+  "customerVatNumberRemoveTitle": "Retirer {number} ?",
+  "@customerVatNumberRemoveTitle": {
+    "description": "the VAT numbers a customer has in other countries, and the one a quote or an order is sold with",
+    "placeholders": {
+      "number": {
+        "type": "String",
+        "description": "a VAT number, such as DE123456789"
+      }
+    }
+  },
+  "customerVatNumberRemoveText": "Les factures déjà émises gardent ce numéro. Les devis et commandes en cours prennent un autre numéro du client.",
+  "@customerVatNumberRemoveText": {
+    "description": "the VAT numbers a customer has in other countries, and the one a quote or an order is sold with"
+  },
+  "customerVatNumberSaveFailed": "Le numéro de TVA n’a pas été enregistré. Réessayez.",
+  "@customerVatNumberSaveFailed": {
+    "description": "the VAT numbers a customer has in other countries, and the one a quote or an order is sold with"
+  },
+  "customerVatNumberRemoveFailed": "Le numéro de TVA n’a pas été retiré. Réessayez.",
+  "@customerVatNumberRemoveFailed": {
+    "description": "the VAT numbers a customer has in other countries, and the one a quote or an order is sold with"
+  },
+  "documentVatIdField": "Numéro de TVA du client",
+  "@documentVatIdField": {
+    "description": "the VAT numbers a customer has in other countries, and the one a quote or an order is sold with"
+  },
+  "documentVatIdByItself": "Automatique : {number}",
+  "@documentVatIdByItself": {
+    "description": "the VAT numbers a customer has in other countries, and the one a quote or an order is sold with",
+    "placeholders": {
+      "number": {
+        "type": "String",
+        "description": "a VAT number, such as DE123456789"
+      }
+    }
+  },
+  "documentVatIdHelper": "En automatique, c’est le numéro du pays où vont les marchandises, sinon le premier du client.",
+  "@documentVatIdHelper": {
+    "description": "the VAT numbers a customer has in other countries, and the one a quote or an order is sold with"
+  },
+  "documentVatIdGone": "Le client n’a plus le numéro de TVA {number}. Choisissez-en un autre.",
+  "@documentVatIdGone": {
+    "description": "the VAT numbers a customer has in other countries, and the one a quote or an order is sold with",
+    "placeholders": {
+      "number": {
+        "type": "String",
+        "description": "a VAT number, such as DE123456789"
+      }
+    }
+  },
+  "goodsAbroadSoldWith": "Vendu avec le numéro de TVA {number} du client.",
+  "@goodsAbroadSoldWith": {
+    "description": "the VAT numbers a customer has in other countries, and the one a quote or an order is sold with",
+    "placeholders": {
+      "number": {
+        "type": "String",
+        "description": "a VAT number, such as DE123456789"
+      }
+    }
+  }
+}

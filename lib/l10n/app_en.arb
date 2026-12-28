@@ -20132,6 +20132,48 @@
   "@customerSupplierSuggested": {
     "description": "the billing customer record: why a supplier is offered first"
   },
+  "customerVatNumberAdd": "New VAT number",
+  "@customerVatNumberAdd": {
+    "description": "the VAT numbers a customer has in other countries, and the one a quote or an order is sold with"
+  },
+  "customerVatNumberHint": "It begins with the two letters of its country, for example DE123456789. It replaces the number this customer has from that country.",
+  "@customerVatNumberHint": {
+    "description": "the VAT numbers a customer has in other countries, and the one a quote or an order is sold with"
+  },
+  "customerVatNumberRemove": "Remove",
+  "@customerVatNumberRemove": {
+    "description": "the VAT numbers a customer has in other countries, and the one a quote or an order is sold with"
+  },
+  "customerVatNumberRemoveFailed": "The VAT number was not removed. Try again.",
+  "@customerVatNumberRemoveFailed": {
+    "description": "the VAT numbers a customer has in other countries, and the one a quote or an order is sold with"
+  },
+  "customerVatNumberRemoveText": "Invoices already issued keep this number. Open quotes and orders take another number of the customer.",
+  "@customerVatNumberRemoveText": {
+    "description": "the VAT numbers a customer has in other countries, and the one a quote or an order is sold with"
+  },
+  "customerVatNumberRemoveTitle": "Remove {number}?",
+  "@customerVatNumberRemoveTitle": {
+    "description": "the VAT numbers a customer has in other countries, and the one a quote or an order is sold with",
+    "placeholders": {
+      "number": {
+        "type": "String",
+        "description": "a VAT number, such as DE123456789"
+      }
+    }
+  },
+  "customerVatNumberSaveFailed": "The VAT number was not saved. Try again.",
+  "@customerVatNumberSaveFailed": {
+    "description": "the VAT numbers a customer has in other countries, and the one a quote or an order is sold with"
+  },
+  "customerVatNumbersNone": "No VAT number of another country yet.",
+  "@customerVatNumbersNone": {
+    "description": "the VAT numbers a customer has in other countries, and the one a quote or an order is sold with"
+  },
+  "customerVatNumbersTitle": "VAT numbers in other countries",
+  "@customerVatNumbersTitle": {
+    "description": "the VAT numbers a customer has in other countries, and the one a quote or an order is sold with"
+  },
   "customerWithoutName": "Customer without a name",
   "@customerWithoutName": {
     "description": "Stands in lists, fields and notices where a customer has no name yet; choosing it opens the record."
@@ -23289,6 +23331,34 @@
   "documentTermsLabel": "Payment terms",
   "@documentTermsLabel": {
     "description": "#4712: label of the picker on a quote or a standalone invoice that names its payment-term profile."
+  },
+  "documentVatIdByItself": "By itself: {number}",
+  "@documentVatIdByItself": {
+    "description": "the VAT numbers a customer has in other countries, and the one a quote or an order is sold with",
+    "placeholders": {
+      "number": {
+        "type": "String",
+        "description": "a VAT number, such as DE123456789"
+      }
+    }
+  },
+  "documentVatIdField": "VAT number of the customer",
+  "@documentVatIdField": {
+    "description": "the VAT numbers a customer has in other countries, and the one a quote or an order is sold with"
+  },
+  "documentVatIdGone": "The customer no longer has the VAT number {number}. Choose another one.",
+  "@documentVatIdGone": {
+    "description": "the VAT numbers a customer has in other countries, and the one a quote or an order is sold with",
+    "placeholders": {
+      "number": {
+        "type": "String",
+        "description": "a VAT number, such as DE123456789"
+      }
+    }
+  },
+  "documentVatIdHelper": "By itself it is the number of the country the goods go to, otherwise the customer’s first one.",
+  "@documentVatIdHelper": {
+    "description": "the VAT numbers a customer has in other countries, and the one a quote or an order is sold with"
   },
   "documentVatRateLine": "VAT {rate}: {amount}",
   "@documentVatRateLine": {
@@ -33625,6 +33695,16 @@
       "term": {
         "type": "String",
         "description": "the code and the place, such as \"DAP Lyon\""
+      }
+    }
+  },
+  "goodsAbroadSoldWith": "Sold with the customer’s VAT number {number}.",
+  "@goodsAbroadSoldWith": {
+    "description": "the VAT numbers a customer has in other countries, and the one a quote or an order is sold with",
+    "placeholders": {
+      "number": {
+        "type": "String",
+        "description": "a VAT number, such as DE123456789"
       }
     }
   },

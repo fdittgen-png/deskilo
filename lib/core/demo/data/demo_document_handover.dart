@@ -2,7 +2,8 @@
 //
 // How the goods of a Demo quote or order change hands and where they go, with the server's rules (document_handover_clean,
 // document_handover_defaults, document_addresses_set, document_delivery_address_missing): what
-// a new document takes, the choice of an address, and the copy the document keeps.
+// a new document takes, the choice of an address, and the copy the document keeps; and the VAT number it names.
+import '../../../features/money/domain/customer_vat_number.dart' show CustomerVatId, vatIdAmong;
 import 'demo_orders_domain.dart'
     show DeliveryMode, DocumentHandover, GoodsSender, HandoverAddress, OrderType, StandaloneLine;
 
@@ -21,7 +22,12 @@ typedef DemoHandoverRefusal = Never Function(String fact);
 
 /// The rules of the handover, for the documents of one Demo space.
 class DemoDocumentHandover {
-  const DemoDocumentHandover({required this.goodsDelivered, required this.businessMode, required this.addressesOf});
+  const DemoDocumentHandover({
+    required this.goodsDelivered,
+    required this.businessMode,
+    required this.addressesOf,
+    this.vatIdsOf = _noVatIds,
+  });
 
   /// Whether the space delivers goods; else a new document says nothing of it.
   final bool Function() goodsDelivered;
@@ -29,6 +35,24 @@ class DemoDocumentHandover {
   /// The way of handing over the space's settings give a new document.
   final DeliveryMode Function() businessMode;
   final DemoDocumentAddresses addressesOf;
+
+  /// Every VAT number of a customer, of which a document can name one.
+  final List<CustomerVatId> Function(String workspaceId, String subjectId) vatIdsOf;
+  static List<CustomerVatId> _noVatIds(String _, String _) => const [];
+
+  /// What a save [sent] of the header, the VAT number it names written as [subjectId] has it; another one is refused. A header
+  /// that names none comes back as it is: the twin of document_vat_id_clean.
+  Map<String, Object?> vatIdChecked(
+    String workspaceId,
+    String subjectId,
+    Map<String, Object?> sent, {
+    required DemoHandoverRefusal refuse,
+  }) {
+    final named = sent[DocumentHandover.vatIdKey];
+    if (named == null) return sent;
+    final has = vatIdAmong(vatIdsOf(workspaceId, subjectId), '$named') ?? refuse(DocumentHandover.vatIdKey);
+    return {...sent, DocumentHandover.vatIdKey: has.vatId};
+  }
 
   /// What a new document of the kind [type] takes when it names no way.
   Map<String, Object?> defaults([OrderType type = OrderType.sales]) => switch (type) {

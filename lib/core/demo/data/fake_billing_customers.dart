@@ -5,6 +5,7 @@
 // (the revision check, the right, a customer only).
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
+import '../../../features/money/domain/customer_vat_number.dart' show CustomerVatId;
 import '../../codes/dk_code.dart';
 import '../../text/collation.dart';
 import 'demo_customer_to_member.dart';
@@ -12,6 +13,7 @@ import 'demo_orders_domain.dart';
 import 'demo_preferred_on_move.dart';
 import 'fake_billing_access.dart';
 import 'fake_customer_order_seams.dart' show DemoOneTimeCustomers;
+import 'fake_customer_vat_numbers.dart';
 import 'fake_member_terms.dart' show DemoStanding;
 import 'fake_sales_policies.dart';
 
@@ -59,6 +61,20 @@ class FakeBillingCustomerRepository implements BillingCustomerRepository, DemoOn
     isCustomer: groups.isCustomer,
     requireCustomers: groups.requireCustomers,
   );
+
+  /// The VAT numbers these customers have in other countries.
+  @override
+  late final FakeCustomerVatNumberRepository vatNumbers = FakeCustomerVatNumberRepository(
+    mayManage: () => mayManage(),
+    isCustomer: (workspaceId, subjectId) => of(workspaceId).any((p) => p.subjectId == subjectId),
+    recordOf: (workspaceId, subjectId) => switch (of(workspaceId).where((p) => p.subjectId == subjectId).firstOrNull?.draft) {
+      final d? => (vatId: d.vatId, country: d.countryCode),
+      null => personOf(workspaceId, subjectId),
+    },
+  );
+
+  /// The VAT number and the country a person keeps in their own profile; unset (the widget tests), none.
+  CustomerVatId Function(String workspaceId, String subjectId) personOf = (_, _) => (vatId: '', country: '');
 
   /// Whether these customers and their groups allow partial deliveries.
   @override

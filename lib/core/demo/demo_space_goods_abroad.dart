@@ -25,6 +25,9 @@ void demoGoodsAbroadReads(DemoFixture fixture, DemoSpaceKey key, DemoGoodsAbroad
 DemoViesRepository demoViesRepository(DemoFixture fixture) => DemoViesRepository(
   vatIdOf: (memberId) => _checkedVatIdOf(fixture, memberId),
   now: () => fixture.seededAt,
+  furtherOf: (memberId, numberId) => [
+    for (final key in DemoSpaceKey.values) ?fixture.stores.at(key).billingCustomers.vatNumbers.vatIdOf(memberId, numberId),
+  ].firstOrNull,
   checks: fixture.viesChecks,
 );
 

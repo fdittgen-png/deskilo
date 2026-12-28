@@ -7362,6 +7362,48 @@
   "customerSupplierPickTitle": "Quale fornitore è questo cliente?",
   "customerSupplierQuestion": "Questo cliente è anche uno dei suoi fornitori?",
   "customerSupplierSuggested": "Stesso nome del cliente",
+  "customerVatNumberAdd": "Nuova partita IVA",
+  "@customerVatNumberAdd": {
+    "description": "the VAT numbers a customer has in other countries, and the one a quote or an order is sold with"
+  },
+  "customerVatNumberHint": "Inizia con le due lettere del suo Paese, per esempio DE123456789. Sostituisce il numero che il cliente ha già in quel Paese.",
+  "@customerVatNumberHint": {
+    "description": "the VAT numbers a customer has in other countries, and the one a quote or an order is sold with"
+  },
+  "customerVatNumberRemove": "Rimuovi",
+  "@customerVatNumberRemove": {
+    "description": "the VAT numbers a customer has in other countries, and the one a quote or an order is sold with"
+  },
+  "customerVatNumberRemoveFailed": "La partita IVA non è stata rimossa. Riprovi.",
+  "@customerVatNumberRemoveFailed": {
+    "description": "the VAT numbers a customer has in other countries, and the one a quote or an order is sold with"
+  },
+  "customerVatNumberRemoveText": "Le fatture già emesse mantengono questo numero. I preventivi e gli ordini aperti prendono un altro numero del cliente.",
+  "@customerVatNumberRemoveText": {
+    "description": "the VAT numbers a customer has in other countries, and the one a quote or an order is sold with"
+  },
+  "customerVatNumberRemoveTitle": "Rimuovere {number}?",
+  "@customerVatNumberRemoveTitle": {
+    "description": "the VAT numbers a customer has in other countries, and the one a quote or an order is sold with",
+    "placeholders": {
+      "number": {
+        "type": "String",
+        "description": "a VAT number, such as DE123456789"
+      }
+    }
+  },
+  "customerVatNumberSaveFailed": "La partita IVA non è stata salvata. Riprovi.",
+  "@customerVatNumberSaveFailed": {
+    "description": "the VAT numbers a customer has in other countries, and the one a quote or an order is sold with"
+  },
+  "customerVatNumbersNone": "Ancora nessuna partita IVA di un altro Paese.",
+  "@customerVatNumbersNone": {
+    "description": "the VAT numbers a customer has in other countries, and the one a quote or an order is sold with"
+  },
+  "customerVatNumbersTitle": "Partite IVA di altri Paesi",
+  "@customerVatNumbersTitle": {
+    "description": "the VAT numbers a customer has in other countries, and the one a quote or an order is sold with"
+  },
   "customerWithoutName": "Cliente senza nome",
   "dashboardTrendDown": "In calo",
   "dashboardTrendFlat": "Invariato",
@@ -8570,6 +8612,34 @@
   "documentTermsCustomer": "Condizioni del cliente",
   "documentTermsCustomerHelp": "Il profilo di condizioni di pagamento del cliente, altrimenti quello predefinito dell'azienda.",
   "documentTermsLabel": "Condizioni di pagamento",
+  "documentVatIdByItself": "Automatico: {number}",
+  "@documentVatIdByItself": {
+    "description": "the VAT numbers a customer has in other countries, and the one a quote or an order is sold with",
+    "placeholders": {
+      "number": {
+        "type": "String",
+        "description": "a VAT number, such as DE123456789"
+      }
+    }
+  },
+  "documentVatIdField": "Partita IVA del cliente",
+  "@documentVatIdField": {
+    "description": "the VAT numbers a customer has in other countries, and the one a quote or an order is sold with"
+  },
+  "documentVatIdGone": "Il cliente non ha più la partita IVA {number}. Ne scelga un’altra.",
+  "@documentVatIdGone": {
+    "description": "the VAT numbers a customer has in other countries, and the one a quote or an order is sold with",
+    "placeholders": {
+      "number": {
+        "type": "String",
+        "description": "a VAT number, such as DE123456789"
+      }
+    }
+  },
+  "documentVatIdHelper": "In automatico è il numero del Paese in cui va la merce, altrimenti il primo del cliente.",
+  "@documentVatIdHelper": {
+    "description": "the VAT numbers a customer has in other countries, and the one a quote or an order is sold with"
+  },
   "documentVatRateLine": "IVA {rate}: {amount}",
   "@documentVatRateLine": {
     "description": "under the total of a quote or an order: the VAT of one rate and its amount, both arrive formatted",
@@ -12974,6 +13044,16 @@
   "goodsAbroadSenderField": "Chi spedisce la merce",
   "goodsAbroadSenderFromTerm": "Dalla condizione di consegna {term}. Scelga un altro mittente se la merce viene spedita diversamente.",
   "goodsAbroadSenderTermOpen": "Secondo la condizione di consegna {term} è l’azienda a spedire la merce, da sola o con un corriere che incarica. Scelga il caso giusto.",
+  "goodsAbroadSoldWith": "Venduto con la partita IVA {number} del cliente.",
+  "@goodsAbroadSoldWith": {
+    "description": "the VAT numbers a customer has in other countries, and the one a quote or an order is sold with",
+    "placeholders": {
+      "number": {
+        "type": "String",
+        "description": "a VAT number, such as DE123456789"
+      }
+    }
+  },
   "goodsAbroadTitleOk": "Questa merce può essere fatturata",
   "goodsAbroadTitleOpen": "Manca un dato per poter fatturare questa merce",
   "goodsAbroadTitleRefused": "Questa merce non può ancora essere fatturata",

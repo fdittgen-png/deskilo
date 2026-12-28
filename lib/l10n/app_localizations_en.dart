@@ -14973,6 +14973,39 @@ class AppLocalizationsEn extends AppLocalizations {
   String get customerSupplierSuggested => 'Same name as the customer';
 
   @override
+  String get customerVatNumberAdd => 'New VAT number';
+
+  @override
+  String get customerVatNumberHint =>
+      'It begins with the two letters of its country, for example DE123456789. It replaces the number this customer has from that country.';
+
+  @override
+  String get customerVatNumberRemove => 'Remove';
+
+  @override
+  String get customerVatNumberRemoveFailed =>
+      'The VAT number was not removed. Try again.';
+
+  @override
+  String get customerVatNumberRemoveText =>
+      'Invoices already issued keep this number. Open quotes and orders take another number of the customer.';
+
+  @override
+  String customerVatNumberRemoveTitle(String number) {
+    return 'Remove $number?';
+  }
+
+  @override
+  String get customerVatNumberSaveFailed =>
+      'The VAT number was not saved. Try again.';
+
+  @override
+  String get customerVatNumbersNone => 'No VAT number of another country yet.';
+
+  @override
+  String get customerVatNumbersTitle => 'VAT numbers in other countries';
+
+  @override
   String get customerWithoutName => 'Customer without a name';
 
   @override
@@ -17329,6 +17362,23 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get documentTermsLabel => 'Payment terms';
+
+  @override
+  String documentVatIdByItself(String number) {
+    return 'By itself: $number';
+  }
+
+  @override
+  String get documentVatIdField => 'VAT number of the customer';
+
+  @override
+  String documentVatIdGone(String number) {
+    return 'The customer no longer has the VAT number $number. Choose another one.';
+  }
+
+  @override
+  String get documentVatIdHelper =>
+      'By itself it is the number of the country the goods go to, otherwise the customer’s first one.';
 
   @override
   String documentVatRateLine(String rate, String amount) {
@@ -25104,6 +25154,11 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String goodsAbroadSenderTermOpen(String term) {
     return 'By the delivery term $term the business sends the goods, itself or with a carrier it ordered. Choose which.';
+  }
+
+  @override
+  String goodsAbroadSoldWith(String number) {
+    return 'Sold with the customer’s VAT number $number.';
   }
 
   @override

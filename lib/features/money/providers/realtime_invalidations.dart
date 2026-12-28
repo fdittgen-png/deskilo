@@ -10,6 +10,7 @@ import 'counterpart_providers.dart';
 import 'customer_item_code_providers.dart';
 import 'customer_order_providers.dart';
 import 'customer_quote_providers.dart';
+import 'customer_vat_number_providers.dart';
 import 'einvoice_inbox_providers.dart';
 import 'expense_schedule_providers.dart';
 import 'former_member_providers.dart';
@@ -181,7 +182,15 @@ final moneyInvalidations = [
     [billingCustomersProvider, billingCustomersWithOneTimeProvider, billingCustomersAsSentProvider],
   ),
   // the country a customer or a member lives in says what goods on a document being written still need
-  InvalidationContribution(const ['billing_customers', 'members'], [goodsAbroadFactsProvider, memberViesCheckProvider]),
+  InvalidationContribution(
+    const ['billing_customers', 'members'],
+    [goodsAbroadFactsProvider, memberViesCheckProvider, customerVatNumbersProvider],
+  ),
+  // a quote or an order that is still open is sold with a number the customer has now
+  InvalidationContribution(
+    const ['customer_vat_numbers'],
+    [customerVatNumbersProvider, goodsAbroadFactsProvider, customerQuoteProvider, customerOrderProvider],
+  ),
   // a customer's code stands on its two cards and on the drafts of its orders
   InvalidationContribution(const ['customer_item_codes'], [customerItemCodesProvider, customerOrderProvider]),
   InvalidationContribution(const ['invoice_matches'], [invoiceMatchesProvider]),

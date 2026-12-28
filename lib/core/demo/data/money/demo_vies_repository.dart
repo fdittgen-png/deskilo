@@ -9,9 +9,12 @@
 // answer is recorded on the Demo's day, and a valid one has a consultation
 // number the way VIES gives one.
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show isoDay;
+import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
+import '../../../../features/money/domain/customer_vat_number.dart' show bareVatId;
 import '../../../../features/money/domain/vies_check.dart';
 import '../../../../features/money/domain/vies_repository.dart';
+import '../../../codes/dk_code.dart';
 
 /// What the rule says of [vatId]: its status and, for an outage, why.
 ({ViesStatus status, String detail}) _rule(String vatId) {
@@ -32,21 +35,20 @@ import '../../../../features/money/domain/vies_repository.dart';
   );
 }
 
-/// The last check of the VAT number of each member and customer of the Demo, which the answer for goods sent abroad reads too.
+/// The last check of each VAT number of the members and customers of the Demo, which the answer for goods sent abroad reads too.
 class DemoViesChecks {
-  final Map<String, ViesCheck> _last = {};
+  final Map<(String, String), ViesCheck> _last = {};
 
-  /// The last check of [memberId]; none before the first.
-  ViesCheck of(String memberId) => _last[memberId] ?? ViesCheck.none;
+  /// The last check of the number [vatId] of [memberId], whichever of its numbers it is; none before the first.
+  ViesCheck of(String memberId, String vatId) => _last[(memberId, bareVatId(vatId))] ?? ViesCheck.none;
 
-  /// Keeps [check] as the last one of [memberId].
-  ViesCheck keep(String memberId, ViesCheck check) => _last[memberId] = check;
+  /// Keeps [check] as the last one of its number for [memberId].
+  ViesCheck keep(String memberId, ViesCheck check) => _last[(memberId, bareVatId(check.vatId))] = check;
 
   /// What the last check of [memberId] says about [number] on the day [now], in the server's words; it counts for [days] days.
   String stateOf(String memberId, String number, DateTime now, {required int days}) {
-    String bare(String id) => id.toUpperCase().replaceAll(RegExp('[^A-Z0-9]'), '');
-    final check = of(memberId), at = check.checkedAt;
-    if (at == null || check.status == ViesStatus.none || bare(check.vatId) != bare(number)) return 'none';
+    final check = of(memberId, number), at = check.checkedAt;
+    if (at == null || check.status == ViesStatus.none) return 'none';
     if (check.status == ViesStatus.unavailable) return 'no_answer';
     if (check.status == ViesStatus.invalid) return 'invalid';
     final age = DateTime.utc(now.year, now.month, now.day).difference(DateTime.utc(at.year, at.month, at.day)).inDays;
@@ -56,21 +58,28 @@ class DemoViesChecks {
 
 /// VIES checks of the Demo's members, read from their profiles' numbers.
 class DemoViesRepository implements ViesRepository {
-  DemoViesRepository({required this.vatIdOf, required this.now, DemoViesChecks? checks})
+  DemoViesRepository({required this.vatIdOf, required this.now, this.furtherOf = _noFurther, DemoViesChecks? checks})
     : _checks = checks ?? DemoViesChecks();
 
   /// The VAT number of a member of the space, '' when none.
   final String Function(String memberId) vatIdOf;
   final DateTime Function() now;
 
+  /// The further VAT number of a customer by its id, null when it has none by that id.
+  final String? Function(String memberId, String numberId) furtherOf;
+  static String? _noFurther(String _, String _) => null;
+
   final DemoViesChecks _checks;
 
   @override
-  Future<ViesCheck> fetchViesCheck(String memberId) async => _checks.of(memberId);
+  Future<ViesCheck> fetchViesCheck(String memberId) async => _checks.of(memberId, vatIdOf(memberId));
 
   @override
-  Future<ViesCheck> checkVies(String workspaceId, String memberId) async {
-    final vatId = vatIdOf(memberId);
+  Future<ViesCheck> checkVies(String workspaceId, String memberId, {String? numberId}) async {
+    final vatId = numberId == null
+        ? vatIdOf(memberId)
+        : furtherOf(memberId, numberId) ??
+              (throw const PostgrestException(message: 'no number of the customer', code: DkCode.dku04));
     final answer = _rule(vatId);
     if (answer.status == ViesStatus.none) return ViesCheck.none;
     final at = now();

@@ -7362,6 +7362,48 @@
   "customerSupplierPickTitle": "Welcher Lieferant ist dieser Kunde?",
   "customerSupplierQuestion": "Ist dieser Kunde auch einer Ihrer Lieferanten?",
   "customerSupplierSuggested": "Gleicher Name wie der Kunde",
+  "customerVatNumberAdd": "Neue USt-IdNr.",
+  "@customerVatNumberAdd": {
+    "description": "the VAT numbers a customer has in other countries, and the one a quote or an order is sold with"
+  },
+  "customerVatNumberHint": "Sie beginnt mit den zwei Buchstaben ihres Landes, zum Beispiel DE123456789. Sie ersetzt die Nummer, die der Kunde aus diesem Land schon hat.",
+  "@customerVatNumberHint": {
+    "description": "the VAT numbers a customer has in other countries, and the one a quote or an order is sold with"
+  },
+  "customerVatNumberRemove": "Entfernen",
+  "@customerVatNumberRemove": {
+    "description": "the VAT numbers a customer has in other countries, and the one a quote or an order is sold with"
+  },
+  "customerVatNumberRemoveFailed": "Die USt-IdNr. wurde nicht entfernt. Versuchen Sie es noch einmal.",
+  "@customerVatNumberRemoveFailed": {
+    "description": "the VAT numbers a customer has in other countries, and the one a quote or an order is sold with"
+  },
+  "customerVatNumberRemoveText": "Bereits ausgestellte Rechnungen behalten diese Nummer. Offene Angebote und Aufträge nehmen eine andere Nummer des Kunden.",
+  "@customerVatNumberRemoveText": {
+    "description": "the VAT numbers a customer has in other countries, and the one a quote or an order is sold with"
+  },
+  "customerVatNumberRemoveTitle": "{number} entfernen?",
+  "@customerVatNumberRemoveTitle": {
+    "description": "the VAT numbers a customer has in other countries, and the one a quote or an order is sold with",
+    "placeholders": {
+      "number": {
+        "type": "String",
+        "description": "a VAT number, such as DE123456789"
+      }
+    }
+  },
+  "customerVatNumberSaveFailed": "Die USt-IdNr. wurde nicht gespeichert. Versuchen Sie es noch einmal.",
+  "@customerVatNumberSaveFailed": {
+    "description": "the VAT numbers a customer has in other countries, and the one a quote or an order is sold with"
+  },
+  "customerVatNumbersNone": "Noch keine USt-IdNr. eines anderen Landes.",
+  "@customerVatNumbersNone": {
+    "description": "the VAT numbers a customer has in other countries, and the one a quote or an order is sold with"
+  },
+  "customerVatNumbersTitle": "USt-IdNrn. in anderen Ländern",
+  "@customerVatNumbersTitle": {
+    "description": "the VAT numbers a customer has in other countries, and the one a quote or an order is sold with"
+  },
   "customerWithoutName": "Kunde ohne Namen",
   "dashboardTrendDown": "Gesunken",
   "dashboardTrendFlat": "Unverändert",
@@ -8570,6 +8612,34 @@
   "documentTermsCustomer": "Bedingungen des Kunden",
   "documentTermsCustomerHelp": "Das Zahlungsbedingungsprofil des Kunden, sonst das Standardprofil des Unternehmens.",
   "documentTermsLabel": "Zahlungsbedingungen",
+  "documentVatIdByItself": "Von selbst: {number}",
+  "@documentVatIdByItself": {
+    "description": "the VAT numbers a customer has in other countries, and the one a quote or an order is sold with",
+    "placeholders": {
+      "number": {
+        "type": "String",
+        "description": "a VAT number, such as DE123456789"
+      }
+    }
+  },
+  "documentVatIdField": "USt-IdNr. des Kunden",
+  "@documentVatIdField": {
+    "description": "the VAT numbers a customer has in other countries, and the one a quote or an order is sold with"
+  },
+  "documentVatIdGone": "Der Kunde hat die USt-IdNr. {number} nicht mehr. Wählen Sie eine andere.",
+  "@documentVatIdGone": {
+    "description": "the VAT numbers a customer has in other countries, and the one a quote or an order is sold with",
+    "placeholders": {
+      "number": {
+        "type": "String",
+        "description": "a VAT number, such as DE123456789"
+      }
+    }
+  },
+  "documentVatIdHelper": "Von selbst ist es die Nummer des Landes, in das die Ware geht, sonst die erste des Kunden.",
+  "@documentVatIdHelper": {
+    "description": "the VAT numbers a customer has in other countries, and the one a quote or an order is sold with"
+  },
   "documentVatRateLine": "MwSt. {rate}: {amount}",
   "@documentVatRateLine": {
     "description": "under the total of a quote or an order: the VAT of one rate and its amount, both arrive formatted",
@@ -12974,6 +13044,16 @@
   "goodsAbroadSenderField": "Wer versendet die Ware",
   "goodsAbroadSenderFromTerm": "Aus der Lieferbedingung {term}. Wählen Sie jemand anderen, wenn die Ware anders verschickt wird.",
   "goodsAbroadSenderTermOpen": "Nach der Lieferbedingung {term} verschickt der Betrieb die Ware, selbst oder mit einem Spediteur, den er beauftragt. Wählen Sie, was zutrifft.",
+  "goodsAbroadSoldWith": "Verkauft mit der USt-IdNr. {number} des Kunden.",
+  "@goodsAbroadSoldWith": {
+    "description": "the VAT numbers a customer has in other countries, and the one a quote or an order is sold with",
+    "placeholders": {
+      "number": {
+        "type": "String",
+        "description": "a VAT number, such as DE123456789"
+      }
+    }
+  },
   "goodsAbroadTitleOk": "Diese Ware kann in Rechnung gestellt werden",
   "goodsAbroadTitleOpen": "Es fehlt noch etwas, bevor diese Ware in Rechnung gestellt werden kann",
   "goodsAbroadTitleRefused": "Diese Ware kann noch nicht in Rechnung gestellt werden",

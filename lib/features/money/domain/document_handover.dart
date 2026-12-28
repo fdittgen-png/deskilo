@@ -103,7 +103,7 @@ class DocumentHandover {
 
   /// These keys of [header]; every other key is left out.
   factory DocumentHandover.of(Map<String, Object?> header) => DocumentHandover({
-    for (final key in const [modeKey, addressesKey, termKey, wayKey])
+    for (final key in const [modeKey, addressesKey, termKey, wayKey, vatIdKey])
       if (header.containsKey(key)) key: header[key],
   });
 
@@ -118,6 +118,9 @@ class DocumentHandover {
 
   /// The header key of who sends the goods and where goods go that are collected, as the server names it.
   static const wayKey = 'goods_way';
+
+  /// The header key of the customer's VAT number the document is sold with, as the server names it (also in what it refuses).
+  static const vatIdKey = 'buyer_vat_id';
 
   /// The fact the server names when the address chosen is none of the customer's, or none is there.
   static const addressFact = 'delivery_address';
@@ -172,6 +175,12 @@ class DocumentHandover {
     ..._values,
     wayKey: {..._way, 'to': code.isEmpty ? null : code},
   });
+
+  /// The customer's VAT number a person chose for the document; null when it follows from where the goods go.
+  String? get chosenVatId => switch (_values[vatIdKey]) { final String vatId when vatId.isNotEmpty => vatId, _ => null };
+
+  /// The document sold with the customer's number [vatId]; null takes the stored choice away, which a key left out would not.
+  DocumentHandover withVatId(String? vatId) => DocumentHandover({..._values, vatIdKey: vatId});
 
   /// The document with [term]; null takes the stored one away, which a key left out would not.
   DocumentHandover withTerm(DeliveryTerm? term) => DocumentHandover({..._values, termKey: term?.toWire()});

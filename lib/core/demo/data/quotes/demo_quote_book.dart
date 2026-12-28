@@ -87,16 +87,18 @@ class DemoQuoteBook {
     QuoteHeader stored, {
     required bool isNew,
   }) {
+    Never refuse(String fact) => throw QuoteRefusal(QuoteRefusalKind.incomplete, missing: [fact]);
+    final wire = sent?.handover.toWire() ?? const <String, Object?>{};
     final merged = {
       ...stored.handover.toWire(),
       if (isNew) ...?handover?.defaults(),
-      ...demoHandoverSent(sent?.handover.toWire() ?? const {}),
+      ...demoHandoverSent(handover?.vatIdChecked(workspaceId, subjectId, wire, refuse: refuse) ?? wire),
     };
     final kept = handover?.stored(
       workspaceId,
       subjectId,
       merged,
-      refuse: (fact) => throw QuoteRefusal(QuoteRefusalKind.incomplete, missing: [fact]),
+      refuse: refuse,
     );
     return QuoteHeader(
       requestedOn: (sent ?? stored).requestedOn,

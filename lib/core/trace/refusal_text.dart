@@ -299,8 +299,6 @@ String? knownRefusalText(AppLocalizations l10n, Object error, {bool filming = fa
         l10n.refusalMoneyLocaleLocked,
       KnownRefusal.vatRateVersioned =>
         l10n.refusalVatRateVersioned,
-      KnownRefusal.recordsJoin => _recordsJoinText(l10n, error),
-      KnownRefusal.vatNumberCountry => _vatNumberText(l10n, error),
       KnownRefusal.retentionKept =>
         l10n.retentionResetRefused(l10n.retentionKeptReview),
       KnownRefusal.privacySelfServiceOff => l10n.privacySelfServiceOff,
@@ -310,13 +308,21 @@ String? knownRefusalText(AppLocalizations l10n, Object error, {bool filming = fa
       KnownRefusal.creditNoteNothingToRefund => l10n.refusalNothingToRefund,
       KnownRefusal.creditAwaitsApproval => l10n.refusalCreditAwaitsApproval,
       KnownRefusal.einvoiceAccountTaken => l10n.refusalEinvoiceAccountTaken,
+      final KnownRefusal other =>
+        _detailedRefusalText(l10n, other, error) ?? _depositRefusalText(l10n, other) ?? _counterRefusalText(l10n, other),
+      null => null,
+    };
+
+/// The sentence of a refusal whose words depend on the detail the server gives with it in [error], or null for any other.
+String? _detailedRefusalText(AppLocalizations l10n, KnownRefusal refusal, Object error) => switch (refusal) {
+      KnownRefusal.recordsJoin => _recordsJoinText(l10n, error),
+      KnownRefusal.vatNumberCountry => _vatNumberText(l10n, error),
       // Without the number there is nothing to undo by name: the caller keeps its own words.
       KnownRefusal.creditAlreadyUsed => switch (_invoiceNumberIn(error)) {
         final number? => l10n.refusalCreditAlreadyUsed(number),
         null => null,
       },
-      final KnownRefusal other => _depositRefusalText(l10n, other) ?? _counterRefusalText(l10n, other),
-      null => null,
+      _ => null,
     };
 
 /// The sentence of a refused deposit invoice on a quote or an order, or null for any other refusal.

@@ -8,9 +8,11 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../../core/codes/dk_code.dart';
 import '../domain/billing_customer.dart';
+import '../domain/customer_vat_number.dart';
 import '../domain/sales_policy.dart';
 import 'supabase_customer_address_repository.dart';
 import 'supabase_customer_group_repository.dart';
+import 'supabase_customer_vat_number_repository.dart';
 import 'supabase_sales_policy_repository.dart';
 
 class SupabaseBillingCustomerRepository implements BillingCustomerRepository {
@@ -23,6 +25,9 @@ class SupabaseBillingCustomerRepository implements BillingCustomerRepository {
 
   @override
   CustomerAddressRepository get addresses => SupabaseCustomerAddressRepository(_client);
+
+  @override
+  CustomerVatNumberRepository get vatNumbers => SupabaseCustomerVatNumberRepository(_client);
 
   @override
   SalesPolicyRepository get policies => SupabaseSalesPolicyRepository(_client);

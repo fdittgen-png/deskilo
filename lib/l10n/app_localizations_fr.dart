@@ -15121,6 +15121,40 @@ class AppLocalizationsFr extends AppLocalizations {
   String get customerSupplierSuggested => 'Même nom que le client';
 
   @override
+  String get customerVatNumberAdd => 'Nouveau numéro de TVA';
+
+  @override
+  String get customerVatNumberHint =>
+      'Il commence par les deux lettres de son pays, par exemple DE123456789. Il remplace le numéro que ce client a déjà dans ce pays.';
+
+  @override
+  String get customerVatNumberRemove => 'Retirer';
+
+  @override
+  String get customerVatNumberRemoveFailed =>
+      'Le numéro de TVA n’a pas été retiré. Réessayez.';
+
+  @override
+  String get customerVatNumberRemoveText =>
+      'Les factures déjà émises gardent ce numéro. Les devis et commandes en cours prennent un autre numéro du client.';
+
+  @override
+  String customerVatNumberRemoveTitle(String number) {
+    return 'Retirer $number ?';
+  }
+
+  @override
+  String get customerVatNumberSaveFailed =>
+      'Le numéro de TVA n’a pas été enregistré. Réessayez.';
+
+  @override
+  String get customerVatNumbersNone =>
+      'Pas encore de numéro de TVA d’un autre pays.';
+
+  @override
+  String get customerVatNumbersTitle => 'Numéros de TVA dans d’autres pays';
+
+  @override
   String get customerWithoutName => 'Client sans nom';
 
   @override
@@ -17514,6 +17548,23 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get documentTermsLabel => 'Conditions de paiement';
+
+  @override
+  String documentVatIdByItself(String number) {
+    return 'Automatique : $number';
+  }
+
+  @override
+  String get documentVatIdField => 'Numéro de TVA du client';
+
+  @override
+  String documentVatIdGone(String number) {
+    return 'Le client n’a plus le numéro de TVA $number. Choisissez-en un autre.';
+  }
+
+  @override
+  String get documentVatIdHelper =>
+      'En automatique, c’est le numéro du pays où vont les marchandises, sinon le premier du client.';
 
   @override
   String documentVatRateLine(String rate, String amount) {
@@ -25378,6 +25429,11 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String goodsAbroadSenderTermOpen(String term) {
     return 'Selon la condition de livraison $term, c’est l’entreprise qui expédie la marchandise, elle-même ou par un transporteur qu’elle commande. Choisissez ce qui convient.';
+  }
+
+  @override
+  String goodsAbroadSoldWith(String number) {
+    return 'Vendu avec le numéro de TVA $number du client.';
   }
 
   @override

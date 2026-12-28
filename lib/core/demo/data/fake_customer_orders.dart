@@ -199,7 +199,10 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
     required bool isNew,
     required bool partyTyped,
   }) {
-    final wire = demoHandoverSent(sent?.toWire() ?? const {});
+    final header = sent?.toWire() ?? const <String, Object?>{};
+    final wire = demoHandoverSent(
+      handover?.vatIdChecked(workspaceId, o.subjectId, header, refuse: _refuseHandover) ?? header,
+    );
     final own = switch (rev.header[DocumentHandover.addressesKey]) {
       {'delivery': {'source': 'customer'}} => true,
       _ => false,

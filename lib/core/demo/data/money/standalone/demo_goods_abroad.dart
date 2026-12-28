@@ -8,6 +8,7 @@ import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show isoDay;
 import 'package:deskilo_tax_reference/deskilo_tax_reference.dart' show IssuingGateValue, TaxDomain, TaxReferenceQueries;
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
+import '../../../../../features/money/domain/customer_vat_number.dart' show vatIdSoldWith;
 import '../../../../codes/dk_code.dart';
 import '../../../../country/postal_geography.dart';
 import '../../../../settings/setting_defaults.g.dart' show SettingDefaults;
@@ -101,21 +102,31 @@ class DemoGoodsAbroad implements GoodsAbroadRepository {
   }
 
   /// Who sells and who buys as goods_sale_facts reads them, without the postal code the goods go to: that is the line's.
-  GoodsSaleFacts _sale(String workspaceId, DemoGoodsRevision document, {required bool onDay, required bool deposit}) {
+  /// [to] says where the goods go, which decides the number where none was chosen.
+  GoodsSaleFacts _sale(
+    String workspaceId,
+    DemoGoodsRevision document,
+    Iterable<String> to, {
+    required bool onDay,
+    required bool deposit,
+  }) {
     final business = _business()!;
     final seller = business.workspaces.firstWhere((w) => w.id == workspaceId);
     final subject = document.subjectId;
     final party = customers!().of(workspaceId).where((p) => p.subjectId == subject).firstOrNull;
     final member = [business.myMember, ...business.otherMembers].where((m) => m.id == subject).firstOrNull;
-    final profile = profiles?.call().profiles.where((p) => p.id == member?.userId).firstOrNull;
-    final number = (party?.draft.vatId ?? profile?.vatId ?? '').trim();
+    final handover = DocumentHandover.of(document.header);
+    final number = vatIdSoldWith(
+      customers!().vatNumbers.all(workspaceId, subject),
+      chosen: handover.chosenVatId, seller: _code(seller.countryCode), to: to, //
+    );
     final now = _clock();
     return GoodsSaleFacts(
       regime: seller.vatRegime,
       capacity: party?.capacity ?? member?.customerCapacity ?? 'unknown',
       vatId: number,
       check: checks.stateOf(subject, number, now, days: onDay ? 0 : _checkDays),
-      sender: DocumentHandover.of(document.header).sender,
+      sender: handover.sender,
       fromPostal: seller.postalCode,
       toPostal: '',
       deposit: deposit,
@@ -240,6 +251,9 @@ class DemoGoodsAbroad implements GoodsAbroadRepository {
       'country_may': _may(workspaceId, customer.owner),
       'address_may': _may(workspaceId, _Owner.billing),
       'treatment': customer.treatment,
+      'vat_ids': [
+        for (final n in customers!().vatNumbers.all(workspaceId, subjectId)) {'vat_id': n.vatId, 'country': n.country},
+      ],
       'seller_country': home,
       'from_country': home,
     };
@@ -276,20 +290,22 @@ class DemoGoodsAbroad implements GoodsAbroadRepository {
     final from = facts['from_country']! as String, customer = facts['customer_country']! as String;
     final said = _said(document.quoteId, document.orderId);
     final handover = DocumentHandover.of(document.header);
+    final destinations = lineDestinations(handover, document.lines);
+    String goes(StandaloneLine l) => switch ((destinations[l.lineId], handover.collectedTo)) {
+      (final address?, _) => _goes(workspaceId, document.subjectId, address, customer),
+      (_, '') => from,
+      (_, final to) => _code(to),
+    };
     final sale = free || customer == facts['seller_country']
         ? null
-        : _sale(workspaceId, document, onDay: onDay, deposit: deposit);
-    final destinations = lineDestinations(handover, document.lines);
+        : _sale(
+            workspaceId, document, [for (final l in document.lines) if (l.suppliesGoods) goes(l)],
+            onDay: onDay, deposit: deposit, //
+          );
     final lines = [
       for (final (i, l) in document.lines.indexed)
         if (l.suppliesGoods)
-          if (destinations[l.lineId] case final address)
-            if (switch ((address, handover.collectedTo)) {
-                  (final address?, _) => _goes(workspaceId, document.subjectId, address, customer),
-                  (_, '') => from,
-                  (_, final to) => _code(to),
-                }
-                case final to)
+          if ((destinations[l.lineId], goes(l)) case (final address, final to))
               _line(i + 1, l, address, (from: from, to: to), (
                 facts: facts,
                 sale: sale?.goingTo(_postalOf(workspaceId, document.subjectId, address, to, customer)),

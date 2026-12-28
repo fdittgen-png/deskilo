@@ -7,6 +7,7 @@ abstract interface class ViesRepository {
   Future<ViesCheck> fetchViesCheck(String memberId);
 
   /// Asks VIES now (edge function `vies-check`) and returns what was
-  /// recorded. An outage comes back as [ViesStatus.unavailable].
-  Future<ViesCheck> checkVies(String workspaceId, String memberId);
+  /// recorded. An outage comes back as [ViesStatus.unavailable]. [numberId] names a further number of the customer; without
+  /// it the first one is meant.
+  Future<ViesCheck> checkVies(String workspaceId, String memberId, {String? numberId});
 }
