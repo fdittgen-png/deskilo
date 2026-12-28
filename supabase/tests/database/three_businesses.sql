@@ -167,7 +167,7 @@
 -- correction of July that is dated in August. 6 B opens July again for the 62.00 of Fay and closes it. 10 the bags to Ana, A19. 12 A17 and the
 -- roaster paid. 14 A18, 16 paid. 20 A15 paid. 23 B5. 31 C3, paid. 1 September G3. 3 to 5 September checks, return, August closed.
 begin;
-select plan(141);
+select plan(140);
 
 -- ---------------------------------------------------------------------------------------------------------------- the clock
 create schema clock;
@@ -1228,13 +1228,13 @@ begin
   return case p_line when 1 then pg_temp.line_1(p_month) when 2 then pg_temp.line_2(p_month) when 3 then pg_temp.line_3(p_month) when 4 then pg_temp.line_4(p_month)
     when 5 then pg_temp.line_5(p_month) when 6 then pg_temp.line_6(p_month) when 7 then pg_temp.line_7(p_month) when 8 then pg_temp.line_8(p_month) end;
 end $f$;
--- all eight for a month at a moment of the story: each must answer nothing, or its named difference word for word. Read again later,
--- the eighth is left out: who may read what does not go by month
+-- all eight for a month that was just closed: each must answer nothing, or its named difference word for word. After a correction and at
+-- the end the eighth, the longest, is left out: who may read what does not go by month
 create function pg_temp.agree(p_month date, p_when text) returns setof text language sql as $f$
   select is(pg_temp.line(k, p_month), coalesce((select d.words from named_differences d where d.line = k and d.month = p_month), ''), format('%s, %s: %s', to_char(p_month, 'YYYY-MM'), p_when,
       (array['what is open on statements, papers, lists and journal', 'sales and VAT on invoices, journal, return and export', 'goods in movements, stock, papers and on both sides of an order',
         'what one owes is what the other has open', 'no duty stands twice', 'the two checks of the app report nothing', 'the closed month reads as when it was closed', 'nobody reads what is another business''s'])[k]))
-    from generate_series(1, case p_when when 'read again later' then 7 else 8 end) k order by k
+    from generate_series(1, case p_when when 'just closed' then 8 else 7 end) k order by k
 $f$;
 -- puts one fault into the tables, asks comparison n, and undoes the fault: what the comparison named
 create function pg_temp.with_fault(p_line int, p_month date, p_fault text) returns text language plpgsql as $f$
