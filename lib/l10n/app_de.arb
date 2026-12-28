@@ -26921,6 +26921,10 @@
     "description": "#3851 report guide: meaning of currency"
   },
   "reportFieldMeaningDeclarationNote": "Der Hinweis der Erklärung: vor der Abgabe prüfen",
+  "reportFieldMeaningDeliveryTerm": "Die Lieferbedingung, Code und Ort wie eingegeben, zum Beispiel DAP Lyon",
+  "@reportFieldMeaningDeliveryTerm": {
+    "description": "report guide: meaning of delivery_term"
+  },
   "reportFieldMeaningDepositInvoice": "Wahr auf einer Anzahlungsrechnung",
   "@reportFieldMeaningDepositInvoice": {
     "description": "report guide: meaning of deposit_invoice"

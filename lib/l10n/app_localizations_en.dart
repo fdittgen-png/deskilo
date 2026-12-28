@@ -53317,6 +53317,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'The declaration\'s caution to verify before filing';
 
   @override
+  String get reportFieldMeaningDeliveryTerm =>
+      'The delivery term, code and place as entered, such as DAP Lyon';
+
+  @override
   String get reportFieldMeaningDepositInvoice =>
       'True on an invoice that asks for a deposit';
 

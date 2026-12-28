@@ -26921,6 +26921,10 @@
     "description": "#3851 report guide: meaning of currency"
   },
   "reportFieldMeaningDeclarationNote": "La advertencia de la declaración: verificar antes de presentar",
+  "reportFieldMeaningDeliveryTerm": "La condición de entrega, código y lugar tal como se introdujeron, por ejemplo DAP Lyon",
+  "@reportFieldMeaningDeliveryTerm": {
+    "description": "report guide: meaning of delivery_term"
+  },
   "reportFieldMeaningDepositInvoice": "Verdadero en una factura de anticipo",
   "@reportFieldMeaningDepositInvoice": {
     "description": "report guide: meaning of deposit_invoice"

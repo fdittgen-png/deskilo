@@ -22525,6 +22525,7 @@ const Set<String> uiLabelKeys = {
   'reportFieldMeaningCredited',
   'reportFieldMeaningCurrency',
   'reportFieldMeaningDeclarationNote',
+  'reportFieldMeaningDeliveryTerm',
   'reportFieldMeaningDepositInvoice',
   'reportFieldMeaningDocumentTitle',
   'reportFieldMeaningDueDate',

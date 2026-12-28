@@ -21,6 +21,8 @@ LetterStrings _letterStringsOf(AppLocalizations l10n, {bool salesTax = false}) =
       creditNote: l10n.invoicePdfCreditNote,
       depositInvoice: l10n.invoicePdfDeposit,
       finalInvoice: l10n.invoicePdfFinal,
+      // the sentence of the pages without its term: the layout puts the term after it
+      deliveryTerm: l10n.handoverTermLine('').trimRight(),
       replaces: l10n.invoicePdfReplaces,
       // #2362 -- a sales-tax invoice speaks of a subtotal and a sales tax.
       net: salesTax ? l10n.invoicePdfSubtotal : l10n.vatPdfNet,

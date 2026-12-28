@@ -10184,6 +10184,7 @@ Map<String, _Getter> _part14() => {
   'reportCoaIntro': (l) => l.reportCoaIntro,
   'reportDesignErrorInvalidDesign': (l) => l.reportDesignErrorInvalidDesign,
   'reportDesignerReplace': (l) => l.reportDesignerReplace,
+  'reportFieldMeaningDeliveryTerm': (l) => l.reportFieldMeaningDeliveryTerm,
   'reportFieldMeaningStatusRepartitioned': (l) => l.reportFieldMeaningStatusRepartitioned,
   'reportFieldMeaningVatPeriodGross': (l) => l.reportFieldMeaningVatPeriodGross,
   'reportLineBoldRow': (l) => l.reportLineBoldRow,

@@ -53647,6 +53647,10 @@ class AppLocalizationsEs extends AppLocalizations {
       'La advertencia de la declaración: verificar antes de presentar';
 
   @override
+  String get reportFieldMeaningDeliveryTerm =>
+      'La condición de entrega, código y lugar tal como se introdujeron, por ejemplo DAP Lyon';
+
+  @override
   String get reportFieldMeaningDepositInvoice =>
       'Verdadero en una factura de anticipo';
 

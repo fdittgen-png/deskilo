@@ -53886,6 +53886,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'La mise en garde de la déclaration : vérifier avant de déposer';
 
   @override
+  String get reportFieldMeaningDeliveryTerm =>
+      'La condition de livraison, code et lieu tels que saisis, par exemple DAP Lyon';
+
+  @override
   String get reportFieldMeaningDepositInvoice =>
       'Vrai sur une facture d\'acompte';
 

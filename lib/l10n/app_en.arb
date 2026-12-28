@@ -70504,6 +70504,10 @@
   "@reportFieldMeaningDeclarationNote": {
     "description": "#2388 report guide: meaning of declaration_note"
   },
+  "reportFieldMeaningDeliveryTerm": "The delivery term, code and place as entered, such as DAP Lyon",
+  "@reportFieldMeaningDeliveryTerm": {
+    "description": "report guide: meaning of delivery_term"
+  },
   "reportFieldMeaningDepositInvoice": "True on an invoice that asks for a deposit",
   "@reportFieldMeaningDepositInvoice": {
     "description": "report guide: meaning of deposit_invoice"

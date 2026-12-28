@@ -81267,6 +81267,12 @@ abstract class AppLocalizations {
   /// **'The declaration\'s caution to verify before filing'**
   String get reportFieldMeaningDeclarationNote;
 
+  /// report guide: meaning of delivery_term
+  ///
+  /// In en, this message translates to:
+  /// **'The delivery term, code and place as entered, such as DAP Lyon'**
+  String get reportFieldMeaningDeliveryTerm;
+
   /// report guide: meaning of deposit_invoice
   ///
   /// In en, this message translates to:

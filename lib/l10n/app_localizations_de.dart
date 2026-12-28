@@ -53835,6 +53835,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'Der Hinweis der Erklärung: vor der Abgabe prüfen';
 
   @override
+  String get reportFieldMeaningDeliveryTerm =>
+      'Die Lieferbedingung, Code und Ort wie eingegeben, zum Beispiel DAP Lyon';
+
+  @override
   String get reportFieldMeaningDepositInvoice =>
       'Wahr auf einer Anzahlungsrechnung';
 

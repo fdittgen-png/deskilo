@@ -26921,6 +26921,10 @@
     "description": "#3851 report guide: meaning of currency"
   },
   "reportFieldMeaningDeclarationNote": "L'avvertenza della dichiarazione: verificare prima dell'invio",
+  "reportFieldMeaningDeliveryTerm": "La condizione di consegna, codice e luogo come inseriti, per esempio DAP Lione",
+  "@reportFieldMeaningDeliveryTerm": {
+    "description": "report guide: meaning of delivery_term"
+  },
   "reportFieldMeaningDepositInvoice": "Vero su una fattura di acconto",
   "@reportFieldMeaningDepositInvoice": {
     "description": "report guide: meaning of deposit_invoice"
