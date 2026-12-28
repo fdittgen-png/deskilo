@@ -4,6 +4,7 @@
 // is refused, the same acceptance asked twice makes one document, a line becomes an item once.
 import 'dart:async' show FutureOr;
 
+import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show ExactQuantity;
 import '../../codes/dk_code.dart';
 import '../../trace/trace_logger.dart';
 import 'demo_orders_domain.dart';
@@ -194,6 +195,40 @@ class FakeCounterpartRepository implements CounterpartRepository {
       if (row.sideOf(workspaceId) != null) await _tell(row);
     }
   }
+
+  /// The linked order whose document of [kind] is [documentId]; null when there is none.
+  SharedOrderRow? _linkedOf(CounterpartKind kind, String documentId) => _rows
+      .where((r) => r.state == CounterpartState.linked && r.documents[kind] == documentId)
+      .firstOrNull;
+
+  /// Whether the supplier of the purchase order [purchaseId] says itself which refused goods it sends again.
+  Future<bool> supplierSays(String purchaseId) async => switch (_linkedOf(CounterpartKind.purchaseOrder, purchaseId)) {
+    final row? => await _changes?.tells(row) ?? false,
+    null => false,
+  };
+
+  /// The buyer booked goods of the [lines] of its order [purchaseId]: what went back to the seller is counted again.
+  Future<void> arrived(String purchaseId, Iterable<int> lines) async {
+    final row = _linkedOf(CounterpartKind.purchaseOrder, purchaseId);
+    if (row == null) return;
+    for (final line in lines) {
+      row.toldAtBooking[line] = row.told.length;
+    }
+    await _tell(row);
+  }
+
+  /// What the linked buyer of the sales order [saleId] was told of its line [lineId], and what it accepted.
+  ({ExactQuantity sent, ExactQuantity accepted})? buyerAccepted(String saleId, String lineId) =>
+      switch (_linkedOf(CounterpartKind.salesOrder, saleId)) {
+        final row? => shipments?.accepted(row, lineId),
+        null => null,
+      };
+
+  /// Whether the linked buyer of the sales order [saleId] has its own complete or closed.
+  Future<bool> buyerDone(String saleId) async => switch (_linkedOf(CounterpartKind.salesOrder, saleId)) {
+    final row? => (await _changes?.tells(row) ?? false) && (shipments?.buyerDone(row) ?? false),
+    null => false,
+  };
 
   /// Tells the buyer of [row] what the seller ships, while the order is joined and both have the shared orders on.
   Future<void> _tell(SharedOrderRow row) async {

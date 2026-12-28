@@ -4,6 +4,7 @@
 // printed one sent, cancel one with its reason, record a delivery, name
 // the order a supplier bill charges. The server decides; the list is read
 // again after each.
+import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show ExactQuantity;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/codes/pg_code.dart';
@@ -70,6 +71,19 @@ class PurchaseOrderCommands {
   ) => _refreshed(
     workspaceId,
     _repo.closeRest(workspaceId, order.id, order.revision, reason, requestId),
+  );
+
+  /// Says that [quantity] of the refused goods of [line] comes again: the figure as it is to stand. The order, complete or open
+  /// by it, is read again.
+  Future<PurchaseOrder> goodsAgain(
+    String workspaceId,
+    PurchaseOrder order,
+    PurchaseOrderLine line,
+    ExactQuantity quantity,
+    String requestId,
+  ) => _refreshed(
+    workspaceId,
+    _repo.goodsAgain(workspaceId, order.id, line.lineNo, quantity, requestId),
   );
 
   /// E-mails [order] under [attemptId]; the list and the attempts are

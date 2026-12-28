@@ -572,6 +572,8 @@ The goods of an order have come and you want to say what arrived, and have it in
 - Once goods were accepted and no bill names the order, **Record the supplier's bill** opens the bill with the supplier and the order chosen.
 - A bill recorded for the order stands on its page with its number, its state and its amount; so does a credit note. Tap it to open it, and **Back** returns to the order. A bill that was withdrawn is not named.
 - Did the supplier bill goods you rejected? Once that bill is approved, the order shows **Record the credit note**: see [Record a supplier's credit note](help:user.money.purchases.credit-note).
+- **What happens with goods you reject.** If the order is not linked, the form asks **What happens with the rejected goods?** Choose **The supplier sends them again**: that quantity is open again on the order, and you receive it later like any other delivery. Or choose **The matter is closed**. You can change your answer on the page of the order: **They are sent again after all**, or **They do not come any more**. If the order is linked, the form asks nothing: your supplier says whether the goods are sent again, and your order shows it.
+- For goods that come again there is no second invoice and no credit note. For goods that do not come again, the supplier owes you a credit note if they were billed.
 
 **See also:** [A supplier bill, from capture to approval](help:user.money.purchases.bills)
 
@@ -1538,6 +1540,18 @@ A confirmed order never changes. Under **Corrections**, **Amend** opens another 
 
 **Another day, another place, lots and pieces.** Tap **Change day or place** to enter a delivery of an earlier day under **Delivered on**, never before the order was confirmed, or to choose another place under **From**. When everything lies in one place, the button says **Change day**. When the goods lie in one other place only, the sheet proposes it; when several places hold them and the usual one does not, it asks. For goods followed by lot or piece by piece, use **Scan or type a lot or a piece**: each code goes to its line. A lot may stay unnamed, the one that expires first then leaves first; every piece has to be named. If a code is refused, the sheet says why and keeps what you scanned. Naming goods needs the right to see the stock. **Deliver all and invoice** stops at such pieces, opens this sheet and goes on to the invoice after it. Once everything is delivered, the invoice proposes the day of the last delivery as its **Service date**; you may change it.
 
+**Take goods back.** Did your customer reject a part? Tap **Take goods back** beside the delivery, enter how much is back and answer **What happens with these goods?** Nothing is chosen for you.
+
+- **They are sent again:** the quantity is open again on the order, and on your customer's order if the two are linked. You deliver it as usual. The invoice stays as it is: no credit note, no second invoice.
+- **The matter is closed:** the goods are not open again. If they were invoiced, credit them with a credit note.
+
+*Example:* you deliver 8 bags, your customer accepts 5 and rejects 3. Take the 3 back and choose **They are sent again**: both orders show 3 as open. Deliver the 3 good bags. At the end 8 are delivered, 8 are accepted and 8 are invoiced.
+
+- What a linked customer accepted is not sent again. If you take it back, close the matter and credit it.
+- If the order names the pieces of a line, only the whole line can be sent again.
+- If everything you delivered is back to be sent again, you can still cancel the order. If your linked customer's own order is already complete or closed, you cannot.
+- Once the order is closed or cancelled, the return can no longer be corrected.
+
 **Everything in one press.** When all goods of an accepted quote or a confirmed order lie at the place you sell from, the filled button is **Deliver all and invoice**, with the single steps beside it or under **More**. Its sheet says what will be made, for example **Order, delivery of 3 lines today from MAIN, invoice €3,736.80 incl. VAT**; press the button there, or choose **Something is different** to go back to the single steps. Order, delivery and invoice each keep their own number and their place in the history, and sending the invoice stays a step of its own. When a step does not go through, the ones before it stand: the sheet says what is missing and why, and its button makes the rest, never anything twice. When the invoice would come to another amount than the one said, nothing is invoiced and its check opens. The button is not offered when too little is in stock, when goods are wanted on a later day or go to several addresses, when the order has a payment in advance, on a return order, when a goods line names no item or is in another unit than your stock counts in, or when you may not see the stock.
 
 **Amend what was sent or confirmed.** Under **More**, **Amend** opens the editor on the next revision, a copy of the last. Until that revision goes out, the page says that it is a draft and which revision the customer has or is in force, and keeps the total of that one, for example **Revision 1: €240.00 incl. VAT** (without the last words when there is no VAT in it). The filled button is **Go on editing**; beside it stand **Send revision 2** on a quote and **Confirm revision 2** on an order. The list reads **Revision 2 in draft**.
@@ -1734,7 +1748,7 @@ A linked supplier says on which day it ships your order, and what it has sent al
 - **Nothing happens by itself.** What the supplier says changes neither your order nor your stock.
 - **When all of it has arrived.** The deliveries stay on the order, now under **What was sent**.
 - **Goods that went back.** The delivery they came with says how much of it was sent back.
-- **Goods you refused.** What you refused and the supplier took back counts once: when it sends more, you read all of it as on its way.
+- **Goods you refused.** What you refused and the supplier took back counts once. If the supplier sends it again, it is open again on your order, and once it has left you read it as on its way.
 - **When you are the supplier.** Open the order in [Sales orders](app:/money/orders), choose **Set ship days**, and enter each delivery with **Deliver**. **Carrier and tracking code** on the delivery takes the code once you have it. The linked customer reads all three, and the forms say so with its name.
 - **In the demo,** looking through **The owner**, the purchase order whose number ends in 0009 has three of five foam rollers on their way.
 
@@ -2527,6 +2541,8 @@ Open any movement (**Stock → Movements**) and read **Where this came from**: t
 You want to take goods back, undo a movement, or put right a figure that is wrong on the shelf, without editing history.
 
 Open a movement in **Stock → Movements**. Where the feature *Returns and corrections* is on and your role may move stock, the page says how much of that movement can still be reversed and offers: **Return from the customer** (for a sale), **Return to the supplier** (for a delivery) or **Correct this movement** (for the others). The form shows what moved and what remains before you confirm. A return of goods to the supplier leaves from the place the goods are in now; goods back from a customer return to the place you choose. A correction is a movement back, and a correction can itself be corrected.
+
+If the goods left on a delivery of an order that still takes goods, a return from the customer also asks **What happens with these goods?** With **They are sent again** the quantity is open again on the order; with **The matter is closed** it is not. The movement lists each return and says which goods are sent again. The same form opens from the order: see [Sales orders](help:user.money.orders).
 
 **Counts.** Where the feature *Stock counts* is on, **Stock → Stock counts** lists what was counted against what the ledger held. **Count** records an item at a place and moves nothing: the count waits for someone who may approve adjustments, and says so. The approval applies exactly the difference, and only if the stock has not moved since the count; otherwise it says the count must be done again. Whoever counted does not approve their own count while someone else may; the owner of a one-person business does both.
 

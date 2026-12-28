@@ -572,6 +572,8 @@ La merce di un ordine è arrivata e vuoi annotare ciò che è arrivato e averlo 
 - Quando della merce è stata accettata e nessuna fattura nomina l’ordine, **Registrare la fattura del fornitore** apre la fattura con il fornitore e l’ordine scelti.
 - Una fattura registrata per l’ordine sta nella sua pagina con numero, stato e importo, e così una nota di credito. La tocchi per aprirla; **Indietro** riporta all’ordine. Una fattura ritirata non viene nominata.
 - Il fornitore ha fatturato merce rifiutata? Una volta approvata quella fattura, l’ordine mostra **Registra la nota di credito**: veda [Registrare la nota di credito di un fornitore](help:user.money.purchases.credit-note).
+- **Che cosa succede alla merce che rifiuta.** Se l'ordine non è collegato, il modulo chiede **Che cosa succede alla merce rifiutata?** Scelga **Il fornitore la invia di nuovo**: quella quantità è di nuovo aperta nell'ordine e la riceve più tardi come ogni altra consegna. Oppure scelga **La questione è chiusa**. Può cambiare la risposta nella pagina dell'ordine: **Alla fine viene inviata di nuovo** oppure **Non arriva più**. Se l'ordine è collegato, il modulo non chiede nulla: il fornitore dice se la merce viene inviata di nuovo, e il Suo ordine lo mostra.
+- Per la merce che viene inviata di nuovo non c'è una seconda fattura né una nota di credito. Per quella che non arriva più, il fornitore Le deve una nota di credito se è stata fatturata.
 
 **Vedi anche:** [Una fattura fornitore, dalla registrazione all'approvazione](help:user.money.purchases.bills)
 
@@ -1538,6 +1540,18 @@ Un ordine confermato non cambia mai. In **Correzioni**, **Modifica** apre un'alt
 
 **Un altro giorno, un altro luogo, lotti e pezzi.** Tocchi **Cambia giorno o luogo** per registrare in **Consegnato il** una consegna di un giorno passato, mai prima della conferma dell’ordine, o per scegliere un altro luogo in **Da**. Se tutto è in un solo luogo, il pulsante dice **Cambia giorno**. Se i beni sono in un solo altro luogo, il modulo lo propone; se sono in più luoghi e non in quello abituale, lo chiede. Per i beni gestiti per lotto o pezzo per pezzo, usi **Scansioni o digiti un lotto o un pezzo**: ogni codice va alla sua riga. Un lotto può restare senza nome, allora esce per primo quello che scade prima; ogni pezzo va indicato. Se un codice è rifiutato, il modulo dice perché e conserva ciò che ha scansionato. Per indicarli serve il diritto di vedere le giacenze. **Consegnare tutto e fatturare** si ferma a questi pezzi, apre questo modulo e poi prosegue con la fattura. Quando tutto è consegnato, la fattura propone il giorno dell’ultima consegna come **Data della prestazione**; può cambiarlo.
 
+**Riprendere la merce.** Il cliente ne ha rifiutata una parte? Tocchi **Riprendere la merce** accanto alla consegna, inserisca quanto è tornato e risponda a **Che cosa succede a questa merce?** Nulla è scelto in anticipo.
+
+- **Viene inviata di nuovo:** la quantità è di nuovo aperta nell'ordine, e anche in quello del cliente se i due sono collegati. La consegna come sempre. La fattura resta com'è: nessuna nota di credito, nessuna seconda fattura.
+- **La questione è chiusa:** la merce non è di nuovo aperta. Se è stata fatturata, la accrediti con una nota di credito.
+
+*Esempio:* consegna 8 sacchetti, il cliente ne accetta 5 e ne rifiuta 3. Riprenda i 3 e scelga **Viene inviata di nuovo**: entrambi gli ordini mostrano 3 aperti. Consegni i 3 sacchetti buoni. Alla fine 8 sono consegnati, 8 accettati e 8 fatturati.
+
+- Ciò che un cliente collegato ha accettato non viene inviato di nuovo. Se lo riprende, chiuda la questione e lo accrediti.
+- Se l'ordine nomina i pezzi di una riga, si può inviare di nuovo solo la riga intera.
+- Se tutto ciò che ha consegnato è tornato per essere inviato di nuovo, può ancora annullare l'ordine. Se l'ordine collegato del cliente è già completo o chiuso, non è possibile.
+- Quando l'ordine è chiuso o annullato, il reso non può più essere corretto.
+
 **Tutto in una volta.** Quando tutta la merce di un preventivo accettato o di un ordine confermato si trova nel luogo da cui Lei vende, il pulsante pieno è **Consegnare tutto e fatturare**, con i singoli passi accanto o in **Altro**. La sua scheda dice che cosa verrà fatto, per esempio **Ordine, consegna di 3 righe oggi da MAIN, fattura 3.736,80 € IVA incl.**; prema lì il pulsante, oppure scelga **Qualcosa è diverso** per tornare ai singoli passi. Ordine, consegna e fattura mantengono ciascuno il proprio numero e il proprio posto nella cronologia, e l'invio della fattura resta un passo a sé. Se un passo non riesce, quelli precedenti restano validi: la scheda dice che cosa manca e perché, e il suo pulsante fa il resto, mai qualcosa due volte. Se la fattura desse un importo diverso da quello detto, non viene fatturato nulla e si apre il suo controllo. Il pulsante non è offerto quando la giacenza è insufficiente, quando della merce è richiesta per un giorno successivo o va a più indirizzi, quando l'ordine ha un acconto, per un ordine di reso, quando una riga di merce non nomina un articolo o è in un'unità diversa da quella del Suo magazzino, o quando Lei non può vedere le giacenze.
 
 **Modificare ciò che è inviato o confermato.** In **Altro**, **Modifica** apre l'editor sulla revisione successiva, una copia dell'ultima. Finché quella revisione non esce, la pagina dice che è una bozza e quale revisione ha il cliente o è in vigore, e conserva il totale di questa, per esempio **Revisione 1: 240,00 € IVA inclusa** (senza le ultime parole quando non c'è IVA). Il pulsante pieno è **Continua a modificare**; accanto ci sono **Invia la revisione 2** per un preventivo e **Conferma la revisione 2** per un ordine. L'elenco mostra **Revisione 2 in bozza**.
@@ -1734,7 +1748,7 @@ Un fornitore collegato dichiara in quale giorno spedisce il Suo ordine e che cos
 - **Nulla avviene da solo.** Ciò che il fornitore dichiara non cambia né il Suo ordine né il Suo magazzino.
 - **Quando tutto è arrivato.** Le consegne restano sull’ordine, ora in **Quanto è stato spedito**.
 - **Merce rispedita.** La consegna con cui è arrivata dice quanto ne è stato rispedito.
-- **Merci rifiutate.** Ciò che Lei ha rifiutato e il fornitore ha ripreso conta una sola volta: quando ne invia altre, Lei le legge tutte come in arrivo.
+- **Merce che ha rifiutato.** Ciò che ha rifiutato e che il fornitore ha ripreso conta una volta sola. Se lo invia di nuovo, è di nuovo aperto nel Suo ordine e, appena parte, lo legge come in viaggio.
 - **Quando il fornitore è Lei.** Apra l’ordine in [Ordini clienti](app:/money/orders), scelga **Fissa le date di spedizione** e inserisca ogni consegna con **Consegnare**. **Corriere e codice di tracciamento**, sulla consegna, accoglie il codice appena lo ha. Il cliente collegato legge tutte e tre le cose, e i moduli lo dicono con il suo nome.
 - **Nella demo,** con lo sguardo di **Proprietario**, l’ordine di acquisto il cui numero finisce con 0009 ha in viaggio tre rulli in schiuma su cinque («Foam roller»).
 
@@ -2527,6 +2541,8 @@ Apra un movimento (**Magazzino → Movimenti**) e legga **Da dove viene**: la ri
 Vuole riprendere della merce, annullare un movimento o correggere una cifra sbagliata sullo scaffale, senza riscrivere la storia.
 
 Apra un movimento in **Magazzino → Movimenti**. Dove la funzione *Resi e correzioni* è attiva e il suo ruolo può muovere il magazzino, la pagina dice quanto di quel movimento si può ancora annullare e propone: **Reso dal cliente** (per una vendita), **Reso al fornitore** (per una consegna) o **Correggi questo movimento** (per gli altri). Il modulo mostra, prima di confermare, ciò che si è mosso e ciò che resta. Un reso al fornitore parte dal luogo in cui la merce si trova ora; quella che torna da un cliente rientra nel luogo che sceglie. Una correzione è un movimento inverso, e una correzione può a sua volta essere corretta.
+
+Se la merce è uscita con una consegna di un ordine che accetta ancora consegne, un reso del cliente chiede anche **Che cosa succede a questa merce?** Con **Viene inviata di nuovo** la quantità è di nuovo aperta nell'ordine; con **La questione è chiusa** no. Il movimento elenca ogni reso e dice quale merce viene inviata di nuovo. Lo stesso modulo si apre dall'ordine: veda [Ordini clienti](help:user.money.orders).
 
 **Conteggi.** Dove la funzione *Conteggi di magazzino* è attiva, **Magazzino → Conteggi di magazzino** elenca ciò che è stato contato rispetto a ciò che il registro conteneva. **Conta** registra un articolo in un luogo e non muove nulla: il conteggio attende qualcuno che possa approvare le rettifiche, e lo dice. L’approvazione applica esattamente la differenza, e solo se la giacenza non si è mossa dal conteggio; altrimenti dice che bisogna contare di nuovo. Chi ha contato non approva il proprio conteggio finché un altro può farlo; il titolare di un’attività di una sola persona fa entrambe le cose.
 

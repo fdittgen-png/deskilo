@@ -33500,6 +33500,18 @@
   "@goodsAbroadUnread": {
     "description": "In the form of a quote or an order, when the check of the goods failed; a Try again button stands beside it"
   },
+  "goodsBackAction": "Take goods back",
+  "@goodsBackAction": {
+    "description": "The button beside a delivery of an order that takes goods of it back."
+  },
+  "goodsBackNothing": "Everything of this delivery is already back.",
+  "@goodsBackNothing": {
+    "description": "Said when nothing of the delivery is with the customer any more."
+  },
+  "goodsBackWhich": "Which goods come back?",
+  "@goodsBackWhich": {
+    "description": "Asked when a delivery held several items and one of them comes back."
+  },
   "goodsDeliverAction": "Deliver",
   "@goodsDeliverAction": {
     "description": "#4561 the goods delivery of an invoice or a quote"
@@ -34033,6 +34045,15 @@
       },
       "count": {
         "type": "int"
+      }
+    }
+  },
+  "goodsLineAgain": "{quantity} came back and are sent again",
+  "@goodsLineAgain": {
+    "description": "After what is left to deliver of a line: how much of it came back from the customer and is sent again. {quantity} arrives formatted.",
+    "placeholders": {
+      "quantity": {
+        "type": "String"
       }
     }
   },
@@ -53765,6 +53786,10 @@
   "@orderCancelAction": {
     "description": "sales orders: the orders list, editor and page (#4623)"
   },
+  "orderCancelBuyerDone": "Your customer's own order is already complete or closed, so this order can no longer be cancelled.",
+  "@orderCancelBuyerDone": {
+    "description": "Said when a sales order is cancelled whose linked customer has its own order complete or closed."
+  },
   "orderCancelKeep": "Keep the order",
   "@orderCancelKeep": {
     "description": "sales orders: the orders list, editor and page (#4623)"
@@ -63244,6 +63269,104 @@
   "purchaseEntryWhoPaid": "Who paid?",
   "@purchaseEntryWhoPaid": {
     "description": "#2577 the guided purchase / expense entry"
+  },
+  "purchaseGoodsAgainCame": "Others already arrived in their place, so this can no longer be taken back.",
+  "@purchaseGoodsAgainCame": {
+    "description": "Refusal: the goods sent in place of the rejected ones already arrived."
+  },
+  "purchaseGoodsAgainClosedLine": "Rejected and closed: {quantity} of {item}",
+  "@purchaseGoodsAgainClosedLine": {
+    "description": "On a purchase order: rejected goods that do not come again. {quantity} arrives formatted with its unit: 3 pieces.",
+    "placeholders": {
+      "quantity": {
+        "type": "String",
+        "description": "the quantity with its unit, arrives formatted"
+      },
+      "item": {
+        "type": "String"
+      }
+    }
+  },
+  "purchaseGoodsAgainCount": "{quantity} come again",
+  "@purchaseGoodsAgainCount": {
+    "description": "A line of a purchase order, below the rejected quantity: how much of it the supplier sends again. {quantity} arrives formatted with its unit: 3 pieces.",
+    "placeholders": {
+      "quantity": {
+        "type": "String",
+        "description": "the quantity with its unit, arrives formatted"
+      }
+    }
+  },
+  "purchaseGoodsAgainLinked": "{supplier} says whether these goods are sent again.",
+  "@purchaseGoodsAgainLinked": {
+    "description": "Recording a delivery of an order shared with a linked supplier, below a rejected quantity. {supplier} is the supplier's name.",
+    "placeholders": {
+      "supplier": {
+        "type": "String"
+      }
+    }
+  },
+  "purchaseGoodsAgainMissing": "Please say what happens with the rejected goods.",
+  "@purchaseGoodsAgainMissing": {
+    "description": "Said when a delivery with rejected goods is sent off without an answer."
+  },
+  "purchaseGoodsAgainNoHint": "They are not open on the order. If they were billed, the supplier owes you a credit note.",
+  "@purchaseGoodsAgainNoHint": {
+    "description": "Below the second answer."
+  },
+  "purchaseGoodsAgainOpen": "They are sent again after all",
+  "@purchaseGoodsAgainOpen": {
+    "description": "Button on a purchase order: rejected goods that counted as closed are sent again."
+  },
+  "purchaseGoodsAgainOpenLine": "Rejected and sent again: {quantity} of {item}",
+  "@purchaseGoodsAgainOpenLine": {
+    "description": "On a purchase order: rejected goods that come again. {quantity} arrives formatted with its unit: 3 pieces.",
+    "placeholders": {
+      "quantity": {
+        "type": "String",
+        "description": "the quantity with its unit, arrives formatted"
+      },
+      "item": {
+        "type": "String"
+      }
+    }
+  },
+  "purchaseGoodsAgainQuestion": "What happens with the rejected goods?",
+  "@purchaseGoodsAgainQuestion": {
+    "description": "Recording a delivery, below a rejected quantity: heads the two answers."
+  },
+  "purchaseGoodsAgainStop": "They do not come any more",
+  "@purchaseGoodsAgainStop": {
+    "description": "Button on a purchase order: rejected goods that were to be sent again are closed."
+  },
+  "purchaseGoodsAgainStopConfirm": "Close the matter",
+  "@purchaseGoodsAgainStopConfirm": {
+    "description": "Button that closes the rejected goods, beside Cancel on one line of a phone: keep it short."
+  },
+  "purchaseGoodsAgainStopText": "{quantity} of {item} are then no longer open on the order. If they were billed, the supplier owes you a credit note.",
+  "@purchaseGoodsAgainStopText": {
+    "description": "The question before rejected goods are closed. {quantity} arrives formatted with its unit: 3 pieces.",
+    "placeholders": {
+      "quantity": {
+        "type": "String",
+        "description": "the quantity with its unit, arrives formatted"
+      },
+      "item": {
+        "type": "String"
+      }
+    }
+  },
+  "purchaseGoodsAgainStopTitle": "Do these goods not come any more?",
+  "@purchaseGoodsAgainStopTitle": {
+    "description": "Title of the question before rejected goods are closed."
+  },
+  "purchaseGoodsAgainYes": "The supplier sends them again",
+  "@purchaseGoodsAgainYes": {
+    "description": "First answer to what happens with rejected goods."
+  },
+  "purchaseGoodsAgainYesHint": "The quantity is open again on the order.",
+  "@purchaseGoodsAgainYesHint": {
+    "description": "Below the first answer."
   },
   "purchaseLinkInbox": "Link a received invoice",
   "@purchaseLinkInbox": {
@@ -90049,6 +90172,70 @@
   "stockRequiredSupplier": "Choose a supplier.",
   "@stockRequiredSupplier": {
     "description": "#4402 the supplier article sheet: said under the supplier when none is chosen yet (the app's own check)"
+  },
+  "stockReversalAgainAccepted": "Your customer accepted the rest: at most {quantity} {unit} can be sent again. If you take more back, do it in a return of its own with “The matter is closed”.",
+  "@stockReversalAgainAccepted": {
+    "description": "The form in which goods a customer returned are taken back: the buyer told how much it accepted, and only what it refused can be sent again. quantity arrives formatted.",
+    "placeholders": {
+      "quantity": {
+        "type": "String"
+      },
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "stockReversalAgainAllAccepted": "Your customer accepted these goods. They are not sent again: the matter is closed. Credit them if they were invoiced.",
+  "@stockReversalAgainAllAccepted": {
+    "description": "The form in which goods a customer returned are taken back: the buyer accepted all that is left, so nobody is asked whether the goods are sent again."
+  },
+  "stockReversalAgainClosed": "Nothing more is delivered on this order: its rest is closed, or it was cancelled. Choose “The matter is closed”.",
+  "@stockReversalAgainClosed": {
+    "description": "The form in which goods a customer returned are taken back: refused, because the order was closed or cancelled meanwhile."
+  },
+  "stockReversalAgainEntryYes": "Sent again",
+  "@stockReversalAgainEntryYes": {
+    "description": "The form in which goods a customer returned are taken back: what was answered, beside a return in the list of returns."
+  },
+  "stockReversalAgainMissing": "Please say what happens with these goods.",
+  "@stockReversalAgainMissing": {
+    "description": "The form in which goods a customer returned are taken back: said when it is sent off without an answer."
+  },
+  "stockReversalAgainNo": "The matter is closed",
+  "@stockReversalAgainNo": {
+    "description": "The form in which goods a customer returned are taken back: the second answer, nothing more comes for these goods."
+  },
+  "stockReversalAgainNoDelivery": "These goods did not leave on a delivery of an order, so they cannot be sent again. Choose “The matter is closed”.",
+  "@stockReversalAgainNoDelivery": {
+    "description": "The form in which goods a customer returned are taken back: refused, because the goods left without a delivery."
+  },
+  "stockReversalAgainNoHint": "They are not open again on the order. Credit them with a credit note if they were invoiced.",
+  "@stockReversalAgainNoHint": {
+    "description": "The form in which goods a customer returned are taken back: below the second answer."
+  },
+  "stockReversalAgainNotCorrected": "The order of these goods is closed or cancelled, so this return can no longer be corrected.",
+  "@stockReversalAgainNotCorrected": {
+    "description": "The form in which goods a customer returned are taken back: refused, when a return whose goods are sent again is corrected after its order was closed or cancelled."
+  },
+  "stockReversalAgainQuestion": "What happens with these goods?",
+  "@stockReversalAgainQuestion": {
+    "description": "The form in which goods a customer returned are taken back: the question over the two answers."
+  },
+  "stockReversalAgainWhole": "The order names the pieces of this line: only the whole line can be sent again, not a part of it.",
+  "@stockReversalAgainWhole": {
+    "description": "The form in which goods a customer returned are taken back: said at the answers when only a part of a line comes back whose pieces the order names."
+  },
+  "stockReversalAgainWholeAccepted": "This line is delivered whole only, and at least a part of it was accepted: it cannot be sent again.",
+  "@stockReversalAgainWholeAccepted": {
+    "description": "The form in which goods a customer returned are taken back: a line whose pieces the order names, of which the customer accepted some."
+  },
+  "stockReversalAgainYes": "They are sent again",
+  "@stockReversalAgainYes": {
+    "description": "The form in which goods a customer returned are taken back: the first answer, the supplier sends such goods again on the same order."
+  },
+  "stockReversalAgainYesHint": "The quantity is open again on the order. No credit note is needed.",
+  "@stockReversalAgainYesHint": {
+    "description": "The form in which goods a customer returned are taken back: below the first answer."
   },
   "stockReversalBackTo": "Goods come back to",
   "@stockReversalBackTo": {

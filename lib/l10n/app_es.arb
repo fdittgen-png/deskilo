@@ -12939,6 +12939,9 @@
   "goodsAbroadTitleOpen": "Falta un dato para poder facturar esta mercancía",
   "goodsAbroadTitleRefused": "Esta mercancía todavía no se puede facturar",
   "goodsAbroadUnread": "DesKilo no ha podido comprobar si esta mercancía se puede facturar.",
+  "goodsBackAction": "Recoger artículos devueltos",
+  "goodsBackNothing": "Todo lo de esta entrega ya ha vuelto.",
+  "goodsBackWhich": "¿Qué artículos vuelven?",
   "goodsDeliverAction": "Entregar",
   "@goodsDeliverAction": {
     "description": "#4561 the goods delivery of an invoice or a quote"
@@ -13314,6 +13317,7 @@
       }
     }
   },
+  "goodsLineAgain": "{quantity} volvieron y se envían de nuevo",
   "goodsLineDone": "Entregado por completo",
   "@goodsLineDone": {
     "description": "#4561 the goods delivery of an invoice or a quote"
@@ -21078,6 +21082,7 @@
   "orderAssignAdvance": "Asignar {amount} a esta factura",
   "orderBelowDeposits": "El nuevo total queda {amount} por debajo de las facturas de anticipo de este pedido. Anule primero una de ellas con una factura rectificativa y confirme después el cambio.",
   "orderCancelAction": "Cancelar el pedido",
+  "orderCancelBuyerDone": "El pedido de su cliente ya está completo o cerrado, así que este pedido ya no se puede cancelar.",
   "orderCancelKeep": "Conservar el pedido",
   "orderCancelReason": "¿Por qué se cancela? (opcional)",
   "orderCancelledBecause": "Cancelado: {reason}",
@@ -23973,6 +23978,21 @@
   "purchaseEntryUnpaid": "Aún sin pagar",
   "purchaseEntryUnpaidHint": "Una factura de proveedor que el espacio aún debe pagar.",
   "purchaseEntryWhoPaid": "¿Quién pagó?",
+  "purchaseGoodsAgainCame": "Ya llegaron otros en su lugar, así que esto ya no se puede deshacer.",
+  "purchaseGoodsAgainClosedLine": "Rechazado y cerrado: {quantity} de {item}",
+  "purchaseGoodsAgainCount": "{quantity} llegan de nuevo",
+  "purchaseGoodsAgainLinked": "{supplier} indica si estos artículos se envían de nuevo.",
+  "purchaseGoodsAgainMissing": "Indique qué ocurre con los artículos rechazados.",
+  "purchaseGoodsAgainNoHint": "No quedan abiertos en el pedido. Si se facturaron, el proveedor le debe una factura rectificativa.",
+  "purchaseGoodsAgainOpen": "Al final se envían de nuevo",
+  "purchaseGoodsAgainOpenLine": "Rechazado y enviado de nuevo: {quantity} de {item}",
+  "purchaseGoodsAgainQuestion": "¿Qué ocurre con los artículos rechazados?",
+  "purchaseGoodsAgainStop": "Ya no llegan",
+  "purchaseGoodsAgainStopConfirm": "Cerrar el asunto",
+  "purchaseGoodsAgainStopText": "{quantity} de {item} dejan de estar abiertos en el pedido. Si se facturaron, el proveedor le debe una factura rectificativa.",
+  "purchaseGoodsAgainStopTitle": "¿Estos artículos ya no llegan?",
+  "purchaseGoodsAgainYes": "El proveedor los envía de nuevo",
+  "purchaseGoodsAgainYesHint": "La cantidad vuelve a estar abierta en el pedido.",
   "purchaseLinkInbox": "Vincular una factura recibida",
   "purchaseLinkInboxEmpty": "Ninguna factura recibida para vincular.",
   "purchaseLinkInboxFailed": "La factura no se vinculó. Puede que el documento haya cambiado entretanto: vuelva a abrirlo e inténtelo de nuevo.",
@@ -35063,6 +35083,20 @@
   "@stockRequiredSupplier": {
     "description": "#4402 the supplier article sheet: said under the supplier when none is chosen yet (the app's own check)"
   },
+  "stockReversalAgainAccepted": "Su cliente aceptó el resto: como máximo se vuelven a enviar {quantity} {unit}. Si recoge más, hágalo en una devolución aparte con «El asunto queda cerrado».",
+  "stockReversalAgainAllAccepted": "Su cliente aceptó estos artículos. No se envían de nuevo: el asunto queda cerrado. Abónelos con una factura rectificativa si se facturaron.",
+  "stockReversalAgainClosed": "Ya no se entrega nada en este pedido: su resto está cerrado o se anuló. Elija «El asunto queda cerrado».",
+  "stockReversalAgainEntryYes": "Se envían de nuevo",
+  "stockReversalAgainMissing": "Indique qué ocurre con estos artículos.",
+  "stockReversalAgainNo": "El asunto queda cerrado",
+  "stockReversalAgainNoDelivery": "Estos artículos no salieron con una entrega de un pedido, así que no se pueden enviar de nuevo. Elija «El asunto queda cerrado».",
+  "stockReversalAgainNoHint": "No vuelven a estar abiertos en el pedido. Abónelos con una factura rectificativa si se facturaron.",
+  "stockReversalAgainNotCorrected": "El pedido de estos artículos está cerrado o anulado: esta devolución ya no se puede corregir.",
+  "stockReversalAgainQuestion": "¿Qué ocurre con estos artículos?",
+  "stockReversalAgainWhole": "El pedido nombra las piezas de esta línea: solo se puede enviar de nuevo la línea entera, no una parte.",
+  "stockReversalAgainWholeAccepted": "Esta línea solo se entrega entera y al menos una parte se aceptó: no se puede enviar de nuevo.",
+  "stockReversalAgainYes": "Se envían de nuevo",
+  "stockReversalAgainYesHint": "La cantidad vuelve a estar abierta en el pedido. No hace falta ninguna factura rectificativa.",
   "stockReversalBackTo": "Las mercancías vuelven a",
   "stockReversalCorrectionOpen": "Corregir este movimiento",
   "stockReversalCorrectionTitle": "Corregir un movimiento",

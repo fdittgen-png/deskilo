@@ -71,12 +71,12 @@ class FakePurchaseOrderRepository implements PurchaseOrderRepository {
   final sends = DemoTable<PurchaseOrderSend>((s) => s.id);
   final List<PurchaseOrderReceipt> receipts = [];
 
-  /// What the draft, sent and partly received orders still bring: ordered less accepted and rejected.
+  /// What the draft, sent and partly received orders still bring: ordered less accepted and refused, and what is sent again for refused goods.
   Iterable<DemoOpenOrderLine> get openLines sync* {
     const open = {PurchaseOrderState.draft, PurchaseOrderState.sent, PurchaseOrderState.partlyReceived};
     for (final o in orders.where((o) => open.contains(o.state))) {
       for (final l in o.lines) {
-        final left = l.ordered - l.receivedQuantity - l.rejectedQuantity;
+        final left = l.remaining;
         if (l.serviceId case final item? when left > ExactQuantity.zero) {
           yield (
             orderId: o.id,
@@ -189,12 +189,14 @@ class FakePurchaseOrderRepository implements PurchaseOrderRepository {
     );
   }
 
-  /// [l] with the day its seller [ships] it, where one is given, and with what [arrived] and was [rejected] now added.
+  /// [l] with the day its seller [ships] it, where one is given, and with what [arrived] and was [rejected] now added; [replaced] is how much of
+  /// what was refused comes again.
   PurchaseOrderLine _lineWith(
     PurchaseOrderLine l, {
     ({DateTime? on})? ships,
     ExactQuantity? arrived,
     ExactQuantity? rejected,
+    ExactQuantity? replaced,
   }) => PurchaseOrderLine(
     lineNo: l.lineNo,
     serviceId: l.serviceId,
@@ -209,6 +211,7 @@ class FakePurchaseOrderRepository implements PurchaseOrderRepository {
     // #4963: exactly what was checked, added as the server's numeric adds it
     receivedQuantity: l.receivedQuantity + (arrived ?? ExactQuantity.zero),
     rejectedQuantity: l.rejectedQuantity + (rejected ?? ExactQuantity.zero),
+    replacedQuantity: replaced ?? l.replacedQuantity,
   );
 
   /// Writes the [lines] and the day both linked businesses agreed on into the order [orderId]; its state follows from what
@@ -493,6 +496,72 @@ class FakePurchaseOrderRepository implements PurchaseOrderRepository {
     return done;
   }
 
+  /// Whether the supplier of an order says itself which refused goods it sends again, as a linked one does. Unset, none does.
+  Future<bool> Function(String orderId)? supplierSays;
+
+  /// Told when goods of the lines of an order were booked, accepted or refused. Unset, nobody is told.
+  Future<void> Function(String orderId, Iterable<int> lines)? onBooked;
+
+  /// Refuses what the buyer says of [orderId] when its supplier says it itself.
+  Future<void> _refuseLinked(String orderId) async {
+    if (!await (supplierSays?.call(orderId) ?? Future.value(false))) return;
+    throw demoRefused(DkCode.dkg32, 'the supplier says itself which refused goods it sends again', {
+      'reason': 'linked',
+    });
+  }
+
+  /// The linked seller sends the quantities [again], by line, for what was refused on [orderId]: they are open on the order.
+  /// An order that is closed or cancelled stays as it is.
+  void sellerSendsAgain(String orderId, Map<int, ExactQuantity> again) {
+    final o = orders.byId(orderId);
+    const arrived = {PurchaseOrderState.partlyReceived, PurchaseOrderState.received};
+    if (o == null || !arrived.contains(o.state)) return;
+    if (o.lines.every((l) => (again[l.lineNo] ?? l.replacedQuantity) == l.replacedQuantity)) return;
+    final lines = [for (final l in o.lines) _lineWith(l, replaced: again[l.lineNo])];
+    orders[_index(orderId)] = _with(
+      o,
+      days: (wanted: o.expectedOn, ships: o.sellerShipsOn, told: true),
+      lines: lines,
+      state: _arrivalOf(lines),
+    );
+  }
+
+  /// Says how much of the refused goods comes again as the server does: once per request, no more than was refused and no less
+  /// than already arrived in their place.
+  @override
+  Future<PurchaseOrder> goodsAgain(
+    String workspaceId,
+    String orderId,
+    int lineNo,
+    ExactQuantity quantity,
+    String requestId,
+  ) async {
+    if (_requests[requestId] case final done?) return done;
+    final i = _index(orderId);
+    if (i < 0) throw _restRefused(RestRefusalWords.unknown);
+    final o = orders[i];
+    if (o.state == PurchaseOrderState.closed) throw _restRefused(RestRefusalWords.closed);
+    if (o.state == PurchaseOrderState.cancelled) throw _restRefused(RestRefusalWords.cancelled);
+    if (o.state == PurchaseOrderState.draft) throw _refused('only a sent order receives its goods');
+    await _refuseLinked(orderId);
+    final line = o.lines.where((l) => l.lineNo == lineNo).firstOrNull;
+    if (line == null || quantity.isNegative || quantity > line.rejectedQuantity) {
+      throw _refused('no more comes again than was refused', DkCode.dkx12);
+    }
+    if (line.receivedQuantity + line.rejectedQuantity - quantity > line.ordered) {
+      throw demoRefused(DkCode.dkx12, 'others already arrived in their place', {
+        'line_no': lineNo,
+        'problem': 'came_again',
+      });
+    }
+    final lines = [for (final l in o.lines) if (l.lineNo == lineNo) _lineWith(l, replaced: quantity) else l];
+    return _requests[requestId] = orders[i] = _with(o, lines: lines, state: _arrivalOf(lines));
+  }
+
+  /// How far the goods of [lines] arrived: complete once nothing of them is to come.
+  PurchaseOrderState _arrivalOf(List<PurchaseOrderLine> lines) =>
+      lines.every((l) => l.remaining.isZero) ? PurchaseOrderState.received : PurchaseOrderState.partlyReceived;
+
   @override
   Future<List<PurchaseOrderSend>> fetchSends(String workspaceId) async =>
       sends.reversed.toList();
@@ -636,9 +705,18 @@ class FakePurchaseOrderRepository implements PurchaseOrderRepository {
     }
     // #4968: a line's quantities and its rejection are refused as the server refuses them
     if (problems.isNotEmpty) throw _refused('invalid delivery', DkCode.dkx12);
+    if (draft.rejected.values.any((r) => r.again ?? false)) await _refuseLinked(o.id);
     final lines = [
       for (final l in o.lines)
-        _lineWith(l, arrived: draft.quantities[l.lineNo], rejected: draft.rejected[l.lineNo]?.quantity),
+        _lineWith(
+          l,
+          arrived: draft.quantities[l.lineNo],
+          rejected: draft.rejected[l.lineNo]?.quantity,
+          replaced: switch (draft.rejected[l.lineNo]) {
+            ReceiptRejection(again: true, :final quantity) => l.replacedQuantity + quantity,
+            _ => null,
+          },
+        ),
     ];
     receipts.add(
       PurchaseOrderReceipt(
@@ -660,14 +738,9 @@ class FakePurchaseOrderRepository implements PurchaseOrderRepository {
         },
       ),
     );
-    final complete = lines.every((l) => l.remaining.isZero);
-    return _requests[requestId] = orders[i] = _with(
-      o,
-      lines: lines,
-      state: complete
-          ? PurchaseOrderState.received
-          : PurchaseOrderState.partlyReceived,
-    );
+    orders[i] = _with(o, lines: lines, state: _arrivalOf(lines));
+    await onBooked?.call(o.id, {...draft.quantities.keys, ...draft.rejected.keys});
+    return _requests[requestId] = orders[i];
   }
 
   @override

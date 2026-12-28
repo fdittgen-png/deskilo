@@ -17,6 +17,8 @@ declare
   v_qty numeric;
   v_rejected numeric;
   v_reason text;
+  v_link public.interworkspace_orders;
+  v_replaced numeric;
 begin
   v_me := public.purchase_order_actor(p_workspace_id);
   if p_request_id is null or p_received_on is null then
@@ -58,6 +60,12 @@ begin
     perform public.refuse('DKX12', jsonb_build_object('line_no', (e ->> 'line_no')::int, 'problem', 'scale'),
       format('line %s has a quantity with more than six decimals', e ->> 'line_no'));
   end loop;
+  -- on a linked order the supplier says what is sent again, once it has the goods back
+  select x.* into v_link from public.interworkspace_orders x
+   where x.purchase_order_id = v_order.id and x.state = 'linked' and public.interworkspace_tells(x) limit 1;
+  if v_link.id is not null and exists (select 1 from jsonb_array_elements(p_lines) x where x.value -> 'again' = 'true'::jsonb) then
+    perform public.refuse('DKG32', '{"reason": "linked"}', 'the supplier says itself which refused goods it sends again');
+  end if;
   insert into public.purchase_order_receipts (workspace_id, order_id, received_on, note, actor_member_id)
   values (p_workspace_id, v_order.id, p_received_on, left(btrim(coalesce(p_note, '')), 500), v_me)
   returning id into v_receipt;
@@ -77,17 +85,28 @@ begin
       perform public.refuse('DKX12', jsonb_build_object('line_no', v_line.line_no, 'problem', 'reason'),
         format('line %s rejects goods without saying why', v_line.line_no));
     end if;
-    if v_line.received_quantity + v_line.rejected_quantity + v_qty + v_rejected > v_line.quantity then
+    update public.purchase_order_lines
+       set received_quantity = received_quantity + v_qty, rejected_quantity = rejected_quantity + v_rejected
+     where id = v_line.id;
+    -- the supplier may have said before this booking that the goods refused in it are sent again
+    v_replaced := v_line.replaced_quantity;
+    if v_link.id is not null then
+      select greatest(v_replaced, least(coalesce(b.refused_again, 0), v_line.rejected_quantity + v_rejected)) into v_replaced
+        from (select 1) one left join public.interworkspace_refused_back(v_link) b on b.line_id = v_line.id;
+    end if;
+    if v_line.received_quantity + v_line.rejected_quantity - v_replaced + v_qty + v_rejected > v_line.quantity then
       perform public.refuse('DKX12', jsonb_build_object('line_no', v_line.line_no, 'problem', 'more_than_ordered',
-          'left', v_line.quantity - v_line.received_quantity - v_line.rejected_quantity),
+          'left', v_line.quantity - v_line.received_quantity - v_line.rejected_quantity + v_line.replaced_quantity),
         format('line %s would receive more than was ordered', v_line.line_no));
     end if;
     insert into public.purchase_order_receipt_lines
       (workspace_id, receipt_id, order_line_id, quantity, rejected_quantity, rejection_reason)
     values (p_workspace_id, v_receipt, v_line.id, v_qty, v_rejected, v_reason);
-    update public.purchase_order_lines
-       set received_quantity = received_quantity + v_qty, rejected_quantity = rejected_quantity + v_rejected
-     where id = v_line.id;
+    -- goods arrive before it is known that others come for them: a delivery never brings more than was open
+    if v_link.id is null and e -> 'again' = 'true'::jsonb then
+      v_replaced := v_replaced + v_rejected;
+    end if;
+    update public.purchase_order_lines set replaced_quantity = v_replaced where id = v_line.id and replaced_quantity <> v_replaced;
   end loop;
   update public.purchase_orders
      set state = public.purchase_order_arrival_state(v_order.id),

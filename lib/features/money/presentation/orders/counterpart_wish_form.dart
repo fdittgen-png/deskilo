@@ -15,7 +15,7 @@ import '../../domain/purchase_order.dart';
 /// One line of the form, under the number [key] its fields keep while other lines come and go.
 class CounterpartWishLine {
   /// The line [own] of the order, with what [arrived] of it, or a new one without it.
-  CounterpartWishLine(this.key, {this.own, this.lineNo, ExactQuantity? arrived})
+  CounterpartWishLine(this.key, {this.own, this.lineNo, ExactQuantity? arrived, this.stays = false})
     : arrived = arrived ?? ExactQuantity.zero;
 
   final int key;
@@ -36,7 +36,7 @@ class CounterpartWishLine {
   bool removed = false;
 
   /// Whether something of the line came, so that it stays in the order.
-  bool get stays => arrived > ExactQuantity.zero;
+  final bool stays;
 }
 
 /// The lines and the day being typed for one order.
@@ -48,7 +48,7 @@ class CounterpartWishForm {
     for (final (i, own) in _mine.lines.indexed) {
       final line = purchase.lines[i];
       _put(
-        CounterpartWishLine(_next++, own: own, lineNo: line.lineNo, arrived: line.receivedQuantity + line.rejectedQuantity),
+        CounterpartWishLine(_next++, own: own, lineNo: line.lineNo, arrived: line.receivedQuantity + line.refusedForGood, stays: line.receivedQuantity + line.rejectedQuantity > ExactQuantity.zero),
         own.quantity,
       );
     }

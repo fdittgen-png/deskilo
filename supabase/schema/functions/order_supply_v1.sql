@@ -70,7 +70,7 @@ begin
          select min(coalesce(l.seller_ships_on, o.seller_ships_on, o.expected_on)) as expected_on
            from public.purchase_orders o join public.purchase_order_lines l on l.order_id = o.id
           where o.workspace_id = p_workspace_id and o.state in ('sent', 'partly_received') and o.closed_at is null
-            and l.service_id = i.item_id and l.quantity - l.received_quantity - l.rejected_quantity > 0) coming
+            and l.service_id = i.item_id and l.quantity - l.received_quantity - l.rejected_quantity + l.replaced_quantity > 0) coming
        -- a purchase draft in a strange unit adds nothing to in_drafts, and must not hide the other figures
        cross join lateral (
          select count(*) as unread

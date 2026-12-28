@@ -49,8 +49,12 @@ abstract final class AppSnack {
   /// one replaces it instead of queuing behind it for ever.
   static final _waiting = Expando<Object>();
 
-  /// The notices that have not closed yet, in the order they were raised.
-  static final _open = <_Notice>[];
+  /// The notices that have not closed yet, in the order they were raised. A messenger keeps its own notices; here they are
+  /// only looked up, because a screen that is taken away with its notice never closes it, and would stay in memory with it.
+  static final _open = <WeakReference<_Notice>>[];
+
+  /// The notices of [_open] that are still there.
+  static List<_Notice> get _standing => [for (final notice in _open) ?notice.target];
 
   /// Whether the bars at the end of a page are listened to; from the first
   /// notice on.
@@ -202,22 +206,22 @@ abstract final class AppSnack {
     notice
       ..bar = bar
       ..shown = shown;
-    if (!_open.contains(notice)) _open.add(notice);
+    if (!_standing.contains(notice)) _open.add(WeakReference(notice));
     if (notice.waits) _waiting[notice.messenger] = shown;
     unawaited(shown.closed.then((_) {
       if (identical(_waiting[notice.messenger], shown)) _waiting[notice.messenger] = null;
       // raised again meanwhile: it is still open
-      if (identical(notice.shown, shown)) _open.remove(notice);
+      if (identical(notice.shown, shown)) _open.removeWhere((held) => identical(held.target, notice));
     }));
   }
 
   /// A bar has come in, or grown: the notices it would lie under are raised
   /// again above it.
   static void _rise() {
-    _open.removeWhere((notice) => !notice.messenger.mounted);
+    _open.removeWhere((held) => !(held.target?.messenger.mounted ?? false));
     final bar = BottomActionBarInset.height.value;
-    for (final messenger in {for (final n in _open) if (n.bar < bar) n.messenger}) {
-      final again = [for (final n in _open) if (n.messenger == messenger) n];
+    for (final messenger in {for (final n in _standing) if (n.bar < bar) n.messenger}) {
+      final again = [for (final n in _standing) if (n.messenger == messenger) n];
       messenger
         ..clearSnackBars()
         ..removeCurrentSnackBar();

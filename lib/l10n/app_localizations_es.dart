@@ -25154,6 +25154,15 @@ class AppLocalizationsEs extends AppLocalizations {
       'DesKilo no ha podido comprobar si esta mercancía se puede facturar.';
 
   @override
+  String get goodsBackAction => 'Recoger artículos devueltos';
+
+  @override
+  String get goodsBackNothing => 'Todo lo de esta entrega ya ha vuelto.';
+
+  @override
+  String get goodsBackWhich => '¿Qué artículos vuelven?';
+
+  @override
   String get goodsDeliverAction => 'Entregar';
 
   @override
@@ -25513,6 +25522,11 @@ class AppLocalizationsEs extends AppLocalizations {
       one: '1 línea',
     );
     return '$date: $_temp0';
+  }
+
+  @override
+  String goodsLineAgain(String quantity) {
+    return '$quantity volvieron y se envían de nuevo';
   }
 
   @override
@@ -40511,6 +40525,10 @@ class AppLocalizationsEs extends AppLocalizations {
   String get orderCancelAction => 'Cancelar el pedido';
 
   @override
+  String get orderCancelBuyerDone =>
+      'El pedido de su cliente ya está completo o cerrado, así que este pedido ya no se puede cancelar.';
+
+  @override
   String get orderCancelKeep => 'Conservar el pedido';
 
   @override
@@ -47733,6 +47751,66 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get purchaseEntryWhoPaid => '¿Quién pagó?';
+
+  @override
+  String get purchaseGoodsAgainCame =>
+      'Ya llegaron otros en su lugar, así que esto ya no se puede deshacer.';
+
+  @override
+  String purchaseGoodsAgainClosedLine(String quantity, String item) {
+    return 'Rechazado y cerrado: $quantity de $item';
+  }
+
+  @override
+  String purchaseGoodsAgainCount(String quantity) {
+    return '$quantity llegan de nuevo';
+  }
+
+  @override
+  String purchaseGoodsAgainLinked(String supplier) {
+    return '$supplier indica si estos artículos se envían de nuevo.';
+  }
+
+  @override
+  String get purchaseGoodsAgainMissing =>
+      'Indique qué ocurre con los artículos rechazados.';
+
+  @override
+  String get purchaseGoodsAgainNoHint =>
+      'No quedan abiertos en el pedido. Si se facturaron, el proveedor le debe una factura rectificativa.';
+
+  @override
+  String get purchaseGoodsAgainOpen => 'Al final se envían de nuevo';
+
+  @override
+  String purchaseGoodsAgainOpenLine(String quantity, String item) {
+    return 'Rechazado y enviado de nuevo: $quantity de $item';
+  }
+
+  @override
+  String get purchaseGoodsAgainQuestion =>
+      '¿Qué ocurre con los artículos rechazados?';
+
+  @override
+  String get purchaseGoodsAgainStop => 'Ya no llegan';
+
+  @override
+  String get purchaseGoodsAgainStopConfirm => 'Cerrar el asunto';
+
+  @override
+  String purchaseGoodsAgainStopText(String quantity, String item) {
+    return '$quantity de $item dejan de estar abiertos en el pedido. Si se facturaron, el proveedor le debe una factura rectificativa.';
+  }
+
+  @override
+  String get purchaseGoodsAgainStopTitle => '¿Estos artículos ya no llegan?';
+
+  @override
+  String get purchaseGoodsAgainYes => 'El proveedor los envía de nuevo';
+
+  @override
+  String get purchaseGoodsAgainYesHint =>
+      'La cantidad vuelve a estar abierta en el pedido.';
 
   @override
   String get purchaseLinkInbox => 'Vincular una factura recibida';
@@ -69073,6 +69151,59 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get stockRequiredSupplier => 'Elija un proveedor.';
+
+  @override
+  String stockReversalAgainAccepted(String quantity, String unit) {
+    return 'Su cliente aceptó el resto: como máximo se vuelven a enviar $quantity $unit. Si recoge más, hágalo en una devolución aparte con «El asunto queda cerrado».';
+  }
+
+  @override
+  String get stockReversalAgainAllAccepted =>
+      'Su cliente aceptó estos artículos. No se envían de nuevo: el asunto queda cerrado. Abónelos con una factura rectificativa si se facturaron.';
+
+  @override
+  String get stockReversalAgainClosed =>
+      'Ya no se entrega nada en este pedido: su resto está cerrado o se anuló. Elija «El asunto queda cerrado».';
+
+  @override
+  String get stockReversalAgainEntryYes => 'Se envían de nuevo';
+
+  @override
+  String get stockReversalAgainMissing =>
+      'Indique qué ocurre con estos artículos.';
+
+  @override
+  String get stockReversalAgainNo => 'El asunto queda cerrado';
+
+  @override
+  String get stockReversalAgainNoDelivery =>
+      'Estos artículos no salieron con una entrega de un pedido, así que no se pueden enviar de nuevo. Elija «El asunto queda cerrado».';
+
+  @override
+  String get stockReversalAgainNoHint =>
+      'No vuelven a estar abiertos en el pedido. Abónelos con una factura rectificativa si se facturaron.';
+
+  @override
+  String get stockReversalAgainNotCorrected =>
+      'El pedido de estos artículos está cerrado o anulado: esta devolución ya no se puede corregir.';
+
+  @override
+  String get stockReversalAgainQuestion => '¿Qué ocurre con estos artículos?';
+
+  @override
+  String get stockReversalAgainWhole =>
+      'El pedido nombra las piezas de esta línea: solo se puede enviar de nuevo la línea entera, no una parte.';
+
+  @override
+  String get stockReversalAgainWholeAccepted =>
+      'Esta línea solo se entrega entera y al menos una parte se aceptó: no se puede enviar de nuevo.';
+
+  @override
+  String get stockReversalAgainYes => 'Se envían de nuevo';
+
+  @override
+  String get stockReversalAgainYesHint =>
+      'La cantidad vuelve a estar abierta en el pedido. No hace falta ninguna factura rectificativa.';
 
   @override
   String get stockReversalBackTo => 'Las mercancías vuelven a';

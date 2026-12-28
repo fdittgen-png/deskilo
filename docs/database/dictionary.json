@@ -3,14 +3,14 @@
         "counts": {
             "enums": 0,
             "views": 0,
-            "tables": 502,
-            "columns": 8120,
+            "tables": 503,
+            "columns": 8131,
             "domains": 0,
             "partitions": 0,
-            "foreignKeys": 1398
+            "foreignKeys": 1400
         },
         "source": "PostgreSQL catalogues (pg_class, pg_attribute, pg_constraint, pg_index, pg_inherits, pg_type) of the migration replay",
-        "checksum": "926e8a8eff3b829c56979e561e2e6b8d7d35f7f6b64cc973fcb89e51fb26b4ff",
+        "checksum": "c5cc6586d0b5a6ea53f6c570e0f834dcdf533e1c7a452fd00d376ace7b6bfe87",
         "excluded": [
             "pg_catalog",
             "information_schema",
@@ -19,7 +19,7 @@
             "managed platform schemas (auth, storage, realtime, ...): version-qualified, not application migrations",
             "row values, function bodies, view definitions"
         ],
-        "schemaMarker": 1481,
+        "schemaMarker": 1485,
         "postgresMajor": 17,
         "applicationSchema": "public"
     },
@@ -29641,7 +29641,7 @@
                     "inherited": false,
                     "validated": true,
                     "deferrable": false,
-                    "definition": "CHECK (((transfer_kind IS NULL) OR (transfer_kind = ANY (ARRAY['refund'::text, 'paid_in'::text, 'paid_out'::text, 'invoice_payment'::text]))))"
+                    "definition": "CHECK (((transfer_kind IS NULL) OR (transfer_kind = ANY (ARRAY['refund'::text, 'paid_in'::text, 'paid_out'::text, 'invoice_payment'::text, 'invoice_payment_reversal'::text]))))"
                 },
                 {
                     "name": "counter_tse_transactions_tss_serial_number_check",
@@ -123191,6 +123191,202 @@
                     "definition": "FOREIGN KEY (workspace_id, parent_id) REFERENCES stock_locations(workspace_id, id)",
                     "references": {
                         "table": "stock_locations",
+                        "schema": "public",
+                        "columns": [
+                            "workspace_id",
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
+                },
+                {
+                    "name": "system_columns_order",
+                    "type": "check",
+                    "columns": [
+                        "modified_datetime",
+                        "created_datetime"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((modified_datetime >= created_datetime))"
+                },
+                {
+                    "name": "system_company_present",
+                    "type": "check",
+                    "columns": [
+                        "company_id"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((company_id IS NOT NULL))"
+                }
+            ]
+        },
+        {
+            "kind": "table",
+            "name": "stock_lot_vat_changes",
+            "schema": "public",
+            "columns": [
+                {
+                    "name": "id",
+                    "type": "uuid",
+                    "default": "gen_random_uuid()",
+                    "notNull": true,
+                    "position": 1
+                },
+                {
+                    "name": "workspace_id",
+                    "type": "uuid",
+                    "notNull": true,
+                    "position": 2
+                },
+                {
+                    "name": "lot_id",
+                    "type": "uuid",
+                    "notNull": true,
+                    "position": 3
+                },
+                {
+                    "name": "counts_from",
+                    "type": "date",
+                    "notNull": true,
+                    "position": 4
+                },
+                {
+                    "name": "amount_minor",
+                    "type": "bigint",
+                    "notNull": true,
+                    "position": 5
+                },
+                {
+                    "name": "created_datetime",
+                    "type": "timestamp with time zone",
+                    "default": "now()",
+                    "notNull": true,
+                    "position": 6
+                },
+                {
+                    "name": "modified_datetime",
+                    "type": "timestamp with time zone",
+                    "default": "now()",
+                    "notNull": true,
+                    "position": 7
+                },
+                {
+                    "name": "company_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 8
+                },
+                {
+                    "name": "site_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 9
+                },
+                {
+                    "name": "created_by_user",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 10
+                },
+                {
+                    "name": "modified_by_user",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 11
+                }
+            ],
+            "comment": "The VAT in stock_lots.total_cost_minor that the business cannot deduct: what was added or taken out, and from which day it counts. The sum of a lot is the VAT in its cost now. A lot put away at the price of its order has a row, of 0 while no VAT is known; a lot without a row (a cost somebody typed, goods from before this table) is never changed.",
+            "indexes": [
+                {
+                    "name": "stock_lot_vat_changes_lot_id_counts_from_key",
+                    "valid": true,
+                    "unique": true,
+                    "primary": false,
+                    "definition": "CREATE UNIQUE INDEX stock_lot_vat_changes_lot_id_counts_from_key ON public.stock_lot_vat_changes USING btree (lot_id, counts_from)"
+                },
+                {
+                    "name": "stock_lot_vat_changes_pkey",
+                    "valid": true,
+                    "unique": true,
+                    "primary": true,
+                    "definition": "CREATE UNIQUE INDEX stock_lot_vat_changes_pkey ON public.stock_lot_vat_changes USING btree (id)"
+                },
+                {
+                    "name": "stock_lot_vat_changes_workspace",
+                    "valid": true,
+                    "unique": false,
+                    "primary": false,
+                    "definition": "CREATE INDEX stock_lot_vat_changes_workspace ON public.stock_lot_vat_changes USING btree (workspace_id)"
+                }
+            ],
+            "constraints": [
+                {
+                    "name": "stock_lot_vat_changes_lot_id_counts_from_key",
+                    "type": "unique",
+                    "columns": [
+                        "lot_id",
+                        "counts_from"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "UNIQUE (lot_id, counts_from)"
+                },
+                {
+                    "name": "stock_lot_vat_changes_pkey",
+                    "type": "primary key",
+                    "columns": [
+                        "id"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "PRIMARY KEY (id)"
+                },
+                {
+                    "name": "stock_lot_vat_changes_workspace_id_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "workspace_id"
+                    ],
+                    "onDelete": "CASCADE",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE",
+                    "references": {
+                        "table": "workspaces",
+                        "schema": "public",
+                        "columns": [
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
+                },
+                {
+                    "name": "stock_lot_vat_changes_workspace_id_lot_id_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "workspace_id",
+                        "lot_id"
+                    ],
+                    "onDelete": "CASCADE",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (workspace_id, lot_id) REFERENCES stock_lots(workspace_id, id) ON DELETE CASCADE",
+                    "references": {
+                        "table": "stock_lots",
                         "schema": "public",
                         "columns": [
                             "workspace_id",

@@ -428,13 +428,37 @@ The buyer reads when the seller ships and what is on its way. Nothing of it wait
 | A delivery is told with its day, its number among the deliveries of this order, the quantity per line of the purchase order, and the carrier and tracking code, also when they are said later. No address, person, note, lot, serial number, warehouse or cost, and no id of the seller's | `interworkspace_deliveries` |
 | A delivered line that belongs to no line of the purchase order, or is counted in another unit, is left out and counted, without its words. Once the buyer agrees to the line, it is told | `interworkspace_tell_shipment` |
 | Goods that came back to the seller, by a return, a correction, a credit note or a void, are said on the delivery (`taken_back`); it stays in the list | `goods_delivery_line_back` |
-| On its way is what was shipped and did not come back, less all that arrived of the line, accepted or rejected, over all receipts, and never below zero. A receipt proposes that, but no more than the line has left | `interworkspace_shipment` in `counterparts_v1` |
+| On its way is what was shipped and did not come back, less all that arrived of the line, accepted or rejected, over all receipts, and never below zero. Refused goods the seller has back are taken off once. A receipt proposes that, but no more than the line has open | `interworkspace_shipment` in `counterparts_v1` |
 | What arrived, the state of the order, stock, bills and postings move only with the buyer's own receipt and bill | `record_purchase_order_receipt_v1` |
 | Nothing is told while the link has ended, the function is off at either side, or one of the two documents is a draft, nor to a purchase order that was cancelled or closed. The seller's command goes through all the same, and the buyer keeps what it was told | `interworkspace_tells` |
 | An order that is joined, amended, sent or switched on again takes what stands then, once | the triggers on `interworkspace_orders`, `purchase_orders` and `workspaces` |
 | The seller reads nothing of what the buyer was told or received | `interworkspace_side` |
 
 pgTAP 1004, 1418, 1419 and 1442 run these rules; `scripts/linked_order_race.sh` runs what two processes do at the same moment.
+
+### Refused goods that are sent again
+
+Goods the customer refused can be sent again on the order they left on, without a second invoice and without a credit note.
+
+| Rule | Where |
+|---|---|
+| Whoever takes sold goods back says whether they are sent again. Without an answer nothing is open again, also for every return entered before the question was asked | `stock_return_v1` (`again` per line), `stock_reversals.goods_again` |
+| It is asked where goods can still leave: they left with a delivery, and the order is neither closed nor cancelled nor its invoice void | `goods_may_go_again`, `may_go_again` in `stock_reversible_v1` |
+| Yes on an order that is closed or cancelled meanwhile is refused, and the goods do not come back by that request | `goods_again_check` (DKQ16 `closed`, `cancelled`) |
+| What a linked buyer accepted is not sent again: goods go again up to what was told as sent less what was accepted. More is refused with the number that may still go again, and nothing moves. Accepted goods that come back are closed and credited | `goods_again_accepted`, `goods_again_room`, `goods_again_check` (DKQ16 `accepted,<number>`), `again_most` in `stock_reversible_v1` |
+| A return answered with yes is not corrected any more once its order is closed or cancelled: the goods would be with the customer, and nobody would invoice them. Any other return is corrected as before | `goods_again_check` (DKQ16), `goods_again_movements` |
+| Delivered is what left less what came back to be sent again. What is left to deliver, late orders, what the order still needs, and what a rest closes at follow from it | `goods_delivered`, `order_goods_left` |
+| A line whose pieces the document names goes again whole or not at all (DKJ04); the delivery names the pieces the customer has | `goods_again_check`, `goods_delivery_tracking` |
+| A credit note over such goods takes them off what is open first, and only then brings goods back. A credit note marked void opens them again | `goods_again_credit`, `invoice_credit_goods_return`, `goods_again_credited` |
+| The invoice stands. The goods it counts are those the customer has; goods that came back and left again count once | `sales_contribution_left` |
+| A linked buyer is told per delivered line how much of what came back is sent again (`again` beside `taken_back`). Its line then has that much open again, never more than it refused, and a complete order is partly received again | `interworkspace_tell_shipment`, `interworkspace_replaced_settle` |
+| What the buyer accepted and refused stays as it was entered. What is open of a purchase line is what was ordered, less accepted and refused, plus the refused goods for which others come | `purchase_order_lines.replaced_quantity`, `purchase_order_arrival_state` |
+| A purchase line that ever arrived, also one refused in full, stays the line it is: it is not taken out and does not become another item, description or unit. Its quantity goes down to what was accepted, and the refused goods for which nothing comes | `change_counterpart_v1`, `interworkspace_line_moves` (DKQ19 `received`) |
+| An order is cancelled when all that left is back to be sent again; what is out, or came back for good, still counts. The buyer of a linked order is then asked to cancel its own. Where the buyer's order is complete or closed it could not follow, and the cancellation is refused | `cancel_customer_order_core` (DKQ03, with `buyer_done`) |
+| A closed or cancelled purchase order stays as it is, and so does one whose seller cancelled, until its buyer answers | `interworkspace_replaced_settle` |
+| The return holds the invoice and the order before it asks, as a delivery and closing the rest do | `goods_again_hold` |
+
+pgTAP 1486 and `three_businesses.sql` run these rules; case G of `scripts/linked_order_race.sh` runs a return beside a delivery and beside a receipt, and its correction beside a cancellation.
 
 ## What is still needed
 

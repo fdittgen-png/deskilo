@@ -399,6 +399,15 @@ abstract interface class PurchaseOrderRepository {
     String requestId,
   );
 
+  /// Says that [quantity] of the refused goods of line [lineNo] comes again: the figure as it is to stand, so zero takes it back.
+  Future<PurchaseOrder> goodsAgain(
+    String workspaceId,
+    String orderId,
+    int lineNo,
+    ExactQuantity quantity,
+    String requestId,
+  );
+
   /// The space's e-mail attempts, the latest first.
   Future<List<PurchaseOrderSend>> fetchSends(String workspaceId);
 

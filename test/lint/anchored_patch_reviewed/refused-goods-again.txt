@@ -1,0 +1,6 @@
+# restates invoice_credit_goods_return (1043, stated whole in 1424) and record_purchase_order_receipt_v1 (0684, stated whole in
+# 1436) from their snapshots (supabase/schema/functions, pg_get_functiondef of the replayed schema), which carry every patch;
+# against them the change is, of the credit note, the goods still to be sent again, and of the receipt, the refused goods for which
+# others come. pgTAP 1486, 921, 1391, 361, 751, 901 and 1004 run both.
+invoice_credit_goods_return@1486
+record_purchase_order_receipt_v1@1486

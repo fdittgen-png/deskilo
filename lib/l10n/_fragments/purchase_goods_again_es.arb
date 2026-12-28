@@ -1,0 +1,17 @@
+{
+  "purchaseGoodsAgainCount": "{quantity} llegan de nuevo",
+  "purchaseGoodsAgainLinked": "{supplier} indica si estos artículos se envían de nuevo.",
+  "purchaseGoodsAgainQuestion": "¿Qué ocurre con los artículos rechazados?",
+  "purchaseGoodsAgainYes": "El proveedor los envía de nuevo",
+  "purchaseGoodsAgainYesHint": "La cantidad vuelve a estar abierta en el pedido.",
+  "purchaseGoodsAgainNoHint": "No quedan abiertos en el pedido. Si se facturaron, el proveedor le debe una factura rectificativa.",
+  "purchaseGoodsAgainMissing": "Indique qué ocurre con los artículos rechazados.",
+  "purchaseGoodsAgainOpen": "Al final se envían de nuevo",
+  "purchaseGoodsAgainStop": "Ya no llegan",
+  "purchaseGoodsAgainClosedLine": "Rechazado y cerrado: {quantity} de {item}",
+  "purchaseGoodsAgainOpenLine": "Rechazado y enviado de nuevo: {quantity} de {item}",
+  "purchaseGoodsAgainStopTitle": "¿Estos artículos ya no llegan?",
+  "purchaseGoodsAgainStopText": "{quantity} de {item} dejan de estar abiertos en el pedido. Si se facturaron, el proveedor le debe una factura rectificativa.",
+  "purchaseGoodsAgainStopConfirm": "Cerrar el asunto",
+  "purchaseGoodsAgainCame": "Ya llegaron otros en su lugar, así que esto ya no se puede deshacer."
+}

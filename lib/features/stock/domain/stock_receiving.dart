@@ -191,7 +191,7 @@ typedef PutAwayResult = ({String receiptId, bool replayed, List<ReceiptAllocatio
 typedef DeliveredLine = ({int lineNo, String quantity});
 
 /// #4968 -- goods of an order line refused at the door, and why.
-typedef RejectedLine = ({int lineNo, String quantity, String reason});
+typedef RejectedLine = ({int lineNo, String quantity, String reason, bool? again});
 
 /// A delivery to record: the order at the revision read, the day, the lines.
 class DeliveryDraft {
@@ -232,6 +232,7 @@ class DeliveryDraft {
           for (final r in rejected.where((r) => r.lineNo == no)) ...{
             'rejected_quantity': r.quantity,
             'rejection_reason': r.reason.trim(),
+            'again': ?r.again,
           },
         },
     ];

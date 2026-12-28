@@ -1,0 +1,15 @@
+-- SPDX-License-Identifier: AGPL-3.0-or-later
+-- Written by scripts/function_snapshot.py from pg_get_functiondef: never edited by hand (#4397).
+CREATE OR REPLACE FUNCTION public.goods_may_go_again(p_workspace_id uuid, p_movement_id uuid)
+ RETURNS boolean
+ LANGUAGE sql
+ STABLE SECURITY DEFINER
+ SET search_path TO ''
+AS $function$
+  select public.feature_effective(p_workspace_id, 'goodsDelivery') is true and exists (
+    select 1 from public.goods_delivery_movements gm
+      join public.goods_delivery_lines gl on gl.workspace_id = gm.workspace_id and gl.id = gm.delivery_line_id
+      join public.goods_deliveries d on d.workspace_id = gl.workspace_id and d.id = gl.delivery_id
+     where gm.workspace_id = p_workspace_id and gm.movement_id = p_movement_id
+       and public.goods_again_closed(d.workspace_id, d.source_kind, d.source_id) is null);
+$function$

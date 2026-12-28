@@ -1196,6 +1196,8 @@ defined,public.stock_handling_units,workspace_id parent_unit_id,public.stock_han
 defined,public.stock_locations,kind,public.stock_location_kinds,key,stock_locations_kind_fkey,NO ACTION,NO ACTION,true
 defined,public.stock_locations,workspace_id,public.workspaces,id,stock_locations_workspace_id_fkey,CASCADE,NO ACTION,true
 defined,public.stock_locations,workspace_id parent_id,public.stock_locations,workspace_id id,stock_locations_workspace_id_parent_id_fkey,NO ACTION,NO ACTION,true
+defined,public.stock_lot_vat_changes,workspace_id,public.workspaces,id,stock_lot_vat_changes_workspace_id_fkey,CASCADE,NO ACTION,true
+defined,public.stock_lot_vat_changes,workspace_id lot_id,public.stock_lots,workspace_id id,stock_lot_vat_changes_workspace_id_lot_id_fkey,CASCADE,NO ACTION,true
 defined,public.stock_lots,item_id variant_id,public.item_variants,item_id id,stock_lots_variant_fkey,NO ACTION,NO ACTION,true
 defined,public.stock_lots,receipt_line_id,public.purchase_order_receipt_lines,id,stock_lots_receipt_line_id_fkey,SET NULL,NO ACTION,true
 defined,public.stock_lots,workspace_id,public.workspaces,id,stock_lots_workspace_id_fkey,CASCADE,NO ACTION,true

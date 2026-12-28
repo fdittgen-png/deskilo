@@ -25,6 +25,8 @@ declare
   v_left numeric;
   v_take numeric;
   v_units jsonb;
+  v_goods jsonb;
+  v_told boolean := false;
   k record;
 begin
   select * into v_credit from public.invoices where id = p_credit_id and workspace_id = p_workspace_id;
@@ -52,6 +54,9 @@ begin
      where ci.workspace_id = p_workspace_id and ci.credit_of_invoice_id = p_invoice_id and ci.voided_at is null
        and ci.credit_goods ->> 'to' is distinct from 'customer'
        and cl #>> '{commercial,credits_line_id}' = v_line;
+    -- goods that came back to go again: the ones still open are taken off the order first, for they are at nobody's place but ours
+    v_goods := public.goods_again_credit(p_workspace_id, p_invoice_id, p_credit_id, v_line, v_qty, v_credited);
+    v_told := v_told or (v_goods ->> 'credited')::numeric > 0;
     -- each component of the line comes back by the same share: a plain item is its own only one
     for k in
       select x.item_id, x.variant_id, bool_or(x.composition_id is not null) as composed
@@ -68,6 +73,11 @@ begin
      where x.workspace_id = p_workspace_id and x.id in (select sm.movement_id from public.invoice_sale_movements(p_workspace_id, p_invoice_id) sm
                  where sm.invoice_line_id::text = v_line)
        and x.item_id = k.item_id and x.variant_id is not distinct from k.variant_id;
+    if (v_goods ->> 'again')::numeric > 0 then
+      -- goods that came back and were sent again count on neither side: neither as sold twice nor as brought back
+      v_reversed := round(v_reversed - v_sold * (v_goods ->> 'again')::numeric / (v_goods ->> 'gone')::numeric, 6);
+      v_sold := round(v_sold * (v_goods ->> 'due')::numeric / (v_goods ->> 'gone')::numeric, 6);
+    end if;
     v_left := least(v_sold, case when k.composed then round(v_sold * v_credited / v_qty, 6) else v_sold * v_credited / v_qty end) - v_reversed;
     continue when v_left <= 0;
     for m in
@@ -107,6 +117,9 @@ begin
     end loop;
     end loop;
   end loop;
+  if v_told then
+    perform public.interworkspace_tell_source(p_workspace_id, 'invoice', p_invoice_id);
+  end if;
   if v_no = 0 then
     return 0;
   end if;
