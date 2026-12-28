@@ -65,6 +65,7 @@ final Map<String, _Row> _inventory = {
     'read for the whole business and no route',
   ),
   'M11': _in('openClassPlaces'),
+  'M12': _in('goodsProofs'),
   // Stock.
   'S1': _in('stockLow'),
   'S2': _in('stockCounts'),

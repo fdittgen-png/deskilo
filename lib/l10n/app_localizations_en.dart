@@ -2291,6 +2291,21 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String attentionGoodsProofs(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Complete the transport papers of $count invoices',
+      one: 'Complete the transport papers of $count invoice',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get attentionGoodsProofsUnread =>
+      'The invoices without all transport papers could not be read';
+
+  @override
   String attentionInvoiceRentals(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -25603,6 +25618,214 @@ class AppLocalizationsEn extends AppLocalizations {
   String goodsLineWhole(String source) {
     return 'delivered whole ($source)';
   }
+
+  @override
+  String get goodsProofAdd => 'Add a paper';
+
+  @override
+  String goodsProofBy(String day) {
+    return 'To have by $day';
+  }
+
+  @override
+  String get goodsProofClosed =>
+      'This invoice is cancelled or credited in full. No papers are needed.';
+
+  @override
+  String get goodsProofCompanyHint => 'Name the company, not a person.';
+
+  @override
+  String get goodsProofComplete => 'Nothing is missing.';
+
+  @override
+  String get goodsProofCountry => 'Country the goods went to';
+
+  @override
+  String get goodsProofDay => 'Date of the paper';
+
+  @override
+  String goodsProofDelivered(String day) {
+    return 'Delivered on $day';
+  }
+
+  @override
+  String get goodsProofGapExit =>
+      'Missing: the electronic exit certificate, or another paper your authority accepts.';
+
+  @override
+  String get goodsProofGapSecond =>
+      'Missing: a second paper from another issuer.';
+
+  @override
+  String get goodsProofGapStatement =>
+      'Missing: the customer’s written statement, because the customer sends the goods or ordered the carrier.';
+
+  @override
+  String get goodsProofGapTwo =>
+      'Missing: two papers from two different issuers.';
+
+  @override
+  String get goodsProofGapUnknown =>
+      'Something else is missing. A newer version of the app shows what.';
+
+  @override
+  String get goodsProofIssuer => 'Issued by';
+
+  @override
+  String get goodsProofKeep =>
+      'Keep the paper itself with your business’s records: only what it says is written down here.';
+
+  @override
+  String get goodsProofKind => 'Kind of paper';
+
+  @override
+  String get goodsProofKindArrival => 'Customer’s confirmation of arrival';
+
+  @override
+  String get goodsProofKindAuthority => 'Paper of an authority';
+
+  @override
+  String get goodsProofKindCarrierInvoice => 'Carrier’s invoice';
+
+  @override
+  String get goodsProofKindExit => 'Electronic exit certificate';
+
+  @override
+  String get goodsProofKindInsurance => 'Insurance of the transport';
+
+  @override
+  String get goodsProofKindOther => 'Another paper';
+
+  @override
+  String get goodsProofKindPayment => 'Payment of the transport';
+
+  @override
+  String get goodsProofKindStatement => 'Customer’s written statement';
+
+  @override
+  String get goodsProofKindTransport => 'Transport document';
+
+  @override
+  String get goodsProofKindUnknown =>
+      'A kind of paper that only a newer version of the app knows';
+
+  @override
+  String get goodsProofKindWarehouse => 'Receipt of a warehouse';
+
+  @override
+  String get goodsProofNote => 'Note (optional)';
+
+  @override
+  String get goodsProofOther =>
+      'By recording it, you take the responsibility that your authority accepts this paper.';
+
+  @override
+  String get goodsProofProblemClosed =>
+      'This invoice is cancelled or credited in full and takes no more papers.';
+
+  @override
+  String get goodsProofProblemCountry =>
+      'Choose the country the goods went to.';
+
+  @override
+  String get goodsProofProblemDay =>
+      'Give the day of the paper. It cannot be after today.';
+
+  @override
+  String get goodsProofProblemIssuer =>
+      'Say who issued the paper, in at least 2 letters.';
+
+  @override
+  String get goodsProofProblemKept =>
+      'A recorded paper cannot be changed. Withdraw it and add the right one.';
+
+  @override
+  String get goodsProofProblemKind =>
+      'This kind of paper does not prove this delivery.';
+
+  @override
+  String get goodsProofProblemNoKind => 'Choose the kind of paper.';
+
+  @override
+  String get goodsProofProblemNote =>
+      'The note is too long: 500 characters at most.';
+
+  @override
+  String get goodsProofProblemOther => 'The paper could not be saved.';
+
+  @override
+  String get goodsProofProblemReason =>
+      'Say in a few words why the paper does not count.';
+
+  @override
+  String get goodsProofProblemReference =>
+      'Give the number of the paper, with at most 100 characters.';
+
+  @override
+  String get goodsProofProblemRight =>
+      'You may not record papers here: that needs the right to issue invoices.';
+
+  @override
+  String get goodsProofProblemUnknown =>
+      'This paper is no longer recorded here.';
+
+  @override
+  String get goodsProofProblemWay =>
+      'The goods of this invoice did not go to this country.';
+
+  @override
+  String get goodsProofReason => 'Why does it not count?';
+
+  @override
+  String goodsProofRecordedBy(String name, String day) {
+    return 'Recorded by $name on $day';
+  }
+
+  @override
+  String goodsProofRecordedOn(String day) {
+    return 'Recorded on $day';
+  }
+
+  @override
+  String get goodsProofReference => 'Number of the paper';
+
+  @override
+  String get goodsProofTitle => 'Proof of transport';
+
+  @override
+  String get goodsProofTwo =>
+      'Two papers have to name the same delivery and come from two parties that are independent of seller and buyer.';
+
+  @override
+  String goodsProofWay(String country) {
+    return 'Goods to $country';
+  }
+
+  @override
+  String get goodsProofWithdraw => 'Withdraw';
+
+  @override
+  String get goodsProofWithdrawText =>
+      'It stays readable here with your reason, but no longer counts as a proof.';
+
+  @override
+  String get goodsProofWithdrawTitle => 'Withdraw this paper?';
+
+  @override
+  String goodsProofWithdrawnBy(String name, String day, String reason) {
+    return 'Withdrawn by $name on $day: $reason';
+  }
+
+  @override
+  String goodsProofWithdrawnOn(String day, String reason) {
+    return 'Withdrawn on $day: $reason';
+  }
+
+  @override
+  String get goodsProofsWaitingNone => 'No invoice lacks transport papers.';
+
+  @override
+  String get goodsProofsWaitingTitle => 'Invoices without all transport papers';
 
   @override
   String get goodsToDeliverTitle => 'To deliver';

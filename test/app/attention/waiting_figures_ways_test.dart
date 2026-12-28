@@ -125,6 +125,9 @@ Map<String, Object?> _rows(int n) {
           'created_at': '2026-12-0${10 - i}T08:00:00Z',
         },
     ],
+    'goods_proofs_missing_v1': each(n, (i) => {
+      'invoice_id': 'free-$i', 'number': 'F-$i', 'customer': 'Hafen GmbH', 'day': '2026-02-10', 'due': true,
+    }),
     'accounting_connections_v1': [
       for (final (i, status) in [for (var i = 1; i <= n; i++) (i, 'expired'), (8, 'connected'), (9, 'revoked')])
         {
@@ -220,6 +223,7 @@ Map<String, Object?> _figures(int n) {
     'bankLines': {'count': n},
     'vatReturns': {'count': n, 'since': some('2026-12-0${10 - n}T08:00:00+00:00')},
     'accountingConnections': {'count': n},
+    'goodsProofs': {'count': n},
     'rightsRequests': {
       'count': n,
       'since': some('2026-12-0${10 - n}T08:00:00+00:00'),

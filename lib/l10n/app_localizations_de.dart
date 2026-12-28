@@ -2314,6 +2314,21 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String attentionGoodsProofs(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Transportpapiere von $count Rechnungen ergänzen',
+      one: 'Transportpapiere von $count Rechnung ergänzen',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get attentionGoodsProofsUnread =>
+      'Die Rechnungen, denen Transportpapiere fehlen, konnten nicht gelesen werden';
+
+  @override
   String attentionInvoiceRentals(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -25865,6 +25880,217 @@ class AppLocalizationsDe extends AppLocalizations {
   String goodsLineWhole(String source) {
     return 'nur vollständig ($source)';
   }
+
+  @override
+  String get goodsProofAdd => 'Papier hinzufügen';
+
+  @override
+  String goodsProofBy(String day) {
+    return 'Bis $day nötig';
+  }
+
+  @override
+  String get goodsProofClosed =>
+      'Diese Rechnung ist storniert oder vollständig gutgeschrieben. Es sind keine Papiere nötig.';
+
+  @override
+  String get goodsProofCompanyHint => 'Nennen Sie die Firma, keine Person.';
+
+  @override
+  String get goodsProofComplete => 'Es fehlt nichts.';
+
+  @override
+  String get goodsProofCountry => 'Land, in das die Ware ging';
+
+  @override
+  String get goodsProofDay => 'Datum des Papiers';
+
+  @override
+  String goodsProofDelivered(String day) {
+    return 'Geliefert am $day';
+  }
+
+  @override
+  String get goodsProofGapExit =>
+      'Es fehlt: der elektronische Ausgangsvermerk oder ein anderes Papier, das Ihre Behörde anerkennt.';
+
+  @override
+  String get goodsProofGapSecond =>
+      'Es fehlt: ein zweites Papier von einem anderen Aussteller.';
+
+  @override
+  String get goodsProofGapStatement =>
+      'Es fehlt: die schriftliche Erklärung des Kunden, weil der Kunde die Ware versendet oder den Spediteur beauftragt hat.';
+
+  @override
+  String get goodsProofGapTwo =>
+      'Es fehlen: zwei Papiere von zwei verschiedenen Ausstellern.';
+
+  @override
+  String get goodsProofGapUnknown =>
+      'Es fehlt noch etwas. Eine neuere Version der App zeigt, was.';
+
+  @override
+  String get goodsProofIssuer => 'Ausgestellt von';
+
+  @override
+  String get goodsProofKeep =>
+      'Bewahren Sie das Papier selbst in Ihren Unterlagen auf: Hier steht nur, was darauf steht.';
+
+  @override
+  String get goodsProofKind => 'Art des Papiers';
+
+  @override
+  String get goodsProofKindArrival => 'Gelangensbestätigung des Kunden';
+
+  @override
+  String get goodsProofKindAuthority => 'Papier einer Behörde';
+
+  @override
+  String get goodsProofKindCarrierInvoice => 'Rechnung des Spediteurs';
+
+  @override
+  String get goodsProofKindExit => 'Elektronischer Ausgangsvermerk';
+
+  @override
+  String get goodsProofKindInsurance => 'Versicherung des Transports';
+
+  @override
+  String get goodsProofKindOther => 'Ein anderes Papier';
+
+  @override
+  String get goodsProofKindPayment => 'Zahlung des Transports';
+
+  @override
+  String get goodsProofKindStatement => 'Schriftliche Erklärung des Kunden';
+
+  @override
+  String get goodsProofKindTransport => 'Transportpapier';
+
+  @override
+  String get goodsProofKindUnknown =>
+      'Eine Art von Papier, die erst eine neuere Version der App kennt';
+
+  @override
+  String get goodsProofKindWarehouse => 'Bestätigung eines Lagers';
+
+  @override
+  String get goodsProofNote => 'Notiz (freiwillig)';
+
+  @override
+  String get goodsProofOther =>
+      'Mit dem Erfassen übernehmen Sie die Verantwortung, dass Ihre Behörde dieses Papier anerkennt.';
+
+  @override
+  String get goodsProofProblemClosed =>
+      'Diese Rechnung ist storniert oder vollständig gutgeschrieben und nimmt keine Papiere mehr auf.';
+
+  @override
+  String get goodsProofProblemCountry =>
+      'Wählen Sie das Land, in das die Ware ging.';
+
+  @override
+  String get goodsProofProblemDay =>
+      'Geben Sie den Tag des Papiers an. Er darf nicht nach heute liegen.';
+
+  @override
+  String get goodsProofProblemIssuer =>
+      'Geben Sie an, wer das Papier ausgestellt hat, mit mindestens 2 Buchstaben.';
+
+  @override
+  String get goodsProofProblemKept =>
+      'Ein erfasstes Papier kann nicht geändert werden. Ziehen Sie es zurück und fügen Sie das richtige hinzu.';
+
+  @override
+  String get goodsProofProblemKind =>
+      'Diese Art von Papier weist diese Lieferung nicht nach.';
+
+  @override
+  String get goodsProofProblemNoKind => 'Wählen Sie die Art des Papiers.';
+
+  @override
+  String get goodsProofProblemNote =>
+      'Die Notiz ist zu lang: höchstens 500 Zeichen.';
+
+  @override
+  String get goodsProofProblemOther =>
+      'Das Papier konnte nicht gespeichert werden.';
+
+  @override
+  String get goodsProofProblemReason =>
+      'Sagen Sie in wenigen Worten, warum das Papier nicht zählt.';
+
+  @override
+  String get goodsProofProblemReference =>
+      'Geben Sie die Nummer des Papiers an, mit höchstens 100 Zeichen.';
+
+  @override
+  String get goodsProofProblemRight =>
+      'Sie dürfen hier keine Papiere erfassen: Dafür braucht es das Recht, Rechnungen auszustellen.';
+
+  @override
+  String get goodsProofProblemUnknown =>
+      'Dieses Papier ist hier nicht mehr erfasst.';
+
+  @override
+  String get goodsProofProblemWay =>
+      'Die Ware dieser Rechnung ging nicht in dieses Land.';
+
+  @override
+  String get goodsProofReason => 'Warum zählt es nicht?';
+
+  @override
+  String goodsProofRecordedBy(String name, String day) {
+    return 'Erfasst von $name am $day';
+  }
+
+  @override
+  String goodsProofRecordedOn(String day) {
+    return 'Erfasst am $day';
+  }
+
+  @override
+  String get goodsProofReference => 'Nummer des Papiers';
+
+  @override
+  String get goodsProofTitle => 'Nachweis des Transports';
+
+  @override
+  String get goodsProofTwo =>
+      'Zwei Papiere müssen dieselbe Lieferung nennen und von zwei Stellen kommen, die von Verkäufer und Käufer unabhängig sind.';
+
+  @override
+  String goodsProofWay(String country) {
+    return 'Ware nach $country';
+  }
+
+  @override
+  String get goodsProofWithdraw => 'Zurückziehen';
+
+  @override
+  String get goodsProofWithdrawText =>
+      'Es bleibt hier mit Ihrem Grund lesbar, zählt aber nicht mehr als Nachweis.';
+
+  @override
+  String get goodsProofWithdrawTitle => 'Dieses Papier zurückziehen?';
+
+  @override
+  String goodsProofWithdrawnBy(String name, String day, String reason) {
+    return 'Zurückgezogen von $name am $day: $reason';
+  }
+
+  @override
+  String goodsProofWithdrawnOn(String day, String reason) {
+    return 'Zurückgezogen am $day: $reason';
+  }
+
+  @override
+  String get goodsProofsWaitingNone =>
+      'Keiner Rechnung fehlen Transportpapiere.';
+
+  @override
+  String get goodsProofsWaitingTitle =>
+      'Rechnungen, denen Transportpapiere fehlen';
 
   @override
   String get goodsToDeliverTitle => 'Zu liefern';

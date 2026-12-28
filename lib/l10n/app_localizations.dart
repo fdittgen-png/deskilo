@@ -3641,6 +3641,18 @@ abstract class AppLocalizations {
   /// **'{count, plural, one{File 1 VAT return} other{File {count} VAT returns}}'**
   String attentionFileVatReturns(int count);
 
+  /// What needs you: the line for invoices for goods without VAT that lack transport papers
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{Complete the transport papers of {count} invoice} other{Complete the transport papers of {count} invoices}}'**
+  String attentionGoodsProofs(int count);
+
+  /// What needs you: that count could not be read
+  ///
+  /// In en, this message translates to:
+  /// **'The invoices without all transport papers could not be read'**
+  String get attentionGoodsProofsUnread;
+
   /// What needs you: the line for customers whose rentals wait for an invoice
   ///
   /// In en, this message translates to:
@@ -39426,6 +39438,348 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'delivered whole ({source})'**
   String goodsLineWhole(String source);
+
+  /// Button: record a paper
+  ///
+  /// In en, this message translates to:
+  /// **'Add a paper'**
+  String get goodsProofAdd;
+
+  /// Until when the papers are needed; {day} is a formatted date
+  ///
+  /// In en, this message translates to:
+  /// **'To have by {day}'**
+  String goodsProofBy(String day);
+
+  /// Said on a cancelled or fully credited invoice
+  ///
+  /// In en, this message translates to:
+  /// **'This invoice is cancelled or credited in full. No papers are needed.'**
+  String get goodsProofClosed;
+
+  /// Help under the issuer and the note of a paper
+  ///
+  /// In en, this message translates to:
+  /// **'Name the company, not a person.'**
+  String get goodsProofCompanyHint;
+
+  /// The papers of one country are complete
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing is missing.'**
+  String get goodsProofComplete;
+
+  /// Field of the form for a paper
+  ///
+  /// In en, this message translates to:
+  /// **'Country the goods went to'**
+  String get goodsProofCountry;
+
+  /// Field of the form for a paper
+  ///
+  /// In en, this message translates to:
+  /// **'Date of the paper'**
+  String get goodsProofDay;
+
+  /// The day of the delivery, where no time limit for the papers is known
+  ///
+  /// In en, this message translates to:
+  /// **'Delivered on {day}'**
+  String goodsProofDelivered(String day);
+
+  /// What is missing for an export
+  ///
+  /// In en, this message translates to:
+  /// **'Missing: the electronic exit certificate, or another paper your authority accepts.'**
+  String get goodsProofGapExit;
+
+  /// What is missing: the second of two papers
+  ///
+  /// In en, this message translates to:
+  /// **'Missing: a second paper from another issuer.'**
+  String get goodsProofGapSecond;
+
+  /// What is missing: the statement of the customer
+  ///
+  /// In en, this message translates to:
+  /// **'Missing: the customer’s written statement, because the customer sends the goods or ordered the carrier.'**
+  String get goodsProofGapStatement;
+
+  /// What is missing: both papers of a delivery inside the Union
+  ///
+  /// In en, this message translates to:
+  /// **'Missing: two papers from two different issuers.'**
+  String get goodsProofGapTwo;
+
+  /// What is missing, by a word this version of the app does not know
+  ///
+  /// In en, this message translates to:
+  /// **'Something else is missing. A newer version of the app shows what.'**
+  String get goodsProofGapUnknown;
+
+  /// Field of the form for a paper: who issued it
+  ///
+  /// In en, this message translates to:
+  /// **'Issued by'**
+  String get goodsProofIssuer;
+
+  /// Said in the form: no file is stored
+  ///
+  /// In en, this message translates to:
+  /// **'Keep the paper itself with your business’s records: only what it says is written down here.'**
+  String get goodsProofKeep;
+
+  /// Field of the form for a paper
+  ///
+  /// In en, this message translates to:
+  /// **'Kind of paper'**
+  String get goodsProofKind;
+
+  /// A kind of paper
+  ///
+  /// In en, this message translates to:
+  /// **'Customer’s confirmation of arrival'**
+  String get goodsProofKindArrival;
+
+  /// A kind of paper
+  ///
+  /// In en, this message translates to:
+  /// **'Paper of an authority'**
+  String get goodsProofKindAuthority;
+
+  /// A kind of paper
+  ///
+  /// In en, this message translates to:
+  /// **'Carrier’s invoice'**
+  String get goodsProofKindCarrierInvoice;
+
+  /// A kind of paper
+  ///
+  /// In en, this message translates to:
+  /// **'Electronic exit certificate'**
+  String get goodsProofKindExit;
+
+  /// A kind of paper
+  ///
+  /// In en, this message translates to:
+  /// **'Insurance of the transport'**
+  String get goodsProofKindInsurance;
+
+  /// A kind of paper: one a person takes the responsibility for
+  ///
+  /// In en, this message translates to:
+  /// **'Another paper'**
+  String get goodsProofKindOther;
+
+  /// A kind of paper
+  ///
+  /// In en, this message translates to:
+  /// **'Payment of the transport'**
+  String get goodsProofKindPayment;
+
+  /// A kind of paper
+  ///
+  /// In en, this message translates to:
+  /// **'Customer’s written statement'**
+  String get goodsProofKindStatement;
+
+  /// A kind of paper
+  ///
+  /// In en, this message translates to:
+  /// **'Transport document'**
+  String get goodsProofKindTransport;
+
+  /// A kind of paper this version of the app has no word for
+  ///
+  /// In en, this message translates to:
+  /// **'A kind of paper that only a newer version of the app knows'**
+  String get goodsProofKindUnknown;
+
+  /// A kind of paper
+  ///
+  /// In en, this message translates to:
+  /// **'Receipt of a warehouse'**
+  String get goodsProofKindWarehouse;
+
+  /// Field of the form for a paper
+  ///
+  /// In en, this message translates to:
+  /// **'Note (optional)'**
+  String get goodsProofNote;
+
+  /// Said in the form when the kind is another paper
+  ///
+  /// In en, this message translates to:
+  /// **'By recording it, you take the responsibility that your authority accepts this paper.'**
+  String get goodsProofOther;
+
+  /// Why a paper was not taken
+  ///
+  /// In en, this message translates to:
+  /// **'This invoice is cancelled or credited in full and takes no more papers.'**
+  String get goodsProofProblemClosed;
+
+  /// Said when no country is chosen
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the country the goods went to.'**
+  String get goodsProofProblemCountry;
+
+  /// Why a paper was not taken
+  ///
+  /// In en, this message translates to:
+  /// **'Give the day of the paper. It cannot be after today.'**
+  String get goodsProofProblemDay;
+
+  /// Why a paper was not taken
+  ///
+  /// In en, this message translates to:
+  /// **'Say who issued the paper, in at least 2 letters.'**
+  String get goodsProofProblemIssuer;
+
+  /// Why a recorded paper does not change
+  ///
+  /// In en, this message translates to:
+  /// **'A recorded paper cannot be changed. Withdraw it and add the right one.'**
+  String get goodsProofProblemKept;
+
+  /// Why a paper was not taken
+  ///
+  /// In en, this message translates to:
+  /// **'This kind of paper does not prove this delivery.'**
+  String get goodsProofProblemKind;
+
+  /// Said when no kind is chosen
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the kind of paper.'**
+  String get goodsProofProblemNoKind;
+
+  /// Why a paper was not taken
+  ///
+  /// In en, this message translates to:
+  /// **'The note is too long: 500 characters at most.'**
+  String get goodsProofProblemNote;
+
+  /// A paper was not saved and the reason is not known
+  ///
+  /// In en, this message translates to:
+  /// **'The paper could not be saved.'**
+  String get goodsProofProblemOther;
+
+  /// Why a paper was not taken back
+  ///
+  /// In en, this message translates to:
+  /// **'Say in a few words why the paper does not count.'**
+  String get goodsProofProblemReason;
+
+  /// Why a paper was not taken
+  ///
+  /// In en, this message translates to:
+  /// **'Give the number of the paper, with at most 100 characters.'**
+  String get goodsProofProblemReference;
+
+  /// Why a paper was not taken
+  ///
+  /// In en, this message translates to:
+  /// **'You may not record papers here: that needs the right to issue invoices.'**
+  String get goodsProofProblemRight;
+
+  /// Why a paper was not taken back
+  ///
+  /// In en, this message translates to:
+  /// **'This paper is no longer recorded here.'**
+  String get goodsProofProblemUnknown;
+
+  /// Why a paper was not taken
+  ///
+  /// In en, this message translates to:
+  /// **'The goods of this invoice did not go to this country.'**
+  String get goodsProofProblemWay;
+
+  /// Field: the reason for taking a paper back
+  ///
+  /// In en, this message translates to:
+  /// **'Why does it not count?'**
+  String get goodsProofReason;
+
+  /// Who recorded a paper and when
+  ///
+  /// In en, this message translates to:
+  /// **'Recorded by {name} on {day}'**
+  String goodsProofRecordedBy(String name, String day);
+
+  /// When a paper was recorded, where the name is not known
+  ///
+  /// In en, this message translates to:
+  /// **'Recorded on {day}'**
+  String goodsProofRecordedOn(String day);
+
+  /// Field of the form for a paper
+  ///
+  /// In en, this message translates to:
+  /// **'Number of the paper'**
+  String get goodsProofReference;
+
+  /// Heading of the papers that prove goods without VAT left the country
+  ///
+  /// In en, this message translates to:
+  /// **'Proof of transport'**
+  String get goodsProofTitle;
+
+  /// Said in the form for goods sold inside the Union
+  ///
+  /// In en, this message translates to:
+  /// **'Two papers have to name the same delivery and come from two parties that are independent of seller and buyer.'**
+  String get goodsProofTwo;
+
+  /// Heading of one country the goods went to
+  ///
+  /// In en, this message translates to:
+  /// **'Goods to {country}'**
+  String goodsProofWay(String country);
+
+  /// Button: take a paper back
+  ///
+  /// In en, this message translates to:
+  /// **'Withdraw'**
+  String get goodsProofWithdraw;
+
+  /// What taking a paper back does
+  ///
+  /// In en, this message translates to:
+  /// **'It stays readable here with your reason, but no longer counts as a proof.'**
+  String get goodsProofWithdrawText;
+
+  /// Heading of the question before a paper is taken back
+  ///
+  /// In en, this message translates to:
+  /// **'Withdraw this paper?'**
+  String get goodsProofWithdrawTitle;
+
+  /// Who took a paper back, when and why
+  ///
+  /// In en, this message translates to:
+  /// **'Withdrawn by {name} on {day}: {reason}'**
+  String goodsProofWithdrawnBy(String name, String day, String reason);
+
+  /// When a paper was taken back and why, where the name is not known
+  ///
+  /// In en, this message translates to:
+  /// **'Withdrawn on {day}: {reason}'**
+  String goodsProofWithdrawnOn(String day, String reason);
+
+  /// Shown when the list of the invoices concerned is empty
+  ///
+  /// In en, this message translates to:
+  /// **'No invoice lacks transport papers.'**
+  String get goodsProofsWaitingNone;
+
+  /// Title of the page that lists the invoices concerned
+  ///
+  /// In en, this message translates to:
+  /// **'Invoices without all transport papers'**
+  String get goodsProofsWaitingTitle;
 
   /// #4561 the goods delivery of an invoice or a quote
   ///

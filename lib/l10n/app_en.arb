@@ -3088,6 +3088,19 @@
       }
     }
   },
+  "attentionGoodsProofs": "{count, plural, one{Complete the transport papers of {count} invoice} other{Complete the transport papers of {count} invoices}}",
+  "@attentionGoodsProofs": {
+    "description": "What needs you: the line for invoices for goods without VAT that lack transport papers",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "attentionGoodsProofsUnread": "The invoices without all transport papers could not be read",
+  "@attentionGoodsProofsUnread": {
+    "description": "What needs you: that count could not be read"
+  },
   "attentionInvoiceRentals": "{count, plural, one{Invoice the rentals of {count} customer} other{Invoice the rentals of {count} customers}}",
   "@attentionInvoiceRentals": {
     "description": "What needs you: the line for customers whose rentals wait for an invoice",
@@ -34363,6 +34376,281 @@
         "type": "String"
       }
     }
+  },
+  "goodsProofAdd": "Add a paper",
+  "@goodsProofAdd": {
+    "description": "Button: record a paper"
+  },
+  "goodsProofBy": "To have by {day}",
+  "@goodsProofBy": {
+    "description": "Until when the papers are needed; {day} is a formatted date",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "goodsProofClosed": "This invoice is cancelled or credited in full. No papers are needed.",
+  "@goodsProofClosed": {
+    "description": "Said on a cancelled or fully credited invoice"
+  },
+  "goodsProofCompanyHint": "Name the company, not a person.",
+  "@goodsProofCompanyHint": {
+    "description": "Help under the issuer and the note of a paper"
+  },
+  "goodsProofComplete": "Nothing is missing.",
+  "@goodsProofComplete": {
+    "description": "The papers of one country are complete"
+  },
+  "goodsProofCountry": "Country the goods went to",
+  "@goodsProofCountry": {
+    "description": "Field of the form for a paper"
+  },
+  "goodsProofDay": "Date of the paper",
+  "@goodsProofDay": {
+    "description": "Field of the form for a paper"
+  },
+  "goodsProofDelivered": "Delivered on {day}",
+  "@goodsProofDelivered": {
+    "description": "The day of the delivery, where no time limit for the papers is known",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "goodsProofGapExit": "Missing: the electronic exit certificate, or another paper your authority accepts.",
+  "@goodsProofGapExit": {
+    "description": "What is missing for an export"
+  },
+  "goodsProofGapSecond": "Missing: a second paper from another issuer.",
+  "@goodsProofGapSecond": {
+    "description": "What is missing: the second of two papers"
+  },
+  "goodsProofGapStatement": "Missing: the customer’s written statement, because the customer sends the goods or ordered the carrier.",
+  "@goodsProofGapStatement": {
+    "description": "What is missing: the statement of the customer"
+  },
+  "goodsProofGapTwo": "Missing: two papers from two different issuers.",
+  "@goodsProofGapTwo": {
+    "description": "What is missing: both papers of a delivery inside the Union"
+  },
+  "goodsProofGapUnknown": "Something else is missing. A newer version of the app shows what.",
+  "@goodsProofGapUnknown": {
+    "description": "What is missing, by a word this version of the app does not know"
+  },
+  "goodsProofIssuer": "Issued by",
+  "@goodsProofIssuer": {
+    "description": "Field of the form for a paper: who issued it"
+  },
+  "goodsProofKeep": "Keep the paper itself with your business’s records: only what it says is written down here.",
+  "@goodsProofKeep": {
+    "description": "Said in the form: no file is stored"
+  },
+  "goodsProofKind": "Kind of paper",
+  "@goodsProofKind": {
+    "description": "Field of the form for a paper"
+  },
+  "goodsProofKindArrival": "Customer’s confirmation of arrival",
+  "@goodsProofKindArrival": {
+    "description": "A kind of paper"
+  },
+  "goodsProofKindAuthority": "Paper of an authority",
+  "@goodsProofKindAuthority": {
+    "description": "A kind of paper"
+  },
+  "goodsProofKindCarrierInvoice": "Carrier’s invoice",
+  "@goodsProofKindCarrierInvoice": {
+    "description": "A kind of paper"
+  },
+  "goodsProofKindExit": "Electronic exit certificate",
+  "@goodsProofKindExit": {
+    "description": "A kind of paper"
+  },
+  "goodsProofKindInsurance": "Insurance of the transport",
+  "@goodsProofKindInsurance": {
+    "description": "A kind of paper"
+  },
+  "goodsProofKindOther": "Another paper",
+  "@goodsProofKindOther": {
+    "description": "A kind of paper: one a person takes the responsibility for"
+  },
+  "goodsProofKindPayment": "Payment of the transport",
+  "@goodsProofKindPayment": {
+    "description": "A kind of paper"
+  },
+  "goodsProofKindStatement": "Customer’s written statement",
+  "@goodsProofKindStatement": {
+    "description": "A kind of paper"
+  },
+  "goodsProofKindTransport": "Transport document",
+  "@goodsProofKindTransport": {
+    "description": "A kind of paper"
+  },
+  "goodsProofKindUnknown": "A kind of paper that only a newer version of the app knows",
+  "@goodsProofKindUnknown": {
+    "description": "A kind of paper this version of the app has no word for"
+  },
+  "goodsProofKindWarehouse": "Receipt of a warehouse",
+  "@goodsProofKindWarehouse": {
+    "description": "A kind of paper"
+  },
+  "goodsProofNote": "Note (optional)",
+  "@goodsProofNote": {
+    "description": "Field of the form for a paper"
+  },
+  "goodsProofOther": "By recording it, you take the responsibility that your authority accepts this paper.",
+  "@goodsProofOther": {
+    "description": "Said in the form when the kind is another paper"
+  },
+  "goodsProofProblemClosed": "This invoice is cancelled or credited in full and takes no more papers.",
+  "@goodsProofProblemClosed": {
+    "description": "Why a paper was not taken"
+  },
+  "goodsProofProblemCountry": "Choose the country the goods went to.",
+  "@goodsProofProblemCountry": {
+    "description": "Said when no country is chosen"
+  },
+  "goodsProofProblemDay": "Give the day of the paper. It cannot be after today.",
+  "@goodsProofProblemDay": {
+    "description": "Why a paper was not taken"
+  },
+  "goodsProofProblemIssuer": "Say who issued the paper, in at least 2 letters.",
+  "@goodsProofProblemIssuer": {
+    "description": "Why a paper was not taken"
+  },
+  "goodsProofProblemKept": "A recorded paper cannot be changed. Withdraw it and add the right one.",
+  "@goodsProofProblemKept": {
+    "description": "Why a recorded paper does not change"
+  },
+  "goodsProofProblemKind": "This kind of paper does not prove this delivery.",
+  "@goodsProofProblemKind": {
+    "description": "Why a paper was not taken"
+  },
+  "goodsProofProblemNoKind": "Choose the kind of paper.",
+  "@goodsProofProblemNoKind": {
+    "description": "Said when no kind is chosen"
+  },
+  "goodsProofProblemNote": "The note is too long: 500 characters at most.",
+  "@goodsProofProblemNote": {
+    "description": "Why a paper was not taken"
+  },
+  "goodsProofProblemOther": "The paper could not be saved.",
+  "@goodsProofProblemOther": {
+    "description": "A paper was not saved and the reason is not known"
+  },
+  "goodsProofProblemReason": "Say in a few words why the paper does not count.",
+  "@goodsProofProblemReason": {
+    "description": "Why a paper was not taken back"
+  },
+  "goodsProofProblemReference": "Give the number of the paper, with at most 100 characters.",
+  "@goodsProofProblemReference": {
+    "description": "Why a paper was not taken"
+  },
+  "goodsProofProblemRight": "You may not record papers here: that needs the right to issue invoices.",
+  "@goodsProofProblemRight": {
+    "description": "Why a paper was not taken"
+  },
+  "goodsProofProblemUnknown": "This paper is no longer recorded here.",
+  "@goodsProofProblemUnknown": {
+    "description": "Why a paper was not taken back"
+  },
+  "goodsProofProblemWay": "The goods of this invoice did not go to this country.",
+  "@goodsProofProblemWay": {
+    "description": "Why a paper was not taken"
+  },
+  "goodsProofReason": "Why does it not count?",
+  "@goodsProofReason": {
+    "description": "Field: the reason for taking a paper back"
+  },
+  "goodsProofRecordedBy": "Recorded by {name} on {day}",
+  "@goodsProofRecordedBy": {
+    "description": "Who recorded a paper and when",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "goodsProofRecordedOn": "Recorded on {day}",
+  "@goodsProofRecordedOn": {
+    "description": "When a paper was recorded, where the name is not known",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "goodsProofReference": "Number of the paper",
+  "@goodsProofReference": {
+    "description": "Field of the form for a paper"
+  },
+  "goodsProofTitle": "Proof of transport",
+  "@goodsProofTitle": {
+    "description": "Heading of the papers that prove goods without VAT left the country"
+  },
+  "goodsProofTwo": "Two papers have to name the same delivery and come from two parties that are independent of seller and buyer.",
+  "@goodsProofTwo": {
+    "description": "Said in the form for goods sold inside the Union"
+  },
+  "goodsProofWay": "Goods to {country}",
+  "@goodsProofWay": {
+    "description": "Heading of one country the goods went to",
+    "placeholders": {
+      "country": {
+        "type": "String"
+      }
+    }
+  },
+  "goodsProofWithdraw": "Withdraw",
+  "@goodsProofWithdraw": {
+    "description": "Button: take a paper back"
+  },
+  "goodsProofWithdrawText": "It stays readable here with your reason, but no longer counts as a proof.",
+  "@goodsProofWithdrawText": {
+    "description": "What taking a paper back does"
+  },
+  "goodsProofWithdrawTitle": "Withdraw this paper?",
+  "@goodsProofWithdrawTitle": {
+    "description": "Heading of the question before a paper is taken back"
+  },
+  "goodsProofWithdrawnBy": "Withdrawn by {name} on {day}: {reason}",
+  "@goodsProofWithdrawnBy": {
+    "description": "Who took a paper back, when and why",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "day": {
+        "type": "String"
+      },
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "goodsProofWithdrawnOn": "Withdrawn on {day}: {reason}",
+  "@goodsProofWithdrawnOn": {
+    "description": "When a paper was taken back and why, where the name is not known",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      },
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "goodsProofsWaitingNone": "No invoice lacks transport papers.",
+  "@goodsProofsWaitingNone": {
+    "description": "Shown when the list of the invoices concerned is empty"
+  },
+  "goodsProofsWaitingTitle": "Invoices without all transport papers",
+  "@goodsProofsWaitingTitle": {
+    "description": "Title of the page that lists the invoices concerned"
   },
   "goodsToDeliverTitle": "To deliver",
   "@goodsToDeliverTitle": {

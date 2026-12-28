@@ -292,6 +292,9 @@ abstract final class Routes {
   static String purchase(String id) => '/money/purchases/doc/${Uri.encodeComponent(id)}';
 
   /// The payments of [customerId] that wait for an invoice.
+  /// The invoices for goods without VAT that lack transport papers.
+  static const goodsProofsWaiting = '/invoices/goods-proofs';
+
   static String paymentsToMatch(String customerId) => '/invoices/to-match/$customerId';
 
   /// A new invoice of [customerId] with their rentals that no invoice has taken: those of [reservationIds], or without any

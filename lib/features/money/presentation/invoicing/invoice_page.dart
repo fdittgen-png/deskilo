@@ -32,6 +32,7 @@ import '../../application/receivables.dart';
 import '../../providers/money_providers.dart';
 import '../invoice_email_actions.dart';
 import '../invoice_status.dart';
+import '../widgets/goods_proofs_card.dart';
 import '../widgets/invoice_detail_sheet.dart' as sheet show InvoiceAction;
 import '../widgets/invoice_detail_sheet.dart' show InvoiceApprovals;
 import '../widgets/linked_invoice_standing.dart';
@@ -263,6 +264,7 @@ class InvoicePage extends ConsumerWidget {
           InvoiceLinesCard(invoice: invoice),
           InvoiceDeliveryTermLine(invoice: invoice),
           InvoiceHomeVatLines(invoice: invoice),
+          GoodsProofsCard(invoice: invoice),
           const SizedBox(height: AppSpacing.md),
           InvoicePdfCard(invoice: invoice),
         ],

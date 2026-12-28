@@ -16,6 +16,7 @@ import '../../features/money/providers/bank_statement_providers.dart'
     show bankStatementsProvider;
 import '../../features/money/providers/einvoice_arrival_providers.dart';
 import '../../features/money/providers/einvoice_inbox_providers.dart';
+import '../../features/money/providers/goods_proof_providers.dart';
 import '../../features/money/providers/purchase_approval_provider.dart';
 import '../../features/money/providers/settlement_review_providers.dart';
 import '../../features/money/providers/vat_declaration_providers.dart';
@@ -35,6 +36,7 @@ final moneyReviewAttentionSources = [
   _bankLinesAttention,
   _vatReturnsAttention,
   _accountingConnectionsAttention,
+  _goodsProofsAttention,
 ];
 
 /// One line counting [count] things of [subject], or none when nothing waits.
@@ -244,5 +246,23 @@ final _accountingConnectionsAttention = figuredAttentionSource(
     subject: 'accountingConnections',
     action: AttentionAction.reconnectAccounting,
     route: '/money/accounting',
+  ),
+);
+
+/// The invoices for goods without VAT whose transport papers are not complete, for whoever issues invoices; the line opens the
+/// page that lists them. It is one more line of the invoicing work, worded by its subject.
+final _goodsProofsAttention = figuredAttentionSource(
+  id: 'goodsProofs',
+  features: const [WorkspaceFeature.invoicing],
+  permissions: const {WorkspacePermission.issueInvoices},
+  reads: [goodsProofsMissingProvider],
+  single: (ref, workspaceId) async =>
+      WaitingFigure(count: (await ref.watch(goodsProofsMissingProvider(workspaceId).future)).length),
+  lines: (_) => (figure) => _one(
+    figure.count,
+    kind: AttentionKind.money,
+    subject: 'goodsProofs',
+    action: AttentionAction.invoicingTodo,
+    route: Routes.goodsProofsWaiting,
   ),
 );

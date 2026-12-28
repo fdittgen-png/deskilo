@@ -278,6 +278,12 @@ const List<RouteRule> routeRules = [
     place: 'drawer-invoices',
     measure: PageMeasure.work,
   ),
+  // The invoices that lack transport papers.
+  RouteRule(
+    '/invoices/goods-proofs',
+    RouteClass.workspace, namesRole: true,
+    place: 'drawer-invoices',
+  ),
   RouteRule(
     '/invoices/:id',
     RouteClass.workspace, namesRole: true,

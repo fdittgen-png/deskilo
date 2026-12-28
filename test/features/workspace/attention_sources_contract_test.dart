@@ -39,6 +39,7 @@ import 'package:deskilo/features/money/domain/price_units.dart';
 import 'package:deskilo/features/money/domain/purchase_approval_reads.dart';
 import 'package:deskilo/features/money/domain/rental_charges.dart';
 import 'package:deskilo/features/money/domain/settlement_fetch.dart';
+import 'package:deskilo/features/money/providers/goods_proof_providers.dart';
 import 'package:deskilo/features/money/providers/accounting_connection_providers.dart';
 import 'package:deskilo/features/money/providers/bank_statement_providers.dart'
     show bankStatementsProvider;
@@ -495,6 +496,21 @@ final _fixtures = <String, _Fixture>{
               // The filed one is the oldest: its age is not a wait.
               createdAt: status == 'filed' ? _since(9) : _since(i),
             ),
+        ],
+      ),
+    ],
+  ),
+  'goodsProofs': _Fixture(
+    _Shape.count,
+    aged: false,
+    (n) => [
+      ...standardTestOverrides(
+        workspace: FakeWorkspaceRepository.withWorkspace(),
+      ),
+      goodsProofsMissingProvider.overrideWith(
+        (ref, id) async => [
+          for (var i = 0; i < n; i++)
+            (invoiceId: 'invoice-$i', number: 'F-$i', customer: 'Hafen GmbH', day: DateTime.utc(2026, 2, 10), due: true),
         ],
       ),
     ],

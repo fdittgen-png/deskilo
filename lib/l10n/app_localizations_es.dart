@@ -2307,6 +2307,21 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String attentionGoodsProofs(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Completar los documentos de transporte de $count facturas',
+      one: 'Completar los documentos de transporte de $count factura',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get attentionGoodsProofsUnread =>
+      'No se han podido leer las facturas sin todos los documentos de transporte';
+
+  @override
   String attentionInvoiceRentals(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -25768,6 +25783,216 @@ class AppLocalizationsEs extends AppLocalizations {
   String goodsLineWhole(String source) {
     return 'se entrega entera ($source)';
   }
+
+  @override
+  String get goodsProofAdd => 'Añadir un documento';
+
+  @override
+  String goodsProofBy(String day) {
+    return 'Necesarios hasta el $day';
+  }
+
+  @override
+  String get goodsProofClosed =>
+      'Esta factura está anulada o abonada por completo. No hacen falta documentos.';
+
+  @override
+  String get goodsProofCompanyHint => 'Indique la empresa, no una persona.';
+
+  @override
+  String get goodsProofComplete => 'No falta nada.';
+
+  @override
+  String get goodsProofCountry => 'País al que fue la mercancía';
+
+  @override
+  String get goodsProofDay => 'Fecha del documento';
+
+  @override
+  String goodsProofDelivered(String day) {
+    return 'Entregada el $day';
+  }
+
+  @override
+  String get goodsProofGapExit =>
+      'Falta: el certificado electrónico de salida u otro documento que su administración acepte.';
+
+  @override
+  String get goodsProofGapSecond =>
+      'Falta: un segundo documento de otro emisor.';
+
+  @override
+  String get goodsProofGapStatement =>
+      'Falta: la declaración escrita del cliente, porque el cliente envía la mercancía o encargó el transporte.';
+
+  @override
+  String get goodsProofGapTwo =>
+      'Faltan: dos documentos de dos emisores distintos.';
+
+  @override
+  String get goodsProofGapUnknown =>
+      'Falta algo más. Una versión más reciente de la aplicación muestra qué.';
+
+  @override
+  String get goodsProofIssuer => 'Emitido por';
+
+  @override
+  String get goodsProofKeep =>
+      'Guarde el documento mismo con los papeles de su empresa: aquí solo se anota lo que dice.';
+
+  @override
+  String get goodsProofKind => 'Tipo de documento';
+
+  @override
+  String get goodsProofKindArrival => 'Confirmación de llegada del cliente';
+
+  @override
+  String get goodsProofKindAuthority => 'Documento de una autoridad';
+
+  @override
+  String get goodsProofKindCarrierInvoice => 'Factura del transportista';
+
+  @override
+  String get goodsProofKindExit => 'Certificado electrónico de salida';
+
+  @override
+  String get goodsProofKindInsurance => 'Seguro del transporte';
+
+  @override
+  String get goodsProofKindOther => 'Otro documento';
+
+  @override
+  String get goodsProofKindPayment => 'Pago del transporte';
+
+  @override
+  String get goodsProofKindStatement => 'Declaración escrita del cliente';
+
+  @override
+  String get goodsProofKindTransport => 'Documento de transporte';
+
+  @override
+  String get goodsProofKindUnknown =>
+      'Un tipo de documento que solo conoce una versión más reciente de la aplicación';
+
+  @override
+  String get goodsProofKindWarehouse => 'Recibo de un almacén';
+
+  @override
+  String get goodsProofNote => 'Nota (opcional)';
+
+  @override
+  String get goodsProofOther =>
+      'Al registrarlo, usted asume la responsabilidad de que su administración acepte este documento.';
+
+  @override
+  String get goodsProofProblemClosed =>
+      'Esta factura está anulada o abonada por completo y ya no admite documentos.';
+
+  @override
+  String get goodsProofProblemCountry =>
+      'Elija el país al que fue la mercancía.';
+
+  @override
+  String get goodsProofProblemDay =>
+      'Indique el día del documento. No puede ser posterior a hoy.';
+
+  @override
+  String get goodsProofProblemIssuer =>
+      'Indique quién emitió el documento, con al menos 2 letras.';
+
+  @override
+  String get goodsProofProblemKept =>
+      'Un documento registrado no se puede cambiar. Retírelo y añada el correcto.';
+
+  @override
+  String get goodsProofProblemKind =>
+      'Este tipo de documento no prueba esta entrega.';
+
+  @override
+  String get goodsProofProblemNoKind => 'Elija el tipo de documento.';
+
+  @override
+  String get goodsProofProblemNote =>
+      'La nota es demasiado larga: 500 caracteres como máximo.';
+
+  @override
+  String get goodsProofProblemOther => 'No se ha podido guardar el documento.';
+
+  @override
+  String get goodsProofProblemReason =>
+      'Diga en pocas palabras por qué el documento no cuenta.';
+
+  @override
+  String get goodsProofProblemReference =>
+      'Indique el número del documento, con un máximo de 100 caracteres.';
+
+  @override
+  String get goodsProofProblemRight =>
+      'No puede registrar documentos aquí: hace falta el derecho a emitir facturas.';
+
+  @override
+  String get goodsProofProblemUnknown =>
+      'Este documento ya no está registrado aquí.';
+
+  @override
+  String get goodsProofProblemWay =>
+      'La mercancía de esta factura no fue a este país.';
+
+  @override
+  String get goodsProofReason => '¿Por qué no cuenta?';
+
+  @override
+  String goodsProofRecordedBy(String name, String day) {
+    return 'Registrado por $name el $day';
+  }
+
+  @override
+  String goodsProofRecordedOn(String day) {
+    return 'Registrado el $day';
+  }
+
+  @override
+  String get goodsProofReference => 'Número del documento';
+
+  @override
+  String get goodsProofTitle => 'Prueba del transporte';
+
+  @override
+  String get goodsProofTwo =>
+      'Los dos documentos deben nombrar la misma entrega y venir de dos partes independientes del vendedor y del comprador.';
+
+  @override
+  String goodsProofWay(String country) {
+    return 'Mercancía a: $country';
+  }
+
+  @override
+  String get goodsProofWithdraw => 'Retirar';
+
+  @override
+  String get goodsProofWithdrawText =>
+      'Seguirá siendo legible aquí con su motivo, pero ya no cuenta como prueba.';
+
+  @override
+  String get goodsProofWithdrawTitle => '¿Retirar este documento?';
+
+  @override
+  String goodsProofWithdrawnBy(String name, String day, String reason) {
+    return 'Retirado por $name el $day: $reason';
+  }
+
+  @override
+  String goodsProofWithdrawnOn(String day, String reason) {
+    return 'Retirado el $day: $reason';
+  }
+
+  @override
+  String get goodsProofsWaitingNone =>
+      'A ninguna factura le faltan documentos de transporte.';
+
+  @override
+  String get goodsProofsWaitingTitle =>
+      'Facturas sin todos los documentos de transporte';
 
   @override
   String get goodsToDeliverTitle => 'Por entregar';

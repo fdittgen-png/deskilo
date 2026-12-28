@@ -16,6 +16,7 @@ import 'expense_schedule_providers.dart';
 import 'former_member_providers.dart';
 import 'goods_abroad_providers.dart' show goodsAbroadFactsProvider;
 import 'goods_delivery_providers.dart';
+import 'goods_proof_providers.dart';
 import 'money_providers.dart';
 import 'month_bills_provider.dart';
 import 'order_payments_left_out_providers.dart';
@@ -192,6 +193,8 @@ final moneyInvalidations = [
     const ['customer_vat_numbers'],
     [customerVatNumbersProvider, goodsAbroadFactsProvider, customerQuoteProvider, customerOrderProvider],
   ),
+  // a paper recorded or withdrawn, and an invoice issued, cancelled or credited, change what is missing
+  InvalidationContribution(const ['goods_proof_records', 'invoices'], [invoiceGoodsProofsProvider, goodsProofsMissingProvider]),
   // a customer's code stands on its two cards and on the drafts of its orders
   InvalidationContribution(const ['customer_item_codes'], [customerItemCodesProvider, customerOrderProvider]),
   InvalidationContribution(const ['invoice_matches'], [invoiceMatchesProvider]),
