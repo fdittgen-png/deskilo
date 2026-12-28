@@ -6151,7 +6151,7 @@ routine public.document_charges_set(p_workspace_id uuid, p_member_id uuid, p_sen
 routine public.document_day(p_text text) -> date | function | invoker | immutable | exec:service_role | body:35b8a556fca7
 routine public.document_day_latest(p_from date) -> date | function | invoker | immutable | exec:service_role | body:2c2fc704b29c
 routine public.document_delivery_address_missing(p_header jsonb, p_lines jsonb) -> boolean | function | invoker | immutable | exec:service_role | body:4ca324caebe4
-routine public.document_goods_abroad(p_workspace_id uuid, p_subject uuid, p_header jsonb, p_lines jsonb, p_quote_id uuid, p_order_id uuid) -> jsonb | function | definer | stable | exec:service_role | body:301c52b872a6
+routine public.document_goods_abroad(p_workspace_id uuid, p_subject uuid, p_header jsonb, p_lines jsonb, p_quote_id uuid, p_order_id uuid) -> jsonb | function | definer | stable | exec:service_role | body:a2aa6a2fedd3
 routine public.document_handover_clean(p_header jsonb) -> jsonb | function | invoker | immutable | exec:service_role | body:5e9b33ddba03
 routine public.document_handover_defaults(p_workspace_id uuid, p_order_type text) -> jsonb | function | invoker | stable | exec:service_role | body:43d5aa5a0b54
 routine public.document_language_chosen(p_country text, p_on date) -> boolean | function | definer | stable | exec:service_role | body:cda292c53e27
@@ -6381,7 +6381,7 @@ routine public.goods_delivery_unit_codes(p_workspace_id uuid, p_source_kind text
 routine public.goods_delivery_unit_codes_asked(p_workspace_id uuid, p_source_kind text, p_source_id uuid) -> TABLE(line_id text, item_id uuid, line_unit text, code_unit text) | function | definer | stable | exec:service_role | body:91432ee2789e
 routine public.goods_delivery_unit_codes_json(p_workspace_id uuid, p_source_kind text, p_source_id uuid) -> jsonb | function | definer | stable | exec:service_role | body:01cdf015d8ff
 routine public.goods_home_vat_records_append_only() -> trigger | function | invoker | volatile | exec:service_role | body:f64baf54137a
-routine public.goods_home_vat_said(p_quote_id uuid, p_order_id uuid) -> jsonb | function | definer | stable | exec:service_role | body:3bbef424e58c
+routine public.goods_home_vat_said(p_quote_id uuid, p_order_id uuid) -> jsonb | function | definer | stable | exec:service_role | body:fbf7008d3ed1
 routine public.goods_home_vat_told(p_record goods_home_vat_records) -> jsonb | function | definer | stable | exec:service_role | body:1a98b1532492
 routine public.goods_sale_country(p_workspace_id uuid) -> text | function | definer | stable | exec:service_role | body:2d835ba1dc4a
 routine public.grant_database_admin_internal(p_target uuid, p_can_provision boolean, p_granted_by text) -> jsonb | function | definer | volatile | exec:service_role | body:f424674c09a4
@@ -6550,7 +6550,7 @@ routine public.invoice_email_send_json(p_send uuid) -> jsonb | function | define
 routine public.invoice_email_state_v1(p_workspace_id uuid, p_invoice_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:c1d8f9808e75
 routine public.invoice_essentials_missing(p_workspace_id uuid, p_member_id uuid, p_parties jsonb, p_vat_totals jsonb) -> text[] | function | definer | stable | exec:service_role | body:db19905a3df3
 routine public.invoice_goods_abroad(p_draft standalone_invoice_drafts) -> jsonb | function | definer | stable | exec:service_role | body:620c18bc0882
-routine public.invoice_goods_home_vat_v1(p_workspace_id uuid, p_invoice_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:2bca3d9f5adb
+routine public.invoice_goods_home_vat_v1(p_workspace_id uuid, p_invoice_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:657ade290605
 routine public.invoice_goods_return(p_workspace_id uuid, p_actor uuid, p_invoice_id uuid) -> integer | function | definer | volatile | exec:service_role | body:1ecee8b21e13
 routine public.invoice_goods_tracks_freeze(p_workspace_id uuid, p_invoice_id uuid) -> integer | function | definer | volatile | exec:service_role | body:d2069f0a2607
 routine public.invoice_issue_draft(p_workspace_id uuid, p_member_id uuid, p_period text, p_kind text, p_replaces uuid, p_correction_reason text) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:12b1d88976d2

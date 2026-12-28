@@ -34,7 +34,7 @@ begin
             cross join lateral (select public.document_line_destination(p_header, t.e) d) x
            where t.e ->> 'supply' = 'goods') w;
   return v_facts || jsonb_build_object('lines', v_lines, 'said', v_said,
-    'needs', (select coalesce(jsonb_agg(distinct l -> 'answer'), '[]'::jsonb) from jsonb_array_elements(v_lines) l
+    'needs', (select coalesce(jsonb_agg(distinct (l ->> 'answer') collate "C" order by (l ->> 'answer') collate "C"), '[]'::jsonb) from jsonb_array_elements(v_lines) l
                where l ->> 'answer' not in ('ok', 'customer_abroad')),
     'state', case when v_lines @> '[{"answer": "customer_abroad"}]' then 'refused'
                   when exists (select 1 from jsonb_array_elements(v_lines) l where l ->> 'answer' <> 'ok') then 'open' else 'ok' end);

@@ -236,7 +236,7 @@ select is((select concat_ws(' ', h ->> 'from', h ->> 'to', h ->> 'sender', (sele
              from (select i.lines #> '{0,commercial,home_vat}' h from public.customer_order_invoicings x
                      join public.invoices i on i.id = x.invoice_id where x.order_id = current_setting('o.berlin')::uuid) s),
   'FR DE carrier_customer Said on the confirmed order ' || pg_temp.today(), 'the invoice keeps the way, the sender and the day, and names the record that says why');
-select is((select (select string_agg(k, ' ' order by k) from jsonb_object_keys(i.lines #> '{0,commercial,home_vat}') k) || ' ' || (i.lines::text like '%Said on the confirmed order%')
+select is((select (select string_agg(k, ' ' order by k collate "C") from jsonb_object_keys(i.lines #> '{0,commercial,home_vat}') k) || ' ' || (i.lines::text like '%Said on the confirmed order%')
              from public.customer_order_invoicings x join public.invoices i on i.id = x.invoice_id where x.order_id = current_setting('o.berlin')::uuid),
   'from id on sender to false', 'the customer reads the lines, so they say neither the reason nor who said it');
 update public.workspaces set feature_flags = feature_flags || '{"goodsDelivery": true}' where id = pg_temp.u(101);

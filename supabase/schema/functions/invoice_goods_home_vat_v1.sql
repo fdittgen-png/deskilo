@@ -12,7 +12,7 @@ begin
     case when public.has_permission(p_workspace_id, 'viewFinances') then 'viewFinances' else 'issueInvoices' end,
     p_refusal => 'you may not read who confirmed the VAT of this invoice');
   return (
-    select coalesce(jsonb_agg(public.goods_home_vat_told(h) order by h.country_from, h.country_to), '[]'::jsonb)
+    select coalesce(jsonb_agg(public.goods_home_vat_told(h) order by h.country_from collate "C", h.country_to collate "C"), '[]'::jsonb)
       from public.goods_home_vat_records h
      where h.workspace_id = p_workspace_id
        and h.id::text in (select l #>> '{commercial,home_vat,id}'

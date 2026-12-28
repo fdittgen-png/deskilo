@@ -192,7 +192,7 @@ revoke execute on function public.goods_home_vat_told(public.goods_home_vat_reco
 -- said on its quote.
 create function public.goods_home_vat_said(p_quote_id uuid, p_order_id uuid) returns jsonb
 language sql stable security definer set search_path = public as $fn$
-  select coalesce(jsonb_agg(x.r order by x.r ->> 'from', x.r ->> 'to'), '[]'::jsonb) from (
+  select coalesce(jsonb_agg(x.r order by (x.r ->> 'from') collate "C", (x.r ->> 'to') collate "C"), '[]'::jsonb) from (
     select distinct on (h.country_from, h.country_to) public.goods_home_vat_told(h) as r
       from public.goods_home_vat_records h
      where h.quote_id = p_quote_id or h.order_id = p_order_id
@@ -234,7 +234,7 @@ begin
             cross join lateral (select public.document_line_destination(p_header, t.e) d) x
            where t.e ->> 'supply' = 'goods') w;
   return v_facts || jsonb_build_object('lines', v_lines, 'said', v_said,
-    'needs', (select coalesce(jsonb_agg(distinct l -> 'answer'), '[]'::jsonb) from jsonb_array_elements(v_lines) l
+    'needs', (select coalesce(jsonb_agg(distinct (l ->> 'answer') collate "C" order by (l ->> 'answer') collate "C"), '[]'::jsonb) from jsonb_array_elements(v_lines) l
                where l ->> 'answer' not in ('ok', 'customer_abroad')),
     'state', case when v_lines @> '[{"answer": "customer_abroad"}]' then 'refused'
                   when exists (select 1 from jsonb_array_elements(v_lines) l where l ->> 'answer' <> 'ok') then 'open' else 'ok' end);
@@ -384,7 +384,7 @@ begin
     case when public.has_permission(p_workspace_id, 'viewFinances') then 'viewFinances' else 'issueInvoices' end,
     p_refusal => 'you may not read who confirmed the VAT of this invoice');
   return (
-    select coalesce(jsonb_agg(public.goods_home_vat_told(h) order by h.country_from, h.country_to), '[]'::jsonb)
+    select coalesce(jsonb_agg(public.goods_home_vat_told(h) order by h.country_from collate "C", h.country_to collate "C"), '[]'::jsonb)
       from public.goods_home_vat_records h
      where h.workspace_id = p_workspace_id
        and h.id::text in (select l #>> '{commercial,home_vat,id}'
