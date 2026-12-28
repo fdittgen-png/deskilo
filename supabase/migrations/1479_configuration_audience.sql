@@ -333,4 +333,4 @@ end;
 $fn$;
 revoke execute on function public.template_customizations(uuid, public.workspace_templates, jsonb) from public, anon, authenticated;
 
-select public.set_deskilo_schema_version(1478);
+select public.set_deskilo_schema_version(1479);
