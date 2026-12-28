@@ -118,6 +118,12 @@ class GoodsSaleFacts {
     this.on,
   });
 
+  /// The same sale with its goods going to a place with the postal code [postal].
+  GoodsSaleFacts goingTo(String postal) => GoodsSaleFacts(
+    regime: regime, capacity: capacity, vatId: vatId, check: check, sender: sender,
+    fromPostal: fromPostal, toPostal: postal, deposit: deposit, on: on, //
+  );
+
   /// The VAT regime of the seller, and whether the customer is a business (business, consumer, or nobody said).
   final String regime, capacity;
 
@@ -164,6 +170,10 @@ _Place _placeState(TaxReferenceSet taxes, String country, String postal, String?
   if (codes.any(bare.startsWith)) return _Place.open;
   return RegExp(r'^[A-Z]{1,2}[0-9][A-Z0-9]?[0-9][A-Z]{2}$').hasMatch(bare) ? _Place.settled : _Place.asked;
 }
+
+/// Whether a postal code has to be asked for a place in [country], because [postal] does not say which part of it is meant.
+bool postalCodeAsked(TaxReferenceSet taxes, String country, String postal) =>
+    _placeState(taxes, country, postal, null) == _Place.asked;
 
 /// What keeps goods for a customer in [customer], sold from [seller], from being invoiced without VAT on the way [from] to
 /// [to]: every fact that is missing, or the one reason why it is refused. Empty when they are free. The twin of the server's
@@ -230,38 +240,44 @@ bool _noRule({
     way.from != seller ||
     !goodsFreeRule(taxes, seller, way.to.isEmpty || taxes.isEu(way.to, asOf: on) ? 'union' : 'export', on: on);
 
+/// What the rules for a customer abroad are asked with: the tax reference, the VAT regime of the seller and the facts of the
+/// sale. A document being written knows no facts of the sale: the server reads them when it is saved.
+typedef GoodsAbroadRules = ({TaxReferenceSet taxes, String regime, GoodsSaleFacts? sale});
+
+/// The answer for goods from [seller] that go the [way] to a customer in [buyer], another country, by the [rules]; every code is
+/// the one code of its country. Null where the goods stay in the seller's country: the home VAT is then asked about.
+GoodsAbroadAnswer? _answerAbroad(String buyer, String seller, GoodsWay way, GoodsAbroadRules rules) {
+  final (:taxes, :regime, :sale) = rules;
+  if (_noRule(regime: regime, seller: seller, way: way, taxes: taxes, on: sale?.on)) return GoodsAbroadAnswer.customerAbroad;
+  if (way.to == seller) {
+    // a private customer of another member state has a rule of its own, wherever the goods go inside the Union
+    return sale?.capacity == 'consumer' && taxes.isEu(buyer, asOf: sale?.on) ? GoodsAbroadAnswer.customerAbroad : null;
+  }
+  if (sale == null) return way.to.isEmpty ? GoodsAbroadAnswer.deliveryCountry : GoodsAbroadAnswer.afterSaving;
+  return goodsFreeMissing(customer: buyer, seller: seller, from: way.from, to: way.to, sale: sale, taxes: taxes).firstOrNull ??
+      (taxes.isEu(way.to, asOf: sale.on) ? GoodsAbroadAnswer.freeUnion : GoodsAbroadAnswer.freeExport);
+}
+
 /// What can be said of goods for a customer in [customer] with the VAT [treatment], sold from [seller], that go the [way].
-/// [codeOf] gives the one code of a country that has two. For a customer abroad the rules in [taxes] are asked with the facts
-/// of [sale]; without the rules such a customer has none. A document being written knows the [regime] of the seller alone:
-/// where a rule can hold, the answer is then that it is worked out when the document is saved.
+/// [codeOf] gives the one code of a country that has two. For a customer abroad the [abroad] rules are asked; without them such
+/// a customer has none. Without the facts of the sale the answer is, where a rule can hold, that it is worked out when the
+/// document is saved.
 GoodsAbroadAnswer goodsAbroadAnswer({
   required String customer,
   required String treatment,
   required String seller,
   required GoodsWay way,
   required String Function(String code) codeOf,
-  TaxReferenceSet? taxes,
-  GoodsSaleFacts? sale,
-  String? regime,
+  GoodsAbroadRules? abroad,
 }) {
   String one(String code) => codeOf(code.trim().toUpperCase());
   final home = one(seller), buyer = one(customer), to = one(way.to), from = one(way.from);
   if (buyer.isEmpty) return GoodsAbroadAnswer.customerCountry;
   if (!const {'auto', 'domestic'}.contains(treatment)) return GoodsAbroadAnswer.customerAbroad;
   if (buyer != home) {
-    final charged = sale?.regime ?? regime;
-    final goes = (from: from, to: to, said: way.said);
-    if (taxes == null || charged == null || treatment == 'domestic' ||
-        _noRule(regime: charged, seller: home, way: goes, taxes: taxes, on: sale?.on)) {
-      return GoodsAbroadAnswer.customerAbroad;
-    }
-    // a private customer of another member state has a rule of its own, wherever the goods go inside the Union
-    if (to == home && sale?.capacity == 'consumer' && taxes.isEu(buyer, asOf: sale?.on)) return GoodsAbroadAnswer.customerAbroad;
-    if (to != home) {
-      if (sale == null) return to.isEmpty ? GoodsAbroadAnswer.deliveryCountry : GoodsAbroadAnswer.afterSaving;
-      return goodsFreeMissing(customer: buyer, seller: home, from: from, to: to, sale: sale, taxes: taxes).firstOrNull ??
-          (taxes.isEu(to, asOf: sale.on) ? GoodsAbroadAnswer.freeUnion : GoodsAbroadAnswer.freeExport);
-    }
+    if (abroad == null || treatment == 'domestic') return GoodsAbroadAnswer.customerAbroad;
+    final answer = _answerAbroad(buyer, home, (from: from, to: to, said: way.said), abroad);
+    if (answer != null) return answer;
   }
   if (to.isEmpty) return GoodsAbroadAnswer.deliveryCountry;
   if (way.said || (buyer == home && from == home && to == home)) return GoodsAbroadAnswer.ok;

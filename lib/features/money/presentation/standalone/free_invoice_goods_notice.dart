@@ -27,5 +27,6 @@ class FreeInvoiceGoodsNotice extends ConsumerWidget {
         .settled
         ?.ofFreeInvoice(),
     onAnswered: onAnswered,
+    byHand: true,
   );
 }

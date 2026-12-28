@@ -3,11 +3,15 @@
 // What the Demo says of goods that cross a border, as the server's document_goods_abroad and the functions around it: the
 // answer of a quote, an order and an invoice, what it stops, and what a person supplies. The rule itself is the app's twin,
 // goodsAbroadAnswer; this unit reads its facts and keeps who said that the home VAT is right.
-import 'package:deskilo_invoice_model/deskilo_invoice_model.dart' show VatTreatment, euCountryCode;
+import 'package:deskilo_invoice_model/deskilo_invoice_model.dart' show VatTreatment, euCountryCode, uncl5305UnionGoods;
+import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show isoDay;
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
+import '../../../../../features/money/domain/charge_code.dart' show ChargeGoesWith;
+import '../../../../../features/money/domain/vies_check.dart';
 import '../../../../codes/dk_code.dart';
 import '../../../../country/postal_geography.dart';
+import '../../../../settings/setting_defaults.g.dart' show SettingDefaults;
 import '../../../demo_workspace_context.dart' show demoTaxReference;
 import '../../demo_feature_gate.dart' show demoFeatureRefusal;
 import '../../demo_orders_domain.dart';
@@ -15,6 +19,7 @@ import '../../demo_workspace_domain.dart' show WorkspaceFeature, WorkspacePermis
 import '../../fake_billing_customers.dart';
 import '../../profile_repository.dart';
 import '../../workspace_repository.dart';
+import 'demo_charge_facts.dart' show demoChargeFact;
 
 /// A revision of a quote or an order as the answer reads it; [quoteId] of an order is the quote it was made from.
 typedef DemoGoodsRevision = ({
@@ -65,6 +70,12 @@ class DemoGoodsAbroad implements GoodsAbroadRepository {
   /// The records an issued invoice rests on.
   final Map<String, List<DemoHomeVatRecord>> ofInvoice = {};
 
+  /// The last check of a customer's VAT number; unset (the widget tests), none was made.
+  ViesCheck Function(String subjectId) checkOf = (_) => ViesCheck.none;
+
+  /// The invoice drafts that ask for a deposit.
+  final Set<String> deposits = {};
+
   static String _code(String code) => euCountryCode(code.trim().toUpperCase(), reference: demoTaxReference());
 
   /// Where the country of [subjectId] stands and which one it is, '' for none: the order of the server's sources.
@@ -86,6 +97,73 @@ class DemoGoodsAbroad implements GoodsAbroadRepository {
     }
     final profile = profiles?.call().profiles.where((p) => p.id == member?.userId).firstOrNull;
     return (owner: _Owner.person, country: _code(profile?.countryCode ?? ''), treatment: treatment);
+  }
+
+  /// Who sells and who buys as goods_sale_facts reads them, without the postal code the goods go to: that is the line's.
+  GoodsSaleFacts _sale(String workspaceId, DemoGoodsRevision document, {required bool onDay, required bool deposit}) {
+    final business = _business()!;
+    final seller = business.workspaces.firstWhere((w) => w.id == workspaceId);
+    final subject = document.subjectId;
+    final party = customers!().of(workspaceId).where((p) => p.subjectId == subject).firstOrNull;
+    final member = [business.myMember, ...business.otherMembers].where((m) => m.id == subject).firstOrNull;
+    final profile = profiles?.call().profiles.where((p) => p.id == member?.userId).firstOrNull;
+    final number = (party?.draft.vatId ?? profile?.vatId ?? '').trim();
+    final now = _clock();
+    return GoodsSaleFacts(
+      regime: seller.vatRegime,
+      capacity: party?.capacity ?? member?.customerCapacity ?? 'unknown',
+      vatId: number,
+      check: _checkState(checkOf(subject), number, now, onDay: onDay),
+      sender: DocumentHandover.of(document.header).sender,
+      fromPostal: seller.postalCode,
+      toPostal: '',
+      deposit: deposit,
+      on: isoDay(now),
+    );
+  }
+
+  /// The postal code of the place in [to] goods go to: that of the copied [address], or where that one says nothing usable the
+  /// one its record says today; without an address the customer's own, where the customer is in that country.
+  String _postalOf(String workspaceId, String subjectId, HandoverAddress? address, String to, String customer) {
+    final copied = address?.draft.postalCode ?? '';
+    if (address != null && !postalCodeAsked(demoTaxReference(), to, copied)) return copied;
+    if (address?.addressId case final id?) return customers!().addresses.postalCodeOf(workspaceId, id);
+    if (to != customer) return copied;
+    return customers!().of(workspaceId).where((p) => p.subjectId == subjectId).firstOrNull?.draft.postalCode ?? copied;
+  }
+
+  /// The state of [check] for the customer's [number] on the day [now]: with [onDay] only a check of that day counts.
+  static String _checkState(ViesCheck check, String number, DateTime now, {required bool onDay}) {
+    String bare(String id) => id.toUpperCase().replaceAll(RegExp('[^A-Z0-9]'), '');
+    final at = check.checkedAt;
+    if (at == null || check.status == ViesStatus.none || bare(check.vatId) != bare(number)) return 'none';
+    if (check.status == ViesStatus.unavailable) return 'no_answer';
+    if (check.status == ViesStatus.invalid) return 'invalid';
+    final age = DateTime.utc(now.year, now.month, now.day).difference(DateTime.utc(at.year, at.month, at.day)).inDays;
+    return age <= (onDay ? 0 : _checkDays) ? 'valid' : 'old';
+  }
+
+  /// How many days a check of a number counts for a quote or an order: the server's setting as every business starts with it.
+  static const _checkDays = SettingDefaults.vatViesEvidenceDays;
+
+  /// The VAT category the [line], one of [all], takes by the [answer] for the goods: K and G without VAT, '' with the home VAT;
+  /// [before] for a line the answer says nothing about. A delivery charge follows the goods beside it, and is null where these
+  /// differ.
+  static String? categoryOf(Map<String, Object?>? answer, StandaloneLine line, List<StandaloneLine> all, String before) {
+    if (answer == null || answer['customer_country'] == answer['seller_country']) return before;
+    final charge = demoChargeFact(line, all)?['with'] == ChargeGoesWith.goods.wire;
+    if (!line.suppliesGoods && !charge) return before;
+    final said = {
+      for (final l in (answer['lines']! as List<Object?>).cast<Map<String, Object?>>())
+        if (charge || l['line_id'] == line.lineId) GoodsAbroadAnswer.of(l['answer']! as String),
+    };
+    if (said.length > 1) return null;
+    return switch (said.firstOrNull) {
+      GoodsAbroadAnswer.freeUnion => uncl5305UnionGoods,
+      GoodsAbroadAnswer.freeExport => 'G',
+      null || GoodsAbroadAnswer.customerAbroad => before,
+      _ => '',
+    };
   }
 
   /// Whether who acts may change the record of the kind [owner].
@@ -133,37 +211,57 @@ class DemoGoodsAbroad implements GoodsAbroadRepository {
   }
 
   /// The answer for the goods of [document], in the server's shape; null without goods. Without a [DemoGoodsRevision.header]
-  /// entry of a delivery the goods change hands where they are.
-  Map<String, Object?>? answer(String workspaceId, DemoGoodsRevision document) {
+  /// entry of a delivery the goods change hands where they are, unless it says where the customer takes them. An invoice asks for
+  /// a check of the number [onDay] and may ask a [deposit]; one written [free] knows no way, so only its customer is asked about.
+  Map<String, Object?>? answer(
+    String workspaceId,
+    DemoGoodsRevision document, {
+    bool onDay = false,
+    bool deposit = false,
+    bool free = false,
+  }) {
     if (!document.lines.any((l) => l.suppliesGoods)) return null;
     final facts = _facts(workspaceId, document.subjectId);
     if (facts == null) return null;
     final from = facts['from_country']! as String, customer = facts['customer_country']! as String;
     final said = _said(document.quoteId, document.orderId);
-    final destinations = lineDestinations(DocumentHandover.of(document.header), document.lines);
+    final handover = DocumentHandover.of(document.header);
+    final sale = free || customer == facts['seller_country']
+        ? null
+        : _sale(workspaceId, document, onDay: onDay, deposit: deposit);
+    final destinations = lineDestinations(handover, document.lines);
     final lines = [
       for (final (i, l) in document.lines.indexed)
         if (l.suppliesGoods)
-          _line(i + 1, l, destinations[l.lineId], (
-            from: from,
-            to: switch (destinations[l.lineId]) {
-              final address? => _goes(workspaceId, document.subjectId, address, customer),
-              null => from,
-            },
-          ), facts, said),
+          if (destinations[l.lineId] case final address)
+            if (switch ((address, handover.collectedTo)) {
+                  (final address?, _) => _goes(workspaceId, document.subjectId, address, customer),
+                  (_, '') => from,
+                  (_, final to) => _code(to),
+                }
+                case final to)
+              _line(i + 1, l, address, (from: from, to: to), (
+                facts: facts,
+                sale: sale?.goingTo(_postalOf(workspaceId, document.subjectId, address, to, customer)),
+              ), said),
     ];
-    final answers = {for (final l in lines) l['answer']! as String};
+    final answers = {for (final l in lines) GoodsAbroadAnswer.of(l['answer']! as String)};
+    final needs = {
+      for (final l in lines) ...(l['missing'] as List<Object?>? ?? [l['answer']]).cast<String>(),
+    }..removeWhere((w) => GoodsAbroadAnswer.of(w).invoiced || w == GoodsAbroadAnswer.customerAbroad.word);
     return {
       ...facts,
       'lines': lines,
       'said': [for (final r in said) _json(r)],
-      'needs': [...answers.difference({GoodsAbroadAnswer.ok.word, GoodsAbroadAnswer.customerAbroad.word})],
-      'state': answers.contains(GoodsAbroadAnswer.customerAbroad.word)
+      'needs': needs.toList()..sort(),
+      'state': answers.any((a) => a.refused)
           ? 'refused'
-          : answers.every((a) => a == GoodsAbroadAnswer.ok.word)
+          : answers.every((a) => a.invoiced)
           ? 'ok'
           : 'open',
       'term': ?_term(workspaceId, document.header),
+      if (sale != null)
+        'sale': {'vat_id': sale.vatId, 'capacity': sale.capacity, 'check': sale.check, 'sender': sale.sender?.wire},
     };
   }
 
@@ -188,22 +286,38 @@ class DemoGoodsAbroad implements GoodsAbroadRepository {
     StandaloneLine line,
     HandoverAddress? address,
     ({String from, String to}) way,
-    Map<String, Object?> facts,
+    ({Map<String, Object?> facts, GoodsSaleFacts? sale}) known,
     List<DemoHomeVatRecord> said,
-  ) => {
+  ) {
+    final (:facts, :sale) = known;
+    final customer = facts['customer_country']! as String, seller = facts['seller_country']! as String;
+    final answer = goodsAbroadAnswer(
+      customer: customer,
+      treatment: facts['treatment']! as String,
+      seller: seller,
+      way: (from: way.from, to: way.to, said: said.any((r) => r.from == way.from && r.to == way.to)),
+      codeOf: _code,
+      abroad: sale == null ? null : (taxes: demoTaxReference(), regime: sale.regime, sale: sale),
+    );
+    final lacks = sale != null &&
+        !answer.invoiced &&
+        !const {GoodsAbroadAnswer.homeVat, GoodsAbroadAnswer.customerAbroad, GoodsAbroadAnswer.customerCountry}.contains(answer);
+    return {
     'line_id': line.lineId,
     'no': n,
     'from': way.from,
     'to': way.to,
     'address_id': address?.addressId,
-    'answer': goodsAbroadAnswer(
-      customer: facts['customer_country']! as String,
-      treatment: facts['treatment']! as String,
-      seller: facts['seller_country']! as String,
-      way: (from: way.from, to: way.to, said: said.any((r) => r.from == way.from && r.to == way.to)),
-      codeOf: _code,
-    ).word,
-  };
+    'answer': answer.word,
+    if (lacks)
+      'missing': [
+        for (final fact in goodsFreeMissing(
+          customer: customer, seller: seller, from: way.from, to: way.to, sale: sale, taxes: demoTaxReference(), //
+        ))
+          fact.word,
+      ],
+    };
+  }
 
   static Map<String, Object?> _json(DemoHomeVatRecord r) => {
     'id': r.id,
@@ -238,6 +352,9 @@ class DemoGoodsAbroad implements GoodsAbroadRepository {
     return answer(
       workspaceId,
       made ?? (subjectId: subjectId, header: const {}, lines: lines, quoteId: null, orderId: null),
+      onDay: true,
+      deposit: deposits.contains(draftId),
+      free: made == null,
     );
   }
 

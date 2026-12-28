@@ -137,6 +137,8 @@ bool _isSupply(InvoiceLine line) =>
 /// Why [line], which is [goods] or not, cannot be reported; null when it can.
 FrUnresolvedReason? _refusalOf(InvoiceLine line, {required bool goods}) {
   if (line.unsupportedFacts != null) return FrUnresolvedReason.unsupportedCommercialLine;
+  // Goods sent abroad without VAT, whoever buys them, are no sale taxed in France: the invoice froze why they are free.
+  if (line.goodsFreeOfVat != null) return FrUnresolvedReason.goodsAbroadUnsupported;
   // A zero rate alone proves neither an exemption nor an out-of-scope
   // supply: no category is inferred.
   return goods && line.vatPercent <= 0 ? FrUnresolvedReason.goodsZeroRateUnsupported : null;

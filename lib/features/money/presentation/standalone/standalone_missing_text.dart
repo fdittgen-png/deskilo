@@ -13,7 +13,7 @@ import '../widgets/invoice_missing_sales_tax.dart';
 String _text(AppLocalizations l, String key) {
   final line = standaloneLineMissing(key);
   if (line == null) return _draftText(l, key);
-  final fact = _lineFact(l, line.fact) ?? _goodsFact(l, line.fact) ?? _placeFact(l, line.fact) ?? line.raw;
+  final fact = _lineFact(l, line.fact) ?? _goodsFact(l, line.fact) ?? _abroadFact(l, line.fact) ?? _placeFact(l, line.fact) ?? line.raw;
   return l.standaloneInvoiceMissingLine(line.position, switch (line.component) {
     final component? => l.standaloneFieldOfComponent(component, fact),
     null => fact,
@@ -70,6 +70,27 @@ String? _goodsFact(AppLocalizations l, StandaloneLineFact fact) => switch (fact)
   StandaloneLineFact.stockLot => l.standaloneFieldStockLot,
   StandaloneLineFact.stockLotExpired => l.standaloneFieldStockExpired,
   StandaloneLineFact.stock => l.standaloneFieldStock,
+  _ => null,
+};
+
+/// What goods for a customer abroad lack before they are without VAT, or why they are refused.
+String? _abroadFact(AppLocalizations l, StandaloneLineFact fact) => switch (fact) {
+  StandaloneLineFact.goodsSender => l.goodsAbroadFactSender,
+  StandaloneLineFact.goodsFromPostalCode => l.goodsAbroadFactFromPostalCode,
+  StandaloneLineFact.goodsPostalCode => l.goodsAbroadFactPostalCode,
+  StandaloneLineFact.goodsBuyerCapacity => l.goodsAbroadFactBuyerCapacity,
+  StandaloneLineFact.goodsBuyerVatId => l.goodsAbroadFactBuyerVatId,
+  StandaloneLineFact.goodsVatIdHome => l.goodsAbroadFactVatIdHome,
+  StandaloneLineFact.goodsVatIdCountry => l.goodsAbroadFactVatIdCountry,
+  StandaloneLineFact.goodsVatIdInvalid => l.goodsAbroadFactVatIdInvalid,
+  StandaloneLineFact.goodsVatCheck => l.goodsAbroadFactVatCheck,
+  StandaloneLineFact.goodsVatCheckNoAnswer => l.goodsAbroadFactVatCheckNoAnswer,
+  StandaloneLineFact.goodsDeposit => l.goodsAbroadFactDeposit,
+  StandaloneLineFact.goodsTerritory => l.goodsAbroadFactTerritory,
+  StandaloneLineFact.goodsSenderCustomer => l.goodsAbroadFactSenderCustomer,
+  StandaloneLineFact.goodsPrivate => l.goodsAbroadFactPrivate,
+  StandaloneLineFact.goodsThirdCountry => l.goodsAbroadFactThirdCountry,
+  StandaloneLineFact.goodsCharge => l.goodsAbroadFactCharge,
   _ => null,
 };
 

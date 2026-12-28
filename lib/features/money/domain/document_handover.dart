@@ -7,6 +7,7 @@ import 'package:meta/meta.dart';
 
 import 'customer_address.dart';
 import 'delivery_term.dart';
+import 'goods_sender.dart';
 
 /// How the goods of a document change hands.
 enum DeliveryMode {
@@ -102,7 +103,7 @@ class DocumentHandover {
 
   /// These keys of [header]; every other key is left out.
   factory DocumentHandover.of(Map<String, Object?> header) => DocumentHandover({
-    for (final key in const [modeKey, addressesKey, termKey])
+    for (final key in const [modeKey, addressesKey, termKey, wayKey])
       if (header.containsKey(key)) key: header[key],
   });
 
@@ -114,6 +115,9 @@ class DocumentHandover {
 
   /// The header key of the delivery term, as the server names it (also in what it refuses).
   static const termKey = 'delivery_term';
+
+  /// The header key of who sends the goods and where goods go that are collected, as the server names it.
+  static const wayKey = 'goods_way';
 
   /// The fact the server names when the address chosen is none of the customer's, or none is there.
   static const addressFact = 'delivery_address';
@@ -134,6 +138,37 @@ class DocumentHandover {
 
   /// The delivery term, such as DAP Lyon; null when the document names none.
   DeliveryTerm? get term => DeliveryTerm.of(_values[termKey]);
+
+  /// What [wayKey] holds; empty when the document does not say it.
+  Map<Object?, Object?> get _way => switch (_values[wayKey]) { final Map<Object?, Object?> way => way, _ => const {} };
+
+  /// Who sends the goods, as a person chose it; null when nobody did.
+  GoodsSender? get chosenSender => switch (_way['sender']) { final String word => GoodsSender.of(word), _ => null };
+
+  /// Whether the sender a person chose is none of those the delivery term leaves.
+  bool get senderAgainstTerm => switch ((chosenSender, DeliveryTermCode.of(term?.code ?? ''))) {
+    (final sender?, final code?) => !code.senders.contains(sender),
+    _ => false,
+  };
+
+  /// Who sends the goods: what a person chose, or the one sender of the delivery term. Null when nobody said it, when the term
+  /// leaves two, and when the choice does not fit the term: the twin of the server's goods_way_sender.
+  GoodsSender? get sender => senderAgainstTerm ? null : chosenSender ?? term?.sender;
+
+  /// The country goods go to that the customer collects; empty when nobody said it, and they then count as staying.
+  String get collectedTo => switch (_way['to']) { final String code => code, _ => '' };
+
+  /// The document with [sender] sending its goods.
+  DocumentHandover withSender(GoodsSender? sender) => DocumentHandover({
+    ..._values,
+    wayKey: {..._way, 'sender': sender?.wire},
+  });
+
+  /// The document with the goods its customer collects going to the country [code]; empty for goods that stay.
+  DocumentHandover withCollectedTo(String code) => DocumentHandover({
+    ..._values,
+    wayKey: {..._way, 'to': code.isEmpty ? null : code},
+  });
 
   /// The document with [term]; null takes the stored one away, which a key left out would not.
   DocumentHandover withTerm(DeliveryTerm? term) => DocumentHandover({..._values, termKey: term?.toWire()});

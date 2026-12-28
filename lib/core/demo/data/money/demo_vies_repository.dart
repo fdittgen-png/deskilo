@@ -34,13 +34,14 @@ import '../../../../features/money/domain/vies_repository.dart';
 
 /// VIES checks of the Demo's members, read from their profiles' numbers.
 class DemoViesRepository implements ViesRepository {
-  DemoViesRepository({required this.vatIdOf, required this.now});
+  DemoViesRepository({required this.vatIdOf, required this.now, Map<String, ViesCheck>? checks}) : _checks = checks ?? {};
 
   /// The VAT number of a member of the space, '' when none.
   final String Function(String memberId) vatIdOf;
   final DateTime Function() now;
 
-  final Map<String, ViesCheck> _checks = {};
+  /// The last check of each member, which the answer for goods sent abroad reads too.
+  final Map<String, ViesCheck> _checks;
 
   @override
   Future<ViesCheck> fetchViesCheck(String memberId) async =>

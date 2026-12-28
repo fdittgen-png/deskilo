@@ -38316,17 +38316,107 @@ abstract class AppLocalizations {
   /// **'The delivery address has no country.'**
   String get goodsAbroadAskAddressCountry;
 
+  /// Notice of goods abroad: a fact that is missing, with a button under it
+  ///
+  /// In en, this message translates to:
+  /// **'The customer’s record does not say whether the customer is a business.'**
+  String get goodsAbroadAskBuyerCapacity;
+
+  /// Notice of goods abroad: a fact that is missing, with a button under it
+  ///
+  /// In en, this message translates to:
+  /// **'The customer’s VAT number is missing.'**
+  String get goodsAbroadAskBuyerVatId;
+
   /// The customer has no country
   ///
   /// In en, this message translates to:
   /// **'The customer has no country. It decides the VAT of the goods.'**
   String get goodsAbroadAskCustomerCountry;
 
+  /// Notice of goods abroad: a fact that is missing, with a button under it
+  ///
+  /// In en, this message translates to:
+  /// **'The postal code of the place the goods leave from is missing or incomplete.'**
+  String get goodsAbroadAskFromPostalCode;
+
   /// Goods of a home customer cross a border
   ///
   /// In en, this message translates to:
   /// **'The goods go from {from} to {to}. Somebody has to say that the home VAT is right.'**
   String goodsAbroadAskHomeVat(String from, String to);
+
+  /// Notice of goods abroad: a fact that is missing, with a button under it
+  ///
+  /// In en, this message translates to:
+  /// **'The postal code of the place the goods go to is missing or incomplete.'**
+  String get goodsAbroadAskPostalCode;
+
+  /// Notice of goods abroad: a fact that is missing, with a button under it
+  ///
+  /// In en, this message translates to:
+  /// **'It is not said who sends the goods, or it does not fit the delivery term.'**
+  String get goodsAbroadAskSender;
+
+  /// Notice of goods abroad: a fact that is missing, with a button under it
+  ///
+  /// In en, this message translates to:
+  /// **'The customer’s VAT number has to be checked. For an invoice this is done on its day.'**
+  String get goodsAbroadAskVatCheck;
+
+  /// Notice of goods abroad: a fact that is missing, with a button under it
+  ///
+  /// In en, this message translates to:
+  /// **'The EU checking service did not answer. The invoice waits until it does.'**
+  String get goodsAbroadAskVatCheckNoAnswer;
+
+  /// Notice of goods abroad: a fact that is missing, with a button under it
+  ///
+  /// In en, this message translates to:
+  /// **'The customer’s VAT number is not from an EU country.'**
+  String get goodsAbroadAskVatIdCountry;
+
+  /// Notice of goods abroad: a fact that is missing, with a button under it
+  ///
+  /// In en, this message translates to:
+  /// **'The customer’s VAT number is from your own country. It must be from another EU country.'**
+  String get goodsAbroadAskVatIdHome;
+
+  /// Notice of goods abroad: a fact that is missing, with a button under it
+  ///
+  /// In en, this message translates to:
+  /// **'The EU checking service does not know the customer’s VAT number.'**
+  String get goodsAbroadAskVatIdInvalid;
+
+  /// Notice of goods abroad, in place of a button: who can fill in the fact
+  ///
+  /// In en, this message translates to:
+  /// **'Somebody who may issue invoices can do this.'**
+  String get goodsAbroadByIssuer;
+
+  /// Notice of goods abroad, in place of a button: who can fill in the fact
+  ///
+  /// In en, this message translates to:
+  /// **'Somebody who may manage customers can do this.'**
+  String get goodsAbroadByManager;
+
+  /// Notice of goods abroad, in place of a button: who can fill in the fact
+  ///
+  /// In en, this message translates to:
+  /// **'Somebody who may change the details of the business can do this.'**
+  String get goodsAbroadByOwner;
+
+  /// Notice of goods abroad, in place of a button: who can fill in the fact
+  ///
+  /// In en, this message translates to:
+  /// **'This person keeps their own details and can add this in their profile.'**
+  String get goodsAbroadByPerson;
+
+  /// Notice of goods abroad
+  ///
+  /// In en, this message translates to:
+  /// **'The check of VAT numbers is switched off. Somebody who manages the functions of the business can switch it on.'**
+  String get goodsAbroadCheckOff;
 
   /// What the sheet confirms
   ///
@@ -38337,8 +38427,62 @@ abstract class AppLocalizations {
   /// Why the goods cannot be invoiced
   ///
   /// In en, this message translates to:
-  /// **'The customer is in another country or is not taxed as one at home. DesKilo invoices goods only to customers at home for now.'**
+  /// **'The customer is in another country or is not taxed as one at home, and DesKilo has no rule for this sale yet. These goods cannot be invoiced here.'**
   String get goodsAbroadCustomerAbroad;
+
+  /// Button in the notice of goods abroad: opens the place where the missing fact is filled in
+  ///
+  /// In en, this message translates to:
+  /// **'Open the address'**
+  String get goodsAbroadDoAddress;
+
+  /// Button in the notice of goods abroad: opens the place where the missing fact is filled in
+  ///
+  /// In en, this message translates to:
+  /// **'Open your business details'**
+  String get goodsAbroadDoBusiness;
+
+  /// Button in the notice of goods abroad: opens the place where the missing fact is filled in
+  ///
+  /// In en, this message translates to:
+  /// **'Check the VAT number'**
+  String get goodsAbroadDoCheck;
+
+  /// Button in the notice of goods abroad: opens the place where the missing fact is filled in
+  ///
+  /// In en, this message translates to:
+  /// **'Check again'**
+  String get goodsAbroadDoCheckAgain;
+
+  /// Button in the notice of goods abroad: opens the place where the missing fact is filled in
+  ///
+  /// In en, this message translates to:
+  /// **'Open the customer’s record'**
+  String get goodsAbroadDoCustomer;
+
+  /// Button in the notice of goods abroad: opens the place where the missing fact is filled in
+  ///
+  /// In en, this message translates to:
+  /// **'Choose who sends the goods'**
+  String get goodsAbroadDoSender;
+
+  /// A missing fact or a refusal of a goods line, after "line 2: "
+  ///
+  /// In en, this message translates to:
+  /// **'whether the customer is a business'**
+  String get goodsAbroadFactBuyerCapacity;
+
+  /// A missing fact or a refusal of a goods line, after "line 2: "
+  ///
+  /// In en, this message translates to:
+  /// **'the customer’s VAT number'**
+  String get goodsAbroadFactBuyerVatId;
+
+  /// A missing fact or a refusal of a goods line, after "line 2: "
+  ///
+  /// In en, this message translates to:
+  /// **'the delivery charge stands beside goods with different VAT; invoice these goods separately'**
+  String get goodsAbroadFactCharge;
 
   /// A missing fact of a document with goods
   ///
@@ -38352,11 +38496,107 @@ abstract class AppLocalizations {
   /// **'the country of the delivery address'**
   String get goodsAbroadFactDeliveryCountry;
 
+  /// A missing fact or a refusal of a goods line, after "line 2: "
+  ///
+  /// In en, this message translates to:
+  /// **'a deposit cannot be invoiced for goods that go to another country'**
+  String get goodsAbroadFactDeposit;
+
+  /// A missing fact or a refusal of a goods line, after "line 2: "
+  ///
+  /// In en, this message translates to:
+  /// **'the postal code of the place the goods leave from'**
+  String get goodsAbroadFactFromPostalCode;
+
   /// A missing fact of a goods line, after "line 2: "
   ///
   /// In en, this message translates to:
   /// **'the goods go to or from another country, and nobody has confirmed the home VAT yet'**
   String get goodsAbroadFactHomeVat;
+
+  /// A missing fact or a refusal of a goods line, after "line 2: "
+  ///
+  /// In en, this message translates to:
+  /// **'the postal code of the place the goods go to'**
+  String get goodsAbroadFactPostalCode;
+
+  /// A missing fact or a refusal of a goods line, after "line 2: "
+  ///
+  /// In en, this message translates to:
+  /// **'the customer is a private person in another EU country'**
+  String get goodsAbroadFactPrivate;
+
+  /// A missing fact or a refusal of a goods line, after "line 2: "
+  ///
+  /// In en, this message translates to:
+  /// **'who sends the goods'**
+  String get goodsAbroadFactSender;
+
+  /// A missing fact or a refusal of a goods line, after "line 2: "
+  ///
+  /// In en, this message translates to:
+  /// **'the customer collects goods that leave the European Union; only goods you send are without VAT'**
+  String get goodsAbroadFactSenderCustomer;
+
+  /// A missing fact or a refusal of a goods line, after "line 2: "
+  ///
+  /// In en, this message translates to:
+  /// **'the goods leave from or go to a place with VAT rules of its own, which DesKilo does not know'**
+  String get goodsAbroadFactTerritory;
+
+  /// A missing fact or a refusal of a goods line, after "line 2: "
+  ///
+  /// In en, this message translates to:
+  /// **'the goods go to another country than the customer’s'**
+  String get goodsAbroadFactThirdCountry;
+
+  /// A missing fact or a refusal of a goods line, after "line 2: "
+  ///
+  /// In en, this message translates to:
+  /// **'the check of the customer’s VAT number today'**
+  String get goodsAbroadFactVatCheck;
+
+  /// A missing fact or a refusal of a goods line, after "line 2: "
+  ///
+  /// In en, this message translates to:
+  /// **'the check of the customer’s VAT number; the EU service did not answer, so the invoice waits'**
+  String get goodsAbroadFactVatCheckNoAnswer;
+
+  /// A missing fact or a refusal of a goods line, after "line 2: "
+  ///
+  /// In en, this message translates to:
+  /// **'a VAT number of the customer from an EU country'**
+  String get goodsAbroadFactVatIdCountry;
+
+  /// A missing fact or a refusal of a goods line, after "line 2: "
+  ///
+  /// In en, this message translates to:
+  /// **'a VAT number of the customer from another EU country; the one given is from your own'**
+  String get goodsAbroadFactVatIdHome;
+
+  /// A missing fact or a refusal of a goods line, after "line 2: "
+  ///
+  /// In en, this message translates to:
+  /// **'a valid VAT number of the customer; the EU checking service does not know the one given'**
+  String get goodsAbroadFactVatIdInvalid;
+
+  /// Notice of goods abroad: the goods are without VAT, and why
+  ///
+  /// In en, this message translates to:
+  /// **'Without VAT: you send the goods out of the European Union, to {country}.'**
+  String goodsAbroadFreeExport(String country);
+
+  /// Notice of goods abroad: the goods are without VAT, and why
+  ///
+  /// In en, this message translates to:
+  /// **'The customer’s VAT number {number} was checked and is valid.'**
+  String goodsAbroadFreeNumber(String number);
+
+  /// Notice of goods abroad: the goods are without VAT, and why
+  ///
+  /// In en, this message translates to:
+  /// **'Without VAT: goods for a business in {country}.'**
+  String goodsAbroadFreeUnion(String country);
 
   /// Button, and title of its sheet
   ///
@@ -38369,6 +38609,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Somebody who may manage customers can add the country.'**
   String get goodsAbroadManagerAdds;
+
+  /// Notice of goods abroad
+  ///
+  /// In en, this message translates to:
+  /// **'An invoice written by hand does not know where the goods go. Make an order for this customer: goods for another country can be invoiced from there.'**
+  String get goodsAbroadOrderCan;
 
   /// No button: the customer has an own profile
   ///
@@ -38508,6 +38754,66 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'DesKilo could not check whether these goods can be invoiced.'**
   String get goodsAbroadUnread;
+
+  /// Fields of who sends the goods and where they go
+  ///
+  /// In en, this message translates to:
+  /// **'Taken from the delivery term {term}.'**
+  String goodsAbroadWayFromTerm(String term);
+
+  /// Fields of who sends the goods and where they go
+  ///
+  /// In en, this message translates to:
+  /// **'This does not fit the delivery term {term}. Choose another sender or another term.'**
+  String goodsAbroadWayNotTerm(String term);
+
+  /// Fields of who sends the goods and where they go
+  ///
+  /// In en, this message translates to:
+  /// **'Where do the goods go?'**
+  String get goodsAbroadWayTo;
+
+  /// Fields of who sends the goods and where they go
+  ///
+  /// In en, this message translates to:
+  /// **'The customer collects them. Without a country they count as staying in {country}.'**
+  String goodsAbroadWayToHint(String country);
+
+  /// Notice of goods abroad
+  ///
+  /// In en, this message translates to:
+  /// **'Save the draft. It then says here whether these goods are without VAT, and what is missing.'**
+  String get goodsAbroadWhenSaved;
+
+  /// Notice of goods abroad: why the goods cannot be invoiced, and what can be done today
+  ///
+  /// In en, this message translates to:
+  /// **'A deposit for goods that go to another country cannot be invoiced yet. Invoice the goods whole, once they are delivered.'**
+  String get goodsAbroadWhyDeposit;
+
+  /// Notice of goods abroad: why the goods cannot be invoiced, and what can be done today
+  ///
+  /// In en, this message translates to:
+  /// **'The customer is a private person in another EU country. DesKilo cannot invoice goods sent there yet. If the customer is a business, say so in the customer’s record.'**
+  String get goodsAbroadWhyPrivate;
+
+  /// Notice of goods abroad: why the goods cannot be invoiced, and what can be done today
+  ///
+  /// In en, this message translates to:
+  /// **'Goods that leave the European Union are without VAT only when you send them yourself or order the carrier. If you do, choose it as the sender.'**
+  String get goodsAbroadWhySenderCustomer;
+
+  /// Notice of goods abroad: why the goods cannot be invoiced, and what can be done today
+  ///
+  /// In en, this message translates to:
+  /// **'The goods leave from or go to a place with VAT rules of its own, such as an island or Monaco. DesKilo does not know them. Ask your accountant how to invoice this sale.'**
+  String get goodsAbroadWhyTerritory;
+
+  /// Notice of goods abroad: why the goods cannot be invoiced, and what can be done today
+  ///
+  /// In en, this message translates to:
+  /// **'The goods go to another country than the customer’s. DesKilo cannot invoice this yet. Have them delivered in the customer’s country, or ask your accountant.'**
+  String get goodsAbroadWhyThirdCountry;
 
   /// #4561 the goods delivery of an invoice or a quote
   ///

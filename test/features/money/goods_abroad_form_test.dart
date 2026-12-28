@@ -223,12 +223,12 @@ void main() {
     expect(_key('goods-abroad-customer-country'), findsNothing);
   });
 
-  testWidgets('goods for a customer abroad cannot be invoiced: the form says it as the page does, and saves the draft', (tester) async {
+  testWidgets('goods for a customer abroad: the form says that saving tells their VAT, promises nothing, and saves the draft', (tester) async {
     final bench = _Bench(country: 'DE');
     await bench.open(tester, _newQuote);
     await _sellMugs(tester);
-    expect(find.text('These goods cannot be invoiced yet'), findsOneWidget);
-    expect(find.textContaining('only to customers at home'), findsOneWidget);
+    expect(_key('goods-abroad-when-saved'), findsOneWidget);
+    expect(find.textContaining('Without VAT:'), findsNothing);
     await _press(tester, 'quote-save-draft');
     expect(await bench.quotes, 1);
   });

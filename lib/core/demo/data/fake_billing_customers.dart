@@ -782,6 +782,9 @@ class FakeCustomerAddressRepository implements CustomerAddressRepository {
   /// The country of the address [id], '' while it says none or is gone.
   String countryOf(String workspaceId, String id) => _of(workspaceId)[id]?.draft.countryCode ?? '';
 
+  /// The postal code of the address [id], '' while it says none or is gone.
+  String postalCodeOf(String workspaceId, String id) => _of(workspaceId)[id]?.draft.postalCode ?? '';
+
   /// Gives the address [id] the country [code] it lacks, at its next revision; a country that stands is kept.
   void giveCountry(String workspaceId, String id, String code) {
     final all = _of(workspaceId);

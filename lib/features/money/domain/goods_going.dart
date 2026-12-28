@@ -9,7 +9,7 @@ import 'standalone_line.dart';
 
 /// Where the goods of each goods line of [lines] go. [handover] is the document's choice, [mode] how its goods change hands,
 /// also when it does not say so itself, and [addresses] the customer's saved ones. Goods that are not delivered change hands
-/// in the country they leave.
+/// in the country they leave, unless the document says where the customer takes them.
 List<GoodsGoing> goodsGoing(
   Iterable<StandaloneLine> lines, {
   required DocumentHandover handover,
@@ -17,7 +17,8 @@ List<GoodsGoing> goodsGoing(
   required List<CustomerAddress> addresses,
   required GoodsAbroadFacts facts,
 }) {
-  final here = (to: facts.fromCountry, addressId: null);
+  final collected = handover.collectedTo;
+  final here = (to: collected.isEmpty ? facts.fromCountry : collected, addressId: null);
   // with no address chosen the server takes the one marked for deliveries, else the customer's own
   final chosen =
       handover.delivery ??

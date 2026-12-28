@@ -36,7 +36,7 @@ void main() {
   GoodsAbroadAnswer answerOf(_Case c, GoodsSaleFacts sale) => goodsAbroadAnswer(
     customer: c.words[1], treatment: 'auto', seller: c.words[0],
     way: (from: c.words[5], to: c.words[6], said: c.said),
-    codeOf: taxes.euCode, taxes: taxes, sale: sale,
+    codeOf: taxes.euCode, abroad: (taxes: taxes, regime: sale.regime, sale: sale),
   );
 
   test('the table of the server is read whole', () {

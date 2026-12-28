@@ -25036,13 +25036,72 @@ class AppLocalizationsIt extends AppLocalizations {
       'L’indirizzo di consegna non ha un Paese.';
 
   @override
+  String get goodsAbroadAskBuyerCapacity =>
+      'La scheda del cliente non dice se è un’impresa.';
+
+  @override
+  String get goodsAbroadAskBuyerVatId => 'Manca la partita IVA del cliente.';
+
+  @override
   String get goodsAbroadAskCustomerCountry =>
       'Il cliente non ha un Paese. Da esso dipende l’IVA della merce.';
+
+  @override
+  String get goodsAbroadAskFromPostalCode =>
+      'Il codice postale del luogo da cui parte la merce manca o è incompleto.';
 
   @override
   String goodsAbroadAskHomeVat(String from, String to) {
     return 'La merce va da $from a $to. Qualcuno deve dire che l’IVA nazionale è quella giusta.';
   }
+
+  @override
+  String get goodsAbroadAskPostalCode =>
+      'Il codice postale del luogo in cui va la merce manca o è incompleto.';
+
+  @override
+  String get goodsAbroadAskSender =>
+      'Non è detto chi spedisce la merce, o non corrisponde alla condizione di consegna.';
+
+  @override
+  String get goodsAbroadAskVatCheck =>
+      'La partita IVA del cliente va verificata. Per una fattura si fa il giorno stesso.';
+
+  @override
+  String get goodsAbroadAskVatCheckNoAnswer =>
+      'Il servizio di verifica dell’UE non ha risposto. La fattura aspetta la risposta.';
+
+  @override
+  String get goodsAbroadAskVatIdCountry =>
+      'La partita IVA del cliente non è di un paese UE.';
+
+  @override
+  String get goodsAbroadAskVatIdHome =>
+      'La partita IVA del cliente è del Suo paese. Deve essere di un altro paese UE.';
+
+  @override
+  String get goodsAbroadAskVatIdInvalid =>
+      'Il servizio di verifica dell’UE non conosce la partita IVA del cliente.';
+
+  @override
+  String get goodsAbroadByIssuer =>
+      'Può farlo chi ha il permesso di emettere fatture.';
+
+  @override
+  String get goodsAbroadByManager =>
+      'Può farlo chi ha il permesso di gestire i clienti.';
+
+  @override
+  String get goodsAbroadByOwner =>
+      'Può farlo chi ha il permesso di modificare i dati dell’impresa.';
+
+  @override
+  String get goodsAbroadByPerson =>
+      'Questa persona gestisce i propri dati e può aggiungerlo nel suo profilo.';
+
+  @override
+  String get goodsAbroadCheckOff =>
+      'La verifica delle partite IVA è disattivata. Può attivarla chi gestisce le funzioni dell’impresa.';
 
   @override
   String goodsAbroadConfirming(String from, String to) {
@@ -25051,7 +25110,35 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get goodsAbroadCustomerAbroad =>
-      'Il cliente è in un altro Paese o non è tassato come un cliente nazionale. Per ora DesKilo fattura merci solo ai clienti del Paese.';
+      'Il cliente è in un altro paese o non è tassato come uno nazionale, e DesKilo non ha ancora una regola per questa vendita. Questa merce non si può fatturare qui.';
+
+  @override
+  String get goodsAbroadDoAddress => 'Aprire l’indirizzo';
+
+  @override
+  String get goodsAbroadDoBusiness => 'Aprire i dati della Sua impresa';
+
+  @override
+  String get goodsAbroadDoCheck => 'Verificare la partita IVA';
+
+  @override
+  String get goodsAbroadDoCheckAgain => 'Verificare di nuovo';
+
+  @override
+  String get goodsAbroadDoCustomer => 'Aprire la scheda del cliente';
+
+  @override
+  String get goodsAbroadDoSender => 'Scegliere chi spedisce la merce';
+
+  @override
+  String get goodsAbroadFactBuyerCapacity => 'se il cliente è un’impresa';
+
+  @override
+  String get goodsAbroadFactBuyerVatId => 'la partita IVA del cliente';
+
+  @override
+  String get goodsAbroadFactCharge =>
+      'le spese di consegna stanno accanto a merce con IVA diversa; fatturi questa merce separatamente';
 
   @override
   String get goodsAbroadFactCustomerCountry => 'il Paese del cliente';
@@ -25061,8 +25148,74 @@ class AppLocalizationsIt extends AppLocalizations {
       'il Paese dell’indirizzo di consegna';
 
   @override
+  String get goodsAbroadFactDeposit =>
+      'non si può fatturare un acconto per merce che va in un altro paese';
+
+  @override
+  String get goodsAbroadFactFromPostalCode =>
+      'il codice postale del luogo da cui parte la merce';
+
+  @override
   String get goodsAbroadFactHomeVat =>
       'la merce va in un altro Paese o ne proviene, e nessuno ha ancora confermato l’IVA nazionale';
+
+  @override
+  String get goodsAbroadFactPostalCode =>
+      'il codice postale del luogo in cui va la merce';
+
+  @override
+  String get goodsAbroadFactPrivate =>
+      'il cliente è un privato in un altro paese UE';
+
+  @override
+  String get goodsAbroadFactSender => 'chi spedisce la merce';
+
+  @override
+  String get goodsAbroadFactSenderCustomer =>
+      'il cliente ritira merce che lascia l’Unione europea; senza IVA è solo la merce che spedisce Lei';
+
+  @override
+  String get goodsAbroadFactTerritory =>
+      'la merce parte da un luogo o va in un luogo con regole IVA proprie, che DesKilo non conosce';
+
+  @override
+  String get goodsAbroadFactThirdCountry =>
+      'la merce va in un paese diverso da quello del cliente';
+
+  @override
+  String get goodsAbroadFactVatCheck =>
+      'la verifica di oggi della partita IVA del cliente';
+
+  @override
+  String get goodsAbroadFactVatCheckNoAnswer =>
+      'la verifica della partita IVA del cliente; il servizio dell’UE non ha risposto, quindi la fattura aspetta';
+
+  @override
+  String get goodsAbroadFactVatIdCountry =>
+      'una partita IVA del cliente di un paese UE';
+
+  @override
+  String get goodsAbroadFactVatIdHome =>
+      'una partita IVA del cliente di un altro paese UE; quella indicata è del Suo paese';
+
+  @override
+  String get goodsAbroadFactVatIdInvalid =>
+      'una partita IVA valida del cliente; il servizio dell’UE non conosce quella indicata';
+
+  @override
+  String goodsAbroadFreeExport(String country) {
+    return 'Senza IVA: Lei spedisce la merce fuori dall’Unione europea, in $country.';
+  }
+
+  @override
+  String goodsAbroadFreeNumber(String number) {
+    return 'La partita IVA $number del cliente è stata verificata ed è valida.';
+  }
+
+  @override
+  String goodsAbroadFreeUnion(String country) {
+    return 'Senza IVA: merce per un’impresa in $country.';
+  }
 
   @override
   String get goodsAbroadGiveCountry => 'Aggiungi il Paese';
@@ -25070,6 +25223,10 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get goodsAbroadManagerAdds =>
       'Chi può gestire i clienti può aggiungere il Paese.';
+
+  @override
+  String get goodsAbroadOrderCan =>
+      'Una fattura scritta a mano non sa dove va la merce. Crei un ordine per questo cliente: da lì si può fatturare merce per un altro paese.';
 
   @override
   String get goodsAbroadPersonAdds =>
@@ -25159,6 +25316,48 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get goodsAbroadUnread =>
       'DesKilo non ha potuto verificare se questa merce può essere fatturata.';
+
+  @override
+  String goodsAbroadWayFromTerm(String term) {
+    return 'Preso dalla condizione di consegna $term.';
+  }
+
+  @override
+  String goodsAbroadWayNotTerm(String term) {
+    return 'Non corrisponde alla condizione di consegna $term. Scelga un altro mittente o un’altra condizione.';
+  }
+
+  @override
+  String get goodsAbroadWayTo => 'Dove va la merce?';
+
+  @override
+  String goodsAbroadWayToHint(String country) {
+    return 'Il cliente la ritira. Senza paese si intende che resta in $country.';
+  }
+
+  @override
+  String get goodsAbroadWhenSaved =>
+      'Salvi la bozza. Poi qui si legge se questa merce è senza IVA e che cosa manca.';
+
+  @override
+  String get goodsAbroadWhyDeposit =>
+      'Un acconto per merce che va in un altro paese non si può ancora fatturare. Fatturi la merce per intero dopo la consegna.';
+
+  @override
+  String get goodsAbroadWhyPrivate =>
+      'Il cliente è un privato in un altro paese UE. DesKilo non può ancora fatturare merce spedita lì. Se il cliente è un’impresa, lo indichi nella sua scheda.';
+
+  @override
+  String get goodsAbroadWhySenderCustomer =>
+      'La merce che lascia l’Unione europea è senza IVA solo se la spedisce Lei o se ordina Lei il trasporto. In tal caso lo scelga come mittente.';
+
+  @override
+  String get goodsAbroadWhyTerritory =>
+      'La merce parte da un luogo o va in un luogo con regole IVA proprie, per esempio un’isola o Monaco. DesKilo non le conosce. Chieda al Suo commercialista come fatturare questa vendita.';
+
+  @override
+  String get goodsAbroadWhyThirdCountry =>
+      'La merce va in un paese diverso da quello del cliente. DesKilo non può ancora fatturarla. La faccia consegnare nel paese del cliente o chieda al Suo commercialista.';
 
   @override
   String get goodsDeliverAction => 'Consegnare';

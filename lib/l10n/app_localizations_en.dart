@@ -24832,13 +24832,73 @@ class AppLocalizationsEn extends AppLocalizations {
       'The delivery address has no country.';
 
   @override
+  String get goodsAbroadAskBuyerCapacity =>
+      'The customer’s record does not say whether the customer is a business.';
+
+  @override
+  String get goodsAbroadAskBuyerVatId =>
+      'The customer’s VAT number is missing.';
+
+  @override
   String get goodsAbroadAskCustomerCountry =>
       'The customer has no country. It decides the VAT of the goods.';
+
+  @override
+  String get goodsAbroadAskFromPostalCode =>
+      'The postal code of the place the goods leave from is missing or incomplete.';
 
   @override
   String goodsAbroadAskHomeVat(String from, String to) {
     return 'The goods go from $from to $to. Somebody has to say that the home VAT is right.';
   }
+
+  @override
+  String get goodsAbroadAskPostalCode =>
+      'The postal code of the place the goods go to is missing or incomplete.';
+
+  @override
+  String get goodsAbroadAskSender =>
+      'It is not said who sends the goods, or it does not fit the delivery term.';
+
+  @override
+  String get goodsAbroadAskVatCheck =>
+      'The customer’s VAT number has to be checked. For an invoice this is done on its day.';
+
+  @override
+  String get goodsAbroadAskVatCheckNoAnswer =>
+      'The EU checking service did not answer. The invoice waits until it does.';
+
+  @override
+  String get goodsAbroadAskVatIdCountry =>
+      'The customer’s VAT number is not from an EU country.';
+
+  @override
+  String get goodsAbroadAskVatIdHome =>
+      'The customer’s VAT number is from your own country. It must be from another EU country.';
+
+  @override
+  String get goodsAbroadAskVatIdInvalid =>
+      'The EU checking service does not know the customer’s VAT number.';
+
+  @override
+  String get goodsAbroadByIssuer =>
+      'Somebody who may issue invoices can do this.';
+
+  @override
+  String get goodsAbroadByManager =>
+      'Somebody who may manage customers can do this.';
+
+  @override
+  String get goodsAbroadByOwner =>
+      'Somebody who may change the details of the business can do this.';
+
+  @override
+  String get goodsAbroadByPerson =>
+      'This person keeps their own details and can add this in their profile.';
+
+  @override
+  String get goodsAbroadCheckOff =>
+      'The check of VAT numbers is switched off. Somebody who manages the functions of the business can switch it on.';
 
   @override
   String goodsAbroadConfirming(String from, String to) {
@@ -24847,7 +24907,36 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get goodsAbroadCustomerAbroad =>
-      'The customer is in another country or is not taxed as one at home. DesKilo invoices goods only to customers at home for now.';
+      'The customer is in another country or is not taxed as one at home, and DesKilo has no rule for this sale yet. These goods cannot be invoiced here.';
+
+  @override
+  String get goodsAbroadDoAddress => 'Open the address';
+
+  @override
+  String get goodsAbroadDoBusiness => 'Open your business details';
+
+  @override
+  String get goodsAbroadDoCheck => 'Check the VAT number';
+
+  @override
+  String get goodsAbroadDoCheckAgain => 'Check again';
+
+  @override
+  String get goodsAbroadDoCustomer => 'Open the customer’s record';
+
+  @override
+  String get goodsAbroadDoSender => 'Choose who sends the goods';
+
+  @override
+  String get goodsAbroadFactBuyerCapacity =>
+      'whether the customer is a business';
+
+  @override
+  String get goodsAbroadFactBuyerVatId => 'the customer’s VAT number';
+
+  @override
+  String get goodsAbroadFactCharge =>
+      'the delivery charge stands beside goods with different VAT; invoice these goods separately';
 
   @override
   String get goodsAbroadFactCustomerCountry => 'the customer’s country';
@@ -24857,8 +24946,74 @@ class AppLocalizationsEn extends AppLocalizations {
       'the country of the delivery address';
 
   @override
+  String get goodsAbroadFactDeposit =>
+      'a deposit cannot be invoiced for goods that go to another country';
+
+  @override
+  String get goodsAbroadFactFromPostalCode =>
+      'the postal code of the place the goods leave from';
+
+  @override
   String get goodsAbroadFactHomeVat =>
       'the goods go to or from another country, and nobody has confirmed the home VAT yet';
+
+  @override
+  String get goodsAbroadFactPostalCode =>
+      'the postal code of the place the goods go to';
+
+  @override
+  String get goodsAbroadFactPrivate =>
+      'the customer is a private person in another EU country';
+
+  @override
+  String get goodsAbroadFactSender => 'who sends the goods';
+
+  @override
+  String get goodsAbroadFactSenderCustomer =>
+      'the customer collects goods that leave the European Union; only goods you send are without VAT';
+
+  @override
+  String get goodsAbroadFactTerritory =>
+      'the goods leave from or go to a place with VAT rules of its own, which DesKilo does not know';
+
+  @override
+  String get goodsAbroadFactThirdCountry =>
+      'the goods go to another country than the customer’s';
+
+  @override
+  String get goodsAbroadFactVatCheck =>
+      'the check of the customer’s VAT number today';
+
+  @override
+  String get goodsAbroadFactVatCheckNoAnswer =>
+      'the check of the customer’s VAT number; the EU service did not answer, so the invoice waits';
+
+  @override
+  String get goodsAbroadFactVatIdCountry =>
+      'a VAT number of the customer from an EU country';
+
+  @override
+  String get goodsAbroadFactVatIdHome =>
+      'a VAT number of the customer from another EU country; the one given is from your own';
+
+  @override
+  String get goodsAbroadFactVatIdInvalid =>
+      'a valid VAT number of the customer; the EU checking service does not know the one given';
+
+  @override
+  String goodsAbroadFreeExport(String country) {
+    return 'Without VAT: you send the goods out of the European Union, to $country.';
+  }
+
+  @override
+  String goodsAbroadFreeNumber(String number) {
+    return 'The customer’s VAT number $number was checked and is valid.';
+  }
+
+  @override
+  String goodsAbroadFreeUnion(String country) {
+    return 'Without VAT: goods for a business in $country.';
+  }
 
   @override
   String get goodsAbroadGiveCountry => 'Add the country';
@@ -24866,6 +25021,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get goodsAbroadManagerAdds =>
       'Somebody who may manage customers can add the country.';
+
+  @override
+  String get goodsAbroadOrderCan =>
+      'An invoice written by hand does not know where the goods go. Make an order for this customer: goods for another country can be invoiced from there.';
 
   @override
   String get goodsAbroadPersonAdds =>
@@ -24953,6 +25112,48 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get goodsAbroadUnread =>
       'DesKilo could not check whether these goods can be invoiced.';
+
+  @override
+  String goodsAbroadWayFromTerm(String term) {
+    return 'Taken from the delivery term $term.';
+  }
+
+  @override
+  String goodsAbroadWayNotTerm(String term) {
+    return 'This does not fit the delivery term $term. Choose another sender or another term.';
+  }
+
+  @override
+  String get goodsAbroadWayTo => 'Where do the goods go?';
+
+  @override
+  String goodsAbroadWayToHint(String country) {
+    return 'The customer collects them. Without a country they count as staying in $country.';
+  }
+
+  @override
+  String get goodsAbroadWhenSaved =>
+      'Save the draft. It then says here whether these goods are without VAT, and what is missing.';
+
+  @override
+  String get goodsAbroadWhyDeposit =>
+      'A deposit for goods that go to another country cannot be invoiced yet. Invoice the goods whole, once they are delivered.';
+
+  @override
+  String get goodsAbroadWhyPrivate =>
+      'The customer is a private person in another EU country. DesKilo cannot invoice goods sent there yet. If the customer is a business, say so in the customer’s record.';
+
+  @override
+  String get goodsAbroadWhySenderCustomer =>
+      'Goods that leave the European Union are without VAT only when you send them yourself or order the carrier. If you do, choose it as the sender.';
+
+  @override
+  String get goodsAbroadWhyTerritory =>
+      'The goods leave from or go to a place with VAT rules of its own, such as an island or Monaco. DesKilo does not know them. Ask your accountant how to invoice this sale.';
+
+  @override
+  String get goodsAbroadWhyThirdCountry =>
+      'The goods go to another country than the customer’s. DesKilo cannot invoice this yet. Have them delivered in the customer’s country, or ask your accountant.';
 
   @override
   String get goodsDeliverAction => 'Deliver';

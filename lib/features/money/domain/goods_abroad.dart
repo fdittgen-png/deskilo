@@ -3,7 +3,6 @@
 // What the server answers for the goods of a document that cross a border, as a page reads it, and the same answer for a
 // document being written. The rule itself stands in goods_abroad_answer.dart.
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
-import 'package:deskilo_tax_reference/deskilo_tax_reference.dart' show TaxReferenceSet;
 
 import 'delivery_term.dart';
 import 'goods_abroad_answer.dart';
@@ -196,15 +195,14 @@ class GoodsAbroadFacts {
 
   /// What can be said of the goods of a quote or an order as its form stands: each line goes where [going] says, and [said]
   /// is what was said about the home VAT of the document so far. [codeOf] gives the one code of a country that has two. A
-  /// customer abroad is asked about by the rules in [taxes] for a business of the VAT [regime]; the facts of the sale are the
-  /// server's, so what they decide is said after saving and never guessed here.
+  /// customer abroad is asked about by the rules [abroad]; the facts of the sale are the server's, so what they decide is said
+  /// after saving and never guessed here.
   GoodsAbroad ofForm(
     Iterable<GoodsGoing> going, {
     required List<GoodsHomeVatSaid> said,
     required String Function(String code) codeOf,
-    TaxReferenceSet? taxes,
-    String? regime,
-  }) => _answer(going, from: fromCountry, said: said, codeOf: codeOf, taxes: taxes, regime: regime);
+    GoodsAbroadRules? abroad,
+  }) => _answer(going, from: fromCountry, said: said, codeOf: codeOf, abroad: abroad);
 
   /// The answer for goods that leave [from] and go where [going] says.
   GoodsAbroad _answer(
@@ -212,8 +210,7 @@ class GoodsAbroadFacts {
     required String from,
     required List<GoodsHomeVatSaid> said,
     required String Function(String code) codeOf,
-    TaxReferenceSet? taxes,
-    String? regime,
+    GoodsAbroadRules? abroad,
   }) {
     final of = GoodsAbroad.of(_raw)!;
     return GoodsAbroad._(
@@ -238,8 +235,7 @@ class GoodsAbroadFacts {
                 seller: sellerCountry,
                 way: (from: from, to: goes, said: said.any((s) => s.from == from && s.to == goes)),
                 codeOf: codeOf,
-                taxes: taxes,
-                regime: regime,
+                abroad: abroad,
               )) {
                 GoodsAbroadAnswer.deliveryCountry when to == null => GoodsAbroadAnswer.unknown,
                 final answer => answer,

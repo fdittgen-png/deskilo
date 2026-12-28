@@ -25083,13 +25083,72 @@ class AppLocalizationsDe extends AppLocalizations {
       'Bei der Lieferadresse fehlt das Land.';
 
   @override
+  String get goodsAbroadAskBuyerCapacity =>
+      'In den Angaben des Kunden steht nicht, ob er ein Unternehmen ist.';
+
+  @override
+  String get goodsAbroadAskBuyerVatId => 'Die USt-IdNr. des Kunden fehlt.';
+
+  @override
   String get goodsAbroadAskCustomerCountry =>
       'Beim Kunden fehlt das Land. Davon hängt die Umsatzsteuer der Ware ab.';
+
+  @override
+  String get goodsAbroadAskFromPostalCode =>
+      'Die Postleitzahl des Ortes, an dem die Ware abgeht, fehlt oder ist unvollständig.';
 
   @override
   String goodsAbroadAskHomeVat(String from, String to) {
     return 'Die Ware geht von $from nach $to. Jemand muss sagen, dass die inländische Umsatzsteuer richtig ist.';
   }
+
+  @override
+  String get goodsAbroadAskPostalCode =>
+      'Die Postleitzahl des Ortes, an den die Ware geht, fehlt oder ist unvollständig.';
+
+  @override
+  String get goodsAbroadAskSender =>
+      'Es steht nicht da, wer die Ware versendet, oder es passt nicht zur Lieferbedingung.';
+
+  @override
+  String get goodsAbroadAskVatCheck =>
+      'Die USt-IdNr. des Kunden muss geprüft werden. Für eine Rechnung geschieht das an ihrem Tag.';
+
+  @override
+  String get goodsAbroadAskVatCheckNoAnswer =>
+      'Der Prüfdienst der EU hat nicht geantwortet. Die Rechnung wartet, bis er antwortet.';
+
+  @override
+  String get goodsAbroadAskVatIdCountry =>
+      'Die USt-IdNr. des Kunden ist aus keinem EU-Land.';
+
+  @override
+  String get goodsAbroadAskVatIdHome =>
+      'Die USt-IdNr. des Kunden ist aus Ihrem eigenen Land. Sie muss aus einem anderen EU-Land sein.';
+
+  @override
+  String get goodsAbroadAskVatIdInvalid =>
+      'Der Prüfdienst der EU kennt die USt-IdNr. des Kunden nicht.';
+
+  @override
+  String get goodsAbroadByIssuer =>
+      'Das kann jemand tun, der Rechnungen ausstellen darf.';
+
+  @override
+  String get goodsAbroadByManager =>
+      'Das kann jemand tun, der Kunden verwalten darf.';
+
+  @override
+  String get goodsAbroadByOwner =>
+      'Das kann jemand tun, der die Angaben des Unternehmens ändern darf.';
+
+  @override
+  String get goodsAbroadByPerson =>
+      'Diese Person pflegt ihre Angaben selbst und kann das in ihrem Profil ergänzen.';
+
+  @override
+  String get goodsAbroadCheckOff =>
+      'Die Prüfung der USt-IdNr. ist ausgeschaltet. Jemand, der die Funktionen des Unternehmens verwaltet, kann sie einschalten.';
 
   @override
   String goodsAbroadConfirming(String from, String to) {
@@ -25098,7 +25157,36 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get goodsAbroadCustomerAbroad =>
-      'Der Kunde ist in einem anderen Land oder wird nicht wie ein inländischer besteuert. DesKilo stellt Waren vorerst nur Kunden im Inland in Rechnung.';
+      'Der Kunde ist in einem anderen Land oder wird nicht wie ein inländischer besteuert, und DesKilo hat für diesen Verkauf noch keine Regel. Diese Ware kann hier nicht berechnet werden.';
+
+  @override
+  String get goodsAbroadDoAddress => 'Adresse öffnen';
+
+  @override
+  String get goodsAbroadDoBusiness => 'Angaben Ihres Unternehmens öffnen';
+
+  @override
+  String get goodsAbroadDoCheck => 'USt-IdNr. prüfen';
+
+  @override
+  String get goodsAbroadDoCheckAgain => 'Noch einmal prüfen';
+
+  @override
+  String get goodsAbroadDoCustomer => 'Angaben des Kunden öffnen';
+
+  @override
+  String get goodsAbroadDoSender => 'Wählen, wer die Ware versendet';
+
+  @override
+  String get goodsAbroadFactBuyerCapacity => 'ob der Kunde ein Unternehmen ist';
+
+  @override
+  String get goodsAbroadFactBuyerVatId =>
+      'die Umsatzsteuer-Nummer des Kunden (USt-IdNr.)';
+
+  @override
+  String get goodsAbroadFactCharge =>
+      'die Lieferkosten stehen neben Ware mit unterschiedlicher Mehrwertsteuer; berechnen Sie diese Ware getrennt';
 
   @override
   String get goodsAbroadFactCustomerCountry => 'das Land des Kunden';
@@ -25107,8 +25195,74 @@ class AppLocalizationsDe extends AppLocalizations {
   String get goodsAbroadFactDeliveryCountry => 'das Land der Lieferadresse';
 
   @override
+  String get goodsAbroadFactDeposit =>
+      'eine Anzahlung kann für Ware in ein anderes Land nicht berechnet werden';
+
+  @override
+  String get goodsAbroadFactFromPostalCode =>
+      'die Postleitzahl des Ortes, an dem die Ware abgeht';
+
+  @override
   String get goodsAbroadFactHomeVat =>
       'die Ware geht in ein anderes Land oder kommt von dort, und noch niemand hat die inländische Umsatzsteuer bestätigt';
+
+  @override
+  String get goodsAbroadFactPostalCode =>
+      'die Postleitzahl des Ortes, an den die Ware geht';
+
+  @override
+  String get goodsAbroadFactPrivate =>
+      'der Kunde ist eine Privatperson in einem anderen EU-Land';
+
+  @override
+  String get goodsAbroadFactSender => 'wer die Ware versendet';
+
+  @override
+  String get goodsAbroadFactSenderCustomer =>
+      'der Kunde holt Ware ab, die die Europäische Union verlässt; ohne Mehrwertsteuer ist nur Ware, die Sie versenden';
+
+  @override
+  String get goodsAbroadFactTerritory =>
+      'die Ware kommt aus oder geht an einen Ort mit eigenen Mehrwertsteuer-Regeln, die DesKilo nicht kennt';
+
+  @override
+  String get goodsAbroadFactThirdCountry =>
+      'die Ware geht in ein anderes Land als das des Kunden';
+
+  @override
+  String get goodsAbroadFactVatCheck =>
+      'die heutige Prüfung der USt-IdNr. des Kunden';
+
+  @override
+  String get goodsAbroadFactVatCheckNoAnswer =>
+      'die Prüfung der USt-IdNr. des Kunden; der Dienst der EU hat nicht geantwortet, darum wartet die Rechnung';
+
+  @override
+  String get goodsAbroadFactVatIdCountry =>
+      'eine USt-IdNr. des Kunden aus einem EU-Land';
+
+  @override
+  String get goodsAbroadFactVatIdHome =>
+      'eine USt-IdNr. des Kunden aus einem anderen EU-Land; die eingetragene ist aus Ihrem eigenen';
+
+  @override
+  String get goodsAbroadFactVatIdInvalid =>
+      'eine gültige USt-IdNr. des Kunden; der Prüfdienst der EU kennt die eingetragene nicht';
+
+  @override
+  String goodsAbroadFreeExport(String country) {
+    return 'Ohne Mehrwertsteuer: Sie versenden die Ware aus der Europäischen Union hinaus, nach $country.';
+  }
+
+  @override
+  String goodsAbroadFreeNumber(String number) {
+    return 'Die USt-IdNr. $number des Kunden wurde geprüft und ist gültig.';
+  }
+
+  @override
+  String goodsAbroadFreeUnion(String country) {
+    return 'Ohne Mehrwertsteuer: Ware für ein Unternehmen in $country.';
+  }
 
   @override
   String get goodsAbroadGiveCountry => 'Land ergänzen';
@@ -25116,6 +25270,10 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get goodsAbroadManagerAdds =>
       'Wer Kunden verwalten darf, kann das Land ergänzen.';
+
+  @override
+  String get goodsAbroadOrderCan =>
+      'Eine frei geschriebene Rechnung weiß nicht, wohin die Ware geht. Legen Sie für diesen Kunden einen Auftrag an: Von dort kann Ware für ein anderes Land berechnet werden.';
 
   @override
   String get goodsAbroadPersonAdds =>
@@ -25208,6 +25366,48 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get goodsAbroadUnread =>
       'DesKilo konnte nicht prüfen, ob diese Ware in Rechnung gestellt werden kann.';
+
+  @override
+  String goodsAbroadWayFromTerm(String term) {
+    return 'Aus der Lieferbedingung $term übernommen.';
+  }
+
+  @override
+  String goodsAbroadWayNotTerm(String term) {
+    return 'Das passt nicht zur Lieferbedingung $term. Wählen Sie einen anderen Versender oder eine andere Bedingung.';
+  }
+
+  @override
+  String get goodsAbroadWayTo => 'Wohin geht die Ware?';
+
+  @override
+  String goodsAbroadWayToHint(String country) {
+    return 'Der Kunde holt sie ab. Ohne Land gilt, dass sie hier bleiben: $country.';
+  }
+
+  @override
+  String get goodsAbroadWhenSaved =>
+      'Speichern Sie den Entwurf. Dann steht hier, ob diese Ware ohne Mehrwertsteuer ist und was fehlt.';
+
+  @override
+  String get goodsAbroadWhyDeposit =>
+      'Eine Anzahlung für Ware in ein anderes Land kann noch nicht berechnet werden. Berechnen Sie die Ware ganz, sobald sie geliefert ist.';
+
+  @override
+  String get goodsAbroadWhyPrivate =>
+      'Der Kunde ist eine Privatperson in einem anderen EU-Land. DesKilo kann Ware dorthin noch nicht berechnen. Ist der Kunde ein Unternehmen, dann tragen Sie das in seinen Angaben ein.';
+
+  @override
+  String get goodsAbroadWhySenderCustomer =>
+      'Ware, die die Europäische Union verlässt, ist nur ohne Mehrwertsteuer, wenn Sie sie selbst versenden oder den Transport beauftragen. Tun Sie das, dann wählen Sie es als Versender.';
+
+  @override
+  String get goodsAbroadWhyTerritory =>
+      'Die Ware kommt aus oder geht an einen Ort mit eigenen Mehrwertsteuer-Regeln, zum Beispiel eine Insel oder Monaco. DesKilo kennt sie nicht. Fragen Sie Ihre Steuerberatung, wie Sie diesen Verkauf berechnen.';
+
+  @override
+  String get goodsAbroadWhyThirdCountry =>
+      'Die Ware geht in ein anderes Land als das des Kunden. DesKilo kann das noch nicht berechnen. Lassen Sie sie in das Land des Kunden liefern oder fragen Sie Ihre Steuerberatung.';
 
   @override
   String get goodsDeliverAction => 'Liefern';
