@@ -269,6 +269,28 @@ $fn$;
 revoke execute on function public.remove_customer_vat_number_v1(uuid, uuid, uuid) from public, anon;
 grant execute on function public.remove_customer_vat_number_v1(uuid, uuid, uuid) to authenticated;
 
+-- Deletes the further VAT numbers of the member [p_member] with their answers. No request keeps an answer that holds one: saving,
+-- checking and removing a number are no kept requests.
+create function public.customer_vat_numbers_erase(p_workspace_id uuid, p_member uuid) returns void
+language sql security definer set search_path = public as $fn$
+  delete from public.customer_vat_numbers where workspace_id = p_workspace_id and member_id = p_member;
+$fn$;
+revoke execute on function public.customer_vat_numbers_erase(uuid, uuid) from public, anon, authenticated;
+
+-- they go with the customer: when its records are erased, and when a one-time customer that nothing refers to is released
+select pg_temp.patch('public.member_records_erase(uuid,uuid)', array[array[
+  $o$    perform public.customer_addresses_erase(p_workspace, v_id);$o$,
+  $n$    perform public.customer_addresses_erase(p_workspace, v_id);
+    perform public.customer_vat_numbers_erase(p_workspace, v_id);$n$]]);
+select pg_temp.patch('public.one_time_customer_release(uuid,uuid)', array[array[
+  $o$       -- the party and the addresses are the customer's own and go with it
+       and c.conrelid not in ('public.billing_parties'::regclass, 'public.customer_addresses'::regclass)$o$,
+  $n$       -- the party, the addresses and the VAT numbers are the customer's own and go with it
+       and c.conrelid not in ('public.billing_parties'::regclass, 'public.customer_addresses'::regclass, 'public.customer_vat_numbers'::regclass)$n$], array[
+  $o$  perform public.customer_addresses_erase(p_workspace, p_member);$o$,
+  $n$  perform public.customer_addresses_erase(p_workspace, p_member);
+  perform public.customer_vat_numbers_erase(p_workspace, p_member);$n$]]);
+
 -- The last answer of the checking service for the number [p_vat_id] of the customer [p_member_id], whichever of its numbers it is;
 -- null when this very number was never asked about.
 create function public.customer_vat_check(p_member_id uuid, p_vat_id text) returns jsonb
@@ -281,7 +303,8 @@ language sql stable security definer set search_path = public as $fn$
            where n.member_id = p_member_id) c
    where c.vies_status is not null and btrim(coalesce(p_vat_id, '')) <> ''
      and public.vies_vat_parts(c.vies_vat_id, '') = public.vies_vat_parts(p_vat_id, '')
-   order by c.i limit 1;
+   -- a number that was the first one can be a further one now: the newest answer about it holds, whichever row it stands on
+   order by c.vies_checked_at desc nulls last, c.i limit 1;
 $fn$;
 revoke execute on function public.customer_vat_check(uuid, text) from public, anon, authenticated;
 

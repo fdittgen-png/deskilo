@@ -168,6 +168,14 @@ void main() {
     expect(await asked(), isTrue);
   });
 
+  test('the newest answer about a number is the one that counts', () {
+    final day = DateTime(2026, 10, 5), bench = _Bench();
+    final checks = bench.fixture.viesChecks
+      ..keep(_customer, ViesCheck(vatId: 'DE100000017', status: ViesStatus.valid, checkedAt: day.subtract(const Duration(days: 3))))
+      ..keep(_customer, ViesCheck(vatId: 'DE 100000017', status: ViesStatus.invalid, checkedAt: day));
+    expect(checks.stateOf(_customer, 'DE100000017', day, days: 30), 'invalid');
+  });
+
   test('what was said on a quote about the sender holds for its order, and the quote counts no VAT', () async {
     final bench = _Bench();
     await bench.check();

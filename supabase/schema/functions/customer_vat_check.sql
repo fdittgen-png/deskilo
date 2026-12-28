@@ -14,5 +14,6 @@ AS $function$
            where n.member_id = p_member_id) c
    where c.vies_status is not null and btrim(coalesce(p_vat_id, '')) <> ''
      and public.vies_vat_parts(c.vies_vat_id, '') = public.vies_vat_parts(p_vat_id, '')
-   order by c.i limit 1;
+   -- a number that was the first one can be a further one now: the newest answer about it holds, whichever row it stands on
+   order by c.vies_checked_at desc nulls last, c.i limit 1;
 $function$

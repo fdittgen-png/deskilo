@@ -3,7 +3,7 @@
 -- official text beside each, then an order to Germany and one to Switzerland from the page to the invoice, the return and the
 -- credit note. Rolled back.
 begin;
-select plan(107);
+select plan(112);
 
 create function pg_temp.u(n int) returns uuid language sql immutable as $$
   select ('00000000-0000-4000-8000-0000a1b4' || lpad(n::text, 4, '0'))::uuid;
@@ -435,5 +435,36 @@ select matches(pg_temp.run_as(1, format('select public.records_join_v1(%1$L, %2$
   pg_temp.u(101), current_setting('c.two'), current_setting('c.twin'), pg_temp.u(723))), '^[{]', 'the two records are joined');
 select is((select string_agg(n.vat_id, ' ' order by n.country collate "C") from public.customer_vat_numbers n where n.member_id = current_setting('c.two')::uuid),
   'DE123456789 IT12345678901', 'the record that stays keeps its number of a country and takes the one it has none for');
+
+-- ── the newest answer about a number holds ──
+do $$ begin
+  perform set_config('c.turn', pg_temp.must(1, format('select public.billing_customer_create_v1(%L, %L::jsonb, ''business'')::text', pg_temp.u(101), pg_temp.party('Alster GmbH', 'DE'))), false);
+  perform pg_temp.checked('c.turn', 'valid', 3);
+end $$;
+update public.billing_parties set vat_id = 'ATU12345678' where member_id = current_setting('c.turn')::uuid;
+do $$ begin
+  perform pg_temp.number_as(1, 'c.turn', 'DE123456789');
+  perform set_config('request.jwt.claims', '', true);
+  perform public.record_vies_check(current_setting('c.turn')::uuid, 'DE123456789', 'invalid', '', '',
+    (select id from public.customer_vat_numbers where member_id = current_setting('c.turn')::uuid));
+end $$;
+select is((select concat_ws(' ', a #>> '{sale,vat_id}', a #>> '{sale,check}', a #>> '{lines,0,answer}')
+             from public.document_goods_abroad(pg_temp.u(101), current_setting('c.turn')::uuid, '{"goods_way": {"sender": "business", "to": "DE"}}',
+                                               '[{"line_id": "l-1", "supply": "goods"}]', null, null) a),
+  'DE123456789 invalid vat_id_invalid', 'a number that was the first one and is a further one now has the newest answer about it, not the older one');
+
+-- ── what goes with a customer ──
+select is((select count(*)::int from public.customer_vat_numbers n where n.member_id in (current_setting('c.two')::uuid, current_setting('c.twin')::uuid)), 3,
+  'both joined records hold numbers');
+do $$ begin perform public.member_records_erase(pg_temp.u(101), current_setting('c.two')::uuid); end $$;
+select is((select count(*)::int from public.customer_vat_numbers n where n.member_id in (current_setting('c.two')::uuid, current_setting('c.twin')::uuid)), 0,
+  'erasing a customer takes the further numbers of every record of it');
+select is((select i.parties #>> '{buyer,vat_id}' from pg_temp.the('i.two') i), 'de 123 456 789', 'and an issued invoice stays as it was');
+do $$ begin
+  perform set_config('c.once', pg_temp.must(1, format('select public.billing_customer_create_v1(%L, %L::jsonb, ''business'')::text', pg_temp.u(101), pg_temp.party('Einmal GmbH', 'DE'))), false);
+  perform pg_temp.number_as(1, 'c.once', 'IT12345678901');
+end $$;
+update public.members set one_time = true where id = current_setting('c.once')::uuid;
+select is(public.one_time_customer_release(pg_temp.u(101), current_setting('c.once')::uuid), true, 'a one-time customer nothing refers to is released with its further numbers');
 select * from finish();
 rollback;
