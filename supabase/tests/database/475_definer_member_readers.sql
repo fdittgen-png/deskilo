@@ -70,6 +70,8 @@ insert into listed (sig, reason) values
    'puts one customer of the business in a group, under manageBillingCustomers (billing_manage_guard): a customer-only subject is its purpose'),
   ('customer_addresses_v1(uuid,uuid)',
    'the addresses of one customer of the business, read under manageBillingCustomers or a finance right (billing_customers_readable): members are read only to know the subject is a customer of the business'),
+  ('save_customer_vat_number_v1(uuid,uuid,text)',
+   'writes a VAT number of one customer, under the right its first number asks for: a customer-only subject is its purpose'),
   ('save_customer_address_v1(uuid,uuid,uuid,jsonb)',
    'writes an address of one customer of the business, under manageBillingCustomers (billing_manage_guard): a customer-only subject is its purpose'),
   ('archive_customer_address_v1(uuid,uuid,uuid,boolean,integer)',
@@ -248,7 +250,7 @@ insert into listed (sig, reason) values
    'checks that the people of a list the caller saw have no plan any more, under the right to manage members: returns counts; a customer-only subject has no plan and is never in the list'),
   ('update_managed_identity(uuid,jsonb)',
    'edits a managed identity: refused for a customer-only row (managed columns frozen, and managed_identities carries the refusal trigger); its billing identity is in billing_parties'),
-  ('vies_check_subject(uuid,uuid)',
+  ('vies_check_subject(uuid,uuid,uuid)',
    'by one subject id, under an explicit finance or customer right: a customer-only subject is a legitimate target, the seller bills it'),
   ('workspace_owners(uuid)',
    'the owners, by role and login');
@@ -331,7 +333,7 @@ select is((select string_agg(r.sig || ':' || r.tier, ', ' order by r.sig) from p
   'a reader is found whatever its name''s form and however it became definer; each rule is seen in its source');
 select ok((select count(*) from pg_temp.readers() where tier = 'service') > 50, 'the service-only readers are read');
 select ok((select count(*) from pg_temp.readers() where tier in ('own row', 'status gate')) > 100, 'the own-row and status-gated readers are read');
-select ok((select count(*) from listed) = 115, 'the list holds 115 reasoned exceptions');
+select ok((select count(*) from listed) = 116, 'the list holds 116 reasoned exceptions');
 
 select * from finish();
 rollback;

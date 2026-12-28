@@ -59,6 +59,8 @@ begin
                     else public.document_handover_defaults(p_workspace_id, 'sales') end
             || case when v_rev.header ? 'goods_way'
                     then jsonb_build_object('goods_way', v_rev.header -> 'goods_way') else '{}'::jsonb end
+            || case when v_rev.header ? 'buyer_vat_id'
+                    then jsonb_build_object('buyer_vat_id', v_rev.header -> 'buyer_vat_id') else '{}'::jsonb end
             || case when v_rev.header ? 'delivery_term'
                     then jsonb_build_object('delivery_term', v_rev.header -> 'delivery_term') else '{}'::jsonb end
             || case when v_rev.header ? 'addresses'

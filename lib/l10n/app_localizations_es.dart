@@ -25034,7 +25034,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get goodsAbroadAskVatIdHome =>
-      'El número de IVA del cliente es de su propio país. Debe ser de otro país de la UE.';
+      'El número de IVA del cliente es del mismo país que su empresa. Debe ser de otro país de la UE.';
 
   @override
   String get goodsAbroadAskVatIdInvalid =>
@@ -25150,7 +25150,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get goodsAbroadFactVatIdHome =>
-      'un número de IVA del cliente de otro país de la UE; el indicado es de su propio país';
+      'un número de IVA del cliente de otro país de la UE; el indicado es del mismo país que su empresa';
 
   @override
   String get goodsAbroadFactVatIdInvalid =>

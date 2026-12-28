@@ -139,7 +139,7 @@ select is(public.invoice_issue_readiness(current_setting('deskilo.v.ws')::uuid,
           current_setting('deskilo.v.m')::uuid, '2026-10'), array['vat_treatment_unreviewed'],
           'feature off: a reverse charge is not issued here');
 select throws_ok($$select public.vies_check_subject(current_setting('deskilo.v.ws')::uuid,
-          current_setting('deskilo.v.m')::uuid)$$, 'P0001', 'vies verification is off in this workspace',
+          current_setting('deskilo.v.m')::uuid)$$, 'DKG01', null,
           'and nobody asks VIES');
 reset role;
 

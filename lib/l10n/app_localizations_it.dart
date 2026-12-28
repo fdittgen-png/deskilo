@@ -25077,7 +25077,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get goodsAbroadAskVatIdHome =>
-      'La partita IVA del cliente è del Suo paese. Deve essere di un altro paese UE.';
+      'La partita IVA del cliente è dello stesso paese della Sua impresa. Deve essere di un altro paese UE.';
 
   @override
   String get goodsAbroadAskVatIdInvalid =>
@@ -25193,7 +25193,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get goodsAbroadFactVatIdHome =>
-      'una partita IVA del cliente di un altro paese UE; quella indicata è del Suo paese';
+      'una partita IVA del cliente di un altro paese UE; quella indicata è dello stesso paese della Sua impresa';
 
   @override
   String get goodsAbroadFactVatIdInvalid =>

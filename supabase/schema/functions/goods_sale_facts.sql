@@ -11,15 +11,15 @@ AS $function$
     'export', public.goods_free_mention(p_seller, 'export', x.today) is not null,
     'on', x.today, 'regime', x.vat_regime, 'capacity', public.invoice_legal_snapshot(p_workspace_id, p_subject, '{}'::jsonb) ->> 'buyer_capacity',
     'vat_id', x.number, 'sender', public.goods_way_sender(p_header), 'deposit', coalesce((p_sale ->> 'deposit')::boolean, false),
-    'checked_on', (x.vies_checked_at at time zone x.tz)::date, 'consultation', coalesce(x.vies_consultation, ''),
+    'checked_on', x.day, 'consultation', coalesce(x.c ->> 'consultation', ''),
     'check', case
-      when x.vies_status is null or public.vies_vat_parts(x.vies_vat_id, '') <> public.vies_vat_parts(x.number, '') then 'none'
-      when x.vies_status = 'unavailable' then 'no_answer'
-      when x.vies_status <> 'valid' then 'invalid'
-      when coalesce((p_sale ->> 'on_day')::boolean, false) and (x.vies_checked_at at time zone x.tz)::date <> x.today then 'old'
+      when x.c is null then 'none'
+      when x.c ->> 'status' = 'unavailable' then 'no_answer'
+      when x.c ->> 'status' <> 'valid' then 'invalid'
+      when coalesce((p_sale ->> 'on_day')::boolean, false) and x.day <> x.today then 'old'
       when public.member_vies_verified(p_subject, x.number) then 'valid' else 'old' end)
-    from (select w.vat_regime, coalesce(nullif(w.timezone, ''), 'UTC') tz, public.workspace_today(w.id) today, m.vies_status, m.vies_vat_id,
-                 m.vies_checked_at, m.vies_consultation,
+    from (select y.*, c.c, ((c.c ->> 'checked_at')::timestamptz at time zone y.tz)::date as day from (select w.vat_regime, coalesce(nullif(w.timezone, ''), 'UTC') tz, public.workspace_today(w.id) today,
                  btrim(coalesce(p_sale ->> 'vat_id', public.standalone_invoice_buyer(p_workspace_id, p_subject) ->> 'vat_id', '')) number
-            from public.workspaces w join public.members m on m.id = p_subject where w.id = p_workspace_id) x;
+            from public.workspaces w where w.id = p_workspace_id) y
+          cross join lateral (select public.customer_vat_check(p_subject, y.number) c) c) x;
 $function$

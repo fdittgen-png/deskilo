@@ -107,6 +107,8 @@ begin
     v_abroad := public.invoice_goods_abroad(p_draft);
     v_missing := v_missing || array(select m from unnest(public.goods_abroad_missing(v_abroad)) m where m not like '%\_goods\_cross\_border');
   end if;
+  -- a customer with a number in more than one country is invoiced with the one its document sells with
+  if v_abroad #>> '{sale,vat_id}' is not null then v_buyer := v_buyer || jsonb_build_object('vat_id', v_abroad #> '{sale,vat_id}'); end if;
   v_capacity := coalesce(public.invoice_legal_snapshot(
                   p_workspace_id, v_subject.id, '{}'::jsonb) ->> 'buyer_capacity', 'unknown');
   select r.id into v_default_rate from public.vat_rates r

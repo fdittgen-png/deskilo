@@ -125,6 +125,7 @@ customer_quote_decisions authenticated select
 customer_quote_deposits authenticated select
 customer_quote_revisions authenticated select
 customer_quotes authenticated select
+customer_vat_numbers authenticated select
 data_access_log authenticated select
 deployments authenticated select
 deskilo_schema_version anon select

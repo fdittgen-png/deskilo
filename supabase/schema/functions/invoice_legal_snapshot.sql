@@ -81,16 +81,8 @@ begin
   -- #2354: the VIES check of the buyer's number, as evidence of its
   -- business status, when there is one for this very number.
   select * into v_vies from public.members m where m.id = p_member_id;
-  if v_vies.vies_status is not null
-     and nullif(btrim(p_parties #>> '{buyer,vat_id}'), '') is not null
-     and public.vies_vat_parts(v_vies.vies_vat_id, '')
-         = public.vies_vat_parts(p_parties #>> '{buyer,vat_id}', '') then
-    v_body := v_body || jsonb_build_object('vies', jsonb_build_object(
-      'vat_id', v_vies.vies_vat_id,
-      'status', v_vies.vies_status,
-      'consultation', coalesce(v_vies.vies_consultation, ''),
-      'checked_at', v_vies.vies_checked_at));
-  end if;
+  v_body := v_body || coalesce((select jsonb_build_object('vies', c) from public.customer_vat_check(p_member_id, p_parties #>> '{buyer,vat_id}') c
+                                 where c is not null), '{}'::jsonb);
   -- #4522: the payment-term profile in force -- the member's own, else the business's default -- while the profiles are on,
   -- as invoice_maturity_freeze reads it for the due date
   if public.feature_effective(p_workspace_id, 'paymentTermProfiles') then

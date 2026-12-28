@@ -3,7 +3,7 @@
 -- official text beside each, then an order to Germany and one to Switzerland from the page to the invoice, the return and the
 -- credit note. Rolled back.
 begin;
-select plan(85);
+select plan(107);
 
 create function pg_temp.u(n int) returns uuid language sql immutable as $$
   select ('00000000-0000-4000-8000-0000a1b4' || lpad(n::text, 4, '0'))::uuid;
@@ -366,5 +366,74 @@ select is((select concat_ws(' ', l ->> 'vat_category', l ->> 'amount_cents') || 
             where i.credit_of_invoice_id = current_setting('i.de')::uuid), 'K -2000 / K -2000 ' || pg_temp.today(), 'a credit note takes the sale back, on its own day');
 select is((select l #>> '{commercial,tax_facts,free_of_vat,to}' from public.invoices i, jsonb_array_elements(i.lines) l where i.credit_of_invoice_id = current_setting('i.de')::uuid),
   'DE', 'and says the country the goods went to, as its electronic form must');
+-- ── a customer with a VAT number in more than one country ──
+-- Whoever may write the first number of a customer keeps, reads and removes the others.
+create function pg_temp.number_as(n int, p_customer text, p_number text) returns text language sql as $$
+  select pg_temp.run_as(n, format('select public.save_customer_vat_number_v1(%L, %L, %L) #>> ''{numbers,0,country}''', pg_temp.u(101), current_setting(p_customer), p_number))
+$$;
+-- the header of the draft of the order [p_order]
+create function pg_temp.header(p_order text) returns jsonb language sql stable security definer as $$
+  select r.header from public.customer_order_revisions r where r.order_id = current_setting(p_order)::uuid order by r.revision desc limit 1
+$$;
+grant execute on all functions in schema pg_temp to authenticated, anon;
+do $$ begin
+  perform set_config('c.two', pg_temp.must(1, format('select public.billing_customer_create_v1(%L, %L::jsonb, ''business'')::text', pg_temp.u(101),
+    pg_temp.party('Elbe GmbH', 'DE') || '{"vat_id": "ATU12345678"}')), false);
+  perform pg_temp.address('a.two', 721, 'c.two', '{"label": "Lager", "street": "Elbweg 4", "postal_code": "20095", "city": "Hamburg", "country_code": "DE"}');
+end $$;
+select is(pg_temp.number_as(1, 'c.two', ' de 123 456 789'), 'DE', 'the country of a further number is read from the number');
+select is(pg_temp.number_as(1, 'c.two', 'ATU99999999'), 'ERR DKU25 first', 'the country of the first number has that one');
+select is(pg_temp.number_as(1, 'c.two', '123456789'), 'ERR DKU25 country', 'a number without its country is refused');
+select is(pg_temp.number_as(9, 'c.two', 'IT12345678901'), 'ERR DKN01', 'who may not write the first number writes no other');
+update public.workspaces set feature_flags = feature_flags || '{"goodsDelivery": true, "vatManagement": true, "supplyClassification": true, "viesVerification": true}' where id = pg_temp.u(101);
+select set_config('n.de', (select id::text from public.customer_vat_numbers where member_id = current_setting('c.two')::uuid), false);
+select is((public.vies_check_subject(pg_temp.u(101), current_setting('c.two')::uuid, x.id) ->> 'vat_id'), x.vat, x.why)
+  from (values (null::uuid, 'ATU12345678', 'the check asks about the first number when none is named'),
+               (current_setting('n.de')::uuid, 'de 123 456 789', 'and about the one that is named')) x (id, vat, why)
+ where set_config('request.jwt.claims', json_build_object('sub', pg_temp.u(1), 'role', 'authenticated', 'aal', 'aal2')::text, true) <> '';
+select set_config('o.two', pg_temp.order_of('c.two', pg_temp.sent('a.two', '{"sender": "business"}')), false);
+select is(pg_temp.save(current_setting('o.two'), 'c.two', '{"buyer_vat_id": "FR40303265045"}'), 'ERR DKQ06 buyer_vat_id', 'a document takes no number its customer does not have');
+select is((select public.document_goods_abroad(pg_temp.u(101), current_setting('c.two')::uuid, pg_temp.header('o.two') || h, '[{"line_id": "l-1", "supply": "goods"}]', null, null) #>> '{sale,vat_id}'), n, w)
+  from (values ('{}'::jsonb, 'de 123 456 789', 'the number of the country the goods go to is proposed'),
+               ('{"buyer_vat_id": "ATU12345678"}', 'ATU12345678', 'the number a person chose holds'),
+               ('{"buyer_vat_id": "IT12345678901"}', 'de 123 456 789', 'a number that is gone is proposed anew')) x (h, n, w);
+do $$ begin
+  perform pg_temp.must(1, format('select %L', pg_temp.save(current_setting('o.two'), 'c.two', '{"buyer_vat_id": "ATU 12345678"}')));
+  perform pg_temp.must(1, format('select %L', pg_temp.save(current_setting('o.two'), 'c.two', '{"goods_way": {"sender": "carrier_business"}}')));
+end $$;
+select is(pg_temp.header('o.two') ->> 'buyer_vat_id', 'ATU12345678', 'the choice stands in the header, and a header without it wipes nothing');
+do $$ begin
+  perform pg_temp.must(1, format('select %L', pg_temp.save(current_setting('o.two'), 'c.two', '{"buyer_vat_id": "DE123456789"}')));
+  perform set_config('request.jwt.claims', '', true);
+  perform public.record_vies_check(current_setting('c.two')::uuid, 'de 123 456 789', 'valid', 'TWO1', '', current_setting('n.de')::uuid);
+end $$;
+select is((select concat_ws('|', m.vies_status, n.vies_status, n.vies_consultation) from public.members m join public.customer_vat_numbers n on n.member_id = m.id
+            where m.id = current_setting('c.two')::uuid), 'valid|TWO1', 'the answer stands with the number it is about');
+update public.customer_vat_numbers set vies_status = 'invalid' where id = current_setting('n.de')::uuid;
+select is((select vies_status from public.customer_vat_numbers where id = current_setting('n.de')::uuid), 'valid', 'nobody but the checking function writes an answer');
+select is(pg_temp.confirm(current_setting('o.two')), 'ok', 'the order is confirmed with the check of the further number');
+do $$ begin perform pg_temp.invoice('i.two', current_setting('o.two'), pg_temp.today(), 722); end $$;
+select is((select concat_ws('|', i.parties #>> '{buyer,vat_id}', i.parties #>> '{goods_vat_check,vat_id}', i.parties #>> '{goods_vat_check,consultation}',
+                            i.legal_snapshot #>> '{vies,consultation}') from pg_temp.the('i.two') i),
+  'de 123 456 789|de 123 456 789|TWO1|TWO1', 'the invoice freezes the number it was sold with as the one of its buyer, with its check');
+select is(pg_temp.number_as(1, 'c.two', 'DE 100000017'), 'DE', 'one country has one number: another one replaces it');
+select is((select vies_status from public.customer_vat_numbers where id = current_setting('n.de')::uuid), null, 'and has no answer yet');
+select throws_ok(format('select public.record_vies_check(%L, %L, %L, %L, %L, %L)', current_setting('c.two'), 'de 123 456 789', 'valid', '', '', current_setting('n.de')),
+  'DKU04', null, 'a late answer about the replaced number is not kept') where set_config('request.jwt.claims', '', true) = '';
+select is(pg_temp.run_as(1, format('select public.remove_customer_vat_number_v1(%L, %L, %L) -> ''numbers''', pg_temp.u(101), current_setting('c.two'), current_setting('n.de'))), '[]', 'a number can be removed');
+select is((select i.parties #>> '{buyer,vat_id}' from pg_temp.the('i.two') i), 'de 123 456 789', 'and the invoice keeps it');
+
+-- ── two records of one customer become one ──
+do $$ begin
+  perform set_config('c.twin', pg_temp.must(1, format('select public.billing_customer_create_v1(%L, %L::jsonb, ''business'')::text', pg_temp.u(101),
+    pg_temp.party('Elbe GmbH', 'DE') || '{"vat_id": "ATU12345678"}')), false);
+  perform pg_temp.number_as(1, 'c.two', 'DE123456789');
+  perform pg_temp.number_as(1, 'c.twin', 'DE999999999');
+  perform pg_temp.number_as(1, 'c.twin', 'IT12345678901');
+end $$;
+select matches(pg_temp.run_as(1, format('select public.records_join_v1(%1$L, %2$L, %3$L, public.records_join_preview_v1(%1$L, %2$L, %3$L) -> ''one_stays'' ->> ''revision'', %4$L)::text',
+  pg_temp.u(101), current_setting('c.two'), current_setting('c.twin'), pg_temp.u(723))), '^[{]', 'the two records are joined');
+select is((select string_agg(n.vat_id, ' ' order by n.country collate "C") from public.customer_vat_numbers n where n.member_id = current_setting('c.two')::uuid),
+  'DE123456789 IT12345678901', 'the record that stays keeps its number of a country and takes the one it has none for');
 select * from finish();
 rollback;

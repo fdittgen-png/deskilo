@@ -114,6 +114,327 @@ language sql stable security definer set search_path = public as $fn$
 $fn$;
 revoke execute on function public.goods_place_state(text, text, date) from public, anon, authenticated;
 
+-- ── the VAT numbers of a customer ─────────────────────────────────────────────────────────────────────────────────────────
+-- What the checking service answered is kept as members keeps it for the first number.
+create table public.customer_vat_numbers (
+  id uuid primary key default gen_random_uuid(),
+  workspace_id uuid not null references public.workspaces (id) on delete cascade,
+  member_id uuid not null,
+  country text not null check (public.country_code_ok(country, false)),
+  vat_id text not null check (vat_id = btrim(vat_id) and char_length(vat_id) between 4 and 40),
+  vies_vat_id text,
+  vies_status text check (vies_status in ('valid', 'invalid', 'unavailable')),
+  vies_consultation text,
+  vies_checked_at timestamptz,
+  vies_detail text,
+  unique (member_id, country),
+  foreign key (workspace_id, member_id) references public.members (workspace_id, id) on delete cascade
+);
+comment on table public.customer_vat_numbers is
+  'The VAT numbers a customer has beside the first one of its record, one for each country, each with the last answer of the checking service. Written only by its functions.';
+select public.ensure_system_columns('customer_vat_numbers');
+select public.ensure_table_guards('public.customer_vat_numbers', array['issueInvoices', 'viewFinances', 'manageBillingCustomers']);
+
+-- Only the checking function writes what the service answered, as members_vies_guard has it; a changed number loses its answer.
+create function public.customer_vat_numbers_vies_guard() returns trigger
+language plpgsql set search_path = public as $fn$
+begin
+  if coalesce(current_setting('deskilo.vies', true), '') = 'record' then return new; end if;
+  if tg_op = 'UPDATE' and old.vat_id = new.vat_id then
+    new.vies_vat_id := old.vies_vat_id; new.vies_status := old.vies_status; new.vies_consultation := old.vies_consultation;
+    new.vies_checked_at := old.vies_checked_at; new.vies_detail := old.vies_detail;
+  else
+    new.vies_vat_id := null; new.vies_status := null; new.vies_consultation := null; new.vies_checked_at := null; new.vies_detail := null;
+  end if;
+  return new;
+end
+$fn$;
+revoke execute on function public.customer_vat_numbers_vies_guard() from public, anon, authenticated;
+create trigger customer_vat_numbers_vies_guard before insert or update on public.customer_vat_numbers
+  for each row execute function public.customer_vat_numbers_vies_guard();
+
+-- The country a VAT number names itself, by the one code of that country; '' for a number without one.
+create function public.vat_id_country(p_vat_id text) returns text
+language sql stable set search_path = public as $fn$
+  select public.eu_country_code(public.vies_vat_parts(p_vat_id, '') ->> 'country');
+$fn$;
+revoke execute on function public.vat_id_country(text) from public, anon, authenticated;
+
+-- The VAT numbers of the customer [p_subject]: the first one of its record, then those of other countries. A further number of a
+-- country the first one took over later is passed over.
+create function public.customer_vat_numbers_of(p_workspace_id uuid, p_subject uuid)
+returns table (id uuid, vat_id text, country text, is_first boolean)
+language sql stable security definer set search_path = public as $fn$
+  with own as (select btrim(b ->> 'vat_id') v, public.eu_country_code(public.vies_vat_parts(b ->> 'vat_id', b ->> 'country') ->> 'country') c
+                 from public.standalone_invoice_buyer(p_workspace_id, p_subject) b)
+  select null::uuid, o.v, o.c, true from own o where o.v <> ''
+  union all
+  select n.id, n.vat_id, n.country, false from public.customer_vat_numbers n
+   where n.workspace_id = p_workspace_id and n.member_id = p_subject and not exists (select 1 from own o where o.v <> '' and o.c = n.country);
+$fn$;
+revoke execute on function public.customer_vat_numbers_of(uuid, uuid) from public, anon, authenticated;
+
+-- a joined record takes the numbers it has none for: one country has one number, and the record that stays keeps its own
+insert into public.member_column_decisions (table_name, column_name, decision, kind, moves_when, reason) values
+('customer_vat_numbers', 'member_id', 'moves', 'vat_numbers',
+ 'not exists (select 1 from public.customer_vat_numbers_of(t.workspace_id, $2) o where o.country = t.country)',
+ 'the numbers go with the customer; for a country both records have a number of, the one of the record that stays holds');
+select public.member_column_guards_set();
+
+-- BEGIN EXPORT TABLE ROWS (one row per table the export writes whole; a new table is appended)
+insert into public.export_tables (table_name, required_permission) values
+('customer_vat_numbers', null);
+-- END EXPORT TABLE ROWS
+
+-- BEGIN PERSONAL EXPORT ROWS (one row per table the personal export reads whole; a new table is appended)
+insert into public.personal_export_tables (export_key, table_name, person_column, scope) values
+('customer_vat_numbers', 'customer_vat_numbers', 'member_id', 'member_in_workspace');
+-- END PERSONAL EXPORT ROWS
+
+-- Whether who asks may write the VAT numbers of the customer [p_subject]: whoever may write the first one, so also the person
+-- whose own profile holds it.
+create function public.customer_vat_may(p_workspace_id uuid, p_subject uuid) returns boolean
+language sql stable security definer set search_path = public as $fn$
+  select not public.mcp_is_delegated() and case o when 'person' then exists (select 1 from public.members m
+                       where m.id = p_subject and m.workspace_id = p_workspace_id and m.user_id = auth.uid() and m.status = 'active')
+                     else public.customer_record_may(p_workspace_id, p_subject, o) end
+    from public.customer_record_owner(p_workspace_id, p_subject) o;
+$fn$;
+revoke execute on function public.customer_vat_may(uuid, uuid) from public, anon, authenticated;
+
+-- The further VAT numbers of the customer [p_subject] with their checks, the country of the first one, and whether who asks may
+-- change them.
+create function public.customer_vat_numbers_v1(p_workspace_id uuid, p_subject uuid) returns jsonb
+language plpgsql stable security definer set search_path = public as $fn$
+declare
+  v_may boolean := coalesce(public.customer_vat_may(p_workspace_id, p_subject), false);
+begin
+  if not v_may and not (public.has_permission(p_workspace_id, 'issueInvoices') or public.has_permission(p_workspace_id, 'viewFinances')
+                        or public.billing_customers_readable(p_workspace_id)) then
+    raise exception 'reading the VAT numbers of a customer needs its own right' using errcode = 'DKN01';
+  end if;
+  return jsonb_build_object('may', v_may,
+    'first_country', coalesce((select n.country from public.customer_vat_numbers_of(p_workspace_id, p_subject) n where n.is_first), ''),
+    'numbers', (select coalesce(jsonb_agg(jsonb_build_object('id', n.id, 'vat_id', n.vat_id, 'country', n.country, 'vies_vat_id', n.vies_vat_id,
+                  'vies_status', n.vies_status, 'vies_consultation', n.vies_consultation, 'vies_checked_at', n.vies_checked_at,
+                  'vies_detail', n.vies_detail) order by n.country collate "C"), '[]'::jsonb)
+                  from public.customer_vat_numbers n where n.workspace_id = p_workspace_id and n.member_id = p_subject));
+end
+$fn$;
+revoke execute on function public.customer_vat_numbers_v1(uuid, uuid) from public, anon;
+grant execute on function public.customer_vat_numbers_v1(uuid, uuid) to authenticated;
+
+-- Keeps [p_vat_id] as the number the customer [p_subject] has in the country the number names; one that stood there is replaced.
+-- The country of the first number has that one only. Answers like customer_vat_numbers_v1.
+create function public.save_customer_vat_number_v1(p_workspace_id uuid, p_subject uuid, p_vat_id text) returns jsonb
+language plpgsql security definer set search_path = public as $fn$
+declare
+  v_vat text := btrim(coalesce(p_vat_id, ''));
+  v_country text := public.vat_id_country(p_vat_id);
+begin
+  if public.customer_vat_may(p_workspace_id, p_subject) is not true then
+    raise exception 'writing the VAT numbers of a customer needs its own right' using errcode = 'DKN01';
+  end if;
+  perform public.require_feature(p_workspace_id, 'standaloneInvoicing');
+  -- the customer is held, so two saves for one country follow each other
+  perform 1 from public.members m where m.id = p_subject and m.workspace_id = p_workspace_id and public.customer_record_kept(m) for update;
+  if not found then raise exception 'unknown billing subject' using errcode = 'DKU04'; end if;
+  if char_length(v_vat) > 40 or coalesce(v_country, '') = '' or public.country_known(v_country, 'postal') is not true
+     or char_length(public.vies_vat_parts(v_vat, '') ->> 'number') < 2 then
+    raise exception 'a VAT number begins with the two letters of its country' using errcode = 'DKU25', detail = 'country';
+  end if;
+  if exists (select 1 from public.customer_vat_numbers_of(p_workspace_id, p_subject) n where n.is_first and n.country = v_country) then
+    raise exception 'the first VAT number of the customer is of this country' using errcode = 'DKU25', detail = 'first';
+  end if;
+  insert into public.customer_vat_numbers (workspace_id, member_id, country, vat_id) values (p_workspace_id, p_subject, v_country, v_vat)
+  on conflict (member_id, country) do update set vat_id = excluded.vat_id;
+  return public.customer_vat_numbers_v1(p_workspace_id, p_subject);
+end
+$fn$;
+revoke execute on function public.save_customer_vat_number_v1(uuid, uuid, text) from public, anon;
+grant execute on function public.save_customer_vat_number_v1(uuid, uuid, text) to authenticated;
+
+-- Removes the further number [p_number_id] of the customer [p_subject]; an invoice that used it holds its own copy. One that is
+-- gone already is no error.
+create function public.remove_customer_vat_number_v1(p_workspace_id uuid, p_subject uuid, p_number_id uuid) returns jsonb
+language plpgsql security definer set search_path = public as $fn$
+begin
+  if public.customer_vat_may(p_workspace_id, p_subject) is not true then
+    raise exception 'writing the VAT numbers of a customer needs its own right' using errcode = 'DKN01';
+  end if;
+  delete from public.customer_vat_numbers n where n.id = p_number_id and n.workspace_id = p_workspace_id and n.member_id = p_subject;
+  return public.customer_vat_numbers_v1(p_workspace_id, p_subject);
+end
+$fn$;
+revoke execute on function public.remove_customer_vat_number_v1(uuid, uuid, uuid) from public, anon;
+grant execute on function public.remove_customer_vat_number_v1(uuid, uuid, uuid) to authenticated;
+
+-- The last answer of the checking service for the number [p_vat_id] of the customer [p_member_id], whichever of its numbers it is;
+-- null when this very number was never asked about.
+create function public.customer_vat_check(p_member_id uuid, p_vat_id text) returns jsonb
+language sql stable security definer set search_path = public as $fn$
+  select jsonb_build_object('vat_id', c.vies_vat_id, 'status', c.vies_status, 'consultation', coalesce(c.vies_consultation, ''),
+                            'checked_at', c.vies_checked_at)
+    from (select 0 i, m.vies_vat_id, m.vies_status, m.vies_consultation, m.vies_checked_at from public.members m where m.id = p_member_id
+          union all
+          select 1, n.vies_vat_id, n.vies_status, n.vies_consultation, n.vies_checked_at from public.customer_vat_numbers n
+           where n.member_id = p_member_id) c
+   where c.vies_status is not null and btrim(coalesce(p_vat_id, '')) <> ''
+     and public.vies_vat_parts(c.vies_vat_id, '') = public.vies_vat_parts(p_vat_id, '')
+   order by c.i limit 1;
+$fn$;
+revoke execute on function public.customer_vat_check(uuid, text) from public, anon, authenticated;
+
+-- restates 0404: a further number is evidence as the first one is
+create or replace function public.member_vies_verified(p_member_id uuid, p_vat_id text) returns boolean
+language sql stable security definer set search_path = public as $fn$
+  select coalesce((select c ->> 'status' = 'valid' and (c ->> 'checked_at')::timestamptz > now()
+                     - make_interval(days => (public.setting_value(m.workspace_id, 'vat.vies_evidence_days') #>> '{}')::int)
+                     from public.members m cross join public.customer_vat_check(p_member_id, p_vat_id) c where m.id = p_member_id), false);
+$fn$;
+revoke execute on function public.member_vies_verified(uuid, text) from public, anon, authenticated;
+
+select pg_temp.patch('public.invoice_legal_snapshot(uuid,uuid,jsonb)', array[array[
+  $o$  if v_vies.vies_status is not null
+     and nullif(btrim(p_parties #>> '{buyer,vat_id}'), '') is not null
+     and public.vies_vat_parts(v_vies.vies_vat_id, '')
+         = public.vies_vat_parts(p_parties #>> '{buyer,vat_id}', '') then
+    v_body := v_body || jsonb_build_object('vies', jsonb_build_object(
+      'vat_id', v_vies.vies_vat_id,
+      'status', v_vies.vies_status,
+      'consultation', coalesce(v_vies.vies_consultation, ''),
+      'checked_at', v_vies.vies_checked_at));
+  end if;$o$,
+  $n$  v_body := v_body || coalesce((select jsonb_build_object('vies', c) from public.customer_vat_check(p_member_id, p_parties #>> '{buyer,vat_id}') c
+                                 where c is not null), '{}'::jsonb);$n$]]);
+
+drop function public.vies_check_subject(uuid, uuid);
+-- What the checking service is asked about the member [p_member_id]: its first VAT number, or the further one [p_number_id].
+create function public.vies_check_subject(p_workspace_id uuid, p_member_id uuid, p_number_id uuid default null) returns jsonb
+language plpgsql stable security definer set search_path = public as $fn$
+declare
+  v_member public.members;
+  v_workspace public.workspaces;
+  v_site public.sites;
+  v_vat text;
+  v_country text;
+  v_seller_vat text;
+  v_seller_country text;
+  v_buyer jsonb;
+  v_seller jsonb;
+begin
+  if auth.uid() is null or not public.has_permission(p_workspace_id, 'issueInvoices') then
+    raise exception 'not allowed to check VAT numbers' using errcode = 'DKN01';
+  end if;
+  perform public.require_feature(p_workspace_id, 'viesVerification');
+  select * into v_member from public.members
+   where id = p_member_id and workspace_id = p_workspace_id;
+  if v_member.id is null then raise exception 'unknown member' using errcode = 'DKU04'; end if;
+  select * into v_workspace from public.workspaces where id = p_workspace_id;
+  -- the number the invoice reads, so that of a billing customer too
+  select b ->> 'vat_id', b ->> 'country' into v_vat, v_country from public.standalone_invoice_buyer(p_workspace_id, v_member.id) b;
+  if p_number_id is not null then
+    -- a further number names its own country
+    v_vat := (select n.vat_id from public.customer_vat_numbers n where n.id = p_number_id and n.member_id = v_member.id);
+    v_country := '';
+  end if;
+  v_site := public.document_site_for_member(v_member.id);
+  v_seller_vat := case when v_site.id is not null and not v_site.is_default and v_site.vat_id <> ''
+                       then v_site.vat_id else coalesce(v_workspace.vat_id, '') end;
+  v_seller_country := case when v_site.id is not null and not v_site.is_default and v_site.country_code <> ''
+                           then v_site.country_code else v_workspace.country_code end;
+  v_buyer := public.vies_vat_parts(v_vat, v_country);
+  v_seller := public.vies_vat_parts(v_seller_vat, v_seller_country);
+  return jsonb_build_object(
+    'vat_id', btrim(v_vat),
+    'country_code', v_buyer ->> 'country',
+    'number', v_buyer ->> 'number',
+    'requester_country', v_seller ->> 'country',
+    'requester_number', v_seller ->> 'number');
+end;
+$fn$;
+revoke execute on function public.vies_check_subject(uuid, uuid, uuid) from public, anon;
+grant execute on function public.vies_check_subject(uuid, uuid, uuid) to authenticated;
+
+drop function public.record_vies_check(uuid, text, text, text, text);
+-- Keeps what the checking service answered about [p_vat_id]: with the first number of the member, or with the further one
+-- [p_number_id] while that still is the number asked about.
+create function public.record_vies_check(p_member_id uuid, p_vat_id text, p_status text, p_consultation text, p_detail text,
+                                         p_number_id uuid default null) returns jsonb
+language plpgsql security definer set search_path = public as $fn$
+declare
+  v_row public.members;
+  v_number public.customer_vat_numbers;
+begin
+  -- The service role carries no user: a signed-in caller never records.
+  if auth.uid() is not null then
+    raise exception 'only the vies-check function records a VIES answer' using errcode = 'DKN01';
+  end if;
+  if p_status not in ('valid', 'invalid', 'unavailable') then
+    raise exception 'unknown VIES status' using errcode = 'DKU25';
+  end if;
+  perform set_config('deskilo.vies', 'record', true);
+  if p_number_id is not null then
+    update public.customer_vat_numbers n
+       set vies_vat_id = left(btrim(coalesce(p_vat_id, '')), 40), vies_status = p_status,
+           vies_consultation = left(btrim(coalesce(p_consultation, '')), 80), vies_checked_at = now(),
+           vies_detail = left(btrim(coalesce(p_detail, '')), 200)
+     where n.id = p_number_id and n.member_id = p_member_id and n.vat_id = p_vat_id
+    returning * into v_number;
+    perform set_config('deskilo.vies', '', true);
+    if v_number.id is null then raise exception 'this is no number of the customer any more' using errcode = 'DKU04'; end if;
+    return jsonb_build_object('vat_id', v_number.vies_vat_id, 'status', v_number.vies_status, 'consultation', v_number.vies_consultation,
+                              'checked_at', v_number.vies_checked_at, 'detail', v_number.vies_detail);
+  end if;
+  update public.members
+     set vies_vat_id = left(btrim(coalesce(p_vat_id, '')), 40),
+         vies_status = p_status,
+         vies_consultation = left(btrim(coalesce(p_consultation, '')), 80),
+         vies_checked_at = now(),
+         vies_detail = left(btrim(coalesce(p_detail, '')), 200)
+   where id = p_member_id
+  returning * into v_row;
+  perform set_config('deskilo.vies', '', true);
+  if v_row.id is null then raise exception 'unknown member' using errcode = 'DKU04'; end if;
+  return jsonb_build_object(
+    'vat_id', v_row.vies_vat_id, 'status', v_row.vies_status,
+    'consultation', v_row.vies_consultation, 'checked_at', v_row.vies_checked_at,
+    'detail', v_row.vies_detail);
+end;
+$fn$;
+revoke execute on function public.record_vies_check(uuid, text, text, text, text, uuid) from public, anon, authenticated;
+grant execute on function public.record_vies_check(uuid, text, text, text, text, uuid) to service_role;
+
+-- The header [p_header] of a quote or an order for the customer [p_subject] with the VAT number that was chosen for it: only one
+-- the customer has. A header that does not name the key comes back as it is.
+create function public.document_vat_id_clean(p_workspace_id uuid, p_subject uuid, p_header jsonb) returns jsonb
+language plpgsql stable security definer set search_path = public as $fn$
+declare
+  v_chosen text;
+begin
+  if nullif(p_header -> 'buyer_vat_id', 'null'::jsonb) is null then return p_header; end if;
+  select n.vat_id into v_chosen from public.customer_vat_numbers_of(p_workspace_id, p_subject) n
+   where jsonb_typeof(p_header -> 'buyer_vat_id') = 'string'
+     and public.vies_vat_parts(n.vat_id, n.country) = public.vies_vat_parts(p_header ->> 'buyer_vat_id', n.country) limit 1;
+  if v_chosen is null then
+    raise exception 'a document names a VAT number its customer has' using errcode = 'DKQ06', detail = 'buyer_vat_id';
+  end if;
+  return p_header || jsonb_build_object('buyer_vat_id', v_chosen);
+end
+$fn$;
+revoke execute on function public.document_vat_id_clean(uuid, uuid, jsonb) from public, anon, authenticated;
+
+-- The VAT number a document sells with: the one chosen in its header [p_header] while the customer still has it, else the one of the
+-- only other country its goods go to ([p_to] holds where they go, [p_seller] is the seller's), else the first.
+create function public.document_vat_id(p_workspace_id uuid, p_subject uuid, p_header jsonb, p_seller text, p_to text[]) returns text
+language sql stable security definer set search_path = public as $fn$
+  select coalesce((select n.vat_id from public.customer_vat_numbers_of(p_workspace_id, p_subject) n
+    cross join (select case when count(distinct t) = 1 then min(t) end t from unnest(p_to) t where t <> p_seller and t <> '') o
+    order by (p_header ->> 'buyer_vat_id' is not null and public.vies_vat_parts(n.vat_id, n.country) = public.vies_vat_parts(p_header ->> 'buyer_vat_id', n.country)) desc,
+             n.country is not distinct from o.t desc, n.is_first desc, n.country collate "C" limit 1), '');
+$fn$;
+revoke execute on function public.document_vat_id(uuid, uuid, jsonb, text, text[]) from public, anon, authenticated;
+
 -- ── who sends the goods ─────────────────────────────────────────────────────────────────────────────────────────────────
 -- The header [p_header] of a quote or an order with the way of its goods checked: who sends them, and for goods the customer
 -- collects the country they go to. A header that does not name the key comes back as it is.
@@ -143,13 +464,22 @@ select pg_temp.patch('public.document_handover_clean(jsonb)', array[array[
   $o$  p_header := public.delivery_term_clean(p_header);$o$,
   $n$  p_header := public.goods_way_clean(public.delivery_term_clean(p_header));$n$]]);
 select pg_temp.patch('public.customer_quote_header_clean(uuid,jsonb)', array[array[
-  $o$ - 'delivery_term'$o$, $n$ - 'delivery_term' - 'goods_way'$n$]]);
+  $o$ - 'delivery_term'$o$, $n$ - 'delivery_term' - 'goods_way' - 'buyer_vat_id'$n$]]);
 select pg_temp.patch('public.customer_order_header_clean(uuid,jsonb)', array[array[
-  $o$ - 'delivery_term'$o$, $n$ - 'delivery_term' - 'goods_way'$n$]]);
+  $o$ - 'delivery_term'$o$, $n$ - 'delivery_term' - 'goods_way' - 'buyer_vat_id'$n$]]);
+-- the customer of the document is known where it is saved, so the chosen number is checked there
+select pg_temp.patch('public.save_customer_quote_draft_v1(uuid,uuid,integer,uuid,date,date,text,text,text,jsonb,jsonb)', array[array[
+  $o$  v_header := public.customer_quote_header_clean(p_workspace_id, p_header);$o$,
+  $n$  v_header := public.document_vat_id_clean(p_workspace_id, p_subject, public.customer_quote_header_clean(p_workspace_id, p_header));$n$]]);
+select pg_temp.patch('public.save_customer_order_draft_core(uuid,uuid,uuid,integer,uuid,date,date,text,text,jsonb,jsonb,jsonb,uuid)', array[array[
+  $o$  v_header := public.customer_order_contact_set(p_workspace_id, p_subject, v_header);$o$,
+  $n$  v_header := public.document_vat_id_clean(p_workspace_id, p_subject, public.customer_order_contact_set(p_workspace_id, p_subject, v_header));$n$]]);
 select pg_temp.patch('public.create_order_from_quote_v1(uuid,uuid)', array[array[
   $o$            || case when v_rev.header ? 'delivery_term'$o$,
   $n$            || case when v_rev.header ? 'goods_way'
                     then jsonb_build_object('goods_way', v_rev.header -> 'goods_way') else '{}'::jsonb end
+            || case when v_rev.header ? 'buyer_vat_id'
+                    then jsonb_build_object('buyer_vat_id', v_rev.header -> 'buyer_vat_id') else '{}'::jsonb end
             || case when v_rev.header ? 'delivery_term'$n$]]);
 
 -- Who sends the goods of the header [p_header]: what a person said, or the one sender of its delivery term. Null when nobody
@@ -160,6 +490,14 @@ language sql immutable set search_path = public as $fn$
     from (select nullif(p_header #>> '{goods_way,sender}', '') s, public.delivery_terms() -> (p_header #>> '{delivery_term,code}') t) x;
 $fn$;
 revoke execute on function public.goods_way_sender(jsonb) from public, anon, authenticated;
+
+-- what the form chooses from: the numbers the customer has, the first one first
+select pg_temp.patch('public.goods_abroad_facts(uuid,uuid)', array[array[
+  $o$    'treatment', b ->> 'vat_treatment',$o$,
+  $n$    'vat_ids', (select coalesce(jsonb_agg(jsonb_build_object('vat_id', n.vat_id, 'country', n.country)
+                                           order by n.is_first desc, n.country collate "C"), '[]'::jsonb)
+                  from public.customer_vat_numbers_of(p_workspace_id, p_subject) n),
+    'treatment', b ->> 'vat_treatment',$n$]]);
 
 -- ── the one answer ──────────────────────────────────────────────────────────────────────────────────────────────────────
 -- What the answer for goods to a customer abroad starts from, beside the ways of the lines: whether the seller's country has
@@ -172,17 +510,17 @@ language sql stable security definer set search_path = public as $fn$
     'export', public.goods_free_mention(p_seller, 'export', x.today) is not null,
     'on', x.today, 'regime', x.vat_regime, 'capacity', public.invoice_legal_snapshot(p_workspace_id, p_subject, '{}'::jsonb) ->> 'buyer_capacity',
     'vat_id', x.number, 'sender', public.goods_way_sender(p_header), 'deposit', coalesce((p_sale ->> 'deposit')::boolean, false),
-    'checked_on', (x.vies_checked_at at time zone x.tz)::date, 'consultation', coalesce(x.vies_consultation, ''),
+    'checked_on', x.day, 'consultation', coalesce(x.c ->> 'consultation', ''),
     'check', case
-      when x.vies_status is null or public.vies_vat_parts(x.vies_vat_id, '') <> public.vies_vat_parts(x.number, '') then 'none'
-      when x.vies_status = 'unavailable' then 'no_answer'
-      when x.vies_status <> 'valid' then 'invalid'
-      when coalesce((p_sale ->> 'on_day')::boolean, false) and (x.vies_checked_at at time zone x.tz)::date <> x.today then 'old'
+      when x.c is null then 'none'
+      when x.c ->> 'status' = 'unavailable' then 'no_answer'
+      when x.c ->> 'status' <> 'valid' then 'invalid'
+      when coalesce((p_sale ->> 'on_day')::boolean, false) and x.day <> x.today then 'old'
       when public.member_vies_verified(p_subject, x.number) then 'valid' else 'old' end)
-    from (select w.vat_regime, coalesce(nullif(w.timezone, ''), 'UTC') tz, public.workspace_today(w.id) today, m.vies_status, m.vies_vat_id,
-                 m.vies_checked_at, m.vies_consultation,
+    from (select y.*, c.c, ((c.c ->> 'checked_at')::timestamptz at time zone y.tz)::date as day from (select w.vat_regime, coalesce(nullif(w.timezone, ''), 'UTC') tz, public.workspace_today(w.id) today,
                  btrim(coalesce(p_sale ->> 'vat_id', public.standalone_invoice_buyer(p_workspace_id, p_subject) ->> 'vat_id', '')) number
-            from public.workspaces w join public.members m on m.id = p_subject where w.id = p_workspace_id) x;
+            from public.workspaces w where w.id = p_workspace_id) y
+          cross join lateral (select public.customer_vat_check(p_subject, y.number) c) c) x;
 $fn$;
 revoke execute on function public.goods_sale_facts(uuid, uuid, jsonb, text, jsonb) from public, anon, authenticated;
 
@@ -287,36 +625,42 @@ declare
   v_facts jsonb;
   v_sale jsonb;
   v_said jsonb;
+  v_ways jsonb; -- the goods lines with the copy of their address and the country they go to
   v_lines jsonb;
   v_customer jsonb;
 begin
   if not exists (select 1 from jsonb_array_elements(case when jsonb_typeof(p_lines) = 'array' then p_lines else '[]'::jsonb end) e
                   where e ->> 'supply' = 'goods') then return null; end if;
   v_facts := public.goods_abroad_facts(p_workspace_id, p_subject);
-  if p_header is null then v_facts := v_facts || jsonb_build_object('from_country', v_facts -> 'seller_country');
-  elsif v_facts ->> 'customer_country' <> v_facts ->> 'seller_country' then
-    v_sale := public.goods_sale_facts(p_workspace_id, p_subject, p_header, v_facts ->> 'seller_country', p_sale)
-              || jsonb_build_object('from_postal', public.goods_sale_postal(p_workspace_id));
-    v_customer := public.standalone_invoice_buyer(p_workspace_id, p_subject);
-  end if;
-  v_said := public.goods_home_vat_said(p_quote_id, p_order_id);
-  select jsonb_agg(jsonb_build_object('line_id', w.e -> 'line_id', 'no', w.i, 'from', v_facts ->> 'from_country', 'to', w.goes,
-           'address_id', w.d -> 'address_id', 'answer', a.answer)
-           || case when v_sale is not null and a.answer not in ('ok', 'home_vat', 'customer_abroad', 'customer_country', 'free_union', 'free_export')
-                   then jsonb_build_object('missing', to_jsonb(public.goods_free_missing(v_facts ->> 'customer_country', v_facts ->> 'seller_country',
-                                                                v_facts ->> 'from_country', w.goes, a.sale))) else '{}'::jsonb end order by w.i)
-    into v_lines
-    from (select t.e, t.i, x.d, public.eu_country_code(case
+  if p_header is null then v_facts := v_facts || jsonb_build_object('from_country', v_facts -> 'seller_country'); end if;
+  select jsonb_agg(jsonb_build_object('line_id', t.e -> 'line_id', 'no', t.i, 'd', x.d, 'goes', public.eu_country_code(case
                    when x.d is null then coalesce(nullif(p_header #>> '{goods_way,to}', ''), v_facts ->> 'from_country')
                    -- a country that was filled in is read again where it was missing
                    when x.d ? 'country_assumed' and x.d ->> 'source' = 'saved' then
                      (select a.country_code from public.customer_addresses a
                        where a.workspace_id = p_workspace_id and a.id::text = x.d ->> 'address_id')
                    when x.d ? 'country_assumed' then v_facts ->> 'customer_country'
-                   else x.d ->> 'country_code' end) goes
-            from jsonb_array_elements(p_lines) with ordinality t (e, i)
-            cross join lateral (select public.document_line_destination(p_header, t.e) d) x
-           where t.e ->> 'supply' = 'goods') w
+                   else x.d ->> 'country_code' end)) order by t.i)
+    into v_ways
+    from jsonb_array_elements(p_lines) with ordinality t (e, i)
+    cross join lateral (select public.document_line_destination(p_header, t.e) d) x
+   where t.e ->> 'supply' = 'goods';
+  if p_header is not null and v_facts ->> 'customer_country' <> v_facts ->> 'seller_country' then
+    v_sale := public.goods_sale_facts(p_workspace_id, p_subject, p_header, v_facts ->> 'seller_country',
+                jsonb_build_object('vat_id', public.document_vat_id(p_workspace_id, p_subject, p_header, v_facts ->> 'seller_country',
+                  array(select e ->> 'goes' from jsonb_array_elements(v_ways) e))) || coalesce(p_sale, '{}'::jsonb))
+              || jsonb_build_object('from_postal', public.goods_sale_postal(p_workspace_id));
+    v_customer := public.standalone_invoice_buyer(p_workspace_id, p_subject);
+  end if;
+  v_said := public.goods_home_vat_said(p_quote_id, p_order_id);
+  select jsonb_agg(jsonb_build_object('line_id', w.line_id, 'no', w.no, 'from', v_facts ->> 'from_country', 'to', w.goes,
+           'address_id', w.d -> 'address_id', 'answer', a.answer)
+           || case when v_sale is not null and a.answer not in ('ok', 'home_vat', 'customer_abroad', 'customer_country', 'free_union', 'free_export')
+                   then jsonb_build_object('missing', to_jsonb(public.goods_free_missing(v_facts ->> 'customer_country', v_facts ->> 'seller_country',
+                                                                v_facts ->> 'from_country', w.goes, a.sale))) else '{}'::jsonb end order by w.no)
+    into v_lines
+    from (select e -> 'line_id' line_id, (e ->> 'no')::integer "no", nullif(e -> 'd', 'null'::jsonb) d, e ->> 'goes' goes
+            from jsonb_array_elements(v_ways) e) w
    -- a postal code that was filled in is read again where the copy in the document says none that can be used, in the same town
    cross join lateral (select v_sale || jsonb_build_object('to_postal', case
                                 when w.d is not null and public.goods_place_state(w.goes, w.d ->> 'postal_code', null) <> 'asked' then w.d ->> 'postal_code'
@@ -399,6 +743,10 @@ begin$n$],
     -- a rule that was agreed holds although the customer moved to the seller's country since
     v_away := v_away or exists (select 1 from jsonb_array_elements(v_abroad -> 'lines') l where l ->> 'answer' in ('free_union', 'free_export'));
   elsif v_apart <> '1' then$n$],
+  array[$o$  v_capacity := coalesce(public.invoice_legal_snapshot($o$,
+        $n$  -- a customer with a number in more than one country is invoiced with the one its document sells with
+  if v_abroad #>> '{sale,vat_id}' is not null then v_buyer := v_buyer || jsonb_build_object('vat_id', v_abroad #> '{sale,vat_id}'); end if;
+  v_capacity := coalesce(public.invoice_legal_snapshot($n$],
   array[$o$    v_supply := coalesce(v_in ->> 'supply', '');
     v_pct := 0;$o$,
         $n$    v_supply := coalesce(v_in ->> 'supply', '');
