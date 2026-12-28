@@ -25182,9 +25182,6 @@ class AppLocalizationsFr extends AppLocalizations {
       'Le client est dans un autre pays ou n’est pas taxé comme un client du pays, et DesKilo n’a pas encore de règle pour cette vente. Ces biens ne peuvent pas être facturés ici.';
 
   @override
-  String get goodsAbroadDoAddress => 'Ouvrir l’adresse';
-
-  @override
   String get goodsAbroadDoBusiness => 'Ouvrir les données de votre entreprise';
 
   @override

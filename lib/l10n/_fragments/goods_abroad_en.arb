@@ -270,11 +270,11 @@
   },
   "goodsAbroadFreeNumber": "The customer’s VAT number {number} was checked and is valid.",
   "@goodsAbroadFreeNumber": {
-    "description": "Notice of goods abroad: the goods are without VAT, and why",
+    "description": "Notice of goods abroad: the goods are without VAT because this number, a reference as it is recorded, was checked",
     "placeholders": {
       "number": {
         "type": "String",
-        "description": "a VAT number"
+        "description": "the VAT number as it is recorded, a reference"
       }
     }
   },
@@ -328,10 +328,6 @@
   },
   "goodsAbroadDoBusiness": "Open your business details",
   "@goodsAbroadDoBusiness": {
-    "description": "Button in the notice of goods abroad: opens the place where the missing fact is filled in"
-  },
-  "goodsAbroadDoAddress": "Open the address",
-  "@goodsAbroadDoAddress": {
     "description": "Button in the notice of goods abroad: opens the place where the missing fact is filled in"
   },
   "goodsAbroadDoCustomer": "Open the customer’s record",

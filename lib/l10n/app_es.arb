@@ -12924,7 +12924,6 @@
   "goodsAbroadCheckOff": "La comprobación de números de IVA está desactivada. Puede activarla quien gestiona las funciones de la empresa.",
   "goodsAbroadConfirming": "Usted confirma que el IVA de su país es el correcto para esta mercancía, aunque vaya de {from} a {to}. Se guardan su nombre y el día.",
   "goodsAbroadCustomerAbroad": "El cliente está en otro país o no tributa como uno nacional, y DesKilo aún no tiene una regla para esta venta. Estos productos no se pueden facturar aquí.",
-  "goodsAbroadDoAddress": "Abrir la dirección",
   "goodsAbroadDoBusiness": "Abrir los datos de su empresa",
   "goodsAbroadDoCheck": "Comprobar el número de IVA",
   "goodsAbroadDoCheckAgain": "Comprobar de nuevo",

@@ -13,7 +13,6 @@
 //     any real person reaches this file, and none ever may;
 //   * **it is a production-looking workspace**, because a visitor should
 //     see what the product looks like in use, not a development strip.
-import '../../features/money/domain/vies_check.dart';
 import '../../features/profile/domain/profile.dart';
 import '../../features/workspace/domain/bi_saved_view.dart';
 import 'data/accessory_repository.dart';
@@ -39,6 +38,7 @@ import 'data/guest_participation_repository.dart';
 import 'data/invoice_group_repository.dart';
 import 'data/messenger_repository.dart';
 import 'data/money/demo_member_statement.dart';
+import 'data/money/demo_vies_repository.dart' show DemoViesChecks;
 import 'data/notification_service.dart';
 import 'data/plan_resource_repository.dart';
 import 'data/profile_repository.dart';
@@ -398,7 +398,7 @@ class DemoFixture implements DemoSpaceParts {
   final DateTime seededAt;
 
   /// The last check of the VAT number of each member and customer.
-  final Map<String, ViesCheck> viesChecks = {};
+  final viesChecks = DemoViesChecks();
 
   final DemoListings _listings;
   final DemoTwinSource _twinSource;

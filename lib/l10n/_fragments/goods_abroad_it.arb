@@ -66,7 +66,6 @@
   "goodsAbroadAskVatCheckNoAnswer": "Il servizio di verifica dell’UE non ha risposto. La fattura aspetta la risposta.",
   "goodsAbroadDoSender": "Scegliere chi spedisce la merce",
   "goodsAbroadDoBusiness": "Aprire i dati della Sua impresa",
-  "goodsAbroadDoAddress": "Aprire l’indirizzo",
   "goodsAbroadDoCustomer": "Aprire la scheda del cliente",
   "goodsAbroadDoCheck": "Verificare la partita IVA",
   "goodsAbroadDoCheckAgain": "Verificare di nuovo",

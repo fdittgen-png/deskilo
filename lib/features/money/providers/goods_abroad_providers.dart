@@ -5,7 +5,6 @@ import 'package:deskilo_tax_reference/deskilo_tax_reference.dart' show TaxRefere
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/data/read_to_end.dart';
-import '../../workspace/providers/workspace_providers.dart' show currentWorkspaceProvider;
 import '../application/goods_abroad_commands.dart';
 import '../data/supabase_goods_abroad_repository.dart';
 import '../domain/customer_address.dart';
@@ -14,7 +13,7 @@ import 'billing_customer_providers.dart' show billingCustomersWithOneTimeProvide
 import 'credit_providers.dart' show moneyClientProvider;
 import 'customer_address_providers.dart' show customerAddressesProvider;
 import 'customer_contact_providers.dart' show CustomerKey;
-import 'vat_declaration_providers.dart' show businessTaxesProvider;
+import 'vat_declaration_providers.dart' show businessTaxesProvider, vatRegimeOfBusiness;
 
 /// Where a confirmed home VAT and a missing country are written.
 final goodsAbroadRepositoryProvider = Provider<GoodsAbroadRepository>(
@@ -40,10 +39,10 @@ final goodsFormReadsProvider = FutureProvider.autoDispose
       (ref, key) => readToEnd(ref, () async {
         final (:workspaceId, :subjectId) = key.customer;
         final reference = ref.watch(businessTaxesProvider.future);
-        final business = ref.watch(currentWorkspaceProvider.future);
+        final business = vatRegimeOfBusiness(ref);
         final facts = await ref.watch(goodsAbroadFactsProvider(key.customer).future);
         final taxes = await reference;
-        final regime = (await business)?.vatRegime ?? '';
+        final regime = await business;
         if (facts == null || taxes == null) return null;
         const none = <CustomerAddress>[];
         if (!key.delivered) return (facts: facts, addresses: none, taxes: taxes, regime: regime);

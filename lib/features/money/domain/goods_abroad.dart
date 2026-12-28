@@ -64,7 +64,7 @@ class GoodsAbroad {
       ],
       said: saidOf(r.raw('said')),
       term: DeliveryTerm.of(r.raw('term')),
-      sale: switch (raw['sale']) {
+      sale: switch (r.raw('sale')) {
         final Map<Object?, Object?> sale => _saleOf(JsonReader.of(sale, context: 'goods abroad sale')),
         _ => null,
       },
@@ -129,12 +129,6 @@ class GoodsAbroad {
   Set<String> freeTo(GoodsAbroadAnswer free) => {
     for (final l in lines)
       if (l.answer == free) l.to,
-  };
-
-  /// The addresses whose postal code is missing, each once; null is the customer's own.
-  Set<String?> get postalCodesOpen => {
-    for (final l in lines)
-      if (l.missing.contains(GoodsAbroadAnswer.postalCode) || l.answer == GoodsAbroadAnswer.postalCode) l.addressId,
   };
 
   /// This answer as the invoice made from the document gives it, whose check named [missing]. An invoice asks more than the

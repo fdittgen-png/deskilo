@@ -5,7 +5,6 @@
 import 'package:deskilo/core/demo/data/demo_stock_config_commands.dart';
 import 'package:deskilo/core/demo/data/demo_stock_ledger.dart';
 import 'package:deskilo/core/demo/data/demo_unit_conversions.dart';
-import 'package:deskilo/core/demo/data/money/demo_vies_repository.dart';
 import 'package:deskilo/core/demo/data/money/standalone/demo_goods_abroad.dart';
 import 'package:deskilo/core/demo/demo_fixture.dart';
 import 'package:deskilo/core/demo/demo_scope.dart';
@@ -53,9 +52,7 @@ class _Bench {
   late final orders = demoCustomerOrders(fixture, DemoSpaceKey.home);
 
   /// Has the Demo's checking service asked about the customer's number.
-  Future<void> check() => DemoViesRepository(
-    vatIdOf: (id) => demoCheckedVatIdOf(fixture, id), now: () => fixture.seededAt, checks: fixture.viesChecks,
-  ).checkVies(_ws, _customer);
+  Future<void> check() => demoViesRepository(fixture).checkVies(_ws, _customer);
 
   /// Saves the order of mugs that the business sends to the customer.
   Future<OrderSaved> order({StandaloneLine line = _mugs}) => orders.saveDraft(_ws, input: OrderDraftInput(
@@ -103,11 +100,11 @@ void main() {
       ..goods ??= DemoStockLedger(_ws, DemoStockConfigCommands(_ws), null, null, DemoUnitConversions());
     final day = bench.fixture.seededAt;
     // the check is lost: the invoice waits for one of its own day
-    final checks = {...bench.fixture.viesChecks};
-    bench.fixture.viesChecks.clear();
+    final check = bench.fixture.viesChecks.of(_customer);
+    bench.fixture.viesChecks.keep(_customer, ViesCheck.none);
     final waits = await bench.orders.prepareInvoice(_ws, saved.orderId, serviceDate: day, dueOn: day);
     expect(waits.missing, ['line_1_goods_vat_check']);
-    bench.fixture.viesChecks.addAll(checks);
+    bench.fixture.viesChecks.keep(_customer, check);
     final prep = await bench.orders.prepareInvoice(_ws, saved.orderId, serviceDate: day, dueOn: day);
     expect(prep.missing, isEmpty);
     final made = await bench.orders.invoice(_ws, saved.orderId, draftRevision: prep.draftRevision, requestId: 'berlin');
@@ -123,10 +120,10 @@ void main() {
     // no mugs: the Demo delivers a part of every confirmed order of those
     final saved = await bench.order(line: _cable);
     await bench.orders.confirm(_ws, saved.orderId, revision: saved.revision, version: saved.version);
-    final checked = bench.fixture.viesChecks[_customer]!;
-    bench.fixture.viesChecks[_customer] = ViesCheck(
+    final checked = bench.fixture.viesChecks.of(_customer);
+    bench.fixture.viesChecks.keep(_customer, ViesCheck(
       vatId: checked.vatId, status: checked.status, checkedAt: checked.checkedAt!.subtract(const Duration(days: 2)),
-    );
+    ));
     await tester.binding.setSurfaceSize(const Size(900, 2400));
     addTearDown(() => tester.binding.setSurfaceSize(null));
     await pumpApp(tester, CustomerOrderScreen(orderId: saved.orderId), overrides: demoOverrides(bench.fixture));

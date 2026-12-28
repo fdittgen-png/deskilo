@@ -7886,7 +7886,6 @@ Map<String, _Getter> _part11() => {
   'gettingStartedActionChooseDay': (l) => l.gettingStartedActionChooseDay,
   'gettingStartedStandingOwner': (l) => l.gettingStartedStandingOwner,
   'goodsAbroadAskAddressCountry': (l) => l.goodsAbroadAskAddressCountry,
-  'goodsAbroadDoAddress': (l) => l.goodsAbroadDoAddress,
   'goodsAbroadFactSenderCustomer': (l) => l.goodsAbroadFactSenderCustomer,
   'goodsAbroadFactThirdCountry': (l) => l.goodsAbroadFactThirdCountry,
   'goodsAbroadProblemCountry': (l) => l.goodsAbroadProblemCountry,

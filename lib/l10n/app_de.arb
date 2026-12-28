@@ -12924,7 +12924,6 @@
   "goodsAbroadCheckOff": "Die Prüfung der USt-IdNr. ist ausgeschaltet. Jemand, der die Funktionen des Unternehmens verwaltet, kann sie einschalten.",
   "goodsAbroadConfirming": "Sie bestätigen, dass für diese Ware die Umsatzsteuer Ihres Landes richtig ist, obwohl sie von {from} nach {to} geht. Ihr Name und der Tag werden festgehalten.",
   "goodsAbroadCustomerAbroad": "Der Kunde ist in einem anderen Land oder wird nicht wie ein inländischer besteuert, und DesKilo hat für diesen Verkauf noch keine Regel. Diese Ware kann hier nicht berechnet werden.",
-  "goodsAbroadDoAddress": "Adresse öffnen",
   "goodsAbroadDoBusiness": "Angaben Ihres Unternehmens öffnen",
   "goodsAbroadDoCheck": "USt-IdNr. prüfen",
   "goodsAbroadDoCheckAgain": "Noch einmal prüfen",

@@ -196,6 +196,7 @@ class DemoQuoteBook {
   /// the buyer's category decides it (#4855), the total the sum of the lines.
   void freeze(String workspaceId, DemoQuote q, DemoQuoteRevision rev) {
     final goods = abroad?.answer(workspaceId, goodsOf(q, rev));
+    String before(StandaloneLine l) => vatCategoryOf(workspaceId, q.subjectId, l.supply);
     rev
       ..sent = true
       ..frozen = [
@@ -205,7 +206,7 @@ class DemoQuoteBook {
             vatPercent: vatPercent,
             currency: currency,
             // goods sent abroad count without VAT where every fact is there; a quote that lacks one is not sent
-            category: DemoGoodsAbroad.categoryOf(goods, l, rev.lines, vatCategoryOf(workspaceId, q.subjectId, l.supply)) ?? '',
+            category: DemoGoodsAbroad.categoryOf(goods, l, rev.lines, before(l)) ?? '',
           ),
       ];
     rev.totalCents = demoFrozenTotal(rev.frozen);

@@ -144,7 +144,7 @@ class GoodsSaleFacts {
 }
 
 /// Whether goods of a seller in [seller] sent the way [kind] (union, export) have a rule in [taxes]: the country's own sentence.
-bool goodsFreeRule(TaxReferenceSet taxes, String seller, String kind, {String? on}) =>
+bool _freeRule(TaxReferenceSet taxes, String seller, String kind, {String? on}) =>
     taxes.ownMentionFor('goods_$kind', taxes.euCode(seller, asOf: on), asOf: on) != null;
 
 /// What a postal code says about a place: nothing special, no code to tell by, or a place whose VAT rules nobody read.
@@ -238,7 +238,7 @@ bool _noRule({
 }) =>
     regime != 'vat_registered' ||
     way.from != seller ||
-    !goodsFreeRule(taxes, seller, way.to.isEmpty || taxes.isEu(way.to, asOf: on) ? 'union' : 'export', on: on);
+    !_freeRule(taxes, seller, way.to.isEmpty || taxes.isEu(way.to, asOf: on) ? 'union' : 'export', on: on);
 
 /// What the rules for a customer abroad are asked with: the tax reference, the VAT regime of the seller and the facts of the
 /// sale. A document being written knows no facts of the sale: the server reads them when it is saved.

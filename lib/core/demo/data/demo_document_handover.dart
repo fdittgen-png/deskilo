@@ -77,7 +77,9 @@ class DemoDocumentHandover {
     if (way == null) return header;
     if (way is! Map || way.keys.any((k) => k != 'sender' && k != 'to')) refuse(DocumentHandover.wayKey);
     final sender = '${way['sender'] ?? ''}';
-    if (sender.isNotEmpty && !GoodsSender.values.any((s) => s.wire == sender)) refuse('${DocumentHandover.wayKey}_sender');
+    if (sender.isNotEmpty && !GoodsSender.values.any((s) => s.wire == sender)) {
+      refuse('${DocumentHandover.wayKey}_sender');
+    }
     final to = '${way['to'] ?? ''}'.trim().toUpperCase();
     if (to.isNotEmpty && !RegExp(r'^[A-Z]{2}$').hasMatch(to)) refuse('${DocumentHandover.wayKey}_to');
     return {

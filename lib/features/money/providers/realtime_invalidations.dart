@@ -32,6 +32,7 @@ import 'supplier_item_terms_provider.dart';
 import 'supplier_providers.dart';
 import 'use_catalogue_providers.dart';
 import 'vat_declaration_providers.dart';
+import 'vies_providers.dart';
 
 final moneyInvalidations = [
   // Membership/feature changes and the existing resume resync clear both
@@ -180,7 +181,7 @@ final moneyInvalidations = [
     [billingCustomersProvider, billingCustomersWithOneTimeProvider, billingCustomersAsSentProvider],
   ),
   // the country a customer or a member lives in says what goods on a document being written still need
-  InvalidationContribution(const ['billing_customers', 'members'], [goodsAbroadFactsProvider]),
+  InvalidationContribution(const ['billing_customers', 'members'], [goodsAbroadFactsProvider, memberViesCheckProvider]),
   // a customer's code stands on its two cards and on the drafts of its orders
   InvalidationContribution(const ['customer_item_codes'], [customerItemCodesProvider, customerOrderProvider]),
   InvalidationContribution(const ['invoice_matches'], [invoiceMatchesProvider]),

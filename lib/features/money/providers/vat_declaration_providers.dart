@@ -31,6 +31,20 @@ Future<List<VatDeclaration>> vatDeclarations(Ref ref) async {
   return repository.fetchVatDeclarations(workspaceId);
 }
 
+/// The VAT regime of the business that is open, '' while none is. Call it before the first await of a provider.
+Future<String> vatRegimeOfBusiness(Ref ref) {
+  final business = ref.watch(currentWorkspaceProvider.future);
+  return business.then((w) => w?.vatRegime ?? '');
+}
+
+/// Reading the business again from a page.
+extension BusinessReadAgain on WidgetRef {
+  /// Reads the business's own details and its taxes again: its country and its postal code decide the VAT of goods too.
+  void readBusinessAgain() => this
+    ..invalidate(myWorkspacesProvider)
+    ..invalidate(businessTaxesProvider);
+}
+
 /// The tax reference of the open business, waited for: null while no business is open.
 final businessTaxesProvider = FutureProvider.autoDispose<TaxReferenceSet?>(
   name: 'businessTaxesProvider',

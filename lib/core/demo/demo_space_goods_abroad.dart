@@ -2,9 +2,9 @@
 //
 // The one place that connects what a Demo space says of goods that cross a border with the customers, the profiles, the
 // quotes and the orders it reads.
-import '../../features/money/domain/vies_check.dart';
 import 'data/fake_customer_orders.dart';
 import 'data/fake_customer_quotes.dart';
+import 'data/money/demo_vies_repository.dart';
 import 'data/money/standalone/demo_goods_abroad.dart';
 import 'demo_fixture.dart';
 import 'demo_spaces.dart';
@@ -19,10 +19,17 @@ DemoGoodsAbroad demoGoodsAbroadOf(DemoFixture fixture, DemoSpaceKey key) =>
 void demoGoodsAbroadReads(DemoFixture fixture, DemoSpaceKey key, DemoGoodsAbroad abroad) => abroad
   ..customers ??= (() => fixture.stores.at(key).billingCustomers)
   ..profiles ??= (() => fixture.profiles)
-  ..checkOf = ((subjectId) => fixture.viesChecks[subjectId] ?? ViesCheck.none);
+  ..checks = fixture.viesChecks;
+
+/// The Demo's check of VAT numbers, which keeps what it found where the answer for goods sent abroad reads it.
+DemoViesRepository demoViesRepository(DemoFixture fixture) => DemoViesRepository(
+  vatIdOf: (memberId) => _checkedVatIdOf(fixture, memberId),
+  now: () => fixture.seededAt,
+  checks: fixture.viesChecks,
+);
 
 /// The VAT number the Demo has checked for [memberId]: that of a billing customer's record, else the one of the person.
-String demoCheckedVatIdOf(DemoFixture fixture, String memberId) {
+String _checkedVatIdOf(DemoFixture fixture, String memberId) {
   for (final key in DemoSpaceKey.values) {
     final party = fixture.stores.at(key).billingCustomers.of(key.id).where((p) => p.subjectId == memberId).firstOrNull;
     if (party != null) return party.draft.vatId;

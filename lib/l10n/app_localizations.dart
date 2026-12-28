@@ -38433,12 +38433,6 @@ abstract class AppLocalizations {
   /// Button in the notice of goods abroad: opens the place where the missing fact is filled in
   ///
   /// In en, this message translates to:
-  /// **'Open the address'**
-  String get goodsAbroadDoAddress;
-
-  /// Button in the notice of goods abroad: opens the place where the missing fact is filled in
-  ///
-  /// In en, this message translates to:
   /// **'Open your business details'**
   String get goodsAbroadDoBusiness;
 
@@ -38586,7 +38580,7 @@ abstract class AppLocalizations {
   /// **'Without VAT: you send the goods out of the European Union, to {country}.'**
   String goodsAbroadFreeExport(String country);
 
-  /// Notice of goods abroad: the goods are without VAT, and why
+  /// Notice of goods abroad: the goods are without VAT because this number, a reference as it is recorded, was checked
   ///
   /// In en, this message translates to:
   /// **'The customer’s VAT number {number} was checked and is valid.'**

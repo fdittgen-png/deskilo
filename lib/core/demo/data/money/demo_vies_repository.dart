@@ -32,20 +32,41 @@ import '../../../../features/money/domain/vies_repository.dart';
   );
 }
 
+/// The last check of the VAT number of each member and customer of the Demo, which the answer for goods sent abroad reads too.
+class DemoViesChecks {
+  final Map<String, ViesCheck> _last = {};
+
+  /// The last check of [memberId]; none before the first.
+  ViesCheck of(String memberId) => _last[memberId] ?? ViesCheck.none;
+
+  /// Keeps [check] as the last one of [memberId].
+  ViesCheck keep(String memberId, ViesCheck check) => _last[memberId] = check;
+
+  /// What the last check of [memberId] says about [number] on the day [now], in the server's words; it counts for [days] days.
+  String stateOf(String memberId, String number, DateTime now, {required int days}) {
+    String bare(String id) => id.toUpperCase().replaceAll(RegExp('[^A-Z0-9]'), '');
+    final check = of(memberId), at = check.checkedAt;
+    if (at == null || check.status == ViesStatus.none || bare(check.vatId) != bare(number)) return 'none';
+    if (check.status == ViesStatus.unavailable) return 'no_answer';
+    if (check.status == ViesStatus.invalid) return 'invalid';
+    final age = DateTime.utc(now.year, now.month, now.day).difference(DateTime.utc(at.year, at.month, at.day)).inDays;
+    return age <= days ? 'valid' : 'old';
+  }
+}
+
 /// VIES checks of the Demo's members, read from their profiles' numbers.
 class DemoViesRepository implements ViesRepository {
-  DemoViesRepository({required this.vatIdOf, required this.now, Map<String, ViesCheck>? checks}) : _checks = checks ?? {};
+  DemoViesRepository({required this.vatIdOf, required this.now, DemoViesChecks? checks})
+    : _checks = checks ?? DemoViesChecks();
 
   /// The VAT number of a member of the space, '' when none.
   final String Function(String memberId) vatIdOf;
   final DateTime Function() now;
 
-  /// The last check of each member, which the answer for goods sent abroad reads too.
-  final Map<String, ViesCheck> _checks;
+  final DemoViesChecks _checks;
 
   @override
-  Future<ViesCheck> fetchViesCheck(String memberId) async =>
-      _checks[memberId] ?? ViesCheck.none;
+  Future<ViesCheck> fetchViesCheck(String memberId) async => _checks.of(memberId);
 
   @override
   Future<ViesCheck> checkVies(String workspaceId, String memberId) async {
@@ -53,7 +74,7 @@ class DemoViesRepository implements ViesRepository {
     final answer = _rule(vatId);
     if (answer.status == ViesStatus.none) return ViesCheck.none;
     final at = now();
-    return _checks[memberId] = ViesCheck(
+    return _checks.keep(memberId, ViesCheck(
       vatId: vatId,
       status: answer.status,
       consultation: answer.status == ViesStatus.valid
@@ -61,6 +82,6 @@ class DemoViesRepository implements ViesRepository {
           : '',
       checkedAt: at,
       detail: answer.detail,
-    );
+    ));
   }
 }

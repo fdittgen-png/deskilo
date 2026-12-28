@@ -140,10 +140,13 @@ class DocumentHandover {
   DeliveryTerm? get term => DeliveryTerm.of(_values[termKey]);
 
   /// What [wayKey] holds; empty when the document does not say it.
-  Map<Object?, Object?> get _way => switch (_values[wayKey]) { final Map<Object?, Object?> way => way, _ => const {} };
+  Map<String, Object?> get _way => JsonReader.orEmpty(_values[wayKey], context: 'goods way').json;
+
+  /// The [part] of it, '' where it says none.
+  String _wayPart(String part) => JsonReader.of(_way, context: 'goods way').stringOr(part);
 
   /// Who sends the goods, as a person chose it; null when nobody did.
-  GoodsSender? get chosenSender => switch (_way['sender']) { final String word => GoodsSender.of(word), _ => null };
+  GoodsSender? get chosenSender => GoodsSender.of(_wayPart('sender'));
 
   /// Whether the sender a person chose is none of those the delivery term leaves.
   bool get senderAgainstTerm => switch ((chosenSender, DeliveryTermCode.of(term?.code ?? ''))) {
@@ -156,7 +159,7 @@ class DocumentHandover {
   GoodsSender? get sender => senderAgainstTerm ? null : chosenSender ?? term?.sender;
 
   /// The country goods go to that the customer collects; empty when nobody said it, and they then count as staying.
-  String get collectedTo => switch (_way['to']) { final String code => code, _ => '' };
+  String get collectedTo => _wayPart('to');
 
   /// The document with [sender] sending its goods.
   DocumentHandover withSender(GoodsSender? sender) => DocumentHandover({

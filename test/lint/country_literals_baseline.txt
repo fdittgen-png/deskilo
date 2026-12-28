@@ -44,6 +44,7 @@ lib/features/money/domain/accounting_targets_saft.dart :: 10 :: the accounting-s
 lib/features/money/domain/accounting_targets_sage.dart :: 17 :: the accounting-software offerings per country: already format contributions (a registry of what each software supports)
 lib/features/money/domain/accounting_targets_xero.dart :: 6 :: the accounting-software offerings per country: already format contributions (a registry of what each software supports)
 lib/features/money/domain/address_window.dart :: 2 :: a postal layout standard, not a jurisdiction rule (coordinator decision, #3403)
+lib/features/money/domain/goods_abroad_answer.dart :: 6 :: the second sign some countries write in front of a postal code, as the server's goods_place_state takes it off; how a code is written, not a tax rule
 lib/features/money/domain/e_invoice_routing.dart :: 10 :: which national e-invoicing channel the app has code for (a capability: data cannot add a channel, epic #2476 non-goal)
 lib/features/money/domain/einvoice_channel_check.dart :: 1 :: which national e-invoicing channel the app has code for (a capability: data cannot add a channel, epic #2476 non-goal)
 lib/features/money/domain/inbound_einvoice.dart :: 9 :: scheme and country identifiers read from received e-invoices (EAS scheme ids such as VA, for the supplier and for the buyer) and the element name ID, not a country decision

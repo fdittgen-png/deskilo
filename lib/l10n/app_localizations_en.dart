@@ -24910,9 +24910,6 @@ class AppLocalizationsEn extends AppLocalizations {
       'The customer is in another country or is not taxed as one at home, and DesKilo has no rule for this sale yet. These goods cannot be invoiced here.';
 
   @override
-  String get goodsAbroadDoAddress => 'Open the address';
-
-  @override
   String get goodsAbroadDoBusiness => 'Open your business details';
 
   @override

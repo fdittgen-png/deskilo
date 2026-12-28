@@ -39,7 +39,6 @@ import 'package:deskilo/core/demo/data/money/demo_invoice_mail.dart';
 import 'package:deskilo/core/demo/data/money/demo_outbox.dart';
 import 'package:deskilo/core/demo/data/money/demo_period_check.dart';
 import 'package:deskilo/core/demo/data/money/demo_reminder_mail.dart';
-import 'package:deskilo/core/demo/data/money/demo_vies_repository.dart';
 import 'package:deskilo/core/demo/data/offline_identity_connector.dart';
 import 'package:deskilo/core/demo/data/personal_message_directory_repository.dart';
 import 'package:deskilo/core/demo/data/public_directory_repository.dart';
@@ -177,7 +176,7 @@ import 'demo_house_join.dart';
 import 'demo_house_reveal.dart';
 import 'demo_organisation_overview.dart';
 import 'demo_receipt_printer_overrides.dart';
-import 'demo_space_goods_abroad.dart' show demoCheckedVatIdOf;
+import 'demo_space_goods_abroad.dart' show demoViesRepository;
 import 'demo_space_pick.dart';
 import 'demo_space_quotes.dart' show demoSeedsSentQuote;
 import 'demo_space_routing.dart';
@@ -344,7 +343,7 @@ List<Override> demoOverrides(DemoFixture fixture) {
       ...demoGuestPassOverrides(fixture), demoCustomerStatementOverride(fixture), demoPeriodCheckOverride(fixture), ...demoTillLayoutOverrides(), ...demoReceiptPrinterOverrides(), ...demoTillJournalOverrides(fixture.seededAt), // #3308, #3673, #4448, #4368, #4371
       placeFeedbackRepositoryProvider.overrideWithValue(FakePlaceFeedbackRepository()),
       usagePreparationProvider.overrideWithValue(const FakeUsagePreparation()), // #2590
-      viesRepositoryProvider.overrideWithValue(DemoViesRepository(vatIdOf: (memberId) => demoCheckedVatIdOf(fixture, memberId), now: () => fixture.seededAt, checks: fixture.viesChecks)), // #2354 #3963
+      viesRepositoryProvider.overrideWithValue(demoViesRepository(fixture)), // #2354 #3963
       salesTaxRepositoryProvider.overrideWithValue(_demoSalesTax(fixture)), // #2362 #4009
       ...demoCityCommerceOverrides(fixture), // #2358, #2567, #2573
       taxReferenceRepositoryProvider.overrideWithValue(FakeTaxReferenceRepository()), settingsRepositoryProvider.overrideWith((ref) => FakeSettingsRepository.fromLoader(ref.watch(settingsBundleLoaderProvider), seed: [...demoSettingSeed, ...demoTillSettingSeed])), // #2477 #2484 in memory; #5230 the till's declaration

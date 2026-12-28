@@ -12924,7 +12924,6 @@
   "goodsAbroadCheckOff": "La verifica delle partite IVA è disattivata. Può attivarla chi gestisce le funzioni dell’impresa.",
   "goodsAbroadConfirming": "Lei conferma che l’IVA del Suo Paese è quella giusta per questa merce, anche se va da {from} a {to}. Il Suo nome e il giorno vengono conservati.",
   "goodsAbroadCustomerAbroad": "Il cliente è in un altro paese o non è tassato come uno nazionale, e DesKilo non ha ancora una regola per questa vendita. Questa merce non si può fatturare qui.",
-  "goodsAbroadDoAddress": "Aprire l’indirizzo",
   "goodsAbroadDoBusiness": "Aprire i dati della Sua impresa",
   "goodsAbroadDoCheck": "Verificare la partita IVA",
   "goodsAbroadDoCheckAgain": "Verificare di nuovo",

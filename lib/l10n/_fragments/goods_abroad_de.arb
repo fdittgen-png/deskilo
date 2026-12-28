@@ -66,7 +66,6 @@
   "goodsAbroadAskVatCheckNoAnswer": "Der Prüfdienst der EU hat nicht geantwortet. Die Rechnung wartet, bis er antwortet.",
   "goodsAbroadDoSender": "Wählen, wer die Ware versendet",
   "goodsAbroadDoBusiness": "Angaben Ihres Unternehmens öffnen",
-  "goodsAbroadDoAddress": "Adresse öffnen",
   "goodsAbroadDoCustomer": "Angaben des Kunden öffnen",
   "goodsAbroadDoCheck": "USt-IdNr. prüfen",
   "goodsAbroadDoCheckAgain": "Noch einmal prüfen",

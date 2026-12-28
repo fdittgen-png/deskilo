@@ -7,8 +7,6 @@ import 'package:deskilo_invoice_model/deskilo_invoice_model.dart' show VatTreatm
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show isoDay;
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
-import '../../../../../features/money/domain/charge_code.dart' show ChargeGoesWith;
-import '../../../../../features/money/domain/vies_check.dart';
 import '../../../../codes/dk_code.dart';
 import '../../../../country/postal_geography.dart';
 import '../../../../settings/setting_defaults.g.dart' show SettingDefaults;
@@ -19,7 +17,9 @@ import '../../demo_workspace_domain.dart' show WorkspaceFeature, WorkspacePermis
 import '../../fake_billing_customers.dart';
 import '../../profile_repository.dart';
 import '../../workspace_repository.dart';
+import '../demo_vies_repository.dart' show DemoViesChecks;
 import 'demo_charge_facts.dart' show demoChargeFact;
+import 'demo_standalone_domain.dart' show ChargeGoesWith;
 
 /// A revision of a quote or an order as the answer reads it; [quoteId] of an order is the quote it was made from.
 typedef DemoGoodsRevision = ({
@@ -70,8 +70,8 @@ class DemoGoodsAbroad implements GoodsAbroadRepository {
   /// The records an issued invoice rests on.
   final Map<String, List<DemoHomeVatRecord>> ofInvoice = {};
 
-  /// The last check of a customer's VAT number; unset (the widget tests), none was made.
-  ViesCheck Function(String subjectId) checkOf = (_) => ViesCheck.none;
+  /// The last checks of the customers' VAT numbers; unset (the widget tests), none was made.
+  DemoViesChecks checks = DemoViesChecks();
 
   /// The invoice drafts that ask for a deposit.
   final Set<String> deposits = {};
@@ -113,7 +113,7 @@ class DemoGoodsAbroad implements GoodsAbroadRepository {
       regime: seller.vatRegime,
       capacity: party?.capacity ?? member?.customerCapacity ?? 'unknown',
       vatId: number,
-      check: _checkState(checkOf(subject), number, now, onDay: onDay),
+      check: checks.stateOf(subject, number, now, days: onDay ? 0 : _checkDays),
       sender: DocumentHandover.of(document.header).sender,
       fromPostal: seller.postalCode,
       toPostal: '',
@@ -132,24 +132,18 @@ class DemoGoodsAbroad implements GoodsAbroadRepository {
     return customers!().of(workspaceId).where((p) => p.subjectId == subjectId).firstOrNull?.draft.postalCode ?? copied;
   }
 
-  /// The state of [check] for the customer's [number] on the day [now]: with [onDay] only a check of that day counts.
-  static String _checkState(ViesCheck check, String number, DateTime now, {required bool onDay}) {
-    String bare(String id) => id.toUpperCase().replaceAll(RegExp('[^A-Z0-9]'), '');
-    final at = check.checkedAt;
-    if (at == null || check.status == ViesStatus.none || bare(check.vatId) != bare(number)) return 'none';
-    if (check.status == ViesStatus.unavailable) return 'no_answer';
-    if (check.status == ViesStatus.invalid) return 'invalid';
-    final age = DateTime.utc(now.year, now.month, now.day).difference(DateTime.utc(at.year, at.month, at.day)).inDays;
-    return age <= (onDay ? 0 : _checkDays) ? 'valid' : 'old';
-  }
-
   /// How many days a check of a number counts for a quote or an order: the server's setting as every business starts with it.
   static const _checkDays = SettingDefaults.vatViesEvidenceDays;
 
   /// The VAT category the [line], one of [all], takes by the [answer] for the goods: K and G without VAT, '' with the home VAT;
   /// [before] for a line the answer says nothing about. A delivery charge follows the goods beside it, and is null where these
   /// differ.
-  static String? categoryOf(Map<String, Object?>? answer, StandaloneLine line, List<StandaloneLine> all, String before) {
+  static String? categoryOf(
+    Map<String, Object?>? answer,
+    StandaloneLine line,
+    List<StandaloneLine> all,
+    String before,
+  ) {
     if (answer == null || answer['customer_country'] == answer['seller_country']) return before;
     final charge = demoChargeFact(line, all)?['with'] == ChargeGoesWith.goods.wire;
     if (!line.suppliesGoods && !charge) return before;
@@ -301,7 +295,9 @@ class DemoGoodsAbroad implements GoodsAbroadRepository {
     );
     final lacks = sale != null &&
         !answer.invoiced &&
-        !const {GoodsAbroadAnswer.homeVat, GoodsAbroadAnswer.customerAbroad, GoodsAbroadAnswer.customerCountry}.contains(answer);
+        answer != GoodsAbroadAnswer.homeVat &&
+        answer != GoodsAbroadAnswer.customerAbroad &&
+        answer != GoodsAbroadAnswer.customerCountry;
     return {
     'line_id': line.lineId,
     'no': n,

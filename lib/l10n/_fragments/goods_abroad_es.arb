@@ -66,7 +66,6 @@
   "goodsAbroadAskVatCheckNoAnswer": "El servicio de comprobación de la UE no respondió. La factura espera hasta que responda.",
   "goodsAbroadDoSender": "Elegir quién envía los productos",
   "goodsAbroadDoBusiness": "Abrir los datos de su empresa",
-  "goodsAbroadDoAddress": "Abrir la dirección",
   "goodsAbroadDoCustomer": "Abrir la ficha del cliente",
   "goodsAbroadDoCheck": "Comprobar el número de IVA",
   "goodsAbroadDoCheckAgain": "Comprobar de nuevo",

@@ -12924,7 +12924,6 @@
   "goodsAbroadCheckOff": "La vérification des numéros de TVA est désactivée. Une personne qui gère les fonctions de l’entreprise peut l’activer.",
   "goodsAbroadConfirming": "Vous confirmez que la TVA de votre pays est la bonne pour cette marchandise, bien qu’elle aille de {from} à {to}. Votre nom et la date sont conservés.",
   "goodsAbroadCustomerAbroad": "Le client est dans un autre pays ou n’est pas taxé comme un client du pays, et DesKilo n’a pas encore de règle pour cette vente. Ces biens ne peuvent pas être facturés ici.",
-  "goodsAbroadDoAddress": "Ouvrir l’adresse",
   "goodsAbroadDoBusiness": "Ouvrir les données de votre entreprise",
   "goodsAbroadDoCheck": "Vérifier le numéro de TVA",
   "goodsAbroadDoCheckAgain": "Vérifier à nouveau",

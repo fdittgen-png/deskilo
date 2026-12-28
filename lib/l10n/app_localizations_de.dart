@@ -25160,9 +25160,6 @@ class AppLocalizationsDe extends AppLocalizations {
       'Der Kunde ist in einem anderen Land oder wird nicht wie ein inländischer besteuert, und DesKilo hat für diesen Verkauf noch keine Regel. Diese Ware kann hier nicht berechnet werden.';
 
   @override
-  String get goodsAbroadDoAddress => 'Adresse öffnen';
-
-  @override
   String get goodsAbroadDoBusiness => 'Angaben Ihres Unternehmens öffnen';
 
   @override

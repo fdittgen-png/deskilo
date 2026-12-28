@@ -13,7 +13,6 @@ import '../../../../core/settings/active_settings.dart';
 import '../../../../core/state/settled_value.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/async_read_body.dart';
-import '../../../workspace/providers/workspace_providers.dart' show myWorkspacesProvider;
 import '../../domain/document_handover.dart';
 import '../../domain/goods_abroad.dart';
 import '../../domain/goods_going.dart';
@@ -24,7 +23,7 @@ import '../../providers/customer_address_providers.dart';
 import '../../providers/customer_order_providers.dart';
 import '../../providers/customer_quote_providers.dart';
 import '../../providers/goods_abroad_providers.dart';
-import '../../providers/vat_declaration_providers.dart' show businessTaxesProvider;
+import '../../providers/vat_declaration_providers.dart' show BusinessReadAgain;
 import '../screens/money_view_data.dart';
 import 'goods_abroad_notice.dart';
 import 'goods_way_field.dart';
@@ -128,13 +127,11 @@ class GoodsAbroadFormNotice extends ConsumerWidget {
         error: read.error!,
         retryKey: const ValueKey('goods-abroad-retry'),
         onRetry: () => ref
-          // the business's own details too: its country and its postal code decide the answer as well
-          ..invalidate(myWorkspacesProvider)
-          ..invalidate(businessTaxesProvider)
           ..invalidate(goodsAbroadFactsProvider(customer))
           ..invalidate(billingCustomersWithOneTimeProvider(workspaceId))
           ..invalidate(customerAddressesProvider(customer))
-          ..invalidate(reads),
+          ..invalidate(reads)
+          ..readBusinessAgain(),
       );
       return Padding(
         padding: const EdgeInsets.only(top: AppSpacing.sm),

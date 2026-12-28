@@ -6,7 +6,7 @@ import 'package:deskilo/core/demo/demo_fixture.dart';
 import 'package:deskilo/core/demo/demo_scope.dart';
 import 'package:deskilo/core/demo/demo_space_orders.dart';
 import 'package:deskilo/core/demo/demo_spaces.dart';
-import 'package:deskilo/core/navigation/routes.dart' show newQuoteId;
+import 'package:deskilo/core/navigation/routes.dart' show Routes, customerQuery, newQuoteId;
 import 'package:deskilo/features/money/domain/billing_customer.dart';
 import 'package:deskilo/features/money/domain/customer_order.dart';
 import 'package:deskilo/features/money/presentation/screens/customer_order_editor_screen.dart';
@@ -50,13 +50,17 @@ class _Bench {
   late final orders = demoCustomerOrders(fixture, DemoSpaceKey.home);
 
   /// Saves an order for mugs that go to the customer, with [way] saying who sends them.
-  Future<String> order({Map<String, Object?>? way = const {'sender': 'business'}, String mode = 'delivered'}) async =>
+  Future<String> order({
+    Map<String, Object?>? way = const {'sender': 'business'},
+    Map<String, Object?> address = const {'source': 'customer'},
+    String mode = 'delivered',
+  }) async =>
       (await orders.saveDraft(_ws, input: OrderDraftInput(
         subjectId: _customer,
         lines: const [_mugs],
         header: CustomerOrderHeader({
           'delivery_mode': mode,
-          if (mode == 'delivered') 'addresses': const {'delivery': {'source': 'customer'}},
+          if (mode == 'delivered') 'addresses': {'delivery': address},
           'goods_way': ?way,
         }),
       ))).orderId;
@@ -69,6 +73,11 @@ class _Bench {
       routes: [
         GoRoute(path: '/', builder: (_, _) => const Text('start')),
         GoRoute(path: '/page', builder: (_, _) => page),
+        GoRoute(
+          path: Routes.moneyCustomers,
+          builder: (_, s) => Text('customer ${s.uri.queryParameters[customerQuery]}'),
+        ),
+        GoRoute(path: Routes.legalIdentity, builder: (_, _) => const Text('own details')),
         GoRoute(path: '/money/orders/:id/edit', builder: (_, s) => Text('edit ${s.pathParameters['id']}')),
       ],
     );
@@ -137,6 +146,44 @@ void main() {
     ));
     expect(_key('goods-abroad-order-can'), findsOneWidget);
     expect(find.textContaining('Without VAT:'), findsNothing);
+  });
+
+  testWidgets('each way leads to the place of its fact and back', (tester) async {
+    final bench = _Bench();
+    await bench.open(tester, _notice(_answer('sender', missing: ['sender', 'from_postal_code', 'postal_code'])));
+    for (final (way, there) in [('sender', 'edit o-1'), ('business', 'own details')]) {
+      await _press(tester, 'goods-abroad-do-$way');
+      expect(find.text(there), findsOneWidget, reason: way);
+      GoRouter.of(tester.element(find.text(there))).pop();
+      await tester.pumpAndSettle();
+      expect(_key('goods-abroad-do-$way'), findsOneWidget, reason: way);
+    }
+    // the customer's own address stands in the form of the record
+    await _press(tester, 'goods-abroad-do-postal_code');
+    expect(find.byType(BottomSheet).evaluate().isNotEmpty || find.byType(Dialog).evaluate().isNotEmpty, isTrue);
+  });
+
+  testWidgets('a postal code given to the saved address frees the order that has a copy without one', (tester) async {
+    final bench = _Bench();
+    bench.fixture.stores.home.billingCustomers.addresses.seed(_ws, const CustomerAddress(
+      id: 'a-shed', subjectId: _customer,
+      draft: CustomerAddressDraft(label: 'Shed', street: 'Hafenweg 3', city: 'Berlin', countryCode: 'DE'),
+    ));
+    final id = await bench.order(address: const {'address_id': 'a-shed'});
+    await bench.open(tester, CustomerOrderScreen(orderId: id));
+    expect(_asked(tester), ['postal_code', 'vat_check']);
+    // a saved address stands on the page of the record
+    await _press(tester, 'goods-abroad-do-postal_code');
+    expect(find.text('customer $_customer'), findsOneWidget);
+    bench.fixture.stores.home.billingCustomers.addresses.seed(_ws, const CustomerAddress(
+      id: 'a-shed', subjectId: _customer,
+      draft: CustomerAddressDraft(label: 'Shed', street: 'Hafenweg 3', postalCode: '10115', city: 'Berlin', countryCode: 'DE'),
+    ));
+    GoRouter.of(tester.element(find.text('customer $_customer'))).pop();
+    await tester.pumpAndSettle();
+    expect(_asked(tester), ['vat_check']);
+    await _press(tester, 'goods-abroad-do-check');
+    expect(find.text('Without VAT: goods for a business in Germany.'), findsOneWidget);
   });
 
   testWidgets('who may not change customers reads who can, and a person keeps the own details', (tester) async {
