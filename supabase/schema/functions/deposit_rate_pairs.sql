@@ -11,18 +11,13 @@ declare
   v_day date := least(p_draft.service_date, public.workspace_today(p_draft.workspace_id));
   v_digits int := public.currency_minor_digits(p_currency);
   v_sold jsonb[];        -- the sold lines, together where they share rate, kind and basis
-  v_net bigint[];        -- what each of them still has: net, gross, and which part of it is not paid in advance
+  v_net bigint[];        -- what each of them still has: net and gross
   v_gross bigint[];
-  v_left numeric[];
   v_deposits jsonb;
+  v_shares jsonb;
   v_d jsonb;
-  v_worth bigint[];      -- the gross of each at the rate the deposit was paid with
-  v_share bigint[];
-  v_open int[];
-  v_full int[];
-  v_same boolean;
-  v_rest bigint;
-  v_all numeric;
+  v_s jsonb;             -- how the deposit is shared over them
+  v_share bigint;
   v_part record;
   v_paid_net bigint;
   v_before bigint;
@@ -38,69 +33,34 @@ begin
   select array_agg(to_jsonb(g) order by g.first) into v_sold from (
     select min(s.o) as first, s.rate, s.fixed, s.kind, s.basis, s.percent, s.category, sum(s.net) as net, sum(s.gross) as gross, jsonb_agg(s.net) as nets
       from (select x.o, nullif(x.l #>> '{commercial,reservation_charge_id}', '') is not null as fixed,
-                   coalesce((select nullif(d ->> 'vat_rate_id', '')::uuid from jsonb_array_elements(p_draft.lines) d
-                              where d ->> 'line_id' = x.l #>> '{commercial,line_id}' limit 1), public.workspace_default_vat_rate_id(p_draft.workspace_id)) as rate,
+                   (select public.draft_line_rate_id(p_draft.workspace_id, coalesce((
+                      select d from jsonb_array_elements(p_draft.lines) d where d ->> 'line_id' = x.l #>> '{commercial,line_id}' limit 1), '{}'::jsonb))) as rate,
                    case when x.l #>> '{commercial,supply}' = 'goods' or x.l #>> '{commercial,charge,with}' = 'goods' then 'goods' else 'service' end as kind,
                    x.l #>> '{commercial,unit_price,basis}' as basis, (x.l ->> 'vat_percent')::numeric as percent, x.l ->> 'vat_category' as category,
                    (x.l #>> '{commercial,amounts,net_minor}')::bigint as net, (x.l #>> '{commercial,amounts,gross_minor}')::bigint as gross
               from jsonb_array_elements(p_lines) with ordinality x (l, o)) s
      group by s.rate, s.fixed, s.kind, s.basis, s.percent, s.category) g;
-  -- Which sold lines each deposit was for: those whose own rate had its percentage on its day. Two rates that happen to have the
-  -- same percentage today are not one. The deposit that fits the fewest lines chooses first.
-  select jsonb_agg(to_jsonb(d) order by cardinality(d.fits), d.day desc, d.o) into v_deposits from (
-    select x.o, x.l, x.percent, x.kind, x.day, x.net, x.gross, f.fits, f.changed
-      from (select e.o, e.l, (e.l ->> 'vat_percent')::numeric as percent, e.l ->> 'vat_category' as category, coalesce(e.l #>> '{commercial,deposit,for}', 'service') as kind,
-                   (e.l #>> '{commercial,tax_facts,tax_point}')::date as day, -(e.l #>> '{commercial,amounts,net_minor}')::bigint as net,
-                   -(e.l #>> '{commercial,amounts,gross_minor}')::bigint as gross
-              from jsonb_array_elements(p_deducted) with ordinality e (l, o)) x
-     cross join lateral (
-       select array_agg(b.no::int order by b.no) as fits, bool_or((b.s ->> 'percent')::numeric <> x.percent) as changed
-         from unnest(v_sold) with ordinality b (s, no)
-        where case when (b.s ->> 'fixed')::boolean then (b.s ->> 'percent')::numeric = x.percent
-                   else public.vat_rate_had((b.s ->> 'rate')::uuid, x.day, x.percent) end
-          -- a line without VAT because of who buys or where is no matter of a rate
-          and b.s ->> 'category' = case when (b.s ->> 'percent')::numeric > 0 then 'S' else public.vat_zero_category(v_ws.id, coalesce(v_ws.vat_regime, 'not_subject'), v_day) end
-          and x.category = case when x.percent > 0 then 'S' else public.vat_zero_category(v_ws.id, coalesce(v_ws.vat_regime, 'not_subject'), x.day) end) f
-     where x.gross > 0 and f.fits is not null) d;
-  if not exists (select 1 from jsonb_array_elements(v_deposits) d where (d ->> 'changed')::boolean) or not public.deposit_rate_kept(v_ws.id) then
+  select jsonb_agg(jsonb_build_object('l', e.l, 'percent', e.l -> 'vat_percent', 'category', e.l -> 'vat_category', 'for', coalesce(e.l #>> '{commercial,deposit,for}', 'service'),
+                     'day', e.l #> '{commercial,tax_facts,tax_point}', 'net', -(e.l #>> '{commercial,amounts,net_minor}')::bigint,
+                     'gross_minor', -(e.l #>> '{commercial,amounts,gross_minor}')::bigint) order by e.o) into v_deposits
+    from jsonb_array_elements(p_deducted) with ordinality e (l, o);
+  v_shares := public.deposit_shares(v_ws.id, v_day, to_jsonb(v_sold), v_deposits);
+  if not exists (select 1 from jsonb_array_elements(v_shares) s where (s ->> 'changed')::boolean) or not public.deposit_rate_kept(v_ws.id) then
     return '[]'::jsonb;
   end if;
 
-  select array_agg((s ->> 'net')::bigint order by no), array_agg((s ->> 'gross')::bigint order by no), array_agg(1::numeric order by no)
-    into v_net, v_gross, v_left from unnest(v_sold) with ordinality b (s, no);
-  for v_d in select d from jsonb_array_elements(v_deposits) d loop
-    -- a price without VAT is worth at the old rate what the order said: each line with its own rounding
-    select array_agg(case when s ->> 'basis' = 'gross' then (s ->> 'gross')::bigint
-                          else (select sum(n::bigint + round(n::bigint * (v_d ->> 'percent')::numeric / 100))::bigint from jsonb_array_elements_text(s -> 'nets') n) end order by no)
-      into v_worth from unnest(v_sold) with ordinality b (s, no);
-    v_share := array_fill(0::bigint, array[cardinality(v_sold)]);
-    v_rest := (v_d ->> 'gross')::bigint;
-    -- first the lines of the kind the deposit was for; the others only for what those no longer hold after an amendment
-    foreach v_same in array array[true, false] loop
-      select coalesce(array_agg(f::int), '{}') into v_open from jsonb_array_elements_text(v_d -> 'fits') f
-       where ((v_sold[f::int] ->> 'kind') = (v_d ->> 'kind')) = v_same and round(v_left[f::int] * v_worth[f::int]) > 0;
-      while v_rest > 0 and cardinality(v_open) > 0 loop
-        select sum(v_worth[f]) into v_all from unnest(v_open) f;
-        -- a line that would give more than it has gives what it has, and the rest is shared again
-        select coalesce(array_agg(f), '{}') into v_full from unnest(v_open) f where v_rest * v_worth[f] / v_all > round(v_left[f] * v_worth[f]);
-        if cardinality(v_full) > 0 then
-          foreach i in array v_full loop
-            v_share[i] := round(v_left[i] * v_worth[i])::bigint;
-            v_rest := v_rest - v_share[i];
-            v_open := array_remove(v_open, i);
-          end loop;
-          continue;
-        end if;
-        for v_part in
-          select s.f, s.units + case when s.rank <= v_rest - sum(s.units) over () then 1 else 0 end as cents
-            from (select f, div(v_rest * v_worth[f], v_all) as units, row_number() over (order by mod(v_rest * v_worth[f], v_all) desc, f) as rank
-                    from unnest(v_open) f) s loop
-          v_share[v_part.f] := v_part.cents::bigint;
-        end loop;
-        v_rest := 0;
-      end loop;
-    end loop;
-    if v_rest > 0 then return null; end if;
+  select array_agg((s ->> 'net')::bigint order by no), array_agg((s ->> 'gross')::bigint order by no)
+    into v_net, v_gross from unnest(v_sold) with ordinality b (s, no);
+  for v_s in select s from jsonb_array_elements(v_shares) s loop
+    v_d := v_deposits -> ((v_s ->> 'o')::int - 1);
+    if (v_s ->> 'rest')::bigint > 0 then return null; end if;
+    if (v_s ->> 'changed')::boolean and exists (
+         select 1 from jsonb_array_elements_text(v_s -> 'fits') f
+          where (v_sold[f::int] ->> 'percent')::numeric <> (v_d ->> 'percent')::numeric
+            and public.deposit_paid_at_another_rate((v_d #>> '{l,commercial,deposit,invoice_id}')::uuid, (v_sold[f::int] ->> 'rate')::uuid,
+                                                    (v_d ->> 'day')::date, (v_d ->> 'percent')::numeric)) then
+      return null;
+    end if;
 
     select coalesce((select max((m.matched_at at time zone coalesce(v_ws.timezone, 'UTC'))::date) from public.invoice_matches m
                       join public.customer_quote_deposits q on q.invoice_id = m.invoice_id and q.payment_ledger_id is null
@@ -108,18 +68,18 @@ begin
     v_cum := 0;
     v_before := 0;
     for i in 1 .. cardinality(v_sold) loop
-      continue when v_share[i] = 0;
+      v_share := (v_s -> 'shares' ->> (i - 1))::bigint;
+      continue when v_share = 0;
       -- the net of the deposit over its shares, so that together they are the deposit's own
-      v_cum := v_cum + v_share[i];
-      v_paid_net := round((v_d ->> 'net')::numeric * v_cum / (v_d ->> 'gross')::numeric)::bigint - v_before;
+      v_cum := v_cum + v_share;
+      v_paid_net := round((v_d ->> 'net')::numeric * v_cum / (v_d ->> 'gross_minor')::numeric)::bigint - v_before;
       v_before := v_before + v_paid_net;
-      v_left[i] := v_left[i] - v_share[i]::numeric / v_worth[i];
-      if round(v_left[i] * v_worth[i]) <= 0 then
+      if round((v_s -> 'left' ->> (i - 1))::numeric * (v_s -> 'worth' ->> (i - 1))::numeric) <= 0 then
         -- paid whole: exactly what is left goes, so nothing remains of a cent
         v_off_net := v_net[i];
         v_off_gross := v_gross[i];
       elsif v_sold[i] ->> 'basis' = 'gross' or (v_sold[i] ->> 'percent')::numeric = (v_d ->> 'percent')::numeric then
-        v_off_gross := least(v_share[i], v_gross[i]);
+        v_off_gross := least(v_share, v_gross[i]);
         v_off_net := least(round(v_off_gross * 100 / (100 + (v_sold[i] ->> 'percent')::numeric))::bigint, v_net[i]);
       else
         v_off_net := least(v_paid_net, v_net[i]);
@@ -132,7 +92,7 @@ begin
       for v_part in
         select r.role, r.net, r.gross, r.percent, r.category, r.day, r.kind from (values
           ('rate_off', -v_off_net, -v_off_gross, (v_sold[i] ->> 'percent')::numeric, v_sold[i] ->> 'category', v_day, v_sold[i] ->> 'kind'),
-          ('rate_paid', v_paid_net, v_share[i], (v_d ->> 'percent')::numeric, v_d #>> '{l,vat_category}', (v_d ->> 'day')::date, v_d ->> 'kind')) r (role, net, gross, percent, category, day, kind) loop
+          ('rate_paid', v_paid_net, v_share, (v_d ->> 'percent')::numeric, v_d ->> 'category', (v_d ->> 'day')::date, v_d ->> 'for')) r (role, net, gross, percent, category, day, kind) loop
         v_line := v_d -> 'l';
         v_pairs := v_pairs || jsonb_build_array(v_line || jsonb_build_object(
           'label', public.deposit_rate_label(v_part.role, v_paid_on, v_part.percent, nullif(v_ws.default_locale, '')),
