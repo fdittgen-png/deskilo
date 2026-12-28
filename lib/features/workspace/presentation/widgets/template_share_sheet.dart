@@ -2,6 +2,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../../core/help/help_anchors.dart';
+import '../../../../core/help/help_dot.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/guarded.dart';
@@ -100,7 +102,12 @@ class _TemplateShareSheetState extends ConsumerState<TemplateShareSheet> {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Text(l10n.libraryShareTitle(templateName(l10n, widget.template)), style: Theme.of(context).textTheme.titleMedium),
+            HelpDotTitle(
+              l10n.libraryShareTitle(templateName(l10n, widget.template)),
+              l10n.libraryTitle,
+              anchor: HelpAnchor.exportLibraryShare,
+              style: Theme.of(context).textTheme.titleMedium,
+            ),
             const SizedBox(height: AppSpacing.md),
             if (snap.error case final error? when snap.connectionState == ConnectionState.done)
               ReadFailureBanner(key: const ValueKey('share-unread'), error: error, onRetry: _again)

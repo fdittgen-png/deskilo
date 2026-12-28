@@ -316,9 +316,10 @@ Vous voulez prendre de l’avance sans être enfermé dans les choix de quelqu�
 - Appliquer un modèle à un espace qui a déjà des tarifs remplace ses tranches de tarification : utilisez-le sur un nouvel espace.
 - Les six configurations faites pour une activité sont écrites dans la langue dans laquelle vous créez l’espace. Vous pouvez tout renommer ensuite.
 - Elles ne contiennent ni prix ni personne. Ce qui n’a pas de prix reste désactivé jusqu’à ce que vous en fixiez un, et à la fin de la création vous lisez ce qu’il reste à faire : vos prix, et qui donne les cours ou assure les rendez-vous.
-- Vous pouvez aussi en prendre une plus tard, dans la bibliothèque de votre espace. Ce que vous avez déjà sous le même nom reste tel quel, avec son prix.
+- Vous pouvez aussi en prendre une plus tard, dans la [bibliothèque de votre espace](Guide-utilisateur#bibliothèque-despaces). Ce que vous avez déjà sous le même nom reste tel quel, avec son prix.
+- Quand une version plus récente de ce que vous avez pris est là, la bibliothèque le dit. Rien n’est mis à jour tout seul.
 
-**Voir aussi :** [Créer un espace](Guide-utilisateur#créer-un-espace)
+**Voir aussi :** [Créer un espace](Guide-utilisateur#créer-un-espace) · [Bibliothèque d'espaces](Guide-utilisateur#bibliothèque-despaces)
 
 <!-- anchor: setup.before.prepare -->
 ### Ce qu’il faut préparer

@@ -7148,6 +7148,94 @@ Sie möchten eine exportierte Datei auf einen Space anwenden.
 
 **Siehe auch:** [Den Space exportieren (XML)](help:user.workspace.export.space-xml)
 
+### Raumbibliothek
+
+**Zielgruppe:** Inhaber · Mitinhaber · Administrator:in mit Berechtigung
+
+Sie möchten mit einer Konfiguration beginnen, die schon jemand vorbereitet hat, oder Ihre eigene unter einem Namen aufbewahren. Die Bibliothek zeigt beides, und Sie können in jede hineinsehen, bevor Sie etwas übernehmen.
+
+**Schritte**
+
+1. Schalten Sie **Raumbibliothek** unter [Funktionen](app:/features) ein.
+2. Öffnen Sie [Workspace](app:/workspace-settings?section=tools), gehen Sie zu **Vorlagen und Daten** und tippen Sie auf **Raumbibliothek**.
+3. Unter **Aus der Bibliothek beginnen** finden Sie, was die App mitbringt und was andere Ihnen anbieten. Unter **Ihre Vorlagen** finden Sie, was Sie gespeichert haben.
+4. Tippen Sie auf einer Karte auf **Inhalt ansehen**. Sie lesen, was die Konfiguration mitbringt, und **Alle Einstellungen** nennt jede einzelne.
+
+**Gut zu wissen**
+
+- Eine Karte sagt, wie viele Etagen, Tische und Plätze mitkommen, oder **Ohne Raumplan**. Darunter lesen Sie eine Beschreibung und wer sie sehen darf.
+- Das Ansehen ändert nichts in Ihrem Workspace.
+- Wer die Einstellungen des Workspace öffnen darf, sieht die Bibliothek. Nur ein Inhaber oder ein aktiver Mitinhaber speichert, übernimmt und teilt.
+
+**Siehe auch:** [Diesen Raum als Vorlage speichern](help:user.workspace.export.library-save) · [Eine Konfiguration aus der Bibliothek übernehmen](help:user.workspace.export.library-take) · [Eine Konfiguration teilen](help:user.workspace.export.library-share)
+
+### Diesen Raum als Vorlage speichern
+
+**Zielgruppe:** Inhaber · Mitinhaber
+
+Sie möchten aufbewahren, wie Ihr Workspace eingerichtet ist, für ein zweites Haus oder für jemanden, der beginnt.
+
+**Schritte**
+
+1. Tippen Sie in der [Bibliothek](app:/library) auf **Als Vorlage sichern**.
+2. Füllen Sie **Name der Vorlage** aus.
+3. Nehmen Sie unter **Was mitreist** das Häkchen bei den Teilen weg, die bei Ihnen bleiben sollen.
+4. Lesen Sie, was unter **Nie veröffentlicht** steht, und die Namen, die mit dem Plan mitreisen.
+5. Wählen Sie unter **Wer sie sehen darf** und tippen Sie dann auf **Speichern**.
+
+**Gut zu wissen**
+
+- Ihre Preise reisen mit. Ein Workspace, der in einer anderen Währung rechnet, übernimmt sie nicht.
+- Personen reisen nie mit, auch nicht, was sie gebucht oder gekauft haben oder wer einen Kurs gibt. Ihre Adresse, Steuer- und Registernummern, Bankverbindung, Standorte, die Gestaltung Ihrer Dokumente und Links zu Ihren Dokumenten bleiben ebenfalls bei Ihnen. **Einladungstexte** reisen nur mit, wenn Sie sie ankreuzen.
+- Nennt ein Text eine Person oder enthält er eine Adresse, eine Nummer oder ein Konto, wird nichts gespeichert. Die App sagt, wo er steht: Nehmen Sie es dort heraus und speichern Sie noch einmal.
+- Speichern Sie noch einmal unter demselben Namen, entsteht die nächste Version anstelle der vorigen. Wählen Sie wieder unter **Wer sie sehen darf**: Das Formular beginnt bei **Nur ich**, und bleibt es dabei, kann niemand mehr sie lesen, mit dem Sie sie geteilt haben.
+
+**Siehe auch:** [Eine Konfiguration teilen](help:user.workspace.export.library-share) · [Den Space exportieren (XML)](help:user.workspace.export.space-xml)
+
+### Eine Konfiguration aus der Bibliothek übernehmen
+
+**Zielgruppe:** Inhaber · Mitinhaber
+
+Sie möchten eine vorbereitete Konfiguration nutzen, ohne zu verlieren, was Sie haben. Eine Vorschau zeigt zuerst jeden Teil, und Sie entscheiden.
+
+**Schritte**
+
+1. Tippen Sie in der [Bibliothek](app:/library) auf der Karte auf **Änderungen ansehen**.
+2. Lesen Sie den Stand jedes Teils: **Neu**, **Ändert Bestehendes**, **Schon gleich** oder **Braucht Aufmerksamkeit**.
+3. Kreuzen Sie an, was Sie möchten. Neues ist schon angekreuzt. Was Bestehendes ändern würde, ist es nicht, und auch kein Teil, den Sie hier geändert haben: Dort steht **Hier angepasst**.
+4. Tippen Sie auf die Schaltfläche, die Ihre Änderungen zählt. Bei Preisen und Rollen fragt die App noch einmal nach.
+
+**Gut zu wissen**
+
+- Was Sie selbst unter demselben Namen angelegt haben, bleibt, wie es ist, und die Vorschau nennt es.
+- Haben Sie etwas umbenannt oder entfernt, das eine frühere Version mitgebracht hat, nennt die Vorschau es unter „Hier umbenannt oder entfernt“. Kreuzen Sie diesen Teil an, kommt es noch einmal hinzu, neben dem, was Sie haben.
+- Was ohne Preis ankommt, bleibt ausgeschaltet, bis Sie einen festlegen. Danach nennt **Nicht übernommen**, was nicht angekommen ist, und **Hier noch zu tun**, was noch offen ist.
+- Ist eine neuere Version da, sagt es die Karte und nennt die Version, die Sie verwenden. **Neuerungen ansehen** öffnet dieselbe Vorschau: Nichts wird von selbst aktualisiert. Ein Platz, der in der neuen Version anders heißt, kommt neben dem alten hinzu.
+
+**Siehe auch:** [Raumbibliothek](help:user.workspace.export.library) · [Den Space importieren (XML)](help:user.workspace.export.space-import)
+
+### Eine Konfiguration teilen
+
+**Zielgruppe:** Inhaber · Mitinhaber
+
+Sie möchten, dass jemand anderes so arbeitet wie Sie: eine Person, ein Unternehmen, mit dem Sie verknüpft sind, oder alle Häuser Ihrer Organisation.
+
+**Schritte**
+
+1. Öffnen Sie in der [Bibliothek](app:/library) unter **Ihre Vorlagen** das Menü der Konfiguration und wählen Sie **Von mir eingeladene Personen**. Die App zeigt, was sie enthält, und bittet Sie um Bestätigung.
+2. Öffnen Sie das Menü noch einmal und tippen Sie auf **Teilen…**.
+3. Geben Sie eine **E-Mail-Adresse** ein und tippen Sie auf **Einladen**, tippen Sie unter **Verknüpfte Unternehmen** auf ein Unternehmen, oder schalten Sie „Alle Häuser von“ mit dem Namen Ihrer Organisation ein.
+4. Um sie zurückzunehmen, tippen Sie auf das Kreuz neben dem Namen oder schalten Sie die Häuser aus.
+
+**Gut zu wissen**
+
+- Mit **Nur ich** liest sie niemand sonst, auch wenn Namen in der Liste stehen. Mit **Alle (die Bibliothek)** kann sie jeder lesen, der sich hier anmeldet.
+- Eine eingeladene Person liest sie, sobald sie sich mit dieser Adresse anmeldet. In einem verknüpften Unternehmen und in den Häusern liest sie, wer diese konfiguriert. Übernehmen kann sie dort ein Inhaber oder ein aktiver Mitinhaber.
+- Endet die Verknüpfung oder verlässt ein Haus die Organisation, endet der Zugriff sofort. Was vorher übernommen wurde, bleibt.
+- Was andere übernommen haben, gehört ihnen. Speichern Sie eine neue Version, erfahren sie es in ihrer Bibliothek und entscheiden selbst.
+
+**Siehe auch:** [Diesen Raum als Vorlage speichern](help:user.workspace.export.library-save) · [Organisation](help:user.workspace.settings.organisation)
+
 ### Die Konfiguration exportieren (PDF)
 
 **Zielgruppe:** Inhaber · Administrator:in mit Berechtigung
@@ -10919,9 +11007,10 @@ Sie möchten einen Vorsprung, ohne an fremde Entscheidungen gebunden zu sein. Wo
 - Wenden Sie eine Vorlage auf einen Space an, der schon Tarife hat, ersetzt sie dessen Gebührenstufen: Nutzen Sie sie für einen neuen Space.
 - Die sechs Konfigurationen für eine Art von Unternehmen werden in der Sprache geschrieben, in der Sie den Arbeitsbereich erstellen. Sie können danach alles umbenennen.
 - Sie enthalten keinen Preis und keine Person. Was keinen Preis hat, bleibt ausgeschaltet, bis Sie einen festlegen, und am Ende des Erstellens lesen Sie, was noch zu tun ist: Ihre Preise, und wer unterrichtet oder die Termine übernimmt.
-- Sie können eine auch später nehmen, in der Bibliothek Ihres Arbeitsbereichs. Was Sie unter demselben Namen schon haben, bleibt, wie es ist, mit seinem Preis.
+- Sie können eine auch später nehmen, in der [Bibliothek Ihres Arbeitsbereichs](help:user.workspace.export.library). Was Sie unter demselben Namen schon haben, bleibt, wie es ist, mit seinem Preis.
+- Ist eine neuere Version von dem da, was Sie genommen haben, sagt es die Bibliothek. Nichts wird von selbst aktualisiert.
 
-**Siehe auch:** [Arbeitsbereich erstellen](help:user.start.create)
+**Siehe auch:** [Arbeitsbereich erstellen](help:user.start.create) · [Raumbibliothek](help:user.workspace.export.library)
 
 ### Was Sie vorbereiten sollten
 

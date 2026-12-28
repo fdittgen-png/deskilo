@@ -316,9 +316,10 @@ Vuole un vantaggio iniziale senza essere vincolato alle scelte di altri. Dove si
 - Applicare un modello a uno spazio che ha già delle tariffe sostituisce le sue fasce di tariffa: lo usi su uno spazio nuovo.
 - Le sei configurazioni fatte per un genere di attività sono scritte nella lingua in cui Lei crea lo spazio. Dopo può rinominare tutto.
 - Non contengono alcun prezzo né alcuna persona. Ciò che non ha un prezzo resta disattivato finché non ne fissa uno, e alla fine della creazione legge che cosa resta da fare: i Suoi prezzi, e chi tiene le lezioni o gli appuntamenti.
-- Può prenderne una anche più tardi, nella biblioteca del Suo spazio. Ciò che ha già con lo stesso nome resta com'è, con il suo prezzo.
+- Può prenderne una anche più tardi, nella [biblioteca del Suo spazio](Guida-utente#biblioteca-degli-spazi). Ciò che ha già con lo stesso nome resta com'è, con il suo prezzo.
+- Quando c'è una versione più recente di ciò che ha preso, la biblioteca lo dice. Nulla si aggiorna da solo.
 
-**Vedi anche:** [Creare uno spazio di lavoro](Guida-utente#creare-uno-spazio)
+**Vedi anche:** [Creare uno spazio di lavoro](Guida-utente#creare-uno-spazio) · [Biblioteca degli spazi](Guida-utente#biblioteca-degli-spazi)
 
 <!-- anchor: setup.before.prepare -->
 ### Che cosa preparare

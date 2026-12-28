@@ -13,6 +13,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../../core/help/help_anchors.dart';
+import '../../../../core/help/help_dot.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/guarded.dart';
@@ -48,6 +50,7 @@ class WorkspaceLibraryScreen extends ConsumerWidget {
         context,
         title: l10n.libraryTitle,
         actions: [
+          HelpDot(l10n.libraryTitle, anchor: HelpAnchor.exportLibrary),
           if (canPublish && workspace != null)
             pageBarAction(
               key: const ValueKey('library-save'),

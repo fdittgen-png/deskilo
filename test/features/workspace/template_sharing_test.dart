@@ -6,6 +6,7 @@ import 'dart:async';
 
 import 'package:deskilo/app/app.dart';
 import 'package:deskilo/core/demo/data/fake_workspace_templates.dart';
+import 'package:deskilo/core/help/help_dot.dart';
 import 'package:deskilo/features/workspace/domain/template_preview.dart';
 import 'package:deskilo/features/workspace/domain/workspace_template.dart';
 import 'package:deskilo/features/workspace/presentation/widgets/template_share_sheet.dart';
@@ -32,6 +33,9 @@ Future<void> _tap(WidgetTester tester, Finder target) async {
   await tester.tap(target);
   await tester.pumpAndSettle();
 }
+
+/// The help symbol that opens the guide at [anchor].
+Finder _help(String anchor) => find.byWidgetPredicate((w) => w is HelpDot && w.anchor == anchor);
 
 /// Opens the library of a business that used the small space in version [used]; null: it never did.
 Future<({FakeWorkspaceRepository workspace, FakeTemplateSharing sharing})> _library(
@@ -229,9 +233,27 @@ void main() {
       expect(find.byKey(const ValueKey('share-unread')), findsOneWidget);
       expect(find.text('Nobody invited yet.'), findsNothing);
       sharing.failure = null;
-      await _tap(tester, find.byWidgetPredicate((w) => w is ButtonStyleButton).first);
+      await _tap(
+        tester,
+        find.descendant(
+          of: find.byKey(const ValueKey('share-unread')),
+          matching: find.byWidgetPredicate((w) => w is ButtonStyleButton),
+        ),
+      );
       expect(find.byKey(const ValueKey('share-unread')), findsNothing);
       expect(find.byKey(const ValueKey('share-email')), findsOneWidget);
+    });
+  });
+
+  group('the guide', () {
+    testWidgets('opens at the library from its page', (tester) async {
+      await _library(tester);
+      expect(_help('user.workspace.export.library'), findsOneWidget);
+    });
+
+    testWidgets('opens at the sharing from the sheet, also while nothing could be read', (tester) async {
+      await _sheet(tester, _sharing()..failure = Exception('no answer'));
+      expect(_help('user.workspace.export.library-share'), findsOneWidget);
     });
   });
 }

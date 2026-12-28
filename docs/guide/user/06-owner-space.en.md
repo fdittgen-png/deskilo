@@ -2129,6 +2129,98 @@ You want to apply an exported file to a space.
 
 **See also:** [Export the space (XML)](help:user.workspace.export.space-xml)
 
+<!-- anchor: user.workspace.export.library -->
+### Workspace library
+
+**Audience:** Owner · Co-owner · Administrator with the permission
+
+You want to start from a configuration somebody has prepared, or keep your own under a name. The library shows both, and you can look into each one before you take anything.
+
+**Steps**
+
+1. Switch on **Workspace library** in [Features](app:/features).
+2. Open [Workspace](app:/workspace-settings?section=tools), go to **Templates & data** and tap **Workspace library**.
+3. Under **Start from the library** you find what comes with the app and what others offer you. Under **Your templates** you find what you saved.
+4. Tap **See what is in it** on a card. You read what the configuration brings, and **All settings** lists every single one.
+
+**Good to know**
+
+- A card says how many floors, desks and seats come along, or **Without a floor plan**. Below that you read a description and who may see it.
+- Looking changes nothing in your workspace.
+- Whoever may open the settings of the workspace sees the library. Only an owner or an active co-owner saves, takes and shares.
+
+**See also:** [Save this space as a template](help:user.workspace.export.library-save) · [Take a configuration from the library](help:user.workspace.export.library-take) · [Share a configuration](help:user.workspace.export.library-share)
+
+<!-- anchor: user.workspace.export.library-save -->
+### Save this space as a template
+
+**Audience:** Owner · Co-owner
+
+You want to keep the way your workspace is set up, for a second house or for somebody who starts.
+
+**Steps**
+
+1. In the [library](app:/library), tap **Save as template**.
+2. Enter a **Template name**.
+3. Under **What travels**, untick the parts that are to stay with you.
+4. Read what stands under **Never published**, and the names that go with the plan.
+5. Choose under **Who may see it**, then tap **Save**.
+
+**Good to know**
+
+- Your prices travel. A workspace that counts in another currency does not take them.
+- Persons never travel, nor what they booked or bought, nor who teaches a class. Your address, tax and legal numbers, bank details, sites, document designs and links to your documents stay as well. **Invitation texts** travel only when you tick them.
+- When a text names a person or holds an address, a number or an account, nothing is saved. The app says where it stands: take it out there, then save again.
+- Saving again under the same name makes the next version, in place of the one before. Choose again under **Who may see it**: the form starts at **Only me**, and left like that, nobody you shared it with can read it any more.
+
+**See also:** [Share a configuration](help:user.workspace.export.library-share) · [Export the space (XML)](help:user.workspace.export.space-xml)
+
+<!-- anchor: user.workspace.export.library-take -->
+### Take a configuration from the library
+
+**Audience:** Owner · Co-owner
+
+You want to use a prepared configuration without losing what you have. A preview shows every part first, and you decide.
+
+**Steps**
+
+1. In the [library](app:/library), tap **Preview changes** on the card.
+2. Read the state of each part: **New**, **Changes what you have**, **Already the same** or **Needs attention**.
+3. Tick what you want. What is new is ticked already. What would change something you have is not, and neither is a part you changed here: it says **Customized here**.
+4. Tap the button that counts your changes. For prices and roles the app asks once more.
+
+**Good to know**
+
+- What you made yourself under the same name stays as it is, and the preview names it.
+- When you renamed or removed something an earlier version brought, the preview names it under “Renamed or removed here”. Tick that part and it arrives again, beside what you have.
+- What arrives without a price stays switched off until you set one. Afterwards **Not applied** names what stayed out, and **Still to be done here** what is left to do.
+- When a newer version is there, the card says so and names the version you use. **See what is new** opens the same preview: nothing is updated by itself. A place that has another name in the new version arrives beside the old one.
+
+**See also:** [Workspace library](help:user.workspace.export.library) · [Import the space (XML)](help:user.workspace.export.space-import)
+
+<!-- anchor: user.workspace.export.library-share -->
+### Share a configuration
+
+**Audience:** Owner · Co-owner
+
+You want somebody else to work the way you do: a person, a business you are linked with, or all houses of your organisation.
+
+**Steps**
+
+1. In the [library](app:/library), open the menu of the configuration under **Your templates** and choose **People I invite**. The app shows what it carries and asks you to confirm.
+2. Open the menu again and tap **Share…**.
+3. Enter an **E-mail address** and tap **Invite**, tap a business under **Linked businesses**, or switch on “All houses of” with the name of your organisation.
+4. To take it back, tap the cross beside the name, or switch the houses off.
+
+**Good to know**
+
+- With **Only me** nobody else reads it, even when names stand in the list. With **Everyone (the library)** everyone who signs in here can read it.
+- An invited person reads it after signing in with that address. In a linked business and in the houses, whoever configures them reads it. An owner or an active co-owner takes it there.
+- When the link ends or a house leaves the organisation, the access ends at once. What was taken before stays.
+- What others took is their own copy. When you save a new version, their library tells them, and they decide.
+
+**See also:** [Save this space as a template](help:user.workspace.export.library-save) · [Organisation](help:user.workspace.settings.organisation)
+
 <!-- anchor: user.workspace.export.config-pdf -->
 ### Export the configuration (PDF)
 

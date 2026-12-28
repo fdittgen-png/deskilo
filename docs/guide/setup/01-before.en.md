@@ -134,9 +134,10 @@ You want a head start without being locked into someone else's choices. Where pl
 - Applying a template to a space that already has tariffs replaces its fee bands: use it on a new space.
 - The six configurations for a kind of business are written in the language in which you create the workspace. You can rename everything afterwards.
 - They state no price and no person. What has no price stays switched off until you set one, and at the end of the creation you read what is left to do: your prices, and who gives the classes or takes the appointments.
-- You can also take one later, in the library of your workspace. What you already have under the same name stays as it is, with its price.
+- You can also take one later, in the [library of your workspace](help:user.workspace.export.library). What you already have under the same name stays as it is, with its price.
+- When a newer version of what you took is there, the library says so. Nothing is updated by itself.
 
-**See also:** [Create a workspace](help:user.start.create)
+**See also:** [Create a workspace](help:user.start.create) · [Workspace library](help:user.workspace.export.library)
 
 <!-- anchor: setup.before.prepare -->
 ### What to prepare
