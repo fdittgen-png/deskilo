@@ -665,7 +665,6 @@ const _overPatchCeiling = <String, int>{
   'propose_price_negotiation': 3,
   'sell_credit': 3,
   'set_vat_rates': 3,
-  'apply_workspace_template': 4,
   // 1358 adds two figures and keeps version 1 of a third for an app already installed. That app knows a refusal of the
   // batch by 42501 alone; a restatement has to refuse with a DK code, which it would show as a broken read. 1361
   // adds six figures the same way, for the same app; 1367 the five on the classes held, with the second right a
