@@ -5,7 +5,6 @@
 // bank_line_take_back_idle). A movement recorded whole for one customer is one credit of its whole amount. Spread over
 // several customers it is one credit per customer, each of exactly their parts, and what they leave over is nobody's:
 // it is free on the movement. The Demo keeps no correcting entries: a payment taken back leaves the ledger.
-import 'dart:async';
 
 import 'dart:convert';
 
@@ -281,19 +280,27 @@ mixin DemoBankLineReceipts implements BankStatementRepository {
     if (demoLeftOf(money, paymentId) != entry.amountCents) {
       demoBankRefuse(DkCode.dkb04, 'an invoice of its month already deducted this payment: correct that invoice first');
     }
-    final day = entry.occurredOn ?? entry.createdAt;
-    if (demoBooksClosedOn(day, booksClosedThrough)) {
+    _requireOpenBooks(paymentId);
+  }
+
+  /// Refuses the taking back of payment [paymentId] whose day stands in a closed period.
+  void _requireOpenBooks(String paymentId) {
+    final entry = money.ledger.firstWhere((e) => e.id == paymentId);
+    if (demoBooksClosedOn(entry.occurredOn ?? entry.createdAt, booksClosedThrough)) {
       demoBankRefuse(DkCode.dkb06, 'this payment is dated inside a closed period of the books');
     }
   }
 
   /// Takes the payment [paymentId] of the movement [lineId] back for [reason]: its amount is free on the movement. When
   /// it was the first, the next one takes its place; without another the movement is open.
-  BankLineStatus takeBack(String lineId, String paymentId, String reason, String requestId) {
-    // the deposit invoice made from this payment goes with it; an invoice somebody assigned it to still refuses
-    unawaited(money.onPaymentBack?.call(paymentId));
-    _requireIdle(paymentId);
-    _forget(lineId, paymentId, reason, requestId);
+  Future<BankLineStatus> takeBack(String lineId, String paymentId, String reason, String requestId) async {
+    _requireOpenBooks(paymentId);
+    await allOrNone(lineId, () async {
+      // the deposit invoice made from this payment goes with it; an invoice somebody assigned it to still refuses
+      await money.onPaymentBack?.call(paymentId);
+      _requireIdle(paymentId);
+      _forget(lineId, paymentId, reason, requestId);
+    });
     return lineOf(lineId).status;
   }
 

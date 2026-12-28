@@ -132,6 +132,7 @@ class OrderAdvanceCard extends ConsumerWidget {
           CommandRefused(refusal: Refusal(cause: final OrderRefusal refusal)) =>
             orderRefusalText(l10n, refusal, format: format),
           CommandRefused(refusal: Refusal(code: DkCode.dkc15)) => l10n.orderPaymentAlreadySent,
+          CommandRefused(refusal: Refusal(code: DkCode.dkb08)) => l10n.refusalBooksClosedPeriodDated,
           CommandRefused(:final refusal) => switch (ClaimRefusal.of(refusal.code)) {
             final reason? => claimRefusalText(l10n, reason),
             null => causeUnknown(l10n, l10n.orderPaymentNotRecorded),

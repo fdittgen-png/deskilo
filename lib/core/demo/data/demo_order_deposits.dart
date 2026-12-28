@@ -20,6 +20,7 @@ import 'demo_workspace_domain.dart';
 import 'event_repository.dart';
 import 'fake_customer_order_rows.dart';
 import 'money/demo_payment_apply.dart';
+import 'money/demo_waiting_match.dart' show demoPaidInClosedBooks;
 import 'quotes/demo_invoice_through_money.dart';
 import 'quotes/demo_quote_deposits.dart';
 import 'quotes/demo_quotes_domain.dart';
@@ -255,6 +256,7 @@ class DemoOrderDeposits implements QuoteDepositPort {
         throw const OrderRefusal(OrderRefusalKind.depositVatChanged);
       }
     }
+    if (demoPaidInClosedBooks(_money, input.paidOn)) throw const Refusal(code: DkCode.dkb08);
     final id = 'evt-order-payment-$requestId';
     final a = DemoOrderAdvance(paymentId: id, requestId: requestId, input: input);
     o.advances.add(a);
@@ -317,8 +319,11 @@ class DemoOrderDeposits implements QuoteDepositPort {
         paidCents: a.amountMinor,
         resolution: MatchResolution.exact.wire,
         paymentLedgerId: credit,
-        // the VAT falls due on the day the money came in
-        matchedAt: paid.isBefore(_commands.today) ? DateTime(paid.year, paid.month, paid.day, 12) : now,
+        // the VAT falls due on the day the money came in; where the books of that day are closed meanwhile it stays in the
+        // open period
+        matchedAt: paid.isBefore(_commands.today) && !(_money.booksClosedOn?.call(paid) ?? false)
+            ? DateTime(paid.year, paid.month, paid.day, 12)
+            : now,
       );
     return PaymentDeposit(PaymentDepositState.made, vatMinor: draft.vat);
   }

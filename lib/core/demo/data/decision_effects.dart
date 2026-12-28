@@ -107,6 +107,7 @@ void wireDecisionEffects(
 
   events
     ..beforeRejecting = ((e) => demoRefuseTakenCredit(money, e))
+    ..beforeConfirming = ((e) => demoRefuseClosedPayment(money, e))
     ..onDecided = (e, {required accepted}) async {
     endDemoDeal(e, money, accepted: accepted);
     _refundDecided(money, e, accepted: accepted);

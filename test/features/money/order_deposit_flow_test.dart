@@ -271,6 +271,16 @@ void main() {
       expect(_key('register-payment-leave'), findsOneWidget);
     });
 
+    testWidgets('a day in a closed period of the books is said, and the form keeps what was typed', (tester) async {
+      server.answers['record_order_payment_v1'] = (_) => refusal(DkCode.dkb08);
+      await _open(tester, server);
+      await _openForm(tester);
+      await _tap(tester, 'register-payment-submit');
+      expect(find.text(_en.refusalBooksClosedPeriodDated), findsOneWidget);
+      expect(_key('register-payment-submit'), findsOneWidget);
+      expect(_key('register-payment-leave'), findsNothing);
+    });
+
     testWidgets('a refusal for good offers no way out: nothing was recorded', (tester) async {
       server.answers['record_order_payment_v1'] = (_) => refusal(DkCode.dkc18, details: '1000');
       await _open(tester, server);

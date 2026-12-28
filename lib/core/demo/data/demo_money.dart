@@ -375,6 +375,9 @@ class DemoMoney with DemoClaimsStore, DemoConsumedGoodsStore {
   /// The credits moved to another member: credit id → the credit that member got.
   final movedCredits = <String, String>{};
 
+  /// Whether the books of the space are closed on a day; unset, none is.
+  bool Function(DateTime day)? booksClosedOn;
+
   /// Told when the payment a request asked for was confirmed, with the credit it became: a payment on an order then makes
   /// its deposit invoice. Unset, nobody is told.
   Future<void> Function(String eventId, String creditId)? onPaymentCredited;

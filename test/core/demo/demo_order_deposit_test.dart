@@ -2,6 +2,9 @@
 //
 // Money for a confirmed order in the Demo: a payment enters the ledger and gets its deposit invoice with its confirmation,
 // and the final invoice takes every deposit off -- the figures and the refusals of supabase/tests/database/927.
+import 'package:deskilo/core/codes/dk_code.dart';
+import 'package:deskilo/core/demo/data/bank_statement_repository.dart';
+import 'package:deskilo/core/demo/data/book_period_repository.dart';
 import 'package:deskilo/core/demo/data/demo_money.dart';
 import 'package:deskilo/core/demo/data/fake_customer_orders.dart';
 import 'package:deskilo/core/demo/data/money/demo_credit_moves.dart';
@@ -13,15 +16,18 @@ import 'package:deskilo/core/demo/demo_spaces.dart';
 import 'package:deskilo/core/failure/app_failure.dart';
 import 'package:deskilo/features/events/domain/validation_policy.dart';
 import 'package:deskilo/features/events/domain/workspace_event.dart';
+import 'package:deskilo/features/money/domain/bank/bank_records.dart';
 import 'package:deskilo/features/money/domain/customer_order.dart';
 import 'package:deskilo/features/money/domain/payment_method.dart';
 import 'package:deskilo/features/money/domain/quote_deposit.dart';
+import 'package:deskilo/features/money/providers/bank_statement_providers.dart';
+import 'package:deskilo/features/money/providers/book_period_providers.dart';
 import 'package:deskilo/features/money/providers/customer_order_providers.dart';
-import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
 /// Matches the refusal [kind] of an order that names [missing].
 Matcher _refused(OrderRefusalKind kind, [Object? missing]) => throwsA(
@@ -62,9 +68,16 @@ void main() {
     unitPrice: price,
   );
 
-  /// A confirmed order over [price] before VAT; 83.33 is 100.00 with it.
-  Future<String> order([String price = '83.33']) async {
-    final saved = await orders.saveDraft(home, input: OrderDraftInput(subjectId: customer, lines: [line(price)]));
+  /// A confirmed order of [type] over [price] before VAT, or over [lines]; 83.33 is 100.00 with it.
+  Future<String> order([String price = '83.33', List<StandaloneLine>? lines, OrderType type = OrderType.sales]) async {
+    final saved = await orders.saveDraft(
+      home,
+      input: OrderDraftInput(
+        subjectId: customer,
+        lines: lines ?? [line(price)],
+        header: const CustomerOrderHeader().withKind(type),
+      ),
+    );
     await orders.confirm(home, saved.orderId, revision: saved.revision, version: saved.version);
     return saved.orderId;
   }
@@ -72,14 +85,14 @@ void main() {
   Future<CustomerOrder> read(String id) async => orders.orderById(home, id);
   Future<OrderDeposits> deposits(String id) async => (await read(id)).payment.deposits!;
 
-  /// Records [cents] on the order [id]; the event it answers.
-  Future<String> record(String id, int cents, {int? vat, String? requestId}) => orders.recordPayment(
+  /// Records [cents] on the order [id], paid today unless on [paidOn]; the event it answers.
+  Future<String> record(String id, int cents, {int? vat, String? requestId, DateTime? paidOn}) => orders.recordPayment(
     home,
     id,
     input: OrderPaymentInput(
       amountMinor: cents,
       method: PaymentMethod.bankTransfer,
-      paidOn: money.standaloneInvoiceCommands.today,
+      paidOn: paidOn ?? money.standaloneInvoiceCommands.today,
       note: 'advance',
       depositVatMinor: vat,
     ),
@@ -278,6 +291,111 @@ void main() {
     final left = (await deposits(id)).standing.single;
     expect((left.amountMinor, left.dueMinor), (4000, 4000));
     expect(money.invoices.where((i) => i.creditOfInvoiceId == left.invoiceId), isEmpty);
+  });
+
+  test('a payment taken back at the bank credits the deposit made from it, and what waits for more is refused whole', () async {
+    final id = await order();
+    await pay(id, 4000);
+    final credit = money.ledger.last.id;
+    final deposit = (await deposits(id)).standing.single.invoiceId;
+    final bank = container.read(bankStatementRepositoryProvider) as FakeBankStatementRepository;
+    final line = bank.allLines.firstWhere((l) => l.isMoneyIn && l.status == BankLineStatus.open);
+    // the owner is here before the rights are read
+    bank.mayUnmatch = () => true;
+    // the movement that brought the payment
+    bank.paymentsByLine[line.id] = credit;
+    // no undo reaches a closed period, and the deposit stays paid
+    bank.booksClosedThrough = DateTime(2999);
+    await expectLater(
+      bank.unmatchIn(line.id, reason: 'returned', requestId: 'back-0'),
+      throwsA(isA<PostgrestException>().having((e) => e.code, 'code', DkCode.dkb06)),
+    );
+    expect((await deposits(id)).standing.single.dueMinor, 0);
+    expect(money.invoices.where((i) => i.creditOfInvoiceId == deposit), isEmpty);
+
+    bank.booksClosedThrough = null;
+    expect(await bank.unmatchIn(line.id, reason: 'returned', requestId: 'back-1'), BankLineStatus.open);
+    expect(money.invoices.where((i) => i.creditOfInvoiceId == deposit).single.totalCents, -4000);
+    expect((await deposits(id)).standing, isEmpty);
+    expect(money.ledger.any((e) => e.id == credit), isFalse);
+    final payment = (await read(id)).payment;
+    expect((payment.advanceMinor, payment.advancePendingMinor), (0, 0));
+    expect((await orders.paymentDeposit(home, id, amountMinor: 10000)).state, PaymentDepositState.made);
+  });
+
+  test('a line whose price holds its VAT keeps that price on a confirmed order and in its deposit', () async {
+    final id = await order('', [line('100').copyWith(grossPrice: true)]);
+    final totals = (await read(id)).current!.totals!;
+    expect((totals.totalCents, totals.netCents, totals.vatTotals.single.vatCents), (10000, 8333, 1667));
+    expect((await orders.paymentDeposit(home, id, amountMinor: 10000)).vatMinor, 1667);
+    await pay(id, 10000);
+    expect((await finalInvoice(id)).totalCents, 0);
+  });
+
+  test('a retail order gets its deposit invoice as a sales order does, and its final invoice takes it off', () async {
+    final id = await order('83.33', null, OrderType.retail);
+    expect((await read(id)).type, OrderType.retail);
+    await pay(id, 2500);
+    final made = (await deposits(id)).standing.single;
+    expect((made.amountMinor, made.vatMinor, made.dueMinor), (2500, 417, 0));
+    expect((await finalInvoice(id)).totalCents, 7500);
+  });
+
+  group('a day of closed books', () {
+    late FakeBookPeriodRepository books;
+    late DateTime day;
+
+    setUp(() async {
+      books = container.read(bookPeriodRepositoryProvider) as FakeBookPeriodRepository;
+      final today = money.standaloneInvoiceCommands.today;
+      day = DateTime(today.year, today.month, today.day - 3);
+    });
+
+    /// Closes the books of [day].
+    Future<void> close() => books.close(home, day, day);
+
+    /// The day the VAT of the one deposit of the order [id] falls due, which the return reads.
+    Future<DateTime> vatDay(String id) async {
+      final at = money.invoiceMatchesStore[(await deposits(id)).standing.single.invoiceId]!.matchedAt;
+      return DateTime(at.year, at.month, at.day);
+    }
+
+    final closed = throwsA(
+      anyOf(
+        isA<Refusal>().having((r) => r.code, 'code', DkCode.dkb08),
+        isA<PostgrestException>().having((r) => r.code, 'code', DkCode.dkb08),
+      ),
+    );
+
+    test('takes no payment; the day before still does, and its VAT falls on it', () async {
+      final id = await order();
+      final before = DateTime(day.year, day.month, day.day - 1);
+      await close();
+      await expectLater(record(id, 4000, paidOn: day), closed);
+      expect((await read(id)).payment.advancePendingMinor, 0, reason: 'nothing was recorded');
+      await decide(await record(id, 4000, paidOn: before));
+      expect(await vatDay(id), before);
+    });
+
+    test('that closed before the invoice is made keeps the VAT in the open period', () async {
+      final id = await order();
+      money.invoiceMissing = ['seller_address'];
+      await decide(await record(id, 4000, paidOn: day));
+      money.invoiceMissing = [];
+      await close();
+      final gap = (await deposits(id)).missing.single;
+      await orders.makeDeposit(home, id, paymentId: gap.paymentId);
+      expect(await vatDay(id), money.standaloneInvoiceCommands.today);
+    });
+
+    test('that closed while the payment waited stops its confirmation, and the payment waits on', () async {
+      final id = await order();
+      final event = await record(id, 4000, paidOn: day);
+      await close();
+      await expectLater(decide(event), closed);
+      expect((await read(id)).payment.advancePendingMinor, 4000);
+      expect((await deposits(id)).standing, isEmpty);
+    });
   });
 
   test('each deposit takes what the rates still have, so none is ever passed', () {
