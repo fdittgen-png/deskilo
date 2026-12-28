@@ -3,6 +3,7 @@
 // What the seller of a shared order ships, told to its buyer in the Demo by the server's rules: the days go into the
 // buyer's purchase order beside the day it wanted, the deliveries are kept with the shared order, and nothing of either is
 // a receipt.
+import 'package:deskilo/features/money/domain/purchase_order_receipt.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show ExactQuantity;
 
 import '../data/fake_counterpart_rows.dart' show pairedLines;
@@ -139,7 +140,7 @@ class DemoSharedShipments implements SharedOrderShipments {
     final once = shipped + _refusedBack(row, line, arrived);
     final onTheWay = once > arrived ? once - arrived : zero;
     final takes = order.state == PurchaseOrderState.sent || order.state == PurchaseOrderState.partlyReceived;
-    final left = takes && line.ordered > arrived ? line.ordered - arrived : zero;
+    final left = takes ? line.remaining : zero;
     return (
       lineNo: line.lineNo,
       shipsOn: line.sellerShipsOn,

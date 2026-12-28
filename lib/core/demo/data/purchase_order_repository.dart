@@ -71,12 +71,12 @@ class FakePurchaseOrderRepository implements PurchaseOrderRepository {
   final sends = DemoTable<PurchaseOrderSend>((s) => s.id);
   final List<PurchaseOrderReceipt> receipts = [];
 
-  /// What the draft, sent and partly received orders still bring: ordered less accepted and rejected.
+  /// What the draft, sent and partly received orders still bring: ordered less accepted and refused, and what is sent again for refused goods.
   Iterable<DemoOpenOrderLine> get openLines sync* {
     const open = {PurchaseOrderState.draft, PurchaseOrderState.sent, PurchaseOrderState.partlyReceived};
     for (final o in orders.where((o) => open.contains(o.state))) {
       for (final l in o.lines) {
-        final left = l.ordered - l.receivedQuantity - l.rejectedQuantity;
+        final left = l.remaining;
         if (l.serviceId case final item? when left > ExactQuantity.zero) {
           yield (
             orderId: o.id,
@@ -209,6 +209,7 @@ class FakePurchaseOrderRepository implements PurchaseOrderRepository {
     // #4963: exactly what was checked, added as the server's numeric adds it
     receivedQuantity: l.receivedQuantity + (arrived ?? ExactQuantity.zero),
     rejectedQuantity: l.rejectedQuantity + (rejected ?? ExactQuantity.zero),
+    replacedQuantity: l.replacedQuantity,
   );
 
   /// Writes the [lines] and the day both linked businesses agreed on into the order [orderId]; its state follows from what

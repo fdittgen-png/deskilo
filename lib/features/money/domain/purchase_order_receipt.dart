@@ -137,15 +137,18 @@ extension PurchaseOrderReceiving on PurchaseOrder {
 }
 
 extension PurchaseOrderLineRemaining on PurchaseOrderLine {
-  /// What is still to arrive of the line, exactly: what was rejected is not coming (#4968, #4963).
+  /// What is still to arrive of the line, exactly: what was refused is not coming, unless it is sent again.
   ExactQuantity get remaining =>
-      receiptLineLeft(ordered: ordered, received: receivedQuantity, rejected: rejectedQuantity);
+      receiptLineLeft(ordered: ordered, received: receivedQuantity, rejected: refusedForGood);
+
+  /// How much of what is still to arrive stands for refused goods that are sent again.
+  ExactQuantity get stillComesAgain => replacedQuantity < remaining ? replacedQuantity : remaining;
 
   /// Whether a delivery may accept [accepting] and reject [rejecting] of the line (purchase_match.dart).
   ReceiptLineProblem? problemOf(ExactQuantity accepting, ReceiptRejection? rejecting) => receiptLineProblem(
     ordered: ordered,
     received: receivedQuantity,
-    rejected: rejectedQuantity,
+    rejected: refusedForGood,
     accepting: accepting,
     rejecting: rejecting?.quantity,
     reason: rejecting?.reason ?? '',
