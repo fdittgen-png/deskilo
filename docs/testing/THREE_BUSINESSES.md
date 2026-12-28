@@ -12,16 +12,16 @@ file, worked out by hand before the first run.
 | June 2027: between businesses | a linked order from its draft to the invoice that arrives, is taken over and paid in part; both sides show the same open amount | 2026-12-28 | 07aad6a2b7 |
 | June 2027: classes and teachers | attendance, passes used, fee statements, one answered by an invoice without VAT across the border, one by a bill the app makes | 2026-12-28 | 07aad6a2b7 |
 | June 2027: month end | the check without a difference, A's VAT return filed, the month closed, a payment dated in it refused | 2026-12-28 | 07aad6a2b7 |
-| July 2027: selling | the last month of a member who leaves, a deposit, money paid ahead that makes its invoice by itself, a credit note for part of a June invoice | 2026-12-28 | 912ab1f80f |
-| July 2027: buying | goods that come with their freight, which is part of what each piece cost; the bill stays open into August | 2026-12-28 | 912ab1f80f |
-| July 2027: between businesses | goods sent, partly refused, taken back and credited, sent again on a second order; both sides show the same quantities at each step; one transfer pays three invoices | 2026-12-28 | 912ab1f80f |
-| July 2027: classes and teachers | a pass of June used up, another used on, a third bought; a rest of June paid a month late; two fee statements | 2026-12-28 | 912ab1f80f |
-| July 2027: month end | the check without a difference, A's return, which differs from its turnover and deducts the VAT of what it bought, the month closed | 2026-12-28 | 912ab1f80f |
-| July 2027: after its close | a payment dated in July refused, the month opened again with its reason, the payment entered, the month closed again; one answer changes | 2026-12-28 | 98fd74e884 |
-| August 2027: selling | a new price, a wrong invoice cancelled by its credit note and issued again, a rent less its deposit, goods less what was paid ahead, one place for a customer whose pass is used up | 2026-12-28 | 98fd74e884 |
-| August 2027: buying | a bill above its order held until it is released with a reason, then paid | 2026-12-28 | 98fd74e884 |
-| August 2027: classes and teachers | a fee statement with an adjustment, and the bill the app makes of it | 2026-12-28 | 98fd74e884 |
-| August 2027: month end | the three months closed; every answer for June and July reads as when the month was closed, but for the payment entered afterwards | 2026-12-28 | 98fd74e884 |
+| July 2027: selling | the last month of a member who leaves, a deposit, money paid ahead that makes its invoice by itself, a credit note for part of a June invoice | 2026-12-28 | 184370f4e2 |
+| July 2027: buying | goods that come with their freight, which is part of what each piece cost; the bill stays open into August | 2026-12-28 | 184370f4e2 |
+| July 2027: between businesses | goods sent, partly refused, taken back and credited, sent again on a second order; both sides show the same quantities at each step; one transfer pays three invoices | 2026-12-28 | 184370f4e2 |
+| July 2027: classes and teachers | a pass of June used up, another used on, a third bought; a rest of June paid a month late; two fee statements | 2026-12-28 | 184370f4e2 |
+| July 2027: month end | the check without a difference, A's return, which differs from its turnover and deducts the VAT of what it bought, the month closed | 2026-12-28 | 184370f4e2 |
+| July 2027: after its close | a payment dated in July refused, the month opened again with its reason, the payment entered, the month closed again; one answer changes | 2026-12-28 | 184370f4e2 |
+| August 2027: selling | a new price, a wrong invoice cancelled by its credit note and issued again, a rent less its deposit, goods less what was paid ahead, one place for a customer whose pass is used up | 2026-12-28 | 184370f4e2 |
+| August 2027: buying | a bill above its order held until it is released with a reason, then paid | 2026-12-28 | 184370f4e2 |
+| August 2027: classes and teachers | a fee statement with an adjustment, and the bill the app makes of it | 2026-12-28 | 184370f4e2 |
+| August 2027: month end | the three months closed; every answer for June and July reads as when the month was closed, but for the payment entered afterwards | 2026-12-28 | 184370f4e2 |
 
 Two points are marked `todo` in the file, because the app answers something else than is asked for: the cost of goods whose VAT cannot be
 deducted (June), and goods the buyer refused and the supplier took back, which cannot be sent again on their order (July).
