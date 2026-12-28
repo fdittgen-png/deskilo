@@ -7163,6 +7163,94 @@ Usted quiere aplicar a un espacio un archivo exportado.
 
 **Véase también:** [Exportar el espacio (XML)](help:user.workspace.export.space-xml)
 
+### Biblioteca de espacios
+
+**Público:** Propietario · Copropietario · Administrador/a con el permiso
+
+Usted quiere partir de una configuración que alguien ha preparado, o guardar la suya con un nombre. La biblioteca muestra las dos cosas, y puede mirar dentro de cada una antes de tomar nada.
+
+**Pasos**
+
+1. Active **Biblioteca de espacios** en [Funciones](app:/features).
+2. Abra [Espacio](app:/workspace-settings?section=tools), vaya a **Plantillas y datos** y toque **Biblioteca de espacios**.
+3. En **Partir de la biblioteca** encuentra lo que trae la app y lo que otros le ofrecen. En **Sus plantillas** encuentra lo que usted guardó.
+4. Toque **Ver el contenido** en una tarjeta. Lee lo que trae la configuración, y **Todos los ajustes** los nombra uno por uno.
+
+**Conviene saber**
+
+- Una tarjeta dice cuántas plantas, mesas y asientos vienen con ella, o **Sin plano**. Debajo lee una descripción y quién puede verla.
+- Mirar no cambia nada en su espacio.
+- Quien puede abrir los ajustes del espacio ve la biblioteca. Solo un propietario o un copropietario activo guarda, toma y comparte.
+
+**Véase también:** [Guardar este espacio como plantilla](help:user.workspace.export.library-save) · [Tomar una configuración de la biblioteca](help:user.workspace.export.library-take) · [Compartir una configuración](help:user.workspace.export.library-share)
+
+### Guardar este espacio como plantilla
+
+**Público:** Propietario · Copropietario
+
+Usted quiere conservar la forma en que está configurado su espacio, para una segunda casa o para alguien que empieza.
+
+**Pasos**
+
+1. En la [biblioteca](app:/library), toque **Crear plantilla**.
+2. Escriba un **Nombre de la plantilla**.
+3. En **Lo que viaja**, desmarque las partes que deben quedarse con usted.
+4. Lea lo que figura en **Nunca se publica**, y los nombres que viajan con el plano.
+5. Elija en **Quién puede verla** y toque **Guardar**.
+
+**Conviene saber**
+
+- Sus precios viajan. Un espacio que cuenta en otra moneda no los toma.
+- Las personas no viajan nunca, ni lo que reservaron o compraron, ni quién da una clase. Su dirección, sus números fiscales y legales, sus datos bancarios, sus sedes, sus diseños de documentos y los enlaces a sus documentos también se quedan con usted. Los **Textos de invitación** solo viajan si usted los marca.
+- Cuando un texto nombra a una persona o contiene una dirección, un número o una cuenta, no se guarda nada. La app dice dónde está: quítelo allí y guarde de nuevo.
+- Guardar de nuevo con el mismo nombre crea la versión siguiente, en lugar de la anterior. Quién puede verla no cambia, salvo que lo modifique en **Quién puede verla**.
+
+**Véase también:** [Compartir una configuración](help:user.workspace.export.library-share) · [Exportar el espacio (XML)](help:user.workspace.export.space-xml)
+
+### Tomar una configuración de la biblioteca
+
+**Público:** Propietario · Copropietario
+
+Usted quiere usar una configuración preparada sin perder lo que tiene. Una vista previa muestra primero cada parte, y usted decide.
+
+**Pasos**
+
+1. En la [biblioteca](app:/library), toque **Ver los cambios** en la tarjeta.
+2. Lea el estado de cada parte: **Nuevo**, **Cambia lo que tiene**, **Ya es igual** o **Requiere atención**.
+3. Marque lo que quiera. Lo nuevo ya está marcado. Lo que cambiaría algo que tiene no lo está, ni tampoco una parte que usted cambió aquí: indica **Personalizado aquí**.
+4. Toque el botón que cuenta sus cambios. Para los precios y los roles, la app pregunta una vez más.
+
+**Conviene saber**
+
+- Lo que usted creó con el mismo nombre queda como está, y la vista previa lo nombra.
+- Cuando cambió el nombre o quitó algo que trajo una versión anterior, la vista previa lo nombra en «Renombrado o quitado aquí». Marque esa parte y llega de nuevo, junto a lo que ya tiene.
+- Lo que llega sin precio queda desactivado hasta que usted fije uno. Después, **No aplicado** nombra lo que no llegó, y **Aún por hacer aquí** lo que queda por hacer.
+- Cuando hay una versión más nueva, la tarjeta lo dice y nombra la versión que usted usa. **Ver las novedades** abre la misma vista previa: nada se actualiza solo. Un lugar que tiene otro nombre en la versión nueva llega junto al antiguo.
+
+**Véase también:** [Biblioteca de espacios](help:user.workspace.export.library) · [Importar el espacio (XML)](help:user.workspace.export.space-import)
+
+### Compartir una configuración
+
+**Público:** Propietario · Copropietario
+
+Usted quiere que otros trabajen como usted: una persona, una empresa con la que está vinculado o todas las casas de su organización.
+
+**Pasos**
+
+1. En la [biblioteca](app:/library), abra el menú de la configuración en **Sus plantillas** y elija **Personas que invito**. La app muestra lo que contiene y le pide que confirme.
+2. Abra otra vez el menú y toque **Compartir…**.
+3. Escriba una **Dirección de e-mail** y toque **Invitar**, toque una empresa en **Empresas vinculadas**, o active «Todas las casas de» con el nombre de su organización.
+4. Para retirarla, toque la cruz junto al nombre, o desactive las casas.
+
+**Conviene saber**
+
+- Con **Solo yo** nadie más la lee, aunque haya nombres en la lista. La ventana lo dice y ofrece abrirla. Con **Todos (la biblioteca)** puede leerla cualquiera que inicie sesión aquí.
+- Una persona invitada la lee en cuanto inicia sesión con esa dirección. En una empresa vinculada y en las casas la lee quien las configura. Un propietario o un copropietario activo puede tomarla allí.
+- Cuando termina el vínculo o una casa deja la organización, el acceso termina enseguida. Lo que se tomó antes se queda.
+- Lo que otros tomaron es suyo. Cuando usted guarda una versión nueva, su biblioteca se lo dice, y ellos deciden.
+
+**Véase también:** [Guardar este espacio como plantilla](help:user.workspace.export.library-save) · [Organización](help:user.workspace.settings.organisation)
+
 ### Exportar la configuración (PDF)
 
 **Público:** Propietario · Administrador/a con el permiso
@@ -10935,9 +11023,10 @@ Usted quiere una ventaja inicial sin quedar atado a las decisiones de otros. Don
 - Aplicar una plantilla a un espacio que ya tiene tarifas sustituye sus tramos de cuota: úsela en un espacio nuevo.
 - Las seis configuraciones hechas para una actividad se escriben en el idioma en el que usted crea el espacio. Después puede cambiar todos los nombres.
 - No contienen ningún precio ni ninguna persona. Lo que no tiene precio queda desactivado hasta que fije uno, y al final de la creación usted lee lo que queda por hacer: sus precios, y quién da las clases o atiende las citas.
-- También puede tomar una más tarde, en la biblioteca de su espacio. Lo que ya tiene con el mismo nombre queda como está, con su precio.
+- También puede tomar una más tarde, en la [biblioteca de su espacio](help:user.workspace.export.library). Lo que ya tiene con el mismo nombre queda como está, con su precio.
+- Cuando hay una versión más nueva de lo que tomó, la biblioteca lo dice. Nada se actualiza solo.
 
-**Véase también:** [Crear un espacio](help:user.start.create)
+**Véase también:** [Crear un espacio](help:user.start.create) · [Biblioteca de espacios](help:user.workspace.export.library)
 
 ### Qué preparar
 
@@ -12130,7 +12219,9 @@ Responda a dos preguntas: ¿le pagan los miembros por el espacio?, ¿quiere que 
 **Conviene saber**
 
 - La aplicación emite facturas para un espacio en un Estado miembro de la **Unión Europea**, el **Reino Unido**, **Suiza** o **Canadá**. En España, Italia, Polonia y Rumanía, la plataforma nacional de facturación debe estar antes abierta para su empresa. En cualquier otro país, use la vía 2: los extractos siguen disponibles y usted emite las facturas fuera de la aplicación.
-- El servidor se niega a emitir, y la lista **Complete estos datos antes de emitir** explica por qué, cuando falta un dato o cuando el tratamiento es uno que DesKilo no gestiona: las ventas transfronterizas, la inversión del sujeto pasivo y las exportaciones deben revisarse y emitirse fuera de la aplicación con su gestor.
+- El servidor se niega a emitir, y la lista **Complete estos datos antes de emitir** explica por qué, cuando falta un dato o cuando DesKilo no gestiona ese caso de IVA.
+- **Clientes de otro país.** Un puesto, una oficina o una sala lleva su IVA viva donde viva el cliente, y la aplicación emite la factura. Si su empresa está en la UE y cobra IVA, un servicio general a una empresa de otro país de la UE se factura sin IVA: lo debe el cliente (inversión del sujeto pasivo). Para ello, active las funciones **Lugar de prestación por servicio** y **Comprobación del número de IVA (VIES)**, deje activada **Inversión del sujeto pasivo para empresas de la UE**, indique el cliente como **Empresa** y compruebe que su número de IVA es válido en VIES.
+- Se emiten fuera de la aplicación, con su gestor: un servicio general a una empresa de fuera de la UE, y toda factura a un cliente cuyo tratamiento del IVA haya fijado usted en **Inversión del sujeto pasivo**, **Fuera de la UE** o **Comprador exento**.
 - Una pequeña empresa que no cobra IVA (franchise en base, Kleinunternehmer) también emite aquí sus facturas: en lugar del IVA llevan el texto que pide la ley.
 - Desactivar una función detiene la actividad nueva de ese tipo; no borra nada.
 - Puede quedarse en la vía 2 para siempre. Muchas asociaciones lo hacen.
@@ -12945,7 +13036,7 @@ Quiere saber cuáles de sus errores señalará la aplicación y dónde lo hará,
 | La línea que impide una primera reserva | Los ámbitos que la lista marca como **Necesario para una primera reserva**: una zona horaria, una moneda, un día laborable abierto, un puesto, miembros que tengan **Reservar y usar las reservas** (un espacio nuevo no les concede nada) y, cuando una regla de validación de cualquier tipo pide más validadores de los que existen, esos validadores. Lo demás es opcional y se puede dejar a un lado con **Más adelante**. | *Antes de que nadie pueda reservar aquí*, en la tarjeta Primeros pasos de [Reservar](app:/reserve) |
 | La línea que impide una primera factura | Con **Facturas** activada, la identidad legal y la dirección del espacio. Sin ellas no se puede emitir ninguna factura, así que el ámbito no se puede dejar a un lado. | **Configuración de este espacio**: el ámbito **La identidad legal y la dirección del espacio**, marcado como **Necesario antes de facturar**; mientras es el paso siguiente, el titular de la tarjeta dice «Antes de facturar: …» |
 | Lo que sus funciones aún necesitan en local | Datos bancarios, un proveedor de pagos en línea, una cuenta de facturación electrónica, un sitio. La identidad legal no figura aquí: con **Facturas** activada es un ámbito propio (arriba). | La misma tarjeta, ámbito **Datos que necesitan sus funciones (identidad, banco, plataformas)**, con **Configurar** y **Recomendado** |
-| La protección de la factura | Una factura se rechaza hasta que está completa: la dirección del espacio, su número de IVA, un país para el que la aplicación emite facturas, un fundamento legal para una exención, el nombre, la dirección y el número de IVA del miembro cuando se aplica la inversión del sujeto pasivo, un tipo de IVA en vigor, una explicación para cada línea facturada al 0 %. Las facturas transfronterizas, con inversión del sujeto pasivo, de exportación o exentas se rechazan: emítalas fuera de la aplicación. | **Complete estos datos antes de emitir**, con los elementos que faltan |
+| La protección de la factura | Una factura se rechaza hasta que está completa: la dirección del espacio, su número de IVA, un país para el que la aplicación emite facturas, un fundamento legal para una exención, el nombre, la dirección y el número de IVA del miembro cuando se aplica la inversión del sujeto pasivo, un tipo de IVA en vigor, una explicación para cada línea facturada al 0 %. Un servicio general a una empresa de otro país de la UE se emite con inversión del sujeto pasivo una vez que el número de IVA del cliente resultó válido en VIES. Se rechazan, y se emiten fuera de la aplicación: un servicio general a una empresa de fuera de la UE, y las facturas de un cliente cuyo tratamiento del IVA se fijó a mano en **Inversión del sujeto pasivo**, **Fuera de la UE** o **Comprador exento**. | **Complete estos datos antes de emitir**, con los elementos que faltan |
 | La protección del pago en línea | Con **Pagos en línea** desactivado, el servidor rechaza un pago en línea nuevo. Uno ya abierto aún se liquida. | Las pantallas de pago (la fila de la función no lleva ninguna nota al respecto) |
 | La protección de la validación | **Validaciones requeridas** por encima de las personas disponibles, para cualquier tipo de solicitud. | **No hay suficientes validadores elegibles.** en el editor de reglas; «Una regla pide más validadores de los que tiene este espacio» en la lista de preparación, donde **Roles y quién valida las solicitudes** pasa entonces a ser obligatorio |
 | El bloqueo de la moneda y el país | En cuanto el espacio ha emitido un documento o registrado dinero, el servidor rechaza cualquier cambio de **Moneda** o de **País**, desde el formulario de ajustes, una importación o cualquier otro sitio. La zona horaria no queda bloqueada. | «La moneda y el país quedan fijados en cuanto el espacio ha emitido un documento o registrado dinero. No se ha guardado nada.» al guardar [Espacio](app:/workspace-settings?section=general) |

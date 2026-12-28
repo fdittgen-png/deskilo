@@ -13,19 +13,20 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../../core/help/help_anchors.dart';
+import '../../../../core/help/help_dot.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/guarded.dart';
-import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/kit/page_bar.dart';
 import '../../../../core/ui/kit/row_menu.dart';
 import '../../../../core/ui/open_modal.dart';
-import '../../domain/template_inspection.dart';
+import '../../application/give_template_reach.dart';
 import '../../domain/workspace_template.dart';
 import '../../providers/workspace_providers.dart';
 import '../template_words.dart';
+import '../widgets/newer_version_notice.dart';
 import '../widgets/save_template_sheet.dart';
-import '../widgets/template_apply_sheet.dart';
 import '../widgets/template_gallery.dart';
 import '../widgets/template_share_sheet.dart';
 import '../widgets/template_widen_dialog.dart';
@@ -49,6 +50,7 @@ class WorkspaceLibraryScreen extends ConsumerWidget {
         context,
         title: l10n.libraryTitle,
         actions: [
+          HelpDot(l10n.libraryTitle, anchor: HelpAnchor.exportLibrary),
           if (canPublish && workspace != null)
             pageBarAction(
               key: const ValueKey('library-save'),
@@ -61,15 +63,18 @@ class WorkspaceLibraryScreen extends ConsumerWidget {
         padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md)
             .add(const EdgeInsets.only(top: AppSpacing.md)),
         // #1280 S1 — the shared gallery: lazy, searchable, tag-filtered.
-        child: TemplateGallery(
+        child: Column(children: [
+          const NewerVersionsUnread(),
+          Expanded(child: TemplateGallery(
           sections: [
             TemplateGallerySection(
               title: l10n.libraryStartFrom,
               templates: library,
+              noteFor: (t) => NewerVersionNotice(template: t),
               trailingFor: (t) => canPublish && workspace != null
                   ? TextButton(
                       key: ValueKey('library-apply-${t.key}'),
-                      onPressed: () => _apply(context, ref, workspace.id, t),
+                      onPressed: () => NewerVersionNotice.openPreview(context, ref, workspace.id, t),
                       child: Text(l10n.libraryPreviewChanges),
                     )
                   : null,
@@ -77,6 +82,7 @@ class WorkspaceLibraryScreen extends ConsumerWidget {
             TemplateGallerySection(
               title: l10n.libraryYours,
               templates: mine,
+              noteFor: (t) => NewerVersionNotice(template: t),
               trailingFor: (t) => canPublish
                   ? RowMenu(
                       keyPrefix: 'library-menu-${t.key}',
@@ -103,20 +109,10 @@ class WorkspaceLibraryScreen extends ConsumerWidget {
                   : null,
             ),
           ],
-        ),
+          )),
+        ]),
       ),
     );
-  }
-
-  /// #1280 S2 — the preview sheet decides what is applied; this only
-  /// announces the result.
-  Future<void> _apply(BuildContext context, WidgetRef ref, String workspaceId,
-      WorkspaceTemplate t) async {
-    final l10n = context.l10n;
-    final count = await showTemplateApplySheet(context, ref, workspaceId, t);
-    if (count == null || !context.mounted) return;
-    AppSnack.success(
-        context, l10n.libraryAppliedChanges(count));
   }
 
   Future<void> _menu(BuildContext context, WidgetRef ref,
@@ -124,36 +120,22 @@ class WorkspaceLibraryScreen extends ConsumerWidget {
     final l10n = context.l10n;
     final repo = ref.read(workspaceRepositoryProvider);
     switch (action) {
-      case _LibraryAction.share:
-        await showTemplateShareSheet(context, ref, t);
+      case _LibraryAction.share: // reads the list again itself
+        return showTemplateShareSheet(context, ref, t);
       case _LibraryAction.private ||
           _LibraryAction.shared ||
           _LibraryAction.public:
-        final v = action.visibility!;
-        // #1658 — reaching more people is confirmed against what the
-        // server says the template carries now; narrowing is not.
-        if (templateVisibilityReach(v) > templateVisibilityReach(t.visibility)) {
-          TemplateInspection? inspection;
-          if (!await runGuarded(context,
-              domain: 'workspace',
-              message: 'template inspection failed',
-              action: () async =>
-                  inspection = await repo.inspectWorkspaceTemplate(t.id))) {
-            return;
-          }
-          if (!context.mounted ||
-              !await showTemplateWidenDialog(context,
-                  inspection: inspection!, to: v)) {
-            return;
-          }
-          if (!context.mounted) return;
-        }
-        if (await runGuarded(context,
-            domain: 'workspace',
-            message: 'template visibility failed',
-            action: () => repo.setWorkspaceTemplateVisibility(t.id, v))) {
-          ref.invalidate(workspaceTemplatesProvider);
-        }
+        final to = action.visibility!;
+        await runGuarded(
+          context,
+          domain: 'workspace',
+          message: 'template visibility failed',
+          action: () => ref.read(giveTemplateReachProvider).give(
+            t,
+            to,
+            confirm: (carried) async => context.mounted && await showTemplateWidenDialog(context, inspection: carried, to: to),
+          ),
+        );
       case _LibraryAction.delete:
         final ok = await showAppDialog<bool>(
           context: context,
@@ -172,14 +154,13 @@ class WorkspaceLibraryScreen extends ConsumerWidget {
             ],
           ),
         );
-        if (ok == true && context.mounted &&
-            await runGuarded(context,
-                domain: 'workspace',
-                message: 'delete template failed',
-                action: () => repo.deleteWorkspaceTemplate(t.id))) {
-          ref.invalidate(workspaceTemplatesProvider);
-        }
+        if (ok != true || !context.mounted) return;
+        await runGuarded(context,
+            domain: 'workspace',
+            message: 'delete template failed',
+            action: () => repo.deleteWorkspaceTemplate(t.id));
     }
+    if (context.mounted) ref.invalidate(workspaceTemplatesProvider);
   }
 }
 

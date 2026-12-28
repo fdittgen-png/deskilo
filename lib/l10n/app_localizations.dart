@@ -51345,6 +51345,12 @@ abstract class AppLocalizations {
   /// **'with its settings'**
   String get libraryCarriesSettings;
 
+  /// The library of configurations: ComesAgain
+  ///
+  /// In en, this message translates to:
+  /// **'Renamed or removed here: {names}. Tick this part and it arrives again, beside what you have.'**
+  String libraryComesAgain(String names);
+
   /// Template apply preview (#1280): libraryConfirmSensitive
   ///
   /// In en, this message translates to:
@@ -51513,6 +51519,18 @@ abstract class AppLocalizations {
   /// **'Sites and their addresses'**
   String get libraryNeverSites;
 
+  /// The library of configurations: NewerVersion
+  ///
+  /// In en, this message translates to:
+  /// **'Version {version} is there, you use version {used}'**
+  String libraryNewerVersion(String version, String used);
+
+  /// The library of configurations: NewerVersionOpen
+  ///
+  /// In en, this message translates to:
+  /// **'See what is new'**
+  String get libraryNewerVersionOpen;
+
   /// Shown in place of the floors, desks and seats of a template that holds no floor plan.
   ///
   /// In en, this message translates to:
@@ -51615,6 +51633,12 @@ abstract class AppLocalizations {
   /// **'Template name'**
   String get librarySaveName;
 
+  /// The library of configurations: librarySaveNextVersion
+  ///
+  /// In en, this message translates to:
+  /// **'This becomes version {version}, in place of the one before. Who may see it stays the same, unless you change it below.'**
+  String librarySaveNextVersion(String version);
+
   /// Template publish flow (#1280): librarySaveTags
   ///
   /// In en, this message translates to:
@@ -51663,6 +51687,18 @@ abstract class AppLocalizations {
   /// **'Invite'**
   String get libraryShareAdd;
 
+  /// The library of configurations: ShareBusinesses
+  ///
+  /// In en, this message translates to:
+  /// **'Linked businesses'**
+  String get libraryShareBusinesses;
+
+  /// The library of configurations: ShareBusinessesHint
+  ///
+  /// In en, this message translates to:
+  /// **'Whoever configures the other business can read it, for as long as the link stands.'**
+  String get libraryShareBusinessesHint;
+
   /// Shown as the label of a field in template share sheet (workspace).
   ///
   /// In en, this message translates to:
@@ -51675,17 +51711,59 @@ abstract class AppLocalizations {
   /// **'Invite by e-mail. The invitation works the moment that address signs in — nothing is revealed about whether it already has an account.'**
   String get libraryShareHint;
 
+  /// The library of configurations: ShareLinkEnded
+  ///
+  /// In en, this message translates to:
+  /// **'The link has ended: it can no longer read this'**
+  String get libraryShareLinkEnded;
+
   /// Shown as a text in template share sheet (workspace).
   ///
   /// In en, this message translates to:
   /// **'Nobody invited yet.'**
   String get libraryShareNobody;
 
+  /// The library of configurations: ShareOrganisation
+  ///
+  /// In en, this message translates to:
+  /// **'All houses of {name}'**
+  String libraryShareOrganisation(String name);
+
+  /// The library of configurations: ShareOrganisationEnded
+  ///
+  /// In en, this message translates to:
+  /// **'This business has left the organisation: its houses can no longer read this'**
+  String get libraryShareOrganisationEnded;
+
+  /// The library of configurations: ShareOrganisationHint
+  ///
+  /// In en, this message translates to:
+  /// **'Whoever configures one of the houses can read it, for as long as that house is in the organisation.'**
+  String get libraryShareOrganisationHint;
+
+  /// The library of configurations: librarySharePrivate
+  ///
+  /// In en, this message translates to:
+  /// **'Only you can read it so far. Those you choose here read it once it is set to “People I invite”.'**
+  String get librarySharePrivate;
+
+  /// The library of configurations: librarySharePrivateOpen
+  ///
+  /// In en, this message translates to:
+  /// **'Open it to people I invite'**
+  String get librarySharePrivateOpen;
+
   /// Shown as a text in template share sheet (workspace). Placeholders: {name} (String).
   ///
   /// In en, this message translates to:
   /// **'Share “{name}”'**
   String libraryShareTitle(String name);
+
+  /// The library of configurations: ShareWithBusiness
+  ///
+  /// In en, this message translates to:
+  /// **'Share with this business'**
+  String get libraryShareWithBusiness;
 
   /// Shown as a title in workspace library screen (workspace).
   ///

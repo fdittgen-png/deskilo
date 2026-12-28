@@ -118,6 +118,7 @@ class TemplateGroupPreview {
     required this.itemCount,
     this.reason,
     this.customized = false,
+    this.comesAgain = const [],
     this.featureChanges = const {},
     this.notes = const [],
     this.arrives = const TemplateContents(),
@@ -145,6 +146,9 @@ class TemplateGroupPreview {
   /// #1280 S4 — this workspace changed something here since it last
   /// applied the same template. Offered, never ticked by default.
   final bool customized;
+
+  /// The names of what an earlier version brought and this business renamed or removed: taken in, it arrives again.
+  final List<String> comesAgain;
 
   /// #1330 — the feature flags this group would flip, `dbKey -> on`, read
   /// from the server's `feature_flags` item: the map before, resolved
@@ -228,9 +232,31 @@ class TemplatePreview {
       arrives: _arriving(g.list('items')),
       reason: g.stringOrNull('reason'),
       customized: g.boolOr('customized', fallback: false),
+      comesAgain: _comingAgain(g.list('items')),
       featureChanges: featureChangesOf(items is List ? items : null),
     );
   }
+}
+
+/// The names of the [items] that would be added although an earlier version brought them. Of a floor plan only the outermost
+/// place is named: a room comes with its desks and seats.
+List<String> _comingAgain(List<Object?> items) {
+  final added = [
+    for (final i in items)
+      if (i is Map)
+        if (JsonReader.of(i, context: 'template_preview') case final row
+            when row.stringOr('op') == 'add' && row.boolOr('customized', fallback: false))
+          (plan: row.stringOr('entity') == 'floor_plan', key: row.stringOr('key')),
+  ];
+  // a place is keyed 'D:Floor/Room/Desk': one letter for its kind, then the way to it
+  final places = {for (final a in added) if (a.plan && a.key.length > 2) a.key.substring(2)};
+  bool inside(String way) => way.contains('/') && places.contains(way.substring(0, way.lastIndexOf('/')));
+  return [
+    for (final a in added)
+      if (!a.plan) a.key,
+    for (final way in places)
+      if (!inside(way)) way.split('/').last,
+  ];
 }
 
 /// What stands here and what would stand here after the apply, as [item] of the change set says it.

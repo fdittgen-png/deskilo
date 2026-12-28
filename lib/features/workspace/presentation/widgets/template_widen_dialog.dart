@@ -8,14 +8,6 @@ import '../../domain/template_inspection.dart';
 import '../../domain/workspace_template.dart';
 import 'template_group_label.dart';
 
-/// #1658 — how far a visibility reaches: private < shared < public.
-int templateVisibilityReach(TemplateVisibility v) => switch (v) {
-  TemplateVisibility.private => 0,
-  TemplateVisibility.shared => 1,
-  TemplateVisibility.public => 2,
-  _ => 3,
-};
-
 /// #1658 — before a template reaches more people: what they will be able
 /// to read, from the SERVER's inspection of the template as it stands (the
 /// settings it carries, the parts they come in) and what it never

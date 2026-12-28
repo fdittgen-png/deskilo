@@ -5,7 +5,7 @@
 -- refusing one answers DKG01 with the key of the switch, a working one still goes through, and somebody without the
 -- right hears that first and learns nothing about the switch.
 begin;
-select plan(220);
+select plan(228);
 
 create temp table door (n int primary key, feature text, name text, who text, call text, works text);
 insert into door (n, feature, name, who, call, works) values
@@ -249,6 +249,15 @@ insert into door (n, feature, name, who, call, works) values
  (80, 'publicHolidays', 'generate_closure_days', 'a1',
   $c$select public.generate_closure_days('00000000-0000-4000-8000-0000005470b1', 'FR', 2033, false)$c$,
   'it only shows the days'),
+ (82, 'workspaceLibrary', 'grant_workspace_template_business', 'a1',
+  $c$select public.grant_workspace_template_business('00000000-0000-4000-8000-000000547052', '00000000-0000-4000-8000-0000005470d1')$c$,
+  null),
+ (83, 'workspaceLibrary', 'grant_workspace_template_organisation', 'a1',
+  $c$select public.grant_workspace_template_organisation('00000000-0000-4000-8000-000000547052', '00000000-0000-4000-8000-0000005470d2')$c$,
+  null),
+ (84, 'workspaceLibrary', 'revoke_workspace_template_audience', 'a1',
+  $c$select public.revoke_workspace_template_audience('00000000-0000-4000-8000-000000547052', '00000000-0000-4000-8000-0000005470d3')$c$,
+  'it takes a business off'),
  (81, 'publicHolidays', 'closure_days', 'a1',
   $c$delete from public.closure_days where id = '00000000-0000-4000-8000-000000547071'$c$,
   'a closed day is taken away');
@@ -318,6 +327,14 @@ insert into public.guest_pass_offers (id, workspace_id, name, unit, price_cents)
 insert into public.closure_days (id, workspace_id, day, reason) values ('00000000-0000-4000-8000-000000547071', '00000000-0000-4000-8000-0000005470b1', '2033-12-24', 'Closed');
 insert into public.workspace_templates (id, key, name, visibility, owner_workspace_id) values ('00000000-0000-4000-8000-000000547052', 'old_doors', 'Old doors', 'shared', '00000000-0000-4000-8000-0000005470b1');
 insert into public.workspace_template_grants (template_id, grantee_email) values ('00000000-0000-4000-8000-000000547052', 'old@refuse-off.test');
+-- a linked business and an organisation to share it with
+insert into public.workspaces (id, name, country_code, currency_code, timezone, created_by) values
+ ('00000000-0000-4000-8000-0000005470d1', 'Linked', 'FR', 'EUR', 'Europe/Paris', '00000000-0000-4000-8000-0000005470a1');
+insert into public.suppliers (id, workspace_id, supplier_number, name) values ('00000000-0000-4000-8000-0000005470d4', '00000000-0000-4000-8000-0000005470b1', 'L-1', 'Linked');
+insert into public.party_links (workspace_id, subject_kind, supplier_id, target_workspace_id, state, request_id, decided_at) values
+ ('00000000-0000-4000-8000-0000005470b1', 'supplier', '00000000-0000-4000-8000-0000005470d4', '00000000-0000-4000-8000-0000005470d1', 'confirmed', gen_random_uuid(), now());
+insert into public.organisations (id, name, head_workspace_id) values ('00000000-0000-4000-8000-0000005470d2', 'Doors and more', '00000000-0000-4000-8000-0000005470b1');
+update public.workspaces set organisation_id = '00000000-0000-4000-8000-0000005470d2' where id = '00000000-0000-4000-8000-0000005470b1';
 insert into public.deployments (id, workspace_id, pair_id, from_workspace_id, to_workspace_id, direction, entities, snapshot, before)
 select '00000000-0000-4000-8000-000000547061', '00000000-0000-4000-8000-0000005470b1', '00000000-0000-4000-8000-0000005470f7', '00000000-0000-4000-8000-0000005470b2', '00000000-0000-4000-8000-0000005470b1', 'dev_to_prod', array['closure_days'], '{"tables": {}}', '{"tables": {}}';
 

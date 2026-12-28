@@ -17,6 +17,7 @@ class TemplateCard extends ConsumerWidget {
     super.key,
     required this.template,
     this.trailing,
+    this.note,
     this.shortlisted,
     this.onShortlist,
     this.onDetails,
@@ -37,6 +38,9 @@ class TemplateCard extends ConsumerWidget {
   final VoidCallback? onDetails;
 
   final Widget? trailing;
+
+  /// What the card says beneath the description, with its own action.
+  final Widget? note;
 
   /// The width of the picture beside the words.
   static const pictureWidth = 160.0;
@@ -127,6 +131,7 @@ class TemplateCard extends ConsumerWidget {
                 child: Padding(padding: const EdgeInsets.all(AppSpacing.sm), child: below),
               ),
           ],
+          ?note,
           if (evidence case final e? when e.isNotEmpty)
             TemplateWhyMatch(templateKey: template.key, evidence: e),
           if (onDetails != null)
