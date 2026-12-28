@@ -171,6 +171,7 @@ goods_delivery_line_codes authenticated select
 goods_delivery_lines authenticated select
 goods_delivery_movements authenticated select
 goods_home_vat_records authenticated select
+goods_proof_records authenticated select
 guest_pass_offers authenticated select
 guest_passes authenticated select
 identity_authority.issuer anon select

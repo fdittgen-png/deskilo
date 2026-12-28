@@ -403,6 +403,7 @@ const List<ExportSource> workspaceExportSources = [
   ExportSource.everyColumn('customer_groups'), // the groups the customers are sorted into
   ExportSource.everyColumn('customer_addresses'), // the addresses kept beside the billed one
   ExportSource.everyColumn('customer_vat_numbers'), // the VAT numbers of other countries, beside the first one
+  ExportSource.everyColumn('goods_proof_records'), // the papers of goods invoiced without VAT
   ExportSource.everyColumn('sales_policy_overrides'), // what a group or a customer says of partial deliveries
   ExportSource.everyColumn('freelance_projects'), ExportSource.everyColumn('project_entries'), // #5004 projects, entries
   ExportSource.everyColumn('project_tasks'), ExportSource.everyColumn('project_task_links'), // their schedules

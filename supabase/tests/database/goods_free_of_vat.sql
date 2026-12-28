@@ -3,7 +3,7 @@
 -- official text beside each, then an order to Germany and one to Switzerland from the page to the invoice, the return and the
 -- credit note. Rolled back.
 begin;
-select plan(112);
+select plan(115);
 
 create function pg_temp.u(n int) returns uuid language sql immutable as $$
   select ('00000000-0000-4000-8000-0000a1b4' || lpad(n::text, 4, '0'))::uuid;
@@ -356,6 +356,17 @@ begin
 end $f$;
 select is(pg_temp.returned('o.back', current_setting('o.gone')), 'ok K', 'a return takes the VAT rule of the order it returns, whatever the number is today');
 select is(pg_temp.returned('o.stray', null), 'ERR DKQ06 returns_order_id', 'one of no order is refused, so a return always has a rule to take');
+
+-- ── the papers of an issued invoice ── they are kept beside it: the invoice, its VAT and the return stay as they were
+create temp table proofs_before as select md5(i::text) invoice, pg_temp.stated(i.id) stated from pg_temp.the('i.de') i;
+create function pg_temp.proof(p_kind text, p_issuer text) returns jsonb language sql as $$
+  select pg_temp.must(1, format('select public.record_goods_proof_v1(%L, %L, null, %L, %L, ''R-1'', %L, '''')::text',
+    pg_temp.u(101), current_setting('i.de'), p_kind, p_issuer, pg_temp.today()))::jsonb
+$$;
+select is(pg_temp.proof('transport', 'Nord Fracht') #>> '{ways,0,missing}', '["second_paper"]', 'an invoice issued from an order asks for its papers');
+select is(pg_temp.proof('carrier_invoice', 'Banque du Sud') #>> '{ways,0,missing}', '[]', 'until two of two issuers are there');
+select is((select concat_ws(' ', md5(i::text) = b.invoice, pg_temp.stated(i.id) = b.stated) from pg_temp.the('i.de') i, proofs_before b), 't t',
+  'the invoice, its VAT and the return are what they were');
 
 -- ── the credit note ──
 do $$ begin

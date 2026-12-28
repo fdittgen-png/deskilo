@@ -36,6 +36,7 @@ values
 ('exemption_text', 'FR', 'goods_union', '1900-01-01', '{"regime":"goods_union","text":"Exonération de TVA, article 262 ter I du CGI (livraison intracommunautaire)."}'::jsonb, 'CGI art. 262 ter, I; BOI-TVA-CHAMP-30-20-10, § 10, 50, 100; BOI-TVA-DECLA-30-20-20-10, § 490, 500; not confirmed by a professional', false),
 ('issuing_gate', 'AX', 'goods_territory', '1900-01-01', '{"supported":false,"requires_tax_number":false,"national_channel_required":false}'::jsonb, 'Directive 2006/112/EC, art. 6: the Åland Islands; goods to and from there are not free of VAT here until somebody read their rules; not confirmed by a professional', false),
 ('issuing_gate', 'BL', 'goods_territory', '1900-01-01', '{"supported":false,"requires_tax_number":false,"national_channel_required":false}'::jsonb, 'Directive 2006/112/EC, art. 6; CGI art. 294: a French territory with rules of its own; goods to and from there are not free of VAT here until somebody read their rules; not confirmed by a professional', false),
+('issuing_gate', 'DE', 'goods_arrival_confirmation', '1900-01-01', '{"supported":true,"requires_tax_number":false,"national_channel_required":false}'::jsonb, '§ 17a, 17b UStDV: the confirmation of the buyer that the goods arrived in the other member state is enough alone; without this row two papers of two independent issuers; not confirmed by a professional', false),
 ('issuing_gate', 'DE', 'goods_territory', '1900-01-01', '{"supported":false,"requires_tax_number":false,"national_channel_required":false,"outside_vat_postal_codes":["27498","78266"]}'::jsonb, 'Directive 2006/112/EC, art. 6; § 1 (2) UStG: Helgoland and Büsingen; goods to and from there are not free of VAT here until somebody read their rules; not confirmed by a professional', false),
 ('issuing_gate', 'DE', 'goods_union_next_month', '1900-01-01', '{"supported":true,"requires_tax_number":false,"national_channel_required":false}'::jsonb, '§ 13 (1) no. 6 UStG: with the invoice, at the latest at the end of the month after the delivery; without this row the 15th of that month (Directive 2006/112/EC, art. 67); not confirmed by a professional', false),
 ('issuing_gate', 'ES', 'goods_territory', '1900-01-01', '{"supported":false,"requires_tax_number":false,"national_channel_required":false,"outside_vat_postal_codes":["35","38","51","52"]}'::jsonb, 'Directive 2006/112/EC, art. 6: the Canary Islands, Ceuta and Melilla; goods to and from there are not free of VAT here until somebody read their rules; not confirmed by a professional', false),
@@ -946,5 +947,277 @@ select pg_temp.patch('public.vat_return_parts(uuid,date,date)', array[
   array[$o$  v_goods_day date; -- the day of goods that name none$o$,
         $n$  v_goods_day date; -- the day of goods that name none
   v_delivery boolean; -- whether every goods line of the document falls due with its delivery$n$]]);
+
+-- ── the proofs ──────────────────────────────────────────────────────────────────────────────────────────────────────────
+-- The papers a business holds for goods it invoiced without VAT, one row for each. No file is kept, and no customer is named: the
+-- record belongs to the invoice and stays with it.
+create table public.goods_proof_records (
+  id uuid primary key default gen_random_uuid(),
+  workspace_id uuid not null references public.workspaces (id) on delete cascade,
+  invoice_id uuid not null references public.invoices (id) on delete cascade,
+  -- the country the goods it proves went to: one invoice can hold goods for several
+  country_to text not null check (country_to ~ '^[A-Z]{2}$'),
+  kind text not null check (kind in ('transport', 'carrier_invoice', 'insurance', 'payment', 'authority', 'warehouse',
+                                     'customer_statement', 'arrival_confirmation', 'exit_certificate', 'other_accepted')),
+  issuer text not null check (char_length(btrim(issuer)) between 2 and 200),
+  reference text not null check (char_length(reference) <= 100),
+  paper_on date not null,
+  note text not null default '' check (char_length(note) <= 500),
+  recorded_by_member_id uuid not null,
+  recorded_on date not null,
+  recorded_at timestamptz not null default clock_timestamp(),
+  withdrawn_by_member_id uuid,
+  withdrawn_on date,
+  withdrawn_reason text check (char_length(btrim(withdrawn_reason)) between 3 and 500),
+  check (num_nulls(withdrawn_by_member_id, withdrawn_on, withdrawn_reason) in (0, 3))
+);
+comment on table public.goods_proof_records is
+  'The transport and customs papers of goods invoiced without VAT: kind, issuer, number, day, a note and who recorded it. Only added to; a wrong entry is withdrawn once, with a reason, and stays. The papers themselves are kept outside.';
+create index goods_proof_records_invoice on public.goods_proof_records (invoice_id);
+-- the few invoices that hold goods without VAT are found without reading the lines of all the others
+create index invoices_goods_free_of_vat on public.invoices (workspace_id)
+  where lines @> '[{"commercial": {"tax_facts": {"free_of_vat": {}}}}]'::jsonb;
+select public.ensure_system_columns('goods_proof_records');
+select public.ensure_table_guards('public.goods_proof_records', array['issueInvoices', 'viewFinances']);
+
+-- Keeps a record as it was written: it is withdrawn once and goes only with its invoice or its business.
+create function public.goods_proof_records_append_only() returns trigger
+language plpgsql set search_path = public as $fn$
+declare
+  c_withdrawal constant text[] := array['withdrawn_by_member_id', 'withdrawn_on', 'withdrawn_reason', 'modified_datetime', 'modified_by_user'];
+begin
+  if tg_op = 'DELETE' and not exists (select 1 from public.invoices i where i.id = old.invoice_id) then return old; end if;
+  if tg_op = 'UPDATE' and old.withdrawn_on is null and new.withdrawn_on is not null
+     and to_jsonb(new) - c_withdrawal = to_jsonb(old) - c_withdrawal then
+    return new;
+  end if;
+  raise exception 'a recorded paper is never changed or deleted, only withdrawn' using errcode = 'DKQ25', detail = 'append_only';
+end
+$fn$;
+revoke execute on function public.goods_proof_records_append_only() from public, anon, authenticated;
+create trigger goods_proof_records_append_only before update or delete on public.goods_proof_records
+  for each row execute function public.goods_proof_records_append_only();
+
+-- a joined record keeps who recorded a paper and who withdrew it
+insert into public.member_column_decisions (table_name, column_name, decision, reason) values
+('goods_proof_records', 'recorded_by_member_id', 'stays', 'says who did it, not whose it is'),
+('goods_proof_records', 'withdrawn_by_member_id', 'stays', 'says who did it, not whose it is');
+select public.member_column_guards_set();
+
+-- BEGIN EXPORT TABLE ROWS (one row per table the export writes whole; a new table is appended)
+insert into public.export_tables (table_name, required_permission) values
+('goods_proof_records', null);
+-- END EXPORT TABLE ROWS
+
+-- Whether a seller in [p_country] needs no other paper than the buyer's confirmation that the goods arrived, on the day [p_on].
+create function public.goods_arrival_enough(p_country text, p_on date) returns boolean
+language sql stable security definer set search_path = public as $fn$
+  select exists (select 1 from public.tax_reference t
+                  where t.domain = 'issuing_gate' and t.key = 'goods_arrival_confirmation' and t.country = public.eu_country_code(p_country)
+                    and t.value ->> 'supported' = 'true' and t.valid_from <= p_on and (t.valid_to is null or t.valid_to > p_on));
+$fn$;
+revoke execute on function public.goods_arrival_enough(text, date) from public, anon, authenticated;
+
+-- What the papers [p_papers] (kind and issuer of each) still lack for goods that went the way [p_way] (union, export), sent by
+-- [p_sender]; empty when they are complete. With [p_alone] the buyer's confirmation of arrival is enough. Whether two papers
+-- agree is for the person who records them. The table of the pgTAP file goods_proofs holds the cases.
+create function public.goods_proof_missing(p_way text, p_sender text, p_alone boolean, p_papers jsonb) returns text[]
+language sql immutable set search_path = public as $fn$
+  select case
+      when p_way = 'export' then case when h.kinds && array['exit_certificate', 'other_accepted'] then '{}' else array['exit_certificate'] end
+      when p_alone and 'arrival_confirmation' = any (h.kinds) then '{}'
+      else case h.issuers when 0 then array['two_papers'] when 1 then array['second_paper'] else '{}' end
+           || case when p_sender in ('customer', 'carrier_customer') and not 'customer_statement' = any (h.kinds)
+                   then array['customer_statement'] else '{}' end end
+    from (select coalesce(array_agg(p ->> 'kind'), '{}') kinds,
+                 -- what the customer writes is no paper of an independent party
+                 count(distinct lower(regexp_replace(p ->> 'issuer', '\s', '', 'g')))
+                   filter (where p ->> 'kind' not in ('customer_statement', 'arrival_confirmation')) issuers
+            from jsonb_array_elements(p_papers) p) h;
+$fn$;
+revoke execute on function public.goods_proof_missing(text, text, boolean, jsonb) from public, anon, authenticated;
+
+-- The kinds of paper that can prove goods that went the way [p_way]; the buyer's confirmation of arrival only with [p_alone].
+create function public.goods_proof_kinds(p_way text, p_alone boolean) returns text[]
+language sql immutable set search_path = public as $fn$
+  select case when p_way = 'export' then array['exit_certificate', 'other_accepted']
+              else array['transport', 'carrier_invoice', 'insurance', 'payment', 'authority', 'warehouse', 'customer_statement']
+                   || case when p_alone then array['arrival_confirmation'] else '{}' end end;
+$fn$;
+revoke execute on function public.goods_proof_kinds(text, boolean) from public, anon, authenticated;
+
+-- Whether the invoice [p_invoice] still asks for proofs: no credit note, not cancelled and not credited in full.
+create function public.goods_proofs_asked(p_invoice public.invoices) returns boolean
+language sql stable security definer set search_path = public as $fn$
+  select p_invoice.voided_at is null and p_invoice.credit_of_invoice_id is null and not (c.credited > 0 and c.credited >= p_invoice.total_cents)
+    from (select coalesce(-sum(n.total_cents), 0) credited from public.invoices n
+           where n.workspace_id = p_invoice.workspace_id and n.credit_of_invoice_id = p_invoice.id and n.voided_at is null) c;
+$fn$;
+revoke execute on function public.goods_proofs_asked(public.invoices) from public, anon, authenticated;
+
+-- Each way goods without VAT of the invoice [p_invoice] went, with what its papers lack. The day is the 10th of the month after the
+-- delivery inside the Union; for an export no time limit is known, so it is the day of the delivery and nothing is due.
+create function public.goods_proof_ways(p_invoice public.invoices) returns jsonb
+language sql stable security definer set search_path = public as $fn$
+  select coalesce(jsonb_agg(jsonb_build_object('kind', w.kind, 'from', w.goes_from, 'to', w.goes_to, 'sender', w.sender, 'delivered_on', w.delivered,
+           'day', case when w.kind = 'union' then (date_trunc('month', w.delivered::timestamp) + interval '1 month 9 days')::date else w.delivered end,
+           'due', w.kind = 'union', 'kinds', to_jsonb(public.goods_proof_kinds(w.kind, a.alone)),
+           'missing', to_jsonb(public.goods_proof_missing(w.kind, w.sender, a.alone, (
+             select coalesce(jsonb_agg(jsonb_build_object('kind', r.kind, 'issuer', r.issuer)), '[]'::jsonb) from public.goods_proof_records r
+              where r.invoice_id = p_invoice.id and r.country_to = w.goes_to and r.withdrawn_on is null))))
+           order by w.goes_to collate "C"), '[]'::jsonb)
+    from (select distinct on (f ->> 'to') f ->> 'kind' kind, f ->> 'from' goes_from, f ->> 'to' goes_to, f ->> 'sender' sender, (f ->> 'delivered_on')::date delivered
+            from jsonb_array_elements(p_invoice.lines) l cross join lateral (select l #> '{commercial,tax_facts,free_of_vat}' f) x
+           where f is not null order by f ->> 'to', f ->> 'delivered_on') w
+    cross join lateral (select public.goods_arrival_enough(w.goes_from, w.delivered) alone) a;
+$fn$;
+revoke execute on function public.goods_proof_ways(public.invoices) from public, anon, authenticated;
+
+-- The name of the member [p_member_id] who recorded or withdrew a paper; '' where none is known any more.
+create function public.goods_proof_member_name(p_member_id uuid) returns text
+language sql stable security definer set search_path = public as $fn$
+  select coalesce((select coalesce(nullif(public.profile_full_name(p), ''), p.display_name)
+                     from public.members m join public.profiles p on p.id = m.user_id where m.id = p_member_id), '');
+$fn$;
+revoke execute on function public.goods_proof_member_name(uuid) from public, anon, authenticated;
+
+-- What the page of the invoice [p_invoice] shows of its proofs: whether it still asks for them, each way and each recorded paper,
+-- the withdrawn ones too.
+create function public.goods_proofs_told(p_invoice public.invoices) returns jsonb
+language sql stable security definer set search_path = public as $fn$
+  select jsonb_build_object('may', public.has_permission(p_invoice.workspace_id, 'issueInvoices'), 'asks', public.goods_proofs_asked(p_invoice),
+    'ways', public.goods_proof_ways(p_invoice),
+    'records', (select coalesce(jsonb_agg(jsonb_build_object('id', r.id, 'to', r.country_to, 'kind', r.kind, 'issuer', r.issuer, 'reference', r.reference,
+                  'paper_on', r.paper_on, 'note', r.note, 'by', public.goods_proof_member_name(r.recorded_by_member_id), 'on', r.recorded_on,
+                  'withdrawn_by', public.goods_proof_member_name(r.withdrawn_by_member_id), 'withdrawn_on', r.withdrawn_on,
+                  'withdrawn_reason', r.withdrawn_reason) order by r.recorded_at, r.id), '[]'::jsonb)
+                  from public.goods_proof_records r where r.invoice_id = p_invoice.id));
+$fn$;
+revoke execute on function public.goods_proofs_told(public.invoices) from public, anon, authenticated;
+
+-- The invoice [p_invoice_id] of the business, or a refusal in plain words.
+create function public.goods_proof_invoice(p_workspace_id uuid, p_invoice_id uuid) returns public.invoices
+language plpgsql stable security definer set search_path = public as $fn$
+declare
+  v_invoice public.invoices;
+begin
+  select * into v_invoice from public.invoices i where i.id = p_invoice_id and i.workspace_id = p_workspace_id;
+  if v_invoice.id is null then raise exception 'unknown invoice' using errcode = 'DKB02'; end if;
+  return v_invoice;
+end
+$fn$;
+revoke execute on function public.goods_proof_invoice(uuid, uuid) from public, anon, authenticated;
+
+-- The proofs of the invoice [p_invoice_id], for who issues invoices or sees the finances.
+create function public.invoice_goods_proofs_v1(p_workspace_id uuid, p_invoice_id uuid) returns jsonb
+language plpgsql stable security definer set search_path = public as $fn$
+begin
+  perform public.command_actor(p_workspace_id,
+    case when public.has_permission(p_workspace_id, 'viewFinances') then 'viewFinances' else 'issueInvoices' end,
+    p_refusal => 'you may not read the proofs of this invoice');
+  return public.goods_proofs_told(public.goods_proof_invoice(p_workspace_id, p_invoice_id));
+end
+$fn$;
+revoke execute on function public.invoice_goods_proofs_v1(uuid, uuid) from public, anon;
+grant execute on function public.invoice_goods_proofs_v1(uuid, uuid) to authenticated;
+
+-- Records a paper for the goods the invoice [p_invoice_id] sent to [p_to] (null while there is one country only). The same paper
+-- sent twice is kept once. The invoice stays as it was issued. Answers like invoice_goods_proofs_v1.
+create function public.record_goods_proof_v1(p_workspace_id uuid, p_invoice_id uuid, p_to text, p_kind text, p_issuer text, p_reference text,
+  p_paper_on date, p_note text) returns jsonb
+language plpgsql security definer set search_path = public as $fn$
+declare
+  v_actor uuid := public.command_actor(p_workspace_id, 'issueInvoices', p_refusal => 'you may not record the proofs of an invoice');
+  v_invoice public.invoices := public.goods_proof_invoice(p_workspace_id, p_invoice_id);
+  v_ways jsonb := public.goods_proof_ways(v_invoice);
+  v_way jsonb;
+  v_issuer text := btrim(coalesce(p_issuer, ''));
+  v_reference text := btrim(coalesce(p_reference, ''));
+  v_note text := btrim(coalesce(p_note, ''));
+  v_problem text;
+begin
+  perform public.require_feature(p_workspace_id, 'invoicing');
+  if not public.goods_proofs_asked(v_invoice) then
+    raise exception 'a cancelled or fully credited invoice takes no proof' using errcode = 'DKQ25', detail = 'closed';
+  end if;
+  select w into v_way from jsonb_array_elements(v_ways) w
+   where w ->> 'to' = p_to or (p_to is null and jsonb_array_length(v_ways) = 1);
+  v_problem := case
+    when v_way is null then 'way'
+    when p_kind is null or not v_way -> 'kinds' ? p_kind then 'kind'
+    when char_length(v_issuer) not between 2 and 200 then 'issuer'
+    -- a letter of the customer has no number
+    when char_length(v_reference) > 100 or (v_reference = '' and p_kind not in ('customer_statement', 'arrival_confirmation')) then 'reference'
+    when p_paper_on is null or p_paper_on > public.workspace_today(p_workspace_id) then 'day'
+    when char_length(v_note) > 500 then 'note' end;
+  if v_problem is not null then
+    raise exception 'this paper cannot be recorded: %', v_problem using errcode = 'DKQ25', detail = v_problem;
+  end if;
+  -- two sends of one paper follow each other
+  perform pg_advisory_xact_lock(hashtextextended('goods_proof:' || p_invoice_id::text, 0));
+  insert into public.goods_proof_records (workspace_id, invoice_id, country_to, kind, issuer, reference, paper_on, note, recorded_by_member_id, recorded_on)
+  select p_workspace_id, p_invoice_id, v_way ->> 'to', p_kind, v_issuer, v_reference, p_paper_on, v_note, v_actor, public.workspace_today(p_workspace_id)
+   where not exists (select 1 from public.goods_proof_records r
+                      where r.invoice_id = p_invoice_id and r.withdrawn_on is null and r.country_to = v_way ->> 'to' and r.kind = p_kind
+                        and r.issuer = v_issuer and r.reference = v_reference and r.paper_on = p_paper_on and r.note = v_note);
+  return public.goods_proofs_told(v_invoice);
+end
+$fn$;
+revoke execute on function public.record_goods_proof_v1(uuid, uuid, text, text, text, text, date, text) from public, anon;
+grant execute on function public.record_goods_proof_v1(uuid, uuid, text, text, text, text, date, text) to authenticated;
+
+-- Withdraws the recorded paper [p_proof_id] because of [p_reason]; it stays readable and counts no more. One that is withdrawn
+-- already keeps its first reason. Answers like invoice_goods_proofs_v1.
+create function public.withdraw_goods_proof_v1(p_workspace_id uuid, p_proof_id uuid, p_reason text) returns jsonb
+language plpgsql security definer set search_path = public as $fn$
+declare
+  v_actor uuid := public.command_actor(p_workspace_id, 'issueInvoices', p_refusal => 'you may not withdraw the proofs of an invoice');
+  v_reason text := btrim(coalesce(p_reason, ''));
+  v_invoice uuid;
+begin
+  perform public.require_feature(p_workspace_id, 'invoicing');
+  if char_length(v_reason) not between 3 and 500 then
+    raise exception 'say in a few words why the paper does not count' using errcode = 'DKQ25', detail = 'reason';
+  end if;
+  update public.goods_proof_records r set withdrawn_by_member_id = v_actor, withdrawn_on = public.workspace_today(p_workspace_id), withdrawn_reason = v_reason
+   where r.id = p_proof_id and r.workspace_id = p_workspace_id and r.withdrawn_on is null;
+  select r.invoice_id into v_invoice from public.goods_proof_records r where r.id = p_proof_id and r.workspace_id = p_workspace_id;
+  if v_invoice is null then raise exception 'this paper is not recorded' using errcode = 'DKQ25', detail = 'unknown'; end if;
+  return public.goods_proofs_told(public.goods_proof_invoice(p_workspace_id, v_invoice));
+end
+$fn$;
+revoke execute on function public.withdraw_goods_proof_v1(uuid, uuid, text) from public, anon;
+grant execute on function public.withdraw_goods_proof_v1(uuid, uuid, text) to authenticated;
+
+-- The invoices of the business whose proofs lack something, the earliest day first: what "What needs you" counts and the invoicing
+-- page lists. For who issues invoices or sees the finances.
+create function public.goods_proofs_missing_v1(p_workspace_id uuid) returns jsonb
+language plpgsql stable security definer set search_path = public as $fn$
+begin
+  perform public.command_actor(p_workspace_id,
+    case when public.has_permission(p_workspace_id, 'viewFinances') then 'viewFinances' else 'issueInvoices' end,
+    p_refusal => 'you may not read the proofs of invoices');
+  return (
+    select coalesce(jsonb_agg(jsonb_build_object('invoice_id', i.id, 'number', i.number, 'customer', i.member_name, 'day', w.day, 'due', w.due)
+                              order by w.day, i.number collate "C"), '[]'::jsonb)
+      from public.invoices i
+      cross join lateral (select x ->> 'day' as day, (x ->> 'due')::boolean as due from jsonb_array_elements(public.goods_proof_ways(i)) x
+                           where jsonb_array_length(x -> 'missing') > 0 order by x ->> 'day', x ->> 'due' desc limit 1) w
+     where i.workspace_id = p_workspace_id and i.lines @> '[{"commercial": {"tax_facts": {"free_of_vat": {}}}}]'::jsonb
+       and public.goods_proofs_asked(i));
+end
+$fn$;
+revoke execute on function public.goods_proofs_missing_v1(uuid) from public, anon;
+grant execute on function public.goods_proofs_missing_v1(uuid) to authenticated;
+
+-- one figure more in the one read of "What needs you"
+select pg_temp.patch('public.workspace_waiting_v1(uuid,text[])', array[array[
+  $o$        (16, 'placeOffers', '{sessions}', '{makeReservations}')) s($o$,
+  $n$        (16, 'placeOffers', '{sessions}', '{makeReservations}'),
+        (17, 'goodsProofs', '{invoicing}', '{issueInvoices}')) s($n$], array[
+  $o$        when 'placeOffers' then$o$,
+  $n$        when 'goodsProofs' then
+          v_said := jsonb_build_object('count', jsonb_array_length(public.goods_proofs_missing_v1(p_workspace_id)));
+        when 'placeOffers' then$n$]]);
 
 select public.set_deskilo_schema_version(1486);

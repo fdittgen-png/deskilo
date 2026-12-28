@@ -1638,6 +1638,18 @@ constraint goods_home_vat_records.goods_home_vat_records_workspace_id_order_id_f
 constraint goods_home_vat_records.goods_home_vat_records_workspace_id_quote_id_fkey FOREIGN KEY (workspace_id, quote_id) REFERENCES customer_quotes(workspace_id, id) ON DELETE CASCADE
 constraint goods_home_vat_records.system_columns_order CHECK ((modified_datetime >= created_datetime))
 constraint goods_home_vat_records.system_company_present CHECK ((company_id IS NOT NULL))
+constraint goods_proof_records.goods_proof_records_check CHECK ((num_nulls(withdrawn_by_member_id, withdrawn_on, withdrawn_reason) = ANY (ARRAY[0, 3])))
+constraint goods_proof_records.goods_proof_records_country_to_check CHECK ((country_to ~ '^[A-Z]{2}$'::text))
+constraint goods_proof_records.goods_proof_records_invoice_id_fkey FOREIGN KEY (invoice_id) REFERENCES invoices(id) ON DELETE CASCADE
+constraint goods_proof_records.goods_proof_records_issuer_check CHECK (((char_length(btrim(issuer)) >= 2) AND (char_length(btrim(issuer)) <= 200)))
+constraint goods_proof_records.goods_proof_records_kind_check CHECK ((kind = ANY (ARRAY['transport'::text, 'carrier_invoice'::text, 'insurance'::text, 'payment'::text, 'authority'::text, 'warehouse'::text, 'customer_statement'::text, 'arrival_confirmation'::text, 'exit_certificate'::text, 'other_accepted'::text])))
+constraint goods_proof_records.goods_proof_records_note_check CHECK ((char_length(note) <= 500))
+constraint goods_proof_records.goods_proof_records_pkey PRIMARY KEY (id)
+constraint goods_proof_records.goods_proof_records_reference_check CHECK ((char_length(reference) <= 100))
+constraint goods_proof_records.goods_proof_records_withdrawn_reason_check CHECK (((char_length(btrim(withdrawn_reason)) >= 3) AND (char_length(btrim(withdrawn_reason)) <= 500)))
+constraint goods_proof_records.goods_proof_records_workspace_id_fkey FOREIGN KEY (workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE
+constraint goods_proof_records.system_columns_order CHECK ((modified_datetime >= created_datetime))
+constraint goods_proof_records.system_company_present CHECK ((company_id IS NOT NULL))
 constraint guest_participation_audit.guest_participation_audit_action_check CHECK ((action = ANY (ARRAY['requested'::text, 'confirmed'::text, 'declined'::text, 'cancelled'::text])))
 constraint guest_participation_audit.guest_participation_audit_participation_id_fkey FOREIGN KEY (participation_id) REFERENCES guest_participations(id) ON DELETE CASCADE
 constraint guest_participation_audit.guest_participation_audit_pkey PRIMARY KEY (id)
@@ -6414,6 +6426,7 @@ routine public.goods_abroad_facts(p_workspace_id uuid, p_subject uuid) -> jsonb 
 routine public.goods_abroad_facts_v1(p_workspace_id uuid, p_subject uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:a3b925984a9c
 routine public.goods_abroad_joined(p_dry jsonb, p_answer jsonb) -> jsonb | function | invoker | immutable | exec:service_role | body:4c2e6d79848d
 routine public.goods_abroad_missing(p_answer jsonb) -> text[] | function | invoker | immutable | exec:service_role | body:8fa3754618dc
+routine public.goods_arrival_enough(p_country text, p_on date) -> boolean | function | definer | stable | exec:service_role | body:007ccf3ba60e
 routine public.goods_copy_postal(p_copy jsonb, p_town text, p_postal text) -> text | function | invoker | immutable | exec:service_role | body:f2f78036e126
 routine public.goods_delivered(p_workspace_id uuid, p_source_kind text, p_source_id uuid) -> TABLE(line_id uuid, delivered numeric) | function | definer | stable | exec:service_role | body:55c36e50c1b4
 routine public.goods_delivery_by_piece(p_workspace_id uuid, p_item services) -> boolean | function | definer | stable | exec:service_role | body:d8252c2220a6
@@ -6436,6 +6449,15 @@ routine public.goods_home_vat_records_append_only() -> trigger | function | invo
 routine public.goods_home_vat_said(p_quote_id uuid, p_order_id uuid) -> jsonb | function | definer | stable | exec:service_role | body:fbf7008d3ed1
 routine public.goods_home_vat_told(p_record goods_home_vat_records) -> jsonb | function | definer | stable | exec:service_role | body:1a98b1532492
 routine public.goods_place_state(p_country text, p_postal text, p_on date) -> text | function | definer | stable | exec:service_role | body:404279e835ec
+routine public.goods_proof_invoice(p_workspace_id uuid, p_invoice_id uuid) -> invoices | function | definer | stable | exec:service_role | body:ab59af9b0878
+routine public.goods_proof_kinds(p_way text, p_alone boolean) -> text[] | function | invoker | immutable | exec:service_role | body:8c4e2f67f9c5
+routine public.goods_proof_member_name(p_member_id uuid) -> text | function | definer | stable | exec:service_role | body:254c98afbc02
+routine public.goods_proof_missing(p_way text, p_sender text, p_alone boolean, p_papers jsonb) -> text[] | function | invoker | immutable | exec:service_role | body:d3dd7837aa45
+routine public.goods_proof_records_append_only() -> trigger | function | invoker | volatile | exec:service_role | body:a00a71bee230
+routine public.goods_proof_ways(p_invoice invoices) -> jsonb | function | definer | stable | exec:service_role | body:54916043f209
+routine public.goods_proofs_asked(p_invoice invoices) -> boolean | function | definer | stable | exec:service_role | body:ecd0f5500b52
+routine public.goods_proofs_missing_v1(p_workspace_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:cc0b1d77a01a
+routine public.goods_proofs_told(p_invoice invoices) -> jsonb | function | definer | stable | exec:service_role | body:078139058172
 routine public.goods_rule_kept(p_answer jsonb, p_frozen jsonb) -> jsonb | function | invoker | immutable | exec:service_role | body:88e5125ded6f
 routine public.goods_sale_country(p_workspace_id uuid) -> text | function | definer | stable | exec:service_role | body:2d835ba1dc4a
 routine public.goods_sale_facts(p_workspace_id uuid, p_subject uuid, p_header jsonb, p_seller text, p_sale jsonb) -> jsonb | function | definer | stable | exec:service_role | body:1bfce3119038
@@ -6613,6 +6635,7 @@ routine public.invoice_email_state_v1(p_workspace_id uuid, p_invoice_id uuid) ->
 routine public.invoice_essentials_missing(p_workspace_id uuid, p_member_id uuid, p_parties jsonb, p_vat_totals jsonb) -> text[] | function | definer | stable | exec:service_role | body:db19905a3df3
 routine public.invoice_goods_abroad(p_draft standalone_invoice_drafts) -> jsonb | function | definer | stable | exec:service_role | body:a3523dc8da9b
 routine public.invoice_goods_home_vat_v1(p_workspace_id uuid, p_invoice_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:657ade290605
+routine public.invoice_goods_proofs_v1(p_workspace_id uuid, p_invoice_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:e3b5ea1febdb
 routine public.invoice_goods_return(p_workspace_id uuid, p_actor uuid, p_invoice_id uuid) -> integer | function | definer | volatile | exec:service_role | body:1ecee8b21e13
 routine public.invoice_goods_tracks_freeze(p_workspace_id uuid, p_invoice_id uuid) -> integer | function | definer | volatile | exec:service_role | body:d2069f0a2607
 routine public.invoice_issue_draft(p_workspace_id uuid, p_member_id uuid, p_period text, p_kind text, p_replaces uuid, p_correction_reason text) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:12b1d88976d2
@@ -7716,6 +7739,7 @@ routine public.record_einvoice_lookup_v1(p_id uuid, p_phase text, p_external_id 
 routine public.record_einvoice_outcome_v1(p_id uuid, p_generation integer, p_owner uuid, p_phase text, p_external_id text, p_detail text, p_receipt jsonb) -> jsonb | function | definer | volatile | exec:service_role | body:1b0b05630686
 routine public.record_file_deliveries_v1(p_workspace_id uuid, p_target_id text, p_issuer_site_id uuid, p_book_export_id uuid, p_documents jsonb) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:d5763f79374d
 routine public.record_goods_home_vat_v1(p_workspace_id uuid, p_kind text, p_document_id uuid, p_from text, p_to text, p_sender text, p_reason text) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:e8e3dff92aaf
+routine public.record_goods_proof_v1(p_workspace_id uuid, p_invoice_id uuid, p_to text, p_kind text, p_issuer text, p_reference text, p_paper_on date, p_note text) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:8091ad6a75ea
 routine public.record_hmrc_acceptance(p_declaration_id uuid, p_holder text, p_form_bundle text, p_processing_date text, p_charge_ref text) -> void | function | definer | volatile | exec:service_role | body:37f114405089
 routine public.record_invoice_reminder(p_invoice_id uuid) -> void | function | definer | volatile | exec:authenticated,service_role | body:383528d3ee51
 routine public.record_join_details(p_member uuid, p_shown boolean) -> jsonb | function | definer | stable | exec:service_role | body:3b14a559f2ee
@@ -9127,6 +9151,7 @@ routine public.whatsapp_shown_to(p_owner uuid, p_viewer uuid) -> boolean | funct
 routine public.who_can_access_me(p_workspace_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:4ccee3dd3413
 routine public.window_outside_working_hours(p_local_start timestamp without time zone, p_local_end timestamp without time zone, p_ws_start integer, p_ws_end integer) -> boolean | function | invoker | immutable | exec:service_role | body:1f792252b736
 routine public.withdraw_event_v1(p_workspace_id uuid, p_request_id uuid, p_event_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:52a6da5e9b84
+routine public.withdraw_goods_proof_v1(p_workspace_id uuid, p_proof_id uuid, p_reason text) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:681f3f536f9d
 routine public.withdraw_instance_delegation(p_user uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:c6fe02abd94f
 routine public.withdraw_mcp_eligibility() -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:60fa13bb036f
 routine public.withdraw_payment_claim(p_intent uuid) -> void | function | definer | volatile | exec:authenticated,service_role | body:8f747b4f3191
@@ -9185,7 +9210,7 @@ routine public.workspace_units_seed(p_workspace_id uuid) -> void | function | de
 routine public.workspace_units_seed_trigger() -> trigger | function | definer | volatile | exec:service_role | body:856d2cbe5a46
 routine public.workspace_vat_status_kept() -> trigger | function | definer | volatile | exec:service_role | body:5afbbe120c4b
 routine public.workspace_vat_tax_point(p_workspace_id uuid, p_period text) -> date | function | invoker | stable | exec:service_role | body:7eb39a74ba35
-routine public.workspace_waiting_v1(p_workspace_id uuid, p_only text[]) -> jsonb | function | invoker | stable | exec:authenticated,service_role | body:9be0a8e24bc0
+routine public.workspace_waiting_v1(p_workspace_id uuid, p_only text[]) -> jsonb | function | invoker | stable | exec:authenticated,service_role | body:c2107b9fc561
 routine public.workspaces_administrator_role() -> trigger | function | definer | volatile | exec:service_role | body:7826864bdda3
 routine public.workspaces_cash_reasons_seed() -> trigger | function | definer | volatile | exec:service_role | body:5717d0edd480
 routine public.workspaces_delegated_columns() -> trigger | function | invoker | volatile | exec:service_role | body:62d32635919b
@@ -9558,6 +9583,10 @@ trigger goods_delivery_movements.zz_system_columns_stamp CREATE TRIGGER zz_syste
 trigger goods_home_vat_records.goods_home_vat_records_append_only CREATE TRIGGER goods_home_vat_records_append_only BEFORE DELETE OR UPDATE ON public.goods_home_vat_records FOR EACH ROW EXECUTE FUNCTION goods_home_vat_records_append_only()
 trigger goods_home_vat_records.member_not_joined_recorded_by_member_id CREATE TRIGGER member_not_joined_recorded_by_member_id BEFORE INSERT OR UPDATE OF recorded_by_member_id ON public.goods_home_vat_records FOR EACH ROW EXECUTE FUNCTION member_not_joined('recorded_by_member_id')
 trigger goods_home_vat_records.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.goods_home_vat_records FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
+trigger goods_proof_records.goods_proof_records_append_only CREATE TRIGGER goods_proof_records_append_only BEFORE DELETE OR UPDATE ON public.goods_proof_records FOR EACH ROW EXECUTE FUNCTION goods_proof_records_append_only()
+trigger goods_proof_records.member_not_joined_recorded_by_member_id CREATE TRIGGER member_not_joined_recorded_by_member_id BEFORE INSERT OR UPDATE OF recorded_by_member_id ON public.goods_proof_records FOR EACH ROW EXECUTE FUNCTION member_not_joined('recorded_by_member_id')
+trigger goods_proof_records.member_not_joined_withdrawn_by_member_id CREATE TRIGGER member_not_joined_withdrawn_by_member_id BEFORE INSERT OR UPDATE OF withdrawn_by_member_id ON public.goods_proof_records FOR EACH ROW EXECUTE FUNCTION member_not_joined('withdrawn_by_member_id')
+trigger goods_proof_records.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.goods_proof_records FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger guest_participation_audit.guest_participation_audit_append_only CREATE TRIGGER guest_participation_audit_append_only BEFORE DELETE OR UPDATE ON public.guest_participation_audit FOR EACH ROW EXECUTE FUNCTION guest_participation_audit_append_only()
 trigger guest_participation_audit.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.guest_participation_audit FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger guest_participations.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.guest_participations FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
