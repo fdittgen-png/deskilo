@@ -22,4 +22,4 @@ values
   ('GB', 'export_fiscal', 'register_required', 'The Value Added Tax Regulations 1995 (no British rule asks for a certified till; the case is one the business declares)', 'SI 1995/2518', date '2013-01-01', null, 'none: no adapter signs, certifies or exports a fiscal record', 'unavailable', 'A fiscal register obligation applies in this case and no fiscal adapter exists: nothing is numbered and no tender is taken.', false)
 on conflict (country_code, operation, regime) do nothing;
 
-select public.set_deskilo_schema_version(1481);
+select public.set_deskilo_schema_version(1482);
