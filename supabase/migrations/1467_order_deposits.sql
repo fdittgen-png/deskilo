@@ -862,4 +862,4 @@ select pg_temp.patch('public.unmatch_bank_line_in_v1(uuid,text,uuid)', array[arr
   $b$  perform public.order_payment_hold((select l.payment_ledger_id from public.bank_statement_lines l where l.id = p_line_id));
   select * into v_line from public.bank_statement_lines where id = p_line_id for update;$b$]]);
 
-select public.set_deskilo_schema_version(1466);
+select public.set_deskilo_schema_version(1467);

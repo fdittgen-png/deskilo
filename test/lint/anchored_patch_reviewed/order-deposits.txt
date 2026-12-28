@@ -1,4 +1,4 @@
 # quote_deposit_split keeps its name and answer and now calls quote_deposit_split_left, which carries the whole body of its function
 # snapshot (the patch of 1461 about charges with goods in it) and takes off what the standing deposits took. With nothing taken the
 # two give the same split: pgTAP 1404 and 1461 run it, 927 runs it with deposits.
-quote_deposit_split@1466
+quote_deposit_split@1467
