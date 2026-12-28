@@ -410,5 +410,63 @@
         "type": "int"
       }
     }
+  },
+  "libraryNewerVersion": "Version {version} is there, you use version {used}",
+  "@libraryNewerVersion": {
+    "description": "The library of configurations: NewerVersion",
+    "placeholders": {
+      "version": {
+        "type": "String"
+      },
+      "used": {
+        "type": "String"
+      }
+    }
+  },
+  "libraryNewerVersionOpen": "See what is new",
+  "@libraryNewerVersionOpen": {
+    "description": "The library of configurations: NewerVersionOpen"
+  },
+  "libraryComesAgain": "Renamed or removed here: {names}. Tick this part and it arrives again, beside what you have.",
+  "@libraryComesAgain": {
+    "description": "The library of configurations: ComesAgain",
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "libraryShareBusinesses": "Linked businesses",
+  "@libraryShareBusinesses": {
+    "description": "The library of configurations: ShareBusinesses"
+  },
+  "libraryShareBusinessesHint": "Whoever configures the other business can read it, for as long as the link stands.",
+  "@libraryShareBusinessesHint": {
+    "description": "The library of configurations: ShareBusinessesHint"
+  },
+  "libraryShareWithBusiness": "Share with this business",
+  "@libraryShareWithBusiness": {
+    "description": "The library of configurations: ShareWithBusiness"
+  },
+  "libraryShareLinkEnded": "The link has ended: it can no longer read this",
+  "@libraryShareLinkEnded": {
+    "description": "The library of configurations: ShareLinkEnded"
+  },
+  "libraryShareOrganisation": "All houses of {name}",
+  "@libraryShareOrganisation": {
+    "description": "The library of configurations: ShareOrganisation",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "libraryShareOrganisationHint": "Whoever configures one of the houses can read it, for as long as that house is in the organisation.",
+  "@libraryShareOrganisationHint": {
+    "description": "The library of configurations: ShareOrganisationHint"
+  },
+  "libraryShareOrganisationEnded": "This business has left the organisation: its houses can no longer read this",
+  "@libraryShareOrganisationEnded": {
+    "description": "The library of configurations: ShareOrganisationEnded"
   }
 }

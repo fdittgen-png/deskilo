@@ -17,6 +17,7 @@ import 'demo_feature_gate.dart';
 import 'demo_ready_templates.g.dart';
 import 'demo_workspace_domain.dart';
 import 'fake_workspace_state.dart';
+import 'template_search_repository.dart';
 
 mixin FakeWorkspaceTemplates on FakeWorkspaceState
     implements TemplateRepository {
@@ -378,3 +379,115 @@ TemplateInspection inspectionOfStored(WorkspaceTemplate t, StoredConfiguration r
     ),
   );
 }
+
+/// Whom configurations are shared with in the Demo: one linked business and one organisation to choose, and one
+/// configuration that has a newer version than the one the business used.
+class FakeTemplateSharing implements TemplateSharingRepository {
+  FakeTemplateSharing({
+    required this.source,
+    this.applied = _nothing,
+    this.require = _allowed,
+    this.usedBefore = const {},
+    List<TemplateShareTarget> linked = const [],
+    this.organisation,
+  }) : linked = [...linked];
+
+  static Iterable<String> _nothing(String workspaceId) => const [];
+  static void _allowed(String templateId) {}
+
+  /// The configurations there are.
+  final List<WorkspaceTemplate> Function() source;
+
+  /// The configurations a business applied since the start.
+  final Iterable<String> Function(String workspaceId) applied;
+
+  /// Refuses where the library is switched off, as the server does.
+  final void Function(String templateId) require;
+
+  /// The version of a configuration that was in use before, by its id.
+  final Map<String, int> usedBefore;
+
+  /// The businesses with a standing link; one taken out has ended its link.
+  final List<TemplateShareTarget> linked;
+  final TemplateShareTarget? organisation;
+
+  /// What was given, by configuration.
+  final Map<String, List<({TemplateShareTarget target, bool organisation})>> given = {};
+
+  /// What the next read fails with, for a test of the failure.
+  Exception? failure;
+
+  @override
+  Future<List<NewerTemplateVersion>> newerVersions(String workspaceId) async {
+    if (failure case final error?) throw error;
+    final since = applied(workspaceId).toSet();
+    return [
+      for (final t in source())
+        if (usedBefore[t.id] case final used? when used < t.templateVersion && !since.contains(t.id))
+          NewerTemplateVersion(templateId: t.id, name: t.name, used: used, version: t.templateVersion),
+    ];
+  }
+
+  @override
+  Future<TemplateAudiences> audiences(String templateId) async {
+    if (failure case final error?) throw error;
+    final here = given[templateId] ?? const [];
+    bool has(TemplateShareTarget target) => here.any((g) => g.target.id == target.id);
+    return TemplateAudiences(
+      given: [
+        for (final g in here)
+          TemplateAudience(
+            id: 'given-${g.target.id}',
+            organisation: g.organisation,
+            name: g.target.name,
+            holds: g.organisation || linked.any((l) => l.id == g.target.id),
+          ),
+      ],
+      businesses: [for (final l in linked) if (!has(l)) l],
+      organisation: organisation == null || has(organisation!) ? null : organisation,
+    );
+  }
+
+  @override
+  Future<void> shareWithBusiness(String templateId, String workspaceId) async {
+    require(templateId);
+    final target = linked.where((l) => l.id == workspaceId).firstOrNull;
+    if (target == null) throw StateError('unknown business');
+    (given[templateId] ??= []).add((target: target, organisation: false));
+  }
+
+  @override
+  Future<void> shareWithOrganisation(String templateId, String organisationId) async {
+    require(templateId);
+    final target = organisation;
+    if (target == null || target.id != organisationId) throw StateError('unknown organisation');
+    (given[templateId] ??= []).add((target: target, organisation: true));
+  }
+
+  @override
+  Future<void> withdraw(String templateId, String audienceId) async =>
+      given[templateId]?.removeWhere((g) => 'given-${g.target.id}' == audienceId);
+}
+
+/// The search of the Demo, over the configurations [state] holds and nothing else.
+FakeTemplateSearchRepository demoTemplateSearch(FakeWorkspaceState state) =>
+    FakeTemplateSearchRepository(source: () => state.templates);
+
+/// The sharing of the Demo over what [state] holds: the small space was used before in its first version, a coffee
+/// roaster is linked, and the business has a second house.
+FakeTemplateSharing demoTemplateSharing(FakeWorkspaceState state) => FakeTemplateSharing(
+  source: () => state.templates,
+  applied: (workspaceId) => [
+    for (final a in state.appliedTemplates)
+      if (a.workspaceId == workspaceId) a.templateId,
+  ],
+  require: (templateId) => demoRequireFeature(
+    state,
+    WorkspaceFeature.workspaceLibrary,
+    workspaceId: state.templates.where((t) => t.id == templateId).firstOrNull?.ownerWorkspaceId,
+    ownerOnly: true,
+  ),
+  usedBefore: const {'tpl-tiny': 1},
+  linked: const [(id: 'demo-linked-roaster', name: 'Rösterei Nord')],
+  organisation: (id: 'demo-organisation', name: 'Atelier & Co'),
+);

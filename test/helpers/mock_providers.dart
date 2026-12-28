@@ -43,6 +43,7 @@ import 'package:deskilo/core/demo/data/demo_sessions.dart';
 import 'package:deskilo/core/demo/data/device_prefs.dart' show InMemoryMainActivityFirstStore;
 import 'package:deskilo/core/demo/data/fake_organisation_repository.dart';
 import 'package:deskilo/core/demo/data/fake_party_links.dart';
+import 'package:deskilo/core/demo/data/fake_workspace_templates.dart';
 import 'package:deskilo/core/demo/data/finance_kpi_repository.dart'
     show DemoRecordedPaymentsRepository;
 import 'package:deskilo/core/demo/data/guest_participation_repository.dart';
@@ -414,6 +415,7 @@ List<Override> standardTestOverrides({
   FakeInstanceRepository? instance,
   FakeLocalSetupRepository? localSetup,
   FakeTemplateSearchRepository? templateSearch,
+  FakeTemplateSharing? templateSharing,
   FakeIdentityBindingRepository? identityBinding,
   FakeSecondFactorRepository? secondFactor,
   AuthRepository? auth,
@@ -704,6 +706,8 @@ List<Override> standardTestOverrides({
     localSetupRepositoryProvider.overrideWithValue(localSetup ?? FakeLocalSetupRepository()),
     templateSearchRepositoryProvider.overrideWithValue(templateSearch ??
         FakeTemplateSearchRepository(source: () => workspaceRepo is FakeWorkspaceRepository ? workspaceRepo.templates : const [])),
+    templateSharingRepositoryProvider.overrideWithValue(templateSharing ??
+        FakeTemplateSharing(source: () => workspaceRepo is FakeWorkspaceRepository ? workspaceRepo.templates : const [])),
     secondFactorRepositoryProvider
         .overrideWithValue(secondFactor ?? FakeSecondFactorRepository()),
     workspaceRepositoryProvider.overrideWithValue(workspaceRepo),

@@ -33590,6 +33590,11 @@ class AppLocalizationsEs extends AppLocalizations {
   String get libraryCarriesSettings => 'con sus ajustes';
 
   @override
+  String libraryComesAgain(String names) {
+    return 'Renombrado o quitado aquí: $names. Si marca esta parte, llega de nuevo, junto a lo que ya tiene.';
+  }
+
+  @override
   String libraryConfirmSensitive(String groups) {
     return 'Esto cambia: $groups. ¿Aplicar?';
   }
@@ -33707,6 +33712,14 @@ class AppLocalizationsEs extends AppLocalizations {
   String get libraryNeverSites => 'Las sedes y sus direcciones';
 
   @override
+  String libraryNewerVersion(String version, String used) {
+    return 'Ya está la versión $version; usted usa la versión $used';
+  }
+
+  @override
+  String get libraryNewerVersionOpen => 'Ver las novedades';
+
+  @override
   String get libraryNoFloorPlan => 'Sin plano';
 
   @override
@@ -33798,6 +33811,13 @@ class AppLocalizationsEs extends AppLocalizations {
   String get libraryShareAdd => 'Invitar';
 
   @override
+  String get libraryShareBusinesses => 'Empresas vinculadas';
+
+  @override
+  String get libraryShareBusinessesHint =>
+      'Pueden leerla quienes configuran la otra empresa, mientras exista el vínculo.';
+
+  @override
   String get libraryShareEmail => 'Dirección de e-mail';
 
   @override
@@ -33805,12 +33825,32 @@ class AppLocalizationsEs extends AppLocalizations {
       'Invite por e-mail. La invitación funciona en cuanto esa dirección inicia sesión; no se revela si ya tiene cuenta.';
 
   @override
+  String get libraryShareLinkEnded =>
+      'El vínculo ha terminado: ya no puede leer esto';
+
+  @override
   String get libraryShareNobody => 'Nadie invitado todavía.';
+
+  @override
+  String libraryShareOrganisation(String name) {
+    return 'Todas las casas de $name';
+  }
+
+  @override
+  String get libraryShareOrganisationEnded =>
+      'Esta empresa ha dejado la organización: sus casas ya no pueden leer esto';
+
+  @override
+  String get libraryShareOrganisationHint =>
+      'Pueden leerla quienes configuran una de las casas, mientras esa casa esté en la organización.';
 
   @override
   String libraryShareTitle(String name) {
     return 'Compartir « $name »';
   }
+
+  @override
+  String get libraryShareWithBusiness => 'Compartir con esta empresa';
 
   @override
   String get libraryStartFrom => 'Partir de la biblioteca';

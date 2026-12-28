@@ -128,5 +128,15 @@
   "templatePlanPictureLabel": "Plan von {name}: {contents}",
   "onboardingShowAllPlans": "{count, plural, one{Alle Pläne anzeigen (1)} other{Alle Pläne anzeigen ({count})}}",
   "onboardingPlansLoading": "Pläne werden geladen…",
-  "templateResultCount": "{count, plural, =0{Keine Vorlage angezeigt} one{1 Vorlage angezeigt} other{{count} Vorlagen angezeigt}}"
+  "templateResultCount": "{count, plural, =0{Keine Vorlage angezeigt} one{1 Vorlage angezeigt} other{{count} Vorlagen angezeigt}}",
+  "libraryNewerVersion": "Version {version} ist da, Sie verwenden Version {used}",
+  "libraryNewerVersionOpen": "Neuerungen ansehen",
+  "libraryComesAgain": "Hier umbenannt oder entfernt: {names}. Wenn Sie diesen Teil ankreuzen, kommt es noch einmal hinzu, neben dem, was Sie haben.",
+  "libraryShareBusinesses": "Verknüpfte Unternehmen",
+  "libraryShareBusinessesHint": "Lesen kann es, wer das andere Unternehmen einrichtet, solange die Verknüpfung besteht.",
+  "libraryShareWithBusiness": "Mit diesem Unternehmen teilen",
+  "libraryShareLinkEnded": "Die Verknüpfung ist beendet: Es kann dies nicht mehr lesen",
+  "libraryShareOrganisation": "Alle Häuser von {name}",
+  "libraryShareOrganisationHint": "Lesen kann es, wer eines der Häuser einrichtet, solange das Haus zur Organisation gehört.",
+  "libraryShareOrganisationEnded": "Dieses Unternehmen hat die Organisation verlassen: Ihre Häuser können dies nicht mehr lesen"
 }

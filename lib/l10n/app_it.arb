@@ -17973,6 +17973,7 @@
   "libraryAppliedChanges": "{count, plural, one{1 modifica applicata.} other{{count} modifiche applicate.}}",
   "libraryApplyChanges": "{count, plural, =0{Niente selezionato} one{Applica 1 modifica} other{Applica {count} modifiche}}",
   "libraryCarriesSettings": "con le sue impostazioni",
+  "libraryComesAgain": "Rinominato o rimosso qui: {names}. Se seleziona questa parte, arriva di nuovo, accanto a ciò che ha già.",
   "libraryConfirmSensitive": "Questo modifica: {groups}. Applicare?",
   "libraryCounts": "{levels, plural, one{1 piano} other{{levels} piani}}, {desks, plural, one{1 scrivania} other{{desks} scrivanie}}, {seats, plural, one{1 posto} other{{seats} posti}}",
   "@libraryCounts": {
@@ -18029,6 +18030,8 @@
   "libraryNeverPayment": "Dati bancari",
   "libraryNeverPublished": "Mai pubblicato",
   "libraryNeverSites": "Le sedi e i loro indirizzi",
+  "libraryNewerVersion": "È disponibile la versione {version}, lei usa la versione {used}",
+  "libraryNewerVersionOpen": "Vedi le novità",
   "libraryNoFloorPlan": "Senza pianta",
   "libraryNotSupported": "Questo modello non può essere applicato qui.",
   "libraryNothingToApply": "Tutto ciò che porta questo modello è già qui.",
@@ -18073,9 +18076,15 @@
   "librarySearchUnavailable": "Non è stato possibile verificare le impostazioni dei modelli, quindi nessuno è mostrato come corrispondente. Riprovi.",
   "libraryShare": "Condividi…",
   "libraryShareAdd": "Invita",
+  "libraryShareBusinesses": "Aziende collegate",
+  "libraryShareBusinessesHint": "Può leggerla chi configura l’altra azienda, finché esiste il collegamento.",
   "libraryShareEmail": "Indirizzo e-mail",
   "libraryShareHint": "Inviti via e-mail. L'invito funziona non appena quell'indirizzo accede — non viene rivelato se esiste già un account.",
+  "libraryShareLinkEnded": "Il collegamento è terminato: non può più leggere questo",
   "libraryShareNobody": "Nessuno invitato per ora.",
+  "libraryShareOrganisation": "Tutte le sedi di {name}",
+  "libraryShareOrganisationEnded": "Questa azienda ha lasciato l’organizzazione: le sue sedi non possono più leggere questo",
+  "libraryShareOrganisationHint": "Può leggerla chi configura una delle sedi, finché quella sede fa parte dell’organizzazione.",
   "libraryShareTitle": "Condividi « {name} »",
   "@libraryShareTitle": {
     "placeholders": {
@@ -18084,6 +18093,7 @@
       }
     }
   },
+  "libraryShareWithBusiness": "Condividi con questa azienda",
   "libraryStartFrom": "Partire dalla biblioteca",
   "libraryStateAttention": "Richiede attenzione",
   "libraryStateChange": "Cambia ciò che ha",

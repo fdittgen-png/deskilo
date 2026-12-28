@@ -16,7 +16,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/guarded.dart';
-import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/kit/page_bar.dart';
 import '../../../../core/ui/kit/row_menu.dart';
 import '../../../../core/ui/open_modal.dart';
@@ -24,8 +23,8 @@ import '../../domain/template_inspection.dart';
 import '../../domain/workspace_template.dart';
 import '../../providers/workspace_providers.dart';
 import '../template_words.dart';
+import '../widgets/newer_version_notice.dart';
 import '../widgets/save_template_sheet.dart';
-import '../widgets/template_apply_sheet.dart';
 import '../widgets/template_gallery.dart';
 import '../widgets/template_share_sheet.dart';
 import '../widgets/template_widen_dialog.dart';
@@ -61,15 +60,18 @@ class WorkspaceLibraryScreen extends ConsumerWidget {
         padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md)
             .add(const EdgeInsets.only(top: AppSpacing.md)),
         // #1280 S1 — the shared gallery: lazy, searchable, tag-filtered.
-        child: TemplateGallery(
+        child: Column(children: [
+          const NewerVersionsUnread(),
+          Expanded(child: TemplateGallery(
           sections: [
             TemplateGallerySection(
               title: l10n.libraryStartFrom,
               templates: library,
+              noteFor: (t) => NewerVersionNotice(template: t),
               trailingFor: (t) => canPublish && workspace != null
                   ? TextButton(
                       key: ValueKey('library-apply-${t.key}'),
-                      onPressed: () => _apply(context, ref, workspace.id, t),
+                      onPressed: () => NewerVersionNotice.openPreview(context, ref, workspace.id, t),
                       child: Text(l10n.libraryPreviewChanges),
                     )
                   : null,
@@ -77,6 +79,7 @@ class WorkspaceLibraryScreen extends ConsumerWidget {
             TemplateGallerySection(
               title: l10n.libraryYours,
               templates: mine,
+              noteFor: (t) => NewerVersionNotice(template: t),
               trailingFor: (t) => canPublish
                   ? RowMenu(
                       keyPrefix: 'library-menu-${t.key}',
@@ -103,20 +106,10 @@ class WorkspaceLibraryScreen extends ConsumerWidget {
                   : null,
             ),
           ],
-        ),
+          )),
+        ]),
       ),
     );
-  }
-
-  /// #1280 S2 — the preview sheet decides what is applied; this only
-  /// announces the result.
-  Future<void> _apply(BuildContext context, WidgetRef ref, String workspaceId,
-      WorkspaceTemplate t) async {
-    final l10n = context.l10n;
-    final count = await showTemplateApplySheet(context, ref, workspaceId, t);
-    if (count == null || !context.mounted) return;
-    AppSnack.success(
-        context, l10n.libraryAppliedChanges(count));
   }
 
   Future<void> _menu(BuildContext context, WidgetRef ref,

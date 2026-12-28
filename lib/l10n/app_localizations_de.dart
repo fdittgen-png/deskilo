@@ -33714,6 +33714,11 @@ class AppLocalizationsDe extends AppLocalizations {
   String get libraryCarriesSettings => 'mit ihren Einstellungen';
 
   @override
+  String libraryComesAgain(String names) {
+    return 'Hier umbenannt oder entfernt: $names. Wenn Sie diesen Teil ankreuzen, kommt es noch einmal hinzu, neben dem, was Sie haben.';
+  }
+
+  @override
   String libraryConfirmSensitive(String groups) {
     return 'Das ändert: $groups. Anwenden?';
   }
@@ -33832,6 +33837,14 @@ class AppLocalizationsDe extends AppLocalizations {
   String get libraryNeverSites => 'Standorte und ihre Adressen';
 
   @override
+  String libraryNewerVersion(String version, String used) {
+    return 'Version $version ist da, Sie verwenden Version $used';
+  }
+
+  @override
+  String get libraryNewerVersionOpen => 'Neuerungen ansehen';
+
+  @override
   String get libraryNoFloorPlan => 'Ohne Raumplan';
 
   @override
@@ -33924,6 +33937,13 @@ class AppLocalizationsDe extends AppLocalizations {
   String get libraryShareAdd => 'Einladen';
 
   @override
+  String get libraryShareBusinesses => 'Verknüpfte Unternehmen';
+
+  @override
+  String get libraryShareBusinessesHint =>
+      'Lesen kann es, wer das andere Unternehmen einrichtet, solange die Verknüpfung besteht.';
+
+  @override
   String get libraryShareEmail => 'E-Mail-Adresse';
 
   @override
@@ -33931,12 +33951,32 @@ class AppLocalizationsDe extends AppLocalizations {
       'Per E-Mail einladen. Die Einladung wirkt, sobald sich diese Adresse anmeldet — ob dort schon ein Konto besteht, wird nicht verraten.';
 
   @override
+  String get libraryShareLinkEnded =>
+      'Die Verknüpfung ist beendet: Es kann dies nicht mehr lesen';
+
+  @override
   String get libraryShareNobody => 'Noch niemand eingeladen.';
+
+  @override
+  String libraryShareOrganisation(String name) {
+    return 'Alle Häuser von $name';
+  }
+
+  @override
+  String get libraryShareOrganisationEnded =>
+      'Dieses Unternehmen hat die Organisation verlassen: Ihre Häuser können dies nicht mehr lesen';
+
+  @override
+  String get libraryShareOrganisationHint =>
+      'Lesen kann es, wer eines der Häuser einrichtet, solange das Haus zur Organisation gehört.';
 
   @override
   String libraryShareTitle(String name) {
     return '„$name“ teilen';
   }
+
+  @override
+  String get libraryShareWithBusiness => 'Mit diesem Unternehmen teilen';
 
   @override
   String get libraryStartFrom => 'Aus der Bibliothek beginnen';

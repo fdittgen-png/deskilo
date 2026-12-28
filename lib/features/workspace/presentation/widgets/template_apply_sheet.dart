@@ -203,6 +203,7 @@ class _TemplateApplySheetState extends ConsumerState<TemplateApplySheet> {
       notes: [
         for (final n in g.notes)
           if (!whole || n.reason != TemplateRowReason.unknown) configurationRowSentence(l10n, n),
+        if (g.comesAgain.isNotEmpty) l10n.libraryComesAgain(g.comesAgain.join(', ')),
       ],
       enabled: g.selectable && !_busy,
       value: g.selectable ? selected.contains(g.wire) : null,

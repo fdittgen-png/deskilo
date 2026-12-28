@@ -17973,6 +17973,7 @@
   "libraryAppliedChanges": "{count, plural, one{{count} changement appliqué.} other{{count} changements appliqués.}}",
   "libraryApplyChanges": "{count, plural, =0{Rien de sélectionné} one{Appliquer 1 changement} other{Appliquer {count} changements}}",
   "libraryCarriesSettings": "avec ses réglages",
+  "libraryComesAgain": "Renommé ou retiré ici : {names}. Si vous cochez cette partie, cela arrive à nouveau, à côté de ce que vous avez.",
   "libraryConfirmSensitive": "Cela modifie : {groups}. Appliquer ?",
   "libraryCounts": "{levels, plural, one{{levels} étage} other{{levels} étages}}, {desks, plural, one{{desks} table} other{{desks} tables}}, {seats, plural, one{{seats} place} other{{seats} places}}",
   "@libraryCounts": {
@@ -18029,6 +18030,8 @@
   "libraryNeverPayment": "Coordonnées bancaires",
   "libraryNeverPublished": "Jamais publié",
   "libraryNeverSites": "Les sites et leurs adresses",
+  "libraryNewerVersion": "La version {version} est disponible, vous utilisez la version {used}",
+  "libraryNewerVersionOpen": "Voir les nouveautés",
   "libraryNoFloorPlan": "Sans plan",
   "libraryNotSupported": "Ce modèle ne peut pas être appliqué ici.",
   "libraryNothingToApply": "Tout ce que porte ce modèle est déjà là.",
@@ -18073,9 +18076,15 @@
   "librarySearchUnavailable": "Les réglages des modèles n'ont pas pu être vérifiés : aucun n'est donc affiché comme correspondant. Réessayez.",
   "libraryShare": "Partager…",
   "libraryShareAdd": "Inviter",
+  "libraryShareBusinesses": "Entreprises liées",
+  "libraryShareBusinessesHint": "Les personnes qui configurent l’autre entreprise peuvent la lire, tant que le lien existe.",
   "libraryShareEmail": "Adresse e-mail",
   "libraryShareHint": "Invitez par e-mail. L'invitation fonctionne dès que cette adresse se connecte — rien n'est révélé sur l'existence d'un compte.",
+  "libraryShareLinkEnded": "Le lien a pris fin : elle ne peut plus lire ceci",
   "libraryShareNobody": "Personne n'est invité pour l'instant.",
+  "libraryShareOrganisation": "Toutes les maisons de {name}",
+  "libraryShareOrganisationEnded": "Cette entreprise a quitté l’organisation : ses maisons ne peuvent plus lire ceci",
+  "libraryShareOrganisationHint": "Les personnes qui configurent une des maisons peuvent la lire, tant que cette maison fait partie de l’organisation.",
   "libraryShareTitle": "Partager « {name} »",
   "@libraryShareTitle": {
     "placeholders": {
@@ -18084,6 +18093,7 @@
       }
     }
   },
+  "libraryShareWithBusiness": "Partager avec cette entreprise",
   "libraryStartFrom": "Partir de la bibliothèque",
   "libraryStateAttention": "À examiner",
   "libraryStateChange": "Modifie l'existant",
