@@ -416,22 +416,12 @@
   "@otherServerNotDone": {
     "description": "a step with a connection failed for an unknown reason"
   },
-  "attentionOtherServerAgree": "{business}: agree to the connection",
+  "attentionOtherServerAgree": "Agree to a connection with a business on another server",
   "@attentionOtherServerAgree": {
-    "description": "a connection with a business on another server waits for this side",
-    "placeholders": {
-      "business": {
-        "type": "String"
-      }
-    }
+    "description": "a connection with a business on another server waits for this side"
   },
-  "attentionOtherServerMessage": "{business}: a message did not arrive",
+  "attentionOtherServerMessage": "A message to a business on another server did not arrive",
   "@attentionOtherServerMessage": {
-    "description": "a message to a business on another server did not arrive",
-    "placeholders": {
-      "business": {
-        "type": "String"
-      }
-    }
+    "description": "a message to a business on another server did not arrive"
   }
 }

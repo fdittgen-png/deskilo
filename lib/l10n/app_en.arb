@@ -3269,23 +3269,13 @@
       }
     }
   },
-  "attentionOtherServerAgree": "{business}: agree to the connection",
+  "attentionOtherServerAgree": "Agree to a connection with a business on another server",
   "@attentionOtherServerAgree": {
-    "description": "a connection with a business on another server waits for this side",
-    "placeholders": {
-      "business": {
-        "type": "String"
-      }
-    }
+    "description": "a connection with a business on another server waits for this side"
   },
-  "attentionOtherServerMessage": "{business}: a message did not arrive",
+  "attentionOtherServerMessage": "A message to a business on another server did not arrive",
   "@attentionOtherServerMessage": {
-    "description": "a message to a business on another server did not arrive",
-    "placeholders": {
-      "business": {
-        "type": "String"
-      }
-    }
+    "description": "a message to a business on another server did not arrive"
   },
   "attentionPayMyDocuments": "{count, plural, one{Pay 1 document of yours} other{Pay {count} documents of yours}}",
   "@attentionPayMyDocuments": {
@@ -67272,6 +67262,24 @@
       }
     }
   },
+  "recordJoinKindRemoteInvitations": "{n, plural, one{the open invitation to a business on another server} other{{n} open invitations to businesses on other servers}}",
+  "@recordJoinKindRemoteInvitations": {
+    "description": "part of the list of what moves when two records are joined",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "recordJoinKindRemoteLinks": "{n, plural, one{the connection with a business on another server} other{{n} connections with businesses on other servers}}",
+  "@recordJoinKindRemoteLinks": {
+    "description": "part of the list of what moves when two records are joined",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
   "recordJoinKindSubscriptions": "{n, plural, one{1 subscription} other{{n} subscriptions}}",
   "@recordJoinKindSubscriptions": {
     "description": "how many of the kind subscriptions move with a joining, a part of the sentence recordJoinMoves",
@@ -67370,6 +67378,10 @@
   "recordJoinReasonBothBooked": "Both are booked in the same class. Cancel one of the two bookings.",
   "@recordJoinReasonBothBooked": {
     "description": "why two records cannot be joined and what can be done: the reason the server names both_booked"
+  },
+  "recordJoinReasonBothConnected": "Both have a connection with a business on another server, or an open invitation to one. End the connection or withdraw the invitation on one of the two first.",
+  "@recordJoinReasonBothConnected": {
+    "description": "why two records cannot be joined and what can be done: the reason the server names both_connected"
   },
   "recordJoinReasonBothLinked": "Both are linked to a business in DesKilo. End one of the two links first.",
   "@recordJoinReasonBothLinked": {
@@ -67497,7 +67509,7 @@
   "@recordJoinTitle": {
     "description": "title of the page that shows two records side by side before they are joined"
   },
-  "recordJoinUsed": "{table, select, session_entitlements{a pass} session_bookings{a class booking} session_enrolments{a course} session_subscriptions{a subscription} reservations{a booked place} standalone_invoice_drafts{an invoice draft} customer_quotes{a quote} customer_orders{an order} customer_contacts{a contact person} customer_addresses{an address} customer_item_codes{an item code} other{something else}}",
+  "recordJoinUsed": "{table, select, session_entitlements{a pass} session_bookings{a class booking} session_enrolments{a course} session_subscriptions{a subscription} reservations{a booked place} standalone_invoice_drafts{an invoice draft} customer_quotes{a quote} customer_orders{an order} customer_contacts{a contact person} customer_addresses{an address} customer_item_codes{an item code} remote_business_links{a connection with another server} remote_link_invitations{an invitation to another server} other{something else}}",
   "@recordJoinUsed": {
     "description": "a thing that was used or changed since it moved, as part of a list; table is the server's name of it",
     "placeholders": {

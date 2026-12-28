@@ -2484,14 +2484,12 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String attentionOtherServerAgree(String business) {
-    return '$business : donner votre accord à la connexion';
-  }
+  String get attentionOtherServerAgree =>
+      'Donner votre accord à la connexion avec une entreprise sur un autre serveur';
 
   @override
-  String attentionOtherServerMessage(String business) {
-    return '$business : un message n’est pas arrivé';
-  }
+  String get attentionOtherServerMessage =>
+      'Un message à une entreprise sur un autre serveur n’est pas arrivé';
 
   @override
   String attentionPayMyDocuments(int count) {
@@ -51019,6 +51017,28 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String recordJoinKindRemoteInvitations(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n invitations ouvertes à des entreprises sur d’autres serveurs',
+      one: 'l’invitation ouverte à une entreprise sur un autre serveur',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String recordJoinKindRemoteLinks(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n connexions avec des entreprises sur d’autres serveurs',
+      one: 'la connexion avec une entreprise sur un autre serveur',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String recordJoinKindSubscriptions(int n) {
     String _temp0 = intl.Intl.pluralLogic(
       n,
@@ -51102,6 +51122,10 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get recordJoinReasonBothBooked =>
       'Les deux sont inscrites au même cours. Annulez l’une des deux réservations.';
+
+  @override
+  String get recordJoinReasonBothConnected =>
+      'Les deux ont une connexion avec une entreprise sur un autre serveur, ou une invitation ouverte. Mettez d’abord fin à la connexion ou retirez l’invitation sur l’une des deux.';
 
   @override
   String get recordJoinReasonBothLinked =>
@@ -51232,6 +51256,8 @@ class AppLocalizationsFr extends AppLocalizations {
       'customer_contacts': 'un contact',
       'customer_addresses': 'une adresse',
       'customer_item_codes': 'un code article',
+      'remote_business_links': 'une connexion avec un autre serveur',
+      'remote_link_invitations': 'une invitation à un autre serveur',
       'other': 'un autre élément',
     });
     return '$_temp0';

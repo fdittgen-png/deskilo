@@ -81,6 +81,7 @@ import 'package:deskilo/core/demo/seed/demo_lease_seed.dart';
 import 'package:deskilo/core/demo/seed/demo_organisation_seed.dart';
 import 'package:deskilo/core/demo/seed/demo_purchase_order_seed.dart';
 import 'package:deskilo/core/demo/seed/demo_purchase_seed.dart';
+import 'package:deskilo/core/demo/seed/demo_remote_link_seed.dart';
 import 'package:deskilo/core/demo/seed/demo_room_seed.dart';
 import 'package:deskilo/core/demo/seed/demo_session_facts.dart' show demoStudioDaliaMemberId;
 import 'package:deskilo/core/demo/seed/demo_session_seed.dart' show DemoAppointments, demoHireRules, demoPractitionerEngagements, demoSessionProducts, demoStudioHire, demoStudioZone, demoTreatmentRoomId;
@@ -108,6 +109,7 @@ import 'package:deskilo/features/money/domain/lease_commitment.dart';
 import 'package:deskilo/features/money/domain/payment_term_profile.dart' show PaymentTermProfileDraft;
 import 'package:deskilo/features/money/domain/purchase.dart';
 import 'package:deskilo/features/money/domain/purchase_order.dart';
+import 'package:deskilo/features/money/domain/remote_link.dart';
 import 'package:deskilo/features/money/domain/service_fulfilment.dart';
 import 'package:deskilo/features/money/domain/service_item.dart' show ServiceItemKind;
 import 'package:deskilo/features/money/domain/service_session_facts.dart';
@@ -2406,6 +2408,23 @@ final Map<WorkspaceFeature, _Scenario> _scenarios = {
           done.reference.startsWith('ORD-') &&
           after.status == OrderStatus.confirmed &&
           after.current?.totals != null;
+    },
+  ),
+  // The cleaning company is on another server and has opened the invitation; her yes makes the connection active, and the
+  // coffee roaster there is connected already.
+  WorkspaceFeature.businessesOnOtherServers: _action(
+    _owner,
+    'Ada looks at the business behind her cleaning company, on another server, and agrees to the connection',
+    (w) async {
+      final links = demoRemoteLinks(w.f, () => w.now);
+      final before = await links.of(demoFirstSpaceId);
+      final waiting = before.waiting.single;
+      await links.agree(waiting.id, waiting.toAgree.seen!);
+      final after = await links.of(demoFirstSpaceId);
+      return before.linkOf(demoConnectedSupplierId)!.isLive &&
+          before.invitationOf(demoInvitedCustomerId) != null &&
+          after.linkOf(demoWaitingSupplierId)!.state == RemoteLinkState.active &&
+          after.waiting.isEmpty;
     },
   ),
   // Kessler Conseil's quote for the mats reached the owner twice, 3,500.00 net and then 3,114.00; her yes makes the

@@ -2473,14 +2473,12 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
-  String attentionOtherServerAgree(String business) {
-    return '$business: acconsentire al collegamento';
-  }
+  String get attentionOtherServerAgree =>
+      'Acconsentire al collegamento con un’azienda su un altro server';
 
   @override
-  String attentionOtherServerMessage(String business) {
-    return '$business: un messaggio non è arrivato';
-  }
+  String get attentionOtherServerMessage =>
+      'Un messaggio a un’azienda su un altro server non è arrivato';
 
   @override
   String attentionPayMyDocuments(int count) {
@@ -50882,6 +50880,28 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String recordJoinKindRemoteInvitations(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n inviti aperti ad aziende su altri server',
+      one: 'l’invito aperto a un’azienda su un altro server',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String recordJoinKindRemoteLinks(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n collegamenti con aziende su altri server',
+      one: 'il collegamento con un’azienda su un altro server',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String recordJoinKindSubscriptions(int n) {
     String _temp0 = intl.Intl.pluralLogic(
       n,
@@ -50964,6 +50984,10 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get recordJoinReasonBothBooked =>
       'Entrambe sono prenotate alla stessa lezione. Annulli una delle due prenotazioni.';
+
+  @override
+  String get recordJoinReasonBothConnected =>
+      'Entrambe hanno un collegamento con un’azienda su un altro server o un invito aperto. Termini prima il collegamento o ritiri l’invito su una delle due.';
 
   @override
   String get recordJoinReasonBothLinked =>
@@ -51094,6 +51118,8 @@ class AppLocalizationsIt extends AppLocalizations {
       'customer_contacts': 'una persona di contatto',
       'customer_addresses': 'un indirizzo',
       'customer_item_codes': 'un codice articolo',
+      'remote_business_links': 'un collegamento con un altro server',
+      'remote_link_invitations': 'un invito a un altro server',
       'other': 'un altro elemento',
     });
     return '$_temp0';

@@ -2453,14 +2453,12 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String attentionOtherServerAgree(String business) {
-    return '$business: agree to the connection';
-  }
+  String get attentionOtherServerAgree =>
+      'Agree to a connection with a business on another server';
 
   @override
-  String attentionOtherServerMessage(String business) {
-    return '$business: a message did not arrive';
-  }
+  String get attentionOtherServerMessage =>
+      'A message to a business on another server did not arrive';
 
   @override
   String attentionPayMyDocuments(int count) {
@@ -50462,6 +50460,28 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String recordJoinKindRemoteInvitations(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n open invitations to businesses on other servers',
+      one: 'the open invitation to a business on another server',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String recordJoinKindRemoteLinks(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n connections with businesses on other servers',
+      one: 'the connection with a business on another server',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String recordJoinKindSubscriptions(int n) {
     String _temp0 = intl.Intl.pluralLogic(
       n,
@@ -50544,6 +50564,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get recordJoinReasonBothBooked =>
       'Both are booked in the same class. Cancel one of the two bookings.';
+
+  @override
+  String get recordJoinReasonBothConnected =>
+      'Both have a connection with a business on another server, or an open invitation to one. End the connection or withdraw the invitation on one of the two first.';
 
   @override
   String get recordJoinReasonBothLinked =>
@@ -50674,6 +50698,8 @@ class AppLocalizationsEn extends AppLocalizations {
       'customer_contacts': 'a contact person',
       'customer_addresses': 'an address',
       'customer_item_codes': 'an item code',
+      'remote_business_links': 'a connection with another server',
+      'remote_link_invitations': 'an invitation to another server',
       'other': 'something else',
     });
     return '$_temp0';

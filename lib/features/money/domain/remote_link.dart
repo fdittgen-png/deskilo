@@ -274,6 +274,10 @@ class OpenedInvitation {
 /// Whether [text] looks like an invitation to connect. Only the server reads it in full; this keeps a foreign code out.
 bool isRemoteInvitation(String text) => _invitation.hasMatch(text.trim());
 
+/// The id of the connection the invitation [text] is for; null when it is none.
+String? remoteInvitationLink(String text) =>
+    isRemoteInvitation(text) ? RegExp('link=([0-9a-f-]{36})').firstMatch(text)?.group(1) : null;
+
 final _invitation = RegExp(r'^deskilo://connect\?server=[a-z0-9.-]+&link=[0-9a-f-]{36}#[0-9a-f]{64}$');
 
 /// Where the connections of a business are read and changed. The Demo and the tests answer it from memory.

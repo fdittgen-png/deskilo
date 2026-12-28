@@ -2477,14 +2477,12 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String attentionOtherServerAgree(String business) {
-    return '$business: der Verbindung zustimmen';
-  }
+  String get attentionOtherServerAgree =>
+      'Einer Verbindung mit einem Unternehmen auf einem anderen Server zustimmen';
 
   @override
-  String attentionOtherServerMessage(String business) {
-    return '$business: Eine Nachricht kam nicht an';
-  }
+  String get attentionOtherServerMessage =>
+      'Eine Nachricht an ein Unternehmen auf einem anderen Server kam nicht an';
 
   @override
   String attentionPayMyDocuments(int count) {
@@ -50966,6 +50964,28 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String recordJoinKindRemoteInvitations(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n offene Einladungen an Unternehmen auf anderen Servern',
+      one: 'die offene Einladung an ein Unternehmen auf einem anderen Server',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String recordJoinKindRemoteLinks(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n Verbindungen mit Unternehmen auf anderen Servern',
+      one: 'die Verbindung mit einem Unternehmen auf einem anderen Server',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String recordJoinKindSubscriptions(int n) {
     String _temp0 = intl.Intl.pluralLogic(
       n,
@@ -51048,6 +51068,10 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get recordJoinReasonBothBooked =>
       'Beide sind in derselben Stunde gebucht. Stornieren Sie eine der beiden Buchungen.';
+
+  @override
+  String get recordJoinReasonBothConnected =>
+      'Beide haben eine Verbindung mit einem Unternehmen auf einem anderen Server oder eine offene Einladung dorthin. Beenden Sie zuerst bei einem der beiden die Verbindung oder ziehen Sie die Einladung zurück.';
 
   @override
   String get recordJoinReasonBothLinked =>
@@ -51178,6 +51202,8 @@ class AppLocalizationsDe extends AppLocalizations {
       'customer_contacts': 'eine Kontaktperson',
       'customer_addresses': 'eine Adresse',
       'customer_item_codes': 'eine Artikelnummer',
+      'remote_business_links': 'eine Verbindung mit einem anderen Server',
+      'remote_link_invitations': 'eine Einladung an einen anderen Server',
       'other': 'etwas anderes',
     });
     return '$_temp0';

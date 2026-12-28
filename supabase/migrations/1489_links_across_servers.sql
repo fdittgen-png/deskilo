@@ -135,6 +135,8 @@ comment on table public.remote_link_invitations is
 
 create table public.remote_business_links (
   link_id uuid primary key,
+  -- the id by which joining two records names a row that moved
+  id uuid not null unique default gen_random_uuid(),
   workspace_id uuid not null references public.workspaces(id) on delete cascade,
   generation integer not null default 1 check (generation >= 1),
   inviting boolean not null,
@@ -266,12 +268,22 @@ drop policy business_inbox_select on public.business_inbox;
 revoke all on public.trade_businesses, public.remote_link_invitations, public.remote_business_links, public.remote_link_handshakes,
   public.business_outbox, public.business_inbox from authenticated;
 
--- What joining two records of a customer does with these: the link stays with the record both businesses agreed on.
+-- What joining two records of a customer does with these: a link that has not ended, and an invitation that can still be used,
+-- go to the record that stays. Where both records have one of the two, somebody ends or withdraws one first.
 insert into public.member_column_decisions (table_name, column_name, decision, new_row_when, reason) values
 ('remote_link_invitations', 'created_by', 'stays', null, 'says who did it, not whose it is'),
-('remote_business_links', 'agreed_by', 'stays', null, 'says who did it, not whose it is'),
-('remote_link_invitations', 'member_id', 'stays', 'false', 'an invitation belongs to the record it was made from'),
-('remote_business_links', 'member_id', 'stays', 'false', 'a link belongs to the record both businesses agreed on');
+('remote_business_links', 'agreed_by', 'stays', null, 'says who did it, not whose it is');
+-- BEGIN MEMBER COLUMN ROWS
+insert into public.member_column_decisions (table_name, column_name, decision, kind, moves_when, reason, stops_when, stops_for, stops_side) values
+('remote_business_links', 'member_id', 'moves', 'remote_links',
+ 't.state <> ''ended''', 'the other business goes on with the customer who stays',
+ 't.state <> ''ended'' and (exists (select 1 from public.remote_business_links o where o.member_id = $2 and o.state <> ''ended'')
+  or exists (select 1 from public.remote_link_invitations o where o.member_id = $2 and o.used_at is null and o.revoked_at is null and o.expires_at > now()))', 'both_connected', 'goes'),
+('remote_link_invitations', 'member_id', 'moves', 'remote_invitations',
+ 't.used_at is null and t.revoked_at is null and t.expires_at > now()', 'who opens the invitation is connected with the customer who stays',
+ 't.used_at is null and t.revoked_at is null and t.expires_at > now() and (exists (select 1 from public.remote_business_links o where o.member_id = $2 and o.state <> ''ended'')
+  or exists (select 1 from public.remote_link_invitations o where o.member_id = $2 and o.used_at is null and o.revoked_at is null and o.expires_at > now()))', 'both_connected', 'goes');
+-- END MEMBER COLUMN ROWS
 select public.member_column_guards_set();
 
 -- ── secrets and signatures ───────────────────────────────────────────────────
@@ -1447,6 +1459,169 @@ returns jsonb language sql immutable set search_path = public as $fn$
   select $json${"processes":[{"process":"bookings","levels":[{"level":"none","features":[],"needs":[]},{"level":"simple","features":["seriesBooking","bookForOthers","spaceQrCodes","workingHours","planObjectDelete","bookingPolicies","seatDayTimeline","bookingGate","singleRoomLevelNames","calendarFileExport","placeFeedback","planDecor","placeBooking"],"needs":[]},{"level":"resources","features":["adminSeatBlocking","levelBooking","adminLevelAssign","planMemberPhotos","publicHolidays","holidayImport","meetingRooms","parking","externalRooms","spaceRental"],"ends":["guestParticipation"],"needs":[]},{"level":"measured","features":["autoCheckInOut","nfcSeatTags","capacityKpi"],"needs":[]}]},{"process":"community","levels":[{"level":"basic","features":["calendarTab","eventsTab","pushNotifications","membersDirectory","memberNotifications","deletionRequests","roleManagement","notificationGrouping","calendarHub","richMessageRefs","personalInfo","messageGestures","calendarViews","messagesHub","memberPage","messageForwarding","captureProtection","roleAssignment","messageMentions"],"needs":[]},{"level":"organised","features":["whatsappIntegration","coOwner","validationScopes","validationChain","calendarValidations","managedProfiles","managedProfileAccess","memberOrigin","customRoles","customFields"],"needs":[]}]},{"process":"money","levels":[{"level":"none","features":[],"needs":[]},{"level":"statements","features":["moneyTab","services","accessorySupplements","memberReports","dataAccessLog","financeFaces","priceNegotiations","serviceCategories","promotions"],"needs":[]},{"level":"invoices","features":["invoicing","adminInvoicing","invoicePdfTemplate","invoiceAddressWindow","numberSequences","workspaceStatus","invoiceSettlement","invoiceJourney","invoicingWizard","invoiceEmail","standaloneInvoicing","billingCustomers","paymentTermProfiles","invoiceCreditNotes","businessesOnOtherServers"],"needs":[]}]},{"process":"payments","levels":[{"level":"off","features":[],"needs":[]},{"level":"online","features":["onlinePayments"],"needs":[{"process":"money","level":"statements"}]}]},{"process":"tax","levels":[{"level":"none","features":[],"needs":[]},{"level":"vat","features":["vatManagement","vatDeclarations","vatGroups","vatRateHistory","vatCounterparty","vatReport","supplyClassification","viesVerification","recapitulativeStatement","inputVat","salesTax","vatFilingProfiles"],"needs":[{"process":"money","level":"invoices"}]},{"level":"books","features":["einvoiceCustomerDelivery","accountingBook","accountingPeriods","accountingConnectors","bankImport","mtdSubmission","accountingExportProfiles"],"needs":[{"process":"money","level":"invoices"}]}]},{"process":"purchases","levels":[{"level":"none","features":[],"needs":[]},{"level":"expenses","features":["supplyExpenses","scheduledExpenses","expenseCategories","supplierContacts"],"needs":[{"process":"money","level":"statements"}]},{"level":"full","features":["purchases","purchaseAnalytics","foreignCurrencyPurchases","purchaseOrders","unitsOfMeasure"],"needs":[{"process":"money","level":"statements"}]}]},{"process":"presentation","levels":[{"level":"basic","features":["uniqueMonograms"],"needs":[]},{"level":"branded","features":["workspaceVocabulary","workspaceBranding"],"needs":[]},{"level":"public","features":["publicListings","spaceInquiries"],"needs":[]}]},{"process":"operations","levels":[{"level":"basic","features":["pdfExport","dataExport","documents","formHelpHints","uiAnimations","regionalFormats","memberDataExport","navigationStyle","demoMode","memberAccountMenu","memberGettingStarted","setupGuide","dataReport","quickSearch","organisation","privacyRecords","businessesSummary","dataTakeOn"],"needs":[]},{"level":"insight","features":["decisionSurface","biReportDesigner","workspaceOverview","mainActivitiesOrder"],"needs":[]},{"level":"advanced","features":["environmentPairs","deployments","configurationTransfer","instanceWizard","memberEnvironments","workspaceLibrary","configurableSettings","performanceTraces"],"needs":[]}]},{"process":"assistant","levels":[{"level":"off","features":[],"needs":[]},{"level":"on","features":["recordingPrivacy","mcpAccess","taskRecorder","webMcp"],"needs":[]}]}],"catalogue_version":3,"additions":[{"addition":"door_tablet","process":"bookings","needs":"simple","or_feature":"sessions","for_places":true,"features":["kioskMode","nfcBadges","qrBadges","kioskMemberPhotos","badgeSignIn","kioskEnrolment"]},{"addition":"payment_reminders","process":"money","needs":"invoices","features":["dunning","paymentReminders","reminderEmail"]},{"addition":"carnets","process":"money","needs":"invoices","for_places":true,"features":["carnets"]},{"addition":"guest_passes","process":"money","needs":"invoices","for_places":true,"features":["guestPasses"]},{"addition":"report_design","process":"money","needs":"invoices","features":["reportDesignExchange","reportLayouts","reportTexts","letterStandard","reportDesigner"]},{"addition":"stock","process":"purchases","needs":"expenses","features":["stockManagement","stockLots","stockReceiving","stockTakeOut","stockReorder","stockReturns","stockCounts","stockCycleCounts","stockItemGroups","stockTags","stockScanning","stockTagReads","stockExpiryReport","stockHandlingUnits","stockLabels","stockCountReasons","goodsDelivery","stockRecipes"]},{"addition":"sessions","process":"money","needs":"statements","features":["sessions","sessionPasses","sessionNotices","sessionAppointments","sessionRequests"]},{"addition":"teachers","process":"money","needs":"statements","features":["sessionRoomReservations","sessionRoomHire","sessionFreelanceFees"]},{"addition":"member_invoices","process":"money","needs":"invoices","features":["usageRecords","expenseRepartitionWizard","memberPaymentTerms","usageReport","subscriptionInvoices","usageInvoices","expenseRepartition","settlementFold","useCatalogue"]},{"addition":"quotes","process":"money","needs":"invoices","features":["customerQuotes"]},{"addition":"orders","process":"money","needs":"invoices","features":["salesOrders","oneTimeCustomers","deliveryCharges","customerItemCodes","interWorkspaceOrders"]},{"addition":"projects","process":"money","needs":"invoices","features":["serviceFulfilment","projectSchedule","projectTime","projectMilestones"]},{"addition":"till","process":"money","needs":"invoices","features":["counterReceipts","counterTillSessions","counterOfflineCash","counterTillLayout","counterReceiptPrinter","counterEmbeddedTerminal","counterCashReasons","counterStockOnKeys","tillCategories","counterTagSales","counterTseDe","counterIscaFr"]},{"addition":"premises","process":"purchases","needs":"full","features":["premisesLease","assetRegister"]},{"addition":"sites","process":"operations","needs":"basic","features":["multiSite"]},{"addition":"client_records","process":"community","needs":"basic","features":["clientRecords"]},{"addition":"staff","process":"community","needs":"basic","features":["memberAbsences","employees"]}],"presets":[{"preset":"essentiel","levels":[{"process":"bookings","level":"simple"},{"process":"community","level":"basic"},{"process":"money","level":"statements"},{"process":"payments","level":"off"},{"process":"tax","level":"none"},{"process":"purchases","level":"none"},{"process":"presentation","level":"basic"},{"process":"operations","level":"basic"},{"process":"assistant","level":"off"}],"additions":[]},{"preset":"standard","levels":[{"process":"bookings","level":"resources"},{"process":"community","level":"organised"},{"process":"money","level":"invoices"},{"process":"payments","level":"off"},{"process":"tax","level":"none"},{"process":"purchases","level":"expenses"},{"process":"presentation","level":"branded"},{"process":"operations","level":"insight"},{"process":"assistant","level":"off"}],"additions":["payment_reminders","carnets","guest_passes","report_design","member_invoices"]},{"preset":"complet","levels":[{"process":"bookings","level":"measured"},{"process":"community","level":"organised"},{"process":"money","level":"invoices"},{"process":"payments","level":"online"},{"process":"tax","level":"books"},{"process":"purchases","level":"full"},{"process":"presentation","level":"public"},{"process":"operations","level":"advanced"},{"process":"assistant","level":"off"}],"additions":["door_tablet","payment_reminders","carnets","guest_passes","report_design","stock","member_invoices","sites","client_records","staff"]}]}$json$::jsonb;
 $fn$;
 revoke execute on function public.setup_level_catalogue() from public, anon, authenticated;
+
+-- a connection with a business on another server waits for this side, or a message did not arrive: one entry each
+-- restates 1437
+create or replace function public.my_waiting_v1()
+ RETURNS jsonb
+ LANGUAGE plpgsql
+ STABLE SECURITY DEFINER
+ SET search_path TO 'public'
+AS $fn$
+declare
+  v_requests jsonb;
+  v_joins jsonb;
+  v_links jsonb;
+  v_invoices jsonb;
+  v_orders jsonb;
+  v_servers jsonb;
+begin
+  -- a personal read across businesses: no one, or an assistant acting for someone, reads nothing
+  if auth.uid() is null then
+    return '[]'::jsonb;
+  end if;
+  if public.mcp_is_delegated() then
+    return '[]'::jsonb;
+  end if;
+
+  -- each kind is one statement over all the businesses; one that is refused leaves its variable null and the others stand
+  begin
+    -- reading a request depends on its type and on being one of its two people: asked once for each, not once per request
+    with readable as materialized (
+      select k.me, k.type, k.involved,
+             public.event_readable_by(k.me, k.workspace_id, k.type, case when k.involved then k.me end, null) as yes
+        from (select distinct m.id as me, m.workspace_id, e.type,
+                     coalesce(m.id in (e.actor_member_id, e.subject_member_id), false) as involved
+                from public.members m
+                join public.events e on e.workspace_id = m.workspace_id and e.status = 'pending'
+               where m.user_id = auth.uid() and m.status = 'active') k)
+    select coalesce(jsonb_object_agg(x.ws, x.said) filter (where not x.joining), '{}'::jsonb),
+           coalesce(jsonb_object_agg(x.ws, x.said) filter (where x.joining), '{}'::jsonb)
+      into v_requests, v_joins
+      from (select e.workspace_id as ws, e.type = 'member_join' as joining,
+                   jsonb_build_object('count', count(*), 'since', min(e.created_at)) as said
+              from public.members me
+              join public.events e on e.workspace_id = me.workspace_id and e.status = 'pending'
+              join readable r on r.me = me.id and r.type = e.type and r.yes
+                   and r.involved = coalesce(me.id in (e.actor_member_id, e.subject_member_id), false)
+             where me.user_id = auth.uid() and me.status = 'active'
+               -- an older one is settled by sweep_pending_events the moment its business opens: nobody would find it there
+               and e.created_at >= now() - make_interval(days => 7)
+               and public.event_type_waits_for_decision(e.type) is true
+               and not exists (select 1 from public.event_decisions d where d.event_id = e.id and d.member_id = me.id)
+               and public.booking_event_visible(e.workspace_id, e.reservation_id)
+               and (exists (select 1 from public.request_deciders(e) d where d.member_id = me.id)
+                    or public.request_decided_alone(e, me.id)
+                    -- the owner decides their own where the rule of the business lets them; what is about themselves not
+                    -- where the rule asks one person after another, and never through an assistant
+                    or (me.is_owner and e.actor_member_id = me.id
+                        and coalesce((select vp.owner_may_self_validate
+                                         and (e.subject_member_id <> me.id
+                                              or (not coalesce(vp.sequential, false) and not public.mcp_is_delegated()))
+                                        from public.effective_validation_policy(e.workspace_id, e.type) vp), false)))
+             group by 1, 2) x;
+  exception when sqlstate 'P0001' or sqlstate '22023' or sqlstate '42501' then
+    v_requests := null;
+    v_joins := null;
+  end;
+
+  begin
+    select coalesce(jsonb_object_agg(x.ws, x.said), '{}'::jsonb) into v_links
+      from (select l.target_workspace_id as ws, jsonb_build_object('count', count(*), 'since', min(l.requested_at)) as said
+              from (select b.target_workspace_id, b.requested_at from public.billing_party_links b where b.state = 'requested'
+                    union all
+                    select p.target_workspace_id, p.requested_at from public.party_links p where p.state = 'requested') l
+              join public.members me on me.workspace_id = l.target_workspace_id
+             where me.user_id = auth.uid() and me.status = 'active'
+             group by 1) x;
+  exception when sqlstate 'P0001' or sqlstate '22023' or sqlstate '42501' then
+    v_links := null;
+  end;
+
+  begin
+    select coalesce(jsonb_object_agg(x.ws, x.said), '{}'::jsonb) into v_invoices
+      from (select i.workspace_id as ws, jsonb_build_object('count', count(*), 'since', min(i.created_datetime)) as said
+              from public.members me
+              cross join lateral public.einvoice_inbox_rights(me.workspace_id) r
+              join public.einvoice_inbox i on i.workspace_id = me.workspace_id and i.status = 'received'
+                   and (i.origin = 'file' and r.files
+                        or i.source_invoice_id is not null and r.linked and not exists (
+                             select 1 from public.purchase_sources s join public.purchase_documents d on d.id = s.purchase_id
+                              where s.workspace_id = i.workspace_id and s.source_kind = 'inbox' and s.source_id = i.id
+                                and d.state in ('draft', 'pending')))
+             where me.user_id = auth.uid() and me.status = 'active'
+             group by 1) x;
+  exception when sqlstate 'P0001' or sqlstate '22023' or sqlstate '42501' then
+    v_invoices := null;
+  end;
+
+  begin
+    select coalesce(jsonb_object_agg(x.ws, x.said), '{}'::jsonb) into v_orders
+      from (select me.workspace_id as ws, jsonb_build_object('count', count(*), 'since', min(w.since)) as said
+              from public.members me
+              cross join lateral public.interworkspace_rights(me.workspace_id) r
+              cross join lateral (
+                select o.proposed_at as since from public.interworkspace_orders o
+                 where o.state = 'proposed'
+                   and (r.sells and o.workspace_id = me.workspace_id and o.origin = 'purchase_order'
+                        or r.buys and o.buyer_workspace_id = me.workspace_id and o.origin <> 'purchase_order')
+                   and public.interworkspace_stands(o) and public.interworkspace_current(o)
+                union all
+                -- a wish the seller took into its draft was answered
+                select c.made_at from public.interworkspace_changes c join public.interworkspace_orders o on o.id = c.order_id
+                 where c.state = 'pending' and c.agreed_at is null and o.state = 'linked'
+                   and (r.sells and o.workspace_id = me.workspace_id and c.side = 'buyer'
+                        or r.buys and o.buyer_workspace_id = me.workspace_id and c.side = 'seller')
+                   and public.interworkspace_tells(o)) w
+             where me.user_id = auth.uid() and me.status = 'active'
+             group by 1) x;
+  exception when sqlstate 'P0001' or sqlstate '22023' or sqlstate '42501' then
+    v_orders := null;
+  end;
+
+  -- connections with businesses on other servers: agree to one or to its new keys, or look at a message that did not arrive
+  begin
+    select coalesce(jsonb_object_agg(x.ws, x.said), '{}'::jsonb) into v_servers
+      from (select me.workspace_id as ws, jsonb_build_object('count', count(*), 'since', min(w.since)) as said
+              from public.members me
+              join public.remote_business_links l on l.workspace_id = me.workspace_id and l.ended_at is null
+              left join public.remote_link_handshakes h on h.link_id = l.link_id and h.inviting and l.active_at is not null
+                   and h.generation > l.generation
+              cross join lateral (values (l.attention is not null, l.attention_at),
+                                         (l.state = 'waiting_us' and public.is_admin_of(l.workspace_id), l.created_datetime),
+                                         (h.link_id is not null and public.is_admin_of(l.workspace_id), null)) w(waits, since)
+             where me.user_id = auth.uid() and me.status = 'active' and w.waits
+               and public.has_permission(me.workspace_id, case l.side when 'buyer' then 'managePurchases' else 'manageBillingCustomers' end)
+             group by 1) x;
+  exception when sqlstate 'P0001' or sqlstate '22023' or sqlstate '42501' then
+    v_servers := null;
+  end;
+
+  -- the rights decide here, once per business, what of the above leaves the server
+  return coalesce((
+    with b as materialized (
+      select me.workspace_id as id,
+             (me.is_admin or me.is_owner) and public.has_permission(me.workspace_id, 'manageMembers') as links,
+             (select r.files or r.linked from public.einvoice_inbox_rights(me.workspace_id) r) as invoices,
+             (select r.sells or r.buys from public.interworkspace_rights(me.workspace_id) r) as orders,
+             public.has_permission(me.workspace_id, 'managePurchases') or public.has_permission(me.workspace_id, 'manageBillingCustomers') as servers
+        from public.members me
+       where me.user_id = auth.uid() and me.status = 'active')
+    select jsonb_agg(jsonb_build_object('workspace_id', b.id, 'failed', (
+               select coalesce(jsonb_agg(k.kind order by k.at), '[]'::jsonb)
+                 from (values (1, 'requests', true, v_requests), (2, 'joins', true, v_joins),
+                              (3, 'links', b.links, v_links), (4, 'invoices', b.invoices, v_invoices), (5, 'orders', b.orders, v_orders),
+                              (6, 'other_servers', b.servers, v_servers)) k(at, kind, mine, read)
+                where k.mine and k.read is null))
+             || (select coalesce(jsonb_object_agg(k.kind, coalesce(k.read -> b.id::text, '{"count": 0}'::jsonb)), '{}'::jsonb)
+                   from (values ('requests', true, v_requests), ('joins', true, v_joins),
+                                ('links', b.links, v_links), ('invoices', b.invoices, v_invoices), ('orders', b.orders, v_orders),
+                                ('other_servers', b.servers, v_servers)) k(kind, mine, read)
+                  where k.mine and k.read is not null)
+             order by b.id)
+      from b), '[]'::jsonb);
+end;
+$fn$;
 
 notify pgrst, 'reload schema';
 select public.set_deskilo_schema_version(1489);

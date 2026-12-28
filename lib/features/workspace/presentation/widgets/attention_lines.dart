@@ -326,6 +326,8 @@ String _attentionTitle(AppLocalizations l10n, Attention item, AppFormat format) 
       AttentionAction.answerLinkRequests =>
         l10n.attentionAnswerLinkRequests(item.count),
       AttentionAction.takeOutOfGroup => leaverSentence(l10n, item.leaver, ''),
+      AttentionAction.agreeToOtherServer => l10n.attentionOtherServerAgree,
+      AttentionAction.checkOtherServerMessage => l10n.attentionOtherServerMessage,
       AttentionAction.renewAssistantAccess =>
         l10n.attentionRenewAssistantAccess,
       AttentionAction.takeOfferedPlaces =>
@@ -396,6 +398,7 @@ const _workParts = {
   'stockTransfers',
   'rightsRequests',
   'linkRequests',
+  'otherServers',
   'assistantAccess',
 };
 
@@ -475,6 +478,7 @@ String _usualRoute(AttentionAction action) => switch (action) {
       AttentionAction.answerRightsRequests => '/members/privacy',
       AttentionAction.answerLinkRequests => '/settings/customer-links',
       AttentionAction.takeOutOfGroup => '/workspace-settings',
+      AttentionAction.agreeToOtherServer || AttentionAction.checkOtherServerMessage => '/settings/customer-links',
       AttentionAction.renewAssistantAccess => '/assistants/connect',
       AttentionAction.takeOfferedPlaces => Routes.sessionBooking,
       AttentionAction.checkLostBookings => Routes.reserve,

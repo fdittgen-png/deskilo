@@ -3775,14 +3775,14 @@ abstract class AppLocalizations {
   /// a connection with a business on another server waits for this side
   ///
   /// In en, this message translates to:
-  /// **'{business}: agree to the connection'**
-  String attentionOtherServerAgree(String business);
+  /// **'Agree to a connection with a business on another server'**
+  String get attentionOtherServerAgree;
 
   /// a message to a business on another server did not arrive
   ///
   /// In en, this message translates to:
-  /// **'{business}: a message did not arrive'**
-  String attentionOtherServerMessage(String business);
+  /// **'A message to a business on another server did not arrive'**
+  String get attentionOtherServerMessage;
 
   /// What needs you: the line for the person's own documents of this business still to pay
   ///
@@ -77267,6 +77267,18 @@ abstract class AppLocalizations {
   /// **'{n, plural, one{1 quote draft} other{{n} quote drafts}}'**
   String recordJoinKindQuoteDrafts(int n);
 
+  /// part of the list of what moves when two records are joined
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, one{the open invitation to a business on another server} other{{n} open invitations to businesses on other servers}}'**
+  String recordJoinKindRemoteInvitations(int n);
+
+  /// part of the list of what moves when two records are joined
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, one{the connection with a business on another server} other{{n} connections with businesses on other servers}}'**
+  String recordJoinKindRemoteLinks(int n);
+
   /// how many of the kind subscriptions move with a joining, a part of the sentence recordJoinMoves
   ///
   /// In en, this message translates to:
@@ -77350,6 +77362,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Both are booked in the same class. Cancel one of the two bookings.'**
   String get recordJoinReasonBothBooked;
+
+  /// why two records cannot be joined and what can be done: the reason the server names both_connected
+  ///
+  /// In en, this message translates to:
+  /// **'Both have a connection with a business on another server, or an open invitation to one. End the connection or withdraw the invitation on one of the two first.'**
+  String get recordJoinReasonBothConnected;
 
   /// why two records cannot be joined and what can be done: the reason the server names both_linked
   ///
@@ -77528,7 +77546,7 @@ abstract class AppLocalizations {
   /// a thing that was used or changed since it moved, as part of a list; table is the server's name of it
   ///
   /// In en, this message translates to:
-  /// **'{table, select, session_entitlements{a pass} session_bookings{a class booking} session_enrolments{a course} session_subscriptions{a subscription} reservations{a booked place} standalone_invoice_drafts{an invoice draft} customer_quotes{a quote} customer_orders{an order} customer_contacts{a contact person} customer_addresses{an address} customer_item_codes{an item code} other{something else}}'**
+  /// **'{table, select, session_entitlements{a pass} session_bookings{a class booking} session_enrolments{a course} session_subscriptions{a subscription} reservations{a booked place} standalone_invoice_drafts{an invoice draft} customer_quotes{a quote} customer_orders{an order} customer_contacts{a contact person} customer_addresses{an address} customer_item_codes{an item code} remote_business_links{a connection with another server} remote_link_invitations{an invitation to another server} other{something else}}'**
   String recordJoinUsed(String table);
 
   /// heading over what moves to the record that stays and what does not

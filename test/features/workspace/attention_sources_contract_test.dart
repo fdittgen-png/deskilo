@@ -13,6 +13,7 @@ import 'package:deskilo/app/route_access.dart';
 import 'package:deskilo/app/route_classes.dart';
 import 'package:deskilo/app/router.dart';
 import 'package:deskilo/core/backend/operation_context.dart';
+import 'package:deskilo/core/demo/data/fake_remote_links.dart';
 import 'package:deskilo/core/demo/data/local_setup_repository.dart';
 import 'package:deskilo/core/time/clock.dart';
 import 'package:deskilo/features/auth/domain/database_capabilities.dart';
@@ -37,6 +38,7 @@ import 'package:deskilo/features/money/domain/party_link.dart';
 import 'package:deskilo/features/money/domain/payment_intent.dart';
 import 'package:deskilo/features/money/domain/price_units.dart';
 import 'package:deskilo/features/money/domain/purchase_approval_reads.dart';
+import 'package:deskilo/features/money/domain/remote_link.dart';
 import 'package:deskilo/features/money/domain/rental_charges.dart';
 import 'package:deskilo/features/money/domain/settlement_fetch.dart';
 import 'package:deskilo/features/money/providers/accounting_connection_providers.dart';
@@ -660,6 +662,25 @@ final _fixtures = <String, _Fixture>{
       ),
     ],
   ),
+  // a message to a business on another server that did not arrive
+  'otherServers': _Fixture(
+    _Shape.perRecord,
+    (n) => standardTestOverrides(
+      workspace: FakeWorkspaceRepository.withWorkspace(),
+      remoteLinks: FakeRemoteLinks(now: () => _now, links: [
+        for (var i = 0; i < n; i++)
+          RemoteLink(
+            id: 'link-$i',
+            side: RemoteSide.buyer,
+            partyId: 'supplier-$i',
+            state: RemoteLinkState.active,
+            business: const OtherBusiness(server: 'https://werkhof.example'),
+            attention: 'undelivered',
+            attentionAt: _since(i),
+          ),
+      ]),
+    ),
+  ),
   'openSessions': _Fixture(
     _Shape.count,
     aged: false,
@@ -1038,6 +1059,7 @@ void main() {
       'stockTransfers',
       'rightsRequests',
       'whatsappLeavers',
+      'otherServers',
       'linkRequests',
       'assistantAccess',
       'lostBookings',

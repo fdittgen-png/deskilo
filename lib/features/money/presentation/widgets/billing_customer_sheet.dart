@@ -38,14 +38,15 @@ import 'new_from_code.dart';
 /// business/person choice, which needs the right to issue invoices, `vatLookup` the search in the EU VAT register,
 /// `paymentMethod` how the customer usually pays, which only an order reads
 /// (sales orders on), `policies` what may be said of its orders (delivery in parts, delivery charges), and
-/// `groups` the customer groups of the business, or why they could not be read. A new customer starts in the
-/// country of [business], the person's own. [heard] is told of a record refused as changed or gone, with the scope of
+/// `groups` the customer groups of the business, or why they could not be read. [from] is the
+/// customer that is changed, or what is known already of a new one; a new customer starts in the country of [business],
+/// the person's own. [heard] is told of a record refused as changed or gone, with the scope of
 /// the open sheet to read it again through, and of the subject id of the customer as soon as the server keeps it. Returns true when something was saved.
 Future<bool> showBillingCustomerSheet(
   BuildContext context, {
   required BillingCustomerCommands commands,
   required ({String id, String country, AskByCode? byCode}) business,
-  BillingParty? existing,
+  ({BillingParty? kept, BillingPartyDraft? start}) from = (kept: null, start: null),
   required ({
     bool change,
     bool capacity,
@@ -57,10 +58,12 @@ Future<bool> showBillingCustomerSheet(
   ({ValueChanged<WidgetRef> onStale, ValueChanged<String> onSaved, ValueChanged<NewLinkedRecord> onLinked, TakesHit take})? heard,
 }) async {
   final l10n = context.l10n;
+  final existing = from.kept;
   final workspaceId = business.id;
   final readOnly = !may.change;
   final form = _BillingCustomerForm(
     existing,
+    start: from.start,
     homeCountry: business.country,
     asksRegister: may.vatLookup,
     canSetCapacity: may.capacity,
@@ -119,8 +122,8 @@ typedef TakesHit = VoidCallback? Function(PersonHit hit, VoidCallback close);
 
 /// The state of one open editor: its fields, the capacity and the usual payment method being chosen.
 class _BillingCustomerForm {
-  _BillingCustomerForm(this.existing, {required String homeCountry, required this.asksRegister, required this.canSetCapacity, required this.canSetPaymentMethod, required this.policies, required this.workspaceId, required this.offered, required this.readGroups, this.onStale, this.onSaved, this.onLinked, this.code, this.readOnly = false})
-    : party = BillingPartyFields(existing?.draft, homeCountry),
+  _BillingCustomerForm(this.existing, {BillingPartyDraft? start, required String homeCountry, required this.asksRegister, required this.canSetCapacity, required this.canSetPaymentMethod, required this.policies, required this.workspaceId, required this.offered, required this.readGroups, this.onStale, this.onSaved, this.onLinked, this.code, this.readOnly = false})
+    : party = BillingPartyFields(existing?.draft ?? start, homeCountry),
       capacity = existing?.capacity,
       paymentMethod = existing?.paymentMethod,
       groupId = existing?.group?.id;

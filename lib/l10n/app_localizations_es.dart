@@ -2470,14 +2470,12 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String attentionOtherServerAgree(String business) {
-    return '$business: aceptar la conexión';
-  }
+  String get attentionOtherServerAgree =>
+      'Aceptar la conexión con una empresa en otro servidor';
 
   @override
-  String attentionOtherServerMessage(String business) {
-    return '$business: un mensaje no ha llegado';
-  }
+  String get attentionOtherServerMessage =>
+      'Un mensaje a una empresa en otro servidor no ha llegado';
 
   @override
   String attentionPayMyDocuments(int count) {
@@ -50792,6 +50790,28 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String recordJoinKindRemoteInvitations(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n invitaciones abiertas a empresas en otros servidores',
+      one: 'la invitación abierta a una empresa en otro servidor',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String recordJoinKindRemoteLinks(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n conexiones con empresas en otros servidores',
+      one: 'la conexión con una empresa en otro servidor',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String recordJoinKindSubscriptions(int n) {
     String _temp0 = intl.Intl.pluralLogic(
       n,
@@ -50874,6 +50894,10 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get recordJoinReasonBothBooked =>
       'Las dos tienen reserva en la misma clase. Cancele una de las dos reservas.';
+
+  @override
+  String get recordJoinReasonBothConnected =>
+      'Las dos tienen una conexión con una empresa en otro servidor o una invitación abierta. Termine primero la conexión o retire la invitación en una de las dos.';
 
   @override
   String get recordJoinReasonBothLinked =>
@@ -51004,6 +51028,8 @@ class AppLocalizationsEs extends AppLocalizations {
       'customer_contacts': 'una persona de contacto',
       'customer_addresses': 'una dirección',
       'customer_item_codes': 'un código de artículo',
+      'remote_business_links': 'una conexión con otro servidor',
+      'remote_link_invitations': 'una invitación a otro servidor',
       'other': 'otro elemento',
     });
     return '$_temp0';

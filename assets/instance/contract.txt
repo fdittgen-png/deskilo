@@ -3303,6 +3303,7 @@ constraint reminder_intents.system_columns_order CHECK ((modified_datetime >= cr
 constraint reminder_intents.system_company_present CHECK ((company_id IS NOT NULL))
 constraint remote_business_links.remote_business_links_check CHECK ((((side = 'buyer'::text) = (supplier_id IS NOT NULL)) AND ((side = 'seller'::text) = (member_id IS NOT NULL))))
 constraint remote_business_links.remote_business_links_generation_check CHECK ((generation >= 1))
+constraint remote_business_links.remote_business_links_id_key UNIQUE (id)
 constraint remote_business_links.remote_business_links_peer_country_check CHECK (((peer_country IS NULL) OR country_code_ok(peer_country, false)))
 constraint remote_business_links.remote_business_links_peer_environment_check CHECK ((peer_environment = ANY (ARRAY['live'::text, 'test'::text])))
 constraint remote_business_links.remote_business_links_pkey PRIMARY KEY (link_id)
@@ -7334,7 +7335,7 @@ routine public.my_settings(p_workspace uuid) -> jsonb | function | definer | sta
 routine public.my_starred_messages() -> jsonb | function | definer | stable | exec:authenticated,service_role | body:6910f2684291
 routine public.my_visibility() -> jsonb | function | definer | stable | exec:authenticated,service_role | body:c2c7385c78e7
 routine public.my_visibility_network_v1() -> jsonb | function | definer | stable | exec:authenticated,service_role | body:780dba879d48
-routine public.my_waiting_v1() -> jsonb | function | definer | stable | exec:authenticated,service_role | body:fd282d2741bb
+routine public.my_waiting_v1() -> jsonb | function | definer | stable | exec:authenticated,service_role | body:2666e7d19b5b
 routine public.my_whatsapp_groups_v1(p_workspace_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:bc2033c1bdba
 routine public.my_whatsapp_shares_v1() -> jsonb | function | definer | stable | exec:authenticated,service_role | body:0723a76842e9
 routine public.my_workspace_applications(p_before_at timestamp with time zone, p_before_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:dce9aefcef2b

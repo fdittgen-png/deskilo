@@ -94,6 +94,6 @@
   "otherServerNotArrivedSilent": "L’altro server non risponde da giorni. Il messaggio viene inviato di nuovo da solo. Chieda all’azienda se il suo server funziona.",
   "otherServerNotArrivedRefused": "L’altro server non lo ha accettato. Chieda all’azienda di guardarlo con il suo gestore; nuove chiavi spesso aiutano.",
   "otherServerNotDone": "Non è stato fatto. Riprovi.",
-  "attentionOtherServerAgree": "{business}: acconsentire al collegamento",
-  "attentionOtherServerMessage": "{business}: un messaggio non è arrivato"
+  "attentionOtherServerAgree": "Acconsentire al collegamento con un’azienda su un altro server",
+  "attentionOtherServerMessage": "Un messaggio a un’azienda su un altro server non è arrivato"
 }

@@ -79,7 +79,8 @@ import 'routing/demo_routing_features.dart'
         linkedInvoiceRepositoryProvider,
         partyLinkRepositoryProvider,
         personalBillingAccessRepositoryProvider,
-        providerFeeRepositoryProvider;
+        providerFeeRepositoryProvider,
+        remoteLinkRepositoryProvider;
 import 'routing/demo_space_stock_kit.dart' show DemoStocks;
 import 'routing/demo_space_stock_ports.dart' show demoContributionOf, demoStockSeeded, demoSupplyOf;
 import 'seed/demo_business_link_seed.dart';
@@ -89,6 +90,7 @@ import 'seed/demo_freelancer_seed.dart' show demoBillingPartyLinks, demoTellWait
 import 'seed/demo_linked_invoice_seed.dart' show demoLinkedInvoices;
 import 'seed/demo_party_link_seed.dart' show demoPartyLinkEngagements, demoPartyLinks;
 import 'seed/demo_purchase_seed.dart';
+import 'seed/demo_remote_link_seed.dart' show demoRemoteLinks;
 
 DemoCapacityKpiRepository demoCapacityKpi(Ref ref, DemoFixture fixture) {
   final key = demoOpenSpace(ref);
@@ -209,6 +211,8 @@ List<Override> demoCityCommerceOverrides(DemoFixture fixture) {
     // a quote or an order of a linked business is proposed and answered between the two
     counterpartRepositoryProvider.overrideWith((ref) => demoCounterparts(fixture)),
     businessLinkRepositoryProvider.overrideWith((ref) => demoBusinessLinks(fixture)),
+    // the connections with businesses on another server: one set for the visit
+    remoteLinkRepositoryProvider.overrideWith((ref) => demoRemoteLinks(fixture, () => ref.read(clockProvider).now())),
     // #4690 -- the teachers' and suppliers' links, the same way: one set.
     partyLinkRepositoryProvider.overrideWith((ref) {
       demoBusinessLinks(fixture);

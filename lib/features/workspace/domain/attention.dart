@@ -149,6 +149,12 @@ enum AttentionAction {
   /// Take somebody out of a WhatsApp group that is no longer meant for them; [Attention.leaver] says whom and out of which.
   takeOutOfGroup,
 
+  /// Agree to a connection with a business on another server, or to its new keys.
+  agreeToOtherServer,
+
+  /// Look at a message to a business on another server that did not arrive.
+  checkOtherServerMessage,
+
   /// Renew my assistant access before it ends.
   renewAssistantAccess,
 

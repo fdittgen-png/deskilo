@@ -92,6 +92,11 @@ const attentionWrites = <String, Set<String>>{
     'complete_rights_request', 'extend_rights_request', 'record_rights_request', 'rights_requests',
     'submit_rights_request',
   },
+  // a connection with a business on another server; its messages are written by the server, not by a request of the app
+  'otherServers': {
+    'business-outbox', 'remote_link_agree_v1', 'remote_link_invite_v1', 'remote_link_renew_v1', 'remote_link_set_state_v1',
+    'remote_link_withdraw_v1',
+  },
   // a link asked for, confirmed, refused or ended
   'linkRequests': {
     'billing_party_links', 'decide_billing_party_link_v1', 'decide_party_link_v1', 'link_new_record_by_code_v1',

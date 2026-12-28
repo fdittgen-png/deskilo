@@ -1083,8 +1083,8 @@
   "@attentionMatchPayments": {
     "description": "What needs you: the line for invoices to match to their payments"
   },
-  "attentionOtherServerAgree": "{business}: acconsentire al collegamento",
-  "attentionOtherServerMessage": "{business}: un messaggio non è arrivato",
+  "attentionOtherServerAgree": "Acconsentire al collegamento con un’azienda su un altro server",
+  "attentionOtherServerMessage": "Un messaggio a un’azienda su un altro server non è arrivato",
   "attentionPayMyDocuments": "{count, plural, one{Pagare {count} suo documento} other{Pagare {count} suoi documenti}}",
   "attentionPayOutRefunds": "{count, plural, one{Pagare 1 rimborso} other{Pagare {count} rimborsi}}",
   "@attentionPayOutRefunds": {
@@ -25461,6 +25461,8 @@
   "recordJoinKindPasses": "{n, plural, one{1 tessera} other{{n} tessere}}",
   "recordJoinKindPlaces": "{n, plural, one{1 posto prenotato} other{{n} posti prenotati}}",
   "recordJoinKindQuoteDrafts": "{n, plural, one{1 bozza di preventivo} other{{n} bozze di preventivo}}",
+  "recordJoinKindRemoteInvitations": "{n, plural, one{l’invito aperto a un’azienda su un altro server} other{{n} inviti aperti ad aziende su altri server}}",
+  "recordJoinKindRemoteLinks": "{n, plural, one{il collegamento con un’azienda su un altro server} other{{n} collegamenti con aziende su altri server}}",
   "recordJoinKindSubscriptions": "{n, plural, one{1 abbonamento} other{{n} abbonamenti}}",
   "recordJoinMore": "{n, plural, one{Corrisponde 1 altra scheda. Scriva di più del nome.} other{Corrispondono altre {n} schede. Scriva di più del nome.}}",
   "recordJoinMoves": "{n, plural, one{Passa alla scheda che resta: {what}.} other{Passano alla scheda che resta: {what}.}}",
@@ -25475,6 +25477,7 @@
   "recordJoinOtherWay": "È possibile se resta {name}.",
   "recordJoinPastClasses": "{n, plural, one{1 lezione passata resta con la scheda che confluisce.} other{{n} lezioni passate restano con la scheda che confluisce.}}",
   "recordJoinReasonBothBooked": "Entrambe sono prenotate alla stessa lezione. Annulli una delle due prenotazioni.",
+  "recordJoinReasonBothConnected": "Entrambe hanno un collegamento con un’azienda su un altro server o un invito aperto. Termini prima il collegamento o ritiri l’invito su una delle due.",
   "recordJoinReasonBothLinked": "Entrambe sono collegate a un’attività in DesKilo. Termini prima uno dei due collegamenti.",
   "recordJoinReasonBothLogin": "Entrambe hanno un proprio accesso. Due accessi non possono diventare uno: le schede restano separate.",
   "recordJoinReasonClientRecord": "Una delle due ha fascicoli che Lei non può leggere. Chieda a chi può farlo.",
@@ -25504,7 +25507,7 @@
   "recordJoinSearch": "Cercare per nome o numero",
   "recordJoinTakes": "Ripreso dalla scheda che va via, perché quella che resta non ne ha: {fields}.",
   "recordJoinTitle": "Unire due schede",
-  "recordJoinUsed": "{table, select, session_entitlements{una tessera} session_bookings{una prenotazione di lezione} session_enrolments{un corso} session_subscriptions{un abbonamento} reservations{un posto prenotato} standalone_invoice_drafts{una bozza di fattura} customer_quotes{un preventivo} customer_orders{un ordine} customer_contacts{una persona di contatto} customer_addresses{un indirizzo} customer_item_codes{un codice articolo} other{un altro elemento}}",
+  "recordJoinUsed": "{table, select, session_entitlements{una tessera} session_bookings{una prenotazione di lezione} session_enrolments{un corso} session_subscriptions{un abbonamento} reservations{un posto prenotato} standalone_invoice_drafts{una bozza di fattura} customer_quotes{un preventivo} customer_orders{un ordine} customer_contacts{una persona di contatto} customer_addresses{un indirizzo} customer_item_codes{un codice articolo} remote_business_links{un collegamento con un altro server} remote_link_invitations{un invito a un altro server} other{un altro elemento}}",
   "recordJoinWhatHappens": "Che cosa succede",
   "recordJoinWhoStays": "Quale scheda resta?",
   "recordJoinedLine": "{name} è confluita in questa scheda",

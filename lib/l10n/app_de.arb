@@ -1083,8 +1083,8 @@
   "@attentionMatchPayments": {
     "description": "What needs you: the line for invoices to match to their payments"
   },
-  "attentionOtherServerAgree": "{business}: der Verbindung zustimmen",
-  "attentionOtherServerMessage": "{business}: Eine Nachricht kam nicht an",
+  "attentionOtherServerAgree": "Einer Verbindung mit einem Unternehmen auf einem anderen Server zustimmen",
+  "attentionOtherServerMessage": "Eine Nachricht an ein Unternehmen auf einem anderen Server kam nicht an",
   "attentionPayMyDocuments": "{count, plural, one{{count} Ihrer Belege bezahlen} other{{count} Ihrer Belege bezahlen}}",
   "attentionPayOutRefunds": "{count, plural, one{1 Erstattung auszahlen} other{{count} Erstattungen auszahlen}}",
   "@attentionPayOutRefunds": {
@@ -25461,6 +25461,8 @@
   "recordJoinKindPasses": "{n, plural, one{1 Karte} other{{n} Karten}}",
   "recordJoinKindPlaces": "{n, plural, one{1 gebuchter Platz} other{{n} gebuchte Plätze}}",
   "recordJoinKindQuoteDrafts": "{n, plural, one{1 Angebotsentwurf} other{{n} Angebotsentwürfe}}",
+  "recordJoinKindRemoteInvitations": "{n, plural, one{die offene Einladung an ein Unternehmen auf einem anderen Server} other{{n} offene Einladungen an Unternehmen auf anderen Servern}}",
+  "recordJoinKindRemoteLinks": "{n, plural, one{die Verbindung mit einem Unternehmen auf einem anderen Server} other{{n} Verbindungen mit Unternehmen auf anderen Servern}}",
   "recordJoinKindSubscriptions": "{n, plural, one{1 Abo} other{{n} Abos}}",
   "recordJoinMore": "{n, plural, one{1 weiterer Eintrag passt. Geben Sie mehr vom Namen ein.} other{{n} weitere Einträge passen. Geben Sie mehr vom Namen ein.}}",
   "recordJoinMoves": "{n, plural, one{{what} wechselt.} other{{what} wechseln.}}",
@@ -25475,6 +25477,7 @@
   "recordJoinOtherWay": "Es geht, wenn {name} bleibt.",
   "recordJoinPastClasses": "{n, plural, one{1 vergangene Stunde bleibt beim Eintrag, der aufgeht.} other{{n} vergangene Stunden bleiben beim Eintrag, der aufgeht.}}",
   "recordJoinReasonBothBooked": "Beide sind in derselben Stunde gebucht. Stornieren Sie eine der beiden Buchungen.",
+  "recordJoinReasonBothConnected": "Beide haben eine Verbindung mit einem Unternehmen auf einem anderen Server oder eine offene Einladung dorthin. Beenden Sie zuerst bei einem der beiden die Verbindung oder ziehen Sie die Einladung zurück.",
   "recordJoinReasonBothLinked": "Beide sind mit einem Betrieb in DesKilo verbunden. Beenden Sie zuerst eine der beiden Verbindungen.",
   "recordJoinReasonBothLogin": "Beide haben eine eigene Anmeldung. Zwei Anmeldungen lassen sich nicht zu einer machen, die beiden bleiben getrennt.",
   "recordJoinReasonClientRecord": "Einer der beiden hat Klientenakten, die Sie nicht lesen dürfen. Bitten Sie jemanden, der es darf.",
@@ -25504,7 +25507,7 @@
   "recordJoinSearch": "Name oder Nummer suchen",
   "recordJoinTakes": "Aus dem Eintrag übernommen, der geht, weil der bleibende keine Angabe hat: {fields}.",
   "recordJoinTitle": "Zwei Einträge zusammenführen",
-  "recordJoinUsed": "{table, select, session_entitlements{eine Karte} session_bookings{eine Kursbuchung} session_enrolments{ein Kurs} session_subscriptions{ein Abo} reservations{ein gebuchter Platz} standalone_invoice_drafts{ein Rechnungsentwurf} customer_quotes{ein Angebot} customer_orders{ein Auftrag} customer_contacts{eine Kontaktperson} customer_addresses{eine Adresse} customer_item_codes{eine Artikelnummer} other{etwas anderes}}",
+  "recordJoinUsed": "{table, select, session_entitlements{eine Karte} session_bookings{eine Kursbuchung} session_enrolments{ein Kurs} session_subscriptions{ein Abo} reservations{ein gebuchter Platz} standalone_invoice_drafts{ein Rechnungsentwurf} customer_quotes{ein Angebot} customer_orders{ein Auftrag} customer_contacts{eine Kontaktperson} customer_addresses{eine Adresse} customer_item_codes{eine Artikelnummer} remote_business_links{eine Verbindung mit einem anderen Server} remote_link_invitations{eine Einladung an einen anderen Server} other{etwas anderes}}",
   "recordJoinWhatHappens": "Was geschieht",
   "recordJoinWhoStays": "Welcher Eintrag bleibt?",
   "recordJoinedLine": "{name} ist in diesem Eintrag aufgegangen",

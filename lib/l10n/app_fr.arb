@@ -1083,8 +1083,8 @@
   "@attentionMatchPayments": {
     "description": "What needs you: the line for invoices to match to their payments"
   },
-  "attentionOtherServerAgree": "{business} : donner votre accord à la connexion",
-  "attentionOtherServerMessage": "{business} : un message n’est pas arrivé",
+  "attentionOtherServerAgree": "Donner votre accord à la connexion avec une entreprise sur un autre serveur",
+  "attentionOtherServerMessage": "Un message à une entreprise sur un autre serveur n’est pas arrivé",
   "attentionPayMyDocuments": "{count, plural, one{Payer {count} de vos documents} other{Payer {count} de vos documents}}",
   "attentionPayOutRefunds": "{count, plural, one{Verser {count} remboursement} other{Verser {count} remboursements}}",
   "@attentionPayOutRefunds": {
@@ -25461,6 +25461,8 @@
   "recordJoinKindPasses": "{n, plural, one{{n} carte} other{{n} cartes}}",
   "recordJoinKindPlaces": "{n, plural, one{{n} place réservée} other{{n} places réservées}}",
   "recordJoinKindQuoteDrafts": "{n, plural, one{{n} brouillon de devis} other{{n} brouillons de devis}}",
+  "recordJoinKindRemoteInvitations": "{n, plural, one{l’invitation ouverte à une entreprise sur un autre serveur} other{{n} invitations ouvertes à des entreprises sur d’autres serveurs}}",
+  "recordJoinKindRemoteLinks": "{n, plural, one{la connexion avec une entreprise sur un autre serveur} other{{n} connexions avec des entreprises sur d’autres serveurs}}",
   "recordJoinKindSubscriptions": "{n, plural, one{{n} abonnement} other{{n} abonnements}}",
   "recordJoinMore": "{n, plural, one{{n} autre fiche correspond. Saisissez davantage du nom.} other{{n} autres fiches correspondent. Saisissez davantage du nom.}}",
   "recordJoinMoves": "{n, plural, =0{Rien n’est à transférer.} one{{what} : transfert vers la fiche qui reste.} other{{what} : transfert vers la fiche qui reste.}}",
@@ -25475,6 +25477,7 @@
   "recordJoinOtherWay": "C’est possible si {name} reste.",
   "recordJoinPastClasses": "{n, plural, one{{n} cours passé reste avec la fiche intégrée.} other{{n} cours passés restent avec la fiche intégrée.}}",
   "recordJoinReasonBothBooked": "Les deux sont inscrites au même cours. Annulez l’une des deux réservations.",
+  "recordJoinReasonBothConnected": "Les deux ont une connexion avec une entreprise sur un autre serveur, ou une invitation ouverte. Mettez d’abord fin à la connexion ou retirez l’invitation sur l’une des deux.",
   "recordJoinReasonBothLinked": "Les deux sont liées à une entreprise dans DesKilo. Mettez d’abord fin à l’une des deux liaisons.",
   "recordJoinReasonBothLogin": "Les deux ont leur propre connexion. Deux connexions ne peuvent pas devenir une seule : les fiches restent séparées.",
   "recordJoinReasonClientRecord": "L’une des deux a des dossiers que vous ne pouvez pas lire. Demandez à une personne qui y a droit.",
@@ -25504,7 +25507,7 @@
   "recordJoinSearch": "Chercher par nom ou numéro",
   "recordJoinTakes": "Repris de la fiche qui disparaît, car celle qui reste n’en a pas : {fields}.",
   "recordJoinTitle": "Réunir deux fiches",
-  "recordJoinUsed": "{table, select, session_entitlements{une carte} session_bookings{une réservation de cours} session_enrolments{un cycle de cours} session_subscriptions{un abonnement} reservations{une place réservée} standalone_invoice_drafts{un brouillon de facture} customer_quotes{un devis} customer_orders{une commande} customer_contacts{un contact} customer_addresses{une adresse} customer_item_codes{un code article} other{un autre élément}}",
+  "recordJoinUsed": "{table, select, session_entitlements{une carte} session_bookings{une réservation de cours} session_enrolments{un cycle de cours} session_subscriptions{un abonnement} reservations{une place réservée} standalone_invoice_drafts{un brouillon de facture} customer_quotes{un devis} customer_orders{une commande} customer_contacts{un contact} customer_addresses{une adresse} customer_item_codes{un code article} remote_business_links{une connexion avec un autre serveur} remote_link_invitations{une invitation à un autre serveur} other{un autre élément}}",
   "recordJoinWhatHappens": "Ce qui se passe",
   "recordJoinWhoStays": "Quelle fiche reste ?",
   "recordJoinedLine": "{name} a été intégrée à cette fiche",
