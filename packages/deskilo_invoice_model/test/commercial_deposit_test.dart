@@ -77,4 +77,16 @@ void main() {
     expect((credit.totalCents, credit.isCreditNote), (0, true));
     expect(credit.copyWith(creditOfInvoiceId: null).isCreditNote, isFalse);
   });
+
+  test('the lines a credit note takes together: the three of a paid part that kept its rate, each other line alone', () {
+    final kept = creditableLines(finalInvoiceAfterRateChange(), const []);
+    final ids = {for (final l in kept) l.line.commercialLineId!};
+    expect(ids, {'goods-0', 'off-0', 'paid-0', 'deducted-0'});
+    for (final line in kept) {
+      final id = line.line.commercialLineId!;
+      expect(creditedTogether(line, kept), id == 'goods-0' ? {id} : ids.difference({'goods-0'}), reason: id);
+    }
+    final plain = creditableLines(finalInvoice(oneRateGoods, oneRateDeposit), const []);
+    expect([for (final line in plain) creditedTogether(line, plain)], everyElement(hasLength(1)));
+  });
 }

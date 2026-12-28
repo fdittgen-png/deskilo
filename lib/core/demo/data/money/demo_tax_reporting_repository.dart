@@ -8,6 +8,8 @@ import '../book_profile_repository.dart' show demoDayOf, demoTaxReference;
 import '../demo_money.dart';
 import '../demo_workspace_domain.dart';
 import 'demo_book_matches.dart';
+import 'demo_payment_apply.dart' show demoSettledCents;
+import 'standalone/demo_deposit_rate_pairs.dart';
 
 /// #2591 — the demo's VAT rates and returns, answered from one space's
 /// in-memory money store ([DemoMoney]); every other port of that
@@ -208,6 +210,11 @@ class DemoTaxReporting implements TaxReportingRepository {
     if (_m.vatRatesOfCreated.containsKey(workspaceId)) {
       _m.vatRatesOfCreated[workspaceId] = stored;
     } else {
+      final paid = {
+        for (final i in _m.invoices)
+          if (_m.invoiceMatchesStore.containsKey(i.id) && demoSettledCents(_m, i) >= i.totalCents) i.id,
+      };
+      _m.formerVatPercents.addAll(demoFormerPercents(_m.vatRates, stored, List.of(_m.formerVatPercents), paid));
       _m.vatRates = stored;
     }
   }

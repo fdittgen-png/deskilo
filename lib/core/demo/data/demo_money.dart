@@ -48,6 +48,7 @@ import 'money/demo_report_template_repository.dart';
 import 'money/demo_standalone_invoice_commands.dart';
 import 'money/demo_tax_reporting_repository.dart';
 import 'money/demo_use_catalogue.dart';
+import 'money/standalone/demo_deposit_rate_pairs.dart' show DemoFormerPercent;
 
 // #4569 -- the port adapters a test narrows to serve one port its own way.
 export 'money/demo_accounting_source_queries.dart';
@@ -559,6 +560,9 @@ class DemoMoney with DemoClaimsStore, DemoConsumedGoodsStore {
   /// The workspace's rates (0072); empty models a workspace that has not
   /// turned VAT on — which is every workspace before this migration.
   List<VatRate> vatRates = [];
+
+  /// What the rates were before they were edited: a part paid in advance keeps the rate it was paid with.
+  final List<DemoFormerPercent> formerVatPercents = [];
 
   /// The rates of the businesses made in the Demo, by their id: such a business starts with its own country's, and
   /// leaves those of the business beside it as they are.

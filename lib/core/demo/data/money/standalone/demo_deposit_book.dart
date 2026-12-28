@@ -14,6 +14,7 @@ import '../../../../documents/deposit_wording.dart';
 import '../../../demo_workspace_context.dart';
 import '../../demo_line_prices.dart';
 import '../demo_payment_apply.dart';
+import 'demo_deposit_rate_pairs.dart';
 import 'demo_standalone_book.dart';
 
 /// One deposit of a quote or of an order, with the lines of its invoice as they were frozen; paymentId is the ledger
@@ -56,6 +57,9 @@ class DemoDepositBook {
 
   /// What each line of a deposit's draft was asked for, 'goods' or 'service'.
   final Map<String, List<String>> askedFor = {};
+
+  /// The drafts whose deposits cannot be taken off because a rate was edited since.
+  final Set<String> rateEdited = {};
 
   Invoice? _invoice(String id) => _b.money.invoices.where((i) => i.id == id).firstOrNull;
 
@@ -229,16 +233,19 @@ class DemoDepositBook {
 
   /// The lines that take every standing deposit off the final invoice of [draftId], whose own lines are [lines] (null
   /// while one is incomplete), and what stops it: an unpaid deposit is never taken off, nor more than what a rate has.
+  /// What was paid at a rate that was edited since is stated at that rate first, where the country lets it keep it.
   ({List<Map<String, Object?>> lines, List<String> missing}) deduction(
     String workspaceId,
     String draftId,
     List<Map<String, Object?>>? lines,
   ) {
+    rateEdited.remove(draftId);
     final deposits = standingOf(orderId: finalOfOrder[draftId], quoteId: finalOf[draftId]);
     if (deposits.any((d) => demoSettledCents(_b.money, invoiceOf(d)) < invoiceOf(d).totalCents)) {
       return (lines: const [], missing: const ['deposit_unpaid']);
     }
     final off = <Map<String, Object?>>[];
+    final deducted = <DemoDeducted>[];
     for (final d in deposits) {
       final invoice = invoiceOf(d);
       final label = depositDeductionLabel(
@@ -246,7 +253,17 @@ class DemoDepositBook {
         language: languageOf(workspaceId),
         arrhes: isArrhes(workspaceId, invoice.memberId),
       );
-      off.addAll(d.lines.map((l) => _taken(d, l, label)).nonNulls);
+      final taken = d.lines.map((l) => _taken(d, l, label)).nonNulls;
+      off.addAll(taken);
+      final (:paidOn, :datedByPayment) = _paidAs(workspaceId, d, invoice);
+      deducted.addAll([
+        for (final line in taken) (line: line, invoiceId: d.invoiceId, paidOn: paidOn, datedByPayment: datedByPayment),
+      ]);
+    }
+    if (lines != null) {
+      final pairs = _pairs(workspaceId, draftId, lines, deducted);
+      if (pairs.exceeds) return (lines: const [], missing: const ['deposit_exceeds']);
+      off.insertAll(0, pairs.lines);
     }
     final all = [
       for (final l in [...?lines, ...off]) (l['vat_percent']! as num, '${l['vat_category']}', _sumsOf(l)),
@@ -256,6 +273,50 @@ class DemoDepositBook {
       return (lines: const [], missing: const ['deposit_exceeds']);
     }
     return (lines: off, missing: const []);
+  }
+
+  /// The day the deposit [d] was paid by its [invoice], and whether the money that came in dates its VAT: the country
+  /// says so, and the business did not choose its invoices.
+  ({DateTime paidOn, bool datedByPayment}) _paidAs(String workspaceId, DemoAskedDeposit d, Invoice invoice) {
+    final country = countryOf(workspaceId);
+    return (
+      paidOn: (d.paymentId == null ? _b.money.invoiceMatchesStore[d.invoiceId]?.matchedAt : null) ?? invoice.issuedAt,
+      datedByPayment:
+          vatTaxPointPolicy(country, reference: demoTaxReference()).standard == VatTaxPointRule.receipt &&
+          invoice.legalSnapshot?['vat_exigibility'] != 'invoice',
+    );
+  }
+
+  /// The pairs that keep the rate of what [deducted] says was paid, for the [lines] of [draftId]; the draft is noted
+  /// where an edited rate is why there is no invoice.
+  ({List<Map<String, Object?>> lines, bool exceeds}) _pairs(
+    String workspaceId,
+    String draftId,
+    List<Map<String, Object?>> lines,
+    List<DemoDeducted> deducted,
+  ) {
+    final money = _b.money;
+    final standard = money.vatRates.where((r) => r.active && r.isDefault).firstOrNull?.id;
+    final typed = {for (final l in _b.drafts[draftId]!.draft.lines) l.lineId: l};
+    final sold = [
+      for (final line in lines)
+        if (typed['${(line['commercial']! as Map)['line_id']}'] case final l)
+          (line: line, rateId: l?.reservationChargeId == null ? l?.vatRateId ?? standard : null),
+    ];
+    if (!demoTaxReference().depositRateKept(countryOf(workspaceId))) {
+      final edited = demoDepositRateEdited(sold, deducted, money.formerVatPercents);
+      if (edited) rateEdited.add(draftId);
+      return (lines: const [], exceeds: edited);
+    }
+    final pairs = demoDepositRatePairs(
+      sold: sold,
+      deducted: deducted,
+      former: money.formerVatPercents,
+      language: languageOf(workspaceId),
+      currency: _b.currency,
+    );
+    if (pairs.late) rateEdited.add(draftId);
+    return (lines: pairs.lines, exceeds: pairs.exceeds);
   }
 
   /// The line [l] of the deposit [d] less what was credited of it, below zero; null when nothing of it is left.
@@ -332,11 +393,24 @@ class DemoDepositBook {
   }
 
   /// Whether a credit note of [invoice] with [credited] needs the line that takes the deposit off as well: it would
-  /// come above zero, or the credit notes together would exceed the invoice in a rate.
+  /// come above zero, or the credit notes together would exceed the invoice in a rate. Where the paid part kept its rate,
+  /// its lines are given back together, each in the same quantity.
   bool lacksLine(Invoice invoice, List<InvoiceLine> credited) {
     if (!invoice.lines.any((l) => l.deductsDeposit)) return false;
     if (credited.fold(0, (sum, l) => sum + l.amountCents) > 0) return true;
-    return _belowZero(_rated([...invoice.lines, ..._credits(invoice.id).expand((c) => c.lines), ...credited]));
+    final given = [..._credits(invoice.id).expand((c) => c.lines), ...credited];
+    return _belowZero(_rated([...invoice.lines, ...given])) || _partsPair(invoice, given);
+  }
+
+  /// Whether [given] gives back only some of the lines [invoice] has about one deposit whose rate it kept.
+  bool _partsPair(Invoice invoice, List<InvoiceLine> given) {
+    final kept = {for (final l in invoice.lines) if (l.deposit case final d? when d.role == DepositRole.rateOff) d.invoiceId};
+    num back(InvoiceLine line) => given.fold(0, (sum, g) => switch (g.commercial) {
+      CommercialLineV1(:final creditsLineId, :final quantity) when creditsLineId == line.commercialLineId =>
+        sum + (num.tryParse(quantity.text) ?? 0),
+      _ => sum,
+    });
+    return kept.any((id) => {for (final l in invoice.lines) if (l.deposit?.invoiceId == id) back(l)}.length > 1);
   }
 
   /// The number of the document that keeps the credit note [credit] from being marked void: the final invoice that

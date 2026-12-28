@@ -17,6 +17,9 @@ const _depositGateKey = 'appointment_deposit';
 /// The key of the issuing gate a deposit on a quote is asked under.
 const _quoteDepositGateKey = 'quote_deposit';
 
+/// The gate that says the part paid in advance keeps the rate it was paid with.
+const _depositRateKeptGateKey = 'quote_deposit_rate_kept';
+
 /// The key of the issuing gate that says an appointment's deposit is arrhes in a country: named Arrhes on the document,
 /// lost by the person who cancels, returned with as much again by the business that cancels.
 const _arrhesGateKey = 'appointment_deposit_arrhes';
@@ -212,6 +215,11 @@ extension TaxReferenceQueries on TaxReferenceSet {
   /// elsewhere the server refuses one.
   bool quoteDepositSupported(String country, {String? asOf}) => ownRows(TaxDomain.issuingGate, country, asOf: asOf)
       .any((r) => r.key == _quoteDepositGateKey && (r.value as IssuingGateValue).supported);
+
+  /// Whether what was paid in advance keeps the rate of VAT it was paid with in [country] once the rate has changed: its
+  /// own issuing gate keyed `quote_deposit_rate_kept` says so; elsewhere the final invoice is refused.
+  bool depositRateKept(String country, {String? asOf}) => ownRows(TaxDomain.issuingGate, country, asOf: asOf)
+      .any((r) => r.key == _depositRateKeptGateKey && (r.value as IssuingGateValue).supported);
 
   /// Whether an appointment's deposit is arrhes in [country]: its own issuing gate keyed `appointment_deposit_arrhes`
   /// says so (France). The deposit line then reads "Arrhes", and the business that cancels is offered a compensation
