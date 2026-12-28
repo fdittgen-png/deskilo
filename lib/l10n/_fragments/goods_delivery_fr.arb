@@ -412,5 +412,9 @@
   "goodsDeliverPlaceMissing": "Choisissez d’où partent les articles : le lieu habituel n’en contient aucun.",
   "goodsDeliverPiecesNeedStock": "Certains articles sont suivis pièce par pièce. Pour nommer les pièces, il faut le droit de voir le stock : demandez à une personne qui l’a de saisir cette livraison.",
   "goodsDeliveredOfLot": "{lot} : {goods}",
-  "goodsDeliveredPieces": "{count, plural, =0{Pièces {codes}} one{Pièce {codes}} other{Pièces {codes}}}"
+  "goodsDeliveredPieces": "{count, plural, =0{Pièces {codes}} one{Pièce {codes}} other{Pièces {codes}}}",
+  "goodsBackAction": "Reprendre des marchandises",
+  "goodsBackWhich": "Quelles marchandises reviennent ?",
+  "goodsBackNothing": "Tout ce qui a été livré ici est déjà revenu.",
+  "goodsLineAgain": "{quantity} sont revenus et sont livrés de nouveau"
 }

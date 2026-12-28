@@ -72,6 +72,7 @@ class SupabaseGoodsDelivery implements GoodsDeliveryPort {
       (byDelivery[r.string('delivery_id')] ??= {})[r.string('line_id')] =
           ExactQuantity.parse('${r.raw('quantity')}');
     }
+    final (:again, :movements) = await _back(workspaceId, ids);
     return [
       for (final row in rows)
         if (JsonReader.of(row, context: 'goods_delivery') case final r)
@@ -80,6 +81,8 @@ class SupabaseGoodsDelivery implements GoodsDeliveryPort {
             deliveredAt: r.dateTime('delivered_at'),
             deliveredOn: switch (r.stringOrNull('delivered_on')) { final d? => DateTime.parse(d), null => null },
             lines: byDelivery[r.string('id')] ?? const {},
+            again: again[r.string('id')] ?? const {},
+            movements: movements[r.string('id')] ?? const [],
             handover: _handoverOf(r),
             carriage: DeliveryCarriage(
               carrier: r.stringOrNull('carrier_name') ?? '',
@@ -87,6 +90,21 @@ class SupabaseGoodsDelivery implements GoodsDeliveryPort {
             ),
           ),
     ];
+  }
+
+  /// What of the deliveries [ids] came back to be sent again, per line, and the movements each left with.
+  Future<({Map<String, Map<String, ExactQuantity>> again, Map<String, List<String>> movements})> _back(String workspaceId, List<String> ids) async {
+    final answer = await _client.rpc<Object?>('goods_deliveries_back_v1', params: {'p_workspace_id': workspaceId, 'p_delivery_ids': ids});
+    final again = <String, Map<String, ExactQuantity>>{};
+    final movements = <String, List<String>>{};
+    for (final raw in answer is List ? answer : throw StateError('goods_deliveries_back_v1 answered no list')) {
+      final r = JsonReader.of(raw, context: 'goods_deliveries_back');
+      final id = r.string('delivery_id');
+      final quantity = ExactQuantity.parse(r.string('again'));
+      if (quantity > ExactQuantity.zero) (again[id] ??= {})[r.string('line_id')] = quantity;
+      (movements[id] ??= []).addAll([for (final m in r.list('movements')) '$m']);
+    }
+    return (again: again, movements: movements);
   }
 
   /// How the goods of the delivery [r] changed hands and where they went, in the shape a document's header has.

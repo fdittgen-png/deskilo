@@ -30,6 +30,7 @@ import '../features/money/domain/line_variant.dart';
 import '../features/money/domain/order_project_choice.dart';
 import '../features/money/domain/supplier_item_terms.dart';
 import '../features/money/presentation/expense_category_names.dart';
+import '../features/money/presentation/goods_back_seam.dart';
 import '../features/money/presentation/invoicing/credit_goods_places_seam.dart';
 import '../features/money/presentation/invoicing/credit_notes_off_seam.dart';
 import '../features/money/presentation/note_money_records_of_money.dart';
@@ -65,6 +66,7 @@ import '../features/stock/domain/workspace_units.dart';
 import '../features/stock/presentation/credit_goods_places_impl.dart';
 import '../features/stock/presentation/delivery_scan_field.dart' show deliveryCodesFromStock, deliveryScannerFromStock;
 import '../features/stock/presentation/document_code_scanner.dart' show documentCodesFromStock;
+import '../features/stock/presentation/goods_back_seam_impl.dart';
 import '../features/stock/presentation/purchase_order_stock_seam_impl.dart';
 import '../features/stock/presentation/stock_event_names.dart';
 import '../features/stock/presentation/stock_item_form_open.dart' show StockItemForms;
@@ -157,6 +159,7 @@ final List<Override> featureSheetsFromApp = [
   setupTimePageFromProjects,
   // #4171 — what the stock adds to the order pane (money never imports it).
   purchaseOrderStockSeamProvider.overrideWithValue(const StockPurchaseOrderSeam()),
+  goodsBackFromStock,
   // A button whose work needs a second function says which one while it is off (money and the studio never import the switch).
   neededFunctionsProvider.overrideWithValue(const SwitchedFunctions()),
   // Credit notes met while they are off are switched on from the invoice.
@@ -406,3 +409,6 @@ Set<ClientRecordRight> clientRecordRightsHeld(Set<WorkspacePermission> held) => 
 final Override clientRecordsFromApp = clientRecordRepositoryProvider.overrideWith(
   (ref) => SupabaseClientRecordRepository(ref.watch(selectedWorkspaceClientProvider)),
 );
+
+/// Taking goods of a delivery back, done by the stock; named, so that a test of the money alone can put its own in its place.
+final goodsBackFromStock = goodsBackSeamProvider.overrideWithValue(const StockGoodsBackSeam());

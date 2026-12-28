@@ -38286,6 +38286,24 @@ abstract class AppLocalizations {
   /// **'Software version'**
   String get gobdProcedureVersionHeading;
 
+  /// The button beside a delivery of an order that takes goods of it back.
+  ///
+  /// In en, this message translates to:
+  /// **'Take goods back'**
+  String get goodsBackAction;
+
+  /// Said when nothing of the delivery is with the customer any more.
+  ///
+  /// In en, this message translates to:
+  /// **'Everything of this delivery is already back.'**
+  String get goodsBackNothing;
+
+  /// Asked when a delivery held several items and one of them comes back.
+  ///
+  /// In en, this message translates to:
+  /// **'Which goods come back?'**
+  String get goodsBackWhich;
+
   /// #4561 the goods delivery of an invoice or a quote
   ///
   /// In en, this message translates to:
@@ -38765,6 +38783,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{date}: {count, plural, one{1 line} other{{count} lines}}'**
   String goodsDeliveryRow(String date, int count);
+
+  /// After what is left to deliver of a line: how much of it came back from the customer and is sent again.
+  ///
+  /// In en, this message translates to:
+  /// **'{quantity} came back and are sent again'**
+  String goodsLineAgain(String quantity);
 
   /// #4561 the goods delivery of an invoice or a quote
   ///

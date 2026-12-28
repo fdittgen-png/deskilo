@@ -12894,6 +12894,9 @@
   "gobdProcedureSystemHeading": "System und Umfang",
   "gobdProcedureTitle": "Verfahrensdokumentation — {workspace}",
   "gobdProcedureVersionHeading": "Softwarestand",
+  "goodsBackAction": "Ware zurücknehmen",
+  "goodsBackNothing": "Von dieser Lieferung ist schon alles zurück.",
+  "goodsBackWhich": "Welche Ware kommt zurück?",
   "goodsDeliverAction": "Liefern",
   "@goodsDeliverAction": {
     "description": "#4561 the goods delivery of an invoice or a quote"
@@ -13269,6 +13272,7 @@
       }
     }
   },
+  "goodsLineAgain": "{quantity} kamen zurück und werden noch einmal geliefert",
   "goodsLineDone": "Vollständig geliefert",
   "@goodsLineDone": {
     "description": "#4561 the goods delivery of an invoice or a quote"

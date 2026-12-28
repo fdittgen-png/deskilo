@@ -24974,6 +24974,15 @@ class AppLocalizationsEs extends AppLocalizations {
   String get gobdProcedureVersionHeading => 'Versión del software';
 
   @override
+  String get goodsBackAction => 'Recoger artículos devueltos';
+
+  @override
+  String get goodsBackNothing => 'Todo lo de esta entrega ya ha vuelto.';
+
+  @override
+  String get goodsBackWhich => '¿Qué artículos vuelven?';
+
+  @override
   String get goodsDeliverAction => 'Entregar';
 
   @override
@@ -25333,6 +25342,11 @@ class AppLocalizationsEs extends AppLocalizations {
       one: '1 línea',
     );
     return '$date: $_temp0';
+  }
+
+  @override
+  String goodsLineAgain(String quantity) {
+    return '$quantity volvieron y se envían de nuevo';
   }
 
   @override

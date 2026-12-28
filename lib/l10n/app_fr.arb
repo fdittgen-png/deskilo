@@ -12894,6 +12894,9 @@
   "gobdProcedureSystemHeading": "Système et périmètre",
   "gobdProcedureTitle": "Documentation des procédures (Verfahrensdokumentation) — {workspace}",
   "gobdProcedureVersionHeading": "Version du logiciel",
+  "goodsBackAction": "Reprendre des marchandises",
+  "goodsBackNothing": "Tout ce qui a été livré ici est déjà revenu.",
+  "goodsBackWhich": "Quelles marchandises reviennent ?",
   "goodsDeliverAction": "Livrer",
   "@goodsDeliverAction": {
     "description": "#4561 the goods delivery of an invoice or a quote"
@@ -13269,6 +13272,7 @@
       }
     }
   },
+  "goodsLineAgain": "{quantity} sont revenus et sont livrés de nouveau",
   "goodsLineDone": "Entièrement livré",
   "@goodsLineDone": {
     "description": "#4561 the goods delivery of an invoice or a quote"

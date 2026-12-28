@@ -33253,6 +33253,18 @@
   "@gobdProcedureVersionHeading": {
     "description": "Procedure documentation (#2375): heading"
   },
+  "goodsBackAction": "Take goods back",
+  "@goodsBackAction": {
+    "description": "The button beside a delivery of an order that takes goods of it back."
+  },
+  "goodsBackNothing": "Everything of this delivery is already back.",
+  "@goodsBackNothing": {
+    "description": "Said when nothing of the delivery is with the customer any more."
+  },
+  "goodsBackWhich": "Which goods come back?",
+  "@goodsBackWhich": {
+    "description": "Asked when a delivery held several items and one of them comes back."
+  },
   "goodsDeliverAction": "Deliver",
   "@goodsDeliverAction": {
     "description": "#4561 the goods delivery of an invoice or a quote"
@@ -33786,6 +33798,15 @@
       },
       "count": {
         "type": "int"
+      }
+    }
+  },
+  "goodsLineAgain": "{quantity} came back and are sent again",
+  "@goodsLineAgain": {
+    "description": "After what is left to deliver of a line: how much of it came back from the customer and is sent again.",
+    "placeholders": {
+      "quantity": {
+        "type": "String"
       }
     }
   },
