@@ -33229,6 +33229,158 @@
   "@gobdProcedureVersionHeading": {
     "description": "Procedure documentation (#2375): heading"
   },
+  "goodsAbroadAskAddressCountry": "The delivery address has no country.",
+  "@goodsAbroadAskAddressCountry": {
+    "description": "The delivery address has no country"
+  },
+  "goodsAbroadAskCustomerCountry": "The customer has no country. It decides the VAT of the goods.",
+  "@goodsAbroadAskCustomerCountry": {
+    "description": "The customer has no country"
+  },
+  "goodsAbroadAskHomeVat": "The goods go from {from} to {to}. Somebody has to say that the home VAT is right.",
+  "@goodsAbroadAskHomeVat": {
+    "description": "Goods of a home customer cross a border",
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "goodsAbroadConfirming": "You confirm that the VAT of your own country is right for these goods, although they go from {from} to {to}. Your name and the day are kept.",
+  "@goodsAbroadConfirming": {
+    "description": "What the sheet confirms",
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "goodsAbroadCustomerAbroad": "The customer is in another country or is not taxed as one at home. DesKilo invoices goods only to customers at home for now.",
+  "@goodsAbroadCustomerAbroad": {
+    "description": "Why the goods cannot be invoiced"
+  },
+  "goodsAbroadFactCustomerCountry": "the customer’s country",
+  "@goodsAbroadFactCustomerCountry": {
+    "description": "A missing fact of a document with goods"
+  },
+  "goodsAbroadFactDeliveryCountry": "the country of the delivery address",
+  "@goodsAbroadFactDeliveryCountry": {
+    "description": "A missing fact of a goods line, after \"line 2: \""
+  },
+  "goodsAbroadFactHomeVat": "the goods go to or from another country, and nobody has confirmed the home VAT yet",
+  "@goodsAbroadFactHomeVat": {
+    "description": "A missing fact of a goods line, after \"line 2: \""
+  },
+  "goodsAbroadGiveCountry": "Add the country",
+  "@goodsAbroadGiveCountry": {
+    "description": "Button, and title of its sheet"
+  },
+  "goodsAbroadManagerAdds": "Somebody who may manage customers can add the country.",
+  "@goodsAbroadManagerAdds": {
+    "description": "No button: the reader may not change customers"
+  },
+  "goodsAbroadPersonAdds": "This person keeps their own details and adds the country in their profile.",
+  "@goodsAbroadPersonAdds": {
+    "description": "No button: the customer has an own profile"
+  },
+  "goodsAbroadProblemCountry": "Choose a country from the list.",
+  "@goodsAbroadProblemCountry": {
+    "description": "Refusal: not a country"
+  },
+  "goodsAbroadProblemKept": "What was confirmed is kept as it is. Confirm again if something else holds now.",
+  "@goodsAbroadProblemKept": {
+    "description": "Refusal: a record is never changed"
+  },
+  "goodsAbroadProblemOther": "Nothing was saved. Please try again.",
+  "@goodsAbroadProblemOther": {
+    "description": "Any other failure"
+  },
+  "goodsAbroadProblemReason": "Give a reason of 3 to 500 characters.",
+  "@goodsAbroadProblemReason": {
+    "description": "Refusal: the reason is too short or too long"
+  },
+  "goodsAbroadProblemRight": "You are not allowed to do this. Ask somebody who manages customers and invoices.",
+  "@goodsAbroadProblemRight": {
+    "description": "Refusal: a right is missing"
+  },
+  "goodsAbroadProblemSender": "Choose who sends the goods.",
+  "@goodsAbroadProblemSender": {
+    "description": "Refusal: no sender"
+  },
+  "goodsAbroadProblemWay": "The goods of this document no longer go that way. Close this and look at the document again.",
+  "@goodsAbroadProblemWay": {
+    "description": "Refusal: the document changed meanwhile"
+  },
+  "goodsAbroadReasonField": "Why the home VAT is right",
+  "@goodsAbroadReasonField": {
+    "description": "Field: why the home VAT is right"
+  },
+  "goodsAbroadSaid": "Home VAT from {from} to {to} confirmed by {name} on {day}. {sender}. {reason}",
+  "@goodsAbroadSaid": {
+    "description": "One line: who confirmed the home VAT; name may be a dash",
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      },
+      "day": {
+        "type": "String"
+      },
+      "sender": {
+        "type": "String"
+      },
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "goodsAbroadSayHomeVat": "Confirm the home VAT",
+  "@goodsAbroadSayHomeVat": {
+    "description": "Button, and title of its sheet"
+  },
+  "goodsAbroadSenderBusiness": "We send them ourselves",
+  "@goodsAbroadSenderBusiness": {
+    "description": "A sender"
+  },
+  "goodsAbroadSenderCarrierBusiness": "A carrier we ordered",
+  "@goodsAbroadSenderCarrierBusiness": {
+    "description": "A sender"
+  },
+  "goodsAbroadSenderCarrierCustomer": "A carrier the customer ordered",
+  "@goodsAbroadSenderCarrierCustomer": {
+    "description": "A sender"
+  },
+  "goodsAbroadSenderCustomer": "The customer takes them there",
+  "@goodsAbroadSenderCustomer": {
+    "description": "A sender"
+  },
+  "goodsAbroadSenderField": "Who sends the goods",
+  "@goodsAbroadSenderField": {
+    "description": "Field: who sends the goods"
+  },
+  "goodsAbroadTitleOk": "These goods can be invoiced",
+  "@goodsAbroadTitleOk": {
+    "description": "Heading of the notice: goods abroad, everything is said"
+  },
+  "goodsAbroadTitleOpen": "Something is missing before these goods can be invoiced",
+  "@goodsAbroadTitleOpen": {
+    "description": "Heading of the notice: a fact is missing"
+  },
+  "goodsAbroadTitleRefused": "These goods cannot be invoiced yet",
+  "@goodsAbroadTitleRefused": {
+    "description": "Heading of the notice: the customer is abroad"
+  },
   "goodsDeliverAction": "Deliver",
   "@goodsDeliverAction": {
     "description": "#4561 the goods delivery of an invoice or a quote"

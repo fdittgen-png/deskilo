@@ -24965,6 +24965,121 @@ class AppLocalizationsIt extends AppLocalizations {
   String get gobdProcedureVersionHeading => 'Versione del software';
 
   @override
+  String get goodsAbroadAskAddressCountry =>
+      'L’indirizzo di consegna non ha un Paese.';
+
+  @override
+  String get goodsAbroadAskCustomerCountry =>
+      'Il cliente non ha un Paese. Da esso dipende l’IVA della merce.';
+
+  @override
+  String goodsAbroadAskHomeVat(String from, String to) {
+    return 'La merce va da $from a $to. Qualcuno deve dire che l’IVA nazionale è quella giusta.';
+  }
+
+  @override
+  String goodsAbroadConfirming(String from, String to) {
+    return 'Lei conferma che l’IVA del Suo Paese è quella giusta per questa merce, anche se va da $from a $to. Il Suo nome e il giorno vengono conservati.';
+  }
+
+  @override
+  String get goodsAbroadCustomerAbroad =>
+      'Il cliente è in un altro Paese o non è tassato come un cliente nazionale. Per ora DesKilo fattura merci solo ai clienti del Paese.';
+
+  @override
+  String get goodsAbroadFactCustomerCountry => 'il Paese del cliente';
+
+  @override
+  String get goodsAbroadFactDeliveryCountry =>
+      'il Paese dell’indirizzo di consegna';
+
+  @override
+  String get goodsAbroadFactHomeVat =>
+      'la merce va in un altro Paese o ne proviene, e nessuno ha ancora confermato l’IVA nazionale';
+
+  @override
+  String get goodsAbroadGiveCountry => 'Aggiungi il Paese';
+
+  @override
+  String get goodsAbroadManagerAdds =>
+      'Chi può gestire i clienti può aggiungere il Paese.';
+
+  @override
+  String get goodsAbroadPersonAdds =>
+      'Questa persona gestisce i propri dati e aggiunge il Paese nel suo profilo.';
+
+  @override
+  String get goodsAbroadProblemCountry => 'Scelga un Paese dall’elenco.';
+
+  @override
+  String get goodsAbroadProblemKept =>
+      'Quanto confermato resta com’è. Confermi di nuovo se ora vale altro.';
+
+  @override
+  String get goodsAbroadProblemOther => 'Non è stato salvato nulla. Riprovi.';
+
+  @override
+  String get goodsAbroadProblemReason =>
+      'Indichi un motivo da 3 a 500 caratteri.';
+
+  @override
+  String get goodsAbroadProblemRight =>
+      'Non Le è consentito. Si rivolga a chi gestisce clienti e fatture.';
+
+  @override
+  String get goodsAbroadProblemSender => 'Scelga chi spedisce la merce.';
+
+  @override
+  String get goodsAbroadProblemWay =>
+      'La merce di questo documento non segue più quel percorso. Chiuda e riguardi il documento.';
+
+  @override
+  String get goodsAbroadReasonField => 'Perché l’IVA nazionale è quella giusta';
+
+  @override
+  String goodsAbroadSaid(
+    String from,
+    String to,
+    String name,
+    String day,
+    String sender,
+    String reason,
+  ) {
+    return 'IVA nazionale da $from a $to confermata da $name il $day. $sender. $reason';
+  }
+
+  @override
+  String get goodsAbroadSayHomeVat => 'Conferma l’IVA nazionale';
+
+  @override
+  String get goodsAbroadSenderBusiness => 'La spediamo noi';
+
+  @override
+  String get goodsAbroadSenderCarrierBusiness =>
+      'Un corriere incaricato da noi';
+
+  @override
+  String get goodsAbroadSenderCarrierCustomer =>
+      'Un corriere incaricato dal cliente';
+
+  @override
+  String get goodsAbroadSenderCustomer => 'La porta il cliente';
+
+  @override
+  String get goodsAbroadSenderField => 'Chi spedisce la merce';
+
+  @override
+  String get goodsAbroadTitleOk => 'Questa merce può essere fatturata';
+
+  @override
+  String get goodsAbroadTitleOpen =>
+      'Manca un dato per poter fatturare questa merce';
+
+  @override
+  String get goodsAbroadTitleRefused =>
+      'Questa merce non può ancora essere fatturata';
+
+  @override
   String get goodsDeliverAction => 'Consegnare';
 
   @override

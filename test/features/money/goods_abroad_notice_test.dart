@@ -1,0 +1,158 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+//
+// The notice of a quote or an order about goods that cross a border: what it says, which button it offers to whom, and that
+// a refused answer keeps what was typed.
+import 'package:deskilo/core/codes/dk_code.dart';
+import 'package:deskilo/core/failure/app_failure.dart';
+import 'package:deskilo/features/money/domain/goods_abroad.dart';
+import 'package:deskilo/features/money/domain/standalone_missing.dart';
+import 'package:deskilo/features/money/presentation/standalone/standalone_missing_text.dart';
+import 'package:deskilo/features/money/presentation/widgets/goods_abroad_notice.dart';
+import 'package:deskilo/features/money/presentation/widgets/goods_abroad_sheets.dart';
+import 'package:deskilo/features/money/providers/goods_abroad_providers.dart';
+import 'package:deskilo/l10n/app_localizations.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+import '../../helpers/mock_providers.dart';
+import '../../helpers/pump_app.dart';
+
+const _document = (workspaceId: 'w', subjectId: 's', isOrder: true, id: 'o');
+
+/// Keeps what was sent; refuses once with [refusal].
+class _Repository implements GoodsAbroadRepository {
+  Refusal? refusal;
+  final sent = <String>[];
+
+  void _take(String words) {
+    if (refusal case final error?) {
+      refusal = null;
+      throw error;
+    }
+    sent.add(words);
+  }
+
+  @override
+  Future<void> sayHomeVat(
+    GoodsDocument document, {
+    required String from,
+    required String to,
+    required GoodsSender? sender,
+    required String reason,
+  }) async => _take('$from $to ${sender?.wire} $reason');
+
+  @override
+  Future<void> giveCountry(GoodsDocument document, String country, {String? addressId}) async =>
+      _take('$country $addressId');
+}
+
+/// The server's answer for one line that goes from France to Germany with the answer [answer].
+GoodsAbroad _answer(String answer, {String by = 'business', bool may = true, List<Object?> said = const []}) =>
+    GoodsAbroad.of({
+      'country_by': by,
+      'country_may': may,
+      'address_may': may,
+      'lines': [
+        {'from': 'FR', 'to': 'DE', 'address_id': 'a1', 'answer': answer},
+      ],
+      'said': said,
+    })!;
+
+Future<_Repository> _pump(WidgetTester tester, GoodsAbroad answer) async {
+  final repository = _Repository();
+  await pumpApp(
+    tester,
+    Scaffold(
+      body: SingleChildScrollView(child: GoodsAbroadNotice(document: _document, answer: answer)),
+    ),
+    overrides: [...standardTestOverrides(), goodsAbroadRepositoryProvider.overrideWithValue(repository)],
+  );
+  await tester.pumpAndSettle();
+  return repository;
+}
+
+Finder _key(String key) => find.byKey(ValueKey(key));
+
+void main() {
+  testWidgets('the home VAT is confirmed with a sender and a reason; a refusal keeps what was typed', (tester) async {
+    final repository = await _pump(tester, _answer('home_vat'));
+    await tester.tap(_key('goods-abroad-home-vat-FR-DE'));
+    await tester.pumpAndSettle();
+    expect(_key('goods-abroad-confirming'), findsOneWidget);
+    await tester.enterText(
+      find.descendant(of: _key('goods-abroad-reason'), matching: find.byType(EditableText)),
+      'The tax office said so',
+    );
+    repository.refusal = const Refusal(code: DkCode.dkq24, details: 'sender');
+    await tester.tap(_key('goods-abroad-home-vat-submit'));
+    await tester.pumpAndSettle();
+    expect(find.text('Choose who sends the goods.'), findsOneWidget);
+    expect(find.text('The tax office said so'), findsOneWidget);
+    await tester.tap(_key('goods-abroad-sender'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('A carrier we ordered').last);
+    await tester.pumpAndSettle();
+    await tester.tap(_key('goods-abroad-home-vat-submit'));
+    await tester.pumpAndSettle();
+    expect(repository.sent, ['FR DE carrier_business The tax office said so']);
+    expect(_key('goods-abroad-confirming'), findsNothing);
+  });
+
+  testWidgets('a person with an own profile adds the country, so there is no button', (tester) async {
+    await _pump(tester, _answer('customer_country', by: 'person', may: false));
+    expect(_key('goods-abroad-person-adds'), findsOneWidget);
+    expect(find.byType(TextButton), findsNothing);
+  });
+
+  testWidgets('who may not change customers reads who can add the country', (tester) async {
+    await _pump(tester, _answer('customer_country', may: false));
+    expect(_key('goods-abroad-manager-adds'), findsOneWidget);
+    expect(find.byType(TextButton), findsNothing);
+  });
+
+  testWidgets('a missing country has its button, for the customer and for a saved address', (tester) async {
+    await _pump(tester, _answer('customer_country'));
+    expect(_key('goods-abroad-customer-country'), findsOneWidget);
+    await _pump(tester, _answer('delivery_country'));
+    expect(_key('goods-abroad-address-country-a1'), findsOneWidget);
+  });
+
+  testWidgets('a customer abroad is said and offers nothing', (tester) async {
+    await _pump(tester, _answer('customer_abroad'));
+    expect(find.text('These goods cannot be invoiced yet'), findsOneWidget);
+    expect(find.byType(TextButton), findsNothing);
+  });
+
+  testWidgets('what was said stands with name, sender and reason, on a narrow screen with large text', (tester) async {
+    tester.view.physicalSize = const Size(320, 640);
+    tester.view.devicePixelRatio = 1;
+    tester.platformDispatcher.textScaleFactorTestValue = 2;
+    addTearDown(tester.view.reset);
+    addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+    await _pump(
+      tester,
+      _answer('ok', said: [
+        {'from': 'FR', 'to': 'DE', 'sender': 'customer', 'reason': 'Own lorry', 'on': '2026-12-01', 'by': 'Ada Roth'},
+      ]),
+    );
+    expect(find.textContaining('Ada Roth'), findsOneWidget);
+    expect(find.textContaining('Own lorry'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
+  for (final locale in AppLocalizations.supportedLocales) {
+    test('no raw name reaches a page in ${locale.languageCode}', () {
+      final l10n = lookupAppLocalizations(locale);
+      final facts = [
+        StandaloneDraftFact.goodsCustomerCountry.wire,
+        for (final fact in ['goods_cross_border', 'goods_delivery_country', 'goods_home_vat']) 'line_2_$fact',
+      ];
+      expect(salesDocumentMissingList(l10n, facts), isNot(contains('_')));
+      expect(standaloneMissingList(l10n, facts), isNot(contains('_')));
+      final other = goodsAbroadProblemText(l10n, null, null);
+      for (final detail in ['sender', 'reason', 'way', 'country', 'append_only', 'own_profile']) {
+        expect(goodsAbroadProblemText(l10n, DkCode.dkq24, detail), isNot(anyOf(other, contains('_'))));
+      }
+    });
+  }
+}

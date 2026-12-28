@@ -1,7 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // What can be said of goods that cross a border: the app's twin of the server's goods_abroad_answer. The rows between the
-// marks of supabase/tests/database/goods_abroad.sql are the table both answer to.
+// marks of supabase/tests/database/goods_abroad.sql are the table both answer to. Below it the answer as a page reads it.
+import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 
 /// The answer for the goods of one line of a document.
 enum GoodsAbroadAnswer {
@@ -32,23 +33,142 @@ enum GoodsAbroadAnswer {
   static GoodsAbroadAnswer of(String? word) => values.firstWhere((a) => a.word == word, orElse: () => unknown);
 }
 
-/// What can be said of goods for a customer in [customer] with the VAT [treatment], sold from [seller], that leave [from] and
-/// go to [to]; [said] when a person said that the home VAT is right for this way. [codeOf] gives the one code of a country
-/// that has two.
+/// The way goods take: the country they leave [from], the one they go [to], and whether a person [said] that the home VAT is
+/// right for it.
+typedef GoodsWay = ({String from, String to, bool said});
+
+/// What can be said of goods for a customer in [customer] with the VAT [treatment], sold from [seller], that go the [way].
+/// [codeOf] gives the one code of a country that has two.
 GoodsAbroadAnswer goodsAbroadAnswer({
   required String customer,
   required String treatment,
   required String seller,
-  required String from,
-  required String to,
-  required bool said,
+  required GoodsWay way,
   required String Function(String code) codeOf,
 }) {
   String one(String code) => codeOf(code.trim().toUpperCase());
   final home = one(seller);
   if (one(customer).isEmpty) return GoodsAbroadAnswer.customerCountry;
   if (one(customer) != home || !const {'auto', 'domestic'}.contains(treatment)) return GoodsAbroadAnswer.customerAbroad;
-  if (one(to).isEmpty) return GoodsAbroadAnswer.deliveryCountry;
-  if (said || (one(from) == home && one(to) == home)) return GoodsAbroadAnswer.ok;
+  if (one(way.to).isEmpty) return GoodsAbroadAnswer.deliveryCountry;
+  if (way.said || (one(way.from) == home && one(way.to) == home)) return GoodsAbroadAnswer.ok;
   return GoodsAbroadAnswer.homeVat;
+}
+
+/// Who sends goods that cross a border.
+enum GoodsSender {
+  business('business'),
+  customer('customer'),
+
+  /// A carrier the business ordered.
+  carrierBusiness('carrier_business'),
+
+  /// A carrier the customer ordered.
+  carrierCustomer('carrier_customer');
+
+  const GoodsSender(this.wire);
+
+  /// The server's word.
+  final String wire;
+
+  /// The sender the server calls [word]; null for a word this app does not know.
+  static GoodsSender? of(String word) => values.where((s) => s.wire == word).firstOrNull;
+}
+
+/// One goods line of the answer: where it goes, and what can be said of it.
+typedef GoodsAbroadLine = ({String from, String to, String? addressId, GoodsAbroadAnswer answer});
+
+/// What somebody said about the home VAT of one way.
+typedef GoodsHomeVatSaid = ({String from, String to, GoodsSender? sender, String reason, DateTime? on, String by});
+
+/// The answer the server gives for the goods of a quote or an order.
+class GoodsAbroad {
+  const GoodsAbroad._({
+    required this.byPerson,
+    required this.countryMay,
+    required this.addressMay,
+    required this.lines,
+    required this.said,
+  });
+
+  /// Reads `goods_abroad`; null for a document without goods and for a server that does not answer it.
+  static GoodsAbroad? of(Object? raw) {
+    if (raw is! Map) return null;
+    final r = JsonReader.of(raw, context: 'goods abroad');
+    Iterable<JsonReader> each(String key) => switch (raw[key]) {
+      final List<Object?> rows => rows.map((row) => JsonReader.of(row, context: 'goods abroad $key')),
+      _ => const [],
+    };
+    return GoodsAbroad._(
+      byPerson: r.stringOr('country_by') == 'person',
+      countryMay: r.isTrue('country_may'),
+      addressMay: r.isTrue('address_may'),
+      lines: [
+        for (final l in each('lines'))
+          (
+            from: l.stringOr('from'),
+            to: l.stringOr('to'),
+            addressId: l.stringOrNull('address_id'),
+            answer: GoodsAbroadAnswer.of(l.stringOrNull('answer')),
+          ),
+      ],
+      said: [
+        for (final s in each('said'))
+          (
+            from: s.stringOr('from'),
+            to: s.stringOr('to'),
+            sender: GoodsSender.of(s.stringOr('sender')),
+            reason: s.stringOr('reason'),
+            on: DateTime.tryParse(s.stringOr('on')),
+            by: s.stringOr('by'),
+          ),
+      ],
+    );
+  }
+
+  /// The customer is a person with a profile, who adds a missing country there.
+  final bool byPerson;
+
+  /// Whether who reads may give the customer's country, and that of a saved address.
+  final bool countryMay, addressMay;
+  final List<GoodsAbroadLine> lines;
+
+  /// What was said about the home VAT, the latest of each way.
+  final List<GoodsHomeVatSaid> said;
+
+  /// Whether a line has the answer [answer].
+  bool has(GoodsAbroadAnswer answer) => lines.any((l) => l.answer == answer);
+
+  /// Every line can be invoiced.
+  bool get ok => lines.every((l) => l.answer == GoodsAbroadAnswer.ok);
+
+  /// The ways of the lines somebody still has to confirm, each once.
+  Set<({String from, String to})> get waysOpen => {
+    for (final l in lines)
+      if (l.answer == GoodsAbroadAnswer.homeVat) (from: l.from, to: l.to),
+  };
+
+  /// The addresses without a country, each once; null is the customer's own.
+  Set<String?> get addressesOpen => {
+    for (final l in lines)
+      if (l.answer == GoodsAbroadAnswer.deliveryCountry) l.addressId,
+  };
+}
+
+/// The document whose goods are asked about.
+typedef GoodsDocument = ({String workspaceId, String subjectId, bool isOrder, String id});
+
+/// Writes what a person supplies about goods that cross a border.
+abstract interface class GoodsAbroadRepository {
+  /// Records that the home VAT is right for the goods of [document] that go the way [from] to [to].
+  Future<void> sayHomeVat(
+    GoodsDocument document, {
+    required String from,
+    required String to,
+    required GoodsSender? sender,
+    required String reason,
+  });
+
+  /// Gives the customer of [document] the [country] its record lacks, or its saved address [addressId].
+  Future<void> giveCountry(GoodsDocument document, String country, {String? addressId});
 }

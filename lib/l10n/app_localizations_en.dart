@@ -24761,6 +24761,119 @@ class AppLocalizationsEn extends AppLocalizations {
   String get gobdProcedureVersionHeading => 'Software version';
 
   @override
+  String get goodsAbroadAskAddressCountry =>
+      'The delivery address has no country.';
+
+  @override
+  String get goodsAbroadAskCustomerCountry =>
+      'The customer has no country. It decides the VAT of the goods.';
+
+  @override
+  String goodsAbroadAskHomeVat(String from, String to) {
+    return 'The goods go from $from to $to. Somebody has to say that the home VAT is right.';
+  }
+
+  @override
+  String goodsAbroadConfirming(String from, String to) {
+    return 'You confirm that the VAT of your own country is right for these goods, although they go from $from to $to. Your name and the day are kept.';
+  }
+
+  @override
+  String get goodsAbroadCustomerAbroad =>
+      'The customer is in another country or is not taxed as one at home. DesKilo invoices goods only to customers at home for now.';
+
+  @override
+  String get goodsAbroadFactCustomerCountry => 'the customer’s country';
+
+  @override
+  String get goodsAbroadFactDeliveryCountry =>
+      'the country of the delivery address';
+
+  @override
+  String get goodsAbroadFactHomeVat =>
+      'the goods go to or from another country, and nobody has confirmed the home VAT yet';
+
+  @override
+  String get goodsAbroadGiveCountry => 'Add the country';
+
+  @override
+  String get goodsAbroadManagerAdds =>
+      'Somebody who may manage customers can add the country.';
+
+  @override
+  String get goodsAbroadPersonAdds =>
+      'This person keeps their own details and adds the country in their profile.';
+
+  @override
+  String get goodsAbroadProblemCountry => 'Choose a country from the list.';
+
+  @override
+  String get goodsAbroadProblemKept =>
+      'What was confirmed is kept as it is. Confirm again if something else holds now.';
+
+  @override
+  String get goodsAbroadProblemOther => 'Nothing was saved. Please try again.';
+
+  @override
+  String get goodsAbroadProblemReason =>
+      'Give a reason of 3 to 500 characters.';
+
+  @override
+  String get goodsAbroadProblemRight =>
+      'You are not allowed to do this. Ask somebody who manages customers and invoices.';
+
+  @override
+  String get goodsAbroadProblemSender => 'Choose who sends the goods.';
+
+  @override
+  String get goodsAbroadProblemWay =>
+      'The goods of this document no longer go that way. Close this and look at the document again.';
+
+  @override
+  String get goodsAbroadReasonField => 'Why the home VAT is right';
+
+  @override
+  String goodsAbroadSaid(
+    String from,
+    String to,
+    String name,
+    String day,
+    String sender,
+    String reason,
+  ) {
+    return 'Home VAT from $from to $to confirmed by $name on $day. $sender. $reason';
+  }
+
+  @override
+  String get goodsAbroadSayHomeVat => 'Confirm the home VAT';
+
+  @override
+  String get goodsAbroadSenderBusiness => 'We send them ourselves';
+
+  @override
+  String get goodsAbroadSenderCarrierBusiness => 'A carrier we ordered';
+
+  @override
+  String get goodsAbroadSenderCarrierCustomer =>
+      'A carrier the customer ordered';
+
+  @override
+  String get goodsAbroadSenderCustomer => 'The customer takes them there';
+
+  @override
+  String get goodsAbroadSenderField => 'Who sends the goods';
+
+  @override
+  String get goodsAbroadTitleOk => 'These goods can be invoiced';
+
+  @override
+  String get goodsAbroadTitleOpen =>
+      'Something is missing before these goods can be invoiced';
+
+  @override
+  String get goodsAbroadTitleRefused => 'These goods cannot be invoiced yet';
+
+  @override
   String get goodsDeliverAction => 'Deliver';
 
   @override

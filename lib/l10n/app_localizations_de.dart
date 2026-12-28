@@ -25012,6 +25012,123 @@ class AppLocalizationsDe extends AppLocalizations {
   String get gobdProcedureVersionHeading => 'Softwarestand';
 
   @override
+  String get goodsAbroadAskAddressCountry =>
+      'Bei der Lieferadresse fehlt das Land.';
+
+  @override
+  String get goodsAbroadAskCustomerCountry =>
+      'Beim Kunden fehlt das Land. Davon hängt die Umsatzsteuer der Ware ab.';
+
+  @override
+  String goodsAbroadAskHomeVat(String from, String to) {
+    return 'Die Ware geht von $from nach $to. Jemand muss sagen, dass die inländische Umsatzsteuer richtig ist.';
+  }
+
+  @override
+  String goodsAbroadConfirming(String from, String to) {
+    return 'Sie bestätigen, dass für diese Ware die Umsatzsteuer Ihres Landes richtig ist, obwohl sie von $from nach $to geht. Ihr Name und der Tag werden festgehalten.';
+  }
+
+  @override
+  String get goodsAbroadCustomerAbroad =>
+      'Der Kunde ist in einem anderen Land oder wird nicht wie ein inländischer besteuert. DesKilo stellt Waren vorerst nur Kunden im Inland in Rechnung.';
+
+  @override
+  String get goodsAbroadFactCustomerCountry => 'das Land des Kunden';
+
+  @override
+  String get goodsAbroadFactDeliveryCountry => 'das Land der Lieferadresse';
+
+  @override
+  String get goodsAbroadFactHomeVat =>
+      'die Ware geht in ein anderes Land oder kommt von dort, und noch niemand hat die inländische Umsatzsteuer bestätigt';
+
+  @override
+  String get goodsAbroadGiveCountry => 'Land ergänzen';
+
+  @override
+  String get goodsAbroadManagerAdds =>
+      'Wer Kunden verwalten darf, kann das Land ergänzen.';
+
+  @override
+  String get goodsAbroadPersonAdds =>
+      'Diese Person verwaltet ihre Daten selbst und ergänzt das Land in ihrem Profil.';
+
+  @override
+  String get goodsAbroadProblemCountry => 'Wählen Sie ein Land aus der Liste.';
+
+  @override
+  String get goodsAbroadProblemKept =>
+      'Was bestätigt wurde, bleibt, wie es ist. Bestätigen Sie erneut, wenn jetzt etwas anderes gilt.';
+
+  @override
+  String get goodsAbroadProblemOther =>
+      'Es wurde nichts gespeichert. Bitte versuchen Sie es erneut.';
+
+  @override
+  String get goodsAbroadProblemReason =>
+      'Geben Sie einen Grund mit 3 bis 500 Zeichen an.';
+
+  @override
+  String get goodsAbroadProblemRight =>
+      'Sie dürfen das nicht. Wenden Sie sich an jemanden, der Kunden und Rechnungen verwaltet.';
+
+  @override
+  String get goodsAbroadProblemSender => 'Wählen Sie, wer die Ware versendet.';
+
+  @override
+  String get goodsAbroadProblemWay =>
+      'Die Ware dieses Dokuments nimmt diesen Weg nicht mehr. Schließen Sie das Fenster und sehen Sie sich das Dokument erneut an.';
+
+  @override
+  String get goodsAbroadReasonField =>
+      'Warum die inländische Umsatzsteuer richtig ist';
+
+  @override
+  String goodsAbroadSaid(
+    String from,
+    String to,
+    String name,
+    String day,
+    String sender,
+    String reason,
+  ) {
+    return 'Inländische Umsatzsteuer von $from nach $to bestätigt von $name am $day. $sender. $reason';
+  }
+
+  @override
+  String get goodsAbroadSayHomeVat => 'Inländische Umsatzsteuer bestätigen';
+
+  @override
+  String get goodsAbroadSenderBusiness => 'Wir versenden sie selbst';
+
+  @override
+  String get goodsAbroadSenderCarrierBusiness =>
+      'Ein Spediteur, den wir beauftragt haben';
+
+  @override
+  String get goodsAbroadSenderCarrierCustomer =>
+      'Ein Spediteur, den der Kunde beauftragt hat';
+
+  @override
+  String get goodsAbroadSenderCustomer => 'Der Kunde bringt sie selbst dorthin';
+
+  @override
+  String get goodsAbroadSenderField => 'Wer versendet die Ware';
+
+  @override
+  String get goodsAbroadTitleOk =>
+      'Diese Ware kann in Rechnung gestellt werden';
+
+  @override
+  String get goodsAbroadTitleOpen =>
+      'Es fehlt noch etwas, bevor diese Ware in Rechnung gestellt werden kann';
+
+  @override
+  String get goodsAbroadTitleRefused =>
+      'Diese Ware kann noch nicht in Rechnung gestellt werden';
+
+  @override
   String get goodsDeliverAction => 'Liefern';
 
   @override

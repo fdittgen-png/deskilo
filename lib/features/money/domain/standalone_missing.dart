@@ -61,6 +61,12 @@ enum StandaloneLineFact {
   units('units'),
   goodsOff('goods_off'),
   goodsCrossBorder('goods_cross_border'),
+
+  /// The goods of a customer at home change hands or end abroad, and nobody said that the home VAT is right.
+  goodsHomeVat('goods_home_vat'),
+
+  /// The address the goods go to says no country.
+  goodsDeliveryCountry('goods_delivery_country'),
   stockNotEnough('stock_not_enough'),
   stockPieces('stock_pieces'),
   stockLot('stock_lot'),
@@ -103,6 +109,9 @@ enum StandaloneDraftFact {
   totalMismatch('total_mismatch'),
   currency('currency'),
   unknownSubject('unknown_subject'),
+
+  /// The document has goods, and the customer's record says no country.
+  goodsCustomerCountry('goods_customer_country'),
   stockSalePlace('stock_sale_place'),
   goodsOff('goods_off'),
   draftStale('draft_stale'),

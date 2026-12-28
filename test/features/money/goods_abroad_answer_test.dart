@@ -26,9 +26,7 @@ void main() {
         customer: c[0],
         treatment: c[1],
         seller: c[2],
-        from: c[3],
-        to: c[4],
-        said: c[5].isNotEmpty,
+        way: (from: c[3], to: c[4], said: c[5].isNotEmpty),
         codeOf: (code) => code == 'GR' ? 'EL' : code,
       );
       expect(answer.word, c[6]);

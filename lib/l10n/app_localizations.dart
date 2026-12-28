@@ -38250,6 +38250,187 @@ abstract class AppLocalizations {
   /// **'Software version'**
   String get gobdProcedureVersionHeading;
 
+  /// The delivery address has no country
+  ///
+  /// In en, this message translates to:
+  /// **'The delivery address has no country.'**
+  String get goodsAbroadAskAddressCountry;
+
+  /// The customer has no country
+  ///
+  /// In en, this message translates to:
+  /// **'The customer has no country. It decides the VAT of the goods.'**
+  String get goodsAbroadAskCustomerCountry;
+
+  /// Goods of a home customer cross a border
+  ///
+  /// In en, this message translates to:
+  /// **'The goods go from {from} to {to}. Somebody has to say that the home VAT is right.'**
+  String goodsAbroadAskHomeVat(String from, String to);
+
+  /// What the sheet confirms
+  ///
+  /// In en, this message translates to:
+  /// **'You confirm that the VAT of your own country is right for these goods, although they go from {from} to {to}. Your name and the day are kept.'**
+  String goodsAbroadConfirming(String from, String to);
+
+  /// Why the goods cannot be invoiced
+  ///
+  /// In en, this message translates to:
+  /// **'The customer is in another country or is not taxed as one at home. DesKilo invoices goods only to customers at home for now.'**
+  String get goodsAbroadCustomerAbroad;
+
+  /// A missing fact of a document with goods
+  ///
+  /// In en, this message translates to:
+  /// **'the customer’s country'**
+  String get goodsAbroadFactCustomerCountry;
+
+  /// A missing fact of a goods line, after "line 2: "
+  ///
+  /// In en, this message translates to:
+  /// **'the country of the delivery address'**
+  String get goodsAbroadFactDeliveryCountry;
+
+  /// A missing fact of a goods line, after "line 2: "
+  ///
+  /// In en, this message translates to:
+  /// **'the goods go to or from another country, and nobody has confirmed the home VAT yet'**
+  String get goodsAbroadFactHomeVat;
+
+  /// Button, and title of its sheet
+  ///
+  /// In en, this message translates to:
+  /// **'Add the country'**
+  String get goodsAbroadGiveCountry;
+
+  /// No button: the reader may not change customers
+  ///
+  /// In en, this message translates to:
+  /// **'Somebody who may manage customers can add the country.'**
+  String get goodsAbroadManagerAdds;
+
+  /// No button: the customer has an own profile
+  ///
+  /// In en, this message translates to:
+  /// **'This person keeps their own details and adds the country in their profile.'**
+  String get goodsAbroadPersonAdds;
+
+  /// Refusal: not a country
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a country from the list.'**
+  String get goodsAbroadProblemCountry;
+
+  /// Refusal: a record is never changed
+  ///
+  /// In en, this message translates to:
+  /// **'What was confirmed is kept as it is. Confirm again if something else holds now.'**
+  String get goodsAbroadProblemKept;
+
+  /// Any other failure
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing was saved. Please try again.'**
+  String get goodsAbroadProblemOther;
+
+  /// Refusal: the reason is too short or too long
+  ///
+  /// In en, this message translates to:
+  /// **'Give a reason of 3 to 500 characters.'**
+  String get goodsAbroadProblemReason;
+
+  /// Refusal: a right is missing
+  ///
+  /// In en, this message translates to:
+  /// **'You are not allowed to do this. Ask somebody who manages customers and invoices.'**
+  String get goodsAbroadProblemRight;
+
+  /// Refusal: no sender
+  ///
+  /// In en, this message translates to:
+  /// **'Choose who sends the goods.'**
+  String get goodsAbroadProblemSender;
+
+  /// Refusal: the document changed meanwhile
+  ///
+  /// In en, this message translates to:
+  /// **'The goods of this document no longer go that way. Close this and look at the document again.'**
+  String get goodsAbroadProblemWay;
+
+  /// Field: why the home VAT is right
+  ///
+  /// In en, this message translates to:
+  /// **'Why the home VAT is right'**
+  String get goodsAbroadReasonField;
+
+  /// One line: who confirmed the home VAT; name may be a dash
+  ///
+  /// In en, this message translates to:
+  /// **'Home VAT from {from} to {to} confirmed by {name} on {day}. {sender}. {reason}'**
+  String goodsAbroadSaid(
+    String from,
+    String to,
+    String name,
+    String day,
+    String sender,
+    String reason,
+  );
+
+  /// Button, and title of its sheet
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm the home VAT'**
+  String get goodsAbroadSayHomeVat;
+
+  /// A sender
+  ///
+  /// In en, this message translates to:
+  /// **'We send them ourselves'**
+  String get goodsAbroadSenderBusiness;
+
+  /// A sender
+  ///
+  /// In en, this message translates to:
+  /// **'A carrier we ordered'**
+  String get goodsAbroadSenderCarrierBusiness;
+
+  /// A sender
+  ///
+  /// In en, this message translates to:
+  /// **'A carrier the customer ordered'**
+  String get goodsAbroadSenderCarrierCustomer;
+
+  /// A sender
+  ///
+  /// In en, this message translates to:
+  /// **'The customer takes them there'**
+  String get goodsAbroadSenderCustomer;
+
+  /// Field: who sends the goods
+  ///
+  /// In en, this message translates to:
+  /// **'Who sends the goods'**
+  String get goodsAbroadSenderField;
+
+  /// Heading of the notice: goods abroad, everything is said
+  ///
+  /// In en, this message translates to:
+  /// **'These goods can be invoiced'**
+  String get goodsAbroadTitleOk;
+
+  /// Heading of the notice: a fact is missing
+  ///
+  /// In en, this message translates to:
+  /// **'Something is missing before these goods can be invoiced'**
+  String get goodsAbroadTitleOpen;
+
+  /// Heading of the notice: the customer is abroad
+  ///
+  /// In en, this message translates to:
+  /// **'These goods cannot be invoiced yet'**
+  String get goodsAbroadTitleRefused;
+
   /// #4561 the goods delivery of an invoice or a quote
   ///
   /// In en, this message translates to:
