@@ -535,6 +535,11 @@ jobs:
       - name: Tests with coverage (fast gate)
         id: tests
         continue-on-error: true
+        # Four processes, in twelve bundles instead of eight: a process keeps
+        # growing while its bundle lasts, and the Demo tests took one to 5.7 GB
+        # and left 687 MB to the runner (28 December 2026).
+        env:
+          TEST_BUNDLES_PER_CORE: 3
         run: bash scripts/test_shard_run.sh gate
 
       - name: Shard envelope
