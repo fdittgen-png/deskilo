@@ -1,4 +1,4 @@
 # restates my_waiting_v1 (1437) from its snapshot (supabase/schema/functions, pg_get_functiondef of the replayed schema), which
 # carries every patch; against it the change is what is added: the connections with businesses on other servers that wait for an
-# agreement or have a message that did not arrive. pgTAP 969 and 1489 run it.
-my_waiting_v1@1489
+# agreement or have a message that did not arrive. pgTAP 969 and 1490 run it.
+my_waiting_v1@1490
