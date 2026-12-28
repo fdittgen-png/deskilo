@@ -34,6 +34,12 @@ class _Repository implements GoodsAbroadRepository {
   }
 
   @override
+  Future<GoodsAbroad?> ofFreeInvoice(String workspaceId, String subjectId) async => null;
+
+  @override
+  Future<List<GoodsHomeVatSaid>> saidOnInvoice(String workspaceId, String invoiceId) async => const [];
+
+  @override
   Future<void> sayHomeVat(
     GoodsDocument document, {
     required String from,

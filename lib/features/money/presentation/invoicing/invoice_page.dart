@@ -38,6 +38,7 @@ import '../widgets/linked_invoice_standing.dart';
 import '../widgets/reminder_evidence_list.dart';
 import 'invoice_credit_story.dart';
 import 'invoice_details_section.dart';
+import 'invoice_home_vat_lines.dart';
 import 'invoice_page_bar.dart';
 import 'invoice_page_parts.dart';
 import 'invoice_story.dart';
@@ -260,6 +261,7 @@ class InvoicePage extends ConsumerWidget {
             const SizedBox(height: AppSpacing.md),
           ],
           InvoiceLinesCard(invoice: invoice),
+          InvoiceHomeVatLines(invoice: invoice),
           const SizedBox(height: AppSpacing.md),
           InvoicePdfCard(invoice: invoice),
         ],

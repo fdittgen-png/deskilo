@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// What a quote or an order says about its goods that cross a border: whether they can be invoiced, what is missing, and the
+// What a quote, an order or an invoice being written says about its goods that cross a border: whether they can be invoiced, what is missing, and the
 // button that supplies it.
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -23,11 +23,32 @@ String goodsSenderLabel(AppLocalizations l10n, GoodsSender? sender) => switch (s
   null => '',
 };
 
+/// What [said] says in one line: who confirmed the home VAT of a way, when, who sends the goods and why.
+String goodsHomeVatSaidText(BuildContext context, GoodsHomeVatSaid said) {
+  final l10n = context.l10n;
+  return l10n.goodsAbroadSaid(
+    localizedCountryName(l10n, said.from),
+    localizedCountryName(l10n, said.to),
+    said.by.isEmpty ? '–' : said.by,
+    switch (said.on) { final day? => quoteDate(context, day), null => '–' },
+    goodsSenderLabel(l10n, said.sender),
+    said.reason,
+  );
+}
+
 /// The notice of one document; nothing while every line is at home and nobody said anything.
 class GoodsAbroadNotice extends ConsumerWidget {
-  const GoodsAbroadNotice({super.key, required this.document, required this.answer});
+  const GoodsAbroadNotice({super.key, required this.document, required this.answer, this.onAnswered});
 
   final GoodsDocument document;
+
+  /// Called after an answer was taken, for a page that has more to read again than the documents.
+  final VoidCallback? onAnswered;
+
+  /// Opens the sheet of an answer and says when it was taken.
+  Future<void> _ask(Future<bool> Function() sheet) async {
+    if (await sheet()) onAnswered?.call();
+  }
 
   /// What the server answers; null for a document without goods.
   final GoodsAbroad? answer;
@@ -66,7 +87,8 @@ class GoodsAbroadNotice extends ConsumerWidget {
           if (a.has(GoodsAbroadAnswer.customerCountry)) ..._customerCountry(context, a, mayIssue: mayIssue),
           for (final id in a.addressesOpen) ..._addressCountry(context, a, id, mayIssue: mayIssue),
           for (final way in a.waysOpen) ..._homeVat(context, way, mayIssue: mayIssue),
-          for (final said in a.said) _said(context, said),
+          for (final said in a.said)
+            Text(goodsHomeVatSaidText(context, said), key: ValueKey('goods-abroad-said-${said.from}-${said.to}')),
         ],
       ),
     );
@@ -82,7 +104,7 @@ class GoodsAbroadNotice extends ConsumerWidget {
       else if (mayIssue && a.countryMay)
         TextButton(
           key: const ValueKey('goods-abroad-customer-country'),
-          onPressed: () => showGoodsCountrySheet(context, document),
+          onPressed: () => _ask(() => showGoodsCountrySheet(context, document)),
           child: Text(l10n.goodsAbroadGiveCountry),
         )
       else
@@ -98,7 +120,7 @@ class GoodsAbroadNotice extends ConsumerWidget {
       if (mayIssue && a.addressMay && id != null)
         TextButton(
           key: ValueKey('goods-abroad-address-country-$id'),
-          onPressed: () => showGoodsCountrySheet(context, document, addressId: id),
+          onPressed: () => _ask(() => showGoodsCountrySheet(context, document, addressId: id)),
           child: Text(l10n.goodsAbroadGiveCountry),
         )
       else
@@ -114,25 +136,9 @@ class GoodsAbroadNotice extends ConsumerWidget {
       if (mayIssue)
         TextButton(
           key: ValueKey('goods-abroad-home-vat-${way.from}-${way.to}'),
-          onPressed: () => showGoodsHomeVatSheet(context, document, from: way.from, to: way.to),
+          onPressed: () => _ask(() => showGoodsHomeVatSheet(context, document, from: way.from, to: way.to)),
           child: Text(l10n.goodsAbroadSayHomeVat),
         ),
     ];
-  }
-
-  /// Who confirmed the home VAT of a way, when, who sends the goods and why.
-  Widget _said(BuildContext context, GoodsHomeVatSaid said) {
-    final l10n = context.l10n;
-    return Text(
-      l10n.goodsAbroadSaid(
-        localizedCountryName(l10n, said.from),
-        localizedCountryName(l10n, said.to),
-        said.by.isEmpty ? '–' : said.by,
-        switch (said.on) { final day? => quoteDate(context, day), null => '–' },
-        goodsSenderLabel(l10n, said.sender),
-        said.reason,
-      ),
-      key: ValueKey('goods-abroad-said-${said.from}-${said.to}'),
-    );
   }
 }

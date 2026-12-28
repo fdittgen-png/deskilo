@@ -112,19 +112,45 @@ class GoodsAbroad {
             answer: GoodsAbroadAnswer.of(l.stringOrNull('answer')),
           ),
       ],
-      said: [
-        for (final s in each('said'))
-          (
-            from: s.stringOr('from'),
-            to: s.stringOr('to'),
-            sender: GoodsSender.of(s.stringOr('sender')),
-            reason: s.stringOr('reason'),
-            on: DateTime.tryParse(s.stringOr('on')),
-            by: s.stringOr('by'),
-          ),
-      ],
+      said: saidOf(raw['said']),
     );
   }
+
+  /// What can be said of the goods of an invoice written free, from the [facts] of its customer. Such an invoice knows no
+  /// delivery address, so only the customer is asked about. Null for a server that answers no facts.
+  static GoodsAbroad? ofFreeInvoice(Object? facts) {
+    if (facts is! Map) return null;
+    final r = JsonReader.of(facts, context: 'goods abroad facts');
+    final home = r.stringOr('seller_country');
+    final answer = goodsAbroadAnswer(
+      customer: r.stringOr('customer_country'),
+      treatment: r.stringOrNull('treatment') ?? 'auto',
+      seller: home,
+      way: (from: home, to: home, said: false),
+      // the facts name every country by its one code already
+      codeOf: (code) => code,
+    );
+    return of({
+      ...facts,
+      'lines': [
+        {'from': home, 'to': home, 'answer': answer.word},
+      ],
+    });
+  }
+
+  /// The records in [raw]: who said that the home VAT is right, each with its way.
+  static List<GoodsHomeVatSaid> saidOf(Object? raw) => [
+    for (final row in raw is List ? raw : const <Object?>[])
+      if (JsonReader.of(row, context: 'goods abroad said') case final s)
+        (
+          from: s.stringOr('from'),
+          to: s.stringOr('to'),
+          sender: GoodsSender.of(s.stringOr('sender')),
+          reason: s.stringOr('reason'),
+          on: DateTime.tryParse(s.stringOr('on')),
+          by: s.stringOr('by'),
+        ),
+  ];
 
   /// The customer is a person with a profile, who adds a missing country there.
   final bool byPerson;
@@ -155,11 +181,19 @@ class GoodsAbroad {
   };
 }
 
-/// The document whose goods are asked about.
+/// The document whose goods are asked about. An invoice written free is neither a quote nor an order: its id is empty, and
+/// only its customer can be given a country.
 typedef GoodsDocument = ({String workspaceId, String subjectId, bool isOrder, String id});
 
-/// Writes what a person supplies about goods that cross a border.
+/// Writes what a person supplies about goods that cross a border, and reads what no document carries.
 abstract interface class GoodsAbroadRepository {
+  /// What can be said of goods on an invoice written free for the customer [subjectId]; null where nothing is known.
+  Future<GoodsAbroad?> ofFreeInvoice(String workspaceId, String subjectId);
+
+  /// Who said that the home VAT is right for the goods of the invoice [invoiceId], for who issues invoices or sees the
+  /// finances; everybody else is refused.
+  Future<List<GoodsHomeVatSaid>> saidOnInvoice(String workspaceId, String invoiceId);
+
   /// Records that the home VAT is right for the goods of [document] that go the way [from] to [to].
   Future<void> sayHomeVat(
     GoodsDocument document, {

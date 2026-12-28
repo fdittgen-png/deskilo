@@ -11,7 +11,7 @@ import '../../../../country/postal_geography.dart';
 import '../../../demo_workspace_context.dart' show demoTaxReference;
 import '../../demo_feature_gate.dart' show demoFeatureRefusal;
 import '../../demo_orders_domain.dart';
-import '../../demo_workspace_domain.dart' show WorkspaceFeature, WorkspacePermission;
+import '../../demo_workspace_domain.dart' show WorkspaceFeature, WorkspacePermission, effectivePermissions;
 import '../../fake_billing_customers.dart';
 import '../../profile_repository.dart';
 import '../../workspace_repository.dart';
@@ -93,9 +93,8 @@ class DemoGoodsAbroad implements GoodsAbroadRepository {
     _Owner.billing => customers?.call().mayManage() ?? false,
     _Owner.identity => switch (_business()) {
       final b? =>
-        demoFeatureRefusal(b, WorkspaceFeature.managedProfiles,
-                workspaceId: workspaceId, right: WorkspacePermission.manageMembers) ==
-            null,
+        demoFeatureRefusal(b, WorkspaceFeature.managedProfiles, workspaceId: workspaceId) == null &&
+            _holds(b, workspaceId, const [WorkspacePermission.manageMembers]),
       null => false,
     },
     _Owner.person => false,
@@ -228,9 +227,47 @@ class DemoGoodsAbroad implements GoodsAbroadRepository {
 
   /// Keeps on the invoice [invoiceId] the records its draft [draftId] rests on.
   void issued(String workspaceId, String draftId, String invoiceId, String subjectId, List<StandaloneLine> lines) {
-    final said = ofDraft(workspaceId, draftId, subjectId, lines)?['said'] as List<Object?>? ?? const [];
-    final ids = {for (final s in said.cast<Map<String, Object?>>()) s['id']};
-    ofInvoice[invoiceId] = [for (final r in records) if (ids.contains(r.id)) r];
+    final answer = ofDraft(workspaceId, draftId, subjectId, lines);
+    if (answer == null) return;
+    final home = answer['seller_country'];
+    // goods that stay at home rest on no record, whatever was said of another way before
+    final ways = {
+      for (final l in (answer['lines']! as List<Object?>).cast<Map<String, Object?>>())
+        if (l['from'] != home || l['to'] != home) (l['from'], l['to']),
+    };
+    ofInvoice[invoiceId] = [
+      for (final s in (answer['said']! as List<Object?>).cast<Map<String, Object?>>())
+        if (ways.contains((s['from'], s['to']))) records.firstWhere((r) => r.id == s['id']),
+    ];
+  }
+
+  /// Refuses somebody who has none of the [rights] in the business [workspaceId], as the server does.
+  void _require(String workspaceId, List<WorkspacePermission> rights) {
+    final business = _business();
+    if (business == null) return;
+    if (!_holds(business, workspaceId, rights)) {
+      throw const PostgrestException(message: 'you may not do this', code: DkCode.dkn01);
+    }
+    if (demoFeatureRefusal(business, WorkspaceFeature.invoicing, workspaceId: workspaceId) case final refusal?) throw refusal;
+  }
+
+  /// Whether the visitor holds one of the [rights] in the business [workspaceId]. The question whether a function is on does
+  /// not answer that: it looks at a right only where the function is off.
+  bool _holds(FakeWorkspaceRepository business, String workspaceId, List<WorkspacePermission> rights) {
+    final space = business.target(workspaceId);
+    return space != null && rights.any(effectivePermissions(business.myMember, space).contains);
+  }
+
+  @override
+  Future<GoodsAbroad?> ofFreeInvoice(String workspaceId, String subjectId) async {
+    _require(workspaceId, const [WorkspacePermission.issueInvoices]);
+    return GoodsAbroad.ofFreeInvoice(_facts(workspaceId, subjectId));
+  }
+
+  @override
+  Future<List<GoodsHomeVatSaid>> saidOnInvoice(String workspaceId, String invoiceId) async {
+    _require(workspaceId, const [WorkspacePermission.issueInvoices, WorkspacePermission.viewFinances]);
+    return GoodsAbroad.saidOf([for (final r in ofInvoice[invoiceId] ?? const <DemoHomeVatRecord>[]) _json(r)]);
   }
 
   Never _refuse(String detail) =>
@@ -244,12 +281,8 @@ class DemoGoodsAbroad implements GoodsAbroadRepository {
     required GoodsSender? sender,
     required String reason,
   }) async {
+    _require(document.workspaceId, const [WorkspacePermission.issueInvoices]);
     final business = _business();
-    if (business != null) {
-      final refusal = demoFeatureRefusal(business, WorkspaceFeature.invoicing,
-          workspaceId: document.workspaceId, right: WorkspacePermission.issueInvoices);
-      if (refusal != null) throw refusal;
-    }
     final read = document.isOrder ? orderOf : quoteOf;
     final revision =
         read(document.id, inForce: false) ??
