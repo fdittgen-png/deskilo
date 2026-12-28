@@ -31,12 +31,15 @@ create or replace function public.vat_return_states_apart(p_country text) return
 as $fn$
   select upper(btrim(coalesce(p_country, ''))) in ('CH', 'DE', 'ES', 'FR', 'GB', 'IT')
 $fn$;
+revoke execute on function public.vat_return_states_apart(text) from public, anon, authenticated;
 
 -- The category in which the return of a business in p_seller_country states a line sold without VAT, '' for a line without one; the twin of
 -- VatUntaxedKinds in the app. One row for each country: the names of exported goods, of a service outside the Union, of goods to a business
 -- in another country, of a sale at home the customer owes the VAT for, and of a line that is itself at 0 %. Work on a building abroad is O
--- everywhere. Goods without a country of the customer count as sold at home: nothing says that they left.
-create function public.vat_return_untaxed_category(p_line jsonb, p_buyer_country text, p_seller_country text)
+-- everywhere. Goods without a country of the customer count as sold at home: nothing says that they left. A country without a row, or none,
+-- keeps the category of the line. It takes the place of the function that knew the Spanish names alone.
+drop function public.vat_return_untaxed_category(jsonb, text);
+create function public.vat_return_untaxed_category(p_line jsonb, p_buyer_country text, p_seller_country text default '')
 returns text language sql immutable set search_path = public
 as $fn$
   select case
@@ -516,6 +519,4 @@ end;
 $function$;
 revoke execute on function public.vat_return_parts(uuid, date, date) from public, anon, authenticated;
 
--- the function that knew the Spanish names alone
-drop function public.vat_return_untaxed_category(jsonb, text);
 select public.set_deskilo_schema_version(1476);

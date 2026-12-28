@@ -1,6 +1,6 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
 -- Written by scripts/function_snapshot.py from pg_get_functiondef: never edited by hand (#4397).
-CREATE OR REPLACE FUNCTION public.vat_return_untaxed_category(p_line jsonb, p_buyer_country text, p_seller_country text)
+CREATE OR REPLACE FUNCTION public.vat_return_untaxed_category(p_line jsonb, p_buyer_country text, p_seller_country text DEFAULT ''::text)
  RETURNS text
  LANGUAGE sql
  IMMUTABLE
