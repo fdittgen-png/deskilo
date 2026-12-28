@@ -203,11 +203,13 @@ class _CustomerOrderScreenState extends ConsumerState<CustomerOrderScreen> {
               _run(workspaceId, (c) => c.amend(workspaceId, order.id), goTo: Routes.moneyOrderEdit(order.id)),
             ),
           ),
-          PageMoreEntry(
-            key: const ValueKey('order-cancel'),
-            label: l10n.orderCancelAction,
-            onSelected: () => unawaited(_cancel(workspaceId, order)),
-          ),
+          // while something of a delivery counts the order is invoiced or its rest closed instead
+          if (order.cancellable)
+            PageMoreEntry(
+              key: const ValueKey('order-cancel'),
+              label: l10n.orderCancelAction,
+              onSelected: () => unawaited(_cancel(workspaceId, order)),
+            ),
         ],
       ],
     ];

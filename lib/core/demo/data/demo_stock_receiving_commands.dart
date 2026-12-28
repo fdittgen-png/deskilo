@@ -100,7 +100,7 @@ class DemoStockReceivingCommands implements StockReceivingCommands {
           quantities: {for (final l in delivery.lines) l.lineNo: exact(l.quantity)},
           rejected: {
             for (final r in delivery.rejected)
-              r.lineNo: ReceiptRejection(quantity: exact(r.quantity), reason: r.reason),
+              r.lineNo: ReceiptRejection(quantity: exact(r.quantity), reason: r.reason, again: r.again),
           },
         ),
       );

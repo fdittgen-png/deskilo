@@ -6,7 +6,7 @@ CREATE OR REPLACE FUNCTION public.purchase_order_arrival_state(p_order_id uuid)
  STABLE SECURITY DEFINER
  SET search_path TO ''
 AS $function$
-  select case when bool_and(l.received_quantity + l.rejected_quantity >= l.quantity) then 'received'
+  select case when bool_and(l.received_quantity + l.rejected_quantity - l.replaced_quantity >= l.quantity) then 'received'
               when bool_or(l.received_quantity + l.rejected_quantity > 0) then 'partly_received' else 'sent' end
     from public.purchase_order_lines l where l.order_id = p_order_id;
 $function$

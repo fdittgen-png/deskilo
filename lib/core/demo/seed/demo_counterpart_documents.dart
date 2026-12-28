@@ -183,7 +183,7 @@ class DemoSharedDocuments implements SharedOrderDocuments {
         for (final l in order.lines)
           '${l.lineNo}': (
             lineNo: l.lineNo,
-            arrived: num.parse((l.receivedQuantity + l.rejectedQuantity).text),
+            arrived: num.parse((l.receivedQuantity + l.refusedForGood).text),
             bill: _billOf(row, order, l.lineNo),
           ),
       },
@@ -214,7 +214,7 @@ class DemoSharedDocuments implements SharedOrderDocuments {
       final was = had[purchase?.id];
       final other = sale == null || purchase == null || !sameWords(sale, purchase);
       if (was != null) {
-        final arrived = num.parse((was.receivedQuantity + was.rejectedQuantity).text);
+        final arrived = num.parse((was.receivedQuantity + was.refusedForGood).text);
         if (arrived > 0 && (other || sale.quantity < arrived)) return held(CounterpartSyncReason.received, was.lineNo);
         final bill = _billOf(row, order, was.lineNo);
         if (bill.isNotEmpty &&
@@ -239,6 +239,7 @@ class DemoSharedDocuments implements SharedOrderDocuments {
           sellerShipsOn: was?.sellerShipsOn,
           receivedQuantity: was?.receivedQuantity,
           rejectedQuantity: was?.rejectedQuantity,
+          replacedQuantity: was?.replacedQuantity,
         ),
       );
     }

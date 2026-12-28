@@ -25213,6 +25213,15 @@ class AppLocalizationsDe extends AppLocalizations {
       'DesKilo konnte nicht prüfen, ob diese Ware in Rechnung gestellt werden kann.';
 
   @override
+  String get goodsBackAction => 'Ware zurücknehmen';
+
+  @override
+  String get goodsBackNothing => 'Von dieser Lieferung ist schon alles zurück.';
+
+  @override
+  String get goodsBackWhich => 'Welche Ware kommt zurück?';
+
+  @override
   String get goodsDeliverAction => 'Liefern';
 
   @override
@@ -25577,6 +25586,11 @@ class AppLocalizationsDe extends AppLocalizations {
       one: '1 Zeile',
     );
     return '$date: $_temp0';
+  }
+
+  @override
+  String goodsLineAgain(String quantity) {
+    return '$quantity kamen zurück und werden noch einmal geliefert';
   }
 
   @override
@@ -40622,6 +40636,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String get orderCancelAction => 'Auftrag stornieren';
 
   @override
+  String get orderCancelBuyerDone =>
+      'Die Bestellung Ihres Kunden ist schon vollständig oder abgeschlossen. Dieser Auftrag lässt sich deshalb nicht mehr stornieren.';
+
+  @override
   String get orderCancelKeep => 'Auftrag behalten';
 
   @override
@@ -47865,6 +47883,66 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get purchaseEntryWhoPaid => 'Wer hat bezahlt?';
+
+  @override
+  String get purchaseGoodsAgainCame =>
+      'An ihrer Stelle ist schon andere Ware angekommen. Das lässt sich nicht mehr zurücknehmen.';
+
+  @override
+  String purchaseGoodsAgainClosedLine(String quantity, String item) {
+    return 'Abgelehnt und abgeschlossen: $quantity $item';
+  }
+
+  @override
+  String purchaseGoodsAgainCount(String quantity) {
+    return '$quantity kommen noch einmal';
+  }
+
+  @override
+  String purchaseGoodsAgainLinked(String supplier) {
+    return '$supplier gibt an, ob diese Ware noch einmal geliefert wird.';
+  }
+
+  @override
+  String get purchaseGoodsAgainMissing =>
+      'Bitte geben Sie an, was mit der abgelehnten Ware geschieht.';
+
+  @override
+  String get purchaseGoodsAgainNoHint =>
+      'Die Ware ist in der Bestellung nicht offen. Wurde sie berechnet, schuldet Ihnen der Lieferant eine Gutschrift.';
+
+  @override
+  String get purchaseGoodsAgainOpen => 'Sie wird doch noch einmal geliefert';
+
+  @override
+  String purchaseGoodsAgainOpenLine(String quantity, String item) {
+    return 'Abgelehnt und noch einmal erwartet: $quantity $item';
+  }
+
+  @override
+  String get purchaseGoodsAgainQuestion =>
+      'Was geschieht mit der abgelehnten Ware?';
+
+  @override
+  String get purchaseGoodsAgainStop => 'Sie kommt nicht mehr';
+
+  @override
+  String get purchaseGoodsAgainStopConfirm => 'Abschließen';
+
+  @override
+  String purchaseGoodsAgainStopText(String quantity, String item) {
+    return '$quantity $item sind dann in der Bestellung nicht mehr offen. Wurde die Ware berechnet, schuldet Ihnen der Lieferant eine Gutschrift.';
+  }
+
+  @override
+  String get purchaseGoodsAgainStopTitle => 'Kommt diese Ware nicht mehr?';
+
+  @override
+  String get purchaseGoodsAgainYes => 'Der Lieferant liefert sie noch einmal';
+
+  @override
+  String get purchaseGoodsAgainYesHint =>
+      'Die Menge ist in der Bestellung wieder offen.';
 
   @override
   String get purchaseLinkInbox => 'Empfangene Rechnung verknüpfen';
@@ -69254,6 +69332,59 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get stockRequiredSupplier => 'Wählen Sie einen Lieferanten.';
+
+  @override
+  String stockReversalAgainAccepted(String quantity, String unit) {
+    return 'Die Kundin oder der Kunde hat den Rest angenommen: Höchstens $quantity $unit werden noch einmal geliefert. Nehmen Sie mehr zurück, dann in einer eigenen Rücknahme mit „Die Sache ist abgeschlossen“.';
+  }
+
+  @override
+  String get stockReversalAgainAllAccepted =>
+      'Die Kundin oder der Kunde hat diese Ware angenommen. Sie wird nicht noch einmal geliefert: Die Sache ist abgeschlossen. Schreiben Sie sie gut, wenn sie berechnet wurde.';
+
+  @override
+  String get stockReversalAgainClosed =>
+      'Zu diesem Auftrag wird nichts mehr geliefert: Sein Rest ist geschlossen, oder er wurde storniert. Wählen Sie „Die Sache ist abgeschlossen“.';
+
+  @override
+  String get stockReversalAgainEntryYes => 'Wird noch einmal geliefert';
+
+  @override
+  String get stockReversalAgainMissing =>
+      'Bitte geben Sie an, was mit dieser Ware geschieht.';
+
+  @override
+  String get stockReversalAgainNo => 'Die Sache ist abgeschlossen';
+
+  @override
+  String get stockReversalAgainNoDelivery =>
+      'Diese Ware ging nicht mit einer Lieferung zu einem Auftrag hinaus und kann deshalb nicht noch einmal geliefert werden. Wählen Sie „Die Sache ist abgeschlossen“.';
+
+  @override
+  String get stockReversalAgainNoHint =>
+      'Die Ware ist im Auftrag nicht wieder offen. Schreiben Sie sie gut, wenn sie berechnet wurde.';
+
+  @override
+  String get stockReversalAgainNotCorrected =>
+      'Der Auftrag zu dieser Ware ist geschlossen oder storniert. Diese Rückgabe kann deshalb nicht mehr korrigiert werden.';
+
+  @override
+  String get stockReversalAgainQuestion => 'Was geschieht mit dieser Ware?';
+
+  @override
+  String get stockReversalAgainWhole =>
+      'Der Auftrag nennt die Stücke dieser Zeile: Nur die ganze Zeile kann noch einmal geliefert werden, nicht ein Teil davon.';
+
+  @override
+  String get stockReversalAgainWholeAccepted =>
+      'Diese Position wird nur im Ganzen geliefert, und mindestens ein Teil davon wurde angenommen: Sie kann nicht noch einmal geliefert werden.';
+
+  @override
+  String get stockReversalAgainYes => 'Sie wird noch einmal geliefert';
+
+  @override
+  String get stockReversalAgainYesHint =>
+      'Die Menge ist im Auftrag wieder offen. Eine Gutschrift ist nicht nötig.';
 
   @override
   String get stockReversalBackTo => 'Die Ware kommt zurück nach';

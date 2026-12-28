@@ -76,20 +76,23 @@ class PurchaseOrderReceipt {
 
 /// #4968 -- goods of one line refused at the door: how many, and why.
 class ReceiptRejection {
-  const ReceiptRejection({required this.quantity, required this.reason});
+  const ReceiptRejection({required this.quantity, required this.reason, this.again});
 
   final ExactQuantity quantity;
   final String reason;
 
+  /// Whether the supplier sends others for them; null where nobody was asked, which counts as closed.
+  final bool? again;
+
   @override
   bool operator ==(Object other) =>
-      other is ReceiptRejection && other.quantity == quantity && other.reason == reason;
+      other is ReceiptRejection && other.quantity == quantity && other.reason == reason && other.again == again;
 
   @override
-  int get hashCode => Object.hash(quantity, reason);
+  int get hashCode => Object.hash(quantity, reason, again);
 }
 
-/// #4968 -- the lines the server records: `[{line_no, quantity, rejected_quantity?, rejection_reason?}]`, one per line
+/// #4968 -- the lines the server records: `[{line_no, quantity, rejected_quantity?, rejection_reason?, again?}]`, one per line
 /// that accepts or rejects something. #4963: each quantity is its exact canonical text, which the server reads as
 /// `numeric` digit for digit.
 List<Map<String, Object>> _receiptWireLines(
@@ -104,6 +107,7 @@ List<Map<String, Object>> _receiptWireLines(
         if (rejected[no] case final r? when r.quantity > ExactQuantity.zero) ...{
           'rejected_quantity': r.quantity.text,
           'rejection_reason': r.reason.trim(),
+          'again': ?r.again,
         },
       },
 ];
@@ -122,6 +126,9 @@ enum PurchaseOrderReceiptProblem {
   /// A line rejects goods without saying why (#4968).
   rejectionReason,
 
+  /// A line rejects goods, and nobody said whether the supplier sends others.
+  again,
+
   /// A quantity names a line the order does not have (#4963): refused, never dropped.
   unknownLine,
 
@@ -137,15 +144,18 @@ extension PurchaseOrderReceiving on PurchaseOrder {
 }
 
 extension PurchaseOrderLineRemaining on PurchaseOrderLine {
-  /// What is still to arrive of the line, exactly: what was rejected is not coming (#4968, #4963).
+  /// What is still to arrive of the line, exactly: what was refused is not coming, unless it is sent again.
   ExactQuantity get remaining =>
-      receiptLineLeft(ordered: ordered, received: receivedQuantity, rejected: rejectedQuantity);
+      receiptLineLeft(ordered: ordered, received: receivedQuantity, rejected: refusedForGood);
+
+  /// How much of what is still to arrive stands for refused goods that are sent again.
+  ExactQuantity get stillComesAgain => replacedQuantity < remaining ? replacedQuantity : remaining;
 
   /// Whether a delivery may accept [accepting] and reject [rejecting] of the line (purchase_match.dart).
   ReceiptLineProblem? problemOf(ExactQuantity accepting, ReceiptRejection? rejecting) => receiptLineProblem(
     ordered: ordered,
     received: receivedQuantity,
-    rejected: rejectedQuantity,
+    rejected: refusedForGood,
     accepting: accepting,
     rejecting: rejecting?.quantity,
     reason: rejecting?.reason ?? '',
@@ -161,8 +171,12 @@ class PurchaseOrderReceiptDraft {
     required this.quantities,
     this.rejected = const {},
     this.note = '',
+    this.asksAgain = false,
   });
 
+  /// Whether whoever records the delivery says if the supplier sends others for rejected goods; on an order shared with a
+  /// linked supplier that one says it.
+  final bool asksAgain;
   final PurchaseOrder order;
   final DateTime receivedOn;
 
@@ -207,9 +221,13 @@ class PurchaseOrderReceiptDraft {
       PurchaseOrderReceiptProblem.tooMany,
     if (_lineProblems.contains(ReceiptLineProblem.reason))
       PurchaseOrderReceiptProblem.rejectionReason,
+    if (asksAgain && rejected.values.any(lacksAnswer)) PurchaseOrderReceiptProblem.again,
     if (isoDay(receivedOn).compareTo(isoDay(today)) > 0)
       PurchaseOrderReceiptProblem.future,
   ];
+
+  /// Whether [r] rejects something of which nobody said if others come for it.
+  static bool lacksAnswer(ReceiptRejection r) => r.quantity > ExactQuantity.zero && r.again == null;
 
   /// The lines the server records: `[{line_no, quantity}]`, with what a line rejected and why.
   List<Map<String, Object>> toLines() => _receiptWireLines(quantities, rejected);

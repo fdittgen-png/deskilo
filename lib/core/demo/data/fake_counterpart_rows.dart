@@ -3,6 +3,7 @@
 // A shared order as the server keeps it, what one side asks the other to change on it, and how the lines of its two
 // documents belong together.
 
+import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show ExactQuantity;
 import '../demo_table.dart';
 import 'demo_orders_domain.dart';
 
@@ -83,8 +84,8 @@ class SharedOrderChange {
 }
 
 /// A delivery of the seller as the buyer was told it: [id] is the seller's own, by which it is known when it is told again;
-/// nobody reads it.
-typedef ToldDelivery = ({String id, SentDelivery said});
+/// nobody reads it. [again] is what of each line, by its number, went back to be sent again.
+typedef ToldDelivery = ({String id, SentDelivery said, Map<int, ExactQuantity> again});
 
 /// One shared order as the server keeps it, read by both businesses.
 class SharedOrderRow {
@@ -120,6 +121,10 @@ class SharedOrderRow {
 
   /// What the buyer was told of the seller's deliveries, the first one first; it keeps them when the link ends.
   final DemoTable<ToldDelivery> told = DemoTable((t) => t.id);
+
+  /// How many deliveries the buyer had been told of when it last booked goods of a line, by the line's number: a later one
+  /// is none of the booked, as long as the earlier ones cover them.
+  final Map<int, int> toldAtBooking = {};
 
   /// How the two stood when something was last said, answered or written; an ended link keeps it.
   CounterpartSyncState syncState = CounterpartSyncState.inSync;

@@ -20,6 +20,7 @@ import '../../../../core/trace/guarded.dart';
 import '../../../../core/trace/trace_logger.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../l10n/app_localizations.dart';
+import '../../application/purchase_goods_again.dart';
 import '../../application/purchase_order_commands.dart';
 import '../../domain/counterpart.dart';
 import '../../domain/purchase_match.dart';
@@ -29,6 +30,7 @@ import '../../providers/business_day_provider.dart';
 import '../../providers/counterpart_providers.dart';
 import '../purchase_order_stock_seam.dart';
 import 'delivery_outcome_check.dart';
+import 'purchase_goods_again.dart';
 import 'purchase_labels.dart';
 import 'purchase_order_receipt_line.dart';
 
@@ -43,8 +45,10 @@ class PurchaseOrderReceiptForm {
     required this.workspaceId,
     required this.order,
     required this.put,
-    required this.shipped,
-  }) : l10n = context.l10n,
+    required ({bool linked, Map<int, ExactQuantity> shipped}) supplier,
+  }) : shipped = supplier.shipped,
+       linked = supplier.linked,
+       l10n = context.l10n,
        format = appFormatOf(context),
        lines = [
          for (final l in order.lines)
@@ -69,18 +73,25 @@ class PurchaseOrderReceiptForm {
   }
 
   /// What a receipt of [order] starts with where its linked supplier shipped something: read again now, because nothing
-  /// tells the open page of a delivery. Empty for an order that is not shared, and where it cannot be read.
-  static Future<Map<int, ExactQuantity>> _shippedOf(ProviderContainer scope, String workspaceId, String orderId) async {
+  /// tells the open page of a delivery. Empty for an order that is not shared, and where it cannot be read. With it, whether the
+  /// supplier shares the order and so says itself which refused goods it sends again.
+  static Future<({bool linked, Map<int, ExactQuantity> shipped})> _shippedOf(ProviderContainer scope, String workspaceId, String orderId) async {
     final shared = counterpartsProvider(workspaceId);
     // the page reads the shared orders where the business has them; the form asks for nothing on its own
-    if (!scope.exists(shared)) return const {};
+    if (!scope.exists(shared)) return (linked: false, shipped: const <int, ExactQuantity>{});
+    var linked = false;
     try {
-      if (counterpartOf(await scope.read(shared.future), CounterpartKind.purchaseOrder, orderId) == null) return const {};
+      final known = await scope.read(shared.future);
+      linked = supplierSaysGoodsAgain(known, orderId);
+      if (counterpartOf(known, CounterpartKind.purchaseOrder, orderId) == null) return (linked: linked, shipped: const <int, ExactQuantity>{});
       final rows = await scope.refresh(shared.future);
-      return counterpartOf(rows, CounterpartKind.purchaseOrder, orderId)?.shipment?.proposed ?? const {};
+      return (
+        linked: supplierSaysGoodsAgain(rows, orderId),
+        shipped: counterpartOf(rows, CounterpartKind.purchaseOrder, orderId)?.shipment?.proposed ?? const <int, ExactQuantity>{},
+      );
     } on Object catch (e, st) {
       TraceLogger.instance.warn('money', 'what a linked supplier shipped was not read', error: e, stackTrace: st);
-      return const {}; // the form then opens with what is left, as for any order
+      return (linked: linked, shipped: const <int, ExactQuantity>{}); // the form then opens with what is left, as for any order
     }
   }
 
@@ -96,7 +107,7 @@ class PurchaseOrderReceiptForm {
     final put = await ref
         .read(purchaseOrderStockSeamProvider)
         ?.receiptPutAway(context, ref, workspaceId: workspaceId, order: order);
-    final shipped = await _shippedOf(scope, workspaceId, order.id);
+    final supplier = await _shippedOf(scope, workspaceId, order.id);
     if (!context.mounted) return;
     final form = PurchaseOrderReceiptForm._(
       context: context,
@@ -104,7 +115,7 @@ class PurchaseOrderReceiptForm {
       workspaceId: workspaceId,
       order: order,
       put: put,
-      shipped: shipped,
+      supplier: supplier,
     );
     await showAppFormSheet(
       context,
@@ -132,6 +143,12 @@ class PurchaseOrderReceiptForm {
 
   /// What the linked supplier shipped and nobody received yet, by the number of the line; empty for any other order.
   final Map<int, ExactQuantity> shipped;
+
+  /// Whether the supplier shares the order; it then says whether refused goods are sent again, and the form does not ask.
+  bool linked;
+
+  /// The answers given, by the number of the line: whether the supplier sends others for what it rejects.
+  final Map<int, bool?> _again = {};
 
   /// The field of the note.
   static const _note = 'note';
@@ -181,13 +198,18 @@ class PurchaseOrderReceiptForm {
 
   /// What [l] rejects with its reason; null when nothing is rejected.
   ReceiptRejection? _rejectionOf(PurchaseOrderLine l) =>
-      _rejected(l).isZero ? null : ReceiptRejection(quantity: _rejected(l), reason: fields.text('reason-${l.lineNo}'));
+      _rejected(l).isZero ? null : ReceiptRejection(
+          quantity: _rejected(l),
+          reason: fields.text('reason-${l.lineNo}'),
+          again: linked ? null : _again[l.lineNo],
+        );
 
   /// The delivery as entered.
   PurchaseOrderReceiptDraft _draft() => PurchaseOrderReceiptDraft(
     order: order,
     receivedOn: day.date ?? today,
     note: fields.text(_note),
+    asksAgain: !linked,
     quantities: {for (final l in lines) l.lineNo: _accepted(l)},
     rejected: {for (final l in lines) l.lineNo: ?_rejectionOf(l)},
   );
@@ -213,14 +235,17 @@ class PurchaseOrderReceiptForm {
     };
   }
 
-  /// The first problem of [l]: more than what is left, more rejected than arrived, or no reason for what is rejected.
+  /// The first problem of [l]: more than what is left, more rejected than arrived, or no reason or no answer for
+  /// what is rejected.
   FieldErrors _lineErrors(PurchaseOrderLine l) {
     final n = l.lineNo;
+    final refused = _rejectionOf(l);
     if (_arrived(l).isNegative || _arrived(l) > l.remaining) return {'line-$n': l10n.purchaseOrderReceiveTooMany};
     if (_accepted(l).isNegative) return {'rejected-$n': l10n.purchaseOrderReceiveRejectedTooMany};
     return {
-      if (l.problemOf(_accepted(l), _rejectionOf(l)) == ReceiptLineProblem.reason)
+      if (l.problemOf(_accepted(l), refused) == ReceiptLineProblem.reason)
         'reason-$n': l10n.purchaseOrderReceiveRejectionReasonNeeded,
+      if (!linked && refused != null && PurchaseOrderReceiptDraft.lacksAnswer(refused)) 'again-$n': l10n.purchaseGoodsAgainMissing,
     };
   }
 
@@ -240,6 +265,10 @@ class PurchaseOrderReceiptForm {
       },
       problem: (e) {
         _mayBeSaved = writeMayBeSaved(e);
+        // shared meanwhile: from now on the supplier says it, and the form no longer asks
+        final now = PurchaseGoodsAgainRefusal.of(e) == PurchaseGoodsAgainRefusal.linked;
+        linked = linked || now;
+        if (now) return l10n.purchaseGoodsAgainLinked(order.supplierName);
         return _mayBeSaved ? l10n.stockPutAwayMayBeSaved : l10n.purchaseOrderRefused;
       },
     );
@@ -323,6 +352,16 @@ class PurchaseOrderReceiptForm {
         fields: fields,
         accepted: () => _accepted(l),
         rejects: () => _rejected(l) > ExactQuantity.zero,
+        again: PurchaseGoodsAgainQuestion(
+          lineNo: l.lineNo,
+          supplier: order.supplierName,
+          linked: linked,
+          answer: _again[l.lineNo],
+          onAnswer: (answer) {
+            _again[l.lineNo] = answer;
+            refresh();
+          },
+        ),
       ),
       ...?put?.buildLine(context, l.lineNo, refresh),
       const FormGap(),

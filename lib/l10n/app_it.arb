@@ -12930,6 +12930,9 @@
   "goodsAbroadTitleOpen": "Manca un dato per poter fatturare questa merce",
   "goodsAbroadTitleRefused": "Questa merce non può ancora essere fatturata",
   "goodsAbroadUnread": "DesKilo non ha potuto verificare se questa merce può essere fatturata.",
+  "goodsBackAction": "Riprendere la merce",
+  "goodsBackNothing": "Tutto di questa consegna è già tornato.",
+  "goodsBackWhich": "Quale merce torna indietro?",
   "goodsDeliverAction": "Consegnare",
   "@goodsDeliverAction": {
     "description": "#4561 the goods delivery of an invoice or a quote"
@@ -13305,6 +13308,7 @@
       }
     }
   },
+  "goodsLineAgain": "{quantity} sono tornati e vengono inviati di nuovo",
   "goodsLineDone": "Consegnato per intero",
   "@goodsLineDone": {
     "description": "#4561 the goods delivery of an invoice or a quote"
@@ -21069,6 +21073,7 @@
   "orderAssignAdvance": "Assegna {amount} a questa fattura",
   "orderBelowDeposits": "Il nuovo totale è inferiore di {amount} alle fatture di acconto di questo ordine. Ne annulli prima una con una nota di credito, poi confermi la modifica.",
   "orderCancelAction": "Annulla l'ordine",
+  "orderCancelBuyerDone": "L'ordine del Suo cliente è già completo o chiuso: questo ordine non può più essere annullato.",
   "orderCancelKeep": "Mantieni l'ordine",
   "orderCancelReason": "Perché viene annullato? (facoltativo)",
   "orderCancelledBecause": "Annullato: {reason}",
@@ -23964,6 +23969,21 @@
   "purchaseEntryUnpaid": "Non ancora pagato",
   "purchaseEntryUnpaidHint": "Una fattura fornitore che lo spazio deve ancora pagare.",
   "purchaseEntryWhoPaid": "Chi ha pagato?",
+  "purchaseGoodsAgainCame": "Altra merce è già arrivata al suo posto: non si può più annullare.",
+  "purchaseGoodsAgainClosedLine": "Rifiutato e chiuso: {quantity} di {item}",
+  "purchaseGoodsAgainCount": "{quantity} in arrivo di nuovo",
+  "purchaseGoodsAgainLinked": "{supplier} indica se questa merce viene inviata di nuovo.",
+  "purchaseGoodsAgainMissing": "Indichi che cosa succede alla merce rifiutata.",
+  "purchaseGoodsAgainNoHint": "Non è aperta nell'ordine. Se è stata fatturata, il fornitore Le deve una nota di credito.",
+  "purchaseGoodsAgainOpen": "Alla fine viene inviata di nuovo",
+  "purchaseGoodsAgainOpenLine": "Rifiutato e inviato di nuovo: {quantity} di {item}",
+  "purchaseGoodsAgainQuestion": "Che cosa succede alla merce rifiutata?",
+  "purchaseGoodsAgainStop": "Non arriva più",
+  "purchaseGoodsAgainStopConfirm": "Chiudi la questione",
+  "purchaseGoodsAgainStopText": "{quantity} di {item} non sono più aperti nell'ordine. Se sono stati fatturati, il fornitore Le deve una nota di credito.",
+  "purchaseGoodsAgainStopTitle": "Questa merce non arriva più?",
+  "purchaseGoodsAgainYes": "Il fornitore la invia di nuovo",
+  "purchaseGoodsAgainYesHint": "La quantità è di nuovo aperta nell'ordine.",
   "purchaseLinkInbox": "Collega una fattura ricevuta",
   "purchaseLinkInboxEmpty": "Nessuna fattura ricevuta da collegare.",
   "purchaseLinkInboxFailed": "La fattura non è stata collegata. Il documento potrebbe essere cambiato nel frattempo: lo riapra e riprovi.",
@@ -35054,6 +35074,20 @@
   "@stockRequiredSupplier": {
     "description": "#4402 the supplier article sheet: said under the supplier when none is chosen yet (the app's own check)"
   },
+  "stockReversalAgainAccepted": "Il cliente ha accettato il resto: si possono inviare di nuovo al massimo {quantity} {unit}. Se ne riprende di più, lo faccia in un reso a parte con «La questione è chiusa».",
+  "stockReversalAgainAllAccepted": "Il cliente ha accettato questa merce. Non viene inviata di nuovo: la questione è chiusa. La accrediti con una nota di credito se è stata fatturata.",
+  "stockReversalAgainClosed": "Su questo ordine non si consegna più nulla: il resto è chiuso oppure è stato annullato. Scelga «La questione è chiusa».",
+  "stockReversalAgainEntryYes": "Inviata di nuovo",
+  "stockReversalAgainMissing": "Indichi che cosa succede a questa merce.",
+  "stockReversalAgainNo": "La questione è chiusa",
+  "stockReversalAgainNoDelivery": "Questa merce non è uscita con una consegna di un ordine, quindi non può essere inviata di nuovo. Scelga «La questione è chiusa».",
+  "stockReversalAgainNoHint": "Non è di nuovo aperta nell'ordine. La accrediti con una nota di credito se è stata fatturata.",
+  "stockReversalAgainNotCorrected": "L'ordine di questa merce è chiuso o annullato: questo reso non può più essere corretto.",
+  "stockReversalAgainQuestion": "Che cosa succede a questa merce?",
+  "stockReversalAgainWhole": "L'ordine nomina i pezzi di questa riga: si può inviare di nuovo solo la riga intera, non una parte.",
+  "stockReversalAgainWholeAccepted": "Questa riga viene consegnata solo per intero e almeno una parte è stata accettata: non può essere inviata di nuovo.",
+  "stockReversalAgainYes": "Viene inviata di nuovo",
+  "stockReversalAgainYesHint": "La quantità è di nuovo aperta nell'ordine. Non serve una nota di credito.",
   "stockReversalBackTo": "La merce torna a",
   "stockReversalCorrectionOpen": "Correggi questo movimento",
   "stockReversalCorrectionTitle": "Correggere un movimento",

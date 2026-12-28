@@ -25,8 +25,10 @@ class PurchaseOrderLine {
     this.severalCodes = false,
     ExactQuantity? receivedQuantity,
     ExactQuantity? rejectedQuantity,
+    ExactQuantity? replacedQuantity,
   }) : receivedQuantity = receivedQuantity ?? ExactQuantity.zero,
-       rejectedQuantity = rejectedQuantity ?? ExactQuantity.zero;
+       rejectedQuantity = rejectedQuantity ?? ExactQuantity.zero,
+       replacedQuantity = replacedQuantity ?? ExactQuantity.zero;
 
   factory PurchaseOrderLine.fromJson(Object? raw) {
     final r = JsonReader.of(raw, context: 'purchase order line');
@@ -43,6 +45,7 @@ class PurchaseOrderLine {
       severalCodes: r.boolOr('several_codes', fallback: false),
       receivedQuantity: orderQuantityOf(r.raw('received_quantity')),
       rejectedQuantity: orderQuantityOf(r.raw('rejected_quantity')),
+      replacedQuantity: orderQuantityOf(r.raw('replaced_quantity')),
     );
   }
 
@@ -74,6 +77,12 @@ class PurchaseOrderLine {
 
   /// #4968 -- what was refused at the door: never received, never put away, never charged.
   final ExactQuantity rejectedQuantity;
+
+  /// How much of what was refused is sent again: it is open on the order until it arrives.
+  final ExactQuantity replacedQuantity;
+
+  /// What was refused and does not come any more.
+  ExactQuantity get refusedForGood => rejectedQuantity - replacedQuantity;
 
   /// #4963 -- what was ordered, exactly: what a delivery is checked against (purchase_match.dart).
   ExactQuantity get ordered => orderQuantityOf(quantity);

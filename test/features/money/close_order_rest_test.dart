@@ -389,10 +389,16 @@ void main() {
       expect(tester.takeException(), isNull);
     });
 
+    testWidgets('at $width px a sales order of which no delivery counts any more can be cancelled', (tester) async {
+      await _openSales(tester, _sales(delivered: 0), size);
+      await _tap(tester, const ValueKey('order-more'));
+      expect(find.byKey(const ValueKey('order-cancel')), findsOneWidget);
+    });
     testWidgets('at $width px the rest of a sales order is closed with a reason, and page and list say it', (tester) async {
       final orders = _sales();
       await _openSales(tester, orders, size);
       await _tap(tester, const ValueKey('order-more'));
+      expect(find.byKey(const ValueKey('order-cancel')), findsNothing, reason: 'something of a delivery still counts');
       await _tap(tester, const ValueKey('order-close-rest'));
       expect(find.text(_en.orderRestHintSales), findsOneWidget);
       await _confirm(tester, 'Discontinued');

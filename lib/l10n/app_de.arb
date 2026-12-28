@@ -12930,6 +12930,9 @@
   "goodsAbroadTitleOpen": "Es fehlt noch etwas, bevor diese Ware in Rechnung gestellt werden kann",
   "goodsAbroadTitleRefused": "Diese Ware kann noch nicht in Rechnung gestellt werden",
   "goodsAbroadUnread": "DesKilo konnte nicht prüfen, ob diese Ware in Rechnung gestellt werden kann.",
+  "goodsBackAction": "Ware zurücknehmen",
+  "goodsBackNothing": "Von dieser Lieferung ist schon alles zurück.",
+  "goodsBackWhich": "Welche Ware kommt zurück?",
   "goodsDeliverAction": "Liefern",
   "@goodsDeliverAction": {
     "description": "#4561 the goods delivery of an invoice or a quote"
@@ -13305,6 +13308,7 @@
       }
     }
   },
+  "goodsLineAgain": "{quantity} kamen zurück und werden noch einmal geliefert",
   "goodsLineDone": "Vollständig geliefert",
   "@goodsLineDone": {
     "description": "#4561 the goods delivery of an invoice or a quote"
@@ -21069,6 +21073,7 @@
   "orderAssignAdvance": "{amount} dieser Rechnung zuordnen",
   "orderBelowDeposits": "Die neue Summe liegt {amount} unter den Anzahlungsrechnungen dieses Auftrags. Stornieren Sie zuerst eine davon mit einer Gutschrift und bestätigen Sie dann die Änderung.",
   "orderCancelAction": "Auftrag stornieren",
+  "orderCancelBuyerDone": "Die Bestellung Ihres Kunden ist schon vollständig oder abgeschlossen. Dieser Auftrag lässt sich deshalb nicht mehr stornieren.",
   "orderCancelKeep": "Auftrag behalten",
   "orderCancelReason": "Warum wird er storniert? (optional)",
   "orderCancelledBecause": "Storniert: {reason}",
@@ -23964,6 +23969,21 @@
   "purchaseEntryUnpaid": "Noch nicht bezahlt",
   "purchaseEntryUnpaidHint": "Eine Lieferantenrechnung, die der Raum noch bezahlen muss.",
   "purchaseEntryWhoPaid": "Wer hat bezahlt?",
+  "purchaseGoodsAgainCame": "An ihrer Stelle ist schon andere Ware angekommen. Das lässt sich nicht mehr zurücknehmen.",
+  "purchaseGoodsAgainClosedLine": "Abgelehnt und abgeschlossen: {quantity} {item}",
+  "purchaseGoodsAgainCount": "{quantity} kommen noch einmal",
+  "purchaseGoodsAgainLinked": "{supplier} gibt an, ob diese Ware noch einmal geliefert wird.",
+  "purchaseGoodsAgainMissing": "Bitte geben Sie an, was mit der abgelehnten Ware geschieht.",
+  "purchaseGoodsAgainNoHint": "Die Ware ist in der Bestellung nicht offen. Wurde sie berechnet, schuldet Ihnen der Lieferant eine Gutschrift.",
+  "purchaseGoodsAgainOpen": "Sie wird doch noch einmal geliefert",
+  "purchaseGoodsAgainOpenLine": "Abgelehnt und noch einmal erwartet: {quantity} {item}",
+  "purchaseGoodsAgainQuestion": "Was geschieht mit der abgelehnten Ware?",
+  "purchaseGoodsAgainStop": "Sie kommt nicht mehr",
+  "purchaseGoodsAgainStopConfirm": "Abschließen",
+  "purchaseGoodsAgainStopText": "{quantity} {item} sind dann in der Bestellung nicht mehr offen. Wurde die Ware berechnet, schuldet Ihnen der Lieferant eine Gutschrift.",
+  "purchaseGoodsAgainStopTitle": "Kommt diese Ware nicht mehr?",
+  "purchaseGoodsAgainYes": "Der Lieferant liefert sie noch einmal",
+  "purchaseGoodsAgainYesHint": "Die Menge ist in der Bestellung wieder offen.",
   "purchaseLinkInbox": "Empfangene Rechnung verknüpfen",
   "purchaseLinkInboxEmpty": "Keine empfangene Rechnung zum Verknüpfen.",
   "purchaseLinkInboxFailed": "Die Rechnung wurde nicht verknüpft. Der Beleg hat sich vielleicht inzwischen geändert: öffnen Sie ihn erneut und versuchen Sie es noch einmal.",
@@ -35054,6 +35074,20 @@
   "@stockRequiredSupplier": {
     "description": "#4402 the supplier article sheet: said under the supplier when none is chosen yet (the app's own check)"
   },
+  "stockReversalAgainAccepted": "Die Kundin oder der Kunde hat den Rest angenommen: Höchstens {quantity} {unit} werden noch einmal geliefert. Nehmen Sie mehr zurück, dann in einer eigenen Rücknahme mit „Die Sache ist abgeschlossen“.",
+  "stockReversalAgainAllAccepted": "Die Kundin oder der Kunde hat diese Ware angenommen. Sie wird nicht noch einmal geliefert: Die Sache ist abgeschlossen. Schreiben Sie sie gut, wenn sie berechnet wurde.",
+  "stockReversalAgainClosed": "Zu diesem Auftrag wird nichts mehr geliefert: Sein Rest ist geschlossen, oder er wurde storniert. Wählen Sie „Die Sache ist abgeschlossen“.",
+  "stockReversalAgainEntryYes": "Wird noch einmal geliefert",
+  "stockReversalAgainMissing": "Bitte geben Sie an, was mit dieser Ware geschieht.",
+  "stockReversalAgainNo": "Die Sache ist abgeschlossen",
+  "stockReversalAgainNoDelivery": "Diese Ware ging nicht mit einer Lieferung zu einem Auftrag hinaus und kann deshalb nicht noch einmal geliefert werden. Wählen Sie „Die Sache ist abgeschlossen“.",
+  "stockReversalAgainNoHint": "Die Ware ist im Auftrag nicht wieder offen. Schreiben Sie sie gut, wenn sie berechnet wurde.",
+  "stockReversalAgainNotCorrected": "Der Auftrag zu dieser Ware ist geschlossen oder storniert. Diese Rückgabe kann deshalb nicht mehr korrigiert werden.",
+  "stockReversalAgainQuestion": "Was geschieht mit dieser Ware?",
+  "stockReversalAgainWhole": "Der Auftrag nennt die Stücke dieser Zeile: Nur die ganze Zeile kann noch einmal geliefert werden, nicht ein Teil davon.",
+  "stockReversalAgainWholeAccepted": "Diese Position wird nur im Ganzen geliefert, und mindestens ein Teil davon wurde angenommen: Sie kann nicht noch einmal geliefert werden.",
+  "stockReversalAgainYes": "Sie wird noch einmal geliefert",
+  "stockReversalAgainYesHint": "Die Menge ist im Auftrag wieder offen. Eine Gutschrift ist nicht nötig.",
   "stockReversalBackTo": "Die Ware kommt zurück nach",
   "stockReversalCorrectionOpen": "Diese Bewegung korrigieren",
   "stockReversalCorrectionTitle": "Eine Bewegung korrigieren",

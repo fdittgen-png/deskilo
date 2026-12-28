@@ -24,25 +24,33 @@ const _owner = 'demo-member-owner';
 /// refusal leaves as the server's own (its code and message), as the real adapter reads it.
 class DemoStockReversals implements StockReversals {
   DemoStockReversals(this._ledger) : _book = StockReversalBook(_ledger.core) {
-    _ledger.reversedOf = _back;
+    _ledger
+      ..reversedOf = _book.backOf
+      ..againOf = (id) => _book.backOf(id, again: true);
   }
 
   final DemoStockLedger _ledger;
   final StockReversalBook _book;
-  final _answers = Replay<StockReturnResult>();
 
-  /// How much of the movement [id] is back: what was reversed of it, less what a correction undid of that again.
-  ExactQuantity _back(String id) => [
-    for (final e in _book.reversible([id])[id]?.reversals ?? const <StockReversalEntry>[])
-      e.quantity - (_book.reversible([e.movementId])[e.movementId]?.reversed ?? ExactQuantity.zero),
-  ].fold(ExactQuantity.zero, (a, b) => a + b);
+  /// Takes from whoever keeps the deliveries what may be sent again: whether the goods of a movement [may], how much [room]
+  /// its buyer left by what it accepted, and which movements go only [together]. What is not given stays as it was.
+  void goodsGoAgain({
+    bool Function(String movementId)? may,
+    ExactQuantity? Function(String movementId)? room,
+    Set<String> Function(String movementId)? together,
+  }) => _book
+    ..mayGoAgain = may ?? _book.mayGoAgain
+    ..againRoom = room ?? _book.againRoom
+    ..againTogether = together ?? _book.againTogether;
+
+  final _answers = Replay<StockReturnResult>();
 
   T _run<T>(String workspaceId, String code, String message, T Function(StockReversalBook book) run) {
     if (!_ledger.mine(workspaceId)) throw PostgrestException(message: message, code: code);
     try {
       return run(_book);
     } on StockCodeRefused catch (e, st) {
-      Error.throwWithStackTrace(PostgrestException(message: e.message, code: e.code), st);
+      Error.throwWithStackTrace(PostgrestException(message: e.message, code: e.code, details: e.details), st);
     }
   }
 
