@@ -70,6 +70,11 @@ class CreditNoteLineFields extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final words = reportStringsFor(context);
+    // a line that is credited with others says so
+    final grouped = {
+      for (final l in lines)
+        if (creditedTogether(l, lines).length > 1) l.lineId,
+    };
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -82,7 +87,7 @@ class CreditNoteLineFields extends StatelessWidget {
               invoiceLineText(words, l.line, period: invoice.period),
               _leftText(l10n, l),
             ),
-            helper: creditedTogether(l, lines).length > 1 ? l10n.invoiceCreditNoteTogether : null,
+            helper: grouped.contains(l.lineId) ? l10n.invoiceCreditNoteTogether : null,
             keyboardType: const TextInputType.numberWithOptions(decimal: true),
             inputFormatters: _quantityChars,
           ),

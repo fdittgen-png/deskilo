@@ -404,7 +404,10 @@ class DemoDepositBook {
 
   /// Whether [given] gives back only some of the lines [invoice] has about one deposit whose rate it kept.
   bool _partsPair(Invoice invoice, List<InvoiceLine> given) {
-    final kept = {for (final l in invoice.lines) if (l.deposit case final d? when d.role == DepositRole.rateOff) d.invoiceId};
+    final kept = {
+      for (final l in invoice.lines)
+        if (l.deposit case final d? when d.role == DepositRole.rateOff) d.invoiceId,
+    };
     num back(InvoiceLine line) => given.fold(0, (sum, g) => switch (g.commercial) {
       CommercialLineV1(:final creditsLineId, :final quantity) when creditsLineId == line.commercialLineId =>
         sum + (num.tryParse(quantity.text) ?? 0),

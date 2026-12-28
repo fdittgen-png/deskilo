@@ -296,6 +296,7 @@ end
 $fn$;
 -- ── 4. the next deposit ──
 -- What the deposits of a sale took, with the day each one's rate is of: a later change of the rate does not make it another's.
+-- restates 1467
 create or replace function public.order_deposits_taken(p_order_id uuid, p_quote_id uuid)
 returns jsonb language sql stable security definer set search_path = public as $fn$
   select coalesce(jsonb_agg(jsonb_build_object('percent', x.percent, 'category', x.category, 'for', x.kind, 'day', x.day, 'gross_minor', x.gross)
