@@ -8,15 +8,17 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-/// What each of these channels answers with: nothing, in its own encoding.
+/// What each of these channels answers with: nothing, or an empty list of actions, in its own encoding.
 final Map<String, ByteData?> _nothing = {
   SystemChannels.platform.name: SystemChannels.platform.codec.encodeSuccessEnvelope(null),
   for (final name in const [SwitcherCover.channelName, 'plugins.flutter.io/path_provider'])
     name: const StandardMethodCodec().encodeSuccessEnvelope(null),
+  // every field for text asks which actions the device offers on a text
+  SystemChannels.processText.name: SystemChannels.processText.codec.encodeSuccessEnvelope(const <Object?, Object?>{}),
 };
 
-/// Answers for a device that has kept no setting, has no folder to offer, and takes every title and cover; a channel a test
-/// answers itself stays with that test. To be taken back with [noDeviceAnswers].
+/// Answers for a device that has kept no setting, has no folder and no action on a text to offer, and takes every title and
+/// cover; a channel a test answers itself stays with that test. To be taken back with [noDeviceAnswers].
 void answerForTheDevice() {
   SharedPreferences.setMockInitialValues(const {});
   final messenger = TestWidgetsFlutterBinding.ensureInitialized().defaultBinaryMessenger;
