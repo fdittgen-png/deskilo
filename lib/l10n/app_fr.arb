@@ -39535,6 +39535,14 @@
   "@vatDeclInputVat": {
     "description": "#2357 input VAT: vatDeclInputVat"
   },
+  "vatDeclKindReverseAtHome": "autoliquidation dans le pays",
+  "@vatDeclKindReverseAtHome": {
+    "description": "One line of a VAT return, after its rate: a sale for which a customer in the seller's own country owes the VAT."
+  },
+  "vatDeclKindZeroAtHome": "taxé à 0 %",
+  "@vatDeclKindZeroAtHome": {
+    "description": "One line of a VAT return, after its rate: a sale at home that is taxable at the rate of zero, unlike an exempt one."
+  },
   "vatDeclLipeXml": "XML LIPE (liquidation périodique de TVA)",
   "@vatDeclLipeXml": {
     "description": "#2363 VAT filing files (ES, IT): vatDeclLipeXml"

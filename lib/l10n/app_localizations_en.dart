@@ -77217,6 +77217,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get vatDeclInputVat => 'Deductible VAT';
 
   @override
+  String get vatDeclKindReverseAtHome => 'reverse charge at home';
+
+  @override
+  String get vatDeclKindZeroAtHome => 'taxed at 0 %';
+
+  @override
   String get vatDeclLipeXml => 'LIPE XML (periodic VAT settlement)';
 
   @override

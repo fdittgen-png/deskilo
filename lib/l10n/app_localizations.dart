@@ -117704,6 +117704,18 @@ abstract class AppLocalizations {
   /// **'Deductible VAT'**
   String get vatDeclInputVat;
 
+  /// One line of a VAT return, after its rate: a sale for which a customer in the seller's own country owes the VAT.
+  ///
+  /// In en, this message translates to:
+  /// **'reverse charge at home'**
+  String get vatDeclKindReverseAtHome;
+
+  /// One line of a VAT return, after its rate: a sale at home that is taxable at the rate of zero, unlike an exempt one.
+  ///
+  /// In en, this message translates to:
+  /// **'taxed at 0 %'**
+  String get vatDeclKindZeroAtHome;
+
   /// #2363 VAT filing files (ES, IT): vatDeclLipeXml
   ///
   /// In en, this message translates to:
