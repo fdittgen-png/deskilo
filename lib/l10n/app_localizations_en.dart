@@ -50977,6 +50977,10 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get refusalDepositReceivedOnly =>
+      'The app makes a deposit invoice in your country only for money that has come in. Record the payment on the confirmed order, and the app makes the deposit invoice for it. Or invoice the whole.';
+
+  @override
   String get refusalEinvoiceAccountTaken =>
       'Another business on this installation is already connected with this account. An account serves one business: disconnect it there first, or enter this business\'s own account.';
 
@@ -56186,7 +56190,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get searchWordsWhatsappGroups =>
-      'chat, group link, invitation link, QR code, poster';
+      'chat, group link, invitation link, QR code, poster, class, send message, remove member';
 
   @override
   String get seatDayAhead => 'Ahead';
@@ -77425,6 +77429,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get vatDeclInputVat => 'Deductible VAT';
 
   @override
+  String get vatDeclKindReverseAtHome => 'reverse charge at home';
+
+  @override
+  String get vatDeclKindZeroAtHome => 'taxed at 0 %';
+
+  @override
   String get vatDeclLipeXml => 'LIPE XML (periodic VAT settlement)';
 
   @override
@@ -78381,6 +78391,25 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get whatsappClassCancelled => 'Cancelled';
+
+  @override
+  String whatsappClassCancelledText(String what) {
+    return 'Cancelled: $what';
+  }
+
+  @override
+  String get whatsappClassChanged => 'Changed';
+
+  @override
+  String whatsappClassChangedText(String what) {
+    return 'Changed: $what';
+  }
+
+  @override
+  String get whatsappClassPlanned => 'As planned';
+
+  @override
   String get whatsappFieldLabel => 'WhatsApp number';
 
   @override
@@ -78721,6 +78750,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get whatsappHint => '+44 7912 345678';
 
   @override
+  String get whatsappJoinedAsk => 'Say that you are in the group?';
+
+  @override
+  String get whatsappJoinedWho =>
+      'When the group is no longer meant for you, whoever manages the groups is reminded with your name to take you out. You can take this back at any time.';
+
+  @override
   String get whatsappNotNow => 'Not now';
 
   @override
@@ -78763,6 +78799,27 @@ class AppLocalizationsEn extends AppLocalizations {
   String whatsappSavedTapAgain(String action) {
     return 'Your number is saved. Please tap “$action” again.';
   }
+
+  @override
+  String get whatsappSendCopied => 'Copied. Paste it in the group.';
+
+  @override
+  String get whatsappSendMessages => 'Take the last messages along';
+
+  @override
+  String get whatsappSendRestricted =>
+      'Only some people may open the page behind the link.';
+
+  @override
+  String get whatsappSendTitle => 'Take a text to the WhatsApp group';
+
+  @override
+  String whatsappSendTo(String name) {
+    return 'To the group $name';
+  }
+
+  @override
+  String get whatsappSendWord => 'Send to WhatsApp';
 
   @override
   String whatsappShareAndAsk(String name) {
@@ -78811,6 +78868,44 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get whatsappTakeBack => 'Take back';
+
+  @override
+  String whatsappTakeOut(String name, String group) {
+    return 'Take $name out of the group $group';
+  }
+
+  @override
+  String get whatsappTakeOutDone => 'Done';
+
+  @override
+  String get whatsappTakeOutHint =>
+      'DesKilo does not know who is in the WhatsApp group.';
+
+  @override
+  String whatsappTakeOutPlace(String name, String place, String group) {
+    return '$name has no place in $place any more. Is $name still to be in the group $group?';
+  }
+
+  @override
+  String get whatsappTakeOutSomebody => 'Somebody';
+
+  @override
+  String get whatsappTieHint =>
+      'Only the people the group is meant for see the way into it.';
+
+  @override
+  String get whatsappTieLabel => 'WhatsApp group';
+
+  @override
+  String get whatsappTieMoved =>
+      'Somebody else changed this in the meantime. Please look at it once more.';
+
+  @override
+  String get whatsappTieNone => 'No group';
+
+  @override
+  String get whatsappTieOff =>
+      'This group is switched off, so nobody sees the way into it.';
 
   @override
   String get whatsappTitle => 'WhatsApp';

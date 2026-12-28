@@ -21,6 +21,8 @@ import '../../../core/ui/async_read_body.dart';
 import '../../../core/ui/scoped_messenger.dart';
 import '../../workspace/presentation/widgets/workspace_avatar.dart';
 import '../domain/class_offer.dart';
+import '../providers/class_whatsapp_place.dart';
+import 'business_class_desk.dart';
 import 'class_desk.dart';
 import 'class_offer_item.dart';
 import 'class_price_words.dart';
@@ -163,6 +165,11 @@ class _ClassOfferDetailsState extends ConsumerState<ClassOfferDetails> {
                     ),
                 ],
               ),
+            ),
+          // the groups are those of the open business; a class of another one is met in the directory only
+          if (widget.desk is BusinessClassDesk)
+            ref.watch(classWhatsappPlaceProvider)(
+              sessionForWhatsapp(offer.session, when: sessionWhenText(format, offer.session), gone: !here),
             ),
           if (others.isNotEmpty || choosing) ...[
             const Divider(),

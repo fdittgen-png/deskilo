@@ -47,4 +47,14 @@ class WhatsappGroupCommands {
 
   /// Deletes a group with what people said of it.
   Future<void> delete(String workspaceId, String groupId) => _groups.delete(workspaceId, groupId);
+
+  /// Ties a conversation to [groupId], or to none, when it is still tied to [seen].
+  Future<void> tieConversation(String conversationId, {required String? groupId, required String? seen}) =>
+      _groups.tieConversation(conversationId, groupId: groupId, seen: seen);
+
+  /// The words of those of [messageIds] that may go along to WhatsApp, as they are at this moment.
+  Future<Map<String, String>> wordsAlong(String conversationId, List<String> messageIds) => _groups.wordsAlong(conversationId, messageIds);
+
+  /// Says that somebody was taken out of a group in WhatsApp.
+  Future<void> takenOut(String workspaceId, String leaverId) => _groups.takenOut(workspaceId, leaverId);
 }

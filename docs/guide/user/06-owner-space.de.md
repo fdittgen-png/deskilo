@@ -1621,6 +1621,8 @@ Sie haben eine oder mehrere WhatsApp-Gruppen, und jede Person soll die finden, d
 
 - Jede Gruppe steht über der Liste der Mitglieder, und nur für die Leute, für die sie ist. Niemand sonst erfährt ihren Namen oder ihren Link.
 - Der QR-Code führt auf eine Seite von DesKilo, die jedes Mal prüft, ob die Gruppe für die Person gedacht ist. Ein Aushang bleibt gültig, wenn Sie den Link ersetzen.
+- Die Seite eines Kurses beim Buchen und sein Eintrag im **Stundenplan** zeigen die Gruppe, die für die Person gedacht ist. Wer den Kurs ändern darf, findet dort **An WhatsApp senden**: einen Text mit Kurs, Tag, Uhrzeit und Raum, **Wie geplant**, **Geändert** oder **Abgesagt**. Er nennt niemanden, der teilnimmt. Kopieren Sie ihn, öffnen Sie WhatsApp und fügen Sie ihn ein.
+- Wenn jemand, der **Ich bin dabei** gesagt hat, geht, die Rolle verliert oder seit 14 Tagen keinen Platz im Kurs mehr hat, sagt Ihnen **Was auf Sie wartet**, dass Sie die Person in WhatsApp aus der Gruppe nehmen. DesKilo weiß nicht, wer in der Gruppe ist, und nimmt niemanden heraus. Tippen Sie danach auf **Erledigt**.
 - Wenn Sie den Link in WhatsApp zurücksetzen, gilt der alte nicht mehr: Tragen Sie hier den neuen ein. Tun Sie das auch, wenn eine Gruppe für alle nur noch für einige ist.
 - Die Zeile einer Gruppe sagt, wie viele Personen melden, dass ihr Link nicht funktioniert.
 - **Ältere Versionen der App** kennen nur eine Gruppe. Sie zeigen den Link der dort gewählten Gruppe auch Leuten, deren Mitgliedschaft noch wartet oder ruht. Bei **Keine** zeigen sie keinen Link.

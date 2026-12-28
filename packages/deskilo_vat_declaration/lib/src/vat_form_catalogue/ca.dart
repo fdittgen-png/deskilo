@@ -11,6 +11,7 @@ final caGst34Spec = VatFormSpec(
   name: 'GST/HST return (GST34)',
   validFrom: DateTime(2024),
   boxes: [
+    // Work on buildings abroad is left out: the guide RC4022 says two things about this line for sales outside Canada.
     VatBoxSpec(
       '101',
       'Sales and other revenue',

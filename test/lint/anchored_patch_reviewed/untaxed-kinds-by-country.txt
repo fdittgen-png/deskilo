@@ -1,0 +1,4 @@
+# restates vat_return_parts from its snapshot (supabase/schema/functions, pg_get_functiondef of the replayed schema), which carries the
+# patch of 1473 for a deposit dated by its money. Against it the untaxed kinds are named for the country of the business, and a document
+# whose goods fall due with their delivery is cut into them too. pgTAP 1476 runs that, 903, 933, 1445 and 1453 what stood.
+vat_return_parts@1476

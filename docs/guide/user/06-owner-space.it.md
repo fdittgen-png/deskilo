@@ -1621,6 +1621,8 @@ Ha uno o più gruppi WhatsApp, e ogni persona deve trovare quelli destinati a le
 
 - Ogni gruppo sta sopra l'elenco dei membri, e solo per le persone a cui è destinato. Nessun altro ne conosce il nome o il link.
 - Il codice QR porta a una pagina di DesKilo, che controlla ogni volta se il gruppo è destinato alla persona. Una stampa resta valida quando sostituisce il link.
+- La scheda di una lezione alla prenotazione e la sua voce nell'**Orario** mostrano il gruppo destinato alla persona. Chi può cambiare la lezione vi trova **Inviare a WhatsApp**: un testo con la lezione, il giorno, l'ora e la sala, **Come previsto**, **Modificato** o **Annullato**. Non nomina nessun partecipante. Lo copi, apra WhatsApp e lo incolli.
+- Quando qualcuno che ha detto **Ci sono già** se ne va, perde il ruolo o da 14 giorni non ha più un posto nella lezione, **Cosa la aspetta** le dice di toglierlo dal gruppo in WhatsApp. DesKilo non sa chi è nel gruppo e non toglie nessuno. Poi tocchi **Fatto**.
 - Se reimposta il link in WhatsApp, quello vecchio non funziona più: inserisca qui quello nuovo. Lo faccia anche quando un gruppo per tutti diventa solo per alcuni.
 - La riga di un gruppo dice quante persone segnalano che il suo link non funziona.
 - Le **Versioni precedenti dell'app** conoscono un solo gruppo. Mostrano il link del gruppo scelto lì anche a chi ha l'iscrizione ancora in attesa o sospesa. Con **Nessuno** non mostrano alcun link.

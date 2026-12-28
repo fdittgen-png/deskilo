@@ -148,6 +148,9 @@ enum QuoteDepositRefusalKind {
   /// DKQ18: no deposit invoice on a quote is known in the country of the business.
   country,
 
+  /// DKQ18 with the reason `received_only`: the country has a deposit invoice for money received on an order, and none before it.
+  receivedOnly,
+
   /// DKQ06: the share is not above 0 and below 100.
   share,
 

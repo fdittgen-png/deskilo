@@ -10,21 +10,22 @@ import 'invoice_line_commercial.dart';
 import 'place_of_supply.dart' show uncl5305ReverseCharge;
 import 'vat_goods_tax_point.dart';
 
-/// The category in which a return that asks for the kinds apart states [line], sold without VAT by a business in [seller] to a
-/// customer in [buyer], both ISO codes in capitals; '' for a line that has none of its own. The causes are those of the libro and
-/// the SII (`esOperationOf`):
-///   * work on a building abroad is not subject by the rules of location. The instructions of the Modelo 303 name no buildings for
-///     box 120; it is read from their "any other supply not subject by the rules of location".
-///   * goods that leave the Union are an export, services for a customer there are not subject by those rules.
+/// The category in which a return with [names] of its own states [line], sold without VAT by a business in [seller] to a customer in
+/// [buyer], both ISO codes in capitals; '' for a line that has none of its own:
+///   * work on a building abroad is not subject by the rules of location, in every country.
 ///   * a reverse charge to a customer at home is owed by that customer, one across a border is a sale inside the Union. Goods
 ///     without a country of the customer count as sold at home: nothing says that they left.
-String _untaxedCategory(InvoiceLine line, {required String seller, required String buyer}) {
+///   * in Spain the names are the causes of the libro and the SII (`esOperationOf`).
+String _untaxedCategory(InvoiceLine line, VatUntaxedKindNames names, {required String seller, required String buyer}) {
   if (line.isWorkAbroad) return 'O';
-  return switch (line.vatCategory) {
-    'G' when line.sellsGoods => vatExportCategory,
-    uncl5305ReverseCharge when buyer == seller || (buyer.isEmpty && line.sellsGoods) => vatDomesticReverseCategory,
-    final category => category,
+  final own = switch (line.vatCategory) {
+    'G' => line.sellsGoods ? names.goodsOut : names.serviceOut,
+    uncl5305ReverseCharge when buyer == seller || (buyer.isEmpty && line.sellsGoods) => names.atHome,
+    uncl5305ReverseCharge when line.sellsGoods => names.goodsUnion,
+    'Z' => names.zero,
+    _ => null,
   };
+  return own ?? line.vatCategory;
 }
 
 /// The untaxed part of one group of a document, cut into the categories of [_untaxedCategory] while the money comes in.
@@ -37,21 +38,46 @@ class VatUntaxedKinds {
   /// What [take] has stated so far of each category.
   final Map<String, (int, int)> _stated;
 
-  /// The kinds of the untaxed lines of [invoice], those of work abroad or the others; null for a [percent] that is taxed, where
-  /// the return of [returnCountry] asks for nothing apart, or where the goods of the invoice fall due by themselves (a document frozen
-  /// under the rule of another country).
-  static VatUntaxedKinds? of(Invoice invoice, String returnCountry, {required double percent, required bool abroad}) {
-    if (percent != 0) return null;
+  /// What the return of [returnCountry] calls an untaxed line of [invoice], '' for a taxed one; null where it asks for nothing apart.
+  static String Function(InvoiceLine line)? categoryOf(Invoice invoice, String returnCountry) {
     final seller = returnCountry.trim().toUpperCase();
-    if (!vatFormStatesUntaxedKinds(seller) || invoice.legalSnapshot?[goodsExigibilityKey] == 'delivery') return null;
+    final names = vatUntaxedKindNamesOf(seller);
+    if (names == null) return null;
     final frozen = invoice.vatTotals.where((t) => t.percent == 0).firstOrNull?.category ?? '';
     final buyer = (invoice.buyerParty?.country ?? '').trim().toUpperCase();
+    return (line) {
+      if (line.vatPercent != 0) return '';
+      final own = _untaxedCategory(line, names, seller: seller, buyer: buyer);
+      return own.isEmpty ? frozen : own;
+    };
+  }
+
+  /// The kinds of the untaxed lines of [invoice], those of work abroad or the others, that wait for the money: the goods in
+  /// [delivered] fell due by themselves. Null for a [percent] that is taxed and where the return of [returnCountry] asks for nothing apart.
+  static VatUntaxedKinds? of(
+    Invoice invoice,
+    String returnCountry, {
+    required double percent,
+    required bool abroad,
+    Iterable<GoodsDue> delivered = const [],
+  }) {
+    if (percent != 0) return null;
+    final categoryOf = VatUntaxedKinds.categoryOf(invoice, returnCountry);
+    if (categoryOf == null) return null;
     final sums = <String, (int, int)>{};
+    void add(String category, int gross, int net) {
+      final (grossBefore, netBefore) = sums[category] ?? (0, 0);
+      sums[category] = (grossBefore + gross, netBefore + net);
+    }
+
     for (final line in invoice.lines.where((l) => l.vatPercent == 0 && l.isWorkAbroad == abroad)) {
-      final own = _untaxedCategory(line, seller: seller, buyer: buyer);
-      final category = own.isEmpty ? frozen : own;
-      final (gross, net) = sums[category] ?? (0, 0);
-      sums[category] = (gross + line.amountCents, net + line.authoritativeNetCents);
+      add(categoryOf(line), line.amountCents, line.authoritativeNetCents);
+    }
+    // materials of work abroad are never among them
+    if (!abroad) {
+      for (final due in delivered.where((d) => d.percent == 0)) {
+        add(due.kind, -due.grossCents, -due.netCents);
+      }
     }
     if (sums.isEmpty) return null;
     return VatUntaxedKinds._({for (final c in sums.keys.toList()..sort()) c: sums[c]!});

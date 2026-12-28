@@ -76,7 +76,7 @@ const _tables = <String, List<Map<String, Object?>>>{
 /// fake follows an embedded filter such as `desks.offices.level_id`.
 const _parentKey = {'offices': 'office_id', 'desks': 'desk_id'};
 
-/// A fake PostgREST over the plan's tables: it applies the `eq` filters
+/// A fake PostgREST over the plan's tables: it applies the `eq` and `in` filters
 /// (embedded paths included), embeds what an inner join selects, pages,
 /// counts, and records when each read starts and how deep it sits in the
 /// chain of reads before it.
@@ -142,9 +142,12 @@ class _Server {
   http.Response _answer(http.BaseRequest request, String table) {
     final query = request.url.queryParameters;
     final select = query['select'] ?? '*';
-    final filters = <List<String>, String>{
+    final filters = <List<String>, Set<String>>{
       for (final MapEntry(:key, :value) in query.entries)
-        if (value.startsWith('eq.')) key.split('.'): value.substring(3),
+        if (value.startsWith('eq.'))
+          key.split('.'): {value.substring(3)}
+        else if (value.startsWith('in.('))
+          key.split('.'): value.substring(4, value.length - 1).replaceAll('"', '').split(',').toSet(),
     };
     for (final path in filters.keys) {
       // An embedded filter narrows the top rows only under an inner join.
@@ -154,7 +157,7 @@ class _Server {
     }
     final rows = [
       for (final row in tables[table] ?? const <Map<String, Object?>>[])
-        if (filters.entries.every((f) => _resolve(row, f.key) == f.value))
+        if (filters.entries.every((f) => f.value.contains(_resolve(row, f.key))))
           {
             ...row,
             for (final path in filters.keys)
@@ -441,6 +444,41 @@ void main() {
       await Future<void>.delayed(Duration.zero);
     },
   );
+
+  test('every floor of a business asked for at once is four reads, and each floor gets what stands on it', () async {
+    final demo = DemoFixture.build().floorPlan;
+    expect(demo.levels.length, greaterThan(1));
+    final server = _Server.of(demo);
+    final cache = InMemoryCacheStore();
+    final repo = SupabaseFloorPlanRepository(server.client(), cache);
+    final read = await Future.wait([for (final level in demo.levels) repo.fetchPlan(level.id)]);
+    for (final (at, level) in demo.levels.indexed) {
+      expect(read[at], _byId(await demo.fetchPlan(level.id)), reason: level.name);
+    }
+    expect(server.requests, hasLength(4));
+    expect(server.criticalPath, 1);
+    // Each floor is kept by itself, without what was embedded: opened again, none is read.
+    server.requests.clear();
+    await Future.wait([for (final level in demo.levels) repo.fetchPlan(level.id)]);
+    expect(server.requests, isEmpty);
+    final kept = (await cache.get('plan:${demo.levels.first.id}'))!.payload as Map;
+    expect((kept['seats'] as List).where((s) => (s as Map).containsKey('desks')), isEmpty);
+  });
+
+  test('a failed read of several floors fails each of them, and each can be read again by itself', () async {
+    final demo = DemoFixture.build().floorPlan;
+    final server = _Server.of(demo, failing: {'desks'});
+    final repo = SupabaseFloorPlanRepository(server.client(), InMemoryCacheStore());
+    await Future.wait([
+      for (final level in demo.levels) expectLater(repo.fetchPlan(level.id), throwsA(isA<PostgrestException>())),
+    ]);
+    server
+      ..failing.clear()
+      ..requests.clear();
+    final first = demo.levels.first.id;
+    expect(await repo.fetchPlan(first), _byId(await demo.fetchPlan(first)));
+    expect(server.requests, hasLength(4));
+  });
 
   test(
     'the Demo ground floor reads with the same content the Demo shows',

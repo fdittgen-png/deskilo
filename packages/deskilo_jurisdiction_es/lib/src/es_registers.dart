@@ -19,7 +19,8 @@ import 'vat_register_es_sii.dart';
 /// Bumped in the same commit as any change of what a register WRITES (a
 /// column, a key, a layout): the application's parity goldens change with it.
 /// 1 = the writers as they stood when they left the application.
-const String esRegistersImplementationVersion = '4';
+/// 5 = a deposit stands in the period its VAT falls due in.
+const String esRegistersImplementationVersion = '5';
 
 const _xlsx = 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet';
 

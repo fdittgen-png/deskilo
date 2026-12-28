@@ -10,6 +10,7 @@ import 'package:deskilo/features/members/providers/whatsapp_group_providers.dart
 import 'package:deskilo/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
 
 const everybody = ManagedWhatsappGroup(id: 'all', name: 'Everyone', link: 'https://chat.whatsapp.com/EveryCode1', purpose: 'News', olderApps: true);
@@ -27,8 +28,17 @@ const team = ManagedWhatsappGroup(
 );
 
 /// The groups as [who] is given them: a member of the class, its teacher, the administrator, or a guest.
-InMemoryWhatsappGroups groupsFor(String who, {List<ManagedWhatsappGroup> groups = const [everybody, yoga, team]}) => InMemoryWhatsappGroups(
+InMemoryWhatsappGroups groupsFor(
+  String who, {
+  List<ManagedWhatsappGroup> groups = const [everybody, yoga, team],
+  Map<String, String> tied = const {},
+  List<WhatsappLeaver> leavers = const [],
+  Future<Map<String, String>> Function(String conversationId, List<String> messageIds)? words,
+}) => InMemoryWhatsappGroups(
   groups,
+  tied: tied,
+  leavers: leavers,
+  words: words,
   me: () => who == 'guest' ? null : who,
   isMeant: (audience) => switch (audience.kind) {
     WhatsappAudienceKind.everybody => true,
@@ -46,7 +56,7 @@ const choices = <WhatsappAudienceKind, List<WhatsappAudienceChoice>>{
 };
 
 /// Shows [child], a whole [page] or a part of one, over [groups]; the addresses that were opened outside are added to [opened].
-Future<void> pump(WidgetTester tester, Widget child, WhatsappGroupRepository groups, {List<Uri>? opened, Locale locale = const Locale('en'), bool page = false}) async {
+Future<void> pump(WidgetTester tester, Widget child, WhatsappGroupRepository groups, {List<Uri>? opened, Locale locale = const Locale('en'), bool page = false, List<Override> more = const []}) async {
   await tester.pumpWidget(
     ProviderScope(
       retry: (_, _) => null,
@@ -58,6 +68,7 @@ Future<void> pump(WidgetTester tester, Widget child, WhatsappGroupRepository gro
           opened?.add(uri);
           return true;
         }),
+        ...more,
       ],
       child: MaterialApp(
         // a new app for each call: a sheet left open by the last one goes with it

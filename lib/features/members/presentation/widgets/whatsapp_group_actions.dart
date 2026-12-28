@@ -16,6 +16,7 @@ import '../../../../l10n/app_localizations.dart';
 import '../../application/whatsapp_group_commands.dart';
 import '../../domain/whatsapp_group_refusal.dart';
 import '../../providers/whatsapp_group_providers.dart';
+import 'whatsapp_group_dialogs.dart';
 
 /// The words of a refusal that is about no field of a form.
 String whatsappProblemText(AppLocalizations l10n, WhatsappGroupProblem problem) => switch (problem) {
@@ -40,9 +41,10 @@ class WhatsappGroupActions {
   WhatsappGroupCommands get _commands => ref.read(whatsappGroupCommandsProvider);
 
   /// Runs [action], says why it was refused, and reads the groups again. True when it went through.
-  Future<bool> _run(String message, Future<void> Function() action) async {
+  /// [refusal] words a refusal that is not about a group the person is not given.
+  Future<bool> run(String message, Future<void> Function() action, {String Function(WhatsappGroupProblem problem)? refusal}) async {
     final l10n = context.l10n;
-    var refused = false;
+    WhatsappGroupProblem? refused;
     final ran = await runGuarded(
       context,
       domain: 'members',
@@ -53,31 +55,35 @@ class WhatsappGroupActions {
           await action();
         } on WhatsappGroupRefused catch (e, st) {
           TraceLogger.instance.log(TraceLevel.info, 'members', message, error: e.problem.name, stackTrace: st);
-          refused = true;
+          refused = e.problem;
         }
       },
     );
     if (!context.mounted) return false;
-    if (refused) AppSnack.error(context, l10n.whatsappGroupNotForYou);
+    if (refused case final problem?) AppSnack.error(context, refusal?.call(problem) ?? l10n.whatsappGroupNotForYou);
     unawaited(savedTo(ref, const [whatsappGroupsTable]));
-    return ran && !refused;
+    return ran && refused == null;
   }
 
   /// Opens the invitation the group has at this moment; nothing is copied.
   Future<void> join(String groupId) async {
     Uri? link;
-    if (!await _run('WhatsApp group not opened', () async => link = await _commands.invitation(workspaceId, groupId))) return;
+    if (!await run('WhatsApp group not opened', () async => link = await _commands.invitation(workspaceId, groupId))) return;
     if (link case final uri? when context.mounted) await openOutside(context, ref, uri, domain: 'members');
   }
 
   /// Says or takes back that the person is in the group.
-  Future<void> sayJoined(String groupId, {required bool joined}) =>
-      _run('WhatsApp group not marked', () => _commands.sayJoined(workspaceId, groupId, joined: joined));
+  /// Before it is said, the person reads who is reminded when the group is no longer for them.
+  Future<void> sayJoined(String groupId, {required bool joined}) async {
+    if (joined && !await askWhatsappGroupJoined(context)) return;
+    if (!context.mounted) return;
+    await run('WhatsApp group not marked', () => _commands.sayJoined(workspaceId, groupId, joined: joined));
+  }
 
   /// Says or takes back that the link [linkVersion] does not work.
   Future<void> sayBroken(String groupId, {required bool broken, required int linkVersion}) async {
     var counted = false;
-    final said = await _run('WhatsApp link not reported', () async {
+    final said = await run('WhatsApp link not reported', () async {
       counted = await _commands.sayBroken(workspaceId, groupId, broken: broken, linkVersion: linkVersion);
     });
     if (!said || !broken || !context.mounted) return;

@@ -20,6 +20,9 @@ void main() {
           'source': 'test', 'confirmed': true,
         };
     final set = TaxReferenceSet.parse([row('FR'), row('ES', supported: false), row('IT', validTo: '2000-01-01')]);
+    final received = TaxReferenceSet.parse([{...row('ES'), 'key': 'order_deposit_received'}, {...row('FR'), 'key': 'quote_deposit'}]);
+    expect([for (final c in ['ES', 'FR', 'BE']) received.receivedDepositSupported(c)], [true, true, false]);
+    expect([for (final c in ['ES', 'FR', 'BE']) received.depositOnlyReceived(c)], [true, false, false]);
     expect(set.depositInvoiceSupported('fr'), isTrue);
     expect(set.depositInvoiceSupported('DE'), isFalse, reason: 'no row: no deposit');
     expect(set.depositInvoiceSupported('ES'), isFalse, reason: 'a row that says no');

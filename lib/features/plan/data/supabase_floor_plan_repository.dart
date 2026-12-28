@@ -14,6 +14,7 @@ import 'plan_decor_writes.dart';
 import 'plan_level_writes.dart';
 import 'plan_media_writes.dart';
 import 'plan_rows.dart';
+import 'plan_rows_together.dart';
 import 'plan_space_writes.dart';
 import 'plan_write_seam.dart';
 
@@ -31,6 +32,9 @@ class SupabaseFloorPlanRepository
   SupabaseFloorPlanRepository(this._client, this._cache);
 
   final SupabaseClient _client;
+
+  /// Floors asked for at the same moment are read in one go.
+  late final _together = PlanRowsTogether(_client);
 
   /// Tankstellen-style cache: fresh entries answer reads instantly,
   /// stale ones back the offline fallback, and every mutation in this
@@ -166,86 +170,8 @@ class SupabaseFloorPlanRepository
     mode: CacheReadMode.cacheFirst,
     // The raw four-table bundle is what gets cached; parsing always
     // runs with current code.
-    fetchRaw: () => _fetchPlanRows(levelId),
+    fetchRaw: () => _together.of(levelId),
     parse: (payload) =>
         planFromRows(levelId, Map<String, dynamic>.from(payload as Map)),
   );
-
-  /// #2011 — a level's plan, complete: a row past the server's cap was a
-  /// seat drawn as missing, or its booking as free capacity.
-  ///
-  /// Reads the level's rooms, desks, seats and images, all four at the same
-  /// time, and returns them as the bundle [planFromRows] parses and the cache
-  /// keeps. Each table filters by the level itself, so no read waits for an
-  /// earlier one's answer: the plan is one round trip deep, not three. Each
-  /// read counts its first page, so a table that fits in one page is one
-  /// round trip, not a page and the empty page after it.
-  ///
-  /// Refuses as a whole: if any of the four reads fails, the bundle fails
-  /// with that read's error and no partial plan is returned or cached.
-  Future<Map<String, dynamic>> _fetchPlanRows(String levelId) async {
-    // Future.wait, not a record's `.wait`: a failure keeps its own type,
-    // which the cache's read-failure classification depends on. It also
-    // handles every read's error, so a second failure among reads already
-    // in flight never surfaces as an unhandled async error.
-    final rows = await Future.wait<List<Map<String, dynamic>>>([
-      fetchAllPages(
-        table: ServerTable.offices,
-        build: () => _client
-            .from(ServerTable.offices)
-            .select()
-            .eq('level_id', levelId)
-            .order('id', ascending: true),
-      ),
-      // A desk carries no level: the inner embed of its room filters it by
-      // the room's level on the server, instead of by room ids the client
-      // would first have to read.
-      fetchAllPages(
-        table: ServerTable.desks,
-        build: () => _client
-            .from(ServerTable.desks)
-            .select('*, ${ServerTable.offices}!inner(level_id)')
-            .eq('${ServerTable.offices}.level_id', levelId)
-            .order('id', ascending: true),
-      ).then((rows) => _withoutEmbedded(rows, ServerTable.offices)),
-      // A seat reaches its level through its desk and that desk's room.
-      fetchAllPages(
-        table: ServerTable.seats,
-        build: () => _client
-            .from(ServerTable.seats)
-            .select(
-              '*, ${ServerTable.desks}!inner(${ServerTable.offices}!inner(level_id))',
-            )
-            .eq('${ServerTable.desks}.${ServerTable.offices}.level_id', levelId)
-            .order('id', ascending: true),
-      ).then((rows) => _withoutEmbedded(rows, ServerTable.desks)),
-      fetchAllPages(
-        table: ServerTable.planImages,
-        build: () => _client
-            .from(ServerTable.planImages)
-            .select()
-            .eq('level_id', levelId)
-            .order('id', ascending: true),
-      ),
-    ]);
-    return {
-      'offices': rows[0],
-      'desks': rows[1],
-      'seats': rows[2],
-      'images': rows[3],
-    };
-  }
-
-  /// [rows] without the [embedded] resource that only served the level
-  /// filter, so the cached bundle holds the table's own columns exactly as a
-  /// plain select returns them.
-  List<R> _withoutEmbedded<R extends Map<String, dynamic>>(
-    List<R> rows,
-    String embedded,
-  ) {
-    for (final row in rows) {
-      row.remove(embedded);
-    }
-    return rows;
-  }
 }

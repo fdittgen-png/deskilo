@@ -2011,7 +2011,7 @@ You decide which of these channels exist in your space and who is asked to decid
 1. Open [Features](User-Guide#a-feature-switch) and check the notification switches: **Push notifications**, **Member notifications**, **Events tab**, **Notification feed grouping**, **Payment reminders**, **Automatic payment reminders** and **WhatsApp integration**.
 2. Set the [validation rules](User-Guide#validation-rules-domain-by-domain): for each kind of request, how many validations are required and who may give them. This decides who is asked, and so who sees a decision waiting.
 3. Decide whether an administrator's or an owner's own request settles itself; see [Auto-validate an administrator's own request](User-Guide#auto-validate-an-administrators-own-request) and [Auto-validate an owner's own request](User-Guide#auto-validate-an-owners-own-request). A request that is settled already never pings anyone.
-4. Write the invitation message members receive, and add your WhatsApp groups; see [Invitation message](User-Guide#invitation-message) and [WhatsApp group](User-Guide#whatsapp-group).
+4. Write the invitation message members receive, and add your WhatsApp groups; see [Invitation message](User-Guide#invitation-message) and [WhatsApp group](User-Guide#whatsapp-group). A group can be for everybody, for certain roles or for the people of a class; word of a class then goes to its group from the **Timetable**.
 5. Switch on **Booking deletion requests** if members may ask to delete a past or checked-in booking: someone then has to answer.
 
 **Good to know**

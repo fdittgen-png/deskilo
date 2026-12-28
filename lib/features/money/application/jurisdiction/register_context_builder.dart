@@ -14,9 +14,24 @@ import 'package:meta/meta.dart';
 import '../../domain/supply_nature.dart';
 import '../../domain/vat_filing_files.dart' show VatFilingParty;
 
-/// The register's view of [invoice].
+/// The day the return states each deposit invoice of [invoices], and each credit note of one, on, by its id, read from the
+/// return's own amounts [taxPoints]: so a deposit whose month was closed before its invoice was made stands in the open
+/// period in the registers too, and a credit note in the period its money went back in.
+Map<String, DateTime> _depositDays(Iterable<Invoice> invoices, Iterable<VatTaxPointAmount> taxPoints) {
+  final deposits = {for (final i in invoices) if (i.lines.any((l) => l.asksDeposit)) i.id};
+  final days = <String, DateTime>{};
+  for (final a in taxPoints) {
+    if (!deposits.contains(a.invoiceId)) continue;
+    final known = days[a.invoiceId];
+    if (known == null || a.on.isBefore(known)) days[a.invoiceId] = DateTime(a.on.year, a.on.month, a.on.day);
+  }
+  return days;
+}
+
+/// The register's view of [invoice]. [depositDay] is the day the return states a deposit on; without it the day its money
+/// came in, as the document names it, stands for it. [creditedOn] is the day of the operation of the deposit it credits.
 @visibleForTesting
-RegisterDocument registerDocumentOf(Invoice invoice) {
+RegisterDocument registerDocumentOf(Invoice invoice, {DateTime? depositDay, DateTime? creditedOn}) {
   final buyer = invoice.buyerParty;
   return RegisterDocument(
     number: invoice.number,
@@ -28,7 +43,8 @@ RegisterDocument registerDocumentOf(Invoice invoice) {
     replacesNumber: invoice.replacesNumber,
     correctionReason: invoice.correctionReason,
     voided: invoice.isVoided,
-    operationOn: invoice.depositReceivedOn,
+    operationOn: creditedOn ?? invoice.depositReceivedOn,
+    vatFallsDueOn: depositDay ?? invoice.depositReceivedOn,
     vatTotals: [
       for (final (:total, :nature) in vatTotalsByNature(invoice.vatTotals, invoice.lines))
         RegisterVatLine(
@@ -51,6 +67,27 @@ RegisterDocument registerDocumentOf(Invoice invoice) {
             postalCode: buyer.postalCode,
           ),
   );
+}
+
+/// The register's view of [invoices], each deposit on the day the return states it on in its own amounts [taxPoints].
+///
+/// The credit note of a deposit stands in the period in which the return takes the deposit back, and names the day of the
+/// operation of the deposit: AEAT, "Preguntas frecuentes SII (versión 1.1)" of 25 Nov 2026, answers 3.12 and 2.13. While the
+/// return still counts the deposit in full because the money has not gone back, its credit note is left out. Where the
+/// return counts neither, because the payment was taken back, both stand by their own days and come to nothing.
+List<RegisterDocument> registerDocumentsOf(Iterable<Invoice> invoices, Iterable<VatTaxPointAmount> taxPoints) {
+  final days = _depositDays(invoices, taxPoints);
+  final deposits = {for (final i in invoices) if (i.isDepositInvoice) i.id: i};
+  return [
+    for (final i in invoices)
+      if (deposits[i.creditOfInvoiceId] case final credited)
+        if (credited == null || days.containsKey(i.id) || !days.containsKey(credited.id))
+          registerDocumentOf(
+            i,
+            depositDay: days[i.id],
+            creditedOn: credited == null ? null : credited.depositReceivedOn ?? credited.issuedAt,
+          ),
+  ];
 }
 
 /// The context of a register of the space [party] keeps, for `[from, to)`.

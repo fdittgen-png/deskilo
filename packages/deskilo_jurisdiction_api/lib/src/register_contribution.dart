@@ -61,6 +61,7 @@ class RegisterDocument {
     this.voided = false,
     this.buyerParty,
     this.operationOn,
+    this.vatFallsDueOn,
   }) : vatTotals = List.unmodifiable(vatTotals);
 
   final String number;
@@ -77,6 +78,12 @@ class RegisterDocument {
 
   /// The day the money of a deposit came in, where it is known and is not the day of the document; else null.
   final DateTime? operationOn;
+
+  /// The day the return states the tax of a deposit on, where it is not the day of the document; null for every other document.
+  final DateTime? vatFallsDueOn;
+
+  /// The day that decides which period of a register the document stands in.
+  DateTime get periodDay => vatFallsDueOn ?? issuedAt;
 
   /// A negative total is a credit note.
   bool get isCreditNote => totalCents < 0;
@@ -141,6 +148,21 @@ class RegisterContext {
   /// The member states of the EU and the alias codes (`EL` -> `GR`).
   final Set<String> euMemberStates;
   final Map<String, String> euCodeAliases;
+
+  /// The same register over [documents].
+  RegisterContext withDocuments(List<RegisterDocument> documents) => RegisterContext(
+    documents: documents,
+    from: from,
+    to: to,
+    sellerVatId: sellerVatId,
+    sellerName: sellerName,
+    activity: activity,
+    monthly: monthly,
+    immediateSupply: immediateSupply,
+    threshold: threshold,
+    euMemberStates: euMemberStates,
+    euCodeAliases: euCodeAliases,
+  );
 
   /// Whether [code] (trimmed, upper-cased, an alias resolved) is a member.
   bool isEu(String code) {

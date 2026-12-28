@@ -9,6 +9,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import '../../../core/codes/dk_code.dart';
 import '../../../core/data/server_error.dart';
 import '../../../core/failure/saved_as_seen.dart';
+import '../../directory/domain/whatsapp_handover.dart' show whatsappHandoverRpc;
 import '../domain/whatsapp_group.dart';
 import '../domain/whatsapp_group_refusal.dart';
 import 'whatsapp_group_rows.dart';
@@ -118,4 +119,34 @@ class SupabaseWhatsappGroups implements WhatsappGroupRepository {
   @override
   Future<void> delete(String workspaceId, String groupId) =>
       _told(() => _client.rpc<void>('whatsapp_group_delete_v1', params: {'p_workspace_id': workspaceId, 'p_group_id': groupId}));
+
+  @override
+  Future<ConversationWhatsapp> ofConversation(String conversationId) async =>
+      conversationWhatsappOf(await _client.rpc<Object?>('conversation_whatsapp_group_v1', params: {'p_conversation': conversationId}));
+
+  @override
+  Future<void> tieConversation(String conversationId, {required String? groupId, required String? seen}) => _told(
+    () => _client.rpc<void>('conversation_whatsapp_group_set_v1', params: {'p_conversation': conversationId, 'p_group_id': groupId, 'p_seen': seen}),
+  );
+
+  @override
+  Future<Map<String, String>> wordsAlong(String conversationId, List<String> messageIds) async {
+    // the server judges here as it does between two people: what may not be forwarded is missing in the answer
+    final answer = await _client.rpc<Object?>(
+      whatsappHandoverRpc,
+      params: {'p_kind': 'conversation', 'p_conversation': conversationId, 'p_messages': messageIds},
+    );
+    final words = JsonReader.of(answer, context: whatsappHandoverRpc).objectOrEmpty('messages');
+    return {for (final MapEntry(:key, :value) in words.entries) key: '$value'};
+  }
+
+  @override
+  Future<List<WhatsappLeaver>> toTakeOut(String workspaceId) async {
+    final answer = await _client.rpc<List<Object?>>('whatsapp_groups_take_out_v1', params: {'p_workspace_id': workspaceId});
+    return [for (final leaver in answer) whatsappLeaverOf(leaver)];
+  }
+
+  @override
+  Future<void> takenOut(String workspaceId, String leaverId) =>
+      _told(() => _client.rpc<void>('whatsapp_group_taken_out_v1', params: {'p_workspace_id': workspaceId, 'p_mark_id': leaverId}));
 }

@@ -1621,6 +1621,8 @@ Vous avez un ou plusieurs groupes WhatsApp, et chaque personne doit trouver ceux
 
 - Chaque groupe se trouve au-dessus de la liste des membres, et seulement pour les personnes à qui il s'adresse. Personne d'autre n'apprend son nom ni son lien.
 - Le code QR mène à une page de DesKilo, qui vérifie chaque fois si le groupe s'adresse à la personne. Une affiche reste valable quand vous remplacez le lien.
+- La fiche d'un cours à la réservation et son entrée dans l'**Emploi du temps** montrent le groupe destiné à la personne. Qui peut modifier le cours y trouve **Envoyer dans WhatsApp** : un texte avec le cours, le jour, l'heure et la salle, **Comme prévu**, **Modifié** ou **Annulé**. Il ne nomme aucun participant. Copiez-le, ouvrez WhatsApp et collez-le.
+- Quand une personne qui a dit **J'en fais partie** s'en va, perd son rôle ou n'a plus de place dans le cours depuis 14 jours, **Ce qui vous attend** vous dit de la retirer du groupe dans WhatsApp. DesKilo ne sait pas qui est dans le groupe et ne retire personne. Touchez ensuite **Fait**.
 - Si vous réinitialisez le lien dans WhatsApp, l'ancien ne fonctionne plus : saisissez le nouveau ici. Faites-le aussi quand un groupe ouvert à tous ne l'est plus que pour certains.
 - La ligne d'un groupe dit combien de personnes signalent que son lien ne fonctionne pas.
 - Les **Anciennes versions de l'application** ne connaissent qu'un seul groupe. Elles montrent aussi le lien du groupe choisi là aux personnes dont l'adhésion est en attente ou suspendue. Avec **Aucun**, elles ne montrent aucun lien.
