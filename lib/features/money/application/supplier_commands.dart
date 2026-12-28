@@ -42,8 +42,9 @@ class SupplierCommands {
     return _repository.save(workspaceId, draft);
   }
 
-  /// Saves the differences [taken] from the linked business in [seen], through the normal save. A supplier has no
-  /// revision, so [readAgain] reads the suppliers first: one that changed since [seen] was shown is refused, never overwritten.
+  /// Saves the differences [taken] from the linked business in [seen], through the normal save. [readAgain] reads the suppliers
+  /// first: one that changed since [seen] was shown is refused. A detail somebody changes after that reading is refused by the
+  /// save itself (ValuesChangedMeanwhile); what they change besides stands next to the details taken over.
   Future<CommandOutcome<void>> takeTheirs(
     String workspaceId,
     Supplier seen,
