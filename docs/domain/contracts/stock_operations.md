@@ -246,6 +246,7 @@ A walk is a reader following pages. The server keeps no walk; the states are the
 | rule | enforced by |
 |---|---|
 | A save of a revision that is no longer current changes nothing and says so | `save_stock_item_v1`, `save_stock_location_v1` (DKG10) |
+| Several items put on sale or off it at the till in one request: each at the revision that was read, all or none, and a repeated request changes nothing twice | `set_items_on_sale_v1`, through `save_stock_item_v1` (DKG10, DKG33, DKN01) |
 | A used factor is frozen with the movement: a later factor change only affects what follows | `stock_record` freezes `entered_factor_num/den` from `stock_unit_factor` |
 | Codes are unique per business; a GTIN has 8, 12, 13 or 14 digits and its check digit; the same code in another business does not collide | `save_stock_item_v1` (code_duplicate, gtin_length, gtin_check) |
 | Red and blue are separate stock; a take is from that variant's stock; two sessions moving one variant: the second waits, then is refused; moves of one item, whatever the variant, serialise on the item | `stock_balances` key, `stock_movements_apply`, `stock_take` (variant), `scripts/stock_variant_race.sh` |
