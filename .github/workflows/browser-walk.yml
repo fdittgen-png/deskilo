@@ -108,6 +108,7 @@ jobs:
           sed -i '/^\[realtime\]/,/^enabled/ s/enabled = false/enabled = true/' supabase/config.toml
           grep -A1 '^\[realtime\]' supabase/config.toml | grep -q 'enabled = true'
       - uses: ./.github/actions/local-stack
+        id: stack
       # It is stopped before the job is, so that what it left can still be kept.
       - name: Walk the journey
         run: |
@@ -118,11 +119,19 @@ jobs:
             if [ -f "$f" ]; then echo "=== $f"; head -c 6000 "$f"; fi
           done
           exit "$code"
+      # On what the journey wrote, also when a step of it was red. The summary reads the answer.
+      - name: Every record belongs to its own business
+        if: ${{ !cancelled() && steps.stack.outcome == 'success' }}
+        env:
+          DB_URL: ${{ steps.stack.outputs.db-url }}
+        run: python3 -B scripts/links_of_a_business.py "$DB_URL" --out "build/walk/$JOURNEY.links.json"
       - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: browser-walk-result-${{ env.ATTEMPT }}-${{ matrix.journey }}
-          path: build/walk/${{ matrix.journey }}.json
+          path: |
+            build/walk/${{ matrix.journey }}.json
+            build/walk/${{ matrix.journey }}.links.json
           if-no-files-found: ignore
           retention-days: 14
           overwrite: true

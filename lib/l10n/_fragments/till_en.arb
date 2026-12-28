@@ -40,10 +40,6 @@
   "@tillKeysTitle": {
     "description": "#4366 the till"
   },
-  "tillKeysEmpty": "There is nothing to sell yet. Add items in the stock first.",
-  "@tillKeysEmpty": {
-    "description": "#4366 the till"
-  },
   "tillBasketTitle": "Basket",
   "@tillBasketTitle": {
     "description": "#4366 the till"

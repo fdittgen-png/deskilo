@@ -10,6 +10,7 @@ import 'package:deskilo/features/money/domain/counter_till.dart';
 import 'package:deskilo/features/money/presentation/counter_readiness_panel.dart';
 import 'package:deskilo/l10n/app_localizations_en.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart' show AsyncValue;
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../helpers/mock_providers.dart';
@@ -36,9 +37,9 @@ const _export = TillOperation(
   note: 'A certified register is needed for this case.',
 );
 
-Future<void> _pump(WidgetTester tester, TillReadiness readiness, Size size, {double? textScale}) => pumpApp(
+Future<void> _pump(WidgetTester tester, TillReadiness readiness, Size size, {double? textScale, AsyncValue<int> items = const AsyncValue.data(3)}) => pumpApp(
       tester,
-      Scaffold(body: SingleChildScrollView(child: CounterReadinessPanel(readiness: readiness))),
+      Scaffold(body: SingleChildScrollView(child: CounterReadinessPanel(readiness: readiness, items: items))),
       size: size,
       textScale: textScale,
       overrides: standardTestOverrides(),
@@ -173,4 +174,22 @@ void main() {
     expect(find.text(_en.tillReadinessEvidence('pgTAP 520')), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
+
+  for (final size in const [Size(390, 844), Size(768, 1024), Size(1440, 900)]) {
+    testWidgets('${size.width.toInt()}: ready only with an item to sell; items that were not read are not none', (tester) async {
+      const ready = TillReadiness(country: 'FR', fiscalObligation: 'none', ready: true, operations: []);
+      Finder summary(String state) => find.byKey(ValueKey('counter-readiness-summary-$state'));
+      await _pump(tester, ready, size);
+      expect(summary('ready'), findsOneWidget);
+      expect(find.text('3 items can be sold'), findsOneWidget);
+      await _pump(tester, ready, size, items: const AsyncValue.data(0));
+      expect(summary('ready'), findsNothing);
+      expect(find.text('No item can be sold yet'), findsOneWidget);
+      await _pump(tester, ready, size, items: const AsyncValue.error('down', StackTrace.empty));
+      expect(summary('ready'), findsNothing);
+      expect(summary('rules'), findsOneWidget);
+      expect(find.text('No item can be sold yet'), findsNothing);
+      expect(find.text('The items could not be read, so it is not known whether one can be sold.'), findsOneWidget);
+    });
+  }
 }

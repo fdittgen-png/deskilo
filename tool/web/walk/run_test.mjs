@@ -3,6 +3,8 @@
 // What the walk decides without a browser. Run: node tool/web/walk/run_test.mjs
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
+import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { amountText, appDriver, centsAfter, centsBefore, centsIn, controlOf, esc, fieldsOf, fileOf, serve, unseenOf, wordsOf } from '../app_driver.mjs';
@@ -610,6 +612,30 @@ await test('the table of the night tells green, marked, unstable and red apart, 
   const table = tableOf([lineOf('start', small, small)], [small]);
   assert.match(table, /\| start \| red \| size of its forms \|/);
   assert.match(table, /- 390x844 outside the window: "Save" stands from 300 to 426 -- in "New &#124; room"/);
+});
+
+await test('a record that belongs to one of another business makes the night red, also when the second walk is well', () => {
+  const folder = fs.mkdtempSync(path.join(os.tmpdir(), 'walk-links-'));
+  const keep = (name, what) => fs.writeFileSync(path.join(folder, name), JSON.stringify(what));
+  const walked = { red: false, stepsRed: false, step: '', expected: '', seen: '', seconds: 60 };
+  for (const name of ['well', 'apart', 'blind', 'unasked']) keep(name + '.json', walked);
+  keep('well.links.json', { keys: 377, held: 90, faults: [] });
+  keep('apart.links.json', { keys: 377, held: 90, faults: ['seats.desk_id -> desks: 2'] });
+  keep('blind.links.json', { keys: 0, held: 0, faults: [], error: 'psql gave no answer' });
+  keep('late.links.json', { keys: 377, held: 90, faults: ['seats.desk_id -> desks: 2'] }); // the walk itself ran out of time
+  const [well, apart, blind, unasked, late, never] = ['well', 'apart', 'blind', 'unasked', 'late', 'never'].map((name) => resultIn(folder, name));
+  fs.rmSync(folder, { recursive: true });
+  const said = (first, again) => { const l = lineOf('start', first, again); return [l.state, l.step, l.seen]; };
+  assert.deepEqual(said(well), ['green', '', '']);
+  assert.deepEqual(said(apart), ['red', 'whose its records are', '1 of business, below']);
+  assert.deepEqual(said({ ...apart, red: true, stepsRed: true, step: 'saves' }, well), ['red', 'saves; whose its records are', '1 of business, below']);
+  assert.deepEqual(said(blind), ['red', 'whose its records are', 'psql gave no answer']);
+  assert.deepEqual(said(unasked), ['red', 'whose its records are', 'no answer was kept']);
+  assert.equal(said({ ...blind, red: true, stepsRed: true, step: 'saves' }, well)[0], 'unstable');
+  assert.equal(said(late, well)[0], 'red');
+  assert.match(tableOf([lineOf('start', late, well)], [well]), /- start: seats\.desk_id -&#62; desks: 2/);
+  assert.equal(said(never, well)[0], 'unstable');
+  assert.match(tableOf([lineOf('start', apart)], [apart]), /another business\n\n- start: seats\.desk_id -&#62; desks: 2/);
 });
 
 await test('the calls of a journey are kept by name with their times; one the time limit stopped is named with its step', () => {

@@ -17087,6 +17087,60 @@ abstract class AppLocalizations {
   /// **'The freight, packing and handling your quotes and orders can carry'**
   String get chargeCodesSubtitle;
 
+  /// Over the list of what is on sale, opened from a page of the till that has no item; page is the name of that page, a reference.
+  ///
+  /// In en, this message translates to:
+  /// **'A ticked item is on sale at the till. The till’s layout stays as it is: an item without a key on it, also not under “{page}”, is under “All items”.'**
+  String chooseItemsFromPage(String page);
+
+  /// Over the list of what is on sale.
+  ///
+  /// In en, this message translates to:
+  /// **'A ticked item is on sale at the till.'**
+  String get chooseItemsIntro;
+
+  /// Opens the editor of the till layout from the list of what is on sale.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the till’s layout'**
+  String get chooseItemsLayout;
+
+  /// The search found no item.
+  ///
+  /// In en, this message translates to:
+  /// **'No item has this name.'**
+  String get chooseItemsNoMatch;
+
+  /// The list of what is on sale has nothing to offer.
+  ///
+  /// In en, this message translates to:
+  /// **'No item has a price yet. Make a new item, or give an item its price on its own page.'**
+  String get chooseItemsNone;
+
+  /// An item without a tick in the list of what is on sale.
+  ///
+  /// In en, this message translates to:
+  /// **'Not on sale'**
+  String get chooseItemsNotOnSale;
+
+  /// The search of a long list of items.
+  ///
+  /// In en, this message translates to:
+  /// **'Find an item'**
+  String get chooseItemsSearch;
+
+  /// The save of what is on sale was refused because an item changed since the list was read.
+  ///
+  /// In en, this message translates to:
+  /// **'An item was changed in the meantime, so nothing was saved. The list is up to date again and your choices are kept: check them and save again.'**
+  String get chooseItemsStale;
+
+  /// An item kept in sizes or colours, in the list of what is on sale: the till cannot sell it.
+  ///
+  /// In en, this message translates to:
+  /// **'Sizes and colours: sold with an invoice'**
+  String get chooseItemsVariants;
+
   /// #4019 — the chip's announcement where it switches houses: the label, then the tooltip's words.
   ///
   /// In en, this message translates to:
@@ -112580,6 +112634,18 @@ abstract class AppLocalizations {
   /// **'Yes, {age} or over'**
   String tillAgeYes(String age);
 
+  /// The choice beside the pages of a till layout, and the button of a page without an item: every item the business sells.
+  ///
+  /// In en, this message translates to:
+  /// **'All items'**
+  String get tillAllItems;
+
+  /// In place of the buttons of a till without an item to sell, for who may not change the items.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask somebody who manages the items.'**
+  String get tillAskItemManager;
+
   /// #4574 a weighed item sold by price
   ///
   /// In en, this message translates to:
@@ -112813,6 +112879,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Change due: {amount}'**
   String tillChangeDue(String amount);
+
+  /// The button of a till without an item to sell, and the title of the list it opens: what is on sale.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose items'**
+  String get tillChooseItems;
 
   /// #4932 till commissioning
   ///
@@ -114138,6 +114210,12 @@ abstract class AppLocalizations {
   /// **'not accepted'**
   String get tillGapUnknown;
 
+  /// Counter readiness: how many items the till can sell; count is a number, a value.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 item can be sold} other{{count} items can be sold}}'**
+  String tillItemsCanBeSold(int count);
+
   /// #4371 the till journal screen
   ///
   /// In en, this message translates to:
@@ -114306,11 +114384,11 @@ abstract class AppLocalizations {
   /// **'{amount} per {unit}'**
   String tillKeyPrice(String amount, String unit);
 
-  /// #4366 the till
+  /// On the key of an item with sizes or colours, which the till cannot sell, and said when the key is touched.
   ///
   /// In en, this message translates to:
-  /// **'There is nothing to sell yet. Add items in the stock first.'**
-  String get tillKeysEmpty;
+  /// **'Sizes and colours are sold with an invoice'**
+  String get tillKeyVariants;
 
   /// #4366 the till: the quick keys, the name of their help symbol
   ///
@@ -114551,12 +114629,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'A new layout is published for this till.'**
   String get tillLayoutNewPublished;
-
-  /// #4820 above the till's keys: its published layout keys no item the business sells (its category pages hold none)
-  ///
-  /// In en, this message translates to:
-  /// **'No key of this till\'s layout sells an item. Add item keys to the layout (Till, then Layout), or add items in the stock.'**
-  String get tillLayoutNoItemKey;
 
   /// #4448 the till layout editor
   ///
@@ -114876,11 +114948,23 @@ abstract class AppLocalizations {
   /// **'A sale to a customer or with a note is not made offline: it is made once the connection is back. The basket is kept.'**
   String get tillNeedsConnectionSale;
 
+  /// The button of a till without an item to sell: makes a new item.
+  ///
+  /// In en, this message translates to:
+  /// **'New item'**
+  String get tillNewItem;
+
   /// #4366 the till
   ///
   /// In en, this message translates to:
   /// **'Next customer'**
   String get tillNextCustomer;
+
+  /// Counter readiness: the till can sell no item.
+  ///
+  /// In en, this message translates to:
+  /// **'No item can be sold yet'**
+  String get tillNoItemToSell;
 
   /// #4932 till commissioning
   ///
@@ -114941,6 +115025,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No sale to print again yet.'**
   String get tillNothingToReprint;
+
+  /// The till has no item that can be sold.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing to sell yet'**
+  String get tillNothingToSell;
 
   /// #4373 the till sells offline: the banner
   ///
@@ -115229,6 +115319,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Selling reopened by the owner until {until}.'**
   String tillOutageReopened(String until);
+
+  /// On a page of the till that has no item. {page}: the name of the page.
+  ///
+  /// In en, this message translates to:
+  /// **'No item in {page} yet'**
+  String tillPageNoItem(String page);
+
+  /// On a page of the till whose items are placed for another screen size only. {page}: the name of the page.
+  ///
+  /// In en, this message translates to:
+  /// **'{page} has no item at this screen size'**
+  String tillPageOtherSize(String page);
 
   /// #4366 the till
   ///
@@ -115560,6 +115662,12 @@ abstract class AppLocalizations {
   /// **'Legal basis and proof'**
   String get tillReadinessEvidenceTitle;
 
+  /// Counter readiness: the read of the items failed.
+  ///
+  /// In en, this message translates to:
+  /// **'The items could not be read, so it is not known whether one can be sold.'**
+  String get tillReadinessItemsNotRead;
+
   /// #4371 the French till journal
   ///
   /// In en, this message translates to:
@@ -115577,6 +115685,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Counter readiness and settings'**
   String get tillReadinessOpen;
+
+  /// Counter readiness: the country allows the sale, but whether an item can be sold is not said as ready.
+  ///
+  /// In en, this message translates to:
+  /// **'The rules of the country are met.'**
+  String get tillReadinessRulesMet;
 
   /// #5229 the counter readiness: the summary when the till may sell
   ///

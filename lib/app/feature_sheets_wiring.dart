@@ -54,6 +54,7 @@ import '../features/money/providers/purchase_order_providers.dart' show purchase
 import '../features/money/providers/service_sale_unit_provider.dart';
 import '../features/money/providers/standalone_invoice_providers.dart' show invoiceServiceCatalogueProvider;
 import '../features/money/providers/supplier_item_terms_provider.dart';
+import '../features/money/providers/till_item_providers.dart';
 import '../features/plan/providers/floor_plan_providers.dart' show levelsProvider;
 import '../features/profile/presentation/widgets/whatsapp_dialog.dart';
 import '../features/profile/providers/profile_providers.dart' show retentionPoliciesProvider;
@@ -102,6 +103,7 @@ import 'stock_expiry_print.dart';
 import 'stock_purchase_drafts.dart';
 import 'stock_service_creator.dart';
 import 'stored_plan_picture_wiring.dart';
+import 'till_items_wiring.dart';
 
 /// Puts the openers in a scope's overrides (main.dart, the demonstration,
 /// the widget tests' standard scope).
@@ -250,6 +252,8 @@ final List<Override> featureSheetsFromApp = [
         ? (context, page, {required workspaceId}) => StockItemForms.openNew(context, page, workspaceId)
         : null;
   }),
+  // what is on sale at the till is chosen in the stock's list (money never imports the stock)
+  tillItemChooserProvider.overrideWith(tillItemChooserFromStock),
   serviceSaleUnitSaverProvider.overrideWith(
     (ref) => ({required workspaceId, required serviceId, required unit}) async {
       final commands = ref.read(stockConfigCommandsProvider);

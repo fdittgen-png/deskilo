@@ -209,6 +209,8 @@ class StockItem {
     required this.name,
     required this.unit,
     this.active = true,
+    this.sellable = true,
+    this.hasVariants = false,
     this.tillCategory,
     this.quickKeyColour,
     this.minAge,
@@ -224,6 +226,12 @@ class StockItem {
   /// Whether the item is on sale: a turned-off item stays in the stock's history but is not rung up.
   final bool active;
 
+  /// Whether the business sells it ("Can be sold"): one somebody took off sale has no key at the till.
+  final bool sellable;
+
+  /// Whether it is kept in sizes or colours that are in use.
+  final bool hasVariants;
+
   /// #4366 -- the settings in force the till reads (the group's value, or the item's own): the category its key sits
   /// under, the key's colour (`#rrggbb`), the age a customer must have, whether it is weighed, and its deposit item.
   final String? tillCategory;
@@ -235,6 +243,13 @@ class StockItem {
   final bool tillShowsStock;
   final String? depositItemId;
 
+  /// This item, on sale or not and kept in sizes or not.
+  StockItem withSale({required bool sellable, required bool hasVariants}) => StockItem(
+    id: id, name: name, unit: unit, active: active, sellable: sellable, hasVariants: hasVariants,
+    tillCategory: tillCategory, quickKeyColour: quickKeyColour, minAge: minAge, soldByWeight: soldByWeight,
+    tillShowsStock: tillShowsStock, depositItemId: depositItemId,
+  );
+
   factory StockItem.fromJson(Object? json) {
     final r = JsonReader.of(json, context: 'services');
     return StockItem(
@@ -242,6 +257,8 @@ class StockItem {
       name: r.stringOr('name'),
       unit: r.stringOr('inventory_unit'),
       active: r.boolOr('active', fallback: true),
+      sellable: r.boolOr('sellable', fallback: true),
+      hasVariants: r.listOrAbsent('item_variants').any((v) => JsonReader.orEmpty(v, context: 'item_variants').boolOr('active', fallback: true)),
       // #4530 -- the category in force (the item's own, else its group's), as the till reads it; a row read without it carries the item's own
       tillCategory: r.stringOrNull('till_category_in_force') ?? r.stringOrNull('till_category'),
       quickKeyColour: r.stringOrNull('quick_key_colour'),

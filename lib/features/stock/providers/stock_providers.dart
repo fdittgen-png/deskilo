@@ -16,6 +16,7 @@ import '../../workspace/providers/workspace_providers.dart';
 import '../application/port_stock_labels.dart';
 import '../application/stock_walk.dart';
 import '../data/supabase_item_groups.dart';
+import '../data/supabase_items_on_sale.dart';
 import '../data/supabase_stock_code_resolver.dart';
 import '../data/supabase_stock_config_commands.dart';
 import '../data/supabase_stock_expiry.dart';
@@ -146,6 +147,9 @@ final stockMovementProvider = FutureProvider.autoDispose
 final stockConfigCommandsProvider = Provider<StockConfigCommands>(
   (ref) => SupabaseStockConfigCommands(ref.watch(selectedWorkspaceClientProvider)),
 );
+
+/// What the selected business has on sale at its till: read, and changed together. The Demo and the tests replace it.
+final itemsOnSaleProvider = Provider<ItemsOnSale>((ref) => SupabaseItemsOnSale(ref.watch(selectedWorkspaceClientProvider)));
 
 /// #4521 -- the reader of what a supplier's article says for a purchase: the one door an order line reads the terms through. The Demo and
 /// the tests replace it.

@@ -81,11 +81,6 @@ Set<Enum> tillShownOnEveryPage(TillLayout layout, {required double width, requir
         })
     .reduce((a, b) => a.intersection(b));
 
-/// #4820 -- whether some page of [layout] has a key of an item in [sold]. A layout whose category pages hold no such key
-/// sells (#4543) yet offers nothing to ring up.
-bool tillLayoutKeysAnItem(TillLayout layout, Set<String> sold) =>
-    layout.pages.any((p) => p.grids.values.any((g) => g.cells.any((c) => sold.contains(c.itemId))));
-
 /// Whether a page of [layout] has a scan cell, where the till's scan field goes instead of above the keys.
 bool tillLayoutHasScanCell(TillLayout layout) =>
     layout.pages.any((p) => p.grids.values.any((g) => g.cells.any((c) => c.kind == TillWidgetKind.scanField)));
@@ -323,8 +318,8 @@ class TillLayout {
 
   int get cellCount => pages.fold(0, (a, p) => a + p.grids.values.fold(0, (b, g) => b + g.cells.length));
 
-  /// #4543 -- whether it has something to sell: an item key or a category key on some grid. One without is no layout for
-  /// the till: the generated keys stand, in the app and on the board (counter_board_catalogue_v1).
+  /// Whether it has a key that may sell: an item key or a category key on some grid. The editor asks this before a layout is
+  /// published; whether an item can be rung up on it is for [tillReachableItems], which knows the items.
   bool get sells => pages.any((p) => p.grids.values.any(
         (g) => g.cells.any((c) => c.kind == TillWidgetKind.itemKey || c.kind == TillWidgetKind.categoryKey),
       ));
