@@ -15,7 +15,7 @@
 --   * What read matched_at as the order of the entries reads booked_at first; the statement and the period check read a part from the
 --     day it counts.
 
-alter table public.invoice_match_payments add column booked_at timestamptz;
+alter table public.invoice_match_payments add column booked_at timestamptz; -- audience: all row readers
 comment on column public.invoice_match_payments.booked_at is
   'when the part was entered, or approved; matched_at is then the day from which it counts (invoice_payment_day). Null: it waits for its approval, or was recorded before that rule and matched_at is the moment of the entry';
 
@@ -52,7 +52,7 @@ returns timestamptz language sql stable security definer set search_path = publi
   )
   select case when c.deposit or c.day > c.invoice_day then (c.day + time '12:00') at time zone c.tz
               -- on the day of the invoice itself, but after it: a statement shows the invoice first
-              else greatest((c.day + time '12:00') at time zone c.tz, c.issued_at + interval '1 microsecond') end
+              else greatest((c.day + time '12:00') at time zone c.tz, c.issued_at + make_interval(secs => 0.000001)) end
     from counted c
    where c.occurred_on is not null and c.day < public.workspace_today(c.ws) and not public.payment_day_closed(c.ws, c.day);
 $fn$;

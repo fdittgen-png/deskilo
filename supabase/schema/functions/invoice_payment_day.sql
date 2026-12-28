@@ -23,7 +23,7 @@ AS $function$
   )
   select case when c.deposit or c.day > c.invoice_day then (c.day + time '12:00') at time zone c.tz
               -- on the day of the invoice itself, but after it: a statement shows the invoice first
-              else greatest((c.day + time '12:00') at time zone c.tz, c.issued_at + interval '1 microsecond') end
+              else greatest((c.day + time '12:00') at time zone c.tz, c.issued_at + make_interval(secs => 0.000001)) end
     from counted c
    where c.occurred_on is not null and c.day < public.workspace_today(c.ws) and not public.payment_day_closed(c.ws, c.day);
 $function$

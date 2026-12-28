@@ -6595,7 +6595,7 @@ routine public.invoice_originals_sweep_claim_v1(p_lease_seconds integer) -> TABL
 routine public.invoice_paid_from_kept_credit_cents(p_invoice_id uuid) -> bigint | function | definer | stable | exec:authenticated,service_role | body:441828604196
 routine public.invoice_part_dated() -> trigger | function | definer | volatile | exec:service_role | body:d3b163686319
 routine public.invoice_part_dated_on_approval() -> trigger | function | definer | volatile | exec:service_role | body:45c0b8d1c38b
-routine public.invoice_payment_day(p_invoice_id uuid, p_payment_ledger_id uuid) -> timestamp with time zone | function | definer | stable | exec:service_role | body:71542516a608
+routine public.invoice_payment_day(p_invoice_id uuid, p_payment_ledger_id uuid) -> timestamp with time zone | function | definer | stable | exec:service_role | body:67531d60db3a
 routine public.invoice_payment_numbers(p_workspace_id uuid, p_invoices jsonb) -> TABLE(invoice_id uuid, day date, part bigint) | function | definer | stable | exec:service_role | body:14966cdbb537
 routine public.invoice_payment_received(p_invoice uuid) -> boolean | function | definer | stable | exec:service_role | body:0108d7916624
 routine public.invoice_payment_reference(p_legal_snapshot jsonb, p_qr_iban text) -> text | function | invoker | immutable | exec:service_role | body:5d28bbdb7d6d
