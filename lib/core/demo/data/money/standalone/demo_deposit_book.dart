@@ -58,6 +58,9 @@ class DemoDepositBook {
   /// What each line of a deposit's draft was asked for, 'goods' or 'service'.
   final Map<String, List<String>> askedFor = {};
 
+  /// The day the money of a deposit's draft came in, where it came in before the day of its invoice.
+  final Map<String, DateTime> receivedOn = {};
+
   /// The drafts whose deposits cannot be taken off because a rate was edited since.
   final Set<String> rateEdited = {};
 
@@ -225,6 +228,7 @@ class DemoDepositBook {
               'for': kinds[i],
               // the charges among the goods were counted with them, and the invoice that takes it off reads them alike
               if (kinds.contains('goods')) 'charges': 'goods',
+              if (receivedOn[draftId] case final day?) 'received_on': isoDay(day),
             },
           },
         },

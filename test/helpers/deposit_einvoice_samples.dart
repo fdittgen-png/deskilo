@@ -12,6 +12,7 @@ Map<String, EInvoiceInput> depositEinvoiceSamples({required InvoiceParty seller,
   final even = finalInvoice(twoRateDeposit, twoRateDeposit);
   final changed = finalInvoiceAfterRateChange();
   final whole = finalInvoiceAtNewRate();
+  final received = depositInvoice(twoRateDeposit, receivedOn: '2026-11-27');
   return {
     for (final (name, invoice) in [
       ('deposit', deposit),
@@ -21,6 +22,7 @@ Map<String, EInvoiceInput> depositEinvoiceSamples({required InvoiceParty seller,
       ('deposit-rate-change', changed),
       ('deposit-rate-change-credit-note', creditNoteOf(changed)),
       ('deposit-new-rate-whole', whole),
+      ('deposit-received-before', received),
     ])
       name: () {
         // the final invoices have one id: a credit note cites the one it gives back

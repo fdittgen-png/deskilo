@@ -15717,6 +15717,7 @@
   },
   "invoicePdfDeposit": "Fattura di acconto",
   "invoicePdfDepositNumber": "Fattura di acconto {number}",
+  "invoicePdfDepositReceived": "Pagamento ricevuto il {date}",
   "invoicePdfDescription": "Descrizione",
   "invoicePdfDueOn": "Scadenza",
   "@invoicePdfDueOn": {
@@ -15726,6 +15727,8 @@
   "@invoicePdfExemptCertificate": {
     "description": "#2362 sales tax: invoicePdfExemptCertificate"
   },
+  "invoicePdfFinal": "Fattura finale",
+  "invoicePdfFinalNumber": "Fattura finale {number}",
   "invoicePdfIssuedBy": "Emessa da",
   "invoicePdfIssuedByName": "Emessa da {name}",
   "invoicePdfIssuedOn": "Emessa il",
@@ -26873,6 +26876,10 @@
   "reportFieldMeaningExemptionReason": "La dicitura di esenzione IVA",
   "@reportFieldMeaningExemptionReason": {
     "description": "#966 report guide: meaning of exemption_reason"
+  },
+  "reportFieldMeaningFinalInvoice": "Vero su una fattura che detrae una fattura di acconto",
+  "@reportFieldMeaningFinalInvoice": {
+    "description": "report guide: meaning of final_invoice"
   },
   "reportFieldMeaningHasVat": "Vero quando si applica l'IVA",
   "@reportFieldMeaningHasVat": {

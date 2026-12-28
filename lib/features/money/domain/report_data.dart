@@ -266,9 +266,11 @@ Map<String, Object?> _lineData(ReportStrings strings, Invoice invoice,
   };
 }
 
-/// The field `deposit_invoice`, on an invoice that asks for a deposit only: every other document keeps its data as it was,
+/// The field `deposit_invoice` or `final_invoice`, on an invoice that asks for a deposit or takes one off: every other document keeps its data as it was,
 /// and the field reads there as no.
-Map<String, Object?> _depositMark(Invoice invoice) => invoice.isDepositInvoice ? const {'deposit_invoice': true} : const {};
+Map<String, Object?> _depositMark(Invoice invoice) => invoice.isDepositInvoice
+    ? const {'deposit_invoice': true}
+    : invoice.isFinalInvoice ? const {'final_invoice': true} : const {};
 
 /// The report data model (#470/#474) — every value the Liquid bands
 /// can reference, resolved where formatting is at hand. Amounts arrive
@@ -381,7 +383,7 @@ Map<String, Object?> invoiceReportData(
             },
     ],
     ...withDueTerms(strings, legalData, invoice, dueAt), // #5220
-    ...invoiceMentionsBesideLegal('${legalData['special_mentions'] ?? ''}', creditReasonLine(strings, invoice), national),
+    ...invoiceMentionsBesideLegal('${legalData['special_mentions'] ?? ''}', documentReasonLine(strings, invoice), national),
   };
 }
 

@@ -2,6 +2,7 @@
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:xml/xml.dart';
 
+import 'commercial_deposit.dart';
 import 'e_invoice_totals.dart';
 import 'einvoice_input.dart';
 import 'invoice.dart';
@@ -434,6 +435,10 @@ class _CiiWriter {
       ram('CategoryCode', total.category);
       if (total.category != 'S' && totals.exemptionCode.isNotEmpty) {
         ram('ExemptionReasonCode', totals.exemptionCode);
+      }
+      // BT-7 -- the day the money of a deposit came in, as the UBL states it
+      if (invoice.depositReceivedOn case final day?) {
+        builder.element('ram:TaxPointDate', nest: () => builder.element('udt:DateString', attributes: {'format': '102'}, nest: ymd(day)));
       }
       if (total.category != 'O') {
         ram('RateApplicablePercent', percentText(total.percent));

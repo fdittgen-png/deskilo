@@ -135,4 +135,14 @@ revoke execute on function public.deposit_payment_day() from public, anon, authe
 create trigger invoice_match_payments_deposit_day before insert on public.invoice_match_payments
   for each row execute function public.deposit_payment_day();
 
+-- ── 4. the day on the document ──
+-- A deposit invoice made from money that came in before its day names that day on its lines, where the documents, the
+-- electronic invoice and the national records read it. A deposit asked first has no such day.
+select pg_temp.patch('public.order_deposit_issue(public.customer_orders,public.members,bigint,uuid,date)',
+  $a$public.order_deposit_draft_lines(p_order, v_id, null, p_amount) -> 'lines', p_order.id)$a$,
+  $a$(select jsonb_agg(case when p_day < v_today then jsonb_set(l, '{deposit,received_on}', to_jsonb(p_day)) else l end order by o)
+             from jsonb_array_elements(public.order_deposit_draft_lines(p_order, v_id, null, p_amount) -> 'lines') with ordinality x (l, o)), p_order.id)$a$);
+select pg_temp.patch('public.standalone_invoice_issue_core(uuid,public.members,public.standalone_invoice_drafts)',
+  $a$'charges', v_in #>> '{deposit,charges}')$a$, $a$'charges', v_in #>> '{deposit,charges}', 'received_on', v_in #>> '{deposit,received_on}')$a$);
+
 select public.set_deskilo_schema_version(1473);

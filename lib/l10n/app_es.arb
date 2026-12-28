@@ -15717,6 +15717,7 @@
   },
   "invoicePdfDeposit": "Factura de anticipo",
   "invoicePdfDepositNumber": "Factura de anticipo {number}",
+  "invoicePdfDepositReceived": "Pago recibido el {date}",
   "invoicePdfDescription": "Descripción",
   "invoicePdfDueOn": "Vencimiento",
   "@invoicePdfDueOn": {
@@ -15726,6 +15727,8 @@
   "@invoicePdfExemptCertificate": {
     "description": "#2362 sales tax: invoicePdfExemptCertificate"
   },
+  "invoicePdfFinal": "Factura final",
+  "invoicePdfFinalNumber": "Factura final {number}",
   "invoicePdfIssuedBy": "Emitida por",
   "invoicePdfIssuedByName": "Emitida por {name}",
   "invoicePdfIssuedOn": "Emitida el",
@@ -26873,6 +26876,10 @@
   "reportFieldMeaningExemptionReason": "La mención de exención de IVA",
   "@reportFieldMeaningExemptionReason": {
     "description": "#966 report guide: meaning of exemption_reason"
+  },
+  "reportFieldMeaningFinalInvoice": "Verdadero en una factura que descuenta una factura de anticipo",
+  "@reportFieldMeaningFinalInvoice": {
+    "description": "report guide: meaning of final_invoice"
   },
   "reportFieldMeaningHasVat": "Verdadero cuando se aplica IVA",
   "@reportFieldMeaningHasVat": {

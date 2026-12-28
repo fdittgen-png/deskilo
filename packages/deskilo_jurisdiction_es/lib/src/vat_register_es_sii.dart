@@ -118,6 +118,7 @@ class _Record {
     el('TipoFactura', type);
     // A credit note of this app states the difference (por diferencias).
     if (type.startsWith('R')) el('TipoRectificativa', 'I');
+    if (invoice.operationOn case final day?) el('FechaOperacion', dmy(day, separator: '-'));
     final keys = {for (final t in invoice.vatTotals) op(t).key};
     final export = keys.contains('02');
     el('ClaveRegimenEspecialOTrascendencia', export ? '02' : '01');

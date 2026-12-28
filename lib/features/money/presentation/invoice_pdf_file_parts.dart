@@ -5,7 +5,7 @@ import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:intl/intl.dart';
 
 import '../../../l10n/app_localizations.dart';
-import '../domain/invoice_national_mentions.dart' show creditReasonLine;
+import '../domain/invoice_national_mentions.dart' show documentReasonLine;
 import '../domain/invoice_pdf.dart';
 import '../domain/invoice_report.dart';
 import 'period_label.dart';
@@ -33,6 +33,8 @@ InvoicePdfStrings invoicePdfStringsOf(
         ? words.invoicePdfCreditNote
         : invoice.isDepositInvoice
         ? words.invoicePdfDeposit
+        : invoice.isFinalInvoice
+        ? words.invoicePdfFinal
         : words.invoicePdfTitle,
     issuedOn: words.invoicePdfIssuedOn,
     issuedBy: words.invoicePdfIssuedBy,
@@ -66,11 +68,13 @@ InvoicePdfStrings invoicePdfStringsOf(
         ? words.billCreditNoteCard('{value}')
         : invoice.isDepositInvoice
         ? words.invoicePdfDepositNumber('{value}')
+        : invoice.isFinalInvoice
+        ? words.invoicePdfFinalNumber('{value}')
         : words.billInvoiceCard('{value}'),
     issuedOnDated: words.invoicePdfIssuedOnDate('{value}'),
     issuedByNamed: words.invoicePdfIssuedByName('{value}'),
     replacesNumbered: words.invoicePdfReplacesNumber('{value}'),
-    creditReason: creditReasonLine(reportStringsOf(words, formatLocale: printLocale), invoice),
+    creditReason: documentReasonLine(reportStringsOf(words, formatLocale: printLocale), invoice),
     vatRated: words.vatPdfVatRate('{value}'),
     formatLocale: printLocale,
     // #4892 — the words the bill and the invoice sheet say it with.

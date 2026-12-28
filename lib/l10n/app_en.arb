@@ -39721,6 +39721,15 @@
       }
     }
   },
+  "invoicePdfDepositReceived": "Payment received on {date}",
+  "@invoicePdfDepositReceived": {
+    "description": "Line on a deposit invoice made from money that came in before its day; the date is written in full",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
   "invoicePdfDescription": "Description",
   "@invoicePdfDescription": {
     "description": "PDF positions table column header"
@@ -39732,6 +39741,19 @@
   "invoicePdfExemptCertificate": "Exemption certificate",
   "@invoicePdfExemptCertificate": {
     "description": "#2362 sales tax: invoicePdfExemptCertificate"
+  },
+  "invoicePdfFinal": "Final invoice",
+  "@invoicePdfFinal": {
+    "description": "Title of the invoice that takes a paid deposit invoice off"
+  },
+  "invoicePdfFinalNumber": "Final invoice {number}",
+  "@invoicePdfFinalNumber": {
+    "description": "Title line of the plain final invoice; the number is the invoice reference, as text",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
   },
   "invoicePdfIssuedBy": "Issued by",
   "@invoicePdfIssuedBy": {
@@ -70176,6 +70198,10 @@
   "reportFieldMeaningExemptionReason": "The VAT exemption mention",
   "@reportFieldMeaningExemptionReason": {
     "description": "#966 report guide: meaning of exemption_reason"
+  },
+  "reportFieldMeaningFinalInvoice": "True on an invoice that takes a deposit invoice off",
+  "@reportFieldMeaningFinalInvoice": {
+    "description": "report guide: meaning of final_invoice"
   },
   "reportFieldMeaningHasVat": "True when VAT applies",
   "@reportFieldMeaningHasVat": {

@@ -98,11 +98,11 @@ Invoice depositDocument(String id, String number, List<InvoiceLine> lines, {Stri
   );
 }
 
-/// The invoice that asks for [deposit].
-Invoice depositInvoice(List<DepositAmounts> deposit, {String replaces = ''}) =>
+/// The invoice that asks for [deposit], or, with [receivedOn] ('2026-11-27'), one made from money that came in that day.
+Invoice depositInvoice(List<DepositAmounts> deposit, {String replaces = '', String? receivedOn}) =>
     depositDocument(depositInvoiceId, 'INV-2026-0001', replaces: replaces, [
       for (final (i, amounts) in deposit.indexed)
-        depositLine('asked-$i', 'Deposit: quote QUO-2026-0001 (30 %)', amounts, deposit: {'role': 'asked', 'for': 'goods'}),
+        depositLine('asked-$i', 'Deposit: quote QUO-2026-0001 (30 %)', amounts, deposit: {'role': 'asked', 'for': 'goods', 'received_on': ?receivedOn}),
     ]);
 
 /// The final invoice of [goods] that takes [deposit] off.

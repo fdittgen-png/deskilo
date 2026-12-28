@@ -101,8 +101,7 @@ void main() {
       testWidgets('prints the deduction under the lines of the final invoice, and what is left', (tester) async {
         final invoice = finalInvoice(oneRateGoods, oneRateDeposit);
         final text = await _print(tester, invoice, way);
-        expect(text, _titled('Invoice', invoice));
-        expect(text, isNot(_titled('Deposit invoice', invoice)));
+        expect(text, _titled('Final invoice', invoice));
         expect(text.indexOf('Less deposit invoice no. INV-2026-0001'), greaterThan(text.indexOf('Oak table 1')));
         expect(text, contains(RegExp('[-−–]€?1,121.04')));
         expect(text, contains('2,615.76'));
@@ -135,6 +134,25 @@ void main() {
         final invoice = depositInvoice(oneRateDeposit);
         final text = await _print(tester, invoice, way, language: language);
         expect(text.replaceAll('’', "'"), _titled(title, invoice));
+      }
+    });
+  }
+
+  for (final (language, title, received) in [
+    ('en', 'Final invoice', 'Payment received on Nov 27, 2026'),
+    ('fr', 'Facture finale', 'Paiement reçu le 27 nov. 2026'),
+    ('de', 'Schlussrechnung', 'Zahlung erhalten am 27. Nov. 2026'),
+    ('es', 'Factura final', 'Pago recibido el 27 nov 2026'),
+    ('it', 'Fattura finale', 'Pagamento ricevuto il 27 nov 2026'),
+  ]) {
+    testWidgets('the final invoice has its name in $language, and a deposit invoice the day its money came in', (tester) async {
+      for (final way in [_ways['the letter of the standard']!, _ways['the plain sheet']!]) {
+        final last = finalInvoice(oneRateGoods, oneRateDeposit);
+        expect(await _print(tester, last, way, language: language), _titled(title, last));
+        final made = depositInvoice(oneRateDeposit, receivedOn: '2026-11-27');
+        expect(await _print(tester, made, way, language: language), contains(received));
+        // asked first, it knows no such day
+        expect(await _print(tester, depositInvoice(oneRateDeposit), way, language: language), isNot(contains(received.split(' 2').first)));
       }
     });
   }

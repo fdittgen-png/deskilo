@@ -722,6 +722,9 @@
       }
     }
   },
+  "invoicePdfFinal": "Schlussrechnung",
+  "invoicePdfFinalNumber": "Schlussrechnung {number}",
+  "invoicePdfDepositReceived": "Zahlung erhalten am {date}",
   "invoicePdfDeposit": "Anzahlungsrechnung",
   "invoicePdfDepositNumber": "Anzahlungsrechnung {number}",
   "invoicePdfCreditNote": "Gutschrift",

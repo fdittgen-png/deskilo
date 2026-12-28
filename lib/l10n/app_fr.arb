@@ -15717,6 +15717,7 @@
   },
   "invoicePdfDeposit": "Facture d'acompte",
   "invoicePdfDepositNumber": "Facture d'acompte {number}",
+  "invoicePdfDepositReceived": "Paiement reçu le {date}",
   "invoicePdfDescription": "Description",
   "invoicePdfDueOn": "Échéance",
   "@invoicePdfDueOn": {
@@ -15726,6 +15727,8 @@
   "@invoicePdfExemptCertificate": {
     "description": "#2362 sales tax: invoicePdfExemptCertificate"
   },
+  "invoicePdfFinal": "Facture finale",
+  "invoicePdfFinalNumber": "Facture finale {number}",
   "invoicePdfIssuedBy": "Émise par",
   "invoicePdfIssuedByName": "Émise par {name}",
   "invoicePdfIssuedOn": "Émise le",
@@ -26873,6 +26876,10 @@
   "reportFieldMeaningExemptionReason": "La mention d'exonération de TVA",
   "@reportFieldMeaningExemptionReason": {
     "description": "#966 report guide: meaning of exemption_reason"
+  },
+  "reportFieldMeaningFinalInvoice": "Vrai sur une facture qui déduit une facture d'acompte",
+  "@reportFieldMeaningFinalInvoice": {
+    "description": "report guide: meaning of final_invoice"
   },
   "reportFieldMeaningHasVat": "Vrai quand la TVA s'applique",
   "@reportFieldMeaningHasVat": {
