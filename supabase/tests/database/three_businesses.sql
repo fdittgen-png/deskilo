@@ -15,6 +15,8 @@
 -- What keeps the REAL day: policies, views, checks, the conditions of indexes and of triggers are bound to the time itself. The test
 -- lists them; today that is one check, that nobody is born after today. For the months it means that nobody here has a birthday
 -- entered. The tables of the platform (sign-in, files, secrets) keep the real time as well; no figure is read from them.
+-- Two figures the app answers differently are marked "todo" at the end: what goods cost a business that cannot deduct their VAT, and the
+-- month in which VAT on goods falls due. Not shown here: the VAT B owes itself on the invoice of C, and any return of B or C.
 -- Everything here is undone at the end; three_businesses_undone.sql proves it.
 -- utc-date-file: the word current_date is only looked for and replaced here; every day of the test is fixed or comes from the clock
 --
@@ -81,7 +83,7 @@
 -- issued and paid. 1 October, when the month is over: the statements confirmed, which makes G1, dated and paid that day. 3 to 5 October: checks,
 -- A's return, the three months closed.
 begin;
-select plan(14);
+select plan(36);
 
 -- ---------------------------------------------------------------------------------------------------------------- the clock
 create schema clock;
@@ -276,6 +278,7 @@ select pg_temp.u(w), t, c, 'EUR', z, pg_temp.u(w - 100), regime, vat, legal, str
                (102, 'Atelier Souffle', 'FR', 'Europe/Paris', 'exempt', 'FR83404833048', '40483304800022', '9 rue des Potiers', 'Pézenas', '34120'),
                (103, 'Jonas Kern Bewegung', 'DE', 'Europe/Berlin', 'vat_registered', 'DE136695976', 'DE136695976', 'Wiesentalstraße 5', 'Freiburg', '79115'))
     x(w, t, c, z, regime, vat, legal, street, city, zip);
+select public.ensure_default_site(id) from public.workspaces where id in (pg_temp.u(101), pg_temp.u(102), pg_temp.u(103));
 update public.workspaces set vat_regime_confirmed_at = clock.now() where id in (pg_temp.u(101), pg_temp.u(102), pg_temp.u(103));
 insert into public.members (id, workspace_id, user_id, is_owner, is_admin, status, joined_at, subscription_pct, customer_capacity) values
   (pg_temp.u(201), pg_temp.u(101), pg_temp.u(1), true, true, 'active', '2026-09-01', 0, null), (pg_temp.u(202), pg_temp.u(102), pg_temp.u(2), true, true, 'active', '2026-09-01', 0, null),
@@ -333,6 +336,8 @@ begin
   end loop;
 end $do$;
 
+-- the place a business issues its documents from
+create function pg_temp.site(n int) returns uuid language sql stable as $f$ select id from public.sites where workspace_id = pg_temp.u(100 + n) order by created_datetime limit 1 $f$;
 -- the place of a business where goods stand, or a place that stands for the outside
 create function pg_temp.place(p_business int, p_kind text) returns uuid language sql stable as $f$
   select id from public.stock_locations where workspace_id = pg_temp.u(p_business) and kind = p_kind order by created_datetime limit 1
@@ -628,6 +633,151 @@ begin
   perform pg_temp.pays(2, 'G1', 4150);
 end $do$;
 select is(pg_temp.refused(), '', 'every step up to 1 October is accepted, also the invoice without VAT to a business in another country of the Union');
+
+-- ------------------------------------------------------------------------------------------------------- the first days of October
+-- the check of a business for September as its owner reads it, known as p_key
+create function pg_temp.checks(n int, p_key text) returns jsonb language sql as $f$
+  select pg_temp.does(n, p_key, 'period_check_v1', jsonb_build_object('p_workspace_id', pg_temp.u(100 + n), 'p_issuer_site_id', pg_temp.site(n), 'p_from', '2026-09-01', 'p_to', '2026-09-30'))::jsonb
+$f$;
+do $do$
+declare r record; v_n int; v_check jsonb; w uuid; v_role text; v_account text;
+begin
+  -- 3: each owner has the month checked; it names the accounts that are not chosen yet, and each of them is made and chosen
+  perform clock.move('2026-10-03 09:00+02');
+  for v_n in 1..3 loop
+    w := pg_temp.u(100 + v_n);
+    v_check := pg_temp.checks(v_n, 'first check ' || v_n);
+    for v_role in select d ->> 'subject' from jsonb_array_elements(v_check #> '{postings,differences}') d where d ->> 'block' = 'unmappedRole' order by 1 loop
+      v_account := pg_temp.does(v_n, 'account ' || v_role || ' ' || v_n, 'save_book_account', jsonb_build_object('p_workspace_id', w, 'p_issuer_site_id', pg_temp.site(v_n), 'p_id', null,
+        'p_code', upper(v_role), 'p_name', v_role, 'p_account_type', public.book_role_account_type(v_role), 'p_is_posting', true, 'p_origin', 'manual', 'p_expected_revision', 0), 'id');
+      perform pg_temp.does(v_n, 'use of ' || v_role || ' ' || v_n, 'save_book_mapping', jsonb_build_object('p_workspace_id', w, 'p_issuer_site_id', pg_temp.site(v_n), 'p_role', v_role,
+        'p_account_id', v_account, 'p_effective_from', '2026-09-01', 'p_expected_revision', 0));
+    end loop;
+    perform pg_temp.does(v_n, 'books ' || v_n, 'save_book_profile', jsonb_build_object('p_workspace_id', w, 'p_issuer_site_id', pg_temp.site(v_n), 'p_authority_mode', 'local_book',
+      'p_external_system', '', 'p_functional_currency', 'EUR', 'p_fiscal_year_start_month', 1, 'p_fiscal_year_start_day', 1, 'p_accounting_basis', 'accrual', 'p_effective_from', '2026-09-01',
+      'p_expected_revision', 0));
+    -- the invoices of the month go to the accountant
+    perform pg_temp.does(v_n, 'export ' || v_n, 'record_book_export_v1', jsonb_build_object('p_workspace_id', w, 'p_format_id', 'generic-journal', 'p_from', '2026-09-01', 'p_to', '2026-09-30',
+      'p_sha256', repeat('a', 64), 'p_bytes', 1000, 'p_rows', 10, 'p_documents', (select count(*) from public.invoices where workspace_id = w)));
+  end loop;
+  -- 4: A's return for September, filed on paper
+  perform clock.move('2026-10-04 09:00+02');
+  perform pg_temp.does(1, 'return of A', 'save_vat_declaration', jsonb_build_object('p_workspace_id', pg_temp.u(101), 'p_period_start', '2026-09-01', 'p_period_end', '2026-09-30'));
+  perform pg_temp.does(1, 'return of A filed', 'mark_vat_declaration_submitted', jsonb_build_object('p_declaration_id',
+    (select id from public.vat_declarations where workspace_id = pg_temp.u(101)), 'p_channel', 'manual', 'p_receipt', 'CA3-2026-09'));
+  -- 5: the check once more, and the month is closed; for A filing the return has closed it already
+  perform clock.move('2026-10-05 09:00+02');
+  for v_n in 1..3 loop
+    perform pg_temp.checks(v_n, 'check ' || v_n);
+    continue when v_n = 1;
+    perform pg_temp.does(v_n, 'September closed ' || v_n, 'close_book_period_v1', jsonb_build_object('p_workspace_id', pg_temp.u(100 + v_n), 'p_from', '2026-09-01', 'p_to', '2026-09-30'));
+  end loop;
+end $do$;
+
+-- ------------------------------------------------------------------------------------------- one question each, for a business and a month
+-- as the owner of business n reads it: what a function of the app answers him, without a place in the list of steps
+create function pg_temp.reads(n int, p_sql text) returns jsonb language plpgsql as $f$
+declare v jsonb;
+begin
+  perform set_config('request.jwt.claims', jsonb_build_object('sub', pg_temp.u(n), 'role', 'authenticated', 'aal', 'aal2')::text, true);
+  set local role authenticated;
+  execute p_sql into v;
+  reset role;
+  perform set_config('request.jwt.claims', '', true);
+  return v;
+end $f$;
+-- cents as an amount with two places
+create function pg_temp.eur(p_cents numeric) returns text language sql immutable as $f$ select to_char(p_cents / 100, 'FM999990.00') $f$;
+-- which invoices business n issued in the month: whom to, net, VAT and gross
+create function pg_temp.documents(n int, p_month date) returns text language sql as $f$
+  select coalesce(string_agg(format('%s %s: %s + %s = %s', i.number, i.member_name, pg_temp.eur(t.net), pg_temp.eur(t.vat), pg_temp.eur(i.total_cents)),
+      '; ' order by i.number collate "C"), 'none')
+    from public.invoices i cross join lateral (select sum((x ->> 'net_cents')::int) as net, sum((x ->> 'vat_cents')::int) as vat from jsonb_array_elements(i.vat_totals) x) t
+   where i.workspace_id = pg_temp.u(100 + n) and (i.issued_at at time zone 'Europe/Paris')::date between p_month and (p_month + interval '1 month - 1 day')::date
+$f$;
+-- what the invoices of the month come to for each rate
+create function pg_temp.turnover(n int, p_month date) returns text language sql as $f$
+  select coalesce(string_agg(format('%s %% %s + %s', p, pg_temp.eur(net), pg_temp.eur(vat)), '; ' order by p desc), 'none') from (
+    select trim_scale((x ->> 'percent')::numeric) as p, sum((x ->> 'net_cents')::int) as net, sum((x ->> 'vat_cents')::int) as vat
+      from public.invoices i cross join lateral jsonb_array_elements(i.vat_totals) x
+     where i.workspace_id = pg_temp.u(100 + n) and (i.issued_at at time zone 'Europe/Paris')::date between p_month and (p_month + interval '1 month - 1 day')::date group by 1) r
+$f$;
+-- the return of the month as it was filed, for each rate
+create function pg_temp.filed(n int, p_month date) returns text language sql as $f$
+  select coalesce(string_agg(format('%s %% %s + %s', trim_scale((x ->> 'percent')::numeric), pg_temp.eur((x ->> 'net_cents')::int), pg_temp.eur((x ->> 'vat_cents')::int)), '; '
+      order by (x ->> 'percent')::numeric desc), 'none')
+    from public.vat_declarations d cross join lateral jsonb_array_elements(d.lines) x where d.workspace_id = pg_temp.u(100 + n) and d.period_start = p_month and d.status = 'filed'
+$f$;
+-- what each customer still owes at the end of the month, from the statement the owner reads, and what each supplier is still owed
+create function pg_temp.still_open(n int, p_month date) returns text language plpgsql as $f$
+declare v_in text; v_out text; v_end date := (p_month + interval '1 month - 1 day')::date;
+begin
+  select string_agg(x.name || ' ' || pg_temp.eur(x.due), ', ' order by x.name collate "C") into v_in from (
+    select (select max(i.member_name) from public.invoices i where i.member_id = m.id) as name, (select sum((c ->> 'still_due_cents')::int) from jsonb_array_elements(pg_temp.reads(n,
+        format('select public.customer_statement_v1(%L, %L, %L)', pg_temp.u(100 + n), m.id, v_end)) -> 'currencies') c) as due
+      from public.members m where m.workspace_id = pg_temp.u(100 + n) and exists (select 1 from public.invoices i where i.member_id = m.id)) x where x.due <> 0;
+  select string_agg(x.name || ' ' || pg_temp.eur(x.due), ', ' order by x.name collate "C") into v_out from (
+    select s.name, sum(o.amount_cents - (select coalesce(sum(a.amount_cents), 0) from public.purchase_settlement_allocations a join public.outgoing_payments p on p.id = a.payment_id
+        where a.obligation_id = o.id and coalesce(p.booking_date, p.reported_paid_on) <= v_end)) as due
+      from public.purchase_obligations o join public.purchase_documents d on d.id = o.purchase_id join public.suppliers s on s.id = d.supplier_id
+     where o.workspace_id = pg_temp.u(100 + n) and d.original_date <= v_end group by s.name) x where x.due <> 0;
+  return format('customers: %s; suppliers: %s', coalesce(v_in, 'nothing'), coalesce(v_out, 'nothing'));
+end $f$;
+-- the money of the month: what customers paid, what suppliers were paid, and what the provider of online payments kept
+create function pg_temp.money(n int, p_month date) returns text language plpgsql as $f$
+declare v_in bigint; v_out bigint; v_fee bigint; v_end date := (p_month + interval '1 month - 1 day')::date;
+begin
+  select sum(p.amount_cents) into v_in from public.invoice_match_payments p join public.ledger_entries l on l.id = p.payment_ledger_id
+   where p.workspace_id = pg_temp.u(100 + n) and coalesce(l.occurred_on, (l.created_at at time zone 'Europe/Paris')::date) between p_month and v_end;
+  select sum(a.amount_cents) into v_out from public.purchase_settlement_allocations a join public.outgoing_payments p on p.id = a.payment_id
+   where a.workspace_id = pg_temp.u(100 + n) and coalesce(p.booking_date, p.reported_paid_on) between p_month and v_end;
+  select sum(c.amount_net_cents) into v_fee from public.provider_settlement_costs c where c.workspace_id = pg_temp.u(100 + n) and c.period = to_char(p_month, 'YYYY-MM');
+  return format('in %s, out %s, fees %s', pg_temp.eur(coalesce(v_in, 0)), pg_temp.eur(coalesce(v_out, 0)), pg_temp.eur(coalesce(v_fee, 0)));
+end $f$;
+-- the goods in the warehouse at the end of the month, lot by lot, and their value
+create function pg_temp.stock(n int, p_month date) returns text language sql as $f$
+  select format('%s = %s', coalesce(string_agg(format('%s at %s', pieces, pg_temp.eur(round(cost))), ', ' order by nth), 'none'), pg_temp.eur(coalesce(sum(round(pieces * cost)), 0))) from (
+    select row_number() over (order by l.created_datetime) as nth, l.total_cost_minor / l.quantity_received as cost,
+        (select coalesce(sum(case when t.kind = 'warehouse' then m.quantity else 0 end - case when f.kind = 'warehouse' then m.quantity else 0 end), 0)::int from public.stock_movements m
+          join public.stock_locations f on f.id = m.from_location_id join public.stock_locations t on t.id = m.to_location_id
+         where m.lot_id = l.id and (m.created_datetime at time zone 'Europe/Paris')::date <= (p_month + interval '1 month - 1 day')::date) as pieces
+      from public.stock_lots l where l.workspace_id = pg_temp.u(100 + n)) x where pieces <> 0
+$f$;
+-- the fee statements of the month: the teacher, the classes, the amount, how it was answered
+create function pg_temp.fees(n int, p_month date) returns text language sql as $f$
+  select coalesce(string_agg(format('%s %s: %s, %s', s.name, t.state, pg_temp.eur(public.session_fee_total(t.id)), t.document_origin), '; ' order by s.name collate "C"), 'none')
+    from public.session_fee_statements t join public.suppliers s on s.id = t.supplier_id where t.workspace_id = pg_temp.u(100 + n) and t.period_start = p_month
+$f$;
+
+select is(pg_temp.refused(), '', 'every step up to 5 October is accepted');
+select is(pg_temp.documents(1, '2026-09-01'), 'INV-2026-0001 Ana MARTIN: 200.00 + 40.00 = 240.00; INV-2026-0002 Ben ROUX: 108.33 + 21.67 = 130.00; INV-2026-0003 Ana MARTIN: 14.98 + 0.82 = 15.80; '
+  || 'INV-2026-0004 Atelier Souffle: 76.20 + 4.19 = 80.39; INV-2026-0005 Jonas Kern Bewegung: 137.50 + 27.50 = 165.00', 'A: the five invoices of September; the room is taxed where it stands');
+select is(pg_temp.documents(2, '2026-09-01'), 'INV-2026-0001 Dora BLANC: 62.00 + 0.00 = 62.00; INV-2026-0002 Emil NOIR: 140.00 + 0.00 = 140.00; INV-2026-0003 Fay VERT: 18.00 + 0.00 = 18.00',
+  'B: two passes and a place, without VAT');
+select is(pg_temp.documents(3, '2026-09-01'), 'INV-2026-0001 Atelier Souffle: 85.00 + 0.00 = 85.00', 'C: the class it taught at B');
+select is((select format('%s, %s, %s', i.vat_totals #>> '{0,category}', i.parties #>> '{seller,vat_id}', i.parties #>> '{buyer,vat_id}') from public.invoices i where i.id::text = pg_temp.id('C1')),
+  'AE, DE136695976, FR83404833048', 'the invoice of C leaves the VAT to the customer and carries both VAT numbers');
+select is(pg_temp.turnover(1, '2026-09-01'), '20 % 445.83 + 89.17; 5.5 % 91.18 + 5.01', 'A: the turnover of September for each rate');
+select is(pg_temp.still_open(1, '2026-09-01'), 'customers: Ana MARTIN 15.80, Atelier Souffle 30.39; suppliers: nothing', 'A: who still owes what');
+select is(pg_temp.still_open(2, '2026-09-01'), 'customers: Emil NOIR 40.00; suppliers: Halle aux Bureaux 30.39', 'B: who still owes what, and what it owes A');
+select is(pg_temp.still_open(3, '2026-09-01'), 'customers: nothing; suppliers: nothing', 'C: nothing is open');
+select is(pg_temp.money(1, '2026-09-01'), 'in 585.00, out 179.35, fees 2.15', 'A: the money of September');
+select is(pg_temp.money(2, '2026-09-01'), 'in 180.00, out 135.00, fees 0.00', 'B: the money of September');
+select is(pg_temp.money(2, '2026-10-01'), 'in 0.00, out 41.50, fees 0.00', 'B: the second teacher is paid on 1 October');
+select is(pg_temp.money(3, '2026-09-01'), 'in 85.00, out 165.00, fees 0.00', 'C: the money of September');
+select is(pg_temp.stock(1, '2026-09-01'), '8 at 4.10, 28 at 4.25 = 151.80', 'A: the coffee left, each lot at its own cost');
+select is(pg_temp.fees(2, '2026-09-01'), 'Gil Serra confirmed: 41.50, generated; Jonas Kern Bewegung confirmed: 85.00, invoice', 'B: both teachers have their fee statement');
+select is((select string_agg(format('%s %s', x.who, e.sessions_left), ', ' order by x.who) from (values ('Dora'), ('Emil'), ('Fay')) x(who)
+    join public.session_entitlements e on e.member_id::text = pg_temp.id(x.who)), 'Dora 2, Emil 8, Fay 0', 'B: what is left on the passes; the place of the one who did not come is used up');
+select is((select string_agg(k || ' ' || (v::jsonb ->> 'state'), ', ' order by k) from known where k ~ '^check [1-3]$'), 'check 1 clean, check 2 clean, check 3 clean', 'the check of each business finds no difference');
+select is((select string_agg(format('%s %s to %s', n, p.period_from, p.period_to), '; ' order by n) from generate_series(1, 3) n
+  join public.book_periods p on p.workspace_id = pg_temp.u(100 + n) and p.reopened_at is null),
+  '1 2026-09-01 to 2026-09-30; 2 2026-09-01 to 2026-09-30; 3 2026-09-01 to 2026-09-30', 'September is closed in all three');
+select matches(pg_temp.paid(n, k, 100, '2026-09-30'), '^ERR DKB08 ', format('a payment dated in the closed September is refused for %s', k)) from (values (1, 'A5'), (2, 'B2')) x(n, k);
+select todo('goods taken in at the price of the order leave out the VAT the business cannot deduct: 76.20 instead of 80.39', 1);
+select is(pg_temp.stock(2, '2026-09-01'), '12 at 6.70 = 80.39', 'B: the coffee costs it what it pays, with the VAT it cannot deduct');
+select todo('the rule that VAT on goods falls due with their delivery is dated 26 December 2026, so the return of an earlier month waits for the payment', 1);
+select is(pg_temp.filed(1, '2026-09-01'), '20 % 445.83 + 89.17; 5.5 % 91.18 + 5.01', 'A: the return of September counts goods when they are delivered');
 
 select * from finish();
 rollback;
