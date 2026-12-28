@@ -55,6 +55,37 @@ Map<String, Object?> demoFrozenLine(
   };
 }
 
+/// The [frozen] line of goods with why they have no VAT: they went [from] one country [to] another, sent by [sender] and
+/// delivered on [deliveredOn]. [day] is the day the sale counts on; none for goods that left the Union.
+Map<String, Object?> demoFreeOfVat(
+  Map<String, Object?> frozen, {
+  required String kind,
+  required Object? from,
+  required Object? to,
+  required Object? sender,
+  required String deliveredOn,
+  String? day,
+}) {
+  final commercial = (frozen['commercial']! as Map).cast<String, Object?>();
+  return {
+    ...frozen,
+    'commercial': {
+      ...commercial,
+      'tax_facts': {
+        ...(commercial['tax_facts']! as Map).cast<String, Object?>(),
+        'free_of_vat': {
+          'kind': kind,
+          'from': from,
+          'to': to,
+          'sender': sender,
+          'delivered_on': deliveredOn,
+          'day': ?day,
+        },
+      },
+    },
+  };
+}
+
 /// The VAT of frozen lines per rate and category, as the issuer freezes it.
 List<Map<String, Object?>> demoFrozenVatTotals(List<Map<String, Object?>> frozen) {
   final groups = <(num, String), ({int net, int gross})>{};

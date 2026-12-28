@@ -17,6 +17,7 @@ import '../../demo_orders_domain.dart';
 import '../../demo_workspace_domain.dart' show WorkspaceFeature, WorkspacePermission, effectivePermissions;
 import '../../fake_billing_customers.dart';
 import '../../profile_repository.dart';
+import '../../quotes/demo_frozen_line.dart' show demoFreeOfVat;
 import '../../workspace_repository.dart';
 import '../demo_vies_repository.dart' show DemoViesChecks;
 import 'demo_charge_facts.dart' show demoChargeFact;
@@ -178,24 +179,15 @@ class DemoGoodsAbroad implements GoodsAbroadRepository {
         ? DateTime.utc(delivered.year, delivered.month + 2, 0)
         : DateTime.utc(delivered.year, delivered.month + 1, 15);
     final now = _clock(), today = DateTime.utc(now.year, now.month, now.day);
-    final commercial = (frozen['commercial']! as Map).cast<String, Object?>();
-    return {
-      ...frozen,
-      'commercial': {
-        ...commercial,
-        'tax_facts': {
-          ...(commercial['tax_facts']! as Map).cast<String, Object?>(),
-          'free_of_vat': {
-            'kind': kind,
-            'from': answer['from_country'],
-            'to': way['to'],
-            'sender': (answer['sale'] as Map?)?['sender'],
-            'delivered_on': isoDay(delivered),
-            if (kind == 'union') 'day': isoDay(today.isBefore(last) ? today : last),
-          },
-        },
-      },
-    };
+    return demoFreeOfVat(
+      frozen,
+      kind: kind,
+      from: answer['from_country'],
+      to: way['to'],
+      sender: (answer['sale'] as Map?)?['sender'],
+      deliveredOn: isoDay(delivered),
+      day: kind == 'union' ? isoDay(today.isBefore(last) ? today : last) : null,
+    );
   }
 
   /// How many days a check of a number counts for a quote or an order: the server's setting as every business starts with it.

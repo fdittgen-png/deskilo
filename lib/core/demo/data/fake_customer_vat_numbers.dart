@@ -64,10 +64,15 @@ class FakeCustomerVatNumberRepository implements CustomerVatNumberRepository {
     ];
   }
 
-  /// Lays down the further number [vatId] of [country] for the customer [subjectId], as it was saved before the visit.
-  void seed(String workspaceId, String subjectId, {required String country, required String vatId}) => _kept.add(
-    (id: 'customer-vat-number-${_next++}', workspaceId: workspaceId, subjectId: subjectId, country: country, vatId: vatId),
-  );
+  /// Lays down the further number [vatId] for the customer [subjectId], as it was saved before the visit: its country is
+  /// the one the number names.
+  void seed(String workspaceId, String subjectId, String vatId) => _kept.add((
+    id: 'customer-vat-number-${_next++}',
+    workspaceId: workspaceId,
+    subjectId: subjectId,
+    country: _code(vatIdPrefix(vatId)),
+    vatId: vatId,
+  ));
 
   /// The number [numberId] of the customer [subjectId]; null when it has none by that id.
   String? vatIdOf(String subjectId, String numberId) =>

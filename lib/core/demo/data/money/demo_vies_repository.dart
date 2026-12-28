@@ -45,6 +45,17 @@ class DemoViesChecks {
   /// Keeps [check] as the last one of its number for [memberId].
   ViesCheck keep(String memberId, ViesCheck check) => _last[(memberId, bareVatId(check.vatId))] = check;
 
+  /// Lays down that [vatId] of [memberId] was valid on the day [on], as a check before the visit left it.
+  void keepValid(String memberId, String vatId, DateTime on) {
+    final day = on.toIso8601String().substring(0, 10).replaceAll('-', '');
+    keep(memberId, ViesCheck(
+      vatId: vatId,
+      status: ViesStatus.valid,
+      consultation: 'DEMO-$vatId-$day',
+      checkedAt: on,
+    ));
+  }
+
   /// What the last check of [memberId] says about [number] on the day [now], in the server's words; it counts for [days] days.
   String stateOf(String memberId, String number, DateTime now, {required int days}) {
     final check = of(memberId, number), at = check.checkedAt;

@@ -107,6 +107,6 @@ FakeBillingCustomerRepository seedDemoBillingCustomers(String workspaceId) {
   repo.groups.seed(workspaceId, _resellers, members: const ['demo-customer-lumi']);
   repo.addresses.seed(workspaceId, _lumiWarehouse);
   // it buys from a second country too, with the number that one gave it
-  repo.vatNumbers.seed(workspaceId, demoAbroadCustomer.subjectId, country: 'PL', vatId: 'PL1000000064');
+  repo.vatNumbers.seed(workspaceId, demoAbroadCustomer.subjectId, 'PL1000000064');
   return repo;
 }
