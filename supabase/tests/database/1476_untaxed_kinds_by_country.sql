@@ -47,7 +47,7 @@ create function pg_temp.invoice(p_country text, p_number text, p_day date, p_buy
              || case when p.place is null then '{}'::jsonb else jsonb_build_object('place_country', p.place) end
              || case when p.supply = 'deposit' then '{"deposit": {"role": "asked", "for": "general"}}'::jsonb else '{}'::jsonb end) order by p.n),
          sum(p.gross)::int, 'EUR', 'M', 'W', 'M', 's', 'full', p_day + time '10:00',
-         (select jsonb_agg(jsonb_build_object('percent', g.percent, 'category', g.category, 'gross_cents', g.gross, 'net_cents', g.net, 'vat_cents', g.gross - g.net) order by g.percent desc, g.category)
+         (select jsonb_agg(jsonb_build_object('percent', g.percent, 'category', g.category, 'gross_cents', g.gross, 'net_cents', g.net, 'vat_cents', g.gross - g.net) order by g.percent desc, g.category collate "C")
             from (select x.percent, x.category, sum(x.gross) as gross, sum(x.net) as net from priced x group by 1, 2) g),
          jsonb_build_object('buyer', jsonb_build_object('name', 'B', 'country', p_buyer)), jsonb_build_object('seller_country', p_country) || p_snapshot
     from priced p
@@ -150,7 +150,7 @@ end $$;
 select is((select count(*) from (select p.invoice_id, p.tax_point, p.percent, p.at_delivery, sum(p.gross_cents), sum(p.net_cents)
     from unnest(array['DE', 'FR']) c, public.vat_return_parts(pg_temp.w(c), '1900-01-01', '9999-12-31') p group by 1, 2, 3, 4 except select * from kept) x), 0::bigint,
   'every sum is what it is without the kinds');
-select is((select string_agg(distinct p.category, ',' order by p.category) from public.vat_return_parts(pg_temp.w('FR'), '1900-01-01', '9999-12-31') p), 'AE,E,G,S,Z,abroad', 'and there the kinds were not told apart');
+select is((select string_agg(distinct p.category collate "C", ',' order by p.category collate "C") from public.vat_return_parts(pg_temp.w('FR'), '1900-01-01', '9999-12-31') p), 'AE,E,G,S,Z,abroad', 'and there the kinds were not told apart');
 do $$ begin execute (select def from states); end $$;
 
 -- ── a return filed under the categories of the documents, work on buildings abroad in no box ──
@@ -174,7 +174,7 @@ begin
     perform set_config('deskilo.vat_return_writer', '', true);
   end loop;
 end $$;
-select is((select string_agg(distinct e.category, ',' order by e.category) from public.vat_return_entries e where e.workspace_id = pg_temp.w('DE')), 'AE,E,G,Z,abroad', 'filed under the old names');
+select is((select string_agg(distinct e.category collate "C", ',' order by e.category collate "C") from public.vat_return_entries e where e.workspace_id = pg_temp.w('DE')), 'AE,E,G,Z,abroad', 'filed under the old names');
 select ok(coalesce(pg_temp.returned(c, '2026-04-01', '2026-06-30'), '') !~ '(^|, )c ', c || ': the next return corrects nothing for the new names')
   from unnest(array['DE', 'FR', 'CH', 'GB', 'IT']) c;
 do $$ begin
