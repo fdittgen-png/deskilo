@@ -78185,6 +78185,12 @@ class AppLocalizationsDe extends AppLocalizations {
   String get vatDeclInputVat => 'Abziehbare Vorsteuer';
 
   @override
+  String get vatDeclKindReverseAtHome => 'Steuerschuld beim Kunden im Inland';
+
+  @override
+  String get vatDeclKindZeroAtHome => 'steuerpflichtig zu 0 %';
+
+  @override
   String get vatDeclLipeXml => 'LIPE-XML (periodische USt-Abrechnung)';
 
   @override

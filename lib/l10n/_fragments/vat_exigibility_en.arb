@@ -64,5 +64,13 @@
   "vatDeclarationBasisPaymentGoodsApart": "Basis: services when paid (VAT on payments received during the period), goods on delivery.",
   "@vatDeclarationBasisPaymentGoodsApart": {
     "description": "One sentence under a VAT declaration and in the VAT report of a French seller: which payments and deliveries the period holds."
+  },
+  "vatDeclKindReverseAtHome": "reverse charge at home",
+  "@vatDeclKindReverseAtHome": {
+    "description": "One line of a VAT return, after its rate: a sale for which a customer in the seller's own country owes the VAT."
+  },
+  "vatDeclKindZeroAtHome": "taxed at 0 %",
+  "@vatDeclKindZeroAtHome": {
+    "description": "One line of a VAT return, after its rate: a sale at home that is taxable at the rate of zero, unlike an exempt one."
   }
 }

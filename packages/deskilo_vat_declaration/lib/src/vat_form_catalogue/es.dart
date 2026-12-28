@@ -10,7 +10,7 @@ final esModelo303Spec = VatFormSpec(
   country: 'ES',
   name: 'Modelo 303',
   validFrom: DateTime(2024),
-  untaxedKindsApart: true,
+  untaxedKinds: const VatUntaxedKindNames(goodsOut: vatExportCategory, atHome: vatDomesticReverseCategory),
   boxes: [
     VatBoxSpec(
       '01/03',

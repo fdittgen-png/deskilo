@@ -31,7 +31,7 @@ String? goodsExigibilityOf(String exigibility, String country, {String? asOf, re
     exigibility == 'payment' ? vatGoodsTaxPoint(country, asOf: asOf, reference: reference) : null;
 
 /// The goods of one day and rate of an invoice.
-typedef GoodsDue = ({DateTime on, double percent, int grossCents, int netCents});
+typedef GoodsDue = ({DateTime on, double percent, String kind, int grossCents, int netCents});
 
 /// How a line stands to the day of its goods.
 extension InvoiceLineGoodsTaxPoint on InvoiceLine {
@@ -68,8 +68,8 @@ extension InvoiceGoodsTaxPoint on Invoice {
 
   /// The goods of the invoice per day and rate, by day and then the higher rate first; none where it has one rule for
   /// everything. A line without a day takes the last day of the goods beside it, and [issued] stands in when no goods
-  /// have one. A credit note is due when it is issued.
-  List<GoodsDue> goodsDue(DateTime issued) {
+  /// have one. A credit note is due when it is issued. With [kindOf] the goods of a day and rate are told apart by what it says.
+  List<GoodsDue> goodsDue(DateTime issued, {String Function(InvoiceLine line)? kindOf}) {
     if (!datesGoodsApart) return const [];
     // materials of work abroad are part of that work, so they are dated with it
     final goods = _dueWithGoods.where((l) => !l.isWorkAbroad).toList();
@@ -79,20 +79,24 @@ extension InvoiceGoodsTaxPoint on Invoice {
       if (day != null && (last == null || day.isAfter(last))) last = day;
     }
     final credit = totalCents < 0 || creditOfInvoiceId != null;
-    final due = <(DateTime, double), GoodsDue>{};
+    final due = <(DateTime, double, String), GoodsDue>{};
     for (final line in goods) {
       final on = credit ? issued : line._deliveryDay ?? last ?? issued;
-      final before = due[(on, line.vatPercent)];
-      due[(on, line.vatPercent)] = (
+      final kind = kindOf?.call(line) ?? '';
+      final before = due[(on, line.vatPercent, kind)];
+      due[(on, line.vatPercent, kind)] = (
         on: on,
         percent: line.vatPercent,
+        kind: kind,
         grossCents: (before?.grossCents ?? 0) + line.amountCents,
         netCents: (before?.netCents ?? 0) + line.authoritativeNetCents,
       );
     }
     return due.values.toList()..sort((a, b) {
       final byDay = a.on.compareTo(b.on);
-      return byDay != 0 ? byDay : b.percent.compareTo(a.percent);
+      if (byDay != 0) return byDay;
+      final byRate = b.percent.compareTo(a.percent);
+      return byRate != 0 ? byRate : a.kind.compareTo(b.kind);
     });
   }
 

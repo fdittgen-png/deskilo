@@ -22,7 +22,8 @@
 import type { NineBoxes } from "./hmrc_mtd.ts";
 
 const ACQUISITION = "acquisition";
-// Work on buildings abroad is taxed where the building stands: in no box.
+// Work on buildings abroad in a return prepared before the kinds of sales without VAT stood apart: in no box. Since then it is
+// O, which box 6 counts.
 const ABROAD = "abroad";
 
 type Line = { input: boolean; inNoBox: boolean; net: number; vat: number };

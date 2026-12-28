@@ -77,7 +77,7 @@ class VatDeclarationCard extends StatelessWidget {
             factLine(l10n, [
               if (VatDeclarationRow.hasNote(line)) lineNote(line),
               '${VatDeclarationRow.percentLabel(line.percent, appFormatOf(context).locale)}'
-                  '${line.category.isEmpty ? '' : ' ${line.category}'}',
+                  '${line.category.isEmpty ? '' : ' ${vatLineCategory(l10n, line.category)}'}',
               l10n.vatDeclNetAmount(
                   money.formatMinor(line.netCents)),
               l10n.vatDeclVatAmount(

@@ -64,5 +64,13 @@
   "vatDeclarationBasisPaymentGoodsApart": "Base : services à l'encaissement (TVA sur les paiements reçus pendant la période), biens à la livraison.",
   "@vatDeclarationBasisPaymentGoodsApart": {
     "description": "One sentence under a VAT declaration and in the VAT report of a French seller: which payments and deliveries the period holds."
+  },
+  "vatDeclKindReverseAtHome": "autoliquidation dans le pays",
+  "@vatDeclKindReverseAtHome": {
+    "description": "One line of a VAT return, after its rate: a sale for which a customer in the seller's own country owes the VAT."
+  },
+  "vatDeclKindZeroAtHome": "taxé à 0 %",
+  "@vatDeclKindZeroAtHome": {
+    "description": "One line of a VAT return, after its rate: a sale at home that is taxable at the rate of zero, unlike an exempt one."
   }
 }

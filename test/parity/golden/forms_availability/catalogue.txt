@@ -2,6 +2,7 @@
 A1 | Ventes, prestations de services | 0979 |  | - | wholeHalfUp | cents
 E1 | Exportations hors UE | 0032 |  | - | wholeHalfUp | cents
 E2 | Autres opérations non imposables | 0033 |  | - | wholeHalfUp | cents
+F2 | Livraisons intracommunautaires à destination d'une personne assujettie | 0034 |  | - | wholeHalfUp | cents
 08 | Taux normal 20 % | 0207 | 0207 | ca3/08 | wholeHalfUp | wholeHalfUp
 09 | Taux réduit 5,5 % | 0105 | 0105 | ca3/09 | wholeHalfUp | wholeHalfUp
 9B | Taux réduit 10 % | 0151 | 0151 | ca3/9B | wholeHalfUp | wholeHalfUp
@@ -18,9 +19,12 @@ E2 | Autres opérations non imposables | 0033 |  | - | wholeHalfUp | cents
 ## DE | UStVA | 2024-01-01
 Kz 81 | Steuerpflichtige Umsätze zum Steuersatz von 19 % | Kz81 |  | ustva/Kz 81 | wholeDown | cents
 Kz 86 | Steuerpflichtige Umsätze zum Steuersatz von 7 % | Kz86 |  | ustva/Kz 86 | wholeDown | cents
+Kz 87 | Umsätze zum Steuersatz von 0 % | Kz87 |  | - | wholeDown | cents
 Kz 35/36 | Umsätze, die anderen Steuersätzen unterliegen | Kz35 | Kz36 | ustva/Kz 35/36 | wholeDown | cents
+Kz 41 | Innergemeinschaftliche Lieferungen an Abnehmer mit USt-IdNr. | Kz41 |  | - | wholeDown | cents
 Kz 21 | Nicht steuerbare sonstige Leistungen (Leistungsort nicht im Inland) | Kz21 |  | - | wholeDown | cents
 Kz 45 | Übrige nicht steuerbare Umsätze (Leistungsort nicht im Inland) | Kz45 |  | - | wholeDown | cents
+Kz 60 | Steuerpflichtige Umsätze, für die der Leistungsempfänger die Steuer nach § 13b Abs. 5 UStG schuldet | Kz60 |  | - | wholeDown | cents
 Kz 43 | Weitere steuerfreie Umsätze mit Vorsteuerabzug | Kz43 |  | - | wholeDown | cents
 Kz 48 | Steuerfreie Umsätze ohne Vorsteuerabzug | Kz48 |  | - | wholeDown | cents
 Kz 66 | Vorsteuerbeträge aus Rechnungen von anderen Unternehmern |  | Kz66 | - | cents | cents

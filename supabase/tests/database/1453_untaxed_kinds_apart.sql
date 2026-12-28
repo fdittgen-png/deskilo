@@ -1,6 +1,7 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
 -- The Spanish return states sales without VAT by their kind: exported goods (Z), what is not subject by the rules of location (G, O),
--- sales inside the Union (AE) and the reverse charge to a customer in Spain (domestic_reverse). Every other country gets the rows it got.
+-- sales inside the Union (AE) and the reverse charge to a customer in Spain (domestic_reverse). A country whose form tells no kinds apart
+-- gets the rows it got; the others have a test of their own (1476).
 -- test/features/money/es_return_boxes_test.dart reads the documents and the parts below and expects the same of the app. Rolled back.
 begin;
 select plan(26);
@@ -112,7 +113,7 @@ declare v_country text;
 begin
   -- a business that has issued a document keeps its country; here one set of documents is asked for each country
   alter table public.workspaces disable trigger user;
-  for v_country in select distinct t.country from public.tax_reference t where t.country not in ('*', 'ES') loop
+  for v_country in select distinct t.country from public.tax_reference t where not public.vat_return_states_apart(t.country) and t.country <> '*' loop
     update public.workspaces set country_code = v_country where id = pg_temp.u(10);
     insert into others select v_country, a.invoice_id, a.tax_point, a.percent, a.category, a.gross_cents, a.net_cents
       from public.vat_return_amounts(pg_temp.u(10), '1900-01-01', '9999-12-31') a;
@@ -153,12 +154,12 @@ end $$;
 select is(pg_temp.returned('2026-04-01', '2026-06-30'), 'G 5002, O 3000, S 10000, Z 10001, c G 4000', 'a document voided since is corrected where it was declared');
 
 -- ── the one table of the kinds ──
-select is(public.vat_return_untaxed_category('{"vat_category": "AE", "commercial": {"supply": "goods"}}', ''), 'domestic_reverse', 'goods without a country of the customer: sold at home');
-select is(public.vat_return_untaxed_category('{"vat_category": "AE"}', ''), 'AE', 'a service without one stays inside the Union');
-select is(public.vat_return_untaxed_category('{"vat_category": "G", "commercial": {"deposit": {"for": "goods"}}}', 'CH'), 'Z', 'a deposit is what it is for');
-select is(public.vat_return_untaxed_category('{"vat_category": "E"}', 'ES'), 'E', 'an exempt sale stays exempt');
-select is(public.vat_return_untaxed_category('{}', 'ES'), '', 'a line without a category has none');
-select ok(not has_function_privilege('authenticated', 'public.vat_return_untaxed_category(jsonb,text)', 'execute')
+select is(public.vat_return_untaxed_category('{"vat_category": "AE", "commercial": {"supply": "goods"}}', '', 'ES'), 'domestic_reverse', 'goods without a country of the customer: sold at home');
+select is(public.vat_return_untaxed_category('{"vat_category": "AE"}', '', 'ES'), 'AE', 'a service without one stays inside the Union');
+select is(public.vat_return_untaxed_category('{"vat_category": "G", "commercial": {"deposit": {"for": "goods"}}}', 'CH', 'ES'), 'Z', 'a deposit is what it is for');
+select is(public.vat_return_untaxed_category('{"vat_category": "E"}', 'ES', 'ES'), 'E', 'an exempt sale stays exempt');
+select is(public.vat_return_untaxed_category('{}', 'ES', 'ES'), '', 'a line without a category has none');
+select ok(not has_function_privilege('authenticated', 'public.vat_return_untaxed_category(jsonb,text,text)', 'execute')
   and not has_function_privilege('authenticated', 'public.vat_return_states_apart(text)', 'execute')
   and not has_function_privilege('authenticated', 'public.vat_return_parts(uuid,date,date)', 'execute'), 'nobody calls them from outside');
 

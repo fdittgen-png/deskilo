@@ -241,6 +241,34 @@ class VatBoxSpec {
   }
 }
 
+/// The categories in which a form states the kinds of sales without VAT; null for a kind that keeps the category of the document. They are chosen so that every row a return already stores keeps its box. The server has the same names in
+/// `vat_untaxed_kind_names`. Work on a building abroad is O in every such form.
+class VatUntaxedKindNames {
+  /// The names of one form.
+  const VatUntaxedKindNames({
+    this.goodsOut,
+    this.serviceOut,
+    this.goodsUnion,
+    this.atHome,
+    this.zero,
+  });
+
+  /// Goods that leave the Union, for Switzerland the country.
+  final String? goodsOut;
+
+  /// A service for a customer there.
+  final String? serviceOut;
+
+  /// Goods to a business in another country with a reverse charge.
+  final String? goodsUnion;
+
+  /// A sale for which a customer at home owes the VAT.
+  final String? atHome;
+
+  /// A line that is itself taxed at 0 %.
+  final String? zero;
+}
+
 /// A country's return form, from the year it applies.
 class VatFormSpec {
   const VatFormSpec({
@@ -248,12 +276,12 @@ class VatFormSpec {
     required this.name,
     required this.validFrom,
     required this.boxes,
-    this.untaxedKindsApart = false,
+    this.untaxedKinds,
   });
 
-  /// Whether the form has boxes of their own for goods and services sold outside the country without VAT and for the reverse
-  /// charge at home, which the categories of a document do not tell apart.
-  final bool untaxedKindsApart;
+  /// What the form calls the kinds of sales without VAT, where it has boxes of their own for kinds the categories of a document do not
+  /// tell apart, or a box that counts work on buildings abroad; null in every other form.
+  final VatUntaxedKindNames? untaxedKinds;
 
   /// ISO 3166-1 alpha-2, upper case.
   final String country;
