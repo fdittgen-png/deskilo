@@ -102,11 +102,16 @@ class _TemplateShareSheetState extends ConsumerState<TemplateShareSheet> {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            HelpDotTitle(
-              l10n.libraryShareTitle(templateName(l10n, widget.template)),
-              l10n.libraryTitle,
-              anchor: HelpAnchor.exportLibraryShare,
-              style: Theme.of(context).textTheme.titleMedium,
+            Row(
+              children: [
+                Expanded(
+                  child: Text(
+                    l10n.libraryShareTitle(templateName(l10n, widget.template)),
+                    style: Theme.of(context).textTheme.titleMedium,
+                  ),
+                ),
+                HelpDot(l10n.libraryTitle, anchor: HelpAnchor.exportLibraryShare),
+              ],
             ),
             const SizedBox(height: AppSpacing.md),
             if (snap.error case final error? when snap.connectionState == ConnectionState.done)
