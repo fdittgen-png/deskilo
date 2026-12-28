@@ -34,10 +34,10 @@ begin
     ('take_on_written_alike(uuid,text,uuid[],uuid[])', $p$held as (\W+select p\.member_id)$p$, $n$held as materialized \1$n$)
     ) v(fn, pattern, new) loop
     v_def := pg_temp.place_replace(pg_get_functiondef(('public.' || v_p.fn)::regprocedure), v_p.pattern, v_p.new);
-    if v_def is null then raise exception '1481: the place in % is not there exactly once: %', v_p.fn, left(v_p.pattern, 60) using errcode = 'DKG11'; end if;
+    if v_def is null then raise exception '1482: the place in % is not there exactly once: %', v_p.fn, left(v_p.pattern, 60) using errcode = 'DKG11'; end if;
     execute v_def;
   end loop;
 end
 $do$;
 
-select public.set_deskilo_schema_version(1481);
+select public.set_deskilo_schema_version(1482);
