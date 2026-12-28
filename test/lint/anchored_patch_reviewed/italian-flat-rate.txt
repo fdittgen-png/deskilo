@@ -1,4 +1,4 @@
 # invoice_legal_snapshot (0349, stated whole in 1062, patched by 1412) is restated from its snapshot (supabase/schema/functions,
 # pg_get_functiondef of the replayed schema), which carries the patch: the day of the tax on goods. Against it the change is one
 # step before the fingerprint, the flat-rate regime of a seller without VAT. pgTAP 132, 175, 178, 810, 903, 1008 and 1009 run it.
-invoice_legal_snapshot@1466
+invoice_legal_snapshot@1467
