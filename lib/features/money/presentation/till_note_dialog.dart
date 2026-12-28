@@ -146,6 +146,7 @@ class _NoteDialogState extends State<_NoteDialog> {
     final l10n = context.l10n;
     final material = MaterialLocalizations.of(context);
     return AlertDialog(
+      scrollable: true,
       title: Text(l10n.tillNoteTitle),
       content: AppTextField(
         key: const ValueKey('till-note-field'),
