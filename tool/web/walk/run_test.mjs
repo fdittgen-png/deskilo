@@ -185,7 +185,20 @@ await test('the creation goes through its screens as far as it is told, each tex
     'quotes=true', 'till=false', 'wizardNext', 'tiny']);
   const unplanned = page();
   await createBusiness({ step: (what, run) => run(unplanned) }, t, 'Atelier', { country: 'land', kind: 'shop' });
-  assert.deepEqual(unplanned.did.slice(-5), ['wizardNext', 'shop', 'wizardNext', 'wizardNext', 'onboardingCreateButton']);
+  assert.deepEqual(unplanned.did.slice(-6), ['wizardNext', 'shop', 'wizardNext', 'wizardNext', 'wizardNext', 'onboardingCreateButton']);
+  const readyMade = page();
+  await describeBusiness(readyMade, t, 'Atelier', { ...says, plan: { name: 'Studio' } });
+  assert.equal(readyMade.did.at(-1), 'Studio');
+  // a plan that does not stand among those of the kind is looked for behind the button that shows them all
+  const hidden = page();
+  let shown = false;
+  hidden.tap = async (words) => {
+    if (words === 'tiny' && !shown) throw new Error('no');
+    shown ||= words === 'onboardingShowAllStarts';
+    hidden.did.push(words);
+  };
+  await describeBusiness(hidden, t, 'Atelier', says);
+  assert.deepEqual(hidden.did.slice(-3), ['wizardNext', 'onboardingShowAllStarts', 'tiny']);
   const named = page();
   await describeBusiness(named, t, 'Atelier', {});
   assert.deepEqual(named.did, name);

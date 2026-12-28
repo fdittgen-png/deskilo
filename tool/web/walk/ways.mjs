@@ -64,8 +64,10 @@ export async function nameBusiness(app, t, business) {
 /**
  * Fills in the creation of [business], screen after screen, as far as [says] goes: without an answer to a screen it stops
  * on the one before it. Everything is named by the key of its text: the [country] by its name, the [kind] by its
- * description, because its name stands on the page twice, the questions of [answers] with a yes or a no each, the [plan]
- * by its name. An empty {} takes the usual answers. Only a business with places is asked for its plan.
+ * description, because its name stands on the page twice, the questions of [answers] with a yes or a no each. What it
+ * starts from, the [plan], is asked of a business with places and of every kind that has a ready-made configuration: the
+ * key of a name, { name } for a configuration that brings its own words, or null to start empty, which is chosen already.
+ * An empty {} of answers takes the usual ones.
  */
 export async function describeBusiness(app, t, business, says) {
   await nameBusiness(app, t, business);
@@ -82,7 +84,13 @@ export async function describeBusiness(app, t, business, says) {
     },
     plan: async (plan) => {
       await app.see(t('onboardingStartFrom'));
-      await app.tap(t(plan));
+      if (plan === null) return;
+      const name = plan.name ?? t(plan);
+      // Those made for the kind of the business stand there; the others come behind "Show all (8)", whatever their number.
+      await app.tap(name, { timeout: 6000 }).catch(async () => {
+        await app.tap(t('onboardingShowAllStarts', { count: 0 }).replace(/ \(0\)$/, ''));
+        await app.tap(name);
+      });
     },
   };
   for (const [screen, fill] of Object.entries(screens)) {
@@ -99,7 +107,7 @@ export async function checkBusiness(app, t) {
 }
 
 /** Creates [business]; the options, each by the key of its text: describeBusiness. The [answers] are the unusual ones. */
-export async function createBusiness(person, t, business, { country, kind, answers = {}, plan }) {
+export async function createBusiness(person, t, business, { country, kind, answers = {}, plan = null }) {
   await person.step('creates a business', async (app) => {
     await describeBusiness(app, t, business, { country, kind, answers, plan });
     await checkBusiness(app, t);

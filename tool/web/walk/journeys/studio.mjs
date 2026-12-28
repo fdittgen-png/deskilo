@@ -1,7 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // A yoga studio sells two passes, a membership and a trial, is paid through the bank, reads its VAT, cancels a place
-// too late and checks two clients in to a class that their pass and their trial pay.
+// too late and checks two clients in to a class that their pass and their trial pay. Before that somebody else starts a
+// studio from the configuration that is ready-made for one, and finds what it holds.
 import { fixedWords } from '../guard.mjs';
 import {
   addBankAccount, becomeStudio, clock, createBusiness, expectVatReturn, invoiceNumber, open, pickTime, readStatement,
@@ -250,10 +251,26 @@ async function cancelLate(owner, t, laterDay) {
   });
 }
 
+/**
+ * [starter] creates a studio from the ready-made configuration and finds one of its classes on the page of the services.
+ * Its names are in the language of the business, so it is looked for by the word that is the same in all of them.
+ */
+async function startReadyMade(starter, t) {
+  await signIn(starter, t);
+  await createBusiness(starter, t, 'Studio Horizon', {
+    country: 'countryNameFR', kind: 'businessKindDescStudio', plan: { name: 'Yoga and movement studio' },
+  });
+  await starter.step('finds the Pilates class that came with the configuration', async (app) => {
+    await open(app, [t('uxNavSales'), t('navLevelSetup')], t('servicesTitle'));
+    await app.see('Pilates');
+  });
+}
+
 export default {
   name: 'studio',
-  people: ['owner'],
-  async run({ owner, t }) {
+  people: ['starter', 'owner'],
+  async run({ starter, owner, t }) {
+    await startReadyMade(starter, t);
     await signIn(owner, t);
     // It begins as a service business: this is the one journey that changes the kind on the page of the settings.
     await createBusiness(owner, t, 'Yoga Lumen', { country: 'countryNameFR', kind: 'businessKindDescService' });
