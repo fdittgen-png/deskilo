@@ -21340,10 +21340,10 @@ abstract class AppLocalizations {
   /// **'Invoice {number} takes this deposit off. Credit invoice {number} first, then this one.'**
   String creditRefusedDepositDeducted(String number);
 
-  /// a credit note was refused: it lacks the line that takes the deposit off, or an earlier one left no room for it
+  /// a credit note was refused: it lacks a line about the deposit (the line that takes it off, or the two that restate the part paid in advance), or an earlier one left no room for them
   ///
   /// In en, this message translates to:
-  /// **'This invoice takes a deposit off. Credit everything that came back in one credit note, together with the line that takes the deposit off. If an earlier credit note already used up the invoice, cancel that one first and make it again with this line.'**
+  /// **'This invoice takes a deposit off. Credit everything that came back in one credit note, together with every line about the deposit. If an earlier credit note already used up the invoice, cancel that one first and make it again with these lines.'**
   String get creditRefusedDepositLine;
 
   /// Credit note: refusal: where the goods go is not one of the choices
@@ -24035,7 +24035,7 @@ abstract class AppLocalizations {
   /// in place of depositHoldExceeds: the final invoice is refused because the VAT rate of the sale changed after its deposit invoice
   ///
   /// In en, this message translates to:
-  /// **'The VAT rate has changed since the deposit invoice was issued, so the app cannot make the final invoice. A tax adviser can say how this sale is invoiced.'**
+  /// **'The VAT rate of this sale has changed, and the deposit invoice has the earlier rate, so the app cannot make the final invoice. A tax adviser can say how this sale is invoiced.'**
   String get depositHoldRateChanged;
 
   /// the rest of a quote is not invoiced yet; number is the deposit invoice, amount is what is due and arrives formatted
@@ -43607,6 +43607,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Credit note for {number}'**
   String invoiceCreditNoteTitle(String number);
+
+  /// under a quantity field of a credit note: the two lines about the part paid in advance and the line that takes the deposit off are credited in one quantity; typing in one fills the others
+  ///
+  /// In en, this message translates to:
+  /// **'The lines of this deposit are credited together, in the same quantity.'**
+  String get invoiceCreditNoteTogether;
 
   /// #4558 the credit note of an issued invoice
   ///

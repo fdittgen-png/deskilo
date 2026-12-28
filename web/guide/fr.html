@@ -3113,11 +3113,47 @@ Une réservation de place propose aussi <strong>Changer de place</strong> : touc
 <p><strong>Ce que dit le devis.</strong> Le devis montre <strong>Acompte</strong> avec son montant et sa facture, qui s'ouvre de là. La commande le liste sous <strong>Acomptes</strong>, avec sa TVA. En dessous figure l'état du paiement : pas encore payé et le jour de l'échéance, payé en partie et ce qui reste dû, <strong>Un paiement attend une validation.</strong> ou le jour du paiement.</p>
 <p><strong>S'il n'est pas payé.</strong> Le reste ne peut être facturé qu'une fois l'acompte entièrement payé. D'ici là, <strong>Vérifier la facture</strong> dit ce qui reste dû et propose deux issues : <strong>Enregistrer un paiement</strong>, ou <strong>Annuler la facture d’acompte</strong> par un avoir. Ensuite vous facturez le tout, ou vous demandez un nouvel acompte. Si un paiement attend une validation, il doit d'abord être validé.</p>
 <p><strong>Le rendre.</strong> Tant que le reste n'est pas facturé, émettez un avoir sur la facture d'acompte et remboursez l'argent. Ensuite, la facture finale est créditée d'abord : tout ce qui est revenu dans un seul avoir, avec la ligne qui déduit l'acompte. La facture d'acompte peut alors être créditée.</p>
+<p><strong>Quand le taux de TVA change après l'acompte.</strong> En France et au Royaume-Uni, la part payée d'avance garde le taux auquel elle a été payée. Sous ce qui est vendu, la facture finale montre cette part deux fois : retirée au taux du jour, puis au taux auquel elle a été payée. Ensuite, elle déduit l'acompte. Un exemple, avec un acompte de 110,00 à 10 % et un taux désormais de 12 % :</p>
+<table>
+<thead>
+<tr>
+<th>Ligne</th>
+<th>TVA comprise</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Vendu : 1 000,00 hors TVA, à 12 %</td>
+<td>1 120,00</td>
+</tr>
+<tr>
+<td>Part payée d'avance, au taux du jour</td>
+<td>−112,00</td>
+</tr>
+<tr>
+<td>Part payée d'avance, à 10 % de TVA</td>
+<td>110,00</td>
+</tr>
+<tr>
+<td>Moins la facture d'acompte</td>
+<td>−110,00</td>
+</tr>
+<tr>
+<td><strong>À payer</strong></td>
+<td><strong>1 008,00</strong></td>
+</tr>
+</tbody>
+</table>
+<p>La déclaration de TVA indique chaque part à son propre taux. Un avoir reprend ensemble les lignes de cet acompte, dans la même quantité.</p>
+<ul>
+<li><strong>France :</strong> c'est le jour où l'argent a été reçu qui compte. Si le client paie l'acompte après le changement, la facture finale ne peut pas être établie. Si un acompte n'est pas encore payé quand le taux change, annulez donc sa facture par un avoir et demandez l'acompte à nouveau. Si votre entreprise a choisi de devoir la TVA dès la facture, c'est le jour de la facture d'acompte qui compte.</li>
+<li><strong>Royaume-Uni :</strong> c'est le jour de la facture d'acompte qui compte, même si l'argent arrive plus tard. L'application ne propose pas le choix du nouveau taux pour la part déjà payée.</li>
+</ul>
 <h4 class="lbl lbl-know">Bon à savoir</h4>
 <ul>
 <li>Un devis a un seul acompte à la fois, supérieur à zéro et inférieur à son total. Une fois qu'il a été entièrement crédité, vous pouvez en demander un autre. Une commande peut en avoir plusieurs, l'un après l'autre : le suivant quand le précédent est payé, et ensemble jamais plus que son total.</li>
 <li>Si la commande est devenue plus petite que son acompte, le reste ne peut pas être facturé : annulez la facture d'acompte et facturez le tout.</li>
-<li>Si le taux de TVA a changé depuis l'émission de la facture d'acompte, la facture finale ne peut pas être établie. La vérification le dit ; un conseiller fiscal peut dire comment facturer cette vente.</li>
+<li>La facture finale ne peut pas être établie quand la part payée ne peut pas garder son taux : en France quand elle a été payée après le changement, et quand un nouveau taux a été saisi en retard, après un acompte qui aurait déjà dû l'avoir. La vérification le dit ; un conseiller fiscal peut dire comment facturer cette vente.</li>
 <li>L'acompte sur un devis est possible là où le pays de votre entreprise le facture : aujourd'hui la France et le Royaume-Uni. Ailleurs, la vérification le dit et vous facturez le devis en entier.</li>
 <li>Il vous faut le droit d'émettre des factures et, pour un acompte sur un devis, les <strong>Devis clients</strong> activés. Quand ils sont désactivés, la commande montre encore un acompte déjà demandé, et le reste se facture de là.</li>
 </ul>
@@ -6410,6 +6446,7 @@ Une réservation de place propose aussi <strong>Changer de place</strong> : touc
 <ul>
 <li>L'ancien taux se clôt à cette date et un nouveau s'ouvre, avec l'étoile déplacée s'il était le taux par défaut.</li>
 <li>Rien de ce qui a déjà été émis n'est modifié.</li>
+<li>Ce qu'un client a payé d'avance garde le taux auquel il l'a payé, en France et au Royaume-Uni : voir <a href="#user.money.quotes.deposit">Un acompte sur un devis</a>.</li>
 </ul>
 <p class="see-also"><strong>Voir aussi:</strong> <a href="#d%C3%A9finir-les-taux">Définir les taux</a></p>
 </div><div class="media"><figure class="shot"><div class="screen" tabindex="0"><img loading="lazy" src="../assets/assets/help/images/user-money-vat-change-by-law.fr.b8fa17aa9.jpg" alt="Changer un taux par la loi"></div><button class="zoom" type="button" aria-label="Agrandir la capture: Changer un taux par la loi">⤢</button></figure></div></article><article class="section" id="user.money.vat.declaration" data-roles="owner"><header><h3>Préparer la déclaration de TVA <a class="permalink" href="#user.money.vat.declaration" aria-label="link">#</a></h3><div class="roles"><span class="role role-owner">Propriétaire</span></div></header><div class="body"><p>Vous voulez la TVA d'une période calculée à partir de vos factures et de vos encaissements, prête à déposer auprès de l'administration fiscale ou à remettre à votre comptable. Qui lit les finances ouvre la page, lit les déclarations et en exporte les fichiers ; seul le propriétaire prépare et dépose une déclaration.</p>

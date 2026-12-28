@@ -85,7 +85,7 @@ class PrecedingInvoice {
     issuedAt: original.issuedAt,
     lineIds: [
       for (final line in original.lines)
-        if (line.amountCents > 0 || line.deductsDeposit) line.commercialLineId ?? '',
+        if (line.amountCents > 0 || line.takesBack) line.commercialLineId ?? '',
     ],
   );
 

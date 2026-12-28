@@ -14374,7 +14374,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get creditRefusedDepositLine =>
-      'Diese Rechnung zieht eine Anzahlung ab. Schreiben Sie alles, was zurückkam, in einer Gutschrift gut, zusammen mit der Zeile, die die Anzahlung abzieht. Hat eine frühere Gutschrift die Rechnung schon aufgebraucht, stornieren Sie diese zuerst und stellen Sie sie mit dieser Zeile neu aus.';
+      'Diese Rechnung zieht eine Anzahlung ab. Schreiben Sie alles, was zurückkam, in einer Gutschrift gut, zusammen mit allen Zeilen zur Anzahlung. Hat eine frühere Gutschrift die Rechnung schon aufgebraucht, stornieren Sie diese zuerst und stellen Sie sie mit diesen Zeilen neu aus.';
 
   @override
   String get creditRefusedGoods => 'Wählen Sie, wohin die Ware geht.';
@@ -16017,7 +16017,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get depositHoldRateChanged =>
-      'Der Umsatzsteuersatz hat sich geändert, seit die Anzahlungsrechnung ausgestellt wurde. Die App kann die Schlussrechnung deshalb nicht erstellen. Eine Steuerberatung kann sagen, wie dieser Verkauf abgerechnet wird.';
+      'Der Umsatzsteuersatz dieses Verkaufs hat sich geändert, und die Anzahlungsrechnung hat noch den früheren Satz. Die App kann die Schlussrechnung deshalb nicht erstellen. Eine Steuerberatung kann sagen, wie dieser Verkauf abgerechnet wird.';
 
   @override
   String depositHoldUnpaid(String number, String amount) {
@@ -28772,6 +28772,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String invoiceCreditNoteTitle(String number) {
     return 'Gutschrift zu $number';
   }
+
+  @override
+  String get invoiceCreditNoteTogether =>
+      'Die Zeilen dieser Anzahlung werden zusammen gutgeschrieben, in derselben Menge.';
 
   @override
   String get invoiceCreditNoteUnknown =>

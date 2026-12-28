@@ -14340,7 +14340,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get creditRefusedDepositLine =>
-      'Questa fattura detrae un acconto. Accrediti tutto ciò che è tornato in una sola nota di credito, insieme alla riga che detrae l’acconto. Se una nota di credito precedente ha già esaurito la fattura, annulli prima quella e la rifaccia con questa riga.';
+      'Questa fattura detrae un acconto. Accrediti tutto ciò che è tornato in una sola nota di credito, insieme a tutte le righe dell’acconto. Se una nota di credito precedente ha già esaurito la fattura, annulli prima quella e la rifaccia con queste righe.';
 
   @override
   String get creditRefusedGoods => 'Scelga dove va la merce.';
@@ -15985,7 +15985,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get depositHoldRateChanged =>
-      'L\'aliquota IVA è cambiata da quando è stata emessa la fattura di acconto, quindi l\'app non può emettere la fattura finale. Un consulente fiscale può dirle come si fattura questa vendita.';
+      'L\'aliquota IVA di questa vendita è cambiata e la fattura di acconto riporta l\'aliquota precedente, quindi l\'app non può emettere la fattura finale. Un consulente fiscale può dirle come si fattura questa vendita.';
 
   @override
   String depositHoldUnpaid(String number, String amount) {
@@ -28704,6 +28704,10 @@ class AppLocalizationsIt extends AppLocalizations {
   String invoiceCreditNoteTitle(String number) {
     return 'Nota di credito per $number';
   }
+
+  @override
+  String get invoiceCreditNoteTogether =>
+      'Le righe di questo acconto si accreditano insieme, nella stessa quantità.';
 
   @override
   String get invoiceCreditNoteUnknown =>

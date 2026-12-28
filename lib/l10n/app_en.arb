@@ -19167,9 +19167,9 @@
       }
     }
   },
-  "creditRefusedDepositLine": "This invoice takes a deposit off. Credit everything that came back in one credit note, together with the line that takes the deposit off. If an earlier credit note already used up the invoice, cancel that one first and make it again with this line.",
+  "creditRefusedDepositLine": "This invoice takes a deposit off. Credit everything that came back in one credit note, together with every line about the deposit. If an earlier credit note already used up the invoice, cancel that one first and make it again with these lines.",
   "@creditRefusedDepositLine": {
-    "description": "a credit note was refused: it lacks the line that takes the deposit off, or an earlier one left no room for it"
+    "description": "a credit note was refused: it lacks a line about the deposit (the line that takes it off, or the two that restate the part paid in advance), or an earlier one left no room for them"
   },
   "creditRefusedGoods": "Choose where the goods go.",
   "@creditRefusedGoods": {
@@ -21417,7 +21417,7 @@
       }
     }
   },
-  "depositHoldRateChanged": "The VAT rate has changed since the deposit invoice was issued, so the app cannot make the final invoice. A tax adviser can say how this sale is invoiced.",
+  "depositHoldRateChanged": "The VAT rate of this sale has changed, and the deposit invoice has the earlier rate, so the app cannot make the final invoice. A tax adviser can say how this sale is invoiced.",
   "@depositHoldRateChanged": {
     "description": "in place of depositHoldExceeds: the final invoice is refused because the VAT rate of the sale changed after its deposit invoice"
   },
@@ -37952,6 +37952,10 @@
         "type": "String"
       }
     }
+  },
+  "invoiceCreditNoteTogether": "The lines of this deposit are credited together, in the same quantity.",
+  "@invoiceCreditNoteTogether": {
+    "description": "under a quantity field of a credit note: the two lines about the part paid in advance and the line that takes the deposit off are credited in one quantity; typing in one fills the others"
   },
   "invoiceCreditNoteUnknown": "The answer did not arrive, so it is not known whether the credit note was issued. Look for it first. Sending the same lines again never credits twice.",
   "@invoiceCreditNoteUnknown": {

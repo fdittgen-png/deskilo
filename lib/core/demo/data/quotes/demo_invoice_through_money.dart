@@ -52,6 +52,7 @@ Future<DemoPrepared> demoPrepareInvoice(
       wouldBeTotalCents: preview.totalCents,
       currency: preview.currency.isEmpty ? accepted.currency : preview.currency,
       contextChanged: changed,
+      depositRateChanged: deposits?.rateEdited.contains(saved.draftId) ?? false,
       reviewDigest: digest,
       lines: preview.lines,
       vatTotals: preview.vatTotals,

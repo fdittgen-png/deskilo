@@ -1480,11 +1480,26 @@ Votre client a accepté un devis et règle une partie avant que vous commenciez.
 
 **Le rendre.** Tant que le reste n'est pas facturé, émettez un avoir sur la facture d'acompte et remboursez l'argent. Ensuite, la facture finale est créditée d'abord : tout ce qui est revenu dans un seul avoir, avec la ligne qui déduit l'acompte. La facture d'acompte peut alors être créditée.
 
+**Quand le taux de TVA change après l'acompte.** En France et au Royaume-Uni, la part payée d'avance garde le taux auquel elle a été payée. Sous ce qui est vendu, la facture finale montre cette part deux fois : retirée au taux du jour, puis au taux auquel elle a été payée. Ensuite, elle déduit l'acompte. Un exemple, avec un acompte de 110,00 à 10 % et un taux désormais de 12 % :
+
+| Ligne | TVA comprise |
+|---|---|
+| Vendu : 1 000,00 hors TVA, à 12 % | 1 120,00 |
+| Part payée d'avance, au taux du jour | −112,00 |
+| Part payée d'avance, à 10 % de TVA | 110,00 |
+| Moins la facture d'acompte | −110,00 |
+| **À payer** | **1 008,00** |
+
+La déclaration de TVA indique chaque part à son propre taux. Un avoir reprend ensemble les lignes de cet acompte, dans la même quantité.
+
+- **France :** c'est le jour où l'argent a été reçu qui compte. Si le client paie l'acompte après le changement, la facture finale ne peut pas être établie. Si un acompte n'est pas encore payé quand le taux change, annulez donc sa facture par un avoir et demandez l'acompte à nouveau. Si votre entreprise a choisi de devoir la TVA dès la facture, c'est le jour de la facture d'acompte qui compte.
+- **Royaume-Uni :** c'est le jour de la facture d'acompte qui compte, même si l'argent arrive plus tard. L'application ne propose pas le choix du nouveau taux pour la part déjà payée.
+
 **Bon à savoir**
 
 - Un devis a un seul acompte à la fois, supérieur à zéro et inférieur à son total. Une fois qu'il a été entièrement crédité, vous pouvez en demander un autre. Une commande peut en avoir plusieurs, l'un après l'autre : le suivant quand le précédent est payé, et ensemble jamais plus que son total.
 - Si la commande est devenue plus petite que son acompte, le reste ne peut pas être facturé : annulez la facture d'acompte et facturez le tout.
-- Si le taux de TVA a changé depuis l'émission de la facture d'acompte, la facture finale ne peut pas être établie. La vérification le dit ; un conseiller fiscal peut dire comment facturer cette vente.
+- La facture finale ne peut pas être établie quand la part payée ne peut pas garder son taux : en France quand elle a été payée après le changement, et quand un nouveau taux a été saisi en retard, après un acompte qui aurait déjà dû l'avoir. La vérification le dit ; un conseiller fiscal peut dire comment facturer cette vente.
 - L'acompte sur un devis est possible là où le pays de votre entreprise le facture : aujourd'hui la France et le Royaume-Uni. Ailleurs, la vérification le dit et vous facturez le devis en entier.
 - Il vous faut le droit d'émettre des factures et, pour un acompte sur un devis, les **Devis clients** activés. Quand ils sont désactivés, la commande montre encore un acompte déjà demandé, et le reste se facture de là.
 

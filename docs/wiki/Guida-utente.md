@@ -4167,11 +4167,26 @@ Il suo cliente ha accettato un preventivo e paga una parte prima che Lei cominci
 
 **Restituirlo.** Finché il resto non è fatturato, emetta una nota di credito sulla fattura di acconto e rimborsi il denaro. Dopo si accredita prima la fattura finale: tutto ciò che è tornato in una sola nota di credito, insieme alla riga che detrae l'acconto. Poi si può accreditare la fattura di acconto.
 
+**Quando l'aliquota IVA cambia dopo l'acconto.** In Francia e nel Regno Unito la parte pagata in anticipo conserva l'aliquota con cui è stata pagata. Sotto ciò che è venduto, la fattura finale mostra quella parte due volte: tolta all'aliquota di oggi, poi all'aliquota con cui è stata pagata. Dopo detrae l'acconto. Un esempio, con un acconto di 110,00 al 10 % e un'aliquota che ora è del 12 %:
+
+| Riga | IVA inclusa |
+|---|---|
+| Venduto: 1.000,00 senza IVA, al 12 % | 1.120,00 |
+| Parte pagata in anticipo, all'aliquota di oggi | −112,00 |
+| Parte pagata in anticipo, con IVA al 10 % | 110,00 |
+| Meno la fattura di acconto | −110,00 |
+| **Da pagare** | **1.008,00** |
+
+La dichiarazione IVA riporta ogni parte alla sua aliquota. Una nota di credito prende insieme le righe di questo acconto, nella stessa quantità.
+
+- **Francia:** conta il giorno in cui è arrivato il denaro. Se il cliente paga l'acconto dopo il cambio, la fattura finale non si può emettere. Se quindi un acconto non è ancora pagato quando l'aliquota cambia, annulli la sua fattura con una nota di credito e chieda di nuovo l'acconto. Se la Sua azienda ha scelto di dovere l'IVA alla fattura, conta invece il giorno della fattura di acconto.
+- **Regno Unito:** conta il giorno della fattura di acconto, anche se il denaro arriva più tardi. L'app non offre la scelta della nuova aliquota per la parte già pagata.
+
 **Da sapere**
 
 - Un preventivo ha un solo acconto alla volta, superiore a zero e inferiore al suo totale. Quando è stato accreditato per intero, può chiederne un altro. Un ordine può averne più di uno, uno dopo l'altro: il successivo quando il precedente è pagato, e insieme mai oltre il suo totale.
 - Se l'ordine è diventato più piccolo del suo acconto, il resto non si può fatturare: annulli la fattura di acconto e fatturi il tutto.
-- Se l'aliquota IVA è cambiata da quando è stata emessa la fattura di acconto, la fattura finale non si può emettere. La verifica lo dice; un consulente fiscale può dirLe come si fattura questa vendita.
+- La fattura finale non si può emettere quando la parte pagata non può conservare la sua aliquota: in Francia quando è stata pagata dopo il cambio, e quando una nuova aliquota è stata inserita in ritardo, dopo un acconto che avrebbe già dovuto averla. La verifica lo dice; un consulente fiscale può dirLe come si fattura questa vendita.
 - L'acconto su un preventivo è possibile dove il paese della sua azienda lo fattura: oggi la Francia e il Regno Unito. Altrove il controllo lo dice, e Lei fattura il preventivo per intero.
 - Le serve il diritto di emettere fatture e, per un acconto su un preventivo, i **Preventivi ai clienti** attivati. Se sono disattivati, l'ordine mostra ancora un acconto già chiesto, e il resto si fattura da lì.
 
@@ -9046,6 +9061,7 @@ Un'aliquota cambia a partire da una data. Le operazioni passate conservano il ve
 
 - La vecchia aliquota si chiude a quella data e se ne apre una nuova, con la stella spostata se era quella predefinita.
 - Nulla di già emesso viene riassegnato.
+- Ciò che un cliente ha pagato in anticipo conserva l'aliquota con cui è stato pagato, in Francia e nel Regno Unito: veda [Un acconto su un preventivo](#un-acconto-su-un-preventivo).
 
 **Vedi anche:** [Impostare le aliquote](#impostare-le-aliquote)
 

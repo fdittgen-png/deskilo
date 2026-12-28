@@ -17423,6 +17423,7 @@ const Set<String> uiLabelKeys = {
   'invoiceCreditNoteRefusedOver',
   'invoiceCreditNoteRefusedVoided',
   'invoiceCreditNoteSubmit',
+  'invoiceCreditNoteTogether',
   'invoiceCreditNoteUnknown',
   'invoiceDetailPricesIncludeVat',
   'invoiceDetailTotalGross',

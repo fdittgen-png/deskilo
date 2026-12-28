@@ -4167,11 +4167,26 @@ Your customer accepted a quote and pays a part before you begin. That part gets 
 
 **Give it back.** Before the rest is invoiced, issue a credit note on the deposit invoice and pay the money back. Afterwards the final invoice is credited first: everything that came back in one credit note, together with the line that takes the deposit off. Then the deposit invoice can be credited.
 
+**When the VAT rate changes after the deposit.** In France and the United Kingdom the part paid in advance keeps the rate it was paid with. Below what is sold, the final invoice shows that part twice: taken out at today's rate, then at the rate it was paid with. After that it takes the deposit off. An example, with a deposit of 110.00 at 10 % and a rate that is now 12 %:
+
+| Line | With VAT |
+|---|---|
+| Sold: 1,000.00 before VAT, at 12 % | 1,120.00 |
+| Part paid in advance, at today's rate | −112.00 |
+| Part paid in advance, at 10 % VAT | 110.00 |
+| Less the deposit invoice | −110.00 |
+| **To pay** | **1,008.00** |
+
+The VAT return states each part at its own rate. A credit note takes the lines about this deposit together, in the same quantity.
+
+- **France:** the day the money came in counts. If the customer pays the deposit after the change, the final invoice cannot be made. So if a deposit is still unpaid when the rate changes, cancel its invoice with a credit note and ask for the deposit again. If your business chose to owe the VAT when it invoices, the day of the deposit invoice counts instead.
+- **United Kingdom:** the day of the deposit invoice counts, also when the money comes in later. The app does not offer the choice of the new rate for the part already paid.
+
 **Good to know**
 
 - A quote has one deposit at a time, above zero and below its total. Once it was credited in full, you can ask for another. An order can have several, one after the other: the next once the one before is paid, and together never above its total.
 - If the order became smaller than its deposit, the rest cannot be invoiced: cancel the deposit invoice and invoice the whole.
-- If the VAT rate changed since the deposit invoice was issued, the final invoice cannot be made. The check says so; a tax adviser can say how this sale is invoiced.
+- The final invoice cannot be made when the paid part cannot keep its rate: in France when it was paid after the change, and when a new rate was entered late, after a deposit that should already have had it. The check says so; a tax adviser can say how this sale is invoiced.
 - A deposit on a quote is possible where the country of your business invoices one: France and the United Kingdom today. Elsewhere the check says so, and you invoice the quote as a whole.
 - You need the right to issue invoices, and for a deposit on a quote **Customer quotes** switched on. While it is off, the order still shows a deposit that was asked, and the rest is invoiced from there.
 
@@ -9046,6 +9061,7 @@ A rate changes from a given date. Old supplies keep the old value; the new one a
 
 - The old rate closes on that date and a new one opens, with the star moved along if it was the default.
 - Nothing already issued is re-pointed.
+- A part a customer paid in advance keeps the rate it was paid with, in France and the United Kingdom: see [A deposit on a quote](#a-deposit-on-a-quote).
 
 **See also:** [Setting the rates](#setting-the-rates)
 

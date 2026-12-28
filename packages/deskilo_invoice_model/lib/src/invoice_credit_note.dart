@@ -6,6 +6,7 @@
 // credit notes of it already took. Quantities only; no amount is computed.
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 
+import 'commercial_deposit.dart';
 import 'commercial_line_snapshot.dart';
 import 'invoice.dart';
 
@@ -71,6 +72,22 @@ List<CreditableLine> creditableLines(
             case final left when left > ExactQuantity.zero)
           CreditableLine(lineId: c.lineId, line: line, left: left),
   ];
+}
+
+/// The ids of the [lines] that are credited together with [line], itself among
+/// them: where a deposit kept its VAT rate, the two lines that restate the part
+/// paid in advance and the line that takes the deposit off are one statement,
+/// and the server credits them in one quantity or not at all. Every other line
+/// stands for itself.
+Set<String> creditedTogether(CreditableLine line, List<CreditableLine> lines) {
+  final deposit = line.line.deposit?.invoiceId ?? '';
+  final group = [
+    for (final l in lines)
+      if (deposit.isNotEmpty && l.line.deposit?.invoiceId == deposit) l,
+  ];
+  return group.any((l) => l.line.restatesPaidPart)
+      ? {for (final l in group) l.lineId}
+      : {line.lineId};
 }
 
 /// Why a quantity entered for one line cannot be sent.

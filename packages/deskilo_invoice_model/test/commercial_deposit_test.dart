@@ -16,6 +16,16 @@ void main() {
     expect((line.asksDeposit, line.deductsDeposit), (true, false));
   });
 
+  test('the pair of a part paid in advance at another rate: one line takes back, the other is stated', () {
+    final [sold, off, paid, deducted] = finalInvoiceAfterRateChange().lines;
+    expect([for (final l in [sold, off, paid, deducted]) (l.takesBack, l.restatesPaidPart, l.deductsDeposit)],
+        [(false, false, false), (true, true, false), (false, true, false), (true, false, true)]);
+    expect((off.exactFacts?.unitPrice.amount.text, off.deposit?.invoiceId), ('-120', depositInvoiceId));
+    expect([for (final l in [off, paid, deducted]) l.dueAtDelivery], everyElement(isTrue), reason: 'the deposit was for goods');
+    final stated = finalInvoiceAfterRateChange().statedLines;
+    expect((stated.supplies.length, stated.money.length), (4, 0), reason: 'no line of the pair is money');
+  });
+
   test('a line that takes a deposit off names its invoice and may have a price below zero', () {
     final line = finalInvoice(oneRateGoods, oneRateDeposit).lines.last;
     expect(line.exactFacts?.unitPrice.amount.text, '-1121.04');
@@ -66,5 +76,17 @@ void main() {
     final credit = creditNoteOf(finalInvoice(oneRateDeposit, oneRateDeposit));
     expect((credit.totalCents, credit.isCreditNote), (0, true));
     expect(credit.copyWith(creditOfInvoiceId: null).isCreditNote, isFalse);
+  });
+
+  test('the lines a credit note takes together: the three of a paid part that kept its rate, each other line alone', () {
+    final kept = creditableLines(finalInvoiceAfterRateChange(), const []);
+    final ids = {for (final l in kept) l.line.commercialLineId!};
+    expect(ids, {'goods-0', 'off-0', 'paid-0', 'deducted-0'});
+    for (final line in kept) {
+      final id = line.line.commercialLineId!;
+      expect(creditedTogether(line, kept), id == 'goods-0' ? {id} : ids.difference({'goods-0'}), reason: id);
+    }
+    final plain = creditableLines(finalInvoice(oneRateGoods, oneRateDeposit), const []);
+    expect([for (final line in plain) creditedTogether(line, plain)], everyElement(hasLength(1)));
   });
 }

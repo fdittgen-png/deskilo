@@ -14380,7 +14380,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get creditRefusedDepositLine =>
-      'Cette facture déduit un acompte. Créditez tout ce qui est revenu dans un seul avoir, avec la ligne qui déduit l’acompte. Si un avoir précédent a déjà épuisé la facture, annulez-le d’abord et refaites-le avec cette ligne.';
+      'Cette facture déduit un acompte. Créditez tout ce qui est revenu dans un seul avoir, avec toutes les lignes de l’acompte. Si un avoir précédent a déjà épuisé la facture, annulez-le d’abord et refaites-le avec ces lignes.';
 
   @override
   String get creditRefusedGoods => 'Choisissez où vont les marchandises.';
@@ -16027,7 +16027,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get depositHoldRateChanged =>
-      'Le taux de TVA a changé depuis l\'émission de la facture d\'acompte : l\'application ne peut donc pas établir la facture finale. Un conseiller fiscal peut dire comment facturer cette vente.';
+      'Le taux de TVA de cette vente a changé et la facture d\'acompte porte l\'ancien taux : l\'application ne peut donc pas établir la facture finale. Un conseiller fiscal peut dire comment facturer cette vente.';
 
   @override
   String depositHoldUnpaid(String number, String amount) {
@@ -28785,6 +28785,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String invoiceCreditNoteTitle(String number) {
     return 'Avoir sur $number';
   }
+
+  @override
+  String get invoiceCreditNoteTogether =>
+      'Les lignes de cet acompte sont créditées ensemble, dans la même quantité.';
 
   @override
   String get invoiceCreditNoteUnknown =>

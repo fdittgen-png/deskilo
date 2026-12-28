@@ -14,6 +14,7 @@ declare
   v_lines jsonb := '[]'::jsonb;
   v_part jsonb;
   v_count int := 0;
+  v_pairs jsonb;
 begin
   if v_quote is null and p_draft.origin_order_id is not null then
     select o.origin_quote_id into v_quote from public.customer_orders o
@@ -58,6 +59,11 @@ begin
      where r.gross <> 0 or r.net <> 0;
     v_lines := v_lines || v_part;
   end loop;
+  if p_lines is not null and v_count > 0 then
+    v_pairs := public.deposit_rate_pairs(p_draft, p_lines, v_lines, p_currency);
+    if v_pairs is null then return '{"lines": [], "missing": ["deposit_exceeds"]}'::jsonb; end if;
+    v_lines := v_pairs || v_lines;
+  end if;
   if p_lines is not null and exists (
        select 1 from jsonb_array_elements(p_lines || v_lines) l
         group by (l ->> 'vat_percent')::numeric, l ->> 'vat_category'

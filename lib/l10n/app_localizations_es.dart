@@ -14316,7 +14316,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get creditRefusedDepositLine =>
-      'Esta factura descuenta un anticipo. Abone todo lo que se devolvió en una sola rectificativa, junto con la línea que descuenta el anticipo. Si una rectificativa anterior ya agotó la factura, anule primero esa y hágala de nuevo con esta línea.';
+      'Esta factura descuenta un anticipo. Abone todo lo que se devolvió en una sola rectificativa, junto con todas las líneas del anticipo. Si una rectificativa anterior ya agotó la factura, anule primero esa y hágala de nuevo con esas líneas.';
 
   @override
   String get creditRefusedGoods => 'Elija adónde van los productos.';
@@ -15955,7 +15955,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get depositHoldRateChanged =>
-      'El tipo de IVA ha cambiado desde que se emitió la factura de anticipo, por lo que la aplicación no puede emitir la factura final. Un asesor fiscal puede decirle cómo se factura esta venta.';
+      'El tipo de IVA de esta venta ha cambiado y la factura de anticipo lleva el tipo anterior, por lo que la aplicación no puede emitir la factura final. Un asesor fiscal puede decirle cómo se factura esta venta.';
 
   @override
   String depositHoldUnpaid(String number, String amount) {
@@ -28660,6 +28660,10 @@ class AppLocalizationsEs extends AppLocalizations {
   String invoiceCreditNoteTitle(String number) {
     return 'Rectificativa de $number';
   }
+
+  @override
+  String get invoiceCreditNoteTogether =>
+      'Las líneas de este anticipo se abonan juntas, en la misma cantidad.';
 
   @override
   String get invoiceCreditNoteUnknown =>

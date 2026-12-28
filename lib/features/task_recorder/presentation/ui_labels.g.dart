@@ -10594,6 +10594,7 @@ Map<String, _Getter> _part15() => {
   'invoiceAccountingExport': (l) => l.invoiceAccountingExport,
   'invoiceCopyWithPaymentStatus': (l) => l.invoiceCopyWithPaymentStatus,
   'invoiceCreditNoteRefusedOther': (l) => l.invoiceCreditNoteRefusedOther,
+  'invoiceCreditNoteTogether': (l) => l.invoiceCreditNoteTogether,
   'invoiceEInvoiceTransportAccredited': (l) => l.invoiceEInvoiceTransportAccredited,
   'invoiceEInvoiceTransportPeppol': (l) => l.invoiceEInvoiceTransportPeppol,
   'invoiceExportChoose': (l) => l.invoiceExportChoose,

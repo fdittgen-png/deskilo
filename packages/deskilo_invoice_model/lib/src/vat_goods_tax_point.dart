@@ -39,7 +39,7 @@ extension InvoiceLineGoodsTaxPoint on InvoiceLine {
   /// is for; one that is taken off again follows what it was for. A delivery charge that belongs to the goods follows them.
   bool get dueAtDelivery => switch (deposit?.role) {
     DepositRole.asked => false,
-    DepositRole.deducted => deposit!.asksFor == 'goods',
+    DepositRole.deducted || DepositRole.rateOff || DepositRole.ratePaid => deposit!.asksFor == 'goods',
     null => chargeOfGoods || switch (commercial) {
       final CommercialLineV1 v1 => v1.supply == CommercialSupply.goods,
       final CommercialLineUnsupported u => u.raw['supply'] == 'goods',

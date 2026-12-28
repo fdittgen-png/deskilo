@@ -5,13 +5,26 @@
 import 'commercial_line_snapshot.dart';
 import 'invoice.dart';
 
-/// The two things a line can do with a deposit.
+/// The things a line can do with a deposit.
 enum DepositRole {
   /// The line of a deposit invoice: it asks for the deposit.
-  asked,
+  asked('asked'),
 
   /// The line of a final invoice that takes the deposit off again. Its price is below zero.
-  deducted,
+  deducted('deducted'),
+
+  /// The line of a final invoice that takes the part paid in advance out of the rate of its day, because the rate changed
+  /// since the deposit. Its price is below zero.
+  rateOff('rate_off'),
+
+  /// The line beside it that states the same part at the rate it was paid with.
+  ratePaid('rate_paid');
+
+  /// Keeps the word the server writes.
+  const DepositRole(this.wire);
+
+  /// The word the server writes.
+  final String wire;
 }
 
 /// The deposit part of a commercial line as the server wrote it.
@@ -32,7 +45,7 @@ final class CommercialDeposit {
   };
 
   /// What the line does with the deposit; null for a word this app does not know, and the line is then no deposit line.
-  DepositRole? get role => DepositRole.values.asNameMap()[_text('role')];
+  DepositRole? get role => DepositRole.values.where((r) => r.wire == _text('role')).firstOrNull;
 
   /// Whether the deposit was asked for goods or for a service: 'goods', 'service', or '' when the line does not say.
   String get asksFor => _text('for');
@@ -59,6 +72,14 @@ extension InvoiceLineDeposit on InvoiceLine {
   /// Whether the line takes a deposit off, or, on a credit note, gives such a line back. It is a supply taken back,
   /// never money received, also at a rate of zero.
   bool get deductsDeposit => deposit?.role == DepositRole.deducted;
+
+  /// Whether the line restates a part paid in advance, at the rate of the day or at the rate it was paid with: words for
+  /// the deposit it names, nothing that was sold beside the other lines.
+  bool get restatesPaidPart => deposit?.role == DepositRole.rateOff || deposit?.role == DepositRole.ratePaid;
+
+  /// Whether the line is below zero on an invoice as a supply taken back: the deposit taken off, or the part paid in
+  /// advance taken out of the rate of the day. On a credit note it is above zero.
+  bool get takesBack => deductsDeposit || deposit?.role == DepositRole.rateOff;
 }
 
 /// What an invoice has to do with a deposit.

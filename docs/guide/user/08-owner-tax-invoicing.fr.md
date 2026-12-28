@@ -659,6 +659,7 @@ Un taux change à partir d'une date donnée. Les anciennes prestations gardent l
 
 - L'ancien taux se clôt à cette date et un nouveau s'ouvre, avec l'étoile déplacée s'il était le taux par défaut.
 - Rien de ce qui a déjà été émis n'est modifié.
+- Ce qu'un client a payé d'avance garde le taux auquel il l'a payé, en France et au Royaume-Uni : voir [Un acompte sur un devis](help:user.money.quotes.deposit).
 
 **Voir aussi:** [Définir les taux](help:user.money.vat.rates)
 

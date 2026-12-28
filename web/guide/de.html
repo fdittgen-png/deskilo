@@ -3113,11 +3113,47 @@ Eine Platzbuchung bietet außerdem <strong>Platz ändern</strong>: Tippen Sie au
 <p><strong>Was das Angebot sagt.</strong> Das Angebot zeigt <strong>Anzahlung</strong> mit dem Betrag und der Rechnung, die sich von dort öffnet. Der Auftrag führt sie unter <strong>Anzahlungen</strong> auf, mit ihrer Umsatzsteuer. Darunter steht, wie sie bezahlt ist: noch nicht bezahlt und der Tag der Fälligkeit, teilweise bezahlt und was noch offen ist, <strong>Eine Zahlung wartet auf Freigabe.</strong> oder der Tag der Zahlung.</p>
 <p><strong>Wenn sie nicht bezahlt ist.</strong> Der Rest lässt sich erst berechnen, wenn die Anzahlung ganz bezahlt ist. Bis dahin sagt <strong>Rechnung prüfen</strong>, was offen ist, und bietet zwei Wege an: <strong>Zahlung erfassen</strong> oder <strong>Anzahlungsrechnung stornieren</strong> mit einer Gutschrift. Danach berechnen Sie das Ganze oder verlangen eine neue Anzahlung. Wartet eine Zahlung auf Freigabe, muss sie zuerst freigegeben werden.</p>
 <p><strong>Sie zurückgeben.</strong> Solange der Rest nicht berechnet ist, stellen Sie eine Gutschrift zur Anzahlungsrechnung aus und zahlen das Geld zurück. Danach wird zuerst die Schlussrechnung gutgeschrieben: alles, was zurückkam, in einer Gutschrift, zusammen mit der Zeile, die die Anzahlung abzieht. Dann lässt sich die Anzahlungsrechnung gutschreiben.</p>
+<p><strong>Wenn sich der Umsatzsteuersatz nach der Anzahlung ändert.</strong> In Frankreich und im Vereinigten Königreich behält der vorausbezahlte Teil den Satz, zu dem er bezahlt wurde. Unter dem Verkauften zeigt die Schlussrechnung diesen Teil zweimal: zum heutigen Satz herausgenommen, dann zu dem Satz, zu dem er bezahlt wurde. Danach zieht sie die Anzahlung ab. Ein Beispiel mit einer Anzahlung von 110,00 zu 10 % und einem Satz, der jetzt 12 % beträgt:</p>
+<table>
+<thead>
+<tr>
+<th>Zeile</th>
+<th>Mit USt.</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Verkauft: 1.000,00 ohne USt., zu 12 %</td>
+<td>1.120,00</td>
+</tr>
+<tr>
+<td>Vorausbezahlter Teil, zum heutigen Steuersatz</td>
+<td>−112,00</td>
+</tr>
+<tr>
+<td>Vorausbezahlter Teil, mit 10 % USt.</td>
+<td>110,00</td>
+</tr>
+<tr>
+<td>Abzüglich der Anzahlungsrechnung</td>
+<td>−110,00</td>
+</tr>
+<tr>
+<td><strong>Zu zahlen</strong></td>
+<td><strong>1.008,00</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Die Umsatzsteuer-Voranmeldung führt jeden Teil zu seinem eigenen Satz auf. Eine Gutschrift nimmt die Zeilen dieser Anzahlung zusammen auf, in derselben Menge.</p>
+<ul>
+<li><strong>Frankreich:</strong> Es zählt der Tag, an dem das Geld einging. Bezahlt der Kunde die Anzahlung nach der Änderung, kann die Schlussrechnung nicht erstellt werden. Ist eine Anzahlung bei der Änderung noch nicht bezahlt, stornieren Sie deshalb ihre Rechnung mit einer Gutschrift und verlangen Sie die Anzahlung neu. Schuldet Ihr Unternehmen die Umsatzsteuer nach eigener Wahl schon mit der Rechnung, zählt stattdessen der Tag der Anzahlungsrechnung.</li>
+<li><strong>Vereinigtes Königreich:</strong> Es zählt der Tag der Anzahlungsrechnung, auch wenn das Geld später eingeht. Die Wahl des neuen Satzes für den schon bezahlten Teil bietet die App nicht an.</li>
+</ul>
 <h4 class="lbl lbl-know">Gut zu wissen</h4>
 <ul>
 <li>Ein Angebot hat eine Anzahlung zugleich, über null und unter seinem Gesamtbetrag. Ist sie ganz gutgeschrieben, können Sie eine neue verlangen. Ein Auftrag kann mehrere haben, eine nach der anderen: die nächste, sobald die vorige bezahlt ist, und zusammen nie über seiner Summe.</li>
 <li>Ist der Auftrag kleiner geworden als seine Anzahlung, lässt sich der Rest nicht berechnen: Stornieren Sie die Anzahlungsrechnung und berechnen Sie das Ganze.</li>
-<li>Hat sich der Umsatzsteuersatz geändert, seit die Anzahlungsrechnung ausgestellt wurde, kann die Schlussrechnung nicht erstellt werden. Die Prüfung sagt es; eine Steuerberatung kann sagen, wie dieser Verkauf abgerechnet wird.</li>
+<li>Die Schlussrechnung kann nicht erstellt werden, wenn der bezahlte Teil seinen Satz nicht behalten kann: in Frankreich, wenn er nach der Änderung bezahlt wurde, und wenn ein neuer Satz verspätet eingetragen wurde, nach einer Anzahlung, die ihn schon hätte haben müssen. Die Prüfung sagt es; eine Steuerberatung kann sagen, wie dieser Verkauf abgerechnet wird.</li>
 <li>Eine Anzahlung auf ein Angebot gibt es dort, wo das Land Ihres Unternehmens sie berechnet: heute Frankreich und das Vereinigte Königreich. Anderswo sagt es die Prüfung, und Sie berechnen das Angebot im Ganzen.</li>
 <li>Sie brauchen das Recht, Rechnungen auszustellen, und für eine Anzahlung auf ein Angebot muss <strong>Kundenangebote</strong> eingeschaltet sein. Ist es aus, zeigt der Auftrag eine schon verlangte Anzahlung weiter, und der Rest wird von dort berechnet.</li>
 </ul>
@@ -6410,6 +6446,7 @@ Eine Platzbuchung bietet außerdem <strong>Platz ändern</strong>: Tippen Sie au
 <ul>
 <li>Der alte Satz endet an diesem Datum und ein neuer beginnt; der Stern wandert mit, wenn es der Standard war.</li>
 <li>Bereits Ausgestelltes wird nicht umgehängt.</li>
+<li>Was ein Kunde vorausbezahlt hat, behält in Frankreich und im Vereinigten Königreich den Satz, zu dem es bezahlt wurde: siehe <a href="#user.money.quotes.deposit">Eine Anzahlung auf ein Angebot</a>.</li>
 </ul>
 <p class="see-also"><strong>Siehe auch:</strong> <a href="#die-s%C3%A4tze-festlegen">Die Sätze festlegen</a></p>
 </div><div class="media"><figure class="shot"><div class="screen" tabindex="0"><img loading="lazy" src="../assets/assets/help/images/user-money-vat-change-by-law.de.b8fa17aa9.jpg" alt="Einen Satz per Gesetz ändern"></div><button class="zoom" type="button" aria-label="Screenshot vergrößern: Einen Satz per Gesetz ändern">⤢</button></figure></div></article><article class="section" id="user.money.vat.declaration" data-roles="owner"><header><h3>Die Umsatzsteuer-Voranmeldung vorbereiten <a class="permalink" href="#user.money.vat.declaration" aria-label="link">#</a></h3><div class="roles"><span class="role role-owner">Inhaber</span></div></header><div class="body"><p>Sie möchten die Umsatzsteuer eines Zeitraums aus Ihren Rechnungen und Zahlungseingängen berechnet haben, bereit zur Abgabe beim Finanzamt oder zur Übergabe an Ihre Buchhaltung. Wer die Finanzen lesen darf, öffnet die Seite, liest die Erklärungen und exportiert ihre Dateien; nur der Eigentümer erstellt und reicht eine Erklärung ein.</p>

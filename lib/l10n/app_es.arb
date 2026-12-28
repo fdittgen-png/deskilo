@@ -7099,7 +7099,7 @@
   "creditRefusedDayBefore": "El día de la devolución no puede ser anterior a la rectificativa.",
   "creditRefusedDayFuture": "El día de la devolución no puede estar en el futuro.",
   "creditRefusedDepositDeducted": "La factura {number} descuenta este anticipo. Abone primero la factura {number} y después esta.",
-  "creditRefusedDepositLine": "Esta factura descuenta un anticipo. Abone todo lo que se devolvió en una sola rectificativa, junto con la línea que descuenta el anticipo. Si una rectificativa anterior ya agotó la factura, anule primero esa y hágala de nuevo con esta línea.",
+  "creditRefusedDepositLine": "Esta factura descuenta un anticipo. Abone todo lo que se devolvió en una sola rectificativa, junto con todas las líneas del anticipo. Si una rectificativa anterior ya agotó la factura, anule primero esa y hágala de nuevo con esas líneas.",
   "creditRefusedGoods": "Elija adónde van los productos.",
   "creditRefusedPlace": "Esta ubicación no admite productos. Elija otra ubicación activa de su almacén.",
   "creditRefusedReasonLong": "El motivo es demasiado largo. Use como máximo {max} caracteres.",
@@ -8166,7 +8166,7 @@
   "depositHoldCheckAgain": "La factura de anticipo {number} tiene que estar pagada antes de facturar el resto. Compruebe la factura otra vez para ver si lo está.",
   "depositHoldExceeds": "La factura de anticipo {number} descuenta más de lo que hay que facturar: el resto quedaría por debajo de cero. Anule la factura de anticipo con una rectificativa y facture después el total.",
   "depositHoldPartly": "La factura de anticipo {number} solo está pagada en parte: aún quedan por pagar {amount}. El resto se puede facturar en cuanto esté pagada por completo, o anulada con una rectificativa.",
-  "depositHoldRateChanged": "El tipo de IVA ha cambiado desde que se emitió la factura de anticipo, por lo que la aplicación no puede emitir la factura final. Un asesor fiscal puede decirle cómo se factura esta venta.",
+  "depositHoldRateChanged": "El tipo de IVA de esta venta ha cambiado y la factura de anticipo lleva el tipo anterior, por lo que la aplicación no puede emitir la factura final. Un asesor fiscal puede decirle cómo se factura esta venta.",
   "depositHoldUnpaid": "La factura de anticipo {number} aún no está pagada: quedan por pagar {amount}. El resto se puede facturar en cuanto esté pagada, o anulada con una rectificativa.",
   "deskCustomerBookingCancelled": "Cancelada",
   "deskCustomerBookingCancelledLate": "Cancelada tarde",
@@ -14646,6 +14646,10 @@
         "type": "String"
       }
     }
+  },
+  "invoiceCreditNoteTogether": "Las líneas de este anticipo se abonan juntas, en la misma cantidad.",
+  "@invoiceCreditNoteTogether": {
+    "description": "under a quantity field of a credit note: the two lines about the part paid in advance and the line that takes the deposit off are credited in one quantity; typing in one fills the others"
   },
   "invoiceCreditNoteUnknown": "La respuesta no llegó, así que no se sabe si la rectificativa se emitió. Búsquela primero. Enviar de nuevo las mismas líneas nunca abona dos veces.",
   "@invoiceCreditNoteUnknown": {

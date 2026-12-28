@@ -256,6 +256,8 @@ do $$ begin
   insert into public.vat_rates (id, workspace_id, label, percent, category, is_default, active, valid_from, supersedes_id)
   values (pg_temp.u(309), pg_temp.u(101), 'Réduit 12 %', 12, 'S', false, true, pg_temp.today(), pg_temp.u(302));
 end $$;
+-- since 1472 only a country whose rule is recorded keeps the rate of the deposit: here a country without one
+delete from public.tax_reference where domain = 'issuing_gate' and key = 'quote_deposit_rate_kept' and country = 'FR';
 select is(pg_temp.checked(current_setting('lo.d')), '["deposit_exceeds"] true', 'after it an order is refused with the word an older app knows, and beside it stands that the rate changed');
 select is(pg_temp.checked(current_setting('lo.f')), '["deposit_unpaid"] false', 'an unpaid deposit is still the reason that is named');
 select is(pg_temp.run_as(1, format('select (x #>> ''{preview,missing}'') || '' '' || (x ->> ''deposit_rate_changed'') from public.prepare_quote_conversion_v1(%L, %L, %L, %L) x',

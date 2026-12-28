@@ -7099,7 +7099,7 @@
   "creditRefusedDayBefore": "Der Tag der Rückzahlung darf nicht vor der Gutschrift liegen.",
   "creditRefusedDayFuture": "Der Tag der Rückzahlung darf nicht in der Zukunft liegen.",
   "creditRefusedDepositDeducted": "Die Rechnung {number} zieht diese Anzahlung ab. Schreiben Sie zuerst die Rechnung {number} gut, dann diese.",
-  "creditRefusedDepositLine": "Diese Rechnung zieht eine Anzahlung ab. Schreiben Sie alles, was zurückkam, in einer Gutschrift gut, zusammen mit der Zeile, die die Anzahlung abzieht. Hat eine frühere Gutschrift die Rechnung schon aufgebraucht, stornieren Sie diese zuerst und stellen Sie sie mit dieser Zeile neu aus.",
+  "creditRefusedDepositLine": "Diese Rechnung zieht eine Anzahlung ab. Schreiben Sie alles, was zurückkam, in einer Gutschrift gut, zusammen mit allen Zeilen zur Anzahlung. Hat eine frühere Gutschrift die Rechnung schon aufgebraucht, stornieren Sie diese zuerst und stellen Sie sie mit diesen Zeilen neu aus.",
   "creditRefusedGoods": "Wählen Sie, wohin die Ware geht.",
   "creditRefusedPlace": "Dieser Lagerort nimmt keine Ware auf. Wählen Sie einen anderen aktiven Lagerort.",
   "creditRefusedReasonLong": "Der Grund ist zu lang. Verwenden Sie höchstens {max} Zeichen.",
@@ -8166,7 +8166,7 @@
   "depositHoldCheckAgain": "Die Anzahlungsrechnung {number} muss bezahlt sein, bevor der Rest abgerechnet wird. Prüfen Sie die Rechnung noch einmal, um zu sehen, ob sie es ist.",
   "depositHoldExceeds": "Die Anzahlungsrechnung {number} zieht mehr ab, als abzurechnen ist: Der Rest läge unter null. Stornieren Sie die Anzahlungsrechnung mit einer Gutschrift und rechnen Sie dann das Ganze ab.",
   "depositHoldPartly": "Die Anzahlungsrechnung {number} ist erst zum Teil bezahlt: {amount} sind noch fällig. Der Rest kann abgerechnet werden, sobald sie ganz bezahlt oder mit einer Gutschrift storniert ist.",
-  "depositHoldRateChanged": "Der Umsatzsteuersatz hat sich geändert, seit die Anzahlungsrechnung ausgestellt wurde. Die App kann die Schlussrechnung deshalb nicht erstellen. Eine Steuerberatung kann sagen, wie dieser Verkauf abgerechnet wird.",
+  "depositHoldRateChanged": "Der Umsatzsteuersatz dieses Verkaufs hat sich geändert, und die Anzahlungsrechnung hat noch den früheren Satz. Die App kann die Schlussrechnung deshalb nicht erstellen. Eine Steuerberatung kann sagen, wie dieser Verkauf abgerechnet wird.",
   "depositHoldUnpaid": "Die Anzahlungsrechnung {number} ist noch nicht bezahlt: {amount} sind fällig. Der Rest kann abgerechnet werden, sobald sie bezahlt oder mit einer Gutschrift storniert ist.",
   "deskCustomerBookingCancelled": "Storniert",
   "deskCustomerBookingCancelledLate": "Verspätet storniert",
@@ -14646,6 +14646,10 @@
         "type": "String"
       }
     }
+  },
+  "invoiceCreditNoteTogether": "Die Zeilen dieser Anzahlung werden zusammen gutgeschrieben, in derselben Menge.",
+  "@invoiceCreditNoteTogether": {
+    "description": "under a quantity field of a credit note: the two lines about the part paid in advance and the line that takes the deposit off are credited in one quantity; typing in one fills the others"
   },
   "invoiceCreditNoteUnknown": "Die Antwort ist nicht angekommen, daher ist unbekannt, ob die Gutschrift ausgestellt wurde. Suchen Sie sie zuerst. Dieselben Positionen erneut zu senden, schreibt nie doppelt gut.",
   "@invoiceCreditNoteUnknown": {
