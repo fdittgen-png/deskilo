@@ -14,6 +14,7 @@ AS $function$
          t.visibility in ('builtin', 'public')
          or (t.owner_workspace_id is not null
              and public.is_owner_of(t.owner_workspace_id))
-         or (t.visibility = 'shared' and public.holds_template_grant(t.id))
+         or (t.visibility = 'shared'
+             and (public.holds_template_grant(t.id) or public.holds_template_audience(t.id)))
        ));
 $function$

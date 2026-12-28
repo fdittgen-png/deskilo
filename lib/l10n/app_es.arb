@@ -17973,6 +17973,7 @@
   "libraryAppliedChanges": "{count, plural, one{1 cambio aplicado.} other{{count} cambios aplicados.}}",
   "libraryApplyChanges": "{count, plural, =0{Nada seleccionado} one{Aplicar 1 cambio} other{Aplicar {count} cambios}}",
   "libraryCarriesSettings": "con sus ajustes",
+  "libraryComesAgain": "Renombrado o quitado aquí: {names}. Si marca esta parte, llega de nuevo, junto a lo que ya tiene.",
   "libraryConfirmSensitive": "Esto cambia: {groups}. ¿Aplicar?",
   "libraryCounts": "{levels, plural, one{1 planta} other{{levels} plantas}}, {desks, plural, one{1 mesa} other{{desks} mesas}}, {seats, plural, one{1 plaza} other{{seats} plazas}}",
   "@libraryCounts": {
@@ -18029,6 +18030,8 @@
   "libraryNeverPayment": "Datos bancarios",
   "libraryNeverPublished": "Nunca se publica",
   "libraryNeverSites": "Las sedes y sus direcciones",
+  "libraryNewerVersion": "Ya está la versión {version}; usted usa la versión {used}",
+  "libraryNewerVersionOpen": "Ver las novedades",
   "libraryNoFloorPlan": "Sin plano",
   "libraryNotSupported": "Esta plantilla no puede aplicarse aquí.",
   "libraryNothingToApply": "Todo lo que trae esta plantilla ya está aquí.",
@@ -18065,6 +18068,7 @@
   "librarySaveAction": "Crear plantilla",
   "librarySaveDescription": "Descripción (opcional)",
   "librarySaveName": "Nombre de la plantilla",
+  "librarySaveNextVersion": "Será la versión {version}, en lugar de la anterior. Quién puede verla no cambia, salvo que lo modifique abajo.",
   "librarySaveTags": "Etiquetas, separadas por comas",
   "librarySaved": "Guardado en sus plantillas.",
   "librarySearchCapabilities": "Plantillas configuradas para: {capabilities}",
@@ -18073,9 +18077,17 @@
   "librarySearchUnavailable": "No se pudieron comprobar los ajustes de las plantillas, así que ninguna aparece como coincidente. Inténtelo de nuevo.",
   "libraryShare": "Compartir…",
   "libraryShareAdd": "Invitar",
+  "libraryShareBusinesses": "Empresas vinculadas",
+  "libraryShareBusinessesHint": "Pueden leerla quienes configuran la otra empresa, mientras exista el vínculo.",
   "libraryShareEmail": "Dirección de e-mail",
   "libraryShareHint": "Invite por e-mail. La invitación funciona en cuanto esa dirección inicia sesión; no se revela si ya tiene cuenta.",
+  "libraryShareLinkEnded": "El vínculo ha terminado: ya no puede leer esto",
   "libraryShareNobody": "Nadie invitado todavía.",
+  "libraryShareOrganisation": "Todas las casas de {name}",
+  "libraryShareOrganisationEnded": "Esta empresa ha dejado la organización: sus casas ya no pueden leer esto",
+  "libraryShareOrganisationHint": "Pueden leerla quienes configuran una de las casas, mientras esa casa esté en la organización.",
+  "librarySharePrivate": "Por ahora solo usted puede leerla. Quienes elija aquí la leerán cuando esté en « Personas que invito ».",
+  "librarySharePrivateOpen": "Abrirla a las personas que invito",
   "libraryShareTitle": "Compartir « {name} »",
   "@libraryShareTitle": {
     "placeholders": {
@@ -18084,6 +18096,7 @@
       }
     }
   },
+  "libraryShareWithBusiness": "Compartir con esta empresa",
   "libraryStartFrom": "Partir de la biblioteca",
   "libraryStateAttention": "Requiere atención",
   "libraryStateChange": "Cambia lo que tiene",

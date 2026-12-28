@@ -7152,6 +7152,94 @@ You want to apply an exported file to a space.
 
 **See also:** [Export the space (XML)](help:user.workspace.export.space-xml)
 
+### Workspace library
+
+**Audience:** Owner · Co-owner · Administrator with the permission
+
+You want to start from a configuration somebody has prepared, or keep your own under a name. The library shows both, and you can look into each one before you take anything.
+
+**Steps**
+
+1. Switch on **Workspace library** in [Features](app:/features).
+2. Open [Workspace](app:/workspace-settings?section=tools), go to **Templates & data** and tap **Workspace library**.
+3. Under **Start from the library** you find what comes with the app and what others offer you. Under **Your templates** you find what you saved.
+4. Tap **See what is in it** on a card. You read what the configuration brings, and **All settings** lists every single one.
+
+**Good to know**
+
+- A card says how many floors, desks and seats come along, or **Without a floor plan**. Below that you read a description and who may see it.
+- Looking changes nothing in your workspace.
+- Whoever may open the settings of the workspace sees the library. Only an owner or an active co-owner saves, takes and shares.
+
+**See also:** [Save this space as a template](help:user.workspace.export.library-save) · [Take a configuration from the library](help:user.workspace.export.library-take) · [Share a configuration](help:user.workspace.export.library-share)
+
+### Save this space as a template
+
+**Audience:** Owner · Co-owner
+
+You want to keep the way your workspace is set up, for a second house or for somebody who starts.
+
+**Steps**
+
+1. In the [library](app:/library), tap **Save as template**.
+2. Enter a **Template name**.
+3. Under **What travels**, untick the parts that are to stay with you.
+4. Read what stands under **Never published**, and the names that go with the plan.
+5. Choose under **Who may see it**, then tap **Save**.
+
+**Good to know**
+
+- Your prices travel. A workspace that counts in another currency does not take them.
+- Persons never travel, nor what they booked or bought, nor who teaches a class. Your address, tax and legal numbers, bank details, sites, document designs and links to your documents stay as well. **Invitation texts** travel only when you tick them.
+- When a text names a person or holds an address, a number or an account, nothing is saved. The app says where it stands: take it out there, then save again.
+- Saving again under the same name makes the next version, in place of the one before. Who may see it stays the same, unless you change it under **Who may see it**.
+
+**See also:** [Share a configuration](help:user.workspace.export.library-share) · [Export the space (XML)](help:user.workspace.export.space-xml)
+
+### Take a configuration from the library
+
+**Audience:** Owner · Co-owner
+
+You want to use a prepared configuration without losing what you have. A preview shows every part first, and you decide.
+
+**Steps**
+
+1. In the [library](app:/library), tap **Preview changes** on the card.
+2. Read the state of each part: **New**, **Changes what you have**, **Already the same** or **Needs attention**.
+3. Tick what you want. What is new is ticked already. What would change something you have is not, and neither is a part you changed here: it says **Customized here**.
+4. Tap the button that counts your changes. For prices and roles the app asks once more.
+
+**Good to know**
+
+- What you made yourself under the same name stays as it is, and the preview names it.
+- When you renamed or removed something an earlier version brought, the preview names it under “Renamed or removed here”. Tick that part and it arrives again, beside what you have.
+- What arrives without a price stays switched off until you set one. Afterwards **Not applied** names what stayed out, and **Still to be done here** what is left to do.
+- When a newer version is there, the card says so and names the version you use. **See what is new** opens the same preview: nothing is updated by itself. A place that has another name in the new version arrives beside the old one.
+
+**See also:** [Workspace library](help:user.workspace.export.library) · [Import the space (XML)](help:user.workspace.export.space-import)
+
+### Share a configuration
+
+**Audience:** Owner · Co-owner
+
+You want somebody else to work the way you do: a person, a business you are linked with, or all houses of your organisation.
+
+**Steps**
+
+1. In the [library](app:/library), open the menu of the configuration under **Your templates** and choose **People I invite**. The app shows what it carries and asks you to confirm.
+2. Open the menu again and tap **Share…**.
+3. Enter an **E-mail address** and tap **Invite**, tap a business under **Linked businesses**, or switch on “All houses of” with the name of your organisation.
+4. To take it back, tap the cross beside the name, or switch the houses off.
+
+**Good to know**
+
+- With **Only me** nobody else reads it, even when names stand in the list. The sheet says so and offers to open it. With **Everyone (the library)** everyone who signs in here can read it.
+- An invited person reads it after signing in with that address. In a linked business and in the houses, whoever configures them reads it. An owner or an active co-owner takes it there.
+- When the link ends or a house leaves the organisation, the access ends at once. What was taken before stays.
+- What others took is their own copy. When you save a new version, their library tells them, and they decide.
+
+**See also:** [Save this space as a template](help:user.workspace.export.library-save) · [Organisation](help:user.workspace.settings.organisation)
+
 ### Export the configuration (PDF)
 
 **Audience:** Owner · Administrator with the permission
@@ -10924,9 +11012,10 @@ You want a head start without being locked into someone else's choices. Where pl
 - Applying a template to a space that already has tariffs replaces its fee bands: use it on a new space.
 - The six configurations for a kind of business are written in the language in which you create the workspace. You can rename everything afterwards.
 - They state no price and no person. What has no price stays switched off until you set one, and at the end of the creation you read what is left to do: your prices, and who gives the classes or takes the appointments.
-- You can also take one later, in the library of your workspace. What you already have under the same name stays as it is, with its price.
+- You can also take one later, in the [library of your workspace](help:user.workspace.export.library). What you already have under the same name stays as it is, with its price.
+- When a newer version of what you took is there, the library says so. Nothing is updated by itself.
 
-**See also:** [Create a workspace](help:user.start.create)
+**See also:** [Create a workspace](help:user.start.create) · [Workspace library](help:user.workspace.export.library)
 
 ### What to prepare
 
@@ -12119,7 +12208,9 @@ Answer two questions: do members pay you for the space, and do you want the lega
 **Good to know**
 
 - The app issues invoices for a workspace in a member state of the **European Union**, the **United Kingdom**, **Switzerland** or **Canada**. In Spain, Italy, Poland and Romania the national invoicing platform must be open for your business first. In any other country, use path 2: statements stay available, and you issue invoices outside the app.
-- The server refuses to issue, and the list **Complete these details before issuing** says why, when a detail is missing or when the treatment is one DesKilo does not handle: cross-border sales, reverse charge and export must be reviewed and issued outside the app with your accountant.
+- The server refuses to issue, and the list **Complete these details before issuing** says why, when a detail is missing or when the VAT case is one DesKilo does not handle.
+- **Customers in another country.** A desk, an office or a room carries your VAT wherever the customer lives, and the app issues the invoice. If your business is in the EU and charges VAT, a general service to a business in another EU country is invoiced without VAT: the customer owes it (reverse charge). For that, switch on the features **Place of supply per service** and **VAT number check (VIES)**, leave **Reverse charge for EU businesses** on, state the customer as **Business**, and have the VAT number found valid in VIES.
+- Issue these outside the app with your accountant: a general service to a business outside the EU, and every invoice to a customer whose VAT treatment you set to **Reverse charge**, **Outside the EU** or **Exempt buyer** yourself.
 - A small business that charges no VAT (franchise en base, Kleinunternehmer) issues its invoices here too: they print the wording of the law instead of VAT.
 - Switching a feature off stops new business of that kind; it deletes nothing.
 - You can stay on path 2 forever. Many associations do.
@@ -12934,7 +13025,7 @@ You want to know which of your mistakes the app will point out, and where it wil
 | The line that stops a first booking | The areas the list marks **Needed for a first booking**: a time zone, a currency, an open weekday, one seat, members who hold **Book and use reservations** (a new space grants them nothing), and, when a validation rule of any kind asks for more validators than exist, those validators. The rest is optional and can be set aside with **Later**. | **Before anyone can book here**, on the Get started card of [Reserve](app:/reserve) |
 | The line that stops a first invoice | With **Invoices** on, the space's legal identity and address. No invoice can be issued without them, so the area cannot be set aside. | **Setting up this space**: the area **The space's legal identity and address**, marked **Needed before invoicing**; while it is the next step, the card's headline reads "Before invoicing: …" |
 | What your features still need locally | Bank details, an online payment provider, an e-invoicing account, a site. The legal identity is not listed here: with **Invoices** on it is an area of its own (above). | The same card, area **Details your features need (identity, bank, platforms)**, with **Set up** and **Recommended** |
-| The invoice guard | An invoice is refused until it is complete: the workspace address, its VAT number, a country the app issues invoices for, a legal basis for an exemption, the member's name, address and VAT number when reverse charge applies, a VAT rate in force, an explanation for every line billed at 0 %. Cross-border, reverse-charge, export and exempt invoices are refused: issue them outside the app. | **Complete these details before issuing**, with the missing items listed |
+| The invoice guard | An invoice is refused until it is complete: the workspace address, its VAT number, a country the app issues invoices for, a legal basis for an exemption, the member's name, address and VAT number when reverse charge applies, a VAT rate in force, an explanation for every line billed at 0 %. A general service to a business in another EU country is issued with reverse charge once the customer's VAT number was found valid in VIES. Refused, to be issued outside the app: a general service to a business outside the EU, and a customer whose VAT treatment was set to **Reverse charge**, **Outside the EU** or **Exempt buyer** by hand. | **Complete these details before issuing**, with the missing items listed |
 | The online payment guard | With **Online payments** off, the server refuses a new online payment. One already open still settles. | The payment screens (the feature row carries no note about it) |
 | The validation guard | **Required validations** above the people available, for any kind of request. | **Not enough eligible validators.** in the rule editor; "A policy asks for more validators than this space has" in the readiness list, where **Roles and who validates requests** then becomes required |
 | The currency and country lock | Once the space has issued a document or recorded money, the server refuses any change of **Currency** or **Country**, from the settings form, an import or anywhere else. The time zone is not locked. | "The currency and the country are fixed once this space has issued a document or recorded money. Nothing was saved." when you save [Workspace](app:/workspace-settings?section=general) |

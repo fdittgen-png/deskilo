@@ -40,6 +40,7 @@ class TemplateGallerySection {
   const TemplateGallerySection({
     required this.title,
     required this.templates,
+    this.noteFor,
     this.trailingFor,
   });
 
@@ -48,6 +49,9 @@ class TemplateGallerySection {
 
   /// The card's action in this section (Apply, a menu), or null.
   final Widget? Function(WorkspaceTemplate template)? trailingFor;
+
+  /// What a card of this section says beneath its description, or null.
+  final Widget Function(WorkspaceTemplate template)? noteFor;
 }
 
 /// #1280 S1 — the template gallery of the library, built for a hundred templates rather than three.
@@ -436,6 +440,7 @@ extension on _TemplateGalleryState {
               key: ValueKey('template-gallery-template-card-$i'),
               template: t,
               trailing: s.trailingFor?.call(t),
+              note: s.noteFor?.call(t),
               shortlisted: _shortlist.any((x) => x.id == t.id),
               evidence: _capability?.matched
                   .where((m) => m.inspection.templateId == t.id)
