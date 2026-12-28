@@ -353,11 +353,11 @@ sealed class Invoice with _$Invoice implements SystemStamped {
       vatTotals.any((total) => total.category == 'AE');
 
   /// #985 — the category the counterparty decided, when it did: AE
-  /// (reverse charge), G (outside the EU), E (an exempt buyer). '' when
+  /// (reverse charge), G (outside the EU), E (an exempt buyer), K (goods to a business in another member state). '' when
   /// the seller's regime decides.
   String get counterpartyCategory => vatTotals
       .map((total) => total.category)
-      .firstWhere((c) => c == 'AE' || c == 'G' || c == 'E', orElse: () => '');
+      .firstWhere((c) => c == 'AE' || c == 'G' || c == 'E' || c == 'K', orElse: () => '');
 
   /// #894 — a document that gives money back: the month's credits
   /// outweigh its charges (#508's avoir). EN 16931 types it 381, and

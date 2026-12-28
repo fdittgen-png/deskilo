@@ -8536,6 +8536,10 @@
   "@documentNoVatExport": {
     "description": "reason in documentNoVatLine: the customer is outside the EU"
   },
+  "documentNoVatGoodsLeave": "la merce lascia l'UE",
+  "@documentNoVatGoodsLeave": {
+    "description": "Why goods carry no VAT: they are sent out of the EU"
+  },
   "documentNoVatLine": "Senza IVA: {reason}",
   "@documentNoVatLine": {
     "description": "under the total of a quote or an order without VAT: why there is none, one of the documentNoVat... reasons or the legal wording",
@@ -8552,6 +8556,10 @@
   "documentNoVatReverseCharge": "inversione contabile, l'imposta è a carico del cliente",
   "@documentNoVatReverseCharge": {
     "description": "reason in documentNoVatLine: reverse charge"
+  },
+  "documentNoVatUnionGoods": "la merce va a un'azienda di un altro paese UE",
+  "@documentNoVatUnionGoods": {
+    "description": "Why goods carry no VAT: they are sold to a business in another EU country"
   },
   "documentNoVatZeroRate": "l'aliquota è dello 0 %",
   "@documentNoVatZeroRate": {
@@ -14931,7 +14939,7 @@
   },
   "invoiceGapCreditNoteWithPayments": "Questa nota di credito compensa anche dei pagamenti, cosa che una nota di credito EN 16931 non può esprimere. Emetta l'accredito su un documento a parte.",
   "invoiceGapMissingBuyerCountry": "Manca il paese del cliente.",
-  "invoiceGapMissingBuyerVatId": "Manca la partita IVA del cliente — una fattura in inversione contabile deve indicarla.",
+  "invoiceGapMissingBuyerVatId": "Manca la partita IVA del cliente — senza, questa fattura non può essere senza IVA.",
   "@invoiceGapMissingBuyerVatId": {
     "description": "#895 reverse charge: invoiceGapMissingBuyerVatId"
   },
@@ -14940,6 +14948,10 @@
   "invoiceGapMissingSellerCity": "la città dell'indirizzo dello spazio",
   "invoiceGapMissingSellerCountry": "Manca il paese dello spazio.",
   "invoiceGapMissingSellerPostalCode": "il codice postale dell'indirizzo dello spazio",
+  "invoiceGapMissingUnionDelivery": "Manca il giorno della consegna o il paese in cui è andata la merce — una vendita senza IVA a un’azienda di un altro paese UE deve indicare entrambi.",
+  "@invoiceGapMissingUnionDelivery": {
+    "description": "Goods sold inside the EU without VAT: the day of delivery or the country is missing"
+  },
   "invoiceGapMissingVatId": "Manca la partita IVA — un'azienda che applica l'IVA deve indicarla.",
   "invoiceGapNoChargeLines": "Questa fattura non ha righe di addebito — il mese era interamente coperto dai pagamenti, quindi non c’è nulla da trasmettere.",
   "invoiceGapPublicSectorRefs": "Destinata a una piattaforma pubblica senza numero di impegno né codice servizio — Chorus Pro rifiuta la maggior parte dei depositi senza uno dei due.",

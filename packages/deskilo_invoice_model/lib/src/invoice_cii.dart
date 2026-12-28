@@ -5,6 +5,7 @@ import 'package:xml/xml.dart';
 import 'commercial_deposit.dart';
 import 'e_invoice_totals.dart';
 import 'einvoice_input.dart';
+import 'goods_free_of_vat.dart';
 import 'invoice.dart';
 import 'invoice_line_commercial.dart';
 import 'invoice_structured_line.dart';
@@ -124,8 +125,7 @@ class _CiiWriter {
           tradeLine(i, line);
         }
         agreement();
-        // Mandatory even when empty: services have no delivery event.
-        builder.element('ram:ApplicableHeaderTradeDelivery', nest: () {});
+        ciiDelivery(builder, input.invoice);
         settlement();
       });
     });
@@ -435,8 +435,8 @@ class _CiiWriter {
       }
       money('BasisAmount', sign * total.netCents);
       ram('CategoryCode', total.category);
-      if (total.category != 'S' && totals.exemptionCode.isNotEmpty) {
-        ram('ExemptionReasonCode', totals.exemptionCode);
+      if (totals.exemptionCodeOf(total) case final code when total.category != 'S' && code.isNotEmpty) {
+        ram('ExemptionReasonCode', code);
       }
       // BT-7 -- the day the money of a deposit came in, as the UBL states it
       if (invoice.depositReceivedOn case final day? when statesTaxPoint) {

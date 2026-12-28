@@ -54,6 +54,7 @@ String _eInvoiceGapText(AppLocalizations l10n, EInvoiceGap gap) =>
         l10n.invoiceGapMissingSellerCountry,
       EInvoiceGap.missingBuyerCountry => l10n.invoiceGapMissingBuyerCountry,
       EInvoiceGap.missingBuyerVatId => l10n.invoiceGapMissingBuyerVatId,
+      EInvoiceGap.missingUnionDelivery => l10n.invoiceGapMissingUnionDelivery,
       EInvoiceGap.mixedNotSubjectLines =>
         l10n.eInvoiceGapMixedNotSubjectLines,
       EInvoiceGap.missingBuyerLegalId =>

@@ -118,6 +118,14 @@
   "@documentNoVatReverseCharge": {
     "description": "reason in documentNoVatLine: reverse charge"
   },
+  "documentNoVatUnionGoods": "Die Ware geht an eine Firma in einem anderen EU-Land",
+  "@documentNoVatUnionGoods": {
+    "description": "Why goods carry no VAT: they are sold to a business in another EU country"
+  },
+  "documentNoVatGoodsLeave": "Die Ware verlässt die EU",
+  "@documentNoVatGoodsLeave": {
+    "description": "Why goods carry no VAT: they are sent out of the EU"
+  },
   "documentNoVatExport": "Der Kunde ist außerhalb der EU",
   "@documentNoVatExport": {
     "description": "reason in documentNoVatLine: the customer is outside the EU"

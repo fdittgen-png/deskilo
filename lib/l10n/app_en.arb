@@ -23228,6 +23228,10 @@
   "@documentNoVatExport": {
     "description": "reason in documentNoVatLine: the customer is outside the EU"
   },
+  "documentNoVatGoodsLeave": "the goods leave the EU",
+  "@documentNoVatGoodsLeave": {
+    "description": "Why goods carry no VAT: they are sent out of the EU"
+  },
   "documentNoVatLine": "No VAT: {reason}",
   "@documentNoVatLine": {
     "description": "under the total of a quote or an order without VAT: why there is none, one of the documentNoVat... reasons or the legal wording",
@@ -23244,6 +23248,10 @@
   "documentNoVatReverseCharge": "reverse charge, the customer accounts for it",
   "@documentNoVatReverseCharge": {
     "description": "reason in documentNoVatLine: reverse charge"
+  },
+  "documentNoVatUnionGoods": "the goods go to a company in another EU country",
+  "@documentNoVatUnionGoods": {
+    "description": "Why goods carry no VAT: they are sold to a business in another EU country"
   },
   "documentNoVatZeroRate": "the rate is 0 %",
   "@documentNoVatZeroRate": {
@@ -38614,7 +38622,7 @@
   "@invoiceGapMissingBuyerCountry": {
     "description": "Gap: BR-11 — buyer country"
   },
-  "invoiceGapMissingBuyerVatId": "The customer's VAT number is missing — a reverse-charged invoice must name it.",
+  "invoiceGapMissingBuyerVatId": "The customer's VAT number is missing — without it this invoice cannot leave out the VAT.",
   "@invoiceGapMissingBuyerVatId": {
     "description": "#895 reverse charge: invoiceGapMissingBuyerVatId"
   },
@@ -38637,6 +38645,10 @@
   "invoiceGapMissingSellerPostalCode": "the post code of the workspace address",
   "@invoiceGapMissingSellerPostalCode": {
     "description": "Gap: seller post code (national CIUS / Peppol)"
+  },
+  "invoiceGapMissingUnionDelivery": "The day of delivery or the country the goods went to is missing — goods sold to a company in another EU country without VAT must name both.",
+  "@invoiceGapMissingUnionDelivery": {
+    "description": "Goods sold inside the EU without VAT: the day of delivery or the country is missing"
   },
   "invoiceGapMissingVatId": "The VAT number is missing — a business that charges VAT must state it.",
   "@invoiceGapMissingVatId": {

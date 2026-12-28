@@ -26,6 +26,12 @@ enum GoodsAbroadAnswer {
   /// The goods of a customer at home change hands or end in another country, and nobody said that the home VAT is right.
   homeVat('home_vat'),
 
+  /// Goods for a business in another member state, without VAT: every fact the law asks for is there.
+  freeUnion('free_union'),
+
+  /// Goods that leave the Union, sent by the business, without VAT.
+  freeExport('free_export'),
+
   /// A word this app does not know: it is shown as open and allows nothing.
   unknown('');
 
@@ -33,6 +39,9 @@ enum GoodsAbroadAnswer {
 
   /// The word the server writes.
   final String word;
+
+  /// Whether the line can be invoiced, with the home VAT or without.
+  bool get invoiced => this == ok || this == freeUnion || this == freeExport;
 
   /// The answer behind [word].
   static GoodsAbroadAnswer of(String? word) => values.firstWhere((a) => a.word == word, orElse: () => unknown);
@@ -134,7 +143,7 @@ class GoodsAbroad {
   bool has(GoodsAbroadAnswer answer) => lines.any((l) => l.answer == answer);
 
   /// Every line can be invoiced.
-  bool get ok => lines.every((l) => l.answer == GoodsAbroadAnswer.ok);
+  bool get ok => lines.every((l) => l.answer.invoiced);
 
   /// The ways of the lines somebody still has to confirm, each once.
   Set<({String from, String to})> get waysOpen => {

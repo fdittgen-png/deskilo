@@ -17391,6 +17391,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get documentNoVatExport => 'el cliente está fuera de la UE';
 
   @override
+  String get documentNoVatGoodsLeave => 'la mercancía sale de la UE';
+
+  @override
   String documentNoVatLine(String reason) {
     return 'Sin IVA: $reason';
   }
@@ -17401,6 +17404,10 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get documentNoVatReverseCharge =>
       'inversión del sujeto pasivo, la declara el cliente';
+
+  @override
+  String get documentNoVatUnionGoods =>
+      'la mercancía va a una empresa de otro país de la UE';
 
   @override
   String get documentNoVatZeroRate => 'el tipo es del 0 %';
@@ -29200,7 +29207,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get invoiceGapMissingBuyerVatId =>
-      'Falta el NIF-IVA del cliente — una factura con inversión del sujeto pasivo debe indicarlo.';
+      'Falta el NIF-IVA del cliente: sin él, esta factura no puede ir sin IVA.';
 
   @override
   String get invoiceGapMissingExemptionReason =>
@@ -29220,6 +29227,10 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get invoiceGapMissingSellerPostalCode =>
       'el código postal de la dirección del espacio';
+
+  @override
+  String get invoiceGapMissingUnionDelivery =>
+      'Falta el día de la entrega o el país al que fue la mercancía: una venta sin IVA a una empresa de otro país de la UE debe indicar ambos.';
 
   @override
   String get invoiceGapMissingVatId =>

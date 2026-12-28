@@ -26091,6 +26091,12 @@ abstract class AppLocalizations {
   /// **'the customer is outside the EU'**
   String get documentNoVatExport;
 
+  /// Why goods carry no VAT: they are sent out of the EU
+  ///
+  /// In en, this message translates to:
+  /// **'the goods leave the EU'**
+  String get documentNoVatGoodsLeave;
+
   /// under the total of a quote or an order without VAT: why there is none, one of the documentNoVat... reasons or the legal wording
   ///
   /// In en, this message translates to:
@@ -26108,6 +26114,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'reverse charge, the customer accounts for it'**
   String get documentNoVatReverseCharge;
+
+  /// Why goods carry no VAT: they are sold to a business in another EU country
+  ///
+  /// In en, this message translates to:
+  /// **'the goods go to a company in another EU country'**
+  String get documentNoVatUnionGoods;
 
   /// reason in documentNoVatLine: the rate is zero
   ///
@@ -44410,7 +44422,7 @@ abstract class AppLocalizations {
   /// #895 reverse charge: invoiceGapMissingBuyerVatId
   ///
   /// In en, this message translates to:
-  /// **'The customer\'s VAT number is missing — a reverse-charged invoice must name it.'**
+  /// **'The customer\'s VAT number is missing — without it this invoice cannot leave out the VAT.'**
   String get invoiceGapMissingBuyerVatId;
 
   /// Gap: BR-E-10 — no exemption reason
@@ -44442,6 +44454,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'the post code of the workspace address'**
   String get invoiceGapMissingSellerPostalCode;
+
+  /// Goods sold inside the EU without VAT: the day of delivery or the country is missing
+  ///
+  /// In en, this message translates to:
+  /// **'The day of delivery or the country the goods went to is missing — goods sold to a company in another EU country without VAT must name both.'**
+  String get invoiceGapMissingUnionDelivery;
 
   /// Gap: BR-S-02 — a seller that charges VAT without its VAT number
   ///

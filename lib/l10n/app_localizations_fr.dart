@@ -17474,6 +17474,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get documentNoVatExport => 'le client est hors de l\'UE';
 
   @override
+  String get documentNoVatGoodsLeave => 'les marchandises quittent l\'UE';
+
+  @override
   String documentNoVatLine(String reason) {
     return 'Sans TVA : $reason';
   }
@@ -17484,6 +17487,10 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get documentNoVatReverseCharge => 'autoliquidation par le client';
+
+  @override
+  String get documentNoVatUnionGoods =>
+      'les marchandises vont à une entreprise d\'un autre pays de l\'UE';
 
   @override
   String get documentNoVatZeroRate => 'le taux est de 0 %';
@@ -29327,7 +29334,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get invoiceGapMissingBuyerVatId =>
-      'Le numéro de TVA du client manque — une facture en autoliquidation doit le porter.';
+      'Le numéro de TVA du client manque — sans lui, cette facture ne peut pas être sans TVA.';
 
   @override
   String get invoiceGapMissingExemptionReason =>
@@ -29347,6 +29354,10 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get invoiceGapMissingSellerPostalCode =>
       'le code postal de l\'adresse de l\'espace';
+
+  @override
+  String get invoiceGapMissingUnionDelivery =>
+      'Le jour de la livraison ou le pays où sont allées les marchandises manque — une vente sans TVA à une entreprise d’un autre pays de l’UE doit indiquer les deux.';
 
   @override
   String get invoiceGapMissingVatId =>

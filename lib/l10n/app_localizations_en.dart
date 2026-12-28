@@ -17289,6 +17289,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get documentNoVatExport => 'the customer is outside the EU';
 
   @override
+  String get documentNoVatGoodsLeave => 'the goods leave the EU';
+
+  @override
   String documentNoVatLine(String reason) {
     return 'No VAT: $reason';
   }
@@ -17299,6 +17302,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get documentNoVatReverseCharge =>
       'reverse charge, the customer accounts for it';
+
+  @override
+  String get documentNoVatUnionGoods =>
+      'the goods go to a company in another EU country';
 
   @override
   String get documentNoVatZeroRate => 'the rate is 0 %';
@@ -29007,7 +29014,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get invoiceGapMissingBuyerVatId =>
-      'The customer\'s VAT number is missing — a reverse-charged invoice must name it.';
+      'The customer\'s VAT number is missing — without it this invoice cannot leave out the VAT.';
 
   @override
   String get invoiceGapMissingExemptionReason =>
@@ -29027,6 +29034,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get invoiceGapMissingSellerPostalCode =>
       'the post code of the workspace address';
+
+  @override
+  String get invoiceGapMissingUnionDelivery =>
+      'The day of delivery or the country the goods went to is missing — goods sold to a company in another EU country without VAT must name both.';
 
   @override
   String get invoiceGapMissingVatId =>

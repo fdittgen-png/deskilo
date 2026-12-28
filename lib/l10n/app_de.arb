@@ -8536,6 +8536,10 @@
   "@documentNoVatExport": {
     "description": "reason in documentNoVatLine: the customer is outside the EU"
   },
+  "documentNoVatGoodsLeave": "Die Ware verlässt die EU",
+  "@documentNoVatGoodsLeave": {
+    "description": "Why goods carry no VAT: they are sent out of the EU"
+  },
   "documentNoVatLine": "Keine MwSt.: {reason}",
   "@documentNoVatLine": {
     "description": "under the total of a quote or an order without VAT: why there is none, one of the documentNoVat... reasons or the legal wording",
@@ -8552,6 +8556,10 @@
   "documentNoVatReverseCharge": "Reverse Charge, die Steuer schuldet der Kunde",
   "@documentNoVatReverseCharge": {
     "description": "reason in documentNoVatLine: reverse charge"
+  },
+  "documentNoVatUnionGoods": "Die Ware geht an eine Firma in einem anderen EU-Land",
+  "@documentNoVatUnionGoods": {
+    "description": "Why goods carry no VAT: they are sold to a business in another EU country"
   },
   "documentNoVatZeroRate": "Der Satz beträgt 0 %",
   "@documentNoVatZeroRate": {
@@ -14931,7 +14939,7 @@
   },
   "invoiceGapCreditNoteWithPayments": "Diese Gutschrift verrechnet auch Zahlungen, was eine EN-16931-Gutschrift nicht ausdrücken kann. Stellen Sie die Gutschrift als eigenes Dokument aus.",
   "invoiceGapMissingBuyerCountry": "Das Land des Kunden fehlt.",
-  "invoiceGapMissingBuyerVatId": "Die USt-IdNr. des Kunden fehlt — eine Reverse-Charge-Rechnung muss sie nennen.",
+  "invoiceGapMissingBuyerVatId": "Die USt-IdNr. des Kunden fehlt — ohne sie darf diese Rechnung nicht ohne USt. sein.",
   "@invoiceGapMissingBuyerVatId": {
     "description": "#895 reverse charge: invoiceGapMissingBuyerVatId"
   },
@@ -14940,6 +14948,10 @@
   "invoiceGapMissingSellerCity": "die Stadt der Workspace-Adresse",
   "invoiceGapMissingSellerCountry": "Das Land des Workspace fehlt.",
   "invoiceGapMissingSellerPostalCode": "die Postleitzahl der Workspace-Adresse",
+  "invoiceGapMissingUnionDelivery": "Der Tag der Lieferung oder das Land, in das die Ware ging, fehlt — bei Ware ohne USt. an eine Firma in einem anderen EU-Land müssen beide genannt sein.",
+  "@invoiceGapMissingUnionDelivery": {
+    "description": "Goods sold inside the EU without VAT: the day of delivery or the country is missing"
+  },
   "invoiceGapMissingVatId": "Die Umsatzsteuer-Identifikationsnummer fehlt — wer Umsatzsteuer berechnet, muss sie angeben.",
   "invoiceGapNoChargeLines": "Diese Rechnung hat keine Belastungsposition — ihr Monat war vollständig durch Zahlungen gedeckt, es gibt nichts zu übermitteln.",
   "invoiceGapPublicSectorRefs": "Für eine öffentliche Plattform bestimmt, ohne Auftragsnummer und ohne Dienststellencode — Chorus Pro lehnt die meisten Einreichungen ohne eines von beiden ab.",

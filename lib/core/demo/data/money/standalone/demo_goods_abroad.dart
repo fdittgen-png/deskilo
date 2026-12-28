@@ -219,7 +219,7 @@ class DemoGoodsAbroad implements GoodsAbroadRepository {
   static List<String> missing(Map<String, Object?>? answer) => {
     for (final l in (answer?['lines'] as List<Object?>? ?? const []).cast<Map<String, Object?>>())
       ...switch (GoodsAbroadAnswer.of(l['answer']! as String)) {
-        GoodsAbroadAnswer.ok => const <String>[],
+        final answer when answer.invoiced => const <String>[],
         GoodsAbroadAnswer.customerCountry => const ['goods_customer_country'],
         GoodsAbroadAnswer.customerAbroad => ['line_${l['no']}_goods_cross_border'],
         final other => ['line_${l['no']}_goods_${other.word}'],

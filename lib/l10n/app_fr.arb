@@ -8536,6 +8536,10 @@
   "@documentNoVatExport": {
     "description": "reason in documentNoVatLine: the customer is outside the EU"
   },
+  "documentNoVatGoodsLeave": "les marchandises quittent l'UE",
+  "@documentNoVatGoodsLeave": {
+    "description": "Why goods carry no VAT: they are sent out of the EU"
+  },
   "documentNoVatLine": "Sans TVA : {reason}",
   "@documentNoVatLine": {
     "description": "under the total of a quote or an order without VAT: why there is none, one of the documentNoVat... reasons or the legal wording",
@@ -8552,6 +8556,10 @@
   "documentNoVatReverseCharge": "autoliquidation par le client",
   "@documentNoVatReverseCharge": {
     "description": "reason in documentNoVatLine: reverse charge"
+  },
+  "documentNoVatUnionGoods": "les marchandises vont à une entreprise d'un autre pays de l'UE",
+  "@documentNoVatUnionGoods": {
+    "description": "Why goods carry no VAT: they are sold to a business in another EU country"
   },
   "documentNoVatZeroRate": "le taux est de 0 %",
   "@documentNoVatZeroRate": {
@@ -14931,7 +14939,7 @@
   },
   "invoiceGapCreditNoteWithPayments": "Cet avoir compense aussi des paiements, ce qu'un avoir EN 16931 ne peut pas exprimer. Émettez l'avoir sur un document distinct.",
   "invoiceGapMissingBuyerCountry": "Le pays du client manque.",
-  "invoiceGapMissingBuyerVatId": "Le numéro de TVA du client manque — une facture en autoliquidation doit le porter.",
+  "invoiceGapMissingBuyerVatId": "Le numéro de TVA du client manque — sans lui, cette facture ne peut pas être sans TVA.",
   "@invoiceGapMissingBuyerVatId": {
     "description": "#895 reverse charge: invoiceGapMissingBuyerVatId"
   },
@@ -14940,6 +14948,10 @@
   "invoiceGapMissingSellerCity": "la ville de l'adresse de l'espace",
   "invoiceGapMissingSellerCountry": "Le pays de l'espace manque.",
   "invoiceGapMissingSellerPostalCode": "le code postal de l'adresse de l'espace",
+  "invoiceGapMissingUnionDelivery": "Le jour de la livraison ou le pays où sont allées les marchandises manque — une vente sans TVA à une entreprise d’un autre pays de l’UE doit indiquer les deux.",
+  "@invoiceGapMissingUnionDelivery": {
+    "description": "Goods sold inside the EU without VAT: the day of delivery or the country is missing"
+  },
   "invoiceGapMissingVatId": "Le numéro de TVA manque — une entreprise qui facture la TVA doit l'indiquer.",
   "invoiceGapNoChargeLines": "Cette facture n'a aucune ligne de charge — son mois était entièrement couvert par des paiements, il n'y a donc rien à transmettre.",
   "invoiceGapPublicSectorRefs": "Destinée à une plateforme publique sans numéro d'engagement ni code service — Chorus Pro refuse la plupart des dépôts sans l'un des deux.",

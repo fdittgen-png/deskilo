@@ -17423,6 +17423,9 @@ class AppLocalizationsIt extends AppLocalizations {
   String get documentNoVatExport => 'il cliente è fuori dall\'UE';
 
   @override
+  String get documentNoVatGoodsLeave => 'la merce lascia l\'UE';
+
+  @override
   String documentNoVatLine(String reason) {
     return 'Senza IVA: $reason';
   }
@@ -17433,6 +17436,10 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get documentNoVatReverseCharge =>
       'inversione contabile, l\'imposta è a carico del cliente';
+
+  @override
+  String get documentNoVatUnionGoods =>
+      'la merce va a un\'azienda di un altro paese UE';
 
   @override
   String get documentNoVatZeroRate => 'l\'aliquota è dello 0 %';
@@ -29243,7 +29250,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get invoiceGapMissingBuyerVatId =>
-      'Manca la partita IVA del cliente — una fattura in inversione contabile deve indicarla.';
+      'Manca la partita IVA del cliente — senza, questa fattura non può essere senza IVA.';
 
   @override
   String get invoiceGapMissingExemptionReason =>
@@ -29263,6 +29270,10 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get invoiceGapMissingSellerPostalCode =>
       'il codice postale dell\'indirizzo dello spazio';
+
+  @override
+  String get invoiceGapMissingUnionDelivery =>
+      'Manca il giorno della consegna o il paese in cui è andata la merce — una vendita senza IVA a un’azienda di un altro paese UE deve indicare entrambi.';
 
   @override
   String get invoiceGapMissingVatId =>
