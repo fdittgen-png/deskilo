@@ -11,6 +11,7 @@ import 'package:flutter/material.dart';
 import '../../../core/i18n/format_controller.dart';
 import '../../../core/i18n/item_price.dart';
 import '../../../core/l10n/context_l10n.dart';
+import '../../../core/theme/app_spacing.dart';
 import '../domain/counter_till.dart';
 import '../domain/till_pay_place.dart';
 import 'standalone/line_unit_text.dart' show lineUnitName;
@@ -43,7 +44,10 @@ bool _onPhone(BuildContext context) {
 ButtonStyle? _roomFor(BuildContext context, double width, double needed) {
   final scale = MediaQuery.textScalerOf(context).scale(14) / 14;
   final own = ButtonStyleButton.scaledPadding(
-    const EdgeInsets.symmetric(horizontal: 24), const EdgeInsets.symmetric(horizontal: 12), const EdgeInsets.symmetric(horizontal: 6), scale,
+    const EdgeInsets.symmetric(horizontal: AppSpacing.xl),
+    const EdgeInsets.symmetric(horizontal: AppSpacing.md),
+    const EdgeInsets.symmetric(horizontal: AppSpacing.xs + AppSpacing.xxs),
+    scale,
   ).horizontal / 2;
   final most = _onPhone(context) ? math.min(own, _phonePadding) : own;
   final side = ((width - needed) / 2).clamp(_leastPadding, most);
@@ -141,7 +145,7 @@ class _ItemFace extends StatelessWidget {
       if (price case final p?) {
         final style = _priceStyle(context);
         final (:lines, :factor) = width.isFinite ? _priceLines(p, width, style, scaler, direction) : (lines: [p.whole], factor: 1.0);
-        final fitted = factor == 1 ? style : style.copyWith(fontSize: style.fontSize! * factor);
+        final fitted = factor == 1 ? style : style.apply(fontSizeFactor: factor);
         final text = lines.join('\n');
         final painter = TextPainter(text: TextSpan(text: text, style: fitted), textScaler: scaler, textDirection: direction)..layout();
         priceHeight = painter.height.ceilToDouble();
@@ -265,7 +269,7 @@ class TillWords extends StatelessWidget {
       bool fits(double factor, int lines) {
         if (longest * factor > box.maxWidth) return false;
         final painter = TextPainter(
-          text: TextSpan(text: words, style: style.copyWith(fontSize: own * factor)),
+          text: TextSpan(text: words, style: style.apply(fontSizeFactor: factor)),
           textAlign: TextAlign.center, textScaler: scaler, textDirection: Directionality.of(context), maxLines: lines,
         )..layout(maxWidth: box.maxWidth);
         final whole = !painter.didExceedMaxLines && painter.height <= box.maxHeight;
@@ -279,7 +283,7 @@ class TillWords extends StatelessWidget {
         fit: BoxFit.scaleDown,
         child: ConstrainedBox(
           constraints: BoxConstraints(maxWidth: box.maxWidth),
-          child: Text(words, textAlign: TextAlign.center, style: factor == 1 ? null : TextStyle(fontSize: own * factor)),
+          child: Text(words, textAlign: TextAlign.center, style: factor == 1 ? null : style.apply(fontSizeFactor: factor)),
         ),
       );
     },

@@ -11,6 +11,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/i18n/money_format.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/theme/app_spacing.dart';
+import '../../../core/theme/app_typography.dart';
 import '../../../core/trace/till_price_refusal.dart';
 import '../../../core/ui/form_kit.dart';
 import '../domain/counter_till.dart';
@@ -52,6 +53,9 @@ class TillUnconfirmedPanel extends StatelessWidget {
 /// The narrowest bar with the total and the pay keys on one line: a phone held wide.
 const double _oneLine = 600;
 
+/// The width of a pay key beside the total of a wide bar.
+const double _wideKey = 180;
+
 /// The lowest pay key.
 const double _keyHeight = 48;
 
@@ -80,39 +84,14 @@ class TillPayFooter extends StatelessWidget {
       builder: (context, laid, _) => LayoutBuilder(
         builder: (context, box) {
           final said = _said(context);
-          final keys = _pay(context, laid, payable: state.draft != null && !state.busy);
+          // content-fit: the total and both keys on one line
+          final wide = box.maxWidth >= _oneLine;
           // beside each other where the bar is wide, and where it is too low to stack them: a phone held wide with its
           // keyboard open
-          final low = box.maxHeight < _leastHeight(context, oneLine: false);
-          final wide = box.maxWidth >= _oneLine;
-          final oneLine = compact && (wide || low);
+          final oneLine = compact && (wide || box.maxHeight < _leastHeight(context, oneLine: false));
           final totals = _totals(context, laid, amountOnly: oneLine && !wide);
-          final fixed = oneLine
-              ? Row(
-                  children: [
-                    Expanded(flex: 4, child: totals ?? const SizedBox.shrink()),
-                    for (final k in keys) ...[const SizedBox(width: AppSpacing.sm), if (wide) SizedBox(width: 180, child: k) else Expanded(flex: 3, child: k)],
-                  ],
-                )
-              : Column(
-                  mainAxisSize: MainAxisSize.min,
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    ?totals,
-                    if (keys.isNotEmpty) ...[
-                      if (compact) const FormGap.small() else const FormGap(),
-                      if (compact)
-                        IntrinsicHeight(
-                          child: Row(
-                            crossAxisAlignment: CrossAxisAlignment.stretch,
-                            children: [for (final (i, k) in keys.indexed) ...[if (i > 0) const SizedBox(width: AppSpacing.sm), Expanded(child: k)]],
-                          ),
-                        )
-                      else
-                        for (final (i, k) in keys.indexed) ...[if (i > 0) const FormGap.small(), k],
-                    ],
-                  ],
-                );
+          final keys = _pay(context, laid, payable: state.draft != null && !state.busy);
+          final fixed = oneLine ? _besideTotals(totals, keys, wide: wide) : _underTotals(totals, keys);
           final body = Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -129,6 +108,40 @@ class TillPayFooter extends StatelessWidget {
       ),
     );
   }
+
+  /// The total with the pay keys beside it, on one line.
+  Widget _besideTotals(Widget? totals, List<Widget> keys, {required bool wide}) => Row(
+    children: [
+      Expanded(flex: 4, child: totals ?? const SizedBox.shrink()),
+      for (final k in keys) ...[
+        const SizedBox(width: AppSpacing.sm),
+        if (wide) SizedBox(width: _wideKey, child: k) else Expanded(flex: 3, child: k),
+      ],
+    ],
+  );
+
+  /// The total over the pay keys: these side by side on a phone, one under the other on a larger window.
+  Widget _underTotals(Widget? totals, List<Widget> keys) => Column(
+    mainAxisSize: MainAxisSize.min,
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    children: [
+      ?totals,
+      if (keys.isNotEmpty && !compact) const FormGap(),
+      if (keys.isNotEmpty && compact) ...[
+        const FormGap.small(),
+        IntrinsicHeight(
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              for (final (i, k) in keys.indexed) ...[if (i > 0) const SizedBox(width: AppSpacing.sm), Expanded(child: k)],
+            ],
+          ),
+        ),
+      ],
+      if (!compact)
+        for (final (i, k) in keys.indexed) ...[if (i > 0) const FormGap.small(), k],
+    ],
+  );
 
   /// About how high the total and the pay keys are at the reader's text size.
   double _leastHeight(BuildContext context, {required bool oneLine}) {
@@ -165,7 +178,7 @@ class TillPayFooter extends StatelessWidget {
     final l10n = context.l10n;
     final theme = Theme.of(context);
     final totals = state.draft?.totals;
-    final large = compact ? theme.textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w700) : theme.textTheme.titleLarge;
+    final large = compact ? theme.textTheme.headlineSmall?.strong : theme.textTheme.titleLarge;
     // one line each, smaller where a long amount needs it: a line more would move the pay keys
     Widget line(String text, TextStyle? style, {Key? key, String? heard}) {
       final height = MediaQuery.textScalerOf(context).scale(style?.fontSize ?? 14) * (style?.height ?? 1.4);

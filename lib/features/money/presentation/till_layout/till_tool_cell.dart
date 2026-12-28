@@ -9,7 +9,7 @@ import 'package:flutter/material.dart';
 
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
-import '../../../../core/ui/app_sheet.dart';
+import '../../../../core/ui/adaptive/task_surface.dart';
 import '../../../../core/ui/form_sheet.dart';
 import '../../domain/till_layout.dart';
 import '../../domain/till_pay_place.dart';
@@ -86,16 +86,27 @@ class TillToolCell extends StatelessWidget {
     },
   );
 
-  /// The tool over the till, with keys a thumb finds.
-  Future<void> _open(BuildContext context) => showAppSheet<void>(
-    context: context,
-    isScrollControlled: true,
-    useSafeArea: true,
-    builder: (sheet) {
-      final body = tool(sheet, () => Navigator.of(sheet).pop());
-      return SheetShell(title: tillWidgetName(sheet.l10n, kind), children: [if (bounded) SizedBox(height: _height(sheet), child: body) else body]);
-    },
-  );
+  /// The tool over the till, with keys a thumb finds. On a phone held wide it takes the height of the window beside the
+  /// till: a dialog there is too low for five rows of keys.
+  Future<void> _open(BuildContext context) =>
+      showTask<void>(context, size: TaskSize.beside, builder: (_) => TillToolSheet(kind: kind, tool: tool, bounded: bounded));
+}
+
+/// A tool of the till opened from its key: its name, and the tool with keys a thumb finds.
+class TillToolSheet extends StatelessWidget {
+  const TillToolSheet({super.key, required this.kind, required this.tool, this.bounded = false});
+
+  final TillWidgetKind kind;
+  final TillToolBuilder tool;
+
+  /// Whether the tool fills the height it is given.
+  final bool bounded;
+
+  @override
+  Widget build(BuildContext context) {
+    final body = tool(context, () => Navigator.of(context).pop());
+    return SheetShell(title: tillWidgetName(context.l10n, kind), children: [if (bounded) SizedBox(height: _height(context), child: body) else body]);
+  }
 
   /// The height of the tool in the sheet: up to 64 for a key, and no more than the window has under the sheet's title.
   double _height(BuildContext context) {

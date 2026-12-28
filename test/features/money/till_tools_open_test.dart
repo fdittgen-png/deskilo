@@ -5,6 +5,7 @@
 // till asks fits over an open keyboard.
 import 'package:deskilo/features/money/domain/till_layout.dart';
 import 'package:deskilo/features/money/presentation/till_layout/till_layout_words.dart';
+import 'package:deskilo/features/money/presentation/till_layout/till_tool_cell.dart' show TillToolSheet;
 import 'package:deskilo/l10n/app_localizations_en.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart' show RenderParagraph;
@@ -43,7 +44,8 @@ void main() {
         for (final k in keys) {
           final box = tester.getRect(find.byElementPredicate((e) => e == k));
           expect(box.shortestSide, greaterThanOrEqualTo(47.9), reason: '${k.widget.key} is ${box.size}');
-          if (opens) expect((Offset.zero & size).contains(box.bottomRight - const Offset(1, 1)), isTrue, reason: '${k.widget.key} at $box');
+          final lowest = tester.hitTestOnBinding(box.bottomCenter - const Offset(0, 3)).path.map((e) => e.target);
+          if (opens) expect(lowest.contains(k.renderObject), isTrue, reason: '${k.widget.key} at $box is cut');
         }
         expect(tester.takeException(), isNull);
         if (!opens) continue;
@@ -57,6 +59,7 @@ void main() {
   testWidgets('the number typed on the opened keypad is said on its key and goes with the next item; closed without one, nothing goes', (tester) async {
     await openTillOnAPhone(tester, size: const Size(360, 640), layout: TillTestLayout.tools);
     await openTillTool(tester, TillWidgetKind.keypad);
+    expect(find.byType(TillToolSheet), findsOneWidget);
     await closeTillKeypad(tester);
     expect(tillPart('till-tool-typed'), findsNothing);
     await openTillTool(tester, TillWidgetKind.keypad);

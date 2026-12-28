@@ -79,41 +79,38 @@ class _TillArrangementState extends ConsumerState<TillArrangement> {
             constraints: BoxConstraints(maxHeight: box.maxHeight * tillBarShare),
             child: widget.basket(TillBasketPart.payment),
           );
-          if (laid.has(TillWidgetKind.basket)) {
-            // one basket, in its cell; its payment under the grid where the layout is not whole in sight
-            return laid.paysInBar
-                ? Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [Expanded(child: keys), const Divider(height: 1), bar])
-                : keys;
-          }
-          if (beside) {
-            return Row(
-              children: [
-                Expanded(flex: 3, child: keys),
-                const VerticalDivider(width: 1),
-                Expanded(flex: 2, child: widget.basket(TillBasketPart.whole)),
-              ],
-            );
-          }
-          return Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: phone && laid.paysInBar
-                // the payment first takes what it needs, the keys and the lines share the rest; a page that explains why it
-                // has no key gets the larger part, so that both its buttons are in sight
-                ? [
-                    Expanded(flex: laid.emptyPage ? 3 : 1, child: keys),
-                    const Divider(height: 1),
-                    Expanded(flex: laid.emptyPage ? 2 : 1, child: widget.basket(TillBasketPart.lines)),
-                    const Divider(height: 1),
-                    bar,
-                  ]
-                : [
-                    Expanded(flex: _keysPart, child: keys),
-                    const Divider(height: 1),
-                    Expanded(flex: _basketPart, child: widget.basket(TillBasketPart.whole)),
-                  ],
-          );
+          return _placed(laid, keys, bar, phone: phone, beside: beside);
         },
       );
     },
   );
+
+  /// The [keys], the lines and the [bar] of the payment, each in its place: [beside] each other in a larger window, over
+  /// each other on a phone held upright.
+  Widget _placed(TillInSight laid, Widget keys, Widget bar, {required bool phone, required bool beside}) {
+    const line = Divider(height: 1);
+    if (laid.has(TillWidgetKind.basket)) {
+      // one basket, in its cell; its payment under the grid where the layout is not whole in sight
+      return laid.paysInBar ? _over([Expanded(child: keys), line, bar]) : keys;
+    }
+    if (beside) {
+      return Row(
+        children: [
+          Expanded(flex: 3, child: keys),
+          const VerticalDivider(width: 1),
+          Expanded(flex: 2, child: widget.basket(TillBasketPart.whole)),
+        ],
+      );
+    }
+    if (!phone || !laid.paysInBar) {
+      return _over([Expanded(flex: _keysPart, child: keys), line, Expanded(flex: _basketPart, child: widget.basket(TillBasketPart.whole))]);
+    }
+    // the payment first takes what it needs, the keys and the lines share the rest; a page that explains why it has no key
+    // gets the larger part, so that both its buttons are in sight
+    final (keysPart, linesPart) = laid.emptyPage ? (3, 2) : (1, 1);
+    return _over([Expanded(flex: keysPart, child: keys), line, Expanded(flex: linesPart, child: widget.basket(TillBasketPart.lines)), line, bar]);
+  }
+
+  /// [parts] over each other, over the whole width.
+  Widget _over(List<Widget> parts) => Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: parts);
 }

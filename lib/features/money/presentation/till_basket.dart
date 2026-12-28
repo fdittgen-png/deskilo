@@ -121,15 +121,39 @@ class TillBasket extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final sold = state.sold;
+    final money = appFormatOf(context).moneyIn(sold?.totals.currency ?? state.draft?.totals.currency);
+    if (part == TillBasketPart.payment) return _bottom(sold, money, compact: true);
+    if (part == TillBasketPart.lines) return _lines(context, money);
+    final window = MediaQuery.sizeOf(context);
+    final phone = tillOnPhone(width: window.width, height: window.height);
+    return LayoutBuilder(
+      builder: (context, box) => Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Expanded(child: _lines(context, money)),
+          const Divider(height: 1),
+          ConstrainedBox(
+            // on a phone some of the lines stay in sight whatever the bottom has to say, unless there is room for the
+            // payment alone
+            constraints: BoxConstraints(maxHeight: math.max(0, (box.maxHeight - 1) * (phone && box.maxHeight > _paymentAlone ? tillBarShare : 1))),
+            // content-fit: two keys stand side by side only where their words stay readable
+            child: _bottom(sold, money, compact: phone && box.maxWidth >= _besideEachOther),
+          ),
+        ],
+      ),
+    );
+  }
+
+  /// The lines with what stands over and under them. The banner and the title scroll with the lines: only the bottom is
+  /// fixed, so a short phone basket never overflows.
+  Widget _lines(BuildContext context, MoneyFormat money) {
     final l10n = context.l10n;
     final sold = state.sold;
     final draft = state.draft;
-    final theme = Theme.of(context);
-    final money = appFormatOf(context).moneyIn(sold?.totals.currency ?? draft?.totals.currency);
+    final open = sold == null && !state.unconfirmed;
     final selection = ProviderScope.containerOf(context).read(tillSelectionProvider);
-    if (part == TillBasketPart.payment) return _bottom(sold, money, compact: true);
-    // the banner and the title scroll with the lines: only the bottom is fixed, so a short phone basket never overflows
-    final lines = ListenableBuilder(
+    return ListenableBuilder(
       listenable: selection,
       builder: (context, _) => ListView(
         children: [
@@ -138,7 +162,7 @@ class TillBasket extends StatelessWidget {
             padding: const EdgeInsets.fromLTRB(AppSpacing.md, AppSpacing.md, AppSpacing.md, AppSpacing.sm),
             child: Row(
               children: [
-                Expanded(child: Text(l10n.tillBasketTitle, style: theme.textTheme.titleMedium)),
+                Expanded(child: Text(l10n.tillBasketTitle, style: Theme.of(context).textTheme.titleMedium)),
                 HelpDot(l10n.tillBasketTitle, anchor: MoneyHelpAnchor.moneyTillBasket),
               ],
             ),
@@ -153,34 +177,16 @@ class TillBasket extends StatelessWidget {
                 priced: draft != null && i < draft.lines.length ? draft.lines[i] : null,
                 tracks: sold?.tracksOf(i + 1) ?? const [],
                 money: money,
-                onQuantity: sold == null && !state.unconfirmed
+                onQuantity: open
                     ? () {
                         selection.select(i, state.lines);
                         onQuantity(i);
                       }
                     : null,
-                onRemove: sold == null && !state.unconfirmed ? () => onRemove(i) : null,
-                onLot: sold == null && !state.unconfirmed && onLot != null && state.lines[i].pieces.isEmpty ? () => onLot!(i) : null,
+                onRemove: open ? () => onRemove(i) : null,
+                onLot: open && onLot != null && state.lines[i].pieces.isEmpty ? () => onLot!(i) : null,
               ),
           if (note != null) Padding(padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md, vertical: AppSpacing.sm), child: note),
-        ],
-      ),
-    );
-    if (part == TillBasketPart.lines) return lines;
-    final window = MediaQuery.sizeOf(context);
-    final phone = tillOnPhone(width: window.width, height: window.height);
-    return LayoutBuilder(
-      builder: (context, box) => Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Expanded(child: lines),
-          const Divider(height: 1),
-          ConstrainedBox(
-            // on a phone some of the lines stay in sight whatever the bottom has to say, unless there is room for the
-            // payment alone
-            constraints: BoxConstraints(maxHeight: math.max(0, (box.maxHeight - 1) * (phone && box.maxHeight > _paymentAlone ? tillBarShare : 1))),
-            child: _bottom(sold, money, compact: phone && box.maxWidth >= _besideEachOther),
-          ),
         ],
       ),
     );
@@ -265,6 +271,7 @@ class _Line extends StatelessWidget {
     // a layout's basket cell may be narrow (half a phone), or the words large: the price and the buttons then stand under
     // the name in their full size; beside it they take at most a little under half the line, so the name keeps its room
     return LayoutBuilder(builder: (context, box) {
+      // content-fit: the price and two buttons beside a name of two words
       final under = box.maxWidth < _priceBeside * (MediaQuery.textScalerOf(context).scale(14) / 14).clamp(1, 1.25);
       final subtitle = _subtitle(l10n, appFormatOf(context));
       final acts = FittedBox(
