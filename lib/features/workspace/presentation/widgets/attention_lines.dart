@@ -399,6 +399,7 @@ const _workParts = {
   'rightsRequests',
   'linkRequests',
   'otherServers',
+  'otherServerCustomers',
   'assistantAccess',
 };
 

@@ -2690,6 +2690,9 @@ class AppLocalizationsEn extends AppLocalizations {
       'stockTransfers': 'The transfers on their way could not be read',
       'rightsRequests': 'The personal data requests could not be read',
       'linkRequests': 'The link requests could not be read',
+      'otherServers': 'The suppliers on other servers could not be read',
+      'otherServerCustomers':
+          'The customers on other servers could not be read',
       'assistantAccess': 'Your assistant access could not be read',
       'other': 'A part of this list could not be read',
     });

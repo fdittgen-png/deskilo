@@ -3913,7 +3913,7 @@ abstract class AppLocalizations {
   /// What needs you: a row saying that one part of the list (stock, people or assistant work) could not be read; part is the source's id
   ///
   /// In en, this message translates to:
-  /// **'{part, select, stockLow{The goods to reorder could not be read} stockCounts{The stock counts to approve could not be read} stockCountTasks{The cycle counts due could not be read} stockTransfers{The transfers on their way could not be read} rightsRequests{The personal data requests could not be read} linkRequests{The link requests could not be read} assistantAccess{Your assistant access could not be read} other{A part of this list could not be read}}'**
+  /// **'{part, select, stockLow{The goods to reorder could not be read} stockCounts{The stock counts to approve could not be read} stockCountTasks{The cycle counts due could not be read} stockTransfers{The transfers on their way could not be read} rightsRequests{The personal data requests could not be read} linkRequests{The link requests could not be read} otherServers{The suppliers on other servers could not be read} otherServerCustomers{The customers on other servers could not be read} assistantAccess{Your assistant access could not be read} other{A part of this list could not be read}}'**
   String attentionUnreadWork(String part);
 
   /// What needs you: a row saying which part of the person's own work could not be read; a tap reads it again. {part} is the part's id, never printed.

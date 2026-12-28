@@ -27,7 +27,8 @@ final peopleAttentionSources = [
   _rightsRequestsAttention,
   _linkRequestsAttention,
   _whatsappLeaversAttention,
-  _otherServersAttention,
+  _otherServerSuppliersAttention,
+  _otherServerCustomersAttention,
 ];
 
 /// The data-subject requests still waiting for an answer (received or
@@ -106,38 +107,58 @@ final _linkRequestsAttention = figuredAttentionSource(
   ],
 );
 
-/// The connections with businesses on other servers that need this side: one line for an agreement that waits and one for a
-/// message that did not arrive, each leading to the supplier or the customer it is about. It has no figure, because every
-/// line names its record. Only an admin agrees, so only an admin is asked to.
-final _otherServersAttention = AttentionSource(
+/// The suppliers on other servers that need this side, for whoever keeps the suppliers.
+final _otherServerSuppliersAttention = _otherServersAttention(
   id: 'otherServers',
+  side: RemoteSide.buyer,
+  permission: WorkspacePermission.managePurchases,
+);
+
+/// The customers on other servers that need this side, for whoever keeps the customers.
+final _otherServerCustomersAttention = _otherServersAttention(
+  id: 'otherServerCustomers',
+  side: RemoteSide.seller,
+  permission: WorkspacePermission.manageBillingCustomers,
+);
+
+/// The connections of one [side] with businesses on other servers that need this business: one line for an agreement that
+/// waits and one for a message that did not arrive, each leading to the supplier or the customer it is about. It has no
+/// figure, because every line names its record. Only an admin agrees, so only an admin is asked to. Each side is a source of
+/// its own, because a source opens only for who holds all its rights and most people keep one of the two lists.
+AttentionSource _otherServersAttention({
+  required String id,
+  required RemoteSide side,
+  required WorkspacePermission permission,
+}) => AttentionSource(
+  id: id,
   feature: WorkspaceFeature.businessesOnOtherServers,
-  permissions: const {WorkspacePermission.managePurchases, WorkspacePermission.manageBillingCustomers},
+  permissions: {permission},
   reads: [remoteLinksProvider],
   lines: (ref) async {
     final workspaceId = await currentWorkspaceId(ref);
     if (workspaceId == null || !ref.mounted) return const [];
     final read = await ref.watch(remoteLinksProvider(workspaceId).future);
     return [
-      for (final link in read.waiting) ...[
-        if (link.waitsForUs && read.mayAgree)
-          Attention(
-            kind: AttentionKind.person,
-            subject: 'otherServers',
-            action: AttentionAction.agreeToOtherServer,
-            record: link.id,
-            route: _recordOf(link),
-          ),
-        if (link.attention != null)
-          Attention(
-            kind: AttentionKind.person,
-            subject: 'otherServers',
-            action: AttentionAction.checkOtherServerMessage,
-            record: '${link.id}-message',
-            route: _recordOf(link),
-            waitingSince: link.attentionAt,
-          ),
-      ],
+      for (final link in read.waiting)
+        if (link.side == side) ...[
+          if (link.waitsForUs && read.mayAgree)
+            Attention(
+              kind: AttentionKind.person,
+              subject: id,
+              action: AttentionAction.agreeToOtherServer,
+              record: link.id,
+              route: _recordOf(link),
+            ),
+          if (link.attention != null)
+            Attention(
+              kind: AttentionKind.person,
+              subject: id,
+              action: AttentionAction.checkOtherServerMessage,
+              record: '${link.id}-message',
+              route: _recordOf(link),
+              waitingSince: link.attentionAt,
+            ),
+        ],
     ];
   },
 );

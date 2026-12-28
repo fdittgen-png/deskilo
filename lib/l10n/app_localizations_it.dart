@@ -2721,6 +2721,10 @@ class AppLocalizationsIt extends AppLocalizations {
           'Non è stato possibile leggere le richieste sui dati personali',
       'linkRequests':
           'Non è stato possibile leggere le richieste di collegamento',
+      'otherServers':
+          'Non è stato possibile leggere i fornitori su altri server',
+      'otherServerCustomers':
+          'Non è stato possibile leggere i clienti su altri server',
       'assistantAccess':
           'Non è stato possibile leggere il Suo accesso agli assistenti',
       'other': 'Non è stato possibile leggere una parte di questo elenco',

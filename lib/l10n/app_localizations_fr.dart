@@ -2728,6 +2728,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'rightsRequests':
           'Les demandes sur les données personnelles n’ont pas pu être lues',
       'linkRequests': 'Les demandes de liaison n’ont pas pu être lues',
+      'otherServers':
+          'Les fournisseurs sur d’autres serveurs n’ont pas pu être lus',
+      'otherServerCustomers':
+          'Les clients sur d’autres serveurs n’ont pas pu être lus',
       'assistantAccess': 'Votre accès aux assistants n’a pas pu être lu',
       'other': 'Une partie de cette liste n’a pas pu être lue',
     });

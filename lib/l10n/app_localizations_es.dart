@@ -2715,6 +2715,9 @@ class AppLocalizationsEs extends AppLocalizations {
       'rightsRequests':
           'No se pudieron leer las solicitudes sobre datos personales',
       'linkRequests': 'No se pudieron leer las solicitudes de vínculo',
+      'otherServers': 'No se pudieron leer los proveedores en otros servidores',
+      'otherServerCustomers':
+          'No se pudieron leer los clientes en otros servidores',
       'assistantAccess': 'No se pudo leer su acceso a los asistentes',
       'other': 'No se pudo leer una parte de esta lista',
     });

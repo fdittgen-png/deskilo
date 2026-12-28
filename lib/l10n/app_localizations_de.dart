@@ -2723,6 +2723,10 @@ class AppLocalizationsDe extends AppLocalizations {
           'Die Umlagerungen unterwegs konnten nicht gelesen werden',
       'rightsRequests': 'Die Anfragen zu personenbezogenen Daten konnten nicht gelesen werden',
       'linkRequests': 'Die Verknüpfungsanfragen konnten nicht gelesen werden',
+      'otherServers':
+          'Die Lieferanten auf anderen Servern konnten nicht gelesen werden',
+      'otherServerCustomers':
+          'Die Kunden auf anderen Servern konnten nicht gelesen werden',
       'assistantAccess': 'Ihr Assistentenzugang konnte nicht gelesen werden',
       'other': 'Ein Teil dieser Liste konnte nicht gelesen werden',
     });
