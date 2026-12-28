@@ -57,6 +57,9 @@ class _SellerFactsForm {
   /// The answer about VAT chosen in the sheet; null until there is one.
   late VatRegime? answer = sellerAnswerToStartWith(_held(numberWithoutVat: false));
 
+  /// The flat-rate regime chosen in the sheet; the stored one until then.
+  late String flatRate = InvoiceLegal.fromJson(seller.invoiceLegal).flatRateRegime;
+
   /// Frees the fields; called once, when the sheet goes away.
   void dispose() => fields.dispose();
 
@@ -123,7 +126,7 @@ class _SellerFactsForm {
       city: address ? draft.city : seller.city,
       postalCode: address ? draft.postalCode : seller.postalCode,
       vatAccount: seller.vatAccount,
-      invoiceLegal: seller.invoiceLegal,
+      invoiceLegal: withFlatRateRegime(seller.invoiceLegal, flatRate),
       addressWindow: template.addressWindow,
     ), currentTemplate: template, usualRates: usualVatRatesOf(ref, seller.country));
     MoneyViewData.legalIdentitySaved(ref);
@@ -167,6 +170,11 @@ class _SellerFactsFields extends ConsumerWidget {
             value: form.answer,
             onChanged: (answer) {
               form.answer = answer;
+              onAnswer();
+            },
+            flatRate: form.flatRate,
+            onFlatRate: (chosen) {
+              form.flatRate = chosen;
               onAnswer();
             },
             country: form.seller.country,

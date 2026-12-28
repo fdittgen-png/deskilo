@@ -24523,6 +24523,20 @@ class AppLocalizationsIt extends AppLocalizations {
       'La persona inizia con questo piano. Può cambiarlo in seguito.';
 
   @override
+  String get flatRateAssociations =>
+      'Quello delle associazioni (art. 86 D.Lgs. 117/2017)';
+
+  @override
+  String get flatRateAssociationsHint =>
+      'L’art. 86 riguarda le organizzazioni di volontariato e le associazioni di promozione sociale iscritte che lo hanno scelto. Lo decida con il Suo consulente: l’app non lo verifica.';
+
+  @override
+  String get flatRateOrdinary => 'Quello ordinario, o nessuno';
+
+  @override
+  String get flatRateQuestion => 'Qual è il Suo regime forfetario?';
+
+  @override
   String floorSiteBetween(String site, String from, String to) {
     return '$site, dal $from al $to';
   }

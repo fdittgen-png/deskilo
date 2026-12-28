@@ -12767,6 +12767,10 @@
   "@firstPlanHelper": {
     "description": "under the choice of plan of a person the desk adds"
   },
+  "flatRateAssociations": "Celui des associations (art. 86 du décret législatif 117/2017)",
+  "flatRateAssociationsHint": "L’art. 86 concerne les organisations de bénévoles et les associations de promotion sociale inscrites qui l’ont choisi. Décidez-en avec votre conseil : l’application ne le vérifie pas.",
+  "flatRateOrdinary": "Le régime ordinaire, ou aucun",
+  "flatRateQuestion": "Quel régime forfaitaire est le vôtre ?",
   "floorSiteBetween": "{site}, du {from} au {to}",
   "floorSiteDayAhead": "Un étage change de site aujourd’hui ou un jour passé. Choisissez un jour antérieur.",
   "floorSiteDayClosed": "Les livres sont clos pour ce jour. Le premier jour ouvert est le {day}.",

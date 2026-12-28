@@ -8690,6 +8690,29 @@ Vous déclarez la situation de votre organisation au regard de la TVA. Ce choix 
 
 **Voir aussi:** [Numéro de TVA](#numéro-de-tva) · [Numéro d'immatriculation](#numéro-dimmatriculation)
 
+<!-- anchor: user.money.vat.flat-rate -->
+### Régime forfaitaire en Italie
+
+**Public:** Propriétaire
+
+Une entreprise italienne qui ne facture pas la TVA indique le régime forfaitaire dont elle relève. La réponse détermine la mention de ses factures et le code du régime dans ses factures électroniques.
+
+**Étapes**
+
+1. Ouvrez [Identité légale et facturation électronique](https://fdittgen-png.github.io/deskilo/#/legal-identity).
+2. Sous **Facturez-vous la TVA ?**, choisissez une des deux réponses sans TVA.
+3. Sous **Quel régime forfaitaire est le vôtre ?**, gardez **Le régime ordinaire, ou aucun**, ou choisissez **Celui des associations (art. 86 du décret législatif 117/2017)**.
+4. Touchez **Enregistrer**.
+
+**Bon à savoir**
+
+- La question n'apparaît que pour une entreprise en Italie qui ne facture pas la TVA. Sans choix de votre part, le régime ordinaire s'applique.
+- L'art. 86 concerne les organisations de bénévoles et les associations de promotion sociale inscrites qui l'ont choisi. L'application ne le vérifie pas : décidez-en avec votre conseil.
+- Avec l'art. 86, la facture imprime la référence à cet article. Une facture électronique écrite à partir du 11 janvier 2027 indique le code RF21 ; écrite avant ce jour, elle indique RF19, car le format n'en connaît pas d'autre jusque-là.
+- Une facture garde le régime avec lequel elle a été émise, et son avoir dit la même chose, quel que soit votre choix ultérieur.
+
+**Voir aussi:** [Motif de non-application de la TVA](#motif-de-non-application-de-la-tva) · [Régime de TVA](#régime-de-tva)
+
 <!-- anchor: user.money.vat.reverse-charge -->
 ### Autoliquidation pour les entreprises de l'UE
 
@@ -8779,6 +8802,7 @@ La TVA de chaque facture devient exigible le jour que fixe la loi de votre pays 
 - Le choix est imprimé sur chaque facture — l'option pour les débits avec la mention légale — et pilote à l'identique la [déclaration de TVA](#préparer-la-déclaration-de-tva), le rapport de TVA et les exports FEC et DATEV. Un espace français qui n'avait jamais choisi suit les encaissements pour les services et les livraisons pour les biens, et son propriétaire en est averti une fois.
 - L'option qui vous concerne est une question fiscale pour votre comptable.
 - Une facture garde la règle qu'elle a imprimée : émise sur les encaissements, elle attend le paiement ; portant l'option pour les débits, elle est exigible dès son émission, quel que soit le choix ultérieur de l'espace.
+- En Italie, si vous versez la TVA à l'encaissement, la facture électronique le dit aussi : le régime RF17 et une TVA exigible plus tard. Elle suit la règle avec laquelle la facture a été émise, comme la mention imprimée.
 
 **Voir aussi:** [Préparer la déclaration de TVA](#préparer-la-déclaration-de-tva) · [Biens et services en France](#biens-et-services-en-france)
 
@@ -8873,6 +8897,7 @@ Quand aucune TVA n'est facturée, la loi exige généralement que le motif soit 
 
 - L'app propose la phrase habituelle. Votre comptable confirme que c'est bien celle qui s'applique à vous.
 - La phrase est imprimée sur chaque facture sans TVA, y compris celles d'une petite entreprise. L'app émet elle-même ces factures.
+- En Italie, les mentions du régime forfaitaire et de la TVA à l'encaissement citent la nouvelle loi à partir du 1er janvier 2027. Un document émis jusqu'au 31 décembre 2026 garde sa mention, aussi sur une copie et sur un avoir établi plus tard.
 
 **Voir aussi:** [Régime de TVA](#régime-de-tva)
 
@@ -9271,6 +9296,7 @@ Vous voulez remettre une facture émise sous sa forme lisible par une machine.
 - Une facture signée avant que vous ayez complété votre identité garde ce avec quoi elle a été émise. Marquez-la comme erronée et émettez-en une de remplacement si cela compte.
 - Le canal que doit utiliser un client dépend de votre pays et du client. Confirmez avec votre comptable.
 - Si la réponse de la plateforme se perd alors que le document a peut-être été envoyé, la facture affiche **résultat inconnu** et **Envoyer** n'est plus proposé. Vérifiez l'enregistrement de la plateforme, puis touchez **Consigner ce qui s'est passé** et indiquez ce que vous avez constaté, pourquoi vous en êtes sûr et ce que vous avez vérifié. Une personne autorisée à émettre des factures peut le faire une fois ; rien n'est envoyé par ce geste.
+- Une facture déjà partie n'est pas réécrite : si vous l'envoyez de nouveau, c'est le fichier parti qui vaut, même si les règles ont changé depuis. Si la plateforme l'a refusée, corrigez l'erreur et envoyez-la de nouveau : un nouveau fichier part, et le fichier refusé est conservé.
 
 **Voir aussi:** [La plateforme de facturation électronique](#la-plateforme-de-facturation-électronique) · [L'écran Facturation](#lécran-facturation)
 

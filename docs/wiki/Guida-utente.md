@@ -8690,6 +8690,29 @@ Dichiara la posizione della Sua organizzazione ai fini dell'IVA. La scelta stabi
 
 **Vedi anche:** [Partita IVA](#partita-iva) · [Numero di registrazione](#numero-di-registrazione)
 
+<!-- anchor: user.money.vat.flat-rate -->
+### Regime forfetario in Italia
+
+**Destinatari:** Proprietario
+
+Un'attività italiana che non addebita l'IVA indica in quale regime forfetario si trova. La risposta stabilisce la dicitura delle sue fatture e il codice del regime nelle sue fatture elettroniche.
+
+**Passaggi**
+
+1. Apra [Identità legale e fatturazione elettronica](https://fdittgen-png.github.io/deskilo/#/legal-identity).
+2. Sotto **Addebita l’IVA?**, scelga una delle due risposte senza IVA.
+3. Sotto **Qual è il Suo regime forfetario?**, lasci **Quello ordinario, o nessuno** oppure scelga **Quello delle associazioni (art. 86 D.Lgs. 117/2017)**.
+4. Tocchi **Salva**.
+
+**Da sapere**
+
+- La domanda appare solo per un'attività in Italia che non addebita l'IVA. Se non sceglie nulla, vale il regime ordinario.
+- L'art. 86 riguarda le organizzazioni di volontariato e le associazioni di promozione sociale iscritte che lo hanno scelto. L'app non lo verifica: lo decida con il Suo consulente.
+- Con l'art. 86 la fattura stampa il riferimento a questo articolo. Una fattura elettronica scritta dall'11 gennaio 2027 riporta il codice RF21; scritta prima di quel giorno riporta RF19, perché fino ad allora il formato non ne conosce un altro.
+- Una fattura conserva il regime con cui è stata emessa, e la sua nota di credito dice lo stesso, qualunque cosa scelga in seguito.
+
+**Vedi anche:** [Motivo del mancato addebito dell'IVA](#motivo-del-mancato-addebito-delliva) · [Regime IVA](#regime-iva)
+
 <!-- anchor: user.money.vat.reverse-charge -->
 ### Inversione contabile per imprese UE
 
@@ -8779,6 +8802,7 @@ L'IVA di ogni fattura diventa esigibile il giorno che fissa la legge del suo Pae
 - La scelta è stampata su ogni fattura e guida allo stesso modo la [dichiarazione IVA](#preparare-la-dichiarazione-iva), il rapporto IVA e le esportazioni FEC e DATEV.
 - Quale opzione si applichi a Lei è una questione fiscale per il Suo commercialista.
 - Una fattura conserva la regola che ha stampato: emessa per cassa, attende il pagamento; con l'opzione per l'emissione è esigibile all'emissione, qualunque cosa lo spazio scelga in seguito.
+- In Italia, se versa l'IVA quando viene pagato, lo dice anche la fattura elettronica: il regime RF17 e un'IVA esigibile più tardi. Segue la regola con cui la fattura è stata emessa, come la frase stampata.
 
 **Vedi anche:** [Preparare la dichiarazione IVA](#preparare-la-dichiarazione-iva) · [Beni e servizi in Francia](#beni-e-servizi-in-francia)
 
@@ -8873,6 +8897,7 @@ Quando non si applica l'IVA, la legge di solito vuole che il motivo sia stampato
 
 - L'app propone la frase consueta. Il Suo commercialista conferma che è quella che si applica a Lei.
 - La frase è stampata su ogni fattura senza IVA, anche su quelle di una piccola impresa. L'app emette direttamente queste fatture.
+- In Italia le diciture del regime forfetario e dell'IVA per cassa citano la nuova legge dal 1° gennaio 2027. Un documento emesso fino al 31 dicembre 2026 conserva la sua dicitura, anche su una copia e su una nota di credito successiva.
 
 **Vedi anche:** [Regime IVA](#regime-iva)
 
@@ -9271,6 +9296,7 @@ Vuole consegnare una fattura emessa nella sua forma leggibile dalle macchine.
 - Una fattura firmata prima che completasse la Sua identità conserva ciò con cui è stata emessa. La segni come errata e ne emetta una sostitutiva se è importante.
 - Quale canale debba usare un cliente dipende dal Suo Paese e dal cliente. Lo confermi con il Suo commercialista.
 - Se la risposta della piattaforma si perde quando il documento potrebbe essere partito, la fattura mostra **esito sconosciuto** e **Invia** non viene più proposto. Verifichi la registrazione della piattaforma, poi tocchi **Registrare cosa è successo** e indichi ciò che ha trovato, perché ne è sicuro e cosa ha verificato. Chi può emettere fatture può farlo una volta; con questo non viene inviato nulla.
+- Una fattura già partita non viene riscritta: se la invia di nuovo, vale il file che è partito, anche se nel frattempo le regole sono cambiate. Se la piattaforma l'ha rifiutata, corregga l'errore e la invii di nuovo: parte un nuovo file e quello rifiutato viene conservato.
 
 **Vedi anche:** [La piattaforma di fatturazione elettronica](#la-piattaforma-di-fatturazione-elettronica) · [La schermata Fatturazione](#la-schermata-fatturazione)
 

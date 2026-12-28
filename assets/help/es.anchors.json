@@ -397,6 +397,7 @@
   "user.money.legal.insurance": "Seguro profesional",
   "user.money.legal.special-mentions": "Menciones particulares",
   "user.money.vat.regime": "Régimen de IVA",
+  "user.money.vat.flat-rate": "Régimen a tanto alzado en Italia",
   "user.money.vat.reverse-charge": "Inversión del sujeto pasivo para empresas de la UE",
   "user.money.vat.vies": "Comprobación del número de IVA (VIES)",
   "user.money.vat.recap": "Declaración recapitulativa (modelo 349)",
