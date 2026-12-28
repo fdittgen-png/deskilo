@@ -4,7 +4,7 @@
 -- (no item key and no category key) reads as no layout; the till's newest open draft, never another
 -- till's; nothing for a member who may not sell. Rolled back.
 begin;
-select plan(12);
+select plan(18);
 
 create or replace function pg_temp.u(n int) returns uuid language sql immutable as $f$
   select format('00000000-0000-4000-8000-%s', lpad(n::text, 12, '0'))::uuid
@@ -125,7 +125,28 @@ select is(pg_temp.cat(2, current_setting('t.b')::uuid)::jsonb -> 'layout', 'null
 select is((select array_agg(x ->> 'name' order by x ->> 'name') from jsonb_array_elements(pg_temp.cat(2, current_setting('t.c')::uuid)::jsonb -> 'items') x),
   array['Bread', 'Croissant'], 'till C, whose layout sells nothing, reads the sellable items as a till without a layout');
 select is(pg_temp.cat(2, current_setting('t.c')::uuid)::jsonb -> 'layout', 'null'::jsonb, 'and no layout');
-select ok(pg_temp.cat(2, current_setting('t.d')::uuid)::jsonb -> 'layout' ? 'pages', 'a layout with a category key is kept');
+select is(pg_temp.cat(2, current_setting('t.d')::uuid)::jsonb -> 'layout', 'null'::jsonb, 'a layout whose category key opens no item is no layout for the board');
+select is((select array_agg(x ->> 'name' order by x ->> 'name') from jsonb_array_elements(pg_temp.cat(2, current_setting('t.d')::uuid)::jsonb -> 'items') x),
+  array['Bread', 'Croissant'], 'and the keys made from the items stand');
+-- till D's start page opens a page with the item [p_item] at the size [p_size]; the start page is laid out for the tablet
+create or replace function pg_temp.opens(p_size text, p_item int) returns boolean language plpgsql as $f$
+begin
+  update public.till_layouts set layout = jsonb_build_object('pages', jsonb_build_array(
+    jsonb_build_object('grids', jsonb_build_object('tablet', jsonb_build_object('cells', jsonb_build_array(
+      jsonb_build_object('kind', 'category_key', 'row', 0, 'col', 0, 'params', jsonb_build_object('page', 1, 'label', 'Drinks')))))),
+    jsonb_build_object('grids', jsonb_build_object('tablet', jsonb_build_object('cells', '[]'::jsonb)) || jsonb_build_object(p_size, jsonb_build_object('cells', jsonb_build_array(
+      jsonb_build_object('kind', 'item_key', 'row', 0, 'col', 0, 'params', jsonb_build_object('item_id', pg_temp.u(p_item)))))))))
+   where till_id = current_setting('t.d')::uuid;
+  return pg_temp.cat(2, current_setting('t.d')::uuid)::jsonb -> 'layout' ? 'pages';
+end
+$f$;
+select ok(pg_temp.opens('tablet', 901), 'a category key that opens a page with an item keeps the layout');
+select ok(not pg_temp.opens('desk', 901), 'an item on a grid the board does not show does not count');
+select ok(not pg_temp.opens('tablet', 903), 'nor does an item off sale');
+insert into public.item_variants (workspace_id, item_id, canonical) values (pg_temp.u(101), pg_temp.u(901), 'size:m');
+select ok(not pg_temp.opens('tablet', 901), 'nor one with sizes');
+select is((select array_agg(x ->> 'name' order by x ->> 'name') from jsonb_array_elements(pg_temp.cat(2, current_setting('t.b')::uuid)::jsonb -> 'items') x),
+  array['Croissant'], 'an item with sizes is not handed to a board');
 select is(left(pg_temp.cat(2, pg_temp.u(999)), 9), 'ERR DKL02', 'a till that is not the business''s reads nothing');
 select is(left(pg_temp.cat(4, current_setting('t.a')::uuid), 9), 'ERR DKN01', 'nor does someone of another business');
 
