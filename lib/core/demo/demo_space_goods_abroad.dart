@@ -8,11 +8,15 @@ import 'data/money/standalone/demo_goods_abroad.dart';
 import 'demo_fixture.dart';
 import 'demo_spaces.dart';
 
-/// What the space [key] of [fixture] says of goods abroad, reading its customers and the profiles of its people.
+/// What the space [key] of [fixture] says of goods abroad.
 DemoGoodsAbroad demoGoodsAbroadOf(DemoFixture fixture, DemoSpaceKey key) =>
-    fixture.space(key).money.standaloneInvoiceCommands.abroad
-      ..customers = (() => fixture.stores.at(key).billingCustomers)
-      ..profiles = (() => fixture.profiles);
+    fixture.space(key).money.standaloneInvoiceCommands.abroad;
+
+/// Has [abroad] read the customers of the space [key] of [fixture] and the profiles of its people. It is wired with the space
+/// itself, so an invoice is asked about its goods whatever page was opened before.
+void demoGoodsAbroadReads(DemoFixture fixture, DemoSpaceKey key, DemoGoodsAbroad abroad) => abroad
+  ..customers ??= (() => fixture.stores.at(key).billingCustomers)
+  ..profiles ??= (() => fixture.profiles);
 
 /// Has the [quotes] and [orders] of the space [key] ask about their goods, and an invoice ask about the document it is made
 /// from.

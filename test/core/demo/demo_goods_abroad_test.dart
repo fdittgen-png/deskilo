@@ -9,9 +9,13 @@ import 'package:deskilo/core/demo/demo_space_orders.dart';
 import 'package:deskilo/core/demo/demo_spaces.dart';
 import 'package:deskilo/features/money/domain/billing_customer.dart';
 import 'package:deskilo/features/money/domain/customer_order.dart';
+import 'package:deskilo/features/money/domain/customer_quote.dart';
+import 'package:deskilo/features/money/domain/standalone_invoice.dart';
 import 'package:deskilo/features/money/presentation/screens/customer_order_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+
+import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
 import '../../helpers/country_lookup.dart';
 import '../../helpers/pump_app.dart';
@@ -59,6 +63,21 @@ class _Bench {
     addTearDown(() => tester.binding.setSurfaceSize(null));
     await pumpApp(tester, CustomerOrderScreen(orderId: orderId), overrides: demoOverrides(fixture));
     await tester.pumpAndSettle();
+  }
+
+  /// The free invoice of goods for the customer, saved as a draft in a Demo where nothing else was opened.
+  Future<({StandaloneInvoiceCommands commands, StandaloneSaved saved})> freeInvoice() async {
+    final commands = fixture.space(DemoSpaceKey.home).money.standaloneInvoiceCommands;
+    final saved = await commands.saveDraft(
+      workspaceId: _ws,
+      draft: StandaloneDraft(
+        subjectMemberId: _customer,
+        serviceDate: fixture.seededAt,
+        dueOn: fixture.seededAt.add(const Duration(days: 30)),
+        lines: const [_mugs],
+      ),
+    );
+    return (commands: commands, saved: saved);
   }
 
   Future<OrderConfirmed> confirm(OrderSaved o) =>
@@ -132,6 +151,47 @@ void main() {
   testWidgets('goods for a customer abroad are refused as on the server', (tester) async {
     final bench = _Bench(country: 'DE');
     await expectLater(bench.confirm(await bench.order()), _refuses('line_1_goods_cross_border'));
+  });
+
+  for (final (country, fact) in const [('', 'goods_customer_country'), ('DE', 'line_1_goods_cross_border')]) {
+    test('a free invoice of goods asks about its customer in "$country" whatever was opened before', () async {
+      final (:commands, :saved) = await _Bench(country: country).freeInvoice();
+      final preview = await commands.preview(workspaceId: _ws, draftId: saved.draftId, revision: saved.revision);
+      expect(preview.missing, contains(fact));
+      await expectLater(
+        commands.issue(workspaceId: _ws, draftId: saved.draftId, revision: saved.revision, requestId: 'free'),
+        throwsA(isA<PostgrestException>().having((e) => '${e.details}', 'details', contains(fact))),
+      );
+    });
+  }
+
+  test('what was said on a quote holds for its order', () async {
+    final bench = _Bench();
+    final orders = bench.orders, quotes = bench.fixture.stores.home.customerQuotes;
+    final saved = await quotes.saveDraft(
+      _ws,
+      input: QuoteDraftInput(
+        subjectId: _Bench._customer,
+        lines: const [_mugs],
+        header: QuoteHeader(
+          handover: DocumentHandover.of(const {'delivery_mode': 'delivered', 'addresses': {'delivery': {'address_id': 'a-berlin'}}}),
+        ),
+      ),
+    );
+    Future<void> send() => quotes.send(_ws, saved.quoteId, revision: saved.revision, version: saved.version);
+    await expectLater(send(), throwsA(isA<QuoteRefusal>().having((r) => r.missing, 'missing', contains('line_1_goods_home_vat'))));
+    await demoGoodsAbroadOf(bench.fixture, DemoSpaceKey.home).sayHomeVat(
+      (workspaceId: _ws, subjectId: _Bench._customer, isOrder: false, id: saved.quoteId),
+      from: 'FR', to: 'DE', sender: GoodsSender.business, reason: 'Said on the quote',
+    );
+    await send();
+    await quotes.recordDecision(_ws, saved.quoteId, QuoteDecisionInput(
+      accepted: true, revision: saved.revision, decidedOn: DateUtils.dateOnly(bench.fixture.seededAt), source: 'verbal',
+    ));
+    final order = await orders.orderById(_ws, (await orders.fromQuote(_ws, saved.quoteId)).orderId);
+    expect(order.revisions.last.goodsAbroad!.said.single.reason, 'Said on the quote');
+    await orders.confirm(_ws, order.id, revision: order.revisions.last.revision, version: order.revisions.last.draftVersion);
+    expect((await orders.orderById(_ws, order.id)).status, OrderStatus.confirmed);
   });
 
   test('no quote and no order the Demo starts with is stopped', () async {
