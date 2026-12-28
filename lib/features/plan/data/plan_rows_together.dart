@@ -32,22 +32,16 @@ class PlanRowsTogether {
     return _asked.putIfAbsent(levelId, Completer.new).future;
   }
 
-  /// Reads the floors that were asked for and gives each its own rows, or the error of the read to all of them.
-  Future<void> _send() async {
+  /// Reads the floors that were asked for. Each caller gets the rows of its own floor, or the error of the read they share.
+  void _send() {
     final asked = _asked;
     _asked = {};
     final ids = asked.keys.toList();
     for (var from = 0; from < ids.length; from += _most) {
       final some = ids.skip(from).take(_most).toList();
-      try {
-        final rows = await _read(some);
-        for (final id in some) {
-          asked[id]!.complete(rows[id]);
-        }
-      } catch (error, stack) {
-        for (final id in some) {
-          asked[id]!.completeError(error, stack);
-        }
+      final plans = _read(some);
+      for (final id in some) {
+        asked[id]!.complete(plans.then((plan) => plan[id]!));
       }
     }
   }
@@ -60,16 +54,31 @@ class PlanRowsTogether {
     // Future.wait, not a record's `.wait`: a failure keeps its own type, which the cache reads to tell a refusal from a
     // missing connection, and a second failure among the reads in flight stays handled.
     final [offices, desks, seats, images] = await Future.wait([
-      _rows(ServerTable.offices, '*', 'level_id', ids),
-      // A desk carries no floor: its room, embedded for the filter only, says it. A seat reaches it through its desk.
-      _rows(ServerTable.desks, '*, ${ServerTable.offices}!inner(level_id)', '${ServerTable.offices}.level_id', ids),
-      _rows(
-        ServerTable.seats,
-        '*, ${ServerTable.desks}!inner(${ServerTable.offices}!inner(level_id))',
-        '${ServerTable.desks}.${ServerTable.offices}.level_id',
-        ids,
+      fetchAllPages(
+        table: ServerTable.offices,
+        build: () => _client.from(ServerTable.offices).select().inFilter('level_id', ids).order('id', ascending: true),
       ),
-      _rows(ServerTable.planImages, '*', 'level_id', ids),
+      // A desk carries no floor: its room, embedded for the filter only, says it. A seat reaches it through its desk.
+      fetchAllPages(
+        table: ServerTable.desks,
+        build: () => _client
+            .from(ServerTable.desks)
+            .select('*, ${ServerTable.offices}!inner(level_id)')
+            .inFilter('${ServerTable.offices}.level_id', ids)
+            .order('id', ascending: true),
+      ),
+      fetchAllPages(
+        table: ServerTable.seats,
+        build: () => _client
+            .from(ServerTable.seats)
+            .select('*, ${ServerTable.desks}!inner(${ServerTable.offices}!inner(level_id))')
+            .inFilter('${ServerTable.desks}.${ServerTable.offices}.level_id', ids)
+            .order('id', ascending: true),
+      ),
+      fetchAllPages(
+        table: ServerTable.planImages,
+        build: () => _client.from(ServerTable.planImages).select().inFilter('level_id', ids).order('id', ascending: true),
+      ),
     ]);
     final plans = <String, PlanRows>{
       for (final id in ids) id: {'offices': [], 'desks': [], 'seats': [], 'images': []},
@@ -93,13 +102,4 @@ class PlanRowsTogether {
 
   /// The floor an embedded [room] stands on.
   Object? _floorOf(Object? room) => room is Map ? room['level_id'] : null;
-
-  /// Every row of [table] whose [floor] column names one of [ids], also past the server's limit for one answer.
-  Future<List<Map<String, dynamic>>> _rows(String table, String columns, String floor, List<String> ids) => fetchAllPages(
-    table: table,
-    build: () {
-      final all = _client.from(table).select(columns);
-      return (ids.length == 1 ? all.eq(floor, ids.single) : all.inFilter(floor, ids)).order('id', ascending: true);
-    },
-  );
 }
