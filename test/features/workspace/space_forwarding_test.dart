@@ -112,6 +112,18 @@ void main() {
     expect(find.byKey(const ValueKey('whatsapp-asked')), findsNothing);
   });
 
+  testWidgets('the newest message of a business conversation goes along to WhatsApp', (tester) async {
+    await pumpSpaceThread(tester,
+        kind: ConversationKind.direct,
+        notes: [note('n1'), note('n2', minute: 5), note('n3', minute: 9)],
+        whatsapp: const WhatsappHandover(WhatsappState.ready, number: '+33612345678'));
+    await tester.tap(find.byKey(const ValueKey('whatsapp-handover')));
+    await tester.pumpAndSettle();
+    final sheet = find.byKey(const ValueKey('whatsapp-handover-sheet'));
+    expect(find.descendant(of: sheet, matching: find.textContaining('body of n3')), findsOneWidget);
+    expect(find.descendant(of: sheet, matching: find.textContaining('body of n1')), findsNothing);
+  });
+
   testWidgets('a business that forwards nothing quotes nothing to WhatsApp', (tester) async {
     await pumpSpaceThread(tester,
         kind: ConversationKind.direct,
