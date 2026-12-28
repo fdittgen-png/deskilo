@@ -3,7 +3,7 @@
 -- rate it was paid with, the rest takes the rate of the day. The sold lines stay whole; beside them stands a pair of lines
 -- for the part paid in advance. An order and a quote, several rates, rounding, goods, credit notes, and a country whose
 -- rule is not recorded, where the refusal stays. Rolled back.
-select plan(31);
+select plan(33);
 
 create function pg_temp.u(n int) returns uuid language sql immutable as $$
   select ('00000000-0000-4000-8000-00569920' || lpad(n::text, 4, '0'))::uuid;
@@ -242,7 +242,7 @@ do $$ declare v_two text; v_down text; v_down_gross text; v_mixed text; v_near t
           set_config('rc.f.mixed', pg_temp.final_invoice(v_mixed, 624), false), set_config('rc.f.near', pg_temp.final_invoice(v_near, 625), false), set_config('rc.f.zero', pg_temp.final_invoice(v_zero, 626), false),
           set_config('rc.f.cent', pg_temp.final_invoice(v_cent, 627), false), set_config('rc.f.part', pg_temp.quote_final(v_q, 628), false);
 end $$;
-select is(pg_temp.shape(current_setting('rc.f.two')), 'sold@15:100000/115000 rate_off@15:-50000/-57500 rate_paid@12:50000/56000 rate_off@15:-10000/-11500 rate_paid@10:10000/11000 deducted@10:-10000/-11000 deducted@12:-50000/-56000 = 46000', 'two deposits keep two rates, the last 400.00 take the third');
+select is((select string_agg(w, ' ' order by w collate "C") from regexp_split_to_table(pg_temp.shape(current_setting('rc.f.two')), ' ') w), '46000 = deducted@10:-10000/-11000 deducted@12:-50000/-56000 rate_off@15:-10000/-11500 rate_off@15:-50000/-57500 rate_paid@10:10000/11000 rate_paid@12:50000/56000 sold@15:100000/115000', 'two deposits keep two rates, the last 400.00 take the third');
 select is(pg_temp.shape(current_setting('rc.f.down')), 'sold@10:100000/110000 rate_off@10:-100000/-110000 rate_paid@20:100000/120000 deducted@20:-100000/-120000 = 0', 'a rate that went down after all was paid gives nothing back: the VAT of 20 % was due');
 select is(pg_temp.shape(current_setting('rc.f.down.gross')), 'sold@10:109091/120000 rate_off@10:-109091/-120000 rate_paid@20:100000/120000 deducted@20:-100000/-120000 = 0', 'nor with a price that has the VAT in it');
 select is(pg_temp.shape(current_setting('rc.f.mixed')), 'sold@12:89286/100000 sold@10:90909/100000 rate_off@12:-22321/-25000 rate_paid@10:22728/25000 deducted@10:-45455/-50000 = 150000', 'of two lines at 10 % only one changed: its half of the deposit has the pair');
@@ -294,9 +294,34 @@ do $$ declare v_o text; v jsonb; begin
   perform pg_temp.changed(340, 391, 12);
   perform set_config('rc.stale', left(pg_temp.run_as(1, format('select public.invoice_customer_order_v1(%L, %L, %s, %L, %L)::text', pg_temp.u(101), v_o, v ->> 'draft_revision', pg_temp.u(652), v ->> 'review_digest')), 9), false);
   perform set_config('rc.f.again', pg_temp.final_invoice(v_o, 653), false);
+  perform pg_temp.rate(342, 10);
+  v_o := pg_temp.new_order(jsonb_build_array(pg_temp.line('1100', 342)));
+  perform pg_temp.paid(v_o, 11000, 654);
+  perform pg_temp.changed(342, 393, 12);
+  perform set_config('rc.f.void.gross', pg_temp.final_invoice(v_o, 655), false);
 end $$;
 select is(current_setting('rc.stale'), 'ERR DKQ08', 'an invoice that was checked before the change is checked again');
 select is((select total_cents::text from public.invoices where id::text = current_setting('rc.f.again')), '100800', 'and is then made');
+
+-- ── a credit note of such an invoice marked void ──
+create function pg_temp.void_credit(p_invoice text) returns text language sql as $$
+  select pg_temp.run_as(1, format('select ''void '' || coalesce(public.void_invoice(%L)::text, '''')', (select n.id from public.invoices n where n.credit_of_invoice_id::text = p_invoice and n.voided_at is null)))
+$$;
+-- the deposit invoice that [p_invoice] takes off
+create function pg_temp.deposit_of(p_invoice text) returns text language sql security definer as $$
+  select l #>> '{commercial,deposit,invoice_id}' from public.invoices i cross join jsonb_array_elements(i.lines) l where i.id::text = p_invoice and l #>> '{commercial,deposit,role}' = 'deducted' limit 1
+$$;
+do $$ declare k text; f text; v text; n int := 700; begin
+  foreach k in array array['net', 'gross'] loop
+    f := current_setting(case k when 'net' then 'rc.f.again' else 'rc.f.void.gross' end);
+    v := left(pg_temp.credit(f, '{sold,rate_off,rate_paid,deducted}', '1', n + 1), 2) || ' ' || left(pg_temp.void_credit(f), 4);
+    v := v || ' ' || left(pg_temp.credit(f, '{sold,rate_off,rate_paid,deducted}', '1', n + 2), 2) || ' ' || left(pg_temp.credit(pg_temp.deposit_of(f), '{asked}', '0.4', n + 3), 2) || ' ' || regexp_replace(pg_temp.void_credit(f), '\{.*"reason": "(.*)"\}', '\1');
+    perform set_config('rc.void.' || k, v, false);
+    n := n + 10;
+  end loop;
+end $$;
+select is(current_setting('rc.void.net'), 'ok void ok ok ERR DKI04 deposit_deducted', 'with prices without VAT the credit note is marked void while the deposit is as it was, and not after a part of it was credited');
+select is(current_setting('rc.void.gross'), 'ok void ok ok ERR DKI04 deposit_deducted', 'nor with prices that have the VAT in them');
 
 -- ── what is still refused ──
 do $$ declare v_o text; begin

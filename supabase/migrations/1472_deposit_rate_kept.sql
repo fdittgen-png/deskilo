@@ -274,6 +274,11 @@ returns boolean language sql immutable set search_path = public as $fn$
                       or coalesce(p_line #>> '{commercial,charge,with}' = 'goods', false) end, false)
 $fn$;
 
+-- What is left of a deposit is compared with the line that takes it off alone: the pair names the deposit too, and with a price
+-- without VAT its two lines do not cancel out, so the credit note could no longer be marked void.
+select pg_temp.patch('public.credit_note_kept_by(public.invoices)', $a$            where l #>> '{commercial,deposit,invoice_id}' = v_deposit.id::text) then$a$,
+  $a$            where l #>> '{commercial,deposit,invoice_id}' = v_deposit.id::text and l #>> '{commercial,deposit,role}' = 'deducted') then$a$);
+
 -- Whether a credit note of an invoice that takes a deposit off lacks a line of the deposit: what is left of a rate would fall
 -- below zero, or the lines of one deposit would come back in part. Where a deposit kept its rate its pair and its deduction are
 -- one statement: one without the other would leave the part paid in advance twice, or nowhere.
