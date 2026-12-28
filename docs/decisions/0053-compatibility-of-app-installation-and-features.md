@@ -136,9 +136,36 @@ release tag's source by `tool/consumer_contract.dart` into
 `contracts/consumer/releases/<tag>.json`, and checked against the schema
 after all migrations by `scripts/consumer_contract_check.sh` in the
 database job. A call that reads a missing function as an answer
-(`isMissingFunction`) is listed as optional. This proves structure, not
-behaviour: a function that keeps its signature and changes its meaning is
-still the review's to catch (rules 2 and 3).
+(`isMissingFunction`) is listed as optional.
+
+The contract also names what the app reads out of each answer: per function
+its readers and the paths they read (`available`, `sends[].id`), followed
+from the call to the reader in the source of the tag. The check looks for the
+last name of each path in the text of the function and of the public functions
+it calls, comments left out, in what they declare to give and in the columns
+of the rows they turn into objects. A name found nowhere fails with the
+release, the function, the path and the reader. A difference that is meant has
+its line with a reason in `contracts/consumer/answers_meant.json`.
+
+What that proves is limited, and the check says how far it went for each
+release:
+
+- a name that is still somewhere in the text counts as given. A name that moved
+  into another object, a value of another kind and a value that became empty
+  are not seen; they stay the review's to catch (rules 2 and 3);
+- the names the server of the release itself did not give are not judged. A
+  reader that serves several answers asks each of them for everything; these
+  names stand under `not_given` in the contract;
+- an answer whose reader the syntax does not show is not judged. For this tree
+  these functions stand in `contracts/consumer/answers_not_followed.json`,
+  which only gets shorter; a release carries its own list;
+- a contract written before the answers were read is named as "answers not
+  known".
+
+A contract is written in three steps: `tool/consumer_contract.dart --root TREE
+--source TAG --write FILE` on the tree of the tag, `consumer_contract_check.sh
+DB --not-given FILE` on a database with the migrations of that tag, and the
+first command again with `--not-given` and those lines.
 
 ### 5. Everything that has a version of its own
 Measured in the code on master `55fc2cd68`; each row's *field* is the wire

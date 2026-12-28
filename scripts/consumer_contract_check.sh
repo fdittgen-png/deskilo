@@ -45,7 +45,6 @@ check_answers() {
   {
     echo 'create temp table cc_release (name text, contract jsonb);'
     echo 'create temp table cc_meant (line jsonb);'
-    echo 'create temp table cc_planted (name text, of text, was text, becomes text, tail text);'
     cat "$tmp/planted.sql"
     for f in "$tmp/planted_meant.json" "$meant"; do
       printf 'insert into cc_meant select jsonb_array_elements($cc$'; cat "$f"; printf '$cc$::jsonb);\n'
@@ -66,7 +65,7 @@ last_definer() { # $1 = object name: the last migration that creates it
 
 # Copies of invoice_email_state_v1 that exist only as a text, each read by the name "available".
 cat > "$tmp/planted.sql" <<'EOF'
-insert into cc_planted values
+create temp table cc_planted (name, of, was, becomes, tail) as values
   ('planted_renamed', 'invoice_email_state_v1', 'available', 'available_now', ''),
   ('planted_comment', 'invoice_email_state_v1', 'available', 'available_now', E'\n-- ''available''\n/* ''available'' */'),
   ('planted_meant', 'invoice_email_state_v1', 'available', 'available_now', ''),
