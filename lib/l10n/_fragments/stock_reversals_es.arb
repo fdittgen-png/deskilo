@@ -46,7 +46,6 @@
   "stockReversalAgainMissing": "Indique qué ocurre con estos artículos.",
   "stockReversalAgainWhole": "El pedido nombra las piezas de esta línea: solo se puede enviar de nuevo la línea entera, no una parte.",
   "stockReversalAgainEntryYes": "Se envían de nuevo",
-  "stockReversalAgainEntryNo": "El asunto queda cerrado",
   "stockReversalAgainClosed": "Ya no se entrega nada en este pedido: su resto está cerrado o se anuló. Elija «El asunto queda cerrado».",
   "stockReversalAgainNoDelivery": "Estos artículos no salieron con una entrega de un pedido, así que no se pueden enviar de nuevo. Elija «El asunto queda cerrado».",
   "stockReversalAgainNotCorrected": "El pedido de estos artículos está cerrado o anulado: esta devolución ya no se puede corregir.",

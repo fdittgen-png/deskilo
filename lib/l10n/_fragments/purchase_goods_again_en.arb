@@ -4,7 +4,8 @@
     "description": "A line of a purchase order, below the rejected quantity: how much of it the supplier sends again. {quantity} has its unit: 3 pieces.",
     "placeholders": {
       "quantity": {
-        "type": "String"
+        "type": "String",
+        "description": "the quantity with its unit, arrives formatted"
       }
     }
   },
@@ -29,10 +30,6 @@
   "@purchaseGoodsAgainYesHint": {
     "description": "Below the first answer."
   },
-  "purchaseGoodsAgainNo": "The matter is closed",
-  "@purchaseGoodsAgainNo": {
-    "description": "Second answer to what happens with rejected goods."
-  },
   "purchaseGoodsAgainNoHint": "They are not open on the order. If they were billed, the supplier owes you a credit note.",
   "@purchaseGoodsAgainNoHint": {
     "description": "Below the second answer."
@@ -54,7 +51,8 @@
     "description": "On a purchase order: rejected goods that do not come again. {quantity} has its unit: 3 pieces.",
     "placeholders": {
       "quantity": {
-        "type": "String"
+        "type": "String",
+        "description": "the quantity with its unit, arrives formatted"
       },
       "item": {
         "type": "String"
@@ -66,7 +64,8 @@
     "description": "On a purchase order: rejected goods that come again. {quantity} has its unit: 3 pieces.",
     "placeholders": {
       "quantity": {
-        "type": "String"
+        "type": "String",
+        "description": "the quantity with its unit, arrives formatted"
       },
       "item": {
         "type": "String"
@@ -82,7 +81,8 @@
     "description": "The question before rejected goods are closed. {quantity} has its unit: 3 pieces.",
     "placeholders": {
       "quantity": {
-        "type": "String"
+        "type": "String",
+        "description": "the quantity with its unit, arrives formatted"
       },
       "item": {
         "type": "String"

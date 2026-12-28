@@ -47749,9 +47749,6 @@ class AppLocalizationsFr extends AppLocalizations {
       'Veuillez indiquer ce que deviennent les marchandises refusées.';
 
   @override
-  String get purchaseGoodsAgainNo => 'L\'affaire est close';
-
-  @override
   String get purchaseGoodsAgainNoHint =>
       'Elles ne sont pas ouvertes sur la commande. Si elles ont été facturées, le fournisseur vous doit un avoir.';
 
@@ -69223,9 +69220,6 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get stockReversalAgainClosed =>
       'Plus rien n\'est livré sur cette commande : son reste est clos, ou elle a été annulée. Choisissez « L\'affaire est close ».';
-
-  @override
-  String get stockReversalAgainEntryNo => 'L\'affaire est close';
 
   @override
   String get stockReversalAgainEntryYes => 'Livrées de nouveau';

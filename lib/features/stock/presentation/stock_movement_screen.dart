@@ -184,7 +184,7 @@ class _Reversals extends ConsumerWidget {
                   title: Text(l10n.stockReversalEntry(_kindText(l10n, r.kind), appFormatOf(context).shownQuantity(r.quantity), stockUnitWord(l10n, movement.unit))),
                   subtitle: switch (r.again) {
                     true => Text(l10n.stockReversalAgainEntryYes),
-                    false => Text(l10n.stockReversalAgainEntryNo),
+                    false => Text(l10n.stockReversalAgainNo),
                     null => null,
                   },
                 ),

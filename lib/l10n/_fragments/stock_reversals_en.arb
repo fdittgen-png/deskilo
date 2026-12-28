@@ -256,10 +256,6 @@
   "@stockReversalAgainEntryYes": {
     "description": "The form in which goods a customer returned are taken back: what was answered, beside a return in the list of returns."
   },
-  "stockReversalAgainEntryNo": "The matter is closed",
-  "@stockReversalAgainEntryNo": {
-    "description": "The form in which goods a customer returned are taken back: what was answered, beside a return in the list of returns."
-  },
   "stockReversalAgainClosed": "Nothing more is delivered on this order: its rest is closed, or it was cancelled. Choose “The matter is closed”.",
   "@stockReversalAgainClosed": {
     "description": "The form in which goods a customer returned are taken back: refused, because the order was closed or cancelled meanwhile."

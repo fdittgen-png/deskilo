@@ -47625,9 +47625,6 @@ class AppLocalizationsIt extends AppLocalizations {
       'Indichi che cosa succede alla merce rifiutata.';
 
   @override
-  String get purchaseGoodsAgainNo => 'La questione è chiusa';
-
-  @override
   String get purchaseGoodsAgainNoHint =>
       'Non è aperta nell\'ordine. Se è stata fatturata, il fornitore Le deve una nota di credito.';
 
@@ -69006,9 +69003,6 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get stockReversalAgainClosed =>
       'Su questo ordine non si consegna più nulla: il resto è chiuso oppure è stato annullato. Scelga «La questione è chiusa».';
-
-  @override
-  String get stockReversalAgainEntryNo => 'La questione è chiusa';
 
   @override
   String get stockReversalAgainEntryYes => 'Inviata di nuovo';

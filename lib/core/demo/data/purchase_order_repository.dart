@@ -518,7 +518,10 @@ class FakePurchaseOrderRepository implements PurchaseOrderRepository {
       throw _refused('no more comes again than was refused', DkCode.dkx12);
     }
     if (line.receivedQuantity + line.rejectedQuantity - quantity > line.ordered) {
-      throw demoRefused(DkCode.dkx12, 'others already arrived in their place', {'line_no': lineNo, 'problem': 'came_again'});
+      throw demoRefused(DkCode.dkx12, 'others already arrived in their place', {
+        'line_no': lineNo,
+        'problem': 'came_again',
+      });
     }
     final lines = [for (final l in o.lines) if (l.lineNo == lineNo) _lineWith(l, replaced: quantity) else l];
     return _requests[requestId] = orders[i] = _with(o, lines: lines, state: _arrivalOf(lines));
@@ -677,7 +680,10 @@ class FakePurchaseOrderRepository implements PurchaseOrderRepository {
           l,
           arrived: draft.quantities[l.lineNo],
           rejected: draft.rejected[l.lineNo]?.quantity,
-          replaced: (draft.rejected[l.lineNo]?.again ?? false) ? l.replacedQuantity + draft.rejected[l.lineNo]!.quantity : null,
+          replaced: switch (draft.rejected[l.lineNo]) {
+            ReceiptRejection(again: true, :final quantity) => l.replacedQuantity + quantity,
+            _ => null,
+          },
         ),
     ];
     receipts.add(

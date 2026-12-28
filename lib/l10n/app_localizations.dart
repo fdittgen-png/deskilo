@@ -72297,12 +72297,6 @@ abstract class AppLocalizations {
   /// **'Please say what happens with the rejected goods.'**
   String get purchaseGoodsAgainMissing;
 
-  /// Second answer to what happens with rejected goods.
-  ///
-  /// In en, this message translates to:
-  /// **'The matter is closed'**
-  String get purchaseGoodsAgainNo;
-
   /// Below the second answer.
   ///
   /// In en, this message translates to:
@@ -104595,12 +104589,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Nothing more is delivered on this order: its rest is closed, or it was cancelled. Choose “The matter is closed”.'**
   String get stockReversalAgainClosed;
-
-  /// The form in which goods a customer returned are taken back: what was answered, beside a return in the list of returns.
-  ///
-  /// In en, this message translates to:
-  /// **'The matter is closed'**
-  String get stockReversalAgainEntryNo;
 
   /// The form in which goods a customer returned are taken back: what was answered, beside a return in the list of returns.
   ///

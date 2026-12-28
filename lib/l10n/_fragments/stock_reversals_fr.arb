@@ -46,7 +46,6 @@
   "stockReversalAgainMissing": "Veuillez indiquer ce que deviennent ces marchandises.",
   "stockReversalAgainWhole": "La commande nomme les pièces de cette ligne : seule la ligne entière peut être livrée de nouveau, pas une partie.",
   "stockReversalAgainEntryYes": "Livrées de nouveau",
-  "stockReversalAgainEntryNo": "L'affaire est close",
   "stockReversalAgainClosed": "Plus rien n'est livré sur cette commande : son reste est clos, ou elle a été annulée. Choisissez « L'affaire est close ».",
   "stockReversalAgainNoDelivery": "Ces marchandises ne sont pas parties avec une livraison d'une commande et ne peuvent donc pas être livrées de nouveau. Choisissez « L'affaire est close ».",
   "stockReversalAgainNotCorrected": "La commande de ces marchandises est close ou annulée : ce retour ne peut plus être corrigé.",

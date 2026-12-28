@@ -46,7 +46,6 @@
   "stockReversalAgainMissing": "Bitte geben Sie an, was mit dieser Ware geschieht.",
   "stockReversalAgainWhole": "Die Bestellung nennt die Stücke dieser Zeile: Nur die ganze Zeile kann noch einmal geliefert werden, nicht ein Teil davon.",
   "stockReversalAgainEntryYes": "Wird noch einmal geliefert",
-  "stockReversalAgainEntryNo": "Die Sache ist abgeschlossen",
   "stockReversalAgainClosed": "Zu dieser Bestellung wird nichts mehr geliefert: Ihr Rest ist geschlossen, oder sie wurde storniert. Wählen Sie „Die Sache ist abgeschlossen“.",
   "stockReversalAgainNoDelivery": "Diese Ware ging nicht mit einer Lieferung zu einer Bestellung hinaus und kann deshalb nicht noch einmal geliefert werden. Wählen Sie „Die Sache ist abgeschlossen“.",
   "stockReversalAgainNotCorrected": "Die Bestellung zu dieser Ware ist geschlossen oder storniert. Diese Rückgabe kann deshalb nicht mehr korrigiert werden.",

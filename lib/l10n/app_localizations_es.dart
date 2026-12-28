@@ -47530,9 +47530,6 @@ class AppLocalizationsEs extends AppLocalizations {
       'Indique qué ocurre con los artículos rechazados.';
 
   @override
-  String get purchaseGoodsAgainNo => 'El asunto queda cerrado';
-
-  @override
   String get purchaseGoodsAgainNoHint =>
       'No quedan abiertos en el pedido. Si se facturaron, el proveedor le debe una factura rectificativa.';
 
@@ -68904,9 +68901,6 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get stockReversalAgainClosed =>
       'Ya no se entrega nada en este pedido: su resto está cerrado o se anuló. Elija «El asunto queda cerrado».';
-
-  @override
-  String get stockReversalAgainEntryNo => 'El asunto queda cerrado';
 
   @override
   String get stockReversalAgainEntryYes => 'Se envían de nuevo';

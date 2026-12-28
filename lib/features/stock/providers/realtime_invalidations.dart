@@ -7,7 +7,7 @@ import '../../../core/realtime/invalidation_registry.dart';
 import '../application/stock_opening_read.dart';
 import 'item_composition_providers.dart';
 import 'stock_item_providers.dart';
-import 'stock_providers.dart' show stockItemsProvider, stockLedgerReads, stockReversibleProvider, stockRegistryWalkProvider, stockReplenishmentProvider;
+import 'stock_providers.dart' show stockItemsProvider, stockLedgerReads, stockRegistryWalkProvider, stockReplenishmentProvider, stockReversibleProvider;
 
 /// The reads of the stock feature that show each table.
 final stockInvalidations = [

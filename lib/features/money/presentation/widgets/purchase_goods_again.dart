@@ -17,8 +17,8 @@ import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/guarded.dart';
 import '../../../../core/trace/order_rest_refusal.dart';
 import '../../../../core/ui/form_choice_controls.dart';
-import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/help_row.dart';
+import '../../../../core/ui/open_modal.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../application/purchase_goods_again.dart';
 import '../../application/purchase_order_commands.dart';
@@ -29,7 +29,7 @@ import '../orders/close_rest_sheet.dart' show restRefusalWords;
 import 'purchase_labels.dart';
 
 /// The words for a refusal of what a buyer said of refused goods of [supplier]; null when the general words fit.
-String? purchaseGoodsAgainRefusalText(AppLocalizations l10n, Object error, String supplier) =>
+String? _refusalText(AppLocalizations l10n, Object error, String supplier) =>
     switch (PurchaseGoodsAgainRefusal.of(error)) {
       PurchaseGoodsAgainRefusal.linked => l10n.purchaseGoodsAgainLinked(supplier),
       PurchaseGoodsAgainRefusal.cameAgain => l10n.purchaseGoodsAgainCame,
@@ -102,7 +102,7 @@ class PurchaseGoodsAgainQuestion extends StatelessWidget {
             AppRadioRow(
               value: false,
               key: ValueKey('purchase-order-receive-again-no-$lineNo'),
-              title: Text(l10n.purchaseGoodsAgainNo),
+              title: Text(l10n.stockReversalAgainNo),
               subtitle: Text(l10n.purchaseGoodsAgainNoHint),
             ),
           ],
@@ -137,14 +137,18 @@ class _PurchaseGoodsAgainActionsState extends ConsumerState<PurchaseGoodsAgainAc
   /// Asks whether the goods [quantity] of [line] are really not expected any more; true when the person says so.
   Future<bool> _sure(PurchaseOrderLine line, String quantity) async {
     final l10n = context.l10n;
-    final answer = await showDialog<bool>(
+    final answer = await showAppDialog<bool>(
       context: context,
       builder: (dialog) => AlertDialog(
         scrollable: true,
         title: Text(l10n.purchaseGoodsAgainStopTitle),
         content: Text(l10n.purchaseGoodsAgainStopText(quantity, line.description)),
         actions: [
-          TextButton(onPressed: () => Navigator.of(dialog).pop(false), child: Text(l10n.commonCancel)),
+          TextButton(
+            key: const ValueKey('purchase-order-again-stop-keep'),
+            onPressed: () => Navigator.of(dialog).pop(false),
+            child: Text(l10n.commonCancel),
+          ),
           FilledButton(
             key: const ValueKey('purchase-order-again-stop-confirm'),
             onPressed: () => Navigator.of(dialog).pop(true),
@@ -168,7 +172,7 @@ class _PurchaseGoodsAgainActionsState extends ConsumerState<PurchaseGoodsAgainAc
       action: () async {
         await ref.read(purchaseOrderCommandsProvider).goodsAgain(widget.workspaceId, widget.order, line, quantity, requestId);
       },
-      problem: (e) => purchaseGoodsAgainRefusalText(l10n, e, widget.order.supplierName) ?? l10n.purchaseOrderRefused,
+      problem: (e) => _refusalText(l10n, e, widget.order.supplierName) ?? l10n.purchaseOrderRefused,
     );
     if (!mounted) return;
     setState(() {

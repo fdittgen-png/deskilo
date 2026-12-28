@@ -47231,9 +47231,6 @@ class AppLocalizationsEn extends AppLocalizations {
       'Please say what happens with the rejected goods.';
 
   @override
-  String get purchaseGoodsAgainNo => 'The matter is closed';
-
-  @override
   String get purchaseGoodsAgainNoHint =>
       'They are not open on the order. If they were billed, the supplier owes you a credit note.';
 
@@ -68405,9 +68402,6 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get stockReversalAgainClosed =>
       'Nothing more is delivered on this order: its rest is closed, or it was cancelled. Choose “The matter is closed”.';
-
-  @override
-  String get stockReversalAgainEntryNo => 'The matter is closed';
 
   @override
   String get stockReversalAgainEntryYes => 'Sent again';

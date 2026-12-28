@@ -62958,7 +62958,8 @@
     "description": "On a purchase order: rejected goods that do not come again. {quantity} has its unit: 3 pieces.",
     "placeholders": {
       "quantity": {
-        "type": "String"
+        "type": "String",
+        "description": "the quantity with its unit, arrives formatted"
       },
       "item": {
         "type": "String"
@@ -62970,7 +62971,8 @@
     "description": "A line of a purchase order, below the rejected quantity: how much of it the supplier sends again. {quantity} has its unit: 3 pieces.",
     "placeholders": {
       "quantity": {
-        "type": "String"
+        "type": "String",
+        "description": "the quantity with its unit, arrives formatted"
       }
     }
   },
@@ -62987,10 +62989,6 @@
   "@purchaseGoodsAgainMissing": {
     "description": "Said when a delivery with rejected goods is sent off without an answer."
   },
-  "purchaseGoodsAgainNo": "The matter is closed",
-  "@purchaseGoodsAgainNo": {
-    "description": "Second answer to what happens with rejected goods."
-  },
   "purchaseGoodsAgainNoHint": "They are not open on the order. If they were billed, the supplier owes you a credit note.",
   "@purchaseGoodsAgainNoHint": {
     "description": "Below the second answer."
@@ -63004,7 +63002,8 @@
     "description": "On a purchase order: rejected goods that come again. {quantity} has its unit: 3 pieces.",
     "placeholders": {
       "quantity": {
-        "type": "String"
+        "type": "String",
+        "description": "the quantity with its unit, arrives formatted"
       },
       "item": {
         "type": "String"
@@ -63024,7 +63023,8 @@
     "description": "The question before rejected goods are closed. {quantity} has its unit: 3 pieces.",
     "placeholders": {
       "quantity": {
-        "type": "String"
+        "type": "String",
+        "description": "the quantity with its unit, arrives formatted"
       },
       "item": {
         "type": "String"
@@ -89851,10 +89851,6 @@
   "stockReversalAgainClosed": "Nothing more is delivered on this order: its rest is closed, or it was cancelled. Choose “The matter is closed”.",
   "@stockReversalAgainClosed": {
     "description": "The form in which goods a customer returned are taken back: refused, because the order was closed or cancelled meanwhile."
-  },
-  "stockReversalAgainEntryNo": "The matter is closed",
-  "@stockReversalAgainEntryNo": {
-    "description": "The form in which goods a customer returned are taken back: what was answered, beside a return in the list of returns."
   },
   "stockReversalAgainEntryYes": "Sent again",
   "@stockReversalAgainEntryYes": {

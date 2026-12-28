@@ -4,7 +4,6 @@
   "purchaseGoodsAgainQuestion": "¿Qué ocurre con los artículos rechazados?",
   "purchaseGoodsAgainYes": "El proveedor los envía de nuevo",
   "purchaseGoodsAgainYesHint": "La cantidad vuelve a estar abierta en el pedido.",
-  "purchaseGoodsAgainNo": "El asunto queda cerrado",
   "purchaseGoodsAgainNoHint": "No quedan abiertos en el pedido. Si se facturaron, el proveedor le debe una factura rectificativa.",
   "purchaseGoodsAgainMissing": "Indique qué ocurre con los artículos rechazados.",
   "purchaseGoodsAgainOpen": "Al final se envían de nuevo",

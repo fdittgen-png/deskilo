@@ -47693,9 +47693,6 @@ class AppLocalizationsDe extends AppLocalizations {
       'Bitte geben Sie an, was mit der abgelehnten Ware geschieht.';
 
   @override
-  String get purchaseGoodsAgainNo => 'Die Sache ist abgeschlossen';
-
-  @override
   String get purchaseGoodsAgainNoHint =>
       'Die Ware ist in der Bestellung nicht offen. Wurde sie berechnet, schuldet Ihnen der Lieferant eine Gutschrift.';
 
@@ -69115,9 +69112,6 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get stockReversalAgainClosed =>
       'Zu dieser Bestellung wird nichts mehr geliefert: Ihr Rest ist geschlossen, oder sie wurde storniert. Wählen Sie „Die Sache ist abgeschlossen“.';
-
-  @override
-  String get stockReversalAgainEntryNo => 'Die Sache ist abgeschlossen';
 
   @override
   String get stockReversalAgainEntryYes => 'Wird noch einmal geliefert';
