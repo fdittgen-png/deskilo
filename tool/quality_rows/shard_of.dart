@@ -34,9 +34,18 @@ const _uxRoot = 'test/ux/';
 /// (300 s) in money, the demo walks (381 s) in money2, and the nested pages and
 /// the invoicing walks (258 s) in gate, UX carries 1,336 and the busiest of the
 /// others 1,276. A new file follows its prefix.
+///
+/// The demo walks run in gate since 28 Dec 2026: money2 runs two processes
+/// for its memory and took 22 minutes with them (504 test-seconds in 40
+/// files), gate took 12 with more than 4 GB free. Reservations took 11, but
+/// the demo tests of core had brought it down to 685 MB before.
 const _uxToMoney = ['test/ux/desk_guard_money_pages', 'test/ux/role_walk_'];
-const _uxToMoney2 = ['test/ux/demo_'];
-const _uxToGate = ['test/ux/nested_', 'test/ux/invoic', 'test/ux/billing_'];
+const _uxToGate = [
+  'test/ux/demo_',
+  'test/ux/nested_',
+  'test/ux/invoic',
+  'test/ux/billing_',
+];
 const _uxToReservations = [
   'test/ux/desk_guard_rest_pages',
   'test/ux/desk_guard_settings_pages',
@@ -94,7 +103,6 @@ String shardOf(String path) {
   if (under(_coreToRest)) return restShard;
   if (under(_coreRoots)) return coreShard;
   if (under(_uxToMoney)) return moneyShard;
-  if (under(_uxToMoney2)) return money2Shard;
   if (under(_uxToGate)) return gateShard;
   if (under(_uxToReservations)) return reservationsShard;
   if (path.startsWith(_uxRoot)) return gate2Shard;
