@@ -1,0 +1,5 @@
+# Restates bank_statement_candidates (1387, patched by 1452) from its snapshot (supabase/schema/functions, pg_get_functiondef of
+# the replayed schema), which carries that patch. Against it only the last statement changes: the lists of all kinds are taken
+# out per movement in one grouping and no longer joined kind after kind. pgTAP 1387 compares them with the answers found
+# movement by movement.
+bank_statement_candidates@1474
