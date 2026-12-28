@@ -2,7 +2,7 @@
 -- risk: additive
 -- apps: additive
 --
--- 1487 -- a till with nothing to sell.
+-- 1488 -- a till with nothing to sell.
 --
 --   * A till board draws the published layout only while an item can be rung up on it: on a page's grid as the board
 --     chooses it stands the key of an item that is active, on sale and kept without sizes or colours; a price of 0 is free of
@@ -166,4 +166,4 @@ $fn$;
 revoke execute on function public.set_items_on_sale_v1(uuid, uuid, jsonb) from public, anon;
 grant execute on function public.set_items_on_sale_v1(uuid, uuid, jsonb) to authenticated;
 
-select public.set_deskilo_schema_version(1487);
+select public.set_deskilo_schema_version(1488);
