@@ -160,6 +160,26 @@ class CounterReceiptCorrects {
   final String reason;
 }
 
+/// The invoice a receipt of kind `payment` belongs to: money taken for it, or that money given back.
+class CounterReceiptInvoicePayment {
+  const CounterReceiptInvoicePayment({required this.invoiceNumber, required this.takenBack});
+
+  final String invoiceNumber;
+
+  /// The receipt gives the payment back: its amounts go out of the drawer.
+  final bool takenBack;
+
+  /// The payment a receipt of kind `payment` states; null for a sale or a correction.
+  static CounterReceiptInvoicePayment? _read(JsonReader r) {
+    if (r.textOrAbsent('kind') != 'payment') return null;
+    final back = r.objectOrNull('reverses');
+    return CounterReceiptInvoicePayment(
+      invoiceNumber: (back ?? r.objectOrAbsent('settles')).textOrAbsent('invoice_number') ?? '',
+      takenBack: back != null,
+    );
+  }
+}
+
 /// A finalized counter receipt, read from its frozen version-1 document.
 class CounterReceiptDocument {
   const CounterReceiptDocument({
@@ -177,6 +197,7 @@ class CounterReceiptDocument {
     this.tse,
     this.paid = const [],
     this.sellerId,
+    this.invoicePayment,
   });
 
   /// The one version this reader reads.
@@ -216,6 +237,12 @@ class CounterReceiptDocument {
   /// #4873 -- the member who made the sale (the receipt's `finalized_by_member_id`); null where it is not known.
   final String? sellerId;
 
+  /// Set on a payment of an invoice taken at the till, and on the receipt that gives one back.
+  final CounterReceiptInvoicePayment? invoicePayment;
+
+  /// Below zero for money given back. The server stores what a payment gives back above zero: the minus is taken here, once.
+  int get direction => (invoicePayment?.takenBack ?? false) ? -1 : 1;
+
   /// Reads [frozen]: version 1, or [CounterReceiptUnreadable]. Keys a later version adds are not read. [note] is the
   /// customer's note the receipt keeps beside its document.
   factory CounterReceiptDocument.decode(Object? frozen, {String note = '', List<CounterBookTender> paid = const [], String? sellerId}) {
@@ -225,11 +252,14 @@ class CounterReceiptDocument {
     if (version != readableVersion) throw CounterReceiptUnreadable('version $version');
     final currency = r.textOrAbsent('currency') ?? '';
     if (!RegExp(r'^[A-Z]{3}$').hasMatch(currency)) throw const CounterReceiptUnreadable('currency');
-    final lines = r.raw('lines');
+    final payment = CounterReceiptInvoicePayment._read(r);
+    // a payment of an invoice sells nothing: it has a total, and neither lines nor tax
+    final lines = payment == null ? r.raw('lines') : const <Object?>[];
     if (lines is! List) throw const CounterReceiptUnreadable('lines');
     final totals = r.objectOrNull('totals');
     if (totals == null) throw const CounterReceiptUnreadable('totals');
     final corrects = r.objectOrNull('corrects');
+    final paidMinor = payment == null ? 0 : (payment.takenBack ? -1 : 1) * _minor(totals, 'total_minor');
     return CounterReceiptDocument(
       number: r.textOrAbsent('number') ?? '',
       currency: currency,
@@ -237,9 +267,9 @@ class CounterReceiptDocument {
       issuedAt: DateTime.tryParse(r.textOrAbsent('issued_at') ?? ''),
       lines: [for (final l in lines) CounterReceiptLine._read(l)],
       totals: TillTotals(
-        netMinor: _minor(totals, 'net_minor'),
+        netMinor: payment == null ? _minor(totals, 'net_minor') : paidMinor,
         taxMinor: _minor(totals, 'tax_minor'),
-        grossMinor: _minor(totals, 'gross_minor'),
+        grossMinor: payment == null ? _minor(totals, 'gross_minor') : paidMinor,
         currency: currency,
       ),
       taxBreakdown: [for (final t in r.listOrAbsent('tax_breakdown')) CounterReceiptTax._read(t)],
@@ -256,6 +286,7 @@ class CounterReceiptDocument {
       tse: CounterReceiptTse.read(r.objectOrAbsent('tse').json),
       paid: [...paid.where((t) => t.settles)]..sort((a, b) => a.part.compareTo(b.part)),
       sellerId: sellerId,
+      invoicePayment: payment,
     );
   }
 
@@ -265,7 +296,7 @@ class CounterReceiptDocument {
     int sum(Iterable<int> xs) => xs.fold(0, (a, b) => a + b);
     return [
       if (totals.netMinor + totals.taxMinor != totals.grossMinor) 'totals',
-      if (sum(lines.map((l) => l.grossMinor)) != totals.grossMinor) 'lines_gross',
+      if (invoicePayment == null && sum(lines.map((l) => l.grossMinor)) != totals.grossMinor) 'lines_gross',
       if (sum(lines.map((l) => l.taxMinor)) != totals.taxMinor) 'lines_tax',
       for (var i = 0; i < lines.length; i++)
         if (lines[i].netMinor + lines[i].taxMinor != lines[i].grossMinor) 'line_${i + 1}',

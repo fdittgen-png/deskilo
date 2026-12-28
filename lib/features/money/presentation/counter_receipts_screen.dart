@@ -97,7 +97,7 @@ class _Book extends ConsumerWidget {
           numeric: true,
           flex: 2,
           cell: (context, r) => Text(_totals(l10n, r, money(r.currency))),
-          sortKey: (r) => r.totalMinor,
+          sortKey: (r) => r.direction * r.totalMinor,
         ),
         RecordColumn(id: 'payment', label: l10n.invoicePageMorePayment, flex: 2, cell: (context, r) => _Payment(receipt: r)),
         RecordColumn(id: 'acts', label: l10n.myReservationsColumnActions, flex: 3, cell: (context, r) => acts(r)),
@@ -124,11 +124,17 @@ class _Book extends ConsumerWidget {
 String _title(AppLocalizations l10n, CounterBook book, CounterBookReceipt r, MoneyFormat money) {
   if (!r.finalized) return l10n.counterSaleDraft(money.formatMinor(r.totalMinor));
   if (r.isCorrection) return l10n.counterSaleCorrection(r.number, book.byId(r.correctsId ?? '')?.number ?? '');
+  if (r.isPayment) {
+    final original = r.correctsId;
+    return original == null ? l10n.counterPaymentListed(r.number) : l10n.counterPaymentListedBack(r.number, book.byId(original)?.number ?? '');
+  }
   return l10n.counterSaleSale(r.number);
 }
 
-String _totals(AppLocalizations l10n, CounterBookReceipt r, MoneyFormat money) =>
-    '${l10n.counterSaleTotal(money.formatMinor(r.totalMinor))} · ${l10n.counterSaleTax(money.formatMinor(r.taxMinor))}';
+/// The total and the tax of a receipt; a payment of an invoice has no tax of its own, and one given back is below zero.
+String _totals(AppLocalizations l10n, CounterBookReceipt r, MoneyFormat money) => r.isPayment
+    ? l10n.counterSaleTotal(money.formatMinor(r.direction * r.totalMinor))
+    : '${l10n.counterSaleTotal(money.formatMinor(r.totalMinor))} · ${l10n.counterSaleTax(money.formatMinor(r.taxMinor))}';
 
 String _tenderState(AppLocalizations l10n, CounterBookTender t) {
   if (t.needsReconciliation) return l10n.counterSaleStateReconcile;
@@ -220,7 +226,7 @@ class _Payment extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         for (final t in r.tenders) ...[
-          Text(l10n.counterSaleTenderLine(_tenderKind(l10n, t), money.formatMinor(t.amountMinor), _tenderState(l10n, t))),
+          Text(l10n.counterSaleTenderLine(_tenderKind(l10n, t), money.formatMinor(r.direction * t.amountMinor), _tenderState(l10n, t))),
           if (t.tenderKind == TenderKind.card && t.providerKey.isNotEmpty) Text(l10n.counterSaleReference(t.providerKey), style: small),
         ],
         if (r.isCorrection) Text(l10n.counterSaleRefunded(money.formatMinor(r.refundedMinor), money.formatMinor(r.totalMinor))),

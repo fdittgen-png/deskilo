@@ -6,7 +6,7 @@
 -- signed it; one exported while its close waits for its signature says so; a close sealed before its bounds were stated
 -- still archives a whole chain, and says it states none. Rolled back.
 begin;
-select plan(15);
+select plan(17);
 
 create or replace function pg_temp.u(n int) returns uuid language sql immutable as $f$
   select format('00000000-0000-4000-8000-%s', lpad(n::text, 12, '0'))::uuid
@@ -153,6 +153,17 @@ select is((current_setting('t.o')::jsonb ->> 'states_bounds') || ':'
                 from jsonb_array_elements(current_setting('t.o')::jsonb -> 'entries') with ordinality a(e, n)),
   'false:1*,2*,3,4', 'an earlier close is read from its dates: it states no bounds, and its archive still reaches it through the proof');
 select is(pg_temp.faults(current_setting('t.o')::jsonb), 0::bigint, 'with a whole chain, nothing re-signed');
+
+-- ── a setting that is changed in place is journalled as one that is set (1485) ──
+create or replace function pg_temp.settings_entries() returns bigint language sql as $f$
+  select count(*) from public.counter_journal_entries e where e.workspace_id = pg_temp.u(101) and e.kind = 'parameter_changed'
+$f$;
+insert into public.setting_values (scope, workspace_id, key, value) values ('workspace', pg_temp.u(101), 'counter.blind_count', 'true'::jsonb);
+select set_config('t.n', pg_temp.settings_entries()::text, false);
+update public.setting_values set value = 'false'::jsonb where workspace_id = pg_temp.u(101) and key = 'counter.blind_count';
+select is(pg_temp.settings_entries(), current_setting('t.n')::bigint + 1, 'another value writes one entry');
+update public.setting_values set value = 'false'::jsonb where workspace_id = pg_temp.u(101) and key = 'counter.blind_count';
+select is(pg_temp.settings_entries(), current_setting('t.n')::bigint + 1, 'the same value again writes none');
 
 select * from finish();
 rollback;

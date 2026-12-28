@@ -104,12 +104,20 @@ Future<InvoicePdfTemplate> _designOf(WidgetRef ref) async {
       for (final t in doc.paid)
         ReceiptPrintTender(
           label: TenderKind.of(t.kind) == TenderKind.cash ? l10n.tillReceiptCash : dayTenderName(l10n, t.kind),
-          amount: money.formatMinor(t.cashGivenMinor ?? t.amountMinor),
+          amount: money.formatMinor(doc.direction * (t.cashGivenMinor ?? t.amountMinor)),
         ),
     ],
     change: change > 0 ? money.formatMinor(change) : '',
   );
 }
+
+/// What a payment of an invoice is for, in words: the invoice paid, or the invoice whose payment is given back; null for a
+/// sale or a correction.
+String? counterReceiptPaymentText(AppLocalizations l10n, CounterReceiptDocument doc) => switch (doc.invoicePayment) {
+  null => null,
+  CounterReceiptInvoicePayment(takenBack: true, :final invoiceNumber) => l10n.tillReceiptPaymentBack(invoiceNumber),
+  CounterReceiptInvoicePayment(:final invoiceNumber) => l10n.tillReceiptPaysInvoice(invoiceNumber),
+};
 
 /// #4583, #4873 -- the names a receipt prints: the member it was sold to and who made the sale; empty for none.
 typedef ReceiptPeople = ({String customer, String seller});
@@ -151,6 +159,12 @@ ReceiptPrint counterReceiptPrint(
     title: l10n.tillReceiptNumber(doc.number),
     issuedAt: doc.issuedAt == null ? '' : fmt.dateTime(doc.issuedAt!),
     lines: [
+      if (counterReceiptPaymentText(l10n, doc) case final what?)
+        ReceiptPrintLine(
+          label: what,
+          amount: money.formatMinor(doc.totals.grossMinor),
+          detail: doc.corrects == null ? '' : l10n.tillReceiptCorrects(doc.corrects!.number),
+        ),
       for (final l in doc.lines)
         ReceiptPrintLine(
           label: l.returned ? l10n.tillReturnedLabel(l.label) : l.label,
@@ -161,8 +175,9 @@ ReceiptPrint counterReceiptPrint(
           tracks: l.tracks,
         ),
     ],
-    taxLabel: l10n.tillReceiptTax,
-    tax: money.formatMinor(doc.totals.taxMinor),
+    // a payment of an invoice says no tax: it stood on the invoice
+    taxLabel: doc.invoicePayment == null ? l10n.tillReceiptTax : '',
+    tax: doc.invoicePayment == null ? money.formatMinor(doc.totals.taxMinor) : '',
     // #4373 -- by VAT rate when the receipt holds more than one
     taxSplit: [
       if (doc.taxBreakdown.length > 1)

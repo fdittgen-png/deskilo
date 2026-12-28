@@ -44,6 +44,9 @@ begin
   perform public.counter_require_operation(p_workspace_id, 'reconcile_tender');
   -- a journalled business writes the payment as an entry of its own kind, outside the sales totals
   v_sess := public.counter_payment_session(p_workspace_id, p_till_session_id);
+  -- a till that may not sell takes no money for an invoice either: its evidence, and the limit of a TSE outage
+  perform public.counter_commissioning_require(p_workspace_id, v_sess.till_id, v_sess.app_release, 'settle_invoice');
+  perform public.counter_tse_outage_require(p_workspace_id, v_sess.till_id);
   select * into v_inv from public.invoices i where i.id = p_invoice_id for update;
   if v_inv.id is null or v_inv.workspace_id <> p_workspace_id then
     raise exception 'this invoice is not one of this business' using errcode = 'DKL20';

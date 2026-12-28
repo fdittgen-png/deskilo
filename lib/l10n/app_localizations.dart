@@ -19258,6 +19258,18 @@ abstract class AppLocalizations {
   /// **'Only {held} of the {asked} asked for is here. Nothing was sold.'**
   String counterLotsShort(String held, String asked);
 
+  /// the name of a payment of an invoice in the list of receipts. {number} is a reference: the receipt number as printed
+  ///
+  /// In en, this message translates to:
+  /// **'Invoice payment {number}'**
+  String counterPaymentListed(String number);
+
+  /// the name of a payment given back in the list of receipts. {number} is a reference: its receipt; {original} is a reference: the receipt of the payment
+  ///
+  /// In en, this message translates to:
+  /// **'Invoice payment {number}, gives back {original}'**
+  String counterPaymentListedBack(String number, String original);
+
   /// #5031 the action on a payment receipt that reverses the payment of an invoice taken at the till
   ///
   /// In en, this message translates to:
@@ -115652,6 +115664,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{tender}: {amount}'**
   String tillReceiptPaidLine(String tender, String amount);
+
+  /// the receipt that gives a payment of an invoice back. {number} is a reference: the invoice number as issued
+  ///
+  /// In en, this message translates to:
+  /// **'Payment of invoice {number} given back'**
+  String tillReceiptPaymentBack(String number);
+
+  /// the receipt of a payment of an invoice: which invoice was paid. {number} is a reference: the invoice number as issued
+  ///
+  /// In en, this message translates to:
+  /// **'Payment of invoice {number}'**
+  String tillReceiptPaysInvoice(String number);
 
   /// #4184 the counter receipt document
   ///

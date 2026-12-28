@@ -104,6 +104,17 @@ void main() {
     expect(find.byKey(const ValueKey('counter-reverse-sale-1')), findsNothing);
   });
 
+  testWidgets('the list names a payment and the one that gives it back, whose amounts are below zero', (tester) async {
+    await _open(tester, [
+      _receipt('pay-1', 'payment', number: 'T-0008'),
+      _receipt('rev-1', 'payment', corrects: 'pay-1', number: 'T-0009'),
+    ], null);
+    expect(find.text(_en.counterPaymentListed('T-0008')), findsOneWidget);
+    expect(find.text(_en.counterPaymentListedBack('T-0009', 'T-0008')), findsOneWidget);
+    expect(find.text(_en.counterSaleTotal('€40.00')), findsOneWidget);
+    expect(find.text(_en.counterSaleTotal('-€40.00')), findsOneWidget);
+  });
+
   testWidgets('where the till takes no payment of an invoice, none is offered', (tester) async {
     await _open(tester, [_receipt('pay-1', 'payment')], null);
     expect(find.byKey(const ValueKey('counter-reverse-pay-1')), findsNothing);

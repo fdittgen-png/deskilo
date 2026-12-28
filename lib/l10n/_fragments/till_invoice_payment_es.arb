@@ -22,5 +22,9 @@
   "counterPaymentReverse": "Anular este pago",
   "counterPaymentReverseConfirm": "¿Anular el pago {number}? Sus medios de pago se devuelven desde el cajón y el importe vuelve a deberse en la factura. No se puede deshacer.",
   "counterPaymentReversed": "Pago anulado: ticket {number}",
+  "tillReceiptPaysInvoice": "Pago de la factura {number}",
+  "tillReceiptPaymentBack": "Pago de la factura {number} anulado",
+  "counterPaymentListed": "Pago de factura {number}",
+  "counterPaymentListedBack": "Pago de factura {number}, anula {original}",
   "tillOpSettleInvoice": "cobro de una factura"
 }
