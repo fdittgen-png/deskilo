@@ -83,18 +83,28 @@ class StockGoodsBackSeam implements GoodsBackSeam {
   }
 
   /// Asks which of several items comes back.
-  Future<_Out?> _choose(BuildContext context, List<_Out> out) => showAppDialog<_Out>(
-    context: context,
-    builder: (context) => SimpleDialog(
-      title: Text(context.l10n.goodsBackWhich),
-      children: [
-        for (final o in out)
-          SimpleDialogOption(
-            key: ValueKey('goods-back-item-${o.row.id}'),
-            onPressed: () => Navigator.of(context).pop(o),
-            child: Text(o.row.itemLabel),
-          ),
-      ],
-    ),
+  Future<_Out?> _choose(BuildContext context, List<_Out> out) async {
+    final id = await showAppDialog<String>(context: context, builder: (_) => GoodsBackChoice(rows: [for (final o in out) o.row]));
+    return out.where((o) => o.row.id == id).firstOrNull;
+  }
+}
+
+/// Which item of a delivery comes back, when it held several; answers the id of the movement it left with.
+class GoodsBackChoice extends StatelessWidget {
+  const GoodsBackChoice({super.key, required this.rows});
+
+  final List<StockMovementRow> rows;
+
+  @override
+  Widget build(BuildContext context) => SimpleDialog(
+    title: Text(context.l10n.goodsBackWhich),
+    children: [
+      for (final row in rows)
+        SimpleDialogOption(
+          key: ValueKey('goods-back-item-${row.id}'),
+          onPressed: () => Navigator.of(context).pop(row.id),
+          child: Text(row.itemLabel),
+        ),
+    ],
   );
 }
