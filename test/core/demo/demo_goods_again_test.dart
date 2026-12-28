@@ -9,7 +9,7 @@ import 'package:deskilo/core/demo/data/demo_stock_ledger.dart';
 import 'package:deskilo/core/demo/data/demo_stock_reversals.dart';
 import 'package:deskilo/core/demo/data/demo_stock_tags.dart';
 import 'package:deskilo/core/demo/data/money/demo_delivery_store.dart';
-import 'package:deskilo/features/money/domain/customer_order.dart' show OrderRefusal;
+import 'package:deskilo/features/money/domain/customer_order.dart' show OrderRefusal, OrderRefusalKind, OrderStatus;
 import 'package:deskilo/features/money/domain/purchase_order.dart';
 import 'package:deskilo/features/money/domain/purchase_order_receipt.dart';
 import 'package:deskilo/features/money/providers/goods_delivery_providers.dart';
@@ -127,6 +127,35 @@ void main() {
     expect((await a.deliveries()).single.again, isEmpty);
     expect((await a.reversals.reversible(sharedOrderSeller, [desks]))[desks]!.mayGoAgain, isFalse);
   });
+
+  for (final closes in [false, true]) {
+    test('an order whose goods are all back is not cancelled once its buyer has its own ${closes ? 'closed' : 'complete'}', () async {
+      final a = await _Again.make();
+      await a.order.delivers({'Desk': 8});
+      await a.back(await a.moved(), 8, again: true);
+      // the buyer books goods without waiting for the next delivery
+      await a.order.arrive(1, closes ? 5 : 8);
+      final booked = await a.order.arrive(2, 2);
+      if (closes) {
+        await a.order.purchases.closeRest(
+          sharedOrderBuyer,
+          a.order.purchaseId,
+          a.order.purchase.revision,
+          'We need no more',
+          a.order.request,
+        );
+      } else {
+        expect(booked, PurchaseOrderState.received);
+      }
+      final done = a.order.purchase.state, id = (await a.order.sale()).id;
+      await expectLater(
+        a.order.sales.cancel(sharedOrderSeller, id, reason: 'No good ones left'),
+        throwsA(isA<OrderRefusal>().having((r) => r.kind, 'kind', OrderRefusalKind.buyerDone)),
+      );
+      expect((await a.order.sale()).status, OrderStatus.confirmed, reason: 'a refusal changes nothing at the seller');
+      expect(a.order.purchase.state, done, reason: 'nor at the buyer');
+    });
+  }
 
   test('on a linked order the supplier says what comes again; the buyer is refused', () async {
     final a = await _Again.make();
