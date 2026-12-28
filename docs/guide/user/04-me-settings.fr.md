@@ -194,6 +194,7 @@ Vous voulez que vos collègues puissent vous joindre sur WhatsApp, ou cesser de 
 - La ligne indique **Non partagé** tant que vous ne l'avez pas renseigné.
 - Qui voit le numéro se règle sous **Qui peut voir mes coordonnées ?** dans [Qui me voit](help:user.privacy.audiences).
 - La ligne n'apparaît que si votre espace utilise WhatsApp.
+- Vous pouvez aussi partager le numéro avec une seule personne, depuis votre conversation avec elle, quel que soit ce choix. **Partagé avec … personnes** dans [Qui me voit](help:user.privacy.audiences) les énumère, chacune avec **Reprendre**.
 
 **Voir aussi:** [Qui me voit](help:user.privacy.audiences)
 

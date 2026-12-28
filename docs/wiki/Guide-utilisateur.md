@@ -1726,6 +1726,9 @@ Vous voulez toutes vos conversations dans une seule liste, quelle que soit l'ent
 - Seules les personnes d'une conversation peuvent l'ouvrir ; les propriétaires et les administrateurs d'une entreprise ne peuvent pas la lire. Les messages ne sont pas chiffrés de bout en bout : la personne qui fait tourner le serveur où vit une conversation peut techniquement y accéder. Voir [Vos données, vos droits](#vos-données-vos-droits).
 - Un message que vous avez écrit affiche une coche lorsqu'il est remis et une double coche en couleur une fois lu. Une conversation archivée garde son historique. Une conversation en sourdine reste silencieuse mais est toujours comptée.
 - Depuis l'espace, **Ouvrir ma messagerie** (dans Alertes) mène ici.
+- Dans une conversation à deux, **Continuer sur WhatsApp** ouvre WhatsApp avec le numéro de l'autre personne, si elle vous le laisse voir. Vous lisez et modifiez le texte avant. DesKilo ne sait pas ce que vous y écrivez.
+- De retour dans DesKilo, vous pouvez noter que vous avez continué là-bas, ou écrire ce qui a été convenu. Sans votre réponse, rien n'est écrit.
+- Si vous ne voyez pas de numéro, vous pouvez le demander une fois par semaine et partager en même temps le vôtre avec cette seule personne. **Votre numéro est partagé**, dans la conversation, permet de le reprendre.
 
 **Voir aussi:** [Écrire à un membre](#écrire-à-un-membre) · [Démarrer une conversation ou un groupe](#démarrer-une-conversation-ou-un-groupe)
 
@@ -2112,6 +2115,7 @@ Vous voulez que vos collègues puissent vous joindre sur WhatsApp, ou cesser de 
 - La ligne indique **Non partagé** tant que vous ne l'avez pas renseigné.
 - Qui voit le numéro se règle sous **Qui peut voir mes coordonnées ?** dans [Qui me voit](#choisir-qui-me-voit).
 - La ligne n'apparaît que si votre espace utilise WhatsApp.
+- Vous pouvez aussi partager le numéro avec une seule personne, depuis votre conversation avec elle, quel que soit ce choix. **Partagé avec … personnes** dans [Qui me voit](#choisir-qui-me-voit) les énumère, chacune avec **Reprendre**.
 
 **Voir aussi:** [Qui me voit](#choisir-qui-me-voit)
 

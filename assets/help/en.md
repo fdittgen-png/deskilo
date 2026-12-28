@@ -1654,6 +1654,9 @@ You want all your conversations in one list, whichever business or server they b
 - Only the people in a conversation can open it; a business's owners and administrators cannot read it. Messages are not end-to-end encrypted: whoever runs the server a conversation lives on can technically reach it. See [Your data, your rights](help:user.privacy.consent).
 - A message you wrote shows a tick when delivered and a coloured double tick once read. An archived conversation keeps its history. A muted one stays silent but is still counted.
 - From the workspace, **Open my messenger** (in Alerts) leads here.
+- In a conversation of two, **Go on in WhatsApp** opens WhatsApp with the other person's number, when they let you see it. You read and change the text first. DesKilo does not learn what you write there.
+- Back in DesKilo you can note that you went on there, or write down what was agreed. Without your answer nothing is written.
+- If you see no number, you can ask for it once a week, and share your own with this one person at the same time. **Your number is shared** in the conversation takes it back.
 
 **See also:** [Writing to a member](help:user.collaborate.contact) · [Start a conversation or a group](help:user.collaborate.messages-new)
 
@@ -2024,6 +2027,7 @@ You want colleagues to reach you on WhatsApp, or to stop sharing the number.
 - It reads **Not shared** until you set it.
 - Who sees the number is under **Who can see my contact details?** in [Who sees me](help:user.privacy.audiences).
 - The row only appears when your workspace uses WhatsApp.
+- You can also share the number with one person, from your conversation with them, whatever you chose there. **Shared with … people** in [Who sees me](help:user.privacy.audiences) lists them, each with **Take back**.
 
 **See also:** [Who sees me](help:user.privacy.audiences)
 

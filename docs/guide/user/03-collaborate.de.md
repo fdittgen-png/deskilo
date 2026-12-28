@@ -369,6 +369,9 @@ Sie möchten alle Ihre Unterhaltungen in einer Liste, gleich zu welchem Betrieb 
 - Nur die Personen einer Unterhaltung können sie öffnen; Inhaber und Administratoren eines Betriebs können sie nicht lesen. Nachrichten sind nicht Ende-zu-Ende-verschlüsselt: Wer den Server betreibt, auf dem eine Unterhaltung liegt, kann technisch darauf zugreifen. Siehe [Ihre Daten, Ihre Rechte](help:user.privacy.consent).
 - Eine Nachricht, die Sie geschrieben haben, zeigt einen Haken, wenn sie zugestellt ist, und einen farbigen Doppelhaken, sobald sie gelesen wurde. Eine archivierte Unterhaltung behält ihren Verlauf. Eine stummgeschaltete bleibt still, wird aber weiter mitgezählt.
 - Aus dem Workspace führt **Meine Nachrichten öffnen** (in den Hinweisen) hierher.
+- In einem Gespräch zu zweit öffnet **In WhatsApp weiter** WhatsApp mit der Nummer der anderen Person, wenn Sie sie sehen dürfen. Den Text lesen und ändern Sie vorher. DesKilo erfährt nicht, was Sie dort schreiben.
+- Zurück in DesKilo können Sie vermerken, dass es dort weiterging, oder aufschreiben, was vereinbart wurde. Ohne Ihre Antwort wird nichts eingetragen.
+- Sehen Sie keine Nummer, können Sie einmal in der Woche danach fragen und dabei Ihre eigene mit dieser einen Person teilen. **Ihre Nummer ist geteilt** im Gespräch nimmt das zurück.
 
 **Siehe auch:** [Einem Mitglied schreiben](help:user.collaborate.contact) · [Eine Unterhaltung oder eine Gruppe beginnen](help:user.collaborate.messages-new)
 

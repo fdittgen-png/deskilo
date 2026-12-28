@@ -1726,6 +1726,9 @@ Usted quiere todas sus conversaciones en una sola lista, sea cual sea el negocio
 - Solo las personas de una conversación pueden abrirla; los propietarios y administradores de un negocio no pueden leerla. Los mensajes no están cifrados de extremo a extremo: quien gestiona el servidor donde vive una conversación puede acceder a ella técnicamente. Vea [Sus datos, sus derechos](#tus-datos-tus-derechos).
 - Un mensaje que ha escrito muestra una marca cuando se entrega y una doble marca de color cuando se lee. Una conversación archivada conserva su historial. Una silenciada permanece callada, pero se sigue contando.
 - Desde el espacio, **Abrir mi mensajería** (en Avisos) conduce hasta aquí.
+- En una conversación de dos, **Seguir en WhatsApp** abre WhatsApp con el número de la otra persona, si le deja verlo. Antes usted lee y cambia el texto. DesKilo no sabe lo que escribe allí.
+- De vuelta en DesKilo puede anotar que siguió allí o escribir lo que se acordó. Sin su respuesta no se escribe nada.
+- Si no ve ningún número, puede pedirlo una vez por semana y compartir a la vez el suyo solo con esa persona. **Su número está compartido**, en la conversación, permite retirarlo.
 
 **Véase también:** [Escribir a un miembro](#escribir-a-un-miembro) · [Iniciar una conversación o un grupo](#iniciar-una-conversación-o-un-grupo)
 
@@ -2112,6 +2115,7 @@ Usted quiere que sus compañeros puedan localizarle por WhatsApp, o dejar de com
 - Dice **No compartido** hasta que lo fije.
 - Quién ve el número se decide en **¿Quién puede ver mis datos de contacto?**, dentro de [Quién me ve](#elegir-quién-me-ve).
 - La fila solo aparece cuando su espacio usa WhatsApp.
+- También puede compartir el número con una sola persona, desde su conversación con ella, sea cual sea esa elección. **Compartido con … personas** en [Quién me ve](#elegir-quién-me-ve) las enumera, cada una con **Retirar**.
 
 **Véase también:** [Quién me ve](#elegir-quién-me-ve)
 
