@@ -20,7 +20,8 @@
 #   (K) goods of one order come back while the next one leaves, and the function is switched on while the seller delivers: what
 #       stands in the end is what the buyer was told;
 #   (G) refused goods come back to be sent again: while the seller sends others, which leave once the goods are back and not before,
-#       and while the buyer enters that it refused them: the order is open again for just these goods, whichever comes first.
+#       and while the buyer enters that it refused them, all or some: the order is open again for just these goods on both sides,
+#       whichever comes first.
 # Nothing waits for a length of time: which of the two comes first is left to the database, and either is right. A deadlock or
 # any other error fails the script. Fresh ids per run; the database is disposable: nothing is cleaned up.
 set -euo pipefail
@@ -73,12 +74,12 @@ as_person() { # USER SQL
 as_person "$owner" "select public.billing_party_save_v1('$seller', '$customer',
   '{\"company\": \"Order buyer\", \"street\": \"1 rue du Port\", \"postal_code\": \"34120\", \"city\": \"Pézenas\", \"country_code\": \"FR\"}')" >/dev/null
 
-# the quote's draft (a new quote without an id) saved at this price; prints the quote's id
-save() { # QUOTE PRICE
+# the quote's draft (a new quote without an id) saved at this price, for one desk or as many as said; prints the quote's id
+save() { # QUOTE PRICE [DESKS]
   as_person "$owner" "select public.save_customer_quote_draft_v1('$seller', nullif('$1', '')::uuid,
     (select r.draft_version from public.customer_quote_revisions r where r.quote_id = nullif('$1', '')::uuid and r.status = 'draft'), '$customer',
     public.workspace_today('$seller'), public.workspace_today('$seller') + 30, '', '', '',
-    jsonb_build_array(jsonb_build_object('line_id', '$desk', 'description', 'Oak desk', 'quantity', '1', 'unit_price', '$2', 'basis', 'net', 'supply', 'goods',
+    jsonb_build_array(jsonb_build_object('line_id', '$desk', 'description', 'Oak desk', 'quantity', '${3:-1}', 'unit_price', '$2', 'basis', 'net', 'supply', 'goods',
       'item_id', '$desk', 'base_quantity', '1', 'unit', '{\"code\": \"piece\", \"label\": \"piece\"}'::jsonb))) ->> 'quote_id'"
 }
 # sends the quote's draft
@@ -139,10 +140,11 @@ expect "(I) items" "$(q "select count(*) from public.services where workspace_id
 expect "(I) articles of the supplier" "$(q "select count(*) from public.supplier_item_mappings where workspace_id = '$buyer'")" 1
 expect "(I) answers" "$(cat "$scratch"/item.* | sort -u)" "$(q "select item_id from public.supplier_item_mappings where workspace_id = '$buyer'")"
 
-# joins a new order at 100: a quote the buyer accepted, made into the seller's confirmed order; prints the joined order's id
-joined() {
+# joins a new order at 100, of one desk or as many as said: a quote the buyer accepted, made into the seller's confirmed order; prints the
+# joined order's id
+joined() { # [DESKS]
   local quote order
-  quote=$(save '' 100)
+  quote=$(save '' 100 "${1:-1}")
   send "$quote" >/dev/null
   order=$(propose "$quote" 1)
   as_person "$clerk" "select public.accept_counterpart_v1('$buyer', '$order', 1, gen_random_uuid())" >/dev/null
@@ -254,9 +256,9 @@ done
 as_person "$owner" "select public.stock_move_v1('$seller', gen_random_uuid(), jsonb_build_array(jsonb_build_object('item_id', '$desk', 'quantity', '500',
   'from', (select l.id from public.stock_locations l where l.workspace_id = '$seller' and l.kind = 'supplier' order by l.created_datetime limit 1),
   'to', (select l.id from public.stock_locations l where l.workspace_id = '$seller' and l.code = 'MAIN'))), 'receipt')" >/dev/null
-# the seller delivers the desk of the order
-deliver() { # ORDER
-  as_person "$owner" "select public.deliver_goods_v1('$seller', 'order', o.sales_order_id, '[{\"line_id\": \"$desk\", \"quantity\": \"1\"}]', gen_random_uuid()) ->> 'replayed'
+# the seller delivers the desk of the order, or as many as said
+deliver() { # ORDER [DESKS]
+  as_person "$owner" "select public.deliver_goods_v1('$seller', 'order', o.sales_order_id, '[{\"line_id\": \"$desk\", \"quantity\": \"${2:-1}\"}]', gen_random_uuid()) ->> 'replayed'
     from public.interworkspace_orders o where o.id = '$1'"
 }
 # the seller says it ships the order in this many days
@@ -350,6 +352,12 @@ arrived() { # ORDER
   q "select concat_ws(' ', p.state, trim_scale(l.received_quantity), trim_scale(l.rejected_quantity), trim_scale(l.replaced_quantity))
     from public.interworkspace_orders o join public.purchase_orders p on p.id = o.purchase_order_id join public.purchase_order_lines l on l.order_id = p.id where o.id = '$1'"
 }
+# how many desks each side still has open: the seller to send, the buyer to receive
+open_on_both() { # ORDER
+  q "select concat_ws(' ', (select trim_scale(sum(g.quantity_left)) from public.order_goods_left(o.sales_order_id) g),
+      (select trim_scale(sum(l.quantity - l.received_quantity - l.rejected_quantity + l.replaced_quantity)) from public.purchase_order_lines l where l.order_id = o.purchase_order_id))
+    from public.interworkspace_orders o where o.id = '$1'"
+}
 early=0
 for ((i = 0; i < n / 2; i++)); do
   # (G)
@@ -379,6 +387,16 @@ for ((i = 0; i < n / 2; i++)); do
   expect "(G) order $i, refused and back" "$(told "$order") / $(arrived "$order")" '1 1 none / partly_received 0 1 1'
   deliver "$order" >/dev/null
   expect "(G) order $i, accepted" "$(arrives "$order" 1 0) $(arrived "$order")" 'received received 1 1 1'
+
+  # the buyer enters two accepted and one refused while the seller takes that one back: the return reads what the buyer accepted with the
+  # buyer's order held, so whichever comes first, one desk is open on both sides
+  order=$(joined 3)
+  deliver "$order" 3 >/dev/null
+  arrives "$order" 2 1 >"$scratch/held.$i.entered" 2>&1 & pids+=($!)
+  back_again "$order" >"$scratch/held.$i.back" 2>&1 & pids+=($!)
+  all_ended
+  no_deadlock "$scratch/held.$i".*
+  expect "(G) order $i, one of three back" "$(open_on_both "$order") / $(arrived "$order")" '1 1 / partly_received 2 1 1'
 
   # the return was a mistake, says one; cancel the order, says another: one of the two happens
   order=$(joined)

@@ -4,7 +4,7 @@
 -- invoiced, one invoice and no credit note. Then what closes the matter, what a credit note, a void or a correction does to goods
 -- that are still to be sent again, and the buyer whose order is not linked. A desk costs the seller 2.50. Rolled back.
 begin;
-select plan(88);
+select plan(97);
 
 
 create or replace function pg_temp.u(n int) returns uuid language sql immutable as $f$
@@ -532,6 +532,35 @@ create function pg_temp.takes_in(p_k text, p_accepted text, p_refused text, p_mo
   select case when v like 'ERR%' then v else 'ok' end from (select pg_temp.as_user(4, format('select public.record_purchase_order_receipt_v1(%L, %L, %s, %L, %L, '''', gen_random_uuid())::text', pg_temp.u(104), (o).id, (o).revision, public.workspace_today(pg_temp.u(104)),
     jsonb_build_array(jsonb_build_object('line_no', 1, 'quantity', p_accepted, 'rejected_quantity', p_refused, 'rejection_reason', 'Scratched') || p_more))) as v from pg_temp.own(p_k) o) x
 $f$;
+-- ── the seller closes the rest while the refused goods are still to go again ─────────────────────────────
+-- the order at the buyer, whether its rest was never delivered or came back: what is ordered, accepted and open, the state, what the
+-- seller asks of it and why, and how the two orders stand to each other
+create function pg_temp.at_buyer(p_k text) returns text language sql as $f$
+  select format('%s ordered, %s accepted, %s open; %s; asked %s; %s', trim_scale(l.quantity), trim_scale(l.received_quantity),
+      trim_scale(l.quantity - l.received_quantity - l.rejected_quantity + l.replaced_quantity), pg_temp.both(p_k),
+      coalesce((select string_agg(concat_ws(' ', c.kind, c.state, nullif(c.refusal, ''), c.reason, c.payload #>> '{lines,0,quantity}'), ', ' order by c.number)
+        from public.interworkspace_changes c where c.order_id = (select id from t where k = p_k) and c.side = 'seller'), 'nothing'),
+      split_part(pg_temp.stands(p_k), '; ', 3))
+    from public.purchase_order_lines l where l.order_id = (pg_temp.purchase(p_k)).id and l.line_no = 1
+$f$;
+do $do$ begin perform pg_temp.ordered('n1', '8'); perform pg_temp.ships('n1', '5'); perform pg_temp.books('n1', '5'); perform pg_temp.refused_three('n2'); end $do$;
+select is(pg_temp.at_buyer('n2'), pg_temp.at_buyer('n1'), '3 of 8 refused and to go again read at the buyer as 3 never delivered');
+select is(left(pg_temp.closes('n1'), 3) || ' ' || left(pg_temp.closes('n2'), 3), '{"o {"o', 'the seller closes the rest of both');
+select is(pg_temp.at_buyer('n1'), '8 ordered, 5 accepted, 3 open; confirmed, partly_received, pending_buyer; asked revise pending No good ones left 5; 5/0/0',
+  'the rest that was never delivered: the buyer has 3 open and is asked to go down to 5');
+select is(pg_temp.at_buyer('n2'), pg_temp.at_buyer('n1'), 'and the goods that were to go again leave the buyer with the same order and the same question');
+select is(pg_temp.agrees('n1') || '; ' || pg_temp.at_buyer('n1'), 'applied; 5 ordered, 5 accepted, 0 open; confirmed, received, in_sync; asked revise applied No good ones left 5; 5/0/0',
+  'the buyer agrees and its order is finished');
+select is(pg_temp.agrees('n2') || '; ' || pg_temp.at_buyer('n2'), 'applied; ' || pg_temp.at_buyer('n1'), 'and so it is where the goods were refused');
+-- a buyer that does not answer and closes its own rest instead
+create function pg_temp.buyer_closes(p_k text) returns text language sql as $f$
+  select left(pg_temp.as_user(2, format('select public.close_purchase_order_rest_v1(%L, %L, %s, ''Enough'', gen_random_uuid())::text', pg_temp.u(102), (o).id, (o).revision)), 40) from pg_temp.purchase(p_k) o
+$f$;
+do $do$ begin perform pg_temp.ordered('n3', '8'); perform pg_temp.ships('n3', '5'); perform pg_temp.books('n3', '5'); perform pg_temp.refused_three('n4');
+  perform pg_temp.closes('n3'), pg_temp.closes('n4'); end $do$;
+select is((select string_agg(left(pg_temp.buyer_closes(k), 3), ' ' order by k) from unnest(array['n3', 'n4']) k), '{"i {"i', 'a buyer that does not answer closes its own rest, in both');
+select is((select string_agg((select (o.closed_at is not null)::text from pg_temp.purchase(k) o), ' ' order by k) from unnest(array['n3', 'n4']) k), 'true true', 'and is done as well');
+select is(pg_temp.at_buyer('n4'), pg_temp.at_buyer('n3'), 'and its order reads the same');
 create function pg_temp.again(n int, p_ws int, p_order uuid, p_qty text, p_request uuid default gen_random_uuid(), p_line int default 1) returns text language sql as $f$
   select case when v like 'ERR%' then v else 'ok' end from (select pg_temp.as_user(n, format('select public.purchase_order_goods_again_v1(%L, %L, %s, %s, %L)::text', pg_temp.u(p_ws), p_order, p_line, p_qty, p_request)) as v) x
 $f$;
