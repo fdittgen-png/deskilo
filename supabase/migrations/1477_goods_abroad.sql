@@ -176,16 +176,24 @@ language sql stable security definer set search_path = public as $fn$
 $fn$;
 revoke execute on function public.goods_abroad_facts(uuid, uuid) from public, anon, authenticated;
 
+-- The record [p_record] as a page reads it: the way, who sends the goods, why, the day, and the name of who said it.
+create function public.goods_home_vat_told(p_record public.goods_home_vat_records) returns jsonb
+language sql stable security definer set search_path = public as $fn$
+  select jsonb_build_object(
+    'id', p_record.id, 'from', p_record.country_from, 'to', p_record.country_to, 'sender', p_record.sender,
+    'reason', p_record.reason, 'on', p_record.recorded_on,
+    'by', coalesce((select nullif(coalesce(nullif(public.profile_full_name(p), ''), p.display_name), '')
+                      from public.members m join public.profiles p on p.id = m.user_id
+                     where m.id = p_record.recorded_by_member_id), ''));
+$fn$;
+revoke execute on function public.goods_home_vat_told(public.goods_home_vat_records) from public, anon, authenticated;
+
 -- The records in force on the quote [p_quote_id] and the order [p_order_id]: the latest of each way. An order counts what was
 -- said on its quote.
 create function public.goods_home_vat_said(p_quote_id uuid, p_order_id uuid) returns jsonb
 language sql stable security definer set search_path = public as $fn$
   select coalesce(jsonb_agg(x.r order by x.r ->> 'from', x.r ->> 'to'), '[]'::jsonb) from (
-    select distinct on (h.country_from, h.country_to) jsonb_build_object(
-             'id', h.id, 'from', h.country_from, 'to', h.country_to, 'sender', h.sender, 'reason', h.reason, 'on', h.recorded_on,
-             'by', coalesce((select nullif(coalesce(nullif(public.profile_full_name(p), ''), p.display_name), '')
-                               from public.members m join public.profiles p on p.id = m.user_id
-                              where m.id = h.recorded_by_member_id), '')) as r
+    select distinct on (h.country_from, h.country_to) public.goods_home_vat_told(h) as r
       from public.goods_home_vat_records h
      where h.quote_id = p_quote_id or h.order_id = p_order_id
         or h.quote_id = (select o.origin_quote_id from public.customer_orders o where o.id = p_order_id)
@@ -365,6 +373,28 @@ end
 $fn$;
 revoke execute on function public.goods_abroad_facts_v1(uuid, uuid) from public, anon;
 grant execute on function public.goods_abroad_facts_v1(uuid, uuid) to authenticated;
+
+-- Who said that the home VAT is right for the goods of the invoice [p_invoice_id]: the records its lines name, for who issues
+-- invoices or sees the finances. The customer reads the lines, which say neither the reason nor the name.
+create function public.invoice_goods_home_vat_v1(p_workspace_id uuid, p_invoice_id uuid) returns jsonb
+language plpgsql stable security definer set search_path = public as $fn$
+begin
+  -- either right is enough: the one the reader holds is the one that is asked for
+  perform public.command_actor(p_workspace_id,
+    case when public.has_permission(p_workspace_id, 'viewFinances') then 'viewFinances' else 'issueInvoices' end,
+    p_refusal => 'you may not read who confirmed the VAT of this invoice');
+  return (
+    select coalesce(jsonb_agg(public.goods_home_vat_told(h) order by h.country_from, h.country_to), '[]'::jsonb)
+      from public.goods_home_vat_records h
+     where h.workspace_id = p_workspace_id
+       and h.id::text in (select l #>> '{commercial,home_vat,id}'
+                            from public.invoices i
+                            cross join lateral jsonb_array_elements(case when jsonb_typeof(i.lines) = 'array' then i.lines else '[]'::jsonb end) l
+                           where i.id = p_invoice_id and i.workspace_id = p_workspace_id));
+end
+$fn$;
+revoke execute on function public.invoice_goods_home_vat_v1(uuid, uuid) from public, anon;
+grant execute on function public.invoice_goods_home_vat_v1(uuid, uuid) to authenticated;
 
 -- Records that the home VAT is right for the goods of a quote or an order ([p_kind]) that go from [p_from] to [p_to], who sends
 -- them and why. Said again in the same words it adds nothing. Answers with the document's answer.

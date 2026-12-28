@@ -3,7 +3,7 @@
 -- goods take and who sends them; an order of a customer at home that is delivered abroad waits for a person who says that the
 -- home VAT is right; a customer without a country is asked for one; the invoice keeps who said so. Rolled back.
 begin;
-select plan(68);
+select plan(74);
 
 create function pg_temp.u(n int) returns uuid language sql immutable as $$
   select ('00000000-0000-4000-8000-0000a1b0' || lpad(n::text, 4, '0'))::uuid;
@@ -355,6 +355,35 @@ select set_config('o.own', pg_temp.order_of('c.own', '{"delivery_mode": "pickup"
 select is(pg_temp.run_as(1, format('select public.record_goods_home_vat_v1(%L, ''order'', %L, ''DE'', ''DE'', ''business'', ''Sold from the stand'')::jsonb ->> ''state''', pg_temp.u(101), current_setting('o.own'))), 'ok', 'fixture: said on an order of a member');
 select is(pg_temp.run_as(3, 'select count(*)::text from public.goods_home_vat_records') || ' ' || left(pg_temp.run_as(3, format('select public.customer_order_v1(%L, %L)::text', pg_temp.u(101), current_setting('o.own'))), 3),
   '0 ERR', 'whom the order is for reads neither the record nor the answer');
+
+-- ── who reads on the invoice who said it ──
+select set_config('i.berlin', (select x.invoice_id::text from public.customer_order_invoicings x where x.order_id = current_setting('o.berlin')::uuid), false);
+create function pg_temp.told_on_invoice(n int, p_workspace int default 101) returns text language sql as $$
+  select case when v like '[{%' then (select string_agg(concat_ws(' ', s ->> 'from', s ->> 'to', s ->> 'sender', s ->> 'reason', s ->> 'on', (s ->> 'by' <> '')::text), ' / ')
+                                        from jsonb_array_elements(v::jsonb) s) else v end
+    from (select pg_temp.run_as(n, format('select public.invoice_goods_home_vat_v1(%L, %L)::text', pg_temp.u(p_workspace), current_setting('i.berlin'))) v) x
+$$;
+insert into auth.users (id, instance_id, aud, role, email, encrypted_password, email_confirmed_at, created_at, updated_at)
+select pg_temp.u(n), '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated', 'goodsabroad' || n || '@example.test', '', now(), now(), now()
+  from generate_series(5, 6) n;
+insert into public.members (id, workspace_id, user_id, status, joined_at) values (pg_temp.u(206), pg_temp.u(101), pg_temp.u(5), 'active', '2026-01-01');
+insert into public.workspace_roles (id, workspace_id, key, permissions) values (pg_temp.u(812), pg_temp.u(101), 'reading', array['viewFinances']);
+insert into public.workspace_role_members (workspace_id, member_id, role_id) values (pg_temp.u(101), pg_temp.u(206), pg_temp.u(812));
+-- the customer of the invoice gets an account
+set local session_replication_role = replica;
+update public.members set user_id = pg_temp.u(6), status = 'active' where id = current_setting('c.depot')::uuid;
+set local session_replication_role = origin;
+insert into public.workspaces (id, name, country_code, currency_code, timezone, created_by) values (pg_temp.u(102), 'Another', 'FR', 'EUR', 'Europe/Paris', pg_temp.u(1));
+insert into public.members (id, workspace_id, user_id, is_owner, is_admin, status, joined_at)
+values (pg_temp.u(207), pg_temp.u(102), pg_temp.u(1), true, true, 'active', '2026-01-01');
+grant execute on all functions in schema pg_temp to authenticated, anon;
+select is(pg_temp.told_on_invoice(4), 'FR DE carrier_customer Said on the confirmed order ' || pg_temp.today() || ' true', 'who issues invoices reads the way, the sender, the reason, the day and the name');
+select is(pg_temp.told_on_invoice(5), pg_temp.told_on_invoice(4), 'who sees the finances reads the same');
+select is(pg_temp.told_on_invoice(2), 'ERR DKN01', 'another member is refused');
+select is(pg_temp.run_as(6, format('select count(*)::text from public.invoices where id = %L', current_setting('i.berlin'))) || ' ' || pg_temp.told_on_invoice(6), '1 ERR DKN01',
+  'the customer reads the invoice, and is refused who said it');
+select is(pg_temp.told_on_invoice(1, 102), '[]', 'an invoice of another business gives nothing');
+select is(pg_temp.told_on_invoice(5, 102), 'ERR DKN01', 'nor is another business asked');
 
 select * from finish();
 rollback;
