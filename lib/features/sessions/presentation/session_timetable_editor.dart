@@ -10,7 +10,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart' show FilteringTextInputFormatter;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../core/i18n/app_format.dart' show DateShape;
+import '../../../core/i18n/app_format.dart' show AppFormat, DateShape;
 import '../../../core/i18n/format_controller.dart';
 import '../../../core/i18n/week_start.dart';
 import '../../../core/ids/request_id.dart' show SameIntent;
@@ -25,6 +25,7 @@ import '../application/session_timetable_commands.dart';
 import '../domain/session_leader_refusal.dart';
 import '../domain/session_timetable.dart';
 import '../domain/timetable_field_refusal.dart';
+import '../providers/class_whatsapp_place.dart';
 import '../providers/session_course_providers.dart' show sessionCoursesProvider;
 import '../providers/session_providers.dart';
 import 'session_timetable_booked_note.dart';
@@ -189,6 +190,13 @@ abstract final class TimetableEditor {
     );
   }
 
+  /// The next day and the hours of [held], as they are told to somebody outside the app.
+  static String _nextTime(AppFormat format, TimetableEntry held, DateTime today) {
+    final day = nextDayOf(held, today);
+    String at(int minutes) => format.wallTime(DateTime.utc(day.year, day.month, day.day, 0, minutes));
+    return '${format.dates(DateShape.weekdayDate).format(day)}, ${at(held.startMinute)}–${at(held.startMinute + held.durationMinutes)}';
+  }
+
   /// The sheet of a new entry ([held] null) or of [held]; true when it was saved. A new entry drawn on the board starts
   /// where it was drawn ([at]).
   static Future<bool> open(
@@ -255,7 +263,16 @@ abstract final class TimetableEditor {
           return _refusalWords(l10n, refused);
         },
         builder: (context, refresh) => [
-          if (held != null) TimetableBookedNote(workspaceId: workspaceId, entryId: held.id),
+          if (held != null) ...[
+            TimetableBookedNote(workspaceId: workspaceId, entryId: held.id),
+            ref.watch(classWhatsappPlaceProvider)(
+              entryForWhatsapp(
+                held,
+                when: _nextTime(format, held, today),
+                gone: held.retired || (held.validUntil?.isBefore(today) ?? false),
+              ),
+            ),
+          ],
           TimetableEntryFields(
             workspaceId: workspaceId,
             draft: draft,

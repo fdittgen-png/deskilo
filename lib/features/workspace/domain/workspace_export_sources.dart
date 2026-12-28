@@ -457,8 +457,9 @@ const List<ExportSource> workspaceExportSources = [
   ExportSource.everyColumn('lease_terms'),
   ExportSource.everyColumn('lease_places'),
   ExportSource.everyColumn('level_sites'),
-  // The WhatsApp groups and the roles they are for, to whoever holds workspaceSettings.
+  // The WhatsApp groups, the roles they are for and the conversations tied to one, to whoever holds workspaceSettings.
   ExportSource.everyColumn('workspace_whatsapp_groups'), ExportSource.everyColumn('workspace_whatsapp_group_roles'),
+  ExportSource.everyColumn('conversation_whatsapp_groups'),
   ExportSource.everyColumn('lease_settlements'),
   ExportSource.everyColumn('room_rentals'),
   ExportSource.everyColumn('room_rental_fees'),

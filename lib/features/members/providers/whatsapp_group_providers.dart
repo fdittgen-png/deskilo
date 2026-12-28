@@ -40,3 +40,15 @@ final managedWhatsappGroupsProvider = FutureProvider.autoDispose.family<List<Man
   (ref, workspaceId) => ref.watch(whatsappGroupRepositoryProvider).all(workspaceId),
   name: 'managedWhatsappGroupsProvider',
 );
+
+/// The group a conversation goes on in, as the person may know of it.
+final conversationWhatsappProvider = FutureProvider.autoDispose.family<ConversationWhatsapp, String>(
+  (ref, conversationId) => ref.watch(whatsappGroupRepositoryProvider).ofConversation(conversationId),
+  name: 'conversationWhatsappProvider',
+);
+
+/// Who is to be taken out of a group of a business, for those who manage the groups.
+final whatsappLeaversProvider = FutureProvider.autoDispose.family<List<WhatsappLeaver>, String>(
+  (ref, workspaceId) => ref.watch(whatsappGroupRepositoryProvider).toTakeOut(workspaceId),
+  name: 'whatsappLeaversProvider',
+);

@@ -1,18 +1,23 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // The WhatsApp groups each kind of person of the Demo is given, read through the app's own provider in the whole Demo.
+import 'package:deskilo/app/app.dart';
 import 'package:deskilo/app/desk_members/demo_whatsapp_groups.dart';
+import 'package:deskilo/app/router.dart';
 import 'package:deskilo/core/demo/demo_fixture.dart';
 import 'package:deskilo/core/demo/demo_persona.dart';
 import 'package:deskilo/core/demo/demo_scope.dart';
 import 'package:deskilo/core/demo/seed/demo_class_bookings.dart' show demoYogaFlowId;
 import 'package:deskilo/core/links/link_launcher.dart';
+import 'package:deskilo/core/navigation/routes.dart';
 import 'package:deskilo/features/auth/providers/auth_providers.dart';
 import 'package:deskilo/features/members/application/whatsapp_group_commands.dart';
 import 'package:deskilo/features/members/domain/whatsapp_group.dart';
 import 'package:deskilo/features/members/providers/whatsapp_group_providers.dart';
 import 'package:deskilo/features/workspace/domain/member.dart';
 import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
@@ -81,5 +86,85 @@ void main() {
 
   test('the class of the group is one the Demo gives', () {
     expect(demoWhatsappGroups.singleWhere((group) => group.audience.kind == WhatsappAudienceKind.classOf).audience.id, demoYogaFlowId);
+  });
+
+  test('the conversation of the team goes on in the group for everybody, with the words of its last messages', () async {
+    final fixture = DemoFixture.build()..becomePersona(DemoPersona.owner);
+    final container = ProviderContainer(overrides: demoOverrides(fixture));
+    addTearDown(container.dispose);
+    container.listen(authStateProvider, (_, _) {});
+    await container.read(authStateProvider.future);
+    final repository = container.read(whatsappGroupRepositoryProvider);
+    expect((await repository.ofConversation('demo-conv-studio')).group?.name, 'Community');
+    expect(await repository.wordsAlong('demo-conv-studio', const ['demo-msg-4']), {'demo-msg-4': isNotEmpty});
+    expect((await repository.ofConversation('demo-conv-bruno')).group, isNull);
+  });
+
+  test('one person is to be taken out of a group: the owner is told, a member is not, and it goes when it is done', () async {
+    /// Those to be taken out as [persona] is told of them, and where they are read.
+    Future<(List<WhatsappLeaver>, WhatsappGroupRepository)> told(DemoPersona persona) async {
+      final container = ProviderContainer(overrides: demoOverrides(DemoFixture.build()..becomePersona(persona)));
+      addTearDown(container.dispose);
+      container
+        ..listen(authStateProvider, (_, _) {})
+        ..listen(myPermissionsProvider, (_, _) {});
+      await container.read(authStateProvider.future);
+      await container.read(currentWorkspaceProvider.future);
+      await pumpEventQueue();
+      final repository = container.read(whatsappGroupRepositoryProvider);
+      return (await repository.toTakeOut('ws-1'), repository);
+    }
+
+    final (leavers, from) = await told(DemoPersona.owner);
+    expect([for (final leaver in leavers) (leaver.memberId, leaver.group)], [(DemoPersona.member.memberId, 'Team')]);
+    await from.takenOut('ws-1', leavers.single.id);
+    expect(await from.toTakeOut('ws-1'), isEmpty);
+    await expectLater(told(DemoPersona.member), throwsA(anything));
+  });
+
+  testWidgets('word of a class goes to its group from the timetable: the text is copied and nothing opens outside', (tester) async {
+    final copied = <String>[];
+    tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(SystemChannels.platform, (call) async {
+      if (call.method == 'Clipboard.setData') copied.add((call.arguments as Map)['text'] as String);
+      return null;
+    });
+    addTearDown(() => tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(SystemChannels.platform, null));
+    tester.view
+      ..devicePixelRatio = 1
+      ..physicalSize = const Size(1440, 1000);
+    addTearDown(tester.view.reset);
+    final fixture = DemoFixture.build()..becomePersona(DemoPersona.admin);
+    await tester.pumpWidget(ProviderScope(overrides: demoOverrides(fixture), child: const DeskiloApp()));
+    await tester.pumpAndSettle();
+    final container = ProviderScope.containerOf(tester.element(find.byType(DeskiloApp)));
+    container.read(routerProvider).go(Routes.sessionTimetable);
+    await tester.pumpAndSettle();
+    await tester.tap(find.byWidgetPredicate((widget) => '${widget.key}'.contains('demo-timetable-yoga-flow-1, true')).first);
+    await tester.pumpAndSettle();
+    for (final key in ['class-whatsapp-send', 'whatsapp-send-begin-1', 'whatsapp-send-copy', 'whatsapp-send-open']) {
+      await tester.ensureVisible(find.byKey(ValueKey(key)));
+      await tester.tap(find.byKey(ValueKey(key)));
+      await tester.pumpAndSettle();
+    }
+    expect(copied.single, startsWith('Changed: Yoga flow, '));
+    expect(copied.single, contains('#/sessions/book'));
+    expect(fixture.outward.openedLinks, [Uri.parse(demoWhatsappGroups.last.link)]);
+  });
+
+  testWidgets('the class in the shop shows its group to a member with a place, who has no way to send', (tester) async {
+    tester.view
+      ..devicePixelRatio = 1
+      ..physicalSize = const Size(1440, 1000);
+    addTearDown(tester.view.reset);
+    final fixture = DemoFixture.build()..becomePersona(DemoPersona.member);
+    await tester.pumpWidget(ProviderScope(overrides: demoOverrides(fixture), child: const DeskiloApp()));
+    await tester.pumpAndSettle();
+    final container = ProviderScope.containerOf(tester.element(find.byType(DeskiloApp)));
+    container.read(routerProvider).go(Routes.sessionBooking);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Yoga flow').first);
+    await tester.pumpAndSettle();
+    expect(find.descendant(of: find.byKey(const ValueKey('class-offer')), matching: find.byKey(const ValueKey('whatsapp-group-whatsapp-yoga'))), findsOneWidget);
+    expect(find.byKey(const ValueKey('class-whatsapp-send')), findsNothing);
   });
 }

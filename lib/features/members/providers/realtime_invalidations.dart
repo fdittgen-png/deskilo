@@ -26,7 +26,7 @@ final membersInvalidations = [
     [clientRecordDisposalPreviewProvider, clientRecordHoldsProvider],
   ),
   // a group changed, or somebody said something of it; the page of one group asks for itself
-  InvalidationContribution(const [whatsappGroupsTable], [myWhatsappGroupsProvider, managedWhatsappGroupsProvider]),
+  InvalidationContribution(const [whatsappGroupsTable], [myWhatsappGroupsProvider, managedWhatsappGroupsProvider, conversationWhatsappProvider, whatsappLeaversProvider]),
   InvalidationContribution(
     const ['employment_terms', 'employee_bank_revisions'],
     [employmentOfProvider, employeesProvider],
