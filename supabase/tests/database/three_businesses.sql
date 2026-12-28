@@ -17,6 +17,66 @@
 -- entered. The tables of the platform (sign-in, files, secrets) keep the real time as well; no figure is read from them.
 -- Everything here is undone at the end; three_businesses_undone.sql proves it.
 -- utc-date-file: the word current_date is only looked for and replaced here; every day of the test is fixed or comes from the clock
+--
+-- THE CAST
+-- Halle aux Bureaux (A), Pézenas: a coworking space, registered for VAT, monthly returns. Members Ana (a full membership) and Ben (a half one).
+-- Atelier Souffle (B), Pézenas: a studio under the French scheme for small businesses (CGI art. 293 B): it charges no VAT and deducts none.
+--   Customers Dora, Emil and Fay. Teachers: Jonas, who is C and sends invoices, and Gil, who sends none and has no VAT number.
+-- Jonas Kern Bewegung (C), Freiburg: a freelancer in Germany, registered for VAT. Rents the room of A and teaches for B.
+-- A and B are linked as supplier and customer, A and C as well, and C and B.
+--
+-- THE FIGURES OF SEPTEMBER 2026, worked out by hand and written down before the first run. EUR.
+-- Prices with VAT are divided (net = gross / 1.2 or 1.055, rounded to the cent, VAT = the rest), prices without VAT are multiplied.
+--
+-- A sells                                                         net     VAT   gross   rate
+--   A1 membership of Ana, 240.00 with VAT                       200.00   40.00  240.00   20 %
+--   A2 membership of Ben, 130.00 with VAT (108.333)             108.33   21.67  130.00   20 %
+--   A3 coffee to Ana, 2 bags at 7.90 with VAT (14.976)           14.98    0.82   15.80  5.5 %
+--   A4 the room to C, 3 h and 2 h at 33.00 with VAT             137.50   27.50  165.00   20 %   (82.50 + 16.50, 55.00 + 11.00)
+--   A5 coffee to B, 12 bags at 6.35 without VAT (VAT 4.191)      76.20    4.19   80.39  5.5 %
+--   in all                                                      537.01   94.18  631.19
+--   Why these rates. Memberships and room: the normal rate. A4: letting a room by the hour is a service connected with a building,
+--     and its place is where the building stands (Directive 2006/112 art. 47, Regulation 282/2011 art. 31a; CGI art. 259 A 2). So the
+--     German business pays French VAT and there is NO reverse charge. The app holds the same rule: a supply is of the kind "property"
+--     unless it is said to be general, and property is taxed at home whoever the buyer is. A3 and A5: coffee beans to take home are
+--     food, 5.5 % (CGI art. 278-0 bis). A5 stays within France, so it is an ordinary sale, although B charges no VAT itself.
+-- A buys: 40 bags of coffee at 4.25 without VAT                 170.00    9.35  179.35  5.5 %   (deductible in full)
+-- A's return for September: 20 %: 445.83 net, 89.17 VAT. 5.5 %: 91.18 net, 5.01 VAT. Output 94.18, input 9.35, to pay 84.83.
+--   French VAT on services falls due when they are paid, on goods when they are delivered (CGI art. 269). Every service of this month
+--   is paid within it, so both ways of counting give the same figures.
+-- A's money: in 240.00 (Ana, transfer) + 130.00 (Ben, online) + 165.00 (C) + 50.00 (B, a part) = 585.00; out 179.35 (coffee) and the
+--   fee of the provider 2.15 (1.5 % + 0.20), so the provider pays out 127.85. The fee is a payment service without VAT (CGI art. 261 C).
+-- A is owed: Ana 15.80 (A3), B 30.39 (80.39 - 50.00), Ben and C nothing: 46.19 = 631.19 - 585.00. A owes nothing.
+-- A's stock of coffee, each lot at its own cost: opening 10 at 4.10 = 41.00, bought 40 at 4.25 = 170.00. Ana's 2 leave the opening lot,
+--   B's 12 the new one. Left 8 at 4.10 = 32.80 and 28 at 4.25 = 119.00: 36 bags, 151.80. (An average would give 151.92, first in first
+--   out 153.00: a mix-up shows.)
+--
+-- B sells, all without VAT (art. 293 B, category E)
+--   B1 Dora, a pass of 4 places     62.00     B2 Emil, a pass of 10 places   140.00     B3 Fay, one place   18.00     in all 220.00
+-- B buys
+--   A5 coffee from A   80.39 with VAT, none of it deductible: the VAT is part of the cost
+--   C1 one class taught by C   85.00 without VAT. General service between two businesses, the place is where the customer is (Directive
+--      art. 44, CGI art. 259 1°): reverse charge. That holds for B although it charges no VAT itself: it owes 17.00 of French VAT on it
+--      and may not deduct it (CGI art. 283-2, 293 B). C1 says so and carries 0.00 of VAT; the 17.00 are B's and stand on no invoice.
+--   G1 one class taught by Gil   41.50, no VAT, a bill made from the fee statement
+-- B's return: no turnover. The 17.00 are for a return that a business without VAT does not make in the app: named here, not asserted.
+-- B's money: in 62.00 (Dora) + 100.00 (Emil, a part) + 18.00 (Fay) = 180.00; out 50.00 (A) + 85.00 (C) + 41.50 (Gil) = 176.50.
+-- B is owed: Emil 40.00. B owes: A 30.39, the same as A is owed by B. The teachers nothing.
+-- B's stock of coffee: 12 bags, 80.39: VAT that cannot be deducted belongs to the cost of goods (PCG art. 213-31).
+-- Fee statements of B for September: C one class 85.00, answered by the invoice C1; Gil one class 41.50, his bill G1.
+-- Classes: 15 September with C: Dora, Emil and Fay came. 17 September with Gil: Dora came, Emil did not and his place is used up.
+--   Left on the passes: Dora 2 of 4, Emil 8 of 10.
+--
+-- C sells: C1, 85.00 net, 0.00 VAT, reverse charge (§ 13b, § 3a Abs. 2 UStG). C's return: no German VAT, 85.00 of services to another
+--   country of the Union, input tax 0.00.
+-- C buys: A4, 165.00. The 27.50 are FRENCH VAT: not deductible in a German return, only by the refund of Directive 2008/9. All of it is cost.
+-- C's money: in 85.00, out 165.00. C is owed nothing and owes nothing.
+--
+-- THE DAYS: 1 prices, items, opening stock. 2 memberships invoiced (A1, A2). 3 passes and the place sold and invoiced (B1, B2, B3), Dora and
+-- Fay pay, Emil pays a part. 4 Ana pays by transfer. 5 Ben pays online. 7 the coffee ordered on the 3rd arrives at A, 8 its bill, approved,
+-- 9 paid. The provider pays out. 10 coffee to Ana (A3). 11 B orders coffee from A, 14 A delivers and invoices (A5), 15 B receives it and
+-- takes the invoice over, 16 pays a part. 15 and 22 C has the room, 24 A4, 25 paid. 15 and 17 the classes. 30 fee statements, G1, C1, both
+-- paid. 3 to 5 October: checks, A's return, the three months closed.
 begin;
 select plan(9);
 
