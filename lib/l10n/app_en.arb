@@ -21417,6 +21417,10 @@
       }
     }
   },
+  "depositHoldRateChanged": "The VAT rate has changed since the deposit invoice was issued, so the app cannot make the final invoice. A tax adviser can say how this sale is invoiced.",
+  "@depositHoldRateChanged": {
+    "description": "in place of depositHoldExceeds: the final invoice is refused because the VAT rate of the sale changed after its deposit invoice"
+  },
   "depositHoldUnpaid": "The deposit invoice {number} is not paid yet: {amount} is due. The rest can be invoiced once it is paid, or once it is cancelled with a credit note.",
   "@depositHoldUnpaid": {
     "description": "the rest of a quote is not invoiced yet; number is the deposit invoice, amount is what is due and arrives formatted",
@@ -53210,7 +53214,7 @@
   "@orderAddressRefused": {
     "description": "The confirmation of an order was refused: its goods are delivered and it has no address."
   },
-  "orderAdvanceHint": "Once it is confirmed, this payment is a credit on the customer's account, and you assign it to the invoice later. Depending on the law your business is under, an advance may need an invoice of its own.",
+  "orderAdvanceHint": "Once it is confirmed, this payment is a credit on the customer's account, and you assign it to the invoice later.",
   "@orderAdvanceHint": {
     "description": "at the top of the form that records a payment received before the order is invoiced"
   },
@@ -53240,6 +53244,10 @@
         "type": "String"
       }
     }
+  },
+  "orderAdvanceVatHint": "VAT may fall due on this money when it comes in. The app makes no document for it in your country. Once it is confirmed, this payment is a credit on the customer's account, and you assign it to the invoice later.",
+  "@orderAdvanceVatHint": {
+    "description": "in the place of orderAdvanceHint where the business charges VAT and the app knows no deposit invoice for its country"
   },
   "orderAmountsOnConfirm": "Amounts are worked out when you confirm the order, from your own tax settings.",
   "@orderAmountsOnConfirm": {
@@ -53881,6 +53889,43 @@
   "orderPaymentVoid": "Invoice cancelled",
   "@orderPaymentVoid": {
     "description": "the chip of an invoiced order whose invoice was cancelled: it counts for nothing and nothing is owed on it"
+  },
+  "orderPaymentsLeftOutCount": "{count, plural, one{{count} payment on an order has no document: {amount}. VAT may fall due on it.} other{{count} payments on orders have no document: {amount}. VAT may fall due on them.}}",
+  "@orderPaymentsLeftOutCount": {
+    "description": "In the question before a VAT return is filed: how many payments on orders have no document, with their total; amount arrives formatted",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "orderPaymentsLeftOutEarlier": "This money came in before this period. It may already stand in an earlier return.",
+  "@orderPaymentsLeftOutEarlier": {
+    "description": "Under one payment on an order: the money came in before the first day of the period shown"
+  },
+  "orderPaymentsLeftOutIntro": "VAT may fall due on this money when it comes in. No document states it, so the figures of the return do not contain it.",
+  "@orderPaymentsLeftOutIntro": {
+    "description": "Under orderPaymentsLeftOutTitle: why the payments are listed"
+  },
+  "orderPaymentsLeftOutReason": "{reason, select, country{The app makes no deposit invoice in your country. A tax adviser can say how the VAT on it is stated.} switched_off{Standalone invoices are switched off, so no deposit invoice can be made.} part_used{A part of this payment went to another invoice, so no deposit invoice can be made for the rest.} not_made{No deposit invoice has been made for it.} other{No document states it.}}",
+  "@orderPaymentsLeftOutReason": {
+    "description": "Under one payment on an order: why it has no document. reason is a word of the server: country, switched_off, part_used, not_made",
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "orderPaymentsLeftOutTitle": "Payments on orders without a document",
+  "@orderPaymentsLeftOutTitle": {
+    "description": "Heading in the check of a period and on the page of a VAT return, above the payments on sales orders that have neither an invoice nor a deposit invoice"
+  },
+  "orderPaymentsLeftOutUnread": "Whether payments on orders have no document could not be read.",
+  "@orderPaymentsLeftOutUnread": {
+    "description": "In place of the list of payments on orders without a document, or in the question before a return is filed: the list could not be read"
   },
   "orderProjectClosed": "This project is closed. The order keeps it.",
   "@orderProjectClosed": {

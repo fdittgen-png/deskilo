@@ -37,7 +37,7 @@ typedef DemoOrderAccess = ({
 typedef _Asked = ({String draftId, int revision, DepositAsk ask, String said, String digest});
 
 /// The payments and the deposits of the orders of one Demo space.
-class DemoOrderDeposits implements QuoteDepositPort {
+class DemoOrderDeposits implements QuoteDepositPort, OrderPaymentsLeftOutReader {
   DemoOrderDeposits(this._orders, this._commands) {
     _money
       ..onPaymentCredited = _credited
@@ -47,6 +47,9 @@ class DemoOrderDeposits implements QuoteDepositPort {
   final DemoOrderAccess _orders;
   final DemoStandaloneInvoiceCommands _commands;
   final Map<String, _Asked> _open = {};
+
+  /// The name of a customer of a business as the business keeps it.
+  String? Function(String workspaceId, String subjectId)? customerName;
 
   /// Whether what is recorded now happened before the visitor came: it asks no function of the business.
   bool _past = false;
@@ -104,6 +107,16 @@ class DemoOrderDeposits implements QuoteDepositPort {
       _supported(workspaceId) &&
       _invoices(workspaceId);
 
+  /// Why the business of [workspaceId] has no deposit invoice for money on an order, by the server's rule; null where it has
+  /// one, or owes no VAT on that money.
+  NoDepositReason? _noneReason(String workspaceId) => !_commands.deposits.chargesVat(workspaceId)
+      ? null
+      : !_supported(workspaceId)
+      ? NoDepositReason.country
+      : _invoices(workspaceId)
+      ? null
+      : NoDepositReason.switchedOff;
+
   bool _supported(String workspaceId) =>
       demoTaxReference().quoteDepositSupported(_commands.deposits.countryOf(workspaceId));
 
@@ -127,11 +140,48 @@ class DemoOrderDeposits implements QuoteDepositPort {
         for (final d in book.standingOf(orderId: o.id, quoteId: o.quoteId)) book.sayOfOrder(d),
       ],
       'deposits_apply': _applies(workspaceId, o),
+      'deposits_none_reason': _noneReason(workspaceId)?.wire,
       'deposits_missing': [
         for (final a in left)
           if (a.missing case final missing?) {'payment_id': a.id, 'amount_minor': a.minor, 'missing': missing},
       ],
     };
+  }
+
+  /// Why the money that is left of [a] has no document, by the server's rule: the business before the payment.
+  NoDepositReason _leftOutReason(String workspaceId, DemoOrderAdvance a) =>
+      _noneReason(workspaceId) ??
+      (_left(a) < a.amountMinor
+          ? NoDepositReason.partUsed
+          : a.depositMissing != null
+          ? NoDepositReason.missing
+          : NoDepositReason.notMade);
+
+  @override
+  Future<List<OrderPaymentLeftOut>> read(OrderPaymentsPeriod period) async {
+    final ws = period.workspaceId;
+    if (!_commands.deposits.chargesVat(ws)) return const [];
+    return [
+      for (final (at, o) in _orders.all())
+        if (at == ws && o.status == OrderStatus.confirmed && o.invoice == null && o.kind.type != OrderType.returnOrder)
+          for (final a in o.advances)
+            if (_left(a) > 0 && !a.input.paidOn.isAfter(period.to))
+              OrderPaymentLeftOut(
+                orderId: o.id,
+                orderReference: o.reference ?? '',
+                paymentId: _creditOf(a)!,
+                customer: customerName?.call(ws, o.subjectId) ?? '',
+                day: a.input.paidOn,
+                amountMinor: _left(a),
+                currency: _orders.currency,
+                reason: _leftOutReason(ws, a),
+                missing: a.depositMissing ?? const [],
+                earlier: a.input.paidOn.isBefore(period.from),
+              ),
+    ]..sort((a, b) => switch (a.day.compareTo(b.day)) {
+      0 => a.orderReference.compareTo(b.orderReference),
+      final days => days,
+    });
   }
 
   /// Refuses while a deposit of [o] is unpaid: its money is recorded on that invoice, never on a second document.

@@ -222,6 +222,18 @@ void main() {
     expect((document.vatTotals.single.netCents, document.vatTotals.single.vatCents), (217980, 43596));
   });
 
+  test('a check says whether the VAT rate changed since the deposit; an older server does not', () {
+    QuoteConversionPrep read(Map<String, Object?> more) => QuoteConversionPrep.fromJson({
+      'draft_revision': 1,
+      'accepted_total_cents': '11000',
+      'preview': const {'missing': ['deposit_exceeds']},
+      ...more,
+    });
+    expect(read(const {'deposit_rate_changed': true}).depositRateChanged, isTrue);
+    expect(read(const {'deposit_rate_changed': false}).depositRateChanged, isFalse);
+    expect(read(const {}).depositRateChanged, isFalse);
+  });
+
   test('the refusals: the country, what may not be asked, and those of the quote', () async {
     final country = _depositRefusal(await _ask(_refusing(DkCode.dkq18, '{"reason": "country", "country": "DE"}')));
     expect(country.kind, QuoteDepositRefusalKind.country);

@@ -15,6 +15,7 @@ AS $function$
       join public.invoices i on i.id = d.invoice_id join public.workspaces w on w.id = d.workspace_id), '[]'::jsonb),
     -- whether a payment that is confirmed now makes its deposit invoice: the page says so while one waits
     'deposits_apply', public.order_deposit_applies(p_order),
+    'deposits_none_reason', public.order_deposit_none_reason(p_order.workspace_id, public.workspace_today(p_order.workspace_id)),
     'deposits_missing', coalesce((select jsonb_agg(jsonb_build_object('payment_id', a.payment_id, 'amount_minor', a.left_minor,
         'missing', to_jsonb(string_to_array(p.deposit_missing, ','))) order by a.recorded_at, a.payment_id)
       from public.customer_order_advances(p_order) a join public.customer_order_payments p on p.event_id = a.event_id

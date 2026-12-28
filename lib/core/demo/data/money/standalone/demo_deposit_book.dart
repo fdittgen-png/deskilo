@@ -369,9 +369,12 @@ class DemoDepositBook {
   /// The country of the business of [workspaceId], '' when it names none.
   String countryOf(String workspaceId) => _seller(workspaceId).country;
 
-  ({String country, String language}) _seller(String workspaceId) {
+  /// Whether the business of [workspaceId] charges VAT.
+  bool chargesVat(String workspaceId) => _seller(workspaceId).vat;
+
+  ({String country, String language, bool vat}) _seller(String workspaceId) {
     final w = _b.business?.workspaces.where((w) => w.id == workspaceId).firstOrNull;
-    return (country: w?.countryCode ?? '', language: w?.defaultLocale ?? '');
+    return (country: w?.countryCode ?? '', language: w?.defaultLocale ?? '', vat: w?.vatRegime == 'vat_registered');
   }
 
   /// Whether the deposit of [memberId] is "arrhes": a private customer's only, in a country that knows the word.

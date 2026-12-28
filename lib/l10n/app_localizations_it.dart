@@ -15984,6 +15984,10 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String get depositHoldRateChanged =>
+      'L\'aliquota IVA è cambiata da quando è stata emessa la fattura di acconto, quindi l\'app non può emettere la fattura finale. Un consulente fiscale può dirle come si fattura questa vendita.';
+
+  @override
   String depositHoldUnpaid(String number, String amount) {
     return 'La fattura di acconto $number non è ancora pagata: restano da pagare $amount. Il resto si può fatturare appena è pagata, o annullata con una nota di credito.';
   }
@@ -40149,7 +40153,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get orderAdvanceHint =>
-      'Una volta confermato, questo pagamento è un credito sul conto del cliente, che assegnerà in seguito alla fattura. A seconda della legge a cui è soggetta la sua azienda, un anticipo può richiedere una fattura propria.';
+      'Una volta confermato, questo pagamento è un credito sul conto del cliente, che assegnerà in seguito alla fattura.';
 
   @override
   String orderAdvancePending(String amount) {
@@ -40165,6 +40169,10 @@ class AppLocalizationsIt extends AppLocalizations {
   String orderAdvanceTooHigh(String amount) {
     return 'I pagamenti di un ordine non superano mai il suo totale. Si possono ancora registrare $amount.';
   }
+
+  @override
+  String get orderAdvanceVatHint =>
+      'L\'IVA su questo denaro può essere dovuta appena viene ricevuto. L\'app non emette alcun documento per questo nel suo paese. Una volta confermato, questo pagamento è un credito sul conto del cliente, che assegnerà in seguito alla fattura.';
 
   @override
   String get orderAmountsOnConfirm =>
@@ -40586,6 +40594,47 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get orderPaymentVoid => 'Fattura annullata';
+
+  @override
+  String orderPaymentsLeftOutCount(int count, String amount) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count pagamenti di ordini non hanno un documento: $amount. Può essere dovuta l\'IVA.',
+      one:
+          '$count pagamento di un ordine non ha un documento: $amount. Può essere dovuta l\'IVA.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get orderPaymentsLeftOutEarlier =>
+      'Questo denaro è stato ricevuto prima di questo periodo. Potrebbe già figurare in una dichiarazione precedente.';
+
+  @override
+  String get orderPaymentsLeftOutIntro =>
+      'L\'IVA su questo denaro può essere dovuta appena viene ricevuto. Nessun documento lo riporta, quindi i dati della dichiarazione non lo comprendono.';
+
+  @override
+  String orderPaymentsLeftOutReason(String reason) {
+    String _temp0 = intl.Intl.selectLogic(reason, {
+      'country': 'L\'app non emette fatture di acconto nel suo paese. Un consulente fiscale può dirle come si dichiara la relativa IVA.',
+      'switched_off': 'Le fatture singole sono disattivate, quindi non è possibile emettere una fattura di acconto.',
+      'part_used': 'Una parte di questo pagamento è andata a un\'altra fattura, quindi non è possibile emettere una fattura di acconto per il resto.',
+      'not_made':
+          'Non è stata emessa alcuna fattura di acconto per questo pagamento.',
+      'other': 'Nessun documento lo riporta.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get orderPaymentsLeftOutTitle => 'Pagamenti di ordini senza documento';
+
+  @override
+  String get orderPaymentsLeftOutUnread =>
+      'Non è stato possibile leggere se ci sono pagamenti di ordini senza documento.';
 
   @override
   String get orderProjectClosed =>

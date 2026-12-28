@@ -722,6 +722,13 @@ Vous voulez que chaque facture fournisseur approuvée compte dans la déclaratio
 - **Avant le dépôt, l'application demande confirmation.** Tant qu'une facture manque, ou que la liste n'a pas pu être lue, **Marquer comme déposée**, le fichier de dépôt et **Déposer via MTD** posent d'abord la question. **Annuler** ne dépose rien. **Déclarer quand même** continue sans les factures absentes.
 - **Une facture d'une période déjà déposée** reste dans la liste des déclarations suivantes jusqu'à ce que sa TVA soit indiquée. La prochaine déclaration que vous préparez la reprend alors comme correction.
 - Une entreprise qui ne facture pas de TVA n'en déduit pas : ses factures ne demandent rien.
+- **Les paiements sur commandes sans document** ont leur propre liste, sur la page de la déclaration et dans la vérification d'une période : l'argent confirmé sur une commande qui n'a ni sa facture ni une facture d'acompte, avec la commande, le client, le jour et le montant. La liste ne change pas les chiffres de la déclaration. Une entreprise sans TVA n'en a pas. Chaque paiement dit pourquoi il y figure :
+  - L'application n'établit pas de facture d'acompte dans votre pays (elle le fait aujourd'hui en France et au Royaume-Uni) : demandez à un conseiller fiscal comment déclarer la TVA correspondante.
+  - Les factures ponctuelles sont désactivées : activez **Factures ponctuelles**, et la facture d'acompte peut être établie.
+  - Il manque quelque chose pour la facture : la liste le nomme. Complétez-le sur la page de la commande, puis choisissez **Établir la facture d'acompte**.
+  - Aucune facture d'acompte n'a été établie, par exemple parce que l'argent a été reçu avant que l'application n'en établisse : choisissez **Établir la facture d'acompte**. Le paiement quitte la liste, et la vérification et la déclaration sont relues.
+  - Une partie a servi à une autre facture : aucune facture d'acompte ne peut être établie pour le reste. Facturez la commande, et le paiement quitte la liste.
+- **L'argent d'une période précédente** reste dans cette liste tant qu'il n'a pas de document, et la liste le dit : il peut déjà figurer dans une déclaration précédente. Regardez-y avant d'établir la facture d'acompte. Le bouton demande le droit d'émettre des factures ; qui peut seulement lire les finances voit les paiements et **Ouvrir la commande**. Avant le dépôt, l'application vous interroge aussi sur ces paiements.
 
 **Voir aussi:** [Préparer la déclaration de TVA](help:user.money.vat.declaration) · [Remplir une facture fournisseur](help:user.money.purchases.bill-form)
 

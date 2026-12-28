@@ -16026,6 +16026,10 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get depositHoldRateChanged =>
+      'Le taux de TVA a changé depuis l\'émission de la facture d\'acompte : l\'application ne peut donc pas établir la facture finale. Un conseiller fiscal peut dire comment facturer cette vente.';
+
+  @override
   String depositHoldUnpaid(String number, String amount) {
     return 'La facture d’acompte $number n’est pas encore payée : $amount restent dus. Le solde peut être facturé dès qu’elle est payée, ou annulée par un avoir.';
   }
@@ -40244,7 +40248,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get orderAdvanceHint =>
-      'Une fois confirmé, ce paiement est un crédit sur le compte du client, que vous affectez plus tard à la facture. Selon le droit applicable à votre entreprise, un acompte peut nécessiter sa propre facture.';
+      'Une fois confirmé, ce paiement est un crédit sur le compte du client, que vous affectez plus tard à la facture.';
 
   @override
   String orderAdvancePending(String amount) {
@@ -40260,6 +40264,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String orderAdvanceTooHigh(String amount) {
     return 'Les paiements d\'une commande ne dépassent jamais son total. $amount peuvent encore être enregistrés.';
   }
+
+  @override
+  String get orderAdvanceVatHint =>
+      'La TVA sur cet argent peut être exigible dès qu\'il est reçu. L\'application n\'établit pas de document pour cela dans votre pays. Une fois confirmé, ce paiement est un crédit sur le compte du client, que vous affectez plus tard à la facture.';
 
   @override
   String get orderAmountsOnConfirm =>
@@ -40684,6 +40692,48 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get orderPaymentVoid => 'Facture annulée';
+
+  @override
+  String orderPaymentsLeftOutCount(int count, String amount) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count paiements sur des commandes n\'ont pas de document : $amount. La TVA peut être exigible sur ce montant.',
+      one:
+          '$count paiement sur une commande n\'a pas de document : $amount. La TVA peut être exigible sur ce montant.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get orderPaymentsLeftOutEarlier =>
+      'Cet argent a été reçu avant cette période. Il peut déjà figurer dans une déclaration précédente.';
+
+  @override
+  String get orderPaymentsLeftOutIntro =>
+      'La TVA sur cet argent peut être exigible dès qu\'il est reçu. Aucun document ne le mentionne : les chiffres de la déclaration ne le contiennent donc pas.';
+
+  @override
+  String orderPaymentsLeftOutReason(String reason) {
+    String _temp0 = intl.Intl.selectLogic(reason, {
+      'country': 'L\'application n\'établit pas de facture d\'acompte dans votre pays. Un conseiller fiscal peut dire comment déclarer la TVA correspondante.',
+      'switched_off': 'Les factures ponctuelles sont désactivées : aucune facture d\'acompte ne peut être établie.',
+      'part_used': 'Une partie de ce paiement a servi à une autre facture : aucune facture d\'acompte ne peut être établie pour le reste.',
+      'not_made':
+          'Aucune facture d\'acompte n\'a été établie pour ce paiement.',
+      'other': 'Aucun document ne le mentionne.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get orderPaymentsLeftOutTitle =>
+      'Paiements sur commandes sans document';
+
+  @override
+  String get orderPaymentsLeftOutUnread =>
+      'Impossible de lire si des paiements sur commandes n\'ont pas de document.';
 
   @override
   String get orderProjectClosed =>

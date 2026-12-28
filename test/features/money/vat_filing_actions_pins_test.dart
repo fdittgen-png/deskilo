@@ -93,7 +93,7 @@ void main() {
       addTearDown(() => tester.binding.setSurfaceSize(null));
       await tester.pumpWidget(
         ProviderScope(
-          overrides: [...standardTestOverrides(money: money, workspace: workspace), noBillLeftOut()],
+          overrides: [...standardTestOverrides(money: money, workspace: workspace), ...nothingLeftOut()],
           child: const DeskiloApp(),
         ),
       );
@@ -127,7 +127,7 @@ void main() {
     addTearDown(() => tester.binding.setSurfaceSize(null));
     await tester.pumpWidget(
       ProviderScope(
-        overrides: [...standardTestOverrides(money: money, workspace: workspace), noBillLeftOut()],
+        overrides: [...standardTestOverrides(money: money, workspace: workspace), ...nothingLeftOut()],
         child: const DeskiloApp(),
       ),
     );

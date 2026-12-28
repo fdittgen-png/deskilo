@@ -15867,6 +15867,10 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get depositHoldRateChanged =>
+      'The VAT rate has changed since the deposit invoice was issued, so the app cannot make the final invoice. A tax adviser can say how this sale is invoiced.';
+
+  @override
   String depositHoldUnpaid(String number, String amount) {
     return 'The deposit invoice $number is not paid yet: $amount is due. The rest can be invoiced once it is paid, or once it is cancelled with a credit note.';
   }
@@ -39811,7 +39815,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get orderAdvanceHint =>
-      'Once it is confirmed, this payment is a credit on the customer\'s account, and you assign it to the invoice later. Depending on the law your business is under, an advance may need an invoice of its own.';
+      'Once it is confirmed, this payment is a credit on the customer\'s account, and you assign it to the invoice later.';
 
   @override
   String orderAdvancePending(String amount) {
@@ -39827,6 +39831,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String orderAdvanceTooHigh(String amount) {
     return 'The payments of an order never pass its total. $amount can still be recorded.';
   }
+
+  @override
+  String get orderAdvanceVatHint =>
+      'VAT may fall due on this money when it comes in. The app makes no document for it in your country. Once it is confirmed, this payment is a credit on the customer\'s account, and you assign it to the invoice later.';
 
   @override
   String get orderAmountsOnConfirm =>
@@ -40247,6 +40255,47 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get orderPaymentVoid => 'Invoice cancelled';
+
+  @override
+  String orderPaymentsLeftOutCount(int count, String amount) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count payments on orders have no document: $amount. VAT may fall due on them.',
+      one:
+          '$count payment on an order has no document: $amount. VAT may fall due on it.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get orderPaymentsLeftOutEarlier =>
+      'This money came in before this period. It may already stand in an earlier return.';
+
+  @override
+  String get orderPaymentsLeftOutIntro =>
+      'VAT may fall due on this money when it comes in. No document states it, so the figures of the return do not contain it.';
+
+  @override
+  String orderPaymentsLeftOutReason(String reason) {
+    String _temp0 = intl.Intl.selectLogic(reason, {
+      'country': 'The app makes no deposit invoice in your country. A tax adviser can say how the VAT on it is stated.',
+      'switched_off': 'Standalone invoices are switched off, so no deposit invoice can be made.',
+      'part_used': 'A part of this payment went to another invoice, so no deposit invoice can be made for the rest.',
+      'not_made': 'No deposit invoice has been made for it.',
+      'other': 'No document states it.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get orderPaymentsLeftOutTitle =>
+      'Payments on orders without a document';
+
+  @override
+  String get orderPaymentsLeftOutUnread =>
+      'Whether payments on orders have no document could not be read.';
 
   @override
   String get orderProjectClosed =>

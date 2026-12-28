@@ -267,6 +267,11 @@ class _InvoiceFromDocumentState
     return deposit == null ? null : (hold: hold, deposit: deposit);
   }
 
+  /// Whether the invoice is refused because the VAT rate changed since its deposit. Said without the deposit's number, which
+  /// the check does not name for an order without a quote.
+  bool get _rateChanged =>
+      (_attempt.basis?.depositRateChanged ?? false) && DepositHold.of(_missing) == DepositHold.exceeds;
+
   /// The invoice is checked again when the person comes back from the payment or the credit note of the deposit.
   Future<void> _checkAgain() async {
     if (mounted && !_attempt.busy && !_attempt.isUnknown) await _check();
@@ -286,9 +291,10 @@ class _InvoiceFromDocumentState
   List<Widget> _steps(BuildContext context, _Invoicing s) {
     final l10n = context.l10n;
     final words = _source.words(l10n);
-    final held = _held();
+    final rateChanged = _rateChanged;
+    final held = rateChanged ? null : _held();
     // the deposit's own words say it all when nothing else is missing
-    final saysAll = held != null && DepositHold.isAllOf(_missing);
+    final saysAll = (rateChanged || held != null) && DepositHold.isAllOf(_missing);
     final said = saysAll ? null : _said(l10n, words);
     final prep = _attempt.basis;
     return [
@@ -330,6 +336,7 @@ class _InvoiceFromDocumentState
         child: Text(l10n.quoteConvertCheck),
       ),
       if (said != null) ...[const FormGap(), Text(said, key: _key('said'))],
+      if (rateChanged) ...[const FormGap(), Text(l10n.depositHoldRateChanged, key: _key('deposit-rate-changed'))],
       if (held case (:final hold, :final deposit)?) ...[
         const FormGap(),
         QuoteDepositHold(

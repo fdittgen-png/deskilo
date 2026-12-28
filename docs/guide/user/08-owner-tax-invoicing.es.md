@@ -722,6 +722,13 @@ Quiere que cada factura de proveedor aprobada cuente en la declaración de IVA. 
 - **Antes de presentar, la aplicación pregunta.** Mientras falte una factura, o si no se ha podido leer la lista, **Marcar como presentada**, el archivo de presentación y **Presentar por MTD** preguntan primero. **Cancelar** no presenta nada. **Presentar de todos modos** continúa sin las facturas que faltan.
 - **Una factura de un periodo ya presentado** sigue en la lista de las declaraciones posteriores hasta que se indique su IVA. La siguiente declaración que prepare la recoge entonces como corrección.
 - Una empresa que no cobra IVA no lo deduce: sus facturas no piden nada.
+- **Los pagos de pedidos sin documento** tienen su propia lista, en la página de la declaración y en la comprobación de un periodo: dinero confirmado de un pedido que no tiene ni su factura ni una factura de anticipo, con el pedido, el cliente, el día y el importe. La lista no cambia las cifras de la declaración. Una empresa sin IVA no tiene ninguno. Cada pago dice por qué está ahí:
+  - La aplicación no emite facturas de anticipo en su país (hoy lo hace en Francia y el Reino Unido): pregunte a un asesor fiscal cómo se declara el IVA de ese pago.
+  - Las facturas independientes están desactivadas: active **Facturas independientes** y se podrá emitir la factura de anticipo.
+  - Falta algo para la factura: la lista lo nombra. Complételo en la página del pedido y elija después **Emitir la factura de anticipo**.
+  - No se ha emitido ninguna factura de anticipo, por ejemplo porque el dinero se recibió antes de que la aplicación las emitiera: elija **Emitir la factura de anticipo**. El pago sale de la lista, y la comprobación y la declaración se leen de nuevo.
+  - Una parte se destinó a otra factura: no se puede emitir una factura de anticipo por el resto. Facture el pedido y el pago saldrá de la lista.
+- **El dinero de un periodo anterior** permanece en esa lista hasta que tiene un documento, y la lista lo dice: es posible que ya figure en una declaración anterior. Mírelo allí antes de emitir la factura de anticipo. El botón requiere el derecho de emitir facturas; quien solo puede leer las finanzas ve los pagos y **Abrir el pedido**. Antes de presentar, la aplicación le pregunta también por estos pagos.
 
 **Véase también:** [Preparar la declaración del IVA](help:user.money.vat.declaration) · [Rellenar una factura de proveedor](help:user.money.purchases.bill-form)
 

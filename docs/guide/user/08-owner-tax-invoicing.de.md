@@ -722,6 +722,13 @@ Sie möchten, dass jede genehmigte Lieferantenrechnung in der Umsatzsteuer-Voran
 - **Vor der Abgabe fragt die App nach.** Solange eine Rechnung fehlt oder die Liste nicht gelesen werden konnte, fragen **Als abgegeben markieren**, die Datei für das Finanzamt und **Über MTD einreichen** zuerst. **Abbrechen** gibt nichts ab. **Trotzdem abgeben** macht ohne die fehlenden Rechnungen weiter.
 - **Eine Rechnung aus einem schon abgegebenen Zeitraum** bleibt in der Liste späterer Voranmeldungen, bis ihre Vorsteuer angegeben ist. Die nächste Voranmeldung, die Sie vorbereiten, führt sie dann als Berichtigung.
 - Ein Betrieb, der keine Umsatzsteuer berechnet, zieht keine Vorsteuer ab: Seine Rechnungen verlangen nichts.
+- **Zahlungen zu Aufträgen ohne Beleg** stehen in einer eigenen Liste, auf der Seite der Voranmeldung und in der Prüfung eines Zeitraums: bestätigtes Geld auf einem Auftrag, der weder seine Rechnung noch eine Anzahlungsrechnung hat, mit Auftrag, Kunde, Tag und Betrag. Die Liste ändert die Zahlen der Voranmeldung nicht. Ein Unternehmen ohne Umsatzsteuer hat keine. Bei jeder Zahlung steht, warum sie dort ist:
+  - Die App erstellt in Ihrem Land keine Anzahlungsrechnung (heute tut sie es in Frankreich und im Vereinigten Königreich): Fragen Sie eine Steuerberatung, wie die Umsatzsteuer darauf gemeldet wird.
+  - Einzelrechnungen sind ausgeschaltet: Schalten Sie **Einzelrechnungen** ein, dann kann die Anzahlungsrechnung erstellt werden.
+  - Für die Rechnung fehlt etwas: Die Liste nennt es. Ergänzen Sie es auf der Seite des Auftrags und wählen Sie dann **Anzahlungsrechnung erstellen**.
+  - Es wurde keine Anzahlungsrechnung erstellt, zum Beispiel weil das Geld einging, bevor die App sie erstellte: Wählen Sie **Anzahlungsrechnung erstellen**. Die Zahlung verlässt die Liste, und die Prüfung und die Voranmeldung werden neu gelesen.
+  - Ein Teil ging an eine andere Rechnung: Für den Rest kann keine Anzahlungsrechnung erstellt werden. Rechnen Sie den Auftrag ab, dann verlässt die Zahlung die Liste.
+- **Geld aus einem früheren Zeitraum** bleibt in dieser Liste, bis es einen Beleg hat, und sagt es: Es kann schon in einer früheren Meldung stehen. Sehen Sie dort nach, bevor Sie die Anzahlungsrechnung erstellen. Der Knopf braucht das Recht, Rechnungen auszustellen; wer die Finanzen nur lesen darf, sieht die Zahlungen und **Auftrag öffnen**. Vor der Abgabe fragt die App auch nach diesen Zahlungen.
 
 **Siehe auch:** [Die Umsatzsteuer-Voranmeldung vorbereiten](help:user.money.vat.declaration) · [Eine Lieferantenrechnung ausfüllen](help:user.money.purchases.bill-form)
 

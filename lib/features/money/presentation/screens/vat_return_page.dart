@@ -26,6 +26,7 @@ import '../../providers/credit_providers.dart';
 import '../../providers/recorded_invoices.dart';
 import '../../providers/vat_declaration_providers.dart';
 import '../vat_tax_point_labels.dart';
+import '../widgets/order_payments_left_out_section.dart';
 import '../widgets/till_sales_left_out_section.dart';
 import '../widgets/vat_left_out_section.dart';
 
@@ -83,6 +84,13 @@ class _VatReturnPageState extends ConsumerState<VatReturnPage> {
               start: r.declaration.periodStart,
               end: r.declaration.periodEnd,
             ),
+            OrderPaymentsLeftOutSection(
+              period: (
+                workspaceId: ref.watch(invoicingBusinessProvider).id,
+                from: r.declaration.periodStart,
+                to: r.declaration.periodEnd,
+              ),
+            ),
             if (r.declaration.abroadNetCents != 0)
               Padding(
                 padding: AppSpacing.mdAll,
@@ -123,7 +131,7 @@ class _Boxes extends StatelessWidget {
     required this.currency,
   });
 
-  /// What stands above the boxes: the sales at the till and the bills the return leaves out.
+  /// What stands above the boxes: the sales at the till, the bills and the payments on orders the return leaves out.
   final Widget leading;
   final List<VatBoxDocuments> boxes;
   final ValueNotifier<String?> chosen;

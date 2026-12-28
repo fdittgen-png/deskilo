@@ -24032,6 +24032,12 @@ abstract class AppLocalizations {
   /// **'The deposit invoice {number} is only partly paid: {amount} is still due. The rest can be invoiced once it is paid in full, or once it is cancelled with a credit note.'**
   String depositHoldPartly(String number, String amount);
 
+  /// in place of depositHoldExceeds: the final invoice is refused because the VAT rate of the sale changed after its deposit invoice
+  ///
+  /// In en, this message translates to:
+  /// **'The VAT rate has changed since the deposit invoice was issued, so the app cannot make the final invoice. A tax adviser can say how this sale is invoiced.'**
+  String get depositHoldRateChanged;
+
   /// the rest of a quote is not invoiced yet; number is the deposit invoice, amount is what is due and arrives formatted
   ///
   /// In en, this message translates to:
@@ -61337,7 +61343,7 @@ abstract class AppLocalizations {
   /// at the top of the form that records a payment received before the order is invoiced
   ///
   /// In en, this message translates to:
-  /// **'Once it is confirmed, this payment is a credit on the customer\'s account, and you assign it to the invoice later. Depending on the law your business is under, an advance may need an invoice of its own.'**
+  /// **'Once it is confirmed, this payment is a credit on the customer\'s account, and you assign it to the invoice later.'**
   String get orderAdvanceHint;
 
   /// on an order's page: what was recorded as received before the invoice and nobody confirmed yet; the amount arrives formatted, such as €40.00
@@ -61357,6 +61363,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The payments of an order never pass its total. {amount} can still be recorded.'**
   String orderAdvanceTooHigh(String amount);
+
+  /// in the place of orderAdvanceHint where the business charges VAT and the app knows no deposit invoice for its country
+  ///
+  /// In en, this message translates to:
+  /// **'VAT may fall due on this money when it comes in. The app makes no document for it in your country. Once it is confirmed, this payment is a credit on the customer\'s account, and you assign it to the invoice later.'**
+  String get orderAdvanceVatHint;
 
   /// sales orders: the orders list, editor and page (#4623)
   ///
@@ -61999,6 +62011,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Invoice cancelled'**
   String get orderPaymentVoid;
+
+  /// In the question before a VAT return is filed: how many payments on orders have no document, with their total; amount arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} payment on an order has no document: {amount}. VAT may fall due on it.} other{{count} payments on orders have no document: {amount}. VAT may fall due on them.}}'**
+  String orderPaymentsLeftOutCount(int count, String amount);
+
+  /// Under one payment on an order: the money came in before the first day of the period shown
+  ///
+  /// In en, this message translates to:
+  /// **'This money came in before this period. It may already stand in an earlier return.'**
+  String get orderPaymentsLeftOutEarlier;
+
+  /// Under orderPaymentsLeftOutTitle: why the payments are listed
+  ///
+  /// In en, this message translates to:
+  /// **'VAT may fall due on this money when it comes in. No document states it, so the figures of the return do not contain it.'**
+  String get orderPaymentsLeftOutIntro;
+
+  /// Under one payment on an order: why it has no document. reason is a word of the server: country, switched_off, part_used, not_made
+  ///
+  /// In en, this message translates to:
+  /// **'{reason, select, country{The app makes no deposit invoice in your country. A tax adviser can say how the VAT on it is stated.} switched_off{Standalone invoices are switched off, so no deposit invoice can be made.} part_used{A part of this payment went to another invoice, so no deposit invoice can be made for the rest.} not_made{No deposit invoice has been made for it.} other{No document states it.}}'**
+  String orderPaymentsLeftOutReason(String reason);
+
+  /// Heading in the check of a period and on the page of a VAT return, above the payments on sales orders that have neither an invoice nor a deposit invoice
+  ///
+  /// In en, this message translates to:
+  /// **'Payments on orders without a document'**
+  String get orderPaymentsLeftOutTitle;
+
+  /// In place of the list of payments on orders without a document, or in the question before a return is filed: the list could not be read
+  ///
+  /// In en, this message translates to:
+  /// **'Whether payments on orders have no document could not be read.'**
+  String get orderPaymentsLeftOutUnread;
 
   /// Under the project of an order when that project was closed since.
   ///

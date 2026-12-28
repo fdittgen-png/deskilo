@@ -16,6 +16,7 @@ import 'former_member_providers.dart';
 import 'goods_delivery_providers.dart';
 import 'money_providers.dart';
 import 'month_bills_provider.dart';
+import 'order_payments_left_out_providers.dart';
 import 'payment_reversals_provider.dart';
 import 'pickable_units_provider.dart';
 import 'premises_lease_providers.dart';
@@ -50,6 +51,13 @@ final moneyInvalidations = [
     vatDeclarationsProvider,
     vatReturnBoxesProvider,
   ]),
+  // a payment on an order gets its document, or money comes in, moves or goes back: what stands beside the return
+  InvalidationContribution(
+    const ['customer_orders', 'customer_quote_deposits', 'invoices', 'invoice_matches', 'ledger_entries'],
+    [orderPaymentsLeftOutProvider],
+  ),
+  // a deposit invoice made from a payment is a document of the return
+  InvalidationContribution(const ['customer_quote_deposits'], [vatDeclarationsProvider, vatReturnBoxesProvider]),
   InvalidationContribution(
     const ['ledger_entries', 'payment_intents', 'quota_extensions'],
     [

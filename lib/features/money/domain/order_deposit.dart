@@ -65,10 +65,40 @@ class OrderDepositMissing {
   final List<String> missing;
 }
 
+/// Why money that came in for an order has no document of its own.
+enum NoDepositReason {
+  /// The app knows no deposit invoice for the country of the business.
+  country('country'),
+
+  /// The business has standalone invoices switched off.
+  switchedOff('switched_off'),
+
+  /// The issuer missed something for it.
+  missing('missing'),
+
+  /// A part of the money went to another invoice, so none can be made over the whole payment.
+  partUsed('part_used'),
+
+  /// It can be made now: the money came in before the app made them, or while they were switched off.
+  notMade('not_made'),
+
+  /// A word of a newer server.
+  unknown('');
+
+  const NoDepositReason(this.wire);
+
+  /// The server's word.
+  final String wire;
+
+  /// The reason the server names with [word]; null when it names none.
+  static NoDepositReason? maybeFromWire(String? word) =>
+      word == null ? null : values.firstWhere((r) => r.wire == word, orElse: () => unknown);
+}
+
 /// Every deposit of an order: those that stand, those that could not be made, and whether a payment makes one.
 @immutable
 class OrderDeposits {
-  const OrderDeposits({this.standing = const [], this.missing = const [], this.applies = false});
+  const OrderDeposits({this.standing = const [], this.missing = const [], this.applies = false, this.noneReason});
 
   /// Reads the deposits from the `payment` of an order; null from a server that does not know them.
   static OrderDeposits? maybeFromJson(JsonReader r) => r.raw('deposits') is! List
@@ -77,6 +107,7 @@ class OrderDeposits {
           standing: r.objects('deposits', OrderDeposit.fromJson),
           missing: r.objects('deposits_missing', OrderDepositMissing.fromJson),
           applies: r.isTrue('deposits_apply'),
+          noneReason: NoDepositReason.maybeFromWire(r.stringOrNull('deposits_none_reason')),
         );
 
   final List<OrderDeposit> standing;
@@ -84,6 +115,9 @@ class OrderDeposits {
 
   /// Whether a payment that is confirmed now makes its deposit invoice.
   final bool applies;
+
+  /// Why a payment makes none although VAT may be owed on it; null where it makes one, or no VAT is owed.
+  final NoDepositReason? noneReason;
 
   /// What the deposits that stand come to together, paid or not.
   int get totalMinor => standing.fold(0, (sum, d) => sum + d.amountMinor);

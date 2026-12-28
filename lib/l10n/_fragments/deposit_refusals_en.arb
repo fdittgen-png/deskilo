@@ -51,6 +51,10 @@
       }
     }
   },
+  "depositHoldRateChanged": "The VAT rate has changed since the deposit invoice was issued, so the app cannot make the final invoice. A tax adviser can say how this sale is invoiced.",
+  "@depositHoldRateChanged": {
+    "description": "in place of depositHoldExceeds: the final invoice is refused because the VAT rate of the sale changed after its deposit invoice"
+  },
   "depositHoldCancel": "Cancel the deposit invoice",
   "@depositHoldCancel": {
     "description": "button beside a depositHold sentence: opens the credit note of the deposit invoice, filled with everything"

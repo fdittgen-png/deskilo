@@ -63,7 +63,7 @@ begin
   perform set_config('deskilo.order_invoicing', '', true);
   return jsonb_build_object(
     'draft_id', v_draft.id, 'draft_revision', v_draft.revision, 'order_revision', v_rev.revision,
-    'preview', v_preview, 'deposit', public.quote_deposit_json(v_o.origin_quote_id),
+    'preview', v_preview, 'deposit_rate_changed', public.deposit_rate_changed(v_draft, v_preview), 'deposit', public.quote_deposit_json(v_o.origin_quote_id),
     -- the authoritative difference between what the order froze and what would be issued now
     'accepted_total_cents', v_rev.frozen #>> '{totals,total_cents}',
     'context_changed', (v_preview #>> '{preview,total_cents}') is distinct from (public.document_totals_less_deposit(v_rev.frozen -> 'totals', v_preview #> '{preview,lines}') ->> 'total_cents')

@@ -16016,6 +16016,10 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get depositHoldRateChanged =>
+      'Der Umsatzsteuersatz hat sich geändert, seit die Anzahlungsrechnung ausgestellt wurde. Die App kann die Schlussrechnung deshalb nicht erstellen. Eine Steuerberatung kann sagen, wie dieser Verkauf abgerechnet wird.';
+
+  @override
   String depositHoldUnpaid(String number, String amount) {
     return 'Die Anzahlungsrechnung $number ist noch nicht bezahlt: $amount sind fällig. Der Rest kann abgerechnet werden, sobald sie bezahlt oder mit einer Gutschrift storniert ist.';
   }
@@ -40207,7 +40211,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get orderAdvanceHint =>
-      'Sobald sie bestätigt ist, ist diese Zahlung ein Guthaben auf dem Konto des Kunden, das Sie später der Rechnung zuordnen. Je nach dem Recht, dem Ihr Unternehmen unterliegt, kann eine Anzahlung eine eigene Rechnung erfordern.';
+      'Sobald sie bestätigt ist, ist diese Zahlung ein Guthaben auf dem Konto des Kunden, das Sie später der Rechnung zuordnen.';
 
   @override
   String orderAdvancePending(String amount) {
@@ -40223,6 +40227,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String orderAdvanceTooHigh(String amount) {
     return 'Die Zahlungen eines Auftrags übersteigen nie seine Summe. $amount können noch erfasst werden.';
   }
+
+  @override
+  String get orderAdvanceVatHint =>
+      'Auf dieses Geld kann Umsatzsteuer fällig werden, sobald es eingeht. Die App erstellt in Ihrem Land keinen Beleg dafür. Sobald sie bestätigt ist, ist diese Zahlung ein Guthaben auf dem Konto des Kunden, das Sie später der Rechnung zuordnen.';
 
   @override
   String get orderAmountsOnConfirm =>
@@ -40646,6 +40654,46 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get orderPaymentVoid => 'Rechnung storniert';
+
+  @override
+  String orderPaymentsLeftOutCount(int count, String amount) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count Zahlungen zu Aufträgen haben keinen Beleg: $amount. Darauf kann Umsatzsteuer fällig werden.',
+      one:
+          '$count Zahlung zu einem Auftrag hat keinen Beleg: $amount. Darauf kann Umsatzsteuer fällig werden.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get orderPaymentsLeftOutEarlier =>
+      'Dieses Geld ist vor diesem Zeitraum eingegangen. Es kann schon in einer früheren Meldung stehen.';
+
+  @override
+  String get orderPaymentsLeftOutIntro =>
+      'Auf dieses Geld kann Umsatzsteuer fällig werden, sobald es eingeht. Kein Beleg weist es aus, deshalb ist es in den Zahlen der Meldung nicht enthalten.';
+
+  @override
+  String orderPaymentsLeftOutReason(String reason) {
+    String _temp0 = intl.Intl.selectLogic(reason, {
+      'country': 'Die App erstellt in Ihrem Land keine Anzahlungsrechnung. Eine Steuerberatung kann sagen, wie die Umsatzsteuer darauf gemeldet wird.',
+      'switched_off': 'Einzelrechnungen sind ausgeschaltet, deshalb kann keine Anzahlungsrechnung erstellt werden.',
+      'part_used': 'Ein Teil dieser Zahlung ging an eine andere Rechnung, deshalb kann für den Rest keine Anzahlungsrechnung erstellt werden.',
+      'not_made': 'Dafür wurde keine Anzahlungsrechnung erstellt.',
+      'other': 'Kein Beleg weist es aus.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get orderPaymentsLeftOutTitle => 'Zahlungen zu Aufträgen ohne Beleg';
+
+  @override
+  String get orderPaymentsLeftOutUnread =>
+      'Ob Zahlungen zu Aufträgen keinen Beleg haben, konnte nicht gelesen werden.';
 
   @override
   String get orderProjectClosed =>
