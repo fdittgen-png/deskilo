@@ -11,6 +11,7 @@ import '../../../../core/instance/instance_builder.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/phone/phone_entry.dart';
 import '../../../../core/theme/app_spacing.dart';
+import '../../../../core/time/clock.dart';
 import '../../../../core/trace/trace_logger.dart';
 import '../../../../core/ui/app_text_field.dart';
 import '../../../../core/ui/open_modal.dart';
@@ -49,6 +50,7 @@ class WhatsappWay {
   Future<void> start({bool back = false}) async {
     final l10n = context.l10n;
     final newest = bodies.take(WhatsappHandoverRules.maxAsked).toList();
+    final asked = ref.read(clockProvider).now();
     final answer = await _now(ref, place, [for (final m in newest) if (!m.locked) m.id]);
     if (!context.mounted) return;
     ref.invalidate(whatsappHandoverProvider(place));
@@ -77,6 +79,7 @@ class WhatsappWay {
         link: link,
       ),
       fresh: (ref, messages) => _now(ref, place, messages),
+      asked: asked,
     );
     // Nothing is written into the conversation by that: back here the person is asked whether they went on.
     if (went && context.mounted) ref.read(whatsappReturnsProvider.notifier).left(place);

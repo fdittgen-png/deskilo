@@ -91,7 +91,7 @@
 # review {"path":"test/ux/demo_me_studio_journey_test.dart","before":0,"after":11,"invariant":"#5540 the acts of a class stand in its details: the panel settles open before the act, its question and the list under it are read, at a phone's and at a desk's width","cost":"6 test cases, about 9 s locally"}
 # review {"path":"test/features/reservations/my_reservations_body_test.dart","before":0,"after":10,"invariant":"#5540 the list of what a person holds: each read page, the period picker and the businesses of two servers settle once before the lines and their places are read","cost":"one settle more than before, the file runs in about 5 s locally"}
 # review {"path":"test/features/members/directory_screen_test.dart","before":12,"after":13,"invariant":"WhatsApp from a row of the directory shows the sheet first; the opened sheet settles once before its text is read","cost":"one settle in one test, under 1 s locally"}
-# review {"path":"test/features/members/member_page_test.dart","before":22,"after":25,"invariant":"WhatsApp from the page of a member and from the short profile shows the sheet first, and with the function off the short profile has no such button; each opened page or sheet settles once before it is read","cost":"three settles in two tests, about 1 s locally"}
+# review {"path":"test/features/members/member_page_test.dart","before":22,"after":28,"invariant":"WhatsApp from the page of a member and from the short profile shows the sheet first, asks the server for the number and says so where there is none; with the function off the short profile has no such button; each opened or closed page or sheet settles once before it is read","cost":"three tests, about 1 s locally"}
 19 test/app/desk_members/members_desk_test.dart
 11 test/app/entry_intents_flow_test.dart
 27 test/app/shell/desk_routes_test.dart
@@ -141,7 +141,7 @@
 12 test/features/me/visibility_card_test.dart
 13 test/features/members/directory_screen_test.dart
 24 test/features/members/managed_profile_test.dart
-25 test/features/members/member_page_test.dart
+28 test/features/members/member_page_test.dart
 59 test/features/members/members_screen_test.dart
 10 test/features/money/account_activity_test.dart
 13 test/features/money/accountant_handoff_flow_test.dart

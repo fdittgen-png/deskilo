@@ -110,6 +110,9 @@ abstract final class WhatsappHandoverRules {
   static const maxText = 1000;
   static const maxQuotes = 5;
 
+  /// How long an answer of the server counts for a tap that cannot wait for another one.
+  static const answerHolds = Duration(seconds: 60);
+
   /// How many of the newest messages the server is asked about at once: enough for the quotations and for the subject.
   static const maxAsked = 20;
 }

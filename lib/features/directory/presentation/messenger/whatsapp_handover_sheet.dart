@@ -11,6 +11,7 @@ import '../../../../core/links/link_launcher.dart';
 import '../../../../core/phone/phone_entry.dart';
 import '../../../../core/privacy/recording_providers.dart';
 import '../../../../core/theme/app_spacing.dart';
+import '../../../../core/time/clock.dart';
 import '../../../../core/trace/trace_logger.dart';
 import '../../../../core/ui/adaptive/task_surface.dart';
 import '../../../../core/ui/app_text_field.dart';
@@ -33,13 +34,14 @@ Future<bool> showWhatsappHandoverSheet(
   required String who,
   required WhatsappAlong along,
   required WhatsappFresh fresh,
+  required DateTime asked,
 }) async {
   var went = false;
   await showTask<void>(
     context,
     size: TaskSize.standard,
     builder: (_) => WhatsappHandoverSheet(
-        entry: entry, who: who, along: along, fresh: fresh, onWent: () => went = true),
+        entry: entry, who: who, along: along, fresh: fresh, asked: asked, onWent: () => went = true),
   );
   return went;
 }
@@ -53,6 +55,7 @@ class WhatsappHandoverSheet extends ConsumerStatefulWidget {
     required this.who,
     required this.along,
     required this.fresh,
+    required this.asked,
     this.onWent,
   });
 
@@ -60,6 +63,9 @@ class WhatsappHandoverSheet extends ConsumerStatefulWidget {
   final String who;
   final WhatsappAlong along;
   final WhatsappFresh fresh;
+
+  /// When the server was asked for what the sheet opens with.
+  final DateTime asked;
 
   /// WhatsApp was opened, as far as anybody can know, or the text was copied for it.
   final VoidCallback? onWent;
@@ -105,8 +111,9 @@ class _WhatsappHandoverSheetState extends ConsumerState<WhatsappHandoverSheet> {
   bool _asking = false;
   _Said _said = _Said.nothing;
 
-  /// The choice the server confirmed last, as [_choice] names it; null when nothing on the sheet is confirmed.
-  String? _confirmed;
+  /// The choice the server confirmed last, as [_choice] names it, and when it was asked; null when nothing on the sheet is
+  /// confirmed.
+  ({String choice, DateTime asked})? _confirmed;
 
   /// Counts the questions to the server: only the answer to the last one is used.
   int _question = 0;
@@ -124,7 +131,7 @@ class _WhatsappHandoverSheetState extends ConsumerState<WhatsappHandoverSheet> {
     _started = true;
     _text.text = _draft.start(_quoted());
     // The sheet opens with what the server has just answered.
-    _confirmed = _choice;
+    _confirmed = (choice: _choice, asked: widget.asked);
   }
 
   @override
@@ -154,6 +161,14 @@ class _WhatsappHandoverSheetState extends ConsumerState<WhatsappHandoverSheet> {
 
   /// Exactly what a confirmation is for: the number, the messages taken along and the one that says what it is about.
   String get _choice => [whatsappLink(_entry), for (final m in _taken) m.id, 'about', _about?.id].join(' ');
+
+  /// Whether the server confirmed exactly the present choice, and lately. A clock that was set back confirms nothing.
+  bool get _holds {
+    final confirmed = _confirmed;
+    if (confirmed == null || confirmed.choice != _choice) return false;
+    final age = ref.read(clockProvider).now().difference(confirmed.asked);
+    return !age.isNegative && age <= WhatsappHandoverRules.answerHolds;
+  }
 
   /// Takes another number of messages along.
   void _choose(int count) => _change(() {
@@ -185,10 +200,10 @@ class _WhatsappHandoverSheetState extends ConsumerState<WhatsappHandoverSheet> {
       });
 
   /// Whether what is on the sheet may leave it with this tap. The server is asked before; what changed is shown and has to be
-  /// looked at first. In a browser an answer for exactly this choice counts, and without one the person taps once more.
+  /// looked at first. In a browser a recent answer for exactly this choice counts, and without one the person taps once more.
   Future<bool> _mayGo() async {
     final waits = ref.read(linkAnswerKnownProvider);
-    if (!waits && _confirmed == _choice) return true;
+    if (!waits && _holds) return true;
     _say(_Said.nothing, asking: true);
     if (!await _ask()) return false;
     if (!waits) _say(_Said.ready);
@@ -200,6 +215,7 @@ class _WhatsappHandoverSheetState extends ConsumerState<WhatsappHandoverSheet> {
     final question = ++_question;
     final taken = _taken;
     final about = _about;
+    final asked = ref.read(clockProvider).now();
     final now = await widget.fresh(ref, {for (final m in taken) m.id, ?about?.id}.toList());
     if (!mounted || question != _question) return false;
     final said = switch (now) {
@@ -207,7 +223,7 @@ class _WhatsappHandoverSheetState extends ConsumerState<WhatsappHandoverSheet> {
       WhatsappHandover(:final state) when state != WhatsappState.ready => _Said.gone,
       _ => _take(now, taken, about) ? _Said.changed : _Said.nothing,
     };
-    _confirmed = said == _Said.nothing ? _choice : null;
+    _confirmed = said == _Said.nothing ? (choice: _choice, asked: asked) : null;
     _say(said);
     return said == _Said.nothing;
   }

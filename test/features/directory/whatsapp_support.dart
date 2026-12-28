@@ -6,6 +6,7 @@ import 'package:deskilo/core/demo/data/messenger_repository.dart';
 import 'package:deskilo/core/links/link_launcher.dart';
 import 'package:deskilo/core/phone/phone_entry.dart';
 import 'package:deskilo/core/privacy/recording_providers.dart';
+import 'package:deskilo/core/time/clock.dart';
 import 'package:deskilo/features/directory/domain/messenger.dart';
 import 'package:deskilo/features/directory/presentation/messenger/whatsapp_handover_sheet.dart';
 import 'package:deskilo/l10n/app_localizations.dart';
@@ -108,6 +109,7 @@ Future<void> pumpSheet(
   WhatsappFresh? fresh,
   List<WhatsappMessage> messages = sheetMessages,
   WhatsappSubject? subject,
+  Clock clock = const SystemClock(),
 }) =>
     pumpWhatsapp(
       tester,
@@ -121,9 +123,11 @@ Future<void> pumpSheet(
           link: 'https://example.test/#/me/messages?conversation=x',
         ),
         fresh: fresh ?? (_, _) async => unchanged(),
+        asked: clock.now(),
       ),
       overrides: [
         recordingPrivacyProvider.overrideWithValue(filmed),
+        clockProvider.overrideWithValue(clock),
         linkAnswerKnownProvider.overrideWithValue(known),
         linkLauncherProvider.overrideWithValue((uri) async {
           opened?.add(uri);
@@ -131,6 +135,14 @@ Future<void> pumpSheet(
         }),
       ],
     );
+
+/// A clock a test moves on by hand.
+class HandClock implements Clock {
+  DateTime instant = DateTime.utc(2026, 7, 15, 12);
+
+  @override
+  DateTime now() => instant;
+}
 
 /// What stands in the field of the sheet.
 String sheetText(WidgetTester tester) => tester

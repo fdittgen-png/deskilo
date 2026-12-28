@@ -185,7 +185,7 @@ class _MemberPageBody extends ConsumerWidget {
       canAdmin: canAdmin,
       isOwner: isOwner,
       onWhatsapp: whatsappOn && profile?.whatsappUri != null
-          ? () => unawaited(WhatsappChat(profile?.id, profile?.whatsappEntry, name).open(context, ref))
+          ? () => unawaited(WhatsappChat(profile?.id, name).open(context, ref))
           : null,
       canMessage: canMessage,
       servicesOn: servicesOn,

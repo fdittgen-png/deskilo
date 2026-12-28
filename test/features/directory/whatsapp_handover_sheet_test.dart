@@ -173,6 +173,25 @@ void main() {
     expect(opened, hasLength(1));
   });
 
+  testWidgets('in a browser an answer counts for 60 seconds, then the tap asks again and the next one opens', (tester) async {
+    final opened = <Uri>[];
+    final clock = HandClock();
+    var questions = 0;
+    await pumpSheet(tester, known: false, opened: opened, clock: clock, fresh: (_, _) async {
+      questions++;
+      return unchanged();
+    });
+    clock.instant = clock.instant.add(const Duration(seconds: 60));
+    await tapKey(tester, 'whatsapp-handover-open');
+    expect((opened.length, questions), (1, 0));
+    clock.instant = clock.instant.add(const Duration(seconds: 1));
+    await tapKey(tester, 'whatsapp-handover-open');
+    expect((opened.length, questions), (1, 1), reason: 'too old: asked, and nothing opened');
+    expect(byKey('whatsapp-handover-said-ready'), findsOneWidget);
+    await tapKey(tester, 'whatsapp-handover-open');
+    expect((opened.length, questions), (2, 1));
+  });
+
   testWidgets('where the system waits, every tap asks the server', (tester) async {
     var questions = 0;
     await pumpSheet(tester, there: false, fresh: (_, _) async {

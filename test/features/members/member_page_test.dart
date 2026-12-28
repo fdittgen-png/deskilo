@@ -128,7 +128,7 @@ Member _member(
 
 /// Pumps the page of [memberId] over [_seed]; [more] are bookings added to
 /// the seeded ones.
-Future<void> _pumpPage(
+Future<FakeProfileRepository> _pumpPage(
   WidgetTester tester,
   String memberId, {
   bool viewerOwner = true,
@@ -152,6 +152,7 @@ Future<void> _pumpPage(
         profile: s.profile,
       ));
   await tester.pumpAndSettle();
+  return s.profile;
 }
 
 String _subtitle(WidgetTester tester, String key) =>
@@ -489,6 +490,26 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byKey(const ValueKey('whatsapp-handover-sheet')), findsOneWidget);
     expect(find.byKey(const ValueKey('whatsapp-handover-count')), findsNothing);
+  });
+
+  testWidgets('chat on WhatsApp asks the server first: the number it has now, or a sentence and no sheet', (tester) async {
+    final server = await _pumpPage(tester, 'member-3');
+    void numberIs(String number) {
+      final ben = server.profiles.indexWhere((p) => p.id == 'user-3');
+      server.profiles[ben] = server.profiles[ben].copyWith(whatsapp: number);
+    }
+
+    numberIs('+491709999999');
+    await tester.tap(find.byKey(const ValueKey('member-page-action-wa')));
+    await tester.pumpAndSettle();
+    expect(tester.widget<Text>(find.byKey(const ValueKey('whatsapp-handover-to'))).data, contains('9999'));
+    Navigator.of(tester.element(find.byKey(const ValueKey('whatsapp-handover-sheet')))).pop();
+    await tester.pumpAndSettle();
+    numberIs('');
+    await tester.tap(find.byKey(const ValueKey('member-page-action-wa')));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('whatsapp-handover-sheet')), findsNothing);
+    expect(find.text('There is no WhatsApp number to use here any more.'), findsOneWidget);
   });
 
   testWidgets('the short profile offers no WhatsApp where the business switched it off', (tester) async {

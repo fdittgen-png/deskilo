@@ -213,9 +213,8 @@ class _DirectoryScreenState extends ConsumerState<DirectoryScreen> {
                         targetNames: targets,
                         now: now,
                       ),
-                      onWhatsapp: () => unawaited(WhatsappChat(profiles[member.userId]?.id,
-                              profiles[member.userId]?.whatsappEntry, names[member.id] ?? '')
-                          .open(context, ref)),
+                      onWhatsapp: () => unawaited(
+                          WhatsappChat(profiles[member.userId]?.id, names[member.id] ?? '').open(context, ref)),
                       onOpenReservation: (reservation) =>
                           _openReservation(context, reservation),
                       // #825 — the member page when its flag is on.

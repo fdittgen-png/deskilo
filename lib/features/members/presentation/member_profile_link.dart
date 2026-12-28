@@ -10,6 +10,7 @@ import '../../../core/phone/phone_entry.dart';
 import '../../../core/settings/directory_windows.dart';
 import '../../../core/time/clock.dart';
 import '../../../core/trace/trace_logger.dart';
+import '../../../core/ui/app_snack.dart';
 import '../../directory/domain/messenger.dart';
 import '../../directory/presentation/messenger/whatsapp_handover_sheet.dart';
 import '../../plan/providers/floor_plan_providers.dart';
@@ -85,7 +86,7 @@ Future<void> openMemberProfile(
       targetNames: ref.read(targetNamesProvider).value ?? const {},
       now: now,
     ),
-    onWhatsapp: () => unawaited(WhatsappChat(profile?.id, profile?.whatsappEntry, names[memberId] ?? '').open(context, ref)),
+    onWhatsapp: () => unawaited(WhatsappChat(profile?.id, names[memberId] ?? '').open(context, ref)),
     // Through the shared helper (#422): opening the sheet directly here
     // discards the popped target, and "Show on plan" then silently does
     // nothing.
@@ -106,31 +107,38 @@ Future<void> openMemberPage(BuildContext context, String memberId) async {
 /// *Chat on WhatsApp* with a member met in the directory, on their page or in their short profile: the sheet that shows what
 /// goes along, without a quotation, because there is no conversation yet and none is made by this.
 class WhatsappChat {
-  const WhatsappChat(this.user, this.entry, this.name);
+  const WhatsappChat(this.user, this.name);
 
   /// The account of the member; null for one without an account or whose profile is not shown.
   final String? user;
-
-  /// Their number.
-  final PhoneEntry? entry;
   final String name;
 
-  /// Shows the sheet; nothing without somebody and a number.
+  /// Asks the server for the number and shows the sheet with it. The list on the screen may be older than the choice of its
+  /// owner, so its number is not used; without one to use now the person is told, and no sheet opens.
   Future<void> open(BuildContext context, WidgetRef ref) async {
-    final (user, entry) = (this.user, this.entry);
-    if (user == null || entry == null) return;
+    final user = this.user;
+    if (user == null) return;
+    final l10n = context.l10n;
     final business = ref.read(currentWorkspaceProvider).value?.name ?? '';
+    final asked = ref.read(clockProvider).now();
+    final now = await _numberNow(ref, user);
+    // A second tap while the server was asked: its sheet is open already.
+    if (!context.mounted || ModalRoute.of(context)?.isCurrent == false) return;
+    if (now == null || now.state != WhatsappState.ready) {
+      return AppSnack.error(context, now == null ? l10n.whatsappHandoverNotAsked : l10n.whatsappHandoverGone);
+    }
     await showWhatsappHandoverSheet(
       context,
-      entry: entry,
+      entry: parsePhone(now.number),
       who: name,
       along: (
-        about: business.isEmpty ? '' : context.l10n.whatsappHandoverAboutPlace(business),
+        about: business.isEmpty ? '' : l10n.whatsappHandoverAboutPlace(business),
         subject: null,
         messages: const [],
         link: '',
       ),
       fresh: (ref, _) => _numberNow(ref, user),
+      asked: asked,
     );
   }
 }
