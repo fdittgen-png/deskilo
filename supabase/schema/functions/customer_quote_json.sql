@@ -23,6 +23,9 @@ AS $function$
         'header', r.header,
         -- the goods go to another country than the customer's, while the VAT stays the customer's
         'tax_place_warning', public.document_tax_place_warning(r.header, r.lines),
+        -- what can be invoiced of its goods and what is missing; a revision that no longer holds asks nothing
+        'goods_abroad', case when r.superseded_at is null then
+          public.document_goods_abroad(q.workspace_id, q.subject_member_id, r.header, r.lines, q.id, null) end,
         'lines', case when r.status = 'sent' then r.frozen -> 'lines' else r.lines end,
         -- #4996: each line's number by its identity (a sent revision's lines are the frozen ones, which carry none)
         'line_numbers', public.document_line_numbers(r.lines),

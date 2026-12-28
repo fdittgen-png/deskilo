@@ -179,6 +179,8 @@ void main() {
       'deposit_invoice',
       // yes on an invoice that takes one off
       'final_invoice',
+      // the delivery term, code and place as entered
+      'delivery_term',
       'document_title', 'terms_from', 'price_basis', 'terms_discount', 'next_terms',
       'monthly_prices', 'use_prices', 'included_items',
     ]);

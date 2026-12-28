@@ -24974,6 +24974,144 @@ class AppLocalizationsEs extends AppLocalizations {
   String get gobdProcedureVersionHeading => 'Versión del software';
 
   @override
+  String get goodsAbroadAddressGone =>
+      'La dirección de entrega elegida no es de este cliente. Elija otra.';
+
+  @override
+  String get goodsAbroadAfterSaving =>
+      'La confirmación se pide después de guardar.';
+
+  @override
+  String get goodsAbroadAskAddressCountry =>
+      'La dirección de entrega no tiene país.';
+
+  @override
+  String get goodsAbroadAskCustomerCountry =>
+      'El cliente no tiene país. De él depende el IVA de la mercancía.';
+
+  @override
+  String goodsAbroadAskHomeVat(String from, String to) {
+    return 'La mercancía va de $from a $to. Alguien tiene que decir que el IVA nacional es el correcto.';
+  }
+
+  @override
+  String goodsAbroadConfirming(String from, String to) {
+    return 'Usted confirma que el IVA de su país es el correcto para esta mercancía, aunque vaya de $from a $to. Se guardan su nombre y el día.';
+  }
+
+  @override
+  String get goodsAbroadCustomerAbroad =>
+      'El cliente está en otro país o no tributa como un cliente nacional. Por ahora, DesKilo solo factura mercancías a clientes del país.';
+
+  @override
+  String get goodsAbroadFactCustomerCountry => 'el país del cliente';
+
+  @override
+  String get goodsAbroadFactDeliveryCountry =>
+      'el país de la dirección de entrega';
+
+  @override
+  String get goodsAbroadFactHomeVat =>
+      'la mercancía va a otro país o viene de él, y nadie ha confirmado todavía el IVA nacional';
+
+  @override
+  String get goodsAbroadGiveCountry => 'Añadir el país';
+
+  @override
+  String get goodsAbroadManagerAdds =>
+      'Alguien que pueda gestionar clientes puede añadir el país.';
+
+  @override
+  String get goodsAbroadPersonAdds =>
+      'Esta persona gestiona sus propios datos y añade el país en su perfil.';
+
+  @override
+  String get goodsAbroadProblemCountry => 'Elija un país de la lista.';
+
+  @override
+  String get goodsAbroadProblemKept =>
+      'Lo confirmado se conserva tal cual. Confirme de nuevo si ahora es distinto.';
+
+  @override
+  String get goodsAbroadProblemOther =>
+      'No se ha guardado nada. Inténtelo de nuevo.';
+
+  @override
+  String get goodsAbroadProblemReason =>
+      'Indique un motivo de 3 a 500 caracteres.';
+
+  @override
+  String get goodsAbroadProblemRight =>
+      'No tiene permiso para hacerlo. Pida ayuda a alguien que gestione clientes y facturas.';
+
+  @override
+  String get goodsAbroadProblemSender => 'Elija quién envía la mercancía.';
+
+  @override
+  String get goodsAbroadProblemWay =>
+      'La mercancía de este documento ya no sigue ese camino. Cierre y vuelva a mirar el documento.';
+
+  @override
+  String get goodsAbroadReasonField => 'Por qué el IVA nacional es el correcto';
+
+  @override
+  String goodsAbroadSaid(
+    String from,
+    String to,
+    String name,
+    String day,
+    String sender,
+    String reason,
+  ) {
+    return 'IVA nacional de $from a $to confirmado por $name el $day. $sender. $reason';
+  }
+
+  @override
+  String get goodsAbroadSayHomeVat => 'Confirmar el IVA nacional';
+
+  @override
+  String get goodsAbroadSenderBusiness => 'La enviamos nosotros';
+
+  @override
+  String get goodsAbroadSenderCarrierBusiness =>
+      'Un transportista contratado por nosotros';
+
+  @override
+  String get goodsAbroadSenderCarrierCustomer =>
+      'Un transportista contratado por el cliente';
+
+  @override
+  String get goodsAbroadSenderCustomer => 'La lleva el cliente';
+
+  @override
+  String get goodsAbroadSenderField => 'Quién envía la mercancía';
+
+  @override
+  String goodsAbroadSenderFromTerm(String term) {
+    return 'Según la condición de entrega $term. Elija otro remitente si la mercancía se envía de otra forma.';
+  }
+
+  @override
+  String goodsAbroadSenderTermOpen(String term) {
+    return 'Según la condición de entrega $term, la empresa envía la mercancía, ella misma o con un transportista que contrata. Elija lo que corresponda.';
+  }
+
+  @override
+  String get goodsAbroadTitleOk => 'Esta mercancía se puede facturar';
+
+  @override
+  String get goodsAbroadTitleOpen =>
+      'Falta un dato para poder facturar esta mercancía';
+
+  @override
+  String get goodsAbroadTitleRefused =>
+      'Esta mercancía todavía no se puede facturar';
+
+  @override
+  String get goodsAbroadUnread =>
+      'DesKilo no ha podido comprobar si esta mercancía se puede facturar.';
+
+  @override
   String get goodsDeliverAction => 'Entregar';
 
   @override
@@ -26277,8 +26415,74 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get handoverTaxPlaceWarning =>
-      'La mercancía va a un país distinto del del cliente. El IVA sigue siendo el del cliente: compruebe que es correcto.';
+  String get handoverTermCfr =>
+      'Pagamos el buque hasta el puerto; el cliente asume el riesgo desde que la mercancía está a bordo.';
+
+  @override
+  String get handoverTermCif =>
+      'Pagamos el buque y el seguro hasta el puerto; el cliente asume el riesgo desde que la mercancía está a bordo.';
+
+  @override
+  String get handoverTermCip =>
+      'Pagamos el transporte y el seguro hasta el lugar; el cliente asume el riesgo desde que el transportista tiene la mercancía.';
+
+  @override
+  String get handoverTermCodeRefused =>
+      'Esta condición de entrega no se ha aceptado. Elija otra o Ninguna.';
+
+  @override
+  String get handoverTermCpt =>
+      'Pagamos el transporte hasta el lugar; el cliente asume el riesgo desde que el transportista tiene la mercancía.';
+
+  @override
+  String get handoverTermDap =>
+      'Llevamos la mercancía hasta el lugar; el cliente la descarga.';
+
+  @override
+  String get handoverTermDdp =>
+      'Llevamos la mercancía hasta el lugar y pagamos los derechos de importación; el cliente la descarga.';
+
+  @override
+  String get handoverTermDpu =>
+      'Llevamos la mercancía hasta el lugar y la descargamos.';
+
+  @override
+  String get handoverTermExw =>
+      'El cliente recoge la mercancía en el lugar y la lleva desde allí.';
+
+  @override
+  String get handoverTermFas =>
+      'Llevamos la mercancía al muelle del puerto, junto al buque contratado por el cliente.';
+
+  @override
+  String get handoverTermFca =>
+      'Entregamos la mercancía en el lugar al transportista contratado por el cliente.';
+
+  @override
+  String get handoverTermField => 'Condición de entrega';
+
+  @override
+  String get handoverTermFob =>
+      'Cargamos la mercancía en el puerto en el buque contratado por el cliente.';
+
+  @override
+  String get handoverTermHint =>
+      'Dice quién lleva la mercancía y hasta dónde. Se imprime y no decide ningún IVA.';
+
+  @override
+  String handoverTermLine(String term) {
+    return 'Condición de entrega: $term';
+  }
+
+  @override
+  String get handoverTermNone => 'Ninguna';
+
+  @override
+  String get handoverTermPlaceField => 'Lugar de la condición de entrega';
+
+  @override
+  String get handoverTermPlaceMissing =>
+      'Indique el lugar de la condición de entrega, por ejemplo Lyon, en una línea de 80 caracteres como máximo.';
 
   @override
   String heldClassesNoEngagement(String teacher) {
@@ -53493,6 +53697,10 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get reportFieldMeaningDeclarationNote =>
       'La advertencia de la declaración: verificar antes de presentar';
+
+  @override
+  String get reportFieldMeaningDeliveryTerm =>
+      'La condición de entrega, código y lugar tal como se introdujeron, por ejemplo DAP Lyon';
 
   @override
   String get reportFieldMeaningDepositInvoice =>

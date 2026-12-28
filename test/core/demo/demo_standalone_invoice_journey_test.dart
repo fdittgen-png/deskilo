@@ -125,7 +125,8 @@ void main() {
     final goods = await commands.saveDraft(workspaceId: workspaceId, draft: draft(supply: 'goods'));
     final p = await commands.preview(workspaceId: workspaceId, draftId: goods.draftId, revision: goods.revision);
     // #4433: goods are a supply kind now; a goods line without one of the business's items is missing its item.
-    expect(p.missing, ['line_1_item']);
+    // Its customer lives in France and the business is in London, which is said first.
+    expect(p.missing, ['line_1_goods_cross_border', 'line_1_item']);
     final tooPrecise = await commands.saveDraft(workspaceId: workspaceId, draft: draft(quantity: '0.0000001'));
     expect((await commands.preview(workspaceId: workspaceId, draftId: tooPrecise.draftId, revision: 1)).missing,
         ['line_1_quantity']);

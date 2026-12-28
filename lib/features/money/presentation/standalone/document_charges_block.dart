@@ -21,6 +21,7 @@ import '../../providers/line_unit_offer.dart' show flatRateLineUnit;
 import '../../providers/money_providers.dart' show vatRatesProvider;
 import '../../providers/sales_policy_providers.dart';
 import '../orders/partial_delivery_field.dart' show partialDeliverySourceText;
+import '../widgets/delivery_term_field.dart' show DeliveryTermStops;
 import 'commercial_document_draft.dart';
 import 'document_charges.dart';
 import 'document_section_head.dart';
@@ -55,11 +56,13 @@ extension RefusedCharges on CommercialDocumentDraft {
   }
 }
 
-/// What a page says of a refused save: the charges by their names when only they are refused, else [otherwise].
+/// What a page says of a refused save: the delivery term or the charges in their own words when only they are refused, else
+/// [otherwise].
 extension RefusalOfCharges on CommercialDocumentDraft {
-  /// See [RefusalOfCharges]; the block keeps what [missing] says of its charges in both cases.
+  /// See [RefusalOfCharges]; the block and the field of the term keep what [missing] says of them in every case.
   String refusalText(AppLocalizations l10n, List<String> missing, String Function() otherwise) {
     final refused = takeRefusal(l10n, missing);
+    if (takeTermRefusal(l10n, missing) case final said?) return said;
     return refused.said != null && refused.others.isEmpty ? refused.said! : otherwise();
   }
 }

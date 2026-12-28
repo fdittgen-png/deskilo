@@ -20,6 +20,7 @@ import 'demo_pilates_space.dart';
 import 'demo_practice_space.dart';
 import 'demo_second_space.dart';
 import 'demo_shop_space.dart';
+import 'demo_space_goods_abroad.dart' show demoGoodsAbroadReads;
 import 'demo_space_listing.dart';
 import 'demo_space_orders.dart' show demoCustomerOrders;
 import 'demo_space_rentals.dart' show demoRentalChargesMade;
@@ -233,6 +234,8 @@ class DemoLazySpaces {
         closedDays: () => space.workspaces.closureDays.map((c) => c.day));
     // a draft bills the space's own rentals
     space.money.standaloneInvoiceCommands.rentals ??= () => demoRentalChargesMade(_home, key);
+    // and asks about its goods from the space's own customers and people
+    demoGoodsAbroadReads(_home, key, space.money.standaloneInvoiceCommands.abroad);
     _keepLeasedFloors(key, space);
     return _issuingBusiness(space);
   }

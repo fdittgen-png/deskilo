@@ -35,6 +35,7 @@ List<String> plainSheetMentions(
     captioned(l10n.invoicePdfDueOn, ReportPlaceholder.dueDate),
     captioned(l10n.invoicePdfPurchaseOrder, ReportPlaceholder.purchaseOrder),
     captioned(l10n.invoicePdfBuyerReference, ReportPlaceholder.buyerReference),
+    if (of(ReportPlaceholder.deliveryTerm) case final term when term.isNotEmpty) l10n.handoverTermLine(term),
     if (!printed.workspaceAddress.contains(registration)) named(ReportPlaceholder.workspace, registration),
     named(ReportPlaceholder.workspace, captioned(l10n.legalIdentityVatId, ReportPlaceholder.sellerVatId, ': ')),
     named(ReportPlaceholder.member, of(ReportPlaceholder.clientLegalId)),

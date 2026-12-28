@@ -71,6 +71,7 @@ begin
     p_goods := jsonb_strip_nulls(jsonb_build_object('to', p_goods ->> 'to',
       'location_id', case when p_goods ->> 'to' = 'place' then lower(p_goods ->> 'location_id') end));
   end if;
+  v_inv.parties := v_inv.parties - 'delivery_term';
   p_reason := nullif(btrim(p_reason), '');
   if char_length(p_reason) > 300 then
     raise exception 'invoice_essentials_missing' using errcode = 'DKI01', detail = 'reason_too_long';

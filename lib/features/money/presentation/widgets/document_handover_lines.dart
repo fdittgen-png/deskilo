@@ -9,7 +9,6 @@ import '../../../../core/i18n/country_names.dart';
 import '../../../../core/jurisdiction/installed_postal_layouts.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/privacy/recording_providers.dart';
-import '../../../../core/theme/app_spacing.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/customer_address.dart';
 import '../../domain/document_handover.dart';
@@ -70,13 +69,12 @@ HandoverAddressWords shownHandoverAddress(WidgetRef ref, {String? subjectId}) =>
 );
 
 /// The lines of a document's page: how the goods change hands, where they go or that no address is there yet, and the
-/// warning of a delivery to another country. Nothing for a document that says none of it.
+/// delivery term. Nothing for a document that says none of it.
 class DocumentHandoverLines extends ConsumerWidget {
   const DocumentHandoverLines({
     super.key,
     required this.subjectId,
     required this.handover,
-    required this.taxPlaceWarning,
     required this.lines,
     this.style,
   });
@@ -84,9 +82,6 @@ class DocumentHandoverLines extends ConsumerWidget {
   /// The document's customer.
   final String subjectId;
   final DocumentHandover handover;
-
-  /// The goods go to another country than the customer's, as the server says.
-  final bool taxPlaceWarning;
 
   /// The document's lines; without goods among them, nothing changes hands.
   final List<StandaloneLine> lines;
@@ -96,29 +91,17 @@ class DocumentHandoverLines extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final words = handoverPrintWords(l10n, handover, lines, shownHandoverAddress(ref, subjectId: subjectId));
-    if (!lines.any((line) => line.suppliesGoods) || words.mode.isEmpty) return const SizedBox.shrink();
+    final term = handover.term;
+    if (!lines.any((line) => line.suppliesGoods) || (words.mode.isEmpty && term == null)) return const SizedBox.shrink();
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(words.mode, key: const ValueKey('document-handover'), style: style),
+        if (words.mode.isNotEmpty) Text(words.mode, key: const ValueKey('document-handover'), style: style),
         if (words.address.isNotEmpty)
           Text(words.address, key: const ValueKey('document-handover-address'), style: style)
         else if (handover.mode == DeliveryMode.delivered)
           Text(l10n.handoverAddressMissing, key: const ValueKey('document-handover-no-address'), style: style),
-        if (taxPlaceWarning)
-          Padding(
-            padding: const EdgeInsets.only(top: AppSpacing.xs),
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                const Icon(Icons.warning_amber_outlined),
-                const SizedBox(width: AppSpacing.sm),
-                Expanded(
-                  child: Text(l10n.handoverTaxPlaceWarning, key: const ValueKey('document-handover-tax-warning')),
-                ),
-              ],
-            ),
-          ),
+        if (term != null) Text(l10n.handoverTermLine(term.text), key: const ValueKey('document-handover-term'), style: style),
       ],
     );
   }

@@ -29,6 +29,7 @@ import 'fake_customer_order_rows.dart';
 import 'fake_customer_order_seams.dart';
 import 'fake_customer_order_story.dart';
 import 'money/demo_standalone_invoice_commands.dart';
+import 'money/standalone/demo_goods_abroad.dart';
 import 'quotes/demo_frozen_line.dart';
 import 'quotes/demo_invoice_through_money.dart';
 import 'quotes/demo_quote_rules.dart' show demoLinesMissing;
@@ -158,6 +159,27 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
 
   /// How the goods of the space's documents change hands; unset (the widget tests), a header is kept as it is sent.
   DemoDocumentHandover? handover;
+
+  /// What is said of goods that cross a border; unset (the widget tests), nothing is asked about them.
+  DemoGoodsAbroad? abroad;
+
+  /// The answer for the goods of [rev] of [o]; null for a return, which is never invoiced.
+  Map<String, Object?>? _abroadOf(DemoOrderRow o, DemoOrderRevision rev) =>
+      o.kind.type == OrderType.returnOrder ? null : abroad?.answer(_spaceOf(o), _goodsOf(o, rev));
+
+  static DemoGoodsRevision _goodsOf(DemoOrderRow o, DemoOrderRevision rev) =>
+      (subjectId: o.subjectId, header: rev.header, lines: rev.lines, quoteId: o.quoteId, orderId: o.id);
+
+  /// The order [id] of any space as the answer reads it: its last revision, or with [inForce] the confirmed one.
+  DemoGoodsRevision? goodsById(String id, {required bool inForce}) {
+    for (final orders in _byWorkspace.values) {
+      final o = orders.byId(id);
+      if (o == null) continue;
+      final rev = o.revisions.where((r) => !inForce || (r.confirmed && !r.superseded)).lastOrNull;
+      return rev == null ? null : _goodsOf(o, rev);
+    }
+    return null;
+  }
 
   /// The delivery charges of the space's documents; unset (the widget tests), a charge is kept as it is sent.
   DemoDocumentCharges? charges;
@@ -618,6 +640,7 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
   CustomerOrder _view(DemoOrderRow o) => demoOrderView(
     o
       ..deposit = depositOf(o.quoteId)
+      ..abroadOf = ((r) => _abroadOf(o, r))
       ..prepaid = deposits?.json(_spaceOf(o), o),
     currency: currency,
     referenceOf: _referenceOf,
@@ -823,7 +846,10 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
       throw const OrderRefusal(OrderRefusalKind.state);
     }
     if (rev.version != version) throw const OrderRefusal(OrderRefusalKind.stale);
-    final missing = demoLinesMissing(rev.lines, variantsOpen: rev.variantsOpen);
+    final missing = [
+      ...DemoGoodsAbroad.missing(_abroadOf(o, rev)),
+      ...demoLinesMissing(rev.lines, variantsOpen: rev.variantsOpen),
+    ];
     if (missing.isNotEmpty) throw OrderRefusal(OrderRefusalKind.incomplete, missing: missing);
     // as the server: a configured price that moved since the draft was saved is seen before it is binding
     final discount = demoOrderDiscount(o, rev.header, most: discountMost());

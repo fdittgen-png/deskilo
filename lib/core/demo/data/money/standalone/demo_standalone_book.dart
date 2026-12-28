@@ -15,6 +15,7 @@ import '../demo_document_language.dart';
 import '../demo_frozen_terms.dart';
 import 'demo_charge_facts.dart';
 import 'demo_deposit_book.dart';
+import 'demo_goods_abroad.dart';
 import 'demo_invoice_goods.dart';
 import 'demo_line_tax.dart';
 import 'demo_rental_lines.dart';
@@ -63,6 +64,9 @@ class DemoStandaloneBook {
 
   /// #4855 -- the category each line takes from the business and its buyer, the switch for EU businesses read.
   late final DemoLineTax tax = DemoLineTax(() => business);
+
+  /// What is said of goods that cross a border, on the quotes, the orders and the invoices of the space.
+  late final DemoGoodsAbroad abroad = DemoGoodsAbroad(() => business, money.clock);
 
   /// The deposits asked on the space's quotes, and what a final invoice takes off for them.
   late final DemoDepositBook deposits = DemoDepositBook(this);
@@ -119,6 +123,7 @@ class DemoStandaloneBook {
       ...money.invoiceMissing.where((key) => key.startsWith('seller_')),
       if (d.lines.isEmpty) 'lines',
       if (d.dueOn.isBefore(today)) 'due_on_before_issue',
+      ...DemoGoodsAbroad.missing(abroad.ofDraft(workspaceId, draftId, d.subjectMemberId, d.lines)),
     ];
     // the charges are read again: a rental may have been invoiced or cancelled since the draft was saved
     final rental = demoRentalLines(rentals?.call(), d.subjectMemberId, d.lines);
