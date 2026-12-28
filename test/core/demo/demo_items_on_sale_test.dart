@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// The Demo's choice of what is on sale follows the server's rules (pgTAP 1488): all or none, each item at the revision that
+// The Demo's choice of what is on sale follows the server's rules (pgTAP 1487): all or none, each item at the revision that
 // was read, an item without a price refused, and the same request once.
 import 'package:deskilo/core/demo/data/demo_items_on_sale.dart';
 import 'package:deskilo/core/demo/data/demo_stock_config_commands.dart';

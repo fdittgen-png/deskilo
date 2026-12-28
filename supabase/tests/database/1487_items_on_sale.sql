@@ -1,11 +1,11 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
--- Several items are put on sale at the till, or taken off it, in one command (1488): all of them or none, by the right that
+-- Several items are put on sale at the till, or taken off it, in one command (1487): all of them or none, by the right that
 -- changes an item, each at the revision the person saw; the same request sent again changes nothing twice. Rolled back.
 begin;
 select plan(24);
 
 create function pg_temp.u(n int) returns uuid language sql immutable as $f$
-  select format('00000000-0000-4000-8000-1488%s', lpad(n::text, 8, '0'))::uuid $f$;
+  select format('00000000-0000-4000-8000-1487%s', lpad(n::text, 8, '0'))::uuid $f$;
 -- What a person gets for a change of [p_items], each written as "item:revision:sold": the answer, or "ERR code detail".
 create function pg_temp.put(p_user int, p_req int, p_items text[], p_ws int default 101) returns text language plpgsql as $f$
 declare
