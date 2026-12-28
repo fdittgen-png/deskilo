@@ -5734,7 +5734,7 @@ routine public.business_outbox_pause(p_attempts integer) -> interval | function 
 routine public.business_outbox_put(p_link_id uuid, p_kind text, p_content jsonb) -> uuid | function | definer | volatile | exec:service_role | body:5f503b18511e
 routine public.business_outbox_recall(p_link_id uuid) -> void | function | definer | volatile | exec:service_role | body:2f910e8794c0
 routine public.business_outbox_settle(p_event_id uuid, p_lease_token uuid, p_result jsonb) -> jsonb | function | definer | volatile | exec:service_role | body:b179b1b67905
-routine public.business_outbox_take(p_lease_seconds integer, p_event_id uuid) -> jsonb | function | definer | volatile | exec:service_role | body:b1eea8ff9539
+routine public.business_outbox_take(p_lease_seconds integer, p_event_id uuid) -> jsonb | function | definer | volatile | exec:service_role | body:8b726ff8a3d7
 routine public.business_outbox_tick() -> text | function | definer | volatile | exec:service_role | body:fb7cffe2d3c6
 routine public.business_payables_page_v1(p_workspace_id uuid, p_currency text, p_creditor_kind text, p_after_created timestamp with time zone, p_after_id uuid, p_limit integer) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:7b7a2823cdb3
 routine public.business_receivable_rows(p_workspace_id uuid) -> TABLE(id uuid, number text, issued_at timestamp with time zone, due_on date, member_id uuid, member_name text, currency text, total_cents bigint, still_due_cents bigint, awaiting_cents bigint, bucket text) | function | definer | stable | exec:service_role | body:b6435079265b

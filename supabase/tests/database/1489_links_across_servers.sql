@@ -3,7 +3,7 @@
 -- send them. The list of servers, the invitation, its opening and claim with every refusal, the agreement with an answer that is
 -- lost, pause, resume, end, messages late or twice or changed, then the same from the side that accepts. Rolled back.
 begin;
-select plan(138);
+select plan(142);
 
 create or replace function pg_temp.u(n int) returns uuid language sql immutable as $f$
   select format('00000000-0000-4000-8489-%s', lpad(n::text, 12, '0'))::uuid
@@ -324,6 +324,13 @@ select ok(pg_temp.as_user(1, format('select public.remote_link_accept_v1(%L, %L,
   'deskilo://connect?server=b.example.org&link=' || pg_temp.v('link') || '#' || repeat('ab', 32), pg_temp.u(12), pg_temp.u(83))) like 'ERR DKR07%"used"%',
   'the link of another business: the same words');
 select is((select w.id::text || ' ' || l.state from public.remote_business_links l join public.workspaces w on w.id = l.workspace_id where l.link_id = pg_temp.v('link')::uuid), pg_temp.v('ws2') || ' waiting_us', 'and it is untouched');
+-- a message whose sender died on the way, its server off the list since: it waits, and the message of another business goes
+select is(pg_temp.as_user(1, $q$select public.remote_link_set_state_v1(pg_temp.u(50), 'paused')->>'replayed'$q$), 'false', 'one business has a message for a server');
+update public.business_outbox set state = 'sending', lease_token = gen_random_uuid(), lease_until = now() - interval '1 minute', next_attempt_at = now() - interval '1 minute' where link_id = pg_temp.u(50) and state = 'pending';
+do $do$ begin perform pg_temp.as_user(1, $q$select public.instance_linked_servers_set_v1(array['https://b.example.org'])::text$q$); end $do$;
+select is(pg_temp.as_user(2, format('select public.remote_link_agree_v1(%L, public.remote_links_v1(%L) #>> ''{links,0,seen}'')::text', pg_temp.v('link'), pg_temp.v('ws2')))::jsonb ->> 'state', 'waiting_them', 'another has one for a server that is still allowed');
+select is(public.business_outbox_take(60) ->> 'origin', 'https://b.example.org', 'the second is handed out');
+select is((select string_agg(state || ' ' || outcome || ' ' || (lease_token is null and lease_until is null), ',') from public.business_outbox where link_id = pg_temp.u(50) and settled_at is null), 'pending server_not_allowed true', 'the first waits without a lease');
 -- a test copy, the tables, a business that goes
 select is((select count(*) from public.workspaces w join public.trade_businesses t on t.workspace_id = w.id where w.id::text not in (pg_temp.v('ws'), pg_temp.v('ws2')))::int, 0, 'the test copy never has the id');
 select is((select count(*) from unnest(array['trade_businesses', 'remote_link_invitations', 'remote_business_links', 'remote_link_handshakes', 'business_outbox', 'business_inbox']) x where has_table_privilege('authenticated', 'public.' || x, 'select') or has_table_privilege('anon', 'public.' || x, 'select'))::int, 0, 'no client reads the tables');
