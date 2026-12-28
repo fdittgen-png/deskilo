@@ -70337,6 +70337,11 @@ class AppLocalizationsFr extends AppLocalizations {
       'Laissez vide pour le prochain numéro libre.';
 
   @override
+  String suppliersGroupNumber(String number) {
+    return '$number (groupe TVA)';
+  }
+
+  @override
   String suppliersHeld(String amount) {
     return 'En attente : $amount';
   }

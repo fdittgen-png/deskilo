@@ -3,8 +3,10 @@ import 'package:deskilo_accounting_interchange/deskilo_accounting_interchange.da
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
 import '../../codes/dk_code.dart';
-
+import '../../failure/saved_as_seen.dart';
+import '../../parties/supplier_draft_values.dart';
 import '../demo_table.dart';
+
 
 /// #2567 — suppliers in memory. The server verifies an identifier against
 /// its jurisdiction's pattern; the demo only checks the prefix-and-body
@@ -17,6 +19,9 @@ class FakeSupplierRepository implements SupplierRepository {
   /// The suppliers that are a member or a billing customer of the business: supplier id to member or customer id. The
   /// Demo's person of either is that member or customer itself.
   final Map<String, String> partyMembers = {};
+
+  /// Who changed which value of a supplier, by its id.
+  final Map<String, ChangeNotes> notes = {};
 
   static String _personOf(String memberId) => 'demo-person-$memberId';
 
@@ -49,7 +54,8 @@ class FakeSupplierRepository implements SupplierRepository {
   ) async => List.unmodifiable(bank[supplierId] ?? const []);
 
   @override
-  Future<String> save(String workspaceId, SupplierDraft draft) async {
+  Future<String> save(String workspaceId, SupplierDraft entered) async {
+    final draft = _overNow(entered);
     final canonical = _canonical(draft.taxId);
     if (canonical.isNotEmpty &&
         draft.taxIdKind == SupplierIdKind.vat &&
@@ -88,6 +94,21 @@ class FakeSupplierRepository implements SupplierRepository {
     );
     suppliers.upsert(next);
     return id;
+  }
+
+  /// [draft] with what it changes over what is stored now; refused where one of its values moved since the form showed it.
+  SupplierDraft _overNow(SupplierDraft draft) {
+    final held = suppliers.where((s) => s.id == draft.id).firstOrNull;
+    if (held == null || draft.seen == null) return draft;
+    final changes = supplierChanges(draft);
+    final now = SupplierDraft.of(held);
+    changes.refuseMoved(
+      supplierSavedValues(now),
+      compared: supplierValueCompared,
+      groups: supplierValueGroups,
+      notes: notes[held.id] ?? const {},
+    );
+    return supplierDraftWith(now, changes.changed);
   }
 
   Supplier _by(String id) => suppliers.firstWhere((s) => s.id == id);

@@ -3864,6 +3864,7 @@ Un fornitore ha contatti, ciascuno con un ruolo, e uno di essi è il suo contatt
 
 - Il contatto di acquisto preferito ha un indirizzo e-mail. Un nuovo ordine al fornitore parte con quell’indirizzo come destinatario e con il tempo di consegna come giorno atteso; ciò che si scrive sopra resta.
 - Un contatto ritirato non è più preferito e si può ripristinare. Un contatto non viene mai eliminato.
+- Se qualcun altro ha cambiato un valore del fornitore, delle sue condizioni o di un contatto mentre il modulo era aperto, nulla viene sovrascritto: il modulo resta aperto con ciò che ha scritto e mostra il valore salvato ora, chi l’ha cambiato e quando. Tocchi **Prendi** o **Tieni il mio**, poi salvi. Le modifiche di valori diversi restano tutte.
 - Il vecchio testo di contatto di un fornitore può diventare il suo primo contatto con **Fare un contatto dal vecchio testo di contatto**.
 - I ruoli sono Ordini, Fatture e pagamenti, Consegna, Contabilità e Altro finché non si tiene un elenco proprio.
 - Una nuova fattura del fornitore propone la sua scadenza: la data della fattura (o oggi) più i giorni di scadenza. L’ordine e la sua e-mail nominano il contatto di acquisto preferito.

@@ -4,13 +4,17 @@
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../../core/data/paged_fetch.dart';
+import '../../../core/data/seen_saver.dart';
 import '../../../core/data/server_names.dart';
+import '../../../core/failure/saved_as_seen.dart';
 import '../domain/supplier_contact.dart';
+import '../domain/supplier_saved_values.dart';
 
 class SupabaseSupplierContactRepository implements SupplierContactRepository {
   SupabaseSupplierContactRepository(this._client);
 
   final SupabaseClient _client;
+  late final _saver = SeenSaver(_client);
 
   @override
   Future<List<SupplierContactRole>> roles(String workspaceId) async {
@@ -62,8 +66,20 @@ class SupabaseSupplierContactRepository implements SupplierContactRepository {
     });
   }
 
+  /// Saves what [draft] changes of the contact its form showed.
   @override
   Future<void> saveContact(String workspaceId, SupplierContactDraft draft, {required String requestId}) async {
+    if (draft.id != null && draft.seen == null) return _saveContactWhole(workspaceId, draft, requestId: requestId);
+    await _saver.save(
+      'supplier_contact_save_v2',
+      record: {'p_workspace_id': workspaceId, 'p_contact_id': draft.id},
+      changes: supplierContactChanges(draft),
+      released: () => _saveContactWhole(workspaceId, draft, requestId: requestId),
+    );
+  }
+
+  /// Writes every value of [draft], as the last release does.
+  Future<void> _saveContactWhole(String workspaceId, SupplierContactDraft draft, {required String requestId}) async {
     await _client.rpc<Object?>('supplier_contact_save_v1', params: {
       'p_workspace_id': workspaceId,
       'p_request_id': requestId,
@@ -90,8 +106,20 @@ class SupabaseSupplierContactRepository implements SupplierContactRepository {
     });
   }
 
+  /// Saves what [terms] change of the ones [seen] in the form.
   @override
-  Future<void> saveTerms(String workspaceId, String supplierId, SupplierTerms terms, {required String requestId}) async {
+  Future<void> saveTerms(String workspaceId, String supplierId, SupplierTerms terms, {Map<String, Object?>? seen, required String requestId}) async {
+    if (seen == null) return _saveTermsWhole(workspaceId, supplierId, terms, requestId: requestId);
+    await _saver.save(
+      'save_supplier_terms_v2',
+      record: {'p_workspace_id': workspaceId, 'p_supplier_id': supplierId},
+      changes: SeenChanges.between(seen, supplierTermValues(terms)),
+      released: () => _saveTermsWhole(workspaceId, supplierId, terms, requestId: requestId),
+    );
+  }
+
+  /// Writes every term, as the last release does.
+  Future<void> _saveTermsWhole(String workspaceId, String supplierId, SupplierTerms terms, {required String requestId}) async {
     await _client.rpc<Object?>('save_supplier_terms_v1', params: {
       'p_workspace_id': workspaceId,
       'p_request_id': requestId,

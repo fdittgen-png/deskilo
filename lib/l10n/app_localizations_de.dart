@@ -70239,6 +70239,11 @@ class AppLocalizationsDe extends AppLocalizations {
       'Leer lassen für die nächste freie Nummer.';
 
   @override
+  String suppliersGroupNumber(String number) {
+    return '$number (Umsatzsteuer-Gruppe)';
+  }
+
+  @override
   String suppliersHeld(String amount) {
     return 'Zurückgestellt: $amount';
   }

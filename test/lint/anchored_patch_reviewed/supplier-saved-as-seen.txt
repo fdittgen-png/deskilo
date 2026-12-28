@@ -1,0 +1,4 @@
+# restates save_supplier_terms_v1 (1003, patched by 1013) from its snapshot (supabase/schema/functions, pg_get_functiondef of
+# the replayed schema), which carries the patch (the payment terms and their check); the checks and the write moved unchanged to
+# supplier_terms_put, which save_supplier_terms_v2 calls too. pgTAP 611, 663 and 1465 run it.
+save_supplier_terms_v1@1465
