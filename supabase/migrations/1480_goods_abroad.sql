@@ -554,4 +554,4 @@ $fn$;
 revoke execute on function public.supply_customer_country_v1(uuid, uuid, text, uuid) from public, anon;
 grant execute on function public.supply_customer_country_v1(uuid, uuid, text, uuid) to authenticated;
 
-select public.set_deskilo_schema_version(1479);
+select public.set_deskilo_schema_version(1480);
