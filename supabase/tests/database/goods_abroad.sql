@@ -3,7 +3,7 @@
 -- goods take and who sends them; an order of a customer at home that is delivered abroad waits for a person who says that the
 -- home VAT is right; a customer without a country is asked for one; the invoice keeps who said so. Rolled back.
 begin;
-select plan(69);
+select plan(68);
 
 create function pg_temp.u(n int) returns uuid language sql immutable as $$
   select ('00000000-0000-4000-8000-0000a1b0' || lpad(n::text, 4, '0'))::uuid;
@@ -272,9 +272,9 @@ insert into auth.users (id, instance_id, aud, role, email, encrypted_password, e
 select pg_temp.u(n), '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated', 'goodsabroad' || n || '@example.test', '', now(), now(), now()
   from generate_series(3, 4) n;
 insert into public.members (id, workspace_id, user_id, status, joined_at, managed_name) values
-  (pg_temp.u(203), pg_temp.u(101), pg_temp.u(3), 'active', '2026-01-01', null),
+  (pg_temp.u(203), pg_temp.u(101), pg_temp.u(3), 'active', '2026-01-01', ''),
   (pg_temp.u(204), pg_temp.u(101), null, 'active', '2026-01-01', 'Mia Kept'),
-  (pg_temp.u(205), pg_temp.u(101), pg_temp.u(4), 'active', '2026-01-01', null);
+  (pg_temp.u(205), pg_temp.u(101), pg_temp.u(4), 'active', '2026-01-01', '');
 update public.profiles set country_code = '', first_name = 'Paula', last_name = 'Own' where id = pg_temp.u(3);
 insert into public.managed_identities (member_id, workspace_id, identity)
 values (pg_temp.u(204), pg_temp.u(101), '{"first_name": "Mia", "last_name": "Kept"}');
@@ -304,6 +304,7 @@ select is(pg_temp.supply(current_setting('c.depot'), 'PT', current_setting('a.ma
 select is((select country_code from public.customer_addresses where id = current_setting('a.madrid')::uuid), 'ES', 'and stands');
 
 -- who may issue invoices but not change customers
+update public.workspaces set feature_flags = feature_flags || '{"customRoles": true}' where id = pg_temp.u(101);
 insert into public.workspace_roles (id, workspace_id, key, permissions) values (pg_temp.u(811), pg_temp.u(101), 'invoicing', array['issueInvoices']);
 insert into public.workspace_role_members (workspace_id, member_id, role_id) values (pg_temp.u(101), pg_temp.u(205), pg_temp.u(811));
 update public.billing_parties set country_code = '' where member_id = current_setting('c.blank')::uuid;
@@ -314,7 +315,7 @@ select is((select country_code from public.billing_parties where member_id = cur
 -- a dry run asks nothing: the rest of an order that was confirmed is closed, whatever the record lacks today
 do $$ begin
   perform pg_temp.must(1, format('select public.deliver_goods_v1(%L, ''order'', %L, %L::jsonb, %L)::text', pg_temp.u(101), current_setting('o.blank'),
-    jsonb_build_array(jsonb_build_object('line_id', pg_temp.newest('order', current_setting('o.blank')) #>> '{lines,0,line_id}', 'quantity', '1')), gen_random_uuid()));
+    jsonb_build_array(jsonb_build_object('line_id', pg_temp.newest('order', current_setting('o.blank')) #>> '{goods_abroad,lines,0,line_id}', 'quantity', '1')), gen_random_uuid()));
 end $$;
 select ok(pg_temp.run_as(1, format('select public.close_customer_order_rest_v1(%L, %L, 1, ''Sold out'', %L)::text', pg_temp.u(101), current_setting('o.blank'), gen_random_uuid())) like '{%',
   'the rest of a confirmed order is closed without a country');

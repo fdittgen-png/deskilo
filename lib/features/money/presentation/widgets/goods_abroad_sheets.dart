@@ -8,15 +8,15 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/codes/dk_code.dart';
 import '../../../../core/data/app_failure_from.dart';
 import '../../../../core/failure/app_failure.dart';
+import '../../../../core/failure/problem_report.dart';
 import '../../../../core/i18n/country_names.dart';
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/realtime/saved_to.dart';
 import '../../../../core/ui/country_field.dart';
 import '../../../../core/ui/dropdown_field.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/goods_abroad.dart';
-import '../../providers/customer_order_providers.dart';
-import '../../providers/customer_quote_providers.dart';
 import '../../providers/goods_abroad_providers.dart';
 import 'goods_abroad_notice.dart' show goodsSenderLabel;
 
@@ -30,7 +30,7 @@ String goodsAbroadProblemText(AppLocalizations l10n, String? code, String? detai
   (DkCode.dkq24, 'append_only') => l10n.goodsAbroadProblemKept,
   (DkCode.dkq24, 'own_profile') => l10n.goodsAbroadPersonAdds,
   (DkCode.dkn01, _) => l10n.goodsAbroadProblemRight,
-  _ => l10n.goodsAbroadProblemOther,
+  _ => causeUnknown(l10n, l10n.goodsAbroadProblemOther),
 };
 
 /// Asks for the country the customer of [document] lacks, or its saved address [addressId].
@@ -117,15 +117,12 @@ Future<String?> _send(WidgetRef ref, AppLocalizations l10n, GoodsDocument docume
   final outcome = await runCommand(action, what: 'an answer about goods abroad');
   switch (outcome) {
     case CommandDone():
-      if (document.isOrder) {
-        ref.invalidate(customerOrderProvider((workspaceId: document.workspaceId, orderId: document.id)));
-      } else {
-        ref.invalidate(customerQuoteProvider((workspaceId: document.workspaceId, quoteId: document.id)));
-      }
+      // a country given to a customer changes the answer of every document of that customer
+      await savedTo(ref, const ['customer_quotes', 'customer_orders']);
       return null;
     case CommandRefused(refusal: Refusal(:final code, :final details)):
       return goodsAbroadProblemText(l10n, code, details);
     default:
-      return l10n.goodsAbroadProblemOther;
+      return causeUnknown(l10n, l10n.goodsAbroadProblemOther);
   }
 }
