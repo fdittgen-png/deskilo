@@ -4,6 +4,7 @@
 import 'package:deskilo_tax_reference/deskilo_tax_reference.dart' show TaxReferenceSet;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/data/read_to_end.dart';
 import '../application/goods_abroad_commands.dart';
 import '../data/supabase_goods_abroad_repository.dart';
 import '../domain/customer_address.dart';
@@ -34,10 +35,12 @@ typedef GoodsFormReads = ({GoodsAbroadFacts facts, List<CustomerAddress> address
 final goodsFormReadsProvider = FutureProvider.autoDispose
     .family<GoodsFormReads?, ({CustomerKey customer, bool delivered})>(
       name: 'goodsFormReadsProvider',
-      (ref, key) async {
+      // held to its end: whether saved addresses are read depends on who the customer is
+      (ref, key) => readToEnd(ref, () async {
         final (:workspaceId, :subjectId) = key.customer;
+        final reference = ref.watch(businessTaxesProvider.future);
         final facts = await ref.watch(goodsAbroadFactsProvider(key.customer).future);
-        final taxes = await ref.watch(businessTaxesProvider.future);
+        final taxes = await reference;
         if (facts == null || taxes == null) return null;
         const none = <CustomerAddress>[];
         if (!key.delivered) return (facts: facts, addresses: none, taxes: taxes);
@@ -46,7 +49,7 @@ final goodsFormReadsProvider = FutureProvider.autoDispose
         if (!customers.any((c) => c.subjectId == subjectId)) return (facts: facts, addresses: none, taxes: taxes);
         final addresses = await ref.watch(customerAddressesProvider(key.customer).future);
         return (facts: facts, addresses: addresses, taxes: taxes);
-      },
+      }),
       retry: (_, _) => null,
     );
 
