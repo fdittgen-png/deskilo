@@ -950,6 +950,8 @@ public.stock_location_kinds.personal_native_session
 public.stock_location_kinds.stock_location_kinds_read
 public.stock_locations.mcp_delegated_deny
 public.stock_locations.stock_locations_select
+public.stock_lot_vat_changes.mcp_delegated_deny
+public.stock_lot_vat_changes.stock_lot_vat_changes_select
 public.stock_lots.mcp_delegated_deny
 public.stock_lots.stock_lots_select
 public.stock_movement_handling_units.mcp_delegated_deny

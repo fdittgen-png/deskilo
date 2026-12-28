@@ -10,6 +10,7 @@ import 'package:deskilo/features/stock/domain/stock_config.dart';
 import 'package:deskilo/features/stock/domain/stock_trace.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 
+import 'demo_goods_cost.dart';
 import 'demo_stock_ledger.dart';
 import 'demo_stock_queries.dart';
 import 'demo_stock_receiving_commands.dart';
@@ -19,7 +20,10 @@ import 'purchase_repository.dart';
 
 /// The in-memory trace of the reference business.
 class DemoStockTrace implements StockTraceReader {
-  DemoStockTrace(this._workspaceId, this._ledger, this._orders, this._receiving, this._purchases);
+  DemoStockTrace(this._workspaceId, this._ledger, this._orders, this._receiving, this._purchases, {this.deductsVat});
+
+  /// Whether the business takes VAT back; null: it does.
+  final bool Function()? deductsVat;
 
   final String _workspaceId;
   final DemoStockLedger _ledger;
@@ -47,6 +51,20 @@ class DemoStockTrace implements StockTraceReader {
       }
     }
     return null;
+  }
+
+  /// What the goods that came in as [movementId] cost now, by the bills that stand; unknown unless they were put away at
+  /// the price of their order.
+  TraceCost _costOf(String movementId) {
+    final cost = DemoGoodsCost(
+      goods: _receiving.atOrderPrice,
+      documents: _purchases.approvedDocuments(),
+      orderOf: _orders.billOrders,
+      deductsVat: deductsVat?.call() ?? true,
+    ).of(movementId);
+    return cost == null
+        ? const TraceCost(state: 'unknown')
+        : TraceCost(state: 'known', totalCostMinor: cost.totalMinor, vatMinor: cost.vatMinor);
   }
 
   /// The bills linked to [orderId] in the Demo's order records, as the purchase records hold them:
@@ -111,7 +129,7 @@ class DemoStockTrace implements StockTraceReader {
           reason: m.reason,
           lotId: m.lotId,
           lotCode: m.lotCode,
-          cost: const TraceCost(state: 'unknown'),
+          cost: _costOf(m.id),
           purchase: link == null
               ? const TracePurchase(state: TraceState.notLinked, billsState: TraceState.notLinked, bills: [], billsTruncated: false)
               : TracePurchase(

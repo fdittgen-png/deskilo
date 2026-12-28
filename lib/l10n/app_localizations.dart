@@ -105329,6 +105329,12 @@ abstract class AppLocalizations {
   /// **'The bills are not shown to you.'**
   String get stockTraceBillsUnavailable;
 
+  /// One line on the page of goods that came in: what they cost now, and how much of that is VAT the business cannot take back; amount and vat arrive formatted with their currency
+  ///
+  /// In en, this message translates to:
+  /// **'The goods cost {amount} now; {vat} of it is VAT that cannot be deducted.'**
+  String stockTraceCostWithVat(String amount, String vat);
+
   /// #4173 the goods trace and the stock value
   ///
   /// In en, this message translates to:
@@ -105362,7 +105368,7 @@ abstract class AppLocalizations {
   /// #4173 the goods trace and the stock value
   ///
   /// In en, this message translates to:
-  /// **'Only what is recorded is shown: nothing is matched on a name, a date or an amount. Linking a bill never changes what the goods cost.'**
+  /// **'Only what is recorded is shown: nothing is matched on a name, a date or an amount. The bill of an order adds the VAT that cannot be deducted to goods put away at an order price without VAT; a cost you entered stays as it is.'**
   String get stockTraceNote;
 
   /// #4173 the goods trace and the stock value

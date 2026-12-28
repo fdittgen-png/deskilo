@@ -107,7 +107,7 @@ TracePurchase _purchase({
 );
 
 class _Trace implements StockTraceReader {
-  _Trace({this.purchase, this.fail = false, this.valuationAnswer, this.valuationFail = false, this.pages = const [], this.docFail = false});
+  _Trace({this.purchase, this.vat = 0, this.fail = false, this.valuationAnswer, this.valuationFail = false, this.pages = const [], this.docFail = false});
 
   /// The pages of goods a document answers, in order; the cursor is the page index.
   final List<DocumentGoods> pages;
@@ -115,6 +115,9 @@ class _Trace implements StockTraceReader {
   final asked = <Map<String, Object?>?>[];
 
   final TracePurchase? purchase;
+
+  /// The VAT that cannot be deducted inside the 24.00 the goods cost.
+  final int vat;
   bool fail;
   final StockValuation? valuationAnswer;
   final bool valuationFail;
@@ -135,7 +138,7 @@ class _Trace implements StockTraceReader {
           movementId: movementId,
           quantity: ExactQuantity.parse('24'),
           reason: 'receipt',
-          cost: const TraceCost(state: 'known', totalCostMinor: 2400),
+          cost: TraceCost(state: 'known', totalCostMinor: 2400, vatMinor: vat),
           purchase: purchase ?? const TracePurchase(state: TraceState.notLinked, billsState: TraceState.notLinked, bills: [], billsTruncated: false),
         ),
       ],
@@ -214,6 +217,26 @@ void main() {
         expect(find.byKey(const ValueKey('stock-trace-allocation-a-1')), findsOneWidget, reason: 'the payment');
         expect(find.byKey(const ValueKey('stock-trace-allocation-a-2')), findsOneWidget, reason: 'and its reversal, both shown');
         expect(find.text(_en.stockTraceNote), findsOneWidget);
+      });
+
+      testWidgets('the VAT that cannot be deducted is said beside what the goods cost', (tester) async {
+        await _open(tester, const StockMovementScreen(movementId: 'm-1'), _Trace(vat: 419), size);
+        final line = find.byKey(const ValueKey('stock-trace-cost-with-vat'));
+        await tester.scrollUntilVisible(line, 200, scrollable: find.byType(Scrollable).first);
+        final said = tester.widget<Text>(line).data!;
+        expect(said, allOf(contains('24.00'), contains('4.19')));
+      });
+
+      testWidgets('goods without such VAT say nothing about it', (tester) async {
+        await _open(tester, const StockMovementScreen(movementId: 'm-1'), _Trace(purchase: _purchase()), size);
+        await tester.scrollUntilVisible(find.byKey(const ValueKey('stock-trace-order')), 200, scrollable: find.byType(Scrollable).first);
+        expect(find.byKey(const ValueKey('stock-trace-cost-with-vat')), findsNothing);
+      });
+
+      testWidgets('a reader who may not see costs is not told the VAT in them', (tester) async {
+        await _open(tester, const StockMovementScreen(movementId: 'm-1'), _Trace(purchase: _purchase(), vat: 419), size, held: {WorkspacePermission.viewStock});
+        await tester.scrollUntilVisible(find.byKey(const ValueKey('stock-trace-order')), 200, scrollable: find.byType(Scrollable).first);
+        expect(find.byKey(const ValueKey('stock-trace-cost-with-vat')), findsNothing);
       });
 
       testWidgets('payments the reader may not see are unavailable, never unpaid', (tester) async {

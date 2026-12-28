@@ -90472,6 +90472,18 @@
   "@stockTraceBillsUnavailable": {
     "description": "#4173 the goods trace and the stock value"
   },
+  "stockTraceCostWithVat": "The goods cost {amount} now; {vat} of it is VAT that cannot be deducted.",
+  "@stockTraceCostWithVat": {
+    "description": "One line on the page of goods that came in: what they cost now, and how much of that is VAT the business cannot take back; amount and vat arrive formatted with their currency",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "vat": {
+        "type": "String"
+      }
+    }
+  },
   "stockTraceLotCostKnown": "Lot cost: {amount}",
   "@stockTraceLotCostKnown": {
     "description": "#4173 the goods trace and the stock value",
@@ -90497,7 +90509,7 @@
   "@stockTraceNoPurchase": {
     "description": "#4173 the goods trace and the stock value"
   },
-  "stockTraceNote": "Only what is recorded is shown: nothing is matched on a name, a date or an amount. Linking a bill never changes what the goods cost.",
+  "stockTraceNote": "Only what is recorded is shown: nothing is matched on a name, a date or an amount. The bill of an order adds the VAT that cannot be deducted to goods put away at an order price without VAT; a cost you entered stays as it is.",
   "@stockTraceNote": {
     "description": "#4173 the goods trace and the stock value"
   },

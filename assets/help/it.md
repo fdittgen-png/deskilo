@@ -3111,6 +3111,7 @@ La merce di un ordine è arrivata e vuoi annotare ciò che è arrivato e averlo 
 - Una riga di un nuovo ordine parte con l’unità, il prezzo e l’IVA con cui si compra l’articolo; per un fornitore estero l’IVA la scegli tu. **Ultimo prezzo pagato** mostra il prezzo dell’ultima fattura. Se cambi il prezzo, **Ricorda per questo fornitore** lo conserva per il prossimo ordine, appena questo è inviato. A un’azienda non registrata ai fini IVA non viene chiesta alcuna aliquota: il prezzo di una riga è quanto paga, imposte incluse.
 - È accettato ciò che è arrivato meno ciò che è rifiutato. La merce rifiutata non entra mai a magazzino.
 - **Metti la merce a magazzino** è attivo quando l’attività tiene a magazzino un articolo dell’ordine. La merce va al posto abituale di ogni articolo, al prezzo dell’ordine. Disattivalo per registrare solo la consegna.
+- **L’IVA che non può detrarre** fa parte del costo di questa merce. Dodici sacchetti a 6,35 sono 76,20 senza IVA; una volta approvata la fattura del fornitore con 4,19 di questa IVA, costano 80,39. La fattura deve appartenere all’ordine e nominare l’articolo. Un costo che ha inserito Lei, e un prezzo che comprende già l’IVA, restano come sono.
 - **Posto per tutta la consegna** manda ogni riga in un solo posto. Con un solo posto il campo non compare.
 - Un ordine in un’altra valuta non ha un costo noto: inserisci il totale nella tua valuta, o lascialo.
 - Se la connessione cade durante il salvataggio, il modulo dice che la consegna può essere salvata. Tocca **Controlla**: l’ordine viene riletto.

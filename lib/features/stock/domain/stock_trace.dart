@@ -198,17 +198,21 @@ class TracePurchase {
 
 /// What the goods of a lot cost, as the reader may see it.
 class TraceCost {
-  const TraceCost({required this.state, this.totalCostMinor, this.sourceCurrency, this.sourceRate});
+  const TraceCost({required this.state, this.totalCostMinor, this.vatMinor = 0, this.sourceCurrency, this.sourceRate});
 
   /// `known`, `unknown` (nothing was asserted: never zero) or `unavailable` (the reader may not see cost).
   final String state;
   final int? totalCostMinor;
+
+  /// How much of [totalCostMinor] is VAT the business cannot deduct; 0 when there is none, or none is said.
+  final int vatMinor;
   final String? sourceCurrency;
   final String? sourceRate;
 
   factory TraceCost.fromJson(JsonReader r) => TraceCost(
     state: r.stringOr('state', 'unavailable'),
     totalCostMinor: r.intOrNull('total_cost_minor'),
+    vatMinor: r.intOrNull('vat_minor') ?? 0,
     sourceCurrency: r.stringOrNull('source_currency'),
     sourceRate: r.stringOrNull('source_rate'),
   );

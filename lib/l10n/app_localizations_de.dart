@@ -69578,6 +69578,11 @@ class AppLocalizationsDe extends AppLocalizations {
       'Die Rechnungen werden Ihnen nicht angezeigt.';
 
   @override
+  String stockTraceCostWithVat(String amount, String vat) {
+    return 'Die Ware kostet jetzt $amount; $vat davon sind Mehrwertsteuer, die nicht abgezogen werden kann.';
+  }
+
+  @override
   String stockTraceLotCostKnown(String amount) {
     return 'Chargenkosten: $amount';
   }
@@ -69598,7 +69603,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get stockTraceNote =>
-      'Gezeigt wird nur, was erfasst ist: nichts wird über Name, Datum oder Betrag zugeordnet. Eine Rechnung zu verknüpfen ändert nie, was die Ware kostet.';
+      'Gezeigt wird nur, was erfasst ist: nichts wird über Name, Datum oder Betrag zugeordnet. Die Rechnung einer Bestellung rechnet zu Ware, die zu einem Bestellpreis ohne Mehrwertsteuer eingelagert wurde, die Mehrwertsteuer hinzu, die nicht abgezogen werden kann; Kosten, die Sie eingegeben haben, bleiben, wie sie sind.';
 
   @override
   String stockTraceOrder(String reference, String supplier) {

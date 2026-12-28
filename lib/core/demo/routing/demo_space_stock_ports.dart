@@ -14,6 +14,7 @@ import '../data/demo_stock_trace_chain.dart';
 import '../data/demo_stock_track_find.dart';
 import '../data/demo_stock_where_is.dart';
 import '../data/demo_till_lots.dart' show DemoTillStock;
+import '../data/event_repository.dart' show FakeEventRepository;
 import '../data/purchase_order_repository.dart';
 import '../data/purchase_repository.dart';
 import '../demo_fixture.dart';
@@ -125,6 +126,11 @@ List<Override> demoStockPortOverrides(DemoStocks stocks) => [
       ref.watch(purchaseOrderRepositoryProvider) as FakePurchaseOrderRepository,
       stocks.of(ref).receiving,
       ref.watch(purchaseRepositoryProvider) as FakePurchaseRepository,
+      // the same answer as the return of the VAT takes
+      deductsVat: () => switch (ref.mounted ? ref.read(eventRepositoryProvider) : null) {
+        final FakeEventRepository log => log.inputVatOn?.call() ?? true,
+        _ => true,
+      },
     ),
   ),
   // #4170 — and moves, transfers between its sites and takes out of that same stock.
