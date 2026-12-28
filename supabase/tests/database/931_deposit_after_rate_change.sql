@@ -3,7 +3,7 @@
 -- rate it was paid with, the rest takes the rate of the day. The sold lines stay whole; beside them stands a pair of lines
 -- for the part paid in advance. An order and a quote, several rates, rounding, goods, credit notes, and a country whose
 -- rule is not recorded, where the refusal stays. Rolled back.
-select plan(5);
+select plan(31);
 
 create function pg_temp.u(n int) returns uuid language sql immutable as $$
   select ('00000000-0000-4000-8000-00569920' || lpad(n::text, 4, '0'))::uuid;
@@ -177,14 +177,17 @@ create function pg_temp.quote_final(p_q text, p_r int) returns text language plp
 declare v jsonb := pg_temp.quote_checked(p_q);
 begin
   if jsonb_array_length(v #> '{preview,missing}') > 0 then return 'missing ' || (v #>> '{preview,missing}'); end if;
-  return pg_temp.must(1, format('select public.convert_customer_quote_v1(%L, %L, %L, %L)::text', pg_temp.u(101), p_q, v ->> 'draft_revision', pg_temp.u(p_r)))::jsonb ->> 'invoice_id';
+  return pg_temp.must(1, format('select public.convert_customer_quote_v1(%L, %L, %s, %L, %L)::text', pg_temp.u(101), p_q, v ->> 'draft_revision', pg_temp.u(p_r), v ->> 'review_digest'))::jsonb ->> 'invoice_id';
 end $f$;
 -- a credit note over the lines of [p_invoice] whose part in the deposit is in [p_roles], [p_quantity] of each: ok with its total, or the refusal
-create function pg_temp.credit(p_invoice text, p_roles text[], p_quantity text, p_r int) returns text language sql as $$
-  select pg_temp.run_as(1, format('select ''ok '' || (select total_cents from public.invoices n where n.id = (x ->> ''invoice_id'')::uuid) from public.issue_invoice_credit_note_v1(%L, %L, %L, %L::jsonb) x', pg_temp.u(101), i.id, pg_temp.u(p_r),
+create function pg_temp.credit(p_invoice text, p_roles text[], p_quantity text, p_r int) returns text language plpgsql as $f$
+declare v text;
+begin
+  select pg_temp.run_as(1, format('select public.issue_invoice_credit_note_v1(%L, %L, %L, %L::jsonb) ->> ''invoice_id''', pg_temp.u(101), i.id, pg_temp.u(p_r),
     (select jsonb_agg(jsonb_build_object('line_id', l #>> '{commercial,line_id}', 'quantity', p_quantity)) from jsonb_array_elements(i.lines) l
-      where coalesce(l #>> '{commercial,deposit,role}', 'sold') = any (p_roles)))) from public.invoices i where i.id::text = p_invoice
-$$;
+      where coalesce(l #>> '{commercial,deposit,role}', 'sold') = any (p_roles)))) into v from public.invoices i where i.id::text = p_invoice;
+  return case when v like 'ERR %' then v else 'ok ' || (select n.total_cents from public.invoices n where n.id::text = v) end;
+end $f$;
 grant execute on all functions in schema pg_temp to authenticated, anon;
 do $$ begin perform set_config('rc.customer', pg_temp.customer('Atelier Lumi'), false); end $$;
 
@@ -212,5 +215,118 @@ select is(pg_temp.shape(current_setting('rc.f.gross')), 'sold@12:98214/110000 ra
 select is(pg_temp.shape(current_setting('rc.f.all')), 'sold@12:100000/112000 rate_off@12:-100000/-112000 rate_paid@10:100000/110000 deducted@10:-100000/-110000 = 0', 'an order paid whole in advance owes nothing more');
 select is(pg_temp.shape(current_setting('rc.f.q')), 'sold@12:100000/112000 rate_off@12:-30000/-33600 rate_paid@10:30000/33000 deducted@10:-30000/-33000 = 78400', 'a quote with a deposit of 30 %');
 select is((select total_cents::text from public.invoices where id::text = current_setting('rc.f.qo')), '0', 'a quote paid whole through its order');
+
+-- ── several rates, several lines ──
+do $$ declare v_two text; v_down text; v_down_gross text; v_mixed text; v_near text; v_zero text; v_cent text; v_q text; v_dep text; begin
+  perform pg_temp.rate(320, 10), pg_temp.rate(321, 20), pg_temp.rate(322, 10), pg_temp.rate(323, 10), pg_temp.rate(324, 10), pg_temp.rate(325, 8), pg_temp.rate(326, 10);
+  insert into public.vat_rates (id, workspace_id, label, percent, category, exemption_reason, active, valid_from) values (pg_temp.u(303), pg_temp.u(101), 'Without VAT', 0, 'E', 'Art. 261 CGI', true, '2000-01-01');
+  v_two := pg_temp.new_order(jsonb_build_array(pg_temp.net('1000', 320)));
+  v_down := pg_temp.new_order(jsonb_build_array(pg_temp.net('1000', 321)));
+  v_down_gross := pg_temp.new_order(jsonb_build_array(pg_temp.line('1200', 321)));
+  v_mixed := pg_temp.new_order(jsonb_build_array(pg_temp.line('1000', 322), pg_temp.line('1000', 323)));
+  v_near := pg_temp.new_order(jsonb_build_array(pg_temp.line('1000', 324), pg_temp.line('1000', 325)));
+  v_zero := pg_temp.new_order(jsonb_build_array(pg_temp.line('1000', 326), pg_temp.line('1000', 303)));
+  v_cent := pg_temp.new_order(jsonb_build_array(pg_temp.net('100', 326)));
+  v_q := pg_temp.new_quote(jsonb_build_array(pg_temp.net('1000', 326)));
+  v_dep := pg_temp.quote_deposit(v_q, 30, 610);
+  perform set_config('rc.credited', pg_temp.credit(v_dep, '{asked}', '0.4', 612), false);
+  perform set_config('rc.paid_on', (pg_temp.today() - 5)::text, false);
+  perform pg_temp.paid(v_two, 11000, 601), pg_temp.paid(v_down, 120000, 602), pg_temp.paid(v_down_gross, 120000, 603), pg_temp.paid(v_mixed, 50000, 604), pg_temp.paid(v_near, 20000, 605),
+          pg_temp.paid(v_zero, 20000, 606), pg_temp.paid(v_cent, 3667, 607), pg_temp.paid(v_cent, 3667, 608), pg_temp.paid(v_cent, 3666, 609);
+  perform pg_temp.changed(320, 370, 12, 3);
+  perform set_config('rc.paid_on', (pg_temp.today() - 2)::text, false);
+  perform pg_temp.paid(v_two, 56000, 615);
+  perform set_config('rc.paid_on', '', false);
+  perform pg_temp.changed(370, 390, 15), pg_temp.changed(321, 371, 10), pg_temp.changed(322, 372, 12), pg_temp.changed(324, 374, 12), pg_temp.changed(325, 375, 10), pg_temp.changed(326, 376, 12);
+  perform set_config('rc.f.two', pg_temp.final_invoice(v_two, 621), false), set_config('rc.f.down', pg_temp.final_invoice(v_down, 622), false), set_config('rc.f.down.gross', pg_temp.final_invoice(v_down_gross, 623), false),
+          set_config('rc.f.mixed', pg_temp.final_invoice(v_mixed, 624), false), set_config('rc.f.near', pg_temp.final_invoice(v_near, 625), false), set_config('rc.f.zero', pg_temp.final_invoice(v_zero, 626), false),
+          set_config('rc.f.cent', pg_temp.final_invoice(v_cent, 627), false), set_config('rc.f.part', pg_temp.quote_final(v_q, 628), false);
+end $$;
+select is(pg_temp.shape(current_setting('rc.f.two')), 'sold@15:100000/115000 rate_off@15:-50000/-57500 rate_paid@12:50000/56000 rate_off@15:-10000/-11500 rate_paid@10:10000/11000 deducted@10:-10000/-11000 deducted@12:-50000/-56000 = 46000', 'two deposits keep two rates, the last 400.00 take the third');
+select is(pg_temp.shape(current_setting('rc.f.down')), 'sold@10:100000/110000 rate_off@10:-100000/-110000 rate_paid@20:100000/120000 deducted@20:-100000/-120000 = 0', 'a rate that went down after all was paid gives nothing back: the VAT of 20 % was due');
+select is(pg_temp.shape(current_setting('rc.f.down.gross')), 'sold@10:109091/120000 rate_off@10:-109091/-120000 rate_paid@20:100000/120000 deducted@20:-100000/-120000 = 0', 'nor with a price that has the VAT in it');
+select is(pg_temp.shape(current_setting('rc.f.mixed')), 'sold@12:89286/100000 sold@10:90909/100000 rate_off@12:-22321/-25000 rate_paid@10:22728/25000 deducted@10:-45455/-50000 = 150000', 'of two lines at 10 % only one changed: its half of the deposit has the pair');
+select is(pg_temp.shape(current_setting('rc.f.near')), 'sold@12:89286/100000 sold@10:90909/100000 rate_off@12:-8929/-10000 rate_paid@10:9091/10000 rate_off@10:-9091/-10000 rate_paid@8:9259/10000 deducted@10:-9091/-10000 deducted@8:-9259/-10000 = 180000', 'a rate that has the same percentage only by chance is not the rate of the deposit');
+select is(pg_temp.shape(current_setting('rc.f.zero')), 'sold@12:89286/100000 sold@0:100000/100000 rate_off@12:-8929/-10000 rate_paid@10:9091/10000 deducted@10:-9091/-10000 deducted@0:-10000/-10000 = 180000', 'a line without VAT beside it has no pair');
+select is((select i.total_cents || '|' || (select string_agg(trim_scale((t ->> 'percent')::numeric) || ':' || (t ->> 'net_cents') || '/' || (t ->> 'gross_cents'), ' ') from jsonb_array_elements(i.vat_totals) t) from public.invoices i where i.id::text = current_setting('rc.f.cent')), '0|12:0/0 10:0/0', 'three payments whose nets come to a cent more than the price leave nothing');
+select is(current_setting('rc.credited') || ' ' || pg_temp.shape(current_setting('rc.f.part')), 'ok -13200 sold@12:100000/112000 rate_off@12:-18000/-20160 rate_paid@10:18000/19800 deducted@10:-18000/-19800 = 91840', 'of a deposit credited in part, what is left keeps its rate');
+
+-- ── goods, their freight, their stock ──
+do $$ declare v_o text; begin
+  perform pg_temp.rate(330, 20);
+  insert into public.services (id, workspace_id, name, price_cents, active, inventory_unit, tracking, stockable, vat_rate_id)
+  values (pg_temp.u(401), pg_temp.u(101), 'Lamp', 6000, true, 'piece', 'none', true, pg_temp.u(330));
+  perform pg_temp.must(1, format('select public.save_charge_code_v1(%L, %L, %L::jsonb)::text', pg_temp.u(101), gen_random_uuid(),
+    '{"code": "PORT", "label": "Freight", "vat_mode": "follow", "auto": "per_order", "amount_minor": 1000, "free_from_minor": null, "active": true}'));
+  perform pg_temp.must(1, format('select public.stock_move_v1(%L, gen_random_uuid(), %L::jsonb, ''receipt'')::text', pg_temp.u(101), jsonb_build_array(jsonb_build_object('item_id', pg_temp.u(401), 'quantity', '5',
+    'to', (select l.id from public.stock_locations l where l.workspace_id = pg_temp.u(101) and l.code = 'MAIN'),
+    'from', (select l.id from public.stock_locations l where l.workspace_id = pg_temp.u(101) and l.kind = 'supplier' order by l.created_datetime limit 1)))));
+  v_o := pg_temp.new_order(jsonb_build_array(pg_temp.line('60', 330, 'goods') || jsonb_build_object('quantity', '2', 'item_id', pg_temp.u(401), 'price_source', 'manual'),
+    '{"description": "Freight", "unit_price": "12", "basis": "gross", "supply": "general", "charge": {"code": "PORT", "auto": false}}'::jsonb));
+  perform pg_temp.paid(v_o, 6600, 631);
+  perform pg_temp.changed(330, 380, 10);
+  perform set_config('rc.f.goods', pg_temp.final_invoice(v_o, 632), false);
+end $$;
+select is(pg_temp.shape(current_setting('rc.f.goods')), 'sold@10:10909/12000 sold@10:1091/1200 rate_off@10:-6000/-6600 rate_paid@20:5500/6600 deducted@20:-5500/-6600 = 6600', 'the freight follows its goods, also into the pair');
+select is((select string_agg(coalesce(l #>> '{commercial,deposit,role}', 'sold') || ':' || public.invoice_line_due_at_delivery(l), ' ' order by o) from public.invoices i cross join jsonb_array_elements(i.lines) with ordinality x(l, o) where i.id::text = current_setting('rc.f.goods')),
+  'sold:true sold:true rate_off:true rate_paid:true deducted:true', 'and all of it falls due at the delivery');
+select is((select count(*) || '|' || trim_scale(sum(m.quantity)) from public.stock_movements m join public.stock_locations l on l.id = m.from_location_id and l.code = 'MAIN' where m.item_id = pg_temp.u(401)), '1|2', 'the two pieces leave the stock once');
+
+-- ── credit notes of such an invoice ──
+create function pg_temp.taken_off(p_invoice text) returns text language sql security definer as $$
+  select coalesce(public.deposit_deducted_by((l #>> '{commercial,deposit,invoice_id}')::uuid), 'free') from public.invoices i cross join jsonb_array_elements(i.lines) l
+   where i.id::text = p_invoice and l #>> '{commercial,deposit,role}' = 'deducted' limit 1
+$$;
+select is(pg_temp.credit(current_setting('rc.f.net'), '{sold}', '1', 641), 'ERR DKI01 deposit_line', 'the sold line alone is more than the invoice has left');
+select is(pg_temp.credit(current_setting('rc.f.net'), '{rate_paid,deducted}', '1', 642), 'ERR DKI01 deposit_line', 'the deposit does not come back without the part it paid');
+select is(pg_temp.credit(current_setting('rc.f.net'), '{sold,rate_off,deducted}', '1', 643), 'ERR DKI01 deposit_line', 'nor may the paid part stay when its deposit comes back');
+select is(pg_temp.credit(current_setting('rc.f.net'), '{sold}', '0.5', 644), 'ok -56000', 'half of the sold line is credited at the rate of the day');
+select isnt(pg_temp.taken_off(current_setting('rc.f.gross')), 'free', 'before the credit note the deposit is taken off');
+select is(pg_temp.credit(current_setting('rc.f.gross'), '{sold,rate_off,rate_paid,deducted}', '1', 645), 'ok -99000', 'a credit note of the whole gives everything back');
+select is(pg_temp.taken_off(current_setting('rc.f.gross')), 'free', 'and the deposit stands again');
+
+-- ── between the check and the issue ──
+do $$ declare v_o text; v jsonb; begin
+  perform pg_temp.rate(340, 10);
+  v_o := pg_temp.new_order(jsonb_build_array(pg_temp.net('1000', 340)));
+  perform pg_temp.paid(v_o, 11000, 651);
+  v := pg_temp.order_checked(v_o);
+  perform pg_temp.changed(340, 391, 12);
+  perform set_config('rc.stale', left(pg_temp.run_as(1, format('select public.invoice_customer_order_v1(%L, %L, %s, %L, %L)::text', pg_temp.u(101), v_o, v ->> 'draft_revision', pg_temp.u(652), v ->> 'review_digest')), 9), false);
+  perform set_config('rc.f.again', pg_temp.final_invoice(v_o, 653), false);
+end $$;
+select is(current_setting('rc.stale'), 'ERR DKQ08', 'an invoice that was checked before the change is checked again');
+select is((select total_cents::text from public.invoices where id::text = current_setting('rc.f.again')), '100800', 'and is then made');
+
+-- ── what is still refused ──
+do $$ declare v_o text; begin
+  perform pg_temp.rate(341, 10);
+  v_o := pg_temp.new_order(jsonb_build_array(pg_temp.net('1000', 341)));
+  perform set_config('rc.paid_on', (pg_temp.today() - 5)::text, false);
+  perform pg_temp.paid(v_o, 11000, 661);
+  perform set_config('rc.paid_on', '', false);
+  perform pg_temp.changed(341, 392, 12, 10);
+  perform set_config('rc.late', pg_temp.order_checked(v_o)::text, false);
+end $$;
+select is((current_setting('rc.late')::jsonb #>> '{preview,missing}') || ' ' || (current_setting('rc.late')::jsonb ->> 'deposit_rate_changed'), '["deposit_exceeds"] true', 'a deposit whose rate was not in force on its day, because the new one was entered late, is still to be credited');
+select is((select string_agg(country, ' ' order by country) from public.tax_reference where key = 'quote_deposit_rate_kept'), 'FR GB', 'only a country whose rule was read keeps the rate of the deposit');
+-- the pair for the sold line and the deduction of the first invoice, the deduction changed by [p_kind] and [p_times]
+create function pg_temp.pairs(p_kind text, p_times int) returns jsonb language sql as $$
+  select public.deposit_rate_pairs(jsonb_populate_record(null::public.standalone_invoice_drafts, jsonb_build_object('id', pg_temp.u(9), 'workspace_id', i.workspace_id, 'service_date', pg_temp.today(),
+             'lines', jsonb_build_array(jsonb_build_object('line_id', s #>> '{commercial,line_id}', 'vat_rate_id', pg_temp.u(310))))), jsonb_build_array(s),
+           jsonb_build_array(jsonb_set(jsonb_set(jsonb_set(d, '{commercial,deposit,for}', to_jsonb(p_kind)), '{commercial,amounts,net_minor}', to_jsonb((-10000 * p_times)::text)), '{commercial,amounts,gross_minor}', to_jsonb((-11000 * p_times)::text))), 'EUR')
+    from public.invoices i, jsonb_array_elements(i.lines) s, jsonb_array_elements(i.lines) d
+   where i.id::text = current_setting('rc.f.net') and s #> '{commercial,deposit}' is null and d #>> '{commercial,deposit,role}' = 'deducted'
+$$;
+select is((select string_agg((l #>> '{commercial,deposit,role}') || ':' || (l #>> '{commercial,deposit,for}') || ':' || (l ->> 'amount_cents'), ' ') from jsonb_array_elements(pg_temp.pairs('goods', 1)) l),
+  'rate_off:service:-11200 rate_paid:goods:11000', 'a deposit for goods that an amendment replaced by a service still keeps its rate');
+select is(pg_temp.pairs('service', 11), null, 'a deposit above the sale is still too high');
+
+-- ── the words ──
+select is((select string_agg(public.deposit_rate_label(r, '2026-12-03', 5.5, l), ' | ' order by l, r) from unnest(array['en', 'de', 'es', 'fr_FR', 'it']) l, unnest(array['rate_off', 'rate_paid']) r),
+  'Am 03.12.2026 vorausbezahlter Teil, zum heutigen Steuersatz | Am 03.12.2026 vorausbezahlter Teil, mit 5,5 % USt. | Part paid in advance on 03/12/2026, at today''s rate | Part paid in advance on 03/12/2026, at 5.5% VAT | Parte pagada por anticipado el 03/12/2026, al tipo de hoy | Parte pagada por anticipado el 03/12/2026, con el 5,5 % de IVA | Part payée d''avance le 03/12/2026, au taux du jour | Part payée d''avance le 03/12/2026, à 5,5 % de TVA | Parte pagata in anticipo il 03/12/2026, all''aliquota di oggi | Parte pagata in anticipo il 03/12/2026, con IVA al 5,5 %', 'the pair reads in the language of the document');
+select is((select string_agg((l ->> 'label') || ' ' || (l #>> '{commercial,unit_price,basis}') || ' ' || (l #>> '{commercial,unit_price,amount}'), ' | ' order by o) from public.invoices i cross join jsonb_array_elements(i.lines) with ordinality x(l, o)
+           where i.id::text = current_setting('rc.f.net') and l #>> '{commercial,deposit,role}' like 'rate%'),
+  replace('Part paid in advance on D, at today''s rate net -100 | Part paid in advance on D, at 10% VAT net 100', 'D', to_char(pg_temp.today(), 'DD/MM/YYYY')), 'with the price of the basis the sold line has');
 select * from finish();
 rollback;

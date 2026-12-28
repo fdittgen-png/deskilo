@@ -17,5 +17,7 @@ AS $function$
       join public.invoices i on i.id = d.invoice_id
      cross join lateral jsonb_array_elements(i.lines) t
      where not exists (select 1 from line x where x.percent = (t ->> 'vat_percent')::numeric)
-       and exists (select 1 from line x cross join lateral public.vat_rate_family(x.id) f where f.percent = (t ->> 'vat_percent')::numeric))
+       and exists (select 1 from line x cross join lateral public.vat_rate_family(x.id) f where f.percent = (t ->> 'vat_percent')::numeric)
+       and not (public.deposit_rate_kept(p_draft.workspace_id) and exists (
+             select 1 from line x where public.vat_rate_had(x.id, (t #>> '{commercial,tax_facts,tax_point}')::date, (t ->> 'vat_percent')::numeric))))
 $function$
