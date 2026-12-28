@@ -6505,7 +6505,7 @@ routine public.installation_features_v1() -> jsonb | function | definer | stable
 routine public.installation_id() -> uuid | function | definer | stable | exec:service_role | body:018086b07da5
 routine public.instance_business_count() -> integer | function | definer | stable | exec:service_role | body:08fa1587f805
 routine public.instance_capacity_set_v1(p_limit integer, p_new_businesses text) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:40c24fbea1ec
-routine public.instance_capacity_v1() -> jsonb | function | definer | stable | exec:authenticated,service_role | body:e56b1ab13201
+routine public.instance_capacity_v1() -> jsonb | function | definer | stable | exec:authenticated,service_role | body:0545dc52c87e
 routine public.instance_grant_database_admin(p_target uuid, p_can_provision boolean) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:4421fcc6f12a
 routine public.instance_grant_mcp_eligibility(p_subject uuid, p_reason text, p_days integer) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:0f7183059de9
 routine public.instance_mcp_endpoint_check() -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:8cc1713a1844

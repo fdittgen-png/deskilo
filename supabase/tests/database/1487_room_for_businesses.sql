@@ -117,7 +117,7 @@ select is(pg_temp.as_user(9, 'select public.instance_capacity_set_v1(50, ''maybe
 
 -- 38-40. what the operator reads: figures, no business
 select is((select string_agg(k, ',' order by k collate "C") from jsonb_object_keys(pg_temp.capacity()) k),
-  'businesses,database_bytes,limit,new_businesses,people,tables', 'these figures and no other');
+  'businesses,database_bytes,limit,limit_max,limit_min,new_businesses,people,tables', 'these figures and no other');
 select is((pg_temp.capacity() ->> 'businesses')::int, pg_temp.businesses(), 'as many businesses as there are');
 select ok((select count(*) = 10 and bool_and(to_regclass('public.' || (t ->> 'name')) is not null and (t ->> 'bytes')::bigint > 0)
                   and array_agg((t ->> 'bytes')::bigint order by n) = array_agg((t ->> 'bytes')::bigint order by (t ->> 'bytes')::bigint desc)
