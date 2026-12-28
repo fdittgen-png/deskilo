@@ -76,7 +76,11 @@ void main() {
         () async => (await container.read(invoiceQueriesProvider).fetchInvoices(workspaceId)).isNotEmpty,
         what: 'the demo archive',
       );
-      customer = (await container.read(workspaceMembersProvider.future)).firstWhere((m) => !m.isKiosk).id;
+      // one at home: goods for a customer abroad are not invoiced
+      final british = {for (final p in fixture.profiles.profiles) if (p.countryCode == 'GB') p.id};
+      customer = (await container.read(workspaceMembersProvider.future))
+          .firstWhere((m) => !m.isKiosk && british.contains(m.userId))
+          .id;
       // the reference business's ledger, as the Demo seeds it: 1975 m of cable at the main store
       ledger = DemoStockLedger(workspaceId, DemoStockConfigCommands(workspaceId), null, null, DemoUnitConversions());
       commands = container.read(standaloneInvoiceCommandsProvider) as DemoStandaloneInvoiceCommands..goods = ledger;
