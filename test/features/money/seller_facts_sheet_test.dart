@@ -178,9 +178,9 @@ void main() {
     final workspaces = await pump(tester, const ['seller_regime_unconfirmed'], country: 'IT');
     await open(tester);
     await tester.tap(_key('seller-facts-regime-not_subject'));
-    await tester.pumpAndSettle();
+    await tester.pump();
     await tester.tap(_key('seller-facts-flat-rate-associations'));
-    await tester.pumpAndSettle();
+    await tester.pump();
     expect(find.textContaining('art. 86, D.Lgs. 117/2017'), findsOneWidget);
     await save(tester);
     expect(workspaces.workspaces.first.invoiceLegal, {'payment_terms': '14 days', 'flat_rate_regime': 'associations'});

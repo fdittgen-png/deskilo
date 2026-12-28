@@ -239,6 +239,12 @@ class _LegalIdentityScreenState extends ConsumerState<LegalIdentityScreen> {
       _landTax.load(legal);
   }
 
+  /// Takes over how the business stands towards VAT: its [regime], and without VAT its [flatRate] regime.
+  void _answerVat(VatRegime regime, String flatRate) => setState(() {
+    _regime = regime;
+    _flatRate = flatRate;
+  });
+
   /// The fields only one country's law asks for.
   List<Widget> _countryFields() {
     final country = ref.watch(currentWorkspaceProvider).value?.countryCode;
@@ -274,9 +280,9 @@ class _LegalIdentityScreenState extends ConsumerState<LegalIdentityScreen> {
               key: const ValueKey('legal-identity-regime-field'),
               keyPrefix: 'legal-identity',
               value: _regime,
-              onChanged: (value) => setState(() => _regime = value),
+              onChanged: (value) => _answerVat(value, _flatRate),
               flatRate: _flatRate,
-              onFlatRate: (value) => setState(() => _flatRate = value),
+              onFlatRate: (value) => _answerVat(_regime, value),
               country: countryCode,
               reference: watchWorkspaceTaxReference(ref),
               reason: _reason,

@@ -139,7 +139,12 @@ class _VatAnswerFieldsState extends ConsumerState<VatAnswerFields> {
         if (widget.value case final value? when value != VatRegime.vatRegistered) ...[
           if (_asksFlatRate) ...[
             const FormGap(),
-            _FlatRateChoice(keyPrefix: widget.keyPrefix, value: widget.flatRate, onChanged: widget.onFlatRate),
+            _FlatRateChoice(
+              key: ValueKey('${widget.keyPrefix}-flat-rate-choice'),
+              keyPrefix: widget.keyPrefix,
+              value: widget.flatRate,
+              onChanged: widget.onFlatRate,
+            ),
           ],
           const FormGap.small(),
           if (!own && _legalText.isNotEmpty)
@@ -171,7 +176,7 @@ class _VatAnswerFieldsState extends ConsumerState<VatAnswerFields> {
 /// Which flat-rate regime a business without VAT is under. Nothing is guessed from what the business is: the sentence below
 /// says whom the second answer is for, and the ordinary one stands until a person chooses.
 class _FlatRateChoice extends StatelessWidget {
-  const _FlatRateChoice({required this.keyPrefix, required this.value, required this.onChanged});
+  const _FlatRateChoice({super.key, required this.keyPrefix, required this.value, required this.onChanged});
 
   final String keyPrefix;
   final String value;

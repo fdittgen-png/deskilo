@@ -163,7 +163,7 @@ void main() {
     await pumpIdentity(tester, workspace: repo);
     for (final (choice, stored) in const [('associations', 'associations'), ('ordinary', null)]) {
       await tester.ensureVisible(find.byKey(ValueKey('legal-identity-flat-rate-$choice')));
-      await tester.pumpAndSettle();
+      await tester.pump();
       await tester.tap(find.byKey(ValueKey('legal-identity-flat-rate-$choice')));
       await tester.pump();
       await reveal(tester, const ValueKey('legal-identity-save'));

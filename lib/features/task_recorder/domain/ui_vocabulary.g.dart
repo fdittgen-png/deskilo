@@ -10821,6 +10821,7 @@ const List<String> uiKeyPatterns = [
   '{}-filter',
   '{}-flat-rate',
   '{}-flat-rate-associations',
+  '{}-flat-rate-choice',
   '{}-flat-rate-ordinary',
   '{}-from-chip',
   '{}-gate-refusal',
