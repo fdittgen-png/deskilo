@@ -232,12 +232,14 @@ begin
   end if;
 
   -- A file the network refused is not sent again, but a changed one is: the refused attempt keeps its row, its file and its
-  -- answer, and leaves the place to a transmission of its own.
+  -- answer, and leaves the place to a transmission of its own. A person may say "refused" of a file that is still on its way:
+  -- that attempt leaves its place only when its claim has ended, or two files could leave.
   update public.invoice_transmissions
      set business_key = concat_ws('|', v_key, 'refused', id)
    where business_key = v_key and binding_hash is distinct from v_binding
      and (phase = 'rejected'
-          or phase = 'accepted' and 'rejected' in (verdict ->> 'status', verdict ->> 'document'));
+          or phase = 'accepted' and 'rejected' in (verdict ->> 'status', verdict ->> 'document'))
+     and (resolved_by is null or deadline is null or deadline <= now());
 
   insert into public.invoice_transmissions (workspace_id, invoice_id,
     provider, status, phase, document_hash, by_name, environment,

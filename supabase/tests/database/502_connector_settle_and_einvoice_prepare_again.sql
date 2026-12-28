@@ -7,9 +7,10 @@
 -- whose document or receiver changed is prepared again under its row, once, and sent once; the first attempt's
 -- envelope stays and the new attempt has its own. (4) A file that left, or may have, stands: a newly written one is
 -- answered with it and nothing else is stored; another receiver is a conflict. A file the network refused keeps its row,
--- and a changed one is prepared as a new transmission. Rolled back.
+-- and a changed one is prepared as a new transmission; refused by hand, only once the claim of its dispatch has ended.
+-- Rolled back.
 begin;
-select plan(44);
+select plan(50);
 
 create or replace function pg_temp.v(p text) returns text language sql as $$ select current_setting('cs.' || p) $$;
 create or replace function pg_temp.as_actor(p_who text, p_sql text, p_delegated boolean default false) returns text
@@ -183,6 +184,40 @@ update public.invoice_transmissions set phase = 'accepted', verdict = '{"status"
 select is(pg_temp.said(pg_temp.prep('government', 'h4', '')), 'prepared/prepared/new', 'uploaded, then refused by the network: a changed file and receiver are prepared');
 select is((select count(*)::int from public.invoice_transmissions where invoice_id = pg_temp.v('inv')::uuid and destination = 'government'), 3, 'three attempts, three rows');
 select is(pg_temp.said(pg_temp.prep('government', 'h4', '')), 'existing/prepared/new', 'and the last one is the one that waits');
+
+-- ── e-invoice: refused by hand while the first file may still be on its way ──
+-- an attempt of its own in [p_env], sent under a claim that still runs
+create or replace function pg_temp.prep_env(p_env text, p_hash text) returns jsonb language sql as $$
+  select public.prepare_einvoice_v1(pg_temp.v('ws')::uuid, pg_temp.v('inv')::uuid, 'generic', 'government', p_env, pg_temp.v('o')::uuid,
+    'T', 'facturX', p_hash, 'f.pdf', 'application/pdf', '', '', '\x01'::bytea) $$;
+create or replace function pg_temp.on_its_way(p_env text, p_key text) returns void language plpgsql as $$
+begin
+  perform set_config('cs.' || p_key, pg_temp.prep_env(p_env, 'h1') ->> 'id', false);
+  perform public.claim_einvoice_dispatch_v1(pg_temp.v(p_key)::uuid, pg_temp.v('o')::uuid, 150);
+end $$;
+create or replace function pg_temp.of(p jsonb, p_key text) returns text language sql as $$
+  select concat_ws('/', p ->> 'outcome', p ->> 'phase', case when p ->> 'id' = pg_temp.v(p_key) then 'first' else 'new' end) $$;
+
+select pg_temp.on_its_way('uat', 'h');
+update public.invoice_transmissions set phase = 'uncertain' where id = pg_temp.v('h')::uuid;
+select public.resolve_einvoice_manually_v1(pg_temp.v('h')::uuid, pg_temp.v('o')::uuid, 'rejected', 'the portal says so', 'ticket 1');
+select is(pg_temp.of(pg_temp.prep_env('uat', 'h2'), 'h'), 'existing/rejected/first', 'rejected by hand while the claim runs: a changed file is not prepared');
+update public.invoice_transmissions set deadline = now() - interval '1 second' where id = pg_temp.v('h')::uuid;
+select is(pg_temp.of(pg_temp.prep_env('uat', 'h2'), 'h'), 'prepared/prepared/new', 'once the claim has ended it is');
+
+update public.invoice_transmissions set business_key = business_key || '|kept' where environment = 'uat' and business_key not like '%refused%';
+select pg_temp.on_its_way('uat', 'a');
+update public.invoice_transmissions set phase = 'uncertain' where id = pg_temp.v('a')::uuid;
+select public.resolve_einvoice_manually_v1(pg_temp.v('a')::uuid, pg_temp.v('o')::uuid, 'accepted', 'the portal refused the document', 'ticket 2', '{"document": "rejected"}');
+select is(pg_temp.of(pg_temp.prep_env('uat', 'h2'), 'a'), 'existing/accepted/first', 'accepted by hand with a refused document while the claim runs: neither');
+update public.invoice_transmissions set deadline = now() - interval '1 second' where id = pg_temp.v('a')::uuid;
+select is(pg_temp.of(pg_temp.prep_env('uat', 'h2'), 'a'), 'prepared/prepared/new', 'once the claim has ended it is');
+
+update public.invoice_transmissions set business_key = business_key || '|kept' where environment = 'uat' and business_key not like '%refused%';
+select pg_temp.on_its_way('uat', 'n');
+select public.record_einvoice_outcome_v1(pg_temp.v('n')::uuid, 1, pg_temp.v('o')::uuid, 'rejected', '', 'no', '{}');
+select is((select deadline > now() from public.invoice_transmissions where id = pg_temp.v('n')::uuid), true, 'the network refuses before the claim would end');
+select is(pg_temp.of(pg_temp.prep_env('uat', 'h2'), 'n'), 'prepared/prepared/new', 'and a changed file is prepared at once');
 
 select * from finish();
 rollback;
