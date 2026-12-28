@@ -2638,6 +2638,7 @@ Sie möchten noch einmal nachlesen, was Sie zu Ihren Daten akzeptiert haben.
 
 - Er zeigt das Datum und die Version, die Sie akzeptiert haben; ändert sich der Text, werden Sie erneut um Ihre Zustimmung gebeten.
 - **Datenschutzerklärung**, gleich darunter, öffnet die vollständige Erklärung online.
+- Der Text sagt auch, was ein anderer Server erhält, wenn sich ein Unternehmen mit einem dort verbindet: siehe [Mit einem Unternehmen auf einem anderen Server verbinden](#mit-einem-unternehmen-auf-einem-anderen-server-verbinden).
 
 **Siehe auch:** [Wer meine Daten sehen kann](#datenschutz-wer-meine-daten-sehen-kann)
 
@@ -3957,8 +3958,131 @@ Wenn ein Kunde, ein Lieferant oder eine Lehrkraft von Ihnen ein Unternehmen ist,
 - Zum Anfragen brauchen Sie für einen Kunden das Recht, Rechnungskunden zu verwalten, für einen Lieferanten das für Einkäufe und für eine Lehrkraft das für Leistungen.
 - Ein vertippter, benutzter, abgelaufener oder widerrufener Code wird mit denselben Worten abgelehnt. Eine erneute Anfrage nach einer verlorenen Antwort fragt nur einmal; nach einer Ablehnung nehmen Sie einen neuen Code.
 - Jede Seite beendet die Verknüpfung mit **Verknüpfung beenden**. Deren Angaben, das Schreiben aus dem Datensatz und die Liste des Gemieteten enden dann. Ihre Datensätze und Dokumente bleiben.
+- Kann sich Ihr Unternehmen auch mit anderen Servern verbinden, heißt der Knopf **Unternehmen verbinden** statt **Verwalten** und fragt zuerst, wo das andere Unternehmen ist: Wählen Sie **Auf diesem Server**. Den anderen Weg beschreibt [Mit einem Unternehmen auf einem anderen Server verbinden](#mit-einem-unternehmen-auf-einem-anderen-server-verbinden).
 
 **Siehe auch:** [Rechnungskunden](#rechnungskunden) · [Kontozugang für einen Rechnungskunden](#kontozugang-für-einen-rechnungskunden) · [Eine Rechnung eines verknüpften Unternehmens](#eine-rechnung-eines-verknüpften-unternehmens) · [Bestellungen mit verbundenen Betrieben](#bestellungen-mit-verbundenen-betrieben)
+
+<!-- anchor: user.money.customers.other-server -->
+### Mit einem Unternehmen auf einem anderen Server verbinden
+
+**Zielgruppe:** Administrator:in · Inhaber
+
+Ein Lieferant oder Kunde von Ihnen nutzt auch DesKilo, aber auf einem anderen Server. Sie verbinden die beiden Unternehmen: Jedes bestätigt, wer das andere ist und auf welchem Server es arbeitet.
+
+> **Achtung** Das wird gerade erprobt. Bestellungen gehen zwischen den beiden noch nicht hin und her: Das kommt mit dem nächsten Teil. Senden Sie sie bis dahin so wie heute.
+
+**Schritte**
+
+1. Zuerst nennen die Betreiber der beiden Server den jeweils anderen Server, siehe [Diagnose](#diagnose). Vorher bietet die App keine Verbindung an.
+2. Schalten Sie **Bestellungen mit verbundenen Betrieben** und dann **Betriebe auf anderen Servern** in den [Funktionen](https://fdittgen-png.github.io/deskilo/#/features) ein.
+3. Öffnen Sie den Lieferanten oder den Kunden und wählen Sie **Unternehmen verbinden** unter **Verknüpftes Unternehmen**.
+4. Wählen Sie unter **Auf einem anderen Server** entweder **Einladung erstellen** oder **Einladung öffnen**. Ein Unternehmen erstellt sie, das andere öffnet sie und stimmt zu; dann stimmt auch das erste zu.
+
+**Gut zu wissen**
+
+- **Wer das darf.** Eine Einladung zu erstellen und zu öffnen braucht bei einem Lieferanten das Recht **Lieferantenrechnungen erfassen**, bei einem Kunden **Rechnungskunden verwalten**. Zustimmen kann nur ein Admin des Unternehmens.
+- **Was das andere Unternehmen sieht.** Den Namen, das Land und die Steuernummer Ihres Unternehmens, die Adresse Ihres Servers und ob es ein echtes oder ein Test-Unternehmen ist. Sonst nichts von Ihrem Unternehmen.
+- Ein echtes Unternehmen verbindet sich nur mit einem echten, ein Test-Unternehmen nur mit einem Test-Unternehmen.
+- Für ein Unternehmen auf Ihrem eigenen Server wählen Sie **Auf diesem Server** und [arbeiten mit einem verknüpften Unternehmen](#mit-einem-verknüpften-unternehmen-arbeiten).
+
+**Siehe auch:** [Ein Unternehmen auf einem anderen Server einladen](#ein-unternehmen-auf-einem-anderen-server-einladen) · [Eine Einladung öffnen](#eine-einladung-von-einem-anderen-server-öffnen) · [Ansehen und zustimmen](#ansehen-und-zustimmen) · [Eine Verbindung anhalten, erneuern oder beenden](#eine-verbindung-anhalten-erneuern-oder-beenden)
+
+<!-- anchor: user.money.customers.other-server.invite -->
+### Ein Unternehmen auf einem anderen Server einladen
+
+**Zielgruppe:** Administrator:in · Inhaber
+
+Sie erstellen eine Einladung und senden sie dem anderen Unternehmen auf einem Weg, dem Sie vertrauen.
+
+**Schritte**
+
+1. Öffnen Sie den Lieferanten oder den Kunden, wählen Sie **Unternehmen verbinden**, dann **Einladung erstellen**, und bestätigen Sie mit **Einladung erstellen**.
+2. Die Seite zeigt die Einladung als Text und als Code. Nutzen Sie **Kopieren** oder **Teilen**, oder lassen Sie das andere Unternehmen den Code von Ihrem Bildschirm scannen.
+3. Senden Sie sie nur der Person, die Sie meinen, auf einem Weg, dem Sie vertrauen, zum Beispiel an die Nummer oder Adresse, die Sie schon früher mit ihr benutzt haben.
+4. Hat das andere Unternehmen zugestimmt, steht beim Lieferanten oder Kunden **Wartet auf Ihre Zustimmung**, und die App erinnert Sie: **Einer Verbindung mit einem Unternehmen auf einem anderen Server zustimmen**. Weiter geht es mit [Ansehen und zustimmen](#ansehen-und-zustimmen).
+
+**Gut zu wissen**
+
+- Die Einladung wird nur dieses eine Mal gezeigt. Sie gilt einmal, sieben Tage lang, wenn der Betreiber keine andere Zeit festgelegt hat. Haben Sie sie nicht mehr, wählen Sie **Neue erstellen**: Die alte gilt dann nicht mehr.
+- Wer die Einladung hat, kann den Namen, das Land und die Steuernummer Ihres Unternehmens und die Adresse Ihres Servers lesen und anstelle des gemeinten Unternehmens antworten. Darum vergleichen Sie die Angaben, bevor Sie zustimmen.
+- Ist sie bei der falschen Person gelandet, wählen Sie **Einladung zurückziehen**. Von da an öffnet sie nichts mehr.
+
+**Siehe auch:** [Mit einem Unternehmen auf einem anderen Server verbinden](#mit-einem-unternehmen-auf-einem-anderen-server-verbinden)
+
+<!-- anchor: user.money.customers.other-server.open -->
+### Eine Einladung von einem anderen Server öffnen
+
+**Zielgruppe:** Administrator:in · Inhaber
+
+Ein anderes Unternehmen hat Ihnen eine Einladung gesendet. Sie sehen nach, wer es ist, und stimmen zu.
+
+**Schritte**
+
+1. Öffnen Sie den Lieferanten oder den Kunden, um den es geht, wählen Sie **Unternehmen verbinden**, dann **Einladung öffnen**. Haben Sie noch keinen Datensatz, öffnen Sie **Workspace**, dann **Verknüpfte Unternehmen**, und wählen dort **Einladung öffnen**.
+2. Fügen Sie den Text unter **Einladung** ein, oder nutzen Sie **Code scannen**, wenn Ihr Gerät eine Kamera dafür hat.
+3. Wählen Sie **Unternehmen anzeigen**. Sie sehen die Angaben unter **Erhalten von** und dem Namen des anderen Servers.
+4. Fragt die Seite, welcher Lieferant oder Kunde das ist, wählen Sie einen aus oder legen einen neuen an; ein neuer ist mit diesen Angaben ausgefüllt.
+5. Vergleichen Sie die Angaben wie unter [Ansehen und zustimmen](#ansehen-und-zustimmen) beschrieben. Dann wählt ein Admin **Zustimmen**, und im Datensatz steht **Wartet auf das andere Unternehmen**.
+
+**Gut zu wissen**
+
+- **Unternehmen anzeigen** sendet auch den Namen, das Land und die Steuernummer Ihres Unternehmens und die Adresse Ihres Servers an den Server, von dem die Einladung kommt.
+- Möchte das andere Unternehmen Ihr Lieferant sein, öffnen Sie die Einladung bei einem Lieferanten; möchte es Ihr Kunde sein, bei einem Kunden. Die Seite sagt es, wenn es der falsche ist.
+- Eine Einladung, die benutzt, zurückgezogen, abgelaufen oder unvollständig ist, lässt sich nicht öffnen. Bitten Sie um eine neue.
+
+**Siehe auch:** [Mit einem Unternehmen auf einem anderen Server verbinden](#mit-einem-unternehmen-auf-einem-anderen-server-verbinden)
+
+<!-- anchor: user.money.customers.other-server.agree -->
+### Ansehen und zustimmen
+
+**Zielgruppe:** Administrator:in · Inhaber
+
+Bevor Sie zustimmen, vergewissern Sie sich, dass hinter der Einladung das Unternehmen steht, das Sie kennen.
+
+**Schritte**
+
+1. Öffnen Sie den Lieferanten oder den Kunden und wählen Sie **Ansehen und zustimmen**. Haben Sie eine Einladung geöffnet, stehen dieselben Angaben auf jener Seite.
+2. Lesen Sie, was unter **Erhalten von** steht: den Namen, das Land, die **Steuernummer**, den Server und ob es ein **Echtes Unternehmen** ist.
+3. Fragen Sie das Unternehmen, ob das alles stimmt, über einen Kontakt, den Sie schon kennen, zum Beispiel am Telefon. Nehmen Sie keine Nummer oder Adresse, die mit der Einladung kam.
+4. Stimmt alles, wählt ein Admin **Zustimmen**. Im Datensatz steht **Verbunden**, sobald der andere Server geantwortet hat.
+
+**Gut zu wissen**
+
+- **Erhalten von** nennt den Server, der die Angaben gesendet hat. Niemand hat geprüft, ob der Name und die Steuernummer stimmen: Dafür ist Ihr Anruf da.
+- Sagt das andere Unternehmen inzwischen etwas anderes über sich, wird nichts vereinbart. Die Seite zeigt die neuen Angaben und nennt, was **Jetzt anders** ist. Vergleichen Sie noch einmal.
+- Stimmt etwas nicht, stimmen Sie nicht zu. Wählen Sie im Datensatz **Verbindung beenden** und sagen Sie es dem Unternehmen, das Sie kennen.
+
+**Siehe auch:** [Ein Unternehmen auf einem anderen Server einladen](#ein-unternehmen-auf-einem-anderen-server-einladen) · [Eine Verbindung anhalten, erneuern oder beenden](#eine-verbindung-anhalten-erneuern-oder-beenden)
+
+<!-- anchor: user.money.customers.other-server.state -->
+### Eine Verbindung anhalten, erneuern oder beenden
+
+**Zielgruppe:** Administrator:in · Inhaber
+
+Beim Lieferanten oder Kunden steht, wie es um die Verbindung mit dem anderen Server steht, und Sie entscheiden, wie es weitergeht.
+
+| Dort steht | Was es heißt |
+|---|---|
+| **Wartet auf Ihre Zustimmung** | Das andere Unternehmen hat zugestimmt. Ein Admin Ihres Unternehmens sieht es sich an und stimmt zu. |
+| **Wartet auf das andere Unternehmen** | Sie haben zugestimmt; die Antwort der anderen Seite fehlt noch. |
+| **Verbunden** | Beide haben zugestimmt. |
+| **Von Ihnen angehalten**, **Vom anderen Unternehmen angehalten** | Die Verbindung bleibt, aber nichts wird ausgetauscht, bis die Seite, die sie angehalten hat, sie fortsetzt. |
+| **Beendet** | Die Verbindung ist vorbei. Eine neue braucht eine neue Einladung. |
+
+**Schritte**
+
+1. Für eine Unterbrechung wählen Sie **Anhalten**. **Fortsetzen** nimmt die Verbindung wieder auf.
+2. Für neue Schlüssel wählen Sie **Schlüssel erneuern** und senden die neue Einladung wie die erste. Das andere Unternehmen öffnet sie, und beide stimmen noch einmal zu. Bis dahin gelten die alten Schlüssel weiter.
+3. Soll ganz Schluss sein, wählen Sie **Verbindung beenden** und bestätigen. Das andere Unternehmen erfährt es. Ihr Lieferant oder Kunde und alle Dokumente bleiben.
+
+**Gut zu wissen**
+
+- **Wann Sie neue Schlüssel brauchen.** Ein Telefon oder ein Postfach mit der Einladung war in falschen Händen, oder das andere Unternehmen ist auf einen anderen Server umgezogen. Haben Sie einen Verdacht, wählen Sie zuerst **Anhalten**, dann **Schlüssel erneuern**, und **Fortsetzen**, wenn beide zugestimmt haben.
+- **Ein anderer Server.** Die Seite sagt dann **Dieses Unternehmen hat jetzt einen anderen Server.** und zeigt die alte und die neue Adresse. Fragen Sie das Unternehmen über einen Kontakt, den Sie kennen, nach der neuen Adresse, bevor Sie zustimmen.
+- **Eine Nachricht kam nicht an.** Schweigt der andere Server lange, wird die Nachricht von selbst noch einmal gesendet: Fragen Sie das Unternehmen, ob sein Server läuft. Hat der andere Server die Nachricht nicht angenommen, bitten Sie das Unternehmen, das mit seinem Betreiber anzusehen; neue Schlüssel helfen oft.
+- **Anhalten** und **Verbindung beenden** gehen auch, nachdem **Betriebe auf anderen Servern** ausgeschaltet wurde.
+
+**Siehe auch:** [Mit einem Unternehmen auf einem anderen Server verbinden](#mit-einem-unternehmen-auf-einem-anderen-server-verbinden)
 
 <!-- anchor: user.money.invoices.linked -->
 ### Eine Rechnung direkt an ein verknüpftes Unternehmen senden
@@ -10920,7 +11044,7 @@ Sie betreiben die Installation und möchten an einer Stelle sehen, was in den Ap
 2. **Fehler** listet die Fehlerberichte, die neuesten zuerst, wie unter Fehlerberichte.
 3. **Leistung** listet die im gewählten Zeitraum (letzter Tag, letzte Woche oder letzte zwei Wochen) geöffneten Formulare, die langsamsten zuerst: wie oft jedes geöffnet wurde, wie lange es meist zum Anzeigen brauchte und wie lange die langsamen Öffnungen dauerten.
 4. Tippen Sie auf ein Formular, um zu sehen, wo seine Zeit blieb: die geladenen Daten, die Serveraufrufe, Aufgaben wie ein PDF und die langsamen Bilder, jeweils mit Summe, langsamem Fall und längstem Wert, dann die längsten Wartezeiten des Formulars.
-5. **Betriebe** zeigt, wie voll der Server ist: wie viele Betriebe er hat und wie viele er aufnimmt, die Größe der Datenbank, die Personen mit einem Konto und die größten Tabellen. **Grenze ändern** legt die Zahl fest und schließt oder öffnet den Server mit **Neue Betriebe aufnehmen**. Dafür brauchen Sie Ihren zweiten Faktor.
+5. **Betriebe** zeigt, wie voll der Server ist: wie viele Betriebe er hat und wie viele er aufnimmt, die Größe der Datenbank, die Personen mit einem Konto und die größten Tabellen. **Grenze ändern** legt die Zahl fest und schließt oder öffnet den Server mit **Neue Betriebe aufnehmen**. Dafür brauchen Sie Ihren zweiten Faktor. Darunter nennt **Andere Server, mit denen dieser Server arbeitet** die Server, mit deren Unternehmen sich die hiesigen verbinden dürfen: **Server hinzufügen** und **Server entfernen** ändern die Liste.
 
 **Gut zu wissen**
 

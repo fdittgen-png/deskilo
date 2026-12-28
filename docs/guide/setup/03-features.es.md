@@ -554,6 +554,7 @@ Usted quiere un lugar que diga, para las funciones principales, qué obtienen lo
 | **Declaraciones de IVA** | La declaración periódica. | **Gestión del IVA** | Administrador/a de facturación |
 | **Grupos de IVA**, **Versiones de los tipos de IVA**, **IVA según el cliente** | Un tratamiento del IVA más fino. | **Gestión del IVA** | Administrador/a de facturación |
 | **Pedidos con empresas vinculadas** | Un presupuesto o un pedido va a una empresa vinculada, que lo acepta y tiene su propio pedido (Beta). | **Pedidos de clientes** en el vendedor, **Pedir a los proveedores** en el comprador, un vínculo entre ambos | Propietario |
+| **Empresas en otros servidores** | Un proveedor o un cliente se conecta con su empresa en otro servidor DesKilo (Beta). | **Pedidos con empresas vinculadas**, el otro servidor indicado por el operador | Propietario |
 
 *Documentos e información, Operaciones, Integraciones*
 

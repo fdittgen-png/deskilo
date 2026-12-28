@@ -10,6 +10,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/failure/app_failure.dart';
+import '../../../../core/help/help_anchors.dart';
+import '../../../../core/help/help_dot.dart';
 import '../../../../core/ids/request_id.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/parties/party_values.dart';
@@ -195,6 +197,7 @@ class _OpenInvitationTaskState extends ConsumerState<_OpenInvitationTask> {
     return TaskChoice(
       key: const ValueKey('remote-invitation-open-task'),
       title: l10n.otherServerOpen,
+      help: HelpDot(l10n.otherServerOpen, anchor: MoneyHelpAnchor.moneyOtherServerOpen),
       content: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,

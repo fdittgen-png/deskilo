@@ -9,6 +9,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/failure/app_failure.dart';
+import '../../../../core/help/help_anchors.dart';
+import '../../../../core/help/help_dot.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/realtime/saved_to.dart';
 import '../../../../core/ui/adaptive/task_choice.dart';
@@ -92,6 +94,7 @@ class _AgreeTaskState extends ConsumerState<_AgreeTask> {
     return TaskChoice(
       key: const ValueKey('remote-link-agree-task'),
       title: l10n.otherServerLook,
+      help: HelpDot(l10n.otherServerLook, anchor: MoneyHelpAnchor.moneyOtherServerAgree),
       content: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,

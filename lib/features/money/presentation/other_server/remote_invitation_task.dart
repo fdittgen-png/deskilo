@@ -11,6 +11,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:qr_flutter/qr_flutter.dart';
 
 import '../../../../core/failure/app_failure.dart';
+import '../../../../core/help/help_anchors.dart';
+import '../../../../core/help/help_dot.dart';
 import '../../../../core/i18n/app_format.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/ids/request_id.dart';
@@ -90,6 +92,7 @@ class _RemoteInvitationTaskState extends ConsumerState<_RemoteInvitationTask> {
     return TaskChoice(
       key: const ValueKey('remote-invitation'),
       title: l10n.otherServerInvitation,
+      help: HelpDot(l10n.otherServerInvitation, anchor: MoneyHelpAnchor.moneyOtherServerInvite),
       content: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,

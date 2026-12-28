@@ -714,6 +714,7 @@ You want to reread what you accepted about your data.
 
 - It shows the date and version you accepted; a change of the text asks for your acceptance again.
 - **Privacy policy**, just below, opens the full policy online.
+- The text also says what another server receives when a business connects with one there: see [Connect with a business on another server](help:user.money.customers.other-server).
 
 **See also:** [Who can see my data](help:user.privacy.visibility)
 

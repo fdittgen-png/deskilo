@@ -1267,8 +1267,131 @@ When a customer, a supplier or a teacher of yours is a business that also uses D
 - Asking needs the right to manage billing customers for a customer, purchases for a supplier, and services for a teacher.
 - A code that is mistyped, used, expired or revoked is refused with the same words. Asking again after a lost answer asks once; after a refusal, use a new code.
 - Either side ends the link with **End the link**. Their details, writing from the record and the list of what is rented then stop. Your records and documents stay.
+- Where your business can also connect with other servers, the button is called **Connect business** instead of **Manage** and first asks where the other business is: choose **On this server**. For the other way see [Connect with a business on another server](help:user.money.customers.other-server).
 
 **See also:** [Billing customers](help:user.money.customers.billing) · [Account access for a billing customer](help:user.money.customers.access) · [An invoice of a linked business](help:user.money.purchases.linked) · [Orders with linked businesses](help:user.money.orders.linked)
+
+<!-- anchor: user.money.customers.other-server -->
+### Connect with a business on another server
+
+**Audience:** Administrator · Owner
+
+A supplier or a customer of yours also uses DesKilo, but on another server. You connect the two businesses: each confirms who the other is and on which server it works.
+
+> **Careful** This is being tried out. Orders do not travel between the two yet: that comes with the next part. Until then, send them the way you do today.
+
+**Steps**
+
+1. The operators of the two servers first name each other's server, see [Diagnostics](help:user.advanced.diagnostics). Before that, the app does not offer a connection.
+2. Switch on **Orders with linked businesses**, then **Businesses on other servers**, in [Features](app:/features).
+3. Open the supplier or the customer and choose **Connect business** under **Linked business**.
+4. Under **On another server**, choose **Make an invitation** or **Open an invitation**. One business makes it, the other opens it and agrees; then the first one agrees too.
+
+**Good to know**
+
+- **Who may.** Making and opening an invitation needs the right **Capture supplier bills** for a supplier and **Manage billing customers** for a customer. Only an admin of the business can agree.
+- **What the other business sees.** The name, the country and the tax number of your business, the address of your server, and whether it is a live or a test business. Nothing else of your business.
+- A live business connects only with a live business, and a test business only with a test business.
+- For a business on your own server, choose **On this server** and [work with a linked business](help:user.money.customers.link).
+
+**See also:** [Invite a business on another server](help:user.money.customers.other-server.invite) · [Open an invitation](help:user.money.customers.other-server.open) · [Look and agree](help:user.money.customers.other-server.agree) · [Pause, renew or end a connection](help:user.money.customers.other-server.state)
+
+<!-- anchor: user.money.customers.other-server.invite -->
+### Invite a business on another server
+
+**Audience:** Administrator · Owner
+
+You make an invitation and send it to the other business by a way you trust.
+
+**Steps**
+
+1. Open the supplier or the customer, choose **Connect business**, then **Make an invitation**, and confirm with **Make an invitation**.
+2. The page shows the invitation as a text and as a code. Use **Copy** or **Share**, or let the other business scan the code from your screen.
+3. Send it only to the person you mean, by a way you trust, for example the number or the address you have used with them before.
+4. When the other business has agreed, the supplier or the customer shows **Waiting for you to agree**, and the app reminds you: **Agree to a connection with a business on another server**. Go on with [Look and agree](help:user.money.customers.other-server.agree).
+
+**Good to know**
+
+- The invitation is shown only this once. It works once, for seven days unless the operator set another time. If you no longer have it, choose **Make a new one**: the old one then stops working.
+- Whoever holds the invitation can read the name, the country and the tax number of your business and the address of your server, and can answer in the place of the business you mean. That is why you compare the details before you agree.
+- If it reached the wrong person, choose **Withdraw invitation**. From then on it opens nothing.
+
+**See also:** [Connect with a business on another server](help:user.money.customers.other-server)
+
+<!-- anchor: user.money.customers.other-server.open -->
+### Open an invitation from another server
+
+**Audience:** Administrator · Owner
+
+Another business sent you an invitation. You look at who it is and agree.
+
+**Steps**
+
+1. Open the supplier or the customer it is, choose **Connect business**, then **Open an invitation**. If you do not have a record yet, open **Workspace**, then **Linked businesses**, and choose **Open an invitation** there.
+2. Paste the text under **Invitation**, or use **Scan code** where your device has a camera for it.
+3. Choose **Show business**. You see the details under **Received from** and the name of the other server.
+4. If the page asks which supplier or customer this is, choose one or make a new one; a new one is filled in with these details.
+5. Compare the details as described in [Look and agree](help:user.money.customers.other-server.agree). Then an admin chooses **Agree**, and the record shows **Waiting for the other business**.
+
+**Good to know**
+
+- **Show business** also sends the name, the country and the tax number of your business and the address of your server to the server the invitation came from.
+- If the other business wants to be your supplier, open the invitation at a supplier; if it wants to be your customer, at a customer. The page says so when it is the wrong one.
+- An invitation that was used, withdrawn, has run out or is not complete cannot be opened. Ask for a new one.
+
+**See also:** [Connect with a business on another server](help:user.money.customers.other-server)
+
+<!-- anchor: user.money.customers.other-server.agree -->
+### Look and agree
+
+**Audience:** Administrator · Owner
+
+Before you agree, you make sure that the business behind the invitation is the one you know.
+
+**Steps**
+
+1. Open the supplier or the customer and choose **Look and agree**. When you opened an invitation, the same details stand on that page.
+2. Read what stands under **Received from**: the name, the country, the **Tax number**, the server and whether it is a **Live business**.
+3. Ask the business whether all of this is right, over a contact you already know, for example by phone. Do not use a number or an address that came with the invitation.
+4. If everything is right, an admin chooses **Agree**. The record shows **Connected** as soon as the other server has answered.
+
+**Good to know**
+
+- **Received from** names the server that sent the details. Nobody has checked whether the name and the tax number are true: that is what your call is for.
+- If the other business says something else while you look, nothing is agreed. The page shows the new details and names what is **Different now**. Compare again.
+- If something is wrong, do not agree. Choose **End connection** on the record and tell the business you know.
+
+**See also:** [Invite a business on another server](help:user.money.customers.other-server.invite) · [Pause, renew or end a connection](help:user.money.customers.other-server.state)
+
+<!-- anchor: user.money.customers.other-server.state -->
+### Pause, renew or end a connection
+
+**Audience:** Administrator · Owner
+
+The supplier or the customer shows where the connection with the other server stands, and you decide how it goes on.
+
+| It says | What it means |
+|---|---|
+| **Waiting for you to agree** | The other business has agreed. An admin of your business looks and agrees. |
+| **Waiting for the other business** | You have agreed; the answer of the other side is still missing. |
+| **Connected** | Both have agreed. |
+| **Paused by you**, **Paused by the other business** | The connection stays, but nothing is exchanged until the side that paused it goes on. |
+| **Ended** | The connection is over. A new one needs a new invitation. |
+
+**Steps**
+
+1. To stop for a while, choose **Pause**. **Go on** takes it up again.
+2. For new keys, choose **Renew keys** and send the new invitation like the first one. The other business opens it, and both agree once more. Until then the old keys go on.
+3. To stop for good, choose **End connection** and confirm. The other business is told. Your supplier or customer and all documents stay.
+
+**Good to know**
+
+- **When you need new keys.** A phone or a mailbox with the invitation was in the wrong hands, or the other business moved to another server. If you suspect somebody, choose **Pause** first, then **Renew keys**, and **Go on** when both have agreed.
+- **Another server.** The page then says **This business has another server now.** and shows the old address and the new one. Ask the business about the new address over a contact you know before you agree.
+- **A message did not arrive.** When the other server is silent for a long time, the message is sent again by itself: ask the business whether its server is running. When the other server did not take the message, ask the business to look at it with its operator; new keys often help.
+- **Pause** and **End connection** also work after **Businesses on other servers** was switched off.
+
+**See also:** [Connect with a business on another server](help:user.money.customers.other-server)
 
 <!-- anchor: user.money.invoices.linked -->
 ### Send an invoice straight to a linked business

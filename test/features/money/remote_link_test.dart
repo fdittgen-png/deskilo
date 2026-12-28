@@ -10,6 +10,8 @@ import 'package:deskilo/core/demo/data/fake_billing_customers.dart';
 import 'package:deskilo/core/demo/data/fake_remote_links.dart';
 import 'package:deskilo/core/demo/data/instance_repository.dart';
 import 'package:deskilo/core/demo/data/supplier_repository.dart';
+import 'package:deskilo/core/help/help_anchors.dart';
+import 'package:deskilo/core/help/help_dot.dart';
 import 'package:deskilo/features/money/data/supabase_remote_link_repository.dart';
 import 'package:deskilo/features/money/domain/remote_link.dart';
 import 'package:deskilo/features/money/presentation/other_server/agree_remote_link_task.dart';
@@ -82,6 +84,13 @@ Future<void> _tap(WidgetTester tester, String key) async {
   await tester.pumpAndSettle();
 }
 
+/// Whether the page that is open leads to the section [anchor] of the guide.
+void _leadsTo(String anchor) => expect(
+  find.byWidgetPredicate((widget) => widget is HelpDot && widget.anchor == anchor),
+  findsOneWidget,
+  reason: 'the help symbol of this page leads to $anchor',
+);
+
 /// Goes to the page that opens an invitation and shows the business behind [text].
 Future<void> _show(WidgetTester tester, String text) async {
   if (find.byKey(const ValueKey('remote-invitation-field')).evaluate().isEmpty) {
@@ -105,6 +114,7 @@ void main() {
       await _pump(tester, server, size: size, textScale: scale);
       await _tap(tester, 'connect');
       await _tap(tester, 'connect-business-invite');
+      _leadsTo(MoneyHelpAnchor.moneyOtherServerInvite);
       await _tap(tester, 'remote-invitation-make');
       expect(find.byKey(const ValueKey('remote-invitation-code')), findsOneWidget);
       expect(copied, isEmpty);
@@ -122,6 +132,7 @@ void main() {
       final server = _server();
       await _pump(tester, server, size: size, textScale: scale);
       await _show(tester, 'https://example.org');
+      _leadsTo(MoneyHelpAnchor.moneyOtherServerOpen);
       expect(find.text(_l10n.refusalOtherServerInvitation), findsOneWidget);
       await _show(tester, _text);
       expect(find.text(_l10n.otherServerFrom('werkhof.example')), findsOneWidget);
@@ -185,6 +196,7 @@ void main() {
     await _pump(tester, server);
     expect(find.text(_l10n.otherServerRenewUs), findsOneWidget);
     await _tap(tester, 'remote-link-look');
+    _leadsTo(MoneyHelpAnchor.moneyOtherServerAgree);
     final old = tester.getTopLeft(find.text(_l10n.otherServerOldAddress('https://werkhof.example')));
     expect(tester.getTopLeft(find.text(_l10n.otherServerNewAddress('https://neu.example'))).dy, greaterThan(old.dy));
     await _tap(tester, 'remote-link-agree');
@@ -310,6 +322,7 @@ void main() {
       await _pump(tester, _server(), onHere: () => here++);
       await _tap(tester, 'connect');
       expect(find.byType(ConnectBusinessQuestion), findsOneWidget);
+      _leadsTo(MoneyHelpAnchor.moneyOtherServer);
       await _tap(tester, 'connect-business-close');
       expect((find.byType(ConnectBusinessQuestion).evaluate().length, here), (0, 0));
     });

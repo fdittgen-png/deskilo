@@ -714,6 +714,7 @@ Vous voulez relire ce que vous avez accepté au sujet de vos données.
 
 - Il indique la date et la version que vous avez acceptées ; si le texte change, votre acceptation est de nouveau demandée.
 - **Politique de confidentialité**, juste en dessous, ouvre la politique complète en ligne.
+- Le texte dit aussi ce que reçoit un autre serveur quand une entreprise se connecte à une entreprise là-bas : voir [Se connecter à une entreprise sur un autre serveur](help:user.money.customers.other-server).
 
 **Voir aussi:** [Qui peut voir mes données](help:user.privacy.visibility)
 

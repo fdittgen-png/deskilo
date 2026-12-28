@@ -8,6 +8,8 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../../core/help/help_anchors.dart';
+import '../../../../core/help/help_dot.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/state/settled_value.dart';
 import '../../../../core/ui/adaptive/task_choice.dart';
@@ -123,6 +125,7 @@ class ConnectBusinessQuestion extends StatelessWidget {
     return TaskChoice(
       key: const ValueKey('connect-business'),
       title: l10n.otherServerWhere,
+      help: HelpDot(l10n.otherServerWhere, anchor: MoneyHelpAnchor.moneyOtherServer),
       content: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
