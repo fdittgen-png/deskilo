@@ -5,7 +5,7 @@
 -- falls due when the customer pays; it issued one invoice of 600.00 (500.00 and 100.00 VAT) on the 20th of last month.
 -- The money came on the 28th of last month and is entered today. Rolled back.
 begin;
-select plan(8);
+select plan(19);
 
 create function pg_temp.u(n int) returns uuid language sql immutable as $$
   select ('00000000-0000-4000-8000-00005712' || lpad(n::text, 4, '0'))::uuid
@@ -69,7 +69,9 @@ create function pg_temp.bill(k int, n int, p_number text, p_day int) returns voi
   values (pg_temp.u(k * 100 + n), pg_temp.u(k * 100), pg_temp.u(k * 100 + 3), pg_temp.u(k * 100 + 1), p_number, 'Advice',
           '[{"label": "Advice", "amount_cents": 60000, "vat_percent": 20}]', 60000, 'EUR', 'Customer', 'Business', 'Owner', 'sig',
           '[{"percent": 20, "category": "S", "gross_cents": 60000, "net_cents": 50000, "vat_cents": 10000}]',
-          (pg_temp.day(p_day) + time '10:00') at time zone 'Europe/Paris', to_char(pg_temp.month(-1), 'YYYY-MM'))
+          (pg_temp.day(p_day) + time '10:00') at time zone 'Europe/Paris',
+          -- one invoice of a customer and a month: a further one names an earlier month, its day is its own
+          to_char(pg_temp.month(4 - n), 'YYYY-MM'))
 $f$;
 -- a payment on the invoice of business k, entered now with the day the money came
 create function pg_temp.pay(k int, p_cents int, p_day date, n int default 5) returns text language sql as $f$
@@ -84,10 +86,10 @@ begin
     perform pg_temp.must(2, format('select public.respond_to_event(%L, true)::text', r.id));
   end loop;
 end $f$;
--- the entries of money received in month m, in the journal: day of the month and amount
+-- the entries of money received in month m, in the journal: day of the month (or "today") and amount
 create function pg_temp.journal(k int, m int) returns text language sql as $f$
-  select coalesce(string_agg(to_char((e ->> 'date')::date, 'DD') || ':' || (select max(coalesce((l ->> 'debit_cents')::bigint, 0)) from jsonb_array_elements(e -> 'lines') l), ' '
-                             order by e ->> 'date' collate "C", e ->> 'part' collate "C"), 'none')
+  select coalesce(string_agg(case when (e ->> 'date')::date = (now() at time zone 'Europe/Paris')::date then 'today' else to_char((e ->> 'date')::date, 'DD') end || ':' || (select max(coalesce((l ->> 'debit_cents')::bigint, 0)) from jsonb_array_elements(e -> 'lines') l), ' '
+                             order by e ->> 'date' collate "C", coalesce(e ->> 'part', '1') collate "C"), 'none')
     from jsonb_array_elements(pg_temp.must(1, format('select public.compute_postings(%L, %L, %L, %L)::text', pg_temp.u(k * 100), pg_temp.u(k * 100 + 9),
            pg_temp.month(m), pg_temp.month(m + 1) - 1))::jsonb -> 'postings') e where e ->> 'kind' = 'receipt'
 $f$;
@@ -199,5 +201,73 @@ select is(pg_temp.told(6), 'journal 25:20000 28:40000, VAT 10000, recorded 20000
   'two parts entered in the wrong order count on their own days');
 select is((select (matched_at at time zone 'Europe/Paris')::date from public.invoice_matches where invoice_id = pg_temp.u(605)), pg_temp.day(28),
   'the invoice keeps the day of its last payment');
+
+-- ── 2. where the day is closed ──
+-- the money was on the account when the books of last month were closed: put on the invoice today it counts from today, and its entry names the day the money came
+create function pg_temp.close(k int) returns void language sql as $f$
+  insert into public.book_periods (workspace_id, period_from, period_to, reason) values (pg_temp.u(k * 100), pg_temp.month(-1), pg_temp.month(0) - 1, 'owner')
+$f$;
+-- the return of last month of business k is prepared and filed; the business closes no books, so filing does not close them
+create function pg_temp.filed(k int) returns void language plpgsql as $f$
+begin
+  update public.workspaces set feature_flags = feature_flags || '{"accountingPeriods": false}' where id = pg_temp.u(k * 100);
+  perform pg_temp.must(1, format('select public.save_vat_declaration(%L, %L, %L)::text', pg_temp.u(k * 100), pg_temp.month(-1), pg_temp.month(0) - 1));
+  perform pg_temp.must(1, format('select public.mark_vat_declaration_submitted(%L, ''manual'', ''R1'')::text',
+    (select id from public.vat_declarations where workspace_id = pg_temp.u(k * 100))));
+end $f$;
+select pg_temp.business(7);
+insert into public.ledger_entries (id, workspace_id, member_id, kind, category, amount_cents, description, period, occurred_on, allocation_mode, created_at)
+values (pg_temp.u(710), pg_temp.u(700), pg_temp.u(703), 'credit', 'payment', 60000, 'Transfer', to_char(pg_temp.month(-1), 'YYYY-MM'), pg_temp.day(28), 'explicit',
+        (pg_temp.day(28) + time '18:00') at time zone 'Europe/Paris');
+select pg_temp.close(7);
+select pg_temp.must(1, format('select public.match_invoice(%L, %L, ''exact'', '''')::text', pg_temp.u(705), pg_temp.u(710)));
+select is(pg_temp.told(7), 'journal none, VAT 0, recorded none, owed 0, check clean 0 | journal today:60000, VAT 10000, recorded 60000, owed 0, check clean -60000',
+  'the books of the day are closed: the payment counts from today');
+select is((select e ->> 'received_on' from jsonb_array_elements(pg_temp.must(1, format('select public.compute_postings(%L, %L, %L, %L)::text', pg_temp.u(700), pg_temp.u(709),
+    pg_temp.month(0), pg_temp.month(1) - 1))::jsonb -> 'postings') e where e ->> 'kind' = 'receipt'), pg_temp.day(28)::text, 'and its entry names the day the money came');
+-- closed while the payment waited
+select pg_temp.business(8);
+insert into public.validation_policies (workspace_id, event_type, required_count) values (pg_temp.u(800), 'invoice_payment', 1);
+select pg_temp.pay(8, 60000, pg_temp.day(28));
+select pg_temp.close(8);
+select pg_temp.approve(8);
+select is(pg_temp.told(8), 'journal none, VAT 0, recorded none, owed 60000, check clean 0 | journal today:60000, VAT 10000, recorded 60000, owed 0, check clean -60000',
+  'closed while the payment waited: it counts from its approval');
+-- the return is filed, the books are open
+select pg_temp.business(9);
+select pg_temp.filed(9);
+select pg_temp.pay(9, 60000, pg_temp.day(28));
+select is(pg_temp.told(9), 'journal none, VAT 0, recorded none, owed 60000, check clean 0 | journal today:60000, VAT 10000, recorded 60000, owed 0, check clean -60000',
+  'the return of the day is filed: it does not change, the payment is in the next one');
+
+select is((select d.status || ' ' || d.total_vat_cents || ' ' || (select count(*) from public.book_periods where workspace_id = d.workspace_id) from public.vat_declarations d
+            where d.workspace_id = pg_temp.u(900)), 'filed 0 0', 'the filed return is as it was sent, and no books were closed');
+
+-- ── 3. before the invoice, and credits ──
+select pg_temp.business(10);
+select pg_temp.pay(10, 60000, pg_temp.day(12));
+select is(pg_temp.told(10), replace('journal 28:60000, VAT 10000, recorded 60000, owed 0, check clean -60000 | journal none, VAT 0, recorded none, owed 0, check clean 0', '28:', '20:'), 'money that came before the invoice counts from the day of the invoice');
+select is((select string_agg(m ->> 'what' || ' ' || (m ->> 'amount_cents'), ', ' order by m ->> 'at' collate "C")
+             from jsonb_array_elements(pg_temp.must(1, format('select public.customer_statement_period_v1(%L, %L, %L, %L)::text', pg_temp.u(1000), pg_temp.u(1003),
+               pg_temp.month(-1), pg_temp.month(0) - 1))::jsonb #> '{currencies,0,movements}') m), 'invoice 60000, paid -60000', 'the statement shows the invoice first, then the payment');
+select pg_temp.business(11);
+insert into public.ledger_entries (id, workspace_id, member_id, kind, category, amount_cents, description, period, occurred_on, allocation_mode)
+values (pg_temp.u(1110), pg_temp.u(1100), pg_temp.u(1103), 'credit', 'adjustment', 60000, 'Credit', to_char(pg_temp.month(-1), 'YYYY-MM'), pg_temp.day(22), 'explicit');
+select pg_temp.must(1, format('select public.match_invoice(%L, %L, ''exact'', '''')::text', pg_temp.u(1105), pg_temp.u(1110)));
+select is((select matched_at >= now() from public.invoice_matches where invoice_id = pg_temp.u(1105)), true, 'a credit is no money that came: it counts from the day it is put on the invoice');
+
+-- ── 4. more than was due, and undone ──
+select pg_temp.business(12);
+select pg_temp.pay(12, 70000, pg_temp.day(28));
+select is(pg_temp.told(12), replace('journal 28:60000, VAT 10000, recorded 60000, owed 0, check clean -60000 | journal none, VAT 0, recorded none, owed 0, check clean 0', 'owed 0, check clean 0', 'owed -10000, check clean 0'),
+  'what was paid above the invoice stands on the account from its entry');
+select pg_temp.business(13);
+select pg_temp.line(13, 10, 20000, 25);
+select pg_temp.line(13, 11, 40000, 25);
+select pg_temp.allocate(13, 10, 20000);
+select pg_temp.allocate(13, 11, 40000, 5, 40000);
+select is(pg_temp.told(13), 'journal 25:20000 25:40000, VAT 10000, recorded 20000 40000, owed 0, check clean -60000 | journal none, VAT 0, recorded none, owed 0, check clean 0',
+  'two payments of one day');
+select is((select (matched_at at time zone 'Europe/Paris')::date from public.invoice_matches where invoice_id = pg_temp.u(1305)), pg_temp.day(25), 'the match has their day');
 select * from finish();
 rollback;

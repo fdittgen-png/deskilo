@@ -10,6 +10,10 @@
 -- the match history says it is reconstructed. Rolled back.
 begin;
 select plan(13);
+-- The payments of this file are records of the time before a payment counted on the day the money came (935 has that rule): it is
+-- switched off, so they are written, and must be read, as they were.
+alter table public.invoice_match_payments disable trigger invoice_match_payments_dated;
+alter table public.events disable trigger invoice_part_dated_on_approval;
 
 create or replace function pg_temp.seed() returns void language plpgsql as $seed$
 declare

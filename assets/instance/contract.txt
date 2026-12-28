@@ -5496,12 +5496,12 @@ routine public.bank_line_refunded_cents(p_line_id uuid) -> bigint | function | d
 routine public.bank_line_returnable(l bank_statement_lines) -> boolean | function | invoker | stable | exec:service_role | body:90e8699acdfd
 routine public.bank_line_status(l bank_statement_lines) -> text | function | definer | stable | exec:service_role | body:d1022608fbfb
 routine public.bank_line_supplier_money(l bank_statement_lines, p_matches boolean, p_reads boolean, p_opens_bills boolean) -> jsonb | function | definer | stable | exec:service_role | body:042aff82af2e
-routine public.bank_line_take_back(p_ws uuid, p_me uuid, p_line_id uuid, p_ledger_id uuid, p_reason text, p_request_id uuid) -> uuid | function | definer | volatile | exec:service_role | body:a9301c8bf9b9
+routine public.bank_line_take_back(p_ws uuid, p_me uuid, p_line_id uuid, p_ledger_id uuid, p_reason text, p_request_id uuid) -> uuid | function | definer | volatile | exec:service_role | body:0dc0ff073566
 routine public.bank_line_take_back_idle(p_ws uuid, p_me uuid, p_line_id uuid, p_payments uuid[], p_reason text, p_request_id uuid) -> void | function | definer | volatile | exec:service_role | body:1d1fac48648a
 routine public.bank_line_text_key(p_text text) -> text | function | invoker | immutable | exec:service_role | body:72791610f3f7
 routine public.bank_line_to_clarify(l bank_statement_lines) -> jsonb | function | definer | stable | exec:service_role | body:e9da721de838
 routine public.bank_line_unlink(p_ws uuid, p_me uuid, p_line_id uuid, p_kind text, p_reason text, p_request_id uuid) -> jsonb | function | definer | volatile | exec:service_role | body:f5209a4f3b94
-routine public.bank_line_unmatch_part(p_ws uuid, p_me uuid, p_line bank_statement_lines, p_invoice_id uuid, p_payment_ledger_id uuid, p_reason text, p_request_id uuid) -> jsonb | function | definer | volatile | exec:service_role | body:c235d6d00a02
+routine public.bank_line_unmatch_part(p_ws uuid, p_me uuid, p_line bank_statement_lines, p_invoice_id uuid, p_payment_ledger_id uuid, p_reason text, p_request_id uuid) -> jsonb | function | definer | volatile | exec:service_role | body:0fdf52e2c7ae
 routine public.bank_lines_standing(p_workspace_id uuid, p_from date, p_to date) -> TABLE(line_id uuid, status text, left_cents bigint) | function | definer | stable | exec:service_role | body:f28be1150569
 routine public.bank_movement_hash(p_booking date, p_value date, p_amount bigint, p_currency text, p_reference text, p_end_to_end text, p_iban text, p_remittance text) -> text | function | invoker | immutable | exec:service_role | body:28523268293b
 routine public.bank_original_access(p_workspace_id uuid, p_write boolean) -> boolean | function | definer | stable | exec:authenticated,service_role | body:9f5560438710
@@ -5844,7 +5844,7 @@ routine public.counter_goods_parts(p_workspace_id uuid, p_item_id uuid, p_varian
 routine public.counter_goods_return_v1(p_workspace_id uuid, p_request_id uuid, p_correction_id uuid, p_lines jsonb) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:712e35aeb180
 routine public.counter_invoice_given_back(p_workspace_id uuid, p_invoice_id uuid) -> bigint | function | definer | stable | exec:service_role | body:d035e8159570
 routine public.counter_invoice_part_confirm(p_event_id uuid, p_member_id uuid) -> void | function | definer | volatile | exec:service_role | body:ef2ef0133ea0
-routine public.counter_invoice_payment_reverse_v1(p_workspace_id uuid, p_request_id uuid, p_till_session_id uuid, p_receipt_id uuid, p_approval_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:e81bb7260db5
+routine public.counter_invoice_payment_reverse_v1(p_workspace_id uuid, p_request_id uuid, p_till_session_id uuid, p_receipt_id uuid, p_approval_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:811444c59902
 routine public.counter_invoice_payment_v1(p_workspace_id uuid, p_request_id uuid, p_till_session_id uuid, p_invoice_id uuid, p_amount_minor bigint, p_tenders jsonb) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:1b93ec0a35de
 routine public.counter_item_lots_v1(p_workspace_id uuid, p_item_id uuid, p_till_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:0e5d55f1597e
 routine public.counter_journal_append(p_workspace_id uuid, p_stream text, p_kind text, p_ref_id uuid, p_body jsonb) -> counter_journal_entries | function | definer | volatile | exec:service_role | body:3693ac39dd41
@@ -6071,9 +6071,9 @@ routine public.customer_quotes_v1(p_workspace_id uuid) -> jsonb | function | def
 routine public.customer_record_kept(p_member members) -> boolean | function | invoker | stable | exec:service_role | body:21fb64f22de9
 routine public.customer_statement_items(p_workspace_id uuid, p_member_id uuid, p_cutoff timestamp with time zone) -> TABLE(currency text, kind text, item_id uuid, amount_cents bigint, sort_at timestamp with time zone, sort_key text, line jsonb) | function | definer | stable | exec:service_role | body:178e5e38d194
 routine public.customer_statement_items_keyed(p_workspace_id uuid, p_member_id uuid, p_cutoff timestamp with time zone) -> jsonb | function | definer | stable | exec:service_role | body:9766143b001c
-routine public.customer_statement_items_of(p_workspace_id uuid, p_member_ids uuid[], p_cutoff timestamp with time zone) -> TABLE(member_id uuid, currency text, kind text, item_id uuid, amount_cents bigint, sort_at timestamp with time zone, sort_key text, line jsonb) | function | definer | stable | exec:service_role | body:f60e84cca0d6
-routine public.customer_statement_moves(p_workspace_id uuid, p_member_id uuid, p_prev jsonb, p_next jsonb, p_at timestamp with time zone, p_tz text) -> jsonb | function | definer | stable | exec:service_role | body:4d63633b3c94
-routine public.customer_statement_period_v1(p_workspace_id uuid, p_member_id uuid, p_from date, p_to date) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:86c6eac1f776
+routine public.customer_statement_items_of(p_workspace_id uuid, p_member_ids uuid[], p_cutoff timestamp with time zone) -> TABLE(member_id uuid, currency text, kind text, item_id uuid, amount_cents bigint, sort_at timestamp with time zone, sort_key text, line jsonb) | function | definer | stable | exec:service_role | body:e6d9873693aa
+routine public.customer_statement_moves(p_workspace_id uuid, p_member_id uuid, p_prev jsonb, p_next jsonb, p_at timestamp with time zone, p_tz text) -> jsonb | function | definer | stable | exec:service_role | body:19ed78f3752a
+routine public.customer_statement_period_v1(p_workspace_id uuid, p_member_id uuid, p_from date, p_to date) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:68e48fd64ebd
 routine public.customer_statement_v1(p_workspace_id uuid, p_member_id uuid, p_as_of date) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:03afcf2f0b4c
 routine public.database_administrator_deleted() -> trigger | function | definer | volatile | exec:service_role | body:0c760eddc629
 routine public.database_authority_audit_append_only() -> trigger | function | invoker | volatile | exec:service_role | body:4df85237f376
@@ -6116,7 +6116,6 @@ routine public.deposit_kept_treatment(p_workspace_id uuid) -> text | function | 
 routine public.deposit_line_label(p_service text, p_lang text) -> text | function | invoker | immutable | exec:service_role | body:7c845ba3ffee
 routine public.deposit_new_rate_whole(p_workspace_id uuid) -> boolean | function | definer | stable | exec:service_role | body:318c7880b44f
 routine public.deposit_paid_at_another_rate(p_invoice_id uuid, p_rate_id uuid, p_day date, p_percent numeric) -> boolean | function | definer | stable | exec:service_role | body:ad5421e58c29
-routine public.deposit_payment_day() -> trigger | function | definer | volatile | exec:service_role | body:3dac0bb99d39
 routine public.deposit_rate_changed(p_draft standalone_invoice_drafts, p_preview jsonb) -> boolean | function | definer | stable | exec:service_role | body:5b3ae6269833
 routine public.deposit_rate_kept(p_workspace_id uuid) -> boolean | function | definer | stable | exec:service_role | body:70375884e263
 routine public.deposit_rate_label(p_role text, p_day date, p_percent numeric, p_lang text) -> text | function | invoker | immutable | exec:service_role | body:e307bb399031
@@ -6574,12 +6573,14 @@ routine public.invoice_match_history_from(p_workspace_id uuid) -> timestamp with
 routine public.invoice_match_history_function_of(p_query text) -> text | function | invoker | immutable | exec:service_role | body:bc401b903271
 routine public.invoice_match_history_rows() -> trigger | function | definer | volatile | exec:service_role | body:d2f331d85844
 routine public.invoice_match_history_write(p_workspace_id uuid, p_subject text, p_subject_id uuid, p_invoice_id uuid, p_op text, p_image jsonb) -> void | function | definer | volatile | exec:service_role | body:e30ed490125d
+routine public.invoice_match_last_day() -> trigger | function | definer | volatile | exec:service_role | body:2766340f44ec
 routine public.invoice_match_payments_at(p_workspace_id uuid, p_cutoff timestamp with time zone) -> SETOF invoice_match_payments | function | definer | stable | exec:service_role | body:05004552654d
 routine public.invoice_match_writeoff_amount() -> trigger | function | definer | volatile | exec:service_role | body:1f77e4177305
 routine public.invoice_matches_at(p_workspace_id uuid, p_cutoff timestamp with time zone) -> SETOF invoice_matches | function | definer | stable | exec:service_role | body:fcc2be17fd32
 routine public.invoice_maturity_freeze() -> trigger | function | definer | volatile | exec:service_role | body:4ad9401ec90a
 routine public.invoice_member_match_payments_at(p_workspace_id uuid, p_member_id uuid, p_cutoff timestamp with time zone) -> SETOF invoice_match_payments | function | definer | stable | exec:service_role | body:d99e54464e2f
 routine public.invoice_member_matches_at(p_workspace_id uuid, p_member_id uuid, p_cutoff timestamp with time zone) -> SETOF invoice_matches | function | definer | stable | exec:service_role | body:d25a2875b1c6
+routine public.invoice_members_counted_payments_at(p_workspace_id uuid, p_member_ids uuid[], p_cutoff timestamp with time zone) -> SETOF invoice_match_payments | function | definer | stable | exec:service_role | body:168c905dc5ac
 routine public.invoice_members_match_payments_at(p_workspace_id uuid, p_member_ids uuid[], p_cutoff timestamp with time zone) -> SETOF invoice_match_payments | function | definer | stable | exec:service_role | body:79f16c5a8bd4
 routine public.invoice_members_matches_at(p_workspace_id uuid, p_member_ids uuid[], p_cutoff timestamp with time zone) -> SETOF invoice_matches | function | definer | stable | exec:service_role | body:270519d2dfa6
 routine public.invoice_original_invoice(p_name text) -> uuid | function | invoker | immutable | exec:authenticated,service_role | body:d0f1e82ce0d7
@@ -6592,6 +6593,9 @@ routine public.invoice_originals_immutable() -> trigger | function | invoker | v
 routine public.invoice_originals_kept() -> trigger | function | invoker | volatile | exec:service_role | body:97752a916975
 routine public.invoice_originals_sweep_claim_v1(p_lease_seconds integer) -> TABLE(lease_token uuid, mode text, candidates jsonb) | function | definer | volatile | exec:service_role | body:48808ac823be
 routine public.invoice_paid_from_kept_credit_cents(p_invoice_id uuid) -> bigint | function | definer | stable | exec:authenticated,service_role | body:441828604196
+routine public.invoice_part_dated() -> trigger | function | definer | volatile | exec:service_role | body:d3b163686319
+routine public.invoice_part_dated_on_approval() -> trigger | function | definer | volatile | exec:service_role | body:45c0b8d1c38b
+routine public.invoice_payment_day(p_invoice_id uuid, p_payment_ledger_id uuid) -> timestamp with time zone | function | definer | stable | exec:service_role | body:71542516a608
 routine public.invoice_payment_numbers(p_workspace_id uuid, p_invoices jsonb) -> TABLE(invoice_id uuid, day date, part bigint) | function | definer | stable | exec:service_role | body:14966cdbb537
 routine public.invoice_payment_received(p_invoice uuid) -> boolean | function | definer | stable | exec:service_role | body:0108d7916624
 routine public.invoice_payment_reference(p_legal_snapshot jsonb, p_qr_iban text) -> text | function | invoker | immutable | exec:service_role | body:5d28bbdb7d6d
@@ -6600,7 +6604,7 @@ routine public.invoice_payment_targets(p_workspace_id uuid) -> TABLE(payer_id uu
 routine public.invoice_provenance_stamp() -> trigger | function | definer | volatile | exec:service_role | body:684ce055c003
 routine public.invoice_qrr_freeze() -> trigger | function | definer | volatile | exec:service_role | body:ff072179065c
 routine public.invoice_receipt_lists(p_workspace_id uuid) -> TABLE(payer_id uuid, receipts jsonb) | function | definer | stable | exec:authenticated,service_role | body:7c9445ccd2b6
-routine public.invoice_receipts(p_workspace_id uuid, p_from date, p_to date) -> TABLE(payer_id uuid, grouped boolean, invoice_id uuid, part bigint, paid_at timestamp with time zone, day date, cents bigint, own_cents bigint, over_cents bigint, clearing jsonb, facts jsonb, period_id uuid) | function | definer | stable | exec:service_role | body:d71414304187
+routine public.invoice_receipts(p_workspace_id uuid, p_from date, p_to date) -> TABLE(payer_id uuid, grouped boolean, invoice_id uuid, part bigint, paid_at timestamp with time zone, day date, cents bigint, own_cents bigint, over_cents bigint, clearing jsonb, facts jsonb, period_id uuid) | function | definer | stable | exec:service_role | body:4211967ec4cc
 routine public.invoice_region_missing(p_seller jsonb, p_buyer jsonb, p_seller_country text) -> text[] | function | invoker | stable | exec:service_role | body:4bd609229b2f
 routine public.invoice_reminder_evidence(p_invoice_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:5b7aa8cbdb2e
 routine public.invoice_sale_movements(p_workspace_id uuid, p_invoice_id uuid) -> TABLE(movement_id uuid, invoice_line_id uuid) | function | definer | stable | exec:service_role | body:e047de229839
@@ -6611,7 +6615,7 @@ routine public.invoice_send_basis(p_invoice_id uuid) -> jsonb | function | defin
 routine public.invoice_sent_document(p_invoice_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:be6647353314
 routine public.invoice_settled_by_payment(p_invoice_id uuid) -> boolean | function | definer | stable | exec:service_role | body:c625ae8db29d
 routine public.invoice_settled_cents(p_invoice_id uuid) -> bigint | function | definer | stable | exec:service_role | body:10e483c3ed1f
-routine public.invoice_standing_payments(p_workspace_id uuid) -> TABLE(invoice_id uuid, "position" bigint, cents bigint, paid_at timestamp with time zone, moved_money boolean, from_note boolean, payment_ledger_id uuid, from_cents bigint, to_cents bigint, received_on date) | function | definer | stable | exec:service_role | body:87b00697de82
+routine public.invoice_standing_payments(p_workspace_id uuid) -> TABLE(invoice_id uuid, "position" bigint, cents bigint, paid_at timestamp with time zone, moved_money boolean, from_note boolean, payment_ledger_id uuid, from_cents bigint, to_cents bigint, received_on date) | function | definer | stable | exec:service_role | body:2d26c420d364
 routine public.invoice_still_due_cents(p_invoice_id uuid) -> bigint | function | definer | stable | exec:service_role | body:2f56be2aa1bb
 routine public.invoice_tax_rules(p_invoice invoices) -> jsonb | function | definer | stable | exec:service_role | body:93b6f8853eba
 routine public.invoice_transmission_ends_notice() -> trigger | function | definer | volatile | exec:service_role | body:16088981585a
@@ -7259,7 +7263,7 @@ routine public.order_deposit_applies(p_order customer_orders) -> boolean | funct
 routine public.order_deposit_asked_refused(p_order customer_orders, p_amount bigint) -> void | function | definer | stable | exec:service_role | body:f73aef9f0879
 routine public.order_deposit_draft_lines(p_order customer_orders, p_draft_id uuid, p_percent numeric, p_amount bigint) -> jsonb | function | definer | stable | exec:service_role | body:84eb52b325a1
 routine public.order_deposit_issue(p_order customer_orders, p_actor members, p_amount bigint, p_ledger_id uuid, p_day date) -> uuid | function | definer | volatile | exec:service_role | body:11627eb54060
-routine public.order_deposit_make(p_ledger_id uuid) -> jsonb | function | definer | volatile | exec:service_role | body:3e438364e377
+routine public.order_deposit_make(p_ledger_id uuid) -> jsonb | function | definer | volatile | exec:service_role | body:b19d6a91f8eb
 routine public.order_deposit_none_reason(p_workspace_id uuid, p_day date) -> text | function | definer | stable | exec:service_role | body:2cd0df0eb641
 routine public.order_deposit_on_credit() -> trigger | function | definer | volatile | exec:service_role | body:2affc0e4c770
 routine public.order_deposit_on_reversal() -> trigger | function | definer | volatile | exec:service_role | body:418e65b190db
@@ -7317,6 +7321,7 @@ routine public.payment_claim_charge_state(p_intent payment_intents) -> text | fu
 routine public.payment_claim_resume_state(p_intent payment_intents) -> text | function | invoker | stable | exec:service_role | body:8156e6ae0995
 routine public.payment_config_is_secret(p_key text) -> boolean | function | invoker | immutable | exec:authenticated,service_role | body:39efd058a90d
 routine public.payment_credentials_status(p_workspace_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:d61401a27122
+routine public.payment_day_closed(p_workspace_id uuid, p_day date) -> boolean | function | definer | stable | exec:service_role | body:6e1431189a42
 routine public.payment_detail_problem(p jsonb, p_scheme text) -> text | function | invoker | immutable | exec:authenticated,service_role | body:b3f5490812b7
 routine public.payment_details_refuse(p jsonb, p_scheme text) -> void | function | invoker | immutable | exec:authenticated,service_role | body:b9acf21b4730
 routine public.payment_instructions_plan(p_workspace_id uuid, p_args jsonb) -> jsonb | function | definer | stable | exec:service_role | body:bf2dceef9d3a
@@ -7358,7 +7363,7 @@ routine public.people_told_apart_lift() -> trigger | function | definer | volati
 routine public.period_check_checks(p_workspace_id uuid, p_a timestamp with time zone, p_b timestamp with time zone) -> jsonb | function | definer | stable | exec:service_role | body:3e7de88251cb
 routine public.period_check_exports(p_workspace_id uuid, p_issuer_site_id uuid, p_from date, p_to date, p_tz text, p_utc_days datemultirange) -> jsonb | function | definer | stable | exec:service_role | body:dd4ee931cc0b
 routine public.period_check_fees(p_section jsonb, p_workspace_id uuid, p_issuer_site_id uuid, p_from date, p_to date) -> jsonb | function | definer | stable | exec:service_role | body:e4639b2e4ac1
-routine public.period_check_moves(p_workspace_id uuid, p_a timestamp with time zone, p_b timestamp with time zone) -> TABLE(member_id uuid, currency text, kind text, item_id uuid, what text, amount_cents bigint) | function | definer | stable | exec:service_role | body:f93f301fa231
+routine public.period_check_moves(p_workspace_id uuid, p_a timestamp with time zone, p_b timestamp with time zone) -> TABLE(member_id uuid, currency text, kind text, item_id uuid, what text, amount_cents bigint) | function | definer | stable | exec:service_role | body:c242f02bac08
 routine public.period_check_postings(p_workspace_id uuid, p_issuer_site_id uuid, p_from date, p_to date, p_tz text, p_utc_days datemultirange) -> jsonb | function | definer | stable | exec:service_role | body:714ec0e5b363
 routine public.period_check_provider(p_workspace_id uuid, p_a timestamp with time zone, p_b timestamp with time zone) -> jsonb | function | definer | stable | exec:service_role | body:e0af8c33fe54
 routine public.period_check_receivables(p_workspace_id uuid, p_issuer_site_id uuid, p_a timestamp with time zone, p_b timestamp with time zone) -> jsonb | function | definer | stable | exec:service_role | body:6cf85055d005
@@ -8870,7 +8875,7 @@ routine public.touch_last_seen() -> void | function | definer | volatile | exec:
 routine public.trace_clean(p_text text, p_max integer) -> text | function | invoker | immutable | exec:service_role | body:c7eb9973ee12
 routine public.trace_timings_purge() -> integer | function | definer | volatile | exec:service_role | body:7b476af6aec2
 routine public.transition_service_fulfilment_v1(p_workspace_id uuid, p_fulfilment_id uuid, p_expected_revision integer, p_to text, p_reason text, p_request_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:e1ef6dfd4ba8
-routine public.unallocate_bank_line_v1(p_line_id uuid, p_invoice_id uuid, p_reason text, p_request_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:640798907c62
+routine public.unallocate_bank_line_v1(p_line_id uuid, p_invoice_id uuid, p_reason text, p_request_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:7eabf913c87c
 routine public.unarchive_conversation_on_message() -> trigger | function | definer | volatile | exec:authenticated,service_role | body:1ef58a6f7319
 routine public.unblock_account(p_user uuid) -> void | function | definer | volatile | exec:authenticated,service_role | body:913dd34e1777
 routine public.unbook_bank_line_v1(p_line_id uuid, p_reason text, p_request_id uuid, p_entry_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:f1291febdc93
@@ -9420,6 +9425,7 @@ trigger events.events_session_room_reservation CREATE TRIGGER events_session_roo
 trigger events.events_subject_left CREATE TRIGGER events_subject_left BEFORE UPDATE OF status ON public.events FOR EACH ROW WHEN (((old.status = 'pending'::text) AND (new.status = ANY (ARRAY['confirmed'::text, 'rejected'::text])) AND (new.type = ANY (ARRAY['reservation'::text, 'payment'::text, 'service_charge'::text, 'usage_record_delete'::text])) AND (new.actor_member_id <> new.subject_member_id))) EXECUTE FUNCTION request_marks_subject_left()
 trigger events.expense_event_schedule_vat CREATE TRIGGER expense_event_schedule_vat BEFORE INSERT ON public.events FOR EACH ROW EXECUTE FUNCTION expense_event_schedule_vat()
 trigger events.former_member_customer_decided CREATE TRIGGER former_member_customer_decided AFTER UPDATE OF status ON public.events FOR EACH ROW EXECUTE FUNCTION former_member_customer_decided()
+trigger events.invoice_part_dated_on_approval CREATE TRIGGER invoice_part_dated_on_approval AFTER UPDATE OF status ON public.events FOR EACH ROW WHEN (((new.type = 'invoice_payment'::text) AND (old.status = 'pending'::text) AND (new.status = 'confirmed'::text))) EXECUTE FUNCTION invoice_part_dated_on_approval()
 trigger events.member_not_joined_subject_member_id CREATE TRIGGER member_not_joined_subject_member_id BEFORE INSERT OR UPDATE OF subject_member_id ON public.events FOR EACH ROW EXECUTE FUNCTION member_not_joined('subject_member_id')
 trigger events.purchase_expense_event_bridge CREATE TRIGGER purchase_expense_event_bridge AFTER INSERT ON public.events FOR EACH ROW WHEN ((new.type = 'expense'::text)) EXECUTE FUNCTION purchase_expense_event_bridge()
 trigger events.purchase_expense_event_stamp CREATE TRIGGER purchase_expense_event_stamp BEFORE INSERT ON public.events FOR EACH ROW WHEN ((new.type = 'expense'::text)) EXECUTE FUNCTION purchase_expense_event_stamp()
@@ -9503,10 +9509,11 @@ trigger invoice_match_history.invoice_match_history_append_only CREATE TRIGGER i
 trigger invoice_match_history.posted_rows_no_truncate CREATE TRIGGER posted_rows_no_truncate BEFORE TRUNCATE ON public.invoice_match_history FOR EACH STATEMENT EXECUTE FUNCTION posted_rows_no_truncate()
 trigger invoice_match_history.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.invoice_match_history FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger invoice_match_payments.invoice_match_payments_allocation_sum CREATE TRIGGER invoice_match_payments_allocation_sum BEFORE INSERT OR UPDATE OF amount_cents, payment_ledger_id ON public.invoice_match_payments FOR EACH ROW EXECUTE FUNCTION guard_payment_allocation_sum()
-trigger invoice_match_payments.invoice_match_payments_deposit_day CREATE TRIGGER invoice_match_payments_deposit_day BEFORE INSERT ON public.invoice_match_payments FOR EACH ROW EXECUTE FUNCTION deposit_payment_day()
+trigger invoice_match_payments.invoice_match_payments_dated CREATE TRIGGER invoice_match_payments_dated BEFORE INSERT ON public.invoice_match_payments FOR EACH ROW EXECUTE FUNCTION invoice_part_dated()
 trigger invoice_match_payments.invoice_match_payments_history CREATE TRIGGER invoice_match_payments_history AFTER INSERT OR DELETE OR UPDATE ON public.invoice_match_payments FOR EACH ROW EXECUTE FUNCTION invoice_match_history_rows()
 trigger invoice_match_payments.invoice_match_payments_refuse_moved CREATE TRIGGER invoice_match_payments_refuse_moved BEFORE INSERT OR UPDATE OF payment_ledger_id, credit_ledger_id ON public.invoice_match_payments FOR EACH ROW EXECUTE FUNCTION refuse_match_of_moved_credit()
 trigger invoice_match_payments.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.invoice_match_payments FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
+trigger invoice_matches.apply_last_payment_day CREATE TRIGGER apply_last_payment_day BEFORE INSERT OR UPDATE ON public.invoice_matches FOR EACH ROW EXECUTE FUNCTION invoice_match_last_day()
 trigger invoice_matches.book_period_match_guard CREATE TRIGGER book_period_match_guard BEFORE INSERT OR DELETE OR UPDATE ON public.invoice_matches FOR EACH ROW EXECUTE FUNCTION book_period_match_guard()
 trigger invoice_matches.credit_note_refunds_follow_match CREATE TRIGGER credit_note_refunds_follow_match AFTER DELETE ON public.invoice_matches FOR EACH ROW WHEN ((old.resolution = 'refunded'::text)) EXECUTE FUNCTION credit_note_refunds_follow_match()
 trigger invoice_matches.invoice_match_writeoff_amount CREATE TRIGGER invoice_match_writeoff_amount BEFORE UPDATE ON public.invoice_matches FOR EACH ROW WHEN (((old.writeoff_at IS NULL) AND (new.writeoff_at IS NOT NULL) AND (new.resolution <> 'refunded'::text))) EXECUTE FUNCTION invoice_match_writeoff_amount()

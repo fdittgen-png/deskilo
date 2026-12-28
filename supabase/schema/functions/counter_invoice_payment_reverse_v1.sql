@@ -94,8 +94,9 @@ begin
   end if;
   -- the latest other payment, by its booking date (0101, as 0660 reads it), is what the match is restated from; the
   -- invoice's first payment goes last
-  select p.id into v_first from public.invoice_match_payments p where p.invoice_id = v_inv.id order by p.matched_at, p.id limit 1;
-  select p.id, case when p.id = v_first then p.matched_at else coalesce(e.decided_at, p.matched_at) end
+  select p.id into v_first from public.invoice_match_payments p where p.invoice_id = v_inv.id
+   order by coalesce(p.booked_at, p.matched_at), p.matched_at, p.id limit 1;
+  select p.id, case when p.id = v_first or p.booked_at is not null then p.matched_at else coalesce(e.decided_at, p.matched_at) end
     into v_rest_id, v_rest_at
     from public.invoice_match_payments p left join public.events e on e.id = p.event_id
    where p.invoice_id = v_inv.id and p.payment_ledger_id <> v_ledger.id
