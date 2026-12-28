@@ -104482,7 +104482,7 @@ abstract class AppLocalizations {
   /// **'Choose a supplier.'**
   String get stockRequiredSupplier;
 
-  /// The form in which goods a customer returned are taken back: the buyer told how much it accepted, and only what it refused can be sent again.
+  /// The form in which goods a customer returned are taken back: the buyer told how much it accepted, and only what it refused can be sent again. quantity arrives formatted.
   ///
   /// In en, this message translates to:
   /// **'Your customer accepted the rest: at most {quantity} {unit} can be sent again. If you take more back, do it in a return of its own with “The matter is closed”.'**

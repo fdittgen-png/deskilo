@@ -266,7 +266,7 @@
   },
   "stockReversalAgainAccepted": "Your customer accepted the rest: at most {quantity} {unit} can be sent again. If you take more back, do it in a return of its own with “The matter is closed”.",
   "@stockReversalAgainAccepted": {
-    "description": "The form in which goods a customer returned are taken back: the buyer told how much it accepted, and only what it refused can be sent again.",
+    "description": "The form in which goods a customer returned are taken back: the buyer told how much it accepted, and only what it refused can be sent again. quantity arrives formatted.",
     "placeholders": {
       "quantity": {
         "type": "String"
