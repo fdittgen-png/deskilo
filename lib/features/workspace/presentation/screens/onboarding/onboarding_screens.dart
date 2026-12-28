@@ -18,7 +18,7 @@ enum OnboardingScreenId {
   /// "How do you work?"
   work,
 
-  /// The plan of the places.
+  /// What it starts from: a plan of the places, a ready-made configuration, or nothing.
   plan,
 
   /// What will be created.
@@ -26,18 +26,22 @@ enum OnboardingScreenId {
 }
 
 /// The screens of the business in [draft] at [place], in their order: the questions only where one is left to ask, the
-/// plan only where places are booked. On an enrolled host ([hosted]) only the name and the place are asked: the kinds and
+/// start only where places are booked or [readyMade] says that there is a configuration for the kind. On an enrolled host ([hosted]) only the name and the place are asked: the kinds and
 /// the plans of this server are not the host's.
-List<OnboardingScreenId> onboardingScreensOf(BusinessStartDraft draft, StartPlace place, {required bool hosted}) => [
+List<OnboardingScreenId> onboardingScreensOf(BusinessStartDraft draft, StartPlace place,
+    {required bool hosted, bool readyMade = false}) => [
   OnboardingScreenId.name,
   OnboardingScreenId.where,
   if (!hosted) ...[
     OnboardingScreenId.kind,
     if (draft.questionsIn(place).isNotEmpty) OnboardingScreenId.work,
-    if (draft.answersIn(place).yes.contains('books_places')) OnboardingScreenId.plan,
+    if (readyMade || startsWithPlaces(draft, place)) OnboardingScreenId.plan,
   ],
   OnboardingScreenId.confirm,
 ];
+
+/// Whether the business in [draft] at [place] books places, so that it starts from a plan.
+bool startsWithPlaces(BusinessStartDraft draft, StartPlace place) => draft.answersIn(place).yes.contains('books_places');
 
 /// Whether the number of screens is known: the kind decides how many there are.
 bool onboardingScreensCounted(BusinessStartDraft draft, {required bool hosted}) => hosted || draft.kind != null;

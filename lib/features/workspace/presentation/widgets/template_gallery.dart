@@ -107,7 +107,7 @@ class TemplateGallery extends ConsumerStatefulWidget {
     final words = templateWords(l10n, t);
     return foldForSearch(words.name).contains(q) ||
         foldForSearch(words.description).contains(q) ||
-        t.tags.any((tag) => foldForSearch(tag).contains(q));
+        t.tags.any((tag) => foldForSearch('$tag ${templateTagName(l10n, tag)}').contains(q));
   }
 
   @override
@@ -257,10 +257,11 @@ class _TemplateGalleryState extends ConsumerState<TemplateGallery> {
     });
   }
 
-  /// Whether a template says [word] in its shown name, its description or a tag.
+  /// Whether a template says [word] in its shown name, its description or a tag, as it is stored or as it is shown.
   bool _anyTemplateText(String word) => widget.sections.any((s) => s.templates.any((t) {
         final words = templateWords(context.l10n, t);
-        return normalizeSearch('${words.name} ${words.description} ${t.tags.join(' ')}').contains(word);
+        final tags = [for (final tag in t.tags) '$tag ${templateTagName(context.l10n, tag)}'].join(' ');
+        return normalizeSearch('${words.name} ${words.description} $tags').contains(word);
       }));
 
   /// Capability search answered: its matches decide; otherwise the words.
@@ -275,7 +276,7 @@ class _TemplateGalleryState extends ConsumerState<TemplateGallery> {
       for (final s in widget.sections)
         for (final t in s.templates) ...t.tags,
     }.toList()
-      ..sort();
+      ..sort((a, b) => compareNames(templateTagName(l10n, a), templateTagName(l10n, b)));
 
     final (:rows, :shownAll, :anyTemplate) = _rows();
 

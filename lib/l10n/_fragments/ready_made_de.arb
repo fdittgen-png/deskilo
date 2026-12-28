@@ -1,0 +1,22 @@
+{
+  "templateHoldsClasses": "{count, plural, one{{count} Unterrichtsstunde} other{{count} Unterrichtsstunden}}",
+  "templateHoldsCourses": "{count, plural, one{{count} Kurs} other{{count} Kurse}}",
+  "templateHoldsAppointments": "{count, plural, one{{count} Termin} other{{count} Termine}}",
+  "templateHoldsServices": "{count, plural, one{{count} Leistung} other{{count} Leistungen}}",
+  "templateHoldsArticles": "{count, plural, one{{count} Artikel} other{{count} Artikel}}",
+  "templateHoldsPasses": "{count, plural, one{{count} Karte} other{{count} Karten}}",
+  "localSlotPricesToSet": "Ihre Preise: {names}",
+  "localSlotWhoTreats": "Wer die Termine übernimmt: {names}",
+  "templateDetailEmpty": "Diese Konfiguration enthält keine Einstellungen, die sich zeigen lassen.",
+  "onboardingShowAllStarts": "{count, plural, one{Alle zeigen ({count})} other{Alle zeigen ({count})}}",
+  "onboardingStartBlank": "Leer beginnen",
+  "onboardingStartBlankDesc": "Sie tragen alles selbst ein, jetzt oder später.",
+  "onboardingStepStart": "Womit Sie beginnen",
+  "librarySaveAction": "Als Vorlage sichern",
+  "configurationBringsPlaces": "{count, plural, one{{count} Platz} other{{count} Plätze}}",
+  "configurationBringsDays": "{from} bis {to}",
+  "configurationBringsHolidays": "{count, plural, one{Gesetzliche Feiertage Ihres Landes, für {count} Jahr} other{Gesetzliche Feiertage Ihres Landes, für {count} Jahre}}",
+  "configurationBringsFunctions": "{count, plural, one{{count} Funktion kommt dazu} other{{count} Funktionen kommen dazu}}",
+  "configurationBringsOwnPrices": "Preise legen Sie selbst fest.",
+  "configurationBringsSettings": "{count, plural, one{{count} Einstellung} other{{count} Einstellungen}}"
+}

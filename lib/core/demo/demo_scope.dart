@@ -79,8 +79,10 @@ import 'package:deskilo/features/workspace/providers/my_business_kind_providers.
 import 'package:deskilo/features/workspace/providers/organisation_providers.dart';
 import 'package:deskilo/features/workspace/providers/settings_providers.dart';
 import 'package:deskilo/features/workspace/providers/workspace_application_providers.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart' show Ref;
 import 'package:flutter_riverpod/misc.dart' show Override;
 
+import '../../app/demo_configuration_wiring.dart' show demoReaderLanguage;
 import '../../app/feature_sheets_wiring.dart';
 import '../../app/me_dates_wiring.dart';
 import '../../app/projects_door_wiring.dart';
@@ -132,7 +134,6 @@ import '../push/push_providers.dart';
 import '../realtime/realtime_providers.dart';
 import '../scan/front_camera.dart';
 import '../scan/scan_prefs.dart';
-import '../settings/settings.dart' show SettingsStore;
 import '../share/file_sharer.dart';
 import '../share/text_sharer.dart';
 import '../storage/active_workspace_store.dart';
@@ -161,6 +162,7 @@ import 'data/demo_time_drafts.dart';
 import 'data/demo_workspace_domain.dart';
 import 'data/device_prefs.dart' show DemoDevicePrefs;
 import 'data/fake_organisation_repository.dart';
+import 'data/fake_workspace_templates.dart' show ReadyMadeInDemo;
 import 'data/instance_repository.dart';
 import 'data/mcp_admin_repository.dart';
 import 'data/me/demo_me_account.dart';
@@ -204,9 +206,9 @@ import 'seed/demo_reachable_seed.dart';
 /// The setup guide over each space's own fixture: Pézenas holds what
 /// every step names, Leipzig what a space a few weeks old holds. A space's
 /// sources are made when its guide is read (#3846).
-DemoSetupRepository _setupGuide(DemoFixture fixture, SettingsStore settings) => DemoSetupRepository(
+DemoSetupRepository _setupGuide(DemoFixture fixture, Ref ref) => DemoSetupRepository(
   rows: fixture.workspaces,
-  settings: settings,
+  settings: ref.watch(settingsRepositoryProvider),
   workOf: (id) async {
     final key = DemoSpaceKey.values.where((k) => k.id == id).firstOrNull;
     final time = demoProjectTime(fixture, id, fixture.seededAt.toIso8601String().substring(0, 10));
@@ -233,7 +235,7 @@ DemoSetupRepository _setupGuide(DemoFixture fixture, SettingsStore settings) => 
     );
   },
   acknowledged: {'ws-1': demoMainSpaceMarkedDone},
-);
+)..readerLanguage = demoReaderLanguage(ref);
 
 /// #4009 -- sales tax is stated by the New York house, from its own invoices;
 /// every other business states nothing (the house is built when first asked).
@@ -330,7 +332,7 @@ List<Override> demoOverrides(DemoFixture fixture) {
       ),
       // #1656 — Demo lacks nothing locally; #2872 — its setup guide reads
       // each space's own fixture.
-      localSetupRepositoryProvider.overrideWith((ref) => _setupGuide(fixture, ref.watch(settingsRepositoryProvider))),
+      localSetupRepositoryProvider.overrideWith((ref) => _setupGuide(fixture, ref)),
       // #1659 — Demo searches only its own fixture templates.
       templateSearchRepositoryProvider
           .overrideWithValue(FakeTemplateSearchRepository(source: () => fixture.workspaces.templates)),
@@ -338,7 +340,7 @@ List<Override> demoOverrides(DemoFixture fixture) {
           .overrideWithValue(FakeSecondFactorRepository()),
       // The list of spaces is the installation's; everything one space
       // holds answers per space (demo_space_routing.dart).
-      workspaceListRepositoryProvider.overrideWithValue(fixture.workspaces),
+      workspaceListRepositoryProvider.overrideWithValue(fixture.workspaces..seedReadyMade()),
       ...demoSpaceOverrides(fixture),
       ...demoGuestPassOverrides(fixture), demoCustomerStatementOverride(fixture), demoPeriodCheckOverride(fixture), ...demoTillLayoutOverrides(), ...demoReceiptPrinterOverrides(), ...demoTillJournalOverrides(fixture.seededAt), // #3308, #3673, #4448, #4368, #4371
       placeFeedbackRepositoryProvider.overrideWithValue(FakePlaceFeedbackRepository()),

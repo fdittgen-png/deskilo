@@ -117,7 +117,7 @@ final class TemplateLocalNeedsProvider
 }
 
 String _$templateLocalNeedsHash() =>
-    r'0407151e3cc2de09610ee0df2883324bbfd5e930';
+    r'd79556f24ed434d7c336e3ce9fa51b2beb35439b';
 
 final class TemplateLocalNeedsFamily extends $Family
     with $FunctionalFamilyOverride<FutureOr<List<LocalSlot>>, String> {

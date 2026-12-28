@@ -96,18 +96,7 @@ class OnboardingConfirmStep extends StatelessWidget {
                 : Text([for (final k in intent.start.moreKinds) businessKindNameOrCode(l10n, k.code)].join(', ')),
             trailing: _change(context, OnboardingScreenId.kind, l10n.onboardingStepKind),
           ),
-        if (template != null)
-          TemplateRegionNotice(
-            suggestion: template.regional,
-            countryCode: intent.countryCode,
-            currencyCode: intent.currencyCode,
-            timezone: intent.timezone,
-            enabled: !view.busy,
-            onUse: () => actions.useRegion(template.regional),
-          ),
-        if (template != null) TemplateLocalNeedsView(templateId: template.id),
-        CreationSummary(shape: intent.shape),
-        if (plan case final plan?) ..._planRows(context, plan),
+        // What the person chose stands with their other answers, before what follows from them.
         if (template != null) ListTile(
           key: const ValueKey('onboarding-confirm-template'),
           contentPadding: EdgeInsets.zero,
@@ -117,7 +106,21 @@ class OnboardingConfirmStep extends StatelessWidget {
             templateCounts(l10n, template),
             if (template.carriesConfiguration) l10n.libraryCarriesSettings,
           ].join(' · ')),
+          trailing: _change(context, OnboardingScreenId.plan, l10n.onboardingStepStart),
         ),
+        // Directly beneath the configuration: "a template never carries them" speaks of the row above.
+        if (template != null) TemplateLocalNeedsView(templateId: template.id),
+        if (template != null)
+          TemplateRegionNotice(
+            suggestion: template.regional,
+            countryCode: intent.countryCode,
+            currencyCode: intent.currencyCode,
+            timezone: intent.timezone,
+            enabled: !view.busy,
+            onUse: () => actions.useRegion(template.regional),
+          ),
+        CreationSummary(shape: intent.shape),
+        if (plan case final plan?) ..._planRows(context, plan),
         if (template != null)
           FutureBuilder<TemplateOutline>(
             future: actions.outlineOf(template.id),

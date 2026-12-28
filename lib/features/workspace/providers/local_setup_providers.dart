@@ -2,6 +2,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
+import '../application/template_compare.dart' show templateInspectionProvider;
 import '../data/supabase_local_setup_repository.dart';
 import '../domain/local_setup.dart';
 import '../domain/setup_journey.dart';
@@ -18,8 +19,19 @@ LocalSetupRepository localSetupRepository(Ref ref) =>
     SupabaseLocalSetupRepository(ref.watch(selectedWorkspaceClientProvider));
 
 @riverpod
-Future<List<LocalSlot>> templateLocalNeeds(Ref ref, String templateId) =>
-    ref.watch(localSetupRepositoryProvider).templateNeeds(templateId);
+Future<List<LocalSlot>> templateLocalNeeds(Ref ref, String templateId) async {
+  // The server names the services without saying what they are; what the template holds says it.
+  final holds = ref.watch(templateInspectionProvider(templateId).future)..ignore();
+  final needs = await ref.watch(localSetupRepositoryProvider).templateNeeds(templateId);
+  if (!needs.any((s) => s.kind == LocalSlotKind.classTeacher)) return needs;
+  final held = await holds;
+  final forms = {for (final f in held.fields) if (f.id == 'tables.services[].offered_as') f.value};
+  final appointments = forms.isNotEmpty && forms.every((f) => f == 'appointment');
+  return [
+    for (final s in needs)
+      if (appointments && s.kind == LocalSlotKind.classTeacher) s.forAppointments() else s,
+  ];
+}
 
 /// Only the slots still to fill, required first.
 @riverpod

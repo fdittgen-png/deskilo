@@ -269,6 +269,21 @@ void main() {
     expect(drafts.value, isNull, reason: 'confirmed, so forgotten');
   });
 
+  testWidgets('a creation filled in in German goes on in German after a restart in English',
+      (tester) async {
+    final json = {...intent.toJson(), 'language': 'de'};
+    final drafts = InMemoryCreationDraftStore(CreationDraft(
+      userId: 'user-1',
+      savedAt: kTestNow,
+      intent: CreationIntent.fromJson(json)!,
+    ).encode());
+    final repo = await pump(tester, drafts: drafts);
+    await pressCreate(tester);
+    expect(repo.createRequests.single.requestId, intent.requestId);
+    expect(repo.businessStarts.values.single.kindJson()['language'], 'de');
+    expect(drafts.value, isNull, reason: 'confirmed, so forgotten');
+  });
+
   testWidgets('another account\'s draft is neither resumed nor shown',
       (tester) async {
     final drafts = InMemoryCreationDraftStore(CreationDraft(

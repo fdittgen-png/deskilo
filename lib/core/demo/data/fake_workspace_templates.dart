@@ -3,6 +3,7 @@
 // #2597 -- the in-memory half of WorkspaceTemplates: moved verbatim out of the part
 // files; the state it reads is `FakeWorkspaceState`.
 import 'dart:async';
+import 'dart:convert';
 
 import 'package:deskilo/features/workspace/domain/template_inspection.dart';
 import 'package:deskilo/features/workspace/domain/template_outline.dart';
@@ -10,8 +11,10 @@ import 'package:deskilo/features/workspace/domain/template_preview.dart';
 import 'package:deskilo/features/workspace/domain/template_publication.dart';
 import 'package:deskilo/features/workspace/domain/template_repository.dart';
 import 'package:deskilo/features/workspace/domain/workspace_template.dart';
-
+import 'package:flutter/foundation.dart' show visibleForTesting;
+import '../demo_names.dart';
 import 'demo_feature_gate.dart';
+import 'demo_ready_templates.g.dart';
 import 'demo_workspace_domain.dart';
 import 'fake_workspace_state.dart';
 
@@ -38,8 +41,23 @@ mixin FakeWorkspaceTemplates on FakeWorkspaceState
       templateId: templateId,
       groups: groups,
     ));
+    final ready = demoConfiguration(templateId, readerLanguage());
+    if (ready != null && (groups == null || groups.contains(TemplateGroup.pricingCredits.wire))) {
+      final answer = await keepConfiguration?.call(workspaceId, ready);
+      if (answer != null) return _left[workspaceId] = answer;
+    }
     return _answerOf(templateId, groups);
   }
+
+  /// Writes a ready-made configuration into the business it is applied to, and answers what the Demo has no place for or
+  /// no price of; null: it is only noted that it was applied.
+  Future<TemplateApplyResult> Function(String workspaceId, StoredConfiguration configuration)? keepConfiguration;
+
+  /// The language whoever looks reads the app in.
+  String Function() readerLanguage = () => DemoNames.language;
+
+  /// The last answer to applying a configuration, by business.
+  final _left = <String, TemplateApplyResult>{};
 
   /// The rows of a configuration that stay as they are here, by its id, as the server lists them.
   final _stays = <String, List<Map<String, Object?>>>{};
@@ -77,7 +95,9 @@ mixin FakeWorkspaceTemplates on FakeWorkspaceState
 
   @override
   Future<TemplateApplyResult> leftOutOf(String workspaceId) async =>
-      createRequests.any((r) => r.templateId != null) || appliedTemplates.any((a) => a.workspaceId == workspaceId)
+      _left[workspaceId] != null
+          ? _left[workspaceId]!
+          : createRequests.any((r) => r.templateId != null) || appliedTemplates.any((a) => a.workspaceId == workspaceId)
           ? templateApplyResult
           : const TemplateApplyResult();
 
@@ -131,6 +151,7 @@ mixin FakeWorkspaceTemplates on FakeWorkspaceState
       (x) => x.id == templateId,
       orElse: () => throw Exception('unknown template'),
     );
+    if (demoConfiguration(templateId, readerLanguage()) case final ready?) return inspectionOfStored(t, ready);
     // A seeded outline refusal (#1303 tests) refuses here too.
     final outline = await workspaceTemplateOutline(templateId);
     return TemplateInspection(
@@ -258,4 +279,102 @@ mixin FakeWorkspaceTemplates on FakeWorkspaceState
   @override
   Future<List<String>> workspaceTemplateGrantees(String templateId) async =>
       List.of(templateGrants[templateId] ?? const []);
+}
+
+/// The configurations themselves.
+final List<WorkspaceTemplate> _demoReadyMade = [
+  for (final json in demoReadyTemplates)
+    if (jsonDecode(json) case final Map<String, Object?> row)
+      WorkspaceTemplate.fromRow({...row, 'id': 'tpl-${row['key']}'}),
+];
+
+/// The ready-made configuration with the id [templateId], read in [language]; null when it is none of them.
+StoredConfiguration? demoConfiguration(String templateId, String language) {
+  for (final json in demoReadyTemplates) {
+    if (jsonDecode(json) case final Map<String, Object?> row when 'tpl-${row['key']}' == templateId) {
+      return StoredConfiguration(templateId, row, language);
+    }
+  }
+  return null;
+}
+
+/// Puts the ready-made configurations into what the Demo holds.
+extension ReadyMadeInDemo on FakeWorkspaceState {
+  /// Adds them, each with what it holds and what applying it would do, and says of the small plan that it is
+  /// meant for a coworking space, as the server does. A second call changes nothing.
+  void seedReadyMade() {
+    final list = templates;
+    if (list.any((t) => t.id == _demoReadyMade.first.id)) return;
+    for (final (i, t) in list.indexed.toList()) {
+      if (t.key != BuiltinTemplate.tiny.key || t.kinds.isNotEmpty) continue;
+      list[i] = WorkspaceTemplate(
+        id: t.id,
+        key: t.key,
+        name: t.name,
+        description: t.description,
+        visibility: t.visibility,
+        floorPlan: t.floorPlan,
+        kinds: const ['coworking'],
+      );
+    }
+    for (final t in _demoReadyMade) {
+      list.add(t);
+      templatePreviews[t.id] = TemplatePreview(
+        compatibility: TemplateCompatibility.supported,
+        groups: [
+          TemplateGroupPreview(
+            group: TemplateGroup.pricingCredits,
+            wire: TemplateGroup.pricingCredits.wire,
+            state: TemplateGroupState.isNew,
+            itemCount: _demoTables(t).values.fold(0, (sum, rows) => sum + rows.length),
+            arrives: t.contents,
+          ),
+        ],
+      );
+    }
+  }
+}
+
+/// The rows of [t] by table.
+Map<String, List<Map<String, Object?>>> _demoTables(WorkspaceTemplate t) => configurationTables(t.configuration);
+
+/// The fields of [t], each with its value as [ready] says it, the keys that tie its rows together too, as the server
+/// answers them.
+@visibleForTesting
+TemplateInspection inspectionOfStored(WorkspaceTemplate t, StoredConfiguration ready) {
+  final fields = <TemplateFieldRecord>[];
+  void add(String path, String id, Object? value) {
+    fields.add(TemplateFieldRecord(path: path, id: id, value: value, disposition: TemplateFieldDisposition.present));
+  }
+
+  void walk(String path, String id, Object? value) {
+    if (value is Map) return value.forEach((key, inner) => walk('$path.$key', '$id.$key', inner));
+    add(path, id, value);
+  }
+
+  final configuration = ready.configuration;
+  walk('workspace', 'workspace', configuration['workspace']);
+  if (configuration['holidays'] case final holidays?) walk('holidays', 'template.holidays', holidays);
+  for (final MapEntry(key: table, value: rows) in ready.tables.entries) {
+    for (final (index, row) in rows.indexed) {
+      final name = row['name'] ?? row['label'] ?? row['code'] ?? index;
+      row.forEach(
+        (column, value) => add('tables.$table[$name].$column', 'tables.$table[].$column', value),
+      );
+    }
+  }
+  return TemplateInspection(
+    templateId: t.id,
+    key: t.key,
+    name: ready.name,
+    entities: t.entities,
+    status: TemplateInspectionStatus.ok,
+    profile: TemplateProfile.partial,
+    compatibility: TemplateCompatibility.supported,
+    fields: fields,
+    outline: const TemplateOutline(
+      compatibility: TemplateCompatibility.supported,
+      groups: [TemplateGroup.pricingCredits],
+    ),
+  );
 }

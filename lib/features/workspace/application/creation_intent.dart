@@ -68,6 +68,7 @@ class CreationIntent {
     required this.shape,
     required this.templateId,
     this.start = const BusinessStartDraft(),
+    this.language,
   });
 
   final String requestId;
@@ -82,6 +83,10 @@ class CreationIntent {
   /// kind was asked.
   final BusinessStartDraft start;
 
+  /// The language it was filled in; null in a draft of an earlier version. A repeated creation sends the one it was sent
+  /// with, whatever the app speaks by then.
+  final String? language;
+
   /// The one object the server is sent, with [start], what the draft comes to by the kinds read now.
   NewWorkspace toCreate(BusinessStart? start) => NewWorkspace(
         name: name,
@@ -92,7 +97,7 @@ class CreationIntent {
         environment: shape.environment,
         withTwin: shape.withTwin,
         templateId: templateId,
-        start: start,
+        start: start?.inLanguage(language),
       );
 
   /// Same material payload — the fields the server would create from.
@@ -105,7 +110,8 @@ class CreationIntent {
       timezone.trim() == other.timezone.trim() &&
       shape == other.shape &&
       templateId == other.templateId &&
-      start == other.start;
+      start == other.start &&
+      language == other.language;
 
   Map<String, Object?> toJson() => {
         'requestId': requestId,
@@ -116,6 +122,7 @@ class CreationIntent {
         'shape': shape.name,
         'templateId': templateId,
         'start': start.toJson(),
+        'language': ?language,
       };
 
   static CreationIntent? fromJson(Object? json) {
@@ -147,6 +154,7 @@ class CreationIntent {
       shape: shape,
       templateId: template as String?,
       start: BusinessStartDraft.fromJson(JsonReader.orEmpty(json).raw('start')),
+      language: JsonReader.orEmpty(json).textOrAbsent('language'),
     );
   }
 }

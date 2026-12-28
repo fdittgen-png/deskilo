@@ -1,0 +1,22 @@
+{
+  "templateHoldsClasses": "{count, plural, one{{count} lezione} other{{count} lezioni}}",
+  "templateHoldsCourses": "{count, plural, one{{count} corso} other{{count} corsi}}",
+  "templateHoldsAppointments": "{count, plural, one{{count} appuntamento} other{{count} appuntamenti}}",
+  "templateHoldsServices": "{count, plural, one{{count} servizio} other{{count} servizi}}",
+  "templateHoldsArticles": "{count, plural, one{{count} articolo} other{{count} articoli}}",
+  "templateHoldsPasses": "{count, plural, one{{count} carnet} other{{count} carnet}}",
+  "localSlotPricesToSet": "I suoi prezzi: {names}",
+  "localSlotWhoTreats": "Chi segue gli appuntamenti: {names}",
+  "templateDetailEmpty": "Questa configurazione non ha impostazioni da mostrare.",
+  "onboardingShowAllStarts": "{count, plural, one{Mostra tutto ({count})} other{Mostra tutto ({count})}}",
+  "onboardingStartBlank": "Inizia da vuoto",
+  "onboardingStartBlankDesc": "Inserisce tutto lei, ora o più tardi.",
+  "onboardingStepStart": "Da dove parte",
+  "librarySaveAction": "Crea un modello",
+  "configurationBringsPlaces": "{count, plural, one{{count} posto} other{{count} posti}}",
+  "configurationBringsDays": "da {from} a {to}",
+  "configurationBringsHolidays": "{count, plural, one{Giorni festivi del suo Paese, per {count} anno} other{Giorni festivi del suo Paese, per {count} anni}}",
+  "configurationBringsFunctions": "{count, plural, one{Si aggiunge {count} funzionalità} other{Si aggiungono {count} funzionalità}}",
+  "configurationBringsOwnPrices": "I prezzi li stabilisce lei.",
+  "configurationBringsSettings": "{count, plural, one{{count} impostazione} other{{count} impostazioni}}"
+}

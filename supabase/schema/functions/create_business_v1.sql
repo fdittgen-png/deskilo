@@ -31,6 +31,8 @@ begin
     return jsonb_build_object('workspace_id', v_request.created_workspace_id, 'replayed', true, 'left_off', to_jsonb(v_request.left_off));
   end if;
 
+  -- the words of the configuration it starts from: in the language the creation was filled in
+  perform set_config('deskilo.creation_language', coalesce(p_kind ->> 'language', ''), true);
   v_id := public.create_workspace_once(p_client_request_id, p_name, p_country_code, p_currency_code, p_timezone,
     coalesce(p_environment, 'dev'), coalesce(p_with_twin, false), p_flags, p_template_id);
 
