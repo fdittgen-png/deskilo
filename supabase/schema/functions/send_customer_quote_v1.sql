@@ -39,8 +39,6 @@ begin
   v_dry := public.customer_quote_dry_run(p_workspace_id, v_actor, v_q.subject_member_id,
                                          v_rev.lines, v_rev.issued_on,
                                          public.document_goods_abroad(p_workspace_id, v_q.subject_member_id, v_rev.header, v_rev.lines, v_q.id, null));
-  v_dry := public.goods_abroad_joined(v_dry, public.document_goods_abroad(p_workspace_id, v_q.subject_member_id,
-                                                                              v_rev.header, v_rev.lines, v_q.id, null));
   if jsonb_array_length(v_dry -> 'missing') > 0 then
     raise exception 'the quote is not complete' using errcode = 'DKQ06',
       detail = array_to_string(array(select jsonb_array_elements_text(v_dry -> 'missing')), ',');

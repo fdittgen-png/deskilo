@@ -98,9 +98,11 @@ begin
   end if;
   v_buyer := v_buyer - 'country_missing';
   v_away := public.eu_country_code(v_buyer_country) <> public.eu_country_code(v_seller_country);
-  -- a dry run is told the ways of its document, and whoever asked for it says what is missing
+  -- a dry run is told the ways of its document, and says itself what is missing
   if v_apart like '{%' then
     v_abroad := v_apart::jsonb;
+    -- a rule that was agreed holds although the customer moved to the seller's country since
+    v_away := v_away or exists (select 1 from jsonb_array_elements(v_abroad -> 'lines') l where l ->> 'answer' in ('free_union', 'free_export'));
   elsif v_apart <> '1' then
     v_abroad := public.invoice_goods_abroad(p_draft);
     v_missing := v_missing || array(select m from unnest(public.goods_abroad_missing(v_abroad)) m where m not like '%\_goods\_cross\_border');

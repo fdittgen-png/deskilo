@@ -58,17 +58,26 @@ language sql immutable set search_path = public as $fn$
 $fn$;
 revoke execute on function public.goods_union_last_day(text, date) from public, anon, authenticated;
 
--- Whether nothing read so far says how goods to or from the place are treated: a part of a member state outside its VAT, or a
--- place outside a member state that counts as inside. An address there may carry the code of the state, so its postal code counts.
-create function public.goods_place_open(p_country text, p_postal text) returns boolean
+-- What the postal code [p_postal] says about a place in [p_country]: 'open' where nothing read so far says how goods to or from it
+-- are treated (a part of a member state outside its VAT, or a place outside a member state that counts as inside), 'asked' where
+-- the country has such places and the code is missing or is none of that country, and 'settled' everywhere else. People write codes
+-- with blanks, dashes and the country in front, so only letters and digits count, and the country's own sign is taken off.
+create function public.goods_place_state(p_country text, p_postal text) returns text
 language sql immutable set search_path = public as $fn$
-  select c in ('MC', 'XI', 'GP', 'MQ', 'GF', 'RE', 'YT', 'BL', 'MF', 'PM', 'WF', 'PF', 'NC', 'TF', 'AX', 'IC', 'EA')
-      or (c = 'FR' and p ~ '^9[78]') or (c in ('GB', 'UK') and p ~ '^BT') or (c = 'ES' and p ~ '^(35|38|51|52)')
-      or (c = 'IT' and p in ('23041', '22061')) or (c = 'DE' and p in ('27498', '78266')) or (c = 'FI' and p ~ '^22')
-      or (c in ('GR', 'EL') and p = '63086')
-    from (select upper(btrim(coalesce(p_country, ''))) c, upper(regexp_replace(coalesce(p_postal, ''), '\s', '', 'g')) p) x;
+  select case
+      when c in ('MC', 'XI', 'GP', 'MQ', 'GF', 'RE', 'YT', 'BL', 'MF', 'PM', 'WF', 'PF', 'NC', 'TF', 'AX', 'IC', 'EA') then 'open'
+      -- a British code can begin like a country's sign (DE1, E1), so only its own signs are taken off
+      when c in ('GB', 'UK') then case when p ~ '^(GB|UK)?BT' then 'open'
+        when p ~ '^(GB|UK)?[A-Z]{1,2}[0-9][A-Z0-9]?[0-9][A-Z]{2}$' then 'settled' else 'asked' end
+      when s.sign is null then 'settled'
+      when p !~ ('^(' || s.sign || ')?[0-9]{5}$') then 'asked'
+      when right(p, 5) ~ s.places then 'open' else 'settled' end
+    from (select upper(btrim(coalesce(p_country, ''))) c, upper(regexp_replace(coalesce(p_postal, ''), '[^A-Za-z0-9]', '', 'g')) p) x
+    left join (values ('FR', 'FR|F', '^9[78]'), ('ES', 'ES|E', '^(35|38|51|52)'), ('IT', 'IT|I', '^(23041|22061)$'),
+                      ('DE', 'DE|D', '^(27498|78266)$'), ('FI', 'FI|AX', '^22'), ('GR', 'GR|EL', '^63086$'), ('EL', 'GR|EL', '^63086$'))
+              s (country, sign, places) on s.country = x.c;
 $fn$;
-revoke execute on function public.goods_place_open(text, text) from public, anon, authenticated;
+revoke execute on function public.goods_place_state(text, text) from public, anon, authenticated;
 
 -- ── who sends the goods ─────────────────────────────────────────────────────────────────────────────────────────────────
 -- The header [p_header] of a quote or an order with the way of its goods checked: who sends them, and for goods the customer
@@ -154,10 +163,13 @@ declare
 begin
   if p_to = '' or public.country_known(p_to, 'postal') is not true then return array['delivery_country']; end if;
   if coalesce((p_sale ->> 'deposit')::boolean, false) then return array['deposit']; end if;
-  if public.goods_place_open(p_from, p_sale ->> 'from_postal') or public.goods_place_open(p_to, p_sale ->> 'to_postal') then
+  if 'open' in (public.goods_place_state(p_from, p_sale ->> 'from_postal'), public.goods_place_state(p_to, p_sale ->> 'to_postal')) then
     return array['territory'];
   end if;
   if p_sale ->> 'sender' is null then v_missing := array['sender']; end if;
+  -- a place that may lie outside the VAT of its country is neither taken for a usual one nor refused: its code is asked for
+  if public.goods_place_state(p_from, p_sale ->> 'from_postal') = 'asked' then v_missing := v_missing || 'from_postal_code'::text; end if;
+  if public.goods_place_state(p_to, p_sale ->> 'to_postal') = 'asked' then v_missing := v_missing || 'postal_code'::text; end if;
   if not v_union then
     return case when p_sale ->> 'sender' in ('customer', 'carrier_customer') then array['sender_customer'] else v_missing end;
   end if;
@@ -328,9 +340,11 @@ begin$o$, $n$  v_said jsonb;
 begin$n$],
   array[$o$  if coalesce(current_setting('deskilo.goods_abroad_apart', true), '') <> '1' then$o$,
         $n$  v_away := public.eu_country_code(v_buyer_country) <> public.eu_country_code(v_seller_country);
-  -- a dry run is told the ways of its document, and whoever asked for it says what is missing
+  -- a dry run is told the ways of its document, and says itself what is missing
   if v_apart like '{%' then
     v_abroad := v_apart::jsonb;
+    -- a rule that was agreed holds although the customer moved to the seller's country since
+    v_away := v_away or exists (select 1 from jsonb_array_elements(v_abroad -> 'lines') l where l ->> 'answer' in ('free_union', 'free_export'));
   elsif v_apart <> '1' then$n$],
   array[$o$    v_supply := coalesce(v_in ->> 'supply', '');
     v_pct := 0;$o$,
@@ -394,10 +408,33 @@ begin$n$],
         $n$l ->> 'vat_category' in ('G', 'E')
                        and not public.invoice_line_vat_settled(l))$n$]]);
 
+-- The answer [p_answer] for the goods of an order with the VAT rule that its confirmation froze in [p_frozen]: a line that is
+-- frozen there keeps its rule, whatever the customer, its number or the ways say today, because what was agreed has a price. A
+-- line that is not there keeps the answer of today with all that it lacks.
+create function public.goods_rule_kept(p_answer jsonb, p_frozen jsonb) returns jsonb
+language sql immutable set search_path = public as $fn$
+  select case when p_answer is null then null else p_answer || jsonb_build_object('lines', (
+      select jsonb_agg(case when k.line is null then a.l else (a.l - 'missing') || jsonb_strip_nulls(jsonb_build_object(
+               'answer', case k.mark ->> 'kind' when 'union' then 'free_union' when 'export' then 'free_export' else 'ok' end,
+               'to', k.mark ->> 'to')) end order by a.i)
+        from jsonb_array_elements(p_answer -> 'lines') with ordinality a (l, i)
+        -- the frozen lines stand in the order of the lines they were worked out from
+        left join lateral (select f.line, f.line #> '{commercial,tax_facts,free_of_vat}' mark
+                             from jsonb_array_elements(p_frozen -> 'lines_input') with ordinality n (e, i)
+                            cross join lateral (select p_frozen -> 'lines' -> (n.i::integer - 1) line) f
+                            where n.e ->> 'line_id' = a.l ->> 'line_id' and f.line is not null limit 1) k on true))
+    || coalesce((select jsonb_build_object('sale', coalesce(p_answer -> 'sale', '{}'::jsonb)
+                                                   || jsonb_build_object('sender', f #> '{commercial,tax_facts,free_of_vat,sender}'))
+                   from jsonb_array_elements(p_frozen -> 'lines') f
+                  where f #> '{commercial,tax_facts,free_of_vat,sender}' is not null limit 1), '{}'::jsonb) end;
+$fn$;
+revoke execute on function public.goods_rule_kept(jsonb, jsonb) from public, anon, authenticated;
+
 -- ── a dry run knows the ways of its document ────────────────────────────────────────────────────────────────────────────
 drop function public.customer_quote_dry_run(uuid, public.members, uuid, jsonb, date);
 -- What the lines [p_lines] of a document come to on the day [p_on], worked out by the issuer and rolled back. [p_abroad] is the
--- answer for its goods, so that goods sent abroad count without VAT; whoever hands it in says what it lacks.
+-- answer for its goods, so that goods sent abroad count without VAT; what it lacks stands under 'missing', so that no caller can
+-- drop it. Without an answer the goods count as those of an invoice that knows no way: only the customer is asked about.
 create function public.customer_quote_dry_run(p_workspace uuid, p_actor public.members, p_subject uuid, p_lines jsonb, p_on date,
                                               p_abroad jsonb default null) returns jsonb
 language plpgsql security definer set search_path = public as $fn$
@@ -406,6 +443,7 @@ declare
   v_id uuid;
   v_inv public.invoices;
   v_detail text;
+  v_abroad jsonb := coalesce(p_abroad, public.document_goods_abroad(p_workspace, p_subject, null, p_lines, null, null));
 begin
   v_draft := jsonb_populate_record(null::public.standalone_invoice_drafts, jsonb_build_object(
     'id', gen_random_uuid(), 'workspace_id', p_workspace, 'subject_member_id', p_subject,
@@ -413,7 +451,7 @@ begin
     'due_on', greatest(p_on, public.workspace_today(p_workspace)) + 30, 'buyer_reference', '', 'purchase_order', '',
     'lines', p_lines));
   begin
-    perform set_config('deskilo.goods_abroad_apart', coalesce((p_abroad - 'said' - 'term')::text, '1'), true);
+    perform set_config('deskilo.goods_abroad_apart', coalesce((v_abroad - 'said' - 'term')::text, '1'), true);
     v_id := public.standalone_invoice_issue_core(p_workspace, p_actor, v_draft);
     select * into v_inv from public.invoices where id = v_id;
     raise exception using message = 'dry run', errcode = 'DKI02', detail = jsonb_build_object(
@@ -422,10 +460,10 @@ begin
   exception
     when sqlstate 'DKI01' then
       get stacked diagnostics v_detail = pg_exception_detail;
-      return jsonb_build_object('missing', to_jsonb(string_to_array(v_detail, ',')), 'result', null);
+      return public.goods_abroad_joined(jsonb_build_object('missing', to_jsonb(string_to_array(v_detail, ',')), 'result', null), v_abroad);
     when sqlstate 'DKI02' then
       get stacked diagnostics v_detail = pg_exception_detail;
-      return jsonb_build_object('missing', '[]'::jsonb, 'result', v_detail::jsonb);
+      return public.goods_abroad_joined(jsonb_build_object('missing', '[]'::jsonb, 'result', v_detail::jsonb), v_abroad);
   end;
 end
 $fn$;
@@ -434,16 +472,35 @@ revoke execute on function public.customer_quote_dry_run(uuid, public.members, u
 select pg_temp.patch('public.confirm_customer_order_v1(uuid,uuid,integer,integer)', array[array[
   $o$                                         v_rev.lines, v_rev.ordered_on);$o$,
   $n$                                         v_rev.lines, v_rev.ordered_on,
-                                         public.document_goods_abroad(p_workspace_id, v_o.subject_member_id, v_rev.header, v_rev.lines, null, v_o.id));$n$]]);
+                                         -- a return takes the VAT rule of the order it returns
+                                         case when v_o.order_type = 'return' then public.goods_rule_kept(v_abroad, (
+                                                select r.frozen from public.customer_order_revisions r
+                                                 where r.order_id = v_o.returns_order_id and r.status = 'confirmed' and r.superseded_at is null))
+                                              else v_abroad end);$n$], array[
+  $o$  if v_o.order_type <> 'return' then
+    v_dry := public.goods_abroad_joined(v_dry, public.document_goods_abroad(p_workspace_id, v_o.subject_member_id,
+                                                                                v_rev.header, v_rev.lines, null, v_o.id));
+  end if;
+$o$, $n$$n$], array[
+  $o$  v_dry := public.customer_quote_dry_run($o$,
+  $n$  v_abroad := public.document_goods_abroad(p_workspace_id, v_o.subject_member_id, v_rev.header, v_rev.lines, null, v_o.id);
+  v_dry := public.customer_quote_dry_run($n$], array[
+  $o$  v_frozen jsonb;$o$, $n$  v_frozen jsonb;
+  v_abroad jsonb; -- the answer of today for the goods$n$]]);
 select pg_temp.patch('public.send_customer_quote_v1(uuid,uuid,integer,integer)', array[array[
   $o$                                         v_rev.lines, v_rev.issued_on);$o$,
   $n$                                         v_rev.lines, v_rev.issued_on,
-                                         public.document_goods_abroad(p_workspace_id, v_q.subject_member_id, v_rev.header, v_rev.lines, v_q.id, null));$n$]]);
+                                         public.document_goods_abroad(p_workspace_id, v_q.subject_member_id, v_rev.header, v_rev.lines, v_q.id, null));$n$], array[
+  $o$  v_dry := public.goods_abroad_joined(v_dry, public.document_goods_abroad(p_workspace_id, v_q.subject_member_id,
+                                                                              v_rev.header, v_rev.lines, v_q.id, null));
+$o$, $n$$n$]]);
 select pg_temp.patch('public.customer_order_rest_worked(public.members,public.customer_orders,public.customer_order_revisions)', array[array[
   $o$v_lines, p_rev.ordered_on);
   if$o$,
   $n$v_lines, p_rev.ordered_on,
-    public.document_goods_abroad(p_order.workspace_id, p_order.subject_member_id, p_rev.header, v_lines, null, p_order.id));
+    -- what was delivered keeps the VAT rule the order was confirmed with; an invoice asks about the customer again
+    public.goods_rule_kept(public.document_goods_abroad(p_order.workspace_id, p_order.subject_member_id, p_rev.header, v_lines, null, p_order.id),
+                           p_rev.frozen));
   if$n$]]);
 
 -- ── the return ──────────────────────────────────────────────────────────────────────────────────────────────────────────

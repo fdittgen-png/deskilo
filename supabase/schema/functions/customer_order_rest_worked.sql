@@ -21,7 +21,9 @@ begin
                                            public.customer_order_revision_currency(p_rev), p_rev.ordered_on);
   -- the total of what was delivered, worked out as a confirmation does; the prices are the order's own
   v_dry := public.customer_quote_dry_run(p_order.workspace_id, p_actor, p_order.subject_member_id, v_lines, p_rev.ordered_on,
-    public.document_goods_abroad(p_order.workspace_id, p_order.subject_member_id, p_rev.header, v_lines, null, p_order.id));
+    -- what was delivered keeps the VAT rule the order was confirmed with; an invoice asks about the customer again
+    public.goods_rule_kept(public.document_goods_abroad(p_order.workspace_id, p_order.subject_member_id, p_rev.header, v_lines, null, p_order.id),
+                           p_rev.frozen));
   if jsonb_array_length(v_dry -> 'missing') > 0 then
     raise exception 'the order is not complete' using errcode = 'DKQ06',
       detail = array_to_string(array(select jsonb_array_elements_text(v_dry -> 'missing')), ',');

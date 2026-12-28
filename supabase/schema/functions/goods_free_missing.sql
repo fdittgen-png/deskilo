@@ -13,10 +13,13 @@ declare
 begin
   if p_to = '' or public.country_known(p_to, 'postal') is not true then return array['delivery_country']; end if;
   if coalesce((p_sale ->> 'deposit')::boolean, false) then return array['deposit']; end if;
-  if public.goods_place_open(p_from, p_sale ->> 'from_postal') or public.goods_place_open(p_to, p_sale ->> 'to_postal') then
+  if 'open' in (public.goods_place_state(p_from, p_sale ->> 'from_postal'), public.goods_place_state(p_to, p_sale ->> 'to_postal')) then
     return array['territory'];
   end if;
   if p_sale ->> 'sender' is null then v_missing := array['sender']; end if;
+  -- a place that may lie outside the VAT of its country is neither taken for a usual one nor refused: its code is asked for
+  if public.goods_place_state(p_from, p_sale ->> 'from_postal') = 'asked' then v_missing := v_missing || 'from_postal_code'::text; end if;
+  if public.goods_place_state(p_to, p_sale ->> 'to_postal') = 'asked' then v_missing := v_missing || 'postal_code'::text; end if;
   if not v_union then
     return case when p_sale ->> 'sender' in ('customer', 'carrier_customer') then array['sender_customer'] else v_missing end;
   end if;

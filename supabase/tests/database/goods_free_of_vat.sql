@@ -3,7 +3,7 @@
 -- official text beside each, then an order to Germany and one to Switzerland from the page to the invoice, the return and the
 -- credit note. Rolled back.
 begin;
-select plan(61);
+select plan(81);
 
 create function pg_temp.u(n int) returns uuid language sql immutable as $$
   select ('00000000-0000-4000-8000-0000a1b4' || lpad(n::text, 4, '0'))::uuid;
@@ -129,13 +129,26 @@ insert into goods_free_case values
   (32, 'DE', 'FR', 'business', 'FR40303265045', 'valid', 'DE', 'FR', '97110', 'business', false, 'territory', 'nor for Guadeloupe, also under the code of France'),
   (33, 'ES', 'DE', 'business', 'DE123456789', 'valid', 'ES', 'DE', '10115', 'business', false, 'customer_abroad', 'a seller in Spain is refused as before'),
   (34, 'IT', 'US', 'business', '', 'none', 'IT', 'US', '10001', 'business', false, 'customer_abroad', 'and one in Italy'),
-  (35, 'FR', 'DE', 'business', 'DE123456789', 'valid', 'BE', 'DE', '10115', 'business', false, 'customer_abroad', 'goods that leave from another country than the seller''s (the same § 10: they leave France)');
+  (35, 'FR', 'DE', 'business', 'DE123456789', 'valid', 'BE', 'DE', '10115', 'business', false, 'customer_abroad', 'goods that leave from another country than the seller''s (the same § 10: they leave France)'),
+  (36, 'FR', 'FI', 'business', 'FI12345678', 'valid', 'FR', 'FI', 'AX-22100', 'business', false, 'territory', 'the Åland Islands, with their own prefix: no text was read for them'),
+  (37, 'FR', 'FI', 'business', 'FI12345678', 'valid', 'FR', 'FI', 'FI-22100', 'business', false, 'territory', 'and with that of Finland'),
+  (38, 'FR', 'DE', 'business', 'DE123456789', 'valid', 'FR', 'DE', 'D-78266', 'business', false, 'territory', 'Büsingen: no text was read for it'),
+  (39, 'DE', 'FR', 'business', 'FR40303265045', 'valid', 'DE', 'FR', 'FR-97110', 'business', false, 'territory', 'Guadeloupe with a prefix'),
+  (40, 'DE', 'FR', 'business', 'FR40303265045', 'valid', 'DE', 'FR', '97-110', 'business', false, 'territory', 'and with a dash inside'),
+  (41, 'DE', 'GB', 'business', '', 'none', 'DE', 'GB', 'gb-bt1 5gs', 'business', false, 'territory', 'Northern Ireland with a prefix'),
+  (42, 'DE', 'FR', 'business', 'FR40303265045', 'valid', 'DE', 'FR', '', 'business', false, 'postal_code', 'an address in France without a postal code may lie outside its VAT, so it is asked for'),
+  (43, 'FR', 'DE', 'business', 'DE123456789', 'valid', 'FR', 'DE', '', 'business', false, 'postal_code', 'and one in Germany'),
+  (44, 'FR', 'DE', 'business', 'DE123456789', 'valid', 'FR', 'DE', '1011', 'business', false, 'postal_code', 'so is a code without the shape of the country''s'),
+  (45, 'DE', 'FR', 'business', 'FR40303265045', 'valid', 'DE', 'FR', 'F-34120', 'business', false, 'free_union', 'a usual code of France, with its prefix'),
+  (46, 'FR', 'DE', 'business', 'DE123456789', 'valid', 'FR', 'DE', 'D 10115', 'business', false, 'free_union', 'and one of Germany'),
+  (47, 'FR', 'AT', 'business', 'ATU12345678', 'valid', 'FR', 'AT', '', 'business', false, 'free_union', 'a country without such places is not asked for a code');
 -- END GOODS FREE CASES
 -- the facts of a row, as goods_sale_facts gives them
 create function pg_temp.sale(c goods_free_case) returns jsonb language sql stable as $$
   select jsonb_build_object('union', public.goods_free_mention(c.seller, 'union', '2026-12-28') is not null,
     'export', public.goods_free_mention(c.seller, 'export', '2026-12-28') is not null, 'regime', 'vat_registered', 'capacity', c.capacity,
-    'vat_id', c.number, 'check', c.checked, 'sender', nullif(c.sender, ''), 'to_postal', c.postal, 'from_postal', '')
+    'vat_id', c.number, 'check', c.checked, 'sender', nullif(c.sender, ''), 'to_postal', c.postal,
+    'from_postal', case c.seller when 'FR' then '34120' when 'DE' then '10115' else '' end)
 $$;
 select is(public.goods_abroad_answer(c.customer, 'auto', c.seller, c.goes_from, c.goes_to, c.said, pg_temp.sale(c)), c.answer, c.label)
   from goods_free_case c order by c.no;
@@ -144,9 +157,12 @@ select is(public.goods_abroad_answer(c.customer, 'auto', c.seller, c.goes_from, 
 select is(public.goods_abroad_answer('DE', 'auto', 'FR', 'FR', 'DE', false, pg_temp.sale(c) || '{"regime": "exempt"}'), 'customer_abroad',
   'a seller that charges no VAT has none to leave out') from goods_free_case c where c.no = 3;
 select is(array_to_string(public.goods_free_missing('DE', 'FR', 'FR', 'DE', '{"capacity": "unknown", "check": "none"}'), ' '),
-  'sender buyer_capacity buyer_vat_id', 'every fact that is missing is named at once');
+  'sender from_postal_code postal_code buyer_capacity buyer_vat_id', 'every fact that is missing is named at once');
 select is(concat_ws(' ', public.goods_union_last_day('FR', '2026-12-05'), public.goods_union_last_day('DE', '2026-12-31'), public.goods_union_last_day('DE', '2027-01-31')),
   '2027-01-15 2027-01-31 2027-02-28', 'the last day: the 15th of the next month (BOI-TVA-DECLA-20-20-40, I.B), or within the next month (§ 18a (8) UStG)');
+
+select is(array_to_string(public.goods_free_missing('US', 'FR', 'FR', 'US', '{"sender": "business", "to_postal": "10001"}'), ' '), 'from_postal_code',
+  'the place the goods leave from is asked for its postal code too');
 
 -- ── from the order to the invoice ──
 create function pg_temp.party(p_company text, p_country text) returns jsonb language sql immutable as $$
@@ -257,6 +273,71 @@ select is((select concat_ws('|', i.lines #>> '{0,vat_category}', trim_scale((i.l
   'S|20|3600|customer', 'its invoice takes the home VAT and names the record');
 select is(pg_temp.stated(current_setting('i.late')::uuid), 'K 3000 ' || public.goods_union_last_day('FR', pg_temp.today() - 70),
   'where VAT falls due with the invoice the last day holds as well');
+
+-- ── closing the rest keeps the rule the order was confirmed with ──
+create function pg_temp.part_delivered(p_name text) returns void language plpgsql as $f$
+begin
+  perform set_config(p_name, pg_temp.order_of('c.de', pg_temp.sent('a.de', '{"sender": "business"}')), false);
+  if pg_temp.confirm(current_setting(p_name)) <> 'ok' then raise exception 'fixture: not confirmed'; end if;
+  perform pg_temp.must(1, format('select public.deliver_goods_v1(%L, ''order'', %L, %L::jsonb, %L)::text', pg_temp.u(101), current_setting(p_name),
+    (select jsonb_build_array(jsonb_build_object('line_id', r.lines #>> '{0,line_id}', 'quantity', '1')) from public.customer_order_revisions r
+      where r.order_id = current_setting(p_name)::uuid), gen_random_uuid()));
+end $f$;
+-- the total the preview says and the one the closing takes, with the VAT rule and the share of VAT the order holds then
+create function pg_temp.closed(p_name text) returns text language plpgsql as $f$
+declare
+  v_total text := pg_temp.run_as(1, format('select public.customer_order_rest_preview_v1(%L, %L, 1)::jsonb ->> ''total_after''', pg_temp.u(101), current_setting(p_name)));
+  v text;
+begin
+  if v_total like 'ERR %' then return v_total; end if;
+  v := pg_temp.run_as(1, format('select public.close_customer_order_rest_v1(%L, %L, 1, ''Sold out'', %L, %L)::text', pg_temp.u(101), current_setting(p_name),
+                                gen_random_uuid(), v_total));
+  if v not like '{%' then return v; end if;
+  return (select concat_ws(' ', v_total, r.frozen #>> '{totals,total_cents}', r.frozen #>> '{lines,0,vat_category}',
+                           r.frozen #>> '{lines,0,commercial,tax_facts,free_of_vat,sender}')
+            from public.customer_order_revisions r where r.order_id = current_setting(p_name)::uuid order by r.revision desc limit 1);
+end $f$;
+grant execute on all functions in schema pg_temp to authenticated, anon;
+update public.workspaces set feature_flags = feature_flags || '{"goodsDelivery": true}' where id = pg_temp.u(101);
+do $$ begin perform pg_temp.part_delivered('o.part'); perform pg_temp.part_delivered('o.gone'); perform pg_temp.part_delivered('o.lost'); perform pg_temp.part_delivered('o.moved'); end $$;
+select is(pg_temp.closed('o.part'), '1000 1000 K business', 'an order free of VAT is closed after a part delivery, and the preview says the same total');
+do $$ begin perform pg_temp.checked('c.de', 'invalid', 0); end $$;
+select is(pg_temp.closed('o.gone'), '1000 1000 K business', 'a number that is invalid by then changes neither the total nor the closing');
+select set_config('c.kept', (select identity::text from public.managed_identities where member_id = current_setting('c.de')::uuid), false);
+set local session_replication_role = replica;
+update public.managed_identities set identity = identity || '{"country_code": "FR", "postal_code": "34120"}' where member_id = current_setting('c.de')::uuid;
+set local session_replication_role = origin;
+select is(pg_temp.closed('o.moved'), '1000 1000 K business', 'nor does a customer that moved to the seller''s country');
+set local session_replication_role = replica;
+update public.managed_identities set identity = current_setting('c.kept')::jsonb where member_id = current_setting('c.de')::uuid;
+set local session_replication_role = origin;
+-- a line the confirmed order does not hold has no rule to read
+set local session_replication_role = replica;
+update public.customer_order_revisions set frozen = jsonb_set(frozen, '{lines}', '[]') where order_id = current_setting('o.lost')::uuid;
+set local session_replication_role = origin;
+select is(pg_temp.closed('o.lost'), 'ERR DKQ06 line_1_goods_vat_id_invalid', 'where the rule cannot be read, what is missing is named');
+select is((public.customer_quote_dry_run(pg_temp.u(101), (select m from public.members m where m.id = pg_temp.u(201)), current_setting('c.de')::uuid,
+    r.lines, pg_temp.today(), public.document_goods_abroad(pg_temp.u(101), current_setting('c.de')::uuid, r.header, r.lines, null, r.order_id))) -> 'missing',
+  '["line_1_goods_vat_id_invalid"]'::jsonb, 'a dry run names what the answer lacks by itself, so that no caller can drop it')
+  from public.customer_order_revisions r where r.order_id = current_setting('o.lost')::uuid;
+-- a return takes the rule of the order it returns, and there is none without one
+create function pg_temp.returned(p_name text, p_source text) returns text language plpgsql as $f$
+declare v text;
+begin
+  v := pg_temp.run_as(1, format('select public.save_customer_order_draft_v1(%L, null, null, %L, null, null, '''', '''', %L::jsonb, %L::jsonb)::text',
+    pg_temp.u(101), current_setting('c.de'),
+    (select jsonb_build_array(r.lines -> 0 || '{"quantity": "1"}') from public.customer_order_revisions r where r.order_id = current_setting('o.gone')::uuid
+      order by r.revision desc limit 1),
+    pg_temp.sent('a.de', '{"sender": "business"}') || jsonb_strip_nulls(jsonb_build_object('order_type', 'return', 'returns_order_id', p_source))));
+  if v not like '{%' then return v; end if;
+  perform set_config(p_name, v::jsonb ->> 'order_id', false);
+  v := pg_temp.confirm(current_setting(p_name));
+  -- read after it: one statement would still see the draft
+  return concat_ws(' ', v, (select r.frozen #>> '{lines,0,vat_category}' from public.customer_order_revisions r
+    where r.order_id = current_setting(p_name)::uuid));
+end $f$;
+select is(pg_temp.returned('o.back', current_setting('o.gone')), 'ok K', 'a return takes the VAT rule of the order it returns, whatever the number is today');
+select is(pg_temp.returned('o.stray', null), 'ERR DKQ06 returns_order_id', 'one of no order is refused, so a return always has a rule to take');
 
 -- ── the credit note ──
 do $$ begin

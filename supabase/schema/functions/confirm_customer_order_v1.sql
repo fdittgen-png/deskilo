@@ -12,6 +12,7 @@ declare
   v_rev public.customer_order_revisions;
   v_dry jsonb;
   v_frozen jsonb;
+  v_abroad jsonb; -- the answer of today for the goods
   v_currency text;
 begin
   v_actor := public.customer_order_actor(p_workspace_id);
@@ -40,13 +41,14 @@ begin
   perform public.document_prices_current(p_workspace_id, v_o.subject_member_id, v_rev.lines, v_rev.ordered_on,
                                          v_rev.header ->> 'currency', v_o.returns_order_id::text, v_o.id,
                                          (v_rev.header ->> 'discount_percent')::numeric);
+  v_abroad := public.document_goods_abroad(p_workspace_id, v_o.subject_member_id, v_rev.header, v_rev.lines, null, v_o.id);
   v_dry := public.customer_quote_dry_run(p_workspace_id, v_actor, v_o.subject_member_id,
                                          v_rev.lines, v_rev.ordered_on,
-                                         public.document_goods_abroad(p_workspace_id, v_o.subject_member_id, v_rev.header, v_rev.lines, null, v_o.id));
-  if v_o.order_type <> 'return' then
-    v_dry := public.goods_abroad_joined(v_dry, public.document_goods_abroad(p_workspace_id, v_o.subject_member_id,
-                                                                                v_rev.header, v_rev.lines, null, v_o.id));
-  end if;
+                                         -- a return takes the VAT rule of the order it returns
+                                         case when v_o.order_type = 'return' then public.goods_rule_kept(v_abroad, (
+                                                select r.frozen from public.customer_order_revisions r
+                                                 where r.order_id = v_o.returns_order_id and r.status = 'confirmed' and r.superseded_at is null))
+                                              else v_abroad end);
   if jsonb_array_length(v_dry -> 'missing') > 0 then
     raise exception 'the order is not complete' using errcode = 'DKQ06',
       detail = array_to_string(array(select jsonb_array_elements_text(v_dry -> 'missing')), ',');
