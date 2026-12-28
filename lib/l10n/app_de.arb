@@ -23977,6 +23977,7 @@
   "purchaseGoodsAgainOpenLine": "Abgelehnt und noch einmal erwartet: {quantity} {item}",
   "purchaseGoodsAgainQuestion": "Was geschieht mit der abgelehnten Ware?",
   "purchaseGoodsAgainStop": "Sie kommt nicht mehr",
+  "purchaseGoodsAgainStopConfirm": "Abschließen",
   "purchaseGoodsAgainStopText": "{quantity} {item} sind dann in der Bestellung nicht mehr offen. Wurde die Ware berechnet, schuldet Ihnen der Lieferant eine Gutschrift.",
   "purchaseGoodsAgainStopTitle": "Kommt diese Ware nicht mehr?",
   "purchaseGoodsAgainYes": "Der Lieferant liefert sie noch einmal",

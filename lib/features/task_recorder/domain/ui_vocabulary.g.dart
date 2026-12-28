@@ -21377,6 +21377,7 @@ const Set<String> uiLabelKeys = {
   'purchaseGoodsAgainOpen',
   'purchaseGoodsAgainQuestion',
   'purchaseGoodsAgainStop',
+  'purchaseGoodsAgainStopConfirm',
   'purchaseGoodsAgainStopTitle',
   'purchaseGoodsAgainYes',
   'purchaseGoodsAgainYesHint',

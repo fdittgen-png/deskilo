@@ -47847,6 +47847,9 @@ class AppLocalizationsIt extends AppLocalizations {
   String get purchaseGoodsAgainStop => 'Non arriva più';
 
   @override
+  String get purchaseGoodsAgainStopConfirm => 'Chiudi la questione';
+
+  @override
   String purchaseGoodsAgainStopText(String quantity, String item) {
     return '$quantity di $item non sono più aperti nell\'ordine. Se sono stati fatturati, il fornitore Le deve una nota di credito.';
   }

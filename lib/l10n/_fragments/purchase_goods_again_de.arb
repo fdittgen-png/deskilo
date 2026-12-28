@@ -12,5 +12,6 @@
   "purchaseGoodsAgainOpenLine": "Abgelehnt und noch einmal erwartet: {quantity} {item}",
   "purchaseGoodsAgainStopTitle": "Kommt diese Ware nicht mehr?",
   "purchaseGoodsAgainStopText": "{quantity} {item} sind dann in der Bestellung nicht mehr offen. Wurde die Ware berechnet, schuldet Ihnen der Lieferant eine Gutschrift.",
+  "purchaseGoodsAgainStopConfirm": "Abschließen",
   "purchaseGoodsAgainCame": "An ihrer Stelle ist schon andere Ware angekommen. Das lässt sich nicht mehr zurücknehmen."
 }

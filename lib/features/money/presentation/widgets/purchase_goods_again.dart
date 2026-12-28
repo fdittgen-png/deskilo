@@ -9,6 +9,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/help/help_anchors_money.dart';
+import '../../../../core/help/help_dot.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/ids/request_id.dart';
 import '../../../../core/l10n/context_l10n.dart';
@@ -17,7 +18,7 @@ import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/guarded.dart';
 import '../../../../core/trace/order_rest_refusal.dart';
 import '../../../../core/ui/form_choice_controls.dart';
-import '../../../../core/ui/help_row.dart';
+import '../../../../core/ui/form_kit.dart' show FormErrorsScope;
 import '../../../../core/ui/open_modal.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../application/purchase_goods_again.dart';
@@ -82,16 +83,19 @@ class PurchaseGoodsAgainQuestion extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        HelpRow(
-          title: l10n.purchaseGoodsAgainQuestion,
-          topic: l10n.purchaseGoodsAgainQuestion,
+        HelpDotTitle(
+          l10n.purchaseGoodsAgainQuestion,
+          l10n.purchaseGoodsAgainQuestion,
           anchor: MoneyHelpAnchor.moneyPurchasesDelivery,
-          contentPadding: EdgeInsets.zero,
+          style: Theme.of(context).textTheme.titleSmall,
         ),
         AppRadioRows<bool?>(
           key: ValueKey('purchase-order-receive-again-$lineNo'),
           selected: answer,
-          onSelected: onAnswer,
+          onSelected: (chosen) {
+            FormErrorsScope.maybeOf(context)?.onEdit('again-$lineNo');
+            onAnswer(chosen);
+          },
           rows: [
             AppRadioRow(
               value: true,
@@ -249,7 +253,7 @@ class StopGoodsAgainDialog extends StatelessWidget {
         FilledButton(
           key: const ValueKey('purchase-order-again-stop-confirm'),
           onPressed: () => Navigator.of(context).pop(true),
-          child: Text(l10n.purchaseGoodsAgainStop),
+          child: Text(l10n.purchaseGoodsAgainStopConfirm),
         ),
       ],
     );

@@ -47451,6 +47451,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get purchaseGoodsAgainStop => 'They do not come any more';
 
   @override
+  String get purchaseGoodsAgainStopConfirm => 'Close the matter';
+
+  @override
   String purchaseGoodsAgainStopText(String quantity, String item) {
     return '$quantity of $item are then no longer open on the order. If they were billed, the supplier owes you a credit note.';
   }

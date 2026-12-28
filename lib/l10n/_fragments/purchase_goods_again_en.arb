@@ -89,6 +89,10 @@
       }
     }
   },
+  "purchaseGoodsAgainStopConfirm": "Close the matter",
+  "@purchaseGoodsAgainStopConfirm": {
+    "description": "Button that closes the rejected goods, beside Cancel on one line of a phone: keep it short."
+  },
   "purchaseGoodsAgainCame": "Others already arrived in their place, so this can no longer be taken back.",
   "@purchaseGoodsAgainCame": {
     "description": "Refusal: the goods sent in place of the rejected ones already arrived."

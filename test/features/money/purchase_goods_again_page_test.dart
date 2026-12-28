@@ -2,22 +2,28 @@
 //
 // Refused goods on the page of a purchase order: the delivery asks whether the supplier sends others, a linked supplier says it
 // itself, the answer is changed later, and the credit note is offered for goods that do not come again only.
+import 'package:deskilo/app/theme.dart';
 import 'package:deskilo/core/demo/data/purchase_order_repository.dart';
 import 'package:deskilo/core/time/clock.dart';
 import 'package:deskilo/features/money/domain/counterpart.dart';
 import 'package:deskilo/features/money/domain/purchase_order.dart';
 import 'package:deskilo/features/money/domain/purchase_order_receipt.dart';
 import 'package:deskilo/features/money/presentation/widgets/purchase_goods_again.dart';
+import 'package:deskilo/features/money/presentation/widgets/purchase_order_lines.dart';
 import 'package:deskilo/features/money/presentation/widgets/purchase_order_receipt_actions.dart';
 import 'package:deskilo/features/money/providers/counterpart_providers.dart';
 import 'package:deskilo/features/money/providers/purchase_order_providers.dart';
 import 'package:deskilo/l10n/app_localizations.dart';
+import 'package:deskilo/l10n/app_localizations_de.dart';
 import 'package:deskilo/l10n/app_localizations_en.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show ExactQuantity;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import '../../helpers/mock_providers.dart';
+import '../../helpers/pump_app.dart';
+import '../../ux/experience_guards.dart' show loadRealFonts;
 import 'purchase_bill_form_kit.dart';
 import 'supplier_credit_note_kit.dart';
 
@@ -113,6 +119,7 @@ void main() {
     expect(repo.sent, isEmpty, reason: 'nothing is chosen in advance, and nothing goes off without an answer');
     expect(find.text(_en.purchaseGoodsAgainMissing), findsOneWidget);
     await _tap(tester, 'purchase-order-receive-again-yes-1');
+    expect(find.text(_en.purchaseGoodsAgainMissing), findsNothing, reason: 'it is answered');
     await _tap(tester, 'purchase-order-receive-confirm');
     expect(repo.sent.single.toLines(), [
       {'line_no': 1, 'quantity': '5', 'rejected_quantity': '3', 'rejection_reason': 'Scratched', 'again': true},
@@ -141,6 +148,49 @@ void main() {
     await _tap(tester, 'purchase-order-again-stop-1');
     await _tap(tester, 'purchase-order-again-stop-confirm');
     expect((repo.orders.single.state, repo.orders.single.lines.single.replacedQuantity.text), (PurchaseOrderState.received, '0'));
+  });
+
+  testWidgets('on a phone the two answers of the question stand on one line, in German too', (tester) async {
+    await loadRealFonts();
+    await pumpApp(
+      tester,
+      const StopGoodsAgainDialog(quantity: '3 Stück', item: 'Schreibtisch'),
+      size: const Size(390, 844),
+      locale: const Locale('de'),
+      theme: DeskiloTheme.light(),
+    );
+    expect(find.text(AppLocalizationsDe().purchaseGoodsAgainStopConfirm), findsOneWidget);
+    expect(
+      tester.getCenter(_key('purchase-order-again-stop-confirm')).dy,
+      tester.getCenter(_key('purchase-order-again-stop-keep')).dy,
+    );
+  });
+
+  testWidgets('on a phone what was refused stands under the figures above it, with how much comes again below', (tester) async {
+    await pumpApp(
+      tester,
+      Scaffold(body: PurchaseOrderLines(order: _order('partly_received', accepted: 5, refused: 3, again: 3))),
+      size: const Size(390, 844),
+      overrides: standardTestOverrides(),
+    );
+    final refused = tester.getTopLeft(find.text('3'));
+    expect(refused.dx, tester.getTopLeft(find.text('5')).dx);
+    expect(tester.getTopLeft(_key('purchase-order-again-1')).dx, refused.dx);
+  });
+
+  testWidgets('with large text the two quantities stand one under the other, each with its whole name', (tester) async {
+    await loadRealFonts();
+    // the longer names of the two
+    tester.platformDispatcher.localesTestValue = const [Locale('de')];
+    addTearDown(tester.platformDispatcher.clearLocalesTestValue);
+    await _pump(tester, _order('sent'));
+    await _refuseThree(tester);
+    double top(String field) => tester.getTopLeft(_key('purchase-order-receive-$field-1')).dy;
+    expect(top('rejected'), top('line'), reason: 'side by side at the usual size');
+    tester.platformDispatcher.textScaleFactorTestValue = 1.6;
+    addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+    await tester.pumpAndSettle();
+    expect(top('rejected'), greaterThan(top('line')));
   });
 
   testWidgets('what the server refuses is said in words', (tester) async {

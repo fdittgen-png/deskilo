@@ -35,6 +35,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../helpers/screens/purchase_orders_app.dart';
+import '../../ux/experience_guards.dart' show loadRealFonts;
 
 final _en = AppLocalizationsEn();
 final _today = DateTime(2026, 11, 4);
@@ -177,6 +178,7 @@ void main() {
 
   for (final (name, size) in [('phone', const Size(390, 844)), ('tablet', const Size(768, 1024))]) {
     testWidgets('on a $name, 20 arrived and 5 rejected sends 15 accepted and 5 rejected, once the reason is said', (tester) async {
+      await loadRealFonts(); // the two fields stand side by side where their names are whole
       final w = await _world(twenty);
       await _openForm(tester, w, size: size);
       expect(find.text(_en.stockPutAwayUsual('one', 'MAIN', 'order')), findsOneWidget);

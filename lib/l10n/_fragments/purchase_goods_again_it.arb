@@ -12,5 +12,6 @@
   "purchaseGoodsAgainOpenLine": "Rifiutato e inviato di nuovo: {quantity} di {item}",
   "purchaseGoodsAgainStopTitle": "Questa merce non arriva più?",
   "purchaseGoodsAgainStopText": "{quantity} di {item} non sono più aperti nell'ordine. Se sono stati fatturati, il fornitore Le deve una nota di credito.",
+  "purchaseGoodsAgainStopConfirm": "Chiudi la questione",
   "purchaseGoodsAgainCame": "Altra merce è già arrivata al suo posto: non si può più annullare."
 }

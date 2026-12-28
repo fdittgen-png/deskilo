@@ -23977,6 +23977,7 @@
   "purchaseGoodsAgainOpenLine": "Refusé, livré de nouveau : {quantity} de {item}",
   "purchaseGoodsAgainQuestion": "Que deviennent les marchandises refusées ?",
   "purchaseGoodsAgainStop": "Elles ne viennent plus",
+  "purchaseGoodsAgainStopConfirm": "Clore l'affaire",
   "purchaseGoodsAgainStopText": "{quantity} de {item} ne seront plus ouverts sur la commande. Si ces marchandises ont été facturées, le fournisseur vous doit un avoir.",
   "purchaseGoodsAgainStopTitle": "Ces marchandises ne viennent plus ?",
   "purchaseGoodsAgainYes": "Le fournisseur les livre de nouveau",

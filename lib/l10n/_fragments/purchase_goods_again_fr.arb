@@ -12,5 +12,6 @@
   "purchaseGoodsAgainOpenLine": "Refusé, livré de nouveau : {quantity} de {item}",
   "purchaseGoodsAgainStopTitle": "Ces marchandises ne viennent plus ?",
   "purchaseGoodsAgainStopText": "{quantity} de {item} ne seront plus ouverts sur la commande. Si ces marchandises ont été facturées, le fournisseur vous doit un avoir.",
+  "purchaseGoodsAgainStopConfirm": "Clore l'affaire",
   "purchaseGoodsAgainCame": "D'autres marchandises sont déjà arrivées à leur place : cela ne peut plus être annulé."
 }

@@ -47917,6 +47917,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get purchaseGoodsAgainStop => 'Sie kommt nicht mehr';
 
   @override
+  String get purchaseGoodsAgainStopConfirm => 'Abschließen';
+
+  @override
   String purchaseGoodsAgainStopText(String quantity, String item) {
     return '$quantity $item sind dann in der Bestellung nicht mehr offen. Wurde die Ware berechnet, schuldet Ihnen der Lieferant eine Gutschrift.';
   }

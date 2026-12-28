@@ -65,7 +65,8 @@ class PurchaseOrderLines extends ConsumerWidget {
 
   /// The refused [quantity] of the line [l], and below it how much of it still comes again.
   Widget _refused(BuildContext context, PurchaseOrderLine l, Widget quantity) => l.stillComesAgain > ExactQuantity.zero
-      ? Column(crossAxisAlignment: CrossAxisAlignment.end, children: [quantity, PurchaseLineComesAgain(line: l)])
+      // each text on the side its table or card gives it: the figures of a table end alike, those of a card start alike
+      ? Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [quantity, PurchaseLineComesAgain(line: l)])
       : quantity;
 
   @override

@@ -63276,6 +63276,10 @@
   "@purchaseGoodsAgainStop": {
     "description": "Button on a purchase order: rejected goods that were to be sent again are closed."
   },
+  "purchaseGoodsAgainStopConfirm": "Close the matter",
+  "@purchaseGoodsAgainStopConfirm": {
+    "description": "Button that closes the rejected goods, beside Cancel on one line of a phone: keep it short."
+  },
   "purchaseGoodsAgainStopText": "{quantity} of {item} are then no longer open on the order. If they were billed, the supplier owes you a credit note.",
   "@purchaseGoodsAgainStopText": {
     "description": "The question before rejected goods are closed. {quantity} arrives formatted with its unit: 3 pieces.",

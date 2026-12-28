@@ -72640,6 +72640,12 @@ abstract class AppLocalizations {
   /// **'They do not come any more'**
   String get purchaseGoodsAgainStop;
 
+  /// Button that closes the rejected goods, beside Cancel on one line of a phone: keep it short.
+  ///
+  /// In en, this message translates to:
+  /// **'Close the matter'**
+  String get purchaseGoodsAgainStopConfirm;
+
   /// The question before rejected goods are closed. {quantity} arrives formatted with its unit: 3 pieces.
   ///
   /// In en, this message translates to:

@@ -23977,6 +23977,7 @@
   "purchaseGoodsAgainOpenLine": "Rifiutato e inviato di nuovo: {quantity} di {item}",
   "purchaseGoodsAgainQuestion": "Che cosa succede alla merce rifiutata?",
   "purchaseGoodsAgainStop": "Non arriva più",
+  "purchaseGoodsAgainStopConfirm": "Chiudi la questione",
   "purchaseGoodsAgainStopText": "{quantity} di {item} non sono più aperti nell'ordine. Se sono stati fatturati, il fornitore Le deve una nota di credito.",
   "purchaseGoodsAgainStopTitle": "Questa merce non arriva più?",
   "purchaseGoodsAgainYes": "Il fornitore la invia di nuovo",

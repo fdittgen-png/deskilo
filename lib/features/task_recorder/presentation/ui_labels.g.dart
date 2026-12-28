@@ -3200,6 +3200,7 @@ Map<String, _Getter> _part4() => {
   'projectsSupplyGeneral': (l) => l.projectsSupplyGeneral,
   'publicProfilePublishBody': (l) => l.publicProfilePublishBody,
   'purchaseGoodsAgainMissing': (l) => l.purchaseGoodsAgainMissing,
+  'purchaseGoodsAgainStopConfirm': (l) => l.purchaseGoodsAgainStopConfirm,
   'purchaseLinkInboxTitle': (l) => l.purchaseLinkInboxTitle,
   'purchaseMatchSkipNotOnOrder': (l) => l.purchaseMatchSkipNotOnOrder,
   'purchaseOrderCancelReason': (l) => l.purchaseOrderCancelReason,

@@ -12,5 +12,6 @@
   "purchaseGoodsAgainOpenLine": "Rechazado y enviado de nuevo: {quantity} de {item}",
   "purchaseGoodsAgainStopTitle": "¿Estos artículos ya no llegan?",
   "purchaseGoodsAgainStopText": "{quantity} de {item} dejan de estar abiertos en el pedido. Si se facturaron, el proveedor le debe una factura rectificativa.",
+  "purchaseGoodsAgainStopConfirm": "Cerrar el asunto",
   "purchaseGoodsAgainCame": "Ya llegaron otros en su lugar, así que esto ya no se puede deshacer."
 }
