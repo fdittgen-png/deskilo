@@ -16,7 +16,9 @@
 -- What keeps the REAL day: policies, views, checks, the conditions of indexes and of triggers are bound to the time itself. The test
 -- lists them; today that is one check, that nobody is born after today. For the months it means that nobody here has a birthday
 -- entered. The tables of the platform (sign-in, files, secrets) keep the real time as well; no figure is read from them.
--- One figure the app answers differently is marked "todo" at the end: what goods cost a business that cannot deduct their VAT.
+-- What the app answers differently is marked "todo": what goods cost a business that cannot deduct their VAT (June), and that goods which
+-- were refused and taken back cannot be sent again on their order (July). In July and August B enters the cost with the VAT itself.
+-- A step the server is there to refuse is tried and undone; its answer is asserted.
 -- Not shown here: the VAT B owes itself on the invoice of C, and any return of B or C.
 -- Everything here is undone at the end; three_businesses_undone.sql proves it.
 -- utc-date-file: the word current_date is only looked for and replaced here; every day of the test is fixed or comes from the clock
@@ -83,8 +85,86 @@
 -- takes the invoice over, 16 pays a part. 15 and 22 C has the room, 24 A4, 25 paid. 15 and 17 the classes. 30 fee statements proposed, C1
 -- issued and paid. 1 July, when the month is over: the statements confirmed, which makes G1, dated and paid that day. 3 to 5 July: checks,
 -- A's return, the three months closed.
+--
+-- THE FIGURES OF JULY 2027, worked out by hand and written down before the first run of July and August. The rules of June hold.
+--
+-- A sells                                                         net     VAT   gross   rate
+--   A6 membership of Ana for July, at the old price             200.00   40.00  240.00   20 %   (paid on 4 August)
+--   A7 deposit of C, 30 % of a rent of 5 days at 149.50         224.25   44.85  269.10   20 %   (747.50 + 149.50 = 897.00 in all)
+--   A8 credit note: Ana brings one of the bags of A3 back        -7.49   -0.41   -7.90  5.5 %   (7.488)
+--   A9 coffee to B, 8 bags at 6.35 without VAT (VAT 2.794)       50.80    2.79   53.59  5.5 %
+--   A10 credit note: 3 of the 8 bags, which B refuses           -19.05   -1.05  -20.10  5.5 %   (1.048)
+--   A11 membership of Ben for July                              108.33   21.67  130.00   20 %
+--   A12 3 good bags to B instead of them                         19.05    1.05   20.10  5.5 %
+--   A13 what Ana pays ahead for 5 bags she orders                18.96    1.04   20.00  5.5 %   (18.957)
+--   A14 75 pages printed for Ana at 0.30 with VAT: wrong         18.75    3.75   22.50   20 %   (it was 57; put right in August)
+--      in all                                                   613.60  113.69  727.29
+--   The first version of this table had one invoice for the 8 bags and the 3 sent again on the same order. The app does not let goods that
+--     came back leave on their order again, so there are a credit note and a second order: A10 and A12, which come to nothing together.
+--   Ben leaves on 15 July. The month somebody leaves in is invoiced whole, at the plan of its first day, and no later month is (guide,
+--     "The last month is still invoiced"; contract people.md): so 130.00 and not a half, and an invoice for August is refused.
+-- A's turnover of July: 20 %: 551.33 net, 110.27 VAT. 5.5 %: 62.27 net, 3.42 VAT.
+-- A's return for July: 20 %: 332.58 net, 66.52 VAT. 5.5 %: 62.27 net, 3.42 VAT. Output 69.94, input 6.24, to pay 63.70.
+--   Why the two differ. Services fall due when they are paid (CGI art. 269-2 c): A7 on 12 July and A11 on 20 July are in; A6 is paid in
+--   August and belongs there; A14 is never paid. A deposit falls due when it is received, for services and since 2023 for goods too
+--   (CGI art. 269-2 a bis): A7 and A13. Goods fall due when they are delivered, paid or not: A9, A12. A credit note for goods counts
+--   when it is issued: A8 and A10 take from July, and June stays as it was filed.
+-- A buys: 24 bags at 4.35 = 104.40 and their freight 9.10, both 5.5 % (freight follows the goods it brings, CGI art. 267 I 2°):
+--   113.50 + 5.74 (5.742) + 0.50 (0.5005) = 119.74. Delivered and billed on 22 July, paid on 12 August; the order did not name the freight,
+--   so the app holds the bill until A releases it with a reason. The VAT is deductible when it
+--   falls due at the supplier, that is with the delivery of the goods, freight included: 6.24 in July, nothing in August.
+-- A's money: in 269.10 (C) + 7.90 (Ana, the bag she kept) + 130.00 (Ben) + 20.00 (Ana, ahead) + 83.98 (B: 30.39 of June, 33.49 of A9,
+--   20.10 of A12) = 510.98.
+--   Out nothing.
+-- A is owed: Ana 262.50 (A6, A14) = 46.19 + 727.29 - 510.98. A owes the roaster 119.74.
+-- A's stock: the opening lot 8 + 1 back = 9 at 4.10 = 36.90; the lot of June 28 - 8 + 3 back - 3 again = 20 at 4.25 = 85.00; the new lot 24,
+--   113.50 with its freight (PCG art. 213-31), 4.73 each = 113.50. In all 235.40.
+--
+-- B sells: B4 Fay, a pass of 4 places, 62.00.
+-- B's money: in 40.00 (Emil, his rest of June, on 14 July) and 62.00 (Fay, on 30 July, found only after the close) = 102.00; out 41.50 (G1,
+--   on 1 July) + 83.98 (A, one transfer) + 170.00 (C) = 295.48.
+-- B is owed on 31 July: Fay 62.00. That stays so after the correction: the payment has the day 30 July and is money of July, but the
+--   statement of a past day reads each payment as it was matched on that day (the first version of this table had "nothing").
+--   B owes nothing: Gil's bill for July is made in August.
+-- B's new coffee, at what it pays with the VAT: 5 bags for 53.59 - 20.10 = 33.49, and 3 bags for 20.10, 6.70 each.
+-- Fee statements of B for July: C two classes 170.00, answered by its invoice C2; Gil one class 41.50, his bill G2 is made on 2 August.
+-- Classes: 6 July with C: Dora. 13 July with Gil: Dora and Emil. 20 July with C: Emil.
+--   Left on the passes: Dora 0 of 4, Emil 6 of 10, Fay 4 of 4.
+-- C sells: C2, 170.00, no VAT, reverse charge. C buys: A7, 269.10, all of it cost. C's money: in 170.00, out 269.10. Nothing is open.
+--
+-- THE FIGURES OF AUGUST 2027
+--
+-- A sells                                                         net     VAT   gross   rate
+--   A15 membership of Ana for August, at the new price          210.42   42.08  252.50   20 %   (210.417)
+--   A16 credit note for the whole of A14                        -18.75   -3.75  -22.50   20 %
+--   A17 57 pages at 0.30 with VAT, instead of A14                14.25    2.85   17.10   20 %
+--   A18 the rent of C, 897.00 less the deposit A7               523.25  104.65  627.90   20 %
+--   A19 the 5 bags of Ana, 39.50 less A13                        18.48    1.02   19.50  5.5 %   (37.44 + 2.06 in all)
+--      in all                                                   747.65  146.85  894.50
+-- A's turnover of August: 20 %: 729.17 net, 145.83 VAT. 5.5 %: 18.48 net, 1.02 VAT.
+-- A's return for August: 20 %: 947.92 net, 189.58 VAT. 5.5 %: 18.48 net, 1.02 VAT. Output 190.60, input nothing, to pay 190.60.
+--   Services paid in August: A6 (4 August), A15, A17 and A18. A14 and A16 were never paid, so neither is in a return, though both stand in the
+--   turnover. A19 is due with the delivery of the bags, though Ana still owes it.
+--   Over the three months the two ways come to the same: 20 % 1726.33, 5.5 % 171.93 net.
+-- A's money: in 240.00 (A6) + 252.50 (A15) + 17.10 (A17) + 627.90 (A18) = 1137.50; out 119.74 (roaster).
+-- A is owed: Ana 19.50 (A19) = 262.50 + 894.50 - 1137.50. A owes nothing.
+-- A's stock: 9 - 5 = 4 at 4.10 = 16.40, 20 at 4.25 = 85.00, 24 at 4.73 = 113.50. In all 214.90.
+--
+-- B sells: B5 Dora, one place, 18.00. B's money: in 18.00; out 41.50 (G2) + 85.00 (C3) = 126.50. Nothing is open. Its stock does not move.
+-- Fee statements of B for August: C one class 85.00, answered by C3; Gil two classes 83.00 and his fares 7.35 = 90.35, his bill of 1 September.
+-- Classes: 10 August with Gil: Emil and Fay. 17 August with C: Emil and Fay. 24 August with Gil: Dora and Fay.
+--   Left on the passes: Dora 0, Emil 4 of 10, Fay 1 of 4.
+-- C sells: C3, 85.00. C buys: A18, 627.90. C's money: in 85.00, out 627.90. Nothing is open.
+--
+-- THE DAYS OF JULY AND AUGUST: 5 July, after the close of June: A6. 7 C orders the rent, A7 asks the deposit, 12 paid. 8 A8. 13 B orders 8 bags,
+-- 14 A sends and invoices them, A9; 15 B takes 5 and refuses 3, 16 they are back at A, A10; 19 B orders 3 again, A sends and invoices them, A12;
+-- 20 at B. 14 Emil pays. 15 Ben leaves, 16 A11, 20 paid. 19 Ana pays the bag she kept. 21 she orders and pays ahead, A13. 22 the coffee with its
+-- freight and its bill. 22 B4. 28 B pays what is left of A5 and A9, and A12, in one transfer. 29 A14. 30 C2, paid. 1 August the price changes,
+-- 2 A15 and G2, 4 A6 paid. 3 to 5 checks, return, July closed. 6 A16 and A17: the
+-- correction of July that is dated in August. 6 B opens July again for the 62.00 of Fay and closes it. 10 the bags to Ana, A19. 12 A17 and the
+-- roaster paid. 14 A18, 16 paid. 20 A15 paid. 23 B5. 31 C3, paid. 1 September G3. 3 to 5 September checks, return, August closed.
 begin;
-select plan(36);
+select plan(86);
 
 -- ---------------------------------------------------------------------------------------------------------------- the clock
 create schema clock;
@@ -254,9 +334,9 @@ begin
 end $f$;
 -- a request id of its own for every step that is done once
 create function pg_temp.req() returns uuid language sql volatile as $f$ select gen_random_uuid() $f$;
--- the steps the server refused, one line of text
-create function pg_temp.refused() returns text language sql stable as $f$
-  select coalesce(string_agg(to_char(at, 'DD.MM HH24:MI') || ' person ' || who || ' ' || what || ': ' || answer, E'\n' order by n), '') from done where answer like 'ERR %'
+-- the steps the server refused after a moment, one line of text
+create function pg_temp.refused(p_after timestamptz default '-infinity') returns text language sql stable as $f$
+  select coalesce(string_agg(to_char(at, 'DD.MM HH24:MI') || ' person ' || who || ' ' || what || ': ' || answer, E'\n' order by n), '') from done where answer like 'ERR %' and at > p_after
 $f$;
 
 -- ---------------------------------------------------------------------------------------------------------------- the people
@@ -274,7 +354,7 @@ select pg_temp.u(w), t, c, 'EUR', z, pg_temp.u(w - 100), regime, vat, legal, str
          "purchaseOrders": true, "stockManagement": true, "stockReceiving": true, "interWorkspaceOrders": true, "goodsDelivery": true, "invoiceCreditNotes": true, "moneyTab": true,
          "onlinePayments": true, "accountingBook": true, "accountingPeriods": true, "vatManagement": true, "vatDeclarations": true, "placeBooking": true,
          "spaceRental": true, "services": true, "sessions": true, "sessionPasses": true, "sessionFreelanceFees": true, "einvoiceReceiving": true}'::jsonb
-       || case when w = 103 then '{"supplyClassification": true, "viesVerification": true}'::jsonb else '{}'::jsonb end
+       || case w when 101 then '{"inputVat": true}'::jsonb when 103 then '{"supplyClassification": true, "viesVerification": true}'::jsonb else '{}'::jsonb end
   from (values (101, 'Halle aux Bureaux', 'FR', 'Europe/Paris', 'vat_registered', 'FR40303265045', '30326504500014', '4 avenue de Castelnau', 'Pézenas', '34120'),
                (102, 'Atelier Souffle', 'FR', 'Europe/Paris', 'exempt', 'FR83404833048', '40483304800022', '9 rue des Potiers', 'Pézenas', '34120'),
                (103, 'Jonas Kern Bewegung', 'DE', 'Europe/Berlin', 'vat_registered', 'DE136695976', 'DE136695976', 'Wiesentalstraße 5', 'Freiburg', '79115'))
@@ -532,9 +612,9 @@ $f$;
 create function pg_temp.place_of(p_who text, p_day date) returns uuid language sql stable as $f$
   select id from public.session_bookings where session_id = pg_temp.class_on(p_day) and member_id::text = pg_temp.id(p_who)
 $f$;
--- the fee statement of B with a teacher for June
-create function pg_temp.statement(p_supplier text) returns uuid language sql stable as $f$
-  select id from public.session_fee_statements where supplier_id::text = pg_temp.id(p_supplier) and period_start = '2027-06-01'
+-- the fee statement of B with a teacher for a month
+create function pg_temp.statement(p_supplier text, p_month date default '2027-06-01') returns uuid language sql stable as $f$
+  select id from public.session_fee_statements where supplier_id::text = pg_temp.id(p_supplier) and period_start = p_month
 $f$;
 do $do$
 declare a uuid := pg_temp.u(101); b uuid := pg_temp.u(102); v_order text; v_line text; v_draft jsonb; v_saved jsonb; r record;
@@ -636,9 +716,10 @@ end $do$;
 select is(pg_temp.refused(), '', 'every step up to 1 July is accepted, also the invoice without VAT to a business in another country of the Union');
 
 -- ------------------------------------------------------------------------------------------------------- the first days of July
--- the check of a business for June as its owner reads it, known as p_key
-create function pg_temp.checks(n int, p_key text) returns jsonb language sql as $f$
-  select pg_temp.does(n, p_key, 'period_check_v1', jsonb_build_object('p_workspace_id', pg_temp.u(100 + n), 'p_issuer_site_id', pg_temp.site(n), 'p_from', '2027-06-01', 'p_to', '2027-06-30'))::jsonb
+-- the check of a business for a month as its owner reads it, known as p_key
+create function pg_temp.checks(n int, p_key text, p_month date default '2027-06-01') returns jsonb language sql as $f$
+  select pg_temp.does(n, p_key, 'period_check_v1', jsonb_build_object('p_workspace_id', pg_temp.u(100 + n), 'p_issuer_site_id', pg_temp.site(n), 'p_from', p_month,
+    'p_to', (p_month + interval '1 month - 1 day')::date))::jsonb
 $f$;
 do $do$
 declare r record; v_n int; v_check jsonb; w uuid; v_role text; v_account text;
@@ -703,11 +784,12 @@ create function pg_temp.turnover(n int, p_month date) returns text language sql 
       from public.invoices i cross join lateral jsonb_array_elements(i.vat_totals) x
      where i.workspace_id = pg_temp.u(100 + n) and (i.issued_at at time zone 'Europe/Paris')::date between p_month and (p_month + interval '1 month - 1 day')::date group by 1) r
 $f$;
--- the return of the month as it was filed, for each rate
-create function pg_temp.filed(n int, p_month date) returns text language sql as $f$
+-- the return of the month as it was filed, for each rate: what was sold, or with "input" what was bought and is deducted
+create function pg_temp.filed(n int, p_month date, p_direction text default 'output') returns text language sql as $f$
   select coalesce(string_agg(format('%s %% %s + %s', trim_scale((x ->> 'percent')::numeric), pg_temp.eur((x ->> 'net_cents')::int), pg_temp.eur((x ->> 'vat_cents')::int)), '; '
       order by (x ->> 'percent')::numeric desc), 'none')
     from public.vat_declarations d cross join lateral jsonb_array_elements(d.lines) x where d.workspace_id = pg_temp.u(100 + n) and d.period_start = p_month and d.status = 'filed'
+     and coalesce(x ->> 'direction', 'output') = p_direction
 $f$;
 -- what each customer still owes at the end of the month, from the statement the owner reads, and what each supplier is still owed
 create function pg_temp.still_open(n int, p_month date) returns text language plpgsql as $f$
@@ -718,8 +800,9 @@ begin
         format('select public.customer_statement_v1(%L, %L, %L)', pg_temp.u(100 + n), m.id, v_end)) -> 'currencies') c) as due
       from public.members m where m.workspace_id = pg_temp.u(100 + n) and exists (select 1 from public.invoices i where i.member_id = m.id)) x where x.due <> 0;
   select string_agg(x.name || ' ' || pg_temp.eur(x.due), ', ' order by x.name collate "C") into v_out from (
-    select s.name, sum(o.amount_cents - (select coalesce(sum(a.amount_cents), 0) from public.purchase_settlement_allocations a join public.outgoing_payments p on p.id = a.payment_id
-        where a.obligation_id = o.id and coalesce(p.booking_date, p.reported_paid_on) <= v_end)) as due
+    select s.name, sum(o.amount_cents - (select coalesce(sum(a.amount_cents), 0) from public.purchase_settlement_allocations a left join public.outgoing_payments p on p.id = a.payment_id
+          left join public.purchase_documents c on c.id = a.credit_document_id
+        where a.obligation_id = o.id and coalesce(p.booking_date, p.reported_paid_on, c.original_date) <= v_end)) as due
       from public.purchase_obligations o join public.purchase_documents d on d.id = o.purchase_id join public.suppliers s on s.id = d.supplier_id
      where o.workspace_id = pg_temp.u(100 + n) and d.original_date <= v_end group by s.name) x where x.due <> 0;
   return format('customers: %s; suppliers: %s', coalesce(v_in, 'nothing'), coalesce(v_out, 'nothing'));
@@ -735,14 +818,14 @@ begin
   select sum(c.amount_net_cents) into v_fee from public.provider_settlement_costs c where c.workspace_id = pg_temp.u(100 + n) and c.period = to_char(p_month, 'YYYY-MM');
   return format('in %s, out %s, fees %s', pg_temp.eur(coalesce(v_in, 0)), pg_temp.eur(coalesce(v_out, 0)), pg_temp.eur(coalesce(v_fee, 0)));
 end $f$;
--- the goods in the warehouse at the end of the month, lot by lot, and their value
-create function pg_temp.stock(n int, p_month date) returns text language sql as $f$
+-- the goods in the warehouse at the end of the month, lot by lot, and their value; with a number, only from that lot on
+create function pg_temp.stock(n int, p_month date, p_from int default 1) returns text language sql as $f$
   select format('%s = %s', coalesce(string_agg(format('%s at %s', pieces, pg_temp.eur(round(cost))), ', ' order by nth), 'none'), pg_temp.eur(coalesce(sum(round(pieces * cost)), 0))) from (
     select row_number() over (order by l.created_datetime) as nth, l.total_cost_minor / l.quantity_received as cost,
         (select coalesce(sum(case when t.kind = 'warehouse' then m.quantity else 0 end - case when f.kind = 'warehouse' then m.quantity else 0 end), 0)::int from public.stock_movements m
           join public.stock_locations f on f.id = m.from_location_id join public.stock_locations t on t.id = m.to_location_id
          where m.lot_id = l.id and (m.created_datetime at time zone 'Europe/Paris')::date <= (p_month + interval '1 month - 1 day')::date) as pieces
-      from public.stock_lots l where l.workspace_id = pg_temp.u(100 + n)) x where pieces <> 0
+      from public.stock_lots l where l.workspace_id = pg_temp.u(100 + n)) x where pieces <> 0 and nth >= p_from
 $f$;
 -- the fee statements of the month: the teacher, the classes, the amount, how it was answered
 create function pg_temp.fees(n int, p_month date) returns text language sql as $f$
@@ -778,6 +861,506 @@ select matches(pg_temp.paid(n, k, 100, '2027-06-30'), '^ERR DKB08 ', format('a p
 select todo('goods taken in at the price of the order leave out the VAT the business cannot deduct: 76.20 instead of 80.39', 1);
 select is(pg_temp.stock(2, '2027-06-01'), '12 at 6.70 = 80.39', 'B: the coffee costs it what it pays, with the VAT it cannot deduct');
 select is(pg_temp.filed(1, '2027-06-01'), '20 % 445.83 + 89.17; 5.5 % 91.18 + 5.01', 'A: the return of June counts goods when they are delivered');
+
+-- ------------------------------------------------------------------------------------------------------------------- July
+-- tries a step and undoes it whatever the answer is; the answer stays known as p_key. For steps the server is there to refuse
+create function pg_temp.asked(p_key text, p_call text) returns void language plpgsql as $f$
+declare v text;
+begin
+  begin
+    execute p_call;
+    v := pg_temp.id(p_key);
+    raise exception 'only asked';
+  exception when others then if sqlerrm <> 'only asked' then raise; end if;
+  end;
+  insert into known values (p_key, v);
+end $f$;
+-- every answer the questions above give for a month and a business, so that a closed month can be read again later and compared
+create function pg_temp.answers(p_month date) returns table (business int, question text, answer text) language sql as $f$
+  select n, q, case q when 'documents' then pg_temp.documents(n, p_month) when 'turnover' then pg_temp.turnover(n, p_month) when 'filed' then pg_temp.filed(n, p_month)
+      when 'open' then pg_temp.still_open(n, p_month) when 'money' then pg_temp.money(n, p_month) when 'stock' then pg_temp.stock(n, p_month) when 'fees' then pg_temp.fees(n, p_month)
+      when 'input tax' then pg_temp.filed(n, p_month, 'input') end
+    from generate_series(1, 3) n cross join unnest(array['documents', 'turnover', 'filed', 'open', 'money', 'stock', 'fees', 'input tax']) q
+$f$;
+-- how many places are left on the passes of the customers of B, today
+create function pg_temp.passes() returns text language sql as $f$
+  select string_agg(format('%s %s', x.who, (select sum(e.sessions_left) from public.session_entitlements e where e.member_id::text = pg_temp.id(x.who))), ', ' order by x.who) from (values ('Dora'), ('Emil'), ('Fay')) x(who)
+$f$;
+create temp table as_closed as select '2027-06-01'::date as month, * from pg_temp.answers('2027-06-01');
+-- the answers for a month that read otherwise than when it was closed, one line of text
+create function pg_temp.changed(p_month date) returns text language sql as $f$
+  select coalesce(string_agg(format('%s %s: %s, now %s', c.business, c.question, c.answer, n.answer), E'\n' order by c.business, c.question), '')
+    from as_closed c join pg_temp.answers(p_month) n on n.business = c.business and n.question = c.question where c.month = p_month and n.answer is distinct from c.answer
+$f$;
+-- a customer order of A with these lines, saved and confirmed by its owner; known as p_key
+create function pg_temp.orders(p_key text, p_customer text, p_day date, p_lines jsonb) returns text language plpgsql as $f$
+declare v jsonb;
+begin
+  v := pg_temp.does(1, 'draft of ' || p_key, 'save_customer_order_draft_v1', jsonb_build_object('p_workspace_id', pg_temp.u(101), 'p_order_id', null, 'p_expected_version', null,
+    'p_subject', p_customer, 'p_ordered_on', p_day, 'p_requested_on', null, 'p_buyer_reference', '', 'p_notes', '', 'p_lines', p_lines))::jsonb;
+  insert into known values (p_key, v ->> 'order_id') on conflict (k) do update set v = excluded.v;
+  return pg_temp.does(1, p_key || ' confirmed', 'confirm_customer_order_v1', jsonb_build_object('p_workspace_id', pg_temp.u(101), 'p_order_id', v ->> 'order_id', 'p_revision', 1, 'p_expected_version', 1));
+end $f$;
+-- the lines of an order of A as they stand
+create function pg_temp.order_lines(p_order text) returns jsonb language sql stable as $f$
+  select v.lines from public.customer_order_revisions v where v.order_id::text = pg_temp.id(p_order) order by v.revision desc limit 1
+$f$;
+-- A invoices an order: all of it, less the deposits that were paid
+create function pg_temp.invoices_order(p_key text, p_order text, p_day date) returns text language plpgsql as $f$
+declare v jsonb;
+begin
+  v := pg_temp.does(1, 'invoice ' || p_key || ' prepared', 'prepare_order_invoice_v1', jsonb_build_object('p_workspace_id', pg_temp.u(101), 'p_order_id', pg_temp.id(p_order), 'p_service_date', p_day, 'p_due_on', p_day + 30))::jsonb;
+  return pg_temp.does(1, p_key, 'invoice_customer_order_v1', jsonb_build_object('p_workspace_id', pg_temp.u(101), 'p_order_id', pg_temp.id(p_order), 'p_draft_revision', v -> 'draft_revision',
+    'p_request_id', pg_temp.req()) || case when v ->> 'review_digest' is null then '{}'::jsonb else jsonb_build_object('p_reviewed_digest', v -> 'review_digest') end, 'invoice_id');
+end $f$;
+-- A delivers pieces of the first line of an order from one of its lots
+create function pg_temp.sends(p_key text, p_order text, p_day date, p_pieces int, p_lot int) returns text language sql as $f$
+  select pg_temp.does(1, p_key, 'deliver_goods_v1', jsonb_build_object('p_workspace_id', pg_temp.u(101), 'p_source_kind', 'order', 'p_source_id', pg_temp.id(p_order), 'p_request_id', pg_temp.req(),
+    'p_day', p_day, 'p_lines', jsonb_build_array(jsonb_build_object('line_id', pg_temp.order_lines(p_order) #>> '{0,line_id}', 'quantity', p_pieces::text, 'picks',
+      jsonb_build_array(jsonb_build_object('lot_id', pg_temp.lot(101, p_lot), 'quantity', p_pieces::text))))))
+$f$;
+-- B orders pieces of coffee from A at a price without VAT, and A takes the order up, picks its coffee on the line and confirms it: known
+-- as the purchase order "<name> at A", the proposal "<name> proposed" and the order of A "<name> sold"
+create function pg_temp.linked_order(p_name text, p_day date, p_pieces int, p_cents int) returns void language plpgsql as $f$
+declare a uuid := pg_temp.u(101); b uuid := pg_temp.u(102); k text := p_name || ' sold'; v jsonb;
+begin
+  perform pg_temp.does(2, p_name || ' at A', 'save_purchase_order_v1', jsonb_build_object('p_workspace_id', b, 'p_request_id', pg_temp.req(), 'p_expected_revision', 0, 'p_payload',
+    jsonb_build_object('supplier_id', pg_temp.id('A at B'), 'currency', 'EUR', 'lines', jsonb_build_array(jsonb_build_object('description', 'Café en grains 250 g',
+      'service_id', pg_temp.id('coffee B'), 'quantity', p_pieces, 'unit_price_cents', p_cents)))), 'id');
+  perform pg_temp.does(2, p_name || ' sent to A', 'mark_purchase_order_sent_v1', jsonb_build_object('p_workspace_id', b, 'p_order_id', pg_temp.id(p_name || ' at A'), 'p_revision', 1, 'p_request_id', pg_temp.req()));
+  perform pg_temp.does(2, p_name || ' proposed', 'propose_counterpart_v1', jsonb_build_object('p_workspace_id', b, 'p_kind', 'purchase_order', 'p_document_id', pg_temp.id(p_name || ' at A'),
+    'p_partner_id', a, 'p_revision', 2, 'p_request_id', pg_temp.req()), 'id');
+  perform pg_temp.does(1, k, 'accept_counterpart_v1', jsonb_build_object('p_workspace_id', a, 'p_id', pg_temp.id(p_name || ' proposed'), 'p_version', 1, 'p_request_id', pg_temp.req()), 'document_id');
+  v := pg_temp.does(1, k || ' completed', 'save_customer_order_draft_v1', jsonb_build_object('p_workspace_id', a, 'p_order_id', pg_temp.id(k), 'p_expected_version', 1,
+    'p_subject', pg_temp.id('B at A'), 'p_ordered_on', p_day, 'p_requested_on', null, 'p_buyer_reference', (select x.buyer_reference from public.customer_order_revisions x
+      where x.order_id::text = pg_temp.id(k)), 'p_notes', '', 'p_lines',
+    jsonb_set(pg_temp.bags(p_pieces, trim_scale(p_cents / 100.0)::text, 'net'), '{0,line_id}', pg_temp.order_lines(k) #> '{0,line_id}')))::jsonb;
+  perform pg_temp.does(1, k || ' confirmed', 'confirm_customer_order_v1', jsonb_build_object('p_workspace_id', a, 'p_order_id', pg_temp.id(k), 'p_revision', v -> 'revision',
+    'p_expected_version', v -> 'version'));
+end $f$;
+-- how the July coffee stands on both sides, each as its owner reads it: what A has sent less what is back, and what B reads and books of it
+create function pg_temp.both_sides(p_key text) returns void language plpgsql as $f$
+declare v_sent int; v_shipped int; v_way int; v_in int; v_no int;
+begin
+  select coalesce(sum(m.quantity - coalesce((select sum(r.quantity) from public.stock_reversals r where r.source_movement_id = m.id), 0)), 0) into v_sent
+    from public.goods_deliveries d join public.goods_delivery_lines l on l.delivery_id = d.id join public.goods_delivery_movements g on g.delivery_line_id = l.id
+    join public.stock_movements m on m.id = g.movement_id where d.source_id::text in (select v from known where k in ('8 bags sold', '3 bags again sold'));
+  select coalesce(sum((e #>> '{shipment,lines,0,shipped}')::numeric), 0), coalesce(sum((e #>> '{shipment,lines,0,on_the_way}')::numeric), 0) into v_shipped, v_way
+    from jsonb_array_elements(pg_temp.reads(2, format('select public.counterparts_v1(%L)', pg_temp.u(102)))) e where e ->> 'id' in (select v from known where k in ('8 bags proposed', '3 bags again proposed'));
+  select sum(l.received_quantity), sum(l.rejected_quantity) into v_in, v_no from public.purchase_order_lines l
+   where l.order_id::text in (select v from known where k in ('8 bags at A', '3 bags again at A'));
+  insert into known values (p_key, format('A %s, B %s: %s on the way, %s accepted, %s refused', v_sent, v_shipped, v_way, v_in, v_no));
+end $f$;
+-- a bag of coffee as a line of an order or an invoice of A
+create function pg_temp.bags(p_pieces int, p_price text, p_basis text) returns jsonb language sql as $f$
+  select jsonb_build_array(jsonb_build_object('line_id', gen_random_uuid(), 'description', 'Café en grains 250 g', 'quantity', p_pieces::text, 'unit_price', p_price, 'basis', p_basis,
+    'supply', 'goods', 'item_id', pg_temp.id('coffee A'), 'base_quantity', '1', 'unit', '{"code": "piece", "label": "pc"}'::jsonb))
+$f$;
+-- somebody of B takes a place in the class of a day
+create function pg_temp.books(p_who text, p_day date) returns text language sql as $f$
+  select pg_temp.does(2, 'place of ' || p_who || ' ' || p_day, 'session_book_for_client_v1', jsonb_build_object('p_workspace_id', pg_temp.u(102), 'p_request_id', pg_temp.req(),
+    'p_session_id', pg_temp.class_on(p_day), 'p_member_id', pg_temp.id(p_who)))
+$f$;
+-- and comes to it
+create function pg_temp.comes(p_who text, p_day date) returns text language sql as $f$
+  select pg_temp.does(2, p_who || ' comes on ' || p_day, 'session_check_in_v1', jsonb_build_object('p_workspace_id', pg_temp.u(102), 'p_request_id', pg_temp.req(), 'p_booking_id', pg_temp.place_of(p_who, p_day)))
+$f$;
+-- at the end of a month B proposes the fee statements of both teachers; C invoices its classes, and B links that invoice to the statement and pays it
+create function pg_temp.fees_of(p_month date, p_day date, p_invoice text, p_classes text, p_words text, p_cents int) returns void language plpgsql as $f$
+declare b uuid := pg_temp.u(102); r record;
+begin
+  for r in select * from (values ('Jonas', 'C at B'), ('Gil', 'Gil at B')) x(who, supplier) loop
+    perform pg_temp.does(2, 'fees of ' || r.who || ' ' || p_month, 'session_fee_statement_propose_v1', jsonb_build_object('p_workspace_id', b, 'p_supplier_id', pg_temp.id(r.supplier), 'p_day', p_day,
+      'p_request_id', pg_temp.req()));
+  end loop;
+  perform pg_temp.bills(3, p_invoice, pg_temp.id('B at C'), p_day, jsonb_build_array(jsonb_build_object('line_id', gen_random_uuid(), 'description', p_words, 'quantity', p_classes,
+    'unit_price', '85.00', 'basis', 'net', 'supply', 'general', 'base_quantity', '1', 'unit', '{"code": "piece", "label": "Std."}'::jsonb)));
+  perform pg_temp.does(3, p_invoice || ' sent', 'deliver_linked_invoice_v1', jsonb_build_object('p_invoice_id', pg_temp.id(p_invoice), 'p_request_id', pg_temp.req()), 'state');
+  perform pg_temp.takes_over(2, p_invoice || ' at B', p_invoice, jsonb_build_object('description', 'Souffle et mouvement', 'gross_cents', p_cents, 'net_cents', p_cents, 'tax_cents', 0, 'tax_rate_percent', 0,
+    'recognition_kind', 'operating'));
+  perform pg_temp.does(2, p_invoice || ' answers the statement', 'session_fee_statement_link_invoice_v1', jsonb_build_object('p_workspace_id', b, 'p_statement_id', pg_temp.statement('C at B', p_month),
+    'p_purchase_id', pg_temp.id(p_invoice || ' at B'), 'p_request_id', pg_temp.req()), 'answer');
+  perform pg_temp.pays(2, p_invoice || ' at B', p_cents);
+  perform pg_temp.paid(3, p_invoice, p_cents, p_day);
+end $f$;
+-- the owner of A credits pieces of the one line of an invoice, and the goods come back to the lot they left; the note is known as p_key
+create function pg_temp.credits(p_key text, p_invoice text, p_pieces int, p_reason text) returns text language sql as $f$
+  select pg_temp.does(1, p_key, 'issue_invoice_credit_note_v1', jsonb_build_object('p_workspace_id', pg_temp.u(101), 'p_invoice_id', i.id, 'p_request_id', pg_temp.req(), 'p_lines',
+    jsonb_build_array(jsonb_build_object('line_id', i.lines #>> '{0,commercial,line_id}', 'quantity', p_pieces::text)), 'p_reason', p_reason)
+    || case when i.lines #>> '{0,commercial,supply}' = 'goods' then '{"p_goods": {"to": "origin"}}'::jsonb else '{}'::jsonb end, 'invoice_id') from public.invoices i where i.id::text = pg_temp.id(p_invoice)
+$f$;
+-- A invoices a linked order and sends the invoice to B, which takes it over
+create function pg_temp.bills_b(p_key text, p_order text, p_day date, p_line jsonb) returns void language plpgsql as $f$
+begin
+  perform pg_temp.invoices_order(p_key, p_order, p_day);
+  perform pg_temp.does(1, p_key || ' sent', 'deliver_linked_invoice_v1', jsonb_build_object('p_invoice_id', pg_temp.id(p_key), 'p_request_id', pg_temp.req()), 'state');
+  perform pg_temp.takes_over(2, p_key || ' at B', p_key, '{"description": "Café", "tax_rate_percent": 5.5, "recoverable_tax_cents": 0, "recognition_kind": "operating"}'::jsonb || p_line);
+end $f$;
+-- B takes pieces of an order in, and refuses some of them
+create function pg_temp.takes_in(p_name text, p_order text, p_day date, p_accepted int, p_refused int) returns text language sql as $f$
+  select pg_temp.does(2, p_name, 'record_purchase_order_receipt_v1', jsonb_build_object('p_workspace_id', pg_temp.u(102), 'p_order_id', o.id, 'p_revision', o.revision, 'p_received_on', p_day,
+    'p_lines', jsonb_build_array(jsonb_build_object('line_no', 1, 'quantity', p_accepted, 'rejected_quantity', p_refused, 'rejection_reason', case when p_refused > 0 then 'Sachets percés' else '' end)),
+    'p_note', '', 'p_request_id', pg_temp.req()), 'receipt_id') from public.purchase_orders o where o.id::text = pg_temp.id(p_order)
+$f$;
+-- person n puts what a receipt brought on the shelf as a lot of its own; what it cost in all is entered by hand
+create function pg_temp.shelves(n int, p_receipt text, p_pieces int, p_code text, p_cost int) returns text language sql as $f$
+  select pg_temp.does(n, p_receipt || ' on the shelf', 'put_away_receipt_v1', jsonb_build_object('p_workspace_id', pg_temp.u(100 + n), 'p_receipt_id', pg_temp.id(p_receipt), 'p_request_id', pg_temp.req(),
+    'p_allocations', jsonb_build_array(jsonb_build_object('receipt_line_id', (select id from public.purchase_order_receipt_lines where receipt_id::text = pg_temp.id(p_receipt)),
+      'location_id', pg_temp.place(100 + n, 'warehouse'), 'quantity', p_pieces::text, 'lot', jsonb_build_object('code', p_code), 'cost', jsonb_build_object('state', 'known', 'total_cost_minor', p_cost)))))
+$f$;
+do $do$
+declare a uuid := pg_temp.u(101); b uuid := pg_temp.u(102); v jsonb; r record;
+begin
+  -- 5: A invoices the July membership of Ana at the price of now
+  perform clock.move('2027-07-05 14:00+02');
+  perform pg_temp.does(1, 'A6', 'create_invoice', jsonb_build_object('p_workspace_id', a, 'p_member_id', pg_temp.u(204), 'p_period', '2027-07'));
+  -- the timetable of B for two months: three classes of Jonas and three of Gil
+  for r in select * from (values ('Jonas', '2027-07-06'::date), ('Gil', '2027-07-13'), ('Jonas', '2027-07-20'), ('Gil', '2027-08-10'), ('Jonas', '2027-08-17'), ('Gil', '2027-08-24')) x(k, day) loop
+    perform pg_temp.does(2, 'class on ' || r.day, 'session_entry_save', jsonb_build_object('p_workspace_id', b, 'p_entry_id', null, 'p_expected_revision', null, 'p_entry',
+      jsonb_build_object('service_id', pg_temp.id('class'), 'practitioner_id', pg_temp.id(r.k), 'room_id', pg_temp.id('studio'), 'weekday', extract(isodow from r.day),
+        'starts_local', '18:30', 'duration_minutes', 60, 'capacity', 12, 'valid_from', r.day, 'valid_until', r.day)));
+  end loop;
+  perform pg_temp.books('Dora', '2027-07-06');
+  perform pg_temp.books('Dora', '2027-07-13');
+  perform pg_temp.books('Emil', '2027-07-13');
+  -- 6: Dora comes to the class of C with the pass she bought in June
+  perform clock.move('2027-07-06 18:20+02');
+  perform pg_temp.comes('Dora', '2027-07-06');
+  -- 7: C wants the room for five days in August; A asks 30 % ahead and C takes the invoice of the deposit over
+  perform clock.move('2027-07-07 09:00+02');
+  perform pg_temp.orders('rent of five days', pg_temp.id('C at A'), '2027-07-07', jsonb_build_array(jsonb_build_object('line_id', gen_random_uuid(), 'description', 'Grande salle, 9 au 13 août 2027',
+    'quantity', '5', 'unit_price', '149.50', 'basis', 'net', 'supply', 'property', 'base_quantity', '1', 'unit', '{"code": "day", "label": "jour"}'::jsonb)));
+  v := pg_temp.does(1, 'deposit prepared', 'prepare_order_deposit_v1', jsonb_build_object('p_workspace_id', a, 'p_order_id', pg_temp.id('rent of five days'), 'p_percent', 30, 'p_amount_minor', null,
+    'p_due_on', '2027-07-20'))::jsonb;
+  perform pg_temp.does(1, 'A7', 'issue_order_deposit_v1', jsonb_build_object('p_workspace_id', a, 'p_order_id', pg_temp.id('rent of five days'), 'p_draft_revision', v -> 'draft_revision',
+    'p_request_id', pg_temp.req()), 'invoice_id');
+  perform pg_temp.does(1, 'A7 sent', 'deliver_linked_invoice_v1', jsonb_build_object('p_invoice_id', pg_temp.id('A7'), 'p_request_id', pg_temp.req()), 'state');
+  perform pg_temp.takes_over(3, 'A7 at C', 'A7', '{"description": "Acompte Grande salle", "gross_cents": 26910, "net_cents": 22425, "tax_cents": 4485, "tax_rate_percent": 20, "recoverable_tax_cents": 0, "recognition_kind": "operating"}');
+  -- 8: Ana brings one of her two bags of June back; it goes to its shelf, and its half of the invoice is credited
+  perform clock.move('2027-07-08 09:00+02');
+  perform pg_temp.credits('A8', 'A3', 1, 'Un sachet rendu');
+  -- 12: C pays the deposit
+  perform clock.move('2027-07-12 09:00+02');
+  perform pg_temp.pays(3, 'A7 at C', 26910);
+  perform pg_temp.paid(1, 'A7', 26910, '2027-07-12');
+  -- 13: B orders eight bags from A, which completes the draft and confirms it
+  perform clock.move('2027-07-13 09:00+02');
+  perform pg_temp.linked_order('8 bags', '2027-07-13', 8, 635);
+  -- in the evening Dora uses the last place of her pass, and Emil comes too
+  perform clock.move('2027-07-13 18:20+02');
+  perform pg_temp.comes('Dora', '2027-07-13');
+  perform pg_temp.comes('Emil', '2027-07-13');
+  perform pg_temp.books('Emil', '2027-07-20');
+end $do$;
+do $do$
+declare a uuid := pg_temp.u(101); b uuid := pg_temp.u(102); r record;
+begin
+  -- 14: A sends the eight bags from the lot of June and invoices them; Emil pays what he has owed since June
+  perform clock.move('2027-07-14 09:00+02');
+  perform pg_temp.sends('8 bags sent', '8 bags sold', '2027-07-14', 8, 2);
+  perform pg_temp.both_sides('bags 1');
+  perform pg_temp.bills_b('A9', '8 bags sold', '2027-07-14', '{"gross_cents": 5359, "net_cents": 5080, "tax_cents": 279}');
+  perform pg_temp.paid(2, 'B2', 4000, '2027-07-14');
+  -- 15: B takes five and refuses three with their reason. Of its own goods a business without VAT enters what they cost with the VAT, by
+  -- hand: the price of the order alone would leave it out, which is the one figure marked todo for June. Ben leaves the business A
+  perform clock.move('2027-07-15 09:00+02');
+  perform pg_temp.takes_in('5 bags', '8 bags at A', '2027-07-15', 5, 3);
+  perform pg_temp.shelves(2, '5 bags', 5, 'HALLE-2', 3349);
+  perform pg_temp.both_sides('bags 2');
+  perform pg_temp.says(5, 'Ben leaves', format('select public.leave_workspace(%L)::text', a));
+  -- 16: the three bags are back at A, which credits them; B sets the credit note against the bill. A invoices the last month of Ben and
+  -- orders coffee, which comes with its freight
+  perform clock.move('2027-07-16 09:00+02');
+  perform pg_temp.credits('A10', 'A9', 3, 'Sachets percés');
+  perform pg_temp.does(1, 'A10 sent', 'deliver_linked_invoice_v1', jsonb_build_object('p_invoice_id', pg_temp.id('A10'), 'p_request_id', pg_temp.req()), 'state');
+  perform pg_temp.does(2, 'A10 at B', 'take_over_einvoice_v1', jsonb_build_object('p_workspace_id', b, 'p_inbox_id', (select id from public.einvoice_inbox where workspace_id = b
+      and invoice_number = (select number from public.invoices where id::text = pg_temp.id('A10'))), 'p_request_id', pg_temp.req(), 'p_payload', jsonb_build_object('kind', 'credit_note',
+    'original_document_id', pg_temp.id('A9 at B'), 'original_reference', (select number from public.invoices where id::text = pg_temp.id('A10')), 'original_date', '2027-07-16', 'lines',
+    '[{"description": "Café", "gross_cents": 2010, "net_cents": 1905, "tax_cents": 105, "tax_rate_percent": 5.5, "recoverable_tax_cents": 0, "recognition_kind": "operating"}]'::jsonb)), 'purchase_id');
+  perform pg_temp.does(2, 'A10 at B set against A9', 'apply_supplier_credit_note_v1', jsonb_build_object('p_workspace_id', b, 'p_credit_id', pg_temp.id('A10 at B'), 'p_revision', 1, 'p_request_id', pg_temp.req()));
+  perform pg_temp.both_sides('bags 3');
+  perform pg_temp.does(1, 'A11', 'create_invoice', jsonb_build_object('p_workspace_id', a, 'p_member_id', pg_temp.u(205), 'p_period', '2027-07'));
+  perform pg_temp.does(1, 'order with freight', 'save_purchase_order_v1', jsonb_build_object('p_workspace_id', a, 'p_request_id', pg_temp.req(), 'p_expected_revision', 0, 'p_payload',
+    jsonb_build_object('supplier_id', pg_temp.id('roaster'), 'currency', 'EUR', 'lines', jsonb_build_array(jsonb_build_object('description', 'Café en grains 250 g',
+      'service_id', pg_temp.id('coffee A'), 'quantity', 24, 'unit_price_cents', 435)))), 'id');
+  perform pg_temp.does(1, 'order with freight sent', 'mark_purchase_order_sent_v1', jsonb_build_object('p_workspace_id', a, 'p_order_id', pg_temp.id('order with freight'), 'p_revision', 1, 'p_request_id', pg_temp.req()));
+  -- 19: three good bags are to leave A. On the same order the app lets A send nothing more and B take nothing more in, and an order at no
+  -- price cannot be confirmed: so B orders the three again, and A sends and invoices them. Ana pays the bag she kept
+  perform clock.move('2027-07-19 09:00+02');
+  perform pg_temp.asked('asked: 3 bags on the same order', $q$select pg_temp.sends('asked: 3 bags on the same order', '8 bags sold', '2027-07-19', 3, 2)$q$);
+  perform pg_temp.asked('asked: 3 bags in on the same order', $q$select pg_temp.takes_in('asked: 3 bags in on the same order', '8 bags at A', '2027-07-19', 3, 0)$q$);
+  perform pg_temp.linked_order('3 bags again', '2027-07-19', 3, 635);
+  perform pg_temp.sends('3 bags sent', '3 bags again sold', '2027-07-19', 3, 2);
+  perform pg_temp.both_sides('bags 4');
+  perform pg_temp.bills_b('A12', '3 bags again sold', '2027-07-19', '{"gross_cents": 2010, "net_cents": 1905, "tax_cents": 105}');
+  perform pg_temp.paid(1, 'A3', 790, '2027-07-19');
+  -- 20: they arrive at B; Ben pays his last month; Emil comes to the class of C
+  perform clock.move('2027-07-20 09:00+02');
+  perform pg_temp.takes_in('3 bags', '3 bags again at A', '2027-07-20', 3, 0);
+  perform pg_temp.shelves(2, '3 bags', 3, 'HALLE-3', 2010);
+  perform pg_temp.both_sides('bags 5');
+  perform pg_temp.paid(1, 'A11', 13000, '2027-07-20');
+  perform clock.move('2027-07-20 18:20+02');
+  perform pg_temp.comes('Emil', '2027-07-20');
+  -- 21: Ana orders five bags for August and pays a part ahead, which makes the invoice of a deposit by itself
+  perform clock.move('2027-07-21 09:00+02');
+  perform pg_temp.orders('5 bags for Ana', pg_temp.u(204)::text, '2027-07-21', pg_temp.bags(5, '7.90', 'gross'));
+  perform pg_temp.does(1, 'Ana pays ahead', 'record_order_payment_v1', jsonb_build_object('p_workspace_id', a, 'p_order_id', pg_temp.id('5 bags for Ana'), 'p_amount_cents', 2000, 'p_method', 'bank_transfer',
+    'p_paid_on', '2027-07-21', 'p_note', '', 'p_request_id', pg_temp.req()));
+  perform pg_temp.does(1, 'money of Ana confirmed', 'respond_to_event', jsonb_build_object('p_event_id', pg_temp.id('Ana pays ahead'), 'p_accept', true));
+  -- 22: the coffee of the roaster arrives with its freight, and so does the bill, which is paid in August; Fay buys a pass of B
+  perform clock.move('2027-07-22 09:00+02');
+  perform pg_temp.does(1, '24 bags', 'record_purchase_order_receipt_v1', jsonb_build_object('p_workspace_id', a, 'p_order_id', pg_temp.id('order with freight'), 'p_revision', 2,
+    'p_received_on', '2027-07-22', 'p_lines', '[{"line_no": 1, "quantity": 24}]'::jsonb, 'p_note', '', 'p_request_id', pg_temp.req()), 'receipt_id');
+  perform pg_temp.shelves(1, '24 bags', 24, 'TP-912', 11350);
+  perform pg_temp.does(1, 'bill with freight', 'save_purchase_draft_v1', jsonb_build_object('p_workspace_id', a, 'p_request_id', pg_temp.req(), 'p_expected_revision', 0, 'p_payload',
+    jsonb_build_object('kind', 'bill', 'supplier_id', pg_temp.id('roaster'), 'original_reference', 'TP-912', 'original_date', '2027-07-22', 'payer_kind', 'unpaid', 'lines', jsonb_build_array(
+      jsonb_build_object('description', 'Café en grains 250 g', 'gross_cents', 11014, 'net_cents', 10440, 'tax_cents', 574, 'tax_rate_percent', 5.5, 'recoverable_tax_cents', 574),
+      jsonb_build_object('description', 'Port', 'gross_cents', 960, 'net_cents', 910, 'tax_cents', 50, 'tax_rate_percent', 5.5, 'recoverable_tax_cents', 50)))), 'purchase_id');
+  perform pg_temp.does(1, 'bill with freight joined to its order', 'link_purchase_to_order_v1', jsonb_build_object('p_workspace_id', a, 'p_purchase_id', pg_temp.id('bill with freight'),
+    'p_order_id', pg_temp.id('order with freight')));
+  perform pg_temp.does(1, 'bill with freight handed in', 'submit_purchase_v1', jsonb_build_object('p_workspace_id', a, 'p_purchase_id', pg_temp.id('bill with freight'), 'p_revision', 1, 'p_request_id', pg_temp.req()), 'state');
+  perform pg_temp.does(1, 'bill with freight approved', 'decide_purchase_v1', jsonb_build_object('p_workspace_id', a, 'p_purchase_id', pg_temp.id('bill with freight'), 'p_revision', 1, 'p_approve', true,
+    'p_reason', '', 'p_request_id', pg_temp.req()), 'state');
+  perform pg_temp.does(2, 'B4', 'session_entitlement_sell_v1', jsonb_build_object('p_workspace_id', b, 'p_request_id', pg_temp.req(), 'p_holder', pg_temp.id('Fay'),
+    'p_product_id', pg_temp.id('pass 4'), 'p_policy', 'credit', 'p_reason', 'pays by transfer'), 'invoice_id');
+  -- 28: B pays the rest of June and the July coffee in one transfer; A sees one payment for three invoices, one of them of June
+  perform clock.move('2027-07-28 09:00+02');
+  perform pg_temp.pays(2, 'A5 at B', 3039);
+  perform pg_temp.pays(2, 'A9 at B', 3349);
+  perform pg_temp.pays(2, 'A12 at B', 2010);
+  perform pg_temp.does(1, 'one transfer of B', 'record_standalone_payment_v1', jsonb_build_object('p_workspace_id', a, 'p_financial_subject_id', pg_temp.id('B at A'), 'p_amount_cents', 8398, 'p_note', '',
+    'p_method', 'bank_transfer', 'p_paid_on', '2027-07-28', 'p_invoice_ids', '{' || concat_ws(',', pg_temp.id('A5'), pg_temp.id('A9'), pg_temp.id('A12')) || '}', 'p_request_id', pg_temp.req()));
+  perform pg_temp.does(1, 'transfer of B confirmed', 'respond_to_event', jsonb_build_object('p_event_id', pg_temp.id('one transfer of B'), 'p_accept', true));
+  perform pg_temp.does(1, 'transfer of B assigned', 'apply_payment_to_invoices', jsonb_build_object('p_workspace_id', a, 'p_payment_ledger_id',
+    (select id from public.ledger_entries where event_id::text = pg_temp.id('one transfer of B')), 'p_allocations', (select jsonb_agg(jsonb_build_object('invoice_id', pg_temp.id(x.k), 'amount_cents', x.cents))
+      from (values ('A5', 3039), ('A9', 3349), ('A12', 2010)) x(k, cents))));
+  -- 29: A invoices Ana 75 printed pages; it was 57
+  perform clock.move('2027-07-29 09:00+02');
+  perform pg_temp.bills(1, 'A14', pg_temp.u(204)::text, '2027-07-29', jsonb_build_array(jsonb_build_object('line_id', gen_random_uuid(), 'description', 'Impression, pages', 'quantity', '75',
+    'unit_price', '0.30', 'basis', 'gross', 'supply', 'general', 'base_quantity', '1', 'unit', '{"code": "piece", "label": "p."}'::jsonb)));
+  -- 30: B proposes the fee statements of July; C invoices its two classes, and B links the invoice to the statement and pays it
+  perform clock.move('2027-07-30 09:00+02');
+  perform public.session_attendance_close_tick();
+  perform pg_temp.fees_of('2027-07-01', '2027-07-30', 'C2', '2', 'Souffle et mouvement, 06.07. und 20.07.2027', 17000);
+end $do$;
+select is(pg_temp.refused('2027-07-05 12:00+02'), '', 'every step of July is accepted');
+
+-- ------------------------------------------------------------------------------------------------------- the first days of August
+-- B confirms both fee statements of a month that is over; the one of Gil makes his bill, which B approves and pays
+create function pg_temp.fees_confirmed(p_month date, p_bill text, p_cents int) returns void language plpgsql as $f$
+declare b uuid := pg_temp.u(102); r record;
+begin
+  for r in select * from (values ('Jonas', 'C at B'), ('Gil', 'Gil at B')) x(who, supplier) loop
+    perform pg_temp.does(2, 'fees of ' || r.who || ' ' || p_month || ' confirmed', 'session_fee_statement_confirm_v1', jsonb_build_object('p_workspace_id', b,
+      'p_statement_id', pg_temp.statement(r.supplier, p_month), 'p_revision', (select revision from public.session_fee_statements where id = pg_temp.statement(r.supplier, p_month)),
+      'p_request_id', pg_temp.req()), 'answer');
+  end loop;
+  insert into known select p_bill, document_id::text from public.session_fee_statements where id = pg_temp.statement('Gil at B', p_month);
+  perform pg_temp.does(2, p_bill || ' approved', 'decide_purchase_v1', jsonb_build_object('p_workspace_id', b, 'p_purchase_id', pg_temp.id(p_bill), 'p_revision', 1, 'p_approve', true, 'p_reason', '',
+    'p_request_id', pg_temp.req()), 'state');
+  perform pg_temp.pays(2, p_bill, p_cents);
+end $f$;
+-- each owner has a month checked, makes and chooses the accounts it names as missing, and hands the invoices to the accountant
+create function pg_temp.month_checked(p_month date) returns void language plpgsql as $f$
+declare w uuid; v_n int; v_role text; v_account text; v_end date := (p_month + interval '1 month - 1 day')::date;
+begin
+  for v_n in 1..3 loop
+    w := pg_temp.u(100 + v_n);
+    for v_role in select d ->> 'subject' from jsonb_array_elements(pg_temp.checks(v_n, format('first check %s %s', v_n, p_month), p_month) #> '{postings,differences}') d
+        where d ->> 'block' = 'unmappedRole' order by 1 loop
+      v_account := pg_temp.does(v_n, 'account ' || v_role || ' ' || v_n, 'save_book_account', jsonb_build_object('p_workspace_id', w, 'p_issuer_site_id', pg_temp.site(v_n), 'p_id', null,
+        'p_code', upper(v_role), 'p_name', v_role, 'p_account_type', public.book_role_account_type(v_role), 'p_is_posting', true, 'p_origin', 'manual', 'p_expected_revision', 0), 'id');
+      perform pg_temp.does(v_n, 'use of ' || v_role || ' ' || v_n, 'save_book_mapping', jsonb_build_object('p_workspace_id', w, 'p_issuer_site_id', pg_temp.site(v_n), 'p_role', v_role,
+        'p_account_id', v_account, 'p_effective_from', p_month, 'p_expected_revision', 0));
+    end loop;
+    perform pg_temp.does(v_n, format('export %s %s', v_n, p_month), 'record_book_export_v1', jsonb_build_object('p_workspace_id', w, 'p_format_id', 'generic-journal', 'p_from', p_month, 'p_to', v_end,
+      'p_sha256', repeat('b', 64), 'p_bytes', 1000, 'p_rows', 10, 'p_documents', (select count(*) from public.invoices where workspace_id = w
+        and (issued_at at time zone 'Europe/Paris')::date between p_month and v_end)));
+  end loop;
+end $f$;
+-- A files its return on paper, which closes its month; the check is asked once more, and B and C close theirs
+create function pg_temp.month_closed(p_month date) returns void language plpgsql as $f$
+declare v_n int; v_end date := (p_month + interval '1 month - 1 day')::date;
+begin
+  perform pg_temp.does(1, 'return of A ' || p_month, 'save_vat_declaration', jsonb_build_object('p_workspace_id', pg_temp.u(101), 'p_period_start', p_month, 'p_period_end', v_end));
+  perform pg_temp.does(1, 'return of A filed ' || p_month, 'mark_vat_declaration_submitted', jsonb_build_object('p_declaration_id',
+    (select id from public.vat_declarations where workspace_id = pg_temp.u(101) and period_start = p_month), 'p_channel', 'manual', 'p_receipt', 'CA3-' || to_char(p_month, 'YYYY-MM')));
+  perform clock.move((v_end + 5 + time '09:00') at time zone 'Europe/Paris');
+  for v_n in 1..3 loop
+    perform pg_temp.checks(v_n, format('check %s %s', v_n, p_month), p_month);
+    continue when v_n = 1;
+    perform pg_temp.does(v_n, format('closed %s %s', v_n, p_month), 'close_book_period_v1', jsonb_build_object('p_workspace_id', pg_temp.u(100 + v_n), 'p_from', p_month, 'p_to', v_end));
+  end loop;
+end $f$;
+do $do$
+declare a uuid := pg_temp.u(101);
+begin
+  -- 1: the full membership of A costs 252.50 from now on; 2: Ana's August is invoiced at that price, and B confirms the fees of July
+  perform clock.move('2027-08-01 09:00+02');
+  perform pg_temp.does(1, 'new price', 'replace_fee_bands', jsonb_build_object('p_workspace_id', a, 'p_bands',
+    '[{"from_pct": 0, "to_pct": 50, "fee_cents": 13000, "overage_fee_cents": 0}, {"from_pct": 50, "to_pct": 100, "fee_cents": 25250, "overage_fee_cents": 0}]'::jsonb));
+  perform clock.move('2027-08-02 09:00+02');
+  perform pg_temp.does(1, 'A15', 'create_invoice', jsonb_build_object('p_workspace_id', a, 'p_member_id', pg_temp.u(204), 'p_period', '2027-08'));
+  perform pg_temp.asked('asked: an invoice to Ben for August', $q$select pg_temp.does(1, 'asked: an invoice to Ben for August', 'create_invoice',
+    jsonb_build_object('p_workspace_id', pg_temp.u(101), 'p_member_id', pg_temp.u(205), 'p_period', '2027-08'))$q$);
+  perform pg_temp.fees_confirmed('2027-07-01', 'G2', 4150);
+  perform clock.move('2027-08-03 09:00+02');
+  perform pg_temp.month_checked('2027-07-01');
+  -- 4: Ana pays the membership of July
+  perform clock.move('2027-08-04 09:00+02');
+  perform pg_temp.paid(1, 'A6', 24000, '2027-08-04');
+  perform pg_temp.month_closed('2027-07-01');
+end $do$;
+select is(pg_temp.refused('2027-07-05 12:00+02'), '', 'every step up to 5 August is accepted');
+insert into as_closed select '2027-07-01', * from pg_temp.answers('2027-07-01');
+select is((select string_agg(v, E'\n' order by k) from known where k ~ '^bags [1-5]$'), concat_ws(E'\n', 'A 8, B 8: 8 on the way, 0 accepted, 0 refused', 'A 8, B 8: 0 on the way, 5 accepted, 3 refused',
+  'A 5, B 5: 0 on the way, 5 accepted, 3 refused', 'A 8, B 8: 3 on the way, 5 accepted, 3 refused', 'A 8, B 8: 0 on the way, 8 accepted, 3 refused'),
+  'the coffee between A and B: sent, three bags refused, back, sent again, arrived; both sides show the same at each step');
+select matches(pg_temp.id('asked: an invoice to Ben for August'), '^ERR DKN04 ', 'who left in July is not invoiced for August');
+select todo('goods the buyer refused and the supplier took back cannot be sent again on their order: it takes a second one', 1);
+select ok(not pg_temp.id('asked: 3 bags on the same order') ~ '^ERR ' and not pg_temp.id('asked: 3 bags in on the same order') ~ '^ERR ',
+  'the three bags are sent again on the order they came back from, and taken in there');
+select is(pg_temp.documents(1, '2027-07-01'), 'INV-2027-0006 Ana MARTIN: 200.00 + 40.00 = 240.00; INV-2027-0007 Jonas Kern Bewegung: 224.25 + 44.85 = 269.10; INV-2027-0008 Ana MARTIN: -7.49 + -0.41 = -7.90; '
+  || 'INV-2027-0009 Atelier Souffle: 50.80 + 2.79 = 53.59; INV-2027-0010 Atelier Souffle: -19.05 + -1.05 = -20.10; INV-2027-0011 Ben ROUX: 108.33 + 21.67 = 130.00; '
+  || 'INV-2027-0012 Atelier Souffle: 19.05 + 1.05 = 20.10; INV-2027-0013 Ana MARTIN: 18.96 + 1.04 = 20.00; INV-2027-0014 Ana MARTIN: 18.75 + 3.75 = 22.50',
+  'A: the nine documents of July; the month Ben leaves in is invoiced whole, and Ana still pays the old price');
+select is(pg_temp.documents(2, '2027-07-01'), 'INV-2027-0004 Fay VERT: 62.00 + 0.00 = 62.00', 'B: the pass of Fay');
+select is(pg_temp.documents(3, '2027-07-01'), 'INV-2027-0002 Atelier Souffle: 170.00 + 0.00 = 170.00', 'C: two classes at B');
+select is(pg_temp.turnover(1, '2027-07-01'), '20 % 551.33 + 110.27; 5.5 % 62.27 + 3.42', 'A: the turnover of July for each rate');
+select is(pg_temp.filed(1, '2027-07-01'), '20 % 332.58 + 66.52; 5.5 % 62.27 + 3.42', 'A: the return of July has the services and deposits that were paid and the goods that were delivered');
+select is(pg_temp.filed(1, m, 'input'), v, words) from (values ('2027-06-01'::date, '5.5 % 170.00 + 9.35', 'A: the return of June deducts the VAT of the coffee it bought'),
+  ('2027-07-01', '5.5 % 113.50 + 6.24', 'A: the return of July deducts the VAT of coffee and freight, delivered in July and not yet paid')) x(m, v, words);
+select is(pg_temp.still_open(1, '2027-07-01'), 'customers: Ana MARTIN 262.50; suppliers: Torréfaction du Port 119.74', 'A: who still owes what; one transfer of B paid three invoices, one of them of June');
+select is(pg_temp.still_open(2, '2027-07-01'), 'customers: Fay VERT 62.00; suppliers: nothing', 'B: Emil paid the rest of June, Fay is open as long as nobody found her transfer');
+select is(pg_temp.still_open(3, '2027-07-01'), 'customers: nothing; suppliers: nothing', 'C: nothing is open');
+select is(pg_temp.money(1, '2027-07-01'), 'in 510.98, out 0.00, fees 0.00', 'A: the money of July');
+select is(pg_temp.money(2, '2027-07-01'), 'in 40.00, out 295.48, fees 0.00', 'B: the money of July as it was known when the month was closed');
+select is(pg_temp.money(3, '2027-07-01'), 'in 170.00, out 269.10, fees 0.00', 'C: the money of July');
+select is(pg_temp.stock(1, '2027-07-01'), '9 at 4.10, 20 at 4.25, 24 at 4.73 = 235.40', 'A: the coffee that came back lies in the lot it left, and the new lot carries its freight');
+select is(pg_temp.stock(2, '2027-07-01', 2), '5 at 6.70, 3 at 6.70 = 53.59', 'B: the new coffee at what it cost with its VAT');
+select is(pg_temp.fees(2, '2027-07-01'), 'Gil Serra confirmed: 41.50, generated; Jonas Kern Bewegung confirmed: 170.00, invoice', 'B: the fee statements of July');
+select is(pg_temp.passes(), 'Dora 0, Emil 6, Fay 4', 'B: the pass of Dora, bought in June, is used up in July; the one of Emil goes on');
+select is((select string_agg(k || ' ' || (v::jsonb ->> 'state'), ', ' order by k) from known where k ~ '^check [1-3] 2027-07'), 'check 1 2027-07-01 clean, check 2 2027-07-01 clean, check 3 2027-07-01 clean',
+  'the check of each business finds no difference in July');
+select is((select string_agg(format('%s %s to %s', n, p.period_from, p.period_to), '; ' order by n) from generate_series(1, 3) n
+  join public.book_periods p on p.workspace_id = pg_temp.u(100 + n) and p.reopened_at is null and p.period_from = '2027-07-01'),
+  '1 2027-07-01 to 2027-07-31; 2 2027-07-01 to 2027-07-31; 3 2027-07-01 to 2027-07-31', 'July is closed in all three');
+
+-- --------------------------------------------------------------------------------------------------- after the close, and August
+do $do$
+declare a uuid := pg_temp.u(101); b uuid := pg_temp.u(102);
+begin
+  -- 6: Ana had 57 pages printed and not 75. July is closed and its return filed: A cancels the invoice by a credit note of today and issues
+  -- the right one. B finds a transfer of Fay of 30 July: the closed month takes no payment, so B opens it again with the reason, enters the
+  -- payment on its day and closes the month
+  perform clock.move('2027-08-06 09:00+02');
+  perform pg_temp.credits('A16', 'A14', 75, '57 pages au lieu de 75');
+  perform pg_temp.bills(1, 'A17', pg_temp.u(204)::text, '2027-08-06', jsonb_build_array(jsonb_build_object('line_id', gen_random_uuid(), 'description', 'Impression, pages', 'quantity', '57',
+    'unit_price', '0.30', 'basis', 'gross', 'supply', 'general', 'base_quantity', '1', 'unit', '{"code": "piece", "label": "p."}'::jsonb)));
+  perform pg_temp.asked('payment of B4 on 2027-07-30', $q$select pg_temp.paid(2, 'B4', 6200, '2027-07-30')$q$);
+  insert into known select 'asked: money of 30 July', v from known where k = 'payment of B4 on 2027-07-30';
+  perform pg_temp.does(2, 'July opened again', 'reopen_book_period_v1', jsonb_build_object('p_workspace_id', b, 'p_period_id', (select id from public.book_periods where workspace_id = b
+    and period_from = '2027-07-01'), 'p_reason', 'Virement de Fay Vert du 30 juillet oublié'));
+  perform pg_temp.paid(2, 'B4', 6200, '2027-07-30');
+  perform pg_temp.checks(2, 'check after the correction', '2027-07-01');
+  perform pg_temp.does(2, 'July closed again', 'close_book_period_v1', jsonb_build_object('p_workspace_id', b, 'p_from', '2027-07-01', 'p_to', '2027-07-31'));
+end $do$;
+select matches(pg_temp.id('asked: money of 30 July'), '^ERR DKB08 ', 'a payment dated in the closed July is refused');
+select is((select string_agg(case when p.reopened_at is null then 'closed' else 'opened again: ' || p.reopen_reason end, '; ' order by p.closed_at) from public.book_periods p
+  where p.workspace_id = pg_temp.u(102) and p.period_from = '2027-07-01'), 'opened again: Virement de Fay Vert du 30 juillet oublié; closed', 'B: July was opened again with its reason, and is closed');
+select is(pg_temp.id('check after the correction')::jsonb ->> 'state', 'clean', 'B: the check finds no difference after the correction');
+select is(pg_temp.changed('2027-07-01'), '2 money: in 40.00, out 295.48, fees 0.00, now in 102.00, out 295.48, fees 0.00',
+  'the corrections change one answer for July, the money of B; the statement of 31 July still reads as on that day, when Fay was open');
+update as_closed set answer = 'in 102.00, out 295.48, fees 0.00' where month = '2027-07-01' and business = 2 and question = 'money';
+
+do $do$
+declare a uuid := pg_temp.u(101); b uuid := pg_temp.u(102);
+begin
+  -- 10: Ana fetches the five bags she paid a part of in July, and A invoices what is left; Emil and Fay come to the class of Gil
+  perform clock.move('2027-08-10 09:00+02');
+  perform pg_temp.sends('bags to Ana', '5 bags for Ana', '2027-08-10', 5, 1);
+  perform pg_temp.invoices_order('A19', '5 bags for Ana', '2027-08-10');
+  perform pg_temp.books('Emil', '2027-08-10');
+  perform pg_temp.books('Fay', '2027-08-10');
+  perform clock.move('2027-08-10 18:20+02');
+  perform pg_temp.comes('Emil', '2027-08-10');
+  perform pg_temp.comes('Fay', '2027-08-10');
+  -- 12: Ana pays the pages, and A the coffee and the freight of July. The freight was not on the order, so the bill was held: A releases it
+  perform clock.move('2027-08-12 09:00+02');
+  perform pg_temp.paid(1, 'A17', 1710, '2027-08-12');
+  perform pg_temp.asked('bill with freight paid', $q$select pg_temp.pays(1, 'bill with freight', 11974)$q$);
+  insert into known select 'asked: the bill before its release', v from known where k = 'bill with freight paid';
+  perform pg_temp.does(1, 'bill released', 'release_purchase_hold_v1', jsonb_build_object('p_workspace_id', a, 'p_obligation_id', o.id, 'p_revision', o.revision,
+    'p_reason', 'Port convenu par téléphone', 'p_request_id', pg_temp.req())) from public.purchase_obligations o where o.purchase_id::text = pg_temp.id('bill with freight');
+  perform pg_temp.pays(1, 'bill with freight', 11974);
+  -- 14: the rent of C is over; A invoices it less the deposit, C takes the invoice over and pays it on the 16th
+  perform clock.move('2027-08-14 09:00+02');
+  perform pg_temp.invoices_order('A18', 'rent of five days', '2027-08-13');
+  perform pg_temp.does(1, 'A18 sent', 'deliver_linked_invoice_v1', jsonb_build_object('p_invoice_id', pg_temp.id('A18'), 'p_request_id', pg_temp.req()), 'state');
+  perform pg_temp.takes_over(3, 'A18 at C', 'A18', '{"description": "Grande salle", "gross_cents": 62790, "net_cents": 52325, "tax_cents": 10465, "tax_rate_percent": 20, "recoverable_tax_cents": 0, "recognition_kind": "operating"}');
+  perform clock.move('2027-08-16 09:00+02');
+  perform pg_temp.pays(3, 'A18 at C', 62790);
+  perform pg_temp.paid(1, 'A18', 62790, '2027-08-16');
+  -- 17: Emil and Fay come to the class of C; 20: Ana pays August
+  perform pg_temp.books('Emil', '2027-08-17');
+  perform pg_temp.books('Fay', '2027-08-17');
+  perform clock.move('2027-08-17 18:20+02');
+  perform pg_temp.comes('Emil', '2027-08-17');
+  perform pg_temp.comes('Fay', '2027-08-17');
+  perform clock.move('2027-08-20 09:00+02');
+  perform pg_temp.paid(1, 'A15', 25250, '2027-08-20');
+  -- 23: Dora, whose pass is used up, buys one place and pays it; 24: she and Fay come to the class of Gil
+  perform clock.move('2027-08-23 09:00+02');
+  perform pg_temp.does(2, 'B5', 'session_entitlement_sell_v1', jsonb_build_object('p_workspace_id', b, 'p_request_id', pg_temp.req(), 'p_holder', pg_temp.id('Dora'),
+    'p_product_id', pg_temp.id('one place'), 'p_policy', 'credit', 'p_reason', 'pays by transfer'), 'invoice_id');
+  perform pg_temp.paid(2, 'B5', 1800, '2027-08-23');
+  perform pg_temp.books('Dora', '2027-08-24');
+  perform pg_temp.books('Fay', '2027-08-24');
+  perform clock.move('2027-08-24 18:20+02');
+  perform pg_temp.comes('Dora', '2027-08-24');
+  perform pg_temp.comes('Fay', '2027-08-24');
+  -- 31: the fee statements of August; B adds his fares to the one of Gil. 1 September: both confirmed, G3 paid
+  perform clock.move('2027-08-31 09:00+02');
+  perform public.session_attendance_close_tick();
+  perform pg_temp.fees_of('2027-08-01', '2027-08-31', 'C3', '1', 'Souffle et mouvement, 17.08.2027', 8500);
+  perform pg_temp.does(2, 'fares of Gil', 'session_fee_statement_line_v1', jsonb_build_object('p_workspace_id', b, 'p_statement_id', pg_temp.statement('Gil at B', '2027-08-01'),
+    'p_revision', (select revision from public.session_fee_statements where id = pg_temp.statement('Gil at B', '2027-08-01')), 'p_request_id', pg_temp.req(),
+    'p_line', '{"kind": "adjustment", "label": "Trajets", "amount_minor": 735}'::jsonb));
+  perform clock.move('2027-09-01 09:00+02');
+  perform pg_temp.fees_confirmed('2027-08-01', 'G3', 9035);
+  -- 3 to 5 September: checks, the return of A, August closed
+  perform clock.move('2027-09-03 09:00+02');
+  perform pg_temp.month_checked('2027-08-01');
+  perform clock.move('2027-09-04 09:00+02');
+  perform pg_temp.month_closed('2027-08-01');
+end $do$;
+select is(pg_temp.refused('2027-07-05 12:00+02'), '', 'every step up to 5 September is accepted');
+select matches(pg_temp.id('asked: the bill before its release'), '^ERR DKX10 ', 'A: a bill above its order is paid only after somebody released it');
+select is(pg_temp.documents(1, '2027-08-01'), 'INV-2027-0015 Ana MARTIN: 210.42 + 42.08 = 252.50; INV-2027-0016 Ana MARTIN: -18.75 + -3.75 = -22.50; INV-2027-0017 Ana MARTIN: 14.25 + 2.85 = 17.10; '
+  || 'INV-2027-0018 Ana MARTIN: 18.48 + 1.02 = 19.50; INV-2027-0019 Jonas Kern Bewegung: 523.25 + 104.65 = 627.90',
+  'A: the five documents of August, with the new price, the cancelled invoice, and both deposits taken off');
+select is(pg_temp.documents(2, '2027-08-01'), 'INV-2027-0005 Dora BLANC: 18.00 + 0.00 = 18.00', 'B: one place for Dora');
+select is(pg_temp.documents(3, '2027-08-01'), 'INV-2027-0003 Atelier Souffle: 85.00 + 0.00 = 85.00', 'C: one class at B');
+select is(pg_temp.turnover(1, '2027-08-01'), '20 % 729.17 + 145.83; 5.5 % 18.48 + 1.02', 'A: the turnover of August for each rate');
+select is(pg_temp.filed(1, '2027-08-01'), '20 % 947.92 + 189.58; 5.5 % 18.48 + 1.02', 'A: the return of August has what was paid in August, and neither the cancelled invoice nor its credit note');
+select is(pg_temp.filed(1, '2027-08-01', 'input'), 'none', 'A: the coffee and the freight paid in August were deducted in July');
+select is(pg_temp.still_open(1, '2027-08-01'), 'customers: Ana MARTIN 19.50; suppliers: nothing', 'A: Ana owes the rest of her five bags');
+select is(pg_temp.still_open(2, '2027-08-01'), 'customers: nothing; suppliers: nothing', 'B: nothing is open');
+select is(pg_temp.still_open(3, '2027-08-01'), 'customers: nothing; suppliers: nothing', 'C: nothing is open');
+select is(pg_temp.money(1, '2027-08-01'), 'in 1137.50, out 119.74, fees 0.00', 'A: the money of August');
+select is(pg_temp.money(2, '2027-08-01'), 'in 18.00, out 126.50, fees 0.00', 'B: the money of August');
+select is(pg_temp.money(3, '2027-08-01'), 'in 85.00, out 627.90, fees 0.00', 'C: the money of August');
+select is(pg_temp.stock(1, '2027-08-01'), '4 at 4.10, 20 at 4.25, 24 at 4.73 = 214.90', 'A: the five bags of Ana left the opening lot');
+select is(pg_temp.stock(2, '2027-08-01', 2), '5 at 6.70, 3 at 6.70 = 53.59', 'B: the stock of July has not moved');
+select is(pg_temp.fees(2, '2027-08-01'), 'Gil Serra confirmed: 90.35, generated; Jonas Kern Bewegung confirmed: 85.00, invoice', 'B: the fee statements of August, with the fares of Gil');
+select is(pg_temp.passes(), 'Dora 0, Emil 4, Fay 1', 'B: the pass of Emil, bought in June, was used in three months');
+select is((select string_agg(k || ' ' || (v::jsonb ->> 'state'), ', ' order by k) from known where k ~ '^check [1-3] 2027-08'), 'check 1 2027-08-01 clean, check 2 2027-08-01 clean, check 3 2027-08-01 clean',
+  'the check of each business finds no difference in August');
+select is((select string_agg(format('%s %s to %s', n, p.period_from, p.period_to), '; ' order by n, p.period_from) from generate_series(1, 3) n
+  join public.book_periods p on p.workspace_id = pg_temp.u(100 + n) and p.reopened_at is null), (select string_agg(format('%s %s to %s', n, m::date, (m + interval '1 month - 1 day')::date), '; ' order by n, m)
+    from generate_series(1, 3) n, generate_series('2027-06-01'::timestamp, '2027-08-01', '1 month') m), 'the three months are closed in all three');
+select is(pg_temp.changed(m), '', format('every answer for %s reads as it did when the month was closed', to_char(m, 'YYYY-MM'))) from (values ('2027-06-01'::date), ('2027-07-01')) x(m);
 
 select * from finish();
 rollback;
