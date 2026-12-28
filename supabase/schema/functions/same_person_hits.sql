@@ -98,11 +98,9 @@ begin
               join public.members a on a.user_id = p.id and a.workspace_id::text = v_space
              where v_people
             union
-            select a.id from (select a.id from public.members a
-             where v_people and a.workspace_id::text = v_space and public.person_compared_keys(a.managed_name, '', '', '', '', '', '', '', '') && v_names offset 0) a
+            select a.id from (select a.id from public.members a where v_people and a.workspace_id::text = v_space and public.person_compared_keys(a.managed_name, '', '', '', '', '', '', '', '') && v_names offset 0) a
             union
-            select b.member_id from (select b.member_id from public.billing_parties b
-             where v_people and b.workspace_id::text = v_space and public.person_compared_keys(b.first_name, b.last_name, b.company, b.vat_id, b.legal_id, b.email, b.phone, b.postal_code, b.country_code) && v_names offset 0) b) s
+            select b.member_id from (select b.member_id from public.billing_parties b where v_people and b.workspace_id::text = v_space and public.person_compared_keys(b.first_name, b.last_name, b.company, b.vat_id, b.legal_id, b.email, b.phone, b.postal_code, b.country_code) && v_names offset 0) b) s
       join public.members m on m.id = s.id
   ), people as (
     select m.id, m as member, b as party, x.company,

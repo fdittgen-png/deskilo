@@ -25,15 +25,13 @@ begin
     -- the order of its key, because the places are put together without doubles, and compares every record.
     ('same_person_hits(uuid,jsonb,text,uuid,jsonb,uuid[])',
      $p$select a\.id from public\.members a\s+(where v_people and a\.workspace_id::text = v_space and public\.person_compared_keys\(a\.managed_name, '', '', '', '', '', '', '', ''\) && v_names)$p$,
-     $n$select a.id from (select a.id from public.members a
-             \1 offset 0) a$n$),
+     $n$select a.id from (select a.id from public.members a \1 offset 0) a$n$),
     ('same_person_hits(uuid,jsonb,text,uuid,jsonb,uuid[])',
-     $p$select b\.member_id from public\.billing_parties b\s+(where v_people and b\.workspace_id::text = v_space and public\.person_compared_keys\([^()]*\) && v_names)\) s$p$,
-     $n$select b.member_id from (select b.member_id from public.billing_parties b
-             \1 offset 0) b) s$n$),
+     $p$select b\.member_id from public\.billing_parties b\s+(where v_people and b\.workspace_id::text = v_space and public\.person_compared_keys\([^()]*\) && v_names)$p$,
+     $n$select b.member_id from (select b.member_id from public.billing_parties b \1 offset 0) b$n$),
     -- the names of the lines and of the records are computed once, not again for each line
-    ('take_on_written_alike(uuid,text,uuid[],uuid[])', $p$with entered as \($p$, $n$with entered as materialized ($n$),
-    ('take_on_written_alike(uuid,text,uuid[],uuid[])', $p$\), held as \($p$, $n$), held as materialized ($n$)
+    ('take_on_written_alike(uuid,text,uuid[],uuid[])', $p$with entered as (\W+select r\.id)$p$, $n$with entered as materialized \1$n$),
+    ('take_on_written_alike(uuid,text,uuid[],uuid[])', $p$held as (\W+select p\.member_id)$p$, $n$held as materialized \1$n$)
     ) v(fn, pattern, new) loop
     v_def := pg_temp.place_replace(pg_get_functiondef(('public.' || v_p.fn)::regprocedure), v_p.pattern, v_p.new);
     if v_def is null then raise exception '1481: the place in % is not there exactly once: %', v_p.fn, left(v_p.pattern, 60) using errcode = 'DKG11'; end if;
