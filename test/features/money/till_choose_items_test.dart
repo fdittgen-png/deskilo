@@ -305,4 +305,21 @@ void main() {
     expect(find.byKey(_save), findsNothing);
     expect(find.byType(SnackBar), findsOneWidget);
   });
+
+  testWidgets('a till that is resized keeps what it says and its buttons, with nothing in the basket', (tester) async {
+    await _open(tester, _Shop([_item('beer', 'Beer', sold: true), _item('soup', 'Soup')]), pages: [
+      _page('Drinks', [TillCell(kindWire: TillWidgetKind.itemKey.wire, col: 0, row: 0, params: tillItemKeyParams('beer', 'Beer'))]),
+      _page('Plats'),
+    ]);
+    await _tap(tester, 'till-layout-tab-1');
+    for (final size in [_sizes[1], _sizes[2], _sizes[0]]) {
+      tester.view.physicalSize = size;
+      await _settle(tester);
+      expect(find.text('No item in Plats yet'), findsOneWidget, reason: 'at ${size.width}');
+      expect(find.byKey(_choose).hitTestable(), findsOneWidget);
+      expect(tester.getSize(find.byKey(_choose)).width, size.width < 600 ? greaterThan(size.width * .9) : lessThan(size.width / 3));
+    }
+    await _tap(tester, 'till-choose-items');
+    expect(find.byKey(_save), findsOneWidget);
+  });
 }

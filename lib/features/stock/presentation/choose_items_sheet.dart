@@ -145,10 +145,12 @@ List<Widget> _fields(BuildContext context, _Choice choice, VoidCallback refresh,
           refresh();
         },
         title: item.name,
-        caption: Text([
-          if (!choice.ticked(item)) l10n.chooseItemsNotOnSale,
-          if (item.hasVariants) l10n.chooseItemsVariants,
-        ].join(' · ')),
+        caption: choice.ticked(item) && !item.hasVariants
+            ? null
+            : Text([
+                if (!choice.ticked(item)) l10n.chooseItemsNotOnSale,
+                if (item.hasVariants) l10n.chooseItemsVariants,
+              ].join(' · ')),
         amount: ItemPrice.cell(l10n, item.priceCents, money.money),
       ),
   ];
