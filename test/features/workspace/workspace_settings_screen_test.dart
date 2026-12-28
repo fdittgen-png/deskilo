@@ -110,40 +110,6 @@ void main() {
     expect(find.text('Invoice register'), findsOneWidget);
   });
 
-  testWidgets('a field refused in a section that was left is brought back with it', (tester) async {
-    tester.platformDispatcher.textScaleFactorTestValue = 2;
-    addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
-    final workspace = await pumpWorkspaceSettings(tester, expand: false, size: const Size(320, 1100));
-    expect(find.byKey(const Key('workspaceSettingsWhatsappGroup')), findsNothing);
-    await tapSection(tester, 'workspace-section-community');
-    await tester.pumpAndSettle();
-    final whatsapp = find.byKey(const Key('workspaceSettingsWhatsappGroup'));
-    await tester.ensureVisible(whatsapp);
-    await tester.pumpAndSettle();
-    await tester.enterText(whatsapp, 'https://example.invalid/');
-    await tester.pump();
-    expect(tester.getRect(find.byKey(const Key('workspaceSettingsSave'))).bottom, lessThanOrEqualTo(1100));
-    final invitation = find.byKey(const Key('workspaceSettingsInvitationTemplate'));
-    await tester.ensureVisible(invitation);
-    await tester.pumpAndSettle();
-    await tester.enterText(invitation, 'Hello {firstname}');
-    await toggleWorkspaceSettingsGroup(tester, 'community');
-    expect(find.byKey(const Key('workspaceSettingsWhatsappGroup')), findsNothing);
-    await tester.tap(find.byKey(const Key('workspaceSettingsSave')));
-    await tester.pumpAndSettle();
-    expect(find.text('Must be a chat.whatsapp.com invite link'), findsOneWidget);
-    expect(tester.getRect(whatsapp).top, greaterThanOrEqualTo(0));
-    expect(tester.getRect(whatsapp).bottom, lessThan(1100));
-    expect(workspace.settingsSaves, isEmpty);
-    expect(tester.widget<TextField>(find.descendant(of: invitation, matching: find.byType(TextField), matchRoot: true)).controller!.text, 'Hello {firstname}');
-    await tester.enterText(whatsapp, '');
-    await tester.pump();
-    await tester.tap(find.byKey(const Key('workspaceSettingsSave')));
-    await tester.pumpAndSettle();
-    expect(workspace.settingsSaves, hasLength(1));
-    expect(tester.takeException(), isNull);
-  });
-
   testWidgets('configuration export uses its saved template and workspace image',
       (tester) async {
     final money = DemoMoney()
@@ -419,31 +385,6 @@ void main() {
     expect(saved.wise, '@deskilo');
   });
 
-  testWidgets(
-      'a valid WhatsApp group link rides the same Save through the '
-      'repository (#231)', (tester) async {
-    final workspace = await pumpWorkspaceSettings(tester, section: 'community');
-    await tester.enterText(
-      find.byKey(const Key('workspaceSettingsWhatsappGroup')),
-      'https://chat.whatsapp.com/AbCdEf123456',
-    );
-    await tester.pump();
-    await tester.tap(find.byKey(const Key('workspaceSettingsSave')));
-    await tester.pumpAndSettle();
-
-    expect(
-      workspace.lastWhatsappGroup,
-      'https://chat.whatsapp.com/AbCdEf123456',
-    );
-    // The fake writes it back onto the workspace — the saved link
-    // re-seeds the field on reload.
-    expect(
-      workspace.workspaces[0].whatsappGroup,
-      'https://chat.whatsapp.com/AbCdEf123456',
-    );
-    expect(find.text('Workspace saved.'), findsOneWidget);
-  });
-
   testWidgets('non-owners see no Workspace entry in settings',
       (tester) async {
     final workspace = FakeWorkspaceRepository.withWorkspace();
@@ -663,7 +604,7 @@ void main() {
       expect(save.expectedModifiedAt, opened);
       expect(save.timezone, 'Europe/Zurich');
       expect(save.toSettings().keys, containsAll(<String>[
-        'country_code', 'currency_code', 'timezone', 'whatsapp_group',
+        'country_code', 'currency_code', 'timezone',
         'address', 'default_locale', 'desk_opacity', 'invitation_templates',
         'new_member_defaults',
       ]));
@@ -713,9 +654,9 @@ void main() {
 
     Future<void> saveAnUnrelatedField(WidgetTester tester) async {
       await openWorkspaceSettingsGroups(tester, ids: const ['community']);
-      final field = find.byKey(const Key('workspaceSettingsWhatsappGroup'));
+      final field = find.byKey(const Key('workspaceSettingsInvitationTemplate'));
       await tester.ensureVisible(field);
-      await tester.enterText(field, 'https://chat.whatsapp.com/abc123');
+      await tester.enterText(field, 'Welcome');
       await tester.pump();
       await tester.tap(find.byKey(const Key('workspaceSettingsSave')));
       await tester.pump();
@@ -737,7 +678,7 @@ void main() {
           reason: 'the server keeps what it has when the key is absent');
       expect(workspace.newMemberDefaults['ws-1'], configured,
           reason: 'the configured 50 % / pay-as-you-go survived the Save');
-      expect(workspace.workspaces[0].whatsappGroup, 'https://chat.whatsapp.com/abc123',
+      expect(sent.invitationTemplates.values, contains('Welcome'),
           reason: 'the field that WAS edited still saved');
     });
 

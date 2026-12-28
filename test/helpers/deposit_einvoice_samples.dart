@@ -10,16 +10,23 @@ Map<String, EInvoiceInput> depositEinvoiceSamples({required InvoiceParty seller,
   final deposit = depositInvoice(twoRateDeposit);
   final last = finalInvoice(twoRateGoods, twoRateDeposit);
   final even = finalInvoice(twoRateDeposit, twoRateDeposit);
+  final changed = finalInvoiceAfterRateChange();
+  final whole = finalInvoiceAtNewRate();
+  final received = depositInvoice(twoRateDeposit, receivedOn: '2026-11-27');
   return {
     for (final (name, invoice) in [
       ('deposit', deposit),
       ('deposit-final', last),
       ('deposit-credit-note', creditNoteOf(last)),
       ('deposit-credit-note-zero', creditNoteOf(even)),
+      ('deposit-rate-change', changed),
+      ('deposit-rate-change-credit-note', creditNoteOf(changed)),
+      ('deposit-new-rate-whole', whole),
+      ('deposit-received-before', received),
     ])
       name: () {
-        // both final invoices have one id: the credit note of the even one cites that one
-        final cited = [deposit, if (name.endsWith('zero')) even else last];
+        // the final invoices have one id: a credit note cites the one it gives back
+        final cited = [deposit, if (name.endsWith('zero')) even else if (name.contains('rate-change')) changed else if (name.contains('new-rate')) whole else last];
         final input = depositInput(
           invoice,
           preceding: precedingInvoiceOf(invoice, cited),

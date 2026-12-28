@@ -722,6 +722,9 @@
       }
     }
   },
+  "invoicePdfFinal": "Factura final",
+  "invoicePdfFinalNumber": "Factura final {number}",
+  "invoicePdfDepositReceived": "Pago recibido el {date}",
   "invoicePdfDeposit": "Factura de anticipo",
   "invoicePdfDepositNumber": "Factura de anticipo {number}",
   "invoicePdfCreditNote": "Nota de crédito",

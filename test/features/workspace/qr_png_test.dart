@@ -3,7 +3,7 @@
 // buildQrPng returns a decodable PNG of the requested size.
 import 'dart:ui' as ui;
 
-import 'package:deskilo/features/workspace/presentation/qr_png.dart';
+import 'package:deskilo/core/ui/qr_png.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {

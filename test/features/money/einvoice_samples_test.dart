@@ -365,7 +365,9 @@ String _associationSample(String day) => buildChannelEInvoiceXml(
 
 /// #4162 — the measured-line samples, validated beside the format ones.
 final _measuredSamples = {
-  for (final name in ['deposit', 'deposit-final', 'deposit-credit-note', 'deposit-credit-note-zero']) ...['en16931-ubl-$name.xml', 'en16931-cii-$name.xml'],
+  for (final name in ['deposit', 'deposit-final', 'deposit-credit-note', 'deposit-credit-note-zero', 'deposit-rate-change', 'deposit-rate-change-credit-note', 'deposit-new-rate-whole', 'deposit-received-before']) ...['en16931-ubl-$name.xml', 'en16931-cii-$name.xml'],
+  'xrechnung-deposit-new-rate-whole.xml',
+  'xrechnung-deposit-received-before.xml',
   'en16931-ubl-measured.xml',
   'en16931-cii-measured.xml',
   'en16931-ubl-credit-note.xml',
@@ -854,6 +856,19 @@ Future<Map<String, Uint8List>> _samples() async {
       'en16931-ubl-$name.xml': utf8.encode(buildInvoiceUbl(input)),
       'en16931-cii-$name.xml': utf8.encode(buildInvoiceCii(input)),
     },
+    // a German final invoice after a change of the rate: the group of the old rate is below zero
+    'xrechnung-deposit-new-rate-whole.xml': utf8.encode(
+      buildInvoiceUbl(
+        depositEinvoiceSamples(seller: _sellerDe, buyer: _buyerDe)['deposit-new-rate-whole']!,
+        profile: UblProfile.xrechnung,
+      ),
+    ),
+    'xrechnung-deposit-received-before.xml': utf8.encode(
+      buildInvoiceUbl(
+        depositEinvoiceSamples(seller: _sellerDe, buyer: _buyerDe)['deposit-received-before']!,
+        profile: UblProfile.xrechnung,
+      ),
+    ),
     'peppol-bis.xml': utf8.encode(
       profiled(
         UblProfile.peppolBis,

@@ -31,7 +31,7 @@ Sie möchten sehen, wer in Ihrem Workspace ist, wer heute da ist und wer gleich 
 
 - Es werden nur aktive Mitglieder aufgelistet, in alphabetischer Reihenfolge.
 - In der Liste steht keine E-Mail-Adresse. Administratoren und Inhaber finden eine Person über ihre Adresse und lesen sie auf der Seite der Person. Mitglieder sehen keine Adresse: Zwischen Mitgliedern bleibt der Kontakt freiwillig.
-- Hat Ihr Inhaber eine WhatsApp-Gruppe eingerichtet, steht über der Liste eine Zeile **WhatsApp-Gruppe öffnen**.
+- Die WhatsApp-Gruppen, die für Sie gedacht sind, stehen über der Liste. Ein Tipp öffnet die Gruppe in WhatsApp; im Menü der Zeile stehen **Ich bin dabei** und **Der Link funktioniert nicht**.
 
 **Siehe auch:** [Die Seite eines Mitglieds](help:user.collaborate.member-page) · [Einem Mitglied schreiben](help:user.collaborate.contact)
 

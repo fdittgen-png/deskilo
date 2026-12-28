@@ -15,9 +15,10 @@ import '../core/backend/app_floor.dart';
 import '../core/backend/schema_version.dart';
 import '../core/instance/app_compatibility.dart';
 import '../core/instance/schema_compatibility.dart';
-import '../core/navigation/routes.dart' show kHomeAddress;
+import '../core/navigation/routes.dart' show Routes, kHomeAddress;
 import '../features/auth/providers/auth_providers.dart';
 import '../features/kiosk/providers/kiosk_mode.dart';
+import '../features/members/domain/whatsapp_group_address.dart';
 import '../features/money/application/arrived_accounting_sign_in.dart';
 import '../features/money/domain/accounting_sign_in_return.dart';
 import '../features/profile/providers/profile_providers.dart';
@@ -48,6 +49,10 @@ String? appRedirect(RouteEnv env, GoRouterState state) {
         .hold(Uri(scheme: 'deskilo', host: 'join', query: state.uri.query)
             .toString());
     return const EntryIntent.join('invitation-link').destination;
+  }
+  // The QR code of a WhatsApp group names its page: from here on it is an address like any other, which waits through a sign-in.
+  if (WhatsappGroupAddress.of(state.uri) case final group?) {
+    return Routes.whatsappGroupOf(group.groupId, workspaceId: group.workspaceId);
   }
   // #3906 — an accounting target's sign-in sent back: its code and state
   // leave the address at once and are held in memory for the page that

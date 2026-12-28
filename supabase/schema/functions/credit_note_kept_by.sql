@@ -28,7 +28,7 @@ begin
                                           where c.workspace_id = v_deposit.workspace_id and c.credit_of_invoice_id = v_deposit.id
                                             and c.voided_at is null), 0)
        <> (select -sum((l ->> 'amount_cents')::bigint) from jsonb_array_elements(v_final.lines) l
-            where l #>> '{commercial,deposit,invoice_id}' = v_deposit.id::text) then
+            where l #>> '{commercial,deposit,invoice_id}' = v_deposit.id::text and l #>> '{commercial,deposit,role}' = 'deducted') then
       return coalesce((select c.number from public.invoices c
                         where c.workspace_id = v_deposit.workspace_id and c.credit_of_invoice_id = v_deposit.id and c.voided_at is null
                         order by c.issued_at desc limit 1), v_deposit.number);

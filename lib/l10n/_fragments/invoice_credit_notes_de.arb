@@ -24,6 +24,10 @@
   "@invoiceCreditNoteIntro": {
     "description": "#4558 the credit note of an issued invoice"
   },
+  "invoiceCreditNoteTogether": "Die Zeilen dieser Anzahlung werden zusammen gutgeschrieben, in derselben Menge.",
+  "@invoiceCreditNoteTogether": {
+    "description": "under a quantity field of a credit note: the two lines about the part paid in advance and the line that takes the deposit off are credited in one quantity; typing in one fills the others"
+  },
   "invoiceCreditNoteLineLabel": "{line}: bis {left}",
   "@invoiceCreditNoteLineLabel": {
     "description": "#4558 the credit note of an issued invoice",

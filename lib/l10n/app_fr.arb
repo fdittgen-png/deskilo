@@ -7099,7 +7099,7 @@
   "creditRefusedDayBefore": "Le jour du remboursement ne peut pas précéder l’avoir.",
   "creditRefusedDayFuture": "Le jour du remboursement ne peut pas être dans le futur.",
   "creditRefusedDepositDeducted": "La facture {number} déduit cet acompte. Créditez d’abord la facture {number}, puis celle-ci.",
-  "creditRefusedDepositLine": "Cette facture déduit un acompte. Créditez tout ce qui est revenu dans un seul avoir, avec la ligne qui déduit l’acompte. Si un avoir précédent a déjà épuisé la facture, annulez-le d’abord et refaites-le avec cette ligne.",
+  "creditRefusedDepositLine": "Cette facture déduit un acompte. Créditez tout ce qui est revenu dans un seul avoir, avec toutes les lignes de l’acompte. Si un avoir précédent a déjà épuisé la facture, annulez-le d’abord et refaites-le avec ces lignes.",
   "creditRefusedGoods": "Choisissez où vont les marchandises.",
   "creditRefusedPlace": "Cet emplacement ne reçoit pas de marchandises. Choisissez un autre emplacement actif de votre stock.",
   "creditRefusedReasonLong": "Le motif est trop long. Utilisez au plus {max} caractères.",
@@ -8166,7 +8166,7 @@
   "depositHoldCheckAgain": "La facture d’acompte {number} doit être payée avant que le solde soit facturé. Vérifiez à nouveau la facture pour voir si elle l’est.",
   "depositHoldExceeds": "La facture d’acompte {number} déduit plus que ce qu’il y a à facturer : le solde serait inférieur à zéro. Annulez la facture d’acompte par un avoir, puis facturez le tout.",
   "depositHoldPartly": "La facture d’acompte {number} n’est payée qu’en partie : {amount} restent dus. Le solde peut être facturé dès qu’elle est entièrement payée, ou annulée par un avoir.",
-  "depositHoldRateChanged": "Le taux de TVA a changé depuis l'émission de la facture d'acompte : l'application ne peut donc pas établir la facture finale. Un conseiller fiscal peut dire comment facturer cette vente.",
+  "depositHoldRateChanged": "Le taux de TVA de cette vente a changé et la facture d'acompte porte l'ancien taux : l'application ne peut donc pas établir la facture finale. Un conseiller fiscal peut dire comment facturer cette vente.",
   "depositHoldUnpaid": "La facture d’acompte {number} n’est pas encore payée : {amount} restent dus. Le solde peut être facturé dès qu’elle est payée, ou annulée par un avoir.",
   "deskCustomerBookingCancelled": "Annulée",
   "deskCustomerBookingCancelledLate": "Annulée tardivement",
@@ -13481,7 +13481,7 @@
   },
   "guideHostNotOnScreen": "Ouvrez la page de l’étape, puis suivez les étapes précédentes pour afficher ce contrôle.",
   "guideHostOpenLabel": "Ouvrez « {label} ».",
-  "guideHostOpenRecord": "{kind, select, absence{Ouvrez l’absence voulue.} bill{Ouvrez la facture voulue.} booking{Ouvrez la réservation voulue.} conversation{Ouvrez la conversation voulue.} count{Ouvrez le comptage voulu.} customer{Ouvrez le client voulu.} engagement{Ouvrez la prestation voulue.} file{Ouvrez le fichier voulu.} invoice{Ouvrez la facture voulue.} item{Ouvrez l’article voulu.} level{Ouvrez l’étage voulu.} member{Ouvrez le membre voulu.} movement{Ouvrez le mouvement voulu.} order{Ouvrez la commande voulue.} organisation{Ouvrez l’organisation voulue.} place{Ouvrez la place voulue.} plan{Ouvrez la formule voulue.} project{Ouvrez le projet voulu.} purchaseOrder{Ouvrez le bon de commande voulu.} quote{Ouvrez le devis voulu.} recurringCost{Ouvrez le coût récurrent voulu.} report{Ouvrez le rapport voulu.} request{Ouvrez la demande voulue.} session{Ouvrez la séance voulue.} step{Ouvrez l’étape voulue.} supplier{Ouvrez le fournisseur voulu.} till{Ouvrez la caisse voulue.} vatReturn{Ouvrez la déclaration de TVA voulue.} other{Ouvrez l’élément voulu.}}",
+  "guideHostOpenRecord": "{kind, select, absence{Ouvrez l’absence voulue.} bill{Ouvrez la facture voulue.} booking{Ouvrez la réservation voulue.} conversation{Ouvrez la conversation voulue.} count{Ouvrez le comptage voulu.} customer{Ouvrez le client voulu.} engagement{Ouvrez la prestation voulue.} file{Ouvrez le fichier voulu.} invoice{Ouvrez la facture voulue.} item{Ouvrez l’article voulu.} level{Ouvrez l’étage voulu.} member{Ouvrez le membre voulu.} movement{Ouvrez le mouvement voulu.} order{Ouvrez la commande voulue.} organisation{Ouvrez l’organisation voulue.} place{Ouvrez la place voulue.} plan{Ouvrez la formule voulue.} project{Ouvrez le projet voulu.} purchaseOrder{Ouvrez le bon de commande voulu.} quote{Ouvrez le devis voulu.} recurringCost{Ouvrez le coût récurrent voulu.} report{Ouvrez le rapport voulu.} request{Ouvrez la demande voulue.} session{Ouvrez la séance voulue.} step{Ouvrez l’étape voulue.} supplier{Ouvrez le fournisseur voulu.} till{Ouvrez la caisse voulue.} vatReturn{Ouvrez la déclaration de TVA voulue.} whatsappGroup{Ouvrez le groupe WhatsApp voulu.} other{Ouvrez l’élément voulu.}}",
   "@guideHostOpenRecord": {
     "description": "A guide step on the page of one record, while none is open; the kind comes from the page.",
     "placeholders": {
@@ -13547,7 +13547,7 @@
   "guideHostUncertain": "La réponse n'est pas arrivée. Vérifiez si l'action a eu lieu avant de réessayer.",
   "guideHostWaiting": "En attente du résultat…",
   "guidePageUnnamed": "une autre page",
-  "guideRecordKind": "{kind, select, absence{Absence} bill{Facture} booking{Réservation} conversation{Conversation} count{Comptage} customer{Client} engagement{Prestation} file{Fichier} invoice{Facture} item{Article} level{Étage} member{Membre} movement{Mouvement} order{Commande} organisation{Organisation} place{Place} plan{Formule} project{Projet} purchaseOrder{Bon de commande} quote{Devis} recurringCost{Coût récurrent} report{Rapport} request{Demande} session{Séance} step{Étape} supplier{Fournisseur} till{Caisse} vatReturn{Déclaration de TVA} other{Élément}}",
+  "guideRecordKind": "{kind, select, absence{Absence} bill{Facture} booking{Réservation} conversation{Conversation} count{Comptage} customer{Client} engagement{Prestation} file{Fichier} invoice{Facture} item{Article} level{Étage} member{Membre} movement{Mouvement} order{Commande} organisation{Organisation} place{Place} plan{Formule} project{Projet} purchaseOrder{Bon de commande} quote{Devis} recurringCost{Coût récurrent} report{Rapport} request{Demande} session{Séance} step{Étape} supplier{Fournisseur} till{Caisse} vatReturn{Déclaration de TVA} whatsappGroup{Groupe WhatsApp} other{Élément}}",
   "@guideRecordKind": {
     "description": "The page of one record, named after the kind of record it shows.",
     "placeholders": {
@@ -14647,6 +14647,10 @@
       }
     }
   },
+  "invoiceCreditNoteTogether": "Les lignes de cet acompte sont créditées ensemble, dans la même quantité.",
+  "@invoiceCreditNoteTogether": {
+    "description": "under a quantity field of a credit note: the two lines about the part paid in advance and the line that takes the deposit off are credited in one quantity; typing in one fills the others"
+  },
   "invoiceCreditNoteUnknown": "La réponse n’est pas arrivée : on ne sait pas si l’avoir a été émis. Cherchez-le d’abord. Renvoyer les mêmes lignes ne crédite jamais deux fois.",
   "@invoiceCreditNoteUnknown": {
     "description": "#4558 the credit note of an issued invoice"
@@ -15713,6 +15717,7 @@
   },
   "invoicePdfDeposit": "Facture d'acompte",
   "invoicePdfDepositNumber": "Facture d'acompte {number}",
+  "invoicePdfDepositReceived": "Paiement reçu le {date}",
   "invoicePdfDescription": "Description",
   "invoicePdfDueOn": "Échéance",
   "@invoicePdfDueOn": {
@@ -15722,6 +15727,8 @@
   "@invoicePdfExemptCertificate": {
     "description": "#2362 sales tax: invoicePdfExemptCertificate"
   },
+  "invoicePdfFinal": "Facture finale",
+  "invoicePdfFinalNumber": "Facture finale {number}",
   "invoicePdfIssuedBy": "Émise par",
   "invoicePdfIssuedByName": "Émise par {name}",
   "invoicePdfIssuedOn": "Émise le",
@@ -26870,6 +26877,10 @@
   "@reportFieldMeaningExemptionReason": {
     "description": "#966 report guide: meaning of exemption_reason"
   },
+  "reportFieldMeaningFinalInvoice": "Vrai sur une facture qui déduit une facture d'acompte",
+  "@reportFieldMeaningFinalInvoice": {
+    "description": "report guide: meaning of final_invoice"
+  },
   "reportFieldMeaningHasVat": "Vrai quand la TVA s'applique",
   "@reportFieldMeaningHasVat": {
     "description": "#966 report guide: meaning of has_vat"
@@ -28966,6 +28977,7 @@
   "@searchWordsSettingTakeOnMaxRows": {
     "description": "other words the setting for the lines of a file is found by, comma separated"
   },
+  "searchWordsWhatsappGroups": "discussion, lien du groupe, lien d'invitation, code QR, affiche",
   "seatDayAhead": "À venir",
   "@seatDayAhead": {
     "description": "#903 seat day timeline: seatDayAhead"
@@ -40233,6 +40245,62 @@
   "whatsappAskOnly": "Seulement demander",
   "whatsappAsked": "{name} demande votre numéro WhatsApp.",
   "whatsappFieldLabel": "Numéro WhatsApp",
+  "whatsappFirstStep": "Rejoindre le groupe WhatsApp",
+  "whatsappForActivity": "Les personnes d'une activité",
+  "whatsappForClass": "Les personnes d'un cours",
+  "whatsappForCourse": "Les personnes d'un cycle sur plusieurs dates",
+  "whatsappForEverybody": "Tout le monde",
+  "whatsappForGone": "n'existe plus",
+  "whatsappForRoles": "Certains rôles",
+  "whatsappForSite": "Les personnes d'un site",
+  "whatsappForUnknown": "Défini dans une version plus récente de l'application",
+  "whatsappForWhich": "Lequel",
+  "whatsappGroupAdd": "Ajouter un groupe",
+  "whatsappGroupBrokenReplaced": "Ce lien a été remplacé entre-temps. Essayez le nouveau.",
+  "whatsappGroupBrokenThanks": "Merci, c'est noté.",
+  "whatsappGroupDeleteAsk": "Supprimer le groupe « {name} » ?",
+  "whatsappGroupDeleteWhat": "Son lien disparaît, ainsi que ce que les personnes en ont dit. Un code QR imprimé ne mène alors plus nulle part. Le groupe dans WhatsApp reste tel quel.",
+  "whatsappGroupEdit": "Modifier le groupe",
+  "whatsappGroupFailed": "Cela n'a pas fonctionné. Rien n'a été modifié. Réessayez.",
+  "whatsappGroupFor": "Pour qui",
+  "whatsappGroupForInvalid": "Choisissez à qui s'adresse le groupe.",
+  "whatsappGroupGone": "Ce groupe n'existe plus. Fermez le formulaire et regardez de nouveau la liste.",
+  "whatsappGroupHowCopy": "Copiez-y le lien et saisissez-le ici.",
+  "whatsappGroupHowFind": "Dans WhatsApp, ouvrez le groupe, touchez son nom et choisissez « Inviter via un lien ».",
+  "whatsappGroupHowReset": "Si vous réinitialisez le lien dans WhatsApp, l'ancien ne fonctionne plus : saisissez alors le nouveau ici.",
+  "whatsappGroupInUse": "Utilisé",
+  "whatsappGroupInUseHelp": "Désactivé, le groupe n'est montré à personne.",
+  "whatsappGroupJoinedMark": "Vous avez dit que vous en faites partie",
+  "whatsappGroupLink": "Lien d'invitation",
+  "whatsappGroupLinkIncomplete": "Le lien n'est pas une invitation complète",
+  "whatsappGroupLinkInvalid": "Saisissez le lien d'invitation complet, tel que WhatsApp le donne : https://chat.whatsapp.com/…",
+  "whatsappGroupListChanged": "Quelqu'un a modifié les groupes entre-temps. Voici la liste actuelle.",
+  "whatsappGroupMenuBroken": "Le lien ne fonctionne pas",
+  "whatsappGroupMenuBrokenBack": "Le lien fonctionne finalement",
+  "whatsappGroupMenuJoined": "J'en fais partie",
+  "whatsappGroupMenuNotJoined": "Je n'en fais plus partie",
+  "whatsappGroupName": "Nom",
+  "whatsappGroupNameInvalid": "Saisissez un nom de 80 caractères au plus.",
+  "whatsappGroupNotAllowed": "Vous ne pouvez pas modifier les groupes WhatsApp ici.",
+  "whatsappGroupNotForYou": "Ce groupe ne vous est pas ouvert ici. Adressez-vous aux responsables du lieu.",
+  "whatsappGroupNumberSeen": "Dans WhatsApp, les membres du groupe peuvent voir votre numéro de téléphone.",
+  "whatsappGroupOff": "Désactivé",
+  "whatsappGroupOlderMark": "Affiché dans les anciennes versions de l'application",
+  "whatsappGroupOpen": "Ouvrir dans WhatsApp",
+  "whatsappGroupPageTitle": "Groupe WhatsApp",
+  "whatsappGroupPurpose": "À quoi sert le groupe",
+  "whatsappGroupPurposeInvalid": "Saisissez 300 caractères au plus.",
+  "whatsappGroupQr": "Code QR à afficher",
+  "whatsappGroupQrFailed": "Le code QR n'a pas pu être transmis.",
+  "whatsappGroupQrHelp": "Le code mène à une page de DesKilo, qui vérifie chaque fois si le groupe s'adresse à la personne. Il reste valable quand vous remplacez le lien.",
+  "whatsappGroupQrLabel": "Code QR vers la page du groupe {name}",
+  "whatsappGroupQrShare": "Partager l'image",
+  "whatsappGroupReports": "{count, plural, one{{count} personne dit que le lien ne fonctionne pas} other{{count} personnes disent que le lien ne fonctionne pas}}",
+  "whatsappGroupRestrictedAdvice": "Jusqu'à présent, tout le monde pouvait voir le lien de ce groupe et certains l'ont peut-être gardé. Réinitialisez-le dans WhatsApp et saisissez le nouveau ici.",
+  "whatsappGroupRestrictedTitle": "Réinitialisez le lien dans WhatsApp",
+  "whatsappGroupsIntro": "Chaque groupe n'est montré qu'aux personnes à qui il s'adresse, au-dessus de la liste des membres.",
+  "whatsappGroupsNone": "Aucun groupe pour l'instant.",
+  "whatsappGroupsTitle": "Groupes WhatsApp",
   "whatsappHandoverAbout": "À propos de notre conversation dans DesKilo",
   "whatsappHandoverAboutBusiness": "À propos de notre conversation chez {business}",
   "whatsappHandoverAboutPlace": "À propos de {business}",
@@ -40270,8 +40338,12 @@
   "whatsappNotShared": "Non partagé",
   "whatsappNumberElsewhere": "Cette conversation se trouve sur {host}. Votre numéro y est enregistré.",
   "whatsappNumberFirst": "Veuillez d'abord saisir votre numéro WhatsApp.",
+  "whatsappOlderHelp": "Les anciennes versions de l'application ne connaissent qu'un seul groupe. Elles montrent aussi le lien du groupe choisi ici aux personnes dont l'adhésion est en attente ou suspendue. Avec « Aucun », elles ne montrent aucun lien.",
+  "whatsappOlderNone": "Aucun",
+  "whatsappOlderTitle": "Anciennes versions de l'application",
   "whatsappReturnQuestion": "Avez-vous continué sur WhatsApp ?",
   "whatsappReturnYes": "Oui, le noter",
+  "whatsappRoleMember": "Membres sans autre rôle",
   "whatsappSaveFailed": "Impossible d'enregistrer le numéro WhatsApp",
   "whatsappSaved": "Numéro WhatsApp enregistré",
   "whatsappSavedTapAgain": "Votre numéro est enregistré. Touchez de nouveau « {action} ».",
@@ -40678,11 +40750,6 @@
   "@workspaceTimezoneUnknown": {
     "description": "#711 - globalization"
   },
-  "workspaceWhatsappGroupHelper": "Affiché aux membres pour qu'ils puissent rejoindre le groupe WhatsApp de la communauté. Collez le lien d'invitation du groupe (https://chat.whatsapp.com/…). Laisser vide pour ne rien afficher.",
-  "workspaceWhatsappGroupInvalid": "Doit être un lien d'invitation chat.whatsapp.com",
-  "workspaceWhatsappGroupLabel": "Lien du groupe WhatsApp",
-  "workspaceWhatsappGroupNotShown": "Rien n'a été enregistré. Le groupe du champ « Lien du groupe WhatsApp » est désactivé ou réservé à certaines personnes : son lien ne se change pas ici. Videz le champ pour enregistrer le reste.",
-  "workspaceWhatsappGroupTitle": "Groupe WhatsApp",
   "workspaceXmlErrorInvalidPlan": "Le plan des locaux du fichier est invalide : des salles, bureaux ou places se chevauchent ou dépassent de leur zone.",
   "workspaceXmlErrorInvalidValue": "Le fichier contient une valeur invalide et ne peut pas être importé.",
   "workspaceXmlErrorMalformed": "Le fichier n'est pas un XML lisible.",

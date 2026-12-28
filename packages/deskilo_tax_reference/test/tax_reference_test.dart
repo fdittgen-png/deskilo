@@ -43,6 +43,18 @@ void main() {
     expect(set.keptDepositSuggestion('DE'), 'returned', reason: 'no row: returned');
   });
 
+  test('a part paid in advance keeps its rate only where the country says so', () {
+    Map<String, Object?> row(String country, String key, {bool supported = true}) => {
+          'domain': 'issuing_gate', 'country': country, 'key': key, 'valid_from': '1900-01-01', 'valid_to': null,
+          'value': {'supported': supported, 'requires_tax_number': false, 'national_channel_required': false},
+          'source': 'test', 'confirmed': true,
+        };
+    final set = TaxReferenceSet.parse([
+      row('GB', 'quote_deposit_rate_kept'), row('DE', 'quote_deposit'), row('ES', 'quote_deposit_rate_kept', supported: false),
+    ]);
+    expect([for (final country in ['gb', 'DE', 'ES', 'IT']) set.depositRateKept(country)], [true, false, false, false]);
+  });
+
   test('a deposit is arrhes only where the country says so', () {
     Map<String, Object?> row(String country, {bool supported = true}) => {
           'domain': 'issuing_gate', 'country': country, 'key': 'appointment_deposit_arrhes', 'valid_from': '1900-01-01',

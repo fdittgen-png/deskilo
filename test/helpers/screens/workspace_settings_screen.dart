@@ -6,6 +6,7 @@
 import 'package:deskilo/app/app.dart';
 import 'package:deskilo/core/demo/data/public_directory_repository.dart';
 import 'package:deskilo/core/files/file_saver.dart';
+import 'package:deskilo/features/members/domain/whatsapp_group.dart';
 import 'package:deskilo/features/workspace/presentation/screens/workspace_settings_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -34,6 +35,7 @@ Future<FakeWorkspaceRepository> pumpWorkspaceSettings(
   bool reports = false,
   Size size = const Size(800, 4600),
   Locale? deviceLocale,
+  WhatsappGroupRepository? whatsappGroups,
   bool byRoute = false,
 }) async {
   // The settings form grew past the default 800px test viewport (#155,
@@ -58,6 +60,7 @@ Future<FakeWorkspaceRepository> pumpWorkspaceSettings(
           money: money,
           directory: directory,
           deviceLocale: deviceLocale,
+          whatsappGroups: whatsappGroups,
         ),
         if (saver != null) fileSaverProvider.overrideWithValue(saver),
       ],

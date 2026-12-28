@@ -57,8 +57,6 @@ const _cachePaths = {
   // #3473 -- the checksum-verified secret-scanner archive: restored before any
   // release download, verified again on every run
   '~/.cache/deskilo-toolchain/gitleaks',
-  // #3473 -- the e-invoice validators' pinned downloads, kept under their digest
-  '~/.cache/deskilo-toolchain/einvoice',
 };
 
 /// Keys that carry no lockfile hash: a toolchain image named by its own
@@ -68,8 +66,19 @@ const _toolchainKeys = {
   // 2026-11-09 #3473: a pinned toolchain archive, named by tool, version, OS
   // and arch (a new version is a new key; the digest is pinned in the script).
   r'toolchain-gitleaks-8.30.1-${{ runner.os }}-${{ runner.arch }}',
-  // keyed on the script that pins the digests: a new pin is a new key
-  r"toolchain-einvoice-${{ hashFiles('tool/einvoice/validate.sh') }}",
+};
+
+/// The keys that name a run, and the one path each may carry; only the e-invoice
+/// validators have them, a workflow that reads the repository and ships nothing.
+/// 2026-12-28: a cache never changes under its key, so a schema of a server that
+/// answers one day in many is kept only under a key of its own. Neither is a
+/// verdict that could pass for one: each download is checked against its pinned
+/// digest again, and the last day of each country can only turn the daily run red.
+const _runKeys = {
+  r'toolchain-einvoice-${{ github.run_id }}-${{ github.run_attempt }}':
+      '~/.cache/deskilo-toolchain/einvoice',
+  r'einvoice-days-${{ github.run_id }}-${{ github.run_attempt }}':
+      '~/.cache/deskilo-einvoice-days',
 };
 
 YamlMap _yaml(String path) => loadYaml(File(path).readAsStringSync()) as YamlMap;
@@ -243,6 +252,12 @@ void main() {
               reason: '$stem/$id: a publish job restores nothing');
           final with_ = s['with'] as YamlMap;
           final key = '${with_['key']}';
+          if (stem == 'einvoice-validate.yml' && _runKeys.containsKey(key)) {
+            expect('${with_['path']}'.trim(), _runKeys[key], reason: '$stem/$id: $key');
+            expect(_workflow(stem)['permissions'], {'contents': 'read'},
+                reason: '$stem: a workflow with keys of a run ships nothing');
+            continue;
+          }
           expect(key, isNot(matches('head_ref|pull_request|run_id|run_number|run_attempt')),
               reason: '$stem/$id: a run- or PR-specific key is how a '
                   'verdict, or a fork, gets into a release job');
@@ -285,7 +300,9 @@ void main() {
     // 2026-12-21: the package suites run in a job of their own beside the static gates and restore the same
     // lockfile-keyed pub cache: 20.
     // 2026-12-22: lint-preview is two jobs instead of four, the tests and the gates: 18.
-    expect(seen, 18, reason: 'cache steps counted on 2026-11-02: pub x7, '
+    // 2026-12-28: the e-invoice validators restore and save in steps of their own, so a red run keeps its downloads
+    // too, and the daily run does the same with the last day of each country: 1 became 4, together 21.
+    expect(seen, 21, reason: 'cache steps counted on 2026-11-02: pub x7, '
         'pods, avd — a new one is a deliberate decision, bump with a reason');
   });
 }

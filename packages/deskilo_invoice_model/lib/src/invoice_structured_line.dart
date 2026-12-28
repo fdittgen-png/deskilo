@@ -74,7 +74,7 @@ StructuredCommercialLine? structuredCommercialLine(
   // #4162 -- a credit note's line credits one line (positive quantity,
   // negated net, 1043); any other line charges (positive net).
   final credits = commercial is CommercialLineV1 && commercial.creditsLineId.isNotEmpty;
-  final deduction = line.deductsDeposit;
+  final deduction = line.takesBack;
   if (commercial is! CommercialLineV1 ||
       credits != creditNote ||
       commercial.isCorrection ||

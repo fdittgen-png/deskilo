@@ -1330,7 +1330,7 @@ Vous voulez voir qui fait partie de votre espace, qui est là aujourd'hui et qui
 
 - Seuls les membres actifs sont listés, par ordre alphabétique.
 - La liste ne montre aucune adresse e-mail. Les administrateurs et les propriétaires trouvent une personne par son adresse et la lisent sur la page de cette personne. Les membres ne voient aucune adresse : entre membres, le contact reste facultatif.
-- Si votre propriétaire a configuré un groupe WhatsApp, une ligne **Ouvrir le groupe WhatsApp** se trouve au-dessus de la liste.
+- Les groupes WhatsApp qui vous sont destinés se trouvent au-dessus de la liste. Un appui ouvre le groupe dans WhatsApp ; le menu de la ligne contient **J'en fais partie** et **Le lien ne fonctionne pas**.
 
 **Voir aussi:** [La page d'un membre](help:user.collaborate.member-page) · [Écrire à un membre](help:user.collaborate.contact)
 
@@ -3982,7 +3982,7 @@ Votre client a accepté un devis et règle une partie avant que vous commenciez.
 3. Touchez **Émettre la facture**, puis **Ouvrir la facture** pour l'envoyer comme toute autre.
 4. Une fois l'acompte payé, touchez **Facturer le reste**, à la place de **Facturer ce devis**. La vérification montre les lignes convenues, en dessous l'acompte déduit, puis ce qui reste.
 
-**Ce que reçoit le client.** Une facture avec son propre numéro, qui cite le devis et, si vous avez demandé un pourcentage, ce pourcentage. En France, l'acompte d'un client particulier s'appelle *arrhes*. La facture finale cite le numéro de la facture d'acompte.
+**Ce que reçoit le client.** Une facture avec son propre numéro, qui cite le devis et, si vous avez demandé un pourcentage, ce pourcentage. En France, l'acompte d'un client particulier s'appelle *arrhes*. La facture finale cite le numéro de la facture d'acompte. Son titre est **Facture finale**.
 
 **Ce que dit le devis.** Le devis montre **Acompte** avec son montant et sa facture, qui s'ouvre de là. La commande le liste sous **Acomptes**, avec sa TVA. En dessous figure l'état du paiement : pas encore payé et le jour de l'échéance, payé en partie et ce qui reste dû, **Un paiement attend une validation.** ou le jour du paiement.
 
@@ -3990,12 +3990,31 @@ Votre client a accepté un devis et règle une partie avant que vous commenciez.
 
 **Le rendre.** Tant que le reste n'est pas facturé, émettez un avoir sur la facture d'acompte et remboursez l'argent. Ensuite, la facture finale est créditée d'abord : tout ce qui est revenu dans un seul avoir, avec la ligne qui déduit l'acompte. La facture d'acompte peut alors être créditée.
 
+**Quand le taux de TVA change après l'acompte.** En France et au Royaume-Uni, la part payée d'avance garde le taux auquel elle a été payée. Sous ce qui est vendu, la facture finale montre cette part deux fois : retirée au taux du jour, puis au taux auquel elle a été payée. Ensuite, elle déduit l'acompte. Un exemple, avec un acompte de 110,00 à 10 % et un taux désormais de 12 % :
+
+| Ligne | TVA comprise |
+|---|---|
+| Vendu : 1 000,00 hors TVA, à 12 % | 1 120,00 |
+| Part payée d'avance, au taux du jour | −112,00 |
+| Part payée d'avance, à 10 % de TVA | 110,00 |
+| Moins la facture d'acompte | −110,00 |
+| **À payer** | **1 008,00** |
+
+La déclaration de TVA indique chaque part à son propre taux. Un avoir reprend ensemble les lignes de cet acompte, dans la même quantité.
+
+- **France :** c'est le jour où l'argent a été reçu qui compte. Si le client paie l'acompte après le changement, la facture finale ne peut pas être établie. Si un acompte n'est pas encore payé quand le taux change, annulez donc sa facture par un avoir et demandez l'acompte à nouveau. Si votre entreprise a choisi de devoir la TVA dès la facture, c'est le jour de la facture d'acompte qui compte.
+- **Royaume-Uni :** c'est le jour de la facture d'acompte qui compte, même si l'argent arrive plus tard. L'application ne propose pas le choix du nouveau taux pour la part déjà payée.
+
+**Après un tel changement en Allemagne.** Le nouveau taux s'applique à toute la vente : ce qui est vendu figure au nouveau taux, et l'acompte est déduit avec son propre montant et sa propre TVA. Avec les mêmes chiffres : 1 000,00 hors TVA à 12 % font 1 120,00, moins l'acompte de 110,00 à 10 %, il reste 1 010,00 à payer, dont 110,00 de TVA (120,00 moins les 10,00 de l'acompte). La déclaration de la période de la facture finale porte les 120,00 et retire les 10,00.
+
+**En Autriche**, l'application n'établit pas de facture finale après un tel changement ; la vérification vous le dit.
+
 **Bon à savoir**
 
 - Un devis a un seul acompte à la fois, supérieur à zéro et inférieur à son total. Une fois qu'il a été entièrement crédité, vous pouvez en demander un autre. Une commande peut en avoir plusieurs, l'un après l'autre : le suivant quand le précédent est payé, et ensemble jamais plus que son total.
 - Si la commande est devenue plus petite que son acompte, le reste ne peut pas être facturé : annulez la facture d'acompte et facturez le tout.
-- Si le taux de TVA a changé depuis l'émission de la facture d'acompte, la facture finale ne peut pas être établie. La vérification le dit ; un conseiller fiscal peut dire comment facturer cette vente.
-- L'acompte sur un devis est possible là où le pays de votre entreprise le facture : aujourd'hui la France et le Royaume-Uni. Ailleurs, la vérification le dit et vous facturez le devis en entier.
+- La facture finale ne peut pas être établie quand la part payée ne peut pas garder son taux : en France quand elle a été payée après le changement, et quand un nouveau taux a été saisi en retard, après un acompte qui aurait déjà dû l'avoir. En Autriche, cela vaut après tout changement. La vérification le dit ; un conseiller fiscal peut dire comment facturer cette vente.
+- L'acompte sur un devis est possible là où le pays de votre entreprise le facture : aujourd'hui la France, le Royaume-Uni, l'Allemagne et l'Autriche. En Espagne, l'application n'établit pas encore de factures d'acompte ; la vérification le dit, comme dans tout autre pays, et vous facturez le devis en entier.
 - Il vous faut le droit d'émettre des factures et, pour un acompte sur un devis, les **Devis clients** activés. Quand ils sont désactivés, la commande montre encore un acompte déjà demandé, et le reste se facture de là.
 
 **Voir aussi:** [Suivre une facture](help:user.invoicing.open) · [Avoirs](help:user.money.invoices.credit-note) · [Rembourser un avoir au client](help:user.money.invoices.pay-back)
@@ -4040,9 +4059,9 @@ Une commande confirmée ne change jamais. Sous **Corrections**, **Modifier** ouv
 
 **Payée d'avance.** Quand de l'argent arrive avant la facture, ouvrez la commande confirmée et choisissez **Enregistrer un paiement** : le client est celui de la commande, le moyen de paiement celui qui y est convenu, et le montant ce qui reste de son total ; changez ce qui diffère. Les paiements d'une commande ne dépassent jamais son total. Comme tout paiement que vous enregistrez pour quelqu'un d'autre, il attend sa confirmation, et d'ici là la commande dit que le montant l'attend. Un client sans compte ne peut pas le confirmer, vos valideurs le font : quelqu'un d'autre que vous, ou vous en tant que propriétaire si la règle de validation des paiements dit **Le propriétaire peut valider le sien**. Ensuite la commande dit combien a été reçu d'avance, et l'argent est un crédit sur le compte du client. Là où le pays de votre entreprise facture les acomptes, le paiement reçoit sa propre facture : voyez plus bas **Une facture d'acompte pour l'argent reçu**. Ailleurs, le formulaire dit avant l'enregistrement que la TVA sur cet argent peut être exigible dès qu'il est reçu et que l'application n'établit pas de document pour cela dans votre pays ; le paiement figure alors dans une liste à côté de la déclaration de TVA, voir [Les factures absentes de la déclaration de TVA](help:user.money.vat.left-out). Une entreprise sans TVA ne lit pas cette phrase. Une fois la commande facturée, elle propose **Affecter … à cette facture**, qui ouvre le paiement avec les factures ouvertes du client ; rien n'est affecté tout seul. Si vous annulez la commande, le crédit reste sur le compte du client. Une fois la commande facturée, un paiement s'enregistre sur sa facture, comme sur toute autre : ouvrez-la et touchez **Paiement reçu** ; le même moyen de paiement et ce qui reste dû sont déjà remplis, voir [Suivre une facture](help:user.invoicing.open).
 
-**Une facture d'acompte pour l'argent reçu.** Aujourd'hui en France et au Royaume-Uni, avec **Factures ponctuelles** activé, un paiement que vous enregistrez sur une commande confirmée reçoit une facture d'acompte de son montant exact dès qu'il est confirmé, qu'il y ait ou non un devis derrière la commande. Avant l'enregistrement, le formulaire dit le montant et la TVA de cette facture. La commande liste ses factures d'acompte sous **Acomptes**, chacune avec son montant, sa TVA et l'état de son paiement, et la facture finale les déduit toutes. S'il manque quelque chose pour la facture, une adresse par exemple, le paiement est enregistré quand même et reste un crédit : la commande dit ce qui manque, propose **Compléter le client** ou **Compléter les informations de l'entreprise**, puis **Établir la facture d'acompte**. Pour demander de l'argent qui n'est pas encore arrivé, choisissez **Demander un acompte** : voyez [Un acompte sur un devis](help:user.money.quotes.deposit). Tant qu'un tel acompte n'est pas payé, **Enregistrer un paiement** enregistre l'argent sur sa facture. Un paiement daté dans une période comptable clôturée n'est pas enregistré ; choisissez un jour d'une période ouverte. Si un paiement est repris, la facture d'acompte qui en est issue est créditée ; si la facture finale l'a déjà déduite, ou si une partie en a été créditée, ce qui en reste est de nouveau impayé. Si vous annulez la commande, ses factures d'acompte restent valables : quand vous rendez l'argent, annulez-les par un avoir.
+**Une facture d'acompte pour l'argent reçu.** Aujourd'hui en France, au Royaume-Uni, en Allemagne et en Autriche, avec **Factures ponctuelles** activé, un paiement que vous enregistrez sur une commande confirmée reçoit une facture d'acompte de son montant exact dès qu'il est confirmé, qu'il y ait ou non un devis derrière la commande. En Espagne, l'application n'établit pas encore de factures d'acompte : le formulaire le dit avant que vous n'enregistriez le paiement, et l'argent reste un crédit. Avant l'enregistrement, le formulaire dit le montant et la TVA de cette facture. Si l'argent est arrivé avant le jour de cette facture, le document dit quel jour. La commande liste ses factures d'acompte sous **Acomptes**, chacune avec son montant, sa TVA et l'état de son paiement, et la facture finale les déduit toutes. S'il manque quelque chose pour la facture, une adresse par exemple, le paiement est enregistré quand même et reste un crédit : la commande dit ce qui manque, propose **Compléter le client** ou **Compléter les informations de l'entreprise**, puis **Établir la facture d'acompte**. Pour demander de l'argent qui n'est pas encore arrivé, choisissez **Demander un acompte** : voyez [Un acompte sur un devis](help:user.money.quotes.deposit). Tant qu'un tel acompte n'est pas payé, **Enregistrer un paiement** enregistre l'argent sur sa facture. Un paiement daté dans une période comptable clôturée n'est pas enregistré ; choisissez un jour d'une période ouverte. Si un paiement est repris, la facture d'acompte qui en est issue est créditée ; si la facture finale l'a déjà déduite, ou si une partie en a été créditée, ce qui en reste est de nouveau impayé. Si vous annulez la commande, ses factures d'acompte restent valables : quand vous rendez l'argent, annulez-les par un avoir. En Allemagne et en Autriche, la déclaration de TVA indique une facture d'acompte au jour où son argent est arrivé : rien tant qu'elle n'est pas payée, et une partie au jour de cette partie. La facture finale déduit l'acompte dans sa propre période.
 
-**Quand le taux de TVA change entre-temps.** Si le taux de TVA de la commande a changé après l'émission de sa facture d'acompte, l'application ne peut pas établir la facture finale. **Vérifier la facture** le dit alors et rien n'est émis ; un conseiller fiscal peut dire comment facturer cette vente.
+**Quand le taux de TVA change entre-temps.** Ce que porte alors la facture finale dépend du pays de votre entreprise, et en Autriche l'application n'en établit pas : voir [Un acompte sur un devis](help:user.money.quotes.deposit). **Vérifier la facture** le dit avant toute émission.
 
 **Une remise sur la commande.** Sous **Remise sur la commande** dans l'éditeur, donnez un pourcentage de 0 à 100 sur toute la commande. Chaque ligne qui vend un élément de votre catalogue coûte alors son prix catalogue moins ce pourcentage, et affiche **Remise sur la commande** avec le prix catalogue et le pourcentage à côté. Elle remplace ce qui est convenu avec le client et une promotion, même quand ceux-ci sont plus bas : à côté de la ligne, vous lisez toujours ce que **le prix négocié serait**. Les prix saisis à la main restent, tout comme les lignes qui ne vendent rien du catalogue, des frais de livraison par exemple, et les articles sans prix catalogue. La remise est toujours déduite du prix catalogue : elle compte une seule fois, quel que soit le nombre d'enregistrements. Videz le champ et enregistrez : les lignes reprennent leurs prix configurés. Une modification garde la remise et les prix confirmés ; changez-y la remise et ses lignes sont recalculées. La remise maximale autorisée est le réglage **Remise maximale sur une commande**. Un devis n'a pas de telle remise.
 
@@ -6629,20 +6648,24 @@ Vous voulez votre adresse postale sur le papier que l'espace envoie.
 
 **Public:** Propriétaire · Administrateur·rice avec l'autorisation
 
-Vous voulez que les membres trouvent le groupe WhatsApp de votre communauté.
+Vous avez un ou plusieurs groupes WhatsApp, et chaque personne doit trouver ceux qui lui sont destinés.
 
 ![](assets/help/images/user-workspace-settings-community--whatsapp-group.fr.b254ff59b.jpg)
 
 **Étapes**
 
 1. Dans [Espace](app:/workspace-settings?section=community), ouvrez **Communauté et invitations**.
-2. Collez le lien d'invitation du groupe dans **Lien du groupe WhatsApp**.
-3. Touchez **Enregistrer**.
+2. Touchez **Ajouter un groupe** et saisissez le nom, l'usage du groupe et le **Lien d'invitation**. Pour l'obtenir, ouvrez le groupe dans WhatsApp, touchez son nom et choisissez « Inviter via un lien ».
+3. Sous **Pour qui**, choisissez tout le monde, certains rôles, ou les personnes d'une activité, d'un cours, d'un cycle ou d'un site.
+4. Touchez **Enregistrer**. La ligne d'un groupe rouvre son formulaire ; son menu le déplace, montre son **Code QR à afficher** et le supprime.
 
 **Bon à savoir**
 
-- Le lien doit être un lien d'invitation chat.whatsapp.com, sinon le champ le signale.
-- Laissez-le vide pour ne rien afficher.
+- Chaque groupe se trouve au-dessus de la liste des membres, et seulement pour les personnes à qui il s'adresse. Personne d'autre n'apprend son nom ni son lien.
+- Le code QR mène à une page de DesKilo, qui vérifie chaque fois si le groupe s'adresse à la personne. Une affiche reste valable quand vous remplacez le lien.
+- Si vous réinitialisez le lien dans WhatsApp, l'ancien ne fonctionne plus : saisissez le nouveau ici. Faites-le aussi quand un groupe ouvert à tous ne l'est plus que pour certains.
+- La ligne d'un groupe dit combien de personnes signalent que son lien ne fonctionne pas.
+- Les **Anciennes versions de l'application** ne connaissent qu'un seul groupe. Elles montrent aussi le lien du groupe choisi là aux personnes dont l'adhésion est en attente ou suspendue. Avec **Aucun**, elles ne montrent aucun lien.
 
 **Voir aussi:** [Message d'invitation](help:user.workspace.settings.invitation-message)
 
@@ -8622,6 +8645,7 @@ Un taux change à partir d'une date donnée. Les anciennes prestations gardent l
 
 - L'ancien taux se clôt à cette date et un nouveau s'ouvre, avec l'étoile déplacée s'il était le taux par défaut.
 - Rien de ce qui a déjà été émis n'est modifié.
+- Après un changement de taux, ce qu'un client a payé d'avance garde le taux auquel il l'a payé en France et au Royaume-Uni ; en Allemagne, le nouveau taux s'applique à toute la vente : voir [Un acompte sur un devis](help:user.money.quotes.deposit).
 
 **Voir aussi:** [Définir les taux](help:user.money.vat.rates)
 
@@ -8684,7 +8708,7 @@ Vous voulez que chaque facture fournisseur approuvée compte dans la déclaratio
 - **Une facture d'une période déjà déposée** reste dans la liste des déclarations suivantes jusqu'à ce que sa TVA soit indiquée. La prochaine déclaration que vous préparez la reprend alors comme correction.
 - Une entreprise qui ne facture pas de TVA n'en déduit pas : ses factures ne demandent rien.
 - **Les paiements sur commandes sans document** ont leur propre liste, sur la page de la déclaration et dans la vérification d'une période : l'argent confirmé sur une commande qui n'a ni sa facture ni une facture d'acompte, avec la commande, le client, le jour et le montant. La liste ne change pas les chiffres de la déclaration. Une entreprise sans TVA n'en a pas. Chaque paiement dit pourquoi il y figure :
-  - L'application n'établit pas de facture d'acompte dans votre pays (elle le fait aujourd'hui en France et au Royaume-Uni) : demandez à un conseiller fiscal comment déclarer la TVA correspondante.
+  - L'application n'établit pas de facture d'acompte dans votre pays (elle le fait aujourd'hui en France, au Royaume-Uni, en Allemagne et en Autriche, pas encore en Espagne) : demandez à un conseiller fiscal comment déclarer la TVA correspondante.
   - Les factures ponctuelles sont désactivées : activez **Factures ponctuelles**, et la facture d'acompte peut être établie.
   - Il manque quelque chose pour la facture : la liste le nomme. Complétez-le sur la page de la commande, puis choisissez **Établir la facture d'acompte**.
   - Aucune facture d'acompte n'a été établie, par exemple parce que l'argent a été reçu avant que l'application n'en établisse : choisissez **Établir la facture d'acompte**. Le paiement quitte la liste, et la vérification et la déclaration sont relues.
@@ -12525,7 +12549,7 @@ Vous décidez lesquels de ces canaux existent dans votre espace, et à qui l'on 
 1. Ouvrez [Fonctionnalités](help:user.features.switch) et vérifiez les interrupteurs de notification : **Notifications push**, **Notifications entre membres**, **Onglet Événements**, **Regroupement des notifications**, **Relances de paiement**, **Relances de paiement automatiques** et **Intégration WhatsApp**.
 2. Réglez les [règles de validation](help:user.validation.overview) : pour chaque type de demande, combien de validations sont requises et qui peut les donner. Cela décide qui est sollicité, et donc qui voit une décision en attente.
 3. Décidez si la demande d'un administrateur ou d'un propriétaire se règle d'elle-même ; voir [Valider automatiquement la demande d'un administrateur](help:user.validation.auto-validate-admin) et [Valider automatiquement la demande d'un propriétaire](help:user.validation.auto-validate-owner). Une demande déjà réglée ne prévient personne.
-4. Rédigez le message d'invitation que reçoivent les membres, et collez le lien du groupe de la communauté ; voir [Message d'invitation](help:user.workspace.settings.invitation-message) et [Groupe WhatsApp](help:user.workspace.settings.whatsapp-group).
+4. Rédigez le message d'invitation que reçoivent les membres, et ajoutez vos groupes WhatsApp ; voir [Message d'invitation](help:user.workspace.settings.invitation-message) et [Groupe WhatsApp](help:user.workspace.settings.whatsapp-group).
 5. Activez **Demandes de suppression de réservation** si les membres peuvent demander à supprimer une réservation passée ou déjà enregistrée : quelqu'un devra alors répondre.
 
 **Bon à savoir**

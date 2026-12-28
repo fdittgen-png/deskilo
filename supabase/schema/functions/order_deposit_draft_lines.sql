@@ -44,7 +44,7 @@ begin
       then replace(trim_scale(p_percent)::text, '.', ',') else trim_scale(p_percent)::text end || ' %)';
   end if;
   v_label := public.deposit_document_label(v_subject, v_lang, public.quote_deposit_is_arrhes(p_order.workspace_id, p_order.subject_member_id));
-  v_split := public.quote_deposit_split_left(v_rev.frozen -> 'lines', v_rev.lines, v_amount, v_taken);
+  v_split := public.deposit_split(p_order.workspace_id, v_rev.frozen -> 'lines', v_rev.lines, v_amount, v_taken);
   return jsonb_build_object('amount_minor', v_amount, 'split', v_split, 'lines', (
     select jsonb_agg(jsonb_strip_nulls(jsonb_build_object(
              'line_id', md5('order_deposit:' || p_draft_id::text || ':' || s.o)::uuid,

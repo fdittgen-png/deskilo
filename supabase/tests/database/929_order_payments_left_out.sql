@@ -256,6 +256,8 @@ do $$ begin
   insert into public.vat_rates (id, workspace_id, label, percent, category, is_default, active, valid_from, supersedes_id)
   values (pg_temp.u(309), pg_temp.u(101), 'Réduit 12 %', 12, 'S', false, true, pg_temp.today(), pg_temp.u(302));
 end $$;
+-- since 1472 only a country whose rule is recorded keeps the rate of the deposit: here a country without one
+delete from public.tax_reference where domain = 'issuing_gate' and key = 'quote_deposit_rate_kept' and country = 'FR';
 select is(pg_temp.checked(current_setting('lo.d')), '["deposit_exceeds"] true', 'after it an order is refused with the word an older app knows, and beside it stands that the rate changed');
 select is(pg_temp.checked(current_setting('lo.f')), '["deposit_unpaid"] false', 'an unpaid deposit is still the reason that is named');
 select is(pg_temp.run_as(1, format('select (x #>> ''{preview,missing}'') || '' '' || (x ->> ''deposit_rate_changed'') from public.prepare_quote_conversion_v1(%L, %L, %L, %L) x',
@@ -264,9 +266,8 @@ select is(pg_temp.run_as(1, format('select (x #>> ''{preview,missing}'') || '' '
 select is(public.deposit_rate_changed(jsonb_populate_record(null::public.standalone_invoice_drafts, jsonb_build_object('workspace_id', pg_temp.u(101), 'service_date', pg_temp.today(),
     'origin_order_id', current_setting('lo.d'), 'lines', jsonb_build_array(pg_temp.line('10', 301)))), '{"missing": ["deposit_exceeds"]}'), false, 'a deposit that is higher for another reason is not called a change of the rate');
 
--- ── why Germany, Austria and Spain do not know a deposit invoice yet: the tax on an advance arises when the money comes in, and the
--- return would state it on the day a deposit is asked, paid or not. When this turns red the return has learned it, and the
--- countries can have their row. ──
+-- ── a deposit that is asked and unpaid stands in no return: the tax on an advance arises when the money comes in (1473; the
+-- walks with the money and the final invoice are in 933) ──
 create function pg_temp.asked_in(p_country text, p_vat_id text, p_r int) returns text language plpgsql as $f$
 declare v_o text; v jsonb; v_said text;
 begin
@@ -287,12 +288,11 @@ begin
   exception when sqlstate 'P0777' then get stacked diagnostics v_said = pg_exception_detail; end;
   return v_said;
 end $f$;
-select is(pg_temp.asked_in('DE', 'DE136695976', 441), '30000 true', 'Germany: an unpaid deposit stands in the return on the day it is asked');
-select is(pg_temp.asked_in('AT', 'ATU13585627', 442), '30000 true', 'Austria: the same');
--- Spain issues only through its national channel, so it is read from the rule itself: the one of Germany
-select is((select rule from public.vat_tax_point_basis('ES', null)), (select rule from public.vat_tax_point_basis('DE', null)), 'Spain dates a deposit as Germany does');
+select is(pg_temp.asked_in('DE', 'DE136695976', 441), 'nothing', 'Germany: an unpaid deposit stands in no return');
+select is(pg_temp.asked_in('AT', 'ATU13585627', 442), 'nothing', 'Austria: the same');
+select is(public.deposit_vat_on_receipt('ES'), true, 'Spain has the rule of the day, and no document yet');
 select is(pg_temp.asked_in('FR', 'FR40303265045', 443), 'nothing', 'France: nothing is stated until it is paid');
-select is((select count(*) from public.tax_reference where domain = 'issuing_gate' and key = 'quote_deposit' and country in ('DE', 'AT', 'ES', 'IT', 'BE')), 0::bigint,
-  'so these countries have no row, and the form says that no document is made');
+select is((select string_agg(country, ' ' order by country) from public.tax_reference where domain = 'issuing_gate' and key = 'quote_deposit' and country in ('DE', 'AT', 'ES', 'IT', 'BE')), 'AT DE',
+  'Spain, Italy and Belgium have no row, and the form says that no document is made');
 select * from finish();
 rollback;

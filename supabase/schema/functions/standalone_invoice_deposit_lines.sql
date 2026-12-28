@@ -14,6 +14,8 @@ declare
   v_lines jsonb := '[]'::jsonb;
   v_part jsonb;
   v_count int := 0;
+  v_pairs jsonb;
+  v_corrected jsonb := '[]'::jsonb; -- the lines that take off a deposit of another rate where the new one applies to the whole sale
 begin
   if v_quote is null and p_draft.origin_order_id is not null then
     select o.origin_quote_id into v_quote from public.customer_orders o
@@ -58,8 +60,23 @@ begin
      where r.gross <> 0 or r.net <> 0;
     v_lines := v_lines || v_part;
   end loop;
+  if p_lines is not null and v_count > 0 then
+    v_pairs := public.deposit_rate_pairs(p_draft, p_lines, v_lines, p_currency);
+    if v_pairs is null then return '{"lines": [], "missing": ["deposit_exceeds"]}'::jsonb; end if;
+    if jsonb_typeof(v_pairs) = 'object' then
+      v_corrected := v_pairs -> 'corrected';
+      -- the sale became cheaper than what was paid for it: that is money to give back, not an invoice
+      if (select sum((l #>> '{commercial,amounts,gross_minor}')::bigint) from jsonb_array_elements(p_lines || v_lines) l) < 0 then
+        return '{"lines": [], "missing": ["deposit_exceeds"]}'::jsonb;
+      end if;
+    else
+      v_lines := v_pairs || v_lines;
+    end if;
+  end if;
   if p_lines is not null and exists (
        select 1 from jsonb_array_elements(p_lines || v_lines) l
+        -- the group of an old rate comes out below zero there, by exactly the deposit it takes off
+        where not v_corrected @> jsonb_build_array(coalesce(l #> '{commercial,line_id}', 'null'::jsonb))
         group by (l ->> 'vat_percent')::numeric, l ->> 'vat_category'
        having sum((l #>> '{commercial,amounts,gross_minor}')::bigint) < 0
            -- net and tax are rounded for each deposit: together they may pass the order's by a cent for each

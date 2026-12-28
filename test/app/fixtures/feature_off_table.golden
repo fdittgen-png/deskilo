@@ -443,9 +443,10 @@ membersDirectory:
   page closes: /members/managed -> /members
   menu goes: drawer-tab-2
   search goes: page:drawer-tab-2
+  search goes: page:whatsapp-groups
   search goes: the records of members
 whatsappIntegration:
-  (nothing seen)
+  search goes: page:whatsapp-groups
 spaceQrCodes:
   (nothing seen)
 coOwner:

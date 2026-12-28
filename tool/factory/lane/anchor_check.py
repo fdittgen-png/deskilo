@@ -13,7 +13,10 @@ its two leading blanks (27 Dec 2026), and all three were refused. Name the place
 (pg_temp.place_replace), or state the function in full. The number of OLD_BEFORE is proven by what was applied: of the
 migrations 0940 to 1276 many hold an anchor of several lines on functions stated in 0527 and later, and the hosted database
 took every one of them. Anchors are read where they stand in a call, in a variable v_old, and in a list of rows that begin
-with the name of the function. Run it from the worktree.
+with the name of the function.
+
+A place named by its words (pg_temp.place_replace) is a finding on such a function too when its pattern holds a line break
+or two spaces in a row as they stand: 1470 looked over an empty line that way and was refused (28 Dec 2026). Run it from the worktree.
 Exit: 0 nothing found, 1 findings, 2 wrong use.
 """
 import pathlib
@@ -27,7 +30,7 @@ QUOTED = re.compile(r'\$(\w*)\$(.*?)\$\1\$', re.S)
 NAMED = r"functiondef\(\s*'(?:public\.)?(\w+)"
 FULL = re.compile(r'create\s+(?:or\s+replace\s+)?function\s+public\.(\w+)\s*\(', re.I)
 # What a patch does, in the order of the file: it names its function, or gives the text to look for.
-STEP = re.compile(NAMED + r'|(?<!function pg_temp\.)\banchor_replace\(|\bv_old\w*(?:\s+text)?\s*:=\s*(?=\$)', re.I)
+STEP = re.compile(NAMED + r'|(?<!function pg_temp\.)\b(?:anchor|(place))_replace\(|\bv_old\w*(?:\s+text)?\s*:=\s*(?=\$)', re.I)
 
 
 # A row of a list of patches: ('public.name', $a$the text to look for$a$, ...
@@ -62,7 +65,7 @@ def blank(quoted):
 
 
 def anchors(text):
-    """Each (function, anchor, line) that [text] patches."""
+    """Each (function, anchor, line, by words) that [text] patches."""
     name = None
     for step in STEP.finditer(text):
         if step.group(1):
@@ -71,17 +74,18 @@ def anchors(text):
         quoted = QUOTED.search(text, step.end())
         if not quoted:
             continue
+        if step.group(2) and ';' in text[step.end():quoted.start()]:
+            continue  # the call of a list: its rows are read below
         for inner in re.finditer(NAMED, text[step.end():quoted.start()], re.I):
             name = inner.group(1).lower()
-        yield name, quoted.group(2), text.count('\n', 0, quoted.start()) + 1
+        yield name, quoted.group(2), text.count('\n', 0, quoted.start()) + 1, bool(step.group(2))
     for row in ROW.finditer(text):
         # The first helper that is called after the row is the one that works through the list.
         call = re.compile(r'pg_temp\.(\w+)\(|(?<![\w.])(replace)\(', re.I).search(QUOTED.sub(blank, text[row.end():]))
-        if call and call.group(1) and call.group(1).lower() == 'place_replace':
-            continue
+        words = bool(call and call.group(1) and call.group(1).lower() == 'place_replace')
         quoted = QUOTED.match(text, row.end())
         if quoted and call:
-            yield row.group(1).lower(), quoted.group(2), text.count('\n', 0, quoted.start()) + 1
+            yield row.group(1).lower(), quoted.group(2), text.count('\n', 0, quoted.start()) + 1, words
 
 
 def main(paths):
@@ -98,8 +102,15 @@ def main(paths):
             continue  # this helper takes any line breaks
         last = stated(number(path))
         own = {name.lower() for name in FULL.findall(text)}
-        for name, anchor, line in anchors(text):
+        for name, anchor, line, words in anchors(text):
             if name in own or last.get(name, OLD_BEFORE) >= OLD_BEFORE:
+                continue
+            if words:
+                if '\n' in anchor or '  ' in anchor:
+                    findings += 1
+                    print(f'{path}:{line}: the place on {name} holds a line break or several spaces as they stand, and {name} '
+                          f'was last stated in full in {last[name]:04d}: the hosted database may hold other blanks there and '
+                          'refuse the migration. Use the whole statement, with its line in test/lint/anchored_patch_reviewed.')
                 continue
             findings += 1
             piece = anchor.strip()

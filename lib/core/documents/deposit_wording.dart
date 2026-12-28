@@ -5,6 +5,7 @@
 // elsewhere each language keeps its ordinary word for a deposit. The remainder invoice of an appointment that took
 // place names its deposit invoice in the same language (remainder_line_label, 1196), and the cancellation indemnity
 // kept in place of a deposit is worded and exempted as the server words it (indemnity_line_label, indemnity_vat_reason).
+import 'package:deskilo_invoice_model/deskilo_invoice_model.dart' show DepositRole;
 
 /// The deposit word of each language, by its two-letter code; English is the fallback.
 const _ordinary = {'fr': 'Acompte : ', 'de': 'Anzahlung: ', 'es': 'Anticipo: ', 'it': 'Acconto: '};
@@ -89,6 +90,29 @@ String depositDeductionLabel(String number, {required String language, required 
   final (ordinary, consumer) =
       _deduction[_keyOf(language)] ?? ('Less deposit invoice no. ', 'Less arrhes invoice no. ');
   return '${arrhes ? consumer : ordinary}$number';
+}
+
+/// The two lines that keep the rate of a part paid in advance, as the server writes them (deposit_rate_label): the one
+/// that takes the part out of today's rate and the one that states it at the rate it was paid with.
+const _ratePair = {
+  'en': ("Part paid in advance on {day}, at today's rate", 'Part paid in advance on {day}, at {percent}% VAT'),
+  'de': ('Am {day} vorausbezahlter Teil, zum heutigen Steuersatz', 'Am {day} vorausbezahlter Teil, mit {percent} % USt.'),
+  'es': ('Parte pagada por anticipado el {day}, al tipo de hoy', 'Parte pagada por anticipado el {day}, con el {percent} % de IVA'),
+  'fr': ("Part payée d'avance le {day}, au taux du jour", "Part payée d'avance le {day}, à {percent} % de TVA"),
+  'it': ("Parte pagata in anticipo il {day}, all'aliquota di oggi", 'Parte pagata in anticipo il {day}, con IVA al {percent} %'),
+};
+
+/// The label of a line of the pair, by its [role], for a part paid on [day] at [percent], in [language]. Used by the
+/// Demo, which issues its final invoices itself.
+String depositRateLabel(DepositRole role, DateTime day, num percent, {required String language}) {
+  final key = _ratePair.containsKey(_keyOf(language)) ? _keyOf(language) : 'en';
+  final (off, paid) = _ratePair[key]!;
+  final separator = key == 'de' ? '.' : '/';
+  final date = [day.day, day.month].map((n) => '$n'.padLeft(2, '0')).followedBy(['${day.year}']).join(separator);
+  final said = percent == percent.roundToDouble() ? '${percent.round()}' : '$percent';
+  return (role == DepositRole.rateOff ? off : paid)
+      .replaceFirst('{day}', date)
+      .replaceFirst('{percent}', key == 'en' ? said : said.replaceFirst('.', ','));
 }
 
 /// The indemnity line of each language, before the service, as the server writes it (indemnity_line_label); English

@@ -37,6 +37,7 @@ import 'package:deskilo_tax_reference/deskilo_tax_reference.dart';
 import 'package:deskilo_vat_declaration/deskilo_vat_declaration.dart';
 import 'package:meta/meta.dart';
 
+import 'commercial_deposit.dart';
 import 'invoice.dart';
 import 'invoice_kind.dart';
 import 'invoice_line_commercial.dart';
@@ -111,7 +112,7 @@ List<VatTaxPointAmount> _taxPointPartsOf(
   if (invoice.isVoided || invoice.kind == InvoiceKind.settlement) {
     return const [];
   }
-  final declared = frozenTaxPointBasis(invoice, basis, reference: reference);
+  final declared = _depositBasis(invoice, basis, reference: reference) ?? frozenTaxPointBasis(invoice, basis, reference: reference);
   final gross = <_Group, int>{};
   final net = <_Group, int>{};
   for (final line in invoice.lines) {
@@ -185,6 +186,16 @@ VatTaxPointBasis frozenTaxPointBasis(
     );
   }
   return basis;
+}
+
+/// The basis of a deposit that was asked, where the country dates its VAT by the money alone; null for every other document.
+/// The last day of a cash rule is counted from a supply, and a deposit has none yet, so it has no backstop. Its credit
+/// note is dated by the refund. The server reads the same row in `vat_return_parts`.
+VatTaxPointBasis? _depositBasis(Invoice invoice, VatTaxPointBasis basis, {required TaxReferenceSet reference}) {
+  if (!invoice.lines.any((l) => l.asksDeposit)) return null;
+  final seller = invoice.legalSnapshot?['seller_country'];
+  final country = seller is String && seller.isNotEmpty ? seller : basis.returnCountry;
+  return reference.depositVatOnReceipt(country) ? const VatTaxPointBasis(VatTaxPointRule.receipt) : null;
 }
 
 /// The document's magnitude, cut into dated portions under [basis].

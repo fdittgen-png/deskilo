@@ -1464,6 +1464,28 @@
       }
     }
   },
+  "invoicePdfFinal": "Final invoice",
+  "@invoicePdfFinal": {
+    "description": "Title of the invoice that takes a paid deposit invoice off"
+  },
+  "invoicePdfFinalNumber": "Final invoice {number}",
+  "@invoicePdfFinalNumber": {
+    "description": "Title line of the plain final invoice; the number is the invoice reference, as text",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "invoicePdfDepositReceived": "Payment received on {date}",
+  "@invoicePdfDepositReceived": {
+    "description": "Line on a deposit invoice made from money that came in before its day; the date is written in full",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
   "invoicePdfDeposit": "Deposit invoice",
   "@invoicePdfDeposit": {
     "description": "Title of the invoice that asks for a deposit on an accepted quote"

@@ -11,22 +11,12 @@ import '../../domain/workspace.dart';
 import '../../domain/workspace_settings_save.dart';
 
 /// #2494 — what the owner types on the settings screen before Save:
-/// identity (country/currency/time zone, #153), the WhatsApp group link
-/// (#231), the address, the invitation drafts per language (#486), desk
+/// identity (country/currency/time zone, #153), the address, the invitation drafts per language (#486), desk
 /// transparency (0040) and the new-member defaults (#1294). The State
 /// owns one and rebuilds around its changes.
 class WorkspaceSettingsForm {
   final currency = TextEditingController();
   final timezone = TextEditingController();
-  // #231 — the community's WhatsApp group invite link (directory, #232).
-  final whatsappGroup = TextEditingController();
-
-  /// The link the form was opened with: it is not judged again, so an earlier one that is no whole invitation keeps no other
-  /// setting from being saved.
-  String storedWhatsappGroup = '';
-
-  /// Whether what stands in the field of the WhatsApp group may be sent.
-  bool acceptsWhatsappGroup(String link) => link == storedWhatsappGroup || WhatsappGroupRules.isValid(link);
   final workspaceAddress = TextEditingController();
   final invitationTemplate = TextEditingController();
   // 0040 — desk fill opacity percentage (20..100); rides the Save button.
@@ -70,8 +60,9 @@ class WorkspaceSettingsForm {
 
   /// Fills the form from [workspace] the first time it arrives.
   void seedOnce(Workspace workspace) {
-    if (_seeded) return;
+    if (_seeded) return _follow(workspace);
     _seeded = true;
+    _row = _rowOf(workspace);
     countryCode = workspace.countryCode;
     country.text = workspace.countryCode;
     countryError.value = null;
@@ -86,12 +77,31 @@ class WorkspaceSettingsForm {
     defaultLocale = workspace.defaultLocale;
     paper.value = Paper.fromWire(workspace.paper);
     templateLang = languages.containsKey(defaultLocale) ? defaultLocale : 'en';
-    whatsappGroup.text = storedWhatsappGroup = workspace.whatsappGroup;
     workspaceAddress.text = workspace.address;
     invitationTemplate.text = templateDrafts[templateLang] ?? '';
     deskOpacity = workspace.deskOpacity;
     openedAt = workspace.system.modifiedAt;
     _saved = _snapshot();
+  }
+
+  /// The values of the row this form was filled from, spelled for comparison.
+  String _row = '';
+
+  /// What the Save compares with the row, as [workspace] has it now.
+  static String _rowOf(Workspace workspace) => jsonEncode([
+    workspace.countryCode, workspace.currencyCode, workspace.timezone, workspace.address, workspace.defaultLocale,
+    workspace.paper, workspace.deskOpacity, workspace.invitationTemplate, workspace.invitationTemplates,
+  ]);
+
+  /// Set by a change of the WhatsApp groups on this page: the next row read may only be younger because of it.
+  bool groupsChanged = false;
+
+  /// A change of a WhatsApp group made here can stamp the row anew. When nothing this form saves has moved with it, the new stamp is
+  /// the one the next Save names; otherwise the Save is refused as for any other change.
+  void _follow(Workspace workspace) {
+    if (!groupsChanged || workspace.system.modifiedAt == openedAt) return;
+    groupsChanged = false;
+    if (_rowOf(workspace) == _row) openedAt = workspace.system.modifiedAt;
   }
 
   /// What the form held when it was last loaded or saved (#3072).
@@ -109,6 +119,13 @@ class WorkspaceSettingsForm {
   bool get isDirty =>
       _differs || (_saved.isNotEmpty && !holdsAcceptedCountry);
 
+  /// The Save went through and [workspace] is what it wrote: the next one compares with that.
+  void savedAs(Workspace workspace) {
+    openedAt = workspace.system.modifiedAt;
+    _row = _rowOf(workspace);
+    markSaved();
+  }
+
   /// The form now matches what is stored: loaded, or just saved.
   void markSaved() {
     _saved = _snapshot();
@@ -121,7 +138,7 @@ class WorkspaceSettingsForm {
   /// The typed fields and the marking, for a listener that must follow
   /// every keystroke and every Save.
   late final Listenable changes = Listenable.merge([
-    country, currency, timezone, whatsappGroup, workspaceAddress,
+    country, currency, timezone, workspaceAddress,
     invitationTemplate, paper, _marks,
   ]);
 
@@ -181,7 +198,6 @@ class WorkspaceSettingsForm {
       countryCode: code,
       currencyCode: currency.text.trim(),
       timezone: timezone.text.trim(),
-      whatsappGroup: whatsappGroup.text.trim(),
       address: workspaceAddress.text.trim(),
       defaultLocale: defaultLocale,
       paper: paper.value?.wire ?? '',
@@ -197,7 +213,6 @@ class WorkspaceSettingsForm {
     countryError.dispose();
     currency.dispose();
     timezone.dispose();
-    whatsappGroup.dispose();
     workspaceAddress.dispose();
     invitationTemplate.dispose();
     paper.dispose();

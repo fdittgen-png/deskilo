@@ -158,7 +158,7 @@ void main() {
     for (final named in const [true, false]) {
       await _showSheet(tester, business, missing: ['deposit_exceeds'], rateChanged: true, named: named);
       await tapDeposit(tester, 'quote-convert-check');
-      expect(find.textContaining('The VAT rate has changed since the deposit invoice was issued'), findsOneWidget);
+      expect(find.textContaining('The VAT rate of this sale has changed, and the deposit invoice has the earlier rate'), findsOneWidget);
       expect(find.textContaining('below zero'), findsNothing);
       expect(find.textContaining('higher than what there is to invoice'), findsNothing);
       expect(find.byKey(const ValueKey(_hold)), findsNothing);

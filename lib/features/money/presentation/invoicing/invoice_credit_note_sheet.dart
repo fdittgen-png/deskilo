@@ -11,7 +11,6 @@ import 'dart:async';
 
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/failure/app_failure.dart';
@@ -31,43 +30,13 @@ import '../../providers/money_providers.dart';
 import '../../providers/outstanding_attempts.dart';
 import '../../providers/standalone_invoice_providers.dart';
 import '../report_strings_l10n.dart';
-import '../standalone/line_unit_text.dart';
 import '../widgets/command_unknown_dialog.dart';
 import '../widgets/linked_delivery.dart';
 import 'credit_note_check_view.dart';
 import 'credit_note_choice_fields.dart';
 import 'credit_note_held.dart';
+import 'credit_note_line_fields.dart';
 import 'credit_note_words.dart';
-
-final _quantityChars = [FilteringTextInputFormatter.allow(RegExp(r'[0-9.,]'))];
-
-/// [quantity] of [line] with its unit.
-String _withUnit(AppLocalizations l10n, CreditableLine line, String quantity) {
-  final c = line.line.commercial! as CommercialLineV1;
-  final unit = lineUnitName(
-    l10n,
-    code: c.unit.code,
-    label: c.unit.label.isEmpty ? null : c.unit.label,
-  );
-  return '$quantity $unit';
-}
-
-/// What is left of [line], with its unit.
-String _leftText(AppLocalizations l10n, CreditableLine line) =>
-    _withUnit(l10n, line, line.left.text);
-
-String? _quantityError(
-  AppLocalizations l10n,
-  CreditableLine line,
-  String text,
-) => switch (creditQuantityProblem(line, text)) {
-  CreditQuantityProblem.malformed ||
-  CreditQuantityProblem.notPositive => l10n.invoiceCreditNoteQuantityInvalid,
-  CreditQuantityProblem.overLeft => l10n.invoiceCreditNoteAtMost(
-    _leftText(l10n, line),
-  ),
-  null => null,
-};
 
 /// The credit note of [invoice], against the [invoices] already read: what was
 /// entered, the figures of the check, and the attempt whose answer did not come,
@@ -172,6 +141,7 @@ class InvoiceCreditNoteSheet {
   /// The first step; true when it is complete and its figures are read.
   Future<bool> _showEntries() {
     final fields = _fields = FormControllers({..._typed, _note: choices.note});
+    keepCreditedTogether(fields, lines);
     return _open(
       AppFormSheet(
         title: l10n.invoiceCreditNoteTitle(invoice.number),
@@ -210,7 +180,7 @@ class InvoiceCreditNoteSheet {
     final missing = choices.problems(withGoods: _hasGoods);
     return {
       for (final l in lines)
-        l.lineId: ?_quantityError(l10n, l, _fields[l.lineId].text),
+        l.lineId: ?creditQuantityError(l10n, l, _fields[l.lineId].text),
       if (missing.contains(CreditNoteChoiceProblem.reason))
         creditReasonField: l10n.tillDrawerEntryReasonMissing,
       if (missing.contains(CreditNoteChoiceProblem.note))
@@ -382,7 +352,6 @@ class InvoiceCreditNoteSheet {
 
   /// The first step's fields.
   List<Widget> build(BuildContext context, VoidCallback refresh) {
-    final words = reportStringsFor(context);
     return [
       Row(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -404,20 +373,7 @@ class InvoiceCreditNoteSheet {
         ),
       ),
       const FormGap(),
-      for (final l in lines) ...[
-        AppTextField(
-          key: ValueKey('invoice-credit-qty-${l.lineId}'),
-          controller: _fields[l.lineId],
-          fieldKey: l.lineId,
-          label: l10n.invoiceCreditNoteLineLabel(
-            invoiceLineText(words, l.line, period: invoice.period),
-            _leftText(l10n, l),
-          ),
-          keyboardType: const TextInputType.numberWithOptions(decimal: true),
-          inputFormatters: _quantityChars,
-        ),
-        const FormGap(),
-      ],
+      CreditNoteLineFields(invoice: invoice, lines: lines, fields: _fields),
       CreditReasonFields(
         choices: choices,
         note: _fields[_note],
@@ -480,7 +436,7 @@ class InvoiceCreditNoteSheet {
         if (byId[a.lineId] case final l?)
           l10n.labelWithValue(
             invoiceLineText(words, l.line, period: invoice.period),
-            _withUnit(l10n, l, a.quantity),
+            creditQuantityWithUnit(l10n, l, a.quantity),
           ),
     ];
   }

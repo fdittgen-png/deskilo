@@ -4,30 +4,9 @@ import 'package:freezed_annotation/freezed_annotation.dart';
 
 import '../../../core/jurisdiction/installed_postal_layouts.dart';
 
+export '../../../core/links/whatsapp_group_rules.dart';
+
 part 'workspace.freezed.dart';
-
-/// What a link into a WhatsApp group looks like. The server judges by the same
-/// rule (whatsapp_link_ok); one table of examples is read by the tests of both.
-abstract final class WhatsappGroupRules {
-  /// Every WhatsApp group invite link starts with this — anything else
-  /// is not a group invite and is rejected client- AND server-side.
-  static const String linkPrefix = 'https://chat.whatsapp.com/';
-
-  /// Whether [link] is an invitation into a WhatsApp group.
-  ///
-  /// The address, a code, and after it at most a query of plain name=value
-  /// pairs: which names WhatsApp appends is its own choice.
-  static bool isInvitation(String link) =>
-      _invitation.hasMatch(link) && link.split('?').skip(1).join('?').length <= 200;
-
-  static final _invitation = RegExp(
-    '^${RegExp.escape(linkPrefix)}(invite/)?[A-Za-z0-9_-]{4,64}/?'
-    r'(\?[A-Za-z0-9._%-]+=[A-Za-z0-9._%-]*(&[A-Za-z0-9._%-]+=[A-Za-z0-9._%-]*)*)?$',
-  );
-
-  /// '' (no group) or a real chat.whatsapp.com invite link.
-  static bool isValid(String link) => link.isEmpty || isInvitation(link);
-}
 
 /// One coworking community (spec §3). Currency defaults from the country;
 /// the owner may override it (decided 2026-07-07).

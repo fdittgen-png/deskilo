@@ -2,6 +2,7 @@
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:xml/xml.dart';
 
+import 'commercial_deposit.dart';
 import 'e_invoice_totals.dart';
 import 'einvoice_format.dart';
 import 'einvoice_input.dart';
@@ -161,6 +162,8 @@ class _UblWriter {
     }
     cbc(creditNote ? 'CreditNoteTypeCode' : 'InvoiceTypeCode',
         invoiceTypeCodeOf(invoice, knowsDeposit: profile.knowsDepositInvoice));
+    // BT-7 -- the VAT of a deposit arises on the day its money came in, stated where that is not the day of the invoice
+    if (invoice.depositReceivedOn case final day?) cbc('TaxPointDate', day.toIso8601String().split('T').first);
     cbc('DocumentCurrencyCode', invoice.currency);
   }
 

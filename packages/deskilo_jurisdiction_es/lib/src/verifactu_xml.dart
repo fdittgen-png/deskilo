@@ -89,6 +89,7 @@ String verifactuRecordXml(
           ),
         );
       }
+      if (r.operationDate.isNotEmpty) el('FechaOperacion', r.operationDate);
       el('DescripcionOperacion', description);
       if (r.buyerNif.isNotEmpty) {
         b.element(

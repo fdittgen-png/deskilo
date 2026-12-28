@@ -46,7 +46,7 @@ import 'workspace_settings_restore.dart';
 /// Owner-only workspace settings: identity (country/currency/time zone,
 /// #153 — a country pick re-defaults both from [CountryCatalog], a
 /// manual currency typed afterwards wins), payment instructions, the
-/// WhatsApp group link, desk transparency, invitation template, the
+/// WhatsApp groups, desk transparency, invitation template, the
 /// backup tools (XML export/import, configuration PDF, space-QR PDF)
 /// and the guarded workspace reset (0039).
 class WorkspaceSettingsScreen extends ConsumerStatefulWidget {
@@ -141,7 +141,9 @@ class _WorkspaceSettingsScreenState
       ...WorkspaceParameterTiles(this, _form, _update,
           helpTopic: helpTopic,
           onCountryPicked: (code) => _countryPick = _confirmCountryPick(code),
-          onTemplateLang: _switchTemplateLang).groups(),
+          onTemplateLang: _switchTemplateLang,
+          workspaceId: workspace.id,
+          onGroupsChanged: _groupsChanged).groups(),
       WorkspaceFormGroup(id: 'tools', title: l10n.uxWorkspaceTools, icon: Icons.import_export,
         children: _toolsTiles(context, l10n: l10n, workspace: workspace, helpTopic: helpTopic)),
       WorkspaceFormGroup(id: 'danger', title: l10n.workspaceDangerZone, icon: Icons.warning_amber, destructive: true,
@@ -149,6 +151,12 @@ class _WorkspaceSettingsScreenState
           WorkspaceResetTile(key: const ValueKey('workspace-reset-row'), enabled: !_busy, onTap: () => _restore.resetWorkspace(workspace)),
         ]),
     ];
+  }
+
+  /// A WhatsApp group was changed on this page: the row of the business is read again, and the form follows its stamp.
+  void _groupsChanged() {
+    _form.groupsChanged = true;
+    ref.invalidate(myWorkspacesProvider);
   }
 
   /// Lets the section libraries rebuild (setState is protected).
@@ -382,16 +390,11 @@ class _WorkspaceSettingsScreenState
                   _form.toSave(code),
                 );
             // The next Save compares against what was just committed.
-            _form.openedAt = saved.system.modifiedAt;
-            _form.markSaved();
+            _form.savedAs(saved);
           } on WorkspaceSettingsConflict catch (caught, caughtStack) {
             TraceLogger.instance.log(TraceLevel.info, 'workspace', 'workspace_settings_screen: WorkspaceSettingsConflict handled', error: caught, stackTrace: caughtStack);
             // Nothing was written; everything typed stays on screen.
             if (mounted) AppSnack.error(context, l10n.workspaceSettingsConflict);
-            return;
-          } on WhatsappGroupNotShown catch (caught, caughtStack) {
-            TraceLogger.instance.log(TraceLevel.info, 'workspace', 'workspace_settings_screen: WhatsappGroupNotShown handled', error: caught, stackTrace: caughtStack);
-            if (mounted) AppSnack.error(context, l10n.workspaceWhatsappGroupNotShown);
             return;
           }
           ref

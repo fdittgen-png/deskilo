@@ -8,6 +8,8 @@ import 'package:deskilo_jurisdiction_api/deskilo_jurisdiction_api.dart'
     show InvoiceMentionContext, OperationCategory;
 import 'package:deskilo_tax_reference/deskilo_tax_reference.dart';
 
+import 'package:intl/intl.dart';
+
 import '../../../core/jurisdiction/installed_invoice_mentions.dart';
 import '../../../core/jurisdiction/jurisdiction_resolver.dart';
 import 'invoice_issuer_country.dart';
@@ -77,12 +79,19 @@ OperationCategory _operationCategoryOf(Invoice invoice) => switch (invoice.suppl
 
 /// Why credit note [invoice] was issued, as its document says it; empty for a
 /// document that credits no invoice or has no recorded reason.
-String creditReasonLine(ReportStrings strings, Invoice invoice) {
+String _creditReasonLine(ReportStrings strings, Invoice invoice) {
   final reason = invoice.correctionReason.trim();
   return invoice.creditOfInvoiceId == null || reason.isEmpty
       ? ''
       : strings.correctionReasonLine(reason);
 }
+
+/// The line that says why or since when a document stands: the reason of a credit note, or on a deposit invoice made from
+/// money that came in before its day, that day. Empty on every other document.
+String documentReasonLine(ReportStrings strings, Invoice invoice) => switch (invoice.depositReceivedOn) {
+  final day? => strings.depositReceivedLine(DateFormat.yMMMd(strings.documentDateLocale).format(day)),
+  null => _creditReasonLine(strings, invoice),
+};
 
 /// The mentions of a document when it says more than the business's [own]:
 /// first the [creditReason], after them what the seller's law adds

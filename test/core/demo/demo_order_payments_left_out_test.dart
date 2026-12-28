@@ -94,7 +94,7 @@ void main() {
   }
 
   test('in a country without a deposit invoice the form is told so, and the confirmed payment is listed', () async {
-    business(country: 'DE');
+    business(country: 'IT');
     final id = await order();
     final said = (await orders.orderById(home, id)).payment.deposits!;
     expect((said.noneReason, said.applies), (NoDepositReason.country, false));
@@ -103,13 +103,13 @@ void main() {
     final row = (await listed(id)).single;
     expect((row.amountMinor, row.reason, row.canBeMade, row.earlier), (4000, NoDepositReason.country, false, false));
     expect((row.currency, row.orderReference.isEmpty, row.customer.isEmpty), (orders.currency, false, false));
-    business(country: 'DE', regime: 'vat_exempt');
+    business(country: 'IT', regime: 'vat_exempt');
     expect((await orders.orderById(home, id)).payment.deposits!.noneReason, isNull);
     expect(await listed(id), isEmpty, reason: 'a business without VAT owes none');
   });
 
   test('a payment of before the period is marked, and one after it is not there', () async {
-    business(country: 'DE');
+    business(country: 'IT');
     final id = await order();
     await pay(id, 4000, daysAgo: 10);
     await pay(id, 1000);
@@ -118,7 +118,7 @@ void main() {
   });
 
   test('where the country knows it, the deposit invoice is made from the list and the payment leaves it', () async {
-    business(country: 'DE');
+    business(country: 'IT');
     final id = await order();
     await pay(id, 4000);
     business(country: 'FR');
@@ -137,7 +137,7 @@ void main() {
   });
 
   test('a cancelled order is no sale any more', () async {
-    business(country: 'DE');
+    business(country: 'IT');
     final id = await order();
     await pay(id, 4000);
     await orders.cancel(home, id, reason: 'no longer needed');

@@ -14340,7 +14340,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get creditRefusedDepositLine =>
-      'Questa fattura detrae un acconto. Accrediti tutto ciò che è tornato in una sola nota di credito, insieme alla riga che detrae l’acconto. Se una nota di credito precedente ha già esaurito la fattura, annulli prima quella e la rifaccia con questa riga.';
+      'Questa fattura detrae un acconto. Accrediti tutto ciò che è tornato in una sola nota di credito, insieme a tutte le righe dell’acconto. Se una nota di credito precedente ha già esaurito la fattura, annulli prima quella e la rifaccia con queste righe.';
 
   @override
   String get creditRefusedGoods => 'Scelga dove va la merce.';
@@ -15985,7 +15985,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get depositHoldRateChanged =>
-      'L\'aliquota IVA è cambiata da quando è stata emessa la fattura di acconto, quindi l\'app non può emettere la fattura finale. Un consulente fiscale può dirle come si fattura questa vendita.';
+      'L\'aliquota IVA di questa vendita è cambiata e la fattura di acconto riporta l\'aliquota precedente, quindi l\'app non può emettere la fattura finale. Un consulente fiscale può dirle come si fattura questa vendita.';
 
   @override
   String depositHoldUnpaid(String number, String amount) {
@@ -25888,6 +25888,7 @@ class AppLocalizationsIt extends AppLocalizations {
       'supplier': 'Apra il fornitore desiderato.',
       'till': 'Apra la cassa desiderata.',
       'vatReturn': 'Apra la dichiarazione IVA desiderata.',
+      'whatsappGroup': 'Apra il gruppo WhatsApp desiderato.',
       'other': 'Apra l’elemento desiderato.',
     });
     return '$_temp0';
@@ -26021,6 +26022,7 @@ class AppLocalizationsIt extends AppLocalizations {
       'supplier': 'Fornitore',
       'till': 'Cassa',
       'vatReturn': 'Dichiarazione IVA',
+      'whatsappGroup': 'Gruppo WhatsApp',
       'other': 'Elemento',
     });
     return '$_temp0';
@@ -28706,6 +28708,10 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String get invoiceCreditNoteTogether =>
+      'Le righe di questo acconto si accreditano insieme, nella stessa quantità.';
+
+  @override
   String get invoiceCreditNoteUnknown =>
       'La risposta non è arrivata, quindi non si sa se la nota di credito sia stata emessa. La cerchi prima. Inviare di nuovo le stesse righe non accredita mai due volte.';
 
@@ -30109,6 +30115,11 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String invoicePdfDepositReceived(String date) {
+    return 'Pagamento ricevuto il $date';
+  }
+
+  @override
   String get invoicePdfDescription => 'Descrizione';
 
   @override
@@ -30116,6 +30127,14 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get invoicePdfExemptCertificate => 'Certificato di esenzione';
+
+  @override
+  String get invoicePdfFinal => 'Fattura finale';
+
+  @override
+  String invoicePdfFinalNumber(String number) {
+    return 'Fattura finale $number';
+  }
 
   @override
   String get invoicePdfIssuedBy => 'Emessa da';
@@ -53453,6 +53472,10 @@ class AppLocalizationsIt extends AppLocalizations {
       'La dicitura di esenzione IVA';
 
   @override
+  String get reportFieldMeaningFinalInvoice =>
+      'Vero su una fattura che detrae una fattura di acconto';
+
+  @override
   String get reportFieldMeaningHasVat => 'Vero quando si applica l\'IVA';
 
   @override
@@ -56509,6 +56532,10 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get searchWordsSettingTakeOnMaxRows =>
       'importare, csv, excel, foglio di calcolo, dimensione del file, passaggio, migrazione, cambiare programma';
+
+  @override
+  String get searchWordsWhatsappGroups =>
+      'chat, link del gruppo, link di invito, codice QR, locandina';
 
   @override
   String get seatDayAhead => 'Più tardi';
@@ -78853,6 +78880,206 @@ class AppLocalizationsIt extends AppLocalizations {
   String get whatsappFieldLabel => 'Numero WhatsApp';
 
   @override
+  String get whatsappFirstStep => 'Entrare nel gruppo WhatsApp';
+
+  @override
+  String get whatsappForActivity => 'Le persone di un\'attività';
+
+  @override
+  String get whatsappForClass => 'Le persone di una lezione';
+
+  @override
+  String get whatsappForCourse => 'Le persone di un corso su più date';
+
+  @override
+  String get whatsappForEverybody => 'Tutti';
+
+  @override
+  String get whatsappForGone => 'non c\'è più';
+
+  @override
+  String get whatsappForRoles => 'Determinati ruoli';
+
+  @override
+  String get whatsappForSite => 'Le persone di una sede';
+
+  @override
+  String get whatsappForUnknown =>
+      'Impostato in una versione più recente dell\'app';
+
+  @override
+  String get whatsappForWhich => 'Quale';
+
+  @override
+  String get whatsappGroupAdd => 'Aggiungi un gruppo';
+
+  @override
+  String get whatsappGroupBrokenReplaced =>
+      'Questo link è stato sostituito nel frattempo. Provi quello nuovo.';
+
+  @override
+  String get whatsappGroupBrokenThanks => 'Grazie, è annotato.';
+
+  @override
+  String whatsappGroupDeleteAsk(String name) {
+    return 'Eliminare il gruppo «$name»?';
+  }
+
+  @override
+  String get whatsappGroupDeleteWhat =>
+      'Se ne vanno anche il suo link e ciò che le persone ne hanno detto. Un codice QR stampato non porta più da nessuna parte. Il gruppo in WhatsApp resta com\'è.';
+
+  @override
+  String get whatsappGroupEdit => 'Modifica il gruppo';
+
+  @override
+  String get whatsappGroupFailed =>
+      'Non ha funzionato. Non è stato cambiato nulla. Riprovi.';
+
+  @override
+  String get whatsappGroupFor => 'Per chi';
+
+  @override
+  String get whatsappGroupForInvalid => 'Scelga per chi è il gruppo.';
+
+  @override
+  String get whatsappGroupGone =>
+      'Questo gruppo non c\'è più. Chiuda il modulo e guardi di nuovo l\'elenco.';
+
+  @override
+  String get whatsappGroupHowCopy => 'Copi lì il link e lo inserisca qui.';
+
+  @override
+  String get whatsappGroupHowFind =>
+      'In WhatsApp apra il gruppo, tocchi il nome e scelga «Invita tramite link».';
+
+  @override
+  String get whatsappGroupHowReset =>
+      'Se reimposta il link in WhatsApp, quello vecchio non funziona più: inserisca allora qui quello nuovo.';
+
+  @override
+  String get whatsappGroupInUse => 'In uso';
+
+  @override
+  String get whatsappGroupInUseHelp =>
+      'Disattivato, il gruppo non è mostrato a nessuno.';
+
+  @override
+  String get whatsappGroupJoinedMark => 'Ha detto di essere già nel gruppo';
+
+  @override
+  String get whatsappGroupLink => 'Link di invito';
+
+  @override
+  String get whatsappGroupLinkIncomplete => 'Il link non è un invito completo';
+
+  @override
+  String get whatsappGroupLinkInvalid =>
+      'Inserisca il link di invito completo, come lo dà WhatsApp: https://chat.whatsapp.com/…';
+
+  @override
+  String get whatsappGroupListChanged =>
+      'Qualcuno ha modificato i gruppi nel frattempo. Questo è l\'elenco attuale.';
+
+  @override
+  String get whatsappGroupMenuBroken => 'Il link non funziona';
+
+  @override
+  String get whatsappGroupMenuBrokenBack => 'Il link funziona invece';
+
+  @override
+  String get whatsappGroupMenuJoined => 'Ci sono già';
+
+  @override
+  String get whatsappGroupMenuNotJoined => 'Non ci sono più';
+
+  @override
+  String get whatsappGroupName => 'Nome';
+
+  @override
+  String get whatsappGroupNameInvalid =>
+      'Inserisca un nome di al massimo 80 caratteri.';
+
+  @override
+  String get whatsappGroupNotAllowed =>
+      'Qui non può modificare i gruppi WhatsApp.';
+
+  @override
+  String get whatsappGroupNotForYou =>
+      'Questo gruppo qui non è aperto per lei. Chieda a chi gestisce il posto.';
+
+  @override
+  String get whatsappGroupNumberSeen =>
+      'In WhatsApp le persone del gruppo possono vedere il suo numero di telefono.';
+
+  @override
+  String get whatsappGroupOff => 'Disattivato';
+
+  @override
+  String get whatsappGroupOlderMark =>
+      'Visibile nelle versioni precedenti dell\'app';
+
+  @override
+  String get whatsappGroupOpen => 'Apri in WhatsApp';
+
+  @override
+  String get whatsappGroupPageTitle => 'Gruppo WhatsApp';
+
+  @override
+  String get whatsappGroupPurpose => 'A cosa serve il gruppo';
+
+  @override
+  String get whatsappGroupPurposeInvalid =>
+      'Inserisca al massimo 300 caratteri.';
+
+  @override
+  String get whatsappGroupQr => 'Codice QR da appendere';
+
+  @override
+  String get whatsappGroupQrFailed =>
+      'Non è stato possibile condividere il codice QR.';
+
+  @override
+  String get whatsappGroupQrHelp =>
+      'Il codice porta a una pagina di DesKilo, che controlla ogni volta se il gruppo è destinato alla persona. Resta valido quando sostituisce il link.';
+
+  @override
+  String whatsappGroupQrLabel(String name) {
+    return 'Codice QR alla pagina del gruppo $name';
+  }
+
+  @override
+  String get whatsappGroupQrShare => 'Condividi l\'immagine';
+
+  @override
+  String whatsappGroupReports(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count persone dicono che il link non funziona',
+      one: '1 persona dice che il link non funziona',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get whatsappGroupRestrictedAdvice =>
+      'Finora tutti potevano vedere il link di questo gruppo e qualcuno potrebbe averlo conservato. Lo reimposti in WhatsApp e inserisca qui quello nuovo.';
+
+  @override
+  String get whatsappGroupRestrictedTitle => 'Reimposti il link in WhatsApp';
+
+  @override
+  String get whatsappGroupsIntro =>
+      'Ogni gruppo è mostrato solo alle persone a cui è destinato, sopra l\'elenco dei membri.';
+
+  @override
+  String get whatsappGroupsNone => 'Ancora nessun gruppo.';
+
+  @override
+  String get whatsappGroupsTitle => 'Gruppi WhatsApp';
+
+  @override
   String get whatsappHandoverAbout => 'Sulla nostra conversazione in DesKilo';
 
   @override
@@ -79007,10 +79234,23 @@ class AppLocalizationsIt extends AppLocalizations {
   String get whatsappNumberFirst => 'Inserisca prima il Suo numero WhatsApp.';
 
   @override
+  String get whatsappOlderHelp =>
+      'Le versioni precedenti dell\'app conoscono un solo gruppo. Mostrano il link del gruppo scelto qui anche a chi ha l\'iscrizione ancora in attesa o sospesa. Con «Nessuno» non mostrano alcun link.';
+
+  @override
+  String get whatsappOlderNone => 'Nessuno';
+
+  @override
+  String get whatsappOlderTitle => 'Versioni precedenti dell\'app';
+
+  @override
   String get whatsappReturnQuestion => 'Ha continuato su WhatsApp?';
 
   @override
   String get whatsappReturnYes => 'Sì, annotalo';
+
+  @override
+  String get whatsappRoleMember => 'Membri senza altro ruolo';
 
   @override
   String get whatsappSaveFailed => 'Impossibile salvare il numero WhatsApp';
@@ -79983,24 +80223,6 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get workspaceTimezoneUnknown => 'Scelga un fuso orario dall\'elenco';
-
-  @override
-  String get workspaceWhatsappGroupHelper =>
-      'Mostrato ai membri perché possano unirsi al gruppo WhatsApp della community. Incolli il link di invito del gruppo (https://chat.whatsapp.com/…). Lasci vuoto per non mostrare nulla.';
-
-  @override
-  String get workspaceWhatsappGroupInvalid =>
-      'Deve essere un link di invito chat.whatsapp.com';
-
-  @override
-  String get workspaceWhatsappGroupLabel => 'Link del gruppo WhatsApp';
-
-  @override
-  String get workspaceWhatsappGroupNotShown =>
-      'Non è stato salvato nulla. Il gruppo del campo «Link del gruppo WhatsApp» è disattivato o riservato ad alcune persone, quindi il suo link non si cambia qui. Svuoti il campo per salvare il resto.';
-
-  @override
-  String get workspaceWhatsappGroupTitle => 'Gruppo WhatsApp';
 
   @override
   String get workspaceXmlErrorInvalidPlan =>

@@ -26,7 +26,7 @@
 -- the budget is 400. Its job is to catch a 5x regression on a shared
 -- runner, not to measure the runner.
 begin;
-select plan(40);
+select plan(42);
 
 -- ------------------------------------------------------- the indexes
 select has_index('public', 'reservations', 'reservations_workspace_time_idx',
@@ -212,6 +212,52 @@ alter table public.invoice_match_payments enable always trigger zz_system_column
 alter table public.bank_statement_lines enable always trigger zz_system_columns_stamp;
 alter table public.purchase_requests enable always trigger zz_system_columns_stamp;
 alter table public.members enable always trigger zz_system_columns_stamp;
+
+-- The first statement of a new business, read before anything analyzed the tables of the bank: the server knows nothing of
+-- how many movements they hold. 200 movements in and 200 out of one amount; each of those in could be any of 60 payments
+-- declared, or bring back any of the debits before it.
+create or replace function pg_temp.seed_unread() returns void language plpgsql as $unread$
+declare
+  u uuid := '00000000-0000-4000-8000-0000000000e9';
+  ws uuid := md5('unread')::uuid;
+  m uuid := md5('unread owner')::uuid;
+  acc uuid := md5('unread account')::uuid;
+  st uuid := md5('unread statement')::uuid;
+begin
+  insert into public.workspaces (id, name, country_code, currency_code, timezone, created_by, feature_flags)
+  values (ws, 'Unread', 'FR', 'EUR', 'Europe/Paris', u, '{"moneyTab": true, "invoicing": true, "bankImport": true, "purchases": true}');
+  insert into public.members (id, workspace_id, user_id, is_owner, is_admin) values (m, ws, u, true, true);
+  insert into public.bank_accounts (id, workspace_id, name, currency) values (acc, ws, 'Current', 'EUR');
+  insert into public.bank_statements (id, workspace_id, bank_account_id, format, account, currency, source_sha256, period_from, period_to)
+  values (st, ws, acc, 'camt053', 'Current', 'EUR', repeat('d', 64), '2026-10-01', '2026-10-31');
+  set local session_replication_role = replica;
+  insert into public.ledger_entries (id, workspace_id, member_id, kind, category, amount_cents, description, period, occurred_on, event_id)
+  select md5('unread declared ' || i)::uuid, ws, m, 'credit', 'payment', 5000, 'T', '2026-10', date '2026-10-01' + i % 28, md5('unread event ' || i)::uuid
+    from generate_series(1, 60) i;
+  insert into public.bank_statement_lines (id, statement_id, workspace_id, bank_account_id, account, position, booking_date, value_date,
+                                           amount_cents, currency, transaction_id, reference, line_hash, movement_hash)
+  select md5('unread ' || i)::uuid, st, ws, acc, 'Current', i, date '2026-10-01' + i / 14, date '2026-10-01' + i / 14,
+         case when i % 2 = 0 then -5000 else 5000 end, 'EUR', 'UN' || i, '', repeat(md5('unread ' || i), 2), repeat(md5('unread ' || i), 2)
+    from generate_series(1, 400) i;
+  set local session_replication_role = origin;
+end;
+$unread$;
+do $s$ begin perform pg_temp.seed_unread(); end $s$;
+do $unread$
+declare
+  t0 timestamptz := clock_timestamp();
+  v jsonb := public.bank_statement_lines_v1(md5('unread statement')::uuid);
+begin
+  perform set_config('deskilo.scale.unread_ms', round(extract(epoch from clock_timestamp() - t0) * 1000)::text, false);
+  perform set_config('deskilo.scale.unread', (select count(*) || ' ' || sum(jsonb_array_length(x -> 'declared_candidates')) || ' '
+      || sum(jsonb_array_length(x -> 'return_candidates')) from jsonb_array_elements(v) x), false);
+end;
+$unread$;
+select is(current_setting('deskilo.scale.unread'), '400 12000 20498',
+  'a statement of 400 movements is read whole before the tables have statistics, with every payment and debit that fits');
+-- 0.85 seconds on a machine of ours, and twelve while every list was built again for each of the 400 movements.
+select cmp_ok(current_setting('deskilo.scale.unread_ms')::int, '<', 4500,
+  'and opens in the time it takes with them (the ceiling is loose on purpose)');
 
 create or replace function pg_temp.seed_bank() returns void language plpgsql as $bank$
 declare

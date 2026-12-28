@@ -82,6 +82,7 @@ Invoice depositDocument(String id, String number, List<InvoiceLine> lines, {Stri
     workspaceAddress: '4 avenue Test',
     issuerName: 'Test Issuer',
     signature: 'f',
+    source: 'standalone',
     creditOfInvoiceId: creditOf,
     replacesNumber: replaces,
     vatTotals: [
@@ -97,11 +98,11 @@ Invoice depositDocument(String id, String number, List<InvoiceLine> lines, {Stri
   );
 }
 
-/// The invoice that asks for [deposit].
-Invoice depositInvoice(List<DepositAmounts> deposit, {String replaces = ''}) =>
+/// The invoice that asks for [deposit], or, with [receivedOn] ('2026-11-27'), one made from money that came in that day.
+Invoice depositInvoice(List<DepositAmounts> deposit, {String replaces = '', String? receivedOn}) =>
     depositDocument(depositInvoiceId, 'INV-2026-0001', replaces: replaces, [
       for (final (i, amounts) in deposit.indexed)
-        depositLine('asked-$i', 'Deposit: quote QUO-2026-0001 (30 %)', amounts, deposit: {'role': 'asked', 'for': 'goods'}),
+        depositLine('asked-$i', 'Deposit: quote QUO-2026-0001 (30 %)', amounts, deposit: {'role': 'asked', 'for': 'goods', 'received_on': ?receivedOn}),
     ]);
 
 /// The final invoice of [goods] that takes [deposit] off.
@@ -111,6 +112,26 @@ Invoice finalInvoice(List<DepositAmounts> goods, List<DepositAmounts> deposit, {
       for (final (i, amounts) in deposit.indexed)
         depositLine('deducted-$i', 'Less deposit invoice no. INV-2026-0001', negated(amounts), deposit: deductedPart),
     ]);
+
+/// The final invoice of 1,000.00 without VAT at 20 % after a deposit of 110.00 that was paid at 10 %: the 100.00 paid in advance
+/// leave the rate of the day and stand at the rate they were paid with, then the deposit is taken off.
+Invoice finalInvoiceAfterRateChange() {
+  const part = (rate: 10, net: 10000, tax: 1000);
+  Map<String, Object?> role(String word) => {...deductedPart, 'role': word};
+  return depositDocument('final-1', 'INV-2026-0002', [
+    depositLine('goods-0', 'Oak table', (rate: 20, net: 100000, tax: 20000)),
+    depositLine('off-0', "Part paid in advance on 27/11/2026, at today's rate", (rate: 20, net: -10000, tax: -2000), deposit: role('rate_off')),
+    depositLine('paid-0', 'Part paid in advance on 27/11/2026, at 10% VAT', part, deposit: role('rate_paid')),
+    depositLine('deducted-0', 'Less deposit invoice no. INV-2026-0001', negated(part), deposit: deductedPart),
+  ]);
+}
+
+/// The final invoice of 1,000.00 without VAT at 12 % after a deposit of 110.00 that was paid at 10 %, where the new rate applies to
+/// the whole sale: no pair of lines, and the group of the old rate comes out below zero.
+Invoice finalInvoiceAtNewRate() => depositDocument('final-1', 'INV-2026-0002', [
+  depositLine('goods-0', 'Oak table', (rate: 12, net: 100000, tax: 12000)),
+  depositLine('deducted-0', 'Less deposit invoice no. INV-2026-0001', negated((rate: 10, net: 10000, tax: 1000)), deposit: deductedPart),
+]);
 
 /// The credit note that gives [original] back whole, or only its lines [only].
 Invoice creditNoteOf(Invoice original, {bool Function(InvoiceLine line)? only}) =>

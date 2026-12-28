@@ -170,7 +170,7 @@ begin
       v_out := jsonb_set(v_out, '{line,commercial}', (v_out #> '{line,commercial}') || public.invoice_charge_fact(v_in, p_draft.lines));
       if p_draft.deposit_quote_id is not null or p_draft.deposit_order_id is not null then
         v_out := jsonb_set(v_out, '{line,commercial,deposit}', jsonb_strip_nulls(jsonb_build_object('role', 'asked',
-                             'for', v_in #>> '{deposit,for}', 'charges', v_in #>> '{deposit,charges}')));
+                             'for', v_in #>> '{deposit,for}', 'charges', v_in #>> '{deposit,charges}', 'received_on', v_in #>> '{deposit,received_on}')));
       end if;
       v_lines := v_lines || jsonb_build_array(v_out -> 'line');
       v_total := v_total + (v_out #>> '{line,amount_cents}')::bigint;

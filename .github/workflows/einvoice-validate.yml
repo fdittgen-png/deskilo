@@ -39,6 +39,10 @@ on:
       - 'packages/deskilo_tax_reference/**'
       - 'packages/deskilo_vat_declaration/**'
       - 'tool/einvoice/**'
+  schedule:
+    # Every day: the run that counts how long a country was not validated, and
+    # that finds a schema server on a day it answers and keeps its files.
+    - cron: '50 3 * * *'
   workflow_dispatch:
 
 concurrency:
@@ -67,42 +71,66 @@ jobs:
         with:
           distribution: temurin
           java-version: '21'
-      # #3739 -- the package mirror being unreachable is not a finding about
-      # the change: on a pull request the steps below are then skipped with a
-      # notice; on master the job fails as before.
+      # Without xmllint the script leaves out the formats that are checked against
+      # a schema and says so; the others need no package mirror.
       - name: xmllint
-        id: xmllint
-        run: bash scripts/install_or_skip.sh xmllint libxml2-utils
-      - if: steps.xmllint.outputs.available == 'true'
-        run: flutter pub get
+        continue-on-error: true
+        timeout-minutes: 5
+        run: |
+          command -v xmllint || {
+            sudo apt-get -o Acquire::Retries=3 update -q
+            sudo apt-get -o Acquire::Retries=3 install -y --no-install-recommends libxml2-utils
+          }
+      - run: flutter pub get
       - name: Build one sample per format
-        if: steps.xmllint.outputs.available == 'true'
         env:
           EINVOICE_SAMPLES_DIR: ${{ runner.temp }}/einvoice-samples
         run: flutter test test/features/money/einvoice_samples_test.dart
-      # #3473 -- the validators and schemas are checksum-pinned downloads;
-      # kept under their digest, a warm cache asks no server.
+      # The validators and schemas are checksum-pinned downloads, kept under their
+      # digest: what was loaded once is used while its server is silent. A cache of
+      # GitHub never changes under its key, so each run that loaded something saves
+      # under a key of its own and the next one restores the newest. The key does
+      # not name the script: a change of it keeps every file whose pin stayed. Each
+      # file is checked against its pinned digest again, wherever it came from.
       - name: Restore the pinned validator downloads
-        if: steps.xmllint.outputs.available == 'true'
-        uses: actions/cache@v6
+        uses: actions/cache/restore@v6
         with:
           path: ~/.cache/deskilo-toolchain/einvoice
-          key: toolchain-einvoice-${{ hashFiles('tool/einvoice/validate.sh') }}
+          key: toolchain-einvoice-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: toolchain-einvoice-
+      # The last day each country was validated is one small file in a cache of its
+      # own. Only the daily run reads and writes it, so nothing is committed and no
+      # pull request can be red for it. If GitHub drops the cache, the count starts
+      # again: a red comes later then, never without a reason.
+      - name: Restore the last day of each country
+        if: github.event_name == 'schedule'
+        uses: actions/cache/restore@v6
+        with:
+          path: ~/.cache/deskilo-einvoice-days
+          key: einvoice-days-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: einvoice-days-
+      # The verdict of the script is the verdict of the job: green means that
+      # samples were validated, and the summary names the countries.
       - name: Run the official validators
-        if: steps.xmllint.outputs.available == 'true'
+        id: validators
         run: |
-          # #3663 -- exit 3: a validator's download did not answer (after its
-          # retries). Nothing was validated this time; that is a notice, not a
-          # failure of the change. Any other non-zero exit is a real failure.
-          code=0
+          if [ "$GITHUB_EVENT_NAME" = schedule ]; then export EINVOICE_DAYS="$HOME/.cache/deskilo-einvoice-days/days"; fi
           EINVOICE_DL_CACHE="$HOME/.cache/deskilo-toolchain/einvoice" bash tool/einvoice/validate.sh \
-            "${{ runner.temp }}/einvoice-samples" \
-            "${{ runner.temp }}/einvoice-validators" || code=$?
-          if [ "$code" = 3 ]; then
-            echo "::notice::the validator did not answer: nothing was validated this time (re-run later)"
-            exit 0
-          fi
-          exit "$code"
+            "$RUNNER_TEMP/einvoice-samples" "$RUNNER_TEMP/einvoice-validators"
+      # Both are saved after a red run as well: a rejected sample is no reason to
+      # load every file again, and the count of the days goes on.
+      - name: Keep the downloads
+        if: ${{ !cancelled() && steps.validators.outputs.new_files == 'true' }}
+        uses: actions/cache/save@v6
+        with:
+          path: ~/.cache/deskilo-toolchain/einvoice
+          key: toolchain-einvoice-${{ github.run_id }}-${{ github.run_attempt }}
+      - name: Keep the last day of each country
+        if: ${{ !cancelled() && github.event_name == 'schedule' }}
+        uses: actions/cache/save@v6
+        with:
+          path: ~/.cache/deskilo-einvoice-days
+          key: einvoice-days-${{ github.run_id }}-${{ github.run_attempt }}
       - name: Summary
         if: always()
         run: |

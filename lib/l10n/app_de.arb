@@ -7099,7 +7099,7 @@
   "creditRefusedDayBefore": "Der Tag der Rückzahlung darf nicht vor der Gutschrift liegen.",
   "creditRefusedDayFuture": "Der Tag der Rückzahlung darf nicht in der Zukunft liegen.",
   "creditRefusedDepositDeducted": "Die Rechnung {number} zieht diese Anzahlung ab. Schreiben Sie zuerst die Rechnung {number} gut, dann diese.",
-  "creditRefusedDepositLine": "Diese Rechnung zieht eine Anzahlung ab. Schreiben Sie alles, was zurückkam, in einer Gutschrift gut, zusammen mit der Zeile, die die Anzahlung abzieht. Hat eine frühere Gutschrift die Rechnung schon aufgebraucht, stornieren Sie diese zuerst und stellen Sie sie mit dieser Zeile neu aus.",
+  "creditRefusedDepositLine": "Diese Rechnung zieht eine Anzahlung ab. Schreiben Sie alles, was zurückkam, in einer Gutschrift gut, zusammen mit allen Zeilen zur Anzahlung. Hat eine frühere Gutschrift die Rechnung schon aufgebraucht, stornieren Sie diese zuerst und stellen Sie sie mit diesen Zeilen neu aus.",
   "creditRefusedGoods": "Wählen Sie, wohin die Ware geht.",
   "creditRefusedPlace": "Dieser Lagerort nimmt keine Ware auf. Wählen Sie einen anderen aktiven Lagerort.",
   "creditRefusedReasonLong": "Der Grund ist zu lang. Verwenden Sie höchstens {max} Zeichen.",
@@ -8166,7 +8166,7 @@
   "depositHoldCheckAgain": "Die Anzahlungsrechnung {number} muss bezahlt sein, bevor der Rest abgerechnet wird. Prüfen Sie die Rechnung noch einmal, um zu sehen, ob sie es ist.",
   "depositHoldExceeds": "Die Anzahlungsrechnung {number} zieht mehr ab, als abzurechnen ist: Der Rest läge unter null. Stornieren Sie die Anzahlungsrechnung mit einer Gutschrift und rechnen Sie dann das Ganze ab.",
   "depositHoldPartly": "Die Anzahlungsrechnung {number} ist erst zum Teil bezahlt: {amount} sind noch fällig. Der Rest kann abgerechnet werden, sobald sie ganz bezahlt oder mit einer Gutschrift storniert ist.",
-  "depositHoldRateChanged": "Der Umsatzsteuersatz hat sich geändert, seit die Anzahlungsrechnung ausgestellt wurde. Die App kann die Schlussrechnung deshalb nicht erstellen. Eine Steuerberatung kann sagen, wie dieser Verkauf abgerechnet wird.",
+  "depositHoldRateChanged": "Der Umsatzsteuersatz dieses Verkaufs hat sich geändert, und die Anzahlungsrechnung hat noch den früheren Satz. Die App kann die Schlussrechnung deshalb nicht erstellen. Eine Steuerberatung kann sagen, wie dieser Verkauf abgerechnet wird.",
   "depositHoldUnpaid": "Die Anzahlungsrechnung {number} ist noch nicht bezahlt: {amount} sind fällig. Der Rest kann abgerechnet werden, sobald sie bezahlt oder mit einer Gutschrift storniert ist.",
   "deskCustomerBookingCancelled": "Storniert",
   "deskCustomerBookingCancelledLate": "Verspätet storniert",
@@ -13481,7 +13481,7 @@
   },
   "guideHostNotOnScreen": "Öffnen Sie die Seite des Schritts und folgen Sie den vorherigen Schritten, um dieses Bedienelement anzuzeigen.",
   "guideHostOpenLabel": "Öffnen Sie „{label}“.",
-  "guideHostOpenRecord": "{kind, select, absence{Öffnen Sie die gemeinte Abwesenheit.} bill{Öffnen Sie die gemeinte Rechnung.} booking{Öffnen Sie die gemeinte Buchung.} conversation{Öffnen Sie die gemeinte Unterhaltung.} count{Öffnen Sie die gemeinte Zählung.} customer{Öffnen Sie den gemeinten Kunden.} engagement{Öffnen Sie den gemeinten Auftrag.} file{Öffnen Sie die gemeinte Datei.} invoice{Öffnen Sie die gemeinte Rechnung.} item{Öffnen Sie den gemeinten Artikel.} level{Öffnen Sie die gemeinte Etage.} member{Öffnen Sie das gemeinte Mitglied.} movement{Öffnen Sie die gemeinte Bewegung.} order{Öffnen Sie die gemeinte Bestellung.} organisation{Öffnen Sie die gemeinte Organisation.} place{Öffnen Sie den gemeinten Platz.} plan{Öffnen Sie den gemeinten Tarif.} project{Öffnen Sie das gemeinte Projekt.} purchaseOrder{Öffnen Sie die gemeinte Bestellung.} quote{Öffnen Sie das gemeinte Angebot.} recurringCost{Öffnen Sie die gemeinten wiederkehrenden Kosten.} report{Öffnen Sie den gemeinten Bericht.} request{Öffnen Sie die gemeinte Anfrage.} session{Öffnen Sie den gemeinten Termin.} step{Öffnen Sie den gemeinten Schritt.} supplier{Öffnen Sie den gemeinten Lieferanten.} till{Öffnen Sie die gemeinte Kasse.} vatReturn{Öffnen Sie die gemeinte Umsatzsteuererklärung.} other{Öffnen Sie den gemeinten Eintrag.}}",
+  "guideHostOpenRecord": "{kind, select, absence{Öffnen Sie die gemeinte Abwesenheit.} bill{Öffnen Sie die gemeinte Rechnung.} booking{Öffnen Sie die gemeinte Buchung.} conversation{Öffnen Sie die gemeinte Unterhaltung.} count{Öffnen Sie die gemeinte Zählung.} customer{Öffnen Sie den gemeinten Kunden.} engagement{Öffnen Sie den gemeinten Auftrag.} file{Öffnen Sie die gemeinte Datei.} invoice{Öffnen Sie die gemeinte Rechnung.} item{Öffnen Sie den gemeinten Artikel.} level{Öffnen Sie die gemeinte Etage.} member{Öffnen Sie das gemeinte Mitglied.} movement{Öffnen Sie die gemeinte Bewegung.} order{Öffnen Sie die gemeinte Bestellung.} organisation{Öffnen Sie die gemeinte Organisation.} place{Öffnen Sie den gemeinten Platz.} plan{Öffnen Sie den gemeinten Tarif.} project{Öffnen Sie das gemeinte Projekt.} purchaseOrder{Öffnen Sie die gemeinte Bestellung.} quote{Öffnen Sie das gemeinte Angebot.} recurringCost{Öffnen Sie die gemeinten wiederkehrenden Kosten.} report{Öffnen Sie den gemeinten Bericht.} request{Öffnen Sie die gemeinte Anfrage.} session{Öffnen Sie den gemeinten Termin.} step{Öffnen Sie den gemeinten Schritt.} supplier{Öffnen Sie den gemeinten Lieferanten.} till{Öffnen Sie die gemeinte Kasse.} vatReturn{Öffnen Sie die gemeinte Umsatzsteuererklärung.} whatsappGroup{Öffnen Sie die gemeinte WhatsApp-Gruppe.} other{Öffnen Sie den gemeinten Eintrag.}}",
   "@guideHostOpenRecord": {
     "description": "A guide step on the page of one record, while none is open; the kind comes from the page.",
     "placeholders": {
@@ -13547,7 +13547,7 @@
   "guideHostUncertain": "Die Antwort kam nicht an. Prüfen Sie, ob es geklappt hat, bevor Sie es erneut versuchen.",
   "guideHostWaiting": "Auf das Ergebnis wird gewartet …",
   "guidePageUnnamed": "eine andere Seite",
-  "guideRecordKind": "{kind, select, absence{Abwesenheit} bill{Rechnung} booking{Buchung} conversation{Unterhaltung} count{Zählung} customer{Kunde} engagement{Auftrag} file{Datei} invoice{Rechnung} item{Artikel} level{Etage} member{Mitglied} movement{Bewegung} order{Bestellung} organisation{Organisation} place{Platz} plan{Tarif} project{Projekt} purchaseOrder{Bestellung} quote{Angebot} recurringCost{Wiederkehrende Kosten} report{Bericht} request{Anfrage} session{Termin} step{Schritt} supplier{Lieferant} till{Kasse} vatReturn{Umsatzsteuererklärung} other{Eintrag}}",
+  "guideRecordKind": "{kind, select, absence{Abwesenheit} bill{Rechnung} booking{Buchung} conversation{Unterhaltung} count{Zählung} customer{Kunde} engagement{Auftrag} file{Datei} invoice{Rechnung} item{Artikel} level{Etage} member{Mitglied} movement{Bewegung} order{Bestellung} organisation{Organisation} place{Platz} plan{Tarif} project{Projekt} purchaseOrder{Bestellung} quote{Angebot} recurringCost{Wiederkehrende Kosten} report{Bericht} request{Anfrage} session{Termin} step{Schritt} supplier{Lieferant} till{Kasse} vatReturn{Umsatzsteuererklärung} whatsappGroup{WhatsApp-Gruppe} other{Eintrag}}",
   "@guideRecordKind": {
     "description": "The page of one record, named after the kind of record it shows.",
     "placeholders": {
@@ -14647,6 +14647,10 @@
       }
     }
   },
+  "invoiceCreditNoteTogether": "Die Zeilen dieser Anzahlung werden zusammen gutgeschrieben, in derselben Menge.",
+  "@invoiceCreditNoteTogether": {
+    "description": "under a quantity field of a credit note: the two lines about the part paid in advance and the line that takes the deposit off are credited in one quantity; typing in one fills the others"
+  },
   "invoiceCreditNoteUnknown": "Die Antwort ist nicht angekommen, daher ist unbekannt, ob die Gutschrift ausgestellt wurde. Suchen Sie sie zuerst. Dieselben Positionen erneut zu senden, schreibt nie doppelt gut.",
   "@invoiceCreditNoteUnknown": {
     "description": "#4558 the credit note of an issued invoice"
@@ -15713,6 +15717,7 @@
   },
   "invoicePdfDeposit": "Anzahlungsrechnung",
   "invoicePdfDepositNumber": "Anzahlungsrechnung {number}",
+  "invoicePdfDepositReceived": "Zahlung erhalten am {date}",
   "invoicePdfDescription": "Beschreibung",
   "invoicePdfDueOn": "Fällig am",
   "@invoicePdfDueOn": {
@@ -15722,6 +15727,8 @@
   "@invoicePdfExemptCertificate": {
     "description": "#2362 sales tax: invoicePdfExemptCertificate"
   },
+  "invoicePdfFinal": "Schlussrechnung",
+  "invoicePdfFinalNumber": "Schlussrechnung {number}",
   "invoicePdfIssuedBy": "Ausgestellt von",
   "invoicePdfIssuedByName": "Ausgestellt von {name}",
   "invoicePdfIssuedOn": "Ausgestellt am",
@@ -26870,6 +26877,10 @@
   "@reportFieldMeaningExemptionReason": {
     "description": "#966 report guide: meaning of exemption_reason"
   },
+  "reportFieldMeaningFinalInvoice": "Wahr auf einer Rechnung, die eine Anzahlungsrechnung abzieht",
+  "@reportFieldMeaningFinalInvoice": {
+    "description": "report guide: meaning of final_invoice"
+  },
   "reportFieldMeaningHasVat": "Wahr, wenn MwSt. anfällt",
   "@reportFieldMeaningHasVat": {
     "description": "#966 report guide: meaning of has_vat"
@@ -28966,6 +28977,7 @@
   "@searchWordsSettingTakeOnMaxRows": {
     "description": "other words the setting for the lines of a file is found by, comma separated"
   },
+  "searchWordsWhatsappGroups": "Chat, Gruppenlink, Einladungslink, QR-Code, Aushang",
   "seatDayAhead": "Später",
   "@seatDayAhead": {
     "description": "#903 seat day timeline: seatDayAhead"
@@ -40233,6 +40245,62 @@
   "whatsappAskOnly": "Nur fragen",
   "whatsappAsked": "{name} fragt nach Ihrer WhatsApp-Nummer.",
   "whatsappFieldLabel": "WhatsApp-Nummer",
+  "whatsappFirstStep": "Der WhatsApp-Gruppe beitreten",
+  "whatsappForActivity": "Die Leute einer Aktivität",
+  "whatsappForClass": "Die Leute eines Kurses",
+  "whatsappForCourse": "Die Leute einer Kursreihe mit mehreren Terminen",
+  "whatsappForEverybody": "Alle",
+  "whatsappForGone": "gibt es nicht mehr",
+  "whatsappForRoles": "Bestimmte Rollen",
+  "whatsappForSite": "Die Leute eines Standorts",
+  "whatsappForUnknown": "In einer neueren Version der App festgelegt",
+  "whatsappForWhich": "Welcher Eintrag",
+  "whatsappGroupAdd": "Gruppe hinzufügen",
+  "whatsappGroupBrokenReplaced": "Dieser Link wurde inzwischen ersetzt. Versuchen Sie den neuen.",
+  "whatsappGroupBrokenThanks": "Danke, das ist notiert.",
+  "whatsappGroupDeleteAsk": "Gruppe „{name}“ löschen?",
+  "whatsappGroupDeleteWhat": "Ihr Link geht mit, und auch, was die Leute zu ihr gesagt haben. Ein gedruckter QR-Code führt dann ins Leere. Die Gruppe in WhatsApp bleibt, wie sie ist.",
+  "whatsappGroupEdit": "Gruppe ändern",
+  "whatsappGroupFailed": "Das hat nicht geklappt. Es wurde nichts geändert. Versuchen Sie es noch einmal.",
+  "whatsappGroupFor": "Für wen",
+  "whatsappGroupForInvalid": "Wählen Sie, für wen die Gruppe ist.",
+  "whatsappGroupGone": "Diese Gruppe gibt es nicht mehr. Schließen Sie das Formular und sehen Sie die Liste noch einmal an.",
+  "whatsappGroupHowCopy": "Kopieren Sie dort den Link und tragen Sie ihn hier ein.",
+  "whatsappGroupHowFind": "Öffnen Sie in WhatsApp die Gruppe, tippen Sie auf ihren Namen und wählen Sie „Per Link einladen“.",
+  "whatsappGroupHowReset": "Wenn Sie den Link in WhatsApp zurücksetzen, gilt der alte nicht mehr: Tragen Sie dann hier den neuen ein.",
+  "whatsappGroupInUse": "In Gebrauch",
+  "whatsappGroupInUseHelp": "Ausgeschaltet sieht niemand die Gruppe.",
+  "whatsappGroupJoinedMark": "Sie haben gesagt, dass Sie dabei sind",
+  "whatsappGroupLink": "Einladungslink",
+  "whatsappGroupLinkIncomplete": "Der Link ist keine ganze Einladung",
+  "whatsappGroupLinkInvalid": "Geben Sie den ganzen Einladungslink ein, wie WhatsApp ihn angibt: https://chat.whatsapp.com/…",
+  "whatsappGroupListChanged": "Jemand hat die Gruppen inzwischen geändert. Das ist die Liste, wie sie jetzt ist.",
+  "whatsappGroupMenuBroken": "Der Link funktioniert nicht",
+  "whatsappGroupMenuBrokenBack": "Der Link funktioniert doch",
+  "whatsappGroupMenuJoined": "Ich bin dabei",
+  "whatsappGroupMenuNotJoined": "Ich bin nicht mehr dabei",
+  "whatsappGroupName": "Name",
+  "whatsappGroupNameInvalid": "Geben Sie einen Namen mit höchstens 80 Zeichen ein.",
+  "whatsappGroupNotAllowed": "Sie dürfen die WhatsApp-Gruppen hier nicht ändern.",
+  "whatsappGroupNotForYou": "Diese Gruppe steht Ihnen hier nicht offen. Fragen Sie die Leute, die den Ort führen.",
+  "whatsappGroupNumberSeen": "In WhatsApp können die Leute der Gruppe Ihre Telefonnummer sehen.",
+  "whatsappGroupOff": "Ausgeschaltet",
+  "whatsappGroupOlderMark": "In älteren Versionen der App zu sehen",
+  "whatsappGroupOpen": "In WhatsApp öffnen",
+  "whatsappGroupPageTitle": "WhatsApp-Gruppe",
+  "whatsappGroupPurpose": "Wofür die Gruppe ist",
+  "whatsappGroupPurposeInvalid": "Geben Sie höchstens 300 Zeichen ein.",
+  "whatsappGroupQr": "QR-Code zum Aushängen",
+  "whatsappGroupQrFailed": "Der QR-Code konnte nicht weitergegeben werden.",
+  "whatsappGroupQrHelp": "Der Code führt auf eine Seite von DesKilo, die jedes Mal prüft, ob die Gruppe für die Person gedacht ist. Er bleibt gültig, wenn Sie den Link ersetzen.",
+  "whatsappGroupQrLabel": "QR-Code zur Seite der Gruppe {name}",
+  "whatsappGroupQrShare": "Bild teilen",
+  "whatsappGroupReports": "{count, plural, one{1 Person sagt, dass der Link nicht funktioniert} other{{count} Personen sagen, dass der Link nicht funktioniert}}",
+  "whatsappGroupRestrictedAdvice": "Bisher konnten alle den Link dieser Gruppe sehen, und manche haben ihn vielleicht aufgehoben. Setzen Sie ihn in WhatsApp zurück und tragen Sie hier den neuen ein.",
+  "whatsappGroupRestrictedTitle": "Setzen Sie den Link in WhatsApp zurück",
+  "whatsappGroupsIntro": "Jede Gruppe sehen nur die Leute, für die sie gedacht ist, über der Liste der Mitglieder.",
+  "whatsappGroupsNone": "Noch keine Gruppe.",
+  "whatsappGroupsTitle": "WhatsApp-Gruppen",
   "whatsappHandoverAbout": "Zu unserem Gespräch in DesKilo",
   "whatsappHandoverAboutBusiness": "Zu unserem Gespräch bei {business}",
   "whatsappHandoverAboutPlace": "Zu {business}",
@@ -40270,8 +40338,12 @@
   "whatsappNotShared": "Nicht geteilt",
   "whatsappNumberElsewhere": "Diese Unterhaltung liegt auf {host}. Ihre Nummer wird dort gespeichert.",
   "whatsappNumberFirst": "Bitte tragen Sie zuerst Ihre WhatsApp-Nummer ein.",
+  "whatsappOlderHelp": "Ältere Versionen der App kennen nur eine Gruppe. Sie zeigen den Link der hier gewählten Gruppe auch Leuten, deren Mitgliedschaft noch wartet oder ruht. Bei „Keine“ zeigen sie keinen Link.",
+  "whatsappOlderNone": "Keine",
+  "whatsappOlderTitle": "Ältere Versionen der App",
   "whatsappReturnQuestion": "Haben Sie in WhatsApp weitergeschrieben?",
   "whatsappReturnYes": "Ja, vermerken",
+  "whatsappRoleMember": "Mitglieder ohne andere Rolle",
   "whatsappSaveFailed": "WhatsApp-Nummer konnte nicht gespeichert werden",
   "whatsappSaved": "WhatsApp-Nummer gespeichert",
   "whatsappSavedTapAgain": "Ihre Nummer ist gespeichert. Bitte tippen Sie noch einmal auf „{action}“.",
@@ -40678,11 +40750,6 @@
   "@workspaceTimezoneUnknown": {
     "description": "#711 - globalization"
   },
-  "workspaceWhatsappGroupHelper": "Wird Mitgliedern angezeigt, damit sie der WhatsApp-Gruppe der Community beitreten können. Einladungslink der Gruppe einfügen (https://chat.whatsapp.com/…). Leer lassen, um nichts anzuzeigen.",
-  "workspaceWhatsappGroupInvalid": "Muss ein chat.whatsapp.com-Einladungslink sein",
-  "workspaceWhatsappGroupLabel": "Link zur WhatsApp-Gruppe",
-  "workspaceWhatsappGroupNotShown": "Es wurde nichts gespeichert. Die Gruppe des Feldes „Link zur WhatsApp-Gruppe“ ist ausgeschaltet oder nur für einige Personen bestimmt, ihr Link wird hier nicht geändert. Leeren Sie das Feld, um den Rest zu speichern.",
-  "workspaceWhatsappGroupTitle": "WhatsApp-Gruppe",
   "workspaceXmlErrorInvalidPlan": "Der Raumplan in der Datei ist ungültig: Räume, Tische oder Plätze überlappen sich oder liegen außerhalb ihres Bereichs.",
   "workspaceXmlErrorInvalidValue": "Die Datei enthält einen ungültigen Wert und kann nicht importiert werden.",
   "workspaceXmlErrorMalformed": "Die Datei ist kein lesbares XML.",

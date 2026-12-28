@@ -81,6 +81,18 @@ void main() {
     }
   });
 
+  test('a deposit invoice states the day its money came in as the day of the VAT, where it is not its own day', () {
+    final received = _both(depositInput(depositInvoice(twoRateDeposit, receivedOn: '2026-11-27')));
+    expect(received['ubl'], matches(RegExp(r'</cbc:InvoiceTypeCode>\s*<cbc:TaxPointDate>2026-11-27</cbc:TaxPointDate>\s*<cbc:DocumentCurrencyCode>')));
+    final days = RegExp(r'<ram:TaxPointDate>\s*<udt:DateString format="102">20261127</udt:DateString>\s*</ram:TaxPointDate>\s*<ram:RateApplicablePercent>');
+    // two rates, one day: the rules of EN 16931 for CII refuse a second one (CII-SR-461)
+    expect(received['cii']!.split('<ram:ApplicableTradeTax>').length, greaterThan(2));
+    expect(days.allMatches(received['cii']!), hasLength(1));
+    for (final input in [depositInput(depositInvoice(twoRateDeposit)), _final(twoRateGoods, twoRateDeposit)]) {
+      expect(_both(input).values.join(), isNot(contains('TaxPointDate')));
+    }
+  });
+
   test('a deposit invoice is typed 386 where the profile knows the code, else 380', () {
     final input = depositInput(depositInvoice(oneRateDeposit));
     expect(_type(buildInvoiceCii(input)), '386');

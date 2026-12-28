@@ -241,7 +241,8 @@ List<Object?> _line(
     null, // concepto de ingreso: IRPF
     null, // ingreso computable: IRPF
     dmy(day),
-    null, // the operation's date is the issue date
+    // the operation's date where it is not the issue date: the money of a deposit came in before its invoice
+    if (invoice.operationOn case final on?) dmy(on) else null,
     null, // serie: the number carries it
     invoice.number,
     null,
