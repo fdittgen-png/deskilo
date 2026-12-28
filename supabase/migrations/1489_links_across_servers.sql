@@ -217,6 +217,7 @@ create table public.business_outbox (
   lease_token uuid,
   outcome text,
   settled_at timestamptz,
+  constraint business_outbox_lease check ((state = 'sending') = (lease_token is not null and lease_until is not null)),
   unique (link_id, sequence),
   foreign key (workspace_id, link_id) references public.remote_business_links(workspace_id, link_id) on delete cascade
 );
@@ -387,7 +388,8 @@ begin
   if v_claim then
     select coalesce(
       (select public.remote_link_key(s.decrypted_secret, 'deskilo-claim-v1|' || i.link_id)
-         from public.remote_link_invitations i join vault.decrypted_secrets s on s.id = i.ticket_secret_id where i.link_id = v_link),
+         from public.remote_link_invitations i join vault.decrypted_secrets s on s.id = i.ticket_secret_id where i.link_id = v_link
+        order by i.generation desc limit 1),
       (select s.decrypted_secret from public.remote_link_handshakes k join vault.decrypted_secrets s on s.id = k.claim_secret_id
         where k.link_id = v_link and k.inviting))
       into v_key;
@@ -612,12 +614,13 @@ returns void language plpgsql security definer set search_path = '' as $fn$
 declare
   l public.remote_business_links;
 begin
-  update public.business_outbox set state = 'cancelled', settled_at = now(), lease_token = null
-   where link_id = p_link_id and state in ('pending', 'sending') 
+  select * into l from public.remote_business_links where link_id = p_link_id;
+  update public.business_outbox set state = 'cancelled', settled_at = now(), lease_token = null, lease_until = null
+   where link_id = p_link_id and workspace_id = l.workspace_id and state in ('pending', 'sending')
      and not (p_by_us and kind = 'link.claim' and attempts > 0
               and exists (select 1 from public.remote_business_links k where k.link_id = p_link_id and k.out_secret_id is null));
   update public.remote_link_invitations set revoked_at = now(), ticket_secret_id = null
-   where link_id = p_link_id and used_at is null and revoked_at is null;
+   where link_id = p_link_id and workspace_id = l.workspace_id and used_at is null and revoked_at is null;
   update public.remote_business_links set ended_at = now(), ended_by_us = p_by_us where link_id = p_link_id returning * into l;
   if p_by_us and (l.out_secret_id is not null
                   or exists (select 1 from public.business_outbox o where o.link_id = p_link_id and o.state in ('pending', 'sending'))) then
@@ -652,6 +655,15 @@ end;
 $fn$;
 revoke execute on function public.remote_link_keys_put(uuid, text, text) from public, anon, authenticated;
 
+-- Takes back what is under way for a link, because its keys no longer count: a late answer finds no lease, so nothing the old
+-- server says reaches the link. The same message goes out again under its id, and whoever had it already sees a repeat.
+create function public.business_outbox_recall(p_link_id uuid)
+returns void language sql security definer set search_path = '' as $fn$
+  update public.business_outbox set state = 'pending', lease_token = null, lease_until = null, next_attempt_at = now()
+   where link_id = p_link_id and state in ('pending', 'sending') and kind <> 'link.claim'
+$fn$;
+revoke execute on function public.business_outbox_recall(uuid) from public, anon, authenticated;
+
 -- Puts what was agreed on the link: the keys, and what the other business said of itself, its address too. From here on the
 -- keys before open nothing, and messages that wait are signed with the new ones, under their ids and with their text.
 create function public.remote_link_adopt(p_link_id uuid)
@@ -670,7 +682,7 @@ begin
          peer_name = h.peer_card ->> 'name', peer_country = nullif(h.peer_card ->> 'country', ''),
          peer_tax_number = h.peer_card ->> 'tax_number', peer_environment = h.peer_card ->> 'environment'
    where link_id = p_link_id;
-  update public.business_outbox set next_attempt_at = now() where link_id = p_link_id and state = 'pending' and kind <> 'link.claim';
+  perform public.business_outbox_recall(p_link_id);
   if h.inviting then
     -- the claim may still be repeated: its answer was perhaps lost
     update public.remote_link_handshakes set out_secret_id = null, in_secret_id = null where link_id = p_link_id;
@@ -800,8 +812,9 @@ returns jsonb language plpgsql security definer set search_path = public as $fn$
 declare
   i public.remote_link_invitations;
 begin
-  select * into i from public.remote_link_invitations where link_id = p_link_id order by generation desc limit 1 for update;
-  if i.id is null or not public.is_member_of(i.workspace_id) then
+  select * into i from public.remote_link_invitations where link_id = p_link_id and public.is_member_of(workspace_id)
+   order by generation desc limit 1 for update;
+  if i.id is null then
     raise exception 'unknown invitation' using errcode = 'DKU04';
   end if;
   perform public.remote_link_actor(i.workspace_id, i.side, false, false);
@@ -875,29 +888,35 @@ begin
                     order by o.sequence desc limit 1));
   end if;
   select * into t from public.remote_link_text_read(p_workspace_id, p_link_text);
+  -- the id is what the writer of the text put there: one that another business of this server has is refused like a used one
+  if exists (select 1 from public.remote_link_invitations where link_id = t.link_id and workspace_id <> p_workspace_id)
+     or exists (select 1 from public.remote_business_links where link_id = t.link_id and workspace_id <> p_workspace_id) then
+    perform public.refuse('DKR07', '{"reason": "used"}', 'this invitation was used');
+  end if;
   select * into l from public.remote_business_links where link_id = t.link_id and workspace_id = p_workspace_id for update;
   if l.active_at is not null and l.state <> 'ended' then
     if p_side <> l.side or p_party_id is distinct from coalesce(l.supplier_id, l.member_id) then
       perform public.refuse('DKR11', null, 'this link belongs to another supplier or customer');
     end if;
     update public.remote_link_invitations set revoked_at = now(), ticket_secret_id = null
-     where link_id = t.link_id and used_at is null and revoked_at is null;
-    update public.business_outbox set state = 'cancelled', settled_at = now(), lease_token = null
-     where link_id = t.link_id and kind = 'link.claim' and state in ('pending', 'sending');
-    delete from public.remote_link_handshakes where link_id = t.link_id;
+     where link_id = t.link_id and workspace_id = p_workspace_id and used_at is null and revoked_at is null;
+    update public.business_outbox set state = 'cancelled', settled_at = now(), lease_token = null, lease_until = null
+     where link_id = t.link_id and workspace_id = p_workspace_id and kind = 'link.claim' and state in ('pending', 'sending');
+    delete from public.remote_link_handshakes where link_id = t.link_id and workspace_id = p_workspace_id;
     return public.remote_link_claim_put(p_workspace_id, t.link_id, t.origin, t.ticket, p_request_id);
   end if;
   perform public.remote_link_party_free(p_workspace_id, p_side, p_party_id);
   -- an attempt the other server refused left no keys: the same invitation may be tried again
   delete from public.remote_business_links where link_id = t.link_id and workspace_id = p_workspace_id and state = 'ended' and in_secret_id is null;
-  if exists (select 1 from public.remote_business_links where link_id = t.link_id) then
-    perform public.refuse('DKR07', '{"reason": "used"}', 'this invitation was used');
-  end if;
   insert into public.trade_businesses (workspace_id) values (p_workspace_id) on conflict do nothing;
   insert into public.remote_business_links (link_id, workspace_id, inviting, side, supplier_id, member_id, state, request_id, peer_origin,
                                             agreed_by, agreed_at)
   values (t.link_id, p_workspace_id, false, p_side, case p_side when 'buyer' then p_party_id end, case p_side when 'seller' then p_party_id end,
-          'waiting_them', p_request_id, t.origin, v_me, now());
+          'waiting_them', p_request_id, t.origin, v_me, now())
+  on conflict (link_id) do nothing;
+  if not found then
+    perform public.refuse('DKR07', '{"reason": "used"}', 'this invitation was used');
+  end if;
   return public.remote_link_claim_put(p_workspace_id, t.link_id, t.origin, t.ticket, p_request_id);
 end;
 $fn$;
@@ -937,9 +956,17 @@ $fn$;
 revoke execute on function public.remote_link_renew_v1(uuid, uuid) from public, anon;
 grant execute on function public.remote_link_renew_v1(uuid, uuid) to authenticated;
 
--- The inviting business agrees to the one that answered. A new link is active here once the other server has answered that; one
--- with new keys uses them, and the address that came with them, from this moment.
-create function public.remote_link_agree_v1(p_link_id uuid)
+-- The fingerprint of what a person is shown of the other business before agreeing: its generation, its server and its card.
+create function public.remote_link_seen(h public.remote_link_handshakes)
+returns text language sql immutable set search_path = '' as $fn$
+  select encode(extensions.digest(convert_to(jsonb_build_array(h.generation, h.peer_origin, h.peer_card)::text, 'UTF8'), 'sha256'), 'hex')
+$fn$;
+revoke execute on function public.remote_link_seen(public.remote_link_handshakes) from public, anon, authenticated;
+
+-- The inviting business agrees to the one that answered, as the person saw it: [p_seen] is the fingerprint that came with it,
+-- and when the other side has said something else since, nothing is agreed. A new link is active here once
+-- the other server has answered that; one with new keys uses them, and the address that came with them, from this moment.
+create function public.remote_link_agree_v1(p_link_id uuid, p_seen text)
 returns jsonb language plpgsql security definer set search_path = public as $fn$
 declare
   l public.remote_business_links := public.remote_link_mine(p_link_id, true, true);
@@ -950,6 +977,9 @@ begin
     perform public.refuse('DKR12', jsonb_build_object('state', l.state), 'this link has ended');
   elsif l.state <> 'waiting_us' and not v_renews then
     return jsonb_build_object('link_id', p_link_id, 'state', l.state, 'replayed', true);
+  end if;
+  if p_seen is distinct from (select public.remote_link_seen(h) from public.remote_link_handshakes h where h.link_id = p_link_id) then
+    perform public.refuse('DKR14', null, 'what the other business says has changed, look again');
   end if;
   if v_renews then
     perform public.remote_link_adopt(p_link_id);
@@ -962,8 +992,8 @@ begin
   return jsonb_build_object('link_id', p_link_id, 'state', l.state, 'replayed', false);
 end;
 $fn$;
-revoke execute on function public.remote_link_agree_v1(uuid) from public, anon;
-grant execute on function public.remote_link_agree_v1(uuid) to authenticated;
+revoke execute on function public.remote_link_agree_v1(uuid, text) from public, anon;
+grant execute on function public.remote_link_agree_v1(uuid, text) to authenticated;
 
 -- Pauses, resumes or ends a link: at once here, and the other server is told. Works with the function off, so a link can always end.
 create function public.remote_link_set_state_v1(p_link_id uuid, p_state text)
@@ -983,6 +1013,9 @@ begin
     perform public.refuse('DKR12', jsonb_build_object('state', l.state), 'this link is not active');
   else
     update public.remote_business_links set we_paused_at = case p_state when 'paused' then clock_timestamp() end where link_id = p_link_id;
+    if p_state = 'paused' then
+      perform public.business_outbox_recall(p_link_id);
+    end if;
     perform public.business_outbox_put(p_link_id, case p_state when 'paused' then 'link.paused' else 'link.resumed' end);
   end if;
   perform public.business_outbox_tick();
@@ -1015,8 +1048,10 @@ begin
               'state', l.state, 'server', l.peer_origin, 'name', l.peer_name, 'country', l.peer_country, 'tax_number', l.peer_tax_number,
               'environment', l.peer_environment, 'agreed_by', l.agreed_by, 'agreed_at', l.agreed_at, 'active_at', l.active_at,
               'ended_at', l.ended_at, 'ended_by_us', l.ended_by_us, 'attention', l.attention, 'attention_at', l.attention_at,
+              'seen', case when l.state = 'waiting_us' then (select public.remote_link_seen(h) from public.remote_link_handshakes h where h.link_id = l.link_id) end,
               -- new keys under way; what the other business says of itself now counts only once this side agreed
-              'renewal', (select jsonb_build_object('state', case when h.inviting then 'waiting_us' else 'waiting_them' end, 'server', h.peer_origin,
+              'renewal', (select jsonb_build_object('state', case when h.inviting then 'waiting_us' else 'waiting_them' end,
+                 'seen', case when h.inviting then public.remote_link_seen(h) end, 'server', h.peer_origin,
                  'server_changed', h.peer_origin <> l.peer_origin or (h.peer_card ->> 'installation_id')::uuid <> l.peer_installation_id,
                  'name', h.peer_card ->> 'name', 'country', h.peer_card ->> 'country', 'tax_number', h.peer_card ->> 'tax_number')
                  from public.remote_link_handshakes h where h.link_id = l.link_id and l.active_at is not null and l.ended_at is null
@@ -1070,7 +1105,7 @@ begin
     end if;
   end if;
   if v_outcome in ('applied', 'duplicate', 'superseded') then
-    update public.business_outbox set state = 'delivered', outcome = v_outcome, settled_at = now(), lease_token = null where event_id = o.event_id;
+    update public.business_outbox set state = 'delivered', outcome = v_outcome, settled_at = now(), lease_token = null, lease_until = null where event_id = o.event_id;
     update public.remote_business_links
        set active_at = case when o.kind = 'link.agreed' then coalesce(active_at, now()) else active_at end,
            out_secret_id = case when o.kind = 'link.ended' then null else out_secret_id end,
@@ -1082,7 +1117,7 @@ begin
   elsif v_outcome in ('malformed', 'unknown_method', 'other_business', 'bad_digest', 'event_conflict', 'link_ended', 'unknown_kind', 'invitation_used', 'invitation_expired',
                       'same_business', 'environment_differs', 'party_linked', 'wrong_side', 'not_available')
         or (o.kind = 'link.claim' and v_outcome in ('unauthorized', 'server_not_allowed')) then
-    update public.business_outbox set state = 'refused', outcome = v_outcome, settled_at = now(), lease_token = null where event_id = o.event_id;
+    update public.business_outbox set state = 'refused', outcome = v_outcome, settled_at = now(), lease_token = null, lease_until = null where event_id = o.event_id;
     if o.kind = 'link.claim' and l.active_at is not null and l.state <> 'ended' then
       -- no new keys: the link goes on with those it has
       delete from public.remote_link_handshakes where link_id = l.link_id and claim_event_id = o.event_id;
@@ -1127,7 +1162,7 @@ begin
   select * into l from public.remote_business_links where link_id = p_link_id;
   v_problem := case
     when p_body ->> 'kind' not in ('link.open', 'link.claim') then 'unknown_kind'
-    when i.id is null or i.used_at is not null or i.ticket_secret_id is null then 'invitation_used'
+    when i.id is null or i.used_at is not null or i.ticket_secret_id is null or l.workspace_id <> i.workspace_id then 'invitation_used'
     when i.expires_at <= now() then 'invitation_expired'
     when not public.feature_effective(i.workspace_id, 'businessesOnOtherServers') then 'not_available'
     when p_source is distinct from case when pg_input_is_valid(coalesce(p_body #>> '{card,installation_id}', ''), 'uuid')

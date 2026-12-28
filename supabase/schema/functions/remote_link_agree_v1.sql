@@ -1,6 +1,6 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
 -- Written by scripts/function_snapshot.py from pg_get_functiondef: never edited by hand (#4397).
-CREATE OR REPLACE FUNCTION public.remote_link_agree_v1(p_link_id uuid)
+CREATE OR REPLACE FUNCTION public.remote_link_agree_v1(p_link_id uuid, p_seen text)
  RETURNS jsonb
  LANGUAGE plpgsql
  SECURITY DEFINER
@@ -15,6 +15,9 @@ begin
     perform public.refuse('DKR12', jsonb_build_object('state', l.state), 'this link has ended');
   elsif l.state <> 'waiting_us' and not v_renews then
     return jsonb_build_object('link_id', p_link_id, 'state', l.state, 'replayed', true);
+  end if;
+  if p_seen is distinct from (select public.remote_link_seen(h) from public.remote_link_handshakes h where h.link_id = p_link_id) then
+    perform public.refuse('DKR14', null, 'what the other business says has changed, look again');
   end if;
   if v_renews then
     perform public.remote_link_adopt(p_link_id);

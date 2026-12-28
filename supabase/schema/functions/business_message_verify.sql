@@ -39,7 +39,8 @@ begin
   if v_claim then
     select coalesce(
       (select public.remote_link_key(s.decrypted_secret, 'deskilo-claim-v1|' || i.link_id)
-         from public.remote_link_invitations i join vault.decrypted_secrets s on s.id = i.ticket_secret_id where i.link_id = v_link),
+         from public.remote_link_invitations i join vault.decrypted_secrets s on s.id = i.ticket_secret_id where i.link_id = v_link
+        order by i.generation desc limit 1),
       (select s.decrypted_secret from public.remote_link_handshakes k join vault.decrypted_secrets s on s.id = k.claim_secret_id
         where k.link_id = v_link and k.inviting))
       into v_key;

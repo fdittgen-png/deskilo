@@ -18,7 +18,7 @@ begin
   select * into l from public.remote_business_links where link_id = p_link_id;
   v_problem := case
     when p_body ->> 'kind' not in ('link.open', 'link.claim') then 'unknown_kind'
-    when i.id is null or i.used_at is not null or i.ticket_secret_id is null then 'invitation_used'
+    when i.id is null or i.used_at is not null or i.ticket_secret_id is null or l.workspace_id <> i.workspace_id then 'invitation_used'
     when i.expires_at <= now() then 'invitation_expired'
     when not public.feature_effective(i.workspace_id, 'businessesOnOtherServers') then 'not_available'
     when p_source is distinct from case when pg_input_is_valid(coalesce(p_body #>> '{card,installation_id}', ''), 'uuid')

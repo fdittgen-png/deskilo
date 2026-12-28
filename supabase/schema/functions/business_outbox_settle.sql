@@ -43,7 +43,7 @@ begin
     end if;
   end if;
   if v_outcome in ('applied', 'duplicate', 'superseded') then
-    update public.business_outbox set state = 'delivered', outcome = v_outcome, settled_at = now(), lease_token = null where event_id = o.event_id;
+    update public.business_outbox set state = 'delivered', outcome = v_outcome, settled_at = now(), lease_token = null, lease_until = null where event_id = o.event_id;
     update public.remote_business_links
        set active_at = case when o.kind = 'link.agreed' then coalesce(active_at, now()) else active_at end,
            out_secret_id = case when o.kind = 'link.ended' then null else out_secret_id end,
@@ -55,7 +55,7 @@ begin
   elsif v_outcome in ('malformed', 'unknown_method', 'other_business', 'bad_digest', 'event_conflict', 'link_ended', 'unknown_kind', 'invitation_used', 'invitation_expired',
                       'same_business', 'environment_differs', 'party_linked', 'wrong_side', 'not_available')
         or (o.kind = 'link.claim' and v_outcome in ('unauthorized', 'server_not_allowed')) then
-    update public.business_outbox set state = 'refused', outcome = v_outcome, settled_at = now(), lease_token = null where event_id = o.event_id;
+    update public.business_outbox set state = 'refused', outcome = v_outcome, settled_at = now(), lease_token = null, lease_until = null where event_id = o.event_id;
     if o.kind = 'link.claim' and l.active_at is not null and l.state <> 'ended' then
       -- no new keys: the link goes on with those it has
       delete from public.remote_link_handshakes where link_id = l.link_id and claim_event_id = o.event_id;

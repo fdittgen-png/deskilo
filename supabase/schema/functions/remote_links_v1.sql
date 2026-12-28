@@ -25,8 +25,10 @@ begin
               'state', l.state, 'server', l.peer_origin, 'name', l.peer_name, 'country', l.peer_country, 'tax_number', l.peer_tax_number,
               'environment', l.peer_environment, 'agreed_by', l.agreed_by, 'agreed_at', l.agreed_at, 'active_at', l.active_at,
               'ended_at', l.ended_at, 'ended_by_us', l.ended_by_us, 'attention', l.attention, 'attention_at', l.attention_at,
+              'seen', case when l.state = 'waiting_us' then (select public.remote_link_seen(h) from public.remote_link_handshakes h where h.link_id = l.link_id) end,
               -- new keys under way; what the other business says of itself now counts only once this side agreed
-              'renewal', (select jsonb_build_object('state', case when h.inviting then 'waiting_us' else 'waiting_them' end, 'server', h.peer_origin,
+              'renewal', (select jsonb_build_object('state', case when h.inviting then 'waiting_us' else 'waiting_them' end,
+                 'seen', case when h.inviting then public.remote_link_seen(h) end, 'server', h.peer_origin,
                  'server_changed', h.peer_origin <> l.peer_origin or (h.peer_card ->> 'installation_id')::uuid <> l.peer_installation_id,
                  'name', h.peer_card ->> 'name', 'country', h.peer_card ->> 'country', 'tax_number', h.peer_card ->> 'tax_number')
                  from public.remote_link_handshakes h where h.link_id = l.link_id and l.active_at is not null and l.ended_at is null

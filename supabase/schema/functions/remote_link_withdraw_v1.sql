@@ -9,8 +9,9 @@ AS $function$
 declare
   i public.remote_link_invitations;
 begin
-  select * into i from public.remote_link_invitations where link_id = p_link_id order by generation desc limit 1 for update;
-  if i.id is null or not public.is_member_of(i.workspace_id) then
+  select * into i from public.remote_link_invitations where link_id = p_link_id and public.is_member_of(workspace_id)
+   order by generation desc limit 1 for update;
+  if i.id is null then
     raise exception 'unknown invitation' using errcode = 'DKU04';
   end if;
   perform public.remote_link_actor(i.workspace_id, i.side, false, false);

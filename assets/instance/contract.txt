@@ -581,6 +581,7 @@ constraint business_kinds.business_kinds_pkey PRIMARY KEY (code)
 constraint business_kinds.business_kinds_profile_version_check CHECK ((profile_version >= 1))
 constraint business_kinds.system_columns_order CHECK ((modified_datetime >= created_datetime))
 constraint business_outbox.business_outbox_body_check CHECK ((octet_length(body) <= 262144))
+constraint business_outbox.business_outbox_lease CHECK (((state = 'sending'::text) = ((lease_token IS NOT NULL) AND (lease_until IS NOT NULL))))
 constraint business_outbox.business_outbox_link_id_sequence_key UNIQUE (link_id, sequence)
 constraint business_outbox.business_outbox_pkey PRIMARY KEY (event_id)
 constraint business_outbox.business_outbox_state_check CHECK ((state = ANY (ARRAY['pending'::text, 'sending'::text, 'delivered'::text, 'refused'::text, 'cancelled'::text])))
@@ -5727,11 +5728,12 @@ routine public.business_mail_key_resolved(p_workspace_id uuid) -> jsonb | functi
 routine public.business_mail_sender_v1(p_workspace_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:7a416bed362a
 routine public.business_message_headers(p_key_id text, p_key text, p_target uuid, p_event uuid, p_body text) -> jsonb | function | definer | stable | exec:service_role | body:7fb55dde7001
 routine public.business_message_methods() -> text[] | function | invoker | immutable | exec:service_role | body:1dce398c0a31
-routine public.business_message_verify(p_method text, p_path text, p_headers jsonb, p_raw bytea) -> jsonb | function | definer | stable | exec:service_role | body:dea2913a81ad
+routine public.business_message_verify(p_method text, p_path text, p_headers jsonb, p_raw bytea) -> jsonb | function | definer | stable | exec:service_role | body:b4789df42ea5
 routine public.business_outbox_origin(o business_outbox) -> text | function | definer | stable | exec:service_role | body:5ae0a2393a5f
 routine public.business_outbox_pause(p_attempts integer) -> interval | function | invoker | volatile | exec:service_role | body:783cf346a093
 routine public.business_outbox_put(p_link_id uuid, p_kind text, p_content jsonb) -> uuid | function | definer | volatile | exec:service_role | body:5f503b18511e
-routine public.business_outbox_settle(p_event_id uuid, p_lease_token uuid, p_result jsonb) -> jsonb | function | definer | volatile | exec:service_role | body:fb6ff89aad40
+routine public.business_outbox_recall(p_link_id uuid) -> void | function | definer | volatile | exec:service_role | body:2f910e8794c0
+routine public.business_outbox_settle(p_event_id uuid, p_lease_token uuid, p_result jsonb) -> jsonb | function | definer | volatile | exec:service_role | body:b179b1b67905
 routine public.business_outbox_take(p_lease_seconds integer, p_event_id uuid) -> jsonb | function | definer | volatile | exec:service_role | body:b1eea8ff9539
 routine public.business_outbox_tick() -> text | function | definer | volatile | exec:service_role | body:fb7cffe2d3c6
 routine public.business_payables_page_v1(p_workspace_id uuid, p_currency text, p_creditor_kind text, p_after_created timestamp with time zone, p_after_id uuid, p_limit integer) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:7b7a2823cdb3
@@ -7851,16 +7853,16 @@ routine public.reminder_email_send_json(p_send uuid) -> jsonb | function | defin
 routine public.reminder_email_target_v1(p_workspace_id uuid, p_invoice_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:08030e11eea7
 routine public.reminder_email_targets_v1(p_workspace_id uuid, p_invoice_ids uuid[]) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:b76b9b89bca8
 routine public.reminder_queue_push(p_intent_id uuid, p_event_id uuid) -> void | function | definer | volatile | exec:service_role | body:1423564acaf2
-routine public.remote_link_accept_v1(p_workspace_id uuid, p_link_text text, p_side text, p_party_id uuid, p_request_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:1f6ca0a72bff
+routine public.remote_link_accept_v1(p_workspace_id uuid, p_link_text text, p_side text, p_party_id uuid, p_request_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:8e1a2f4142de
 routine public.remote_link_actor(p_workspace_id uuid, p_side text, p_agrees boolean, p_feature boolean) -> uuid | function | definer | stable | exec:service_role | body:0a127db908cf
-routine public.remote_link_adopt(p_link_id uuid) -> void | function | definer | volatile | exec:service_role | body:e9263090733e
-routine public.remote_link_agree_v1(p_link_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:28cc7afe76c6
+routine public.remote_link_adopt(p_link_id uuid) -> void | function | definer | volatile | exec:service_role | body:79dc7526cf24
+routine public.remote_link_agree_v1(p_link_id uuid, p_seen text) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:8113be0db932
 routine public.remote_link_attention(p_link_id uuid, p_why text) -> void | function | definer | volatile | exec:service_role | body:d3498d0f7e9b
 routine public.remote_link_card(p_workspace_id uuid) -> jsonb | function | definer | stable | exec:service_role | body:31be08610f3a
 routine public.remote_link_card_problem(p_workspace_id uuid, p_card jsonb, p_claims boolean) -> text | function | definer | stable | exec:service_role | body:843f11b23c3f
 routine public.remote_link_claim_put(p_workspace_id uuid, p_link_id uuid, p_origin text, p_ticket text, p_request_id uuid) -> jsonb | function | definer | volatile | exec:service_role | body:f10a23a6db2a
-routine public.remote_link_claimed(p_link_id uuid, p_source uuid, p_body jsonb) -> jsonb | function | definer | volatile | exec:service_role | body:eba3cbd65aa5
-routine public.remote_link_end(p_link_id uuid, p_by_us boolean) -> void | function | definer | volatile | exec:service_role | body:8cc7d0b87916
+routine public.remote_link_claimed(p_link_id uuid, p_source uuid, p_body jsonb) -> jsonb | function | definer | volatile | exec:service_role | body:3e9d5d38f53c
+routine public.remote_link_end(p_link_id uuid, p_by_us boolean) -> void | function | definer | volatile | exec:service_role | body:b4a5b556a1a5
 routine public.remote_link_invitation_put(p_workspace_id uuid, p_side text, p_party_id uuid, p_request_id uuid, p_me uuid, p_link_id uuid) -> jsonb | function | definer | volatile | exec:service_role | body:435b17f7101f
 routine public.remote_link_invite_v1(p_workspace_id uuid, p_side text, p_party_id uuid, p_request_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:9400f2e7f889
 routine public.remote_link_key(p_ticket text, p_text text) -> text | function | invoker | immutable | exec:service_role | body:68d41df0f573
@@ -7873,13 +7875,14 @@ routine public.remote_link_renew_v1(p_link_id uuid, p_request_id uuid) -> jsonb 
 routine public.remote_link_secret_put(p_value text) -> uuid | function | definer | volatile | exec:service_role | body:8fa84c23e07c
 routine public.remote_link_secrets_go() -> trigger | function | definer | volatile | exec:service_role | body:4be5014a4def
 routine public.remote_link_secrets_purge() -> void | function | definer | volatile | exec:service_role | body:0727e9bc726a
-routine public.remote_link_set_state_v1(p_link_id uuid, p_state text) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:660f7cacb1b7
+routine public.remote_link_seen(h remote_link_handshakes) -> text | function | invoker | immutable | exec:service_role | body:13a30bab65f5
+routine public.remote_link_set_state_v1(p_link_id uuid, p_state text) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:cd9c57f36075
 routine public.remote_link_state(l remote_business_links) -> text | function | invoker | immutable | exec:service_role | body:b5b67ada42ed
 routine public.remote_link_state_here() -> trigger | function | definer | volatile | exec:service_role | body:4ecd194ebe79
 routine public.remote_link_text_read(p_workspace_id uuid, p_link_text text) -> TABLE(origin text, link_id uuid, ticket text) | function | definer | stable | exec:service_role | body:5708cc9499db
 routine public.remote_link_told(p_link_id uuid, p_body jsonb) -> jsonb | function | definer | volatile | exec:service_role | body:13e5c2021c5e
-routine public.remote_link_withdraw_v1(p_link_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:825992709321
-routine public.remote_links_v1(p_workspace_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:433fdb3aa4a2
+routine public.remote_link_withdraw_v1(p_link_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:6ae4c6970b2a
+routine public.remote_links_v1(p_workspace_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:9dd27d204bd3
 routine public.remove_account_group_member(p_group uuid, p_user uuid) -> void | function | definer | volatile | exec:authenticated,service_role | body:54961220ca5d
 routine public.remove_business_from_organisation(p_business uuid) -> void | function | definer | volatile | exec:authenticated,service_role | body:06dbf45f67d2
 routine public.remove_conversation_participant(p_conversation_id uuid, p_member_id uuid) -> void | function | definer | volatile | exec:authenticated,service_role | body:695b1773b84f

@@ -20,7 +20,7 @@ begin
          peer_name = h.peer_card ->> 'name', peer_country = nullif(h.peer_card ->> 'country', ''),
          peer_tax_number = h.peer_card ->> 'tax_number', peer_environment = h.peer_card ->> 'environment'
    where link_id = p_link_id;
-  update public.business_outbox set next_attempt_at = now() where link_id = p_link_id and state = 'pending' and kind <> 'link.claim';
+  perform public.business_outbox_recall(p_link_id);
   if h.inviting then
     -- the claim may still be repeated: its answer was perhaps lost
     update public.remote_link_handshakes set out_secret_id = null, in_secret_id = null where link_id = p_link_id;

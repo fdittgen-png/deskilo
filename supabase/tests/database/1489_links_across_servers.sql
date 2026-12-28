@@ -3,7 +3,7 @@
 -- send them. The list of servers, the invitation, its opening and claim with every refusal, the agreement with an answer that is
 -- lost, pause, resume, end, messages late or twice or changed, then the same from the side that accepts. Rolled back.
 begin;
-select plan(121);
+select plan(138);
 
 create or replace function pg_temp.u(n int) returns uuid language sql immutable as $f$
   select format('00000000-0000-4000-8489-%s', lpad(n::text, 12, '0'))::uuid
@@ -73,6 +73,11 @@ $f$;
 create or replace function pg_temp.settled(p_result jsonb) returns jsonb language sql as $f$
   select public.business_outbox_settle((pg_temp.v('take')::jsonb ->> 'event_id')::uuid, (pg_temp.v('take')::jsonb ->> 'lease_token')::uuid, p_result)
 $f$;
+-- what person 1 sees of a link that waits for them: the fingerprint of it, of the new keys before the link itself
+create or replace function pg_temp.seen(p_link uuid) returns text language sql as $f$
+  select coalesce(x #>> '{renewal,seen}', x ->> 'seen') from jsonb_array_elements(
+    pg_temp.as_user(1, 'select (public.remote_links_v1(pg_temp.v(''ws'')::uuid) -> ''links'')::text')::jsonb) x where x ->> 'link_id' = p_link::text
+$f$;
 -- an invitation for supplier p_party: its text, id and ticket are kept
 create or replace function pg_temp.invited(p_k text, p_side text, p_party int, p_request int) returns void language plpgsql as $f$
 declare v text;
@@ -91,8 +96,11 @@ begin
   insert into public.push_config (id, functions_url, anon_key) values (true, 'https://a.example.org/functions/v1', 'anon');
   perform pg_temp.as_user(1, format('select public.create_workspace_once(%L, ''Room 1'', ''FR'', ''EUR'', ''Europe/Paris'', ''dev'', true, ''{"environmentPairs": true}'')::text', pg_temp.u(5)));
   perform pg_temp.keep('ws', (select id::text from public.workspaces where name = 'Room 1' order by (environment = 'dev') desc limit 1));
+  perform pg_temp.as_user(2, format('select public.create_workspace_once(%L, ''Room 2'', ''FR'', ''EUR'', ''Europe/Paris'', ''dev'', false, ''{}'')::text', pg_temp.u(6)));
+  perform pg_temp.keep('ws2', (select id::text from public.workspaces where name = 'Room 2'));
   update public.workspaces set feature_flags = feature_flags || (select jsonb_object_agg(feature_key, true) from public.feature_registry_entries where countries is null)
-   where id = pg_temp.v('ws')::uuid;
+   where id::text in (pg_temp.v('ws'), pg_temp.v('ws2'));
+  insert into public.suppliers (id, workspace_id, supplier_number, name) values (pg_temp.u(13), pg_temp.v('ws2')::uuid, 'S-1', 'Their name there');
   insert into public.suppliers (id, workspace_id, supplier_number, name) values (pg_temp.u(11), pg_temp.v('ws')::uuid, 'S-1', 'Their name here');
 end $do$;
 
@@ -147,8 +155,14 @@ select ok(pg_temp.as_user(2, $q$select public.remote_links_v1(pg_temp.v('ws')::u
 select is(pg_temp.told('order.sent', 35, 2) ->> 'outcome', 'link_paused', 'nothing is taken before both agreed');
 select ok(pg_temp.as_user(1, $q$select public.remote_link_invite_v1(pg_temp.v('ws')::uuid, 'buyer', pg_temp.u(11), pg_temp.u(23))::text$q$) like 'ERR DKR11%', 'this supplier has a link already');
 -- agreeing, with an answer that is lost
-select ok(pg_temp.as_user(2, $q$select public.remote_link_agree_v1(pg_temp.v('link')::uuid)::text$q$) like 'ERR DKU04%', 'to somebody else the link is unknown');
-select is(pg_temp.as_user(1, $q$select public.remote_link_agree_v1(pg_temp.v('link')::uuid)->>'state'$q$), 'waiting_them', 'agreed: it waits for the other server');
+select ok(pg_temp.as_user(2, $q$select public.remote_link_agree_v1(pg_temp.v('link')::uuid, 'x')::text$q$) like 'ERR DKU04%', 'to somebody else the link is unknown');
+select pg_temp.keep('seen', pg_temp.seen(pg_temp.v('link')::uuid));
+update public.remote_link_handshakes set peer_card = peer_card || '{"name": "Changed GmbH"}';
+select ok(pg_temp.as_user(1, format('select public.remote_link_agree_v1(%L, %L)::text', pg_temp.v('link')::uuid, pg_temp.v('seen'))) like 'ERR DKR14%', 'what the other business says is not what the person saw: look again');
+update public.remote_link_handshakes set peer_card = peer_card || '{"name": "Other GmbH"}';
+select ok(pg_temp.as_user(1, format('select public.remote_link_agree_v1(%L, %L)::text', pg_temp.v('link')::uuid, null)) like 'ERR DKR14%', 'nor is it agreed to unseen');
+select is(pg_temp.as_user(1, format('select public.remote_link_agree_v1(%L, %L)::text', pg_temp.v('link')::uuid, pg_temp.v('seen')))::jsonb ->> 'state', 'waiting_them', 'agreed: it waits for the other server');
+select is(pg_temp.as_user(1, format('select public.remote_link_agree_v1(%L, %L)::text', pg_temp.v('link')::uuid, 'x'))::jsonb ->> 'replayed', 'true', 'agreed twice: once');
 select pg_temp.keep('take', public.business_outbox_take(60)::text);
 select is(pg_temp.v('take')::jsonb ->> 'url', 'https://b.example.org/functions/v1/business-inbox', 'the message goes to the server of the link');
 select is(pg_temp.v('take')::jsonb #>> '{headers,x-deskilo-signature}', pg_temp.sign(pg_temp.key('inviting-to-accepting'), pg_temp.v('take')::jsonb -> 'headers'), 'signed with the key of that direction');
@@ -175,9 +189,13 @@ select is((select state from public.remote_business_links where link_id = pg_tem
 select is(pg_temp.as_user(1, $q$select public.remote_link_set_state_v1(pg_temp.v('link')::uuid, 'active')->>'state'$q$), 'paused_them', 'until it is taken back');
 select is(pg_temp.told('link.resumed', 43, 7) ->> 'outcome', 'applied', 'the same message again: now it is taken');
 select is(pg_temp.peer(pg_temp.key('inviting-to-accepting'), 'link:' || pg_temp.v('link') || ':1:accepting-to-inviting', public.installation_id(), 44, '{}') ->> 'outcome', 'unauthorized', 'the key of the other direction opens nothing');
--- the end
+-- the end, while a message is under way
+update public.business_outbox set next_attempt_at = now() where state = 'pending';
+select pg_temp.keep('take', public.business_outbox_take(60)::text);
 select is(pg_temp.as_user(1, $q$select public.remote_link_set_state_v1(pg_temp.v('link')::uuid, 'ended')->>'state'$q$), 'ended', 'ended at once');
 select is((select string_agg(kind || ' ' || state, ', ' order by sequence) from public.business_outbox), 'link.agreed delivered, link.paused cancelled, link.resumed cancelled, link.ended pending', 'what still waited is dropped, the end is told');
+select is((select count(*) from public.business_outbox where state <> 'sending' and (lease_until is not null or lease_token is not null))::int, 0, 'and no lease is left behind');
+select is(pg_temp.settled('{"outcome": "applied"}') ->> 'state', 'lease_lost', 'its late answer counts no more');
 select is(pg_temp.told('link.resumed', 45, 8) ->> 'outcome', 'link_ended', 'an ended link takes nothing');
 select is(pg_temp.told('link.ended', 46, 9) ->> 'outcome', 'applied', 'except the end');
 select is(pg_temp.told('link.ended', 46, 9) ->> 'outcome', 'duplicate', 'and the same end again');
@@ -236,14 +254,15 @@ select is(pg_temp.claimed('link.claim', 62, 0, '{"card": {"origin": "https://c.e
 select pg_temp.keep('answer', pg_temp.claimed('link.claim', 63, 0, '{"card": {"origin": "https://c.example.org", "installation_id": "00000000-0000-4000-8489-000000000092"}}')::text);
 select pg_temp.keep('inviting', pg_temp.v('answer')::jsonb #>> '{answer,nonce}'), pg_temp.keep('gen', pg_temp.v('answer')::jsonb #>> '{answer,generation}');
 select is(pg_temp.v('gen'), '2', 'the same business from another server answers: the second generation');
-select is((pg_temp.as_user(1, $q$select jsonb_path_query_first(public.remote_links_v1(pg_temp.v('ws')::uuid), '$.links[*] ? (@.renewal != null)')::text$q$)::jsonb -> 'renewal') - '{name,country,tax_number}'::text[], '{"state": "waiting_us", "server": "https://c.example.org", "server_changed": true}'::jsonb, 'the person sees plainly that the server changed');
+select is((pg_temp.as_user(1, $q$select jsonb_path_query_first(public.remote_links_v1(pg_temp.v('ws')::uuid), '$.links[*] ? (@.renewal != null)')::text$q$)::jsonb -> 'renewal') - '{name,country,tax_number,seen}'::text[], '{"state": "waiting_us", "server": "https://c.example.org", "server_changed": true}'::jsonb, 'the person sees plainly that the server changed');
 update public.business_outbox set next_attempt_at = now() where state = 'pending';
 select pg_temp.keep('take', public.business_outbox_take(60)::text);
 select is(pg_temp.v('take')::jsonb ->> 'origin', 'https://b.example.org', 'without the agreement nothing goes to the new server');
 select is(split_part(pg_temp.v('take')::jsonb #>> '{headers,x-deskilo-key}', ':', 3), '1', 'and the old keys go on');
-select is(pg_temp.settled('{"outcome": "no_answer"}') ->> 'state', 'pending', 'its answer is lost');
 select pg_temp.keep('old', pg_temp.v('take'));
-select is(pg_temp.as_user(1, $q$select public.remote_link_agree_v1(pg_temp.u(50))->>'replayed'$q$), 'false', 'agreed');
+select ok(pg_temp.as_user(1, format('select public.remote_link_agree_v1(%L, %L)::text', pg_temp.u(50), pg_temp.v('seen'))) like 'ERR DKR14%', 'another server than the one seen before: look again');
+select is(pg_temp.as_user(1, format('select public.remote_link_agree_v1(%L, %L)::text', pg_temp.u(50), pg_temp.seen(pg_temp.u(50))))::jsonb ->> 'replayed', 'false', 'agreed');
+select is(pg_temp.settled('{"outcome": "link_ended"}') ->> 'state', 'lease_lost', 'the old server answers late: it does not count for the new link');
 select is((select generation || ' ' || peer_origin || ' ' || state from public.remote_business_links where link_id = pg_temp.u(50)), '2 https://c.example.org paused_us', 'the new keys and the new address count, and the pause stays');
 select pg_temp.keep('take', public.business_outbox_take(60)::text);
 select is(pg_temp.v('take')::jsonb ->> 'origin' || ' ' || ((pg_temp.v('take')::jsonb ->> 'body')::jsonb ->> 'kind'), 'https://c.example.org link.agreed', 'the agreement goes first');
@@ -260,10 +279,13 @@ select is(pg_temp.peer(pg_temp.v('in_key'), 'link:' || pg_temp.u(50) || ':1:invi
 select is(pg_temp.peer(pg_temp.newkey('accepting-to-inviting'), concat_ws(':', 'link', pg_temp.u(50), pg_temp.v('gen'), 'accepting-to-inviting'), public.installation_id(), 55, jsonb_build_object('method', 'hmac-sha256-v1', 'kind', 'link.agreed', 'link_id', pg_temp.u(50), 'generation', 1, 'sequence', 1)) ->> 'outcome', 'duplicate', 'a message taken with the old keys and repeated with the new ones is applied once');
 select is(pg_temp.peer(pg_temp.newkey('accepting-to-inviting'), concat_ws(':', 'link', pg_temp.u(50), pg_temp.v('gen'), 'accepting-to-inviting'), public.installation_id(), 65, jsonb_build_object('method', 'hmac-sha256-v1', 'kind', 'link.paused', 'link_id', pg_temp.u(50), 'generation', 1, 'sequence', 2)) ->> 'outcome', 'applied', 'the new keys work');
 select is(pg_temp.as_user(1, $q$select public.remote_link_set_state_v1(pg_temp.u(50), 'active')->>'state'$q$), 'paused_them', 'our pause ends');
-select is(pg_temp.peer(pg_temp.newkey('accepting-to-inviting'), concat_ws(':', 'link', pg_temp.u(50), pg_temp.v('gen'), 'accepting-to-inviting'), public.installation_id(), 66, jsonb_build_object('method', 'hmac-sha256-v1', 'kind', 'link.resumed', 'link_id', pg_temp.u(50), 'generation', 1, 'sequence', 3)) ->> 'outcome', 'applied', 'and theirs');
 update public.business_outbox set next_attempt_at = now() where state = 'pending';
 select pg_temp.keep('take', public.business_outbox_take(60)::text);
-select pg_temp.settled('{"outcome": "applied"}') is null;
+select is(pg_temp.as_user(1, $q$select public.remote_link_set_state_v1(pg_temp.u(50), 'paused')->>'state'$q$), 'paused_us', 'paused while a message is under way');
+select is(pg_temp.settled('{"outcome": "link_ended"}') ->> 'state', 'lease_lost', 'its late answer counts no more');
+select is(pg_temp.as_user(1, $q$select public.remote_link_set_state_v1(pg_temp.u(50), 'active')->>'state'$q$), 'paused_them', 'and on again');
+select is(pg_temp.peer(pg_temp.newkey('accepting-to-inviting'), concat_ws(':', 'link', pg_temp.u(50), pg_temp.v('gen'), 'accepting-to-inviting'), public.installation_id(), 66, jsonb_build_object('method', 'hmac-sha256-v1', 'kind', 'link.resumed', 'link_id', pg_temp.u(50), 'generation', 1, 'sequence', 3)) ->> 'outcome', 'applied', 'and theirs');
+update public.business_outbox set state = 'delivered' where state = 'pending';
 -- the other side asks for new keys; this one accepts for the same supplier only
 insert into public.suppliers (id, workspace_id, supplier_number, name) values (pg_temp.u(12), pg_temp.v('ws')::uuid, 'S-2', 'Another');
 select pg_temp.keep('text', 'deskilo://connect?server=c.example.org&link=' || pg_temp.u(50) || '#' || repeat('ba', 32)), pg_temp.keep('key2', pg_temp.newkey('accepting-to-inviting'));
@@ -281,8 +303,29 @@ select pg_temp.keep('ticket', repeat('ba', 32)), pg_temp.keep('inviting', repeat
 select is(pg_temp.peer(pg_temp.newkey('inviting-to-accepting'), concat_ws(':', 'link', pg_temp.u(50), pg_temp.v('gen'), 'inviting-to-accepting'), public.installation_id(), 74, jsonb_build_object('method', 'hmac-sha256-v1', 'kind', 'link.resumed', 'link_id', pg_temp.u(50), 'generation', 3, 'sequence', 5)) ->> 'outcome', 'applied', 'a message with the new keys says that it agreed');
 select is((select generation || ' ' || state || ' ' || (select count(*) from public.remote_link_handshakes) from public.remote_business_links where link_id = pg_temp.u(50)), '3 active 0', 'the third generation counts');
 select is(pg_temp.peer(pg_temp.v('key2'), concat_ws(':', 'link', pg_temp.u(50), 2, 'accepting-to-inviting'), public.installation_id(), 75, '{}') ->> 'outcome', 'unauthorized', 'and the second opens nothing');
+-- the id in the text of an invitation is whatever its writer wrote: here the one of another business's open invitation
+do $do$ declare v text; begin
+  v := pg_temp.as_user(2, format('select public.remote_link_invite_v1(%L, ''buyer'', %L, %L)->>''link_text''', pg_temp.v('ws2'), pg_temp.u(13), pg_temp.u(80)));
+  perform pg_temp.keep('link', substring(v from 'link=([0-9a-f-]+)')), pg_temp.keep('ticket', split_part(v, '#', 2)), pg_temp.keep('source', pg_temp.u(90)::text);
+end $do$;
+select ok(pg_temp.as_user(1, format('select public.remote_link_accept_v1(%L, %L, ''buyer'', %L, %L)::text', pg_temp.v('ws'),
+  'deskilo://connect?server=b.example.org&link=' || pg_temp.v('link') || '#' || repeat('ab', 32), pg_temp.u(12), pg_temp.u(81))) like 'ERR DKR07%"used"%',
+  'refused like an invitation that was used, so nobody learns that it exists');
+select ok(pg_temp.as_user(1, $q$select public.remote_link_set_state_v1(pg_temp.v('link')::uuid, 'ended')::text$q$) like 'ERR DKU04%', 'and there is nothing to end');
+select ok(pg_temp.as_user(1, $q$select public.remote_link_withdraw_v1(pg_temp.v('link')::uuid)::text$q$) like 'ERR DKU04%', 'nor to withdraw');
+insert into public.remote_business_links (link_id, workspace_id, inviting, side, supplier_id, state, peer_origin)
+values (pg_temp.v('link')::uuid, pg_temp.v('ws')::uuid, false, 'buyer', pg_temp.u(12), 'waiting_them', 'https://b.example.org');
+select is(pg_temp.claimed('link.claim', 82) ->> 'outcome', 'invitation_used', 'an id that a link of another business has: refused');
+do $do$ begin perform public.remote_link_end(pg_temp.v('link')::uuid, true); end $do$;
+select is((select revoked_at is null and ticket_secret_id is not null from public.remote_link_invitations where link_id = pg_temp.v('link')::uuid), true, 'that link ends: the invitation of the other business stays open');
+delete from public.remote_business_links where link_id = pg_temp.v('link')::uuid;
+select is(pg_temp.claimed('link.claim', 82) ->> 'outcome', 'applied', 'and can still be used');
+select ok(pg_temp.as_user(1, format('select public.remote_link_accept_v1(%L, %L, ''buyer'', %L, %L)::text', pg_temp.v('ws'),
+  'deskilo://connect?server=b.example.org&link=' || pg_temp.v('link') || '#' || repeat('ab', 32), pg_temp.u(12), pg_temp.u(83))) like 'ERR DKR07%"used"%',
+  'the link of another business: the same words');
+select is((select w.id::text || ' ' || l.state from public.remote_business_links l join public.workspaces w on w.id = l.workspace_id where l.link_id = pg_temp.v('link')::uuid), pg_temp.v('ws2') || ' waiting_us', 'and it is untouched');
 -- a test copy, the tables, a business that goes
-select is((select count(*) from public.workspaces w join public.trade_businesses t on t.workspace_id = w.id where w.id <> pg_temp.v('ws')::uuid)::int, 0, 'the test copy never has the id');
+select is((select count(*) from public.workspaces w join public.trade_businesses t on t.workspace_id = w.id where w.id::text not in (pg_temp.v('ws'), pg_temp.v('ws2')))::int, 0, 'the test copy never has the id');
 select is((select count(*) from unnest(array['trade_businesses', 'remote_link_invitations', 'remote_business_links', 'remote_link_handshakes', 'business_outbox', 'business_inbox']) x where has_table_privilege('authenticated', 'public.' || x, 'select') or has_table_privilege('anon', 'public.' || x, 'select'))::int, 0, 'no client reads the tables');
 delete from public.remote_business_links;
 delete from public.remote_link_invitations;
