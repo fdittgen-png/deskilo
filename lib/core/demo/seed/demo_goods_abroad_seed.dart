@@ -136,15 +136,16 @@ FakeCustomerQuoteRepository seedDemoGoodsAbroadQuote(
   DateTime now,
 ) {
   final today = DateTime(now.year, now.month, now.day);
-  return quotes..seedDraft(
+  quotes.seedDraft(
     demoFirstSpaceId,
     subjectId: demoAbroadCustomer.subjectId,
     lines: [_mugs.copyWith(quantity: '40').withLineId('demo-line-mugs-offered')],
     issuedOn: today,
     validUntil: addCalendarDays(today, 30),
-    header: QuoteHeader.fromJson({
-      DocumentHandover.modeKey: DeliveryMode.delivered.wire,
-      DocumentHandover.addressesKey: ?customers.documentAddresses(demoFirstSpaceId, demoAbroadCustomer.subjectId).addresses,
-    }),
   );
+  quotes.of(demoFirstSpaceId).last.revisions.last.header = QuoteHeader.fromJson({
+    DocumentHandover.modeKey: DeliveryMode.delivered.wire,
+    DocumentHandover.addressesKey: ?customers.documentAddresses(demoFirstSpaceId, demoAbroadCustomer.subjectId).addresses,
+  });
+  return quotes;
 }

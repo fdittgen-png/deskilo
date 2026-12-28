@@ -123,7 +123,6 @@ class FakeCustomerQuoteRepository extends DemoQuoteBook
     required DateTime issuedOn,
     required DateTime validUntil,
     String? termsProfileId,
-    QuoteHeader header = const QuoteHeader(),
   }) => _seeds.draft(
     workspaceId,
     subjectId: subjectId,
@@ -131,7 +130,6 @@ class FakeCustomerQuoteRepository extends DemoQuoteBook
     issuedOn: issuedOn,
     validUntil: validUntil,
     termsProfileId: termsProfileId,
-    header: header,
   );
 
   /// Whether the business [workspaceId] has sent a quote, whatever became of it: the first goal "quote" of the guide.

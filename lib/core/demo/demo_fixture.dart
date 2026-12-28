@@ -72,7 +72,7 @@ import 'seed/demo_commerce_seed.dart';
 import 'seed/demo_cycle_count_seed.dart';
 import 'seed/demo_decision_seed.dart';
 import 'seed/demo_french_reporting_seed.dart';
-import 'seed/demo_goods_abroad_seed.dart' show demoStartingViesChecks, seedDemoGoodsAbroadInvoice;
+import 'seed/demo_goods_abroad_seed.dart' show demoStartingViesChecks;
 import 'seed/demo_history_seed.dart';
 import 'seed/demo_logo.dart';
 import 'seed/demo_member_numbers_seed.dart';
@@ -245,8 +245,6 @@ class DemoFixture implements DemoSpaceParts {
     seedDemoNewcomers(workspaces, money, reservations, floorPlan, today); // #3674
     seedDemoYearOfResources(reservations, workspaces, today);
     finishDemoMoney(money, today);
-    // after the VAT of the other invoices: this one has none, and says why
-    seedDemoGoodsAbroadInvoice(money, today);
     seedDemoUseCases(workspaces: workspaces, floorPlan: floorPlan, money: money, now: today); // #3958
     seedDemoSites(workspaces, floorPlan);
     _seedDemoFeed(events, money, today);

@@ -4,6 +4,7 @@
 // invoices, their VAT, the register's order and the plan prices the live
 // statement charges; the studio's class before the VAT (#3631).
 import '../data/demo_money.dart';
+import 'demo_goods_abroad_seed.dart' show seedDemoGoodsAbroadInvoice;
 import 'demo_money_seed.dart' show alignDemoBandsWithPlans;
 import 'demo_year_seed.dart' show applyDemoVat, seedDemoYearOfMoney;
 
@@ -28,7 +29,8 @@ void _orderDemoRegister(DemoMoney money, {String owner = 'member-1'}) {
 }
 
 /// The last steps of the Demo's money: the year of invoices, their VAT, the
-/// register's order and the plan prices the live statement charges (#3601).
+/// register's order, the plan prices the live statement charges (#3601) and
+/// the invoice for goods sold abroad.
 void finishDemoMoney(DemoMoney money, DateTime now) {
   seedDemoYearOfMoney(money, now);
   for (final offered in [demoStudioClass, ...demoStudioClasses]) {
@@ -41,4 +43,6 @@ void finishDemoMoney(DemoMoney money, DateTime now) {
   applyDemoVat(money);
   _orderDemoRegister(money);
   alignDemoBandsWithPlans(money, now);
+  // after the VAT of the other invoices: this one has none, and says why
+  seedDemoGoodsAbroadInvoice(money, now);
 }
