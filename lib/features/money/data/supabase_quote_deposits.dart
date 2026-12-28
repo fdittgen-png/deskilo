@@ -78,7 +78,9 @@ class SupabaseQuoteDeposits implements QuoteDepositPort {
   Future<T> _asRefusal<T>(Future<T> Function() body) => asQuoteRefusal(
     body,
     own: (code, details) => switch (code) {
-      DkCode.dkq18 => const QuoteDepositRefusal(QuoteDepositRefusalKind.country),
+      DkCode.dkq18 => QuoteDepositRefusal(refusalFacts(details)?.stringOrNull('reason') == 'received_only'
+          ? QuoteDepositRefusalKind.receivedOnly
+          : QuoteDepositRefusalKind.country),
       DkCode.dkq06 => _refusedAmount(details),
       DkCode.dkq23 => unpaidDepositRefusal(refusalFacts(details)),
       _ => null,

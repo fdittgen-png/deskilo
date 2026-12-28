@@ -59,7 +59,8 @@ const _elsewhere = {'E2', 'E5'};
     if (cents == 0) continue;
     final kept = byNif[buyer.id];
     final quarters = [...(kept?.quarters ?? List.filled(4, 0))];
-    quarters[(invoice.issuedAt.month - 1) ~/ 3] += cents;
+    // the quarter the document stands in the libro with: this list is drawn from that book
+    quarters[(invoice.periodDay.month - 1) ~/ 3] += cents;
     final postal = invoice.buyerParty?.postalCode.trim() ?? '';
     byNif[buyer.id] = (
       nif: buyer.id,

@@ -25,7 +25,8 @@ const _maxExemptions = 7;
 
 /// [documents] issued by the space named [name] with the NIF [vatId] as
 /// one `SuministroLRFacturasEmitidas` of new records (`A0`), each in the
-/// month it was issued (`PeriodoLiquidacion`). A buyer identified by a
+/// month it was issued, a deposit in the month its VAT falls due
+/// (`PeriodoLiquidacion`). A buyer identified by a
 /// Spanish NIF gets the breakdown by invoice; any other the breakdown by
 /// type of operation (services, and the delivery of exported goods). Throws [VatFilingFileException] when the
 /// space's NIF is not one.
@@ -89,7 +90,7 @@ class _Record {
   bool get domestic => buyer.id.isNotEmpty && buyer.type.isEmpty;
 
   void write() {
-    final day = invoice.issuedAt;
+    final day = invoice.periodDay;
     b.element(
       'siiLR:RegistroLRFacturasEmitidas',
       nest: () {
@@ -105,7 +106,7 @@ class _Record {
           nest: () {
             b.element('sii:IDEmisorFactura', nest: () => el('NIF', nif));
             el('NumSerieFacturaEmisor', invoice.number);
-            el('FechaExpedicionFacturaEmisor', dmy(day, separator: '-'));
+            el('FechaExpedicionFacturaEmisor', dmy(invoice.issuedAt, separator: '-'));
           },
         );
         b.element('siiLR:FacturaExpedida', nest: _invoice);
@@ -118,6 +119,7 @@ class _Record {
     el('TipoFactura', type);
     // A credit note of this app states the difference (por diferencias).
     if (type.startsWith('R')) el('TipoRectificativa', 'I');
+    // the day the money of a deposit came in: our reading, as at the libro's column of the same name
     if (invoice.operationOn case final day?) el('FechaOperacion', dmy(day, separator: '-'));
     final keys = {for (final t in invoice.vatTotals) op(t).key};
     final export = keys.contains('02');

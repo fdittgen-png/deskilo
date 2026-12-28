@@ -30,6 +30,7 @@ class VatRegisterFiles {
     required this.invoices,
     required this.declarations,
     required this.reference,
+    this.taxPoints,
     this.monthly = false,
   });
 
@@ -39,6 +40,9 @@ class VatRegisterFiles {
   /// Reads the issued documents and the returns when a file is asked for.
   final Future<List<Invoice>> Function() invoices;
   final Future<List<VatDeclaration>> Function() declarations;
+
+  /// Reads what the return states of the issued documents, for the day of a deposit; null where the space has none to ask.
+  final Future<List<VatTaxPointAmount>> Function()? taxPoints;
 
   /// The workspace's tax reference, or null before its context is ready.
   final TaxReferenceSet? reference;
@@ -101,8 +105,9 @@ class VatRegisterFiles {
     final party = _party;
     final add = registersOf(party.countryCode);
     if (add == null || !add.kinds.contains(kind)) return null;
+    final issued = await invoices();
     final context = registerContextOf(
-      await invoices(),
+      issued,
       reference: data,
       party: party,
       from: start,
@@ -111,7 +116,7 @@ class VatRegisterFiles {
       activity: activity,
       monthly: monthly,
       immediateSupply: immediateSupply,
-    );
+    ).withDocuments(registerDocumentsOf(issued, await taxPoints?.call() ?? const []));
     try {
       final file = add.generate(kind, context);
       return file == null ? null : (fileName: file.fileName, bytes: file.bytes);

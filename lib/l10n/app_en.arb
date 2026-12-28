@@ -67720,6 +67720,10 @@
       }
     }
   },
+  "refusalDepositReceivedOnly": "The app makes a deposit invoice in your country only for money that has come in. Record the payment on the confirmed order, and the app makes the deposit invoice for it. Or invoice the whole.",
+  "@refusalDepositReceivedOnly": {
+    "description": "Refusal DKQ18 with the reason received_only: a deposit was asked on a quote or an order before the money came in, in a country where the app makes a deposit invoice only for money received on an order"
+  },
   "refusalEinvoiceAccountTaken": "Another business on this installation is already connected with this account. An account serves one business: disconnect it there first, or enter this business's own account.",
   "@refusalEinvoiceAccountTaken": {
     "description": "Refusal DKI15: the address and keys entered for the e-invoicing platform are those another business on this installation is connected with; it is not said which one"

@@ -50925,6 +50925,10 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get refusalDepositReceivedOnly =>
+      'The app makes a deposit invoice in your country only for money that has come in. Record the payment on the confirmed order, and the app makes the deposit invoice for it. Or invoice the whole.';
+
+  @override
   String get refusalEinvoiceAccountTaken =>
       'Another business on this installation is already connected with this account. An account serves one business: disconnect it there first, or enter this business\'s own account.';
 

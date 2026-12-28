@@ -51475,6 +51475,10 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get refusalDepositReceivedOnly =>
+      'Dans votre pays, l\'application n\'établit une facture d\'acompte que pour l\'argent déjà reçu. Enregistrez le paiement sur la commande confirmée, et l\'application établit la facture d\'acompte correspondante. Ou facturez le tout.';
+
+  @override
   String get refusalEinvoiceAccountTaken =>
       'Une autre entreprise de cette installation est déjà connectée à ce compte. Un compte sert une seule entreprise : déconnectez-le d\'abord là-bas, ou saisissez le compte propre à cette entreprise.';
 

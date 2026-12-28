@@ -2,6 +2,9 @@
 //
 // Money for a confirmed order in the Demo: a payment enters the ledger and gets its deposit invoice with its confirmation,
 // and the final invoice takes every deposit off -- the figures and the refusals of supabase/tests/database/927.
+import 'dart:convert';
+import 'dart:io';
+
 import 'package:deskilo/core/codes/dk_code.dart';
 import 'package:deskilo/core/demo/data/bank_statement_repository.dart';
 import 'package:deskilo/core/demo/data/book_period_repository.dart';
@@ -14,6 +17,7 @@ import 'package:deskilo/core/demo/demo_scope.dart';
 import 'package:deskilo/core/demo/demo_space_ids.dart';
 import 'package:deskilo/core/demo/demo_spaces.dart';
 import 'package:deskilo/core/failure/app_failure.dart';
+import 'package:deskilo/core/vat/tax_reference_active.dart';
 import 'package:deskilo/features/events/domain/validation_policy.dart';
 import 'package:deskilo/features/events/domain/workspace_event.dart';
 import 'package:deskilo/features/money/domain/bank/bank_records.dart';
@@ -25,6 +29,7 @@ import 'package:deskilo/features/money/providers/book_period_providers.dart';
 import 'package:deskilo/features/money/providers/customer_order_providers.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
+import 'package:deskilo_tax_reference/deskilo_tax_reference.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
@@ -189,6 +194,28 @@ void main() {
     expect(last.lines.where((l) => l.deductsDeposit), hasLength(3));
     expect(made.fold(vatOf(last), (sum, d) => sum + d.vatMinor), 1667);
     expect((await deposits(id)).applies, isFalse);
+  });
+
+  test('in Spain money received gets its deposit invoice, one for each payment, and none is asked before it', () async {
+    // the rule of Spain, here for the country of the Demo's business
+    final installed = ActiveTaxReference.current;
+    addTearDown(() => ActiveTaxReference.install(installed));
+    final rows = (jsonDecode(File('assets/instance/tax_reference.json').readAsStringSync()) as List).cast<Map<String, Object?>>();
+    final spain = rows.where((r) => r['country'] == 'ES' && r['domain'] == 'issuing_gate' && '${r['key']}'.contains('deposit'));
+    ActiveTaxReference.install(TaxReferenceSet.parse([
+      for (final r in rows)
+        if (r['country'] != 'FR' || !'${r['key']}'.contains('deposit')) r,
+      for (final r in spain) {...r, 'country': 'FR'},
+    ]));
+    final id = await order();
+    await expectLater(
+      container.read(orderDepositPortProvider).prepare(home, id, ask: const DepositShare(30), dueOn: money.standaloneInvoiceCommands.today),
+      throwsA(isA<QuoteDepositRefusal>().having((r) => r.kind, 'kind', QuoteDepositRefusalKind.receivedOnly)),
+    );
+    expect((await deposits(id)).noneReason, isNull);
+    await pay(id, 4000);
+    await pay(id, 2000);
+    expect([for (final d in (await deposits(id)).standing) (d.amountMinor, d.fromPayment)], [(4000, true), (2000, true)]);
   });
 
   test('a deposit asked before the money holds payments and the final invoice until it is paid', () async {

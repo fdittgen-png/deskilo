@@ -242,6 +242,15 @@ void main() {
     expect(find.byKey(const ValueKey('quote-deposit-issue')), findsNothing);
   });
 
+  testWidgets('where only money received gets a deposit invoice the sentence says what to do instead', (tester) async {
+    final deposits = _Deposits(refusal: const QuoteDepositRefusal(QuoteDepositRefusalKind.receivedOnly));
+    await _openAccepted(tester, deposits, width: 390);
+    await _ask(tester);
+    await _tap(tester, 'quote-deposit-check');
+    expect(find.text(_en.refusalDepositReceivedOnly), findsOneWidget);
+    expect(find.byKey(const ValueKey('quote-deposit-issue')), findsNothing);
+  });
+
   testWidgets('a person who may not issue invoices is not offered a deposit', (tester) async {
     await _openAccepted(tester, _Deposits(), width: 1440, permissions: const {WorkspacePermission.viewFinances});
     expect(find.byKey(const ValueKey('quote-summary')), findsOneWidget);
