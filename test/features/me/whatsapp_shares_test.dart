@@ -6,6 +6,7 @@ import 'package:deskilo/core/backend/backend_endpoint.dart';
 import 'package:deskilo/core/backend/connected_installations.dart';
 import 'package:deskilo/features/directory/domain/messenger.dart';
 import 'package:deskilo/features/directory/providers/messenger_providers.dart';
+import 'package:deskilo/features/me/presentation/whatsapp_shares_tile.dart';
 import 'package:deskilo/features/me/providers/personal_shell_providers.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -55,7 +56,7 @@ void main() {
     await _pump(tester, messenger);
     expect(find.text('Shared with 2 people'), findsOneWidget);
     await tapIn(tester, 'me-account-list', _key('me-whatsapp-shares'));
-    expect(_key('me-whatsapp-shares-sheet'), findsOneWidget);
+    expect(find.byType(WhatsappSharesSheet), findsOneWidget);
     await tester.tap(_key('whatsapp-share-end-u-ana'));
     await tester.pumpAndSettle();
     expect(messenger.whatsappShared.keys, ['u-bo']);

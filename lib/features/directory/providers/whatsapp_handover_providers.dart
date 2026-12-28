@@ -29,7 +29,7 @@ class WhatsappReturns extends Notifier<Set<WhatsappPlace>> {
 typedef WhatsappSharesSource = ({String source, String host});
 
 /// Every installation that may hold shares of the own WhatsApp number: the one the person is signed in to and each connected.
-final whatsappSharesSourcesProvider = FutureProvider.autoDispose<List<WhatsappSharesSource>>(
+final _sharesSources = FutureProvider.autoDispose<List<WhatsappSharesSource>>(
   (ref) async => [
     (source: '', host: ''),
     for (final s in await ref.watch(connectedSourcesProvider.future)) (source: s.endpoint.url, host: s.endpoint.host),
@@ -48,12 +48,13 @@ typedef WhatsappSharesUnread = ({WhatsappSharesSource at, Object error});
 final whatsappSharesEverywhereProvider =
     Provider.autoDispose<({List<WhatsappShareAt> shares, List<WhatsappSharesUnread> unread})>((ref) {
   const WhatsappSharesSource home = (source: '', host: '');
-  final connections = ref.watch(whatsappSharesSourcesProvider);
+  final connections = ref.watch(_sharesSources);
   final shares = <WhatsappShareAt>[];
   final unread = <WhatsappSharesUnread>[
     if (connections case AsyncValue(hasValue: false, :final error?)) (at: home, error: error),
   ];
-  for (final at in connections.value ?? const [home]) {
+  final sources = switch (connections) { AsyncValue(:final value?) => value, _ => const [home] };
+  for (final at in sources) {
     final read = ref.watch(whatsappSharesProvider(at.source));
     if (read case AsyncValue(hasValue: true, :final value?)) {
       shares.addAll([for (final share in value) (at: at, share: share)]);
@@ -68,7 +69,7 @@ final whatsappSharesEverywhereProvider =
 /// was given or taken back.
 void readWhatsappAgain(WidgetRef ref) => ref
   ..invalidate(whatsappHandoverProvider)
-  ..invalidate(whatsappSharesSourcesProvider)
+  ..invalidate(_sharesSources)
   ..invalidate(whatsappSharesProvider);
 
 /// With whom the person shares the own WhatsApp number on the installation reached as the given source.
