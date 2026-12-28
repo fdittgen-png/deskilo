@@ -4105,7 +4105,7 @@ Une commande n'est pas une facture : rien n'est dû, comptabilisé ni payé par 
 
 **Marchandise pour un client du pays qui va dans un autre pays ou en vient.** Quelqu’un doit dire que la TVA de votre pays est la bonne. Enregistrez le document, choisissez **Confirmer la TVA du pays** sur sa page, puis indiquez qui expédie la marchandise et pourquoi la TVA du pays est la bonne. Toute personne qui peut émettre des factures peut le confirmer ; en cas de doute, demandez d’abord à votre conseil fiscal. Le nom, le jour et la raison figurent ensuite sur le devis, la commande et la facture, pour ceux qui émettent des factures ou voient les finances. Le document imprimé pour le client et la facture électronique ne les montrent pas. Si la marchandise prend plus tard un autre chemin, la question vous est posée de nouveau.
 
-**Marchandise pour un client à l’étranger.** DesKilo ne facture pour l’instant de la marchandise qu’aux clients du pays. Il en va de même pour un client du pays dont le **Traitement TVA** n’est pas celui d’un client du pays : s’il a été réglé par erreur, corrigez-le dans la fiche du client. Sinon, gardez le devis ou la commande en brouillon et établissez la facture de la marchandise en dehors de DesKilo, avec votre comptable. Les prestations pour le même client peuvent figurer sur un document à part, sans la marchandise.
+**Marchandise pour un client à l’étranger.** Une entreprise en France ou en Allemagne la facture sans TVA quand toutes les conditions sont remplies ; l’avis du formulaire nomme chacune de celles qui manquent. [Marchandise pour un autre pays, sans TVA](help:user.money.goods-abroad) explique les conditions et ce qui reste refusé. Un client du pays dont le **Traitement TVA** n’est pas celui d’un client du pays reste refusé : s’il a été réglé par erreur, corrigez-le dans la fiche du client.
 
 **Une ligne qui va ailleurs, le transporteur et son numéro de suivi.** Dans un document livré, chaque ligne de marchandise peut nommer une autre adresse du client sous **Adresse de livraison de cette ligne** ; une ligne qui n’en nomme pas suit le document. Une livraison va à une seule adresse : la fenêtre de livraison groupe donc les lignes par adresse et enregistre une livraison pour chacune. Une livraison garde l’adresse où elle est allée, même si la fiche du client change ensuite. Une fois la marchandise partie, **Transporteur et numéro de suivi** sur la livraison reçoit le nom du transporteur et le numéro, que vous pouvez changer ou vider plus tard ; l’historique de la commande le montre. Le bon de livraison imprime l’adresse, le transporteur et le numéro.
 
@@ -4116,6 +4116,68 @@ Une commande n'est pas une facture : rien n'est dû, comptabilisé ni payé par 
 **Quand le reste ne viendra pas.** Une commande confirmée et livrée en partie peut être soldée : ouvrez-la et choisissez **Solder le reste** sous **Plus**, avec le motif. La commande indique alors **Soldée · 6 sur 8 livrés**, quitte **Reste à livrer**, et sa facture reprend ce qui a été livré. Avant que vous confirmiez, l'application montre le total de la commande, actuel et après la clôture. Les frais de livraison gardent le montant convenu et sont répartis de nouveau sur les biens livrés. Une commande qui a déjà une facture garde son reste. Si le client a versé d'avance plus que le prix des biens livrés, l'application nomme la différence : remboursez-la d'abord.
 
 **La confirmation de commande.** Une commande confirmée a son document : sous **Confirmation de commande**, choisissez **Voir** pour l'afficher, l'enregistrer ou la partager, comme pour un devis. Elle porte le numéro de la commande, le jour où elle a été prise et le jour souhaité, la référence propre de votre client, le devis dont elle est issue, les lignes avec leur montant tel qu'il a été confirmé, la TVA par taux et les conditions de paiement que nomme la commande. Ce n'est pas une facture et elle ne porte aucun numéro de facture. Quand la norme de lettre est activée, l'adresse de votre client se place dans la fenêtre de l'enveloppe. Quand un prix est inférieur au prix catalogue, celui-ci figure à côté, avec le pourcentage déduit s'il y en a un. S'il y a une remise sur la commande, elle est imprimée sous les dates de la commande. La confirmation porte aussi le code que votre client donne à un article : voir [Codes des clients](help:user.money.customer-codes).
+
+### Marchandise pour un autre pays, sans TVA
+
+**Public:** Administrateur·rice · Propriétaire
+
+Vous vendez de la marchandise à un client dans un autre pays et vous voulez une facture sans TVA, avec tout ce que l’administration fiscale demande. Cela vaut pour les entreprises en France et en Allemagne. La TVA est la taxe sur ce que vous vendez ; « sans TVA » veut dire que vous n’en facturez pas, parce que la marchandise est taxée là où elle arrive.
+
+**Quand une vente est sans TVA**
+
+- **Vers un autre pays de l’Union européenne.** La marchandise quitte votre pays pour celui-là. Le client est une entreprise et possède un numéro de TVA valable d’un autre pays de l’Union que le vôtre. Le numéro de TVA est celui que l’administration donne à une entreprise pour cette taxe ; il commence par les lettres de son pays.
+- **Hors de l’Union européenne.** Vous expédiez la marchandise vous-même, ou avec un transporteur que vous avez commandé.
+
+DesKilo ne retire la TVA que si chacune de ces informations est là. Il ne tient rien pour acquis et nomme ce qui manque.
+
+**Étapes**
+
+1. Faites un devis ou une commande pour le client, avec la marchandise et l’adresse de livraison. Les adresses ont besoin d’un pays et d’un code postal complet.
+2. Sous **Qui expédie la marchandise**, choisissez **Nous l’expédions nous-mêmes**, **Un transporteur commandé par nous**, **Un transporteur commandé par le client** ou **Le client l’emporte lui-même**.
+3. Faites ce que l’avis demande. **Vérifier le numéro de TVA** interroge le service de vérification de l’Union européenne.
+4. Quand l’avis dit **Cette marchandise peut être facturée** et qu’elle est sans TVA, envoyez le devis ou confirmez la commande.
+5. Faites la facture à partir du devis ou de la commande. Le numéro de TVA est vérifié de nouveau pour le jour de la facture. Si le service ne répond pas, la facture attend : réessayez plus tard.
+
+**Exemple.** Votre entreprise est en France. Vous vendez 100 tasses à 9,50 € à une entreprise de Hambourg, et un transporteur que vous avez commandé les y apporte. Avec 20 % de TVA, la facture serait de 1 140,00 €. Sans TVA, elle est de 950,00 €. La Démo montre cette vente dans Atelier du Marché.
+
+**Bon à savoir**
+
+- **Ce que dit la facture.** Elle ne compte pas de TVA et dit pourquoi. Pour une vente à l’intérieur de l’Union, elle porte aussi votre numéro de TVA et celui du client. La vente entre dans votre déclaration de TVA et dans la liste des ventes vers les autres pays de l’Union.
+- **Plusieurs numéros de TVA.** Un client enregistré dans plusieurs pays les a tous dans sa fiche, sous **Numéros de TVA dans d’autres pays**. Un devis ou une commande prend le numéro du pays où va la marchandise. **Numéro de TVA du client**, dans le formulaire, permet d’en choisir un autre.
+- **Ce qui reste refusé.** La marchandise pour un particulier dans un autre pays de l’Union ; celle qui quitte l’Union et que le client ou son transporteur vient chercher ; un acompte pour de la marchandise qui part à l’étranger ; les lieux qui ont leurs propres règles de TVA, comme certaines îles ; la marchandise qui va dans un troisième pays, qui n’est pas celui du client ; et une facture pour cette marchandise faite sans devis ni commande. Les entreprises d’autres pays que la France et l’Allemagne ne peuvent pas encore facturer ici de la marchandise à un client à l’étranger.
+- **Ce que vous pouvez faire alors.** Gardez le devis ou la commande en brouillon et établissez la facture de la marchandise en dehors de DesKilo, avec votre comptable. Les prestations pour le même client peuvent figurer sur un document à part. Au lieu d’un acompte, facturez la marchandise en entier une fois livrée.
+- **Vous restez responsable.** DesKilo vérifie les informations qu’il connaît ; il ne remplace pas un conseil. En cas de doute, c’est votre conseil fiscal qui décide. Faites-lui voir aussi l’export comptable de ces ventes avant de vous y fier.
+
+**Voir aussi:** [Commandes clients](help:user.money.orders) · [Les documents qui prouvent le transport](help:user.money.goods-proofs)
+
+### Les documents qui prouvent le transport
+
+**Public:** Administrateur·rice · Propriétaire
+
+Vous avez facturé de la marchandise sans TVA et vous devez pouvoir montrer qu’elle est vraiment partie. Sans cette preuve, l’administration fiscale peut vous demander la TVA plus tard. DesKilo vous dit quels documents manquent et note ce que dit chacun.
+
+**Étapes**
+
+1. Ouvrez la facture. **Preuve du transport** montre chaque pays où la marchandise est allée, ce qui manque et le jour où il faut l’avoir.
+2. Touchez **Ajouter un document**. Choisissez le type, puis indiquez qui l’a établi, son numéro et sa date.
+3. Gardez le document lui-même avec les papiers de votre entreprise : DesKilo ne conserve que ce qu’il dit.
+4. **Factures sans tous les documents de transport** liste chaque facture à laquelle il en manque un. **Ce qui vous attend** les compte et y mène.
+
+**Quels documents**
+
+- **À l’intérieur de l’Union européenne :** deux documents qui concordent et viennent de deux émetteurs indépendants de vous, du client et l’un de l’autre, par exemple le document de transport et le paiement du transport. Si le client expédie la marchandise ou a commandé le transporteur, sa déclaration écrite est nécessaire aussi. Ayez-les au plus tard le 10 du mois qui suit la livraison.
+- **Un vendeur en Allemagne** peut prendre à la place la confirmation d’arrivée du client : elle suffit à elle seule.
+- **Hors de l’Union européenne :** le certificat électronique de sortie, que la douane donne quand la marchandise quitte l’Union, ou un autre document que votre administration accepte.
+
+**Exemple.** Pour les 100 tasses envoyées à Hambourg, le document du transporteur est enregistré. Le second document manque, la facture figure donc dans la liste. Dès que le paiement du transport est enregistré, elle en disparaît.
+
+**Bon à savoir**
+
+- Un document manquant ne change pas la facture par lui-même. Ce qu’il signifie pour votre TVA, vous le décidez avec votre conseil fiscal.
+- Un document enregistré ne se modifie pas. Avec **Retirer**, vous le retirez en donnant une raison, puis vous ajoutez le bon ; celui qui est retiré reste lisible.
+- Les personnes qui peuvent émettre des factures enregistrent les documents ; celles qui voient les finances peuvent les lire. Une facture annulée ou entièrement créditée n’en demande aucun.
+
+**Voir aussi:** [Marchandise pour un autre pays, sans TVA](help:user.money.goods-abroad) · [Ce qui vous attend](help:user.collaborate.attention)
 
 ### Frais de livraison
 
@@ -8173,7 +8235,8 @@ Vous voulez savoir, avant de vous y fier, quelles factures DesKilo émet lui-mê
 | Un poste, un bureau ou une salle, quel que soit le client, même à l'étranger | Émis avec votre TVA : le lieu de la prestation est le bâtiment | — |
 | Des travaux sur un bâtiment ou un terrain à l'étranger, pour une entreprise | Émis sans TVA, une fois que vous avez confirmé que le client la doit là-bas | Les clients particuliers et une immatriculation à la TVA à l'étranger, avec votre conseiller fiscal |
 | Un espace dans un autre pays | Réservations, relevés et paiements | Les factures, avec votre comptable |
-| Autoliquidation, export, acheteur exonéré | Enregistré sur le membre | Les factures, avec votre comptable |
+| Marchandise vendue à un client à l’étranger, par une entreprise en France ou en Allemagne | Facturée sans TVA quand [toutes les conditions](help:user.money.goods-abroad) sont remplies | Les cas refusés, avec votre comptable |
+| Autoliquidation, acheteur exonéré | Enregistré sur le membre | Les factures, avec votre comptable |
 | Facturation électronique | Le fichier EN 16931, déposé sur la plateforme que vous configurez | Le choix de la plateforme et ce que le dispositif national vous demande |
 | Comptabilité | Des exports reconstruits à partir des factures et des paiements | Le grand livre, la clôture et les comptes |
 | Déclaration de TVA | Les montants, calculés à partir des factures et des paiements | Son dépôt auprès de l'administration fiscale |
@@ -8514,7 +8577,7 @@ Avant d'autoliquider une prestation générale vendue à une entreprise d'un aut
 
 **Public:** Propriétaire
 
-Chaque mois où vous autoliquidez des services vendus à des entreprises d'autres pays de l'UE, l'administration attend leur liste : la DES en France, la Zusammenfassende Meldung en Allemagne, le modelo 349 en Espagne.
+Chaque mois où vous autoliquidez des services vendus à des entreprises d'autres pays de l'UE, ou leur vendez de la marchandise sans TVA, l'administration attend leur liste : en France la DES pour les services et un état à part pour la marchandise, la Zusammenfassende Meldung en Allemagne, le modelo 349 en Espagne.
 
 **Étapes**
 
@@ -8524,9 +8587,9 @@ Chaque mois où vous autoliquidez des services vendus à des entreprises d'autre
 
 **Bon à savoir**
 
-- La liste totalise, par mois et par numéro de TVA du client, ce que vos factures émises ont autoliquidé ; un poste facturé avec votre TVA n'y figure jamais.
+- La liste totalise, par mois et par numéro de TVA du client, ce que vos factures émises ont autoliquidé et, sur une ligne à part, la marchandise vendue sans TVA vers d'autres pays de l'UE ; un poste facturé avec votre TVA n'y figure jamais.
 - Tant qu'une déclaration est due, la **Facturation** affiche un avis : **Une déclaration européenne de services est due pour** le mois.
-- Le fichier a des colonnes fixes : période, pays, numéro de TVA, client, montant, documents.
+- Le fichier a des colonnes fixes : période, pays, numéro de TVA, client, montant, documents, marchandise ou services.
 - Il faut la fonctionnalité **Déclaration européenne de services**.
 
 **Voir aussi:** [Vérification du numéro de TVA (VIES)](help:user.money.vat.vies) · [Autoliquidation pour les entreprises de l'UE](help:user.money.vat.reverse-charge)

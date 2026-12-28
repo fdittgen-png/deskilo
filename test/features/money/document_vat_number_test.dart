@@ -22,6 +22,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../helpers/help_symbol.dart';
 import '../../helpers/pump_app.dart';
 
 const _ws = 'ws-1', _customer = 'c-berlin';
@@ -130,6 +131,8 @@ void main() {
     final id = await bench.order();
     await bench.open(tester, CustomerOrderEditorScreen(orderId: id));
     expect(find.text('By itself: $_german'), findsOneWidget);
+    expect(helpSymbol('VAT number of the customer', 'user.money.goods-abroad'), findsOneWidget);
+    expect(helpSymbol('Who sends the goods', 'user.money.goods-abroad'), findsOneWidget);
     await _choose(tester, _austrian);
     await _press(tester, 'order-save-draft');
     expect(await bench.chosenOf(id), _austrian);

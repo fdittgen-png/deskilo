@@ -4283,7 +4283,7 @@ Un pedido no es una factura: no se debe, contabiliza ni paga nada por él, y no 
 
 **Mercancía para un cliente del país que va a otro país o sale de él.** Alguien tiene que decir que el IVA de su país es el correcto. Guarde el documento, elija **Confirmar el IVA nacional** en su página e indique quién envía la mercancía y por qué el IVA nacional es el correcto. Puede confirmarlo quien pueda emitir facturas; en caso de duda, consulte antes a su asesor fiscal. El nombre, el día y el motivo figuran después en el presupuesto, el pedido y la factura, para quienes emiten facturas o ven las finanzas. La copia impresa del cliente y la factura electrónica no los muestran. Si más adelante la mercancía sigue otro camino, se le pregunta de nuevo.
 
-**Mercancía para un cliente en el extranjero.** Por ahora, DesKilo solo factura mercancías a clientes del país. Lo mismo vale para un cliente del país cuyo **Tratamiento del IVA** no es el de un cliente nacional: si se puso por error, corríjalo en la ficha del cliente. En los demás casos, conserve el presupuesto o el pedido como borrador y haga la factura de la mercancía fuera de DesKilo, con su contable. Los servicios para el mismo cliente pueden ir en un documento propio, sin la mercancía.
+**Mercancía para un cliente en el extranjero.** Una empresa en Francia o en Alemania la factura sin IVA cuando se cumplen todas las condiciones; el aviso del formulario nombra cada una de las que faltan. [Mercancía para otro país, sin IVA](#mercancía-para-otro-país-sin-iva) explica las condiciones y lo que se sigue rechazando. Un cliente del país cuyo **Tratamiento del IVA** no es el de un cliente nacional se sigue rechazando: si se puso por error, corríjalo en la ficha del cliente.
 
 **Una línea que va a otro lugar, el transportista y su número de seguimiento.** En un documento con envío, cada línea de mercancía puede nombrar otra dirección del cliente en **Dirección de entrega de esta línea**; una línea que no nombra ninguna va con el documento. Una entrega va a una sola dirección, así que la ventana de entrega agrupa las líneas por dirección y registra una entrega para cada una. Una entrega conserva la dirección a la que fue, aunque la ficha del cliente cambie después. Cuando la mercancía ha salido, **Transportista y número de seguimiento** en la entrega recoge el nombre del transportista y el número, que puede cambiar o vaciar más tarde; el historial del pedido lo muestra. El albarán imprime la dirección, el transportista y el número.
 
@@ -4294,6 +4294,70 @@ Un pedido no es una factura: no se debe, contabiliza ni paga nada por él, y no 
 **Cuando el resto ya no llega.** Un pedido confirmado y entregado en parte se puede cerrar: ábralo y elija **Cerrar el resto** en **Más**, con el motivo. El pedido dice entonces **Cerrado · 6 de 8 entregados**, sale de **Pendiente de entrega**, y su factura toma lo que se entregó. Antes de que confirme, la aplicación muestra el total del pedido, el actual y el de después del cierre. Los gastos de entrega conservan el importe acordado y se reparten de nuevo entre los bienes entregados. Un pedido que ya tiene factura conserva su resto. Si el cliente pagó por adelantado más de lo que cuestan los bienes entregados, la aplicación nombra la diferencia: devuélvala primero.
 
 **La confirmación de pedido.** Un pedido confirmado tiene su documento: en **Confirmación de pedido**, elija **Ver** para mostrarlo, guardarlo o compartirlo, como con un presupuesto. Lleva el número del pedido, el día en que se tomó y el día deseado, la referencia propia de su cliente, el presupuesto del que viene, las líneas con su importe tal como se confirmaron, el IVA por tipo y las condiciones de pago que nombra el pedido. No es una factura y no lleva número de factura. Cuando la norma de carta está activada, la dirección de su cliente queda en la ventana del sobre. Cuando un precio es inferior al de lista, el precio de lista figura al lado, con el porcentaje descontado si lo hay. Si hay un descuento en el pedido, se imprime debajo de las fechas del pedido. La confirmación lleva también el código que su cliente da a un artículo: véase [Códigos de los clientes](#códigos-de-los-clientes).
+
+<!-- anchor: user.money.goods-abroad -->
+### Mercancía para otro país, sin IVA
+
+**Público:** Administrador/a · Propietario
+
+Usted vende mercancía a un cliente de otro país y quiere una factura sin IVA, con todo lo que pide la administración tributaria. Esto vale para empresas en Francia y en Alemania. El IVA es el impuesto sobre lo que usted vende; «sin IVA» quiere decir que usted no lo cobra, porque la mercancía paga el impuesto allí donde llega.
+
+**Cuándo una venta va sin IVA**
+
+- **A otro país de la Unión Europea.** La mercancía sale de su país hacia ese otro. El cliente es una empresa y tiene un número de IVA válido de un país de la Unión distinto del suyo, el de usted. El número de IVA es el que la administración da a una empresa para este impuesto; empieza por las letras de su país.
+- **Fuera de la Unión Europea.** Usted envía la mercancía por sus medios o con un transportista que usted ha contratado.
+
+DesKilo solo quita el IVA cuando están todos estos datos. No da nada por supuesto e indica lo que falta.
+
+**Pasos**
+
+1. Haga un presupuesto o un pedido para el cliente, con la mercancía y la dirección de entrega. Las direcciones necesitan un país y un código postal completo.
+2. En **Quién envía la mercancía**, elija **La enviamos nosotros**, **Un transportista contratado por nosotros**, **Un transportista contratado por el cliente** o **La lleva el cliente**.
+3. Haga lo que pide el aviso. **Comprobar el número de IVA** pregunta al servicio de comprobación de la Unión Europea.
+4. Cuando el aviso diga **Esta mercancía se puede facturar** y que va sin IVA, envíe el presupuesto o confirme el pedido.
+5. Haga la factura a partir del presupuesto o del pedido. El número de IVA se comprueba otra vez para el día de la factura. Si el servicio no responde, la factura espera: inténtelo más tarde.
+
+**Ejemplo.** Su empresa está en Francia. Usted vende 100 tazas a 9,50 € a una empresa de Hamburgo, y un transportista que usted ha contratado las lleva allí. Con un 20 % de IVA la factura sería de 1.140,00 €. Sin IVA es de 950,00 €. La Demo muestra esta venta en Atelier du Marché.
+
+**Conviene saber**
+
+- **Lo que dice la factura.** No cobra IVA y dice por qué. En una venta dentro de la Unión lleva también su número de IVA y el del cliente. La venta entra en su declaración del IVA y en la lista de ventas a otros países de la Unión.
+- **Varios números de IVA.** Un cliente registrado en varios países los tiene todos en su ficha, en **Números de IVA de otros países**. Un presupuesto o un pedido toma el número del país al que va la mercancía. **Número de IVA del cliente**, en el formulario, permite elegir otro.
+- **Lo que se sigue rechazando.** La mercancía para un particular en otro país de la Unión; la que sale de la Unión y recoge el cliente o su transportista; un anticipo por mercancía que va al extranjero; los lugares con reglas de IVA propias, como algunas islas; la mercancía que va a un tercer país, que no es el del cliente; y una factura por esa mercancía hecha sin presupuesto ni pedido. Las empresas de otros países que no sean Francia y Alemania todavía no pueden facturar aquí mercancía a un cliente en el extranjero.
+- **Lo que puede hacer entonces.** Conserve el presupuesto o el pedido como borrador y haga la factura de la mercancía fuera de DesKilo, con su contable. Los servicios para el mismo cliente pueden ir en un documento propio. En lugar de un anticipo, facture la mercancía entera una vez entregada.
+- **Usted sigue siendo responsable.** DesKilo comprueba los datos que conoce; no sustituye a un asesor. En caso de duda, decide su asesor fiscal. Pídale que vea también la exportación contable de estas ventas antes de confiar en ella.
+
+**Véase también:** [Pedidos de clientes](#pedidos-de-clientes) · [Los documentos que prueban el transporte](#los-documentos-que-prueban-el-transporte)
+
+<!-- anchor: user.money.goods-proofs -->
+### Los documentos que prueban el transporte
+
+**Público:** Administrador/a · Propietario
+
+Usted ha facturado mercancía sin IVA y debe poder demostrar que salió de verdad. Sin esa prueba, la administración tributaria puede reclamarle el IVA más tarde. DesKilo le dice qué documentos faltan y anota lo que dice cada uno.
+
+**Pasos**
+
+1. Abra la factura. **Prueba del transporte** muestra cada país al que fue la mercancía, lo que falta y el día en que debe tenerlo.
+2. Toque **Añadir un documento**. Elija el tipo e indique quién lo emitió, su número y su fecha.
+3. Guarde el documento mismo con los papeles de su empresa: DesKilo solo conserva lo que dice.
+4. **Facturas sin todos los documentos de transporte** enumera cada factura a la que aún le falta uno. **Lo que le espera** las cuenta y lleva hasta allí.
+
+**Qué documentos**
+
+- **Dentro de la Unión Europea:** dos documentos que coinciden y vienen de dos emisores independientes de usted, del cliente y entre sí, por ejemplo el documento de transporte y el pago del transporte. Si el cliente envía la mercancía o ha contratado al transportista, hace falta también su declaración escrita. Téngalos como muy tarde el día 10 del mes siguiente a la entrega.
+- **Un vendedor en Alemania** puede usar en su lugar la confirmación de llegada del cliente: basta por sí sola.
+- **Fuera de la Unión Europea:** el certificado electrónico de salida, que da la aduana cuando la mercancía sale de la Unión, u otro documento que su administración acepte.
+
+**Ejemplo.** De las 100 tazas enviadas a Hamburgo está registrado el documento del transportista. Falta el segundo documento, así que la factura está en la lista. Cuando se registra el pago del transporte, desaparece de ella.
+
+**Conviene saber**
+
+- Un documento que falta no cambia la factura por sí solo. Lo que significa para su IVA lo decide usted con su asesor fiscal.
+- Un documento registrado no se puede cambiar. Con **Retirar** lo retira indicando un motivo y añade el correcto; el retirado se puede seguir leyendo.
+- Registra documentos quien puede emitir facturas; los lee quien ve las finanzas. Una factura anulada o abonada por completo no necesita ninguno.
+
+**Véase también:** [Mercancía para otro país, sin IVA](#mercancía-para-otro-país-sin-iva) · [Lo que le espera](#lo-que-te-espera)
 
 <!-- anchor: user.money.delivery-charges -->
 ### Gastos de entrega
@@ -8574,7 +8638,8 @@ Quiere saber, antes de confiar en ella, qué facturas emite DesKilo por sí mism
 | Un puesto, una oficina o una sala, sea quien sea el cliente, también en el extranjero | Emitidas con su IVA: el lugar de la prestación es el edificio | — |
 | Trabajos en un edificio o terreno en el extranjero, para una empresa | Emitidas sin IVA, una vez que usted ha confirmado que el cliente lo debe allí | Los clientes particulares y un registro de IVA en el extranjero, con su gestor |
 | Un espacio en otro país | Reservas, extractos y pagos | Las facturas, con su gestor |
-| Inversión del sujeto pasivo, exportación, comprador exento | Registrado en el miembro | Las facturas, con su gestor |
+| Mercancía vendida a un cliente en el extranjero, por una empresa en Francia o en Alemania | Facturada sin IVA cuando se cumplen [todas las condiciones](#mercancía-para-otro-país-sin-iva) | Los casos rechazados, con su gestor |
+| Inversión del sujeto pasivo, comprador exento | Registrado en el miembro | Las facturas, con su gestor |
 | Factura electrónica | El archivo EN 16931, enviado a la plataforma que usted configura | La elección de la plataforma y lo que le exige el sistema nacional |
 | Contabilidad | Exportaciones reconstruidas a partir de facturas y pagos | El libro mayor, el cierre y las cuentas |
 | Declaración de IVA | Los importes, calculados a partir de facturas y pagos | Su presentación ante la administración tributaria |
@@ -8931,7 +8996,7 @@ Antes de aplicar la inversión del sujeto pasivo a un servicio general para una 
 
 **Público:** Propietario
 
-Cada mes en que aplica la inversión del sujeto pasivo a servicios para empresas de otros países de la UE, la administración espera su lista: el modelo 349 en España, la DES en Francia, la Zusammenfassende Meldung en Alemania.
+Cada mes en que aplica la inversión del sujeto pasivo a servicios para empresas de otros países de la UE, o les vende mercancía sin IVA, la administración espera su lista: el modelo 349 en España, la Zusammenfassende Meldung en Alemania; en Francia, la DES para los servicios y una lista propia para la mercancía.
 
 **Pasos**
 
@@ -8941,9 +9006,9 @@ Cada mes en que aplica la inversión del sujeto pasivo a servicios para empresas
 
 **Conviene saber**
 
-- La lista suma, por mes y por número de IVA del cliente, lo que sus facturas emitidas pusieron en inversión del sujeto pasivo; un puesto con su IVA nunca aparece.
+- La lista suma, por mes y por número de IVA del cliente, lo que sus facturas emitidas pusieron en inversión del sujeto pasivo y, en una línea propia, la mercancía vendida sin IVA a otros países de la UE; un puesto con su IVA nunca aparece.
 - Mientras haya una pendiente, la **Facturación** muestra un aviso: **Hay una declaración recapitulativa pendiente para** el mes.
-- El archivo tiene columnas fijas: periodo, país, número de IVA, cliente, importe, documentos.
+- El archivo tiene columnas fijas: periodo, país, número de IVA, cliente, importe, documentos, mercancía o servicios.
 - Requiere la función **Declaración recapitulativa (modelo 349)**.
 
 **Véase también:** [Comprobación del número de IVA (VIES)](#comprobación-del-número-de-iva-vies) · [Inversión del sujeto pasivo para empresas de la UE](#inversión-del-sujeto-pasivo-para-empresas-de-la-ue)

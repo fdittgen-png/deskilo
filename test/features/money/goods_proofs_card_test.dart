@@ -15,6 +15,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
+import '../../helpers/help_symbol.dart';
 import '../../helpers/mock_providers.dart';
 import '../../helpers/pump_app.dart';
 
@@ -125,6 +126,7 @@ void main() {
     final invoice = _invoice([('union', 'DE', 'customer')]);
     await _open(tester, invoice, _Proofs(invoice));
     expect(find.text('PROOF OF TRANSPORT'), findsOneWidget);
+    expect(helpSymbol('Proof of transport', 'user.money.goods-proofs'), findsOneWidget);
     expect(find.textContaining('Germany'), findsWidgets);
     expect(find.textContaining(RegExp(r'To have by .*10')), findsOneWidget);
     expect(_key('goods-proof-missing-DE-two_papers'), findsOneWidget);

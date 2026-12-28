@@ -13,6 +13,7 @@ import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import '../../helpers/help_symbol.dart';
 import '../../helpers/pump_app.dart';
 
 const _ws = 'ws-1', _customer = 'c-berlin';
@@ -86,6 +87,7 @@ void main() {
   testWidgets('a number is added, checked and removed, and the removal asks once', (tester) async {
     final bench = _Bench();
     await bench.open(tester);
+    expect(helpSymbol('VAT numbers in other countries', 'user.money.goods-abroad'), findsOneWidget);
     expect(find.text('No VAT number of another country yet.'), findsOneWidget);
     await _press(tester, 'customer-vat-number-add');
     await _save(tester, 'DE100000017');

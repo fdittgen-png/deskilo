@@ -6,6 +6,8 @@ import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../../core/help/help_anchors.dart';
+import '../../../../core/help/help_dot.dart';
 import '../../../../core/i18n/app_format.dart';
 import '../../../../core/i18n/country_names.dart';
 import '../../../../core/i18n/format_controller.dart';
@@ -40,7 +42,10 @@ class GoodsProofsCard extends ConsumerWidget {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           spacing: AppSpacing.sm,
           children: [
-            KitLabel(context.l10n.goodsProofTitle),
+            Row(children: [
+              Expanded(child: KitLabel(context.l10n.goodsProofTitle)),
+              HelpDot(context.l10n.goodsProofTitle, anchor: MoneyHelpAnchor.moneyGoodsProofs),
+            ]),
             AsyncReadBody<InvoiceGoodsProofs>.part(
               value: ref.watch(invoiceGoodsProofsProvider(key)),
               retryKey: const ValueKey('goods-proofs-retry'),

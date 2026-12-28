@@ -5,6 +5,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../../core/help/help_anchors.dart';
+import '../../../../core/help/help_dot.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/navigation/list_detail_route.dart' show openRecordOver;
 import '../../../../core/navigation/routes.dart';
@@ -37,7 +39,11 @@ class GoodsProofsWaitingScreen extends ConsumerWidget {
     final workspaceId = ref.watch(invoicingBusinessProvider).id;
     return Scaffold(
       key: const ValueKey('goods-proofs-waiting'),
-      appBar: pageBar(context, title: l10n.goodsProofsWaitingTitle),
+      appBar: pageBar(
+        context,
+        title: l10n.goodsProofsWaitingTitle,
+        actions: [HelpDot(l10n.goodsProofsWaitingTitle, anchor: MoneyHelpAnchor.moneyGoodsProofs)],
+      ),
       // a reload of the address is here before the business is read
       body: workspaceId.isEmpty
           ? const LoadingView()

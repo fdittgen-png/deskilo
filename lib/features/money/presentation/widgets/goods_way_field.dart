@@ -3,6 +3,8 @@
 // Who sends goods that cross a border, on the form of a quote or an order, and where goods go that the customer collects.
 import 'package:flutter/material.dart';
 
+import '../../../../core/help/help_anchors.dart';
+import '../../../../core/help/help_dot.dart';
 import '../../../../core/i18n/country_names.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/ui/country_field.dart';
@@ -89,6 +91,7 @@ class _GoodsWayFieldState extends State<GoodsWayField> {
         AppDropdownField<GoodsSender>(
           key: const ValueKey('goods-way-sender'),
           label: l10n.goodsAbroadSenderField,
+          help: HelpDot(l10n.goodsAbroadSenderField, anchor: MoneyHelpAnchor.moneyGoodsAbroad),
           value: handover.chosenSender ?? handover.term?.sender,
           items: [for (final s in GoodsSender.values) (s, goodsSenderLabel(l10n, s))],
           itemKey: (s) => ValueKey('goods-way-sender-${s.name}'),

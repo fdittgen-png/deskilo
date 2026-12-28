@@ -4283,7 +4283,7 @@ An order is no invoice: nothing is owed, booked or paid by it, and it takes no i
 
 **Goods for a customer at home that go to or from another country.** Somebody has to say that the VAT of your own country is right. Save the document, choose **Confirm the home VAT** on its page, and say who sends the goods and why the home VAT is right. Whoever may issue invoices can confirm it; when in doubt, ask your tax adviser first. The name, the day and the reason then stand on the quote, the order and the invoice, for those who issue invoices or see the finances. The customer's print and the e-invoice do not show them. If the goods later go another way, you are asked again.
 
-**Goods for a customer abroad.** DesKilo invoices goods only to customers at home for now. The same holds for a customer at home whose **VAT treatment** is not that of a customer at home: if it was set by mistake, correct it in the customer's record. Otherwise keep the quote or the order as a draft and write the invoice for the goods outside DesKilo, with your accountant. Services for the same customer can go on a document of their own, without the goods.
+**Goods for a customer abroad.** A business in France or Germany invoices them without VAT when every condition is met; the notice in the form names each one that is missing. [Goods for another country, without VAT](#goods-for-another-country-without-vat) explains the conditions, and what is still refused. A customer at home whose **VAT treatment** is not that of a customer at home stays refused: if it was set by mistake, correct it in the customer's record.
 
 **A line that goes elsewhere, the carrier and its code.** In a document that is delivered, each goods line may name another of the customer's addresses under **Delivery address of this line**; a line that names none goes with the document. One delivery goes to one address, so the delivery sheet groups the lines by address and records a delivery for each. A delivery keeps the address it went to, also when the customer's record changes later. Once the goods have left, **Carrier and tracking code** on the delivery takes the carrier's name and the code to follow it by, which you can change or empty later; the history of the order shows it. The delivery note prints the address, the carrier and the code.
 
@@ -4294,6 +4294,70 @@ An order is no invoice: nothing is owed, booked or paid by it, and it takes no i
 **When the rest never comes.** A confirmed order of which a part was delivered can be closed: open it and choose **Close the rest** under **More**, with the reason. The order then reads **Closed · 6 of 8 delivered**, leaves **Remaining to deliver**, and its invoice takes what was delivered. Before you confirm, the app shows the total of the order now and after closing. Delivery charges keep the amount agreed and are shared again among the goods that were delivered. An order that already has an invoice keeps its rest. When the customer paid more in advance than the delivered goods come to, the app names the difference: pay it back first.
 
 **The order confirmation.** A confirmed order has its document: under **Order confirmation** choose **View** to see it, save it or share it, as with a quote. It carries the order's number, the day it was taken and the day it is wanted by, your customer's own reference, the quote it came from, the lines with what they come to as they were confirmed, the VAT per rate and the payment terms the order names. It is no invoice and carries no invoice number. When the letter standard is on, your customer's address sits in the envelope window. Where a price is below the list price, the list price stands beside it, with the percentage taken off when there is one. When there is a discount on the order, it is printed under the order's dates. The confirmation also names what your customer calls an article: see [Customers' own codes](#customers-own-codes).
+
+<!-- anchor: user.money.goods-abroad -->
+### Goods for another country, without VAT
+
+**Audience:** Administrator · Owner
+
+You sell goods to a customer in another country and want an invoice without VAT, with everything the tax office asks for. This holds for businesses in France and in Germany. VAT is the tax on what you sell; "without VAT" means that you charge none, because the goods are taxed where they arrive.
+
+**When a sale is without VAT**
+
+- **To another country of the European Union.** The goods leave your country for that one. The customer is a business and has a valid VAT number of another EU country than yours. A VAT number is the number a tax office gives a business for this tax; it begins with the letters of its country.
+- **Out of the European Union.** You send the goods yourself, or with a carrier you ordered.
+
+DesKilo takes the VAT away only when every one of these facts is there. It takes nothing for granted, and it names what is missing.
+
+**Steps**
+
+1. Write a quote or an order for the customer, with the goods and the delivery address. The addresses need a country and a complete postal code.
+2. Under **Who sends the goods**, choose **We send them ourselves**, **A carrier we ordered**, **A carrier the customer ordered** or **The customer takes them there**.
+3. Do what the notice asks for. **Check the VAT number** asks the checking service of the European Union.
+4. When the notice says **These goods can be invoiced** and that they are without VAT, send the quote or confirm the order.
+5. Make the invoice from the quote or the order. The VAT number is checked again for the day of the invoice. If the service does not answer, the invoice waits: try again later.
+
+**Example.** You sell 100 mugs at €9.50 to a company in Hamburg, and a carrier you ordered brings them there; your business is in France. With 20 % VAT the invoice would be €1,140.00. Without VAT it is €950.00. The Demo shows this sale in Atelier du Marché.
+
+**Good to know**
+
+- **What the invoice says.** It charges no VAT and says why. For a sale inside the Union it also carries your VAT number and the customer's. The sale goes into your VAT return and into the list of sales to other EU countries.
+- **Several VAT numbers.** A customer registered in more than one country has them all in its record, under **VAT numbers in other countries**. A quote or an order takes the number of the country the goods go to. **VAT number of the customer** in the form lets you choose another one.
+- **What is still refused.** Goods for a private person in another EU country; goods that leave the Union and are collected by the customer or its carrier; a deposit for goods that go abroad; places with VAT rules of their own, such as some islands; goods that go to a third country, not the customer's; and an invoice for such goods written without a quote or an order. Businesses in other countries than France and Germany cannot invoice goods to a customer abroad here yet.
+- **What you can do then.** Keep the quote or the order as a draft and write the invoice for the goods outside DesKilo, with your accountant. Services for the same customer can go on a document of their own. Instead of a deposit, invoice the goods whole once they are delivered.
+- **You stay responsible.** DesKilo checks the facts it knows; it does not replace advice. When in doubt, your tax adviser decides. Let them also look at the accounting export of these sales before you rely on it.
+
+**See also:** [Sales orders](#sales-orders) · [The papers that prove the transport](#the-papers-that-prove-the-transport)
+
+<!-- anchor: user.money.goods-proofs -->
+### The papers that prove the transport
+
+**Audience:** Administrator · Owner
+
+You invoiced goods without VAT and have to be able to show that they really left. Without that proof the tax office can ask you for the VAT later. DesKilo tells you which papers are missing and writes down what each one says.
+
+**Steps**
+
+1. Open the invoice. **Proof of transport** shows each country the goods went to, what is missing and the day to have it by.
+2. Tap **Add a paper**. Choose the kind, and enter who issued it, its number and its date.
+3. Keep the paper itself with your business's records: DesKilo keeps only what it says.
+4. **Invoices without all transport papers** lists every invoice that still lacks one. **What needs you** counts them and leads there.
+
+**Which papers**
+
+- **Inside the European Union:** two papers that agree and come from two issuers who are independent of you, of the customer and of each other, for example the transport document and the payment of the transport. If the customer sends the goods or ordered the carrier, its written statement is needed too. Have them by the 10th of the month after the delivery.
+- **A seller in Germany** can use the customer's confirmation of arrival instead: it is enough alone.
+- **Out of the European Union:** the electronic exit certificate, which customs gives when the goods leave the Union, or another paper your authority accepts.
+
+**Example.** For the 100 mugs sent to Hamburg, the carrier's transport document is recorded. The second paper is missing, so the invoice stands in the list. Once the payment of the transport is recorded, it is gone from there.
+
+**Good to know**
+
+- A missing paper does not change the invoice by itself. What it means for your VAT is for you and your tax adviser to decide.
+- A recorded paper cannot be changed. **Withdraw** it with a reason and add the right one; the withdrawn one stays readable.
+- Whoever may issue invoices records papers; whoever sees the finances can read them. An invoice that is cancelled or credited in full needs none.
+
+**See also:** [Goods for another country, without VAT](#goods-for-another-country-without-vat) · [What needs you](#what-needs-you)
 
 <!-- anchor: user.money.delivery-charges -->
 ### Delivery charges
@@ -8574,7 +8638,8 @@ You want to know, before you rely on it, which invoices DesKilo issues itself an
 | A desk, an office or a room, whoever the customer is, also abroad | Issued with your VAT: the place of supply is the building | — |
 | Work on a building or land abroad, for a business | Issued without VAT, once you have confirmed that the customer owes it there | Private customers, and a VAT registration abroad, with your tax adviser |
 | A space in another country | Bookings, statements and payments | The invoices, with your accountant |
-| Reverse charge, export, exempt buyer | Recorded on the member | The invoices, with your accountant |
+| Goods sold to a customer abroad, by a business in France or Germany | Issued without VAT when [every condition](#goods-for-another-country-without-vat) is met | The cases that are refused, with your accountant |
+| Reverse charge, exempt buyer | Recorded on the member | The invoices, with your accountant |
 | E-invoicing | The EN 16931 file, posted to the platform you configure | The choice of platform and what the national scheme asks of you |
 | Accounting | Exports rebuilt from invoices and payments | The ledger, the closing and the accounts |
 | VAT return | The figures, computed from invoices and payments | Filing it with the tax authority |
@@ -8931,7 +8996,7 @@ Before a general service is reverse-charged to a business in another EU country,
 
 **Audience:** Owner
 
-Each month in which you reverse-charge services to businesses in other EU countries, your tax office expects a list of them: the DES in France, the Zusammenfassende Meldung in Germany, modelo 349 in Spain.
+Each month in which you reverse-charge services to businesses in other EU countries, or sell them goods without VAT, your tax office expects a list of them: the Zusammenfassende Meldung in Germany, modelo 349 in Spain; in France the DES for services and a list of its own for goods.
 
 **Steps**
 
@@ -8941,9 +9006,9 @@ Each month in which you reverse-charge services to businesses in other EU countr
 
 **Good to know**
 
-- The list sums, per month and per customer VAT number, what your issued invoices reverse-charged; a desk at your own VAT never appears.
+- The list sums, per month and per customer VAT number, what your issued invoices reverse-charged, and on a line of its own the goods sold without VAT to other EU countries; a desk at your own VAT never appears.
 - While one is due, **Invoicing** shows a notice: **An EU sales list is due for** the month.
-- The file has fixed columns: period, country, VAT number, customer, amount, documents.
+- The file has fixed columns: period, country, VAT number, customer, amount, documents, goods or services.
 - It needs the **EU sales list** feature.
 
 **See also:** [VAT number check (VIES)](#vat-number-check-vies) · [Reverse charge for EU businesses](#reverse-charge-for-eu-businesses)

@@ -61,6 +61,12 @@ abstract final class MoneyHelpAnchor {
   /// The freight, packing and handling of quotes and orders: their list, and how they come onto a document.
   static const moneyDeliveryCharges = 'user.money.delivery-charges';
 
+  /// Goods for a customer in another country: when the sale is without VAT, and the VAT numbers and the sender it asks for.
+  static const moneyGoodsAbroad = 'user.money.goods-abroad';
+
+  /// The papers that prove goods without VAT really left, and the list of the invoices that lack one.
+  static const moneyGoodsProofs = 'user.money.goods-proofs';
+
   /// The codes customers give the articles: where they are kept, what finds them and which papers name them.
   static const moneyCustomerCodes = 'user.money.customer-codes';
 

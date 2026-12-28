@@ -4283,7 +4283,7 @@ Ein Auftrag ist keine Rechnung: Durch ihn ist nichts geschuldet, gebucht oder be
 
 **Ware für einen Kunden im Inland, die in ein anderes Land geht oder von dort kommt.** Jemand muss sagen, dass die Umsatzsteuer Ihres Landes richtig ist. Speichern Sie das Dokument, wählen Sie auf seiner Seite **Inländische Umsatzsteuer bestätigen** und geben Sie an, wer die Ware versendet und warum die inländische Umsatzsteuer richtig ist. Bestätigen kann, wer Rechnungen ausstellen darf; fragen Sie im Zweifel zuerst Ihre Steuerberatung. Name, Tag und Grund stehen danach auf Angebot, Auftrag und Rechnung, für alle, die Rechnungen ausstellen oder die Finanzen sehen. Der Ausdruck für den Kunden und die E-Rechnung zeigen sie nicht. Geht die Ware später einen anderen Weg, werden Sie erneut gefragt.
 
-**Ware für einen Kunden im Ausland.** DesKilo stellt Waren vorerst nur Kunden im Inland in Rechnung. Das gilt auch für einen Kunden im Inland, dessen **USt-Behandlung** nicht die eines inländischen Kunden ist: Wurde sie versehentlich so gesetzt, berichtigen Sie sie im Datensatz des Kunden. Sonst behalten Sie das Angebot oder den Auftrag als Entwurf und schreiben die Rechnung über die Ware außerhalb von DesKilo, mit Ihrer Buchhaltung. Leistungen für denselben Kunden können auf ein eigenes Dokument, ohne die Ware.
+**Ware für einen Kunden im Ausland.** Ein Unternehmen in Frankreich oder Deutschland stellt sie ohne Umsatzsteuer in Rechnung, wenn jede Voraussetzung erfüllt ist; der Hinweis im Formular nennt jede, die fehlt. [Ware für ein anderes Land, ohne Umsatzsteuer](#ware-für-ein-anderes-land-ohne-umsatzsteuer) erklärt die Voraussetzungen und was weiterhin abgelehnt wird. Ein Kunde im Inland, dessen **USt-Behandlung** nicht die eines inländischen Kunden ist, bleibt abgelehnt: Wurde sie versehentlich so gesetzt, berichtigen Sie sie im Datensatz des Kunden.
 
 **Eine Zeile, die woandershin geht, der Transporteur und seine Sendungsnummer.** In einem Dokument, das geliefert wird, kann jede Warenzeile unter **Lieferadresse dieser Zeile** eine andere Adresse des Kunden nennen; eine Zeile ohne eigene Adresse geht mit dem Dokument. Eine Lieferung geht an eine Adresse, deshalb ordnet das Lieferfenster die Zeilen nach Adresse und erfasst für jede eine Lieferung. Eine Lieferung behält die Adresse, an die sie ging, auch wenn sich der Kundendatensatz später ändert. Ist die Ware unterwegs, nimmt **Transporteur und Sendungsnummer** an der Lieferung den Namen des Transporteurs und die Nummer auf, beides lässt sich später ändern oder leeren; der Verlauf des Auftrags zeigt es. Der Lieferschein druckt die Adresse, den Transporteur und die Nummer.
 
@@ -4294,6 +4294,70 @@ Ein Auftrag ist keine Rechnung: Durch ihn ist nichts geschuldet, gebucht oder be
 **Wenn der Rest nicht mehr kommt.** Einen bestätigten Auftrag, der zum Teil geliefert ist, können Sie abschließen: Öffnen Sie ihn und wählen Sie unter **Mehr** die Aktion **Rest abschließen**, mit dem Grund. Der Auftrag heißt dann **Abgeschlossen · 6 von 8 geliefert**, steht nicht mehr unter **Noch zu liefern**, und seine Rechnung nimmt, was geliefert wurde. Bevor Sie bestätigen, zeigt die App die Summe des Auftrags jetzt und nach dem Abschließen. Lieferkosten behalten den vereinbarten Betrag und werden neu auf die gelieferte Ware aufgeteilt. Ein Auftrag, der schon eine Rechnung hat, behält seinen Rest. Hat der Kunde mehr angezahlt, als die gelieferte Ware kostet, nennt die App den Unterschied: Zahlen Sie ihn zuerst zurück.
 
 **Die Auftragsbestätigung.** Ein bestätigter Auftrag hat sein Dokument: Wählen Sie unter **Auftragsbestätigung** **Ansehen**, um es anzuzeigen, zu speichern oder zu teilen, wie bei einem Angebot. Sie trägt die Nummer des Auftrags, den Tag der Aufnahme und den Wunschtermin, die eigene Referenz Ihres Kunden, das Angebot, aus dem der Auftrag stammt, die Positionen mit ihren Beträgen, wie sie bestätigt wurden, die Umsatzsteuer je Satz und die Zahlungsbedingungen, die der Auftrag nennt. Sie ist keine Rechnung und trägt keine Rechnungsnummer. Ist der Briefstandard eingeschaltet, steht die Adresse Ihres Kunden im Fenster des Umschlags. Liegt ein Preis unter dem Listenpreis, steht der Listenpreis daneben, gegebenenfalls mit dem abgezogenen Prozentsatz. Gibt es einen Rabatt auf den Auftrag, steht er unter den Daten des Auftrags. Die Bestätigung nennt auch den Code, den Ihr Kunde für einen Artikel verwendet: siehe [Codes der Kunden](#codes-der-kunden).
+
+<!-- anchor: user.money.goods-abroad -->
+### Ware für ein anderes Land, ohne Umsatzsteuer
+
+**Zielgruppe:** Administrator:in · Inhaber
+
+Sie verkaufen Ware an einen Kunden in einem anderen Land und möchten eine Rechnung ohne Umsatzsteuer, mit allem, was das Finanzamt verlangt. Das gilt für Unternehmen in Frankreich und in Deutschland. Umsatzsteuer, auch Mehrwertsteuer genannt, ist die Steuer auf das, was Sie verkaufen; „ohne Umsatzsteuer“ heißt, dass Sie keine berechnen, weil die Ware dort besteuert wird, wo sie ankommt.
+
+**Wann ein Verkauf ohne Umsatzsteuer ist**
+
+- **In ein anderes Land der Europäischen Union.** Die Ware geht aus Ihrem Land in dieses Land. Der Kunde ist ein Unternehmen und hat eine gültige USt-IdNr. eines anderen EU-Landes als Ihres. Die USt-IdNr. ist die Nummer, die ein Unternehmen für diese Steuer von seiner Behörde bekommt; sie beginnt mit den Buchstaben ihres Landes.
+- **Aus der Europäischen Union hinaus.** Sie versenden die Ware selbst oder mit einem Spediteur, den Sie beauftragt haben.
+
+DesKilo lässt die Umsatzsteuer nur weg, wenn jede dieser Angaben da ist. Es nimmt nichts als gegeben an und nennt, was fehlt.
+
+**Schritte**
+
+1. Schreiben Sie ein Angebot oder einen Auftrag für den Kunden, mit der Ware und der Lieferadresse. Die Adressen brauchen ein Land und eine vollständige Postleitzahl.
+2. Wählen Sie unter **Wer versendet die Ware**: **Wir versenden sie selbst**, **Ein Spediteur, den wir beauftragt haben**, **Ein Spediteur, den der Kunde beauftragt hat** oder **Der Kunde bringt sie selbst dorthin**.
+3. Tun Sie, was der Hinweis verlangt. **USt-IdNr. prüfen** fragt den Prüfdienst der Europäischen Union.
+4. Sagt der Hinweis **Diese Ware kann in Rechnung gestellt werden** und dass sie ohne Mehrwertsteuer ist, senden Sie das Angebot oder bestätigen den Auftrag.
+5. Erstellen Sie die Rechnung aus dem Angebot oder dem Auftrag. Die USt-IdNr. wird für den Tag der Rechnung noch einmal geprüft. Antwortet der Dienst nicht, wartet die Rechnung: Versuchen Sie es später erneut.
+
+**Beispiel.** Sie verkaufen 100 Tassen zu 9,50 € an ein Unternehmen in Hamburg, und ein Spediteur, den Sie beauftragt haben, bringt sie dorthin; Ihr Unternehmen steht in Frankreich. Mit 20 % Umsatzsteuer wären es 1.140,00 €. Ohne Umsatzsteuer sind es 950,00 €. Die Demo zeigt diesen Verkauf im Atelier du Marché.
+
+**Gut zu wissen**
+
+- **Was die Rechnung sagt.** Sie berechnet keine Umsatzsteuer und sagt, warum. Bei einem Verkauf innerhalb der Union trägt sie auch Ihre USt-IdNr. und die des Kunden. Der Verkauf geht in Ihre Umsatzsteuererklärung und in die Liste der Verkäufe in andere EU-Länder ein.
+- **Mehrere USt-IdNrn.** Ein Kunde, der in mehreren Ländern registriert ist, hat sie alle in seinem Datensatz, unter **USt-IdNrn. in anderen Ländern**. Ein Angebot oder ein Auftrag nimmt die Nummer des Landes, in das die Ware geht. Unter **USt-IdNr. des Kunden** im Formular wählen Sie eine andere.
+- **Was weiterhin abgelehnt wird.** Ware für eine Privatperson in einem anderen EU-Land; Ware, die die Union verlässt und vom Kunden oder seinem Spediteur abgeholt wird; eine Anzahlung auf Ware, die ins Ausland geht; Orte mit eigenen Umsatzsteuerregeln, zum Beispiel manche Inseln; Ware, die in ein drittes Land geht, nicht in das des Kunden; und eine Rechnung über solche Ware, die ohne Angebot oder Auftrag geschrieben wird. Unternehmen in anderen Ländern als Frankreich und Deutschland können hier noch keine Ware an Kunden im Ausland in Rechnung stellen.
+- **Was Sie dann tun können.** Behalten Sie das Angebot oder den Auftrag als Entwurf und schreiben Sie die Rechnung über die Ware außerhalb von DesKilo, mit Ihrer Buchhaltung. Leistungen für denselben Kunden können auf ein eigenes Dokument. Statt einer Anzahlung stellen Sie die Ware nach der Lieferung ganz in Rechnung.
+- **Sie bleiben verantwortlich.** DesKilo prüft die Angaben, die es kennt; eine Beratung ersetzt es nicht. Im Zweifel entscheidet Ihre Steuerberatung. Lassen Sie sie auch den Buchhaltungsexport dieser Verkäufe ansehen, bevor Sie sich darauf verlassen.
+
+**Siehe auch:** [Kundenaufträge](#kundenaufträge) · [Die Papiere, die den Transport nachweisen](#die-papiere-die-den-transport-nachweisen)
+
+<!-- anchor: user.money.goods-proofs -->
+### Die Papiere, die den Transport nachweisen
+
+**Zielgruppe:** Administrator:in · Inhaber
+
+Sie haben Ware ohne Umsatzsteuer in Rechnung gestellt und müssen zeigen können, dass sie Ihr Land wirklich verlassen hat. Ohne diesen Nachweis kann das Finanzamt die Umsatzsteuer später von Ihnen verlangen. DesKilo sagt, welche Papiere fehlen, und hält fest, was in jedem steht.
+
+**Schritte**
+
+1. Öffnen Sie die Rechnung. **Nachweis des Transports** zeigt jedes Land, in das die Ware ging, was fehlt und bis zu welchem Tag es da sein soll.
+2. Tippen Sie auf **Papier hinzufügen**. Wählen Sie die Art und geben Sie Aussteller, Nummer und Datum an.
+3. Bewahren Sie das Papier selbst bei Ihren Geschäftsunterlagen auf: DesKilo behält nur, was darin steht.
+4. **Rechnungen, denen Transportpapiere fehlen** führt jede Rechnung auf, der noch eines fehlt. **Was auf Sie wartet** zählt sie und führt dorthin.
+
+**Welche Papiere**
+
+- **Innerhalb der Europäischen Union:** zwei Papiere, die zusammenpassen und von zwei Ausstellern kommen, die von Ihnen, vom Kunden und voneinander unabhängig sind, zum Beispiel das Transportdokument und die Zahlung des Transports. Versendet der Kunde die Ware oder hat er den Spediteur beauftragt, braucht es auch seine schriftliche Erklärung. Sie sollen bis zum 10. des Monats nach der Lieferung da sein.
+- **Ein Verkäufer in Deutschland** kann stattdessen die Gelangensbestätigung des Kunden nehmen, also seine Bestätigung, dass die Ware angekommen ist: Sie genügt allein.
+- **Aus der Europäischen Union hinaus:** der elektronische Ausgangsvermerk, eine Bescheinigung, den der Zoll gibt, wenn die Ware die Union verlässt, oder ein anderes Papier, das Ihre Behörde anerkennt.
+
+**Beispiel.** Für die 100 Tassen nach Hamburg ist das Transportdokument des Spediteurs erfasst. Das zweite Papier fehlt, deshalb steht die Rechnung in der Liste. Ist die Zahlung des Transports erfasst, steht sie dort nicht mehr.
+
+**Gut zu wissen**
+
+- Ein fehlendes Papier ändert die Rechnung nicht von selbst. Was es für Ihre Umsatzsteuer bedeutet, entscheiden Sie mit Ihrer Steuerberatung.
+- Ein erfasstes Papier lässt sich nicht ändern. Mit **Zurückziehen** nehmen Sie es mit einem Grund zurück und fügen das richtige hinzu; das zurückgezogene bleibt lesbar.
+- Papiere erfasst, wer Rechnungen ausstellen darf; lesen kann sie, wer die Finanzen sieht. Eine stornierte oder ganz gutgeschriebene Rechnung braucht keine.
+
+**Siehe auch:** [Ware für ein anderes Land, ohne Umsatzsteuer](#ware-für-ein-anderes-land-ohne-umsatzsteuer) · [Was auf Sie wartet](#was-auf-sie-wartet)
 
 <!-- anchor: user.money.delivery-charges -->
 ### Lieferkosten
@@ -8574,7 +8638,8 @@ Sie möchten wissen, bevor Sie sich darauf verlassen, welche Rechnungen DesKilo 
 | Ein Platz, ein Büro oder ein Raum, für jeden Kunden, auch im Ausland | Mit Ihrer Umsatzsteuer ausgestellt: Ort der Leistung ist das Gebäude | — |
 | Arbeiten an einem Gebäude oder Grundstück im Ausland, für ein Unternehmen | Ohne Umsatzsteuer ausgestellt, sobald Sie bestätigt haben, dass der Kunde sie dort schuldet | Privatkunden und eine Registrierung für die Mehrwertsteuer im Ausland, mit Ihrer Steuerberatung |
 | Ein Space in einem anderen Land | Buchungen, Abrechnungen und Zahlungen | Die Rechnungen, mit Ihrer Steuerberatung |
-| Reverse-Charge, Ausfuhr, befreiter Käufer | Beim Mitglied erfasst | Die Rechnungen, mit Ihrer Steuerberatung |
+| Ware für einen Kunden im Ausland, verkauft von einem Unternehmen in Frankreich oder Deutschland | Ohne Umsatzsteuer ausgestellt, wenn [jede Voraussetzung](#ware-für-ein-anderes-land-ohne-umsatzsteuer) erfüllt ist | Die abgelehnten Fälle, mit Ihrer Steuerberatung |
+| Reverse-Charge, befreiter Käufer | Beim Mitglied erfasst | Die Rechnungen, mit Ihrer Steuerberatung |
 | E-Rechnung | Die Datei nach EN 16931, an die von Ihnen eingerichtete Plattform übermittelt | Die Wahl der Plattform und was das nationale Verfahren von Ihnen verlangt |
 | Buchhaltung | Exporte, aus Rechnungen und Zahlungen neu aufgebaut | Das Hauptbuch, der Abschluss und die Bücher |
 | Umsatzsteuer-Voranmeldung | Die Beträge, aus Rechnungen und Zahlungen berechnet | Die Abgabe beim Finanzamt |
@@ -8931,7 +8996,7 @@ Bevor eine allgemeine Dienstleistung an ein Unternehmen in einem anderen EU-Land
 
 **Zielgruppe:** Inhaber
 
-In jedem Monat, in dem Leistungen an Unternehmen in anderen EU-Ländern unter die Steuerschuldnerschaft des Empfängers fallen, erwartet das Finanzamt deren Liste: die Zusammenfassende Meldung in Deutschland, die DES in Frankreich, das Modelo 349 in Spanien.
+In jedem Monat, in dem Leistungen an Unternehmen in anderen EU-Ländern unter die Steuerschuldnerschaft des Empfängers fallen oder Sie ihnen Ware ohne Umsatzsteuer verkaufen, erwartet das Finanzamt deren Liste: die Zusammenfassende Meldung in Deutschland, das Modelo 349 in Spanien; in Frankreich die DES für Leistungen und eine eigene Liste für Ware.
 
 **Schritte**
 
@@ -8941,9 +9006,9 @@ In jedem Monat, in dem Leistungen an Unternehmen in anderen EU-Ländern unter di
 
 **Gut zu wissen**
 
-- Die Liste summiert je Monat und USt-IdNr. des Kunden, was Ihre ausgestellten Rechnungen unter die Steuerschuldnerschaft des Empfängers gestellt haben; ein Arbeitsplatz mit Ihrer Umsatzsteuer erscheint nie.
+- Die Liste summiert je Monat und USt-IdNr. des Kunden, was Ihre ausgestellten Rechnungen unter die Steuerschuldnerschaft des Empfängers gestellt haben, und in einer eigenen Zeile die Ware, die ohne Umsatzsteuer in andere EU-Länder verkauft wurde; ein Arbeitsplatz mit Ihrer Umsatzsteuer erscheint nie.
 - Solange eine Meldung fällig ist, zeigt die **Rechnungsstellung** einen Hinweis: **Für** den Monat **ist eine Zusammenfassende Meldung fällig**.
-- Die Datei hat feste Spalten: Zeitraum, Land, USt-IdNr., Kunde, Betrag, Belege.
+- Die Datei hat feste Spalten: Zeitraum, Land, USt-IdNr., Kunde, Betrag, Belege, Ware oder Leistungen.
 - Sie braucht die Funktion **Zusammenfassende Meldung**.
 
 **Siehe auch:** [USt-IdNr.-Prüfung (VIES)](#ust-idnr-prüfung-vies) · [Reverse-Charge für EU-Unternehmen](#reverse-charge-für-eu-unternehmen)

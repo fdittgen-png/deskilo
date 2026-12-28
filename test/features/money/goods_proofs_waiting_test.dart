@@ -8,6 +8,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../helpers/help_symbol.dart';
 import '../../helpers/mock_providers.dart';
 import '../../helpers/pump_app.dart';
 
@@ -47,6 +48,7 @@ Future<void> _open(WidgetTester tester, _Waiting proofs) async {
 void main() {
   testWidgets('each invoice stands with its customer and its day, and opens', (tester) async {
     await _open(tester, _Waiting(_rows));
+    expect(helpSymbol('Invoices without all transport papers', 'user.money.goods-proofs'), findsOneWidget);
     expect(find.textContaining(RegExp(r'To have by .*10')), findsOneWidget);
     expect(find.textContaining(RegExp(r'Delivered on .*20')), findsOneWidget);
     expect(find.textContaining('Hafen GmbH'), findsOneWidget);

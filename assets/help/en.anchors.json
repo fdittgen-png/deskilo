@@ -172,6 +172,8 @@
   "user.money.quotes": "Quotes",
   "user.money.quotes.deposit": "A deposit on a quote",
   "user.money.orders": "Sales orders",
+  "user.money.goods-abroad": "Goods for another country, without VAT",
+  "user.money.goods-proofs": "The papers that prove the transport",
   "user.money.delivery-charges": "Delivery charges",
   "user.money.customer-codes": "Customers' own codes",
   "user.money.orders.linked": "Orders with linked businesses",

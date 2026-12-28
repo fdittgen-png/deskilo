@@ -4105,7 +4105,7 @@ Un ordine non è una fattura: nulla è dovuto, registrato o pagato per esso, e n
 
 **Merce per un cliente nazionale che va in un altro Paese o ne proviene.** Qualcuno deve dire che l’IVA del Suo Paese è quella giusta. Salvi il documento, scelga **Conferma l’IVA nazionale** nella sua pagina e indichi chi spedisce la merce e perché l’IVA nazionale è quella giusta. Può confermarlo chi può emettere fatture; in caso di dubbio, chieda prima al Suo consulente fiscale. Il nome, il giorno e il motivo compaiono poi sul preventivo, sull’ordine e sulla fattura, per chi emette fatture o vede le finanze. La stampa per il cliente e la fattura elettronica non li mostrano. Se in seguito la merce segue un’altra strada, la domanda viene posta di nuovo.
 
-**Merce per un cliente all’estero.** Per ora DesKilo fattura merci solo ai clienti del Paese. Lo stesso vale per un cliente nazionale il cui **Trattamento IVA** non è quello di un cliente nazionale: se è stato impostato per errore, lo corregga nella scheda del cliente. Altrimenti conservi il preventivo o l’ordine come bozza ed emetta la fattura della merce fuori da DesKilo, con il Suo commercialista. Le prestazioni per lo stesso cliente possono stare su un documento a parte, senza la merce.
+**Merce per un cliente all’estero.** Un’impresa in Francia o in Germania la fattura senza IVA quando tutte le condizioni sono soddisfatte; l’avviso nel modulo indica ciascuna di quelle che mancano. [Merce per un altro Paese, senza IVA](help:user.money.goods-abroad) spiega le condizioni e che cosa resta rifiutato. Un cliente nazionale il cui **Trattamento IVA** non è quello di un cliente nazionale resta rifiutato: se è stato impostato per errore, lo corregga nella scheda del cliente.
 
 **Una riga che va altrove, il corriere e il suo codice.** In un documento con spedizione, ogni riga di merce può indicare un altro indirizzo del cliente in **Indirizzo di consegna di questa riga**; una riga che non ne indica segue il documento. Una consegna va a un solo indirizzo, perciò la finestra di consegna raggruppa le righe per indirizzo e registra una consegna per ciascuno. Una consegna conserva l’indirizzo a cui è andata, anche se la scheda del cliente cambia in seguito. Quando la merce è partita, **Corriere e codice di tracciamento** sulla consegna raccoglie il nome del corriere e il codice, che si possono cambiare o svuotare più tardi; la cronologia dell’ordine lo mostra. Il documento di trasporto stampa l’indirizzo, il corriere e il codice.
 
@@ -4116,6 +4116,68 @@ Un ordine non è una fattura: nulla è dovuto, registrato o pagato per esso, e n
 **Quando il resto non arriva più.** Un ordine confermato e consegnato in parte si può chiudere: lo apra e scelga **Chiudi il resto** sotto **Altro**, con il motivo. L'ordine dice allora **Chiuso · 6 di 8 consegnati**, lascia **Ancora da consegnare**, e la sua fattura prende ciò che è stato consegnato. Prima che Lei confermi, l'app mostra il totale dell'ordine, attuale e dopo la chiusura. Le spese di consegna conservano l'importo concordato e si ripartiscono di nuovo sui beni consegnati. Un ordine che ha già una fattura conserva il suo resto. Se il cliente ha pagato in anticipo più di quanto costano i beni consegnati, l'app nomina la differenza: la rimborsi prima.
 
 **La conferma d'ordine.** Un ordine confermato ha il suo documento: sotto **Conferma d'ordine** scelga **Vedi** per mostrarlo, salvarlo o condividerlo, come per un preventivo. Riporta il numero dell'ordine, il giorno in cui è stato preso e il giorno desiderato, il riferimento del Suo cliente, il preventivo da cui proviene, le righe con il loro importo come sono state confermate, l'IVA per aliquota e le condizioni di pagamento che l'ordine indica. Non è una fattura e non riporta alcun numero di fattura. Quando lo standard di lettera è attivo, l'indirizzo del Suo cliente si trova nella finestra della busta. Quando un prezzo è inferiore a quello di listino, il prezzo di listino sta accanto, con la percentuale tolta se c'è. Se c'è uno sconto sull'ordine, è stampato sotto le date dell'ordine. La conferma riporta anche il codice che il Suo cliente dà a un articolo: veda [Codici dei clienti](help:user.money.customer-codes).
+
+### Merce per un altro Paese, senza IVA
+
+**Destinatari:** Amministratore · Proprietario
+
+Lei vende merce a un cliente in un altro Paese e vuole una fattura senza IVA, con tutto ciò che il fisco chiede. Questo vale per le imprese in Francia e in Germania. L’IVA è l’imposta su ciò che Lei vende; «senza IVA» vuol dire che Lei non la addebita, perché la merce è tassata là dove arriva.
+
+**Quando una vendita è senza IVA**
+
+- **Verso un altro Paese dell’Unione europea.** La merce lascia il Suo Paese per quello. Il cliente è un’impresa e ha una partita IVA valida di un Paese dell’Unione diverso dal Suo. La partita IVA è il numero che il fisco dà a un’impresa per questa imposta; inizia con le lettere del suo Paese.
+- **Fuori dall’Unione europea.** Lei spedisce la merce da sé o con un corriere che ha incaricato.
+
+DesKilo toglie l’IVA solo quando ci sono tutti questi dati. Non dà nulla per scontato e indica che cosa manca.
+
+**Passaggi**
+
+1. Faccia un preventivo o un ordine per il cliente, con la merce e l’indirizzo di consegna. Gli indirizzi hanno bisogno di un Paese e di un codice postale completo.
+2. In **Chi spedisce la merce** scelga **La spediamo noi**, **Un corriere incaricato da noi**, **Un corriere incaricato dal cliente** o **La porta il cliente**.
+3. Faccia quello che chiede l’avviso. **Verificare la partita IVA** interroga il servizio di verifica dell’Unione europea.
+4. Quando l’avviso dice **Questa merce può essere fatturata** e che è senza IVA, invii il preventivo o confermi l’ordine.
+5. Faccia la fattura dal preventivo o dall’ordine. La partita IVA viene verificata di nuovo per il giorno della fattura. Se il servizio non risponde, la fattura aspetta: riprovi più tardi.
+
+**Esempio.** La Sua impresa è in Francia. Lei vende 100 tazze a 9,50 € a un’impresa di Amburgo, e un corriere che Lei ha incaricato le porta là. Con il 20 % di IVA la fattura sarebbe di 1.140,00 €. Senza IVA è di 950,00 €. La Demo mostra questa vendita in Atelier du Marché.
+
+**Da sapere**
+
+- **Che cosa dice la fattura.** Non addebita IVA e dice perché. Per una vendita all’interno dell’Unione riporta anche la Sua partita IVA e quella del cliente. La vendita entra nella Sua dichiarazione IVA e nell’elenco delle vendite verso altri Paesi dell’Unione.
+- **Più partite IVA.** Un cliente registrato in più Paesi le ha tutte nella sua scheda, in **Partite IVA di altri Paesi**. Un preventivo o un ordine prende il numero del Paese in cui va la merce. **Partita IVA del cliente**, nel modulo, permette di sceglierne un’altra.
+- **Che cosa resta rifiutato.** La merce per un privato in un altro Paese dell’Unione; quella che lascia l’Unione ed è ritirata dal cliente o dal suo corriere; un acconto per merce che va all’estero; i luoghi con regole IVA proprie, come alcune isole; la merce che va in un terzo Paese, che non è quello del cliente; e una fattura per questa merce fatta senza preventivo né ordine. Le imprese di Paesi diversi da Francia e Germania non possono ancora fatturare qui merce a un cliente all’estero.
+- **Che cosa può fare in questi casi.** Conservi il preventivo o l’ordine come bozza ed emetta la fattura della merce fuori da DesKilo, con il Suo commercialista. Le prestazioni per lo stesso cliente possono stare su un documento a parte. Invece di un acconto, fatturi la merce per intero una volta consegnata.
+- **La responsabilità resta Sua.** DesKilo verifica i dati che conosce; non sostituisce una consulenza. In caso di dubbio decide il Suo consulente fiscale. Gli faccia vedere anche l’esportazione contabile di queste vendite prima di farvi affidamento.
+
+**Vedi anche:** [Ordini clienti](help:user.money.orders) · [I documenti che provano il trasporto](help:user.money.goods-proofs)
+
+### I documenti che provano il trasporto
+
+**Destinatari:** Amministratore · Proprietario
+
+Lei ha fatturato merce senza IVA e deve poter dimostrare che è partita davvero. Senza questa prova il fisco può chiederLe l’IVA più tardi. DesKilo Le dice quali documenti mancano e annota che cosa dice ciascuno.
+
+**Passaggi**
+
+1. Apra la fattura. **Prova del trasporto** mostra ogni Paese in cui è andata la merce, che cosa manca e il giorno entro cui averlo.
+2. Tocchi **Aggiungi un documento**. Scelga il tipo e indichi chi lo ha emesso, il numero e la data.
+3. Conservi il documento stesso con le carte della Sua impresa: DesKilo tiene solo ciò che dice.
+4. **Fatture senza tutti i documenti di trasporto** elenca ogni fattura a cui ne manca ancora uno. **Cosa la aspetta** le conta e porta lì.
+
+**Quali documenti**
+
+- **All’interno dell’Unione europea:** due documenti che concordano e vengono da due emittenti indipendenti da Lei, dal cliente e tra loro, per esempio il documento di trasporto e il pagamento del trasporto. Se il cliente spedisce la merce o ha incaricato il corriere, serve anche la sua dichiarazione scritta. Li abbia entro il giorno 10 del mese dopo la consegna.
+- **Un venditore in Germania** può usare al loro posto la conferma di arrivo del cliente: basta da sola.
+- **Fuori dall’Unione europea:** il certificato elettronico di uscita, che la dogana dà quando la merce lascia l’Unione, o un altro documento che la Sua autorità accetta.
+
+**Esempio.** Per le 100 tazze spedite ad Amburgo è registrato il documento del corriere. Il secondo documento manca, perciò la fattura è nell’elenco. Quando il pagamento del trasporto è registrato, ne esce.
+
+**Da sapere**
+
+- Un documento mancante non cambia la fattura da solo. Che cosa significa per la Sua IVA lo decide Lei con il Suo consulente fiscale.
+- Un documento registrato non si può modificare. Con **Ritira** lo ritira indicando un motivo e aggiunge quello giusto; quello ritirato resta leggibile.
+- Registra i documenti chi può emettere fatture; li legge chi vede le finanze. Una fattura annullata o interamente accreditata non ne richiede.
+
+**Vedi anche:** [Merce per un altro Paese, senza IVA](help:user.money.goods-abroad) · [Cosa la aspetta](help:user.collaborate.attention)
 
 ### Spese di consegna
 
@@ -8173,7 +8235,8 @@ Vuole sapere, prima di affidarsi, quali fatture DesKilo emette da sé e quali co
 | Una postazione, un ufficio o una sala, qualunque sia il cliente, anche all'estero | Emesse con la Sua IVA: il luogo della prestazione è l'edificio | — |
 | Lavori su un edificio o terreno all'estero, per un'impresa | Emesse senza IVA, dopo che ha confermato che il cliente la deve lì | I clienti privati e una registrazione IVA all'estero, con il Suo commercialista |
 | Uno spazio in un altro paese | Prenotazioni, estratti e pagamenti | Le fatture, con il Suo commercialista |
-| Inversione contabile, esportazione, acquirente esente | Registrato sul membro | Le fatture, con il Suo commercialista |
+| Merce venduta a un cliente all’estero, da un’impresa in Francia o in Germania | Fatturata senza IVA quando [tutte le condizioni](help:user.money.goods-abroad) sono soddisfatte | I casi rifiutati, con il Suo commercialista |
+| Inversione contabile, acquirente esente | Registrato sul membro | Le fatture, con il Suo commercialista |
 | Fattura elettronica | Il file EN 16931, inviato alla piattaforma che configura | La scelta della piattaforma e ciò che il sistema nazionale Le chiede |
 | Contabilità | Esportazioni ricostruite da fatture e pagamenti | Il libro mastro, la chiusura e i conti |
 | Dichiarazione IVA | Gli importi, calcolati da fatture e pagamenti | La presentazione all'amministrazione fiscale |
@@ -8514,7 +8577,7 @@ Prima di applicare l'inversione contabile a un servizio generico per un'impresa 
 
 **Destinatari:** Proprietario
 
-Ogni mese in cui applica l'inversione contabile a servizi per imprese di altri Paesi UE, l'amministrazione si aspetta il loro elenco: gli elenchi Intrastat servizi in Italia, la DES in Francia, la Zusammenfassende Meldung in Germania.
+Ogni mese in cui applica l'inversione contabile a servizi per imprese di altri Paesi UE, o vende loro merce senza IVA, l'amministrazione si aspetta il loro elenco: gli elenchi Intrastat in Italia, la Zusammenfassende Meldung in Germania; in Francia la DES per i servizi e un elenco a parte per la merce.
 
 **Passaggi**
 
@@ -8524,9 +8587,9 @@ Ogni mese in cui applica l'inversione contabile a servizi per imprese di altri P
 
 **Da sapere**
 
-- L'elenco somma, per mese e per partita IVA del cliente, ciò che le Sue fatture emesse hanno messo in inversione contabile; una postazione con la Sua IVA non compare mai.
+- L'elenco somma, per mese e per partita IVA del cliente, ciò che le Sue fatture emesse hanno messo in inversione contabile e, su una riga a parte, la merce venduta senza IVA in altri Paesi UE; una postazione con la Sua IVA non compare mai.
 - Finché un elenco è dovuto, la **Fatturazione** mostra un avviso: **È dovuto un elenco riepilogativo per** il mese.
-- Il file ha colonne fisse: periodo, paese, partita IVA, cliente, importo, documenti.
+- Il file ha colonne fisse: periodo, paese, partita IVA, cliente, importo, documenti, merce o servizi.
 - Richiede la funzione **Elenchi riepilogativi (Intrastat servizi)**.
 
 **Vedi anche:** [Verifica della partita IVA (VIES)](help:user.money.vat.vies) · [Inversione contabile per imprese UE](help:user.money.vat.reverse-charge)

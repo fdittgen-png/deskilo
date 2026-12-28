@@ -5,6 +5,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../../core/help/help_anchors.dart';
+import '../../../../core/help/help_dot.dart';
 import '../../../../core/i18n/country_names.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
@@ -119,7 +121,10 @@ class CustomerVatNumbersSection extends ConsumerWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         const FormGap(),
-        Text(l10n.customerVatNumbersTitle, style: Theme.of(context).textTheme.titleSmall),
+        Row(children: [
+          Expanded(child: Text(l10n.customerVatNumbersTitle, style: Theme.of(context).textTheme.titleSmall)),
+          HelpDot(l10n.customerVatNumbersTitle, anchor: MoneyHelpAnchor.moneyGoodsAbroad),
+        ]),
         const FormGap.small(),
         AsyncReadBody<CustomerVatNumbers>.part(
           value: read,

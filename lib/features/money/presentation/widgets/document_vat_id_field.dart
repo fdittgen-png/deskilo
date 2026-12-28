@@ -4,6 +4,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../../core/help/help_anchors.dart';
+import '../../../../core/help/help_dot.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/privacy/recording_providers.dart';
 import '../../../../core/ui/dropdown_field.dart';
@@ -51,6 +53,7 @@ class DocumentVatIdField extends ConsumerWidget {
         AppDropdownField<String>(
           key: const ValueKey('document-vat-id'),
           label: l10n.documentVatIdField,
+          help: HelpDot(l10n.documentVatIdField, anchor: MoneyHelpAnchor.moneyGoodsAbroad),
           value: chosen == null ? _itself : held,
           items: [
             (_itself, l10n.documentVatIdByItself(byItself.isEmpty ? '–' : shown(byItself))),
