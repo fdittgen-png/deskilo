@@ -100,6 +100,10 @@ DemoCapacityKpiRepository demoCapacityKpi(Ref ref, DemoFixture fixture) {
   );
 }
 
+/// What [read] answers in the scope [ref] belongs to; null once that scope is gone. The customers of a space live as long as
+/// the Demo, so after a change of person or of business they may still be asked through a scope that was closed.
+T? _whileOpen<T extends Object>(Ref ref, T? Function() read) => ref.mounted ? read() : null;
+
 /// The delivery charges of the open space's quotes and orders: its kinds of charge, and what its customers say of them.
 DemoDocumentCharges _documentCharges(Ref ref, DemoFixture fixture) {
   final customers = fixture.stores.at(demoOpenSpace(ref)).billingCustomers;
@@ -159,11 +163,11 @@ List<Override> demoCityCommerceOverrides(DemoFixture fixture) {
         // the grants are one set for all businesses: asked and ended when a customer becomes a member
         ..access = stores.home.billingAccess
         // whether orders may be delivered in parts, as the space's settings say
-        ..policies.business = (() => partialDeliveryOfBusiness(ref.read(activeSettingsProvider)))
+        ..policies.business = (() => partialDeliveryOfBusiness(_whileOpen(ref, () => ref.read(activeSettingsProvider))))
         // whether they bear delivery charges
-        ..policies.businessCharges = (() => deliveryChargesOfBusiness(ref.read(activeSettingsProvider)))
+        ..policies.businessCharges = (() => deliveryChargesOfBusiness(_whileOpen(ref, () => ref.read(activeSettingsProvider))))
         // and how the goods of a new quote or order change hands
-        ..handoverMode = (() => defaultDeliveryModeOf(ref.read(activeSettingsProvider))),
+        ..handoverMode = (() => defaultDeliveryModeOf(_whileOpen(ref, () => ref.read(activeSettingsProvider)))),
     ),
     // the persons known at the customers: one store, keyed by the space, empty until the visitor adds one
     customerContactRepositoryProvider.overrideWith((ref) => InMemoryCustomerContacts()),
@@ -199,6 +203,8 @@ List<Override> demoCityCommerceOverrides(DemoFixture fixture) {
     ),
     // #4166 — each space reads its own customer quotes.
     customerQuoteRepositoryProvider.overrideWith((ref) {
+      // the space's customers say how goods change hands: they read the settings of the scope that is open now
+      ref.watch(billingCustomerRepositoryProvider);
       // #4623 SO2 — the space's orders are made with it: the quote names its order.
       demoCustomerOrders(fixture, demoOpenSpace(ref));
       // #4291 — the Demo's quotes are as long-lived as its settings say.
@@ -219,17 +225,21 @@ List<Override> demoCityCommerceOverrides(DemoFixture fixture) {
     ),
     // #4623 — each space reads its own sales orders.
     customerOrderRepositoryProvider.overrideWith(
-      (ref) => demoCustomerOrders(fixture, demoOpenSpace(ref))
-        // with deliveries switched off, an invoice takes the goods out itself
-        ..goodsLeaveWithInvoice = demoGoodsLeaveWithInvoice(on: ref.watch(goodsOnDeliveryProvider))
-        // the seed's deliveries are part of what an order says was delivered
-        ..deliveriesSeeded = demoDeliveriesSeeded(ref)
-        // what its goods lack, from the business's own stock
-        ..supplyOf = demoSupplyOf(ref, fixture)
-        ..linePrices = ref.watch(linePriceReaderProvider)
-        ..charges = _documentCharges(ref, fixture)
-        // the largest discount on an order, as the space's settings say
-        ..discountMost = (() => orderDiscountMost(ref.read(activeSettingsProvider))),
+      (ref) {
+        // an order reads what its customer and the settings say of partial deliveries: from the scope that is open now
+        ref.watch(billingCustomerRepositoryProvider);
+        return demoCustomerOrders(fixture, demoOpenSpace(ref))
+            // with deliveries switched off, an invoice takes the goods out itself
+            ..goodsLeaveWithInvoice = demoGoodsLeaveWithInvoice(on: ref.watch(goodsOnDeliveryProvider))
+            // the seed's deliveries are part of what an order says was delivered
+            ..deliveriesSeeded = demoDeliveriesSeeded(ref)
+            // what its goods lack, from the business's own stock
+            ..supplyOf = demoSupplyOf(ref, fixture)
+            ..linePrices = ref.watch(linePriceReaderProvider)
+            ..charges = _documentCharges(ref, fixture)
+            // the largest discount on an order, as the space's settings say
+            ..discountMost = (() => orderDiscountMost(ref.read(activeSettingsProvider)));
+      },
     ),
     // what its documents are estimated to earn, from its own stock and articles
     salesContributionReaderProvider.overrideWith((ref) => demoContributionOf(ref, fixture)),
