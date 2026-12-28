@@ -223,6 +223,7 @@ Usted lleva un pequeño negocio o dirige una comunidad y quiere un espacio propi
 - El par le da dos espacios con el mismo nombre, uno para probar y otro real. Usted es propietario de ambos.
 - Si la respuesta se pierde por el camino, la app conserva sus datos y ofrece **Reintentar tal cual**, de modo que nunca crea el espacio dos veces.
 - El nuevo espacio se abre en cuanto existe. Su configuración se explica en los capítulos para propietarios.
+- Un servidor puede estar lleno o cerrado a nuevas empresas. El primer paso se lo dice entonces: pregunte al operador del servidor o conecte otro servidor.
 
 **Véase también:** [Configurar un negocio con la guía de configuración de la aplicación](help:user.start.questionnaire) · [El ID del espacio](help:user.workspace.code)
 

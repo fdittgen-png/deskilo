@@ -104,6 +104,16 @@ mixin FakeWorkspaceLifecycle on FakeWorkspaceState
     return List.of(ownersByWorkspace[workspaceId] ?? const []);
   }
 
+  /// Whether this server takes a new business, and how often it was asked.
+  CreationRoom room = CreationRoom.open;
+  int roomReads = 0;
+
+  @override
+  Future<CreationRoom> creationRoom() async {
+    roomReads++;
+    return room;
+  }
+
   @override
   Future<String> createWorkspace(NewWorkspace creation) async {
     final NewWorkspace(:name, :countryCode, :currencyCode, :timezone, :environment) = creation;

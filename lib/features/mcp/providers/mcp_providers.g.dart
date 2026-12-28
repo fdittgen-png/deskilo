@@ -1318,6 +1318,56 @@ final class EligibilityReviewProvider
 
 String _$eligibilityReviewHash() => r'179805c70dc434014fd67287402387fc46fa0277';
 
+/// The review of [eligibilityReviewProvider] once the server it speaks for is verified, for a page that nothing else asked
+/// about it. One that could not be verified is asked again at the next read.
+
+@ProviderFor(verifiedEligibilityReview)
+final verifiedEligibilityReviewProvider = VerifiedEligibilityReviewProvider._();
+
+/// The review of [eligibilityReviewProvider] once the server it speaks for is verified, for a page that nothing else asked
+/// about it. One that could not be verified is asked again at the next read.
+
+final class VerifiedEligibilityReviewProvider
+    extends
+        $FunctionalProvider<
+          AsyncValue<EligibilityReview>,
+          EligibilityReview,
+          FutureOr<EligibilityReview>
+        >
+    with
+        $FutureModifier<EligibilityReview>,
+        $FutureProvider<EligibilityReview> {
+  /// The review of [eligibilityReviewProvider] once the server it speaks for is verified, for a page that nothing else asked
+  /// about it. One that could not be verified is asked again at the next read.
+  VerifiedEligibilityReviewProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'verifiedEligibilityReviewProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$verifiedEligibilityReviewHash();
+
+  @$internal
+  @override
+  $FutureProviderElement<EligibilityReview> $createElement(
+    $ProviderPointer pointer,
+  ) => $FutureProviderElement(pointer);
+
+  @override
+  FutureOr<EligibilityReview> create(Ref ref) {
+    return verifiedEligibilityReview(ref);
+  }
+}
+
+String _$verifiedEligibilityReviewHash() =>
+    r'b509cecc24a98f7d93555c53da960280c677c581';
+
 @ProviderFor(assistantAccess)
 final assistantAccessProvider = AssistantAccessProvider._();
 

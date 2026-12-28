@@ -14154,12 +14154,26 @@
   "instanceBlock": "Blocca",
   "instanceBlockerNoAdmin": "un amministratore della base",
   "instanceBlockersList": "Manca ancora: {blockers}",
+  "instanceBusinessesClosed": "Il server è chiuso: nessuno può creare un'azienda qui.",
+  "instanceBusinessesFull": "Il server è pieno: nessuno può creare un'azienda qui.",
+  "instanceBusinessesOf": "{businesses} su {limit, plural, one{{limit} azienda} other{{limit} aziende}}",
+  "instanceBusinessesOpen": "Il server accetta nuove aziende.",
+  "instanceBusinessesPairs": "Un'azienda e la sua copia di prova contano come una.",
+  "instanceBusinessesTab": "Aziende",
   "instanceCallerHeaderCloudflare": "Dietro Cloudflare",
   "instanceCallerHeaderExplain": "Quale intestazione della richiesta indica l'indirizzo di un visitatore, per il limite per visitatore della ricerca di disponibilità. Scelga quella che il Suo hosting imposta e sovrascrive; con Nessuna vale solo il tetto di ogni attività.",
   "instanceCallerHeaderNone": "Nessuna",
   "instanceCallerHeaderOwnProxy": "Proxy proprio",
   "instanceCallerHeaderTitle": "Indirizzo del visitatore",
   "instanceCallerHeaderUnknown": "Questo server non lo indica ancora.",
+  "instanceCapacityChange": "Modifica il limite",
+  "instanceCapacityLimit": "Aziende che questo server accetta",
+  "instanceCapacityLimitHelper": "Un numero inferiore a quello attuale blocca solo le nuove aziende. Nulla viene eliminato.",
+  "instanceCapacityLimitWrong": "Inserisca un numero intero da {min} a {max}.",
+  "instanceCapacityNotSaved": "La modifica non è stata salvata. Riprovi.",
+  "instanceCapacityOpen": "Accetta nuove aziende",
+  "instanceCapacityOpenHint": "Disattivato: nessuno crea un'azienda qui. Quelle presenti continuano.",
+  "instanceCapacityUnknown": "Questo server non dice ancora quante aziende ospita. Lo aggiorni prima.",
   "instanceCheckToken": "Verifica il token",
   "@instanceCheckToken": {
     "description": "#977 instance wizard: instanceCheckToken"
@@ -14188,6 +14202,7 @@
   "@instanceDatabasePassword": {
     "description": "#977 instance wizard: instanceDatabasePassword"
   },
+  "instanceDatabaseSize": "Dimensione del database",
   "instanceDelegateAdd": "Delega il ruolo",
   "instanceDelegateAlreadyOwner": "Il proprietario non ha bisogno di una delega.",
   "instanceDelegateFieldLabel": "Indirizzo e-mail di un account",
@@ -14331,6 +14346,7 @@
     }
   },
   "instanceIntro": "Impostazioni valide per tutti gli spazi di lavoro di questa installazione. Solo l'operatore dell'istanza vede questa pagina; ogni modifica richiede il secondo fattore e viene registrata.",
+  "instanceLargestTables": "Tabelle più grandi",
   "instanceLoopbackHelp": "Claude Code, Cursor, VS Code e gli altri assistenti che girano sul computer di una persona. Ognuno approva comunque il proprio collegamento.",
   "instanceLoopbackTitle": "Consenti gli assistenti desktop e da riga di comando",
   "instanceMakeAdmin": "Nomina amministratore",
@@ -14350,6 +14366,8 @@
   "instanceNoCandidates": "Nessun altro ha ancora confermato la propria identità.",
   "instanceNotOperator": "Solo l'operatore dell'istanza gestisce gli assistenti dell'installazione.",
   "instanceNoticeClientWaiting": "{name} attende la sua approvazione.",
+  "instanceNoticeFull": "Questo server è pieno: {businesses} su {limit, plural, one{{limit} azienda} other{{limit} aziende}}. Nessuno può creare un'azienda finché non modifica il limite in Diagnostica.",
+  "instanceNoticeNearlyFull": "Questo server è quasi pieno: {businesses} su {limit, plural, one{{limit} azienda} other{{limit} aziende}}. Modifichi il limite in Diagnostica.",
   "instanceNoticeOperatorGrant": "L'operatore ha approvato l'accesso agli assistenti per {name}.",
   "instanceNoticeSelfGrant": "{name} ha approvato il proprio accesso agli assistenti.",
   "instanceNoticesMarkRead": "Segna come letto",
@@ -14365,6 +14383,7 @@
   "instanceOwnerHelp": "Questa installazione è condivisa da tutte le sue attività. Il proprietario dell'istanza ne risponde: lo contatti per tutto ciò che riguarda l'intera installazione, come gli assistenti.",
   "instanceOwnerNone": "Non è ancora stato definito un proprietario dell'istanza.",
   "instanceOwnerTitle": "Proprietario dell'istanza",
+  "instancePeople": "Persone con un account",
   "instanceProbeCheck": "Verifica il server",
   "instanceProbeDeployed": "L'endpoint degli assistenti risponde come previsto.",
   "instanceProbeMismatch": "L'endpoint risponde con un indirizzo diverso da quello dato agli assistenti.",
@@ -14434,6 +14453,9 @@
   "@instanceSignInExplain": {
     "description": "#977 instance wizard: instanceSignInExplain"
   },
+  "instanceSizeGb": "{size} GB",
+  "instanceSizeKb": "{size} kB",
+  "instanceSizeMb": "{size} MB",
   "instanceStepAccount": "Account",
   "@instanceStepAccount": {
     "description": "#977 instance wizard: instanceStepAccount"
@@ -25801,6 +25823,7 @@
   "refusalRosterNothingOpen": "Per questo posto non è dovuto nulla.",
   "refusalRosterPlaceSettled": "Questo posto è stato pagato in altro modo nel frattempo. Nulla è stato addebitato.",
   "refusalRosterPurchaseRunning": "Questo posto è in corso di pagamento online. Attenda la fine del pagamento.",
+  "refusalServerTakesNoBusiness": "Questo server al momento non accetta nuove aziende. Chieda al suo gestore o usi un altro server.",
   "refusalServiceCategory": "Questa categoria di servizi non può essere usata: scegliere una che l’attività offre, oppure chiedere al titolare di ripristinarla.",
   "@refusalServiceCategory": {
     "description": "#4529 service categories: refusalServiceCategory"
@@ -29053,6 +29076,7 @@
   "searchWordsSettingCounterPaidOutLimitMinor": "piccola cassa, uscita di cassa, contanti",
   "searchWordsSettingCounterRefundSecondPerson": "quattro occhi, responsabile, pin, restituire denaro",
   "searchWordsSettingDunningFirstAfterDays": "scaduto, non pagato, insoluto, in ritardo",
+  "searchWordsSettingInstanceBusinesses": "server pieno, capacità, limite, quante, nuova azienda, chiudere il server, tenant",
   "searchWordsSettingLocaleDefaultCurrency": "euro, franco svizzero, sterlina, dollaro",
   "searchWordsSettingMenuMemberFirstActivity": "pagina iniziale, home, prima pagina",
   "searchWordsSettingMenuStaffFirstActivity": "pagina iniziale, home, prima pagina",
@@ -30750,6 +30774,8 @@
   "settingChoiceCounterFiscalObligationNone": "Nessun obbligo di registratore fiscale",
   "settingChoiceCounterFiscalObligationRegister": "Registratore fiscale obbligatorio",
   "settingChoiceCounterSecondPersonAbove": "Oltre il limite",
+  "settingChoiceInstanceClosed": "Chiuso",
+  "settingChoiceInstanceOpen": "Aperto finché il server non è pieno",
   "settingChoicePurchaseItemCostMethodAverage": "La media dei suoi acquisti",
   "settingChoicePurchaseItemCostMethodLast": "Quello del suo ultimo acquisto",
   "settingChoiceSessionsCostCredit": "La sessione usata",
@@ -30992,6 +31018,8 @@
   "settingHintIdentityClockSkewSeconds": "Secondi di scarto d'orologio tra la casa personale e un server di spazi ancora accettati, da 0 a 30.",
   "settingHintIdentityStatusAssertionLifetimeSeconds": "Secondi per cui un server di spazi può affidarsi a uno stato di identità firmato dalla casa personale. Al massimo 900: a un account sospeso vengono rifiutate le nuove richieste entro questo tempo più lo scarto d'orologio.",
   "settingHintIdentityStatusReconcileSeconds": "Secondi tra due aggiornamenti degli stati di identità che un server di spazi conserva. Lo mantenga sotto la validità.",
+  "settingHintInstanceMaxBusinesses": "Quante aziende accetta questo server. Il gestore del server lo modifica in Diagnostica.",
+  "settingHintInstanceNewBusinesses": "Se questo server accetta nuove aziende. Il gestore del server lo modifica in Diagnostica.",
   "settingHintKpiCapacityRangeDays": "Fissato dalla piattaforma: il periodo più lungo che un indicatore di capacità può coprire. Delimita la richiesta.",
   "@settingHintKpiCapacityRangeDays": {
     "description": "#2487 settings: Setting hint."
@@ -31401,6 +31429,8 @@
   "settingLabelIdentityClockSkewSeconds": "Scarto d'orologio ammesso",
   "settingLabelIdentityStatusAssertionLifetimeSeconds": "Validità dello stato di identità",
   "settingLabelIdentityStatusReconcileSeconds": "Aggiornamento dello stato di identità",
+  "settingLabelInstanceMaxBusinesses": "Aziende su questo server",
+  "settingLabelInstanceNewBusinesses": "Nuove aziende su questo server",
   "settingLabelKpiCapacityRangeDays": "Periodo dell’indicatore di capacità",
   "@settingLabelKpiCapacityRangeDays": {
     "description": "#2487 settings: Setting label."

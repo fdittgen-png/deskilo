@@ -223,6 +223,7 @@ Sie führen ein kleines Unternehmen oder leiten eine Gemeinschaft und möchten e
 - Das Paar gibt Ihnen zwei Spaces mit demselben Namen, einen zum Ausprobieren und einen echten. Beide gehören Ihnen.
 - Geht die Antwort unterwegs verloren, behält die App Ihre Eingaben und bietet **Wie gesendet wiederholen** an, damit Sie den Space nie doppelt anlegen.
 - Der neue Space öffnet sich, sobald er existiert. Seine Einrichtung behandeln die Kapitel für Inhaber.
+- Ein Server kann voll oder für neue Betriebe geschlossen sein. Der erste Schritt sagt es Ihnen dann: Fragen Sie den Betreiber des Servers oder verbinden Sie einen anderen Server.
 
 **Siehe auch:** [Ein Unternehmen mit der Einrichtungsführung der App einrichten](help:user.start.questionnaire) · [Die Workspace-ID](help:user.workspace.code)
 

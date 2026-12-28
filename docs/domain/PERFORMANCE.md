@@ -270,6 +270,29 @@ coalesce another element's two rebuilds into one (15 798 both ways when
 tried). The count holds rebuilt work — a subtree building again — not a
 single rebuild.
 
+## Fifty businesses on one server
+
+A server holds many businesses in one set of tables. Whether that stays fast, and whether tables of their own would be faster, was measured on 28 Dec 2026 on the local database (Postgres 17 in one process, no network), with 10,000 ledger entries per business.
+
+| | 1 business | 50 businesses |
+|---|---|---|
+| Shared tables, last 50 entries | 1.9 ms | 3.2 ms |
+| Shared tables, balance of every member | 2.4 ms | 3.4 ms |
+| Shared tables, one member | 0.24 ms | 0.22 ms |
+| A part of the table per business, the same three | | 1.9, 2.3 and 0.23 ms |
+| A schema per business, all tables empty: size | 98 MB | 1,285 MB |
+| A schema per business: objects in the database | 5,753 | 122,912 |
+
+What was decided:
+
+- One set of tables for all businesses, held apart by row security, stays. A schema per business is 13 times the size before the first record is written, 3,448 functions would have to find their tables anew, and no read that matters gets faster.
+- No table is split by business now. It gains about one millisecond, and 567 unique keys on 373 tables would change. It is measured again with the memory of a real server and several people at once (#5180, row 8).
+- A server takes a set number of businesses: 50 at first, from 1 to 500, with a business and its test copy counted as one. Its operator reads how full it is on the Diagnostics page (businesses, size of the database, people, largest tables), changes the number there and closes the server to new ones. A server never closes itself because of load: the operator sees the figures and decides.
+- At 80 percent of the number and when it is full, the operator is told once for that number.
+- A demanding customer gets a server of their own with the installer. Moving a business there is #5721.
+
+What holds it: `supabase/tests/database/1488_room_for_businesses.sql` (the number, the pair, the notices, the rights) and `scripts/room_for_businesses_race.sh` (two creations at once and one place left).
+
 ## What is still NOT held, and needs a device
 
 Plainly, so that nothing above is read as more than it is:

@@ -57,7 +57,7 @@ Future<void> _askToRecord(WidgetTester tester) async {
   await pumpApp(tester, const NationalChannelsScreen(), overrides: [
     ...standardTestOverrides(),
     nationalChannelAuthorisationsProvider.overrideWithValue(_Channels()),
-    eligibilityReviewProvider.overrideWithValue(_Review()),
+    verifiedEligibilityReviewProvider.overrideWith((ref) async => _Review()),
   ]);
   await tester.pumpAndSettle();
   await tester.tap(find.byKey(const ValueKey('national-channel-record-w1')));

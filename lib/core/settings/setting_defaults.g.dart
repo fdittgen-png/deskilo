@@ -164,6 +164,10 @@ abstract final class SettingDefaults {
   static const int identityStatusAssertionLifetimeSeconds = 900;
   /// `identity.status_reconcile_seconds`
   static const int identityStatusReconcileSeconds = 300;
+  /// `instance.max_businesses`
+  static const int instanceMaxBusinesses = 50;
+  /// `instance.new_businesses`
+  static const String instanceNewBusinesses = 'open';
   /// `kpi.capacity_range_days`
   static const int kpiCapacityRangeDays = 400;
   /// `kpi.finance_range_months`

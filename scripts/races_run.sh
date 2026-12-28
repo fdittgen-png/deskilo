@@ -58,6 +58,7 @@ scripts/invoice_void_return_race.sh
 scripts/counter_return_race.sh
 scripts/till_second_person_race.sh
 scripts/take_on_race.sh
+scripts/room_for_businesses_race.sh
 scripts/reimbursement_offset_race.sh
 scripts/supplier_credit_race.sh
 scripts/supplier_refund_race.sh

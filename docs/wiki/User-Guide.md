@@ -284,6 +284,7 @@ You run a small business or community and want a workspace of your own. You beco
 - The pair gives you two spaces with the same name, one to try things in and one that is real. You own both.
 - If the answer is lost on the way, the app keeps your entries and offers **Retry as sent**, so you never create the space twice.
 - The new space opens as soon as it exists. Setting it up is covered in the owner chapters.
+- A server can be full or closed to new businesses. The first step then says so: ask the server's operator, or connect another server.
 
 **See also:** [Configure a business with the in-app setup guide](#configure-a-business-with-the-in-app-setup-guide) · [The workspace ID](#the-workspace-id)
 
@@ -10919,12 +10920,14 @@ You run the installation and want to see, in one place, what went wrong in the a
 2. **Errors** lists the error reports, the newest first, as under Error reports.
 3. **Performance** lists the forms opened in the chosen window (the last day, week or two weeks), the slowest first: how often each was opened, how long it usually took to show and how long the slow openings took.
 4. Tap a form to see where its time went: the data it loaded, the server calls, the tasks such as a PDF, and the slow frames, each with its total, its slow case and its longest, then the form's longest waits.
+5. **Businesses** shows how full the server is: how many businesses it holds of how many it takes, the size of the database, the people with an account and the largest tables. **Change the limit** sets the number and, with **Take new businesses**, closes or opens the server. It asks for your second factor.
 
 **Good to know**
 
 - Timings arrive only from the businesses that turned on **Form timings**, and only from the people whose Privacy switch allows error reports.
 - A timing names the form by its address pattern and what it waited for by its name, never an id, a typed value, an e-mail address or a name; the installation cleans them again before keeping them.
 - In the settings, **Form timings per person and hour**, **Shortest form timing kept**, **Keep form timings** and **Form timings in one sending** set how many arrive and for how long.
+- A server takes 50 businesses until you change the number; a business and its test copy count as one. You get a notice at 80 percent and when the server is full. A lower number or a closed server only stops new businesses: those that are there go on.
 
 **See also:** [Error reports](#error-reports)
 

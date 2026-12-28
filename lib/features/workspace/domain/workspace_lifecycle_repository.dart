@@ -1,11 +1,13 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import 'business_start.dart';
+import 'creation_room.dart';
 import 'new_workspace.dart';
 import 'workspace.dart';
 import 'workspace_overview.dart';
 import 'workspace_settings_save.dart';
 
 export 'business_start.dart' show BusinessStart, BusinessStartProfileChanged;
+export 'creation_room.dart';
 export 'new_workspace.dart' show NewWorkspace;
 
 /// Creating, switching, configuring and resetting a workspace; environment, dev mode and feature flags.
@@ -26,6 +28,9 @@ abstract class WorkspaceLifecycleRepository {
   /// #937 — the owners of a workspace, name and e-mail, for the platform
   /// owner only; the read is logged (RPC `workspace_owners`).
   Future<List<WorkspaceOwner>> fetchWorkspaceOwners(String workspaceId);
+
+  /// Whether this server takes a new business now. A server that does not know the question answers [CreationRoom.open].
+  Future<CreationRoom> creationRoom();
 
   /// Creates [creation]; the caller becomes its owner. Returns the id. Throws [BusinessStartProfileChanged] when the kind
   /// of its start changed since it was read.
