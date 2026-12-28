@@ -100,7 +100,7 @@ void seedDemoGoodsAbroadInvoice(DemoMoney money, DateTime now) {
       ...demoFrozenCapacity('business', country: buyer.countryCode),
       ...demoFrozenTaxRules(demoSellerCountry, on),
     },
-    dueOn: addCalendarDays(on, 30),
+    dueOn: demoDueOn(on),
     maturityBasis: 'document_term',
   ));
   money.standaloneInvoiceCommands.proofs.seed(id, GoodsProofRecord(
