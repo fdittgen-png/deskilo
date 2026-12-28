@@ -117,6 +117,25 @@ void demoRefuseTakenCredit(DemoMoney m, WorkspaceEvent request) {
   }
 }
 
+/// Whether a payment on [day] is refused, as the server's book_period_dated_guard refuses it: the books of that day are
+/// closed, and it is not today.
+bool demoPaidInClosedBooks(DemoMoney m, DateTime day) {
+  return isoDay(day) != isoDay(m.standaloneInvoiceCommands.today) && (m.booksClosedOn?.call(day) ?? false);
+}
+
+/// Refuses (DKB08) to confirm the payment [request] when the books of its day were closed while it waited: it goes on
+/// waiting.
+void demoRefuseClosedPayment(DemoMoney m, WorkspaceEvent request) {
+  if (request.type != EventType.payment) return;
+  final day = DateTime.tryParse(request.payload['paid_on'] as String? ?? '');
+  if (day == null || !demoPaidInClosedBooks(m, day)) return;
+  throw PostgrestException(
+    message: 'this payment is dated inside a closed period of the books: it is booked in the open period',
+    code: DkCode.dkb08,
+    details: jsonEncode({'day': isoDay(day), 'what': 'payment'}),
+  );
+}
+
 /// What the decision of [request] does to the match that waits for it. [accepted], it counts; else it goes: the credit it
 /// kept, the invoice's payment and what it took of the payment.
 void demoMatchDecided(DemoMoney m, WorkspaceEvent request, {required bool accepted}) {

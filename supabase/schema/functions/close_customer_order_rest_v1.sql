@@ -72,7 +72,7 @@ begin
   if p_total_minor <> (v_dry #>> '{result,total_cents}')::bigint then
     raise exception 'the order changed since it was read' using errcode = 'DKQ02', detail = 'total';
   end if;
-  v_over := (select coalesce(sum(a.counted_minor), 0) from public.customer_order_advances(v_o) a)
+  v_over := public.customer_order_prepaid_minor(v_o)
             - (v_dry #>> '{result,total_cents}')::bigint;
   if v_over > 0 then
     raise exception 'more was paid in advance than the delivered goods cost: pay the difference back first'

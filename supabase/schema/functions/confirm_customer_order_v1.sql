@@ -46,6 +46,10 @@ begin
     raise exception 'the order is not complete' using errcode = 'DKQ06',
       detail = array_to_string(array(select jsonb_array_elements_text(v_dry -> 'missing')), ',');
   end if;
+  if v_o.status = 'confirmed' and public.order_deposits_standing_minor(v_o) > (v_dry #>> '{result,total_cents}')::bigint then
+    raise exception 'more was invoiced in advance than the changed order costs: credit the difference first' using errcode = 'DKQ16',
+      detail = 'advance,' || (public.order_deposits_standing_minor(v_o) - (v_dry #>> '{result,total_cents}')::bigint)::text;
+  end if;
   if v_o.order_type <> 'return' and public.document_delivery_address_missing(v_rev.header, v_rev.lines)
      and public.feature_effective(p_workspace_id, 'goodsDelivery') is true then
     raise exception 'the goods are delivered and the order says no address' using errcode = 'DKQ15',

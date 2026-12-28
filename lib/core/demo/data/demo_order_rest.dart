@@ -68,20 +68,22 @@ OrderRestPreview demoPreviewRest(
 
 /// Closes the rest of [o], of which [delivery] says what left, and answers the number of the revision that holds what
 /// was delivered. [freeze] prices and confirms it. [seen] is the revision and the total the person saw: another total means that
-/// goods left since, and nothing is closed.
+/// goods left since, and nothing is closed. [prepaidMinor] is what was paid or asked in advance, deposits included, as the
+/// space's money counts it; without one the payments of the order count.
 int demoCloseRest(
   DemoOrderRow o,
   OrderDelivery? delivery, {
   required ({int revision, int? totalMinor}) seen,
-  required String reason,
-  required String requestId,
+  required ({String reason, String requestId}) request,
   required void Function(DemoOrderRevision) freeze,
+  int? prepaidMinor,
 }) {
+  final (:reason, :requestId) = request;
   if (reason.isEmpty) throw const OrderRefusal(OrderRefusalKind.incomplete, missing: ['reason']);
   final rest = _restOf(o, delivery, revision: seen.revision, freeze: freeze);
   if (seen.totalMinor != null && seen.totalMinor != rest.totalCents) throw const OrderRefusal(OrderRefusalKind.stale);
   final last = o.revisions.last;
-  final over = o.advances.fold<int>(0, (sum, a) => sum + a.amountMinor) - rest.totalCents;
+  final over = (prepaidMinor ?? o.advances.fold<int>(0, (sum, a) => sum + a.amountMinor)) - rest.totalCents;
   if (over > 0) throw _kept(RestRefusalWords.advance, over);
   last.superseded = true;
   o

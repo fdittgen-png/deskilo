@@ -13,6 +13,8 @@ import '../../../core/data/server_error.dart' show serverErrorCode;
 import '../../../core/failure/app_failure.dart';
 import '../../../core/trace/trace_logger.dart';
 import '../domain/customer_order.dart';
+import 'order_refusals.dart';
+import 'refusal_facts.dart';
 import 'supabase_standalone_invoice_commands.dart' show setDocumentPaymentTermsRpc;
 
 class SupabaseCustomerOrderRepository implements CustomerOrderRepository {
@@ -146,6 +148,7 @@ class SupabaseCustomerOrderRepository implements CustomerOrderRepository {
     required int version,
   }) async => OrderConfirmed.fromJson(
     await _asRefusal(
+      confirming: true,
       () => _client.rpc<Object?>(
         'confirm_customer_order_v1',
         params: {
@@ -255,10 +258,40 @@ class SupabaseCustomerOrderRepository implements CustomerOrderRepository {
                 'p_paid_on': isoDay(input.paidOn),
                 'p_note': input.note,
                 'p_request_id': requestId,
+                // sent only when a deposit invoice was shown, so every other payment stays the call an older server answers
+                'p_deposit_vat_minor': ?input.depositVatMinor,
               },
             ),
           ))!
           as String;
+
+  @override
+  Future<PaymentDeposit> paymentDeposit(
+    String workspaceId,
+    String orderId, {
+    required int amountMinor,
+    required DateTime paidOn,
+  }) async =>
+      PaymentDeposit.fromJson(JsonReader.of(await _asRefusal(
+        () => _client.rpc<Object?>(
+          'order_payment_deposit_v1',
+          params: {
+            'p_workspace_id': workspaceId,
+            'p_order_id': orderId,
+            'p_amount_minor': amountMinor,
+            'p_paid_on': isoDay(paidOn),
+          },
+        ),
+      ), context: 'order_payment_deposit_v1'));
+
+  @override
+  Future<PaymentDeposit> makeDeposit(String workspaceId, String orderId, {required String paymentId}) async =>
+      PaymentDeposit.fromJson(JsonReader.of(await _asRefusal(
+        () => _client.rpc<Object?>(
+          'make_order_deposit_v1',
+          params: {'p_workspace_id': workspaceId, 'p_order_id': orderId, 'p_payment_id': paymentId},
+        ),
+      ), context: 'make_order_deposit_v1'));
 
   @override
   Future<void> discardDraft(String workspaceId, String orderId) async {
@@ -329,13 +362,16 @@ class SupabaseCustomerOrderRepository implements CustomerOrderRepository {
   /// take back; DKQ13 a configured price that moved since the save, with both prices; DKQ14 a discount above the
   /// business's maximum; DKQ15 goods to deliver without an address; DKQ16 a rest that is not closed; DKQ17 a delivery charge where the charges are stopped (the detail names the line and the level); DKC18 payments that would pass the order's total; DKU03 a customer met once without a name or a company, said as
   /// [oneTimePartyFact]. Anything else passes through untouched.
-  Future<T> _asRefusal<T>(Future<T> Function() body) async {
+  /// While [confirming], DKQ16 says that a change goes below the deposits, not that a rest is kept.
+  Future<T> _asRefusal<T>(Future<T> Function() body, {bool confirming = false}) async {
     try {
       return await body();
     } on Object catch (e, st) {
       final failure = appFailureFrom(e);
       TraceLogger.instance.log(TraceLevel.info, 'money', 'an order command or read: $failure', error: e, stackTrace: st);
       if (failure is! Refusal) rethrow;
+      final facts = refusalFacts(failure.details);
+      if (_depositRefusal(failure, facts, confirming: confirming) case final own?) Error.throwWithStackTrace(own, st);
       final kind = switch (failure.code) {
         DkCode.dkq02 => OrderRefusalKind.stale,
         DkCode.dkq08 => OrderRefusalKind.needsReview,
@@ -355,8 +391,22 @@ class SupabaseCustomerOrderRepository implements CustomerOrderRepository {
         _ => null,
       };
       if (kind == null) rethrow;
-      final detail = failure.code == DkCode.dku03 ? oneTimePartyFact : failure.details ?? '';
+      final detail = failure.code == DkCode.dku03 ? oneTimePartyFact : facts?.stringOrNull('field') ?? failure.details ?? '';
       Error.throwWithStackTrace(OrderRefusal(kind, missing: detail.isEmpty ? const [] : detail.split(',')), st);
     }
+  }
+
+  /// What only the deposits of an order are refused for, with the figures the server named; null for any other refusal.
+  static OrderRefusal? _depositRefusal(Refusal failure, JsonReader? facts, {required bool confirming}) {
+    final words = (failure.details ?? '').split(',');
+    return switch (failure.code) {
+      DkCode.dkq23 => unpaidDepositRefusal(facts),
+      DkCode.dkq02 when facts?.raw('vat_minor') != null => const OrderRefusal(OrderRefusalKind.depositVatChanged),
+      DkCode.dkq16 when confirming && words.first == RestRefusalWords.advance => OrderRefusal(
+        OrderRefusalKind.belowDeposits,
+        missing: words.sublist(1),
+      ),
+      _ => null,
+    };
   }
 }

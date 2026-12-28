@@ -53,6 +53,8 @@ class DemoCreditMoves implements CreditMoveRepository {
     if (credit.memberId == toMemberId) {
       throw _refusal('the credit is already on this member');
     }
+    // the deposit invoice made from this payment goes with it
+    await _m.onPaymentBack?.call(creditId);
     final n = _done.length + 1;
     final reversal = credit.copyWith(
       id: 'demo-move-reversal-$n',

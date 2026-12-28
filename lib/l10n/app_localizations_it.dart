@@ -40148,6 +40148,11 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String orderBelowDeposits(String amount) {
+    return 'Il nuovo totale è inferiore di $amount alle fatture di acconto di questo ordine. Ne annulli prima una con una nota di credito, poi confermi la modifica.';
+  }
+
+  @override
   String get orderCancelAction => 'Annulla l\'ordine';
 
   @override
@@ -40249,6 +40254,81 @@ class AppLocalizationsIt extends AppLocalizations {
   String orderDeliveryUnknown(String word) {
     return 'Stato della consegna sconosciuto: $word';
   }
+
+  @override
+  String orderDepositCannotBeMade(String missing) {
+    return 'La fattura di acconto non può ancora essere emessa. Manca: $missing. Il pagamento può essere registrato comunque e la fattura emessa più tardi.';
+  }
+
+  @override
+  String get orderDepositCompleteBusiness => 'Completa i dati dell\'azienda';
+
+  @override
+  String get orderDepositCompleteCustomer => 'Completa il cliente';
+
+  @override
+  String orderDepositLine(String amount, String vat) {
+    return '$amount, di cui $vat di IVA';
+  }
+
+  @override
+  String get orderDepositMake => 'Emetti la fattura di acconto';
+
+  @override
+  String orderDepositMissingFor(String amount, String missing) {
+    return '$amount ricevuti. La fattura di acconto non è ancora emessa perché manca: $missing.';
+  }
+
+  @override
+  String get orderDepositNotMade => 'La fattura di acconto non è stata emessa.';
+
+  @override
+  String orderDepositOpen(String amount) {
+    return '$amount da pagare';
+  }
+
+  @override
+  String get orderDepositPaymentHint =>
+      'Una volta confermato, il pagamento riceve una propria fattura di acconto. La fattura finale la detrae.';
+
+  @override
+  String orderDepositPaymentWaits(String number) {
+    return 'Un pagamento della fattura di acconto $number di questo ordine è in attesa di conferma. Fino ad allora non si registra altro.';
+  }
+
+  @override
+  String orderDepositUnpaidNamed(String number, String amount) {
+    return 'La fattura di acconto $number di questo ordine non è pagata: restano $amount. Il pagamento si registra su quella fattura.';
+  }
+
+  @override
+  String get orderDepositUnread =>
+      'Non è stato possibile leggere se questo pagamento genera una fattura di acconto. Non è ancora registrato nulla.';
+
+  @override
+  String get orderDepositVatChanged =>
+      'L\'IVA della fattura di acconto è cambiata da quando è stata mostrata. Non è ancora registrato nulla: controlli il nuovo importo e registri di nuovo il pagamento.';
+
+  @override
+  String get orderDepositWhenConfirmed =>
+      'La fattura di acconto viene emessa quando il pagamento è confermato.';
+
+  @override
+  String orderDepositWillBeMade(String amount, String vat) {
+    return 'Viene emessa una fattura di acconto di $amount, di cui $vat di IVA.';
+  }
+
+  @override
+  String orderDepositWillBeMadeNoVat(String amount) {
+    return 'Viene emessa una fattura di acconto di $amount, senza IVA.';
+  }
+
+  @override
+  String get orderDepositsStand =>
+      'L\'ordine è annullato, ma queste fatture di acconto restano valide. Se il denaro viene restituito, le annulli con una nota di credito.';
+
+  @override
+  String get orderDepositsTitle => 'Acconti';
 
   @override
   String orderDiscountAboveMost(String percent) {
@@ -40439,6 +40519,13 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String get orderPaymentAlreadySent =>
+      'La risposta al primo pagamento inviato è andata persa, e potrebbe essere già registrato. Ora non è stato registrato altro. Torni all\'ordine e guardi i suoi pagamenti prima di registrarne un altro.';
+
+  @override
+  String get orderPaymentBack => 'Torna all\'ordine';
+
+  @override
   String get orderPaymentMethodFact =>
       'il metodo di pagamento, che è uno dei metodi dell\'elenco';
 
@@ -40458,9 +40545,16 @@ class AppLocalizationsIt extends AppLocalizations {
   String get orderPaymentMethodNone => 'Nessuno';
 
   @override
+  String get orderPaymentNotRecorded => 'Il pagamento non è stato registrato.';
+
+  @override
   String orderPaymentUnpaid(String amount) {
     return 'Non pagata · $amount da pagare';
   }
+
+  @override
+  String get orderPaymentUnreached =>
+      'La risposta non è tornata, quindi non si sa se il pagamento è stato registrato. Prema di nuovo il pulsante senza cambiare nulla: lo stesso pagamento non viene mai registrato due volte. Oppure torni all\'ordine per vedere a che punto è.';
 
   @override
   String get orderPaymentVoid => 'Fattura annullata';
@@ -51117,6 +51211,10 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get refusalOpenStock => 'Aprire il magazzino';
+
+  @override
+  String get refusalOrderDepositUnpaid =>
+      'Una fattura di acconto di questo ordine non è ancora pagata. Registri il pagamento su quella fattura.';
 
   @override
   String get refusalPayableHeld =>

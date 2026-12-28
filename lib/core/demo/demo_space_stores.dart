@@ -99,9 +99,12 @@ class DemoSpaceStores {
     required this.figures,
   });
 
-  /// The money store and the leases write their periods where the space's commitments page lists them.
+  /// The money store and the leases write their periods where the space's commitments page lists them, and the money knows
+  /// which days of the books are closed.
   void _shareContractPeriods() {
-    bank.money.contractPeriods = figures.commitments;
+    bank.money
+      ..contractPeriods = figures.commitments
+      ..booksClosedOn = periods.closedOn;
     figures.contracts.lease.periods = DemoLeasePeriods(figures.commitments, clock: bank.money.clock);
   }
 
