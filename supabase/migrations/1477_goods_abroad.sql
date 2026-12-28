@@ -132,7 +132,7 @@ returns text language sql stable set search_path = public as $fn$
     from (select public.eu_country_code(p_customer) c, public.eu_country_code(p_seller) s,
                  public.eu_country_code(p_from) f, public.eu_country_code(p_to) t) x;
 $fn$;
-revoke execute on function public.goods_abroad_answer(text, text, text, text, text, boolean) from public, anon;
+revoke execute on function public.goods_abroad_answer(text, text, text, text, text, boolean) from public, anon, authenticated;
 
 -- Whose record the invoice reads the customer [p_subject] from: 'billing' and 'identity' are the business's own, 'person' is a
 -- profile, which belongs to its person and is read by other businesses too. The order is the one of standalone_invoice_buyer.
@@ -244,7 +244,7 @@ language sql immutable set search_path = public as $fn$
       from jsonb_array_elements(coalesce(p_answer -> 'lines', '[]'::jsonb)) l
      where l ->> 'answer' <> 'ok' group by 1) x;
 $fn$;
-revoke execute on function public.goods_abroad_missing(jsonb) from public, anon;
+revoke execute on function public.goods_abroad_missing(jsonb) from public, anon, authenticated;
 
 -- The dry run [p_dry] of a document with what the answer for its goods stops, each name once.
 create function public.goods_abroad_joined(p_dry jsonb, p_answer jsonb) returns jsonb
@@ -253,7 +253,7 @@ language sql immutable set search_path = public as $fn$
     select d from jsonb_array_elements_text(p_dry -> 'missing') with ordinality t (d, i) where d <> all (g.m) order by i)))
     from (select public.goods_abroad_missing(p_answer) m) g;
 $fn$;
-revoke execute on function public.goods_abroad_joined(jsonb, jsonb) from public, anon;
+revoke execute on function public.goods_abroad_joined(jsonb, jsonb) from public, anon, authenticated;
 
 -- ── the pages, sending and confirming read it ───────────────────────────────────────────────────────────────────────────
 select pg_temp.patch('public.customer_quote_json(public.customer_quotes)', array[array[

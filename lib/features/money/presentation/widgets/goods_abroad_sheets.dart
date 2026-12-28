@@ -6,7 +6,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/codes/dk_code.dart';
-import '../../../../core/data/app_failure_from.dart';
 import '../../../../core/failure/app_failure.dart';
 import '../../../../core/failure/problem_report.dart';
 import '../../../../core/i18n/country_names.dart';
@@ -47,13 +46,12 @@ Future<bool> showGoodsCountrySheet(BuildContext context, GoodsDocument document,
       onSubmit: () => _send(
         ref,
         l10n,
-        document,
-        () => ref.read(goodsAbroadRepositoryProvider).giveCountry(document, country.text, addressId: addressId),
+        () => ref.read(goodsAbroadCommandsProvider).giveCountry(document, country.text, addressId: addressId),
       ),
       builder: (context, refresh) => [
         Text(addressId == null ? l10n.goodsAbroadAskCustomerCountry : l10n.goodsAbroadAskAddressCountry),
         const FormGap(),
-        CountryField(controller: country, fieldKey: 'goods-abroad-country', list: CountryList.postal),
+        CountryField(controller: country, textKey: const ValueKey('goods-abroad-country'), list: CountryList.postal),
       ],
     ),
   );
@@ -80,9 +78,8 @@ Future<bool> showGoodsHomeVatSheet(
       onSubmit: () => _send(
         ref,
         l10n,
-        document,
         () => ref
-            .read(goodsAbroadRepositoryProvider)
+            .read(goodsAbroadCommandsProvider)
             .sayHomeVat(document, from: from, to: to, sender: sender, reason: reason.text.trim()),
       ),
       builder: (context, refresh) => [
@@ -112,10 +109,9 @@ Future<bool> showGoodsHomeVatSheet(
   );
 }
 
-/// Runs [action] and reads the document again; null when it was taken, else what to tell the person.
-Future<String?> _send(WidgetRef ref, AppLocalizations l10n, GoodsDocument document, Future<void> Function() action) async {
-  final outcome = await runCommand(action, what: 'an answer about goods abroad');
-  switch (outcome) {
+/// Sends an [answer] and reads the documents again; null when it was taken, else what to tell the person.
+Future<String?> _send(WidgetRef ref, AppLocalizations l10n, Future<CommandOutcome<void>> Function() answer) async {
+  switch (await answer()) {
     case CommandDone():
       // a country given to a customer changes the answer of every document of that customer
       await savedTo(ref, const ['customer_quotes', 'customer_orders']);

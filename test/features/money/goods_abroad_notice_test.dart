@@ -14,14 +14,15 @@ import 'package:deskilo/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import '../../helpers/country_lookup.dart';
 import '../../helpers/mock_providers.dart';
 import '../../helpers/pump_app.dart';
 
 const _document = (workspaceId: 'w', subjectId: 's', isOrder: true, id: 'o');
 
-/// Keeps what was sent; refuses once with [refusal].
+/// Keeps what was sent; fails once with [refusal].
 class _Repository implements GoodsAbroadRepository {
-  Refusal? refusal;
+  AppFailure? refusal;
   final sent = <String>[];
 
   void _take(String words) {
@@ -138,6 +139,34 @@ void main() {
     expect(find.textContaining('Ada Roth'), findsOneWidget);
     expect(find.textContaining('Own lorry'), findsOneWidget);
     expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('a connection that breaks keeps the country and the reason, and the next try goes through', (tester) async {
+    final repository = await _pump(tester, _answer('ok'));
+    final page = tester.element(find.byType(GoodsAbroadNotice));
+    final country = showGoodsCountrySheet(page, _document, addressId: 'a1');
+    await tester.pumpAndSettle();
+    final label = await pickInCountryLookup(tester, const ValueKey('goods-abroad-country'), 'Italy', 'IT');
+    repository.refusal = const TransportFailure('offline');
+    await tester.tap(_key('goods-abroad-country-submit'));
+    await tester.pumpAndSettle();
+    expect(countryLookupShown(tester, const ValueKey('goods-abroad-country')), label);
+    await tester.tap(_key('goods-abroad-country-submit'));
+    await tester.pumpAndSettle();
+    expect(await country, isTrue);
+    expect(repository.sent, ['IT a1']);
+
+    final said = showGoodsHomeVatSheet(page, _document, from: 'FR', to: 'DE');
+    await tester.pumpAndSettle();
+    await tester.enterText(find.descendant(of: _key('goods-abroad-reason'), matching: find.byType(EditableText)), 'Fair');
+    repository.refusal = const TransportFailure('offline');
+    await tester.tap(_key('goods-abroad-home-vat-submit'));
+    await tester.pumpAndSettle();
+    expect(find.text('Fair'), findsOneWidget);
+    await tester.tap(_key('goods-abroad-home-vat-submit'));
+    await tester.pumpAndSettle();
+    expect(await said, isTrue);
+    expect(repository.sent.last, 'FR DE null Fair');
   });
 
   for (final locale in AppLocalizations.supportedLocales) {
