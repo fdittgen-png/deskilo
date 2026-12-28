@@ -80,27 +80,33 @@ class ConfigurationLeftList extends StatelessWidget {
     child: Text(text, style: Theme.of(context).textTheme.titleSmall),
   );
 
+  /// The groups of [rows], one per reason with the names.
+  List<Widget> _groups(BuildContext context, Iterable<ConfigurationRefusal> rows) {
+    final l10n = context.l10n;
+    return [
+      for (final MapEntry(key: code, value: named) in ConfigurationRefusal.byReason([...rows]).entries) ...[
+        _title(context, configurationReasonTitle(l10n, code)),
+        for (final row in configurationLeftRows(l10n, named)) _line(context, row.text, route: row.route),
+      ],
+    ];
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final sentences = <String>{for (final r in refused) ?_bothSidesLine(l10n, r, origin)};
-    final byReason = ConfigurationRefusal.byReason([
-      for (final r in refused)
-        if (_bothSidesLine(l10n, r, origin) == null) r,
-    ]);
+    final rows = refused.where((r) => _bothSidesLine(l10n, r, origin) == null);
+    final toDo = rows.where((r) => r.isToDo);
     return Column(
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         for (final s in sentences) _line(context, s),
-        for (final MapEntry(key: code, value: rows) in byReason.entries) ...[
-          _title(context, configurationReasonTitle(l10n, code)),
-          for (final row in configurationLeftRows(l10n, rows)) _line(context, row.text, route: row.route),
-        ],
-        if (needs.isNotEmpty) ...[
-          if (refused.isNotEmpty) _title(context, l10n.configurationStillToDo),
-          for (final s in needs) _line(context, localSlotLabel(l10n, s), route: s.route),
-        ],
+        ..._groups(context, rows.where((r) => !r.isToDo)),
+        // where nothing was refused the notice itself is called so
+        if (needs.isNotEmpty && refused.any((r) => !r.isToDo)) _title(context, l10n.configurationStillToDo),
+        for (final s in needs) _line(context, localSlotLabel(l10n, s), route: s.route),
+        ..._groups(context, toDo),
       ],
     );
   }

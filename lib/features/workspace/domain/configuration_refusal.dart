@@ -78,6 +78,9 @@ class ConfigurationRefusal {
   final String name;
   final String field;
 
+  /// Whether the row arrived and only waits for something said here, such as its price: nothing was refused then.
+  bool get isToDo => code == ConfigurationRefusalCode.price;
+
   /// Whether it says which two currencies or countries differ, which has a sentence of its own.
   bool get statesBothSides => source.isNotEmpty && target.isNotEmpty;
 
