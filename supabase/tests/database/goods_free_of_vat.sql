@@ -228,10 +228,13 @@ $$;
 -- a copy in a document says no usable postal code, and the record it was taken from has one since
 select is((select string_agg((public.document_goods_abroad(pg_temp.u(101), current_setting('c.de')::uuid,
     jsonb_build_object('delivery_mode', 'delivered', 'goods_way', '{"sender": "business"}'::jsonb, 'addresses', jsonb_build_object('delivery',
-      jsonb_build_object('source', x.source, 'address_id', x.id, 'street', 'Hafenweg 4', 'city', 'Berlin', 'country_code', 'DE', 'postal_code', x.code))),
+      jsonb_build_object('source', x.source, 'address_id', x.id, 'street', 'Hafenweg 4', 'city', x.town, 'country_code', 'DE', 'postal_code', x.code))),
     '[{"line_id": "l-1", "supply": "goods"}]', null, null) -> 'needs' ? 'postal_code')::text, ' ' order by x.i)
-    from (values (1, 'saved', current_setting('a.de'), ''), (2, 'saved', current_setting('a.de'), '1011'), (3, 'customer', null, ''), (4, 'saved', pg_temp.u(999)::text, '')) x (i, source, id, code)),
-  'false false false true', 'a postal code that was filled in in the record is read again, and one that is nowhere is still asked for');
+    from (values (1, 'saved', current_setting('a.de'), '', 'Berlin'), (2, 'saved', current_setting('a.de'), '1011', ' BER lin'),
+                 (3, 'customer', null, '', 'Hafen'), (4, 'saved', pg_temp.u(999)::text, '', 'Berlin'), (5, 'saved', current_setting('a.de'), '', ''),
+                 (6, 'saved', current_setting('a.de'), '', 'Hamburg'), (7, 'customer', null, '', 'Hamburg')) x (i, source, id, code, town)),
+  'false false false true false true true',
+  'a postal code that was filled in in the record is read again while the record names the same town; one that is nowhere is still asked for');
 grant execute on all functions in schema pg_temp to authenticated, anon;
 
 select set_config('o.de', pg_temp.order_of('c.de', pg_temp.sent('a.de', null)), false);

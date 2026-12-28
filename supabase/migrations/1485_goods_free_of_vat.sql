@@ -266,6 +266,15 @@ language sql stable security definer set search_path = public as $fn$
 $fn$;
 revoke execute on function public.goods_sale_postal(uuid) from public, anon, authenticated;
 
+-- The postal code [p_postal] of a record whose town is [p_town] today, for the copy [p_copy] of it in a document: only while both name
+-- the same town, without regard to case and blanks, or while the copy names none. Null otherwise, so that it is asked for.
+create function public.goods_copy_postal(p_copy jsonb, p_town text, p_postal text) returns text
+language sql immutable set search_path = public as $fn$
+  select case when c.town = '' or c.town = lower(regexp_replace(coalesce(p_town, ''), '\s', '', 'g')) then p_postal end
+    from (select lower(regexp_replace(coalesce(p_copy ->> 'city', ''), '\s', '', 'g')) town) c;
+$fn$;
+revoke execute on function public.goods_copy_postal(jsonb, text, text) from public, anon, authenticated;
+
 drop function public.document_goods_abroad(uuid, uuid, jsonb, jsonb, uuid, uuid);
 -- The answer for the goods of a document: its state (ok, open, refused), what is missing, each goods line with its way and all
 -- that it lacks, and the records in force; with a delivery term also who sends the goods by it. Null without goods. A null
@@ -279,7 +288,7 @@ declare
   v_sale jsonb;
   v_said jsonb;
   v_lines jsonb;
-  v_customer_postal text;
+  v_customer jsonb;
 begin
   if not exists (select 1 from jsonb_array_elements(case when jsonb_typeof(p_lines) = 'array' then p_lines else '[]'::jsonb end) e
                   where e ->> 'supply' = 'goods') then return null; end if;
@@ -288,7 +297,7 @@ begin
   elsif v_facts ->> 'customer_country' <> v_facts ->> 'seller_country' then
     v_sale := public.goods_sale_facts(p_workspace_id, p_subject, p_header, v_facts ->> 'seller_country', p_sale)
               || jsonb_build_object('from_postal', public.goods_sale_postal(p_workspace_id));
-    v_customer_postal := public.standalone_invoice_buyer(p_workspace_id, p_subject) ->> 'postal_code';
+    v_customer := public.standalone_invoice_buyer(p_workspace_id, p_subject);
   end if;
   v_said := public.goods_home_vat_said(p_quote_id, p_order_id);
   select jsonb_agg(jsonb_build_object('line_id', w.e -> 'line_id', 'no', w.i, 'from', v_facts ->> 'from_country', 'to', w.goes,
@@ -308,13 +317,13 @@ begin
             from jsonb_array_elements(p_lines) with ordinality t (e, i)
             cross join lateral (select public.document_line_destination(p_header, t.e) d) x
            where t.e ->> 'supply' = 'goods') w
-   -- a postal code that was filled in is read again where the copy in the document says none that can be used
+   -- a postal code that was filled in is read again where the copy in the document says none that can be used, in the same town
    cross join lateral (select v_sale || jsonb_build_object('to_postal', case
                                 when w.d is not null and public.goods_place_state(w.goes, w.d ->> 'postal_code', null) <> 'asked' then w.d ->> 'postal_code'
                                 when w.d ->> 'source' = 'saved' then
-                                  (select a.postal_code from public.customer_addresses a
+                                  (select public.goods_copy_postal(w.d, a.city, a.postal_code) from public.customer_addresses a
                                     where a.workspace_id = p_workspace_id and a.id::text = w.d ->> 'address_id' and public.eu_country_code(a.country_code) = w.goes)
-                                when w.goes = v_facts ->> 'customer_country' then v_customer_postal
+                                when w.goes = v_facts ->> 'customer_country' then public.goods_copy_postal(w.d, v_customer ->> 'city', v_customer ->> 'postal_code')
                                 else w.d ->> 'postal_code' end) sale) s
    cross join lateral (select s.sale, public.goods_abroad_answer(v_facts ->> 'customer_country', v_facts ->> 'treatment', v_facts ->> 'seller_country',
                          v_facts ->> 'from_country', w.goes,

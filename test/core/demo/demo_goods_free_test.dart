@@ -40,10 +40,16 @@ class _Bench {
     final all = fixture.workspaces.workspaces;
     final at = all.indexWhere((w) => w.id == _ws);
     all[at] = all[at].copyWith(countryCode: 'FR', postalCode: '34120', vatRegime: 'vat_registered');
-    fixture.stores.home.billingCustomers.seed(_ws, const BillingParty(
+    record();
+  }
+
+  /// Keeps the customer's record with its place in [city] and [postalCode].
+  void record({String city = 'Berlin', String postalCode = '10115'}) {
+    fixture.stores.home.billingCustomers.of(_ws).removeWhere((c) => c.subjectId == _customer);
+    fixture.stores.home.billingCustomers.seed(_ws, BillingParty(
       subjectId: _customer, revision: 1, capacity: 'business',
       draft: BillingPartyDraft(
-        company: 'Kunde GmbH', street: 'Hauptstr. 1', postalCode: '10115', city: 'Berlin', countryCode: 'DE',
+        company: 'Kunde GmbH', street: 'Hauptstr. 1', postalCode: postalCode, city: city, countryCode: 'DE',
         vatId: 'DE100000017',
       ),
     ));
@@ -148,6 +154,18 @@ void main() {
     expect(key('goods-abroad-ask-vat_check'), findsNothing);
     expect(find.text('Without VAT: goods for a business in Germany.'), findsWidgets);
     expect(key('order-invoice-missing'), findsNothing);
+  });
+
+  test('a postal code filled in later counts for the copy in an order only while the record names the same town', () async {
+    final bench = _Bench()..record(city: 'Berlin', postalCode: '');
+    final saved = await bench.order();
+    Future<bool> asked() async => (await bench.orders.orderById(_ws, saved.orderId)).draft!.goodsAbroad!.lines.single.missing
+        .contains(GoodsAbroadAnswer.postalCode);
+    expect(await asked(), isTrue);
+    bench.record(city: ' BER lin', postalCode: '10115');
+    expect(await asked(), isFalse);
+    bench.record(city: 'Hamburg', postalCode: '20095');
+    expect(await asked(), isTrue);
   });
 
   test('what was said on a quote about the sender holds for its order, and the quote counts no VAT', () async {

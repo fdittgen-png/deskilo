@@ -124,13 +124,18 @@ class DemoGoodsAbroad implements GoodsAbroadRepository {
   }
 
   /// The postal code of the place in [to] goods go to: that of the copied [address], or where that one says nothing usable the
-  /// one its record says today; without an address the customer's own, where the customer is in that country.
+  /// one its record says today while it names the same town; without an address the customer's own, where the customer is in
+  /// that country.
   String _postalOf(String workspaceId, String subjectId, HandoverAddress? address, String to, String customer) {
-    final copied = address?.draft.postalCode ?? '';
+    final copied = address?.draft.postalCode ?? '', town = address?.draft.city ?? '';
     if (address != null && !postalCodeAsked(demoTaxReference(), to, copied)) return copied;
-    if (address?.addressId case final id?) return customers!().addresses.postalCodeOf(workspaceId, id);
+    if (address?.addressId case final id?) {
+      final record = customers!().addresses.placeOf(workspaceId, id);
+      return postalCodeForCopy(copied: town, town: record.town, postal: record.postal) ?? copied;
+    }
     if (to != customer) return copied;
-    return customers!().of(workspaceId).where((p) => p.subjectId == subjectId).firstOrNull?.draft.postalCode ?? copied;
+    final own = customers!().of(workspaceId).where((p) => p.subjectId == subjectId).firstOrNull?.draft;
+    return own == null ? copied : postalCodeForCopy(copied: town, town: own.city, postal: own.postalCode) ?? copied;
   }
 
   /// The [frozen] invoice line made from [line], one of the typed [all], with why its goods have no VAT by the [answer]: the twin

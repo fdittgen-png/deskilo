@@ -2,7 +2,9 @@
 //
 // What the server answers for the goods of a document that cross a border, as a page reads it, and the same answer for a
 // document being written. The rule itself stands in goods_abroad_answer.dart.
+import 'package:deskilo_invoice_model/deskilo_invoice_model.dart' show euCountryCode;
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
+import 'package:deskilo_tax_reference/deskilo_tax_reference.dart' show TaxReferenceSet;
 
 import 'delivery_term.dart';
 import 'goods_abroad_answer.dart';
@@ -217,6 +219,19 @@ class GoodsAbroadFacts {
   /// about.
   GoodsAbroad ofFreeInvoice() =>
       _answer([(to: sellerCountry, addressId: null)], from: sellerCountry, said: const [], codeOf: (code) => code);
+
+  /// Whether an order for this customer can invoice goods sent to the customer's country, by the rules [taxes] and the VAT
+  /// [regime] of the business: what is still missing the order says itself.
+  bool orderCan(TaxReferenceSet taxes, String regime) =>
+      goodsAbroadAnswer(
+        customer: customerCountry,
+        treatment: treatment,
+        seller: sellerCountry,
+        way: (from: fromCountry, to: customerCountry, said: false),
+        codeOf: (code) => euCountryCode(code, reference: taxes),
+        abroad: (taxes: taxes, regime: regime, sale: null),
+      ) ==
+      GoodsAbroadAnswer.afterSaving;
 
   /// What can be said of the goods of a quote or an order as its form stands: each line goes where [going] says, and [said]
   /// is what was said about the home VAT of the document so far. [codeOf] gives the one code of a country that has two. A

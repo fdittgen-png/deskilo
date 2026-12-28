@@ -55,6 +55,20 @@ final goodsFormReadsProvider = FutureProvider.autoDispose
       retry: (_, _) => null,
     );
 
+/// Whether an order can invoice goods for a customer abroad where an invoice written free cannot: only a business that charges
+/// VAT, in a country whose rule is known.
+final goodsOrderCanProvider = FutureProvider.autoDispose.family<bool, CustomerKey>(
+  name: 'goodsOrderCanProvider',
+  (ref, customer) async {
+    final (reference, business, read) = (
+      ref.watch(businessTaxesProvider.future), vatRegimeOfBusiness(ref), ref.watch(goodsAbroadFactsProvider(customer).future), //
+    );
+    final (taxes, regime, facts) = (await reference, await business, await read);
+    return taxes != null && facts != null && facts.orderCan(taxes, regime);
+  },
+  retry: (_, _) => null,
+);
+
 /// Who said that the home VAT is right for the goods of an invoice.
 final invoiceHomeVatProvider = FutureProvider.autoDispose
     .family<List<GoodsHomeVatSaid>, ({String workspaceId, String invoiceId})>(

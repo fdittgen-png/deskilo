@@ -14,6 +14,7 @@ import 'package:deskilo/features/money/presentation/screens/customer_order_edito
 import 'package:deskilo/features/money/presentation/screens/customer_order_screen.dart';
 import 'package:deskilo/features/money/presentation/screens/customer_quote_editor_screen.dart';
 import 'package:deskilo/features/money/presentation/screens/customer_quote_screen.dart';
+import 'package:deskilo/features/money/presentation/standalone/free_invoice_goods_notice.dart';
 import 'package:deskilo/features/money/presentation/widgets/goods_abroad_notice.dart';
 import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
 import 'package:flutter/material.dart';
@@ -35,10 +36,10 @@ Finder _key(String key) => find.byKey(ValueKey(key));
 
 /// The Demo with a business in Germany as a customer, whose VAT number is [vatId].
 class _Bench {
-  _Bench({String vatId = 'DE100000017', String capacity = 'business'}) {
+  _Bench({String vatId = 'DE100000017', String capacity = 'business', String seller = 'FR', String regime = 'vat_registered'}) {
     final at = fixture.workspaces.workspaces.indexWhere((w) => w.id == _ws);
     fixture.workspaces.workspaces[at] = fixture.workspaces.workspaces[at].copyWith(
-      countryCode: 'FR', postalCode: '34120', vatRegime: 'vat_registered',
+      countryCode: seller, postalCode: '34120', vatRegime: regime,
     );
     fixture.stores.home.billingCustomers.seed(_ws, BillingParty(
       subjectId: _customer, revision: 1, capacity: capacity,
@@ -139,16 +140,16 @@ void main() {
     }
   });
 
-  testWidgets('a free invoice says that an order can sell goods abroad without VAT', (tester) async {
-    await _Bench().open(tester, Scaffold(
-      body: GoodsAbroadNotice(
-        document: (workspaceId: _ws, subjectId: _customer, isOrder: false, id: ''),
-        answer: _answer('customer_abroad'), byHand: true,
-      ),
-    ));
-    expect(_key('goods-abroad-order-can'), findsOneWidget);
-    expect(find.textContaining('Without VAT:'), findsNothing);
-  });
+  for (final (seller, regime, can) in [('FR', 'vat_registered', true), ('ES', 'vat_registered', false), ('FR', 'not_subject', false)]) {
+    testWidgets('a free invoice of a $regime business in $seller ${can ? 'names' : 'does not name'} the order', (tester) async {
+      await _Bench(seller: seller, regime: regime).open(tester, Scaffold(
+        body: FreeInvoiceGoodsNotice(workspaceId: _ws, subjectId: _customer, onAnswered: () {}),
+      ));
+      expect(_key('goods-abroad-title'), findsOneWidget);
+      expect(_key('goods-abroad-order-can'), can ? findsOneWidget : findsNothing);
+      expect(find.textContaining('Without VAT:'), findsNothing);
+    });
+  }
 
   testWidgets('each way leads to the place of its fact and back', (tester) async {
     final bench = _Bench();

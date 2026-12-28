@@ -39,10 +39,10 @@ String goodsHomeVatSaidText(BuildContext context, GoodsHomeVatSaid said) {
 
 /// The notice of one document; nothing while every line is at home and nobody said anything.
 class GoodsAbroadNotice extends ConsumerWidget {
-  const GoodsAbroadNotice({super.key, required this.document, required this.answer, this.onAnswered, this.inForm = false, this.byHand = false});
+  const GoodsAbroadNotice({super.key, required this.document, required this.answer, this.onAnswered, this.inForm = false, this.orderCan = false});
 
-  /// Whether this is an invoice written free, which knows no way of its goods: an order can invoice what it cannot.
-  final bool byHand;
+  /// Whether this is an invoice written free, which knows no way of its goods, and an order can invoice what it cannot.
+  final bool orderCan;
 
   final GoodsDocument document;
 
@@ -99,7 +99,7 @@ class GoodsAbroadNotice extends ConsumerWidget {
           if (a.has(GoodsAbroadAnswer.afterSaving) && !later)
             Text(l10n.goodsAbroadWhenSaved, key: const ValueKey('goods-abroad-when-saved')),
           GoodsAbroadSteps(document: document, answer: a, inForm: inForm, onAnswered: onAnswered),
-          if (byHand && a.has(GoodsAbroadAnswer.customerAbroad))
+          if (orderCan && a.has(GoodsAbroadAnswer.customerAbroad))
             Text(l10n.goodsAbroadOrderCan, key: const ValueKey('goods-abroad-order-can')),
           if (a.has(GoodsAbroadAnswer.customerCountry)) ..._customerCountry(context, a, mayIssue: mayIssue),
           for (final id in a.addressesOpen) ..._addressCountry(context, a, id, mayIssue: mayIssue),

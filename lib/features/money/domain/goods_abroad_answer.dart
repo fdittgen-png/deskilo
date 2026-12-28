@@ -175,6 +175,14 @@ _Place _placeState(TaxReferenceSet taxes, String country, String postal, String?
 bool postalCodeAsked(TaxReferenceSet taxes, String country, String postal) =>
     _placeState(taxes, country, postal, null) == _Place.asked;
 
+/// The postal code [postal] of a record whose town is [town] today, for the copy of it in a document that names the town [copied]:
+/// only while both name the same one, without regard to case and blanks, or while the copy names none. The twin of
+/// goods_copy_postal; null where the code has to be asked for.
+String? postalCodeForCopy({required String copied, required String town, required String postal}) {
+  String bare(String s) => s.replaceAll(RegExp(r'\s'), '').toLowerCase();
+  return bare(copied).isEmpty || bare(copied) == bare(town) ? postal : null;
+}
+
 /// What keeps goods for a customer in [customer], sold from [seller], from being invoiced without VAT on the way [from] to
 /// [to]: every fact that is missing, or the one reason why it is refused. Empty when they are free. The twin of the server's
 /// goods_free_missing, which asks in the same order.
