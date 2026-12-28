@@ -31,7 +31,8 @@ begin
   -- an address without a country is in the business's, as on the invoice
   v_own := v_own || jsonb_build_object(
     'recipient', coalesce(public.standalone_invoice_buyer(p_workspace_id, p_subject) ->> 'name', ''),
-    'country_code', coalesce(nullif(v_own ->> 'country_code', ''), v_country));
+    'country_code', coalesce(nullif(v_own ->> 'country_code', ''), v_country))
+    || case when v_own ->> 'country_code' = '' then '{"country_assumed": true}'::jsonb else '{}'::jsonb end;
   if v_choice ->> 'source' = 'saved' then
     select * into v_row from public.customer_addresses a
      where a.id = (v_choice ->> 'address_id')::uuid and a.workspace_id = p_workspace_id and a.member_id = p_subject
@@ -52,6 +53,7 @@ begin
                 'recipient', coalesce(nullif(v_row.recipient, ''), v_own ->> 'recipient'), 'street', v_row.street,
                 'postal_code', v_row.postal_code, 'city', v_row.city, 'subdivision', v_row.subdivision,
                 'country_code', coalesce(nullif(v_row.country_code, ''), v_country), 'phone', v_row.phone, 'note', v_row.note)
+                || case when v_row.country_code = '' then '{"country_assumed": true}'::jsonb else '{}'::jsonb end
     end));
 end;
 $function$

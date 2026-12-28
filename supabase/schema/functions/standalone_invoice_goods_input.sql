@@ -26,7 +26,7 @@ begin
     return jsonb_build_object('input', null, 'missing', jsonb_build_array(v_pre || 'item'));
   end if;
   -- an intra-community supply of goods or an export has its own rules: not read as a domestic sale
-  if upper(btrim(coalesce(p_seller_country, ''))) <> upper(btrim(coalesce(p_buyer_country, '')))
+  if public.eu_country_code(p_seller_country) <> public.eu_country_code(p_buyer_country)
      or coalesce(p_treatment, 'auto') not in ('auto', 'domestic') then
     v_missing := v_missing || (v_pre || 'goods_cross_border');
   end if;

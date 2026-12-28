@@ -7,6 +7,7 @@ import 'package:deskilo/core/vat/tax_reference_active.dart';
 import 'package:deskilo/features/money/domain/accounting_format.dart';
 import 'package:deskilo/features/money/presentation/accounting_export_till_sales.dart';
 import 'package:deskilo/features/money/presentation/widgets/accounting_export_sheet.dart';
+import 'package:deskilo/features/money/providers/fr_report_providers.dart';
 import 'package:deskilo/features/money/providers/money_workspace_seam.dart';
 import 'package:deskilo/features/money/providers/till_sales_left_out_providers.dart';
 import 'package:deskilo/l10n/app_localizations.dart';
@@ -55,10 +56,12 @@ void main() {
         ..devicePixelRatio = 1;
       addTearDown(tester.view.reset);
       final till = _Till();
+      final chosen = <DateTime>[];
       final invoices = [_invoice(DateTime.utc(2026, 2, 3)), _invoice(DateTime.utc(2026, 5, 20))];
       await tester.pumpWidget(
         ProviderScope(
           overrides: [
+            frReportMonthsProvider.overrideWith((ref, _) async => (months: [DateTime(2026, 5), DateTime(2026, 2)])),
             tillSalesLeftOutReaderProvider.overrideWithValue(till),
             enabledFeatureKeysProvider.overrideWithValue(const {}),
             myPermissionsProvider.overrideWithValue(const {}),
@@ -74,7 +77,7 @@ void main() {
                   formats: formatsFor('FR', reference: ActiveTaxReference.current),
                   tillSales: (
                     files: ExportTillSales(workspaceId: 'w', year: 2026, invoices: invoices),
-                    salesReport: SalesReportTillSales(workspaceId: 'w', invoices: invoices),
+                    salesReport: SalesReportMonth(workspaceId: 'w', invoices: invoices, onMonth: chosen.add),
                   ),
                 ),
                 child: const Text('open'),
@@ -94,6 +97,18 @@ void main() {
         (workspaceId: 'w', from: DateTime(2026), to: DateTime(2026, 12, 31), issuerSiteId: null),
         (workspaceId: 'w', from: DateTime(2026, 5), to: DateTime(2026, 5, 31), issuerSiteId: null),
       });
+
+      // the line follows the month that is chosen
+      await tester.tap(find.byKey(const ValueKey('sales-report-month')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const ValueKey('sales-report-month-2026-02')).last);
+      await tester.pumpAndSettle();
+      expect(chosen, [DateTime(2026, 2)]);
+      expect(till.asked, contains((workspaceId: 'w', from: DateTime(2026, 2), to: DateTime(2026, 2, 28), issuerSiteId: null)));
+      expect(
+        find.descendant(of: find.byType(AccountingFormatTile), matching: find.textContaining('40 sales at the till')),
+        findsOneWidget,
+      );
     });
   }
 }

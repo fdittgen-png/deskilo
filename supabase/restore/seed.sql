@@ -148,6 +148,8 @@ begin
   perform public.link_purchase_to_order_v1(ws_a, bill, ord);
 
   -- The second movement: two bottles leave on a customer's order.
+  -- goods are sold only to a customer whose country is said
+  update public.profiles set country_code = 'FR' where id = u_a;
   customer_order := public.save_customer_order_draft_v1(ws_a, null, null, m_a, null, null, '', '',
     jsonb_build_array(jsonb_build_object('description', 'Water', 'quantity', '2', 'unit_price', '1.50', 'basis', 'gross',
       'supply', 'goods', 'item_id', item, 'base_quantity', '1',

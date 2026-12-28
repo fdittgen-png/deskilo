@@ -186,6 +186,8 @@ enum ReportPlaceholder {
   depositInvoice('deposit_invoice', ReportFieldGroup.document, fill: ReportPlaceholderFill.flag),
   // yes on an invoice that takes a deposit invoice off
   finalInvoice('final_invoice', ReportFieldGroup.document, fill: ReportPlaceholderFill.flag),
+  // the delivery term of a quote, an order and their invoice: the code and the place as entered, such as DAP Lyon
+  deliveryTerm('delivery_term', ReportFieldGroup.document),
   // a member's own prices in three groups, each row a `label`, an `amount` and, for a price paid on use, a `when`
   documentTitle('document_title', ReportFieldGroup.document),
   termsFrom('terms_from', ReportFieldGroup.document),

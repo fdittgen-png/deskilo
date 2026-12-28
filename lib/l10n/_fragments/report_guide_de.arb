@@ -185,6 +185,10 @@
   "@reportFieldMeaningVatTotal": {
     "description": "#966 report guide: meaning of vat_total"
   },
+  "reportFieldMeaningDeliveryTerm": "Die Lieferbedingung, Code und Ort wie eingegeben, zum Beispiel DAP Lyon",
+  "@reportFieldMeaningDeliveryTerm": {
+    "description": "report guide: meaning of delivery_term"
+  },
   "reportFieldMeaningFinalInvoice": "Wahr auf einer Rechnung, die eine Anzahlungsrechnung abzieht",
   "@reportFieldMeaningFinalInvoice": {
     "description": "report guide: meaning of final_invoice"

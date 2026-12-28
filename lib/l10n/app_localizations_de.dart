@@ -25064,6 +25064,145 @@ class AppLocalizationsDe extends AppLocalizations {
   String get gobdProcedureVersionHeading => 'Softwarestand';
 
   @override
+  String get goodsAbroadAddressGone =>
+      'Die gewählte Lieferadresse gehört nicht zu diesem Kunden. Wählen Sie eine andere.';
+
+  @override
+  String get goodsAbroadAfterSaving =>
+      'Die Bestätigung wird nach dem Speichern abgefragt.';
+
+  @override
+  String get goodsAbroadAskAddressCountry =>
+      'Bei der Lieferadresse fehlt das Land.';
+
+  @override
+  String get goodsAbroadAskCustomerCountry =>
+      'Beim Kunden fehlt das Land. Davon hängt die Umsatzsteuer der Ware ab.';
+
+  @override
+  String goodsAbroadAskHomeVat(String from, String to) {
+    return 'Die Ware geht von $from nach $to. Jemand muss sagen, dass die inländische Umsatzsteuer richtig ist.';
+  }
+
+  @override
+  String goodsAbroadConfirming(String from, String to) {
+    return 'Sie bestätigen, dass für diese Ware die Umsatzsteuer Ihres Landes richtig ist, obwohl sie von $from nach $to geht. Ihr Name und der Tag werden festgehalten.';
+  }
+
+  @override
+  String get goodsAbroadCustomerAbroad =>
+      'Der Kunde ist in einem anderen Land oder wird nicht wie ein inländischer besteuert. DesKilo stellt Waren vorerst nur Kunden im Inland in Rechnung.';
+
+  @override
+  String get goodsAbroadFactCustomerCountry => 'das Land des Kunden';
+
+  @override
+  String get goodsAbroadFactDeliveryCountry => 'das Land der Lieferadresse';
+
+  @override
+  String get goodsAbroadFactHomeVat =>
+      'die Ware geht in ein anderes Land oder kommt von dort, und noch niemand hat die inländische Umsatzsteuer bestätigt';
+
+  @override
+  String get goodsAbroadGiveCountry => 'Land ergänzen';
+
+  @override
+  String get goodsAbroadManagerAdds =>
+      'Wer Kunden verwalten darf, kann das Land ergänzen.';
+
+  @override
+  String get goodsAbroadPersonAdds =>
+      'Diese Person verwaltet ihre Daten selbst und ergänzt das Land in ihrem Profil.';
+
+  @override
+  String get goodsAbroadProblemCountry => 'Wählen Sie ein Land aus der Liste.';
+
+  @override
+  String get goodsAbroadProblemKept =>
+      'Was bestätigt wurde, bleibt, wie es ist. Bestätigen Sie erneut, wenn jetzt etwas anderes gilt.';
+
+  @override
+  String get goodsAbroadProblemOther =>
+      'Es wurde nichts gespeichert. Bitte versuchen Sie es erneut.';
+
+  @override
+  String get goodsAbroadProblemReason =>
+      'Geben Sie einen Grund mit 3 bis 500 Zeichen an.';
+
+  @override
+  String get goodsAbroadProblemRight =>
+      'Sie dürfen das nicht. Wenden Sie sich an jemanden, der Kunden und Rechnungen verwaltet.';
+
+  @override
+  String get goodsAbroadProblemSender => 'Wählen Sie, wer die Ware versendet.';
+
+  @override
+  String get goodsAbroadProblemWay =>
+      'Die Ware dieses Dokuments nimmt diesen Weg nicht mehr. Schließen Sie das Fenster und sehen Sie sich das Dokument erneut an.';
+
+  @override
+  String get goodsAbroadReasonField =>
+      'Warum die inländische Umsatzsteuer richtig ist';
+
+  @override
+  String goodsAbroadSaid(
+    String from,
+    String to,
+    String name,
+    String day,
+    String sender,
+    String reason,
+  ) {
+    return 'Inländische Umsatzsteuer von $from nach $to bestätigt von $name am $day. $sender. $reason';
+  }
+
+  @override
+  String get goodsAbroadSayHomeVat => 'Inländische Umsatzsteuer bestätigen';
+
+  @override
+  String get goodsAbroadSenderBusiness => 'Wir versenden sie selbst';
+
+  @override
+  String get goodsAbroadSenderCarrierBusiness =>
+      'Ein Spediteur, den wir beauftragt haben';
+
+  @override
+  String get goodsAbroadSenderCarrierCustomer =>
+      'Ein Spediteur, den der Kunde beauftragt hat';
+
+  @override
+  String get goodsAbroadSenderCustomer => 'Der Kunde bringt sie selbst dorthin';
+
+  @override
+  String get goodsAbroadSenderField => 'Wer versendet die Ware';
+
+  @override
+  String goodsAbroadSenderFromTerm(String term) {
+    return 'Aus der Lieferbedingung $term. Wählen Sie jemand anderen, wenn die Ware anders verschickt wird.';
+  }
+
+  @override
+  String goodsAbroadSenderTermOpen(String term) {
+    return 'Nach der Lieferbedingung $term verschickt der Betrieb die Ware, selbst oder mit einem Spediteur, den er beauftragt. Wählen Sie, was zutrifft.';
+  }
+
+  @override
+  String get goodsAbroadTitleOk =>
+      'Diese Ware kann in Rechnung gestellt werden';
+
+  @override
+  String get goodsAbroadTitleOpen =>
+      'Es fehlt noch etwas, bevor diese Ware in Rechnung gestellt werden kann';
+
+  @override
+  String get goodsAbroadTitleRefused =>
+      'Diese Ware kann noch nicht in Rechnung gestellt werden';
+
+  @override
+  String get goodsAbroadUnread =>
+      'DesKilo konnte nicht prüfen, ob diese Ware in Rechnung gestellt werden kann.';
+
+  @override
   String get goodsDeliverAction => 'Liefern';
 
   @override
@@ -26379,8 +26518,74 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String get handoverTaxPlaceWarning =>
-      'Die Ware geht in ein anderes Land als das des Kunden. Die MwSt. bleibt die des Kunden: Bitte prüfen, ob sie stimmt.';
+  String get handoverTermCfr =>
+      'Wir bezahlen das Schiff bis zum Hafen; das Risiko trägt der Kunde, sobald die Ware an Bord ist.';
+
+  @override
+  String get handoverTermCif =>
+      'Wir bezahlen Schiff und Versicherung bis zum Hafen; das Risiko trägt der Kunde, sobald die Ware an Bord ist.';
+
+  @override
+  String get handoverTermCip =>
+      'Wir bezahlen Transport und Versicherung bis zum Ort; das Risiko trägt der Kunde, sobald der Spediteur die Ware hat.';
+
+  @override
+  String get handoverTermCodeRefused =>
+      'Diese Lieferbedingung wurde nicht angenommen. Wählen Sie eine andere oder Keine.';
+
+  @override
+  String get handoverTermCpt =>
+      'Wir bezahlen den Transport bis zum Ort; das Risiko trägt der Kunde, sobald der Spediteur die Ware hat.';
+
+  @override
+  String get handoverTermDap =>
+      'Wir bringen die Ware bis zum Ort; der Kunde lädt sie ab.';
+
+  @override
+  String get handoverTermDdp =>
+      'Wir bringen die Ware bis zum Ort und bezahlen die Einfuhrabgaben; der Kunde lädt sie ab.';
+
+  @override
+  String get handoverTermDpu =>
+      'Wir bringen die Ware bis zum Ort und laden sie ab.';
+
+  @override
+  String get handoverTermExw =>
+      'Der Kunde holt die Ware am Ort ab und bringt sie von dort selbst weiter.';
+
+  @override
+  String get handoverTermFas =>
+      'Wir bringen die Ware an den Kai des Hafens, neben das Schiff, das der Kunde beauftragt hat.';
+
+  @override
+  String get handoverTermFca =>
+      'Wir übergeben die Ware am Ort dem Spediteur, den der Kunde beauftragt hat.';
+
+  @override
+  String get handoverTermField => 'Lieferbedingung';
+
+  @override
+  String get handoverTermFob =>
+      'Wir laden die Ware im Hafen auf das Schiff, das der Kunde beauftragt hat.';
+
+  @override
+  String get handoverTermHint =>
+      'Sagt, wer die Ware wie weit bringt. Sie wird gedruckt und entscheidet über keine Umsatzsteuer.';
+
+  @override
+  String handoverTermLine(String term) {
+    return 'Lieferbedingung: $term';
+  }
+
+  @override
+  String get handoverTermNone => 'Keine';
+
+  @override
+  String get handoverTermPlaceField => 'Ort der Lieferbedingung';
+
+  @override
+  String get handoverTermPlaceMissing =>
+      'Geben Sie den Ort der Lieferbedingung ein, zum Beispiel Lyon, in einer Zeile mit höchstens 80 Zeichen.';
 
   @override
   String heldClassesNoEngagement(String teacher) {
@@ -50599,11 +50804,11 @@ class AppLocalizationsDe extends AppLocalizations {
       'Dieser Eintrag ist in einem anderen aufgegangen';
 
   @override
-  String get recordedPaymentsColMatched => 'Zugeordnet am';
+  String get recordedPaymentsColMatched => 'Zählt ab';
 
   @override
   String get recordedPaymentsEmpty =>
-      'In diesem Zeitraum wurde keine Zahlung einer Rechnung zugeordnet.';
+      'In diesem Zeitraum zählt keine Zahlung auf eine Rechnung.';
 
   @override
   String get recordedPaymentsMore => 'Weitere Zahlungen anzeigen';
@@ -51189,7 +51394,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get refusalBankMatchClosedPeriod =>
-      'Diese Zahlung liegt in einem abgeschlossenen Buchungszeitraum; ihre Zuordnung kann nicht rückgängig gemacht werden. Nichts wurde geändert.';
+      'Diese Zahlung liegt in einem abgeschlossenen Buchungszeitraum; ihre Zuordnung kann nicht rückgängig gemacht werden. Nichts wurde geändert. Öffnen Sie die Periode mit einem Grund wieder, machen Sie die Zuordnung rückgängig und schließen Sie die Periode erneut ab.';
 
   @override
   String get refusalBankMatchSeveralPayments =>
@@ -53682,6 +53887,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'Der Hinweis der Erklärung: vor der Abgabe prüfen';
 
   @override
+  String get reportFieldMeaningDeliveryTerm =>
+      'Die Lieferbedingung, Code und Ort wie eingegeben, zum Beispiel DAP Lyon';
+
+  @override
   String get reportFieldMeaningDepositInvoice =>
       'Wahr auf einer Anzahlungsrechnung';
 
@@ -55943,6 +56152,17 @@ class AppLocalizationsDe extends AppLocalizations {
   String salesNextStepByOthers(String step) {
     return 'Nächster Schritt: „$step“. Das kann, wer Rechnungen ausstellen darf.';
   }
+
+  @override
+  String get salesReportMonth => 'Monat des Berichts';
+
+  @override
+  String get salesReportMonthHelp =>
+      'Die Monate mit einem Verkauf oder einer Zahlung, die zu melden sind. Der letzte ist ausgewählt.';
+
+  @override
+  String get salesReportMonthsReading =>
+      'Die Monate, die zu melden sind, werden gesucht …';
 
   @override
   String salesRevisionInDraft(String revision) {

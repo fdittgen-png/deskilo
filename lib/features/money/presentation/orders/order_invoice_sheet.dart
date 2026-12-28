@@ -16,6 +16,7 @@ import '../../domain/previewed_document.dart';
 import '../../providers/customer_order_providers.dart';
 import '../../providers/goods_delivery_providers.dart';
 import '../standalone/invoice_from_document_sheet.dart';
+import '../standalone/invoiced_goods.dart';
 import 'order_text.dart';
 
 /// The invoicing sheet of a confirmed order.
@@ -39,6 +40,7 @@ abstract final class OrderInvoicing {
       InvoiceFromDocument(
         keys: 'order-invoice',
         documentId: order.id,
+        goods: goodsOfOrder(workspaceId: workspaceId, orderId: order.id, subjectId: order.subjectId),
         terms: (workspaceId: workspaceId, profileId: order.current?.paymentTermProfileId, memberId: order.subjectId),
         words: (l10n) => InvoiceFromDocumentWords(
           title: orderStepLabel(l10n, order, SalesStep.invoice, deliveriesOn: deliveriesOn),

@@ -3,7 +3,7 @@
   "@recordedPaymentsTitle": {
     "description": "Screen title: the payments behind the collected figure"
   },
-  "recordedPaymentsEmpty": "No payments were matched to an invoice in this period.",
+  "recordedPaymentsEmpty": "No payment on an invoice counts in this period.",
   "@recordedPaymentsEmpty": {
     "description": "Empty state of the payments list"
   },

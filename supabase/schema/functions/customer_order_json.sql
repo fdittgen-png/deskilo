@@ -36,6 +36,9 @@ AS $function$
         'header', r.header,
         -- the goods go to another country than the customer's, while the VAT stays the customer's
         'tax_place_warning', public.document_tax_place_warning(r.header, r.lines),
+        -- what can be invoiced of its goods and what is missing; a return is never invoiced
+        'goods_abroad', case when r.superseded_at is null and o.order_type <> 'return' then
+          public.document_goods_abroad(o.workspace_id, o.subject_member_id, r.header, r.lines, null, o.id) end,
         'currency', public.customer_order_revision_currency(r),
         'lines', case when r.status = 'confirmed' then r.frozen -> 'lines' else r.lines end,
         -- each line's number by its identity (a confirmed revision's lines are the frozen ones, which carry none)

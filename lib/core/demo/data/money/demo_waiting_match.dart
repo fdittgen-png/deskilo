@@ -12,6 +12,7 @@ import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
 import '../../../codes/dk_code.dart';
 import '../demo_money.dart';
+import 'demo_payment_day.dart';
 
 /// The payments matched to invoice [invoiceId]: its one match, and a row for each payment where rows are kept.
 Iterable<InvoiceMatch> _matchesOf(DemoMoney m, String invoiceId) => [
@@ -146,25 +147,30 @@ void demoMatchDecided(DemoMoney m, WorkspaceEvent request, {required bool accept
   if (part.paymentLedgerId case final payment?) m.onPartNotApproved?.call(payment, request.id);
 }
 
-/// Makes the waiting [part] count: as the invoice's match, or added to the one that stands.
-void _stands(DemoMoney m, InvoiceMatch part) {
-  final id = part.invoiceId;
+/// Makes the [waiting] part count from the day the money came: as the invoice's match, or added to the one that stands.
+void _stands(DemoMoney m, InvoiceMatch waiting) {
+  final id = waiting.invoiceId;
+  final invoice = m.invoices.where((i) => i.id == id).firstOrNull;
+  final payment = m.ledger.where((e) => e.id == waiting.paymentLedgerId).firstOrNull;
+  final part = invoice == null || payment == null
+      ? waiting
+      : waiting.copyWith(matchedAt: demoPaymentDay(m, invoice, payment));
   final standing = m.invoiceMatchesStore[id];
   final confirmed = MatchStatus.confirmed.wire;
   if (m.invoiceMatchPaymentsStore[id] case final rows?) {
     m.invoiceMatchPaymentsStore[id] = [
       for (final p in rows)
-        if (p.eventId == part.eventId) p.copyWith(status: confirmed) else p,
+        if (p.eventId == part.eventId) p.copyWith(status: confirmed, matchedAt: part.matchedAt) else p,
     ];
   }
   m.invoiceMatchesStore[id] = standing == null || standing.eventId == part.eventId
-      ? (standing ?? part).copyWith(status: confirmed)
+      ? (standing ?? part).copyWith(status: confirmed, matchedAt: part.matchedAt)
       : standing.copyWith(
           paidCents: standing.paidCents + part.paidCents,
           resolution: part.resolution,
           note: part.note.isEmpty ? standing.note : part.note,
           paymentLedgerId: part.paymentLedgerId,
-          matchedAt: part.matchedAt,
+          matchedAt: demoLastPaymentDay(standing.matchedAt, part.matchedAt),
           byName: part.byName,
         );
 }

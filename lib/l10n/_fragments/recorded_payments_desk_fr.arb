@@ -1,6 +1,6 @@
 {
   "@@locale": "fr",
-  "recordedPaymentsColMatched": "Rapproché le",
+  "recordedPaymentsColMatched": "Compte à partir du",
   "statementDeskColLine": "Ligne",
   "usageColBilled": "Facturé",
   "moneyReportsForMonth": "Rapports de {month}",

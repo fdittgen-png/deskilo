@@ -48,7 +48,9 @@ import '../standalone/line_pricing.dart';
 import '../standalone/line_wanted_field.dart';
 import '../standalone/numbered_lines.dart';
 import '../standalone/start_customer.dart';
+import '../widgets/delivery_term_field.dart' show DeliveryTermStops;
 import '../widgets/document_handover_field.dart';
+import '../widgets/goods_abroad_form_notice.dart';
 import '../widgets/seller_facts_way.dart';
 import 'money_view_data.dart';
 
@@ -124,6 +126,10 @@ class _EditorState extends ConsumerState<CustomerQuoteEditorScreen> {
       _form.said = context.l10n.lineNumberFix;
       return false;
     }
+    if (_form.doc.termStops(context.l10n, _form.handover) case final said?) {
+      _form.said = said;
+      return false;
+    }
     _form.doc.sortByNumber();
     final input = _form.input(context, namesTerms: ref.read(paymentTermProfilesOnProvider));
     if (input == null) return false;
@@ -145,6 +151,7 @@ class _EditorState extends ConsumerState<CustomerQuoteEditorScreen> {
         final read = await commands.read(workspaceId, value.quoteId);
         if (!mounted) return false;
         final saved = read?.draft?.lines;
+        _form.goodsSaid = read?.draft?.goodsAbroad?.said ?? _form.goodsSaid;
         _form.doc
           ..takeLineIds(saved ?? const <StandaloneLine>[])
           // only once the server kept them: a refused save leaves each line the day entered for it
@@ -432,11 +439,22 @@ class _EditorState extends ConsumerState<CustomerQuoteEditorScreen> {
           subjectId: doc.subject,
           handover: _form.handover,
           isNew: _form.version == null,
+          termRefused: doc.termRefused,
           onChanged: locked
               ? null
               : (handover) => _form
                   ..handover = handover
                   ..changed(),
+        ),
+        GoodsAbroadFormNotice(
+          key: const ValueKey('quote-goods-abroad'),
+          workspaceId: workspaceId,
+          subjectId: doc.subject,
+          lines: doc.toLines(context),
+          handover: _form.handover,
+          isOrder: false,
+          isNew: _form.version == null,
+          said: _form.goodsSaid,
         ),
         // #4817 -- the lines as entered and what they come to before VAT, while the quote is edited: beside the form at
         // the desk, after its fields below that

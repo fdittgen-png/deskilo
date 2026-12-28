@@ -10,6 +10,7 @@ import 'customer_item_code.dart';
 import 'customer_order_header.dart';
 import 'customer_quote.dart' show QuoteTotals;
 import 'customer_quote_lines.dart';
+import 'goods_abroad.dart';
 import 'order_dates.dart';
 import 'order_line_origin.dart';
 import 'standalone_invoice.dart';
@@ -33,7 +34,7 @@ class OrderRevision {
     this.frozen = const [],
     this.paymentTermProfileId,
     this.header = const CustomerOrderHeader(),
-    this.taxPlaceWarning = false,
+    this.goodsAbroad,
     this.currency,
     this.lineOrigins = const {},
     this.lineDates = const {},
@@ -69,7 +70,7 @@ class OrderRevision {
       frozen: frozen,
       paymentTermProfileId: r.stringOrNull('payment_term_profile_id'),
       header: CustomerOrderHeader.fromJson(r.raw('header')),
-      taxPlaceWarning: r.isTrue('tax_place_warning'),
+      goodsAbroad: GoodsAbroad.of(r.raw('goods_abroad')),
       currency: r.stringOrNull(CustomerOrderHeader.currencyKey) ??
           r.objectOrNull('totals')?.stringOrNull(CustomerOrderHeader.currencyKey),
       lineOrigins: lineOriginsOf(r),
@@ -117,8 +118,8 @@ class OrderRevision {
   /// The revision's header fields; a confirmed revision's are frozen with it.
   final CustomerOrderHeader header;
 
-  /// The goods go to another country than the customer's, so the VAT, which stays the customer's, has to be checked.
-  final bool taxPlaceWarning;
+  /// What can be invoiced of the goods and what is missing; null without goods and from a server that does not say it.
+  final GoodsAbroad? goodsAbroad;
 
   /// The currency every price of the revision is in, as the server states it (a server before that: its totals'
   /// currency); null: none is said, and the reader takes the business's.

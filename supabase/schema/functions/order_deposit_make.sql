@@ -15,7 +15,6 @@ declare
   v_event uuid;
   v_message text;
   v_detail text;
-  v_at timestamptz;
 begin
   select p.* into v_link from public.customer_order_payments p join public.ledger_entries le on le.event_id = p.event_id
    where le.id = p_ledger_id and le.kind = 'credit' and le.category = 'payment';
@@ -47,15 +46,6 @@ begin
   perform public.counter_invoice_part_confirm(v_event, coalesce((
     select d.member_id from public.event_decisions d
      where d.event_id = v_link.event_id and d.decision = 'accept' and d.member_id is not null order by d.decided_at desc, d.id limit 1), v_actor.id));
-  -- the VAT falls due on the day the money came in, which the return reads from the assignment; where the books of that day
-  -- are closed it stays in the open period, as any payment that is assigned late
-  select (v_ledger.occurred_on + time '12:00') at time zone w.timezone into v_at from public.workspaces w
-   where w.id = v_o.workspace_id and v_ledger.occurred_on < public.workspace_today(w.id)
-     and not public.book_period_closed(w.id, v_ledger.occurred_on);
-  if v_at is not null then
-    update public.invoice_match_payments set matched_at = v_at where invoice_id = v_invoice and payment_ledger_id = p_ledger_id;
-    update public.invoice_matches set matched_at = v_at where invoice_id = v_invoice;
-  end if;
   return jsonb_build_object('state', 'made', 'invoice_id', v_invoice);
 end
 $function$

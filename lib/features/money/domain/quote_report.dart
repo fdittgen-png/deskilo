@@ -18,6 +18,7 @@ import 'customer_quote.dart';
 import 'customer_quote_lines.dart';
 import 'no_vat_notes.dart';
 import 'previewed_document.dart';
+import 'report_data_marks.dart';
 import 'standalone_invoice.dart';
 
 /// How the document writes an amount (minor units), a day, an exact decimal
@@ -114,6 +115,7 @@ Map<String, Object?> quoteReportData(
     'client_address': customer.address,
     'purchase_order': revision.purchaseOrder,
     'buyer_reference': revision.buyerReference,
+    ...deliveryTermData(revision.header.handover, lines),
     'lines': rows,
     'net_total': format.money(net),
     'vat_total': format.money(tax),

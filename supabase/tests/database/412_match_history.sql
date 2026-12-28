@@ -83,6 +83,8 @@ select pg_temp.as_owner(format('select public.match_invoice(%L, %L, ''exact'', '
 update public.invoice_matches set status = 'pending' where workspace_id = current_setting('hi.ws')::uuid;
 update public.events set status = 'pending'
  where id in (select event_id from public.invoice_match_payments where workspace_id = current_setting('hi.ws')::uuid);
+-- a part that waits has no moment of its entry yet: its approval gives it one
+update public.invoice_match_payments set booked_at = null where workspace_id = current_setting('hi.ws')::uuid;
 -- Everything so far happened ten days ago.
 set local session_replication_role = replica;
 update public.invoices set issued_at = now() - interval '10 days' where workspace_id = current_setting('hi.ws')::uuid;

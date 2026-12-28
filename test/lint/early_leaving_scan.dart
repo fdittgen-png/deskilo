@@ -184,7 +184,7 @@ class ReadingScan {
         _kept.add(m[1]!);
         continue;
       }
-      final closure = RegExp(r'\(\s*\(\s*(\w+)[^()]*\)\s*(?=async|=>|\{)').matchAsPrefix(code, _typesEnd(code, m.end));
+      final closure = _closureIn(code, _typesEnd(code, m.end));
       if (closure == null) continue;
       _shortLived.add((path: path, body: bodyAt(m[1]!, closure[1]!, closure.end, _bodyEnd(code, closure.end))));
     }
@@ -223,6 +223,17 @@ class ReadingScan {
       final from = closeOf(body, build.end - 1);
       _shortLived.add((path: path, body: (name: m[2]!, ref: 'ref', code: body.substring(from, _bodyEnd(body, from)))));
     }
+  }
+
+  /// The function that reads, among the arguments that open at [open]; named ones such as its name may stand before it.
+  static Match? _closureIn(String code, int open) {
+    final function = RegExp(r'\s*\(\s*(\w+)[^()]*\)\s*(?=async|=>|\{)');
+    final end = closeOf(code, open) - 1;
+    for (var i = open + 1; i < end; i = _partEnd(code, i) + 1) {
+      final found = function.matchAsPrefix(code, i);
+      if (found != null) return found;
+    }
+    return null;
   }
 
   /// Where the types that may stand at [from] end.

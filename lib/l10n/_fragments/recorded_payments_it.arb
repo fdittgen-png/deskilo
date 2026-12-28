@@ -1,6 +1,6 @@
 {
   "recordedPaymentsTitle": "Pagamenti ricevuti",
-  "recordedPaymentsEmpty": "Nessun pagamento è stato abbinato a una fattura in questo periodo.",
+  "recordedPaymentsEmpty": "Nessun pagamento di una fattura conta in questo periodo.",
   "recordedPaymentsMore": "Mostra altri pagamenti",
   "recordedPaymentsOff": "Il denaro è disattivato in questo spazio.",
   "recordedPaymentsPeriod": "Periodo: {from} – {to}",

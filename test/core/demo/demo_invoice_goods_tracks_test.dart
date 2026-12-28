@@ -42,7 +42,9 @@ void main() {
       what: 'the demo archive',
     );
     final members = await container.read(workspaceMembersProvider.future);
-    customer = members.firstWhere((m) => !m.isKiosk).id;
+    // one at home: goods for a customer abroad are not invoiced
+    final british = {for (final p in fixture.profiles.profiles) if (p.countryCode == 'GB') p.id};
+    customer = members.firstWhere((m) => !m.isKiosk && british.contains(m.userId)).id;
   });
   tearDown(() => container.dispose());
 
