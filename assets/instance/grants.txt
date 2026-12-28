@@ -166,6 +166,7 @@ fee_bands authenticated delete
 fee_bands authenticated insert
 fee_bands authenticated select
 fee_bands authenticated update
+goods_again_credited authenticated select
 goods_deliveries authenticated select
 goods_delivery_line_codes authenticated select
 goods_delivery_lines authenticated select

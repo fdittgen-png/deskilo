@@ -137,5 +137,6 @@
   "documentNoVatZeroRate": "Der Satz beträgt 0 %",
   "@documentNoVatZeroRate": {
     "description": "reason in documentNoVatLine: the rate is zero"
-  }
+  },
+  "orderCancelBuyerDone": "Die Bestellung Ihres Kunden ist schon vollständig oder abgeschlossen. Dieser Auftrag lässt sich deshalb nicht mehr stornieren."
 }

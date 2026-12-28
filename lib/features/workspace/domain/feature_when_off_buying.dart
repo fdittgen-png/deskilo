@@ -57,7 +57,8 @@ const Map<WorkspaceFeature, WhenOff> whenOffBuying = {
   WorkspaceFeature.purchaseOrders: Refuses(
     [
       'begin_purchase_order_send_v1', 'cancel_purchase_order_v1', 'close_purchase_order_rest_v1',
-      'link_purchase_to_order_v1', 'mark_purchase_order_sent_v1', 'record_purchase_order_receipt_v1',
+      'link_purchase_to_order_v1', 'mark_purchase_order_sent_v1', 'purchase_order_goods_again_v1',
+      'record_purchase_order_receipt_v1',
       'resolve_purchase_order_send_v1', 'save_purchase_order_v1',
     ],
     'the pages of the orders to suppliers, their sending and what arrived',

@@ -4,6 +4,7 @@ import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:deskilo_tax_reference/deskilo_tax_reference.dart';
 
 import '../../../core/text/csv.dart';
+import 'customer_vat_number.dart' show vatIdPrefixOf;
 
 /// What a line of the list holds: goods sold inside the Union, or services the customer owes the VAT on.
 enum RecapitulativeKind {
@@ -67,7 +68,7 @@ class RecapitulativeLine {
   } else {
     prefix = euCountryCode(country, reference: reference);
   }
-  return (country: prefix == 'GR' ? 'EL' : prefix, number: v);
+  return (country: vatIdPrefixOf(prefix), number: v);
 }
 
 /// The reverse-charged net amount of the work on buildings abroad in [invoice]. It is taxed where the building stands (art. 47), and the

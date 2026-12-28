@@ -1,7 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // One line of a delivery being recorded: the item with what was ordered, how much arrived, how much of it was rejected
-// and what is accepted. Beside a wide window it is a row, on a phone a card with the two fields side by side.
+// and what is accepted. Beside a wide window it is a row, on a phone a card with the two fields side by side,
+// one under the other where larger text needs the room.
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show ExactQuantity;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -11,8 +12,10 @@ import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/text/text_limits.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/form_kit.dart';
+import '../../../../core/ui/kit/field_pair.dart';
 import '../../domain/purchase_order.dart';
 import '../../domain/purchase_order_receipt.dart';
+import 'purchase_goods_again.dart';
 import 'purchase_labels.dart';
 
 /// The window width from which a line stands as one row.
@@ -20,7 +23,11 @@ import 'purchase_labels.dart';
 const double _rowFrom = 768;
 
 /// The width of a quantity field in a row.
-const double _fieldWidth = 104;
+// content-fit: the longest name of the two quantities in the five languages, whole
+const double _fieldWidth = 128;
+
+/// The text size above which a line stands as a card on a wide window too: its two fields would leave the item no room.
+const double _rowTextScale = 1.3;
 
 /// The row or card of [line] in the form that records a delivery.
 class PurchaseOrderReceiptLine extends StatelessWidget {
@@ -29,6 +36,7 @@ class PurchaseOrderReceiptLine extends StatelessWidget {
     required this.fields,
     required this.accepted,
     required this.rejects,
+    required this.again,
     super.key,
   });
 
@@ -43,6 +51,9 @@ class PurchaseOrderReceiptLine extends StatelessWidget {
   /// Whether the line rejects anything, so its reason is asked.
   final bool Function() rejects;
 
+  /// Whether the supplier sends others for what is rejected: asked, or who says it.
+  final Widget again;
+
   @override
   Widget build(BuildContext context) {
     final n = line.lineNo;
@@ -50,7 +61,8 @@ class PurchaseOrderReceiptLine extends StatelessWidget {
     return ListenableBuilder(
       listenable: Listenable.merge([fields['line-$n'], fields['rejected-$n']]),
       builder: (context, _) {
-        final wide = MediaQuery.sizeOf(context).width >= _rowFrom; // content-fit: the item beside its two fields
+        // content-fit: the item beside its two fields
+        final wide = MediaQuery.sizeOf(context).width >= _rowFrom && MediaQuery.textScalerOf(context).scale(1) <= _rowTextScale;
         final content = Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
@@ -68,13 +80,10 @@ class PurchaseOrderReceiptLine extends StatelessWidget {
             else ...[
               _words(context),
               const FormGap.small(),
-              Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                spacing: AppSpacing.sm,
-                children: [
-                  Expanded(child: _arrivedField(context)),
-                  Expanded(child: _rejectedField(context)),
-                ],
+              FieldPair(
+                labels: (context.l10n.purchaseOrderReceiveArrived, context.l10n.purchaseOrderReceiveRejected),
+                first: _arrivedField(context),
+                second: _rejectedField(context),
               ),
             ],
             if (rejects()) ...[
@@ -86,6 +95,8 @@ class PurchaseOrderReceiptLine extends StatelessWidget {
                 label: context.l10n.purchaseOrderReceiveRejectionReason,
                 maxLength: TextLimits.goodsReceiptRejectionReason,
               ),
+              const FormGap.small(),
+              again,
             ],
           ],
         );
@@ -118,6 +129,7 @@ class PurchaseOrderReceiptLine extends StatelessWidget {
           key: ValueKey('purchase-order-receive-ordered-${line.lineNo}'),
           style: theme.bodySmall,
         ),
+        PurchaseLineComesAgain(line: line),
         if (!taken.isNegative)
           Text(
             l10n.purchaseOrderReceiveAccepted(purchaseQuantityInUnit(l10n, format, taken, line.unit)),

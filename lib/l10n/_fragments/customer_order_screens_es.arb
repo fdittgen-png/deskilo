@@ -137,5 +137,6 @@
   "documentNoVatZeroRate": "el tipo es del 0 %",
   "@documentNoVatZeroRate": {
     "description": "reason in documentNoVatLine: the rate is zero"
-  }
+  },
+  "orderCancelBuyerDone": "El pedido de su cliente ya está completo o cerrado, así que este pedido ya no se puede cancelar."
 }

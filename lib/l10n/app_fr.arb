@@ -7362,48 +7362,6 @@
   "customerSupplierPickTitle": "Quel fournisseur est ce client ?",
   "customerSupplierQuestion": "Ce client est-il aussi l'un de vos fournisseurs ?",
   "customerSupplierSuggested": "Même nom que le client",
-  "customerVatNumberAdd": "Nouveau numéro de TVA",
-  "@customerVatNumberAdd": {
-    "description": "the VAT numbers a customer has in other countries, and the one a quote or an order is sold with; a number in it is a reference"
-  },
-  "customerVatNumberHint": "Il commence par les deux lettres de son pays, par exemple DE123456789. Il remplace le numéro que ce client a déjà dans ce pays.",
-  "@customerVatNumberHint": {
-    "description": "the VAT numbers a customer has in other countries, and the one a quote or an order is sold with; a number in it is a reference"
-  },
-  "customerVatNumberRemove": "Retirer",
-  "@customerVatNumberRemove": {
-    "description": "the VAT numbers a customer has in other countries, and the one a quote or an order is sold with; a number in it is a reference"
-  },
-  "customerVatNumberRemoveFailed": "Le numéro de TVA n’a pas été retiré. Réessayez.",
-  "@customerVatNumberRemoveFailed": {
-    "description": "the VAT numbers a customer has in other countries, and the one a quote or an order is sold with; a number in it is a reference"
-  },
-  "customerVatNumberRemoveText": "Les factures déjà émises gardent ce numéro. Les devis et commandes en cours prennent un autre numéro du client.",
-  "@customerVatNumberRemoveText": {
-    "description": "the VAT numbers a customer has in other countries, and the one a quote or an order is sold with; a number in it is a reference"
-  },
-  "customerVatNumberRemoveTitle": "Retirer {number} ?",
-  "@customerVatNumberRemoveTitle": {
-    "description": "the VAT numbers a customer has in other countries, and the one a quote or an order is sold with; a number in it is a reference",
-    "placeholders": {
-      "number": {
-        "type": "String",
-        "description": "the VAT number as it is recorded, a reference"
-      }
-    }
-  },
-  "customerVatNumberSaveFailed": "Le numéro de TVA n’a pas été enregistré. Réessayez.",
-  "@customerVatNumberSaveFailed": {
-    "description": "the VAT numbers a customer has in other countries, and the one a quote or an order is sold with; a number in it is a reference"
-  },
-  "customerVatNumbersNone": "Pas encore de numéro de TVA d’un autre pays.",
-  "@customerVatNumbersNone": {
-    "description": "the VAT numbers a customer has in other countries, and the one a quote or an order is sold with; a number in it is a reference"
-  },
-  "customerVatNumbersTitle": "Numéros de TVA dans d’autres pays",
-  "@customerVatNumbersTitle": {
-    "description": "the VAT numbers a customer has in other countries, and the one a quote or an order is sold with; a number in it is a reference"
-  },
   "customerWithoutName": "Client sans nom",
   "dashboardTrendDown": "En baisse",
   "dashboardTrendFlat": "Inchangé",
@@ -8580,10 +8538,6 @@
   "@documentNoVatExport": {
     "description": "reason in documentNoVatLine: the customer is outside the EU"
   },
-  "documentNoVatGoodsLeave": "les marchandises quittent l'UE",
-  "@documentNoVatGoodsLeave": {
-    "description": "Why goods carry no VAT: they are sent out of the EU"
-  },
   "documentNoVatLine": "Sans TVA : {reason}",
   "@documentNoVatLine": {
     "description": "under the total of a quote or an order without VAT: why there is none, one of the documentNoVat... reasons or the legal wording",
@@ -8601,10 +8555,6 @@
   "@documentNoVatReverseCharge": {
     "description": "reason in documentNoVatLine: reverse charge"
   },
-  "documentNoVatUnionGoods": "les marchandises vont à une entreprise d'un autre pays de l'UE",
-  "@documentNoVatUnionGoods": {
-    "description": "Why goods carry no VAT: they are sold to a business in another EU country"
-  },
   "documentNoVatZeroRate": "le taux est de 0 %",
   "@documentNoVatZeroRate": {
     "description": "reason in documentNoVatLine: the rate is zero"
@@ -8612,34 +8562,6 @@
   "documentTermsCustomer": "Conditions du client",
   "documentTermsCustomerHelp": "Le profil de conditions de paiement du client, sinon celui de l'entreprise par défaut.",
   "documentTermsLabel": "Conditions de paiement",
-  "documentVatIdByItself": "Automatique : {number}",
-  "@documentVatIdByItself": {
-    "description": "the VAT numbers a customer has in other countries, and the one a quote or an order is sold with; a number in it is a reference",
-    "placeholders": {
-      "number": {
-        "type": "String",
-        "description": "the VAT number as it is recorded, a reference"
-      }
-    }
-  },
-  "documentVatIdField": "Numéro de TVA du client",
-  "@documentVatIdField": {
-    "description": "the VAT numbers a customer has in other countries, and the one a quote or an order is sold with; a number in it is a reference"
-  },
-  "documentVatIdGone": "Le client n’a plus le numéro de TVA {number}. Choisissez-en un autre.",
-  "@documentVatIdGone": {
-    "description": "the VAT numbers a customer has in other countries, and the one a quote or an order is sold with; a number in it is a reference",
-    "placeholders": {
-      "number": {
-        "type": "String",
-        "description": "the VAT number as it is recorded, a reference"
-      }
-    }
-  },
-  "documentVatIdHelper": "En automatique, c’est le numéro du pays où vont les marchandises, sinon le premier du client.",
-  "@documentVatIdHelper": {
-    "description": "the VAT numbers a customer has in other countries, and the one a quote or an order is sold with; a number in it is a reference"
-  },
   "documentVatRateLine": "TVA {rate} : {amount}",
   "@documentVatRateLine": {
     "description": "under the total of a quote or an order: the VAT of one rate and its amount, both arrive formatted",
@@ -12977,55 +12899,15 @@
   "goodsAbroadAddressGone": "L’adresse de livraison choisie n’est pas une adresse de ce client. Choisissez-en une autre.",
   "goodsAbroadAfterSaving": "La confirmation est demandée après l’enregistrement.",
   "goodsAbroadAskAddressCountry": "L’adresse de livraison n’a pas de pays.",
-  "goodsAbroadAskBuyerCapacity": "La fiche du client ne dit pas s’il est une entreprise.",
-  "goodsAbroadAskBuyerVatId": "Le numéro de TVA du client manque.",
   "goodsAbroadAskCustomerCountry": "Le client n’a pas de pays. Il détermine la TVA de la marchandise.",
-  "goodsAbroadAskFromPostalCode": "Le code postal du lieu de départ des biens manque ou est incomplet.",
   "goodsAbroadAskHomeVat": "La marchandise va de {from} à {to}. Quelqu’un doit dire que la TVA du pays est la bonne.",
-  "goodsAbroadAskPostalCode": "Le code postal du lieu où vont les biens manque ou est incomplet.",
-  "goodsAbroadAskSender": "Il n’est pas dit qui envoie les biens, ou cela ne correspond pas à la condition de livraison.",
-  "goodsAbroadAskVatCheck": "Le numéro de TVA du client doit être vérifié. Pour une facture, cela se fait le jour même.",
-  "goodsAbroadAskVatCheckNoAnswer": "Le service de vérification de l’UE n’a pas répondu. La facture attend sa réponse.",
-  "goodsAbroadAskVatIdCountry": "Le numéro de TVA du client n’est pas d’un pays de l’UE.",
-  "goodsAbroadAskVatIdHome": "Le numéro de TVA du client est de votre propre pays. Il doit être d’un autre pays de l’UE.",
-  "goodsAbroadAskVatIdInvalid": "Le service de vérification de l’UE ne connaît pas le numéro de TVA du client.",
-  "goodsAbroadByIssuer": "Une personne autorisée à émettre des factures peut le faire.",
-  "goodsAbroadByManager": "Une personne autorisée à gérer les clients peut le faire.",
-  "goodsAbroadByOwner": "Une personne autorisée à modifier les données de l’entreprise peut le faire.",
-  "goodsAbroadByPerson": "Cette personne gère ses propres données et peut l’ajouter dans son profil.",
-  "goodsAbroadCheckOff": "La vérification des numéros de TVA est désactivée. Une personne qui gère les fonctions de l’entreprise peut l’activer.",
   "goodsAbroadConfirming": "Vous confirmez que la TVA de votre pays est la bonne pour cette marchandise, bien qu’elle aille de {from} à {to}. Votre nom et la date sont conservés.",
-  "goodsAbroadCustomerAbroad": "Le client est dans un autre pays ou n’est pas taxé comme un client du pays, et DesKilo n’a pas encore de règle pour cette vente. Ces biens ne peuvent pas être facturés ici.",
-  "goodsAbroadDoBusiness": "Ouvrir les données de votre entreprise",
-  "goodsAbroadDoCheck": "Vérifier le numéro de TVA",
-  "goodsAbroadDoCheckAgain": "Vérifier à nouveau",
-  "goodsAbroadDoCustomer": "Ouvrir la fiche du client",
-  "goodsAbroadDoSender": "Choisir qui envoie les biens",
-  "goodsAbroadFactBuyerCapacity": "si le client est une entreprise",
-  "goodsAbroadFactBuyerVatId": "le numéro de TVA du client",
-  "goodsAbroadFactCharge": "les frais de livraison accompagnent des biens dont la TVA diffère ; facturez ces biens séparément",
+  "goodsAbroadCustomerAbroad": "Le client est dans un autre pays ou n’est pas imposé comme un client du pays. DesKilo ne facture pour l’instant de la marchandise qu’aux clients du pays.",
   "goodsAbroadFactCustomerCountry": "le pays du client",
   "goodsAbroadFactDeliveryCountry": "le pays de l’adresse de livraison",
-  "goodsAbroadFactDeposit": "un acompte ne peut pas être facturé pour des biens qui partent dans un autre pays",
-  "goodsAbroadFactFromPostalCode": "le code postal du lieu de départ des biens",
   "goodsAbroadFactHomeVat": "la marchandise part à l’étranger ou en vient, et personne n’a encore confirmé la TVA du pays",
-  "goodsAbroadFactPostalCode": "le code postal du lieu où vont les biens",
-  "goodsAbroadFactPrivate": "le client est un particulier dans un autre pays de l’UE",
-  "goodsAbroadFactSender": "qui envoie les biens",
-  "goodsAbroadFactSenderCustomer": "le client vient chercher des biens qui quittent l’Union européenne ; seuls ceux que vous envoyez sont sans TVA",
-  "goodsAbroadFactTerritory": "les biens partent d’un lieu ou vont vers un lieu qui a ses propres règles de TVA, que DesKilo ne connaît pas",
-  "goodsAbroadFactThirdCountry": "les biens vont dans un autre pays que celui du client",
-  "goodsAbroadFactVatCheck": "la vérification du numéro de TVA du client aujourd’hui",
-  "goodsAbroadFactVatCheckNoAnswer": "la vérification du numéro de TVA du client ; le service de l’UE n’a pas répondu, la facture attend donc",
-  "goodsAbroadFactVatIdCountry": "un numéro de TVA du client d’un pays de l’UE",
-  "goodsAbroadFactVatIdHome": "un numéro de TVA du client d’un autre pays de l’UE ; celui indiqué est de votre propre pays",
-  "goodsAbroadFactVatIdInvalid": "un numéro de TVA valable du client ; le service de l’UE ne connaît pas celui indiqué",
-  "goodsAbroadFreeExport": "Sans TVA : vous envoyez les biens hors de l’Union européenne, pays : {country}.",
-  "goodsAbroadFreeNumber": "Le numéro de TVA {number} du client a été vérifié et il est valable.",
-  "goodsAbroadFreeUnion": "Sans TVA : biens pour une entreprise, pays : {country}.",
   "goodsAbroadGiveCountry": "Ajouter le pays",
   "goodsAbroadManagerAdds": "Une personne qui peut gérer les clients peut ajouter le pays.",
-  "goodsAbroadOrderCan": "Une facture écrite librement ne sait pas où vont les biens. Créez une commande pour ce client : des biens pour un autre pays peuvent être facturés à partir d’elle.",
   "goodsAbroadPersonAdds": "Cette personne gère elle-même ses données et ajoute le pays dans son profil.",
   "goodsAbroadProblemCountry": "Choisissez un pays dans la liste.",
   "goodsAbroadProblemKept": "Ce qui a été confirmé est conservé tel quel. Confirmez à nouveau si la situation a changé.",
@@ -13044,30 +12926,13 @@
   "goodsAbroadSenderField": "Qui expédie la marchandise",
   "goodsAbroadSenderFromTerm": "D’après la condition de livraison {term}. Choisissez un autre expéditeur si la marchandise part autrement.",
   "goodsAbroadSenderTermOpen": "Selon la condition de livraison {term}, c’est l’entreprise qui expédie la marchandise, elle-même ou par un transporteur qu’elle commande. Choisissez ce qui convient.",
-  "goodsAbroadSoldWith": "Vendu avec le numéro de TVA {number} du client.",
-  "@goodsAbroadSoldWith": {
-    "description": "the VAT numbers a customer has in other countries, and the one a quote or an order is sold with; a number in it is a reference",
-    "placeholders": {
-      "number": {
-        "type": "String",
-        "description": "the VAT number as it is recorded, a reference"
-      }
-    }
-  },
   "goodsAbroadTitleOk": "Cette marchandise peut être facturée",
   "goodsAbroadTitleOpen": "Il manque une information pour facturer cette marchandise",
   "goodsAbroadTitleRefused": "Cette marchandise ne peut pas encore être facturée",
   "goodsAbroadUnread": "DesKilo n’a pas pu vérifier si cette marchandise peut être facturée.",
-  "goodsAbroadWayFromTerm": "Repris de la condition de livraison {term}.",
-  "goodsAbroadWayNotTerm": "Cela ne correspond pas à la condition de livraison {term}. Choisissez un autre expéditeur ou une autre condition.",
-  "goodsAbroadWayTo": "Où vont les biens ?",
-  "goodsAbroadWayToHint": "Le client vient les chercher. Sans pays, ils sont réputés rester ici : {country}.",
-  "goodsAbroadWhenSaved": "Enregistrez le brouillon. Il est ensuite indiqué ici si ces biens sont sans TVA et ce qui manque.",
-  "goodsAbroadWhyDeposit": "Un acompte pour des biens qui partent dans un autre pays ne peut pas encore être facturé. Facturez les biens en entier une fois livrés.",
-  "goodsAbroadWhyPrivate": "Le client est un particulier dans un autre pays de l’UE. DesKilo ne peut pas encore facturer des biens envoyés là-bas. Si le client est une entreprise, indiquez-le dans sa fiche.",
-  "goodsAbroadWhySenderCustomer": "Les biens qui quittent l’Union européenne sont sans TVA seulement si vous les envoyez vous-même ou commandez le transport. Si c’est le cas, choisissez-le comme expéditeur.",
-  "goodsAbroadWhyTerritory": "Les biens partent d’un lieu ou vont vers un lieu qui a ses propres règles de TVA, par exemple une île ou Monaco. DesKilo ne les connaît pas. Demandez à votre comptable comment facturer cette vente.",
-  "goodsAbroadWhyThirdCountry": "Les biens vont dans un autre pays que celui du client. DesKilo ne peut pas encore facturer cela. Faites-les livrer dans le pays du client ou demandez à votre comptable.",
+  "goodsBackAction": "Reprendre des marchandises",
+  "goodsBackNothing": "Tout ce qui a été livré ici est déjà revenu.",
+  "goodsBackWhich": "Quelles marchandises reviennent ?",
   "goodsDeliverAction": "Livrer",
   "@goodsDeliverAction": {
     "description": "#4561 the goods delivery of an invoice or a quote"
@@ -13443,6 +13308,7 @@
       }
     }
   },
+  "goodsLineAgain": "{quantity} sont revenus et sont livrés de nouveau",
   "goodsLineDone": "Entièrement livré",
   "@goodsLineDone": {
     "description": "#4561 the goods delivery of an invoice or a quote"
@@ -15071,7 +14937,7 @@
   },
   "invoiceGapCreditNoteWithPayments": "Cet avoir compense aussi des paiements, ce qu'un avoir EN 16931 ne peut pas exprimer. Émettez l'avoir sur un document distinct.",
   "invoiceGapMissingBuyerCountry": "Le pays du client manque.",
-  "invoiceGapMissingBuyerVatId": "Le numéro de TVA du client manque — sans lui, cette facture ne peut pas être sans TVA.",
+  "invoiceGapMissingBuyerVatId": "Le numéro de TVA du client manque — une facture en autoliquidation doit le porter.",
   "@invoiceGapMissingBuyerVatId": {
     "description": "#895 reverse charge: invoiceGapMissingBuyerVatId"
   },
@@ -15080,10 +14946,6 @@
   "invoiceGapMissingSellerCity": "la ville de l'adresse de l'espace",
   "invoiceGapMissingSellerCountry": "Le pays de l'espace manque.",
   "invoiceGapMissingSellerPostalCode": "le code postal de l'adresse de l'espace",
-  "invoiceGapMissingUnionDelivery": "Le jour de la livraison ou le pays où sont allées les marchandises manque — une vente sans TVA à une entreprise d’un autre pays de l’UE doit indiquer les deux.",
-  "@invoiceGapMissingUnionDelivery": {
-    "description": "Goods sold inside the EU without VAT: the day of delivery or the country is missing"
-  },
   "invoiceGapMissingVatId": "Le numéro de TVA manque — une entreprise qui facture la TVA doit l'indiquer.",
   "invoiceGapNoChargeLines": "Cette facture n'a aucune ligne de charge — son mois était entièrement couvert par des paiements, il n'y a donc rien à transmettre.",
   "invoiceGapPublicSectorRefs": "Destinée à une plateforme publique sans numéro d'engagement ni code service — Chorus Pro refuse la plupart des dépôts sans l'un des deux.",
@@ -21211,6 +21073,7 @@
   "orderAssignAdvance": "Affecter {amount} à cette facture",
   "orderBelowDeposits": "Le nouveau total est inférieur de {amount} aux factures d'acompte de cette commande. Annulez d'abord l'une d'elles par un avoir, puis confirmez la modification.",
   "orderCancelAction": "Annuler la commande",
+  "orderCancelBuyerDone": "La commande de votre client est déjà complète ou close : cette commande ne peut plus être annulée.",
   "orderCancelKeep": "Garder la commande",
   "orderCancelReason": "Pourquoi est-elle annulée ? (facultatif)",
   "orderCancelledBecause": "Annulée : {reason}",
@@ -24106,6 +23969,21 @@
   "purchaseEntryUnpaid": "Pas encore payé",
   "purchaseEntryUnpaidHint": "Une facture fournisseur que l'espace doit encore régler.",
   "purchaseEntryWhoPaid": "Qui a payé ?",
+  "purchaseGoodsAgainCame": "D'autres marchandises sont déjà arrivées à leur place : cela ne peut plus être annulé.",
+  "purchaseGoodsAgainClosedLine": "Refusé, affaire close : {quantity} de {item}",
+  "purchaseGoodsAgainCount": "{quantity} à livrer de nouveau",
+  "purchaseGoodsAgainLinked": "{supplier} indique si ces marchandises sont livrées de nouveau.",
+  "purchaseGoodsAgainMissing": "Veuillez indiquer ce que deviennent les marchandises refusées.",
+  "purchaseGoodsAgainNoHint": "Elles ne sont pas ouvertes sur la commande. Si elles ont été facturées, le fournisseur vous doit un avoir.",
+  "purchaseGoodsAgainOpen": "Elles sont finalement livrées de nouveau",
+  "purchaseGoodsAgainOpenLine": "Refusé, livré de nouveau : {quantity} de {item}",
+  "purchaseGoodsAgainQuestion": "Que deviennent les marchandises refusées ?",
+  "purchaseGoodsAgainStop": "Elles ne viennent plus",
+  "purchaseGoodsAgainStopConfirm": "Clore l'affaire",
+  "purchaseGoodsAgainStopText": "{quantity} de {item} ne seront plus ouverts sur la commande. Si ces marchandises ont été facturées, le fournisseur vous doit un avoir.",
+  "purchaseGoodsAgainStopTitle": "Ces marchandises ne viennent plus ?",
+  "purchaseGoodsAgainYes": "Le fournisseur les livre de nouveau",
+  "purchaseGoodsAgainYesHint": "La quantité est de nouveau ouverte sur la commande.",
   "purchaseLinkInbox": "Lier une facture reçue",
   "purchaseLinkInboxEmpty": "Aucune facture reçue à lier.",
   "purchaseLinkInboxFailed": "La facture n'a pas été liée. Le document a peut-être changé entre-temps : rouvrez-le et réessayez.",
@@ -25478,7 +25356,6 @@
   "recordJoinKindPlaces": "{n, plural, one{{n} place réservée} other{{n} places réservées}}",
   "recordJoinKindQuoteDrafts": "{n, plural, one{{n} brouillon de devis} other{{n} brouillons de devis}}",
   "recordJoinKindSubscriptions": "{n, plural, one{{n} abonnement} other{{n} abonnements}}",
-  "recordJoinKindVatNumbers": "{n, plural, one{{n} numéro de TVA} other{{n} numéros de TVA}}",
   "recordJoinMore": "{n, plural, one{{n} autre fiche correspond. Saisissez davantage du nom.} other{{n} autres fiches correspondent. Saisissez davantage du nom.}}",
   "recordJoinMoves": "{n, plural, =0{Rien n’est à transférer.} one{{what} : transfert vers la fiche qui reste.} other{{what} : transfert vers la fiche qui reste.}}",
   "recordJoinMovesNothing": "Rien n’est à transférer.",
@@ -26217,8 +26094,6 @@
   "refusalTillEnforceRefused": "La mise en service ne peut être imposée qu'une fois les preuves de l'entreprise et de chaque caisse, ou une exemption, en place.",
   "refusalTillNotCommissioned": "Cette caisse n'est pas mise en service ici : enregistrez ses preuves, ou le propriétaire accorde une exemption.",
   "refusalTillOutageCutoff": "La TSE ne répond plus depuis avant le délai : les nouvelles ventes l'attendent, ou attendent la décision du propriétaire de rouvrir les ventes.",
-  "refusalVatNumberCountry": "Un numéro de TVA commence par les deux lettres de son pays, par exemple DE123456789.",
-  "refusalVatNumberFirst": "Le premier numéro de TVA du client est déjà de ce pays. Modifiez plutôt celui-là.",
   "refusalVatRateVersioned": "Ce taux figure déjà sur des factures émises : son pourcentage reste tel quel. Utilisez « Changement par la loi » pour fixer la nouvelle valeur à partir d’une date. Rien n’a été enregistré.",
   "@refusalVatRateVersioned": {
     "description": "#2356: refusalVatRateVersioned"
@@ -35199,6 +35074,20 @@
   "@stockRequiredSupplier": {
     "description": "#4402 the supplier article sheet: said under the supplier when none is chosen yet (the app's own check)"
   },
+  "stockReversalAgainAccepted": "Votre client a accepté le reste : {quantity} {unit} au plus peuvent être livrés de nouveau. Si vous en reprenez davantage, faites-le dans un retour à part avec « L'affaire est close ».",
+  "stockReversalAgainAllAccepted": "Votre client a accepté ces marchandises. Elles ne sont pas livrées de nouveau : l'affaire est close. Établissez un avoir si elles ont été facturées.",
+  "stockReversalAgainClosed": "Plus rien n'est livré sur cette commande : son reste est clos, ou elle a été annulée. Choisissez « L'affaire est close ».",
+  "stockReversalAgainEntryYes": "Livrées de nouveau",
+  "stockReversalAgainMissing": "Veuillez indiquer ce que deviennent ces marchandises.",
+  "stockReversalAgainNo": "L'affaire est close",
+  "stockReversalAgainNoDelivery": "Ces marchandises ne sont pas parties avec une livraison d'une commande et ne peuvent donc pas être livrées de nouveau. Choisissez « L'affaire est close ».",
+  "stockReversalAgainNoHint": "Elles ne sont pas rouvertes sur la commande. Établissez un avoir si elles ont été facturées.",
+  "stockReversalAgainNotCorrected": "La commande de ces marchandises est close ou annulée : ce retour ne peut plus être corrigé.",
+  "stockReversalAgainQuestion": "Que deviennent ces marchandises ?",
+  "stockReversalAgainWhole": "La commande nomme les pièces de cette ligne : seule la ligne entière peut être livrée de nouveau, pas une partie.",
+  "stockReversalAgainWholeAccepted": "Cette ligne n'est livrée qu'en entier, et une partie au moins a été acceptée : elle ne peut pas être livrée de nouveau.",
+  "stockReversalAgainYes": "Elles sont livrées de nouveau",
+  "stockReversalAgainYesHint": "La quantité est de nouveau ouverte sur la commande. Aucun avoir n'est nécessaire.",
   "stockReversalBackTo": "Les marchandises reviennent à",
   "stockReversalCorrectionOpen": "Corriger ce mouvement",
   "stockReversalCorrectionTitle": "Corriger un mouvement",

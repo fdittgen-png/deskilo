@@ -22468,60 +22468,6 @@ abstract class AppLocalizations {
   /// **'Same name as the customer'**
   String get customerSupplierSuggested;
 
-  /// the VAT numbers a customer has in other countries, and the one a quote or an order is sold with; a number in it is a reference
-  ///
-  /// In en, this message translates to:
-  /// **'New VAT number'**
-  String get customerVatNumberAdd;
-
-  /// the VAT numbers a customer has in other countries, and the one a quote or an order is sold with; a number in it is a reference
-  ///
-  /// In en, this message translates to:
-  /// **'It begins with the two letters of its country, for example DE123456789. It replaces the number this customer has from that country.'**
-  String get customerVatNumberHint;
-
-  /// the VAT numbers a customer has in other countries, and the one a quote or an order is sold with; a number in it is a reference
-  ///
-  /// In en, this message translates to:
-  /// **'Remove'**
-  String get customerVatNumberRemove;
-
-  /// the VAT numbers a customer has in other countries, and the one a quote or an order is sold with; a number in it is a reference
-  ///
-  /// In en, this message translates to:
-  /// **'The VAT number was not removed. Try again.'**
-  String get customerVatNumberRemoveFailed;
-
-  /// the VAT numbers a customer has in other countries, and the one a quote or an order is sold with; a number in it is a reference
-  ///
-  /// In en, this message translates to:
-  /// **'Invoices already issued keep this number. Open quotes and orders take another number of the customer.'**
-  String get customerVatNumberRemoveText;
-
-  /// the VAT numbers a customer has in other countries, and the one a quote or an order is sold with; a number in it is a reference
-  ///
-  /// In en, this message translates to:
-  /// **'Remove {number}?'**
-  String customerVatNumberRemoveTitle(String number);
-
-  /// the VAT numbers a customer has in other countries, and the one a quote or an order is sold with; a number in it is a reference
-  ///
-  /// In en, this message translates to:
-  /// **'The VAT number was not saved. Try again.'**
-  String get customerVatNumberSaveFailed;
-
-  /// the VAT numbers a customer has in other countries, and the one a quote or an order is sold with; a number in it is a reference
-  ///
-  /// In en, this message translates to:
-  /// **'No VAT number of another country yet.'**
-  String get customerVatNumbersNone;
-
-  /// the VAT numbers a customer has in other countries, and the one a quote or an order is sold with; a number in it is a reference
-  ///
-  /// In en, this message translates to:
-  /// **'VAT numbers in other countries'**
-  String get customerVatNumbersTitle;
-
   /// Stands in lists, fields and notices where a customer has no name yet; choosing it opens the record.
   ///
   /// In en, this message translates to:
@@ -26157,12 +26103,6 @@ abstract class AppLocalizations {
   /// **'the customer is outside the EU'**
   String get documentNoVatExport;
 
-  /// Why goods carry no VAT: they are sent out of the EU
-  ///
-  /// In en, this message translates to:
-  /// **'the goods leave the EU'**
-  String get documentNoVatGoodsLeave;
-
   /// under the total of a quote or an order without VAT: why there is none, one of the documentNoVat... reasons or the legal wording
   ///
   /// In en, this message translates to:
@@ -26180,12 +26120,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'reverse charge, the customer accounts for it'**
   String get documentNoVatReverseCharge;
-
-  /// Why goods carry no VAT: they are sold to a business in another EU country
-  ///
-  /// In en, this message translates to:
-  /// **'the goods go to a company in another EU country'**
-  String get documentNoVatUnionGoods;
 
   /// reason in documentNoVatLine: the rate is zero
   ///
@@ -26210,30 +26144,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Payment terms'**
   String get documentTermsLabel;
-
-  /// the VAT numbers a customer has in other countries, and the one a quote or an order is sold with; a number in it is a reference
-  ///
-  /// In en, this message translates to:
-  /// **'By itself: {number}'**
-  String documentVatIdByItself(String number);
-
-  /// the VAT numbers a customer has in other countries, and the one a quote or an order is sold with; a number in it is a reference
-  ///
-  /// In en, this message translates to:
-  /// **'VAT number of the customer'**
-  String get documentVatIdField;
-
-  /// the VAT numbers a customer has in other countries, and the one a quote or an order is sold with; a number in it is a reference
-  ///
-  /// In en, this message translates to:
-  /// **'The customer no longer has the VAT number {number}. Choose another one.'**
-  String documentVatIdGone(String number);
-
-  /// the VAT numbers a customer has in other countries, and the one a quote or an order is sold with; a number in it is a reference
-  ///
-  /// In en, this message translates to:
-  /// **'By itself it is the number of the country the goods go to, otherwise the customer’s first one.'**
-  String get documentVatIdHelper;
 
   /// under the total of a quote or an order: the VAT of one rate and its amount, both arrive formatted
   ///
@@ -38406,107 +38316,17 @@ abstract class AppLocalizations {
   /// **'The delivery address has no country.'**
   String get goodsAbroadAskAddressCountry;
 
-  /// Notice of goods abroad: a fact that is missing, with a button under it
-  ///
-  /// In en, this message translates to:
-  /// **'The customer’s record does not say whether the customer is a business.'**
-  String get goodsAbroadAskBuyerCapacity;
-
-  /// Notice of goods abroad: a fact that is missing, with a button under it
-  ///
-  /// In en, this message translates to:
-  /// **'The customer’s VAT number is missing.'**
-  String get goodsAbroadAskBuyerVatId;
-
   /// The customer has no country
   ///
   /// In en, this message translates to:
   /// **'The customer has no country. It decides the VAT of the goods.'**
   String get goodsAbroadAskCustomerCountry;
 
-  /// Notice of goods abroad: a fact that is missing, with a button under it
-  ///
-  /// In en, this message translates to:
-  /// **'The postal code of the place the goods leave from is missing or incomplete.'**
-  String get goodsAbroadAskFromPostalCode;
-
   /// Goods of a home customer cross a border
   ///
   /// In en, this message translates to:
   /// **'The goods go from {from} to {to}. Somebody has to say that the home VAT is right.'**
   String goodsAbroadAskHomeVat(String from, String to);
-
-  /// Notice of goods abroad: a fact that is missing, with a button under it
-  ///
-  /// In en, this message translates to:
-  /// **'The postal code of the place the goods go to is missing or incomplete.'**
-  String get goodsAbroadAskPostalCode;
-
-  /// Notice of goods abroad: a fact that is missing, with a button under it
-  ///
-  /// In en, this message translates to:
-  /// **'It is not said who sends the goods, or it does not fit the delivery term.'**
-  String get goodsAbroadAskSender;
-
-  /// Notice of goods abroad: a fact that is missing, with a button under it
-  ///
-  /// In en, this message translates to:
-  /// **'The customer’s VAT number has to be checked. For an invoice this is done on its day.'**
-  String get goodsAbroadAskVatCheck;
-
-  /// Notice of goods abroad: a fact that is missing, with a button under it
-  ///
-  /// In en, this message translates to:
-  /// **'The EU checking service did not answer. The invoice waits until it does.'**
-  String get goodsAbroadAskVatCheckNoAnswer;
-
-  /// Notice of goods abroad: a fact that is missing, with a button under it
-  ///
-  /// In en, this message translates to:
-  /// **'The customer’s VAT number is not from an EU country.'**
-  String get goodsAbroadAskVatIdCountry;
-
-  /// Notice of goods abroad: a fact that is missing, with a button under it
-  ///
-  /// In en, this message translates to:
-  /// **'The customer’s VAT number is from your own country. It must be from another EU country.'**
-  String get goodsAbroadAskVatIdHome;
-
-  /// Notice of goods abroad: a fact that is missing, with a button under it
-  ///
-  /// In en, this message translates to:
-  /// **'The EU checking service does not know the customer’s VAT number.'**
-  String get goodsAbroadAskVatIdInvalid;
-
-  /// Notice of goods abroad, in place of a button: who can fill in the fact
-  ///
-  /// In en, this message translates to:
-  /// **'Somebody who may issue invoices can do this.'**
-  String get goodsAbroadByIssuer;
-
-  /// Notice of goods abroad, in place of a button: who can fill in the fact
-  ///
-  /// In en, this message translates to:
-  /// **'Somebody who may manage customers can do this.'**
-  String get goodsAbroadByManager;
-
-  /// Notice of goods abroad, in place of a button: who can fill in the fact
-  ///
-  /// In en, this message translates to:
-  /// **'Somebody who may change the details of the business can do this.'**
-  String get goodsAbroadByOwner;
-
-  /// Notice of goods abroad, in place of a button: who can fill in the fact
-  ///
-  /// In en, this message translates to:
-  /// **'This person keeps their own details and can add this in their profile.'**
-  String get goodsAbroadByPerson;
-
-  /// Notice of goods abroad
-  ///
-  /// In en, this message translates to:
-  /// **'The check of VAT numbers is switched off. Somebody who manages the functions of the business can switch it on.'**
-  String get goodsAbroadCheckOff;
 
   /// What the sheet confirms
   ///
@@ -38517,56 +38337,8 @@ abstract class AppLocalizations {
   /// Why the goods cannot be invoiced
   ///
   /// In en, this message translates to:
-  /// **'The customer is in another country or is not taxed as one at home, and DesKilo has no rule for this sale yet. These goods cannot be invoiced here.'**
+  /// **'The customer is in another country or is not taxed as one at home. DesKilo invoices goods only to customers at home for now.'**
   String get goodsAbroadCustomerAbroad;
-
-  /// Button in the notice of goods abroad: opens the place where the missing fact is filled in
-  ///
-  /// In en, this message translates to:
-  /// **'Open your business details'**
-  String get goodsAbroadDoBusiness;
-
-  /// Button in the notice of goods abroad: opens the place where the missing fact is filled in
-  ///
-  /// In en, this message translates to:
-  /// **'Check the VAT number'**
-  String get goodsAbroadDoCheck;
-
-  /// Button in the notice of goods abroad: opens the place where the missing fact is filled in
-  ///
-  /// In en, this message translates to:
-  /// **'Check again'**
-  String get goodsAbroadDoCheckAgain;
-
-  /// Button in the notice of goods abroad: opens the place where the missing fact is filled in
-  ///
-  /// In en, this message translates to:
-  /// **'Open the customer’s record'**
-  String get goodsAbroadDoCustomer;
-
-  /// Button in the notice of goods abroad: opens the place where the missing fact is filled in
-  ///
-  /// In en, this message translates to:
-  /// **'Choose who sends the goods'**
-  String get goodsAbroadDoSender;
-
-  /// A missing fact or a refusal of a goods line, after "line 2: "
-  ///
-  /// In en, this message translates to:
-  /// **'whether the customer is a business'**
-  String get goodsAbroadFactBuyerCapacity;
-
-  /// A missing fact or a refusal of a goods line, after "line 2: "
-  ///
-  /// In en, this message translates to:
-  /// **'the customer’s VAT number'**
-  String get goodsAbroadFactBuyerVatId;
-
-  /// A missing fact or a refusal of a goods line, after "line 2: "
-  ///
-  /// In en, this message translates to:
-  /// **'the delivery charge stands beside goods with different VAT; invoice these goods separately'**
-  String get goodsAbroadFactCharge;
 
   /// A missing fact of a document with goods
   ///
@@ -38580,107 +38352,11 @@ abstract class AppLocalizations {
   /// **'the country of the delivery address'**
   String get goodsAbroadFactDeliveryCountry;
 
-  /// A missing fact or a refusal of a goods line, after "line 2: "
-  ///
-  /// In en, this message translates to:
-  /// **'a deposit cannot be invoiced for goods that go to another country'**
-  String get goodsAbroadFactDeposit;
-
-  /// A missing fact or a refusal of a goods line, after "line 2: "
-  ///
-  /// In en, this message translates to:
-  /// **'the postal code of the place the goods leave from'**
-  String get goodsAbroadFactFromPostalCode;
-
   /// A missing fact of a goods line, after "line 2: "
   ///
   /// In en, this message translates to:
   /// **'the goods go to or from another country, and nobody has confirmed the home VAT yet'**
   String get goodsAbroadFactHomeVat;
-
-  /// A missing fact or a refusal of a goods line, after "line 2: "
-  ///
-  /// In en, this message translates to:
-  /// **'the postal code of the place the goods go to'**
-  String get goodsAbroadFactPostalCode;
-
-  /// A missing fact or a refusal of a goods line, after "line 2: "
-  ///
-  /// In en, this message translates to:
-  /// **'the customer is a private person in another EU country'**
-  String get goodsAbroadFactPrivate;
-
-  /// A missing fact or a refusal of a goods line, after "line 2: "
-  ///
-  /// In en, this message translates to:
-  /// **'who sends the goods'**
-  String get goodsAbroadFactSender;
-
-  /// A missing fact or a refusal of a goods line, after "line 2: "
-  ///
-  /// In en, this message translates to:
-  /// **'the customer collects goods that leave the European Union; only goods you send are without VAT'**
-  String get goodsAbroadFactSenderCustomer;
-
-  /// A missing fact or a refusal of a goods line, after "line 2: "
-  ///
-  /// In en, this message translates to:
-  /// **'the goods leave from or go to a place with VAT rules of its own, which DesKilo does not know'**
-  String get goodsAbroadFactTerritory;
-
-  /// A missing fact or a refusal of a goods line, after "line 2: "
-  ///
-  /// In en, this message translates to:
-  /// **'the goods go to another country than the customer’s'**
-  String get goodsAbroadFactThirdCountry;
-
-  /// A missing fact or a refusal of a goods line, after "line 2: "
-  ///
-  /// In en, this message translates to:
-  /// **'the check of the customer’s VAT number today'**
-  String get goodsAbroadFactVatCheck;
-
-  /// A missing fact or a refusal of a goods line, after "line 2: "
-  ///
-  /// In en, this message translates to:
-  /// **'the check of the customer’s VAT number; the EU service did not answer, so the invoice waits'**
-  String get goodsAbroadFactVatCheckNoAnswer;
-
-  /// A missing fact or a refusal of a goods line, after "line 2: "
-  ///
-  /// In en, this message translates to:
-  /// **'a VAT number of the customer from an EU country'**
-  String get goodsAbroadFactVatIdCountry;
-
-  /// A missing fact or a refusal of a goods line, after "line 2: "
-  ///
-  /// In en, this message translates to:
-  /// **'a VAT number of the customer from another EU country; the one given is from your own'**
-  String get goodsAbroadFactVatIdHome;
-
-  /// A missing fact or a refusal of a goods line, after "line 2: "
-  ///
-  /// In en, this message translates to:
-  /// **'a valid VAT number of the customer; the EU checking service does not know the one given'**
-  String get goodsAbroadFactVatIdInvalid;
-
-  /// Notice of goods abroad: the goods are without VAT, and why
-  ///
-  /// In en, this message translates to:
-  /// **'Without VAT: you send the goods out of the European Union, to {country}.'**
-  String goodsAbroadFreeExport(String country);
-
-  /// Notice of goods abroad: the goods are without VAT because this number, a reference as it is recorded, was checked
-  ///
-  /// In en, this message translates to:
-  /// **'The customer’s VAT number {number} was checked and is valid.'**
-  String goodsAbroadFreeNumber(String number);
-
-  /// Notice of goods abroad: the goods are without VAT, and why
-  ///
-  /// In en, this message translates to:
-  /// **'Without VAT: goods for a business in {country}.'**
-  String goodsAbroadFreeUnion(String country);
 
   /// Button, and title of its sheet
   ///
@@ -38693,12 +38369,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Somebody who may manage customers can add the country.'**
   String get goodsAbroadManagerAdds;
-
-  /// Notice of goods abroad
-  ///
-  /// In en, this message translates to:
-  /// **'An invoice written by hand does not know where the goods go. Make an order for this customer: goods for another country can be invoiced from there.'**
-  String get goodsAbroadOrderCan;
 
   /// No button: the customer has an own profile
   ///
@@ -38815,12 +38485,6 @@ abstract class AppLocalizations {
   /// **'By the delivery term {term} the business sends the goods, itself or with a carrier it ordered. Choose which.'**
   String goodsAbroadSenderTermOpen(String term);
 
-  /// the VAT numbers a customer has in other countries, and the one a quote or an order is sold with; a number in it is a reference
-  ///
-  /// In en, this message translates to:
-  /// **'Sold with the customer’s VAT number {number}.'**
-  String goodsAbroadSoldWith(String number);
-
   /// Heading of the notice: goods abroad, everything is said
   ///
   /// In en, this message translates to:
@@ -38845,65 +38509,23 @@ abstract class AppLocalizations {
   /// **'DesKilo could not check whether these goods can be invoiced.'**
   String get goodsAbroadUnread;
 
-  /// Fields of who sends the goods and where they go
+  /// The button beside a delivery of an order that takes goods of it back.
   ///
   /// In en, this message translates to:
-  /// **'Taken from the delivery term {term}.'**
-  String goodsAbroadWayFromTerm(String term);
+  /// **'Take goods back'**
+  String get goodsBackAction;
 
-  /// Fields of who sends the goods and where they go
+  /// Said when nothing of the delivery is with the customer any more.
   ///
   /// In en, this message translates to:
-  /// **'This does not fit the delivery term {term}. Choose another sender or another term.'**
-  String goodsAbroadWayNotTerm(String term);
+  /// **'Everything of this delivery is already back.'**
+  String get goodsBackNothing;
 
-  /// Fields of who sends the goods and where they go
+  /// Asked when a delivery held several items and one of them comes back.
   ///
   /// In en, this message translates to:
-  /// **'Where do the goods go?'**
-  String get goodsAbroadWayTo;
-
-  /// Fields of who sends the goods and where they go
-  ///
-  /// In en, this message translates to:
-  /// **'The customer collects them. Without a country they count as staying in {country}.'**
-  String goodsAbroadWayToHint(String country);
-
-  /// Notice of goods abroad
-  ///
-  /// In en, this message translates to:
-  /// **'Save the draft. It then says here whether these goods are without VAT, and what is missing.'**
-  String get goodsAbroadWhenSaved;
-
-  /// Notice of goods abroad: why the goods cannot be invoiced, and what can be done today
-  ///
-  /// In en, this message translates to:
-  /// **'A deposit for goods that go to another country cannot be invoiced yet. Invoice the goods whole, once they are delivered.'**
-  String get goodsAbroadWhyDeposit;
-
-  /// Notice of goods abroad: why the goods cannot be invoiced, and what can be done today
-  ///
-  /// In en, this message translates to:
-  /// **'The customer is a private person in another EU country. DesKilo cannot invoice goods sent there yet. If the customer is a business, say so in the customer’s record.'**
-  String get goodsAbroadWhyPrivate;
-
-  /// Notice of goods abroad: why the goods cannot be invoiced, and what can be done today
-  ///
-  /// In en, this message translates to:
-  /// **'Goods that leave the European Union are without VAT only when you send them yourself or order the carrier. If you do, choose it as the sender.'**
-  String get goodsAbroadWhySenderCustomer;
-
-  /// Notice of goods abroad: why the goods cannot be invoiced, and what can be done today
-  ///
-  /// In en, this message translates to:
-  /// **'The goods leave from or go to a place with VAT rules of its own, such as an island or Monaco. DesKilo does not know them. Ask your accountant how to invoice this sale.'**
-  String get goodsAbroadWhyTerritory;
-
-  /// Notice of goods abroad: why the goods cannot be invoiced, and what can be done today
-  ///
-  /// In en, this message translates to:
-  /// **'The goods go to another country than the customer’s. DesKilo cannot invoice this yet. Have them delivered in the customer’s country, or ask your accountant.'**
-  String get goodsAbroadWhyThirdCountry;
+  /// **'Which goods come back?'**
+  String get goodsBackWhich;
 
   /// #4561 the goods delivery of an invoice or a quote
   ///
@@ -39384,6 +39006,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{date}: {count, plural, one{1 line} other{{count} lines}}'**
   String goodsDeliveryRow(String date, int count);
+
+  /// After what is left to deliver of a line: how much of it came back from the customer and is sent again. {quantity} arrives formatted.
+  ///
+  /// In en, this message translates to:
+  /// **'{quantity} came back and are sent again'**
+  String goodsLineAgain(String quantity);
 
   /// #4561 the goods delivery of an invoice or a quote
   ///
@@ -44818,7 +44446,7 @@ abstract class AppLocalizations {
   /// #895 reverse charge: invoiceGapMissingBuyerVatId
   ///
   /// In en, this message translates to:
-  /// **'The customer\'s VAT number is missing — without it this invoice cannot leave out the VAT.'**
+  /// **'The customer\'s VAT number is missing — a reverse-charged invoice must name it.'**
   String get invoiceGapMissingBuyerVatId;
 
   /// Gap: BR-E-10 — no exemption reason
@@ -44850,12 +44478,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'the post code of the workspace address'**
   String get invoiceGapMissingSellerPostalCode;
-
-  /// Goods sold inside the EU without VAT: the day of delivery or the country is missing
-  ///
-  /// In en, this message translates to:
-  /// **'The day of delivery or the country the goods went to is missing — goods sold to a company in another EU country without VAT must name both.'**
-  String get invoiceGapMissingUnionDelivery;
 
   /// Gap: BR-S-02 — a seller that charges VAT without its VAT number
   ///
@@ -62301,6 +61923,12 @@ abstract class AppLocalizations {
   /// **'Cancel the order'**
   String get orderCancelAction;
 
+  /// Said when a sales order is cancelled whose linked customer has its own order complete or closed.
+  ///
+  /// In en, this message translates to:
+  /// **'Your customer\'s own order is already complete or closed, so this order can no longer be cancelled.'**
+  String get orderCancelBuyerDone;
+
   /// sales orders: the orders list, editor and page (#4623)
   ///
   /// In en, this message translates to:
@@ -72964,6 +72592,96 @@ abstract class AppLocalizations {
   /// **'Who paid?'**
   String get purchaseEntryWhoPaid;
 
+  /// Refusal: the goods sent in place of the rejected ones already arrived.
+  ///
+  /// In en, this message translates to:
+  /// **'Others already arrived in their place, so this can no longer be taken back.'**
+  String get purchaseGoodsAgainCame;
+
+  /// On a purchase order: rejected goods that do not come again. {quantity} arrives formatted with its unit: 3 pieces.
+  ///
+  /// In en, this message translates to:
+  /// **'Rejected and closed: {quantity} of {item}'**
+  String purchaseGoodsAgainClosedLine(String quantity, String item);
+
+  /// A line of a purchase order, below the rejected quantity: how much of it the supplier sends again. {quantity} arrives formatted with its unit: 3 pieces.
+  ///
+  /// In en, this message translates to:
+  /// **'{quantity} come again'**
+  String purchaseGoodsAgainCount(String quantity);
+
+  /// Recording a delivery of an order shared with a linked supplier, below a rejected quantity. {supplier} is the supplier's name.
+  ///
+  /// In en, this message translates to:
+  /// **'{supplier} says whether these goods are sent again.'**
+  String purchaseGoodsAgainLinked(String supplier);
+
+  /// Said when a delivery with rejected goods is sent off without an answer.
+  ///
+  /// In en, this message translates to:
+  /// **'Please say what happens with the rejected goods.'**
+  String get purchaseGoodsAgainMissing;
+
+  /// Below the second answer.
+  ///
+  /// In en, this message translates to:
+  /// **'They are not open on the order. If they were billed, the supplier owes you a credit note.'**
+  String get purchaseGoodsAgainNoHint;
+
+  /// Button on a purchase order: rejected goods that counted as closed are sent again.
+  ///
+  /// In en, this message translates to:
+  /// **'They are sent again after all'**
+  String get purchaseGoodsAgainOpen;
+
+  /// On a purchase order: rejected goods that come again. {quantity} arrives formatted with its unit: 3 pieces.
+  ///
+  /// In en, this message translates to:
+  /// **'Rejected and sent again: {quantity} of {item}'**
+  String purchaseGoodsAgainOpenLine(String quantity, String item);
+
+  /// Recording a delivery, below a rejected quantity: heads the two answers.
+  ///
+  /// In en, this message translates to:
+  /// **'What happens with the rejected goods?'**
+  String get purchaseGoodsAgainQuestion;
+
+  /// Button on a purchase order: rejected goods that were to be sent again are closed.
+  ///
+  /// In en, this message translates to:
+  /// **'They do not come any more'**
+  String get purchaseGoodsAgainStop;
+
+  /// Button that closes the rejected goods, beside Cancel on one line of a phone: keep it short.
+  ///
+  /// In en, this message translates to:
+  /// **'Close the matter'**
+  String get purchaseGoodsAgainStopConfirm;
+
+  /// The question before rejected goods are closed. {quantity} arrives formatted with its unit: 3 pieces.
+  ///
+  /// In en, this message translates to:
+  /// **'{quantity} of {item} are then no longer open on the order. If they were billed, the supplier owes you a credit note.'**
+  String purchaseGoodsAgainStopText(String quantity, String item);
+
+  /// Title of the question before rejected goods are closed.
+  ///
+  /// In en, this message translates to:
+  /// **'Do these goods not come any more?'**
+  String get purchaseGoodsAgainStopTitle;
+
+  /// First answer to what happens with rejected goods.
+  ///
+  /// In en, this message translates to:
+  /// **'The supplier sends them again'**
+  String get purchaseGoodsAgainYes;
+
+  /// Below the first answer.
+  ///
+  /// In en, this message translates to:
+  /// **'The quantity is open again on the order.'**
+  String get purchaseGoodsAgainYesHint;
+
   /// #2573 link a received e-invoice to a purchase document
   ///
   /// In en, this message translates to:
@@ -76919,12 +76637,6 @@ abstract class AppLocalizations {
   /// **'{n, plural, one{1 subscription} other{{n} subscriptions}}'**
   String recordJoinKindSubscriptions(int n);
 
-  /// how many of the kind vat_numbers move with a joining, a part of the sentence recordJoinMoves
-  ///
-  /// In en, this message translates to:
-  /// **'{n, plural, one{1 VAT number} other{{n} VAT numbers}}'**
-  String recordJoinKindVatNumbers(int n);
-
   /// more records match than are listed; n is how many
   ///
   /// In en, this message translates to:
@@ -80014,18 +79726,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The TSE has not answered since before the cutoff: new sales wait for it, or for the owner\'s decision to reopen selling.'**
   String get refusalTillOutageCutoff;
-
-  /// a further VAT number of a customer was typed without the two letters of its country
-  ///
-  /// In en, this message translates to:
-  /// **'A VAT number begins with the two letters of its country, for example DE123456789.'**
-  String get refusalVatNumberCountry;
-
-  /// a further VAT number of a customer is from the country its first VAT number is from
-  ///
-  /// In en, this message translates to:
-  /// **'The customer’s first VAT number is already from this country. Change that one instead.'**
-  String get refusalVatNumberFirst;
 
   /// #2356: refusalVatRateVersioned
   ///
@@ -105226,6 +104926,90 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Choose a supplier.'**
   String get stockRequiredSupplier;
+
+  /// The form in which goods a customer returned are taken back: the buyer told how much it accepted, and only what it refused can be sent again. quantity arrives formatted.
+  ///
+  /// In en, this message translates to:
+  /// **'Your customer accepted the rest: at most {quantity} {unit} can be sent again. If you take more back, do it in a return of its own with “The matter is closed”.'**
+  String stockReversalAgainAccepted(String quantity, String unit);
+
+  /// The form in which goods a customer returned are taken back: the buyer accepted all that is left, so nobody is asked whether the goods are sent again.
+  ///
+  /// In en, this message translates to:
+  /// **'Your customer accepted these goods. They are not sent again: the matter is closed. Credit them if they were invoiced.'**
+  String get stockReversalAgainAllAccepted;
+
+  /// The form in which goods a customer returned are taken back: refused, because the order was closed or cancelled meanwhile.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing more is delivered on this order: its rest is closed, or it was cancelled. Choose “The matter is closed”.'**
+  String get stockReversalAgainClosed;
+
+  /// The form in which goods a customer returned are taken back: what was answered, beside a return in the list of returns.
+  ///
+  /// In en, this message translates to:
+  /// **'Sent again'**
+  String get stockReversalAgainEntryYes;
+
+  /// The form in which goods a customer returned are taken back: said when it is sent off without an answer.
+  ///
+  /// In en, this message translates to:
+  /// **'Please say what happens with these goods.'**
+  String get stockReversalAgainMissing;
+
+  /// The form in which goods a customer returned are taken back: the second answer, nothing more comes for these goods.
+  ///
+  /// In en, this message translates to:
+  /// **'The matter is closed'**
+  String get stockReversalAgainNo;
+
+  /// The form in which goods a customer returned are taken back: refused, because the goods left without a delivery.
+  ///
+  /// In en, this message translates to:
+  /// **'These goods did not leave on a delivery of an order, so they cannot be sent again. Choose “The matter is closed”.'**
+  String get stockReversalAgainNoDelivery;
+
+  /// The form in which goods a customer returned are taken back: below the second answer.
+  ///
+  /// In en, this message translates to:
+  /// **'They are not open again on the order. Credit them with a credit note if they were invoiced.'**
+  String get stockReversalAgainNoHint;
+
+  /// The form in which goods a customer returned are taken back: refused, when a return whose goods are sent again is corrected after its order was closed or cancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'The order of these goods is closed or cancelled, so this return can no longer be corrected.'**
+  String get stockReversalAgainNotCorrected;
+
+  /// The form in which goods a customer returned are taken back: the question over the two answers.
+  ///
+  /// In en, this message translates to:
+  /// **'What happens with these goods?'**
+  String get stockReversalAgainQuestion;
+
+  /// The form in which goods a customer returned are taken back: said at the answers when only a part of a line comes back whose pieces the order names.
+  ///
+  /// In en, this message translates to:
+  /// **'The order names the pieces of this line: only the whole line can be sent again, not a part of it.'**
+  String get stockReversalAgainWhole;
+
+  /// The form in which goods a customer returned are taken back: a line whose pieces the order names, of which the customer accepted some.
+  ///
+  /// In en, this message translates to:
+  /// **'This line is delivered whole only, and at least a part of it was accepted: it cannot be sent again.'**
+  String get stockReversalAgainWholeAccepted;
+
+  /// The form in which goods a customer returned are taken back: the first answer, the supplier sends such goods again on the same order.
+  ///
+  /// In en, this message translates to:
+  /// **'They are sent again'**
+  String get stockReversalAgainYes;
+
+  /// The form in which goods a customer returned are taken back: below the first answer.
+  ///
+  /// In en, this message translates to:
+  /// **'The quantity is open again on the order. No credit note is needed.'**
+  String get stockReversalAgainYesHint;
 
   /// #4172 stock returns and counts screens
   ///

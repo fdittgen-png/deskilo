@@ -74,10 +74,15 @@ abstract interface class CustomerVatNumberRepository {
   Future<CustomerVatNumbers> remove(String workspaceId, String subjectId, String numberId);
 }
 
-/// [vatId] in capitals without spaces and signs, to compare two of them. A Greek number begins with EL, and with GR when it was
-/// written with the country's code: both are one number, as the server reads them.
-String bareVatId(String vatId) =>
-    vatId.toUpperCase().replaceAll(RegExp('[^A-Z0-9]'), '').replaceFirst(RegExp('^GR(?=[0-9])'), 'EL');
+/// The two letters VAT numbers of the country [code] begin with: its code, only Greece writes EL.
+String vatIdPrefixOf(String code) => code == 'GR' ? 'EL' : code;
+
+/// [vatId] in capitals without spaces and signs, to compare two of them. A Greek number that was written with the country's code
+/// is the one that begins with EL, as the server reads it.
+String bareVatId(String vatId) => vatId
+    .toUpperCase()
+    .replaceAll(RegExp('[^A-Z0-9]'), '')
+    .replaceFirstMapped(RegExp('^[A-Z]{2}'), (prefix) => vatIdPrefixOf(prefix[0]!));
 
 /// The two letters [vatId] begins with; '' for a number that names no country.
 String vatIdPrefix(String vatId) => RegExp('^[A-Z]{2}').stringMatch(bareVatId(vatId)) ?? '';

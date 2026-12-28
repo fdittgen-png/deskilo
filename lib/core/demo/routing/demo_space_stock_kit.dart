@@ -216,7 +216,7 @@ class DemoStock {
           (await itemGroups.effective(id, item)).groupId == group,
     )).expiresOn;
     final store = DemoDeliveryStore(ledger, tags, expiry, itemGroups.trackingOf);
-    _saysBack(fixture, key, demoGoodsDeliveryOf(money, () => ledger, now)..store = store);
+    _saysBack(fixture, key, demoGoodsDeliveryOf(money, () => ledger, now)..follow(store, reversals));
     // #4558, #4561; #4623 SO5: the orders deliver too
     seeded =
         (key == DemoSpaceKey.home

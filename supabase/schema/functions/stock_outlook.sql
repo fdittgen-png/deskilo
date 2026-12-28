@@ -8,7 +8,7 @@ CREATE OR REPLACE FUNCTION public.stock_outlook(p_workspace_id uuid)
 AS $function$
   with open_line as (
     select l.service_id as item_id, nullif(btrim(l.unit), '') as unit,
-           l.quantity - l.received_quantity - l.rejected_quantity as quantity,
+           l.quantity - l.received_quantity - l.rejected_quantity + l.replaced_quantity as quantity,
            case when o.state = 'draft' then 'draft' else 'order' end as kind
       from public.purchase_orders o
       join public.purchase_order_lines l on l.order_id = o.id

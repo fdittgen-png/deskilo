@@ -165,6 +165,8 @@ void _deliverOrders(
         .forLine(customerId, itemId: line.itemId, variantId: line.variantId, unit: line.unit))
     ..orderDelivery = orders.deliveryOf
     ..destinations = orders.destinationsOf
+    ..buyerTold = ((orderId, lineId) => orders.buyerTold?.call(orderId, lineId))
+    ..orderStands = ((orderId) => orders.standing(key.id, orderId))
     ..onDelivered = orders.noteDelivered
     ..onTracked = orders.noteTracked
     ..onShipped = () async => orders.onShipped?.call(key.id);

@@ -55,17 +55,24 @@ List<GoodsLine> goodsLinesOfQuote(Iterable<StandaloneLine> lines) => [
 
 /// A goods line with what was delivered of it and what is left.
 class DeliverableLine {
-  const DeliverableLine({
+  DeliverableLine({
     required this.lineId,
     required this.label,
     required this.ordered,
     required this.delivered,
-  });
+    ExactQuantity? again,
+  }) : again = again ?? ExactQuantity.zero;
 
   final String lineId;
   final String label;
   final ExactQuantity ordered;
   final ExactQuantity delivered;
+
+  /// How much came back to be sent again, over all deliveries.
+  final ExactQuantity again;
+
+  /// How much of [left] is there because goods came back: none once others left for them.
+  ExactQuantity get openAgain => again < left ? again : left;
 
   ExactQuantity get left =>
       delivered >= ordered ? ExactQuantity.zero : ordered - delivered;
@@ -81,6 +88,8 @@ class GoodsDelivery {
     this.deliveredOn,
     this.handover = const DocumentHandover(),
     this.carriage = const DeliveryCarriage(),
+    this.again = const {},
+    this.movements = const [],
   });
 
   final String id;
@@ -94,6 +103,12 @@ class GoodsDelivery {
 
   /// Line id -> quantity delivered.
   final Map<String, ExactQuantity> lines;
+
+  /// Line id -> how much of it came back and is sent again: it does not count as delivered. Empty when nothing did.
+  final Map<String, ExactQuantity> again;
+
+  /// The stock movements the goods left with, from which they are taken back; empty when the reader is told none.
+  final List<String> movements;
 
   /// How the goods changed hands and the address they went to, as the document confirmed them; neither on a delivery from
   /// before.
@@ -123,15 +138,18 @@ class DeliveryCarriage {
   final String trackingCode;
 }
 
-/// The goods lines of a document with what its deliveries took out of each.
+/// The goods lines of a document with what its deliveries took out of each; goods that came back to be sent again are open.
 List<DeliverableLine> deliverableLines(
   Iterable<GoodsLine> lines,
   Iterable<GoodsDelivery> deliveries,
 ) {
   final delivered = <String, ExactQuantity>{};
+  final again = <String, ExactQuantity>{};
   for (final d in deliveries) {
     for (final MapEntry(:key, :value) in d.lines.entries) {
-      delivered[key] = (delivered[key] ?? ExactQuantity.zero) + value;
+      final back = d.again[key] ?? ExactQuantity.zero;
+      delivered[key] = (delivered[key] ?? ExactQuantity.zero) + value - back;
+      again[key] = (again[key] ?? ExactQuantity.zero) + back;
     }
   }
   return [
@@ -141,6 +159,7 @@ List<DeliverableLine> deliverableLines(
         label: l.label,
         ordered: l.quantity,
         delivered: delivered[l.lineId] ?? ExactQuantity.zero,
+        again: again[l.lineId] ?? ExactQuantity.zero,
       ),
   ];
 }

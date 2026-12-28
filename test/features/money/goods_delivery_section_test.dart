@@ -4,17 +4,20 @@
 // line still to deliver; a quantity above what is left is said under its field and nothing is sent; a delivery within
 // it is sent once and the section reads again; a line delivered in full says so; the server's refusal is worded. At 390
 // and 1440.
+import 'package:deskilo/app/feature_sheets_wiring.dart' show goodsBackFromStock;
 import 'package:deskilo/app/goods_leave_from.dart';
 import 'package:deskilo/core/codes/pg_code.dart';
 import 'package:deskilo/features/money/domain/customer_address.dart' show CustomerAddressDraft;
 import 'package:deskilo/features/money/domain/document_handover.dart' show HandoverAddress;
 import 'package:deskilo/features/money/domain/goods_delivery_refusal.dart';
+import 'package:deskilo/features/money/presentation/goods_back_seam.dart';
 import 'package:deskilo/features/money/presentation/goods_delivery_section.dart';
 import 'package:deskilo/features/money/providers/goods_delivery_providers.dart';
 import 'package:deskilo/l10n/app_localizations_en.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart'
     show ExactQuantity;
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
@@ -84,6 +87,7 @@ Future<void> _pump(
   bool canDeliver = true,
   Map<String, HandoverAddress> destinations = const {},
   String? place,
+  GoodsBackSeam? back,
 }) => pumpApp(
   tester,
   Scaffold(
@@ -102,9 +106,10 @@ Future<void> _pump(
   overrides: [
     // the test says the place itself
     for (final o in standardTestOverrides())
-      if (!identical(o, goodsLeaveFromApp)) o,
+      if (!identical(o, goodsLeaveFromApp) && !identical(o, goodsBackFromStock)) o,
     goodsDeliveryPortProvider.overrideWithValue(port),
     goodsLeaveFromProvider.overrideWithValue(place),
+    goodsBackSeamProvider.overrideWithValue(back),
   ],
 );
 
@@ -115,7 +120,51 @@ Future<void> _frames(WidgetTester tester) async {
   }
 }
 
+/// Lets the reads answer and the page follow.
+Future<void> _settled(WidgetTester tester) async {
+  for (var i = 0; i < 4; i++) {
+    await tester.pump(const Duration(milliseconds: 100));
+  }
+}
+
+/// The stock's side in a test: says whether it is offered, and what comes back is open again.
+class _FakeBack implements GoodsBackSeam {
+  _FakeBack(this.port, {this.on = true});
+  final _FakePort port;
+  final bool on;
+  final asked = <List<String>>[];
+
+  @override
+  bool offered(WidgetRef ref) => on;
+
+  @override
+  Future<bool> takeBack(BuildContext context, WidgetRef ref, {required String workspaceId, required List<String> movementIds}) async {
+    asked.add(movementIds);
+    port.made[0] = GoodsDelivery(id: 'd1', deliveredAt: DateTime(2026, 12, 3), lines: port.made[0].lines, movements: const ['mv-1'], again: {'l1': q('3')});
+    return true;
+  }
+}
+
 void main() {
+  for (final on in [true, false]) {
+    testWidgets('refused goods taken back to be sent again are open on the order again (offered: $on)', (tester) async {
+      final port = _FakePort()
+        ..made.add(GoodsDelivery(id: 'd1', deliveredAt: DateTime(2026, 12, 3), lines: {'l1': q('5'), 'l2': q('2')}, movements: const ['mv-1']));
+      final back = _FakeBack(port, on: on);
+      await _pump(tester, port, const Size(390, 844), back: back);
+      await _settled(tester);
+      expect(find.byKey(const ValueKey('goods-deliver')), findsNothing, reason: 'all of it was delivered');
+      final way = find.byKey(const ValueKey('goods-delivery-back-d1'));
+      expect(way, on ? findsOneWidget : findsNothing);
+      if (!on) return;
+      await tester.tap(way);
+      await _settled(tester);
+      expect(back.asked, [['mv-1']]);
+      expect(find.text('${_en.goodsLineLeft('3', '5')}\n${_en.goodsLineAgain('3')}'), findsOneWidget, reason: 'each on a line of its own');
+      expect(find.byKey(const ValueKey('goods-deliver')), findsOneWidget, reason: 'the 3 can be delivered');
+    });
+  }
+
   for (final size in const [Size(390, 844), Size(1440, 900)]) {
     group('at ${size.width.toInt()}', () {
       for (final (place, said) in const [('Site B › Shop', 'Today · from Site B › Shop'), (null, 'Today')]) {

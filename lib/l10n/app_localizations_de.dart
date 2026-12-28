@@ -15119,40 +15119,6 @@ class AppLocalizationsDe extends AppLocalizations {
   String get customerSupplierSuggested => 'Gleicher Name wie der Kunde';
 
   @override
-  String get customerVatNumberAdd => 'Neue USt-IdNr.';
-
-  @override
-  String get customerVatNumberHint =>
-      'Sie beginnt mit den zwei Buchstaben ihres Landes, zum Beispiel DE123456789. Sie ersetzt die Nummer, die der Kunde aus diesem Land schon hat.';
-
-  @override
-  String get customerVatNumberRemove => 'Entfernen';
-
-  @override
-  String get customerVatNumberRemoveFailed =>
-      'Die USt-IdNr. wurde nicht entfernt. Versuchen Sie es noch einmal.';
-
-  @override
-  String get customerVatNumberRemoveText =>
-      'Bereits ausgestellte Rechnungen behalten diese Nummer. Offene Angebote und Aufträge nehmen eine andere Nummer des Kunden.';
-
-  @override
-  String customerVatNumberRemoveTitle(String number) {
-    return '$number entfernen?';
-  }
-
-  @override
-  String get customerVatNumberSaveFailed =>
-      'Die USt-IdNr. wurde nicht gespeichert. Versuchen Sie es noch einmal.';
-
-  @override
-  String get customerVatNumbersNone =>
-      'Noch keine USt-IdNr. eines anderen Landes.';
-
-  @override
-  String get customerVatNumbersTitle => 'USt-IdNrn. in anderen Ländern';
-
-  @override
   String get customerWithoutName => 'Kunde ohne Namen';
 
   @override
@@ -17501,9 +17467,6 @@ class AppLocalizationsDe extends AppLocalizations {
   String get documentNoVatExport => 'Der Kunde ist außerhalb der EU';
 
   @override
-  String get documentNoVatGoodsLeave => 'Die Ware verlässt die EU';
-
-  @override
   String documentNoVatLine(String reason) {
     return 'Keine MwSt.: $reason';
   }
@@ -17517,10 +17480,6 @@ class AppLocalizationsDe extends AppLocalizations {
       'Reverse Charge, die Steuer schuldet der Kunde';
 
   @override
-  String get documentNoVatUnionGoods =>
-      'Die Ware geht an eine Firma in einem anderen EU-Land';
-
-  @override
   String get documentNoVatZeroRate => 'Der Satz beträgt 0 %';
 
   @override
@@ -17532,23 +17491,6 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get documentTermsLabel => 'Zahlungsbedingungen';
-
-  @override
-  String documentVatIdByItself(String number) {
-    return 'Von selbst: $number';
-  }
-
-  @override
-  String get documentVatIdField => 'USt-IdNr. des Kunden';
-
-  @override
-  String documentVatIdGone(String number) {
-    return 'Der Kunde hat die USt-IdNr. $number nicht mehr. Wählen Sie eine andere.';
-  }
-
-  @override
-  String get documentVatIdHelper =>
-      'Von selbst ist es die Nummer des Landes, in das die Ware geht, sonst die erste des Kunden.';
 
   @override
   String documentVatRateLine(String rate, String amount) {
@@ -25144,72 +25086,13 @@ class AppLocalizationsDe extends AppLocalizations {
       'Bei der Lieferadresse fehlt das Land.';
 
   @override
-  String get goodsAbroadAskBuyerCapacity =>
-      'In den Angaben des Kunden steht nicht, ob er ein Unternehmen ist.';
-
-  @override
-  String get goodsAbroadAskBuyerVatId => 'Die USt-IdNr. des Kunden fehlt.';
-
-  @override
   String get goodsAbroadAskCustomerCountry =>
       'Beim Kunden fehlt das Land. Davon hängt die Umsatzsteuer der Ware ab.';
-
-  @override
-  String get goodsAbroadAskFromPostalCode =>
-      'Die Postleitzahl des Ortes, an dem die Ware abgeht, fehlt oder ist unvollständig.';
 
   @override
   String goodsAbroadAskHomeVat(String from, String to) {
     return 'Die Ware geht von $from nach $to. Jemand muss sagen, dass die inländische Umsatzsteuer richtig ist.';
   }
-
-  @override
-  String get goodsAbroadAskPostalCode =>
-      'Die Postleitzahl des Ortes, an den die Ware geht, fehlt oder ist unvollständig.';
-
-  @override
-  String get goodsAbroadAskSender =>
-      'Es steht nicht da, wer die Ware versendet, oder es passt nicht zur Lieferbedingung.';
-
-  @override
-  String get goodsAbroadAskVatCheck =>
-      'Die USt-IdNr. des Kunden muss geprüft werden. Für eine Rechnung geschieht das an ihrem Tag.';
-
-  @override
-  String get goodsAbroadAskVatCheckNoAnswer =>
-      'Der Prüfdienst der EU hat nicht geantwortet. Die Rechnung wartet, bis er antwortet.';
-
-  @override
-  String get goodsAbroadAskVatIdCountry =>
-      'Die USt-IdNr. des Kunden ist aus keinem EU-Land.';
-
-  @override
-  String get goodsAbroadAskVatIdHome =>
-      'Die USt-IdNr. des Kunden ist aus Ihrem eigenen Land. Sie muss aus einem anderen EU-Land sein.';
-
-  @override
-  String get goodsAbroadAskVatIdInvalid =>
-      'Der Prüfdienst der EU kennt die USt-IdNr. des Kunden nicht.';
-
-  @override
-  String get goodsAbroadByIssuer =>
-      'Das kann jemand tun, der Rechnungen ausstellen darf.';
-
-  @override
-  String get goodsAbroadByManager =>
-      'Das kann jemand tun, der Kunden verwalten darf.';
-
-  @override
-  String get goodsAbroadByOwner =>
-      'Das kann jemand tun, der die Angaben des Unternehmens ändern darf.';
-
-  @override
-  String get goodsAbroadByPerson =>
-      'Diese Person pflegt ihre Angaben selbst und kann das in ihrem Profil ergänzen.';
-
-  @override
-  String get goodsAbroadCheckOff =>
-      'Die Prüfung der USt-IdNr. ist ausgeschaltet. Jemand, der die Funktionen des Unternehmens verwaltet, kann sie einschalten.';
 
   @override
   String goodsAbroadConfirming(String from, String to) {
@@ -25218,33 +25101,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get goodsAbroadCustomerAbroad =>
-      'Der Kunde ist in einem anderen Land oder wird nicht wie ein inländischer besteuert, und DesKilo hat für diesen Verkauf noch keine Regel. Diese Ware kann hier nicht berechnet werden.';
-
-  @override
-  String get goodsAbroadDoBusiness => 'Angaben Ihres Unternehmens öffnen';
-
-  @override
-  String get goodsAbroadDoCheck => 'USt-IdNr. prüfen';
-
-  @override
-  String get goodsAbroadDoCheckAgain => 'Noch einmal prüfen';
-
-  @override
-  String get goodsAbroadDoCustomer => 'Angaben des Kunden öffnen';
-
-  @override
-  String get goodsAbroadDoSender => 'Wählen, wer die Ware versendet';
-
-  @override
-  String get goodsAbroadFactBuyerCapacity => 'ob der Kunde ein Unternehmen ist';
-
-  @override
-  String get goodsAbroadFactBuyerVatId =>
-      'die Umsatzsteuer-Nummer des Kunden (USt-IdNr.)';
-
-  @override
-  String get goodsAbroadFactCharge =>
-      'die Lieferkosten stehen neben Ware mit unterschiedlicher Mehrwertsteuer; berechnen Sie diese Ware getrennt';
+      'Der Kunde ist in einem anderen Land oder wird nicht wie ein inländischer besteuert. DesKilo stellt Waren vorerst nur Kunden im Inland in Rechnung.';
 
   @override
   String get goodsAbroadFactCustomerCountry => 'das Land des Kunden';
@@ -25253,74 +25110,8 @@ class AppLocalizationsDe extends AppLocalizations {
   String get goodsAbroadFactDeliveryCountry => 'das Land der Lieferadresse';
 
   @override
-  String get goodsAbroadFactDeposit =>
-      'eine Anzahlung kann für Ware in ein anderes Land nicht berechnet werden';
-
-  @override
-  String get goodsAbroadFactFromPostalCode =>
-      'die Postleitzahl des Ortes, an dem die Ware abgeht';
-
-  @override
   String get goodsAbroadFactHomeVat =>
       'die Ware geht in ein anderes Land oder kommt von dort, und noch niemand hat die inländische Umsatzsteuer bestätigt';
-
-  @override
-  String get goodsAbroadFactPostalCode =>
-      'die Postleitzahl des Ortes, an den die Ware geht';
-
-  @override
-  String get goodsAbroadFactPrivate =>
-      'der Kunde ist eine Privatperson in einem anderen EU-Land';
-
-  @override
-  String get goodsAbroadFactSender => 'wer die Ware versendet';
-
-  @override
-  String get goodsAbroadFactSenderCustomer =>
-      'der Kunde holt Ware ab, die die Europäische Union verlässt; ohne Mehrwertsteuer ist nur Ware, die Sie versenden';
-
-  @override
-  String get goodsAbroadFactTerritory =>
-      'die Ware kommt aus oder geht an einen Ort mit eigenen Mehrwertsteuer-Regeln, die DesKilo nicht kennt';
-
-  @override
-  String get goodsAbroadFactThirdCountry =>
-      'die Ware geht in ein anderes Land als das des Kunden';
-
-  @override
-  String get goodsAbroadFactVatCheck =>
-      'die heutige Prüfung der USt-IdNr. des Kunden';
-
-  @override
-  String get goodsAbroadFactVatCheckNoAnswer =>
-      'die Prüfung der USt-IdNr. des Kunden; der Dienst der EU hat nicht geantwortet, darum wartet die Rechnung';
-
-  @override
-  String get goodsAbroadFactVatIdCountry =>
-      'eine USt-IdNr. des Kunden aus einem EU-Land';
-
-  @override
-  String get goodsAbroadFactVatIdHome =>
-      'eine USt-IdNr. des Kunden aus einem anderen EU-Land; die eingetragene ist aus Ihrem eigenen';
-
-  @override
-  String get goodsAbroadFactVatIdInvalid =>
-      'eine gültige USt-IdNr. des Kunden; der Prüfdienst der EU kennt die eingetragene nicht';
-
-  @override
-  String goodsAbroadFreeExport(String country) {
-    return 'Ohne Mehrwertsteuer: Sie versenden die Ware aus der Europäischen Union hinaus, nach $country.';
-  }
-
-  @override
-  String goodsAbroadFreeNumber(String number) {
-    return 'Die USt-IdNr. $number des Kunden wurde geprüft und ist gültig.';
-  }
-
-  @override
-  String goodsAbroadFreeUnion(String country) {
-    return 'Ohne Mehrwertsteuer: Ware für ein Unternehmen in $country.';
-  }
 
   @override
   String get goodsAbroadGiveCountry => 'Land ergänzen';
@@ -25328,10 +25119,6 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get goodsAbroadManagerAdds =>
       'Wer Kunden verwalten darf, kann das Land ergänzen.';
-
-  @override
-  String get goodsAbroadOrderCan =>
-      'Eine frei geschriebene Rechnung weiß nicht, wohin die Ware geht. Legen Sie für diesen Kunden einen Auftrag an: Von dort kann Ware für ein anderes Land berechnet werden.';
 
   @override
   String get goodsAbroadPersonAdds =>
@@ -25410,11 +25197,6 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String goodsAbroadSoldWith(String number) {
-    return 'Verkauft mit der USt-IdNr. $number des Kunden.';
-  }
-
-  @override
   String get goodsAbroadTitleOk =>
       'Diese Ware kann in Rechnung gestellt werden';
 
@@ -25431,46 +25213,13 @@ class AppLocalizationsDe extends AppLocalizations {
       'DesKilo konnte nicht prüfen, ob diese Ware in Rechnung gestellt werden kann.';
 
   @override
-  String goodsAbroadWayFromTerm(String term) {
-    return 'Aus der Lieferbedingung $term übernommen.';
-  }
+  String get goodsBackAction => 'Ware zurücknehmen';
 
   @override
-  String goodsAbroadWayNotTerm(String term) {
-    return 'Das passt nicht zur Lieferbedingung $term. Wählen Sie einen anderen Versender oder eine andere Bedingung.';
-  }
+  String get goodsBackNothing => 'Von dieser Lieferung ist schon alles zurück.';
 
   @override
-  String get goodsAbroadWayTo => 'Wohin geht die Ware?';
-
-  @override
-  String goodsAbroadWayToHint(String country) {
-    return 'Der Kunde holt sie ab. Ohne Land gilt, dass sie hier bleiben: $country.';
-  }
-
-  @override
-  String get goodsAbroadWhenSaved =>
-      'Speichern Sie den Entwurf. Dann steht hier, ob diese Ware ohne Mehrwertsteuer ist und was fehlt.';
-
-  @override
-  String get goodsAbroadWhyDeposit =>
-      'Eine Anzahlung für Ware in ein anderes Land kann noch nicht berechnet werden. Berechnen Sie die Ware ganz, sobald sie geliefert ist.';
-
-  @override
-  String get goodsAbroadWhyPrivate =>
-      'Der Kunde ist eine Privatperson in einem anderen EU-Land. DesKilo kann Ware dorthin noch nicht berechnen. Ist der Kunde ein Unternehmen, dann tragen Sie das in seinen Angaben ein.';
-
-  @override
-  String get goodsAbroadWhySenderCustomer =>
-      'Ware, die die Europäische Union verlässt, ist nur ohne Mehrwertsteuer, wenn Sie sie selbst versenden oder den Transport beauftragen. Tun Sie das, dann wählen Sie es als Versender.';
-
-  @override
-  String get goodsAbroadWhyTerritory =>
-      'Die Ware kommt aus oder geht an einen Ort mit eigenen Mehrwertsteuer-Regeln, zum Beispiel eine Insel oder Monaco. DesKilo kennt sie nicht. Fragen Sie Ihre Steuerberatung, wie Sie diesen Verkauf berechnen.';
-
-  @override
-  String get goodsAbroadWhyThirdCountry =>
-      'Die Ware geht in ein anderes Land als das des Kunden. DesKilo kann das noch nicht berechnen. Lassen Sie sie in das Land des Kunden liefern oder fragen Sie Ihre Steuerberatung.';
+  String get goodsBackWhich => 'Welche Ware kommt zurück?';
 
   @override
   String get goodsDeliverAction => 'Liefern';
@@ -25837,6 +25586,11 @@ class AppLocalizationsDe extends AppLocalizations {
       one: '1 Zeile',
     );
     return '$date: $_temp0';
+  }
+
+  @override
+  String goodsLineAgain(String quantity) {
+    return '$quantity kamen zurück und werden noch einmal geliefert';
   }
 
   @override
@@ -29584,7 +29338,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get invoiceGapMissingBuyerVatId =>
-      'Die USt-IdNr. des Kunden fehlt — ohne sie darf diese Rechnung nicht ohne USt. sein.';
+      'Die USt-IdNr. des Kunden fehlt — eine Reverse-Charge-Rechnung muss sie nennen.';
 
   @override
   String get invoiceGapMissingExemptionReason =>
@@ -29603,10 +29357,6 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get invoiceGapMissingSellerPostalCode =>
       'die Postleitzahl der Workspace-Adresse';
-
-  @override
-  String get invoiceGapMissingUnionDelivery =>
-      'Der Tag der Lieferung oder das Land, in das die Ware ging, fehlt — bei Ware ohne USt. an eine Firma in einem anderen EU-Land müssen beide genannt sein.';
 
   @override
   String get invoiceGapMissingVatId =>
@@ -40886,6 +40636,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String get orderCancelAction => 'Auftrag stornieren';
 
   @override
+  String get orderCancelBuyerDone =>
+      'Die Bestellung Ihres Kunden ist schon vollständig oder abgeschlossen. Dieser Auftrag lässt sich deshalb nicht mehr stornieren.';
+
+  @override
   String get orderCancelKeep => 'Auftrag behalten';
 
   @override
@@ -48131,6 +47885,66 @@ class AppLocalizationsDe extends AppLocalizations {
   String get purchaseEntryWhoPaid => 'Wer hat bezahlt?';
 
   @override
+  String get purchaseGoodsAgainCame =>
+      'An ihrer Stelle ist schon andere Ware angekommen. Das lässt sich nicht mehr zurücknehmen.';
+
+  @override
+  String purchaseGoodsAgainClosedLine(String quantity, String item) {
+    return 'Abgelehnt und abgeschlossen: $quantity $item';
+  }
+
+  @override
+  String purchaseGoodsAgainCount(String quantity) {
+    return '$quantity kommen noch einmal';
+  }
+
+  @override
+  String purchaseGoodsAgainLinked(String supplier) {
+    return '$supplier gibt an, ob diese Ware noch einmal geliefert wird.';
+  }
+
+  @override
+  String get purchaseGoodsAgainMissing =>
+      'Bitte geben Sie an, was mit der abgelehnten Ware geschieht.';
+
+  @override
+  String get purchaseGoodsAgainNoHint =>
+      'Die Ware ist in der Bestellung nicht offen. Wurde sie berechnet, schuldet Ihnen der Lieferant eine Gutschrift.';
+
+  @override
+  String get purchaseGoodsAgainOpen => 'Sie wird doch noch einmal geliefert';
+
+  @override
+  String purchaseGoodsAgainOpenLine(String quantity, String item) {
+    return 'Abgelehnt und noch einmal erwartet: $quantity $item';
+  }
+
+  @override
+  String get purchaseGoodsAgainQuestion =>
+      'Was geschieht mit der abgelehnten Ware?';
+
+  @override
+  String get purchaseGoodsAgainStop => 'Sie kommt nicht mehr';
+
+  @override
+  String get purchaseGoodsAgainStopConfirm => 'Abschließen';
+
+  @override
+  String purchaseGoodsAgainStopText(String quantity, String item) {
+    return '$quantity $item sind dann in der Bestellung nicht mehr offen. Wurde die Ware berechnet, schuldet Ihnen der Lieferant eine Gutschrift.';
+  }
+
+  @override
+  String get purchaseGoodsAgainStopTitle => 'Kommt diese Ware nicht mehr?';
+
+  @override
+  String get purchaseGoodsAgainYes => 'Der Lieferant liefert sie noch einmal';
+
+  @override
+  String get purchaseGoodsAgainYesHint =>
+      'Die Menge ist in der Bestellung wieder offen.';
+
+  @override
   String get purchaseLinkInbox => 'Empfangene Rechnung verknüpfen';
 
   @override
@@ -50757,17 +50571,6 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String recordJoinKindVatNumbers(int n) {
-    String _temp0 = intl.Intl.pluralLogic(
-      n,
-      locale: localeName,
-      other: '$n USt-IdNrn.',
-      one: '1 USt-IdNr.',
-    );
-    return '$_temp0';
-  }
-
-  @override
   String recordJoinMore(int n) {
     String _temp0 = intl.Intl.pluralLogic(
       n,
@@ -53036,14 +52839,6 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get refusalTillOutageCutoff =>
       'Die TSE antwortet seit vor Ablauf der Frist nicht: Neue Verkäufe warten auf sie oder auf die Entscheidung des Inhabers, den Verkauf wieder zu öffnen.';
-
-  @override
-  String get refusalVatNumberCountry =>
-      'Eine USt-IdNr. beginnt mit den zwei Buchstaben ihres Landes, zum Beispiel DE123456789.';
-
-  @override
-  String get refusalVatNumberFirst =>
-      'Die erste USt-IdNr. des Kunden ist schon aus diesem Land. Ändern Sie bitte diese.';
 
   @override
   String get refusalVatRateVersioned =>
@@ -69537,6 +69332,59 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get stockRequiredSupplier => 'Wählen Sie einen Lieferanten.';
+
+  @override
+  String stockReversalAgainAccepted(String quantity, String unit) {
+    return 'Die Kundin oder der Kunde hat den Rest angenommen: Höchstens $quantity $unit werden noch einmal geliefert. Nehmen Sie mehr zurück, dann in einer eigenen Rücknahme mit „Die Sache ist abgeschlossen“.';
+  }
+
+  @override
+  String get stockReversalAgainAllAccepted =>
+      'Die Kundin oder der Kunde hat diese Ware angenommen. Sie wird nicht noch einmal geliefert: Die Sache ist abgeschlossen. Schreiben Sie sie gut, wenn sie berechnet wurde.';
+
+  @override
+  String get stockReversalAgainClosed =>
+      'Zu diesem Auftrag wird nichts mehr geliefert: Sein Rest ist geschlossen, oder er wurde storniert. Wählen Sie „Die Sache ist abgeschlossen“.';
+
+  @override
+  String get stockReversalAgainEntryYes => 'Wird noch einmal geliefert';
+
+  @override
+  String get stockReversalAgainMissing =>
+      'Bitte geben Sie an, was mit dieser Ware geschieht.';
+
+  @override
+  String get stockReversalAgainNo => 'Die Sache ist abgeschlossen';
+
+  @override
+  String get stockReversalAgainNoDelivery =>
+      'Diese Ware ging nicht mit einer Lieferung zu einem Auftrag hinaus und kann deshalb nicht noch einmal geliefert werden. Wählen Sie „Die Sache ist abgeschlossen“.';
+
+  @override
+  String get stockReversalAgainNoHint =>
+      'Die Ware ist im Auftrag nicht wieder offen. Schreiben Sie sie gut, wenn sie berechnet wurde.';
+
+  @override
+  String get stockReversalAgainNotCorrected =>
+      'Der Auftrag zu dieser Ware ist geschlossen oder storniert. Diese Rückgabe kann deshalb nicht mehr korrigiert werden.';
+
+  @override
+  String get stockReversalAgainQuestion => 'Was geschieht mit dieser Ware?';
+
+  @override
+  String get stockReversalAgainWhole =>
+      'Der Auftrag nennt die Stücke dieser Zeile: Nur die ganze Zeile kann noch einmal geliefert werden, nicht ein Teil davon.';
+
+  @override
+  String get stockReversalAgainWholeAccepted =>
+      'Diese Position wird nur im Ganzen geliefert, und mindestens ein Teil davon wurde angenommen: Sie kann nicht noch einmal geliefert werden.';
+
+  @override
+  String get stockReversalAgainYes => 'Sie wird noch einmal geliefert';
+
+  @override
+  String get stockReversalAgainYesHint =>
+      'Die Menge ist im Auftrag wieder offen. Eine Gutschrift ist nicht nötig.';
 
   @override
   String get stockReversalBackTo => 'Die Ware kommt zurück nach';

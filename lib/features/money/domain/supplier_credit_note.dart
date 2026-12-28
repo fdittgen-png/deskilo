@@ -7,6 +7,7 @@ import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 
 import 'purchase.dart';
 import 'purchase_bill_amounts.dart';
+import 'purchase_order_receipt.dart';
 
 /// The bill a credit note names, as the page of the note shows it.
 class CorrectedBill {
@@ -175,7 +176,7 @@ class CreditableLine {
 List<CreditableLine> creditableLinesOf(PurchaseDetail bill, {BillComparison? match, UnitStep? unitStep}) {
   final applied = _Pool([for (final n in bill.creditNotes) if (n.applied) ...n.lines]);
   final drafted = _Pool([for (final n in bill.creditNotes) if (!n.applied && !n.withdrawn) ...n.lines]);
-  final beyond = {for (final c in match?.lines ?? const <LineComparison>[]) c.line.lineNo: c.unmatched};
+  final beyond = {for (final c in match?.lines ?? const <LineComparison>[]) c.line.lineNo: _max0(c.unmatched - c.line.stillComesAgain)};
   final out = <CreditableLine>[];
   for (final l in bill.lines) {
     final charged = _exact(l.quantity);

@@ -964,10 +964,32 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
   Future<void> cancel(String workspaceId, String orderId, {required String reason}) async {
     _check('cancel', write: true);
     final o = _find(workspaceId, orderId);
+    final taken = deliveredOf(o.id, o.invoice?.id);
+    // goods out, or back for good, still count; goods that all came back to be sent again do not
+    if (o.status == OrderStatus.confirmed && taken.values.any((q) => !q.isZero)) {
+      throw const OrderRefusal(OrderRefusalKind.state);
+    }
+    if (o.status == OrderStatus.confirmed && taken.isNotEmpty && await (buyerDone?.call(o.id) ?? Future.value(false))) {
+      throw const OrderRefusal(OrderRefusalKind.buyerDone);
+    }
     _cancel(o, reason);
     await onChanged?.call(workspaceId, orderId, reason);
   }
 
+  /// Whether the linked buyer of an order has its own complete or closed, so that neither is cancelled. Unset, none has.
+  Future<bool> Function(String orderId)? buyerDone;
+
+  /// What the linked buyer of an order was told of one of its lines, and what it accepted. Unset, there is none.
+  ({ExactQuantity sent, ExactQuantity accepted})? Function(String orderId, String lineId)? buyerTold;
+
+  /// Whether the rest of the order [orderId] is closed and whether it is cancelled: goods leave on neither.
+  ({bool closed, bool cancelled}) standing(String workspaceId, String orderId) =>
+      switch (_of(workspaceId).byId(orderId)) {
+        final o? => (closed: o.closed != null, cancelled: o.status == OrderStatus.cancelled),
+        null => (closed: false, cancelled: false),
+      };
+
+  /// Cancels [o] with its [reason]; only a confirmed one is.
   void _cancel(DemoOrderRow o, String reason) {
     if (o.status != OrderStatus.confirmed) throw const OrderRefusal(OrderRefusalKind.state);
     o

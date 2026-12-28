@@ -1,0 +1,100 @@
+{
+  "purchaseGoodsAgainCount": "{quantity} come again",
+  "@purchaseGoodsAgainCount": {
+    "description": "A line of a purchase order, below the rejected quantity: how much of it the supplier sends again. {quantity} arrives formatted with its unit: 3 pieces.",
+    "placeholders": {
+      "quantity": {
+        "type": "String",
+        "description": "the quantity with its unit, arrives formatted"
+      }
+    }
+  },
+  "purchaseGoodsAgainLinked": "{supplier} says whether these goods are sent again.",
+  "@purchaseGoodsAgainLinked": {
+    "description": "Recording a delivery of an order shared with a linked supplier, below a rejected quantity. {supplier} is the supplier's name.",
+    "placeholders": {
+      "supplier": {
+        "type": "String"
+      }
+    }
+  },
+  "purchaseGoodsAgainQuestion": "What happens with the rejected goods?",
+  "@purchaseGoodsAgainQuestion": {
+    "description": "Recording a delivery, below a rejected quantity: heads the two answers."
+  },
+  "purchaseGoodsAgainYes": "The supplier sends them again",
+  "@purchaseGoodsAgainYes": {
+    "description": "First answer to what happens with rejected goods."
+  },
+  "purchaseGoodsAgainYesHint": "The quantity is open again on the order.",
+  "@purchaseGoodsAgainYesHint": {
+    "description": "Below the first answer."
+  },
+  "purchaseGoodsAgainNoHint": "They are not open on the order. If they were billed, the supplier owes you a credit note.",
+  "@purchaseGoodsAgainNoHint": {
+    "description": "Below the second answer."
+  },
+  "purchaseGoodsAgainMissing": "Please say what happens with the rejected goods.",
+  "@purchaseGoodsAgainMissing": {
+    "description": "Said when a delivery with rejected goods is sent off without an answer."
+  },
+  "purchaseGoodsAgainOpen": "They are sent again after all",
+  "@purchaseGoodsAgainOpen": {
+    "description": "Button on a purchase order: rejected goods that counted as closed are sent again."
+  },
+  "purchaseGoodsAgainStop": "They do not come any more",
+  "@purchaseGoodsAgainStop": {
+    "description": "Button on a purchase order: rejected goods that were to be sent again are closed."
+  },
+  "purchaseGoodsAgainClosedLine": "Rejected and closed: {quantity} of {item}",
+  "@purchaseGoodsAgainClosedLine": {
+    "description": "On a purchase order: rejected goods that do not come again. {quantity} arrives formatted with its unit: 3 pieces.",
+    "placeholders": {
+      "quantity": {
+        "type": "String",
+        "description": "the quantity with its unit, arrives formatted"
+      },
+      "item": {
+        "type": "String"
+      }
+    }
+  },
+  "purchaseGoodsAgainOpenLine": "Rejected and sent again: {quantity} of {item}",
+  "@purchaseGoodsAgainOpenLine": {
+    "description": "On a purchase order: rejected goods that come again. {quantity} arrives formatted with its unit: 3 pieces.",
+    "placeholders": {
+      "quantity": {
+        "type": "String",
+        "description": "the quantity with its unit, arrives formatted"
+      },
+      "item": {
+        "type": "String"
+      }
+    }
+  },
+  "purchaseGoodsAgainStopTitle": "Do these goods not come any more?",
+  "@purchaseGoodsAgainStopTitle": {
+    "description": "Title of the question before rejected goods are closed."
+  },
+  "purchaseGoodsAgainStopText": "{quantity} of {item} are then no longer open on the order. If they were billed, the supplier owes you a credit note.",
+  "@purchaseGoodsAgainStopText": {
+    "description": "The question before rejected goods are closed. {quantity} arrives formatted with its unit: 3 pieces.",
+    "placeholders": {
+      "quantity": {
+        "type": "String",
+        "description": "the quantity with its unit, arrives formatted"
+      },
+      "item": {
+        "type": "String"
+      }
+    }
+  },
+  "purchaseGoodsAgainStopConfirm": "Close the matter",
+  "@purchaseGoodsAgainStopConfirm": {
+    "description": "Button that closes the rejected goods, beside Cancel on one line of a phone: keep it short."
+  },
+  "purchaseGoodsAgainCame": "Others already arrived in their place, so this can no longer be taken back.",
+  "@purchaseGoodsAgainCame": {
+    "description": "Refusal: the goods sent in place of the rejected ones already arrived."
+  }
+}

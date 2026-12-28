@@ -14973,39 +14973,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get customerSupplierSuggested => 'Same name as the customer';
 
   @override
-  String get customerVatNumberAdd => 'New VAT number';
-
-  @override
-  String get customerVatNumberHint =>
-      'It begins with the two letters of its country, for example DE123456789. It replaces the number this customer has from that country.';
-
-  @override
-  String get customerVatNumberRemove => 'Remove';
-
-  @override
-  String get customerVatNumberRemoveFailed =>
-      'The VAT number was not removed. Try again.';
-
-  @override
-  String get customerVatNumberRemoveText =>
-      'Invoices already issued keep this number. Open quotes and orders take another number of the customer.';
-
-  @override
-  String customerVatNumberRemoveTitle(String number) {
-    return 'Remove $number?';
-  }
-
-  @override
-  String get customerVatNumberSaveFailed =>
-      'The VAT number was not saved. Try again.';
-
-  @override
-  String get customerVatNumbersNone => 'No VAT number of another country yet.';
-
-  @override
-  String get customerVatNumbersTitle => 'VAT numbers in other countries';
-
-  @override
   String get customerWithoutName => 'Customer without a name';
 
   @override
@@ -17332,9 +17299,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get documentNoVatExport => 'the customer is outside the EU';
 
   @override
-  String get documentNoVatGoodsLeave => 'the goods leave the EU';
-
-  @override
   String documentNoVatLine(String reason) {
     return 'No VAT: $reason';
   }
@@ -17345,10 +17309,6 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get documentNoVatReverseCharge =>
       'reverse charge, the customer accounts for it';
-
-  @override
-  String get documentNoVatUnionGoods =>
-      'the goods go to a company in another EU country';
 
   @override
   String get documentNoVatZeroRate => 'the rate is 0 %';
@@ -17362,23 +17322,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get documentTermsLabel => 'Payment terms';
-
-  @override
-  String documentVatIdByItself(String number) {
-    return 'By itself: $number';
-  }
-
-  @override
-  String get documentVatIdField => 'VAT number of the customer';
-
-  @override
-  String documentVatIdGone(String number) {
-    return 'The customer no longer has the VAT number $number. Choose another one.';
-  }
-
-  @override
-  String get documentVatIdHelper =>
-      'By itself it is the number of the country the goods go to, otherwise the customer’s first one.';
 
   @override
   String documentVatRateLine(String rate, String amount) {
@@ -24892,73 +24835,13 @@ class AppLocalizationsEn extends AppLocalizations {
       'The delivery address has no country.';
 
   @override
-  String get goodsAbroadAskBuyerCapacity =>
-      'The customer’s record does not say whether the customer is a business.';
-
-  @override
-  String get goodsAbroadAskBuyerVatId =>
-      'The customer’s VAT number is missing.';
-
-  @override
   String get goodsAbroadAskCustomerCountry =>
       'The customer has no country. It decides the VAT of the goods.';
-
-  @override
-  String get goodsAbroadAskFromPostalCode =>
-      'The postal code of the place the goods leave from is missing or incomplete.';
 
   @override
   String goodsAbroadAskHomeVat(String from, String to) {
     return 'The goods go from $from to $to. Somebody has to say that the home VAT is right.';
   }
-
-  @override
-  String get goodsAbroadAskPostalCode =>
-      'The postal code of the place the goods go to is missing or incomplete.';
-
-  @override
-  String get goodsAbroadAskSender =>
-      'It is not said who sends the goods, or it does not fit the delivery term.';
-
-  @override
-  String get goodsAbroadAskVatCheck =>
-      'The customer’s VAT number has to be checked. For an invoice this is done on its day.';
-
-  @override
-  String get goodsAbroadAskVatCheckNoAnswer =>
-      'The EU checking service did not answer. The invoice waits until it does.';
-
-  @override
-  String get goodsAbroadAskVatIdCountry =>
-      'The customer’s VAT number is not from an EU country.';
-
-  @override
-  String get goodsAbroadAskVatIdHome =>
-      'The customer’s VAT number is from your own country. It must be from another EU country.';
-
-  @override
-  String get goodsAbroadAskVatIdInvalid =>
-      'The EU checking service does not know the customer’s VAT number.';
-
-  @override
-  String get goodsAbroadByIssuer =>
-      'Somebody who may issue invoices can do this.';
-
-  @override
-  String get goodsAbroadByManager =>
-      'Somebody who may manage customers can do this.';
-
-  @override
-  String get goodsAbroadByOwner =>
-      'Somebody who may change the details of the business can do this.';
-
-  @override
-  String get goodsAbroadByPerson =>
-      'This person keeps their own details and can add this in their profile.';
-
-  @override
-  String get goodsAbroadCheckOff =>
-      'The check of VAT numbers is switched off. Somebody who manages the functions of the business can switch it on.';
 
   @override
   String goodsAbroadConfirming(String from, String to) {
@@ -24967,33 +24850,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get goodsAbroadCustomerAbroad =>
-      'The customer is in another country or is not taxed as one at home, and DesKilo has no rule for this sale yet. These goods cannot be invoiced here.';
-
-  @override
-  String get goodsAbroadDoBusiness => 'Open your business details';
-
-  @override
-  String get goodsAbroadDoCheck => 'Check the VAT number';
-
-  @override
-  String get goodsAbroadDoCheckAgain => 'Check again';
-
-  @override
-  String get goodsAbroadDoCustomer => 'Open the customer’s record';
-
-  @override
-  String get goodsAbroadDoSender => 'Choose who sends the goods';
-
-  @override
-  String get goodsAbroadFactBuyerCapacity =>
-      'whether the customer is a business';
-
-  @override
-  String get goodsAbroadFactBuyerVatId => 'the customer’s VAT number';
-
-  @override
-  String get goodsAbroadFactCharge =>
-      'the delivery charge stands beside goods with different VAT; invoice these goods separately';
+      'The customer is in another country or is not taxed as one at home. DesKilo invoices goods only to customers at home for now.';
 
   @override
   String get goodsAbroadFactCustomerCountry => 'the customer’s country';
@@ -25003,74 +24860,8 @@ class AppLocalizationsEn extends AppLocalizations {
       'the country of the delivery address';
 
   @override
-  String get goodsAbroadFactDeposit =>
-      'a deposit cannot be invoiced for goods that go to another country';
-
-  @override
-  String get goodsAbroadFactFromPostalCode =>
-      'the postal code of the place the goods leave from';
-
-  @override
   String get goodsAbroadFactHomeVat =>
       'the goods go to or from another country, and nobody has confirmed the home VAT yet';
-
-  @override
-  String get goodsAbroadFactPostalCode =>
-      'the postal code of the place the goods go to';
-
-  @override
-  String get goodsAbroadFactPrivate =>
-      'the customer is a private person in another EU country';
-
-  @override
-  String get goodsAbroadFactSender => 'who sends the goods';
-
-  @override
-  String get goodsAbroadFactSenderCustomer =>
-      'the customer collects goods that leave the European Union; only goods you send are without VAT';
-
-  @override
-  String get goodsAbroadFactTerritory =>
-      'the goods leave from or go to a place with VAT rules of its own, which DesKilo does not know';
-
-  @override
-  String get goodsAbroadFactThirdCountry =>
-      'the goods go to another country than the customer’s';
-
-  @override
-  String get goodsAbroadFactVatCheck =>
-      'the check of the customer’s VAT number today';
-
-  @override
-  String get goodsAbroadFactVatCheckNoAnswer =>
-      'the check of the customer’s VAT number; the EU service did not answer, so the invoice waits';
-
-  @override
-  String get goodsAbroadFactVatIdCountry =>
-      'a VAT number of the customer from an EU country';
-
-  @override
-  String get goodsAbroadFactVatIdHome =>
-      'a VAT number of the customer from another EU country; the one given is from your own';
-
-  @override
-  String get goodsAbroadFactVatIdInvalid =>
-      'a valid VAT number of the customer; the EU checking service does not know the one given';
-
-  @override
-  String goodsAbroadFreeExport(String country) {
-    return 'Without VAT: you send the goods out of the European Union, to $country.';
-  }
-
-  @override
-  String goodsAbroadFreeNumber(String number) {
-    return 'The customer’s VAT number $number was checked and is valid.';
-  }
-
-  @override
-  String goodsAbroadFreeUnion(String country) {
-    return 'Without VAT: goods for a business in $country.';
-  }
 
   @override
   String get goodsAbroadGiveCountry => 'Add the country';
@@ -25078,10 +24869,6 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get goodsAbroadManagerAdds =>
       'Somebody who may manage customers can add the country.';
-
-  @override
-  String get goodsAbroadOrderCan =>
-      'An invoice written by hand does not know where the goods go. Make an order for this customer: goods for another country can be invoiced from there.';
 
   @override
   String get goodsAbroadPersonAdds =>
@@ -25157,11 +24944,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String goodsAbroadSoldWith(String number) {
-    return 'Sold with the customer’s VAT number $number.';
-  }
-
-  @override
   String get goodsAbroadTitleOk => 'These goods can be invoiced';
 
   @override
@@ -25176,46 +24958,13 @@ class AppLocalizationsEn extends AppLocalizations {
       'DesKilo could not check whether these goods can be invoiced.';
 
   @override
-  String goodsAbroadWayFromTerm(String term) {
-    return 'Taken from the delivery term $term.';
-  }
+  String get goodsBackAction => 'Take goods back';
 
   @override
-  String goodsAbroadWayNotTerm(String term) {
-    return 'This does not fit the delivery term $term. Choose another sender or another term.';
-  }
+  String get goodsBackNothing => 'Everything of this delivery is already back.';
 
   @override
-  String get goodsAbroadWayTo => 'Where do the goods go?';
-
-  @override
-  String goodsAbroadWayToHint(String country) {
-    return 'The customer collects them. Without a country they count as staying in $country.';
-  }
-
-  @override
-  String get goodsAbroadWhenSaved =>
-      'Save the draft. It then says here whether these goods are without VAT, and what is missing.';
-
-  @override
-  String get goodsAbroadWhyDeposit =>
-      'A deposit for goods that go to another country cannot be invoiced yet. Invoice the goods whole, once they are delivered.';
-
-  @override
-  String get goodsAbroadWhyPrivate =>
-      'The customer is a private person in another EU country. DesKilo cannot invoice goods sent there yet. If the customer is a business, say so in the customer’s record.';
-
-  @override
-  String get goodsAbroadWhySenderCustomer =>
-      'Goods that leave the European Union are without VAT only when you send them yourself or order the carrier. If you do, choose it as the sender.';
-
-  @override
-  String get goodsAbroadWhyTerritory =>
-      'The goods leave from or go to a place with VAT rules of its own, such as an island or Monaco. DesKilo does not know them. Ask your accountant how to invoice this sale.';
-
-  @override
-  String get goodsAbroadWhyThirdCountry =>
-      'The goods go to another country than the customer’s. DesKilo cannot invoice this yet. Have them delivered in the customer’s country, or ask your accountant.';
+  String get goodsBackWhich => 'Which goods come back?';
 
   @override
   String get goodsDeliverAction => 'Deliver';
@@ -25575,6 +25324,11 @@ class AppLocalizationsEn extends AppLocalizations {
       one: '1 line',
     );
     return '$date: $_temp0';
+  }
+
+  @override
+  String goodsLineAgain(String quantity) {
+    return '$quantity came back and are sent again';
   }
 
   @override
@@ -29277,7 +29031,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get invoiceGapMissingBuyerVatId =>
-      'The customer\'s VAT number is missing — without it this invoice cannot leave out the VAT.';
+      'The customer\'s VAT number is missing — a reverse-charged invoice must name it.';
 
   @override
   String get invoiceGapMissingExemptionReason =>
@@ -29297,10 +29051,6 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get invoiceGapMissingSellerPostalCode =>
       'the post code of the workspace address';
-
-  @override
-  String get invoiceGapMissingUnionDelivery =>
-      'The day of delivery or the country the goods went to is missing — goods sold to a company in another EU country without VAT must name both.';
 
   @override
   String get invoiceGapMissingVatId =>
@@ -40486,6 +40236,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get orderCancelAction => 'Cancel the order';
 
   @override
+  String get orderCancelBuyerDone =>
+      'Your customer\'s own order is already complete or closed, so this order can no longer be cancelled.';
+
+  @override
   String get orderCancelKeep => 'Keep the order';
 
   @override
@@ -47665,6 +47419,66 @@ class AppLocalizationsEn extends AppLocalizations {
   String get purchaseEntryWhoPaid => 'Who paid?';
 
   @override
+  String get purchaseGoodsAgainCame =>
+      'Others already arrived in their place, so this can no longer be taken back.';
+
+  @override
+  String purchaseGoodsAgainClosedLine(String quantity, String item) {
+    return 'Rejected and closed: $quantity of $item';
+  }
+
+  @override
+  String purchaseGoodsAgainCount(String quantity) {
+    return '$quantity come again';
+  }
+
+  @override
+  String purchaseGoodsAgainLinked(String supplier) {
+    return '$supplier says whether these goods are sent again.';
+  }
+
+  @override
+  String get purchaseGoodsAgainMissing =>
+      'Please say what happens with the rejected goods.';
+
+  @override
+  String get purchaseGoodsAgainNoHint =>
+      'They are not open on the order. If they were billed, the supplier owes you a credit note.';
+
+  @override
+  String get purchaseGoodsAgainOpen => 'They are sent again after all';
+
+  @override
+  String purchaseGoodsAgainOpenLine(String quantity, String item) {
+    return 'Rejected and sent again: $quantity of $item';
+  }
+
+  @override
+  String get purchaseGoodsAgainQuestion =>
+      'What happens with the rejected goods?';
+
+  @override
+  String get purchaseGoodsAgainStop => 'They do not come any more';
+
+  @override
+  String get purchaseGoodsAgainStopConfirm => 'Close the matter';
+
+  @override
+  String purchaseGoodsAgainStopText(String quantity, String item) {
+    return '$quantity of $item are then no longer open on the order. If they were billed, the supplier owes you a credit note.';
+  }
+
+  @override
+  String get purchaseGoodsAgainStopTitle => 'Do these goods not come any more?';
+
+  @override
+  String get purchaseGoodsAgainYes => 'The supplier sends them again';
+
+  @override
+  String get purchaseGoodsAgainYesHint =>
+      'The quantity is open again on the order.';
+
+  @override
   String get purchaseLinkInbox => 'Link a received invoice';
 
   @override
@@ -50262,17 +50076,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String recordJoinKindVatNumbers(int n) {
-    String _temp0 = intl.Intl.pluralLogic(
-      n,
-      locale: localeName,
-      other: '$n VAT numbers',
-      one: '1 VAT number',
-    );
-    return '$_temp0';
-  }
-
-  @override
   String recordJoinMore(int n) {
     String _temp0 = intl.Intl.pluralLogic(
       n,
@@ -52530,14 +52333,6 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get refusalTillOutageCutoff =>
       'The TSE has not answered since before the cutoff: new sales wait for it, or for the owner\'s decision to reopen selling.';
-
-  @override
-  String get refusalVatNumberCountry =>
-      'A VAT number begins with the two letters of its country, for example DE123456789.';
-
-  @override
-  String get refusalVatNumberFirst =>
-      'The customer’s first VAT number is already from this country. Change that one instead.';
 
   @override
   String get refusalVatRateVersioned =>
@@ -68822,6 +68617,59 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get stockRequiredSupplier => 'Choose a supplier.';
+
+  @override
+  String stockReversalAgainAccepted(String quantity, String unit) {
+    return 'Your customer accepted the rest: at most $quantity $unit can be sent again. If you take more back, do it in a return of its own with “The matter is closed”.';
+  }
+
+  @override
+  String get stockReversalAgainAllAccepted =>
+      'Your customer accepted these goods. They are not sent again: the matter is closed. Credit them if they were invoiced.';
+
+  @override
+  String get stockReversalAgainClosed =>
+      'Nothing more is delivered on this order: its rest is closed, or it was cancelled. Choose “The matter is closed”.';
+
+  @override
+  String get stockReversalAgainEntryYes => 'Sent again';
+
+  @override
+  String get stockReversalAgainMissing =>
+      'Please say what happens with these goods.';
+
+  @override
+  String get stockReversalAgainNo => 'The matter is closed';
+
+  @override
+  String get stockReversalAgainNoDelivery =>
+      'These goods did not leave on a delivery of an order, so they cannot be sent again. Choose “The matter is closed”.';
+
+  @override
+  String get stockReversalAgainNoHint =>
+      'They are not open again on the order. Credit them with a credit note if they were invoiced.';
+
+  @override
+  String get stockReversalAgainNotCorrected =>
+      'The order of these goods is closed or cancelled, so this return can no longer be corrected.';
+
+  @override
+  String get stockReversalAgainQuestion => 'What happens with these goods?';
+
+  @override
+  String get stockReversalAgainWhole =>
+      'The order names the pieces of this line: only the whole line can be sent again, not a part of it.';
+
+  @override
+  String get stockReversalAgainWholeAccepted =>
+      'This line is delivered whole only, and at least a part of it was accepted: it cannot be sent again.';
+
+  @override
+  String get stockReversalAgainYes => 'They are sent again';
+
+  @override
+  String get stockReversalAgainYesHint =>
+      'The quantity is open again on the order. No credit note is needed.';
 
   @override
   String get stockReversalBackTo => 'Goods come back to';

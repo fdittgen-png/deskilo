@@ -137,5 +137,6 @@
   "documentNoVatZeroRate": "le taux est de 0 %",
   "@documentNoVatZeroRate": {
     "description": "reason in documentNoVatLine: the rate is zero"
-  }
+  },
+  "orderCancelBuyerDone": "La commande de votre client est déjà complète ou close : cette commande ne peut plus être annulée."
 }

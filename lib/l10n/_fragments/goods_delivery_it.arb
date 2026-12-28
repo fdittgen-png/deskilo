@@ -412,5 +412,9 @@
   "goodsDeliverPlaceMissing": "Scelga da dove escono gli articoli: nel luogo abituale non ce n’è nessuno.",
   "goodsDeliverPiecesNeedStock": "Alcuni articoli sono gestiti pezzo per pezzo. Per indicare i pezzi serve il diritto di vedere le giacenze: chieda a chi lo ha di registrare questa consegna.",
   "goodsDeliveredOfLot": "{lot}: {goods}",
-  "goodsDeliveredPieces": "{count, plural, one{Pezzo {codes}} other{Pezzi {codes}}}"
+  "goodsDeliveredPieces": "{count, plural, one{Pezzo {codes}} other{Pezzi {codes}}}",
+  "goodsBackAction": "Riprendere la merce",
+  "goodsBackWhich": "Quale merce torna indietro?",
+  "goodsBackNothing": "Tutto di questa consegna è già tornato.",
+  "goodsLineAgain": "{quantity} sono tornati e vengono inviati di nuovo"
 }

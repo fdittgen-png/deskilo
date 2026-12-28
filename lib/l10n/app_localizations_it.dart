@@ -15081,40 +15081,6 @@ class AppLocalizationsIt extends AppLocalizations {
   String get customerSupplierSuggested => 'Stesso nome del cliente';
 
   @override
-  String get customerVatNumberAdd => 'Nuova partita IVA';
-
-  @override
-  String get customerVatNumberHint =>
-      'Inizia con le due lettere del suo Paese, per esempio DE123456789. Sostituisce il numero che il cliente ha già in quel Paese.';
-
-  @override
-  String get customerVatNumberRemove => 'Rimuovi';
-
-  @override
-  String get customerVatNumberRemoveFailed =>
-      'La partita IVA non è stata rimossa. Riprovi.';
-
-  @override
-  String get customerVatNumberRemoveText =>
-      'Le fatture già emesse mantengono questo numero. I preventivi e gli ordini aperti prendono un altro numero del cliente.';
-
-  @override
-  String customerVatNumberRemoveTitle(String number) {
-    return 'Rimuovere $number?';
-  }
-
-  @override
-  String get customerVatNumberSaveFailed =>
-      'La partita IVA non è stata salvata. Riprovi.';
-
-  @override
-  String get customerVatNumbersNone =>
-      'Ancora nessuna partita IVA di un altro Paese.';
-
-  @override
-  String get customerVatNumbersTitle => 'Partite IVA di altri Paesi';
-
-  @override
   String get customerWithoutName => 'Cliente senza nome';
 
   @override
@@ -17467,9 +17433,6 @@ class AppLocalizationsIt extends AppLocalizations {
   String get documentNoVatExport => 'il cliente è fuori dall\'UE';
 
   @override
-  String get documentNoVatGoodsLeave => 'la merce lascia l\'UE';
-
-  @override
   String documentNoVatLine(String reason) {
     return 'Senza IVA: $reason';
   }
@@ -17480,10 +17443,6 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get documentNoVatReverseCharge =>
       'inversione contabile, l\'imposta è a carico del cliente';
-
-  @override
-  String get documentNoVatUnionGoods =>
-      'la merce va a un\'azienda di un altro paese UE';
 
   @override
   String get documentNoVatZeroRate => 'l\'aliquota è dello 0 %';
@@ -17497,23 +17456,6 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get documentTermsLabel => 'Condizioni di pagamento';
-
-  @override
-  String documentVatIdByItself(String number) {
-    return 'Automatico: $number';
-  }
-
-  @override
-  String get documentVatIdField => 'Partita IVA del cliente';
-
-  @override
-  String documentVatIdGone(String number) {
-    return 'Il cliente non ha più la partita IVA $number. Ne scelga un’altra.';
-  }
-
-  @override
-  String get documentVatIdHelper =>
-      'In automatico è il numero del Paese in cui va la merce, altrimenti il primo del cliente.';
 
   @override
   String documentVatRateLine(String rate, String amount) {
@@ -25097,72 +25039,13 @@ class AppLocalizationsIt extends AppLocalizations {
       'L’indirizzo di consegna non ha un Paese.';
 
   @override
-  String get goodsAbroadAskBuyerCapacity =>
-      'La scheda del cliente non dice se è un’impresa.';
-
-  @override
-  String get goodsAbroadAskBuyerVatId => 'Manca la partita IVA del cliente.';
-
-  @override
   String get goodsAbroadAskCustomerCountry =>
       'Il cliente non ha un Paese. Da esso dipende l’IVA della merce.';
-
-  @override
-  String get goodsAbroadAskFromPostalCode =>
-      'Il codice postale del luogo da cui parte la merce manca o è incompleto.';
 
   @override
   String goodsAbroadAskHomeVat(String from, String to) {
     return 'La merce va da $from a $to. Qualcuno deve dire che l’IVA nazionale è quella giusta.';
   }
-
-  @override
-  String get goodsAbroadAskPostalCode =>
-      'Il codice postale del luogo in cui va la merce manca o è incompleto.';
-
-  @override
-  String get goodsAbroadAskSender =>
-      'Non è detto chi spedisce la merce, o non corrisponde alla condizione di consegna.';
-
-  @override
-  String get goodsAbroadAskVatCheck =>
-      'La partita IVA del cliente va verificata. Per una fattura si fa il giorno stesso.';
-
-  @override
-  String get goodsAbroadAskVatCheckNoAnswer =>
-      'Il servizio di verifica dell’UE non ha risposto. La fattura aspetta la risposta.';
-
-  @override
-  String get goodsAbroadAskVatIdCountry =>
-      'La partita IVA del cliente non è di un paese UE.';
-
-  @override
-  String get goodsAbroadAskVatIdHome =>
-      'La partita IVA del cliente è dello stesso paese della Sua impresa. Deve essere di un altro paese UE.';
-
-  @override
-  String get goodsAbroadAskVatIdInvalid =>
-      'Il servizio di verifica dell’UE non conosce la partita IVA del cliente.';
-
-  @override
-  String get goodsAbroadByIssuer =>
-      'Può farlo chi ha il permesso di emettere fatture.';
-
-  @override
-  String get goodsAbroadByManager =>
-      'Può farlo chi ha il permesso di gestire i clienti.';
-
-  @override
-  String get goodsAbroadByOwner =>
-      'Può farlo chi ha il permesso di modificare i dati dell’impresa.';
-
-  @override
-  String get goodsAbroadByPerson =>
-      'Questa persona gestisce i propri dati e può aggiungerlo nel suo profilo.';
-
-  @override
-  String get goodsAbroadCheckOff =>
-      'La verifica delle partite IVA è disattivata. Può attivarla chi gestisce le funzioni dell’impresa.';
 
   @override
   String goodsAbroadConfirming(String from, String to) {
@@ -25171,32 +25054,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get goodsAbroadCustomerAbroad =>
-      'Il cliente è in un altro paese o non è tassato come uno nazionale, e DesKilo non ha ancora una regola per questa vendita. Questa merce non si può fatturare qui.';
-
-  @override
-  String get goodsAbroadDoBusiness => 'Aprire i dati della Sua impresa';
-
-  @override
-  String get goodsAbroadDoCheck => 'Verificare la partita IVA';
-
-  @override
-  String get goodsAbroadDoCheckAgain => 'Verificare di nuovo';
-
-  @override
-  String get goodsAbroadDoCustomer => 'Aprire la scheda del cliente';
-
-  @override
-  String get goodsAbroadDoSender => 'Scegliere chi spedisce la merce';
-
-  @override
-  String get goodsAbroadFactBuyerCapacity => 'se il cliente è un’impresa';
-
-  @override
-  String get goodsAbroadFactBuyerVatId => 'la partita IVA del cliente';
-
-  @override
-  String get goodsAbroadFactCharge =>
-      'le spese di consegna stanno accanto a merce con IVA diversa; fatturi questa merce separatamente';
+      'Il cliente è in un altro Paese o non è tassato come un cliente nazionale. Per ora DesKilo fattura merci solo ai clienti del Paese.';
 
   @override
   String get goodsAbroadFactCustomerCountry => 'il Paese del cliente';
@@ -25206,74 +25064,8 @@ class AppLocalizationsIt extends AppLocalizations {
       'il Paese dell’indirizzo di consegna';
 
   @override
-  String get goodsAbroadFactDeposit =>
-      'non si può fatturare un acconto per merce che va in un altro paese';
-
-  @override
-  String get goodsAbroadFactFromPostalCode =>
-      'il codice postale del luogo da cui parte la merce';
-
-  @override
   String get goodsAbroadFactHomeVat =>
       'la merce va in un altro Paese o ne proviene, e nessuno ha ancora confermato l’IVA nazionale';
-
-  @override
-  String get goodsAbroadFactPostalCode =>
-      'il codice postale del luogo in cui va la merce';
-
-  @override
-  String get goodsAbroadFactPrivate =>
-      'il cliente è un privato in un altro paese UE';
-
-  @override
-  String get goodsAbroadFactSender => 'chi spedisce la merce';
-
-  @override
-  String get goodsAbroadFactSenderCustomer =>
-      'il cliente ritira merce che lascia l’Unione europea; senza IVA è solo la merce che spedisce Lei';
-
-  @override
-  String get goodsAbroadFactTerritory =>
-      'la merce parte da un luogo o va in un luogo con regole IVA proprie, che DesKilo non conosce';
-
-  @override
-  String get goodsAbroadFactThirdCountry =>
-      'la merce va in un paese diverso da quello del cliente';
-
-  @override
-  String get goodsAbroadFactVatCheck =>
-      'la verifica di oggi della partita IVA del cliente';
-
-  @override
-  String get goodsAbroadFactVatCheckNoAnswer =>
-      'la verifica della partita IVA del cliente; il servizio dell’UE non ha risposto, quindi la fattura aspetta';
-
-  @override
-  String get goodsAbroadFactVatIdCountry =>
-      'una partita IVA del cliente di un paese UE';
-
-  @override
-  String get goodsAbroadFactVatIdHome =>
-      'una partita IVA del cliente di un altro paese UE; quella indicata è dello stesso paese della Sua impresa';
-
-  @override
-  String get goodsAbroadFactVatIdInvalid =>
-      'una partita IVA valida del cliente; il servizio dell’UE non conosce quella indicata';
-
-  @override
-  String goodsAbroadFreeExport(String country) {
-    return 'Senza IVA: Lei spedisce la merce fuori dall’Unione europea, in $country.';
-  }
-
-  @override
-  String goodsAbroadFreeNumber(String number) {
-    return 'La partita IVA $number del cliente è stata verificata ed è valida.';
-  }
-
-  @override
-  String goodsAbroadFreeUnion(String country) {
-    return 'Senza IVA: merce per un’impresa in $country.';
-  }
 
   @override
   String get goodsAbroadGiveCountry => 'Aggiungi il Paese';
@@ -25281,10 +25073,6 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get goodsAbroadManagerAdds =>
       'Chi può gestire i clienti può aggiungere il Paese.';
-
-  @override
-  String get goodsAbroadOrderCan =>
-      'Una fattura scritta a mano non sa dove va la merce. Crei un ordine per questo cliente: da lì si può fatturare merce per un altro paese.';
 
   @override
   String get goodsAbroadPersonAdds =>
@@ -25361,11 +25149,6 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
-  String goodsAbroadSoldWith(String number) {
-    return 'Venduto con la partita IVA $number del cliente.';
-  }
-
-  @override
   String get goodsAbroadTitleOk => 'Questa merce può essere fatturata';
 
   @override
@@ -25381,46 +25164,13 @@ class AppLocalizationsIt extends AppLocalizations {
       'DesKilo non ha potuto verificare se questa merce può essere fatturata.';
 
   @override
-  String goodsAbroadWayFromTerm(String term) {
-    return 'Preso dalla condizione di consegna $term.';
-  }
+  String get goodsBackAction => 'Riprendere la merce';
 
   @override
-  String goodsAbroadWayNotTerm(String term) {
-    return 'Non corrisponde alla condizione di consegna $term. Scelga un altro mittente o un’altra condizione.';
-  }
+  String get goodsBackNothing => 'Tutto di questa consegna è già tornato.';
 
   @override
-  String get goodsAbroadWayTo => 'Dove va la merce?';
-
-  @override
-  String goodsAbroadWayToHint(String country) {
-    return 'Il cliente la ritira. Senza paese si intende che resta in $country.';
-  }
-
-  @override
-  String get goodsAbroadWhenSaved =>
-      'Salvi la bozza. Poi qui si legge se questa merce è senza IVA e che cosa manca.';
-
-  @override
-  String get goodsAbroadWhyDeposit =>
-      'Un acconto per merce che va in un altro paese non si può ancora fatturare. Fatturi la merce per intero dopo la consegna.';
-
-  @override
-  String get goodsAbroadWhyPrivate =>
-      'Il cliente è un privato in un altro paese UE. DesKilo non può ancora fatturare merce spedita lì. Se il cliente è un’impresa, lo indichi nella sua scheda.';
-
-  @override
-  String get goodsAbroadWhySenderCustomer =>
-      'La merce che lascia l’Unione europea è senza IVA solo se la spedisce Lei o se ordina Lei il trasporto. In tal caso lo scelga come mittente.';
-
-  @override
-  String get goodsAbroadWhyTerritory =>
-      'La merce parte da un luogo o va in un luogo con regole IVA proprie, per esempio un’isola o Monaco. DesKilo non le conosce. Chieda al Suo commercialista come fatturare questa vendita.';
-
-  @override
-  String get goodsAbroadWhyThirdCountry =>
-      'La merce va in un paese diverso da quello del cliente. DesKilo non può ancora fatturarla. La faccia consegnare nel paese del cliente o chieda al Suo commercialista.';
+  String get goodsBackWhich => 'Quale merce torna indietro?';
 
   @override
   String get goodsDeliverAction => 'Consegnare';
@@ -25782,6 +25532,11 @@ class AppLocalizationsIt extends AppLocalizations {
       one: '1 riga',
     );
     return '$date: $_temp0';
+  }
+
+  @override
+  String goodsLineAgain(String quantity) {
+    return '$quantity sono tornati e vengono inviati di nuovo';
   }
 
   @override
@@ -29512,7 +29267,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get invoiceGapMissingBuyerVatId =>
-      'Manca la partita IVA del cliente — senza, questa fattura non può essere senza IVA.';
+      'Manca la partita IVA del cliente — una fattura in inversione contabile deve indicarla.';
 
   @override
   String get invoiceGapMissingExemptionReason =>
@@ -29532,10 +29287,6 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get invoiceGapMissingSellerPostalCode =>
       'il codice postale dell\'indirizzo dello spazio';
-
-  @override
-  String get invoiceGapMissingUnionDelivery =>
-      'Manca il giorno della consegna o il paese in cui è andata la merce — una vendita senza IVA a un’azienda di un altro paese UE deve indicare entrambi.';
 
   @override
   String get invoiceGapMissingVatId =>
@@ -40825,6 +40576,10 @@ class AppLocalizationsIt extends AppLocalizations {
   String get orderCancelAction => 'Annulla l\'ordine';
 
   @override
+  String get orderCancelBuyerDone =>
+      'L\'ordine del Suo cliente è già completo o chiuso: questo ordine non può più essere annullato.';
+
+  @override
   String get orderCancelKeep => 'Mantieni l\'ordine';
 
   @override
@@ -48060,6 +47815,66 @@ class AppLocalizationsIt extends AppLocalizations {
   String get purchaseEntryWhoPaid => 'Chi ha pagato?';
 
   @override
+  String get purchaseGoodsAgainCame =>
+      'Altra merce è già arrivata al suo posto: non si può più annullare.';
+
+  @override
+  String purchaseGoodsAgainClosedLine(String quantity, String item) {
+    return 'Rifiutato e chiuso: $quantity di $item';
+  }
+
+  @override
+  String purchaseGoodsAgainCount(String quantity) {
+    return '$quantity in arrivo di nuovo';
+  }
+
+  @override
+  String purchaseGoodsAgainLinked(String supplier) {
+    return '$supplier indica se questa merce viene inviata di nuovo.';
+  }
+
+  @override
+  String get purchaseGoodsAgainMissing =>
+      'Indichi che cosa succede alla merce rifiutata.';
+
+  @override
+  String get purchaseGoodsAgainNoHint =>
+      'Non è aperta nell\'ordine. Se è stata fatturata, il fornitore Le deve una nota di credito.';
+
+  @override
+  String get purchaseGoodsAgainOpen => 'Alla fine viene inviata di nuovo';
+
+  @override
+  String purchaseGoodsAgainOpenLine(String quantity, String item) {
+    return 'Rifiutato e inviato di nuovo: $quantity di $item';
+  }
+
+  @override
+  String get purchaseGoodsAgainQuestion =>
+      'Che cosa succede alla merce rifiutata?';
+
+  @override
+  String get purchaseGoodsAgainStop => 'Non arriva più';
+
+  @override
+  String get purchaseGoodsAgainStopConfirm => 'Chiudi la questione';
+
+  @override
+  String purchaseGoodsAgainStopText(String quantity, String item) {
+    return '$quantity di $item non sono più aperti nell\'ordine. Se sono stati fatturati, il fornitore Le deve una nota di credito.';
+  }
+
+  @override
+  String get purchaseGoodsAgainStopTitle => 'Questa merce non arriva più?';
+
+  @override
+  String get purchaseGoodsAgainYes => 'Il fornitore la invia di nuovo';
+
+  @override
+  String get purchaseGoodsAgainYesHint =>
+      'La quantità è di nuovo aperta nell\'ordine.';
+
+  @override
   String get purchaseLinkInbox => 'Collega una fattura ricevuta';
 
   @override
@@ -50678,17 +50493,6 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
-  String recordJoinKindVatNumbers(int n) {
-    String _temp0 = intl.Intl.pluralLogic(
-      n,
-      locale: localeName,
-      other: '$n partite IVA',
-      one: '1 partita IVA',
-    );
-    return '$_temp0';
-  }
-
-  @override
   String recordJoinMore(int n) {
     String _temp0 = intl.Intl.pluralLogic(
       n,
@@ -52950,14 +52754,6 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get refusalTillOutageCutoff =>
       'La TSE non risponde da prima del termine: le nuove vendite la attendono, o attendono la decisione del titolare di riaprire le vendite.';
-
-  @override
-  String get refusalVatNumberCountry =>
-      'Una partita IVA inizia con le due lettere del suo paese, per esempio DE123456789.';
-
-  @override
-  String get refusalVatNumberFirst =>
-      'La prima partita IVA del cliente è già di questo paese. Modifichi quella.';
 
   @override
   String get refusalVatRateVersioned =>
@@ -69424,6 +69220,59 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get stockRequiredSupplier => 'Scegliere un fornitore.';
+
+  @override
+  String stockReversalAgainAccepted(String quantity, String unit) {
+    return 'Il cliente ha accettato il resto: si possono inviare di nuovo al massimo $quantity $unit. Se ne riprende di più, lo faccia in un reso a parte con «La questione è chiusa».';
+  }
+
+  @override
+  String get stockReversalAgainAllAccepted =>
+      'Il cliente ha accettato questa merce. Non viene inviata di nuovo: la questione è chiusa. La accrediti con una nota di credito se è stata fatturata.';
+
+  @override
+  String get stockReversalAgainClosed =>
+      'Su questo ordine non si consegna più nulla: il resto è chiuso oppure è stato annullato. Scelga «La questione è chiusa».';
+
+  @override
+  String get stockReversalAgainEntryYes => 'Inviata di nuovo';
+
+  @override
+  String get stockReversalAgainMissing =>
+      'Indichi che cosa succede a questa merce.';
+
+  @override
+  String get stockReversalAgainNo => 'La questione è chiusa';
+
+  @override
+  String get stockReversalAgainNoDelivery =>
+      'Questa merce non è uscita con una consegna di un ordine, quindi non può essere inviata di nuovo. Scelga «La questione è chiusa».';
+
+  @override
+  String get stockReversalAgainNoHint =>
+      'Non è di nuovo aperta nell\'ordine. La accrediti con una nota di credito se è stata fatturata.';
+
+  @override
+  String get stockReversalAgainNotCorrected =>
+      'L\'ordine di questa merce è chiuso o annullato: questo reso non può più essere corretto.';
+
+  @override
+  String get stockReversalAgainQuestion => 'Che cosa succede a questa merce?';
+
+  @override
+  String get stockReversalAgainWhole =>
+      'L\'ordine nomina i pezzi di questa riga: si può inviare di nuovo solo la riga intera, non una parte.';
+
+  @override
+  String get stockReversalAgainWholeAccepted =>
+      'Questa riga viene consegnata solo per intero e almeno una parte è stata accettata: non può essere inviata di nuovo.';
+
+  @override
+  String get stockReversalAgainYes => 'Viene inviata di nuovo';
+
+  @override
+  String get stockReversalAgainYesHint =>
+      'La quantità è di nuovo aperta nell\'ordine. Non serve una nota di credito.';
 
   @override
   String get stockReversalBackTo => 'La merce torna a';

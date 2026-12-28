@@ -158,9 +158,10 @@ final moneyInvalidations = [
     const ['customer_quote_deposits', 'invoices', 'invoice_matches', 'events'],
     [customerQuoteProvider, customerOrderProvider],
   ),
-  // A delivery moves its order: the order, the list and what is left to deliver change together.
+  // A delivery moves its order: the order, the list and what is left to deliver change together. Goods that come back to be sent
+  // again, and the correction of such a return, write a movement only, and open or close the order all the same.
   InvalidationContribution(
-    const ['customer_orders', 'goods_deliveries'],
+    const ['customer_orders', 'goods_deliveries', 'stock_movements'],
     [
       customerOrdersProvider,
       businessOrdersProvider,
@@ -170,13 +171,13 @@ final moneyInvalidations = [
     ],
   ),
   // What an order needs changes with the orders, with what left on deliveries and with what suppliers were asked for.
-  InvalidationContribution(const ['customer_orders', 'goods_deliveries', 'purchase_orders'], [orderSupplyProvider]),
+  InvalidationContribution(const ['customer_orders', 'goods_deliveries', 'stock_movements', 'purchase_orders'], [orderSupplyProvider]),
   // What a document is estimated to earn changes with it, with the goods that move and with what an article costs.
   InvalidationContribution(
     const ['customer_quotes', 'customer_orders', 'goods_deliveries', 'stock_movements', 'supplier_item_mappings'],
     [salesContributionProvider],
   ),
-  InvalidationContribution(const ['goods_deliveries'], [goodsDeliveriesProvider, goodsDeliveryFactsProvider]),
+  InvalidationContribution(const ['goods_deliveries', 'stock_movements'], [goodsDeliveriesProvider, goodsDeliveryFactsProvider]),
   InvalidationContribution(
     const ['billing_customers'],
     [billingCustomersProvider, billingCustomersWithOneTimeProvider, billingCustomersAsSentProvider],

@@ -7362,48 +7362,6 @@
   "customerSupplierPickTitle": "Welcher Lieferant ist dieser Kunde?",
   "customerSupplierQuestion": "Ist dieser Kunde auch einer Ihrer Lieferanten?",
   "customerSupplierSuggested": "Gleicher Name wie der Kunde",
-  "customerVatNumberAdd": "Neue USt-IdNr.",
-  "@customerVatNumberAdd": {
-    "description": "the VAT numbers a customer has in other countries, and the one a quote or an order is sold with; a number in it is a reference"
-  },
-  "customerVatNumberHint": "Sie beginnt mit den zwei Buchstaben ihres Landes, zum Beispiel DE123456789. Sie ersetzt die Nummer, die der Kunde aus diesem Land schon hat.",
-  "@customerVatNumberHint": {
-    "description": "the VAT numbers a customer has in other countries, and the one a quote or an order is sold with; a number in it is a reference"
-  },
-  "customerVatNumberRemove": "Entfernen",
-  "@customerVatNumberRemove": {
-    "description": "the VAT numbers a customer has in other countries, and the one a quote or an order is sold with; a number in it is a reference"
-  },
-  "customerVatNumberRemoveFailed": "Die USt-IdNr. wurde nicht entfernt. Versuchen Sie es noch einmal.",
-  "@customerVatNumberRemoveFailed": {
-    "description": "the VAT numbers a customer has in other countries, and the one a quote or an order is sold with; a number in it is a reference"
-  },
-  "customerVatNumberRemoveText": "Bereits ausgestellte Rechnungen behalten diese Nummer. Offene Angebote und Aufträge nehmen eine andere Nummer des Kunden.",
-  "@customerVatNumberRemoveText": {
-    "description": "the VAT numbers a customer has in other countries, and the one a quote or an order is sold with; a number in it is a reference"
-  },
-  "customerVatNumberRemoveTitle": "{number} entfernen?",
-  "@customerVatNumberRemoveTitle": {
-    "description": "the VAT numbers a customer has in other countries, and the one a quote or an order is sold with; a number in it is a reference",
-    "placeholders": {
-      "number": {
-        "type": "String",
-        "description": "the VAT number as it is recorded, a reference"
-      }
-    }
-  },
-  "customerVatNumberSaveFailed": "Die USt-IdNr. wurde nicht gespeichert. Versuchen Sie es noch einmal.",
-  "@customerVatNumberSaveFailed": {
-    "description": "the VAT numbers a customer has in other countries, and the one a quote or an order is sold with; a number in it is a reference"
-  },
-  "customerVatNumbersNone": "Noch keine USt-IdNr. eines anderen Landes.",
-  "@customerVatNumbersNone": {
-    "description": "the VAT numbers a customer has in other countries, and the one a quote or an order is sold with; a number in it is a reference"
-  },
-  "customerVatNumbersTitle": "USt-IdNrn. in anderen Ländern",
-  "@customerVatNumbersTitle": {
-    "description": "the VAT numbers a customer has in other countries, and the one a quote or an order is sold with; a number in it is a reference"
-  },
   "customerWithoutName": "Kunde ohne Namen",
   "dashboardTrendDown": "Gesunken",
   "dashboardTrendFlat": "Unverändert",
@@ -8580,10 +8538,6 @@
   "@documentNoVatExport": {
     "description": "reason in documentNoVatLine: the customer is outside the EU"
   },
-  "documentNoVatGoodsLeave": "Die Ware verlässt die EU",
-  "@documentNoVatGoodsLeave": {
-    "description": "Why goods carry no VAT: they are sent out of the EU"
-  },
   "documentNoVatLine": "Keine MwSt.: {reason}",
   "@documentNoVatLine": {
     "description": "under the total of a quote or an order without VAT: why there is none, one of the documentNoVat... reasons or the legal wording",
@@ -8601,10 +8555,6 @@
   "@documentNoVatReverseCharge": {
     "description": "reason in documentNoVatLine: reverse charge"
   },
-  "documentNoVatUnionGoods": "Die Ware geht an eine Firma in einem anderen EU-Land",
-  "@documentNoVatUnionGoods": {
-    "description": "Why goods carry no VAT: they are sold to a business in another EU country"
-  },
   "documentNoVatZeroRate": "Der Satz beträgt 0 %",
   "@documentNoVatZeroRate": {
     "description": "reason in documentNoVatLine: the rate is zero"
@@ -8612,34 +8562,6 @@
   "documentTermsCustomer": "Bedingungen des Kunden",
   "documentTermsCustomerHelp": "Das Zahlungsbedingungsprofil des Kunden, sonst das Standardprofil des Unternehmens.",
   "documentTermsLabel": "Zahlungsbedingungen",
-  "documentVatIdByItself": "Von selbst: {number}",
-  "@documentVatIdByItself": {
-    "description": "the VAT numbers a customer has in other countries, and the one a quote or an order is sold with; a number in it is a reference",
-    "placeholders": {
-      "number": {
-        "type": "String",
-        "description": "the VAT number as it is recorded, a reference"
-      }
-    }
-  },
-  "documentVatIdField": "USt-IdNr. des Kunden",
-  "@documentVatIdField": {
-    "description": "the VAT numbers a customer has in other countries, and the one a quote or an order is sold with; a number in it is a reference"
-  },
-  "documentVatIdGone": "Der Kunde hat die USt-IdNr. {number} nicht mehr. Wählen Sie eine andere.",
-  "@documentVatIdGone": {
-    "description": "the VAT numbers a customer has in other countries, and the one a quote or an order is sold with; a number in it is a reference",
-    "placeholders": {
-      "number": {
-        "type": "String",
-        "description": "the VAT number as it is recorded, a reference"
-      }
-    }
-  },
-  "documentVatIdHelper": "Von selbst ist es die Nummer des Landes, in das die Ware geht, sonst die erste des Kunden.",
-  "@documentVatIdHelper": {
-    "description": "the VAT numbers a customer has in other countries, and the one a quote or an order is sold with; a number in it is a reference"
-  },
   "documentVatRateLine": "MwSt. {rate}: {amount}",
   "@documentVatRateLine": {
     "description": "under the total of a quote or an order: the VAT of one rate and its amount, both arrive formatted",
@@ -12977,55 +12899,15 @@
   "goodsAbroadAddressGone": "Die gewählte Lieferadresse gehört nicht zu diesem Kunden. Wählen Sie eine andere.",
   "goodsAbroadAfterSaving": "Die Bestätigung wird nach dem Speichern abgefragt.",
   "goodsAbroadAskAddressCountry": "Bei der Lieferadresse fehlt das Land.",
-  "goodsAbroadAskBuyerCapacity": "In den Angaben des Kunden steht nicht, ob er ein Unternehmen ist.",
-  "goodsAbroadAskBuyerVatId": "Die USt-IdNr. des Kunden fehlt.",
   "goodsAbroadAskCustomerCountry": "Beim Kunden fehlt das Land. Davon hängt die Umsatzsteuer der Ware ab.",
-  "goodsAbroadAskFromPostalCode": "Die Postleitzahl des Ortes, an dem die Ware abgeht, fehlt oder ist unvollständig.",
   "goodsAbroadAskHomeVat": "Die Ware geht von {from} nach {to}. Jemand muss sagen, dass die inländische Umsatzsteuer richtig ist.",
-  "goodsAbroadAskPostalCode": "Die Postleitzahl des Ortes, an den die Ware geht, fehlt oder ist unvollständig.",
-  "goodsAbroadAskSender": "Es steht nicht da, wer die Ware versendet, oder es passt nicht zur Lieferbedingung.",
-  "goodsAbroadAskVatCheck": "Die USt-IdNr. des Kunden muss geprüft werden. Für eine Rechnung geschieht das an ihrem Tag.",
-  "goodsAbroadAskVatCheckNoAnswer": "Der Prüfdienst der EU hat nicht geantwortet. Die Rechnung wartet, bis er antwortet.",
-  "goodsAbroadAskVatIdCountry": "Die USt-IdNr. des Kunden ist aus keinem EU-Land.",
-  "goodsAbroadAskVatIdHome": "Die USt-IdNr. des Kunden ist aus Ihrem eigenen Land. Sie muss aus einem anderen EU-Land sein.",
-  "goodsAbroadAskVatIdInvalid": "Der Prüfdienst der EU kennt die USt-IdNr. des Kunden nicht.",
-  "goodsAbroadByIssuer": "Das kann jemand tun, der Rechnungen ausstellen darf.",
-  "goodsAbroadByManager": "Das kann jemand tun, der Kunden verwalten darf.",
-  "goodsAbroadByOwner": "Das kann jemand tun, der die Angaben des Unternehmens ändern darf.",
-  "goodsAbroadByPerson": "Diese Person pflegt ihre Angaben selbst und kann das in ihrem Profil ergänzen.",
-  "goodsAbroadCheckOff": "Die Prüfung der USt-IdNr. ist ausgeschaltet. Jemand, der die Funktionen des Unternehmens verwaltet, kann sie einschalten.",
   "goodsAbroadConfirming": "Sie bestätigen, dass für diese Ware die Umsatzsteuer Ihres Landes richtig ist, obwohl sie von {from} nach {to} geht. Ihr Name und der Tag werden festgehalten.",
-  "goodsAbroadCustomerAbroad": "Der Kunde ist in einem anderen Land oder wird nicht wie ein inländischer besteuert, und DesKilo hat für diesen Verkauf noch keine Regel. Diese Ware kann hier nicht berechnet werden.",
-  "goodsAbroadDoBusiness": "Angaben Ihres Unternehmens öffnen",
-  "goodsAbroadDoCheck": "USt-IdNr. prüfen",
-  "goodsAbroadDoCheckAgain": "Noch einmal prüfen",
-  "goodsAbroadDoCustomer": "Angaben des Kunden öffnen",
-  "goodsAbroadDoSender": "Wählen, wer die Ware versendet",
-  "goodsAbroadFactBuyerCapacity": "ob der Kunde ein Unternehmen ist",
-  "goodsAbroadFactBuyerVatId": "die Umsatzsteuer-Nummer des Kunden (USt-IdNr.)",
-  "goodsAbroadFactCharge": "die Lieferkosten stehen neben Ware mit unterschiedlicher Mehrwertsteuer; berechnen Sie diese Ware getrennt",
+  "goodsAbroadCustomerAbroad": "Der Kunde ist in einem anderen Land oder wird nicht wie ein inländischer besteuert. DesKilo stellt Waren vorerst nur Kunden im Inland in Rechnung.",
   "goodsAbroadFactCustomerCountry": "das Land des Kunden",
   "goodsAbroadFactDeliveryCountry": "das Land der Lieferadresse",
-  "goodsAbroadFactDeposit": "eine Anzahlung kann für Ware in ein anderes Land nicht berechnet werden",
-  "goodsAbroadFactFromPostalCode": "die Postleitzahl des Ortes, an dem die Ware abgeht",
   "goodsAbroadFactHomeVat": "die Ware geht in ein anderes Land oder kommt von dort, und noch niemand hat die inländische Umsatzsteuer bestätigt",
-  "goodsAbroadFactPostalCode": "die Postleitzahl des Ortes, an den die Ware geht",
-  "goodsAbroadFactPrivate": "der Kunde ist eine Privatperson in einem anderen EU-Land",
-  "goodsAbroadFactSender": "wer die Ware versendet",
-  "goodsAbroadFactSenderCustomer": "der Kunde holt Ware ab, die die Europäische Union verlässt; ohne Mehrwertsteuer ist nur Ware, die Sie versenden",
-  "goodsAbroadFactTerritory": "die Ware kommt aus oder geht an einen Ort mit eigenen Mehrwertsteuer-Regeln, die DesKilo nicht kennt",
-  "goodsAbroadFactThirdCountry": "die Ware geht in ein anderes Land als das des Kunden",
-  "goodsAbroadFactVatCheck": "die heutige Prüfung der USt-IdNr. des Kunden",
-  "goodsAbroadFactVatCheckNoAnswer": "die Prüfung der USt-IdNr. des Kunden; der Dienst der EU hat nicht geantwortet, darum wartet die Rechnung",
-  "goodsAbroadFactVatIdCountry": "eine USt-IdNr. des Kunden aus einem EU-Land",
-  "goodsAbroadFactVatIdHome": "eine USt-IdNr. des Kunden aus einem anderen EU-Land; die eingetragene ist aus Ihrem eigenen",
-  "goodsAbroadFactVatIdInvalid": "eine gültige USt-IdNr. des Kunden; der Prüfdienst der EU kennt die eingetragene nicht",
-  "goodsAbroadFreeExport": "Ohne Mehrwertsteuer: Sie versenden die Ware aus der Europäischen Union hinaus, nach {country}.",
-  "goodsAbroadFreeNumber": "Die USt-IdNr. {number} des Kunden wurde geprüft und ist gültig.",
-  "goodsAbroadFreeUnion": "Ohne Mehrwertsteuer: Ware für ein Unternehmen in {country}.",
   "goodsAbroadGiveCountry": "Land ergänzen",
   "goodsAbroadManagerAdds": "Wer Kunden verwalten darf, kann das Land ergänzen.",
-  "goodsAbroadOrderCan": "Eine frei geschriebene Rechnung weiß nicht, wohin die Ware geht. Legen Sie für diesen Kunden einen Auftrag an: Von dort kann Ware für ein anderes Land berechnet werden.",
   "goodsAbroadPersonAdds": "Diese Person verwaltet ihre Daten selbst und ergänzt das Land in ihrem Profil.",
   "goodsAbroadProblemCountry": "Wählen Sie ein Land aus der Liste.",
   "goodsAbroadProblemKept": "Was bestätigt wurde, bleibt, wie es ist. Bestätigen Sie erneut, wenn jetzt etwas anderes gilt.",
@@ -13044,30 +12926,13 @@
   "goodsAbroadSenderField": "Wer versendet die Ware",
   "goodsAbroadSenderFromTerm": "Aus der Lieferbedingung {term}. Wählen Sie jemand anderen, wenn die Ware anders verschickt wird.",
   "goodsAbroadSenderTermOpen": "Nach der Lieferbedingung {term} verschickt der Betrieb die Ware, selbst oder mit einem Spediteur, den er beauftragt. Wählen Sie, was zutrifft.",
-  "goodsAbroadSoldWith": "Verkauft mit der USt-IdNr. {number} des Kunden.",
-  "@goodsAbroadSoldWith": {
-    "description": "the VAT numbers a customer has in other countries, and the one a quote or an order is sold with; a number in it is a reference",
-    "placeholders": {
-      "number": {
-        "type": "String",
-        "description": "the VAT number as it is recorded, a reference"
-      }
-    }
-  },
   "goodsAbroadTitleOk": "Diese Ware kann in Rechnung gestellt werden",
   "goodsAbroadTitleOpen": "Es fehlt noch etwas, bevor diese Ware in Rechnung gestellt werden kann",
   "goodsAbroadTitleRefused": "Diese Ware kann noch nicht in Rechnung gestellt werden",
   "goodsAbroadUnread": "DesKilo konnte nicht prüfen, ob diese Ware in Rechnung gestellt werden kann.",
-  "goodsAbroadWayFromTerm": "Aus der Lieferbedingung {term} übernommen.",
-  "goodsAbroadWayNotTerm": "Das passt nicht zur Lieferbedingung {term}. Wählen Sie einen anderen Versender oder eine andere Bedingung.",
-  "goodsAbroadWayTo": "Wohin geht die Ware?",
-  "goodsAbroadWayToHint": "Der Kunde holt sie ab. Ohne Land gilt, dass sie hier bleiben: {country}.",
-  "goodsAbroadWhenSaved": "Speichern Sie den Entwurf. Dann steht hier, ob diese Ware ohne Mehrwertsteuer ist und was fehlt.",
-  "goodsAbroadWhyDeposit": "Eine Anzahlung für Ware in ein anderes Land kann noch nicht berechnet werden. Berechnen Sie die Ware ganz, sobald sie geliefert ist.",
-  "goodsAbroadWhyPrivate": "Der Kunde ist eine Privatperson in einem anderen EU-Land. DesKilo kann Ware dorthin noch nicht berechnen. Ist der Kunde ein Unternehmen, dann tragen Sie das in seinen Angaben ein.",
-  "goodsAbroadWhySenderCustomer": "Ware, die die Europäische Union verlässt, ist nur ohne Mehrwertsteuer, wenn Sie sie selbst versenden oder den Transport beauftragen. Tun Sie das, dann wählen Sie es als Versender.",
-  "goodsAbroadWhyTerritory": "Die Ware kommt aus oder geht an einen Ort mit eigenen Mehrwertsteuer-Regeln, zum Beispiel eine Insel oder Monaco. DesKilo kennt sie nicht. Fragen Sie Ihre Steuerberatung, wie Sie diesen Verkauf berechnen.",
-  "goodsAbroadWhyThirdCountry": "Die Ware geht in ein anderes Land als das des Kunden. DesKilo kann das noch nicht berechnen. Lassen Sie sie in das Land des Kunden liefern oder fragen Sie Ihre Steuerberatung.",
+  "goodsBackAction": "Ware zurücknehmen",
+  "goodsBackNothing": "Von dieser Lieferung ist schon alles zurück.",
+  "goodsBackWhich": "Welche Ware kommt zurück?",
   "goodsDeliverAction": "Liefern",
   "@goodsDeliverAction": {
     "description": "#4561 the goods delivery of an invoice or a quote"
@@ -13443,6 +13308,7 @@
       }
     }
   },
+  "goodsLineAgain": "{quantity} kamen zurück und werden noch einmal geliefert",
   "goodsLineDone": "Vollständig geliefert",
   "@goodsLineDone": {
     "description": "#4561 the goods delivery of an invoice or a quote"
@@ -15071,7 +14937,7 @@
   },
   "invoiceGapCreditNoteWithPayments": "Diese Gutschrift verrechnet auch Zahlungen, was eine EN-16931-Gutschrift nicht ausdrücken kann. Stellen Sie die Gutschrift als eigenes Dokument aus.",
   "invoiceGapMissingBuyerCountry": "Das Land des Kunden fehlt.",
-  "invoiceGapMissingBuyerVatId": "Die USt-IdNr. des Kunden fehlt — ohne sie darf diese Rechnung nicht ohne USt. sein.",
+  "invoiceGapMissingBuyerVatId": "Die USt-IdNr. des Kunden fehlt — eine Reverse-Charge-Rechnung muss sie nennen.",
   "@invoiceGapMissingBuyerVatId": {
     "description": "#895 reverse charge: invoiceGapMissingBuyerVatId"
   },
@@ -15080,10 +14946,6 @@
   "invoiceGapMissingSellerCity": "die Stadt der Workspace-Adresse",
   "invoiceGapMissingSellerCountry": "Das Land des Workspace fehlt.",
   "invoiceGapMissingSellerPostalCode": "die Postleitzahl der Workspace-Adresse",
-  "invoiceGapMissingUnionDelivery": "Der Tag der Lieferung oder das Land, in das die Ware ging, fehlt — bei Ware ohne USt. an eine Firma in einem anderen EU-Land müssen beide genannt sein.",
-  "@invoiceGapMissingUnionDelivery": {
-    "description": "Goods sold inside the EU without VAT: the day of delivery or the country is missing"
-  },
   "invoiceGapMissingVatId": "Die Umsatzsteuer-Identifikationsnummer fehlt — wer Umsatzsteuer berechnet, muss sie angeben.",
   "invoiceGapNoChargeLines": "Diese Rechnung hat keine Belastungsposition — ihr Monat war vollständig durch Zahlungen gedeckt, es gibt nichts zu übermitteln.",
   "invoiceGapPublicSectorRefs": "Für eine öffentliche Plattform bestimmt, ohne Auftragsnummer und ohne Dienststellencode — Chorus Pro lehnt die meisten Einreichungen ohne eines von beiden ab.",
@@ -21211,6 +21073,7 @@
   "orderAssignAdvance": "{amount} dieser Rechnung zuordnen",
   "orderBelowDeposits": "Die neue Summe liegt {amount} unter den Anzahlungsrechnungen dieses Auftrags. Stornieren Sie zuerst eine davon mit einer Gutschrift und bestätigen Sie dann die Änderung.",
   "orderCancelAction": "Auftrag stornieren",
+  "orderCancelBuyerDone": "Die Bestellung Ihres Kunden ist schon vollständig oder abgeschlossen. Dieser Auftrag lässt sich deshalb nicht mehr stornieren.",
   "orderCancelKeep": "Auftrag behalten",
   "orderCancelReason": "Warum wird er storniert? (optional)",
   "orderCancelledBecause": "Storniert: {reason}",
@@ -24106,6 +23969,21 @@
   "purchaseEntryUnpaid": "Noch nicht bezahlt",
   "purchaseEntryUnpaidHint": "Eine Lieferantenrechnung, die der Raum noch bezahlen muss.",
   "purchaseEntryWhoPaid": "Wer hat bezahlt?",
+  "purchaseGoodsAgainCame": "An ihrer Stelle ist schon andere Ware angekommen. Das lässt sich nicht mehr zurücknehmen.",
+  "purchaseGoodsAgainClosedLine": "Abgelehnt und abgeschlossen: {quantity} {item}",
+  "purchaseGoodsAgainCount": "{quantity} kommen noch einmal",
+  "purchaseGoodsAgainLinked": "{supplier} gibt an, ob diese Ware noch einmal geliefert wird.",
+  "purchaseGoodsAgainMissing": "Bitte geben Sie an, was mit der abgelehnten Ware geschieht.",
+  "purchaseGoodsAgainNoHint": "Die Ware ist in der Bestellung nicht offen. Wurde sie berechnet, schuldet Ihnen der Lieferant eine Gutschrift.",
+  "purchaseGoodsAgainOpen": "Sie wird doch noch einmal geliefert",
+  "purchaseGoodsAgainOpenLine": "Abgelehnt und noch einmal erwartet: {quantity} {item}",
+  "purchaseGoodsAgainQuestion": "Was geschieht mit der abgelehnten Ware?",
+  "purchaseGoodsAgainStop": "Sie kommt nicht mehr",
+  "purchaseGoodsAgainStopConfirm": "Abschließen",
+  "purchaseGoodsAgainStopText": "{quantity} {item} sind dann in der Bestellung nicht mehr offen. Wurde die Ware berechnet, schuldet Ihnen der Lieferant eine Gutschrift.",
+  "purchaseGoodsAgainStopTitle": "Kommt diese Ware nicht mehr?",
+  "purchaseGoodsAgainYes": "Der Lieferant liefert sie noch einmal",
+  "purchaseGoodsAgainYesHint": "Die Menge ist in der Bestellung wieder offen.",
   "purchaseLinkInbox": "Empfangene Rechnung verknüpfen",
   "purchaseLinkInboxEmpty": "Keine empfangene Rechnung zum Verknüpfen.",
   "purchaseLinkInboxFailed": "Die Rechnung wurde nicht verknüpft. Der Beleg hat sich vielleicht inzwischen geändert: öffnen Sie ihn erneut und versuchen Sie es noch einmal.",
@@ -25478,7 +25356,6 @@
   "recordJoinKindPlaces": "{n, plural, one{1 gebuchter Platz} other{{n} gebuchte Plätze}}",
   "recordJoinKindQuoteDrafts": "{n, plural, one{1 Angebotsentwurf} other{{n} Angebotsentwürfe}}",
   "recordJoinKindSubscriptions": "{n, plural, one{1 Abo} other{{n} Abos}}",
-  "recordJoinKindVatNumbers": "{n, plural, one{1 USt-IdNr.} other{{n} USt-IdNrn.}}",
   "recordJoinMore": "{n, plural, one{1 weiterer Eintrag passt. Geben Sie mehr vom Namen ein.} other{{n} weitere Einträge passen. Geben Sie mehr vom Namen ein.}}",
   "recordJoinMoves": "{n, plural, one{{what} wechselt.} other{{what} wechseln.}}",
   "recordJoinMovesNothing": "Es muss nichts wechseln.",
@@ -26217,8 +26094,6 @@
   "refusalTillEnforceRefused": "Die Inbetriebnahme lässt sich erst durchsetzen, wenn die Nachweise des Betriebs und jeder Kasse oder eine Befreiung vorliegen.",
   "refusalTillNotCommissioned": "Diese Kasse ist hier nicht in Betrieb genommen: Erfassen Sie ihre Nachweise, oder der Inhaber erteilt eine Befreiung.",
   "refusalTillOutageCutoff": "Die TSE antwortet seit vor Ablauf der Frist nicht: Neue Verkäufe warten auf sie oder auf die Entscheidung des Inhabers, den Verkauf wieder zu öffnen.",
-  "refusalVatNumberCountry": "Eine USt-IdNr. beginnt mit den zwei Buchstaben ihres Landes, zum Beispiel DE123456789.",
-  "refusalVatNumberFirst": "Die erste USt-IdNr. des Kunden ist schon aus diesem Land. Ändern Sie bitte diese.",
   "refusalVatRateVersioned": "Dieser Satz steht bereits auf ausgestellten Rechnungen, sein Prozentsatz bleibt daher unverändert. Nutzen Sie „Änderung per Gesetz“, um den neuen Wert ab einem Datum festzulegen. Es wurde nichts gespeichert.",
   "@refusalVatRateVersioned": {
     "description": "#2356: refusalVatRateVersioned"
@@ -35199,6 +35074,20 @@
   "@stockRequiredSupplier": {
     "description": "#4402 the supplier article sheet: said under the supplier when none is chosen yet (the app's own check)"
   },
+  "stockReversalAgainAccepted": "Die Kundin oder der Kunde hat den Rest angenommen: Höchstens {quantity} {unit} werden noch einmal geliefert. Nehmen Sie mehr zurück, dann in einer eigenen Rücknahme mit „Die Sache ist abgeschlossen“.",
+  "stockReversalAgainAllAccepted": "Die Kundin oder der Kunde hat diese Ware angenommen. Sie wird nicht noch einmal geliefert: Die Sache ist abgeschlossen. Schreiben Sie sie gut, wenn sie berechnet wurde.",
+  "stockReversalAgainClosed": "Zu diesem Auftrag wird nichts mehr geliefert: Sein Rest ist geschlossen, oder er wurde storniert. Wählen Sie „Die Sache ist abgeschlossen“.",
+  "stockReversalAgainEntryYes": "Wird noch einmal geliefert",
+  "stockReversalAgainMissing": "Bitte geben Sie an, was mit dieser Ware geschieht.",
+  "stockReversalAgainNo": "Die Sache ist abgeschlossen",
+  "stockReversalAgainNoDelivery": "Diese Ware ging nicht mit einer Lieferung zu einem Auftrag hinaus und kann deshalb nicht noch einmal geliefert werden. Wählen Sie „Die Sache ist abgeschlossen“.",
+  "stockReversalAgainNoHint": "Die Ware ist im Auftrag nicht wieder offen. Schreiben Sie sie gut, wenn sie berechnet wurde.",
+  "stockReversalAgainNotCorrected": "Der Auftrag zu dieser Ware ist geschlossen oder storniert. Diese Rückgabe kann deshalb nicht mehr korrigiert werden.",
+  "stockReversalAgainQuestion": "Was geschieht mit dieser Ware?",
+  "stockReversalAgainWhole": "Der Auftrag nennt die Stücke dieser Zeile: Nur die ganze Zeile kann noch einmal geliefert werden, nicht ein Teil davon.",
+  "stockReversalAgainWholeAccepted": "Diese Position wird nur im Ganzen geliefert, und mindestens ein Teil davon wurde angenommen: Sie kann nicht noch einmal geliefert werden.",
+  "stockReversalAgainYes": "Sie wird noch einmal geliefert",
+  "stockReversalAgainYesHint": "Die Menge ist im Auftrag wieder offen. Eine Gutschrift ist nicht nötig.",
   "stockReversalBackTo": "Die Ware kommt zurück nach",
   "stockReversalCorrectionOpen": "Diese Bewegung korrigieren",
   "stockReversalCorrectionTitle": "Eine Bewegung korrigieren",

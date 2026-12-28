@@ -308,5 +308,9 @@
   "documentNoVatZeroRate": "the rate is 0 %",
   "@documentNoVatZeroRate": {
     "description": "reason in documentNoVatLine: the rate is zero"
+  },
+  "orderCancelBuyerDone": "Your customer's own order is already complete or closed, so this order can no longer be cancelled.",
+  "@orderCancelBuyerDone": {
+    "description": "Said when a sales order is cancelled whose linked customer has its own order complete or closed."
   }
 }

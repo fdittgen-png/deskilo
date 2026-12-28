@@ -19,8 +19,16 @@ begin
     raise exception 'only a confirmed order that was not invoiced is cancelled' using errcode = 'DKQ03';
   end if;
   if exists (select 1 from public.goods_deliveries d
-              where d.workspace_id = p_workspace_id and d.source_kind = 'order' and d.source_id = v_o.id) then
+              where d.workspace_id = p_workspace_id and d.source_kind = 'order' and d.source_id = v_o.id
+                and (select bool_and(gl.quantity <= public.goods_delivery_line_again(gl)) from public.goods_delivery_lines gl
+                      where gl.workspace_id = d.workspace_id and gl.delivery_id = d.id) is not true) then
     raise exception 'goods were delivered from this order: invoice it' using errcode = 'DKQ03';
+  end if;
+  if exists (select 1 from public.goods_deliveries d
+              where d.workspace_id = p_workspace_id and d.source_kind = 'order' and d.source_id = v_o.id)
+     and exists (select 1 from public.interworkspace_orders l join public.purchase_orders p on p.id = l.purchase_order_id
+                  where l.sales_order_id = v_o.id and public.interworkspace_tells(l) and (p.state = 'received' or p.closed_at is not null and p.state <> 'cancelled')) then
+    raise exception 'the order of the buyer is complete or closed and is not cancelled: neither is this one' using errcode = 'DKQ03', detail = 'buyer_done';
   end if;
   if char_length(coalesce(btrim(p_reason), '')) > 500 then
     raise exception 'the reason is too long' using errcode = 'DKQ06', detail = 'reason';

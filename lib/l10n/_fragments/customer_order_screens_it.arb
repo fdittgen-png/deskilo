@@ -137,5 +137,6 @@
   "documentNoVatZeroRate": "l'aliquota è dello 0 %",
   "@documentNoVatZeroRate": {
     "description": "reason in documentNoVatLine: the rate is zero"
-  }
+  },
+  "orderCancelBuyerDone": "L'ordine del Suo cliente è già completo o chiuso: questo ordine non può più essere annullato."
 }

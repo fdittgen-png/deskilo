@@ -19,7 +19,7 @@ begin
   end if;
   v_actor := public.issuing_member(v_invoice.workspace_id);
   -- the pair of an order shared with a linked business comes before everything else that is held
-  perform public.interworkspace_hold_source(v_invoice.workspace_id, 'invoice', p_invoice_id);
+  perform public.interworkspace_hold_source(v_invoice.workspace_id, 'invoice', coalesce(v_invoice.credit_of_invoice_id, p_invoice_id));
   perform pg_advisory_xact_lock(hashtext(v_invoice.workspace_id::text));
   select * into v_invoice from public.invoices where id = p_invoice_id for update;
   if exists (select 1 from public.invoice_matches
@@ -55,5 +55,10 @@ begin
   end if;
   -- #4433: the goods it sold come back to the place they left
   perform public.invoice_goods_return(v_invoice.workspace_id, v_actor.id, p_invoice_id);
+  if exists (select 1 from public.stock_reversals r where r.workspace_id = v_invoice.workspace_id and r.goods_again
+       and r.source_movement_id in (select sm.movement_id
+         from public.invoice_sale_movements(v_invoice.workspace_id, coalesce(v_invoice.credit_of_invoice_id, p_invoice_id)) sm)) then
+    perform public.interworkspace_tell_source(v_invoice.workspace_id, 'invoice', coalesce(v_invoice.credit_of_invoice_id, p_invoice_id));
+  end if;
 end;
 $function$
