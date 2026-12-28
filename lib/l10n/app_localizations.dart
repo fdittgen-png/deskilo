@@ -86103,6 +86103,12 @@ abstract class AppLocalizations {
   /// **'unpaid, overdue, late payment, chase'**
   String get searchWordsSettingDunningFirstAfterDays;
 
+  /// The words somebody may search for to find the settings of how many businesses the server takes
+  ///
+  /// In en, this message translates to:
+  /// **'server full, capacity, limit, how many, new business, close server, tenants'**
+  String get searchWordsSettingInstanceBusinesses;
+
   /// never shown: everyday words, separated by commas, that lead the search to the setting "Default currency"; words a person would type, not a translation
   ///
   /// In en, this message translates to:

@@ -57058,6 +57058,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'überfällig, unbezahlt, zahlungsverzug, mahnen';
 
   @override
+  String get searchWordsSettingInstanceBusinesses =>
+      'server voll, kapazität, grenze, wie viele, neuer betrieb, server schließen, mandanten';
+
+  @override
   String get searchWordsSettingLocaleDefaultCurrency =>
       'euro, franken, pfund, dollar';
 

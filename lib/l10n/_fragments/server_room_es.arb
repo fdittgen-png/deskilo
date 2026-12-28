@@ -27,5 +27,6 @@
   "settingLabelInstanceNewBusinesses": "Nuevas empresas en este servidor",
   "settingHintInstanceNewBusinesses": "Si este servidor admite nuevas empresas. El operador del servidor lo cambia en Diagnóstico.",
   "settingChoiceInstanceOpen": "Abierto hasta que el servidor esté lleno",
-  "settingChoiceInstanceClosed": "Cerrado"
+  "settingChoiceInstanceClosed": "Cerrado",
+  "searchWordsSettingInstanceBusinesses": "servidor lleno, capacidad, límite, cuántas, nueva empresa, cerrar el servidor, inquilinos"
 }

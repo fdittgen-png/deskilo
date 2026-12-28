@@ -4,7 +4,7 @@
 # (A) One place is left: the holder takes it and keeps its transaction open, the contender WAITS and is then refused
 # (DKR05, full); one business is there and nothing of the other. (B) Two places are left: the contender WAITS and is then
 # created too. A holder that never took its lock, or a contender that never waited, fails the script. Fresh ids per run;
-# the cleanup removes the businesses and the number.
+# the cleanup makes room again and removes the businesses.
 set -euo pipefail
 url=${1:?usage: room_for_businesses_race.sh DATABASE_URL}
 uid() { uuidgen | tr 'A-Z' 'a-z'; }
@@ -13,9 +13,16 @@ second=$(uid)
 scratch=$(mktemp -d)
 cleanup() {
   local original_status=$?
-  psql "$url" -X -q -v ON_ERROR_STOP=1 >/dev/null 2>&1 <<SQL ||
+  # the next script uses this copy of the database too: it finds room, whatever becomes of the two people's businesses
+  psql "$url" -X -q -v ON_ERROR_STOP=1 -c "select public.store_setting(null, 'instance.max_businesses', '500'::jsonb, 'race', null)" >/dev/null ||
+    { echo "::error::the server was left without room" >&2; original_status=1; }
+  psql "$url" -X -q -v ON_ERROR_STOP=1 >/dev/null <<SQL ||
+begin;
+alter table public.members disable trigger user;
+delete from public.members where workspace_id in (select id from public.workspaces where created_by in ('$first', '$second'));
+alter table public.members enable trigger user;
 delete from public.workspaces where created_by in ('$first', '$second');
-delete from public.setting_values where scope = 'platform' and key = 'instance.max_businesses';
+commit;
 SQL
     echo "::warning::room for businesses race fixture cleanup failed" >&2
   rm -rf "$scratch"

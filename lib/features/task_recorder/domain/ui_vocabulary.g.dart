@@ -23213,6 +23213,7 @@ const Set<String> uiLabelKeys = {
   'searchWordsSettingCounterPaidOutLimitMinor',
   'searchWordsSettingCounterRefundSecondPerson',
   'searchWordsSettingDunningFirstAfterDays',
+  'searchWordsSettingInstanceBusinesses',
   'searchWordsSettingLocaleDefaultCurrency',
   'searchWordsSettingMenuMemberFirstActivity',
   'searchWordsSettingMenuStaffFirstActivity',

@@ -56968,6 +56968,10 @@ class AppLocalizationsIt extends AppLocalizations {
       'scaduto, non pagato, insoluto, in ritardo';
 
   @override
+  String get searchWordsSettingInstanceBusinesses =>
+      'server pieno, capacità, limite, quante, nuova azienda, chiudere il server, tenant';
+
+  @override
   String get searchWordsSettingLocaleDefaultCurrency =>
       'euro, franco svizzero, sterlina, dollaro';
 

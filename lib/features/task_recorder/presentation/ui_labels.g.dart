@@ -2571,6 +2571,7 @@ Map<String, _Getter> _part3() => {
   'scanJoinNotAnInvite': (l) => l.scanJoinNotAnInvite,
   'searchTextClear': (l) => l.searchTextClear,
   'searchWordsFunctionAccountingExportProfiles': (l) => l.searchWordsFunctionAccountingExportProfiles,
+  'searchWordsSettingInstanceBusinesses': (l) => l.searchWordsSettingInstanceBusinesses,
   'searchWordsSettingSecurityInvitationExpiryDays': (l) => l.searchWordsSettingSecurityInvitationExpiryDays,
   'serviceActivityWordsHint': (l) => l.serviceActivityWordsHint,
   'serviceOfferFees': (l) => l.serviceOfferFees,

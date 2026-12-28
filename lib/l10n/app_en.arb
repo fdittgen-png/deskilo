@@ -74710,6 +74710,10 @@
   "@searchWordsSettingDunningFirstAfterDays": {
     "description": "never shown: everyday words, separated by commas, that lead the search to the setting \"Days to pay before the first reminder\"; words a person would type, not a translation"
   },
+  "searchWordsSettingInstanceBusinesses": "server full, capacity, limit, how many, new business, close server, tenants",
+  "@searchWordsSettingInstanceBusinesses": {
+    "description": "The words somebody may search for to find the settings of how many businesses the server takes"
+  },
   "searchWordsSettingLocaleDefaultCurrency": "euro, pound, dollar",
   "@searchWordsSettingLocaleDefaultCurrency": {
     "description": "never shown: everyday words, separated by commas, that lead the search to the setting \"Default currency\"; words a person would type, not a translation"

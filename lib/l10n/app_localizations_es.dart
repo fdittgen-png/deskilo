@@ -56862,6 +56862,10 @@ class AppLocalizationsEs extends AppLocalizations {
       'vencido, impagado, moroso';
 
   @override
+  String get searchWordsSettingInstanceBusinesses =>
+      'servidor lleno, capacidad, límite, cuántas, nueva empresa, cerrar el servidor, inquilinos';
+
+  @override
   String get searchWordsSettingLocaleDefaultCurrency =>
       'euro, dólar, libra, divisa';
 

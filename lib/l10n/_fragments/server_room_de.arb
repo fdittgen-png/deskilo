@@ -27,5 +27,6 @@
   "settingLabelInstanceNewBusinesses": "Neue Betriebe auf diesem Server",
   "settingHintInstanceNewBusinesses": "Ob dieser Server neue Betriebe aufnimmt. Der Betreiber des Servers ändert es unter Diagnose.",
   "settingChoiceInstanceOpen": "Offen, bis der Server voll ist",
-  "settingChoiceInstanceClosed": "Geschlossen"
+  "settingChoiceInstanceClosed": "Geschlossen",
+  "searchWordsSettingInstanceBusinesses": "server voll, kapazität, grenze, wie viele, neuer betrieb, server schließen, mandanten"
 }

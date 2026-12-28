@@ -27,5 +27,6 @@
   "settingLabelInstanceNewBusinesses": "Nuove aziende su questo server",
   "settingHintInstanceNewBusinesses": "Se questo server accetta nuove aziende. Il gestore del server lo modifica in Diagnostica.",
   "settingChoiceInstanceOpen": "Aperto finché il server non è pieno",
-  "settingChoiceInstanceClosed": "Chiuso"
+  "settingChoiceInstanceClosed": "Chiuso",
+  "searchWordsSettingInstanceBusinesses": "server pieno, capacità, limite, quante, nuova azienda, chiudere il server, tenant"
 }

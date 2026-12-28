@@ -56490,6 +56490,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'unpaid, overdue, late payment, chase';
 
   @override
+  String get searchWordsSettingInstanceBusinesses =>
+      'server full, capacity, limit, how many, new business, close server, tenants';
+
+  @override
   String get searchWordsSettingLocaleDefaultCurrency => 'euro, pound, dollar';
 
   @override

@@ -161,5 +161,9 @@
   "settingChoiceInstanceClosed": "Closed",
   "@settingChoiceInstanceClosed": {
     "description": "Choice of instance.new_businesses: no new business"
+  },
+  "searchWordsSettingInstanceBusinesses": "server full, capacity, limit, how many, new business, close server, tenants",
+  "@searchWordsSettingInstanceBusinesses": {
+    "description": "The words somebody may search for to find the settings of how many businesses the server takes"
   }
 }

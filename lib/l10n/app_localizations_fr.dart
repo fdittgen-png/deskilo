@@ -57118,6 +57118,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'impayé, en retard, retard de paiement, relancer';
 
   @override
+  String get searchWordsSettingInstanceBusinesses =>
+      'serveur plein, capacité, limite, combien, nouvelle entreprise, fermer le serveur, locataires';
+
+  @override
   String get searchWordsSettingLocaleDefaultCurrency =>
       'euro, franc suisse, livre sterling, dollar, monnaie';
 
