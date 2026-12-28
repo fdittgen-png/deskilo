@@ -858,7 +858,8 @@ $do$;
 
 -- Stated in full, not at its places: an installation may keep the text of this older function with other line breaks.
 -- What is new: what names a place waits for the plan, and the answer is kept with the application, because a business
--- created from a configuration is told only its id.
+-- created from a configuration is told only its id. Its four refusals say the same sentences, which released apps read,
+-- and carry their codes now.
 CREATE OR REPLACE FUNCTION public.apply_workspace_template(p_workspace_id uuid, p_template_id uuid, p_groups text[] DEFAULT NULL::text[])
  RETURNS jsonb
  LANGUAGE plpgsql
@@ -884,19 +885,19 @@ declare
 begin
   if auth.uid() is null
      or not public.has_permission(p_workspace_id, 'manageConfiguration') then
-    raise exception 'only someone who configures this workspace applies a template';
+    raise exception 'only someone who configures this workspace applies a template' using errcode = 'DKN01';
   end if;
   if not public.workspace_template_readable(p_template_id) then
-    raise exception 'unknown template';
+    raise exception 'unknown template' using errcode = 'DKN02', detail = 'template';
   end if;
   select * into v_tpl from public.workspace_templates where id = p_template_id;
 
   v_compat := public.template_compatibility(v_tpl, p_groups);
   if v_compat->>'status' = 'not_supported' then
     if v_compat->>'code' = 'empty' then
-      raise exception '%', v_compat->>'reason';
+      raise exception '%', v_compat->>'reason' using errcode = 'DKN02', detail = 'template';
     end if;
-    raise exception 'not supported: %', v_compat->>'reason';
+    raise exception 'not supported: %', v_compat->>'reason' using errcode = 'DKN02', detail = 'template';
   end if;
   v_selected := array(select jsonb_array_elements_text(v_compat->'selected'));
   v_snapshot := public.template_snapshot(v_tpl, p_workspace_id);
