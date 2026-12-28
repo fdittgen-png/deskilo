@@ -278,7 +278,7 @@ $function$;
 revoke execute on function public.whatsapp_group_first_link() from public, anon, authenticated;
 comment on function public.whatsapp_group_first_link() is 'Makes the group of a business that is created with a link.';
 
--- BEGIN UPGRADE 1467_whatsapp_groups.sql
+-- BEGIN UPGRADE 1468_whatsapp_groups.sql
 -- every link that is there becomes the marked group, as it stands: one that would not pass the full check is kept, shown to older apps
 -- as before, and named to those who manage the groups (link_ok)
 insert into public.workspace_whatsapp_groups (workspace_id, name, link, older_apps)
@@ -806,4 +806,4 @@ select public.member_column_guards_set();
 
 notify pgrst, 'reload schema';
 
-select public.set_deskilo_schema_version(1467);
+select public.set_deskilo_schema_version(1468);

@@ -10,7 +10,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 void main() {
   final examples = jsonDecode(
-    File('supabase/tests/database/1467_whatsapp_groups.sql').readAsStringSync().split(r'$examples$')[1],
+    File('supabase/tests/database/1468_whatsapp_groups.sql').readAsStringSync().split(r'$examples$')[1],
   ) as List<dynamic>;
 
   test('the examples hold invitations and others', () {

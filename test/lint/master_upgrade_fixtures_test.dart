@@ -141,8 +141,8 @@ const Map<String, _Proof> _shapeChanges = {
   ),
   // an item that is on a purchase order, on a bill or has a supplier's number is marked as bought, whatever it said
   // a link of any form becomes the marked group of its business
-  '1467_whatsapp_groups.sql': _Fixture(
-    'supabase/tests/database/1467_whatsapp_groups_upgrade.sql',
+  '1468_whatsapp_groups.sql': _Fixture(
+    'supabase/tests/database/1468_whatsapp_groups_upgrade.sql',
   ),
   '1414_item_sold_and_bought.sql': _Fixture(
     'supabase/tests/database/1414_item_sold_and_bought.sql',
