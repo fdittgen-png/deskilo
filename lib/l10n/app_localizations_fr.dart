@@ -20535,6 +20535,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get eventTypeUsageRecordDelete => 'Suppression d\'un relevé d\'usage';
 
   @override
+  String get eventTypeWhatsappLinkBroken => 'Lien WhatsApp inutilisable';
+
+  @override
   String eventUsageCorrectionLine(String actor, String from, String to) {
     return '$actor demande à être facturé $to au lieu de $from';
   }
@@ -20564,6 +20567,14 @@ class AppLocalizationsFr extends AppLocalizations {
     );
     return '$current/$_temp0';
   }
+
+  @override
+  String eventWhatsappLinkBroken(String name) {
+    return 'Des personnes signalent que le lien du groupe WhatsApp $name ne fonctionne pas. Copiez-en un nouveau dans WhatsApp et remplacez-le dans les paramètres.';
+  }
+
+  @override
+  String get eventWhatsappLinkBrokenEnded => 'Remplacé';
 
   @override
   String eventsDecisionsHidden(int count) {

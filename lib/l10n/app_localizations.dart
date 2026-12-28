@@ -31018,6 +31018,12 @@ abstract class AppLocalizations {
   /// **'Usage record removal'**
   String get eventTypeUsageRecordDelete;
 
+  /// The type name of the notice in the feed.
+  ///
+  /// In en, this message translates to:
+  /// **'WhatsApp link does not work'**
+  String get eventTypeWhatsappLinkBroken;
+
   /// #833 - feed line for an early-departure request
   ///
   /// In en, this message translates to:
@@ -31047,6 +31053,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{current}/{required, plural, one{1 validation} other{{required} validations}}'**
   String eventValidations(int current, int required);
+
+  /// The notice to those who manage the WhatsApp groups; it names the group and nobody who said so.
+  ///
+  /// In en, this message translates to:
+  /// **'People say that the link of the WhatsApp group {name} does not work. Copy a new one in WhatsApp and replace it in the settings.'**
+  String eventWhatsappLinkBroken(String name);
+
+  /// Suffix of the notice once the group has a new link.
+  ///
+  /// In en, this message translates to:
+  /// **'Replaced'**
+  String get eventWhatsappLinkBrokenEnded;
 
   /// Button in the alerts when the category filter leaves out requests the reader has to decide; it lifts the filter.
   ///

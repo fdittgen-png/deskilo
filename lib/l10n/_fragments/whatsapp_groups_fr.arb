@@ -1,0 +1,5 @@
+{
+  "eventTypeWhatsappLinkBroken": "Lien WhatsApp inutilisable",
+  "eventWhatsappLinkBroken": "Des personnes signalent que le lien du groupe WhatsApp {name} ne fonctionne pas. Copiez-en un nouveau dans WhatsApp et remplacez-le dans les paramètres.",
+  "eventWhatsappLinkBrokenEnded": "Remplacé"
+}

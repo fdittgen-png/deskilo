@@ -14,7 +14,7 @@ select format('00000000-0000-4000-8000-%s', lpad((569600100 + x.n)::text, 12, '0
 alter table public.workspaces enable trigger workspaces_whatsapp_group_first;
 create temp table before_upgrade as select id, whatsapp_group from public.workspaces where id::text like '%0005696001__';
 
--- BEGIN UPGRADE 1466
+-- BEGIN UPGRADE 1466_whatsapp_groups.sql
 -- every link that is there becomes the marked group, as it stands: one that would not pass the full check is kept, shown to older apps
 -- as before, and named to those who manage the groups (link_ok)
 insert into public.workspace_whatsapp_groups (workspace_id, name, link, older_apps)

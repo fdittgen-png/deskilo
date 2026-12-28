@@ -67,7 +67,7 @@ configuration.
 | invitation_template, invitation_templates | `workspaces.*` | B | yes | replace | — | — |
 | lexicon | `workspaces.lexicon` jsonb | B | yes | **merge** — keyed on (locale, key) (0223) | #1277 | `26_workspace_lexicon` |
 | branding | `workspaces.branding` jsonb | B | yes | **merge** — keyed on `seed_color` / `office_palette` / `seat_palette` (0246); colours only, the emblem is a storage file | #1289 | `50_workspace_branding` |
-| whatsapp_group | `workspaces.whatsapp_group` | A | no — identity (with a space's own twins) | replace | #1360 | `18_configuration_merge` |
+| whatsapp_group | `workspace_whatsapp_groups`; `workspaces.whatsapp_group` holds the link of the group marked for older apps | A | never, also not between a space's own twins: a link leads into a group of this one space | keep | #5695 | `18_configuration_merge`, `1466_whatsapp_groups` |
 | role_permissions | `workspaces.role_permissions` jsonb | B | yes | replace | #1287 | `roles_screen_test` |
 | subscription_vat_rate_id | `workspaces.subscription_vat_rate_id` | B | yes — by natural key | replace | — | — |
 | accessory_supplements_since | `workspaces.accessory_supplements_since` | A | no — a date in this space's history | replace | — | — |
@@ -89,7 +89,7 @@ actually moves.
 
 | key | kind | tables / workspace keys | class | note |
 |---|---|---|---|---|
-| identity | configuration | address, street, postal_code, city, default_locale, paper, vat_regime, vat_id, legal_id, tax_exemption_reason, vat_account, invoice_legal, whatsapp_group | A | legal identity travels between a space's OWN twins, not between spaces. `whatsapp_group` joined it in #1360 — it names one space the same way an address does |
+| identity | configuration | address, street, postal_code, city, default_locale, paper, vat_regime, vat_id, legal_id, tax_exemption_reason, vat_account, invoice_legal, whatsapp_group | A | legal identity travels between a space's OWN twins, not between spaces. `whatsapp_group` is named here since #1360 and is neither exported nor imported (#5695) |
 | vat | master_data | vat_rates, subscription_vat_rate | B | |
 | tariffs | master_data | fee_bands, plans, subscription_levels, billing_rules | B | |
 | services | master_data | services | B | |
