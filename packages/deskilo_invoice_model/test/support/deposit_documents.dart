@@ -126,6 +126,13 @@ Invoice finalInvoiceAfterRateChange() {
   ]);
 }
 
+/// The final invoice of 1,000.00 without VAT at 12 % after a deposit of 110.00 that was paid at 10 %, where the new rate applies to
+/// the whole sale: no pair of lines, and the group of the old rate comes out below zero.
+Invoice finalInvoiceAtNewRate() => depositDocument('final-1', 'INV-2026-0002', [
+  depositLine('goods-0', 'Oak table', (rate: 12, net: 100000, tax: 12000)),
+  depositLine('deducted-0', 'Less deposit invoice no. INV-2026-0001', negated((rate: 10, net: 10000, tax: 1000)), deposit: deductedPart),
+]);
+
 /// The credit note that gives [original] back whole, or only its lines [only].
 Invoice creditNoteOf(Invoice original, {bool Function(InvoiceLine line)? only}) =>
     depositDocument('credit-1', 'AV-2026-0001', creditOf: original.id, [
