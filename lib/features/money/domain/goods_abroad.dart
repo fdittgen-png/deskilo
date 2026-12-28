@@ -1,76 +1,27 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// What can be said of goods that cross a border: the app's twin of the server's goods_abroad_answer. The rows between the
-// marks of supabase/tests/database/goods_abroad.sql are the table both answer to. Below it the answer as a page reads it.
+// What the server answers for the goods of a document that cross a border, as a page reads it, and the same answer for a
+// document being written. The rule itself stands in goods_abroad_answer.dart.
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
+import 'package:deskilo_tax_reference/deskilo_tax_reference.dart' show TaxReferenceSet;
 
 import 'delivery_term.dart';
-import 'goods_sender.dart';
+import 'goods_abroad_answer.dart';
 
-export 'goods_sender.dart';
+export 'goods_abroad_answer.dart';
 
-/// The answer for the goods of one line of a document.
-enum GoodsAbroadAnswer {
-  /// The line can be invoiced.
-  ok('ok'),
+/// One goods line of the answer: its number, where it goes, what can be said of it and, for a customer abroad, all that it lacks.
+typedef GoodsAbroadLine = ({
+  int no,
+  String from,
+  String to,
+  String? addressId,
+  GoodsAbroadAnswer answer,
+  List<GoodsAbroadAnswer> missing,
+});
 
-  /// The customer's record says no country.
-  customerCountry('customer_country'),
-
-  /// The customer is in another country, or is not taxed as one at home: no invoice for goods yet.
-  customerAbroad('customer_abroad'),
-
-  /// The address the goods go to says no country.
-  deliveryCountry('delivery_country'),
-
-  /// The goods of a customer at home change hands or end in another country, and nobody said that the home VAT is right.
-  homeVat('home_vat'),
-
-  /// Goods for a business in another member state, without VAT: every fact the law asks for is there.
-  freeUnion('free_union'),
-
-  /// Goods that leave the Union, sent by the business, without VAT.
-  freeExport('free_export'),
-
-  /// A word this app does not know: it is shown as open and allows nothing.
-  unknown('');
-
-  const GoodsAbroadAnswer(this.word);
-
-  /// The word the server writes.
-  final String word;
-
-  /// Whether the line can be invoiced, with the home VAT or without.
-  bool get invoiced => this == ok || this == freeUnion || this == freeExport;
-
-  /// The answer behind [word].
-  static GoodsAbroadAnswer of(String? word) => values.firstWhere((a) => a.word == word, orElse: () => unknown);
-}
-
-/// The way goods take: the country they leave [from], the one they go [to], and whether a person [said] that the home VAT is
-/// right for it.
-typedef GoodsWay = ({String from, String to, bool said});
-
-/// What can be said of goods for a customer in [customer] with the VAT [treatment], sold from [seller], that go the [way].
-/// [codeOf] gives the one code of a country that has two.
-GoodsAbroadAnswer goodsAbroadAnswer({
-  required String customer,
-  required String treatment,
-  required String seller,
-  required GoodsWay way,
-  required String Function(String code) codeOf,
-}) {
-  String one(String code) => codeOf(code.trim().toUpperCase());
-  final home = one(seller);
-  if (one(customer).isEmpty) return GoodsAbroadAnswer.customerCountry;
-  if (one(customer) != home || !const {'auto', 'domestic'}.contains(treatment)) return GoodsAbroadAnswer.customerAbroad;
-  if (one(way.to).isEmpty) return GoodsAbroadAnswer.deliveryCountry;
-  if (way.said || (one(way.from) == home && one(way.to) == home)) return GoodsAbroadAnswer.ok;
-  return GoodsAbroadAnswer.homeVat;
-}
-
-/// One goods line of the answer: where it goes, and what can be said of it.
-typedef GoodsAbroadLine = ({String from, String to, String? addressId, GoodsAbroadAnswer answer});
+/// What the answer says of the sale to a customer abroad: its VAT number, the state of its check and who sends the goods.
+typedef GoodsSaleSaid = ({String vatId, String check, GoodsSender? sender});
 
 /// What somebody said about the home VAT of one way.
 typedef GoodsHomeVatSaid = ({String from, String to, GoodsSender? sender, String reason, DateTime? on, String by});
@@ -84,6 +35,9 @@ class GoodsAbroad {
     required this.lines,
     required this.said,
     this.term,
+    this.sale,
+    this.customerCountry = '',
+    this.sellerCountry = '',
   });
 
   /// Reads `goods_abroad`; null for a document without goods and for a server that does not answer it.
@@ -101,16 +55,31 @@ class GoodsAbroad {
       lines: [
         for (final l in each('lines'))
           (
+            no: l.intOrNull('no') ?? 0,
             from: l.stringOr('from'),
             to: l.stringOr('to'),
             addressId: l.stringOrNull('address_id'),
             answer: GoodsAbroadAnswer.of(l.stringOrNull('answer')),
+            missing: [for (final word in l.strings('missing')) GoodsAbroadAnswer.of(word)],
           ),
       ],
       said: saidOf(r.raw('said')),
       term: DeliveryTerm.of(r.raw('term')),
+      sale: switch (raw['sale']) {
+        final Map<Object?, Object?> sale => _saleOf(JsonReader.of(sale, context: 'goods abroad sale')),
+        _ => null,
+      },
+      customerCountry: r.stringOr('customer_country'),
+      sellerCountry: r.stringOr('seller_country'),
     );
   }
+
+  /// The facts of the sale in [r].
+  static GoodsSaleSaid _saleOf(JsonReader r) => (
+    vatId: r.stringOr('vat_id'),
+    check: r.stringOr('check'),
+    sender: GoodsSender.of(r.stringOr('sender')),
+  );
 
   /// The records in [raw]: who said that the home VAT is right, each with its way.
   static List<GoodsHomeVatSaid> saidOf(Object? raw) => [
@@ -139,8 +108,35 @@ class GoodsAbroad {
   /// The delivery term of the document, whose sender is proposed to whoever confirms the home VAT; it changes no answer.
   final DeliveryTerm? term;
 
-  /// Whether a line has the answer [answer].
-  bool has(GoodsAbroadAnswer answer) => lines.any((l) => l.answer == answer);
+  /// What is known of the sale to a customer abroad; null for one at home and for a document being written.
+  final GoodsSaleSaid? sale;
+
+  /// The country of the customer and that of the business, '' where the answer says none.
+  final String customerCountry, sellerCountry;
+
+  /// Whether a line has the answer [answer], or lacks that fact beside others.
+  bool has(GoodsAbroadAnswer answer) => lines.any((l) => l.answer == answer || l.missing.contains(answer));
+
+  /// Whether nothing that somebody fills in lets a line be invoiced.
+  bool get refused => lines.any((l) => l.answer.refused);
+
+  /// The reasons of the refused lines, each once.
+  Set<GoodsAbroadAnswer> get reasons => {
+    for (final l in lines)
+      if (l.answer.refused) l.answer,
+  };
+
+  /// The countries goods go to without VAT by the answer [free], each once.
+  Set<String> freeTo(GoodsAbroadAnswer free) => {
+    for (final l in lines)
+      if (l.answer == free) l.to,
+  };
+
+  /// The addresses whose postal code is missing, each once; null is the customer's own.
+  Set<String?> get postalCodesOpen => {
+    for (final l in lines)
+      if (l.missing.contains(GoodsAbroadAnswer.postalCode) || l.answer == GoodsAbroadAnswer.postalCode) l.addressId,
+  };
 
   /// Every line can be invoiced.
   bool get ok => lines.every((l) => l.answer.invoiced);
@@ -199,12 +195,16 @@ class GoodsAbroadFacts {
       _answer([(to: sellerCountry, addressId: null)], from: sellerCountry, said: const [], codeOf: (code) => code);
 
   /// What can be said of the goods of a quote or an order as its form stands: each line goes where [going] says, and [said]
-  /// is what was said about the home VAT of the document so far. [codeOf] gives the one code of a country that has two.
+  /// is what was said about the home VAT of the document so far. [codeOf] gives the one code of a country that has two. A
+  /// customer abroad is asked about by the rules in [taxes] for a business of the VAT [regime]; the facts of the sale are the
+  /// server's, so what they decide is said after saving and never guessed here.
   GoodsAbroad ofForm(
     Iterable<GoodsGoing> going, {
     required List<GoodsHomeVatSaid> said,
     required String Function(String code) codeOf,
-  }) => _answer(going, from: fromCountry, said: said, codeOf: codeOf);
+    TaxReferenceSet? taxes,
+    String? regime,
+  }) => _answer(going, from: fromCountry, said: said, codeOf: codeOf, taxes: taxes, regime: regime);
 
   /// The answer for goods that leave [from] and go where [going] says.
   GoodsAbroad _answer(
@@ -212,6 +212,8 @@ class GoodsAbroadFacts {
     required String from,
     required List<GoodsHomeVatSaid> said,
     required String Function(String code) codeOf,
+    TaxReferenceSet? taxes,
+    String? regime,
   }) {
     final of = GoodsAbroad.of(_raw)!;
     return GoodsAbroad._(
@@ -219,19 +221,25 @@ class GoodsAbroadFacts {
       countryMay: of.countryMay,
       addressMay: of.addressMay,
       said: said,
+      customerCountry: customerCountry,
+      sellerCountry: sellerCountry,
       lines: [
-        for (final (:to, :addressId) in going)
+        for (final (i, (:to, :addressId)) in going.indexed)
           if (codeOf((to ?? '').trim().toUpperCase()) case final goes)
             (
+              no: i + 1,
               from: from,
               to: goes,
               addressId: addressId,
+              missing: const [],
               answer: switch (goodsAbroadAnswer(
                 customer: customerCountry,
                 treatment: treatment,
                 seller: sellerCountry,
                 way: (from: from, to: goes, said: said.any((s) => s.from == from && s.to == goes)),
                 codeOf: codeOf,
+                taxes: taxes,
+                regime: regime,
               )) {
                 GoodsAbroadAnswer.deliveryCountry when to == null => GoodsAbroadAnswer.unknown,
                 final answer => answer,
