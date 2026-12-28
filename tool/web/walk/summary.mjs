@@ -2,6 +2,8 @@
 //
 // Makes one table of the results that run.mjs left, one "<journey>.json" each, of a first and a second attempt.
 //
+// Beside each stands "<journey>.links.json", the answer of scripts/links_of_a_business.py on the database of that attempt.
+//
 //   node tool/web/walk/summary.mjs --journeys '["start","supply"]' --first <folder> [--again <folder>] [--red]
 //
 // Prints the table as Markdown and ends with exit 1 when a journey is red. With --red it prints the journeys that need
@@ -16,13 +18,37 @@ import { aimOf, TURNS } from './turns.mjs';
 // A job that ran out of time or never started leaves no result: that is not green.
 const NOTHING = { red: true, stepsRed: true, step: '', expected: 'a result', seen: 'none: the job did not get to its end', sizes: null };
 
-/** The result of [journey] in [folder], or that there is none. */
+/** What stands in the file [name] of [folder], or [otherwise] when there is none that can be read. */
+function readIn(folder, name, otherwise) {
+  try { return JSON.parse(fs.readFileSync(path.join(folder, name), 'utf8')); } catch { return otherwise; }
+}
+
+/** The result of [journey] in [folder] with what was found in its records, or that there is none. */
 export function resultIn(folder, journey) {
-  try { return JSON.parse(fs.readFileSync(path.join(folder, journey + '.json'), 'utf8')); } catch { return NOTHING; }
+  const result = readIn(folder, journey + '.json', null);
+  return result ? { ...result, links: readIn(folder, journey + '.links.json', { faults: [], error: 'no answer was kept' }) } : NOTHING;
 }
 
 /** The journeys that need a second attempt. */
 export const redOf = (journeys, first) => journeys.filter((name) => first(name).red);
+
+/**
+ * The [line] of a journey with what was found in its records. A record that belongs to one of another business makes the
+ * night red even when it was there only once: a second walk that goes well does not explain it. So does a deciding attempt
+ * [end] whose records nobody could look at.
+ */
+function withLinks(line, attempts, end) {
+  const apart = [...new Set(attempts.flatMap((r) => r?.links?.faults ?? []))];
+  const seen = [apart.length ? apart.length + ' of business, below' : '', end.links?.error ?? ''].filter(Boolean).join('; ');
+  if (!seen) return { ...line, apart };
+  const and = (own, more) => [own, more].filter(Boolean).join('; ');
+  return {
+    ...line, apart, state: 'red', red: true,
+    step: and(line.step, 'whose its records are'),
+    expected: and(line.expected, 'every record belongs to its own business'),
+    seen: and(line.seen, seen),
+  };
+}
 
 /**
  * The line of a journey: how it ended, and for one that did not end well its step with what was expected and seen. Red
@@ -39,13 +65,13 @@ export function lineOf(name, first, again) {
   const said = besides.map((b) => b.count + b.of).join('; ');
   const only = shown.red && !shown.stepsRed; // its steps ended as they should
   const all = (what) => besides.map((b) => b[what]).join(', ');
-  return {
+  return withLinks({
     name, state, red: end.red,
     step: only ? all('step') : shown.step || (shown.red && shown.note) || '',
     expected: only ? all('expected') : shown.expected || (shown.step ? 'the step ends well' : ''),
     seen: only ? said : shown.seen + (said ? '; ' + said : ''),
     minutes: end.seconds ? Math.round(end.seconds / 6) / 10 : '',
-  };
+  }, [first, again], end);
 }
 
 /** Text that stays in its cell: no line break, no bar, and nothing GitHub would take for a tag or a person. */
@@ -91,6 +117,7 @@ export function tableOf(lines, results) {
     '## Browser walk', '',
     row(['Journey', 'Result', 'Step', 'Expected', 'Seen', 'Minutes']), '| --- | --- | --- | --- | --- | --- |',
     ...lines.map((l) => row([l.name, l.state, l.step, l.expected, l.seen, l.minutes])),
+    ...list('Rows that belong to a record of another business', lines.flatMap((l) => (l.apart ?? []).map((f) => l.name + ': ' + f))),
     ...list('Forms that do not fit', sizeLines(faults)),
     ...list('Forms that do not fit, with an open issue', sizeLines(open)),
     ...list('Marks that can go', [...new Set(over.map((m) => 'issue ' + m.issue + ': "' + m.what + '" in "' + m.form + '"'))]),
