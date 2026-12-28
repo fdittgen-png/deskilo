@@ -77473,7 +77473,7 @@ abstract class AppLocalizations {
   /// #2380 Refusal DKB06: the payment is dated inside a closed period.
   ///
   /// In en, this message translates to:
-  /// **'This payment is dated inside a closed period of the books, so its match cannot be undone. Nothing was changed.'**
+  /// **'This payment is dated inside a closed period of the books, so its match cannot be undone. Nothing was changed. Reopen the period with a reason, undo the match, then close the period again.'**
   String get refusalBankMatchClosedPeriod;
 
   /// #2380 (0657, 0660) Refusal DKB05: the payments of the invoice cannot be restated without guessing.

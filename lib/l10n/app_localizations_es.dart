@@ -51017,7 +51017,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get refusalBankMatchClosedPeriod =>
-      'Este pago tiene fecha dentro de un periodo contable cerrado, por lo que su conciliación no se puede deshacer. No se cambió nada.';
+      'Este pago tiene fecha dentro de un periodo contable cerrado, por lo que su conciliación no se puede deshacer. No se cambió nada. Reabra el periodo con un motivo, deshaga la conciliación y vuelva a cerrar el periodo.';
 
   @override
   String get refusalBankMatchSeveralPayments =>

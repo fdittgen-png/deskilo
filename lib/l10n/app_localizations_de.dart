@@ -51189,7 +51189,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get refusalBankMatchClosedPeriod =>
-      'Diese Zahlung liegt in einem abgeschlossenen Buchungszeitraum; ihre Zuordnung kann nicht rückgängig gemacht werden. Nichts wurde geändert.';
+      'Diese Zahlung liegt in einem abgeschlossenen Buchungszeitraum; ihre Zuordnung kann nicht rückgängig gemacht werden. Nichts wurde geändert. Öffnen Sie die Periode mit einem Grund wieder, machen Sie die Zuordnung rückgängig und schließen Sie die Periode erneut ab.';
 
   @override
   String get refusalBankMatchSeveralPayments =>

@@ -51109,7 +51109,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get refusalBankMatchClosedPeriod =>
-      'Questo pagamento ha una data compresa in un periodo contabile chiuso: il suo abbinamento non può essere annullato. Nulla è stato modificato.';
+      'Questo pagamento ha una data compresa in un periodo contabile chiuso: il suo abbinamento non può essere annullato. Nulla è stato modificato. Riapra il periodo con un motivo, annulli l\'abbinamento, poi chiuda di nuovo il periodo.';
 
   @override
   String get refusalBankMatchSeveralPayments =>

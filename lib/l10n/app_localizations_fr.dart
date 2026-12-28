@@ -51243,7 +51243,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get refusalBankMatchClosedPeriod =>
-      'Ce paiement est daté dans une période comptable clôturée : son rapprochement ne peut pas être annulé. Rien n\'a été modifié.';
+      'Ce paiement est daté dans une période comptable clôturée : son rapprochement ne peut pas être annulé. Rien n\'a été modifié. Rouvrez la période avec une raison, annulez le rapprochement, puis clôturez-la de nouveau.';
 
   @override
   String get refusalBankMatchSeveralPayments =>

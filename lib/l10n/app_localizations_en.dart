@@ -50694,7 +50694,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get refusalBankMatchClosedPeriod =>
-      'This payment is dated inside a closed period of the books, so its match cannot be undone. Nothing was changed.';
+      'This payment is dated inside a closed period of the books, so its match cannot be undone. Nothing was changed. Reopen the period with a reason, undo the match, then close the period again.';
 
   @override
   String get refusalBankMatchSeveralPayments =>
