@@ -134,15 +134,45 @@ returns text language sql stable set search_path = public as $fn$
 $fn$;
 revoke execute on function public.goods_abroad_answer(text, text, text, text, text, boolean) from public, anon;
 
--- What the forms and the answer of a document start from: the customer's country as its record says it ('' without one), the
--- treatment, the country the business sells from and the one its goods leave from.
+-- Whose record the invoice reads the customer [p_subject] from: 'billing' and 'identity' are the business's own, 'person' is a
+-- profile, which belongs to its person and is read by other businesses too. The order is the one of standalone_invoice_buyer.
+create function public.customer_record_owner(p_workspace_id uuid, p_subject uuid) returns text
+language sql stable security definer set search_path = public as $fn$
+  select case
+    when public.billing_party_buyer(p_workspace_id, p_subject) is not null then 'billing'
+    -- a record that was erased is nobody's to fill in
+    when public.member_profile_closed(p_subject) then 'person'
+    when exists (select 1 from public.members m join public.profiles p on p.id = m.user_id
+                  where m.id = p_subject and m.workspace_id = p_workspace_id) then 'person'
+    when exists (select 1 from public.managed_identities i where i.member_id = p_subject and i.workspace_id = p_workspace_id) then 'identity'
+    else 'person' end;
+$fn$;
+revoke execute on function public.customer_record_owner(uuid, uuid) from public, anon, authenticated;
+
+-- Whether who asks may change the record [p_owner] of the customer [p_subject]: the right its own form asks for.
+create function public.customer_record_may(p_workspace_id uuid, p_subject uuid, p_owner text) returns boolean
+language sql stable security definer set search_path = public as $fn$
+  select coalesce(case p_owner
+    when 'billing' then public.has_permission(p_workspace_id, 'manageBillingCustomers')
+    when 'identity' then public.can_manage_managed_profile(p_subject)
+    else false end, false);
+$fn$;
+revoke execute on function public.customer_record_may(uuid, uuid, text) from public, anon, authenticated;
+
+-- What the forms and the answer of a document start from: the customer's country as its record says it ('' without one), who
+-- gives one that is missing (the business or the person) and whether who asks may, also for a saved address, the treatment,
+-- the country the business sells from and the one its goods leave from.
 create function public.goods_abroad_facts(p_workspace_id uuid, p_subject uuid) returns jsonb
 language sql stable security definer set search_path = public as $fn$
   select jsonb_build_object(
     'customer_country', case when b ? 'country_missing' then '' else public.eu_country_code(b ->> 'country') end,
+    'country_by', case o when 'person' then 'person' else 'business' end,
+    'country_may', public.customer_record_may(p_workspace_id, p_subject, o),
+    'address_may', public.customer_record_may(p_workspace_id, p_subject, 'billing'),
     'treatment', b ->> 'vat_treatment', 'seller_country', public.eu_country_code(s),
     'from_country', coalesce(nullif(public.eu_country_code(public.goods_sale_country(p_workspace_id)), ''), public.eu_country_code(s)))
-    from (select public.standalone_invoice_buyer(p_workspace_id, p_subject) b, public.member_issuer_country(p_workspace_id, p_subject) s) x;
+    from (select public.standalone_invoice_buyer(p_workspace_id, p_subject) b, public.member_issuer_country(p_workspace_id, p_subject) s,
+                 public.customer_record_owner(p_workspace_id, p_subject) o) x;
 $fn$;
 revoke execute on function public.goods_abroad_facts(uuid, uuid) from public, anon, authenticated;
 
@@ -152,7 +182,7 @@ create function public.goods_home_vat_said(p_quote_id uuid, p_order_id uuid) ret
 language sql stable security definer set search_path = public as $fn$
   select coalesce(jsonb_agg(x.r order by x.r ->> 'from', x.r ->> 'to'), '[]'::jsonb) from (
     select distinct on (h.country_from, h.country_to) jsonb_build_object(
-             'from', h.country_from, 'to', h.country_to, 'sender', h.sender, 'reason', h.reason, 'on', h.recorded_on,
+             'id', h.id, 'from', h.country_from, 'to', h.country_to, 'sender', h.sender, 'reason', h.reason, 'on', h.recorded_on,
              'by', coalesce((select nullif(coalesce(nullif(public.profile_full_name(p), ''), p.display_name), '')
                                from public.members m join public.profiles p on p.id = m.user_id
                               where m.id = h.recorded_by_member_id), '')) as r
@@ -313,9 +343,10 @@ begin$n$],
         $n$      if v_place is not null then
         v_out := jsonb_set(v_out, '{line,commercial,place_country}', to_jsonb(v_place));
       end if;
-      -- goods at home for the VAT that left the country: who said so stays with the line
+      -- goods at home for the VAT that left the country: the line names the record. Its reason and who said it stay in the
+      -- record, because the customer reads the lines
       if v_supply = 'goods' and v_abroad is not null then
-        select s into v_said from jsonb_array_elements(v_abroad -> 'lines') l
+        select s - 'reason' - 'by' into v_said from jsonb_array_elements(v_abroad -> 'lines') l
           join jsonb_array_elements(v_abroad -> 'said') s on s ->> 'from' = l ->> 'from' and s ->> 'to' = l ->> 'to'
          where l -> 'line_id' = v_in -> 'line_id'
            and (l ->> 'from' <> v_abroad ->> 'seller_country' or l ->> 'to' <> v_abroad ->> 'seller_country') limit 1;
@@ -382,31 +413,39 @@ $fn$;
 revoke execute on function public.record_goods_home_vat_v1(uuid, text, uuid, text, text, text, text) from public, anon;
 grant execute on function public.record_goods_home_vat_v1(uuid, text, uuid, text, text, text, text) to authenticated;
 
--- Gives the customer [p_subject] the country its record lacks, where the invoice reads it: the billing record, the profile or
--- the managed identity; with [p_address_id] the saved address that lacks one. A country that stands is never replaced here.
+-- Gives the customer [p_subject] the country its record lacks, where the invoice reads it: the billing record or the managed
+-- identity; with [p_address_id] the saved address that lacks one. Each asks for the right its own form asks for. A person with
+-- a profile adds it there, so for one it is refused. A country that stands is never replaced here.
 create function public.supply_customer_country_v1(p_workspace_id uuid, p_subject uuid, p_country text, p_address_id uuid default null)
 returns jsonb language plpgsql security definer set search_path = public as $fn$
 declare
   v_code text := public.eu_country_code(p_country);
-  v_user uuid;
+  v_owner text := case when p_address_id is not null then 'billing' else public.customer_record_owner(p_workspace_id, p_subject) end;
+  v_missing boolean := public.standalone_invoice_buyer(p_workspace_id, p_subject) ? 'country_missing';
 begin
   perform public.issuing_member(p_workspace_id);
   perform public.standalone_invoice_subject(p_workspace_id, p_subject);
+  if v_owner = 'billing' then
+    perform public.billing_manage_guard(p_workspace_id);
+  elsif v_owner = 'identity' and not public.customer_record_may(p_workspace_id, p_subject, v_owner) then
+    raise exception 'not allowed to manage this profile' using errcode = 'DKN01';
+  end if;
   if public.country_known(v_code, 'postal') is not true then
     raise exception 'an unknown country' using errcode = 'DKQ24', detail = 'country';
   end if;
   if p_address_id is not null then
     update public.customer_addresses set country_code = v_code, revision = revision + 1
      where id = p_address_id and workspace_id = p_workspace_id and member_id = p_subject and country_code = '';
-  elsif public.standalone_invoice_buyer(p_workspace_id, p_subject) ? 'country_missing' then
-    select m.user_id into v_user from public.members m where m.id = p_subject;
-    if public.billing_party_buyer(p_workspace_id, p_subject) is not null then
-      update public.billing_parties set country_code = v_code where member_id = p_subject and workspace_id = p_workspace_id;
-    elsif exists (select 1 from public.profiles p where p.id = v_user) then
-      update public.profiles set country_code = v_code where id = v_user;
-    else
-      update public.managed_identities set identity = identity || jsonb_build_object('country_code', v_code) where member_id = p_subject;
-    end if;
+  elsif v_missing and v_owner = 'billing' then
+    update public.billing_parties set country_code = v_code, revision = revision + 1
+     where member_id = p_subject and workspace_id = p_workspace_id;
+  elsif v_missing and v_owner = 'identity' then
+    update public.managed_identities set identity = identity || jsonb_build_object('country_code', v_code)
+     where member_id = p_subject and workspace_id = p_workspace_id;
+    update public.members m set managed_identity = public.managed_identity_public(i.identity)
+      from public.managed_identities i where m.id = p_subject and i.member_id = m.id;
+  elsif v_missing then
+    raise exception 'this person keeps their own details' using errcode = 'DKQ24', detail = 'own_profile';
   end if;
   return public.goods_abroad_facts(p_workspace_id, p_subject);
 end

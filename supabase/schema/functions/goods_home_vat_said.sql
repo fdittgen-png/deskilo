@@ -8,7 +8,7 @@ CREATE OR REPLACE FUNCTION public.goods_home_vat_said(p_quote_id uuid, p_order_i
 AS $function$
   select coalesce(jsonb_agg(x.r order by x.r ->> 'from', x.r ->> 'to'), '[]'::jsonb) from (
     select distinct on (h.country_from, h.country_to) jsonb_build_object(
-             'from', h.country_from, 'to', h.country_to, 'sender', h.sender, 'reason', h.reason, 'on', h.recorded_on,
+             'id', h.id, 'from', h.country_from, 'to', h.country_to, 'sender', h.sender, 'reason', h.reason, 'on', h.recorded_on,
              'by', coalesce((select nullif(coalesce(nullif(public.profile_full_name(p), ''), p.display_name), '')
                                from public.members m join public.profiles p on p.id = m.user_id
                               where m.id = h.recorded_by_member_id), '')) as r

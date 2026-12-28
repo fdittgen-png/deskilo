@@ -178,9 +178,10 @@ begin
       if v_place is not null then
         v_out := jsonb_set(v_out, '{line,commercial,place_country}', to_jsonb(v_place));
       end if;
-      -- goods at home for the VAT that left the country: who said so stays with the line
+      -- goods at home for the VAT that left the country: the line names the record. Its reason and who said it stay in the
+      -- record, because the customer reads the lines
       if v_supply = 'goods' and v_abroad is not null then
-        select s into v_said from jsonb_array_elements(v_abroad -> 'lines') l
+        select s - 'reason' - 'by' into v_said from jsonb_array_elements(v_abroad -> 'lines') l
           join jsonb_array_elements(v_abroad -> 'said') s on s ->> 'from' = l ->> 'from' and s ->> 'to' = l ->> 'to'
          where l -> 'line_id' = v_in -> 'line_id'
            and (l ->> 'from' <> v_abroad ->> 'seller_country' or l ->> 'to' <> v_abroad ->> 'seller_country') limit 1;

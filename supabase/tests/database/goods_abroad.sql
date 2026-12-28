@@ -3,7 +3,7 @@
 -- goods take and who sends them; an order of a customer at home that is delivered abroad waits for a person who says that the
 -- home VAT is right; a customer without a country is asked for one; the invoice keeps who said so. Rolled back.
 begin;
-select plan(51);
+select plan(69);
 
 create function pg_temp.u(n int) returns uuid language sql immutable as $$
   select ('00000000-0000-4000-8000-0000a1b0' || lpad(n::text, 4, '0'))::uuid;
@@ -232,10 +232,13 @@ begin
     pg_temp.must(1, format('select public.prepare_order_invoice_v1(%L, %L, pg_temp.today(), pg_temp.today() + 30)::text',
       pg_temp.u(101), current_setting('o.berlin')))::jsonb ->> 'draft_revision', pg_temp.u(708)));
 end $invoice$;
-select is((select concat_ws(' ', h ->> 'from', h ->> 'to', h ->> 'sender', h ->> 'reason', h ->> 'on')
+select is((select concat_ws(' ', h ->> 'from', h ->> 'to', h ->> 'sender', (select r.reason from public.goods_home_vat_records r where r.id::text = h ->> 'id'), h ->> 'on')
              from (select i.lines #> '{0,commercial,home_vat}' h from public.customer_order_invoicings x
                      join public.invoices i on i.id = x.invoice_id where x.order_id = current_setting('o.berlin')::uuid) s),
-  'FR DE carrier_customer Said on the confirmed order ' || pg_temp.today(), 'the invoice keeps the way, the sender, the reason and the day');
+  'FR DE carrier_customer Said on the confirmed order ' || pg_temp.today(), 'the invoice keeps the way, the sender and the day, and names the record that says why');
+select is((select (select string_agg(k, ' ' order by k) from jsonb_object_keys(i.lines #> '{0,commercial,home_vat}') k) || ' ' || (i.lines::text like '%Said on the confirmed order%')
+             from public.customer_order_invoicings x join public.invoices i on i.id = x.invoice_id where x.order_id = current_setting('o.berlin')::uuid),
+  'from id on sender to false', 'the customer reads the lines, so they say neither the reason nor who said it');
 update public.workspaces set feature_flags = feature_flags || '{"goodsDelivery": true}' where id = pg_temp.u(101);
 
 -- ── a customer abroad ──
@@ -263,6 +266,58 @@ select is(pg_temp.must(1, format('select public.supply_customer_country_v1(%L, %
   'FR', 'the country is written where the invoice reads it');
 select is(pg_temp.says('order', current_setting('o.blank')) || ' / ' || pg_temp.confirm(current_setting('o.blank')),
   'ok FR>FR / ok', 'and the document goes on without being written again');
+
+-- ── whose record it is ──
+insert into auth.users (id, instance_id, aud, role, email, encrypted_password, email_confirmed_at, created_at, updated_at)
+select pg_temp.u(n), '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated', 'goodsabroad' || n || '@example.test', '', now(), now(), now()
+  from generate_series(3, 4) n;
+insert into public.members (id, workspace_id, user_id, status, joined_at, managed_name) values
+  (pg_temp.u(203), pg_temp.u(101), pg_temp.u(3), 'active', '2026-01-01', null),
+  (pg_temp.u(204), pg_temp.u(101), null, 'active', '2026-01-01', 'Mia Kept'),
+  (pg_temp.u(205), pg_temp.u(101), pg_temp.u(4), 'active', '2026-01-01', null);
+update public.profiles set country_code = '', first_name = 'Paula', last_name = 'Own' where id = pg_temp.u(3);
+insert into public.managed_identities (member_id, workspace_id, identity)
+values (pg_temp.u(204), pg_temp.u(101), '{"first_name": "Mia", "last_name": "Kept"}');
+select set_config('c.own', pg_temp.u(203)::text, false);
+-- the country the customer [p_customer] is given by user [n] and who gives it, or the refusal
+create function pg_temp.supply(p_customer text, p_country text, p_address text default null, n int default 1) returns text language sql as $$
+  select case when v like '{%' then coalesce(nullif(v::jsonb ->> 'customer_country', ''), 'none') || ' ' || (v::jsonb ->> 'country_by') else v end
+    from (select pg_temp.run_as(n, format('select public.supply_customer_country_v1(%L, %L, %L, %L)::text', pg_temp.u(101), p_customer, p_country, p_address)) v) x
+$$;
+-- who gives the country of [p_customer], and whether user [n] may give it and that of a saved address
+create function pg_temp.asked_of(p_customer text, n int default 1) returns text language sql as $$
+  select concat_ws(' ', v ->> 'country_by', v ->> 'country_may', v ->> 'address_may')
+    from (select pg_temp.must(n, format('select public.goods_abroad_facts_v1(%L, %L)::text', pg_temp.u(101), p_customer))::jsonb v) x
+$$;
+grant execute on all functions in schema pg_temp to authenticated, anon;
+select is(pg_temp.supply(current_setting('c.blank'), 'BE'), 'FR business', 'a billing record is the business''s, and a country that stands is not replaced');
+select is(pg_temp.asked_of(pg_temp.u(203)::text), 'person false true', 'the facts say that a person with an own profile adds it');
+select is(pg_temp.supply(pg_temp.u(203)::text, 'FR'), 'ERR DKQ24 own_profile', 'a business does not write into the profile of a person');
+select is((select country_code from public.profiles where id = pg_temp.u(3)), '', 'and the profile stays as it was');
+update public.profiles set country_code = 'FR' where id = pg_temp.u(3);
+select is(pg_temp.supply(pg_temp.u(203)::text, 'BE'), 'FR person', 'a country the person gave stands');
+select is(pg_temp.supply(pg_temp.u(204)::text, 'FR'), 'FR business', 'a record the business keeps for somebody takes it');
+select is(pg_temp.supply(pg_temp.u(204)::text, 'BE'), 'FR business', 'and keeps the one it has');
+update public.customer_addresses set country_code = '' where id = current_setting('a.madrid')::uuid;
+select is(pg_temp.supply(current_setting('c.depot'), 'ES', current_setting('a.madrid')), 'FR business', 'a saved address takes one too');
+select is(pg_temp.supply(current_setting('c.depot'), 'PT', current_setting('a.madrid')), 'FR business', 'which is asked for once');
+select is((select country_code from public.customer_addresses where id = current_setting('a.madrid')::uuid), 'ES', 'and stands');
+
+-- who may issue invoices but not change customers
+insert into public.workspace_roles (id, workspace_id, key, permissions) values (pg_temp.u(811), pg_temp.u(101), 'invoicing', array['issueInvoices']);
+insert into public.workspace_role_members (workspace_id, member_id, role_id) values (pg_temp.u(101), pg_temp.u(205), pg_temp.u(811));
+update public.billing_parties set country_code = '' where member_id = current_setting('c.blank')::uuid;
+select is(pg_temp.asked_of(current_setting('c.blank'), 4), 'business false false', 'who may not change customers is told so');
+select is(pg_temp.supply(current_setting('c.blank'), 'FR', null, 4), 'ERR DKN01', 'and is refused');
+select is((select country_code from public.billing_parties where member_id = current_setting('c.blank')::uuid), '', 'with nothing written');
+
+-- a dry run asks nothing: the rest of an order that was confirmed is closed, whatever the record lacks today
+do $$ begin
+  perform pg_temp.must(1, format('select public.deliver_goods_v1(%L, ''order'', %L, %L::jsonb, %L)::text', pg_temp.u(101), current_setting('o.blank'),
+    jsonb_build_array(jsonb_build_object('line_id', pg_temp.newest('order', current_setting('o.blank')) #>> '{lines,0,line_id}', 'quantity', '1')), gen_random_uuid()));
+end $$;
+select ok(pg_temp.run_as(1, format('select public.close_customer_order_rest_v1(%L, %L, 1, ''Sold out'', %L)::text', pg_temp.u(101), current_setting('o.blank'), gen_random_uuid())) like '{%',
+  'the rest of a confirmed order is closed without a country');
 
 -- ── a quote gives what was said to its order ──
 select set_config('q.berlin', pg_temp.must(1, format('select public.save_customer_quote_draft_v1(%L, null, null, %L, pg_temp.today(), pg_temp.today() + 30, '''', '''', '''', %L::jsonb, %L::jsonb)::text',
@@ -294,6 +349,11 @@ select pg_temp.u(2), '00000000-0000-0000-0000-000000000000', 'authenticated', 'a
 insert into public.members (id, workspace_id, user_id, status, joined_at) values (pg_temp.u(202), pg_temp.u(101), pg_temp.u(2), 'active', '2026-01-01');
 select ok(pg_temp.run_as(2, format('select public.record_goods_home_vat_v1(%L, ''order'', %L, ''FR'', ''DE'', ''business'', ''a reason'')::text', pg_temp.u(101), current_setting('o.quoted'))) like 'ERR %'
           and pg_temp.run_as(2, 'select count(*)::text from public.goods_home_vat_records') = '0', 'a member without the right neither says it nor reads it');
+
+select set_config('o.own', pg_temp.order_of('c.own', '{"delivery_mode": "pickup"}'), false);
+select is(pg_temp.run_as(1, format('select public.record_goods_home_vat_v1(%L, ''order'', %L, ''DE'', ''DE'', ''business'', ''Sold from the stand'')::jsonb ->> ''state''', pg_temp.u(101), current_setting('o.own'))), 'ok', 'fixture: said on an order of a member');
+select is(pg_temp.run_as(3, 'select count(*)::text from public.goods_home_vat_records') || ' ' || left(pg_temp.run_as(3, format('select public.customer_order_v1(%L, %L)::text', pg_temp.u(101), current_setting('o.own'))), 3),
+  '0 ERR', 'whom the order is for reads neither the record nor the answer');
 
 select * from finish();
 rollback;
