@@ -23,10 +23,13 @@ function readIn(folder, name, otherwise) {
   try { return JSON.parse(fs.readFileSync(path.join(folder, name), 'utf8')); } catch { return otherwise; }
 }
 
-/** The result of [journey] in [folder] with what was found in its records, or that there is none. */
+/**
+ * The result of [journey] in [folder], or that there is none, with what was found in its records: a walk that ran out of
+ * time leaves no result, and its records were looked at all the same.
+ */
 export function resultIn(folder, journey) {
-  const result = readIn(folder, journey + '.json', null);
-  return result ? { ...result, links: readIn(folder, journey + '.links.json', { faults: [], error: 'no answer was kept' }) } : NOTHING;
+  const links = readIn(folder, journey + '.links.json', { faults: [], error: 'no answer was kept' });
+  return { ...readIn(folder, journey + '.json', NOTHING), links };
 }
 
 /** The journeys that need a second attempt. */

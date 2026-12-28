@@ -622,7 +622,8 @@ await test('a record that belongs to one of another business makes the night red
   keep('well.links.json', { keys: 377, held: 90, faults: [] });
   keep('apart.links.json', { keys: 377, held: 90, faults: ['seats.desk_id -> desks: 2'] });
   keep('blind.links.json', { keys: 0, held: 0, faults: [], error: 'psql gave no answer' });
-  const [well, apart, blind, unasked] = ['well', 'apart', 'blind', 'unasked'].map((name) => resultIn(folder, name));
+  keep('late.links.json', { keys: 377, held: 90, faults: ['seats.desk_id -> desks: 2'] }); // the walk itself ran out of time
+  const [well, apart, blind, unasked, late, never] = ['well', 'apart', 'blind', 'unasked', 'late', 'never'].map((name) => resultIn(folder, name));
   fs.rmSync(folder, { recursive: true });
   const said = (first, again) => { const l = lineOf('start', first, again); return [l.state, l.step, l.seen]; };
   assert.deepEqual(said(well), ['green', '', '']);
@@ -631,6 +632,9 @@ await test('a record that belongs to one of another business makes the night red
   assert.deepEqual(said(blind), ['red', 'whose its records are', 'psql gave no answer']);
   assert.deepEqual(said(unasked), ['red', 'whose its records are', 'no answer was kept']);
   assert.equal(said({ ...blind, red: true, stepsRed: true, step: 'saves' }, well)[0], 'unstable');
+  assert.equal(said(late, well)[0], 'red');
+  assert.match(tableOf([lineOf('start', late, well)], [well]), /- start: seats\.desk_id -&#62; desks: 2/);
+  assert.equal(said(never, well)[0], 'unstable');
   assert.match(tableOf([lineOf('start', apart)], [apart]), /another business\n\n- start: seats\.desk_id -&#62; desks: 2/);
 });
 
