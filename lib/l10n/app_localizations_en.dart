@@ -12435,6 +12435,58 @@ class AppLocalizationsEn extends AppLocalizations {
   String get composerMention => 'Mention someone';
 
   @override
+  String configurationBringsDays(Object from, Object to) {
+    return '$from to $to';
+  }
+
+  @override
+  String configurationBringsFunctions(num count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count features are added',
+      one: '$count feature is added',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String configurationBringsHolidays(num count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Public holidays of your country, for $count years',
+      one: 'Public holidays of your country, for $count year',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get configurationBringsOwnPrices => 'You set the prices yourself.';
+
+  @override
+  String configurationBringsPlaces(num count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count places',
+      one: '$count place',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String configurationBringsSettings(num count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count settings',
+      one: '$count setting',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get configurationFieldCovers => 'What it covers';
 
   @override
@@ -33357,7 +33409,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String libraryDeleteConfirm(String name) {
-    return 'Delete « $name »? People you shared it with lose access.';
+    return 'Delete “$name”? People you shared it with lose access.';
   }
 
   @override
@@ -33462,7 +33514,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String libraryPreviewTitle(String name) {
-    return 'What « $name » would change';
+    return 'What “$name” would change';
   }
 
   @override
@@ -33490,6 +33542,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get librarySave => 'Save this space as a template';
+
+  @override
+  String get librarySaveAction => 'Save as template';
 
   @override
   String get librarySaveDescription => 'Description (optional)';
@@ -33538,7 +33593,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String libraryShareTitle(String name) {
-    return 'Share « $name »';
+    return 'Share “$name”';
   }
 
   @override
@@ -34367,10 +34422,20 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String localSlotPricesToSet(String names) {
+    return 'Your prices: $names';
+  }
+
+  @override
   String get localSlotRecommended => 'Recommended';
 
   @override
   String get localSlotSite => 'At least one site';
+
+  @override
+  String localSlotWhoTreats(String names) {
+    return 'Who takes the appointments: $names';
+  }
 
   @override
   String get mailAddressEnterAction => 'Enter the e-mail address';
@@ -39724,6 +39789,24 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String onboardingShowAllStarts(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Show all ($count)',
+      one: 'Show all ($count)',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get onboardingStartBlank => 'Start empty';
+
+  @override
+  String get onboardingStartBlankDesc =>
+      'You enter everything yourself, now or later.';
+
+  @override
   String get onboardingStartEmpty => 'Empty plan';
 
   @override
@@ -39747,6 +39830,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get onboardingStepPlan => 'Your plan';
+
+  @override
+  String get onboardingStepStart => 'What you start with';
 
   @override
   String get onboardingStepWhere => 'Where';
@@ -73023,6 +73109,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get templateClearFilters => 'Clear the search';
 
   @override
+  String get templateDetailEmpty =>
+      'This configuration has no settings to show.';
+
+  @override
   String get templateDetailNone => 'No setting matches.';
 
   @override
@@ -73039,6 +73129,72 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String templateExportTooMany(String max) {
     return 'At most $max templates per workbook. Narrow the search first.';
+  }
+
+  @override
+  String templateHoldsAppointments(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count appointments',
+      one: '$count appointment',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String templateHoldsArticles(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count articles',
+      one: '$count article',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String templateHoldsClasses(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count classes',
+      one: '$count class',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String templateHoldsCourses(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count courses',
+      one: '$count course',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String templateHoldsPasses(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count passes',
+      one: '$count pass',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String templateHoldsServices(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count services',
+      one: '$count service',
+    );
+    return '$_temp0';
   }
 
   @override

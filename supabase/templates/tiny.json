@@ -6,6 +6,9 @@
   "visibility": "builtin",
   "schema_version": 1,
   "tags": [],
+  "kinds": [
+    "coworking"
+  ],
   "entities": [
     "floor_plan"
   ],

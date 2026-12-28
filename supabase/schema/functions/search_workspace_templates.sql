@@ -44,12 +44,16 @@ begin
              'visibility', t.visibility, 'owner_workspace_id', t.owner_workspace_id,
              'tags', to_jsonb(t.tags), 'entities', to_jsonb(t.entities),
              'schema_version', t.schema_version, 'template_version', t.template_version,
-             'regional', t.regional,
+             'regional', t.regional, 'kinds', to_jsonb(t.kinds),
+             -- the name and the description in the other languages; the English ones are above
+             'words', jsonb_build_object('name', coalesce(t.words -> t.name, '{}'::jsonb), 'description', coalesce(t.words -> t.description, '{}'::jsonb)),
+             'holds', public.workspace_template_holds(t.configuration, t.floor_plan),
              'sort', public.template_search_fold(t.name)) as c
       from public.workspace_templates t
      where public.workspace_template_readable(t.id)
        and (select bool_and(position(w in
-                    public.template_search_fold(t.name || ' ' || t.description || ' ' || array_to_string(t.tags, ' '))) > 0)
+                    public.template_search_fold(t.name || ' ' || t.description || ' ' || array_to_string(t.tags, ' ') || ' ' ||
+                      coalesce((select string_agg(x.value, ' ') from jsonb_each_text(t.words -> t.name) x), ''))) > 0)
               from unnest(v_words) w) is not false
        and not exists (select 1 from unnest(coalesce(p_required, '{}')) f
                         where (t.configuration->'workspace'->'feature_flags'->>f) = 'false')

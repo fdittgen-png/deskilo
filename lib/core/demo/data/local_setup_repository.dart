@@ -8,6 +8,8 @@ import '../../../features/workspace/domain/setup_status.dart';
 import '../../../features/workspace/domain/setup_step_draft.dart';
 import '../../../features/workspace/domain/setup_step_timing.dart';
 import '../../../features/workspace/domain/workspace_readiness.dart';
+import '../demo_names.dart';
+import 'fake_workspace_templates.dart' show demoConfiguration;
 import 'fixture_clock.dart';
 
 /// #1656 — local needs for tests and Demo (where nothing is missing).
@@ -26,6 +28,9 @@ class FakeLocalSetupRepository implements LocalSetupRepository {
 
   /// #2869 — what [setupStatus] answers.
   SetupStatus status;
+
+  /// The language whoever looks reads the app in.
+  String Function() readerLanguage = () => DemoNames.language;
 
   /// 0545 — every step call, as `ack:<step>` or `clear:<step>`.
   final List<String> stepCalls = [];
@@ -304,7 +309,7 @@ class FakeLocalSetupRepository implements LocalSetupRepository {
 
   @override
   Future<List<LocalSlot>> templateNeeds(String templateId) async =>
-      needs[templateId] ?? const [];
+      needs[templateId] ?? _readyNeeds(templateId, readerLanguage());
 
   @override
   Future<List<LocalSlot>> readiness(String workspaceId) async => missing;
@@ -367,4 +372,27 @@ class _DraftRow {
   final int version;
   final DateTime updatedAt;
   final String? lastRequestId;
+}
+
+/// What the configuration [templateId] of the Demo leaves to the business: who gives its classes and appointments, and
+/// the prices it does not state, by their names in [language]. Empty for any other.
+List<LocalSlot> _readyNeeds(String templateId, String language) {
+  final ready = demoConfiguration(templateId, language);
+  if (ready == null) return const [];
+  final tables = ready.tables;
+  List<String> names(String table, bool Function(Map<String, Object?> row) which) => [
+    for (final row in tables[table] ?? const <Map<String, Object?>>[])
+      if (which(row)) '${row['name']}',
+  ]..sort();
+  final given = names('services', (row) => row['offered_as'] != null);
+  return [
+    if (given.isNotEmpty)
+      LocalSlot(kind: LocalSlotKind.classTeacher, required: true, route: '/sessions/timetable', names: given),
+    for (final (table, price, route) in const [
+      ('services', 'price_cents', '/services'),
+      ('session_entitlement_products', 'price_minor', '/sessions/products'),
+    ])
+      if (names(table, (row) => row[price] == null) case final open when open.isNotEmpty)
+        LocalSlot(kind: LocalSlotKind.prices, required: true, route: route, names: open),
+  ];
 }

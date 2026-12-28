@@ -55,7 +55,7 @@
   "@libraryPreviewChanges": {
     "description": "Template apply preview (#1280): libraryPreviewChanges"
   },
-  "libraryPreviewTitle": "What « {name} » would change",
+  "libraryPreviewTitle": "What “{name}” would change",
   "@libraryPreviewTitle": {
     "description": "Template apply preview (#1280): libraryPreviewTitle",
     "placeholders": {
@@ -256,7 +256,7 @@
   "@libraryShare": {
     "description": "Shown as a text in workspace library screen (workspace)."
   },
-  "libraryShareTitle": "Share « {name} »",
+  "libraryShareTitle": "Share “{name}”",
   "@libraryShareTitle": {
     "description": "Shown as a text in template share sheet (workspace). Placeholders: {name} (String).",
     "placeholders": {
@@ -285,7 +285,7 @@
   "@libraryDelete": {
     "description": "Shown as a text in workspace library screen (workspace), and 1 other place."
   },
-  "libraryDeleteConfirm": "Delete « {name} »? People you shared it with lose access.",
+  "libraryDeleteConfirm": "Delete “{name}”? People you shared it with lose access.",
   "@libraryDeleteConfirm": {
     "description": "Shown as the body of a dialog in workspace library screen (workspace). Placeholders: {name} (String).",
     "placeholders": {

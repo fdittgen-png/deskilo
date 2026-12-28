@@ -19,6 +19,7 @@ import '../../app/business_day_wiring.dart';
 import '../../app/business_icon_wiring.dart';
 import '../../app/country_coverage_wiring.dart';
 import '../../app/demo_business_start_wiring.dart';
+import '../../app/demo_configuration_wiring.dart';
 import '../../app/finance_hosts_wiring.dart';
 import '../../app/me_money_wiring.dart';
 import '../../app/member_roles_wiring.dart';
@@ -112,7 +113,10 @@ bool _may(Ref ref, WorkspacePermission permission) => ref.read(myPermissionsProv
 
 /// The workspaces of [space], which keep everything a business made there starts with.
 FakeWorkspaceRepository _workspacesOf(Ref ref, DemoSpaceParts space) =>
-    space.workspaces..keepBusinessStart = demoStartKeeper(ref, keepRates: space.money.keepRatesOfCreated);
+    space.workspaces
+      ..keepBusinessStart = demoStartKeeper(ref, keepRates: space.money.keepRatesOfCreated)
+      ..keepConfiguration = demoConfigurationKeeper(ref)
+      ..readerLanguage = demoReaderLanguage(ref);
 
 /// The per-space overrides of a Demo scope over [fixture]. Each provider
 /// answers with the space being looked at, and that space is built when it is

@@ -6244,6 +6244,12 @@
   "@composerMention": {
     "description": "workspace groups: rename, description, admins, info"
   },
+  "configurationBringsDays": "{from} bis {to}",
+  "configurationBringsFunctions": "{count, plural, one{{count} Funktion kommt dazu} other{{count} Funktionen kommen dazu}}",
+  "configurationBringsHolidays": "{count, plural, one{Gesetzliche Feiertage Ihres Landes, für {count} Jahr} other{Gesetzliche Feiertage Ihres Landes, für {count} Jahre}}",
+  "configurationBringsOwnPrices": "Preise legen Sie selbst fest.",
+  "configurationBringsPlaces": "{count, plural, one{{count} Platz} other{{count} Plätze}}",
+  "configurationBringsSettings": "{count, plural, one{{count} Einstellung} other{{count} Einstellungen}}",
   "configurationFieldCovers": "Was er abdeckt",
   "configurationFieldOther": "eine weitere Angabe",
   "configurationLeftChangedHere": "Hier und in der Konfiguration geändert; was hier steht, bleibt:",
@@ -17984,7 +17990,7 @@
   },
   "libraryCustomizedHere": "Hier angepasst",
   "libraryDelete": "Vorlage löschen",
-  "libraryDeleteConfirm": "« {name} » löschen? Personen, mit denen Sie sie geteilt haben, verlieren den Zugang.",
+  "libraryDeleteConfirm": "„{name}“ löschen? Personen, mit denen Sie sie geteilt haben, verlieren den Zugang.",
   "@libraryDeleteConfirm": {
     "placeholders": {
       "name": {
@@ -18029,7 +18035,7 @@
   "libraryPartial": "Ein Teil dieser Vorlage kann hier nicht angewendet werden und bleibt außen vor.",
   "libraryPlanNames": "Diese Namen reisen mit dem Plan: {names}",
   "libraryPreviewChanges": "Änderungen ansehen",
-  "libraryPreviewTitle": "Was « {name} » ändern würde",
+  "libraryPreviewTitle": "Was „{name}“ ändern würde",
   "libraryProcessOff": "{feature} aus",
   "@libraryProcessOff": {
     "description": "Template apply preview (#1330): a feature the group switches off, under its process",
@@ -18056,6 +18062,7 @@
   "libraryPublishNothing": "Wählen Sie mindestens eine Gruppe.",
   "libraryReasonFeeSchedule": "Ihre Gebührenstaffel würde als Ganzes ersetzt.",
   "librarySave": "Diesen Raum als Vorlage speichern",
+  "librarySaveAction": "Als Vorlage sichern",
   "librarySaveDescription": "Beschreibung (optional)",
   "librarySaveName": "Name der Vorlage",
   "librarySaveTags": "Schlagwörter, durch Kommas getrennt",
@@ -18069,7 +18076,7 @@
   "libraryShareEmail": "E-Mail-Adresse",
   "libraryShareHint": "Per E-Mail einladen. Die Einladung wirkt, sobald sich diese Adresse anmeldet — ob dort schon ein Konto besteht, wird nicht verraten.",
   "libraryShareNobody": "Noch niemand eingeladen.",
-  "libraryShareTitle": "« {name} » teilen",
+  "libraryShareTitle": "„{name}“ teilen",
   "@libraryShareTitle": {
     "placeholders": {
       "name": {
@@ -18507,8 +18514,10 @@
   "localSlotPaymentDetails": "Wie Mitglieder Sie bezahlen (Bankverbindung)",
   "localSlotPaymentProvider": "Ein Online-Zahlungsanbieter",
   "localSlotPrices": "Ihre Preise, wenn Sie nicht in {currency} rechnen: {names}",
+  "localSlotPricesToSet": "Ihre Preise: {names}",
   "localSlotRecommended": "Empfohlen",
   "localSlotSite": "Mindestens ein Standort",
+  "localSlotWhoTreats": "Wer die Termine übernimmt: {names}",
   "mailAddressEnterAction": "E-Mail-Adresse eintragen",
   "@mailAddressEnterAction": {
     "description": "Invoice page: opens the customer's record, where the missing e-mail address is entered"
@@ -20950,6 +20959,9 @@
   "onboardingShapeTestHint": "Sicher zum Ausprobieren: Jeder Bildschirm und jedes Dokument zeigt, dass es ein Test ist. Keine echte Abrechnung.",
   "onboardingShowAllFunctions": "{count, plural, one{Alle anzeigen (1)} other{Alle anzeigen ({count})}}",
   "onboardingShowAllPlans": "{count, plural, one{Alle Pläne anzeigen (1)} other{Alle Pläne anzeigen ({count})}}",
+  "onboardingShowAllStarts": "{count, plural, one{Alle zeigen ({count})} other{Alle zeigen ({count})}}",
+  "onboardingStartBlank": "Leer beginnen",
+  "onboardingStartBlankDesc": "Sie tragen alles selbst ein, jetzt oder später.",
   "onboardingStartEmpty": "Leerer Plan",
   "onboardingStartEmptyDesc": "Sie zeichnen Ihre Räume und Tische selbst oder ergänzen sie später.",
   "onboardingStartFrom": "Beginnen mit",
@@ -20958,6 +20970,7 @@
   "onboardingStepKind": "Was machen Sie?",
   "onboardingStepName": "Name",
   "onboardingStepPlan": "Ihr Raumplan",
+  "onboardingStepStart": "Womit Sie beginnen",
   "onboardingStepWhere": "Wo",
   "onboardingStepWork": "Wie arbeiten Sie?",
   "onboardingSummaryBillingOff": "Keine echte Abrechnung: Dokumente sind als Test markiert.",
@@ -37201,11 +37214,18 @@
   "templateAssociationFrName": "Coworking-Verein (Frankreich)",
   "templateChangedSinceReview": "Diese Vorlage hat sich seit Ihrer Prüfung geändert. Es wurde nichts übernommen; öffnen Sie sie erneut, um die neue Version zu prüfen.",
   "templateClearFilters": "Suche zurücksetzen",
+  "templateDetailEmpty": "Diese Konfiguration enthält keine Einstellungen, die sich zeigen lassen.",
   "templateDetailNone": "Keine Einstellung passt.",
   "templateDetailSearch": "Eine Einstellung in dieser Vorlage finden",
   "templateDetails": "Inhalt ansehen",
   "templateExportResults": "Diese Ergebnisse exportieren ({count})",
   "templateExportTooMany": "Höchstens {max} Vorlagen pro Arbeitsmappe. Grenzen Sie die Suche zuerst ein.",
+  "templateHoldsAppointments": "{count, plural, one{{count} Termin} other{{count} Termine}}",
+  "templateHoldsArticles": "{count, plural, one{{count} Artikel} other{{count} Artikel}}",
+  "templateHoldsClasses": "{count, plural, one{{count} Unterrichtsstunde} other{{count} Unterrichtsstunden}}",
+  "templateHoldsCourses": "{count, plural, one{{count} Kurs} other{{count} Kurse}}",
+  "templateHoldsPasses": "{count, plural, one{{count} Karte} other{{count} Karten}}",
+  "templateHoldsServices": "{count, plural, one{{count} Leistung} other{{count} Leistungen}}",
   "templateNoMatch": "Keine Vorlage passt. Ändern Sie die Wörter, ein Schlagwort oder eine Voraussetzung.",
   "templatePlanPictureLabel": "Plan von {name}: {contents}",
   "templatePrefer": "Bevorzugen: {capability}",

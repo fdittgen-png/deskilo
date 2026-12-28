@@ -110,22 +110,31 @@ You want to try things without consequences, then run the real space. A space ca
 
 **Audience:** Owner
 
-You want a head start without being locked into someone else's choices. Where places are booked, the screen **Your plan** shows every plan as a picture. **Empty plan** comes first and is the one chosen: keep it to draw your own rooms, or tap a ready-made plan such as *A tiny space*. A business without places is not asked for a plan.
+You want a head start without being locked into someone else's choices. Where places are booked, the screen **Your plan** shows every plan as a picture. **Empty plan** comes first and is the one chosen: keep it to draw your own rooms, or tap a ready-made plan such as *A tiny space*. A business without places finds the configuration made for its kind instead, on the screen **What you start with**: a yoga studio, for instance, finds *Yoga and movement studio*. **Start empty** comes first there and is the one chosen. **See what is in it** shows everything a configuration brings before you take it, and **Show all** shows the ones for other kinds.
 
 <p><img src="images/setup-before-template.en.jpg" width="280"></p>
 
-*The two built-in templates*
+*The built-in templates*
 
 | Template | What it sets up |
 |---|---|
 | A tiny space | Two levels, four desks, eight seats, nothing else: enough to book, scan and browse from the first minute. |
 | Association de coworking (France) | Half days 7:00–13:00 and 13:00–19:00, Monday to Friday, public holidays, 50 % and 100 % memberships, two prepaid books of half-days (10 and 20), board roles (treasurer, secretary, room steward), a calendar for validations, and two floors ready to book. It also sets the workspace language to French and the VAT regime to *not subject to VAT*; only three words are renamed (Place, Étage, Réservations). The template's name is French in every app language. |
+| Yoga and movement studio | One room, three classes, a beginners' course, private lessons, a trial class and a pass for ten classes. |
+| Practice with appointments | One treatment room, a first and a follow-up appointment, a longer one, one by video, and a series of six treatments. |
+| Hair salon | Two chairs and five appointments from a haircut to colour, open from Tuesday to Saturday. |
+| Small shop | Three groups of goods, five articles, a box of twelve for buying in, open from Monday to Saturday. |
+| Service business | A first visit, a call-out, hours of work and regular maintenance, with quotes and invoices. |
+| Freelancer | A first meeting, hours, days, a workshop and work at a fixed price, with quotes and invoices. |
 
 **Good to know**
 
 - A template never carries your legal identity, bank details, sites, invitations or document links: those are yours, and the readiness list names them (the legal identity, with **Invoices** on, as an area of its own).
 - A template-created space can have invoicing on and nothing to issue with until you add the identity.
 - Applying a template to a space that already has tariffs replaces its fee bands: use it on a new space.
+- The six configurations for a kind of business are written in the language in which you create the workspace. You can rename everything afterwards.
+- They state no price and no person. What has no price stays switched off until you set one, and at the end of the creation you read what is left to do: your prices, and who gives the classes or takes the appointments.
+- You can also take one later, in the library of your workspace. What you already have under the same name stays as it is, with its price.
 
 **See also:** [Create a workspace](help:user.start.create)
 

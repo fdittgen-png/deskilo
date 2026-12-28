@@ -52,7 +52,7 @@ class WorkspaceLibraryScreen extends ConsumerWidget {
           if (canPublish && workspace != null)
             pageBarAction(
               key: const ValueKey('library-save'),
-              label: l10n.librarySave,
+              label: l10n.librarySaveAction,
               onPressed: () => showSaveTemplateSheet(context, ref, workspace.id),
             ),
         ],

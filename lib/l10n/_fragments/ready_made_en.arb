@@ -1,0 +1,115 @@
+{
+  "templateHoldsClasses": "{count, plural, one{{count} class} other{{count} classes}}",
+  "@templateHoldsClasses": {
+    "description": "The ready-made configurations: templateHoldsClasses",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "templateHoldsCourses": "{count, plural, one{{count} course} other{{count} courses}}",
+  "@templateHoldsCourses": {
+    "description": "The ready-made configurations: templateHoldsCourses",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "templateHoldsAppointments": "{count, plural, one{{count} appointment} other{{count} appointments}}",
+  "@templateHoldsAppointments": {
+    "description": "The ready-made configurations: templateHoldsAppointments",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "templateHoldsServices": "{count, plural, one{{count} service} other{{count} services}}",
+  "@templateHoldsServices": {
+    "description": "The ready-made configurations: templateHoldsServices",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "templateHoldsArticles": "{count, plural, one{{count} article} other{{count} articles}}",
+  "@templateHoldsArticles": {
+    "description": "The ready-made configurations: templateHoldsArticles",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "templateHoldsPasses": "{count, plural, one{{count} pass} other{{count} passes}}",
+  "@templateHoldsPasses": {
+    "description": "The ready-made configurations: templateHoldsPasses",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "localSlotPricesToSet": "Your prices: {names}",
+  "@localSlotPricesToSet": {
+    "description": "The ready-made configurations: localSlotPricesToSet",
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "localSlotWhoTreats": "Who takes the appointments: {names}",
+  "@localSlotWhoTreats": {
+    "description": "The ready-made configurations: localSlotWhoTreats",
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "templateDetailEmpty": "This configuration has no settings to show.",
+  "@templateDetailEmpty": {
+    "description": "The ready-made configurations: templateDetailEmpty"
+  },
+  "onboardingShowAllStarts": "{count, plural, one{Show all ({count})} other{Show all ({count})}}",
+  "@onboardingShowAllStarts": {
+    "description": "The ready-made configurations: onboardingShowAllStarts",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "onboardingStartBlank": "Start empty",
+  "@onboardingStartBlank": {
+    "description": "The ready-made configurations: onboardingStartBlank"
+  },
+  "onboardingStartBlankDesc": "You enter everything yourself, now or later.",
+  "@onboardingStartBlankDesc": {
+    "description": "The ready-made configurations: onboardingStartBlankDesc"
+  },
+  "onboardingStepStart": "What you start with",
+  "@onboardingStepStart": {
+    "description": "The ready-made configurations: onboardingStepStart"
+  },
+  "librarySaveAction": "Save as template",
+  "@librarySaveAction": {
+    "description": "The ready-made configurations: librarySaveAction, short for the bar of the library"
+  },
+  "configurationBringsPlaces": "{count, plural, one{{count} place} other{{count} places}}",
+  "@configurationBringsPlaces": {"description": "The places of a class or a room on the page of what a configuration brings: \"12 places\""},
+  "configurationBringsDays": "{from} to {to}",
+  "@configurationBringsDays": {"description": "Opening days in a row, by the first and the last: \"Monday to Saturday\"; {from} and {to} are names of days in lower case where the language has it"},
+  "configurationBringsHolidays": "{count, plural, one{Public holidays of your country, for {count} year} other{Public holidays of your country, for {count} years}}",
+  "@configurationBringsHolidays": {"description": "Closing days a configuration brings: the public holidays of the country, {count} is the number of years"},
+  "configurationBringsFunctions": "{count, plural, one{{count} feature is added} other{{count} features are added}}",
+  "@configurationBringsFunctions": {"description": "How many functions a configuration switches on that a new business does not have by itself"},
+  "configurationBringsOwnPrices": "You set the prices yourself.",
+  "@configurationBringsOwnPrices": {"description": "Said once on the page of a configuration: it states no price"},
+  "configurationBringsSettings": "{count, plural, one{{count} setting} other{{count} settings}}",
+  "@configurationBringsSettings": {"description": "The line that opens the list of all settings of a configuration, {count} is their number"}
+}

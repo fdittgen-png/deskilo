@@ -13,6 +13,7 @@ import '../../domain/workspace_feature.dart';
 import '../../domain/workspace_readiness.dart';
 import '../../providers/local_setup_providers.dart';
 import '../../providers/workspace_providers.dart';
+import '../setup_step_words.dart';
 import 'setup_resume_banner.dart';
 import 'workspace_readiness_card.dart';
 
@@ -34,10 +35,38 @@ String localSlotLabel(AppLocalizations l10n, LocalSlot slot) =>
       LocalSlotKind.site => l10n.localSlotSite,
       LocalSlotKind.namedValidators => l10n.localSlotNamedValidators(
               eventTypeLabel(l10n, EventType.fromDb(slot.eventType ?? ''))),
-      LocalSlotKind.classTeacher => l10n.localSlotClassTeacher(slot.names.join(', ')),
-      LocalSlotKind.prices => l10n.localSlotPrices(slot.currency, slot.names.join(', ')),
+      LocalSlotKind.classTeacher => slot.appointments
+          ? l10n.localSlotWhoTreats(slot.names.join(', '))
+          : l10n.localSlotClassTeacher(slot.names.join(', ')),
+      LocalSlotKind.prices => slot.currency.isEmpty
+          ? l10n.localSlotPricesToSet(slot.names.join(', '))
+          : l10n.localSlotPrices(slot.currency, slot.names.join(', ')),
+      LocalSlotKind.goalPiece => setupGoalLacksWords(l10n, slot.piece!),
       LocalSlotKind.unknown => '',
     };
+
+/// [needs] with the prices of one currency as one entry that names them all: at the creation nobody goes to their pages yet.
+List<LocalSlot> _pricesTogether(List<LocalSlot> needs) {
+  final out = <LocalSlot>[];
+  for (final need in needs) {
+    final at = need.kind == LocalSlotKind.prices
+        ? out.indexWhere((s) => s.kind == LocalSlotKind.prices && s.currency == need.currency)
+        : -1;
+    if (at < 0) {
+      out.add(need);
+      continue;
+    }
+    final first = out[at];
+    out[at] = LocalSlot(
+      kind: LocalSlotKind.prices,
+      required: first.required || need.required,
+      route: first.route,
+      currency: first.currency,
+      names: [...first.names, ...need.names],
+    );
+  }
+  return out;
+}
 
 /// #1656 — at creation: what the chosen template will need locally,
 /// because it never carries anyone's identity, bank or provider account.
@@ -51,10 +80,10 @@ class TemplateLocalNeedsView extends ConsumerWidget {
     final needs =
         ref.watch(templateLocalNeedsProvider(templateId)).value ??
         const <LocalSlot>[];
-    final shown = [
+    final shown = _pricesTogether([
       for (final s in needs)
         if (s.kind != LocalSlotKind.unknown) s,
-    ];
+    ]);
     if (shown.isEmpty) return const SizedBox.shrink();
     return Column(
       key: const ValueKey('template-local-needs'),
@@ -67,7 +96,8 @@ class TemplateLocalNeedsView extends ConsumerWidget {
         ),
         for (final s in shown)
           ListTile(
-            key: ValueKey('template-local-need-${s.kind.name}${s.eventType ?? ''}'),
+            // prices of two currencies stand beside each other
+            key: ValueKey('template-local-need-${s.kind.name}${s.eventType ?? ''}${shown.firstWhere((o) => o.kind == s.kind).route == s.route ? '' : s.route}'),
             dense: true,
             contentPadding: EdgeInsets.zero,
             leading: const Icon(Icons.edit_note_outlined),

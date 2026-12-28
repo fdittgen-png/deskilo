@@ -8,50 +8,57 @@ import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/ui/open_modal.dart';
 import '../../domain/configuration_refusal.dart';
 import '../../domain/local_setup.dart';
+import '../../domain/setup_first_goal.dart';
+import '../../domain/setup_goal_answer.dart';
+import '../setup_step_words.dart';
 import 'configuration_left_list.dart';
 
 export 'configuration_left_list.dart' show ConfigurationOrigin;
 
 /// Says what [refused] left out and which [needs] are still to be done here, and waits for the person to read it;
-/// nothing when there is neither. Returns the page the person chose to go to, or null; without [open] no page is offered.
+/// with neither, that the business can do its first goal, [ready]; nothing when that is not known either. Returns the page
+/// the person chose to go to, or null.
 Future<String?> showConfigurationRefusals(
   BuildContext context,
   List<ConfigurationRefusal> refused,
   ConfigurationOrigin origin, {
   List<LocalSlot> needs = const [],
-  bool open = true,
+  SetupGoal? ready,
 }) async {
-  if (refused.isEmpty && needs.isEmpty) return null;
+  if (refused.isEmpty && needs.isEmpty && ready == null) return null;
   return showAppDialog<String>(
     context: context,
-    builder: (_) => _ConfigurationResultDialog(refused: refused, origin: origin, needs: needs, open: open),
+    builder: (_) => _ConfigurationResultDialog(refused: refused, origin: origin, needs: needs, ready: ready),
   );
 }
 
 /// The answer after a configuration arrived: what stayed out by reason, and what is still to be done.
 class _ConfigurationResultDialog extends StatelessWidget {
-  const _ConfigurationResultDialog({required this.refused, required this.origin, required this.needs, required this.open});
+  const _ConfigurationResultDialog({required this.refused, required this.origin, required this.needs, this.ready});
 
   final List<ConfigurationRefusal> refused;
   final ConfigurationOrigin origin;
   final List<LocalSlot> needs;
 
-  /// Whether the lines lead to their pages.
-  final bool open;
+  /// The goal the business is ready for; only without anything [refused] or left in [needs].
+  final SetupGoal? ready;
 
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
+    final done = refused.isEmpty && needs.isEmpty ? ready : null;
     return AlertDialog(
       key: const Key('configurationRefusals'),
       scrollable: true,
-      title: Text(refused.isEmpty ? l10n.configurationStillToDo : l10n.configurationRefusedTitle),
-      content: ConfigurationLeftList(
-        refused: refused,
-        origin: origin,
-        needs: needs,
-        onOpen: open ? (route) => Navigator.of(context).pop(route) : null,
-      ),
+      title: Text(done != null ? l10n.setupGoalReady : refused.isEmpty ? l10n.configurationStillToDo : l10n.configurationRefusedTitle),
+      content: done != null
+          ? Text(setupGoalAnswerWords(l10n, done, const SetupGoalCan()))
+          : ConfigurationLeftList(
+              refused: refused,
+              origin: origin,
+              needs: needs,
+              onOpen: (route) => Navigator.of(context).pop(route),
+            ),
       actions: [
         TextButton(
           key: const Key('configurationRefusalsOk'),

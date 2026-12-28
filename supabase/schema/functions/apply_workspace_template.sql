@@ -39,6 +39,7 @@ declare
   v_imported jsonb;
   v_applied uuid;
   v_answer jsonb;
+  v_language text;
 begin
   if auth.uid() is null
      or not public.has_permission(p_workspace_id, 'manageConfiguration') then
@@ -47,7 +48,9 @@ begin
   if not public.workspace_template_readable(p_template_id) then
     raise exception 'unknown template' using errcode = 'DKN02', detail = 'template';
   end if;
-  select * into v_tpl from public.workspace_templates where id = p_template_id;
+  select * into v_tpl from public.workspace_template_read(p_template_id, p_workspace_id);
+  -- read before anything is written: the configuration may set the language of the business
+  v_language := case when v_tpl.words <> '{}'::jsonb then public.workspace_template_language(v_tpl, p_workspace_id) end;
 
   v_compat := public.template_compatibility(v_tpl, p_groups);
   if v_compat->>'status' = 'not_supported' then
@@ -108,10 +111,10 @@ begin
 
   insert into public.workspace_template_applications
     (workspace_id, template_id, template_key, template_version, schema_version,
-     groups, entities, change_set, before, applied_by)
+     groups, entities, change_set, before, applied_by, language)
   values
     (p_workspace_id, v_tpl.id, v_tpl.key, v_tpl.template_version, v_tpl.schema_version,
-     coalesce(p_groups, '{}'), v_selected, v_change_set, v_before, auth.uid())
+     coalesce(p_groups, '{}'), v_selected, v_change_set, v_before, auth.uid(), v_language)
   returning id into v_applied;
 
   v_answer := coalesce(v_plan_result, '{}'::jsonb)

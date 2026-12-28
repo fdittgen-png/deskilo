@@ -11,6 +11,8 @@ import 'dart:convert';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:meta/meta.dart';
 
+import 'configuration_rows.dart';
+import 'template_contents.dart';
 import 'workspace_feature.dart';
 
 /// The groups a template is applied by — the only vocabulary the UI shows
@@ -118,6 +120,7 @@ class TemplateGroupPreview {
     this.customized = false,
     this.featureChanges = const {},
     this.notes = const [],
+    this.arrives = const TemplateContents(),
   });
 
   final TemplateGroup group;
@@ -129,6 +132,9 @@ class TemplateGroupPreview {
 
   /// How many rows and settings applying the group changes; a row that stays as it is here does not count.
   final int itemCount;
+
+  /// The classes, services, articles and passes the group adds; a row that stands here already does not count.
+  final TemplateContents arrives;
 
   /// The rows that stay as they are here, wholly or in part.
   final List<TemplateRowNote> notes;
@@ -219,6 +225,7 @@ class TemplatePreview {
       state: TemplateGroupState.fromWire(g.stringOrNull('state')),
       itemCount: g.list('items').where((i) => !_staysWhole(i)).length,
       notes: [for (final i in g.list('items')) ?_noteOf(i)],
+      arrives: _arriving(g.list('items')),
       reason: g.stringOrNull('reason'),
       customized: g.boolOr('customized', fallback: false),
       featureChanges: featureChangesOf(items is List ? items : null),
@@ -228,6 +235,22 @@ class TemplatePreview {
 
 /// What stands here and what would stand here after the apply, as [item] of the change set says it.
 ({Object? before, Object? after}) _sides(Map<Object?, Object?> item) => (before: item['before'], after: item['after']);
+
+/// What the [items] of a group add that a business offers, counted by the same rule as a stored configuration. The packages
+/// of an article travel with the services and have no name of their own.
+TemplateContents _arriving(List<Object?> items) {
+  List<Object?> added(String entity) => [
+    for (final item in items)
+      if (item is Map && _noteOf(item) == null && JsonReader.orEmpty(item).stringOr('entity') == entity)
+        if (_sides(item) case (before: null, after: final Map<Object?, Object?> row) when row.containsKey('name')) row,
+  ];
+  return TemplateContents.of({
+    'tables': {
+      ConfigurationTable.services.wire: added('services'),
+      ConfigurationTable.passes.wire: added('passes'),
+    },
+  });
+}
 
 /// What [item] says about a row that asks for a look; null for one that simply arrives.
 TemplateRowNote? _noteOf(Object? item) {
