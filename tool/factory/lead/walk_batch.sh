@@ -11,17 +11,20 @@
 set -u
 cd "${FACTORY_ROOT:-$HOME/orgcowrk}" || exit 2
 log() { echo "$(date '+%H:%M') $*"; }
-# What the walk found: each journey that failed twice, with its first failed step.
+# What the walk found: each journey that failed twice, with its first failed step, and each journey that left a record which
+# belongs to one of another business, in whichever attempt.
 found() {
   local d; d=$(mktemp -d "${TMPDIR:-/tmp}/walk.XXXX")
-  gh run download "$1" -D "$d" -p 'browser-walk-result-again-*' >/dev/null 2>&1
+  gh run download "$1" -D "$d" -p 'browser-walk-result-*' >/dev/null 2>&1
   python3 -I - "$d" <<'E'
 import glob, json, sys
 red = []
 for f in sorted(glob.glob(sys.argv[1] + '/**/*.json', recursive=True)):
     try: r = json.load(open(f))
     except ValueError: continue
-    if isinstance(r, dict) and r.get('red'): red.append('%s: %s' % (r.get('journey'), str(r.get('note'))[:200]))
+    if f.endswith('.links.json'):
+        red += [f.split('/')[-1][:-len('.links.json')] + ': rows of another business: ' + x for x in r.get('faults', [])]
+    elif '-again-' in f and isinstance(r, dict) and r.get('red'): red.append('%s: %s' % (r.get('journey'), str(r.get('note'))[:200]))
 print('\n'.join('   ' + x for x in red) or '   no journey names a step: read the run')
 E
   rm -rf "$d"
@@ -61,7 +64,7 @@ case "$s" in
   "completed success") log "WALK GREEN batch $K (run $run)"; exit 0 ;;
   "completed failure")
     f=$(found "$run")
-    # no journey failed twice: the run ended before it walked, which says nothing about the app
+    # no journey failed twice and no record is wrong: the run ended before it walked, which says nothing about the app
     case "$f" in
       *"no journey names a step"*) log "WALK NO VERDICT batch $K (run $run): no journey failed twice, read the run"; exit 2 ;;
     esac
