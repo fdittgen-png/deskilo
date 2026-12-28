@@ -91,7 +91,8 @@ export async function handle(req: Request): Promise<Response> {
   const delegated = refuseDelegated(req, CORS);
   if (delegated) return delegated;
 
-  let payload: { workspace_id?: string; member_id?: string };
+  // number_id names a further number of the customer; without it the first one is meant
+  let payload: { workspace_id?: string; member_id?: string; number_id?: string };
   try {
     payload = await req.json();
   } catch (error) {
@@ -104,6 +105,8 @@ export async function handle(req: Request): Promise<Response> {
     return refuse("workspace_id and member_id required", 400);
   }
 
+  const further = payload.number_id ? { p_number_id: payload.number_id } : {};
+
   const url = readEnv(KEYS.supabaseUrl)!;
   const caller = createClient(url, readEnv(KEYS.supabaseAnonKey)!, {
     global: {
@@ -114,6 +117,7 @@ export async function handle(req: Request): Promise<Response> {
   const { data: subject, error } = await caller.rpc("vies_check_subject", {
     p_workspace_id: workspaceId,
     p_member_id: memberId,
+    ...further,
   });
   if (error || !subject) {
     // #3093 E9 — one fixed code; the text of a database error names tables.
@@ -134,6 +138,7 @@ export async function handle(req: Request): Promise<Response> {
       p_status: outcome.status,
       p_consultation: outcome.consultation,
       p_detail: outcome.detail,
+      ...further,
     },
   );
   if (recordError) {

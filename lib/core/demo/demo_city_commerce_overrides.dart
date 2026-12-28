@@ -60,7 +60,7 @@ import 'demo_line_price_sources.dart';
 import 'demo_purchase_order_overrides.dart';
 import 'demo_purchasing_overrides.dart';
 import 'demo_space_fulfilments.dart';
-import 'demo_space_goods_abroad.dart' show demoGoodsAbroadOf;
+import 'demo_space_goods_abroad.dart' show demoGoodsAbroadOf, demoGoodsProofsOf;
 import 'demo_space_orders.dart';
 import 'demo_space_pick.dart';
 import 'demo_space_rentals.dart';
@@ -237,6 +237,7 @@ List<Override> demoCityCommerceOverrides(DemoFixture fixture) {
     }),
     // what a person supplies about goods that cross a border
     goodsAbroadRepositoryProvider.overrideWith((ref) => demoGoodsAbroadOf(fixture, demoOpenSpace(ref))),
+    goodsProofsRepositoryProvider.overrideWith((ref) => demoGoodsProofsOf(fixture, demoOpenSpace(ref))),
     // the configured price of a line, from the space's own catalogue, deals and promotions
     linePriceReaderProvider.overrideWith(
       (ref) => demoLinePrices(ref, fixture.space(demoOpenSpace(ref)).money),

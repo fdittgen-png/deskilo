@@ -8,7 +8,11 @@
   "@reverseChargeSubtitle": {
     "description": "#895 reverse charge: reverseChargeSubtitle"
   },
-  "invoiceGapMissingBuyerVatId": "Falta el NIF-IVA del cliente — una factura con inversión del sujeto pasivo debe indicarlo.",
+  "invoiceGapMissingUnionDelivery": "Falta el día de la entrega o el país al que fue la mercancía: una venta sin IVA a una empresa de otro país de la UE debe indicar ambos.",
+  "@invoiceGapMissingUnionDelivery": {
+    "description": "Goods sold inside the EU without VAT: the day of delivery or the country is missing"
+  },
+  "invoiceGapMissingBuyerVatId": "Falta el NIF-IVA del cliente: sin él, esta factura no puede ir sin IVA.",
   "@invoiceGapMissingBuyerVatId": {
     "description": "#895 reverse charge: invoiceGapMissingBuyerVatId"
   }

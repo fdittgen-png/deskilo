@@ -7,6 +7,7 @@ import 'package:meta/meta.dart';
 
 import 'customer_address.dart';
 import 'delivery_term.dart';
+import 'goods_sender.dart';
 
 /// How the goods of a document change hands.
 enum DeliveryMode {
@@ -102,7 +103,7 @@ class DocumentHandover {
 
   /// These keys of [header]; every other key is left out.
   factory DocumentHandover.of(Map<String, Object?> header) => DocumentHandover({
-    for (final key in const [modeKey, addressesKey, termKey])
+    for (final key in const [modeKey, addressesKey, termKey, wayKey, vatIdKey])
       if (header.containsKey(key)) key: header[key],
   });
 
@@ -114,6 +115,12 @@ class DocumentHandover {
 
   /// The header key of the delivery term, as the server names it (also in what it refuses).
   static const termKey = 'delivery_term';
+
+  /// The header key of who sends the goods and where goods go that are collected, as the server names it.
+  static const wayKey = 'goods_way';
+
+  /// The header key of the customer's VAT number the document is sold with, as the server names it (also in what it refuses).
+  static const vatIdKey = 'buyer_vat_id';
 
   /// The fact the server names when the address chosen is none of the customer's, or none is there.
   static const addressFact = 'delivery_address';
@@ -134,6 +141,46 @@ class DocumentHandover {
 
   /// The delivery term, such as DAP Lyon; null when the document names none.
   DeliveryTerm? get term => DeliveryTerm.of(_values[termKey]);
+
+  /// What [wayKey] holds; empty when the document does not say it.
+  Map<String, Object?> get _way => JsonReader.orEmpty(_values[wayKey], context: 'goods way').json;
+
+  /// The [part] of it, '' where it says none.
+  String _wayPart(String part) => JsonReader.of(_way, context: 'goods way').stringOr(part);
+
+  /// Who sends the goods, as a person chose it; null when nobody did.
+  GoodsSender? get chosenSender => GoodsSender.of(_wayPart('sender'));
+
+  /// Whether the sender a person chose is none of those the delivery term leaves.
+  bool get senderAgainstTerm => switch ((chosenSender, DeliveryTermCode.of(term?.code ?? ''))) {
+    (final sender?, final code?) => !code.senders.contains(sender),
+    _ => false,
+  };
+
+  /// Who sends the goods: what a person chose, or the one sender of the delivery term. Null when nobody said it, when the term
+  /// leaves two, and when the choice does not fit the term: the twin of the server's goods_way_sender.
+  GoodsSender? get sender => senderAgainstTerm ? null : chosenSender ?? term?.sender;
+
+  /// The country goods go to that the customer collects; empty when nobody said it, and they then count as staying.
+  String get collectedTo => _wayPart('to');
+
+  /// The document with [sender] sending its goods.
+  DocumentHandover withSender(GoodsSender? sender) => DocumentHandover({
+    ..._values,
+    wayKey: {..._way, 'sender': sender?.wire},
+  });
+
+  /// The document with the goods its customer collects going to the country [code]; empty for goods that stay.
+  DocumentHandover withCollectedTo(String code) => DocumentHandover({
+    ..._values,
+    wayKey: {..._way, 'to': code.isEmpty ? null : code},
+  });
+
+  /// The customer's VAT number a person chose for the document; null when it follows from where the goods go.
+  String? get chosenVatId => switch (_values[vatIdKey]) { final String vatId when vatId.isNotEmpty => vatId, _ => null };
+
+  /// The document sold with the customer's number [vatId]; null takes the stored choice away, which a key left out would not.
+  DocumentHandover withVatId(String? vatId) => DocumentHandover({..._values, vatIdKey: vatId});
 
   /// The document with [term]; null takes the stored one away, which a key left out would not.
   DocumentHandover withTerm(DeliveryTerm? term) => DocumentHandover({..._values, termKey: term?.toWire()});

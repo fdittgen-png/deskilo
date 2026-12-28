@@ -67,6 +67,25 @@ enum StandaloneLineFact {
 
   /// The address the goods go to says no country.
   goodsDeliveryCountry('goods_delivery_country'),
+
+  // Goods for a customer abroad: what is missing before they are without VAT, why they are refused, and a delivery charge
+  // beside goods whose VAT differs.
+  goodsSender('goods_sender'),
+  goodsFromPostalCode('goods_from_postal_code'),
+  goodsPostalCode('goods_postal_code'),
+  goodsBuyerCapacity('goods_buyer_capacity'),
+  goodsBuyerVatId('goods_buyer_vat_id'),
+  goodsVatIdHome('goods_vat_id_home'),
+  goodsVatIdCountry('goods_vat_id_country'),
+  goodsVatIdInvalid('goods_vat_id_invalid'),
+  goodsVatCheck('goods_vat_check'),
+  goodsVatCheckNoAnswer('goods_vat_check_no_answer'),
+  goodsDeposit('goods_deposit'),
+  goodsTerritory('goods_territory'),
+  goodsSenderCustomer('goods_sender_customer'),
+  goodsPrivate('goods_private'),
+  goodsThirdCountry('goods_third_country'),
+  goodsCharge('goods_charge'),
   stockNotEnough('stock_not_enough'),
   stockPieces('stock_pieces'),
   stockLot('stock_lot'),
@@ -184,6 +203,14 @@ enum SalesDocumentFact {
   deliveryTerm('delivery_term'),
   deliveryTermCode('delivery_term_code'),
   deliveryTermPlace('delivery_term_place'),
+
+  /// Who sends goods that leave the country, and the country a customer takes them to.
+  goodsWay('goods_way'),
+  goodsWaySender('goods_way_sender'),
+  goodsWayTo('goods_way_to'),
+
+  /// The VAT number chosen for the document, which the customer does not have.
+  buyerVatId('buyer_vat_id'),
   unknown('');
 
   const SalesDocumentFact(this.wire);

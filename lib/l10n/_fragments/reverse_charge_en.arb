@@ -8,7 +8,11 @@
   "@reverseChargeSubtitle": {
     "description": "#895 reverse charge: reverseChargeSubtitle"
   },
-  "invoiceGapMissingBuyerVatId": "The customer's VAT number is missing — a reverse-charged invoice must name it.",
+  "invoiceGapMissingUnionDelivery": "The day of delivery or the country the goods went to is missing — goods sold to a company in another EU country without VAT must name both.",
+  "@invoiceGapMissingUnionDelivery": {
+    "description": "Goods sold inside the EU without VAT: the day of delivery or the country is missing"
+  },
+  "invoiceGapMissingBuyerVatId": "The customer's VAT number is missing — without it this invoice cannot leave out the VAT.",
   "@invoiceGapMissingBuyerVatId": {
     "description": "#895 reverse charge: invoiceGapMissingBuyerVatId"
   }

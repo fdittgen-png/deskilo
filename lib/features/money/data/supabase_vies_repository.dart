@@ -25,10 +25,10 @@ class SupabaseViesRepository implements ViesRepository {
   }
 
   @override
-  Future<ViesCheck> checkVies(String workspaceId, String memberId) async {
+  Future<ViesCheck> checkVies(String workspaceId, String memberId, {String? numberId}) async {
     final response = await _client.functions.invoke(
       'vies-check',
-      body: {'workspace_id': workspaceId, 'member_id': memberId},
+      body: {'workspace_id': workspaceId, 'member_id': memberId, 'number_id': ?numberId},
     );
     final data = response.data;
     return data is Map

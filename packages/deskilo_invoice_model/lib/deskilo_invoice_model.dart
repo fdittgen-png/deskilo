@@ -52,6 +52,7 @@ export 'src/vat_compliance.dart';
 export 'src/vat_declaration_period.dart';
 export 'src/vat_rate.dart';
 export 'src/vat_regime.dart';
+export 'src/goods_free_of_vat.dart' hide ciiDelivery, ublDelivery;
 export 'src/vat_goods_tax_point.dart';
 export 'src/vat_tax_point.dart';
 export 'src/vat_tax_point_index.dart';

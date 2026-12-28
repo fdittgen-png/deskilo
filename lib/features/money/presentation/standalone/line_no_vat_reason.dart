@@ -17,6 +17,8 @@ String? lineNoVatReason(AppLocalizations l, InvoiceLine line) {
     uncl5305ReverseCharge || 'G' when place.isNotEmpty => l.noVatBuildingAbroad(localizedCountryName(l, place)),
     uncl5305ReverseCharge || 'G' when byTreatment => l.noVatSetOnCustomer,
     uncl5305ReverseCharge => l.noVatCustomerOwes,
+    uncl5305UnionGoods => l.documentNoVatUnionGoods,
+    'G' when line.goodsFreeOfVat != null => l.documentNoVatGoodsLeave,
     'G' => l.documentNoVatExport,
     'E' => l.documentNoVatExempt,
     _ => null,

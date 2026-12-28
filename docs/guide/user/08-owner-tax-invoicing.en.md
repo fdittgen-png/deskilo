@@ -28,7 +28,9 @@ You want to know, before you rely on it, which invoices DesKilo issues itself an
 | A desk, an office or a room, whoever the customer is, also abroad | Issued with your VAT: the place of supply is the building | — |
 | Work on a building or land abroad, for a business | Issued without VAT, once you have confirmed that the customer owes it there | Private customers, and a VAT registration abroad, with your tax adviser |
 | A space in another country | Bookings, statements and payments | The invoices, with your accountant |
-| Reverse charge, export, exempt buyer | Recorded on the member | The invoices, with your accountant |
+| Goods sold to a customer abroad, by a business in France or Germany | Issued without VAT when [every condition](help:user.money.goods-abroad) is met | The cases that are refused, with your accountant |
+| A general service to a business in another EU country | Issued without VAT (reverse charge), once its VAT number was found valid | The invoice without that check, with your accountant |
+| Exempt buyer | Recorded on the member | The invoices, with your accountant |
 | E-invoicing | The EN 16931 file, posted to the platform you configure | The choice of platform and what the national scheme asks of you |
 | Accounting | Exports rebuilt from invoices and payments | The ledger, the closing and the accounts |
 | VAT return | The figures, computed from invoices and payments | Filing it with the tax authority |
@@ -385,7 +387,7 @@ Before a general service is reverse-charged to a business in another EU country,
 
 **Audience:** Owner
 
-Each month in which you reverse-charge services to businesses in other EU countries, your tax office expects a list of them: the DES in France, the Zusammenfassende Meldung in Germany, modelo 349 in Spain.
+Each month in which you reverse-charge services to businesses in other EU countries, or sell them goods without VAT, your tax office expects a list of them: the Zusammenfassende Meldung in Germany, modelo 349 in Spain; in France the DES for services and a list of its own for goods.
 
 **Steps**
 
@@ -395,9 +397,9 @@ Each month in which you reverse-charge services to businesses in other EU countr
 
 **Good to know**
 
-- The list sums, per month and per customer VAT number, what your issued invoices reverse-charged; a desk at your own VAT never appears.
+- The list sums, per month and per customer VAT number, what your issued invoices reverse-charged, and on a line of its own the goods sold without VAT to other EU countries; a desk at your own VAT never appears.
 - While one is due, **Invoicing** shows a notice: **An EU sales list is due for** the month.
-- The file has fixed columns: period, country, VAT number, customer, amount, documents.
+- The file has fixed columns: period, country, VAT number, customer, amount, documents, goods or services.
 - It needs the **EU sales list** feature.
 
 **See also:** [VAT number check (VIES)](#vat-number-check-vies) · [Reverse charge for EU businesses](#reverse-charge-for-eu-businesses)
@@ -1174,7 +1176,7 @@ You invoice a member for a month.
 - A month can only be invoiced once per member, and a month still running warns you that positions may change.
 - Somebody who left can be chosen for the months they were a member in. Later months are not invoiced here: write them an [invoice for goods or services](help:user.money.invoices.standalone).
 - If a required detail is missing, **Complete these details before issuing** lists it (address, VAT number, exemption basis, VAT rate; also the workspace country, which must be a member state of the European Union, the United Kingdom, Switzerland or Canada).
-- In this version, issuing in the app is available for workspaces in the member states of the European Union, the United Kingdom, Switzerland and Canada, including for customers abroad: a desk, an office or a room carries your VAT wherever the customer lives. Export and exempt-buyer invoices, and a reverse charge without a valid VIES check, are issued outside the app with your accountant, and a general service to a customer abroad needs the customer's capacity (business or consumer) first.
+- In this version, issuing in the app is available for workspaces in the member states of the European Union, the United Kingdom, Switzerland and Canada, including for customers abroad: a desk, an office or a room carries your VAT wherever the customer lives. Invoices to an exempt buyer, for goods abroad that do not meet [every condition](help:user.money.goods-abroad), and a reverse charge without a valid VIES check are issued outside the app with your accountant, and a general service to a customer abroad needs the customer's capacity (business or consumer) first.
 - An issued invoice is signed and immutable.
 
 **See also:** [Month-close wizard](help:user.invoicing.wizard)

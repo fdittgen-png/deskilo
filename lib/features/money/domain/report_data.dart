@@ -189,7 +189,7 @@ Map<String, Object?> _invoiceLegalMentionData(
   final issuer = invoiceIssuerCountry(invoice, businessCountry: workspace?.countryCode ?? '');
   final stored = storedIssuerCountry(invoice);
   final seller = stored.isEmpty ? invoice.sellerParty : invoice.sellerParty?.copyWith(country: stored);
-  final statutory = statutoryMentionData(reference: reference, (
+  final statutory = withGoodsReasons(statutoryMentionData(reference: reference, (
     workspace: workspace,
     seller: seller,
     buyer: invoice.buyerParty,
@@ -198,7 +198,7 @@ Map<String, Object?> _invoiceLegalMentionData(
     rateExemptionReasons: rateReasons,
     frozen: invoice.legalClauses,
     flatRate: documentFlatRateOf(invoice.legalClauses, InvoiceLegal.fromJson(workspace?.invoiceLegal ?? const {}), legacy: isLegacyInvoice(invoice)),
-  ), lines: isLegacyInvoice(invoice) ? const [] : invoice.lines, asOf: notesDayOf(invoice), strings: strings, sold: suppliesOutsideUnion(invoice));
+  ), lines: isLegacyInvoice(invoice) ? const [] : invoice.lines, asOf: notesDayOf(invoice), strings: strings, sold: suppliesOutsideUnion(invoice)), goodsReasonsOf(invoice));
   // The stamp duty is due because no VAT is: it is said under the reason.
   final stamp = stampDutyMention(invoice);
   return {

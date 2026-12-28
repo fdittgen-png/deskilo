@@ -2,6 +2,7 @@
 import 'package:deskilo_tax_reference/deskilo_tax_reference.dart';
 
 import 'commercial_deposit.dart';
+import 'goods_free_of_vat.dart';
 import 'invoice.dart';
 import 'invoice_line_cash.dart';
 import 'national_invoice_rules.dart';
@@ -40,6 +41,9 @@ class EInvoiceTotals {
   /// #985 — or the counterparty's category (G, E) when it decided.
   final String category;
   final String exemptionCode;
+
+  /// The exemption code of [total]: goods sold inside the Union have one of their own, whatever else the document holds.
+  String exemptionCodeOf(InvoiceVatTotal total) => total.category == uncl5305UnionGoods ? vatexUnionGoods : exemptionCode;
   final String exemptionText;
 
   /// The positive positions — what is charged — and the lines that take a

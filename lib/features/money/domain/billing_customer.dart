@@ -12,6 +12,7 @@ import '../../../core/failure/app_failure.dart';
 import '../../../core/parties/customer_capacity.dart';
 import 'customer_address.dart';
 import 'customer_group.dart';
+import 'customer_vat_number.dart';
 import 'former_member_facts.dart';
 import 'payment_method.dart';
 import 'sales_policy.dart';
@@ -20,6 +21,16 @@ import 'sales_policy.dart';
 // repository, so its readers need no second import for them
 export 'customer_address.dart' show CustomerAddress, CustomerAddressDraft, CustomerAddressRepository, validateCustomerAddress;
 export 'customer_group.dart' show CustomerGroup, CustomerGroupRepository, OfferedCustomerGroups, validateCustomerGroup;
+export 'customer_vat_number.dart'
+    show
+        CustomerVatId,
+        CustomerVatNumber,
+        CustomerVatNumberRepository,
+        CustomerVatNumbers,
+        bareVatId,
+        vatIdAmong,
+        vatIdPrefix,
+        vatIdSoldWith;
 export 'former_member_facts.dart' show FormerMemberFacts, FormerMemberRecord;
 export 'payment_method.dart' show PaymentMethod;
 
@@ -295,6 +306,9 @@ abstract class BillingCustomerRepository {
 
   /// The addresses kept for these customers beside the one each is billed at.
   CustomerAddressRepository get addresses;
+
+  /// The VAT numbers these customers have in other countries, beside the first one of each record.
+  CustomerVatNumberRepository get vatNumbers;
 
   /// Whether these customers, their groups and the business allow partial deliveries.
   SalesPolicyRepository get policies;

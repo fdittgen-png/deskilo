@@ -11,6 +11,7 @@ import 'package:deskilo_tax_reference/deskilo_tax_reference.dart';
 import 'package:meta/meta.dart';
 
 import 'flat_rate_regime.dart';
+import 'goods_free_of_vat.dart';
 import 'invoice.dart';
 import 'national_invoice_rules.dart';
 import 'place_of_supply.dart' show uncl5305ReverseCharge;
@@ -157,6 +158,7 @@ String exemptionCodeForCategory(
       uncl5305ReverseCharge => 'VATEX-EU-AE',
       // #985 — outside the EU.
       'G' => 'VATEX-EU-G',
+      uncl5305UnionGoods => vatexUnionGoods,
       _ => regime.exemptionReasonCode(sellerCountry, rules: rules),
     };
 

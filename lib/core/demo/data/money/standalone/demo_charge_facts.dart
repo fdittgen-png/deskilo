@@ -3,13 +3,11 @@
 // What an invoice of the Demo says of its delivery charges, by the server's rules (`invoice_charge_fact`,
 // `invoice_charges_settled`): each names its code and whether it goes with the goods of the same invoice.
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart' show uncl5305ReverseCharge;
-import 'package:meta/meta.dart';
 
 import 'demo_standalone_domain.dart';
 
 /// The `charge` of the invoice line made from [line], one of the typed [lines]; null for a line that is no charge. It goes with
 /// the goods only where the document has some: beside services alone it is one more service.
-@visibleForTesting
 Map<String, Object?>? demoChargeFact(StandaloneLine line, Iterable<StandaloneLine> lines) {
   final charge = line.charge;
   if (charge == null || line.supply != 'general') return null;

@@ -22,6 +22,8 @@ begin
      order by exists (select 1 from public.customer_quote_decisions d where d.revision_id = r.id) desc, r.revision desc limit 1;
   end if;
   return public.document_goods_abroad(p_draft.workspace_id, p_draft.subject_member_id, v_header, coalesce(v_lines, p_draft.lines),
-                                      v_quote, v_order);
+                                      v_quote, v_order,
+                                      -- the number is checked on the day of the invoice, and a deposit has no rule
+                                      jsonb_build_object('on_day', true, 'deposit', coalesce(p_draft.deposit_order_id, p_draft.deposit_quote_id) is not null));
 end
 $function$

@@ -27,6 +27,7 @@
   "recordJoinKindContacts": "{n, plural, one{1 Kontaktperson} other{{n} Kontaktpersonen}}",
   "recordJoinKindAddresses": "{n, plural, one{1 weitere Adresse} other{{n} weitere Adressen}}",
   "recordJoinKindItemCodes": "{n, plural, one{1 Artikelnummer} other{{n} Artikelnummern}}",
+  "recordJoinKindVatNumbers": "{n, plural, one{1 USt-IdNr.} other{{n} USt-IdNrn.}}",
   "recordJoinKindOther": "{n, plural, one{1 weitere Angabe} other{{n} weitere Angaben}}",
   "recordJoinMoves": "{n, plural, one{{what} wechselt.} other{{what} wechseln.}}",
   "recordJoinMovesNothing": "Es muss nichts wechseln.",

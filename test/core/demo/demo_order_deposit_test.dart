@@ -59,7 +59,8 @@ void main() {
     money.eventRepository!.policies
       ..removeWhere((p) => p.eventType == 'payment')
       ..add(ValidationPolicy.defaults(home, 'payment').copyWith(ownerMaySelfValidate: true));
-    customer = (await orders.orders(home)).orders.first.subjectId;
+    // a customer at home: the newest order is one for goods that go abroad
+    customer = (await orders.orders(home)).orders.firstWhere((o) => o.subjectId != 'demo-customer-nordlicht').subjectId;
   });
   tearDown(() => container.dispose());
 
@@ -170,7 +171,7 @@ void main() {
     final id = await order();
     await pay(id, 4000);
     final made = (await deposits(id)).standing.single;
-    final other = (await orders.orders(home)).orders.firstWhere((o) => o.subjectId != customer).subjectId;
+    const other = 'demo-customer-weiss';
     await DemoCreditMoves(money).moveCredit(
       creditId: money.ledger.last.id,
       toMemberId: other,

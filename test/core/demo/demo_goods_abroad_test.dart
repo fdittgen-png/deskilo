@@ -353,9 +353,9 @@ void main() {
     });
   }
 
-  testWidgets('goods for a customer abroad are refused as on the server', (tester) async {
+  testWidgets('goods that a customer abroad takes along ask for the home VAT, as on the server', (tester) async {
     final bench = _Bench(country: 'DE');
-    await expectLater(bench.confirm(await bench.order()), _refuses('line_1_goods_cross_border'));
+    await expectLater(bench.confirm(await bench.order()), _refuses('line_1_goods_home_vat'));
   });
 
   for (final (country, fact) in const [('', 'goods_customer_country'), ('DE', 'line_1_goods_cross_border')]) {
@@ -402,7 +402,7 @@ void main() {
     expect((await orders.orderById(_ws, order.id)).status, OrderStatus.confirmed);
   });
 
-  test('no quote and no order the Demo starts with is stopped', () async {
+  test('of all quotes and orders the Demo starts with only its example of a missing fact is stopped', () async {
     final fixture = DemoFixture.build();
     final stopped = <String>[];
     var goods = 0;
@@ -426,6 +426,6 @@ void main() {
       }
     }
     expect(goods, greaterThan(2));
-    expect(stopped, isEmpty);
+    expect(stopped.single, allOf(startsWith('home quote '), endsWith('demo-customer-nordlicht {FR-DE sender}')));
   });
 }

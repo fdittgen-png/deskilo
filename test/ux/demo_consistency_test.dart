@@ -11,6 +11,7 @@ import 'package:deskilo/core/demo/demo_clock.dart';
 import 'package:deskilo/core/demo/demo_finances.dart';
 import 'package:deskilo/core/demo/demo_fixture.dart';
 import 'package:deskilo/core/demo/demo_persona.dart';
+import 'package:deskilo/core/demo/seed/demo_billing_customer_seed.dart' show demoAbroadCustomer;
 import 'package:deskilo/core/demo/seed/demo_two_records_seed.dart';
 import 'package:deskilo/core/i18n/money_format.dart';
 import 'package:deskilo/core/ui/loading_view.dart';
@@ -482,6 +483,7 @@ void main() {
     final names = {
       ...f.workspaces.memberNames,
       for (final c in demoTwiceRecords) c.subjectId: '${c.draft.firstName} ${c.draft.lastName}',
+      demoAbroadCustomer.subjectId: demoAbroadCustomer.draft.company,
     };
     for (final invoice in f.money.invoices) {
       expect(invoice.memberName, names[invoice.memberId],
