@@ -5693,7 +5693,7 @@ routine public.complete_rights_request(p_request_id uuid, p_outcome jsonb, p_ref
 routine public.compute_postings(p_workspace_id uuid, p_issuer_site_id uuid, p_from date, p_to date) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:30a070c15655
 routine public.compute_vat_return(p_workspace uuid, p_start date, p_end date) -> TABLE(direction text, percent numeric, category text, tax_point date, credit_note boolean, correction boolean, corrects uuid, gross_cents bigint, net_cents bigint, vat_cents bigint, invoice_count integer) | function | definer | stable | exec:authenticated,service_role | body:aa24ffac9871
 routine public.configuration_band_taken(p_workspace_id uuid, p_spec jsonb, p_row jsonb, p_taken uuid[]) -> boolean | function | definer | stable | exec:service_role | body:346fd03b1bdf
-routine public.configuration_change_set(p_to uuid, p_snapshot jsonb, p_entities text[], p_mode text) -> jsonb | function | definer | stable | exec:service_role | body:1ecbfb39683d
+routine public.configuration_change_set(p_to uuid, p_snapshot jsonb, p_entities text[], p_mode text) -> jsonb | function | definer | stable | exec:service_role | body:919053ed3496
 routine public.configuration_choice_events_append_only() -> trigger | function | invoker | volatile | exec:service_role | body:e2335e838288
 routine public.configuration_group_states(p_set jsonb) -> jsonb | function | invoker | immutable | exec:authenticated,service_role | body:f26d382ab7a3
 routine public.configuration_list_columns(p_workspace_id uuid, p_spec jsonb, p_row jsonb) -> jsonb | function | definer | stable | exec:service_role | body:312dac405032
@@ -5719,8 +5719,8 @@ routine public.configuration_row_write(p_workspace_id uuid, p_table text, p_id u
 routine public.configuration_rows_export(p_workspace_id uuid, p_table text) -> jsonb | function | definer | stable | exec:service_role | body:820f71e7d3b1
 routine public.configuration_rows_fence(p_tables jsonb, p_table text) -> jsonb | function | invoker | immutable | exec:service_role | body:9b6851830a3a
 routine public.configuration_rows_import(p_workspace_id uuid, p_ws jsonb, p_tables jsonb, p_mode text) -> jsonb | function | definer | volatile | exec:service_role | body:c90e457988e2
-routine public.configuration_rows_items(p_workspace_id uuid, p_table text, p_rows jsonb, p_mode text) -> jsonb | function | definer | stable | exec:service_role | body:b8ac3ad30cff
-routine public.configuration_rows_items(p_workspace_id uuid, p_table text, p_rows jsonb, p_mode text, p_tables jsonb) -> jsonb | function | definer | stable | exec:service_role | body:62d7d97af3bc
+routine public.configuration_rows_items(p_workspace_id uuid, p_table text, p_rows jsonb, p_mode text) -> jsonb | function | definer | stable | exec:service_role | body:10a88e018317
+routine public.configuration_rows_items_beside(p_workspace_id uuid, p_table text, p_rows jsonb, p_mode text, p_tables jsonb) -> jsonb | function | definer | stable | exec:service_role | body:375939ef9fc7
 routine public.configuration_rows_keyed(p_rows jsonb) -> boolean | function | invoker | immutable | exec:service_role | body:84f3ad5bf32a
 routine public.configuration_rows_taken(p_workspace_id uuid, p_table text, p_rows jsonb) -> uuid[] | function | definer | stable | exec:service_role | body:15977a806c37
 routine public.configuration_session_weeks(p_workspace_id uuid, p_rows jsonb, p_mode text, p_write boolean) -> jsonb | function | definer | volatile | exec:service_role | body:830f3244873d

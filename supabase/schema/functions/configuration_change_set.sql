@@ -105,7 +105,7 @@ begin
           continue;
         end if;
         if public.configuration_rows_keyed(v_src_t->v_k) then
-          v_items := v_items || public.configuration_rows_items(p_to, v_k, v_src_t->v_k, p_mode, v_src_t);
+          v_items := v_items || public.configuration_rows_items_beside(p_to, v_k, v_src_t->v_k, p_mode, v_src_t);
           continue;
         end if;
 
