@@ -69461,6 +69461,11 @@ class AppLocalizationsFr extends AppLocalizations {
       'Les factures ne vous sont pas montrées.';
 
   @override
+  String stockTraceCostWithVat(String amount, String vat) {
+    return 'La marchandise coûte maintenant $amount, dont $vat de TVA qui ne peut pas être déduite.';
+  }
+
+  @override
   String stockTraceLotCostKnown(String amount) {
     return 'Coût du lot : $amount';
   }
@@ -69481,7 +69486,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get stockTraceNote =>
-      'Seul ce qui est enregistré est montré : rien n’est rapproché par un nom, une date ou un montant. Lier une facture ne change jamais le coût de la marchandise.';
+      'Seul ce qui est enregistré est montré : rien n’est rapproché par un nom, une date ou un montant. La facture d’une commande ajoute la TVA qui ne peut pas être déduite à la marchandise rangée au prix de la commande ; un coût que vous avez saisi reste tel quel.';
 
   @override
   String stockTraceOrder(String reference, String supplier) {

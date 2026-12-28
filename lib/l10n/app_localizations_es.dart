@@ -69145,6 +69145,11 @@ class AppLocalizationsEs extends AppLocalizations {
   String get stockTraceBillsUnavailable => 'No se le muestran las facturas.';
 
   @override
+  String stockTraceCostWithVat(String amount, String vat) {
+    return 'La mercancía cuesta ahora $amount; $vat son IVA que no se puede deducir.';
+  }
+
+  @override
   String stockTraceLotCostKnown(String amount) {
     return 'Coste del lote: $amount';
   }
@@ -69165,7 +69170,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get stockTraceNote =>
-      'Solo se muestra lo registrado: nada se empareja por un nombre, una fecha o un importe. Vincular una factura nunca cambia lo que cuesta la mercancía.';
+      'Solo se muestra lo registrado: nada se empareja por un nombre, una fecha o un importe. La factura de un pedido añade el IVA que no se puede deducir a la mercancía colocada al precio del pedido; un coste que usted ha introducido se queda como está.';
 
   @override
   String stockTraceOrder(String reference, String supplier) {

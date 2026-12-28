@@ -15,6 +15,7 @@ import 'package:deskilo/features/stock/domain/stock_receiving.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 
 import '../demo_replay.dart';
+import 'demo_goods_cost.dart';
 import 'demo_stock_config_commands.dart';
 import 'demo_stock_ids.dart';
 import 'demo_stock_ledger.dart';
@@ -37,6 +38,9 @@ class DemoStockReceivingCommands implements StockReceivingCommands {
 
   final List<({ReceiptAllocation row, String receiptId})> _rows = [];
   final _answers = Replay<PutAwayResult>();
+
+  /// The goods put away at the price of their order, the earliest first: only their cost follows the bills of the order.
+  final List<DemoOrderGoods> atOrderPrice = [];
   int _next = 1;
 
   static StockConfigRefused _refused(String field, StockRefusal reason) => StockConfigRefused(field, reason);
@@ -148,11 +152,32 @@ class DemoStockReceivingCommands implements StockReceivingCommands {
       );
       if (part.tags.isNotEmpty) tags?.addPieces(row.itemId, part.tags, allocation: i);
       written.add(_answered(row, moved.id));
+      await _keepOrderPrice(order, row, part, moved.id);
     }
     for (final row in written) {
       _rows.add((row: row, receiptId: receiptId));
     }
     return written;
+  }
+
+  /// Keeps what the goods of [row] cost at the price of [order], when that is what [part] says they cost.
+  Future<void> _keepOrderPrice(PurchaseOrder order, ReceiptAllocation row, PutAwayAllocation part, String movementId) async {
+    final said = part.cost;
+    if (said is! OrderPriceCost) return;
+    final line = order.lines.firstWhere((l) => l.lineNo == row.lineNo);
+    final item = await _config.item(workspaceId, row.itemId);
+    final each = item == null || line.unit.isEmpty ? null : _ledger.core.configFactor(item, line.unit);
+    final counted = each == null ? row.inventoryQuantity : row.inventoryQuantity.scaled(each.den, each.num, round: true).value;
+    final net = counted == null ? null : demoOrderPriceMinor(counted, line.unitPriceCents, rate: said.sourceRate);
+    if (net == null) return;
+    atOrderPrice.add((
+      movementId: movementId,
+      orderId: order.id,
+      lineNo: row.lineNo,
+      itemId: row.itemId,
+      netMinor: net,
+      ratePercent: line.vatRatePercent,
+    ));
   }
 
   /// [row] with its movement as the server answers it: read from JSON, both quantities as text.

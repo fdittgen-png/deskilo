@@ -7206,6 +7206,7 @@ const Set<String> uiKeys = {
   'stock-trace-bills',
   'stock-trace-bills-more',
   'stock-trace-bills-unavailable',
+  'stock-trace-cost-with-vat',
   'stock-trace-no-bill',
   'stock-trace-none',
   'stock-trace-not-linked',
