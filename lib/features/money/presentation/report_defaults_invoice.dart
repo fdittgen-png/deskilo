@@ -24,6 +24,7 @@ ReportBands invoicePresetBands(AppLocalizations l10n, ReportPresetStyle style) {
 {% if due_date != "" %}> ${l10n.invoicePdfDueOn} {{ due_date }}
 {% endif %}{% if purchase_order != "" %}> ${l10n.invoicePdfPurchaseOrder} {{ purchase_order }}
 {% endif %}{% if buyer_reference != "" %}> ${l10n.invoicePdfBuyerReference} {{ buyer_reference }}
+{% endif %}{% if delivery_term != nil and delivery_term != "" %}> ${l10n.handoverTermLine('{{ delivery_term }}')}
 {% endif %}
 {% if replaces != "" %}> ${l10n.invoicePdfReplaces} {{ replaces }}{% endif %}
 :::''';
@@ -118,6 +119,7 @@ $mentions''',
 {% if client_vat_id != "" %}> ${l10n.legalIdentityVatId}: {{ client_vat_id }}{% endif %}
 
 > {{ issued }}
+{% if delivery_term != nil and delivery_term != "" %}> ${l10n.handoverTermLine('{{ delivery_term }}')}{% endif %}
 :::''',
         body:
             '''

@@ -132,6 +132,8 @@ do $s$ begin
     jsonb_build_object('invoice_id', pg_temp.id('inv', 'ST-2B'), 'amount_cents', 2000)));
   perform pg_temp.apply('Q', jsonb_build_array(jsonb_build_object('invoice_id', pg_temp.id('inv', 'ST-2C'), 'amount_cents', 3000)));
 end $s$;
+-- a part that waits has no moment of its entry yet: stated with the triggers on, so the history has it too
+update public.invoice_match_payments set booked_at = null where invoice_id = pg_temp.id('inv', 'ST-2C');
 -- C's match awaits approval; E is voided (test data only, triggers off).
 set local session_replication_role = replica;
 update public.invoice_matches set status = 'pending' where invoice_id = pg_temp.id('inv', 'ST-2C');

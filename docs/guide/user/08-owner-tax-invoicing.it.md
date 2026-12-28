@@ -1385,7 +1385,7 @@ Apre una fattura e vede a che punto è, cosa è successo e l'unica cosa da fare 
 4. Usi l'azione in basso: **Pagamento ricevuto**, condividere il sollecito con il suo livello, **Conferma il pagamento**, **Abbina il pagamento** o **Rimborsare**.
 5. Tocchi **Altro** per il PDF (**Vedi il PDF**, **Scarica il PDF**, **Condividi il PDF**), **Sospendi i solleciti**, **Abbina un pagamento** e le **Correzioni**: **Correggi con una fattura sostitutiva**, **Annulla questa fattura, emessa per errore**, **Stralcia il resto**.
 
-**Registrare un pagamento.** Il cliente paga al banco o il denaro è sul suo conto: tocchi **Pagamento ricevuto** sulla fattura. L'**Importo** è ciò che resta da pagare, il **Giorno** è oggi; li cambi se era diverso, ma il giorno non è mai dopo oggi. Scelga la **Modalità di pagamento**: **Contanti**, **Carta**, **Bonifico**, **Assegno** o un'altra; quella concordata sulla fattura, o l'ultima usata, è già scelta. Tocchi **Aggiungi una nota** se serve, poi **Salva**. La fattura di un ordine si paga allo stesso modo, sulla sua pagina.
+**Registrare un pagamento.** Il cliente paga al banco o il denaro è sul suo conto: tocchi **Pagamento ricevuto** sulla fattura. L'**Importo** è ciò che resta da pagare, il **Giorno** è oggi; li cambi se era diverso, ma il giorno non è mai dopo oggi. Il pagamento conta in quel giorno, anche nella dichiarazione IVA, finché il mese è aperto e la sua dichiarazione non è presentata; altrimenti conta da oggi. Non conta mai prima del giorno della fattura. Scelga la **Modalità di pagamento**: **Contanti**, **Carta**, **Bonifico**, **Assegno** o un'altra; quella concordata sulla fattura, o l'ultima usata, è già scelta. Tocchi **Aggiungi una nota** se serve, poi **Salva**. La fattura di un ordine si paga allo stesso modo, sulla sua pagina.
 
 **Una parte, o più del dovuto.** Prima di salvare, il modulo dice a che cosa porta l'importo: **La fattura è pagata**, quanto resta da pagare o quanto resta come credito del cliente. Dopo una parte, **Pagamento ricevuto** resta sulla pagina per il resto. Un credito paga un'altra fattura quando lei lo abbina.
 
@@ -1543,6 +1543,7 @@ Vuole tutto su un cliente: cosa deve, le sue fatture e un estratto conto da invi
 - Un estratto conto è in una sola valuta; se ce ne sono più, sceglie lei quale.
 - Se non c'è niente di aperto, non c'è un estratto conto a oggi da stampare.
 - In un estratto conto di un periodo, i saldi precedenti al primo giorno registrato sono ricostruiti dai dati di oggi, e l'estratto lo dice.
+- Un pagamento figura nel giorno in cui è arrivato il denaro. Perciò l'estratto di un giorno precedente, stampato di nuovo, può mostrare un pagamento registrato da allora.
 
 **Vedi anche:** [Abbinare un pagamento ricevuto](help:user.invoicing.payments)
 
@@ -1733,6 +1734,12 @@ Ciò che Lei vende alla cassa non è ancora in questi file. Prima che Lei scelga
 - Un file è bloccato finché non si risolvono i problemi nella fonte. Il messaggio indica che cosa manca e il suo pulsante apre la pagina in cui Lei lo inserisce. Se non c'è un pulsante, il messaggio dice perché, per esempio che la pagina è chiusa per Lei.
 - Alcuni formati ricordano che DesKilo non è un software certificato nel Suo Paese.
 - I documenti dell'archivio dell'esercizio sono stampati con il suo modello di fattura. Se il modello non si può leggere, nessun archivio viene salvato, e **Riprova** ricomincia.
+- **E-reporting Francia (B2C, internazionale, pagamenti)** si fa per un mese. Se ce n'è più di uno, lo scelga in **Mese del rapporto**: l'elenco mostra i mesi con una vendita o un pagamento da dichiarare, e l'ultimo è già scelto. DesKilo scrive il file e non invia nulla.
+  - I beni figurano nel mese della loro consegna e i servizi nel mese della loro fattura, anche quando una fattura contiene entrambi. Il denaro dei servizi figura nel mese in cui è arrivato: anche un mese con un solo pagamento ha quindi un rapporto.
+  - Se è arrivato denaro per una fattura con beni e servizi, il mese di quel denaro non ha ancora un rapporto: il messaggio indica la fattura.
+  - L'acconto di un privato figura tra i pagamenti del mese in cui è arrivato, e la vendita successiva indica solo il resto. L'acconto di un'impresa estera figura tra le vendite, nel giorno della sua fattura.
+  - Se ha scelto **Alla fattura (criterio ordinario)**, il rapporto non riporta denaro per i servizi, e un acconto conta nel giorno della sua fattura.
+  - Il rapporto di un mese precedente, rifatto, mostra ora anche servizi che prima mancavano. Lo confronti con il file che ha consegnato.
 
 **Vedi anche:** [Conto IVA](help:user.money.vat.account) · [Il registro fatture](help:user.invoicing.register)
 
@@ -1759,7 +1766,7 @@ Ciò che Lei vende alla cassa non è ancora verificato qui. Accanto al risultato
 - **Da chiarire** mostra ciò che qualcuno deve scegliere o chiedere, come un fornitore di pagamento le cui commissioni non hanno ancora una scelta. Non conta come differenza.
 - **Non registrato** accanto a **Inviato al commercialista** significa che i periodi contabili e i sistemi contabili sono disattivati. È un'impostazione, non un errore.
 - Il controllo nomina anche una fattura quando un periodo chiuso contiene un altro importo incassato rispetto ai pagamenti di quei giorni. Decide Lei: riapra il periodo con un motivo e lo esporti di nuovo, oppure faccia registrare la differenza dal Suo commercialista in un periodo aperto. Troppo nel periodo chiuso: clienti in dare, banca in avere. Troppo poco: il contrario.
-- Un pagamento che approva dopo la chiusura del suo mese è registrato il giorno dell'approvazione. Il suo testo nei libri nomina il giorno in cui è arrivato il denaro.
+- Un pagamento conta nel giorno in cui è arrivato il denaro, anche se lo registra o lo approva più tardi, finché quel mese è aperto e la sua dichiarazione IVA non è presentata. Altrimenti è registrato nel giorno in cui lo inserisce o lo approva, e il suo testo nei libri nomina il giorno in cui è arrivato il denaro.
 - Il controllo mostra soltanto. Non corregge nulla e non registra nulla.
 - Con più sedi, le registrazioni e le esportazioni riguardano solo la sede scelta. Le altre parti riguardano tutta l'attività.
 

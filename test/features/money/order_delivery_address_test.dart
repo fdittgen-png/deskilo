@@ -2,8 +2,7 @@
 //
 // How the goods of a quote and an order change hands and where they go, as a person meets it: the choice of the address is
 // there in 'delivered' only and offers the customer's own addresses, what is chosen is saved and copied, a confirmation
-// without an address is refused and says why, the page and the paper say the address, and a delivery to another country is
-// warned of. With goods deliveries switched off nothing of it is there.
+// without an address is refused and says why, the page and the paper say the address. With goods deliveries switched off nothing of it is there.
 import 'package:deskilo/core/codes/dk_code.dart';
 import 'package:deskilo/core/demo/data/demo_document_handover.dart';
 import 'package:deskilo/core/demo/data/fake_billing_customers.dart';
@@ -276,7 +275,6 @@ void main() {
     await _tap(tester, const ValueKey('order-save-draft'));
     final kept = (await space.orders.orderById(_ws, 'order-1')).draft!;
     expect((kept.header.handover.delivery?.addressId, kept.header.handover.delivery?.draft.street), ('a-shed', '9 quai Vieux'));
-    expect(kept.taxPlaceWarning, isFalse);
   });
 
   testWidgets('a new order says what it takes without a choice, a retail order the counter', (tester) async {
@@ -316,7 +314,7 @@ void main() {
     }
   });
 
-  testWidgets('the page says the address and warns of the other country; the copy outlives the customer’s change', (
+  testWidgets('the page says the address; the copy outlives the customer’s change', (
     tester,
   ) async {
     final space = _Space();
@@ -326,7 +324,6 @@ void main() {
     await _pump(tester, const CustomerOrderScreen(orderId: 'order-1'), space);
     expect(find.text(_en.handoverLine(_en.handoverModeDelivered)), findsOneWidget);
     expect(find.textContaining('Hafenweg 3'), findsOneWidget);
-    expect(find.byKey(const ValueKey('document-handover-tax-warning')), findsOneWidget);
   });
 
   testWidgets('without goods deliveries nothing of it is asked', (tester) async {
@@ -458,7 +455,6 @@ void main() {
       ),
     );
     final held = (await space.orders.orderById(_ws, first.orderId)).draft!;
-    expect(held.taxPlaceWarning, isFalse, reason: 'the only goods stay in the country, whatever the order says');
     expect(lineDestinations(held.header.handover, held.lines).values.single.draft.street, '9 quai Vieux');
     final wire = held.lines.single.toDatedWire()[DocumentHandover.addressFact];
     expect(wire, {'source': 'saved', 'address_id': 'a-shed', 'street': '9 quai Vieux'});

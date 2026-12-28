@@ -3,7 +3,7 @@
 // #4718 -- the quotes' pure rules, as the server keeps them: the wire shape `customer_quote_v1` answers (read back
 // through the real reader, so the Demo cannot drift from it), what a send needs, and when a decision is refused.
 import '../demo_document_dates.dart';
-import '../demo_document_handover.dart' show demoLineAddressesJson, demoTaxPlaceWarning;
+import '../demo_document_handover.dart' show demoLineAddressesJson;
 import '../demo_line_prices.dart' show demoLinePricesJson;
 import '../fake_customer_orders.dart' show DemoOrderOfQuote;
 import 'demo_frozen_line.dart' show demoFrozenVatTotals;
@@ -22,6 +22,7 @@ CustomerQuote demoQuoteView(
   required String currency,
   required DemoOrderOfQuote? order,
   Map<String, Object?>? deposit,
+  Map<String, Object?>? Function(DemoQuoteRevision revision)? abroad,
 }) {
   final current = q.current;
   final d = q.decision;
@@ -57,7 +58,7 @@ CustomerQuote demoQuoteView(
           'superseded': r.superseded,
           'payment_term_profile_id': r.termsProfileId,
           'header': r.header.toWire(),
-          'tax_place_warning': demoTaxPlaceWarning(r.header.toWire(), r.lines),
+          'goods_abroad': r.superseded ? null : abroad?.call(r),
           'missing': r.sent ? const <String>[] : demoLinesMissing(r.lines, variantsOpen: r.variantsOpen),
           'line_prices': demoLinePricesJson(r.lines),
           'line_addresses': demoLineAddressesJson(r.lines),

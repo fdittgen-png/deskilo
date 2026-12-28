@@ -26,6 +26,7 @@ import '../quotes/quote_text.dart';
 import '../standalone/line_facts.dart';
 import '../standalone/line_pricing.dart' show savedLinePriceFacts;
 import '../widgets/document_handover_lines.dart';
+import '../widgets/goods_abroad_notice.dart';
 import 'close_rest_sheet.dart';
 import 'order_contact_field.dart' show orderContactLine, shownOrderContact;
 import 'order_dates_parts.dart';
@@ -36,11 +37,15 @@ import 'order_text.dart';
 class OrderSummaryCard extends ConsumerWidget {
   const OrderSummaryCard({
     super.key,
+    required this.workspaceId,
     required this.order,
     required this.deliveriesOn,
     required this.mayAct,
     this.customer,
   });
+
+  /// The business whose document it is.
+  final String workspaceId;
 
   /// Whether goods leave on deliveries, so that the card says how much left.
   final bool deliveriesOn;
@@ -167,9 +172,12 @@ class OrderSummaryCard extends ConsumerWidget {
             DocumentHandoverLines(
               subjectId: order.subjectId,
               handover: shown.header.handover,
-              taxPlaceWarning: shown.taxPlaceWarning,
               lines: shown.lines,
               style: quiet,
+            ),
+            GoodsAbroadNotice(
+              document: (workspaceId: workspaceId, subjectId: order.subjectId, isOrder: true, id: order.id),
+              answer: shown.goodsAbroad,
             ),
           ],
           // #4623 SO2 -- the quote it was made from, one tap away

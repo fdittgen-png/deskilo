@@ -6,5 +6,5 @@ CREATE OR REPLACE FUNCTION public.document_address_place(p_address jsonb)
  IMMUTABLE
  SET search_path TO 'public'
 AS $function$
-  select coalesce(p_address - 'source' - 'address_id' - 'label', '{}'::jsonb);
+  select coalesce(p_address - 'source' - 'address_id' - 'label' - 'country_assumed', '{}'::jsonb);
 $function$

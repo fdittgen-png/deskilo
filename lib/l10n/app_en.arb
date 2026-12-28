@@ -33253,6 +33253,190 @@
   "@gobdProcedureVersionHeading": {
     "description": "Procedure documentation (#2375): heading"
   },
+  "goodsAbroadAddressGone": "The delivery address chosen is not one of this customer’s. Choose another one.",
+  "@goodsAbroadAddressGone": {
+    "description": "In the form of a quote or an order, when the address chosen belongs to another customer or is archived"
+  },
+  "goodsAbroadAfterSaving": "You are asked to confirm this after saving.",
+  "@goodsAbroadAfterSaving": {
+    "description": "In the form of a quote or an order, under the sentence that the home VAT has to be confirmed"
+  },
+  "goodsAbroadAskAddressCountry": "The delivery address has no country.",
+  "@goodsAbroadAskAddressCountry": {
+    "description": "The delivery address has no country"
+  },
+  "goodsAbroadAskCustomerCountry": "The customer has no country. It decides the VAT of the goods.",
+  "@goodsAbroadAskCustomerCountry": {
+    "description": "The customer has no country"
+  },
+  "goodsAbroadAskHomeVat": "The goods go from {from} to {to}. Somebody has to say that the home VAT is right.",
+  "@goodsAbroadAskHomeVat": {
+    "description": "Goods of a home customer cross a border",
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "goodsAbroadConfirming": "You confirm that the VAT of your own country is right for these goods, although they go from {from} to {to}. Your name and the day are kept.",
+  "@goodsAbroadConfirming": {
+    "description": "What the sheet confirms",
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "goodsAbroadCustomerAbroad": "The customer is in another country or is not taxed as one at home. DesKilo invoices goods only to customers at home for now.",
+  "@goodsAbroadCustomerAbroad": {
+    "description": "Why the goods cannot be invoiced"
+  },
+  "goodsAbroadFactCustomerCountry": "the customer’s country",
+  "@goodsAbroadFactCustomerCountry": {
+    "description": "A missing fact of a document with goods"
+  },
+  "goodsAbroadFactDeliveryCountry": "the country of the delivery address",
+  "@goodsAbroadFactDeliveryCountry": {
+    "description": "A missing fact of a goods line, after \"line 2: \""
+  },
+  "goodsAbroadFactHomeVat": "the goods go to or from another country, and nobody has confirmed the home VAT yet",
+  "@goodsAbroadFactHomeVat": {
+    "description": "A missing fact of a goods line, after \"line 2: \""
+  },
+  "goodsAbroadGiveCountry": "Add the country",
+  "@goodsAbroadGiveCountry": {
+    "description": "Button, and title of its sheet"
+  },
+  "goodsAbroadManagerAdds": "Somebody who may manage customers can add the country.",
+  "@goodsAbroadManagerAdds": {
+    "description": "No button: the reader may not change customers"
+  },
+  "goodsAbroadPersonAdds": "This person keeps their own details and adds the country in their profile.",
+  "@goodsAbroadPersonAdds": {
+    "description": "No button: the customer has an own profile"
+  },
+  "goodsAbroadProblemCountry": "Choose a country from the list.",
+  "@goodsAbroadProblemCountry": {
+    "description": "Refusal: not a country"
+  },
+  "goodsAbroadProblemKept": "What was confirmed is kept as it is. Confirm again if something else holds now.",
+  "@goodsAbroadProblemKept": {
+    "description": "Refusal: a record is never changed"
+  },
+  "goodsAbroadProblemOther": "Nothing was saved. Please try again.",
+  "@goodsAbroadProblemOther": {
+    "description": "Any other failure"
+  },
+  "goodsAbroadProblemReason": "Give a reason of 3 to 500 characters.",
+  "@goodsAbroadProblemReason": {
+    "description": "Refusal: the reason is too short or too long"
+  },
+  "goodsAbroadProblemRight": "You are not allowed to do this. Ask somebody who manages customers and invoices.",
+  "@goodsAbroadProblemRight": {
+    "description": "Refusal: a right is missing"
+  },
+  "goodsAbroadProblemSender": "Choose who sends the goods.",
+  "@goodsAbroadProblemSender": {
+    "description": "Refusal: no sender"
+  },
+  "goodsAbroadProblemWay": "The goods of this document no longer go that way. Close this and look at the document again.",
+  "@goodsAbroadProblemWay": {
+    "description": "Refusal: the document changed meanwhile"
+  },
+  "goodsAbroadReasonField": "Why the home VAT is right",
+  "@goodsAbroadReasonField": {
+    "description": "Field: why the home VAT is right"
+  },
+  "goodsAbroadSaid": "Home VAT from {from} to {to} confirmed by {name} on {day}. {sender}. {reason}",
+  "@goodsAbroadSaid": {
+    "description": "One line: who confirmed the home VAT; name may be a dash",
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      },
+      "day": {
+        "type": "String"
+      },
+      "sender": {
+        "type": "String"
+      },
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "goodsAbroadSayHomeVat": "Confirm the home VAT",
+  "@goodsAbroadSayHomeVat": {
+    "description": "Button, and title of its sheet"
+  },
+  "goodsAbroadSenderBusiness": "We send them ourselves",
+  "@goodsAbroadSenderBusiness": {
+    "description": "A sender"
+  },
+  "goodsAbroadSenderCarrierBusiness": "A carrier we ordered",
+  "@goodsAbroadSenderCarrierBusiness": {
+    "description": "A sender"
+  },
+  "goodsAbroadSenderCarrierCustomer": "A carrier the customer ordered",
+  "@goodsAbroadSenderCarrierCustomer": {
+    "description": "A sender"
+  },
+  "goodsAbroadSenderCustomer": "The customer takes them there",
+  "@goodsAbroadSenderCustomer": {
+    "description": "A sender"
+  },
+  "goodsAbroadSenderField": "Who sends the goods",
+  "@goodsAbroadSenderField": {
+    "description": "Field: who sends the goods"
+  },
+  "goodsAbroadSenderFromTerm": "From the delivery term {term}. Choose another sender if the goods go another way.",
+  "@goodsAbroadSenderFromTerm": {
+    "description": "In the sheet that confirms the home VAT, under who sends the goods: the choice was proposed from the delivery term.",
+    "placeholders": {
+      "term": {
+        "type": "String",
+        "description": "the code and the place, such as \"DAP Lyon\""
+      }
+    }
+  },
+  "goodsAbroadSenderTermOpen": "By the delivery term {term} the business sends the goods, itself or with a carrier it ordered. Choose which.",
+  "@goodsAbroadSenderTermOpen": {
+    "description": "In that sheet: the delivery term leaves two senders open, so none is proposed.",
+    "placeholders": {
+      "term": {
+        "type": "String",
+        "description": "the code and the place, such as \"DAP Lyon\""
+      }
+    }
+  },
+  "goodsAbroadTitleOk": "These goods can be invoiced",
+  "@goodsAbroadTitleOk": {
+    "description": "Heading of the notice: goods abroad, everything is said"
+  },
+  "goodsAbroadTitleOpen": "Something is missing before these goods can be invoiced",
+  "@goodsAbroadTitleOpen": {
+    "description": "Heading of the notice: a fact is missing"
+  },
+  "goodsAbroadTitleRefused": "These goods cannot be invoiced yet",
+  "@goodsAbroadTitleRefused": {
+    "description": "Heading of the notice: the customer is abroad"
+  },
+  "goodsAbroadUnread": "DesKilo could not check whether these goods can be invoiced.",
+  "@goodsAbroadUnread": {
+    "description": "In the form of a quote or an order, when the check of the goods failed; a Try again button stands beside it"
+  },
   "goodsDeliverAction": "Deliver",
   "@goodsDeliverAction": {
     "description": "#4561 the goods delivery of an invoice or a quote"
@@ -34929,9 +35113,83 @@
       }
     }
   },
-  "handoverTaxPlaceWarning": "The goods go to another country than the customer’s. The VAT stays the customer’s: check that it is right.",
-  "@handoverTaxPlaceWarning": {
-    "description": "A warning on the page: the delivery address is in another country than the customer."
+  "handoverTermCfr": "We pay the ship to the port; the customer bears the risk once the goods are on board.",
+  "@handoverTermCfr": {
+    "description": "Meaning of the delivery term CFR."
+  },
+  "handoverTermCif": "We pay the ship and the insurance to the port; the customer bears the risk once the goods are on board.",
+  "@handoverTermCif": {
+    "description": "Meaning of the delivery term CIF."
+  },
+  "handoverTermCip": "We pay the carriage and the insurance to the place; the customer bears the risk once the carrier has the goods.",
+  "@handoverTermCip": {
+    "description": "Meaning of the delivery term CIP."
+  },
+  "handoverTermCodeRefused": "This delivery term was not accepted. Choose another one, or None.",
+  "@handoverTermCodeRefused": {
+    "description": "Problem at the field of the delivery term: the server did not take the code."
+  },
+  "handoverTermCpt": "We pay the carriage to the place; the customer bears the risk once the carrier has the goods.",
+  "@handoverTermCpt": {
+    "description": "Meaning of the delivery term CPT."
+  },
+  "handoverTermDap": "We bring the goods to the place; the customer unloads them.",
+  "@handoverTermDap": {
+    "description": "Meaning of the delivery term DAP."
+  },
+  "handoverTermDdp": "We bring the goods to the place and pay the import duties; the customer unloads them.",
+  "@handoverTermDdp": {
+    "description": "Meaning of the delivery term DDP."
+  },
+  "handoverTermDpu": "We bring the goods to the place and unload them.",
+  "@handoverTermDpu": {
+    "description": "Meaning of the delivery term DPU."
+  },
+  "handoverTermExw": "The customer collects the goods at the place and carries them from there.",
+  "@handoverTermExw": {
+    "description": "Meaning of the delivery term EXW."
+  },
+  "handoverTermFas": "We bring the goods to the quay of the port, beside the ship the customer ordered.",
+  "@handoverTermFas": {
+    "description": "Meaning of the delivery term FAS."
+  },
+  "handoverTermFca": "We hand the goods at the place to the carrier the customer ordered.",
+  "@handoverTermFca": {
+    "description": "Meaning of the delivery term FCA."
+  },
+  "handoverTermField": "Delivery term",
+  "@handoverTermField": {
+    "description": "Field of a quote or an order: the delivery term, a code such as DAP with a place."
+  },
+  "handoverTermFob": "We load the goods in the port onto the ship the customer ordered.",
+  "@handoverTermFob": {
+    "description": "Meaning of the delivery term FOB."
+  },
+  "handoverTermHint": "Says who carries the goods how far. It is printed and decides no VAT.",
+  "@handoverTermHint": {
+    "description": "Under that field while no term is chosen."
+  },
+  "handoverTermLine": "Delivery term: {term}",
+  "@handoverTermLine": {
+    "description": "On the page and the printed quote, order and invoice: the delivery term.",
+    "placeholders": {
+      "term": {
+        "type": "String",
+        "description": "the code and the place, such as \"DAP Lyon\""
+      }
+    }
+  },
+  "handoverTermNone": "None",
+  "@handoverTermNone": {
+    "description": "Choice of that field: the document names no delivery term."
+  },
+  "handoverTermPlaceField": "Place of the delivery term",
+  "@handoverTermPlaceField": {
+    "description": "Field beside the chosen delivery term: the place it names, such as Lyon."
+  },
+  "handoverTermPlaceMissing": "Enter the place of the delivery term, for example Lyon, on one line of at most 80 characters.",
+  "@handoverTermPlaceMissing": {
+    "description": "Problem at the field of the place: it is empty, too long or not on one line."
   },
   "heldClassesNoEngagement": "No hours of {teacher}: this customer has no engagement that runs through your business. Ask the customer to add it.",
   "@heldClassesNoEngagement": {
@@ -66732,11 +66990,11 @@
   "@recordWentIntoOther": {
     "description": "the same where the name of the other record is not known"
   },
-  "recordedPaymentsColMatched": "Matched on",
+  "recordedPaymentsColMatched": "Counts from",
   "@recordedPaymentsColMatched": {
-    "description": "#3627 payments table column: the day the payment was matched to its invoice"
+    "description": "Payments table column: the day from which the payment counts on its invoice, which is the day the money came as long as that day is open"
   },
-  "recordedPaymentsEmpty": "No payments were matched to an invoice in this period.",
+  "recordedPaymentsEmpty": "No payment on an invoice counts in this period.",
   "@recordedPaymentsEmpty": {
     "description": "Empty state of the payments list"
   },
@@ -67459,7 +67717,7 @@
   "@refusalBankMatchBeyondLink": {
     "description": "#2380 Refusal DKB04: the match did more than link a payment."
   },
-  "refusalBankMatchClosedPeriod": "This payment is dated inside a closed period of the books, so its match cannot be undone. Nothing was changed.",
+  "refusalBankMatchClosedPeriod": "This payment is dated inside a closed period of the books, so its match cannot be undone. Nothing was changed. Reopen the period with a reason, undo the match, then close the period again.",
   "@refusalBankMatchClosedPeriod": {
     "description": "#2380 Refusal DKB06: the payment is dated inside a closed period."
   },
@@ -70320,6 +70578,10 @@
   "reportFieldMeaningDeclarationNote": "The declaration's caution to verify before filing",
   "@reportFieldMeaningDeclarationNote": {
     "description": "#2388 report guide: meaning of declaration_note"
+  },
+  "reportFieldMeaningDeliveryTerm": "The delivery term, code and place as entered, such as DAP Lyon",
+  "@reportFieldMeaningDeliveryTerm": {
+    "description": "report guide: meaning of delivery_term"
   },
   "reportFieldMeaningDepositInvoice": "True on an invoice that asks for a deposit",
   "@reportFieldMeaningDepositInvoice": {
@@ -73323,6 +73585,18 @@
         "type": "String"
       }
     }
+  },
+  "salesReportMonth": "Month of the report",
+  "@salesReportMonth": {
+    "description": "Label of the choice of the month the French sales report (e-reporting file) is made for"
+  },
+  "salesReportMonthHelp": "The months with a sale or a payment to report. The latest one is chosen.",
+  "@salesReportMonthHelp": {
+    "description": "Under the choice of the month of the French sales report: which months are offered, and that the latest one is preselected"
+  },
+  "salesReportMonthsReading": "Looking for the months to report…",
+  "@salesReportMonthsReading": {
+    "description": "Shown under the French sales report while the months with a sale or a payment are looked up"
   },
   "salesRevisionInDraft": "Revision {revision} in draft",
   "@salesRevisionInDraft": {

@@ -37,7 +37,7 @@ InvoiceLine dueLine(
       'supply': supply,
       'unit': {'code': 'piece', 'un_ece_code': 'C62', 'label': 'piece'},
       'unit_price': {'amount': gross < 0 ? '-1' : '1', 'currency': 'EUR', 'basis': 'gross', 'base_quantity': '1'},
-      'source_ref': ?(gross < 0 && deposit == null ? {'kind': 'invoice', 'id': 'i'} : null),
+      'source_ref': ?(gross < 0 && (deposit == null || deposit['role'] == 'asked') ? {'kind': 'invoice', 'id': 'i'} : null),
       'tax_facts': {'tax_point': ?day},
       'amounts': {
         'currency': 'EUR',

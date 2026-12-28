@@ -51,7 +51,7 @@ AS $function$
         when 'invoice' then
           coalesce(case when m.na < m.pa and i.total_cents > 0 then (
                      select max(coalesce(pl.occurred_on, (pl.created_at at time zone p_tz)::date))
-                       from public.invoice_members_match_payments_at(p_workspace_id, public.member_records(p_member_id), p_at + interval '1 microsecond') pt
+                       from public.invoice_members_counted_payments_at(p_workspace_id, public.member_records(p_member_id), p_at + interval '1 microsecond') pt
                        join public.ledger_entries pl on pl.id = pt.payment_ledger_id
                       where pt.invoice_id = m.id) end,
                    (i.issued_at at time zone p_tz)::date)

@@ -156,7 +156,7 @@ insert into public.invoices (id, workspace_id, member_id, issuer_member_id, numb
 values (pg_temp.u(404), pg_temp.u(101), pg_temp.u(202), pg_temp.u(201), 'F-4', 'Course', '[]', 3000, 'EUR', 'C', 'Second ES', 'O', 'sig');
 select pg_temp.pay(7520, 404, 1500), pg_temp.pay(7522, 404, 1500);
 select set_config('t.q' || x.n, x.id::text, false) from (
-  select r.id, row_number() over (order by p.matched_at desc, p.id desc) n from public.counter_receipts r
+  select r.id, row_number() over (order by coalesce(p.booked_at, p.matched_at) desc, p.id desc) n from public.counter_receipts r
     join public.invoice_match_payments p on p.payment_ledger_id = (r.frozen #>> '{settles,ledger_id}')::uuid
    where p.invoice_id = pg_temp.u(404)) x;
 select is(pg_temp.f(pg_temp.unpay(7524, pg_temp.v('q1')), 'reversed_minor'), '1500', 'one part of an invoice, under the limit, is taken back without a second person');

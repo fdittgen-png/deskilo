@@ -146,14 +146,15 @@ h(c) => c.from('t').upsert({'e': 1}, onConflict: 'k1, k2');''');
   test('every migration from $_appsLineFrom on says what it does to apps', () {
     final problems = <String>[];
     final earlier = <String, List<Map<String, bool>>>{};
+    final triggers = <String>{};
     for (final f in sqlFiles('supabase/migrations')) {
       final name = f.uri.pathSegments.last;
       final n = int.tryParse(name.split('_').first);
       final sql = f.readAsStringSync();
       if (n != null && n >= _appsLineFrom) {
-        problems.addAll(appsFindings(name, sql, earlier: earlier));
+        problems.addAll(appsFindings(name, sql, earlier: earlier, triggers: triggers));
       }
-      rememberFunctions(earlier, sql);
+      rememberFunctions(earlier, sql, triggers: triggers);
     }
     expect(
       problems,
@@ -169,11 +170,13 @@ h(c) => c.from('t').upsert({'e': 1}, onConflict: 'k1, k2');''');
     const head = '-- SPDX\n-- risk: additive\n';
     List<String> run(String line, String body, [String earlierSql = '']) {
       final earlier = <String, List<Map<String, bool>>>{};
-      rememberFunctions(earlier, earlierSql);
+      final triggers = <String>{};
+      rememberFunctions(earlier, earlierSql, triggers: triggers);
       return appsFindings(
         '0999_x.sql',
         '$head$line\n$body',
         earlier: earlier,
+        triggers: triggers,
       );
     }
 
@@ -219,6 +222,17 @@ h(c) => c.from('t').upsert({'e': 1}, onConflict: 'k1, k2');''');
       }
       expect(run('-- apps: breaks apps below 5', 'drop table t;'), hasLength(1),
           reason: 'breaks needs the floor');
+    });
+
+    test('additive may drop a trigger function, which no app can call, and no function that was ever anything else', () {
+      const body = 'language plpgsql as \$\$ begin return new; end \$\$;';
+      const trigger = 'create function public.fn_t()\nreturns trigger $body';
+      const dropped = 'drop function public.fn_t();';
+      expect(run('-- apps: additive', dropped, trigger), isEmpty);
+      expect(run('-- apps: additive', 'drop function public.fn_a(int);', trigger), hasLength(1));
+      const called = 'create function public.fn_t(p_x int) returns int as \$\$ select 1 \$\$ language sql;';
+      expect(run('-- apps: additive', dropped, '$trigger\n$called'), hasLength(1));
+      expect(run('-- apps: additive', dropped, '$called\n$trigger'), hasLength(1));
     });
 
     test('additive that drops a parameter or adds one without default fails', () {

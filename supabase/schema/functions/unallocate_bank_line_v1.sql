@@ -53,7 +53,7 @@ begin
       join public.invoice_match_payments p on p.payment_ledger_id = c.ledger_id
       left join public.events e on e.id = p.event_id
      where p.invoice_id = p_invoice_id and p.workspace_id = v_ws
-     order by p.matched_at desc, p.id desc
+     order by coalesce(p.booked_at, p.matched_at) desc, p.id desc
   loop
     -- A part the customer's own declaration made belongs to that payment: the line is detached from it instead.
     if v_part.payload ? 'claim_source' then

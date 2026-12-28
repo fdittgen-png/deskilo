@@ -25,8 +25,8 @@ import '../accounting_export_refusals.dart';
 /// there is one. Someone under audit is looking for one specific thing
 /// and should not have to read past three alternatives to find it.
 ///
-/// [tillSales] says which sales at the till are in no file of the list, and beside the French sales report, which covers a
-/// month of its own, which ones of that month.
+/// [tillSales] says which sales at the till are in no file of the list, and under the French sales report, which covers a
+/// month of its own, the choice of that month with the sales it leaves out.
 ///
 /// #2379 — [notices] are what the country's duty needs said before any
 /// file is chosen (Denmark: a registered system, not a file).
@@ -86,7 +86,7 @@ Future<AccountingFormat?> showAccountingExportSheet(
               for (final format in formats)
                 AccountingFormatTile(
                   format: format,
-                  note: format.kind == ExportKind.frEReporting ? tillSales?.salesReport : null,
+                  below: format.kind == ExportKind.frEReporting ? tillSales?.salesReport : null,
                   refusal: refusals[format.id],
                   onFix: onFix,
                   onChosen: () => Navigator.of(context).pop(format),
@@ -108,7 +108,7 @@ class AccountingFormatTile extends StatelessWidget {
     required this.onChosen,
     this.refusal,
     this.onFix,
-    this.note,
+    this.below,
   });
 
   final AccountingFormat format;
@@ -117,8 +117,8 @@ class AccountingFormatTile extends StatelessWidget {
   final VoidCallback onChosen;
   final FormatRefusal? refusal;
 
-  /// What this file alone leaves out, under its name.
-  final Widget? note;
+  /// What this file alone asks and leaves out, under its row: a field stands outside the row, which makes the file when tapped.
+  final Widget? below;
 
   /// Opens the page that fixes [refusal].
   final ValueChanged<ExportFix>? onFix;
@@ -142,7 +142,7 @@ class AccountingFormatTile extends StatelessWidget {
     final scheme = Theme.of(context).colorScheme;
     return Padding(
       padding: const EdgeInsets.only(bottom: AppSpacing.sm),
-      child: ListTile(
+      child: _withBelow(ListTile(
         key: ValueKey('accounting-export-${format.id}'),
         contentPadding: EdgeInsets.zero,
         leading: Icon(_icon),
@@ -152,7 +152,6 @@ class AccountingFormatTile extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           children: [
             ..._refused(l10n, scheme.error),
-            ?note,
             Text(_claimText(l10n), style: Theme.of(context).textTheme.bodySmall),
             // The certification note is NOT folded into the claim line.
             // "This is Portugal's own format" and "this software is not
@@ -193,9 +192,22 @@ class AccountingFormatTile extends StatelessWidget {
         ),
         enabled: refusal == null,
         onTap: refusal == null ? onChosen : null,
-      ),
+      )),
     );
   }
+
+  /// [row] with [below] under it, in line with the words of the row.
+  Widget _withBelow(Widget row) => switch (below) {
+    null => row,
+    final below => Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        row,
+        Padding(padding: const EdgeInsetsDirectional.only(start: AppSpacing.xl), child: below),
+      ],
+    ),
+  };
 
   /// #4418 -- by the writer family the format declares, never by its id.
   IconData get _icon => switch (format.kind) {

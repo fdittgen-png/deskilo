@@ -10,7 +10,7 @@
 // read through demoOrderView, the shape the server answers.
 import 'package:meta/meta.dart';
 
-import 'demo_document_handover.dart' show demoLineAddressesJson, demoTaxPlaceWarning;
+import 'demo_document_handover.dart' show demoLineAddressesJson;
 import 'demo_line_prices.dart' show demoLinePricesJson;
 import 'demo_order_delivery.dart';
 import 'demo_orders_domain.dart';
@@ -39,6 +39,9 @@ class DemoOrderRow {
 
   /// What kind of order it is; a sales order until a save names another.
   DemoOrderKind kind = const DemoOrderKind();
+
+  /// What is said of the goods of a revision, as the orders of the space know it; null while nothing is asked about them.
+  Map<String, Object?>? Function(DemoOrderRevision revision)? abroadOf;
 
   /// What the deposit that stands on its quote says, read anew at each view; null without one.
   Map<String, Object?>? deposit;
@@ -321,7 +324,7 @@ CustomerOrder demoOrderView(
         'superseded': r.superseded,
         'payment_term_profile_id': r.termsProfileId,
         'header': r.header,
-        'tax_place_warning': demoTaxPlaceWarning(r.header, r.lines),
+        'goods_abroad': r.superseded ? null : o.abroadOf?.call(r),
         'line_origins': r.origins,
         'line_dates': demoLineDates(o, r),
         'line_prices': demoLinePricesJson(r.lines),

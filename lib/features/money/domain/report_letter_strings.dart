@@ -33,6 +33,7 @@ class LetterStrings {
     this.creditNote = 'Credit note',
     this.depositInvoice = 'Deposit invoice',
     this.finalInvoice = 'Final invoice',
+    this.deliveryTerm = 'Delivery term:',
     this.replaces = 'Replaces',
     this.net = 'Net',
     this.vat = 'VAT',
@@ -82,5 +83,7 @@ class LetterStrings {
       // #5209 — the label of the invoice's own payment reference
       paymentReference,
       // the label of the customer's own member number
-      memberNumber;
+      memberNumber,
+      // the label of the delivery term of a quote, an order and their invoice
+      deliveryTerm;
 }

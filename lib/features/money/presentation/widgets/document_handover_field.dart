@@ -2,7 +2,7 @@
 //
 // How the goods of a quote or an order being edited change hands and, when they are delivered, which of the customer's
 // addresses they go to. An address is chosen, never typed here: the customer's record keeps the addresses, and the server
-// copies the one chosen into the document.
+// copies the one chosen into the document. Where goods are collected or delivered, the delivery term is chosen here too.
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -15,9 +15,10 @@ import '../../domain/document_handover.dart';
 import '../../domain/sales_policy_setting.dart';
 import '../screens/money_view_data.dart';
 import 'customer_address_menu.dart';
+import 'delivery_term_field.dart';
 import 'document_handover_lines.dart';
 
-/// The two choices of a document's handover; nothing while the business delivers no goods.
+/// The choices of a document's handover; nothing while the business delivers no goods.
 class DocumentHandoverField extends ConsumerWidget {
   const DocumentHandoverField({
     super.key,
@@ -27,6 +28,7 @@ class DocumentHandoverField extends ConsumerWidget {
     required this.isNew,
     required this.onChanged,
     this.retail = false,
+    this.termRefused,
   });
 
   final String workspaceId;
@@ -41,8 +43,14 @@ class DocumentHandoverField extends ConsumerWidget {
   /// A retail order, whose goods are handed over at the counter when it says nothing.
   final bool retail;
 
+  /// The part of the delivery term that stopped the last save; null for none.
+  final String? termRefused;
+
   /// Takes the document's handover as changed; null locks the choices.
   final ValueChanged<DocumentHandover>? onChanged;
+
+  /// Whether goods that change hands by [mode] leave the business: the customer collects them, or they are delivered.
+  static bool _travels(DeliveryMode? mode) => mode == DeliveryMode.pickup || mode == DeliveryMode.delivered;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -85,6 +93,12 @@ class DocumentHandoverField extends ConsumerWidget {
               // recorder-key-exempt: hands the callback on; the menu inside carries its key
               onChanged: change == null ? null : (address) => change(handover.withAddress(address?.addressId)),
             ),
+          ],
+          // goods taken over at the counter or where they stand travel no way; a term kept from before can still be taken away
+          if (handover.term != null || _travels(mode ?? (isNew ? first : null))) ...[
+            const FormGap(),
+            // recorder-key-exempt: hands the callback on; the fields inside carry their keys
+            DeliveryTermField(handover: handover, refused: termRefused, onChanged: change),
           ],
         ],
       ),

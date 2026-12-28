@@ -8,6 +8,7 @@ import '../demo_document_charges.dart';
 import '../demo_document_handover.dart' show DemoDocumentHandover, demoHandoverSent;
 import '../fake_customer_orders.dart' show DemoOrderOfQuote;
 import '../money/demo_standalone_invoice_commands.dart';
+import '../money/standalone/demo_goods_abroad.dart';
 import 'demo_frozen_line.dart';
 import 'demo_quote_records.dart';
 import 'demo_quote_rules.dart';
@@ -51,6 +52,28 @@ class DemoQuoteBook {
 
   /// How the goods of the space's documents change hands; unset (the widget tests), a header is kept as it is sent.
   DemoDocumentHandover? handover;
+
+  /// What is said of goods that cross a border; unset (the widget tests), nothing is asked about them.
+  DemoGoodsAbroad? abroad;
+
+  /// The revision [rev] of [q] as the answer about its goods reads it.
+  static DemoGoodsRevision goodsOf(DemoQuote q, DemoQuoteRevision rev) =>
+      (subjectId: q.subjectId, header: rev.header.toWire(), lines: rev.lines, quoteId: q.id, orderId: null);
+
+  /// The quote [id] of any space as the answer reads it: its last revision, or with [inForce] the one an invoice is made from.
+  DemoGoodsRevision? goodsById(String id, {required bool inForce}) {
+    for (final quotes in _byWorkspace.values) {
+      final q = quotes.byId(id);
+      if (q == null) continue;
+      final accepted = q.decision?.revision;
+      final rev = !inForce
+          ? q.revisions.lastOrNull
+          : q.revisions.where((r) => r.sent && r.revision == accepted).lastOrNull ??
+                q.revisions.where((r) => r.sent).lastOrNull;
+      return rev == null ? null : goodsOf(q, rev);
+    }
+    return null;
+  }
 
   /// The delivery charges of the space's documents; unset (the widget tests), a charge is kept as it is sent.
   DemoDocumentCharges? charges;
@@ -192,5 +215,6 @@ class DemoQuoteBook {
     currency: currency,
     order: orderOf(workspaceId, q.id),
     deposit: depositOf(q.id),
+    abroad: (r) => abroad?.answer(workspaceId, goodsOf(q, r)),
   );
 }

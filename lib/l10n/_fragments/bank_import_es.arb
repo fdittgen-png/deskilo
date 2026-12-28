@@ -111,7 +111,7 @@
   "@refusalBankMatchSeveralPayments": {
     "description": "#2380 (0657, 0660) Refusal DKB05: the payments of the invoice cannot be restated without guessing."
   },
-  "refusalBankMatchClosedPeriod": "Este pago tiene fecha dentro de un periodo contable cerrado, por lo que su conciliación no se puede deshacer. No se cambió nada.",
+  "refusalBankMatchClosedPeriod": "Este pago tiene fecha dentro de un periodo contable cerrado, por lo que su conciliación no se puede deshacer. No se cambió nada. Reabra el periodo con un motivo, deshaga la conciliación y vuelva a cerrar el periodo.",
   "@refusalBankMatchClosedPeriod": {
     "description": "#2380 Refusal DKB06: the payment is dated inside a closed period."
   },

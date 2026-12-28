@@ -56,9 +56,9 @@ begin
                 order by r.created_datetime, r.amount_cents desc, r.id limit 1)
   returning payment_ledger_id into v_next;
   -- The line names the latest invoice its first payment pays, for an app that reads one.
-  select p.invoice_id, e.actor_member_id, p.matched_at into v_invoice, v_by, v_at
+  select p.invoice_id, e.actor_member_id, coalesce(p.booked_at, p.matched_at) into v_invoice, v_by, v_at
     from public.invoice_match_payments p left join public.events e on e.id = p.event_id
-   where p.payment_ledger_id = v_next order by p.matched_at desc, p.id desc limit 1;
+   where p.payment_ledger_id = v_next order by coalesce(p.booked_at, p.matched_at) desc, p.id desc limit 1;
   update public.bank_statement_lines
      set payment_ledger_id = v_next, invoice_id = v_invoice, matched_by_member_id = v_by, matched_at = v_at
    where id = p_line_id;

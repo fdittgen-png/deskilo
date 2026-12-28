@@ -57,6 +57,8 @@ begin
             || case when v_rev.header ? 'delivery_mode'
                     then jsonb_build_object('delivery_mode', v_rev.header -> 'delivery_mode')
                     else public.document_handover_defaults(p_workspace_id, 'sales') end
+            || case when v_rev.header ? 'delivery_term'
+                    then jsonb_build_object('delivery_term', v_rev.header -> 'delivery_term') else '{}'::jsonb end
             || case when v_rev.header ? 'addresses'
                     then jsonb_build_object('addresses', v_rev.header -> 'addresses') else '{}'::jsonb end
             -- a charge the quote does without does not come back with the first save of its order

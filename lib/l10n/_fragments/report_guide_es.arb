@@ -185,6 +185,10 @@
   "@reportFieldMeaningVatTotal": {
     "description": "#966 report guide: meaning of vat_total"
   },
+  "reportFieldMeaningDeliveryTerm": "La condición de entrega, código y lugar tal como se introdujeron, por ejemplo DAP Lyon",
+  "@reportFieldMeaningDeliveryTerm": {
+    "description": "report guide: meaning of delivery_term"
+  },
   "reportFieldMeaningFinalInvoice": "Verdadero en una factura que descuenta una factura de anticipo",
   "@reportFieldMeaningFinalInvoice": {
     "description": "report guide: meaning of final_invoice"

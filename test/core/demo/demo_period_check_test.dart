@@ -81,6 +81,24 @@ void main() {
     expect(eur.owed.closingCents, greaterThan(0));
   });
 
+  test('a payment of a sent month that is entered today is not in its file', () async {
+    late String invoice;
+    final month = await _check(
+      now,
+      months: 2,
+      arrange: (money) {
+        final paid = money.invoiceMatchesStore.values.firstWhere(
+          (m) => !m.pending && m.matchedAt.year == 2026 && m.matchedAt.month == 4 && money.ledger.any((e) => e.id == m.paymentLedgerId),
+        );
+        invoice = paid.invoiceId;
+        final at = money.ledger.indexWhere((e) => e.id == paid.paymentLedgerId);
+        money.ledger[at] = money.ledger[at].copyWith(createdAt: now);
+      },
+    );
+    final exports = month.section(PeriodCheckPart.exports);
+    expect(exports.differences.map((d) => (d.documentId, d.reason)), [(invoice, PeriodCheckReason.changedAfterExport)]);
+  });
+
   test(
     'last month holds the late credit note, which nobody has sent',
     () async {

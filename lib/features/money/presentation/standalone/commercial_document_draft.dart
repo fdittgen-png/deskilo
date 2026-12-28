@@ -25,6 +25,9 @@ class CommercialDocumentDraft {
   /// The customer the document is made out to.
   String? subject;
 
+  /// The part of the delivery term that stopped the last save, by the server's name for it; null for none.
+  String? termRefused;
+
   /// Tells the lines that the document goes to [customer]: another one than before is asked anew who owes the VAT of a
   /// building abroad.
   void customerChosen(String? customer) {

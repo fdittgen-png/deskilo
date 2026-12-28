@@ -28,9 +28,16 @@ import 'order_discount_field.dart';
 import 'partial_delivery_field.dart';
 
 /// What a header field may need beside the header: the business, the customer
-/// chosen (null before one is), the order being edited (null for a new one) and
-/// whether the order's kind is fixed (it is from the first confirmation on).
-typedef OrderHeaderScope = ({String workspaceId, String? subjectId, String? orderId, bool typeFixed});
+/// chosen (null before one is), the order being edited (null for a new one),
+/// whether the order's kind is fixed (it is from the first confirmation on) and
+/// the part of the delivery term that stopped the last save (null for none).
+typedef OrderHeaderScope = ({
+  String workspaceId,
+  String? subjectId,
+  String? orderId,
+  bool typeFixed,
+  String? termRefused,
+});
 
 /// One field of the order's header store, as the editor draws it. A field reads
 /// its key from the header and hands back the header with its new value.
@@ -257,6 +264,7 @@ class _OrderHandoverField implements _OrderHeaderField {
           handover: header.handover,
           isNew: scope.orderId == null,
           retail: header.type == OrderType.retail,
+          termRefused: scope.termRefused,
           onChanged: locked ? null : (handover) => onChanged(header.withHandover(handover)),
         );
 }
