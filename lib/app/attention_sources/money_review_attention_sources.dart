@@ -8,6 +8,8 @@
 // shows as waiting. Built here, where the features are composed, so neither
 // money nor the workspace imports the other for it.
 
+import 'package:deskilo_invoice_model/deskilo_invoice_model.dart' show InvoiceLineGoodsFreeOfVat;
+
 import '../../core/navigation/routes.dart';
 import '../../features/money/domain/bank/bank_records.dart' show BankStatementsToDo;
 import '../../features/money/domain/einvoice_inbox.dart';
@@ -17,6 +19,7 @@ import '../../features/money/providers/bank_statement_providers.dart'
 import '../../features/money/providers/einvoice_arrival_providers.dart';
 import '../../features/money/providers/einvoice_inbox_providers.dart';
 import '../../features/money/providers/goods_proof_providers.dart';
+import '../../features/money/providers/money_providers.dart' show invoicesProvider;
 import '../../features/money/providers/purchase_approval_provider.dart';
 import '../../features/money/providers/settlement_review_providers.dart';
 import '../../features/money/providers/vat_declaration_providers.dart';
@@ -255,9 +258,15 @@ final _goodsProofsAttention = figuredAttentionSource(
   id: 'goodsProofs',
   features: const [WorkspaceFeature.invoicing],
   permissions: const {WorkspacePermission.issueInvoices},
-  reads: [goodsProofsMissingProvider],
-  single: (ref, workspaceId) async =>
-      WaitingFigure(count: (await ref.watch(goodsProofsMissingProvider(workspaceId).future)).length),
+  reads: [invoicesProvider, goodsProofsMissingProvider],
+  // Where the server gives no figure, the list is asked for only when an invoice read anyway holds such goods: a business
+  // without them makes no request more.
+  single: (ref, workspaceId) async {
+    final invoices = await ref.watch(invoicesProvider.future);
+    final free = invoices.any((i) => i.lines.any((l) => l.goodsFreeOfVat != null));
+    if (!free || !ref.mounted) return WaitingFigure.none;
+    return WaitingFigure(count: (await ref.watch(goodsProofsMissingProvider(workspaceId).future)).length);
+  },
   lines: (_) => (figure) => _one(
     figure.count,
     kind: AttentionKind.money,

@@ -101,7 +101,7 @@ Future<bool> showGoodsProofSheet(BuildContext context, InvoiceKey invoice, List<
           const FormGap.small(),
           if (kind == GoodsProofKind.otherAccepted)
             Text(l10n.goodsProofOther, key: const ValueKey('goods-proof-other'))
-          else if (chosen.kind != 'export' && !(kind?.fromCustomer ?? false))
+          else if (!chosen.isExport && !(kind?.fromCustomer ?? false))
             Text(l10n.goodsProofTwo, key: const ValueKey('goods-proof-two')),
           const FormGap(),
         ],

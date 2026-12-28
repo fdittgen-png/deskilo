@@ -125,6 +125,16 @@ Map<String, Object?> _rows(int n) {
           'created_at': '2026-12-0${10 - i}T08:00:00Z',
         },
     ],
+    // the list is asked for only where an invoice holds such goods
+    'invoices': [if (n > 0) {
+        'id': 'free-0', 'workspace_id': 'ws-1', 'member_id': 'c-1', 'issuer_member_id': 'm-1', 'number': 'F-0', 'issued_at': '2026-01-20T09:00:00Z',
+        'period': '2026-01', 'title': 'Goods', 'total_cents': 3000, 'currency': 'EUR', 'member_name': 'Hafen GmbH', 'member_address': '',
+        'workspace_name': 'Atelier', 'workspace_address': '', 'issuer_name': 'Ada', 'signature': '',
+        'lines': [
+          {'label': 'Mugs', 'amount_cents': 3000, 'commercial': {'schema_version': 1, 'version': 1, 'supply': 'goods', 'line_id': 'l-1', 'tax_facts': {
+            'free_of_vat': {'kind': 'union', 'from': 'FR', 'to': 'DE', 'sender': 'business', 'delivered_on': '2026-01-20'}}}},
+        ],
+      }],
     'goods_proofs_missing_v1': each(n, (i) => {
       'invoice_id': 'free-$i', 'number': 'F-$i', 'customer': 'Hafen GmbH', 'day': '2026-02-10', 'due': true,
     }),

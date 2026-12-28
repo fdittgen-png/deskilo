@@ -124,6 +124,9 @@ class GoodsProofWay {
   /// What lacks; null stands for a gap this version does not know.
   final List<GoodsProofGap?> missing;
 
+  /// Whether the goods left the Union.
+  bool get isExport => kind == 'export';
+
   /// Whether something lacks that this version has no word for.
   bool get unknownGap => missing.contains(null);
 }
