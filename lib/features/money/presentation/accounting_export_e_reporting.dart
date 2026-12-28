@@ -25,7 +25,9 @@ extension EReportingAccountingExports on AccountingExportRun {
         final events = await ref.read(frReportEventsReaderProvider)(workspace.id);
         if (!context.mounted) return;
         if (events == null) return AppSnack.error(context, l10n.accountingSourceRefused);
-        final month = salesReportMonth(reportMonth ?? events.months.firstOrNull, invoices);
+        // a month that has lost its last entry since it was chosen gives way to the latest, as on the page
+        final chosen = events.months.contains(reportMonth) ? reportMonth : events.months.firstOrNull;
+        final month = salesReportMonth(chosen, invoices);
         final report = frEReportOf(events, start: month.from, end: month.to, currency: workspace.currencyCode);
         // #4163 -- a report that cannot sort a document is not written.
         if (!report.isComplete) {
