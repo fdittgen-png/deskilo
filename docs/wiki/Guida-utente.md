@@ -1726,6 +1726,9 @@ Vuole tutte le sue conversazioni in un unico elenco, a qualunque attività o ser
 - Solo le persone di una conversazione possono aprirla; i proprietari e gli amministratori di un'attività non possono leggerla. I messaggi non sono cifrati end-to-end: chi gestisce il server su cui vive una conversazione può tecnicamente accedervi. Veda [I suoi dati, i suoi diritti](#i-suoi-dati-i-suoi-diritti).
 - Un messaggio che ha scritto mostra una spunta quando è consegnato e una doppia spunta colorata una volta letto. Una conversazione archiviata conserva la sua cronologia. Una silenziata resta muta ma viene comunque conteggiata.
 - Dallo spazio di lavoro, **Apri i miei messaggi** (in Avvisi) porta qui.
+- In una conversazione a due, **Continua su WhatsApp** apre WhatsApp con il numero dell'altra persona, se le permette di vederlo. Prima legge e cambia il testo. DesKilo non sa che cosa vi scrive.
+- Tornando in DesKilo può annotare di aver continuato lì, o scrivere ciò che è stato concordato. Senza la sua risposta non viene scritto nulla.
+- Se non vede alcun numero, può chiederlo una volta alla settimana e condividere insieme il suo solo con quella persona. **Il Suo numero è condiviso**, nella conversazione, permette di ritirarlo.
 
 **Vedi anche:** [Scrivere a un membro](#scrivere-a-un-membro) · [Avviare una conversazione o un gruppo](#avviare-una-conversazione-o-un-gruppo)
 
@@ -2111,7 +2114,7 @@ Vuole che i colleghi possano raggiungerla su WhatsApp, oppure smettere di condiv
 
 - Indica **Non condiviso** finché non lo imposta.
 - Chi vede il numero si decide sotto **Chi può vedere i miei recapiti?** in [Chi mi vede](#scegliere-chi-mi-vede).
-- La riga compare solo quando il suo spazio di lavoro usa WhatsApp.
+- Può anche condividere il numero con una sola persona, dalla conversazione con lei, qualunque sia quella scelta. **Condiviso con … persone** in [Chi mi vede](#scegliere-chi-mi-vede) le elenca, ognuna con **Ritira**.
 
 **Vedi anche:** [Chi mi vede](#scegliere-chi-mi-vede)
 
@@ -7448,6 +7451,7 @@ Vuole un file con la piantina e le impostazioni, da conservare come copia di sic
 
 - Contiene le impostazioni e la piantina. Non contiene mai membri, prenotazioni o dati finanziari, né il codice d'invito o le credenziali di pagamento.
 - Con **Configurazione nel file dello spazio** attiva, il file contiene anche tariffe, aliquote IVA, regole, ruoli, le sue unità, le sue attività, i servizi e i carnet, e le sale dei corsi. Un insegnante, un cliente, un carnet venduto e un contatore non viaggiano mai, e un prezzo mantiene la sua valuta: uno spazio che conta in un'altra indica i propri.
+- Viaggiano anche le liste che Lei prepara: gruppi e varianti di articoli, categorie di spesa, gruppi di clienti, condizioni di pagamento, addebiti, pass per ospiti e i prezzi dei posti. I codici degli articoli, le ricette, i report e tutto ciò che riguarda la cassa restano, come un prezzo concordato con un insegnante.
 - Il file viene salvato sul suo dispositivo.
 
 **Vedi anche:** [Importare lo spazio (XML)](#importare-lo-spazio-xml)
@@ -7468,7 +7472,7 @@ Vuole applicare a uno spazio un file esportato.
 **Da sapere**
 
 - Sostituisce la piantina attuale e sovrascrive le impostazioni. Non si può annullare.
-- Ciò che questo spazio ha con lo stesso nome resta com'è, come ciò che è stato modificato qui. Dopo, **Non applicato** nomina ogni riga che non è arrivata e perché, con **Configura** accanto a ciò che si completa qui. Un modello applicato a uno spazio risponde allo stesso modo e cita sotto **Ancora da fare qui** i corsi a cui manca ancora un insegnante.
+- Ciò che questo spazio ha con lo stesso nome resta com'è, come ciò che è stato modificato qui. L'anteprima nomina ogni riga che non arriva e perché, e dopo **Non applicato** le nomina di nuovo, con **Configura** accanto a ciò che si completa qui. Un modello applicato a uno spazio risponde allo stesso modo e cita sotto **Ancora da fare qui** i corsi a cui manca ancora un insegnante.
 - Quando uno spazio ha già delle prenotazioni, viene applicata solo la configurazione. La piantina viene mantenuta, e l'app lo dice.
 - Un file illeggibile, o che non proviene da DesKilo, viene rifiutato con un messaggio chiaro.
 - Quando il file contiene una configurazione e **Configurazione nel file dello spazio** è disattivata in questo spazio, l'app chiede prima: **Attiva e applica** la applica, **Importa senza la configurazione** importa il resto, e l'anteprima indica allora «Configurazione: non applicata.» Solo chi può modificare la configurazione si vede proporre di attivarla.
@@ -10505,6 +10509,7 @@ Ha messo a punto la configurazione su un lato e vuole che l'altro la riceva.
 **Da sapere**
 
 - Una distribuzione va sempre nel lato su cui si trova. Nulla può essere spinto per errore sull'altro lato.
+- L'anteprima nomina ogni riga che non arriva, con il motivo; dopo la distribuzione si legge di nuovo la stessa cosa.
 - Ogni distribuzione finisce nel **Giornale**. **Torna indietro** sull'ultima ripristina ciò che il lato conteneva prima.
 - Le piantine vengono unite: ciò che c'è solo su questo lato viene conservato, perché un posto può avere una prenotazione. I tag dei badge non viaggiano mai.
 - Membri, prenotazioni, fatture, pagamenti, eventi e credenziali non viaggiano mai.

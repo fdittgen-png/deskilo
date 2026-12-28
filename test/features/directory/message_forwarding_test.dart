@@ -187,6 +187,7 @@ void main() {
           actorName: 'Bob',
           detail: const {'target_label': ''},
         ),
+        MessageEvent(event: 'whatsapp_asked', at: DateTime.utc(2026, 7, 15, 12), actorName: 'Zoe'),
         MessageEvent(
           event: 'forwarded_from',
           at: DateTime.utc(2026, 7, 15, 7),
@@ -201,6 +202,7 @@ void main() {
     expect(find.byKey(const ValueKey('message-history-sheet')), findsOneWidget);
     expect(find.text('Sent by Ana'), findsOneWidget);
     expect(find.text('Read by Me'), findsOneWidget);
+    expect(find.text('Zoe asked for a WhatsApp number'), findsOneWidget);
     expect(
       find.text('Forwarded by Florian to Inquiry · Chauffage Sud'),
       findsOneWidget,

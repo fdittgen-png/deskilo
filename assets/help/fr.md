@@ -1654,6 +1654,9 @@ Vous voulez toutes vos conversations dans une seule liste, quelle que soit l'ent
 - Seules les personnes d'une conversation peuvent l'ouvrir ; les propriétaires et les administrateurs d'une entreprise ne peuvent pas la lire. Les messages ne sont pas chiffrés de bout en bout : la personne qui fait tourner le serveur où vit une conversation peut techniquement y accéder. Voir [Vos données, vos droits](help:user.privacy.consent).
 - Un message que vous avez écrit affiche une coche lorsqu'il est remis et une double coche en couleur une fois lu. Une conversation archivée garde son historique. Une conversation en sourdine reste silencieuse mais est toujours comptée.
 - Depuis l'espace, **Ouvrir ma messagerie** (dans Alertes) mène ici.
+- Dans une conversation à deux, **Continuer sur WhatsApp** ouvre WhatsApp avec le numéro de l'autre personne, si elle vous le laisse voir. Vous lisez et modifiez le texte avant. DesKilo ne sait pas ce que vous y écrivez.
+- De retour dans DesKilo, vous pouvez noter que vous avez continué là-bas, ou écrire ce qui a été convenu. Sans votre réponse, rien n'est écrit.
+- Si vous ne voyez pas de numéro, vous pouvez le demander une fois par semaine et partager en même temps le vôtre avec cette seule personne. **Votre numéro est partagé**, dans la conversation, permet de le reprendre.
 
 **Voir aussi:** [Écrire à un membre](help:user.collaborate.contact) · [Démarrer une conversation ou un groupe](help:user.collaborate.messages-new)
 
@@ -2023,7 +2026,7 @@ Vous voulez que vos collègues puissent vous joindre sur WhatsApp, ou cesser de 
 
 - La ligne indique **Non partagé** tant que vous ne l'avez pas renseigné.
 - Qui voit le numéro se règle sous **Qui peut voir mes coordonnées ?** dans [Qui me voit](help:user.privacy.audiences).
-- La ligne n'apparaît que si votre espace utilise WhatsApp.
+- Vous pouvez aussi partager le numéro avec une seule personne, depuis votre conversation avec elle, quel que soit ce choix. **Partagé avec … personnes** dans [Qui me voit](help:user.privacy.audiences) les énumère, chacune avec **Reprendre**.
 
 **Voir aussi:** [Qui me voit](help:user.privacy.audiences)
 
@@ -7110,6 +7113,7 @@ Vous voulez un fichier contenant le plan et les réglages, pour le garder en sau
 
 - Il contient les réglages et le plan. Il ne contient jamais de membres, de réservations ni de données financières, ni le code d'invitation ou les identifiants de paiement.
 - Avec **Configuration dans le fichier de l'espace** activée, le fichier contient aussi les tarifs, les taux de TVA, les règles, les rôles, vos propres unités, vos activités, services et carnets, et les salles des cours. Un professeur, un client, un carnet vendu et un compteur ne voyagent jamais, et un prix garde sa devise : un espace qui compte dans une autre indique les siens.
+- Les listes que vous préparez voyagent aussi : groupes et variantes d'articles, catégories de dépenses, groupes de clients, conditions de paiement, frais, pass invités et prix des places. Les codes d'articles, les recettes, les rapports et tout ce qui touche à la caisse restent, comme un prix convenu avec un professeur.
 - Le fichier est enregistré sur votre appareil.
 
 **Voir aussi:** [Importer l'espace (XML)](help:user.workspace.export.space-import)
@@ -7129,7 +7133,7 @@ Vous voulez appliquer un fichier exporté à un espace.
 **Bon à savoir**
 
 - Cela remplace le plan actuel et écrase les réglages. Impossible de revenir en arrière.
-- Ce que cet espace a sous le même nom reste tel quel, comme ce qui a été modifié ici. Ensuite, **Non appliqué** nomme chaque ligne qui n'est pas arrivée et pourquoi, avec **Configurer** à côté de ce que vous complétez ici. Un modèle appliqué à un espace répond de la même façon et cite sous **Encore à faire ici** les cours qui attendent encore un professeur.
+- Ce que cet espace a sous le même nom reste tel quel, comme ce qui a été modifié ici. L'aperçu nomme chaque ligne qui n'arrive pas et pourquoi, et ensuite **Non appliqué** les nomme de nouveau, avec **Configurer** à côté de ce que vous complétez ici. Un modèle appliqué à un espace répond de la même façon et cite sous **Encore à faire ici** les cours qui attendent encore un professeur.
 - Dès qu'un espace a des réservations, seule la configuration est appliquée. Le plan est conservé, et l'application le dit.
 - Un fichier illisible, ou qui ne vient pas de DesKilo, est refusé avec un message clair.
 - Quand le fichier contient une configuration et que **Configuration dans le fichier de l'espace** est désactivée dans cet espace, l'application demande d'abord : **Activer et appliquer** l'applique, **Importer sans la configuration** importe le reste, et l'aperçu indique alors « Configuration : non appliquée. » Seule une personne qui peut modifier la configuration se voit proposer de l'activer.
@@ -9978,6 +9982,7 @@ Vous avez stabilisé la configuration d'un côté et vous voulez que l'autre l'a
 **Bon à savoir**
 
 - Un déploiement va toujours dans le côté où vous vous trouvez. Rien ne peut être poussé par erreur sur l'autre côté.
+- L'aperçu nomme chaque ligne qui n'arrive pas, avec la raison ; après le déploiement, vous lisez la même chose.
 - Chaque déploiement est consigné dans le **Journal**. **Revenir en arrière** sur le dernier remet ce que le côté contenait avant.
 - Les plans sont fusionnés : ce que seul ce côté possède est conservé, car une place peut porter une réservation. Les étiquettes de badge ne voyagent jamais.
 - Les membres, les réservations, les factures, les paiements, les événements et les identifiants ne voyagent jamais.

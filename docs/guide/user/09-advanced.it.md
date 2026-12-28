@@ -123,6 +123,7 @@ Ha messo a punto la configurazione su un lato e vuole che l'altro la riceva.
 **Da sapere**
 
 - Una distribuzione va sempre nel lato su cui si trova. Nulla può essere spinto per errore sull'altro lato.
+- L'anteprima nomina ogni riga che non arriva, con il motivo; dopo la distribuzione si legge di nuovo la stessa cosa.
 - Ogni distribuzione finisce nel **Giornale**. **Torna indietro** sull'ultima ripristina ciò che il lato conteneva prima.
 - Le piantine vengono unite: ciò che c'è solo su questo lato viene conservato, perché un posto può avere una prenotazione. I tag dei badge non viaggiano mai.
 - Membri, prenotazioni, fatture, pagamenti, eventi e credenziali non viaggiano mai.

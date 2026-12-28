@@ -223,10 +223,6 @@
 
       "lib/features/kiosk/presentation/screens/kiosk_screen.dart": 1,
 
-      "lib/features/members/presentation/member_profile_link.dart": 1,
-
-      "lib/features/members/presentation/screens/directory_screen.dart": 1,
-
       "lib/features/members/presentation/screens/managed_profile_screen.dart": 1,
 
       "lib/features/members/presentation/screens/member_page.dart": 1,
@@ -234,8 +230,6 @@
       "lib/features/members/presentation/widgets/managed_access_editor.dart": 1,
 
       "lib/features/members/presentation/widgets/member_admin_tiles.dart": 1,
-
-      "lib/features/members/presentation/widgets/member_page_context.dart": 1,
 
       "lib/features/money/presentation/accounting_export_accountant.dart": 1,
 

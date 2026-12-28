@@ -9,27 +9,13 @@ import '../../../../core/ui/kit/page_bar.dart';
 import '../../../../core/ui/kit/search_field.dart';
 import '../../../../core/ui/kit/sectioned_page.dart';
 import '../../../../core/ui/loading_view.dart';
-import '../../../../l10n/app_localizations.dart';
 import '../../application/template_compare.dart';
+import '../../domain/configuration_path.dart';
 import '../../domain/template_capabilities.dart';
-import '../../domain/template_inspection.dart';
-import '../../domain/workspace_feature.dart';
 import '../../domain/workspace_template.dart';
-import '../feature_names.dart';
+import '../configuration_path_words.dart';
 import '../template_words.dart';
 import 'template_compare_screen.dart';
-
-/// The section a concrete path belongs to: `workspace.feature_flags`,
-/// `workspace.booking_rules`, `tables.plans`, `floor_plan`, ...
-String _templateDetailSection(String path) {
-  final table = RegExp(r'^tables\.([a-z_]+)').firstMatch(path);
-  if (table != null) return 'tables.${table.group(1)}';
-  final parts = path.split('.');
-  if (parts.first == _workspaceRoot && parts.length > 1) {
-    return 'workspace.${parts[1].split('[').first}';
-  }
-  return parts.first.split('[').first;
-}
 
 /// #1660 — what a template holds, read-only: every setting the server's
 /// inspection found, grouped by section, each with its value or its state
@@ -47,20 +33,6 @@ class TemplateDetailScreen extends ConsumerStatefulWidget {
 
 class _TemplateDetailScreenState extends ConsumerState<TemplateDetailScreen> {
   String _filter = '';
-
-  String _label(AppLocalizations l10n, TemplateFieldRecord f) {
-    const flag = 'workspace.feature_flags.';
-    if (f.path.startsWith(flag)) {
-      final key = f.path.substring(flag.length);
-      final feature = WorkspaceFeature.values
-          .where((w) => w.dbKey == key)
-          .firstOrNull;
-      if (feature != null) return featureName(l10n, feature);
-    }
-    return f.path
-        .substring(_templateDetailSection(f.path).length)
-        .replaceFirst(RegExp(r'^\.'), '');
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -84,9 +56,11 @@ class _TemplateDetailScreenState extends ConsumerState<TemplateDetailScreen> {
         ),
         data: (t) {
           final needle = _filter.trim().toLowerCase();
-          final rows = <String, List<(String, String, String)>>{};
+          final rows = <String, List<(String, ConfigurationPathWords, String)>>{};
+          final titles = <String, String>{};
           for (final f in t.fields) {
-            final label = _label(l10n, f);
+            final path = ConfigurationPath.of(f.path);
+            final words = configurationPathWords(l10n, path);
             final value = comparisonCellText(
               l10n,
               ComparisonCell(
@@ -95,15 +69,14 @@ class _TemplateDetailScreenState extends ConsumerState<TemplateDetailScreen> {
                 absent: f.absent,
               ),
             );
-            final hay = '$label ${f.path} $value'.toLowerCase();
+            // by its words, and by the technical name for who knows it
+            final hay = '${words.part} ${words.row} ${words.field} ${f.path} $value'.toLowerCase();
             if (needle.isNotEmpty && !hay.contains(needle)) continue;
-            (rows[_templateDetailSection(f.path)] ??= []).add((
-              f.path,
-              label,
-              value,
-            ));
+            final section = path.wording ? 'lexicon' : path.part.wire;
+            titles[section] = words.part;
+            (rows[section] ??= []).add((f.path, words, value));
           }
-          final sections = rows.keys.toList()..sort();
+          final sections = rows.keys.toList()..sort((a, b) => titles[a]!.compareTo(titles[b]!));
           // #4795 -- each part of the template a section, its name beside its values at the desk.
           return KeyedSubtree(
             key: const ValueKey('template-detail'),
@@ -128,13 +101,14 @@ class _TemplateDetailScreenState extends ConsumerState<TemplateDetailScreen> {
               for (final section in sections)
                 PageSection(
                   id: section,
-                  title: section,
+                  title: titles[section]!,
                   children: [
-                    for (final (path, label, value) in rows[section]!)
+                    for (final (path, words, value) in rows[section]!)
                       ListTile(
                         key: ValueKey('template-detail-row-$path'),
                         dense: true,
-                        title: Text(label),
+                        title: Text(words.field),
+                        subtitle: words.row.isEmpty ? null : Text(words.row),
                         trailing: Text(value),
                       ),
                   ],
@@ -147,6 +121,3 @@ class _TemplateDetailScreenState extends ConsumerState<TemplateDetailScreen> {
     );
   }
 }
-
-/// The root of a template path that names a workspace field.
-const _workspaceRoot = 'workspace';

@@ -1654,6 +1654,9 @@ Sie möchten alle Ihre Unterhaltungen in einer Liste, gleich zu welchem Betrieb 
 - Nur die Personen einer Unterhaltung können sie öffnen; Inhaber und Administratoren eines Betriebs können sie nicht lesen. Nachrichten sind nicht Ende-zu-Ende-verschlüsselt: Wer den Server betreibt, auf dem eine Unterhaltung liegt, kann technisch darauf zugreifen. Siehe [Ihre Daten, Ihre Rechte](help:user.privacy.consent).
 - Eine Nachricht, die Sie geschrieben haben, zeigt einen Haken, wenn sie zugestellt ist, und einen farbigen Doppelhaken, sobald sie gelesen wurde. Eine archivierte Unterhaltung behält ihren Verlauf. Eine stummgeschaltete bleibt still, wird aber weiter mitgezählt.
 - Aus dem Workspace führt **Meine Nachrichten öffnen** (in den Hinweisen) hierher.
+- In einem Gespräch zu zweit öffnet **In WhatsApp weiter** WhatsApp mit der Nummer der anderen Person, wenn Sie sie sehen dürfen. Den Text lesen und ändern Sie vorher. DesKilo erfährt nicht, was Sie dort schreiben.
+- Zurück in DesKilo können Sie vermerken, dass es dort weiterging, oder aufschreiben, was vereinbart wurde. Ohne Ihre Antwort wird nichts eingetragen.
+- Sehen Sie keine Nummer, können Sie einmal in der Woche danach fragen und dabei Ihre eigene mit dieser einen Person teilen. **Ihre Nummer ist geteilt** im Gespräch nimmt das zurück.
 
 **Siehe auch:** [Einem Mitglied schreiben](help:user.collaborate.contact) · [Eine Unterhaltung oder eine Gruppe beginnen](help:user.collaborate.messages-new)
 
@@ -2023,7 +2026,7 @@ Sie möchten, dass Kolleginnen und Kollegen Sie auf WhatsApp erreichen, oder die
 
 - Es steht auf **Nicht geteilt**, bis Sie es festlegen.
 - Wer die Nummer sieht, legen Sie unter **Wer kann meine Kontaktdaten sehen?** in [Wer mich sieht](help:user.privacy.audiences) fest.
-- Die Zeile erscheint nur, wenn Ihr Workspace WhatsApp nutzt.
+- Sie können die Nummer auch mit einer einzelnen Person teilen, aus dem Gespräch mit ihr und unabhängig von dieser Wahl. **Mit … Personen geteilt** in [Wer mich sieht](help:user.privacy.audiences) nennt sie, jede mit **Zurücknehmen**.
 
 **Siehe auch:** [Wer mich sieht](help:user.privacy.audiences)
 
@@ -7110,6 +7113,7 @@ Sie möchten eine Datei mit Etagenplan und Einstellungen, als Sicherung, zur Wie
 
 - Sie enthält Einstellungen und den Etagenplan. Nie enthält sie Mitglieder, Buchungen oder Geldangaben, auch nicht den Einladungscode oder Zahlungszugangsdaten.
 - Ist **Konfiguration in der Raumdatei** an, enthält die Datei auch Tarife, Umsatzsteuersätze, Regeln, Rollen, Ihre eigenen Einheiten, Ihre Aktivitäten, Leistungen und Mehrfachkarten und die Kursräume. Eine Lehrkraft, ein Kunde, eine verkaufte Karte und ein Zähler reisen nie mit, und ein Preis behält seine Währung: Ein Raum, der in einer anderen rechnet, gibt eigene an.
+- Auch die Listen, die Sie anlegen, reisen mit: Artikelgruppen und Varianten, Ausgabenkategorien, Kundengruppen, Zahlungsbedingungen, Zuschläge, Gästepässe und die Preise der Plätze. Artikelcodes, Rezepturen, Berichte und alles von der Kasse bleiben, ebenso ein Preis, der mit einer Lehrkraft vereinbart ist.
 - Die Datei wird auf Ihrem Gerät gespeichert.
 
 **Siehe auch:** [Den Space importieren (XML)](help:user.workspace.export.space-import)
@@ -7129,7 +7133,7 @@ Sie möchten eine exportierte Datei auf einen Space anwenden.
 **Gut zu wissen**
 
 - Sie ersetzt den aktuellen Etagenplan und überschreibt die Einstellungen. Das lässt sich nicht rückgängig machen.
-- Was dieser Raum unter demselben Namen hat, bleibt, wie es ist, ebenso was hier geändert wurde. Danach nennt **Nicht übernommen** jede Zeile, die nicht angekommen ist, und den Grund, mit **Einrichten** neben dem, was Sie hier ergänzen. Eine Vorlage, die auf einen Raum angewendet wird, antwortet genauso und nennt unter **Hier noch zu tun** die Kurse, denen noch eine Lehrkraft fehlt.
+- Was dieser Raum unter demselben Namen hat, bleibt, wie es ist, ebenso was hier geändert wurde. Die Vorschau nennt jede Zeile, die nicht ankommt, und den Grund, und danach nennt **Nicht übernommen** sie noch einmal, mit **Einrichten** neben dem, was Sie hier ergänzen. Eine Vorlage, die auf einen Raum angewendet wird, antwortet genauso und nennt unter **Hier noch zu tun** die Kurse, denen noch eine Lehrkraft fehlt.
 - Sobald ein Space Buchungen hat, wird nur die Konfiguration angewendet. Der Etagenplan bleibt erhalten, und die App sagt es.
 - Eine Datei, die nicht lesbar oder nicht von DesKilo ist, wird mit einer klaren Meldung abgelehnt.
 - Enthält die Datei eine Konfiguration und ist **Konfiguration in der Raumdatei** in diesem Space ausgeschaltet, fragt die App zuerst: **Aktivieren und übernehmen** wendet sie an, **Ohne Konfiguration importieren** importiert den Rest, und die Vorschau zeigt dann „Konfiguration: nicht übernommen.“ Nur wer die Konfiguration ändern darf, bekommt das Einschalten angeboten.
@@ -9978,6 +9982,7 @@ Sie haben die Konfiguration auf einer Seite festgelegt und möchten, dass die an
 **Gut zu wissen**
 
 - Eine Ausrollung geht immer in die Seite, auf der Sie stehen. Nichts kann versehentlich auf die andere Seite geschoben werden.
+- Die Vorschau nennt jede Zeile, die nicht ankommt, mit dem Grund; nach der Ausrollung lesen Sie dasselbe noch einmal.
 - Jede Ausrollung landet im **Journal**. **Zurückrollen** bei der letzten stellt wieder her, was die Seite vorher hatte.
 - Raumpläne werden zusammengeführt: Was nur diese Seite hat, bleibt erhalten, weil ein Platz eine Buchung tragen kann. Badge-Tags reisen nie mit.
 - Mitglieder, Buchungen, Rechnungen, Zahlungen, Ereignisse und Zugangsdaten reisen nie mit.

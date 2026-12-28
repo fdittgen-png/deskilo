@@ -123,6 +123,7 @@ Sie haben die Konfiguration auf einer Seite festgelegt und möchten, dass die an
 **Gut zu wissen**
 
 - Eine Ausrollung geht immer in die Seite, auf der Sie stehen. Nichts kann versehentlich auf die andere Seite geschoben werden.
+- Die Vorschau nennt jede Zeile, die nicht ankommt, mit dem Grund; nach der Ausrollung lesen Sie dasselbe noch einmal.
 - Jede Ausrollung landet im **Journal**. **Zurückrollen** bei der letzten stellt wieder her, was die Seite vorher hatte.
 - Raumpläne werden zusammengeführt: Was nur diese Seite hat, bleibt erhalten, weil ein Platz eine Buchung tragen kann. Badge-Tags reisen nie mit.
 - Mitglieder, Buchungen, Rechnungen, Zahlungen, Ereignisse und Zugangsdaten reisen nie mit.

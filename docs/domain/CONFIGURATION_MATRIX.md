@@ -67,7 +67,7 @@ configuration.
 | invitation_template, invitation_templates | `workspaces.*` | B | yes | replace | — | — |
 | lexicon | `workspaces.lexicon` jsonb | B | yes | **merge** — keyed on (locale, key) (0223) | #1277 | `26_workspace_lexicon` |
 | branding | `workspaces.branding` jsonb | B | yes | **merge** — keyed on `seed_color` / `office_palette` / `seat_palette` (0246); colours only, the emblem is a storage file | #1289 | `50_workspace_branding` |
-| whatsapp_group | `workspaces.whatsapp_group` | A | no — identity (with a space's own twins) | replace | #1360 | `18_configuration_merge` |
+| whatsapp_group | `workspace_whatsapp_groups`; `workspaces.whatsapp_group` holds the link of the group marked for older apps | A | never, also not between a space's own twins: a link leads into a group of this one space | keep | #5695 | `18_configuration_merge`, `1466_whatsapp_groups` |
 | role_permissions | `workspaces.role_permissions` jsonb | B | yes | replace | #1287 | `roles_screen_test` |
 | subscription_vat_rate_id | `workspaces.subscription_vat_rate_id` | B | yes — by natural key | replace | — | — |
 | accessory_supplements_since | `workspaces.accessory_supplements_since` | A | no — a date in this space's history | replace | — | — |
@@ -89,10 +89,10 @@ actually moves.
 
 | key | kind | tables / workspace keys | class | note |
 |---|---|---|---|---|
-| identity | configuration | address, street, postal_code, city, default_locale, paper, vat_regime, vat_id, legal_id, tax_exemption_reason, vat_account, invoice_legal, whatsapp_group | A | legal identity travels between a space's OWN twins, not between spaces. `whatsapp_group` joined it in #1360 — it names one space the same way an address does |
+| identity | configuration | address, street, postal_code, city, default_locale, paper, vat_regime, vat_id, legal_id, tax_exemption_reason, vat_account, invoice_legal, whatsapp_group | A | legal identity travels between a space's OWN twins, not between spaces. `whatsapp_group` is named here since #1360 and is neither exported nor imported (#5695) |
 | vat | master_data | vat_rates, subscription_vat_rate | B | |
 | tariffs | master_data | fee_bands, plans, subscription_levels, billing_rules | B | |
-| services | master_data | services | B | |
+| services | master_data | services, item_units | B | |
 | packages | master_data | packages | B | |
 | credit_products | master_data | credit_products | B | the carnets the space SELLS — name, half-days, price, optional expiry, VAT rate — group `pricing_credits`, `keyed_update` by name (0262). Never `member_credits` or `member_credit_uses`: what somebody bought is a charge on their account and a fact about a person, and a mirror import deactivates a product it does not name rather than deleting it, because the sales point at it (#1271) |
 | accessories | master_data | accessories | B | |
@@ -102,10 +102,20 @@ actually moves.
 | business_kinds | configuration | business_kind, business_more_kinds | B | a business that says what it is keeps it |
 | setup_answers | configuration | workspace_setup_journeys | B | arrive as earlier answers to look at; a business that answered for itself keeps its own; never who answered or when |
 | business_settings | configuration | business_settings | B | choices and numbers; no text, no amount |
-| units | master_data | workspace_units | B | the business's own units |
+| units | master_data | workspace_units, unit_conversions | B | the business's own units and its own factors between two |
 | class_rooms | master_data | session_rooms | B | without the place on the plan |
 | activities | master_data | service_categories | B | requires class_rooms; without who teaches |
 | passes | master_data | session_entitlement_products | B | requires vat, activities, services; never a sold pass |
+| item_groups | master_data | item_groups | B | requires vat, units |
+| item_variants | master_data | item_dimensions, item_dimension_values, item_variants | B | requires vat, services |
+| expense_categories | master_data | expense_categories | B |  |
+| customer_groups | master_data | customer_groups | B |  |
+| payment_terms | master_data | payment_term_profiles | B |  |
+| charge_codes | master_data | charge_codes | B | requires vat |
+| guest_passes | master_data | guest_pass_offers | B | requires vat |
+| session_settings | master_data | session_settings | B |  |
+| price_rules | master_data | price_rule_lines, price_rule_fallbacks | B | requires vat, passes, class_rooms, floor_plan |
+| space_rental | master_data | space_rental_fees | B | requires vat, floor_plan |
 | validation_rules | configuration | validation_policies | B | |
 | roles | configuration | role_permissions | B | the matrix of the four roles the product decided |
 | workspace_roles | configuration | workspace_roles | B | the roles the space invented for itself — key, names per locale, permissions, order — group `roles_access`, `keyed_update` on the role's own key (0251). Never `workspace_role_members`: a grant names a member, members do not travel, and a role that arrives holds NOBODY until an owner assigns it (#1505) |
@@ -142,14 +152,25 @@ the row. The designs of the documents are no table: they are one key of `workspa
 | number_sequences | number_sequences | set up by the business |
 | packages | packages | set up by the business |
 | session_entitlement_products | passes | set up by the business |
-| services | services | set up by the business |
+| charge_codes | charge_codes | set up by the business; without its amount in another currency it is switched off |
+| customer_groups | customer_groups | set up by the business; who belongs to one stays |
+| expense_categories | expense_categories | set up by the business; the tax rates only within the country |
+| guest_pass_offers | guest_passes | set up by the business; the passes that were sold stay |
+| item_groups | item_groups | set up by the business; the place in the store, the deposit, the label and what a till shows of it stay |
+| item_dimension_values, item_dimensions, item_variant_values, item_variants | item_variants | set up by the business; where a variant stands stays |
+| payment_term_profiles | payment_terms | set up by the business |
+| price_rule_fallbacks, price_rule_lines | price_rules | set up by the business; a price agreed for one teacher stays, and a place is named by its path in the plan |
+| session_settings | session_settings | set up by the business |
+| space_rental_fees | space_rental | set up by the business |
+| item_units, services | services | set up by the business; a factor counts pieces of the unit the goods are kept in |
 | workspace_setup_journeys | setup_answers | set up by the business |
 | sites | sites | set up by the business |
 | fee_bands | tariffs | set up by the business |
-| workspace_units | units | set up by the business |
+| unit_conversions, workspace_units | units | set up by the business |
 | validation_policies | validation_rules | set up by the business |
 | vat_rates | vat | set up by the business |
 | workspace_roles | workspace_roles | set up by the business |
+| workspace_whatsapp_group_marks, workspace_whatsapp_group_roles, workspace_whatsapp_groups, workspace_whatsapp_links_replaced | stays | an invitation leads into a WhatsApp group of this one business, and what a person says of it is their own |
 | account_field_audience_spaces, billing_access_grants, billing_parties, billing_party_link_codes, billing_party_link_decisions, billing_party_links, conversations, invitations, managed_identities, member_absences, member_badges, member_credit_uses, member_credits, member_notes, member_period_terms, member_term_changes, members, people_told_apart, quota_extensions, record_joinings, resource_favorites, resource_ratings, retired_invite_codes, workspace_application_messages, workspace_applications, workspace_favorites, workspace_ratings, workspace_role_members | stays | people, their accounts, their terms and their messages |
 | customer_addresses, customer_contacts, customer_item_codes, lease_places, lease_settlements, lease_terms, party_link_decisions, party_links, premises_leases, supplier_bank_revisions, supplier_contact_roles, supplier_contacts, supplier_item_mappings, supplier_review_candidates, suppliers | stays | customers, suppliers and what was agreed with one of them |
 | client_record_assignments, client_record_consents, client_record_disposals, client_record_exports, client_record_holds, client_record_note_revisions, client_record_reads, client_records, data_access_log, platform_access_log, privacy_data_stores, realtime_deletions, retention_holds, rights_requests, workspace_field_retention_holds | stays | records about a person, who read them, and the holds and requests about them |
@@ -171,8 +192,11 @@ the row. The designs of the documents are no table: they are one key of `workspa
 | plans | stays | retired: tariffs are fee bands, and no configuration brings a plan |
 | session_room_kinds | stays | made again here by the rooms and services that arrive: each names its kind |
 | counter_cash_reasons, till_categories, till_layouts | stays | not yet: comes with the arrangement of the till; a layout names tills and items by id |
-| item_codes, item_composition_parts, item_compositions, item_dimension_values, item_dimensions, item_groups, item_units, item_variant_values, item_variants, unit_conversions | stays | not yet: groups, variants, codes and units of an item; codes and factors belong to the items of this business |
-| bi_cost_allocation_rules, bi_views, charge_codes, customer_groups, expense_categories, guest_pass_offers, payment_term_profiles, price_rule_fallbacks, price_rule_lines, retention_policies, room_rental_audience, room_rental_fees, session_settings, space_rental_fees | stays | not yet: a list, a price or a rule the business sets up itself |
+| item_codes | stays | the codes printed on the goods of this business |
+| item_composition_parts, item_compositions | stays | what goods are made of here, with the day it holds from; a revision is never written again |
+| bi_cost_allocation_rules, bi_views | stays | written by a person, and may name purchases, people and places by id |
+| retention_policies | stays | the law of the country and what this business decided about its records |
+| room_rental_audience, room_rental_fees | stays | part of a room this business hires from one supplier, for the days of that hire |
 
 ## Field-level dispositions (#1655)
 

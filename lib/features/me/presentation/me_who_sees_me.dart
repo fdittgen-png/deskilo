@@ -21,6 +21,7 @@ import 'me_public_card.dart';
 import 'public_profile_tile.dart';
 import 'visibility_editing.dart';
 import 'visibility_flow.dart';
+import 'whatsapp_shares_tile.dart';
 
 class MeWhoSeesMe extends ConsumerWidget {
   const MeWhoSeesMe({super.key, this.card = true, this.toKnown});
@@ -99,6 +100,7 @@ class MeWhoSeesMe extends ConsumerWidget {
             )
         else
           const LoadingView(),
+        const WhatsappSharesTile(),
         // #2211 -- the one switch that shows anything to people who are not signed in.
         const PublicProfileTile(),
         if (home != null && home.isNotEmpty) VisibilityHomeTile(home: home),

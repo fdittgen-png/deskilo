@@ -312,6 +312,7 @@ class DemoFixture implements DemoSpaceParts {
         ),
         today,
       )..liveInboxRows = (() => workspaces.inboxRowsAsSeenByMe('ws-1', demoSpaceName, workspaces.memberNames)) // #4839
+        ..business = workspaces.wordsForWhatsapp
         ..requireSpaceMessages = demoFeatureGate(workspaces, WorkspaceFeature.memberNotifications),
       biViews: demoBiViews(),
       files: FakeWorkspaceFiles(),

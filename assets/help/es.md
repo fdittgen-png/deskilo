@@ -1654,6 +1654,9 @@ Usted quiere todas sus conversaciones en una sola lista, sea cual sea el negocio
 - Solo las personas de una conversación pueden abrirla; los propietarios y administradores de un negocio no pueden leerla. Los mensajes no están cifrados de extremo a extremo: quien gestiona el servidor donde vive una conversación puede acceder a ella técnicamente. Vea [Sus datos, sus derechos](help:user.privacy.consent).
 - Un mensaje que ha escrito muestra una marca cuando se entrega y una doble marca de color cuando se lee. Una conversación archivada conserva su historial. Una silenciada permanece callada, pero se sigue contando.
 - Desde el espacio, **Abrir mi mensajería** (en Avisos) conduce hasta aquí.
+- En una conversación de dos, **Seguir en WhatsApp** abre WhatsApp con el número de la otra persona, si le deja verlo. Antes usted lee y cambia el texto. DesKilo no sabe lo que escribe allí.
+- De vuelta en DesKilo puede anotar que siguió allí o escribir lo que se acordó. Sin su respuesta no se escribe nada.
+- Si no ve ningún número, puede pedirlo una vez por semana y compartir a la vez el suyo solo con esa persona. **Su número está compartido**, en la conversación, permite retirarlo.
 
 **Véase también:** [Escribir a un miembro](help:user.collaborate.contact) · [Iniciar una conversación o un grupo](help:user.collaborate.messages-new)
 
@@ -2023,7 +2026,7 @@ Usted quiere que sus compañeros puedan localizarle por WhatsApp, o dejar de com
 
 - Dice **No compartido** hasta que lo fije.
 - Quién ve el número se decide en **¿Quién puede ver mis datos de contacto?**, dentro de [Quién me ve](help:user.privacy.audiences).
-- La fila solo aparece cuando su espacio usa WhatsApp.
+- También puede compartir el número con una sola persona, desde su conversación con ella, sea cual sea esa elección. **Compartido con … personas** en [Quién me ve](help:user.privacy.audiences) las enumera, cada una con **Retirar**.
 
 **Véase también:** [Quién me ve](help:user.privacy.audiences)
 
@@ -7110,6 +7113,7 @@ Usted quiere un archivo con el plano y los ajustes, para guardarlo como copia de
 
 - Contiene los ajustes y el plano. Nunca incluye miembros, reservas ni datos de dinero, ni el código de invitación ni las credenciales de pago.
 - Con **Configuración en el archivo del espacio** activada, el archivo incluye también tarifas, tipos de IVA, reglas, roles, sus propias unidades, sus actividades, servicios y bonos, y las salas de clases. Un profesor, un cliente, un bono vendido y un contador no viajan nunca, y un precio conserva su moneda: un espacio que cuenta en otra pone los suyos.
+- También viajan las listas que usted prepara: grupos y variantes de artículos, categorías de gastos, grupos de clientes, condiciones de pago, cargos, pases de invitado y los precios de los puestos. Los códigos de artículos, las recetas, los informes y todo lo de la caja se quedan, igual que un precio acordado con un profesor.
 - El archivo se guarda en su dispositivo.
 
 **Véase también:** [Importar el espacio (XML)](help:user.workspace.export.space-import)
@@ -7129,7 +7133,7 @@ Usted quiere aplicar a un espacio un archivo exportado.
 **Conviene saber**
 
 - Sustituye el plano actual y sobrescribe los ajustes. No se puede deshacer.
-- Lo que este espacio tiene con el mismo nombre queda como está, igual que lo que se cambió aquí. Después, **No aplicado** nombra cada fila que no llegó y por qué, con **Configurar** junto a lo que usted completa aquí. Una plantilla aplicada a un espacio responde igual y cita en **Aún por hacer aquí** las clases a las que aún les falta un profesor.
+- Lo que este espacio tiene con el mismo nombre queda como está, igual que lo que se cambió aquí. La vista previa nombra cada fila que no llega y por qué, y después **No aplicado** las nombra otra vez, con **Configurar** junto a lo que usted completa aquí. Una plantilla aplicada a un espacio responde igual y cita en **Aún por hacer aquí** las clases a las que aún les falta un profesor.
 - Cuando un espacio ya tiene reservas, solo se aplica la configuración. El plano se conserva, y la app lo dice.
 - Un archivo ilegible, o que no es de DesKilo, se rechaza con un mensaje claro.
 - Cuando el archivo incluye una configuración y **Configuración en el archivo del espacio** está desactivada en este espacio, la app pregunta antes: **Activar y aplicar** la aplica, **Importar sin la configuración** importa el resto, y la vista previa indica entonces «Configuración: no aplicada.» Solo a quien puede cambiar la configuración se le ofrece activarla.
@@ -9978,6 +9982,7 @@ Ha dejado lista la configuración en una cara y quiere que la otra la tenga.
 **Conviene saber**
 
 - Un despliegue entra siempre en la cara en la que usted está. No se puede empujar nada a la otra cara por error.
+- La vista previa nombra cada fila que no llega, con el motivo; después del despliegue lo lee otra vez.
 - Cada despliegue queda en el **Diario**. **Deshacer** en el último devuelve lo que la cara tenía antes.
 - Los planos se fusionan: lo que solo tiene esta cara se conserva, porque un puesto puede tener una reserva. Las etiquetas de credencial nunca viajan.
 - Los miembros, las reservas, las facturas, los pagos, los eventos y las credenciales nunca viajan.

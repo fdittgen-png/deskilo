@@ -57,6 +57,7 @@ String _noticeText(AppLocalizations l10n, MessageNotice notice) =>
         l10n.messengerNoticeForwarded(notice.actorName, notice.targetLabel),
       NoticeKind.captured =>
         l10n.messengerNoticeCaptured(notice.actorName),
+      NoticeKind.whatsapp => l10n.whatsappHandoverNotice(notice.actorName),
     };
 
 /// A centred system line in the thread: not a message, no actions.

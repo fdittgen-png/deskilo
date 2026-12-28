@@ -86,6 +86,11 @@ abstract interface class WorkspaceImportRepository {
   /// another currency, tax rates from another country.
   Future<List<ConfigurationRefusal>> importConfiguration(
       String workspaceId, Map<String, Object?> configuration);
+
+  /// What [importConfiguration] would leave out of the same tree, without
+  /// changing anything. Owner-only.
+  Future<List<ConfigurationRefusal>> previewConfiguration(
+      String workspaceId, Map<String, Object?> configuration);
 }
 
 /// Converts the parsed floor plan to the `p_plan` jsonb payload of

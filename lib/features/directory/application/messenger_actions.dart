@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import '../../../core/data/server_error.dart';
 import '../../../core/ids/pending_send_ids.dart';
+import '../../../core/trace/trace_logger.dart';
 import '../domain/account_group.dart';
 import '../domain/group_details.dart';
 import '../domain/message_marks.dart';
@@ -260,6 +261,31 @@ class MessengerActions {
 
   Future<void> recordScreenCapture(MessageContextKind kind, String contextId) =>
       repository.recordScreenCapture(kind, contextId);
+
+  /// Whether the two of the conversation can go on in WhatsApp, and which of [messages] may go along; null when nobody can say.
+  Future<WhatsappHandover?> whatsappHandover(MessageContextKind kind, String contextId, {List<String>? messages}) async {
+    try {
+      return await repository.whatsappHandover(kind, contextId, messages: messages);
+    } on Object catch (e, st) {
+      TraceLogger.instance.warn('messages', 'whatsapp handover not answered', error: e, stackTrace: st);
+      return null;
+    }
+  }
+
+  /// Shares the own WhatsApp number with the other one of the conversation, or takes it back.
+  Future<void> shareWhatsapp(MessageContextKind kind, String contextId, {required bool on}) =>
+      repository.shareWhatsapp(kind, contextId, on: on);
+
+  /// Takes the own WhatsApp number back from [user].
+  Future<void> endWhatsappShare(String user) => repository.endWhatsappShare(user);
+
+  /// Leaves the line "went on in WhatsApp" in the conversation.
+  Future<void> noteWhatsappHandover(MessageContextKind kind, String contextId) =>
+      repository.noteWhatsappHandover(kind, contextId);
+
+  /// Asks the other one of the conversation for a WhatsApp number.
+  Future<void> askForWhatsapp(MessageContextKind kind, String contextId, String body, {required String requestId}) =>
+      repository.askForWhatsapp(kind, contextId, _body(body), requestId: requestId);
 
   /// Only my own account message, and only an ordinary one.
   Future<void> deleteAccountMessage(ContextMessage message) {

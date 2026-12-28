@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 
+import 'configuration_refusal.dart';
+
 /// #988 — the direction a deployment travels, named after the sides.
 enum DeploymentDirection {
   devToProd('dev_to_prod'),
@@ -49,6 +51,16 @@ enum DeploymentEntity {
   classRooms('class_rooms'),
   activities('activities'),
   passes('passes'),
+  itemGroups('item_groups'),
+  itemVariants('item_variants'),
+  expenseCategories('expense_categories'),
+  customerGroups('customer_groups'),
+  paymentTerms('payment_terms'),
+  chargeCodes('charge_codes'),
+  guestPasses('guest_passes'),
+  sessionSettings('session_settings'),
+  priceRules('price_rules'),
+  spaceRental('space_rental'),
 
   /// An entity this app does not name.
   unknown('');
@@ -103,6 +115,7 @@ class EntityDiff {
     this.changed = 0,
     this.removed = 0,
     this.details = const [],
+    this.left = const [],
   });
 
   final String key;
@@ -113,6 +126,9 @@ class EntityDiff {
 
   /// `+key`, `~key`, `-key` per row, or the workspace key that differs.
   final List<String> details;
+
+  /// The rows that do not simply arrive, each with its reason and, where only a detail stays out, with that detail.
+  final List<ConfigurationRefusal> left;
 
   bool get isNoop => added == 0 && changed == 0 && removed == 0;
 
@@ -125,9 +141,16 @@ class EntityDiff {
       changed: r.intOrNull('changed') ?? 0,
       removed: r.intOrNull('removed') ?? 0,
       details: [for (final d in r.list('details')) '$d'],
+      left: [
+        for (final item in r.list('items'))
+          if (item is Map) ...ConfigurationRefusal.ofItem(r.stringOr('key'), item),
+      ],
     );
   }
 }
+
+/// What a deployment answers: its line in the journal, and what stayed out of it.
+typedef DeploymentOutcome = ({String id, List<ConfigurationRefusal> refused});
 
 class DeploymentPreview {
   const DeploymentPreview({required this.direction, required this.entries});
@@ -136,6 +159,9 @@ class DeploymentPreview {
   final List<EntityDiff> entries;
 
   bool get isNoop => entries.every((e) => e.isNoop);
+
+  /// Every row that would not simply arrive, over all parts.
+  List<ConfigurationRefusal> get left => [for (final e in entries) ...e.left];
 
   factory DeploymentPreview.fromJson(Map<dynamic, dynamic> json) {
     final r = JsonReader.of(json, context: 'deployment_preview');
@@ -207,8 +233,8 @@ abstract interface class DeploymentRepository {
   Future<DeploymentPreview> preview(
       String fromWorkspaceId, String toWorkspaceId, List<String> entities);
 
-  /// Returns the journal id.
-  Future<String> deploy(
+  /// Writes what was previewed; answers the journal's line and what stayed out.
+  Future<DeploymentOutcome> deploy(
       String fromWorkspaceId, String toWorkspaceId, List<String> entities);
 
   Future<void> rollback(String deploymentId);

@@ -18,6 +18,9 @@ import '../../tool/dead_code/scan.dart';
 
 /// `path::name` → why it stays, naming the issue that resolves it.
 const Map<String, String> _allowed = {
+  // What the settings, the directory and the page of a class read of the WhatsApp groups; the functions came before the pages.
+  'lib/features/members/providers/whatsapp_group_providers.dart::myWhatsappGroupsProvider': '#5695 — read by the pages of its second part',
+  'lib/features/members/providers/whatsapp_group_providers.dart::managedWhatsappGroupsProvider': '#5695 — read by the settings of its second part',
   // What the page that joins two records reads and has words for; its values, adapters and Demo came before it.
   // The registry as JSON and the keys a rows block writes: the generator's own checks read them (feature_registry_sql,
   // feature_countries, feature_registry tests) while the registry moves to rows; #4396 removes them with its last table.

@@ -1,0 +1,7 @@
+{
+  "deployEntityItemVariants": "Varianten von Artikeln",
+  "deployEntityChargeCodes": "Zusätzliche Kosten",
+  "deployEntitySessionSettings": "Wie weit im Voraus der Stundenplan entsteht",
+  "deployEntityPriceRules": "Preise nach Ort und Menge",
+  "deployEntitySpaceRental": "Preise für die Miete ganzer Räume"
+}

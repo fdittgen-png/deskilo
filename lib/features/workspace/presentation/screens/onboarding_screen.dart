@@ -19,6 +19,7 @@ import '../../../../l10n/app_localizations.dart';
 import '../../../auth/providers/sign_out.dart';
 import '../../../directory/presentation/account_portal_entry.dart';
 import '../../application/creation_intent.dart';
+import '../../application/local_needs.dart' show whatStayedOut;
 import '../../application/pending_invitation.dart';
 import '../../application/start_workspace.dart';
 import '../../domain/business_kind.dart';
@@ -31,6 +32,7 @@ import '../../providers/business_kind_providers.dart';
 import '../../providers/usual_vat_rates.dart';
 import '../../providers/workspace_providers.dart';
 import '../../providers/workspace_tax_reference.dart';
+import '../creation_left_out.dart';
 import '../onboarding_handoff.dart';
 import '../widgets/application_requests_entry.dart';
 import '../widgets/onboarding_creation.dart';
@@ -332,11 +334,10 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
       return;
     }
     await _run(() async {
-      _sent = intent;
-      await ref.read(creationDraftsProvider).sent(intent);
-      final result = await start.create(intent.toCreate(plan?.start),
-          outline: _outlines.valueFor(intent.templateId));
-      return result.outcome == StartOutcome.created ? result.workspaceId : null;
+      await ref.read(creationDraftsProvider).sent(_sent = intent);
+      final id = (await start.create(intent.toCreate(plan?.start), outline: _outlines.valueFor(intent.templateId))).workspaceId;
+      if (id != null && mounted) await sayWhatStayedOut(context, whatStayedOut(ref, id, intent.templateId));
+      return id;
     });
   }
 

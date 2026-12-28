@@ -1726,6 +1726,9 @@ You want all your conversations in one list, whichever business or server they b
 - Only the people in a conversation can open it; a business's owners and administrators cannot read it. Messages are not end-to-end encrypted: whoever runs the server a conversation lives on can technically reach it. See [Your data, your rights](#your-data-your-rights).
 - A message you wrote shows a tick when delivered and a coloured double tick once read. An archived conversation keeps its history. A muted one stays silent but is still counted.
 - From the workspace, **Open my messenger** (in Alerts) leads here.
+- In a conversation of two, **Go on in WhatsApp** opens WhatsApp with the other person's number, when they let you see it. You read and change the text first. DesKilo does not learn what you write there.
+- Back in DesKilo you can note that you went on there, or write down what was agreed. Without your answer nothing is written.
+- If you see no number, you can ask for it once a week, and share your own with this one person at the same time. **Your number is shared** in the conversation takes it back.
 
 **See also:** [Writing to a member](#writing-to-a-member) · [Start a conversation or a group](#start-a-conversation-or-a-group)
 
@@ -2111,7 +2114,7 @@ You want colleagues to reach you on WhatsApp, or to stop sharing the number.
 
 - It reads **Not shared** until you set it.
 - Who sees the number is under **Who can see my contact details?** in [Who sees me](#choose-who-sees-me).
-- The row only appears when your workspace uses WhatsApp.
+- You can also share the number with one person, from your conversation with them, whatever you chose there. **Shared with … people** in [Who sees me](#choose-who-sees-me) lists them, each with **Take back**.
 
 **See also:** [Who sees me](#choose-who-sees-me)
 
@@ -7448,6 +7451,7 @@ You want a file with the floor plan and settings, to keep as a backup, to reuse 
 
 - It carries settings and the floor plan. It never holds members, bookings or money data, nor the invite code or payment credentials.
 - With **Configuration in the space file** on, the file also carries tariffs, VAT rates, rules, roles, your own units, your activities, services and passes, and the rooms for classes. A teacher, a customer, a sold pass and a counter never travel, and a price keeps its currency: a space that counts in another one gives its own.
+- The lists you set up travel as well: item groups and variants, expense categories, customer groups, payment terms, charges, guest passes and the prices of places. Item codes, recipes, reports and everything of the till stay, and so does a price agreed for one teacher.
 - The file is saved on your device.
 
 **See also:** [Import the space (XML)](#import-the-space-xml)
@@ -7468,7 +7472,7 @@ You want to apply an exported file to a space.
 **Good to know**
 
 - It replaces the current floor plan and overwrites the settings. This cannot be undone.
-- What this space has under the same name stays as it is, and so does what was changed here. Afterwards **Not applied** names each row that stayed out and why, with **Set up** next to what you complete here. A template applied to a space answers in the same way, and lists the classes that still need a teacher under **Still to be done here**.
+- What this space has under the same name stays as it is, and so does what was changed here. The preview names each row that stays out and why, and afterwards **Not applied** names them again, with **Set up** next to what you complete here. A template applied to a space answers in the same way, and lists the classes that still need a teacher under **Still to be done here**.
 - Once a space has bookings, only the configuration is applied. The floor plan is kept, and the app says so.
 - A file that is not readable, or not from DesKilo, is refused with a clear message.
 - When the file carries a configuration and **Configuration in the space file** is off in this space, the app asks first: **Switch it on and apply** applies it, **Import without the configuration** imports the rest, and the preview then reads “Configuration: not applied.” Only somebody who may change the configuration is offered to switch it on.
@@ -10505,6 +10509,7 @@ You settled the configuration on one side and want the other to have it.
 **Good to know**
 
 - A deployment always goes into the side you stand on. Nothing can be pushed onto the other side by mistake.
+- The preview names each row that stays out, with the reason; after the deployment you read the same again.
 - Every deployment lands in the **Journal**. **Roll back** on the latest one puts back what the side held before.
 - Floor plans are merged: what only this side has is kept, because a seat may hold a booking. Badge tags never travel.
 - Members, bookings, invoices, payments, events and credentials never travel.

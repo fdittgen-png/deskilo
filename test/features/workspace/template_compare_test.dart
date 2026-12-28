@@ -135,6 +135,21 @@ void main() {
     );
   });
 
+  testWidgets('a value is told in words, and found by them and by its technical name', (tester) async {
+    await _pump(tester, const [_a, _b]);
+    await tester.tap(find.text('All settings'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('feature_flags'), findsNothing);
+    const kiosk = ValueKey('compare-row-workspace.feature_flags.kioskMode');
+    const weekdays = ValueKey('compare-row-workspace.booking_rules.open_weekdays');
+    for (final query in [englishL10n.featureKioskMode, 'feature_flags']) {
+      await tester.enterText(find.byKey(const ValueKey('compare-search')), query);
+      await tester.pumpAndSettle();
+      expect(find.byKey(kiosk), findsOneWidget, reason: query);
+      expect(find.byKey(weekdays), findsNothing, reason: query);
+    }
+  });
+
   testWidgets('a setting one template does not carry is missing, not No', (
     tester,
   ) async {

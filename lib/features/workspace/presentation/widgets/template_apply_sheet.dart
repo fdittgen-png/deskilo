@@ -9,7 +9,6 @@ import '../../../../core/ids/request_id.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/guarded.dart';
-import '../../../../core/trace/trace_logger.dart';
 import '../../../../core/ui/app_sheet.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/async_read_body.dart';
@@ -19,12 +18,12 @@ import '../../../../core/ui/loading_view.dart';
 import '../../../../core/ui/open_modal.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../application/apply_template.dart';
+import '../../application/local_needs.dart';
 import '../../domain/local_setup.dart';
 import '../../domain/template_preview.dart';
 import '../../domain/template_process_view.dart';
 import '../../domain/workspace_feature.dart';
 import '../../domain/workspace_template.dart';
-import '../../providers/local_setup_providers.dart';
 import '../../providers/workspace_providers.dart';
 import '../configuration_words.dart';
 import '../feature_names.dart';
@@ -172,7 +171,7 @@ class _TemplateApplySheetState extends ConsumerState<TemplateApplySheet> {
                 .join(', ')),
     ];
     if (notes.isNotEmpty) AppSnack.info(context, notes.join('\n'));
-    final needs = selected.contains(TemplateGroup.pricingCredits.wire) ? await _teachersToChoose() : const <LocalSlot>[];
+    final needs = selected.contains(TemplateGroup.pricingCredits.wire) ? await teachersToChoose(ref, widget.template.id) : const <LocalSlot>[];
     if (!mounted) return;
     // What did not arrive and what is still to be done, with the way to its page.
     final route = await showConfigurationRefusals(
@@ -209,18 +208,6 @@ class _TemplateApplySheetState extends ConsumerState<TemplateApplySheet> {
           ? null
           : _ProcessChanges(groups: processViewOf(g.featureChanges), wire: g.wire, unmet: unmet),
     );
-  }
-
-  /// The classes that arrived without a teacher. The prices are named with what stayed out, so they are not asked for
-  /// twice; a list that cannot be read holds nothing back, because the configuration is applied by then.
-  Future<List<LocalSlot>> _teachersToChoose() async {
-    try {
-      final needs = await ref.read(templateLocalNeedsProvider(widget.template.id).future);
-      return [for (final s in needs) if (s.kind == LocalSlotKind.classTeacher) s];
-    } on Object catch (e, st) {
-      TraceLogger.instance.warn('workspace', 'local needs of a template not read', error: e, stackTrace: st);
-      return const [];
-    }
   }
 
   @override

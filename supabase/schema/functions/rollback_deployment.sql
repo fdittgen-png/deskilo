@@ -17,9 +17,10 @@ begin
     raise exception 'a later deployment stands on this side; roll that one back first';
   end if;
   perform set_config('deskilo.deploying', v_d.from_workspace_id::text || ':' || v_d.to_workspace_id::text, true);
-  perform public.import_workspace_configuration(v_d.to_workspace_id, v_d.before - 'tables' || jsonb_build_object('tables', (v_d.before->'tables') - 'floor_plan'), 'mirror');
+  perform public.import_workspace_configuration(v_d.to_workspace_id, v_d.before - 'tables' || jsonb_build_object('plan_follows', v_d.before->'tables' ? 'floor_plan') || jsonb_build_object('tables', (v_d.before->'tables') - 'floor_plan'), 'mirror');
   if v_d.before->'tables' ? 'floor_plan' then
     perform public.merge_floor_plan(v_d.to_workspace_id, v_d.before->'tables'->'floor_plan');
+    perform public.configuration_lists_import(v_d.to_workspace_id, v_d.before->'tables', 'mirror', true);
   end if;
   update public.deployments set rolled_back_at = now() where id = p_deployment_id;
 end;

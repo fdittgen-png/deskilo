@@ -9,7 +9,13 @@ AS $function$
 declare
   v_id uuid := p_id; v_cols text[]; v_set jsonb := p_set; v_code text;
 begin
+  if (select e.value ? 'list' from jsonb_array_elements(public.configuration_row_spec()) e where e.value->>'table' = p_table) then
+    return public.configuration_list_write(p_workspace_id, (select e.value from jsonb_array_elements(public.configuration_row_spec()) e where e.value->>'table' = p_table), p_id, p_set, p_row);
+  end if;
   if p_table = 'services' then
+    if v_set ? 'group' then
+      v_set := v_set || jsonb_build_object('group_id', public.configuration_row_find(p_workspace_id, 'item_groups', v_set->>'group'));
+    end if;
     if v_set ? 'vat_rate' then
       v_set := v_set || jsonb_build_object('vat_rate_id', public.import_vat_rate_id(p_workspace_id, v_set->>'vat_rate'));
     end if;
@@ -39,7 +45,7 @@ begin
   select array_agg(c) into v_cols from (
     select c from jsonb_array_elements(public.configuration_row_spec()) e, jsonb_array_elements_text(e.value->'columns') c
      where e.value->>'table' = p_table
-    union select unnest(array['vat_rate_id', 'category_id', 'category_ids', 'catalogue_item_id'])
+    union select unnest(array['vat_rate_id', 'group_id', 'category_id', 'category_ids', 'catalogue_item_id'])
     union select unnest(case when p_id is null then array['currency', 'code'] else '{}'::text[] end)) x
    where v_set ? c and v_set->c <> 'null'::jsonb or (v_set ? c and p_id is not null);
   if p_id is null then

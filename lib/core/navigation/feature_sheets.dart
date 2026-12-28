@@ -76,6 +76,12 @@ Future<void> openMemberProfile(
   if (open != null) await open(context, ref, memberId: memberId);
 }
 
+/// The profile's opener of the field for the own WhatsApp number, over the conversation that needs it: true once a number
+/// was saved on the installation `source` (empty is this one); none until the composition root wires it.
+final whatsappNumberOpenerProvider = Provider<Future<bool> Function(BuildContext context, {required String source})?>(
+  (ref) => null,
+);
+
 /// The workspace's opener of the sheet of one setting, from a page that needs just this value: true once it was saved;
 /// none until the composition root wires it.
 final settingEditOpenerProvider =

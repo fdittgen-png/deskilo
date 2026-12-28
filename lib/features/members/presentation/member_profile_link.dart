@@ -1,14 +1,18 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/l10n/context_l10n.dart';
-import '../../../core/links/link_launcher.dart';
 import '../../../core/navigation/page_spec.dart';
+import '../../../core/phone/phone_entry.dart';
 import '../../../core/settings/directory_windows.dart';
 import '../../../core/time/clock.dart';
 import '../../../core/trace/trace_logger.dart';
 import '../../../core/ui/app_snack.dart';
+import '../../directory/domain/messenger.dart';
+import '../../directory/presentation/messenger/whatsapp_handover_sheet.dart';
 import '../../plan/providers/floor_plan_providers.dart';
 import '../../reservations/domain/reservation.dart';
 import '../../reservations/presentation/widgets/reservation_detail_sheet.dart';
@@ -45,7 +49,10 @@ Future<void> openMemberProfile(
     return;
   }
   final names = ref.read(memberNamesProvider).value ?? const {};
-  final profiles = ref.read(memberProfilesProvider).value ?? const {};
+  // Switched off in the business, no number is offered here either.
+  final whatsappOn = ref.read(enabledFeaturesSyncProvider).contains(WorkspaceFeature.whatsappIntegration);
+  final known = ref.read(memberProfilesProvider).value?[member.userId];
+  final profile = whatsappOn ? known : known?.copyWith(whatsapp: '');
   final reservations =
       ref.read(directoryReservationsProvider).value ?? const <Reservation>[];
   final now = ref.read(clockProvider).now();
@@ -56,9 +63,9 @@ Future<void> openMemberProfile(
       member: member,
       name: names[memberId] ?? '',
       isSelf: ref.read(myMemberProvider).value?.id == memberId,
-      profile: profiles[member.userId],
+      profile: profile,
       presence: resolveDirectoryPresence(
-        lastSeenAt: profiles[member.userId]?.lastSeenAt,
+        lastSeenAt: profile?.lastSeenAt,
         now: now,
         isSelf: ref.read(myMemberProvider).value?.id == memberId,
         onlineWindow: ref.read(directoryWindowsProvider).onlineWindow,
@@ -79,7 +86,7 @@ Future<void> openMemberProfile(
       targetNames: ref.read(targetNamesProvider).value ?? const {},
       now: now,
     ),
-    onWhatsapp: (uri) => _launchLink(context, ref, uri),
+    onWhatsapp: () => unawaited(WhatsappChat(profile?.id, names[memberId] ?? '').open(context, ref)),
     // Through the shared helper (#422): opening the sheet directly here
     // discards the popped target, and "Show on plan" then silently does
     // nothing.
@@ -97,31 +104,56 @@ Future<void> openMemberPage(BuildContext context, String memberId) async {
   );
 }
 
-/// Opens [uri], reporting a failure rather than dying quietly.
-///
-/// A top-level twin of the directory state's own `_openLink`, because
-/// [openMemberProfile] is reachable from features that have no
-/// directory screen behind them.
-Future<void> _launchLink(
-  BuildContext context,
-  WidgetRef ref,
-  Uri uri,
-) async {
-  final l10n = context.l10n;
-  try {
-    final handled = await ref.read(linkLauncherProvider)(uri);
-    if (!handled) throw StateError('no handler for $uri');
-  } on Object catch (e, st) {
-    TraceLogger.instance.error(
-      'members',
-      'whatsapp launch failed',
-      error: e,
-      stackTrace: st,
-    );
-    if (!context.mounted) return;
-    AppSnack.error(
+/// *Chat on WhatsApp* with a member met in the directory, on their page or in their short profile: the sheet that shows what
+/// goes along, without a quotation, because there is no conversation yet and none is made by this.
+class WhatsappChat {
+  const WhatsappChat(this.user, this.name);
+
+  /// The account of the member; null for one without an account or whose profile is not shown.
+  final String? user;
+  final String name;
+
+  /// Asks the server for the number and shows the sheet with it. The list on the screen may be older than the choice of its
+  /// owner, so its number is not used; without one to use now the person is told, and no sheet opens.
+  Future<void> open(BuildContext context, WidgetRef ref) async {
+    final user = this.user;
+    if (user == null) return;
+    final l10n = context.l10n;
+    final business = ref.read(currentWorkspaceProvider).value?.name ?? '';
+    final asked = ref.read(clockProvider).now();
+    final now = await _numberNow(ref, user);
+    // A second tap while the server was asked: its sheet is open already.
+    if (!context.mounted || ModalRoute.of(context)?.isCurrent == false) return;
+    if (now == null || now.state != WhatsappState.ready) {
+      return AppSnack.error(context, now == null ? l10n.whatsappHandoverNotAsked : l10n.whatsappHandoverGone);
+    }
+    await showWhatsappHandoverSheet(
       context,
-      l10n.workspaceGenericError,
+      entry: parsePhone(now.number),
+      who: name,
+      along: (
+        about: business.isEmpty ? '' : l10n.whatsappHandoverAboutPlace(business),
+        subject: null,
+        messages: const [],
+        link: '',
+      ),
+      fresh: (ref, _) => _numberNow(ref, user),
+      asked: asked,
     );
+  }
+}
+
+/// The number of [user] as the members of the business see it now; theirsMissing when it is hidden, gone or switched off, and
+/// null when nobody can say.
+Future<WhatsappHandover?> _numberNow(WidgetRef ref, String user) async {
+  try {
+    if (!ref.read(enabledFeaturesSyncProvider).contains(WorkspaceFeature.whatsappIntegration)) {
+      return const WhatsappHandover(WhatsappState.off);
+    }
+    final number = (await ref.refresh(memberProfilesProvider.future))[user]?.whatsapp ?? '';
+    return WhatsappHandover(number.isEmpty ? WhatsappState.theirsMissing : WhatsappState.ready, number: number);
+  } on Object catch (e, st) {
+    TraceLogger.instance.warn('members', 'whatsapp number not confirmed', error: e.runtimeType, stackTrace: st);
+    return null;
   }
 }

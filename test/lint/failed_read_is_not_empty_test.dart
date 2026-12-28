@@ -81,7 +81,7 @@ const _ceilings = <String, int>{
   // value); #3749 removed the five places they found in Me.
   // #4017 counts `?? 0` on a read too: the unread notes' count is the 15th.
   'lib/features/me': 13,
-  'lib/features/members': 19,
+  'lib/features/members': 18,
   'lib/features/plan': 0,
   'lib/features/profile': 6,
   'lib/features/projects': 0,

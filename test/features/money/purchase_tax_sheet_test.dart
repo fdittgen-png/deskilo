@@ -7,6 +7,7 @@ import 'package:deskilo/core/privacy/recording_providers.dart';
 import 'package:deskilo/features/money/domain/purchase_tax_repository.dart';
 import 'package:deskilo/features/money/presentation/widgets/purchase_tax_sheet.dart';
 import 'package:deskilo/features/money/presentation/widgets/vat_left_out_section.dart';
+import 'package:deskilo/features/money/providers/order_payments_left_out_providers.dart';
 import 'package:deskilo/features/money/providers/supplier_providers.dart' show recordedSupplierKeysProvider;
 import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
 import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
@@ -49,6 +50,7 @@ void main() {
     ),
     overrides: [
       ...purchaseTaxOverrides(purchases, taxes, mayState: mayState),
+      orderPaymentsLeftOutReaderProvider.overrideWithValue(NoOrderPaymentLeftOut()),
       enabledFeaturesSyncProvider.overrideWithValue({WorkspaceFeature.purchases}),
       if (recording) ...[
         recordingPrivacyProvider.overrideWithValue(true),
