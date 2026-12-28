@@ -441,6 +441,7 @@ Map<String, Object?> reminderReportData(
       counterpartyCategory: invoice.counterpartyCategory,
       rateExemptionReasons: const [],
       frozen: invoice.legalClauses,
+      flatRate: invoice.legalClauses?.flatRateRegime ?? '',
     ), reference: reference, asOf: notesDayOf(invoice), strings: strings),
   };
 }

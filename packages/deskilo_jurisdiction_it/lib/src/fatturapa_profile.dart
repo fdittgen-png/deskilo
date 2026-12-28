@@ -20,10 +20,12 @@ import 'dart:convert' show utf8;
 import 'package:deskilo_jurisdiction_api/deskilo_jurisdiction_api.dart';
 import 'package:xml/xml.dart';
 
+import 'fatturapa_regime.dart';
+import 'fatturapa_text.dart';
 import 'sdi_natura.dart';
 
 /// Bumped in the same commit as any change of the bytes this profile writes.
-const itFatturaPaImplementationVersion = '4';
+const itFatturaPaImplementationVersion = '5';
 
 /// The FatturaPA schema version the profile follows.
 const itFatturaPaFormatVersion = '1.2.3';
@@ -91,7 +93,7 @@ class _FatturaPaWriter {
       sign *
       supplyBreakdown.fold<int>(0, (sum, t) => sum + t.netMinor + t.vatMinor);
 
-  String amount(int minor) => _twoDecimals(_decimal(minor, c.currencyExponent));
+  String amount(int minor) => sdiTwoDecimals(sdiDecimal(minor, c.currencyExponent));
 
   void el(String name, String text) =>
       builder.element(name, nest: () => builder.text(text));
@@ -145,14 +147,14 @@ class _FatturaPaWriter {
     builder.element(
       'Sede',
       nest: () {
-        el('Indirizzo', _latin(p.street.replaceAll('\n', ', '), 60, '-'));
+        el('Indirizzo', sdiLatin(p.street.replaceAll('\n', ', '), 60, '-'));
         el(
           'CAP',
           RegExp(r'^\d{5}$').hasMatch(p.postalCode.trim())
               ? p.postalCode.trim()
               : '00000',
         );
-        el('Comune', _latin(p.city, 60, '-'));
+        el('Comune', sdiLatin(p.city, 60, '-'));
         // #3649 -- the host hands the province's sigla, read through the
         // one mapping (`subdivisionPart`).
         final province = p.subdivision.toUpperCase();
@@ -204,15 +206,10 @@ class _FatturaPaWriter {
             builder.element(
               'Anagrafica',
               nest: () {
-                el('Denominazione', _latin(seller.name, 80, '-'));
+                el('Denominazione', sdiLatin(seller.name, 80, '-'));
               },
             );
-            // RF01 ordinary; RF19 the flat-rate regime (forfettario), the
-            // Italian reading of a seller that charges no VAT.
-            el(
-              'RegimeFiscale',
-              c.sellerVatRegistered ? 'RF01' : 'RF19',
-            );
+            el('RegimeFiscale', fatturaPaRegime(c));
           },
         );
         sede(seller);
@@ -236,7 +233,7 @@ class _FatturaPaWriter {
             builder.element(
               'Anagrafica',
               nest: () {
-                el('Denominazione', _latin(buyer.name, 80, '-'));
+                el('Denominazione', sdiLatin(buyer.name, 80, '-'));
               },
             );
           },
@@ -255,8 +252,8 @@ class _FatturaPaWriter {
           nest: () {
             el('TipoDocumento', creditNote ? 'TD04' : 'TD01');
             el('Divisa', c.currency);
-            el('Data', _date(c.issuedAt));
-            el('Numero', _basic(c.number, 20));
+            el('Data', sdiDate(c.issuedAt));
+            el('Numero', sdiBasic(c.number, 20));
             // Stamp duty on a document that carries no VAT because its
             // operation is exempt or outside the scope (`stamp_duty.dart`).
             if (c.stampDutyMinor case final duty?) {
@@ -275,10 +272,10 @@ class _FatturaPaWriter {
           builder.element(
             'DatiFattureCollegate',
             nest: () {
-              el('IdDocumento', _basic(c.replacesNumber, 20));
+              el('IdDocumento', sdiBasic(c.replacesNumber, 20));
               // #4560 -- 2.1.6.3, the date of the invoice a credit note
               // credits, when the host knows it.
-              if (c.correctedIssuedAt case final at?) el('Data', _date(at));
+              if (c.correctedIssuedAt case final at?) el('Data', sdiDate(at));
             },
           );
         }
@@ -293,12 +290,16 @@ class _FatturaPaWriter {
         for (final (i, line) in c.lines.indexed) {
           detailLine(i, line);
         }
-        final parts = [
-          for (final t in supplyBreakdown)
-            (percent: t.percent, category: t.category, nature: t.nature, net: t.netMinor, vat: t.vatMinor),
-        ];
-        for (final total in sdiVatTotals(parts, buyerCountry: buyer.country)) {
-          vatSummary(total);
+        // One rate may have two totals that differ in when they fall due: SdI compares a rate with the sum of them.
+        for (final whenPaid in const [true, false]) {
+          final parts = [
+            for (final t in supplyBreakdown)
+              if (t.dueWhenPaid == whenPaid)
+                (percent: t.percent, category: t.category, nature: t.nature, net: t.netMinor, vat: t.vatMinor),
+          ];
+          for (final total in sdiVatTotals(parts, buyerCountry: buyer.country)) {
+            vatSummary(total, whenPaid: whenPaid);
+          }
         }
       },
     );
@@ -307,8 +308,8 @@ class _FatturaPaWriter {
   /// #4162 -- a commercial line's exact quantity and unit (2.2.1.5-6): the
   /// schema's 2 to 8 decimals, the quantity a credit note credits positive.
   void exactQuantity(DocumentLineExact exact) {
-    el('Quantita', _atLeastTwo(exact.quantity));
-    el('UnitaMisura', _latin(exact.unitLabel, 10, exact.unitCode));
+    el('Quantita', sdiAtLeastTwo(exact.quantity));
+    el('UnitaMisura', sdiLatin(exact.unitLabel, 10, exact.unitCode));
   }
 
   void detailLine(int index, DocumentLine line) {
@@ -327,18 +328,18 @@ class _FatturaPaWriter {
       'DettaglioLinee',
       nest: () {
         el('NumeroLinea', '${index + 1}');
-        el('Descrizione', _latin(line.text, 1000, '-'));
+        el('Descrizione', sdiLatin(line.text, 1000, '-'));
         if (line.exact case final exact?) {
           exactQuantity(exact);
         } else if (units > 1) {
           el('Quantita', '$units.00');
         }
         el('PrezzoUnitario', switch (line.exact) {
-          final exact? => _atLeastTwo(exact.unitPrice),
+          final exact? => sdiAtLeastTwo(exact.unitPrice),
           null => amount(lineNet ~/ units),
         });
         el('PrezzoTotale', amount(lineNet));
-        el('AliquotaIVA', _rate(line.vatPercent));
+        el('AliquotaIVA', sdiRate(line.vatPercent));
         if (line.vatPercent == 0) {
           final natura = fatturaPaNatura(lineCategory, buyerCountry: buyer.country, nature: line.nature);
           el('Natura', natura ?? 'N2.2');
@@ -361,19 +362,20 @@ class _FatturaPaWriter {
     return c.euMemberStates.contains(c.euCodeAliases[code] ?? code);
   }
 
-  /// One VAT total: the sum of the lines of its rate and Natura.
-  void vatSummary(SdiVatTotal total) {
+  /// One VAT total: the sum of the lines of its rate and Natura. Its tax falls due at once (I), or later (D) where it waits
+  /// for the money ([whenPaid]).
+  void vatSummary(SdiVatTotal total, {required bool whenPaid}) {
     final natura = total.percent == 0 ? total.natura ?? 'N2.2' : null;
     builder.element(
       'DatiRiepilogo',
       nest: () {
-        el('AliquotaIVA', _rate(total.percent));
+        el('AliquotaIVA', sdiRate(total.percent));
         if (natura != null) el('Natura', natura);
         el('ImponibileImporto', amount(sign * total.net));
         el('Imposta', amount(sign * total.vat));
-        if (natura == null) el('EsigibilitaIVA', 'I');
+        if (natura == null) el('EsigibilitaIVA', whenPaid ? 'D' : 'I');
         if (natura != null && c.exemptionText.isNotEmpty) {
-          el('RiferimentoNormativo', _latin(c.exemptionText, 100, '-'));
+          el('RiferimentoNormativo', sdiLatin(c.exemptionText, 100, '-'));
         }
       },
     );
@@ -408,7 +410,7 @@ class _FatturaPaWriter {
             el('ModalitaPagamento', code);
             final dueDate = c.dueDate;
             if (dueDate != null) {
-              el('DataScadenzaPagamento', _date(dueDate));
+              el('DataScadenzaPagamento', sdiDate(dueDate));
             }
             el('ImportoPagamento', amount(payable));
             final account = c.iban.replaceAll(' ', '').toUpperCase();
@@ -447,54 +449,4 @@ String _recipientCode(DocumentParty buyer, {required bool publicBuyer}) {
 String? _fiscalCode(String legalId) {
   final id = legalId.replaceAll(RegExp(r'\s'), '').toUpperCase();
   return RegExp(r'^[A-Z0-9]{11,16}$').hasMatch(id) ? id : null;
-}
-
-String _decimal(int minor, int exponent) {
-  final sign = minor < 0 ? '-' : '';
-  final abs = minor.abs();
-  if (exponent == 0) return '$sign$abs';
-  var per = 1;
-  for (var i = 0; i < exponent; i++) {
-    per *= 10;
-  }
-  final fraction = (abs % per).toString().padLeft(exponent, '0');
-  return '$sign${abs ~/ per}.$fraction';
-}
-
-String _date(DateTime value) => value.toIso8601String().split('T').first;
-
-/// RateType: always two decimals ('22.00', '0.00').
-String _rate(double percent) => percent.toStringAsFixed(2);
-
-String _twoDecimals(String text) => text.contains('.') ? text : '$text.00';
-
-/// An exact decimal text with at least two places ('0.75' stays, '3' is
-/// '3.00', '0.5' is '0.50'); the commercial contract keeps at most six.
-String _atLeastTwo(String text) {
-  final dot = text.indexOf('.');
-  if (dot < 0) return '$text.00';
-  final places = text.length - dot - 1;
-  return places >= 2 ? text : '$text${'0' * (2 - places)}';
-}
-
-/// Latin-1 text on one line, cut to [max]; [empty] when nothing is left
-/// (the schema refuses an empty element).
-String _latin(String text, int max, String empty) {
-  final line = String.fromCharCodes(
-    text
-        .replaceAll(RegExp(r'\s+'), ' ')
-        .trim()
-        .runes
-        .map((r) => r <= 0xFF ? r : 0x3F),
-  );
-  if (line.isEmpty) return empty;
-  return line.length > max ? line.substring(0, max) : line;
-}
-
-/// Basic-latin only (Numero, IdDocumento), cut to [max].
-String _basic(String text, int max) {
-  final line = String.fromCharCodes(
-    text.trim().runes.map((r) => r < 0x80 && r >= 0x20 ? r : 0x3F),
-  );
-  return line.length > max ? line.substring(0, max) : line;
 }

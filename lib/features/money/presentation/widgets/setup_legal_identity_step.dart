@@ -71,6 +71,9 @@ class _SetupLegalIdentityStepState
   late final _stored = ref.read(currentWorkspaceProvider).value;
   late final _regime = ValueNotifier(vatRegimeFromWire(_stored?.vatRegime));
 
+  /// The flat-rate regime of a business without VAT, where its country has more than one.
+  late final _flatRate = ValueNotifier(_legal.flatRateRegime);
+
   /// The fields as stored, by key.
   late final _initial = {
     'vatId': _stored?.vatId ?? '',
@@ -91,6 +94,7 @@ class _SetupLegalIdentityStepState
   late final _form = LegalFormState.over(_fields['legalFormOwn'], _fields['shareCapital'], _fields['legalFormCode']);
   late final _changes = Listenable.merge([
     _regime,
+    _flatRate,
     for (final key in const ['vatId', 'legalId', 'legalFormOwn', 'legalFormCode', 'shareCapital', 'registration'])
       _fields[key],
   ]);
@@ -99,16 +103,20 @@ class _SetupLegalIdentityStepState
   late final _kept = SetupDraftForm(
     edits: Listenable.merge([
       _regime,
+      _flatRate,
       for (final key in _initial.keys) _fields[key],
     ]),
     answers: () => {
       'vat_regime': vatRegimeWire(_regime.value),
+      flatRateRegimeKey: _flatRate.value,
       for (final key in _initial.keys) key: _fields[key].text,
     },
     fill: (answers) {
       _regime.value = answers == null
           ? vatRegimeFromWire(_stored?.vatRegime)
           : vatRegimeFromWire(answers['vat_regime'] as String?);
+      // a draft of an earlier app has no such answer: the stored one stands
+      _flatRate.value = answers?[flatRateRegimeKey] as String? ?? _legal.flatRateRegime;
       for (final MapEntry(:key, :value) in _initial.entries) {
         _fields[key].text = switch (answers?[key]) {
           final String typed => typed,
@@ -132,6 +140,7 @@ class _SetupLegalIdentityStepState
   @override
   void dispose() {
     _regime.dispose();
+    _flatRate.dispose();
     _fields.dispose();
     _busy.dispose();
     super.dispose();
@@ -173,7 +182,7 @@ class _SetupLegalIdentityStepState
         postalCode: _fields.text('postalCode'),
         vatAccount: stored.vatAccount,
         invoiceLegal: withSellerLines(
-          stored.invoiceLegal,
+          withFlatRateRegime(stored.invoiceLegal, _flatRate.value),
           legalForm: _draft.legalForm,
           registration: _draft.registration,
           legalFormCode: _form.code,
@@ -225,16 +234,18 @@ class _SetupLegalIdentityStepState
               operations: const [CoverageOperation.vatFiling],
             ),
             const FormGap.large(),
-            ValueListenableBuilder<VatRegime>(
-              valueListenable: _regime,
-              builder: (context, regime, _) => Column(
+            ListenableBuilder(
+              listenable: Listenable.merge([_regime, _flatRate]),
+              builder: (context, _) => Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   VatAnswerFields(
                     key: const ValueKey('setup-legal-regime-field'),
                     keyPrefix: 'setup-legal',
-                    value: regime,
+                    value: _regime.value,
                     onChanged: (value) => _regime.value = value,
+                    flatRate: _flatRate.value,
+                    onFlatRate: (value) => _flatRate.value = value,
                     country: _stored?.countryCode ?? '',
                     reference: watchWorkspaceTaxReference(ref),
                   ),

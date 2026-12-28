@@ -11,6 +11,7 @@ export 'src/commercial_line_facts.dart';
 export 'src/commercial_source_kind.dart';
 export 'src/commercial_line_snapshot.dart';
 export 'src/credit_note_refund.dart';
+export 'src/flat_rate_regime.dart';
 export 'src/e_invoice_totals.dart';
 export 'src/eas_schemes.dart';
 export 'src/einvoice_format.dart';

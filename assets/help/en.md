@@ -8284,6 +8284,28 @@ You declare how your organisation stands with VAT. The choice decides which numb
 
 **See also:** [VAT number](help:user.money.vat.number) · [Company registration number](help:user.money.legal.legal-id)
 
+### Flat-rate regime in Italy
+
+**Audience:** Owner
+
+An Italian business that charges no VAT says which flat-rate regime it is under. The answer decides the note on its invoices and the code of the regime in its electronic invoices.
+
+**Steps**
+
+1. Open [Legal identity & e-invoicing](app:/legal-identity).
+2. Under **Do you charge VAT?**, choose one of the two answers without VAT.
+3. Under **Which flat-rate regime are you under?**, keep **The ordinary one, or none**, or choose **The one for associations (art. 86 of Legislative Decree 117/2017)**.
+4. Tap **Save**.
+
+**Good to know**
+
+- The question appears only for a business in Italy that charges no VAT. If you leave it alone, the ordinary regime counts.
+- Art. 86 is for registered voluntary organisations and associations of social promotion that have chosen it. The app does not check it: decide it with your adviser.
+- Under art. 86 the invoice prints the reference to that article. An electronic invoice written on or after 11 January 2027 states the code RF21; one written before that day states RF19, as the format of that time knows no other.
+- An invoice keeps the regime it was issued with, and its credit note says the same, whatever you choose later.
+
+**See also:** [Reason no VAT is charged](help:user.money.vat.exemption-reason) · [VAT regime](help:user.money.vat.regime)
+
 ### Reverse charge for EU businesses
 
 **Audience:** Owner
@@ -8369,6 +8391,7 @@ Each invoice's VAT falls due on the day the law of your country sets — when yo
 - The choice is printed on every invoice and drives the [VAT declaration](help:user.money.vat.declaration), the VAT report and the FEC and DATEV exports alike. A French space that never chose follows payments for services and deliveries for goods, and its owner is told once.
 - Which option applies to you is a tax question for your accountant.
 - An invoice keeps the rule it printed: one issued on receipts waits for the money, one that printed the option for the debits is due when issued, whatever the space chooses later.
+- In Italy, if you settle VAT when you are paid, the electronic invoice says so too: the regime RF17, and VAT that falls due later. It reads the rule the invoice was issued with, as the printed sentence does.
 
 **See also:** [Preparing the VAT return](help:user.money.vat.declaration) · [Goods and services in France](help:user.money.vat.due-goods)
 
@@ -8459,6 +8482,7 @@ When no VAT is charged, the law usually wants the reason printed on the invoice.
 
 - The app proposes the usual sentence. Your accountant confirms that it is the one that applies to you.
 - The sentence is printed on every invoice without VAT, also on those of a small business. The app issues these invoices itself.
+- In Italy the sentences of the flat rate and of VAT settled when you are paid name the new law from 1 January 2027. A document issued until 31 December 2026 keeps its sentence, also on a copy and on a credit note made later.
 
 **See also:** [VAT regime](help:user.money.vat.regime)
 
@@ -8840,6 +8864,7 @@ You want to hand an issued invoice over in its machine-readable form.
 - An invoice signed before you completed your identity keeps what it was issued with. Mark it erroneous and issue a replacement if it matters.
 - Which channel a customer must use depends on your country and the customer. Confirm with your accountant.
 - If the platform's answer is lost after the document may have left, the invoice shows **outcome unknown** and **Send** is not offered again. Check the platform's own record, then tap **Record what happened** and say what you found, why you are sure and what you checked. Someone who may issue invoices can do this once; nothing is sent by it.
+- An invoice that has left is not written anew: sending it again answers with the file that left, even if the rules have changed since. If the platform refused it, correct what was wrong and send it again: a new file leaves, and the refused one is kept.
 
 **See also:** [The e-invoicing platform](help:user.money.einvoice.overview) · [The Invoicing screen](help:user.invoicing.hub)
 

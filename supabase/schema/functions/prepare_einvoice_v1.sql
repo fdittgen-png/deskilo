@@ -34,6 +34,16 @@ begin
       'detail', v_row.detail);
   end if;
 
+  -- A file the network refused is not sent again, but a changed one is: the refused attempt keeps its row, its file and its
+  -- answer, and leaves the place to a transmission of its own. A person may say "refused" of a file that is still on its way:
+  -- that attempt leaves its place only when its claim has ended, or two files could leave.
+  update public.invoice_transmissions
+     set business_key = concat_ws('|', v_key, 'refused', id)
+   where business_key = v_key and binding_hash is distinct from v_binding
+     and (phase = 'rejected'
+          or phase = 'accepted' and 'rejected' in (verdict ->> 'status', verdict ->> 'document'))
+     and (resolved_by is null or deadline is null or deadline <= now());
+
   insert into public.invoice_transmissions (workspace_id, invoice_id,
     provider, status, phase, document_hash, by_name, environment,
     destination, format, business_key, binding_hash, requested_by)
@@ -71,7 +81,7 @@ begin
   if v_row.binding_hash is distinct from v_binding then
     -- Nothing left the system from a `prepared` or a `failed` row: the document or the receiver
     -- that changed since replaces what was stored, under the row's lock, and the row is prepared
-    -- again. A row that was sent, is uncertain or was answered keeps the conflict.
+    -- again.
     if v_row.phase in ('prepared', 'failed') then
       update public.invoice_transmission_artifacts
          set bytes = p_bytes, sha256 = p_hash, file_name = coalesce(p_file_name, ''),
@@ -99,8 +109,16 @@ begin
                            'receiver_given', coalesce(p_receiver_id, '') <> ''));
       return jsonb_build_object('outcome', 'prepared', 'id', v_row.id, 'phase', 'prepared');
     end if;
-    return jsonb_build_object('outcome', 'conflict', 'id', v_row.id,
-      'phase', v_row.phase, 'detail', 'binding_changed');
+    -- The file left, or may have. Written anew on a later day it can differ, but the invoice has the one that left: that one
+    -- answers, and nothing is sent. Only in another syntax or for another receiver it is a conflict.
+    if v_row.format is distinct from p_format
+       or not exists (select 1 from public.invoice_transmission_artifacts a
+                       where a.transmission_id = v_row.id
+                         and a.receiver_scheme = coalesce(p_receiver_scheme, '')
+                         and a.receiver_id = coalesce(p_receiver_id, '')) then
+      return jsonb_build_object('outcome', 'conflict', 'id', v_row.id,
+        'phase', v_row.phase, 'detail', 'binding_changed');
+    end if;
   end if;
   return jsonb_build_object('outcome', 'existing', 'id', v_row.id,
     'phase', v_row.phase, 'external_id', v_row.external_id,
