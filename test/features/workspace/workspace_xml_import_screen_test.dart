@@ -23,6 +23,7 @@ import 'package:deskilo/features/workspace/domain/workspace.dart';
 import 'package:deskilo/features/workspace/domain/workspace_identity_repository.dart';
 import 'package:deskilo/features/workspace/domain/workspace_import.dart';
 import 'package:deskilo/features/workspace/domain/workspace_xml.dart';
+import 'package:deskilo/features/workspace/presentation/widgets/configuration_left_list.dart';
 import 'package:deskilo/features/workspace/providers/workspace_import_providers.dart';
 import 'package:file_selector/file_selector.dart';
 import 'package:flutter/material.dart';
@@ -634,6 +635,7 @@ void main() {
         floorPlan: CountingFloorPlanRepository()..seedSmallPlan(),
       );
       await tapImportTile(tester);
+      expect(find.byType(ConfigurationLeftList), previewed == null ? findsNothing : findsOneWidget);
       expect(find.byKey(const ValueKey('restore-preview-left')), previewed == null ? findsNothing : findsOneWidget);
       expect(find.textContaining('Regulars'), previewed == null ? findsNothing : findsOneWidget);
       expect(find.byKey(const Key('workspaceXmlImportConfirm')), findsOneWidget,

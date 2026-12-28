@@ -9,6 +9,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/data/server_error.dart';
 import '../../../core/trace/trace_logger.dart';
 import '../domain/configuration_refusal.dart';
+import '../domain/place_lists_from_json.dart';
 import '../domain/workspace_import.dart';
 import '../domain/workspace_xml.dart';
 import '../providers/workspace_import_providers.dart';
@@ -19,21 +20,6 @@ Future<Map<String, Object?>> exportWorkspaceConfiguration(
         WidgetRef ref, String workspaceId) =>
     ref.read(workspaceImportRepositoryProvider).exportConfiguration(workspaceId);
 
-/// The lists that name a place of the plan: they arrive after it.
-const _placeLists = ['price_rule_lines', 'price_rule_fallbacks', 'space_rental_fees'];
-
-/// The lists of [configuration] that name a place.
-Map<String, Object?> _placeListsOf(Map<String, Object?> configuration) => {
-      if (configuration['tables'] case final Map<Object?, Object?> tables)
-        for (final name in _placeLists)
-          if (tables[name] case final List<Object?> rows) name: rows,
-    };
-
-/// [configuration] with the word that its plan arrives after it, where a
-/// list of it waits for the plan.
-Map<String, Object?> _beforeThePlan(Map<String, Object?> configuration) =>
-    _placeListsOf(configuration).isEmpty ? configuration : {...configuration, 'plan_follows': true};
-
 /// Applies an imported configuration tree; never refused over
 /// reservations. Answers what it left out (#4028). What names a place
 /// waits for [importPlaceLists], because the plan is replaced after it.
@@ -41,7 +27,7 @@ Future<List<ConfigurationRefusal>> importWorkspaceConfiguration(WidgetRef ref, S
         Map<String, Object?> configuration) =>
     ref
         .read(workspaceImportRepositoryProvider)
-        .importConfiguration(workspaceId, _beforeThePlan(configuration));
+        .importConfiguration(workspaceId, configurationBeforeThePlan(configuration));
 
 /// What [importWorkspaceConfiguration] would leave out, without changing
 /// anything.
@@ -49,24 +35,16 @@ Future<List<ConfigurationRefusal>> previewWorkspaceConfiguration(WidgetRef ref, 
         Map<String, Object?> configuration) =>
     ref
         .read(workspaceImportRepositoryProvider)
-        .previewConfiguration(workspaceId, _beforeThePlan(configuration));
+        .previewConfiguration(workspaceId, configurationBeforeThePlan(configuration));
 
 /// The prices and fees of places from [configuration], once the plan
 /// stands; with the currency and country they are stated in. Answers what
 /// it left out.
 Future<List<ConfigurationRefusal>> importPlaceLists(WidgetRef ref, String workspaceId,
     Map<String, Object?> configuration) async {
-  final business = configuration['workspace'];
-  final lists = _placeListsOf(configuration);
-  if (lists.isEmpty) return const [];
-  return ref.read(workspaceImportRepositoryProvider).importConfiguration(workspaceId, {
-    'workspace': {
-      if (business is Map)
-        for (final key in const ['currency_code', 'country_code'])
-          if (business[key] case final Object stated) key: stated,
-    },
-    'tables': lists,
-  });
+  final lists = configurationAfterThePlan(configuration);
+  if (lists == null) return const [];
+  return ref.read(workspaceImportRepositoryProvider).importConfiguration(workspaceId, lists);
 }
 
 /// Replaces the floor plan with the imported one. The server refuses it

@@ -77,7 +77,7 @@ final _wordOf = <String, String Function(AppLocalizations)>{
 };
 
 /// What the field [name] is called; one without a word of its own is "another detail".
-String configurationColumnName(AppLocalizations l10n, String name) {
+String _columnName(AppLocalizations l10n, String name) {
   final field = ConfigurationField.fromWire(name);
   if (field != ConfigurationField.unknown) return configurationFieldName(l10n, field);
   if (_wordOf[name] case final word?) return word(l10n);
@@ -114,8 +114,8 @@ ConfigurationPathWords configurationPathWords(AppLocalizations l10n, Configurati
     DeploymentEntity.validationRules when row.isNotEmpty => (
       part: part,
       row: eventTypeWord(l10n, row),
-      field: configurationColumnName(l10n, path.field),
+      field: _columnName(l10n, path.field),
     ),
-    _ => (part: part, row: row, field: configurationColumnName(l10n, path.field)),
+    _ => (part: part, row: row, field: _columnName(l10n, path.field)),
   };
 }

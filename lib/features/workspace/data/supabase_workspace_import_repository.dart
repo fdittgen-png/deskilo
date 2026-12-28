@@ -61,7 +61,7 @@ class SupabaseWorkspaceImportRepository implements WorkspaceImportRepository {
     String workspaceId,
     Map<String, Object?> configuration,
   ) async {
-    final result = await _client.rpc<dynamic>('preview_workspace_configuration', params: {
+    final result = await _client.rpc<Object?>('preview_workspace_configuration', params: {
       'p_workspace_id': workspaceId,
       'p_configuration': configuration,
       // the mode of the import above: a preview in another one would promise something else

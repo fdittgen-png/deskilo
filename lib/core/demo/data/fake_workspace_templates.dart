@@ -4,7 +4,6 @@
 // files; the state it reads is `FakeWorkspaceState`.
 import 'dart:async';
 
-import 'package:deskilo/features/workspace/domain/configuration_refusal.dart';
 import 'package:deskilo/features/workspace/domain/template_inspection.dart';
 import 'package:deskilo/features/workspace/domain/template_outline.dart';
 import 'package:deskilo/features/workspace/domain/template_preview.dart';
@@ -39,27 +38,48 @@ mixin FakeWorkspaceTemplates on FakeWorkspaceState
       templateId: templateId,
       groups: groups,
     ));
-    final stays = _staysOf(templateId, groups);
-    return stays.isEmpty || templateApplyResult.refused.isNotEmpty
-        ? templateApplyResult
-        : TemplateApplyResult(refused: stays);
+    return _answerOf(templateId, groups);
   }
 
-  /// What the preview of [templateId] said of the rows that stay as they are here, in the [groups] that are applied: the
-  /// answer after applying says the same.
-  List<ConfigurationRefusal> _staysOf(String templateId, List<String>? groups) => [
-        for (final group in templatePreviews[templateId]?.groups ?? const <TemplateGroupPreview>[])
-          if (groups == null || groups.contains(group.wire))
-            for (final n in group.notes)
-              ...ConfigurationRefusal.ofItem(
-                  n.entity, {'key': n.name, 'reason': n.reason.wire, 'fields': n.fields}),
-      ];
+  /// The rows of a configuration that stay as they are here, by its id, as the server lists them.
+  final _stays = <String, List<Map<String, Object?>>>{};
+
+  /// Lets the preview of [templateId] name [items], rows that stay as they are here, among its prices; the answer after
+  /// applying says the same.
+  void seedRowsThatStay(String templateId, List<Map<String, Object?>> items) {
+    final counts = templates.firstWhere((t) => t.id == templateId).counts;
+    _stays[templateId] = items;
+    templatePreviews[templateId] = TemplatePreview.fromJson({
+      'compatibility': 'supported',
+      'groups': [
+        {
+          'group': TemplateGroup.space.wire,
+          'state': 'new',
+          'items': List.filled(counts.seats + counts.desks + counts.levels, const {'op': 'add'}),
+        },
+        {'group': TemplateGroup.pricingCredits.wire, 'state': 'change', 'items': items},
+      ],
+    });
+  }
+
+  /// The answer to applying the [groups] of [templateId]: a seeded one, or the rows its preview said stay.
+  TemplateApplyResult _answerOf(String templateId, List<String>? groups) {
+    final items = groups == null || groups.contains(TemplateGroup.pricingCredits.wire) ? _stays[templateId] : null;
+    if (items == null || templateApplyResult.refused.isNotEmpty) return templateApplyResult;
+    return TemplateApplyResult.fromResult({
+      'refused': [
+        for (final i in items)
+          for (final field in (i['fields'] as List?) ?? const [''])
+            {'entity': i['entity'], 'code': i['reason'], 'name': i['key'], 'field': field},
+      ],
+    });
+  }
 
   @override
-  Future<List<ConfigurationRefusal>> leftOutOf(String workspaceId) async =>
+  Future<TemplateApplyResult> leftOutOf(String workspaceId) async =>
       createRequests.any((r) => r.templateId != null) || appliedTemplates.any((a) => a.workspaceId == workspaceId)
-          ? templateApplyResult.refused
-          : const [];
+          ? templateApplyResult
+          : const TemplateApplyResult();
 
   @override
   Future<TemplatePublication> templatePublicationPreview(

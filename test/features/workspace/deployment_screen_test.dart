@@ -7,7 +7,6 @@
 import 'dart:async';
 
 import 'package:deskilo/app/app.dart';
-import 'package:deskilo/features/workspace/domain/configuration_refusal.dart';
 import 'package:deskilo/features/workspace/domain/deployment.dart';
 import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
 import 'package:flutter/material.dart';
@@ -25,7 +24,7 @@ Future<(FakeWorkspaceRepository, FakeDeploymentRepository)> _pump(
   Map<String, dynamic> flags = const {},
   List<Deployment> journal = const [],
   String? targetCountry,
-  Map<String, List<ConfigurationRefusal>> left = const {},
+  Map<String, List<Map<String, Object?>>> left = const {},
 }) async {
   final workspace = FakeWorkspaceRepository.withWorkspace(featureFlags: flags);
   final base = workspace.workspaces[0];
@@ -147,8 +146,7 @@ void main() {
   testWidgets('a row that stays out is named with its reason before the deployment and after it', (tester) async {
     await _pump(tester, onDev: false, left: const {
       'document_design': [
-        ConfigurationRefusal(
-            entity: 'price_rules', code: ConfigurationRefusalCode.unlinked, name: 'Studio', field: 'place'),
+        {'op': 'add', 'key': 'Studio', 'reason': 'unlinked', 'fields': ['place']},
       ],
     });
     await _reach(tester, const ValueKey('deploy-entity-document_design'));

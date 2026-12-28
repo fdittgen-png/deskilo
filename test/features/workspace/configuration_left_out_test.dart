@@ -3,6 +3,7 @@
 // What stays out of a configuration is said before and after: for a file, for a deployment and for a business that was
 // created from one.
 import 'package:deskilo/core/demo/data/demo_configuration_fence.dart';
+import 'package:deskilo/features/workspace/application/local_needs.dart';
 import 'package:deskilo/features/workspace/application/workspace_backup_commands.dart';
 import 'package:deskilo/features/workspace/domain/configuration_refusal.dart';
 import 'package:deskilo/features/workspace/domain/deployment.dart';
@@ -19,7 +20,7 @@ import '../../helpers/pump_app.dart';
 /// A server on which what a creation left out cannot be read.
 class _Unreadable extends FakeWorkspaceRepository {
   @override
-  Future<List<ConfigurationRefusal>> leftOutOf(String workspaceId) async => throw Exception('offline');
+  Future<TemplateApplyResult> leftOutOf(String workspaceId) async => throw Exception('offline');
 }
 
 /// Records each configuration that arrives.
@@ -52,6 +53,10 @@ Future<void> _run(WidgetTester tester, Future<void> Function(BuildContext, Widge
   await tester.pumpAndSettle();
 }
 
+/// Says what stayed out of a workspace created from [templateId], as the creation page does.
+Future<void> _say(BuildContext context, WidgetRef ref, String? templateId) =>
+    sayWhatStayedOut(context, whatStayedOut(ref, 'ws-new', templateId));
+
 const _pass = ConfigurationRefusal(
     entity: 'passes', code: ConfigurationRefusalCode.currency, name: 'Ten classes', field: 'price');
 
@@ -77,16 +82,16 @@ void main() {
   });
 
   testWidgets('who creates a business from a configuration reads what stayed out', (tester) async {
-    await _run(tester, (context, ref) => sayWhatStayedOut(context, ref, 'ws-new', 'tpl'), workspace: _created());
+    await _run(tester, (context, ref) => _say(context, ref, 'tpl'), workspace: _created());
     expect(find.byKey(const Key('configurationRefusals')), findsOneWidget);
     expect(find.textContaining('Ten classes'), findsOneWidget);
     expect(find.text('Open'), findsNothing, reason: 'the setup guide comes next');
   });
 
   testWidgets('a business without a configuration, and one the list cannot be read of, go on', (tester) async {
-    await _run(tester, (context, ref) => sayWhatStayedOut(context, ref, 'ws-new', null), workspace: _created());
+    await _run(tester, (context, ref) => _say(context, ref, null), workspace: _created());
     expect(find.byKey(const Key('configurationRefusals')), findsNothing);
-    await _run(tester, (context, ref) => sayWhatStayedOut(context, ref, 'ws-new', 'tpl'), workspace: _Unreadable());
+    await _run(tester, (context, ref) => _say(context, ref, 'tpl'), workspace: _Unreadable());
     expect(tester.takeException(), isNull);
     expect(find.byKey(const Key('configurationRefusals')), findsNothing);
   });

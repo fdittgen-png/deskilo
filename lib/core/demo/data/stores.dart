@@ -11,13 +11,11 @@ import 'dart:typed_data' show Uint8List;
 import 'package:deskilo/core/backend/backend_settings.dart';
 import 'package:deskilo/core/badge/app_badge.dart';
 import 'package:deskilo/core/cache/cache_store.dart';
-import 'package:deskilo/core/demo/data/demo_configuration_fence.dart';
 import 'package:deskilo/core/scan/front_camera.dart';
 import 'package:deskilo/core/storage/active_workspace_store.dart';
-import 'package:deskilo/features/workspace/domain/configuration_refusal.dart';
 import 'package:deskilo/features/workspace/domain/workspace_export_bundle.dart';
-import 'package:deskilo/features/workspace/domain/workspace_import.dart';
-import 'package:deskilo/features/workspace/domain/workspace_xml.dart';
+
+export 'package:deskilo/core/demo/data/demo_configuration_fence.dart' show InMemoryWorkspaceImport;
 
 /// In-memory [CacheStore] so widget tests never touch the filesystem.
 class InMemoryCacheStore implements CacheStore {
@@ -168,73 +166,4 @@ class FakeWorkspaceFiles implements WorkspaceFilesRepository {
   @override
   Future<List<ExportedTable>> fetchRecords(String workspaceId) async =>
       records;
-}
-
-/// #1373 — the configuration import and export, in memory.
-///
-/// Demo has no server to import into, so this keeps the tree the session
-/// exported and hands it back: enough for the journey that shows what an
-/// export looks like, and nothing that could reach a project.
-class InMemoryWorkspaceImport implements WorkspaceImportRepository {
-  InMemoryWorkspaceImport({this.placeOf});
-
-  /// #4028 — the currency and country of a Demo business: its export
-  /// states them, and an import into another one is fenced as the
-  /// server fences it (0779).
-  final ({String currency, String country})? Function(String workspaceId)? placeOf;
-
-  final Map<String, Map<String, Object?>> configurations = {};
-  final List<String> importedPlans = [];
-
-  @override
-  Future<void> importFloorPlan(String workspaceId, WorkspaceXmlData data) async {
-    importedPlans.add(workspaceId);
-  }
-
-  @override
-  Future<Map<String, Object?>> exportConfiguration(String workspaceId) async {
-    final tree = configurations[workspaceId] ?? const <String, Object?>{};
-    final place = placeOf?.call(workspaceId);
-    if (place == null) return tree;
-    return {
-      ...tree,
-      'workspace': {
-        ...?(tree['workspace'] as Map?)?.cast<String, Object?>(),
-        'currency_code': place.currency,
-        'country_code': place.country,
-      },
-    };
-  }
-
-  @override
-  Future<List<ConfigurationRefusal>> importConfiguration(
-      String workspaceId, Map<String, Object?> configuration) async {
-    final taken = _taken(workspaceId, configuration);
-    // A part that arrives alone changes that part only, as on the server.
-    final standing = configurations[workspaceId];
-    final (own, arrived) = (standing?['tables'], taken.configuration['tables']);
-    configurations[workspaceId] = {
-      ...?standing,
-      ...taken.configuration,
-      if (own is Map || arrived is Map)
-        'tables': {if (own is Map) ...own.cast<String, Object?>(), if (arrived is Map) ...arrived.cast<String, Object?>()},
-    }..remove('plan_follows');
-    return taken.refused;
-  }
-
-  @override
-  Future<List<ConfigurationRefusal>> previewConfiguration(
-          String workspaceId, Map<String, Object?> configuration) async =>
-      _taken(workspaceId, configuration).refused;
-
-  /// What the business [workspaceId] takes of [configuration], and what stays out: the preview and the import say the
-  /// same because both ask here.
-  ({Map<String, Object?> configuration, List<ConfigurationRefusal> refused}) _taken(
-      String workspaceId, Map<String, Object?> configuration) {
-    final clashes = withoutDemoClashes(configuration, configurations[workspaceId] ?? const {});
-    final place = placeOf?.call(workspaceId);
-    if (place == null) return clashes;
-    final fenced = fenceDemoConfiguration(clashes.configuration, currency: place.currency, country: place.country);
-    return (configuration: fenced.configuration, refused: [...clashes.refused, ...fenced.refused]);
-  }
 }

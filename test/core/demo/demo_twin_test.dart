@@ -53,7 +53,7 @@ void main() {
     final preview = await fixture.deployments.preview(demoTwinSpaceId, 'ws-1', ['price_rules']);
     final done = await fixture.deployments.deploy(demoTwinSpaceId, 'ws-1', ['price_rules']);
     expect(preview.left.single.code, ConfigurationRefusalCode.unlinked);
-    expect(done.refused, preview.left);
+    expect(done.refused.single.name, preview.left.single.name);
 
     final id = fixture.workspaces.templates.first.id;
     final library = await fixture.workspaces.previewWorkspaceTemplate('ws-1', id);

@@ -90,6 +90,9 @@
 # review {"path":"test/features/money/my_finances_selection_test.dart","before":44,"after":46,"invariant":"#5540 on a phone the sum of the chosen invoices waits until it is asked for, and an invoice billed to a customer cannot be chosen with the others: the reveal and the choice settle before the bar is read","cost":"two settles, under 1 s"}
 # review {"path":"test/ux/demo_me_studio_journey_test.dart","before":0,"after":11,"invariant":"#5540 the acts of a class stand in its details: the panel settles open before the act, its question and the list under it are read, at a phone's and at a desk's width","cost":"6 test cases, about 9 s locally"}
 # review {"path":"test/features/reservations/my_reservations_body_test.dart","before":0,"after":10,"invariant":"#5540 the list of what a person holds: each read page, the period picker and the businesses of two servers settle once before the lines and their places are read","cost":"one settle more than before, the file runs in about 5 s locally"}
+# review {"path":"test/features/workspace/deployment_screen_test.dart","before":23,"after":28,"invariant":"the longer list of parts is scrolled to a part before it is ticked, and one journey reads a row that stays out before the deployment and after it","cost":"five settles of a page without a running animation, under one second"}
+# review {"path":"test/features/workspace/template_results_export_test.dart","before":10,"after":11,"invariant":"a value is found by its technical name as well as by its words","cost":"one settle after typing"}
+# review {"path":"test/features/workspace/workspace_xml_import_screen_test.dart","before":15,"after":16,"invariant":"the preview of a file is read and then left without a change","cost":"one settle after closing a dialog"}
 19 test/app/desk_members/members_desk_test.dart
 11 test/app/entry_intents_flow_test.dart
 27 test/app/shell/desk_routes_test.dart
@@ -229,7 +232,7 @@
 10 test/features/workspace/bi_toolbar_test.dart
 11 test/features/workspace/bi_views_test.dart
 10 test/features/workspace/colours_screen_test.dart
-23 test/features/workspace/deployment_screen_test.dart
+28 test/features/workspace/deployment_screen_test.dart
 10 test/features/workspace/environment_banner_test.dart
 10 test/features/workspace/holiday_import_flow_test.dart
 17 test/features/workspace/invitation_journey_test.dart
@@ -249,13 +252,13 @@
 17 test/features/workspace/setup_desk_test.dart
 17 test/features/workspace/template_capability_search_test.dart
 11 test/features/workspace/template_discovery_journey_test.dart
-10 test/features/workspace/template_results_export_test.dart
+11 test/features/workspace/template_results_export_test.dart
 14 test/features/workspace/workspace_code_test.dart
 34 test/features/workspace/workspace_library_test.dart
 12 test/features/workspace/workspace_readiness_test.dart
 49 test/features/workspace/workspace_settings_screen_test.dart
 10 test/features/workspace/workspace_xml_export_test.dart
-15 test/features/workspace/workspace_xml_import_screen_test.dart
+16 test/features/workspace/workspace_xml_import_screen_test.dart
 11 test/ux/demo_me_studio_journey_test.dart
 14 test/ux/first_booking_journey_test.dart
 10 test/ux/journey_contracts_test.dart

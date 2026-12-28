@@ -7,7 +7,6 @@
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../../core/data/paged_fetch.dart';
-import '../domain/configuration_refusal.dart';
 import '../domain/template_inspection.dart';
 import '../domain/template_outline.dart';
 import '../domain/template_preview.dart';
@@ -79,14 +78,14 @@ mixin SupabaseWorkspaceTemplates {
   }
 
   /// Read from the application the server kept, under its own policy.
-  Future<List<ConfigurationRefusal>> leftOutOf(String workspaceId) async {
+  Future<TemplateApplyResult> leftOutOf(String workspaceId) async {
     final rows = await client
         .from('workspace_template_applications')
         .select('result')
         .eq('workspace_id', workspaceId)
         .order('applied_at', ascending: false)
         .limit(1);
-    return ConfigurationRefusal.listFrom(rows.firstOrNull?['result']);
+    return TemplateApplyResult.fromResult(rows.firstOrNull?['result']);
   }
 
   Future<String> saveWorkspaceAsTemplate(

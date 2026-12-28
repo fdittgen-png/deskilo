@@ -123,6 +123,7 @@ You settled the configuration on one side and want the other to have it.
 **Good to know**
 
 - A deployment always goes into the side you stand on. Nothing can be pushed onto the other side by mistake.
+- The preview names each row that stays out, with the reason; after the deployment you read the same again.
 - Every deployment lands in the **Journal**. **Roll back** on the latest one puts back what the side held before.
 - Floor plans are merged: what only this side has is kept, because a seat may hold a booking. Badge tags never travel.
 - Members, bookings, invoices, payments, events and credentials never travel.
