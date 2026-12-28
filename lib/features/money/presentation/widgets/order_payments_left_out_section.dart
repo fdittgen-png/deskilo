@@ -115,7 +115,7 @@ class _OrderPaymentsLeftOutSectionState extends ConsumerState<OrderPaymentsLeftO
           Text(l10n.orderPaymentsLeftOutTitle, style: Theme.of(context).textTheme.titleSmall),
           Text(l10n.orderPaymentsLeftOutIntro),
           for (final row in rows) ...[
-            const SizedBox(height: AppSpacing.sm),
+            const SizedBox(height: AppSpacing.md),
             ..._row(row, opens: orders, makes: orders && issues && row.canBeMade),
           ],
         ],

@@ -283,7 +283,7 @@ void main() {
         testWidgets('fits at ${width.toInt()} in German', (tester) async {
           listed = [
             _paid('1', 'not_made', earlier: true),
-            _paid('2', 'missing', missing: ['buyer_address', 'seller_legal_id']),
+            _paid('2', 'missing', missing: ['buyer_address', 'seller_address']),
             _paid('3', 'country'),
           ];
           await open(tester, theReturn: theReturn, width: width, locale: const Locale('de'));
