@@ -10,7 +10,7 @@ declare
   v_sides text[] := array(select s.side from (values ('buyer', 'managePurchases'), ('seller', 'manageBillingCustomers')) s(side, right_key)
                            where public.is_member_of(p_workspace_id) and public.has_permission(p_workspace_id, s.right_key));
 begin
-  if auth.uid() is null or public.mcp_is_delegated() or cardinality(v_sides) = 0 then
+  if public.mcp_is_delegated() or cardinality(v_sides) = 0 then
     raise exception 'not allowed to read the links' using errcode = 'DKN01';
   end if;
   return jsonb_build_object(

@@ -21859,11 +21859,11 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get featureBusinessesOnOtherServersDesc =>
-      'Connect a supplier or a customer with their business on another DesKilo server.';
+      'Verbinden Sie einen Lieferanten oder Kunden mit seinem Betrieb auf einem anderen DesKilo-Server.';
 
   @override
   String get featureBusinessesOnOtherServersTitle =>
-      'Businesses on other servers';
+      'Betriebe auf anderen Servern';
 
   @override
   String get featureBusinessesSummaryDesc =>
@@ -23699,6 +23699,10 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get featureWhenOffBookingPolicies =>
       'Die gespeicherten Regeln für vergangene Buchungen, minutengenaue Buchungen und Check-outs gelten weiter; nur die Seite dafür entfällt.';
+
+  @override
+  String get featureWhenOffBusinessesOnOtherServers =>
+      'Bestehende Verbindungen bleiben, wie sie sind, und lassen sich anhalten oder beenden; nur neue sind nicht möglich.';
 
   @override
   String get featureWhenOffCaptureProtection =>
@@ -51907,6 +51911,18 @@ class AppLocalizationsDe extends AppLocalizations {
   String get refusalInboxAlreadyHere => 'Diese Rechnung ist schon im Eingang.';
 
   @override
+  String get refusalLinkedServersAddress =>
+      'Die Adresse eines Servers besteht aus https:// und seinem Namen, zum Beispiel https://desk.example.org, ohne etwas dahinter.';
+
+  @override
+  String get refusalLinkedServersOwn =>
+      'Das ist die Adresse dieses Servers. Geben Sie die Adressen anderer Server ein.';
+
+  @override
+  String get refusalLinkedServersTooMany =>
+      'Das sind mehr Server, als die Liste fasst. Nehmen Sie heraus, was Sie nicht mehr brauchen.';
+
+  @override
   String refusalMainStoreExpired(String held, String asked) {
     return 'Das Hauptlager enthält nur $held von den $asked, die dieser Verkauf verlangt, die verkäuflich sind: der Rest ist abgelaufen. Nichts wurde entnommen und der Verkauf wurde nicht bestätigt.';
   }
@@ -51938,6 +51954,50 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get refusalOrderDepositUnpaid =>
       'Eine Anzahlungsrechnung zu diesem Auftrag ist noch offen. Erfassen Sie die Zahlung bei dieser Rechnung.';
+
+  @override
+  String get refusalOtherServerCardChanged =>
+      'Die Angaben des anderen Betriebs haben sich geändert. Sehen Sie sie noch einmal an, bevor Sie zustimmen.';
+
+  @override
+  String get refusalOtherServerDeclined =>
+      'Der andere Server hat das nicht angenommen. Bitten Sie den anderen Betrieb, das mit seinem Betreiber zu prüfen.';
+
+  @override
+  String get refusalOtherServerInvitation =>
+      'Diese Einladung gilt nicht mehr oder ist nicht vollständig. Bitten Sie den anderen Betrieb um eine neue.';
+
+  @override
+  String get refusalOtherServerLinkState =>
+      'Die Verbindung lässt das jetzt nicht zu: Nicht beide haben zugestimmt, oder sie ist beendet.';
+
+  @override
+  String get refusalOtherServerLiveWithTest =>
+      'Ein echter Betrieb verbindet sich nur mit einem echten, ein Testbetrieb nur mit einem Testbetrieb.';
+
+  @override
+  String get refusalOtherServerNoAddress =>
+      'Dieser Server kennt seine eigene Adresse noch nicht. Zuerst schließt sein Betreiber die Einrichtung ab.';
+
+  @override
+  String get refusalOtherServerNotNamed =>
+      'Diese beiden Server arbeiten noch nicht zusammen. Zuerst trägt der Betreiber jedes Servers den anderen ein.';
+
+  @override
+  String get refusalOtherServerOtherBusiness =>
+      'Diese Einladung stammt von einem anderen Betrieb als dem, mit dem Sie verbunden sind.';
+
+  @override
+  String get refusalOtherServerOwn =>
+      'Diese Einladung stammt von Ihrem eigenen Server. Sie ist für einen Betrieb auf einem anderen Server gedacht.';
+
+  @override
+  String get refusalOtherServerPartyLinked =>
+      'Dieser Lieferant oder Kunde ist schon mit einem Betrieb auf einem anderen Server verbunden. Beenden Sie zuerst diese Verbindung.';
+
+  @override
+  String get refusalOtherServerSilent =>
+      'Der andere Server antwortet nicht. Versuchen Sie es später noch einmal.';
 
   @override
   String get refusalPayableHeld =>
@@ -56826,6 +56886,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'adressbuch, kundenkartei, debitoren, zum mitglied machen';
 
   @override
+  String get searchWordsFunctionBusinessesOnOtherServers =>
+      'anderer Server, eigener Server, verbinden, Lieferant, Kunde, Partner, Einladung';
+
+  @override
   String get searchWordsFunctionCalendarFileExport =>
       'ical, outlook, google kalender';
 
@@ -57068,6 +57132,10 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get searchWordsSettingInstanceBusinesses =>
       'server voll, kapazität, grenze, wie viele, neuer betrieb, server schließen, mandanten';
+
+  @override
+  String get searchWordsSettingInstanceLinks =>
+      'anderer Server, Serveradresse, verbinden, Einladung, Nachricht';
 
   @override
   String get searchWordsSettingLocaleDefaultCurrency =>
@@ -61440,6 +61508,18 @@ class AppLocalizationsDe extends AppLocalizations {
       'Sekunden zwischen zwei Aktualisierungen der Identitätsstatus, die ein Workspace-Server hält. Unter der Gültigkeit halten.';
 
   @override
+  String get settingHintInstanceLinkInvitationDays =>
+      'Nach diesen Tagen kann niemand die Einladung mehr nutzen, und eine neue ist nötig.';
+
+  @override
+  String get settingHintInstanceLinkTellAfterDays =>
+      'Antwortet ein anderer Server so lange nicht, steht das an der Verbindung. Die Nachricht wird weiter versucht.';
+
+  @override
+  String get settingHintInstanceLinkedServers =>
+      'Betriebe hier können sich nur mit Betrieben auf diesen Servern verbinden. Der Betreiber des Servers ändert die Liste.';
+
+  @override
   String get settingHintInstanceMaxBusinesses =>
       'Wie viele Betriebe dieser Server aufnimmt. Der Betreiber des Servers ändert es unter Diagnose.';
 
@@ -62263,6 +62343,18 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get settingLabelIdentityStatusReconcileSeconds =>
       'Aktualisierung des Identitätsstatus';
+
+  @override
+  String get settingLabelInstanceLinkInvitationDays =>
+      'Tage, die eine Einladung an einen anderen Server gilt';
+
+  @override
+  String get settingLabelInstanceLinkTellAfterDays =>
+      'Tage, bis eine nicht zugestellte Nachricht gemeldet wird';
+
+  @override
+  String get settingLabelInstanceLinkedServers =>
+      'Andere Server, mit denen dieser Server arbeitet';
 
   @override
   String get settingLabelInstanceMaxBusinesses => 'Betriebe auf diesem Server';

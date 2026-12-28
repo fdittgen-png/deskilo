@@ -28,7 +28,7 @@ begin
     v_ts := (h ->> 'x-deskilo-timestamp')::bigint;
     v_given := decode(h ->> 'x-deskilo-signature', 'hex');
     v_link := split_part(v_key_id, ':', 2)::uuid;
-  exception when others then
+  exception when data_exception or statement_too_complex then
     return jsonb_build_object('outcome', 'malformed');
   end;
   if h ->> 'x-deskilo-protocol' is distinct from '1' or h ->> 'x-deskilo-purpose' is distinct from 'business_link'

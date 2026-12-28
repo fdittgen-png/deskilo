@@ -23461,6 +23461,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'The rules you stored for past bookings, bookings by the minute and check-outs keep applying; only the page for them goes.';
 
   @override
+  String get featureWhenOffBusinessesOnOtherServers =>
+      'Connections that exist stay as they are and can be paused or ended; only new ones cannot be made.';
+
+  @override
   String get featureWhenOffCaptureProtection =>
       'Screenshots of a conversation are possible again, and nobody is told about them.';
 
@@ -51407,6 +51411,18 @@ class AppLocalizationsEn extends AppLocalizations {
   String get refusalInboxAlreadyHere => 'This invoice is already in the inbox.';
 
   @override
+  String get refusalLinkedServersAddress =>
+      'The address of a server is https:// and its name, for example https://desk.example.org, with nothing after it.';
+
+  @override
+  String get refusalLinkedServersOwn =>
+      'This is the address of this server. Enter the addresses of other servers.';
+
+  @override
+  String get refusalLinkedServersTooMany =>
+      'These are more servers than the list holds. Take out those you no longer need.';
+
+  @override
   String refusalMainStoreExpired(String held, String asked) {
     return 'The main store holds only $held of the $asked this sale asks for that is fit to sell: the rest is past its date. Nothing was taken and the sale was not confirmed.';
   }
@@ -51438,6 +51454,50 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get refusalOrderDepositUnpaid =>
       'A deposit invoice of this order is still unpaid. Record the payment on that invoice.';
+
+  @override
+  String get refusalOtherServerCardChanged =>
+      'What the other business says about itself has changed. Look at it again before you agree.';
+
+  @override
+  String get refusalOtherServerDeclined =>
+      'The other server did not accept this. Ask the other business to look at it with their operator.';
+
+  @override
+  String get refusalOtherServerInvitation =>
+      'This invitation can no longer be used, or it is not complete. Ask the other business for a new one.';
+
+  @override
+  String get refusalOtherServerLinkState =>
+      'The connection does not allow this now: it is not agreed to by both, or it has ended.';
+
+  @override
+  String get refusalOtherServerLiveWithTest =>
+      'A live business connects only with a live business, and a test business only with a test business.';
+
+  @override
+  String get refusalOtherServerNoAddress =>
+      'This server does not know its own address yet. Its operator finishes the setup first.';
+
+  @override
+  String get refusalOtherServerNotNamed =>
+      'These two servers do not work together yet. The operator of each server names the other one first.';
+
+  @override
+  String get refusalOtherServerOtherBusiness =>
+      'This invitation is from a different business than the one you are connected with.';
+
+  @override
+  String get refusalOtherServerOwn =>
+      'This invitation comes from your own server. It is meant for a business on another server.';
+
+  @override
+  String get refusalOtherServerPartyLinked =>
+      'This supplier or customer is already connected with a business on another server. End that connection first.';
+
+  @override
+  String get refusalOtherServerSilent =>
+      'The other server does not answer. Try again later.';
 
   @override
   String get refusalPayableHeld =>
@@ -56276,6 +56336,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'client, address book, make a member';
 
   @override
+  String get searchWordsFunctionBusinessesOnOtherServers =>
+      'other server, own server, connect, supplier, customer, partner, invitation';
+
+  @override
   String get searchWordsFunctionCalendarFileExport => 'ical, outlook';
 
   @override
@@ -56500,6 +56564,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get searchWordsSettingInstanceBusinesses =>
       'server full, capacity, limit, how many, new business, close server, tenants';
+
+  @override
+  String get searchWordsSettingInstanceLinks =>
+      'other server, server address, connect, invitation, message';
 
   @override
   String get searchWordsSettingLocaleDefaultCurrency => 'euro, pound, dollar';
@@ -60829,6 +60897,18 @@ class AppLocalizationsEn extends AppLocalizations {
       'Seconds between two refreshes of the identity statuses a workspace server holds. Keep it below the status lifetime.';
 
   @override
+  String get settingHintInstanceLinkInvitationDays =>
+      'After these days nobody can use the invitation any more, and a new one is made.';
+
+  @override
+  String get settingHintInstanceLinkTellAfterDays =>
+      'When another server has not answered for this long, the connection says so. The message is still tried again.';
+
+  @override
+  String get settingHintInstanceLinkedServers =>
+      'Businesses here can connect only with businesses on these servers. The server\'s operator changes the list.';
+
+  @override
   String get settingHintInstanceMaxBusinesses =>
       'How many businesses this server takes. The server\'s operator changes it under Diagnostics.';
 
@@ -61647,6 +61727,18 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get settingLabelIdentityStatusReconcileSeconds =>
       'Identity status refresh';
+
+  @override
+  String get settingLabelInstanceLinkInvitationDays =>
+      'Days an invitation to another server stays open';
+
+  @override
+  String get settingLabelInstanceLinkTellAfterDays =>
+      'Days before a message that does not arrive is reported';
+
+  @override
+  String get settingLabelInstanceLinkedServers =>
+      'Other servers this server works with';
 
   @override
   String get settingLabelInstanceMaxBusinesses => 'Businesses on this server';

@@ -77,9 +77,12 @@ const CODES: Record<string, string> = {
   invitation_expired: "DKR07",
   environment_differs: "DKR09",
   same_business: "DKR10",
-  other_business: "DKR10",
   party_linked: "DKR11",
+  other_business: "DKR15",
+  no_answer: "DKR08",
 };
+/** The other server refused with a word a person can do nothing about here. */
+const REFUSED_THERE = "DKR16";
 
 /** Sends one signed message. Whatever goes wrong on the way is "no_answer": the same message is sent again. */
 export async function send(message: Row, fetcher: typeof fetch): Promise<Reply> {
@@ -144,7 +147,7 @@ async function sendDue(deps: Deps): Promise<Response> {
 
 /** The refusal a person reads for what the other server [outcome] said. */
 function refused(outcome: string): Response {
-  return refuse(outcome, 409, undefined, { code: CODES[outcome] ?? "DKR08" });
+  return refuse(outcome, 409, undefined, { code: CODES[outcome] ?? REFUSED_THERE });
 }
 
 /** A text of the card, no longer than one can be. */

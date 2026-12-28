@@ -36291,6 +36291,12 @@ abstract class AppLocalizations {
   /// **'The rules you stored for past bookings, bookings by the minute and check-outs keep applying; only the page for them goes.'**
   String get featureWhenOffBookingPolicies;
 
+  /// what the feature businessesOnOtherServers does when it is off, under "When it is off" and in the list of features
+  ///
+  /// In en, this message translates to:
+  /// **'Connections that exist stay as they are and can be paused or ended; only new ones cannot be made.'**
+  String get featureWhenOffBusinessesOnOtherServers;
+
   /// what the feature captureProtection does when it is off, under "When it is off" and in the list of features
   ///
   /// In en, this message translates to:
@@ -78479,6 +78485,24 @@ abstract class AppLocalizations {
   /// **'This invoice is already in the inbox.'**
   String get refusalInboxAlreadyHere;
 
+  /// DKS02, reason server_address: a text in the list of other servers is no address of a server
+  ///
+  /// In en, this message translates to:
+  /// **'The address of a server is https:// and its name, for example https://desk.example.org, with nothing after it.'**
+  String get refusalLinkedServersAddress;
+
+  /// DKS02, reason own_server: the operator named this very server
+  ///
+  /// In en, this message translates to:
+  /// **'This is the address of this server. Enter the addresses of other servers.'**
+  String get refusalLinkedServersOwn;
+
+  /// DKS02, reason too_many: the list of other servers is longer than the server keeps
+  ///
+  /// In en, this message translates to:
+  /// **'These are more servers than the list holds. Take out those you no longer need.'**
+  String get refusalLinkedServersTooMany;
+
   /// #4170 a sale refused for what the main store holds
   ///
   /// In en, this message translates to:
@@ -78526,6 +78550,72 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'A deposit invoice of this order is still unpaid. Record the payment on that invoice.'**
   String get refusalOrderDepositUnpaid;
+
+  /// DKR14: what the other business says of itself changed since it was shown
+  ///
+  /// In en, this message translates to:
+  /// **'What the other business says about itself has changed. Look at it again before you agree.'**
+  String get refusalOtherServerCardChanged;
+
+  /// DKR16: the other server refused, for a reason that lies there
+  ///
+  /// In en, this message translates to:
+  /// **'The other server did not accept this. Ask the other business to look at it with their operator.'**
+  String get refusalOtherServerDeclined;
+
+  /// DKR07: the invitation was used, has run out or cannot be read
+  ///
+  /// In en, this message translates to:
+  /// **'This invitation can no longer be used, or it is not complete. Ask the other business for a new one.'**
+  String get refusalOtherServerInvitation;
+
+  /// DKR12: the link is not in a state for this: not agreed to yet, or ended
+  ///
+  /// In en, this message translates to:
+  /// **'The connection does not allow this now: it is not agreed to by both, or it has ended.'**
+  String get refusalOtherServerLinkState;
+
+  /// DKR09: a live business and a test business
+  ///
+  /// In en, this message translates to:
+  /// **'A live business connects only with a live business, and a test business only with a test business.'**
+  String get refusalOtherServerLiveWithTest;
+
+  /// DKR13: this server does not know its own public address
+  ///
+  /// In en, this message translates to:
+  /// **'This server does not know its own address yet. Its operator finishes the setup first.'**
+  String get refusalOtherServerNoAddress;
+
+  /// DKR06: one of the two servers does not name the other among the servers it works with
+  ///
+  /// In en, this message translates to:
+  /// **'These two servers do not work together yet. The operator of each server names the other one first.'**
+  String get refusalOtherServerNotNamed;
+
+  /// DKR15: the business that answered is not the one of the link
+  ///
+  /// In en, this message translates to:
+  /// **'This invitation is from a different business than the one you are connected with.'**
+  String get refusalOtherServerOtherBusiness;
+
+  /// DKR10: the invitation was made on this very server or by this very business
+  ///
+  /// In en, this message translates to:
+  /// **'This invitation comes from your own server. It is meant for a business on another server.'**
+  String get refusalOtherServerOwn;
+
+  /// DKR11: this supplier or customer has a link already, here or on the other server
+  ///
+  /// In en, this message translates to:
+  /// **'This supplier or customer is already connected with a business on another server. End that connection first.'**
+  String get refusalOtherServerPartyLinked;
+
+  /// DKR08: the other server gave no answer
+  ///
+  /// In en, this message translates to:
+  /// **'The other server does not answer. Try again later.'**
+  String get refusalOtherServerSilent;
 
   /// #4968 purchase controls
   ///
@@ -85743,6 +85833,12 @@ abstract class AppLocalizations {
   /// **'client, address book, make a member'**
   String get searchWordsFunctionBillingCustomers;
 
+  /// search words of the function businessesOnOtherServers
+  ///
+  /// In en, this message translates to:
+  /// **'other server, own server, connect, supplier, customer, partner, invitation'**
+  String get searchWordsFunctionBusinessesOnOtherServers;
+
   /// never shown: everyday words, separated by commas, that lead the search to the function "Calendar file of a booking"; words a person would type, not a translation
   ///
   /// In en, this message translates to:
@@ -86120,6 +86216,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'server full, capacity, limit, how many, new business, close server, tenants'**
   String get searchWordsSettingInstanceBusinesses;
+
+  /// search words of the settings of connections with businesses on other servers
+  ///
+  /// In en, this message translates to:
+  /// **'other server, server address, connect, invitation, message'**
+  String get searchWordsSettingInstanceLinks;
 
   /// never shown: everyday words, separated by commas, that lead the search to the setting "Default currency"; words a person would type, not a translation
   ///
@@ -92714,6 +92816,24 @@ abstract class AppLocalizations {
   /// **'Seconds between two refreshes of the identity statuses a workspace server holds. Keep it below the status lifetime.'**
   String get settingHintIdentityStatusReconcileSeconds;
 
+  /// Setting of the installation instance.link_invitation_days: what it decides
+  ///
+  /// In en, this message translates to:
+  /// **'After these days nobody can use the invitation any more, and a new one is made.'**
+  String get settingHintInstanceLinkInvitationDays;
+
+  /// Setting of the installation instance.link_tell_after_days: what it decides
+  ///
+  /// In en, this message translates to:
+  /// **'When another server has not answered for this long, the connection says so. The message is still tried again.'**
+  String get settingHintInstanceLinkTellAfterDays;
+
+  /// Setting of the installation instance.linked_servers: what it decides and who changes it
+  ///
+  /// In en, this message translates to:
+  /// **'Businesses here can connect only with businesses on these servers. The server\'s operator changes the list.'**
+  String get settingHintInstanceLinkedServers;
+
   /// Setting of the installation instance.max_businesses: what it decides and where it is changed
   ///
   /// In en, this message translates to:
@@ -94009,6 +94129,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Identity status refresh'**
   String get settingLabelIdentityStatusReconcileSeconds;
+
+  /// Setting of the installation instance.link_invitation_days: its name
+  ///
+  /// In en, this message translates to:
+  /// **'Days an invitation to another server stays open'**
+  String get settingLabelInstanceLinkInvitationDays;
+
+  /// Setting of the installation instance.link_tell_after_days: its name
+  ///
+  /// In en, this message translates to:
+  /// **'Days before a message that does not arrive is reported'**
+  String get settingLabelInstanceLinkTellAfterDays;
+
+  /// Setting of the installation instance.linked_servers: its name
+  ///
+  /// In en, this message translates to:
+  /// **'Other servers this server works with'**
+  String get settingLabelInstanceLinkedServers;
 
   /// Setting of the installation instance.max_businesses: its name
   ///

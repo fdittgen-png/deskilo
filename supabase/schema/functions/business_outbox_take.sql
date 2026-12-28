@@ -14,7 +14,7 @@ begin
   perform pg_advisory_xact_lock(hashtextextended('business_outbox_take', 0));
   -- a server the operator took off the list gets nothing; its messages wait
   update public.business_outbox b set outcome = 'server_not_allowed', state = 'pending', lease_token = null, lease_until = null,
-         next_attempt_at = now() + interval '1 hour'
+         next_attempt_at = now() + make_interval(hours => 1)
    where public.business_outbox_origin(b) <> all (public.instance_linked_servers()) and b.next_attempt_at <= now()
      and (b.state = 'pending' or (b.state = 'sending' and b.lease_until < now()));
   select b.* into o from public.business_outbox b join public.remote_business_links k on k.link_id = b.link_id

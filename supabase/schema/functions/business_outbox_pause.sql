@@ -5,6 +5,5 @@ CREATE OR REPLACE FUNCTION public.business_outbox_pause(p_attempts integer)
  LANGUAGE sql
  SET search_path TO ''
 AS $function$
-  select least(interval '1 minute' * (2 ^ least(greatest(p_attempts, 1) - 1, 12)) * (1 + random() * 0.5),
-               interval '6 hours' * (1 - random() * 0.2))
+  select make_interval(secs => least(60 * (2 ^ least(greatest(p_attempts, 1) - 1, 12)) * (1 + random() * 0.5), 21600 * (1 - random() * 0.2)))
 $function$

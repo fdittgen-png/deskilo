@@ -377,7 +377,7 @@ begin
     v_ts := (h ->> 'x-deskilo-timestamp')::bigint;
     v_given := decode(h ->> 'x-deskilo-signature', 'hex');
     v_link := split_part(v_key_id, ':', 2)::uuid;
-  exception when others then
+  exception when data_exception or statement_too_complex then
     return jsonb_build_object('outcome', 'malformed');
   end;
   if h ->> 'x-deskilo-protocol' is distinct from '1' or h ->> 'x-deskilo-purpose' is distinct from 'business_link'
@@ -530,7 +530,7 @@ begin
   perform pg_advisory_xact_lock(hashtextextended('business_outbox_take', 0));
   -- a server the operator took off the list gets nothing; its messages wait
   update public.business_outbox b set outcome = 'server_not_allowed', state = 'pending', lease_token = null, lease_until = null,
-         next_attempt_at = now() + interval '1 hour'
+         next_attempt_at = now() + make_interval(hours => 1)
    where public.business_outbox_origin(b) <> all (public.instance_linked_servers()) and b.next_attempt_at <= now()
      and (b.state = 'pending' or (b.state = 'sending' and b.lease_until < now()));
   select b.* into o from public.business_outbox b join public.remote_business_links k on k.link_id = b.link_id
@@ -572,8 +572,7 @@ grant execute on function public.business_outbox_take(integer, uuid) to service_
 -- When to try again after [p_attempts] tries: from one minute, doubled each time, to six hours, with some chance in it.
 create function public.business_outbox_pause(p_attempts integer)
 returns interval language sql volatile set search_path = '' as $fn$
-  select least(interval '1 minute' * (2 ^ least(greatest(p_attempts, 1) - 1, 12)) * (1 + random() * 0.5),
-               interval '6 hours' * (1 - random() * 0.2))
+  select make_interval(secs => least(60 * (2 ^ least(greatest(p_attempts, 1) - 1, 12)) * (1 + random() * 0.5), 21600 * (1 - random() * 0.2)))
 $fn$;
 revoke execute on function public.business_outbox_pause(integer) from public, anon, authenticated;
 
@@ -1034,7 +1033,7 @@ declare
   v_sides text[] := array(select s.side from (values ('buyer', 'managePurchases'), ('seller', 'manageBillingCustomers')) s(side, right_key)
                            where public.is_member_of(p_workspace_id) and public.has_permission(p_workspace_id, s.right_key));
 begin
-  if auth.uid() is null or public.mcp_is_delegated() or cardinality(v_sides) = 0 then
+  if public.mcp_is_delegated() or cardinality(v_sides) = 0 then
     raise exception 'not allowed to read the links' using errcode = 'DKN01';
   end if;
   return jsonb_build_object(
@@ -1266,7 +1265,7 @@ declare
 begin
   begin
     v_raw := decode(p_body_b64, 'base64');
-  exception when others then
+  exception when data_exception or statement_too_complex then
     v_raw := null;
   end;
   if p_method is distinct from 'POST' or p_path is distinct from '/business-inbox' or coalesce(octet_length(v_raw), 0) not between 1 and 262144 then
@@ -1280,7 +1279,7 @@ begin
   v_event := (v ->> 'event')::uuid;
   begin
     v_body := convert_from(v_raw, 'UTF8')::jsonb;
-  exception when others then
+  exception when data_exception or statement_too_complex then
     v_body := null;
   end;
   if jsonb_typeof(v_body) is distinct from 'object' or v_body ->> 'link_id' is distinct from v_link::text
@@ -1333,9 +1332,9 @@ create function public.remote_link_secrets_purge()
 returns void language sql security definer set search_path = '' as $fn$
   update public.remote_link_invitations set ticket_secret_id = null where ticket_secret_id is not null and expires_at < now();
   delete from public.remote_link_handshakes h using public.remote_business_links l
-   where l.link_id = h.link_id and l.ended_at < now() - interval '30 days';
+   where l.link_id = h.link_id and l.ended_at < now() - make_interval(days => 30);
   update public.remote_business_links set out_secret_id = null, in_secret_id = null
-   where ended_at < now() - interval '30 days' and coalesce(out_secret_id, in_secret_id) is not null;
+   where ended_at < now() - make_interval(days => 30) and coalesce(out_secret_id, in_secret_id) is not null;
 $fn$;
 revoke execute on function public.remote_link_secrets_purge() from public, anon, authenticated;
 grant execute on function public.remote_link_secrets_purge() to service_role;

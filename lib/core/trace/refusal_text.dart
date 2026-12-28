@@ -11,6 +11,7 @@ import '../data/server_error.dart';
 import '../failure/app_failure.dart';
 import 'feature_refusals.dart';
 import 'named_component.dart';
+import 'other_server_refusals.dart';
 import 'refusal_action.dart';
 
 /// #1305 S2 — the refusals every surface can meet, whatever it was doing.
@@ -82,6 +83,9 @@ enum KnownRefusal {
   /// DKR05: the server takes no new business, because it holds as many as it takes or its operator closed it; the details say
   /// which. Nothing was created.
   serverTakesNoBusiness,
+
+  /// DKR06 to DKR16: a connection with a business on another server is refused, here or there; the code says why.
+  otherServer,
 
   /// #3636 — DKO12: the calendar was asked for more days than it shows at once.
   calendarRange,
@@ -194,6 +198,17 @@ const Map<String, KnownRefusal> _codedRefusals = {
   // #5287 -- a new workspace in a withdrawn currency (1218).
   DkCode.dkr04: KnownRefusal.currencyWithdrawn,
   DkCode.dkr05: KnownRefusal.serverTakesNoBusiness,
+  DkCode.dkr06: KnownRefusal.otherServer,
+  DkCode.dkr07: KnownRefusal.otherServer,
+  DkCode.dkr08: KnownRefusal.otherServer,
+  DkCode.dkr09: KnownRefusal.otherServer,
+  DkCode.dkr10: KnownRefusal.otherServer,
+  DkCode.dkr11: KnownRefusal.otherServer,
+  DkCode.dkr12: KnownRefusal.otherServer,
+  DkCode.dkr13: KnownRefusal.otherServer,
+  DkCode.dkr14: KnownRefusal.otherServer,
+  DkCode.dkr15: KnownRefusal.otherServer,
+  DkCode.dkr16: KnownRefusal.otherServer,
   // #3636 — the calendar's range (DKO12), and a member of another business (DKO13): this person may not read it.
   DkCode.dko12: KnownRefusal.calendarRange,
   DkCode.dko13: KnownRefusal.permission,
@@ -290,6 +305,7 @@ KnownRefusal? knownRefusalOf(Object error) {
 String? knownRefusalText(AppLocalizations l10n, Object error, {bool filming = false}) =>
     _tooSlowText(l10n, error) ??
     componentRefusalText(l10n, error) ??
+    otherServerRefusalText(l10n, error) ??
     _featureText(l10n, error, filming: filming) ??
     switch (knownRefusalOf(error)) {
       KnownRefusal.permission => l10n.refusalPermission,

@@ -17,7 +17,7 @@ declare
 begin
   begin
     v_raw := decode(p_body_b64, 'base64');
-  exception when others then
+  exception when data_exception or statement_too_complex then
     v_raw := null;
   end;
   if p_method is distinct from 'POST' or p_path is distinct from '/business-inbox' or coalesce(octet_length(v_raw), 0) not between 1 and 262144 then
@@ -31,7 +31,7 @@ begin
   v_event := (v ->> 'event')::uuid;
   begin
     v_body := convert_from(v_raw, 'UTF8')::jsonb;
-  exception when others then
+  exception when data_exception or statement_too_complex then
     v_body := null;
   end;
   if jsonb_typeof(v_body) is distinct from 'object' or v_body ->> 'link_id' is distinct from v_link::text

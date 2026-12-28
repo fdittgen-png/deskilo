@@ -31412,6 +31412,10 @@
   "@featureWhenOffBookingPolicies": {
     "description": "what the feature bookingPolicies does when it is off, under \"When it is off\" and in the list of features"
   },
+  "featureWhenOffBusinessesOnOtherServers": "Connections that exist stay as they are and can be paused or ended; only new ones cannot be made.",
+  "@featureWhenOffBusinessesOnOtherServers": {
+    "description": "what the feature businessesOnOtherServers does when it is off, under \"When it is off\" and in the list of features"
+  },
   "featureWhenOffCaptureProtection": "Screenshots of a conversation are possible again, and nobody is told about them.",
   "@featureWhenOffCaptureProtection": {
     "description": "what the feature captureProtection does when it is off, under \"When it is off\" and in the list of features"
@@ -68378,6 +68382,18 @@
   "@refusalInboxAlreadyHere": {
     "description": "an upload by hand of a document that is there"
   },
+  "refusalLinkedServersAddress": "The address of a server is https:// and its name, for example https://desk.example.org, with nothing after it.",
+  "@refusalLinkedServersAddress": {
+    "description": "DKS02, reason server_address: a text in the list of other servers is no address of a server"
+  },
+  "refusalLinkedServersOwn": "This is the address of this server. Enter the addresses of other servers.",
+  "@refusalLinkedServersOwn": {
+    "description": "DKS02, reason own_server: the operator named this very server"
+  },
+  "refusalLinkedServersTooMany": "These are more servers than the list holds. Take out those you no longer need.",
+  "@refusalLinkedServersTooMany": {
+    "description": "DKS02, reason too_many: the list of other servers is longer than the server keeps"
+  },
   "refusalMainStoreExpired": "The main store holds only {held} of the {asked} this sale asks for that is fit to sell: the rest is past its date. Nothing was taken and the sale was not confirmed.",
   "@refusalMainStoreExpired": {
     "description": "#4170 a sale refused for what the main store holds",
@@ -68425,6 +68441,50 @@
   "refusalOrderDepositUnpaid": "A deposit invoice of this order is still unpaid. Record the payment on that invoice.",
   "@refusalOrderDepositUnpaid": {
     "description": "Refusal DKQ23: a payment or a second deposit was entered on an order while a deposit invoice asked on it is unpaid"
+  },
+  "refusalOtherServerCardChanged": "What the other business says about itself has changed. Look at it again before you agree.",
+  "@refusalOtherServerCardChanged": {
+    "description": "DKR14: what the other business says of itself changed since it was shown"
+  },
+  "refusalOtherServerDeclined": "The other server did not accept this. Ask the other business to look at it with their operator.",
+  "@refusalOtherServerDeclined": {
+    "description": "DKR16: the other server refused, for a reason that lies there"
+  },
+  "refusalOtherServerInvitation": "This invitation can no longer be used, or it is not complete. Ask the other business for a new one.",
+  "@refusalOtherServerInvitation": {
+    "description": "DKR07: the invitation was used, has run out or cannot be read"
+  },
+  "refusalOtherServerLinkState": "The connection does not allow this now: it is not agreed to by both, or it has ended.",
+  "@refusalOtherServerLinkState": {
+    "description": "DKR12: the link is not in a state for this: not agreed to yet, or ended"
+  },
+  "refusalOtherServerLiveWithTest": "A live business connects only with a live business, and a test business only with a test business.",
+  "@refusalOtherServerLiveWithTest": {
+    "description": "DKR09: a live business and a test business"
+  },
+  "refusalOtherServerNoAddress": "This server does not know its own address yet. Its operator finishes the setup first.",
+  "@refusalOtherServerNoAddress": {
+    "description": "DKR13: this server does not know its own public address"
+  },
+  "refusalOtherServerNotNamed": "These two servers do not work together yet. The operator of each server names the other one first.",
+  "@refusalOtherServerNotNamed": {
+    "description": "DKR06: one of the two servers does not name the other among the servers it works with"
+  },
+  "refusalOtherServerOtherBusiness": "This invitation is from a different business than the one you are connected with.",
+  "@refusalOtherServerOtherBusiness": {
+    "description": "DKR15: the business that answered is not the one of the link"
+  },
+  "refusalOtherServerOwn": "This invitation comes from your own server. It is meant for a business on another server.",
+  "@refusalOtherServerOwn": {
+    "description": "DKR10: the invitation was made on this very server or by this very business"
+  },
+  "refusalOtherServerPartyLinked": "This supplier or customer is already connected with a business on another server. End that connection first.",
+  "@refusalOtherServerPartyLinked": {
+    "description": "DKR11: this supplier or customer has a link already, here or on the other server"
+  },
+  "refusalOtherServerSilent": "The other server does not answer. Try again later.",
+  "@refusalOtherServerSilent": {
+    "description": "DKR08: the other server gave no answer"
   },
   "refusalPayableHeld": "This bill is held: it differs from the goods accepted. A person who approves expenses releases it before it is paid.",
   "@refusalPayableHeld": {
@@ -74470,6 +74530,10 @@
   "@searchWordsFunctionBillingCustomers": {
     "description": "never shown: everyday words, separated by commas, that lead the search to the function \"Billing customers\"; words a person would type, not a translation"
   },
+  "searchWordsFunctionBusinessesOnOtherServers": "other server, own server, connect, supplier, customer, partner, invitation",
+  "@searchWordsFunctionBusinessesOnOtherServers": {
+    "description": "search words of the function businessesOnOtherServers"
+  },
   "searchWordsFunctionCalendarFileExport": "ical, outlook",
   "@searchWordsFunctionCalendarFileExport": {
     "description": "never shown: everyday words, separated by commas, that lead the search to the function \"Calendar file of a booking\"; words a person would type, not a translation"
@@ -74721,6 +74785,10 @@
   "searchWordsSettingInstanceBusinesses": "server full, capacity, limit, how many, new business, close server, tenants",
   "@searchWordsSettingInstanceBusinesses": {
     "description": "The words somebody may search for to find the settings of how many businesses the server takes"
+  },
+  "searchWordsSettingInstanceLinks": "other server, server address, connect, invitation, message",
+  "@searchWordsSettingInstanceLinks": {
+    "description": "search words of the settings of connections with businesses on other servers"
   },
   "searchWordsSettingLocaleDefaultCurrency": "euro, pound, dollar",
   "@searchWordsSettingLocaleDefaultCurrency": {
@@ -80413,6 +80481,18 @@
   "@settingHintIdentityStatusReconcileSeconds": {
     "description": "#2562 C2a enrolment: settingHintIdentityStatusReconcileSeconds"
   },
+  "settingHintInstanceLinkInvitationDays": "After these days nobody can use the invitation any more, and a new one is made.",
+  "@settingHintInstanceLinkInvitationDays": {
+    "description": "Setting of the installation instance.link_invitation_days: what it decides"
+  },
+  "settingHintInstanceLinkTellAfterDays": "When another server has not answered for this long, the connection says so. The message is still tried again.",
+  "@settingHintInstanceLinkTellAfterDays": {
+    "description": "Setting of the installation instance.link_tell_after_days: what it decides"
+  },
+  "settingHintInstanceLinkedServers": "Businesses here can connect only with businesses on these servers. The server's operator changes the list.",
+  "@settingHintInstanceLinkedServers": {
+    "description": "Setting of the installation instance.linked_servers: what it decides and who changes it"
+  },
   "settingHintInstanceMaxBusinesses": "How many businesses this server takes. The server's operator changes it under Diagnostics.",
   "@settingHintInstanceMaxBusinesses": {
     "description": "Setting of the installation instance.max_businesses: what it decides and where it is changed"
@@ -81276,6 +81356,18 @@
   "settingLabelIdentityStatusReconcileSeconds": "Identity status refresh",
   "@settingLabelIdentityStatusReconcileSeconds": {
     "description": "#2562 C2a enrolment: settingLabelIdentityStatusReconcileSeconds"
+  },
+  "settingLabelInstanceLinkInvitationDays": "Days an invitation to another server stays open",
+  "@settingLabelInstanceLinkInvitationDays": {
+    "description": "Setting of the installation instance.link_invitation_days: its name"
+  },
+  "settingLabelInstanceLinkTellAfterDays": "Days before a message that does not arrive is reported",
+  "@settingLabelInstanceLinkTellAfterDays": {
+    "description": "Setting of the installation instance.link_tell_after_days: its name"
+  },
+  "settingLabelInstanceLinkedServers": "Other servers this server works with",
+  "@settingLabelInstanceLinkedServers": {
+    "description": "Setting of the installation instance.linked_servers: its name"
   },
   "settingLabelInstanceMaxBusinesses": "Businesses on this server",
   "@settingLabelInstanceMaxBusinesses": {

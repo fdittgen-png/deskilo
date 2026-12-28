@@ -145,6 +145,7 @@ Deno.test("a person opens an invitation: the card of the other side, from the se
   assertEquals(await ask({ outcome: "applied", answer: { side: "buyer", card: { ...card, origin: "https://c.example.org" } } }),
     [409, { error: "no_answer", code: "DKR08" }]);
   assertEquals(await ask({ outcome: "unauthorized" }), [409, { error: "unauthorized", code: "DKR07" }]);
+  assertEquals(await ask({ outcome: "not_available" }), [409, { error: "not_available", code: "DKR16" }]);
 });
 
 Deno.test("a refusal of this server is told before anything is sent", async () => {
