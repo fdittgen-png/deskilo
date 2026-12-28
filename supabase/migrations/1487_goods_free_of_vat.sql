@@ -1220,4 +1220,4 @@ select pg_temp.patch('public.workspace_waiting_v1(uuid,text[])', array[array[
           v_said := jsonb_build_object('count', jsonb_array_length(public.goods_proofs_missing_v1(p_workspace_id)));
         when 'placeOffers' then$n$]]);
 
-select public.set_deskilo_schema_version(1486);
+select public.set_deskilo_schema_version(1487);
