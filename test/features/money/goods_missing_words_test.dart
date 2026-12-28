@@ -29,8 +29,17 @@ void main() {
     expect(words.length, greaterThanOrEqualTo(19));
   });
 
+  // what goods_way_clean refuses a document for
+  final wayFacts = {for (final m in RegExp(r"detail = '(\w+)'").allMatches(body('goods_way_clean'))) m[1]!};
+
   for (final locale in AppLocalizations.supportedLocales) {
     final l10n = lookupAppLocalizations(locale);
+    test('$locale: who sends the goods and where they go', () {
+      expect(wayFacts, {'goods_way', 'goods_way_sender', 'goods_way_to'});
+      for (final fact in wayFacts) {
+        expect(salesDocumentMissingList(l10n, [fact]), isNot(contains('goods_')), reason: fact);
+      }
+    });
     for (final word in {...words, 'charge'}) {
       test('$locale: $word', () {
         if (word != 'charge') expect(GoodsAbroadAnswer.of(word), isNot(GoodsAbroadAnswer.unknown));

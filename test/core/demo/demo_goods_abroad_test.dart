@@ -353,9 +353,9 @@ void main() {
     });
   }
 
-  testWidgets('goods for a customer abroad are refused as on the server', (tester) async {
+  testWidgets('goods that a customer abroad takes along ask for the home VAT, as on the server', (tester) async {
     final bench = _Bench(country: 'DE');
-    await expectLater(bench.confirm(await bench.order()), _refuses('line_1_goods_cross_border'));
+    await expectLater(bench.confirm(await bench.order()), _refuses('line_1_goods_home_vat'));
   });
 
   for (final (country, fact) in const [('', 'goods_customer_country'), ('DE', 'line_1_goods_cross_border')]) {

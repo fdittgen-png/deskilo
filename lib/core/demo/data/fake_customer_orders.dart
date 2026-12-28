@@ -520,7 +520,7 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
       ..notes = before.notes
       ..header = {...before.header}
       ..confirmedAt = confirmedAt;
-    _freeze(rev..customerCodes = customerCodes?.call(o.subjectId, rev.lines));
+    _freeze(rev..customerCodes = customerCodes?.call(o.subjectId, rev.lines), o);
     o.revisions.add(rev);
     _story
       ..note(o.id, OrderEventKind.amended, revision: rev.revision)
@@ -540,7 +540,7 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
       before: const [],
       refuse: _refuseHandover,
     );
-    _freeze(rev);
+    _freeze(rev, o);
   }
 
   /// The last order of [workspaceId], seeded and then stated in [currency]: its revision is frozen again in it, as
@@ -613,11 +613,20 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
   String _newReference(DateTime on) =>
       drawNumber?.call('order') ?? 'ORD-${on.year}-${(_reference++).toString().padLeft(4, '0')}';
 
-  void _freeze(DemoOrderRevision rev) {
+  /// Fixes the lines and the total of [rev] as confirmed. With its order [o] the goods sent to another country count without VAT
+  /// where every fact is there, as the server counts them.
+  void _freeze(DemoOrderRevision rev, [DemoOrderRow? o]) {
+    final goods = o == null ? null : _abroadOf(o, rev);
     rev
       ..confirmed = true
       ..frozen = [
-        for (final l in rev.lines) demoFrozenLine(l, vatPercent: vatPercent, currency: rev.currencyOr(currency)),
+        for (final l in rev.lines)
+          demoFrozenLine(
+            l,
+            vatPercent: vatPercent,
+            currency: rev.currencyOr(currency),
+            category: DemoGoodsAbroad.categoryOf(goods, l, rev.lines, '') ?? '',
+          ),
       ]
       ..totalCents = demoFrozenTotal(rev.frozen);
   }
@@ -868,7 +877,7 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
     // as the server: an amendment is not confirmed below the deposits that stand
     if (o.status == OrderStatus.confirmed) {
       final dry = DemoOrderRevision(rev.revision, rev.orderedOn, rev.lines)..header = rev.header;
-      _freeze(dry);
+      _freeze(dry, o);
       final over = (deposits?.standingMinor(o) ?? 0) - dry.totalCents;
       if (over > 0) throw OrderRefusal(OrderRefusalKind.belowDeposits, missing: ['$over']);
     }
@@ -877,7 +886,7 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
     }
     _freeze(rev
       ..confirmedAt = _clock()
-      ..customerCodes = customerCodes?.call(o.subjectId, rev.lines));
+      ..customerCodes = customerCodes?.call(o.subjectId, rev.lines), o);
     // as the server: the ship days of lines the confirmed revision no longer has are gone
     demoDropRemovedShipDates(o, rev);
     o
@@ -913,7 +922,7 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
   Future<OrderRestPreview> previewRest(String workspaceId, String orderId, {required int revision}) async {
     _check('previewRest', write: true);
     final o = _find(workspaceId, orderId);
-    return demoPreviewRest(o, _delivery(o), revision: revision, currency: currency, freeze: _freeze);
+    return demoPreviewRest(o, _delivery(o), revision: revision, currency: currency, freeze: (r) => _freeze(r, o));
   }
 
   /// Closes the rest as the server does: a last confirmed revision holds what was delivered.
@@ -940,7 +949,7 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
         seen: (revision: revision, totalMinor: totalMinor),
         request: (reason: why, requestId: requestId),
         prepaidMinor: deposits?.prepaidMinor(o),
-        freeze: _freeze,
+        freeze: (r) => _freeze(r, o),
       ),
       reason: why,
       by: actor?.call(),
@@ -1210,7 +1219,7 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
   /// Seeds the order of the accepted quote [quoteId], taken and confirmed on [on].
   void seedConfirmedFromQuote(String workspaceId, String quoteId, {required DateTime on}) {
     final o = _makeFromQuote(workspaceId, quoteId, on);
-    _freeze(o.revisions.single..customerCodes = customerCodes?.call(o.subjectId, o.revisions.single.lines));
+    _freeze(o.revisions.single..customerCodes = customerCodes?.call(o.subjectId, o.revisions.single.lines), o);
     o.status = OrderStatus.confirmed;
     _story.note(o.id, OrderEventKind.confirmed, revision: 1);
   }

@@ -203,6 +203,11 @@ enum SalesDocumentFact {
   deliveryTerm('delivery_term'),
   deliveryTermCode('delivery_term_code'),
   deliveryTermPlace('delivery_term_place'),
+
+  /// Who sends goods that leave the country, and the country a customer takes them to.
+  goodsWay('goods_way'),
+  goodsWaySender('goods_way_sender'),
+  goodsWayTo('goods_way_to'),
   unknown('');
 
   const SalesDocumentFact(this.wire);

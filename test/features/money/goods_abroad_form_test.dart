@@ -242,7 +242,13 @@ void main() {
     await _press(tester, 'quote-save-draft');
     expect(await bench.quotes, 1);
     bench.answers.before = (_) async {};
+    // the business's own country and postal code decide too, so they are read again with the rest
+    var reads = 0;
+    ProviderScope.containerOf(tester.element(_key('goods-abroad-retry').first)).listen(myWorkspacesProvider, (_, next) {
+      if (next.isLoading) reads++;
+    });
     await _press(tester, 'goods-abroad-retry');
+    expect(reads, greaterThan(0));
     expect(_key('goods-abroad-unread'), findsNothing);
     expect(_key('goods-abroad-customer-country'), findsOneWidget);
   });

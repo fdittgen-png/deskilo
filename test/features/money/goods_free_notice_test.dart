@@ -128,6 +128,17 @@ void main() {
     }
   });
 
+  testWidgets('a free invoice says that an order can sell goods abroad without VAT', (tester) async {
+    await _Bench().open(tester, Scaffold(
+      body: GoodsAbroadNotice(
+        document: (workspaceId: _ws, subjectId: _customer, isOrder: false, id: ''),
+        answer: _answer('customer_abroad'), byHand: true,
+      ),
+    ));
+    expect(_key('goods-abroad-order-can'), findsOneWidget);
+    expect(find.textContaining('Without VAT:'), findsNothing);
+  });
+
   testWidgets('who may not change customers reads who can, and a person keeps the own details', (tester) async {
     await _Bench().open(tester, _notice(_answer('buyer_vat_id', missing: ['buyer_vat_id'], may: false)));
     expect(_key('goods-abroad-do-buyer_vat_id'), findsNothing);
