@@ -52,6 +52,10 @@ begin
   return v || case when v_from <= p_most then ', few read' else ', read ' || v_from end;
 end $f$;
 
+-- An index looks expensive now, as it does when many entries wait to be sorted into it: only a search that does not depend on
+-- the estimate stays with it. Without this the test would depend on what the tests before it left in the tables.
+set local enable_seqscan = on;
+set local random_page_cost = 1000;
 select is(pg_temp.asked(format($q$select jsonb_array_length(public.same_person_hits(%L, '{"company": "Nobody has this name"}') -> 'hits')::text$q$, pg_temp.u(101)), 50),
   '0, few read', 'a name nobody has is answered without reading the 250 customers');
 select is((select h ->> 'name' from jsonb_array_elements(public.same_person_hits(pg_temp.u(101), '{"company": "Customer 7"}') -> 'hits') h),
