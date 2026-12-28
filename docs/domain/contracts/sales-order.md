@@ -448,10 +448,11 @@ Goods the customer refused can be sent again on the order they left on, without 
 | A linked buyer is told per delivered line how much of what came back is sent again (`again` beside `taken_back`). Its line then has that much open again, never more than it refused, and a complete order is partly received again | `interworkspace_tell_shipment`, `interworkspace_replaced_settle` |
 | What the buyer accepted and refused stays as it was entered. What is open of a purchase line is what was ordered, less accepted and refused, plus the refused goods for which others come | `purchase_order_lines.replaced_quantity`, `purchase_order_arrival_state` |
 | A purchase line that ever arrived, also one refused in full, stays the line it is: it is not taken out and does not become another item, description or unit. Its quantity goes down to what was accepted, and the refused goods for which nothing comes | `change_counterpart_v1`, `interworkspace_line_moves` (DKQ19 `received`) |
-| A closed or cancelled purchase order stays as it is | `interworkspace_replaced_settle` |
+| An order is cancelled when all that left is back to be sent again; what is out, or came back for good, still counts. The buyer of a linked order is then asked to cancel its own. Where the buyer's order is complete or closed it could not follow, and the cancellation is refused | `cancel_customer_order_core` (DKQ03, with `buyer_done`) |
+| A closed or cancelled purchase order stays as it is, and so does one whose seller cancelled, until its buyer answers | `interworkspace_replaced_settle` |
 | The return holds the invoice and the order before it asks, as a delivery and closing the rest do | `goods_again_hold` |
 
-pgTAP 1479 and `three_businesses.sql` run these rules; case G of `scripts/linked_order_race.sh` runs a return beside a delivery and beside a receipt.
+pgTAP 1480 and `three_businesses.sql` run these rules; case G of `scripts/linked_order_race.sh` runs a return beside a delivery and beside a receipt.
 
 ## What is still needed
 

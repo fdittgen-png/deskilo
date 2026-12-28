@@ -450,12 +450,14 @@ $fn$;
 revoke execute on function public.interworkspace_refused_back(public.interworkspace_orders) from public, anon, authenticated;
 
 -- Writes on the lines of a linked purchase order how much of the refused goods comes again, as the seller's deliveries say now, and
--- opens or completes the order by it. Never below what already arrived in their place; an order that is closed or cancelled stays.
+-- opens or completes the order by it. Never below what already arrived in their place; an order that is closed or cancelled stays, and
+-- so does one whose seller cancelled: complete it could not follow, and the buyer is asked just that.
 create or replace function public.interworkspace_replaced_settle(p_order public.interworkspace_orders)
 returns void language plpgsql security definer set search_path = '' as $fn$
 begin
   perform 1 from public.purchase_orders p
-    where p.id = p_order.purchase_order_id and p.state in ('partly_received', 'received') and p.closed_at is null for update;
+    where p.id = p_order.purchase_order_id and p.state in ('partly_received', 'received') and p.closed_at is null
+      and not exists (select 1 from public.customer_orders s where s.id = p_order.sales_order_id and s.status = 'cancelled') for update of p;
   if not found then return; end if;
   update public.purchase_order_lines l set replaced_quantity = w.replaced
     from (select x.id, greatest(least(x.rejected_quantity, coalesce(b.refused_again, 0)), x.received_quantity + x.rejected_quantity - x.quantity, 0) as replaced
@@ -777,7 +779,24 @@ end;$b$),
       (17, 'purchase_orders_guard()', $a$  if old.state in ('received', 'cancelled') then$a$, $b$  if old.state = 'cancelled' or old.state = 'received' and not (new.state = 'partly_received'
        and exists (select 1 from public.purchase_order_lines l where l.order_id = old.id and l.replaced_quantity > 0)) then$b$),
       (18, 'purchase_orders_guard()', $a$    or (old.state = 'partly_received' and new.state in ('received', 'cancelled'))) then$a$, $b$    or (old.state = 'partly_received' and new.state in ('received', 'cancelled'))
-    or (old.state = 'received' and new.state = 'partly_received')) then$b$)
+    or (old.state = 'received' and new.state = 'partly_received')) then$b$),
+      -- an order is cancelled when all that left is back to be sent again: goods out, or back for good, still count. Where the buyer's
+      -- linked order is complete or closed although the goods are back, it is final and could not follow: then this one stands too
+      (19, 'cancel_customer_order_core(uuid,uuid,uuid,text)', $a$  if exists (select 1 from public.goods_deliveries d
+              where d.workspace_id = p_workspace_id and d.source_kind = 'order' and d.source_id = v_o.id) then
+    raise exception 'goods were delivered from this order: invoice it' using errcode = 'DKQ03';
+  end if;$a$, $b$  if exists (select 1 from public.goods_deliveries d
+              where d.workspace_id = p_workspace_id and d.source_kind = 'order' and d.source_id = v_o.id
+                and (select bool_and(gl.quantity <= public.goods_delivery_line_again(gl)) from public.goods_delivery_lines gl
+                      where gl.workspace_id = d.workspace_id and gl.delivery_id = d.id) is not true) then
+    raise exception 'goods were delivered from this order: invoice it' using errcode = 'DKQ03';
+  end if;
+  if exists (select 1 from public.goods_deliveries d
+              where d.workspace_id = p_workspace_id and d.source_kind = 'order' and d.source_id = v_o.id)
+     and exists (select 1 from public.interworkspace_orders l join public.purchase_orders p on p.id = l.purchase_order_id
+                  where l.sales_order_id = v_o.id and public.interworkspace_tells(l) and (p.state = 'received' or p.closed_at is not null and p.state <> 'cancelled')) then
+    raise exception 'the order of the buyer is complete or closed and is not cancelled: neither is this one' using errcode = 'DKQ03', detail = 'buyer_done';
+  end if;$b$)
       ) x(n, fn, old, new) order by n loop
     v_def := pg_temp.anchor_replace(pg_get_functiondef(('public.' || v_patch.fn)::regprocedure), v_patch.old, v_patch.new);
     if v_def is null then raise exception '% is not as expected', v_patch.fn using errcode = 'DKQ05'; end if;
@@ -786,4 +805,4 @@ end;$b$),
 end $do$;
 
 notify pgrst, 'reload schema';
-select public.set_deskilo_schema_version(1479);
+select public.set_deskilo_schema_version(1480);

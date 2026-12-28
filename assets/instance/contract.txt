@@ -5664,7 +5664,7 @@ routine public.calendar_items(p_workspace_id uuid, p_from timestamp with time zo
 routine public.can_discuss_workspace_application(p_event_id uuid) -> boolean | function | definer | stable | exec:authenticated,service_role | body:72a2d4f87c06
 routine public.can_manage_managed_profile(p_member_id uuid) -> boolean | function | definer | stable | exec:authenticated,service_role | body:bd755e2c3694
 routine public.can_read_member_note(p_workspace uuid, p_from uuid, p_to uuid, p_conversation uuid, p_created_at timestamp with time zone) -> boolean | function | definer | stable | exec:authenticated,service_role | body:de558556d5bf
-routine public.cancel_customer_order_core(p_workspace_id uuid, p_actor uuid, p_order_id uuid, p_reason text) -> jsonb | function | definer | volatile | exec:service_role | body:47264c1e87c8
+routine public.cancel_customer_order_core(p_workspace_id uuid, p_actor uuid, p_order_id uuid, p_reason text) -> jsonb | function | definer | volatile | exec:service_role | body:b45e141094fb
 routine public.cancel_customer_order_v1(p_workspace_id uuid, p_order_id uuid, p_reason text) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:5d9049a64e86
 routine public.cancel_customer_quote_v1(p_workspace_id uuid, p_quote_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:503a57085d71
 routine public.cancel_expense_schedule(p_schedule_id uuid) -> void | function | definer | volatile | exec:authenticated,service_role | body:3bf8e3c1d2d4
@@ -6527,7 +6527,7 @@ routine public.interworkspace_purchase_sent() -> trigger | function | definer | 
 routine public.interworkspace_purchase_terms(p_order purchase_orders) -> jsonb | function | definer | stable | exec:service_role | body:944626fda147
 routine public.interworkspace_received(p_workspace_id uuid, p_id uuid, OUT me uuid, OUT found_order interworkspace_orders) -> record | function | definer | volatile | exec:service_role | body:45cf0b9fa4a5
 routine public.interworkspace_refused_back(p_order interworkspace_orders) -> TABLE(line_id uuid, shipped numeric, refused_back numeric, refused_again numeric) | function | definer | stable | exec:service_role | body:3291317e2926
-routine public.interworkspace_replaced_settle(p_order interworkspace_orders) -> void | function | definer | volatile | exec:service_role | body:1061f3d3959b
+routine public.interworkspace_replaced_settle(p_order interworkspace_orders) -> void | function | definer | volatile | exec:service_role | body:bed29edd14c5
 routine public.interworkspace_request(p_request_id uuid) -> void | function | definer | stable | exec:service_role | body:96c6144b62cd
 routine public.interworkspace_rights(p_workspace_id uuid, OUT sells boolean, OUT buys boolean, OUT adds boolean) -> record | function | definer | stable | exec:service_role | body:0c5250071572
 routine public.interworkspace_sale_changed() -> trigger | function | definer | volatile | exec:service_role | body:da0b9b3e0962
