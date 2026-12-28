@@ -12,6 +12,7 @@ import 'package:deskilo/features/workspace/domain/workspace_permission.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import '../../ux/experience_guards.dart' show loadRealFonts;
 import 'employment_kit.dart';
 
 Finder _key(String key) => find.byKey(ValueKey(key));
@@ -70,6 +71,17 @@ void main() {
     expect(_key('employment-term-save'), findsNothing);
     expect(t.widget<Text>(_key('employment-next')).data, contains('600'));
   });
+
+  for (final (size, paired) in const [(Size(390, 844), false), (Size(1440, 900), true)]) {
+    testWidgets('at ${size.width.round()} the two days and the amount with its currency ${paired ? 'share a line' : 'stand in one column'}', (t) async {
+      await loadRealFonts();
+      await _open(t, kept, 'employment-add', size: size);
+      double top(String key) => t.getTopLeft(_key(key)).dy;
+      expect(top('employment-first') == top('employment-last'), paired);
+      expect(top('employment-amount') == top('employment-currency'), paired);
+      expect(t.takeException(), isNull);
+    });
+  }
 
   testWidgets('with the keyboard open the form is still saved, and an empty amount is no zero', (t) async {
     await _open(t, kept, 'employment-add');

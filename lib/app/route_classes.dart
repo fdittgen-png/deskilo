@@ -419,7 +419,7 @@ const List<RouteRule> routeRules = [
   RouteRule('/setup/launch', RouteClass.workspace, place: 'drawer-setup-guide', measure: PageMeasure.work),
   RouteRule('/setup/step/:id', RouteClass.workspace, place: 'drawer-setup-guide', measure: PageMeasure.work),
   RouteRule('/settings/number-sequences', RouteClass.workspace, namesRole: true, place: 'drawer-settings', measure: PageMeasure.form),
-  RouteRule('/members/managed', RouteClass.workspace, namesRole: true, place: 'drawer-members', measure: PageMeasure.form),
+  RouteRule('/members/managed', RouteClass.workspace, namesRole: true, place: 'drawer-members', measure: PageMeasure.work),
   RouteRule('/members/privacy', RouteClass.workspace, namesRole: true, place: 'drawer-members', measure: PageMeasure.work),
   RouteRule('/members/privacy/:id', RouteClass.workspace, namesRole: true, place: 'drawer-members', measure: PageMeasure.work), // #3628
   RouteRule('/payment-methods', RouteClass.workspace, namesRole: true, place: 'drawer-payment-methods', measure: PageMeasure.work), // #4644 sections beside their cards

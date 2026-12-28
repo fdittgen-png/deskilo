@@ -15,6 +15,7 @@ import '../l10n/context_l10n.dart';
 import '../phone/phone_entry.dart';
 import '../text/collation.dart';
 import 'form_kit.dart';
+import 'kit/field_pair.dart';
 import 'master_data_field.dart';
 
 /// The countries of the catalogue the phone metadata knows, each with its
@@ -49,6 +50,7 @@ String? phoneProblemText(AppLocalizations l10n, PhoneEntry entry) =>
         null => null,
       };
 
+/// The country and the number of a phone, one under the other or, with [besideCountry], on one line.
 class PhoneField extends StatelessWidget {
   const PhoneField({
     super.key,
@@ -61,6 +63,7 @@ class PhoneField extends StatelessWidget {
     this.autofocus = false,
     this.enabled = true,
     this.onChanged,
+    this.besideCountry = false,
   });
 
   /// What the person types.
@@ -79,36 +82,45 @@ class PhoneField extends StatelessWidget {
   final bool enabled;
   final VoidCallback? onChanged;
 
+  /// Whether the number stands beside its country where the room holds both labels.
+  final bool besideCountry;
+
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
+    final countryField = MasterDataField(
+      controller: country,
+      label: l10n.phoneCountryLabel,
+      options: _callingOptions(context),
+      textKey: fieldKey == null ? null : ValueKey('$fieldKey-country'),
+      enabled: enabled,
+      onChanged: (_) => onChanged?.call(),
+    );
+    final numberField = AppTextField(
+      key: fieldKey == null ? null : ValueKey('$fieldKey-number'),
+      controller: number,
+      label: label,
+      fieldKey: fieldKey,
+      helper: helper,
+      error: error,
+      keyboardType: TextInputType.phone,
+      autofillHints: const [AutofillHints.telephoneNumber],
+      autofocus: autofocus,
+      enabled: enabled,
+      onChanged: (_) => onChanged?.call(),
+    );
+    if (besideCountry) {
+      return FieldPair(
+        labels: (l10n.phoneCountryLabel, label),
+        minRoom: FieldPairMetrics.pairMinWidth,
+        first: countryField,
+        second: numberField,
+      );
+    }
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       mainAxisSize: MainAxisSize.min,
-      children: [
-        MasterDataField(
-          controller: country,
-          label: l10n.phoneCountryLabel,
-          options: _callingOptions(context),
-          textKey: fieldKey == null ? null : ValueKey('$fieldKey-country'),
-          enabled: enabled,
-          onChanged: (_) => onChanged?.call(),
-        ),
-        const FormGap(),
-        AppTextField(
-          key: fieldKey == null ? null : ValueKey('$fieldKey-number'),
-          controller: number,
-          label: label,
-          fieldKey: fieldKey,
-          helper: helper,
-          error: error,
-          keyboardType: TextInputType.phone,
-          autofillHints: const [AutofillHints.telephoneNumber],
-          autofocus: autofocus,
-          enabled: enabled,
-          onChanged: (_) => onChanged?.call(),
-        ),
-      ],
+      children: [countryField, const FormGap(), numberField],
     );
   }
 }

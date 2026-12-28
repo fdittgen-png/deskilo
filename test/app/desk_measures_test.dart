@@ -79,7 +79,7 @@ const _measured = <(String, PageMeasure, String)>[
   ('/setup/launch', _work, '/setup/launch'),
   ('/setup/step/:id', _work, '/setup/step/basics'),
   ('/settings/number-sequences', _form, '/settings/number-sequences'),
-  ('/members/managed', _form, '/members/managed'),
+  ('/members/managed', _work, '/members/managed'),
   ('/members/privacy', _work, '/members/privacy'),
   ('/members/client-records/disposal', _reading, '/members/client-records/disposal'),
   ('/payment-methods', _work, '/payment-methods'), // #4644 sections beside their cards

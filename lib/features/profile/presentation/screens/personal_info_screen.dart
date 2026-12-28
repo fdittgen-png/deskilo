@@ -163,6 +163,8 @@ class _PersonalInfoScreenState extends ConsumerState<PersonalInfoScreen> {
             initial: p?.identity ?? PersonalInfo.empty,
             workspaceCountry: workspaceCountry,
             saving: _saving,
+            // the page of Me keeps its reading column as it is
+            layout: widget.mine ? PersonalInfoLayout.oneColumn : PersonalInfoLayout.paired,
             onSave: _save,
             extraSection: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
