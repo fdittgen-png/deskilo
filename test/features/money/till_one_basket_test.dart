@@ -187,7 +187,7 @@ void main() {
   }
 
   testWidgets(
-    'a layout whose category pages key no item says so, and where items and their keys are added',
+    'a layout whose category pages key no item gives way to the keys made from the items',
     (tester) async {
       TillGrid grid(List<TillCell> cells) =>
           TillGrid(cols: 4, rows: 8, cells: cells);
@@ -230,16 +230,8 @@ void main() {
         );
       });
       await _openFront(tester, const Size(390, 844), layouts: layouts);
-      expect(
-        find.byKey(const ValueKey('till-layout-keys')),
-        findsOneWidget,
-        reason: 'the layout sells by its category key',
-      );
-      expect(
-        find.text(_en.tillLayoutNoItemKey),
-        findsOneWidget,
-        reason: '#4820: said, with where to add',
-      );
+      expect(find.byKey(const ValueKey('till-layout-keys')), findsNothing, reason: 'its category key opens no item');
+      expect(find.byKey(const ValueKey('till-key-demo-item-milk')), findsOneWidget, reason: 'the keys made from the items stand');
     },
   );
 }

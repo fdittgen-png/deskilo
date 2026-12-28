@@ -291,7 +291,7 @@ What was decided:
 - At 80 percent of the number and when it is full, the operator is told once for that number.
 - A demanding customer gets a server of their own with the installer. Moving a business there is #5721.
 
-What holds it: `supabase/tests/database/1487_room_for_businesses.sql` (the number, the pair, the notices, the rights) and `scripts/room_for_businesses_race.sh` (two creations at once and one place left).
+What holds it: `supabase/tests/database/1488_room_for_businesses.sql` (the number, the pair, the notices, the rights) and `scripts/room_for_businesses_race.sh` (two creations at once and one place left).
 
 ## What is still NOT held, and needs a device
 

@@ -296,6 +296,7 @@ void main() {
           Scaffold(
             body: SingleChildScrollView(
               child: CounterReadinessPanel(
+                items: const AsyncValue.data(1),
                 readiness: TillReadiness(
                   country: 'FR',
                   fiscalObligation: declaration,

@@ -15165,6 +15165,48 @@
   "@chargeCodesSubtitle": {
     "description": "Under the title of the page of the kinds of delivery charge"
   },
+  "chooseItemsFromPage": "A ticked item is on sale at the till. The till’s layout stays as it is: an item without a key on it, also not under “{page}”, is under “All items”.",
+  "@chooseItemsFromPage": {
+    "description": "Over the list of what is on sale, opened from a page of the till that has no item; page is the name of that page, a reference.",
+    "placeholders": {
+      "page": {
+        "type": "String",
+        "example": "Drinks"
+      }
+    }
+  },
+  "chooseItemsIntro": "A ticked item is on sale at the till.",
+  "@chooseItemsIntro": {
+    "description": "Over the list of what is on sale."
+  },
+  "chooseItemsLayout": "Open the till’s layout",
+  "@chooseItemsLayout": {
+    "description": "Opens the editor of the till layout from the list of what is on sale."
+  },
+  "chooseItemsNoMatch": "No item has this name.",
+  "@chooseItemsNoMatch": {
+    "description": "The search found no item."
+  },
+  "chooseItemsNone": "No item has a price yet. Make a new item, or give an item its price on its own page.",
+  "@chooseItemsNone": {
+    "description": "The list of what is on sale has nothing to offer."
+  },
+  "chooseItemsNotOnSale": "Not on sale",
+  "@chooseItemsNotOnSale": {
+    "description": "An item without a tick in the list of what is on sale."
+  },
+  "chooseItemsSearch": "Find an item",
+  "@chooseItemsSearch": {
+    "description": "The search of a long list of items."
+  },
+  "chooseItemsStale": "An item was changed in the meantime, so nothing was saved. The list is up to date again and your choices are kept: check them and save again.",
+  "@chooseItemsStale": {
+    "description": "The save of what is on sale was refused because an item changed since the list was read."
+  },
+  "chooseItemsVariants": "Sizes and colours: sold with an invoice",
+  "@chooseItemsVariants": {
+    "description": "An item kept in sizes or colours, in the list of what is on sale: the till cannot sell it."
+  },
   "chromeChipWithHint": "{label}, {hint}",
   "@chromeChipWithHint": {
     "description": "#4019 — the chip's announcement where it switches houses: the label, then the tooltip's words.",
@@ -96798,6 +96840,14 @@
       }
     }
   },
+  "tillAllItems": "All items",
+  "@tillAllItems": {
+    "description": "The choice beside the pages of a till layout, and the button of a page without an item: every item the business sells."
+  },
+  "tillAskItemManager": "Ask somebody who manages the items.",
+  "@tillAskItemManager": {
+    "description": "In place of the buttons of a till without an item to sell, for who may not change the items."
+  },
   "tillAskedGives": "Weight: {weight}",
   "@tillAskedGives": {
     "description": "#4574 a weighed item sold by price",
@@ -96988,6 +97038,10 @@
         "type": "String"
       }
     }
+  },
+  "tillChooseItems": "Choose items",
+  "@tillChooseItems": {
+    "description": "The button of a till without an item to sell, and the title of the list it opens: what is on sale."
   },
   "tillCommissioningBasis": "Basis: {basis}",
   "@tillCommissioningBasis": {
@@ -98139,6 +98193,16 @@
   "@tillGapUnknown": {
     "description": "#4932 till commissioning"
   },
+  "tillItemsCanBeSold": "{count, plural, one{1 item can be sold} other{{count} items can be sold}}",
+  "@tillItemsCanBeSold": {
+    "description": "Counter readiness: how many items the till can sell; count is a number, a value.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
   "tillJournalArchiveBroken": "{count, plural, one{This archive does not hold together: one entry was removed, changed or moved, or its signature does not hold.} other{This archive does not hold together: {count} entries were removed, changed or moved, or their signatures do not hold.}}",
   "@tillJournalArchiveBroken": {
     "description": "#4371 the till journal screen",
@@ -98304,9 +98368,9 @@
       }
     }
   },
-  "tillKeysEmpty": "There is nothing to sell yet. Add items in the stock first.",
-  "@tillKeysEmpty": {
-    "description": "#4366 the till"
+  "tillKeyVariants": "Sizes and colours are sold with an invoice",
+  "@tillKeyVariants": {
+    "description": "On the key of an item with sizes or colours, which the till cannot sell, and said when the key is touched."
   },
   "tillKeysTitle": "Quick keys",
   "@tillKeysTitle": {
@@ -98503,10 +98567,6 @@
   "tillLayoutNewPublished": "A new layout is published for this till.",
   "@tillLayoutNewPublished": {
     "description": "#4448 part B: tillLayoutNewPublished — shown above the till keys once the sale is closed, when a newer layout is published."
-  },
-  "tillLayoutNoItemKey": "No key of this till's layout sells an item. Add item keys to the layout (Till, then Layout), or add items in the stock.",
-  "@tillLayoutNoItemKey": {
-    "description": "#4820 above the till's keys: its published layout keys no item the business sells (its category pages hold none)"
   },
   "tillLayoutNoRoom": "There is no free place for this widget on this grid.",
   "@tillLayoutNoRoom": {
@@ -98759,9 +98819,17 @@
   "@tillNeedsConnectionSale": {
     "description": "#4939 a sale with a customer or a note is not made offline"
   },
+  "tillNewItem": "New item",
+  "@tillNewItem": {
+    "description": "The button of a till without an item to sell: makes a new item."
+  },
   "tillNextCustomer": "Next customer",
   "@tillNextCustomer": {
     "description": "#4366 the till"
+  },
+  "tillNoItemToSell": "No item can be sold yet",
+  "@tillNoItemToSell": {
+    "description": "Counter readiness: the till can sell no item."
   },
   "tillNotCommissioned": "This till is not commissioned here yet.",
   "@tillNotCommissioned": {
@@ -98807,6 +98875,10 @@
   "tillNothingToReprint": "No sale to print again yet.",
   "@tillNothingToReprint": {
     "description": "#4476 Reprint with no sale yet"
+  },
+  "tillNothingToSell": "Nothing to sell yet",
+  "@tillNothingToSell": {
+    "description": "The till has no item that can be sold."
   },
   "tillOfflineBanner": "Offline — cash only. Sales are kept on this device and sent when the connection returns.",
   "@tillOfflineBanner": {
@@ -99066,6 +99138,24 @@
     "description": "#4932 till commissioning",
     "placeholders": {
       "until": {
+        "type": "String"
+      }
+    }
+  },
+  "tillPageNoItem": "No item in {page} yet",
+  "@tillPageNoItem": {
+    "description": "On a page of the till that has no item. {page}: the name of the page.",
+    "placeholders": {
+      "page": {
+        "type": "String"
+      }
+    }
+  },
+  "tillPageOtherSize": "{page} has no item at this screen size",
+  "@tillPageOtherSize": {
+    "description": "On a page of the till whose items are placed for another screen size only. {page}: the name of the page.",
+    "placeholders": {
+      "page": {
         "type": "String"
       }
     }
@@ -99347,6 +99437,10 @@
   "@tillReadinessEvidenceTitle": {
     "description": "#5229 the counter readiness: the collapsed section with each operation's legal basis and test proof"
   },
+  "tillReadinessItemsNotRead": "The items could not be read, so it is not known whether one can be sold.",
+  "@tillReadinessItemsNotRead": {
+    "description": "Counter readiness: the read of the items failed."
+  },
   "tillReadinessNotCertified": "Technical conditions of an unalterable till journal (France): the records are chained, signed and closed by period. Not certified: no certificate (NF 525 or equivalent) exists for this software.",
   "@tillReadinessNotCertified": {
     "description": "#4371 the French till journal"
@@ -99358,6 +99452,10 @@
   "tillReadinessOpen": "Counter readiness and settings",
   "@tillReadinessOpen": {
     "description": "#4184 the counter readiness"
+  },
+  "tillReadinessRulesMet": "The rules of the country are met.",
+  "@tillReadinessRulesMet": {
+    "description": "Counter readiness: the country allows the sale, but whether an item can be sold is not said as ready."
   },
   "tillReadinessSells": "Ready: the till may sell.",
   "@tillReadinessSells": {

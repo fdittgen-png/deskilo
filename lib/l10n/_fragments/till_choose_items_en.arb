@@ -1,0 +1,82 @@
+{
+  "tillChooseItems": "Choose items",
+  "@tillChooseItems": {
+    "description": "The button of a till without an item to sell, and the title of the list it opens: what is on sale."
+  },
+  "tillNewItem": "New item",
+  "@tillNewItem": {
+    "description": "The button of a till without an item to sell: makes a new item."
+  },
+  "tillNothingToSell": "Nothing to sell yet",
+  "@tillNothingToSell": {
+    "description": "The till has no item that can be sold."
+  },
+  "tillAskItemManager": "Ask somebody who manages the items.",
+  "@tillAskItemManager": {
+    "description": "In place of the buttons of a till without an item to sell, for who may not change the items."
+  },
+  "tillItemsCanBeSold": "{count, plural, one{1 item can be sold} other{{count} items can be sold}}",
+  "@tillItemsCanBeSold": {
+    "description": "Counter readiness: how many items the till can sell; count is a number, a value.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
+  "tillNoItemToSell": "No item can be sold yet",
+  "@tillNoItemToSell": {
+    "description": "Counter readiness: the till can sell no item."
+  },
+  "tillReadinessRulesMet": "The rules of the country are met.",
+  "@tillReadinessRulesMet": {
+    "description": "Counter readiness: the country allows the sale, but whether an item can be sold is not said as ready."
+  },
+  "tillReadinessItemsNotRead": "The items could not be read, so it is not known whether one can be sold.",
+  "@tillReadinessItemsNotRead": {
+    "description": "Counter readiness: the read of the items failed."
+  },
+  "chooseItemsIntro": "A ticked item is on sale at the till.",
+  "@chooseItemsIntro": {
+    "description": "Over the list of what is on sale."
+  },
+  "chooseItemsFromPage": "A ticked item is on sale at the till. The till’s layout stays as it is: an item without a key on it, also not under “{page}”, is under “All items”.",
+  "@chooseItemsFromPage": {
+    "description": "Over the list of what is on sale, opened from a page of the till that has no item; page is the name of that page, a reference.",
+    "placeholders": {
+      "page": {
+        "type": "String",
+        "example": "Drinks"
+      }
+    }
+  },
+  "chooseItemsLayout": "Open the till’s layout",
+  "@chooseItemsLayout": {
+    "description": "Opens the editor of the till layout from the list of what is on sale."
+  },
+  "chooseItemsNotOnSale": "Not on sale",
+  "@chooseItemsNotOnSale": {
+    "description": "An item without a tick in the list of what is on sale."
+  },
+  "chooseItemsVariants": "Sizes and colours: sold with an invoice",
+  "@chooseItemsVariants": {
+    "description": "An item kept in sizes or colours, in the list of what is on sale: the till cannot sell it."
+  },
+  "chooseItemsSearch": "Find an item",
+  "@chooseItemsSearch": {
+    "description": "The search of a long list of items."
+  },
+  "chooseItemsNone": "No item has a price yet. Make a new item, or give an item its price on its own page.",
+  "@chooseItemsNone": {
+    "description": "The list of what is on sale has nothing to offer."
+  },
+  "chooseItemsNoMatch": "No item has this name.",
+  "@chooseItemsNoMatch": {
+    "description": "The search found no item."
+  },
+  "chooseItemsStale": "An item was changed in the meantime, so nothing was saved. The list is up to date again and your choices are kept: check them and save again.",
+  "@chooseItemsStale": {
+    "description": "The save of what is on sale was refused because an item changed since the list was read."
+  }
+}

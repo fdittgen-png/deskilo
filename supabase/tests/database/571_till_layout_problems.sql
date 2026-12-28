@@ -85,6 +85,7 @@ select is(pg_temp.check(pg_temp.lay(pg_temp.item(pg_temp.u(301), 0, 0) || ', ' |
   'overlap page 0 phone cell 1', 'two cells on one place overlap, the later one named');
 select is(pg_temp.check(pg_temp.lay('{"kind": "keypad", "col": 0, "row": 0, "col_span": 2, "row_span": 2}')),
   'too_small page 0 phone cell 0', 'a keypad below its span is too small');
+discard plans; -- as the first call of a connection
 select is(pg_temp.check(pg_temp.lay('{"kind": "hologram", "col": 0, "row": 0}')),
   'unknown_kind page 0 phone cell 0', 'a kind the server does not know is refused');
 select is(pg_temp.check(pg_temp.lay('{"kind": "function_key", "col": 0, "row": 0, "params": {"function": "teleport"}}')),

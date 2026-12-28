@@ -420,7 +420,8 @@ void main() {
 
       testWidgets('no item to sell says so, and a failing item read is said in words', (tester) async {
         await _open(tester, _ready(), size, items: () async => const []);
-        expect(find.text(_en.tillKeysEmpty), findsOneWidget);
+        expect(find.text(_en.tillNothingToSell), findsOneWidget);
+        expect(find.text(_en.tillAskItemManager), findsOneWidget);
         await _open(tester, _ready(), size, items: () => Future.error(const PostgrestException(message: 'down', code: '08006')));
         expect(find.text(_en.tillFailed), findsOneWidget);
       });

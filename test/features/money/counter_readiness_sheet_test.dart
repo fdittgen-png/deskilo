@@ -13,6 +13,7 @@ import 'package:deskilo/core/demo/data/settings_repository.dart';
 import 'package:deskilo/core/instance/settings_bundle_asset.dart';
 import 'package:deskilo/core/settings/settings.dart';
 import 'package:deskilo/features/auth/providers/auth_providers.dart';
+import 'package:deskilo/features/money/domain/counter_till.dart';
 import 'package:deskilo/features/money/presentation/counter_readiness_panel.dart';
 import 'package:deskilo/features/money/providers/till_providers.dart';
 import 'package:deskilo/features/workspace/domain/workspace_permission.dart';
@@ -21,6 +22,7 @@ import 'package:deskilo/features/workspace/providers/settings_providers.dart';
 import 'package:deskilo/features/workspace/providers/workspace_core_providers.dart' show myPermissionsProvider;
 import 'package:deskilo/l10n/app_localizations_en.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart' show AsyncValue;
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../helpers/mock_providers.dart';
@@ -62,7 +64,7 @@ Future<FakeSettingsRepository> _open(
       body: Builder(
         builder: (context) => TextButton(
           key: const ValueKey('open'),
-          onPressed: () => showCounterReadinessSheet(context, workspaceId: 'ws-1'),
+          onPressed: () => showCounterReadinessSheet(context, workspaceId: 'ws-1', keys: ValueNotifier(const AsyncValue.data([TillKey(id: 'a', name: 'Mug', unit: 'piece')]))),
           child: const Text('open'),
         ),
       ),

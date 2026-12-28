@@ -194,6 +194,11 @@ class _TillCounterState extends ConsumerState<TillCounter> {
   /// deposit adds it; what cannot be rung up is said, and nothing is added.
   Future<void> _ring(TillKey key, {String? typed}) async {
     final l10n = context.l10n;
+    // said at the key, never at the end of the sale: the till has no way to ask the size or the colour
+    if (key.hasVariants) {
+      _session.reject(l10n.tillKeyVariants);
+      return;
+    }
     var quantity = typed ?? '1'; // #4448 a quantity typed on the layout's keypad stands for the weight too
     int? asked; // #4574 sold by price: the amount asked, whose weight the server works out again
     if (key.weighed && typed == null) {

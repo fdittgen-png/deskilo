@@ -19,9 +19,8 @@ begin
   select l.layout into v_layout from public.till_layouts l
    where l.till_id = p_till_id and l.status = 'published'
      and public.feature_effective(p_workspace_id, 'counterTillLayout');
-  -- a layout with nothing to sell is no layout for the board: the generated keys stand
-  if v_layout is not null
-     and not jsonb_path_exists(v_layout, '$.pages[*].grids.*.cells[*] ? (@.kind == "item_key" || @.kind == "category_key")') then
+  -- a layout on which no item can be rung up is no layout for the board: the keys made from the items stand
+  if v_layout is not null and not public.till_board_reaches_item(p_workspace_id, v_layout) then
     v_layout := null;
   end if;
   if v_layout is not null then
@@ -36,6 +35,7 @@ begin
                                 coalesce((select public.item_promo_price(x) from public.services x where x.id = s.id), s.price_cents)) order by s.sort_order nulls last, s.name, s.id)
         from (select s.* from public.services s
                where s.workspace_id = p_workspace_id and s.active and s.sellable
+                 and not public.item_has_variants(s.id)
                  and (v_ids is null or s.id = any (v_ids))
                order by s.sort_order nulls last, s.name, s.id
                limit case when v_ids is null then v_max else 64 end) s), '[]'::jsonb));

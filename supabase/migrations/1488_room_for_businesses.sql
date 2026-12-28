@@ -156,4 +156,4 @@ revoke execute on function public.instance_capacity_set_v1(integer, text) from p
 grant execute on function public.instance_capacity_set_v1(integer, text) to authenticated;
 
 notify pgrst, 'reload schema';
-select public.set_deskilo_schema_version(1487);
+select public.set_deskilo_schema_version(1488);

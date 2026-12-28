@@ -8,7 +8,6 @@
   "tillOpSignFiscal": "firma di uno scontrino fiscale",
   "tillOpExportFiscal": "esportazione dei dati fiscali",
   "tillKeysTitle": "Articoli da battere",
-  "tillKeysEmpty": "Non c'è ancora nulla da vendere. Aggiunga prima degli articoli nel magazzino.",
   "tillBasketTitle": "Carrello",
   "tillBasketEmpty": "Tocchi un articolo per iniziare una vendita.",
   "tillQuantityTitle": "Quantità venduta",

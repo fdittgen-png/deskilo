@@ -5875,6 +5875,15 @@
   "chargeCodeWithService": "Un service à part",
   "chargeCodesEmpty": "Aucun frais de livraison pour l’instant.",
   "chargeCodesSubtitle": "Le port, l’emballage et la manutention que vos devis et commandes peuvent porter",
+  "chooseItemsFromPage": "Un article coché est en vente à la caisse. La disposition de la caisse reste la même : un article qui n’y a pas de touche, pas non plus sous « {page} », se trouve sous « Tous les articles ».",
+  "chooseItemsIntro": "Un article coché est en vente à la caisse.",
+  "chooseItemsLayout": "Ouvrir la disposition de la caisse",
+  "chooseItemsNoMatch": "Aucun article ne porte ce nom.",
+  "chooseItemsNone": "Aucun article n’a encore de prix. Créez un article, ou donnez un prix à un article sur sa page.",
+  "chooseItemsNotOnSale": "Pas en vente",
+  "chooseItemsSearch": "Chercher un article",
+  "chooseItemsStale": "Un article a été modifié entre-temps : rien n’a été enregistré. La liste est de nouveau à jour et vos choix sont conservés : vérifiez-les et enregistrez à nouveau.",
+  "chooseItemsVariants": "Tailles et couleurs : vente avec une facture",
   "chromeChipWithHint": "{label}, {hint}",
   "chromeRoleAs": "en tant que {role}",
   "claimRefusedAlreadyInPayment": "L’une de ces factures fait déjà partie d’un autre paiement. Rien n’a été débité.",
@@ -37554,6 +37563,8 @@
       }
     }
   },
+  "tillAllItems": "Tous les articles",
+  "tillAskItemManager": "Adressez-vous à une personne qui gère les articles.",
   "tillAskedGives": "Poids : {weight}",
   "tillAskedHint": "Le montant que le client demande, par exemple 5,00 : la caisse calcule le poids exact.",
   "tillAskedInvalid": "Saisissez un montant supérieur à zéro que le prix de cet article peut donner.",
@@ -37596,6 +37607,7 @@
     "description": "#4366 the till"
   },
   "tillChangeDue": "Monnaie à rendre : {amount}",
+  "tillChooseItems": "Choisir les articles",
   "tillCommissioningBasis": "Motif : {basis}",
   "tillCommissioningCommissioned": "Mise en service faite : les preuves demandées dans ce pays sont enregistrées.",
   "tillCommissioningExempt": "Exemptée jusqu'au {date}",
@@ -37889,6 +37901,7 @@
   "tillGapTseReplaced": "enregistrée pour une autre TSS",
   "tillGapTseTest": "une TSS de test, pas celle de production",
   "tillGapUnknown": "pas acceptée",
+  "tillItemsCanBeSold": "{count, plural, one{{count} article peut être vendu} other{{count} articles peuvent être vendus}}",
   "tillJournalArchiveBroken": "{count, plural, one{Cette archive n'est pas intègre : {count} écriture a été supprimée, modifiée ou déplacée, ou sa signature n'est pas valide.} other{Cette archive n'est pas intègre : {count} écritures ont été supprimées, modifiées ou déplacées, ou leurs signatures ne sont pas valides.}}",
   "@tillJournalArchiveBroken": {
     "description": "#4371 the till journal screen",
@@ -38035,7 +38048,7 @@
   },
   "tillKeyInStock": "{quantity} en stock",
   "tillKeyPrice": "{amount} par {unit}",
-  "tillKeysEmpty": "Il n'y a encore rien à vendre. Ajoutez d'abord des articles dans le stock.",
+  "tillKeyVariants": "Les tailles et les couleurs se vendent avec une facture",
   "tillKeysTitle": "Touches rapides",
   "@tillKeysTitle": {
     "description": "#4366 the till: the quick keys, the name of their help symbol"
@@ -38110,7 +38123,6 @@
   "tillLayoutKindUnknown": "Un élément que cette application ne connaît pas",
   "tillLayoutLoadNew": "Charger la nouvelle disposition",
   "tillLayoutNewPublished": "Une nouvelle disposition est publiée pour cette caisse.",
-  "tillLayoutNoItemKey": "Aucune touche de la disposition de cette caisse ne vend d'article. Ajoutez des touches d'article à la disposition (Caisse, puis Disposition), ou des articles dans le stock.",
   "tillLayoutNoRoom": "Il n'y a pas de place libre pour cet élément sur cette grille.",
   "tillLayoutNotPublished": "La disposition n'a pas été publiée.",
   "tillLayoutNotSaved": "La disposition n'a pas été enregistrée.",
@@ -38185,7 +38197,9 @@
   "tillLotOnHand": "{quantity} {unit} en stock",
   "tillNeedsConnectionLine": "« {line} » ne peut pas être vendu hors ligne tel quel : il se vend dès que la connexion revient. Le panier est conservé.",
   "tillNeedsConnectionSale": "Une vente à un client ou avec une note ne se fait pas hors ligne : elle se fait dès que la connexion revient. Le panier est conservé.",
+  "tillNewItem": "Nouvel article",
   "tillNextCustomer": "Client suivant",
+  "tillNoItemToSell": "Aucun article ne peut encore être vendu",
   "tillNotCommissioned": "Cette caisse n'est pas encore mise en service ici.",
   "tillNotForCounter": "Cet article n'est pas en vente au comptoir.",
   "@tillNotForCounter": {
@@ -38202,6 +38216,7 @@
   "tillNoteOffline": "Ni client ni note pendant la vente hors ligne",
   "tillNoteTitle": "Note sur le ticket",
   "tillNothingToReprint": "Aucune vente à réimprimer pour l'instant.",
+  "tillNothingToSell": "Rien à vendre pour l’instant",
   "tillOfflineBanner": "Hors ligne — espèces uniquement. Les ventes sont conservées sur cet appareil et envoyées au retour de la connexion.",
   "@tillOfflineBanner": {
     "description": "#4373 the till sells offline: the banner"
@@ -38369,6 +38384,8 @@
   "tillOutageReopenReason": "Motif",
   "tillOutageReopenReasonMissing": "Indiquez pourquoi les ventes continuent.",
   "tillOutageReopened": "Ventes rouvertes par le propriétaire jusqu'à {until}.",
+  "tillPageNoItem": "Pas encore d’article dans {page}",
+  "tillPageOtherSize": "{page} n’a pas d’article à cette taille d’écran",
   "tillPayCash": "Encaisser en espèces",
   "tillPayInvoiceAboveDue": "C'est plus que ce qui reste dû ({due}).",
   "tillPayInvoiceAmountBad": "Saisissez le montant payé.",
@@ -38509,12 +38526,14 @@
   "tillReadinessConfirmed": "Confirmé par un professionnel de la fiscalité.",
   "tillReadinessEvidence": "Preuve : {evidence}",
   "tillReadinessEvidenceTitle": "Base légale et preuve",
+  "tillReadinessItemsNotRead": "Les articles n’ont pas pu être lus : on ne sait donc pas si l’un d’eux peut être vendu.",
   "tillReadinessNotCertified": "Conditions techniques d'un journal de caisse inaltérable (France) : les enregistrements sont chaînés, signés et clôturés par période. Non certifié : aucun certificat (NF 525 ou équivalent) n'existe pour ce logiciel.",
   "@tillReadinessNotCertified": {
     "description": "#4371 the French till journal"
   },
   "tillReadinessOffline": "Une vente demande une connexion : la caisse ne vend pas hors ligne, et une vente dont la réponse s'est perdue attend d'être confirmée.",
   "tillReadinessOpen": "Disponibilité et réglages de la caisse",
+  "tillReadinessRulesMet": "Les règles du pays sont respectées.",
   "tillReadinessSells": "Prête : la caisse peut vendre.",
   "tillReadinessSettings": "Réglages de la caisse",
   "tillReadinessSettingsScope": "Ces réglages valent pour toute l'entreprise : chaque caisse et chaque site.",
