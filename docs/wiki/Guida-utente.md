@@ -284,6 +284,7 @@ Gestisce una piccola attività o dirige una comunità e vuole uno spazio tutto S
 - La coppia le dà due spazi con lo stesso nome, uno per provare e uno reale. Li possiede entrambi.
 - Se la risposta si perde lungo il percorso, l'app conserva i suoi dati e propone **Riprova com'era**, così non crea mai lo spazio due volte.
 - Il nuovo spazio si apre non appena esiste. La sua configurazione è trattata nei capitoli per i proprietari.
+- Un server può essere pieno o chiuso alle nuove aziende. Il primo passo allora lo dice: chieda al gestore del server o colleghi un altro server.
 
 **Vedi anche:** [Configurare un'attività con la configurazione guidata dell'app](#configurare-unattività-con-la-configurazione-guidata-dellapp) · [L'ID dello spazio](#lid-dello-spazio-di-lavoro)
 
@@ -10915,12 +10916,14 @@ Gestisce l'installazione e vuole vedere, in un solo posto, cosa è andato storto
 2. **Errori** elenca le segnalazioni di errore, prima le più recenti, come in Segnalazioni di errore.
 3. **Prestazioni** elenca i moduli aperti nel periodo scelto (l'ultimo giorno, l'ultima settimana o le ultime due), prima i più lenti: quante volte è stato aperto ciascuno, quanto ha impiegato di solito a comparire e quanto le aperture lente.
 4. Tocchi un modulo per vedere dove è andato il suo tempo: i dati caricati, le chiamate al server, le attività come un PDF e i fotogrammi lenti, ognuno con il totale, il caso lento e il più lungo, poi le attese più lunghe del modulo.
+5. **Aziende** mostra quanto è pieno il server: quante aziende ospita e quante ne accetta, la dimensione del database, le persone con un account e le tabelle più grandi. **Modifica il limite** stabilisce il numero e, con **Accetta nuove aziende**, chiude o apre il server. Serve il suo secondo fattore.
 
 **Da sapere**
 
 - I tempi arrivano solo dalle aziende che hanno attivato **Tempi dei moduli**, e solo dalle persone il cui interruttore Privacy consente le segnalazioni di errore.
 - Un tempo indica il modulo con lo schema del suo indirizzo e ciò che ha atteso con il suo nome, mai un identificativo, un valore digitato, un indirizzo e-mail o un nome; l'installazione li ripulisce di nuovo prima di conservarli.
 - Nelle impostazioni, **Tempi dei moduli per persona e ora**, **Tempo di modulo più breve conservato**, **Conservare i tempi dei moduli** e **Tempi dei moduli per invio** stabiliscono quanti ne arrivano e per quanto tempo.
+- Un server accetta 50 aziende finché lei non cambia il numero; un'azienda e la sua copia di prova contano come una. Riceve un avviso all'80 per cento e quando il server è pieno. Un numero più basso o un server chiuso blocca solo le nuove aziende: quelle presenti continuano.
 
 **Vedi anche:** [Segnalazioni di errore](#segnalazioni-di-errore)
 

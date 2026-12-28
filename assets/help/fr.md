@@ -271,6 +271,7 @@ Vous dirigez une petite entreprise ou animez une communauté et voulez un espace
 - La paire vous donne deux espaces du même nom, l'un pour essayer et l'autre réel. Vous êtes propriétaire des deux.
 - Si la réponse se perd en chemin, l'application conserve votre saisie et propose **Relancer telle quelle** : vous ne créez donc jamais l'espace deux fois.
 - Le nouvel espace s'ouvre dès qu'il existe. Sa mise en place est détaillée dans les chapitres destinés aux propriétaires.
+- Un serveur peut être plein ou fermé aux nouvelles entreprises. La première étape vous le dit alors : demandez à l'exploitant du serveur ou connectez un autre serveur.
 
 **Voir aussi:** [Configurer une entreprise avec le guide de configuration de l'application](help:user.start.questionnaire) · [L'identifiant de l'espace](help:user.workspace.code)
 
@@ -10373,12 +10374,14 @@ Vous gérez l'installation et voulez voir, au même endroit, ce qui s'est mal pa
 2. **Erreurs** liste les rapports d'erreur, les plus récents d'abord, comme sous Rapports d'erreur.
 3. **Temps de chargement** liste les formulaires ouverts dans la période choisie (le dernier jour, la dernière semaine ou les deux dernières), les plus lents d'abord : combien de fois chacun a été ouvert, le temps habituel d'affichage et celui des ouvertures lentes.
 4. Touchez un formulaire pour voir où son temps est passé : les données chargées, les appels au serveur, les tâches comme un PDF et les images lentes, chacun avec son total, son cas lent et son plus long, puis les attentes les plus longues du formulaire.
+5. **Entreprises** montre à quel point le serveur est rempli : combien d'entreprises il héberge et combien il en accepte, la taille de la base de données, les personnes ayant un compte et les tables les plus grandes. **Modifier la limite** fixe le nombre et, avec **Accepter de nouvelles entreprises**, ferme ou ouvre le serveur. Votre second facteur est demandé.
 
 **Bon à savoir**
 
 - Les temps n'arrivent que des entreprises qui ont activé **Temps des formulaires**, et seulement des personnes dont le réglage Confidentialité autorise les rapports d'erreur.
 - Un temps nomme le formulaire par son modèle d'adresse et ce qu'il a attendu par son nom, jamais un identifiant, une saisie, une adresse e-mail ou un nom ; l'installation les nettoie encore avant de les garder.
 - Dans les paramètres, **Temps de formulaires par personne et par heure**, **Plus court temps de formulaire conservé**, **Conserver les temps de formulaires** et **Temps de formulaires par envoi** fixent combien en arrivent et pour combien de temps.
+- Un serveur accepte 50 entreprises tant que vous ne changez pas ce nombre ; une entreprise et sa copie de test comptent pour une. Vous recevez un avis à 80 pour cent et quand le serveur est plein. Un nombre plus bas ou un serveur fermé bloque seulement les nouvelles entreprises : celles qui existent continuent.
 
 **Voir aussi:** [Rapports d'erreur](help:user.advanced.error-reports)
 
