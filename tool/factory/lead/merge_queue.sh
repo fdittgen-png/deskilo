@@ -546,7 +546,8 @@ update_trains() {
     fi
     if [ "$st" = running ]; then
       r=$(gh run view "$id" --json status,conclusion --jq '"\(.status) \(.conclusion)"' 2>/dev/null)
-      # 21 Dec: a parallel database run still in flight holds the verdict; a database red voids this quality run
+      # 21 Dec: a parallel database run still in flight holds the verdict of a train; a database red voids this quality run.
+      # An item that stands on the tip of int merges on its own full run alone, which holds the same database tests.
       case "$(db_par_state "$br")" in
         dbpar) case "$r" in completed*) printf '%s\t%s\t%s\t%s\n' "$id" "$br" "$mem" running >> "$tmp"; continue ;; esac ;;
         dbred) gh run cancel "$id" >/dev/null 2>&1; printf '%s\t%s\t%s\t%s\n' "$id" "$br" "$mem" void >> "$tmp"; git push -q origin --delete "$br" 2>/dev/null; continue ;;

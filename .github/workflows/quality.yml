@@ -1000,7 +1000,7 @@ jobs:
         continue-on-error: true
         # Three processes, in twelve bundles: with four processes, the runner
         # had 444 MB left at its lowest on 24 Dec 2026, and with nine bundles
-        # 1,008 and 718 MB on 27 Dec 2026, when one process grew to 5.3 GB.
+        # 1,008 and 718 MB on 27 Dec 2026, when one process grew to 5.7 GB.
         # One that runs out of memory is reported as a shutdown that names no
         # test.
         env:
