@@ -71,6 +71,9 @@ const Map<String, int> _catchAllReviewed = {
   // the bills of a month (preview_invoices_v1): a bill that cannot be computed is answered as failed, with a warning, and
   // leaves the others readable. The handler is the one the function always had; pgTAP 975 runs it.
   'last_month_after_leaving.sql': 1,
+  // applying a configuration (apply_workspace_template): who may configure but not export still applies, and the record of
+  // the application keeps the error in place of what was there before. The handler is the one the function always had.
+  'configuration_lists.sql': 1,
 };
 
 final _whenOthers = RegExp(r'exception\s+when\s+others\b', caseSensitive: false);
