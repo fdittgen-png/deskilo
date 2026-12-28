@@ -50547,11 +50547,11 @@ class AppLocalizationsDe extends AppLocalizations {
       'Dieser Eintrag ist in einem anderen aufgegangen';
 
   @override
-  String get recordedPaymentsColMatched => 'Zugeordnet am';
+  String get recordedPaymentsColMatched => 'Zählt ab';
 
   @override
   String get recordedPaymentsEmpty =>
-      'In diesem Zeitraum wurde keine Zahlung einer Rechnung zugeordnet.';
+      'In diesem Zeitraum zählt keine Zahlung auf eine Rechnung.';
 
   @override
   String get recordedPaymentsMore => 'Weitere Zahlungen anzeigen';

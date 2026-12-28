@@ -32,6 +32,11 @@ DateTime demoPaymentDay(DemoMoney m, Invoice invoice, LedgerEntry payment, {bool
       : noon;
 }
 
+/// From when [payment] counts on [invoice] when it is entered now: one that waits for a second person gets its day with its
+/// approval.
+DateTime demoEnteredPaymentDay(DemoMoney m, Invoice invoice, LedgerEntry payment) =>
+    m.matchPolicyConfigured ? m.clock() : demoPaymentDay(m, invoice, payment);
+
 /// The later of the day a match has and the day of a further payment: the match of an invoice keeps the day of its last payment, also
 /// when an earlier one is entered after it.
 DateTime demoLastPaymentDay(DateTime matched, DateTime further) => DateTime.fromMicrosecondsSinceEpoch(

@@ -50470,11 +50470,11 @@ class AppLocalizationsIt extends AppLocalizations {
   String get recordWentIntoOther => 'Questa scheda è stata unita a un’altra';
 
   @override
-  String get recordedPaymentsColMatched => 'Abbinato il';
+  String get recordedPaymentsColMatched => 'Conta dal';
 
   @override
   String get recordedPaymentsEmpty =>
-      'Nessun pagamento è stato abbinato a una fattura in questo periodo.';
+      'Nessun pagamento di una fattura conta in questo periodo.';
 
   @override
   String get recordedPaymentsMore => 'Mostra altri pagamenti';

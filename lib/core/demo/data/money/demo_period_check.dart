@@ -243,6 +243,12 @@ class DemoPeriodCheckReader implements PeriodCheckReader {
   /// When [part] began to count on the customer's account, which can be after the day it is booked on.
   static DateTime _countedAt(CreditNoteRefund part) => part.recordedAt ?? part.paidAt;
 
+  /// The day of each payment under [match], and when it was entered.
+  Iterable<(DateTime, DateTime)> _paymentDays(InvoiceMatch match) =>
+      (_money.invoiceMatchPaymentsStore[match.invoiceId] ?? [match])
+          .where((p) => !p.pending)
+          .map((p) => (p.matchedAt, _enteredAt(p)));
+
   /// When [part] was written, which can be after the day it counts on: a file made before then does not hold it.
   DateTime _enteredAt(InvoiceMatch part) => demoLastPaymentDay(
     part.matchedAt,
@@ -421,9 +427,7 @@ class DemoPeriodCheckReader implements PeriodCheckReader {
       for (final (day, at) in [
         (i.issuedAt, i.voidedAt ?? i.issuedAt),
         for (final p in parts) (p.paidAt, _countedAt(p)),
-        if (confirmed != null && parts.isEmpty)
-          for (final p in _money.invoiceMatchPaymentsStore[i.id] ?? [confirmed])
-            if (!p.pending) (p.matchedAt, _enteredAt(p)),
+        if (confirmed != null && parts.isEmpty) ..._paymentDays(confirmed),
         if (confirmed?.writeoffAt case final off?) (off, off),
       ])
         if (!day.isBefore(start) && day.isBefore(end))

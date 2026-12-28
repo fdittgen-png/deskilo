@@ -66657,11 +66657,11 @@
   "@recordWentIntoOther": {
     "description": "the same where the name of the other record is not known"
   },
-  "recordedPaymentsColMatched": "Matched on",
+  "recordedPaymentsColMatched": "Counts from",
   "@recordedPaymentsColMatched": {
-    "description": "#3627 payments table column: the day the payment was matched to its invoice"
+    "description": "Payments table column: the day from which the payment counts on its invoice, which is the day the money came as long as that day is open"
   },
-  "recordedPaymentsEmpty": "No payments were matched to an invoice in this period.",
+  "recordedPaymentsEmpty": "No payment on an invoice counts in this period.",
   "@recordedPaymentsEmpty": {
     "description": "Empty state of the payments list"
   },

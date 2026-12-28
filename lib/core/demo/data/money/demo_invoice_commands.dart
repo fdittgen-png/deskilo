@@ -413,8 +413,7 @@ class DemoInvoiceCommands implements InvoiceCommands {
     }
     _m.usePayment(paymentLedgerId, paidCents);
     final eventId = demoAskForMatch(_m, invoice, paidCents, resolution);
-    // one that waits gets its day with its approval
-    final counts = _m.matchPolicyConfigured ? _m.clock() : demoPaymentDay(_m, invoice, payment);
+    final counts = demoEnteredPaymentDay(_m, invoice, payment);
     final part = InvoiceMatch(
       invoiceId: invoiceId,
       paidCents: paidCents,

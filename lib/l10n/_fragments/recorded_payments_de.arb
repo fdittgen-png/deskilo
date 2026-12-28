@@ -1,6 +1,6 @@
 {
   "recordedPaymentsTitle": "Eingegangene Zahlungen",
-  "recordedPaymentsEmpty": "In diesem Zeitraum wurde keine Zahlung einer Rechnung zugeordnet.",
+  "recordedPaymentsEmpty": "In diesem Zeitraum zählt keine Zahlung auf eine Rechnung.",
   "recordedPaymentsMore": "Weitere Zahlungen anzeigen",
   "recordedPaymentsOff": "Geld ist in diesem Bereich ausgeschaltet.",
   "recordedPaymentsPeriod": "Zeitraum: {from} – {to}",

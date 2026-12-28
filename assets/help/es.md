@@ -9328,7 +9328,7 @@ Abre una factura y ve en qué punto está, lo que pasó y lo único que hay que 
 4. Use la acción de abajo: **Pago recibido**, compartir el recordatorio con su nivel, **Confirmar el pago**, **Conciliar el pago** o **Devolver**.
 5. Pulse **Más** para el PDF (**Ver el PDF**, **Descargar el PDF**, **Compartir el PDF**), **Pausar los recordatorios**, **Conciliar un pago** y las **Correcciones**: **Corregir con una factura sustitutiva**, **Anular esta factura, emitida por error**, **Dar por perdido el resto**.
 
-**Registrar un pago.** El cliente paga en el mostrador o el dinero está en su cuenta: pulse **Pago recibido** en la factura. El **Importe** es lo que queda pendiente y el **Día** es hoy; cámbielos si fue distinto, pero el día nunca es posterior a hoy. Elija **Cómo se pagó**: **Efectivo**, **Tarjeta**, **Transferencia**, **Cheque** u otra forma; la acordada en la factura, o la última usada, ya está elegida. Pulse **Añadir una nota** si la necesita y después **Guardar**. La factura de un pedido se paga igual, en su propia página.
+**Registrar un pago.** El cliente paga en el mostrador o el dinero está en su cuenta: pulse **Pago recibido** en la factura. El **Importe** es lo que queda pendiente y el **Día** es hoy; cámbielos si fue distinto, pero el día nunca es posterior a hoy. El pago cuenta ese día, también en la declaración de IVA, mientras el mes esté abierto y su declaración no esté presentada; si no, cuenta desde hoy. Nunca cuenta antes del día de la factura. Elija **Cómo se pagó**: **Efectivo**, **Tarjeta**, **Transferencia**, **Cheque** u otra forma; la acordada en la factura, o la última usada, ya está elegida. Pulse **Añadir una nota** si la necesita y después **Guardar**. La factura de un pedido se paga igual, en su propia página.
 
 **Una parte, o más de lo pendiente.** Antes de guardar, el formulario dice a qué lleva el importe: **La factura queda pagada**, cuánto queda por pagar o cuánto queda como saldo a favor del cliente. Después de una parte, **Pago recibido** sigue en la página para el resto. Un saldo a favor paga otra factura cuando usted lo concilia con ella.
 
@@ -9454,6 +9454,7 @@ Quiere todo sobre un cliente: lo que debe, sus facturas y un estado de cuenta pa
 - Un estado de cuenta está en una sola moneda; si hay varias, usted elige cuál.
 - Si no hay nada abierto, no hay estado de cuenta a fecha de hoy que imprimir.
 - En un extracto de un periodo, los saldos anteriores al primer día registrado se reconstruyen a partir de los datos de hoy, y el extracto lo indica.
+- Un pago figura en el día en que llegó el dinero. Por eso, el estado de un día anterior, impreso de nuevo, puede mostrar un pago que ha registrado desde entonces.
 
 **Véase también:** [Conciliar un pago recibido](help:user.invoicing.payments)
 
@@ -9661,7 +9662,7 @@ Lo que usted vende en caja todavía no se comprueba aquí. Junto al resultado, t
 - **Por aclarar** muestra lo que alguien debe elegir o preguntar, como un proveedor de pago cuyas comisiones aún no tienen elección. No cuenta como diferencia.
 - **No registrado** junto a **Enviado al contable** significa que los periodos contables y los sistemas contables están desactivados. Es un ajuste, no un error.
 - La comprobación también nombra una factura cuando un periodo cerrado contiene otro importe cobrado que los pagos de esos días. Usted decide: vuelva a abrir el periodo con un motivo y expórtelo de nuevo, o pida a su contable que registre la diferencia en un periodo abierto. De más en el periodo cerrado: clientes al debe, banco al haber. De menos: al revés.
-- Un pago que aprueba después del cierre de su mes se registra el día de la aprobación. Su texto en los libros nombra el día en que llegó el dinero.
+- Un pago cuenta el día en que llegó el dinero, también si lo registra o lo aprueba más tarde, mientras ese mes esté abierto y su declaración de IVA no esté presentada. Si no, se registra el día en que lo introduce o lo aprueba, y su texto en los libros nombra el día en que llegó el dinero.
 - La comprobación solo muestra. No corrige nada ni crea asientos.
 - Con varias sedes, los asientos y las exportaciones se refieren solo a la sede elegida. Las demás partes se refieren a todo el negocio.
 

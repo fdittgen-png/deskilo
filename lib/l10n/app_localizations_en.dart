@@ -50056,11 +50056,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get recordWentIntoOther => 'This record was joined with another one';
 
   @override
-  String get recordedPaymentsColMatched => 'Matched on';
+  String get recordedPaymentsColMatched => 'Counts from';
 
   @override
   String get recordedPaymentsEmpty =>
-      'No payments were matched to an invoice in this period.';
+      'No payment on an invoice counts in this period.';
 
   @override
   String get recordedPaymentsMore => 'Show more payments';

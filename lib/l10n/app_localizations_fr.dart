@@ -50601,11 +50601,11 @@ class AppLocalizationsFr extends AppLocalizations {
   String get recordWentIntoOther => 'Cette fiche a été réunie avec une autre';
 
   @override
-  String get recordedPaymentsColMatched => 'Rapproché le';
+  String get recordedPaymentsColMatched => 'Compte à partir du';
 
   @override
   String get recordedPaymentsEmpty =>
-      'Aucun paiement n\'a été rapproché d\'une facture sur cette période.';
+      'Aucun paiement d\'une facture ne compte sur cette période.';
 
   @override
   String get recordedPaymentsMore => 'Afficher d\'autres paiements';

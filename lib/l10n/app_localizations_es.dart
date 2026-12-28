@@ -50378,11 +50378,11 @@ class AppLocalizationsEs extends AppLocalizations {
   String get recordWentIntoOther => 'Esta ficha se unió con otra';
 
   @override
-  String get recordedPaymentsColMatched => 'Conciliado el';
+  String get recordedPaymentsColMatched => 'Cuenta desde';
 
   @override
   String get recordedPaymentsEmpty =>
-      'Ningún pago se asignó a una factura en este periodo.';
+      'Ningún pago de una factura cuenta en este periodo.';
 
   @override
   String get recordedPaymentsMore => 'Mostrar más pagos';
