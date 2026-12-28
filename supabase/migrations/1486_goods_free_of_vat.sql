@@ -947,4 +947,4 @@ select pg_temp.patch('public.vat_return_parts(uuid,date,date)', array[
         $n$  v_goods_day date; -- the day of goods that name none
   v_delivery boolean; -- whether every goods line of the document falls due with its delivery$n$]]);
 
-select public.set_deskilo_schema_version(1485);
+select public.set_deskilo_schema_version(1486);
