@@ -39,3 +39,5 @@ begin
   end loop;
 end
 $do$;
+
+select public.set_deskilo_schema_version(1481);
