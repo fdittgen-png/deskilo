@@ -336,7 +336,8 @@ class DemoDepositBook {
       corrected: {
         if (whole)
           for (final l in pairs.lines)
-            if (((l['commercial']! as Map)['deposit']! as Map)['role'] == DepositRole.ratePaid.wire) l['vat_percent']! as num,
+            if (((l['commercial']! as Map)['deposit']! as Map)['role'] == DepositRole.ratePaid.wire)
+              l['vat_percent']! as num,
       },
     );
   }
