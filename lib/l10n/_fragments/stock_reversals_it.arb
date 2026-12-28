@@ -37,5 +37,17 @@
   "stockCountsStale": "La giacenza si è mossa da questo conteggio: conti di nuovo.",
   "stockCountsApply": "Applica",
   "stockCountsReject": "Rifiuta",
-  "stockCountsCancel": "Annulla il conteggio"
+  "stockCountsCancel": "Annulla il conteggio",
+  "stockReversalAgainQuestion": "Che cosa succede a questa merce?",
+  "stockReversalAgainYes": "Viene inviata di nuovo",
+  "stockReversalAgainYesHint": "La quantità è di nuovo aperta nell'ordine. Non serve una nota di credito.",
+  "stockReversalAgainNo": "La questione è chiusa",
+  "stockReversalAgainNoHint": "Non è di nuovo aperta nell'ordine. La accrediti con una nota di credito se è stata fatturata.",
+  "stockReversalAgainMissing": "Indichi che cosa succede a questa merce.",
+  "stockReversalAgainWhole": "L'ordine nomina i pezzi di questa riga: si può inviare di nuovo solo la riga intera, non una parte.",
+  "stockReversalAgainEntryYes": "Inviata di nuovo",
+  "stockReversalAgainEntryNo": "La questione è chiusa",
+  "stockReversalAgainClosed": "Su questo ordine non si consegna più nulla: il resto è chiuso oppure è stato annullato. Scelga «La questione è chiusa».",
+  "stockReversalAgainNoDelivery": "Questa merce non è uscita con una consegna di un ordine, quindi non può essere inviata di nuovo. Scelga «La questione è chiusa».",
+  "stockReversalAgainNotCorrected": "L'ordine di questa merce è chiuso o annullato: questo reso non può più essere corretto."
 }

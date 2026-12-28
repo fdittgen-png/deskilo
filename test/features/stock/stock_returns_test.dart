@@ -177,6 +177,52 @@ void main() {
         expect(find.textContaining(_en.stockReversalKindCustomer), findsOneWidget);
       });
 
+      testWidgets('goods of an order are taken back only once it is said whether they are sent again', (tester) async {
+        final w = _World();
+        w.reversals.mayGoAgain = (_) => true;
+        await _open(tester, w, size, movement: 'demo-stock-movement-9');
+        await _tapOpen(tester);
+        expect(find.text(_en.stockReversalAgainQuestion), findsOneWidget);
+        await _choose(tester, 'stock-move-place', 'SHELF-A · Shelf A');
+        await tester.enterText(find.byKey(const ValueKey('stock-reversal-quantity')), '1');
+        await tester.tap(find.byKey(const ValueKey('stock-reversal-submit')));
+        await _settle(tester);
+        expect(find.text(_en.stockReversalAgainMissing), findsOneWidget, reason: 'nothing is chosen in advance');
+        expect(w.ledger.balance('demo-item-mugs', 'demo-place-shelf').text, '10', reason: 'nothing moved');
+        await tester.ensureVisible(find.byKey(const ValueKey('stock-reversal-again-yes')));
+        await _settle(tester);
+        await tester.tap(find.byKey(const ValueKey('stock-reversal-again-yes')));
+        await _settle(tester);
+        await tester.tap(find.byKey(const ValueKey('stock-reversal-submit')));
+        await _settle(tester);
+        final made = (await w.reversals.reversible('ws-1', ['demo-stock-movement-9']))['demo-stock-movement-9']!;
+        expect(made.reversals.single.again, isTrue, reason: 'the answer goes with the return');
+        await tester.ensureVisible(find.byKey(const ValueKey('stock-reversals')));
+        expect(find.text(_en.stockReversalAgainEntryYes), findsOneWidget, reason: 'and stands with it');
+      });
+
+      testWidgets('an order closed meanwhile refuses in words, and the goods stay where they are', (tester) async {
+        final w = _World();
+        w.reversals.mayGoAgain = (_) => true;
+        await _open(tester, w, size, movement: 'demo-stock-movement-9');
+        await _tapOpen(tester);
+        await _choose(tester, 'stock-move-place', 'SHELF-A · Shelf A');
+        await tester.ensureVisible(find.byKey(const ValueKey('stock-reversal-again-yes')));
+        await _settle(tester);
+        await tester.tap(find.byKey(const ValueKey('stock-reversal-again-yes')));
+        w.reversals.mayGoAgain = (_) => false;
+        await tester.tap(find.byKey(const ValueKey('stock-reversal-submit')));
+        await _settle(tester);
+        expect(find.text(_en.stockReversalAgainClosed), findsOneWidget);
+        expect(w.ledger.balance('demo-item-mugs', 'demo-place-shelf').text, '10');
+      });
+
+      testWidgets('goods whose order takes nothing more are not asked about', (tester) async {
+        await _open(tester, _World(), size, movement: 'demo-stock-movement-9');
+        await _tapOpen(tester);
+        expect(find.text(_en.stockReversalAgainQuestion), findsNothing);
+      });
+
       testWidgets('the opening is not reversed here', (tester) async {
         final w = _World();
         final opening = w.ledger.movements.where((m) => m.reason == 'opening').firstOrNull;
@@ -192,7 +238,7 @@ void main() {
   group('a customer return of the Demo sale', () {
     const sale = 'demo-stock-movement-9';
     StockReturnLineDraft line(String quantity, {String source = sale, String? to = 'demo-place-shelf'}) =>
-        (lineId: 'line-1', sourceMovementId: source, quantity: quantity, locationId: to, note: '');
+        (lineId: 'line-1', sourceMovementId: source, quantity: quantity, locationId: to, note: '', again: null);
     Future<String?> refusal(Future<Object?> f) async {
       try {
         await f;
@@ -224,7 +270,7 @@ void main() {
       expect(await refusal(w.reversals.makeReturn('ws-1', 'r-4', StockReturnKind.customer, [line('1', to: 'demo-place-transit')], 'q-4')), DkCode.dkg05);
       expect(await refusal(w.reversals.makeReturn('ws-1', 'r-5', StockReturnKind.customer, [line('1', to: null)], 'q-5')), DkCode.dkg05);
       // the same holds for a supplier return: the goods leave from a place that can hold them
-      const supplier = (lineId: 'line-1', sourceMovementId: _delivery, quantity: '1', locationId: 'demo-place-loss', note: '');
+      const supplier = (lineId: 'line-1', sourceMovementId: _delivery, quantity: '1', locationId: 'demo-place-loss', note: '', again: null);
       expect(await refusal(w.reversals.makeReturn('ws-1', 'r-6', StockReturnKind.supplier, [supplier], 'q-6')), DkCode.dkg05);
       expect(w.ledger.movements.length, before, reason: 'nothing moved');
       expect(w.ledger.balance('demo-item-mugs', 'demo-place-shelf').text, '10');

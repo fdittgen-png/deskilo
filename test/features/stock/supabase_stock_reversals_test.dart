@@ -61,7 +61,7 @@ void main() {
       'ret-1',
       StockReturnKind.customer,
       const [
-        (lineId: 'l-1', sourceMovementId: 'mv-1', quantity: '3', locationId: 'place-main', note: ''),
+        (lineId: 'l-1', sourceMovementId: 'mv-1', quantity: '3', locationId: 'place-main', note: '', again: null),
       ],
       'req-1',
     );
@@ -78,6 +78,31 @@ void main() {
     });
     expect(result.movementIds, ['mv-9']);
     expect(result.remaining.text, '7');
+  });
+
+  test('what is said of the goods is sent, and what was said and is asked is read', () async {
+    final h = _with(
+      (r) => _json(200, r.url.path.endsWith('/stock_return_v1')
+          ? {'return_id': 'ret-1', 'kind': 'customer', 'lines': <Object?>[]}
+          : [
+              {
+                'movement_id': 'mv-1', 'reason': 'sale', 'quantity': '8', 'reversed': '3', 'remaining': '5', 'may_go_again': true, 'again_whole': true,
+                'reversals': [
+                  for (final again in [true, false, null])
+                    {'return_id': 'ret-1', 'return_line_id': 'l-$again', 'kind': 'customer', 'quantity': '1', 'movement_id': 'mv-$again', 'again': again},
+                ],
+              },
+            ]),
+    );
+    for (final again in [true, false]) {
+      await h.port.makeReturn(_ws, 'ret-1', StockReturnKind.customer, [
+        (lineId: 'l-1', sourceMovementId: 'mv-1', quantity: '3', locationId: 'place-main', note: '', again: again),
+      ], 'req-1');
+      expect(((_body(h.sent.last)['p_lines']! as List).single as Map)['again'], again);
+    }
+    final read = (await h.port.reversible(_ws, ['mv-1']))['mv-1']!;
+    expect((read.mayGoAgain, read.againWhole), (true, true));
+    expect([for (final r in read.reversals) r.again], [true, false, null]);
   });
 
   test('what a movement still allows is read back exactly', () async {
@@ -152,7 +177,7 @@ void main() {
     final h = _with((r) => _json(400, {'code': DkCode.dkg17, 'message': 'only 4 can still be reversed', 'details': null, 'hint': null}));
     await expectLater(
       h.port.makeReturn(_ws, 'ret-1', StockReturnKind.customer, const [
-        (lineId: 'l-1', sourceMovementId: 'mv-1', quantity: '9', locationId: 'p', note: ''),
+        (lineId: 'l-1', sourceMovementId: 'mv-1', quantity: '9', locationId: 'p', note: '', again: null),
       ], 'req-1'),
       throwsA(isA<Refusal>().having((e) => e.code, 'code', DkCode.dkg17)),
     );

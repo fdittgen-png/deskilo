@@ -29,6 +29,9 @@ class DemoStockReversals implements StockReversals {
 
   final DemoStockLedger _ledger;
   final StockReversalBook _book;
+
+  /// Says which movements left on a delivery whose order still takes goods.
+  set mayGoAgain(bool Function(String movementId) says) => _book.mayGoAgain = says;
   final _answers = Replay<StockReturnResult>();
 
   /// How much of the movement [id] is back: what was reversed of it, less what a correction undid of that again.

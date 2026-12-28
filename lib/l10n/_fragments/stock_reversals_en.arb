@@ -223,5 +223,53 @@
   "stockCountsCancel": "Cancel the count",
   "@stockCountsCancel": {
     "description": "#4172 stock returns and counts screens"
+  },
+  "stockReversalAgainQuestion": "What happens with these goods?",
+  "@stockReversalAgainQuestion": {
+    "description": "The form in which goods a customer returned are taken back: the question over the two answers."
+  },
+  "stockReversalAgainYes": "They are sent again",
+  "@stockReversalAgainYes": {
+    "description": "The form in which goods a customer returned are taken back: the first answer, the supplier sends such goods again on the same order."
+  },
+  "stockReversalAgainYesHint": "The quantity is open again on the order. No credit note is needed.",
+  "@stockReversalAgainYesHint": {
+    "description": "The form in which goods a customer returned are taken back: below the first answer."
+  },
+  "stockReversalAgainNo": "The matter is closed",
+  "@stockReversalAgainNo": {
+    "description": "The form in which goods a customer returned are taken back: the second answer, nothing more comes for these goods."
+  },
+  "stockReversalAgainNoHint": "They are not open again on the order. Credit them with a credit note if they were invoiced.",
+  "@stockReversalAgainNoHint": {
+    "description": "The form in which goods a customer returned are taken back: below the second answer."
+  },
+  "stockReversalAgainMissing": "Please say what happens with these goods.",
+  "@stockReversalAgainMissing": {
+    "description": "The form in which goods a customer returned are taken back: said when it is sent off without an answer."
+  },
+  "stockReversalAgainWhole": "The order names the pieces of this line: only the whole line can be sent again, not a part of it.",
+  "@stockReversalAgainWhole": {
+    "description": "The form in which goods a customer returned are taken back: said at the answers when only a part of a line comes back whose pieces the order names."
+  },
+  "stockReversalAgainEntryYes": "Sent again",
+  "@stockReversalAgainEntryYes": {
+    "description": "The form in which goods a customer returned are taken back: what was answered, beside a return in the list of returns."
+  },
+  "stockReversalAgainEntryNo": "The matter is closed",
+  "@stockReversalAgainEntryNo": {
+    "description": "The form in which goods a customer returned are taken back: what was answered, beside a return in the list of returns."
+  },
+  "stockReversalAgainClosed": "Nothing more is delivered on this order: its rest is closed, or it was cancelled. Choose “The matter is closed”.",
+  "@stockReversalAgainClosed": {
+    "description": "The form in which goods a customer returned are taken back: refused, because the order was closed or cancelled meanwhile."
+  },
+  "stockReversalAgainNoDelivery": "These goods did not leave on a delivery of an order, so they cannot be sent again. Choose “The matter is closed”.",
+  "@stockReversalAgainNoDelivery": {
+    "description": "The form in which goods a customer returned are taken back: refused, because the goods left without a delivery."
+  },
+  "stockReversalAgainNotCorrected": "The order of these goods is closed or cancelled, so this return can no longer be corrected.",
+  "@stockReversalAgainNotCorrected": {
+    "description": "The form in which goods a customer returned are taken back: refused, when a return whose goods are sent again is corrected after its order was closed or cancelled."
   }
 }

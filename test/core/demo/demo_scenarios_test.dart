@@ -1607,11 +1607,11 @@ final Map<WorkspaceFeature, _Scenario> _scenarios = {
       final ledger = DemoStockLedger(demoFirstSpaceId, config);
       final reversals = DemoStockReversals(ledger);
       await reversals.makeReturn(demoFirstSpaceId, 'return-1', StockReturnKind.supplier, const [
-        (lineId: 'line-1', sourceMovementId: 'demo-stock-movement-3', quantity: '4', locationId: 'demo-place-main', note: ''),
+        (lineId: 'line-1', sourceMovementId: 'demo-stock-movement-3', quantity: '4', locationId: 'demo-place-main', note: '', again: null),
       ], 'req-1');
       try {
         await reversals.makeReturn(demoFirstSpaceId, 'return-2', StockReturnKind.supplier, const [
-          (lineId: 'line-2', sourceMovementId: 'demo-stock-movement-3', quantity: '51', locationId: 'demo-place-main', note: ''),
+          (lineId: 'line-2', sourceMovementId: 'demo-stock-movement-3', quantity: '51', locationId: 'demo-place-main', note: '', again: null),
         ], 'req-2');
         return false;
       } on PostgrestException catch (e) {

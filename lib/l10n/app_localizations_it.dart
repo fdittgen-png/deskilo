@@ -68917,6 +68917,49 @@ class AppLocalizationsIt extends AppLocalizations {
   String get stockRequiredSupplier => 'Scegliere un fornitore.';
 
   @override
+  String get stockReversalAgainClosed =>
+      'Su questo ordine non si consegna più nulla: il resto è chiuso oppure è stato annullato. Scelga «La questione è chiusa».';
+
+  @override
+  String get stockReversalAgainEntryNo => 'La questione è chiusa';
+
+  @override
+  String get stockReversalAgainEntryYes => 'Inviata di nuovo';
+
+  @override
+  String get stockReversalAgainMissing =>
+      'Indichi che cosa succede a questa merce.';
+
+  @override
+  String get stockReversalAgainNo => 'La questione è chiusa';
+
+  @override
+  String get stockReversalAgainNoDelivery =>
+      'Questa merce non è uscita con una consegna di un ordine, quindi non può essere inviata di nuovo. Scelga «La questione è chiusa».';
+
+  @override
+  String get stockReversalAgainNoHint =>
+      'Non è di nuovo aperta nell\'ordine. La accrediti con una nota di credito se è stata fatturata.';
+
+  @override
+  String get stockReversalAgainNotCorrected =>
+      'L\'ordine di questa merce è chiuso o annullato: questo reso non può più essere corretto.';
+
+  @override
+  String get stockReversalAgainQuestion => 'Che cosa succede a questa merce?';
+
+  @override
+  String get stockReversalAgainWhole =>
+      'L\'ordine nomina i pezzi di questa riga: si può inviare di nuovo solo la riga intera, non una parte.';
+
+  @override
+  String get stockReversalAgainYes => 'Viene inviata di nuovo';
+
+  @override
+  String get stockReversalAgainYesHint =>
+      'La quantità è di nuovo aperta nell\'ordine. Non serve una nota di credito.';
+
+  @override
   String get stockReversalBackTo => 'La merce torna a';
 
   @override

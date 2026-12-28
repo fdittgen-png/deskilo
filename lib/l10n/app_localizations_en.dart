@@ -68316,6 +68316,49 @@ class AppLocalizationsEn extends AppLocalizations {
   String get stockRequiredSupplier => 'Choose a supplier.';
 
   @override
+  String get stockReversalAgainClosed =>
+      'Nothing more is delivered on this order: its rest is closed, or it was cancelled. Choose “The matter is closed”.';
+
+  @override
+  String get stockReversalAgainEntryNo => 'The matter is closed';
+
+  @override
+  String get stockReversalAgainEntryYes => 'Sent again';
+
+  @override
+  String get stockReversalAgainMissing =>
+      'Please say what happens with these goods.';
+
+  @override
+  String get stockReversalAgainNo => 'The matter is closed';
+
+  @override
+  String get stockReversalAgainNoDelivery =>
+      'These goods did not leave on a delivery of an order, so they cannot be sent again. Choose “The matter is closed”.';
+
+  @override
+  String get stockReversalAgainNoHint =>
+      'They are not open again on the order. Credit them with a credit note if they were invoiced.';
+
+  @override
+  String get stockReversalAgainNotCorrected =>
+      'The order of these goods is closed or cancelled, so this return can no longer be corrected.';
+
+  @override
+  String get stockReversalAgainQuestion => 'What happens with these goods?';
+
+  @override
+  String get stockReversalAgainWhole =>
+      'The order names the pieces of this line: only the whole line can be sent again, not a part of it.';
+
+  @override
+  String get stockReversalAgainYes => 'They are sent again';
+
+  @override
+  String get stockReversalAgainYesHint =>
+      'The quantity is open again on the order. No credit note is needed.';
+
+  @override
   String get stockReversalBackTo => 'Goods come back to';
 
   @override

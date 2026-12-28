@@ -37,6 +37,8 @@ class SupabaseStockReversals implements StockReversals {
       quantity: ExactQuantity.parse(r.string('quantity')),
       reversed: ExactQuantity.parse(r.string('reversed')),
       remaining: ExactQuantity.parse(r.string('remaining')),
+      mayGoAgain: r.boolOr('may_go_again', fallback: false),
+      againWhole: r.boolOr('again_whole', fallback: false),
       reversals: [
         for (final x in r.list('reversals'))
           _entry(JsonReader.of(x, context: 'stock_reversible_v1.reversals')),
@@ -50,6 +52,7 @@ class SupabaseStockReversals implements StockReversals {
     kind: r.string('kind'),
     quantity: ExactQuantity.parse(r.string('quantity')),
     movementId: r.string('movement_id'),
+    again: r.raw('again') as bool?,
   );
 
   @override
@@ -73,6 +76,7 @@ class SupabaseStockReversals implements StockReversals {
             'quantity': l.quantity,
             if (l.locationId != null) 'location': l.locationId,
             if (l.note.isNotEmpty) 'note': l.note,
+            'again': ?l.again,
           },
       ],
     });

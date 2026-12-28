@@ -69132,6 +69132,49 @@ class AppLocalizationsFr extends AppLocalizations {
   String get stockRequiredSupplier => 'Choisissez un fournisseur.';
 
   @override
+  String get stockReversalAgainClosed =>
+      'Plus rien n\'est livré sur cette commande : son reste est clos, ou elle a été annulée. Choisissez « L\'affaire est close ».';
+
+  @override
+  String get stockReversalAgainEntryNo => 'L\'affaire est close';
+
+  @override
+  String get stockReversalAgainEntryYes => 'Livrées de nouveau';
+
+  @override
+  String get stockReversalAgainMissing =>
+      'Veuillez indiquer ce que deviennent ces marchandises.';
+
+  @override
+  String get stockReversalAgainNo => 'L\'affaire est close';
+
+  @override
+  String get stockReversalAgainNoDelivery =>
+      'Ces marchandises ne sont pas parties avec une livraison d\'une commande et ne peuvent donc pas être livrées de nouveau. Choisissez « L\'affaire est close ».';
+
+  @override
+  String get stockReversalAgainNoHint =>
+      'Elles ne sont pas rouvertes sur la commande. Établissez un avoir si elles ont été facturées.';
+
+  @override
+  String get stockReversalAgainNotCorrected =>
+      'La commande de ces marchandises est close ou annulée : ce retour ne peut plus être corrigé.';
+
+  @override
+  String get stockReversalAgainQuestion => 'Que deviennent ces marchandises ?';
+
+  @override
+  String get stockReversalAgainWhole =>
+      'La commande nomme les pièces de cette ligne : seule la ligne entière peut être livrée de nouveau, pas une partie.';
+
+  @override
+  String get stockReversalAgainYes => 'Elles sont livrées de nouveau';
+
+  @override
+  String get stockReversalAgainYesHint =>
+      'La quantité est de nouveau ouverte sur la commande. Aucun avoir n\'est nécessaire.';
+
+  @override
   String get stockReversalBackTo => 'Les marchandises reviennent à';
 
   @override

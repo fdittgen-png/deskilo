@@ -132,6 +132,40 @@ returns boolean language sql stable security definer set search_path = '' as $fn
 $fn$;
 revoke execute on function public.goods_may_go_again(uuid, uuid) from public, anon, authenticated;
 
+-- Whether the document names the pieces of the line these goods left on: such a line is sent again whole or not at all.
+create or replace function public.goods_again_whole(p_workspace_id uuid, p_movement_id uuid)
+returns boolean language sql stable security definer set search_path = '' as $fn$
+  select exists (
+    select 1 from public.goods_delivery_movements gm
+      join public.goods_delivery_lines gl on gl.workspace_id = gm.workspace_id and gl.id = gm.delivery_line_id
+      join public.goods_deliveries d on d.workspace_id = gl.workspace_id and d.id = gl.delivery_id
+     cross join lateral jsonb_array_elements(public.goods_delivery_source_lines(p_workspace_id, d.source_kind, d.source_id)) x
+     where gm.workspace_id = p_workspace_id and gm.movement_id = p_movement_id
+       and x #>> '{commercial,line_id}' = gl.line_id::text and jsonb_typeof(x #> '{stock,units}') = 'array');
+$fn$;
+revoke execute on function public.goods_again_whole(uuid, uuid) from public, anon, authenticated;
+
+-- What the page of a document reads of each line of these deliveries: how much of it came back and is sent again, in the unit of the
+-- document, and the movements it left with, from which goods are taken back. Read by whoever reads the deliveries.
+create or replace function public.goods_deliveries_back_v1(p_workspace_id uuid, p_delivery_ids uuid[])
+returns jsonb language plpgsql stable security definer set search_path = '' as $fn$
+begin
+  perform public.command_actor(p_workspace_id,
+    case when public.has_permission(p_workspace_id, 'issueInvoices') then 'issueInvoices' else 'viewFinances' end,
+    null, 'not allowed to read the deliveries', null, null);
+  return coalesce((select jsonb_agg(jsonb_build_object('delivery_id', gl.delivery_id, 'line_id', gl.line_id,
+             'again', trim_scale(public.goods_delivery_line_again(gl))::text,
+             'movements', (select coalesce(jsonb_agg(gm.movement_id order by gm.movement_id), '[]') from public.goods_delivery_movements gm
+                            where gm.workspace_id = gl.workspace_id and gm.delivery_line_id = gl.id)) order by gl.delivery_id, gl.line_id)
+      from public.goods_delivery_lines gl
+     where gl.workspace_id = p_workspace_id and gl.delivery_id = any (p_delivery_ids)), '[]');
+end;
+$fn$;
+revoke execute on function public.goods_deliveries_back_v1(uuid, uuid[]) from public, anon;
+grant execute on function public.goods_deliveries_back_v1(uuid, uuid[]) to authenticated;
+comment on function public.goods_deliveries_back_v1(uuid, uuid[]) is
+  'What came back of these deliveries to be sent again, per line, and the movements each line left with.';
+
 -- The sales whose goods the lines of a return open again on their order, or, corrected, close again: those a customer return answers
 -- with yes, and those behind a return that was answered with yes and is corrected now.
 create or replace function public.goods_again_movements(p_workspace_id uuid, p_kind text, p_lines jsonb)
@@ -778,6 +812,7 @@ end;$b$),
   perform public.goods_again_check(p_workspace_id, p_kind, p_lines);$b$),
       -- whether whoever takes the goods back is asked, and what was answered
       (13, 'stock_reversible_v1(uuid,uuid[])', $a$      'reversals', coalesce(r.list,$a$, $b$      'may_go_again', m.quantity > coalesce(r.total, 0) and public.goods_may_go_again(p_workspace_id, m.id),
+      'again_whole', public.goods_again_whole(p_workspace_id, m.id),
       'reversals', coalesce(r.list,$b$),
       (14, 'stock_reversible_v1(uuid,uuid[])', $a$'movement_id', x.movement_id)$a$, $b$'movement_id', x.movement_id, 'again', x.goods_again)$b$),
       -- a credit note stands for the invoice it corrects: the orders behind that one are held, and told when goods are to be sent again,

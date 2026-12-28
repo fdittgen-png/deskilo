@@ -68815,6 +68815,49 @@ class AppLocalizationsEs extends AppLocalizations {
   String get stockRequiredSupplier => 'Elija un proveedor.';
 
   @override
+  String get stockReversalAgainClosed =>
+      'Ya no se entrega nada en este pedido: su resto está cerrado o se anuló. Elija «El asunto queda cerrado».';
+
+  @override
+  String get stockReversalAgainEntryNo => 'El asunto queda cerrado';
+
+  @override
+  String get stockReversalAgainEntryYes => 'Se envían de nuevo';
+
+  @override
+  String get stockReversalAgainMissing =>
+      'Indique qué ocurre con estos artículos.';
+
+  @override
+  String get stockReversalAgainNo => 'El asunto queda cerrado';
+
+  @override
+  String get stockReversalAgainNoDelivery =>
+      'Estos artículos no salieron con una entrega de un pedido, así que no se pueden enviar de nuevo. Elija «El asunto queda cerrado».';
+
+  @override
+  String get stockReversalAgainNoHint =>
+      'No vuelven a estar abiertos en el pedido. Abónelos con una factura rectificativa si se facturaron.';
+
+  @override
+  String get stockReversalAgainNotCorrected =>
+      'El pedido de estos artículos está cerrado o anulado: esta devolución ya no se puede corregir.';
+
+  @override
+  String get stockReversalAgainQuestion => '¿Qué ocurre con estos artículos?';
+
+  @override
+  String get stockReversalAgainWhole =>
+      'El pedido nombra las piezas de esta línea: solo se puede enviar de nuevo la línea entera, no una parte.';
+
+  @override
+  String get stockReversalAgainYes => 'Se envían de nuevo';
+
+  @override
+  String get stockReversalAgainYesHint =>
+      'La cantidad vuelve a estar abierta en el pedido. No hace falta ninguna factura rectificativa.';
+
+  @override
   String get stockReversalBackTo => 'Las mercancías vuelven a';
 
   @override

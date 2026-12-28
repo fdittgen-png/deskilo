@@ -4,7 +4,7 @@
 -- invoiced, one invoice and no credit note. Then what closes the matter, what a credit note, a void or a correction does to goods
 -- that are still to be sent again, and the buyer whose order is not linked. A desk costs the seller 2.50. Rolled back.
 begin;
-select plan(78);
+select plan(80);
 
 
 create or replace function pg_temp.u(n int) returns uuid language sql immutable as $f$
@@ -437,6 +437,13 @@ create function pg_temp.brings(p_k text, p_tags jsonb, p_parcel int default 1) r
 $f$;
 select is(pg_temp.brings('p', '[{"tag": "E28068940000401561D6B001"}]') || '; ' || pg_temp.brings('p', '[{"tag": "E28068940000401561D6B001"}, {"tag": "E28068940000401561D6B002"}]') || '; ' || pg_temp.pieces('p'),
   'ERR DKJ04 line; ok; 0', 'a line whose pieces the document names goes again whole or not at all');
+select is(pg_temp.as_user(1, format('select (public.stock_reversible_v1(%L, %L) #>> ''{0,again_whole}'')', pg_temp.u(101), pg_temp.sold('p', 1))), 'true', 'which whoever takes them back reads beforehand');
+create function pg_temp.back_of(n int, p_ws int, p_k text) returns text language sql as $f$
+  select pg_temp.as_user(n, format('select string_agg(concat_ws('' '', x ->> ''again'', jsonb_array_length(x -> ''movements'')), '', '' order by x ->> ''again'') from jsonb_array_elements(public.goods_deliveries_back_v1(%L, %L)) x',
+    pg_temp.u(p_ws), array(select x.delivery_id from public.interworkspace_deliveries x where x.order_id = (select id from t where k = p_k))))
+$f$;
+select is(pg_temp.back_of(1, 101, 'b3') || '; ' || pg_temp.back_of(1, 101, 'c1') || '; ' || left(pg_temp.back_of(3, 102, 'b3'), 9) || '; ' || left(pg_temp.back_of(2, 101, 'b3'), 9) || '; ' || coalesce(pg_temp.back_of(2, 102, 'b3'), 'nothing'),
+  '3 1; 0 1; ERR DKN01; ERR DKN01; nothing', 'the page of the order reads what of each delivery is sent again; nobody without the right, and no other business');
 drop function public.goods_delivery_source_lines(uuid, text, uuid);
 alter function public.goods_delivery_source_lines_kept(uuid, text, uuid) rename to goods_delivery_source_lines;
 select is(pg_temp.names_both('p') || ' ' || pg_temp.brings('p', '[{"tag": "E28068940000401561D6B002"}]', 2) || ' ' || pg_temp.pieces('p'), 'ok ok 1', 'sent again, and one of them is back: the document names the one the customer has');

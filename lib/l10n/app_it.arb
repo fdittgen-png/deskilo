@@ -34994,6 +34994,18 @@
   "@stockRequiredSupplier": {
     "description": "#4402 the supplier article sheet: said under the supplier when none is chosen yet (the app's own check)"
   },
+  "stockReversalAgainClosed": "Su questo ordine non si consegna più nulla: il resto è chiuso oppure è stato annullato. Scelga «La questione è chiusa».",
+  "stockReversalAgainEntryNo": "La questione è chiusa",
+  "stockReversalAgainEntryYes": "Inviata di nuovo",
+  "stockReversalAgainMissing": "Indichi che cosa succede a questa merce.",
+  "stockReversalAgainNo": "La questione è chiusa",
+  "stockReversalAgainNoDelivery": "Questa merce non è uscita con una consegna di un ordine, quindi non può essere inviata di nuovo. Scelga «La questione è chiusa».",
+  "stockReversalAgainNoHint": "Non è di nuovo aperta nell'ordine. La accrediti con una nota di credito se è stata fatturata.",
+  "stockReversalAgainNotCorrected": "L'ordine di questa merce è chiuso o annullato: questo reso non può più essere corretto.",
+  "stockReversalAgainQuestion": "Che cosa succede a questa merce?",
+  "stockReversalAgainWhole": "L'ordine nomina i pezzi di questa riga: si può inviare di nuovo solo la riga intera, non una parte.",
+  "stockReversalAgainYes": "Viene inviata di nuovo",
+  "stockReversalAgainYesHint": "La quantità è di nuovo aperta nell'ordine. Non serve una nota di credito.",
   "stockReversalBackTo": "La merce torna a",
   "stockReversalCorrectionOpen": "Correggi questo movimento",
   "stockReversalCorrectionTitle": "Correggere un movimento",

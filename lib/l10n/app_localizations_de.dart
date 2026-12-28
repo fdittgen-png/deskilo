@@ -69026,6 +69026,49 @@ class AppLocalizationsDe extends AppLocalizations {
   String get stockRequiredSupplier => 'Wählen Sie einen Lieferanten.';
 
   @override
+  String get stockReversalAgainClosed =>
+      'Zu dieser Bestellung wird nichts mehr geliefert: Ihr Rest ist geschlossen, oder sie wurde storniert. Wählen Sie „Die Sache ist abgeschlossen“.';
+
+  @override
+  String get stockReversalAgainEntryNo => 'Die Sache ist abgeschlossen';
+
+  @override
+  String get stockReversalAgainEntryYes => 'Wird noch einmal geliefert';
+
+  @override
+  String get stockReversalAgainMissing =>
+      'Bitte geben Sie an, was mit dieser Ware geschieht.';
+
+  @override
+  String get stockReversalAgainNo => 'Die Sache ist abgeschlossen';
+
+  @override
+  String get stockReversalAgainNoDelivery =>
+      'Diese Ware ging nicht mit einer Lieferung zu einer Bestellung hinaus und kann deshalb nicht noch einmal geliefert werden. Wählen Sie „Die Sache ist abgeschlossen“.';
+
+  @override
+  String get stockReversalAgainNoHint =>
+      'Die Ware ist in der Bestellung nicht wieder offen. Schreiben Sie sie gut, wenn sie berechnet wurde.';
+
+  @override
+  String get stockReversalAgainNotCorrected =>
+      'Die Bestellung zu dieser Ware ist geschlossen oder storniert. Diese Rückgabe kann deshalb nicht mehr korrigiert werden.';
+
+  @override
+  String get stockReversalAgainQuestion => 'Was geschieht mit dieser Ware?';
+
+  @override
+  String get stockReversalAgainWhole =>
+      'Die Bestellung nennt die Stücke dieser Zeile: Nur die ganze Zeile kann noch einmal geliefert werden, nicht ein Teil davon.';
+
+  @override
+  String get stockReversalAgainYes => 'Sie wird noch einmal geliefert';
+
+  @override
+  String get stockReversalAgainYesHint =>
+      'Die Menge ist in der Bestellung wieder offen. Eine Gutschrift ist nicht nötig.';
+
+  @override
   String get stockReversalBackTo => 'Die Ware kommt zurück nach';
 
   @override

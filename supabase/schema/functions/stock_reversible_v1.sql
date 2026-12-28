@@ -24,6 +24,7 @@ begin
       'reason', m.reason, 'quantity', m.quantity::text,
       'reversed', coalesce(r.total, 0)::text, 'remaining', (m.quantity - coalesce(r.total, 0))::text,
       'may_go_again', m.quantity > coalesce(r.total, 0) and public.goods_may_go_again(p_workspace_id, m.id),
+      'again_whole', public.goods_again_whole(p_workspace_id, m.id),
       'reversals', coalesce(r.list, '[]'::jsonb)) order by m.id)
       from public.stock_movements m
       left join lateral (

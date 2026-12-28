@@ -314,7 +314,7 @@ void main() {
       _kessler,
       o.request,
       StockReturnKind.correction,
-      [(lineId: 'l', sourceMovementId: source, quantity: '$quantity', locationId: null, note: '')],
+      [(lineId: 'l', sourceMovementId: source, quantity: '$quantity', locationId: null, note: '', again: null)],
       o.request,
     )).movementIds.single;
 
@@ -339,7 +339,7 @@ void main() {
       _kessler,
       o.request,
       StockReturnKind.correction,
-      [(lineId: 'l', sourceMovementId: moved, quantity: '1', locationId: null, note: '')],
+      [(lineId: 'l', sourceMovementId: moved, quantity: '1', locationId: null, note: '', again: null)],
       o.request,
     );
     await o.delivers({'Desk': 2});

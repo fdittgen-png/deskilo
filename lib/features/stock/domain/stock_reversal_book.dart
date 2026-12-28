@@ -49,6 +49,9 @@ class StockReversalBook {
   ].fold(ExactQuantity.zero, (a, b) => a + b);
 
 
+  /// Whether goods that left with this movement can be sent again on their order; whoever keeps the deliveries says so.
+  bool Function(String movementId) mayGoAgain = (_) => false;
+
   /// What each of [movementIds] allows to be reversed (0867 stock_reversible_v1).
   Map<String, StockReversible> reversible(List<String> movementIds) => {
     for (final id in movementIds)
@@ -60,6 +63,7 @@ class StockReversalBook {
           reversed: _reversed(id),
           remaining: m.quantity - _reversed(id),
           reversals: List.unmodifiable(_bySource[id] ?? const []),
+          mayGoAgain: m.quantity > _reversed(id) && mayGoAgain(id),
         ),
   };
 
@@ -68,7 +72,7 @@ class StockReversalBook {
   /// (0867:292-303, DKG16).
   StockReturnResult makeReturn(String returnId, StockReturnKind kind, List<StockReturnLineDraft> lines) {
     if (lines.isEmpty || lines.length > 200) throw const StockCodeRefused(DkCode.dkg07, 'a return has lines');
-    final digest = '${kind.wire}|${[for (final l in lines) '${l.lineId}:${l.sourceMovementId}:${l.quantity}:${l.locationId}'].join(',')}';
+    final digest = '${kind.wire}|${[for (final l in lines) '${l.lineId}:${l.sourceMovementId}:${l.quantity}:${l.locationId}:${l.again}'].join(',')}';
     if (_returns[returnId] case final known?) {
       if (known.digest != digest) throw const StockCodeRefused(DkCode.dkg16, 'this return was already recorded with other content');
       return known.result;
@@ -101,7 +105,7 @@ class StockReversalBook {
       );
       movementIds.add(row.id);
       (_bySource[p.source.id] ??= []).add(
-        StockReversalEntry(returnId: returnId, lineId: p.line.lineId, kind: kind.wire, quantity: p.quantity, movementId: row.id),
+        StockReversalEntry(returnId: returnId, lineId: p.line.lineId, kind: kind.wire, quantity: p.quantity, movementId: row.id, again: p.line.again),
       );
       remaining = p.source.quantity - _reversed(p.source.id);
     }
@@ -127,6 +131,7 @@ class StockReversalBook {
         throw const StockCodeRefused(DkCode.dkg07, 'a quantity above zero');
       }
       _kindAllows(kind, source, l);
+      _againAllows(kind, source, l);
       // the bound: what the movement still allows, an earlier line of this return counted (0867:374-380, DKG17)
       final already = taken[source.id] ?? ExactQuantity.zero;
       final left = source.quantity - _reversed(source.id) - already;
@@ -135,6 +140,21 @@ class StockReversalBook {
       planned.add((source: source, quantity: quantity, line: l));
     }
     return planned;
+  }
+
+  /// Goods are sent again only by a customer return, and only while their order takes a delivery; nor is such a return
+  /// corrected once it takes none, for the goods would be with a customer nobody invoices.
+  void _againAllows(StockReturnKind kind, StockMovementRow source, StockReturnLineDraft l) {
+    if (l.again != null && kind != StockReturnKind.customer) {
+      throw const StockCodeRefused(DkCode.dkg07, 'only a customer return says whether the goods are sent again');
+    }
+    final undone = kind != StockReturnKind.correction ? null : _bySource.entries
+        .where((s) => s.value.any((e) => e.movementId == source.id && (e.again ?? false)))
+        .firstOrNull?.key;
+    final sale = (l.again ?? false) ? source.id : undone;
+    if (sale != null && !mayGoAgain(sale)) {
+      throw const StockCodeRefused(DkCode.dkq16, 'nothing more is delivered on this document: its goods are not sent again, nor back with the customer');
+    }
   }
 
   /// What each kind follows, and the place its line names (0867:337-366).

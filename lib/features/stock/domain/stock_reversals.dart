@@ -37,6 +37,7 @@ class StockReversalEntry {
     required this.kind,
     required this.quantity,
     required this.movementId,
+    this.again,
   });
 
   final String returnId;
@@ -46,6 +47,9 @@ class StockReversalEntry {
 
   /// The movement the reversal wrote.
   final String movementId;
+
+  /// What was said of the goods: true when they are sent again, false when the matter is closed, null when nobody was asked.
+  final bool? again;
 }
 
 /// A movement, how much of it was reversed and how much still can be.
@@ -57,6 +61,8 @@ class StockReversible {
     required this.reversed,
     required this.remaining,
     required this.reversals,
+    this.mayGoAgain = false,
+    this.againWhole = false,
   });
 
   final String movementId;
@@ -66,18 +72,26 @@ class StockReversible {
   final ExactQuantity remaining;
   final List<StockReversalEntry> reversals;
 
+  /// Whether the person who takes the goods back has to say if they are sent again: their order still takes a delivery.
+  final bool mayGoAgain;
+
+  /// Whether the order names the pieces of this line, so that it is sent again whole or not at all.
+  final bool againWhole;
+
   bool get fullyReversed => remaining <= ExactQuantity.zero;
 }
 
 /// One line of a return: the movement it reverses, how much, and the real
 /// place the goods go back to (customer) or leave from (supplier); a
-/// correction names none.
+/// correction names none. [again] says of goods a customer returned whether they
+/// are sent again; null where nobody was asked.
 typedef StockReturnLineDraft = ({
   String lineId,
   String sourceMovementId,
   String quantity,
   String? locationId,
   String note,
+  bool? again,
 });
 
 /// What a return recorded: its identity and the movements it wrote.

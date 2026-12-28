@@ -104458,6 +104458,78 @@ abstract class AppLocalizations {
   /// **'Choose a supplier.'**
   String get stockRequiredSupplier;
 
+  /// The form in which goods a customer returned are taken back: refused, because the order was closed or cancelled meanwhile.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing more is delivered on this order: its rest is closed, or it was cancelled. Choose “The matter is closed”.'**
+  String get stockReversalAgainClosed;
+
+  /// The form in which goods a customer returned are taken back: what was answered, beside a return in the list of returns.
+  ///
+  /// In en, this message translates to:
+  /// **'The matter is closed'**
+  String get stockReversalAgainEntryNo;
+
+  /// The form in which goods a customer returned are taken back: what was answered, beside a return in the list of returns.
+  ///
+  /// In en, this message translates to:
+  /// **'Sent again'**
+  String get stockReversalAgainEntryYes;
+
+  /// The form in which goods a customer returned are taken back: said when it is sent off without an answer.
+  ///
+  /// In en, this message translates to:
+  /// **'Please say what happens with these goods.'**
+  String get stockReversalAgainMissing;
+
+  /// The form in which goods a customer returned are taken back: the second answer, nothing more comes for these goods.
+  ///
+  /// In en, this message translates to:
+  /// **'The matter is closed'**
+  String get stockReversalAgainNo;
+
+  /// The form in which goods a customer returned are taken back: refused, because the goods left without a delivery.
+  ///
+  /// In en, this message translates to:
+  /// **'These goods did not leave on a delivery of an order, so they cannot be sent again. Choose “The matter is closed”.'**
+  String get stockReversalAgainNoDelivery;
+
+  /// The form in which goods a customer returned are taken back: below the second answer.
+  ///
+  /// In en, this message translates to:
+  /// **'They are not open again on the order. Credit them with a credit note if they were invoiced.'**
+  String get stockReversalAgainNoHint;
+
+  /// The form in which goods a customer returned are taken back: refused, when a return whose goods are sent again is corrected after its order was closed or cancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'The order of these goods is closed or cancelled, so this return can no longer be corrected.'**
+  String get stockReversalAgainNotCorrected;
+
+  /// The form in which goods a customer returned are taken back: the question over the two answers.
+  ///
+  /// In en, this message translates to:
+  /// **'What happens with these goods?'**
+  String get stockReversalAgainQuestion;
+
+  /// The form in which goods a customer returned are taken back: said at the answers when only a part of a line comes back whose pieces the order names.
+  ///
+  /// In en, this message translates to:
+  /// **'The order names the pieces of this line: only the whole line can be sent again, not a part of it.'**
+  String get stockReversalAgainWhole;
+
+  /// The form in which goods a customer returned are taken back: the first answer, the supplier sends such goods again on the same order.
+  ///
+  /// In en, this message translates to:
+  /// **'They are sent again'**
+  String get stockReversalAgainYes;
+
+  /// The form in which goods a customer returned are taken back: below the first answer.
+  ///
+  /// In en, this message translates to:
+  /// **'The quantity is open again on the order. No credit note is needed.'**
+  String get stockReversalAgainYesHint;
+
   /// #4172 stock returns and counts screens
   ///
   /// In en, this message translates to:
