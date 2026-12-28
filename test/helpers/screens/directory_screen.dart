@@ -8,6 +8,7 @@ import 'dart:typed_data';
 import 'package:deskilo/app/app.dart';
 import 'package:deskilo/core/i18n/format_prefs.dart';
 import 'package:deskilo/core/links/link_launcher.dart';
+import 'package:deskilo/features/members/domain/whatsapp_group.dart';
 import 'package:deskilo/features/profile/domain/profile.dart';
 import 'package:deskilo/features/reservations/domain/reservation.dart';
 import 'package:deskilo/features/workspace/domain/member.dart';
@@ -251,12 +252,14 @@ Future<void> pumpDirectory(
   FakeFloorPlanRepository? floorPlan,
   FakeProfileRepository? profile,
   LinkLauncher? linkLauncher,
+  WhatsappGroupRepository? whatsappGroups,
   bool byRoute = false,
 }) async {
   await tester.pumpWidget(
     ProviderScope(
       overrides: [
         ...standardTestOverrides(
+          whatsappGroups: whatsappGroups,
           timeZoneMode: TimeZoneMode.device,
           workspace: workspace,
           reservations: reservations,

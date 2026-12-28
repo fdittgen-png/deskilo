@@ -2001,7 +2001,7 @@ Vous décidez lesquels de ces canaux existent dans votre espace, et à qui l'on 
 1. Ouvrez [Fonctionnalités](Guide-utilisateur#un-interrupteur-de-fonctionnalité) et vérifiez les interrupteurs de notification : **Notifications push**, **Notifications entre membres**, **Onglet Événements**, **Regroupement des notifications**, **Relances de paiement**, **Relances de paiement automatiques** et **Intégration WhatsApp**.
 2. Réglez les [règles de validation](Guide-utilisateur#règles-de-validation-domaine-par-domaine) : pour chaque type de demande, combien de validations sont requises et qui peut les donner. Cela décide qui est sollicité, et donc qui voit une décision en attente.
 3. Décidez si la demande d'un administrateur ou d'un propriétaire se règle d'elle-même ; voir [Valider automatiquement la demande d'un administrateur](Guide-utilisateur#valider-automatiquement-la-demande-dun-administrateur) et [Valider automatiquement la demande d'un propriétaire](Guide-utilisateur#valider-automatiquement-la-demande-dun-propriétaire). Une demande déjà réglée ne prévient personne.
-4. Rédigez le message d'invitation que reçoivent les membres, et collez le lien du groupe de la communauté ; voir [Message d'invitation](Guide-utilisateur#message-dinvitation) et [Groupe WhatsApp](Guide-utilisateur#groupe-whatsapp).
+4. Rédigez le message d'invitation que reçoivent les membres, et ajoutez vos groupes WhatsApp ; voir [Message d'invitation](Guide-utilisateur#message-dinvitation) et [Groupe WhatsApp](Guide-utilisateur#groupe-whatsapp).
 5. Activez **Demandes de suppression de réservation** si les membres peuvent demander à supprimer une réservation passée ou déjà enregistrée : quelqu'un devra alors répondre.
 
 **Bon à savoir**

@@ -1606,20 +1606,24 @@ You want your postal address on the paper the space sends out.
 
 **Audience:** Owner · Administrator with the permission
 
-You want members to find your community's WhatsApp group.
+You have one or more WhatsApp groups, and each person should find the ones meant for them.
 
 <p><img src="images/user-workspace-settings-community--whatsapp-group.en.jpg" width="280"></p>
 
 **Steps**
 
 1. In [Workspace](app:/workspace-settings?section=community), open **Community & invitations**.
-2. Paste the group's invite link into **WhatsApp group link**.
-3. Tap **Save**.
+2. Tap **Add a group** and enter the name, what the group is for and the **Invitation link**. In WhatsApp, open the group, tap its name and choose “Invite via link”.
+3. Under **For whom**, choose everybody, certain roles, or the people of an activity, a class, a course or a site.
+4. Tap **Save**. The line of a group opens its form again; its menu moves it up or down, shows its **QR code for the wall** and deletes it.
 
 **Good to know**
 
-- The link must be a chat.whatsapp.com invite link, otherwise the field says so.
-- Leave it empty to show nothing.
+- Each group is shown above the list of members, and only to the people it is for. Nobody else learns its name or its link.
+- The QR code leads to a page of DesKilo, which looks each time whether the group is meant for the person. A print stays right when you replace the link.
+- If you reset the link in WhatsApp, the old one stops working: enter the new one here. Do that too when a group for everybody becomes one for some.
+- The line of a group says how many people report that its link does not work.
+- **Older versions of the app** know one group only. The link of the group you choose there is also shown by them to people whose membership still waits or is paused. **None** shows them no link.
 
 **See also:** [Invitation message](help:user.workspace.settings.invitation-message)
 

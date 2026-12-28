@@ -33,6 +33,10 @@ List<({StartedStep step, StartedState state})> startedRows(
   ];
 }
 
+/// Whether a WhatsApp group may stand beside the steps: only while one of them is known to be open. It is no step itself, so somebody
+/// who has done all of them sees nothing come back when a group is added later, and a group never holds up another step.
+bool groupMayStand(Map<StartedStep, bool?> facts) => facts.values.contains(false);
+
 /// Every step is done: the card is shown no more.
 bool startedComplete(Map<StartedStep, bool?> facts) =>
     StartedStep.values.every((s) => facts[s] == true);

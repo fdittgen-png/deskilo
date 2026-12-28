@@ -11,6 +11,7 @@ import '../../features/members/domain/whatsapp_group.dart';
 import '../../features/members/providers/whatsapp_group_providers.dart';
 import '../../features/workspace/domain/member.dart';
 import '../../features/workspace/domain/workspace.dart' show WhatsappGroupRules;
+import '../../features/workspace/domain/workspace_feature.dart';
 import '../../features/workspace/domain/workspace_permission.dart';
 import '../../features/workspace/providers/workspace_providers.dart';
 
@@ -45,7 +46,8 @@ final Override whatsappGroupsFromDemo = whatsappGroupRepositoryProvider.override
     demoWhatsappGroups,
     // what somebody may do follows from their membership and the open business
     ready: () => (ref.read(myMemberProvider.future), ref.read(currentWorkspaceProvider.future)).wait,
-    me: () => me()?.status == MemberStatus.active ? me()?.id : null,
+    // as on the server, nobody is given a group while the function is off
+    me: () => me()?.status == MemberStatus.active && ref.read(enabledFeaturesSyncProvider).contains(WorkspaceFeature.whatsappIntegration) ? me()?.id : null,
     isMeant: (audience) => switch (audience.kind) {
       WhatsappAudienceKind.everybody => true,
       WhatsappAudienceKind.roles => (me()?.actsAsOwner ?? false) || (me()?.isAdmin ?? false),

@@ -94,6 +94,16 @@ void main() {
     expect(store.value, isNull);
   });
 
+  testWidgets('the QR code of a WhatsApp group, scanned before sign-in, leads to the page of the group after it', (tester) async {
+    final store = InMemoryEntryIntentStore();
+    final router = await pumpApp(tester, auth: FakeAuthRepository(), store: store);
+    router.go('deskilo://whatsapp-group?ws=ws-1&group=group-7');
+    await tester.pumpAndSettle();
+    expect(location(router), '/auth');
+    await signIn(tester);
+    expect(location(router), '/whatsapp-group/ws-1/group-7');
+  });
+
   // the address asked for is the old one; the new Me holds the same page at its own
   for (final (name, me, linked) in [
     ('the old Me', oldMe(), '/linked-accounts'),

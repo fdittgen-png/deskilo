@@ -41,6 +41,7 @@ import '../../app/till_wiring.dart'
         tillPrinterOnFromApp,
         tillSellingPlaceFromApp,
         tillSessionsFromApp;
+import '../../app/whatsapp_groups_wiring.dart' show whatsappAudienceChoicesFromApp, whatsappGroupsListFromApp;
 import 'seed/demo_practice_seed.dart' show demoPracticeClientName;
 import 'seed/demo_session_facts.dart' show demoStudioDaliaMemberId;
 
@@ -67,7 +68,7 @@ final List<Override> demoAppSeams = [
   // #4182 in place of clientRecordsFromApp: the client records in memory, seeded in the practice
   clientRecordsFromDemo,
   // in place of whatsappGroupsFromApp: three groups in memory, in the reference business
-  whatsappGroupsFromDemo,
+  whatsappGroupsFromDemo, whatsappAudienceChoicesFromApp, whatsappGroupsListFromApp,
   // in place of employmentFromApp: the employees in memory, seeded in the reference business
   employmentFromDemo(currency: 'EUR', longEmployed: demoStudioDaliaMemberId),
   // in place of clientRecordDisposalFromApp and clientRecordHoldsFromApp: both over the records above

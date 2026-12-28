@@ -1330,7 +1330,7 @@ Vous voulez voir qui fait partie de votre espace, qui est là aujourd'hui et qui
 
 - Seuls les membres actifs sont listés, par ordre alphabétique.
 - La liste ne montre aucune adresse e-mail. Les administrateurs et les propriétaires trouvent une personne par son adresse et la lisent sur la page de cette personne. Les membres ne voient aucune adresse : entre membres, le contact reste facultatif.
-- Si votre propriétaire a configuré un groupe WhatsApp, une ligne **Ouvrir le groupe WhatsApp** se trouve au-dessus de la liste.
+- Les groupes WhatsApp qui vous sont destinés se trouvent au-dessus de la liste. Un appui ouvre le groupe dans WhatsApp ; le menu de la ligne contient **J'en fais partie** et **Le lien ne fonctionne pas**.
 
 **Voir aussi:** [La page d'un membre](help:user.collaborate.member-page) · [Écrire à un membre](help:user.collaborate.contact)
 
@@ -6644,20 +6644,24 @@ Vous voulez votre adresse postale sur le papier que l'espace envoie.
 
 **Public:** Propriétaire · Administrateur·rice avec l'autorisation
 
-Vous voulez que les membres trouvent le groupe WhatsApp de votre communauté.
+Vous avez un ou plusieurs groupes WhatsApp, et chaque personne doit trouver ceux qui lui sont destinés.
 
 ![](assets/help/images/user-workspace-settings-community--whatsapp-group.fr.b254ff59b.jpg)
 
 **Étapes**
 
 1. Dans [Espace](app:/workspace-settings?section=community), ouvrez **Communauté et invitations**.
-2. Collez le lien d'invitation du groupe dans **Lien du groupe WhatsApp**.
-3. Touchez **Enregistrer**.
+2. Touchez **Ajouter un groupe** et saisissez le nom, l'usage du groupe et le **Lien d'invitation**. Pour l'obtenir, ouvrez le groupe dans WhatsApp, touchez son nom et choisissez « Inviter via un lien ».
+3. Sous **Pour qui**, choisissez tout le monde, certains rôles, ou les personnes d'une activité, d'un cours, d'un cycle ou d'un site.
+4. Touchez **Enregistrer**. La ligne d'un groupe rouvre son formulaire ; son menu le déplace, montre son **Code QR à afficher** et le supprime.
 
 **Bon à savoir**
 
-- Le lien doit être un lien d'invitation chat.whatsapp.com, sinon le champ le signale.
-- Laissez-le vide pour ne rien afficher.
+- Chaque groupe se trouve au-dessus de la liste des membres, et seulement pour les personnes à qui il s'adresse. Personne d'autre n'apprend son nom ni son lien.
+- Le code QR mène à une page de DesKilo, qui vérifie chaque fois si le groupe s'adresse à la personne. Une affiche reste valable quand vous remplacez le lien.
+- Si vous réinitialisez le lien dans WhatsApp, l'ancien ne fonctionne plus : saisissez le nouveau ici. Faites-le aussi quand un groupe ouvert à tous ne l'est plus que pour certains.
+- La ligne d'un groupe dit combien de personnes signalent que son lien ne fonctionne pas.
+- Les **Anciennes versions de l'application** ne connaissent qu'un seul groupe. Elles montrent aussi le lien du groupe choisi là aux personnes dont l'adhésion est en attente ou suspendue. Avec **Aucun**, elles ne montrent aucun lien.
 
 **Voir aussi:** [Message d'invitation](help:user.workspace.settings.invitation-message)
 
@@ -12541,7 +12545,7 @@ Vous décidez lesquels de ces canaux existent dans votre espace, et à qui l'on 
 1. Ouvrez [Fonctionnalités](help:user.features.switch) et vérifiez les interrupteurs de notification : **Notifications push**, **Notifications entre membres**, **Onglet Événements**, **Regroupement des notifications**, **Relances de paiement**, **Relances de paiement automatiques** et **Intégration WhatsApp**.
 2. Réglez les [règles de validation](help:user.validation.overview) : pour chaque type de demande, combien de validations sont requises et qui peut les donner. Cela décide qui est sollicité, et donc qui voit une décision en attente.
 3. Décidez si la demande d'un administrateur ou d'un propriétaire se règle d'elle-même ; voir [Valider automatiquement la demande d'un administrateur](help:user.validation.auto-validate-admin) et [Valider automatiquement la demande d'un propriétaire](help:user.validation.auto-validate-owner). Une demande déjà réglée ne prévient personne.
-4. Rédigez le message d'invitation que reçoivent les membres, et collez le lien du groupe de la communauté ; voir [Message d'invitation](help:user.workspace.settings.invitation-message) et [Groupe WhatsApp](help:user.workspace.settings.whatsapp-group).
+4. Rédigez le message d'invitation que reçoivent les membres, et ajoutez vos groupes WhatsApp ; voir [Message d'invitation](help:user.workspace.settings.invitation-message) et [Groupe WhatsApp](help:user.workspace.settings.whatsapp-group).
 5. Activez **Demandes de suppression de réservation** si les membres peuvent demander à supprimer une réservation passée ou déjà enregistrée : quelqu'un devra alors répondre.
 
 **Bon à savoir**

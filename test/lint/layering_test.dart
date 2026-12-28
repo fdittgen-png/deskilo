@@ -81,6 +81,8 @@ const Set<String> _knownPairs = {
   // #1835 — Me › Home lists the account's guest visits: a relationship of
   // the account, read beside its memberships and never confused with one.
   'me -> visits',
+  // the first steps offer a new member the WhatsApp group meant for them, which the members feature reads
+  'me -> members',
   // ADR 0035 — Me › Home shows what I owe across my spaces and opens Me ›
   // Finances, which is the money feature's own screen.
   'me -> money',

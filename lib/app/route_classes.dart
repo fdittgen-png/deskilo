@@ -250,6 +250,7 @@ const List<RouteRule> routeRules = [
   RouteRule('/space/:kind/:id', RouteClass.workspace, place: 'drawer-reserve', measure: PageMeasure.reading),
   RouteRule('/place/:kind/:id', RouteClass.workspace, place: 'drawer-reserve', measure: PageMeasure.reading), // the page of a place
   RouteRule('/library', RouteClass.workspace, place: 'drawer-setup-guide', measure: PageMeasure.work),
+  RouteRule('/whatsapp-group/:workspaceId/:groupId', RouteClass.workspace, place: 'drawer-tab-${ShellBranch.directory}', measure: PageMeasure.reading), // behind a printed QR code
   RouteRule('/workspace-code', RouteClass.workspace, place: 'drawer-settings', measure: PageMeasure.reading),
   RouteRule('/nfc-config', RouteClass.workspace, place: 'drawer-nfc-config', measure: PageMeasure.work),
   RouteRule('/badge-kiosks', RouteClass.workspace, place: 'drawer-nfc-config', measure: PageMeasure.work), // #4795 a records page

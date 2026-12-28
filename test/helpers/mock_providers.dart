@@ -18,6 +18,7 @@ import 'package:deskilo/app/shell/main_activity_device.dart';
 import 'package:deskilo/app/shell/shell_bar_visibility.dart';
 import 'package:deskilo/app/shell/shell_drawer.dart' show navigationDefaultProvider;
 import 'package:deskilo/app/take_on_wiring.dart';
+import 'package:deskilo/app/whatsapp_groups_wiring.dart' show whatsappGroupsListFromApp;
 import 'package:deskilo/core/backend/app_floor.dart';
 import 'package:deskilo/core/backend/backend_settings.dart';
 import 'package:deskilo/core/backend/connected_installation_providers.dart';
@@ -129,6 +130,9 @@ import 'package:deskilo/features/help/providers/help_providers.dart';
 import 'package:deskilo/features/mcp/providers/assistant_setup_providers.dart';
 import 'package:deskilo/features/mcp/providers/mcp_providers.dart';
 import 'package:deskilo/features/me/providers/me_providers.dart';
+import 'package:deskilo/features/members/data/in_memory_whatsapp_groups.dart';
+import 'package:deskilo/features/members/domain/whatsapp_group.dart';
+import 'package:deskilo/features/members/providers/whatsapp_group_providers.dart';
 import 'package:deskilo/features/money/domain/accounting_export_profile.dart';
 import 'package:deskilo/features/money/domain/credit_move.dart';
 import 'package:deskilo/features/money/domain/credit_product.dart';
@@ -305,6 +309,8 @@ List<Override> formatPinOverrides({String locale = 'en_GB'}) {
 }
 
 List<Override> standardTestOverrides({
+  // none unless a test about them brings its own
+  WhatsappGroupRepository? whatsappGroups,
   RecordJoinings? recordJoinings,
   /// The process-wide client of the test, which the selected workspace's
   /// context registers as its own; a client that refuses every call unless
@@ -484,6 +490,9 @@ List<Override> standardTestOverrides({
   final planRepo = floorPlan ?? FakeFloorPlanRepository();
   final moneyRepo = money ?? DemoMoney();
   return [
+    whatsappGroupRepositoryProvider.overrideWithValue(whatsappGroups ?? InMemoryWhatsappGroups(const [], me: () => null, isMeant: (_) => false, manages: () => true)),
+    whatsappAudienceChoicesProvider.overrideWith((ref, of) async => const {}),
+    whatsappGroupsListFromApp,
     featureRecordsReaderProvider.overrideWithValue(featureRecords ?? InMemoryFeatureRecords()),
     featureChoicesReaderProvider.overrideWithValue(featureChoices ?? InMemoryFeatureChoices()),
     if (opensOnPlan)

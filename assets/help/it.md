@@ -1330,7 +1330,7 @@ Vuole vedere chi c'è nel suo spazio di lavoro, chi è presente oggi e chi sta p
 
 - Sono elencati solo i membri attivi, in ordine alfabetico.
 - L'elenco non mostra alcun indirizzo e-mail. Gli amministratori e i proprietari trovano una persona con il suo indirizzo e lo leggono nella pagina di quella persona. I membri non vedono alcun indirizzo: tra membri, il contatto resta su scelta.
-- Se il suo proprietario ha configurato un gruppo WhatsApp, una riga **Apri il gruppo WhatsApp** compare sopra l'elenco.
+- I gruppi WhatsApp destinati a lei stanno sopra l'elenco. Un tocco apre il gruppo in WhatsApp; nel menu della riga ci sono **Ci sono già** e **Il link non funziona**.
 
 **Vedi anche:** [La pagina di un membro](help:user.collaborate.member-page) · [Scrivere a un membro](help:user.collaborate.contact)
 
@@ -6644,20 +6644,24 @@ Vuole il suo indirizzo postale sulla carta che lo spazio invia.
 
 **Destinatari:** Proprietario · Amministratore con il permesso
 
-Vuole che i membri trovino il gruppo WhatsApp della sua comunità.
+Ha uno o più gruppi WhatsApp, e ogni persona deve trovare quelli destinati a lei.
 
 ![](assets/help/images/user-workspace-settings-community--whatsapp-group.it.b254ff59b.jpg)
 
 **Passaggi**
 
 1. In [Spazio di lavoro](app:/workspace-settings?section=community), apra **Comunità e inviti**.
-2. Incolli il link d'invito del gruppo in **Link del gruppo WhatsApp**.
-3. Tocchi **Salva**.
+2. Tocchi **Aggiungi un gruppo** e inserisca il nome, a cosa serve il gruppo e il **Link di invito**. Per averlo, apra il gruppo in WhatsApp, tocchi il nome e scelga «Invita tramite link».
+3. In **Per chi** scelga tutti, determinati ruoli o le persone di un'attività, di una lezione, di un corso o di una sede.
+4. Tocchi **Salva**. La riga di un gruppo riapre il suo modulo; il suo menu lo sposta, mostra il **Codice QR da appendere** e lo elimina.
 
 **Da sapere**
 
-- Il link deve essere un link d'invito chat.whatsapp.com, altrimenti il campo lo segnala.
-- Lo lasci vuoto per non mostrare nulla.
+- Ogni gruppo sta sopra l'elenco dei membri, e solo per le persone a cui è destinato. Nessun altro ne conosce il nome o il link.
+- Il codice QR porta a una pagina di DesKilo, che controlla ogni volta se il gruppo è destinato alla persona. Una stampa resta valida quando sostituisce il link.
+- Se reimposta il link in WhatsApp, quello vecchio non funziona più: inserisca qui quello nuovo. Lo faccia anche quando un gruppo per tutti diventa solo per alcuni.
+- La riga di un gruppo dice quante persone segnalano che il suo link non funziona.
+- Le **Versioni precedenti dell'app** conoscono un solo gruppo. Mostrano il link del gruppo scelto lì anche a chi ha l'iscrizione ancora in attesa o sospesa. Con **Nessuno** non mostrano alcun link.
 
 **Vedi anche:** [Messaggio d'invito](help:user.workspace.settings.invitation-message)
 
@@ -12541,7 +12545,7 @@ Decide quali di questi canali esistono nel Suo spazio e a chi viene chiesto di d
 1. Apra [Funzionalità](help:user.features.switch) e controlli gli interruttori delle notifiche: **Notifiche push**, **Notifiche tra membri**, **Scheda Eventi**, **Raggruppamento delle notifiche**, **Solleciti di pagamento**, **Solleciti di pagamento automatici** e **Integrazione WhatsApp**.
 2. Imposti le [regole di convalida](help:user.validation.overview): per ogni tipo di richiesta, quante convalide servono e chi può darle. Questo decide a chi viene chiesto, e quindi chi vede una decisione in attesa.
 3. Decida se la richiesta di un amministratore o di un proprietario si risolve da sé; vedi [Convalida automatica della richiesta di un amministratore](help:user.validation.auto-validate-admin) e [Convalida automatica della richiesta di un proprietario](help:user.validation.auto-validate-owner). Una richiesta già risolta non avvisa mai nessuno.
-4. Scriva il messaggio di invito che i membri ricevono e incolli il link del gruppo della comunità; vedi [Messaggio di invito](help:user.workspace.settings.invitation-message) e [Gruppo WhatsApp](help:user.workspace.settings.whatsapp-group).
+4. Scriva il messaggio di invito che i membri ricevono e aggiunga i suoi gruppi WhatsApp; vedi [Messaggio di invito](help:user.workspace.settings.invitation-message) e [Gruppo WhatsApp](help:user.workspace.settings.whatsapp-group).
 5. Attivi **Richieste di eliminazione prenotazioni** se i membri possono chiedere di eliminare una prenotazione passata o con check-in effettuato: qualcuno dovrà allora rispondere.
 
 **Da sapere**

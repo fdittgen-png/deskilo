@@ -86,7 +86,7 @@ You decide which of these channels exist in your space and who is asked to decid
 1. Open [Features](help:user.features.switch) and check the notification switches: **Push notifications**, **Member notifications**, **Events tab**, **Notification feed grouping**, **Payment reminders**, **Automatic payment reminders** and **WhatsApp integration**.
 2. Set the [validation rules](help:user.validation.overview): for each kind of request, how many validations are required and who may give them. This decides who is asked, and so who sees a decision waiting.
 3. Decide whether an administrator's or an owner's own request settles itself; see [Auto-validate an administrator's own request](help:user.validation.auto-validate-admin) and [Auto-validate an owner's own request](help:user.validation.auto-validate-owner). A request that is settled already never pings anyone.
-4. Write the invitation message members receive, and paste the community group link; see [Invitation message](help:user.workspace.settings.invitation-message) and [WhatsApp group](help:user.workspace.settings.whatsapp-group).
+4. Write the invitation message members receive, and add your WhatsApp groups; see [Invitation message](help:user.workspace.settings.invitation-message) and [WhatsApp group](help:user.workspace.settings.whatsapp-group).
 5. Switch on **Booking deletion requests** if members may ask to delete a past or checked-in booking: someone then has to answer.
 
 **Good to know**
