@@ -111,7 +111,7 @@
   "@refusalBankMatchSeveralPayments": {
     "description": "#2380 (0657, 0660) Refusal DKB05: the payments of the invoice cannot be restated without guessing."
   },
-  "refusalBankMatchClosedPeriod": "Diese Zahlung liegt in einem abgeschlossenen Buchungszeitraum; ihre Zuordnung kann nicht rückgängig gemacht werden. Nichts wurde geändert.",
+  "refusalBankMatchClosedPeriod": "Diese Zahlung liegt in einem abgeschlossenen Buchungszeitraum; ihre Zuordnung kann nicht rückgängig gemacht werden. Nichts wurde geändert. Öffnen Sie die Periode mit einem Grund wieder, machen Sie die Zuordnung rückgängig und schließen Sie die Periode erneut ab.",
   "@refusalBankMatchClosedPeriod": {
     "description": "#2380 Refusal DKB06: the payment is dated inside a closed period."
   },

@@ -2,7 +2,7 @@
 -- risk: additive
 -- apps: additive
 --
--- 1480 -- a customer's payment counts on the day the money came.
+-- 1481 -- a customer's payment counts on the day the money came.
 --
 -- The part of a payment that is put on an invoice counted from the moment of the entry: a transfer of 30 July that was entered on
 -- 6 August stood in the journal and in the VAT return of August, also while July was open.
@@ -323,4 +323,4 @@ $old$,
 $old$,
   $new$$new$]);
 
-select public.set_deskilo_schema_version(1480);
+select public.set_deskilo_schema_version(1481);
