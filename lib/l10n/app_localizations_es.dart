@@ -57142,7 +57142,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get searchWordsFunctionSalesOrders =>
-      'confirmación, encargo, reservar mercancía';
+      'confirmación, encargo, reservar mercancía, venta al extranjero, venta sin IVA, entrega intracomunitaria, prueba del transporte, carta de porte';
 
   @override
   String get searchWordsFunctionScheduledExpenses =>

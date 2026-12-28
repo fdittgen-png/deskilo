@@ -57342,7 +57342,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get searchWordsFunctionSalesOrders =>
-      'auftragsbestätigung, bestellung, vorbestellung';
+      'auftragsbestätigung, bestellung, vorbestellung, ware ins ausland, ohne umsatzsteuer, innergemeinschaftliche lieferung, transportnachweis, frachtbrief';
 
   @override
   String get searchWordsFunctionScheduledExpenses =>

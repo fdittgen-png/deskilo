@@ -86562,7 +86562,7 @@ abstract class AppLocalizations {
   /// never shown: everyday words, separated by commas, that lead the search to the function "Sales orders"; words a person would type, not a translation
   ///
   /// In en, this message translates to:
-  /// **'order confirmation'**
+  /// **'order confirmation, goods abroad, sale without VAT, EU sale, proof of transport, waybill'**
   String get searchWordsFunctionSalesOrders;
 
   /// Everyday words that find the function of recurring costs.

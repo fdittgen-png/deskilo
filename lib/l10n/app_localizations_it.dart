@@ -57249,7 +57249,8 @@ class AppLocalizationsIt extends AppLocalizations {
   String get searchWordsFunctionRoleManagement => 'diritti, permessi, chi può';
 
   @override
-  String get searchWordsFunctionSalesOrders => 'ordinazione, prenotare merce';
+  String get searchWordsFunctionSalesOrders =>
+      'ordinazione, prenotare merce, vendita all’estero, vendita senza IVA, cessione intracomunitaria, prova del trasporto, lettera di vettura';
 
   @override
   String get searchWordsFunctionScheduledExpenses =>

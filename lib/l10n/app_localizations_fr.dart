@@ -57402,7 +57402,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get searchWordsFunctionSalesOrders =>
-      'bon de commande, confirmation, précommande';
+      'bon de commande, confirmation, précommande, vente à l’étranger, vente sans TVA, livraison intracommunautaire, preuve du transport, lettre de voiture';
 
   @override
   String get searchWordsFunctionScheduledExpenses =>

@@ -56779,7 +56779,8 @@ class AppLocalizationsEn extends AppLocalizations {
       'rights, who may, permissions';
 
   @override
-  String get searchWordsFunctionSalesOrders => 'order confirmation';
+  String get searchWordsFunctionSalesOrders =>
+      'order confirmation, goods abroad, sale without VAT, EU sale, proof of transport, waybill';
 
   @override
   String get searchWordsFunctionScheduledExpenses =>
