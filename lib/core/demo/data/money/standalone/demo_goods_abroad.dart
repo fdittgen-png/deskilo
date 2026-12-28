@@ -182,9 +182,7 @@ class DemoGoodsAbroad implements GoodsAbroadRepository {
     return demoFreeOfVat(
       frozen,
       kind: kind,
-      from: answer['from_country'],
-      to: way['to'],
-      sender: (answer['sale'] as Map?)?['sender'],
+      way: (from: answer['from_country'], to: way['to'], sender: (answer['sale'] as Map?)?['sender']),
       deliveredOn: isoDay(delivered),
       day: kind == 'union' ? isoDay(today.isBefore(last) ? today : last) : null,
     );

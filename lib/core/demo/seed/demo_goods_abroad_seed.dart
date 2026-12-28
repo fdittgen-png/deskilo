@@ -60,9 +60,7 @@ void seedDemoGoodsAbroadInvoice(DemoMoney money, DateTime now) {
       ...demoFreeOfVat(
         frozen,
         kind: 'union',
-        from: demoSellerCountry,
-        to: buyer.countryCode,
-        sender: GoodsSender.carrierBusiness.wire,
+        way: (from: demoSellerCountry, to: buyer.countryCode, sender: GoodsSender.carrierBusiness.wire),
         deliveredOn: day,
         day: day,
       ),
