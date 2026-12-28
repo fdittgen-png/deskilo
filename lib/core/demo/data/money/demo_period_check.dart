@@ -20,6 +20,7 @@ import '../book_profile_repository.dart';
 import '../demo_money.dart';
 import '../workspace_repository.dart';
 import 'demo_payment_apply.dart' show demoAccountLeft, demoCreditUsedUp, demoKeptCredit;
+import 'demo_payment_day.dart' show demoLastPaymentDay;
 
 /// One figure at the start of a period, what moved it by the server's names, and the figure at its end.
 class _Balance {
@@ -242,6 +243,12 @@ class DemoPeriodCheckReader implements PeriodCheckReader {
   /// When [part] began to count on the customer's account, which can be after the day it is booked on.
   static DateTime _countedAt(CreditNoteRefund part) => part.recordedAt ?? part.paidAt;
 
+  /// When [part] was written, which can be after the day it counts on: a file made before then does not hold it.
+  DateTime _enteredAt(InvoiceMatch part) => demoLastPaymentDay(
+    part.matchedAt,
+    _money.ledger.where((e) => e.id == part.paymentLedgerId).firstOrNull?.createdAt ?? part.matchedAt,
+  );
+
   /// Everything that moved what is owed on [i]: the movement by the server's name, its amount and its moment.
   Iterable<(String, int, DateTime)> _movesOf(
     Invoice i,
@@ -415,7 +422,8 @@ class DemoPeriodCheckReader implements PeriodCheckReader {
         (i.issuedAt, i.voidedAt ?? i.issuedAt),
         for (final p in parts) (p.paidAt, _countedAt(p)),
         if (confirmed != null && parts.isEmpty)
-          (confirmed.matchedAt, confirmed.matchedAt),
+          for (final p in _money.invoiceMatchPaymentsStore[i.id] ?? [confirmed])
+            if (!p.pending) (p.matchedAt, _enteredAt(p)),
         if (confirmed?.writeoffAt case final off?) (off, off),
       ])
         if (!day.isBefore(start) && day.isBefore(end))
