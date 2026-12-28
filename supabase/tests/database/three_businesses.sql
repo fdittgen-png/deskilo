@@ -60,7 +60,9 @@
 --      and may not deduct it (CGI art. 283-2, 293 B). C1 says so and carries 0.00 of VAT; the 17.00 are B's and stand on no invoice.
 --   G1 one class taught by Gil   41.50, no VAT, a bill made from the fee statement
 -- B's return: no turnover. The 17.00 are for a return that a business without VAT does not make in the app: named here, not asserted.
--- B's money: in 62.00 (Dora) + 100.00 (Emil, a part) + 18.00 (Fay) = 180.00; out 50.00 (A) + 85.00 (C) + 41.50 (Gil) = 176.50.
+-- B's money: in 62.00 (Dora) + 100.00 (Emil, a part) + 18.00 (Fay) = 180.00; out 50.00 (A) + 85.00 (C) = 135.00, and on 1 October 41.50 (Gil):
+--   the statement of a month is confirmed when the month is over, so his bill and its payment belong to October (the first version of this
+--   table had them in September).
 -- B is owed: Emil 40.00. B owes: A 30.39, the same as A is owed by B. The teachers nothing.
 -- B's stock of coffee: 12 bags, 80.39: VAT that cannot be deducted belongs to the cost of goods (PCG art. 213-31).
 -- Fee statements of B for September: C one class 85.00, answered by the invoice C1; Gil one class 41.50, his bill G1.
@@ -74,11 +76,12 @@
 --
 -- THE DAYS: 1 prices, items, opening stock. 2 memberships invoiced (A1, A2). 3 passes and the place sold and invoiced (B1, B2, B3), Dora and
 -- Fay pay, Emil pays a part. 4 Ana pays by transfer. 5 Ben pays online. 7 the coffee ordered on the 3rd arrives at A, 8 its bill, approved,
--- 9 paid. The provider pays out. 10 coffee to Ana (A3). 11 B orders coffee from A, 14 A delivers and invoices (A5), 15 B receives it and
--- takes the invoice over, 16 pays a part. 15 and 22 C has the room, 24 A4, 25 paid. 15 and 17 the classes. 30 fee statements, G1, C1, both
--- paid. 3 to 5 October: checks, A's return, the three months closed.
+-- 9 paid. 10 coffee to Ana (A3). 11 B orders coffee from A, the provider pays out. 14 A delivers and invoices (A5), 15 B receives it and
+-- takes the invoice over, 16 pays a part. 15 and 22 C has the room, 24 A4, 25 paid. 15 and 17 the classes. 30 fee statements proposed, C1
+-- issued and paid. 1 October, when the month is over: the statements confirmed, which makes G1, dated and paid that day. 3 to 5 October: checks,
+-- A's return, the three months closed.
 begin;
-select plan(13);
+select plan(14);
 
 -- ---------------------------------------------------------------------------------------------------------------- the clock
 create schema clock;
@@ -267,7 +270,8 @@ select pg_temp.u(w), t, c, 'EUR', z, pg_temp.u(w - 100), regime, vat, legal, str
        '{"invoicing": true, "standaloneInvoicing": true, "billingCustomers": true, "customerQuotes": true, "salesOrders": true, "purchases": true, "supplyExpenses": true,
          "purchaseOrders": true, "stockManagement": true, "stockReceiving": true, "interWorkspaceOrders": true, "goodsDelivery": true, "invoiceCreditNotes": true, "moneyTab": true,
          "onlinePayments": true, "accountingBook": true, "accountingPeriods": true, "vatManagement": true, "vatDeclarations": true, "placeBooking": true,
-         "spaceRental": true, "services": true, "sessions": true, "sessionPasses": true, "sessionFreelanceFees": true, "einvoiceReceiving": true}'
+         "spaceRental": true, "services": true, "sessions": true, "sessionPasses": true, "sessionFreelanceFees": true, "einvoiceReceiving": true}'::jsonb
+       || case when w = 103 then '{"supplyClassification": true, "viesVerification": true}'::jsonb else '{}'::jsonb end
   from (values (101, 'Halle aux Bureaux', 'FR', 'Europe/Paris', 'vat_registered', 'FR40303265045', '30326504500014', '4 avenue de Castelnau', 'Pézenas', '34120'),
                (102, 'Atelier Souffle', 'FR', 'Europe/Paris', 'exempt', 'FR83404833048', '40483304800022', '9 rue des Potiers', 'Pézenas', '34120'),
                (103, 'Jonas Kern Bewegung', 'DE', 'Europe/Berlin', 'vat_registered', 'DE136695976', 'DE136695976', 'Wiesentalstraße 5', 'Freiburg', '79115'))
@@ -428,9 +432,9 @@ declare a uuid := pg_temp.u(101); b uuid := pg_temp.u(102); v text;
 begin
   -- 5: Ben pays online, and the provider reports the payment
   perform clock.move('2026-09-05 09:00+02');
-  v := pg_temp.says(5, 'online payment of Ben', format('select order_id from public.open_payment_intent(%L, %L, ''stripe'', ''2026-09'', 13000, ''EUR'', %L, %L)', a, pg_temp.u(205),
+  v := pg_temp.says(5, 'online payment of Ben', format('select order_id from public.open_payment_intent(%L, %L, ''mollie'', ''2026-09'', 13000, ''EUR'', %L, %L)', a, pg_temp.u(205),
     pg_temp.req(), '{' || pg_temp.id('A2') || '}'));
-  perform pg_temp.does(0, 'online payment settled', 'settle_online_payment', jsonb_build_object('p_provider', 'stripe', 'p_order_id', v, 'p_capture_id', 'cap-ben', 'p_amount_cents', 13000));
+  perform pg_temp.does(0, 'online payment settled', 'settle_online_payment', jsonb_build_object('p_provider', 'mollie', 'p_order_id', v, 'p_capture_id', 'cap-ben', 'p_amount_cents', 13000));
   -- 7: the coffee arrives and is put on the shelf at the price of the order
   perform clock.move('2026-09-07 09:00+02');
   perform pg_temp.does(1, 'coffee arrives', 'record_purchase_order_receipt_v1', jsonb_build_object('p_workspace_id', a, 'p_order_id', pg_temp.id('order of coffee'), 'p_revision', 2,
@@ -497,6 +501,133 @@ select is((select string_agg(format('%s %s: %s', x.k, i.total_cents, (select str
   '; ' order by x.k collate "C") from known x join public.invoices i on i.id::text = x.v where x.k in ('A1', 'A2', 'A3', 'B1', 'B2', 'B3')),
   'A1 24000: 20 % 20000 + 4000; A2 13000: 20 % 10833 + 2167; A3 1580: 5.5 % 1498 + 82; B1 6200: 0 % 6200 + 0; B2 14000: 0 % 14000 + 0; B3 1800: 0 % 1800 + 0',
   'the first six invoices are those of the table, to the cent');
+
+-- person n takes over the invoice of a partner that arrived, as a bill of these amounts, and approves it; the bill is known as p_key
+create function pg_temp.takes_over(n int, p_key text, p_invoice text, p_line jsonb) returns void language plpgsql as $f$
+declare w uuid := pg_temp.u(100 + n); d text; i record;
+begin
+  select number, issued_at::date as day into i from public.invoices where id::text = pg_temp.id(p_invoice);
+  d := pg_temp.does(n, p_key, 'take_over_einvoice_v1', jsonb_build_object('p_workspace_id', w, 'p_inbox_id', (select id from public.einvoice_inbox where workspace_id = w and invoice_number = i.number),
+    'p_request_id', pg_temp.req(), 'p_payload', jsonb_build_object('original_reference', i.number, 'original_date', i.day, 'lines', jsonb_build_array(p_line))), 'purchase_id');
+  perform pg_temp.does(n, p_key || ' handed in', 'submit_purchase_v1', jsonb_build_object('p_workspace_id', w, 'p_purchase_id', d, 'p_revision', 1, 'p_request_id', pg_temp.req()), 'state');
+  perform pg_temp.does(n, p_key || ' approved', 'decide_purchase_v1', jsonb_build_object('p_workspace_id', w, 'p_purchase_id', d, 'p_revision', 1, 'p_approve', true, 'p_reason', '',
+    'p_request_id', pg_temp.req()), 'state');
+end $f$;
+-- person n pays p_cents on a bill, on the day it is on the clock
+create function pg_temp.pays(n int, p_bill text, p_cents int) returns text language sql as $f$
+  select pg_temp.does(n, p_bill || ' paid', 'record_supplier_payment_v1', jsonb_build_object('p_workspace_id', pg_temp.u(100 + n), 'p_obligation_id', o.id, 'p_amount_cents', p_cents,
+      'p_revision', o.revision, 'p_request_id', pg_temp.req(), 'p_paid_on', public.workspace_today(pg_temp.u(100 + n))))
+    from (select 1) one left join public.purchase_obligations o on o.purchase_id::text = pg_temp.id(p_bill)
+$f$;
+-- the class of B on a day, and somebody's place in it
+create function pg_temp.class_on(p_day date) returns uuid language sql stable as $f$
+  select id from public.sessions where workspace_id = pg_temp.u(102) and (starts_at at time zone 'Europe/Paris')::date = p_day
+$f$;
+create function pg_temp.place_of(p_who text, p_day date) returns uuid language sql stable as $f$
+  select id from public.session_bookings where session_id = pg_temp.class_on(p_day) and member_id::text = pg_temp.id(p_who)
+$f$;
+-- the fee statement of B with a teacher for September
+create function pg_temp.statement(p_supplier text) returns uuid language sql stable as $f$
+  select id from public.session_fee_statements where supplier_id::text = pg_temp.id(p_supplier) and period_start = '2026-09-01'
+$f$;
+do $do$
+declare a uuid := pg_temp.u(101); b uuid := pg_temp.u(102); v_order text; v_line text; v_draft jsonb; v_saved jsonb; r record;
+begin
+  -- 11: the provider pays out what Ben paid, less its fee
+  perform pg_temp.does(0, 'payout of the provider', 'record_provider_settlement_v1', jsonb_build_object('p_workspace_id', a, 'p_provider', 'mollie', 'p_settlement_id', 'stl-1', 'p_amount_cents', 12785,
+    'p_currency', 'EUR', 'p_arrival_date', '2026-09-11', 'p_status', 'paid', 'p_costs',
+    '[{"period": "2026-09", "method": "creditcard", "description": "Carte", "cost_count": 1, "amount_net_cents": 215}]'::jsonb));
+  -- 14: the draft that B's order made at A names no item and no unit: A opens it, picks its coffee on the line and confirms the order
+  perform clock.move('2026-09-14 09:00+02');
+  v_order := pg_temp.id('order accepted')::jsonb ->> 'document_id';
+  select jsonb_build_object('customer', o.subject_member_id, 'version', v.draft_version, 'on', v.ordered_on, 'reference', v.buyer_reference, 'lines', v.lines) into v_draft
+    from public.customer_order_revisions v join public.customer_orders o on o.id = v.order_id where o.id::text = v_order;
+  v_line := v_draft #>> '{lines,0,line_id}';
+  v_saved := pg_temp.does(1, 'order completed', 'save_customer_order_draft_v1', jsonb_build_object('p_workspace_id', a, 'p_order_id', v_order, 'p_expected_version', v_draft -> 'version',
+    'p_subject', v_draft -> 'customer', 'p_ordered_on', v_draft -> 'on', 'p_requested_on', null, 'p_buyer_reference', v_draft -> 'reference', 'p_notes', '', 'p_lines',
+    jsonb_build_array(jsonb_build_object('line_id', v_line, 'description', 'Café en grains 250 g', 'quantity', '12', 'unit_price', '6.35', 'basis', 'net', 'supply', 'goods',
+      'item_id', pg_temp.id('coffee A'), 'base_quantity', '1', 'unit', '{"code": "piece", "label": "pc"}'::jsonb))))::jsonb;
+  perform pg_temp.does(1, 'order confirmed', 'confirm_customer_order_v1', jsonb_build_object('p_workspace_id', a, 'p_order_id', v_order, 'p_revision', v_saved -> 'revision',
+    'p_expected_version', v_saved -> 'version'));
+  -- A delivers the twelve bags from the lot it bought and invoices the order; the invoice goes to B
+  perform pg_temp.does(1, 'coffee to B', 'deliver_goods_v1', jsonb_build_object('p_workspace_id', a, 'p_source_kind', 'order', 'p_source_id', v_order, 'p_request_id', pg_temp.req(),
+    'p_day', '2026-09-14', 'p_lines', jsonb_build_array(jsonb_build_object('line_id', v_line, 'quantity', '12', 'picks',
+      jsonb_build_array(jsonb_build_object('lot_id', pg_temp.lot(101, 2), 'quantity', '12'))))));
+  perform pg_temp.does(1, 'invoice of the order', 'prepare_order_invoice_v1', jsonb_build_object('p_workspace_id', a, 'p_order_id', v_order, 'p_service_date', '2026-09-14',
+    'p_due_on', '2026-10-14'), 'draft_revision');
+  perform pg_temp.does(1, 'A5', 'invoice_customer_order_v1', jsonb_build_object('p_workspace_id', a, 'p_order_id', v_order, 'p_draft_revision', pg_temp.id('invoice of the order'), 'p_request_id', pg_temp.req()), 'invoice_id');
+  perform pg_temp.does(1, 'A5 sent', 'deliver_linked_invoice_v1', jsonb_build_object('p_invoice_id', pg_temp.id('A5'), 'p_request_id', pg_temp.req()), 'state');
+  -- places in the two classes, and C rents the room twice
+  for r in select * from (values ('Dora', '2026-09-15'::date), ('Emil', '2026-09-15'), ('Fay', '2026-09-15'), ('Dora', '2026-09-17'), ('Emil', '2026-09-17')) x(who, day) loop
+    perform pg_temp.does(2, 'place of ' || r.who || ' ' || r.day, 'session_book_for_client_v1', jsonb_build_object('p_workspace_id', b, 'p_request_id', pg_temp.req(),
+      'p_session_id', pg_temp.class_on(r.day), 'p_member_id', pg_temp.id(r.who)));
+  end loop;
+  for r in select * from (values ('2026-09-15 09:00+02', 3), ('2026-09-22 14:00+02', 2)) x(at, hours) loop
+    perform pg_temp.does(1, 'room ' || r.at, 'space_rental_book_v2', jsonb_build_object('p_workspace_id', a, 'p_request_id', pg_temp.req(), 'p_customer_id', pg_temp.id('C at A'),
+      'p_kind', 'office', 'p_place_id', pg_temp.id('room'), 'p_starts_at', r.at, 'p_unit', 'hour', 'p_units', r.hours, 'p_ends_at', null));
+  end loop;
+  -- 15: B receives the coffee and just confirms what the page proposes, the price of the order; it takes the invoice of A over
+  perform clock.move('2026-09-15 09:00+02');
+  perform pg_temp.does(2, 'coffee at B', 'record_purchase_order_receipt_v1', jsonb_build_object('p_workspace_id', b, 'p_order_id', pg_temp.id('order at A'), 'p_revision',
+    (select revision from public.purchase_orders where id::text = pg_temp.id('order at A')), 'p_received_on', '2026-09-15', 'p_lines', '[{"line_no": 1, "quantity": 12}]'::jsonb,
+    'p_note', '', 'p_request_id', pg_temp.req()));
+  perform pg_temp.does(2, 'coffee at B on the shelf', 'put_away_receipt_v1', jsonb_build_object('p_workspace_id', b, 'p_receipt_id', (select id from public.purchase_order_receipts where workspace_id = b),
+    'p_request_id', pg_temp.req(), 'p_allocations', jsonb_build_array(jsonb_build_object('receipt_line_id', (select id from public.purchase_order_receipt_lines where workspace_id = b),
+      'location_id', pg_temp.place(102, 'warehouse'), 'quantity', '12', 'lot', '{"code": "HALLE-1"}'::jsonb, 'cost', '{"state": "order_price"}'::jsonb))));
+  perform pg_temp.takes_over(2, 'A5 at B', 'A5', '{"description": "Café", "gross_cents": 8039, "net_cents": 7620, "tax_cents": 419, "tax_rate_percent": 5.5, "recoverable_tax_cents": 0, "recognition_kind": "operating"}');
+  -- in the evening everybody comes to the class of C
+  perform clock.move('2026-09-15 18:20+02');
+  for r in select * from (values ('Dora'), ('Emil'), ('Fay')) x(who) loop
+    perform pg_temp.does(2, r.who || ' comes on the 15th', 'session_check_in_v1', jsonb_build_object('p_workspace_id', b, 'p_request_id', pg_temp.req(), 'p_booking_id', pg_temp.place_of(r.who, '2026-09-15')));
+  end loop;
+  -- 16: B pays a part, and A sees it arrive
+  perform clock.move('2026-09-16 09:00+02');
+  perform pg_temp.pays(2, 'A5 at B', 5000);
+  perform pg_temp.paid(1, 'A5', 5000, '2026-09-16');
+  -- 17: Dora comes to the class of Gil, Emil does not
+  perform clock.move('2026-09-17 18:20+02');
+  perform pg_temp.does(2, 'Dora comes on the 17th', 'session_check_in_v1', jsonb_build_object('p_workspace_id', b, 'p_request_id', pg_temp.req(), 'p_booking_id', pg_temp.place_of('Dora', '2026-09-17')));
+  perform clock.move('2026-09-17 19:40+02');
+  perform pg_temp.does(2, 'Emil is absent', 'session_mark_attendance_v1', jsonb_build_object('p_workspace_id', b, 'p_request_id', pg_temp.req(), 'p_booking_id', pg_temp.place_of('Emil', '2026-09-17'), 'p_came', false));
+  -- 24: the server has closed both classes in the nights after them; A invoices the room, C takes the invoice over and pays on the 25th
+  perform clock.move('2026-09-24 09:00+02');
+  perform public.session_attendance_close_tick();
+  perform pg_temp.bills(1, 'A4', pg_temp.id('C at A'), '2026-09-24', (select jsonb_agg(jsonb_build_object('line_id', gen_random_uuid(), 'reservation_charge_id', c.id) order by c.created_datetime)
+    from public.reservation_charges c where c.workspace_id = a and c.member_id::text = pg_temp.id('C at A')));
+  perform pg_temp.does(1, 'A4 sent', 'deliver_linked_invoice_v1', jsonb_build_object('p_invoice_id', pg_temp.id('A4'), 'p_request_id', pg_temp.req()), 'state');
+  perform pg_temp.takes_over(3, 'A4 at C', 'A4', '{"description": "Grande salle", "gross_cents": 16500, "net_cents": 13750, "tax_cents": 2750, "tax_rate_percent": 20, "recoverable_tax_cents": 0, "recognition_kind": "operating"}');
+  perform clock.move('2026-09-25 09:00+02');
+  perform pg_temp.pays(3, 'A4 at C', 16500);
+  perform pg_temp.paid(1, 'A4', 16500, '2026-09-25');
+  -- 30: B proposes the two fee statements; C invoices its class, and B links that invoice to the statement and pays it
+  perform clock.move('2026-09-30 09:00+02');
+  for r in select * from (values ('Jonas', 'C at B'), ('Gil', 'Gil at B')) x(who, supplier) loop
+    perform pg_temp.does(2, 'fees of ' || r.who, 'session_fee_statement_propose_v1', jsonb_build_object('p_workspace_id', b, 'p_supplier_id', pg_temp.id(r.supplier), 'p_day', '2026-09-30',
+      'p_request_id', pg_temp.req()));
+  end loop;
+  -- C has the number of its customer looked up in the register of the Union first: without that answer it may not invoice without VAT
+  perform pg_temp.does(0, 'number of B looked up', 'record_vies_check', jsonb_build_object('p_member_id', pg_temp.id('B at C'), 'p_vat_id', 'FR83404833048', 'p_status', 'valid',
+    'p_consultation', 'WAPIAAAA1', 'p_detail', ''));
+  perform pg_temp.bills(3, 'C1', pg_temp.id('B at C'), '2026-09-15', jsonb_build_array(jsonb_build_object('line_id', gen_random_uuid(), 'description', 'Souffle et mouvement, 15.09.2026', 'quantity', '1',
+    'unit_price', '85.00', 'basis', 'net', 'supply', 'general', 'base_quantity', '1', 'unit', '{"code": "piece", "label": "Std."}'::jsonb)));
+  perform pg_temp.does(3, 'C1 sent', 'deliver_linked_invoice_v1', jsonb_build_object('p_invoice_id', pg_temp.id('C1'), 'p_request_id', pg_temp.req()), 'state');
+  perform pg_temp.takes_over(2, 'C1 at B', 'C1', '{"description": "Souffle et mouvement", "gross_cents": 8500, "net_cents": 8500, "tax_cents": 0, "tax_rate_percent": 0, "recognition_kind": "operating"}');
+  perform pg_temp.does(2, 'C1 answers the statement', 'session_fee_statement_link_invoice_v1', jsonb_build_object('p_workspace_id', b, 'p_statement_id', pg_temp.statement('C at B'),
+    'p_purchase_id', pg_temp.id('C1 at B'), 'p_request_id', pg_temp.req()), 'answer');
+  perform pg_temp.pays(2, 'C1 at B', 8500);
+  perform pg_temp.paid(3, 'C1', 8500, '2026-09-30');
+  -- 1 October: the month is over and both statements can be confirmed; the one of Gil makes his bill, G1, which B approves and pays
+  perform clock.move('2026-10-01 09:00+02');
+  for r in select * from (values ('Jonas', 'C at B'), ('Gil', 'Gil at B')) x(who, supplier) loop
+    perform pg_temp.does(2, 'fees of ' || r.who || ' confirmed', 'session_fee_statement_confirm_v1', jsonb_build_object('p_workspace_id', b, 'p_statement_id', pg_temp.statement(r.supplier),
+      'p_revision', (select revision from public.session_fee_statements where id = pg_temp.statement(r.supplier)), 'p_request_id', pg_temp.req()), 'answer');
+  end loop;
+  insert into known select 'G1', document_id::text from public.session_fee_statements where id = pg_temp.statement('Gil at B');
+  perform pg_temp.does(2, 'G1 approved', 'decide_purchase_v1', jsonb_build_object('p_workspace_id', b, 'p_purchase_id', pg_temp.id('G1'), 'p_revision', 1, 'p_approve', true, 'p_reason', '',
+    'p_request_id', pg_temp.req()), 'state');
+  perform pg_temp.pays(2, 'G1', 4150);
+end $do$;
+select is(pg_temp.refused(), '', 'every step up to 1 October is accepted, also the invoice without VAT to a business in another country of the Union');
 
 select * from finish();
 rollback;
