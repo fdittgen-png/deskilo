@@ -72,6 +72,7 @@ begin
   v_done := public.purchase_request_begin(p_workspace_id, p_request_id, 'stock_return', v_digest);
   if v_done is not null then return v_done; end if;
   perform public.interworkspace_hold_orders(array(select public.interworkspace_orders_moved(p_workspace_id, v_sources)));
+  perform public.goods_again_hold(p_workspace_id, p_kind, p_lines);
   perform pg_advisory_xact_lock(hashtextextended('stock_return:' || p_workspace_id::text || ':' || p_return_id::text, 0));
   select * into v_first from public.stock_returns where workspace_id = p_workspace_id and return_id = p_return_id;
   if v_first.id is not null then
@@ -174,10 +175,12 @@ begin
   v_result := jsonb_build_object('return_id', p_return_id, 'kind', p_kind, 'lines', v_out);
   insert into public.stock_returns (workspace_id, return_id, kind, digest, request_id, actor_member_id, occurred_at, result)
   values (p_workspace_id, p_return_id, p_kind, v_digest, p_request_id, v_me, v_at, v_result);
-  insert into public.stock_reversals (workspace_id, return_id, return_line_id, kind, source_movement_id, movement_id, quantity, note)
+  insert into public.stock_reversals (workspace_id, return_id, return_line_id, kind, source_movement_id, movement_id, quantity, note, goods_again)
   select p_workspace_id, p_return_id, (x ->> 'line')::uuid, p_kind, (x ->> 'source')::uuid, (x ->> 'movement')::uuid,
-         (x ->> 'quantity')::numeric, x ->> 'note'
+         (x ->> 'quantity')::numeric, x ->> 'note',
+         (select (l ->> 'again')::boolean from jsonb_array_elements(p_lines) l where (l ->> 'return_line_id')::uuid = (x ->> 'line')::uuid)
     from jsonb_array_elements(v_rows) x;
+  perform public.goods_again_check(p_workspace_id, array(select (l ->> 'source_movement_id')::uuid from jsonb_array_elements(p_lines) l where l -> 'again' = 'true'::jsonb));
   return public.purchase_request_end(p_workspace_id, p_request_id, 'stock_return', v_digest, v_result);
 end;
 $function$
