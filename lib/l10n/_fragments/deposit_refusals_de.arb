@@ -9,7 +9,7 @@
   "depositHoldCancel": "Anzahlungsrechnung stornieren",
   "standaloneFactDepositUnpaid": "die Anzahlungsrechnung ist nicht ganz bezahlt",
   "standaloneFactDepositExceeds": "die Anzahlung ist höher als das, was abzurechnen ist",
-  "creditRefusedDepositLine": "Diese Rechnung zieht eine Anzahlung ab. Schreiben Sie alles, was zurückkam, in einer Gutschrift gut, zusammen mit der Zeile, die die Anzahlung abzieht. Hat eine frühere Gutschrift die Rechnung schon aufgebraucht, stornieren Sie diese zuerst und stellen Sie sie mit dieser Zeile neu aus.",
+  "creditRefusedDepositLine": "Diese Rechnung zieht eine Anzahlung ab. Schreiben Sie alles, was zurückkam, in einer Gutschrift gut, zusammen mit allen Zeilen zur Anzahlung. Hat eine frühere Gutschrift die Rechnung schon aufgebraucht, stornieren Sie diese zuerst und stellen Sie sie mit diesen Zeilen neu aus.",
   "creditRefusedDepositDeducted": "Die Rechnung {number} zieht diese Anzahlung ab. Schreiben Sie zuerst die Rechnung {number} gut, dann diese.",
   "invoiceVoidDepositDeducted": "Die Rechnung {number} zieht diese Anzahlung ab, daher kann diese nicht als fehlerhaft markiert werden. Schreiben Sie zuerst die Rechnung {number} gut.",
   "invoiceVoidCreditKept": "{number} rechnet mit dieser Gutschrift, daher kann sie nicht als fehlerhaft markiert werden."

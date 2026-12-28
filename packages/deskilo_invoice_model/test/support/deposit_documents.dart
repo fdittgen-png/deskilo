@@ -82,6 +82,7 @@ Invoice depositDocument(String id, String number, List<InvoiceLine> lines, {Stri
     workspaceAddress: '4 avenue Test',
     issuerName: 'Test Issuer',
     signature: 'f',
+    source: 'standalone',
     creditOfInvoiceId: creditOf,
     replacesNumber: replaces,
     vatTotals: [

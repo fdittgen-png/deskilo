@@ -7099,7 +7099,7 @@
   "creditRefusedDayBefore": "Il giorno del rimborso non può precedere la nota di credito.",
   "creditRefusedDayFuture": "Il giorno del rimborso non può essere nel futuro.",
   "creditRefusedDepositDeducted": "La fattura {number} detrae questo acconto. Accrediti prima la fattura {number}, poi questa.",
-  "creditRefusedDepositLine": "Questa fattura detrae un acconto. Accrediti tutto ciò che è tornato in una sola nota di credito, insieme alla riga che detrae l’acconto. Se una nota di credito precedente ha già esaurito la fattura, annulli prima quella e la rifaccia con questa riga.",
+  "creditRefusedDepositLine": "Questa fattura detrae un acconto. Accrediti tutto ciò che è tornato in una sola nota di credito, insieme a tutte le righe dell’acconto. Se una nota di credito precedente ha già esaurito la fattura, annulli prima quella e la rifaccia con queste righe.",
   "creditRefusedGoods": "Scelga dove va la merce.",
   "creditRefusedPlace": "Questa ubicazione non accetta merce. Scelga un’altra ubicazione attiva del Suo magazzino.",
   "creditRefusedReasonLong": "Il motivo è troppo lungo. Usi al massimo {max} caratteri.",
@@ -14638,6 +14638,10 @@
         "type": "String"
       }
     }
+  },
+  "invoiceCreditNoteTogether": "Le righe di questo acconto si accreditano insieme, nella stessa quantità.",
+  "@invoiceCreditNoteTogether": {
+    "description": "under a quantity field of a credit note: the two lines about the part paid in advance and the line that takes the deposit off are credited in one quantity; typing in one fills the others"
   },
   "invoiceCreditNoteUnknown": "La risposta non è arrivata, quindi non si sa se la nota di credito sia stata emessa. La cerchi prima. Inviare di nuovo le stesse righe non accredita mai due volte.",
   "@invoiceCreditNoteUnknown": {

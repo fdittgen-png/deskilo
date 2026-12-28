@@ -14235,7 +14235,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get creditRefusedDepositLine =>
-      'This invoice takes a deposit off. Credit everything that came back in one credit note, together with the line that takes the deposit off. If an earlier credit note already used up the invoice, cancel that one first and make it again with this line.';
+      'This invoice takes a deposit off. Credit everything that came back in one credit note, together with every line about the deposit. If an earlier credit note already used up the invoice, cancel that one first and make it again with these lines.';
 
   @override
   String get creditRefusedGoods => 'Choose where the goods go.';
@@ -28446,6 +28446,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String invoiceCreditNoteTitle(String number) {
     return 'Credit note for $number';
   }
+
+  @override
+  String get invoiceCreditNoteTogether =>
+      'The lines of this deposit are credited together, in the same quantity.';
 
   @override
   String get invoiceCreditNoteUnknown =>

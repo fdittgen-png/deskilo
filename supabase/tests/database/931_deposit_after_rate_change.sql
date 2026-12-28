@@ -4,7 +4,7 @@
 -- for the part paid in advance. An order and a quote, several rates, rounding, goods, credit notes, and a country whose
 -- rule is not recorded, where the refusal stays. Rolled back.
 begin;
-select plan(46);
+select plan(50);
 
 create function pg_temp.u(n int) returns uuid language sql immutable as $$
   select ('00000000-0000-4000-8000-00569920' || lpad(n::text, 4, '0'))::uuid;
@@ -266,6 +266,7 @@ do $$ declare v_o text; begin
     '{"description": "Freight", "unit_price": "12", "basis": "gross", "supply": "general", "charge": {"code": "PORT", "auto": false}}'::jsonb));
   perform pg_temp.paid(v_o, 6600, 631);
   perform pg_temp.changed(330, 380, 10);
+  perform set_config('rc.o.goods', v_o, false), set_config('rc.contribution', pg_temp.must(1, format('select public.sales_contribution_v1(%L, ''order'', %L)::text', pg_temp.u(101), v_o)), false);
   perform set_config('rc.f.goods', pg_temp.final_invoice(v_o, 632), false);
 end $$;
 select is(pg_temp.shape(current_setting('rc.f.goods')), 'sold@10:10909/12000 sold@10:1091/1200 rate_off@10:-6000/-6600 rate_paid@20:5500/6600 deducted@20:-5500/-6600 = 6600', 'the freight follows its goods, also into the pair');
@@ -431,6 +432,13 @@ select is((select string_agg(w, ' ' order by w collate "C") from regexp_split_to
 select is((select string_agg(w, ' ' order by w collate "C") from regexp_split_to_table(pg_temp.shape(current_setting('rc.f.same')), ' ') w), '0 = deducted@10:-18182/-20000 deducted@10:-81818/-90000 deducted@12:-80357/-90000 rate_off@12:-8929/-10000 rate_paid@10:9091/10000 sold@10:90909/100000 sold@12:89286/100000', 'two rates that had one percentage before the change are two after it');
 select is(pg_temp.shape(current_setting('rc.f.item')), 'sold@12:89286/100000 rate_off@12:-17857/-20000 rate_paid@10:18182/20000 deducted@10:-18182/-20000 = 80000', 'goods that name no rate keep the one of their item');
 select is((select total_cents::text from public.invoices where id::text = current_setting('rc.f.rest.net')), '1800', 'with prices without VAT the customer owes the 2 % more on the 900.00 that were not paid at the old rate');
+
+-- ── what counts what was sold ──
+select is(current_setting('rc.contribution')::jsonb ->> 'net_cents', '11000', 'the contribution of the sale of the goods is read from what was sold');
+select is(pg_temp.must(1, format('select public.sales_contribution_v1(%L, ''order'', %L)::text', pg_temp.u(101), current_setting('rc.o.goods'))), current_setting('rc.contribution'), 'and the pair on its invoice changes nothing of it: no line, no quantity, no net amount');
+select is((select string_agg(coalesce(l #>> '{commercial,deposit,role}', 'sold') || ':' || (l #>> '{commercial,quantity}'), ' ' order by o) from jsonb_array_elements(public.goods_delivery_source_lines(pg_temp.u(101), 'invoice', current_setting('rc.f.goods')::uuid)) with ordinality x(l, o)
+            where l ->> 'supply' = 'goods' or l #>> '{stock,item_id}' is not null), 'sold:2', 'a delivery from the invoice sees the two pieces and nothing of the pair');
+select is((select count(*) from public.kpi_sales_lines(pg_temp.u(101), '1900-01', '2999-12') s where s.invoice_id::text = current_setting('rc.f.goods')), 0::bigint, 'the sales by service read the invoices of a month, so neither the sold lines nor the pair stand there');
 
 -- ── the words ──
 select is((select string_agg(public.deposit_rate_label(r, '2026-12-03', 5.5, l), ' | ' order by l, r) from unnest(array['en', 'de', 'es', 'fr_FR', 'it']) l, unnest(array['rate_off', 'rate_paid']) r),

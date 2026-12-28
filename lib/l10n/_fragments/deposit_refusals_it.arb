@@ -9,7 +9,7 @@
   "depositHoldCancel": "Annulla la fattura di acconto",
   "standaloneFactDepositUnpaid": "la fattura di acconto non è pagata per intero",
   "standaloneFactDepositExceeds": "l’acconto supera quanto c’è da fatturare",
-  "creditRefusedDepositLine": "Questa fattura detrae un acconto. Accrediti tutto ciò che è tornato in una sola nota di credito, insieme alla riga che detrae l’acconto. Se una nota di credito precedente ha già esaurito la fattura, annulli prima quella e la rifaccia con questa riga.",
+  "creditRefusedDepositLine": "Questa fattura detrae un acconto. Accrediti tutto ciò che è tornato in una sola nota di credito, insieme a tutte le righe dell’acconto. Se una nota di credito precedente ha già esaurito la fattura, annulli prima quella e la rifaccia con queste righe.",
   "creditRefusedDepositDeducted": "La fattura {number} detrae questo acconto. Accrediti prima la fattura {number}, poi questa.",
   "invoiceVoidDepositDeducted": "La fattura {number} detrae questo acconto, quindi questa non può essere segnata come errata. Accrediti prima la fattura {number}.",
   "invoiceVoidCreditKept": "{number} tiene conto di questa nota di credito, quindi non può essere segnata come errata."

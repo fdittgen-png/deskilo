@@ -14316,7 +14316,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get creditRefusedDepositLine =>
-      'Esta factura descuenta un anticipo. Abone todo lo que se devolvió en una sola rectificativa, junto con la línea que descuenta el anticipo. Si una rectificativa anterior ya agotó la factura, anule primero esa y hágala de nuevo con esta línea.';
+      'Esta factura descuenta un anticipo. Abone todo lo que se devolvió en una sola rectificativa, junto con todas las líneas del anticipo. Si una rectificativa anterior ya agotó la factura, anule primero esa y hágala de nuevo con esas líneas.';
 
   @override
   String get creditRefusedGoods => 'Elija adónde van los productos.';
@@ -28632,6 +28632,10 @@ class AppLocalizationsEs extends AppLocalizations {
   String invoiceCreditNoteTitle(String number) {
     return 'Rectificativa de $number';
   }
+
+  @override
+  String get invoiceCreditNoteTogether =>
+      'Las líneas de este anticipo se abonan juntas, en la misma cantidad.';
 
   @override
   String get invoiceCreditNoteUnknown =>

@@ -9,7 +9,7 @@
   "depositHoldCancel": "Annuler la facture d’acompte",
   "standaloneFactDepositUnpaid": "la facture d’acompte n’est pas entièrement payée",
   "standaloneFactDepositExceeds": "l’acompte dépasse ce qu’il y a à facturer",
-  "creditRefusedDepositLine": "Cette facture déduit un acompte. Créditez tout ce qui est revenu dans un seul avoir, avec la ligne qui déduit l’acompte. Si un avoir précédent a déjà épuisé la facture, annulez-le d’abord et refaites-le avec cette ligne.",
+  "creditRefusedDepositLine": "Cette facture déduit un acompte. Créditez tout ce qui est revenu dans un seul avoir, avec toutes les lignes de l’acompte. Si un avoir précédent a déjà épuisé la facture, annulez-le d’abord et refaites-le avec ces lignes.",
   "creditRefusedDepositDeducted": "La facture {number} déduit cet acompte. Créditez d’abord la facture {number}, puis celle-ci.",
   "invoiceVoidDepositDeducted": "La facture {number} déduit cet acompte, celle-ci ne peut donc pas être marquée comme erronée. Créditez d’abord la facture {number}.",
   "invoiceVoidCreditKept": "{number} tient compte de cet avoir, il ne peut donc pas être marqué comme erroné."

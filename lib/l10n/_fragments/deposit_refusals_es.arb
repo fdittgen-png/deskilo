@@ -9,7 +9,7 @@
   "depositHoldCancel": "Anular la factura de anticipo",
   "standaloneFactDepositUnpaid": "la factura de anticipo no está pagada por completo",
   "standaloneFactDepositExceeds": "el anticipo es mayor que lo que hay que facturar",
-  "creditRefusedDepositLine": "Esta factura descuenta un anticipo. Abone todo lo que se devolvió en una sola rectificativa, junto con la línea que descuenta el anticipo. Si una rectificativa anterior ya agotó la factura, anule primero esa y hágala de nuevo con esta línea.",
+  "creditRefusedDepositLine": "Esta factura descuenta un anticipo. Abone todo lo que se devolvió en una sola rectificativa, junto con todas las líneas del anticipo. Si una rectificativa anterior ya agotó la factura, anule primero esa y hágala de nuevo con esas líneas.",
   "creditRefusedDepositDeducted": "La factura {number} descuenta este anticipo. Abone primero la factura {number} y después esta.",
   "invoiceVoidDepositDeducted": "La factura {number} descuenta este anticipo, así que esta no puede marcarse como errónea. Abone primero la factura {number}.",
   "invoiceVoidCreditKept": "{number} cuenta con esta rectificativa, así que no puede marcarse como errónea."

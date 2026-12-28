@@ -7099,7 +7099,7 @@
   "creditRefusedDayBefore": "Le jour du remboursement ne peut pas précéder l’avoir.",
   "creditRefusedDayFuture": "Le jour du remboursement ne peut pas être dans le futur.",
   "creditRefusedDepositDeducted": "La facture {number} déduit cet acompte. Créditez d’abord la facture {number}, puis celle-ci.",
-  "creditRefusedDepositLine": "Cette facture déduit un acompte. Créditez tout ce qui est revenu dans un seul avoir, avec la ligne qui déduit l’acompte. Si un avoir précédent a déjà épuisé la facture, annulez-le d’abord et refaites-le avec cette ligne.",
+  "creditRefusedDepositLine": "Cette facture déduit un acompte. Créditez tout ce qui est revenu dans un seul avoir, avec toutes les lignes de l’acompte. Si un avoir précédent a déjà épuisé la facture, annulez-le d’abord et refaites-le avec ces lignes.",
   "creditRefusedGoods": "Choisissez où vont les marchandises.",
   "creditRefusedPlace": "Cet emplacement ne reçoit pas de marchandises. Choisissez un autre emplacement actif de votre stock.",
   "creditRefusedReasonLong": "Le motif est trop long. Utilisez au plus {max} caractères.",
@@ -14638,6 +14638,10 @@
         "type": "String"
       }
     }
+  },
+  "invoiceCreditNoteTogether": "Les lignes de cet acompte sont créditées ensemble, dans la même quantité.",
+  "@invoiceCreditNoteTogether": {
+    "description": "under a quantity field of a credit note: the two lines about the part paid in advance and the line that takes the deposit off are credited in one quantity; typing in one fills the others"
   },
   "invoiceCreditNoteUnknown": "La réponse n’est pas arrivée : on ne sait pas si l’avoir a été émis. Cherchez-le d’abord. Renvoyer les mêmes lignes ne crédite jamais deux fois.",
   "@invoiceCreditNoteUnknown": {

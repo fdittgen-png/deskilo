@@ -7099,7 +7099,7 @@
   "creditRefusedDayBefore": "El día de la devolución no puede ser anterior a la rectificativa.",
   "creditRefusedDayFuture": "El día de la devolución no puede estar en el futuro.",
   "creditRefusedDepositDeducted": "La factura {number} descuenta este anticipo. Abone primero la factura {number} y después esta.",
-  "creditRefusedDepositLine": "Esta factura descuenta un anticipo. Abone todo lo que se devolvió en una sola rectificativa, junto con la línea que descuenta el anticipo. Si una rectificativa anterior ya agotó la factura, anule primero esa y hágala de nuevo con esta línea.",
+  "creditRefusedDepositLine": "Esta factura descuenta un anticipo. Abone todo lo que se devolvió en una sola rectificativa, junto con todas las líneas del anticipo. Si una rectificativa anterior ya agotó la factura, anule primero esa y hágala de nuevo con esas líneas.",
   "creditRefusedGoods": "Elija adónde van los productos.",
   "creditRefusedPlace": "Esta ubicación no admite productos. Elija otra ubicación activa de su almacén.",
   "creditRefusedReasonLong": "El motivo es demasiado largo. Use como máximo {max} caracteres.",
@@ -14638,6 +14638,10 @@
         "type": "String"
       }
     }
+  },
+  "invoiceCreditNoteTogether": "Las líneas de este anticipo se abonan juntas, en la misma cantidad.",
+  "@invoiceCreditNoteTogether": {
+    "description": "under a quantity field of a credit note: the two lines about the part paid in advance and the line that takes the deposit off are credited in one quantity; typing in one fills the others"
   },
   "invoiceCreditNoteUnknown": "La respuesta no llegó, así que no se sabe si la rectificativa se emitió. Búsquela primero. Enviar de nuevo las mismas líneas nunca abona dos veces.",
   "@invoiceCreditNoteUnknown": {

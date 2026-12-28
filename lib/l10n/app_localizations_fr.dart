@@ -14380,7 +14380,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get creditRefusedDepositLine =>
-      'Cette facture déduit un acompte. Créditez tout ce qui est revenu dans un seul avoir, avec la ligne qui déduit l’acompte. Si un avoir précédent a déjà épuisé la facture, annulez-le d’abord et refaites-le avec cette ligne.';
+      'Cette facture déduit un acompte. Créditez tout ce qui est revenu dans un seul avoir, avec toutes les lignes de l’acompte. Si un avoir précédent a déjà épuisé la facture, annulez-le d’abord et refaites-le avec ces lignes.';
 
   @override
   String get creditRefusedGoods => 'Choisissez où vont les marchandises.';
@@ -28758,6 +28758,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String invoiceCreditNoteTitle(String number) {
     return 'Avoir sur $number';
   }
+
+  @override
+  String get invoiceCreditNoteTogether =>
+      'Les lignes de cet acompte sont créditées ensemble, dans la même quantité.';
 
   @override
   String get invoiceCreditNoteUnknown =>
