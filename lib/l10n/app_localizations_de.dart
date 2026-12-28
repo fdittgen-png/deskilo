@@ -52972,6 +52972,14 @@ class AppLocalizationsDe extends AppLocalizations {
       'Die TSE antwortet seit vor Ablauf der Frist nicht: Neue Verkäufe warten auf sie oder auf die Entscheidung des Inhabers, den Verkauf wieder zu öffnen.';
 
   @override
+  String get refusalVatNumberCountry =>
+      'Eine USt-IdNr. beginnt mit den zwei Buchstaben ihres Landes, zum Beispiel DE123456789.';
+
+  @override
+  String get refusalVatNumberFirst =>
+      'Die erste USt-IdNr. des Kunden ist schon aus diesem Land. Ändern Sie bitte diese.';
+
+  @override
   String get refusalVatRateVersioned =>
       'Dieser Satz steht bereits auf ausgestellten Rechnungen, sein Prozentsatz bleibt daher unverändert. Nutzen Sie „Änderung per Gesetz“, um den neuen Wert ab einem Datum festzulegen. Es wurde nichts gespeichert.';
 

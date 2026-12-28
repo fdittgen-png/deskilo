@@ -26135,6 +26135,8 @@
   "refusalTillEnforceRefused": "Die Inbetriebnahme lässt sich erst durchsetzen, wenn die Nachweise des Betriebs und jeder Kasse oder eine Befreiung vorliegen.",
   "refusalTillNotCommissioned": "Diese Kasse ist hier nicht in Betrieb genommen: Erfassen Sie ihre Nachweise, oder der Inhaber erteilt eine Befreiung.",
   "refusalTillOutageCutoff": "Die TSE antwortet seit vor Ablauf der Frist nicht: Neue Verkäufe warten auf sie oder auf die Entscheidung des Inhabers, den Verkauf wieder zu öffnen.",
+  "refusalVatNumberCountry": "Eine USt-IdNr. beginnt mit den zwei Buchstaben ihres Landes, zum Beispiel DE123456789.",
+  "refusalVatNumberFirst": "Die erste USt-IdNr. des Kunden ist schon aus diesem Land. Ändern Sie bitte diese.",
   "refusalVatRateVersioned": "Dieser Satz steht bereits auf ausgestellten Rechnungen, sein Prozentsatz bleibt daher unverändert. Nutzen Sie „Änderung per Gesetz“, um den neuen Wert ab einem Datum festzulegen. Es wurde nichts gespeichert.",
   "@refusalVatRateVersioned": {
     "description": "#2356: refusalVatRateVersioned"

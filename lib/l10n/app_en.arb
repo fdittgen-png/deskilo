@@ -69454,6 +69454,14 @@
   "@refusalTillOutageCutoff": {
     "description": "#4932 till commissioning"
   },
+  "refusalVatNumberCountry": "A VAT number begins with the two letters of its country, for example DE123456789.",
+  "@refusalVatNumberCountry": {
+    "description": "a further VAT number of a customer was typed without the two letters of its country"
+  },
+  "refusalVatNumberFirst": "The customer’s first VAT number is already from this country. Change that one instead.",
+  "@refusalVatNumberFirst": {
+    "description": "a further VAT number of a customer is from the country its first VAT number is from"
+  },
   "refusalVatRateVersioned": "This rate is already on issued invoices, so its percentage stays as it is. Use “Change by law” to set the new value from a date. Nothing was saved.",
   "@refusalVatRateVersioned": {
     "description": "#2356: refusalVatRateVersioned"

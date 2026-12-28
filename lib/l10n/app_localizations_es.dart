@@ -52791,6 +52791,14 @@ class AppLocalizationsEs extends AppLocalizations {
       'La TSE no responde desde antes del plazo: las nuevas ventas la esperan, o esperan la decisión del propietario de reabrir las ventas.';
 
   @override
+  String get refusalVatNumberCountry =>
+      'Un número de IVA empieza con las dos letras de su país, por ejemplo DE123456789.';
+
+  @override
+  String get refusalVatNumberFirst =>
+      'El primer número de IVA del cliente ya es de este país. Cambie ese número.';
+
+  @override
   String get refusalVatRateVersioned =>
       'Este tipo ya figura en facturas emitidas, así que su porcentaje se mantiene. Use «Cambio por ley» para fijar el nuevo valor a partir de una fecha. No se ha guardado nada.';
 

@@ -22353,6 +22353,8 @@ const Set<String> uiLabelKeys = {
   'refusalTillEnforceRefused',
   'refusalTillNotCommissioned',
   'refusalTillOutageCutoff',
+  'refusalVatNumberCountry',
+  'refusalVatNumberFirst',
   'refusalVatRateVersioned',
   'refusalVatReturn',
   'refusalWithdrawClosed',

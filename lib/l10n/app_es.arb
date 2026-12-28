@@ -26135,6 +26135,8 @@
   "refusalTillEnforceRefused": "La puesta en servicio solo se puede exigir cuando las pruebas de la empresa y de cada caja, o una exención, están registradas.",
   "refusalTillNotCommissioned": "Esta caja no está puesta en servicio aquí: registre sus pruebas, o el propietario concede una exención.",
   "refusalTillOutageCutoff": "La TSE no responde desde antes del plazo: las nuevas ventas la esperan, o esperan la decisión del propietario de reabrir las ventas.",
+  "refusalVatNumberCountry": "Un número de IVA empieza con las dos letras de su país, por ejemplo DE123456789.",
+  "refusalVatNumberFirst": "El primer número de IVA del cliente ya es de este país. Cambie ese número.",
   "refusalVatRateVersioned": "Este tipo ya figura en facturas emitidas, así que su porcentaje se mantiene. Use «Cambio por ley» para fijar el nuevo valor a partir de una fecha. No se ha guardado nada.",
   "@refusalVatRateVersioned": {
     "description": "#2356: refusalVatRateVersioned"

@@ -26135,6 +26135,8 @@
   "refusalTillEnforceRefused": "La mise en service ne peut être imposée qu'une fois les preuves de l'entreprise et de chaque caisse, ou une exemption, en place.",
   "refusalTillNotCommissioned": "Cette caisse n'est pas mise en service ici : enregistrez ses preuves, ou le propriétaire accorde une exemption.",
   "refusalTillOutageCutoff": "La TSE ne répond plus depuis avant le délai : les nouvelles ventes l'attendent, ou attendent la décision du propriétaire de rouvrir les ventes.",
+  "refusalVatNumberCountry": "Un numéro de TVA commence par les deux lettres de son pays, par exemple DE123456789.",
+  "refusalVatNumberFirst": "Le premier numéro de TVA du client est déjà de ce pays. Modifiez plutôt celui-là.",
   "refusalVatRateVersioned": "Ce taux figure déjà sur des factures émises : son pourcentage reste tel quel. Utilisez « Changement par la loi » pour fixer la nouvelle valeur à partir d’une date. Rien n’a été enregistré.",
   "@refusalVatRateVersioned": {
     "description": "#2356: refusalVatRateVersioned"

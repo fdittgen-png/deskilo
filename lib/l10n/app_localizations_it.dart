@@ -52886,6 +52886,14 @@ class AppLocalizationsIt extends AppLocalizations {
       'La TSE non risponde da prima del termine: le nuove vendite la attendono, o attendono la decisione del titolare di riaprire le vendite.';
 
   @override
+  String get refusalVatNumberCountry =>
+      'Una partita IVA inizia con le due lettere del suo paese, per esempio DE123456789.';
+
+  @override
+  String get refusalVatNumberFirst =>
+      'La prima partita IVA del cliente è già di questo paese. Modifichi quella.';
+
+  @override
   String get refusalVatRateVersioned =>
       'Questa aliquota compare già su fatture emesse, quindi la sua percentuale resta invariata. Usi «Modifica per legge» per fissare il nuovo valore da una data. Non è stato salvato nulla.';
 

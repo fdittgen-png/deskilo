@@ -79919,6 +79919,18 @@ abstract class AppLocalizations {
   /// **'The TSE has not answered since before the cutoff: new sales wait for it, or for the owner\'s decision to reopen selling.'**
   String get refusalTillOutageCutoff;
 
+  /// a further VAT number of a customer was typed without the two letters of its country
+  ///
+  /// In en, this message translates to:
+  /// **'A VAT number begins with the two letters of its country, for example DE123456789.'**
+  String get refusalVatNumberCountry;
+
+  /// a further VAT number of a customer is from the country its first VAT number is from
+  ///
+  /// In en, this message translates to:
+  /// **'The customer’s first VAT number is already from this country. Change that one instead.'**
+  String get refusalVatNumberFirst;
+
   /// #2356: refusalVatRateVersioned
   ///
   /// In en, this message translates to:

@@ -53023,6 +53023,14 @@ class AppLocalizationsFr extends AppLocalizations {
       'La TSE ne répond plus depuis avant le délai : les nouvelles ventes l\'attendent, ou attendent la décision du propriétaire de rouvrir les ventes.';
 
   @override
+  String get refusalVatNumberCountry =>
+      'Un numéro de TVA commence par les deux lettres de son pays, par exemple DE123456789.';
+
+  @override
+  String get refusalVatNumberFirst =>
+      'Le premier numéro de TVA du client est déjà de ce pays. Modifiez plutôt celui-là.';
+
+  @override
   String get refusalVatRateVersioned =>
       'Ce taux figure déjà sur des factures émises : son pourcentage reste tel quel. Utilisez « Changement par la loi » pour fixer la nouvelle valeur à partir d’une date. Rien n’a été enregistré.';
 

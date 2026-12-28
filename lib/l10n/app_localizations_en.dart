@@ -52467,6 +52467,14 @@ class AppLocalizationsEn extends AppLocalizations {
       'The TSE has not answered since before the cutoff: new sales wait for it, or for the owner\'s decision to reopen selling.';
 
   @override
+  String get refusalVatNumberCountry =>
+      'A VAT number begins with the two letters of its country, for example DE123456789.';
+
+  @override
+  String get refusalVatNumberFirst =>
+      'The customer’s first VAT number is already from this country. Change that one instead.';
+
+  @override
   String get refusalVatRateVersioned =>
       'This rate is already on issued invoices, so its percentage stays as it is. Use “Change by law” to set the new value from a date. Nothing was saved.';
 

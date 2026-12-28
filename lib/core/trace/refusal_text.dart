@@ -139,6 +139,9 @@ enum KnownRefusal {
 
   /// #4456 -- DKG31: a request id sent again by someone other than the person who sent it first; nothing happened.
   requestOfAnother,
+
+  /// DKU25: a further VAT number of a customer that names no country, or the country of the first number.
+  vatNumberCountry,
 }
 
 /// Substrings of server refusals that mean "you may not".
@@ -223,6 +226,7 @@ const Map<String, KnownRefusal> _codedRefusals = {
   DkCode.dkw01: KnownRefusal.choiceInUse,
   // #4456 — a request id answers only the person who sent it.
   DkCode.dkg31: KnownRefusal.requestOfAnother,
+  DkCode.dku25: KnownRefusal.vatNumberCountry,
 };
 
 /// #3811 — the server's refusal code and its DETAIL, for a screen that reads
@@ -296,6 +300,8 @@ String? knownRefusalText(AppLocalizations l10n, Object error, {bool filming = fa
       KnownRefusal.vatRateVersioned =>
         l10n.refusalVatRateVersioned,
       KnownRefusal.recordsJoin => _recordsJoinText(l10n, error),
+      KnownRefusal.vatNumberCountry =>
+        serverErrorDetails(error) == 'first' ? l10n.refusalVatNumberFirst : l10n.refusalVatNumberCountry,
       KnownRefusal.retentionKept =>
         l10n.retentionResetRefused(l10n.retentionKeptReview),
       KnownRefusal.privacySelfServiceOff => l10n.privacySelfServiceOff,
