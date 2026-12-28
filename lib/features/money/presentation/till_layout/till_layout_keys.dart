@@ -6,7 +6,6 @@
 // closes, and a newer one is offered ("Load the new layout") only while the basket is empty.
 import 'dart:async';
 
-import 'package:flutter/foundation.dart' show setEquals;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -17,8 +16,10 @@ import '../../domain/counter_till.dart';
 import '../../domain/till_drawer_transport.dart';
 import '../../domain/till_layout.dart';
 import '../../domain/till_layout_hold.dart';
+import '../../domain/till_pay_place.dart';
 import '../../domain/till_print_job.dart';
 import '../../domain/till_reach.dart';
+import '../../domain/till_tool_room.dart';
 import '../../providers/till_drawer_providers.dart';
 import '../../providers/till_layout_providers.dart';
 import '../../providers/till_printer_providers.dart';
@@ -40,7 +41,12 @@ class TillKeysOrLayout extends ConsumerStatefulWidget {
     required this.onPayCash,
     this.scan,
     this.basket,
+    this.room,
   });
+
+  /// The room the till has for the keys as long as no keyboard is open, by whether the layout holds the basket itself.
+  /// Null where nothing stands beside the keys to take the payment: the layout then keeps its total and its pay keys.
+  final TillRoom Function({required bool withBasket})? room;
 
   final String? tillId;
   final AsyncValue<List<TillKey>> items;
@@ -69,6 +75,12 @@ class TillKeysOrLayout extends ConsumerStatefulWidget {
 }
 
 class _TillKeysOrLayoutState extends ConsumerState<TillKeysOrLayout> {
+  /// Keeps the scan field, what is typed in it and the keyboard, wherever the field stands.
+  final _scanPlace = GlobalKey();
+
+  /// The till's scan field.
+  Widget? get _scan => switch (widget.scan) { final scan? => KeyedSubtree(key: _scanPlace, child: scan), null => null };
+
   late bool _saleOpen = !widget.session.state.value.empty;
 
   @override
@@ -94,16 +106,20 @@ class _TillKeysOrLayoutState extends ConsumerState<TillKeysOrLayout> {
 
   @override
   Widget build(BuildContext context) {
-    final generated = TillKeys(
+    final window = MediaQuery.sizeOf(context);
+    final phone = tillOnPhone(width: window.width, height: window.height);
+    Widget generated(Widget? header) => TillKeys(
       key: const ValueKey('till-keys'),
       items: widget.items,
       onTap: (k) => widget.onTap(k, null),
       nothing: TillNothingToSell(workspaceId: widget.workspaceId, tillId: widget.tillId),
+      scrollsWhole: phone,
+      header: header,
     );
     final till = widget.tillId;
     if (till == null || !ref.watch(tillLayoutsOnProvider)) {
-      _announce(const {});
-      return _framed(generated);
+      _announce(const TillInSight());
+      return _framed(generated, phone: phone);
     }
     final read = ref.watch(tillPublishedLayoutProvider((workspaceId: widget.workspaceId, tillId: till)));
     final hold = ref.watch(tillLayoutHoldsProvider.select((m) => m[till] ?? const TillLayoutHold()));
@@ -114,13 +130,15 @@ class _TillKeysOrLayoutState extends ConsumerState<TillKeysOrLayout> {
       });
     }
     final shown = tillLayoutShown(hold, read.value, saleOpen: _saleOpen);
-    final laid = _laidOf(shown.layout);
+    final layout = _sellingLayout(shown.layout);
+    final paysInBar = layout != null && _paysInBar(layout, window);
     // all the items stand in the place of the pages: the layout's tools, its basket too, are not on the screen then
-    final all = laid != null && ref.watch(tillPlaceProvider).all;
-    _announce(laid == null || all ? const {} : tillShownOnEveryPage(laid.layout, width: MediaQuery.sizeOf(context).width, height: MediaQuery.sizeOf(context).height));
+    final all = layout != null && ref.watch(tillPlaceProvider).all;
+    _announce(layout == null || all ? const TillInSight() : TillInSight.of(layout, width: window.width, height: window.height, paysInBar: paysInBar));
     return _framed(
-      laid ?? generated,
-      scanInside: laid != null && !all && tillLayoutHasScanCell(laid.layout),
+      layout == null ? generated : (header) => _laidOut(layout, paysInBar: paysInBar, header: header),
+      phone: phone,
+      scanInside: layout != null && !all && tillLayoutHasScanCell(layout),
       banner: !shown.offerNew
           ? null
           : MaterialBanner(
@@ -137,50 +155,87 @@ class _TillKeysOrLayoutState extends ConsumerState<TillKeysOrLayout> {
     );
   }
 
-  /// The keys under the scan field (unless the layout places it) and the new-layout banner.
-  Widget _framed(Widget keys, {bool scanInside = false, Widget? banner}) {
-    final scan = scanInside ? null : widget.scan;
-    if (scan == null && banner == null) return keys;
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [?scan, ?banner, Expanded(child: keys)],
+  /// The [keys] under the scan field (unless the layout places it) and the new-layout banner. On a [phone] these scroll
+  /// with the keys while there is no room for them and two rows of keys at once, as above an open keyboard.
+  Widget _framed(Widget Function(Widget? header) keys, {required bool phone, bool scanInside = false, Widget? banner}) {
+    final scan = scanInside ? null : _scan;
+    if (scan == null && banner == null) return keys(null);
+    return LayoutBuilder(
+      builder: (context, box) {
+        final scrolls = phone && box.maxHeight < _scanHeight(context) + 2 * tillRowHeight(context);
+        final header = Column(crossAxisAlignment: CrossAxisAlignment.stretch, mainAxisSize: MainAxisSize.min, children: [?scan, ?banner]);
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            if (!scrolls) header,
+            // the keys keep their page and what is typed when the field over them starts to scroll with them
+            Expanded(key: const ValueKey('till-keys-room'), child: keys(scrolls ? header : null)),
+          ],
+        );
+      },
+    );
+  }
+
+  /// About how high the scan field stands at the reader's text size.
+  double _scanHeight(BuildContext context) => MediaQuery.textScalerOf(context).scale(72);
+
+  /// Whether the total and the pay keys of [layout] stand in the bar on this [window].
+  bool _paysInBar(TillLayout layout, Size window) {
+    final phone = tillOnPhone(width: window.width, height: window.height);
+    final withBasket = tillShownOnEveryPage(layout, width: window.width, height: window.height).contains(TillWidgetKind.basket);
+    final room = widget.room?.call(withBasket: withBasket);
+    if (room == null) return false;
+    // the scan field takes the focus as the till opens, and on a phone the keyboard with it
+    final beside = widget.scan == null
+        ? 0.0
+        : (phone ? tillKeyboardRoom : 0) + (tillLayoutHasScanCell(layout) ? 0 : _scanHeight(context));
+    return tillPaysInBar(
+      layout,
+      width: window.width,
+      height: window.height,
+      room: room.height - beside,
+      rowHeight: tillRowHeight(context),
+      above: (page) => tillAboveGrid(context, layout, widget.items.value ?? const [], page, room.width), // empty-ok: a layout is drawn only once the items are read
     );
   }
 
   /// Tells the basket what the layout shows (nothing for the generated keys), after this frame.
-  void _announce(Set<Enum> shown) {
+  void _announce(TillInSight shown) {
     final laid = ref.read(tillLaidOutProvider);
-    if (setEquals(laid.value, shown)) return;
+    if (laid.value == shown) return;
     WidgetsBinding.instance.addPostFrameCallback((_) => laid.value = shown);
   }
 
-  /// The published [layout] drawn, or null where the keys made from the items stand: no layout, the items not read yet (or
+  /// The published [layout], or null where the keys made from the items stand: no layout, the items not read yet (or
   /// not readable), or no item and no pass that can be rung up on it at this size.
-  TillLaidOut? _laidOf(TillLayout? layout) {
+  TillLayout? _sellingLayout(TillLayout? layout) {
     final sold = widget.items.value;
     if (layout == null || layout.pages.isEmpty || sold == null) return null;
     final passes = ref.watch(tillPassKeysProvider(widget.workspaceId));
     final window = MediaQuery.sizeOf(context);
     final sells = tillReachableItems(layout, sold, width: window.width, height: window.height).isNotEmpty ||
         (passes.isNotEmpty && tillReachesKind(layout, TillWidgetKind.studioPasses, width: window.width, height: window.height));
-    if (!sells) return null;
-    return TillLaidOut(
+    return sells ? layout : null;
+  }
+
+  /// [layout] drawn, with [header] over its keys on a phone.
+  Widget _laidOut(TillLayout layout, {required bool paysInBar, required Widget? header}) => TillLaidOut(
       key: const ValueKey('till-layout-laid-out'),
       layout: layout,
-      items: sold,
+      items: widget.items.value ?? const [], // empty-ok: a layout is drawn only once the items are read
+      paysInBar: paysInBar,
+      header: header,
       session: widget.session,
       extras: (
         copies: ref.watch(tillCopyPortProvider),
-onOpenDrawer: ref.watch(tillPrinterOnProvider) ? () => unawaited(_openDrawer(context, ref)) : null,
-        scan: widget.scan,
+        onOpenDrawer: ref.watch(tillPrinterOnProvider) ? () => unawaited(_openDrawer(context, ref)) : null,
+        scan: _scan,
         basket: widget.basket,
-        passes: passes,
+        passes: ref.watch(tillPassKeysProvider(widget.workspaceId)),
       ),
       onTap: widget.onTap,
       onPayCash: widget.onPayCash,
     );
-  }
-
 
   /// #4368 / #4476 -- the Open drawer key: the drawer the till's printer drives opens, outside a sale. Said in words when
   /// the till's drawer is not its printer's, when no drawer is set on this device's printer, or when it did not open.

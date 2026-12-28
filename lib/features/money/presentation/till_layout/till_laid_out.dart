@@ -18,9 +18,11 @@ import '../../../../core/ui/app_snack.dart';
 import '../../domain/counter_till.dart';
 import '../../domain/till_keypad.dart';
 import '../../domain/till_layout.dart';
+import '../../domain/till_pay_place.dart';
 import '../../domain/till_reach.dart';
 import '../../providers/till_providers.dart';
 import '../counter_receipt_view.dart';
+import '../till_key_face.dart';
 import '../till_keypad_pad.dart';
 import '../till_keys.dart';
 import '../till_nothing_to_sell.dart';
@@ -31,9 +33,30 @@ import 'till_layout_live.dart';
 import 'till_layout_tools.dart';
 import 'till_layout_words.dart';
 import 'till_price_dialogs.dart';
+import 'till_tool_cell.dart';
 
-/// The height of one row of a laid-out till.
-const double _rowHeight = 72;
+/// The height of one row of a laid-out till at the reader's text size: larger words need higher keys.
+double tillRowHeight(BuildContext context) => 72 * (MediaQuery.textScalerOf(context).scale(14) / 14).clamp(1, 1.6);
+
+/// About how high [labels] stand as chips over a grid [width] pixels wide, never less than they are.
+double _chipsHeight(BuildContext context, Iterable<String> labels, double width) {
+  // the padding of a chip, and the mark of the chosen one
+  final room = tillLabelsRoom(context, labels, width, padding: 64);
+  return room.height * (MediaQuery.textScalerOf(context).scale(14) / 14).clamp(1, 3);
+}
+
+/// How high page [page] of [layout] stands on the till over its grid, [width] pixels wide: its tabs, and what it says when
+/// it has no item to ring up ([items]).
+double tillAboveGrid(BuildContext context, TillLayout layout, List<TillKey> items, int page, double width) {
+  final window = MediaQuery.sizeOf(context);
+  final reached = tillReachableItems(layout, items, width: window.width, height: window.height);
+  final missing = items.any((k) => k.canBeSold && !reached.contains(k.id));
+  final tabs = layout.pages.length > 1 || missing
+      ? _chipsHeight(context, [for (final p in layout.pages) p.name, if (missing) context.l10n.tillAllItems], width - 2 * AppSpacing.sm)
+      : 0.0;
+  final notice = tillEmptyPage(layout, page, items, width: window.width, height: window.height) == null ? 0.0 : MediaQuery.textScalerOf(context).scale(200);
+  return tabs + notice + 2 * AppSpacing.sm;
+}
 
 /// What the till hands its layout beside the items: where copies are printed, what opens the drawer, the scan field, the
 /// basket and the studio's passes.
@@ -50,7 +73,15 @@ class TillLaidOut extends ConsumerStatefulWidget {
     required this.extras,
     required this.onTap,
     required this.onPayCash,
+    this.paysInBar = false,
+    this.header,
   });
+
+  /// Whether the total and the pay keys stand in the bar under the basket: then they are not drawn here.
+  final bool paysInBar;
+
+  /// What scrolls over the keys on a phone, such as the till's scan field.
+  final Widget? header;
 
   final TillLayout layout;
   final List<TillKey> items;
@@ -113,19 +144,68 @@ class _TillLaidOutState extends ConsumerState<TillLaidOut> {
     final pays = f == TillFunction.payCash || f == TillFunction.payCard;
     return ValueListenableBuilder<TillState>(
       valueListenable: widget.session.state,
-      builder: (context, state, _) => FilledButton(
-        key: key,
-        onPressed: pays && (state.sold != null || state.card != null) ? null : _function(f),
-        child: Text(tillFunctionName(context.l10n, f), textAlign: TextAlign.center),
+      builder: (context, state, _) => SizedBox.expand(
+        child: TillWordsKey(
+          buttonKey: key,
+          onPressed: pays && (state.sold != null || state.card != null) ? null : _function(f),
+          words: tillFunctionName(context.l10n, f),
+        ),
       ),
     );
   }
 
-  /// The basket cell: the till's whole basket when the till gave it (#4872), else its lines alone.
-  Widget _basket(Key key) {
-    final basket = widget.extras.basket;
-    return basket == null ? TillBasketTool(key: key, state: widget.session.state) : KeyedSubtree(key: key, child: basket);
-  }
+  /// The basket cell: the till's basket when the till gave it, else its lines at a glance.
+  Widget _basket(Key key) => TillToolCell(
+    key: key,
+    kind: TillWidgetKind.basket,
+    bounded: widget.extras.basket != null,
+    tool: (_, _) => widget.extras.basket ?? TillBasketTool(state: widget.session.state),
+  );
+
+  /// The keypad cell. Opened over the till it types where it would have typed in its cell: into the field that had the
+  /// focus when it was opened, else the quantity of the next item, which its key then shows.
+  Widget _keypad(Key key) => ListenableBuilder(
+    key: key,
+    listenable: Listenable.merge([_typed, _target]),
+    builder: (context, _) {
+      final at = _target.value;
+      final typed = _typed.value.text;
+      return TillToolCell(
+        kind: TillWidgetKind.keypad,
+        bounded: true,
+        under: typed.isEmpty || at != null ? null : Text(typed, key: const ValueKey('till-tool-typed'), maxLines: 1, overflow: TextOverflow.ellipsis),
+        tool: (context, close) => TillKeypadTool(
+          typed: _typed,
+          separator: decimalSeparatorOf(appFormatOf(context).locale),
+          target: close == null ? _target : ValueNotifier(at),
+          onDone: close,
+        ),
+      );
+    },
+  );
+
+  /// The cash notes cell: rests in one key while there is nothing to pay.
+  Widget _cashNotes(Key key) => ValueListenableBuilder<TillState>(
+    key: key,
+    valueListenable: widget.session.state,
+    builder: (context, state, _) {
+      final notes = tillNotesFor(state);
+      final currency = state.draft?.totals.currency;
+      return TillToolCell(
+        kind: TillWidgetKind.cashNotes,
+        labels: [for (final n in notes) appFormatOf(context).moneyIn(currency).formatMinor(n)],
+        labelPadding: 34,
+        rests: notes.isEmpty,
+        tool: (_, close) => TillCashNotesTool(
+          state: widget.session.state,
+          onGiven: (given) {
+            close?.call();
+            widget.onPayCash(given);
+          },
+        ),
+      );
+    },
+  );
 
   VoidCallback? _function(TillFunction f) => switch (f) {
     TillFunction.payCash => () => widget.onPayCash(),
@@ -220,7 +300,7 @@ class _TillLaidOutState extends ConsumerState<TillLaidOut> {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               Padding(padding: const EdgeInsets.all(AppSpacing.sm), child: tabs),
-              Expanded(child: TillKeys(key: const ValueKey('till-layout-all-items'), items: AsyncValue.data(widget.items), onTap: _item,
+              Expanded(child: TillKeys(key: const ValueKey('till-layout-all-items'), items: AsyncValue.data(widget.items), onTap: _item, scrollsWhole: widget.header != null, header: widget.header,
                   nothing: TillNothingToSell(workspaceId: widget.session.workspaceId, tillId: widget.session.tillId))),
             ],
           );
@@ -242,30 +322,34 @@ class _TillLaidOutState extends ConsumerState<TillLaidOut> {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               if (tabs != null) Padding(padding: const EdgeInsets.all(AppSpacing.sm), child: tabs),
-              Expanded(child: Center(child: SingleChildScrollView(child: notice))),
+              Expanded(child: Center(child: SingleChildScrollView(child: Column(mainAxisSize: MainAxisSize.min, children: [?widget.header, notice])))),
             ],
           );
         }
-        final colWidth = box.maxWidth / grid.cols;
+        final drawn = tillDrawnGrid(grid, paysInBar: widget.paysInBar);
+        // the columns share what the padding leaves: shared out whole, the last one was cut by the edge
+        final colWidth = (box.maxWidth - 2 * AppSpacing.sm) / grid.cols;
+        final rowHeight = tillRowHeight(context);
         return SingleChildScrollView(
           key: const ValueKey('till-layout-keys'),
           padding: const EdgeInsets.all(AppSpacing.sm),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
+              ?widget.header,
               ?tabs,
               ?notice,
               SizedBox(
-                height: grid.rows * _rowHeight,
+                height: drawn.rows * rowHeight,
                 child: Stack(
                   children: [
-                    for (var i = 0; i < grid.cells.length; i++)
+                    for (final (:index, :cell) in drawn.cells)
                       Positioned(
-                        left: grid.cells[i].col * colWidth,
-                        top: grid.cells[i].row * _rowHeight,
-                        width: grid.cells[i].colSpan * colWidth - AppSpacing.xs,
-                        height: grid.cells[i].rowSpan * _rowHeight - AppSpacing.xs,
-                        child: _cell(context, grid.cells[i], i),
+                        left: cell.col * colWidth,
+                        top: cell.row * rowHeight,
+                        width: cell.colSpan * colWidth - AppSpacing.xs,
+                        height: cell.rowSpan * rowHeight - AppSpacing.xs,
+                        child: _cell(context, cell, index),
                       ),
                   ],
                 ),
@@ -310,32 +394,46 @@ class _TillLaidOutState extends ConsumerState<TillLaidOut> {
       case TillWidgetKind.itemKey:
         final item = widget.items.where((k) => k.id == c.itemId).firstOrNull;
         if (item == null) {
-          return OutlinedButton(key: key, onPressed: null, child: Text('${c.label}\n${l10n.tillLayoutGone}', textAlign: TextAlign.center));
+          return TillWordsKey(buttonKey: key, look: TillWordsLook.outlined, onPressed: null, words: '${c.label}\n${l10n.tillLayoutGone}');
         }
-        return FilledButton.tonal(key: key, onPressed: () => _item(item), child: tillKeyLabel(context, item));
+        return TillItemKey(buttonKey: key, item: item, onPressed: () => _item(item));
       case TillWidgetKind.categoryKey:
         final target = c.targetPage;
         final opens = target != null && target >= 0 && target < widget.layout.pages.length;
-        return FilledButton.tonal(
-          key: key,
+        return TillWordsKey(
+          buttonKey: key,
+          look: TillWordsLook.tonal,
           onPressed: opens ? () => _go(target) : null,
-          child: Text(c.label.isEmpty ? tillWidgetName(l10n, c.kind) : c.label, textAlign: TextAlign.center),
+          words: c.label.isEmpty ? tillWidgetName(l10n, c.kind) : c.label,
         );
       case TillWidgetKind.functionKey:
         return _functionKey(key, c.function!);
       case TillWidgetKind.keypad:
-        return TillKeypadTool(key: key, typed: _typed, separator: decimalSeparatorOf(appFormatOf(context).locale), target: _target);
+        return _keypad(key);
       case TillWidgetKind.calculator:
         final separator = decimalSeparatorOf(appFormatOf(context).locale);
         final mayPrice = ProviderScope.containerOf(context).read(mayOverrideTillPriceProvider);
         // the price is the member's to set only with the right; the dialog asks its reason and the server checks it again.
         // Without the right the push is refused in words (#4448), the line keeps the item's price
-        return TillCalculatorTool(
+        return TillToolCell(
           key: key,
-          onQuantity: _onLast,
-          onAmount: mayPrice
-              ? (text) => unawaited(_pricing(discount: false, amount: text.replaceAll('.', separator)))
-              : (_) => AppSnack.info(context, l10n.tillPriceNotAllowed),
+          kind: c.kind,
+          bounded: true,
+          // over the till it closes first: the price it asks and what it says stand on the till itself
+          tool: (_, close) => TillCalculatorTool(
+            onQuantity: (text) {
+              close?.call();
+              _onLast(text);
+            },
+            onAmount: (text) {
+              close?.call();
+              if (mayPrice) {
+                unawaited(_pricing(discount: false, amount: text.replaceAll('.', separator)));
+              } else {
+                AppSnack.info(context, l10n.tillPriceNotAllowed);
+              }
+            },
+          ),
         );
       case TillWidgetKind.scanField:
         return SingleChildScrollView(key: key, child: widget.extras.scan ?? const SizedBox.shrink());
@@ -344,20 +442,33 @@ class _TillLaidOutState extends ConsumerState<TillLaidOut> {
       case TillWidgetKind.basket:
         return _basket(key);
       case TillWidgetKind.cashNotes:
-        return TillCashNotesTool(key: key, state: widget.session.state, onGiven: widget.onPayCash);
+        return _cashNotes(key);
       case TillWidgetKind.customerNote:
-        return TillNoteTool(key: key, session: widget.session);
+        return TillToolCell(key: key, kind: c.kind, tool: (_, _) => TillNoteTool(session: widget.session));
       case TillWidgetKind.studioPasses:
         // #4578 -- the studio's passes, a key each, rung up as their catalogue item; none while the passes are off
-        return SingleChildScrollView(
+        if (widget.extras.passes.isEmpty) return SizedBox.shrink(key: key);
+        return TillToolCell(
           key: key,
-          child: Wrap(
-            spacing: AppSpacing.xs,
-            runSpacing: AppSpacing.xs,
-            children: [
-              for (final p in widget.extras.passes)
-                FilledButton.tonal(key: ValueKey('till-pass-${p.id}'), onPressed: () => _item(p), child: Text(p.name, textAlign: TextAlign.center)),
-            ],
+          kind: c.kind,
+          labels: [for (final p in widget.extras.passes) p.name],
+          labelPadding: 48,
+          tool: (_, close) => SingleChildScrollView(
+            child: Wrap(
+              spacing: AppSpacing.xs,
+              runSpacing: AppSpacing.xs,
+              children: [
+                for (final p in widget.extras.passes)
+                  FilledButton.tonal(
+                    key: ValueKey('till-pass-${p.id}'),
+                    onPressed: () {
+                      close?.call();
+                      _item(p);
+                    },
+                    child: Text(p.name, textAlign: TextAlign.center),
+                  ),
+              ],
+            ),
           ),
         );
       case TillWidgetKind.unknown:
