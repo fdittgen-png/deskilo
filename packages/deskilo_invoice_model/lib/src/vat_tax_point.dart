@@ -129,13 +129,11 @@ List<VatTaxPointAmount> _taxPointPartsOf(
   // the money below, measured on the whole document: 600 of 1,200 paid are
   // half of the services, whatever else the invoice holds.
   final delivered = <VatTaxPointAmount>[];
-  var rest = total;
   final goods = invoice.goodsDue(issued, kindOf: VatUntaxedKinds.categoryOf(invoice, basis.returnCountry));
   for (final due in goods) {
     final group = (percent: due.percent, abroad: false);
     gross[group] = gross[group]! - due.grossCents;
     net[group] = net[group]! - due.netCents;
-    rest -= due.grossCents;
     if (due.grossCents == 0 && due.netCents == 0) continue;
     delivered.add(
       VatTaxPointAmount(
@@ -156,7 +154,7 @@ List<VatTaxPointAmount> _taxPointPartsOf(
       : _portions(invoice, payments, declared, issued, total.abs(), dayOf);
   return [
     ...delivered,
-    ..._slices(invoice, portions, gross, net, rest: rest, goods: goods, returnCountry: basis.returnCountry),
+    ..._slices(invoice, portions, gross, net, goods: goods, returnCountry: basis.returnCountry),
   ];
 }
 
@@ -308,20 +306,19 @@ Map<_Group, int> _spread(
 /// settled document add up to its per-line arithmetic exactly — the
 /// declaration matches the issued document to the cent, however many
 /// instalments paid it. The rounding remainder of each step goes to the
-/// widest rate. [rest] is what [gross] adds up to, which differs from the whole
-/// document by its [goods]. What is sold without VAT is then cut into the kinds
+/// widest rate. [gross] adds up to the document without its [goods]. What is sold without VAT is then cut into the kinds
 /// the return of [returnCountry] asks for.
 List<VatTaxPointAmount> _slices(
   Invoice invoice,
   List<({DateTime on, int cents})> portions,
   Map<_Group, int> gross,
   Map<_Group, int> net, {
-  required int rest,
   required List<GoodsDue> goods,
   required String returnCountry,
 }) {
   // the whole document the portions are parts of
   final magnitude = invoice.lines.fold(0, (sum, l) => sum + l.amountCents).abs();
+  final rest = gross.values.fold(0, (sum, cents) => sum + cents);
   // the higher rate first, and at one rate the work abroad last, as the server orders them
   final rates = gross.keys.toList()
     ..sort((a, b) => a.percent == b.percent ? (a.abroad ? 1 : -1) : b.percent.compareTo(a.percent));
