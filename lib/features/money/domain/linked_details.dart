@@ -6,6 +6,7 @@ import 'package:deskilo_accounting_interchange/deskilo_accounting_interchange.da
 
 import 'billing_customer.dart';
 import 'business_link.dart';
+import 'supplier_saved_values.dart';
 
 /// A detail that both the record and the linked business state.
 enum LinkedDetail { name, street, postalCode, city, country, vatId, legalId }
@@ -69,7 +70,8 @@ BillingPartyDraft customerWithTheirs(BillingParty customer, List<DetailDifferenc
 }
 
 /// [supplier] with the details of [taken] as the business states them; every other field stays. A tax number taken over
-/// is the business's own, so it is no longer the number of a VAT group.
+/// is the business's own, so it is no longer the number of a VAT group. The draft names [supplier] as what was seen, so a
+/// save writes the taken details alone, and none that somebody else changed since.
 SupplierDraft supplierWithTheirs(Supplier supplier, List<DetailDifference> taken) {
   String of(LinkedDetail detail, String own) => _taken(taken, detail) ?? own;
   return SupplierDraft(
@@ -84,6 +86,7 @@ SupplierDraft supplierWithTheirs(Supplier supplier, List<DetailDifference> taken
     countryCode: of(LinkedDetail.country, supplier.countryCode),
     subdivision: movesAddress(taken) ? '' : supplier.subdivision,
     contact: supplier.contact,
+    seen: supplierSavedValues(SupplierDraft.of(supplier)),
   );
 }
 
