@@ -7,14 +7,14 @@ file, worked out by hand before the first run.
 
 | Cycle | Shown | Date | Commit |
 |---|---|---|---|
-| September 2026: selling | memberships, goods from stock, a room by the hour to a business abroad, passes and a single place; paid by transfer, online and in part | 2026-12-28 | 07aad6a2b7 |
-| September 2026: buying | order, goods received, bill approved and paid, each lot at its own cost | 2026-12-28 | 07aad6a2b7 |
-| September 2026: between businesses | a linked order from its draft to the invoice that arrives, is taken over and paid in part; both sides show the same open amount | 2026-12-28 | 07aad6a2b7 |
-| September 2026: classes and teachers | attendance, passes used, fee statements, one answered by an invoice without VAT across the border, one by a bill the app makes | 2026-12-28 | 07aad6a2b7 |
-| September 2026: month end | the check without a difference, A's VAT return filed, the month closed, a payment dated in it refused | 2026-12-28 | 07aad6a2b7 |
+| June 2027: selling | memberships, goods from stock, a room by the hour to a business abroad, passes and a single place; paid by transfer, online and in part | 2026-12-28 | 07aad6a2b7 |
+| June 2027: buying | order, goods received, bill approved and paid, each lot at its own cost | 2026-12-28 | 07aad6a2b7 |
+| June 2027: between businesses | a linked order from its draft to the invoice that arrives, is taken over and paid in part; both sides show the same open amount | 2026-12-28 | 07aad6a2b7 |
+| June 2027: classes and teachers | attendance, passes used, fee statements, one answered by an invoice without VAT across the border, one by a bill the app makes | 2026-12-28 | 07aad6a2b7 |
+| June 2027: month end | the check without a difference, A's VAT return filed, the month closed, a payment dated in it refused | 2026-12-28 | 07aad6a2b7 |
 
-Two figures are marked `todo` in the file, because the app answers something else than the law asks for: the cost of goods whose
-VAT cannot be deducted, and the month in which VAT on goods falls due.
+One figure is marked `todo` in the file, because the app answers something else than the accounting rules ask for: the cost of goods whose
+VAT cannot be deducted.
 
 ## Run it
 
