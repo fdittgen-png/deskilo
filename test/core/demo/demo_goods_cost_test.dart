@@ -57,7 +57,7 @@ List<int?> _costs(List<DemoOrderGoods> goods, List<PurchaseDetail> documents, {b
     orderOf: {for (final d in documents) d.summary.id: 'order'},
     deductsVat: deductsVat,
   );
-  return [for (final g in goods) cost.of(g.movementId)?.totalCostMinor];
+  return [for (final g in goods) cost.of(g.movementId)?.totalMinor];
 }
 
 void main() {

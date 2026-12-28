@@ -4,9 +4,9 @@
 // price of their order cost that price and the VAT the business cannot deduct. The approved bills of the order say how
 // much of their amount before VAT that is; without one, the rate on the order does where the business deducts no VAT.
 // The answer is worked out at each reading, so a bill that is withdrawn or credited in full leaves nothing behind.
-import 'package:deskilo/features/money/domain/purchase.dart';
-import 'package:deskilo/features/stock/domain/stock_trace.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
+
+import 'purchases/demo_purchases_domain.dart';
 
 /// Goods put away at the price of the order [orderId]: the item, what that price makes for them, and of their order line
 /// the [unit], its [unitPriceMinor] and the rate.
@@ -46,18 +46,18 @@ class DemoGoodsCost {
   /// Whether the business takes VAT back at all.
   final bool deductsVat;
 
-  /// The cost of the goods that came in as [movementId]; null when they were not put away at the price of an order.
-  TraceCost? of(String movementId) {
-    final at = goods.indexWhere((g) => g.movementId == movementId);
-    if (at < 0) return null;
-    final vat = _vat(at);
-    return TraceCost(state: 'known', totalCostMinor: goods[at].netMinor + vat, vatMinor: vat);
+  /// The cost of the goods that came in as [movementId] and the VAT in it; null when they were not put away at the price
+  /// of an order.
+  ({int totalMinor, int vatMinor})? of(String movementId) {
+    final mine = goods.where((g) => g.movementId == movementId).firstOrNull;
+    if (mine == null) return null;
+    final vat = _vat(mine);
+    return (totalMinor: mine.netMinor + vat, vatMinor: vat);
   }
 
-  /// The VAT inside the cost of the goods at [at]. The goods before them take theirs first, so that the parts of several
-  /// lots add up to the VAT of the bill.
-  int _vat(int at) {
-    final mine = goods[at];
+  /// The VAT inside the cost of [mine]. The goods before them take theirs first, so that the parts of several lots add up
+  /// to the VAT of the bill.
+  int _vat(DemoOrderGoods mine) {
     if (!_beforeVat(mine)) return 0;
     final billed = _billed(mine);
     final (int vat, int net) told;
@@ -69,8 +69,9 @@ class DemoGoodsCost {
       return 0;
     }
     final before = goods
-        .take(at)
-        .where((g) => g.orderId == mine.orderId && g.itemId == mine.itemId && (billed.net > 0 || g.lineNo == mine.lineNo) && _beforeVat(g))
+        .takeWhile((g) => g.movementId != mine.movementId)
+        .where((g) => g.orderId == mine.orderId && g.itemId == mine.itemId)
+        .where((g) => (billed.net > 0 || g.lineNo == mine.lineNo) && _beforeVat(g))
         .fold(0, (sum, g) => sum + g.netMinor);
     int part(int net) => _rounded(BigInt.from(net) * BigInt.from(told.$1), BigInt.from(told.$2)).toInt();
     return part(before + mine.netMinor) - part(before);
@@ -82,7 +83,10 @@ class DemoGoodsCost {
       g.ratePercent != null ||
       deductsVat ||
       _papers(g).any(
-        (l) => (l.unit.isEmpty || l.unit == g.unit) && l.quantity > 0 && (_net(l) / l.quantity).round() == g.unitPriceMinor,
+        (l) =>
+            (l.unit.isEmpty || l.unit == g.unit) &&
+            l.quantity > 0 &&
+            (_net(l) / l.quantity).round() == g.unitPriceMinor,
       );
 
   /// What the bills of the order of [g] say about its item: the VAT that cannot be deducted, and the amount before VAT.

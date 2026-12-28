@@ -53,13 +53,19 @@ class DemoStockTrace implements StockTraceReader {
     return null;
   }
 
-  /// What the goods of this space cost now, by the bills that stand.
-  DemoGoodsCost get _cost => DemoGoodsCost(
-    goods: _receiving.atOrderPrice,
-    documents: _purchases.approvedDocuments(),
-    orderOf: _orders.billOrders,
-    deductsVat: deductsVat?.call() ?? true,
-  );
+  /// What the goods that came in as [movementId] cost now, by the bills that stand; unknown unless they were put away at
+  /// the price of their order.
+  TraceCost _costOf(String movementId) {
+    final cost = DemoGoodsCost(
+      goods: _receiving.atOrderPrice,
+      documents: _purchases.approvedDocuments(),
+      orderOf: _orders.billOrders,
+      deductsVat: deductsVat?.call() ?? true,
+    ).of(movementId);
+    return cost == null
+        ? const TraceCost(state: 'unknown')
+        : TraceCost(state: 'known', totalCostMinor: cost.totalMinor, vatMinor: cost.vatMinor);
+  }
 
   /// The bills linked to [orderId] in the Demo's order records, as the purchase records hold them:
   /// each bill's obligation and the payments recorded against it.
@@ -123,7 +129,7 @@ class DemoStockTrace implements StockTraceReader {
           reason: m.reason,
           lotId: m.lotId,
           lotCode: m.lotCode,
-          cost: _cost.of(m.id) ?? const TraceCost(state: 'unknown'),
+          cost: _costOf(m.id),
           purchase: link == null
               ? const TracePurchase(state: TraceState.notLinked, billsState: TraceState.notLinked, bills: [], billsTruncated: false)
               : TracePurchase(

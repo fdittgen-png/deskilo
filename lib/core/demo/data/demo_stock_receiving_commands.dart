@@ -161,13 +161,20 @@ class DemoStockReceivingCommands implements StockReceivingCommands {
   }
 
   /// Keeps what the goods of [row] cost at the price of [order], when that is what [part] says they cost.
-  Future<void> _keepOrderPrice(PurchaseOrder order, ReceiptAllocation row, PutAwayAllocation part, String movementId) async {
+  Future<void> _keepOrderPrice(
+    PurchaseOrder order,
+    ReceiptAllocation row,
+    PutAwayAllocation part,
+    String movementId,
+  ) async {
     final said = part.cost;
     if (said is! OrderPriceCost) return;
     final line = order.lines.firstWhere((l) => l.lineNo == row.lineNo);
     final item = await _config.item(workspaceId, row.itemId);
     final each = item == null || line.unit.isEmpty ? null : _ledger.core.configFactor(item, line.unit);
-    final counted = each == null ? row.inventoryQuantity : row.inventoryQuantity.scaled(each.den, each.num, round: true).value;
+    final counted = each == null
+        ? row.inventoryQuantity
+        : row.inventoryQuantity.scaled(each.den, each.num, round: true).value;
     final net = counted == null ? null : demoOrderPriceMinor(counted, line.unitPriceCents, rate: said.sourceRate);
     if (net == null) return;
     atOrderPrice.add((

@@ -90200,7 +90200,7 @@
   },
   "stockTraceCostWithVat": "The goods cost {amount} now; {vat} of it is VAT that cannot be deducted.",
   "@stockTraceCostWithVat": {
-    "description": "One line on the page of goods that came in: what they cost now, and how much of that is VAT the business cannot take back",
+    "description": "One line on the page of goods that came in: what they cost now, and how much of that is VAT the business cannot take back; amount and vat arrive formatted with their currency",
     "placeholders": {
       "amount": {
         "type": "String"

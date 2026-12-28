@@ -104992,7 +104992,7 @@ abstract class AppLocalizations {
   /// **'The bills are not shown to you.'**
   String get stockTraceBillsUnavailable;
 
-  /// One line on the page of goods that came in: what they cost now, and how much of that is VAT the business cannot take back
+  /// One line on the page of goods that came in: what they cost now, and how much of that is VAT the business cannot take back; amount and vat arrive formatted with their currency
   ///
   /// In en, this message translates to:
   /// **'The goods cost {amount} now; {vat} of it is VAT that cannot be deducted.'**
