@@ -28,7 +28,7 @@ const px = (n) => Math.round(n * 10) / 10;
  * only the box that is in view, so a button of 48 pixels says 12: its size is known once it is scrolled away from there.
  */
 export function isCut(n) {
-  return (n.areas ?? []).some((a) => {
+  return Boolean(n.stale) || (n.areas ?? []).some((a) => {
     const [from, to, start, end] = a.down ? [n.y, n.y + n.height, a.y, a.y + a.height] : [n.x, n.x + n.width, a.x, a.x + a.width];
     return (a.before > 1 && from <= start + 1) || (a.after > 1 && to >= end - 1);
   });
@@ -103,7 +103,9 @@ export async function measureForm(app, { form, button, ...which }) {
   try {
     for (const size of SIZES) {
       await app.resize(size);
-      await through(app, (page) => {
+      const stale = staleIn();
+      await through(app, (asked) => {
+        const page = stale(asked);
         for (const n of page.nodes.filter(isControl)) {
           names.add(n.text);
           (isCut(n) ? cut : whole).add(size.width + ' ' + n.text);
@@ -123,6 +125,20 @@ export async function measureForm(app, { form, button, ...which }) {
     if (now !== f.value) add(home, [{ kind: 'lost', what: f.text, says: named(f) + (now == null ? ' is gone' : ' no longer holds what was typed') }]);
   }
   return { form, faults, names: [...names], cut: [...cut].filter((n) => !whole.has(n)) };
+}
+
+/**
+ * Remembers over the looks at one page how big the controls were while an edge cut them. The app may move such a control
+ * into view and still give it the box of before, so a button of 48 pixels says 6 there too: with the size it had when it
+ * was cut it counts as cut, and is told as one that no look showed whole.
+ */
+function staleIn() {
+  const sizes = new Set();
+  const says = (n) => n.text + ' ' + px(n.width) + ' ' + px(n.height);
+  return (page) => {
+    for (const n of page.nodes.filter(isCut)) sizes.add(says(n));
+    return { ...page, nodes: page.nodes.map((n) => (sizes.has(says(n)) ? { ...n, stale: true } : n)) };
+  };
 }
 
 /** Looks at the page from the top to the end of every list on it that scrolls, and goes back to the top. */
