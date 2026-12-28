@@ -27,12 +27,27 @@
 #     the one with the regime of art. 86 (RF21), which only the second knows
 #   xmllint + the KSeF schema — FA(3)
 #
+# A server that does not answer leaves out the samples that need its files and
+# no other. <work-dir>/summary.md says per country and format what was
+# validated, what was rejected and what was not validated, and why.
+#
+# Exit 0: at least one sample was validated and none was rejected; the title of
+#         the summary and one notice for each country name what was left out.
+# Exit 1: a sample was rejected, a file has another checksum than the pinned
+#         one, nothing was validated at all, or (only with EINVOICE_DAYS) a
+#         country was not validated for 7 days.
+#
+#   EINVOICE_DL_CACHE  a directory that keeps the downloads (optional)
+#   EINVOICE_DAYS      the file with the last day each country was validated
+#                      (optional; the daily run on master sets it)
+#
 # Needs java (17+), curl, unzip, xmllint, sha256sum (or shasum).
 set -euo pipefail
 
 samples=${1:?samples dir}
 work=${2:?work dir}
 mkdir -p "$work/dl" "$work/reports" "$work/xsd"
+rm -f "$work/dl/files" "$work/samples.md" "$work/checks" "$work/summary.md"
 
 sha() {
   if command -v sha256sum >/dev/null; then sha256sum "$1" | cut -d' ' -f1
@@ -45,37 +60,74 @@ sha() {
 # digest is checked on the cached copy as well.
 cache=${EINVOICE_DL_CACHE:-}
 
+# The hosts of the attempts that brought no file, one word for each attempt.
+silent=""
+
+# download <url> <file>: asks the server, twice at most. A server has two
+# attempts in all, not two for each file: one that was silent twice is not asked
+# again, so it costs 2 x 55 seconds and the pause, under two minutes. Without
+# the file it answers 1 and writes the reason to <file>.missing.
+download() {
+  local url=$1 out=$2 host code
+  host=${url#*://}
+  host=${host%%/*}
+  while :; do
+    case "${silent:-}" in
+      *" $host "*" $host "*)
+        echo "$host did not answer in two attempts" >"$out.missing"
+        return 1 ;;
+      *" $host "*) sleep "${EINVOICE_RETRY_PAUSE_SECONDS:-5}" ;;
+    esac
+    if code=$(curl -fsSL --connect-timeout 20 --max-time 55 -w '%{http_code}' -o "$out.part" "$url"); then
+      mv "$out.part" "$out"
+      return 0
+    fi
+    rm -f "$out.part"
+    # The server answered, only this file is gone: its other files are still asked for.
+    case "$code" in
+      404 | 410)
+        echo "$host no longer has the file $url (HTTP $code)" >"$out.missing"
+        return 1 ;;
+    esac
+    silent="${silent:-} $host "
+  done
+}
+
 # fetch <url> <file> <sha256>
-# A cached copy that fails its digest is deleted and downloaded again: a cache
-# key is immutable, so a corrupt entry must heal, never fail the job for good.
+# A cached copy that fails its digest is deleted and downloaded again, so a
+# corrupt entry heals. A file that did not come is no failure here: the samples
+# that need it are left out (left_out, below). Other bytes than the pinned ones
+# end the run red. Copies keep the time of the file, which is the day it was
+# loaded; the list <directory of the file>/files names it for the summary.
 fetch() {
-  local url=$1 out=$2 want=$3
+  local url=$1 out=$2 want=$3 got from files
+  files="$(dirname "$out")/files"
+  from="loaded on $(date -u +%F), in this run"
+  rm -f "$out.missing"
   if [ ! -f "$out" ] && [ -n "$cache" ] && [ -f "$cache/$want" ]; then
-    cp "$cache/$want" "$out"
+    cp -p "$cache/$want" "$out"
+    from="from the cache, loaded on $(date -u -r "$out" +%F)"
     if [ "$(sha "$out")" != "$want" ]; then
       echo "the cached download of $url failed its checksum; downloading it again" >&2
       rm -f "$out" "$cache/$want"
+      from="loaded on $(date -u +%F), in this run"
     fi
   fi
-  if [ ! -f "$out" ]; then
-    # #3663 -- after its retries a download that never answers is NOT a failed
-    # validation: exit 3 says "the validator did not answer", which the
-    # workflow reports as a notice (nothing was validated this time), never as
-    # a red check against the change.
-    curl -fsSL --retry 5 --retry-delay 5 --retry-all-errors --max-time 120 -o "$out" "$url" || {
-      echo "::notice::$url did not answer after its retries: nothing was validated against it this time" >&2
-      exit 3
-    }
+  if [ ! -f "$out" ] && ! download "$url" "$out"; then
+    echo "| $url | missing: $(cat "$out.missing") |" >>"$files"
+    return 0
   fi
-  local got
   got=$(sha "$out")
   if [ "$got" != "$want" ]; then
     echo "::error::$url changed: sha256 $got, pinned $want" >&2
     exit 1
   fi
+  echo "| $url | $from |" >>"$files"
   if [ -n "$cache" ] && [ ! -f "$cache/$want" ]; then
     mkdir -p "$cache"
-    cp "$out" "$cache/$want"
+    cp -p "$out" "$cache/$want"
+    # Tells the workflow that its cache holds less than this directory now.
+    if [ -n "${GITHUB_OUTPUT:-}" ]; then echo "new_files=true" >>"$GITHUB_OUTPUT"; fi
   fi
 }
 
@@ -101,35 +153,93 @@ fetch "$PLTYPES/StrukturyDanych_v10-0E.xsd" "$work/dl/sd.xsd" 1137ce6e3c11c2b9ef
 fetch "$PLTYPES/ElementarneTypyDanych_v10-0E.xsd" "$work/dl/et.xsd" 8a531cb181d3e298d11b28766655ae91fee2d7851440095932ffc82137ed2be1
 fetch "$PLTYPES/KodyKrajow_v10-0E.xsd" "$work/dl/kk.xsd" 1d41a1b3184188f2d20a51d3afde26204dda182ec5dacf018204dcc9870dc644
 
-unzip -qo "$work/dl/xr.zip" -d "$work/xr"
-unzip -qo "$work/dl/bis.zip" -d "$work/bis"
-# The CIUS-RO scenarios reuse the XRechnung bundle's UBL schema and CEN
-# schematron, so they run from that repository.
-cp "$(dirname "$0")/cius-ro-scenarios.xml" "$work/xr/cius-ro-scenarios.xml"
+if [ -f "$work/dl/bis.zip" ]; then unzip -qo "$work/dl/bis.zip" -d "$work/bis"; fi
+if [ -f "$work/dl/xr.zip" ]; then
+  unzip -qo "$work/dl/xr.zip" -d "$work/xr"
+  # The CIUS-RO scenarios reuse the XRechnung bundle's UBL schema and CEN
+  # schematron, so they run from that repository.
+  cp "$(dirname "$0")/cius-ro-scenarios.xml" "$work/xr/cius-ro-scenarios.xml"
+fi
 
-# The schemas import each other by absolute URL; point COPIES of them at
-# the pinned local files instead of the network (the pristine downloads
-# stay as fetched, so a second run still matches its checksum).
-cp "$work"/dl/*.xsd "$work/xsd/"
-sed -i.bak "s#$XMLDSIG#xmldsig.xsd#" "$work/xsd/fpr12.xsd" "$work/xsd/fpr12-2027.xsd"
-sed -i.bak "s#$PLTYPES/StrukturyDanych_v10-0E.xsd#sd.xsd#" "$work/xsd/fa3.xsd"
-sed -i.bak "s#$PLTYPES/ElementarneTypyDanych_v10-0E.xsd#et.xsd#" "$work/xsd/sd.xsd"
-sed -i.bak "s#$PLTYPES/KodyKrajow_v10-0E.xsd#kk.xsd#" "$work/xsd/et.xsd"
+# point <schema> <url> <local file>: the schemas import each other by absolute
+# URL; this points the COPY of one at the pinned local file instead of the
+# network (the pristine downloads stay as fetched, so a second run still matches
+# its checksum).
+point() {
+  if [ ! -f "$work/dl/$1" ]; then return 0; fi
+  cp "$work/dl/$1" "$work/xsd/$1"
+  sed -i.bak "s#$2#$3#" "$work/xsd/$1"
+}
+point fpr12.xsd "$XMLDSIG" xmldsig.xsd
+point fpr12-2027.xsd "$XMLDSIG" xmldsig.xsd
+point fa3.xsd "$PLTYPES/StrukturyDanych_v10-0E.xsd" sd.xsd
+point sd.xsd "$PLTYPES/ElementarneTypyDanych_v10-0E.xsd" et.xsd
+point et.xsd "$PLTYPES/KodyKrajow_v10-0E.xsd" kk.xsd
+for schema in xmldsig.xsd kk.xsd; do
+  if [ -f "$work/dl/$schema" ]; then cp "$work/dl/$schema" "$work/xsd/"; fi
+done
 
 failed=0
-report() { echo "$1" | tee -a "$work/summary.md"; }
-report "| Sample | Validator | Result |"
-report "|---|---|---|"
+
+# format_of <sample>: the country and the format a sample stands for, as the
+# summary, the notices and the days name them. A new kind of sample needs its
+# line here; until then it is counted under the last one, never dropped.
+format_of() {
+  case "${1#refused-}" in
+    en16931-ubl*) echo "Every country, EN 16931 UBL" ;;
+    en16931-cii*) echo "Every country, EN 16931 CII" ;;
+    xrechnung*) echo "Germany, XRechnung" ;;
+    peppol-bis*) echo "Peppol countries, Peppol BIS" ;;
+    cius-ro*) echo "Romania, CIUS-RO" ;;
+    factur-x*) echo "France, Factur-X" ;;
+    fatturapa*) echo "Italy, FatturaPA" ;;
+    ksef-fa3*) echo "Poland, FA(3)" ;;
+    *) echo "A country without a name, $1" ;;
+  esac
+}
+
+# verdict <ok|bad|out> <sample> <label> <result> [why]: the row of one check in
+# the table of the samples, and its count for the table of the countries. ok: the
+# validator said what it had to say; bad: it did not, the run is red; out: it
+# could not be asked.
+verdict() {
+  echo "| $2 | $3 | $4 |" | tee -a "$work/samples.md"
+  printf '%s\t%s\t%s\n' "$(format_of "$2")" "$1" "${5:-}" >>"$work/checks"
+  if [ "$1" = bad ]; then failed=1; fi
+}
+
+# left_out <sample> <label> <file>...: true when one of the files the check
+# needs is not there; the check is then written down as not validated.
+left_out() {
+  local sample=$1 label=$2 needed why=""
+  shift 2
+  for needed; do
+    if [ "$needed" = xmllint ]; then
+      if ! command -v xmllint >/dev/null; then why="xmllint is not installed"; fi
+    elif [ ! -f "$work/dl/$needed" ]; then
+      why=$(cat "$work/dl/$needed.missing")
+    fi
+    if [ -n "$why" ]; then
+      verdict out "$sample" "$label" "not validated" "$why"
+      return 0
+    fi
+  done
+  return 1
+}
+
+# rules_of <scenario args...>: the archive the scenarios of a KoSIT call come
+# from; its last argument is the directory that archive is unpacked in.
+rules_of() { echo "$(basename "${!#}").zip"; }
 
 kosit() { # kosit <sample> <label> <scenario args...>
   local sample=$1 label=$2; shift 2
+  if left_out "$sample" "$label" kosit.jar "$(rules_of "$@")"; then return 0; fi
   if java -jar "$work/dl/kosit.jar" "$@" -o "$work/reports" \
       "$samples/$sample" >"$work/reports/$sample.log" 2>&1 &&
       grep -q 'Acceptable:  1' "$work/reports/$sample.log"; then
-    report "| $sample | $label | accepted |"
+    verdict ok "$sample" "$label" accepted
   else
-    report "| $sample | $label | REJECTED |"
-    failed=1
+    verdict bad "$sample" "$label" REJECTED
     grep -oE 'id="[^"]*"[^>]*level="(error|fatal)"[^>]*>[^<]{0,200}' \
       "$work/reports/${sample%.xml}-report.xml" 2>/dev/null | head -20 || true
     tail -20 "$work/reports/$sample.log"
@@ -170,19 +280,18 @@ done
 # another reason than the rule the sample breaks is no proof that the rule is checked.
 refused() {
   if [ "$4" = yes ]; then
-    report "| $1 | $2 | ACCEPTED, but it breaks $3 |"
-    failed=1
+    verdict bad "$1" "$2" "ACCEPTED, but it breaks $3"
   elif grep -qE -- "$3([^0-9]|$)" "$5"; then
-    report "| $1 | $2 | refused by $3, as it must be |"
+    verdict ok "$1" "$2" "refused by $3, as it must be"
   else
-    report "| $1 | $2 | REFUSED FOR ANOTHER REASON than $3 |"
-    failed=1
+    verdict bad "$1" "$2" "REFUSED FOR ANOTHER REASON than $3"
     tail -20 "$5"
   fi
 }
 
 kosit_refuses() { # kosit_refuses <sample> <label> <rule> <scenario args...>
   local sample=$1 label=$2 rule=$3 accepted=no findings; shift 3
+  if left_out "$sample" "$label" kosit.jar "$(rules_of "$@")"; then return 0; fi
   java -jar "$work/dl/kosit.jar" "$@" -o "$work/reports" "$samples/$sample" >"$work/reports/$sample.log" 2>&1 || true
   if grep -q 'Acceptable:  1' "$work/reports/$sample.log"; then accepted=yes; fi
   # Only what the validator calls an error counts: a rule named in a warning refuses nothing.
@@ -207,40 +316,53 @@ mustang() {
 }
 
 for sample in factur-x factur-x-credit-note factur-x-no-vat-credit; do
+  if left_out "$sample.pdf" "Mustang 2.26.0 (PDF/A-3, Factur-X EN 16931)" mustang.jar; then continue; fi
   if mustang "$sample.pdf"; then
-    report "| $sample.pdf | Mustang 2.26.0 (PDF/A-3, Factur-X EN 16931) | valid |"
+    verdict ok "$sample.pdf" "Mustang 2.26.0 (PDF/A-3, Factur-X EN 16931)" valid
     # The French CIUS (XP Z12-012, BR-FR) is reported as warnings by
     # Mustang; the sample is a French B2B document, so any one of them is
     # one a French platform refuses.
     if grep -qE 'ID BR-FR-' "$work/reports/$sample.log"; then
-      report "| $sample.pdf | Mustang 2.26.0 (French CIUS, BR-FR) | REJECTED |"
+      verdict bad "$sample.pdf" "Mustang 2.26.0 (French CIUS, BR-FR)" REJECTED
       grep -oE 'ID BR-FR-[^]]+' "$work/reports/$sample.log" | sort -u
-      failed=1
     else
-      report "| $sample.pdf | Mustang 2.26.0 (French CIUS, BR-FR) | accepted |"
+      verdict ok "$sample.pdf" "Mustang 2.26.0 (French CIUS, BR-FR)" accepted
     fi
   else
-    report "| $sample.pdf | Mustang 2.26.0 (PDF/A-3, Factur-X EN 16931) | INVALID |"
-    failed=1
+    verdict bad "$sample.pdf" "Mustang 2.26.0 (PDF/A-3, Factur-X EN 16931)" INVALID
     cat "$work/reports/$sample.xml"
   fi
 done
 
-accepted=no
-if mustang refused-factur-x.pdf; then accepted=yes; fi
-refused refused-factur-x.pdf "Mustang 2.26.0 (PDF/A-3, Factur-X EN 16931)" BR-CO-14 "$accepted" "$work/reports/refused-factur-x.xml"
-# The French rules are warnings to Mustang, so naming one is the refusal here, as it is above.
-mustang refused-factur-x-buyer.pdf || true
-accepted=yes
-if grep -qE 'ID BR-FR-' "$work/reports/refused-factur-x-buyer.log"; then accepted=no; fi
-refused refused-factur-x-buyer.pdf "Mustang 2.26.0 (French CIUS, BR-FR)" BR-FR-12 "$accepted" "$work/reports/refused-factur-x-buyer.log"
+if ! left_out refused-factur-x.pdf "Mustang 2.26.0 (PDF/A-3, Factur-X EN 16931)" mustang.jar; then
+  accepted=no
+  if mustang refused-factur-x.pdf; then accepted=yes; fi
+  refused refused-factur-x.pdf "Mustang 2.26.0 (PDF/A-3, Factur-X EN 16931)" BR-CO-14 "$accepted" "$work/reports/refused-factur-x.xml"
+fi
+if ! left_out refused-factur-x-buyer.pdf "Mustang 2.26.0 (French CIUS, BR-FR)" mustang.jar; then
+  # The French rules are warnings to Mustang, so naming one is the refusal here, as it is above.
+  mustang refused-factur-x-buyer.pdf || true
+  accepted=yes
+  if grep -qE 'ID BR-FR-' "$work/reports/refused-factur-x-buyer.log"; then accepted=no; fi
+  refused refused-factur-x-buyer.pdf "Mustang 2.26.0 (French CIUS, BR-FR)" BR-FR-12 "$accepted" "$work/reports/refused-factur-x-buyer.log"
+fi
+
+# files_of <schema>: what a check against this schema needs, the schemas it
+# imports included.
+files_of() {
+  case "$(basename "$1")" in
+    fa3.xsd) echo xmllint fa3.xsd sd.xsd et.xsd kk.xsd ;;
+    *) echo xmllint "$(basename "$1")" xmldsig.xsd ;;
+  esac
+}
 
 xsd() { # xsd <sample> <label> <schema>
+  # shellcheck disable=SC2046 # one word for each file
+  if left_out "$1" "$2" $(files_of "$3"); then return 0; fi
   if xmllint --noout --schema "$3" "$samples/$1" 2>"$work/reports/$1.xsd.log"; then
-    report "| $1 | $2 | valid |"
+    verdict ok "$1" "$2" valid
   else
-    report "| $1 | $2 | INVALID |"
-    failed=1
+    verdict bad "$1" "$2" INVALID
     cat "$work/reports/$1.xsd.log"
   fi
 }
@@ -282,6 +404,8 @@ done
 
 xsd_refuses() { # xsd_refuses <sample> <label> <element> <schema>
   local accepted=no
+  # shellcheck disable=SC2046 # one word for each file
+  if left_out "$1" "$2" $(files_of "$4"); then return 0; fi
   if xmllint --noout --schema "$4" "$samples/$1" 2>"$work/reports/$1.xsd.log"; then accepted=yes; fi
   refused "$1" "$2" "$3" "$accepted" "$work/reports/$1.xsd.log"
 }
@@ -295,4 +419,91 @@ xsd fatturapa-associations.xml "SdI schema FPR12 1.2.4 (art. 86, made on 11 Janu
 xsd_refuses fatturapa-associations.xml "SdI schema FPR12 1.2.3 (art. 86, made on 11 January 2027)" RF21 "$work/xsd/fpr12.xsd"
 xsd_refuses refused-ksef-fa3.xml "KSeF schema FA(3) 1-0E" P_14_1 "$work/xsd/fa3.xsd"
 
-exit $failed
+# How many days in a row a country may stay without a validation.
+max_days=7
+
+# counts: one line for each country and format, in the order they were checked:
+# name, validated, rejected, not validated, and each reason once.
+counts() {
+  awk -F '\t' '
+    !($1 in seen) { seen[$1] = 1; order[++rows] = $1 }
+    { n[$1, $2]++ }
+    $3 != "" && !(($1, $3) in told) { told[$1, $3] = 1; why[$1] = why[$1] (why[$1] == "" ? "" : "; ") $3 }
+    END {
+      for (i = 1; i <= rows; i++) {
+        r = order[i]
+        printf "%s\t%d\t%d\t%d\t%s\n", r, n[r, "ok"], n[r, "bad"], n[r, "out"], why[r]
+      }
+    }' "$work/checks"
+}
+
+# property <text>: a text as the title of an annotation, where a comma or a
+# colon would end it.
+property() { echo "$1" | sed -e 's/%/%25/g' -e 's/:/%3A/g' -e 's/,/%2C/g'; }
+
+# Each line of the days file: country and format, the number of the day since
+# 1970 (for the difference) and the same day as a date (for the reader). A
+# country without a line starts today: a first run, or one whose history was
+# lost, is not red for days nobody counted.
+today=$(($(date -u +%s) / 86400))
+today_text=$(date -u +%F)
+checked=0 rejected="" missing=""
+: >"$work/days"
+: >"$work/countries.md"
+while IFS=$'\t' read -r name ok bad out why; do
+  checked=$((checked + ok + bad))
+  if [ "$bad" -gt 0 ]; then rejected="${rejected:+$rejected; }$name"; fi
+  day=$today day_text=$today_text
+  if [ "$out" -gt 0 ]; then
+    missing="${missing:+$missing; }$name"
+    if [ -n "${EINVOICE_DAYS:-}" ] && [ -f "$EINVOICE_DAYS" ]; then
+      IFS=$'\t' read -r day day_text < <(
+        awk -F '\t' -v name="$name" -v none="$today"$'\t'"$today_text" \
+          '$1 == name { print $2 "\t" $3; found = 1; exit } END { if (!found) print none }' "$EINVOICE_DAYS"
+      )
+    fi
+    echo "::notice title=$(property "Not validated: $name")::$why ($out checks left out, $((ok + bad)) made)"
+    if [ $((today - day)) -ge "$max_days" ]; then
+      echo "::error title=$(property "Not validated for $((today - day)) days: $name")::the last day was $day_text; $why"
+      why="$why; not validated since $day_text, $((today - day)) days"
+      failed=1
+    fi
+  fi
+  printf '%s\t%s\t%s\n' "$name" "$day" "$day_text" >>"$work/days"
+  echo "| $name | $ok | $bad | $out | $why |" >>"$work/countries.md"
+done < <(counts)
+
+if [ -n "${EINVOICE_DAYS:-}" ]; then
+  mkdir -p "$(dirname "$EINVOICE_DAYS")"
+  cp "$work/days" "$EINVOICE_DAYS"
+fi
+
+if [ "$checked" = 0 ]; then
+  title="nothing was validated"
+  echo "::error::nothing was validated: no validator could be loaded"
+  failed=1
+else
+  title="${rejected:+rejected: $rejected}${rejected:+${missing:+; }}${missing:+not validated: $missing}"
+fi
+{
+  echo "## E-invoice validators: ${title:-every format was validated}"
+  echo
+  echo "| Country and format | Validated | Rejected | Not validated | Why |"
+  echo "|---|---|---|---|---|"
+  cat "$work/countries.md"
+  echo
+  echo "### Validators and schemas"
+  echo
+  echo "| File | Loaded |"
+  echo "|---|---|"
+  cat "$work/dl/files"
+  echo
+  echo "### Samples"
+  echo
+  echo "| Sample | Validator | Result |"
+  echo "|---|---|---|"
+  cat "$work/samples.md"
+} >"$work/summary.md"
+head -1 "$work/summary.md"
+
+exit "$failed"

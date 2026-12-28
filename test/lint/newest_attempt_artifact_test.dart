@@ -202,16 +202,4 @@ done
       lessThan(wf.indexOf('DESKILO QUALITY REPORT')),
     );
   });
-
-  test('a validator that does not answer is a notice, not a red check', () {
-    final script = File('tool/einvoice/validate.sh').readAsStringSync();
-    expect(script, contains('exit 3'));
-    expect(script, contains('did not answer'));
-    final wf = File('.github/workflows/einvoice-validate.yml')
-        .readAsStringSync();
-    expect(wf, contains('"\$code" = 3'));
-    expect(wf, contains('::notice::the validator did not answer'));
-    // Any other failure still fails the job.
-    expect(wf, contains('exit "\$code"'));
-  });
 }
