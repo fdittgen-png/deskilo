@@ -9,6 +9,7 @@ import 'dart:async';
 import 'package:deskilo/app/app.dart';
 import 'package:deskilo/core/i18n/format_prefs.dart';
 import 'package:deskilo/core/ui/kit/skeleton.dart';
+import 'package:deskilo/features/members/presentation/member_profile_link.dart';
 import 'package:deskilo/features/members/presentation/screens/member_page.dart';
 import 'package:deskilo/features/members/presentation/widgets/member_page_skeleton.dart';
 import 'package:deskilo/features/profile/domain/profile.dart';
@@ -481,6 +482,38 @@ void main() {
     await tester.tap(find.text('Dora'));
     await tester.pumpAndSettle();
   }
+
+  testWidgets('chat on WhatsApp on the page of a member shows what goes along first, without a quotation', (tester) async {
+    await _pumpPage(tester, 'member-3');
+    await tester.tap(find.byKey(const ValueKey('member-page-action-wa')));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('whatsapp-handover-sheet')), findsOneWidget);
+    expect(find.byKey(const ValueKey('whatsapp-handover-count')), findsNothing);
+  });
+
+  testWidgets('the short profile offers no WhatsApp where the business switched it off', (tester) async {
+    for (final on in [true, false]) {
+      final s = _seed(flags: {'memberPage': false, 'whatsappIntegration': on});
+      await pumpApp(
+        tester,
+        Consumer(builder: (context, ref, _) {
+          // The short profile shows what is known already, as on the pages that open it.
+          ref
+            ..watch(memberProfilesProvider)
+            ..watch(workspaceMembersProvider);
+          return TextButton(onPressed: () => openMemberProfile(context, ref, memberId: 'member-3'), child: const Text('profile'));
+        }),
+        overrides: standardTestOverrides(
+            workspace: s.workspace, reservations: s.reservations, floorPlan: s.floorPlan, profile: s.profile),
+      );
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('profile'));
+      await tester.pumpAndSettle();
+      expect(find.byKey(const ValueKey('directory-contact-close')), findsOneWidget);
+      expect(find.byKey(const ValueKey('directory-sheet-wa-member-3')), on ? findsOneWidget : findsNothing);
+      await tester.pumpWidget(const SizedBox());
+    }
+  });
 
   testWidgets('the directory row opens the PAGE when the flag is on',
       (tester) async {

@@ -1,4 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -16,6 +18,7 @@ import '../../../../core/ui/kit/bar_title.dart';
 import '../../../../core/ui/kit/page_bar.dart';
 import '../../../money/presentation/widgets/payment_terms_card.dart';
 import '../../../plan/providers/floor_plan_providers.dart';
+import '../../../profile/domain/profile.dart';
 import '../../../reservations/domain/reservation.dart';
 import '../../../reservations/presentation/widgets/reservation_detail_sheet.dart';
 import '../../../workspace/domain/booking_policies.dart';
@@ -33,6 +36,7 @@ import '../../providers/employment_providers.dart';
 import '../../providers/member_absence_seam.dart';
 import '../../providers/member_roles_seam.dart';
 import '../member_profile_link.dart';
+import '../whatsapp_chat.dart';
 import '../widgets/employment_section.dart';
 import '../widgets/member_activity_tiles.dart';
 import '../widgets/member_admin_tiles.dart';
@@ -119,7 +123,7 @@ class _MemberPageBody extends ConsumerWidget {
   /// What the cards decide on, gathered once: who looks, what they may
   /// do, and which features are on.
   (MemberPageContext, Set<MemberPageSection>) _facts(BuildContext context, WidgetRef ref,
-      {required Member? me, required bool isSelf, required Uri? whatsappProfileUri}) {
+      {required Member? me, required bool isSelf, required Profile? profile}) {
     final l10n = context.l10n;
     final features = ref.watch(enabledFeaturesSyncProvider);
     final perms = ref.watch(myPermissionsProvider);
@@ -131,7 +135,6 @@ class _MemberPageBody extends ConsumerWidget {
     final canAdmin = me?.canAdminister ?? false;
     final isOwner = me?.actsAsOwner ?? false;
     final whatsappOn = features.contains(WorkspaceFeature.whatsappIntegration);
-    final whatsappUri = whatsappOn ? whatsappProfileUri : null;
     final sections = memberPageSections(
       MemberPageFacts(
         isSelf: isSelf,
@@ -182,7 +185,9 @@ class _MemberPageBody extends ConsumerWidget {
       pending: pending,
       canAdmin: canAdmin,
       isOwner: isOwner,
-      whatsappUri: whatsappUri,
+      onWhatsapp: whatsappOn && profile?.whatsappUri != null
+          ? () => unawaited(chatOnWhatsapp(context, ref, profile, name))
+          : null,
       canMessage: canMessage,
       servicesOn: servicesOn,
       reportsOn: reportsOn,
@@ -262,7 +267,7 @@ class _MemberPageBody extends ConsumerWidget {
     final (:info, :upcoming) = memberBookingsOf(member.id, reservations, now);
 
     final (c, sections) = _facts(context, ref,
-        me: me, isSelf: isSelf, whatsappProfileUri: profile?.whatsappUri);
+        me: me, isSelf: isSelf, profile: profile);
     final canMessage = c.canMessage;
     final quickActions = memberQuickActions(c);
 

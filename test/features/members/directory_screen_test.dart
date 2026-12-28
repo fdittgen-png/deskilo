@@ -42,6 +42,20 @@ String? _chipText(WidgetTester tester, String memberId) =>
 String? _resChipText(WidgetTester tester, String memberId) =>
     _chipTextByKey(tester, ValueKey('directory-res-$memberId'));
 
+/// The sheet before WhatsApp for Ben, met outside a conversation: nothing is quoted, nothing opened before the tap, and what
+/// [launched] gets then is his number with the line that says where the two know each other from.
+Future<void> _goOnInWhatsapp(WidgetTester tester, List<Uri> launched) async {
+  expect(find.byKey(const ValueKey('whatsapp-handover-sheet')), findsOneWidget);
+  expect(find.byKey(const ValueKey('whatsapp-handover-count')), findsNothing);
+  expect(launched, isEmpty);
+  await tester.tap(find.byKey(const ValueKey('whatsapp-handover-open')));
+  await tester.pumpAndSettle();
+  expect(launched.single.path, '/491701234567');
+  expect(launched.single.queryParameters['text'], startsWith('About '));
+  expect(launched.single.queryParameters['text'], isNot(contains('conversation=')));
+  expect(find.byKey(const ValueKey('whatsapp-returned')), findsNothing);
+}
+
 void main() {
   // Whoever shows this list to somebody shows every row of it, so no row
   // carries a private address; the search still finds a person by it.
@@ -185,8 +199,8 @@ void main() {
   });
 
   testWidgets(
-      'the WhatsApp button appears only for the sharing member and opens '
-      'wa.me through the link seam', (tester) async {
+      'the WhatsApp button appears only for the sharing member and shows '
+      'what goes along before it opens wa.me', (tester) async {
     final seeded = seedDirectory();
     final launched = <Uri>[];
     await pumpDirectory(
@@ -211,7 +225,8 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('directory-wa-member-3')));
     await tester.pumpAndSettle();
 
-    expect(launched.single.toString(), 'https://wa.me/491701234567');
+    await _goOnInWhatsapp(tester, launched);
+    expect(seeded.workspace.conversations, isEmpty, reason: 'nobody wrote to Ben in DesKilo');
   });
 
   testWidgets(
@@ -318,7 +333,7 @@ void main() {
     await tester.drag(find.text('Ben'), const Offset(600, 0));
     await tester.pumpAndSettle();
 
-    expect(launched.single.toString(), 'https://wa.me/491701234567');
+    await _goOnInWhatsapp(tester, launched);
     expect(find.text('Ben'), findsOneWidget);
     expect(
       find.byKey(const ValueKey('directory-swipe-member-3')),
@@ -378,7 +393,7 @@ void main() {
       find.byKey(const ValueKey('directory-sheet-wa-member-3')),
     );
     await tester.pumpAndSettle();
-    expect(launched.single.toString(), 'https://wa.me/491701234567');
+    await _goOnInWhatsapp(tester, launched);
     expect(find.byType(BottomSheet), findsNothing);
 
     // Anna: owner, online AND checked in on A1 — the sheet shows the

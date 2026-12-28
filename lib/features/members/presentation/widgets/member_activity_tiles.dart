@@ -70,7 +70,7 @@ List<Widget> memberQuickActions(MemberPageContext c) {
   final isSelf = c.isSelf;
   final active = c.active;
   final canAdmin = c.canAdmin;
-  final whatsappUri = c.whatsappUri;
+  final onWhatsapp = c.onWhatsapp;
   final canMessage = c.canMessage;
   final servicesOn = c.servicesOn;
   final reportsOn = c.reportsOn;
@@ -83,12 +83,12 @@ List<Widget> memberQuickActions(MemberPageContext c) {
         onPressed: () =>
             openDirectConversation(context, ref, memberId: member.id),
       ),
-    if (whatsappUri != null)
+    if (onWhatsapp != null)
       FilledButton.tonalIcon(
         key: const ValueKey('member-page-action-wa'),
         icon: const Icon(Icons.chat_outlined),
         label: Text(l10n.directoryWhatsapp),
-        onPressed: () => c.launch(whatsappUri),
+        onPressed: onWhatsapp,
       ),
     if (email.isNotEmpty && !isSelf)
       FilledButton.tonalIcon(
