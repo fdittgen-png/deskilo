@@ -97,6 +97,17 @@ class SupabaseInstanceRepository implements InstanceRepository {
     params: {'p_from': since.toUtc().toIso8601String(), 'p_to': _until(), 'p_route': route},
   );
 
+  @override
+  Future<InstanceCapacity?> capacity() => _call('instance_capacity_v1', InstanceCapacity.fromJson, null);
+
+  @override
+  Future<InstanceCapacity?> setCapacity({required int limit, required bool takesNew}) => _call(
+    'instance_capacity_set_v1',
+    InstanceCapacity.fromJson,
+    null,
+    params: {'p_limit': limit, 'p_new_businesses': takesNew ? 'open' : 'closed'},
+  );
+
   // the window's end: far enough ahead that what arrives while the page is open is read too
   static String _until() => DateTime.utc(9999).toIso8601String();
 }

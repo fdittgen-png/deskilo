@@ -65,7 +65,6 @@ begin
         select * into v_min from public.till_layout_kinds() k where k.kind = v_cell ->> 'kind';
         if not found then
           v_out := array_append(v_out, format('unknown_kind page %s %s cell %s', v_p, v_size, v_i));
-          v_min := null;
         end if;
         if v_c < 0 or v_r < 0 or v_cs < 1 or v_rs < 1 or v_c + v_cs > v_cols or v_r + v_rs > v_rows then
           v_out := array_append(v_out, format('outside_grid page %s %s cell %s', v_p, v_size, v_i));

@@ -2,6 +2,7 @@
 import '../../../features/workspace/domain/instance_responsibles.dart';
 import '../../../features/workspace/domain/instance_trace_report.dart';
 import '../../../features/workspace/domain/instance_trace_timings.dart';
+import '../../settings/setting_defaults.g.dart';
 
 /// #1829 — in-memory instance owner and delegates for tests and Demo
 /// (where nobody is named: the visitor is not a Deskilo account).
@@ -55,4 +56,47 @@ class FakeInstanceRepository implements InstanceRepository {
   @override
   Future<FormBreakdown> formBreakdown(String route, {required DateTime since}) async =>
       breakdowns[route] ?? FormBreakdown(route: route, parts: const [], longest: const []);
+
+  /// How full the server of the Demo is: a small server with a year of work on it. Null stands for a server that does not
+  /// know these figures yet.
+  InstanceCapacity? room = const InstanceCapacity(
+    businesses: 12,
+    limit: SettingDefaults.instanceMaxBusinesses,
+    limitMin: 1,
+    limitMax: 500,
+    takesNew: true,
+    databaseBytes: 412 * 1024 * 1024,
+    people: 684,
+    tables: [
+      (name: 'ledger_entries', bytes: 96 * 1024 * 1024),
+      (name: 'reservations', bytes: 71 * 1024 * 1024),
+      (name: 'events', bytes: 52 * 1024 * 1024),
+      (name: 'invoices', bytes: 33 * 1024 * 1024),
+      (name: 'messages', bytes: 21 * 1024 * 1024),
+      (name: 'invoice_lines', bytes: 14 * 1024 * 1024),
+      (name: 'members', bytes: 6 * 1024 * 1024),
+      (name: 'presence_sessions', bytes: 5 * 1024 * 1024),
+      (name: 'stock_movements', bytes: 3 * 1024 * 1024),
+      (name: 'setting_values', bytes: 640 * 1024),
+    ],
+  );
+
+  @override
+  Future<InstanceCapacity?> capacity() async => room;
+
+  @override
+  Future<InstanceCapacity?> setCapacity({required int limit, required bool takesNew}) async {
+    final before = room;
+    if (before == null) return null;
+    return room = InstanceCapacity(
+      businesses: before.businesses,
+      limit: limit,
+      limitMin: before.limitMin,
+      limitMax: before.limitMax,
+      takesNew: takesNew,
+      databaseBytes: before.databaseBytes,
+      people: before.people,
+      tables: before.tables,
+    );
+  }
 }

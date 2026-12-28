@@ -1,0 +1,19 @@
+{
+  "tillChooseItems": "Artikel wählen",
+  "tillNewItem": "Neuer Artikel",
+  "tillNothingToSell": "Noch nichts zu verkaufen",
+  "tillAskItemManager": "Fragen Sie jemanden, der die Artikel verwaltet.",
+  "tillItemsCanBeSold": "{count, plural, one{1 Artikel kann verkauft werden} other{{count} Artikel können verkauft werden}}",
+  "tillNoItemToSell": "Es kann noch kein Artikel verkauft werden",
+  "tillReadinessRulesMet": "Die Regeln des Landes sind erfüllt.",
+  "tillReadinessItemsNotRead": "Die Artikel konnten nicht gelesen werden. Es ist daher nicht bekannt, ob einer verkauft werden kann.",
+  "chooseItemsIntro": "Ein Artikel mit Haken ist an der Kasse im Verkauf.",
+  "chooseItemsFromPage": "Ein Artikel mit Haken ist an der Kasse im Verkauf. Das Layout der Kasse bleibt, wie es ist: Ein Artikel, der darauf keine Taste hat, auch nicht unter „{page}“, steht unter „Alle Artikel“.",
+  "chooseItemsLayout": "Layout der Kasse öffnen",
+  "chooseItemsNotOnSale": "Nicht im Verkauf",
+  "chooseItemsVariants": "Größen und Farben: Verkauf mit Rechnung",
+  "chooseItemsSearch": "Artikel suchen",
+  "chooseItemsNone": "Noch kein Artikel hat einen Preis. Legen Sie einen neuen Artikel an, oder geben Sie einem Artikel auf seiner Seite einen Preis.",
+  "chooseItemsNoMatch": "Kein Artikel heißt so.",
+  "chooseItemsStale": "Ein Artikel wurde inzwischen geändert, deshalb wurde nichts gespeichert. Die Liste ist wieder aktuell, Ihre Auswahl ist erhalten: Prüfen Sie sie und speichern Sie noch einmal."
+}

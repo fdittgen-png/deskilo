@@ -11497,6 +11497,37 @@ class AppLocalizationsEn extends AppLocalizations {
       'The freight, packing and handling your quotes and orders can carry';
 
   @override
+  String chooseItemsFromPage(String page) {
+    return 'A ticked item is on sale at the till. The till’s layout stays as it is: an item without a key on it, also not under “$page”, is under “All items”.';
+  }
+
+  @override
+  String get chooseItemsIntro => 'A ticked item is on sale at the till.';
+
+  @override
+  String get chooseItemsLayout => 'Open the till’s layout';
+
+  @override
+  String get chooseItemsNoMatch => 'No item has this name.';
+
+  @override
+  String get chooseItemsNone =>
+      'No item has a price yet. Make a new item, or give an item its price on its own page.';
+
+  @override
+  String get chooseItemsNotOnSale => 'Not on sale';
+
+  @override
+  String get chooseItemsSearch => 'Find an item';
+
+  @override
+  String get chooseItemsStale =>
+      'An item was changed in the meantime, so nothing was saved. The list is up to date again and your choices are kept: check them and save again.';
+
+  @override
+  String get chooseItemsVariants => 'Sizes and colours: sold with an invoice';
+
+  @override
   String chromeChipWithHint(String label, String hint) {
     return '$label, $hint';
   }
@@ -27915,6 +27946,35 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get instanceBusinessesClosed =>
+      'The server is closed: nobody can create a business here.';
+
+  @override
+  String get instanceBusinessesFull =>
+      'The server is full: nobody can create a business here.';
+
+  @override
+  String instanceBusinessesOf(int businesses, int limit) {
+    String _temp0 = intl.Intl.pluralLogic(
+      limit,
+      locale: localeName,
+      other: '$limit businesses',
+      one: '$limit business',
+    );
+    return '$businesses of $_temp0';
+  }
+
+  @override
+  String get instanceBusinessesOpen => 'The server takes new businesses.';
+
+  @override
+  String get instanceBusinessesPairs =>
+      'A business and its test copy count as one.';
+
+  @override
+  String get instanceBusinessesTab => 'Businesses';
+
+  @override
   String get instanceCallerHeaderCloudflare => 'Behind Cloudflare';
 
   @override
@@ -27933,6 +27993,35 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get instanceCallerHeaderUnknown =>
       'This server does not state it yet.';
+
+  @override
+  String get instanceCapacityChange => 'Change the limit';
+
+  @override
+  String get instanceCapacityLimit => 'Businesses this server takes';
+
+  @override
+  String get instanceCapacityLimitHelper =>
+      'A number below what is there only stops new businesses. Nothing is deleted.';
+
+  @override
+  String instanceCapacityLimitWrong(int min, int max) {
+    return 'Enter a whole number from $min to $max.';
+  }
+
+  @override
+  String get instanceCapacityNotSaved => 'The change was not saved. Try again.';
+
+  @override
+  String get instanceCapacityOpen => 'Take new businesses';
+
+  @override
+  String get instanceCapacityOpenHint =>
+      'Off: nobody creates a business here. The businesses that are there go on.';
+
+  @override
+  String get instanceCapacityUnknown =>
+      'This server does not say yet how many businesses it holds. Update it first.';
 
   @override
   String get instanceCheckToken => 'Check the token';
@@ -27984,6 +28073,9 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get instanceDatabasePassword =>
       'Database password, chosen for you — copy it somewhere safe; the app never needs it again.';
+
+  @override
+  String get instanceDatabaseSize => 'Size of the database';
 
   @override
   String get instanceDelegateAdd => 'Delegate the role';
@@ -28561,6 +28653,9 @@ class AppLocalizationsEn extends AppLocalizations {
       'Switches for every workspace of this installation. Only the instance operator sees this page; every change needs your second factor and is recorded.';
 
   @override
+  String get instanceLargestTables => 'Largest tables';
+
+  @override
   String get instanceLoopbackHelp =>
       'Claude Code, Cursor, VS Code and other assistants that run on a person\'s own computer. Each person still approves their own connection.';
 
@@ -28632,6 +28727,28 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String instanceNoticeFull(int businesses, int limit) {
+    String _temp0 = intl.Intl.pluralLogic(
+      limit,
+      locale: localeName,
+      other: '$limit businesses',
+      one: '$limit business',
+    );
+    return 'This server is full: $businesses of $_temp0. Nobody can create a business until you change the limit under Diagnostics.';
+  }
+
+  @override
+  String instanceNoticeNearlyFull(int businesses, int limit) {
+    String _temp0 = intl.Intl.pluralLogic(
+      limit,
+      locale: localeName,
+      other: '$limit businesses',
+      one: '$limit business',
+    );
+    return 'This server is nearly full: $businesses of $_temp0. Change the limit under Diagnostics.';
+  }
+
+  @override
   String instanceNoticeOperatorGrant(String name) {
     return 'The operator approved assistant access for $name.';
   }
@@ -28672,6 +28789,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get instanceOwnerTitle => 'Instance owner';
+
+  @override
+  String get instancePeople => 'People with an account';
 
   @override
   String get instanceProbeCheck => 'Check the server';
@@ -28789,6 +28909,21 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get instanceSignInExplain =>
       'Sign-in settings: e-mail confirmation on (a sign-up must click the link in its mail), and the app\'s links allowed for password resets and magic links.';
+
+  @override
+  String instanceSizeGb(String size) {
+    return '$size GB';
+  }
+
+  @override
+  String instanceSizeKb(String size) {
+    return '$size kB';
+  }
+
+  @override
+  String instanceSizeMb(String size) {
+    return '$size MB';
+  }
 
   @override
   String get instanceStepAccount => 'Account';
@@ -51910,6 +52045,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'This place is being paid online. Wait until that payment ends.';
 
   @override
+  String get refusalServerTakesNoBusiness =>
+      'This server takes no new businesses at the moment. Ask its operator, or use another server.';
+
+  @override
   String get refusalServiceCategory =>
       'This service category cannot be used: pick one the business has on offer, or ask the owner to bring it back.';
 
@@ -56889,6 +57028,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'unpaid, overdue, late payment, chase';
 
   @override
+  String get searchWordsSettingInstanceBusinesses =>
+      'server full, capacity, limit, how many, new business, close server, tenants';
+
+  @override
   String get searchWordsSettingLocaleDefaultCurrency => 'euro, pound, dollar';
 
   @override
@@ -60753,6 +60896,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingChoiceCounterSecondPersonAbove => 'Above the limit';
 
   @override
+  String get settingChoiceInstanceClosed => 'Closed';
+
+  @override
+  String get settingChoiceInstanceOpen => 'Open until the server is full';
+
+  @override
   String get settingChoicePurchaseItemCostMethodAverage =>
       'The average of its purchases';
 
@@ -61208,6 +61357,14 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get settingHintIdentityStatusReconcileSeconds =>
       'Seconds between two refreshes of the identity statuses a workspace server holds. Keep it below the status lifetime.';
+
+  @override
+  String get settingHintInstanceMaxBusinesses =>
+      'How many businesses this server takes. The server\'s operator changes it under Diagnostics.';
+
+  @override
+  String get settingHintInstanceNewBusinesses =>
+      'Whether this server takes new businesses. The server\'s operator changes it under Diagnostics.';
 
   @override
   String get settingHintKpiCapacityRangeDays =>
@@ -62020,6 +62177,13 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get settingLabelIdentityStatusReconcileSeconds =>
       'Identity status refresh';
+
+  @override
+  String get settingLabelInstanceMaxBusinesses => 'Businesses on this server';
+
+  @override
+  String get settingLabelInstanceNewBusinesses =>
+      'New businesses on this server';
 
   @override
   String get settingLabelKpiCapacityRangeDays => 'Capacity figure range';
@@ -74339,6 +74503,12 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get tillAllItems => 'All items';
+
+  @override
+  String get tillAskItemManager => 'Ask somebody who manages the items.';
+
+  @override
   String tillAskedGives(String weight) {
     return 'Weight: $weight';
   }
@@ -74475,6 +74645,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String tillChangeDue(String amount) {
     return 'Change due: $amount';
   }
+
+  @override
+  String get tillChooseItems => 'Choose items';
 
   @override
   String tillCommissioningBasis(String basis) {
@@ -75314,6 +75487,17 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tillGapUnknown => 'not accepted';
 
   @override
+  String tillItemsCanBeSold(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count items can be sold',
+      one: '1 item can be sold',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String tillJournalArchiveBroken(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -75457,8 +75641,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get tillKeysEmpty =>
-      'There is nothing to sell yet. Add items in the stock first.';
+  String get tillKeyVariants => 'Sizes and colours are sold with an invoice';
 
   @override
   String get tillKeysTitle => 'Quick keys';
@@ -75613,10 +75796,6 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get tillLayoutNewPublished =>
       'A new layout is published for this till.';
-
-  @override
-  String get tillLayoutNoItemKey =>
-      'No key of this till\'s layout sells an item. Add item keys to the layout (Till, then Layout), or add items in the stock.';
 
   @override
   String get tillLayoutNoRoom =>
@@ -75803,7 +75982,13 @@ class AppLocalizationsEn extends AppLocalizations {
       'A sale to a customer or with a note is not made offline: it is made once the connection is back. The basket is kept.';
 
   @override
+  String get tillNewItem => 'New item';
+
+  @override
   String get tillNextCustomer => 'Next customer';
+
+  @override
+  String get tillNoItemToSell => 'No item can be sold yet';
 
   @override
   String get tillNotCommissioned => 'This till is not commissioned here yet.';
@@ -75839,6 +76024,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get tillNothingToReprint => 'No sale to print again yet.';
+
+  @override
+  String get tillNothingToSell => 'Nothing to sell yet';
 
   @override
   String get tillOfflineBanner =>
@@ -76041,6 +76229,16 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String tillPageNoItem(String page) {
+    return 'No item in $page yet';
+  }
+
+  @override
+  String tillPageOtherSize(String page) {
+    return '$page has no item at this screen size';
+  }
+
+  @override
   String get tillPayCash => 'Take cash';
 
   @override
@@ -76231,6 +76429,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tillReadinessEvidenceTitle => 'Legal basis and proof';
 
   @override
+  String get tillReadinessItemsNotRead =>
+      'The items could not be read, so it is not known whether one can be sold.';
+
+  @override
   String get tillReadinessNotCertified =>
       'Technical conditions of an unalterable till journal (France): the records are chained, signed and closed by period. Not certified: no certificate (NF 525 or equivalent) exists for this software.';
 
@@ -76240,6 +76442,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get tillReadinessOpen => 'Counter readiness and settings';
+
+  @override
+  String get tillReadinessRulesMet => 'The rules of the country are met.';
 
   @override
   String get tillReadinessSells => 'Ready: the till may sell.';

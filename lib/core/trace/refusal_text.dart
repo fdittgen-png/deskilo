@@ -79,6 +79,10 @@ enum KnownRefusal {
   /// #5287 (1218) -- DKR04: a new workspace in a currency already withdrawn on its own day; nothing was created.
   currencyWithdrawn,
 
+  /// DKR05: the server takes no new business, because it holds as many as it takes or its operator closed it; the details say
+  /// which. Nothing was created.
+  serverTakesNoBusiness,
+
   /// #3636 — DKO12: the calendar was asked for more days than it shows at once.
   calendarRange,
 
@@ -185,13 +189,14 @@ const Map<String, KnownRefusal> _codedRefusals = {
   DkCode.dkg30: KnownRefusal.changedMeanwhile,
   // #4674 (1087) — what was read changed since (0241's conflict, raised now by the billing rules too).
   DkCode.dk409: KnownRefusal.changedMeanwhile,
-  // #3704 -- DKS02: a setup choice the server does not know (a preset or level of another catalogue): only the
-  // assistant's setup levels raise it today; an app that met it reads that the choices changed meanwhile
+  // #3704 -- DKS02: a setup choice the server does not know (a preset or level of another catalogue): the
+  // assistant's setup levels and the number of businesses of a server raise it; an app that met it reads that the choices changed meanwhile
   DkCode.dks02: KnownRefusal.changedMeanwhile,
   DkCode.dkd01: KnownRefusal.alreadyDecided,
   DkCode.dkr01: KnownRefusal.personalHomeHostsNoWorkspace,
   // #5287 -- a new workspace in a withdrawn currency (1218).
   DkCode.dkr04: KnownRefusal.currencyWithdrawn,
+  DkCode.dkr05: KnownRefusal.serverTakesNoBusiness,
   // #3636 — the calendar's range (DKO12), and a member of another business (DKO13): this person may not read it.
   DkCode.dko12: KnownRefusal.calendarRange,
   DkCode.dko13: KnownRefusal.permission,
@@ -302,14 +307,14 @@ String? knownRefusalText(AppLocalizations l10n, Object error, {bool filming = fa
       KnownRefusal.retentionKept =>
         l10n.retentionResetRefused(l10n.retentionKeptReview),
       KnownRefusal.privacySelfServiceOff => l10n.privacySelfServiceOff,
-      KnownRefusal.personalHomeHostsNoWorkspace =>
-        l10n.refusalPersonalHomeHostsNoWorkspace,
-      KnownRefusal.currencyWithdrawn => l10n.refusalCurrencyWithdrawn,
       KnownRefusal.creditNoteNothingToRefund => l10n.refusalNothingToRefund,
       KnownRefusal.creditAwaitsApproval => l10n.refusalCreditAwaitsApproval,
       KnownRefusal.einvoiceAccountTaken => l10n.refusalEinvoiceAccountTaken,
       final KnownRefusal other =>
-        _detailedRefusalText(l10n, other, error) ?? _depositRefusalText(l10n, other) ?? _counterRefusalText(l10n, other),
+        _detailedRefusalText(l10n, other, error) ??
+            _newBusinessRefusalText(l10n, other) ??
+            _depositRefusalText(l10n, other) ??
+            _counterRefusalText(l10n, other),
       null => null,
     };
 
@@ -322,6 +327,14 @@ String? _detailedRefusalText(AppLocalizations l10n, KnownRefusal refusal, Object
         final number? => l10n.refusalCreditAlreadyUsed(number),
         null => null,
       },
+      _ => null,
+    };
+
+/// Why a business is not created, or null for any other refusal.
+String? _newBusinessRefusalText(AppLocalizations l10n, KnownRefusal refusal) => switch (refusal) {
+      KnownRefusal.personalHomeHostsNoWorkspace => l10n.refusalPersonalHomeHostsNoWorkspace,
+      KnownRefusal.currencyWithdrawn => l10n.refusalCurrencyWithdrawn,
+      KnownRefusal.serverTakesNoBusiness => l10n.refusalServerTakesNoBusiness,
       _ => null,
     };
 

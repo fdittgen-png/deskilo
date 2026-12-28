@@ -11,6 +11,7 @@ import '../../../l10n/app_localizations.dart';
 import 'calendar_setting_words.dart';
 import 'file_limit_setting_words.dart';
 import 'quote_setting_words.dart';
+import 'server_room_setting_words.dart';
 import 'take_on_setting_words.dart';
 import 'till_second_person_setting_words.dart';
 
@@ -166,7 +167,7 @@ String _regionSettingLabel(AppLocalizations l10n, String key) => switch (key) {
       'locale.default_country' => l10n.settingLabelLocaleDefaultCountry,
       'locale.default_locale' => l10n.settingLabelLocaleDefaultLocale,
       'locale.default_week_start' => l10n.settingLabelLocaleDefaultWeekStart,
-      _ => _paymentSettingLabel(l10n, key),
+      _ => serverRoomSettingLabel(l10n, key, _paymentSettingLabel),
     };
 
 /// #3098, #3099 -- how often the app re-reads: after an absence, and the
@@ -340,7 +341,7 @@ String? _regionSettingHint(AppLocalizations l10n, String key) => switch (key) {
       'locale.default_country' => l10n.settingHintLocaleDefaultCountry,
       'locale.default_locale' => l10n.settingHintLocaleDefaultLocale,
       'locale.default_week_start' => l10n.settingHintLocaleDefaultWeekStart,
-      _ => _paymentSettingHint(l10n, key),
+      _ => serverRoomSettingHint(l10n, key, _paymentSettingHint),
     };
 
 /// #4365 -- the shop's settings.
@@ -456,11 +457,9 @@ String? settingRangeLabel(AppLocalizations l10n, SettingDefinition d) {
   return null;
 }
 
-/// #4217 — the window to send a checkout again, per provider; #4325 — how long
-/// a prepared e-invoice may wait for its dispatch before the owner is told;
-/// #3732 — how long an older app stays accepted (the installation's own) and
-/// the channels it promises its apps on;
-/// #4416 — the error reports apps send to the installation.
+/// The window to send a checkout again, per provider; how long a prepared e-invoice may wait for its dispatch before the
+/// owner is told; how long an older app stays accepted and the channels the installation promises its apps on; the error
+/// reports apps send to the installation.
 String _paymentSettingLabel(AppLocalizations l10n, String key) => switch (key) {
       'payments.resend_window_mollie_minutes' => l10n.settingLabelPaymentsResendWindowMollieMinutes,
       'payments.resend_window_paypal_minutes' => l10n.settingLabelPaymentsResendWindowPaypalMinutes,

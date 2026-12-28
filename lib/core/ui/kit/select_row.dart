@@ -7,13 +7,14 @@ import 'package:flutter/material.dart';
 import '../adaptive/task_surface.dart';
 import 'kit_metrics.dart';
 
+/// A line of a list that is chosen from: its tick, its name with what is said under it, and its amount.
 class SelectRow extends StatelessWidget {
   const SelectRow({
     super.key,
     required this.selected,
     required this.onChanged,
     required this.title,
-    required this.caption,
+    this.caption,
     required this.amount,
     this.enabled = true,
   });
@@ -21,7 +22,9 @@ class SelectRow extends StatelessWidget {
   final bool selected;
   final ValueChanged<bool> onChanged;
   final String title;
-  final Widget caption;
+
+  /// What is said under the name; without it the name stands in the middle of the line.
+  final Widget? caption;
   final String amount;
 
   /// A line that cannot be ticked (it needs a fix): dimmed, and its
@@ -70,12 +73,13 @@ class SelectRow extends StatelessWidget {
                               : theme.colorScheme.onSurfaceVariant,
                         ),
                       ),
-                      DefaultTextStyle.merge(
-                        style: theme.textTheme.bodySmall?.copyWith(
-                          color: theme.colorScheme.onSurfaceVariant,
+                      if (caption case final said?)
+                        DefaultTextStyle.merge(
+                          style: theme.textTheme.bodySmall?.copyWith(
+                            color: theme.colorScheme.onSurfaceVariant,
+                          ),
+                          child: said,
                         ),
-                        child: caption,
-                      ),
                     ],
                   ),
                 ),

@@ -120,6 +120,7 @@ void main() {
         tester,
         Scaffold(
         body: TillKeys(
+          nothing: const SizedBox.shrink(),
           items: const AsyncValue.data([
             TillKey(
               id: 'a',
