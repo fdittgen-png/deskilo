@@ -290,6 +290,17 @@ void main() {
       expect((mine.visibility, mine.templateVersion), (TemplateVisibility.shared, 2));
     });
 
+    testWidgets('never reaches more people than the form showed', (tester) async {
+      final space = (await _library(tester)).workspace;
+      await open(tester);
+      await _tap(tester, save);
+      await open(tester);
+      final id = space.templates.singleWhere((t) => t.key == 'our_loft').id;
+      await space.setWorkspaceTemplateVisibility(id, TemplateVisibility.public);
+      await _tap(tester, save);
+      expect(space.templates.singleWhere((t) => t.id == id).visibility, TemplateVisibility.private);
+    });
+
     testWidgets('leaves it closed where another owner closed it meanwhile', (tester) async {
       final space = (await _library(tester)).workspace;
       await open(tester);

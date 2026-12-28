@@ -14,6 +14,7 @@ import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/kit/kit_metrics.dart';
 import '../../../../core/ui/loading_view.dart';
 import '../../../../l10n/app_localizations.dart';
+import '../../application/give_template_reach.dart';
 import '../../application/publish_template.dart';
 import '../../domain/configuration_field.dart';
 import '../../domain/invitation_message.dart';
@@ -87,11 +88,11 @@ class _SaveTemplateSheetState extends ConsumerState<_SaveTemplateSheet> {
   List<WorkspaceTemplate>? get _templates => ref.read(workspaceTemplatesProvider).value;
 
   /// The own configuration of this name, which the save turns into its next version; null for a new one.
-  WorkspaceTemplate? get _before => _beforeIn(_templates ?? const []);
+  WorkspaceTemplate? get _before => _named(_name.text.trim(), _templates ?? const []);
 
-  /// The one among [templates].
-  WorkspaceTemplate? _beforeIn(List<WorkspaceTemplate> templates) {
-    final key = templateKeyFrom(_name.text.trim());
+  /// The own one among [templates] that a save as [name] replaces.
+  WorkspaceTemplate? _named(String name, List<WorkspaceTemplate> templates) {
+    final key = templateKeyFrom(name);
     return templates.where((t) => t.ownedBy(widget.workspaceId) && t.key == key).firstOrNull;
   }
 
@@ -114,6 +115,12 @@ class _SaveTemplateSheetState extends ConsumerState<_SaveTemplateSheet> {
   Future<void> _publish(TemplatePublication publication) async {
     final all = publication.groups.toSet();
     final chosen = _groups ?? all;
+    // as the form stood when it was saved, whatever is typed while the save runs
+    final (name, description, shown) = (_name.text.trim(), _description.text.trim(), _visibility);
+    final tags = [
+      for (final t in _tags.text.split(','))
+        if (t.trim().isNotEmpty) t.trim().toLowerCase(),
+    ];
     final withTexts = _invitationTexts && chosen.contains(TemplateGroup.wording);
     setState(() {
       _wordingRefused = false;
@@ -127,13 +134,10 @@ class _SaveTemplateSheetState extends ConsumerState<_SaveTemplateSheet> {
       action: () async => publishTemplate(
         ref,
         widget.workspaceId,
-        name: _name.text.trim(),
-        description: _description.text.trim(),
-        visibility: await _visibilityNow(),
-        tags: [
-          for (final t in _tags.text.split(','))
-            if (t.trim().isNotEmpty) t.trim().toLowerCase(),
-        ],
+        name: name,
+        description: description,
+        visibility: await _visibilityNow(name, shown),
+        tags: tags,
         groups: chosen.containsAll(all)
             ? null
             : ([for (final g in chosen) g.wire]..sort()),
@@ -157,12 +161,12 @@ class _SaveTemplateSheetState extends ConsumerState<_SaveTemplateSheet> {
     if (ok && mounted) Navigator.of(context).pop(true);
   }
 
-  /// Who may see it as the save writes it: the choice made here, else what the configuration has at this moment. Read
-  /// again for that, because another owner may have closed it since the list was read.
-  Future<TemplateVisibility> _visibilityNow() async {
+  /// Who may see [name] as the save writes it: the choice made here, else what the form showed. Read again for that,
+  /// because another owner may have closed it meanwhile; it never reaches more people than [shown].
+  Future<TemplateVisibility> _visibilityNow(String name, TemplateVisibility shown) async {
     if (_chosenVisibility case final chosen?) return chosen;
     final now = await ref.refresh(workspaceTemplatesProvider.future);
-    return _beforeIn(now)?.visibility ?? TemplateVisibility.private;
+    return narrowerReach(shown, _named(name, now)?.visibility ?? TemplateVisibility.private);
   }
 
   /// Why the last save was refused, above what is to be changed.

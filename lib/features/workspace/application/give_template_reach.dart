@@ -16,6 +16,9 @@ int _reachOf(TemplateVisibility v) => switch (v) {
   _ => 3,
 };
 
+/// The one of [a] and [b] that fewer people read.
+TemplateVisibility narrowerReach(TemplateVisibility a, TemplateVisibility b) => _reachOf(a) <= _reachOf(b) ? a : b;
+
 /// Says who may read a saved configuration: the menu of the library and the sheet that shares one both go through here.
 class GiveTemplateReach {
   const GiveTemplateReach(this._templates);
