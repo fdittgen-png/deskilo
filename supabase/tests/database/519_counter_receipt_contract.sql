@@ -60,9 +60,9 @@ insert into public.members (id, workspace_id, user_id, is_owner, is_admin, statu
 
 -- ── the registry ──
 -- #4970 (1171): settle_invoice adds a row per country and case
-select is((select count(*)::int from public.counter_country_operations), 40, 'the registry has 10 rows for each of the four countries');
-select is((select string_agg(country_code, ',' order by country_code) from (select distinct country_code from public.counter_country_operations where outcome = 'supported') s), 'DE,ES,FR',
-  'only FR, DE and ES have a supported operation: Italy has none');
+select is((select count(*)::int from public.counter_country_operations), 50, 'the registry has 10 rows for each of the five countries');
+select is((select string_agg(country_code, ',' order by country_code) from (select distinct country_code from public.counter_country_operations where outcome = 'supported') s), 'DE,ES,FR,GB',
+  'Germany, Spain, France and the United Kingdom have a supported operation: Italy has none');
 select is((select string_agg(country_code || ':' || operation || ':' || adapter, ',' order by operation, country_code) from public.counter_country_operations where outcome = 'supported' and regime <> 'none'),
   'DE:correct_receipt:fiskaly_sign_de_v2,FR:correct_receipt:isca_fr_v1,DE:issue_receipt:fiskaly_sign_de_v2,FR:issue_receipt:isca_fr_v1,DE:reconcile_tender:fiskaly_sign_de_v2,FR:reconcile_tender:isca_fr_v1,DE:settle_invoice:fiskaly_sign_de_v2,FR:settle_invoice:isca_fr_v1,DE:sign_fiscal:fiskaly_sign_de_v2',
   'under a declared fiscal register only an adapter that signs or chains serves: Germany''s cloud TSE (1067; its corrections 1070) and France''s journal (#4371), nothing else');
