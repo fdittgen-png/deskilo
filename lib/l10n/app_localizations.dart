@@ -38784,7 +38784,7 @@ abstract class AppLocalizations {
   /// **'{date}: {count, plural, one{1 line} other{{count} lines}}'**
   String goodsDeliveryRow(String date, int count);
 
-  /// After what is left to deliver of a line: how much of it came back from the customer and is sent again.
+  /// After what is left to deliver of a line: how much of it came back from the customer and is sent again. {quantity} arrives formatted.
   ///
   /// In en, this message translates to:
   /// **'{quantity} came back and are sent again'**

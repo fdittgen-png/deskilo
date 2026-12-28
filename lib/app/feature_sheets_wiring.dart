@@ -4,7 +4,7 @@
 // composed here where every feature is visible: money, profile and the
 // workspace's messenger open them without importing the calendar, money
 // or members feature.
-import 'package:flutter/widgets.dart' show BuildContext;
+import 'package:flutter/widgets.dart' show BuildContext, visibleForTesting;
 import 'package:flutter_riverpod/flutter_riverpod.dart' show Ref, WidgetRef;
 import 'package:flutter_riverpod/misc.dart' show Override;
 
@@ -411,4 +411,5 @@ final Override clientRecordsFromApp = clientRecordRepositoryProvider.overrideWit
 );
 
 /// Taking goods of a delivery back, done by the stock; named, so that a test of the money alone can put its own in its place.
+@visibleForTesting
 final goodsBackFromStock = goodsBackSeamProvider.overrideWithValue(const StockGoodsBackSeam());

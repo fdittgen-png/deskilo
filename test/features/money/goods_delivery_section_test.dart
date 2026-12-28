@@ -120,6 +120,13 @@ Future<void> _frames(WidgetTester tester) async {
   }
 }
 
+/// Lets the reads answer and the page follow.
+Future<void> _settled(WidgetTester tester) async {
+  for (var i = 0; i < 4; i++) {
+    await tester.pump(const Duration(milliseconds: 100));
+  }
+}
+
 /// The stock's side in a test: says whether it is offered, and what comes back is open again.
 class _FakeBack implements GoodsBackSeam {
   _FakeBack(this.port, {this.on = true});
@@ -145,13 +152,13 @@ void main() {
         ..made.add(GoodsDelivery(id: 'd1', deliveredAt: DateTime(2026, 12, 3), lines: {'l1': q('5'), 'l2': q('2')}, movements: const ['mv-1']));
       final back = _FakeBack(port, on: on);
       await _pump(tester, port, const Size(390, 844), back: back);
-      await tester.pumpAndSettle();
+      await _settled(tester);
       expect(find.byKey(const ValueKey('goods-deliver')), findsNothing, reason: 'all of it was delivered');
       final way = find.byKey(const ValueKey('goods-delivery-back-d1'));
       expect(way, on ? findsOneWidget : findsNothing);
       if (!on) return;
       await tester.tap(way);
-      await tester.pumpAndSettle();
+      await _settled(tester);
       expect(back.asked, [['mv-1']]);
       expect(find.textContaining(_en.goodsLineLeft('3', '5')), findsOneWidget);
       expect(find.textContaining(_en.goodsLineAgain('3')), findsOneWidget);

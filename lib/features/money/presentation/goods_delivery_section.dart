@@ -4,6 +4,8 @@
 // left of it, the deliveries made so far, and Deliver, which opens the sheet (goods_delivery_sheet.dart).
 // What is left is the domain's rule (goods_delivery.dart); whether a line of an order may leave in parts is the server's
 // word (order_delivery.dart).
+import 'dart:async' show unawaited;
+
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show ExactQuantity;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -13,6 +15,7 @@ import '../../../core/help/help_dot.dart';
 import '../../../core/i18n/app_format.dart';
 import '../../../core/i18n/format_controller.dart';
 import '../../../core/l10n/context_l10n.dart';
+import '../../../core/realtime/saved_to.dart';
 import '../../../core/state/settled_value.dart';
 import '../../../core/trace/refusal_text.dart';
 import '../../../core/ui/async_read_body.dart' show ReadFailureBanner;
@@ -263,11 +266,8 @@ class GoodsDeliverySection extends ConsumerWidget {
 
   /// Takes goods of [made] back; what is open is read again once some came back.
   Future<void> _takeBack(BuildContext context, WidgetRef ref, GoodsBackSeam seam, GoodsDelivery made) async {
-    final key = (workspaceId: workspaceId, source: source, sourceId: sourceId);
     if (!await seam.takeBack(context, ref, workspaceId: workspaceId, movementIds: made.movements) || !context.mounted) return;
-    ref
-      ..invalidate(goodsDeliveriesProvider(key))
-      ..invalidate(goodsDeliveryFactsProvider(key));
+    unawaited(savedTo(ref, const ['goods_deliveries', 'stock_movements']));
   }
 
   /// Opens the sheet that says who carries [made] and its code.

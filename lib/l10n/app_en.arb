@@ -33803,7 +33803,7 @@
   },
   "goodsLineAgain": "{quantity} came back and are sent again",
   "@goodsLineAgain": {
-    "description": "After what is left to deliver of a line: how much of it came back from the customer and is sent again.",
+    "description": "After what is left to deliver of a line: how much of it came back from the customer and is sent again. {quantity} arrives formatted.",
     "placeholders": {
       "quantity": {
         "type": "String"

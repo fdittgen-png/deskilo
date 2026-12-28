@@ -217,6 +217,22 @@ void main() {
         expect(w.ledger.balance('demo-item-mugs', 'demo-place-shelf').text, '10');
       });
 
+      testWidgets('a return whose goods are sent again is corrected no more once the order is cancelled', (tester) async {
+        final w = _World();
+        w.reversals.mayGoAgain = (_) => true;
+        final back = await w.reversals.makeReturn('ws-1', 'ret-1', StockReturnKind.customer, const [
+          (lineId: 'line-1', sourceMovementId: 'demo-stock-movement-9', quantity: '1', locationId: 'demo-place-shelf', note: '', again: true),
+        ], 'req-1');
+        w.reversals.mayGoAgain = (_) => false;
+        await _open(tester, w, size, movement: back.movementIds.single);
+        await _tapOpen(tester);
+        expect(find.text(_en.stockReversalAgainQuestion), findsNothing, reason: 'a correction is not asked');
+        await tester.tap(find.byKey(const ValueKey('stock-reversal-submit')));
+        await _settle(tester);
+        expect(find.text(_en.stockReversalAgainNotCorrected), findsOneWidget);
+        expect(w.ledger.balance('demo-item-mugs', 'demo-place-shelf').text, '11', reason: 'nothing moved');
+      });
+
       testWidgets('goods whose order takes nothing more are not asked about', (tester) async {
         await _open(tester, _World(), size, movement: 'demo-stock-movement-9');
         await _tapOpen(tester);

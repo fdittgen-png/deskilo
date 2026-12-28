@@ -12,10 +12,7 @@
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show ExactQuantity;
 import 'package:flutter/material.dart';
 
-import '../../../core/codes/dk_code.dart';
-import '../../../core/data/server_error.dart';
 import '../../../core/help/help_anchors_money.dart';
-import '../../../core/help/help_dot.dart';
 import '../../../core/i18n/app_format.dart';
 import '../../../core/i18n/format_controller.dart';
 import '../../../core/ids/request_id.dart';
@@ -23,7 +20,9 @@ import '../../../core/l10n/context_l10n.dart';
 import '../../../core/trace/guarded.dart';
 import '../../../core/ui/form_choice_controls.dart';
 import '../../../core/ui/form_kit.dart';
+import '../../../core/ui/help_row.dart';
 import '../../../l10n/app_localizations.dart';
+import '../application/goods_again_refusal.dart';
 import '../domain/stock_config.dart';
 import '../domain/stock_page.dart';
 import '../domain/stock_reversals.dart';
@@ -96,6 +95,9 @@ class _ReversalDraft {
   String get locale => format.locale;
   final FormControllers fields;
 
+  /// The quantity as it is typed.
+  TextEditingController get _typed => fields['quantity'];
+
   /// One identity of each per form: the return, its line and the request, so a
   /// retry of the same submit answers once.
   final String returnId = newRequestId();
@@ -154,19 +156,24 @@ class _ReversalDraft {
   }
 
   /// The words for a refusal that concerns sending the goods again; null for any other.
-  String? _againRefusal(AppLocalizations l10n, Object error) => switch (serverErrorCode(error)) {
-    DkCode.dkq16 when kind == StockReturnKind.correction => l10n.stockReversalAgainNotCorrected,
-    DkCode.dkq16 => l10n.stockReversalAgainClosed,
-    DkCode.dkj04 => l10n.stockReversalAgainWhole,
-    DkCode.dkg18 when again ?? false => l10n.stockReversalAgainNoDelivery,
-    _ => null,
+  String? _againRefusal(AppLocalizations l10n, Object error) => switch (GoodsAgainRefusal.of(error)) {
+    GoodsAgainRefusal.closed when kind == StockReturnKind.correction => l10n.stockReversalAgainNotCorrected,
+    GoodsAgainRefusal.closed => l10n.stockReversalAgainClosed,
+    GoodsAgainRefusal.whole => l10n.stockReversalAgainWhole,
+    GoodsAgainRefusal.noDelivery when again ?? false => l10n.stockReversalAgainNoDelivery,
+    GoodsAgainRefusal.noDelivery || null => null,
   };
 
   /// The question whether the goods are sent again, with its two answers and what each means for the order.
   List<Widget> _askAgain(BuildContext context, VoidCallback refresh) {
     final l10n = context.l10n;
     return [
-      HelpDotTitle(l10n.stockReversalAgainQuestion, l10n.stockReversalAgainQuestion, anchor: MoneyHelpAnchor.moneyStockReversals),
+      HelpRow(
+        title: l10n.stockReversalAgainQuestion,
+        topic: l10n.stockReversalAgainQuestion,
+        anchor: MoneyHelpAnchor.moneyStockReversals,
+        contentPadding: EdgeInsets.zero,
+      ),
       AppRadioRows<bool?>(
         key: const ValueKey('stock-reversal-again'),
         selected: again,
@@ -191,7 +198,7 @@ class _ReversalDraft {
       ),
       // the quantity is typed above: what it means for the answer follows it
       ListenableBuilder(
-        listenable: fields['quantity'],
+        listenable: _typed,
         builder: (context, _) => partOfWhole
             ? Text(l10n.stockReversalAgainWhole, key: const ValueKey('stock-reversal-again-whole'))
             : const SizedBox.shrink(),
@@ -235,7 +242,7 @@ class _ReversalDraft {
       ],
       StockQuantityField(
         key: const ValueKey('stock-reversal-quantity'),
-        controller: fields['quantity'],
+        controller: _typed,
         fieldKey: 'quantity',
         label: l10n.stockMoveQuantity(source.unit),
       ),
