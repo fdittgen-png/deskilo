@@ -35,7 +35,7 @@ const _delivery = 'demo-stock-movement-3';
 
 /// The Demo's returns, where the order names the pieces of every line.
 class _NamedPieces extends DemoStockReversals {
-  _NamedPieces(super.ledger);
+  _NamedPieces(super._ledger);
 
   @override
   Future<Map<String, StockReversible>> reversible(String workspaceId, List<String> movementIds) async => {
