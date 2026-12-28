@@ -16,6 +16,7 @@ import 'package:deskilo/features/money/domain/customer_order.dart';
 import 'package:deskilo/features/money/domain/customer_quote.dart';
 import 'package:deskilo/features/money/domain/vies_check.dart';
 import 'package:deskilo/features/money/presentation/screens/customer_order_screen.dart';
+import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -112,6 +113,10 @@ void main() {
     expect(invoice.lines.single.vatCategory, 'K');
     expect(invoice.lines.single.vatPercent, 0);
     expect(invoice.totalCents, 1900);
+    // the invoice keeps why, for its print and for what is reported of it
+    expect(invoice.lines.single.goodsFreeOfVat?.to, 'DE');
+    expect(invoice.unionDelivery?.on, DateUtils.dateOnly(day));
+    expect(invoice.lines.single.goodsFreeOfVat?.day, DateUtils.dateOnly(day));
   });
 
   testWidgets('the sheet that makes the invoice asks for the check of the day, though the order was confirmed with an older one', (tester) async {

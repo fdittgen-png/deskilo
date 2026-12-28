@@ -5,6 +5,7 @@
 // goodsAbroadAnswer; this unit reads its facts and keeps who said that the home VAT is right.
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart' show VatTreatment, euCountryCode, uncl5305UnionGoods;
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show isoDay;
+import 'package:deskilo_tax_reference/deskilo_tax_reference.dart' show IssuingGateValue, TaxDomain, TaxReferenceQueries;
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
 import '../../../../codes/dk_code.dart';
@@ -130,6 +131,56 @@ class DemoGoodsAbroad implements GoodsAbroadRepository {
     if (address?.addressId case final id?) return customers!().addresses.postalCodeOf(workspaceId, id);
     if (to != customer) return copied;
     return customers!().of(workspaceId).where((p) => p.subjectId == subjectId).firstOrNull?.draft.postalCode ?? copied;
+  }
+
+  /// The [frozen] invoice line made from [line], one of the typed [all], with why its goods have no VAT by the [answer]: the twin
+  /// of goods_free_mark. A sale inside the Union counts on the day of its invoice, at the latest on the last day the goods
+  /// delivered on [delivered] leave for it.
+  Map<String, Object?> marked(
+    Map<String, Object?> frozen,
+    StandaloneLine line,
+    List<StandaloneLine> all,
+    Map<String, Object?>? answer,
+    DateTime delivered,
+  ) {
+    final kind = switch (categoryOf(answer, line, all, '')) {
+      uncl5305UnionGoods => 'union',
+      'G' => 'export',
+      _ => null,
+    };
+    if (answer == null || kind == null) return frozen;
+    final ways = (answer['lines']! as List<Object?>).cast<Map<String, Object?>>();
+    final way = ways.where((l) => l['line_id'] == line.lineId).firstOrNull ?? ways.first;
+    final taxes = demoTaxReference();
+    final nextMonth = taxes
+        .ownRows(TaxDomain.issuingGate, '${answer['seller_country']}', asOf: isoDay(delivered))
+        .any((r) => r.key == 'goods_union_next_month' && switch (r.value) {
+          final IssuingGateValue gate => gate.supported,
+          _ => false,
+        });
+    // day 0 of a month is the last one of the month before
+    final last = nextMonth
+        ? DateTime.utc(delivered.year, delivered.month + 2, 0)
+        : DateTime.utc(delivered.year, delivered.month + 1, 15);
+    final now = _clock(), today = DateTime.utc(now.year, now.month, now.day);
+    final commercial = (frozen['commercial']! as Map).cast<String, Object?>();
+    return {
+      ...frozen,
+      'commercial': {
+        ...commercial,
+        'tax_facts': {
+          ...(commercial['tax_facts']! as Map).cast<String, Object?>(),
+          'free_of_vat': {
+            'kind': kind,
+            'from': answer['from_country'],
+            'to': way['to'],
+            'sender': (answer['sale'] as Map?)?['sender'],
+            'delivered_on': isoDay(delivered),
+            if (kind == 'union') 'day': isoDay(today.isBefore(last) ? today : last),
+          },
+        },
+      },
+    };
   }
 
   /// How many days a check of a number counts for a quote or an order: the server's setting as every business starts with it.

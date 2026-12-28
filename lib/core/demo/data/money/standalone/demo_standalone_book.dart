@@ -151,7 +151,9 @@ class DemoStandaloneBook {
         vat: (category: category, place: judged.vat.place),
       );
       missing.addAll(built.missing);
-      if (built.line case final line?) lines.add(demoWithCharge(line, l, rental.lines));
+      if (built.line case final line?) {
+        lines.add(demoWithCharge(abroad.marked(line, l, rental.lines, sent, d.serviceDate), l, rental.lines));
+      }
     }
     final sold = missing.isEmpty && !goodsOnDelivery()
         ? demoSoldLines(d.lines, goods)
