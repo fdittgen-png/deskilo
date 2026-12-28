@@ -227,6 +227,10 @@ bool isTemplateRefusal(Object error) {
 /// currency in the form they filled.
 bool isCurrencyWithdrawnRefusal(Object error) => knownRefusalOf(error) == KnownRefusal.currencyWithdrawn;
 
+/// Whether [error] is the server taking no new business (DKR05): it filled up, or was closed, since the first step asked.
+/// Nothing was made.
+bool isServerFullRefusal(Object error) => knownRefusalOf(error) == KnownRefusal.serverTakesNoBusiness;
+
 /// The device's copy of the one pending creation.
 abstract class CreationDraftStore {
   Future<String?> read();

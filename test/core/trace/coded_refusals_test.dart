@@ -37,6 +37,7 @@ void main() {
     );
     // #5287 -- a new workspace in a withdrawn currency (1218).
     expect(knownRefusalOf(_refused(DkCode.dkr04)), KnownRefusal.currencyWithdrawn);
+    expect(knownRefusalOf(_refused(DkCode.dkr05)), KnownRefusal.serverTakesNoBusiness);
     // A payout of a credit note on which nothing is to be paid back.
     expect(knownRefusalOf(_refused(DkCode.dki11)), KnownRefusal.creditNoteNothingToRefund);
     // An e-invoicing account another business is connected with.

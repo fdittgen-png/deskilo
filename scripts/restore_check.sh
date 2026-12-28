@@ -14,14 +14,15 @@
 #   * `reconcile_workspace` is clean for BOTH workspaces in the copy —
 #     invoice, ledger and match still agree after the round trip;
 #   * the stock of the copy is the sum of its movements;
-#   * the two workspaces are still two, and each still owns its own
-#     rows (a restore that merged tenants passes a row count and fails
-#     this).
+#   * the two workspaces are still two, and no record of one belongs to a
+#     record of the other (a restore that merged tenants passes a row
+#     count and fails this).
 #
 # And then, because a check that has only ever passed is indistinguishable
 # from a check that does not look (#1338): the copy is deliberately
 # damaged — one row deleted, one match broken, one stock movement
-# changed — and EACH has to be caught. The drill fails if its own
+# changed, one reservation given a seat of the other workspace — and
+# EACH has to be caught. The drill fails if its own
 # failure cannot be provoked.
 #
 # It ends with how long the dump, the load and the checks took and the
@@ -112,6 +113,11 @@ stock_drift() {
       group by 1, 2, 3, 4, 5 having sum(quantity) <> 0) drift"
 }
 
+# Whether every record of the copy belongs to a record of its own business; exit 1 names the links that do not.
+links() {
+  python3 -B "$(dirname "$0")/links_of_a_business.py" --psql "docker exec -i $C psql -U postgres -d $COPY_DB"
+}
+
 BEFORE="$(counts src)" || fail "could not count the source"
 echo "source:$BEFORE"
 # Equal counts of nothing are equal too: a listed table without a row would pass without being restored.
@@ -166,11 +172,7 @@ reconcile || fail "the copy does not reconcile"
 
 TENANTS="$(copy -At -c "select count(*) from public.workspaces where name like 'Restore %'")"
 [ "$TENANTS" = "2" ] || fail "expected the two seeded workspaces in the copy, found $TENANTS"
-CROSSED="$(copy -At -c "
-  select count(*) from public.reservations r
-    join public.members m on m.id = r.member_id
-   where m.workspace_id <> r.workspace_id")"
-[ "$CROSSED" = "0" ] || fail "$CROSSED reservations belong to another tenant's member"
+links || fail "the copy was not shown to keep every record in its own business"
 DRIFT="$(stock_drift)" || fail "could not compare the stock of the copy with its movements"
 [ "$DRIFT" = "0" ] || fail "$DRIFT stock balance(s) of the copy are not the sum of their movements"
 CHECK_SECONDS=$SECONDS
@@ -204,6 +206,16 @@ DRIFT="$(stock_drift)" || fail "could not compare the damaged stock with its mov
 [ "$DRIFT" != "0" ] \
   || fail "a changed movement still equals its balances — the stock check proves nothing"
 echo "changed movement detected: $DRIFT balance(s) are not the sum of their movements"
+
+copy -q -v ON_ERROR_STOP=1 -c "alter table public.reservations disable trigger user" \
+  -c "update public.reservations r
+         set seat_id = (select s.id from public.seats s where s.workspace_id <> r.workspace_id order by s.id limit 1)
+       where id = (select id from public.reservations where seat_id is not null order by id limit 1)" \
+  >/dev/null || fail "could not give a reservation a seat of the other workspace"
+FOUND="$(links)"
+[ $? = 1 ] && [[ "$FOUND" == *"reservations.seat_id -> seats: 1"* ]] \
+  || fail "a reservation with a seat of the other workspace was not found — the check of the links proves nothing"
+echo "record of another business detected: reservations.seat_id -> seats"
 
 src -q -c "drop database if exists $COPY_DB" >/dev/null 2>&1
 rm -f "$DUMP" "$DUMP.load"

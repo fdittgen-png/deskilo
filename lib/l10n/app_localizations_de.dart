@@ -11599,6 +11599,38 @@ class AppLocalizationsDe extends AppLocalizations {
       'Fracht, Verpackung und Handling, die auf Ihren Angeboten und Aufträgen stehen können';
 
   @override
+  String chooseItemsFromPage(String page) {
+    return 'Ein Artikel mit Haken ist an der Kasse im Verkauf. Das Layout der Kasse bleibt, wie es ist: Ein Artikel, der darauf keine Taste hat, auch nicht unter „$page“, steht unter „Alle Artikel“.';
+  }
+
+  @override
+  String get chooseItemsIntro =>
+      'Ein Artikel mit Haken ist an der Kasse im Verkauf.';
+
+  @override
+  String get chooseItemsLayout => 'Layout der Kasse öffnen';
+
+  @override
+  String get chooseItemsNoMatch => 'Kein Artikel heißt so.';
+
+  @override
+  String get chooseItemsNone =>
+      'Noch kein Artikel hat einen Preis. Legen Sie einen neuen Artikel an, oder geben Sie einem Artikel auf seiner Seite einen Preis.';
+
+  @override
+  String get chooseItemsNotOnSale => 'Nicht im Verkauf';
+
+  @override
+  String get chooseItemsSearch => 'Artikel suchen';
+
+  @override
+  String get chooseItemsStale =>
+      'Ein Artikel wurde inzwischen geändert, deshalb wurde nichts gespeichert. Die Liste ist wieder aktuell, Ihre Auswahl ist erhalten: Prüfen Sie sie und speichern Sie noch einmal.';
+
+  @override
+  String get chooseItemsVariants => 'Größen und Farben: Verkauf mit Rechnung';
+
+  @override
   String chromeChipWithHint(String label, String hint) {
     return '$label, $hint';
   }
@@ -27719,6 +27751,35 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get instanceBusinessesClosed =>
+      'Der Server ist geschlossen: Niemand kann hier einen Betrieb anlegen.';
+
+  @override
+  String get instanceBusinessesFull =>
+      'Der Server ist voll: Niemand kann hier einen Betrieb anlegen.';
+
+  @override
+  String instanceBusinessesOf(int businesses, int limit) {
+    String _temp0 = intl.Intl.pluralLogic(
+      limit,
+      locale: localeName,
+      other: '$limit Betrieben',
+      one: '$limit Betrieb',
+    );
+    return '$businesses von $_temp0';
+  }
+
+  @override
+  String get instanceBusinessesOpen => 'Der Server nimmt neue Betriebe auf.';
+
+  @override
+  String get instanceBusinessesPairs =>
+      'Ein Betrieb und seine Testkopie zählen als einer.';
+
+  @override
+  String get instanceBusinessesTab => 'Betriebe';
+
+  @override
   String get instanceCallerHeaderCloudflare => 'Hinter Cloudflare';
 
   @override
@@ -27737,6 +27798,36 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get instanceCallerHeaderUnknown =>
       'Dieser Server gibt ihn noch nicht an.';
+
+  @override
+  String get instanceCapacityChange => 'Grenze ändern';
+
+  @override
+  String get instanceCapacityLimit => 'Betriebe, die dieser Server aufnimmt';
+
+  @override
+  String get instanceCapacityLimitHelper =>
+      'Eine kleinere Zahl als die vorhandene hält nur neue Betriebe ab. Nichts wird gelöscht.';
+
+  @override
+  String instanceCapacityLimitWrong(int min, int max) {
+    return 'Geben Sie eine ganze Zahl von $min bis $max ein.';
+  }
+
+  @override
+  String get instanceCapacityNotSaved =>
+      'Die Änderung wurde nicht gespeichert. Versuchen Sie es noch einmal.';
+
+  @override
+  String get instanceCapacityOpen => 'Neue Betriebe aufnehmen';
+
+  @override
+  String get instanceCapacityOpenHint =>
+      'Aus: Niemand legt hier einen Betrieb an. Die vorhandenen Betriebe laufen weiter.';
+
+  @override
+  String get instanceCapacityUnknown =>
+      'Dieser Server sagt noch nicht, wie viele Betriebe er hat. Aktualisieren Sie ihn zuerst.';
 
   @override
   String get instanceCheckToken => 'Token prüfen';
@@ -27790,6 +27881,9 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get instanceDatabasePassword =>
       'Datenbank-Passwort, für Sie gewählt — kopieren Sie es an einen sicheren Ort; die App braucht es nie wieder.';
+
+  @override
+  String get instanceDatabaseSize => 'Größe der Datenbank';
 
   @override
   String get instanceDelegateAdd => 'Rolle delegieren';
@@ -28376,6 +28470,9 @@ class AppLocalizationsDe extends AppLocalizations {
       'Einstellungen für alle Arbeitsbereiche dieser Installation. Nur der Instanzbetreiber sieht diese Seite; jede Änderung erfordert Ihren zweiten Faktor und wird protokolliert.';
 
   @override
+  String get instanceLargestTables => 'Größte Tabellen';
+
+  @override
   String get instanceLoopbackHelp =>
       'Claude Code, Cursor, VS Code und andere Assistenten, die auf dem eigenen Computer einer Person laufen. Jede Person gibt ihre eigene Verbindung weiterhin selbst frei.';
 
@@ -28449,6 +28546,28 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String instanceNoticeFull(int businesses, int limit) {
+    String _temp0 = intl.Intl.pluralLogic(
+      limit,
+      locale: localeName,
+      other: '$limit Betrieben',
+      one: '$limit Betrieb',
+    );
+    return 'Dieser Server ist voll: $businesses von $_temp0. Niemand kann einen Betrieb anlegen, bis Sie die Grenze unter Diagnose ändern.';
+  }
+
+  @override
+  String instanceNoticeNearlyFull(int businesses, int limit) {
+    String _temp0 = intl.Intl.pluralLogic(
+      limit,
+      locale: localeName,
+      other: '$limit Betrieben',
+      one: '$limit Betrieb',
+    );
+    return 'Dieser Server ist fast voll: $businesses von $_temp0. Sie ändern die Grenze unter Diagnose.';
+  }
+
+  @override
   String instanceNoticeOperatorGrant(String name) {
     return 'Der Betreiber hat den Assistenten-Zugang für $name freigegeben.';
   }
@@ -28490,6 +28609,9 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get instanceOwnerTitle => 'Instanzeigentümer';
+
+  @override
+  String get instancePeople => 'Personen mit einem Konto';
 
   @override
   String get instanceProbeCheck => 'Server prüfen';
@@ -28607,6 +28729,21 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get instanceSignInExplain =>
       'Anmeldeeinstellungen: E-Mail-Bestätigung an (eine Registrierung muss den Link in der Mail anklicken), und die Links der App für Passwort-Resets und Magic Links erlaubt.';
+
+  @override
+  String instanceSizeGb(String size) {
+    return '$size GB';
+  }
+
+  @override
+  String instanceSizeKb(String size) {
+    return '$size kB';
+  }
+
+  @override
+  String instanceSizeMb(String size) {
+    return '$size MB';
+  }
 
   @override
   String get instanceStepAccount => 'Konto';
@@ -51911,6 +52048,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'Dieser Platz wird gerade online bezahlt. Warten Sie, bis diese Zahlung beendet ist.';
 
   @override
+  String get refusalServerTakesNoBusiness =>
+      'Dieser Server nimmt im Moment keine neuen Betriebe auf. Fragen Sie den Betreiber oder nutzen Sie einen anderen Server.';
+
+  @override
   String get refusalServiceCategory =>
       'Diese Leistungskategorie kann nicht verwendet werden: Wählen Sie eine, die das Unternehmen anbietet, oder bitten Sie den Inhaber, sie wieder zu aktivieren.';
 
@@ -56949,6 +57090,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'überfällig, unbezahlt, zahlungsverzug, mahnen';
 
   @override
+  String get searchWordsSettingInstanceBusinesses =>
+      'server voll, kapazität, grenze, wie viele, neuer betrieb, server schließen, mandanten';
+
+  @override
   String get searchWordsSettingLocaleDefaultCurrency =>
       'euro, franken, pfund, dollar';
 
@@ -60857,6 +61002,12 @@ class AppLocalizationsDe extends AppLocalizations {
   String get settingChoiceCounterSecondPersonAbove => 'Über der Grenze';
 
   @override
+  String get settingChoiceInstanceClosed => 'Geschlossen';
+
+  @override
+  String get settingChoiceInstanceOpen => 'Offen, bis der Server voll ist';
+
+  @override
   String get settingChoicePurchaseItemCostMethodAverage =>
       'Der Durchschnitt seiner Einkäufe';
 
@@ -61311,6 +61462,14 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get settingHintIdentityStatusReconcileSeconds =>
       'Sekunden zwischen zwei Aktualisierungen der Identitätsstatus, die ein Workspace-Server hält. Unter der Gültigkeit halten.';
+
+  @override
+  String get settingHintInstanceMaxBusinesses =>
+      'Wie viele Betriebe dieser Server aufnimmt. Der Betreiber des Servers ändert es unter Diagnose.';
+
+  @override
+  String get settingHintInstanceNewBusinesses =>
+      'Ob dieser Server neue Betriebe aufnimmt. Der Betreiber des Servers ändert es unter Diagnose.';
 
   @override
   String get settingHintKpiCapacityRangeDays =>
@@ -62128,6 +62287,13 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get settingLabelIdentityStatusReconcileSeconds =>
       'Aktualisierung des Identitätsstatus';
+
+  @override
+  String get settingLabelInstanceMaxBusinesses => 'Betriebe auf diesem Server';
+
+  @override
+  String get settingLabelInstanceNewBusinesses =>
+      'Neue Betriebe auf diesem Server';
 
   @override
   String get settingLabelKpiCapacityRangeDays =>
@@ -74613,6 +74779,13 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get tillAllItems => 'Alle Artikel';
+
+  @override
+  String get tillAskItemManager =>
+      'Fragen Sie jemanden, der die Artikel verwaltet.';
+
+  @override
   String tillAskedGives(String weight) {
     return 'Gewicht: $weight';
   }
@@ -74752,6 +74925,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String tillChangeDue(String amount) {
     return 'Rückgeld: $amount';
   }
+
+  @override
+  String get tillChooseItems => 'Artikel wählen';
 
   @override
   String tillCommissioningBasis(String basis) {
@@ -75598,6 +75774,17 @@ class AppLocalizationsDe extends AppLocalizations {
   String get tillGapUnknown => 'nicht anerkannt';
 
   @override
+  String tillItemsCanBeSold(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Artikel können verkauft werden',
+      one: '1 Artikel kann verkauft werden',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String tillJournalArchiveBroken(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -75742,8 +75929,8 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String get tillKeysEmpty =>
-      'Es gibt noch nichts zu verkaufen. Legen Sie zuerst Artikel im Lager an.';
+  String get tillKeyVariants =>
+      'Größen und Farben werden mit einer Rechnung verkauft';
 
   @override
   String get tillKeysTitle => 'Schnelltasten';
@@ -75898,10 +76085,6 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get tillLayoutNewPublished =>
       'Für diese Kasse ist ein neues Layout veröffentlicht.';
-
-  @override
-  String get tillLayoutNoItemKey =>
-      'Keine Taste im Layout dieser Kasse verkauft einen Artikel. Fügen Sie dem Layout Artikeltasten hinzu (Kasse, dann Layout) oder legen Sie Artikel im Lager an.';
 
   @override
   String get tillLayoutNoRoom =>
@@ -76090,7 +76273,13 @@ class AppLocalizationsDe extends AppLocalizations {
       'Ein Verkauf an eine Kundin oder einen Kunden oder mit einer Notiz wird nicht offline gemacht: Er erfolgt, sobald die Verbindung zurück ist. Der Warenkorb bleibt.';
 
   @override
+  String get tillNewItem => 'Neuer Artikel';
+
+  @override
   String get tillNextCustomer => 'Nächster Kunde';
+
+  @override
+  String get tillNoItemToSell => 'Es kann noch kein Artikel verkauft werden';
 
   @override
   String get tillNotCommissioned =>
@@ -76128,6 +76317,9 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get tillNothingToReprint => 'Noch kein Verkauf zum erneuten Drucken.';
+
+  @override
+  String get tillNothingToSell => 'Noch nichts zu verkaufen';
 
   @override
   String get tillOfflineBanner =>
@@ -76332,6 +76524,16 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String tillPageNoItem(String page) {
+    return 'Noch kein Artikel in $page';
+  }
+
+  @override
+  String tillPageOtherSize(String page) {
+    return '$page hat bei dieser Bildschirmgröße keinen Artikel';
+  }
+
+  @override
   String get tillPayCash => 'Bar kassieren';
 
   @override
@@ -76526,6 +76728,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String get tillReadinessEvidenceTitle => 'Rechtsgrundlage und Nachweis';
 
   @override
+  String get tillReadinessItemsNotRead =>
+      'Die Artikel konnten nicht gelesen werden. Es ist daher nicht bekannt, ob einer verkauft werden kann.';
+
+  @override
   String get tillReadinessNotCertified =>
       'Technische Bedingungen eines unveränderbaren Kassenjournals (Frankreich): die Einträge sind verkettet, signiert und je Zeitraum abgeschlossen. Nicht zertifiziert: für diese Software besteht kein Zertifikat (NF 525 oder gleichwertig).';
 
@@ -76535,6 +76741,9 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get tillReadinessOpen => 'Kassenbereitschaft und Einstellungen';
+
+  @override
+  String get tillReadinessRulesMet => 'Die Regeln des Landes sind erfüllt.';
 
   @override
   String get tillReadinessSells => 'Bereit: Die Kasse darf verkaufen.';

@@ -223,6 +223,7 @@ Vous dirigez une petite entreprise ou animez une communauté et voulez un espace
 - La paire vous donne deux espaces du même nom, l'un pour essayer et l'autre réel. Vous êtes propriétaire des deux.
 - Si la réponse se perd en chemin, l'application conserve votre saisie et propose **Relancer telle quelle** : vous ne créez donc jamais l'espace deux fois.
 - Le nouvel espace s'ouvre dès qu'il existe. Sa mise en place est détaillée dans les chapitres destinés aux propriétaires.
+- Un serveur peut être plein ou fermé aux nouvelles entreprises. La première étape vous le dit alors : demandez à l'exploitant du serveur ou connectez un autre serveur.
 
 **Voir aussi:** [Configurer une entreprise avec le guide de configuration de l'application](help:user.start.questionnaire) · [L'identifiant de l'espace](help:user.workspace.code)
 

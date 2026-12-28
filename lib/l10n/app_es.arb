@@ -5875,6 +5875,15 @@
   "chargeCodeWithService": "Un servicio propio",
   "chargeCodesEmpty": "Aún no hay gastos de entrega.",
   "chargeCodesSubtitle": "El transporte, el embalaje y la manipulación que pueden llevar sus presupuestos y pedidos",
+  "chooseItemsFromPage": "Un artículo marcado está a la venta en la caja. La disposición de la caja no cambia: un artículo que no tiene tecla en ella, tampoco en «{page}», está en «Todos los artículos».",
+  "chooseItemsIntro": "Un artículo marcado está a la venta en la caja.",
+  "chooseItemsLayout": "Abrir la disposición de la caja",
+  "chooseItemsNoMatch": "Ningún artículo se llama así.",
+  "chooseItemsNone": "Ningún artículo tiene precio todavía. Cree un artículo nuevo o ponga el precio de uno en su página.",
+  "chooseItemsNotOnSale": "No está a la venta",
+  "chooseItemsSearch": "Buscar un artículo",
+  "chooseItemsStale": "Un artículo cambió entretanto, así que no se guardó nada. La lista vuelve a estar al día y su selección se conserva: revísela y guarde otra vez.",
+  "chooseItemsVariants": "Tallas y colores: se vende con factura",
   "chromeChipWithHint": "{label}, {hint}",
   "chromeRoleAs": "como {role}",
   "claimRefusedAlreadyInPayment": "Una de estas facturas ya está en otro pago. No se ha cobrado nada.",
@@ -14145,12 +14154,26 @@
   "instanceBlock": "Bloquear",
   "instanceBlockerNoAdmin": "un administrador de la base",
   "instanceBlockersList": "Todavía falta: {blockers}",
+  "instanceBusinessesClosed": "El servidor está cerrado: nadie puede crear una empresa aquí.",
+  "instanceBusinessesFull": "El servidor está lleno: nadie puede crear una empresa aquí.",
+  "instanceBusinessesOf": "{businesses} de {limit, plural, one{{limit} empresa} other{{limit} empresas}}",
+  "instanceBusinessesOpen": "El servidor admite nuevas empresas.",
+  "instanceBusinessesPairs": "Una empresa y su copia de prueba cuentan como una.",
+  "instanceBusinessesTab": "Empresas",
   "instanceCallerHeaderCloudflare": "Detrás de Cloudflare",
   "instanceCallerHeaderExplain": "Qué cabecera de la petición indica la dirección de un visitante, para el límite por visitante de la búsqueda de disponibilidad. Elija la que su alojamiento fija y sobrescribe; con Ninguna, solo se aplica el tope de cada negocio.",
   "instanceCallerHeaderNone": "Ninguna",
   "instanceCallerHeaderOwnProxy": "Proxy propio",
   "instanceCallerHeaderTitle": "Dirección del visitante",
   "instanceCallerHeaderUnknown": "Este servidor aún no lo indica.",
+  "instanceCapacityChange": "Cambiar el límite",
+  "instanceCapacityLimit": "Empresas que admite este servidor",
+  "instanceCapacityLimitHelper": "Un número menor que el actual solo impide nuevas empresas. No se borra nada.",
+  "instanceCapacityLimitWrong": "Introduzca un número entero de {min} a {max}.",
+  "instanceCapacityNotSaved": "El cambio no se guardó. Inténtelo de nuevo.",
+  "instanceCapacityOpen": "Admitir nuevas empresas",
+  "instanceCapacityOpenHint": "Desactivado: nadie crea una empresa aquí. Las que existen siguen funcionando.",
+  "instanceCapacityUnknown": "Este servidor todavía no indica cuántas empresas tiene. Actualícelo primero.",
   "instanceCheckToken": "Comprobar el token",
   "@instanceCheckToken": {
     "description": "#977 instance wizard: instanceCheckToken"
@@ -14179,6 +14202,7 @@
   "@instanceDatabasePassword": {
     "description": "#977 instance wizard: instanceDatabasePassword"
   },
+  "instanceDatabaseSize": "Tamaño de la base de datos",
   "instanceDelegateAdd": "Delegar el rol",
   "instanceDelegateAlreadyOwner": "El propietario no necesita una delegación.",
   "instanceDelegateFieldLabel": "Correo electrónico de una cuenta",
@@ -14322,6 +14346,7 @@
     }
   },
   "instanceIntro": "Ajustes para todos los espacios de trabajo de esta instalación. Solo el operador de la instancia ve esta página; cada cambio requiere su segundo factor y queda registrado.",
+  "instanceLargestTables": "Tablas más grandes",
   "instanceLoopbackHelp": "Claude Code, Cursor, VS Code y otros asistentes que se ejecutan en el propio equipo de una persona. Cada persona sigue aprobando su propia conexión.",
   "instanceLoopbackTitle": "Permitir asistentes de escritorio y de línea de comandos",
   "instanceMakeAdmin": "Nombrar administrador",
@@ -14341,6 +14366,8 @@
   "instanceNoCandidates": "Nadie más ha confirmado aún su identidad.",
   "instanceNotOperator": "Solo el operador de la instancia gestiona los asistentes de la instalación.",
   "instanceNoticeClientWaiting": "{name} espera su aprobación.",
+  "instanceNoticeFull": "Este servidor está lleno: {businesses} de {limit, plural, one{{limit} empresa} other{{limit} empresas}}. Nadie puede crear una empresa hasta que cambie el límite en Diagnóstico.",
+  "instanceNoticeNearlyFull": "Este servidor está casi lleno: {businesses} de {limit, plural, one{{limit} empresa} other{{limit} empresas}}. Cambie el límite en Diagnóstico.",
   "instanceNoticeOperatorGrant": "El operador aprobó el acceso a los asistentes para {name}.",
   "instanceNoticeSelfGrant": "{name} aprobó su propio acceso a los asistentes.",
   "instanceNoticesMarkRead": "Marcar como leído",
@@ -14356,6 +14383,7 @@
   "instanceOwnerHelp": "Esta instalación la comparten todos sus negocios. El propietario de la instancia responde de ella: contáctelo para todo lo que afecte a toda la instalación, como los asistentes.",
   "instanceOwnerNone": "Todavía no hay propietario de la instancia.",
   "instanceOwnerTitle": "Propietario de la instancia",
+  "instancePeople": "Personas con una cuenta",
   "instanceProbeCheck": "Comprobar el servidor",
   "instanceProbeDeployed": "El punto de acceso de los asistentes responde como debe.",
   "instanceProbeMismatch": "El punto de acceso responde con otra dirección distinta de la que reciben los asistentes.",
@@ -14425,6 +14453,9 @@
   "@instanceSignInExplain": {
     "description": "#977 instance wizard: instanceSignInExplain"
   },
+  "instanceSizeGb": "{size} GB",
+  "instanceSizeKb": "{size} kB",
+  "instanceSizeMb": "{size} MB",
   "instanceStepAccount": "Cuenta",
   "@instanceStepAccount": {
     "description": "#977 instance wizard: instanceStepAccount"
@@ -25792,6 +25823,7 @@
   "refusalRosterNothingOpen": "Esta plaza no debe nada.",
   "refusalRosterPlaceSettled": "Esta plaza se ha pagado de otra forma entretanto. No se ha cobrado nada.",
   "refusalRosterPurchaseRunning": "Esta plaza se está pagando en línea. Espere a que termine ese pago.",
+  "refusalServerTakesNoBusiness": "Este servidor no admite nuevas empresas por el momento. Pregunte a su operador o use otro servidor.",
   "refusalServiceCategory": "Esta categoría de servicios no puede usarse: elija una que el negocio ofrezca, o pida al propietario que la recupere.",
   "@refusalServiceCategory": {
     "description": "#4529 service categories: refusalServiceCategory"
@@ -29044,6 +29076,7 @@
   "searchWordsSettingCounterPaidOutLimitMinor": "caja chica, sacar dinero, efectivo, retirada",
   "searchWordsSettingCounterRefundSecondPerson": "cuatro ojos, responsable, pin, devolver dinero",
   "searchWordsSettingDunningFirstAfterDays": "vencido, impagado, moroso",
+  "searchWordsSettingInstanceBusinesses": "servidor lleno, capacidad, límite, cuántas, nueva empresa, cerrar el servidor, inquilinos",
   "searchWordsSettingLocaleDefaultCurrency": "euro, dólar, libra, divisa",
   "searchWordsSettingMenuMemberFirstActivity": "página de inicio, pantalla inicial, portada",
   "searchWordsSettingMenuStaffFirstActivity": "página de inicio, pantalla inicial, portada",
@@ -30741,6 +30774,8 @@
   "settingChoiceCounterFiscalObligationNone": "Ninguna obligación de caja fiscal",
   "settingChoiceCounterFiscalObligationRegister": "Caja fiscal obligatoria",
   "settingChoiceCounterSecondPersonAbove": "Por encima del límite",
+  "settingChoiceInstanceClosed": "Cerrado",
+  "settingChoiceInstanceOpen": "Abierto hasta que el servidor esté lleno",
   "settingChoicePurchaseItemCostMethodAverage": "La media de sus compras",
   "settingChoicePurchaseItemCostMethodLast": "El de su última compra",
   "settingChoiceSessionsCostCredit": "La sesión usada",
@@ -30983,6 +31018,8 @@
   "settingHintIdentityClockSkewSeconds": "Segundos de desfase de reloj entre el hogar personal y un servidor de espacios que aún se aceptan, de 0 a 30.",
   "settingHintIdentityStatusAssertionLifetimeSeconds": "Segundos durante los que un servidor de espacios puede fiarse de un estado de identidad firmado por el hogar personal. 900 como máximo: a una cuenta suspendida se le rechazan las nuevas solicitudes en ese plazo más el desfase de reloj.",
   "settingHintIdentityStatusReconcileSeconds": "Segundos entre dos actualizaciones de los estados de identidad que guarda un servidor de espacios. Manténgala por debajo de la validez.",
+  "settingHintInstanceMaxBusinesses": "Cuántas empresas admite este servidor. El operador del servidor lo cambia en Diagnóstico.",
+  "settingHintInstanceNewBusinesses": "Si este servidor admite nuevas empresas. El operador del servidor lo cambia en Diagnóstico.",
   "settingHintKpiCapacityRangeDays": "Fijado por la plataforma: el periodo más largo que puede abarcar un indicador de capacidad. Acota la consulta.",
   "@settingHintKpiCapacityRangeDays": {
     "description": "#2487 settings: Setting hint."
@@ -31392,6 +31429,8 @@
   "settingLabelIdentityClockSkewSeconds": "Desfase de reloj permitido",
   "settingLabelIdentityStatusAssertionLifetimeSeconds": "Validez del estado de identidad",
   "settingLabelIdentityStatusReconcileSeconds": "Actualización del estado de identidad",
+  "settingLabelInstanceMaxBusinesses": "Empresas en este servidor",
+  "settingLabelInstanceNewBusinesses": "Nuevas empresas en este servidor",
   "settingLabelKpiCapacityRangeDays": "Periodo del indicador de capacidad",
   "@settingLabelKpiCapacityRangeDays": {
     "description": "#2487 settings: Setting label."
@@ -37499,6 +37538,8 @@
       }
     }
   },
+  "tillAllItems": "Todos los artículos",
+  "tillAskItemManager": "Pregunte a alguien que gestione los artículos.",
   "tillAskedGives": "Peso: {weight}",
   "tillAskedHint": "El importe que pide el cliente, por ejemplo 5,00: la caja calcula el peso exacto.",
   "tillAskedInvalid": "Introduzca un importe mayor que cero que el precio de este artículo pueda dar.",
@@ -37541,6 +37582,7 @@
     "description": "#4366 the till"
   },
   "tillChangeDue": "Cambio a devolver: {amount}",
+  "tillChooseItems": "Elegir artículos",
   "tillCommissioningBasis": "Fundamento: {basis}",
   "tillCommissioningCommissioned": "Puesta en servicio: las pruebas que pide este país están registradas.",
   "tillCommissioningExempt": "Exenta hasta el {date}",
@@ -37834,6 +37876,7 @@
   "tillGapTseReplaced": "registrada para otra TSS",
   "tillGapTseTest": "una TSS de prueba, no la real",
   "tillGapUnknown": "no aceptada",
+  "tillItemsCanBeSold": "{count, plural, one{Se puede vender 1 artículo} other{Se pueden vender {count} artículos}}",
   "tillJournalArchiveBroken": "{count, plural, one{Este archivo no es íntegro: un asiento se borró, cambió o movió, o su firma no es válida.} other{Este archivo no es íntegro: {count} asientos se borraron, cambiaron o movieron, o sus firmas no son válidas.}}",
   "@tillJournalArchiveBroken": {
     "description": "#4371 the till journal screen",
@@ -37980,7 +38023,7 @@
   },
   "tillKeyInStock": "{quantity} en existencias",
   "tillKeyPrice": "{amount} por {unit}",
-  "tillKeysEmpty": "Todavía no hay nada que vender. Añada primero artículos en el stock.",
+  "tillKeyVariants": "Las tallas y los colores se venden con una factura",
   "tillKeysTitle": "Teclas rápidas",
   "@tillKeysTitle": {
     "description": "#4366 the till: the quick keys, the name of their help symbol"
@@ -38055,7 +38098,6 @@
   "tillLayoutKindUnknown": "Un elemento que esta aplicación no conoce",
   "tillLayoutLoadNew": "Cargar el nuevo diseño",
   "tillLayoutNewPublished": "Hay un nuevo diseño publicado para esta caja.",
-  "tillLayoutNoItemKey": "Ninguna tecla del diseño de esta caja vende un artículo. Añada teclas de artículo al diseño (Caja, luego Diseño) o añada artículos en el stock.",
   "tillLayoutNoRoom": "No hay sitio libre para este elemento en esta cuadrícula.",
   "tillLayoutNotPublished": "El diseño no se ha publicado.",
   "tillLayoutNotSaved": "El diseño no se ha guardado.",
@@ -38130,7 +38172,9 @@
   "tillLotOnHand": "{quantity} {unit} en existencia",
   "tillNeedsConnectionLine": "«{line}» no se puede vender sin conexión tal como está: se vende cuando vuelva la conexión. La cesta se conserva.",
   "tillNeedsConnectionSale": "Una venta a un cliente o con una nota no se hace sin conexión: se hace cuando vuelva la conexión. La cesta se conserva.",
+  "tillNewItem": "Artículo nuevo",
   "tillNextCustomer": "Siguiente cliente",
+  "tillNoItemToSell": "Todavía no se puede vender ningún artículo",
   "tillNotCommissioned": "Esta caja aún no está puesta en servicio aquí.",
   "tillNotForCounter": "Este artículo no está a la venta en el mostrador.",
   "@tillNotForCounter": {
@@ -38147,6 +38191,7 @@
   "tillNoteOffline": "Sin cliente ni nota mientras la caja vende sin conexión",
   "tillNoteTitle": "Nota en el ticket",
   "tillNothingToReprint": "Aún no hay ninguna venta que reimprimir.",
+  "tillNothingToSell": "Todavía no hay nada que vender",
   "tillOfflineBanner": "Sin conexión: solo efectivo. Las ventas se guardan en este dispositivo y se envían cuando vuelve la conexión.",
   "@tillOfflineBanner": {
     "description": "#4373 the till sells offline: the banner"
@@ -38314,6 +38359,8 @@
   "tillOutageReopenReason": "Motivo",
   "tillOutageReopenReasonMissing": "Indique por qué siguen las ventas.",
   "tillOutageReopened": "Ventas reabiertas por el propietario hasta {until}.",
+  "tillPageNoItem": "Todavía no hay artículos en {page}",
+  "tillPageOtherSize": "{page} no tiene artículos en este tamaño de pantalla",
   "tillPayCash": "Cobrar en efectivo",
   "tillPayInvoiceAboveDue": "Es más de lo pendiente ({due}).",
   "tillPayInvoiceAmountBad": "Escriba el importe pagado.",
@@ -38454,12 +38501,14 @@
   "tillReadinessConfirmed": "Confirmada por un profesional fiscal.",
   "tillReadinessEvidence": "Prueba: {evidence}",
   "tillReadinessEvidenceTitle": "Base legal y prueba",
+  "tillReadinessItemsNotRead": "No se pudieron leer los artículos, así que no se sabe si alguno se puede vender.",
   "tillReadinessNotCertified": "Condiciones técnicas de un diario de caja inalterable (Francia): los registros están encadenados, firmados y cerrados por periodo. No certificado: no existe certificado (NF 525 o equivalente) para este software.",
   "@tillReadinessNotCertified": {
     "description": "#4371 the French till journal"
   },
   "tillReadinessOffline": "Una venta necesita conexión: la caja no vende sin conexión, y una venta cuya respuesta se perdió espera a ser confirmada.",
   "tillReadinessOpen": "Disponibilidad y ajustes de la caja",
+  "tillReadinessRulesMet": "Se cumplen las reglas del país.",
   "tillReadinessSells": "Lista: la caja puede vender.",
   "tillReadinessSettings": "Ajustes de la caja",
   "tillReadinessSettingsScope": "Estos ajustes valen para todo el negocio: cada caja y cada sede.",

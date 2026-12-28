@@ -395,9 +395,31 @@
   "@tillLayoutNewPublished": {
     "description": "#4448 part B: tillLayoutNewPublished — shown above the till keys once the sale is closed, when a newer layout is published."
   },
-  "tillLayoutNoItemKey": "No key of this till's layout sells an item. Add item keys to the layout (Till, then Layout), or add items in the stock.",
-  "@tillLayoutNoItemKey": {
-    "description": "#4820 above the till's keys: its published layout keys no item the business sells (its category pages hold none)"
+  "tillAllItems": "All items",
+  "@tillAllItems": {
+    "description": "The choice beside the pages of a till layout, and the button of a page without an item: every item the business sells."
+  },
+  "tillPageNoItem": "No item in {page} yet",
+  "@tillPageNoItem": {
+    "description": "On a page of the till that has no item. {page}: the name of the page.",
+    "placeholders": {
+      "page": {
+        "type": "String"
+      }
+    }
+  },
+  "tillPageOtherSize": "{page} has no item at this screen size",
+  "@tillPageOtherSize": {
+    "description": "On a page of the till whose items are placed for another screen size only. {page}: the name of the page.",
+    "placeholders": {
+      "page": {
+        "type": "String"
+      }
+    }
+  },
+  "tillKeyVariants": "Sizes and colours are sold with an invoice",
+  "@tillKeyVariants": {
+    "description": "On the key of an item with sizes or colours, which the till cannot sell, and said when the key is touched."
   },
   "tillLayoutLoadNew": "Load the new layout",
   "@tillLayoutLoadNew": {

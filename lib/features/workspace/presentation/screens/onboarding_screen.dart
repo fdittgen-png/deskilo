@@ -15,7 +15,6 @@ import '../../../../core/ui/inline_banner.dart';
 import '../../../../core/ui/wizard_form_layout.dart';
 import '../../../../core/ui/wizard_navigation.dart';
 import '../../../../core/ui/wizard_scaffold.dart';
-import '../../../../l10n/app_localizations.dart';
 import '../../application/creation_intent.dart';
 import '../../application/local_needs.dart' show whatStayedOut;
 import '../../application/pending_invitation.dart';
@@ -44,6 +43,7 @@ import 'onboarding/onboarding_kept_invitation.dart';
 import 'onboarding/onboarding_kind_step.dart';
 import 'onboarding/onboarding_mode_switch.dart';
 import 'onboarding/onboarding_name_step.dart';
+import 'onboarding/onboarding_no_room_page.dart';
 import 'onboarding/onboarding_screen_label.dart';
 import 'onboarding/onboarding_screens.dart';
 import 'onboarding/onboarding_steps.dart';
@@ -357,12 +357,16 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final actions = onboardingActions(ref, l10n, busy: _busy);
-    final modeSwitch = OnboardingModeSwitch(join: _joinMode,
-        // recorder-key-exempt: a section, not a control; its segmented button is the control
-        onChanged: _busy ? null : (join) => setState(() => _joinMode = join));
+    final header = switch (widget.hostLabel) {
+      final host? => OnboardingHostLine(host),
+      // recorder-key-exempt: a section, not a control; its segmented button is the control
+      _ => OnboardingModeSwitch(join: _joinMode, onChanged: _busy ? null : (join) => setState(() => _joinMode = join)),
+    };
     if (_joinMode) {
-      return OnboardingJoinPage(
-        actions: actions, modeSwitch: modeSwitch, code: _inviteCode, navigation: widget.navigation);
+      return OnboardingJoinPage(actions: actions, modeSwitch: header, code: _inviteCode, navigation: widget.navigation);
+    }
+    if (stopsForRoom(ref, sent: _sent != null)) {
+      return OnboardingNoRoomPage(actions: actions, header: header);
     }
     // the rates of a country arrive with the reference: the questions follow them
     watchWorkspaceTaxReference(ref);
@@ -397,7 +401,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
         key: _createFormKey,
         child: OnboardingEnter(
           onEnter: _incomplete.contains(_way.current) ? null : _next,
-          child: _screenBody(l10n, kinds, modeSwitch),
+          child: _screenBody(kinds, header),
         ),
       ),
     ));
@@ -412,9 +416,9 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
       !_busy && !_templateRefused && (_hosted || (_plan != null && !kinds.isLoading));
 
   /// The screen shown.
-  Widget _screenBody(AppLocalizations l10n, AsyncValue<List<BusinessKind>> kinds, Widget modeSwitch) =>
+  Widget _screenBody(AsyncValue<List<BusinessKind>> kinds, Widget header) =>
       switch (_way.current) {
-        OnboardingScreenId.name => _nameStepBody(l10n, modeSwitch),
+        OnboardingScreenId.name => _nameStepBody(header),
         OnboardingScreenId.where => _whereStepBody(),
         OnboardingScreenId.kind => _withKinds(kinds, (known) =>
             OnboardingKindStep(kinds: known, draft: _start, onDraft: _setStart, missing: _kindMissing)),
@@ -423,15 +427,15 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
         OnboardingScreenId.plan => TemplatePicker(key: const ValueKey('onboarding-template-picker'),
             kind: _start.kind, places: startsWithPlaces(_start, _place), selectedId: _templateId, onChanged: _setTemplate),
         OnboardingScreenId.confirm =>
-          _hosted ? _confirmStepBody(l10n) : _withKinds(kinds, (_) => _confirmStepBody(l10n)),
+          _hosted ? _confirmStepBody() : _withKinds(kinds, (_) => _confirmStepBody()),
       };
 
   Widget get _feedback => Semantics(key: _feedbackKey, liveRegion: true,
     child: InlineBanner(key: const ValueKey('onboarding-error'),
       icon: Icons.error_outline, text: _failure!));
 
-  Widget _nameStepBody(AppLocalizations l10n, Widget modeSwitch) => OnboardingNameStep(
-        header: switch (widget.hostLabel) { final host? => OnboardingHostLine(host), _ => modeSwitch },
+  Widget _nameStepBody(Widget header) => OnboardingNameStep(
+        header: header,
         name: (controller: _name, focus: _nameFocus),
         onEdited: () => setState(() {}),
         onUseSuggested: _busy || !_nameValid || !_whereValid
@@ -463,7 +467,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
     });
   }
 
-  Widget _confirmStepBody(AppLocalizations l10n) =>
+  Widget _confirmStepBody() =>
       Consumer(builder: (context, ref, _) {
         final templates = ref.watch(workspaceTemplatesProvider).value ?? const [];
         final template = templates.where((t) => t.id == _plannedTemplate).firstOrNull;
@@ -481,16 +485,11 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
             change: (screen) => _move(() => _way.change(screen)),
             retryAsSent: _retryAsSent,
             useRegion: (regional) => setState(() => _useRegion(regional)),
-            createWithoutTemplate: _createWithoutTemplate,
+            createWithoutTemplate: () { _setTemplate(null); unawaited(_create()); },
             outlineOf: _outlineOf,
           ),
         );
       });
-
-  void _createWithoutTemplate() {
-    _setTemplate(null);
-    unawaited(_create());
-  }
 
   /// Starts from the plan [id], or from the empty one.
   void _setTemplate(String? id) => setState(() {

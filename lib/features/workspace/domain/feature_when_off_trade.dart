@@ -59,7 +59,7 @@ const Map<WorkspaceFeature, WhenOff> whenOffTrade = {
       'counter_goods_return_v1', 'create_stock_item_v1', 'item_group_assign_v1', 'item_group_delete_v1',
       'item_group_save_v1', 'item_override_save_v1', 'save_item_dimension_v1', 'save_item_variants_v1',
       'save_stock_item_v1', 'save_stock_location_v1', 'save_stock_reorder_point_v1', 'save_supplier_item_mapping_v1',
-      'set_stock_home_v1', 'stock_consume_v1', 'stock_count_decide_v1', 'stock_count_plan_save_v1', 'stock_hu_make_v1',
+      'set_items_on_sale_v1', 'set_stock_home_v1', 'stock_consume_v1', 'stock_count_decide_v1', 'stock_count_plan_save_v1', 'stock_hu_make_v1',
       'stock_hu_move_v1', 'stock_hu_repack_v1', 'stock_hu_unpack_v1', 'stock_loss_v2', 'stock_move_v1',
       'stock_return_v1', 'stock_tag_bind_v1', 'stock_tag_retire_v1', 'stock_transfer_load_v1',
       'stock_transfer_receive_v1', 'stock_transfer_v1',

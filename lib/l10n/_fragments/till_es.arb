@@ -8,7 +8,6 @@
   "tillOpSignFiscal": "firma de un ticket fiscal",
   "tillOpExportFiscal": "exportación de datos fiscales",
   "tillKeysTitle": "Artículos para cobrar",
-  "tillKeysEmpty": "Todavía no hay nada que vender. Añada primero artículos en el stock.",
   "tillBasketTitle": "Cesta",
   "tillBasketEmpty": "Toque un artículo para empezar una venta.",
   "tillQuantityTitle": "Cantidad vendida",

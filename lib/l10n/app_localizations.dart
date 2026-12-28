@@ -17087,6 +17087,60 @@ abstract class AppLocalizations {
   /// **'The freight, packing and handling your quotes and orders can carry'**
   String get chargeCodesSubtitle;
 
+  /// Over the list of what is on sale, opened from a page of the till that has no item; page is the name of that page, a reference.
+  ///
+  /// In en, this message translates to:
+  /// **'A ticked item is on sale at the till. The till’s layout stays as it is: an item without a key on it, also not under “{page}”, is under “All items”.'**
+  String chooseItemsFromPage(String page);
+
+  /// Over the list of what is on sale.
+  ///
+  /// In en, this message translates to:
+  /// **'A ticked item is on sale at the till.'**
+  String get chooseItemsIntro;
+
+  /// Opens the editor of the till layout from the list of what is on sale.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the till’s layout'**
+  String get chooseItemsLayout;
+
+  /// The search found no item.
+  ///
+  /// In en, this message translates to:
+  /// **'No item has this name.'**
+  String get chooseItemsNoMatch;
+
+  /// The list of what is on sale has nothing to offer.
+  ///
+  /// In en, this message translates to:
+  /// **'No item has a price yet. Make a new item, or give an item its price on its own page.'**
+  String get chooseItemsNone;
+
+  /// An item without a tick in the list of what is on sale.
+  ///
+  /// In en, this message translates to:
+  /// **'Not on sale'**
+  String get chooseItemsNotOnSale;
+
+  /// The search of a long list of items.
+  ///
+  /// In en, this message translates to:
+  /// **'Find an item'**
+  String get chooseItemsSearch;
+
+  /// The save of what is on sale was refused because an item changed since the list was read.
+  ///
+  /// In en, this message translates to:
+  /// **'An item was changed in the meantime, so nothing was saved. The list is up to date again and your choices are kept: check them and save again.'**
+  String get chooseItemsStale;
+
+  /// An item kept in sizes or colours, in the list of what is on sale: the till cannot sell it.
+  ///
+  /// In en, this message translates to:
+  /// **'Sizes and colours: sold with an invoice'**
+  String get chooseItemsVariants;
+
   /// #4019 — the chip's announcement where it switches houses: the label, then the tooltip's words.
   ///
   /// In en, this message translates to:
@@ -42086,6 +42140,42 @@ abstract class AppLocalizations {
   /// **'Still missing: {blockers}'**
   String instanceBlockersList(String blockers);
 
+  /// Diagnostics page: the operator closed the server to new businesses
+  ///
+  /// In en, this message translates to:
+  /// **'The server is closed: nobody can create a business here.'**
+  String get instanceBusinessesClosed;
+
+  /// Diagnostics page: the server has as many businesses as it takes, or more
+  ///
+  /// In en, this message translates to:
+  /// **'The server is full: nobody can create a business here.'**
+  String get instanceBusinessesFull;
+
+  /// Diagnostics page: how many businesses are on the server, of how many it takes [not a count: businesses] it stands before "of", the word follows the limit
+  ///
+  /// In en, this message translates to:
+  /// **'{businesses} of {limit, plural, one{{limit} business} other{{limit} businesses}}'**
+  String instanceBusinessesOf(int businesses, int limit);
+
+  /// Diagnostics page: the server takes new businesses
+  ///
+  /// In en, this message translates to:
+  /// **'The server takes new businesses.'**
+  String get instanceBusinessesOpen;
+
+  /// Diagnostics page: how the businesses are counted
+  ///
+  /// In en, this message translates to:
+  /// **'A business and its test copy count as one.'**
+  String get instanceBusinessesPairs;
+
+  /// Diagnostics page of the server's operator: the tab on how many businesses the server holds
+  ///
+  /// In en, this message translates to:
+  /// **'Businesses'**
+  String get instanceBusinessesTab;
+
   /// #4788 installation console: the caller address header section
   ///
   /// In en, this message translates to:
@@ -42121,6 +42211,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This server does not state it yet.'**
   String get instanceCallerHeaderUnknown;
+
+  /// Diagnostics page: button and title of the form that changes how many businesses the server takes
+  ///
+  /// In en, this message translates to:
+  /// **'Change the limit'**
+  String get instanceCapacityChange;
+
+  /// The form of the limit: the field with the number of businesses
+  ///
+  /// In en, this message translates to:
+  /// **'Businesses this server takes'**
+  String get instanceCapacityLimit;
+
+  /// The form of the limit: what a low number does
+  ///
+  /// In en, this message translates to:
+  /// **'A number below what is there only stops new businesses. Nothing is deleted.'**
+  String get instanceCapacityLimitHelper;
+
+  /// The form of the limit: the number is no whole number between the two [not a count: min, max] the two ends of a range
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a whole number from {min} to {max}.'**
+  String instanceCapacityLimitWrong(int min, int max);
+
+  /// The form of the limit: the change did not reach the server
+  ///
+  /// In en, this message translates to:
+  /// **'The change was not saved. Try again.'**
+  String get instanceCapacityNotSaved;
+
+  /// The form of the limit: the switch that opens or closes the server to new businesses
+  ///
+  /// In en, this message translates to:
+  /// **'Take new businesses'**
+  String get instanceCapacityOpen;
+
+  /// The form of the limit: what the switch does when it is off
+  ///
+  /// In en, this message translates to:
+  /// **'Off: nobody creates a business here. The businesses that are there go on.'**
+  String get instanceCapacityOpenHint;
+
+  /// Diagnostics page: the server is older than this figure
+  ///
+  /// In en, this message translates to:
+  /// **'This server does not say yet how many businesses it holds. Update it first.'**
+  String get instanceCapacityUnknown;
 
   /// #977 instance wizard: instanceCheckToken
   ///
@@ -42217,6 +42355,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Database password, chosen for you — copy it somewhere safe; the app never needs it again.'**
   String get instanceDatabasePassword;
+
+  /// Diagnostics page: name of the figure, the size of the database
+  ///
+  /// In en, this message translates to:
+  /// **'Size of the database'**
+  String get instanceDatabaseSize;
 
   /// #1829 instance owner
   ///
@@ -42967,6 +43111,12 @@ abstract class AppLocalizations {
   /// **'Switches for every workspace of this installation. Only the instance operator sees this page; every change needs your second factor and is recorded.'**
   String get instanceIntro;
 
+  /// Diagnostics page: heading over the ten largest tables of the database
+  ///
+  /// In en, this message translates to:
+  /// **'Largest tables'**
+  String get instanceLargestTables;
+
   /// #2145 assistant onboarding: instanceLoopbackHelp
   ///
   /// In en, this message translates to:
@@ -43081,6 +43231,18 @@ abstract class AppLocalizations {
   /// **'{name} is waiting for your approval.'**
   String instanceNoticeClientWaiting(String name);
 
+  /// A notice to the server's operators: the server has as many businesses as it takes. Diagnostics is the page where the limit is changed [not a count: businesses] it stands before "of", the word follows the limit
+  ///
+  /// In en, this message translates to:
+  /// **'This server is full: {businesses} of {limit, plural, one{{limit} business} other{{limit} businesses}}. Nobody can create a business until you change the limit under Diagnostics.'**
+  String instanceNoticeFull(int businesses, int limit);
+
+  /// A notice to the server's operators: the server has reached 80 percent of the businesses it takes. Diagnostics is the page where the limit is changed [not a count: businesses] it stands before "of", the word follows the limit
+  ///
+  /// In en, this message translates to:
+  /// **'This server is nearly full: {businesses} of {limit, plural, one{{limit} business} other{{limit} businesses}}. Change the limit under Diagnostics.'**
+  String instanceNoticeNearlyFull(int businesses, int limit);
+
   /// #2145 assistant onboarding: instanceNoticeOperatorGrant
   ///
   /// In en, this message translates to:
@@ -43152,6 +43314,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Instance owner'**
   String get instanceOwnerTitle;
+
+  /// Diagnostics page: name of the figure, how many people have an account on the server
+  ///
+  /// In en, this message translates to:
+  /// **'People with an account'**
+  String get instancePeople;
 
   /// #2145 assistant onboarding: instanceProbeCheck
   ///
@@ -43314,6 +43482,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Sign-in settings: e-mail confirmation on (a sign-up must click the link in its mail), and the app\'s links allowed for password resets and magic links.'**
   String get instanceSignInExplain;
+
+  /// A size in gigabytes, the number written as the reader writes it
+  ///
+  /// In en, this message translates to:
+  /// **'{size} GB'**
+  String instanceSizeGb(String size);
+
+  /// A size in kilobytes, the number written as the reader writes it
+  ///
+  /// In en, this message translates to:
+  /// **'{size} kB'**
+  String instanceSizeKb(String size);
+
+  /// A size in megabytes, the number written as the reader writes it
+  ///
+  /// In en, this message translates to:
+  /// **'{size} MB'**
+  String instanceSizeMb(String size);
 
   /// #977 instance wizard: instanceStepAccount
   ///
@@ -78503,6 +78689,12 @@ abstract class AppLocalizations {
   /// **'This place is being paid online. Wait until that payment ends.'**
   String get refusalRosterPurchaseRunning;
 
+  /// the server refused a new business because it is full or its operator closed it; also the sentence the first step of creating a business shows instead of its form
+  ///
+  /// In en, this message translates to:
+  /// **'This server takes no new businesses at the moment. Ask its operator, or use another server.'**
+  String get refusalServerTakesNoBusiness;
+
   /// #4529 service categories: refusalServiceCategory
   ///
   /// In en, this message translates to:
@@ -85965,6 +86157,12 @@ abstract class AppLocalizations {
   /// **'unpaid, overdue, late payment, chase'**
   String get searchWordsSettingDunningFirstAfterDays;
 
+  /// The words somebody may search for to find the settings of how many businesses the server takes
+  ///
+  /// In en, this message translates to:
+  /// **'server full, capacity, limit, how many, new business, close server, tenants'**
+  String get searchWordsSettingInstanceBusinesses;
+
   /// never shown: everyday words, separated by commas, that lead the search to the setting "Default currency"; words a person would type, not a translation
   ///
   /// In en, this message translates to:
@@ -91820,6 +92018,18 @@ abstract class AppLocalizations {
   /// **'Above the limit'**
   String get settingChoiceCounterSecondPersonAbove;
 
+  /// Choice of instance.new_businesses: no new business
+  ///
+  /// In en, this message translates to:
+  /// **'Closed'**
+  String get settingChoiceInstanceClosed;
+
+  /// Choice of instance.new_businesses: new businesses until the server is full
+  ///
+  /// In en, this message translates to:
+  /// **'Open until the server is full'**
+  String get settingChoiceInstanceOpen;
+
   /// a choice of the setting "The cost of an item in the margins is", in a list of settings and in its form; it goes on from the name of the setting
   ///
   /// In en, this message translates to:
@@ -92545,6 +92755,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Seconds between two refreshes of the identity statuses a workspace server holds. Keep it below the status lifetime.'**
   String get settingHintIdentityStatusReconcileSeconds;
+
+  /// Setting of the installation instance.max_businesses: what it decides and where it is changed
+  ///
+  /// In en, this message translates to:
+  /// **'How many businesses this server takes. The server\'s operator changes it under Diagnostics.'**
+  String get settingHintInstanceMaxBusinesses;
+
+  /// Setting of the installation instance.new_businesses: what it decides and where it is changed
+  ///
+  /// In en, this message translates to:
+  /// **'Whether this server takes new businesses. The server\'s operator changes it under Diagnostics.'**
+  String get settingHintInstanceNewBusinesses;
 
   /// #2487 settings: Setting hint.
   ///
@@ -93829,6 +94051,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Identity status refresh'**
   String get settingLabelIdentityStatusReconcileSeconds;
+
+  /// Setting of the installation instance.max_businesses: its name
+  ///
+  /// In en, this message translates to:
+  /// **'Businesses on this server'**
+  String get settingLabelInstanceMaxBusinesses;
+
+  /// Setting of the installation instance.new_businesses: its name
+  ///
+  /// In en, this message translates to:
+  /// **'New businesses on this server'**
+  String get settingLabelInstanceNewBusinesses;
 
   /// #2487 settings: Setting label.
   ///
@@ -112400,6 +112634,18 @@ abstract class AppLocalizations {
   /// **'Yes, {age} or over'**
   String tillAgeYes(String age);
 
+  /// The choice beside the pages of a till layout, and the button of a page without an item: every item the business sells.
+  ///
+  /// In en, this message translates to:
+  /// **'All items'**
+  String get tillAllItems;
+
+  /// In place of the buttons of a till without an item to sell, for who may not change the items.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask somebody who manages the items.'**
+  String get tillAskItemManager;
+
   /// #4574 a weighed item sold by price
   ///
   /// In en, this message translates to:
@@ -112633,6 +112879,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Change due: {amount}'**
   String tillChangeDue(String amount);
+
+  /// The button of a till without an item to sell, and the title of the list it opens: what is on sale.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose items'**
+  String get tillChooseItems;
 
   /// #4932 till commissioning
   ///
@@ -113958,6 +114210,12 @@ abstract class AppLocalizations {
   /// **'not accepted'**
   String get tillGapUnknown;
 
+  /// Counter readiness: how many items the till can sell; count is a number, a value.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 item can be sold} other{{count} items can be sold}}'**
+  String tillItemsCanBeSold(int count);
+
   /// #4371 the till journal screen
   ///
   /// In en, this message translates to:
@@ -114126,11 +114384,11 @@ abstract class AppLocalizations {
   /// **'{amount} per {unit}'**
   String tillKeyPrice(String amount, String unit);
 
-  /// #4366 the till
+  /// On the key of an item with sizes or colours, which the till cannot sell, and said when the key is touched.
   ///
   /// In en, this message translates to:
-  /// **'There is nothing to sell yet. Add items in the stock first.'**
-  String get tillKeysEmpty;
+  /// **'Sizes and colours are sold with an invoice'**
+  String get tillKeyVariants;
 
   /// #4366 the till: the quick keys, the name of their help symbol
   ///
@@ -114371,12 +114629,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'A new layout is published for this till.'**
   String get tillLayoutNewPublished;
-
-  /// #4820 above the till's keys: its published layout keys no item the business sells (its category pages hold none)
-  ///
-  /// In en, this message translates to:
-  /// **'No key of this till\'s layout sells an item. Add item keys to the layout (Till, then Layout), or add items in the stock.'**
-  String get tillLayoutNoItemKey;
 
   /// #4448 the till layout editor
   ///
@@ -114696,11 +114948,23 @@ abstract class AppLocalizations {
   /// **'A sale to a customer or with a note is not made offline: it is made once the connection is back. The basket is kept.'**
   String get tillNeedsConnectionSale;
 
+  /// The button of a till without an item to sell: makes a new item.
+  ///
+  /// In en, this message translates to:
+  /// **'New item'**
+  String get tillNewItem;
+
   /// #4366 the till
   ///
   /// In en, this message translates to:
   /// **'Next customer'**
   String get tillNextCustomer;
+
+  /// Counter readiness: the till can sell no item.
+  ///
+  /// In en, this message translates to:
+  /// **'No item can be sold yet'**
+  String get tillNoItemToSell;
 
   /// #4932 till commissioning
   ///
@@ -114761,6 +115025,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No sale to print again yet.'**
   String get tillNothingToReprint;
+
+  /// The till has no item that can be sold.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing to sell yet'**
+  String get tillNothingToSell;
 
   /// #4373 the till sells offline: the banner
   ///
@@ -115049,6 +115319,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Selling reopened by the owner until {until}.'**
   String tillOutageReopened(String until);
+
+  /// On a page of the till that has no item. {page}: the name of the page.
+  ///
+  /// In en, this message translates to:
+  /// **'No item in {page} yet'**
+  String tillPageNoItem(String page);
+
+  /// On a page of the till whose items are placed for another screen size only. {page}: the name of the page.
+  ///
+  /// In en, this message translates to:
+  /// **'{page} has no item at this screen size'**
+  String tillPageOtherSize(String page);
 
   /// #4366 the till
   ///
@@ -115380,6 +115662,12 @@ abstract class AppLocalizations {
   /// **'Legal basis and proof'**
   String get tillReadinessEvidenceTitle;
 
+  /// Counter readiness: the read of the items failed.
+  ///
+  /// In en, this message translates to:
+  /// **'The items could not be read, so it is not known whether one can be sold.'**
+  String get tillReadinessItemsNotRead;
+
   /// #4371 the French till journal
   ///
   /// In en, this message translates to:
@@ -115397,6 +115685,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Counter readiness and settings'**
   String get tillReadinessOpen;
+
+  /// Counter readiness: the country allows the sale, but whether an item can be sold is not said as ready.
+  ///
+  /// In en, this message translates to:
+  /// **'The rules of the country are met.'**
+  String get tillReadinessRulesMet;
 
   /// #5229 the counter readiness: the summary when the till may sell
   ///

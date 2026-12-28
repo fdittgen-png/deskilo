@@ -15165,6 +15165,48 @@
   "@chargeCodesSubtitle": {
     "description": "Under the title of the page of the kinds of delivery charge"
   },
+  "chooseItemsFromPage": "A ticked item is on sale at the till. The till’s layout stays as it is: an item without a key on it, also not under “{page}”, is under “All items”.",
+  "@chooseItemsFromPage": {
+    "description": "Over the list of what is on sale, opened from a page of the till that has no item; page is the name of that page, a reference.",
+    "placeholders": {
+      "page": {
+        "type": "String",
+        "example": "Drinks"
+      }
+    }
+  },
+  "chooseItemsIntro": "A ticked item is on sale at the till.",
+  "@chooseItemsIntro": {
+    "description": "Over the list of what is on sale."
+  },
+  "chooseItemsLayout": "Open the till’s layout",
+  "@chooseItemsLayout": {
+    "description": "Opens the editor of the till layout from the list of what is on sale."
+  },
+  "chooseItemsNoMatch": "No item has this name.",
+  "@chooseItemsNoMatch": {
+    "description": "The search found no item."
+  },
+  "chooseItemsNone": "No item has a price yet. Make a new item, or give an item its price on its own page.",
+  "@chooseItemsNone": {
+    "description": "The list of what is on sale has nothing to offer."
+  },
+  "chooseItemsNotOnSale": "Not on sale",
+  "@chooseItemsNotOnSale": {
+    "description": "An item without a tick in the list of what is on sale."
+  },
+  "chooseItemsSearch": "Find an item",
+  "@chooseItemsSearch": {
+    "description": "The search of a long list of items."
+  },
+  "chooseItemsStale": "An item was changed in the meantime, so nothing was saved. The list is up to date again and your choices are kept: check them and save again.",
+  "@chooseItemsStale": {
+    "description": "The save of what is on sale was refused because an item changed since the list was read."
+  },
+  "chooseItemsVariants": "Sizes and colours: sold with an invoice",
+  "@chooseItemsVariants": {
+    "description": "An item kept in sizes or colours, in the list of what is on sale: the till cannot sell it."
+  },
   "chromeChipWithHint": "{label}, {hint}",
   "@chromeChipWithHint": {
     "description": "#4019 — the chip's announcement where it switches houses: the label, then the tooltip's words.",
@@ -36635,6 +36677,38 @@
       }
     }
   },
+  "instanceBusinessesClosed": "The server is closed: nobody can create a business here.",
+  "@instanceBusinessesClosed": {
+    "description": "Diagnostics page: the operator closed the server to new businesses"
+  },
+  "instanceBusinessesFull": "The server is full: nobody can create a business here.",
+  "@instanceBusinessesFull": {
+    "description": "Diagnostics page: the server has as many businesses as it takes, or more"
+  },
+  "instanceBusinessesOf": "{businesses} of {limit, plural, one{{limit} business} other{{limit} businesses}}",
+  "@instanceBusinessesOf": {
+    "description": "Diagnostics page: how many businesses are on the server, of how many it takes [not a count: businesses] it stands before \"of\", the word follows the limit",
+    "placeholders": {
+      "businesses": {
+        "type": "int"
+      },
+      "limit": {
+        "type": "int"
+      }
+    }
+  },
+  "instanceBusinessesOpen": "The server takes new businesses.",
+  "@instanceBusinessesOpen": {
+    "description": "Diagnostics page: the server takes new businesses"
+  },
+  "instanceBusinessesPairs": "A business and its test copy count as one.",
+  "@instanceBusinessesPairs": {
+    "description": "Diagnostics page: how the businesses are counted"
+  },
+  "instanceBusinessesTab": "Businesses",
+  "@instanceBusinessesTab": {
+    "description": "Diagnostics page of the server's operator: the tab on how many businesses the server holds"
+  },
   "instanceCallerHeaderCloudflare": "Behind Cloudflare",
   "@instanceCallerHeaderCloudflare": {
     "description": "#4788 installation console: the caller address header section"
@@ -36658,6 +36732,46 @@
   "instanceCallerHeaderUnknown": "This server does not state it yet.",
   "@instanceCallerHeaderUnknown": {
     "description": "#4788 installation console: the caller address header section"
+  },
+  "instanceCapacityChange": "Change the limit",
+  "@instanceCapacityChange": {
+    "description": "Diagnostics page: button and title of the form that changes how many businesses the server takes"
+  },
+  "instanceCapacityLimit": "Businesses this server takes",
+  "@instanceCapacityLimit": {
+    "description": "The form of the limit: the field with the number of businesses"
+  },
+  "instanceCapacityLimitHelper": "A number below what is there only stops new businesses. Nothing is deleted.",
+  "@instanceCapacityLimitHelper": {
+    "description": "The form of the limit: what a low number does"
+  },
+  "instanceCapacityLimitWrong": "Enter a whole number from {min} to {max}.",
+  "@instanceCapacityLimitWrong": {
+    "description": "The form of the limit: the number is no whole number between the two [not a count: min, max] the two ends of a range",
+    "placeholders": {
+      "min": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "instanceCapacityNotSaved": "The change was not saved. Try again.",
+  "@instanceCapacityNotSaved": {
+    "description": "The form of the limit: the change did not reach the server"
+  },
+  "instanceCapacityOpen": "Take new businesses",
+  "@instanceCapacityOpen": {
+    "description": "The form of the limit: the switch that opens or closes the server to new businesses"
+  },
+  "instanceCapacityOpenHint": "Off: nobody creates a business here. The businesses that are there go on.",
+  "@instanceCapacityOpenHint": {
+    "description": "The form of the limit: what the switch does when it is off"
+  },
+  "instanceCapacityUnknown": "This server does not say yet how many businesses it holds. Update it first.",
+  "@instanceCapacityUnknown": {
+    "description": "Diagnostics page: the server is older than this figure"
   },
   "instanceCheckToken": "Check the token",
   "@instanceCheckToken": {
@@ -36722,6 +36836,10 @@
   "instanceDatabasePassword": "Database password, chosen for you — copy it somewhere safe; the app never needs it again.",
   "@instanceDatabasePassword": {
     "description": "#977 instance wizard: instanceDatabasePassword"
+  },
+  "instanceDatabaseSize": "Size of the database",
+  "@instanceDatabaseSize": {
+    "description": "Diagnostics page: name of the figure, the size of the database"
   },
   "instanceDelegateAdd": "Delegate the role",
   "@instanceDelegateAdd": {
@@ -37426,6 +37544,10 @@
   "@instanceIntro": {
     "description": "#1827 B — instance operator console for the installation's assistants"
   },
+  "instanceLargestTables": "Largest tables",
+  "@instanceLargestTables": {
+    "description": "Diagnostics page: heading over the ten largest tables of the database"
+  },
   "instanceLoopbackHelp": "Claude Code, Cursor, VS Code and other assistants that run on a person's own computer. Each person still approves their own connection.",
   "@instanceLoopbackHelp": {
     "description": "#2145 assistant onboarding: instanceLoopbackHelp"
@@ -37507,6 +37629,30 @@
       }
     }
   },
+  "instanceNoticeFull": "This server is full: {businesses} of {limit, plural, one{{limit} business} other{{limit} businesses}}. Nobody can create a business until you change the limit under Diagnostics.",
+  "@instanceNoticeFull": {
+    "description": "A notice to the server's operators: the server has as many businesses as it takes. Diagnostics is the page where the limit is changed [not a count: businesses] it stands before \"of\", the word follows the limit",
+    "placeholders": {
+      "businesses": {
+        "type": "int"
+      },
+      "limit": {
+        "type": "int"
+      }
+    }
+  },
+  "instanceNoticeNearlyFull": "This server is nearly full: {businesses} of {limit, plural, one{{limit} business} other{{limit} businesses}}. Change the limit under Diagnostics.",
+  "@instanceNoticeNearlyFull": {
+    "description": "A notice to the server's operators: the server has reached 80 percent of the businesses it takes. Diagnostics is the page where the limit is changed [not a count: businesses] it stands before \"of\", the word follows the limit",
+    "placeholders": {
+      "businesses": {
+        "type": "int"
+      },
+      "limit": {
+        "type": "int"
+      }
+    }
+  },
   "instanceNoticeOperatorGrant": "The operator approved assistant access for {name}.",
   "@instanceNoticeOperatorGrant": {
     "description": "#2145 assistant onboarding: instanceNoticeOperatorGrant",
@@ -37564,6 +37710,10 @@
   "instanceOwnerTitle": "Instance owner",
   "@instanceOwnerTitle": {
     "description": "#1829 instance owner"
+  },
+  "instancePeople": "People with an account",
+  "@instancePeople": {
+    "description": "Diagnostics page: name of the figure, how many people have an account on the server"
   },
   "instanceProbeCheck": "Check the server",
   "@instanceProbeCheck": {
@@ -37711,6 +37861,33 @@
   "instanceSignInExplain": "Sign-in settings: e-mail confirmation on (a sign-up must click the link in its mail), and the app's links allowed for password resets and magic links.",
   "@instanceSignInExplain": {
     "description": "#977 instance wizard: instanceSignInExplain"
+  },
+  "instanceSizeGb": "{size} GB",
+  "@instanceSizeGb": {
+    "description": "A size in gigabytes, the number written as the reader writes it",
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "instanceSizeKb": "{size} kB",
+  "@instanceSizeKb": {
+    "description": "A size in kilobytes, the number written as the reader writes it",
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "instanceSizeMb": "{size} MB",
+  "@instanceSizeMb": {
+    "description": "A size in megabytes, the number written as the reader writes it",
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
   },
   "instanceStepAccount": "Account",
   "@instanceStepAccount": {
@@ -68388,6 +68565,10 @@
   "@refusalRosterPurchaseRunning": {
     "description": "refusal DKO14 purchase_running"
   },
+  "refusalServerTakesNoBusiness": "This server takes no new businesses at the moment. Ask its operator, or use another server.",
+  "@refusalServerTakesNoBusiness": {
+    "description": "the server refused a new business because it is full or its operator closed it; also the sentence the first step of creating a business shows instead of its form"
+  },
   "refusalServiceCategory": "This service category cannot be used: pick one the business has on offer, or ask the owner to bring it back.",
   "@refusalServiceCategory": {
     "description": "#4529 service categories: refusalServiceCategory"
@@ -74571,6 +74752,10 @@
   "@searchWordsSettingDunningFirstAfterDays": {
     "description": "never shown: everyday words, separated by commas, that lead the search to the setting \"Days to pay before the first reminder\"; words a person would type, not a translation"
   },
+  "searchWordsSettingInstanceBusinesses": "server full, capacity, limit, how many, new business, close server, tenants",
+  "@searchWordsSettingInstanceBusinesses": {
+    "description": "The words somebody may search for to find the settings of how many businesses the server takes"
+  },
   "searchWordsSettingLocaleDefaultCurrency": "euro, pound, dollar",
   "@searchWordsSettingLocaleDefaultCurrency": {
     "description": "never shown: everyday words, separated by commas, that lead the search to the setting \"Default currency\"; words a person would type, not a translation"
@@ -79757,6 +79942,14 @@
   "@settingChoiceCounterSecondPersonAbove": {
     "description": "a choice of the settings of the second person at the till"
   },
+  "settingChoiceInstanceClosed": "Closed",
+  "@settingChoiceInstanceClosed": {
+    "description": "Choice of instance.new_businesses: no new business"
+  },
+  "settingChoiceInstanceOpen": "Open until the server is full",
+  "@settingChoiceInstanceOpen": {
+    "description": "Choice of instance.new_businesses: new businesses until the server is full"
+  },
   "settingChoicePurchaseItemCostMethodAverage": "The average of its purchases",
   "@settingChoicePurchaseItemCostMethodAverage": {
     "description": "a choice of the setting \"The cost of an item in the margins is\", in a list of settings and in its form; it goes on from the name of the setting"
@@ -80253,6 +80446,14 @@
   "settingHintIdentityStatusReconcileSeconds": "Seconds between two refreshes of the identity statuses a workspace server holds. Keep it below the status lifetime.",
   "@settingHintIdentityStatusReconcileSeconds": {
     "description": "#2562 C2a enrolment: settingHintIdentityStatusReconcileSeconds"
+  },
+  "settingHintInstanceMaxBusinesses": "How many businesses this server takes. The server's operator changes it under Diagnostics.",
+  "@settingHintInstanceMaxBusinesses": {
+    "description": "Setting of the installation instance.max_businesses: what it decides and where it is changed"
+  },
+  "settingHintInstanceNewBusinesses": "Whether this server takes new businesses. The server's operator changes it under Diagnostics.",
+  "@settingHintInstanceNewBusinesses": {
+    "description": "Setting of the installation instance.new_businesses: what it decides and where it is changed"
   },
   "settingHintKpiCapacityRangeDays": "Fixed by the platform: the longest period one capacity figure may cover. It bounds the query.",
   "@settingHintKpiCapacityRangeDays": {
@@ -81109,6 +81310,14 @@
   "settingLabelIdentityStatusReconcileSeconds": "Identity status refresh",
   "@settingLabelIdentityStatusReconcileSeconds": {
     "description": "#2562 C2a enrolment: settingLabelIdentityStatusReconcileSeconds"
+  },
+  "settingLabelInstanceMaxBusinesses": "Businesses on this server",
+  "@settingLabelInstanceMaxBusinesses": {
+    "description": "Setting of the installation instance.max_businesses: its name"
+  },
+  "settingLabelInstanceNewBusinesses": "New businesses on this server",
+  "@settingLabelInstanceNewBusinesses": {
+    "description": "Setting of the installation instance.new_businesses: its name"
   },
   "settingLabelKpiCapacityRangeDays": "Capacity figure range",
   "@settingLabelKpiCapacityRangeDays": {
@@ -96531,6 +96740,14 @@
       }
     }
   },
+  "tillAllItems": "All items",
+  "@tillAllItems": {
+    "description": "The choice beside the pages of a till layout, and the button of a page without an item: every item the business sells."
+  },
+  "tillAskItemManager": "Ask somebody who manages the items.",
+  "@tillAskItemManager": {
+    "description": "In place of the buttons of a till without an item to sell, for who may not change the items."
+  },
   "tillAskedGives": "Weight: {weight}",
   "@tillAskedGives": {
     "description": "#4574 a weighed item sold by price",
@@ -96721,6 +96938,10 @@
         "type": "String"
       }
     }
+  },
+  "tillChooseItems": "Choose items",
+  "@tillChooseItems": {
+    "description": "The button of a till without an item to sell, and the title of the list it opens: what is on sale."
   },
   "tillCommissioningBasis": "Basis: {basis}",
   "@tillCommissioningBasis": {
@@ -97872,6 +98093,16 @@
   "@tillGapUnknown": {
     "description": "#4932 till commissioning"
   },
+  "tillItemsCanBeSold": "{count, plural, one{1 item can be sold} other{{count} items can be sold}}",
+  "@tillItemsCanBeSold": {
+    "description": "Counter readiness: how many items the till can sell; count is a number, a value.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
   "tillJournalArchiveBroken": "{count, plural, one{This archive does not hold together: one entry was removed, changed or moved, or its signature does not hold.} other{This archive does not hold together: {count} entries were removed, changed or moved, or their signatures do not hold.}}",
   "@tillJournalArchiveBroken": {
     "description": "#4371 the till journal screen",
@@ -98037,9 +98268,9 @@
       }
     }
   },
-  "tillKeysEmpty": "There is nothing to sell yet. Add items in the stock first.",
-  "@tillKeysEmpty": {
-    "description": "#4366 the till"
+  "tillKeyVariants": "Sizes and colours are sold with an invoice",
+  "@tillKeyVariants": {
+    "description": "On the key of an item with sizes or colours, which the till cannot sell, and said when the key is touched."
   },
   "tillKeysTitle": "Quick keys",
   "@tillKeysTitle": {
@@ -98236,10 +98467,6 @@
   "tillLayoutNewPublished": "A new layout is published for this till.",
   "@tillLayoutNewPublished": {
     "description": "#4448 part B: tillLayoutNewPublished — shown above the till keys once the sale is closed, when a newer layout is published."
-  },
-  "tillLayoutNoItemKey": "No key of this till's layout sells an item. Add item keys to the layout (Till, then Layout), or add items in the stock.",
-  "@tillLayoutNoItemKey": {
-    "description": "#4820 above the till's keys: its published layout keys no item the business sells (its category pages hold none)"
   },
   "tillLayoutNoRoom": "There is no free place for this widget on this grid.",
   "@tillLayoutNoRoom": {
@@ -98492,9 +98719,17 @@
   "@tillNeedsConnectionSale": {
     "description": "#4939 a sale with a customer or a note is not made offline"
   },
+  "tillNewItem": "New item",
+  "@tillNewItem": {
+    "description": "The button of a till without an item to sell: makes a new item."
+  },
   "tillNextCustomer": "Next customer",
   "@tillNextCustomer": {
     "description": "#4366 the till"
+  },
+  "tillNoItemToSell": "No item can be sold yet",
+  "@tillNoItemToSell": {
+    "description": "Counter readiness: the till can sell no item."
   },
   "tillNotCommissioned": "This till is not commissioned here yet.",
   "@tillNotCommissioned": {
@@ -98540,6 +98775,10 @@
   "tillNothingToReprint": "No sale to print again yet.",
   "@tillNothingToReprint": {
     "description": "#4476 Reprint with no sale yet"
+  },
+  "tillNothingToSell": "Nothing to sell yet",
+  "@tillNothingToSell": {
+    "description": "The till has no item that can be sold."
   },
   "tillOfflineBanner": "Offline — cash only. Sales are kept on this device and sent when the connection returns.",
   "@tillOfflineBanner": {
@@ -98799,6 +99038,24 @@
     "description": "#4932 till commissioning",
     "placeholders": {
       "until": {
+        "type": "String"
+      }
+    }
+  },
+  "tillPageNoItem": "No item in {page} yet",
+  "@tillPageNoItem": {
+    "description": "On a page of the till that has no item. {page}: the name of the page.",
+    "placeholders": {
+      "page": {
+        "type": "String"
+      }
+    }
+  },
+  "tillPageOtherSize": "{page} has no item at this screen size",
+  "@tillPageOtherSize": {
+    "description": "On a page of the till whose items are placed for another screen size only. {page}: the name of the page.",
+    "placeholders": {
+      "page": {
         "type": "String"
       }
     }
@@ -99080,6 +99337,10 @@
   "@tillReadinessEvidenceTitle": {
     "description": "#5229 the counter readiness: the collapsed section with each operation's legal basis and test proof"
   },
+  "tillReadinessItemsNotRead": "The items could not be read, so it is not known whether one can be sold.",
+  "@tillReadinessItemsNotRead": {
+    "description": "Counter readiness: the read of the items failed."
+  },
   "tillReadinessNotCertified": "Technical conditions of an unalterable till journal (France): the records are chained, signed and closed by period. Not certified: no certificate (NF 525 or equivalent) exists for this software.",
   "@tillReadinessNotCertified": {
     "description": "#4371 the French till journal"
@@ -99091,6 +99352,10 @@
   "tillReadinessOpen": "Counter readiness and settings",
   "@tillReadinessOpen": {
     "description": "#4184 the counter readiness"
+  },
+  "tillReadinessRulesMet": "The rules of the country are met.",
+  "@tillReadinessRulesMet": {
+    "description": "Counter readiness: the country allows the sale, but whether an item can be sold is not said as ready."
   },
   "tillReadinessSells": "Ready: the till may sell.",
   "@tillReadinessSells": {
