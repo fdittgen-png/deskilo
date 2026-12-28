@@ -6177,7 +6177,7 @@ routine public.document_charges_set(p_workspace_id uuid, p_member_id uuid, p_sen
 routine public.document_day(p_text text) -> date | function | invoker | immutable | exec:service_role | body:35b8a556fca7
 routine public.document_day_latest(p_from date) -> date | function | invoker | immutable | exec:service_role | body:2c2fc704b29c
 routine public.document_delivery_address_missing(p_header jsonb, p_lines jsonb) -> boolean | function | invoker | immutable | exec:service_role | body:4ca324caebe4
-routine public.document_goods_abroad(p_workspace_id uuid, p_subject uuid, p_header jsonb, p_lines jsonb, p_quote_id uuid, p_order_id uuid, p_sale jsonb) -> jsonb | function | definer | stable | exec:service_role | body:324fd6c924f4
+routine public.document_goods_abroad(p_workspace_id uuid, p_subject uuid, p_header jsonb, p_lines jsonb, p_quote_id uuid, p_order_id uuid, p_sale jsonb) -> jsonb | function | definer | stable | exec:service_role | body:e32cbd44a6da
 routine public.document_handover_clean(p_header jsonb) -> jsonb | function | invoker | immutable | exec:service_role | body:9f78c75cb334
 routine public.document_handover_defaults(p_workspace_id uuid, p_order_type text) -> jsonb | function | invoker | stable | exec:service_role | body:43d5aa5a0b54
 routine public.document_language_chosen(p_country text, p_on date) -> boolean | function | definer | stable | exec:service_role | body:cda292c53e27
@@ -6406,18 +6406,18 @@ routine public.goods_delivery_tracking(p_workspace_id uuid, p_source_kind text, 
 routine public.goods_delivery_unit_codes(p_workspace_id uuid, p_source_kind text, p_source_id uuid, p_lines jsonb) -> jsonb | function | definer | stable | exec:service_role | body:b9836ab45f59
 routine public.goods_delivery_unit_codes_asked(p_workspace_id uuid, p_source_kind text, p_source_id uuid) -> TABLE(line_id text, item_id uuid, line_unit text, code_unit text) | function | definer | stable | exec:service_role | body:91432ee2789e
 routine public.goods_delivery_unit_codes_json(p_workspace_id uuid, p_source_kind text, p_source_id uuid) -> jsonb | function | definer | stable | exec:service_role | body:01cdf015d8ff
-routine public.goods_free_mark(p_abroad jsonb, p_answer text, p_to text, p_delivered date, p_issued date) -> jsonb | function | invoker | immutable | exec:service_role | body:9b35019a69ef
+routine public.goods_free_mark(p_abroad jsonb, p_answer text, p_to text, p_delivered date, p_issued date) -> jsonb | function | invoker | stable | exec:service_role | body:fb2801607665
 routine public.goods_free_mention(p_country text, p_kind text, p_on date) -> text | function | definer | stable | exec:service_role | body:24fd2d91c804
-routine public.goods_free_missing(p_customer text, p_seller text, p_from text, p_to text, p_sale jsonb) -> text[] | function | invoker | stable | exec:service_role | body:4ea630116f3d
+routine public.goods_free_missing(p_customer text, p_seller text, p_from text, p_to text, p_sale jsonb) -> text[] | function | invoker | stable | exec:service_role | body:288ebc6b77b7
 routine public.goods_home_vat_records_append_only() -> trigger | function | invoker | volatile | exec:service_role | body:f64baf54137a
 routine public.goods_home_vat_said(p_quote_id uuid, p_order_id uuid) -> jsonb | function | definer | stable | exec:service_role | body:fbf7008d3ed1
 routine public.goods_home_vat_told(p_record goods_home_vat_records) -> jsonb | function | definer | stable | exec:service_role | body:1a98b1532492
-routine public.goods_place_state(p_country text, p_postal text) -> text | function | invoker | immutable | exec:service_role | body:25e5697f0d9e
+routine public.goods_place_state(p_country text, p_postal text, p_on date) -> text | function | definer | stable | exec:service_role | body:404279e835ec
 routine public.goods_rule_kept(p_answer jsonb, p_frozen jsonb) -> jsonb | function | invoker | immutable | exec:service_role | body:88e5125ded6f
 routine public.goods_sale_country(p_workspace_id uuid) -> text | function | definer | stable | exec:service_role | body:2d835ba1dc4a
-routine public.goods_sale_facts(p_workspace_id uuid, p_subject uuid, p_header jsonb, p_seller text, p_sale jsonb) -> jsonb | function | definer | stable | exec:service_role | body:70e3a4565c8e
+routine public.goods_sale_facts(p_workspace_id uuid, p_subject uuid, p_header jsonb, p_seller text, p_sale jsonb) -> jsonb | function | definer | stable | exec:service_role | body:88d0176695db
 routine public.goods_sale_postal(p_workspace_id uuid) -> text | function | definer | stable | exec:service_role | body:a89039d8aaf0
-routine public.goods_union_last_day(p_country text, p_delivered date) -> date | function | invoker | immutable | exec:service_role | body:76541abb6c81
+routine public.goods_union_last_day(p_country text, p_delivered date) -> date | function | definer | stable | exec:service_role | body:da0900159405
 routine public.goods_way_clean(p_header jsonb) -> jsonb | function | invoker | stable | exec:service_role | body:aa3083f1f365
 routine public.goods_way_sender(p_header jsonb) -> text | function | invoker | immutable | exec:service_role | body:0c9aa7a5c19c
 routine public.grant_database_admin_internal(p_target uuid, p_can_provision boolean, p_granted_by text) -> jsonb | function | definer | volatile | exec:service_role | body:f424674c09a4

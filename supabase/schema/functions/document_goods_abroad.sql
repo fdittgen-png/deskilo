@@ -57,6 +57,6 @@ begin
             then jsonb_build_object('term', p_header -> 'delivery_term'
                    || jsonb_build_object('senders', public.delivery_terms() -> (p_header #>> '{delivery_term,code}'))) else '{}'::jsonb end
     -- what an invoice freezes of it; a page of a customer at home has none
-    || case when v_sale is not null then jsonb_build_object('sale', v_sale - 'from_postal' - 'regime' - 'union' - 'export') else '{}'::jsonb end;
+    || case when v_sale is not null then jsonb_build_object('sale', v_sale - 'from_postal' - 'on' - 'regime' - 'union' - 'export') else '{}'::jsonb end;
 end
 $function$

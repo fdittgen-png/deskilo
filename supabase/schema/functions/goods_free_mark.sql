@@ -3,7 +3,7 @@
 CREATE OR REPLACE FUNCTION public.goods_free_mark(p_abroad jsonb, p_answer text, p_to text, p_delivered date, p_issued date)
  RETURNS jsonb
  LANGUAGE sql
- IMMUTABLE
+ STABLE
  SET search_path TO 'public'
 AS $function$
   select jsonb_build_object('kind', substr(p_answer, 6), 'from', p_abroad ->> 'from_country', 'to', p_to,

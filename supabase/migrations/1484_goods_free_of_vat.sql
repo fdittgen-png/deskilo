@@ -33,7 +33,29 @@ values
 ('exemption_text', 'DE', 'goods_export', '1900-01-01', '{"regime":"goods_export","text":"Steuerfreie Ausfuhrlieferung (§ 4 Nr. 1 Buchst. a, § 6 UStG)."}'::jsonb, '§ 4 no. 1 a, § 6 (1), § 14 (4) no. 8 UStG: a note that the sale is free of VAT, no fixed wording; not confirmed by a professional', false),
 ('exemption_text', 'DE', 'goods_union', '1900-01-01', '{"regime":"goods_union","text":"Steuerfreie innergemeinschaftliche Lieferung (§ 4 Nr. 1 Buchst. b, § 6a UStG)."}'::jsonb, '§ 4 no. 1 b, § 6a (1), § 14 (4) no. 8, § 14a (3) UStG: a note that the sale is free of VAT, no fixed wording; not confirmed by a professional', false),
 ('exemption_text', 'FR', 'goods_export', '1900-01-01', '{"regime":"goods_export","text":"Exonération de TVA, article 262 I du CGI (exportation)."}'::jsonb, 'CGI art. 262, I; BOI-TVA-CHAMP-30-30-10-10, § 1, 30; BOI-TVA-DECLA-30-20-20-10, § 490, 500; not confirmed by a professional', false),
-('exemption_text', 'FR', 'goods_union', '1900-01-01', '{"regime":"goods_union","text":"Exonération de TVA, article 262 ter I du CGI (livraison intracommunautaire)."}'::jsonb, 'CGI art. 262 ter, I; BOI-TVA-CHAMP-30-20-10, § 10, 50, 100; BOI-TVA-DECLA-30-20-20-10, § 490, 500; not confirmed by a professional', false)
+('exemption_text', 'FR', 'goods_union', '1900-01-01', '{"regime":"goods_union","text":"Exonération de TVA, article 262 ter I du CGI (livraison intracommunautaire)."}'::jsonb, 'CGI art. 262 ter, I; BOI-TVA-CHAMP-30-20-10, § 10, 50, 100; BOI-TVA-DECLA-30-20-20-10, § 490, 500; not confirmed by a professional', false),
+('issuing_gate', 'AX', 'goods_territory', '1900-01-01', '{"supported":false,"requires_tax_number":false,"national_channel_required":false}'::jsonb, 'Directive 2006/112/EC, art. 6: the Åland Islands; goods to and from there are not free of VAT here until somebody read their rules; not confirmed by a professional', false),
+('issuing_gate', 'BL', 'goods_territory', '1900-01-01', '{"supported":false,"requires_tax_number":false,"national_channel_required":false}'::jsonb, 'Directive 2006/112/EC, art. 6; CGI art. 294: a French territory with rules of its own; goods to and from there are not free of VAT here until somebody read their rules; not confirmed by a professional', false),
+('issuing_gate', 'DE', 'goods_territory', '1900-01-01', '{"supported":false,"requires_tax_number":false,"national_channel_required":false,"outside_vat_postal_codes":["27498","78266"]}'::jsonb, 'Directive 2006/112/EC, art. 6; § 1 (2) UStG: Helgoland and Büsingen; goods to and from there are not free of VAT here until somebody read their rules; not confirmed by a professional', false),
+('issuing_gate', 'DE', 'goods_union_next_month', '1900-01-01', '{"supported":true,"requires_tax_number":false,"national_channel_required":false}'::jsonb, '§ 13 (1) no. 6 UStG: with the invoice, at the latest at the end of the month after the delivery; without this row the 15th of that month (Directive 2006/112/EC, art. 67); not confirmed by a professional', false),
+('issuing_gate', 'ES', 'goods_territory', '1900-01-01', '{"supported":false,"requires_tax_number":false,"national_channel_required":false,"outside_vat_postal_codes":["35","38","51","52"]}'::jsonb, 'Directive 2006/112/EC, art. 6: the Canary Islands, Ceuta and Melilla; goods to and from there are not free of VAT here until somebody read their rules; not confirmed by a professional', false),
+('issuing_gate', 'FI', 'goods_territory', '1900-01-01', '{"supported":false,"requires_tax_number":false,"national_channel_required":false,"outside_vat_postal_codes":["22"]}'::jsonb, 'Directive 2006/112/EC, art. 6: the Åland Islands; goods to and from there are not free of VAT here until somebody read their rules; not confirmed by a professional', false),
+('issuing_gate', 'FR', 'goods_territory', '1900-01-01', '{"supported":false,"requires_tax_number":false,"national_channel_required":false,"outside_vat_postal_codes":["97","98"]}'::jsonb, 'Directive 2006/112/EC, art. 6, 7; CGI art. 294: the overseas departments and collectivities, and Monaco (98000); goods to and from there are not free of VAT here until somebody read their rules; not confirmed by a professional', false),
+('issuing_gate', 'GB', 'goods_territory', '1900-01-01', '{"supported":false,"requires_tax_number":false,"national_channel_required":false,"outside_vat_postal_codes":["BT"]}'::jsonb, 'Protocol on Ireland and Northern Ireland, art. 8: goods in Northern Ireland follow the rules of the Union; goods to and from there are not free of VAT here until somebody read their rules; not confirmed by a professional', false),
+('issuing_gate', 'GF', 'goods_territory', '1900-01-01', '{"supported":false,"requires_tax_number":false,"national_channel_required":false}'::jsonb, 'Directive 2006/112/EC, art. 6; CGI art. 294: a French territory with rules of its own; goods to and from there are not free of VAT here until somebody read their rules; not confirmed by a professional', false),
+('issuing_gate', 'GP', 'goods_territory', '1900-01-01', '{"supported":false,"requires_tax_number":false,"national_channel_required":false}'::jsonb, 'Directive 2006/112/EC, art. 6; CGI art. 294: a French territory with rules of its own; goods to and from there are not free of VAT here until somebody read their rules; not confirmed by a professional', false),
+('issuing_gate', 'GR', 'goods_territory', '1900-01-01', '{"supported":false,"requires_tax_number":false,"national_channel_required":false,"outside_vat_postal_codes":["63086"]}'::jsonb, 'Directive 2006/112/EC, art. 6: Mount Athos; goods to and from there are not free of VAT here until somebody read their rules; not confirmed by a professional', false),
+('issuing_gate', 'IT', 'goods_territory', '1900-01-01', '{"supported":false,"requires_tax_number":false,"national_channel_required":false,"outside_vat_postal_codes":["23041","22061"]}'::jsonb, 'Directive 2006/112/EC, art. 6: Livigno and Campione d''Italia; goods to and from there are not free of VAT here until somebody read their rules; not confirmed by a professional', false),
+('issuing_gate', 'MC', 'goods_territory', '1900-01-01', '{"supported":false,"requires_tax_number":false,"national_channel_required":false}'::jsonb, 'Directive 2006/112/EC, art. 7: Monaco counts as France; goods to and from there are not free of VAT here until somebody read their rules; not confirmed by a professional', false),
+('issuing_gate', 'MF', 'goods_territory', '1900-01-01', '{"supported":false,"requires_tax_number":false,"national_channel_required":false}'::jsonb, 'Directive 2006/112/EC, art. 6; CGI art. 294: a French territory with rules of its own; goods to and from there are not free of VAT here until somebody read their rules; not confirmed by a professional', false),
+('issuing_gate', 'MQ', 'goods_territory', '1900-01-01', '{"supported":false,"requires_tax_number":false,"national_channel_required":false}'::jsonb, 'Directive 2006/112/EC, art. 6; CGI art. 294: a French territory with rules of its own; goods to and from there are not free of VAT here until somebody read their rules; not confirmed by a professional', false),
+('issuing_gate', 'NC', 'goods_territory', '1900-01-01', '{"supported":false,"requires_tax_number":false,"national_channel_required":false}'::jsonb, 'Directive 2006/112/EC, art. 6; CGI art. 294: a French territory with rules of its own; goods to and from there are not free of VAT here until somebody read their rules; not confirmed by a professional', false),
+('issuing_gate', 'PF', 'goods_territory', '1900-01-01', '{"supported":false,"requires_tax_number":false,"national_channel_required":false}'::jsonb, 'Directive 2006/112/EC, art. 6; CGI art. 294: a French territory with rules of its own; goods to and from there are not free of VAT here until somebody read their rules; not confirmed by a professional', false),
+('issuing_gate', 'PM', 'goods_territory', '1900-01-01', '{"supported":false,"requires_tax_number":false,"national_channel_required":false}'::jsonb, 'Directive 2006/112/EC, art. 6; CGI art. 294: a French territory with rules of its own; goods to and from there are not free of VAT here until somebody read their rules; not confirmed by a professional', false),
+('issuing_gate', 'RE', 'goods_territory', '1900-01-01', '{"supported":false,"requires_tax_number":false,"national_channel_required":false}'::jsonb, 'Directive 2006/112/EC, art. 6; CGI art. 294: a French territory with rules of its own; goods to and from there are not free of VAT here until somebody read their rules; not confirmed by a professional', false),
+('issuing_gate', 'TF', 'goods_territory', '1900-01-01', '{"supported":false,"requires_tax_number":false,"national_channel_required":false}'::jsonb, 'Directive 2006/112/EC, art. 6; CGI art. 294: a French territory with rules of its own; goods to and from there are not free of VAT here until somebody read their rules; not confirmed by a professional', false),
+('issuing_gate', 'WF', 'goods_territory', '1900-01-01', '{"supported":false,"requires_tax_number":false,"national_channel_required":false}'::jsonb, 'Directive 2006/112/EC, art. 6; CGI art. 294: a French territory with rules of its own; goods to and from there are not free of VAT here until somebody read their rules; not confirmed by a professional', false),
+('issuing_gate', 'YT', 'goods_territory', '1900-01-01', '{"supported":false,"requires_tax_number":false,"national_channel_required":false}'::jsonb, 'Directive 2006/112/EC, art. 6; CGI art. 294: a French territory with rules of its own; goods to and from there are not free of VAT here until somebody read their rules; not confirmed by a professional', false)
 on conflict (domain, country, key, valid_from) do nothing;
 -- END GENERATED SEED
 
@@ -48,36 +70,49 @@ language sql stable security definer set search_path = public as $fn$
 $fn$;
 revoke execute on function public.goods_free_mention(text, text, date) from public, anon, authenticated;
 
--- The last day a sale inside the Union of a seller in [p_country] is stated on when its goods were delivered on [p_delivered]: in
--- France the 15th of the next month, in Germany within the next month.
+-- The last day a sale inside the Union of a seller in [p_country] is stated on when its goods were delivered on [p_delivered]: the
+-- 15th of the next month, or the end of it where the tax reference says so for the country.
 create function public.goods_union_last_day(p_country text, p_delivered date) returns date
-language sql immutable set search_path = public as $fn$
-  select case upper(btrim(p_country))
-    when 'FR' then (date_trunc('month', p_delivered::timestamp) + interval '1 month 14 days')::date
-    when 'DE' then (date_trunc('month', p_delivered::timestamp) + interval '2 months' - interval '1 day')::date end;
+language sql stable security definer set search_path = public as $fn$
+  select (date_trunc('month', p_delivered::timestamp) + case when exists (
+           select 1 from public.tax_reference t
+            where t.domain = 'issuing_gate' and t.key = 'goods_union_next_month' and t.country = public.eu_country_code(p_country)
+              and t.value ->> 'supported' = 'true' and t.valid_from <= p_delivered and (t.valid_to is null or t.valid_to > p_delivered))
+         then make_interval(months => 2, days => -1) else make_interval(months => 1, days => 14) end)::date;
 $fn$;
 revoke execute on function public.goods_union_last_day(text, date) from public, anon, authenticated;
 
--- What the postal code [p_postal] says about a place in [p_country]: 'open' where nothing read so far says how goods to or from it
--- are treated (a part of a member state outside its VAT, or a place outside a member state that counts as inside), 'asked' where
--- the country has such places and the code is missing or is none of that country, and 'settled' everywhere else. People write codes
--- with blanks, dashes and the country in front, so only letters and digits count, and the country's own sign is taken off.
-create function public.goods_place_state(p_country text, p_postal text) returns text
-language sql immutable set search_path = public as $fn$
+-- What the postal code [p_postal] says on the day [p_on] about a place in [p_country]: 'open' where the tax reference names it as a
+-- place whose rules for goods nobody read so far (a part of a member state outside its VAT, or a place outside a member state that
+-- counts as inside), 'asked' where the country has such places and the code is missing or is none of that country, and 'settled'
+-- everywhere else. People write codes with blanks, dashes and the country in front, so only letters and digits count, and the
+-- country's own sign is taken off.
+create function public.goods_place_state(p_country text, p_postal text, p_on date) returns text
+language sql stable security definer set search_path = public as $fn$
   select case
-      when c in ('MC', 'XI', 'GP', 'MQ', 'GF', 'RE', 'YT', 'BL', 'MF', 'PM', 'WF', 'PF', 'NC', 'TF', 'AX', 'IC', 'EA') then 'open'
-      -- a British code can begin like a country's sign (DE1, E1), so only its own signs are taken off
-      when c in ('GB', 'UK') then case when p ~ '^(GB|UK)?BT' then 'open'
-        when p ~ '^(GB|UK)?[A-Z]{1,2}[0-9][A-Z0-9]?[0-9][A-Z]{2}$' then 'settled' else 'asked' end
-      when s.sign is null then 'settled'
-      when p !~ ('^(' || s.sign || ')?[0-9]{5}$') then 'asked'
-      when right(p, 5) ~ s.places then 'open' else 'settled' end
-    from (select upper(btrim(coalesce(p_country, ''))) c, upper(regexp_replace(coalesce(p_postal, ''), '[^A-Za-z0-9]', '', 'g')) p) x
-    left join (values ('FR', 'FR|F', '^9[78]'), ('ES', 'ES|E', '^(35|38|51|52)'), ('IT', 'IT|I', '^(23041|22061)$'),
-                      ('DE', 'DE|D', '^(27498|78266)$'), ('FI', 'FI|AX', '^22'), ('GR', 'GR|EL', '^63086$'), ('EL', 'GR|EL', '^63086$'))
-              s (country, sign, places) on s.country = x.c;
+      when r.value is null then 'settled'
+      when r.codes is null then 'open'
+      -- where the places have codes of digits the country has codes of five digits; the others are British ones, and those can
+      -- begin like a sign of one letter (E1, G1), so only the whole sign is taken off them
+      when r.digits and n.code !~ ('^(' || c.country || '|' || left(c.country, 1) || ')?[0-9]{5}$') then 'asked'
+      when exists (select 1 from unnest(r.codes) o where starts_with(case when r.digits then right(n.code, 5) else regexp_replace(n.code, '^' || c.country, '') end, o))
+        then 'open'
+      when not r.digits and n.code !~ ('^(' || c.country || ')?[A-Z]{1,2}[0-9][A-Z0-9]?[0-9][A-Z]{2}$') then 'asked'
+      else 'settled' end
+    from (select public.eu_country_code(p_country) country, upper(regexp_replace(coalesce(p_postal, ''), '[^A-Za-z0-9]', '', 'g')) code) c
+    -- the second sign some countries have is read as the first
+    cross join lateral (select case when c.country = 'FI' then regexp_replace(c.code, '^AX', 'FI') when c.country = 'GR' then regexp_replace(c.code, '^EL', 'GR')
+                                    when c.country = 'GB' then regexp_replace(c.code, '^UK', 'GB') else c.code end code) n
+    left join lateral (select x.value, x.codes, not exists (select 1 from unnest(x.codes) o where o !~ '^[0-9]+$') digits
+                         from (select t.value, case when t.value ? 'outside_vat_postal_codes'
+                                                    then array(select jsonb_array_elements_text(t.value -> 'outside_vat_postal_codes')) end codes
+                                 from public.tax_reference t
+                                where t.domain = 'issuing_gate' and t.key = 'goods_territory' and t.country = c.country
+                                  -- without a day the row that stays in force counts, never no row
+                                  and t.valid_from <= coalesce(p_on, 'infinity') and (t.valid_to is null or t.valid_to > coalesce(p_on, 'infinity'))
+                                order by t.valid_from desc limit 1) x) r on true;
 $fn$;
-revoke execute on function public.goods_place_state(text, text) from public, anon, authenticated;
+revoke execute on function public.goods_place_state(text, text, date) from public, anon, authenticated;
 
 -- ── who sends the goods ─────────────────────────────────────────────────────────────────────────────────────────────────
 -- The header [p_header] of a quote or an order with the way of its goods checked: who sends them, and for goods the customer
@@ -135,7 +170,7 @@ language sql stable security definer set search_path = public as $fn$
   select jsonb_build_object(
     'union', public.goods_free_mention(p_seller, 'union', x.today) is not null,
     'export', public.goods_free_mention(p_seller, 'export', x.today) is not null,
-    'regime', x.vat_regime, 'capacity', public.invoice_legal_snapshot(p_workspace_id, p_subject, '{}'::jsonb) ->> 'buyer_capacity',
+    'on', x.today, 'regime', x.vat_regime, 'capacity', public.invoice_legal_snapshot(p_workspace_id, p_subject, '{}'::jsonb) ->> 'buyer_capacity',
     'vat_id', x.number, 'sender', public.goods_way_sender(p_header), 'deposit', coalesce((p_sale ->> 'deposit')::boolean, false),
     'checked_on', (x.vies_checked_at at time zone x.tz)::date, 'consultation', coalesce(x.vies_consultation, ''),
     'check', case
@@ -158,18 +193,20 @@ create function public.goods_free_missing(p_customer text, p_seller text, p_from
 language plpgsql stable set search_path = public as $fn$
 declare
   v_missing text[] := '{}';
+  v_from text := public.goods_place_state(p_from, p_sale ->> 'from_postal', (p_sale ->> 'on')::date);
+  v_place text := public.goods_place_state(p_to, p_sale ->> 'to_postal', (p_sale ->> 'on')::date);
   v_number text := public.eu_country_code(public.vies_vat_parts(p_sale ->> 'vat_id', '') ->> 'country');
   v_union boolean := public.is_eu_country(p_to);
 begin
   if p_to = '' or public.country_known(p_to, 'postal') is not true then return array['delivery_country']; end if;
   if coalesce((p_sale ->> 'deposit')::boolean, false) then return array['deposit']; end if;
-  if 'open' in (public.goods_place_state(p_from, p_sale ->> 'from_postal'), public.goods_place_state(p_to, p_sale ->> 'to_postal')) then
+  if 'open' in (v_from, v_place) then
     return array['territory'];
   end if;
   if p_sale ->> 'sender' is null then v_missing := array['sender']; end if;
   -- a place that may lie outside the VAT of its country is neither taken for a usual one nor refused: its code is asked for
-  if public.goods_place_state(p_from, p_sale ->> 'from_postal') = 'asked' then v_missing := v_missing || 'from_postal_code'::text; end if;
-  if public.goods_place_state(p_to, p_sale ->> 'to_postal') = 'asked' then v_missing := v_missing || 'postal_code'::text; end if;
+  if v_from = 'asked' then v_missing := v_missing || 'from_postal_code'::text; end if;
+  if v_place = 'asked' then v_missing := v_missing || 'postal_code'::text; end if;
   if not v_union then
     return case when p_sale ->> 'sender' in ('customer', 'carrier_customer') then array['sender_customer'] else v_missing end;
   end if;
@@ -288,7 +325,7 @@ begin
             then jsonb_build_object('term', p_header -> 'delivery_term'
                    || jsonb_build_object('senders', public.delivery_terms() -> (p_header #>> '{delivery_term,code}'))) else '{}'::jsonb end
     -- what an invoice freezes of it; a page of a customer at home has none
-    || case when v_sale is not null then jsonb_build_object('sale', v_sale - 'from_postal' - 'regime' - 'union' - 'export') else '{}'::jsonb end;
+    || case when v_sale is not null then jsonb_build_object('sale', v_sale - 'from_postal' - 'on' - 'regime' - 'union' - 'export') else '{}'::jsonb end;
 end
 $fn$;
 revoke execute on function public.document_goods_abroad(uuid, uuid, jsonb, jsonb, uuid, uuid, jsonb) from public, anon, authenticated;
@@ -304,6 +341,7 @@ language sql immutable set search_path = public as $fn$
      cross join lateral jsonb_array_elements_text(coalesce(l -> 'missing', jsonb_build_array(l -> 'answer'))) with ordinality w (word, i)
      where l ->> 'answer' not in ('ok', 'free_union', 'free_export') group by 1) x;
 $fn$;
+revoke execute on function public.goods_abroad_missing(jsonb) from public, anon, authenticated;
 
 -- ── the invoice ─────────────────────────────────────────────────────────────────────────────────────────────────────────
 select pg_temp.patch('public.invoice_goods_abroad(public.standalone_invoice_drafts)', array[array[
@@ -315,7 +353,7 @@ select pg_temp.patch('public.invoice_goods_abroad(public.standalone_invoice_draf
 -- What the line [p_line] of the answer [p_abroad] freezes when it is without VAT, for goods delivered on [p_delivered] and an invoice
 -- of [p_issued]: which way, from, to, who sends them and the day of delivery; inside the Union also the day the sale is stated on.
 create function public.goods_free_mark(p_abroad jsonb, p_answer text, p_to text, p_delivered date, p_issued date) returns jsonb
-language sql immutable set search_path = public as $fn$
+language sql stable set search_path = public as $fn$
   select jsonb_build_object('kind', substr(p_answer, 6), 'from', p_abroad ->> 'from_country', 'to', p_to,
                             'sender', p_abroad #>> '{sale,sender}', 'delivered_on', p_delivered)
          || case when p_answer = 'free_union' then jsonb_build_object('day',

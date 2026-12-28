@@ -3,7 +3,7 @@
 -- official text beside each, then an order to Germany and one to Switzerland from the page to the invoice, the return and the
 -- credit note. Rolled back.
 begin;
-select plan(81);
+select plan(84);
 
 create function pg_temp.u(n int) returns uuid language sql immutable as $$
   select ('00000000-0000-4000-8000-0000a1b4' || lpad(n::text, 4, '0'))::uuid;
@@ -163,6 +163,14 @@ select is(concat_ws(' ', public.goods_union_last_day('FR', '2026-12-05'), public
 
 select is(array_to_string(public.goods_free_missing('US', 'FR', 'FR', 'US', '{"sender": "business", "to_postal": "10001"}'), ' '), 'from_postal_code',
   'the place the goods leave from is asked for its postal code too');
+
+-- the places and the later last day stand in the tax reference, and a row of a later day does not count before it
+select is(array(select public.goods_union_last_day(x.c, x.d::date) from (values (1, 'FR', '2026-01-31'), (2, 'DE', '2026-01-31'), (3, 'DE', '2026-12-05')) x (i, c, d) order by x.i),
+  array['2026-02-15', '2026-02-28', '2027-01-31']::date[], 'the 15th of the next month, in Germany the end of it');
+insert into public.tax_reference (domain, country, key, valid_from, value, source) values ('issuing_gate', 'AT', 'goods_territory', '2027-01-01',
+  '{"supported": false, "requires_tax_number": false, "national_channel_required": false, "outside_vat_postal_codes": ["6691"]}', 'a fixture');
+select is(array[public.goods_place_state('AT', '66911', '2026-12-31'), public.goods_place_state('AT', '66911', '2027-01-01'), public.goods_place_state('MC', '', null)],
+  array['settled', 'open', 'open'], 'a place counts from the day its row names');
 
 -- ── from the order to the invoice ──
 create function pg_temp.party(p_company text, p_country text) returns jsonb language sql immutable as $$
@@ -346,5 +354,7 @@ do $$ begin
 end $$;
 select is((select concat_ws(' ', l ->> 'vat_category', l ->> 'amount_cents') || ' / ' || pg_temp.stated(i.id) from public.invoices i, jsonb_array_elements(i.lines) l
             where i.credit_of_invoice_id = current_setting('i.de')::uuid), 'K -2000 / K -2000 ' || pg_temp.today(), 'a credit note takes the sale back, on its own day');
+select is((select l #>> '{commercial,tax_facts,free_of_vat,to}' from public.invoices i, jsonb_array_elements(i.lines) l where i.credit_of_invoice_id = current_setting('i.de')::uuid),
+  'DE', 'and says the country the goods went to, as its electronic form must');
 select * from finish();
 rollback;

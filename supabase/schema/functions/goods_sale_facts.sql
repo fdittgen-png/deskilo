@@ -9,7 +9,7 @@ AS $function$
   select jsonb_build_object(
     'union', public.goods_free_mention(p_seller, 'union', x.today) is not null,
     'export', public.goods_free_mention(p_seller, 'export', x.today) is not null,
-    'regime', x.vat_regime, 'capacity', public.invoice_legal_snapshot(p_workspace_id, p_subject, '{}'::jsonb) ->> 'buyer_capacity',
+    'on', x.today, 'regime', x.vat_regime, 'capacity', public.invoice_legal_snapshot(p_workspace_id, p_subject, '{}'::jsonb) ->> 'buyer_capacity',
     'vat_id', x.number, 'sender', public.goods_way_sender(p_header), 'deposit', coalesce((p_sale ->> 'deposit')::boolean, false),
     'checked_on', (x.vies_checked_at at time zone x.tz)::date, 'consultation', coalesce(x.vies_consultation, ''),
     'check', case
