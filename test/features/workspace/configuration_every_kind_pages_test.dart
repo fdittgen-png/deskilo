@@ -191,6 +191,28 @@ void main() {
     expect(chosen, Routes.sessionProducts);
   });
 
+  testWidgets('a price to fill in is something to do, never called not applied', (tester) async {
+    await pumpApp(
+      tester,
+      Builder(
+        builder: (context) => TextButton(
+          key: const ValueKey('open'),
+          onPressed: () => showConfigurationRefusals(
+            context,
+            const [ConfigurationRefusal(entity: 'services', code: ConfigurationRefusalCode.price, name: 'Yoga', field: 'price')],
+            ConfigurationOrigin.template,
+          ),
+          child: const Text('go'),
+        ),
+      ),
+      overrides: standardTestOverrides(),
+    );
+    await _tap(tester, const ValueKey('open'));
+    expect(find.text('Not applied'), findsNothing);
+    expect(find.text('Still to be done here'), findsOneWidget);
+    expect(find.textContaining('Yoga'), findsOneWidget);
+  });
+
   testWidgets('after the apply the classes without a teacher are named, with the way to the page', (tester) async {
     final localSetup = FakeLocalSetupRepository(
       needs: {
