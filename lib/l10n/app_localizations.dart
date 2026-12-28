@@ -51524,6 +51524,12 @@ abstract class AppLocalizations {
   /// **'On since {date}, switched on by {person}.'**
   String linkAutoAcceptSinceBy(String date, String person);
 
+  /// Snack: a link to a web page, an e-mail or a telephone number was not opened by the system
+  ///
+  /// In en, this message translates to:
+  /// **'The link did not open. No app on this device took it.'**
+  String get linkNotOpened;
+
   /// Shown as the text in linked accounts screen (auth).
   ///
   /// In en, this message translates to:
@@ -118693,6 +118699,12 @@ abstract class AppLocalizations {
   /// **'{name}: {text}'**
   String whatsappHandoverQuoteTheirs(String name, String text);
 
+  /// In a browser: the server confirmed the text and the number, and a second tap opens WhatsApp
+  ///
+  /// In en, this message translates to:
+  /// **'Everything is checked. Tap once more to open WhatsApp.'**
+  String get whatsappHandoverReady;
+
   /// Going on in WhatsApp from a conversation: Text
   ///
   /// In en, this message translates to:
@@ -118765,7 +118777,7 @@ abstract class AppLocalizations {
   /// **'WhatsApp number saved'**
   String get whatsappSaved;
 
-  /// Button
+  /// Button in the sheet that asks for a number: shares the own number with this one person and sends the question for theirs
   ///
   /// In en, this message translates to:
   /// **'Share my number with {name} and ask for theirs'**
@@ -118783,7 +118795,7 @@ abstract class AppLocalizations {
   /// **'Shall we go on in WhatsApp? I have shared my number with you. You can enter yours here and choose who sees it: {link}'**
   String whatsappShareAskMessage(String link);
 
-  /// Button
+  /// Button in a conversation: shares the own WhatsApp number with this one person only
   ///
   /// In en, this message translates to:
   /// **'Share my number with {name}'**
@@ -118806,6 +118818,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count, plural, =0{Shared with nobody} one{Shared with {count} person} other{Shared with {count} people}}'**
   String whatsappSharedWith(int count);
+
+  /// Me, Who sees me: another installation of the person did not answer, so its shares are not known
+  ///
+  /// In en, this message translates to:
+  /// **'With whom you share your number on {host} cannot be read now.'**
+  String whatsappSharesUnread(String host);
 
   /// Ends the share of the own number
   ///

@@ -29,7 +29,6 @@ import '../../application/directory_card.dart';
 import '../../domain/directory_status.dart';
 import '../../providers/directory_providers.dart';
 import '../member_profile_link.dart';
-import '../whatsapp_chat.dart';
 import '../widgets/directory_member_row.dart';
 
 
@@ -214,8 +213,9 @@ class _DirectoryScreenState extends ConsumerState<DirectoryScreen> {
                         targetNames: targets,
                         now: now,
                       ),
-                      onWhatsapp: () => unawaited(
-                          chatOnWhatsapp(context, ref, profiles[member.userId], names[member.id] ?? '')),
+                      onWhatsapp: () => unawaited(WhatsappChat(profiles[member.userId]?.id,
+                              profiles[member.userId]?.whatsappEntry, names[member.id] ?? '')
+                          .open(context, ref)),
                       onOpenReservation: (reservation) =>
                           _openReservation(context, reservation),
                       // #825 — the member page when its flag is on.

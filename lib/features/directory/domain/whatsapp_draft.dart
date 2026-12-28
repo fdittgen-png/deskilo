@@ -7,10 +7,15 @@ import 'whatsapp_handover.dart';
 /// The text for WhatsApp while a person writes in it. The app writes three things of it: what it is [about], the quoted
 /// messages and the [link] back. Every other word is the person's, and no choice of the sheet overwrites one of those.
 class WhatsappDraft {
-  WhatsappDraft({required String about, this.link = ''})
-      : about = cutAtWord(_oneLine(about), WhatsappHandoverRules.maxText ~/ 4);
+  WhatsappDraft({required String about, String subject = '', this.link = ''})
+      : _plain = _first(about),
+        about = _first([about, subject].where((s) => s.isNotEmpty).join(_between));
 
-  final String about;
+  /// The first line: from which conversation the text comes, and what that is about.
+  String about;
+
+  /// The first line without what the conversation is about.
+  final String _plain;
   final String link;
 
   /// The quotations as the app wrote them last, by the message they are of.
@@ -57,6 +62,18 @@ class WhatsappDraft {
     return lines.join('\n').trim();
   }
 
+  /// [text] without what the conversation is about, also where the person moved it or wrote around it. A quotation keeps its
+  /// own words: the server is asked about each of those by itself.
+  String withoutSubject(String text) {
+    final said = about.startsWith(_plain) ? about.substring(_plain.length) : '';
+    about = _plain;
+    if (said.isEmpty) return text;
+    final lines = text.split('\n');
+    final whole = lines.any((line) => !line.startsWith(_mark) && line.contains(said));
+    final words = whole ? said : said.replaceFirst(_between, '');
+    return [for (final line in lines) line.startsWith(_mark) ? line : line.replaceAll(words, '')].join('\n').trim();
+  }
+
   /// [text] without the whole context: what the person wrote besides. Every quotation goes, also one the person changed;
   /// [withContext] brings all of it back.
   String withoutContext(String text) {
@@ -100,9 +117,15 @@ class WhatsappDraft {
     return Map.fromEntries(cut.reversed);
   }
 
+  /// [about] as the first line, which leaves room for the rest.
+  static String _first(String about) => cutAtWord(_oneLine(about), WhatsappHandoverRules.maxText ~/ 4);
+
   static String _oneLine(String text) => text.replaceAll(RegExp(r'\s*\n\s*'), ' ').trim();
 
   static String _joined(List<String> lines) => lines.where((line) => line.trim().isNotEmpty).join('\n');
+
+  /// What stands between the conversation and what it is about.
+  static const _between = ' · ';
 
   /// How WhatsApp writes a quotation.
   static const _mark = '> ';

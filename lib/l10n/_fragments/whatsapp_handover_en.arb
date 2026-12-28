@@ -169,7 +169,7 @@
   },
   "whatsappShareAndAsk": "Share my number with {name} and ask for theirs",
   "@whatsappShareAndAsk": {
-    "description": "Button",
+    "description": "Button in the sheet that asks for a number: shares the own number with this one person and sends the question for theirs",
     "placeholders": {
       "name": {
         "type": "String"
@@ -222,7 +222,7 @@
   },
   "whatsappShareWith": "Share my number with {name}",
   "@whatsappShareWith": {
-    "description": "Button",
+    "description": "Button in a conversation: shares the own WhatsApp number with this one person only",
     "placeholders": {
       "name": {
         "type": "String"
@@ -262,5 +262,22 @@
         "type": "String"
       }
     }
+  },
+  "whatsappHandoverReady": "Everything is checked. Tap once more to open WhatsApp.",
+  "@whatsappHandoverReady": {
+    "description": "In a browser: the server confirmed the text and the number, and a second tap opens WhatsApp"
+  },
+  "whatsappSharesUnread": "With whom you share your number on {host} cannot be read now.",
+  "@whatsappSharesUnread": {
+    "description": "Me, Who sees me: another installation of the person did not answer, so its shares are not known",
+    "placeholders": {
+      "host": {
+        "type": "String"
+      }
+    }
+  },
+  "linkNotOpened": "The link did not open. No app on this device took it.",
+  "@linkNotOpened": {
+    "description": "Snack: a link to a web page, an e-mail or a telephone number was not opened by the system"
   }
 }

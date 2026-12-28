@@ -33,11 +33,7 @@ Future<bool> shareWhatsappNumber(BuildContext context, WidgetRef ref, WhatsappPl
     errorText: context.l10n.portalActionFailed,
     action: () => ref.read(messengerActionsProvider(source: place.source)).shareWhatsapp(place.kind, place.id, on: on),
   );
-  if (context.mounted) {
-    ref
-      ..invalidate(answer)
-      ..invalidate(whatsappSharesProvider);
-  }
+  if (context.mounted) readWhatsappAgain(ref);
   return done;
 }
 

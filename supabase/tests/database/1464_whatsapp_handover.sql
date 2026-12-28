@@ -2,7 +2,7 @@
 -- Two people go on in WhatsApp from their conversation: who gets the number of the other one, the line that stays in the
 -- conversation, and the question for a number. The same for a conversation of a business and one between two people.
 begin;
-select plan(105);
+select plan(110);
 
 -- The people: a and b belong to the same business, c is a stranger to both, m is a member without an account.
 create function pg_temp.id(p text) returns uuid language sql immutable as $$
@@ -294,8 +294,32 @@ set local role authenticated;
 select pg_temp.actor('a1');
 select is(public.whatsapp_handover_v1('conversation',pg_temp.id('e1'),array[pg_temp.id('92'),pg_temp.id('93'),pg_temp.id('94'),pg_temp.id('99')]) -> 'messages',
   jsonb_build_object(pg_temp.id('92'),'Free words'),'only what may go along comes back: nothing kept back, deleted or of another conversation');
+reset role;
+-- Between two people: words of their own, words brought from a conversation of the business, and those brought on once more.
+insert into public.account_messages(id,conversation_id,author_id,body,forwarded_from) values
+ (pg_temp.id('95'),pg_temp.id('e5'),pg_temp.id('b1'),'Own words',null),
+ (pg_temp.id('96'),pg_temp.id('e5'),pg_temp.id('b1'),'Free words',jsonb_build_object('kind','member_note','message_id',pg_temp.id('92'))),
+ (pg_temp.id('97'),pg_temp.id('e5'),pg_temp.id('a1'),'Free words',jsonb_build_object('kind','account_message','message_id',pg_temp.id('96')));
+insert into public.account_messages(id,conversation_id,author_id,body)
+select pg_temp.id('8'||n),pg_temp.id('e5'),pg_temp.id('b1'),'More words '||n from generate_series(1,6) n;
+create function pg_temp.along(p_kind text, p_conv text, p_ids text[]) returns text language sql as $$
+ select coalesce(string_agg(right(k,2),' ' order by k),'') from jsonb_object_keys(public.whatsapp_handover_v1(p_kind,pg_temp.id(p_conv),
+   (select array_agg(pg_temp.id(i)) from unnest(p_ids) i)) -> 'messages') k; $$;
+grant execute on all functions in schema pg_temp to authenticated;
+set local role authenticated;
+select is(pg_temp.along('account_conversation','e5',array['95','96','97']),'95 96 97','the business lets messages be passed on: all go along');
+select is(pg_temp.along('account_conversation','e5',array['81','82','83','84','85','86']),'81 82 83 84 85 86','the last messages and the one the subject comes from are answered together');
+reset role;
+update public.workspaces set feature_flags = feature_flags || '{"messageForwarding":false}' where id = pg_temp.id('f1');
+set local role authenticated;
+select is(pg_temp.along('conversation','e1',array['92']),'','a business that passes nothing on keeps its own conversation back');
+select is(pg_temp.along('account_conversation','e5',array['95','96','97']),'95','and what was brought from there between two people, also over a second step');
+select throws_ok($$select public.whatsapp_may_go_along('{}'::jsonb)$$,'42501',null,'no caller asks about a single message');
+reset role;
+update public.workspaces set feature_flags = feature_flags || '{"messageForwarding":true}' where id = pg_temp.id('f1');
 
 -- ── Erasing an account ──
+set local role authenticated;
 select pg_temp.actor('b1');
 do $$ begin perform public.whatsapp_share_v1('conversation',pg_temp.id('e1'),true); end $$;
 select is(jsonb_array_length(public.my_whatsapp_shares_v1()),1,'b shares with a');

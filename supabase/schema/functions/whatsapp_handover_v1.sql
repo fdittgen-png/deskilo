@@ -42,9 +42,8 @@ begin
     select coalesce(jsonb_object_agg(x.id, x.src -> 'body'), '{}'::jsonb)
       from (select i.id, public.message_source(case p_kind when 'conversation' then 'member_note' else 'account_message' end,
                                                i.id) as src
-              from (select distinct u.id from unnest(p_messages) u(id) limit 5) i) x
+              from (select distinct u.id from unnest(p_messages) u(id) limit 20) i) x
      where x.src ->> 'context_id' = p_conversation::text
-       and not (x.src ->> 'no_forward')::boolean and not (x.src ->> 'is_notice')::boolean
-       and (v_pair.workspace_id is null or public.feature_effective(v_pair.workspace_id, 'messageForwarding'))));
+       and public.whatsapp_may_go_along(x.src)));
 end;
 $function$

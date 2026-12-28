@@ -1,5 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -17,11 +19,11 @@ import '../../domain/messenger.dart';
 
 /// Asks the server once more whether WhatsApp may be opened, with which number, and which of the messages with these ids may
 /// still go along; null when it could not be asked.
-typedef WhatsappFresh = Future<WhatsappHandover?> Function(List<String> messages);
+typedef WhatsappFresh = Future<WhatsappHandover?> Function(WidgetRef ref, List<String> messages);
 
-/// What can go along: the first line of the text, the messages of the conversation, the newest first, and the link back to
-/// it. Of somebody met outside a conversation there is only the first line.
-typedef WhatsappAlong = ({String about, List<WhatsappMessage> messages, String link});
+/// What can go along: the first line of the text, what the conversation is about, its messages, the newest first, and the
+/// link back to it. Of somebody met outside a conversation there is only the first line.
+typedef WhatsappAlong = ({String about, WhatsappSubject? subject, List<WhatsappMessage> messages, String link});
 
 /// Shows what goes along to WhatsApp before it goes, and opens the chat with [entry]. Answers whether the person may have
 /// gone on there: WhatsApp was opened, or the text was copied for it.
@@ -76,8 +78,11 @@ enum _Said {
   /// A browser does not say whether the page opened.
   unsure,
 
-  /// The number or a message is another one now; nothing was opened.
+  /// The number, a message or what the conversation is about is not the same any more; nothing was opened.
   changed,
+
+  /// The server confirmed what is on the sheet; a browser opens it with the next tap.
+  ready,
 
   /// The number is not to be seen any more; nothing can be opened.
   gone,
@@ -90,16 +95,21 @@ enum _Said {
 
 class _WhatsappHandoverSheetState extends ConsumerState<WhatsappHandoverSheet> {
   final _text = TextEditingController();
-  late final _draft = WhatsappDraft(about: widget.along.about, link: widget.along.link);
+  late final _draft = WhatsappDraft(
+      about: widget.along.about, subject: widget.along.subject?.words ?? '', link: widget.along.link);
   late PhoneEntry _entry = widget.entry;
   late List<WhatsappMessage> _messages = widget.along.messages;
+  late WhatsappSubject? _subject = widget.along.subject;
   int _count = 1;
   bool _context = true;
   bool _asking = false;
   _Said _said = _Said.nothing;
 
-  /// Runs since the server confirmed everything on the sheet.
-  final _confirmed = Stopwatch();
+  /// The choice the server confirmed last, as [_choice] names it; null when nothing on the sheet is confirmed.
+  String? _confirmed;
+
+  /// Counts the questions to the server: only the answer to the last one is used.
+  int _question = 0;
 
   /// Whether the text was written once; the words of the app need the language of the person.
   bool _started = false;
@@ -113,6 +123,8 @@ class _WhatsappHandoverSheetState extends ConsumerState<WhatsappHandoverSheet> {
     if (_started) return;
     _started = true;
     _text.text = _draft.start(_quoted());
+    // The sheet opens with what the server has just answered.
+    _confirmed = _choice;
   }
 
   @override
@@ -137,53 +149,86 @@ class _WhatsappHandoverSheetState extends ConsumerState<WhatsappHandoverSheet> {
     };
   }
 
+  /// The message the conversation is about, while that goes along.
+  WhatsappSubject? get _about => _context ? _subject : null;
+
+  /// Exactly what a confirmation is for: the number, the messages taken along and the one that says what it is about.
+  String get _choice => [whatsappLink(_entry), for (final m in _taken) m.id, 'about', _about?.id].join(' ');
+
   /// Takes another number of messages along.
-  void _choose(int count) => setState(() {
+  void _choose(int count) => _change(() {
         _count = count;
         _text.text = _draft.requote(_text.text, _quoted());
       });
 
   /// Takes the whole context out of the text, or brings it back.
-  void _switch(bool on) => setState(() {
+  void _switch(bool on) => _change(() {
         _context = on;
         _text.text = on ? _draft.withContext(_text.text) : _draft.withoutContext(_text.text);
       });
 
-  /// Whether everything on the sheet is still so, asked of the server before anything leaves it. What changed is shown and
-  /// has to be looked at first.
-  Future<bool> _stillSo() async {
+  /// Makes another choice, which ends what was confirmed and any question under way. A browser has to open the page within
+  /// the tap itself, so there the server is asked about the new choice at once.
+  void _change(VoidCallback choose) {
+    choose();
+    _question++;
+    _confirmed = null;
+    final ahead = !ref.read(linkAnswerKnownProvider);
+    _say(_Said.nothing, asking: ahead);
+    if (ahead) unawaited(_ask());
+  }
+
+  /// Shows what there is to say, and whether the server is being asked.
+  void _say(_Said said, {bool asking = false}) => setState(() {
+        _said = said;
+        _asking = asking;
+      });
+
+  /// Whether what is on the sheet may leave it with this tap. The server is asked before; what changed is shown and has to be
+  /// looked at first. In a browser an answer for exactly this choice counts, and without one the person taps once more.
+  Future<bool> _mayGo() async {
+    final waits = ref.read(linkAnswerKnownProvider);
+    if (!waits && _confirmed == _choice) return true;
+    _say(_Said.nothing, asking: true);
+    if (!await _ask()) return false;
+    if (!waits) _say(_Said.ready);
+    return waits;
+  }
+
+  /// Asks the server about the present choice and takes over what it answers; whether nothing changed.
+  Future<bool> _ask() async {
+    final question = ++_question;
     final taken = _taken;
-    setState(() => _asking = true);
-    final now = await widget.fresh([for (final m in taken) m.id]);
-    if (!mounted) return false;
+    final about = _about;
+    final now = await widget.fresh(ref, {for (final m in taken) m.id, ?about?.id}.toList());
+    if (!mounted || question != _question) return false;
     final said = switch (now) {
       null => _Said.notAsked,
       WhatsappHandover(:final state) when state != WhatsappState.ready => _Said.gone,
-      _ => _take(now, taken) ? _Said.changed : _Said.nothing,
+      _ => _take(now, taken, about) ? _Said.changed : _Said.nothing,
     };
-    if (said == _Said.nothing) {
-      _confirmed
-        ..reset()
-        ..start();
-    }
-    setState(() {
-      _asking = false;
-      _said = said;
-    });
+    _confirmed = said == _Said.nothing ? _choice : null;
+    _say(said);
     return said == _Said.nothing;
   }
 
-  /// Takes the number and the words of [taken] as they are [now] into the sheet; whether anything is different.
-  bool _take(WhatsappHandover now, List<WhatsappMessage> taken) {
+  /// Takes the number, the words of [taken] and what the conversation is [about] as they are [now] into the sheet; whether
+  /// anything is different.
+  bool _take(WhatsappHandover now, List<WhatsappMessage> taken, WhatsappSubject? about) {
     final entry = parsePhone(now.number);
     final otherNumber = whatsappLink(entry) != whatsappLink(_entry);
     if (otherNumber) _entry = entry;
+    final otherSubject = about != null && whatsappSubjectWords(now.messages[about.id] ?? '') != about.words;
+    if (otherSubject) {
+      _subject = null;
+      _text.text = _draft.withoutSubject(_text.text);
+    }
     final others = {
       for (final m in taken)
         if (switch (now.messages[m.id]) { null => null, final words => whatsappBody(words) } case final words when words != m.text)
           m.id: words,
     };
-    if (others.isEmpty) return otherNumber;
+    if (others.isEmpty) return otherNumber || otherSubject;
     _messages = [
       for (final m in _messages)
         if (others.containsKey(m.id))
@@ -195,11 +240,9 @@ class _WhatsappHandoverSheetState extends ConsumerState<WhatsappHandoverSheet> {
     return true;
   }
 
-  /// Opens WhatsApp with the text of the field. The address stands before the tap; only the server is asked in between. A
-  /// browser that blocked the page because of that answer gets the next tap at once, within the minute the answer counts.
+  /// Opens WhatsApp with the text of the field.
   Future<void> _open() async {
-    final counts = _byHand && _confirmed.isRunning && _confirmed.elapsed < const Duration(minutes: 1);
-    if (!counts && !await _stillSo()) return;
+    if (!await _mayGo()) return;
     final uri = whatsappLink(_entry, text: _text.text.trim());
     final opened = uri != null && await ref.read(linkLauncherProvider)(uri);
     if (opened) widget.onWent?.call();
@@ -207,16 +250,14 @@ class _WhatsappHandoverSheetState extends ConsumerState<WhatsappHandoverSheet> {
     if (opened && ref.read(linkAnswerKnownProvider)) {
       Navigator.of(context).pop();
     } else {
-      setState(() {
-        _byHand = true;
-        _said = opened ? _Said.unsure : _Said.notOpened;
-      });
+      _byHand = true;
+      _say(opened ? _Said.unsure : _Said.notOpened);
     }
   }
 
   /// Copies what [text] answers after the server was asked again, and says so only when it is on the clipboard.
   Future<void> _copy(String Function() text) async {
-    if (!await _stillSo()) return;
+    if (!await _mayGo()) return;
     var said = _Said.copied;
     try {
       await Clipboard.setData(ClipboardData(text: text()));
@@ -226,7 +267,7 @@ class _WhatsappHandoverSheetState extends ConsumerState<WhatsappHandoverSheet> {
       // The system may repeat in its error what was to be copied: only the kind of the error is kept.
       TraceLogger.instance.warn('messages', 'copy for whatsapp failed', error: e.runtimeType, stackTrace: st);
     }
-    if (mounted) setState(() => _said = said);
+    if (mounted) _say(said);
   }
 
   /// What is said about the last tap, or null.
@@ -237,6 +278,7 @@ class _WhatsappHandoverSheetState extends ConsumerState<WhatsappHandoverSheet> {
       _Said.notOpened => l10n.whatsappHandoverNotOpened,
       _Said.unsure => l10n.whatsappHandoverUnsure,
       _Said.changed => l10n.whatsappHandoverChanged,
+      _Said.ready => l10n.whatsappHandoverReady,
       _Said.gone => l10n.whatsappHandoverGone,
       _Said.notAsked => l10n.whatsappHandoverNotAsked,
       _Said.copied => l10n.kitCopied,

@@ -48,8 +48,11 @@ class WhatsappWay {
   /// comes [back] from writing the own number goes on from there, and without one the way ends.
   Future<void> start({bool back = false}) async {
     final l10n = context.l10n;
-    final answer = await ref.refresh(whatsappHandoverProvider(place).future);
-    if (!context.mounted || answer == null || !answer.state.offered) return;
+    final newest = bodies.take(WhatsappHandoverRules.maxAsked).toList();
+    final answer = await _now(ref, place, [for (final m in newest) if (!m.locked) m.id]);
+    if (!context.mounted) return;
+    ref.invalidate(whatsappHandoverProvider(place));
+    if (answer == null || !answer.state.offered) return;
     if (answer.state == WhatsappState.mineMissing) {
       if (back) return;
       await context.push(whatsappNumberRoute);
@@ -58,24 +61,30 @@ class WhatsappWay {
     if (answer.state == WhatsappState.theirsMissing) return _ask(mineOpen: answer.mineOpen);
     final link = whatsappBackLink(place, await _installation());
     if (!context.mounted) return;
-    final subject = whatsappSubject(bodies);
+    // The server says which messages may go along: one of a business that forwards nothing is locked without looking so here.
+    final now = [
+      for (final m in newest)
+        (id: m.id, text: answer.messages[m.id] ?? '', mine: m.mine, locked: !answer.messages.containsKey(m.id)),
+    ];
     final went = await showWhatsappHandoverSheet(
       context,
       entry: parsePhone(answer.number),
       who: who,
       along: (
-        about: [
-          if (business.isEmpty) l10n.whatsappHandoverAbout else l10n.whatsappHandoverAboutBusiness(business),
-          if (subject.isNotEmpty) subject,
-        ].join(' · '),
-        messages: [for (final m in bodies) (id: m.id, text: whatsappBody(m.text), mine: m.mine, locked: m.locked)],
+        about: business.isEmpty ? l10n.whatsappHandoverAbout : l10n.whatsappHandoverAboutBusiness(business),
+        subject: whatsappSubject(now),
+        messages: [for (final m in now) (id: m.id, text: whatsappBody(m.text), mine: m.mine, locked: m.locked)],
         link: link,
       ),
-      fresh: _fresh,
+      fresh: (ref, messages) => _now(ref, place, messages),
     );
     // Nothing is written into the conversation by that: back here the person is asked whether they went on.
     if (went && context.mounted) ref.read(whatsappReturnsProvider.notifier).left(place);
   }
+
+  /// See [WhatsappFresh]: the answer for [place], asked through the page or the sheet that is open.
+  static Future<WhatsappHandover?> _now(WidgetRef ref, WhatsappPlace place, List<String> messages) =>
+      ref.read(messengerActionsProvider(source: place.source)).whatsappHandover(place.kind, place.id, messages: messages);
 
   /// The id of the installation that holds the conversation, or null when nobody can say.
   Future<String?> _installation() async {
@@ -83,18 +92,6 @@ class WhatsappWay {
       return await readForTap(ref, conversationInstallationProvider(place.source).future);
     } on Object catch (e, st) {
       TraceLogger.instance.warn('messages', 'whatsapp link without its installation', error: e, stackTrace: st);
-      return null;
-    }
-  }
-
-  /// See [WhatsappFresh].
-  Future<WhatsappHandover?> _fresh(List<String> messages) async {
-    try {
-      return await ref
-          .read(messengerRepositoryProvider(source: place.source))
-          .whatsappHandover(place.kind, place.id, messages: messages);
-    } on Object catch (e, st) {
-      TraceLogger.instance.warn('messages', 'whatsapp handover not confirmed', error: e, stackTrace: st);
       return null;
     }
   }

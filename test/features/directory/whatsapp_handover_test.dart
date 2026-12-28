@@ -341,15 +341,24 @@ void main() {
     expect(find.byType(WhatsappHandoverSheet), findsNothing, reason: 'WhatsApp is open, the sheet is done');
   });
 
+  testWidgets('a message the server does not answer for stays behind, whatever the app takes it for', (tester) async {
+    final server = WhatsappServer()..words.clear();
+    await _pumpStrip(tester, server);
+    await tapKey(tester, 'whatsapp-handover');
+    expect(server.about, ['m1']);
+    expect(byKey('whatsapp-handover-left'), findsOneWidget);
+    expect(sheetText(tester), isNot(contains('See you on Monday')));
+  });
+
   test('a locked message gives no subject', () {
     final order = recordToken(NoteRecordKind.invoice, '00000000-0000-4000-8000-000000000001', 'INV-7');
-    expect(whatsappSubject([(id: 'm1', text: 'About $order', mine: false, locked: true)]), isEmpty);
+    expect(whatsappSubject([(id: 'm1', text: 'About $order', mine: false, locked: true)]), isNull);
     expect(
       whatsappSubject([
         (id: 'm1', text: 'About $order', mine: false, locked: true),
         (id: 'm2', text: recordToken(NoteRecordKind.invoice, '00000000-0000-4000-8000-000000000002', 'INV-8'), mine: true, locked: false),
       ]),
-      'INV-8',
+      (id: 'm2', words: 'INV-8'),
     );
   });
 

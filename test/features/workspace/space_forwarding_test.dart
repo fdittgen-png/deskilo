@@ -8,6 +8,7 @@
 // line, not a bubble. With `captureProtection` on the thread holds the
 // window's protection; off, it never asks the platform.
 import 'package:deskilo/core/capture/capture_protection.dart';
+import 'package:deskilo/core/demo/data/conversation_visibility.dart';
 import 'package:deskilo/features/directory/domain/messenger.dart';
 import 'package:deskilo/features/workspace/domain/conversation.dart';
 import 'package:deskilo/features/workspace/domain/member_note.dart';
@@ -81,6 +82,7 @@ pumpSpaceThread(
       },
     ]);
   if (whatsapp != null) messenger.whatsappAnswer = whatsapp;
+  messenger.business = workspace.wordsForWhatsapp;
   final protection = CaptureProtection(web: false);
   await pumpApp(tester, const Scaffold(body: ConversationThread(conversationId: 'c1')), overrides: standardTestOverrides(
         workspace: workspace,

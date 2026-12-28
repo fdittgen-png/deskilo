@@ -15,18 +15,43 @@ mixin DemoWhatsapp on DemoMessengerBook {
   /// Where the thread of the conversation [contextId] is kept, or null.
   String? _threadOf(String contextId) => threads.keys.where((k) => k.endsWith('|$contextId')).firstOrNull;
 
-  Future<WhatsappHandover?> whatsappHandover(MessageContextKind kind, String contextId, {List<String>? messages}) async {
+  /// What the business of the Demo says of its messages: the words that may go along from one of its conversations, by
+  /// message, and whether it lets messages be passed on at all. Without it there are none, and it does.
+  ({Map<String, String> Function(String conversationId) words, bool Function() passesOn})? business;
+
+  /// Whether [message] of a conversation between two people may go along: not when it was brought from a conversation of a
+  /// business that passes nothing on, also over several steps.
+  bool _goesAlong(ContextMessage message) {
+    if (message.noForward || message.isNotice) return false;
+    var origin = message.forwardedFrom;
+    for (var step = 0; origin != null && step < 20; step++) {
+      if (origin.kind == MessageKind.memberNote || origin.kind == MessageKind.inquiryMessage) {
+        return business?.passesOn() ?? true;
+      }
+      final at = find(origin.messageId ?? '');
+      origin = at == null ? null : threads[at.key]![at.index].forwardedFrom;
+    }
+    return true;
+  }
+
+  Future<WhatsappHandover?> whatsappHandover(
+    MessageContextKind kind,
+    String contextId, {
+    List<String>? messages,
+  }) async {
     final shared = whatsappShared.containsKey(contextId);
+    final words = {
+      if (kind == MessageContextKind.space && (business?.passesOn() ?? true)) ...?business?.words(contextId),
+      for (final m in thread(kind, contextId))
+        if (_goesAlong(m)) m.id: m.body,
+    };
     return WhatsappHandover(
       whatsappAnswer.state,
       number: whatsappAnswer.number,
       mineShared: shared,
       mineOpen: shared || whatsappAnswer.mineOpen,
       asked: whatsappAnswer.asked && !shared,
-      messages: {
-        for (final m in thread(kind, contextId))
-          if ((messages?.contains(m.id) ?? false) && !m.noForward && !m.isNotice) m.id: m.body,
-      },
+      messages: {for (final id in messages ?? const <String>[]) id: ?words[id]},
     );
   }
 
@@ -49,7 +74,12 @@ mixin DemoWhatsapp on DemoMessengerBook {
   }
 
   /// The question for a number, as an ordinary message.
-  Future<void> askForWhatsapp(MessageContextKind kind, String contextId, String body, {required String requestId}) async {
+  Future<void> askForWhatsapp(
+    MessageContextKind kind,
+    String contextId,
+    String body, {
+    required String requestId,
+  }) async {
     final key = _threadOf(contextId);
     if (key != null) post(key, message(body, kind: kind.messageKind));
   }

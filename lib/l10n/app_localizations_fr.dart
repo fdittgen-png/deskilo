@@ -34016,6 +34016,10 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get linkNotOpened =>
+      'Le lien ne s’est pas ouvert. Aucune application de cet appareil ne l’a pris en charge.';
+
+  @override
   String get linkedAccountsIntro =>
       'Connectez-vous à ce compte avec une identité associée. Les fournisseurs disponibles dépendent de votre serveur.';
 
@@ -78830,6 +78834,10 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get whatsappHandoverReady =>
+      'Tout est vérifié. Touchez encore une fois pour ouvrir WhatsApp.';
+
+  @override
   String get whatsappHandoverText => 'Texte';
 
   @override
@@ -78907,6 +78915,11 @@ class AppLocalizationsFr extends AppLocalizations {
       zero: 'Partagé avec personne',
     );
     return '$_temp0';
+  }
+
+  @override
+  String whatsappSharesUnread(String host) {
+    return 'Impossible de lire pour l’instant avec qui vous partagez votre numéro sur $host.';
   }
 
   @override

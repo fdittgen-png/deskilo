@@ -1,5 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show JsonReader;
+
 import '../../workspace/domain/member_note_refs.dart';
 import 'messenger_kinds.dart';
 
@@ -44,18 +46,20 @@ class WhatsappHandover {
   });
 
   /// The answer [raw] of `whatsapp_handover_v1`; what is missing in it or unknown offers nothing.
-  factory WhatsappHandover.fromJson(Map<String, Object?> raw) => WhatsappHandover(
-        WhatsappState.fromWire(raw['state']),
-        number: switch (raw['number']) { final String number => number, _ => '' },
-        mineShared: raw['mine_shared'] == true,
-        mineOpen: raw['mine_open'] == true,
-        asked: raw['asked'] == true,
-        messages: {
-          if (raw['messages'] case final Map<Object?, Object?> words)
-            for (final MapEntry(:key, :value) in words.entries)
-              if (key is String && value is String) key: value,
-        },
-      );
+  factory WhatsappHandover.fromJson(Map<String, Object?> json) {
+    final r = JsonReader(json, context: 'whatsapp_handover_v1');
+    return WhatsappHandover(
+      WhatsappState.fromWire(r.raw('state')),
+      number: r.textOrAbsent('number') ?? '',
+      mineShared: r.isTrue('mine_shared'),
+      mineOpen: r.isTrue('mine_open'),
+      asked: r.isTrue('asked'),
+      messages: {
+        for (final MapEntry(:key, :value) in r.objectOrAbsent('messages').json.entries)
+          if (value is String) key: value,
+      },
+    );
+  }
 
   final WhatsappState state;
   final String number;
@@ -82,14 +86,13 @@ class WhatsappShare {
   final DateTime? since;
 
   /// One row of `my_whatsapp_shares_v1`, or null when it names nobody.
-  static WhatsappShare? fromRow(Map<String, Object?> row) => switch (row['user_id']) {
-        final String id => WhatsappShare(
-            userId: id,
-            name: switch (row['name']) { final String name => name, _ => '' },
-            since: DateTime.tryParse('${row['since'] ?? ''}'),
-          ),
-        _ => null,
-      };
+  static WhatsappShare? fromRow(Map<String, Object?> row) {
+    final r = JsonReader(row, context: 'my_whatsapp_shares_v1');
+    final user = r.textOrAbsent('user_id');
+    if (user == null) return null;
+    return WhatsappShare(
+        userId: user, name: r.textOrAbsent('name') ?? '', since: DateTime.tryParse(r.textOrAbsent('since') ?? ''));
+  }
 }
 
 /// The conversation somebody goes on from: its [kind], its [id] and the installation that holds it ('' is the own one).
@@ -106,6 +109,9 @@ typedef WhatsappMessage = ({String id, String text, bool mine, bool locked});
 abstract final class WhatsappHandoverRules {
   static const maxText = 1000;
   static const maxQuotes = 5;
+
+  /// How many of the newest messages the server is asked about at once: enough for the quotations and for the subject.
+  static const maxAsked = 20;
 }
 
 /// The last [count] messages that may go along, the oldest first, and how many locked ones were left out on the way there.
@@ -132,14 +138,23 @@ String cutAtWord(String text, int max) {
   return '${space > 0 ? part.substring(0, space) : part}…';
 }
 
-/// What the conversation is about: the name of the newest order, booking, class or invoice its messages carry. Only words
-/// the two have before them already, and never of a message its author locked.
-String whatsappSubject(Iterable<WhatsappMessage> newestFirst) {
+/// What a conversation is about: the name of an order, a booking, a class or an invoice, and the message that carries it.
+typedef WhatsappSubject = ({String id, String words});
+
+/// What the conversation is about, by the newest of its messages that says so. Only words the two have before them already,
+/// and never of a message its author locked.
+WhatsappSubject? whatsappSubject(Iterable<WhatsappMessage> newestFirst) {
   for (final message in newestFirst.where((m) => !m.locked)) {
-    for (final segment in parseNoteBody(message.text)) {
-      if (segment is NoteRecordRef) return segment.label;
-      if (segment is NoteReservationRef) return segment.label;
-    }
+    if (whatsappSubjectWords(message.text) case final words when words.isNotEmpty) return (id: message.id, words: words);
+  }
+  return null;
+}
+
+/// The name of the first record the stored [body] carries, or ''.
+String whatsappSubjectWords(String body) {
+  for (final segment in parseNoteBody(body)) {
+    if (segment is NoteRecordRef) return segment.label;
+    if (segment is NoteReservationRef) return segment.label;
   }
   return '';
 }

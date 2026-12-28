@@ -18,17 +18,23 @@ final conversationInstallationProvider = FutureProvider.autoDispose.family<Strin
 /// it nor connected with it.
 final conversationSourceProvider = FutureProvider.autoDispose.family<String?, String>((ref, installation) async {
   final wanted = installation.toLowerCase();
-  if ((await ref.watch(personalContextProvider.future))?.homeInstallationId.toLowerCase() == wanted) return '';
-  final connected = await ref.watch(connectedSourcesProvider.future);
+  // Both are asked at once; the connections do not matter, and may fail, when it is the installation of the person.
+  final home = ref.watch(personalContextProvider.future);
+  final others = ref.watch(connectedSourcesProvider.future)..ignore();
+  if ((await home)?.homeInstallationId.toLowerCase() == wanted) return '';
+  final connected = await others;
   return connected.where((c) => c.installationId.toLowerCase() == wanted).firstOrNull?.endpoint.url;
 }, name: 'conversationSourceProvider');
+
+/// How long a tap waits for an answer before it goes on without one.
+const _tapWait = Duration(seconds: 5);
 
 /// The answer of [provider] for one tap: it is held until it is there, since nothing on the screen watches it. An answer that
 /// takes longer than a person waits for a tap is an error.
 Future<T> readForTap<T>(WidgetRef ref, ProviderListenable<Future<T>> provider) async {
   final held = ref.listenManual(provider, (_, _) {});
   try {
-    return await held.read().timeout(const Duration(seconds: 5));
+    return await held.read().timeout(_tapWait);
   } finally {
     held.close();
   }

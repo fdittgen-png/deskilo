@@ -23,6 +23,8 @@ import 'message_history_sheet.dart';
 import 'refusal_text.dart';
 import 'whatsapp_handover_strip.dart';
 
+export 'whatsapp_handover_places.dart' show businessWhatsappAsked, businessWhatsappStrip;
+
 /// The message an action sheet is about — whichever thread it sits in.
 class MessageRef {
   const MessageRef({

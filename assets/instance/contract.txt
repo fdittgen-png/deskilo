@@ -8831,7 +8831,8 @@ routine public.whatsapp_ask_v1(p_kind text, p_conversation uuid, p_body text, p_
 routine public.whatsapp_asked_lately(p_me uuid, p_other uuid, p_other_member uuid, p_only_other boolean) -> boolean | function | definer | stable | exec:service_role | body:572f378d2a48
 routine public.whatsapp_handover_note_v1(p_kind text, p_conversation uuid) -> boolean | function | definer | volatile | exec:authenticated,service_role | body:c65a31190db7
 routine public.whatsapp_handover_pair(p_kind text, p_conversation uuid, OUT workspace_id uuid, OUT other_user uuid, OUT my_member uuid, OUT other_member uuid, OUT is_two boolean, OUT request_state text, OUT requested_by uuid) -> record | function | definer | stable | exec:service_role | body:e8cf004c0352
-routine public.whatsapp_handover_v1(p_kind text, p_conversation uuid, p_messages uuid[]) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:fe5f4227bdda
+routine public.whatsapp_handover_v1(p_kind text, p_conversation uuid, p_messages uuid[]) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:5cf7acd1a87f
+routine public.whatsapp_may_go_along(p_src jsonb) -> boolean | function | definer | stable | exec:service_role | body:6e227cbce213
 routine public.whatsapp_pair_lock(p_a uuid, p_b uuid) -> void | function | definer | volatile | exec:service_role | body:4adf0ffac66a
 routine public.whatsapp_share_end_v1(p_user uuid) -> void | function | definer | volatile | exec:authenticated,service_role | body:d27089ac4d7d
 routine public.whatsapp_share_v1(p_kind text, p_conversation uuid, p_on boolean) -> boolean | function | definer | volatile | exec:authenticated,service_role | body:dfffd52c299f

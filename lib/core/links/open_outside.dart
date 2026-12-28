@@ -11,7 +11,7 @@ import 'link_launcher.dart';
 /// Opens [uri] outside the app and tells the person when nothing took it. The address may hold a telephone number, an e-mail
 /// address or a text, so neither it nor what a failure says about it reaches the trace: a fixed reason does, under [domain].
 Future<void> openOutside(BuildContext context, WidgetRef ref, Uri uri, {required String domain}) async {
-  final sorry = context.l10n.workspaceGenericError;
+  final sorry = context.l10n.linkNotOpened;
   var opened = false;
   try {
     opened = await ref.read(linkLauncherProvider)(uri);

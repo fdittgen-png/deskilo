@@ -276,6 +276,37 @@ returns boolean language sql stable security definer set search_path = public as
 $fn$;
 revoke execute on function public.whatsapp_asked_lately(uuid, uuid, uuid, boolean) from public, anon, authenticated;
 
+-- Whether a message, as message_source answers it, may go along to WhatsApp: its author did not keep it back, and no business
+-- it comes from has switched the passing on of messages off. A message brought into a conversation of two people names only the
+-- message it was taken from, so the way back is followed, also over several steps. Where a message on that way is gone nobody
+-- can say which business it was from, and it counts as forward_message counts it: as free. Not for callers.
+create or replace function public.whatsapp_may_go_along(p_src jsonb)
+returns boolean language sql stable security definer set search_path = public as $fn$
+  with recursive way(workspace_id, origin, step) as (
+    select (p_src ->> 'workspace_id')::uuid, p_src -> 'forwarded_from', 0
+    union all
+    select o.workspace_id, o.forwarded_from, w.step + 1
+      from way w
+      cross join lateral (
+        select n.workspace_id, n.forwarded_from from public.member_notes n
+         where w.origin ->> 'kind' = 'member_note' and n.id = (w.origin ->> 'message_id')::uuid
+        union all
+        select i.workspace_id, q.forwarded_from from public.space_inquiry_messages q
+          join public.space_inquiries i on i.id = q.inquiry_id
+         where w.origin ->> 'kind' = 'inquiry_message' and q.id = (w.origin ->> 'message_id')::uuid
+        union all
+        select null::uuid, a.forwarded_from from public.account_messages a
+         where w.origin ->> 'kind' = 'account_message' and a.id = (w.origin ->> 'message_id')::uuid
+        union all
+        select null::uuid, g.forwarded_from from public.account_group_messages g
+         where w.origin ->> 'kind' = 'group_message' and g.id = (w.origin ->> 'message_id')::uuid) o
+     where w.step < 20)
+  select not (p_src ->> 'no_forward')::boolean and not (p_src ->> 'is_notice')::boolean
+     and not exists (select 1 from way
+                      where workspace_id is not null and not public.feature_effective(workspace_id, 'messageForwarding'));
+$fn$;
+revoke execute on function public.whatsapp_may_go_along(jsonb) from public, anon, authenticated;
+
 -- Whether the caller can go on in WhatsApp with the other one of a conversation, and with which number: state is ready,
 -- mine_missing, theirs_missing, off or not_two, and number is empty for every state but ready. Beside it, what is the caller's
 -- own: mine_shared (shared with this one person), mine_open (the other one may see the own number, by that or by "Who sees
@@ -321,10 +352,9 @@ begin
     select coalesce(jsonb_object_agg(x.id, x.src -> 'body'), '{}'::jsonb)
       from (select i.id, public.message_source(case p_kind when 'conversation' then 'member_note' else 'account_message' end,
                                                i.id) as src
-              from (select distinct u.id from unnest(p_messages) u(id) limit 5) i) x
+              from (select distinct u.id from unnest(p_messages) u(id) limit 20) i) x
      where x.src ->> 'context_id' = p_conversation::text
-       and not (x.src ->> 'no_forward')::boolean and not (x.src ->> 'is_notice')::boolean
-       and (v_pair.workspace_id is null or public.feature_effective(v_pair.workspace_id, 'messageForwarding'))));
+       and public.whatsapp_may_go_along(x.src)));
 end;
 $fn$;
 revoke execute on function public.whatsapp_handover_v1(text, uuid, uuid[]) from public, anon;

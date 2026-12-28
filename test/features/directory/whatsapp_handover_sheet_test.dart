@@ -7,6 +7,7 @@ import 'dart:async';
 
 import 'package:deskilo/core/trace/trace_logger.dart';
 import 'package:deskilo/features/directory/domain/messenger.dart';
+import 'package:deskilo/features/workspace/domain/member_note_refs.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -62,7 +63,7 @@ void main() {
 
   testWidgets('another number at the tap: nothing opens before the person saw it', (tester) async {
     final opened = <Uri>[];
-    await pumpSheet(tester, opened: opened, fresh: (_) async => unchanged(number: '+33699999999'));
+    await pumpSheet(tester, opened: opened, fresh: (_, _) async => unchanged(number: '+33699999999'));
     await tapKey(tester, 'whatsapp-handover-open');
     expect(opened, isEmpty);
     expect(byKey('whatsapp-handover-said-changed'), findsOneWidget);
@@ -72,7 +73,7 @@ void main() {
 
   testWidgets('a number that is hidden at the tap opens and copies nothing', (tester) async {
     final opened = <Uri>[];
-    await pumpSheet(tester, opened: opened, fresh: (_) async => const WhatsappHandover(WhatsappState.theirsMissing));
+    await pumpSheet(tester, opened: opened, fresh: (_, _) async => const WhatsappHandover(WhatsappState.theirsMissing));
     await tapKey(tester, 'whatsapp-handover-open');
     expect(byKey('whatsapp-handover-said-gone'), findsOneWidget);
     expect(find.textContaining('12 34 56 78'), findsNothing);
@@ -84,7 +85,7 @@ void main() {
   testWidgets('a message that was locked or taken back at the tap goes out of the text first', (tester) async {
     final opened = <Uri>[];
     final asked = <String>[];
-    await pumpSheet(tester, opened: opened, fresh: (messages) async {
+    await pumpSheet(tester, opened: opened, fresh: (_, messages) async {
       asked.addAll(messages);
       return const WhatsappHandover(WhatsappState.ready, number: sheetNumber);
     });
@@ -97,7 +98,7 @@ void main() {
 
   testWidgets('a server that cannot be asked opens nothing, and the text stays', (tester) async {
     final opened = <Uri>[];
-    await pumpSheet(tester, opened: opened, fresh: (_) async => null);
+    await pumpSheet(tester, opened: opened, fresh: (_, _) async => null);
     await tapKey(tester, 'whatsapp-handover-open');
     expect(opened, isEmpty);
     expect(byKey('whatsapp-handover-said-notAsked'), findsOneWidget);
@@ -120,7 +121,7 @@ void main() {
   testWidgets('a browser does not say whether it opened: the text can be copied, and the next tap opens at once', (tester) async {
     final opened = <Uri>[];
     var questions = 0;
-    await pumpSheet(tester, known: false, opened: opened, fresh: (_) async {
+    await pumpSheet(tester, known: false, opened: opened, fresh: (_, _) async {
       questions++;
       return unchanged();
     });
@@ -129,7 +130,99 @@ void main() {
     expect(byKey('whatsapp-handover-copy-text'), findsOneWidget);
     await tapKey(tester, 'whatsapp-handover-open');
     expect(opened, hasLength(2));
-    expect(questions, 1, reason: 'a question between the tap and the page is what makes a browser block it');
+    expect(questions, 0, reason: 'a question between the tap and the page is what makes a browser block it');
+  });
+
+  testWidgets('a browser asks when the choice changes, and the tap opens only what was answered for', (tester) async {
+    final opened = <Uri>[];
+    final asked = <List<String>>[];
+    final answers = <Completer<WhatsappHandover?>>[];
+    await pumpSheet(tester, known: false, opened: opened, fresh: (_, messages) {
+      asked.add(messages);
+      answers.add(Completer());
+      return answers.last.future;
+    });
+    await tapKey(tester, 'whatsapp-handover-count-2');
+    expect(asked, [['m2', 'm1']]);
+    await tapKey(tester, 'whatsapp-handover-open');
+    expect(opened, isEmpty, reason: 'the answer is not there yet');
+    // Another choice while the first one is asked about: the answer to the first confirms nothing.
+    await tapKey(tester, 'whatsapp-handover-count-1');
+    answers.first.complete(unchanged());
+    await tester.pumpAndSettle();
+    await tapKey(tester, 'whatsapp-handover-open');
+    expect(opened, isEmpty);
+    answers.last.complete(unchanged());
+    await tester.pumpAndSettle();
+    await tapKey(tester, 'whatsapp-handover-open');
+    expect(opened, hasLength(1));
+    expect(asked, [['m2', 'm1'], ['m1']], reason: 'the tap itself asked nothing');
+  });
+
+  testWidgets('a browser whose question was not answered asks at the tap, says so, and opens with the next one', (tester) async {
+    final opened = <Uri>[];
+    WhatsappHandover? answer;
+    await pumpSheet(tester, known: false, opened: opened, fresh: (_, _) async => answer);
+    await tapKey(tester, 'whatsapp-handover-context');
+    expect(byKey('whatsapp-handover-said-notAsked'), findsOneWidget);
+    answer = unchanged();
+    await tapKey(tester, 'whatsapp-handover-open');
+    expect(opened, isEmpty);
+    expect(byKey('whatsapp-handover-said-ready'), findsOneWidget);
+    await tapKey(tester, 'whatsapp-handover-open');
+    expect(opened, hasLength(1));
+  });
+
+  testWidgets('where the system waits, every tap asks the server', (tester) async {
+    var questions = 0;
+    await pumpSheet(tester, there: false, fresh: (_, _) async {
+      questions++;
+      return unchanged();
+    });
+    await tapKey(tester, 'whatsapp-handover-open');
+    await tapKey(tester, 'whatsapp-handover-open');
+    expect(questions, 2);
+  });
+
+  group('the message the subject comes from', () {
+    final order = recordToken(NoteRecordKind.invoice, '00000000-0000-4000-8000-000000000001', 'INV-7');
+    const subject = (id: 'm9', words: 'INV-7');
+
+    /// Taps with the subject of a message that is not quoted, which the server answers with [now].
+    Future<List<Uri>> tap(WidgetTester tester, String? now, {List<List<String>>? asked}) async {
+      final opened = <Uri>[];
+      await pumpSheet(tester, subject: subject, opened: opened, fresh: (_, messages) async {
+        asked?.add(messages);
+        return WhatsappHandover(WhatsappState.ready,
+            number: sheetNumber, messages: {'m1': 'See you on Monday', 'm9': ?now});
+      });
+      expect(sheetText(tester), contains('About our conversation · INV-7'));
+      await tapKey(tester, 'whatsapp-handover-open');
+      return opened;
+    }
+
+    testWidgets('is asked again with the others', (tester) async {
+      final asked = <List<String>>[];
+      expect((await tap(tester, 'About $order', asked: asked)).single.queryParameters['text'], contains('INV-7'));
+      expect(asked, [['m1', 'm9']]);
+    });
+
+    testWidgets('is gone or locked: its subject leaves the text before anything opens', (tester) async {
+      expect(await tap(tester, null), isEmpty);
+      expect(byKey('whatsapp-handover-said-changed'), findsOneWidget);
+      expect(sheetText(tester), isNot(contains('INV-7')));
+      expect(sheetText(tester), allOf(contains('About our conversation'), contains('See you on Monday')));
+    });
+
+    testWidgets('speaks of something else now: the same', (tester) async {
+      expect(await tap(tester, 'About nothing any more'), isEmpty);
+      expect(sheetText(tester), isNot(contains('INV-7')));
+    });
+
+    test('leaves also a line the person wrote around it, and no quotation is touched', () {
+      final draft = WhatsappDraft(about: 'About us', subject: 'INV-7')..start({'m1': 'INV-7 is paid'});
+      expect(draft.withoutSubject('Hello, INV-7 it is\n> INV-7 is paid'), 'Hello,  it is\n> INV-7 is paid');
+    });
   });
 
   testWidgets('a refused copy is not said to be done, and the trace keeps no word of it', (tester) async {

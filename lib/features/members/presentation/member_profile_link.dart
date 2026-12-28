@@ -4,9 +4,14 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/l10n/context_l10n.dart';
 import '../../../core/navigation/page_spec.dart';
+import '../../../core/phone/phone_entry.dart';
 import '../../../core/settings/directory_windows.dart';
 import '../../../core/time/clock.dart';
+import '../../../core/trace/trace_logger.dart';
+import '../../directory/domain/messenger.dart';
+import '../../directory/presentation/messenger/whatsapp_handover_sheet.dart';
 import '../../plan/providers/floor_plan_providers.dart';
 import '../../reservations/domain/reservation.dart';
 import '../../reservations/presentation/widgets/reservation_detail_sheet.dart';
@@ -17,7 +22,6 @@ import '../application/directory_card.dart';
 import '../domain/directory_status.dart';
 import '../providers/directory_providers.dart';
 import 'screens/member_page.dart';
-import 'whatsapp_chat.dart';
 import 'widgets/member_profile_sheet.dart';
 
 /// Opens a member's profile from ANYWHERE, resolving what the sheet
@@ -81,7 +85,7 @@ Future<void> openMemberProfile(
       targetNames: ref.read(targetNamesProvider).value ?? const {},
       now: now,
     ),
-    onWhatsapp: () => unawaited(chatOnWhatsapp(context, ref, profile, names[memberId] ?? '')),
+    onWhatsapp: () => unawaited(WhatsappChat(profile?.id, profile?.whatsappEntry, names[memberId] ?? '').open(context, ref)),
     // Through the shared helper (#422): opening the sheet directly here
     // discards the popped target, and "Show on plan" then silently does
     // nothing.
@@ -97,4 +101,51 @@ Future<void> openMemberPage(BuildContext context, String memberId) async {
     '/member/$memberId',
     orBuild: (_) => MemberPage(memberId: memberId),
   );
+}
+
+/// *Chat on WhatsApp* with a member met in the directory, on their page or in their short profile: the sheet that shows what
+/// goes along, without a quotation, because there is no conversation yet and none is made by this.
+class WhatsappChat {
+  const WhatsappChat(this.user, this.entry, this.name);
+
+  /// The account of the member; null for one without an account or whose profile is not shown.
+  final String? user;
+
+  /// Their number.
+  final PhoneEntry? entry;
+  final String name;
+
+  /// Shows the sheet; nothing without somebody and a number.
+  Future<void> open(BuildContext context, WidgetRef ref) async {
+    final (user, entry) = (this.user, this.entry);
+    if (user == null || entry == null) return;
+    final business = ref.read(currentWorkspaceProvider).value?.name ?? '';
+    await showWhatsappHandoverSheet(
+      context,
+      entry: entry,
+      who: name,
+      along: (
+        about: business.isEmpty ? '' : context.l10n.whatsappHandoverAboutPlace(business),
+        subject: null,
+        messages: const [],
+        link: '',
+      ),
+      fresh: (ref, _) => _numberNow(ref, user),
+    );
+  }
+}
+
+/// The number of [user] as the members of the business see it now; theirsMissing when it is hidden, gone or switched off, and
+/// null when nobody can say.
+Future<WhatsappHandover?> _numberNow(WidgetRef ref, String user) async {
+  try {
+    if (!ref.read(enabledFeaturesSyncProvider).contains(WorkspaceFeature.whatsappIntegration)) {
+      return const WhatsappHandover(WhatsappState.off);
+    }
+    final number = (await ref.refresh(memberProfilesProvider.future))[user]?.whatsapp ?? '';
+    return WhatsappHandover(number.isEmpty ? WhatsappState.theirsMissing : WhatsappState.ready, number: number);
+  } on Object catch (e, st) {
+    TraceLogger.instance.warn('members', 'whatsapp number not confirmed', error: e.runtimeType, stackTrace: st);
+    return null;
+  }
 }

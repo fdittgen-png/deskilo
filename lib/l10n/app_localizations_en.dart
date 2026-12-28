@@ -33654,6 +33654,10 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get linkNotOpened =>
+      'The link did not open. No app on this device took it.';
+
+  @override
   String get linkedAccountsIntro =>
       'Sign into this account with any linked identity. The available providers depend on your server.';
 
@@ -77821,6 +77825,10 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get whatsappHandoverReady =>
+      'Everything is checked. Tap once more to open WhatsApp.';
+
+  @override
   String get whatsappHandoverText => 'Text';
 
   @override
@@ -77896,6 +77904,11 @@ class AppLocalizationsEn extends AppLocalizations {
       zero: 'Shared with nobody',
     );
     return '$_temp0';
+  }
+
+  @override
+  String whatsappSharesUnread(String host) {
+    return 'With whom you share your number on $host cannot be read now.';
   }
 
   @override

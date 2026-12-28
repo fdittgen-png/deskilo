@@ -12,42 +12,56 @@ import '../../../core/ui/async_read_body.dart';
 import '../../../core/ui/me_kit/me_face.dart';
 import '../../../core/ui/me_kit/me_peek.dart';
 import '../../../core/ui/row_sign.dart';
-import '../../directory/domain/messenger.dart';
 import '../../directory/providers/messenger_providers.dart';
 import '../../directory/providers/whatsapp_handover_providers.dart';
 
-/// One line under "Who sees what": with how many people the own WhatsApp number is shared one by one. Its sheet names them,
-/// each with the way to take the number back. Nothing while it is shared with nobody.
+/// One line under "Who sees what": with how many people the own WhatsApp number is shared one by one, on every installation
+/// of the person. Its sheet names them, each with the way to take the number back. Nothing while it is shared with nobody;
+/// an installation that does not answer is said to be one.
 class WhatsappSharesTile extends ConsumerWidget {
   const WhatsappSharesTile({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final read = ref.watch(whatsappSharesProvider);
-    if (!read.hasValue && read.hasError && !read.isLoading) {
-      return ReadFailureBanner(
-        key: const ValueKey('me-whatsapp-shares-unavailable'),
-        error: read.error!,
-        onRetry: () => ref.invalidate(whatsappSharesProvider),
-      );
-    }
-    final shares = read.value ?? const [];
-    if (shares.isEmpty) return const SizedBox.shrink();
-    return ListTile(
-      key: const ValueKey('me-whatsapp-shares'),
-      leading: const RowSign(Icons.contact_phone_outlined),
-      title: Text(context.l10n.whatsappSharedWith(shares.length)),
-      trailing: const Icon(Icons.chevron_right),
-      onTap: () => unawaited(showAppSheet<void>(
-        context: context,
-        isScrollControlled: true,
-        builder: (_) => const WhatsappSharesSheet(),
-      )),
+    final all = ref.watch(whatsappSharesEverywhereProvider);
+    final count = all.shares.length;
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        if (count > 0)
+          ListTile(
+            key: const ValueKey('me-whatsapp-shares'),
+            leading: const RowSign(Icons.contact_phone_outlined),
+            title: Text(context.l10n.whatsappSharedWith(count)),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () => unawaited(showAppSheet<void>(
+              context: context,
+              isScrollControlled: true,
+              builder: (_) => const WhatsappSharesSheet(),
+            )),
+          ),
+        for (final failure in all.unread) _SharesUnread(failure),
+      ],
     );
   }
 }
 
-/// The people the own WhatsApp number is shared with, each with "Take back".
+/// Says of an installation that nobody can say now with whom the number is shared there, with the way to try again.
+class _SharesUnread extends ConsumerWidget {
+  const _SharesUnread(this.unread);
+
+  final WhatsappSharesUnread unread;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) => ReadFailureBanner(
+        key: ValueKey('me-whatsapp-shares-unavailable${unread.at.host.isEmpty ? '' : '-${unread.at.host}'}'),
+        error: unread.error,
+        refusal: unread.at.host.isEmpty ? null : context.l10n.whatsappSharesUnread(unread.at.host),
+        onRetry: () => readWhatsappAgain(ref),
+      );
+}
+
+/// The people the own WhatsApp number is shared with, each with "Take back"; of another installation with its host.
 @visibleForTesting
 class WhatsappSharesSheet extends ConsumerStatefulWidget {
   const WhatsappSharesSheet({super.key});
@@ -60,9 +74,14 @@ class _WhatsappSharesSheetState extends ConsumerState<WhatsappSharesSheet> {
   /// The people whose "Take back" is running: a second tap does nothing.
   final _ending = <String>{};
 
-  /// Takes the number back from [share]'s person, and reads the list again.
-  Future<void> _end(WhatsappShare share) async {
-    if (!_ending.add(share.userId)) return;
+  /// One share by its person and, away from the installation of the person, by its installation.
+  static String _keyOf(WhatsappShareAt entry) =>
+      [entry.share.userId, if (entry.at.host.isNotEmpty) entry.at.host].join('-');
+
+  /// Takes the number back from the person of [entry], on the installation that holds the share, and reads the list again.
+  Future<void> _end(WhatsappShareAt entry) async {
+    final (:at, :share) = entry;
+    if (!_ending.add(_keyOf(entry))) return;
     setState(() {});
     try {
       final ok = await runGuarded(
@@ -70,17 +89,15 @@ class _WhatsappSharesSheetState extends ConsumerState<WhatsappSharesSheet> {
         domain: 'me',
         message: 'take a whatsapp number back failed',
         errorText: context.l10n.portalActionFailed,
-        action: () => ref.read(messengerActionsProvider()).endWhatsappShare(share.userId),
+        action: () => ref.read(messengerActionsProvider(source: at.source)).endWhatsappShare(share.userId),
       );
       if (ok && mounted) {
-        ref
-          ..invalidate(whatsappSharesProvider)
-          // an open conversation says that the number is shared
-          ..invalidate(whatsappHandoverProvider);
-        await ref.read(whatsappSharesProvider.future);
+        // An open conversation says that the number is shared, so it is asked again as well.
+        readWhatsappAgain(ref);
+        await ref.read(whatsappSharesProvider(at.source).future);
       }
     } finally {
-      _ending.remove(share.userId);
+      _ending.remove(_keyOf(entry));
       if (mounted) setState(() {});
     }
   }
@@ -88,24 +105,26 @@ class _WhatsappSharesSheetState extends ConsumerState<WhatsappSharesSheet> {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final shares = ref.watch(whatsappSharesProvider).value ?? const [];
+    final all = ref.watch(whatsappSharesEverywhereProvider);
     return MeSheet(
       key: const ValueKey('me-whatsapp-shares-sheet'),
-      title: l10n.whatsappSharedWith(shares.length),
+      title: l10n.whatsappSharedWith(all.shares.length),
       child: ListView(
         shrinkWrap: true,
         children: [
-          for (final share in shares)
+          for (final entry in all.shares)
             ListTile(
-              key: ValueKey('whatsapp-share-${share.userId}'),
-              leading: MeFace.person(share.name),
-              title: Text(share.name.isEmpty ? l10n.blockedUnnamed : share.name),
+              key: ValueKey('whatsapp-share-${_keyOf(entry)}'),
+              leading: MeFace.person(entry.share.name),
+              title: Text(entry.share.name.isEmpty ? l10n.blockedUnnamed : entry.share.name),
+              subtitle: entry.at.host.isEmpty ? null : Text(entry.at.host),
               trailing: TextButton(
-                key: ValueKey('whatsapp-share-end-${share.userId}'),
-                onPressed: _ending.contains(share.userId) ? null : () => unawaited(_end(share)),
+                key: ValueKey('whatsapp-share-end-${_keyOf(entry)}'),
+                onPressed: _ending.contains(_keyOf(entry)) ? null : () => unawaited(_end(entry)),
                 child: Text(l10n.whatsappTakeBack),
               ),
             ),
+          for (final failure in all.unread) _SharesUnread(failure),
         ],
       ),
     );

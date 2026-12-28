@@ -123,6 +123,9 @@ const Set<String> _knownPairs = {
   // and its shared AccountCard, so the profile cannot compute a position
   // that disagrees with the Money tab.
   'members -> money',
+  // *Chat on WhatsApp* with a member shows what goes along in the one sheet
+  // the conversations use, so the number is asked for again in one way.
+  'members -> directory',
   // #719 — Settings → Privacy & data exercises the GDPR rights through the
   // calendar feature's repository (the RPCs live with the hub they serve)
   // and opens its access sheet: one implementation of "who can see my

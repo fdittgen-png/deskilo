@@ -5,7 +5,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/backend/context_client_providers.dart' show selectedWorkspaceHostProvider;
 import '../../../workspace/domain/member_note.dart';
-import '../../../workspace/domain/workspace_feature.dart';
 import '../../../workspace/providers/workspace_providers.dart';
 import '../../domain/messenger.dart';
 import 'whatsapp_handover_strip.dart';
@@ -57,20 +56,16 @@ Widget businessWhatsappStrip(
   required Future<bool> Function(String body) write,
 }) =>
     Consumer(
-      builder: (context, ref, _) {
-        // A business that forwards nothing lets nothing be quoted either.
-        final forwarding = ref.watch(enabledFeaturesSyncProvider).contains(WorkspaceFeature.messageForwarding);
-        return WhatsappHandoverStrip(
-          place: _businessPlace(ref, conversationId),
-          who: who,
-          business: ref.watch(currentWorkspaceProvider).value?.name ?? '',
-          messages: [
-            for (final n in newest)
-              if (n.notice == null) (id: n.id, text: n.body, mine: n.fromMemberId == me, locked: n.noForward || !forwarding),
-          ],
-          onWrite: write,
-        );
-      },
+      builder: (context, ref, _) => WhatsappHandoverStrip(
+        place: _businessPlace(ref, conversationId),
+        who: who,
+        business: ref.watch(currentWorkspaceProvider).value?.name ?? '',
+        messages: [
+          for (final n in newest)
+            if (n.notice == null) (id: n.id, text: n.body, mine: n.fromMemberId == me, locked: n.noForward),
+        ],
+        onWrite: write,
+      ),
     );
 
 /// The question for the own number above the input field of a conversation of two in a business.

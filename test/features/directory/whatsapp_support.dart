@@ -31,6 +31,27 @@ class WhatsappServer extends FakeMessengerRepository {
   /// The questions that were sent.
   final asked = <String>[];
 
+  /// The words the server lets go along, by message.
+  final words = {'m1': 'See you on Monday'};
+
+  /// The messages the server was asked about last.
+  List<String>? about;
+
+  @override
+  Future<WhatsappHandover?> whatsappHandover(MessageContextKind kind, String contextId, {List<String>? messages}) async {
+    about = messages ?? about;
+    final answer = await super.whatsappHandover(kind, contextId, messages: messages);
+    if (answer == null) return null;
+    return WhatsappHandover(
+      answer.state,
+      number: answer.number,
+      mineShared: answer.mineShared,
+      mineOpen: answer.mineOpen,
+      asked: answer.asked,
+      messages: {for (final id in messages ?? const <String>[]) id: ?words[id]},
+    );
+  }
+
   @override
   Future<void> askForWhatsapp(MessageContextKind kind, String contextId, String body, {required String requestId}) async {
     calls.add('ask');
@@ -86,6 +107,7 @@ Future<void> pumpSheet(
   List<Uri>? opened,
   WhatsappFresh? fresh,
   List<WhatsappMessage> messages = sheetMessages,
+  WhatsappSubject? subject,
 }) =>
     pumpWhatsapp(
       tester,
@@ -94,10 +116,11 @@ Future<void> pumpSheet(
         who: 'Bea',
         along: (
           about: 'About our conversation',
+          subject: subject,
           messages: messages,
           link: 'https://example.test/#/me/messages?conversation=x',
         ),
-        fresh: fresh ?? (_) async => unchanged(),
+        fresh: fresh ?? (_, _) async => unchanged(),
       ),
       overrides: [
         recordingPrivacyProvider.overrideWithValue(filmed),

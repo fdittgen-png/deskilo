@@ -44,5 +44,8 @@
   "whatsappReturnQuestion": "Avez-vous continué sur WhatsApp ?",
   "whatsappReturnYes": "Oui, le noter",
   "whatsappNumberFirst": "Veuillez d'abord saisir votre numéro WhatsApp.",
-  "messengerEventWhatsappAsked": "{actor} a demandé un numéro WhatsApp"
+  "messengerEventWhatsappAsked": "{actor} a demandé un numéro WhatsApp",
+  "whatsappHandoverReady": "Tout est vérifié. Touchez encore une fois pour ouvrir WhatsApp.",
+  "whatsappSharesUnread": "Impossible de lire pour l’instant avec qui vous partagez votre numéro sur {host}.",
+  "linkNotOpened": "Le lien ne s’est pas ouvert. Aucune application de cet appareil ne l’a pris en charge."
 }
