@@ -83,7 +83,7 @@ Map<String, Object?> statementReportData(
     'vat': const <Map<String, Object?>>[],
     if (bill != null) ...billReportData(bill, facts, currency: currency, dates: dates),
     // #4522 -- the member's conditions: their own texts, the profile in force.
-    ...legalMentionData(strings, workspace, reference: reference, memberTerms: facts.memberTerms),
+    ...letterMentionData(strings, workspace, reference: reference, on: printedAt, memberTerms: facts.memberTerms),
   };
 }
 
@@ -220,7 +220,7 @@ Map<String, Object?> agreementReportData(
     'lines': lines,
     'vat': const <Map<String, Object?>>[],
     ...ownPriceGroups(strings, facts).data,
-    ...legalMentionData(strings, workspace, reference: reference, memberTerms: memberTerms),
+    ...letterMentionData(strings, workspace, reference: reference, on: facts.now, memberTerms: memberTerms),
   };
 }
 
@@ -311,7 +311,7 @@ Map<String, Object?> paymentsReportData(
         },
     ],
     'vat': const <Map<String, Object?>>[],
-    ...legalMentionData(strings, workspace, reference: reference, memberTerms: memberTerms),
+    ...letterMentionData(strings, workspace, reference: reference, on: facts.now, memberTerms: memberTerms),
   };
 }
 
@@ -377,7 +377,7 @@ Map<String, Object?> workspaceReportData(
     ],
     'vat': const <Map<String, Object?>>[],
     // #4522 -- the business's terms in force: the default profile's clauses
-    ...legalMentionData(strings, workspace, reference: reference, memberTerms: facts.terms),
+    ...letterMentionData(strings, workspace, reference: reference, on: facts.now, memberTerms: facts.terms),
   };
 }
 
@@ -432,6 +432,16 @@ Map<String, Object?> reminderReportData(
       frozen: invoice.legalClauses,
       legacy: isLegacyInvoice(invoice),
     ),
+    // whatever day it is written on, it repeats the notes of its invoice
+    ...statutoryMentionData((
+      workspace: workspace,
+      seller: invoice.sellerParty,
+      buyer: invoice.buyerParty,
+      reverseCharged: invoice.isReverseCharged,
+      counterpartyCategory: invoice.counterpartyCategory,
+      rateExemptionReasons: const [],
+      frozen: invoice.legalClauses,
+    ), reference: reference, asOf: notesDayOf(invoice), strings: strings),
   };
 }
 

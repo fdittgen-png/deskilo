@@ -7089,7 +7089,7 @@ Vuole un file con la piantina e le impostazioni, da conservare come copia di sic
 **Da sapere**
 
 - Contiene le impostazioni e la piantina. Non contiene mai membri, prenotazioni o dati finanziari, né il codice d'invito o le credenziali di pagamento.
-- Con **Configurazione nel file dello spazio** attiva, il file contiene anche tariffe, aliquote IVA, regole, ruoli e altro.
+- Con **Configurazione nel file dello spazio** attiva, il file contiene anche tariffe, aliquote IVA, regole, ruoli, le sue unità, le sue attività, i servizi e i carnet, e le sale dei corsi. Un insegnante, un cliente, un carnet venduto e un contatore non viaggiano mai, e un prezzo mantiene la sua valuta: uno spazio che conta in un'altra indica i propri.
 - Il file viene salvato sul suo dispositivo.
 
 **Vedi anche:** [Importare lo spazio (XML)](help:user.workspace.export.space-import)
@@ -7109,6 +7109,7 @@ Vuole applicare a uno spazio un file esportato.
 **Da sapere**
 
 - Sostituisce la piantina attuale e sovrascrive le impostazioni. Non si può annullare.
+- Ciò che questo spazio ha con lo stesso nome resta com'è, come ciò che è stato modificato qui. Dopo, **Non applicato** nomina ogni riga che non è arrivata e perché, con **Configura** accanto a ciò che si completa qui. Un modello applicato a uno spazio risponde allo stesso modo e cita sotto **Ancora da fare qui** i corsi a cui manca ancora un insegnante.
 - Quando uno spazio ha già delle prenotazioni, viene applicata solo la configurazione. La piantina viene mantenuta, e l'app lo dice.
 - Un file illeggibile, o che non proviene da DesKilo, viene rifiutato con un messaggio chiaro.
 - Quando il file contiene una configurazione e **Configurazione nel file dello spazio** è disattivata in questo spazio, l'app chiede prima: **Attiva e applica** la applica, **Importa senza la configurazione** importa il resto, e l'anteprima indica allora «Configurazione: non applicata.» Solo chi può modificare la configurazione si vede proporre di attivarla.

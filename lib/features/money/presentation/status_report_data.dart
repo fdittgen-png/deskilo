@@ -79,6 +79,6 @@ Map<String, Object?> workspaceStatusReportData(
           'paid': currency.formatMinor(m.paidCents),
         },
     ],
-    ...legalMentionData(reportStringsOf(l10n, formatLocale: appFormatOf(context).locale), workspace, reference: requireWorkspaceTaxReference(ref)),
+    ...letterMentionData(reportStringsOf(l10n, formatLocale: appFormatOf(context).locale), workspace, on: ref.read(clockProvider).now(), reference: requireWorkspaceTaxReference(ref)),
   };
 }

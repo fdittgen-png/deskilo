@@ -12571,6 +12571,76 @@ class AppLocalizationsFr extends AppLocalizations {
   String get composerMention => 'Mentionner quelqu’un';
 
   @override
+  String get configurationFieldCovers => 'Ce qu\'il couvre';
+
+  @override
+  String get configurationFieldOther => 'un autre détail';
+
+  @override
+  String get configurationLeftChangedHere =>
+      'Modifié ici et dans la configuration ; ce qui est ici reste :';
+
+  @override
+  String get configurationLeftClash =>
+      'Cette entreprise a le sien sous ce nom, et il reste :';
+
+  @override
+  String get configurationLeftCurrency =>
+      'Tarifé dans une autre devise ; indiquez un prix ici :';
+
+  @override
+  String get configurationLeftFeature =>
+      'Cette entreprise n\'utilise pas la fonction concernée, donc ce n\'est pas arrivé :';
+
+  @override
+  String get configurationLeftKeptHere =>
+      'Cette entreprise l\'a indiqué elle-même, et le garde :';
+
+  @override
+  String get configurationLeftNotCarried =>
+      'Une configuration ne transporte pas ceci, donc cela reste tel quel :';
+
+  @override
+  String get configurationLeftOther => 'Ceci n\'est pas arrivé.';
+
+  @override
+  String get configurationLeftPermission =>
+      'Vous ne pouvez pas modifier ceci, donc cela reste tel quel :';
+
+  @override
+  String get configurationLeftPrice =>
+      'La configuration n\'indique pas de prix ; donnez-en un ici :';
+
+  @override
+  String get configurationLeftUnknownHere => 'Inconnu ici, donc pas arrivé :';
+
+  @override
+  String get configurationLeftUnlinked =>
+      'Ce à quoi il se rapporte n\'est pas arrivé ; choisissez-le ici :';
+
+  @override
+  String get configurationLeftValue =>
+      'La valeur n\'est pas admise ici, donc cela reste tel quel :';
+
+  @override
+  String get configurationLeftVatRate =>
+      'Cette entreprise n\'a pas ce taux de taxe ; choisissez-en un ici :';
+
+  @override
+  String configurationNamesAPerson(String part, String field) {
+    return '$part, $field : un texte nomme une personne ou contient une adresse, un numéro ou un compte. Retirez-le à cet endroit, puis enregistrez à nouveau.';
+  }
+
+  @override
+  String configurationNamesAPersonHere(String field) {
+    return '$field : ce texte nomme une personne ou contient une adresse, un numéro ou un compte. Retirez-le ci-dessus, puis enregistrez à nouveau.';
+  }
+
+  @override
+  String get configurationPreviewStays =>
+      'Ce que cette entreprise a sous le même nom reste tel quel. Vous lisez ensuite ce qui n\'est pas arrivé.';
+
+  @override
   String configurationRefusedPricesFile(String source, String target) {
     return 'Les prix n\'ont pas été appliqués : ce fichier est en $source et cette entreprise compte en $target.';
   }
@@ -12592,6 +12662,29 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get configurationRefusedTitle => 'Non appliqué';
+
+  @override
+  String configurationRowChangedHere(String part, String name, String fields) {
+    return '$part : « $name » a été modifié ici. Ceci reste tel quel : $fields.';
+  }
+
+  @override
+  String configurationRowClash(String part, String name) {
+    return '$part : « $name » reste tel quel. Cette entreprise a le sien sous ce nom.';
+  }
+
+  @override
+  String configurationRowKeptHere(String part) {
+    return '$part : ce que cette entreprise a indiqué elle-même reste tel quel.';
+  }
+
+  @override
+  String configurationRowOther(String part, String name) {
+    return '$part : « $name » est à vérifier.';
+  }
+
+  @override
+  String get configurationStillToDo => 'Encore à faire ici';
 
   @override
   String get configureWorkspaceTitle => 'Configurer l’espace';
@@ -15711,6 +15804,9 @@ class AppLocalizationsFr extends AppLocalizations {
       '501;Papeterie Saulebrune;Inès Hartel;12 chemin de la Carrière;34120;Pézenas;FR\n502;Torréfaction Fenouillard;Pierre Fenouillard;5 quai des Barques;34200;Sète;FR\n503;;Léna Maresque;40 rue des Champs;34500;Béziers;FR\n504;Mobilier Chênevert;Karl Chênevert;27 cour de la Gare;34700;Lodève;FR\n505;Nettoyage Clairefont;Rosa Clairefont;8 rue du Prieuré;34300;Agde;FR';
 
   @override
+  String get deployEntityActivities => 'Activités';
+
+  @override
   String get deployEntityBookingRules => 'Règles de réservation';
 
   @override
@@ -15748,6 +15844,9 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get deployEntityServices => 'Services';
+
+  @override
+  String get deployEntitySetupAnswers => 'Réponses de la mise en place';
 
   @override
   String get deployEntityTariffs => 'Tarifs';
@@ -34533,6 +34632,11 @@ class AppLocalizationsFr extends AppLocalizations {
       'Vous les ajouterez vous-même ; un modèle ne les transporte jamais :';
 
   @override
+  String localSlotClassTeacher(String names) {
+    return 'Qui enseigne : $names';
+  }
+
+  @override
   String get localSlotEinvoicePlatform =>
       'Votre compte sur la plateforme de facturation électronique';
 
@@ -34554,6 +34658,11 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get localSlotPaymentProvider => 'Un prestataire de paiement en ligne';
+
+  @override
+  String localSlotPrices(String currency, String names) {
+    return 'Vos prix, si vous ne comptez pas en $currency : $names';
+  }
 
   @override
   String get localSlotRecommended => 'Recommandé';

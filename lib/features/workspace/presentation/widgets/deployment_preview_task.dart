@@ -111,5 +111,12 @@ String deploymentEntityName(AppLocalizations l10n, String key) =>
       DeploymentEntity.fieldDefinitions => l10n.deployEntityFieldDefinitions,
       DeploymentEntity.workspaceRoles => l10n.deployEntityWorkspaceRoles,
       DeploymentEntity.creditProducts => l10n.deployEntityCreditProducts,
+      DeploymentEntity.businessKinds => l10n.settingLabelBusinessKind,
+      DeploymentEntity.setupAnswers => l10n.deployEntitySetupAnswers,
+      DeploymentEntity.businessSettings => l10n.settingsTitle,
+      DeploymentEntity.units => l10n.featureUnitsOfMeasureTitle,
+      DeploymentEntity.classRooms => l10n.setupStepTitleSessionRooms,
+      DeploymentEntity.activities => l10n.deployEntityActivities,
+      DeploymentEntity.passes => l10n.useCataloguePasses,
       DeploymentEntity.unknown => key,
     };
