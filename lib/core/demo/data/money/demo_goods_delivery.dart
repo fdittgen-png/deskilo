@@ -20,10 +20,12 @@ import '../demo_money.dart';
 import '../demo_order_delivery.dart';
 import '../demo_orders_domain.dart' show CustomerItemCode, DocumentHandover, HandoverAddress, OrderDelivery;
 import '../demo_stock_ledger.dart' show DemoPromisedLine;
+import '../demo_stock_reversals.dart';
 import '../fake_customer_orders.dart' show DemoOrderLines, DemoOrderedLines;
 import 'demo_deliveries_domain.dart';
 import 'demo_delivery_store.dart';
 import 'demo_frozen_terms.dart' show DemoNamedTerms;
+import 'demo_goods_going_again.dart';
 import 'demo_unit_codes.dart';
 
 class DemoGoodsDelivery implements GoodsDeliveryPort {
@@ -49,6 +51,82 @@ class DemoGoodsDelivery implements GoodsDeliveryPort {
 
   /// The stock the deliveries take from; unset, nothing is followed and goods leave the main store.
   DemoDeliveryStore? store;
+
+  /// Follows the goods in [stock] from now on, and answers the [returns] of the business.
+  void follow(DemoDeliveryStore stock, DemoStockReversals returns) {
+    store = stock;
+    final going = DemoGoodsGoingAgain(this, stock);
+    returns
+      ..mayGoAgain = going.may
+      ..againRoom = going.room
+      ..againTogether = going.together;
+  }
+
+  /// Whether an order still takes goods, or why not: its rest is closed, or it is cancelled. Unset, every one does.
+  ({bool closed, bool cancelled}) Function(String orderId) orderStands = (_) => (closed: false, cancelled: false);
+
+  /// What the linked buyer of an order was told of a line, and what it accepted; unset, there is none.
+  DemoBuyerTold Function(String orderId, String lineId) buyerTold = (_, _) => null;
+
+  /// The document the delivery [deliveryId] was made from and the order behind it.
+  ({String source, String order})? _documentOf(String deliveryId) => switch (_made.byId(deliveryId)) {
+    final m? => (source: m.sourceId, order: orderBehind(m.sourceId) ?? m.sourceId),
+    null => null,
+  };
+
+  /// Whether nothing of the document [sourceId] counts any more: its order is cancelled, or the invoice is void.
+  bool _cancelled(String sourceId) =>
+      orderStands(orderBehind(sourceId) ?? sourceId).cancelled ||
+      _money.invoices.any((i) => i.isVoided && (i.id == sourceId || orderBehind(i.id) == sourceId));
+
+  /// Whether goods can still leave on the document of [deliveryId].
+  bool takesGoods(String deliveryId) => switch (_documentOf(deliveryId)) {
+    final d? => !_cancelled(d.source) && !orderStands(d.order).closed,
+    null => false,
+  };
+
+  /// Whether the document of [deliveryId] names the pieces of its line [lineId].
+  bool namesPieces(String deliveryId, String lineId) => switch (_documentOf(deliveryId)) {
+    final d? => _orderSpace != null && orderLines(_orderSpace!, d.order).any((l) => l.lineId == lineId && l.pieceTags.isNotEmpty),
+    null => false,
+  };
+
+  /// The business whose orders deliver here, as the last delivery named it.
+  String? _orderSpace;
+
+  /// What the linked buyer was told of the line [lineId] of [deliveryId], and what it accepted.
+  DemoBuyerTold toldOf(String deliveryId, String lineId) => switch (_documentOf(deliveryId)) {
+    final d? => buyerTold(d.order, lineId),
+    null => null,
+  };
+
+  /// How much of the line [lineId] left on [deliveryId].
+  ExactQuantity quantityOf(String deliveryId, String lineId) => _made.byId(deliveryId)?.delivery.lines[lineId] ?? ExactQuantity.zero;
+
+  /// How much of the line [lineId] is back to go again on the other deliveries of the document of [deliveryId].
+  ExactQuantity againBeside(String deliveryId, String lineId) {
+    final order = _documentOf(deliveryId)?.order;
+    return [
+      for (final m in _made)
+        if (m.delivery.id != deliveryId && _documentOf(m.delivery.id)?.order == order) _againOf(m)[lineId] ?? ExactQuantity.zero,
+    ].fold(ExactQuantity.zero, (a, b) => a + b);
+  }
+
+  /// What of each line of the delivery [m] is back to be sent again; none once its document is cancelled.
+  Map<String, ExactQuantity> _againOf(({String sourceId, GoodsDelivery delivery}) m) =>
+      _cancelled(m.sourceId) ? const {} : store?.againOf(m.delivery.id, m.delivery.lines) ?? const {};
+
+  /// The delivery [m] as the page of its document reads it: with what goes again and the movements it left with.
+  GoodsDelivery _read(({String sourceId, GoodsDelivery delivery}) m) => GoodsDelivery(
+    id: m.delivery.id,
+    deliveredAt: m.delivery.deliveredAt,
+    deliveredOn: m.delivery.deliveredOn,
+    lines: m.delivery.lines,
+    handover: m.delivery.handover,
+    carriage: m.delivery.carriage,
+    again: _againOf(m),
+    movements: store?.movementsOf(m.delivery.id) ?? const [],
+  );
 
   /// The first day a delivery of an order may say: the one it was confirmed on.
   DateTime? Function(String workspaceId, String orderId) orderSince = (_, _) => null;
@@ -76,7 +154,7 @@ class DemoGoodsDelivery implements GoodsDeliveryPort {
   List<({GoodsDelivery delivery, Map<String, ExactQuantity> back})> shippedOf(Set<String> sourceIds) {
     final made = [
       for (final m in _made)
-        if (sourceIds.contains(m.sourceId)) m.delivery,
+        if (sourceIds.contains(m.sourceId)) _read(m),
     ]..sort((a, b) => a.deliveredAt.compareTo(b.deliveredAt));
     return [for (final d in made) (delivery: d, back: store?.backOf(d.id, d.lines) ?? const {})];
   }
@@ -126,22 +204,23 @@ class DemoGoodsDelivery implements GoodsDeliveryPort {
   /// What the deliveries of [invoiceId], and of the order it was made of, took out of [lineId].
   ExactQuantity deliveredOf(String invoiceId, String lineId) => _made
       .where((m) => m.sourceId == invoiceId || m.sourceId == orderBehind(invoiceId))
-      .map((m) => m.delivery.lines[lineId] ?? ExactQuantity.zero)
+      .map((m) => (m.delivery.lines[lineId] ?? ExactQuantity.zero) - (_againOf(m)[lineId] ?? ExactQuantity.zero))
       .fold(ExactQuantity.zero, (a, b) => a + b);
 
   @override
   Future<List<GoodsDelivery>> deliveries(String workspaceId, GoodsDeliverySource source, String sourceId) async => [
     for (final m in _made)
-      if (m.sourceId == sourceId) m.delivery,
+      if (m.sourceId == sourceId) _read(m),
   ];
 
-  /// What the deliveries of [orderId] and of its invoice [invoiceId] took out of each line.
+  /// What the deliveries of [orderId] and of its invoice [invoiceId] took out of each line, less what is sent again.
   Map<String, ExactQuantity> takenOf(String orderId, String? invoiceId) {
     final taken = <String, ExactQuantity>{};
     for (final m in _made) {
       if (m.sourceId != orderId && m.sourceId != invoiceId) continue;
+      final again = _againOf(m);
       for (final MapEntry(:key, :value) in m.delivery.lines.entries) {
-        taken[key] = (taken[key] ?? ExactQuantity.zero) + value;
+        taken[key] = (taken[key] ?? ExactQuantity.zero) + value - (again[key] ?? ExactQuantity.zero);
       }
     }
     return taken;
@@ -150,7 +229,7 @@ class DemoGoodsDelivery implements GoodsDeliveryPort {
   /// What is left to deliver of each goods line of [orderId], [entered] as its revision in force; what its invoice
   /// [invoiceId] delivered counts too.
   List<DemoPromisedLine> leftOf(String orderId, DemoOrderedLines entered, {String? invoiceId}) {
-    final made = [for (final m in _made) if (m.sourceId == orderId || m.sourceId == invoiceId) m.delivery];
+    final made = [for (final m in _made) if (m.sourceId == orderId || m.sourceId == invoiceId) _read(m)];
     final items = {for (final l in entered) l.lineId: l};
     return [
       for (final open in deliverableLines(goodsLinesOfQuote(entered), made))
@@ -206,6 +285,7 @@ class DemoGoodsDelivery implements GoodsDeliveryPort {
   }) async {
     // a request said again delivers nothing twice: a switch of persona seeds the same business a second time
     if (_requests[requestId] case final made?) return DeliveryMade(deliveryId: made.deliveryId, replayed: true);
+    _orderSpace = workspaceId;
     final entered = orderLines(workspaceId, orderId);
     final made = await deliveries(workspaceId, GoodsDeliverySource.order, orderId);
     final open = deliverableLines(goodsLinesOfQuote(entered), made);

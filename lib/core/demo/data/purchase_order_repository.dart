@@ -496,6 +496,34 @@ class FakePurchaseOrderRepository implements PurchaseOrderRepository {
     return done;
   }
 
+  /// Whether the supplier of an order says itself which refused goods it sends again, as a linked one does. Unset, none does.
+  Future<bool> Function(String orderId)? supplierSays;
+
+  /// Told when goods of the lines of an order were booked, accepted or refused. Unset, nobody is told.
+  Future<void> Function(String orderId, Iterable<int> lines)? onBooked;
+
+  /// Refuses what the buyer says of [orderId] when its supplier says it itself.
+  Future<void> _refuseLinked(String orderId) async {
+    if (!await (supplierSays?.call(orderId) ?? Future.value(false))) return;
+    throw demoRefused(DkCode.dkg32, 'the supplier says itself which refused goods it sends again', {'reason': 'linked'});
+  }
+
+  /// The linked seller sends the quantities [again], by line, for what was refused on [orderId]: they are open on the order.
+  /// An order that is closed or cancelled stays as it is.
+  void sellerSendsAgain(String orderId, Map<int, ExactQuantity> again) {
+    final o = orders.byId(orderId);
+    const arrived = {PurchaseOrderState.partlyReceived, PurchaseOrderState.received};
+    if (o == null || !arrived.contains(o.state)) return;
+    if (o.lines.every((l) => (again[l.lineNo] ?? l.replacedQuantity) == l.replacedQuantity)) return;
+    final lines = [for (final l in o.lines) _lineWith(l, replaced: again[l.lineNo])];
+    orders[_index(orderId)] = _with(
+      o,
+      days: (wanted: o.expectedOn, ships: o.sellerShipsOn, told: true),
+      lines: lines,
+      state: _arrivalOf(lines),
+    );
+  }
+
   /// Says how much of the refused goods comes again as the server does: once per request, no more than was refused and no less
   /// than already arrived in their place.
   @override
@@ -513,6 +541,7 @@ class FakePurchaseOrderRepository implements PurchaseOrderRepository {
     if (o.state == PurchaseOrderState.closed) throw _restRefused(RestRefusalWords.closed);
     if (o.state == PurchaseOrderState.cancelled) throw _restRefused(RestRefusalWords.cancelled);
     if (o.state == PurchaseOrderState.draft) throw _refused('only a sent order receives its goods');
+    await _refuseLinked(orderId);
     final line = o.lines.where((l) => l.lineNo == lineNo).firstOrNull;
     if (line == null || quantity.isNegative || quantity > line.rejectedQuantity) {
       throw _refused('no more comes again than was refused', DkCode.dkx12);
@@ -674,6 +703,7 @@ class FakePurchaseOrderRepository implements PurchaseOrderRepository {
     }
     // #4968: a line's quantities and its rejection are refused as the server refuses them
     if (problems.isNotEmpty) throw _refused('invalid delivery', DkCode.dkx12);
+    if (draft.rejected.values.any((r) => r.again ?? false)) await _refuseLinked(o.id);
     final lines = [
       for (final l in o.lines)
         _lineWith(
@@ -706,11 +736,9 @@ class FakePurchaseOrderRepository implements PurchaseOrderRepository {
         },
       ),
     );
-    return _requests[requestId] = orders[i] = _with(
-      o,
-      lines: lines,
-      state: _arrivalOf(lines),
-    );
+    orders[i] = _with(o, lines: lines, state: _arrivalOf(lines));
+    await onBooked?.call(o.id, {...draft.quantities.keys, ...draft.rejected.keys});
+    return _requests[requestId] = orders[i];
   }
 
   @override

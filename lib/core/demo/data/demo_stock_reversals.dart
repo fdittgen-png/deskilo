@@ -24,7 +24,9 @@ const _owner = 'demo-member-owner';
 /// refusal leaves as the server's own (its code and message), as the real adapter reads it.
 class DemoStockReversals implements StockReversals {
   DemoStockReversals(this._ledger) : _book = StockReversalBook(_ledger.core) {
-    _ledger.reversedOf = _back;
+    _ledger
+      ..reversedOf = _book.backOf
+      ..againOf = (id) => _book.backOf(id, again: true);
   }
 
   final DemoStockLedger _ledger;
@@ -35,13 +37,10 @@ class DemoStockReversals implements StockReversals {
 
   /// Says how much more of a movement may be sent again, where its buyer told what it accepted.
   set againRoom(ExactQuantity? Function(String movementId) says) => _book.againRoom = says;
-  final _answers = Replay<StockReturnResult>();
 
-  /// How much of the movement [id] is back: what was reversed of it, less what a correction undid of that again.
-  ExactQuantity _back(String id) => [
-    for (final e in _book.reversible([id])[id]?.reversals ?? const <StockReversalEntry>[])
-      e.quantity - (_book.reversible([e.movementId])[e.movementId]?.reversed ?? ExactQuantity.zero),
-  ].fold(ExactQuantity.zero, (a, b) => a + b);
+  /// Says which movements are sent again only together, because their document names the pieces.
+  set againTogether(Set<String> Function(String movementId) says) => _book.againTogether = says;
+  final _answers = Replay<StockReturnResult>();
 
   T _run<T>(String workspaceId, String code, String message, T Function(StockReversalBook book) run) {
     if (!_ledger.mine(workspaceId)) throw PostgrestException(message: message, code: code);

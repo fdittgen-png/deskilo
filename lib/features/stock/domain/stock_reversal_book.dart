@@ -52,12 +52,22 @@ class StockReversalBook {
   ].fold(ExactQuantity.zero, (a, b) => a + b);
 
 
+  /// How much of [movementId] is back, or with [again] of that what is sent again, less what a correction undid of it.
+  ExactQuantity backOf(String movementId, {bool again = false}) => [
+    for (final e in _bySource[movementId] ?? const <StockReversalEntry>[])
+      if (!again || (e.again ?? false)) e.quantity - _reversed(e.movementId),
+  ].fold(ExactQuantity.zero, (a, b) => a + b);
+
   /// Whether goods that left with this movement can be sent again on their order; whoever keeps the deliveries says so.
   bool Function(String movementId) mayGoAgain = (_) => false;
 
   /// How much more of the goods of this movement may be sent again, as far as its buyer told what it accepted; null
   /// where nobody told, and then all of it may.
   ExactQuantity? Function(String movementId) againRoom = (_) => null;
+
+  /// The movements that are sent again only together with this one, because their document names the pieces; empty where
+  /// it goes for itself.
+  Set<String> Function(String movementId) againTogether = (_) => const {};
 
   /// How much of what is left on [m] may be sent again.
   ExactQuantity _againMost(StockMovementRow m) {
@@ -82,6 +92,7 @@ class StockReversalBook {
           remaining: m.quantity - _reversed(id),
           reversals: List.unmodifiable(_bySource[id] ?? const []),
           mayGoAgain: _takesAgain(m) && _againMost(m) > ExactQuantity.zero,
+          againWhole: againTogether(m.id).isNotEmpty,
           againMost: _takesAgain(m) ? _againMost(m) : null,
         ),
   };
@@ -167,7 +178,19 @@ class StockReversalBook {
       taken[source.id] = already + quantity;
       planned.add((source: source, quantity: quantity, line: l));
     }
+    for (final id in again.keys) {
+      _wholeAgain(id, again);
+    }
     return planned;
+  }
+
+  /// Refuses the movement [id] whose pieces the document names when, with what is [asked] now, only a part of them goes again.
+  void _wholeAgain(String id, Map<String, ExactQuantity> asked) {
+    for (final piece in againTogether(id)) {
+      if (backOf(piece, again: true) + (asked[piece] ?? ExactQuantity.zero) != _ledger.movement(piece)?.quantity) {
+        throw const StockCodeRefused(DkCode.dkj04, 'a line whose pieces are named is delivered whole');
+      }
+    }
   }
 
   /// Goods are sent again only by a customer return, and only while their order takes a delivery; nor is such a return

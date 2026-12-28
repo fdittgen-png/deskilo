@@ -3,6 +3,7 @@
 // What two linked businesses change on an order both have a document of, by the server's rules: one change waits per side,
 // an answer names the one that was read, only what was agreed goes into the buyer's sent order, the seller gets a draft that
 // a person confirms, and what cannot be done waits without stopping the one who sends.
+import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show ExactQuantity;
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
 import '../../codes/dk_code.dart';
@@ -51,6 +52,12 @@ abstract interface class SharedOrderShipments {
 
   /// What the buyer of [row] reads of the shipment; null while the seller said nothing.
   CounterpartShipment? read(SharedOrderRow row);
+
+  /// What the buyer of [row] was told of the seller's line [saleLineId] and what it accepted of it; null when nothing was told.
+  ({ExactQuantity sent, ExactQuantity accepted})? accepted(SharedOrderRow row, String saleLineId);
+
+  /// Whether the buyer has its order of [row] complete or closed.
+  bool buyerDone(SharedOrderRow row);
 }
 
 /// A refusal as the server words it.

@@ -353,6 +353,9 @@ class DemoStockLedger implements DemoInvoiceGoods, DemoCounterGoods {
   /// How much of the movement [id] came back by a return or a correction, less what was undone of those; unset, nothing.
   ExactQuantity Function(String id) reversedOf = (_) => ExactQuantity.zero;
 
+  /// How much of the movement [id] came back to be sent again, less what was undone of it; unset, nothing.
+  ExactQuantity Function(String id) againOf = (_) => ExactQuantity.zero;
+
   /// The deliveries of the order that became an invoice: what it credits left on them. Unset, none.
   Iterable<String> Function(String invoiceId) deliveriesOf = (_) => const [];
 
