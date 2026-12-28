@@ -3,7 +3,6 @@
 // What stays out of a configuration is said before and after: for a file, for a deployment and for a business that was
 // created from one.
 import 'package:deskilo/core/demo/data/demo_configuration_fence.dart';
-import 'package:deskilo/core/demo/data/stores.dart';
 import 'package:deskilo/features/workspace/application/workspace_backup_commands.dart';
 import 'package:deskilo/features/workspace/domain/configuration_refusal.dart';
 import 'package:deskilo/features/workspace/domain/deployment.dart';

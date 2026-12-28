@@ -347,6 +347,16 @@ void main() {
     );
     await tester.enterText(
       find.byKey(const ValueKey('template-detail-search')),
+      'required_count',
+    );
+    await tester.pumpAndSettle();
+    expect(
+      find.byKey(const ValueKey('template-detail-section-validation_rules')),
+      findsOneWidget,
+      reason: 'the technical name finds it as well',
+    );
+    await tester.enterText(
+      find.byKey(const ValueKey('template-detail-search')),
       'zzz',
     );
     await tester.pumpAndSettle();
