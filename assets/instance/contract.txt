@@ -4527,6 +4527,12 @@ constraint stock_locations.stock_locations_workspace_id_id_key UNIQUE (workspace
 constraint stock_locations.stock_locations_workspace_id_parent_id_fkey FOREIGN KEY (workspace_id, parent_id) REFERENCES stock_locations(workspace_id, id)
 constraint stock_locations.system_columns_order CHECK ((modified_datetime >= created_datetime))
 constraint stock_locations.system_company_present CHECK ((company_id IS NOT NULL))
+constraint stock_lot_vat_changes.stock_lot_vat_changes_lot_id_counts_from_key UNIQUE (lot_id, counts_from)
+constraint stock_lot_vat_changes.stock_lot_vat_changes_pkey PRIMARY KEY (id)
+constraint stock_lot_vat_changes.stock_lot_vat_changes_workspace_id_fkey FOREIGN KEY (workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE
+constraint stock_lot_vat_changes.stock_lot_vat_changes_workspace_id_lot_id_fkey FOREIGN KEY (workspace_id, lot_id) REFERENCES stock_lots(workspace_id, id) ON DELETE CASCADE
+constraint stock_lot_vat_changes.system_columns_order CHECK ((modified_datetime >= created_datetime))
+constraint stock_lot_vat_changes.system_company_present CHECK ((company_id IS NOT NULL))
 constraint stock_lots.stock_lots_check CHECK (((source_currency IS NULL) = (source_rate IS NULL)))
 constraint stock_lots.stock_lots_cost_source_check CHECK (((cost_source IS NULL) OR (cost_source = ANY (ARRAY['entered'::text, 'order_price'::text]))))
 constraint stock_lots.stock_lots_cost_state_check CHECK ((cost_state = ANY (ARRAY['known'::text, 'unknown'::text])))
@@ -7548,6 +7554,7 @@ routine public.purchase_credit_paid(p_credit_id uuid) -> bigint | function | def
 routine public.purchase_day(d purchase_documents, p_tz text) -> date | function | invoker | stable | exec:authenticated,service_role | body:4ff398d5375e
 routine public.purchase_decision_state_v1(p_workspace_id uuid, p_purchase_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:dacc2aeb34b5
 routine public.purchase_detail_v1(p_workspace_id uuid, p_purchase_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:79c76f79045f
+routine public.purchase_documents_goods_vat() -> trigger | function | definer | volatile | exec:service_role | body:170331f96ed7
 routine public.purchase_documents_guard() -> trigger | function | invoker | volatile | exec:service_role | body:96d169a828b7
 routine public.purchase_documents_order_lines() -> trigger | function | definer | volatile | exec:service_role | body:d1181118e4e8
 routine public.purchase_documents_reference_unique() -> trigger | function | definer | volatile | exec:service_role | body:0b95dbf58349
@@ -7558,6 +7565,7 @@ routine public.purchase_expense_event_state() -> trigger | function | definer | 
 routine public.purchase_gross_functional(p_purchase_id uuid, p_member_id uuid) -> bigint | function | definer | stable | exec:service_role | body:1e2776aeaf54
 routine public.purchase_inbox_match_link() -> trigger | function | definer | volatile | exec:service_role | body:b812d8a0d69e
 routine public.purchase_line_says_no_code(p_order purchase_orders, p_item uuid) -> boolean | function | definer | stable | exec:service_role | body:5eb6e628b4a2
+routine public.purchase_lines_goods_vat() -> trigger | function | definer | volatile | exec:service_role | body:3a10e0dc0d83
 routine public.purchase_lines_guard() -> trigger | function | definer | volatile | exec:service_role | body:4027b9abb41d
 routine public.purchase_needs_other_payer(p_ob purchase_obligations, p_member_id uuid) -> boolean | function | definer | stable | exec:service_role | body:17ab3bbff477
 routine public.purchase_obligation_credit_link() -> trigger | function | definer | volatile | exec:service_role | body:72014b7ada91
@@ -8609,6 +8617,8 @@ routine public.stock_loss_cause_ok(p_cause text) -> boolean | function | invoker
 routine public.stock_loss_v1(p_workspace_id uuid, p_request_id uuid, p_lines jsonb, p_occurred_at timestamp with time zone) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:f0cc69109af4
 routine public.stock_loss_v2(p_workspace_id uuid, p_request_id uuid, p_lines jsonb, p_cause text, p_note text, p_occurred_at timestamp with time zone) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:b1209f9faab0
 routine public.stock_lot_expired(p_lot_id uuid, p_today date) -> boolean | function | definer | stable | exec:service_role | body:055f120d07b7
+routine public.stock_lot_vat(p_lot_id uuid) -> bigint | function | definer | stable | exec:service_role | body:0ccefc0ff85e
+routine public.stock_lot_vat_after(p_lot_id uuid, p_at timestamp with time zone) -> bigint | function | definer | stable | exec:service_role | body:5b6a011e9ae4
 routine public.stock_low_rows(p_workspace_id uuid, p_site_id uuid) -> TABLE(point_id uuid, item_id uuid, item_name text, unit text, variant_id uuid, site_id uuid, site_code text, on_hand numeric, reorder_point numeric, proposed numeric, since timestamp with time zone, on_order numeric, in_drafts numeric, promised numeric, projected numeric, all_places boolean, unread integer) | function | definer | stable | exec:service_role | body:c45b29fe940a
 routine public.stock_low_v1(p_workspace_id uuid, p_site_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:6ca50a23e667
 routine public.stock_move_v1(p_workspace_id uuid, p_request_id uuid, p_lines jsonb, p_reason text, p_occurred_at timestamp with time zone, p_links jsonb) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:c0d063934d9f
@@ -8623,6 +8633,7 @@ routine public.stock_on_hand_page_v1(p_workspace_id uuid, p_item_id uuid, p_loca
 routine public.stock_on_hand_v1(p_workspace_id uuid, p_item_id uuid, p_location_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:6e8f0d5539cc
 routine public.stock_open(p_workspace_id uuid) -> void | function | definer | volatile | exec:service_role | body:7db595e68950
 routine public.stock_ops_actor(p_workspace_id uuid) -> uuid | function | definer | stable | exec:service_role | body:3d13ac56d749
+routine public.stock_order_vat_follow(p_order_id uuid, p_day date) -> void | function | definer | volatile | exec:service_role | body:9241be172d0e
 routine public.stock_outlook(p_workspace_id uuid) -> TABLE(item_id uuid, on_order numeric, in_drafts numeric, promised numeric, unread integer) | function | definer | stable | exec:service_role | body:3e739011aaf8
 routine public.stock_page_reader(p_workspace_id uuid, p_limit integer) -> void | function | definer | stable | exec:service_role | body:076a546069b5
 routine public.stock_pieces_apply(p_workspace_id uuid, p_item_id uuid, p_variant uuid, p_lot uuid, p_line jsonb, p_from uuid, p_to uuid, p_reason text, p_qty numeric) -> void | function | definer | volatile | exec:service_role | body:35ed363a0114
@@ -8635,7 +8646,7 @@ routine public.stock_place_is_virtual(p_location_id uuid) -> boolean | function 
 routine public.stock_place_stands(p_location_id uuid) -> TABLE(kind text, id uuid, given_by uuid) | function | definer | stable | exec:service_role | body:29ea93df5b84
 routine public.stock_place_tree(p_workspace_id uuid, p_root uuid) -> TABLE(id uuid, depth integer) | function | definer | stable | exec:service_role | body:5b3743876319
 routine public.stock_places_standing_v1(p_workspace_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:9c01c27c0ced
-routine public.stock_put_away_apply(p_workspace_id uuid, p_actor uuid, p_command uuid, p_receipt_id uuid, p_allocations jsonb) -> jsonb | function | definer | volatile | exec:service_role | body:2f36000689cd
+routine public.stock_put_away_apply(p_workspace_id uuid, p_actor uuid, p_command uuid, p_receipt_id uuid, p_allocations jsonb) -> jsonb | function | definer | volatile | exec:service_role | body:16003e54046b
 routine public.stock_read_actor(p_workspace_id uuid) -> uuid | function | definer | stable | exec:service_role | body:91e0d63c0a45
 routine public.stock_read_distinct(p_codes text[], p_limit integer, OUT p_distinct text[], OUT p_more boolean) -> record | function | invoker | immutable | exec:service_role | body:6c27105a19df
 routine public.stock_read_invalid(p_codes text[]) -> jsonb | function | invoker | immutable | exec:service_role | body:2aa088002d5d
@@ -8675,7 +8686,7 @@ routine public.stock_trace_bills(p_workspace_id uuid, p_order_id uuid) -> jsonb 
 routine public.stock_trace_chain_v1(p_workspace_id uuid, p_lot_id uuid, p_piece_id uuid, p_movement_id uuid, p_counter_line_id uuid, p_limit integer) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:8b53d85da128
 routine public.stock_trace_find_v1(p_workspace_id uuid, p_code text) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:224a3e757011
 routine public.stock_trace_may(p_workspace_id uuid, p_layer text) -> boolean | function | definer | stable | exec:service_role | body:3c3330cbc165
-routine public.stock_trace_one(p_workspace_id uuid, p_movement_id uuid) -> jsonb | function | definer | stable | exec:service_role | body:1bb1efa16488
+routine public.stock_trace_one(p_workspace_id uuid, p_movement_id uuid) -> jsonb | function | definer | stable | exec:service_role | body:902f9f54047d
 routine public.stock_trace_purchase(p_workspace_id uuid, p_movement_id uuid, p_receipt_line_id uuid) -> jsonb | function | definer | stable | exec:service_role | body:3871cd32ea88
 routine public.stock_trace_reader(p_workspace_id uuid) -> void | function | definer | stable | exec:service_role | body:a2700635ef0c
 routine public.stock_trace_settlement(p_workspace_id uuid, p_obligation_id uuid) -> jsonb | function | definer | stable | exec:service_role | body:2f049070461e
@@ -8686,8 +8697,8 @@ routine public.stock_transfer_receive_v1(p_workspace_id uuid, p_request_id uuid,
 routine public.stock_transfer_v1(p_workspace_id uuid, p_request_id uuid, p_lines jsonb, p_occurred_at timestamp with time zone) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:20cbe40c6baa
 routine public.stock_transit_place(p_workspace_id uuid) -> uuid | function | definer | volatile | exec:service_role | body:1d8476503f84
 routine public.stock_unit_factor(p_item_id uuid, p_unit text) -> TABLE(num bigint, den bigint) | function | definer | stable | exec:service_role | body:9cbb5fff4a44
-routine public.stock_valuation_v1(p_workspace_id uuid, p_at timestamp with time zone) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:d4beccf42a39
-routine public.stock_value_at_v1(p_workspace_id uuid, p_at timestamp with time zone) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:ea761add5e0f
+routine public.stock_valuation_v1(p_workspace_id uuid, p_at timestamp with time zone) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:c657e6c28b9a
+routine public.stock_value_at_v1(p_workspace_id uuid, p_at timestamp with time zone) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:3e95db72ed9b
 routine public.stock_variant_label(p_variant_id uuid) -> text | function | definer | stable | exec:service_role | body:3c5414fbb3c4
 routine public.stock_where_is_v1(p_workspace_id uuid, p_item_id uuid, p_lot_id uuid, p_at timestamp with time zone) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:3fc4979647be
 routine public.storage_path_columns() -> TABLE(table_name text, column_name text, bucket text) | function | invoker | immutable | exec:service_role | body:cb1fa37f6288
@@ -9806,11 +9817,13 @@ trigger purchase_commitment_matches.purchase_commitment_matches_guard CREATE TRI
 trigger purchase_commitment_matches.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.purchase_commitment_matches FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger purchase_documents.einvoice_entry_follow_approval CREATE TRIGGER einvoice_entry_follow_approval AFTER UPDATE OF state ON public.purchase_documents FOR EACH ROW WHEN (((new.state = 'approved'::text) AND (old.state <> 'approved'::text))) EXECUTE FUNCTION einvoice_entry_follow_approval()
 trigger purchase_documents.member_not_joined_payer_member_id CREATE TRIGGER member_not_joined_payer_member_id BEFORE INSERT OR UPDATE OF payer_member_id ON public.purchase_documents FOR EACH ROW EXECUTE FUNCTION member_not_joined('payer_member_id')
+trigger purchase_documents.purchase_documents_goods_vat CREATE TRIGGER purchase_documents_goods_vat AFTER INSERT OR UPDATE OF state ON public.purchase_documents FOR EACH ROW WHEN (((new.state = 'approved'::text) AND (new.kind = ANY (ARRAY['bill'::text, 'credit_note'::text])))) EXECUTE FUNCTION purchase_documents_goods_vat()
 trigger purchase_documents.purchase_documents_guard CREATE TRIGGER purchase_documents_guard BEFORE UPDATE ON public.purchase_documents FOR EACH ROW EXECUTE FUNCTION purchase_documents_guard()
 trigger purchase_documents.purchase_documents_order_lines CREATE TRIGGER purchase_documents_order_lines BEFORE INSERT OR UPDATE OF state, purchase_order_id ON public.purchase_documents FOR EACH ROW EXECUTE FUNCTION purchase_documents_order_lines()
 trigger purchase_documents.purchase_documents_reference_unique CREATE TRIGGER purchase_documents_reference_unique BEFORE INSERT OR UPDATE OF original_reference, supplier_id, kind ON public.purchase_documents FOR EACH ROW EXECUTE FUNCTION purchase_documents_reference_unique()
 trigger purchase_documents.purchase_rate_required CREATE TRIGGER purchase_rate_required BEFORE UPDATE OF state ON public.purchase_documents FOR EACH ROW EXECUTE FUNCTION purchase_rate_required()
 trigger purchase_documents.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.purchase_documents FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
+trigger purchase_lines.purchase_lines_goods_vat CREATE TRIGGER purchase_lines_goods_vat AFTER UPDATE OF net_cents, tax_cents, recoverable_tax_cents ON public.purchase_lines FOR EACH ROW WHEN ((((old.net_cents IS DISTINCT FROM new.net_cents) OR (old.tax_cents IS DISTINCT FROM new.tax_cents)) OR (old.recoverable_tax_cents IS DISTINCT FROM new.recoverable_tax_cents))) EXECUTE FUNCTION purchase_lines_goods_vat()
 trigger purchase_lines.purchase_lines_guard CREATE TRIGGER purchase_lines_guard BEFORE INSERT OR DELETE OR UPDATE ON public.purchase_lines FOR EACH ROW EXECUTE FUNCTION purchase_lines_guard()
 trigger purchase_lines.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.purchase_lines FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger purchase_obligations.purchase_obligations_guard CREATE TRIGGER purchase_obligations_guard BEFORE UPDATE ON public.purchase_obligations FOR EACH ROW EXECUTE FUNCTION purchase_obligations_guard()
@@ -10130,6 +10143,7 @@ trigger stock_locations.stock_locations_address CREATE TRIGGER stock_locations_a
 trigger stock_locations.stock_locations_address_follow CREATE TRIGGER stock_locations_address_follow AFTER UPDATE ON public.stock_locations FOR EACH ROW WHEN ((old.address_path IS DISTINCT FROM new.address_path)) EXECUTE FUNCTION stock_locations_address_follow()
 trigger stock_locations.stock_locations_keep_history CREATE TRIGGER stock_locations_keep_history BEFORE DELETE ON public.stock_locations FOR EACH ROW EXECUTE FUNCTION stock_locations_keep_history()
 trigger stock_locations.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.stock_locations FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
+trigger stock_lot_vat_changes.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.stock_lot_vat_changes FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger stock_lots.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.stock_lots FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger stock_movement_handling_units.posted_rows_no_truncate CREATE TRIGGER posted_rows_no_truncate BEFORE TRUNCATE ON public.stock_movement_handling_units FOR EACH STATEMENT EXECUTE FUNCTION posted_rows_no_truncate()
 trigger stock_movement_handling_units.stock_movement_handling_units_append_only CREATE TRIGGER stock_movement_handling_units_append_only BEFORE DELETE OR UPDATE ON public.stock_movement_handling_units FOR EACH ROW EXECUTE FUNCTION stock_movement_details_append_only()

@@ -32,7 +32,7 @@ begin
      where m.workspace_id = p_workspace_id and m.occurred_at <= v_at
      group by m.item_id, m.variant_id, m.lot_id
   ), j as (
-    select q.*, l.cost_state, l.total_cost_minor, l.quantity_received, l.source_currency, l.source_rate
+    select q.*, l.cost_state, l.total_cost_minor - public.stock_lot_vat_after(l.id, v_at) as total_cost_minor, l.quantity_received, l.source_currency, l.source_rate
       from q left join public.stock_lots l on l.id = q.lot_id and l.workspace_id = p_workspace_id
      where q.quantity <> 0
   )

@@ -16,7 +16,7 @@
 -- What keeps the REAL day: policies, views, checks, the conditions of indexes and of triggers are bound to the time itself. The test
 -- lists them; today that is one check, that nobody is born after today. For the months it means that nobody here has a birthday
 -- entered. The tables of the platform (sign-in, files, secrets) keep the real time as well; no figure is read from them.
--- What the app answers differently is marked "todo": what goods cost a business that cannot deduct their VAT (June), and that goods which
+-- What the app answers differently is marked "todo": that goods which
 -- were refused and taken back cannot be sent again on their order (July). In July and August B enters the cost with the VAT itself.
 -- Money of a customer that is entered after the day it came is posted on the day of the entry (July, B).
 -- A step the server is there to refuse is tried and undone; its answer is asserted.
@@ -591,13 +591,16 @@ select is((select string_agg(format('%s %s: %s', x.k, i.total_cents, (select str
   'A1 24000: 20 % 20000 + 4000; A2 13000: 20 % 10833 + 2167; A3 1580: 5.5 % 1498 + 82; B1 6200: 0 % 6200 + 0; B2 14000: 0 % 14000 + 0; B3 1800: 0 % 1800 + 0',
   'the first six invoices are those of the table, to the cent');
 
--- person n takes over the invoice of a partner that arrived, as a bill of these amounts, and approves it; the bill is known as p_key
-create function pg_temp.takes_over(n int, p_key text, p_invoice text, p_line jsonb) returns void language plpgsql as $f$
+-- person n takes over the invoice of a partner that arrived, as a bill of these amounts, perhaps of an order, and approves it; the bill is known as p_key
+create function pg_temp.takes_over(n int, p_key text, p_invoice text, p_line jsonb, p_order text default null) returns void language plpgsql as $f$
 declare w uuid := pg_temp.u(100 + n); d text; i record;
 begin
   select number, issued_at::date as day into i from public.invoices where id::text = pg_temp.id(p_invoice);
   d := pg_temp.does(n, p_key, 'take_over_einvoice_v1', jsonb_build_object('p_workspace_id', w, 'p_inbox_id', (select id from public.einvoice_inbox where workspace_id = w and invoice_number = i.number),
     'p_request_id', pg_temp.req(), 'p_payload', jsonb_build_object('original_reference', i.number, 'original_date', i.day, 'lines', jsonb_build_array(p_line))), 'purchase_id');
+  if p_order is not null then
+    perform pg_temp.does(n, p_key || ' joined to its order', 'link_purchase_to_order_v1', jsonb_build_object('p_workspace_id', w, 'p_purchase_id', d, 'p_order_id', pg_temp.id(p_order)));
+  end if;
   perform pg_temp.does(n, p_key || ' handed in', 'submit_purchase_v1', jsonb_build_object('p_workspace_id', w, 'p_purchase_id', d, 'p_revision', 1, 'p_request_id', pg_temp.req()), 'state');
   perform pg_temp.does(n, p_key || ' approved', 'decide_purchase_v1', jsonb_build_object('p_workspace_id', w, 'p_purchase_id', d, 'p_revision', 1, 'p_approve', true, 'p_reason', '',
     'p_request_id', pg_temp.req()), 'state');
@@ -663,7 +666,8 @@ begin
   perform pg_temp.does(2, 'coffee at B on the shelf', 'put_away_receipt_v1', jsonb_build_object('p_workspace_id', b, 'p_receipt_id', (select id from public.purchase_order_receipts where workspace_id = b),
     'p_request_id', pg_temp.req(), 'p_allocations', jsonb_build_array(jsonb_build_object('receipt_line_id', (select id from public.purchase_order_receipt_lines where workspace_id = b),
       'location_id', pg_temp.place(102, 'warehouse'), 'quantity', '12', 'lot', '{"code": "HALLE-1"}'::jsonb, 'cost', '{"state": "order_price"}'::jsonb))));
-  perform pg_temp.takes_over(2, 'A5 at B', 'A5', '{"description": "Café", "gross_cents": 8039, "net_cents": 7620, "tax_cents": 419, "tax_rate_percent": 5.5, "recoverable_tax_cents": 0, "recognition_kind": "operating"}');
+  perform pg_temp.takes_over(2, 'A5 at B', 'A5', '{"description": "Café", "gross_cents": 8039, "net_cents": 7620, "tax_cents": 419, "tax_rate_percent": 5.5, "recoverable_tax_cents": 0, "recognition_kind": "operating"}'
+    || jsonb_build_object('service_id', pg_temp.id('coffee B'), 'quantity', '12', 'unit', 'piece'), 'order at A');
   -- in the evening everybody comes to the class of C
   perform clock.move('2027-06-15 18:20+02');
   for r in select * from (values ('Dora'), ('Emil'), ('Fay')) x(who) loop
@@ -861,7 +865,6 @@ select is((select string_agg(format('%s %s to %s', n, p.period_from, p.period_to
   join public.book_periods p on p.workspace_id = pg_temp.u(100 + n) and p.reopened_at is null),
   '1 2027-06-01 to 2027-06-30; 2 2027-06-01 to 2027-06-30; 3 2027-06-01 to 2027-06-30', 'June is closed in all three');
 select matches(pg_temp.paid(n, k, 100, '2027-06-30'), '^ERR DKB08 ', format('a payment dated in the closed June is refused for %s', k)) from (values (1, 'A5'), (2, 'B2')) x(n, k);
-select todo('goods taken in at the price of the order leave out the VAT the business cannot deduct: 76.20 instead of 80.39', 1);
 select is(pg_temp.stock(2, '2027-06-01'), '12 at 6.70 = 80.39', 'B: the coffee costs it what it pays, with the VAT it cannot deduct');
 select is(pg_temp.filed(1, '2027-06-01'), '20 % 445.83 + 89.17; 5.5 % 91.18 + 5.01', 'A: the return of June counts goods when they are delivered');
 
@@ -1218,10 +1221,6 @@ end $f$;
 
 -- what a comparison names although nothing is wrong between the books, or although it is known and waits for its repair, with the reason
 create temp table named_differences (line int, month date, words text, reason text);
-insert into named_differences values
-  (3, '2027-06-01', 'B 2027-06, goods received: lots 76.20, bills 80.39; ', 'goods put away at the price of their order leave out the VAT B cannot deduct, the figure marked todo above'),
-  (3, '2027-07-01', 'B 2027-07, goods received: lots 129.79, bills 133.98; ', 'the same 4.19 of June; for its goods of July B entered the cost with the VAT'),
-  (3, '2027-08-01', 'B 2027-08, goods received: lots 129.79, bills 133.98; ', 'the same 4.19 of June');
 -- comparison n for a month
 create function pg_temp.line(p_line int, p_month date) returns text language plpgsql as $f$
 begin
@@ -1421,7 +1420,7 @@ begin
   perform pg_temp.bills_b('A9', '8 bags sold', '2027-07-14', '{"gross_cents": 5359, "net_cents": 5080, "tax_cents": 279}');
   perform pg_temp.paid(2, 'B2', 4000, '2027-07-14');
   -- 15: B takes five and refuses three with their reason. Of its own goods a business without VAT enters what they cost with the VAT, by
-  -- hand: the price of the order alone would leave it out, which is the one figure marked todo for June. Ben leaves the business A
+  -- hand: a cost that is typed is never changed by the bill, as the cost of June was. Ben leaves the business A
   perform clock.move('2027-07-15 09:00+02');
   perform pg_temp.takes_in('5 bags', '8 bags at A', '2027-07-15', 5, 3);
   perform pg_temp.shelves(2, '5 bags', 5, 'HALLE-2', 3349);
@@ -1746,7 +1745,7 @@ select is(pg_temp.with_fault(3, '2027-08-01', $q$alter table public.stock_moveme
     insert into public.stock_movements overriding system value select (jsonb_populate_record(x, jsonb_build_object('id', gen_random_uuid(), 'request_id', gen_random_uuid(), 'quantity', 2))).* from public.stock_movements x
       where x.id = (select g.movement_id from public.goods_delivery_movements g join public.goods_delivery_lines l on l.id = g.delivery_line_id join public.goods_deliveries d on d.id = l.delivery_id
         where d.source_id::text = pg_temp.id('5 bags for Ana'))$q$),
-  'A 2027-08: 46 pieces by the movements, 48 by what was received and delivered; B 2027-08, goods received: lots 129.79, bills 133.98; ', 'comparison 3 finds a movement of goods without its delivery');
+  'A 2027-08: 46 pieces by the movements, 48 by what was received and delivered; ', 'comparison 3 finds a movement of goods without its delivery');
 select is(pg_temp.with_fault(4, '2027-08-01', $q$alter table public.purchase_lines disable trigger user;
     alter table public.purchase_documents disable trigger user;
     update public.purchase_lines set gross_cents = gross_cents - 1, net_cents = net_cents - 1 where purchase_id::text = pg_temp.id('A18 at C')$q$),

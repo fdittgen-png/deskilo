@@ -317,6 +317,10 @@ begin
       'variant_id', p ->> 'variant_id', 'lot_id', v_lot, 'location_id', p ->> 'location_id',
       'movement_id', v_mv, 'entered_quantity', p ->> 'entered', 'inventory_quantity', p ->> 'inv'));
   end loop;
+  insert into public.stock_lot_vat_changes (workspace_id, lot_id, counts_from, amount_minor)
+  select l.workspace_id, l.id, public.workspace_today(p_workspace_id), 0 from public.stock_lots l
+   where l.cost_source = 'order_price' and l.id in (select (o ->> 'lot_id')::uuid from jsonb_array_elements(v_out) o);
+  if found then perform public.stock_order_vat_follow(v_order.id, public.workspace_today(p_workspace_id)); end if;
   return v_out;
 end;
 $function$
