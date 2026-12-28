@@ -538,4 +538,4 @@ revoke execute on function public.supplier_contact_save_v2(uuid, uuid, uuid, jso
 grant execute on function public.supplier_contact_save_v2(uuid, uuid, uuid, jsonb, jsonb) to authenticated;
 comment on function public.supplier_contact_save_v2(uuid, uuid, uuid, jsonb, jsonb) is 'Saves the changed values of a contact of a supplier when each is still what the form showed; refuses with DK409 and names the ones that moved.';
 
-select public.set_deskilo_schema_version(1464);
+select public.set_deskilo_schema_version(1465);

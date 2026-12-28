@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # SPDX-License-Identifier: AGPL-3.0-or-later
-# Two people save one supplier at the same moment. pgTAP 1464 runs in one transaction and cannot show it; here each side is its
+# Two people save one supplier at the same moment. pgTAP 1465 runs in one transaction and cannot show it; here each side is its
 # own psql process on CI's disposable database.
 #   (A) the same value of the supplier: the second WAITS, then is told what it is now, and the first one's stands;
 #   (B) two different values: the second WAITS, then is saved, and both stand;
