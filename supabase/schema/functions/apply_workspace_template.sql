@@ -37,6 +37,8 @@ declare
   v_entity jsonb;
   v_key text;
   v_imported jsonb;
+  v_applied uuid;
+  v_answer jsonb;
 begin
   if auth.uid() is null
      or not public.has_permission(p_workspace_id, 'manageConfiguration') then
@@ -109,12 +111,16 @@ begin
      groups, entities, change_set, before, applied_by)
   values
     (p_workspace_id, v_tpl.id, v_tpl.key, v_tpl.template_version, v_tpl.schema_version,
-     coalesce(p_groups, '{}'), v_selected, v_change_set, v_before, auth.uid());
+     coalesce(p_groups, '{}'), v_selected, v_change_set, v_before, auth.uid())
+  returning id into v_applied;
 
-  return coalesce(v_plan_result, '{}'::jsonb)
+  v_answer := coalesce(v_plan_result, '{}'::jsonb)
          || jsonb_build_object('applied_entities', to_jsonb(v_selected),
                                'compatibility', v_compat->>'status',
                                'validation_blocked', public.template_blocked_validations(v_snapshot->'tables', v_selected),
                                'refused', coalesce(v_imported->'refused', '[]'::jsonb),
                                'reason', v_compat->'reason');
+  -- kept with the application: a business created from a configuration is told only its id
+  update public.workspace_template_applications set result = v_answer where id = v_applied;
+  return v_answer;
 end $function$

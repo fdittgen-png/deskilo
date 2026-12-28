@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
+import 'package:deskilo/features/workspace/domain/configuration_refusal.dart';
 import 'package:deskilo/features/workspace/domain/deployment.dart';
 
 /// #988 — the deployment engine in memory: the server's registry, a
@@ -66,6 +67,9 @@ class FakeDeploymentRepository implements DeploymentRepository {
   /// What the preview answers per entity key (added, changed, removed).
   Map<String, (int, int, int)> diffs = {};
 
+  /// The rows of each part that stay out, as the preview says them and the deployment answers them.
+  Map<String, List<ConfigurationRefusal>> left = {};
+
   /// Every deploy asked, in order.
   final List<({String from, String to, List<String> entities})> deployed = [];
   final List<String> rolledBack = [];
@@ -96,13 +100,14 @@ class FakeDeploymentRepository implements DeploymentRepository {
               added: diffs[e.key]?.$1 ?? 0,
               changed: diffs[e.key]?.$2 ?? 0,
               removed: diffs[e.key]?.$3 ?? 0,
+              left: left[e.key] ?? const [],
             ),
       ],
     );
   }
 
   @override
-  Future<String> deploy(
+  Future<DeploymentOutcome> deploy(
       String fromWorkspaceId, String toWorkspaceId, List<String> entities) async {
     requireDeployments?.call(toWorkspaceId);
     deployed.add((from: fromWorkspaceId, to: toWorkspaceId, entities: entities));
@@ -119,7 +124,7 @@ class FakeDeploymentRepository implements DeploymentRepository {
         createdAt: clock().add(Duration(minutes: deployed.length)),
       ),
     );
-    return id;
+    return (id: id, refused: [for (final e in entities) ...?left[e]]);
   }
 
   @override

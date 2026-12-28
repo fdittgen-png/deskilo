@@ -3,6 +3,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../../core/data/server_names.dart';
 import '../../../core/trace/trace_logger.dart';
+import '../domain/configuration_refusal.dart';
 import '../domain/deployment.dart';
 
 /// #988 — the deployment engine over the RPCs of migration 0186.
@@ -32,7 +33,7 @@ class SupabaseDeploymentRepository implements DeploymentRepository {
   }
 
   @override
-  Future<String> deploy(
+  Future<DeploymentOutcome> deploy(
       String fromWorkspaceId, String toWorkspaceId, List<String> entities) async {
     final result = await _client.rpc<dynamic>('deploy_entities', params: {
       'p_from': fromWorkspaceId,
@@ -55,7 +56,7 @@ class SupabaseDeploymentRepository implements DeploymentRepository {
             error: e, stackTrace: st);
       }
     }
-    return '${answer['id'] ?? ''}';
+    return (id: '${answer['id'] ?? ''}', refused: ConfigurationRefusal.listFrom(answer));
   }
 
   @override

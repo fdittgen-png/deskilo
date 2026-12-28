@@ -4,6 +4,7 @@
 // files; the state it reads is `FakeWorkspaceState`.
 import 'dart:async';
 
+import 'package:deskilo/features/workspace/domain/configuration_refusal.dart';
 import 'package:deskilo/features/workspace/domain/template_inspection.dart';
 import 'package:deskilo/features/workspace/domain/template_outline.dart';
 import 'package:deskilo/features/workspace/domain/template_preview.dart';
@@ -40,6 +41,12 @@ mixin FakeWorkspaceTemplates on FakeWorkspaceState
     ));
     return templateApplyResult;
   }
+
+  @override
+  Future<List<ConfigurationRefusal>> leftOutOf(String workspaceId) async =>
+      createRequests.any((r) => r.templateId != null) || appliedTemplates.any((a) => a.workspaceId == workspaceId)
+          ? templateApplyResult.refused
+          : const [];
 
   @override
   Future<TemplatePublication> templatePublicationPreview(

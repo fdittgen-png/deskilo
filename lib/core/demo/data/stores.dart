@@ -209,14 +209,32 @@ class InMemoryWorkspaceImport implements WorkspaceImportRepository {
   @override
   Future<List<ConfigurationRefusal>> importConfiguration(
       String workspaceId, Map<String, Object?> configuration) async {
+    final taken = _taken(workspaceId, configuration);
+    // A part that arrives alone changes that part only, as on the server.
+    final standing = configurations[workspaceId];
+    final (own, arrived) = (standing?['tables'], taken.configuration['tables']);
+    configurations[workspaceId] = {
+      ...?standing,
+      ...taken.configuration,
+      if (own is Map || arrived is Map)
+        'tables': {if (own is Map) ...own.cast<String, Object?>(), if (arrived is Map) ...arrived.cast<String, Object?>()},
+    }..remove('plan_follows');
+    return taken.refused;
+  }
+
+  @override
+  Future<List<ConfigurationRefusal>> previewConfiguration(
+          String workspaceId, Map<String, Object?> configuration) async =>
+      _taken(workspaceId, configuration).refused;
+
+  /// What the business [workspaceId] takes of [configuration], and what stays out: the preview and the import say the
+  /// same because both ask here.
+  ({Map<String, Object?> configuration, List<ConfigurationRefusal> refused}) _taken(
+      String workspaceId, Map<String, Object?> configuration) {
+    final clashes = withoutDemoClashes(configuration, configurations[workspaceId] ?? const {});
     final place = placeOf?.call(workspaceId);
-    if (place == null) {
-      configurations[workspaceId] = configuration;
-      return const [];
-    }
-    final fenced = fenceDemoConfiguration(configuration,
-        currency: place.currency, country: place.country);
-    configurations[workspaceId] = fenced.configuration;
-    return fenced.refused;
+    if (place == null) return clashes;
+    final fenced = fenceDemoConfiguration(clashes.configuration, currency: place.currency, country: place.country);
+    return (configuration: fenced.configuration, refused: [...clashes.refused, ...fenced.refused]);
   }
 }

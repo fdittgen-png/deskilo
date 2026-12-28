@@ -7,6 +7,7 @@
 import 'dart:async';
 
 import 'package:deskilo/app/app.dart';
+import 'package:deskilo/features/workspace/domain/configuration_refusal.dart';
 import 'package:deskilo/features/workspace/domain/deployment.dart';
 import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
 import 'package:flutter/material.dart';
@@ -24,6 +25,7 @@ Future<(FakeWorkspaceRepository, FakeDeploymentRepository)> _pump(
   Map<String, dynamic> flags = const {},
   List<Deployment> journal = const [],
   String? targetCountry,
+  Map<String, List<ConfigurationRefusal>> left = const {},
 }) async {
   final workspace = FakeWorkspaceRepository.withWorkspace(featureFlags: flags);
   final base = workspace.workspaces[0];
@@ -45,6 +47,7 @@ Future<(FakeWorkspaceRepository, FakeDeploymentRepository)> _pump(
   final deployment = FakeDeploymentRepository()
     ..environments = {dev.id: 'dev', 'ws-prod': 'prod'}
     ..diffs = {'services': (1, 0, 0), 'vat': (0, 0, 0), 'document_design': (0, 1, 0)}
+    ..left = left
     ..journalRows.addAll(journal);
   await tester.binding.setSurfaceSize(const Size(900, 2200));
   addTearDown(() => tester.binding.setSurfaceSize(null));
@@ -139,6 +142,29 @@ void main() {
     await tester.pumpAndSettle();
     expect(deployment.rolledBack, ['dep-1']);
     expect(find.byKey(const ValueKey('deploy-rollback-dep-1')), findsNothing);
+  });
+
+  testWidgets('a row that stays out is named with its reason before the deployment and after it', (tester) async {
+    await _pump(tester, onDev: false, left: const {
+      'document_design': [
+        ConfigurationRefusal(
+            entity: 'price_rules', code: ConfigurationRefusalCode.unlinked, name: 'Studio', field: 'place'),
+      ],
+    });
+    await _reach(tester, const ValueKey('deploy-entity-document_design'));
+    await tester.tap(find.byKey(const ValueKey('deploy-entity-document_design')));
+    await tester.pumpAndSettle();
+    await _reach(tester, const ValueKey('deploy-preview'));
+    await tester.tap(find.byKey(const ValueKey('deploy-preview')));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('deploy-preview-left')), findsOneWidget);
+    expect(find.textContaining('Studio'), findsOneWidget);
+    await tester.tap(find.byKey(const ValueKey('deploy-confirm')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('deploy-final-confirm')));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('configurationRefusals')), findsOneWidget);
+    expect(find.textContaining('Studio'), findsOneWidget);
   });
 
   testWidgets('a feature the target country does not offer is named in the '

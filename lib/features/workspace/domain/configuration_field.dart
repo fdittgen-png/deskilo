@@ -65,7 +65,18 @@ const _partOfTable = <String, DeploymentEntity?>{
   'vat_rates': DeploymentEntity.vat,
   'workspace_roles': DeploymentEntity.workspaceRoles,
   'workspace_field_definitions': DeploymentEntity.fieldDefinitions,
+  'fee_bands': DeploymentEntity.tariffs,
+  'plans': DeploymentEntity.tariffs,
+  'validation_policies': DeploymentEntity.validationRules,
+  'workspace_documents': DeploymentEntity.documentLinks,
+  'workspace_setup_journeys': DeploymentEntity.setupAnswers,
+  'business_settings': DeploymentEntity.businessSettings,
+  'session_settings': DeploymentEntity.sessionSettings,
+  'sites': DeploymentEntity.sites,
 };
+
+/// The part of a configuration the rows of [table] belong to; null for a table this app does not know.
+DeploymentEntity? partOfConfigurationTable(String table) => _partOfTable[table];
 
 /// The place the server names as "table.field"; null when it names none this app can point to.
 ConfigurationTextPlace? configurationTextPlace(String wire) {

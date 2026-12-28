@@ -7,6 +7,7 @@
 // country leaves its tax rates out. The Demo has no server, so its
 // in-memory import applies the same rule and answers the same refusals.
 
+import 'package:deskilo/features/workspace/domain/configuration_field.dart';
 import 'package:deskilo/features/workspace/domain/configuration_refusal.dart';
 
 /// The priced entities (those that require `vat` in `deployable_entities`)
@@ -161,4 +162,45 @@ fenceDemoConfiguration(
     configuration: {...configuration, 'workspace': ws, 'tables': tables},
     refused: [...refused, ...rowsRefused],
   );
+}
+
+/// The name a person tells [row] by.
+String _nameOf(Map<Object?, Object?> row) => '${row['name'] ?? row['label'] ?? row['code'] ?? ''}'.trim();
+
+/// [configuration] without the rows whose name another row has already, in the file or in [here], which stays; and
+/// one refusal for each, as the server names them. A row is told by its key, so the same row again is no clash.
+({Map<String, Object?> configuration, List<ConfigurationRefusal> refused}) withoutDemoClashes(
+  Map<String, Object?> configuration,
+  Map<String, Object?> here,
+) {
+  final refused = <ConfigurationRefusal>[];
+  final (arriving, standing) = (configuration['tables'], here['tables']);
+  if (arriving is! Map) return (configuration: configuration, refused: refused);
+  List<Object?> kept(String table, List<Object?> rows) {
+    final keyOf = <String, String>{
+      if (standing is Map)
+        if (standing[table] case final List<Object?> own)
+          for (final r in own.whereType<Map<Object?, Object?>>()) _nameOf(r).toLowerCase(): '${r['row_key'] ?? ''}',
+    };
+    final out = <Object?>[];
+    for (final r in rows.whereType<Map<Object?, Object?>>()) {
+      final (name, key) = (_nameOf(r), '${r['row_key']}');
+      if (name.isEmpty || keyOf.putIfAbsent(name.toLowerCase(), () => key) == key) {
+        out.add(r);
+      } else {
+        refused.add(ConfigurationRefusal(
+          entity: partOfConfigurationTable(table)?.wire ?? table,
+          code: ConfigurationRefusalCode.clash,
+          name: name,
+        ));
+      }
+    }
+    return out;
+  }
+
+  final tables = <String, Object?>{
+    for (final MapEntry(:key, :value) in arriving.entries)
+      '$key': _keyed(value) ? kept('$key', value as List<Object?>) : value,
+  };
+  return (configuration: {...configuration, 'tables': tables}, refused: refused);
 }

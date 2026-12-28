@@ -2,7 +2,7 @@
 -- A shop, a practice and a house saved and started again have the same lists, and nothing of a person or an account.
 -- One business holds the lists of all three; it is saved, applied to an empty one, and applied again.
 begin;
-select plan(43);
+select plan(45);
 
 create or replace function pg_temp.act_as(p_user uuid) returns void language plpgsql as $act$
 begin
@@ -159,6 +159,17 @@ select is((select string_agg((i->>'key') || ':' || (i->>'op') || ':' || coalesce
 select is(pg_temp.named(current_setting('deskilo.lists.look')::jsonb, 'clash'), 'customer_groups:TRADE,customer_groups:new', 'the import says the same');
 select is(pg_temp.named(current_setting('deskilo.lists.look')::jsonb, 'unlinked'), 'price_rules:Nowhere/Room', 'a price for a place that is not here is named');
 select is(pg_temp.standing('same'), current_setting('deskilo.lists.before'), 'looking changed nothing');
+
+-- ── a business that is created from the configuration ──
+select pg_temp.act_as('00000000-0000-4000-8000-000000001656');
+do $$ begin perform set_config('deskilo.lists.born', public.create_workspace_once('00000000-0000-4000-8000-000000146501', 'Shop Four', 'GB', 'GBP', 'Europe/London', 'dev', false, null,
+  (select id from public.workspace_templates where key = 'lists_shop'))::text, false); end $$;
+select cmp_ok((select jsonb_array_length(coalesce(a.result->'refused', '[]')) from public.workspace_template_applications a where a.workspace_id = pg_temp.id('born')),
+  '>', 0, 'who creates a business from a configuration can read what stayed out');
+reset role;
+select pg_temp.act_as('00000000-0000-4000-8000-000000001655');
+select is((select count(*)::int from public.workspace_template_applications a where a.workspace_id = pg_temp.id('born')), 0, 'and nobody of another business can');
+reset role;
 
 -- ── from test to real ──
 update public.workspaces set feature_flags = feature_flags || '{"environmentPairs": true, "deployments": true}' where id = pg_temp.id('from');

@@ -857,7 +857,27 @@ begin
              from (values ('services', '/services', 'tables.services[].price_cents'),
                           ('session_entitlement_products', '/sessions/products', 'tables.session_entitlement_products[].price_minor')) p(source, route, field),
                   jsonb_array_elements(coalesce(v_tpl.configuration->'tables'->p.source, '[]'::jsonb)) e
-            where e->>'currency' is not null group by p.route, p.field, e->>'currency')$n$)
+            where e->>'currency' is not null group by p.route, p.field, e->>'currency')$n$),
+    ('apply_workspace_template(uuid,uuid,text[])', $p$v_imported jsonb;
+begin$p$,
+      $n$v_imported jsonb;
+  v_applied uuid;
+  v_answer jsonb;
+begin$n$),
+    ('apply_workspace_template(uuid,uuid,text[])', $p$coalesce\(p_groups, '\{\}'\), v_selected, v_change_set, v_before, auth\.uid\(\)\);
+
+  return coalesce\(v_plan_result, '\{\}'::jsonb\)$p$,
+      $n$coalesce(p_groups, '{}'), v_selected, v_change_set, v_before, auth.uid())
+  returning id into v_applied;
+
+  v_answer := coalesce(v_plan_result, '{}'::jsonb)$n$),
+    ('apply_workspace_template(uuid,uuid,text[])', $p$'reason', v_compat->'reason'\);
+end$p$,
+      $n$'reason', v_compat->'reason');
+  -- kept with the application: a business created from a configuration is told only its id
+  update public.workspace_template_applications set result = v_answer where id = v_applied;
+  return v_answer;
+end$n$)
     ) v(fn, pattern, new) loop
     v_def := pg_temp.place_replace(pg_get_functiondef(('public.' || v_p.fn)::regprocedure), v_p.pattern, v_p.new);
     if v_def is null then raise exception '1465: the place in % is not there exactly once: %', v_p.fn, left(v_p.pattern, 60) using errcode = 'DKG11'; end if;

@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
+import 'configuration_refusal.dart';
 import 'template_inspection.dart';
 import 'template_outline.dart';
 import 'template_preview.dart';
@@ -42,6 +43,11 @@ abstract class TemplateRepository {
   /// target must supply, the exclusions and a digest. Readable by whoever
   /// may read the template; it writes nothing.
   Future<TemplateInspection> inspectWorkspaceTemplate(String templateId);
+
+  /// What stayed out when the last configuration was applied to
+  /// [workspaceId]: a business created from one is answered with its id
+  /// alone. `manageConfiguration`; nothing where none was applied.
+  Future<List<ConfigurationRefusal>> leftOutOf(String workspaceId);
 
   /// Snapshots [workspaceId] through `template_publication_rules` (#1276);
   /// the same key again updates in place and bumps the version.

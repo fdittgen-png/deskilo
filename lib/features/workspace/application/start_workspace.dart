@@ -19,6 +19,7 @@ import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import '../../../core/backend/backend_settings.dart';
 import '../../../core/i18n/time_zones.dart';
 import '../domain/business_start.dart';
+import '../domain/configuration_refusal.dart';
 import '../domain/invitation_answer.dart';
 import '../domain/invite_uri.dart';
 import '../domain/new_workspace.dart';
@@ -154,6 +155,9 @@ class WorkspaceStart {
     );
     return (outcome: StartOutcome.created, workspaceId: id);
   }
+
+  /// What stayed out of [workspaceId] when it was created from a configuration, asked of the server that created it.
+  Future<List<ConfigurationRefusal>> leftOutOf(String workspaceId) => _workspaces.leftOutOf(workspaceId);
 
   /// #1652 — reads [pasted] (a code, a link or a whole message) and asks
   /// THIS server what it would do, without writing. An invitation issued

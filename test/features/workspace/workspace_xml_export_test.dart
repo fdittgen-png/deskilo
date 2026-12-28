@@ -186,6 +186,11 @@ class _ConfigurationOnlyRepository implements WorkspaceImportRepository {
       throw UnimplementedError();
 
   @override
+  Future<List<ConfigurationRefusal>> previewConfiguration(
+          String workspaceId, Map<String, Object?> configuration) async =>
+      throw UnimplementedError();
+
+  @override
   Future<void> importFloorPlan(String workspaceId, WorkspaceXmlData data) async =>
       throw UnimplementedError();
 }
