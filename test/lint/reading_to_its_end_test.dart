@@ -57,6 +57,16 @@ final aProvider = FutureProvider.autoDispose.family<({int a, int b}), String>((r
   final one = await ref.watch(first.future);
   return ref.watch(port).read(id, one);
 }, name: 'aProvider');''',
+      'a name before the function': r'''
+final aProvider = FutureProvider.autoDispose
+    .family<A?, ({({String a, String? b}) one, bool two})>(
+      name: 'aProvider',
+      (ref, key) async {
+        final one = await ref.watch(first(key.one).future);
+        return one + await ref.watch(second.future);
+      },
+      retry: (_, _) => null,
+    );''',
       'a part for each row': r'''
 final aProvider = FutureProvider.autoDispose<List<int>>((ref) async => [
   for (final id in const ['a', 'b']) await ref.watch(one(id).future),

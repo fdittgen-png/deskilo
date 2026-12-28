@@ -51,6 +51,7 @@ begin
     into v_lines
     from jsonb_array_elements(v_inv.lines) with ordinality as x(l, o);
   select * into v_inv from public.invoices i where i.id = p_invoice_id;
+  v_inv.parties := v_inv.parties - 'delivery_term';
   v_seller_country := coalesce(nullif(v_inv.parties #>> '{seller,country}', ''),
                                (select w.country_code from public.workspaces w where w.id = p_workspace_id), '');
   -- the breakdown is the sum of the credit's lines per rate and category, with the invoice's own exemption wording

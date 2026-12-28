@@ -21,6 +21,7 @@ import '../quote_print.dart';
 import '../standalone/line_facts.dart';
 import '../standalone/line_pricing.dart' show savedLinePriceFacts;
 import '../widgets/document_handover_lines.dart';
+import '../widgets/goods_abroad_notice.dart';
 import 'document_vat_lines.dart';
 import 'quote_decision_sheet.dart';
 import 'quote_text.dart';
@@ -28,11 +29,13 @@ import 'quote_text.dart';
 /// Who the offer is for, how much it comes to once sent, and where it
 /// stands: the state is said here and nowhere else on the page.
 class QuoteSummaryCard extends StatelessWidget {
-  const QuoteSummaryCard({super.key, required this.quote, this.customer, this.next});
+  const QuoteSummaryCard({super.key, required this.workspaceId, required this.quote, this.customer, this.next});
+
+  /// The business whose document it is.
+  final String workspaceId;
 
   /// The step that comes next, said to a person who may not take it; null for one who finds its button.
   final SalesStep? next;
-
 
   final CustomerQuote quote;
 
@@ -109,9 +112,12 @@ class QuoteSummaryCard extends StatelessWidget {
             DocumentHandoverLines(
               subjectId: quote.subjectId,
               handover: shown.header.handover,
-              taxPlaceWarning: shown.taxPlaceWarning,
               lines: shown.lines,
               style: quiet,
+            ),
+            GoodsAbroadNotice(
+              document: (workspaceId: workspaceId, subjectId: quote.subjectId, isOrder: false, id: quote.id),
+              answer: shown.goodsAbroad,
             ),
           ],
           // What the issuer recorded, never a customer's signature; a linked customer's own answer is nobody's record.

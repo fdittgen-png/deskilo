@@ -28,6 +28,7 @@ import 'data/quotes/demo_quotes_domain.dart' show StandaloneLine;
 import 'dataset/demo_cast.dart';
 import 'demo_fixture.dart';
 import 'demo_names.dart';
+import 'demo_space_goods_abroad.dart' show askAboutGoodsAbroad;
 import 'demo_spaces.dart';
 import 'seed/demo_customer_code_seed.dart';
 import 'seed/demo_customer_quote_seed.dart' show demoQuoteWithOrder;
@@ -91,6 +92,7 @@ FakeCustomerOrderRepository demoCustomerOrders(DemoFixture fixture, DemoSpaceKey
       );
       quotes.handover = handover;
       orders.handoverOfQuote = quotes.handoverOf;
+      askAboutGoodsAbroad(fixture, key, quotes, orders);
       if (key == DemoSpaceKey.freelancer) {
         seedFreelancerOrder(orders, now);
         // it keeps no stock, so its deliveries take from none

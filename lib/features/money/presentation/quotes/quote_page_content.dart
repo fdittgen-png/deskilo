@@ -86,6 +86,7 @@ class QuotePageContent extends ConsumerWidget {
           ),
         if (asksForPart) MissingWay(address: Routes.moneyQuoteEditMissing(quote.id), keyPrefix: 'quote'),
         QuoteSummaryCard(
+          workspaceId: workspaceId,
           quote: quote,
           customer: names[quote.subjectId],
           // without the right to issue nothing can be pressed: the page says what comes next and who can

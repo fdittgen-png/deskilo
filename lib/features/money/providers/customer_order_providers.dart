@@ -17,6 +17,7 @@ import 'money_workspace_seam.dart';
 import 'recorded_suppliers.dart' show recordingOrderSupply;
 import 'supplier_providers.dart' show shownWithSuppliers;
 
+export 'goods_abroad_providers.dart' show goodsAbroadRepositoryProvider;
 export 'order_payments_left_out_providers.dart' show orderPaymentsLeftOutReaderProvider;
 
 final customerOrderRepositoryProvider = Provider<CustomerOrderRepository>(

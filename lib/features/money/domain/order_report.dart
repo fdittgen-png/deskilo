@@ -14,6 +14,7 @@ library;
 import 'customer_order.dart';
 import 'invoice_due_terms.dart' show termsWithMethod;
 import 'quote_report.dart';
+import 'report_data_marks.dart';
 
 /// What an order's paper says of itself: the title of its kind, in the document's language, and who issued it.
 typedef OrderPaperHead = ({String kind, String issuedBy});
@@ -46,6 +47,7 @@ Map<String, Object?> orderReportData(
     'purchase_order': revision.buyerReference,
     'origin_quote': order.originQuoteReference ?? '',
     'order_discount': _orderDiscount(revision.header, format),
+    ...deliveryTermData(revision.header.handover, revision.lines),
     'lines': [
       for (final (i, line) in revision.lines.indexed)
         {

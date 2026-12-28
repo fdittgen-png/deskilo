@@ -87,7 +87,7 @@ class _HeaderHostState extends ConsumerState<_HeaderHost> {
                 OrderHeaderFields(
                   header: header,
                   locked: false,
-                  scope: (workspaceId: workspaceId, subjectId: 'c-1', orderId: null, typeFixed: false),
+                  scope: (workspaceId: workspaceId, subjectId: 'c-1', orderId: null, typeFixed: false, termRefused: null),
                   onChanged: (h) => setState(() => header = h),
                 ),
               ],

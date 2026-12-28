@@ -96,6 +96,12 @@ begin
   if v not like '{%' then raise exception 'the order was refused: %', v; end if;
   return v::jsonb ->> 'order_id';
 end $f$;
+-- somebody says that the home VAT is right for the goods of an order that go to [p_to]
+create function pg_temp.home_vat_said(p_order text, p_to text) returns void language plpgsql as $f$
+begin
+  perform pg_temp.must(1, format('select public.record_goods_home_vat_v1(%L, ''order'', %L, ''FR'', %L, ''business'', ''asked at the tax office'')::text',
+    pg_temp.u(101), p_order, p_to));
+end $f$;
 -- 'ok', or the refusal
 create function pg_temp.confirm(p_order text) returns text language sql as $$
   select case when v like '{%' then 'ok' else v end
@@ -204,6 +210,7 @@ select is(pg_temp.save(null, 'c.home', pg_temp.saved('a.berlin')), 'ERR DKQ06 de
 select is(pg_temp.save(null, 'c.home', pg_temp.saved('a.old')), 'ERR DKQ06 delivery_address', 'an archived address is refused');
 
 -- ── the address stays as it was taken ──
+do $$ begin perform pg_temp.home_vat_said(current_setting('o.depot'), 'DE'); end $$;
 select is(pg_temp.confirm(current_setting('o.depot')), 'ok', 'fixture: the order to Berlin is confirmed');
 do $edit$ begin
   perform pg_temp.must(1, format('select public.save_customer_address_v1(%L, %L, %L, %L::jsonb)::text', pg_temp.u(101), pg_temp.u(705),
@@ -230,6 +237,7 @@ select is(pg_temp.newest('order', current_setting('o.depot')) #> '{header,addres
 -- ── another country, the same VAT ──
 select set_config('o.abroad', pg_temp.order_of('c.depot', pg_temp.saved('a.berlin')), false);
 select set_config('o.near', pg_temp.order_of('c.depot', pg_temp.saved('a.shed')), false);
+do $$ begin perform pg_temp.home_vat_said(current_setting('o.abroad'), 'DE'); end $$;
 select is(pg_temp.confirm(current_setting('o.abroad')) || pg_temp.confirm(current_setting('o.near')), 'okok', 'fixture: both are confirmed');
 select is((pg_temp.newest('order', current_setting('o.abroad')) ->> 'tax_place_warning') || '|'
             || (pg_temp.newest('order', current_setting('o.near')) ->> 'tax_place_warning'), 'true|false',

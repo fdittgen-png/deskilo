@@ -28,6 +28,7 @@ import 'invoice_national_mentions.dart';
 import 'invoice_sales_tax.dart';
 import 'no_vat_notes.dart';
 import 'period_label.dart';
+import 'report_data_marks.dart';
 import 'report_data_tax_rules.dart';
 import 'seller_address.dart';
 import 'stamp_duty.dart';
@@ -266,12 +267,6 @@ Map<String, Object?> _lineData(ReportStrings strings, Invoice invoice,
   };
 }
 
-/// The field `deposit_invoice` or `final_invoice`, on an invoice that asks for a deposit or takes one off: every other document keeps its data as it was,
-/// and the field reads there as no.
-Map<String, Object?> _depositMark(Invoice invoice) => invoice.isDepositInvoice
-    ? const {'deposit_invoice': true}
-    : invoice.isFinalInvoice ? const {'final_invoice': true} : const {};
-
 /// The report data model (#470/#474) — every value the Liquid bands
 /// can reference, resolved where formatting is at hand. Amounts arrive
 /// pre-formatted in the workspace currency; the flags feed
@@ -340,7 +335,7 @@ Map<String, Object?> invoiceReportData(
     'purchase_order': invoice.buyerParty?.orderReference ?? '',
     'buyer_reference': invoice.buyerParty?.reference ?? '',
     'issued_by': '', // a stated name only: InvoicePrintPeople.data
-    'replaces': invoice.replacesNumber,
+    'replaces': invoice.replacesNumber, ...invoiceDeliveryTermData(invoice),
     ...documentTotalData(invoice.currency, currency, invoice.totalCents),
     'charges': currency.formatMinor(invoice.chargesCents),
     'payments': currency.formatMinor(
@@ -355,7 +350,7 @@ Map<String, Object?> invoiceReportData(
     'proforma': proforma, 'invoice_reference': _invoiceReferenceOf(invoice, workspace, proforma: proforma),
     'copy': copy,
     // #508 — a negative document is a credit note the workspace pays.
-    'credit_note': invoice.isCreditNote, ..._depositMark(invoice),
+    'credit_note': invoice.isCreditNote, ...depositMarkData(invoice),
     'refund_total': currency.formatMinor(-invoice.totalCents),
     'has_vat': invoice.vatTotals.any((t) => t.vatCents > 0),
     'lines': [

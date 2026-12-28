@@ -27,7 +27,7 @@ const attentionWrites = <String, Set<String>>{
     'set_managed_access', 'set_member_customer_capacity', 'set_member_einvoice_address', 'set_member_home_site',
     'set_member_kiosk', 'set_member_level_permission', 'set_member_reservation_limit',
     'set_member_simultaneous_limit', 'set_member_vat_treatment', 'set_personal_preferences',
-    'stuck_decisions_settle_v1', 'take_counterpart_v1', 'take_invoice_payment_v1', 'take_on_apply_v1',
+    'stuck_decisions_settle_v1', 'supply_customer_country_v1', 'take_counterpart_v1', 'take_invoice_payment_v1', 'take_on_apply_v1',
     'take_on_check_v1', 'unchosen_plans_clear_v1', 'unset_my_kiosk', 'update_managed_identity',
   },
   // a payment on its way back, and somebody who looked at it

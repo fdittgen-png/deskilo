@@ -10,6 +10,7 @@ import 'package:deskilo/features/money/presentation/quotes/quote_text.dart';
 import 'package:deskilo/features/money/presentation/screens/customer_order_screen.dart';
 import 'package:deskilo/features/money/presentation/screens/customer_quote_screen.dart';
 import 'package:deskilo/features/money/presentation/standalone/invoice_from_document_sheet.dart';
+import 'package:deskilo/features/money/presentation/standalone/invoiced_goods.dart';
 import 'package:deskilo/features/money/providers/customer_quote_providers.dart';
 import 'package:deskilo/features/money/providers/money_workspace_seam.dart' show WorkspacePermission;
 import 'package:flutter/material.dart';
@@ -64,6 +65,7 @@ Future<void> _showSheet(
               keys: 'quote-convert',
               documentId: quote.id,
               terms: (workspaceId: depositHome, profileId: null, memberId: quote.subjectId),
+              goods: goodsOfQuote(workspaceId: depositHome, quoteId: quote.id, subjectId: quote.subjectId),
               words: (l10n) => InvoiceFromDocumentWords(
                 title: l10n.quoteDepositInvoiceRest,
                 intro: '',
