@@ -3864,6 +3864,7 @@ Un proveedor tiene contactos, cada uno con un rol, y uno de ellos es su contacto
 
 - El contacto de compras preferido tiene correo electrónico. Un pedido nuevo al proveedor empieza con esa dirección como destinatario y con el plazo como día esperado; lo que escriba encima se mantiene.
 - Un contacto retirado deja de ser preferido y se puede recuperar. Un contacto nunca se elimina.
+- Si otra persona cambió un valor del proveedor, de sus condiciones o de un contacto mientras su formulario estaba abierto, no se sobrescribe nada: el formulario sigue abierto con lo que escribió y muestra el valor guardado ahora, quién lo cambió y cuándo. Toque **Tomar** o **Conservar lo mío** y guarde. Los cambios de valores distintos se conservan todos.
 - El texto de contacto antiguo de un proveedor puede ser su primer contacto con **Hacer un contacto del texto de contacto antiguo**.
 - Los roles son Pedidos, Facturas y pagos, Entrega, Contabilidad y Otro hasta que lleve una lista propia.
 - Una factura nueva del proveedor propone su vencimiento: la fecha de la factura (o hoy) más los días de vencimiento. El pedido y su correo nombran al contacto de compras preferido.

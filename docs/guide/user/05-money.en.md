@@ -1180,6 +1180,7 @@ A supplier has contacts, each with a role, and one of them is its preferred purc
 
 - The preferred purchasing contact has an e-mail address. A new purchase order to the supplier starts with that address as its recipient and with the lead time as its expected day; what you type over them stays.
 - A retired contact is no longer preferred and can be brought back. A contact is never deleted.
+- When somebody else changed a value of the supplier, its terms or a contact while your form was open, nothing is overwritten: the form stays open with what you typed and shows the value stored now, who changed it and when. Tap **Take** to use theirs or **Keep mine**, then save. Changes of different values both stand.
 - A supplier's old contact text can be made its first contact with **Make a contact of the old contact text**.
 - The roles are Orders, Invoices and payments, Delivery, Accounting and Other until you keep a list of your own.
 - A new bill from the supplier proposes its due date: the bill's date (or today) plus the days a bill is due. The purchase order and its e-mail name the preferred purchasing contact.

@@ -35894,6 +35894,7 @@
   "@suppliersFieldNumberHelp": {
     "description": "#2567 suppliers"
   },
+  "suppliersGroupNumber": "{number} (Umsatzsteuer-Gruppe)",
   "suppliersHeld": "Zurückgestellt: {amount}",
   "@suppliersHeld": {
     "description": "#3070 portion of the supplier balance on hold",

@@ -69608,6 +69608,11 @@ class AppLocalizationsEn extends AppLocalizations {
       'Leave blank for the next free number.';
 
   @override
+  String suppliersGroupNumber(String number) {
+    return '$number (VAT group)';
+  }
+
+  @override
   String suppliersHeld(String amount) {
     return 'On hold: $amount';
   }

@@ -13,6 +13,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/semantics.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart' show ProviderScope;
 
+import '../../../../core/failure/moved_value.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/parties/party_values.dart';
 import '../../../../core/people/already_here.dart';
@@ -21,50 +22,20 @@ import '../../../../core/text/text_limits.dart';
 import '../../../../core/ui/adaptive/task_surface.dart';
 import '../../../../core/ui/form_choice_controls.dart';
 import '../../../../core/ui/form_kit.dart';
+import '../../../../core/ui/moved_values.dart';
 import '../../../../core/ui/party_fields.dart';
 import '../../../../core/ui/postal_address_fields.dart';
 import '../../../../l10n/app_localizations.dart';
-import '../../domain/business_link.dart' show NewLinkedRecord;
+import '../../domain/supplier_saved_values.dart';
 import 'new_from_code.dart';
 import 'party_lookup.dart';
+import 'supplier_dialog_result.dart';
 import 'supplier_form_parts.dart';
 import 'supplier_here_already.dart';
+import 'supplier_moved_words.dart';
 import 'supplier_save_step.dart';
 
-/// What the supplier form was closed with.
-sealed class SupplierDialogResult {
-  const SupplierDialogResult();
-}
-
-/// The supplier was saved under [id].
-class SupplierDialogSaved extends SupplierDialogResult {
-  const SupplierDialogSaved(this.id);
-
-  final String id;
-}
-
-/// A supplier already there (by identifier, or chosen from the caution
-/// about a same name): open that one instead.
-class SupplierDialogOpenExisting extends SupplierDialogResult {
-  const SupplierDialogOpenExisting(this.supplier);
-
-  final Supplier supplier;
-}
-
-/// A supplier made from the code of a business, with its link asked.
-class SupplierDialogLinked extends SupplierDialogResult {
-  const SupplierDialogLinked(this.record);
-
-  final NewLinkedRecord record;
-}
-
-/// Somebody who is here in another role was taken: the form goes on for that person, with [start], what was typed.
-class SupplierDialogForPerson extends SupplierDialogResult {
-  const SupplierDialogForPerson(this.person, this.start);
-
-  final PersonHit person;
-  final SupplierStart start;
-}
+export 'supplier_dialog_result.dart';
 
 /// Asks for a supplier's master data and saves it with [onSave] (the id
 /// saved, or null when nothing was sent); null when cancelled. [business] is
@@ -123,9 +94,6 @@ Future<SupplierDialogResult?> showSupplierDialogFor(
   ),
 );
 
-/// What the form of a new supplier opens with when the business knows them already: the party and how to reach them.
-typedef SupplierStart = ({PartyValues party, String contact});
-
 /// The widget keys of the part every business is entered in, as the recorder and the tests drive them here.
 const PartyKeys _partyKeys = (
   vat: 'supplier-tax-id',
@@ -146,6 +114,17 @@ const _limits = {
   PostalAddressFields.street: TextLimits.supplierStreet,
   PostalAddressFields.postalCode: TextLimits.supplierPostalCode,
   PostalAddressFields.city: TextLimits.supplierCity,
+};
+
+/// The column each shared field is saved in: a note about it stands under the field. The kind of a tax number is told with the
+/// number, a region with its country.
+const _columns = {
+  PartyFields.vat: SupplierColumn.taxId,
+  PartyFields.name: SupplierColumn.name,
+  PostalAddressFields.street: SupplierColumn.street,
+  PostalAddressFields.postalCode: SupplierColumn.postalCode,
+  PostalAddressFields.city: SupplierColumn.city,
+  PostalAddressFields.country: SupplierColumn.country,
 };
 
 class _SupplierDialog extends StatefulWidget {
@@ -230,6 +209,15 @@ class _SupplierDialogState extends State<_SupplierDialog> {
     reference: widget.reference,
   );
 
+  /// What the form showed of the supplier, and of a value somebody else changed what the person was told; null for a new one.
+  late final Map<String, Object?>? _seen = switch (_read) {
+    null => null,
+    final read => supplierSavedValues(SupplierDraft.of(read)),
+  };
+
+  /// The values somebody else changed meanwhile. A decision about them is saved with the next press of Save.
+  late final MovedValues _moved = MovedValues(put: _takeTheirs, again: () {});
+
   /// Who is here already with what is typed; null when the form does not ask.
   AlreadyHere? _here;
 
@@ -266,12 +254,40 @@ class _SupplierDialogState extends State<_SupplierDialog> {
 
   void _redraw() => setState(() {});
 
+  /// Puts the stored [value] into its field; everything else that was typed stays.
+  void _takeTheirs(MovedValue value) {
+    final now = supplierDraftWith(_draft(), {value.column: value.now, ...value.also});
+    switch (value.column) {
+      case SupplierColumn.number:
+        _fields[_number].text = now.number;
+      case SupplierColumn.contact:
+        _fields[_contact].text = now.contact;
+      default:
+        _party.fill(
+          PartyValues(
+            name: now.name,
+            vatId: now.taxId,
+            address: (
+              street: now.street,
+              postalCode: now.postalCode,
+              city: now.city,
+              country: now.countryCode,
+              subdivision: now.subdivision,
+            ),
+          ),
+        );
+        _group = now.taxIdKind == SupplierIdKind.vatGroup;
+    }
+    _changed();
+  }
+
   @override
   void dispose() {
     _fields.dispose();
     _code?.dispose();
     _here?.dispose();
     _step.dispose();
+    _moved.dispose();
     super.dispose();
   }
 
@@ -293,6 +309,7 @@ class _SupplierDialogState extends State<_SupplierDialog> {
       countryCode: party.address.country,
       subdivision: party.address.subdivision,
       contact: _fields.text(_contact),
+      seen: _seen,
     );
   }
 
@@ -350,10 +367,12 @@ class _SupplierDialogState extends State<_SupplierDialog> {
       _announce(refused.values.first);
       return;
     }
+    _seen?.addAll(_moved.handOver());
     final id = await _step.submit(
       _draft(),
       context.l10n,
       announce: _announce,
+      onMoved: _moved.refused,
     );
     if (id == null) return;
     // the save does not wait for it, and stands whatever comes of it
@@ -388,7 +407,16 @@ class _SupplierDialogState extends State<_SupplierDialog> {
       children: [
         ...?_code?.widgets(l10n, _redraw, enabled: !state.busy && !_asking, showProblem: true),
         // a business that is on DesKilo states the rest itself; what was typed stays for when the code is taken out
-        if (!(_code?.typed ?? false)) ..._byHand(l10n, state, workspaceId),
+        if (!(_code?.typed ?? false))
+          MovedValuesScope(
+            values: _moved,
+            words: (value) => supplierMovedWords(context, value, seen: _seen ?? const {}),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: _byHand(l10n, state, workspaceId),
+            ),
+          ),
       ],
     );
   }
@@ -403,6 +431,10 @@ class _SupplierDialogState extends State<_SupplierDialog> {
             errors: {PartyFields.name: ?state.nameError, PostalAddressFields.country: ?state.countryError},
             helper: (key) => _lookup.helper(l10n, key),
             limits: _limits,
+            within: (key, field) => switch (_columns[key]) {
+              final column? => MovedValuePlace(columns: {column}, child: field),
+              null => field,
+            },
           ),
           slots: PartySlots(
             belowVat: workspaceId == null && _here == null
@@ -420,12 +452,15 @@ class _SupplierDialogState extends State<_SupplierDialog> {
                   ),
             review: _lookup.review,
             contact: [
-              AppTextField(
-                key: const ValueKey('supplier-contact'),
-                controller: _fields[_contact],
-                label: l10n.suppliersFieldContact,
-                enabled: !state.busy,
-                maxLength: TextLimits.supplierContact,
+              MovedValuePlace(
+                columns: const {SupplierColumn.contact},
+                child: AppTextField(
+                  key: const ValueKey('supplier-contact'),
+                  controller: _fields[_contact],
+                  label: l10n.suppliersFieldContact,
+                  enabled: !state.busy,
+                  maxLength: TextLimits.supplierContact,
+                ),
               ),
               if (_here case final here?)
                 AlreadyHereLines(here, reasons: const {'email', 'phone', 'name', 'name_postal_code', 'legal_id'}),
@@ -433,13 +468,16 @@ class _SupplierDialogState extends State<_SupplierDialog> {
           ),
         ),
         const FormGap(),
-        AppTextField(
-          key: const ValueKey('supplier-number'),
-          controller: _fields[_number],
-          label: l10n.suppliersFieldNumber,
-          helper: l10n.suppliersFieldNumberHelp,
-          enabled: !state.busy,
-          maxLength: TextLimits.supplierNumber,
+        MovedValuePlace(
+          columns: const {SupplierColumn.number},
+          child: AppTextField(
+            key: const ValueKey('supplier-number'),
+            controller: _fields[_number],
+            label: l10n.suppliersFieldNumber,
+            helper: l10n.suppliersFieldNumberHelp,
+            enabled: !state.busy,
+            maxLength: TextLimits.supplierNumber,
+          ),
         ),
         const FormGap.small(),
         AppCheckbox(

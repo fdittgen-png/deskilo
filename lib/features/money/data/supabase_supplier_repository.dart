@@ -1,15 +1,19 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import 'package:deskilo_accounting_interchange/deskilo_accounting_interchange.dart';
+import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show JsonReader;
 import 'package:supabase_flutter/supabase_flutter.dart';
 import '../../../core/data/paged_fetch.dart';
+import '../../../core/data/seen_saver.dart';
 import '../../../core/data/server_names.dart';
+import '../domain/supplier_saved_values.dart';
 
 /// #2567 — the suppliers and their RPCs (0457). The supplier row carries no
 /// bank data; the revisions are a separate table only managers can read.
 class SupabaseSupplierRepository implements SupplierRepository {
-  const SupabaseSupplierRepository(this._client);
+  SupabaseSupplierRepository(this._client);
 
   final SupabaseClient _client;
+  late final _saver = SeenSaver(_client);
 
   @override
   Future<List<Supplier>> fetchSuppliers(String workspaceId) async {
@@ -57,8 +61,21 @@ class SupabaseSupplierRepository implements SupplierRepository {
     return [for (final r in rows) SupplierBankRevision.fromRow(r)];
   }
 
+  /// Saves what [draft] changes of the supplier its form showed. One no form showed is written whole, as the last release does.
   @override
   Future<String> save(String workspaceId, SupplierDraft draft) async {
+    if (draft.id != null && draft.seen == null) return _saveWhole(workspaceId, draft);
+    final saved = await _saver.save(
+      'save_supplier_v2',
+      record: {'p_workspace_id': workspaceId, 'p_supplier_id': draft.id},
+      changes: supplierChanges(draft),
+      released: () async => {'id': await _saveWhole(workspaceId, draft)},
+    );
+    return JsonReader.of(saved, context: 'save_supplier_v2').string('id');
+  }
+
+  /// Writes every value of [draft], without asking what is there.
+  Future<String> _saveWhole(String workspaceId, SupplierDraft draft) async {
     final id = await _client.rpc<Object?>(
       'save_supplier',
       params: {
