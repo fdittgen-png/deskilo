@@ -23,7 +23,8 @@
 #     Factur-X/ZUGFeRD schematron and the French CIUS (BR-FR), which
 #     Mustang reports as warnings and this script treats as refusals
 #   xmllint + the SdI schemas — FatturaPA FPR12 1.2.3, valid until 10 January
-#     2027, and 1.2.4, valid from the day after: every sample passes both
+#     2027, and 1.2.4, valid from the day after: every sample passes both, but
+#     the one with the regime of art. 86 (RF21), which only the second knows
 #   xmllint + the KSeF schema — FA(3)
 #
 # Needs java (17+), curl, unzip, xmllint, sha256sum (or shasum).
@@ -288,6 +289,10 @@ xsd_refuses() { # xsd_refuses <sample> <label> <element> <schema>
 for schema in fpr12 fpr12-2027; do
   xsd_refuses refused-fatturapa.xml "SdI schema $schema" Imposta "$work/xsd/$schema.xsd"
 done
+# An association under art. 86: a file made until 10 January states the ordinary flat rate and passes both schemas.
+sdi fatturapa-associations-before.xml "art. 86, made on 10 January 2027"
+xsd fatturapa-associations.xml "SdI schema FPR12 1.2.4 (art. 86, made on 11 January 2027)" "$work/xsd/fpr12-2027.xsd"
+xsd_refuses fatturapa-associations.xml "SdI schema FPR12 1.2.3 (art. 86, made on 11 January 2027)" RF21 "$work/xsd/fpr12.xsd"
 xsd_refuses refused-ksef-fa3.xml "KSeF schema FA(3) 1-0E" P_14_1 "$work/xsd/fa3.xsd"
 
 exit $failed
