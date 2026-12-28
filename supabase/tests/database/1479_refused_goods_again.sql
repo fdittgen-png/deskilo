@@ -4,7 +4,7 @@
 -- invoiced, one invoice and no credit note. Then what closes the matter, what a credit note, a void or a correction does to goods
 -- that are still to be sent again, and the buyer whose order is not linked. A desk costs the seller 2.50. Rolled back.
 begin;
-select plan(58);
+select plan(64);
 
 
 create or replace function pg_temp.u(n int) returns uuid language sql immutable as $f$
@@ -347,6 +347,47 @@ select is(pg_temp.brings('p', '[{"tag": "E28068940000401561D6B001"}]') || '; ' |
 drop function public.goods_delivery_source_lines(uuid, text, uuid);
 alter function public.goods_delivery_source_lines_kept(uuid, text, uuid) rename to goods_delivery_source_lines;
 select is(pg_temp.names_both('p') || ' ' || pg_temp.brings('p', '[{"tag": "E28068940000401561D6B002"}]', 2) || ' ' || pg_temp.pieces('p'), 'ok ok 1', 'sent again, and one of them is back: the document names the one the customer has');
+
+-- ── a refusal before anything was told, and a line refused in full ──────────────────────────────────────
+do $do$ begin perform pg_temp.ordered('untold', '8'); end $do$;
+create function pg_temp.replaced(p_k text) returns text language sql as $f$
+  select trim_scale(l.replaced_quantity)::text from public.purchase_order_lines l where l.order_id = (pg_temp.purchase(p_k)).id $f$;
+select is(pg_temp.books('untold', '5', '1') || ' ' || pg_temp.replaced('untold'), 'ok 0', 'the supplier told no delivery: none of the refused goods come again by themselves');
+select is(pg_temp.books('untold', '3') || '; ' || pg_temp.books('untold', '2') || '; ' || pg_temp.replaced('untold'), 'ERR DKX12 {"left": 2, "line_no": 1, "problem": "more_than_ordered"}; ok; 0', 'and no more is booked than was ordered');
+
+insert into public.services (id, workspace_id, name, price_cents, active, inventory_unit, stockable) values (pg_temp.u(430), pg_temp.u(102), 'Another item', 100, true, 'piece', true);
+do $do$ begin
+  perform pg_temp.ordered('full', '3');
+  if concat_ws(' ', pg_temp.ships('full', '3'), pg_temp.books('full', '0', '3'), pg_temp.takes('full', 1, '{3}', true), pg_temp.replaced('full')) <> 'ok ok ok 3' then raise exception 'setup'; end if;
+end $do$;
+-- the buyer asks for another line instead of the one of the order
+create function pg_temp.asks_without(p_k text) returns text language sql as $f$
+  select case when v like 'ERR%' then v else 'ok' end from (select pg_temp.as_user(2, format('select public.change_counterpart_v1(%L, %L, %s, %L, null, gen_random_uuid())::text', pg_temp.u(102), (select id from t where k = p_k), (o).revision,
+    '[{"description": "Something else", "quantity": "1"}]')) as v from pg_temp.purchase(p_k) o) x
+$f$;
+select is(pg_temp.asks_without('full'), 'ERR DKQ19 line_1_received', 'a line refused in full is not asked away: receipts name it');
+select is(pg_temp.wants('full', '2'), 'ok', 'its quantity may still change: the buyer kept none of it');
+-- writes on the line as the change that waits is taken over: what is written, or the refusal
+create function pg_temp.writes(p_k text, p_sql text) returns text language plpgsql as $f$
+declare v_change uuid; v text := 'ok'; d text;
+begin
+  update public.interworkspace_changes c set applying_xact = pg_current_xact_id() where c.order_id = (select id from t where k = p_k) and c.side = 'buyer' and c.state = 'pending' returning c.id into v_change;
+  if v_change is null then raise exception 'setup: no change waits'; end if;
+  perform set_config('deskilo.interworkspace_change', v_change::text, true);
+  begin
+    execute format(p_sql, (select l.id from public.purchase_order_lines l where l.order_id = (pg_temp.purchase(p_k)).id));
+  exception when others then
+    get stacked diagnostics d = pg_exception_detail;
+    v := 'ERR ' || sqlstate || ' ' || d;
+  end;
+  perform set_config('deskilo.interworkspace_change', '', true);
+  return v;
+end $f$;
+select is(concat_ws('; ', pg_temp.writes('full', format('update public.purchase_order_lines set service_id = %L where id = %%L', pg_temp.u(430))), pg_temp.writes('full', 'update public.purchase_order_lines set description = ''Other'' where id = %L'),
+  pg_temp.writes('full', 'update public.purchase_order_lines set unit = ''kg'' where id = %L'), pg_temp.writes('full', 'delete from public.purchase_order_lines where id = %L')),
+  concat_ws('; ', 'ERR DKQ19 {"line": 1, "reason": "received"}', 'ERR DKQ19 {"line": 1, "reason": "received"}', 'ERR DKQ19 {"line": 1, "reason": "received"}', 'ERR DKQ19 {"line": 1, "reason": "received"}'),
+  'it does not become another item, description or unit, and is not deleted');
+select is(pg_temp.writes('full', 'update public.purchase_order_lines set quantity = 2 where id = %L') || ' ' || (select trim_scale(l.quantity) from public.purchase_order_lines l where l.order_id = (pg_temp.purchase('full')).id), 'ok 3', 'its quantity is written');
 
 -- ── the buyer of an order that is not linked ────────────────────────────────────────────────────────────
 create function pg_temp.own(p_k text) returns public.purchase_orders language sql stable as $f$ select o from public.purchase_orders o where o.id = (select id from t where k = p_k) $f$;

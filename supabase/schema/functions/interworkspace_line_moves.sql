@@ -9,7 +9,7 @@ AS $function$
 declare
   v_order uuid := coalesce(p_new.order_id, p_old.order_id);
   -- rejected goods arrived too: the receipt counts them against the quantity ordered
-  v_arrived numeric := p_old.received_quantity + p_old.rejected_quantity - p_old.replaced_quantity;
+  v_arrived numeric := p_old.received_quantity + p_old.rejected_quantity;
   v_other_thing boolean := p_op = 'DELETE' or (p_new.service_id, p_new.description, p_new.unit) is distinct from (p_old.service_id, p_old.description, p_old.unit);
   v_bill text;
 begin
@@ -21,7 +21,7 @@ begin
     return false;
   end if;
   if p_op = 'INSERT' then return true; end if;
-  if v_arrived > 0 and (v_other_thing or p_new.quantity < v_arrived) then
+  if v_arrived > 0 and (v_other_thing or p_new.quantity < v_arrived - p_old.replaced_quantity) then
     raise exception 'line % was received', p_old.line_no using errcode = 'DKQ19',
       detail = jsonb_build_object('reason', 'received', 'line', p_old.line_no)::text;
   end if;

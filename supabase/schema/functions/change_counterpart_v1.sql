@@ -67,7 +67,8 @@ begin
   -- what can never be written into the order is refused at once, by its line; the guards say the same when it is written
   for v_line in select l.* from public.purchase_order_lines l where l.order_id = v_purchase.id order by l.line_no loop
     select (x.l ->> 'quantity')::numeric into v_line.quantity from (select 1) one left join jsonb_array_elements(v_lines) x(l) on x.l ->> 'id' = v_line.id::text;
-    if coalesce(v_line.quantity, 0) < v_line.received_quantity + v_line.rejected_quantity - v_line.replaced_quantity then
+    if coalesce(v_line.quantity, 0) < v_line.received_quantity + v_line.rejected_quantity - v_line.replaced_quantity
+       or coalesce(v_line.quantity, 0) = 0 and v_line.received_quantity + v_line.rejected_quantity > 0 then
       raise exception 'line % was received', v_line.line_no using errcode = 'DKQ19', detail = 'line_' || v_line.line_no || '_received';
     end if;
     if public.purchase_order_line_bill(v_purchase.id, v_line.line_no) is not null

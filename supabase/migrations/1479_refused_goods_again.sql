@@ -243,7 +243,7 @@ $fn$;
 revoke execute on function public.goods_again_credit(uuid, uuid, uuid, text, numeric, numeric) from public, anon, authenticated;
 
 -- What left for each line of a document and still counts: goods that came back to be sent again are not delivered.
--- restates 1068
+-- restates 1397
 create or replace function public.goods_delivered(p_workspace_id uuid, p_source_kind text, p_source_id uuid)
  RETURNS TABLE(line_id uuid, delivered numeric)
  LANGUAGE sql
@@ -603,7 +603,7 @@ begin
     -- the supplier may have said before this booking that the goods refused in it are sent again
     v_replaced := v_line.replaced_quantity;
     if v_link.id is not null then
-      select greatest(v_replaced, least(b.refused_again, v_line.rejected_quantity + v_rejected)) into v_replaced
+      select greatest(v_replaced, least(coalesce(b.refused_again, 0), v_line.rejected_quantity + v_rejected)) into v_replaced
         from (select 1) one left join public.interworkspace_refused_back(v_link) b on b.line_id = v_line.id;
     end if;
     if v_line.received_quantity + v_line.rejected_quantity - v_replaced + v_qty + v_rejected > v_line.quantity then
@@ -707,11 +707,13 @@ begin
 end;$a$, $b$  end loop;
   perform public.interworkspace_replaced_settle(o);
 end;$b$),
-      -- what of a line has arrived, for a change of the order
-      (3, 'interworkspace_line_moves(text,public.purchase_order_lines,public.purchase_order_lines)', 'v_arrived numeric := p_old.received_quantity + p_old.rejected_quantity;',
-          'v_arrived numeric := p_old.received_quantity + p_old.rejected_quantity - p_old.replaced_quantity;'),
-      (4, 'change_counterpart_v1(uuid,uuid,integer,jsonb,date,uuid)', '< v_line.received_quantity + v_line.rejected_quantity then',
-          '< v_line.received_quantity + v_line.rejected_quantity - v_line.replaced_quantity then'),
+      -- a line that ever arrived, also one refused in full, stays the line it is, for its receipts name it; its quantity goes down to what
+      -- arrived without the refused goods for which others come
+      (3, 'interworkspace_line_moves(text,public.purchase_order_lines,public.purchase_order_lines)', 'if v_arrived > 0 and (v_other_thing or p_new.quantity < v_arrived) then',
+          'if v_arrived > 0 and (v_other_thing or p_new.quantity < v_arrived - p_old.replaced_quantity) then'),
+      (4, 'change_counterpart_v1(uuid,uuid,integer,jsonb,date,uuid)', 'if coalesce(v_line.quantity, 0) < v_line.received_quantity + v_line.rejected_quantity then',
+          'if coalesce(v_line.quantity, 0) < v_line.received_quantity + v_line.rejected_quantity - v_line.replaced_quantity
+       or coalesce(v_line.quantity, 0) = 0 and v_line.received_quantity + v_line.rejected_quantity > 0 then'),
       (5, 'purchase_order_json(uuid)', $a$'rejected_quantity', l.rejected_quantity,$a$, $b$'rejected_quantity', l.rejected_quantity, 'replaced_quantity', l.replaced_quantity,$b$),
       -- what still comes; a draft refused nothing, so its two readings stay as they are
       (6, 'stock_outlook(uuid)', 'l.quantity - l.received_quantity - l.rejected_quantity as quantity', 'l.quantity - l.received_quantity - l.rejected_quantity + l.replaced_quantity as quantity'),

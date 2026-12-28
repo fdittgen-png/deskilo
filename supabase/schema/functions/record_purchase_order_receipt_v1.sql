@@ -91,7 +91,7 @@ begin
     -- the supplier may have said before this booking that the goods refused in it are sent again
     v_replaced := v_line.replaced_quantity;
     if v_link.id is not null then
-      select greatest(v_replaced, least(b.refused_again, v_line.rejected_quantity + v_rejected)) into v_replaced
+      select greatest(v_replaced, least(coalesce(b.refused_again, 0), v_line.rejected_quantity + v_rejected)) into v_replaced
         from (select 1) one left join public.interworkspace_refused_back(v_link) b on b.line_id = v_line.id;
     end if;
     if v_line.received_quantity + v_line.rejected_quantity - v_replaced + v_qty + v_rejected > v_line.quantity then
