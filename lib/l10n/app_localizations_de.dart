@@ -33946,7 +33946,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get libraryShareBusinessesHint =>
-      'Lesen kann es, wer das andere Unternehmen einrichtet, solange die Verknüpfung besteht.';
+      'Lesen kann sie, wer das andere Unternehmen einrichtet, solange die Verknüpfung besteht.';
 
   @override
   String get libraryShareEmail => 'E-Mail-Adresse';
@@ -33973,7 +33973,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get libraryShareOrganisationHint =>
-      'Lesen kann es, wer eines der Häuser einrichtet, solange das Haus zur Organisation gehört.';
+      'Lesen kann sie, wer eines der Häuser einrichtet, solange das Haus zur Organisation gehört.';
 
   @override
   String get librarySharePrivate =>
