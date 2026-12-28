@@ -29,7 +29,8 @@ Quiere saber, antes de confiar en ella, qué facturas emite DesKilo por sí mism
 | Trabajos en un edificio o terreno en el extranjero, para una empresa | Emitidas sin IVA, una vez que usted ha confirmado que el cliente lo debe allí | Los clientes particulares y un registro de IVA en el extranjero, con su gestor |
 | Un espacio en otro país | Reservas, extractos y pagos | Las facturas, con su gestor |
 | Mercancía vendida a un cliente en el extranjero, por una empresa en Francia o en Alemania | Facturada sin IVA cuando se cumplen [todas las condiciones](help:user.money.goods-abroad) | Los casos rechazados, con su gestor |
-| Inversión del sujeto pasivo, comprador exento | Registrado en el miembro | Las facturas, con su gestor |
+| Un servicio general a una empresa de otro país de la UE | Emitido sin IVA (inversión del sujeto pasivo), una vez que su número de IVA resultó válido | La factura sin esa comprobación, con su gestor |
+| Comprador exento | Registrado en el miembro | Las facturas, con su gestor |
 | Factura electrónica | El archivo EN 16931, enviado a la plataforma que usted configura | La elección de la plataforma y lo que le exige el sistema nacional |
 | Contabilidad | Exportaciones reconstruidas a partir de facturas y pagos | El libro mayor, el cierre y las cuentas |
 | Declaración de IVA | Los importes, calculados a partir de facturas y pagos | Su presentación ante la administración tributaria |
@@ -1175,7 +1176,7 @@ Factura un mes a un miembro.
 - Un mes solo se puede facturar una vez por miembro, y un mes aún en curso le avisa de que las partidas pueden cambiar.
 - Puede elegir a quien se fue para los meses en que era miembro. Los meses posteriores no se facturan aquí: hágale una [factura de bienes o servicios](help:user.money.invoices.standalone).
 - Si falta un dato obligatorio, **Complete estos datos antes de emitir** lo enumera (dirección, número de IVA, fundamento de la exención, tipo de IVA; también el país del espacio, que debe ser un Estado miembro de la Unión Europea, el Reino Unido, Suiza o Canadá).
-- En esta versión, la emisión en la aplicación está disponible para espacios en los Estados miembros de la Unión Europea, el Reino Unido, Suiza y Canadá, también para clientes en el extranjero: un puesto, una oficina o una sala lleva su IVA viva donde viva el cliente. Las facturas de exportación o a un comprador exento, y una inversión del sujeto pasivo sin comprobación VIES válida, se emiten fuera de la aplicación con su gestor, y un servicio general a un cliente en el extranjero requiere antes su condición (empresa o consumidor).
+- En esta versión, la emisión en la aplicación está disponible para espacios en los Estados miembros de la Unión Europea, el Reino Unido, Suiza y Canadá, también para clientes en el extranjero: un puesto, una oficina o una sala lleva su IVA viva donde viva el cliente. Las facturas a un comprador exento, las de mercancía para el extranjero que no cumple [todas las condiciones](help:user.money.goods-abroad), y una inversión del sujeto pasivo sin comprobación VIES válida, se emiten fuera de la aplicación con su gestor, y un servicio general a un cliente en el extranjero requiere antes su condición (empresa o consumidor).
 - Una factura emitida está firmada y es inmutable.
 
 **Véase también:** [Asistente de cierre mensual](help:user.invoicing.wizard)

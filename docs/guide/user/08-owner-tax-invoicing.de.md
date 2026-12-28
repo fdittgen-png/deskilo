@@ -29,7 +29,8 @@ Sie möchten wissen, bevor Sie sich darauf verlassen, welche Rechnungen DesKilo 
 | Arbeiten an einem Gebäude oder Grundstück im Ausland, für ein Unternehmen | Ohne Umsatzsteuer ausgestellt, sobald Sie bestätigt haben, dass der Kunde sie dort schuldet | Privatkunden und eine Registrierung für die Mehrwertsteuer im Ausland, mit Ihrer Steuerberatung |
 | Ein Space in einem anderen Land | Buchungen, Abrechnungen und Zahlungen | Die Rechnungen, mit Ihrer Steuerberatung |
 | Ware für einen Kunden im Ausland, verkauft von einem Unternehmen in Frankreich oder Deutschland | Ohne Umsatzsteuer ausgestellt, wenn [jede Voraussetzung](help:user.money.goods-abroad) erfüllt ist | Die abgelehnten Fälle, mit Ihrer Steuerberatung |
-| Reverse-Charge, befreiter Käufer | Beim Mitglied erfasst | Die Rechnungen, mit Ihrer Steuerberatung |
+| Eine allgemeine Dienstleistung an ein Unternehmen in einem anderen EU-Land | Ohne Umsatzsteuer ausgestellt (Reverse-Charge), sobald dessen USt-IdNr. als gültig bestätigt wurde | Die Rechnung ohne diese Prüfung, mit Ihrer Steuerberatung |
+| Befreiter Käufer | Beim Mitglied erfasst | Die Rechnungen, mit Ihrer Steuerberatung |
 | E-Rechnung | Die Datei nach EN 16931, an die von Ihnen eingerichtete Plattform übermittelt | Die Wahl der Plattform und was das nationale Verfahren von Ihnen verlangt |
 | Buchhaltung | Exporte, aus Rechnungen und Zahlungen neu aufgebaut | Das Hauptbuch, der Abschluss und die Bücher |
 | Umsatzsteuer-Voranmeldung | Die Beträge, aus Rechnungen und Zahlungen berechnet | Die Abgabe beim Finanzamt |
@@ -1175,7 +1176,7 @@ Sie stellen einem Mitglied einen Monat in Rechnung.
 - Ein Monat kann pro Mitglied nur einmal abgerechnet werden, und bei einem laufenden Monat werden Sie gewarnt, dass sich Positionen ändern können.
 - Wer gegangen ist, lässt sich für die Monate wählen, in denen die Person Mitglied war. Spätere Monate werden hier nicht berechnet: Schreiben Sie ihr eine [Rechnung für Waren oder Leistungen](help:user.money.invoices.standalone).
 - Fehlt eine erforderliche Angabe, listet **Vor der Ausstellung bitte ergänzen** sie auf (Adresse, Umsatzsteuer-ID, Befreiungsgrundlage, Steuersatz; auch das Land des Space, das ein Mitgliedstaat der Europäischen Union, das Vereinigte Königreich, die Schweiz oder Kanada sein muss).
-- In dieser Version ist das Ausstellen in der App für Spaces in den Mitgliedstaaten der Europäischen Union, im Vereinigten Königreich, in der Schweiz und in Kanada möglich, auch für Kunden im Ausland: Ein Arbeitsplatz, ein Büro oder ein Raum trägt Ihre Umsatzsteuer, wo immer der Kunde lebt. Ausfuhrrechnungen, Rechnungen an befreite Käufer und eine Steuerschuldnerschaft des Empfängers ohne gültige VIES-Prüfung werden außerhalb der App mit Ihrer Buchhaltung ausgestellt, und eine allgemeine Dienstleistung an einen Kunden im Ausland braucht zuerst dessen Kundeneigenschaft (Unternehmer oder Verbraucher).
+- In dieser Version ist das Ausstellen in der App für Spaces in den Mitgliedstaaten der Europäischen Union, im Vereinigten Königreich, in der Schweiz und in Kanada möglich, auch für Kunden im Ausland: Ein Arbeitsplatz, ein Büro oder ein Raum trägt Ihre Umsatzsteuer, wo immer der Kunde lebt. Rechnungen an befreite Käufer, Rechnungen über Ware für das Ausland, die nicht [jede Bedingung](help:user.money.goods-abroad) erfüllt, und eine Steuerschuldnerschaft des Empfängers ohne gültige VIES-Prüfung werden außerhalb der App mit Ihrer Buchhaltung ausgestellt, und eine allgemeine Dienstleistung an einen Kunden im Ausland braucht zuerst dessen Kundeneigenschaft (Unternehmer oder Verbraucher).
 - Eine ausgestellte Rechnung ist signiert und unveränderlich.
 
 **Siehe auch:** [Monatsabschluss-Assistent](help:user.invoicing.wizard)
