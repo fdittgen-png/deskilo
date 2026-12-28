@@ -21,7 +21,7 @@ import '../../../../core/trace/guarded.dart';
 import '../../../../core/ui/kit/page_bar.dart';
 import '../../../../core/ui/kit/row_menu.dart';
 import '../../../../core/ui/open_modal.dart';
-import '../../domain/template_inspection.dart';
+import '../../application/give_template_reach.dart';
 import '../../domain/workspace_template.dart';
 import '../../providers/workspace_providers.dart';
 import '../template_words.dart';
@@ -120,36 +120,22 @@ class WorkspaceLibraryScreen extends ConsumerWidget {
     final l10n = context.l10n;
     final repo = ref.read(workspaceRepositoryProvider);
     switch (action) {
-      case _LibraryAction.share:
-        await showTemplateShareSheet(context, ref, t);
+      case _LibraryAction.share: // reads the list again itself
+        return showTemplateShareSheet(context, ref, t);
       case _LibraryAction.private ||
           _LibraryAction.shared ||
           _LibraryAction.public:
-        final v = action.visibility!;
-        // #1658 — reaching more people is confirmed against what the
-        // server says the template carries now; narrowing is not.
-        if (templateVisibilityReach(v) > templateVisibilityReach(t.visibility)) {
-          TemplateInspection? inspection;
-          if (!await runGuarded(context,
-              domain: 'workspace',
-              message: 'template inspection failed',
-              action: () async =>
-                  inspection = await repo.inspectWorkspaceTemplate(t.id))) {
-            return;
-          }
-          if (!context.mounted ||
-              !await showTemplateWidenDialog(context,
-                  inspection: inspection!, to: v)) {
-            return;
-          }
-          if (!context.mounted) return;
-        }
-        if (await runGuarded(context,
-            domain: 'workspace',
-            message: 'template visibility failed',
-            action: () => repo.setWorkspaceTemplateVisibility(t.id, v))) {
-          ref.invalidate(workspaceTemplatesProvider);
-        }
+        final to = action.visibility!;
+        await runGuarded(
+          context,
+          domain: 'workspace',
+          message: 'template visibility failed',
+          action: () => ref.read(giveTemplateReachProvider).give(
+            t,
+            to,
+            confirm: (carried) async => context.mounted && await showTemplateWidenDialog(context, inspection: carried, to: to),
+          ),
+        );
       case _LibraryAction.delete:
         final ok = await showAppDialog<bool>(
           context: context,
@@ -168,14 +154,13 @@ class WorkspaceLibraryScreen extends ConsumerWidget {
             ],
           ),
         );
-        if (ok == true && context.mounted &&
-            await runGuarded(context,
-                domain: 'workspace',
-                message: 'delete template failed',
-                action: () => repo.deleteWorkspaceTemplate(t.id))) {
-          ref.invalidate(workspaceTemplatesProvider);
-        }
+        if (ok != true || !context.mounted) return;
+        await runGuarded(context,
+            domain: 'workspace',
+            message: 'delete template failed',
+            action: () => repo.deleteWorkspaceTemplate(t.id));
     }
+    if (context.mounted) ref.invalidate(workspaceTemplatesProvider);
   }
 }
 

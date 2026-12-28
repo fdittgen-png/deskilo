@@ -7529,7 +7529,7 @@ You want to keep the way your workspace is set up, for a second house or for som
 - Your prices travel. A workspace that counts in another currency does not take them.
 - Persons never travel, nor what they booked or bought, nor who teaches a class. Your address, tax and legal numbers, bank details, sites, document designs and links to your documents stay as well. **Invitation texts** travel only when you tick them.
 - When a text names a person or holds an address, a number or an account, nothing is saved. The app says where it stands: take it out there, then save again.
-- Saving again under the same name makes the next version, in place of the one before. Choose again under **Who may see it**: the form starts at **Only me**, and left like that, nobody you shared it with can read it any more.
+- Saving again under the same name makes the next version, in place of the one before. Who may see it stays the same, unless you change it under **Who may see it**.
 
 **See also:** [Share a configuration](#share-a-configuration) · [Export the space (XML)](#export-the-space-xml)
 
@@ -7572,7 +7572,7 @@ You want somebody else to work the way you do: a person, a business you are link
 
 **Good to know**
 
-- With **Only me** nobody else reads it, even when names stand in the list. With **Everyone (the library)** everyone who signs in here can read it.
+- With **Only me** nobody else reads it, even when names stand in the list. The sheet says so and offers to open it. With **Everyone (the library)** everyone who signs in here can read it.
 - An invited person reads it after signing in with that address. In a linked business and in the houses, whoever configures them reads it. An owner or an active co-owner takes it there.
 - When the link ends or a house leaves the organisation, the access ends at once. What was taken before stays.
 - What others took is their own copy. When you save a new version, their library tells them, and they decide.

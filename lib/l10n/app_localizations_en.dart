@@ -33566,6 +33566,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get librarySaveName => 'Template name';
 
   @override
+  String librarySaveNextVersion(String version) {
+    return 'This becomes version $version, in place of the one before. Who may see it stays the same, unless you change it below.';
+  }
+
+  @override
   String get librarySaveTags => 'Tags, separated by commas';
 
   @override
@@ -33627,6 +33632,13 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get libraryShareOrganisationHint =>
       'Whoever configures one of the houses can read it, for as long as that house is in the organisation.';
+
+  @override
+  String get librarySharePrivate =>
+      'Only you can read it so far. Those you choose here read it once it is set to “People I invite”.';
+
+  @override
+  String get librarySharePrivateOpen => 'Open it to people I invite';
 
   @override
   String libraryShareTitle(String name) {

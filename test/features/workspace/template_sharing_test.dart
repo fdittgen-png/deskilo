@@ -10,6 +10,7 @@ import 'package:deskilo/core/help/help_dot.dart';
 import 'package:deskilo/features/workspace/domain/template_preview.dart';
 import 'package:deskilo/features/workspace/domain/workspace_template.dart';
 import 'package:deskilo/features/workspace/presentation/widgets/template_share_sheet.dart';
+import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
 import 'package:deskilo/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -44,6 +45,7 @@ Future<({FakeWorkspaceRepository workspace, FakeTemplateSharing sharing})> _libr
   Exception? failure,
   double width = 800,
   double scale = 1,
+  Future<List<WorkspaceTemplate>> Function()? templates,
 }) async {
   _view(tester, width, scale: scale);
   final workspace = FakeWorkspaceRepository.withWorkspace(featureFlags: {'workspaceLibrary': true});
@@ -55,7 +57,10 @@ Future<({FakeWorkspaceRepository workspace, FakeTemplateSharing sharing})> _libr
   await tester.pumpWidget(
     ProviderScope(
       retry: (_, _) => null,
-      overrides: standardTestOverrides(workspace: workspace, templateSharing: sharing),
+      overrides: [
+        ...standardTestOverrides(workspace: workspace, templateSharing: sharing),
+        if (templates != null) workspaceTemplatesProvider.overrideWith((ref) => templates()),
+      ],
       child: const DeskiloApp(),
     ),
   );
@@ -98,6 +103,12 @@ final _unread = find.byKey(const ValueKey('newer-versions-unread'));
 
 void main() {
   group('a newer version', () {
+    test('is there in the Demo, also once its ready-made configurations are laid out', () async {
+      final space = FakeWorkspaceRepository()..seedReadyMade();
+      final newer = await demoTemplateSharing(space).newerVersions('ws-1');
+      expect(newer.map((v) => (v.templateId, v.used, v.version)), [('tpl-tiny', 1, 2)]);
+    });
+
     for (final (width, scale) in [(390.0, 1.0), (390.0, 2.0), (1440.0, 2.0)]) {
       testWidgets('is named on the card at $width px and text at $scale', (tester) async {
         await _library(tester, used: 1, width: width, scale: scale);
@@ -227,6 +238,16 @@ void main() {
       expect(find.text('Linked businesses'), findsNothing);
     });
 
+    testWidgets('of a configuration for its owner alone says so, and opens it after the confirmation', (tester) async {
+      final workspace = await _sheet(tester, _sharing());
+      workspace.templates.add(const WorkspaceTemplate(id: 'tpl-mine', key: 'mine', name: 'Mine', ownerWorkspaceId: 'ws-1'));
+      expect(find.byKey(const ValueKey('share-private')), findsOneWidget);
+      await _tap(tester, find.byKey(const ValueKey('share-open')));
+      await _tap(tester, find.byKey(const ValueKey('template-widen-confirm')));
+      expect(workspace.templates.singleWhere((t) => t.id == 'tpl-mine').visibility, TemplateVisibility.shared);
+      expect(find.byKey(const ValueKey('share-private')), findsNothing);
+    });
+
     testWidgets('that could not be read is a failure with a way to try again, never "nobody"', (tester) async {
       final sharing = _sharing()..failure = Exception('no answer');
       await _sheet(tester, sharing);
@@ -242,6 +263,40 @@ void main() {
       );
       expect(find.byKey(const ValueKey('share-unread')), findsNothing);
       expect(find.byKey(const ValueKey('share-email')), findsOneWidget);
+    });
+  });
+
+  group('saving again under the same name', () {
+    final save = find.byKey(const ValueKey('save-template-confirm'));
+
+    /// Opens the form and names the configuration.
+    Future<void> open(WidgetTester tester) async {
+      await _tap(tester, find.byKey(const ValueKey('library-save')));
+      await tester.enterText(find.byKey(const ValueKey('save-template-name')), 'Our loft');
+      await tester.pump();
+    }
+
+    testWidgets('keeps who may see it, and says that a next version is made', (tester) async {
+      final space = (await _library(tester)).workspace;
+      final next = find.byKey(const ValueKey('save-template-next-version'));
+      await open(tester);
+      expect(next, findsNothing);
+      await _tap(tester, find.byKey(const ValueKey('save-template-shared')));
+      await _tap(tester, save);
+      await open(tester);
+      expect(next, findsOneWidget);
+      await _tap(tester, save);
+      final mine = space.templates.singleWhere((t) => t.key == 'our_loft');
+      expect((mine.visibility, mine.templateVersion), (TemplateVisibility.shared, 2));
+    });
+
+    testWidgets('waits for a choice where the configurations could not be read', (tester) async {
+      await _library(tester, templates: () => Future.error(Exception('no answer')));
+      await open(tester);
+      expect(find.byKey(const ValueKey('save-template-unread')), findsOneWidget);
+      expect(tester.widget<ButtonStyleButton>(save).onPressed, isNull);
+      await _tap(tester, find.byKey(const ValueKey('save-template-private')));
+      expect(tester.widget<ButtonStyleButton>(save).onPressed, isNotNull);
     });
   });
 

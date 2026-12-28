@@ -51320,6 +51320,12 @@ abstract class AppLocalizations {
   /// **'Template name'**
   String get librarySaveName;
 
+  /// The library of configurations: librarySaveNextVersion
+  ///
+  /// In en, this message translates to:
+  /// **'This becomes version {version}, in place of the one before. Who may see it stays the same, unless you change it below.'**
+  String librarySaveNextVersion(String version);
+
   /// Template publish flow (#1280): librarySaveTags
   ///
   /// In en, this message translates to:
@@ -51421,6 +51427,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Whoever configures one of the houses can read it, for as long as that house is in the organisation.'**
   String get libraryShareOrganisationHint;
+
+  /// The library of configurations: librarySharePrivate
+  ///
+  /// In en, this message translates to:
+  /// **'Only you can read it so far. Those you choose here read it once it is set to “People I invite”.'**
+  String get librarySharePrivate;
+
+  /// The library of configurations: librarySharePrivateOpen
+  ///
+  /// In en, this message translates to:
+  /// **'Open it to people I invite'**
+  String get librarySharePrivateOpen;
 
   /// Shown as a text in template share sheet (workspace). Placeholders: {name} (String).
   ///

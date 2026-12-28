@@ -7188,7 +7188,7 @@ Vous voulez garder la façon dont votre espace est configuré, pour une deuxièm
 - Vos prix voyagent. Un espace qui compte dans une autre devise ne les prend pas.
 - Les personnes ne voyagent jamais, ni ce qu'elles ont réservé ou acheté, ni qui donne un cours. Votre adresse, vos numéros fiscaux et légaux, vos coordonnées bancaires, vos sites, la mise en page de vos documents et les liens vers vos documents restent aussi chez vous. Les **Textes d'invitation** ne voyagent que si vous les cochez.
 - Quand un texte nomme une personne ou contient une adresse, un numéro ou un compte, rien n'est enregistré. L'application dit où il se trouve : retirez-le là, puis enregistrez de nouveau.
-- Enregistrer de nouveau sous le même nom crée la version suivante, à la place de la précédente. Choisissez de nouveau sous **Qui peut le voir** : le formulaire commence à **Moi seulement**, et si vous le laissez ainsi, les personnes avec qui vous l'avez partagé ne peuvent plus le lire.
+- Enregistrer de nouveau sous le même nom crée la version suivante, à la place de la précédente. Qui peut le voir ne change pas, sauf si vous le modifiez sous **Qui peut le voir**.
 
 **Voir aussi:** [Partager une configuration](help:user.workspace.export.library-share) · [Exporter l'espace (XML)](help:user.workspace.export.space-xml)
 
@@ -7229,7 +7229,7 @@ Vous voulez que quelqu'un d'autre travaille comme vous : une personne, une entre
 
 **Bon à savoir**
 
-- Avec **Moi seulement**, personne d'autre ne la lit, même si des noms figurent dans la liste. Avec **Tout le monde (la bibliothèque)**, toute personne qui se connecte ici peut la lire.
+- Avec **Moi seulement**, personne d'autre ne la lit, même si des noms figurent dans la liste. La fenêtre le dit et propose de l'ouvrir. Avec **Tout le monde (la bibliothèque)**, toute personne qui se connecte ici peut la lire.
 - Une personne invitée la lit dès qu'elle se connecte avec cette adresse. Dans une entreprise liée et dans les maisons, ceux qui les configurent la lisent. Un propriétaire ou un copropriétaire actif peut l'y prendre.
 - Quand le lien prend fin ou qu'une maison quitte l'organisation, l'accès s'arrête aussitôt. Ce qui a été pris avant reste.
 - Ce que d'autres ont pris leur appartient. Quand vous enregistrez une nouvelle version, leur bibliothèque le leur dit, et ils décident.

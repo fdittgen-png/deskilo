@@ -183,6 +183,13 @@ mixin FakeWorkspaceTemplates on FakeWorkspaceState
     );
   }
 
+  /// Takes the configuration [key] of [workspaceId] out of the library and answers its version; 0 where there is none.
+  int _takeOut(String workspaceId, String key) {
+    final before = templates.where((t) => t.ownerWorkspaceId == workspaceId && t.key == key).firstOrNull;
+    templates.remove(before);
+    return before?.templateVersion ?? 0;
+  }
+
   @override
   Future<String> saveWorkspaceAsTemplate(
     String workspaceId, {
@@ -205,9 +212,7 @@ mixin FakeWorkspaceTemplates on FakeWorkspaceState
     if (visibility == TemplateVisibility.builtin) {
       throw Exception('a workspace cannot publish a builtin template');
     }
-    templates.removeWhere(
-      (t) => t.ownerWorkspaceId == workspaceId && t.key == key,
-    );
+    final version = _takeOut(workspaceId, key) + 1;
     final id = 'tpl-$key';
     templates.add(
       WorkspaceTemplate(
@@ -217,6 +222,7 @@ mixin FakeWorkspaceTemplates on FakeWorkspaceState
         description: description,
         visibility: visibility,
         ownerWorkspaceId: workspaceId,
+        templateVersion: version,
         tags: tags,
         floorPlan: const <Object?>[
           <String, Object?>{'name': 'Snapshot', 'offices': <Object?>[]},
@@ -250,6 +256,8 @@ mixin FakeWorkspaceTemplates on FakeWorkspaceState
       description: t.description,
       visibility: visibility,
       ownerWorkspaceId: t.ownerWorkspaceId,
+      templateVersion: t.templateVersion,
+      tags: t.tags,
       floorPlan: t.floorPlan,
     );
   }
@@ -315,6 +323,7 @@ extension ReadyMadeInDemo on FakeWorkspaceState {
         description: t.description,
         visibility: t.visibility,
         floorPlan: t.floorPlan,
+        templateVersion: t.templateVersion,
         kinds: const ['coworking'],
       );
     }

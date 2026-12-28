@@ -2171,7 +2171,7 @@ Vuole conservare il modo in cui è configurato il Suo spazio, per una seconda se
 - I Suoi prezzi viaggiano. Uno spazio che conta in un'altra valuta non li prende.
 - Le persone non viaggiano mai, né ciò che hanno prenotato o acquistato, né chi tiene un corso. Anche il Suo indirizzo, i numeri fiscali e legali, le coordinate bancarie, le sedi, l'impaginazione dei documenti e i link ai Suoi documenti restano da Lei. I **Testi di invito** viaggiano solo se li seleziona.
 - Quando un testo nomina una persona o contiene un indirizzo, un numero o un conto, non viene salvato nulla. L'app dice dove si trova: lo tolga lì, poi salvi di nuovo.
-- Salvare di nuovo con lo stesso nome crea la versione successiva, al posto della precedente. Scelga di nuovo sotto **Chi può vederlo**: il modulo parte da **Solo io**, e se lo lascia così, le persone con cui l'ha condiviso non possono più leggerlo.
+- Salvare di nuovo con lo stesso nome crea la versione successiva, al posto della precedente. Chi può vederlo non cambia, a meno che lei lo modifichi sotto **Chi può vederlo**.
 
 **Vedi anche:** [Condividere una configurazione](help:user.workspace.export.library-share) · [Esportare lo spazio (XML)](help:user.workspace.export.space-xml)
 
@@ -2214,7 +2214,7 @@ Vuole che qualcun altro lavori come Lei: una persona, un'azienda con cui è coll
 
 **Da sapere**
 
-- Con **Solo io** nessun altro la legge, anche se ci sono nomi nell'elenco. Con **Tutti (la biblioteca)** può leggerla chiunque acceda qui.
+- Con **Solo io** nessun altro la legge, anche se ci sono nomi nell'elenco. La finestra lo dice e propone di aprirlo. Con **Tutti (la biblioteca)** può leggerla chiunque acceda qui.
 - Una persona invitata la legge appena accede con quell'indirizzo. In un'azienda collegata e nelle sedi la legge chi le configura. Un proprietario o un comproprietario attivo può prenderla lì.
 - Quando il collegamento termina o una sede lascia l'organizzazione, l'accesso finisce subito. Ciò che è stato preso prima resta.
 - Ciò che altri hanno preso è loro. Quando salva una nuova versione, la loro biblioteca lo dice, e decidono loro.

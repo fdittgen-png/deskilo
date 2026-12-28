@@ -33908,6 +33908,11 @@ class AppLocalizationsDe extends AppLocalizations {
   String get librarySaveName => 'Name der Vorlage';
 
   @override
+  String librarySaveNextVersion(String version) {
+    return 'Daraus wird Version $version, anstelle der vorigen. Wer sie sehen darf, bleibt gleich, außer Sie ändern es unten.';
+  }
+
+  @override
   String get librarySaveTags => 'Schlagwörter, durch Kommas getrennt';
 
   @override
@@ -33969,6 +33974,13 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get libraryShareOrganisationHint =>
       'Lesen kann es, wer eines der Häuser einrichtet, solange das Haus zur Organisation gehört.';
+
+  @override
+  String get librarySharePrivate =>
+      'Bisher können nur Sie sie lesen. Wen Sie hier wählen, liest sie, sobald „Von mir eingeladene Personen“ eingestellt ist.';
+
+  @override
+  String get librarySharePrivateOpen => 'Für eingeladene Personen öffnen';
 
   @override
   String libraryShareTitle(String name) {

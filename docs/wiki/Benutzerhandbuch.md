@@ -7529,7 +7529,7 @@ Sie möchten aufbewahren, wie Ihr Workspace eingerichtet ist, für ein zweites H
 - Ihre Preise reisen mit. Ein Workspace, der in einer anderen Währung rechnet, übernimmt sie nicht.
 - Personen reisen nie mit, auch nicht, was sie gebucht oder gekauft haben oder wer einen Kurs gibt. Ihre Adresse, Steuer- und Registernummern, Bankverbindung, Standorte, die Gestaltung Ihrer Dokumente und Links zu Ihren Dokumenten bleiben ebenfalls bei Ihnen. **Einladungstexte** reisen nur mit, wenn Sie sie ankreuzen.
 - Nennt ein Text eine Person oder enthält er eine Adresse, eine Nummer oder ein Konto, wird nichts gespeichert. Die App sagt, wo er steht: Nehmen Sie es dort heraus und speichern Sie noch einmal.
-- Speichern Sie noch einmal unter demselben Namen, entsteht die nächste Version anstelle der vorigen. Wählen Sie wieder unter **Wer sie sehen darf**: Das Formular beginnt bei **Nur ich**, und bleibt es dabei, kann niemand mehr sie lesen, mit dem Sie sie geteilt haben.
+- Speichern Sie noch einmal unter demselben Namen, entsteht die nächste Version anstelle der vorigen. Wer sie sehen darf, bleibt gleich, außer Sie ändern es unter **Wer sie sehen darf**.
 
 **Siehe auch:** [Eine Konfiguration teilen](#eine-konfiguration-teilen) · [Den Space exportieren (XML)](#den-space-exportieren-xml)
 
@@ -7572,7 +7572,7 @@ Sie möchten, dass jemand anderes so arbeitet wie Sie: eine Person, ein Unterneh
 
 **Gut zu wissen**
 
-- Mit **Nur ich** liest sie niemand sonst, auch wenn Namen in der Liste stehen. Mit **Alle (die Bibliothek)** kann sie jeder lesen, der sich hier anmeldet.
+- Mit **Nur ich** liest sie niemand sonst, auch wenn Namen in der Liste stehen. Das Blatt sagt es und bietet an, sie zu öffnen. Mit **Alle (die Bibliothek)** kann sie jeder lesen, der sich hier anmeldet.
 - Eine eingeladene Person liest sie, sobald sie sich mit dieser Adresse anmeldet. In einem verknüpften Unternehmen und in den Häusern liest sie, wer diese konfiguriert. Übernehmen kann sie dort ein Inhaber oder ein aktiver Mitinhaber.
 - Endet die Verknüpfung oder verlässt ein Haus die Organisation, endet der Zugriff sofort. Was vorher übernommen wurde, bleibt.
 - Was andere übernommen haben, gehört ihnen. Speichern Sie eine neue Version, erfahren sie es in ihrer Bibliothek und entscheiden selbst.

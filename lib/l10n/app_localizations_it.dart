@@ -33842,6 +33842,11 @@ class AppLocalizationsIt extends AppLocalizations {
   String get librarySaveName => 'Nome del modello';
 
   @override
+  String librarySaveNextVersion(String version) {
+    return 'Diventa la versione $version, al posto della precedente. Chi può vederlo non cambia, a meno che lei lo modifichi qui sotto.';
+  }
+
+  @override
   String get librarySaveTags => 'Etichette, separate da virgole';
 
   @override
@@ -33903,6 +33908,13 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get libraryShareOrganisationHint =>
       'Può leggerla chi configura una delle sedi, finché quella sede fa parte dell’organizzazione.';
+
+  @override
+  String get librarySharePrivate =>
+      'Per ora solo lei può leggerlo. Chi sceglie qui lo leggerà quando è impostato su « Le persone che invito ».';
+
+  @override
+  String get librarySharePrivateOpen => 'Aprirlo alle persone che invito';
 
   @override
   String libraryShareTitle(String name) {

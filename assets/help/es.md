@@ -7188,7 +7188,7 @@ Usted quiere conservar la forma en que está configurado su espacio, para una se
 - Sus precios viajan. Un espacio que cuenta en otra moneda no los toma.
 - Las personas no viajan nunca, ni lo que reservaron o compraron, ni quién da una clase. Su dirección, sus números fiscales y legales, sus datos bancarios, sus sedes, sus diseños de documentos y los enlaces a sus documentos también se quedan con usted. Los **Textos de invitación** solo viajan si usted los marca.
 - Cuando un texto nombra a una persona o contiene una dirección, un número o una cuenta, no se guarda nada. La app dice dónde está: quítelo allí y guarde de nuevo.
-- Guardar de nuevo con el mismo nombre crea la versión siguiente, en lugar de la anterior. Elija otra vez en **Quién puede verla**: el formulario empieza en **Solo yo**, y si lo deja así, las personas con quienes la compartió ya no pueden leerla.
+- Guardar de nuevo con el mismo nombre crea la versión siguiente, en lugar de la anterior. Quién puede verla no cambia, salvo que lo modifique en **Quién puede verla**.
 
 **Véase también:** [Compartir una configuración](help:user.workspace.export.library-share) · [Exportar el espacio (XML)](help:user.workspace.export.space-xml)
 
@@ -7229,7 +7229,7 @@ Usted quiere que otros trabajen como usted: una persona, una empresa con la que 
 
 **Conviene saber**
 
-- Con **Solo yo** nadie más la lee, aunque haya nombres en la lista. Con **Todos (la biblioteca)** puede leerla cualquiera que inicie sesión aquí.
+- Con **Solo yo** nadie más la lee, aunque haya nombres en la lista. La ventana lo dice y ofrece abrirla. Con **Todos (la biblioteca)** puede leerla cualquiera que inicie sesión aquí.
 - Una persona invitada la lee en cuanto inicia sesión con esa dirección. En una empresa vinculada y en las casas la lee quien las configura. Un propietario o un copropietario activo puede tomarla allí.
 - Cuando termina el vínculo o una casa deja la organización, el acceso termina enseguida. Lo que se tomó antes se queda.
 - Lo que otros tomaron es suyo. Cuando usted guarda una versión nueva, su biblioteca se lo dice, y ellos deciden.

@@ -468,5 +468,22 @@
   "libraryShareOrganisationEnded": "This business has left the organisation: its houses can no longer read this",
   "@libraryShareOrganisationEnded": {
     "description": "The library of configurations: ShareOrganisationEnded"
+  },
+  "librarySaveNextVersion": "This becomes version {version}, in place of the one before. Who may see it stays the same, unless you change it below.",
+  "@librarySaveNextVersion": {
+    "description": "The library of configurations: librarySaveNextVersion",
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "librarySharePrivate": "Only you can read it so far. Those you choose here read it once it is set to “People I invite”.",
+  "@librarySharePrivate": {
+    "description": "The library of configurations: librarySharePrivate"
+  },
+  "librarySharePrivateOpen": "Open it to people I invite",
+  "@librarySharePrivateOpen": {
+    "description": "The library of configurations: librarySharePrivateOpen"
   }
 }

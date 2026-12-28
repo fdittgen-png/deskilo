@@ -8,6 +8,7 @@ import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/guarded.dart';
 import '../../../../core/ui/adaptive/task_surface.dart';
 import '../../../../core/ui/app_snack.dart';
+import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/form_choice_controls.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/kit/kit_metrics.dart';
@@ -19,6 +20,7 @@ import '../../domain/invitation_message.dart';
 import '../../domain/template_preview.dart';
 import '../../domain/template_publication.dart';
 import '../../domain/workspace_template.dart';
+import '../../providers/workspace_providers.dart';
 import '../configuration_words.dart';
 import 'template_group_label.dart';
 import 'template_publish_summary.dart';
@@ -58,7 +60,9 @@ class _SaveTemplateSheetState extends ConsumerState<_SaveTemplateSheet> {
   final _name = TextEditingController();
   final _description = TextEditingController();
   final _tags = TextEditingController();
-  var _visibility = TemplateVisibility.private;
+
+  /// Who may see it, once chosen here; until then what [_before] has.
+  TemplateVisibility? _chosenVisibility;
   Set<TemplateGroup>? _groups;
   // #1656 — invitation texts: an explicit choice, off until ticked.
   var _invitationTexts = false;
@@ -77,6 +81,22 @@ class _SaveTemplateSheetState extends ConsumerState<_SaveTemplateSheet> {
     _tags.dispose();
     super.dispose();
   }
+
+  /// The configurations there are; null while that is not known, and then nothing is saved without a choice of who may
+  /// see it: a save over one that others read would end it for them.
+  List<WorkspaceTemplate>? get _templates => ref.read(workspaceTemplatesProvider).value;
+
+  /// The own configuration of this name, which the save turns into its next version; null for a new one.
+  WorkspaceTemplate? get _before {
+    final key = templateKeyFrom(_name.text.trim());
+    return _templates?.where((t) => t.ownedBy(widget.workspaceId) && t.key == key).firstOrNull;
+  }
+
+  /// Whether it has a name, and it is known who may see it afterwards.
+  bool get _mayBeSaved => _name.text.trim().isNotEmpty && (_templates != null || _chosenVisibility != null);
+
+  /// Who may see it after the save: nobody loses it, and nobody gains it, without a choice made here.
+  TemplateVisibility get _visibility => _chosenVisibility ?? _before?.visibility ?? TemplateVisibility.private;
 
   static String neverLabel(AppLocalizations l10n, NeverPublished n) =>
       switch (n.kind) {
@@ -150,6 +170,29 @@ class _SaveTemplateSheetState extends ConsumerState<_SaveTemplateSheet> {
           ),
       };
 
+  /// The name, and beneath it which version the save makes where the name is taken by an own configuration.
+  List<Widget> _nameField(AppLocalizations l10n) => [
+        AppTextField(
+          key: const ValueKey('save-template-name'),
+          controller: _name,
+          autofocus: true,
+          onChanged: (_) => setState(() {}),
+          label: l10n.librarySaveName,
+        ),
+        if (ref.watch(workspaceTemplatesProvider) case AsyncValue(hasValue: false, :final error?))
+          ReadFailureBanner(
+            key: const ValueKey('save-template-unread'),
+            error: error,
+            onRetry: () => ref.invalidate(workspaceTemplatesProvider),
+          ),
+        if (_before case final before?)
+          Text(
+            l10n.librarySaveNextVersion('${before.templateVersion + 1}'),
+            key: const ValueKey('save-template-next-version'),
+            style: Theme.of(context).textTheme.bodySmall,
+          ),
+      ];
+
   /// Who may see the saved template.
   Widget _visibilityChips(AppLocalizations l10n) => AppChoiceChips<TemplateVisibility>(
         key: const ValueKey('save-template-visibility'),
@@ -170,7 +213,7 @@ class _SaveTemplateSheetState extends ConsumerState<_SaveTemplateSheet> {
             ),
         ],
         selected: _visibility,
-        onSelected: (v) => setState(() => _visibility = v),
+        onSelected: (v) => setState(() => _chosenVisibility = v),
       );
 
   @override
@@ -205,13 +248,7 @@ class _SaveTemplateSheetState extends ConsumerState<_SaveTemplateSheet> {
                 Text(l10n.librarySave,
                     style: theme.textTheme.titleMedium),
                 const SizedBox(height: AppSpacing.md),
-                AppTextField(
-                  key: const ValueKey('save-template-name'),
-                  controller: _name,
-                  autofocus: true,
-                  onChanged: (_) => setState(() {}),
-                  label: l10n.librarySaveName,
-                ),
+                ..._nameField(l10n),
                 const SizedBox(height: AppSpacing.sm),
                 AppTextField(
                   key: const ValueKey('save-template-description'),
@@ -295,7 +332,7 @@ class _SaveTemplateSheetState extends ConsumerState<_SaveTemplateSheet> {
                   key: const ValueKey('save-template-confirm'),
                   onPressed: publication == null ||
                           chosen.isEmpty ||
-                          _name.text.trim().isEmpty
+                          !_mayBeSaved
                       ? null
                       : () => _publish(publication),
                   icon: const Icon(Icons.check),

@@ -138,5 +138,8 @@
   "libraryShareLinkEnded": "Il collegamento è terminato: non può più leggere questo",
   "libraryShareOrganisation": "Tutte le sedi di {name}",
   "libraryShareOrganisationHint": "Può leggerla chi configura una delle sedi, finché quella sede fa parte dell’organizzazione.",
-  "libraryShareOrganisationEnded": "Questa azienda ha lasciato l’organizzazione: le sue sedi non possono più leggere questo"
+  "libraryShareOrganisationEnded": "Questa azienda ha lasciato l’organizzazione: le sue sedi non possono più leggere questo",
+  "librarySaveNextVersion": "Diventa la versione {version}, al posto della precedente. Chi può vederlo non cambia, a meno che lei lo modifichi qui sotto.",
+  "librarySharePrivate": "Per ora solo lei può leggerlo. Chi sceglie qui lo leggerà quando è impostato su « Le persone che invito ».",
+  "librarySharePrivateOpen": "Aprirlo alle persone che invito"
 }

@@ -18068,6 +18068,7 @@
   "librarySaveAction": "Créer un modèle",
   "librarySaveDescription": "Description (facultatif)",
   "librarySaveName": "Nom du modèle",
+  "librarySaveNextVersion": "Ce sera la version {version}, à la place de la précédente. Qui peut le voir ne change pas, sauf si vous le modifiez ci-dessous.",
   "librarySaveTags": "Étiquettes, séparées par des virgules",
   "librarySaved": "Enregistré dans vos modèles.",
   "librarySearchCapabilities": "Modèles configurés pour : {capabilities}",
@@ -18085,6 +18086,8 @@
   "libraryShareOrganisation": "Toutes les maisons de {name}",
   "libraryShareOrganisationEnded": "Cette entreprise a quitté l’organisation : ses maisons ne peuvent plus lire ceci",
   "libraryShareOrganisationHint": "Les personnes qui configurent une des maisons peuvent la lire, tant que cette maison fait partie de l’organisation.",
+  "librarySharePrivate": "Pour l'instant, vous seul pouvez le lire. Ceux que vous choisissez ici le liront une fois réglé sur « Les personnes que j'invite ».",
+  "librarySharePrivateOpen": "L'ouvrir aux personnes que j'invite",
   "libraryShareTitle": "Partager « {name} »",
   "@libraryShareTitle": {
     "placeholders": {

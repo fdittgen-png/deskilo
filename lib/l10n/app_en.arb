@@ -44836,6 +44836,15 @@
   "@librarySaveName": {
     "description": "Shown as the label of a field in save template sheet (workspace)."
   },
+  "librarySaveNextVersion": "This becomes version {version}, in place of the one before. Who may see it stays the same, unless you change it below.",
+  "@librarySaveNextVersion": {
+    "description": "The library of configurations: librarySaveNextVersion",
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
   "librarySaveTags": "Tags, separated by commas",
   "@librarySaveTags": {
     "description": "Template publish flow (#1280): librarySaveTags"
@@ -44918,6 +44927,14 @@
   "libraryShareOrganisationHint": "Whoever configures one of the houses can read it, for as long as that house is in the organisation.",
   "@libraryShareOrganisationHint": {
     "description": "The library of configurations: ShareOrganisationHint"
+  },
+  "librarySharePrivate": "Only you can read it so far. Those you choose here read it once it is set to “People I invite”.",
+  "@librarySharePrivate": {
+    "description": "The library of configurations: librarySharePrivate"
+  },
+  "librarySharePrivateOpen": "Open it to people I invite",
+  "@librarySharePrivateOpen": {
+    "description": "The library of configurations: librarySharePrivateOpen"
   },
   "libraryShareTitle": "Share “{name}”",
   "@libraryShareTitle": {

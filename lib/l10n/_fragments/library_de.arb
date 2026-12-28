@@ -138,5 +138,8 @@
   "libraryShareLinkEnded": "Die Verknüpfung ist beendet: Es kann dies nicht mehr lesen",
   "libraryShareOrganisation": "Alle Häuser von {name}",
   "libraryShareOrganisationHint": "Lesen kann es, wer eines der Häuser einrichtet, solange das Haus zur Organisation gehört.",
-  "libraryShareOrganisationEnded": "Dieses Unternehmen hat die Organisation verlassen: Ihre Häuser können dies nicht mehr lesen"
+  "libraryShareOrganisationEnded": "Dieses Unternehmen hat die Organisation verlassen: Ihre Häuser können dies nicht mehr lesen",
+  "librarySaveNextVersion": "Daraus wird Version {version}, anstelle der vorigen. Wer sie sehen darf, bleibt gleich, außer Sie ändern es unten.",
+  "librarySharePrivate": "Bisher können nur Sie sie lesen. Wen Sie hier wählen, liest sie, sobald „Von mir eingeladene Personen“ eingestellt ist.",
+  "librarySharePrivateOpen": "Für eingeladene Personen öffnen"
 }

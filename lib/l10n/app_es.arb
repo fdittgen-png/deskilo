@@ -18068,6 +18068,7 @@
   "librarySaveAction": "Crear plantilla",
   "librarySaveDescription": "Descripción (opcional)",
   "librarySaveName": "Nombre de la plantilla",
+  "librarySaveNextVersion": "Será la versión {version}, en lugar de la anterior. Quién puede verla no cambia, salvo que lo modifique abajo.",
   "librarySaveTags": "Etiquetas, separadas por comas",
   "librarySaved": "Guardado en sus plantillas.",
   "librarySearchCapabilities": "Plantillas configuradas para: {capabilities}",
@@ -18085,6 +18086,8 @@
   "libraryShareOrganisation": "Todas las casas de {name}",
   "libraryShareOrganisationEnded": "Esta empresa ha dejado la organización: sus casas ya no pueden leer esto",
   "libraryShareOrganisationHint": "Pueden leerla quienes configuran una de las casas, mientras esa casa esté en la organización.",
+  "librarySharePrivate": "Por ahora solo usted puede leerla. Quienes elija aquí la leerán cuando esté en « Personas que invito ».",
+  "librarySharePrivateOpen": "Abrirla a las personas que invito",
   "libraryShareTitle": "Compartir « {name} »",
   "@libraryShareTitle": {
     "placeholders": {

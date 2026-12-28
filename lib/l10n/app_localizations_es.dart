@@ -33782,6 +33782,11 @@ class AppLocalizationsEs extends AppLocalizations {
   String get librarySaveName => 'Nombre de la plantilla';
 
   @override
+  String librarySaveNextVersion(String version) {
+    return 'Será la versión $version, en lugar de la anterior. Quién puede verla no cambia, salvo que lo modifique abajo.';
+  }
+
+  @override
   String get librarySaveTags => 'Etiquetas, separadas por comas';
 
   @override
@@ -33843,6 +33848,13 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get libraryShareOrganisationHint =>
       'Pueden leerla quienes configuran una de las casas, mientras esa casa esté en la organización.';
+
+  @override
+  String get librarySharePrivate =>
+      'Por ahora solo usted puede leerla. Quienes elija aquí la leerán cuando esté en « Personas que invito ».';
+
+  @override
+  String get librarySharePrivateOpen => 'Abrirla a las personas que invito';
 
   @override
   String libraryShareTitle(String name) {

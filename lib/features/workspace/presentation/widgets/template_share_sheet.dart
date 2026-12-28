@@ -12,11 +12,13 @@ import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/form_choice_controls.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/loading_view.dart';
+import '../../application/give_template_reach.dart';
 import '../../domain/template_repository.dart';
 import '../../domain/workspace_template.dart';
 import '../../providers/template_search_providers.dart';
 import '../../providers/workspace_providers.dart';
 import '../template_words.dart';
+import 'template_widen_dialog.dart';
 
 /// Shows whom [t] is shared with, and the ways to share it: with a linked business, with every house of the own
 /// organisation, or with an address. An address is taken as it is: the server never says whether an account is behind it.
@@ -43,6 +45,9 @@ class _TemplateShareSheetState extends ConsumerState<TemplateShareSheet> {
   final _email = TextEditingController();
   late Future<_Shared> _shared = _read();
   bool _busy = false;
+
+  /// Whether the configuration is still for its owner alone, whoever stands in the list.
+  late bool _private = widget.template.visibility == TemplateVisibility.private;
 
   TemplateRepository get _addresses => ref.read(workspaceRepositoryProvider);
   TemplateSharingRepository get _sharing => ref.read(templateSharingRepositoryProvider);
@@ -74,6 +79,23 @@ class _TemplateShareSheetState extends ConsumerState<TemplateShareSheet> {
     setState(() => _busy = false);
     if (done) _again();
     return done;
+  }
+
+  /// Opens it to the people of the list, after the confirmation every wider reach asks for.
+  Future<void> _open() async {
+    var given = false;
+    await runGuarded(
+      context,
+      domain: 'workspace',
+      message: 'template visibility failed',
+      action: () async => given = await ref.read(giveTemplateReachProvider).give(
+        widget.template,
+        TemplateVisibility.shared,
+        confirm: (carried) async =>
+            mounted && await showTemplateWidenDialog(context, inspection: carried, to: TemplateVisibility.shared),
+      ),
+    );
+    if (given && mounted) setState(() => _private = false); // the list behind is read again when the sheet closes
   }
 
   /// Invites the address that was typed.
@@ -117,6 +139,7 @@ class _TemplateShareSheetState extends ConsumerState<TemplateShareSheet> {
             if (snap.error case final error? when snap.connectionState == ConnectionState.done)
               ReadFailureBanner(key: const ValueKey('share-unread'), error: error, onRetry: _again)
             else if (snap.data case final shared?) ...[
+              if (_private) _stillPrivate(),
               ..._organisation(shared.audiences),
               ..._businesses(shared.audiences),
               Text(l10n.libraryShareHint, style: small),
@@ -158,6 +181,20 @@ class _TemplateShareSheetState extends ConsumerState<TemplateShareSheet> {
       ),
     );
   }
+
+  /// What a configuration for its owner alone says above the list, with the way to open it.
+  Widget _stillPrivate() => Column(
+    crossAxisAlignment: CrossAxisAlignment.start,
+    children: [
+      Text(context.l10n.librarySharePrivate, key: const ValueKey('share-private')),
+      TextButton(
+        key: const ValueKey('share-open'),
+        onPressed: _busy ? null : _open,
+        child: Text(context.l10n.librarySharePrivateOpen),
+      ),
+      const SizedBox(height: AppSpacing.sm),
+    ],
+  );
 
   /// The one switch for every house of the own organisation, and an organisation this business has left.
   List<Widget> _organisation(TemplateAudiences audiences) {
