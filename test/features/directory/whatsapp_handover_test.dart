@@ -1,17 +1,22 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// Going on in WhatsApp: a person sees what leaves DesKilo before it leaves, a message its author locked never does, in no
-// form, and nobody is asked, and nothing is written into the conversation, without a tap that says so.
+// Going on in WhatsApp from a conversation: nobody is asked, no number is shared and nothing is written into the
+// conversation without a tap that says so, and what is shared can be taken back where it is seen.
 
-import 'package:deskilo/core/demo/data/messenger_repository.dart';
+import 'dart:convert';
+
+import 'package:deskilo/core/backend/connected_installations.dart';
+import 'package:deskilo/core/codes/pg_code.dart';
 import 'package:deskilo/core/links/link_launcher.dart';
-import 'package:deskilo/core/phone/phone_entry.dart';
 import 'package:deskilo/core/privacy/recording_providers.dart';
+import 'package:deskilo/features/directory/data/supabase_messenger_repository.dart';
 import 'package:deskilo/features/directory/domain/conversation_link.dart';
 import 'package:deskilo/features/directory/domain/messenger.dart';
 import 'package:deskilo/features/directory/presentation/messenger/message_actions_sheet.dart';
 import 'package:deskilo/features/directory/presentation/messenger/whatsapp_handover_sheet.dart';
 import 'package:deskilo/features/directory/presentation/messenger/whatsapp_handover_strip.dart';
+import 'package:deskilo/features/directory/presentation/messenger/whatsapp_share.dart';
+import 'package:deskilo/features/directory/providers/conversation_link_providers.dart';
 import 'package:deskilo/features/directory/providers/messenger_providers.dart';
 import 'package:deskilo/features/directory/providers/whatsapp_handover_providers.dart';
 import 'package:deskilo/features/workspace/domain/member_note_refs.dart';
@@ -19,85 +24,92 @@ import 'package:deskilo/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:go_router/go_router.dart';
+import 'package:http/http.dart' as http;
+import 'package:http/testing.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 
-/// Shows the sheet for a conversation with an open and a locked message; what it opens lands in [opened].
-Future<void> _pumpSheet(WidgetTester tester, {required bool there, required List<Uri> opened, bool filmed = false}) =>
-    tester.pumpWidget(
-      ProviderScope(
-        overrides: [
-          recordingPrivacyProvider.overrideWithValue(filmed),
-          linkLauncherProvider.overrideWithValue((uri) async {
-            opened.add(uri);
-            return there;
-          }),
-        ],
-        child: MaterialApp(
-          localizationsDelegates: AppLocalizations.localizationsDelegates,
-          supportedLocales: AppLocalizations.supportedLocales,
-          home: Scaffold(
-            body: WhatsappHandoverSheet(
-              entry: parsePhone('+33612345678'),
-              who: 'Bea',
-              about: 'About our conversation',
-              link: 'https://example.test/#/me/messages?conversation=x',
-              messages: const [
-                (text: 'Only for you', mine: false, locked: true),
-                (text: 'See you on Monday', mine: false, locked: false),
-              ],
-            ),
-          ),
-        ),
-      ),
-    );
-
-/// A server that writes down what it was asked to send.
-class _Server extends FakeMessengerRepository {
-  final asked = <String>[];
-
-  @override
-  Future<void> askForWhatsapp(
-    MessageContextKind kind,
-    String contextId,
-    String body, {
-    required String requestId,
-  }) async =>
-      asked.add(body);
-}
-
-/// Taps what carries [key], scrolled into view, and waits for what it opens or closes.
-Future<void> _tap(WidgetTester tester, String key) async {
-  await tester.ensureVisible(find.byKey(ValueKey(key)));
-  await tester.tap(find.byKey(ValueKey(key)));
-  await tester.pumpAndSettle();
-}
+import 'whatsapp_support.dart';
 
 const _place = (kind: MessageContextKind.account, id: 'c1', source: '');
 
-/// Shows the header line of a conversation of two; what the person writes down lands in [written].
-Future<ProviderContainer> _pumpStrip(WidgetTester tester, _Server server, List<String> written) async {
+/// Shows the header line and the question above the input field of a conversation of two, with a page for the own number
+/// that [enter] is written on. What the person writes down lands in [written].
+Future<void> _pumpStrip(
+  WidgetTester tester,
+  WhatsappServer server, {
+  List<String>? written,
+  List<Uri>? opened,
+  VoidCallback? enter,
+}) async {
+  final router = GoRouter(routes: [
+    GoRoute(
+      path: '/',
+      builder: (_, _) => Scaffold(
+        body: ListView(children: [
+          WhatsappHandoverStrip(
+            place: _place,
+            who: 'Bea',
+            messages: const [(id: 'm1', text: 'See you on Monday', mine: false, locked: false)],
+            onWrite: (body) async {
+              written?.add(body);
+              return true;
+            },
+          ),
+          const WhatsappAskedBar(place: _place, who: 'Bea'),
+        ]),
+      ),
+    ),
+    GoRoute(
+      path: whatsappNumberRoute,
+      builder: (context, _) => TextButton(
+        onPressed: () {
+          enter?.call();
+          context.pop();
+        },
+        child: const Text('number page'),
+      ),
+    ),
+  ]);
+  addTearDown(router.dispose);
   await tester.pumpWidget(ProviderScope(
+    retry: (_, _) => null,
     overrides: [
       recordingPrivacyProvider.overrideWithValue(false),
       messengerRepositoryProvider.overrideWith((ref, _) => server),
+      conversationInstallationProvider.overrideWith((ref, _) => 'inst-1'),
+      linkLauncherProvider.overrideWithValue((uri) async {
+        opened?.add(uri);
+        return true;
+      }),
     ],
-    child: MaterialApp(
+    child: MaterialApp.router(
+      routerConfig: router,
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,
-      home: Scaffold(
-        body: WhatsappHandoverStrip(
-          place: _place,
-          who: 'Bea',
-          messages: const [],
-          onWrite: (body) async {
-            written.add(body);
-            return true;
-          },
-        ),
-      ),
     ),
   ));
   await tester.pumpAndSettle();
-  return ProviderScope.containerOf(tester.element(find.byType(WhatsappHandoverStrip)));
+}
+
+/// The server as an installation of before answers: it knows none of the functions.
+class _BeforeWhatsapp implements ConnectedInstallations {
+  final _client = SupabaseClient(
+    'http://localhost:54321',
+    'anon-key',
+    httpClient: MockClient((request) async => http.Response(
+          jsonEncode({'code': PgCode.pgrstFunctionNotFound, 'message': 'no such function', 'details': null, 'hint': null}),
+          404,
+          headers: {'content-type': 'application/json'},
+          request: request,
+        )),
+  );
+
+  @override
+  Future<T> use<T>(String source, Future<T> Function(SupabaseClient) action) => action(_client);
+
+  @override
+  Object? noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
 }
 
 /// Opens the menu of one message whose conversation offers the way to WhatsApp; [asked] counts the questions to the server.
@@ -106,7 +118,7 @@ Future<void> _openMenu(WidgetTester tester, {required bool locked, required List
   await tester.pumpWidget(ProviderScope(
     overrides: [
       recordingPrivacyProvider.overrideWithValue(false),
-      messengerRepositoryProvider.overrideWith((ref, _) => FakeMessengerRepository()),
+      messengerRepositoryProvider.overrideWith((ref, _) => _Known()),
       linkLauncherProvider.overrideWithValue((uri) async => true),
       whatsappHandoverProvider(place).overrideWith((ref) async {
         asked.add(1);
@@ -145,35 +157,170 @@ Future<void> _openMenu(WidgetTester tester, {required bool locked, required List
 }
 
 void main() {
-  testWidgets('no number to show: nobody is asked before the person says so', (tester) async {
-    final server = _Server()..whatsappAnswer = const WhatsappHandover(WhatsappState.theirsMissing);
-    await _pumpStrip(tester, server, []);
-    await _tap(tester, 'whatsapp-handover');
-    expect(find.byType(WhatsappAskDialog), findsOneWidget);
-    expect(server.asked, isEmpty);
-    await _tap(tester, 'whatsapp-ask-send');
-    expect(server.asked.single, contains('#/settings'));
+  group('no number of the other one to see', () {
+    testWidgets('nobody is asked before the person says so, and only asking shares nothing', (tester) async {
+      final server = WhatsappServer()..whatsappAnswer = const WhatsappHandover(WhatsappState.theirsMissing);
+      await _pumpStrip(tester, server);
+      await tapKey(tester, 'whatsapp-handover');
+      expect(find.byType(WhatsappAskDialog), findsOneWidget);
+      expect(server.calls, isEmpty);
+      await tapKey(tester, 'whatsapp-ask-send');
+      expect(server.calls, ['ask']);
+      expect(server.asked.single, contains('#/settings'));
+      expect(byKey('whatsapp-shared'), findsNothing);
+    });
+
+    testWidgets('sharing the own one and asking is one message, and the conversation says that it is shared', (tester) async {
+      final server = WhatsappServer()..whatsappAnswer = const WhatsappHandover(WhatsappState.theirsMissing);
+      await _pumpStrip(tester, server);
+      await tapKey(tester, 'whatsapp-handover');
+      await tapKey(tester, 'whatsapp-ask-share');
+      expect(server.calls, ['share', 'ask']);
+      expect(server.asked.single, contains('I have shared my number'));
+      expect(byKey('whatsapp-shared'), findsOneWidget);
+    });
+
+    testWidgets('an own number that is open already is not offered to be shared', (tester) async {
+      final server = WhatsappServer()..whatsappAnswer = const WhatsappHandover(WhatsappState.theirsMissing, mineOpen: true);
+      await _pumpStrip(tester, server);
+      await tapKey(tester, 'whatsapp-handover');
+      expect(byKey('whatsapp-ask-share'), findsNothing);
+      expect(byKey('whatsapp-ask-send'), findsOneWidget);
+    });
+  });
+
+  testWidgets('what is shared with one person is taken back where it is seen', (tester) async {
+    final server = WhatsappServer()..whatsappShared['c1'] = 'Bea';
+    await _pumpStrip(tester, server);
+    await tapKey(tester, 'whatsapp-shared');
+    expect(find.byType(WhatsappSharedDialog), findsOneWidget);
+    expect(server.calls, isEmpty);
+    await tapKey(tester, 'whatsapp-shared-end');
+    expect(server.calls, ['take back']);
+    expect(byKey('whatsapp-shared'), findsNothing);
+  });
+
+  group('the other one asked for the own number', () {
+    testWidgets('one tap shares it with them alone, and the question is gone', (tester) async {
+      final server = WhatsappServer()
+        ..whatsappAnswer = const WhatsappHandover(WhatsappState.ready, number: sheetNumber, asked: true);
+      await _pumpStrip(tester, server);
+      expect(find.text('Share my number with Bea'), findsOneWidget);
+      await tapKey(tester, 'whatsapp-asked-share');
+      expect(server.calls, ['share']);
+      expect(byKey('whatsapp-asked'), findsNothing);
+      expect(byKey('whatsapp-shared'), findsOneWidget);
+    });
+
+    testWidgets('not now puts it away and tells nobody', (tester) async {
+      final server = WhatsappServer()
+        ..whatsappAnswer = const WhatsappHandover(WhatsappState.ready, number: sheetNumber, asked: true);
+      await _pumpStrip(tester, server);
+      await tapKey(tester, 'whatsapp-asked-not-now');
+      expect(byKey('whatsapp-asked'), findsNothing);
+      expect(server.calls, isEmpty);
+    });
+
+    testWidgets('without an own number they write it first, and it is shared when they are back', (tester) async {
+      final server = WhatsappServer()..whatsappAnswer = const WhatsappHandover(WhatsappState.mineMissing, asked: true);
+      await _pumpStrip(tester, server,
+          enter: () => server.whatsappAnswer = const WhatsappHandover(WhatsappState.ready, number: sheetNumber, asked: true));
+      await tapKey(tester, 'whatsapp-asked-share');
+      expect(server.calls, isEmpty);
+      await tester.tap(find.text('number page'));
+      await tester.pumpAndSettle();
+      expect(server.calls, ['share']);
+    });
+
+    testWidgets('back without a number, nothing is shared', (tester) async {
+      final server = WhatsappServer()..whatsappAnswer = const WhatsappHandover(WhatsappState.mineMissing, asked: true);
+      await _pumpStrip(tester, server);
+      await tapKey(tester, 'whatsapp-asked-share');
+      await tester.tap(find.text('number page'));
+      await tester.pumpAndSettle();
+      expect(server.calls, isEmpty);
+      expect(byKey('whatsapp-asked'), findsOneWidget);
+    });
+  });
+
+  testWidgets('without an own number the way leads to where it is written, and goes on when it is there', (tester) async {
+    final server = WhatsappServer()..whatsappAnswer = const WhatsappHandover(WhatsappState.mineMissing);
+    await _pumpStrip(tester, server,
+        enter: () => server.whatsappAnswer = const WhatsappHandover(WhatsappState.ready, number: sheetNumber));
+    await tapKey(tester, 'whatsapp-handover');
+    await tester.tap(find.text('number page'));
+    await tester.pumpAndSettle();
+    expect(find.byType(WhatsappHandoverSheet), findsOneWidget);
   });
 
   testWidgets('switched off in the business: nothing is offered', (tester) async {
-    final server = _Server()..whatsappAnswer = const WhatsappHandover(WhatsappState.off);
-    await _pumpStrip(tester, server, []);
-    expect(find.byKey(const ValueKey('whatsapp-handover')), findsNothing);
+    final server = WhatsappServer()..whatsappAnswer = const WhatsappHandover(WhatsappState.off);
+    await _pumpStrip(tester, server);
+    expect(byKey('whatsapp-handover'), findsNothing);
   });
 
-  testWidgets('after the return the person writes down what was agreed, one time', (tester) async {
-    final written = <String>[];
-    final container = await _pumpStrip(tester, _Server(), written);
-    expect(find.byKey(const ValueKey('whatsapp-agreed')), findsNothing);
-    container.read(whatsappReturnsProvider.notifier).left(_place);
+  test('an installation that does not know the functions answers that nothing can be said, and shares with nobody', () async {
+    final before = SupabaseMessengerRepository(_BeforeWhatsapp(), '');
+    expect(await before.whatsappHandover(MessageContextKind.account, 'c1'), isNull);
+    expect(await before.whatsappShares(), isEmpty);
+  });
+
+  testWidgets('where the server cannot say, nothing is offered', (tester) async {
+    await pumpWhatsapp(
+      tester,
+      const Column(children: [
+        WhatsappHandoverStrip(place: _place, who: 'Bea', messages: [], onWrite: _never),
+        WhatsappAskedBar(place: _place, who: 'Bea'),
+      ]),
+      overrides: [whatsappHandoverProvider(_place).overrideWith((ref) async => null)],
+    );
     await tester.pumpAndSettle();
-    await _tap(tester, 'whatsapp-agreed');
-    expect(find.byType(WhatsappAgreedDialog), findsOneWidget);
-    expect(written, isEmpty);
-    await tester.enterText(find.byKey(const ValueKey('whatsapp-agreed-field')), 'From WhatsApp: Monday at nine');
-    await _tap(tester, 'whatsapp-agreed-send');
-    expect(written, ['From WhatsApp: Monday at nine']);
-    expect(find.byKey(const ValueKey('whatsapp-agreed')), findsNothing);
+    expect(find.byType(TextButton), findsNothing);
+    expect(tester.takeException(), isNull);
+  });
+
+  group('back in DesKilo', () {
+    /// Goes on in WhatsApp and comes back.
+    Future<void> goAndReturn(WidgetTester tester, WhatsappServer server, {List<String>? written}) async {
+      final opened = <Uri>[];
+      await _pumpStrip(tester, server, opened: opened, written: written);
+      expect(byKey('whatsapp-returned'), findsNothing);
+      await tapKey(tester, 'whatsapp-handover');
+      await tapKey(tester, 'whatsapp-handover-open');
+      expect(opened, hasLength(1));
+      expect(server.calls, isEmpty, reason: 'opening alone writes nothing');
+      expect(byKey('whatsapp-returned'), findsOneWidget);
+    }
+
+    testWidgets('the line is written only after yes, and the question comes once', (tester) async {
+      final server = _Known();
+      await goAndReturn(tester, server);
+      await tapKey(tester, 'whatsapp-returned-yes');
+      expect(server.calls, ['note']);
+      expect(byKey('whatsapp-returned'), findsNothing);
+    });
+
+    testWidgets('closing the question leaves no trace', (tester) async {
+      final server = _Known();
+      await goAndReturn(tester, server);
+      await tapKey(tester, 'whatsapp-returned-close');
+      expect(server.calls, isEmpty);
+      expect(byKey('whatsapp-returned'), findsNothing);
+    });
+
+    testWidgets('writing down what was agreed notes it too, and sends only what the person sends', (tester) async {
+      final server = _Known();
+      final written = <String>[];
+      await goAndReturn(tester, server, written: written);
+      await tapKey(tester, 'whatsapp-agreed');
+      expect(server.calls, ['note']);
+      expect(find.byType(WhatsappAgreedDialog), findsOneWidget);
+      expect(written, isEmpty);
+      await tester.enterText(byKey('whatsapp-agreed-field'), 'From WhatsApp: Monday at nine');
+      await tapKey(tester, 'whatsapp-agreed-send');
+      expect(written, ['From WhatsApp: Monday at nine']);
+      expect(byKey('whatsapp-agreed'), findsNothing);
+    });
   });
 
   testWidgets('a locked message has no way to WhatsApp in its menu, and nobody asks for a number', (tester) async {
@@ -186,31 +333,21 @@ void main() {
 
   testWidgets('a message that may be forwarded has the way, and the sheet shows it', (tester) async {
     await _openMenu(tester, locked: false, asked: []);
-    await _tap(tester, 'message-action-whatsapp');
+    await tapKey(tester, 'message-action-whatsapp');
     expect(find.textContaining('See you on Monday'), findsOneWidget);
-    await _tap(tester, 'whatsapp-handover-count-0');
+    await tapKey(tester, 'whatsapp-handover-count-0');
     expect(find.textContaining('See you on Monday'), findsNothing, reason: 'the quotation can be switched off');
-    await _tap(tester, 'whatsapp-handover-open');
+    await tapKey(tester, 'whatsapp-handover-open');
     expect(find.byType(WhatsappHandoverSheet), findsNothing, reason: 'WhatsApp is open, the sheet is done');
-  });
-
-  testWidgets('while the screen is filmed the sheet shows no name, no text and no number', (tester) async {
-    await _pumpSheet(tester, there: true, opened: [], filmed: true);
-    await tester.pumpAndSettle();
-    expect(find.textContaining('Bea'), findsNothing);
-    expect(find.textContaining('Monday'), findsNothing);
-    expect(find.textContaining('About our conversation'), findsNothing);
-    expect(find.byKey(const ValueKey('whatsapp-handover-open')), findsNothing);
-    expect(find.byKey(const ValueKey('whatsapp-handover-filmed')), findsOneWidget);
   });
 
   test('a locked message gives no subject', () {
     final order = recordToken(NoteRecordKind.invoice, '00000000-0000-4000-8000-000000000001', 'INV-7');
-    expect(whatsappSubject([(text: 'About $order', mine: false, locked: true)]), isEmpty);
+    expect(whatsappSubject([(id: 'm1', text: 'About $order', mine: false, locked: true)]), isEmpty);
     expect(
       whatsappSubject([
-        (text: 'About $order', mine: false, locked: true),
-        (text: recordToken(NoteRecordKind.invoice, '00000000-0000-4000-8000-000000000002', 'INV-8'), mine: true, locked: false),
+        (id: 'm1', text: 'About $order', mine: false, locked: true),
+        (id: 'm2', text: recordToken(NoteRecordKind.invoice, '00000000-0000-4000-8000-000000000002', 'INV-8'), mine: true, locked: false),
       ]),
       'INV-8',
     );
@@ -222,44 +359,30 @@ void main() {
     expect(whatsappBody(quoteToken('00000000-0000-4000-8000-000000000003', 'Only for you')), isEmpty);
   });
 
-  testWidgets('what goes along is shown before it goes, and a message that may not be forwarded stays', (tester) async {
-    final opened = <Uri>[];
-    await _pumpSheet(tester, there: true, opened: opened);
-    expect(find.textContaining('See you on Monday'), findsOneWidget);
-    expect(find.textContaining('Only for you'), findsNothing);
-    expect(find.byKey(const ValueKey('whatsapp-handover-left')), findsOneWidget);
-    expect(opened, isEmpty, reason: 'nothing goes before the person says so');
-
-    await _tap(tester, 'whatsapp-handover-open');
-    expect(opened.single.path, '/33612345678');
-    expect(opened.single.queryParameters['text'], contains('Bea: See you on Monday'));
-    expect(opened.single.queryParameters['text'], endsWith('conversation=x'));
-  });
-
-  testWidgets('WhatsApp not there: the sheet stays and offers the text and the number', (tester) async {
-    await _pumpSheet(tester, there: false, opened: []);
-    await _tap(tester, 'whatsapp-handover-open');
-    expect(find.byKey(const ValueKey('whatsapp-handover-failed')), findsOneWidget);
-    expect(find.byKey(const ValueKey('whatsapp-handover-copy-text')), findsOneWidget);
-    expect(find.byKey(const ValueKey('whatsapp-handover-copy-number')), findsOneWidget);
-  });
-
-  test('a long text ends after a word within 1000 characters and keeps the way back', () {
-    final text = whatsappText(about: 'word ' * 400, link: 'https://example.test/back');
-    expect(text.length, lessThanOrEqualTo(WhatsappHandoverRules.maxText));
-    expect(text, endsWith('word…\nhttps://example.test/back'));
-  });
-
-  test('the link leads back to the same conversation, and a linked installation gives none', () {
-    final link = whatsappBackLink((kind: MessageContextKind.space, id: 'c1', source: ''));
-    final query = Uri.parse(Uri.parse(link).fragment).queryParameters['conversation'];
-    expect(ConversationLink.parse(query)?.contextId, 'c1');
-    expect(ConversationLink.parse(query)?.kind, MessageContextKind.space);
-    expect(whatsappBackLink((kind: MessageContextKind.space, id: 'c1', source: 'other')), isEmpty);
+  test('the link back names the installation, never the way this device reaches it', () {
+    const installation = '00000000-0000-4000-8000-0000000000aa';
+    final link = whatsappBackLink((kind: MessageContextKind.space, id: 'c1', source: 'https://other.example'), installation);
+    final query = Uri.parse(Uri.parse(link).fragment).queryParameters[ConversationLink.parameter];
+    final parsed = ConversationLink.parse(query);
+    expect(parsed?.contextId, 'c1');
+    expect(parsed?.kind, MessageContextKind.space);
+    expect(parsed?.source, installation);
+    expect(link, isNot(contains('other.example')));
+    expect(whatsappBackLink(_place, null), isEmpty, reason: 'without a name there is no link that is right for both');
   });
 
   test('an answer or a line this app does not know offers nothing', () {
     expect(WhatsappState.fromWire('later').offered, isFalse);
     expect(MessageNotice.fromJson(const {'kind': 'whatsapp', 'actor_name': 'Bea'})?.kind, NoticeKind.whatsapp);
   });
+}
+
+/// Nobody writes anything in the test that passes this.
+Future<bool> _never(String body) async => throw StateError('nothing is written here');
+
+/// A server that knows the message the strip quotes, so that the sheet finds nothing changed at the tap.
+class _Known extends WhatsappServer {
+  @override
+  Future<WhatsappHandover?> whatsappHandover(MessageContextKind kind, String contextId, {List<String>? messages}) async =>
+      unchanged();
 }

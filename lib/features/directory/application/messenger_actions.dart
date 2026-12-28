@@ -261,6 +261,13 @@ class MessengerActions {
   Future<void> recordScreenCapture(MessageContextKind kind, String contextId) =>
       repository.recordScreenCapture(kind, contextId);
 
+  /// Shares the own WhatsApp number with the other one of the conversation, or takes it back.
+  Future<void> shareWhatsapp(MessageContextKind kind, String contextId, {required bool on}) =>
+      repository.shareWhatsapp(kind, contextId, on: on);
+
+  /// Takes the own WhatsApp number back from [user].
+  Future<void> endWhatsappShare(String user) => repository.endWhatsappShare(user);
+
   /// Leaves the line "went on in WhatsApp" in the conversation.
   Future<void> noteWhatsappHandover(MessageContextKind kind, String contextId) =>
       repository.noteWhatsappHandover(kind, contextId);

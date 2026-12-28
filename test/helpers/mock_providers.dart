@@ -446,6 +446,8 @@ List<Override> standardTestOverrides({
   NotificationFilterStore? notificationFilters,
   HelpHintStore? helpHints,
   SavedPlacesStore? savedPlaces,
+  /// The id of the installation the person is signed in to, as a link names it.
+  String signedInAt = 'inst-test',
   DiscoveryViewStore? discoveryView,
   ShellFlagStore? shellBarHidden,
   ShellFlagStore? shellSwipeCoach,
@@ -806,7 +808,7 @@ List<Override> standardTestOverrides({
           issuer: 'https://test.local/auth/v1',
           subject: subject,
         ),
-        homeInstallationId: 'inst-test',
+        homeInstallationId: signedInAt,
         personalLocalUserId: subject,
         personalEpoch: 1,
       );

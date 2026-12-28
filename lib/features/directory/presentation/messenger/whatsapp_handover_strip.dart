@@ -15,26 +15,25 @@ import '../../../../core/trace/trace_logger.dart';
 import '../../../../core/ui/app_text_field.dart';
 import '../../../../core/ui/open_modal.dart';
 import '../../domain/conversation_link.dart';
-import '../../domain/whatsapp_handover.dart';
+import '../../domain/messenger.dart';
+import '../../providers/conversation_link_providers.dart';
 import '../../providers/messenger_providers.dart';
 import '../../providers/whatsapp_handover_providers.dart';
 import 'refusal_text.dart';
 import 'whatsapp_handover_sheet.dart';
+import 'whatsapp_share.dart';
 
-/// The page on which the own WhatsApp number is written.
-const _numberRoute = '/settings';
-
-/// The address that opens the conversation [place] again. None for a conversation another installation holds: its name on
-/// this device means nothing on the device of the other one.
+/// The address that opens the conversation [place] again, also for the other one: it names the [installation] that holds it
+/// and not the way this device reaches it. None where the installation has no name.
 @visibleForTesting
-String whatsappBackLink(WhatsappPlace place) {
-  if (place.source.isNotEmpty) return '';
-  final key = ConversationLink(source: '', kind: place.kind, contextId: place.id).key;
+String whatsappBackLink(WhatsappPlace place, String? installation) {
+  if (installation == null || installation.isEmpty) return '';
+  final key = ConversationLink(source: installation, kind: place.kind, contextId: place.id).key;
   return '${InstanceAuthConfig.siteUrl}#/me/messages?${ConversationLink.parameter}=${Uri.encodeQueryComponent(key)}';
 }
 
-/// The way from a conversation to WhatsApp: [start] leads to the own number when it is missing, to the question when the
-/// other one has none to show, and else to the sheet with [bodies], the messages with their stored text, the newest first.
+/// The way from a conversation to WhatsApp: [start] leads to the own number first when it is missing, to the question when
+/// the other one has none to show, and else to the sheet with [bodies], the messages with their stored text, the newest first.
 class WhatsappWay {
   const WhatsappWay(this.context, this.ref, this.place, {required this.bodies, this.who = '', this.business = ''});
 
@@ -45,44 +44,73 @@ class WhatsappWay {
   final String who;
   final String business;
 
-  /// Asks the server anew, because the other one may have changed who sees the number, and goes the way it answers.
-  Future<void> start() async {
+  /// Asks the server anew, because the other one may have changed who sees the number, and goes the way it answers. Whoever
+  /// comes [back] from writing the own number goes on from there, and without one the way ends.
+  Future<void> start({bool back = false}) async {
     final l10n = context.l10n;
     final answer = await ref.refresh(whatsappHandoverProvider(place).future);
     if (!context.mounted || answer == null || !answer.state.offered) return;
     if (answer.state == WhatsappState.mineMissing) {
-      await context.push(_numberRoute);
-      if (context.mounted) ref.invalidate(whatsappHandoverProvider(place));
-      return;
+      if (back) return;
+      await context.push(whatsappNumberRoute);
+      return context.mounted ? start(back: true) : null;
     }
-    if (answer.state == WhatsappState.theirsMissing) return _ask();
+    if (answer.state == WhatsappState.theirsMissing) return _ask(mineOpen: answer.mineOpen);
+    final link = whatsappBackLink(place, await _installation());
+    if (!context.mounted) return;
     final subject = whatsappSubject(bodies);
-    final opened = await showWhatsappHandoverSheet(
+    final went = await showWhatsappHandoverSheet(
       context,
       entry: parsePhone(answer.number),
       who: who,
-      about: [
-        if (business.isEmpty) l10n.whatsappHandoverAbout else l10n.whatsappHandoverAboutBusiness(business),
-        if (subject.isNotEmpty) subject,
-      ].join(' · '),
-      messages: [for (final m in bodies) (text: whatsappBody(m.text), mine: m.mine, locked: m.locked)],
-      link: whatsappBackLink(place),
+      along: (
+        about: [
+          if (business.isEmpty) l10n.whatsappHandoverAbout else l10n.whatsappHandoverAboutBusiness(business),
+          if (subject.isNotEmpty) subject,
+        ].join(' · '),
+        messages: [for (final m in bodies) (id: m.id, text: whatsappBody(m.text), mine: m.mine, locked: m.locked)],
+        link: link,
+      ),
+      fresh: _fresh,
     );
-    if (!opened) return;
-    ref.read(whatsappReturnsProvider.notifier).left(place);
+    // Nothing is written into the conversation by that: back here the person is asked whether they went on.
+    if (went && context.mounted) ref.read(whatsappReturnsProvider.notifier).left(place);
+  }
+
+  /// The id of the installation that holds the conversation, or null when nobody can say.
+  Future<String?> _installation() async {
     try {
-      await ref.read(messengerActionsProvider(source: place.source)).noteWhatsappHandover(place.kind, place.id);
+      return await readForTap(ref, conversationInstallationProvider(place.source).future);
     } on Object catch (e, st) {
-      // WhatsApp is open already; a missing line is no reason to disturb.
-      TraceLogger.instance.warn('messages', 'whatsapp note not written', error: e, stackTrace: st);
+      TraceLogger.instance.warn('messages', 'whatsapp link without its installation', error: e, stackTrace: st);
+      return null;
     }
   }
 
-  /// Offers to ask the other one for a number, and asks with one ordinary message.
-  Future<void> _ask() async {
+  /// See [WhatsappFresh].
+  Future<WhatsappHandover?> _fresh(List<String> messages) async {
+    try {
+      return await ref
+          .read(messengerRepositoryProvider(source: place.source))
+          .whatsappHandover(place.kind, place.id, messages: messages);
+    } on Object catch (e, st) {
+      TraceLogger.instance.warn('messages', 'whatsapp handover not confirmed', error: e, stackTrace: st);
+      return null;
+    }
+  }
+
+  /// Offers to ask the other one for a number, and to share the own one with them unless it is open to them ([mineOpen]).
+  /// The question is one ordinary message.
+  Future<void> _ask({required bool mineOpen}) async {
     final l10n = context.l10n;
-    final yes = await showAppDialog<bool>(context: context, builder: (_) => const WhatsappAskDialog());
-    if (yes != true || !context.mounted) return;
+    final chosen = await showAppDialog<WhatsappAsk>(
+        context: context, builder: (_) => WhatsappAskDialog(who: who, mineOpen: mineOpen));
+    if (chosen == null || !context.mounted) return;
+    final share = chosen == WhatsappAsk.shareAndAsk;
+    // Shared first: the message says that it is, and a question that was asked this week already does not undo it.
+    if (share && !await shareWhatsappNumber(context, ref, place, on: true)) return;
+    if (!context.mounted) return;
+    const link = '${InstanceAuthConfig.siteUrl}#$whatsappNumberRoute';
     await runMessenger(
       context,
       message: 'ask for a whatsapp number failed',
@@ -90,15 +118,16 @@ class WhatsappWay {
       action: () => ref.read(messengerActionsProvider(source: place.source)).askForWhatsapp(
             place.kind,
             place.id,
-            l10n.whatsappHandoverAskMessage('${InstanceAuthConfig.siteUrl}#$_numberRoute'),
+            share ? l10n.whatsappShareAskMessage(link) : l10n.whatsappHandoverAskMessage(link),
             requestId: newRequestId(),
           ),
     );
   }
 }
 
-/// The last line of the header of a conversation of two: **Go on in WhatsApp**, and once after the return the offer to write
-/// down what was agreed. Nothing where the business switched WhatsApp off, or where the server does not know the question.
+/// The last line of the header of a conversation of two: **Go on in WhatsApp**, that the own number is shared with the other
+/// one, and once after the return the question whether the person went on there. Nothing where the business switched WhatsApp
+/// off, or where the server does not know the question.
 class WhatsappHandoverStrip extends ConsumerWidget {
   const WhatsappHandoverStrip({
     super.key,
@@ -119,70 +148,73 @@ class WhatsappHandoverStrip extends ConsumerWidget {
   /// Sends what the person wrote down; the strip never sends by itself.
   final Future<bool> Function(String body) onWrite;
 
-  /// Opens a field that begins with "From WhatsApp:", and sends only what the person then sends.
-  Future<void> _write(BuildContext context, WidgetRef ref) async {
-    final l10n = context.l10n;
+  /// Leaves the line "went on in WhatsApp", because the person said so.
+  Future<void> _note(BuildContext context, WidgetRef ref) {
     ref.read(whatsappReturnsProvider.notifier).done(place);
+    return runMessenger(
+      context,
+      message: 'whatsapp note not written',
+      errorText: context.l10n.portalActionFailed,
+      action: () => ref.read(messengerActionsProvider(source: place.source)).noteWhatsappHandover(place.kind, place.id),
+    );
+  }
+
+  /// Leaves the line as well, and opens a field that begins with "From WhatsApp:"; only what the person then sends is sent.
+  Future<void> _write(BuildContext context, WidgetRef ref) async {
+    final empty = context.l10n.whatsappHandoverAgreedPrefix.trim();
+    await _note(context, ref);
+    if (!context.mounted) return;
     final body = await showAppDialog<String>(context: context, builder: (_) => const WhatsappAgreedDialog());
-    if (body != null && body.isNotEmpty && body != l10n.whatsappHandoverAgreedPrefix.trim()) await onWrite(body);
+    if (body != null && body.isNotEmpty && body != empty) await onWrite(body);
   }
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    if (!whatsappPlaceOffers(place)) return const SizedBox.shrink();
     final answer = ref.watch(whatsappHandoverProvider(place)).value;
     if (answer == null || !answer.state.offered) return const SizedBox.shrink();
-    final l10n = context.l10n;
-    final back = ref.watch(whatsappReturnsProvider).contains(place);
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
       child: Wrap(
         spacing: AppSpacing.sm,
+        crossAxisAlignment: WrapCrossAlignment.center,
         children: [
           TextButton.icon(
             key: const ValueKey('whatsapp-handover'),
             icon: const Icon(Icons.chat_outlined),
-            label: Text(l10n.whatsappHandoverGoOn),
+            label: Text(context.l10n.whatsappHandoverGoOn),
             onPressed: () => unawaited(WhatsappWay(context, ref, place, bodies: messages, who: who, business: business).start()),
           ),
-          if (back)
-            TextButton.icon(
-              key: const ValueKey('whatsapp-agreed'),
-              icon: const Icon(Icons.edit_note),
-              label: Text(l10n.whatsappHandoverAgreed),
-              onPressed: () => unawaited(_write(context, ref)),
-            ),
+          if (answer.mineShared) WhatsappSharedMark(place: place, who: who),
+          if (ref.watch(whatsappReturnsProvider).contains(place)) ..._question(context, ref),
         ],
       ),
     );
   }
-}
 
-/// Offers to ask the other one for a number; true when the person says so.
-@visibleForTesting
-class WhatsappAskDialog extends StatelessWidget {
-  const WhatsappAskDialog({super.key});
-
-  @override
-  Widget build(BuildContext context) {
+  /// "Did you go on in WhatsApp?" with its two answers, and a cross that leaves no trace.
+  List<Widget> _question(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
-    return AlertDialog(
-      key: const ValueKey('whatsapp-ask-dialog'),
-      scrollable: true,
-      title: Text(l10n.whatsappHandoverAskTitle),
-      content: Text(l10n.whatsappHandoverAskBody),
-      actions: [
-        TextButton(
-          key: const ValueKey('whatsapp-ask-cancel'),
-          onPressed: () => Navigator.of(context).pop(false),
-          child: Text(l10n.commonCancel),
-        ),
-        FilledButton(
-          key: const ValueKey('whatsapp-ask-send'),
-          onPressed: () => Navigator.of(context).pop(true),
-          child: Text(l10n.whatsappHandoverAskSend),
-        ),
-      ],
-    );
+    return [
+      Text(l10n.whatsappReturnQuestion, key: const ValueKey('whatsapp-returned')),
+      TextButton(
+        key: const ValueKey('whatsapp-returned-yes'),
+        onPressed: () => unawaited(_note(context, ref)),
+        child: Text(l10n.whatsappReturnYes),
+      ),
+      TextButton.icon(
+        key: const ValueKey('whatsapp-agreed'),
+        icon: const Icon(Icons.edit_note),
+        label: Text(l10n.whatsappHandoverAgreed),
+        onPressed: () => unawaited(_write(context, ref)),
+      ),
+      IconButton(
+        key: const ValueKey('whatsapp-returned-close'),
+        tooltip: l10n.commonClose,
+        icon: const Icon(Icons.close),
+        onPressed: () => ref.read(whatsappReturnsProvider.notifier).done(place),
+      ),
+    ];
   }
 }
 

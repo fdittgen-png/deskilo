@@ -29,5 +29,24 @@ class WhatsappReturns extends Notifier<Set<WhatsappPlace>> {
   void done(WhatsappPlace place) => state = {...state}..remove(place);
 }
 
+/// With whom the person shares the own WhatsApp number, on this server.
+final whatsappSharesProvider = FutureProvider.autoDispose<List<WhatsappShare>>(
+  (ref) => ref.watch(messengerRepositoryProvider()).whatsappShares(),
+  name: 'whatsappSharesProvider',
+);
+
+/// The conversations in which the person answered the question for the own number with "Not now". It holds until the app
+/// starts again; a question older than a week is no longer shown by the server either.
+class WhatsappNotNow extends Notifier<Set<WhatsappPlace>> {
+  @override
+  Set<WhatsappPlace> build() => const {};
+
+  /// Puts the question of [place] away.
+  void put(WhatsappPlace place) => state = {...state, place};
+}
+
+/// See [WhatsappNotNow].
+final whatsappNotNowProvider = NotifierProvider<WhatsappNotNow, Set<WhatsappPlace>>(WhatsappNotNow.new);
+
 /// See [WhatsappReturns].
 final whatsappReturnsProvider = NotifierProvider<WhatsappReturns, Set<WhatsappPlace>>(WhatsappReturns.new);

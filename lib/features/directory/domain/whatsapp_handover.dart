@@ -31,19 +31,76 @@ enum WhatsappState {
   static WhatsappState fromWire(Object? raw) => values.firstWhere((s) => s.wire == raw, orElse: () => unknown);
 }
 
-/// The answer of the server: the state, and the number of the other one when it is [WhatsappState.ready].
+/// The answer of the server: the state, the number of the other one when it is [WhatsappState.ready], and what is the
+/// person's own.
 class WhatsappHandover {
-  const WhatsappHandover(this.state, {this.number = ''});
+  const WhatsappHandover(
+    this.state, {
+    this.number = '',
+    this.mineShared = false,
+    this.mineOpen = false,
+    this.asked = false,
+    this.messages = const {},
+  });
+
+  /// The answer [raw] of `whatsapp_handover_v1`; what is missing in it or unknown offers nothing.
+  factory WhatsappHandover.fromJson(Map<String, Object?> raw) => WhatsappHandover(
+        WhatsappState.fromWire(raw['state']),
+        number: switch (raw['number']) { final String number => number, _ => '' },
+        mineShared: raw['mine_shared'] == true,
+        mineOpen: raw['mine_open'] == true,
+        asked: raw['asked'] == true,
+        messages: {
+          if (raw['messages'] case final Map<Object?, Object?> words)
+            for (final MapEntry(:key, :value) in words.entries)
+              if (key is String && value is String) key: value,
+        },
+      );
 
   final WhatsappState state;
   final String number;
+
+  /// Whether the person shares the own number with the other one alone.
+  final bool mineShared;
+
+  /// Whether the own number is open to the other one, by such a share or by "Who sees what".
+  final bool mineOpen;
+
+  /// Whether the other one asked for the number lately and it is not open to them yet.
+  final bool asked;
+
+  /// The stored words of the messages that were asked about and may go along now, by their id.
+  final Map<String, String> messages;
+}
+
+/// Somebody the person shares the own WhatsApp number with, and [since] when.
+class WhatsappShare {
+  const WhatsappShare({required this.userId, required this.name, this.since});
+
+  final String userId;
+  final String name;
+  final DateTime? since;
+
+  /// One row of `my_whatsapp_shares_v1`, or null when it names nobody.
+  static WhatsappShare? fromRow(Map<String, Object?> row) => switch (row['user_id']) {
+        final String id => WhatsappShare(
+            userId: id,
+            name: switch (row['name']) { final String name => name, _ => '' },
+            since: DateTime.tryParse('${row['since'] ?? ''}'),
+          ),
+        _ => null,
+      };
 }
 
 /// The conversation somebody goes on from: its [kind], its [id] and the installation that holds it ('' is the own one).
 typedef WhatsappPlace = ({MessageContextKind kind, String id, String source});
 
+/// Whether [place] can be a conversation of two at all: one between two people or one of a business, and one that exists.
+bool whatsappPlaceOffers(WhatsappPlace place) =>
+    place.id.isNotEmpty && (place.kind == MessageContextKind.account || place.kind == MessageContextKind.space);
+
 /// A message of the conversation, as far as WhatsApp may take it along.
-typedef WhatsappMessage = ({String text, bool mine, bool locked});
+typedef WhatsappMessage = ({String id, String text, bool mine, bool locked});
 
 /// How many characters go along at most, and how many of the last messages.
 abstract final class WhatsappHandoverRules {
@@ -65,16 +122,6 @@ abstract final class WhatsappHandoverRules {
     }
   }
   return (taken: taken.reversed.toList(), left: left);
-}
-
-/// The text for WhatsApp: what it is about, the quoted lines, and the [link] back. Too long a text loses words before the
-/// link, never the link, because without it nobody finds the way back.
-String whatsappText({required String about, List<String> quoted = const [], String link = ''}) {
-  final head = [about, for (final line in quoted) '> ${line.replaceAll(RegExp(r'\s*\n\s*'), ' ')}']
-      .where((line) => line.trim().isNotEmpty)
-      .join('\n');
-  final tail = link.isEmpty ? '' : '\n$link';
-  return '${cutAtWord(head, WhatsappHandoverRules.maxText - tail.length)}$tail'.trim();
 }
 
 /// [text] in at most [max] characters, cut after a whole word.

@@ -18,6 +18,7 @@ import '../../../directory/domain/message_marks.dart';
 import '../../../directory/domain/messenger.dart';
 import '../../../directory/presentation/messenger/message_actions_sheet.dart';
 import '../../../directory/presentation/messenger/message_marks.dart';
+import '../../../directory/presentation/messenger/whatsapp_handover_places.dart';
 import '../../../directory/providers/message_marks_providers.dart';
 import '../../../directory/providers/messenger_providers.dart';
 import '../../domain/conversation.dart';
@@ -442,7 +443,7 @@ class _ConversationThreadState extends ConsumerState<ConversationThread> {
             onOpen: onOpen,
           ),
         if (conversation != null && !conversation.isGroup) businessWhatsappStrip(conversationId, who: title, me: me?.id, newest: newest, write: (body) => _send(context, ref, body)), Expanded(child: list),
-        composer,
+        if (conversation != null && !conversation.isGroup) businessWhatsappAsked(conversationId, who: title), composer,
       ]),
     );
 

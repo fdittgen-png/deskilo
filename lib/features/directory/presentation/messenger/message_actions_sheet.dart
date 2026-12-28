@@ -11,9 +11,8 @@ import '../../../../core/trace/guarded.dart';
 import '../../../../core/ui/app_sheet.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/me_kit/me_peek.dart';
-import '../../../workspace/domain/member_note.dart';
 import '../../../workspace/domain/member_note_refs.dart';
-import '../../../workspace/providers/workspace_providers.dart';
+import '../../../workspace/providers/recorded_note_words.dart';
 import '../../domain/message_marks.dart';
 import '../../domain/messenger.dart';
 import '../../providers/messenger_providers.dart';
@@ -205,7 +204,7 @@ Widget _actionsBody(
             title: Text(l10n.taskWizardEdit),
             onTap: () => Navigator.of(sheet).pop(_Action.edit),
           ),
-        if (_whatsappOffered(ref, message))
+        if (forwarding && _whatsappOffered(ref, message))
           ListTile(
             key: const ValueKey('message-action-whatsapp'),
             leading: const Icon(Icons.chat_outlined),
@@ -307,7 +306,7 @@ class _MessageActionRun {
     switch (action) {
       case _Action.whatsapp:
         await WhatsappWay(context, ref, _whatsappPlace(message),
-            bodies: [(text: message.body, mine: message.mine, locked: message.noForward)]).start();
+            bodies: [(id: message.messageId, text: message.body, mine: message.mine, locked: message.noForward)]).start();
       case _Action.forward:
         final target = await pickForwardTarget(
           context,
@@ -392,24 +391,3 @@ class _MessageActionRun {
     }
   }
 }
-
-/// The way to WhatsApp in the header of a conversation of two in a business. [write] sends what the person wrote down.
-Widget businessWhatsappStrip(
-  String conversationId, {
-  required String who,
-  required String? me,
-  required List<MemberNote> newest,
-  required Future<bool> Function(String body) write,
-}) =>
-    Consumer(
-      builder: (context, ref, _) => WhatsappHandoverStrip(
-        place: (kind: MessageContextKind.space, id: conversationId, source: ''),
-        who: who,
-        business: ref.watch(currentWorkspaceProvider).value?.name ?? '',
-        messages: [
-          for (final n in newest)
-            if (n.notice == null) (text: n.body, mine: n.fromMemberId == me, locked: n.noForward),
-        ],
-        onWrite: write,
-      ),
-    );

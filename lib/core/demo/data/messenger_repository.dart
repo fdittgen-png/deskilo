@@ -20,9 +20,10 @@ import 'messenger/demo_messenger_groups.dart';
 import 'messenger/demo_messenger_inbox.dart';
 import 'messenger/demo_messenger_inquiries.dart';
 import 'messenger/demo_messenger_rules.dart';
+import 'messenger/demo_whatsapp.dart';
 
 class FakeMessengerRepository extends DemoMessengerBook
-    with DemoInboxPages, DemoAccountBlocks
+    with DemoInboxPages, DemoAccountBlocks, DemoWhatsapp
     implements MessengerRepository {
   FakeMessengerRepository({super.now, super.me, super.actingName});
 
@@ -190,25 +191,6 @@ class FakeMessengerRepository extends DemoMessengerBook
   @override
   Future<void> recordScreenCapture(MessageContextKind kind, String contextId) async =>
       _forwards.recordCapture(kind, contextId);
-
-  /// What the Demo answers for every conversation; a number nobody has. A test sets another answer.
-  WhatsappHandover whatsappAnswer = const WhatsappHandover(WhatsappState.ready, number: '+33639980001');
-
-  @override
-  Future<WhatsappHandover?> whatsappHandover(MessageContextKind kind, String contextId) async => whatsappAnswer;
-
-  @override
-  Future<void> noteWhatsappHandover(MessageContextKind kind, String contextId) async =>
-      _forwards.noteWhatsapp(kind, contextId);
-
-  @override
-  Future<void> askForWhatsapp(
-    MessageContextKind kind,
-    String contextId,
-    String body, {
-    required String requestId,
-  }) async =>
-      _forwards.askWhatsapp(kind, contextId, body);
 
   // ── the direct conversations (messenger/demo_messenger_direct.dart) ──
 

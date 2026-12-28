@@ -17,7 +17,6 @@ import '../../domain/conversation_delivery.dart';
 import '../../domain/messenger.dart';
 import '../../providers/conversation_pane_providers.dart';
 import 'environment_pill.dart';
-import 'whatsapp_handover_strip.dart';
 
 /// A thread's unsent text, kept per conversation for the session under the
 /// account that opened the thread (ConversationDrafts), and the send that
@@ -317,24 +316,3 @@ Future<bool> recordThreadCapture(
     return false;
   }
 }
-
-/// The way to WhatsApp in the header of a conversation between two people. [write] sends what the person wrote down.
-Widget accountWhatsappStrip({
-  required String id,
-  required String source,
-  required String who,
-  required List<ContextMessage> messages,
-  required Future<void> Function(String text) write,
-}) =>
-    WhatsappHandoverStrip(
-      place: (kind: MessageContextKind.account, id: id, source: source),
-      who: who,
-      messages: [
-        for (final m in messages)
-          if (!m.isNotice) (text: m.body, mine: m.mine, locked: m.noForward),
-      ],
-      onWrite: (body) async {
-        await write(body);
-        return true;
-      },
-    );

@@ -142,8 +142,18 @@ abstract interface class MessengerRepository {
   Future<void> recordScreenCapture(MessageContextKind kind, String contextId);
 
   /// Whether the two of a conversation can go on in WhatsApp, and with which number; null when the installation that holds
-  /// the conversation does not know the question yet.
-  Future<WhatsappHandover?> whatsappHandover(MessageContextKind kind, String contextId);
+  /// the conversation does not know the question yet. The answer also says which of [messages] may go along now, and with
+  /// which words.
+  Future<WhatsappHandover?> whatsappHandover(MessageContextKind kind, String contextId, {List<String>? messages});
+
+  /// Shares the own WhatsApp number with the other one of the conversation, or takes it back.
+  Future<void> shareWhatsapp(MessageContextKind kind, String contextId, {required bool on});
+
+  /// With whom the person shares the own WhatsApp number; nobody on an installation that does not know such shares.
+  Future<List<WhatsappShare>> whatsappShares();
+
+  /// Takes the own WhatsApp number back from [user].
+  Future<void> endWhatsappShare(String user);
 
   /// Leaves the line "went on in WhatsApp" in the conversation.
   Future<void> noteWhatsappHandover(MessageContextKind kind, String contextId);

@@ -14,23 +14,50 @@ mixin SupabaseWhatsappHandover {
   String get source;
 
   /// See `MessengerRepository.whatsappHandover`.
-  Future<WhatsappHandover?> whatsappHandover(MessageContextKind kind, String contextId) async {
+  Future<WhatsappHandover?> whatsappHandover(MessageContextKind kind, String contextId, {List<String>? messages}) async {
     final Object? raw;
     try {
       raw = await connections.use(
         source,
         (client) => client.rpc<Object?>('whatsapp_handover_v1',
-            params: {'p_kind': kind.targetWire, 'p_conversation': contextId}),
+            params: {'p_kind': kind.targetWire, 'p_conversation': contextId, 'p_messages': ?messages}),
       );
     } on Object catch (e, st) {
       // An installation of before does not have the function: the way to WhatsApp is simply not there.
       if (e is PostgrestException && isMissingFunction(e)) return null;
       Error.throwWithStackTrace(e, st);
     }
-    if (raw is! Map<String, Object?>) return null;
-    final number = raw['number'];
-    return WhatsappHandover(WhatsappState.fromWire(raw['state']), number: number is String ? number : '');
+    return raw is Map<String, Object?> ? WhatsappHandover.fromJson(raw) : null;
   }
+
+  /// See `MessengerRepository.shareWhatsapp`.
+  Future<void> shareWhatsapp(MessageContextKind kind, String contextId, {required bool on}) => connections.use(
+        source,
+        (client) => client.rpc<void>('whatsapp_share_v1',
+            params: {'p_kind': kind.targetWire, 'p_conversation': contextId, 'p_on': on}),
+      );
+
+  /// See `MessengerRepository.whatsappShares`.
+  Future<List<WhatsappShare>> whatsappShares() async {
+    try {
+      final rows = await connections.use(source, (client) => client.rpc<Object?>('my_whatsapp_shares_v1'));
+      return [
+        if (rows is List<Object?>)
+          for (final row in rows)
+            if (row is Map<String, Object?>) ?WhatsappShare.fromRow(row),
+      ];
+    } on Object catch (e, st) {
+      // An installation of before shares with nobody.
+      if (e is PostgrestException && isMissingFunction(e)) return const [];
+      Error.throwWithStackTrace(e, st);
+    }
+  }
+
+  /// See `MessengerRepository.endWhatsappShare`.
+  Future<void> endWhatsappShare(String user) => connections.use(
+        source,
+        (client) => client.rpc<void>('whatsapp_share_end_v1', params: {'p_user': user}),
+      );
 
   /// See `MessengerRepository.noteWhatsappHandover`.
   Future<void> noteWhatsappHandover(MessageContextKind kind, String contextId) => connections.use(
