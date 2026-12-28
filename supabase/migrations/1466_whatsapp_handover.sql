@@ -485,4 +485,4 @@ create or replace trigger member_notes_push
   after insert on public.member_notes
   for each row when (new.notice ->> 'kind' is distinct from 'whatsapp') execute function public.notify_member_note();
 
-select public.set_deskilo_schema_version(1464);
+select public.set_deskilo_schema_version(1466);
