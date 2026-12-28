@@ -8,6 +8,6 @@ CREATE OR REPLACE FUNCTION public.order_deposit_applies(p_order customer_orders)
 AS $function$
   select p_order.order_type <> 'return' and p_order.status = 'confirmed'
      and not exists (select 1 from public.customer_order_invoicings i where i.order_id = p_order.id)
-     and public.quote_deposit_supported(p_order.workspace_id)
+     and public.received_deposit_supported(p_order.workspace_id)
      and public.feature_effective(p_order.workspace_id, 'standaloneInvoicing')
 $function$

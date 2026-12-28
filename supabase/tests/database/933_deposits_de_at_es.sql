@@ -1,7 +1,7 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
 -- Deposit invoices in Germany and Austria (1473): which document a payment in advance gets, on which day its VAT is stated in
--- the return, and what the final invoice takes off. Spain has the rule of the day alone and is refused as the product stands;
--- its other proofs run with the missing row inserted here. Rolled back.
+-- the return, and what the final invoice takes off. Spain makes one for money received alone (1478, 934);
+-- its proofs of a deposit that was asked run with a row inserted here. Rolled back.
 begin;
 select plan(39);
 
@@ -320,12 +320,13 @@ select is((select count(*) from public.tax_reference where domain = 'issuing_gat
 select is(pg_temp.answered_in('ES', 'ESB12345674'), 'ERR DKQ18, ERR DKQ18, false', 'Spain: a deposit is refused on a quote and on an order');
 savepoint walk;
 do $$ begin perform pg_temp.move_to('ES', 'ESB12345674'); perform set_config('dc.o', pg_temp.new_order(jsonb_build_array(pg_temp.line('1200'))), true); end $$;
-select is(pg_temp.told(current_setting('dc.o')), 'country false', 'Spain: an order says before a payment that no document is made in this country');
+select is(pg_temp.told(current_setting('dc.o')), 'none true', 'Spain: an order says before a payment that it gets its deposit invoice');
 do $$ begin perform pg_temp.paid(current_setting('dc.o'), 12000, 561); end $$;
-select is(pg_temp.listed() || ' | invoices ' || (select count(*) from public.invoices where workspace_id = pg_temp.u(101)), '12000 country | invoices 0', 'Spain: the payment is listed beside the return, and nothing was issued');
+select is(pg_temp.listed() || ' | invoices ' || (select count(*) from public.invoices where workspace_id = pg_temp.u(101)), 'nothing | invoices 1', 'Spain: the payment has its deposit invoice, and nothing is left beside the return');
 rollback to savepoint walk;
 
--- The proofs for Spain that follow hold what is built for the day it gets its row: until then the row stands only here.
+-- The proofs for Spain that follow ask for a deposit before the money, which the reference does not allow there: the row stands
+-- only here. The walks with money on an order, below, run with the real row (1478).
 insert into public.tax_reference (domain, country, key, valid_from, value, source, confirmed) values ('issuing_gate', 'ES', 'quote_deposit', '1900-01-01',
   '{"supported": true, "requires_tax_number": false, "national_channel_required": false}', 'only in this test', false);
 select is(pg_temp.answered_in('ES', 'ESB12345674') like '{%, {%, false', true, 'Spain with a row: a deposit is asked on a quote and on an order, not for an appointment');
@@ -399,6 +400,7 @@ do $$ begin perform pg_temp.must(1, format('select public.make_order_deposit_v1(
 select is(pg_temp.both() || ' | said ' || pg_temp.said_days(), '0: 5000 | said -75', 'Austria: money of a day in closed books stands once, in the open period');
 rollback to savepoint walk;
 
+delete from public.tax_reference where domain = 'issuing_gate' and country = 'ES' and key = 'quote_deposit';
 savepoint walk;
 do $$ begin perform pg_temp.move_to('ES', 'ESB12345674'); perform set_config('dc.o', pg_temp.new_order(jsonb_build_array(pg_temp.line('1200'))), true); perform pg_temp.paid_ago(75); end $$;
 do $$ begin perform pg_temp.paid(current_setting('dc.o'), 12000, 541); perform pg_temp.paid_ago(40); end $$;
