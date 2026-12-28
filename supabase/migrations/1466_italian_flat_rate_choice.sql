@@ -196,7 +196,7 @@ revoke execute on function public.invoice_legal_snapshot_credited(public.invoice
 -- Prepares the file of an invoice for one network, receiver side and environment. A file that has not left is replaced by a
 -- changed one; one that left, or may have, stands and answers for a file written anew; one the network refused is kept, and
 -- a changed file is a new transmission.
--- restates 0862
+-- restates 0862: 21 of 125 lines change
 create or replace function public.prepare_einvoice_v1(p_workspace_id uuid, p_invoice_id uuid, p_provider text, p_destination text, p_environment text, p_actor uuid, p_by_name text, p_format text, p_hash text, p_file_name text, p_mime_type text, p_receiver_scheme text, p_receiver_id text, p_bytes bytea, p_declared jsonb DEFAULT '{}'::jsonb)
  RETURNS jsonb
  LANGUAGE plpgsql

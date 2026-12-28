@@ -126,7 +126,7 @@ Map<String, Object?> legalMentionData(
       reverseCharged: reverseCharged,
       counterpartyCategory: counterpartyCategory,
       rateExemptionReasons: rateExemptionReasons,
-      frozen: frozen, flatRate: _flatRateOf(frozen, legal, legacy: legacy),
+      frozen: frozen, flatRate: documentFlatRateOf(frozen, legal, legacy: legacy),
     )),
     // #886 — the client as the postal standard prints them: the full
     // name on its own line, the block (company · street · POSTAL CITY ·
@@ -152,11 +152,6 @@ Map<String, Object?> legalMentionData(
     'special_mentions': frozen?.specialMentions ?? legal.specialMentions,
   };
 }
-
-/// The flat-rate regime a document names: the one it froze, none for an issued invoice that froze nothing ([legacy]), and
-/// what the business answers [today] while nothing is issued, because the invoice will freeze that.
-String _flatRateOf(LegalClauseSnapshot? frozen, InvoiceLegal today, {required bool legacy}) =>
-    frozen?.flatRateRegime ?? (legacy ? '' : today.flatRateRegime);
 
 /// [legalMentionData] of a letter that is no invoice: its statutory notes name the law in force on the day [on] it is
 /// dated; without a day, the last confirmed one.
@@ -201,7 +196,7 @@ Map<String, Object?> _invoiceLegalMentionData(
     counterpartyCategory: invoice.counterpartyCategory,
     rateExemptionReasons: rateReasons,
     frozen: invoice.legalClauses,
-    flatRate: _flatRateOf(invoice.legalClauses, InvoiceLegal.fromJson(workspace?.invoiceLegal ?? const {}), legacy: isLegacyInvoice(invoice)),
+    flatRate: documentFlatRateOf(invoice.legalClauses, InvoiceLegal.fromJson(workspace?.invoiceLegal ?? const {}), legacy: isLegacyInvoice(invoice)),
   ), lines: isLegacyInvoice(invoice) ? const [] : invoice.lines, asOf: notesDayOf(invoice), strings: strings, sold: suppliesOutsideUnion(invoice));
   // The stamp duty is due because no VAT is: it is said under the reason.
   final stamp = stampDutyMention(invoice);
@@ -428,7 +423,7 @@ String usageSitesOf(Invoice invoice) {
 // charged (BT-120) and WHEN it falls due. The texts are reference data
 // (`exemption_text` rows); [asOf] is the day of the document.
 /// What decides the mentions: the live workspace, overridden by the frozen
-/// parties and snapshot of an issued document. `flatRate` is the flat-rate regime the document names ([_flatRateOf]).
+/// parties and snapshot of an issued document. `flatRate` is the flat-rate regime the document names ([documentFlatRateOf]).
 @visibleForTesting
 typedef StatutoryMentionInput = ({
   Workspace? workspace,

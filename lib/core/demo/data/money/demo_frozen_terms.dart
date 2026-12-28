@@ -53,9 +53,9 @@ Map<String, Object?>? demoFrozenFacts(
   final capacity = _capacityOf(customer?.capacity ?? member?.customerCapacity, legal.customerCapacity);
   final exigibility = exigibilityOf(legal, country, reference: demoTaxReference());
   // the regime chosen, while the business charges no VAT and its country has it on the day of issue
-  final flatRate = offersAssociationsFlatRate(country, vatRegimeFromWire(workspace.vatRegime), asOf: isoDay(today), reference: demoTaxReference())
-      ? legal.flatRateRegime
-      : '';
+  final regime = vatRegimeFromWire(workspace.vatRegime);
+  final hasChoice = offersAssociationsFlatRate(country, regime, asOf: isoDay(today), reference: demoTaxReference());
+  final flatRate = hasChoice ? legal.flatRateRegime : '';
   return {
     'schema': 1,
     'seller_kind': legal.sellerKind,
